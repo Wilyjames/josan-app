@@ -15,7 +15,7 @@ import { useGemeinsameListe } from "./daten/liste.js";
 import { wocheFertig } from "./daten/smartDossier.js";
 import { entscheidungKarte } from "./daten/smartKarten.js";
 import { LEBENDE } from "./daten/smartStand.js";
-import { LISTE_LESEN, stadtListe, wegOffen } from "./daten/stadtListe1225.js";
+import { alleSchritte, dingeVon, LISTE_LESEN, stadtListe, wegSicht } from "./daten/stadtListe1225.js";
 import { getanNachziehen } from "./dossierWeg.js";
 import { dossierReihe, sender } from "./stadtPost1225.js";
 
@@ -36,9 +36,9 @@ export function Liste({ sag }) {
   const profil = werJetzt().drole, ctx = useMemo(() => ({ kontext: { drole: profil } }), [profil]), [n, neu] = useReducer((x) => x + 1, 0), [minute, setMinute] = useState(() => Math.floor(Date.now() / 6e4));
   useEffect(() => { const t = setInterval(() => setMinute(Math.floor(Date.now() / 6e4)), 20000); return () => clearInterval(t); }, []);
   useEffect(() => erledigtAbonnieren(neu), []);   // un appui dans la ville, son Rückgängig, sa preuve
-  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen }), [liste, minute, entscheidungen]);
+  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
   const reihe = useMemo(() => dossierReihe({ melden: neu }), []); useEffect(() => () => reihe.halt(), [reihe]);
-  useEffect(() => { const fertig = woche ? getanNachziehen(woche.schritte) : []; reihe.setzen(woche ? wegOffen(woche.schritte, fertig) : []); sag(stadtListe(woche, { fertig, geprueft, dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
+  useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
   return null;
 }
 const DARF = () => darfPlanspiel("lesen");

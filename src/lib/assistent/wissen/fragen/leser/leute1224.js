@@ -3,7 +3,7 @@ import { gleicherName } from "../../../../format.js";
 import { hatRecht } from "../../../../rechte.js"; import { ansichtenVon } from "../../../../roles.js"; import { BUERO_PROFILE } from "../../szenario.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { darfKrankZahl } from "./mehrLohn.js"; import { freieNachweise } from "./nachweise1224.js";
-import { montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
+import { rueckfrage, montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
 import { flachWorte } from "../../../themaWahl1224.js"; import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
 
 const sieht = (p, v) => (ansichtenVon(p) || []).includes(v);
@@ -133,6 +133,7 @@ function unterweisung(x) {
 /** La fin d'un service et le début du suivant, en minutes depuis minuit du premier jour. */
 const zeitVon = (e) => { const [a, b] = [e.von, e.bis].map((v) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(v)); return m ? +m[1] * 60 + +m[2] : null; }), t = Date.parse(e.iso) / 6e4; return a == null || b == null ? null : { von: t + a, bis: t + b + (b <= a ? 1440 : 0) }; };
 function ruhe(x) {
+  if (!leuteDer(x).length) return rueckfrage("Für wen soll ich die Ruhezeit prüfen?", aktive(x).map((m) => txt(m.name)).filter(Boolean));
   const m = leuteDer(x)[0], l = schichtenIn(x, { von: plusTage(x.heute, -3), bis: plusTage(x.heute, 7) }).filter((e) => gleicherName(e.name, m.name)).map((e) => ({ e, z: zeitVon(e) })).filter((k) => k.z).sort((a, b) => a.z.von - b.z.von), h = l.findIndex((k) => k.e.iso >= x.heute), n = l[h], v = h > 0 ? l[h - 1] : null, ziel = { view: "plan" }, wort = (k) => `${tagWort(k.e.iso)}, ${uhr(k.e)}, ${txt(k.e.baustelle)}`;
   const letzte = l.filter((k) => k.e.iso < x.heute).pop(), um = /um (\d{1,2})(?: |uhr|:)/.exec(` ${wortlaut(x)} `);
   if (!n) return satz(`${txt(m.name)}: In den nächsten 7 Tagen steht kein Dienst im Plan${letzte ? `. Der letzte war ${wort(letzte)}` : ""}.`, [], { ziel, ...(um ? { grenze: "Eine Rückfahrt oder ein Beginn, der nicht im Plan steht, zählt hier nicht mit. Zwischen zwei Diensten müssen 11 Stunden liegen." } : {}) });

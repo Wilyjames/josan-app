@@ -780,6 +780,11 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    // A1 (25.12, « Anderes Datum vorschlagen » : modules/abwesenheit/datumVorschlag.js) : le bureau lit la réponse et les jours acceptés, la personne répond sous sa demande
+    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\";", ""]),
+    Object.freeze(["function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){const antraege=useMemo(()=>listeMitVorschlag(antraegeRoh),[antraegeRoh]);/* A1 25.12 : nach dem Ja der Person zu anderen Tagen zählt der neue Zeitraum */", "function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){"]),
+    Object.freeze(["{vorschlagBueroWort(a)&&<div className=\"hint\" data-anker=\"antr.datum-vorschlag\">{vorschlagBueroWort(a)}</div>}", ""]),
+    Object.freeze(["zumChat={zumChat} name={name} maId={me&&me.id}/><AbwesenheitWaechter.Zurueckziehen", "zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen"]),
     // Z1 (25.12, une seule règle pour « Anträge warten » : lib/antraegeWarten1225.js) : Lage et Cockpit disent le même nombre que Wily et la ville
     Object.freeze(["const sonstigeC=useSonstigeAntraege().antraege,openA=[...wartendeAntraegeVon(antraegeSicht||antraege),...wartendeSonstigeVon(antraegeFuer(sonstigeC||[],drole))];   // Z1 25.12 : dieselbe Zahl wie Lage und Wily (lib/antraegeWarten1225.js), nicht nur « eingereicht »", "const openA=(antraegeSicht||antraege||[]).filter(a=>a.status===\"eingereicht\");"]),
     Object.freeze(["import { kannBearbeiten, antragOffen, antraegeFuer } from \"../modules/antraege/logic.js\"; import { wartendeAntraegeVon, wartendeSonstigeVon } from \"../lib/antraegeWarten1225.js\";", "import { kannBearbeiten, antragOffen } from \"../modules/antraege/logic.js\";"]),

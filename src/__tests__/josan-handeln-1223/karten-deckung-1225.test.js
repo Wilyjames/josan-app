@@ -9,6 +9,18 @@ const karte = (titel, zeilen = [], { id = "x", texte = [titel], args = {} } = {}
 const an = (n) => ({ id: "nachricht-senden", args: { an: `ma:${n}` } }), WAGEN = [["Fahrzeug", "Kastenwagen 1 (Übung) · XX-UE 100"], ["Art", "Schaden"], ["Beschreibung", "Das Auto ist kaputt"]], AUF = karte("Öffnen und zeigen", [], { id: "oeffnen", texte: ["Den Schirm öffnen, der das zeigt"] });
 const lauf = (p, q, b) => { const ma = p === "ma", o = { welt: ma ? handy : buero, jetzt, kontext: { drole: ma ? null : p } }; return { l: kartenLuecke([q], b, o), g: gewacht([q], b, o) }; };
 const FALSCH = [
+  ["chefin", "hat der Fernbach den vorschuss schon gekricht, die 300", karte("Vorschuss genehmigen", [["Person", "Joris Fernbach"], ["Betrag", "300,00 €"]])],
+  ["einsatzleiter", "Mir wurde gesagt, Herr Beispiel sei wieder gesund, stimmt das denn auch", karte("Wieder gesund", [["Person", "Dario Beispiel"], ["Wieder gesund ab", "24.12.2026"]])],
+  ["einsatzleiter", "Verschieben sie den Beginn in Probeheim doch freundlicherweise auf sieben Uhr, am Montag meine ich", karte("Uhrzeit der Schicht ändern", [["Baustelle", "Probeheim Strecke"], ["Mo 28.12.2026", "22:00-06:00 wird 07:00-06:00"]])],
+  ["chefin", "schreib allen frohe weihnachten von mir, aber nit so geschwollen", karte("Nachricht senden", [["An (24)", "Alba Testmann, Dario Beispiel"], ["Text", "Frohe weihnachten von mir, aber nit so geschwollen"]], { id: "nachricht-senden" })],
+  ["lnb", "erinner ens all die, die ihren LN noch nit abjejeben han, aber nit vor neun, die leut wolle schlafe", karte("Leistungsnachweise anmahnen", [["Woche", "KW 51, KW 52"], ["Beispielhausen Bf, 14.12.2026", "Linus Tannreich"]])],
+  ["statistiker", "Bericht November machen, PDF.", karte("Monatsbericht senden", [["Bericht", "Monatsbericht November 2026"], ["Geht an", "Geschäftsführung"]])],
+  ["fahrgemeinschaft", "joris und piet tauschen, also piet fährt und joris sitzt daneben, ganze nächste woche", karte("Fahrer wechseln (vorbereitet)", [["Tag", "24.12.2026"], ["Hinweis", "Piet Entwurf und Joris Fernbach"]], { id: "buero:x:vorbereitet" })],
+  ["qm", "verschieb ma die kontrolle von testdorf, montag geht ned, na mach donnerstag draus", karte("Kontrollbogen vorbereiten", [["Baustelle", "Testdorf BÜ"], ["Schicht", "24.12.2026"]])],
+  ["fahrgemeinschaft", "nee mach das mit piet wieder rückgängig, der soll doch bei joris bleiben", karte("Autos zusammenstellen (vorbereitet)", [["Hinweis", "Piet Entwurf und Joris Fernbach"]], { id: "buero:x:vorbereitet" })],
+  ["fuhrpark", "streich em enno sei fahrt morga, er brauchts auto net, der kaschta zwoi kriegt dr sverre", karte("Fahrgemeinschaft auflösen (vorbereitet)", [["Tag", "24.12.2026"], ["Auto", "24.12.2026, Musterstadt Gbf, Fahrer Enno Sandmark"], ["Danach", "Die Fahrgemeinschaft ist beendet"]], { id: "buero:x:vorbereitet" })],
+  ["material", "der piet, is der wieder jesund oder wat", karte("Wieder gesund", [["An", "Einsatzleitung"], ["Text", "Bitte prüfen: Beende die Krankmeldung von Piet Entwurf"]])],
+  ["ma", "will urlaub von elf januar bis fünfzehn, familie in polen", karte("Urlaub beantragen", [["Antrag", "Urlaub"], ["Zeitraum", "11.01.2027"]]), "Ich möchte Urlaub vom 11.01. bis 15.01."],
   ["chefin", "leg den neuen kunden an, Kunde Vier heißt der, adresse kommt noch", karte("Kunde anlegen", [["Kunde", "An"]]), "Leg den Kunden „Kunde Vier“ an"],
   ["master", "mach neue Material in Katalog, Megafon, Stück, Mindestbestand fünf", karte("Neue Person aufnehmen", [["Name", "Material In Katalog"], ["Funktion", "200 HELFER"]])],
   ["master", "kopier das Rolle Teamleiter und nenne Büro klein, dann mache ich Rechte selber", karte("Im Plan ausführen", [["Was", "Tag kopieren"], ["Satz", "kopier das Rolle Teamleiter und nenne Büro klein, dann mache ich Rechte selber"]], { args: { satz: "kopier das Rolle Teamleiter" } })],
@@ -47,6 +59,8 @@ const FALSCH = [
   ["qm", "mach den mangel in musterstadt zu, foto hab i gsehn, passt", karte("Abweichung erfassen", [["Baustelle", "Musterstadt Gbf"], ["Abweichung", "Den in musterstadt zu, foto habe i gsehn, passt"]]), "Welche Abweichungen sind offen?"],
 ];
 const GUT = [
+  ["ma", "will urlaub von elf januar bis fünfzehn, familie in polen", karte("Urlaub beantragen", [["Antrag", "Urlaub"], ["Zeitraum", "11.01.2027 bis 15.01.2027"]])],
+  ["fuhrpark", "kaschtawaga zwoi muss morga in d werkstatt", karte("Werkstatt-Termin anlegen", [["Fahrzeug", "XX-UE 101, Kastenwagen 2"], ["Tag", "25.12.2026"], ["Was", "Werkstatt"]])],
   ["master", "erinnere mich morgen früh um 8 an Sicherung... Datensicherung, nicht Gleis", karte("Dich erinnern", [["Woran", "Denk an Sicherung... Datensicherung, nicht Gleis"], ["Wann", "25.12.2026, 08:00 Uhr"]])],
   ["master", "bestell 20 Handlampe, ja zwanzig, die alte sind Müll", karte("Material nachbestellen", [["Artikel", "Handlampe (Übung)"], ["Menge", "20"], ["Bis", "31.12.2026"]])],
   ["teamleiter", "schreib dem Arvid sechs uhr am audo, ni wieder halb siebne", karte("Nachricht senden", [["An", "Arvid Brachfeld"], ["Text", "Sechs uhr am audo, ni wieder halb siebne."]], an("m8"))],

@@ -4,37 +4,47 @@
 //  PAGE → APP : { kanal, v, art: "dossier-liste-lesen" }
 //  APP → PAGE : { kanal, v, art: "dossier-liste", nr, stand, noch, titel, neben, dann, faelle: [{ id, titel, ort, sonst, dossier }], fertig: [{ id, titel, dossierId }] } ; tout de suite, puis à chaque changement.
 //   · stand « laedt » | « da » | « nicht_gelesen » ; noch null : aucun nombre sûr ; dossier null : une étape sans bouton commun (les Entscheidungen).
-//  L'oreille : ../StadtListe.jsx. Les phrases sont celles de WegZurNull.jsx ; __tests__/stadt-liste-1225.test.jsx compare les deux.
+//   · noch 0 et des faelle quand même : ce qui vient plus tard, ou ce qu'on peut faire pour un autre (`warum`) ; le titre le dit.
+//  L'oreille : ../StadtListe.jsx. Smart (WegZurNull.jsx) et la ville lisent la même `wegSicht`.
 // ============================================================
 import { dossierId } from "../../../lib/zwilling/dossier1225.js";
 
 export const LISTE_LESEN = "dossier-liste-lesen", LISTE = "dossier-liste";
 const tagWort = (t) => new Date(`${t}T12:00:00Z`).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" });
-const nrn = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []);
+/** Une chose réglée se reconnaît à sa cause et à elle-même : relue, la liste donne parfois un autre nom à la même étape, elle reviendrait en double. */
+const dingKey = (x, d) => `${x.loesen.ursache}|${d.id}`;
+export const dingeVon = (x) => (x.loesen ? x.loesen.dinge.map((d) => dingKey(x, d)) : []);
+/** Une partie seulement a été réglée : l'étape garde les autres choses, son bouton ne reprend pas ce qui est fait. */
+const restVon = (x, getan) => { const l = x.loesen ? x.loesen.dinge.filter((d) => !getan.has(dingKey(x, d))) : []; return !x.loesen || l.length === x.loesen.dinge.length ? x : { ...x, teil: [x.loesen.dinge.length - l.length, x.loesen.dinge.length], loesen: { ...x.loesen, dinge: l } }; };
+/** Toutes les étapes que l'écran peut montrer : cette semaine, plus tard, chez d'autres. */
+export const alleSchritte = (woche) => [...woche.schritte, ...(woche.danach || []), ...(woche.helfen || [])];
 
-/** Ce qui reste, une fois ôté ce qui est réglé ici : une étape faite en partie garde les autres choses. */
-export function wegOffen(schritte, fertig) {
-  const getan = new Set(fertig.flatMap(nrn));
-  return schritte.map((x) => (x.loesen ? { ...x, loesen: { ...x.loesen, dinge: x.loesen.dinge.filter((d) => !getan.has(`${x.id}|${d.id}`)) } } : x)).filter((x) => !x.loesen || x.loesen.dinge.length);
-}
-/** Les phrases de Smart. `n` : combien d'étapes restent. */
-export function wegWorte(woche, n, steht = 0, tt = (x) => x) {
-  const titel = !woche.zaehlt || (!woche.ganz && !n) ? tt("Deine nächsten Schritte") : !woche.ganz ? `${tt("Noch")} ${n} ${tt(n === 1 ? "Schritt für diese Woche" : "Schritte für diese Woche")}` : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt("Diese Woche ist bei dir nichts mehr zu tun");
-  const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : "";
-  const dann = n || woche.laedt ? [] : [woche.spaeter ? `${tt("Als Nächstes")}: ${tt(woche.spaeter.was)}, ${tagWort(woche.spaeter.tag)}` : "", woche.ohneTag ? `${tt("Ohne festen Tag")}: ${woche.ohneTag}` : "", woche.andere ? `${tt("Dringend bei anderen")}: ${woche.andere}` : ""].filter(Boolean);
-  return { titel, neben, dann };
+/**
+ * CE QUE SMART MONTRE, et donc la ville : un seul calcul (WegZurNull.jsx et stadtListe ci-dessous).
+ * @param fertig    les étapes réglées ici ; seulement CES choses-là : une nouvelle du même genre est une étape de plus
+ * @param geprueft  Set des choses (dingeVon) que la source relue a confirmées
+ * @returns { n, zeig, fremd, titel, neben, dann } ; n : ce qui reste cette semaine ; zeig : les étapes à montrer (la semaine, sinon ce qui vient, sinon où aider)
+ */
+export function wegSicht(woche, { fertig = [], geprueft = new Set(), tt = (x) => x } = {}) {
+  const getan = new Set(fertig.flatMap(dingeVon)), durch = (x) => !!x.loesen && dingeVon(x).every((id) => getan.has(id)), rest = (l) => (l || []).filter((x) => !durch(x)).map((x) => restVon(x, getan));
+  const offen = rest(woche.schritte), danach = rest(woche.danach), helfen = rest(woche.helfen), steht = alleSchritte(woche).filter((x) => durch(x) && !dingeVon(x).every((id) => geprueft.has(id))).length, n = offen.length, zeig = n ? offen : danach.length ? danach : helfen, fremd = zeig === helfen && helfen.length > 0;
+  const titel = !woche.zaehlt || (!n && (!woche.ganz || danach.length)) ? tt("Deine nächsten Schritte") : !woche.ganz ? `${tt("Noch")} ${n} ${tt(n === 1 ? "Schritt für diese Woche" : "Schritte für diese Woche")}` : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt(fremd ? "Hier kannst du helfen" : "Diese Woche ist bei dir nichts mehr zu tun");
+  const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : fremd ? tt("Bei dir selbst ist nichts offen") : "";
+  // rien (plus) à faire : ce qui vient, et où est le reste ; jamais un titre seul
+  const dann = zeig.length || woche.laedt ? [] : [woche.spaeter ? `${tt("Als Nächstes")}: ${tt(woche.spaeter.was)}, ${tagWort(woche.spaeter.tag)}` : "", woche.ohneTag ? `${tt("Ohne festen Tag")}: ${woche.ohneTag}` : "", woche.andere ? `${tt("Dringend bei anderen")}: ${woche.andere}` : ""].filter(Boolean);
+  return { n, zeig, fremd, titel, neben, dann };
 }
 /** Une étape avec ces choses-là : tant que rien n'a bougé, son dossier ne se refait pas. */
 export const fallKey = (x) => `${x.id}|${x.titel}|${x.ort}|${x.loesen.ursache}|${x.loesen.dinge.map((d) => d.id).sort().join("|")}`;
 /**
  * @param woche     smartDossier.js#wocheFertig, ou null : pas encore là
- * @param fertig    les étapes réglées ici (dossierWeg.js#getanNachziehen) ; `geprueft` : celles que la source relue a confirmées
+ * @param fertig    les étapes réglées ici (dossierWeg.js#getanNachziehen)
  * @param dossierVon (étape) → DOSSIER | null
  */
-export function stadtListe(woche, { fertig = [], geprueft = () => false, dossierVon = () => null, tt = (x) => x } = {}) {
+export function stadtListe(woche, { fertig = [], geprueft, dossierVon = () => null, tt = (x) => x } = {}) {
   const f = fertig.map((x) => ({ id: x.id, titel: tt(x.titel), dossierId: dossierId(x.loesen.ursache, x.loesen.dinge) }));
   if (!woche) return { stand: "laedt", noch: null, titel: tt("Deine nächsten Schritte"), neben: tt("Deine Liste wird gelesen …"), dann: [], faelle: [], fertig: f };
-  const offen = wegOffen(woche.schritte, fertig), n = offen.length, ganz = new Set(woche.schritte.filter((x) => !offen.some((y) => y.id === x.id)).map((x) => x.id)), steht = fertig.filter((x) => ganz.has(x.id) && !geprueft(x)).length;
-  return { stand: woche.laedt ? "laedt" : woche.zaehlt || n ? "da" : "nicht_gelesen", noch: woche.zaehlt && (woche.ganz || n) ? n : null, ...wegWorte(woche, n, steht, tt),
-    faelle: offen.map((x) => ({ id: x.id, titel: tt(x.titel), ort: x.ort || "", sonst: x.eintrag && x.eintrag.folge ? tt(x.eintrag.folge) : "", dossier: x.loesen ? dossierVon(x) : null })), fertig: f };
+  const { n, zeig, fremd, ...worte } = wegSicht(woche, { fertig, geprueft, tt });
+  return { stand: woche.laedt ? "laedt" : woche.zaehlt || zeig.length ? "da" : "nicht_gelesen", noch: woche.zaehlt && (woche.ganz || n) ? n : null, ...worte,
+    faelle: zeig.map((x) => ({ id: x.id, titel: tt(x.titel), ort: x.ort || "", sonst: x.eintrag && x.eintrag.folge ? tt(x.eintrag.folge) : "", ...(fremd && x.eintrag && x.eintrag.warumDu ? { warum: tt(x.eintrag.warumDu) } : {}), dossier: x.loesen ? dossierVon(x) : null })), fertig: f };
 }

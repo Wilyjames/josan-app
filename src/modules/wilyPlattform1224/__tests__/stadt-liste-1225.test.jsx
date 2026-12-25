@@ -6,7 +6,7 @@ import { dossierRein } from "../../../lib/zwilling/dossier1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { alsProfil } from "../../v2/anschluss/__tests__/_rechte.js";
 import { wocheFertig } from "../daten/smartDossier.js";
-import { stadtListe, wegOffen } from "../daten/stadtListe1225.js";
+import { dingeVon, stadtListe, wegSicht } from "../daten/stadtListe1225.js";
 import { getanMerken, getanNachziehen, schonGetan } from "../dossierWeg.js";
 import { dossierReihe, sender } from "../stadtPost1225.js";
 import { Weg } from "../WegZurNull.jsx";
@@ -22,11 +22,11 @@ beforeEach(() => { erledigtLeer(); getanMerken([]); alsProfil("fuhrpark"); });
 describe("Smart und die Stadt sagen dasselbe", () => {
   const faelle = {
     "drei Schritte": [woche([e("a"), e("b"), e("c")])], "einer": [woche([e("a")])], "eine Quelle fehlt": [woche([e("a"), e("b")], { nichtGelesen: ["Belege", "Lohn", "Material"] })], "lädt": [woche([e("a")], { laedt: ["Belege"], nichtGelesen: ["Belege"] })],
-    "nichts mehr, später etwas": [woche([e("z", { tag: "2027-01-04" })])], "nichts": [woche([])], "nichts, aber eine Quelle fehlt": [woche([], { nichtGelesen: ["Belege"] })], "Entscheidungen": [woche([e("a")], {}, { id: "entscheidungen", meine: 2 })],
+    "später, hier lösbar": [woche([e("z", { tag: "2027-01-04" })])], "helfen": [woche([e("h", { meins: false, warumDu: "Du bekommst es am Telefon." })])], "nichts mehr, später etwas": [woche([e("z", { tag: "2027-01-04", regel: "ohne" })])], "nichts": [woche([])], "nichts, aber eine Quelle fehlt": [woche([], { nichtGelesen: ["Belege"] })], "Entscheidungen": [woche([e("a")], {}, { id: "entscheidungen", meine: 2 })],
   };
   for (const [name, [w]] of Object.entries(faelle)) it(name, () => {
     const m = stadtListe(w), da = text(renderToStaticMarkup(<Weg ctx={ctx} woche={w} />)); expect(da).toContain(m.titel); if (m.neben) expect(da).toContain(m.neben); for (const x of m.dann) expect(da).toContain(x);
-    for (const f of m.faelle.slice(0, 3)) { expect(da).toContain(f.titel); if (f.ort) expect(da).toContain(f.ort); } if (m.noch) expect(m.titel).toContain(`Noch ${m.noch}`); expect(m.noch === null || m.noch === m.faelle.length).toBe(true);
+    for (const f of m.faelle.slice(0, 3)) { expect(da).toContain(f.titel); if (f.ort) expect(da).toContain(f.ort); } if (name === "helfen") expect([m.noch, m.titel, da.includes(m.faelle[0].warum)]).toEqual([0, "Hier kannst du helfen", true]); if (m.noch) expect(m.titel).toContain(`Noch ${m.noch}`); expect(!m.noch || m.noch === m.faelle.length).toBe(true);
   });
   it("die Reihenfolge der Liste ; eine Entscheidung ohne Knöpfe hat kein Dossier ; lädt : keine Zahl", () => {
     const m = stadtListe(woche([e("a", { schwere: "rot" }), e("b"), e("x", { regel: "ohne" })], {}, { id: "entscheidungen", meine: 1 }), { dossierVon: (x) => ({ fuer: x.id }) });
@@ -38,13 +38,13 @@ describe("Smart und die Stadt sagen dasselbe", () => {
 describe("in der Stadt gedrückt", () => {
   const druck = (dinge, r = {}, ursache = "fahrzeug") => erledigtLegen(schluessel(ursache, dinge, werJetzt()), { ok: true, getan: dinge.map((d) => d.id), nicht: [], text: "Erledigt.", ...r });
   it("ganz : der Schritt ist weg, hier und bei Smart, mit seinem Ergebnis ; zurückgenommen oder wieder offen : er ist wieder da", () => {
-    const w = woche([e("a"), e("b")]), D = [{ id: "fahrzeug:a" }]; druck(D); let f = getanNachziehen(w.schritte); expect(f.map((x) => x.titel)).toEqual(["Sache a"]); expect(wegOffen(w.schritte, f).map((x) => x.titel)).toEqual(["Sache b"]);
+    const w = woche([e("a"), e("b")]), D = [{ id: "fahrzeug:a" }]; druck(D); let f = getanNachziehen(w.schritte); expect(f.map((x) => x.titel)).toEqual(["Sache a"]); expect(wegSicht(w, { fertig: f }).zeig.map((x) => x.titel)).toEqual(["Sache b"]);
     const m = stadtListe(w, { fertig: f }); expect(m).toMatchObject({ noch: 1, titel: "Noch 1, dann ist deine Woche fertig", neben: "1 noch nicht bestätigt" }); expect(m.fertig).toMatchObject([{ titel: "Sache a" }]); expect(schonGetan(null).map((x) => x.titel)).toEqual(["Sache a"]);
-    expect(stadtListe(w, { fertig: f, geprueft: () => true }).neben).toBe(""); f = getanNachziehen(w.schritte); expect(f).toHaveLength(1);
+    expect(stadtListe(w, { fertig: f, geprueft: new Set(f.flatMap(dingeVon)) }).neben).toBe(""); f = getanNachziehen(w.schritte); expect(f).toHaveLength(1);
     druck(D, { beweis: { stand: "offen", offen: [["fahrzeug:a"]], satz: "" } }); expect(getanNachziehen(w.schritte)).toEqual([]); druck(D); erledigtLegen(schluessel("fahrzeug", D, werJetzt()), null); expect(getanNachziehen(w.schritte)).toEqual([]);
   });
   it("nur ein Teil : der Rest bleibt ein Schritt ; ein Druck, der nichts tat, zählt nicht", () => {
-    const w = woche([e("a", { regel: "alle", was: "TÜV" }), e("b", { regel: "alle", was: "TÜV" })]); expect(w.schritte).toHaveLength(1); druck([{ id: "fahrzeug:a" }]); const f = getanNachziehen(w.schritte), offen = wegOffen(w.schritte, f);
+    const w = woche([e("a", { regel: "alle", was: "TÜV" }), e("b", { regel: "alle", was: "TÜV" })]); expect(w.schritte).toHaveLength(1); druck([{ id: "fahrzeug:a" }]); const f = getanNachziehen(w.schritte), offen = wegSicht(w, { fertig: f }).zeig;
     expect(f[0].titel).toBe("XX-UE a"); expect(offen[0].loesen.dinge.map((d) => d.id)).toEqual(["fahrzeug:b"]); expect(stadtListe(w, { fertig: f }).noch).toBe(1); druck([{ id: "fahrzeug:b" }], { getan: [], nicht: ["fahrzeug:b"] }); expect(getanNachziehen(w.schritte)).toHaveLength(1);
   });
 });

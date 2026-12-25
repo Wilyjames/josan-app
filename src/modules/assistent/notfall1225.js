@@ -13,7 +13,7 @@ const NICHT = "(?:nicht|nich|nisch|nischt|net|ned|nit|nimma|nimmer|nix|nichts|ni
 /** Ein Mensch, der gemeint sein kann. « mir », « uns » zählen nur mit einem Körperteil. */
 const MENSCH = "(?:kolleg\\w*|kumpel|jemand|jmd|wer|einer|eener|einen|einem|oana|oaner|oan|oiner|eine\\s+frau|mann|manne|frau|person|mitarbeiter\\w*|arbeiter\\w*|bauarbeiter|fahrer\\w*|baggerfahrer\\w*|azubi|lehrling|helfer|posten|sakra|sipo|sicherungsposten|chef|polier|bauleiter|teamleiter|vorarbeiter|junge|typ|passant|kind|radfahrer|fussgan\\w*|leute|zwei\\s+(?:mann|leute)|ich|i|ick|icke|isch|mich|mi|er|sie|ihn|eam|sich)";
 const TIER = "(?:reh|hund|katze|vogel|fuchs|hase|tier|wildschwein)";
-const KOERPER = "(?:arm|bein|bana|haxn|haxen|hax|fuss|fusse|fussn|fuassn?|hand|hande|hend|handl?|pfote|finger\\w*|finga|daumen|zeh\\w*|kopf|kopp|kopfal|schadel|stirn|gesicht|auge|augen|aug|nase|ohr|zahn|zahne|kiefer|kinn|hals|nacken|schulter|ellbogen|handgelenk|gelenk|knie|knochel|wade|oberschenkel|unterarm|unterschenkel|schienbein|hufte|rucken|ruckn|kreuz|bauch|brust|brustkorb|rippe\\w*)";
+const KOERPER = "(?:arm|bein|bana|haxn|haxen|hax|fuss|fusse|fussn|fuassn?|hand|hande|hend|handl?|pfote|finger\\w*|finga|daumen|zeh(?!n(?:$|[^a]))\\w*|kopf|kopp|kopfal|schadel|stirn|gesicht|auge|augen|aug|nase|ohr|zahn|zahne|kiefer|kinn|hals|nacken|schulter|ellbogen|handgelenk|gelenk|knie|knochel|wade|oberschenkel|unterarm|unterschenkel|schienbein|hufte|rucken|ruckn|kreuz|bauch|brust|brustkorb|rippe\\w*)";
 const G = "(?:ge|g|je|j)?";
 const FALL = `(?:(?:hin|runter|herunter|herab|hinab|rein|ab|um|nieder|raus|aus|na|o|obi|owe|nei|eini|drauf|uffe|auf)?${G}(?:fallen|falln|falle|falla|foin|foi|sturzt|stuerzt|flogen|flogn|floga|flong|kippt|knallt|segelt|rutscht)|zusammen${G}(?:brochen|brocha|klappt|sackt|sackn)|zammg?(?:ebrochen|brocha|klappt|sackt)|um${G}kippt|aus${G}rutscht)`;
 const SCHNITT = `(?:auf|rein|ein|ab|ver|va|vo)?${G}(?:schnitten|schnittn|schnitta|schniddn|schnidde|schnidden|schnitt|saegt|sagt|hackt|bohrt|stochen|stocha|ritzt|schlitzt|spiesst)`;
@@ -93,8 +93,8 @@ function klausel(f, namen) {
 function stufeDeutsch(roh, { namen = [] } = {}) {
   const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600) return 0;
   if (/^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|schnell|dringend)\s*:/iu.test(ganz)) return 0;   // « Schreib Max: … », « Problem auf der Baustelle: … » : ein fertiger Auftrag, die Leser danach
-  const f = flach(ganz); if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
-  const stark = (x) => { const s = x.trim().replace(/^[^a-z0-9]+/u, ""); return !s ? 0 : WENN.test(s) ? Math.min(1, klausel(s, N)) : FRAGT.test(s) || (PAPIER.test(s) && !/\bkolleg\w*|\bblutet\b|\bliegt\b/u.test(s)) ? 0 : klausel(s.replace(/[?!.]+$/u, ""), N); };
+  let f = flach(ganz); if (/\bgesagt\b/iu.test(ganz) && !R("\\b", KOERPER, "\\b").test(f)) f = f.replace(/\bgesagt\b/gu, "erzahlt");   /* Z0 25.12 : « Der Chef hat mir gesagt » ist nicht « gesägt » */ if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
+  const stark = (x) => { const s = x.trim().replace(/^[^a-z0-9]+/u, ""); return !s ? 0 : WENN.test(s) ? Math.min(1, klausel(s, N)) : (FRAGT.test(s) && !/^(?:hat|hot)\s+(?:sich|si|mich|mi|gesagt|erzahlt)\b[^?]*$/u.test(s)) || (PAPIER.test(s) && !/\bkolleg\w*|\bblutet\b|\bliegt\b/u.test(s)) ? 0 : klausel(s.replace(/[?!.]+$/u, ""), N); };
   const teile = f.split(/[,;!.?]+(?=\s|$)|\s+(?:und|weil|da|denn|weils|dass)\s+(?=\w+\s+\w+)/u).filter((x) => x && x.trim()); let st = Math.max(stark(f), ...(teile.length > 1 && !PAPIER.test(f) ? teile.map(stark) : [0]));
   if (!st) return 0; if (VERNEINT.test(f)) return 0;
   if (FRUEHER.test(f) && !JETZT.test(f)) st = KRANK.test(f) ? 0 : 1; else if (KRANK.test(f) && st < 2) st = 0;
