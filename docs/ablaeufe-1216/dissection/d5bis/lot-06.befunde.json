@@ -835,7 +835,7 @@
    "id": "SCH.prognose.lohn",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:47",
    "text_de": "Keine Prognose auf Lohn-Bildschirmen.",
    "als_regler_de": "Gleicher Lohn-Deckel 0."
   },
@@ -851,7 +851,7 @@
    "id": "SCH.q1.glied6Frist",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:145",
+   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:148",
    "text_de": "faelligAm gibt fuer Glied 6 keine Frist: keine Soll-Faelligkeit aus der Lohn-Freigabe.",
    "als_regler_de": "Lohn-Deckel 0."
   },
@@ -867,7 +867,7 @@
    "id": "garde_medizinisch_anzahl",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:45",
    "text_de": "Bei medizinischen Dokumenten schreibt der Verlauf nur die Anzahl geschlossener Anforderungen, nie Typ oder Namen.",
    "als_regler_de": "Fester Datenschutz, kein Regler."
   },
@@ -875,7 +875,7 @@
    "id": "SCH.ziele.gesundheit",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:59",
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:61",
    "text_de": "Ziel lohn:au_3t ohne Quelle: Gesundheitsdaten werden vom Zwilling nicht gelesen.",
    "als_regler_de": "Fester Datenschutz."
   },
@@ -907,7 +907,7 @@
    "id": "lohn_band_prognose",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:47",
    "text_de": "Vorausblick-Prognose im Band auf Lohn-Bildschirmen aus.",
    "als_regler_de": "Lohn-Deckel 0."
   }

@@ -430,15 +430,15 @@
      "profil": "material"
     },
     {
-     "ablauf": "material_ablauf_verlust",
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
      "nr": 1,
-     "gesteId": "material.verlustMaEntscheiden",
+     "gesteId": "material.annahmeKorrigieren",
      "profil": "material"
     },
     {
-     "ablauf": "material_ablauf_verlust",
-     "nr": 2,
-     "gesteId": "material.verlustFeststellen",
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 5,
+     "gesteId": "material.stornoAufheben",
      "profil": "material"
     }
    ]
@@ -1544,21 +1544,21 @@
    "art": "geste",
    "nach": [
     {
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 6,
+     "gesteId": "material.bewegungMengeKorrigieren",
+     "profil": "material"
+    },
+    {
      "ablauf": "material_ablauf_rueckgabe_pruefung",
      "nr": 1,
      "gesteId": "material.rueckgabeEntscheiden",
      "profil": "material"
     },
     {
-     "ablauf": "material_ablauf_verlust",
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
      "nr": 1,
-     "gesteId": "material.verlustMaEntscheiden",
-     "profil": "material"
-    },
-    {
-     "ablauf": "material_ablauf_verlust",
-     "nr": 2,
-     "gesteId": "material.verlustFeststellen",
+     "gesteId": "material.annahmeKorrigieren",
      "profil": "material"
     }
    ]
@@ -2841,14 +2841,14 @@
     },
     {
      "ablauf": "d1_koordination_ziel_setzen_und_pruefen",
-     "nr": 9,
-     "gesteId": "koordination.zielAdressGlockenZurueckziehen",
+     "nr": 8,
+     "gesteId": "koordination.zielUrteilGlockeZurueckziehen",
      "profil": "teamleiter"
     },
     {
-     "ablauf": "d1_koordination_bericht_lesen_und_bearbeiten",
-     "nr": 2,
-     "gesteId": "koordination.berichtStatusSetzen",
+     "ablauf": "d1_koordination_ziel_setzen_und_pruefen",
+     "nr": 9,
+     "gesteId": "koordination.zielAdressGlockenZurueckziehen",
      "profil": "teamleiter"
     }
    ]
@@ -4325,6 +4325,12 @@
      "ablauf": "d1_bestaetigung_abwesenheit_konflikt",
      "nr": 1,
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
+     "profil": "einsatzleiter"
+    },
+    {
+     "ablauf": "d4_verwaltung_einsatz_freigabe",
+     "nr": 1,
+     "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "profil": "einsatzleiter"
     }
    ]
