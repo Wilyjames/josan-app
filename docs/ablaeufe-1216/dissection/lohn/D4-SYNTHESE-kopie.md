@@ -20,7 +20,7 @@ Il y a trois lecteurs, et un seul agit vraiment.
 1. **`src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27`.** Il appelle `autopilotDarf("verw", 4)`.
    - C'est la seule exécution autonome réelle de D4 : la demande d'une pièce qui arrive à échéance.
    - Elle ne tourne que dans un navigateur ouvert sur l'écran Dokumente, une fois par session.
-2. **`src/lib/assistent/wissen/vollHandeln.js:142-152`.** Josan lit le niveau de la ligne du catalogue jumeau.
+2. **`src/lib/assistent/wissen/vollHandeln.js:143-153`.** Josan lit le niveau de la ligne du catalogue jumeau.
    - Au niveau 4 et plus, il pose quand même `wartetAufJa: true` (l.152).
    - Les niveaux 4 et 5 sont donc « Regler ohne Wirkung, gelesen ohne Wirkung ».
 3. **`src/modules/autopilotPlanung/tauschAuto.js:23`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.

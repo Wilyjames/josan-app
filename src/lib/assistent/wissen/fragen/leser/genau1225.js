@@ -48,7 +48,7 @@ const NEU = [
 /** Zwei Häuser im selben Satz : nur sie, das billigere zuerst. */
 function vergleich(L, x) {
   const s = txt(x.f.roh || x.f.text).toLowerCase(), H = ((x.q.unterkunft || {}).liste || []).filter((u) => txt(u.name) && s.includes(txt(u.name).toLowerCase())); if (H.length < 2) return null; const a = L.leser({ ...x, q: { ...x.q, unterkunft: { ...x.q.unterkunft, liste: H } } }); if (!a || !Array.isArray(a.zeilen)) return a;
-  const preis = (t) => { const m = /([\d.]+,\d{2})\s*€\s*je Bett/u.exec(t); return m ? Number(m[1].replace(/\./gu, "").replace(",", ".")) : null; }, l = a.zeilen.map((z) => ({ z, n: txt(z.text).split(":")[0], p: preis(txt(z.text)) })).filter((e) => e.p != null).sort((p, q) => p.p - q.p), ohne = H.filter((u) => !l.some((e) => e.n === txt(u.name))).map((u) => txt(u.name));
+  const preis = (t) => { const m = /([\d.]+,\d{2})\s*€\s*je Bett/u.exec(t); return m ? Number(m[1].replace(/\./gu, "").replace(",", ".")) : null; }, l = a.zeilen.map((z) => ({ z, n: txt(z.text).split(":")[0], p: preis(txt(z.text)) })).filter((e) => e.p != null).sort((p, q) => p.p - q.p), ohne = H.filter((u) => !l.some((e) => e.n === txt(u.name)) && !/\d\s*€\s*je Bett/u.test(txt(a.kopf).split(`${txt(u.name)}:`)[1] || "")).map((u) => txt(u.name));
   return l.length < 2 ? { ...a, kopf: `${a.kopf}${ohne.length ? ` Für ${ohne.join(" und ")} sind keine Kosten oder keine Betten eingetragen.` : ""}`, ziel: UK } : { ...a, kopf: l[0].p === l[1].p ? `${l[0].n} und ${l[1].n} kosten gleich viel: ${euro(l[0].p)} je Bett und Nacht.` : `${l[0].n} ist billiger: ${euro(l[0].p)} je Bett und Nacht, ${l[1].n} ${euro(l[1].p)}.`, zeilen: l.map((e) => e.z) };
 }
 /** Legt die neuen Rechnungen vor die Leser, die es schon gibt ; Recht, Quellen und Titel bleiben ihre. */

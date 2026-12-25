@@ -738,32 +738,32 @@
   {
    "id": "projektierung.tech.repositoryDossierPorte",
    "appels": [
-    "src/modules/projektierung/repository.js:340",
-    "src/modules/projektierung/repository.js:348",
-    "src/modules/projektierung/repository.js:152"
+    "src/modules/projektierung/repository.js:349",
+    "src/modules/projektierung/repository.js:357",
+    "src/modules/projektierung/repository.js:153"
    ],
    "raison": "Porte speichern partagée (sSet dossier puis index, logEreignis Verlauf projektierung) ; le geste est chez l'appelant projektierung.dossierSpeichern (lot projektierung2, ProjektierungBereich.jsx:290). Garde torWache(\"plan\") repository.js:486-489, Vier-Augen repository.js:231, konflikt/nicht_frisch_gelesen."
   },
   {
    "id": "projektierung.tech.repositoryLoeschenPorte",
    "appels": [
-    "src/modules/projektierung/repository.js:384",
-    "src/modules/projektierung/repository.js:387"
+    "src/modules/projektierung/repository.js:393",
+    "src/modules/projektierung/repository.js:396"
    ],
    "raison": "Porte loeschen partagée (dossier vidé puis index) ; geste chez l'appelant projektierung.dossierLoeschen (lot projektierung2, ProjektierungBereich.jsx:716)."
   },
   {
    "id": "projektierung.tech.repositoryIndexPorte",
    "appels": [
-    "src/modules/projektierung/repository.js:414"
+    "src/modules/projektierung/repository.js:423"
    ],
    "raison": "Porte indexNeuAufbauen (réparation dérivée de l'index) ; appelée par la technique projektierung.tech.indexNeuAufbauen (lot projektierung2, ProjektierungBereich.jsx:720)."
   },
   {
    "id": "projektierung.tech.repositoryRegelwerkPorte",
    "appels": [
-    "src/modules/projektierung/repository.js:446",
-    "src/modules/projektierung/repository.js:471"
+    "src/modules/projektierung/repository.js:455",
+    "src/modules/projektierung/repository.js:480"
    ],
    "raison": "Portes regelwerkSpeichern / regelwerkZuruecksetzen (Hausregeln, KV) ; geste chez l'appelant projektierung.hausregelnAendern (lot projektierung2, ProjektierungBereich.jsx:729/743/750 et :734)."
   }
@@ -925,11 +925,11 @@
  "schutz": [
   {
    "was": "Vier-Augen : Planer prüft nicht selbst (planer_darf_nicht_pruefen)",
-   "beleg": "src/modules/projektierung/repository.js:231"
+   "beleg": "src/modules/projektierung/repository.js:240"
   },
   {
    "was": "Schreibrecht Plan an der Porte (torWache plan)",
-   "beleg": "src/modules/projektierung/repository.js:488"
+   "beleg": "src/modules/projektierung/repository.js:497"
   },
   {
    "was": "Ein belegtes Zusatz-Feld wird nie überschrieben (konflikt bleibt sichtbar)",

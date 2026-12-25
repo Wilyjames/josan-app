@@ -16,6 +16,8 @@ function arten(welt) {
 const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
 export function selbstKorrektur(roh, welt = null) {
   const q = txt(roh); if (!q || q.length > 400 || /\?\s*$/u.test(q)) return null; const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
+  const D = `\\d{1,2}(?:\\.\\s*(?:(?:${MONAT})(?!\\p{L})|\\d{1,2}(?:\\.(?:\\d{4})?|(?=$)))|\\.)?`, SP = `(${D})(\\s*(?:bis|-|–)\\s*(?:zum\\s+)?)(${D})`, neu = new RegExp(`^(?:vom\\s+)?${SP}(?=$|[\\s,])(?!\\s*(?:\\d|uhr))`, "iu").exec(rechts), alt = neu && [...links.matchAll(new RegExp(`(^|\\s)${SP}(?=$|[\\s,])(?!\\s*uhr)`, "giu"))].at(-1);   // « 3. bis 7. März, ne warte, 4. bis 8. » : beide Tage sind neu ; ein nicht genannter Monat bleibt
+  if (alt) { const tag = (n, a) => (/^\d{1,2}\.?$/u.test(n) ? n.replace(/\.$/u, "") + a.replace(/^\d+/u, "") : n); return `${links.slice(0, alt.index)}${alt[1]}${tag(neu[1], alt[2])}${alt[3]}${tag(neu[3], alt[4])}${links.slice(alt.index + alt[0].length)}${REST(rechts.slice(neu[0].length))}`.trim(); }
   const nurTag = /^(?:am\s+|den\s+|der\s+)?(\d{1,2})\.(?=$|[\s,])\s*(.*)$/iu.exec(rechts), datum = nurTag && +nurTag[1] < 32 && !new RegExp(`^(?:\\d|${MONAT})`, "iu").test(nurTag[2]) ? [...links.matchAll(new RegExp(`(^|\\s)\\d{1,2}(\\.\\s*(?:(?:${MONAT})(?!\\p{L})|\\d{1,2}\\.))`, "giu"))].at(-1) : null;   // S5 25.12 : « am 12. Januar, ne wart, am 13. » : der Monat bleibt
   if (datum) return `${links.slice(0, datum.index)}${datum[1]}${nurTag[1]}${datum[2]}${links.slice(datum.index + datum[0].length)}${nurTag[2] ? ` ${nurTag[2]}` : ""}`.trim();
   for (const [art, re, reL] of arten(welt)) {
