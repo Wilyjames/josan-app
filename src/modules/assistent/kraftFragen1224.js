@@ -24,7 +24,7 @@ export function zeitIm(satz, jetzt) {
   if (hat(s, "(?:letzte[nsm]?|vorige[nsm]?|vergangene[nsm]?)\\s+monats?")) return m === 1 ? monat(j - 1, 12) : monat(j, m - 1); if (hat(s, "(?:diese[nsm]?|den|laufende[nsm]?|aktuelle[nsm]?)\\s+monats?")) return monat(j, m);
   if (hat(s, "(?:letztes|voriges|vergangenes|letzten)\\s+jahr\\p{L}*")) return { von: `${j - 1}-01-01`, bis: `${j - 1}-12-31`, wort: `${j - 1}` }; if (hat(s, "(?:dies(?:es|em|er)?|das|im|heuer)\\s+jahr\\p{L}*|heuer|jährlich")) return { von: `${j}-01-01`, bis: h, wort: `${j}`, offen: true };
   const y = /(?:^|\s)(20\d{2})(?!\d)/u.exec(s); if (y && !/\d\.\d{1,2}\.20/.test(s)) return { von: `${y[1]}-01-01`, bis: +y[1] >= j ? h : `${y[1]}-12-31`, wort: y[1], offen: +y[1] >= j };
-  if (hat(s, "(?:diese|letzte|vorige)[rn]?\\s+woche")) { let mo2 = h; while (new Date(`${mo2}T12:00:00Z`).getUTCDay() !== 1) mo2 = berlinTagPlus(mo2, -1); return hat(s, "diese[rn]?\\s+woche") ? { von: mo2, bis: h, wort: "Diese Woche" } : { von: berlinTagPlus(mo2, -7), bis: berlinTagPlus(mo2, -1), wort: "Letzte Woche" }; }
+  if (hat(s, "(?:diese|letzte|vorige)[rn]?\\s+woche")) { let mo2 = h; while (mo2 && new Date(`${mo2}T12:00:00Z`).getUTCDay() !== 1) mo2 = berlinTagPlus(mo2, -1); return hat(s, "diese[rn]?\\s+woche") ? { von: mo2, bis: h, wort: "Diese Woche" } : { von: berlinTagPlus(mo2, -7), bis: berlinTagPlus(mo2, -1), wort: "Letzte Woche" }; }
   const t = tagVorbei(satz, jetzt); return t ? { von: t, bis: t, wort: anzeigeTag(t), tag: true } : null;
 }
 

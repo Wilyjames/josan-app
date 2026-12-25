@@ -1106,7 +1106,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
   // colonne doit pouvoir nommer CHAQUE position qui la remplit (clic → Herkunft).
   if (kp) {
     if (!zeile._herkunft) zeile._herkunft = [];
-    zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat,
+    zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat, ...(posten === "kfz" && kat === "frei" ? { kfz: true } : {}),   // « frei » eines Fahrzeugschadens : Posten Kfz
       label: kostenPositionLabel(kp), quelle: clean(kp.quelle) || (kp.eigen ? "eigene" : null),
       datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt), fahrzeug: (kp.fahrzeugAnteil && kp.fahrzeugAnteil.baustelle) ? kp.fahrzeugAnteil : null });   // EXT-01 : la part d'un véhicule dit son véhicule et ses jours (fuhrpark/kostenAnteil.js)
   }

@@ -117,6 +117,7 @@ describe("perf:zwilling_autonomie_lesen_1222", () => {
   }, 900000);
 
   it("③ migration rejouée ; l'inverse rend zwilling_autonomie_lesen de 20261214120800 et retire les fonctions neuves", async () => {
+    await W.exec(fs.readFileSync("supabase/rollback/20261224022300_regler_spur_und_stufe_1225_inverse.sql", "utf8"));   // 25.12. : 022300 lève l'ancien plafond de la paie dans ces deux lectures ; ici on juge le corps d'avant elle
     const corps = (f, name) => { const src = fs.readFileSync(f, "utf8"); const i = src.indexOf(`create or replace function public.${name}(`); const a = src.indexOf("$$", i) + 2; return src.slice(a, src.indexOf("$$", a)); };
     const prosrc = async (n) => (await q("select prosrc from pg_proc where proname = $1", [n]))[0]?.prosrc;
     const lesenAlt = corps("supabase/migrations/20261214120800_regler_schnell.sql", "zwilling_autonomie_lesen");

@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -88,8 +88,8 @@ async function lnLesen(o) {
   const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
   const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : []; if (liegt) offen.push(liegt === 1 ? "Eine Baustelle ist nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung." : `${liegt} Baustellen sind nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung.`);
-  if (!nur.length) return { halt: offen.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
   const frist = /\b(?:abgabe\s+)?(bis\s+(?:zum\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.)[^,.]*)/iu.exec(o.satz); if (frist) offen.push(`Die Frist (${txt(frist[1])}) steht nicht in der Anforderung. Sag sie den Leuten bitte dazu.`);   // S2 25.12
+  if (!nur.length) return { halt: offen.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
   return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}${(b.fehlt || []).length ? `; fehlt: ${b.fehlt.map((x) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`).join(", ")}` : ""}`])],
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur.map(({ fehlt: _f, ...b }) => b) }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
@@ -127,8 +127,14 @@ async function aufgabeLesen(o0) {
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
 /** « Verschieb das auf Freitag » : nur wenn « das » bekannt ist (lib/assistent/dasBezug1224.js). */
 const FRIST_DAS = new RegExp(`^(?:bitte\\s+)?(?:versch(?:ieb|ieben)|verleg|vertag)\\S*\\s+(?:das|es|sie|die|diese\\s+aufgabe|die\\s+aufgabe)\\s+(?:bitte\\s+)?auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
+/** « Verschieb eine Aufgabe » : erst welche, dann auf welchen Tag (A5 25.12, voll1224/aufgabeWahl1225.js). */
+async function fristWahl(o) {
+  const n = /^(?:bitte\s+)?versch(?:ieb|ieben)\S*\s+(?:die\s+|eine\s+)?aufgabe(?:\s+(\S.*?))?[\s.!]*$/iu.exec(o.satz); if (!n) return null; const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return null; const ich = o.kontext.drole, { istEndzustand } = await import("../koordination/logic.js"), { aufgabeWahl, aufgabeTag, aufgabeFremd } = await import("./voll1224/aufgabeWahl1225.js");
+  const wort = klein(txt(n[1]).replace(/["„“”»«]/gu, "")), l = todos.filter((t) => t && !istEndzustand(t) && (t.zugewiesenVon ? t.zugewiesenVon === ich : t.besitzerRolle === ich)), da = wort ? l.filter((t) => klein(t.titel).includes(wort)) : l, genau = da.filter((t) => klein(t.titel) === wort), eins = genau.length === 1 ? genau : da;
+  const weiter = wort && eins.length === 1 ? aufgabeTag(eins[0].titel, eins[0].deadline ? berlinTag(new Date(eins[0].deadline)) : null, o.jetzt) : wort && !eins.length ? null : l.length ? aufgabeWahl(eins.map((t) => t.titel), "verschieben") : aufgabeFremd(); return weiter ? { halt: "Welche Aufgabe, und auf welchen Tag?", zeilen: [], weiter } : null;
+}
 async function fristLesen(o) {
-  const m = FRIST.exec(o.satz); if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
+  const m = FRIST.exec(o.satz); if (!m) { const w = await fristWahl(o); if (w) return w; } if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
   const wort = klein(m[1].replace(/["„“”»«]/gu, "")); const bis = tagLesen(m[2], o.jetzt); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
   const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return { halt: "Die Aufgaben sind nicht gelesen. Es wird nichts geändert." };
   const ich = o.kontext.drole; const { istEndzustand } = await import("../koordination/logic.js");
@@ -287,8 +293,9 @@ function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\b(?:kw|woche
 /** COORD 25.12 : « ⇢g:<Karte> <gesagter Satz> » — der trainierte Leser nennt die Karte, sie liest den gesagten Satz selbst. Kein Umweg über eine Wendung, die eine Regel kennt ; Rechte, Kartenwache und « Ja » bleiben davor. */
 const DIREKT = /^\s*⇢g:(\S+)\s+(\S[\s\S]*)$/u;
 export const direktKennt = (id) => GESTEN.some((x) => x.id === id) || MA_GESTEN.some((x) => x.id === id);
-function direktBefehl(id, gesagt, { welt, kontext, jetzt }) {
-  if (!kontext.drole) return welt && welt.ma ? maBefehl(gesagt, { welt, id }, { STUFE, VERLAUF }) : null;
+function direktBefehl(id0, gesagt, { welt, kontext, jetzt }) {
+  const da = richtigRum(id0, gesagt), id = da !== id0 && direktKennt(da) ? da : id0;   // S5 25.12 : « Rückgabe Schutzbrille » ist nie die Ausgabe (voll1224/gegenteil1225.js)
+  if (!kontext.drole) return welt && welt.ma ? maBefehl(werteKlar(gesagt, { jetzt, welt }), { welt, id }, { STUFE, VERLAUF }) : null;
   const g = GESTEN.find((x) => x.id === id); if (!g) return null; const satz = ohneSchlusspunkt(datumZahlen(werteKlar(schriftdeutsch(gesagt, jetzt), { jetzt, welt }))); let menue = []; try { menue = ansichtenVon(kontext.drole) || []; } catch { /* kein Menü */ }
   return gestenKarte(g, { satz, roh: gesagt, welt, kontext, menue });
 }

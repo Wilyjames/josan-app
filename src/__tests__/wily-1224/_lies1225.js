@@ -57,7 +57,7 @@ export function lies(satz, drole, tiefe = 0, vomLeser = false) {
 }
 /** Die Karte, wie sie auf dem Schirm steht : zu Ende gelesen und durch die Wache der App (`nachLesen`, AssistentFrage.jsx). → { b, wache : die Wache hat sie zurückgehalten und fragt, text } */
 export async function karteFertig(r, roh) {
-  if (!r || r.art !== "karte" || !r.b) return null; const o = { ...r.W, lesen: { rsPause: 0 } }; let b = r.b;
+  if (!r || r.art !== "karte" || !r.b) return null; const fuhr = async () => ((r.W.welt || {}).wissen || {}).r_fuhrpark || { fahrzeuge: [] }, o = { ...r.W, lesen: { rsPause: 0, rsFuhrpark: fuhr, fuhrpark: fuhr } }; let b = r.b;
   try { b = b.zusammen ? await zusammenLesen(b, { ...r.W, tueren: TUEREN }) : b.buero ? await bueroLesen(b, o) : b.gruppe ? await empfaengerLesen(b, { ...r.W, tueren: TUEREN }) : b; } catch { b = r.b; }
   const g = gewacht([r.q, null, String(roh).trim() !== r.q ? String(roh).trim() : null, null], b || r.b, r.W); return { b: g, wache: !!(g.antwort && !(b || {}).antwort), halt: ((g.pruefungen || []).find((p) => p && p.art === "halt") || {}).text || null, text: kartenText(g) };
 }

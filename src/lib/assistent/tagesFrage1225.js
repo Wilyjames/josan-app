@@ -9,7 +9,7 @@ const MONAT = new Map(MONATE.flatMap((l, i) => l.map((m) => [m, i + 1]))), M = [
 const EINER = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
 const TAGWORT = new Map([["erste", 1], ["zweite", 2], ["dritte", 3], ["vierte", 4], ["fünfte", 5], ["sechste", 6], ["siebte", 7], ["siebente", 7], ["achte", 8], ["neunte", 9], ["zehnte", 10], ["elfte", 11], ["zwölfte", 12], ["dreizehnte", 13], ["vierzehnte", 14], ["fünfzehnte", 15], ["sechzehnte", 16], ["siebzehnte", 17], ["achtzehnte", 18], ["neunzehnte", 19], ["zwanzigste", 20], ["dreißigste", 30], ["dreissigste", 30], ["einunddreißigste", 31], ["einunddreissigste", 31], ...EINER.slice(1).map((e, i) => [`${e}undzwanzigste`, 21 + i])]);
 const TW = [...TAGWORT.keys()].sort((a, b) => b.length - a.length).join("|");
-const VOR = "(?:(?:am|den|der|dem|für den|für|vom|zum|an|le|on the|on|the|du)\\s+)*(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)[ ,]+(?:(?:den|dem|der)\\s+)?)?", E = "(?![\\p{L}\\d])", A = "(?:^|[^\\p{L}\\d])";
+const VOR = "(?:(?:am|den|der|dem|für den|für|vom|zum|an|le|on the|on|the|du)\\s+)*(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)[ ,]+(?:(?:den|dem|der)\\s+)?)?", E = "(?![\\p{L}\\d])", A = "(?:^|[^\\p{L}\\d])";   // ohne Rückblick (« lookbehind ») : ältere iPhones kennen ihn nicht
 const DATUM = [
   [new RegExp(`${A}${VOR}(\\d{1,2})\\s*\\.\\s*(\\d{1,2})\\s*\\.?\\s*(\\d{4}|\\d{2})?${E}`, "iu"), (m) => [+m[1], +m[2], m[3]]],
   [new RegExp(`${A}${VOR}(\\d{1,2})\\s*(?:\\.|te[nr]?|ste[nr]?|th|er)?\\s*(${M})\\.?(?:\\s+(\\d{4}))?${E}`, "iu"), (m) => [+m[1], MONAT.get(m[2].toLowerCase()), m[3]]],
@@ -33,7 +33,7 @@ export function tagImSatz(satz, jetzt = new Date()) {
     if (!echt(jahr, mo, t)) continue;
     return { zeit: `am ${zwei(t)}.${zwei(mo)}.${jahr}`, rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
   }
-  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}\d]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
+  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
   return { zeit: z.toLowerCase(), rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
 }
 
