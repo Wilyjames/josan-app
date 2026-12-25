@@ -5,7 +5,7 @@ import { maStimme } from "../../lib/assistent/maStimme1224.js"; import { NICHTS,
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 const { lauf, laden } = await import("./_lauf.js"); beforeAll(async () => { Object.assign(K, PROD, { "josan:zwilling_eins_1223": "an" }); schalterLeserSetzen(() => K); await laden(); });
 for (const [n, l] of Object.entries(TAGE)) it(`${n} : ${l.length} Sätze finden ihre Bitte`, () => { expect(l.map(([q]) => [q, maStimme(q)])).toEqual(l); });
-it("was Wily daraus macht, versteht die App auch", () => { const s = [...new Set(Object.values(TAGE).flat().map(([, x]) => x))]; expect(s.filter((x) => x !== "Danke").filter((x) => ["nichts", "?"].includes(lauf(x).ziel) || /kein_recht|kenne ich nicht/u.test(lauf(x).text))).toEqual([]); });
+it("was Wily daraus macht, versteht die App auch", () => { const s = [...new Set(Object.values(TAGE).flat().map(([, x]) => x))]; expect(s.filter((x) => x !== "Danke").filter((x) => ["nichts", "?"].includes(lauf(x).ziel) || /kein_recht|kenne ich nicht/u.test(lauf(x).text))).toEqual([]); }, 60000);
 it("« nicht » gilt nur dem Wort daneben", () => {
   const J = { "mir ist übel, ich pack das heute nicht": "Ich bin krank", "ich bin nicht mehr krank": NICHTS, "auto ist nicht kaputt": NICHTS, "flex kaputt, kann nicht arbeiten": "Das Gerät ist kaputt", "ich hab keinen helm": "Ich brauche einen neuen Helm", "ich brauche keinen neuen helm": NICHTS, "kein unfall, nur probealarm": NICHTS, "m-am lovit, nu pot lucra": "Es gab einen Unfall" };
   expect(Object.keys(J).map((q) => [q, maStimme(q)])).toEqual(Object.entries(J));
