@@ -8575,7 +8575,7 @@
     "src/modules/projekte/repository.js:555",
     "src/modules/projekte/repository.js:567",
     "src/modules/projekte/repository.js:569",
-    "src/modules/projekte/repository.js:292"
+    "src/modules/projekte/repository.js:293"
    ],
    "ecrit": [
     {
@@ -27160,7 +27160,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "src/modules/projekte/repository.js:292 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
+   "text": "src/modules/projekte/repository.js:293 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
   },
   {
    "lot": "projektierung2",
