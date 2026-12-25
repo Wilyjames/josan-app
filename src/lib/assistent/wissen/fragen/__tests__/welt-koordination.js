@@ -18,4 +18,9 @@ export const kooListe = () => ({
     { id: "z4", titel: "Letzte Woche", periode: "woche", datum: "2026-12-07", status: "verfehlt" },
   ],
 });
-export const quellen = () => ({ kooListe: kooListe(), gfWartet: [] });   // Z0 24.12 (Recht 8) : die Liste des Servers für den Teamleiter, hier leer
+const tb = (name, offeneTage) => ({ name, offen: offeneTage.length, offeneTage });   // Z1 25.12 : die Form, die koordination.js#tagesberichte aus teamKennzahlen baut
+export const tagesberichte = (personen = [tb("Muster Büro", ["2026-12-14", "2026-12-16"]), tb("Beispiel Leitung", ["2026-12-16"]), tb("Probe Lohn", [])], soll = 6) => { const offen = personen.reduce((n, p) => n + p.offen, 0), heuteOffen = personen.filter((p) => p.offeneTage.includes("2026-12-16")).length; return { personen, gesamt: { offen, heuteOffen, soll, erfasst: soll - offen + heuteOffen, quote: soll ? (soll - offen + heuteOffen) / soll : null } }; };
+const Z = (art, wer = "") => ({ art, wer }), TAGE = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"];
+export const vertretungsplan = (material = {}) => ({ tage: TAGE, funktionen: [{ name: "Einsatzleitung", zellen: Object.fromEntries(TAGE.map((d) => [d, Z("gehalten", "Muster Büro")])) }, { name: "Material", zellen: { ...Object.fromEntries(TAGE.map((d) => [d, Z("gehalten", "Beispiel Leitung")])), "2026-12-16": Z("vertreten", "Probe Lohn"), "2026-12-17": Z("ungedeckt"), ...material } }] });
+export const netzAblaeufe = () => ({ laufen: [{ name: "Urlaub", anlass: "Muster", fertig: 1, gesamt: 3, schritt: "Ersatz suchen", bei: "Einsatzleitung" }], wartet: ["Urlaub: „Lohn informieren“ wartet auf die Weitergabe."], selbst: 4, komm: 2, kommWartet: 1 });
+export const quellen = () => ({ kooListe: kooListe(), tagesberichte: tagesberichte(), vertretungsplan: vertretungsplan(), netzAblaeufe: netzAblaeufe(), gfWartet: [] });   // Z0 24.12 (Recht 8) : die Liste des Servers für den Teamleiter, hier leer
