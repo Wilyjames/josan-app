@@ -1,7 +1,7 @@
 // ============================================================
 //  DAS DOSSIER, ZEHN PROBEN (Z4, 25.12.2026). Auftrag : reprise/plan-1217, compte4/reprise-1224/DOSSIER-SMART-1225.md, Schalter zwilling:dossier_1225.
 //  Spielt die echten Knöpfe in der montierten App (Bank, erfundene Welt) und liest danach die Basis. Nichts geht nach draussen.
-//    BANK_TMP=<ordner> node scripts/dossier-1225/zehn.mjs --dist <dist> --karte <karte.tsv> --aus <bilder> [--alt <alte Stadtseite>] [--breite 1440,390] [--nur 1,8]
+//    BANK_TMP=<ordner> node scripts/dossier-1225/zehn.mjs --dist <dist> --karte <karte.tsv> --aus <bilder> [--alt <alte Stadtseite>] [--breite 1440,390] [--nur 1,8] [--vertrag : nur der Vertrag, ohne Bank]
 //  Jede Probe hat eine eigene Bank. Ergebnis : eine Zeile je Punkt (gut / ROT), ein Bild je Station, <aus>/ergebnis.json.
 //  Woran eine Probe das Dossier erkennt : an seiner Form im sessionStorage (dinge + schritteAus + modus), nie an einem Namen im Code ; an den Worten des Auftrags auf dem Schirm.
 // ============================================================
@@ -106,9 +106,21 @@ const PROBEN = [
 async function vertrag(pr) {
   let D; try { D = await import("../../src/lib/zwilling/dossier1225.js"); } catch (e) { pr(false, "src/lib/zwilling/dossier1225.js lädt", String(e.code || e.message).slice(0, 80)); return; }
   for (const f of ["dossierOeffnen", "dossierWahl", "dossierPruefen", "dossierZurueck"]) pr(typeof D[f] === "function", `${f} ist da`);
+  const T = "2026-12-26", ding = (id, mehr = {}) => ({ id, name: "Probe Nord", tag: T, von: "07:00", bis: "15:00", funktion: "100 SI", ...mehr }), neu = (mehr = {}) => ({ art: "person", titel: "Probe", ort: "Probe Nord", dinge: [ding("schicht:1-5"), ding("schicht:1-6")], planFassung: "7", gelesenAm: "2026-12-25T08:00:00Z", modus: "jetzt", zurueck: { view: "assistent", reiter: "smart", filter: { art: "person" }, scroll: 140 }, ...mehr });
+  try {
+    const d = D.dossierOeffnen(neu()), w = D.dossierWahl(d, { nur: ["schicht:1-5"], schritt: { bett: false }, variante: "B" }), z = D.dossierZurueck(w), noch = D.dossierOeffnen(neu(), w);
+    pr(z.view === "assistent" && z.reiter === "smart" && z.scroll === 140 && z.filter.art === "person" && JSON.stringify(z.auswahl) === '["schicht:1-5"]', "1 · zurück : Ort, Filter, Stelle und Auswahl"); pr(JSON.stringify(w.schritteAus) === '["bett"]' && JSON.stringify(noch.schritteAus) === '["bett"]' && noch.variante === "B" && gewaehlt(noch) === '["schicht:1-5"]', "2 · der weggelassene Schritt überlebt das neue Öffnen");
+    pr(D.dossierPruefen(d, null) === null, "4 · Quelle nicht gelesen : keine Antwort, nie « gleich »"); pr(D.dossierOeffnen(neu({ dinge: [ding("schicht:1-5"), ding("schicht:1-5", { grund: "zweiter Grund" })] })).dinge.length === 1, "5 · zwei Gründe, ein Dienst"); pr(!/Probe|Nord/u.test(d.id), "6 · kein Name in der Kennung");
+    pr(D.dossierPruefen(d, { planFassung: "8" }) === "geaendert", "7 · andere Fassung : geändert"); pr(D.dossierPruefen(d, { planFassung: "7", dinge: [ding("schicht:1-5", { von: "09:00" }), ding("schicht:1-6")] }) === "geaendert", "7 · andere Uhrzeit : geändert"); pr(D.dossierPruefen(d, { planFassung: "8", dinge: [] }) === "weg", "7 · nichts mehr offen : weg"); pr(D.dossierPruefen(d, { planFassung: "7", dinge: [ding("schicht:1-5"), ding("schicht:1-6")] }) === "gleich", "7 · unverändert : gleich");
+    if (typeof D.dossierBeweis === "function" && typeof D.dossierStand === "function") {
+      const am = "2026-12-25T13:05:00Z", b = (stand, x) => ({ ding: x, stand, am, quelle: "Wochenplan" }), beide = ["schicht:1-5", "schicht:1-6"]; pr(D.dossierStand(D.dossierBeweis(d, [b("geprueft", beide[0])])) !== "geprueft", "9 · die Hälfte gelesen ist nicht fertig"); pr(D.dossierStand(D.dossierBeweis(d, [b("geprueft", beide[0]), b("nicht_gelesen", beide[1])])) === "unbekannt", "9 · nicht gelesen ist kein Erfolg");
+      const zu = D.dossierBeweis(d, beide.map((x) => b("geprueft", x))); pr(D.dossierStand(zu) === "geprueft", "10 · alles nachgelesen : geprüft"); const wieder = D.dossierOeffnen(neu({ planFassung: "9", gelesenAm: "2026-12-26T06:00:00Z" }), zu); pr(D.dossierStand(wieder) !== "geprueft", "10 · dasselbe Problem kommt später wieder : nicht mehr « geprüft »", D.dossierStand(wieder));
+    } else pr(false, "10 · Beweis und Stand sind da");
+  } catch (e) { pr(false, "der Vertrag läuft durch", String(e.message).slice(0, 160)); }
 }
 
-const alles = []; { const l = []; await vertrag((ok, was, da = "") => l.push({ ok: !!ok, was, da: String(da || "") })); alles.push({ nr: 0, titel: "Der Vertrag", wer: "SMART-1", breite: 0, l }); }
+const alles = []; { const l = []; await vertrag((ok, was, da = "") => l.push({ ok: !!ok, was, da: String(da || "") })); alles.push({ nr: 0, titel: "Der Vertrag", wer: "SMART-1", breite: 0, l }); console.log(`\n0. Der Vertrag · ${l.filter((x) => x.ok).length}/${l.length} · SMART-1`); for (const x of l) console.log(`   ${x.ok ? "gut" : "ROT"}  ${x.was}${x.da ? ` — ${x.da}` : ""}`); }
+if (process.argv.includes("--vertrag")) process.exit(alles[0].l.every((x) => x.ok) ? 0 : 1);
 for (const breite of BREITEN) for (const P of PROBEN.filter((x) => !NUR.length || NUR.includes(x.nr))) {
   const l = [], pr = (ok, was, da = "") => l.push({ ok: !!ok, was, da: String(da || "") }); let bank = null;
   try {
@@ -117,4 +129,4 @@ for (const breite of BREITEN) for (const P of PROBEN.filter((x) => !NUR.length |
   } catch (e) { pr(false, "die Probe läuft durch", String(e.message).slice(0, 200)); } finally { if (bank) await bank.zu().catch(() => {}); }
   alles.push({ nr: P.nr, titel: P.titel, wer: P.wer, breite, l }); console.log(`\n${P.nr}. ${P.titel} · ${breite} · ${l.filter((x) => x.ok).length}/${l.length} · ${P.wer}`); for (const x of l) console.log(`   ${x.ok ? "gut" : "ROT"}  ${x.was}${x.da ? ` — ${x.da}` : ""}`);
 }
-fs.writeFileSync(path.join(AUS, "ergebnis.json"), JSON.stringify(alles, null, 1)); const rot = alles.filter((x) => x.l.some((y) => !y.ok)); console.log(`\nVertrag : ${alles[0].l.every((x) => x.ok) ? "da" : "fehlt"} · Proben ganz gut : ${alles.length - 1 - rot.filter((x) => x.nr).length} von ${alles.length - 1}`); process.exit(rot.length ? 1 : 0);
+fs.writeFileSync(path.join(AUS, "ergebnis.json"), JSON.stringify(alles, null, 1)); const rot = alles.filter((x) => x.l.some((y) => !y.ok)); console.log(`\nVertrag : ${alles[0].l.every((x) => x.ok) ? "ganz gut" : "ROT"} · Proben ganz gut : ${alles.length - 1 - rot.filter((x) => x.nr).length} von ${alles.length - 1}`); process.exit(rot.length ? 1 : 0);
