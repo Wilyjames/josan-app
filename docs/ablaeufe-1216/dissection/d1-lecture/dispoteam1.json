@@ -413,7 +413,7 @@
   "src/modules/dispoteam/components/DispoGruppe.jsx:79 — audioSenden ne vérifie ni ne pose le verrou `busy` : un envoi audio et un envoi texte peuvent partir en parallèle avec la même citation `zitat`.",
   "src/modules/dispoteam/components/DispoTeamPanel.jsx:482 — « Als Aufgabe übernehmen » : todoSpeichern (l. 482) puis aufgabeVermerken (l. 483) sans transaction ni id stable ; si la seconde écriture échoue, le bouton reste affiché et un nouveau clic crée une tâche Koordination en double.",
   "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode).",
-  "src/modules/dispoteam/gruppeSpeicher.js:38 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération).",
+  "src/modules/dispoteam/gruppeSpeicher.js:40 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération).",
   "src/modules/dispoteam/komm/KommRubriken.jsx:199 — la ligne de profil des Einstellungen affiche en dur « Verfügbar », même quand l'utilisateur a posé un statut (incohérent avec ProfilPanel/Info).",
   "src/modules/dispoteam/komm/AnfragenTeam.jsx:41 — ARTEN[z.art].einzeln sans garde : une ligne de useAnfragen avec un art inconnu fait planter toute la rubrique Anfragen (idem l. 58, 61)."
  ]

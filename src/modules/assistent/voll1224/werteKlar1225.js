@@ -52,7 +52,7 @@ function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i
 /** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
 function ortZusammen(s, orte) {
   const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
-  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].map((x) => x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
+  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].map((c) => c.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
   return neu;
 }
 export function ortKlar(s0, welt) {
@@ -80,11 +80,11 @@ export function ganzeWoerter(s, welt = null) {
 const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+(?:bei|beim)\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
 const ZAHLW = "(?:\\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)", ORDW = "(?:\\d{1,2}\\.?|(?:ers|zwei|drit|vier|fünf|sechs|sieb|ach|neun|zehn|elf|zwölf|(?:drei|vier|fünf|sech|sieb|acht|neun)zehn)ten)", DOCH = "(?:(?:äh|ähm|nein|nee|ne|quatsch|halt|sorry|ach|doch)[ ,]+)*(?:nein|nee|quatsch|sorry)[ ,]+(?:(?:äh|ähm|ich mein(?:e|te)?|doch)[ ,]+)*";
-const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten wagen|klein wagen|kw|kalenderwoche|projekt|haus))\\s+(${ZAHLW})[ ,]+${DOCH}\\1\\s+(${ZAHLW})(?![\\p{L}\\d])`, "giu"), KORR_ORD = new RegExp(`(am |zum |vom |den |dem )${ORDW}[ ,]+${DOCH}(?:am |zum |vom |den |dem )?(${ORDW})(?= )`, "giu");
+const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten wagen|klein wagen|kw|kalenderwoche|projekt|haus))\\s+(${ZAHLW})[ ,]+${DOCH}\\1\\s+(${ZAHLW})(?![\\p{L}\\d])`, "giu"), KORR_ORD2 = new RegExp(`(am |zum |vom )${ORDW}[ ,]+(?:äh|ähm|hm|ach)[ ,]+(?:am |zum |vom )(${ORDW})(?= )`, "giu"), KORR_ORD = new RegExp(`(am |zum |vom |den |dem )${ORDW}[ ,]+${DOCH}(?:am |zum |vom |den |dem )?(${ORDW})(?= )`, "giu");
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
   if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q); s = ganzeWoerter(s, welt);
-  s = s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`);   // Z0 25.12 : « Kunde zwei äh nein Kunde drei », « am dritten nein am vierten Januar » : das Zweite gilt
+  s = s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`).replace(KORR_ORD2, (_, a, b) => `${a}${b}`);   // Z0 25.12 : « Kunde zwei äh nein Kunde drei », « am dritten nein am vierten Januar » : das Zweite gilt
   for (const [z, re] of TAGE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === klein(z) ? m : wie(z, m, v)));
   for (const [z, re] of HEUTE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === z ? m : v + z)); s = s.replace(MORGE, (m, v, i) => (AM_MORGE.test(s.slice(0, i) + v) ? m : `${v}morgen`));
   s = s.replace(/(kasten|klein)\s+wagen(?=\s+\d)/giu, (_, a) => `${a[0].toUpperCase()}${a.slice(1).toLowerCase()}wagen`).replace(WAGEN_ZAHL, (m, v, a, l, n) => { if (BRIEF.test(q)) return m; const t = ART.find(([re]) => re.test(a)), z = ZAHL[n.toLowerCase()] || n, name = t ? t[1] : a; const neu = `${v}${name[0].toUpperCase()}${name.slice(1).toLowerCase()} ${z}`; return klein(neu) === klein(m) ? m : neu; });

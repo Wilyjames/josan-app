@@ -5714,7 +5714,7 @@
      "cible": "state:sakrakanal messages (sSet kanalRepository.js:117)"
     }
    ],
-   "ecran": "SakraKanal src/modules/ln/components/SakraKanal.jsx:37 (aussi maTeamB1/useTeamMaChats.js:42, MaTeamUnterSchirm.jsx:103)",
+   "ecran": "SakraKanal src/modules/ln/components/SakraKanal.jsx:40 (aussi maTeamB1/useTeamMaChats.js:42, MaTeamUnterSchirm.jsx:103)",
    "bouton": "« Senden »",
    "droit": "src/modules/ln/kanalRepository.js:209 torWache('sakra') → src/lib/roles.js:1564 (sakra : master, chefin, teamleiter, einsatzleiter, lnb) ; mitarbeiter (Sakra) passe la garde (src/lib/torwache.js:77)",
    "ereignis": {
@@ -5887,7 +5887,7 @@
      "cible": "state:sakrakanal message zurueckgenommen"
     }
    ],
-   "ecran": "SakraKanal src/modules/ln/components/SakraKanal.jsx:37 (frage Grund)",
+   "ecran": "SakraKanal src/modules/ln/components/SakraKanal.jsx:40 (frage Grund)",
    "bouton": "« Zurücknehmen » + Grund",
    "droit": "src/modules/ln/kanalRepository.js:209 torWache('sakra') → src/lib/roles.js:1564 (sakra : master, chefin, teamleiter, einsatzleiter, lnb) ; auteur seul + 30 min + clé komm:zuruecknehmen (kanalRepository.js:135-142)",
    "ereignis": {
