@@ -415,7 +415,7 @@
    {
     "lot": "projekte1",
     "text": "La réponse du client à un Nachtrag n'est détectée nulle part : le circuit s'arrête à « eingereicht » jusqu'à une saisie humaine.",
-    "ou": "src/modules/projekte/repository.js:736"
+    "ou": "src/modules/projekte/repository.js:738"
    },
    {
     "lot": "projekte2",
@@ -423,7 +423,7 @@
    },
    {
     "lot": "projekte2",
-    "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:216-222, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+    "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:220-226, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
    },
    {
     "lot": "projekte2",

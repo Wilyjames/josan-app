@@ -9,7 +9,7 @@
 export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["tagesbericht"]],
-  "app:stammdaten": [["abschluss"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["material"],["notifications"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
+  "app:stammdaten": [["abschluss"],["akten"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["material"],["notifications"],["planungsfaelle"],["projekte"],["projektierung"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "app:uk-bedarf:geo-extern": [["unterkunft"]],
   "backup:excel-import:latest": [["projekte"]],
   "chat:abteilung_gesten_eigene": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],

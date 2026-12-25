@@ -8,7 +8,7 @@ import { obj, mehrzahl } from "./_form.js";
 
 /** `ziel` : { geh } un lieu de la ville, { frage } une question de la barre, { teil } une partie de ce lieu-ci, { schirm } un écran de l'app. */
 export const MOTOREN = Object.freeze([
-  { id: "ziel", name: "Vom Ziel her rechnen", macht: "Du nennst das Ergebnis. Der Zwilling sucht den Weg dorthin.", schluessel: ["planspiel:konzept_inverse_1221"], ziel: { teil: '.pki [data-teil="8-1"]' }, knopf: "Ziel wählen" },
+  { id: "ziel", name: "Vom Ziel zum Plan", macht: "Du nennst das Ergebnis. Der Zwilling sucht den Weg dorthin.", schluessel: ["planspiel:konzept_inverse_1221"], ziel: { teil: '.pki [data-teil="8-1"]' }, knopf: "Ziel wählen" },
   { id: "geht", name: "Geht das überhaupt?", macht: "Prüft je Baustelle, ob Personen und Nachweise reichen.", schluessel: ["planspiel:machbarkeit_1221"], ziel: { frage: "baustellen" }, knopf: "Baustellen prüfen" },
   { id: "folgen", name: "Was folgt daraus?", macht: "Zeigt, wen ein Ereignis betrifft und was danach kommt.", schluessel: ["concept:v2_propagation_1216"], ziel: { frage: "laeuft" }, knopf: "Folgen ansehen" },
   { id: "plan", name: "Der beste Plan", macht: "Vergleicht drei Pläne für eine Krise und nennt den besten.", schluessel: ["planspiel:konzept_krise_1221"], ziel: { geh: "rk.stoerung", dann: "[data-planspiel-krise-1221]" }, knopf: "Pläne vergleichen" },

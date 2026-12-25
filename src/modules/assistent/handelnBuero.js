@@ -280,8 +280,8 @@ function bueroFuerMa(satz) {
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** « … aus dem Plan. » se lit comme « … aus dem Plan » ; le point d'une date (« am 28.12. ») et la fin d'un texte après « : » restent. */
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
-/** « Kopier die KW 52 nach KW 53 » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
-function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\bkw\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), da = w && wocheFinden(welt, { kw: n.length > 1 ? n[1] : -1 }), i = (x) => Date.parse(String(x.monday)) / 864e5; return da && da !== w && Math.abs(i(da) - i(w) - 7) < 0.2 ? kwVon(da) : null; }
+/** « Kopier die KW 52 nach KW 53 », « Kopiere die Woche 52 auf die nächste » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
+function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\b(?:kw|woche)\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), i = (x) => Date.parse(String(x && x.monday)) / 864e5, da = w && ((welt && welt.data && welt.data.weeks) || []).find((x) => Math.abs(i(x) - i(w) - 7) < 0.2); return da && (n.length < 2 || n[1] === Number(kwVon(da))) ? kwVon(da) : null; }
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui

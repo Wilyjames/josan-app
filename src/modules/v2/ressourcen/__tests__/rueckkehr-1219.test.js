@@ -76,7 +76,7 @@ describe("concept 16.6 — clé concept:v2_ressource_rueckkehr_1219 AUS = app id
     const HIER = dirname(fileURLToPath(import.meta.url));
     const SRC = join(HIER, "../../../..");
     const alle = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory()
-      ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
+      ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/^[^.].*\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
     // 23.12 (13227919b58) : modules/pwa/rueckkehr.js (revenir au même endroit après une mise à jour) porte le même nom par hasard, ce n'est pas ce moteur
     // 23.12 : zwillingNeu/mein/rueckkehr.js (revenir à la carte où l'on était) aussi. On lit donc le CHEMIN de l'import, plus seulement le nom : tout import, statique ou dynamique, qui mène au moteur compte.
     const MOTOR = join(SRC, "modules/v2/ressourcen/rueckkehr.js");
