@@ -12,6 +12,8 @@ import { ausfuehren, kannZurueck, machbarLesen, wahlLesen, werJetzt, wissenLesen
 import { beweisStarten, dossierAn } from "../../../lib/zwilling/loesen/beweis-lauf.js";
 import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
+import { relaisLesen, relaisSatz, schonMit } from "../../../lib/zwilling/loesen/relais.js";
+import { mitGemeint } from "../../../lib/zwilling/loesen/meldung.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
@@ -25,7 +27,7 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const GEZEIGT = new Map();   // ursache → les choses dont la page montre les boutons
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
@@ -50,8 +52,8 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-lesen") {
       GEZEIGT.set(ursache, dinge);
       let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen();
-      const [schon] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
-      return Object.keys(schon).length ? m("loesung-schon", { ursache, schon }) : undefined;
+      const [mal, liegt] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}).then(() => relais(ursache, mitGemeint(ursache, dinge), w)), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
+      const schon = schonMit(mal, liegt), satz = relaisSatz(liegt, dinge.length); return Object.keys(schon).length ? m("loesung-schon", { ursache, schon, ...(satz ? { satz } : {}) }) : undefined;   // V7 : wo das Dossier gerade liegt
     }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
