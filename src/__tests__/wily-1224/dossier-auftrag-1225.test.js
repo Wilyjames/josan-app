@@ -1,5 +1,5 @@
 // S2 25.12 — die kurzen Aufträge zum offenen Dossier : « nimm B », « nur Samstag », « mach das », « zurück ». Erfundene Welt.
-import { it, expect, vi, beforeAll, afterAll } from "vitest";
+import { describe, expect, it, test, beforeEach, afterEach, vi } from "vitest";
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
 const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js"); const { fertige, wilyBeginnt, dossierWort, dossierFrage, fragtDossier, dossierInHand } = await import("../../modules/assistent/dossierGespraech1225.js"), { beginnt, heuteNichtMehr } = await import("../../modules/assistent/wilyBeginnt1225.js"), { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { dossierOeffnen } = await import("../../lib/zwilling/dossier1225.js");
