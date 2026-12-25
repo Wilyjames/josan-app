@@ -33,7 +33,7 @@ for (const [skript, ...rest] of SCHRITTE) {
   console.log(`${skript} : ${(skript.includes("zeilen-nachziehen") ? zeilen[0] : zeilen[zeilen.length - 1]).trim().slice(0, 160)}`);
 }
 // Une liste où seule l'heure de sa génération a bougé reste celle du dernier commit : sinon chaque réunion de deux branches est un conflit.
-const ohneZeit = (s) => s.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/g, "");
+const ohneZeit = (s) => s.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z|Compile le \d{4}-\d{2}-\d{2} \d{2}:\d{2}/g, "");
 for (const f of execFileSync("git", ["diff", "--name-only"], { encoding: "utf8" }).trim().split("\n").filter(Boolean)) {
   const alt = execFileSync("git", ["show", `HEAD:./${f}`], { encoding: "utf8", maxBuffer: 1 << 28 }), neu = (() => { try { return readFileSync(f, "utf8"); } catch { return null; } })();
   if (neu !== null && neu !== alt && ohneZeit(neu) === ohneZeit(alt)) writeFileSync(f, alt);
