@@ -149,7 +149,13 @@ export const PAARE_PROJEKT_LN_1224 = [
   [" setPfZiel(z && z.extra && z.extra.dossier ? z.extra.dossier : \"\"); }}", " }}"],
   ["<LnPostfach key={\"projekte-\" + pfZiel} dossierAnfang={pfZiel} data", "<LnPostfach data"],
 ];
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(ohne(ohne(vue, ONGLETS_VUE, "Onglets 1225"), PAARE_PROJEKT_LN_1224, "Projekt-LN 1224"), C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+/** 25.12.2026 (ZWILLING-SMART-2) : le « Ja » dit ce qui reste ouvert après, sous zwilling:folgen_vor_geste_1224 (ln-danach-1225.test.js). */
+export const PAARE_DANACH_1225 = [
+  ["import { lnDanach } from \"../zwillingLn1225.js\"; import { folgenVorGesteAn } from \"../../zwillingFolgen/schalter.js\"; ", ""],
+  [" folgenVorGesteAn() ? tt(lnDanach(mgmt.liste, e, true)) : \"\",\n      ].filter(Boolean).join", "\n      ].join"],
+  [" folgenVorGesteAn() ? tt(lnDanach(mgmt.liste, e, false)) : \"\",", ""],
+];
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(ohne(ohne(ohne(vue, PAARE_DANACH_1225, "Danach 1225"), ONGLETS_VUE, "Onglets 1225"), PAARE_PROJEKT_LN_1224, "Projekt-LN 1224"), C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [

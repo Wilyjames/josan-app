@@ -31,7 +31,7 @@ export function karten(x) {
   return { alle, meine: alle.filter((k) => orte.includes(klein(k.titel)) || (x.f.kunde && klein(k.kunde) === klein(x.f.kunde))) };
 }
 const wasGefragt = (x) => txt(x.f.auftrag && !x.f.baustelle ? x.f.auftrag : x.f.baustelle || x.f.kunde);
-const prozent = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} %`;
+const prozent = (n) => (n < -999 ? "< -999 %" : `${zahl(n, Number.isInteger(n) ? 0 : 1)} %`);   // wie format.js#prozent : darunter sagt nur noch der Betrag daneben etwas
 const jahreWort = (x) => (x.q.wirtschaftBild.jahre.length ? `Gerechnet über ${x.q.wirtschaftBild.jahre.join(", ")}.` : "");
 const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.status.marge)} vom Erlös` : "");
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
