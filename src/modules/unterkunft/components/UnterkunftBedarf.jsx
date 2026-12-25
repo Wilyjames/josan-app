@@ -281,8 +281,8 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
                   {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>📍 {tt("Adresse eintragen")}</button>}
                 </span>
               </div>}
-              {b && b.offen > 0 && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}
-                satz={`${zahlDe(b.offen)} ${tt(b.offen === 1 ? "Person hat" : "Personen haben")} ${tt("ab")} ${datumDe(b.von)} ${tt("dort noch kein Bett.")}`} />}
+              {b && (b.offen + b.pruefen) > 0 && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}
+                satz={`${zahlDe(b.offen + b.pruefen)} ${tt(b.offen + b.pruefen === 1 ? "Person hat" : "Personen haben")} ${tt("ab")} ${datumDe(b.von)} ${tt("dort noch kein Bett.")}`} />}
               <PersonenTabelle eintraege={g.eintraege} darf={darf} gewaehlt={gewaehlt} umschalten={umschalten} />
               {b && (b.offen + b.pruefen) > 0 && <HausVorschlaege g={g} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
                 gewaehlt={gewaehlt} darf={darf} zuweisen={zuweisen} laeuft={laeuft} />}

@@ -17,9 +17,6 @@ const TYP_WORT = {
   sonstiges: "Sonstiges",
 };
 
-/** Hier fehlt eine Fahrt : der Zwilling kann sie eintragen. */
-const FAHRT_TYP = ["fahrer_ausgefallen", "fahrzeug_problem", "passagier_offen"];
-
 export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur,
   drole = "einsatzleiter", schreibRechte = null }) {
   // BUGS-947 S131-5 / S131-7 : le droit se juge avec la SURCHARGE, comme chez
@@ -75,7 +72,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
                 {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}
-                {fg && fg.datum && fg.baustelle && FAHRT_TYP.includes(p.typ) ? <HierWennNah ursache="fahrt" dinge={[{ id: `ohnefahrt:${String(fg.datum).slice(0, 10)}:${fg.baustelle}`, name: fg.baustelle }]} titel={TYP_WORT[p.typ]} ort={fg.baustelle} /> : null}</span>
+                <HierWennNah ursache="fahrzeug" dinge={[{ id: `problem:${p.id}`, name: TYP_WORT[p.typ] || p.text, grund: p.text }]} titel={TYP_WORT[p.typ] || p.text} ort={fg ? fg.baustelle : ""} /></span>
               {/* BUGS-947 S131-7 : « klären » n avait AUCUN controle de droit,
                   alors que « wieder öffnen » en avait un. Clarifier un cas est
                   une ecriture, et la porte `fgProblemRepository` la refuse deja
