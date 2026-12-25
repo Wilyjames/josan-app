@@ -5,7 +5,7 @@
 //  Lieber einmal zu viel. Ein Ding als Subjekt (« der Reifen ist tot », « Strom ist weg ») ist kein Verletzter.
 //  Gelesen wird ohne Umlaute und klein (flach) : `\b` trennt dann überall richtig.
 // ============================================================
-import { notfallFremd, verdachtFremd } from "./notfallSprachen1225.js"; import { ohneHarmlos, ohneHarmlosFremd } from "./notfallHarmlos1225.js"; import { unfallArt } from "./notfallArten1225.js";
+import { notfallFremd, verdachtFremd } from "./notfallSprachen1225.js"; import { beimArzt, ohneHarmlos, ohneHarmlosFremd } from "./notfallHarmlos1225.js"; import { unfallArt } from "./notfallArten1225.js";
 export const flach = (s) => String(s == null ? "" : s).toLowerCase().replace(/ß/gu, "ss").normalize("NFD").replace(/[\u0300-\u036f]/gu, "").replace(/ł/gu, "l").replace(/ı/gu, "i").replace(/[’']/gu, "").replace(/\s+/gu, " ").trim();
 const R = (...t) => new RegExp(t.join(""), "u");
 
@@ -98,7 +98,7 @@ export const dingVerloren = (roh) => { const q = String(roh || "").trim(); retur
 function stufeDeutsch(roh, { namen = [] } = {}) {
   const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600 || dingVerloren(ganz)) return 0;
   if (/^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|schnell|dringend)\s*:/iu.test(ganz)) return 0;   // « Schreib Max: … », « Problem auf der Baustelle: … » : ein fertiger Auftrag, die Leser danach
-  let f = ohneHarmlos(flach(ganz.replace(/(^|[^\p{L}])fällen?(?!\p{L})/giu, "$1Vorgang"))); if (!f) return 0; if (/\bgesagt\b/iu.test(ganz) && !R("\\b", KOERPER, "\\b").test(f)) f = f.replace(/\bgesagt\b/gu, "erzahlt");   /* Z0 25.12 : « Der Chef hat mir gesagt » ist nicht « gesägt » */ if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
+  let f = ohneHarmlos(flach(ganz.replace(/(^|[^\p{L}])fällen?(?!\p{L})/giu, "$1Vorgang").replace(/abgesagt/giu, "abgemeldet").replace(/(^|[^\p{L}])sagt(?!\p{L})/giu, "$1meint"))); if (!f) return 0; if (beimArzt(f)) return 0; if (/\bgesagt\b/iu.test(ganz) && !R("\\b", KOERPER, "\\b").test(f)) f = f.replace(/\bgesagt\b/gu, "erzahlt");   /* Z0 25.12 : « Der Chef hat mir gesagt » ist nicht « gesägt » */ if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
   const stark = (x) => { const s = x.trim().replace(/^[^a-z0-9]+/u, ""); return !s ? 0 : WENN.test(s) ? Math.min(1, klausel(s, N)) : (FRAGT.test(s) && !/^(?:hat|hot)\s+(?!sich\s+(?:wer|jemand)\s+(?:auf\s+arbeit\s+|heute\s+)?verletzt$)(?:sich|si|mich|mi|gesagt|erzahlt)\b[^?]*$/u.test(s)) || (PAPIER.test(s) && !/\bkolleg\w*|\bblutet\b|\bliegt\b/u.test(s)) ? 0 : klausel(s.replace(/[?!.]+$/u, ""), N); };
   const teile = f.split(/[,;!.?]+(?=\s|$)|\s+(?:und|weil|da|denn|weils|dass)\s+(?=\w+\s+\w+)/u).filter((x) => x && x.trim()); let st = Math.max(stark(f), ...(teile.length > 1 && !PAPIER.test(f) ? teile.map(stark) : [0]));
   if (!st) return 0; if (VERNEINT.test(f)) return 0;

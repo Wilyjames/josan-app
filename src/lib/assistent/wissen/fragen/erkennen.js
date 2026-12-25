@@ -181,7 +181,7 @@ export function zeitLesen(text, jetzt) {
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
   const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;
   const mt = RE.tage.exec(n); if (mt) z.tage = +mt[1];
-  const kw = kwAus(text), d = datumAus(text) || nurTag(String(text), n, heute);
+  const kw = kwAus(text), d = datumAus(text) || (/\b(?:ersten?r?|zweiten?r?|1|2) ?(?:weihnachts)?(?:feiertag|weihnachtstag)\b/.test(n) ? null : nurTag(String(text), n, heute));
   for (const w of n.replace(/\bmai (am|are|putin|des|multe|mult)\b/g, " ").split(/[^a-z]+/)) { const m = w === "mar" || w === "dec" ? null : monatVon(w); if (m && !(d && d.roh.includes(w))) z.monate.push(m); }
   const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
   z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
@@ -214,7 +214,7 @@ export function zeitLesen(text, jetzt) {
   }
   else if (Number.isInteger(g.wochentag)) {
     // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
-    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n) || (LN_TAG.test(n) && !/\b(?:nachste|kommende|morgen|wird|werden|vorbereit\w*|brauch\w*|muss|mussen)[nrsm]?\b/.test(n) && iso !== heute)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
+    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n) || (LN_TAG.test(n) && !/\b(?:nachste|kommende|morgen|wird|werden|vorbereit\w*|brauch\w*|muss|mussen)[nrsm]?\b/.test(n) && iso !== heute)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute || (iso === heute && /\bnachste[nrsm]? (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b/.test(n))) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
     setzeTag(iso);
   } else if (!z.genannt) {
     if (RE.naechsterMonat.test(n) || RE.letzterMonat.test(n)) { const [j, m] = heute.split("-").map(Number), x = new Date(j, m - 1 + (RE.letzterMonat.test(n) ? -1 : 1), 15, 12); z.monat = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; z.genannt = "monat"; }
@@ -279,7 +279,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
-    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
+    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4) && !(f.fahrzeug && !f.person && vorher.person && !vorher.fahrzeug)) {   // S2 25.12 : « was ist mit dem Kombi 3 » nach « Urlaub von Enno » ist etwas Neues
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };

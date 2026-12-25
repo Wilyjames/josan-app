@@ -38,7 +38,7 @@ export function lauf(satz, drole, w = welt(), tiefe = 0) {
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, woerterDerWelt(w), drole), kontext); if (zwei && zwei.q) return { ziel: ["zwilling"], art: "zwilling", text: String(zwei.q) };
   const e = frageStellen(q, kontext, w), brief = briefKopf(qs), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w);
   const zusatz = [...(antragArtenAn() ? ["antrag"] : []), ...(bueroAuftraegeAn() ? [BUERO_ZUSATZ] : [])];
-  const befehl = nurFrage(qs) ? null : brief ? vollBefehl(empfaengerBefehl(auftragAusSatz(brief, { tueren: TUEREN, woerter: wo, jetzt: iso }), qs, W), { welt: w })
+  const befehl = /^⇢g:/u.test(q) ? bueroBefehl(q, W) : nurFrage(qs) ? null : brief ? vollBefehl(empfaengerBefehl(auftragAusSatz(brief, { tueren: TUEREN, woerter: wo, jetzt: iso }), qs, W), { welt: w })
     : dauerBefehl(qs) || (kontoHandelnAn() ? wacheBefehl(qs, { baustellen: wo.baustellen, stammdaten: w.data.stammdaten, jetzt }) : null) || bueroBefehl(qs, W) || (kat && !kat.genau ? bueroBefehl(kat.satz, W) : null)
       || vollBefehl(empfaengerBefehl(auftragAusSatz(kat && kat.regel ? kat.satz : satzDeutsch(qs, w), { erkannt: !kat && !!e.erkannt && !auftragVorWissen(e, qs), tueren: TUEREN, woerter: wo, jetzt: iso, ...(zusatz.length ? { zusatz } : {}) }), satzDeutsch(qs, w), W), { welt: w }) || katalogSchirm(kat);
   if (befehl) return { ziel: [befehl.buero ? `g:${befehl.buero.id}` : (befehl.auftrag && befehl.auftrag.id.replace(/:vorbereitet$/, "")) || `ohne:${befehl.titel}`, ...k], art: "befehl", text: `${befehl.titel || ""} ${befehl.auftrag ? "" : `OHNE fehlt=${JSON.stringify(befehl.fehlt)} pr=${JSON.stringify(befehl.pruefungen)}`}` };

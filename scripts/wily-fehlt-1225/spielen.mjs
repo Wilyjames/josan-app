@@ -31,7 +31,7 @@ const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (co
 const sitzungen = {};
 /** Un cliché inventé, dessiné par le navigateur : une feuille, ou une chambre. */
 const bildDatei = async (p, titel) => { const x = await p.context().newPage(); await x.setViewportSize({ width: 900, height: 1200 }); await x.setContent(`<body style="margin:60px;font:28px sans-serif;background:#f6f3ec"><h1>${titel}</h1><p>Übung, alles erfunden</p><hr><p style="margin-top:700px;font:italic 40px serif">~ Muster ~</p>`); const buffer = await x.screenshot({ type: "jpeg", quality: 80 }); await x.close(); return { name: "foto-uebung.jpg", mimeType: "image/jpeg", buffer }; }; let nr = 0;
-const EIGEN = /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => EIGEN.test(x) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
+const EIGEN = /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => (EIGEN.test(x) || hat("alles")) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
 for (const [n, rolle, satz] of LISTE) {
   try {
     const s = sitzungen[rolle] || (sitzungen[rolle] = await bank.sitzung({ drole: rolle, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 })), p = s.page; nr++;
@@ -54,6 +54,7 @@ for (const [n, rolle, satz] of LISTE) {
       await s.geh("/unterkunft"); await s.ruhig(12000, 1500); const f = p.locator('[data-anker="unterkunft.haeuser.karte.fotos"] button'); const r = p.locator('[data-anker="unterkunft.seg-haeuser"]').first(); await r.waitFor({ state: "attached", timeout: 15000 }); await r.evaluate((x) => x.click()); await f.first().waitFor({ timeout: 10000 }).catch(() => {});
       if (!(await f.count())) await bild("4-ohne"); console.log("   FOTO AUF DER KARTE : " + (await f.count())); if (await f.count()) { await f.first().scrollIntoViewIfNeeded(); await bild("4-hauskarte"); await f.first().click(); await p.waitForTimeout(1500); await bild("5-vorschau"); } continue;
     }
+    if (/\+$/.test(n)) continue;   // K7 : « 3+ » laisse l'ordre fait, le suivant s'appuie dessus
     const z = p.getByRole("button", { name: /^(?:Ja, )?rückgängig/i }).filter({ visible: true }).last();
     if (!(await z.count())) { console.log("   PAS DE « Rückgängig »"); continue; }
     await z.click(); for (let i = 0; i < 80 && !/Zurückgenommen|Nicht zurückgenommen/.test(await letzte()); i++) await warte(250);

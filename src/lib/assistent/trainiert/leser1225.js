@@ -26,7 +26,7 @@ export function klassen(satz, { drole = null, woerter = null } = {}) {
 export const gleich = (a, b) => a === b || GLEICH.some((g) => g.includes(a) && g.includes(b));
 const frage = (x, m, roh, drole) => { if (!drole) return { satz: frageZeigen(M.satz[x.c], { z: m.z }).replace(/ \([^)]*\)\?$/u, "?"), ...(x.id === "ma-f90" ? { ruf: `⇢ma-f90 ${roh}` } : {}) }; if (x.id === "frei-f7" && /telefon|handy|nummer/iu.test(roh)) return { satz: "Wer hat keine Telefonnummer?" }; return { satz: frageZeigen(M.satz[x.c], m), ruf: `⇢${x.id} ${roh}${m.zKlar ? ` ${m.zKlar}` : ""}` }; };
 /** @returns [{ satz, sicher, art, ruf?, id }], höchstens drei. `satz` liest der Mensch ; `ruf` (bei Fragen) liest Wily : die Klasse und der gesagte Satz, damit nichts verloren geht. */
-export function trainiert(satz, { drole = null, woerter = null, klar = null, dazu = null } = {}) {
+export function trainiert(satz, { drole = null, woerter = null, klar = null, dazu = null, zu = null } = {}) {
   const roh = String(satz == null ? "" : satz).trim(); if (!M || roh.length < 3 || roh.length > 240) return []; const l = klassen(roh, { drole, woerter }); if (!l.length || l[0].id === "nix") return [];
   const m = marken(roh, woerter, klar), aus = [], c = dazu ? M.id.findIndex((i) => gleich(i, dazu)) : -1;
   // `dazu` (die Gegenprobe) : die Lesart der Regeln steht immer als dritte dabei
@@ -37,8 +37,9 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
     else {
       // COORD 25.12 : die Karte liest den gesagten Satz selbst (« ⇢g:<Karte> … », handelnBuero.js) ; der saubere Satz oder der Titel ist nur, was der Mensch sieht
-      const s = auftragSatz(x.id, m), titel = (tafel().get(x.id) || {}).titel || M.satz[x.c], art = s && /\?$/u.test(s) ? "frage" : "auftrag", direkt = art === "auftrag" && /^(?:g:|ma_)/u.test(x.id);
-      if (s || (direkt && titel)) aus.push({ id: x.id, art, sicher: x.sicher, satz: s || titel, titel, ...(direkt ? { ruf: `⇢g:${x.id.replace(/^g:/u, "")} ${roh}` } : {}) });
+      /* K7 : `zu` kennt den ganzen Satz (amtZu1225.js), den liest die Karte sicherer als den gesagten */
+      const ganz = zu && zu(x.id), s = ganz || auftragSatz(x.id, m), titel = (tafel().get(x.id) || {}).titel || M.satz[x.c], art = s && /\?$/u.test(s) ? "frage" : "auftrag", direkt = art === "auftrag" && /^(?:g:|ma_)/u.test(x.id);
+      if (s || (direkt && titel)) aus.push({ id: x.id, art, sicher: x.sicher, satz: s || titel, titel, ...(direkt ? { ruf: `⇢g:${x.id.replace(/^g:/u, "")} ${ganz || roh}` } : {}) });
     }
     if (aus.length === 3) break;
   }

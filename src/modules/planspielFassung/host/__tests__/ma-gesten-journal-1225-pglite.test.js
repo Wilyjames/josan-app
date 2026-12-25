@@ -1,4 +1,4 @@
-// JUMEAU-1 (25.12.2026) — 20261224022800 : « Unterwegs », « Feierabend » und « PSA vollständig » schreiben je EINE Zeile ins Verlauf, mit den echten Türen (ma_status_melden, ma_status_nachmelden, app_state). ERFUNDENE DATEN.
+// JUMEAU-1 (25.12.2026) — 20261224022800 : « PSA vollständig » schreibt EINE Zeile ins Verlauf, durch die echte Tür (app_state). ERFUNDENE DATEN.
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -22,18 +22,11 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 describe(N, () => {
-  it("Schlüssel aus : die Geste gilt, keine Zeile", async () => { await schalter("aus"); await als(MA1, () => melden(0, "unterwegs")); expect(await zeilen()).toEqual([]); expect(await wert("select unterwegs_am is not null from public.ma_checkin_status")).toBe(true); });
-  it("Vor Ort schreibt hier nichts (steht schon als Check-in da) ; Feierabend : eine Zeile, zweimal getippt immer noch eine", async () => {
-    await schalter("an"); await als(MA1, () => melden(0, "vor_ort")); expect(await zeilen()).toEqual([]); await als(MA1, () => melden(0, "feierabend")); await als(MA1, () => melden(0, "feierabend"));
-    const z = await zeilen(); expect(z).toHaveLength(1); expect(z[0]).toMatchObject({ aktion: "feierabend_gemeldet", domaene: "durchfuehrung", akteur: MA1, akteur_name: "Ada Beispiel", rolle: "mitarbeiter", ref: { zuweisungRef: REF(0), baustelle: "Probebau" }, details: { mitarbeiterId: "MA-J1" } }); expect(z[0].nachher).toMatch(/^\d\d:\d\d Uhr$/);
-  });
-  it("ohne Netz nachgemeldet : die Zeile trägt die Uhrzeit der Geste", async () => {
-    const am = new Date(Date.now() - 90 * 60000).toISOString(); await als(MA1, () => q("select public.ma_status_nachmelden($1, 'unterwegs', $2::timestamptz)", [REF(1), am])); const z = (await zeilen()).at(-1);
-    expect(z.aktion).toBe("unterwegs_gemeldet"); expect(Math.abs(new Date(z.details.am) - new Date(am))).toBeLessThan(1000);
-  });
+  it("Unterwegs, Vor Ort und Feierabend schreiben hier nichts : ihre Zeile kommt aus der App (liveSpur1225)", async () => { await schalter("an"); for (const st of ["unterwegs", "vor_ort", "feierabend"]) await als(MA1, () => melden(0, st)); expect(await zeilen()).toEqual([]); });
   const K = `${W}_0_5_0`, ts = new Date().toISOString(), ada = { ts, name: "Ada Beispiel" }, psa = async () => (await zeilen()).filter((z) => /^psa_/.test(z.aktion)).map((z) => [z.aktion, z.ref.zuweisungRef]);
+  it("Schlüssel aus : die Bestätigung gilt, keine Zeile", async () => { await schalter("aus"); await alsServer(MA1, () => psaq({ [K]: ada })); expect(await zeilen()).toEqual([]); await psaq({}); await schalter("an"); });
   it("PSA vollständig : eine Zeile an der Schicht ; verrutscht die Zeile im Plan : keine ; zurückgenommen : eine", async () => {
-    await alsServer(MA1, () => psaq({ [K]: ada })); expect(await psa()).toEqual([["psa_bestaetigt", `${W}:0:5:0`]]);
+    await alsServer(MA1, () => psaq({ [K]: ada })); expect(await psa()).toEqual([["psa_bestaetigt", `${W}:0:5:0`]]); expect((await zeilen())[0]).toMatchObject({ domaene: "durchfuehrung", akteur: MA1, akteur_name: "Ada Beispiel", rolle: "mitarbeiter", details: { mitarbeiterId: "MA-J1" } });
     await psaq({ [`${W}_1_5_0`]: ada }); expect(await psa()).toHaveLength(1);
     await alsServer(MA1, () => psaq({})); expect((await psa()).at(-1)).toEqual(["psa_bestaetigung_zurueckgenommen", `${W}:1:5:0`]);
   });
@@ -42,13 +35,17 @@ describe(N, () => {
     await alsServer(MA1, () => psaq(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`${W}_${i}_1_0`, { ts: `2026-11-03T06:${10 + i}:00Z`, name: "Ada Beispiel" }]))));
     await psaq({ [K]: { ...ada, ts: "2026-11-04T06:00:00Z" } }); expect(await psa()).toHaveLength(n); expect(Object.keys(JSON.parse(await wert("select value from public.app_state where key = 'state:psaq'")))).toEqual([K]);
   });
-  it("das Journal fällt aus : Feierabend und PSA stehen trotzdem", async () => {
-    await db.exec("alter function public.ma_geste_journal(text, text, jsonb, jsonb, timestamptz) rename to weg_1225"); await als(MA1, () => melden(1, "vor_ort")); await als(MA1, () => melden(1, "feierabend")); await alsServer(MA1, () => psaq({ [K]: { ...ada, ts: "2026-11-05T06:00:00Z" } }));
-    expect(await wert("select feierabend_am is not null from public.ma_checkin_status where zuweisung_ref = $1", [REF(1)])).toBe(true); expect(await wert("select value from public.app_state where key = 'state:psaq'")).toMatch(/11-05/); await db.exec("alter function public.weg_1225(text, text, jsonb, jsonb, timestamptz) rename to ma_geste_journal");
+  it("das Journal fällt aus : die Bestätigung steht trotzdem", async () => {
+    await db.exec("alter function public.ma_geste_journal(text, text, jsonb, jsonb, timestamptz) rename to weg_1225"); await alsServer(MA1, () => psaq({ [K]: { ...ada, ts: "2026-11-05T06:00:00Z" } }));
+    expect(await wert("select value from public.app_state where key = 'state:psaq'")).toMatch(/11-05/); await db.exec("alter function public.weg_1225(text, text, jsonb, jsonb, timestamptz) rename to ma_geste_journal");
+  });
+  it("die frühere Fassung lag schon : diese nimmt ihren Auslöser weg", async () => {
+    await db.exec("create function public.ma_status_journal() returns trigger language plpgsql as $$ begin return null; end $$; create constraint trigger trg_97_ma_status_journal after insert or update on public.ma_checkin_status deferrable initially deferred for each row execute function public.ma_status_journal();");
+    await db.exec(fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8")); expect(await wert("select count(*)::int from pg_trigger where tgname = 'trg_97_ma_status_journal'")).toBe(0); expect(await wert("select to_regprocedure('public.ma_status_journal()') is null")).toBe(true);
   });
   it("niemand ruft die Schreiber selbst ; Inverse zweimal, dann noch einmal hin", async () => {
-    for (const f of ["ma_geste_journal(text, text, jsonb, jsonb, timestamptz)", "ma_status_journal()", "psaq_journal()"]) expect(await wert(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)).toBe(false);
-    const da = () => wert("select count(*)::int from pg_trigger where tgname in ('trg_97_ma_status_journal', 'trg_97_psaq_journal') and not tgisinternal"), n = (await zeilen()).length;
-    for (let i = 0; i < 2; i++) await db.exec(fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8")); expect(await da()).toBe(0); expect(await zeilen()).toHaveLength(n); for (let i = 0; i < 2; i++) await db.exec(fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8")); expect(await da()).toBe(2);
+    for (const f of ["ma_geste_journal(text, text, jsonb, jsonb, timestamptz)", "psaq_journal()"]) expect(await wert(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)).toBe(false);
+    const da = () => wert("select count(*)::int from pg_trigger where tgname = 'trg_97_psaq_journal' and not tgisinternal"), n = (await zeilen()).length;
+    for (let i = 0; i < 2; i++) await db.exec(fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8")); expect(await da()).toBe(0); expect(await zeilen()).toHaveLength(n); for (let i = 0; i < 2; i++) await db.exec(fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8")); expect(await da()).toBe(1);
   });
 });

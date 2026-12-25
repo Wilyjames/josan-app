@@ -1321,9 +1321,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
+    } catch (e) { if (werfen) throw e; const g = await wocheVomGeraet(tag, e); if (g === NIE_ANGELEGT) { je.set(tag, null); return; } if (g) { if (basis) basisMerken(tag, g); je.set(tag, g); return; } je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen, je); kundenMerken([...je.values()], weekEinsaetze); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
+  if (tables) funklochAlleNachholen(); for (const [t, w] of je) if (!gefallen.has(t)) wocheBehalten(t, w); wochenStandMerken(liste, gefallen, je); kundenMerken([...je.values()], weekEinsaetze); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
 import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { kundenMerken } from "../../lib/fristKunde1222.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -2332,6 +2332,30 @@ planFunklochAnschliessen({
 import { planLeerMelden, planVorNeuLesenSetzen, wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js"; import { abwesendVergessen } from "../../lib/storage.js";
 planVorNeuLesenSetzen(() => abwesendVergessen("plan:"));   // MA-1 24.12
 function wochenStandMerken(liste, gefallen, je) { if (liste.length && !gefallen.size) leerMelden(!liste.some((t) => je.get(t))); for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+// 25.12.2026 · MA-TELEFON (netz:letzter_stand_1225) — die Woche, wie dieses Gerät sie zuletzt vom Server hatte. Vorher half nur die KV-Kopie des
+//  Geräts ; fehlte sie, fiel die Woche ganz weg. Wie diese ist sie nie die Basis eines Speicherns (`ohneKv` : das Speichern liest nur den Server).
+import { letzterStandAn, nichtsGehoert, NOCHMAL_MS, standHolen, standMerken } from "../../lib/letzterStand1225.js"; import { PLAN_NACHLESEN_MS, planNachleseTakteSetzen } from "../../lib/planUngelesen.js"; import { kopieVom } from "../../lib/storage.js";
+planNachleseTakteSetzen(() => (letzterStandAn() ? NOCHMAL_MS : PLAN_NACHLESEN_MS));
+const _wocheVom = new Map(), _wocheBehalten = new Map(), WOCHE_NEU_MS = 300000, NIE_ANGELEGT = Symbol("nie angelegt");   // auch « diese Woche gibt es nicht » ist eine Antwort : ohne Netz ist sie leer, nicht ungelesen
+function wocheBehalten(tag, w) {
+  if (!letzterStandAn() || _ausGeraet.has(tag)) return; _wocheVom.delete(tag);
+  const jetzt = Date.now(); if (jetzt - (_wocheBehalten.get(tag) || 0) < WOCHE_NEU_MS) return; _wocheBehalten.set(tag, jetzt);
+  setTimeout(() => { try { standMerken("w:" + tag, w ? packWeek(w) : { leer: true }); } catch { /* nicht packbar : keine Kopie */ } }, 1500 + 40 * (_wocheBehalten.size % 60));
+}
+async function wocheVomGeraet(tag, e) {
+  if (!letzterStandAn() || !nichtsGehoert(e)) return null;
+  const k = await standHolen("w:" + tag); if (!k) return null; if (k.wert && k.wert.leer === true) return NIE_ANGELEGT;
+  const w = unpackWeek(k.wert); _wocheVom.set(tag, k.am); planAusGeraetMelden(tag); return w;
+}
+/** Seit wann (ms) der Schirm diese Woche aus dem Gerät zeigt ; null : vom Server, oder die Uhrzeit ist unbekannt. */
+export const wocheVom = (tag) => (_ausGeraet.has(tag) ? _wocheVom.get(tag) || kopieVom("plan:week:" + tag) : null);
+{
+  const _lsReadWeek = planungRepository.readWeek;
+  planungRepository.readWeek = async function readWeek(tag, optionen, ...rest) {
+    try { const w = await _lsReadWeek.call(this, tag, optionen, ...rest); wocheBehalten(tag, w); return w; }
+    catch (e) { const o = optionen || {}, w = o.ohneKv ? null : await wocheVomGeraet(tag, e); if (w === NIE_ANGELEGT) return null; if (!w) throw e; if (o.basis !== false) basisMerken(tag, w); return w; }
+  };
+}
 {
   const _puReadWeek = planungRepository.readWeek;
   planungRepository.readWeek = async function readWeek(tag, ...rest) {

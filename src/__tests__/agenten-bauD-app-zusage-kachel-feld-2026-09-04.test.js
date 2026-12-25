@@ -239,7 +239,7 @@ describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
     expect(APP.split('ziel:{view:"').length - 1, "dix familles d'avertissement nommées")
       .toBeGreaterThanOrEqual(10);
     // La SEULE ligne sans destination est l'anniversaire — un fait, pas un objet.
-    expect(APP).toMatch(/🎂 Heute hat \$\{m\.name\} Geburtstag/);
+    expect(APP).toMatch(/🎂 Heute hat \$\{m\.name\|\|tt\("eine Person ohne Namen"\)\} Geburtstag/);
   });
 });
 

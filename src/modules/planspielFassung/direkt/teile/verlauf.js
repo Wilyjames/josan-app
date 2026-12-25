@@ -9,7 +9,12 @@ import { ansichtOffen, rechtOderStandard } from '../../../../lib/rechteSpeicher.
 import { echteEreignisse, istEinteilung, tagWort } from '../klareSaetze.js'
 import { abgeleiteteSid } from '../../../../lib/schichtId.js'
 import { lohnfeld, nurTechnik, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
-export const NACH = { material: 'material', fuhrpark: 'fuhrpark', fahrgemeinschaft: 'fahrgemeinschaft', projekte: 'projektmanager', verwaltung: 'verwaltung', bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
+export const NACH = { material: 'material', fuhrpark: 'fuhrpark', fahrgemeinschaft: 'fahrgemeinschaft', projekte: 'projektmanager', verwaltung: 'verwaltung', bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling', einsatzsteuerung: 'wochenplan', wochenplan: 'wochenplan', anschlaege: 'kommunikation', abwesenheit: 'verwaltung', personal: 'verwaltung', dokumente: 'verwaltung', quartiere: 'unterkunft', bett: 'unterkunft' }
+/** La personne dit où elle en est : la ligne de liveSpur1225.js, avec les mots de l'app */
+export const IST_STATUS = /^ma_status_(nach)?gemeldet$/, statusWort = (n) => ({ unterwegs: 'Unterwegs gemeldet', 'auf der Baustelle': 'Auf der Baustelle gemeldet', Feierabend: 'Feierabend gemeldet' })[n] || ''
+/** Was der Server von selbst tut (20261224021100): Hinweise und Aufträge gehen in ihr Haus, nicht zum Administrator; dazu die Anzahl der Zeile, nie ein Name */
+const SERVER = { server_hinweise: 'signale', server_auftraege: 'zwilling' }
+export const nachVon = (dom, akt) => SERVER[akt] || NACH[dom] || 'zwilling', serverZahl = (akt, d) => (/^server_/.test(akt || '') && Number.isInteger(d && d.anzahl) && d.anzahl > 0 ? String(d.anzahl) : '')
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
 const DROLE = { administrator: 'master', ln_manager: 'lnb' }
@@ -65,14 +70,14 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
     nrZeile++
     if (!z.aktion || doppelt.has(z) || nurTechnik(z.aktion, z.details)) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
-    const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { ...(z.id ? { id: String(z.id) } : {}), t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
+    const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { ...(z.id ? { id: String(z.id) } : {}), t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : nachVon(dom, akt), von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
     if (GLEIS[dom]) e.gleis = GLEIS[dom]
     if (lohn) Object.assign(e, { text: 'Lohnbereich: ein Vorgang, der Inhalt bleibt geschlossen', geschlossen: true, wer: null })
     else {
       let wort = ERSATZ[akt] || aktionWort(akt), extra = ''
       const wt = d.woche || r.weekTag || (typeof r.tag === 'string' && /-/.test(r.tag) ? r.tag : null) || (typeof ref === 'string' && /^\d\d\.\d\d-/.test(ref) ? ref : null) || (Array.isArray(r.tags) ? r.tags[0] : null) || d.weekTag || (typeof d.tag === 'string' ? d.tag : null)
       let b = [d.block, r.block, r.bi].find(Number.isInteger) ?? null, ti = [d.tag, r.tag, r.d].find(Number.isInteger) ?? null
-      const sk = /^b(\d+):t(\d+)/.exec(r.schichtKey || ''), zu = /^([\d.-]+):(\d+):(\d+):/.exec(r.zuweisungRef || ''), sch = /^([\d.-]+)_(\d+)_(\d+)/.exec(d.schicht || '') || /^(\d\d\.\d\d-[\d.]+)\|(\d+)\|(\d+)$/.exec((typeof ref === 'string' ? ref : r.key) || d.key || '')   // LN: Woche|Baustelle|Tag
+      const sk = /^b(\d+):t(\d+)/.exec(r.schichtKey || ''), status = IST_STATUS.test(akt), zu = /^([\d.-]+):(\d+):(\d+):/.exec(r.zuweisungRef || (status && typeof ref === 'string' ? ref : '')), sch = /^([\d.-]+)_(\d+)_(\d+)/.exec(d.schicht || '') || /^(\d\d\.\d\d-[\d.]+)\|(\d+)\|(\d+)$/.exec((typeof ref === 'string' ? ref : r.key) || d.key || '')   // LN: Woche|Baustelle|Tag
       if (sk) { b = +sk[1]; ti = +sk[2] } if (zu) { b = +zu[2]; ti = +zu[3] } if (sch) { b = +sch[2]; ti = +sch[3] }
       const so = !sch && !zu && typeof d.sid === 'string' ? ortVon(d.sid) : null; if (so) { b = so[1]; ti = so[2] }
       const woche = (zu && zu[1]) || (sch && sch[1]) || (so && so[0]) || (TAG_ISO.test(wt || '') ? null : wt), m = woche ? montagAusTag(woche) : null
@@ -81,11 +86,12 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
       if (!wo && b != null && woche) { if (!platzSicher) ohneBs = true; else { const n = so ? undefined : rang.damals(nrZeile, woche, b); wo = n === undefined ? bsVon(woche, b) : n; if (n === null) ohneBs = true } }
       const tag = r.schichtDatum && /^\d{4}/.test(r.schichtDatum) ? r.schichtDatum.slice(0, 10) : m && ti != null && ti >= 0 && ti < 7 ? plus(m, ti) : TAG_ISO.test(wt || '') ? wt : null
       let wann = tag ? tw(tag) : woche ? kw(woche) : null
-      let pid = d.maId || d.mitarbeiterId || (typeof d.mitarbeiter === 'string' ? (MA.has(d.mitarbeiter) ? d.mitarbeiter : idVon(d.mitarbeiter)) : null) || (dom === 'stammdaten' && typeof ref === 'string' ? ref : null) || idVon(d.person) || (dom === 'bestaetigung' ? idVon(r.name) : null) || (/^(unterkunft|fahrgemeinschaft)$/.test(dom) ? (MA.has(String(d.wer)) ? d.wer : idVon(d.wer)) : null) || (akt === 'nachweis_entfernt' ? r.maId : null) || null
+      let pid = d.maId || d.mitarbeiterId || (typeof d.mitarbeiter === 'string' ? (MA.has(d.mitarbeiter) ? d.mitarbeiter : idVon(d.mitarbeiter)) : null) || (dom === 'stammdaten' && typeof ref === 'string' ? ref : null) || idVon(d.person) || (dom === 'bestaetigung' ? idVon(r.name) : null) || (/^(unterkunft|fahrgemeinschaft)$/.test(dom) ? (MA.has(String(d.wer)) ? d.wer : idVon(d.wer)) : null) || (akt === 'nachweis_entfernt' ? r.maId : null) || (status && typeof ref === 'string' && MA.has(ref.split(':')[3]) ? ref.split(':')[3] : null) || null
       if (dom === 'antraege' && akt === 'antrag_eingereicht') { wort = 'Antrag eingereicht'; pid = null; e.geschuetzt = true }
+      if (status) { e.nach = 'baustelle'; e.gleis = 'g4'; wort = statusWort(z.nachher) || wort }   // « unterwegs », « auf der Baustelle », « Feierabend » : die Worte der App (liveSpur1225.js)
       if (akt === 'checkin_gebucht') { e.nach = 'baustelle'; e.gleis = 'g4' }
       if (dom === 'notation' || /^vertrag_kontingent/.test(akt)) { pid = null; e.geschuetzt = true }
-      if (d.anzahl) extra = akt === 'aufgabe_erinnert' ? zahl(d.anzahl, 'Aufgabe', 'Aufgaben') : akt === 'woche_bestaetigt' ? zahl(d.anzahl, 'Schicht', 'Schichten') : ''
+      if (d.anzahl) extra = serverZahl(akt, d) || (akt === 'aufgabe_erinnert' ? zahl(d.anzahl, 'Aufgabe', 'Aufgaben') : akt === 'woche_bestaetigt' ? zahl(d.anzahl, 'Schicht', 'Schichten') : '')
       if (akt === 'aenderung_uebertragen' && Array.isArray(d.nach)) extra = 'auf ' + zahl(d.nach.length, 'Tag', 'Tage')
       if (akt === 'unterkunft_entscheidung_festgehalten' && d.von) wann = d.bis ? `${tw(d.von)} bis ${tw(d.bis)}` : `ab ${tw(d.von)}`
       const person = pid ? MA.get(String(pid)) || null : null

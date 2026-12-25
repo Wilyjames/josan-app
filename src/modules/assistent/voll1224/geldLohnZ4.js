@@ -28,10 +28,15 @@ async function reglerLesen(o) {
 }
 
 // ---- 2. Zeitkonto korrigieren -------------------------------------------------
+/** « 4 Stunden zu viel auf dem Konto » nimmt 4 weg, « 4 Stunden zu wenig » gibt 4 dazu (S5 25.12 : in der App stand +4) ; bei Minusstunden umgekehrt. */
+export function kontoRichtung(satz, weg = false) {
+  const viel = /\bzu\s+(?:viele?|hoch)\b|\bzuviele?\b/iu.test(satz), wenig = /\bzu\s+(?:wenige?|niedrig)\b|\bzuwenige?\b|\bfehl(?:en|t)\b/iu.test(satz), schuld = /\bminus-?\s?stunden?\b|\bim\s+minus\b/iu.test(satz);
+  if (viel !== wenig) return viel === schuld ? 1 : -1; return weg ? -1 : 1;
+}
 async function kontoLesen(o) {
   const satz = ohneGrund(o.satz), grund = grundIm(o.satz), bsp = "Zum Beispiel: Korrigiere das Zeitkonto von Max Muster um -5 Stunden im November: doppelt gezählt", p = eine(satz, o, { muss: `Von wem? ${bsp}` }); if (p.halt) return p;
   const n = stundenIm(satz), weg = /-\s*\d|\bminus\b|\bab(?:ziehen)?\s*$|\bzieh\w*\b|\bruntersetz|\brunter\b|\bweniger\b|\bherunter\b/iu.test(satz), monat = monatFuer(o, satz), zeilen = [["Person", p.person.name], ["Monat", MON(monat)]];
-  if (!n) return { zeilen, halt: `Wie viele Stunden? ${bsp}` }; const st = weg ? -n : n; zeilen.push(["Änderung", `${st > 0 ? "+" : "-"}${zahlText(n)} Stunden`]); if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. ${bsp}` };
+  if (!n) return { zeilen, halt: `Wie viele Stunden? ${bsp}` }; const st = kontoRichtung(satz, weg) * n; zeilen.push(["Änderung", `${st > 0 ? "+" : "-"}${zahlText(n)} Stunden`]); if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. ${bsp}` };
   const g = await zu(o, monat); if (!g) return { zeilen, halt: NICHT }; if (g.includes(monat)) return { zeilen, halt: `${MON(monat)} ist abgeschlossen. Zuerst den Monat wieder öffnen, sag: Öffne ${MON(monat)} wieder: Stunden fehlen` };
   return { zeilen: [...zeilen, ["Grund", grund]], offen: [`${p.person.name} bekommt eine Nachricht mit diesem Grund.`], schritt: { porte: LOHNZ4_TUER.KONTO, args: { maId: p.person.maId, name: p.person.name, monat, stunden: st, grund, bereich: /\bbüro\b/iu.test(satz) ? "buero" : "baustelle", ...wer(o) }, text: `Das Zeitkonto von ${p.person.name} im ${MON(monat)} um ${st > 0 ? "+" : "-"}${zahlText(n)} Stunden ändern` } };
 }

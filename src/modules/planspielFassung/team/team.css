@@ -1,0 +1,42 @@
+/* TEAM IN DER STADT (JUMEAU-2, 25.12.2026) : genau die rechte Spalte der Seite (stand.js misst sie), im Nachtkleid der Stadt ; am Telefon ein Blatt auf zwei Dritteln. Über der Stadt (9000), unter Wily (9002) und unter den Karten der App (9650). */
+/* Die Farben der Spalte sind die der Stadt daneben (seite/stil-*.css : --p1, --haar), am hellen Tag wie in der Nacht. */
+.ts.ts{--flaeche:#0b1724;--grund:#081320;--linie:#ffffff1f;--tinte:#eef4fa;--tx-body:#dbe5ef;--tx-muted:#9fb1c3;--ts-ja:#5fe3c0;--ts-not:#ff8a75}
+.ts{position:fixed;z-index:9001;left:var(--ts-l,auto);top:var(--ts-o,0);width:var(--ts-b,27rem);height:var(--ts-h,100%);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border:0;border-inline-start:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font-size:15px;line-height:1.45}
+.ts-kopf{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 8px;border-bottom:1px solid var(--linie,#d5dde3)}
+.ts-kopf b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.ts button{min-height:44px;padding:0 14px;border:1px solid var(--linie,#d5dde3);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.ts-team button{min-height:0}
+.ts-kopf button{flex:none}
+.ts :is(button,input):focus-visible{outline:2px solid var(--fokus,#0a7ea4);outline-offset:2px}
+.ts-wily{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-bottom:1px solid var(--linie,#d5dde3)}
+.ts-wily input{flex:1 1 12rem;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--linie,#d5dde3);border-radius:12px;background:var(--grund,var(--flaeche));color:inherit;font:inherit;font-size:16px}
+.ts-wily button[disabled]{opacity:.5;cursor:default}
+.ts-wily p{flex:1 0 100%;margin:0}
+.ts-satz{margin:0;padding:24px 20px}
+.ts-satz p{margin:0 0 16px}
+.ts-wahl{list-style:none;margin:0;padding:12px;display:grid;gap:8px;overflow:auto}
+.ts-wahl button{width:100%;text-align:start}
+.ts-team{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+.ts-team #komm-maquette.teamapp{height:100%!important;min-height:0!important;margin:0!important}   /* !important : Team misst seine Höhe selbst und schreibt sie ans Element */
+.ts-nur-ohr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ts-blatt{border:0;border-top:1px solid var(--linie);border-radius:20px 20px 0 0;box-shadow:0 -16px 40px #0007;padding-bottom:env(safe-area-inset-bottom)}
+.ts-blatt .ts-kopf button{padding:0 10px}
+/* Worum es geht : Name, Stand, und der Weg zurück an die Stelle in der Stadt. Er ist der einzige Titel : der Kopf des Fadens sagt dasselbe und ruht hier. */
+.ts-sache{flex:none;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--linie);background:#10253a}
+.ts-sache>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ts-ja)}
+.ts-problem>i{background:var(--ts-not)}
+.ts-sache p{flex:1 1 auto;min-width:0;margin:0}
+.ts-sache b{display:block;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
+.ts-sache small{display:block;text-wrap:balance;margin-top:2px;font-size:13px;line-height:1.4;color:var(--tx-muted)}
+.ts .ts-sache button{flex:none;max-width:45%;padding:0 4px;border:0;background:none;color:var(--ts-ja);font-size:14px;font-weight:500}
+.ts-sache~.ts-team #komm-maquette#komm-maquette.teamapp .chead{display:none}
+@media (prefers-reduced-motion:no-preference){.ts{animation:ts-auf .18s ease-out}@keyframes ts-auf{from{opacity:0;transform:translateY(10px)}}}
+/* Team hält sonst rechts Platz für den Knopf « Wily » frei ; über der Stadt steht er nicht. !important : jene Regel ist mit :has() schwerer. */
+.ts-team #komm-maquette.teamapp #form{padding-right:12px!important}
+.ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input{padding-right:12px!important}
+.ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .sec-b>.hint:last-child{margin-right:12px!important}
+.ts-team #komm-maquette.teamapp #form .crow{padding-right:0!important}
+/* Der Vollbild-Knopf von Team gehört zu seinem eigenen Schirm. */
+.ts-team #komm-maquette.teamapp .km-voll{display:none}
+/* « Auftrag an Wily » steht schon oben : kein zweiter Knopf dafür im Kopf des Fadens. */
+.ts-team #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:none!important}

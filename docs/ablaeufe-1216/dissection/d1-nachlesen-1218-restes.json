@@ -443,12 +443,47 @@
    ]
   },
   "src/modules/dispoteam/komm/KommTeam.jsx": {
-   "lignes": 1283,
+   "lignes": 1291,
    "tranches": [
     [
      1271,
      1283,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : HOTFIX 25.12 (Chef) : ein Foto oder Dokument geht jetzt auch in « Ganzes Team », « Alle Mitarbeiter » und jede Gruppe ; Nachricht und Datei in einem Aufruf (chat/teamAnhang1225.js), die Kennung hängt auch an der Datei, der Anhang steht in der Blase. Ohne Datei : der Weg von gestern."
+    ],
+    [
+     1284,
+     1291,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » an einer empfangenen Nachricht (team:wily_aus_chat_1225, sonst nichts) ; das Senden an EINEN Chat steht in anZiel, « Weiterleiten » und Wily gehen denselben Weg ; ein unbekannter Chat wird abgelehnt statt still übergangen. Kein neuer Schreibweg."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/MaFaden.jsx": {
+   "lignes": 98,
+   "tranches": [
+    [
+     94,
+     98,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » unter der Nachricht eines Mitarbeiters (team:wily_aus_chat_1225) ; das Ergebnis geht über dasselbe senden, das Feld bleibt unberührt ; nur wo das Thema dem Profil erlaubt ist."
+    ]
+   ]
+  },
+  "src/modules/koordination/kachelFuhrparkGanz1225.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 2026-12-25 : Gelesen 25.12 : reine Rechnung in Cent, schreibt nichts. Mit gf:kachel_fuhrpark_ganz_1225 zieht das umgelegte Geld der Fahrzeuge von « Verwaltung » nach « Fuhrpark » ; Gewinn und Kosten der Firma bleiben. Ohne Schlüssel unverändert."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattPr.jsx": {
+   "lignes": 99,
+   "tranches": [
+    [
+     99,
+     99,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : Name und Menge des Artikels kommen aus materialName.js (kein Kennzeichen und keine leere Menge mehr auf dem Blatt) ; Entscheidung und Schreibweg unverändert."
     ]
    ]
   }
