@@ -12,9 +12,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1048)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1049)",
    "tor": "backup.dashboardsZuruecksetzen",
-   "torOrt": "src/lib/backup.js:1048",
+   "torOrt": "src/lib/backup.js:1049",
    "eingabe": {
     "wer": "Inhaber",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
@@ -88,9 +88,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1328)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1329)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1328",
+   "torOrt": "src/lib/backup.js:1329",
    "eingabe": {
     "wer": "Inhaber",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -398,9 +398,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
    "eingabe": {
     "maId": "u310-a",
     "akteur": "Verwaltung"
@@ -646,9 +646,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:910)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:921)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:910",
+   "torOrt": "src/modules/unterkunft/repository.js:921",
    "eingabe": {
     "maId": "m15",
     "akteur": "Verwaltung",
@@ -1133,9 +1133,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1971)",
    "tor": "unterkunftZahlungRepository.loeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:1959",
+   "torOrt": "src/modules/unterkunft/repository.js:1971",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Unterkunft",
@@ -1218,9 +1218,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1257)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1270)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1257",
+   "torOrt": "src/modules/dokumentation/repository.js:1270",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",
@@ -1279,9 +1279,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1656)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1657)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1656",
+   "torOrt": "src/lib/backup.js:1657",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Inhaber\", keys: { … } }",
     "optionen": {

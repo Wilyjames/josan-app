@@ -357,7 +357,8 @@ export function torBereich(name) {
   // La garde posée sur le repository, dans son fichier (`torWache("…")`).
   try {
     const text = readFileSync(join(RACINE, z.datei), "utf8");
-    const alle = [...text.matchAll(/torWache\(\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    // Le même domaine nommé deux fois reste UN domaine (planung.js, 24.12.2026 : une porte ajoutée après coup).
+    const alle = [...new Set([...text.matchAll(/torWache\(\s*["']([^"']+)["']/g)].map((m) => m[1]))];
     return alle.length === 1 ? alle[0] : null;
   } catch { return null; }
 }
