@@ -26,7 +26,7 @@ import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
 import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { tt } from "../../../i18n.js";   // A4 25.12 : die Folge vor jeder Geste
 import { clean } from "../../../lib/format.js";
-import { berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum, berlinTagPlus } from "../../../lib/dates.js";
 import { artikelStand, matKategorieLabel, normName } from "../logic.js";
 import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
@@ -56,14 +56,14 @@ const mengenWort = (g) => {
 
 export default function MaterialBaustellen({ mat, inventar = [], bewegungen = [], rueckgaben = [], verbrauch = null, weeks = [],
   mitarbeiter = [], wer = null, toast = null, darfSchreiben = false, baustellen = [], geplanteAuf = () => [],
-  filter = null, sprung = null }) {
+  filter = null, sprung = null, wocheVon = "" }) {
   // 11.11 · revue : l'heure est une dépendance (useBerlinJetzt, hooks.js, S174-7) —
   // sans elle « überfällig » et « seit X Tage » gèlent dans une session ouverte toute la journée.
   const jetzt = useBerlinJetzt();
   const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: jetzt }),
     [inventar, bewegungen, rueckgaben, weeks, jetzt]);
   const nav = useModulNavigation("material", { standard: { gruppe: "baustelle", filter: { baustelle: [], status: "", kategorie: "", zeitraum: "" } } });
-  const wirkFilter = useMemo(() => filter || navFilter(nav), [filter, nav]);
+  const wirkFilter = useMemo(() => { const f = filter || navFilter(nav); return wocheVon && !f.zeitraum ? { ...f, von: wocheVon, bis: berlinTagPlus(wocheVon, 6) } : f; }, [filter, nav, wocheVon]);   // 25.12 (Chef) : die Woche oben, solange kein eigener Zeitraum gewählt ist
   // r3638 · K1-BAU-MATUX — eine KPI-Kachel der QR-Verfolgung springt hierher :
   // sie setzt den Status-Filter (offen | ueberfaellig) und bringt die Liste ins Bild.
   // Einmal je Sprung (`n`), nie im Leerlauf.

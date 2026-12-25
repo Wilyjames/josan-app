@@ -28,7 +28,7 @@ const kurz = (w, id, links) => {   // der Text für die anderen : was die erste 
   if (/^(?:ich\s+)?bin\s+krank|^ich\s+.*krank/iu.test(links)) return `Ich bin krank${w.am ? ` und komme ${w.am} nicht` : ""}`; return gross(links);
 };
 const FAHRT_LINKS = /(?:^|\s)(?:fährt|fahrer|fahren|mitfahr\p{L}*|besatzung|abfahrt|fahrgemeinschaft)(?!\p{L})/iu, NACHFRAGEN = /^erinner\p{L}*\s+mich\b.*(?:^|\s)(?:nachfrag|nachhak|nachschau|nachseh|dran\s+bleib|dranbleib)\p{L}*$/iu;
-const FUER = /(^|\s)(?:ihn|ihm|ihr|ihnen|sie|se|(?:den|dem)(?=\s*$|\s+(?:als|raus|weg|aus|ein|gleich|auch|wieder|mit|nach|bei|dann|bitte)(?!\p{L})))(?=\s|$)/iu;
+const FUER = /(^|\s)(?:ihn|ihm|ihr|ihnen|sie|se|(?:den|dem)(?=\s*$|\s+(?:als|raus|weg|aus|ein|gleich|auch|wieder|mit|nach|bei|dann|bitte)(?!\p{L})))(?=[\s,:]|$)/iu;
 /** Die zweite Bitte, für sich allein gesagt. */
 function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
   let r = txt(rechts).replace(/[\s.!]+$/u, ""); const w = vorher.w, name = w.personen.length === 1 ? w.personen[0] : "", da = genannte(r, maVon(welt)).length;
@@ -38,6 +38,7 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
     if (LEUTE.test(wem)) return nurSie && w.leute && !w.ort ? `Schick ${w.leute} eine Nachricht: ${text}` : dort && !/\ballen\b/iu.test(wem) ? `Sag allen in ${dort} ${w.am || "heute"} Bescheid: ${text}` : /\bmein|\bteam/iu.test(wem) ? `Schick meinem Team eine Nachricht: ${text}` : /\ballen\b/iu.test(wem) ? `Schick allen eine Nachricht: ${text}` : `Schick eine Nachricht: ${text}`;
     if (/^(?:ihm|ihr|em|eam)$/iu.test(wem) && name) return `Schick ${name} eine Nachricht: ${text}`; if (da) return `Schick ${genannte(r, maVon(welt))[0][0]} eine Nachricht: ${text}`;
   }
+  const anSie = name ? /^(?:bitte\s+)?(?:schreib|schick|sag|antwort)\p{L}*\s+(?:ihm|ihr)(?::\s*|,\s+(?!dass?\s|ob\s|er\s|sie\s))(.{3,})$/iu.exec(r) : null; if (anSie) return `Schick ${name} eine Nachricht: ${gross(anSie[1])}`;   // A1 25.12 : « … und schreib ihr: treffpunkt ist das tor »
   if (NACHFRAGEN.test(r)) { const d = werteImSatz(r, { welt, jetzt }); if (d.am) return `Erinnere mich ${d.am} an: Nachfragen, ${gross(links)}`; }
   const losMit = /^(?:bitte\s+)?(?:sag|schreib|gib)\p{L}*\s+(?:allen|denen|ihnen|den\s+(?:mitfahrern|leuten|anderen))\s+(?:bescheid\s*,?\s+)?(?:dass?\s+)?(.{4,})$/iu.exec(r), fahrer = losMit && FAHRT_LINKS.test(links) && genannte(links, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0])[0];
   if (fahrer) return `Informiere die Besatzung von ${fahrer} ${w.am || "heute"}: ${gross(ausNebensatz(`dass ${losMit[1]}`))}`;   // S5 25.12 : « allen » heißt hier : wer mit in dem Auto sitzt
@@ -55,8 +56,12 @@ const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)
 const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genannte(x, leute).length === 1; const l = links.split(" "), r = rechts.split(" "); return (kennt(l.at(-1)) || kennt(l.slice(-2).join(" "))) && (kennt(r[0]) || kennt(r.slice(0, 2).join(" ").replace(/[,.;]$/u, ""))); };
 /** Eine Bitte, für sich : ein Auftrag, den jemand liest, oder eine Frage. */
 const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s, z) || istAenderungsauftrag(s, true) || !!(z.ordre && z.ordre(s)) || !!(z.kennt && z.kennt(s));
+/** Diese Sätze liest ein Leser schon ganz, mit beiden Teilen (MA-3 25.12, maBau1225.js, teamBau1225.js) : geschnitten ging der zweite Teil verloren oder sagte etwas anderes (« sag dem fahrer nicht warten » → « Der Fahrer ist nicht gekommen »). */
+const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\b.*\bwann\b.*\b(?:hol|abhol|bekomm|krieg)\w*/iu, GANZ_BUERO = { teamleiter: /\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\b.*\bwir\b.*\b(?:auf|schluss|ab)\b.*\bbüro\s+ob\b/iu, master: /\b(?:benutzer|konto|zugang|account)\b.*\banlegen\b.*\beinladung\b/iu };
+const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
+  if (istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   const drole = o.kontext && o.kontext.drole, q = !drole && o.welt && o.welt.ma ? mundart(txt(roh), { namen: (o.welt.ma.stamm || []).map((m) => txt(m && m.name)) }) : txt(roh).replace(/^(.*(?:^|\s)(?:kaputt|defekt|tropft|verstopft|fehlt|ausgefallen)(?!\p{L})[^,.;:]*?)\s+(?=erinner\p{L}*\s+mich\s)/iu, "$1, "); if (!q || notfallStufe(q) || q.length > 400 || q.startsWith("⇢") || /["„“]/u.test(q)) return null; const punkt = q.search(/:\s/u);
   for (const m of q.matchAll(SCHNITT)) {
     if (punkt >= 0 && m.index > punkt) return null; const links = txt(q.slice(0, m.index)), rechts = txt(q.slice(m.index + m[0].length)); if (links.split(" ").length < 2 || rechts.split(" ").length < 2) continue;
