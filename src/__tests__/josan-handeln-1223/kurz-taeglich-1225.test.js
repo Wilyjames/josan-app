@@ -1,6 +1,6 @@
 // WILY (A5, 25.12.2026) : die Aufträge von jedem Tag werden der Satz, den eine Karte liest. Erfundene Namen, Orte und Beträge.
 import { describe, it, expect } from "vitest";
-import { kurzAuftrag } from "../../modules/assistent/kurzAuftrag1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { ausNebensatz } from "../../modules/assistent/ausNebensatz1225.js";
+import { kurzAuftrag } from "../../modules/assistent/kurzAuftrag1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { UMZUG_GESTEN } from "../../modules/assistent/voll1224/umzug1225.js"; import { PAPIER_GESTEN } from "../../modules/assistent/voll1224/personalPapier.js"; import { ausNebensatz } from "../../modules/assistent/ausNebensatz1225.js";
 
 const NAMEN = ["Sverre Morgental", "Joris Fernbach", "Enno Sandmark", "Alba Testmann", "Cleo Musterfeld", "Linus Tannreich"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), t7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const WOCHE = { tag: "28.12-03.01.27", monday: "2026-12-28", blocks: ["Testdorf BÜ", "Musterstadt Gbf"].map((o) => ({ titles: t7(() => o), days: t7(() => ({ uhrzeit: "06:00-14:00" })), pers: [] })) };
@@ -40,4 +40,11 @@ describe("Aufträge von jedem Tag", () => {
   it("eine Frage bleibt eine Frage", () => { for (const q of ["Ist die Heizung im Haus Übungsblick kaputt?", "Bis wann gilt der Ausweis von Enno?", "Wer fährt morgen nach Musterstadt?"]) expect(lies("chefin", q)).toBe(null); });
   it("ein Befehl am Anfang ist keine Frage, auch wenn alle Wörter einer Frage darin stehen", () => { for (const q of ["Ändere die Telefonnummer von Alba Testmann auf 0170 1234567", "Ändere die Adresse von Alba Testmann: Musterweg 5, 12345 Musterstadt"]) expect(istFreieFrage(q), q).toBe(false); });
   it("klein getippt : das Verb steht an seinem Platz", () => { expect(ausNebensatz("dass der lohn morgen kommt")).toBe("der Lohn kommt morgen"); expect(ausNebensatz("dass sein Lohn freigegeben ist")).toBe("dein Lohn ist freigegeben"); });
+  it("Umzug ohne Haus, Abrechnungen an alle, Nachweis ohne Datum : die richtige Karte fragt nach", () => {
+    expect(lies("unterkunft", "alba und enno ziehen um")).toBe("Zieh Alba Testmann und Enno Sandmark um"); expect(lies("unterkunft", "wer zieht um")).toBe(null);
+    const umzug = UMZUG_GESTEN[0], nimmt = (s) => umzug.re.test(s) && umzug.passt(s); expect(nimmt("Zieh Alba Testmann und Enno Sandmark um")).toBe(true); expect(nimmt("Zieh Alba Testmann in Bett 2 um")).toBe(false);
+    expect(lies("lohn", "schick die abrechnungen für november raus")).toBe("Schick allen die Lohnabrechnungen für November"); expect(lies("lohn", "schick die rechnungen raus") || "").not.toMatch(/Lohnabrechnung/);
+    expect(lies("verwaltung", "schick die abrechnungen raus")).toMatch(/^Weise der Lohnbuchhaltung eine Aufgabe zu: Lohnabrechnungen an alle schicken/);
+    expect(PAPIER_GESTEN.find((g) => g.id === "nachweis_eintragen").re.test("Trag bei Alba Testmann den Nachweis Erste Hilfe ein")).toBe(true);
+  });
 });
