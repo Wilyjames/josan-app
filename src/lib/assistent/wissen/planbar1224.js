@@ -28,8 +28,8 @@ export const istFrageSatz = (text) => { const t = klar(text); return FRAGEWORT.t
 /** « (nicht) planbar », « einplanbar », « gesperrt » (une personne) : la question du radar. */
 export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum\b.*\bgesperrt\b/.test(klar(text)) && !/\b(plane|einplanen|trage|setze)\b/.test(klar(text));
 
-/** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
-export const nurFrage = (text) => planbarFrageAn() && (istFrageSatz(text) || istFreieFrage(text) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+/** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). Les phrases libres sont celles du bureau : dans l'app du Mitarbeiter « handy still nachts » reste un ordre. */
+export const nurFrage = (text, kontext = null) => planbarFrageAn() && (istFrageSatz(text) || (!!(kontext && kontext.drole) && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

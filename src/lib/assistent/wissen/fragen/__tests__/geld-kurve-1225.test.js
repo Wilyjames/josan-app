@@ -1,0 +1,12 @@
+// A5 (25.12.2026) : Arbeitskosten der Firma, Kurven übers Jahr, Umsatz und Kosten nebeneinander. Erfundene Beträge ; heute ist Mittwoch, 16.12.2026.
+import { describe, it, expect } from "vitest"; import { frag, text, mit } from "./hilfe-neu-1224.js"; import { zeiten } from "./welt-wirtschaft.js";
+const leer = { erloes: 0, kosten: 0, gewinn: 0, marge: null, ohneLohn: false, anteilig: false, fehlt: [], posten: [], zeilen: [] };
+const JAHR = () => ({ ...Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`monat:2026-0${i + 1}`, leer])), ...zeiten() }), W = (o = {}) => mit("statistikZeit", { zeiten: { ...JAHR(), ...o } });
+describe("Arbeitskosten und Kurven", () => {
+  it("ein Monat : die Summe der Firma", () => { for (const d of ["chefin", "statistiker"]) expect(text(frag(d, "Wie hoch waren die Arbeitskosten im November?", W()))).toContain("November 2026: 4.000,00 € Arbeitskosten."); });
+  it("das Jahr, Monat für Monat ; ein leerer Monat ist keine Null", () => { const t = text(frag("chefin", "Wie haben sich die Lohnkosten dieses Jahr entwickelt?", W())); expect(t).toContain("Arbeitskosten 2026: 12.500,00 € zusammen, am höchsten im Dezember 2026 mit 4.500,00 €."); expect(t).toContain("Januar 2026: nichts eingetragen"); expect(t).toContain("Dezember 2026: 4.500,00 € bisher"); expect(t).not.toContain("0,00 € A"); expect(t).not.toMatch(/: 0,00 €/); });
+  it("bei ein oder zwei Personen steht ihr Lohn nicht da", () => { const D = zeiten()["monat:2026-11"], t = text(frag("chefin", "Wie hoch waren die Arbeitskosten im November?", W({ "monat:2026-11": { ...D, posten: [] } }))); expect(t).toContain("nicht einzeln"); expect(t).not.toContain("4.000,00"); });
+  it("fehlen die Löhne, steht das da", () => { const D = zeiten()["monat:2026-11"], t = text(frag("chefin", "Wie hoch waren die Arbeitskosten im November?", W({ "monat:2026-11": { ...D, ohneLohn: true } }))); expect(t).toContain("noch nicht gerechnet"); });
+  it("wer Beträge nicht sieht, bekommt keinen", () => { const t = text(frag("teamleiter", "Wie haben sich die Lohnkosten dieses Jahr entwickelt?", mit("statistikZeit", { verborgen: true, hinweis: "" }))); expect(t).not.toMatch(/€/); });
+  it("Umsatz und Kosten nebeneinander", () => { const t = text(frag("chefin", "Umsatz und Kosten je Baustelle")); expect(t).toContain("Bahnhof Muster: Umsatz 10.000,00 €, Kosten 6.000,00 €, 4.000,00 € Plus"); expect(t).toContain("Umsatz noch keiner"); });
+});

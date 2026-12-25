@@ -3,7 +3,7 @@
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { txt, klein, nein, maVon, tagLesen, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js"; import { holen, frisch, schreiben, recht, GEAENDERT } from "./rsLesen.js";
 import { autoIm } from "./rsFuhrpark.js"; import { fahrzeugWort, fahrzeugeImSatz, fahrzeugRufname } from "../../../lib/assistent/fahrzeugImSatz.js"; import { schriftdeutsch, ordnung, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js";
 const repo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository, R = (p) => ({ rolle: p.profil, schreibRechte: p.schreibRechte }), da = (l) => (l || []).filter((x) => x && !x.deletedAt), eng = (s) => klein(s).replace(/[^a-z0-9äöü]+/gu, "");
-const DATUM = /(\d{2})\.(\d{2})\.(\d{4})/gu, tage = (s) => [...s.matchAll(DATUM)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|sag|frag|informier\p{L}*|erinner\p{L}*|weise|schick\p{L}*)(?!\p{L})/iu, LISTE = /\b(?:liste|übersicht|pdf|excel|csv|bericht|auswertung|foto|bild)\b/iu;
+const DATUM = /(\d{2})\.(\d{2})\.(\d{4})/gu, tage = (s) => [...s.matchAll(DATUM)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), FRAGE = /\?\s*$|^(?:bitte\s+)?(?:(?:bei|an|mit|für|von)\s+(?:wem|welche\p{L}*)|wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|sag|frag|informier\p{L}*|erinner\p{L}*|weise|schick\p{L}*)(?!\p{L})/iu, LISTE = /\b(?:liste|übersicht|pdf|excel|csv|bericht|auswertung|foto|bild)\b/iu;
 const KZ = /\b([A-ZÄÖÜ]{1,3}[-\s][A-Z]{1,2}\s?\d{1,4}[EH]?)\b/u;
 /** « beim achta », « vom siebna », « den 8er » : die Nummer am Ende des Namens, wenn nur ein Fahrzeug sie trägt. */
 export function wagenIm(o, alle) {
