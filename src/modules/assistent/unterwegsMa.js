@@ -9,7 +9,7 @@
 //  déjà lire (`satz`). Rien sur l'absence d'un collègue : elle ne se montre pas ici. Une question reste une question : null, le chemin d'hier.
 // ============================================================
 import { tagGesagt } from "./voll1224/maFrage1225.js";
-import { notfallJetzt, beinaheUnfall, BEINAHE_KOPF } from "./unterwegsUnfall.js";
+import { notfallJetzt, beinaheUnfall, beinaheKopf } from "./unterwegsUnfall.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
 import { LN_AKZEPTIERT_ST } from "../ln/logic.js";
@@ -106,7 +106,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
   if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
-  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
+  if (beinaheUnfall(q)) return { f: F(beinaheKopf(q), { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es|des|dat)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };

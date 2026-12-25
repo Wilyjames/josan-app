@@ -3,7 +3,7 @@
 //  « max is da », « wochenbericht: 40 meter fertig », « die aufgabe schaff ich erst freitag » → der klare Satz, den die Karte schon liest. Karte, Recht und « Ja » bleiben, wo sie sind.
 //  Gemessen an 117 eigenen Sätzen : 48 fanden ihre Karte. « schick den wochenbericht » bot « Plan senden » an, « mach die leistungsnachweise fertig » schloss die Woche ab.
 // ============================================================
-import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js";
 const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 600) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), fest = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], TAG = "(?:heute|gestern|vorgestern|morgen|übermorgen|(?:am\\s+|nächsten\\s+|letzten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?\\d{1,2}\\.(?:0?[1-9]|1[0-2])(?![\\d])(?:\\.(?:\\d{4})?)?(?!\\s*uhr))";
 const ZAHLWORT = { ein: 1, einen: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5 };
@@ -17,12 +17,12 @@ const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwa
 const ABT_ALLE = ABT.map(([a]) => a).join("|"), abt = (w) => ABT.find(([a]) => R(`^(?:${a})$`).test(w))[1];
 const TEAM = "(?:team|jungs|leuten?|truppe|mannschaft|kolonne|kollegen)";
 
-/** → null · Text des klaren Satzes. namen, orte, kunden : die vollen Namen aus den Stammdaten und dem Plan. */
+/** → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage (tlBuehne1225.js). namen, orte, kunden : die vollen Namen aus den Stammdaten und dem Plan. */
 export function tlAuftrag(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] } = {}) {
   let s = String(roh || "").trim().replace(/[\s.!]+$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").replace(/\s+/gu, " "); if (!s || s.length > 220) return null; const frageZeichen = /\?$/u.test(s); s = s.replace(/\?$/u, "").trim();
   const ohneBitte = s.replace(/^(?:bitte\s+|mal\s+)?(?:kannst\s+du|könntest\s+du|kannste)\s+(?:bitte\s+|mal\s+)*/iu, ""), gebeten = ohneBitte !== s; s = ohneBitte.replace(/^bitte\s+/iu, ""); if (frageZeichen && !gebeten) return null;
   let m; const hat = (x) => R(x).test(s), nimm = (x) => (m = R(x).exec(s));
-  if (/^(?:wer|wann|wo|wie|warum|wieso|welche\S*|was)\s/iu.test(s) && !hat("\\b(?:erinner|mahn)\\p{L}*\\s+(?:die|sie|alle)$")) return null;
+  if (/^(?:wer|wann|wo|wie|warum|wieso|welche\S*|was)\s/iu.test(s) && !/\b(?:wetter|sicherungsplan|sicherungsanweisung|lageplan)\b|^wer\s.*\b(?:bei|mit)\s+mir$|^wer\s.*\bin\s+meine[mr]\s+\S+$/iu.test(s) && !hat("\\b(?:erinner|mahn)\\p{L}*\\s+(?:die|sie|alle)$|^wer\\s.*\\bleistungsnachweis\\p{L}*\\b.*\\bsoll\\b")) return null;
   const ort = [...orte].sort((a, b) => b.length - a.length).find((o) => o && s.toLowerCase().includes(o.toLowerCase())) || "", ortRe = ort ? fest(ort) : "", ohneOrt = ort ? s.replace(new RegExp(ortRe, "iu"), " ") : s;
   const kunde = kunden.find((k) => k && ohneOrt.toLowerCase().includes(k.toLowerCase())) || "", ohneKunde = kunde ? ohneOrt.replace(new RegExp(fest(kunde), "iu"), " ") : ohneOrt;
   const treffer = namen.filter((n) => n && R(`(?:^|[\\s,:])${fest(n)}(?![\\p{L}])`).test(ohneKunde)), teil = treffer.length ? treffer : namen.filter((n) => n && n.split(/\s+/u).some((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1 && R(`(?:^|[\\s,:])${fest(w)}(?![\\p{L}])`).test(ohneKunde)));
@@ -91,7 +91,7 @@ export function tlAuftrag(roh, { jetzt = new Date(), namen = [], orte = [], kund
   if ((kunde || ort) && nimm("^termin\\s+(?:mit|bei|beim)\\s+.*\\bvorbereiten$")) return `Bereite den Kundentermin für ${kunde || ort} vor`;
   if (nimm("^meldung\\s+an\\s+den\\s+auftraggeber\\s*[,:]\\s*(.{4,})$")) return `Bereite eine Meldung an den Auftraggeber vor: ${text(m[1])}`;
   if (nimm("^(?:schreib|sag|schick)\\p{L}*\\s+(?:allen|den)\\s+fahrern\\s*[,:]?\\s+(?:sie\\s+sollen\\s+|dass\\s+)?(.{4,})$") && !/:\s/u.test(s)) return `Schreib allen Fahrern: ${text(m[1])}`;
-  return nachIdee();
+  const Z = { s, hat, nimm, R, ort, ortRe, orte, wer, WER, namen, kunde, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TEAM, TAG, jetzt, tagIso, gebeten }; return tlBuehne(Z) || nachIdee() || tlWorte(Z);
 
   /** Zweiter Blick, nach dem Ding und dem Tun statt nach dem Wortlaut. Nur Feststellungen und Bitten, nie eine Frage. */
   function nachIdee() {

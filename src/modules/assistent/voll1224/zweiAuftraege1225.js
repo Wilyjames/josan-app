@@ -3,7 +3,7 @@
 // Geschnitten wird nur, wo nach dem « und » oder dem Komma wirklich eine neue Bitte oder Frage beginnt. Der Text einer Nachricht (« sag ihm, er soll … und … ») bleibt ganz. PUR.
 import { istKatalogSatz } from "../../../lib/assistent/katalogWort1225.js"; import { zusammenGesagt } from "../kurzAuftrag1225.js"; import { mundart } from "./maMundart1225.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { notfallStufe } from "../notfall1225.js"; import { txt, maVon } from "../handelnBueroHilfe.js"; import { istAenderungsauftrag } from "../../../lib/assistent/auftragOffen1224.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { tafelSatz } from "./auftragTafel1225.js"; import { genannte } from "./kartenWache.js";
 
-import { istAussage, UND_BUERO } from "./aussage1225.js";
+import { istAussage, UND_BUERO } from "./aussage1225.js"; import { VORSCHUSS_GRUND, PLAN_BETT } from "./maPass1225.js";
 const UND = "(?:und|ond|un|unn|dann|danach|außerdem|anschließend)", SCHNITT = new RegExp(`\\s*[,.;!?]\\s+(?:${UND}\\s+)*|\\s+(?:${UND}\\s+)+`, "giu");
 const TUN = "fang|schick|send|schreib|sag|gib|jib|teil|informier|meld|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|druck|exportier|lad|genehmig|lehn|ordne|setz|nimm|nemm|nehm|stell|stornier|buch|bestell|frag|forder|schließ|sperr|streich|lösch|verlänger|ersetz|korrigier|änder|zieh|hol|bring|zahl|öffne|bereite|rechne|zeig|lass|kündig|vergib|verteil|notier";
 const FRAGEWORT = "wer|wen|wem|was|wat|wo|wie|wieviel|wann|warum|welche[rsnm]?|ob|ist|is|isch|sind|hat|hot|hab(?:en|t)?|gibt|kann|war";
@@ -59,9 +59,10 @@ const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genann
 const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s, z) || istAenderungsauftrag(s, true) || !!(z.ordre && z.ordre(s)) || !!(z.kennt && z.kennt(s));
 /** Diese Sätze liest ein Leser schon ganz, mit beiden Teilen (MA-3 25.12, maBau1225.js, teamBau1225.js) : geschnitten ging der zweite Teil verloren oder sagte etwas anderes (« sag dem fahrer nicht warten » → « Der Fahrer ist nicht gekommen »). */
 const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\b.*\bwann\b.*\b(?:hol|abhol|bekomm|krieg)\w*/iu, GANZ_BUERO = { teamleiter: /\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\b.*\bwir\b.*\b(?:auf|schluss|ab)\b.*\bbüro\s+ob\b/iu, master: /\b(?:benutzer|konto|zugang|account)\b.*\banlegen\b.*\beinladung\b/iu };
-const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
+const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q) || VORSCHUSS_GRUND.test(q));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
+  if (!(o.kontext && o.kontext.drole)) { const b = PLAN_BETT.exec(txt(roh).replace(/[\s.!?]+$/u, "")); if (b) return [{ satz: b[1], zeigt: b[1] }, { satz: "Wo schlafe ich?", zeigt: "Wo schlafe ich?" }]; }   // MA-3 25.12 (Z0) : das Bett wurde verschwiegen
   if (istKatalogSatz(roh) || istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   if (o.kontext && o.kontext.drole === "teamleiter" && UND_BUERO.test(txt(roh)) && istAussage(txt(roh).replace(UND_BUERO, ""))) return null;   // MA-3 25.12 (Z0) : was am Gleis los ist, geht schon ans Büro ; « und sag Büro » ist keine zweite Bitte
   { const p = zusammenGesagt(roh, o); if (p) return p; }
