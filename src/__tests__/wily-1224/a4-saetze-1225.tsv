@@ -1729,3 +1729,74 @@ po_laufzeit	projektmanager	Die in Übungstal sind erst Mitte März fertig, schie
 projektneu	projektmanager	Neue Bausache Modellingen, bitte aufsetzen.
 projektneu	projektmanager	Weil der Auftrag jetzt da ist, lege dazu das Projekt an.
 fg_mitnehmen	fahrgemeinschaft	Mitfahrgelegenheit für Max gesucht, Freitag Probeheim
+uk_kaution	unterkunft	Kaution für Haus Muster bezahlt, 500 Euro
+uk_kaution	unterkunft	die Kaution von der Pension Probe ist überwiesen, 800 Euro
+uk_kaution	unterkunft	Kaution Wohnung Modell 1.200 Euro hinterlegt
+uk_kaution	unterkunft	trag bitte ein dass die Kaution fürs Haus Muster gezahlt ist
+uk_kaution	unterkunft	kaution pension probe zurück
+uk_kaution	unterkunft	Wir haben die Kaution vom Haus Muster zurückbekommen, 500 Euro
+uk_kaution	unterkunft	der Vermieter hat die Kaution der Wohnung Modell erstattet
+uk_kaution	unterkunft	Vermieter behält 200 Euro Kaution ein wegen Schaden an der Tür, Haus Muster
+uk_kaution	unterkunft	Kaution Haus Muster einbehalten 150 Euro weil der Boden kaputt ist
+uk_kaution	unterkunft	d Kaution vom Haus Muster isch zahlt, 500 Euro
+uk_kaution	unterkunft	mir hent d Kaution vo dr Pension Probe zrück
+uk_kaution	unterkunft	de Kaution för Haus Muster is betahlt
+uk_kaution	unterkunft	Kautzion haus muster 500 gezahlt
+uk_kaution	unterkunft	Kaution gezahlt
+uk_kaution	unterkunft	Kaution ist wieder da von Haus Muster
+uk_kaution	unterkunft	Buche die Kaution vom Haus Muster als gezahlt: 500 Euro
+uk_kaution	unterkunft	äh die Kaution, also Haus Muster, 600 nein 500 Euro sind gezahlt
+uk_kaution	unterkunft	Chef Kaution Haus Muster habe ich gegeben 500 Euro
+uk_kaution	unterkunft	Könntest du bitte vermerken, dass die Kaution für die Wohnung Modell in Höhe von 900 Euro überwiesen wurde
+uk_kaution	unterkunft	die 500 Euro Kaution vom Haus Muster sind zurück
+uk_kaution	unterkunft	Kaution nicht zurück, 300 Euro einbehalten, Haus Muster
+fg_vorschlag_nein	fahrgemeinschaft	Lehne den Fahrt-Vorschlag nach Testdorf ab
+fg_vorschlag_nein	fahrgemeinschaft	den Vorschlag für Hanau morgen ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	Vorschlag mit Linus nein, der Umweg ist zu groß
+fg_vorschlag_nein	fahrgemeinschaft	die vorgeschlagene Fahrt von Linus will ich nicht
+fg_vorschlag_nein	fahrgemeinschaft	lehn den vorschlag ab weil der umweg zu groß ist
+fg_vorschlag_nein	fahrgemeinschaft	vorschlag testdorf weg
+fg_vorschlag_nein	fahrgemeinschaft	Verwirf den Vorschlag für Montag
+fg_vorschlag_nein	fahrgemeinschaft	du Vorschlag Linus nicht machen
+fg_vorschlag_nein	fahrgemeinschaft	der Vorschlag passt nicht, ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	den vorschlag vom Linus lehnst ab
+fg_vorschlag_nein	fahrgemeinschaft	dä Vorschlag nach Testdorf wolle mer net
+fg_vorschlag_nein	fahrgemeinschaft	Bitte lehnen Sie die für Dienstag vorgeschlagene Fahrt nach Hanau ab
+fg_vorschlag_nein	fahrgemeinschaft	Fahrtvorschlag Testdorf ablehnen: der Fahrer kann nicht
+fg_vorschlag_nein	fahrgemeinschaft	streich den Vorschlag für Übungstal
+fg_vorschlag_nein	fahrgemeinschaft	Nein zum Vorschlag Hanau, Grund: die Uhrzeit passt nicht
+fg_vorschlag_nein	fahrgemeinschaft	vorschlag ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	den Vorschlag, äh, den für Testdorf, nicht nehmen
+fg_vorschlag_nein	fahrgemeinschaft	lehne vorschlag linus testdorf ab umweg
+fg_vorschlag_nein	fahrgemeinschaft	i will den Vorschlag net
+fg_problem_auf	fahrgemeinschaft	Öffne das Problem mit der Fahrt nach Testdorf wieder
+fg_problem_auf	fahrgemeinschaft	das Problem mit der Fahrt von Linus ist wieder da
+fg_problem_auf	fahrgemeinschaft	Problem Fahrt Hanau wieder öffnen
+fg_problem_auf	fahrgemeinschaft	mach das Problem nochmal auf
+fg_problem_auf	fahrgemeinschaft	das Problem ist doch nicht gelöst
+fg_problem_auf	fahrgemeinschaft	Problem mit dem Bus doch nicht geklärt
+fg_problem_auf	fahrgemeinschaft	problem wieder auf
+fg_problem_auf	fahrgemeinschaft	's Problem mit dr Fahrt isch wieder da
+fg_problem_auf	fahrgemeinschaft	dat Problem met der Fahrt is widder da
+fg_problem_auf	fahrgemeinschaft	du machen Problem wieder auf
+fg_problem_auf	fahrgemeinschaft	Das Thema mit der Fahrt nach Übungstal bitte wieder aufmachen
+fg_problem_auf	fahrgemeinschaft	der Ärger mit der Fahrt von Alba ist wieder da
+pj_archiv	projektmanager	Hol das Projekt Übung Eins aus dem Archiv
+pj_archiv	projektmanager	Projekt Übung Eins wieder öffnen
+pj_archiv	projektmanager	P-9001 wieder aufmachen
+pj_archiv	projektmanager	reaktiviere das Projekt P-9001
+pj_archiv	projektmanager	Baustelle Hanau wieder öffnen
+pj_archiv	projektmanager	das Projekt P-9002 bitte aus dem Archiv zurückholen
+pj_archiv	projektmanager	übung eins aus archiv zurück
+pj_archiv	projektmanager	Projekt aus dem Archiv holen
+pj_archiv	projektmanager	Hanau geht weiter, hol das Projekt aus dem Archiv
+pj_archiv	projektmanager	mach des Projekt Übung Eins wieder auf
+pj_archiv	projektmanager	dat Projekt Übung Eins widder opmaache
+pj_archiv	projektmanager	Projekt P-9001 wieder aktivieren
+pj_archiv	projektmanager	du öffnen Projekt P-9001 wieder
+pj_archiv	projektmanager	Würden Sie das Projekt Übung Zwei bitte wieder eröffnen
+pj_archiv	projektmanager	Das Projekt P-9001 ist versehentlich im Archiv gelandet, hol es wieder raus
+pj_archiv	projektmanager	öffne P-9003 wieder
+pj_archiv	projektmanager	Projekt P-9003 war doch nicht fertig, bitte wieder öffnen
+pj_archiv	projektmanager	Hol die Baustelle Testdorf wieder aus dem Archiv
+pj_archiv	projektmanager	P-9002 raus aus dem Archiv

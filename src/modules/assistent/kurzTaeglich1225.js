@@ -23,8 +23,6 @@ const REGELN = [
   [UK, (s, d, h) => { const z = VON_BIS.exec(s); if (!z || !d.personen.length || haus(s, h) || !W("doppelzimmer|einzelzimmer|zimmer|betten|bett|unterkunft").test(s) || !/\b(?:brauch|such|buch|find|reservier|besorg)/iu.test(s)) return null; return `Buche eine Unterkunft${d.ort ? ` in ${d.ort}` : ""} für ${und(d.personen)} vom ${kurzTag(imDatum(z[1], d))} bis ${kurzTag(imDatum(z[2], d))}`; }],
   // « verlänger alba bis 10. januar im haus … »
   [UK, (s, d) => { const m = d.p && /^(?:bitte\s+)?verl[äa]nger\S*\s/iu.test(s) && !W("\\p{L}*vertrag|urlaub|schicht|krank\\p{L}*|frist|termin|erinnerung|projekt|auftrag").test(s) && /\bbis\s+(?:zum\s+)?(\d{1,2}\.\d{1,2}\.(?:\d{4})?)/iu.exec(s); return m ? `Verlängere die Unterkunft von ${d.p} bis ${kurzTag(imDatum(m[1], d))}` : null; }],
-  // « trag für haus … 500 euro kaution ein »
-  [UK, (s, d, h) => { const n = haus(s, h), m = n && /\bkaution\b/iu.test(s) && /(\d[\d.,]*)\s*(?:€|euro)/iu.exec(s); return m && !/\?|\bzurück\b/iu.test(s) ? `Notier beim ${hausWort(n)}: Kaution ${euroGesagt(m[1])}` : null; }],
   // « das haus … hat jetzt 8 betten »
   [UK, (s, d, h) => { const n = haus(s, h), m = n && /\b(?:hat|sind|gibt\s+es)\s+(?:jetzt|nun|ab\s+sofort)\s+(?:nur\s+|noch\s+)*(\d{1,3})\s+(?:betten|plätze|schlafplätze)\b/iu.exec(s); return m ? `Setz die Betten im ${hausWort(n)} auf ${m[1]}` : null; }],
   // « im haus … ist die heizung kaputt »
