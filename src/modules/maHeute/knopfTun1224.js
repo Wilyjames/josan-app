@@ -25,9 +25,9 @@ const stand = (r) => (r && r.ok ? { ok: true } : ((r && r.bericht) || []).some((
 
 async function lauf(h, titel, schritte, satz) {
   const auftrag = { id: `knopf:${schritte[0].porte}`, titel, schritte }; const id = `knopf-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-  if (typeof navigator !== "undefined" && navigator.onLine === false) { const w = await jaBehalten({ id, auftrag, frage: satz }); if (w) return stand(w); }
-  const r = await auftragAusfuehren(auftrag, { akteur: { name: h.name, rolle: null }, tueren: maTueren(h.tueren.maKern), speicher: geraeteSpeicher(), frage: satz, wahl: true, ausstand: () => ausstehendeSchreibungen() });
-  return stand(r);
+  if (typeof navigator !== "undefined" && navigator.onLine === false) { const w = await jaBehalten({ id, auftrag, frage: satz, foto: h.tueren.maKern.dateiDa ? maTueren(h.tueren.maKern).maFotoVorab : null }); if (w) return stand(w); }
+  const r = await auftragAusfuehren(auftrag, { akteur: { name: h.name, rolle: null }, tueren: maTueren(h.tueren.maKern), speicher: geraeteSpeicher(), frage: satz, wahl: true, ausstand: () => ausstehendeSchreibungen(), ...(typeof navigator !== "undefined" && navigator.onLine === false ? { ausstandWarten: { maxMs: 0 } } : {}) });
+  const da2 = stand(r); return !da2.wartet ? da2 : { ...da2, versucht: ((r && r.bericht) || []).filter((b) => b && b.stand !== SCHRITT_STAND.NICHT_VERSUCHT).length };
 }
 
 /** Une semaine d'un seul appel : la commande de « Wochenplan bestätigen » (bestaetigung/befehle.js), pour les Schichten jamais répondues. Une Schicht modifiée après coup garde sa porte à elle.
@@ -75,7 +75,7 @@ export async function knopfTun(k, { jetzt = new Date(), lesen = null, zeige = ()
     const woche = G.mehrmals && schritte.length > 1 && schritte[0].args && schritte[0].args.weekTag;
     if (woche && !versucht.has(woche) && !(typeof navigator !== "undefined" && navigator.onLine === false)) { versucht.add(woche); const n = await ganzeWoche(h, schritte).catch((e) => { console.warn("[ma] Woche", e); return 0; }); if (n) { getan += n; zeige(getan); continue; } }
     const x = await lauf(h, g.titel, schritte, G.satz); if (!x.ok) return x;
-    if (x.wartet) { const marke = JSON.stringify(schritte.map((s) => s.args && (s.args.sid || s.args.id || s.args))); if (!G.mehrmals || gewartet.has(marke)) return x; gewartet.add(marke); for (const s of schritte) if (s.args && s.args.sid) sids.add(s.args.sid); wartet = x; }   // sans réseau, « Alle » garde toutes les semaines, pas seulement la première
+    if (x.wartet) { const marke = JSON.stringify(schritte.map((s) => s.args && (s.args.sid || s.args.id || s.args))); if (!G.mehrmals || gewartet.has(marke)) return x; gewartet.add(marke); for (const s of x.versucht ? schritte.slice(0, x.versucht) : schritte) if (s.args && s.args.sid) sids.add(s.args.sid); wartet = x; getan += x.versucht || schritte.length; zeige(getan); continue; }   // sans réseau, « Alle » garde toutes les semaines, pas seulement la première
     getan += schritte.length; zeige(getan);
     if (k.tun === "uebergabe" && !x.wartet) { const { uebergabeWarten } = await import("../material/uebergabeWarten.js"), ids = new Set(schritte.map((s) => s.args && s.args.id)); if ((await uebergabeWarten.wartende()).some((w) => ids.has(w.id))) return { ok: true, wartet: true, text: WARTET_TEXT }; }   // la porte rend « gut » quand la réponse attend sur le téléphone : jamais « angenommen » avant le serveur
     if (!G.mehrmals) return da(G.fertig);

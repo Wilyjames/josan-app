@@ -1,7 +1,8 @@
 // MA-3 · 24.12.2026 — le « Ja » donné à Wily sans réseau : gardé, envoyé une fois au retour, refus dit. Données inventées.
 import { beforeEach, expect, it, vi } from "vitest";
-const S = vi.hoisted(() => ({ an: true, antwort: null, rufe: [], melden: [] }));
+const S = vi.hoisted(() => ({ liegt: null, an: true, antwort: null, rufe: [], melden: [] }));
 vi.mock("../lib/zweiGeraete1224.js", () => ({ zweiGeraeteAn: () => S.an }));
+vi.mock("../lib/storage.js", async (o) => { const m = await o(); return { ...m, ausstehendeSchreibungen: () => S.liegt || m.ausstehendeSchreibungen() }; });
 vi.mock("../modules/assistent/handelnKonto.js", () => ({
   NEHMEN_REFUS: { schon: { code: "schon_beantwortet", text: "schon" }, stumm: { code: "server_stumm", text: "stumm" } },
   laufRuf: (id, ruf) => { if (ruf) S.rufe.push([id, ruf]); return "ruf-1"; },
@@ -52,4 +53,23 @@ it("Schalter aus, keine Fotowahl oder nicht ablegbar: das Nein von gestern", asy
 it("vor Ort ohne Netz: die Uhrzeit des Ja reist mit, auch wenn es später rausgeht", async () => {
   const vor = Date.now(); await behalten(auftrag("maPraesenz", { st: "vorort" })); const [x] = await jaWarten.wartende(), am = Date.parse(x.auftrag.schritte[0].args.am);
   expect(am).toBeGreaterThanOrEqual(vor); expect(am).toBeLessThanOrEqual(Date.now()); expect(x.auftrag.schritte[1].args && x.auftrag.schritte[1].args.am).toBeFalsy();
+});
+it("MA-TELEFON 25.12: fällt das Netz beim Nachholen wieder weg, bleibt der Rest als Ja liegen, und kein Schritt läuft doppelt", async () => {
+  const vier = { id: "ja", titel: "Schichten bestätigen", stufe: "ausfuehren", schritte: ["s1", "s2", "s3", "s4"].map((sid) => ({ porte: "maVorschuss", text: sid, args: { sid, ruf: `r-${sid}` } })) };
+  await behalten(vier); S.antwort = null; const da = [];
+  tuer.mockImplementation(async ({ sid }) => { if (sid === "s3" && !da.includes("weg")) { da.push("weg"); S.antwort = STUMM; throw new TypeError("Failed to fetch"); } da.push(sid); return { ok: true }; });
+  await jaWarten.nachholen(); expect(da).toEqual(["s1", "s2", "weg"]);
+  expect((await jaWarten.wartende()).map((x) => x.auftrag.schritte.map((s) => s.args.sid))).toEqual([["s3", "s4"]]);
+  S.antwort = null; await jaWarten.nachholen(); expect(da).toEqual(["s1", "s2", "weg", "s3", "s4"]); expect(await jaWarten.wartende()).toEqual([]);
+});
+it("MA-TELEFON 25.12: liegt die Schreibung eines Schritts noch in der Schlange des Geräts, laufen die nächsten trotzdem", async () => {
+  const vier = { id: "ja", titel: "Schichten bestätigen", stufe: "ausfuehren", schritte: ["s1", "s2", "s3"].map((sid) => ({ porte: "maVorschuss", text: sid, args: { sid } })) };
+  await behalten(vier); S.antwort = null; const da = []; S.liegt = []; tuer.mockImplementation(async ({ sid }) => { da.push(sid); S.liegt = [...S.liegt, { key: `state:x:${sid}`, seit: sid }]; return { ok: true }; });
+  await jaWarten.nachholen(); S.liegt = null; expect(da).toEqual(["s1", "s2", "s3"]); expect(await jaWarten.wartende()).toEqual([]);
+}, 60_000);
+
+it("MA-TELEFON 25.12: hat der Knopf das Foto schon wählen lassen, fragt niemand ein zweites Mal", async () => {
+  const foto = vi.fn(async () => ({ ok: true, ids: ["file-r1-0"], namen: ["schein.jpg"] })), vorab = vi.fn(); jaHostSetzen({ akteur: { name: "Erika Muster" }, tueren: { maScheinSenden: tuer, maFotoVorab: vorab }, speicher: null });
+  const l = await jaBehalten({ id: "l2", auftrag: { id: "s", titel: "Krankenschein senden", schritte: [{ porte: "maScheinSenden", text: "x", args: { ruf: "r1" } }] }, foto });
+  expect(l.bericht[0].stand).toBe("wartet"); expect(vorab).not.toHaveBeenCalled(); expect(foto).toHaveBeenCalledTimes(1); expect((await jaWarten.wartende())[0].auftrag.schritte[0].args.fotos.ids).toEqual(["file-r1-0"]);
 });
