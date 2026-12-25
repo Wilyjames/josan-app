@@ -1094,7 +1094,7 @@
   },
   "D2.bautagebuch.freigabe": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -1166,7 +1166,7 @@
   },
   "D2.ln.nachtragAbrechnen": {
    "domaene": "ln",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 1,
    "paie": false
   },
