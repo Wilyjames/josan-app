@@ -14,6 +14,10 @@ describe('planspielFassung · direkt · raumInhalt', () => {
     expect(r.zahl).toHaveLength(3); expect(ids(r.dazu)).toEqual(['haus:u1']); expect(r.satz).toBe('Jetzt: 3 Betten. Das sind Betten in 1 Unterkunft.')
     expect(STUFEN.find((x) => x.id === 'zuweisen').text).not.toMatch(/das Bett fehlt/)
   })
+  it('Unterkunft, Bedarf: dieselbe Person auf zwei Baustellen ist eine Person mit zwei Fällen', () => {
+    const p = (ma, b) => o(`bedarf:${ma}:${b}`, 'bedarf', 'offen', ['mitarbeiter:' + ma, 'baustelle:' + b], { name: 'Test ' + ma }), r = (l) => raumInhalt('unterkunft', l)('bedarf')
+    expect(r([p('m1', 'A'), p('m1', 'B'), p('m2', 'A')])).toMatchObject({ satz: 'Jetzt: 3 Fälle bei 2 Personen.', zahl: { length: 3 } }); expect(r([p('m1', 'A'), p('m2', 'A')]).satz).toBe('Jetzt: 2 Personen.')
+  })
   it('D13 · Fuhrpark: gültige Führerscheine begleiten, ein Fahrzeug und seine Panne sind eine Sache ; eine Panne ohne ihr Fahrzeug im Raum zählt', () => {
     const r = raumInhalt('fuhrpark', [o('fahrzeug:1', 'pruefen', 'blockiert'), o('schein:a', 'pruefen'), o('schein:b', 'pruefen', 'offen'), o('fahrzeug:5', 'werkstatt', 'blockiert', ['panne:9']), o('panne:9', 'werkstatt', 'offen', ['fahrzeug:5']), o('foto:9', 'werkstatt', 'ohne', ['panne:9']), o('panne:8', 'werkstatt', 'offen', ['fahrzeug:1'])])
     expect(ids(r('pruefen').zahl)).toEqual(['fahrzeug:1', 'schein:b']); expect(r('pruefen').satz).toBe('Jetzt: 1 Fahrzeug und 1 Führerschein. Geprüft und gültig: 1 Führerschein.')

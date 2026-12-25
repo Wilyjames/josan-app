@@ -39,7 +39,10 @@ describe("der Lauf", () => {
   it("die Lesung fällt : ungelesen, nie gelöst ; « Neu lesen » liest sofort ; aus : Schluss", async () => {
     let n = 0; const u = uhrwerk(), s = [], x = await beweisStarten(nl, (b) => s.push(b), { lesen: async () => { n += 1; if (n < 2) throw new Error("weg"); return M1({ [nl.dinge[0].id]: { offen: false } }); }, ...u, jetzt: () => am }); await u.weiter(); expect(s.at(-1).stand).toBe("ungelesen"); await x.neu(); expect(s.at(-1).stand).toBe("geprueft"); const m = s.length; x.aus(); while (u.l.length) await u.weiter(); expect(s).toHaveLength(m);
   });
-  it("eine Ursache ohne Leser : nichts, keine Behauptung", async () => { const f = vi.fn(); expect(await beweisStarten({ ursache: "rechnung", porte: "x", dinge: [{ id: "rechnung:1" }] }, f)).toBe(null); expect(f).not.toHaveBeenCalled(); });
+  it("eine Lesung, die hängen bleibt, sperrt nichts : nach der Frist ungelesen, und « Neu lesen » geht", async () => {
+    vi.useFakeTimers(); try { let n = 0; const s = [], x = await beweisStarten(nl, (b) => s.push(b), { lesen: () => { n += 1; return n < 2 ? new Promise(() => {}) : Promise.resolve(M1({ [nl.dinge[0].id]: { offen: false } })); }, jetzt: () => am }); await vi.advanceTimersByTimeAsync(2000); expect(s.at(-1).stand).toBe("liest"); await vi.advanceTimersByTimeAsync(25000); expect(s.at(-1).stand).toBe("ungelesen"); await x.netz(); expect(s.at(-1).stand).toBe("geprueft"); const m = n; x.netz(); expect(n).toBe(m); x.aus(); } finally { vi.useRealTimers(); }
+  });
+  it("eine Ursache ohne Leser : nichts, keine Behauptung", async () => { const f = vi.fn(); expect(await beweisStarten({ ursache: "zuordnung", porte: "x", dinge: [{ id: "kosten:1" }] }, f)).toBe(null); expect(f).not.toHaveBeenCalled(); });
 });
 
 describe("die Leser", () => {
@@ -50,7 +53,7 @@ describe("die Leser", () => {
     const beleg = { anfragen: [1, 2].map((id) => ({ id: `t${id}`, status: "beleg_ausstehend", schichtDatum: "2026-12-20", betragFreigegeben: 40 })), transaktionen: [1, 2].map((id) => ({ id: `x${id}`, anfrageId: `t${id}`, betrag: 40, status: "gesendet" })), belege: [{ id: "b2", transaktionId: "x2", status: "eingereicht" }] };   // so liegt es im Speicher : nebeneinander
     r = await lageLesen("beleg", [{ id: "anfrage:t1" }, { id: "anfrage:t2" }], Q({ "state:fuelreq": beleg })); expect([...r.values()].map((x) => x.offen)).toEqual([true, false]);
     await expect(lageLesen("ja", [{ id: "antrag:a1" }], Q({ "state:antraege": new Error("weg") }))).rejects.toThrow(); await expect(lageLesen("pruefen", [{ id: "anfrage:1" }], Q({}))).rejects.toThrow(/nicht gelesen/);
-    expect(leserFuer("pruefen", [{ id: "ln:2026-12-28:0-1" }])).toBe(null); expect(leserFuer("person", [{ id: "schicht:2026-12-28:0-1" }, { id: "ln:x" }])).toBe(null);
+    expect(leserFuer("rechnung", [{ id: "rechnung:1" }])).toBe(null); expect(leserFuer("person", [{ id: "schicht:2026-12-28:0-1" }, { id: "ln:x" }])).toBe(null);
   });
   it("Tankbeleg : die Überweisung liegt neben der Anfrage ; nach dem Erinnern fehlt der Beleg noch, erst mit Beleg ist es gelöst", async () => {
     const S = (belege) => ({ "state:fuelreq": { anfragen: [{ id: "f1", status: "gesendet", schichtDatum: "2026-12-01" }], transaktionen: [{ id: "t1", anfrageId: "f1", betrag: 40, gesendetAm: "2026-12-01T08:00:00Z" }], belege } }), d = [{ id: "anfrage:f1" }];
@@ -62,6 +65,11 @@ describe("die Leser", () => {
     const w = { tag: "28.12-03.01.27", monday: "2026-12-27T23:00:00.000Z", blocks: [] }, id = "schicht:2026-12-28:0-1", mit = (je, mehr = {}) => ({ ...Q({}), wochen: async () => [w], stand: async () => ({ weeks: [{ ...w, alt: true }], sd: { mitarbeiter: [] } }), motor: async () => ({ ...M, ersatzWege: async (_d, o) => { expect(o.standVon().weeks).toEqual([w]); return je && { je: { [id]: je } }; } }), ...mehr });
     const l = async (je, m) => (await lageLesen("person", [{ id }], mit(je, m))).get(id); expect(await l({ wege: [], grund: M.SCHON })).toMatchObject({ offen: false, eingetragen: true }); expect(await l({ wege: [{}] })).toMatchObject({ offen: true }); expect(await l({ wege: [], grund: M.KEIN_ERSATZ })).toMatchObject({ offen: true }); expect(await l({ wege: [], grund: M.UNGERECHNET })).toBe(null);
     await expect(l(null)).rejects.toThrow(/nicht gelesen/); await expect(l({ wege: [], grund: M.SCHON }, { wochen: async () => { throw new Error("Plan nicht gelesen"); } })).rejects.toThrow();
+  });
+  it("Leistungsnachweis : fehlt, da, zu prüfen ; ein Kasten, der keinen braucht, ist kein Urteil", async () => {
+    const pers = (n) => ({ perDay: Array.from({ length: 7 }, (_, i) => (i === 0 ? { fn: "100 SI", gemeldet: n } : {})) }), kasten = (t) => ({ titles: [t, "", "", "", "", "", ""], days: Array.from({ length: 7 }, (_, i) => (i ? {} : { uhrzeit: "07:00-15:00" })), pers: [pers("Alba Testmann")], mat: [] });
+    const w = { tag: "21.12-27.12.26", monday: "2026-12-20T23:00:00.000Z", blocks: [kasten("Testdorf BÜ")] }, q = (ln) => ({ ...Q({ "state:ln": ln, "app:stammdaten": { mitarbeiter: [] } }), wochen: async (m) => { expect(m).toEqual(["2026-12-21"]); return [w]; } }), MG = await import("../../../../modules/ln/management.js"), box = MG.lnBaustellenboxen(w, {}, { mitarbeiter: [] }, null)[0], id = "ln:2026-12-21:0-0";
+    const r = await lageLesen("ln", [{ id }, { id: "ln:2026-12-21:7-0" }], q({})); expect(box).toBeTruthy(); expect(r.get(id)).toEqual(box.zaehlt ? { offen: true, grund: "Der Leistungsnachweis fehlt noch." } : null); expect(r.get("ln:2026-12-21:7-0")).toBe(null); expect((await lageLesen("pruefen", [{ id }], q({}))).get(id)).toBe(null); expect(box.zaehlt).toBe(true);
   });
 });
 
