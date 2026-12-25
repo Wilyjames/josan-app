@@ -36,6 +36,6 @@
 - Lot 20 : 1) après une ligne supprimée, un seul « Ja » : la feuille relit les confirmations avant de montrer à qui le plan part ; « Rückgängig » retire aussi la ligne revenue, si personne ne s'en est servi. 2) Schichttausch : quand le collègue perd une autre Schicht, les deux changements sont écrits et « Genehmigen und Ersatz übernehmen » fait l'accord par le bouton de l'app (sa question), attend que l'échange soit au plan, puis ouvre la feuille pour la deuxième Schicht. Échange verrouillé par l'app (fonction, papier) : la ligne cherche qui peut prendre la place. Remplaçant déjà au plan : « Antrag ablehnen, Ersatz ist gefunden » (Notiz posée, question de l'app). 3) Hors du Wochenplan, les semaines sont relues (au plus une fois en 20 secondes pour tout l'écran) : avant, une ligne pouvait juger le plan de la dernière visite.
 
 ## Ce qu'elle ne fait pas encore
-- Schichttausch : une solution qui touche à la fois la Schicht échangée et une autre se lit, sans bouton. L'Antrag n'est jamais refusé sans la question de l'app.
+- Schichttausch : l'Antrag n'est jamais refusé sans la question de l'app. Avec `zwilling:loest_alles_1224`, un appui inscrit l'échange, l'Ersatz, le lit et la voiture, avec un seul « Rückgängig » ; sans elle, la feuille d'hier.
 
 Bancs : `src/modules/zwillingFolgen/__tests__/` (folgen-vor-geste-1224, eine-zahl-1224, material-ausgabe-1224).

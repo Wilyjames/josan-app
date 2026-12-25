@@ -83,6 +83,34 @@ describe("Journal : alt nur geändert", () => {
     expect((await q("select grund from public.audit_kette_pruefen()"))[0].grund).toBe("inhalt");
     await db.exec("rollback");
   });
+  it("③c grosse Objekte (read_from) : alt und neu tragen nur die geänderten Schlüssel, jeder ganze Stand kommt zeichengleich zurück", async () => {
+    const vielKeys = Object.fromEntries(Array.from({ length: 2000 }, (_, i) => ["bereich:schalter_" + i, i % 3 ? "an" : { stufe: 1.5, wer: ["a", null] }]));
+    await db.exec("create table public.j1225_cfg (p jsonb, id bigserial); create function public.j1225_cfg_trg() returns trigger language plpgsql as $$ begin insert into public.j1225_cfg (p) values (jsonb_build_object('alt', to_jsonb(old), 'neu', to_jsonb(new))); return new; end $$; create trigger a_gestern after update on public.app_config for each row execute function public.j1225_cfg_trg()");
+    await q("insert into public.app_config (key,value) values ('j_gross',$1::jsonb)", [JSON.stringify(vielKeys)]);
+    const setz = (sql, p) => q(`update public.app_config set value = ${sql} where key='j_gross'`, p);
+    await setz("value || '{\"neu:clé\":\"an\"}'"); await setz("value || '{\"neu:clé\":\"aus\",\"bereich:schalter_0\":{\"stufe\":1.50,\"wer\":[\"a\",null]}}'");
+    await setz("value - 'bereich:schalter_7'"); await setz("value || '{\"n\":null}'"); await setz("value - 'n'"); await setz("value"); await setz("'{\"a\":1}'"); await setz("$1::jsonb", [JSON.stringify(vielKeys)]);
+    await setz("'[1,2]'"); await setz("$1::jsonb", [JSON.stringify(vielKeys)]);
+    const gest = (await q("select p::text p, pg_column_size(p)::int g from public.j1225_cfg order by id desc"));
+    const lauf = () => q("select payload::text p, geprueft from public.audit_zeile_verlauf('app_config','{\"key\":\"j_gross\"}', now() - interval '1 day') where typ='app_config.update'");
+    const heute = await lauf();
+    expect(heute.length).toBe(10);
+    expect(heute.map((x) => x.p)).toEqual(gest.map((x) => x.p));
+    expect(heute.every((x) => x.geprueft)).toBe(true);
+    const roh = await q("select payload p, pg_column_size(payload)::int g from public.event_log where typ='app_config.update' and payload->'neu'->>'key'='j_gross' order by id");
+    expect([roh[0].p.alt.value, roh[0].p.neu.value]).toEqual([{}, { "neu:clé": "an" }]);
+    expect([roh[2].p.alt.value, roh[2].p.neu.value]).toEqual([{ "bereich:schalter_7": "an" }, {}]);
+    expect(roh[3].p.neu.value).toEqual({ n: null });
+    for (const i of [0, 1, 2, 3, 4, 5]) expect(roh[i].g).toBeLessThan(700);
+    // am Journal vorbei geändert → der Rückbau behauptet nichts
+    await setz("value || '{\"offen\":1}'"); expect((await lauf())[0].geprueft).toBe(true);
+    await db.exec("alter table public.app_config disable trigger user"); await setz("value || '{\"heimlich\":1}'"); await db.exec("alter table public.app_config enable trigger user");
+    expect((await lauf())[0].geprueft).toBe(false);
+    await db.exec("drop trigger a_gestern on public.app_config");
+    // gelöschte Zeile : der letzte Stand steht ganz im Journal
+    await q("delete from public.app_config where key='j_gross'");
+    expect((await q("select typ, geprueft from public.audit_zeile_verlauf('app_config','{\"key\":\"j_gross\"}', now() - interval '1 day') limit 1"))[0]).toEqual({ typ: "app_config.delete", geprueft: true });
+  });
   it("④ der Rückweg stellt audit_zeile wieder her, schlanke Zeilen bleiben lesbar", async () => {
     await db.exec(fs.readFileSync(INVERSE, "utf8"));
     expect(await quelle("public.audit_zeile()")).toBe(vorher.zeile);
