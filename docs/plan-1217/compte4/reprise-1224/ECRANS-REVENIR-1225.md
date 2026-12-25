@@ -323,3 +323,20 @@ Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image ca
 | Projekte : Register et Katalog quand « Projekte » est ouvert | leurs propres onglets, un clic | non ; déjà ainsi le 17.12. |
 
 Aucune des douze n'est à la fois sans mot du Chef et sans autre endroit : rien à remettre ici.
+
+### La semaine et le mois avec les autres profils (FONCTIONS-2, 25.12., joué sur le train 51 avec mon lot des coûts)
+App construite, données inventées, 1440 et 390. Dans chaque onglet : semaine ou mois d'avant, lecture, retour.
+
+| Profil | Écrans joués | Résultat |
+|---|---|---|
+| Geschäftsführung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Kommunikation, Kraftstoff, Material, Leistungsnachweise, Abwesenheiten, Monat & Statistik, Postfach | suit, revient |
+| Einsatzleitung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Material, Unterkunft, Fahrgemeinschaft, Abwesenheiten, Fahrten je Fahrzeug, Monat, Postfach | suit, revient |
+| LN-Management | Leistungsnachweise, Wochenplan, Wochenbilanz, Monat, Postfach (WhatsApp, Bestätigungen, Durchführung ne sont pas dans son menu) | suit, revient |
+| Lohn | Lohn (automatisch), Lohn-Monat, Lohnabrechnungen, Wochenplan, Wochenbilanz, Bestätigungen, Durchführung, Kraftstoff, Abwesenheiten, Monat, Postfach | suit, revient |
+| Fuhrpark | Protokolle, Ereignisse, Fahrten, Kfz-Kosten, Fahrgemeinschaft, Auto ↔ Mitarbeiter, Wochenplan, Wochenbilanz, Monat, Postfach ; Fahrzeugliste n'a pas de date | suit, revient ; Protokolle et Kfz-Kosten sont vides dans le monde inventé, le contenu n'a donc pas pu être vu |
+| Material | Material (tous les onglets), Wochenplan, Wochenbilanz, Monat, Postfach ; QR-Verfolgung (l'écran à part) n'a pas de date | suit, revient |
+| Verwaltung | Unterkunft, Abwesenheiten, Kosten, Kfz-Kosten, Wochenplan, Wochenbilanz, Monat, Postfach ; Urlaub n'a pas de date | suit, revient ; Kfz-Kosten vide, comme plus haut |
+
+- **Corrigé, 1fc5cafefb9** : Kraftstoff › Einstellungen n'a pas de date et ne le disait pas ; une autre semaine choisie en haut, il dit « Die Einstellungen gelten für alle Wochen. »
+- Kraftstoff › Rückzahlungen et Lexoffice : le filtre est branché, mais leurs listes sont vides dans le monde inventé.
+- Lohn-Monat : le bloc « Lohnkosten für die Statistik » a sa propre période, à côté du mois de la table, comme avant.
