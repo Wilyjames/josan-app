@@ -148,6 +148,10 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | App du Mitarbeiter : Anträge, Deine Lage, Profil | MA-TELEFON, c227e13ec9c | **OUI**, 390 et 360 sombre | porte « Anträge » absente : refait par moi | sans clé |
 | Ville : Smart, preuve et Rückgängig, Lohn-Prüfassistent, bâtiment | page du stand 48 | **OUI**, 390 et 360 | la bulle « Rundgang » couvre des noms | dit à JUMEAU-3 |
 | Leistungsnachweise (l50), Eintragen (l51), Zurückgeben (l53), Rückgängig bleibt (l56), retouches (l62) | JUMEAU-3, page 7396809cf21 | **OUI**, 390 et 360 sombre | à 360, ville entière : premier bouton de Smart encore coupé ; « abgelehnt » et « zurückgegeben » pour le même geste | dit à JUMEAU-3 ; la bulle « Rundgang » demande zwilling:ruhe_1224 allumée |
+| Modules du bureau : Leistungsnachweise, Material, Kraftstoff, Wochenplan, Anträge, Lohn, Personal, Finanzen | MA-TELEFON, 86177c4c4d8 | **OUI**, 390 clair et 360 sombre | cinq styles de carte, noms coupés, bouton de la Durchführung illisible (mon erreur dans 3c80641805f) : refait par moi | sans clé |
+| Einstellungen (bureau) au téléphone | CSS-BUERO, 9543020dcb3c | **OUI**, 390, jugé sur l'image | | dit à CSS-BUERO |
+| Ville : Zahlung (page 447e506d5535) | LOTS-VILLE | **OUI**, 390, jugé sur l'image | le titre sortait de l'écran après l'appui : refait par LOTS-VILLE | dit à LOTS-VILLE |
+| Premier bouton à 360 (l63), cloche, heures confirmées, leçon (l64) | JUMEAU-3, page bc5ed70e026 et app 48085622d59 | **OUI**, 390, l63 aussi à 360, jugé sur l'image | | dit à JUMEAU-3 |
 <!-- /Telefon -->
 
 <!-- Büro -->
