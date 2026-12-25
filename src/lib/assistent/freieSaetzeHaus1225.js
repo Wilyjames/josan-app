@@ -68,7 +68,7 @@ export const HAUS_ZEILEN = [
   // ---- andere Abteilungen ----
   ["sys-f1", ["technische\\w*|system|app|server", "probleme?|storung\\w*|fehler|ausfall"], `${P}|baustelle|schicht|meld|melde|schreib`, { nur: ["master"], frage: true }],
   ["plan-f43", ["ruhezeit|ruhezeiten", "eingehalten|passt|okay|in ordnung"], P, { nur: ["einsatzleiter", "teamleiter", "chefin", "master"], frage: true, statt: [/^.*$/u, "Wer hat diese Woche zu wenig Ruhezeit"] }],
-  ["ln-f1", ["stunden|schichten", "nicht|kein|keinen|ohne", "nachgewiesen|leistungsnachweis|nachweis"], `${P}|fiel|ausgefallen|schon nachgewiesen|wie ?viele?|nicht die`, { nur: ["lnb", "chefin", "master"], frage: true }],
+  ["ln-f1", ["stunden|schichten", "nicht|kein|keinen|ohne", "nachgewiesen|leistungsnachweis|nachweis"], `${P}|fiel|ausgefallen|schon nachgewiesen|nicht die`, { nur: ["lnb", "chefin", "master"], frage: true }],
   ["qm-f1", ["was|welche|wie viele", TAG, "problem\\w*|mangel|mangeln|abweichung\\w*", "gemeldet|gekommen|aufgefallen"], "", { nur: ["qm"], frage: true }],
   ["wi-f32", ["baustelle\\w*|projekt\\w*", "unrentabel\\w*|unrentabelste\\w*|unwirtschaftlich\\w*"], ORT, { nur: ["statistiker", "chefin", "master"], frage: true }],
   ["wi-f9", ["warum|wieso|woran", "kosten", "hoch|gestiegen|so viel"], `als|${MONAT}|${ORT}|${P}|${KU}`, { nur: ["statistiker", "chefin", "master"], frage: true, vorn: "größte" }],
