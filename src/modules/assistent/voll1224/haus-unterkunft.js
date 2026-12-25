@@ -41,6 +41,8 @@ async function buchenLesen(o) {
   const v = naechteLesen(o.satz, o.jetzt); const bettM = /\bbett\s+([\p{L}]?\d+[\p{L}]?)\b/iu.exec(o.satz); const frei = (u, zeit) => (Number(u.plaetze) || 0) - L.platzBelegung(u, { von: zeit.von, bis: zeit.bis || "" });
   const zeilen = [["Personen", personen.length ? personen.map((p) => p.name).join(", ") : "fehlen"], ["Unterkunft", h.haus ? txt(h.haus.name) : "fehlt"], ["Zeitraum", v && v.bis !== null ? spanne(v) : v ? `ab ${anzeigeTag(v.von)}, das Ende fehlt` : "fehlt"]];
   const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.`, zeilen };
+  // A5 25.12 : kein Haus gesagt, und genau eines hat in diesen Nächten Platz für alle : es steht auf der Karte, das Ja entscheidet
+  if (!h.haus && personen.length && v && v.bis !== null && !/\b(?:in|im|ins)\s+(?:die|das|der|dem|den)?\s*(?:pension|hotel|haus|wohnung)\b/iu.test(o.satz)) { const l = lebend(q).filter((u) => !["Beendet", "Nicht verfügbar"].includes(u.status) && frei(u, v) >= personen.length); if (l.length === 1) { h.haus = l[0]; zeilen[1][1] = `${txt(l[0].name)} (hat als einziges Haus Platz)`; } }
   if (!h.haus || !personen.length || !v || v.bis === null) {
     const zeit = v && v.bis !== null ? v : null; const platz = lebend(q).filter((u) => !["Beendet", "Nicht verfügbar"].includes(u.status) && (zeit ? frei(u, zeit) > 0 : true)).map((u) => (zeit ? `${txt(u.name)} (${frei(u, zeit)} frei)` : txt(u.name)));
     return { halt: `Wily braucht die Personen, die Unterkunft und die Nächte. ${BSP_BUCHEN}`, zeilen: [...zeilen, ...(h.haus ? [] : [[zeit ? "Mit freien Plätzen" : "Deine Unterkünfte", platz.length ? kurz(platz) : "keine"]])] };
