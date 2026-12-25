@@ -16,13 +16,15 @@ import { welt4Wochen } from "src/modules/v2/ziel/__tests__/_welt4wochen.js";
 import { DreiPlaene } from "src/modules/zielPlan1224/DreiPlaene1224.jsx";
 const W = welt4Wochen({ wochen: 2 });
 const STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };
-import { zielPlanTueren } from "src/modules/zielPlan1224/uebernehmenTuer.js";
+import { zielPlanTueren, kastenAus } from "src/modules/zielPlan1224/uebernehmenTuer.js";
 import { wocheEntpacken } from "src/modules/v2/ziel/lesen/wocheEntpacken.js";
 // le plan en mémoire : la porte écrit ici, puis la page reçoit le plan relu (comme l'app après une écriture)
-window.__mitTueren = (karte, rolle, ziel) => {
+window.__mitTueren = (karte, rolle, ziel, schon = null) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
   const lager = { weeks: W.wochen.map((w) => JSON.parse(JSON.stringify(wocheEntpacken(w)))), schreibungen: 0 };
   window.__lager = lager;
+  //  le chantier a déjà son entrée ce jour-là à la même heure (schon : une ligne par poste, avec ou sans nom)
+  if (schon) lager.weeks[1].blocks.push(kastenAus({ baustelle: ziel.baustelle, uhrzeit: "06:00-14:00", tage: [0, 1, 2, 3, 4], zeilen: schon.map((z) => ({ funktion: z[0], perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { name: z[1] || "", maId: z[1] ? "ma-999" : "" }])) })) }));
   const zeichnen = () => window.__root.render(h(DreiPlaene, { stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
   const repo = async () => ({
     readWeek: async (tag) => JSON.parse(JSON.stringify(lager.weeks.find((w) => w.tag === tag))),
@@ -176,6 +178,21 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     expect(await page.evaluate(() => [window.__lager.schreibungen, document.documentElement.scrollWidth - document.documentElement.clientWidth])).toEqual([0, 0]); expect(fehler).toEqual([]);
     await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-1-mit-betten-und-fahrten`); await ctx.close();
   }, 120000);
+
+  for (const [breite, dunkel] of [[1440, false], [1440, true], [390, false], [390, true]]) it(`la Baustelle a déjà son entrée : les places ouvertes d'abord · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 });
+    await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z, [["100 SI"], ["150 SA"], ["300 SAS", "Testperson 999"]]), [AN, { ...BUT, von: "06:00", bis: "14:00" }]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); const vorher = await page.evaluate(() => [JSON.stringify(window.__lager.weeks), window.__lager.weeks[1].blocks.length]);
+    await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-vor]");
+    expect(await page.textContent("[data-vor] dl")).toContain("Im Planfüllt 10 offene Posten in Baustelle X (Mo, Di, Mi, Do, Fr); neuer Eintrag für 5 weitere Posten (Mo, Di, Mi, Do, Fr)");
+    await bild(page, `platz-${breite}-${dunkel ? "dunkel" : "hell"}-1-vor`);
+    await page.evaluate(() => { const b = document.querySelector("[data-ja]"); b.click(); b.click(); });   // deux appuis : une inscription
+    await page.waitForSelector('[data-getan="eingetragen"]'); await page.waitForTimeout(300);
+    expect(await page.evaluate(() => [window.__lager.schreibungen, window.__lager.weeks[1].blocks.length, window.__lager.weeks[1].blocks.at(-1).pers.length])).toEqual([1, vorher[1] + 1, 1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); await bild(page, `platz-${breite}-${dunkel ? "dunkel" : "hell"}-2-eingetragen`);
+    await page.click("[data-zurueck]"); await page.waitForSelector('[data-getan="zurueck"]'); expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher[0]); expect(fehler).toEqual([]); await ctx.close();
+  }, 240000);
 
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
     if (!c.browser) return t.skip(c.grund);

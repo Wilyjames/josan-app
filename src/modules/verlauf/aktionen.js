@@ -1379,7 +1379,7 @@ export const AKTION_LABEL = {
   // « tag_duplizieren_zurueck » : la trace nommait un autre acte.
   aenderung_uebertragen: "Änderung übertragen",
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
-  schichten_angelegt: "Schichten der Baustelle angelegt",
+  schichten_angelegt: "Schichten der Baustelle angelegt", posten_besetzt: "Offene Posten besetzt", posten_wieder_frei: "Besetzte Posten wieder freigegeben",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
