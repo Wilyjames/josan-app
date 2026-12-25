@@ -80,3 +80,6 @@ MANQUE : la pose et la relecture en production ; la table à 390 ; « bett » : 
 ### S5, 25.12. (branche c4/wily-suite-1224 @ 9564cde9ccf ; rien de ceci n'est en ligne)
 - **« Chaque ordre du catalogue a sa carte et s'exécute vraiment », part Mitarbeiter et Teamleiter : fait au code, MANQUE la pose en production.** Preuve : ORDRES-MA-TL-1225.md, 59 et 60 ordres exécutés et relus, 0 restant, à 390 et 1440. Le bureau est chez S2.
 - **« App du Mitarbeiter et Teamleiter, en allemand » : MANQUE** la pose et un passage en production ; la partie ordres est faite (même preuve), les réponses sont chez MA-3.
+
+### Concept 1 n° 1 · Lohn et Verwaltung (A6, 25.12.)
+**MANQUE.** Table geste par geste : LOHN-VERWALTUNG-GESTE-1225.md, images prets/a6-gesten-1225. Fait au code (c4/a6-suite-1225 @ 32e50189a2c, rien en ligne) : 28 lignes de gestes, la suite réelle avant l'appui, jouées dans l'app montée à 1440 et 390, profils Lohn et Verwaltung ; deux chiffres relus après enregistrement (Pausen, Arbeitszeitkonto). Il manque : la pose et la relecture en production ; la phrase dans la ville ouverte directement ; « Monat wieder öffnen » ; les gestes notés EXISTE ; les autres profils.
