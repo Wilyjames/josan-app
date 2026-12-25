@@ -8,7 +8,7 @@ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 /** Qui décide un Vorschuss : le même droit que la porte (`kannBearbeiten`, antraege/logic.js). */
 const entscheidetVorschuss = (d) => { try { return rechtOderStandard("antraege.vorschuss_entscheiden", d, ["master", "chefin", "lohn"]); } catch { return false; } };
 
-export const LOHN5_TUER = Object.freeze({ FREI: "loehneFreigeben", ZURUECK: "lohnFreigabeWeg", AUF: "lohnMonatOeffnen", VORSCHUSS: "vorschussGenehmigen", VORSCHUSS_NEIN: "vorschussAblehnen", ABZUG: "vorschussVomLohn", ABZUG_WEG: "vorschussAbzugWeg", DATEV: "datevErstellen" });
+export const LOHN5_TUER = Object.freeze({ FREI: "loehneFreigeben", ZURUECK: "lohnFreigabeWeg", ALLE_ZURUECK: "lohnFreigabenWeg", AUF: "lohnMonatOeffnen", VORSCHUSS: "vorschussGenehmigen", VORSCHUSS_NEIN: "vorschussAblehnen", ABZUG: "vorschussVomLohn", ABZUG_WEG: "vorschussAbzugWeg", DATEV: "datevErstellen" });
 const NICHT = "Der Lohn dieses Monats ist nicht ganz gelesen. Es wird nichts geändert.";
 const cent = (v) => Math.round((Number(v) || 0) * 100);
 const lohnRepo = async () => (await import("../../lohn/repository.js")).lohnRepository;
@@ -60,7 +60,20 @@ async function freigeben({ monat, ids = [], stempel = null, bruttos = null, prof
 // ---- 2. eine Freigabe zurücknehmen -------------------------------------------
 const FREMD = /\b(?:urlaub\w*|kraftstoff\w*|tank\w*|antr[aä]g\w*|vorschuss\w*|vorschüsse\w*|dokument\w*|nachweis\w*|leistungsnachweis\w*|lns?|plan\w*|schicht\w*|kosten\w*|fahrzeug\w*|konto\w*)\b/iu;
 const ist = (f) => !!f && f.status === "freigegeben";
+/** « Nimm alle Freigaben im November zurück: … » (A6 25.12.) : derselbe Weg wie der Knopf im Lohn-Monat (SammelRuecknahmeKnopf.jsx), mit seinem Schalter ; der Monat wird immer genannt. */
+const SAMMEL = "lohn:sammelruecknahme", sammelAn = async () => (await import("../../../data/backendFlag.js")).schalterAn(SAMMEL) === true;
+async function alleZurueckLesen(o, satz, grund) {
+  const m = monatDesSatzes(satz, o.jetzt); if (!m) return { halt: "Welchen Monat? Zum Beispiel: Nimm alle Freigaben im November zurück: Stunden fehlen" }; const zeilen = [["Monat", monatText(m)]]; if (!(await sammelAn())) return { zeilen, halt: "Alle auf einmal ist nicht eingeschaltet. Nenn eine Person." };
+  const karte = await (o.lesen.freigaben ? o.lesen.freigaben() : stand("state:lohnfreigabe", {})), zu = await (o.lesen.abschluss ? o.lesen.abschluss() : stand("state:monatsabschluss", {})); if (!karte || !zu) return { halt: "Die Freigaben sind nicht gelesen. Es wird nichts geändert." };
+  const l = Object.values(karte).filter((f) => ist(f) && f.monat === m && txt(f.mitarbeiterId)); if (!l.length) return { zeilen, halt: `Für ${monatText(m)} ist kein Lohn freigegeben.` };
+  if ((zu[m] || {}).status === "geschlossen") return { zeilen, halt: `${monatText(m)} ist abgeschlossen. Das geht: zuerst den Monat wieder öffnen, sag: Öffne den Monat ${monatText(m)} wieder: Lohnabrechnung fehlt` };
+  const leute = maVon(o.welt), name = (f) => txt((leute.find((x) => txt(x.id) === txt(f.mitarbeiterId)) || {}).name) || txt(f.name) || "ohne Namen"; zeilen.push([l.length === 1 ? "Person" : `Personen (${l.length})`, kurz(l.map(name), 20)]);
+  if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. Zum Beispiel: Nimm alle Freigaben im ${monatText(m)} zurück: Stunden fehlen` };
+  return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Diese Löhne werden dann nicht ausgezahlt, bis jemand sie wieder freigibt.", `${l.length === 1 ? "Die Person bekommt" : "Jede Person bekommt"} eine Nachricht mit diesem Grund.`],
+    schritt: { porte: LOHN5_TUER.ALLE_ZURUECK, args: { monat: m, liste: l.map((f) => ({ id: txt(f.mitarbeiterId), name: name(f), ts: f.freigabeTs || null, brutto: f.brutto ?? null })), grund, ...wer(o) }, text: `${l.length === 1 ? "Eine Freigabe" : `${l.length} Freigaben`} für ${monatText(m)} zurücknehmen` } };
+}
 async function zurueckLesen(o) {
+  if (/\b(?:alle|sämtliche)\b|\bfreigaben\b/iu.test(ohneGrund(o.satz)) && !personenImSatz(ohneGrund(o.satz), maVon(o.welt)).personen.length) return alleZurueckLesen(o, ohneGrund(o.satz), grundIm(o.satz));
   const satz = ohneGrund(o.satz); const grund = grundIm(o.satz); const p = eine(satz, o, { muss: "Von wem? Zum Beispiel: Nimm die Freigabe von Max Muster zurück: Stunden fehlen" }); if (p.halt) return p;
   const karte = await (o.lesen.freigaben ? o.lesen.freigaben() : stand("state:lohnfreigabe", {})); const zu = await (o.lesen.abschluss ? o.lesen.abschluss() : stand("state:monatsabschluss", {})); if (!karte || !zu) return { halt: "Die Freigaben sind nicht gelesen. Es wird nichts geändert." };
   const m = monatDesSatzes(satz, o.jetzt); const l = Object.values(karte).filter((f) => ist(f) && txt(f.mitarbeiterId) === p.person.maId && (!m || f.monat === m)).sort((a, b) => txt(b.monat).localeCompare(txt(a.monat)));
@@ -201,6 +214,16 @@ export const lohn5Tueren = () => ({
     const { freigabeSchluessel } = await import("../../lohn/repository.js"); const s = await stand("state:lohnfreigabe", {}); if (!s) return nein("nicht_gelesen", NICHT); const f = s[freigabeSchluessel(monat, maId)];
     if (!ist(f)) return { ok: true, neu: false, hinweis: "Dieser Lohn ist nicht mehr freigegeben." }; if ((f.freigabeTs || null) !== ts) return nein("geaendert", "Der Lohn wurde inzwischen neu freigegeben. Es wurde nichts geändert.");
     await (await lohnRepo()).freigabeZuruecknehmen({ monat, mitarbeiterId: maId, grund, akteur: von, drole: profil, schreibRechte }); return { ok: true, neu: true };
+  },
+  [LOHN5_TUER.ALLE_ZURUECK]: async ({ monat, liste = [], grund, profil, schreibRechte, von } = {}) => {
+    const { freigabeSchluessel } = await import("../../lohn/repository.js"), s = await stand("state:lohnfreigabe", {}); if (!s) return nein("nicht_gelesen", NICHT);
+    if (liste.some((x) => { const f = s[freigabeSchluessel(monat, x.id)]; return !ist(f) || (f.freigabeTs || null) !== x.ts; })) return nein("geaendert", "Die Freigaben haben sich inzwischen geändert. Es wurde nichts zurückgenommen.");
+    const r = await (await import("../../lohn/sammelfreigabe.js")).lohnSammelRepository.sammelZuruecknehmen({ monat, kandidaten: liste.map((x) => ({ mitarbeiterId: x.id, name: x.name })), grund, akteur: von, drole: profil, schreibRechte });
+    if (r.aus) return nein("aus", "Alle auf einmal ist nicht eingeschaltet."); const rest = r.uebersprungen.map((x) => `${x.name}: ${x.grund}`); return r.zurueckgenommen.length ? { ok: true, weg: r.zurueckgenommen.map((x) => x.mitarbeiterId), hinweis: rest.length ? `Nicht zurückgenommen: ${kurz(rest, 3)}` : null } : nein("nichts", rest.length ? kurz(rest, 3) : "Es wurde nichts zurückgenommen.");
+  },
+  lohnFreigabenWieder: async ({ monat, liste = [], profil, schreibRechte, ergebnis, von } = {}) => {
+    const l = liste.filter((x) => ((ergebnis && ergebnis.weg) || []).includes(x.id)); if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); if (l.some((x) => x.brutto == null)) return nein("geaendert", "Ein freigegebener Betrag ist nicht bekannt. Bitte im Lohn-Monat neu freigeben.");
+    const r = await freigeben({ monat, ids: l.map((x) => x.id), bruttos: Object.fromEntries(l.map((x) => [x.id, x.brutto])), profil, schreibRechte, von }); return r.ok ? { ok: true, hinweis: r.hinweis } : r;
   },
   lohnFreigabeWieder: async ({ monat, maId, brutto, profil, schreibRechte, ergebnis, von } = {}) => {
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Lohn war nicht freigegeben."); if (brutto == null) return nein("geaendert", "Der freigegebene Betrag ist nicht bekannt. Bitte im Lohn-Monat neu freigeben.");

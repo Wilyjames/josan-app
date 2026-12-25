@@ -30,8 +30,9 @@ async function feldLesen(o) {
   const p = personenLesen(kopf, o.welt); if (p.halt) return p; const x = p.personen[0], m = x && maVon(o.welt).find((y) => txt(y.id) === x.maId), bsp = `Zum Beispiel: Ändere die Telefonnummer von ${x ? x.name : "Max Muster"} auf 0170 1234567`;
   if (!x || p.personen.length > 1) return { halt: `${x ? "Bitte nur eine Person nennen." : "Wily braucht die Person."} ${bsp}` }; if (!m) return { halt: NICHT };
   if (!wert) return { halt: `Der neue Wert fehlt. ${bsp}`, zeilen: [["Person", x.name], [titel, zeig(f, m[f])]] };
-  let neu = wert; const offen = [], heute = berlinTag(o.jetzt), zeilen = (n) => [["Person", x.name], [`${titel} bisher`, zeig(f, m[f])], [`${titel} neu`, zeig(f, n)]];
-  if (f === "tel") { const { normTel } = await import("../../../lib/format.js"), z = wert.replace(/\D/gu, "").length; if (z < 6 || z > 15) return { halt: "Die Telefonnummer ist nicht vollständig.", zeilen: zeilen(wert) }; neu = normTel(wert); }
+  const hin = f === "tel" && /\bhinten\s+(\d+)\s+(?:statt|nicht)\s+(\d+)/iu.exec(wert), da = hin && txt(m.tel); if (hin && !da.replace(/\D/gu, "").endsWith(hin[2])) return { halt: da ? `Die Nummer endet nicht auf ${hin[2]}. Nenn bitte die ganze neue Nummer.` : "Hier ist noch keine Nummer eingetragen. Nenn bitte die ganze Nummer.", zeilen: [["Person", x.name], [titel, zeig(f, m[f])]] };
+  let neu = hin ? `${da.replace(/\D+$/u, "").slice(0, -hin[2].length)}${hin[1]}` : wert; const offen = [], heute = berlinTag(o.jetzt), zeilen = (n) => [["Person", x.name], [`${titel} bisher`, zeig(f, m[f])], [`${titel} neu`, zeig(f, n)]];
+  if (f === "tel") { const { normTel } = await import("../../../lib/format.js"), z = neu.replace(/\D/gu, "").length; if (z < 6 || z > 15) return { halt: "Die Telefonnummer ist nicht vollständig.", zeilen: zeilen(neu) }; neu = normTel(neu); }
   if (f === "email") { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(wert)) return { halt: "Die E-Mail ist nicht vollständig.", zeilen: zeilen(wert) }; const { emailWarnungen } = await import("../../stammdaten/kontoFix1208.js"); offen.push(...emailWarnungen({ m, neu: wert, konto: null, mitarbeiter: maVon(o.welt) }), "Ob schon ein Konto mit der alten Adresse besteht, steht in den Stammdaten."); }
   if (FELD[f].tag) { neu = vollerTag(wert); const { eintrittFehler } = await import("../../stammdaten/eintritt.js"), { geburtstagSchritt } = await import("../../stammdaten/maAnlage.js"); const fe = !neu ? "Das ist kein gültiger Tag. Schreib ihn so: 01.02.2027" : f === "eintritt" ? eintrittFehler(neu, heute) : geburtstagSchritt(neu, heute).schreiben ? "" : "Der Geburtstag ist kein gültiger Tag."; if (fe) return { halt: fe, zeilen: zeilen(neu || wert) }; }
   if (txt(m[f]) === neu) return { halt: "Das steht schon so da.", zeilen: zeilen(neu) }; if (f === "start") offen.push("Die berechneten Strecken dieser Person werden neu gemessen.");
@@ -75,7 +76,7 @@ async function kontoLesen(o) {
 }
 async function entfernenLesen(o) {
   if (!stammGruppeDarf("mitarbeiter", o.kontext.drole, rechte(o))) return { halt: "Personen entfernt dein Profil nicht. Das macht die Verwaltung." }; const p = personenLesen(o.satz, o.welt); if (p.halt) return p; if (p.personen.length !== 1) return { halt: "Bitte genau eine Person nennen." };
-  const x = p.personen[0], l = schichten(o, x.name, berlinTag(o.jetzt), "2999-12-31"); return { zeilen: [["Person", x.name], schichtZeile(l)], offen: ["Das lässt sich nicht zurücknehmen. Der Schirm fragt deshalb nach dem Wort LÖSCHEN."], schritt: { porte: "gehZu", args: { ziel: "stamm", view: "stamm" }, text: "Die Stammdaten öffnen; entfernen tust du dort" } };
+  const x = p.personen[0], l = schichten(o, x.name, berlinTag(o.jetzt), "2999-12-31"); const aus = (/(\d{2}\.\d{2}\.\d{4})/u.exec(o.satz) || [])[1]; return { zeilen: [["Person", x.name], ...(aus ? [["Austritt", aus]] : []), schichtZeile(l)], offen: ["Das lässt sich nicht zurücknehmen. Der Schirm fragt deshalb nach dem Wort LÖSCHEN."], schritt: { porte: "gehZu", args: { ziel: "stamm", view: "stamm" }, text: "Die Stammdaten öffnen; entfernen tust du dort" } };
 }
 
 // ---- les portes ---------------------------------------------------------------
