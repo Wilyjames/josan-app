@@ -17,7 +17,7 @@
 .loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
 .loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
 .loes button.loes-link.loes-link:disabled { opacity: .55; cursor: default; }
-@media (pointer: coarse), (max-width: 640px) { .loes button.loes-link.loes-link { min-height: 44px; margin-block: -12px; } .loes.fertig p { gap: 14px 8px; } .loes.fertig p > b { font-size: 14px; } .loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding-inline-start: 0; } }
+@media (pointer: coarse), (max-width: 640px) { .loes button.loes-link.loes-link { min-height: 44px; margin-block: -12px; } .loes.fertig p { gap: 14px 8px; } .loes.fertig p > b { font-size: 14px; } }
 .loes-ganz { display: grid; gap: 8px; }
 .loes-ganz > .loes.loes { margin-block: 0; }
 /* in einer Zeile : ein kleiner Knopf, die Zeile bleibt so hoch wie sie war ; fragt er nach oder ist es getan, nimmt er die Breite darunter */
@@ -48,7 +48,7 @@
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
 /* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
 .loes[data-einzeln] .loes-wirkung { margin: 0; }
-.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0 .25rem; border-color: transparent; background: none; color: var(--tx-body); }
+.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
 .loes[data-einzeln] .loes-haupt { gap: 4px 12px; }
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
 .loes.fertig .loes-stand { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
