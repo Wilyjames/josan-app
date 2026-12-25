@@ -98,7 +98,7 @@ const STAU = (() => {
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
     ['ablauf', o => o.a === 'uhr'],   // vor den Wörtern: „Verlust feststellen“ ist ein Schritt, kein defektes Material
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
-    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|[Ww]arte(n|t)? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
+    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|[Ww]arte(n|t)? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht|Nachweis ist eingegangen/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
     ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür|ist kein Bett/.test(t)],
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],

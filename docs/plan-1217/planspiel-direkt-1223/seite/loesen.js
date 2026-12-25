@@ -21,6 +21,8 @@ const LOESEN = (() => {
   const WEG = new Map(), uhrT = am => new Date(am).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }), wegIst = (u, id) => { const am = WEG.get(u + '|' + id); return !!am && Date.now() - am < 6e5 && !(typeof UM !== 'undefined' && UM > uhrT(am)); }, istWeg = (z, d) => { const l = z.von.get(d) || []; return l.length > 0 && l.every(id => wegIst(z.u, id)); };
   let MIT = []; const mitgebracht = (u, D) => { const da = new Set(D.map(x => x.id)), q = MIT.find(x => x.u === u && Date.now() - x.fertig.um < 120000 && x.ids.some(i => da.has(i))); return q ? q.fertig : null; };
   const raus = () => [...Z.values()].filter(z => z.fertig && (z.fertig.ok || z.fertig.zurueckgenommen || L(z.fertig.nicht).length) && Date.now() - z.fertig.um < 120000).map(z => ({ u: z.u, ids: z.dinge.map(x => x.id), fertig: z.fertig })).concat(WEG.size ? [{ weg: [...WEG] }] : []), ruht = () => !SCHRITT && ![...Z.values()].some(z => z.laeuft);
+  /* Steht gerade eine Rückfrage zu sehen da, oder läuft ein Druck? Dann tauscht die Bühne nicht (JUMEAU-3, 25.12.2026): Am Rechner ist die Auswahl ein Knopf, kein Feld, und die halb ausgefüllte Rückfrage verschwand mit den neuen Daten. Wer sie offen lässt und weitergeht, hält nichts an */
+  const offen = () => { if ([...Z.values()].some(z => z.laeuft)) return true; const e = SCHRITT && zeigt(SCHRITT.z); return !!e && e.getClientRects().length > 0; };
   function zoneVon(u, l, fall, roh = []) {   /* roh: Dinge der App ohne Zeile in der Stadt (ein ganzer Ort, die kommende Woche), aus dem Dossier */
     const k = schluessel(u, l) + (roh.length ? '-r' + schluessel('', roh.flatMap(x => [...String(x.id)].map(c => c.charCodeAt(0)))).slice(1) : '') + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
     const D = l.flatMap(n => dinge(n)).concat(roh), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
@@ -108,7 +110,7 @@ const LOESEN = (() => {
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
     const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = zeigt(q.z), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
-    SCHRITT = null; los(q.z, q.b, q.D, w, q.an);
+    SCHRITT = null; los(q.z, q.b, q.D, w, q.an); const e = zeigt(q.z); if (e) e.scrollIntoView({ block: 'nearest' });   /* die Rückfrage ist zu und die Tafel kürzer: Das Ergebnis steht da, wo man hinsieht (JUMEAU-3, 25.12.) */
   };
   ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
   ACT.loesungWarte = (n, v, w, s) => { const z = Z.get(s.split(':')[1]); if (!z || z.laeuft || !z.fertig || !z.fertig.wartet) return; z.laeuft = 'warte'; malen(z); senden('loesung-wartet-weg', { von: z.fertig.nr }, { z, art: 'warte' }); };
@@ -139,6 +141,6 @@ const LOESEN = (() => {
   });
   /* „Rückgängig“ kam von anderer Stelle (Tafel Smart, nach dem Neuladen): Hier steht das alte Ergebnis nicht weiter */
   const vergiss = nr => { MIT = MIT.filter(q => q.fertig.nr !== nr); for (const z of Z.values()) if (z.fertig && z.fertig.nr === nr) { L(z.fertig.getan).forEach(x => { delete z.schon[x]; WEG.delete(z.u + '|' + x); }); z.fertig = null; z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge, lernt: true }, { z, art: 'lesen' }); malen(z); } };
-  return { vergiss, neu: malen, da, zone, zeile, bleibt, dinge, ruht, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { vergiss, neu: malen, da, zone, zeile, bleibt, dinge, ruht, offen, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;
