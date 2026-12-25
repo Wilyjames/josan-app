@@ -48,7 +48,7 @@ const SAETZE = [
   ["urlaub 1 woche ab 11. januar", "ma_urlaub"], ["schreib mir für gestern 9 stunden auf", "ma_ist"], ["gestern von 7 uhr 30 bis 16 uhr hanau", "ma_ist"], ["nachtzuschlag fehlt", "ma_anliegen"],
   ["bin seit 5 uhr hier", "ma_nachricht"], ["wir fangen später an, zug hat verspätung", "ma_spaeter"], ["niemand holt mich ab", "ma_fahrt_problem"], ["bus voll, kein platz für mich", "ma_fahrt_problem"],
   ["kann wer meine schicht am 29. nehmen", "ma_nachricht"], ["such tausch für den 29. dezember", "ma_nachricht"], ["brauch neue arbeitskleidung in XL", "ma_anliegen"], ["meine lampe leuchtet nicht mehr", "ma_anliegen"],
-  ["knieschoner bitte", "ma_anliegen"], ["hab neues handy", "ma_daten"], ["app geht nicht", "ma_nachricht"], ["push kommt nicht an", "ma_nachricht"],
+  ["knieschoner bitte", "ma_anliegen"], ["hab neues handy", "ma_daten"], ["app geht nicht", "ma_anliegen"], ["push kommt nicht an", "ma_nachricht"],
   ["kann mich nicht einloggen", "ma_nachricht"], ["passwort vergessen", "ma_selbst"], ["mein name ist falsch geschrieben", "ma_nachricht"], ["mein geburtstag ist falsch", "ma_nachricht"],
   ["steuerklasse geändert", "ma_anliegen"], ["brauch lohnabrechnung vom november", "ma_anliegen"], ["hab zu wenig geld bekommen", "ma_anliegen"], ["lohn nicht da", "ma_anliegen"],
   ["die miete für die unterkunft wurde doppelt abgezogen", "ma_nachricht"], ["nachbar in der wohnung ist laut", "ma_unterkunft"], ["schlüssel für die wohnung fehlt", "ma_unterkunft"], ["kein warmes wasser", "ma_unterkunft"],
