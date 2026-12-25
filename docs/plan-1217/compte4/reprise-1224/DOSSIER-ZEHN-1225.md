@@ -2,6 +2,23 @@
 
 Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 9fb7a0077a6007954ac074ec21180270cb67712e. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
 
+## Sixième passage, 25.12., 07:40 à 08:05
+
+Tous les dix sur b15e2f3c57d ; puis 7 et 6 (1440) et 9 (1440 et 390) sur la tête zug46 72062500064. **Sept essais sur dix sont verts** (1, 2, 3, 6, 7, 8, 9).
+
+| N° | Essai | Résultat | Reste |
+|---|---|---|---|
+| 1 | Hin und zurück | 13/13 | rien |
+| 2 | Ein Schritt weggelassen | 6/6 | rien |
+| 3 | Eine ältere Stadt | 7/7 | rien |
+| 4 | Eine Quelle fehlt | 7/8 | nommer la source (SMART-2) |
+| 5 | Zwei Gründe, ein Dienst | 7/8 | nommer les motifs (SMART-2) |
+| 6 | Das Recht ist weg | 4/4 (1440) | rien ; 390 pas rejoué depuis la réparation |
+| 7 | Der Plan hat sich geändert | 7/7 | rien |
+| 8 | Zweimal gedrückt | 8/8 | rien |
+| 9 | Bett oder Fahrt bricht ab | 10/10 | rien pour l'essai (joué avec l'horloge de 05:30). À part : un vendredi après 07:00, « Ein Ziel, drei Pläne » s'ouvre sur une semaine déjà passée, sans plan (SMART-4) |
+| 10 | Nachgelesen am Tag danach | 3/5 | « geprüft » le lendemain et « wieder offen » (SMART-3) |
+
 ## Cinquième passage, 25.12., 06:45 à 07:25 (zug46 63856d53e0f, clés du dossier allumées au banc)
 
 Le contrat : 17 sur 17. Trois essais entièrement verts : 2, 3 et 8. Mêmes chiffres à 1440 et 390, sauf l'essai 1.
