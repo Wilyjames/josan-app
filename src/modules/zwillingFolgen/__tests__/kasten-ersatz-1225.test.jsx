@@ -19,6 +19,7 @@ describe("die offene Stelle", () => {
     expect(kastenOffen(woche([{ funktion: "100 SI", gemeldet: "Ada Beispiel" }]), 0, 2, JETZT)).toBe(null); expect(kastenOffen(woche([{}]), 0, 2, JETZT)).toBe(null); const w = woche([{ funktion: "100 SI" }]);
     expect(kastenOffen(w, 0, 2, new Date("2026-12-24T08:00:00Z"))).toBe(null); expect(kastenOffen(w, 0, 3, JETZT)).toBe(null); expect(kastenOffen(null, 0, 2, JETZT)).toBe(null); expect(kastenOffen(w, 7, 2, JETZT)).toBe(null);
   });
+  it("die Nacht von gestern : offen, solange sie läuft", () => { const w = woche([{ funktion: "100 SI" }], { uhrzeit: "22:00-06:00" }); expect(kastenOffen(w, 0, 2, new Date("2026-12-24T03:00:00Z")).ding.id).toBe("schicht:2026-12-21:0-2"); expect(kastenOffen(w, 0, 2, new Date("2026-12-24T05:30:00Z"))).toBe(null); });
   it("Schlüssel aus : der Kasten wie gestern ; an : derselbe Kasten, kein Absturz", () => {
     const w = { ...woche([{ funktion: "100 SI" }]), monday: "2099-12-21T11:00:00.000Z" }; folgenVorGesteSetzen(false); const aus = renderToStaticMarkup(<WirkungVorab week={w} bi={0} d={2} />); expect(aus).not.toMatch(/zwilling\.hier/);
     folgenVorGesteSetzen(true); expect(() => renderToStaticMarkup(<WirkungVorab week={w} bi={0} d={2} />)).not.toThrow(); expect(renderToStaticMarkup(<WirkungVorab week={null} bi={0} d={2} />)).toBe("");

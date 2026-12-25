@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { mundart } from "./klartextWorte.js"; import { verbessert } from "../../../lib/assistent/freieSaetze1225.js"; import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
+import { mundart } from "./klartextWorte.js"; import { verbessert } from "../../../lib/assistent/freieSaetze1225.js"; import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js"; import { nichtLuecke } from "./nichtWache1225.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -89,6 +89,7 @@ function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
 }
 /** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */
 export function gewacht(saetze, b, o = {}) {
+  { let n; try { n = nichtLuecke(saetze, b, kartenText(b), o); } catch { n = null; } if (n) return { ...b, blockiert: true, antwort: antwortBauen(n.kopf, { mehr: n.mehr }) }; }   // A1 25.12 : « nicht », « keinen », « lieber nicht » : nie die Karte für das Gegenteil (nichtWache1225.js)
   let l = null; try { l = kartenLuecke([saetze].flat().map((s) => (s ? verbessert(s) : s)), b, o); } catch { l = null; } if (!l || (NUR_WERT.has(l.art) && (b.pruefungen || []).some((p) => p && p.art === "halt"))) return b;   // 25.12. : eine angehaltene Karte tut nichts und sagt selbst, was fehlt ; ein Wert, den sie noch nicht trägt, macht sie nicht falsch
   let W = []; try { const S = [saetze].flat().filter(Boolean); W = l.wege || wege(S.at(-1), { ...o, dazu: besser(S.at(-1), o.welt, o.jetzt, o.kontext && o.kontext.drole) }); } catch { W = []; }
   return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, W.length ? "Was soll ich tun?" : "Sag es mir bitte noch einmal: wer, was und wann."], chips: W }) };

@@ -94,7 +94,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
-const FUNKTION_VERSION = "wily-hoeren 2026-12-25.1";
+const FUNKTION_VERSION = "wily-hoeren 2026-12-25.2";
 const MODELL = "@cf/openai/whisper-large-v3-turbo";
 const TAKT = 16_000, MAX_S = 30, KOPF = 44;
 const KOERPER_MAX = Math.ceil((KOPF + (MAX_S + 1) * TAKT * 2) / 3) * 4 + 16 * 1024;
@@ -119,6 +119,21 @@ async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond:
   return true;
 }
 // ---- /g6:drossel
+
+// ---- kontingent — 25.12.2026 (Z0) : TEST und Produktion teilen 10 000 Neuronen am Tag. Auch das Zuhören zählt auf TEST in dieselbe Tagesgrenze wie assistent-ki
+//  (edge_drossel, 200 Einheiten zu etwa 6 Neuronen) ; eine lange Aufnahme zählt mehrfach ; ohne Zähler kein Weg nach draussen. Die Produktion bleibt unberührt.
+const TEST_BASIS = "sbiwnyrmfroabvnbjslj", TEST_KONTO = "00000000-0000-4000-8000-000000000025", TEST_ANFRAGEN_TAG = 200, NEURONEN_JE_EINHEIT = 6;
+export async function testFrei(admin: any, url: string, sekunden: number): Promise<boolean> {
+  if (!url.includes(TEST_BASIS)) return true;
+  const einheiten = Math.max(1, Math.ceil(neuronen(sekunden) / NEURONEN_JE_EINHEIT)), ab = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+  try {
+    const { count, error } = await admin.from("edge_drossel").select("am", { count: "exact", head: true }).eq("konto", TEST_KONTO).eq("bereich", "assistent_ki").gte("am", ab);
+    if (error || typeof count !== "number" || count + einheiten > TEST_ANFRAGEN_TAG) return false;
+    const { error: nicht } = await admin.from("edge_drossel").insert(Array.from({ length: einheiten }, () => ({ konto: TEST_KONTO, bereich: "assistent_ki" })));
+    return !nicht;
+  } catch { return false; }
+}
+// ---- /kontingent
 
 // ---- hoeren:rein — rein, die Bank liest es in dieser Datei
 /** 0,000513 $ je Minute, 0,011 $ je 1000 Neuronen : 46,64 Neuronen je Minute Ton. */
@@ -178,6 +193,8 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (sekunden < 0.3) return json({ text: "", sprache: null, sekunden, neuronen: 0 });
     if (!(await drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, Date.now(), FENSTER_MS)))
       return json({ error: "Zu viele Aufnahmen. Bitte kurz warten.", grund: "zu_viele" }, 429);
+    const basis = Deno.env.get("SUPABASE_URL") || "";
+    if (!(await testFrei(admin, basis, sekunden))) return json({ error: "Kontingent erreicht", grund: "tageskontingent" }, 429);
 
     const hilfe = schreibhilfe(body?.namen), gewuenscht = SPRACHEN.includes(String(body?.sprache ?? "")) ? String(body.sprache) : "";
     const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), KI_ZEIT_MS); let rufe = 0;
@@ -195,7 +212,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       a = await hoeren(gewuenscht);
       //  Eine Sprache, die hier niemand spricht (Niederländisch, Luxemburgisch …) : es war Deutsch, einmal neu.
       const erkannt = spracheKurz(a.daten?.result?.transcription_info?.language);
-      if (a.status === 200 && !gewuenscht && erkannt && !SPRACHEN.includes(erkannt)) a = await hoeren("de");
+      if (a.status === 200 && !gewuenscht && erkannt && !SPRACHEN.includes(erkannt) && await testFrei(admin, basis, sekunden)) a = await hoeren("de");
     } catch (e) {
       if (ctl.signal.aborted) return json({ error: "Zuhören dauert zu lange" }, 504);
       throw e;

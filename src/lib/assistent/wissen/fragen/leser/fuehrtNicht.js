@@ -4,7 +4,9 @@ import { satz, txt } from "../werkzeug.js";
 import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
-import { kontoProfile } from "../../../../lohnKontoProfile.js";
+import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
+
+const stundenVon = (r) => [...new Set(VERTRAGSARTEN.filter((v) => r.test(v.id)).map((v) => v.stunden))].join(" oder ");   // Z1 25.12 : die Liste der Verträge selbst, nie eine zweite Zahl
 
 /** 24.12.2026 (lohn:pfaendung_1224) : la Pfändung existe. Où elle se saisit se dit à la Lohnbuchhaltung ; aux autres, seulement qui les voit. */
 const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null : kontoProfile(x.drole).includes("lohn")
@@ -82,6 +84,8 @@ export const FUEHRT_NICHT = Object.freeze({
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pausenabzug: ["Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.", "Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."],
+  passwort: ["Tippe auf der Anmeldeseite auf „Passwort vergessen?“.", "Du bekommst einen Link per E-Mail und wählst dort ein neues Passwort. Für eine andere Person setzt es der Administrator zurück."],
+  steuernr: ["Die Steuernummer und die Sozialversicherungsnummer führt die App nicht.", "Beide stehen beim Steuerbüro."],
   steuernrma: ["Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.", "Frag die Lohnbuchhaltung."],
   attestfrist: ["Schick die Bescheinigung vom Arzt, sobald du sie hast.", "Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."],
   pause: ["Eine feste Uhrzeit für die Pause steht nicht im Plan.", "Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."],
@@ -135,6 +139,8 @@ export const FUEHRT_NICHT = Object.freeze({
   quote: ["Solche Anteile und Durchschnitte rechne ich hier nicht.", "Einzelne Zahlen sage ich dir, zum Beispiel Umsatz, Stunden oder offene Nachträge."],
   leistungsverzeichnis: ["Positionen eines Leistungsverzeichnisses lese und ändere ich hier nicht.", "Geändert ist nichts. Welche Position knapp wird, sage ich dir."],
   letzteaenderung: ["Die letzte Änderung nehme ich hier nicht allgemein zurück.", "Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."],
+  vertragsstunden: [`Ein Vollzeitvertrag hat ${stundenVon(/^vollzeit/)} Stunden im Monat.`, `Teilzeit hat ${stundenVon(/^teilzeit/)}, Werkstudent ${stundenVon(/^werkstudent/)}, Geringfügig ${stundenVon(/^geringf/)} Stunden im Monat. Steht bei einer Person etwas anderes, gilt das.`],
+  kundenlogo: ["Ein Logo je Kunde führt die App nicht.", "Was zu einem Kunden eingetragen ist, sage ich dir. Frag mich: „Welche Kunden haben wir?“"],
   papierunterschrift: ["Eine Unterschrift auf Papier vermerke ich hier nicht.", "Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."],
 });
 const antwort = (x) => {

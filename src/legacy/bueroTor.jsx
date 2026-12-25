@@ -12,7 +12,7 @@
 import { createElement, useState } from "react";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { vorladenZiel, letzteRolleLesen } from "../lib/maSchlank.js";
-import { appDa, nachApp, schirmDa } from "./nachApp.js";
+import { appDa, nachApp, schirmDa, stehtBuero } from "./nachApp.js";
 
 /** Les quatre fichiers n'existent que pendant le build. Exporté pour les bancs. */
 export const LADER = {
@@ -48,7 +48,7 @@ const aufStart = () => typeof location === "undefined" || /^\/(lage\/?)?$/.test(
 /** `app` = la promesse du module App. Même règle que le préchargement : dernier profil « Mitarbeiter » (ou téléphone sans profil connu) → App seule. */
 export function mitBuero(app, ziel = vorladenZiel) {
   const ma = ziel() === "ma";
-  Promise.resolve(app).then(ma ? () => schirmDa().then(appDa) : appDa, appDa);
+  Promise.resolve(app).then(() => schirmDa(undefined, undefined, undefined, ma ? undefined : stehtBuero).then(appDa), appDa);
   if (ma) {
     nachApp(() => (ziel() === "ma" ? gruppeLaden("beide") : null)).catch(() => {});
     if (letzteRolleLesen() === "mitarbeiter") return mitMa(app);

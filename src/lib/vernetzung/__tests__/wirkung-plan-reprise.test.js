@@ -45,7 +45,7 @@ beforeEach(() => { R.rufe = []; R.geladen = true; R.rollen = ["master", "chefin"
 describe("V6.reprise · plan.r1 · ① Aufgaben", () => {
   it("zuweisen : todoSpeichern puis Rückgängig todoLoeschen ; prüfen ↔ Prüfung aufheben ; Unteraufgabe bascule ; ≤ 4", async () => {
     const z = await lauf("pl.koordination.aufgabeZuweisenUndPruefen.aufgabeZuweisen", { besitzerRolle: "einsatzleiter", titel: "Plan der KW prüfen" });
-    expect(letzter()[0]).toBe("todoSpeichern"); expect(letzter()[1]).toMatchObject({ titel: "Plan der KW prüfen", quelle: "zugewiesen", zugewiesenVon: "Zwilling" });
+    expect(letzter()[0]).toBe("todoSpeichern"); expect(letzter()[1]).toMatchObject({ titel: "Plan der KW prüfen", quelle: "zugewiesen", zugewiesenVon: "Zwilling" }); expect(letzter()[1].deadline).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(z.erg).toEqual({ id: "t9" });
     await z.x.rueckgaengig(z.e, {}, z.erg); expect(letzter()).toEqual(["todoLoeschen", "t9", "Rückgängig (Zwilling)"]);
     const p = await lauf("pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen", { id: "t1" });

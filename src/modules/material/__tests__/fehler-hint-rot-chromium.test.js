@@ -200,7 +200,7 @@ describe("Material : les erreurs de MaterialMiete et MaterialScan sont rendues e
           expect(x.gras, `${w} : graisse`).toBe(m.ref.gras);
         });
       }, 90000);
-      it(`③ ${wo} : la note .hint voisine garde son cadre 1px dashed et son fond transparent`, async (ctx) => {
+      it(`③ ${wo} : la note .hint voisine garde son cadre 1px dashed (au téléphone : aucun cadre) et son fond transparent`, async (ctx) => {
         if (!c.browser) return ctx.skip(c.grund);
         const m = await gemessen(r, k);
         expect(m.refNote.rand[0], "témoin : hors racine, la note n'a pas de cadre").toBe("0px none");
@@ -209,7 +209,7 @@ describe("Material : les erreurs de MaterialMiete et MaterialScan sont rendues e
           expect(x.n, `${wo} [${n.wo}] : la note est rendue`).toBe(1);
           expect(x.inRacine).toBe(true);
           expect(x.klasse, `${wo} [${n.wo}] : classe`).toBe("hint");
-          for (const seite of x.rand) expect(seite, `${wo} [${n.wo}] : cadre de note`).toMatch(/^1px dashed /);
+          for (const seite of x.rand) expect(seite, `${wo} [${n.wo}] : cadre de note`).toMatch(/pouce/.test(wo) ? /^0px / : /^1px dashed /);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre en pointillés (telefonBuero1225.js)
           expect(x.fond, `${wo} [${n.wo}] : fond de note`).toBe("rgba(0, 0, 0, 0)");
           expect(x.farbe, `${wo} [${n.wo}] : pas la couleur d'erreur`).not.toBe(m.ref.farbe);
         });

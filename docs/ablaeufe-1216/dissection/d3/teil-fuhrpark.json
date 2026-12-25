@@ -3522,7 +3522,7 @@
    "definition": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:17",
    "schreibt": [],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21",
     "komponente": "FgNichtOptimiert (monté FahrgemeinschaftBereich.jsx:323)",
     "knopf_de": null
    },
@@ -3538,11 +3538,11 @@
      "an": [
       "dispo:kraftstoff"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20-25"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21-26"
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20"
+    "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21"
    ],
    "zweifel": "N'écrit que la cloche (aucune clé métier)."
   },

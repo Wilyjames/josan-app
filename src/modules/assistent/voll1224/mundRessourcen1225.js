@@ -24,7 +24,7 @@ const TAFEL = [
   [(s) => X("(?:leasing|versicherung).*\\balles\\s+zusammen").test(s) && X("fuhrpark|autos|fahrzeuge").test(s), (s) => `Was kostet uns der Fuhrpark im ${gross(monat(s) || "Monat")}`, F],
   [X(`^${WAGEN}\\s+und\\s+(?:den\\s+)?(kasten|kombi|bus|kleinwagen|kastenwagen)\\s+(\\d{1,2})\\s+(?:unter\\s?einander\\s+)?tausch\\p{L}*\\s+(?:die\\s+)?fahrer(\\s+ab\\s+\\p{L}+)?$`), (_, m) => `Tausch ${gross(m[1])} gegen ${gross(m[2].toLowerCase() === "kasten" ? "Kastenwagen" : m[2])} ${m[3]}${m[4] || ""}`, F],
   // Material
-  [(s) => X("wer\\s+(?:ist|is|hat).*(?:am\\s+nächsten|in\\s+der\\s+nähe)").test(s) && X("(?:ohne|keine)\\s+\\p{L}{4,}").test(s), (s) => `Auf welchen Baustellen liegen ${gross(/(?:ohne|keine)\s+(\p{L}{4,})/iu.exec(s)[1].replace(/^baken$/iu, "Absperrbaken"))}`, M],
+  [(s) => X("wer\\s+(?:ist|is|hat).*(?:am\\s+nächsten|in\\s+der\\s+nähe)").test(s) && X("(?:ohne|keine)\\s+\\p{L}{4,}").test(s), (s) => `Wer hat gerade ${gross(/(?:ohne|keine)\s+(\p{L}{4,})/iu.exec(s)[1].replace(/^baken$/iu, "Absperrbaken"))}`, M],
   [X("^wer\\s+hat\\s+(?:n\\s+|denn\\s+)?(heute|morgen|morjen|übermorgen)\\s+frei$"), (_, m) => `Wer hat ${/^morj/iu.test(m[1]) ? "morgen" : m[1]} frei`, null],
   [(s) => X("wer\\s+hat\\s.*(?:raus\\s?(?:ge|je)nommen|geholt|mitgenommen)").test(s) && X("(?:leuchten|baken|gitter|lampen)").test(s), (s) => `Wer hat ${wann(s, "heute")} ${gross((/(\p{L}*(?:leuchten|baken|gitter|lampen))(?!\p{L})/iu.exec(s) || [])[1].replace(/^leuchten$/iu, "Warnleuchten").replace(/^baken$/iu, "Absperrbaken").replace(/^gitter$/iu, "Absperrgitter"))} geholt`, M],
   [(s) => X("^material\\s+für\\s").test(s) && X("hänger|packen|auflad|einlad|drauf").test(s), (s) => `Was muss ich ${wann(s, "morgen")} packen`, M],
@@ -42,7 +42,7 @@ const TAFEL = [
   [(s) => X("(?:quittung|beleg|tankzettel)").test(s) && X("(?:zweimal|zwei\\s+mal|doppelt)\\s+(?:hoch\\s?geladen|eingereicht|abgegeben|drin)").test(s) && !X("^(?:lehn|lösch)").test(s), "Gibt es Belege, die doppelt eingereicht wurden", K],
   [(s) => X("^tankungen?\\s+an\\s+freien\\s+tagen?|getankt\\s+(?:und|obwohl)\\s.*(?:nicht|kein\\p{L}*)\\s.*(?:plan|schicht|eingeteilt)").test(s), "Welche Tankungen sind ohne Schicht", K],
   [X(`^(?:ich\\s+)?hab\\p{L}*\\s+(?:grad|gerade|eben|heute)?\\s*(\\d{1,3}(?:,\\d+)?)\\s+liter\\s+(?:diesel\\s+|benzin\\s+)?in\\s+(?:den|die|das)\\s+${WAGEN}\\s+getankt$`), (_, m) => `Neuer Tankbeleg heute: ${gross(m[2])}, ${m[1]} Liter`, K],
-  [N(`^${NAME}\\s+(?:kann|darf|soll)\\s+(?:tanken|tanka)(?:\\s+(?:fahren|gehen))?\\s.*\\btrag\\s.*\\bein$`), "Genehmige die Tankanfrage von $1", K],
+  [N(`^(\\p{L}+(?: \\p{Lu}\\p{L}+)?)\\s+(?:kann|darf|soll)\\s+(?:tanken|tanka)(?:\\s+(?:fahren|gehen))?\\s.*\\btrag\\s.*\\bein$`), (_, m) => `Genehmige die Tankanfrage von ${gross(m[1])}`, K],
 ];
 /** Der gesagte Satz → der Satz, den die App liest ; `null` : keiner von diesen. */
 export function mundRessourcen(roh, drole, jetzt = new Date()) {
