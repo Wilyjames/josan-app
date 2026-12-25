@@ -13,7 +13,7 @@ import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel, rueckMoeglich } from "./gesten.js"; import { INZWISCHEN } from "../rueckweg.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
-import { schalterAn } from "../schalterKarte.js"; import { istNurVorschlag, nurVorschlagAn, PLANUNG } from "./nurVorschlag1225.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
+import { schalterAn } from "../schalterKarte.js"; import { nurVorschlagAn, PLANUNG } from "./nurVorschlag1225.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
 import { urteil, ANTWORT_FEHLT, WARTET_AUF_NETZ, ausstandBild, neuImAusstand } from "../assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../antwortSpur.js"; import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -169,7 +169,6 @@ const bereitFragen = async (g, auftrag) => { try { return (await g.bereit((auftr
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" }; const halt1223 = await hebungHalt(auftrag, { porten }); if (halt1223) return halt1223;   // C2-PLAFONDS : fait relu, droit de la session ; seulement les sept pas relevés
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
-  if (auftrag.stufe === 4 && nurVorschlagAn() && istNurVorschlag(auftrag.ablauf, ABLAUF_DOMAENE[auftrag.ablauf] || null)) return { lief: false, grund: "nur_vorschlag", text: "Planung und Lohn gehen nur nach einem Ja." };   // un ordre d'avant le 25.12.
   const g = gesteVon(auftrag.geste);
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
   if (g && g.bereit && !(await bereitFragen(g, auftrag))) return { lief: false, grund: "nicht_bereit", text: "Es läuft, sobald die App im Büro den Wochenplan geladen hat." };   // T5 lot 6b : l'ordre reste « faellig », jamais « nicht gelungen »
