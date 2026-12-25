@@ -93,8 +93,8 @@
   .shell .content :is(.wb-bilanz, .rf-lohn-monat) .drow > .b.w150 { color: var(--tinte); }
 }
 @media screen and (min-width: 1021px) {
-  /* Rentabilität : la Baustelle reste en place, le reste défile dans sa boîte. */
-  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
+  /* Rentabilität : la Baustelle reste en place. 22rem poussaient Kosten, Gewinn et Marge hors du cadre (Chef, 25.12. : « remis comme avant ») ; un nom long passe à la ligne. */
+  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 10rem; min-width: 10rem; max-width: 10rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
   .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
 }
 @media screen and (min-width: 1021px) {

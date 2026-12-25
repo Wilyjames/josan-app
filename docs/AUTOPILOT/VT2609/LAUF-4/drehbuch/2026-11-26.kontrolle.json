@@ -16904,7 +16904,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16979,7 +16979,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17078,7 +17078,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17231,7 +17231,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17311,7 +17311,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17413,7 +17413,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17573,7 +17573,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17656,7 +17656,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17763,7 +17763,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -73778,7 +73778,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",

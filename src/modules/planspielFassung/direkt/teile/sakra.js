@@ -15,6 +15,7 @@
 // ============================================================
 import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
+import { bettDeckt } from '../faelle/bettDeckt.js'
 import { serverZu } from '../../../planspiel1215/host/serverSicht1223.js'
 import { freiText } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_hilfeW2.js'
 import { wegWort } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_weg1223.js'
@@ -58,6 +59,8 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
   if (!haus) nichtGelesen.push(verdeckt ? `${HAUS}: für dein Profil nicht sichtbar` : `${HAUS}: nicht gelesen`)
   for (const x of L(haus && haus.nichtGelesen)) nichtGelesen.push(typeof x === 'string' ? x : txt(x && (x.text || x.name)))
 
+  // JUMEAU-2 25.12 : ein Aufenthalt, der erst beginnt, hat sein Bett schon, wenn eine Belegung alle seine Tage deckt (vorher « kein Bett dafür eingetragen »)
+  const deckt = (e) => bettDeckt(haeuser, e)
   const keinHaus = Array.isArray(haeuser) && haeuser.length === 0
   const imBett = L(haeuser).flatMap((u) => L(u && u.belegungen).filter((b) => b && !/storn/i.test(txt(b.status)) && jetzt(iso(b.von), iso(b.bis), heute)).map((b) => ({ ma: txt(b.maId), name: txt(b.name) })))
   // l'écran « Bedarf » juge chaque personne avec son adresse : sa réponse remplace les suppositions du modèle, sinon la même personne compte deux fois
@@ -75,7 +78,7 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
     if (e.wahl === 'fahrt') { if (!e.zurueck && !vorbei) fahrt++; nenne(e, e.zurueck ? 'Fahrt zurückgenommen' : 'Fahrt statt Bett'); continue }
     const offen = e.wahl === 'offen'
     if (offen && (vorbei || e.zurueck)) { if (!e.zurueck) offenVorbei++; nenne(e, e.zurueck ? 'zurückgenommen' : 'nicht entschieden'); continue }
-    if (nun && !offen && imBett.some((b) => selbe(b, e))) { schonBett++; nenne(e, 'Bett eingetragen'); continue }   // son lit est déjà dans la pièce : une personne, une seule fois
+    if (!offen && !ende && !e.zurueck && ((nun && imBett.some((b) => selbe(b, e))) || (!nun && deckt(e)))) { schonBett++; nenne(e, 'Bett eingetragen'); continue }   // son lit est déjà dans la pièce : une personne, une seule fois
     const ohneAngebot = !offen && UNTERKUNFT_SCHRITTE.indexOf(schritt) < UNTERKUNFT_SCHRITTE.indexOf(SCHRITT_MIT_ANGEBOT)
     const stufe = e.zurueck ? 'problem' : ende ? 'auszug' : offen ? 'bedarf' : nun && !ohneAngebot ? 'bewohnt' : 'zuweisen'
     const zustand = e.zurueck ? 'ohne' : ende ? 'ok' : nun && ohneAngebot ? 'blockiert' : 'offen'

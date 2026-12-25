@@ -1076,7 +1076,7 @@
   },
   "D2.anschlaege.erinnern": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -1094,7 +1094,7 @@
   },
   "D2.bautagebuch.freigabe": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -1166,7 +1166,7 @@
   },
   "D2.ln.nachtragAbrechnen": {
    "domaene": "ln",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 1,
    "paie": false
   },
@@ -2656,7 +2656,7 @@
   },
   "D5.fahrgemeinschaft.neuZusammensetzen": {
    "domaene": "res",
-   "deckel": 1,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },

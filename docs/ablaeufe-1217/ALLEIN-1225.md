@@ -59,10 +59,10 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Ablauf | Was | Warum |
 |---|---|---|
-| D2.bautagebuch.freigabe | Bautagebuch freigeben, Dokumentation für den Auftraggeber bereitstellen | Was an den Auftraggeber geht, gibt nur ein Mensch frei: höchstens Stufe 2 |
+| D2.bautagebuch.freigabe | Bautagebuch freigeben, Dokumentation für den Auftraggeber bereitstellen | Was an den Auftraggeber geht, gibt nur ein Mensch frei: höchstens Stufe 3 |
 | D2.dokumentation.erstellenSenden | Dokumentation erstellen | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | D2.dokumentation.monatArchiv | Monat archivieren | Gehört zur Lohnabrechnung (Wunsch des Chefs): der Zwilling meldet nur: höchstens Stufe 1 |
-| D2.ln.nachtragAbrechnen | Nachtrag abrechnen | Nachtrag = Projekt, nur von Hand (Wunsch des Chefs): der Zwilling legt höchstens einen Entwurf vor: höchstens Stufe 2 |
+| D2.ln.nachtragAbrechnen | Nachtrag abrechnen | Nachtrag = Projekt, nur nach dem Ja eines Menschen (Wunsch des Chefs): höchstens Stufe 3 |
 | D2.notation.vorschlagEntscheiden | Fakt zur Bewertung vorschlagen | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | D2.projektierung.pruefung | Dossier der Projektierung speichern | Vier Augen |
 | D4.dateien.fotoDossier | Doppeltes Foto in den Papierkorb legen (gleiche Datei im selben Kasten) | Ein Foto ist ein Nachweis: höchstens Stufe 3 |

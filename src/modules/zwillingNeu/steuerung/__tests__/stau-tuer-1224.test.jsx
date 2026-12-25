@@ -1,5 +1,5 @@
 // JUMEAU-3 (24.12.2026, COORD 18:13) — la cloche « N Punkte gehen nicht weiter … Die Gründe stehen in der Zwilling-Steuerung » mène à la page calme :
-// celle-ci dit le nombre et ouvre les raisons (« Warum geht es nicht weiter? », derrière « Alle weiteren Einstellungen »).
+// celle-ci dit le nombre et ouvre les raisons (« Warum geht es nicht weiter? », dans l’écran du haut).
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Steuerung from "../Steuerung.jsx";

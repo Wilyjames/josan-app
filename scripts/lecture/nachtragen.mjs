@@ -36,7 +36,10 @@ const wo = ({ art, f }) => {
   const lot = readdirSync(ort).filter((x) => /\.liste$/.test(x)).find((x) => readFileSync(ort + x, "utf8").split("\n").includes(f)); if (!lot) throw new Error(`${f} : dans aucun lot de la paie (lohn/lot-NN.liste)`); return ort + lot.replace(".liste", ".registre.json");
 };
 for (const x of l) if (satz[x.f]) {
-  if (x.bis >= x.n) throw new Error(`${x.f} : le fichier a rétréci, ses tranches se revoient à la main`);
+if (x.bis >= x.n) {   // le fichier a rétréci : ses tranches s'arrêtent à sa dernière ligne d'aujourd'hui, le constat du changement s'ajoute à la dernière
+    const p = wo(x), j = lies(p), e = j.fichiers[x.f], tr = e.tranches.filter((t) => t[0] <= x.n).map((t) => [t[0], Math.min(t[1], x.n), ...t.slice(2)]); if (x.art === "d1") throw new Error(`${x.f} : le fichier a rétréci, le registre D1 se répartit sur plusieurs parts : à la main`);
+    tr[tr.length - 1][2] = `${tr[tr.length - 1][2]} · Raccourci, relu le ${heute} (diff entier) : ${satz[x.f]}`; j.fichiers[x.f] = { ...e, lignes: x.n, tranches: tr }; schreibe(p, j); console.log(`${x.f} → ${p.slice(D.length)} (raccourci)`); continue;
+  }
   const p = wo(x), j = lies(p), e = j.fichiers[x.f], alt = e || (x.art === "d1" ? { tranches: [] } : null);
   j.fichiers[x.f] = { lignes: x.n, tranches: [...(alt ? alt.tranches : []), x.bis ? [x.bis + 1, x.n, `Changement depuis le registre, relu le ${heute} (diff entier) : ${satz[x.f]}`] : [1, x.n, `Neuf, lu en entier le ${heute} : ${satz[x.f]}`]] };
   schreibe(p, j); console.log(`${x.f} → ${p.slice(D.length)}`);
