@@ -17,7 +17,8 @@ const DOST = (() => {
   const hand = () => { try { const r = JSON.parse(sessionStorage.getItem('josan-dossier-1225') || 'null'); return r && r.d && Array.isArray(r.d.dinge) ? r.d : null; } catch (e) { return null; } };
   const vonBis = l => (l.length > 1 ? `${tagT(l[0])} bis ${tagT(l[l.length - 1])}` : l.length ? tagT(l[0]) : '');
   function was() {
-    const h = $('dossier') ? hand() : null, f = FALLE(S.fall) || { f: { ob: [], bis: '' } }, l = (f.f.ob || []).map(d => OBJ[d]).filter(o => o && o.a === 'schicht'), orte = [...new Set(l.map(o => o.n))], ti = f.id ? String(KLAR.titel(f)).replace(/<[^>]+>/g, '') : '', vorn = /^([^:]{2,60}):\s/.exec(ti);
+    const D = $('dossier') && typeof DOSSIER !== 'undefined' ? DOSSIER.jetzt() || hand() : null, h = D && Array.isArray(D.dinge) ? D : null, f = (!$('dossier') && FALLE(S.fall)) || { f: { ob: [], bis: '' } },   /* im Dossier nie der Ort oder der Tag des Falls, der vorher offen war */
+      l = (f.f.ob || []).map(d => OBJ[d]).filter(o => o && o.a === 'schicht'), orte = [...new Set(l.map(o => o.n))], ti = f.id ? String(KLAR.titel(f)).replace(/<[^>]+>/g, '') : '', vorn = /^([^:]{2,60}):\s/.exec(ti);
     const tage = [...new Set(h && h.dinge.some(x => x.tag) ? h.dinge.filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag) : l.map(o => tagAus(o.u)).filter(Boolean))].sort(), kommt = tage.filter(t => t >= TAGH), T = kommt.length ? kommt : tage.slice(-1), bis = tagAus(f.f.bis);
     return {
       ort: wort('ort') || (h && (h.ort || h.titel)) || (vorn ? vorn[1] : orte.length === 1 ? orte[0] : orte.length ? `${orte.length} Orte` : ti),
@@ -43,9 +44,13 @@ const DOST = (() => {
   const FU = document.createElement('div'); FU.id = 'dosFuss'; FU.hidden = true; FU.innerHTML = '<button type="button" class="haupt" tabindex="-1" aria-hidden="true"></button>'; $('tafelR').insertAdjacentElement('afterend', FU);
   const voll = () => [...$('tafelR').querySelectorAll('.loes-ja:not([data-do="loesungJa"])')].find(e => e.getClientRects().length); let bald = 0;
   const fuss = () => { bald = 0; const e = offen() && voll(), r = e && e.getBoundingClientRect(), zu = !e || r.top < s.getBoundingClientRect().bottom - (r.height + 10), k = FU.firstChild; if (FU.hidden !== zu) FU.hidden = zu; if (zu) return; if (k.textContent !== e.textContent) k.textContent = e.textContent; k.toggleAttribute('aria-busy', e.hasAttribute('aria-busy')); };
+  /* Nach dem Druck aus dem Fuß steht die Antwort ganz da, nicht halb unter der Zeile oben */
+  let folgt = 0, gesehen = 0; const antwortZeigen = () => { if (Date.now() > folgt) return; const a = $('tafelR').querySelector('.loes.fertig'); if (!a) return; if (!gesehen) { gesehen = 1; folgt = Date.now() + 8000; setTimeout(antwortZeigen, 1200); setTimeout(antwortZeigen, 4000); }   /* der Nachweis kommt einen Moment später und schiebt */
+    const o = a.getBoundingClientRect().top - B.getBoundingClientRect().bottom - 12, ue = a.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom + 12; if (o < 0) s.scrollTop += o; else if (ue > 0) s.scrollTop += Math.min(ue, o); };
   const gleich = () => { if (!bald) bald = requestAnimationFrame(fuss); };
-  FU.firstChild.addEventListener('click', ev => { ev.stopPropagation(); const e = voll(); if (!e || e.hasAttribute('aria-busy')) return; e.scrollIntoView({ block: 'center', behavior: S.ruhig ? 'auto' : 'smooth' }); e.click(); });
-  s.addEventListener('scroll', gleich, { passive: true }); addEventListener('resize', gleich); new ResizeObserver(gleich).observe(s); new MutationObserver(gleich).observe($('tafelR'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
+  FU.firstChild.addEventListener('click', ev => { ev.stopPropagation(); const e = voll(); if (!e || e.hasAttribute('aria-busy')) return; e.scrollIntoView({ block: 'center', behavior: 'auto' }); folgt = Date.now() + 30000; gesehen = 0; e.click(); });
+  for (const e of ['pointerdown', 'wheel']) s.addEventListener(e, ev => { if (!FU.contains(ev.target)) folgt = 0; }, { passive: true });   /* wer selbst rollt, behält seine Stelle */
+  s.addEventListener('scroll', gleich, { passive: true }); addEventListener('resize', gleich); new ResizeObserver(gleich).observe(s); new MutationObserver(() => { gleich(); requestAnimationFrame(antwortZeigen); }).observe($('tafelR'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
   /* Dieselbe Zeile in jedem Fenster. Es deckt das Blatt ganz zu: Es ist dasselbe Blatt mit anderem Inhalt, nie zwei übereinander */
   { const alt = fenster; fenster = function (...x) { const o = alt(...x); const F = $('fenster'); F.classList.toggle('dtF', offen()); if (offen()) { F.style.setProperty('--dtH', Math.round(innerHeight - s.getBoundingClientRect().top) + 'px'); const k = F.querySelector('.fkopf'); if (k && !k.querySelector('.dosf')) k.insertAdjacentHTML('beforeend', `<div class="dosf">${worte(was())}</div>`); } return o; }; }
   /* Ein Tipp auf den Ort: aus dem Haus oder der Simulation zurück zum Fall, mit allem, was gewählt war ; im Fall selbst nach oben */
