@@ -37,6 +37,12 @@ describe(N, () => {
     await halt("chefin", s, "fakt_weg"); expect((await stand(s)).ergebnis.fakt_fehlt_seit).toBeTruthy();
     expect((await q("select has_function_privilege('anon', 'public.zwilling_auftrag_hebung_halt(uuid, text)', 'execute') a, has_function_privilege('authenticated', 'public.zwilling_fund_neu_gesten()', 'execute') b"))[0]).toEqual({ a: false, b: false });
   });
+  it("die Beweisdatei für das TEST-Projekt : jeder Block sagt nur « ja » und lässt nichts stehen", async () => {
+    const sql = fs.readFileSync("scripts/zwilling-loest-1224/ln-anfordern-test.sql", "utf8"), bloecke = sql.match(/^do \$b\$[\s\S]*?^end \$b\$;$/gm); expect(bloecke).toHaveLength(5);
+    const vorher = (await q("select value from public.app_config where key = 'read_from'"))[0].value, n = (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n;
+    for (const [i, b] of bloecke.entries()) { const e = await W.exec(b).then(() => null, (x) => x); expect(String(e && e.message)).toMatch(new RegExp(`^BEWEIS ${i + 1} .*: ja`)); expect(e.message).not.toMatch(/NEIN|nicht geprüft/); }
+    expect((await q("select value from public.app_config where key = 'read_from'"))[0].value).toEqual(vorher); expect((await q("select count(*)::int n from public.zwilling_auftraege"))[0].n).toBe(n);
+  });
   it("Inverse zweimal : wie vorher, nichts gelöscht ; noch einmal hin : es geht wieder", async () => {
     const a = await auftrag("n6", LN), n = (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n;
     for (let i = 0; i < 2; i++) await W.exec(fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8")); expect(await code(halt("chefin", a, "fakt_weg"))).toBe("22023");
