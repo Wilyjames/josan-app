@@ -3,7 +3,7 @@
 //  CLÉ NEUVE, ÉTEINTE : zwilling:angekuendigt_1225. Fiche : docs/schalter/zwilling-angekuendigt-1225.md.
 //  PUR : une liste d'ordres lue (zwilling_auftraege_lesen, « einspruch_frist ») → les lignes de CETTE personne. Rien n'est lu ni écrit ici.
 //   · à elle : son métier porte l'Ablauf (zustaendig.gen.json), le serveur le dit (`fuer_dich`), ou elle est à la direction ;
-//   · le délai passé : la ligne n'y est plus (un Einspruch n'aurait plus d'effet) ; le Lohn n'est jamais nommé ici ;
+//   · le délai passé : la ligne n'y est plus (un Einspruch n'aurait plus d'effet) ; le Lohn : seulement chez qui a l'écran Lohn et voit les montants (`lohn`), et sans nom ni montant : le mois ;
 //   · pas lu : null, jamais « rien d'annoncé ».
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -17,10 +17,10 @@ export const VORN = 3;
 
 const L = (x) => (Array.isArray(x) ? x : []);
 /** @param gestoppt Set des Bereiche arrêtés, null : pas lu · @returns [{ id, was, worauf, bis, angehalten, entscheidet, auftrag }], la fin la plus proche d'abord | null */
-export function angekuendigtVon(liste, { profil = null, leitung = false, zustaendig = null, jetzt, gesteVon = () => null, gestoppt = null, domaeneVon = () => null, namen = {} } = {}) {
+export function angekuendigtVon(liste, { profil = null, leitung = false, zustaendig = null, jetzt, gesteVon = () => null, gestoppt = null, domaeneVon = () => null, namen = {}, lohn = false } = {}) {
   if (!Array.isArray(liste)) return null;
   const meine = new Set(L(zustaendig && zustaendig[profil]));
-  return liste.filter((a) => a && a.status === "einspruch_frist" && Date.parse(a.einspruch_bis) > jetzt && !istLohnAuftrag(a) && (leitung || a.fuer_dich === true || meine.has(a.ablauf)))
+  return liste.filter((a) => a && a.status === "einspruch_frist" && Date.parse(a.einspruch_bis) > jetzt && (istLohnAuftrag(a) ? lohn : leitung || a.fuer_dich === true || meine.has(a.ablauf)))
     .sort((a, b) => Date.parse(a.einspruch_bis) - Date.parse(b.einspruch_bis) || String(a.id).localeCompare(String(b.id)))
     .map((a) => {
       const g = gesteVon(a.geste), d = domaeneVon(a.ablauf);

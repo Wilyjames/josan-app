@@ -112,3 +112,5 @@
 .loes[data-einzeln] .loes-leise button.loes-weg:not(#_):not(#_):not(#_):not(#_):not(#_):hover { background: none; color: var(--jo-tinte, var(--tinte)); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 .loes[data-einzeln] .loes-stand[data-stand="bereit"] { display: none; }   /* der volle Knopf sagt es */
 @media (max-width: 40rem) { .loes .loes-haupt > .loes-leise { flex: 1 0 100%; justify-content: space-between; margin: 0; } }
+/* 25.12.2026 (JUMEAU-2) · solange gelesen wird, was hier geht (Loesungen.jsx#liest, höchstens 0,6 Sekunden), hält der Platz, der Knopf kommt danach : keiner wechselt unter dem Finger */
+.loes[data-liest] :is(.loes-haupt, .loes-wirkung, .loes-lernt) { visibility: hidden; }

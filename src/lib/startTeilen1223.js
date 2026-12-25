@@ -13,6 +13,7 @@
 import { appTempoAn, istOffen, nachZahlen } from "./appTempo1223.js";
 import { aufFrischEreignis, istLeseRpc } from "./frische.js";
 import { LESE_FUNKTIONEN } from "./leseAufrufe.js";
+import { NUR_LESEND, OHNE_KV } from "./stillLesen1225.js";
 
 export const TEILEN_MS = 15_000;
 /** Portes sans argument, demandées deux fois à l'ouverture. */
@@ -24,7 +25,9 @@ export const HARMLOS_SCHREIBT = Object.freeze(["zwilling_vorwarnung_melden", "zw
 /** Abgleich im Hintergrund (Merkliste und Verlauf des Assistenten, Menü-Reihenfolge) : après les chiffres de la Lage, jamais avant ; le
  *  premier geste de la personne ou neuf secondes les font partir sans attendre (appTempo1223.js). L'appareil a déjà sa copie. */
 export const NACH_DEN_ZAHLEN = Object.freeze(["smart_konto_lesen", "josan_gedaechtnis_lesen", "verlauf_nutzung"]);
-const STABIL = new Set(HARMLOS_STABLE), EIGENE = new Set(HARMLOS_SCHREIBT), EINE = new Set(EINZELN);
+/* HOTFIX 25.12 (LOTS-VILLE) : gemessen, 24 Wochen zwölfmal in 40 Sekunden, weil jeder angelegte Auftrag des Zwilling das Geteilte leerte. Dieselben Listen wie lib/stillLesen1225.js :
+   was in der Datenbank nur liest (STABLE), und was app_state und den Plan nicht schreibt. Die Fakten vergisst es weiter. */
+const STABIL = new Set([...HARMLOS_STABLE, ...NUR_LESEND]), EIGENE = new Set([...HARMLOS_SCHREIBT, ...OHNE_KV]), EINE = new Set(EINZELN);
 const FAKTEN = "e:zwilling_fakten_lesen";
 
 const plaetze = new Map();   // « familie:clé|jeton » → lot { am, keys, p, wartend, abbruch, teile }

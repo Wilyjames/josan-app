@@ -14,7 +14,7 @@
 //  `balayen(SRC, { refusAmZustand: true })` ou GATE_SWEEP_REFUS_AM_ZUSTAND_1122=an.
 //  AUS = la mesure d'aujourd'hui, empreinte KRITERIEN comprise. Portes réelles, aucune donnée.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vitest"; import { readFileSync } from "node:fs";
 import { SRC, KRITERIEN, balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 // Vertes aujourd'hui sur une validation d'argument, sans garde de rejeu : AN les dit rouges.
@@ -41,11 +41,12 @@ describe("n°607 · gate-sweep:refus_am_zustand_1122 — AN : le refus compté p
       expect(zelle(AN, porte).stand, "aucune garde ne parle de l'état relu : la cellule doit le dire").toBe("rot");
     });
   }
-  // 25.12 : la porte a reçu sa vraie garde (`if (gleicherRuf) return gleicherRuf`) ; elle passe des faux verts aux témoins.
-  it("témoin : psaBestellungSpeichern est vert sur sa garde de rejeu, plus sur une validation d'argument", () => {
+  // La porte porte sa vraie garde depuis le 29.10 (`if (gleicherRuf) return gleicherRuf`, au milieu d'une ligne : l'outil cite une autre ligne). Elle passe des faux verts aux témoins.
+  it("témoin : psaBestellungSpeichern est vert, et sa garde de rejeu est dans son corps, avant l'écriture", () => {
     const c = zelle(AN, "verwaltungRepository.psaBestellungSpeichern");
     expect(c.stand).toBe("gruen");
-    expect(c.beleg, "la garde parle de l'état relu : la commande déjà posée, ou la date de celle qu'on change").toMatch(/gleicherRuf|monatsWache\(alt\.datum\)/);
+    const t = readFileSync("src/modules/verwaltung/repository.js", "utf8"), rumpf = t.slice(t.indexOf("  async psaBestellungSpeichern(b) {")), garde = rumpf.indexOf("if (gleicherRuf) return gleicherRuf");
+    expect(garde).toBeGreaterThan(0); expect(garde).toBeLessThan(rumpf.indexOf("await sSet("));
   });
   it("témoin : fahrzeugAnfrageStellen reste vert, sur sa garde de rejeu et non sur « Mitarbeiter fehlt »", () => {
     const c = zelle(AN, "fuhrparkRepository.fahrzeugAnfrageStellen");

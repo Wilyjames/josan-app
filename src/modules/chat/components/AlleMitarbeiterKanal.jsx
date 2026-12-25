@@ -10,6 +10,7 @@
 //  salarié — le bouton « 📢 An ALLE » de la Disposition reste le seul geste
 //  de diffusion, et il reste réservé à Master / GF / TL.
 // ============================================================
+import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import TeamAnhang from "./TeamAnhang.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
@@ -50,7 +51,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // HOTFIX 10.11 (Proprietaire, capture MA : la liste dit « Josan Mitarbeiter » + photo, le fil ouvert « Alle Mitarbeiter » + mégaphone ;
   // l'auteur « ROIDEDIEU », tiré de l'e-mail) : l'en-tête lit le profil du groupe, les auteurs leur nom complet (team_namen_lesen).
   const [prof, setProf] = useState(null); const [volle, setVolle] = useState(null);
-  const zahl = z.nachrichten.length;
+  const zahl = z.nachrichten.length; const anhaenge = useTeamAnhaenge(nurLesen || !zahl ? "" : "alle", zahl);   // 25.12 HOTFIX : la photo envoyée par le bureau se voit ici
   useEffect(() => { let aus = false; alleProfilRepository.lesen().then((p) => { if (!aus) setProf(p); }, () => {}); return () => { aus = true; }; }, [zahl]);
   useEffect(() => { if (nurLesen || !zahl) return undefined; let aus = false; teamNamen.lesen("alle").then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [zahl, nurLesen]);
   const nachrichten = useMemo(() => (volle ? z.nachrichten.map((n) => ({ ...n, wer: nameFuer(volle, n.id, n.wer) })) : z.nachrichten), [volle, z.nachrichten]); const spr = activeLocale();   // LOT M : la même liste tant que rien n'a changé
@@ -153,7 +154,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
               {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
               <div className="mx-bb" onClick={zv ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
                 {n.zitat && <button type="button" className="mx-zitat" data-weg={n.zitat.weg ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); zuZitat(box.current, n.zitat.id); }} data-anker="alle-zitat"><b>{n.zitat.name}</b><span>{n.zitat.weg ? tt(n.zitat.text) : n.zitat.text}</span></button>}
-                <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</span>
+                <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <>{anhaenge[n.id] && <TeamAnhang ort="alle" id={n.id} a={anhaenge[n.id]} toast={toast} />}<NachrichtText text={ohneDateiname(n.text, anhaenge[n.id])} tt={tt} /></>}</span>
                 <span className="mx-tm2">{wann(n.am || n.ts)}
                   {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
                     <button type="button" className="mx-mini" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}
@@ -212,7 +213,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
         {nachrichten.map((n) => (
           <div key={n.id} className={"bub" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
             {!n.mein && <div className="bub-n"><MitgliedPastille name={n.wer} size={20} />{n.wer}</div>}
-            <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</div>
+            <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <>{anhaenge[n.id] && <TeamAnhang ort="alle" id={n.id} a={anhaenge[n.id]} toast={toast} />}<NachrichtText text={ohneDateiname(n.text, anhaenge[n.id])} tt={tt} /></>}</div>
             <div className="bub-m">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}
               {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
                 <button className="linkbtn del" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}

@@ -13,6 +13,7 @@ import { fassungStoppAn } from "../../../../planspielFassung/stopp/schalter.js";
 import { fassungAntwortAn } from "../../../../planspielFassung/antwort/schalter.js";
 import { LOEST_SCHALTER } from "../../../../../lib/zwilling/loesen/vertrag.js";
 import { dreiStadtAn } from "../../../../zielPlan1224/stadt/schalter.js";
+import { teamStadtAn } from "../../../../planspielFassung/team/schalter.js";
 import { verlaufAkteur } from "../../../../../lib/akteurKarte.js"; import { darfHandeln, liestPlanspiel } from "../../fassungHandeln1223.js";
 
 const loestAn = (an) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
@@ -28,6 +29,7 @@ const Fahrt = faul(() => import("../../../../planspielFassung/fahrt/FahrtEmpfang
 const Vorlieben = faul(() => import("../../../../planspielFassung/vorlieben/VorliebenEmpfang.jsx"), { still: true });   // L12 : « Vorlieben (nur bei Gleichstand) » dans la page (concept:v2_praeferenzen_1220 + fix:planspiel_l14_ecrans_v2_1221, les clés de l'ancien écran)
 const Loesen = faul(() => import("../../../../planspielFassung/loesen/LoesenEmpfang.jsx"), { still: true });   // JUMEAU-1 24.12 : les boutons « jetzt erinnern » de la ville (zwilling:loest_alles_1224)
 const DreiPlaene = faul(() => import("../../../../zielPlan1224/stadt/DreiPlaeneEmpfang.jsx"), { still: true });   // ZWILLING-SMART-4 25.12 : « Neue Baustelle: Plan A, B oder C » (zwilling:drei_plaene_stadt_1225)
+const Team = faul(() => import("../../../../planspielFassung/team/TeamEmpfang.jsx"), { still: true });   // JUMEAU-2 25.12 : le fil Team à côté de la ville (zwilling:team_1225)
 /** Rend null (utilisable tel quel dans du JSX). PLANSPIEL-FASSUNG 23.12 (planspiel:fassung_geste_1223) : rend l'oreille de la page « In der App
  *  übernehmen », qui a besoin de cette fenêtre-ci ; les deux clés AUS : null, rien n'est chargé.
  *  Chaque oreille : sa clé et un profil qui lit la page ; la porte (droit relu au geste) est dans l'oreille, qui pose ou retire la marque de l'app selon le droit : sans marque, la page n'a pas de bouton. */
@@ -35,7 +37,7 @@ const profilJetzt = () => (verlaufAkteur() || {}).drole;
 export function handFensterMelden(f, an = schalterAn, profil = profilJetzt) {
   const geste = fassungGesteAn(an);
   FENSTER = (handAn(an) || geste) && f && typeof f === "object" ? f : null;
-  const p = profil(), liest = liestPlanspiel(p), teile = [geste && FENSTER && liest && Empfang, fassungEinstellenAn(an) && f && liest && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && liest && Antwort, fassungProjektAn(an) && f && liest && Projekt, fahrtAnalyseAn(an) && f && liest && Fahrt, vorliebenAn(an) && f && liest && Vorlieben, loestAn(an) && f && liest && Loesen, dreiStadtAn(an) && f && liest && DreiPlaene].filter(Boolean);   // Projekt, Fahrt, Vorlieben : chacun relit le droit lui-même
-  return teile.length ? createElement(Suspense, { fallback: null }, ...teile.map((T, i) => createElement(T, T === Fahrt ? { key: i, weeks: f.weeks, sd: f.stammdaten } : T === Vorlieben ? { key: i, sd: f.stammdaten } : { key: i }))) : null;
+  const p = profil(), liest = liestPlanspiel(p), teile = [geste && FENSTER && liest && Empfang, fassungEinstellenAn(an) && f && liest && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && liest && Antwort, fassungProjektAn(an) && f && liest && Projekt, fahrtAnalyseAn(an) && f && liest && Fahrt, vorliebenAn(an) && f && liest && Vorlieben, loestAn(an) && f && liest && Loesen, dreiStadtAn(an) && f && liest && DreiPlaene, teamStadtAn(an) && f && f.team && liest && Team].filter(Boolean);   // Projekt, Fahrt, Vorlieben : chacun relit le droit lui-même
+  return teile.length ? createElement(Suspense, { fallback: null }, ...teile.map((T, i) => createElement(T, T === Fahrt ? { key: i, weeks: f.weeks, sd: f.stammdaten } : T === Team ? { key: i, team: f.team } : T === Vorlieben ? { key: i, sd: f.stammdaten } : { key: i }))) : null;
 }
 export const handFenster = () => FENSTER;

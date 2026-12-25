@@ -50,8 +50,9 @@ async function posten(ursache, dinge, Q) {
   const r = await (ursache === "doppelt" ? M.doppeltWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt() }) : M.ersatzWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt(), anzahl: 1 })); if (!r) throw FEHLT("Plan im Motor");
   const aus = new Map(), R = ursache === "doppelt" ? null : await import("./beweis-rest.js"), D = await import("../../dates.js");
   for (const d of dinge) {
-    const x = r.je[d.id], s = stufen.get(d.id), o = ort(d.id, heute), wege = L(x && x.wege).length > 0, zu = !!x && !wege && [M.SCHON, M.NICHT_DOPPELT].includes(x.grund), da = wege || (!!x && (x.grund === M.KEIN_ERSATZ || x.rest === true));   // `rest` : die Schicht läuft schon, und dort fehlt noch jemand
-    const rest = zu && R && s && o && d.leute ? await R.restLage({ leute: s.leute, namen: d.leute, tag: D.berlinTagPlus(o.montag, o.tag), weeks, stamm: L(roh.sd && roh.sd.mitarbeiter) }, Q) : null;   // nur nach dem Druck (d.leute) : wer gerade eingesetzt wurde
+    const x = r.je[d.id], s = stufen.get(d.id), o = ort(d.id, heute), wege = L(x && x.wege).length > 0, zu = !!x && !wege && [M.SCHON, M.NICHT_DOPPELT, M.NUR_MITTEL].includes(x.grund), da = wege || (!!x && (x.grund === M.KEIN_ERSATZ || x.rest === true));   // `rest` : die Schicht läuft schon, und dort fehlt noch jemand
+    const mittel = zu && !!M.NUR_MITTEL && x.grund === M.NUR_MITTEL, rest0 = zu && R && s && o && d.leute ? await R.restLage({ leute: s.leute, namen: d.leute, tag: D.berlinTagPlus(o.montag, o.tag), weeks, stamm: L(roh.sd && roh.sd.mitarbeiter) }, Q) : null;   // nur nach dem Druck (d.leute) : wer gerade eingesetzt wurde
+    const rest = !mittel || (rest0 && rest0.fehlt.length) ? rest0 : { fehlt: ["Fahrzeug oder Unterkunft"], unklar: (rest0 || {}).unklar || [] };   // die Person ist da, das Fahrzeug oder das Bett noch nicht : beides wird gesagt
     aus.set(d.id, zu ? { offen: false, eingetragen: true, ...(s ? { gesendet: s.gesendet, zugesagt: s.zugesagt } : {}), ...(rest ? { rest } : {}) } : da ? { offen: true, grund: ursache === "doppelt" ? "Die Person steht noch auf zwei Baustellen." : "Hier fehlt noch jemand.", eingetragen: false } : null);   // nicht gerechnet oder keine kommende Schicht : kein Urteil
   }
   return aus;

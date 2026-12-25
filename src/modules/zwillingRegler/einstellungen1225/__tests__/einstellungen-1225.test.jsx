@@ -118,9 +118,9 @@ describe("l'écran", () => {
     expect(html).toContain("TÜV: letzte Warnung"); expect(html).toContain("Einstellung suchen"); expect(html).toContain("Kosten je Kilometer"); expect(html).toContain("Standard");
     expect(html).not.toMatch(/<details|<select/); q.ab();
   });
-  it("tous les thèmes : le Lohn sans main ; les valeurs de l'entreprise mènent à leur place", async () => {
+  it("tous les thèmes : au Lohn, ce qui se règle a sa main (Chef, 25.12.), qui voit la paie dit pourquoi non ; les valeurs de l'entreprise mènent à leur place", async () => {
     const { q } = await quelle(), html = renderToStaticMarkup(<EinstellungenSicht quelle={q} standard={stand()} start={{ thema: -1 }} />);
-    expect(html).toContain("Ändern in Unterkunft"); const lohn = html.slice(html.indexOf("nur ansehen")); expect(lohn).not.toMatch(/<input|jw-knopf/); q.ab();
+    expect(html).toContain("Ändern in Unterkunft"); expect(html).not.toContain("nur ansehen"); expect(html).toContain("Wer den Lohn sieht, ist ein Recht."); expect(html).not.toContain("Lohn stellst du im Lohnbereich ein"); q.ab();
   });
   it("regarder seulement : aucune main", async () => {
     const { q } = await quelle(), html = renderToStaticMarkup(<EinstellungenSicht quelle={q} standard={stand()} nurLesen start={{ thema: 0 }} />);

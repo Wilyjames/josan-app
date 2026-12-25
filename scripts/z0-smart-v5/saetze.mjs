@@ -3,7 +3,7 @@
 //  KARTE=<cles.tsv> BANK_TMP=<dossier> [DIST=…] node scripts/z0-smart-v5/saetze.mjs <sortie.json> <fichier profil|phrase> [profil,…]
 import { VERSATZ, schieben } from "./uhr.mjs"; import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
-const neueKarte = (b, vor) => b.kn > vor.kn || (b.kn === vor.kn && b.kn > 0 && b.k !== vor.k);   // im Handy steht nur die letzte Karte : ihr Text sagt, ob sie neu ist
+const neueKarte = (b, vor) => b.kn > vor.kn || (b.kn === vor.kn && b.kn > 0 && !!b.k && b.k !== vor.k && /„Ja“|dein Ja|deinem Ja|fehlt noch etwas|so nicht möglich/u.test(b.k) && b.a === vor.a);   // im Handy steht nur die letzte Karte : ihr Text sagt, ob sie neu ist
 const [aus, datei, nur = ""] = process.argv.slice(2), je = new Map();
 for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const i = l.indexOf("|"), p = l.slice(0, i).trim(), q = l.slice(i + 1).trim(); if (i > 0 && q && (!nur || nur.split(",").includes(p))) je.set(p, [...(je.get(p) || []), q]); }
 //  KI=an : la demande à `assistent-ki` part vers la base de TEST, sous un compte d'essai (…invalid), comme scripts/ki-1224/messen.mjs (S5). Sans KI : le serveur du banc répond, l'IA est éteinte.

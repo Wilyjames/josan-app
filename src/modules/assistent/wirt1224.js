@@ -4,12 +4,15 @@ import { useEffect, useRef } from "react";
 import { WARTET } from "../planspielFassung/josan/kopf.js";
 
 const satz = (s) => String((s && s.text) || "").trim();
+const saetzeVon = (x) => (x && x.f && x.f.saetze) || [], erster = (x) => saetzeVon(x).find((s) => s && s.kopf && satz(s)) || saetzeVon(x)[0];
+/** Was unter dem ersten Satz der letzten Antwort steht (für « In den Chat schreiben? », team:wily_aus_chat_1225). Eine Karte hat hier nichts. */
+export const weitereZeilen = (faden) => { const x = Array.isArray(faden) ? faden[faden.length - 1] : null, e = erster(x); return !x || x.befehl ? [] : saetzeVon(x).filter((s) => s !== e).map(satz).filter(Boolean); };
 /** Der letzte Wechsel, wie ihn der Wirt braucht. Das Wort der Eröffnung ist keine Antwort ; eine Frage ohne Antwort noch keine. */
 export function antwortFuer(faden) {
   const x = Array.isArray(faden) && faden.length ? faden[faden.length - 1] : null;
   if (!x || x.briefing || x.f === WARTET || (!x.f && !x.befehl)) return null;
-  const saetze = (x.f && x.f.saetze) || [], text = satz(saetze.find((s) => s && s.kopf)) || satz(saetze[0]) || String((x.befehl && x.befehl.titel) || "");
-  return { id: x.id, frage: x.text, art: x.befehl ? "auftrag" : (x.f && x.f.art) || "antwort", text, befehl: !!x.befehl };
+  const text = satz(erster(x)) || String((x.befehl && x.befehl.titel) || "");
+  return { id: x.id, frage: x.text, art: x.befehl ? "auftrag" : (x.f && x.f.art) || "antwort", text, befehl: !!x.befehl, ...(x.befehl && x.lauf ? { titel: String(x.befehl.titel || ""), stand: x.stand === "zurueck" ? "zurueck" : x.lauf.ok === true ? "getan" : "nicht" } : {}) };
 }
 /** Noch nicht gestellt? Je `t` einmal ; ohne `t` zählt der Satz. `entwurfId` : der wartende Entwurf kommt mit seinem Ja zurück, kein zweiter. */
 export const neueFrage = (startFrage, letzte) => {
@@ -24,7 +27,7 @@ export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = nul
   /* « Abbrechen » am Diktat des Wirts : eine neue Zahl verwirft das Gehörte, nichts geht weg. */
   useEffect(() => { if (Object.is(aus.current, diktatAus)) return; aus.current = diktatAus; if (stets.current.abbrechen) stets.current.abbrechen(); }, [diktatAus]);
   useEffect(() => {
-    const a = antwortFuer(faden), sig = a ? JSON.stringify(a) : ""; if (!a || sig === gemeldet.current) return;
+    const l = antwortFuer(faden), a = l && { ...l, weitere: weitereZeilen(faden) }, sig = a ? JSON.stringify(a) : ""; if (!a || sig === gemeldet.current) return;
     gemeldet.current = sig; if (typeof stets.current.onAntwort === "function") stets.current.onAntwort(a);
   }, [faden]);
 }

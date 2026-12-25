@@ -102,6 +102,12 @@ export const minutenEinmal = (liste = []) => vereinigung(liste).reduce((s, x) =>
 /** `a` contient-il entièrement `b` (listes ou segments) ? */
 export function enthaelt(a, b) {
   const la = Array.isArray(a) ? a : [a], lb = Array.isArray(b) ? b : [b];
+  // presque toujours UN segment demandé : une seule plage le couvre, ou aucune ne le touche → rien à trier (même réponse, sans une seule copie)
+  if (lb.length === 1 && istSegment(lb[0])) {
+    const s = lb[0]; let beruehrt = false;
+    for (const x of la) if (istSegment(x)) { if (x.von <= s.von && x.bis >= s.bis) return true; if (x.von < s.bis && s.von < x.bis) beruehrt = true; }
+    if (!beruehrt) return false;
+  }
   return ohne(lb, la).length === 0;
 }
 

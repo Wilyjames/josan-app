@@ -8,6 +8,7 @@
 //  (darf_anlegen, verwalter) et montre le refus du serveur s'il arrive.
 //  nurLesen (Nur-Ansicht) : on lit, on n'écrit, ne confirme ni ne verwaltet rien.
 // ============================================================
+import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import TeamAnhang from "./TeamAnhang.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
@@ -90,6 +91,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
     return () => { aus = true; };
   }, [server, id]);
   useWiederLesen(laden, !!g);   // rev-chat K3 (11.11) : le message d'un collègue arrive sans fermer ni rouvrir la fenêtre ; une panne ne dit rien
+  const anhaenge = useTeamAnhaenge(g && !nurLesen ? "gruppe:" + id : "", g ? g.nachrichten.length : 0);
   if (g === false) return <Fenster titel={tt("Gruppe")} onZu={onZu} anker="team.gruppe.fenster"><p className="tg-hinweis">{tt("Diese Gruppe ist für dich nicht sichtbar.")}</p></Fenster>;
   if (!g) return null;
   const senden = async () => {
@@ -117,7 +119,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
             <div key={n.id} className={"tg-msg" + (n.mein ? " tg-mein" : "") + (n.bestaetigung ? " tg-pflicht" : "")} data-anker="team.gruppe.nachricht" data-id={n.id}>
               <div className="tg-msg-k"><b>{n.wer}</b><span>{zeit(n.am)}</span>
                 {n.bestaetigung && <span className="tg-marke">{tt("Lesebestätigung")}</span>}</div>
-              <div className="tg-msg-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : n.text}</div>
+              <div className="tg-msg-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <>{anhaenge[n.id] && <TeamAnhang ort={"gruppe:" + id} id={n.id} a={anhaenge[n.id]} toast={toast} />}{ohneDateiname(n.text, anhaenge[n.id])}</>}</div>
               {b && b.art === "offen" && !nurLesen &&
                 <button type="button" className="tg-bestaetigen" onClick={() => tun(() => server.bestaetigen(n.id))} data-anker="team.gruppe.bestaetigen">{tt("Gelesen und verstanden — bestätigen")}</button>}
               {b && b.art === "erledigt" && <span className="tg-ok" data-anker="team.gruppe.bestaetigt">✓ {tt("Von dir bestätigt — im Profil als Nachweis")}</span>}

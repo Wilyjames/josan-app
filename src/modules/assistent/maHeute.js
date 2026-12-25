@@ -24,6 +24,7 @@
 //  AUS (défaut, prod) : rien de ce fichier n'est appelé par l'écran.
 //  Pur : aucune écriture, aucun réseau ; seule la carte `read_from` est lue.
 // ============================================================
+import { tagesFrage } from "../../lib/assistent/tagesFrage1225.js";
 import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { readFromKarte } from "../../data/backendFlag.js";
 import { meineSchichten } from "./meineSchichten1225.js"; export { meineSchichten };
@@ -61,6 +62,7 @@ const norm = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").re
 export function maFrageArt(text) {
   const t = norm(text);
   if (!t.trim()) return null; if (fragenAn()) { if (VORLESEN.test(String(text).trim())) return "vorlesen"; if (maGeste(String(text).trim())) return null; }   // JOSAN HANDELN 12 : « Bestätige meine Woche » est un ordre, pas une question
+  if (/\d|januar|februar|marz|maerz|april|mai\b|juni|juli|august|september|oktober|november|dezember|silvester|neujahr|heiligabend/.test(t) && tagesFrage(text)) return null;   // COORD 25.12 : ein bestimmter Tag bekommt seinen Tag
   if (/\bwas kommt\b|\bwas steht (mir )?(an|bevor)\b|\bmeine woche\b/.test(t)) return "was_kommt";
   if (/\b(naechste|nachste|kommende)\s+schicht\b|\bwann (ist|habe ich) meine (naechste |nachste )?schicht\b|\bwann arbeite ich\b/.test(t)) return fragenAn() ? null : "meine_schicht";   // S1-FRAGEN (josan:zwilling_eins_1223) : cette règle ne regarde qu'à partir de DEMAIN ; clé AN, la question du catalogue (ma-f1) compte aussi celle de tout à l'heure
   return null;
