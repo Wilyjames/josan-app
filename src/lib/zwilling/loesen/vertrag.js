@@ -17,11 +17,13 @@
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
-//    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
-//    wissen        facultatif : le nom d'une porte qui LIT seulement et calcule d'avance ; les boutons sont montrés tout de suite, puis refaits avec les noms (« … einsetzen »)
+//    passt(ding, wer, dinge)   facultatif : cette solution vaut-elle pour cette chose (pour ce profil, parmi ces choses) ? (« pruefen » : anfrage:… ou ln:…)
+//    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen, auch }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
+//                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
+//    danach        le mot de la ligne après l'appui, le vrai effet : « erinnert », « angefordert », ou danach(ding, { eingabe, wer }). Absent : la liste de danach.js, par porte. « erledigt » seulement si la chose est vraiment finie
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }
 //  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
@@ -36,6 +38,7 @@
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
 //  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], hinweis?, zurueck: { porte, args } | null, oeffnen?: { text, view, lohnSeg?, anker?, monat? } }
+//    worte   facultatif { [ding.id]: mot } : quand la même porte fait des gestes différents ; sinon le mot du bouton (danach.js)
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
 //    oeffnen : ici seule une personne décide ; la page montre `text` et un bouton `oeffnen.text` qui ouvre exactement cet endroit (même porte que les gestes de la ville)
@@ -47,7 +50,7 @@
 //    page → app  { art: 'loesung-wahl', nr, loesung, feld?, dinge }                       les choix d'un FELD « wahl »
 //    app → page  { art: 'loesung-wahl-da', nr, wahl: [[valeur, mot, raison?]] }
 //    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge
-//    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, zurueck: true | false, oeffnen?: { text, pfad, schirm, seg, anker, monat } }
+//    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, worte: { [ding.id]: mot }, zurueck: true | false, oeffnen?: { text, pfad, schirm, seg, anker, monat } }
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
 //    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu
@@ -63,7 +66,7 @@ export const URSACHEN = Object.freeze({
   lohn: "lohn", niemand: "chefin", person: "einsatzleiter", absage: "einsatzleiter", nachweis: "verwaltung", fahrzeug: "fuhrpark", uebernahme: "fuhrpark", ablauf: "chefin", antwort: "verwaltung", ja: "chefin", zusage: "einsatzleiter",
   abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
   pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", defizit: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
-  unfall: "verwaltung", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin",
+  unfall: "verwaltung", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin", todo: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
 const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln(-woche)?:/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
@@ -87,8 +90,8 @@ export function dingRein(d) {
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);
-/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. */
-export const personenZahl = (dinge) => new Set((dinge || []).flatMap((d) => (d.leute && d.leute.length ? d.leute : d.namen || []))).size;
+/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. UNE chose sans personne connue suffit : « 4 Personen » écrivait à 8 (appuyé le 25.12). */
+export const personenZahl = (dinge) => { const l = (dinge || []).map((d) => (d.leute && d.leute.length ? d.leute : d.namen || [])); return l.every((x) => x.length) ? new Set(l.flat()).size : 0; };
 export const viele = (n, ein, mehr) => `${n.toLocaleString("de-DE")} ${n === 1 ? ein : mehr}`;
 export const uhr = (d = new Date()) => d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Rien n'est écrit, et chaque chose dit pourquoi. */

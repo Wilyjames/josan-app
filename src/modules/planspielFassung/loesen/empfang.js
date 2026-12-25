@@ -8,7 +8,7 @@ import { vonDerSeite } from "../geste/vertrag.js";
 import { darfPlanspiel } from "../rechte/planspielRechte.js";
 import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../../lib/zwilling/loesen/vertrag.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
-import { ausfuehren, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
+import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -21,7 +21,7 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, erinnert = erinnertLesen, darf = () => darfPlanspiel("lesen") } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, darf = () => darfPlanspiel("lesen") } = {}) {
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
     const nr = txt(d.nr), m = (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr, ...x }), nein = (text) => m("loesung-stand", { ok: false, getan: [], nicht: [], text, namen: [], zurueck: false });
@@ -33,15 +33,15 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
-      const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w) }); zeigen();
-      const [schon] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
+      let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen();
+      const [schon] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
       return Object.keys(schon).length ? m("loesung-schon", { ursache, schon }) : undefined;
     }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
-    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
+    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
   };
 }
 /** Écoute la page ; rend la fonction qui arrête. */

@@ -14,14 +14,15 @@ import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
+import { anHaus } from "../../lib/assistent/kolonneSatz1224.js";
 import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).toLowerCase();
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
-export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", TAUSCH: "tausch" });
-const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan" });
+export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", ALLE: "alle", TAUSCH: "tausch" });
+const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan", alle: "plan" });
 export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
@@ -113,12 +114,16 @@ export function teamAmTag(welt, ort, iso) {
 }
 
 /** Qui n'a pas encore confirmé, avec les mêmes lectures que l'écran « Unbestätigt » ; les jours passés ne se rappellent plus. */
-async function unbestaetigtLesen(week, jetzt) {
+/** Les lignes entières de « Unbestätigt », hors de React (aussi pour todo/vorschlaege.js). */
+export async function unbestaetigtZeilen(week) {
   const [{ bestaetigungRepository, rueckRepository }, { wochenStatus }, { unbestaetigteZeilen }] = await Promise.all([
     import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"), import("../bestaetigung/rueck.js")]);
   const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), [d, u, weg] = await Promise.all([bestaetigungRepository.list(week.tag), rueckRepository.uebersicht(week.tag), abwesenheitsLeser({ monday: week.monday }).catch(() => null)]);   // 25.12. : wer abwesend ist, wird nicht erinnert, wie im Schirm « Unbestätigt »
+  return unbestaetigteZeilen(week, wochenStatus(week, d.conf, d.conf2), { erinnerungen: u.erinnerungen, nichtAntreten: weg });
+}
+async function unbestaetigtLesen(week, jetzt) {
   const heute = berlinTag(jetzt); const kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= heute;
-  return unbestaetigteZeilen(week, wochenStatus(week, d.conf, d.conf2), { erinnerungen: u.erinnerungen, nichtAntreten: weg })
+  return (await unbestaetigtZeilen(week))
     .map((z) => ({ name: z.name, maId: txt(z.maId) || txt((z.offen[0] || z.geaendert[0] || z.pendeln[0] || {}).maId), offen: [...z.offen, ...z.pendeln, ...z.geaendert].filter(kommt).length, erinnert: z.erinnerungen.length }))
     .filter((z) => z.offen > 0);
 }
@@ -133,6 +138,7 @@ export function gruppeAusSatz(satz, lesart) {
   const k = kopf(satz);
   if (ALLE.test(k) && UNBEST.test(satz)) return GRUPPE.UNBESTAETIGT;
   if (ALLE.test(k) && /\b(nachweis\S*|schein\S*|dokument\S*)\b/iu.test(satz)) return GRUPPE.NACHWEIS;
+  if (anHaus(satz)) return GRUPPE.ALLE;   // S5 24.12.2026 : « Schick allen eine Nachricht: … », sans équipe : toutes les personnes actives, leurs noms sur la carte avant le « Ja »
   if (lesart && txt(lesart.ort) && (ALLE.test(k) || /\bteam\b/iu.test(k))) return GRUPPE.TEAM;
   return null;
 }
@@ -222,6 +228,9 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
     leute = a.filter(Array.isArray).flat().filter((x) => x && txt(x.person)).map((x) => ({ name: txt(x.person), maId: txt(x.maId) }));
     if (!leute.length) return halt("Kein Nachweis mit einer Person steht gerade an.");
     text = text || "Bitte bring deine Nachweise auf den neuen Stand.";
+  } else if (g.art === GRUPPE.ALLE) {
+    leute = leuteVon(welt).filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !m.deletedAt).map((m) => ({ name: txt(m.name), maId: txt(m.id) }));
+    if (!leute.length) return halt("Die Mitarbeiter sind nicht gelesen. Es wird nichts gesendet.");
   } else if (g.art === GRUPPE.TEAM) {
     const iso = tagIso(l.zeit, welt, jetzt) || berlinTag(jetzt);
     zeilen.push(["Baustelle", txt(l.ort)], ["Einsatztag", anzeigeTag(iso)]);

@@ -1,0 +1,13 @@
+// S1, 25.12.2026 (dritte Prüfung von Z0) : jede Art, eine Zeitspanne zu sagen, einmal für alle Leser. Mittwoch, 23.12.2026.
+import { describe, it, expect } from "vitest"; import { zeitLesen } from "../erkennen.js"; import { zeitraum, inZeit } from "../werkzeug.js";
+const z = (t) => zeitraum({ zeit: zeitLesen(t, new Date("2026-12-23T10:00:00")) }, "woche"), S = (t) => { const r = z(t); return `${r.von.slice(2)} ${r.bis.slice(2)}`; };
+const FAELLE = [["Wer arbeitet am 25. und 26.?", "26-12-25 26-12-26"], ["Schichten am Montag und Dienstag nächste Woche", "26-12-28 26-12-29"], ["Wer war vom 16. bis 18.12. krank?", "26-12-16 26-12-18"], ["Tanken vom 28.11. bis 5.12.", "26-11-28 26-12-05"],
+  ["Was lief am 15. und 16.12.?", "26-12-15 26-12-16"], ["Wer arbeitet heute und morgen?", "26-12-23 26-12-24"], ["Wer hat gestern und heute gearbeitet?", "26-12-22 26-12-23"], ["Welche Rechnung ist bis Freitag fällig?", "26-12-23 26-12-25"], ["Was läuft bis Monatsende ab?", "26-12-23 26-12-31"],
+  ["Was kostet der Kraftstoff bis Monatsende?", "26-12-01 26-12-31"], ["Wer fehlt in den nächsten 7 Tagen?", "26-12-23 26-12-30"], ["Stunden in den letzten 14 Tagen", "26-12-10 26-12-23"], ["Wer ist seit Montag krank?", "26-12-21 26-12-23"], ["Unfälle seit September", "26-09-01 26-12-23"], ["Schichten dieses Jahr", "26-01-01 26-12-31"], ["Stunden letztes Jahr", "25-01-01 25-12-31"],
+  ["Stunden KW 50 bis 52", "26-12-07 26-12-27"], ["Stunden KW 51 und 52", "26-12-14 26-12-27"], ["Umsatz Oktober bis Dezember", "26-10-01 26-12-31"], ["Dienst im Dezember und Januar", "26-12-01 27-01-31"], ["Was war Ende November?", "26-11-21 26-11-30"], ["Plan übernächste Woche", "27-01-04 27-01-10"], ["Wer war vorgestern da?", "26-12-21 26-12-21"], ["Schichten diese und nächste Woche", "26-12-21 27-01-03"],
+  ["Wer arbeitet ab Montag?", "26-12-28 27-12-28"], ["Wer arbeitet morgen?", "26-12-24 26-12-24"], ["Wer arbeitet am Feiertag?", "26-12-25 26-12-26"], ["Schichten im Dezember", "26-12-01 26-12-31"], ["Hat Muster schon einen LN für Montag?", "26-12-21 26-12-21"]];
+describe("Von wann bis wann", () => {
+  for (const [t, soll] of FAELLE) it(t, () => expect(S(t)).toBe(soll));
+  it("« Montag und Mittwoch » zählt den Dienstag nicht mit", () => { const r = z("Wer hat am Montag und Mittwoch gearbeitet?"); expect(["2026-12-21", "2026-12-22", "2026-12-23"].map((d) => inZeit(d, r))).toEqual([true, false, true]); });
+  it("ein Vergleich bleibt ein Vergleich, keine Spanne", () => { for (const t of ["Mehr Stunden im Oktober oder November?", "Vergleiche Oktober und November"]) expect(zeitLesen(t, new Date("2026-12-23T10:00:00")).genannt, t).toBe("monat"); });
+});

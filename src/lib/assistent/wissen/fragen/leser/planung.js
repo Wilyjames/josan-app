@@ -258,7 +258,7 @@ export const PLANUNG = {
     },
   },
 };
-export const seitWann = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.f.zeit.genannt === "woche" ? x.f.zeit.woche.montag : plusTage(x.heute, -1));
+export const seitWann = (x) => (x.f.zeit.genannt === "spanne" ? x.f.zeit.spanne.von : x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.f.zeit.genannt === "woche" ? x.f.zeit.woche.montag : plusTage(x.heute, -1));
 /** Eine innere Kennung (« aufgabe:pa-td-4:erinnerung ») sagt niemandem etwas : sie bleibt weg. */
 const lesbar = (ref) => (/^[\w-]+(?::[\w-]+)+$|^[a-z]{1,4}-[a-z0-9-]*\d[a-z0-9-]*$|^[0-9a-f-]{16,}$/i.test(ref) && !/^KW ?\d|^A-\d/i.test(ref) ? "" : ref);
 /** Eine verschickte Mitteilung oder Erinnerung ist keine Änderung. */

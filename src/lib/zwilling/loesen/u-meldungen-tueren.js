@@ -88,6 +88,8 @@ export const TUEREN = {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.bestaetigen(w, id), fertig: (x) => !!x.bestaetigt_am });
     return { getan: r.getan, nicht: r.nicht, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Meldung", "Meldungen")} bestätigt`, wer) : "Nichts bestätigt", zurueck: r.ids.length ? { porte: "meldungBestaetigenZurueck", args: { glocken: r.ids, dinge: r.getan } } : null };
   },
+  /** Liest nur : welche Zeilen meine eigene Glocke trägt. Was jemand anderem gehört, hat keinen Knopf « Bestätigen » (JUMEAU-2 25.12). null : nicht gelesen. */
+  async meldungMeine({ dinge, auch }, wer0) { const vor = await (await glocke()).list(werVon(wer0)); if (!Array.isArray(vor)) return null; const da = new Set(vor.map((n) => txt(n.id))); return L(dinge).filter((id) => { const l = glockenIds({ id, auch: (auch || {})[id] }); return l.length > 0 && l.every((i) => da.has(i)); }); },
   meldungBestaetigenZurueck: (a, wer) => markeZurueck(a, wer, "quittungZuruecknehmen", (x) => !!x.bestaetigt_am),
   async meldungGelesen({ zeilen }, wer) {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.markGelesen(w, id), fertig: (x) => !!x.gelesen_am });
@@ -128,6 +130,8 @@ export const TUEREN = {
     return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Schritt", "Schritte")} erledigt${weiter ? " und weitergegeben" : ""}`, wer) : "Nichts geändert", zurueck: null };
   },
 
+  /** Liest nur : ein Thema, das dieses Profil nicht liest, hat hier weder « Gelesen » noch « Antworten » (JUMEAU-3 25.12) ; alles andere behält seinen Knopf. */
+  async nachrichtMeine({ dinge }, wer) { const ma = L(dinge).filter((id) => (nachrichtVon({ id }) || {}).art === "ma"); if (!ma.length) return null; const da = new Set(await (await post()).mitteilungMeine(ma.map((id) => ({ id })), wer)); return L(dinge).filter((id) => !ma.includes(id) || da.has(id)); },
   async nachrichtLesen({ zeilen }, wer) {
     const T = nachWeg(zeilen), P = await post(), k = konto(wer), ma = T.ma.length ? await P.mitteilungLesen(T.ma, wer) : LEER, po = T.post.length ? await P.postfachLesen(T.post, wer, k) : LEER, N = T.chat.length ? await chat() : null;
     const c = await jeZeile(T.chat, (d) => { const n = nachrichtVon(d); return !n || /^mein/.test(n.art) ? OHNE_WEG : n.art === "neu" ? gruppeGelesen(N) : n.art === "erinnerung" ? N.erledigt(n.id) : N.alleGelesen(n.id); });

@@ -4,7 +4,7 @@
 // « Neue Anfrage » ouvre l'assistant dans la feuille palette (TankBlattNeu, avec ✕) et « Beleg senden » la feuille
 // palette du Beleg (TankBlattBeleg) ; « liste » ne remplace plus la page par MeineAnfragen : elle mène à la liste
 // palette « Meine Anfragen » de cette page (#tk-liste). Banc : __tests__/tank-senden-palette.test.jsx.
-import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx";
+import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx"; import { maWort } from "../../lib/maWorte1225.js";
 import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
@@ -87,11 +87,11 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
-            {"Neue Anfrage"}
+            {maWort("Neue Anfrage", "Tankgeld anfragen")}
           </button>}
           {!nurLesen && maEinfachAn() && <TankPlanVorschlag vorschlag={naechsteFahrtVorschlag(mw.z, { heute: heuteIso(), anfragen })} onAnfrage={() => setAnsicht("neu")} />}{/* J2 13.12 (Z1, concept ch. 6) : le montant proposé d'après le trajet planifié — ma:zwilling_einfach_1213 (AUS : rien) */}
           {t04 && <button className="mx-btn line mx-hcta" data-a="tkNotfall" onClick={() => setAnsicht("notfall")}>
-            {"Ohne Anfrage getankt?"}
+            {maWort("Ohne Anfrage getankt?", "Tanken ohne Anfrage melden")}
           </button>}
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>

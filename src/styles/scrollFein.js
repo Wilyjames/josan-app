@@ -67,15 +67,8 @@ export const SCROLL_FEIN_CSS = `
 // ============================================================
 export const SCROLL_FEIN_VOILE_CSS = `
 @media screen and (min-width:1021px){
- /* L'EFFET COCKPIT, DROIT (Chef, 25.12. : « j'aime bien l'effet cockpit … mais celui-ci est faux », « tout est penché »).
-    La bande de droite suivait la largeur (5 vw : 95 px à 1900, sur les cartes et leurs chiffres) alors qu'à gauche le menu
-    n'en laissait voir que 30 : l'écran penchait à droite. Les deux montants ont maintenant la même ombre, courte, dans la marge :
-    elle finit avant la première et la dernière carte. Le haut garde son reflet, le bas reste net. */
- .app-bg::after{--cockpit-seite:36px;box-shadow:
-  inset 0 1px 0 var(--kurve-licht),
-  inset 0 var(--sp-5) var(--sp-6) calc(var(--sp-5) * -1) var(--kurve-licht),
-  inset var(--cockpit-seite) 0 calc(var(--cockpit-seite) * 1.6) calc(var(--cockpit-seite) * -1) var(--kurve-rand),
-  inset calc(var(--cockpit-seite) * -1) 0 calc(var(--cockpit-seite) * 1.6) calc(var(--cockpit-seite) * -1) var(--kurve-rand)}
+ /* L'effet cockpit est retiré (Chef, 25.12. : « enlève l'effet cockpit »). Le menu ne jette pas d'ombre sur la page. */
+ .shell>.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16)}
  html{scroll-padding-top:calc(var(--sp-7) + var(--sp-6))}
 }
 .content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,

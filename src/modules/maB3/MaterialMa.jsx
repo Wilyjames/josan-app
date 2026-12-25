@@ -3,7 +3,7 @@
 // reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
-import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx";
+import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx"; import { maWort } from "../../lib/maWorte1225.js";
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
@@ -94,7 +94,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"Mein Material"}
           </div>
           <h2>
-            {"Alles im Blick."}<br />
+            {maWort("Alles im Blick.", "Material bei dir.")}<br />
             {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
           {platz ? null : <p className="mx-hp">

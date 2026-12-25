@@ -141,8 +141,10 @@ export function bandVon(liste, view, { zusatz = [], stumm = false } = {}) {
   if (!liste || !liste.gelesen) return { ...leer, gelesen: false, grund: BEIFAHRER_GRUND.NICHT_GELESEN };
   const alle = L(liste.eintraege), hier = alle.filter((e) => e.ziel && e.ziel.view === view), da = new Set(hier.map((e) => e.id));
   if (stumm) return { ...leer, grund: BEIFAHRER_GRUND.KOMPASS_HIER, anderswo: alle.length };
+  // MAQUETTE 24.12. : « auf anderen Schirmen » zählt die Zeilen der Lage, von denen hier nichts steht, nicht die Fälle darin
+  const nr = (e) => [e.id, ...L(e.ids)].map((i) => s(i).toLowerCase()), hierNr = new Set(hier.flatMap(nr)), woanders = L(liste.zeilen).length ? liste.zeilen.filter((z) => !L(z).some((i) => hierNr.has(i))).length : alle.length - hier.length;
   const reihe = [...hier.map((e) => satzAus(e)), ...L(zusatz).filter((x) => x && !da.has(x.id))];
-  if (reihe.length) return { ...leer, saetze: reihe.slice(0, BEIFAHRER_MAX), weitere: Math.max(0, hier.length - BEIFAHRER_MAX), anderswo: alle.length - hier.length };
+  if (reihe.length) return { ...leer, saetze: reihe.slice(0, BEIFAHRER_MAX), weitere: Math.max(0, hier.length - BEIFAHRER_MAX), anderswo: woanders };
   // JUMEAU-1 24.12. : rien ici, la bande renvoie à la Lage ; elle dit donc le nombre de la Lage (« Bei dir liegen 21 Sachen »), plus les 75 cas que ces 21 lignes réunissent
   if (alle.length) return { ...leer, saetze: [satzAus(alle[0], { anderswo: true })], weitere: 0, anderswo: zahlenVon(liste).offen || alle.length };
   return { ...leer, grund: BEIFAHRER_GRUND.NICHTS };

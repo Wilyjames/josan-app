@@ -1,4 +1,5 @@
 // 25.12.2026 · DER ZWILLING LÖST — eine Zeile der Liste → genau ihre Sachen, oder nichts. Die Zeilen sind die der erfundenen Welt des Banks (« pa-… »).
+import { schichtKette } from "../../../modules/zwillingZustand/objektSchluessel1213.js"; import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
 import { afterEach, describe, expect, it } from "vitest";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
@@ -46,6 +47,7 @@ describe("die Nummern der Zeile", () => {
     expect(dingVon({ ...e, id: "kette_schritt_wartet:abc#ersatz" })).toBe(null);
     expect(dingVon({ ...e, meins: null, dran: "material", was: "Frist heute: Material bestellen" }).dinge[0]).toMatchObject({ name: "Material bestellen", dran: "Materialwirtschaft" });
   });
+  it("eine überfällige oder blockierte Aufgabe ist genau diese Aufgabe", () => { for (const r of ["aufgabe_ueberfaellig", "aufgabe_blockiert"]) expect(dingVon(zeile(`${r}:pa-td-1`), MEM)).toMatchObject({ ursache: "ablauf", dinge: [{ id: "aufgabe:pa-td-1" }] }); });
   it("eine Regel ohne Lösung im Vertrag sagt es", () => { expect(dingLage(zeile("lv_alarm:lv-ursache:pa-pj-2:pa-los-2"), MEM).grund).toMatch(/keine Lösung/); expect(dingVon({ id: "pa-td-1", art: "aufgabe", regel: "aufgabe", ids: ["pa-td-1"] })).toBe(null); expect(dingVon(null)).toBe(null); });
 });
 
@@ -76,5 +78,11 @@ describe("ein reiner Zähler", () => {
     zusagenMelden(WOCHE.tag, { zeilen, badge: 2 }); const l = dingVon(nurZahl("schicht_unbestaetigt", 2), mem());
     expect(l).toEqual({ ursache: "zusage", dinge: [{ id: "schicht:2026-12-21:1-3", name: "Beispielhausen Bf", leute: ["m1", "m2"], namen: ["Alba Testmann", "Gesa Platzhalter"] }] });
     zusagenMelden(WOCHE.tag, { zeilen, badge: 3 }); expect(dingVon(nurZahl("schicht_unbestaetigt", 3), mem())).toBe(null);   // das Abzeichen zählt auch eine Rückmeldung : nicht nur diese Personen
+  });
+  it("eine Schicht ohne Besetzung : der Fakt nennt nur ihren Kennwert, der Plan sagt welche ; ein vergangener Tag hat keinen Knopf mehr", () => {
+    hausSetzen({ welt: () => ({ data: { weeks: [WOCHE] } }), tueren: {} }); const m = mem(), d = [0, 1, 2, 3, 4, 5, 6].filter((x) => m.mitKennwert(kurzHash(schichtKette(WOCHE.tag, 1, x)))); expect(d).toHaveLength(7);
+    const f = (x) => ({ id: "a", regel: "ausfall", was: "Eine Schicht hat keine Besetzung", ids: [`ereignis:ausfall:schicht:${kurzHash(schichtKette(WOCHE.tag, 1, x))}`], anzahl: 1 });
+    const spaet = dingVon(f(3), { ...m, heute: "2026-12-24" }); expect(spaet).toMatchObject({ ursache: "person", dinge: [{ id: "schicht:2026-12-21:1-3", tag: "2026-12-24" }] }); expect(dingVon(f(3), { ...m, heute: "2026-12-25" })).toBe(null);
+    expect(dingVon({ ...f(3), ids: ["ereignis:ausfall:schicht:0000000000000000"] }, m)).toBe(null);
   });
 });
