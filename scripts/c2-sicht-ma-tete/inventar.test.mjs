@@ -128,6 +128,11 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
     for (const drole of ["mitarbeiter", "", null, undefined]) await signalMarkenBereit(drole);
     expect(markenTorGeladen).not.toHaveBeenCalled();
     await signalMarkenBereit("chefin"); expect(markenTorGeladen).toHaveBeenCalledTimes(1);
+    // « Angekündigt » dans la cloche (25.12.) : montée une seule fois, derrière who.art === "dispo" ; la cloche de l'app Mitarbeiter dit art:"ma"
+    const glocke = leser.lire("src/modules/notifications/components/NotificationBell.jsx");
+    expect(glocke.split("<GlockeAngekuendigt").length - 1).toBe(1);
+    expect(glocke).toContain('who && who.art === "dispo" ? <GlockeAngekuendigt profil={who.drole} /> : null');
+    expect(leser.lire("src/legacy/App.jsx")).toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
     const { tatVon } = await import("../../src/modules/smart/josanTat.js"), sache = { was: "Etwas fehlt", bei: "einsatzleiter" };
     expect(tatVon(sache, "chefin")).toMatchObject({ art: "relais" });   // contre-épreuve : au bureau, Josan a un geste
     for (const drole of ["mitarbeiter", "", null, undefined]) for (const e of [sache, { ...sache, bei: "" }, { ...sache, meins: false }]) expect(tatVon(e, drole)).toBe(null);

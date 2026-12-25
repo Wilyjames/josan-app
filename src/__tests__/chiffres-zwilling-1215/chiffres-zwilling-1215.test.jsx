@@ -158,7 +158,10 @@ describe("① clé AUS : les écrans touchés sont ceux de la prod cea39e9d30, �
       // seul écart voulu, mot pour mot (CSS 23.12) : le nom d'un Ablauf passe à la ligne au lieu d'être coupé
       const ABLAUF = [".tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow-wrap:break-word}", ".tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"];
       const TITEL = /\.tb-wbl-titel\{[^}]*-webkit-line-clamp:3;overflow:hidden\}/;   // et le titre d'un Schritt : trois lignes au lieu de deux
-      for (const key of Object.keys(base)) expect(r[key].replace(ABLAUF[0], ABLAUF[1]).replace(TITEL, (x) => x.replace("clamp:3", "clamp:2")).replace("wird vor der Woche festgehalten", "wird mit einem Klick festgehalten")   /* 25.12. (0abee84ec80) : der Server hält sie selbst fest */, key).toBe(base[key]);
+      // écart voulu, mot pour mot (0abee84ec80, 25.12.) : le serveur garde la prévision avant la semaine, plus besoin d'un clic
+      const VORHER = [" wird vor der Woche festgehalten und nach dem Sonntag ", " wird mit einem Klick festgehalten und nach dem Sonntag "];
+      for (const key of Object.keys(base).filter((k) => k.startsWith("vorhersage"))) expect(r[key].split(VORHER[0]).length - 1, key).toBe(1);
+      for (const key of Object.keys(base)) expect(r[key].replace(VORHER[0], VORHER[1]).replace(ABLAUF[0], ABLAUF[1]).replace(TITEL, (x) => x.replace("clamp:3", "clamp:2")).replace("wird vor der Woche festgehalten", "wird mit einem Klick festgehalten")   /* 25.12. (0abee84ec80) : der Server hält sie selbst fest */, key).toBe(base[key]);
     });
   }
 });

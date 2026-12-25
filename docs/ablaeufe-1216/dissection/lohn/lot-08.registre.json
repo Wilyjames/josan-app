@@ -221,12 +221,17 @@
    ]
   },
   "src/modules/lohn/kette1223/vorbereiten.js": {
-   "lignes": 56,
+   "lignes": 57,
    "tranches": [
     [
      1,
      56,
      "Aufträge des Zwillings aus der Kette: Monat, Anzahl, interne Nummer; nie Name oder Betrag im Auftrag; Fingerabdruck macht ein altes Ja ungültig. Rein."
+    ],
+    [
+     57,
+     57,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : worauf(« abschluss ») nennt vor dem Ja den Monat, die Personen, das Brutto (nur wer es sehen darf) und dass danach gesperrt ist ; nur Text, schreibt nichts."
     ]
    ]
   },

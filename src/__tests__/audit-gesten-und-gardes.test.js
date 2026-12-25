@@ -169,6 +169,7 @@ const ETRANGERS = new Set([
   "user_metadata",  // session Supabase
   "addedNodes",     // MutationRecord.addedNodes du DOM (NodeList) — lib/iphone17.js lit les mutations de son MutationObserver (10.12)
   "children",       // Element.children du DOM (HTMLCollection) — tutorial/hostGesten.js cherche le <summary> d'un <details>
+  "cssRules",       // CSSGroupingRule.cssRules du navigateur (CSSRuleList) — planspielFassung/team/schmal.js lit les feuilles de style déjà posées (25.12)
   "faehigkeiten",   // 15.12 · PLANSPIEL 1215 : champs des DONNÉES du concept de la ville (planspiel.gen.js, JSON embarqué
   "anschluesse",    //  par scripts/planspiel-1215/app-bauen.mjs, clés entre guillemets) : écrits dans ce JSON, pas par la maison
   "andereFunktionen", // forme d'ENTRÉE de l'Excel Stundenzettel (kopf : funktionen, andereFunktionen…), contrat écrit à
