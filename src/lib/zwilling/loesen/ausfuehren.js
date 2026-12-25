@@ -8,6 +8,7 @@ import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
 import { wortDanach } from "./danach.js";
 import { dossierAn } from "./beweis-lauf.js";
 import { jedeEinmal, meldungLesen, zurMeldung } from "./meldung.js";
+import { loestWirklich, relaisVon } from "./relais.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 
@@ -44,14 +45,19 @@ const LAEUFT = new Set();
 const mitWorten = (r, dinge, l, eingabe, wer, tuer) => ({ ...r, worte: Object.fromEntries(dinge.filter((d) => r.getan.includes(d.id)).map((d) => [d.id, txt((tuer || {})[d.id]) || wortDanach(l, d, { eingabe, wer })]).filter(([, w]) => w)) });
 /** Der Knopf stand noch da, aber es gibt den Weg nicht mehr : das Recht ist nur schuld, wenn es wirklich fehlt (FONCTIONS-1, 25.12.). */
 const keinWeg = (id, wer) => { const l = alleLoesungen().find((x) => x.id === id); return l && darf(l, wer) ? "Das hat sich inzwischen geändert, dieser Weg geht nicht mehr. Es wurde nichts geändert." : "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."; };
+/** V7 : die Sache ist gelöst, dann geht auch die Aufgabe zu, die nur darum gebeten hat (relais.js). Fällt das aus, bleibt die Lösung stehen. */
+async function mitAufgabe(r, l, ursache, dinge, wer) {
+  if (!r.getan.length || !dossierAn() || !loestWirklich(l.porte)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
+  try { const x = await f({ geloest: relaisVon(ursache, dinge.filter((d) => da.has(d.id))), davor: r.zurueck }, wer); return x ? { ...r, zurueck: x.zurueck, hinweis: [r.hinweis, x.hinweis].filter(Boolean).join(" ") } : r; } catch (e) { console.warn("[zwilling-loesen] Relais", e && e.message); return r; }
+}
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
   if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
-  await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, keinWeg(loesung, wer)), dinge);
+  await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date(), wer }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, keinWeg(loesung, wer)), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
-  LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, q.dinge, (x) => { worte = x && x.worte; return x; });
+  LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, dossierAn() ? { ...wer, relais: relaisVon(ursache, q.dinge) } : wer, q.dinge, (x) => { worte = x && x.worte; return x; }).then((x) => mitAufgabe(x, l, ursache, q.dinge, wer));
     const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
     return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)) } } : f; } finally { LAEUFT.delete(k); }
 }
@@ -69,7 +75,7 @@ export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = 
 }
 /** Was eine Lösung vorher rechnen lässt, damit ihr Knopf Namen nennt (LOESUNG.wissen = eine Tür, die nur liest ; SMART-2). Zuerst die Knöpfe zeigen, dann dies, dann die Knöpfe neu bauen. → true : es gibt Neues. */
 export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
-  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return false; let neu = await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() });   // zuerst: welche Sache eine Meldung meint
+  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return false; let neu = await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date(), wer });   // zuerst: welche Sache eine Meldung meint
   const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) return neu;
   const t = await tueren(); for (const [n, u, l] of je.values()) if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
   return neu;

@@ -6,7 +6,7 @@
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 import { aufgabeFuer } from "./u-aufgabe.js";
 import { gemeintVon, jedeEinmal, seitenIds } from "./meldung.js";
-import { dingeRein, felder, loesungFehler } from "./vertrag.js";
+import { URSACHEN, dingeRein, felder, loesungFehler } from "./vertrag.js";
 
 let DATEIEN = {}; try { DATEIEN = import.meta.glob(["./u-*.js", "!./u-*-tueren.js", "!./u-aufgabe.js"], { eager: true }); } catch { /* sans Vite (un banc Node) : loesungenSetzen */ }
 const aus = (dateien) => Object.values(dateien).flatMap((m) => (m && Array.isArray(m.LOESUNGEN) ? m.LOESUNGEN : []));
@@ -22,11 +22,13 @@ export const loesungenSetzen = (l) => { ALLE = l; };
 export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
 const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer, dinge); } catch { return false; } }) : dinge);
 
+/** Eine Aufgabe, deren Sachen daneben stehen (V7) : sie zählt nicht als eigene Sache. */
+const kopf = (d, l) => /^aufgabe:/u.test(d.id) && l.some((x) => x.fuer !== undefined && (x.von || []).includes(d.id));
 /** « Anderer Grund » : ces boutons passent la main ; la chose elle-même, quand elle est connue, a mieux. */
 const ALLGEMEIN = new Set(["anders", "kenntnis"]);
 /** Les choses telles qu'on agit dessus : une alerte sans bouton à elle devient sa chose (meldung.js), avec la cause de cette chose (`u`). */
 function sachen(ursache, l0, wer) {
-  return jedeEinmal(l0.flatMap((d) => { const g = gemeintVon(ursache, d); if (!(g.length && ALLGEMEIN.has(ursache)) && alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; return g.length ? g : [{ ...d, u: ursache }]; }));
+  return jedeEinmal(l0.flatMap((d) => { if (/^aufgabe:./u.test(d.id)) return [{ ...d, u: ursache }, ...gemeintVon(ursache, d).filter((x) => Object.hasOwn(URSACHEN, x.u))]; const g = gemeintVon(ursache, d); if (!(g.length && ALLGEMEIN.has(ursache)) && alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; return g.length ? g : [{ ...d, u: ursache }]; }));
 }
 /**
  * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
@@ -36,11 +38,13 @@ function sachen(ursache, l0, wer) {
 export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null } = {}) {
   const l0 = dingeRein(dinge); if (!l0.length) return [];
   const l1 = sachen(ursache, l0, wer);
-  const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => !geht || geht(l, d, zeile)) })).filter((x) => x.dinge.length);
+  const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.filter((d) => !kopf(d, l1)).length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => (!l.aufgabe || !d.fuer) && (!geht || geht(l, d, zeile))) })).filter((x) => x.dinge.length);
   const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
   // la principale : la première du fichier ; une autre la remplace si elle règle plus de choses et d'autres choses (9 Nachweise avant 1 TÜV). Dans une fenêtre à plusieurs causes, ses alternatives la suivent
   const gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
-  const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste), i = beste ? alle.indexOf(beste) : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe));
+  const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste); let i = beste ? alle.indexOf(beste) : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe));
+  // V7 : bei dem Dienst, der dran ist, löst der erste Knopf die Sache selbst ; wer nur wartet, erinnert zuerst
+  if (l1.some((d) => kopf(d, l1)) && l0.every((d) => /^aufgabe:/u.test(d.id))) { const mein = (x) => x.loesung.haupt && x.dinge.some((d) => d.fuer && d.fuer === wer.drole), selbst = (x) => x.loesung.haupt && x.dinge.some((d) => kopf(d, l1)), k = alle.some(mein) ? alle.findIndex(mein) : alle.findIndex(selbst); if (k >= 0) i = k; }
   const nah = (x) => (x.haupt ? 2 : gemischt && x.loesung.ursache === alle[i].loesung.ursache ? 1 : 0); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => nah(b) - nah(a));
 }
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */

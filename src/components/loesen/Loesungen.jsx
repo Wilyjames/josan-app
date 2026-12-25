@@ -12,6 +12,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
+import { relaisLesen, relaisSatz } from "../../lib/zwilling/loesen/relais.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
@@ -22,7 +23,7 @@ import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 const WAHL_KNOEPFE = 8;
 /** So viele andere Wege stehen offen da ; sind es mehr, zeigt « Mehr » den Rest. */
 const ANDERE = 3;
-const TUEREN = { ausfuehren, zuruecknehmen, wahlLesen, werJetzt, wissenLesen, machbarLesen };
+const TUEREN = { ausfuehren, zuruecknehmen, wahlLesen, werJetzt, wissenLesen, machbarLesen, relaisLesen };
 const PANNE = "Das hat nicht geklappt. Ob etwas geschrieben ist, steht nach dem Neuladen hier.";
 const vorher = (f) => (f.art === "tag" && f.vor === "heute" ? berlinTag(new Date()) : f.vor == null ? "" : String(f.vor));
 /** Mehrere Felder gehen als { id: Wert }, ein einzelnes als bloßer Wert (ausfuehren.js). */
@@ -88,7 +89,7 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 }
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null });
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
@@ -96,6 +97,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   useEffect(() => {
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
     if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
+    if (tueren.relaisLesen) tueren.relaisLesen(ursache, dinge.map((d) => d.id), w).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
     return () => { da = false; };
   }, [klein, ursache, dinge, wer.drole, tueren]);
 
@@ -137,6 +139,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-beweis={wieder ? "offen" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
+      {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
       <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt("Mehr")}</button> : null}{vorn ? null : neben}</div>
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}

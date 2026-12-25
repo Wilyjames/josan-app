@@ -3,6 +3,7 @@
 //  Ein Ding wird zu einem Schritt { porte, args } ; `rsZurueck` nimmt genau diese Schritte zurück, in umgekehrter Reihenfolge. Was sich nicht zurücknehmen lässt (`fest`), bietet es nicht an : eine angenommene Rückgabe wäre danach abgelehnt, nicht wieder offen.
 //  An Lexoffice geht von hier nichts.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js";
 import { ressourcenWissenSetzen, teile } from "./u-ressourcen.js"; import { nichts, uhr, viele } from "./vertrag.js"; import * as FF from "./freiesFahrzeug.js";
 
@@ -45,7 +46,7 @@ const EIGEN = {
   rsPannenZurueck: async ({ pannen, ziele, von, ...a }) => { const R = await HAUS.fuhr(); for (const p of pannen) { const e = L((await R.uebersicht()).ereignisse).find((x) => x.id === p.id); if (!e || e.panneStatus !== ziele.at(-1)) throw new Error("An der Panne hat sich inzwischen etwas geändert. Es wird nichts überschrieben."); await R.panneStatusSetzen(p.id, { panneStatus: p.stand, ...(p.kosten == null ? {} : { kosten: p.kosten }), akteur: von, ...re(a) }); } return { ok: true }; },
   rsFeld: ({ id, neu, alt, ...a }) => fahrzeugAendern(id, neu, alt, a), rsFeldZurueck: ({ id, neu, alt, ...a }) => fahrzeugAendern(id, alt, neu, a),
   rsNachricht: async ({ n }) => { await HAUS.sende(n); return { ok: true }; }, rsNachrichtWeg: async ({ n }) => { for (let i = 0; ; i++) try { await HAUS.zieh(n.id); return { ok: true }; } catch (e) { if (i >= 3 || !/kollision/iu.test(wort(e))) throw e; await new Promise((r) => { setTimeout(r, 120 * (i + 1)); }); } },
-  rsTodo: async ({ titel, beschreibung, an, bis, profil }) => { const selbst = an === profil, t = await (await HAUS.koord()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: profil }), gesetztVon: profil }); return { ok: true, id: t.id }; },
+  rsTodo: async ({ titel, beschreibung, an, bis, profil, relais }) => { const selbst = an === profil, t = await (await HAUS.koord()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: profil }), gesetztVon: profil, ...relais }); return { ok: true, id: t.id }; },
   rsTodoWeg: async ({ ergebnis, profil }) => { const R = await HAUS.koord(), t = L((await R.uebersicht({ drole: profil })).todos).find((x) => x.id === ergebnis.id); if (!t) throw new Error("Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) throw new Error("Diese Aufgabe wird schon bearbeitet."); await R.todoLoeschen(ergebnis.id, RUECK, { rolle: profil }); return { ok: true }; },
   rsRueckNein: async ({ id, grund, von, ...a }) => { const r = await (await HAUS.mat()).rueckgabeEntscheiden({ id, status: "abgelehnt", wer: von, notiz: grund, ...re(a) }); return { ok: true, pruefTs: r.pruefTs }; },
   rsRueckNeinZurueck: async ({ id, ergebnis, von, ...a }) => { await (await HAUS.mat()).rueckgabeAblehnungZurueck({ id, pruefTs: ergebnis.pruefTs, wer: von, grund: RUECK, ...re(a) }); return { ok: true }; },
@@ -134,7 +135,7 @@ const schein = async (id, { eingabe }, wer) => { const maId = teile(id).id, bis 
 async function aufgabe({ dinge }, wer, an, kopf, zeile, text) {
   const gut = [], nicht = [], z = []; for (const id of L(dinge)) try { const x = await zeile(id); if (x.grund) nicht.push([id, x.grund]); else { gut.push(id); z.push(x.zeile); } } catch (e) { nicht.push([id, wort(e)]); }
   if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Es gab nichts zu tun.", zurueck: null };
-  const args = { titel: z.length === 1 ? `${kopf}: ${z[0]}` : `${kopf}: ${z.length} Einträge`, beschreibung: z.length === 1 ? "" : z.join("\n"), an, bis: berlinTagPlus(berlinTag(wer.jetzt), 1) }, r = await EIGEN.rsTodo({ ...args, profil: wer.drole }); return { getan: gut, nicht, text: `${text(gut.length)}, ${uhr(wer.jetzt)}`, namen: z.slice(0, 12), zurueck: { porte: "rsZurueck", args: { schritte: [{ dinge: gut, porte: "rsTodoWeg", args: { ergebnis: r } }] } } };
+  const args = { titel: z.length === 1 ? `${kopf}: ${z[0]}` : `${kopf}: ${z.length} Einträge`, beschreibung: z.length === 1 ? "" : z.join("\n"), an, bis: berlinTagPlus(berlinTag(wer.jetzt), 1) }, r = await EIGEN.rsTodo({ ...args, profil: wer.drole, relais: relaisFeld(wer) }); return { getan: gut, nicht, text: `${text(gut.length)}, ${uhr(wer.jetzt)}`, namen: z.slice(0, 12), zurueck: { porte: "rsZurueck", args: { schritte: [{ dinge: gut, porte: "rsTodoWeg", args: { ergebnis: r } }] } } };
 }
 
 // ---------- Material ----------
