@@ -32,7 +32,10 @@ export const NICHTS_GETAN = "Das habe ich nicht gemacht: Diesen Auftrag kann ich
 const text = (z) => String((z && z.text) || z || "").trim();
 
 /** Das Ergebnis der Auskunft, ehrlich gemacht. Was lädt, nachfragt oder am Recht scheitert, bleibt wie es ist. */
+/** « Welche Abweichungen gab es im 4. Quartal, als PDF? » : eine Frage, die ein Blatt will. « Wie speichere ich als PDF? » nicht. */
+const willBlatt = (satz) => /\b(?:als|für|in)\s+(?:eine?r?\s+)?(?:pdf|excel|csv|xlsx)(?!\p{L})/iu.test(satz) && !/^(?:wie(?!\s*viel)|wo|kann|können|warum)\b/iu.test(text(satz));
 export function auftragEhrlich(satz, e, kontext) {
+  if (e && e.antwort && kontext && kontext.drole && !istAenderungsauftrag(satz) && willBlatt(satz)) { const a = e.antwort; return e.laedt || a.rueckfrage || a.recht || !text(a.kopf) || a.gemessen === false ? e : { ...e, alsDatei: true }; }   // Z3 25.12 : auch die Frage bekommt den Knopf « Als PDF speichern »
   if (!e || !(kontext && kontext.drole) || !istAenderungsauftrag(satz)) return e;
   if (e.frage === "ln_vorbereiten" && /vorbereit|bereite|erstell|mach|stell|leg|generier/.test(flach(satz))) return e;   // das tut Wily wirklich : die Dossiers der Woche
   const a = e.antwort;
