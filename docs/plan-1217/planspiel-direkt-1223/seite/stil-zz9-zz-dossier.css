@@ -1,27 +1,34 @@
 /* JUMEAU-1 · 25.12.2026 · DOSSIER-SMART-1225.md (zwilling:dossier_1225): das Band in drei Gruppen, „Jetzt | Danach“, Bewegung nur nach einem Ereignis. Ohne den Schalter gibt es keine dieser Klassen. */
-/* 1 · Verstehen, Entscheiden, Kontrollieren: gleiche Höhe, gleicher Platz. Der Name der Gruppe klappt sie auf und zu. */
+/* 1 · Neun kurze Wörter in drei Dritteln, ein Abstand statt eines Wortes und statt einer Linie ; ein Punkt nur, wo jemand handeln muss (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md) */
 html.dos #motoren .mvgr{display:flex;flex:0 0 auto;align-items:center;min-width:0}
-html.dos #motoren .mvgr+.mvgr{margin-left:2px;padding-left:2px;box-shadow:inset 1px 0 0 var(--haar)}
-html.dos #rahmen>#motoren .mvgk{gap:5px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--txt3);white-space:nowrap}
-html.dos #rahmen>#motoren .mvgk:is(:hover,:focus-visible,[aria-expanded=false]){color:var(--txt)}
+html.dos #motoren .mvgr+.mvgr{margin-left:var(--a5)}
+html.dos #rahmen>#motoren .mvgr:not(.zu)>.mvgk{display:none}
+html.dos #rahmen>#motoren .mvgk{gap:6px;padding:0 10px;font-size:14px;font-weight:500;color:var(--txt);white-space:nowrap}
 html.dos #motoren .mvgk:before{display:none}
 html.dos #motoren .mvgk>span{display:inline}
-html.dos #motoren .mvgk em{display:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
-html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
+html.dos #motoren .mvgk em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
 html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
-@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
-@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
-/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) sind die Motoren Kacheln: Der Name der Gruppe hat dann seine eigene Zeile über ihnen, in derselben Höhe des Bandes (COORD, 25.12.2026: „Verstehen“ und „Entscheiden“ lagen auf den Kacheln) */
+html.dos #motoren .mvgr>button:before{display:none}
+html.dos #rahmen>#motoren .mvn{gap:6px}
+html.dos #rahmen>#motoren .mvn b{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+html.dos #rahmen>#motoren .mvn .pkt{order:1;width:6px;height:6px;box-shadow:none;animation:none}
+html.dos #rahmen>#motoren [data-motor]:not([data-z=ruft]) .mvn .pkt{display:none}
+html.dos #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
+html.dos #motoren button[aria-current]:after{left:10px;right:10px}
+html.dos #rahmen>#mvblase:not([hidden]){display:block;position:absolute;z-index:40;box-sizing:border-box;width:264px;height:auto;padding:var(--a4);border-radius:10px;background:var(--p2);box-shadow:0 18px 40px -16px #000c;color:var(--txt2);font-size:14px;line-height:20px;pointer-events:none}
+html.dos #mvblase p{margin:0}
+html.dos #mvblase .mvbw{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px}html.dos #mvblase .mvbw b{font-weight:500;color:var(--txt2)}html.dos #mvblase .mvbw .pkt{flex:none;width:6px;height:6px;background:var(--t);box-shadow:none;animation:none}
+html.dos #mvblase .mvbe{margin:var(--a2) 0 0;color:var(--txt)}html.dos #mvblase #mvbs{margin-top:var(--a2);color:var(--txt3)}
+html.dos #mvblase p.mvbn{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 10px}}
+@media(min-width:951px) and (max-width:1100px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 7px}html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}}
+@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + 10px)}}
+@media(max-width:950px){html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}html.dos #rahmen>#motoren{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) bleiben es Kacheln mit ihrer Zahl, in derselben Höhe des Bandes */
 @media(min-width:951px){
   html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr{position:relative;height:96px;padding-top:18px}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content;height:78px;padding:2px 10px 0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk):after{top:auto;bottom:0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:before{top:var(--a2);bottom:var(--a2)}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvt{-webkit-line-clamp:1}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr:not(.zu)>.mvgk{position:absolute;top:2px;left:4px;height:20px;min-height:0;flex-direction:row;align-items:center}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu{padding-top:0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
 }
 @media(min-width:1600px){html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){width:156px}}
 /* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */

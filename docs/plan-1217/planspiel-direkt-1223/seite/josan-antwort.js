@@ -22,7 +22,7 @@ const JOSANHIER = (() => {
     if (UNGELESEN.has('faelle')) return { titel: `Die Fälle ${NGSIND}. Was heute brennt, ist deshalb nicht bekannt.`, quelle: 'die Fälle dieser Stadt' };
     const o = UEBER.ordne(faelle()); if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
     const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen';
-    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}. Zuerst: ${KLAR.titel(o[0].f)}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
+    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}. Zuerst: ${String(KLAR.titel(o[0].f)).replace(/\.$/, '')}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
   };
   /* Eine Kachel des Überblicks: ihr Name, ihre Zahl, ihre ersten Einträge; der Knopf öffnet ihre ganze Liste */
   const kachel = (k, rx, name) => () => {
@@ -40,7 +40,7 @@ const JOSANHIER = (() => {
   };
   const EIGEN = [
     [/^welche baustellen (sind|laufen|arbeiten)( heute| gerade)*( aktiv)?$|^wo (wird|arbeiten wir) heute( gearbeitet)?$/, kachel('orte', null, 'Baustellen heute')],
-    [/^(welche|wie viele) schichten sind( heute| gerade| diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$/, unbesetzt],
+    [/^(welche|wie viele) schichten sind( heute| gerade| diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$|^welche schichten sind( heute| gerade| diese woche| noch)* (offen|frei)$/, unbesetzt],
     [/^(welche|wie viele) schichten sind( diese woche| noch)* nicht bestatigt$/, gare(3)],
     [/^welche ist zeiten (sind|fehlen)( noch)?( offen)?$/, gare(4)],
     [/^(wie viele|welche) (leistungsnachweise|ln) fehlen( noch| uns| diese woche)*$/, kachel('ln', null, 'Fehlende Leistungsnachweise dieser Woche')],
