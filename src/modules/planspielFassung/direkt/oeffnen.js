@@ -16,6 +16,8 @@ export const REST = 'oeffnen:rest'
 export const WIEDER = 'wieder'
 /** Ce que la page exige pour s'ouvrir (host/protokoll.js#startFehlt), et ce qui rend la ville juste sans la retarder. */
 export const PFLICHT = Object.freeze(['D1', 'D2', 'Z_kern']), DAZU = Object.freeze(['AS', 'SAKRA', 'LEIT', 'BSALT'])
+/** Les boutons de chaque fenêtre viennent avec la ville (COORD2, 25.12.2026 : 17 à 25 s de fenêtres sans bouton à chaque démarrage). Le Bauer ne lit rien. Pas à la réouverture : ses numéros sont ceux de la ville neuve, l'hôte garde alors les rangs de l'ancienne (host/plaetze.js) et ses boutons sont déjà là. */
+export const DAZU_KNOPF = Object.freeze(['Z_loesen'])
 /** La question d'un métier est sur son premier écran : sa réponse vient avec la ville, pas après les 70 Teile (Quality Manager : une lecture courte et 5 ms de calcul). */
 export const DAZU_PROFIL = Object.freeze({ qm: Object.freeze(['QM']) })
 
@@ -24,7 +26,7 @@ export function ersteTeile(teile, wie = true, profil = null) {
   const von = new Map(teile.flatMap((t) => t.liefert.map((w) => [w, t]))), da = new Set()
   const geh = (w) => { const t = von.get(w); if (!t || da.has(t)) return; da.add(t); for (const b of t.braucht || []) geh(b) }
   const pflicht = wie === WIEDER ? ['D1'] : PFLICHT; if (!pflicht.every((w) => von.has(w))) return []
-  for (const w of [...pflicht, ...DAZU, ...((wie !== WIEDER && DAZU_PROFIL[profil]) || [])]) geh(w)
+  for (const w of [...pflicht, ...DAZU, ...(wie !== WIEDER ? DAZU_KNOPF : []), ...((wie !== WIEDER && DAZU_PROFIL[profil]) || [])]) geh(w)
   return teile.filter((t) => da.has(t))
 }
 /** La ville n'attend pas une réponse de métier lente : ses besoins à elle seule partent à côté (lauf.js#danach) ; une seconde après tout le reste, ils passent au second temps. */

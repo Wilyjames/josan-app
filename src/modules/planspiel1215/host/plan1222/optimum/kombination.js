@@ -22,6 +22,7 @@ import { ueberlappt, istSegment, stundenText, tagVon, berlinTeile, isoWoche, ohn
 import { besteK, verbinden, V, NULL_V, vergleich } from "./suche.js";
 import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich, netto, verlustBei, verlassen } from "./weltStoerung.js";
 import { KRITERIEN } from "./_vertrag.js";
+import { ohneFunktionFiltern } from "../simkern/ohneFunktion1225.js";
 
 export { optionAnwenden, stoerungAnwenden, KRITERIEN };
 
@@ -78,12 +79,12 @@ function scheinLeser(welt, quelle) {
 function personalUrteil(welt, engagements) {
   const p = welt.personal || {};
   const r = personalPruefen({ ...p, bedarfe: engagements.map((e) => ({ engagementId: e.engagementId, baustelle: e.baustelle, segment: e.segment, posten: e.posten, ...(e.teilbar === true ? { teilbar: true } : {}) })), grenzeKnoten: 0, schnell: true });
-  const je = new Map();
+  const je = new Map(), passend = ohneFunktionFiltern(p.ressourcen, engagements);
   for (const v of r.verdikte) {
     const nr = new Map();
     je.set(v.engagementId, v.detail.teams.flatMap((t) => t.posten).map((x) => {
       const n = (nr.get(x.funktion) || 0) + 1; nr.set(x.funktion, n);
-      return { platz: `${x.funktion}#${n}`, funktion: x.funktion, personId: x.fest ? x.ressourceId : null, sicher: x.sicher, kandidaten: x.kandidaten };
+      return { platz: `${x.funktion}#${n}`, funktion: x.funktion, personId: x.fest ? x.ressourceId : null, sicher: x.sicher, kandidaten: passend(v.engagementId, x.funktion, x.kandidaten) };
     }));
   }
   return je;
