@@ -19,7 +19,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
 import { LOESEN_DA, netzFehlt, wartenStatt, wartenWeg, wartetFuer } from "./warten1225.js";
 
-export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "loesung-wartet-weg", "dossier-lesen", "loesung-zurueck-geht"]);
+export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "dossier-lesen", "loesung-zurueck-geht", "loesung-wartet-weg"]);
 const rechner = () => import("../../zwillingFolgen/dossierRechnen.js");
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
@@ -60,8 +60,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
       GEZEIGT.set(ursache, dinge);
-      let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen(); for (const x of await wartet(ursache, dinge)) m("loesung-wartet", x);
-      if (ohneNetz()) return m("loesung-schon", { ursache, schon: {} });   // ohne Netz wird nichts nachgelesen : kein Knopf fällt weg, weil eine Liste leer blieb
+      let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen(); for (const x of await wartet(ursache, dinge)) m("loesung-wartet", x); if (ohneNetz()) return m("loesung-schon", { ursache, schon: {} });   // ohne Netz wird nichts nachgelesen : kein Knopf fällt weg, weil eine Liste leer blieb
       const [mal, liegt] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}).then(() => relais(ursache, mitGemeint(ursache, dinge), w)), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
       const schon = schonMit(mal, liegt), satz = relaisSatz(liegt, dinge.length); return Object.keys(schon).length ? m("loesung-schon", { ursache, schon, ...(satz ? { satz } : {}) }) : undefined;   // V7 : wo das Dossier gerade liegt
     }
