@@ -20,5 +20,7 @@ export function maAngabe(roh, x) {
   const q = txt(roh), m = TAUSCH.exec(q); if (m) return { satz: `Ich möchte meine Schicht tauschen${m[1] ? ` ${txt(m[1])}` : ""}` };
   const b = x && x.stand === "offen" ? x.befehl : null; if (!b || !/^Problem melden/u.test(txt(b.titel)) || !/material\s+fehlt|fehlt\s+material/iu.test(JSON.stringify(((b.entwurf || {}).zeilen) || []))) return null;
   const k = q.replace(/[\s.!]+$/u, ""), w = k.split(/\s+/u); if (!k || w.length > 6 || KEIN_DING.test(k) || /(?:^|\s)(?:ist|sind|hat|habe|kommt|kaputt|defekt|krank)(?!\p{L})/iu.test(k)) return null;
-  return { satz: `Hier fehlt Material: ${k}`, statt: x };
+  return { satz: `Problem auf der Baustelle: Material fehlt, ${k}`, statt: x };
 }
+/** Es sind Aufgaben da, aber die Frist hat jemand anderes gesetzt : das sagt Wily, statt ein Beispiel zu zeigen. */
+export const aufgabeFremd = () => antwortBauen("Du hast keine Aufgabe, deren Frist du selbst setzt", { mehr: ["Bei den anderen setzt die Frist, wer dir die Aufgabe gegeben hat."], chips: [{ text: "Meine Aufgaben zeigen", frage: "Welche Aufgaben habe ich?" }] });
