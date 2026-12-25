@@ -26,3 +26,4 @@ Examen fixe, 4 753 phrases jamais apprises (serie1, serie2 = Aufträge ; fragen 
 | Aufträge (4 018) | 80,1 % | 92,9 % |
 | Fragen (735) | 59,7 % | 77,8 % |
 En cours : nouveau professeur sur 74 565 phrases. Écrites par COORD pour les classes les plus faibles : 1 716 phrases neuves. Cartes jumelles réunies : TÜV (3), Fahrzeug anlegen (2).
+- Professeur B, tour 1 (25.12., 22:21) : série 1 88,2 / 97,0 %, série 2 88,5 / 96,9 %, questions 65,9 / 82,3 % (premier / trois premiers). Pas encore en ligne : reste à en tirer le petit lecteur et à le faire juger par Z0.
