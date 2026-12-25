@@ -5618,9 +5618,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bueroRepository.abschluesse, src/modules/lohn/buero.js:705)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bueroRepository.abschluesse, src/modules/lohn/buero.js:703)",
    "tor": "bueroRepository.abschluesse",
-   "torOrt": "src/modules/lohn/buero.js:705",
+   "torOrt": "src/modules/lohn/buero.js:703",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5686,9 +5686,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bueroRepository.konfigListe, src/modules/lohn/buero.js:623)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bueroRepository.konfigListe, src/modules/lohn/buero.js:621)",
    "tor": "bueroRepository.konfigListe",
-   "torOrt": "src/modules/lohn/buero.js:623",
+   "torOrt": "src/modules/lohn/buero.js:621",
    "lesung": true,
    "eingabe": {
     "lesung": []
