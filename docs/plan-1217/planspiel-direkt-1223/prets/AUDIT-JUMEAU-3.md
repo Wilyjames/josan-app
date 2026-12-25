@@ -104,6 +104,7 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 94 | Un formulaire ouvert disparaissait à l'ordinateur quand de nouvelles données arrivaient (27 s dans l'essai). **Après** : il reste ; la ville se met à jour 3 s après « Abbrechen ». Image l54 | page `loesen.js`, `e1-direkt.js` | page `56901a23e2f` | **fait, à poser** |
 | 95 | Unterkunft : adresse de la Baustelle complète, mais la personne n'a qu'une ville sans Postleitzahl. **Avant** : « Es fehlt: eine Adresse », sans dire laquelle. **Après** : « Es fehlt: PLZ/Ort der Startadresse », et la Verwaltung peut la compléter | `unterkunft/ukBedarf.js` | `f3fc8e92c0f` | **fait, à poser** |
 | 96 | Nachweis reçu sans Baustelle ou période confirmée : il n'y a qu'une Aufgabe, pas encore de geste direct pour le rattacher | écran | | **ouvert** |
+| 97 | Mots de la ville (MA-TELEFON l47, CSS-BUERO ③). **Avant** : « Beginn nicht eingetragen » à côté de « dann beginnt die Schicht » ; « Es fehlen 8 Stück » en gras sur trois lignes. **Après** : « Seit wann, ist nicht eingetragen » ; « Es fehlen 8 Stück » en gras, le calcul en petit dessous. Image l55 | `faelle/lage.js`, `motorLage.js`, page `dingkarte.js`, `ding-sieben.js` | `593c253f4a2`, page `604e1307139` | **fait, à poser** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.
