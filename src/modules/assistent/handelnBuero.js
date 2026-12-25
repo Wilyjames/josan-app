@@ -124,8 +124,14 @@ async function aufgabeLesen(o0) {
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
 /** « Verschieb das auf Freitag » : nur wenn « das » bekannt ist (lib/assistent/dasBezug1224.js). */
 const FRIST_DAS = new RegExp(`^(?:bitte\\s+)?(?:versch(?:ieb|ieben)|verleg|vertag)\\S*\\s+(?:das|es|sie|die|diese\\s+aufgabe|die\\s+aufgabe)\\s+(?:bitte\\s+)?auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
+/** « Verschieb eine Aufgabe » : erst welche, dann auf welchen Tag (A5 25.12, voll1224/aufgabeWahl1225.js). */
+async function fristWahl(o) {
+  const n = /^(?:bitte\s+)?versch(?:ieb|ieben)\S*\s+(?:die\s+|eine\s+)?aufgabe(?:\s+(\S.*?))?[\s.!]*$/iu.exec(o.satz); if (!n) return null; const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return null; const ich = o.kontext.drole, { istEndzustand } = await import("../koordination/logic.js"), { aufgabeWahl, aufgabeTag } = await import("./voll1224/aufgabeWahl1225.js");
+  const wort = klein(txt(n[1]).replace(/["„“”»«]/gu, "")), l = todos.filter((t) => t && !istEndzustand(t) && (t.zugewiesenVon ? t.zugewiesenVon === ich : t.besitzerRolle === ich)), da = wort ? l.filter((t) => klein(t.titel).includes(wort)) : l, genau = da.filter((t) => klein(t.titel) === wort), eins = genau.length === 1 ? genau : da;
+  const weiter = wort && eins.length === 1 ? aufgabeTag(eins[0].titel, eins[0].deadline ? berlinTag(new Date(eins[0].deadline)) : null, o.jetzt) : wort && !eins.length ? null : aufgabeWahl(eins.map((t) => t.titel), "verschieben"); return weiter ? { halt: "Welche Aufgabe, und auf welchen Tag?", zeilen: [], weiter } : null;
+}
 async function fristLesen(o) {
-  const m = FRIST.exec(o.satz); if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
+  const m = FRIST.exec(o.satz); if (!m) { const w = await fristWahl(o); if (w) return w; } if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
   const wort = klein(m[1].replace(/["„“”»«]/gu, "")); const bis = tagLesen(m[2], o.jetzt); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
   const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return { halt: "Die Aufgaben sind nicht gelesen. Es wird nichts geändert." };
   const ich = o.kontext.drole; const { istEndzustand } = await import("../koordination/logic.js");
