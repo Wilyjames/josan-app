@@ -138,7 +138,7 @@ export const papierTueren = () => ({
   [PAPIER_TUER.AUSGABE]: ausgabeSetzen, psaAusgabeZurueck: ausgabeZurueck, [PAPIER_TUER.BESTELLUNG]: bestellungSetzen, psaBestellungZurueck: bestellungZurueck,
 });
 
-const B = "^(?:bitte\\s+)?", PSA = "(?:schutzausrüstung|psa|arbeitskleidung|(?:warn|sicherheits|arbeits|schutz|winter|regen)?(?:westen?|jacken?|hosen?|schuhe?|stiefel|helme?|brillen?|handschuhe?|kleidung))(?![\\p{L}])";
+const B = "^(?:bitte\\s+)?", PSA = "(?:schutzausrüstung|psa|arbeitskleidung|(?:warn|sicherheits|arbeits|schutz|winter|regen)?(?:westen?|jacken?|hosen?|schuhe?|stiefel|helme?|brillen?|handschuhe?|kleidung)|gehörschutz|kniepolster|stirnlampen?)(?![\\p{L}])";
 const g = (id, titel, re, lesen, mehr = {}) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["dokumente", "psakleidung"], re: new RegExp(re, "iu"), lesen, ...mehr }), KEIN = /\b(?:aufgabe|baustelle|kunde|fahrzeug|unterkunft|projekt|schicht|frist|abweichung)\b/iu, ok = (s) => !KEIN.test(teilen(s).kopf);
 export const PAPIER_GESTEN = Object.freeze([
   g("nachweis_eintragen", "Nachweis eintragen", `${B}(?:trag|erfass|änder|aktualisier|verlänger|setz)\\S*\\b.*(?:nachweis|schein|ausweis|erlaubnis|\\bg\\s?\\d{2}\\b|bescheinigung|zeugnis|erste\\s+hilfe)\\b.*\\b(?:gültig|bis)\\b.*\\d|${B}trag\\S*\\s+bei\\s.*\\bden\\s+nachweis\\s.*\\sein$`, nachweisLesen, { passt: (s, welt, k) => ok(s) && !(k && k.drole === "fuhrpark" && /führerschein/iu.test(s)) }),
