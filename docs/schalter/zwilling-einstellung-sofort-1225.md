@@ -7,6 +7,8 @@
 **AN** :
 - au serveur, treize tables de réglages (délais, objectifs, seuils, niveaux, Netz) envoient un signal **vide** quand une valeur change vraiment, une fois par écriture ;
 - chaque appareil ouvert relit alors les Fristen, puis la file du Zwilling (donc la Lage, « Mein Zwilling » et l'urgence des cas) et Smart ;
+- les niveaux des Abläufe et les plafonds, gardés en mémoire depuis l'ouverture, sont relus aussi : un niveau baissé ailleurs vaut ici sans recharger ;
+- les pages de réglage ouvertes (Fristen, Ziele, Selbstständigkeit, Schwellen, Ketten, Schutz, Steuerung) montrent la nouvelle valeur ; lecture tombée : ce qu'elles montrent reste ;
 - réseau coupé : au retour, une relecture. Lecture tombée : l'ancienne valeur vaut, la suivante redemande tout de suite.
 
 La nuit et l'Ersatz au serveur ne demandent jamais un délai réglé, toutes clés allumées : changer un délai ne rend pas leur résultat faux, rien à y refaire. Deux essais le gardent (`src/__tests__/zwilling-nacht-1224/`) ; le jour où un calcul du serveur lit un délai, ils tombent.

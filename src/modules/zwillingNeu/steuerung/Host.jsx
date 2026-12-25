@@ -8,7 +8,7 @@ import { pultPorten } from "../../zwillingRegler/vernetzung/pultPorten.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 import { gesteVon, rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
 import { rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
-import { steuerungLesen } from "./lesen.js";
+import { steuerungLesen } from "./lesen.js"; import { einstellungAbonnieren } from "../../zwillingRegler/leitstand/einstellungSofort1225.js";
 import { uebernehmen, zurueck, alles, vonAllem, gesteMitNachlesen } from "./tun.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import Steuerung from "./Steuerung.jsx";
@@ -26,7 +26,7 @@ const AUFTRAEGE = Object.freeze({ laden: () => import("../../../lib/vernetzung/l
 /** Le profil de cet onglet : la page montre ce qui est à lui (fuerWen.js). */
 const profilEcht = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
 const tabVerlangt = () => { try { return simAbsichtDa(); } catch { return false; } };
-const hoerenEcht = (f) => zwillingEchtzeit(f, { an: () => true });
+const hoerenEcht = (f) => { const a = zwillingEchtzeit(f, { an: () => true }), b = einstellungAbonnieren(f); return () => { a(); b(); }; };   // REGLER-100 (25.12.) : une Stufe réglée ailleurs
 
 export const STAU_ZIEL = '[data-anker="warum-stau"]';
 /** Combien de points ne vont pas plus loin (la somme que la cloche annonce) ; illisible ou refusé → null, jamais un faux 0. */

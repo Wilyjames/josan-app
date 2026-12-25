@@ -16,15 +16,25 @@ const HOERER = new Set(); let laeuft = null, nochmal = false;
 /** f() après chaque changement, les Fristen déjà relues. → se désabonner */
 export function einstellungAbonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; }
 
-const fristenLesen = async () => { const m = await import("./fristenWirken.js"); m.fristenVeraltet(); await m.fristenGelesen(); };
+/** Les Fristen, puis les niveaux des Abläufe et les plafonds, tenus en mémoire dès l'ouverture (vernetzung/leser.js) : un niveau baissé ailleurs vaut ici aussi, sans recharger.
+ *  Niveaux non lus → null, comme au démarrage : lauf.js les redemande avant d'agir. */
+const wertLesen = async () => {
+  const [f, l] = await Promise.all([import("./fristenWirken.js"), import("../../../lib/vernetzung/leser.js"), import("../../../lib/vernetzung/leserRpc.js")]);
+  f.fristenVeraltet(); await Promise.all([f.fristenGelesen(), l.ketteAn() ? l.ablaufStufenLaden() : null, l.schutzReglerAn() ? l.schutzReglerLaden() : null]);
+};
+/** Un écran ouvert relit sa source après un changement ; lecture tombée : ce qu'il montre reste. `lesen` rend { fehler } ou les données. → se désabonner */
+export function einstellungNachlesen(lesen, setzen) {
+  let lebt = true; const ab = einstellungAbonnieren(() => { Promise.resolve().then(lesen).then((r) => { if (lebt && r && !r.fehler) setzen(r); }, () => { /* l'ancienne valeur reste */ }); });
+  return () => { lebt = false; ab(); };
+}
 /** Une valeur vient de changer, ici ou ailleurs. Plusieurs appels pendant une relecture : une seule de plus, derrière elle. */
-export function einstellungGeaendert({ an = einstellungSofortAn, lesen = fristenLesen } = {}) {
+export function einstellungGeaendert({ an = einstellungSofortAn, lesen = wertLesen } = {}) {
   if (!an()) return Promise.resolve(false);
   if (laeuft) { nochmal = true; return laeuft; }
   laeuft = (async () => {
     do {
       nochmal = false;
-      try { await lesen(); } catch (e) { console.warn("[einstellung] Fristen nicht gelesen", e); }
+      try { await lesen(); } catch (e) { console.warn("[einstellung] nicht gelesen", e); }
       for (const f of [...HOERER]) { try { f(); } catch (e) { console.warn("[einstellung]", e); } }
     } while (nochmal);
     return true;

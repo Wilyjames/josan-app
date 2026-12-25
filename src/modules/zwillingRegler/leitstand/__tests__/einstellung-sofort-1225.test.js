@@ -5,7 +5,7 @@ vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async (n) => { if (
 vi.mock("../schalter.js", async (o) => ({ ...(await o()), fristenWirkenAn: () => true }));
 vi.mock("../../../../lib/refusVorab1218.js", async (o) => ({ ...(await o()), vorabRpc: (_n, _r, f) => f() }));
 import { fristenGelesen, fristenSetzen, fristWirkt } from "../fristenWirken.js";
-import { einstellungAbonnieren, einstellungGeaendert, einstellungHoeren, einstellungSofortAn, EINSTELLUNG_THEMA } from "../einstellungSofort1225.js";
+import { einstellungAbonnieren, einstellungNachlesen, einstellungGeaendert, einstellungHoeren, einstellungSofortAn, EINSTELLUNG_THEMA } from "../einstellungSofort1225.js";
 const an = () => true, frist = () => fristWirkt("vorwarnung", "abfahrt", 72, { einheit: "stunden" });
 beforeEach(() => { fristenSetzen(null); G.wert = 72; G.faellt = false; G.rufe = 0; }); afterEach(() => fristenSetzen(null));
 
@@ -25,5 +25,17 @@ describe("zwilling:einstellung_sofort_1225", () => {
   it("drei Änderungen während einer Lesung : eine Lesung mehr, nicht drei ; ein Bildschirm, der fällt, hält die anderen nicht auf", async () => {
     const lesen = vi.fn(async () => { await new Promise((r) => setTimeout(r, 5)); }), f = vi.fn(), a1 = einstellungAbonnieren(() => { throw new Error("x"); }), a2 = einstellungAbonnieren(f); vi.spyOn(console, "warn").mockImplementation(() => {});
     await Promise.all([1, 2, 3].map(() => einstellungGeaendert({ an, lesen }))); expect(lesen).toHaveBeenCalledTimes(2); expect(f).toHaveBeenCalledTimes(2); a1(); a2(); vi.restoreAllMocks();
+  });
+  it("ein Niveau, das ein anderes Gerät senkt, gilt hier sofort ; nicht gelesen : null, dann fragt der Lauf vor dem Handeln neu", async () => {
+    const L = await import("../../../../lib/vernetzung/leser.js"), R = await import("../../../../lib/vernetzung/leserRpc.js"), { VERNETZUNG_SCHALTER } = await import("../../../../lib/vernetzung/stufe.js"); let stufe = 4, faellt = false;
+    L.vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, L.KETTE_SCHALTER].includes(k)); R._leserRpcSetzen({ q: { an: () => false, akteur: () => null, warten: () => false }, rpc: async () => (faellt ? { data: null, error: { message: "weg" } } : { data: { stufen: { "x.a": { stufe, quelle: "eigen" } } }, error: null }) });
+    try {
+      await einstellungGeaendert({ an }); expect(L.ablaufStufen()).toEqual({ "x.a": { stufe: 4, quelle: "eigen" } }); stufe = 1; await einstellungGeaendert({ an }); expect(L.ablaufStufen()["x.a"].stufe).toBe(1);
+      faellt = true; await einstellungGeaendert({ an }); expect(L.ablaufStufen()).toBe(null);
+    } finally { L.vernetzungLeserKarteSetzen(null); R._leserRpcSetzen(); L.ablaufStufenSetzen(null); }
+  });
+  it("eine offene Seite liest neu ; fällt die Lesung, bleibt stehen, was da steht ; geschlossen : nichts mehr", async () => {
+    let r = { fristen: [1] }; const gesehen = [], ab = einstellungNachlesen(async () => r, (x) => gesehen.push(x)); await einstellungGeaendert({ an, lesen: async () => {} }); await vi.waitFor(() => expect(gesehen).toEqual([{ fristen: [1] }]));
+    r = { fehler: true }; await einstellungGeaendert({ an, lesen: async () => {} }); await new Promise((x) => setTimeout(x, 5)); expect(gesehen).toHaveLength(1); r = { fristen: [2] }; ab(); await einstellungGeaendert({ an, lesen: async () => {} }); await new Promise((x) => setTimeout(x, 5)); expect(gesehen).toHaveLength(1);
   });
 });

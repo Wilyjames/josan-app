@@ -7,7 +7,7 @@
 //  leur valeur, avec « Noch ohne Wirkung » : aucun lecteur ne les lit encore (V6.*), elles ne s'offrent donc pas au réglage
 //  ici (le setter serveur les accepte). Une « Grenze » est seulement affichée. Aucun nom de personne.
 // ============================================================
-import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js"; import { einstellungNachlesen } from "../leitstand/einstellungSofort1225.js";
 import { tt } from "../../../i18n.js";
 import { schutzReglerLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { PLAFOND_NAME, SCHUTZ_FEHLER } from "./schutzText.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx"; const fehlerWort = (c) => (c === "42501" ? nurAnsehen(SCHUTZ_FEHLER[c]) : SCHUTZ_FEHLER[c]);
@@ -33,7 +33,7 @@ export default function SchutzRegler({ porten = null }) {
   const [meldung, setMeldung] = useState(null);
   const [alle, setAlle] = useState(false);
   const holen = async () => { setD(await lesen()); };
-  useEffect(() => { let weg = false; lesen().then((r) => { if (!weg) setD(r); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { let weg = false; lesen().then((r) => { if (!weg) setD(r); }); const ab = einstellungNachlesen(() => lesen(), setD); return () => { weg = true; ab(); }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
   if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(fehlerWort(d.code) || "Nicht geladen — bitte erneut versuchen.")}</p>;
   const zeilen = Array.isArray(d.zeilen) ? d.zeilen : [];
