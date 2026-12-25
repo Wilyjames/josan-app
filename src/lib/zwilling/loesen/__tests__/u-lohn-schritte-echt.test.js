@@ -37,6 +37,20 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
     const sd = await sGet("app:stammdaten", {}); await sSet("app:stammdaten", { ...sd, loehne: {} }); expect((await wahlLesen({ ursache: "lohn", loesung: "lohn-satz", feld: "person", dinge: [d], wer: wer() })).at(-1)).toEqual(["alle", "Alle 2 mit demselben Stundensatz", "4 Schichten"]);
     const a = await druck("lohn-satz", d, { person: "alle", satz: "17" }); expect(a.text).toContain("2 Stundensätze eingetragen"); expect(await l()).toHaveLength(2); expect((await zurueck(a, d)).ok).toBe(true); expect(await l()).toEqual([]);
   });
+  it("Statistik : die Person steht schon da ; der Satz gilt ab dem Monat, in dem er zuerst fehlt, auch vor dem heutigen Lohn-Monat ; zurück", async () => {
+    const d = (i, m) => ({ id: `lohnschritt:satz:ma-${i}:${m}-01`, name: LEUTE[i] }), l = async () => ((await sGet("state:lohnkonditionen", [])) || []).filter((x) => !x.zurueckgenommen), k = (w) => knoepfeFuer("lohn", [d(1, "2026-10")], w).knoepfe.map((x) => x.id);
+    expect(k(wer())[0]).toBe("lohn-satz-person"); expect(k(wer())).not.toContain("lohn-schritt"); expect(k(wer({ drole: "statistiker" }))).toEqual(["aufgabe-lohn"]);
+    expect((await druck("lohn-satz-person", d(1, "2026-10"), "")).ok).toBe(false); expect((await druck("lohn-satz-person", d(1, "2026-10"), "900")).ok).toBe(false); expect(await l()).toEqual([]);
+    const r = await druck("lohn-satz-person", d(1, "2026-10"), "18,5"); expect(r.text, JSON.stringify(r)).toContain("1 Stundensatz eingetragen"); expect(await l()).toMatchObject([{ mitarbeiterId: "ma-1", wert: 18.5, gueltigAb: "2026-10-01" }]);
+    expect((await zurueck(r, d(1, "2026-10"))).ok).toBe(true); expect(await l()).toEqual([]);
+    await sSet("state:monatsabschluss", { "2026-10": { status: "geschlossen" } }); const zu = await druck("lohn-satz-person", d(1, "2026-10"), "18"); expect(zu.ok).toBe(false); expect(zu.text).toContain("ist abgeschlossen"); expect(await l()).toEqual([]);
+  });
+  it("vom ganzen Monat aus : fehlt ein Stundensatz, steht dieser Knopf da statt eines Satzes ohne Folge ; ist keiner offen, fällt er weg", async () => {
+    const { machbarLesen } = await import("../ausfuehren.js"), d = { id: "haus:lohn", name: "Lohn" }, da = async () => { const geht = await machbarLesen({ ursache: "lohn", dinge: [d], wer: wer() }); return knoepfeFuer("lohn", [d], wer(), { geht }).knoepfe.map((x) => x.id); };
+    expect(await da()).toContain("lohn-satz-monat");
+    const r = await druck("lohn-satz-monat", d, { person: "ma-1", satz: "18" }); expect(r.text).toContain("1 Stundensatz eingetragen"); expect(await da()).not.toContain("lohn-satz-monat");
+    expect((await zurueck(r, d)).ok).toBe(true); expect(await da()).toContain("lohn-satz-monat");
+  });
   it("Abzüge : alle offenen bestätigt, dann storniert ; ablehnen braucht einen Grund", async () => {
     // der echte Weg : Anfrage, freigegeben, kleinerer Beleg, die Differenz wird vorgeschlagen
     const { kraftstoffRepository: K } = await import("../../../../modules/kraftstoff/repository.js"), lege = async (i) => { setVerlaufAkteur({ name: "Kraft Erfunden", drole: "kraftstoff" }); const maId = `ma-${i}`, a = await K.einreichen({ maId, name: LEUTE[i], zielAdresse: "Probe", km: 120, betragGeschaetzt: 50 }); await K.annehmen({ anfrageId: a.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "x" }); const tx = (await K.uebersicht(maId)).anfragen.find((x) => x.id === a.id).transaktion; await K.belegEinreichen({ maId, transaktionId: tx.id, dateiId: `f-${i}`, belegBetrag: 40 }); await K.lohnabzugVorschlagen({ maId, maName: LEUTE[i], monat: "2026-12", bearbeiter: "x" }); setVerlaufAkteur(ich); };

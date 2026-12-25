@@ -21,7 +21,7 @@ vi.mock("../../../lib/audit/nichtkonformitaeten.js", async (orig) => {
   return { ...echt, nichtkonformitaetenRepository: { ...echt.nichtkonformitaetenRepository, liste: async () => { NK_LISTE.n++; return []; } } };
 });
 
-import { wirksamkeitBefund, wiederkehr, mappeUrsacheBefund, kontrollRisikoBefund, koordAufgabenBefund, aufgabenReiheBefund, nkObjekt } from "../verhalten/qmZwilling.js";
+import { ohneMassnahme, wirksamkeitBefund, wiederkehr, mappeUrsacheBefund, kontrollRisikoBefund, koordAufgabenBefund, aufgabenReiheBefund, nkObjekt } from "../verhalten/qmZwilling.js";
 import { NkWirksamkeitPanel, MappeUrsachePanel, QmRisikoPanel, KoordZwillingPanel } from "../verhalten/QmZwilling.jsx";
 import { QM_NKS, QM_KETTEN, QM_FAELLE, QM_TODOS } from "./browser/f5b-szenen-qm.js";
 
@@ -60,6 +60,15 @@ describe("abweichungen — ist die Abweichung wiedergekommen?", () => {
     const nl = wirksamkeitBefund({ nks: null });
     expect(nl.ruhig).toBe(true); expect(nl.ruhigText).toContain("nicht gemessen");
     expect(wiederkehr([QM_NKS[1]])).toEqual([]);
+  });
+  it("Z3 25.12 : bewertet ohne Maßnahme, oder nach einer Maßnahme ohne Wirkung ; das Schwerste zuerst, der Knopf nur mit Recht", () => {
+    const nk = (id, x) => ({ id, titel: `Fall ${id}`, ziel: { art: "baustelle", id: "b1", bezeichnung: "Probe Süd" }, erfasstAm: "2026-12-20T08:00:00.000Z", massnahmen: [], ...x }), m = (x) => ({ id: "M01", art: "korrektur", text: "x", verantwortlich: "Max Muster", frist: "2026-12-30", am: "2026-12-20T09:00:00.000Z", ...x });
+    const wirkt = { gemeldetAm: "2026-12-21T08:00:00.000Z" }, nein = { wirksam: false, am: "2026-12-22T08:00:00.000Z", geprueftAm: "2026-12-22T08:00:00.000Z" };
+    const nks = [nk("neu", {}), nk("mittel", { bewertung: { schwere: "mittel" } }), nk("hoch", { bewertung: { schwere: "hoch" } }), nk("laeuft", { bewertung: { schwere: "hoch" }, massnahmen: [m({})] }), nk("zurueck", { bewertung: { schwere: "gering" }, massnahmen: [m({ zurueckgezogenAm: "2026-12-21T08:00:00.000Z" })] }),
+      nk("ohneWirkung", { bewertung: { schwere: "mittel" }, erfasstAm: "2026-12-21T08:00:00.000Z", massnahmen: [m(wirkt)], wirksamkeit: nein }), nk("zweite", { bewertung: { schwere: "hoch" }, massnahmen: [m(wirkt), m({ id: "M02" })], wirksamkeit: nein }), nk("zu", { bewertung: { schwere: "hoch" }, abschluss: { am: "2026-12-22" } })];
+    expect(ohneMassnahme(nks).map((x) => x.n.id)).toEqual(["hoch", "mittel", "ohneWirkung", "zurueck"]);
+    const g = [], b = wirksamkeitBefund({ nks, offene: true, massnahme: (id) => g.push(id) }); expect(b.titel).toBe("4 Abweichungen ohne Maßnahme"); expect(b.zahlen[0]).toMatchObject({ n: 4, ton: "rot" }); expect(b.zeilen[0]).toMatchObject({ klein: "hoch", ton: "rot" }); b.zeilen[0].knoepfe.liste[0].los(); expect(g).toEqual(["hoch"]);
+    expect(wirksamkeitBefund({ nks, offene: true }).zeilen[0].knoepfe).toBeUndefined(); expect(wirksamkeitBefund({ nks }).zeilen.some((z) => /\|o$/.test(z.key))).toBe(false);
   });
   it("AUS : rien ; AN : le panneau", () => {
     expect(r(h(NkWirksamkeitPanel, { nks: QM_NKS }))).toBe("");
@@ -147,7 +156,7 @@ describe("todosall — nach Wirkung gereiht, an ihrem Objekt", () => {
 describe("montage sur des lignes existantes, rien d'autre ne bouge", () => {
   it("chaque hôte : l'import et le composant collés à une ligne d'hier, nombre de lignes = base", () => {
     aufBestehenderZeile(HOSTS.nk, `import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";`);
-    aufBestehenderZeile(HOSTS.nk, "<NkWirksamkeitPanel nks={gelesen ? alle : null} />");
+    aufBestehenderZeile(HOSTS.nk, "<NkWirksamkeitPanel nks={gelesen ? alle : null}");
     aufBestehenderZeile(HOSTS.mappe, `import { MappeUrsachePanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";`);
     aufBestehenderZeile(HOSTS.mappe, "<MappeUrsachePanel ketten={ketten} nks={quellen ? quellen.nks : null} />");
     aufBestehenderZeile(HOSTS.qm, `import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";`);

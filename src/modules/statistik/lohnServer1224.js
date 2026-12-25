@@ -14,7 +14,7 @@ import { azkAuszahlungEinstellungen } from "../lohn/azkAuszahlungRegel.js";
 import { lohnQuellenLesen } from "./lohnPforte.js";
 import { rentabilitaetGesamt, mitFirmenSeaue, lohnDatenFehlenIn, lohnOhneSatz } from "./firmenkosten.js";
 import { agregatVon } from "./lohnkosten.js";
-import { periodenKey, inPeriode } from "./logic.js";
+import { periodenKey, inPeriode } from "./logic.js"; import { namenGrund } from "./namenGrund1225.js";
 
 /** Tout ce que la paie lit. Le serveur les donne ; il surveille leur date (migration 20261224009200). */
 export const LOHN_SERVER_QUELLEN = Object.freeze(["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:lohnsonderfall", "state:ist", "state:anwesen", "state:durchfuehrung", "state:antraege",
@@ -47,14 +47,14 @@ async function quellenAus(lesen) {
 }
 
 /** 25.12.2026 (COORD, 03:02 : « 8 sans taux en octobre ») — warum jemand mit Stunden keinen Stundensatz hat. Dieselben Personen wie firmenkosten.js#lohnOhneSatz, nur gezählt, nie genannt :
- *  `unbekannt` : der Name aus dem Plan steht weder im Personal noch bei den Ausgetretenen ; `spaeter` : der Satz gilt erst ab einem späteren Tag ; `buero` : Büro-Personal auf einer Baustelle ; `leer` : im Personal, kein Satz eingetragen. */
+ *  `schreibweise`, `geloescht`, `firma`, `platzhalter`, `unbekannt` : der Name aus dem Plan steht weder im Personal noch bei den Ausgetretenen (namenGrund1225.js) ; `spaeter` : der Satz gilt erst ab einem späteren Tag ; `buero` : Büro-Personal auf einer Baustelle ; `leer` : im Personal, kein Satz eingetragen. */
 export function ohneSatzGrund(geld, sd, { periode, anker, heute }) {
-  const aus = { unbekannt: 0, spaeter: 0, buero: 0, leer: 0 }, gesehen = new Set(), net = geld.netBy || {}, rate = geld.rateBy || {};
+  const aus = { schreibweise: 0, geloescht: 0, firma: 0, platzhalter: 0, unbekannt: 0, spaeter: 0, buero: 0, leer: 0 }, gesehen = new Set(), net = geld.netBy || {}, rate = geld.rateBy || {};
   for (const e of geld.all || []) {
     if (!e || !(+net[e.id] > 0) || +rate[e.id] > 0 || !inPeriode(e.date || e.datum, periode, anker)) continue;
     const k = namensSchluessel(e.name); if (gesehen.has(k)) continue; gesehen.add(k);
     const st = lohnStamm(sd, e.name), ma = st && st.ma;
-    aus[!ma ? "unbekannt" : grundlohnAm(st.sd, ma.id, heute) > 0 ? "spaeter" : istBuero(ma) ? "buero" : "leer"] += 1;
+    aus[!ma ? namenGrund(sd, e.name, e.maId).grund : grundlohnAm(st.sd, ma.id, heute) > 0 ? "spaeter" : istBuero(ma) ? "buero" : "leer"] += 1;
   }
   return aus;
 }

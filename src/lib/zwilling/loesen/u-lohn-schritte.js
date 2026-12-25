@@ -5,13 +5,24 @@
 // ============================================================
 import { ids } from "./vertrag.js"; import { lohnDing, sagt } from "./u-lohn.js";
 
-export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", PNR: "lohnPnrEintragen", AUFFAELLIG: "lohnAuffaelligAnsehen", PNR_WAHL: "lohnOhnePnrWahl", BEZAHLT: "lohnBezahltBestaetigen" });
+export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_JE: "lohnSatzJePerson", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", PNR: "lohnPnrEintragen", AUFFAELLIG: "lohnAuffaelligAnsehen", PNR_WAHL: "lohnOhnePnrWahl", BEZAHLT: "lohnBezahltBestaetigen" });
 const T = LOHN_SCHRITT_TUER, bei = (schritt, re = null) => (d) => { const x = lohnDing(d); return x.art === "schritt" && x.schluessel === schritt && (!re || sagt(d, re)); };
 const LOHN = { ursache: "lohn", recht: ["lohn"], haupt: false, einzeln: true }, args = (mehr = {}) => (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), ...mehr, ...(typeof eingabe === "string" ? { grund: eingabe } : eingabe) });
+
+/** « lohnschritt:satz:<Person>:2026-10-01 » → { maId, ab } : dieser Person fehlt der Stundensatz seit diesem Monat ; sonst null. */
+export function satzDing(d) { const m = /^lohnschritt:satz:(.+):(\d{4}-\d{2}-01)$/u.exec(String((d && typeof d === "object" ? d.id : d) || "")); return m ? { maId: m[1], ab: m[2] } : null; }
 
 export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz", porte: T.SATZ, passt: bei("pruefung", /Stundensatz/u), kurz: "Stundensatz",
     knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
+    eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
+  // Z2 25.12 (Statistik) : die Person steht schon da, mit dem Ersten des Monats, in dem ihr der Satz zuerst fehlt ; « lohn-satz » oben kennt nur den Lohn-Monat, an dem der Lohn gerade arbeitet
+  { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz",
+    knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n) => `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab dem Ersten des Monats, in dem er zum ersten Mal fehlt. Ein abgeschlossener Monat ändert sich nicht.`,
+    eingabe: { art: "zahl", wort: "Euro je Stunde" }, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), satz: eingabe, namen: Object.fromEntries(dinge.map((d) => [d.id, d.name || ""])) }) },
+  // JUMEAU-2 25.12 : vom ganzen Monat aus. « Nächsten Schritt erledigen » sagte nur « 165 Schichten haben keinen Stundensatz » und blieb stehen ; hier trägt derselbe Druck ihn ein. Fehlt keiner, ist die Auswahl leer und der Knopf fällt weg.
+  { ...LOHN, id: "lohn-satz-monat", haupt: true, porte: T.SATZ, passt: (d) => lohnDing(d).art === "monat", kurz: "Stundensatz",
+    knopf: () => "Fehlenden Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
   { ...LOHN, id: "lohn-auffaellig", porte: T.AUFFAELLIG, passt: bei("pruefung", /Auffälligkeit/u), kurz: "Ansehen",
     knopf: () => "Schwere Auffälligkeiten ansehen", wirkung: () => "Nennt jede mit ihrem Grund und führt zu der Stelle, an der du sie klärst.", args: args() },

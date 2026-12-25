@@ -41,7 +41,7 @@ async function vorbereitenLesen(o) {
   const mehr = [...(da.length ? [["Liegt schon bereit", kurz(da)]] : []), ...(nicht.length ? [["Nicht möglich", kurz(nicht)]] : [])];
   if (!posten.length) return { halt: da.length ? "Für diese Woche ist schon alles vorbereitet." : nicht.length ? "Hier lässt sich gerade nichts vorbereiten." : "In dieser Woche steht dafür nichts im Plan.", zeilen: [...zeilen, ...mehr] };
   return { zeilen: [...zeilen, ...karte, ...mehr], offen: [...(luecken.size ? [`Fehlt noch und bleibt als offen markiert: ${kurz([...luecken], 6)}`] : []), "Es geht nichts an den Verantwortlichen und nichts an den Kunden. Prüfen und senden machst du bei den Leistungsnachweisen.", ...(posten.some((p) => p.buero) ? ["Die Nummer bleibt vergeben, auch wenn du es zurücknimmst."] : []), ...(darf(["dokument_archivieren"], o.kontext) ? [] : ["Zurücknehmen kann das danach nur die Geschäftsführung."])],
-    schritt: { porte: LN_TUER.VORBEREITEN, args: { posten }, text: posten.length === 1 ? "Den Leistungsnachweis vorbereiten" : `${posten.length} Leistungsnachweise vorbereiten` } };
+    schritt: { porte: LN_TUER.VORBEREITEN, args: { posten, ...(darf(["dokument_archivieren"], o.kontext) ? {} : { ohneZurueck: true }) }, text: posten.length === 1 ? "Den Leistungsnachweis vorbereiten" : `${posten.length} Leistungsnachweise vorbereiten` } };
 }
 
 export const LN_GESTEN = Object.freeze([

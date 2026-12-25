@@ -315,7 +315,8 @@ export function rueckgaengigPlan(lauf) {
         refus: LAUF_REFUS.schon_gesendet,
       };
     }
-    const w = WIDERRUF[s.porte];
+    //  A4/S2, 25.12. : wer es nicht zurücknehmen darf, bekommt keinen Knopf, der ihn abweist (die Karte sagt vorher, wer es kann).
+    const w = s.args && s.args.ohneZurueck ? null : WIDERRUF[s.porte];
     //  Wortlaut 456 ④ : la porte du retour reçoit aussi ce que l'aller a RENDU
     //  (`ergebnis`) ; c'est lui qui dit quelle cellule a été écrite.
     if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: { ...(s.args || {}), ergebnis: s.ergebnis == null ? null : s.ergebnis } };

@@ -553,6 +553,7 @@ export const THEMEN = [
   ["mat-f3", "B!", "genug|reicht|reichen|gnuag zeug|material"],
   ["mat-f1", "", "was|welches aufladen|einladen|laden|mitnehmen|verladen|eingeladen|aufgeladen|mitgenommen +muss +montag +fur !@auto"],
   ["koo-f7", "", "bestellen|bestellt|bestellung|lieferant* wem|lieferant*|wo !reklamation* normal|normalerweise|lieferant* +bei", "bestellungwer"],
+  ["wi-f30", "J!", "rechnung* verschickt*|geschickt*|rausgeschickt|gesendet|raus|fallig* +auftrag +kunde +kunden +telefon +schon +wann !angebot* !@haus !@tank"],
   ["wi-f30", "", "rechnung* fallig*|zahlungsziel*|zahlungsfrist* wann|bis_wann"],
   ["fz-f20", "F!", "fahrt|lauft|geht|repariert|ganz wieder|endlich|schon"],
   ["fg-f1", "P!", "mitfahren|mitfahrt|mitnehmen|nimmt mit|wer|bei !noch !platz !@tank !material !lampe* !schicht*"],
