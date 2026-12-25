@@ -4,7 +4,7 @@
 // ============================================================
 import { euro, euroGesagt } from "../../../lib/format.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
-import { txt, klein, nein, tagLesen, periodeLesen } from "../handelnBueroHilfe.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
+import { txt, klein, nein, tagLesen, periodeLesen, maVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), rein = (s) => txt(s).replace(/[.!]+$/u, ""), AUTO = "(?:\\p{L}*fahrzeuge?|\\p{L}*autos?|\\p{L}*wagen|bus(?:se)?|transporter)", E = "(?!\\p{L})", V = "^(?:bitte\\s+)?";
 const RE = Object.freeze({
@@ -71,8 +71,10 @@ async function fahrerTauschen(o, a, b) {
   const zeilen = [[A.name, `${fahrzeugWort(a.f)} → ${fahrzeugWort(b.f)}`], [B.name, `${fahrzeugWort(b.f)} → ${fahrzeugWort(a.f)}`]], zu = [A, B].map((x) => fuehrerscheinSperrText((a.q.fuehrerscheine || {})[x.maId], x.name)).find(Boolean) || fahrzeugNutzungssperre(a.f) || fahrzeugNutzungssperre(b.f); if (zu) return { zeilen, halt: zu };
   return { zeilen, offen: ["Beide Fahrzeuge sind vergeben, deshalb tauschen die zwei.", ab ? `Der Tausch gilt sofort, nicht erst ${ab}.` : "Der Tausch gilt sofort.", "Beide bekommen eine Nachricht."], schritt: { porte: "fahrzeugTausch1225", args: { a: A, b: B, ...recht(o) }, text: "Die beiden Fahrzeuge tauschen" } };
 }
+const einePerson = (o) => { const p = personenImSatz(o.satz, maVon(o.welt)); return p.personen.length === 1 && !p.mehrdeutig.length ? p.personen[0] : null; };
 async function tauschLesen(o) {
   const m = RE.tausch.exec(o.satz) || RE.statt.exec(o.satz), a = await wagen(o, m[1]); if (a.halt) return a; const b = await wagen(o, m[2]); if (b.halt) return b; if (a.f.id === b.f.id) return { halt: "Das ist zweimal dasselbe Fahrzeug." };
+  const wer1 = einePerson(o); if (wer1 && txt(b.f.mitarbeiterId) === txt(wer1.maId)) return { fertig: true, halt: `${wer1.name} hat ${fahrzeugWort(b.f)} schon.`, zeilen: [["Person", wer1.name]] };   // S5 25.12 : sonst schlug die Karte das Gegenteil vor
   const { HAUS } = await teile(), { TUEREN } = await import("../../../lib/zwilling/loesen/u-ressourcen-tueren.js"), frei = HAUS && (await TUEREN.rsFreieFahrzeuge({ dinge: [`fahrzeug:${a.f.id}`] }, wer(o))), wem = halter(a.q, a.f); if (!wem) return { halt: `${fahrzeugWort(a.f)} hat gerade niemand.` };
   if (b.f.mitarbeiterId && a.f.mitarbeiterId && b.f.mitarbeiterId !== a.f.mitarbeiterId) return fahrerTauschen(o, a, b);   // beide sind vergeben : dann tauschen die zwei ihre Autos
   if (!frei.some(([id]) => id === b.f.id)) return { halt: `${fahrzeugWort(b.f)} ist nicht frei.`, zeilen: frei.slice(0, 6).map(([, w]) => ["Frei", w]), weiter: frei.length ? antwortBauen(`${fahrzeugWort(b.f)} ist nicht frei.`, { mehr: [`Frei sind: ${frei.slice(0, 6).map(([, w]) => w).join(", ")}`], chips: frei.slice(0, 4).map(([, w]) => ({ text: w, frage: `Tausch ${txt(a.f.kennzeichen) || fahrzeugWort(a.f)} gegen ${w.split(" · ")[0]}` })) }) : undefined };

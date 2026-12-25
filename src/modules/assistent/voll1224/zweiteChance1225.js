@@ -3,7 +3,7 @@
 //  (« … , doppelt gezählt » statt « : doppelt gezählt », « gilt bis Juli 2028 », das eine Auto der Person). Hier wird der Satz EINMAL so geschrieben, wie der Leser ihn kennt, und dieselbe Karte liest ihn neu.
 //  Geschrieben wird nichts : die Karte zeigt den Wert, das « Ja » kommt danach. Hilft es nicht, bleibt die erste Frage stehen.
 // ============================================================
-import { txt, maVon, datumZahlen, periodeLesen } from "../handelnBueroHilfe.js"; import { berlinTag, isoWeek, anzeigeTag } from "../../../lib/dates.js"; import { glattDann } from "./glatt1225.js"; import { zahlWort } from "../../../lib/assistent/namen1224.js"; import { orteImSatz } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fahrzeugeImSatz } from "../../../lib/assistent/fahrzeugImSatz.js";
+import { txt, maVon, datumZahlen, periodeLesen } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek, anzeigeTag } from "../../../lib/dates.js"; import { glattDann } from "./glatt1225.js"; import { zahlWort } from "../../../lib/assistent/namen1224.js"; import { orteImSatz } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fahrzeugeImSatz } from "../../../lib/assistent/fahrzeugImSatz.js";
 
 const GRUND = /\bgrund\b|\bwarum\b[^?]*\?/iu, WAGEN = /welches\s+fahrzeug|kennzeichen/iu, KONTAKT = /wer\s+ist\s+der\s+kontakt/iu, HAUS = /in\s+welches\s+haus/iu, WOCHE = /(?:welche|für\s+welche|die)\s+woche\b/iu, TAG = /(?:welche[rmn]?|der|den)\s+tag\b|^(?:ab\s+)?wann\b/iu, GILT = /bis\s+wann/iu;
 const ohneEnde = (s) => txt(s).replace(/[\s.!…,;]+$/u, ""), MONATE = ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"], z2 = (n) => String(n).padStart(2, "0");
@@ -39,6 +39,20 @@ export function stundenGesagt(satz) {
   const w = m[2].toLowerCase(), n = { anderthalb: 1.5, eineinhalb: 1.5, zweieinhalb: 2.5, dreieinhalb: 3.5, viereinhalb: 4.5, halbe: 0.5 }[w] ?? (/^\d/u.test(w) ? Number(w.replace(",", ".")) : zahlWort(w)); if (!(n > 0)) return null;
   const weg = /^minus$/iu.test(m[1]) || (!m[1] && /(?:^|\s)(?:runter|ab|weg|abziehen|weniger|zu\s+viele?|zuviel)(?!\p{L})/iu.test(s)); return `${weg ? "-" : ""}${String(n).replace(".", ",")}`;
 }
+/** « am Dienstag », « gestern » : der letzte solche Tag, als Datum (die Karte fragt nach etwas, das schon war). */
+export function tagWar(satz, jetzt) {
+  const s = txt(satz), m = /(?:^|\s)((?:am|vom|von|den|der|letzte[nrs]?|vorige[nrs]?)\s+)?(heute|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?=$|[^\p{L}])/iu.exec(s); if (!m) return null;
+  const heute = berlinTag(jetzt), w = m[2].toLowerCase(), i = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"].indexOf(w), wd = new Date(`${heute}T12:00:00Z`).getUTCDay(), zurueck = w === "heute" ? 0 : w === "gestern" ? 1 : w === "vorgestern" ? 2 : (wd - i + 7) % 7, tag = anzeigeTag(berlinTagPlus(heute, -zurueck));
+  return s.replace(m[0], ` am ${tag}`).trim();
+}
+/** Nur diese Karten reden von einem Tag, der schon war. */
+const WAR = /^(?:tb-|abrechnung-|ist-|zeit-|stunden-|checkin|ln-|ln_|dk_|durchfuehrung|praesenz|sonderfall|bs_|kb_|tankbeleg|klaerung|korrektur)/u;
+/** Die Abteilung und das Thema : « Lohn fragen wegen Zulage », « Hol bei der Lohnstelle ein, ob die Fahrzeit zählt ». */
+const STELLEN = [["Lohnbuchhaltung", /(?:^|[^\p{L}])lohn(?:stelle|büro|abteilung|buchhaltung)?(?!\p{L})|abrechnungsstelle/iu], ["Verwaltung", /(?:^|[^\p{L}])(?:verwaltung|personalbüro|personalabteilung)(?!\p{L})/iu], ["Einsatzleitung", /einsatzleitung|disposition|(?:^|[^\p{L}])dispo(?!\p{L})/iu], ["Fuhrpark", /fuhrpark/iu], ["Material", /(?:^|[^\p{L}])(?:material|lager)(?!\p{L})/iu], ["Unterkunft", /unterkunft/iu], ["LN-Management", /ln-?management|nachweisstelle/iu]];
+export function frageAn(satz) {
+  const s = ohneEnde(satz), a = STELLEN.filter(([, re]) => re.test(s)), m = /(?:,\s*|\s)(ob|wann|wie|wer|was|warum|wo|welche\p{L}*)\s+(.{3,})$/iu.exec(s), w = /\swegen\s+(.{3,})$/iu.exec(s); if (a.length !== 1 || (!m && !w)) return null;
+  return `Frag ${a[0][0] === "Lohnbuchhaltung" || /ung$/u.test(a[0][0]) ? "die " : ""}${a[0][0]}: ${m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}?` : `Wegen ${w[1]}`}`;
+}
 /** « Ende März » ohne Jahr : das nächste Ende dieses Monats. */
 export const endeMonat = (satz, jetzt) => { const m = /(?:^|\s)ende\s+(?:des\s+)?(jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)\p{L}*(?![\p{L}]|\s*\d)/iu.exec(txt(satz)); if (!m) return null; const mo = MONATE.indexOf(m[1].toLowerCase()) + 1, [j, jm] = berlinTag(jetzt).split("-").map(Number), jahr = mo < jm ? j + 1 : j; return `${z2(new Date(Date.UTC(jahr, mo, 0)).getUTCDate())}.${z2(mo)}.${jahr}`; };
 /** « bis Juli 2028 », « bis Ende 07/28 » : der letzte Tag dieses Monats. */
@@ -57,9 +71,13 @@ export async function andersGesagt(id, halt, o) {
   const s = ohneEnde(o.satz), aus = [], h = txt(halt).split(/\s*Zum Beispiel:/u)[0]; if (!s || !h) return aus;
   if (KONTAKT.test(h)) { const m = /^(.*?)\s+(?:ist|wäre|heißt)\s+(.+)$/iu.exec(s) || /^(.*?),\s*(.+)$/u.exec(s), p = einePerson(o); if (m && p && !personenImSatz(m[2], maVon(o.welt)).personen.length) aus.push(`Trag bei ${p.name} den Notfallkontakt ein: ${m[2]}`); }
   if (HAUS.test(h)) { const m = /^(.*?)(?::|\s+(?:auf|zu|→|->))\s*(.+)$/u.exec(s), p = m && einePerson({ ...o, satz: m[1] }); if (p) aus.push(`Zieh ${p.name} in ${m[2]} um`); }
-  if (GRUND.test(h)) { const g = grundImSatz(s); if (g) aus.push(`${g.kopf}: ${g.grund}`); else if (id === "po_storno") aus.push(`${s}: Die Schicht fällt aus`); else if (id === "verwaltung_zurueckholen" && !/:\s/u.test(s)) aus.push(`${s}: ${s}`); }   // wie korb1224.js : ohne eigenes Wort ist der gesagte Satz der Grund
+  if (GRUND.test(h)) { const g = grundImSatz(s); if (g) aus.push(`${g.kopf}: ${g.grund}`); else if (/(?:^|\s)(?:doppelt\p{L}*|falsch\p{L}*|versehentlich\p{L}*|verkehrt\p{L}*|irrtümlich\p{L}*)(?!\p{L})/iu.test(s) && !/:\s/u.test(s)) aus.push(`${s}: ${/doppelt/iu.test(s) ? "doppelt eingetragen" : "war falsch"}`); else if (id === "po_storno") aus.push(`${s}: Die Schicht fällt aus`); else if (id === "verwaltung_zurueckholen" && !/:\s/u.test(s)) aus.push(`${s}: ${s}`); }   // wie korb1224.js : ohne eigenes Wort ist der gesagte Satz der Grund
   if (WAGEN.test(h) && /^fz_|^rs/u.test(id)) { const k = await seinWagen(o); if (k) aus.push(/\s(?:weg|ab|zurück)$/iu.test(s) ? s.replace(/\s(weg|ab|zurück)$/iu, ` ${k} $1`) : `${s} ${k}`); }
   if (GILT.test(h)) { const t = monatsEnde(s); if (t) aus.push(`${s.replace(/\s+(?:ist\s+)?(?:gilt|gültig|geht|läuft)?\s*bis\s.*$/iu, "")} gilt bis ${t}`); }
+  if (/woher\s+du\s+es\s+weißt/iu.test(h)) { const w = /(?:^|[^\p{L}])(?:kunde\p{L}*|bauleit\p{L}*|auftraggeber\p{L}*|bahn)(?!\p{L})/iu.test(s) ? "weil der Kunde sie bestätigt hat" : /teamleit|vorarbeiter|kolonnenf/iu.test(s) ? "weil der Teamleiter sie bestätigt hat" : null; if (w) aus.push(`${s}, ${w}`); }
+  if (id === "fragen") { const f = frageAn(s); if (f) aus.push(f); }
+  if (id === "checkin_korrigieren") { const p = einePerson(o), u = /(?:^|[^\d.])([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d|\.)/u.exec(s) || /(?:^|\s)([01]?\d|2[0-3])()\s*uhr/iu.exec(s), g = grundImSatz(s), t = /(?:^|\s)am\s+(\d{1,2}\.\d{1,2}\.(?:\d{4})?)/u.exec(tagWar(s, o.jetzt) || s); if (p && u) aus.push(`Korrigier den Check-in von ${p.name} am ${t ? t[1] : anzeigeTag(berlinTag(o.jetzt))} auf ${u[1]}:${u[2] || "00"}: ${g ? g.grund : s}`); }
+  if (id === "wochenstunden" && /stunden\s+je\s+woche/iu.test(h)) { const p = einePerson(o), n = stundenGesagt(s) || (/(?:^|\s)(\d{1,2}(?:,5)?)\s*(?:wochenstund|h\/)/iu.exec(s) || [])[1]; if (p && n) { const ab = /(?:^|\s)ab\s+(\d{1,2}\.\d{1,2}\.(?:\d{4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+\d{4})?)/iu.exec(datumZahlen(s)); aus.push(`Setz die Wochenstunden von ${p.name} auf ${n.replace("-", "")} ab ${ab ? ab[1] : anzeigeTag(berlinTag(o.jetzt))}`); } }
   if (id === "azk-korrektur" && /wie\s+viele\s+stunden/iu.test(h)) { const p = einePerson(o), n = stundenGesagt(s), g = grundImSatz(s.replace(/^[^,]{0,12},\s*/u, "")); if (p && n) aus.push(`Korrigiere das Zeitkonto von ${p.name} um ${n} Stunden${g ? `: ${txt(g.grund.split(/,\s*/u).at(-1))}` : ""}`); }
   if ((id === "abweichung" || id === "nk-mangel") && /was\s+passiert\s+ist/iu.test(h)) { const [ort] = orteImSatz(s, o.welt), x = textImSatz(s); if (ort && (x || !/^(?:bitte\s+)?(?:erfass|trag|leg|mach|meld|dokumentier|notier|neue)\p{L}*\s/iu.test(s))) aus.push(`Erfass eine Abweichung zu ${ort}: ${x ? x.text : s}`); }
   else if (id === "fz_tausch_zwei") { const p = personenImSatz(s, maVon(o.welt)); if (p.personen.length === 2 && !p.mehrdeutig.length) aus.push(`Tausch die Fahrzeuge von ${p.personen[0].name} und ${p.personen[1].name}`); }
@@ -69,12 +87,14 @@ export async function andersGesagt(id, halt, o) {
   if (WOCHE.test(h)) { const kw = wocheVonTag(s, o.jetzt); if (kw) aus.push(`${s} ${kw}`); else if (WOCHE_VORHER.has(id)) aus.push(`${s} letzte Woche`); }
   if (/welche[mnr]?\s+tag|zeitraum|bis\s+wann/iu.test(h)) { const e = endeMonat(s, o.jetzt); if (e) aus.push(s.replace(/(?:(?:zum|bis|für|auf|uff?|op)\s+)?ende\s+(?:des\s+)?\p{L}+/iu, /bis\s+wann/iu.test(h) ? `bis ${e}` : `zum ${e}`)); }
   if (/welche[mnr]?\s+tag|bis\s+wann/iu.test(h)) { const m = /(?:^|\s)(?:(uff?|auf|für|op|ab|per|am)\s+)?(\d{1,2}\.\d{1,2}\.(?:\d{4})?)(?!\d)/iu.exec(s); if (m && !/(?:zum|bis)\s+(?:zum\s+)?\d/iu.test(s)) aus.push(s.replace(m[0], ` ${/bis\s+wann/iu.test(h) ? "bis" : "zum"} ${m[2]}`)); }
+  if (WAR.test(id) && (TAG.test(h) || /braucht[^.]*\btag\b/iu.test(h))) { const x = tagWar(s, o.jetzt); if (x) aus.push(x); }
+  if (id === "aufgabe" && /braucht\s+einen\s+termin/iu.test(h)) aus.push(`${s}, bis ${anzeigeTag(berlinTagPlus(berlinTag(o.jetzt), 7))}`);
   if (AB_JETZT[id] && (TAG.test(h) || /braucht\s+(?:den\s+zeitraum|einen\s+tag)/iu.test(h))) aus.push(`${s} ${AB_JETZT[id]}`);
   return aus.filter((x) => x && x !== s).slice(0, 2);
 }
 /** `lies(satz)` : dieselbe Karte, neu gelesen. Rückgabe : das bessere Ergebnis, sonst null. */
 export async function zweiteChance(id, r, o, lies) {
-  if (!r || !r.halt || r.fertig || r.ausfall || r.weiter) return null;
+  if (!r || !r.halt || r.fertig || r.ausfall || (r.weiter && !/braucht einen Termin/u.test(r.halt))) return null;
   let alt = r, satz = o.satz; const FRAGT = /\?|braucht|fehlt|nenn|zum beispiel|steht nicht|nicht im papierkorb|findet/iu; if (!FRAGT.test(r.halt)) return null;
   /** Weiter gekommen : fertig, oder die Karte weiß jetzt mehr und hält aus einem anderen Grund. */
   const ANNAHME = /(?:letzte Woche|Die Schicht fällt aus)$/u, weiter = (x, s) => !(ANNAHME.test(s) && !ANNAHME.test(o.satz)) && x && !x.weiter && !x.antwort && txt(x.halt).split("Zum Beispiel")[0] !== txt(alt.halt).split("Zum Beispiel")[0] && (x.zeilen || []).length >= (alt.zeilen || []).length;

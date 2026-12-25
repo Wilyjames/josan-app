@@ -31,3 +31,9 @@ describe("Text, Woche, Monatsende, Projekt", () => {
   const P = ["Eins", "Zwei", "Drei"].map((n, i) => ({ id: i, titel: `Projekt Übung ${n}`, kunde: `Kunde ${n}` })), id = (s) => (projektFinden(s, P).projekt || {}).id;
   it.each([["Projekt Eins abschließen", 0], ["Nachtrag fürs Projekt Übung Zwoa", 1], ["neuer Nachtrag projekt drei 900 euro", 2], ["die Variante von Übung Eins", 0], ["merk da beim Projekt Oans", 0], ["Projekt abschließen", undefined], ["zwei Projekte prüfen", undefined]])("%s", (s, soll) => expect(id(s)).toBe(soll));
 });
+import { tagWar, frageAn, stundenGesagt } from "../../modules/assistent/voll1224/zweiteChance1225.js";
+it("ein Tag, der schon war ; die Frage an eine Abteilung ; Stunden in Worten", () => {
+  const j = new Date("2026-12-24T09:00:00+01:00"); expect(tagWar("Hak ab, dass Modellingen am Dienstag geleistet wurde", j)).toBe("Hak ab, dass Modellingen am 22.12.2026 geleistet wurde"); expect(tagWar("Bestätig die Leistung in Testdorf von gestern", j)).toBe("Bestätig die Leistung in Testdorf am 23.12.2026"); expect(tagWar("Bestätig die Leistung", j)).toBeNull();
+  expect(frageAn("Lohn fragen wegen Zulage")).toBe("Frag die Lohnbuchhaltung: Wegen Zulage"); expect(frageAn("Hol bitte bei der Lohnstelle ein, ob die Fahrzeit mitzählt.")).toBe("Frag die Lohnbuchhaltung: Ob die Fahrzeit mitzählt?"); expect(frageAn("Frag mal nach")).toBeNull();
+  expect(stundenGesagt("minus zwei, da war was doppelt")).toBe("-2"); expect(stundenGesagt("anderthalb Stunden rauf")).toBe("1,5"); expect(stundenGesagt("vier Stunden zu viel")).toBe("-4"); expect(stundenGesagt("Zeitkonto von Mila")).toBeNull();
+});
