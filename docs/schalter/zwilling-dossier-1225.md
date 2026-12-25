@@ -19,6 +19,8 @@
 
 **AN, le dossier en main donne le but des trois plans** (`src/modules/zielPlan1224/dossierZiel.js`) : seules les Schichten cochées sont cherchées ; lieu, heure et places ouvertes se relisent dans le Wochenplan ; la variante choisie et la preuve (« eingetragen », « gesendet », jamais « geprüft ») retournent dans le dossier ; une Probe n'écrit rien. Dans la ville, « Neue Baustelle » ouvre toujours une Baustelle neuve ; avec `dossier: true` dans la demande, la page s'ouvre sur le dossier.
 
+**AN, la voiture déjà inscrite** (`src/modules/zielPlan1224/fahrten.js` `zusteigen`) : qui complète une équipe monte dans la Fahrt déjà inscrite s'il y reste une place, dans le même « Ja » (règle et porte de ZWILLING-SMART-2) ; place prise entre-temps : le plan reste, la ligne dit qui et pourquoi ; « Rückgängig » fait redescendre. Une Fahrgemeinschaft se complète par son service : la carte le dit.
+
 **Ne change pas** : les droits, le calcul, les portes d'écriture, l'envoi (celui de « Plan senden »).
 
 ## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
