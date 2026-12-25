@@ -35,7 +35,7 @@ import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOder
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, FristPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { zustandNachGeste } from "../../zwillingZustand/zustand.js";
 import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
 import {
@@ -201,7 +201,7 @@ export default function NkRegister({
         return null;
       }
       if (ruf) delete rufeRef.current[nom];
-      qc.setQueryData(NK_QK, (alt) => nkListeNachGeste(alt, r)); await Promise.all([qc.invalidateQueries({ queryKey: NK_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q1 : la liste prend le dossier écrit TOUT DE SUITE, puis relit (la Mappe aussi)
+      zustandNachGeste(); /* das Band « Zuerst: … bewerten » geht mit dem Schritt weg, nicht erst nach einer Minute */ qc.setQueryData(NK_QK, (alt) => nkListeNachGeste(alt, r)); await Promise.all([qc.invalidateQueries({ queryKey: NK_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q1 : la liste prend le dossier écrit TOUT DE SUITE, puis relit (la Mappe aussi)
       setPanel(null); if (toast && !(r && r.unveraendert)) toast(tt(nkGesteWort(nom)), "ok");   // R3.4 Q1 : chaque geste dit son mot
       return r;
     } catch (e) {
