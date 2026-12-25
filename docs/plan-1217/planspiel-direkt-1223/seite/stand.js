@@ -48,11 +48,11 @@ const R = (() => {
   const OHNEW = { gelesen: false, grund: 'Der Wochenplan ist nicht gelesen, deshalb rechnet die App hier nichts.', opt: [], schichten: [], ng: ['Wochenplan'] }, ohne = () => !!(DAT.kern && DAT.kern.ohne);
   if (!ohne()) RECHNER.los(DAT);
   /* Gerechnetes erscheint gesammelt: höchstens alle 400 ms, das letzte sofort, und sofort auch dann, wenn die offene Ansicht noch auf ihre erste Antwort wartet. Und nie, solange jemand drückt: Sonst wird der Knopf zwischen Drücken und Loslassen ersetzt, und der Klick geht verloren. */
-  let gezeigt = 0, druck = 0; const los = ms => () => { const d = druck; if (d) setTimeout(() => { if (druck === d) druck = 0; }, ms); };
+  const ZUERST = new Set([{ art: 'woche' }, { art: 'ziel', zid: 'woche' }].map(f => RECHNER.schluessel(f, RECHNER.AN0))); let gezeigt = 0, druck = 0; const los = ms => () => { const d = druck; if (d) setTimeout(() => { if (druck === d) druck = 0; }, ms); };
   addEventListener('pointerdown', () => { druck = performance.now(); }, true); [['pointerup', 350], ['pointercancel', 0], ['click', 0]].forEach(([n, ms]) => addEventListener(n, los(ms), true));
   const zeig = () => { if (druck && performance.now() - druck < 4000) { raf = setTimeout(zeig, 80); return; } raf = 0; gezeigt = performance.now(); [...hoerer].forEach(f => f()); };
-  const zeige = () => { if (raf && wartet.size) return; clearTimeout(raf); raf = setTimeout(zeig, wartet.size && !document.querySelector('#tafelR .mk[data-wartet]') ? Math.max(16, 400 + gezeigt - performance.now()) : 16); };
-  const da = d => { if (d.bereit || d.vorabFertig || (d.s != null && d.s !== stand)) return; if (d.vor && !wartet.has(d.k)) { cache.set(d.k, d.r); return; } if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
+  const zeige = k => { const gleich = typeof k === 'string' && ZUERST.has(k) && !!document.querySelector('#tafelR .mk[data-wartet]'); if (raf && wartet.size && !gleich) return; clearTimeout(raf); raf = setTimeout(zeig, wartet.size && !gleich ? Math.max(16, 400 + gezeigt - performance.now()) : 16); };
+  const da = d => { if (d.bereit || d.vorabFertig || (d.s != null && d.s !== stand)) return; if (d.vor && !wartet.has(d.k)) { cache.set(d.k, d.r); return; } if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(d.k); };
   const vornRechnen = k => { const s = stand; setTimeout(() => { const q = s === stand ? wartet.get(k) : null; if (q) da({ k, s, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
   const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten, s: stand }); else vornRechnen(k); };
   try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; if (!ohne()) W.postMessage({ los: DAT, s: stand, vorab: !Object.keys(VOR).some(k => k !== '#') }); } catch (x) { W = null; }
@@ -66,6 +66,8 @@ const R = (() => {
   return {
     hole, neu, hoerer, melde: zeige, AN0: RECHNER.AN0,
     fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i, hid) => hole(hid ? { art: 'punkt', wie, i, hid } : { art: 'punkt', wie, i }),
+    /* die offene Ansicht wartet auf diese Antwort: Sie kommt vor den anderen Fragen dran */
+    eil: f => { const r = hole(f), k = RECHNER.schluessel(f, AN.s()); if (!r && W && !ohne()) { ZUERST.add(k); W.postMessage({ eil: k }); } return r; },
     /* der Ausgangsplan, ohne Annahmen (zum Vergleichen) */
     basis: f => hole(f, RECHNER.AN0, 1),
     /* für die Vorschau: die Kette der sieben Bahnhöfe mit den Annahmen */
