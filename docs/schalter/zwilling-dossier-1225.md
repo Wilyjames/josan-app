@@ -47,7 +47,14 @@ Rechnung, Zahlung, Lohn, Stunden, Durchführung, Nachweis et Schulung (`beweis-g
 
 Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
 
-6. Une ligne « wieder offen » passe en tête de la liste, chez « Mein digitaler Zwilling » et dans Smart (`zwillingNeu/kern/wiederOben.js`). Aucun nombre ne change.
+6. Une ligne « wieder offen » passe en tête de la liste, chez « Mein digitaler Zwilling » et dans Smart (`zwillingNeu/kern/wiederOben.js`) ; sous « Alle zeigen », en tête de son groupe. Aucun nombre ne change.
+
+## Le lendemain (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/geprueft*.js`, `src/components/loesen/Geloest.jsx`)
+
+1. Une chose réglée puis relue « geprüft » est notée dans la mémoire du compte (liste `geprueft`, migration 20261224017600) : sa cause, son numéro et l'heure. Jamais un nom ni un montant.
+2. Sous la liste, « Zuletzt gelöst » le montre avec l'heure, aussi le lendemain et sur un autre appareil.
+3. Elle revient dans la liste : la source est relue d'abord. Seulement si le problème y est, la ligne dit « Wieder offen: war am … gelöst » et passe en tête.
+4. « Rückgängig » l'enlève. C'est au compte de la personne : un collègue ne voit pas encore ce qu'elle a réglé.
 
 ## Il apprend des choix (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/gelernt*.js`)
 

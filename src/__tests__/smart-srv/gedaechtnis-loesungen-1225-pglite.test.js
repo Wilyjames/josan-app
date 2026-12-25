@@ -12,7 +12,7 @@ const rpc = (wer) => (name, args) => als(db, wer, () => db.query(`select public.
 const code = (p) => p.then(() => "ok", (e) => e.code), legen = (wert, stand = 0, wer = "tom") => rpc(wer)("josan_gedaechtnis_schreiben", { p_art: "loesungen", p_wert: wert, p_stand: stand, p_leeren: false });
 const koerper = async () => (await db.query("select proname, md5(prosrc) h from pg_proc where proname like 'josan_gedaechtnis%' order by 1")).rows;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [`${DATEI}.sql`] });
+  db = await weltAufbauen({ ohne: [`${DATEI}.sql`, "20261224017600_gedaechtnis_geprueft_1225.sql"] });
   await db.query("insert into public.app_config (key, value) values ('read_from', '{\"josan.gedaechtnis\":\"ein\"}') on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value");
   loesungenSetzen(["a", "b"].map((id) => ({ id, ursache: "zusage", recht: null, haupt: id === "a", knopf: () => id, kurz: id, wirkung: () => "W.", porte: id, einzeln: true })));
 }, 600000);
