@@ -32,12 +32,17 @@
    ]
   },
   "src/modules/projekte/lvVerbrauchLauf1213.js": {
-   "lignes": 22,
+   "lignes": 29,
    "tranches": [
     [
      1,
      22,
      "Passage navigateur de la famille lv-verbrauch (appelé par LvWaechter.jsx:45 sous business:lv_verbrauch_alarm_1213) : si business:lv_alarm_server_1213 AN et waechter_uhr aktiv → rend la main au job serveur n3_lv_verbrauch_ticken (pg_cron 05:23 UTC) ; sinon sendeAlle des cloches nouvelles (l.19) et raeumeAuf de celles qui ne sont plus dues (l.20). Écriture de cloches automatique, sans niveau d'autonomie lu."
+    ],
+    [
+     23,
+     29,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : verbrauchLauf reçoit `tor` (waechterTor) ; le lot restant se calcule DANS le passage, un seul passage à la fois ; sans tor, le chemin d'hier. Aucune écriture nouvelle."
     ]
    ]
   },
