@@ -53,7 +53,7 @@ html.film #welt2.filmt~#kraene,html.film.filmt #kraene{display:none}html.film.fi
 .ff-geste .ff2 svg{filter:drop-shadow(0 0 7px #fff9)}
 /* Die Zeile unter dem Satz: was zuletzt wirklich geschah */
 .fz-geste{display:flex;gap:7px;align-items:baseline;width:100%;min-width:0}
-#filmz .fz-geste{min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--txt);font-size:12.5px;line-height:17px;font-weight:500;text-align:start}#filmz .fz-geste:hover{background:none;text-decoration:underline}#filmz .fz-geste[hidden]{display:none}
+#filmz .fz-geste{justify-content:flex-start;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--txt);font-size:12.5px;line-height:17px;font-weight:500;text-align:start}#filmz .fz-geste:hover{background:none;text-decoration:underline}#filmz .fz-geste[hidden]{display:none}
 .fz-geste time{flex:none;color:var(--mint,#61ebc5);font-variant-numeric:tabular-nums}.fz-geste span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fz-striche{position:absolute;left:8px;right:8px;top:-1px;width:calc(100% - 16px);height:9px;pointer-events:none}.fz-striche path{stroke:var(--gelb,#ffcf80);stroke-width:2;vector-effect:non-scaling-stroke;fill:none;opacity:.8}
 #filmk{position:absolute;left:16px;bottom:118px;z-index:6;width:min(360px,calc(100% - 32px));max-height:min(420px,60%);overflow:auto;box-sizing:border-box;padding:14px 16px;border:1px solid var(--haar);border-radius:14px;background:var(--p1,#0b1c29);color:var(--txt);box-shadow:0 12px 40px #000a;cursor:default}

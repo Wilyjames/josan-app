@@ -40,6 +40,6 @@ const FILMG = (() => {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.fk-auf')) setTimeout(() => karte(null), 0); });
   const QUELLE = { plan: 'Wochenplan der App', gemessen: 'gemeldete Arbeitszeit', fehlt: 'Die Angabe fehlt in der App' }, uhr = m => KERN.berlinTeile(Math.floor(m)).uhr;
   { const alt = tippe; tippe = (cx, cy, dick) => { const u = S.modus === 0 ? unter(cx, cy, dick) : null; if (u && u.o.figur) { const p = u.o.figur, s = u.o.film; return karte({ titel: p.name || (O[p.id] || {}).name || 'Unterwegs', saetze: [s.text].filter(Boolean), wann: `${uhr(s.de)} bis ${uhr(s.bis)} Uhr`, quelle: QUELLE[s.quelle] || s.quelle, ort: O[p.id] ? p.id : (s.ort || (s.weg || {}).nach) }); } karte(null); return alt(cx, cy, dick); }; }
-  return { wann: WANN, bauen() { lesen(); DA.forEach(weg); DA.clear(); }, zeigen, neu, letzte, satz, striche, karte, liste: () => L, da: () => DA, quelleWort: q => QUELLE[q] || q, uhr };
+  return { wann: WANN, bauen() { lesen(); DA.forEach(weg); DA.clear(); }, zeigen, neu, letzte, satz, striche, karte, liste: () => L, eintraege: () => (NE ? NE : 0), da: () => DA, quelleWort: q => QUELLE[q] || q, uhr };
 })();
 window.FILMG = FILMG;
