@@ -809,3 +809,7 @@ Réglage proposé, calculé sur ces réponses, pas encore mesuré : le lecteur n
 Les deux séries neuves ensemble (160 phrases, clé éteinte, deux versions voisines) : 83 justes (52 %), 92 bien servies (57 %). Le but est 95.
 Grave, trouvé en passant, clé éteinte, déjà dans le 53 : « montag 22 bis 6 » planifiait aussi le 06.01.2027 ; un message au sujet d'un véhicule devenait une attribution. Réparés dans c4/z0-allgemein-1225.
 Liste des connues : wily-fehler/LESER-b86efdadc80.md. Banc de test, base inventée ; ni production, ni vrai téléphone, ni micro, ni IA.
+
+## 80 questions neuves de direction, tête du 53 (0aa22f1d889) · 17:41
+
+Répond juste 50 (62 %), question utile 3, à côté 25, ouvre un écran 0, rien 2. Tapées ou comme le micro : pareil (25 sur 40). Véhicules 10 sur 10, jours 7 sur 16. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-1-0aa22f1d889.md.
