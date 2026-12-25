@@ -5,7 +5,7 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -144,7 +144,8 @@ const ZEILEN = [
   ["unt-f2", [HAUS, "betten?|zimmer|platze?", "leere?|freie?n?|unbelegte?|ubrig"], "trag|buch", { frage: true }],
   ["unt-f3", [PERSON, "zimmer|bett|unterkunft|haus|wohnung", "raus|ausgezogen|abgereist|weg", FRAGT], "trag|schick", { frage: true }],
   ["mat-f25", ["bestellung|bestellt|bestellte", "gekommen|angekommen|geliefert|eingetroffen|da", FRAGT], "stiefel fur", { frage: true }],
-].map(([id, muss, nie, o = {}]) => ({ id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }));
+].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
+function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
 
 /** Das Büro mischt englische Wörter hinein (« staffing gaps », « overdue invoices kunde drei »). Nur in einem Satz, der sonst deutsch ist ; ein ganzer englischer Satz geht seinen eigenen Weg. */
@@ -153,9 +154,15 @@ const DEUTSCH = /(?:^|\s)(?:der|die|das|den|dem|ist|sind|hat|haben|wer|was|wann|
 const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? DENGLISCH.reduce((x, [r, d]) => x.replace(r, d), t) : t);
 /** « Es tut mir leid, dass ich so spät noch frage, aber … », « Morgen Wily, … » : Höflichkeit und Gruß sind keine Zeit und kein Auftrag. */
 const HOEFLICH = [/^\s*(?:guten\s+)?(?:morgen|moin|morjen|abend|tag|servus|hallo|hey)[,!]?\s+(?:wily|josan)\b[,!:.]*\s+(?=\S+\s+\S)/iu, /^\s*(?:es tut mir leid|tut mir leid|entschuldig\p{L}*|verzeih\p{L}*|sorry|pardon)(?=[\s,])[^?]*?,\s*(?:aber\s+)?(?=(?:wer|was|wann|wo|wie|welche\p{L}*|ist|sind|hat|haben|gibt|kann|können|darf|muss|bis|ab|warum)\s)/iu, /^\s*(?:mir ist (?:gerade )?entfallen|ich (?:bin|bin mir) (?:gerade )?nicht sicher|der kunde möchte es genau wissen|ich weiß es nicht mehr)\s*,\s*(?=\S+\s+\S)/iu];
-const TAUSCH = [[/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+const TAUSCH = [[/\b(?:seinen|ihren|den)\s+letzten\s+freien\s+tag\b/giu, "zuletzt frei"], [/\b(quartal)\b(.*)\b((?:zum|dem|mit dem|gegen das)\s+(?:ersten|zweiten|dritten|vierten))(?!\s+quartal)(?=$|[\s?.!,])/giu, "$1$2$3 Quartal"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+/** « die Modellinger », « im Tunnel » : die Baustelle, wenn es nur eine so gibt. */
+function ortKlar(t, woerter) {
+  const l = ((woerter || {}).baustellen || []).map(String).filter(Boolean), wort = (n) => n.split(/\s+/u)[0]; if (!l.length) return t;
+  let neu = t; for (const n of l) { const w = wort(n), arten = [w.replace(/en$/iu, ""), w.replace(/stadt$/iu, "städt"), w, w.replace(/hausen$/iu, "häus")].map((x) => `${x}ern?`); if (w.length > 4 && l.filter((x) => wort(x) === w).length === 1) neu = neu.replace(new RegExp(`(^|\\s)(?:die|den|der)\\s+(?:${arten.map((x) => x.replace(/[.*+^${}()|[\]\\]/gu, "\\$&")).join("|")})(?![\\p{L}-])`, "iu"), (g, v) => `${v}die Leute in ${n}`); }
+  const tunnel = l.filter((n) => /\stunnel$/iu.test(n)); return tunnel.length === 1 && !l.some((n) => neu.toLowerCase().includes(wort(n).toLowerCase())) ? neu.replace(/(^|\s)(im|den|dem|zum|am)\s+tunnel(?![\p{L}])/iu, (g, v, p) => `${v}${/^(?:im|am)$/iu.test(p) ? "in " : /^zum$/iu.test(p) ? "nach " : ""}${tunnel[0]}`) : neu;
+}
 /** Dialekt, Verbesserung, Höflichkeit, englische Wörter : danach steht der Satz so da, wie ihn die Leser kennen. */
-export const geglaettet = (text, woerter = null) => TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(text, woerter)))));
+export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(text, woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
 /** Der flache Satz ; wer, welcher Kunde und welches Haus darin stehen, steht als Zeichen am Ende. Ein Wort aus dem Namen eines Hauses (« Pension Probe ») ist keine Person. */
@@ -175,10 +182,22 @@ export function freieFrage(text, woerter = null, drole = null, nurVor = false) {
   if (z.satz) return z.satz;
   return `⇢${z.id} ${z.dazu ? `${z.dazu} ` : ""}${z.statt ? t.replace(z.statt[0], z.statt[1]).replace(/\s+/g, " ").trim() : t}`;
 }
+const ROH = new Map();
+/** Der Satz der Person zu « ⇢Frage Satz » : die Leser prüfen darin Fürwörter und Reihenfolge ; ohne ihn lasen sie den Namen der Frage mit. */
+export const rohVon = (t) => ROH.get(t) || t;
+/** A5 25.12 : die Zeilen eines Profils (freieSaetzeHaus1225.js) gehen dort vor allen anderen. → « ⇢Frage Satz » oder null. */
+export function eigeneFrage(text, woerter = null, drole = null) {
+  const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
+  const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", z = l.find((x) => passt(x, f)); if (!z) return null;
+  const kern = z.statt ? t.replace(z.statt[0], z.statt[1]) : t, e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${kern.replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, kern); return e;
+}
 /** Diese Sätze klingen für den Leser der Aufträge wie einer (« bestellung … gekommen oder nicht » bestellte nach) : sie fragen nur. Ohne die Namen gelesen : jedes Wort darf der Name sein. */
-export const istFreieFrage = (text) => { const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return ZEILEN.some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };
+/** « Ändere die Telefonnummer von … auf … » trug alle Wörter einer Frage und verlor seine Karte : ein Befehl am Anfang bleibt ein Befehl. */
+const BEFIEHLT = /^\s*(?:bitte\s+)?(?:änder|trag|setz|lösch|streich|stornier|korrigier|berichtig|erfass|buch|weise?\s|verschieb|verleg|verlänger|kündig|melde?\s|notier|genehmig|lehn|bestell|sperr|plane?\s|nimm|entfern|gib\s(?!mir|uns|es)|mach\s(?!mir|uns)|leg\s|schick\s(?!mir|uns)|schreib\s|erinner)[^?]*$/iu, DOCH_FRAGE = /(?:^|[^\p{L}])(?:ob|oder|wer|wie|wann|wo|warum|welche[rnms]?|wieso|liste|übersicht)(?![\p{L}])/iu;
+export const istFreieFrage = (text) => { if (BEFIEHLT.test(String(text || "")) && !DOCH_FRAGE.test(String(text))) return false; const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return [...ZEILEN, ...EIGENE].some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };
 
-const TAGNAME = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|heute|morgen|übermorgen|gestern", MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", NEIN = "(?:ne+|nein|nö|äh+|ah na|na|quatsch|falsch|sorry|halt|moment|stopp)";
-const BESSER = [TAGNAME, MONATE].map((l) => new RegExp(`\\b(${l})\\b([^,.?!]{0,30}?)[,.]?\\s+(?:${NEIN}[,.]?\\s+)+(?:(?:warte|quatsch|doch|nicht|am|den|im|ich mein(?:e|te)?)[,.]?\\s+)*(${l})\\b(?:,?\\s+(?:mein(?:e|te)? ich|natürlich))?`, "giu"));
-/** Wer sich verbessert, meint das Letzte : « am Montag draußen, ne, Dienstag mein ich » → « am Dienstag draußen ». */
-export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, "$3$2"), String(text == null ? "" : text));
+const TAGNAME = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|heute|morgen|übermorgen|gestern", MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", NEIN = "(?:ne+|nein|nö|nee|äh+|ah na|na|quatsch|falsch|sorry|halt|moment|stopp|warte|wart|besser|lieber|sagen wir|ich mein(?:e|te)?|ich korrigiere|das heißt nein|oder lass es|oder ne(?:in)?)";
+const WAGENNR = "(?:kastenwagen|kleinwagen|kombi|bus|transporter|sprinter)\\s+\\d{1,3}", TAGNR = "\\d{1,2}\\.(?!\\d)(?:\\s?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))?";
+const BESSER = [TAGNAME, MONATE, WAGENNR, TAGNR].map((l) => new RegExp(`\\b(${l})(?![\\p{L}\\d])((?:(?!\\b(?:${l})(?![\\p{L}\\d]))[^,.?!]){0,30}?)[,.]?\\s+(?:${NEIN}[,.]?\\s+)+(?:(?:warte|quatsch|doch|nicht|am|den|im|vom|der|die|dem|das|oder|ich mein(?:e|te)?)[,.]?\\s+)*(${l})(?![\\p{L}\\d])(?:,?\\s+(?:mein(?:e|te)? ich|natürlich|sein))?`, "giu"));
+/** Wer sich verbessert, meint das Letzte : « am Montag draußen, ne, Dienstag mein ich » → « am Dienstag draußen » ; auch Fahrzeuge und Tage (« am 12. Januar, ne wart, am 13. »). */
+export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, (g, a, mitte, b) => `${/^\d{1,2}\.$/u.test(b) && /\p{L}/u.test(a) ? `${b} ${a.replace(/^\d{1,2}\.\s?/u, "")}` : b}${mitte}`), String(text == null ? "" : text)).replace(/,?\s*\bnicht\s+(?:der|die|das|den)\s+(?:von|vom|am)\s+[^,]{2,20},\s*sondern\s+(?:der|die|das|den)\s+(?=von|vom|am)/giu, " ");
