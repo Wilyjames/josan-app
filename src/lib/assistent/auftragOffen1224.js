@@ -1,6 +1,7 @@
 // JOSAN · EIN AUFTRAG, DEN WILY NOCH NICHT KANN (Z0, 24.12.2026 ; Prüfung mit 960 neuen Sätzen, WILY-EXAMEN-1224.md).
 // Gemessen : 115 Aufträge bekamen eine Auskunft (« Setz Projekt X auf abgeschlossen » → « Projekt X läuft bis … »), ohne dass jemand sagte, dass nichts geschehen ist.
 // Hier : der Satz ist ein Auftrag, keine Karte hat ihn genommen → Wily sagt zuerst, dass nichts geändert ist, und zeigt darunter, was er gefunden hat. PUR, liest nur Wörter.
+import { istFreieFrage } from "./freieSaetze1225.js";
 import { DATEI } from "./listeDatei1224.js"; import { alsAufgabe, passtDazu } from "./auftragWeiter1225.js";
 const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
 const VOR = /^(?:(?:hey|hallo|hi|ok|okay|also|so|ach|ja|und|dann|komm|bitte|mal|ma|wily|willy|josan)[,!]?\s+)+/;
@@ -44,12 +45,12 @@ const mund = (t) => MUND.reduce((x, [re, s]) => x.replace(re, s), t);
 export const istKlarerBefehl = (satz) => istAenderungsauftrag(satz, true);
 /** Ist das ein Auftrag, etwas zu ändern oder zu verschicken ? */
 export function istAenderungsauftrag(satz, streng = false) {
-  if (String(satz || "").startsWith("⇢")) return false;   // S5 25.12 : ein Satz mit dem Ziel einer Frage ist immer eine Frage
+  if (/^\s*⇢/u.test(String(satz || ""))) return false;   // A5 25.12 : ein Satz mit seiner Frage davor (« ⇢fuel-f7 … ») ist als Frage gelesen
   const t0 = flach(satz).replace(/\s*\([^()]*\)[.\s]*$/, "").replace(VOR, "").replace(/\bach was\b/g, " "); if (!t0 || t0.length > 400) return false;
   if (KANNST.test(t0)) return true;
   if (FRAGT.test(t0)) { if (!/\?\s*$/.test(t0) && HINTEN.test(t0)) return true; if (!/^bei (?!wem|was|welch)|^kommt zurueck |^soll bei /.test(t0)) return false; }   // « Alba kommt nicht, such mir wen und setz den gleich rein »
   else { if (LIEST.test(t0)) return HINTEN.test(t0); if (TUT.test(t0) || HINTEN.test(t0) || NEU.test(t0) || (ENDE.test(t0) && !MODAL.test(t0)) || (GRUND.test(t0) && !MODAL.test(t0))) return true; }
-  if (streng) return false; const t = mund(t0).replace(VOR, ""); if (/\?\s*$/.test(t) || ZEIGT.test(t) || FRAGE_VORN.test(t)) return false; if (IM_SATZ.test(t)) return true;
+  if (streng || istFreieFrage(satz)) return false; const t = mund(t0).replace(VOR, ""); if (/\?\s*$/.test(t) || ZEIGT.test(t) || FRAGE_VORN.test(t)) return false; if (IM_SATZ.test(t)) return true;
   if (UNSICHER.test(t)) return false; if (DAZU.test(t)) return true;
   if (INNEN.test(t) && !/,\s*(?:wo|wie|was)\b/.test(t)) return false;
   if (GRUND2.test(t)) return true; if (GESUCHT.test(t)) return false;

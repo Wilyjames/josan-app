@@ -28,6 +28,10 @@ const lesen = () => { const o = alleKonten()[konto()]; return { zeilen: (o && o.
 const schreiben = (wert) => { const id = konto(), o = { ...alleKonten() }; if (wert) o[id] = wert; else delete o[id]; try { if (Object.keys(o).length) localStorage.setItem(MERKER, JSON.stringify(o)); else localStorage.removeItem(MERKER); return true; } catch { return false; } };
 const roh = () => lesen().zeilen;
 
+/** Die Glocken der Freigaben gehen eine nach der anderen hinaus (Z4, 25.12.2026). Die Antwort auf den Druck wartet nicht auf jeden ihrer Gänge ; eine Rücknahme danach sendet ihre erst, wenn diese draußen sind. Wirft nie : die Freigabe steht schon. */
+let GLOCKEN = Promise.resolve();
+export const glockenDanach = (f) => (GLOCKEN = GLOCKEN.then(f).catch((e) => { console.warn("[lohn-freigabe]", e); }));
+
 /** Nach dem Schreiben : liegt die Karte in der Schlange, werden diese Zeilen gemerkt, mit ihren Glocken
  *  (`{ k, ts, erneut, n }`). Gibt zurück, ob sie warten. */
 export function freigabeWartetMerken(schluessel = [], glocken = []) {
