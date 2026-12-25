@@ -5,7 +5,7 @@
 //  Sortie 0 : tout s'ouvre. Sortie 1 : une ligne par faute — profil, écran, phrase, fichier:ligne. Sortie 2 : l'essai lui-même n'a pas pu tourner.
 //  Une faute : un filet de React a attrapé une erreur (même quand l'écran d'avant la cache), « Dieser Bereich konnte nicht geladen werden », une erreur de page, un écran vide, « [object Object] ».
 //  Sans rien de plus : 16 profils sur leurs écrans principaux, tout le menu pour l'administration, moins de 5 minutes avec le build. --alles : chaque profil sur tout son menu, deux mondes (environ 9 minutes).
-//  --tief [--part 1/6] : le second essai, dans chaque écran chaque onglet, chaque partie à déplier, chaque bouton et sa fenêtre. --stadt [--part 1/3] : la ville, chaque moteur, chaque cause, chaque bâtiment, 1440 et 390.
+//  --tief [--part 1/14, environ 5 minutes chacune] : le second essai, dans chaque écran chaque onglet, chaque partie à déplier, chaque bouton et sa fenêtre. --stadt [--part 1/10, 6 à 8 minutes] : la ville, chaque moteur, chaque cause, chaque bâtiment, 1440 et 390.
 //  Choix : --profile a,b · --schirme a,b · --welt boese|leer · --breite 390 · --teile n (essais côte à côte) · --dist <dossier> (un build déjà fait par ce script : dist-spur-karten connaît aussi les lignes) · --bilder <dossier>
 //  Aucune requête hors 127.0.0.1 ; la base est inventée et vit en mémoire. Rien n'est écrit dans l'arbre.
 // ============================================================
@@ -16,7 +16,7 @@ const karteRoh = process.argv[2]; if (!karteRoh || karteRoh.startsWith("--")) { 
 const HAUPT = "lage mein_zwilling assistent plan ln antr abwesenheiten lohnauto lohn finanzen gfcockpit fzliste material unterkunft fahrgemeinschaft fuel dokumente qmcockpit".split(" ");
 /** Qui ouvre quoi, sans --alles : tout le menu avec des valeurs manquantes pour l'administration ; ailleurs les écrans principaux ; listes vides : l'administration, la paie, l'app du Mitarbeiter. Les longs d'abord, pour que les essais finissent ensemble. */
 const GANZ = { boese: ["master"], leer: [] }, LEER = ["master", "lohn", "mitarbeiter"], ALLES = process.argv.includes("--alles");
-/** flach : chaque écran s'ouvre ; tief : ses onglets, ses parties, ses boutons et leurs fenêtres (tief.mjs) ; stadt : la ville (stadt.mjs). Les deux derniers en parties, l'une après l'autre : --part 1/6. */
+/** flach : chaque écran s'ouvre ; tief : ses onglets, ses parties, ses boutons et leurs fenêtres (tief.mjs) ; stadt : la ville (stadt.mjs) ; inventar : ce qui se voit, pour vergleich.mjs. En parties, l’une après l’autre : --part 1/14. */
 const ART = process.argv.includes("--tief") ? "tief" : process.argv.includes("--stadt") ? "stadt" : arg("inventar") ? "inventar" : "flach", [PART, PARTS] = (arg("part") || "1/1").split("/").map(Number);
 const karte = path.resolve(karteRoh), sek = () => Math.round((Date.now() - T0) / 1000), bilder = arg("bilder") && path.resolve(arg("bilder"));
 const { bankStarten, appBauen, KONTEN, WURZEL } = await import("../planspiel-abnahme-1222/bank.mjs"); const { weltBoese } = await import("./welt-boese.mjs"); const { prodRechtePosen } = await import("../c2-rollen16/prod-rechte.mjs");

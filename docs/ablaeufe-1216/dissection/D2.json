@@ -27342,7 +27342,7 @@
     "D2.ln.mahnen",
     "D2.ln.rechnung"
    ],
-   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:62) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository",
+   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:64) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository",
    "lot": "ln2"
   },
   {
@@ -27488,7 +27488,7 @@
     "projekte.checklistePunktAbzeichnen",
     "ln.lnwAkteAnlegen"
    ],
-   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-65) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch",
+   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-67) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch",
    "lot": "projekte2"
   },
   {
@@ -28531,7 +28531,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:216-222, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:220-226, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
   },
   {
    "lot": "projekte2",

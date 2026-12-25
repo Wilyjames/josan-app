@@ -224,6 +224,17 @@ describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", 
     await L.lehreSchliessen({ id: lehre.id, grund: "erledigt" });
     expect((await L.lehreSchliessen({ id: lehre.id, grund: "nochmal" })).refus.code).toBe("schon_geschlossen");
   });
+  it("« Stimmt noch » deux fois le même jour n'écrit qu'une fois ; son retour aussi ; après le retour, répondre de nouveau compte", async () => {
+    const { lehre } = await lehreSignatur(), am = "2026-12-25T09:00:00.000Z";
+    expect((await L.lehreBestaetigen({ id: lehre.id, jetzt: am })).am).toBe(am);
+    const zwei = await L.lehreBestaetigen({ id: lehre.id, jetzt: "2026-12-25T09:00:02.000Z" });
+    expect([zwei.am, zwei.unveraendert]).toEqual([am, true]); expect(await log("lehre_bestaetigt")).toHaveLength(1);
+    await L.lehreBestaetigungZurueck({ id: lehre.id, zu: am }); expect((await L.lehreBestaetigungZurueck({ id: lehre.id, zu: am })).unveraendert).toBe(true);
+    expect(await log("lehre_bestaetigung_zurueck")).toHaveLength(1);
+    expect((await L.lehreBestaetigen({ id: lehre.id, jetzt: "2026-12-25T09:05:00.000Z" })).unveraendert).toBeUndefined();
+    expect((await L.lehreBestaetigen({ id: lehre.id, jetzt: "2027-03-20T09:00:00.000Z" })).lehre.geprueftAm).toBe("2027-03-20T09:00:00.000Z");
+    expect(await log("lehre_bestaetigt")).toHaveLength(3);
+  });
   it("rouverte avec motif, elle réapparaît ; sans motif, non", async () => {
     const { lehre } = await lehreSignatur();
     await L.lehreSchliessen({ id: lehre.id, grund: "erledigt" });
@@ -235,7 +246,7 @@ describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", 
   });
   it("une leçon ne se supprime pas : la porte n'a aucun geste qui efface", () => {
     const gestes = Object.keys(L).filter((k) => typeof L[k] === "function");
-    expect(gestes.sort()).toEqual(["holen", "lehreSchliessen", "lehreSchreiben", "lehreWiederoeffnen", "liste"]);
+    expect(gestes.sort()).toEqual(["holen", "lehreBestaetigen", "lehreBestaetigungZurueck", "lehreSchliessen", "lehreSchreiben", "lehreWiederoeffnen", "liste"]);
   });
 });
 
