@@ -4139,11 +4139,11 @@ html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
 /* « erinnert, 23:12 » auf zwei Zeilen: der Text links behält seinen Platz */
 .loes-r .loes-s{white-space:normal;max-width:8ch;text-align:right}
 /* die Karte eines Falls: löst schon ein voller Knopf oben, ist der zweite Weg ein ruhiger Knopf am Ende der Karte und schwebt nicht über dem Text */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Fenster, ein voller Knopf */
 #fenster:has(.loes-ja) .paar>button:not(.neben){background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Haus mit Knopf: der Weg zum nächsten Raum schwebt nicht über den Knöpfen, er steht am Ende der Karte */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun){position:static}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun){position:static}
 /* drei und mehr Wege: zwei nebeneinander, gleich breit und gleich hoch; bleibt einer allein, füllt er seine Reihe */
 .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px);max-width:none;padding:6px 10px;font-size:13px;line-height:18px}
 #seite .loes-haus .loes:not(.fertig) .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px)}
