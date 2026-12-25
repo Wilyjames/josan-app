@@ -159,3 +159,14 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 - ② une ligne par chose, son bouton à droite, un seul bouton plein ; les autres chemins derrière la ligne. Fini : la question répétée, « Die zweite », « Die dritte », la note longue.
 - ③ titre sur une ligne, boutons de même largeur, nombres alignés, le champ ne cache plus la liste, « Bericht des Abends » seulement dès 14 h ou s'il s'est passé quelque chose, plus de bandeau « Wily denkt mit » sous la page de Wily, carte vide « Das hat Wily nicht verstanden » retirée. « TEST » n'est plus un lieu ; « … · Funktion … » coupé.
 - La construction s'arrêtait après la réunion avec le 46 (css-start-1225 citait ma/heuteSofort.js) : corrigé.
+
+## 25.12., 11 h · « nichts verstecken » : Entscheidungen, Lage, Wily, Lohn
+Branche `c4/buero-dossier-1225` (base c4/zug47-stand-0810).
+- « Entscheidungen » : tout ouvert comme avant, les cinq gestes visibles ; seule la typographie change.
+- « Lage » : mêmes cartes, même ordre ; une largeur, une sorte de bouton, une sorte de carte. Images `bilder-premium-1225/lage-*.jpg` (avant à gauche, après à droite).
+- Wily « Heute » : bilan du soir, formulaire « Dauerauftrag », bande de fin, « Im Digitalen Zwilling zeigen », « Das hat Wily nicht verstanden » remis.
+- Lohn : voir ECRANS-REVENIR-1225.md.
+- Outil de comparaison des trois versions : `css-buero-outils/reiter.mjs` et `vgl.py`.
+
+## 25.12., 11 h 30 · « Einstellungen » de l'app (REGLER-100 n° 4)
+Code : `src/modules/zwillingRegler/einstellungen1225/` (themen1225.js = sujets, laden1225.js = lire et écrire, EinstellungenThemen.jsx, css). Sha 9543020dcb3c. Détail dans REGLER-100-1225.md.

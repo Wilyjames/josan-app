@@ -19,3 +19,17 @@ Règle : une ligne ne sort d'ici qu'avec « en production » et sa preuve.
 ## Éteint ou pas posé en production
 Migrations du code absentes : 15. Six (20261220700100 à 700600) sont déjà en base sous un autre nom. Les autres : interdites ou en attente (016200, 017200 : Ersatz au serveur ; 016800, 017100 : pièces hors de la base ; 030000, 030100, 631100, 506321, 001300).
 Clés récentes éteintes : 29 sur 2 109.
+
+## État à 11:18 (COORD)
+| Demande | État vrai | Preuve ou manque |
+|---|---|---|
+| Train 47 en production | **fait** | 10:41, POSE-47-1225.md |
+| Écrans remis, tous les modules | au TEST depuis 11:07 (train 48) | contrôle de tous les écrans en cours, puis production |
+| Changer de semaine dans chaque module | dans le 48 (LN 17 onglets, Kraftstoff 11 onglets) | Material : 7 onglets ne suivent pas la semaine, comme le 02.11. |
+| Réglages : délais | **en production** | 018200, 018300 |
+| Réglages : consommation des voitures 8 → 8,5 | **en production** | 018400, 65 pleins, 8 voitures ; Rückgängig dans l'écran avec le 49 |
+| Réglages : niveaux | au TEST | 018900, production avec le 48 |
+| Onglets des droits rouverts (Stammdaten) | **en production** | clé stamm:rechte_zu éteinte |
+| Coûts de paie août à décembre | **recalculés en production** | 11:00, cinq mois, 0 erreur |
+| Wily fait les ordres | Mitarbeiter 59/59, Teamleiter 60/60, bureau 350/409 | joué ou prouvé hors production ; part avec le 48 et le 49 |
+| Wily comprend sans IA | 28 à 30 % sur 176 phrases neuves | nouvelle méthode donnée à MA-1 |

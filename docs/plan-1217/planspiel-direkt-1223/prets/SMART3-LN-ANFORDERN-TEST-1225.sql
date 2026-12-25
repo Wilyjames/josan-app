@@ -91,7 +91,8 @@ begin
   else
     perform set_config('request.jwt.claims', json_build_object('sub', ma, 'role', 'authenticated')::text, true);
     begin perform public.zwilling_auftrag_hebung_halt(a, 'fakt_weg'); r := r || ' · Mitarbeiter abgelehnt: NEIN'; exception when insufficient_privilege then r := r || ' · Mitarbeiter abgelehnt: ja'; end;
-    begin perform public.zwilling_auftraege_lesen(array['einspruch_frist']); r := r || ' · Mitarbeiter liest keine Aufträge: NEIN'; exception when insufficient_privilege then r := r || ' · Mitarbeiter liest keine Aufträge: ja'; end;
+    begin r := r || ' · Mitarbeiter liest keine Aufträge: ' || case when coalesce(public.zwilling_auftraege_lesen(array['einspruch_frist'])::text, '') like '%"id"%' then 'NEIN' else 'ja' end; exception   -- fix:403_rest_1218 : leere Liste statt Absage
+      when insufficient_privilege then r := r || ' · Mitarbeiter liest keine Aufträge: ja'; end;
   end if;
   raise exception 'BEWEIS 5%', r;
 end $b$;

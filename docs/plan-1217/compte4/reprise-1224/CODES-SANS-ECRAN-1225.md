@@ -8,8 +8,8 @@ Calculé sur le train 47 : 7 844 fichiers, 7 608 ouverts par l'app, **236 ouvert
 |---|---|---|
 | dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | |
 | tagesbericht/KommAutopilotKarte | Z1 | branché : Leitwerk › Entscheidungen & Abläufe, sous « Das Netz arbeitet selbst » (2ed8dfa9190, image bilder-revenir-1225/z1-kommunikation-karte.jpg) |
-| v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | |
-| ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; pas encore vu en image (il faut une personne à deux Schichten) |
+| v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | Images dans planspiel-direkt-1223/prets/bilder-JUMEAU-3. **RechnungenEcht : ses contrôles sont branchés** dans la ville, maison Finanzen : payée deux fois, autre montant reçu, annulée mais payée → « Zahlung prüfen » (app 2d26a7b2352, page df6740e1a3b, images l58). **TauschEcht : remplacé** par la maison Anträge, « Genehmigt, aber der Plan zeigt noch die alte Einteilung » (image l59). **Repli22Echt : remplacé** : horloge du serveur arrêtée → Lage › Zugänge und Server, pour l'Administrator (images l60, réponse du serveur simulée au banc) ; véhicule ou lit donné deux fois → la base refuse l'enregistrement (essayé au banc) ; véhicule supprimé → l'affectation part avec lui ; dossier incomplet → deuxième véhicule seulement avec un Grund, lit manquant dans Unterkunft (ces deux derniers lus dans le code, pas en image) |
+| ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; image : captures/premium-1224/ma-weitere-schichten-390.jpg |
 | wilyPlattform1224/SmartKarte | S1 | |
 | schale : Mobbar, SchirmKopf, SeitenGruppe ; legacy/bueroTor | COORD (anciennes têtes et menu ; la construction) | rien : remplacés |
 | components/RichtigstellungMarke | — | retirée par le Chef le 15.11. |
@@ -251,3 +251,126 @@ src/styles/wochenplanPremium.js
 - `tagesbericht/kommAutopilot.js` : **branché** avec la carte « Kommunikation » (2ed8dfa9190).
 - `tagesbericht/verteilungDienst.js` : remplacé. Il servait la carte « Verteilung übernehmen », retirée exprès le 13.12. (73e24ccd275, clé zwilling:alt_rueckbau_1213) ; seul un essai l'ouvre encore.
 - `audit/index.js` : porte de module, sans contenu à lui. Les écrans du Audit sont ouverts directement.
+
+## FONCTIONS-2 : src/lib, data, hooks, styles, legacy/nachApp (les 43 lus un par un, 25.12.)
+Aucun de ces fichiers n'est un écran.
+
+| Fichier | Ce que c'est |
+|---|---|
+| App.css, index.css | feuilles du modèle Vite de juillet, jamais montées ; remplacées par src/styles.js |
+| styles/kopfPremium, styles/wochenplanPremium | habillages du 05.11., plus importés ; remplacés par styles/refonte |
+| data/realtimeTabellen | ancien abonnement aux tables ; remplacé par lib/kanalstatus et les canaux d'aujourd'hui (vu dans le code, pas joué) |
+| data/schalterEtatCible, data/stammdatenParitaet | contrôles en lecture seule pour les essais et les scripts, pas pour l'app |
+| hooks/useAppStilDatei1223, useAppStilKritisch1221, lib/appStilLaden1223, legacy/nachApp, lib/depotTuer1225, lib/ohneNetz, lib/xlsxZellen | **branchés à la construction** (scripts/lib les met à la place d'un autre fichier) ; l'inventaire ne le voit pas |
+| lib/dispo/kw41Loeschplan, wocheLeeren, wocheUmschluesseln ; lib/reparatur/r1 à r8 ; lib/planung/notizenWochenwechsel, personenIdentitaet ; lib/ketten/veraltet | **calcul des outils de réparation** lancés à la main (scripts/dispo, scripts/reparatur, scripts/qcm) ; un bouton dans l'app serait dangereux |
+| lib/eingabePorten | essai qui lit le code (aucune saisie ne crie lettre par lettre) |
+| lib/bugs947/seedAusgabe | contenu de l'ancien export HTML, l'export n'existe plus dans l'app |
+| lib/demo/maquetteB1.demodata | données inventées d'une maquette |
+| lib/kaskadeNachholen | vidé exprès le 06.11. (incident) ; remplacé par « Löschung unterbrochen – prüfen » |
+| lib/maKennungen | SAP et Share-ID du Mitarbeiter ; remplacé par la carte de la Schicht (MaSchichtInfo), qui lit le plan |
+| lib/dokument/impakt, lib/dokument/messung | 30, 60, 90 jours ; remplacés par « Nachweise, die vor einer geplanten Schicht ablaufen » et zwillingRegler/etape5/impakt |
+| lib/zwilling/verdrahtung | enveloppe de verdrahtungKern, que les écrans lisent directement |
+| lib/pflichten/index | porte d'entrée du registre ; les écrans importent ses fichiers directement |
+| lib/huelle | dit si l'app tourne dans une enveloppe iOS ; pas encore d'enveloppe |
+| lib/assistent/wissen/fragen/katalogListe1224, lib/assistent/ohrSaetze1224 | listes pour les modèles de S5 et de l'oreille (essais et entraînement) |
+| lib/aufbewahrung | durées de conservation, **sans écran** : jamais branché |
+| lib/planMitteilung | « Plan senden » remplace le message d'avant non lu au lieu d'empiler ; préparé le 06.11., annulé par le coordinateur le même mois (2af9051c6c6) |
+| lib/stimme/lauteLager | la voix de Wily sans réseau, **jamais branché** : hors réseau, c'est la voix du téléphone qui parle |
+
+### planspiel1215 (20) et planspielFassung (6), JUMEAU-2, 25.12.
+| Fichier | Verdict |
+|---|---|
+| plan1222/stunde/organisation | **branché et joué** : la ville dit où les heures se perdent, par Abteilung, avec un bouton vers les cas ouverts. App f811519dc51, page c6822f1a630. Images `prets/bilder-JUMEAU-2/wo-chefin-*` (1440 et 390) |
+| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville) ; image à faire avec REGLER n° 2 |
+| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par le Stopp de la ville ; image à faire |
+| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (ce qui n'est pas lu, avec son motif) ; image à faire |
+| einstellen/einfach1222/index | une porte de renvoi : les écrans ouvrent directement `OrtHier` et `montage` |
+| dinge/index, heute/index, regler/teil, ville-passation/tor | portes de renvoi vides ou d'une ligne : l'app ouvre directement les fichiers derrière |
+| inventar/bauen, heute/pruefen, les trois ville-module-*/inventar | outils : lancés par des scripts, pas un écran |
+| les cinq `_probe`, `einfach1222/_welt` | données inventées des essais |
+| direkt/autopilotWache | **à l'écran** : la page de la ville est bâtie avec lui (`seite/autopilot-wache.js`) |
+| direkt/kern/lesen-seite | bâti dans le calcul de la page (`kern.js`) |
+| direkt/kern/eingang | même chose pour la page |
+| direkt/arbeiter/keinSchirm, keinVorbereiten | remplaçants posés à la construction du moteur |
+| direkt/pruefung/gleicheZahl | outil de contrôle : le même chiffre partout |
+
+MANQUE : les trois images des « remplacé par ».
+
+## JUMEAU-3 : les 90 fichiers de v2, 25.12.
+Comparés aux fichiers que l'app ouvre vraiment (tous les chemins suivis depuis src/main.jsx). « Image » : vu à l'écran ; le reste est lu dans le code.
+
+**Rebranché (1)**
+
+| Fichier | |
+|---|---|
+| `ansicht/rechnungen/rechnungenEcht.js` | contrôles des paiements dans la maison Finanzen (2d26a7b2352, images l58) |
+
+**Portes de dossier et lecteurs de clé, sans contenu à eux ; les écrans ouvrent directement les fichiers derrière (37)**
+`anschluss/index.js`, `anschluss/juges/index.js`, `arbeit/index.js`, `arbeit/schalter.js`, `audit1820/schalter.js`, `ausfuehrung/index.js`, `ausfuehrung/voreinstellung.js`, `autonomie/index.js`, `bildschirme/schalter.js`, `dossier/index.js`, `dossier/voreinstellung.js`, `gedaechtnis/index.js`, `gedaechtnis/voreinstellung.js`, `l0/index.js`, `messen/index.js`, `modell/index.js`, `modell/schalter1219.js`, `modell/schalterEbenen.js`, `modell/voreinstellung.js`, `personal/index.js`, `personal/schalter.js`, `personal/voreinstellung.js`, `propagation/index.js`, `propagation/voreinstellung.js`, `resilienz/index.js`, `ressourcen/aufenthalt1219/schalter.js`, `ressourcen/index.js`, `szenario/index.js`, `szenario/schalter.js`, `szenario/voreinstellung.js`, `teamUnterkunft1219/index.js`, `vergleich/index.js`, `vergleichng/schalter.js`, `versprechen/schalter.js`, `zeit/index.js`, `ziel/index.js`, `ziel/voreinstellung.js`
+
+**Outils d'essai, jamais un écran (9)**
+
+| Fichier | |
+|---|---|
+| `anschluss/mess/grosseWelt.js` | grande semaine inventée, pour mesurer la vitesse |
+| `recette/beweise.js` | rapport d'essai |
+| `recette/cssverdict/buendelnOhnePaie.mjs` | images sans la paie |
+| `recette/cssverdict/paieNamen.mjs` | images sans la paie |
+| `recette/werkzeug/recette-bericht.mjs` | rapport d'essai |
+| `referenzen/knotenIo.js` | preuves du concept, script |
+| `referenzen/referenzen20.js` | preuves du concept, script |
+| `ziel/pruefen.js` | cherche les faux verdicts, script de rejeu |
+| `ziel/weltBruecke.js` | compare les deux calculs, essai |
+
+**Remplacés par ce que l'app ouvre aujourd'hui (36)**
+
+| Fichier | |
+|---|---|
+| `ansicht/zwilling/zieleLageAbgleich1220.js` | Zwilling-Steuerung › Ziele montre déjà la perte entre deux étapes, l'écart au Soll en Std. et « noch nicht erfasst », avec la même semaine et les mêmes chiffres que la Lage (image l61) |
+| `gedaechtnis/lesen/repli22/serverUhrEcht.js` | Lage › Zugänge und Server (images l60) |
+| `gedaechtnis/lesen/repli22/einheitDoppeltEcht.js` | la base refuse le double véhicule et le double lit (essayé au banc) |
+| `gedaechtnis/lesen/repli22/fahrzeugWegEcht.js` | supprimer un véhicule retire l'affectation (fuhrpark/repository) |
+| `gedaechtnis/lesen/repli22/teilDossierEcht.js` | Grund exigé pour un deuxième véhicule ; lit manquant dans Unterkunft |
+| `gedaechtnis/lesen/repli22/gemeinsam.js` | servait seulement ces quatre fichiers |
+| `ansicht/exposition/expositionEcht.js` | dossier/segmente et resilienz/fragilitaet, que les écrans lisent |
+| `audit1820/naechtePreis.js` | Unterkunft › Entscheidung (nuits et prix de toute la période) |
+| `ziel/lesen/preise.js` | même endroit |
+| `dossier/einsatzDossier.js` | le dossier « Warum? » (ansicht/dossierwarum) et dossier/graph |
+| `dossier/warumSchema.js` | même dossier |
+| `dossier/lesen/index.js` | anschluss/echt, la lecture réelle |
+| `dossier/lesen/projekte.js` | même lecture |
+| `dossier/lesen/unterkunft.js` | même lecture |
+| `dossier/lesen/wochenplan.js` | même lecture |
+| `ressourcen/lesen/bettenLesen.js` | même lecture |
+| `ressourcen/lesen/bueroLesen.js` | resilienz/bueroEcht |
+| `dossier/beziehungWortTor.js` | modell/audit54Tor |
+| `gedaechtnis/kette.js` | gedaechtnis/lernenEcran1219 |
+| `gedaechtnis/nachspielen.js` | écran Zeit, « Was man damals wusste » (zeitluecken1220/wissenAm) |
+| `modell/ebenen.js` | les moteurs de chaque domaine portent chacun leur règle |
+| `modell/fuenfGruende.js` | l0/regeln, ziel/gewinn et gedaechtnis/beweis, lus un par un |
+| `modell/verstehen.js` | planspiel1215/host/lernen1221 |
+| `l0/verdikte.js` | anschluss/gesamtEcht |
+| `l0/personentagUhrzeit.js` | le plan refuse la même personne deux fois à la même heure ; repris dans personal/motor |
+| `anschluss/personentagUhrzeitTor.js` | porte du précédent |
+| `resilienz/betten.js` | ressourcen/betten |
+| `resilienz/lesen/unterkunft.js` | ressourcen/betten |
+| `resilienz/lesen/suchauftrag.js` | suchLinks dans ressourcen/lesen/werkzeuge |
+| `resilienz/mobilitaet.js` | zwillingRegler/verhalten/fahrgemeinschaftZwilling |
+| `ressourcen/kalenderTor.js` | ressourcen/doppelabzug1222 et bestand1219 (pas de double retrait), Fahrgemeinschaft pour les places |
+| `resilienz/ruptur.js` | ville › Absicherung (resilienz/fragilitaet) |
+| `szenario/aenderung.js` | « Drei Pläne » (zielPlan1224) |
+| `szenario/equipe.js` | porte du précédent |
+| `ziel/probe.js` | « Drei Pläne » et Absicherung |
+| `vergleichng/texte.js` | vergleich/echt |
+
+**Pas branchés, et rien ne les remplace tout à fait (7)**
+
+| Fichier | |
+|---|---|
+| `propagation/geldAuftrag.js` | « Auftrag geändert » et facture corrigée comme événements. Le concept les laisse à la main (Projekte : manuell, auf Wunsch des Chefs) |
+| `propagation/signalEintraege.js` | quatre signaux. « Posten ohne Lösung » est couvert par « Schicht ohne Ersatz », « Lektion » par la ville. « Als bereit gemeldet, war es nicht » et « Machbarkeitsnachweis neu prüfen » n'existent nulle part : ils vont dans le pupitre, chez K7 |
+| `gedaechtnis/lektionSchalter.js` | un mot (« Revision » au lieu de « Prüfung ») et un seuil par niveau |
+| `dossier/vorfall.js` | plusieurs alertes d'un même incident en un seul dossier |
+| `ressourcen/aufenthalt1219/aufenthaltGrenze.js` | « ce séjour dépasse la semaine calculée » |
+| `szenario/entwurf1219/entwurf.js` | garder une simulation comme brouillon : il manque l'endroit où l'enregistrer |
+| `zeit/ablesung1219/ablesungDiff.js` | « pourquoi ce chiffre a changé depuis la dernière lecture », Schicht par Schicht |

@@ -250,3 +250,13 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 ## 25.12. 10:17 — b47e6cccab9
 - Les six cartes fausses et les cinq boutons contraires trouvés par Z0 sont fermés (`trainiertWache1225.js`, 26 essais).
 - Reste : « urlaub von elf januar bis fünfzehn » est bien lu, mais la garde des cartes (Z0) ne retrouve pas « 15 » dans « 15.01.2027 ».
+
+## 25.12. 11:27 — ef6d89eb4fb, et les deux chiffres demandés par COORD
+| Sur des phrases jamais apprises (première / trois premières) | 1460 phrases | 140 de Z0 | Poids | Temps par phrase |
+|---|---|---|---|---|
+| Voie 1 : la phrase connue la plus proche, par morceaux de mots | 59 % / 81 % | 49 % / 68 % | pas mesuré | pas mesuré |
+| Voie 2 : petit modèle de phrases (multilingual-e5-small, licence MIT), entraîné par nous, réduit à 8 bits | 76,7 % / 88,9 % | 62 % / 83 % | environ 47 Mo | 24 ms ici, environ 130 ms sur un téléphone simulé |
+| Le lecteur livré, instruit par un grand modèle | 78,9 % / 91,6 % | 69 % / 83 % | 1,96 Mo | 0,3 ms ici |
+- Je garde le lecteur livré : il lit mieux que les deux voies, avec 24 fois moins de poids. La cible 85 % / 95 % n'est pas atteinte.
+- Des 109 phrases ratées par b47e6cccab9 chez Z0 : 27 refus honnêtes (la fonction manque), 22 avec deux demandes, environ 40 déjà bien lues mais perdues ensuite (compté à l'œil par moi), le reste est mal lu.
+- Ces 109 phrases ont servi à comprendre : elles ne comptent plus comme examen pour la suite.
