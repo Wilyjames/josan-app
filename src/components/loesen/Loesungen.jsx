@@ -31,7 +31,7 @@ const eingabeVon = (k, w, mehrere) => (!(k.eingabe || []).length ? "" : mehrere 
 
 /** Ein Feld, wie der Vertrag es nennt. */
 function Feld({ f, wert, setzen, wahl }) {
-  const p = { value: wert, onChange: (e) => setzen(e.target.value) };
+  const p = { className: "inp", value: wert, onChange: (e) => setzen(e.target.value) };
   return (
     <label>{tt(f.wort)}
       {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <input type="time" {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
@@ -122,7 +122,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])];
     return (
       <div className="loes-ganz" data-anker="loesen">
-        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <small>{namen.slice(0, 6).join(", ")}{namen.length > 6 ? ` +${namen.length - 6}` : ""}</small> : null}</p>
+        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <small>{namen.slice(0, 6).join(", ")}{namen.length > 6 ? ` +${namen.length - 6}` : ""}</small> : null}{fertig.hinweis ? <small data-loesen="hinweis">{fertig.hinweis}</small> : null}</p>
           {fertig.zurueck ? <button type="button" className="loes-weg" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div>
         {beweis ? <Beweis b={beweis} neu={() => beweisNeu(ort)} /> : null}
         {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
