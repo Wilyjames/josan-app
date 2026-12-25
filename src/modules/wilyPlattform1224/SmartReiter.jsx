@@ -65,7 +65,7 @@ function Offen({ id, children }) {
 /** La carte de nuit : la proposition, sa réponse, et tous ses pas quand on les demande (la ligne de « Plan senden », avec ses cases à décocher).
  *  Ce que la personne a décoché, et la phrase qu'on lui a rendue, valent pour CETTE proposition : une autre arrive, ils ne comptent plus. */
 /** Avant la ville : le dossier de la proposition, avec l'endroit où revenir. Clé éteinte, ou rien à emporter : false, et la ville s'ouvre comme avant. */
-const mitgeben = (packenRef, modus) => { const d = dossierAn() && packenRef && packenRef.current ? packenRef.current(modus, hoeheVon()) : null; return d ? dossierMerken(d, werJetzt()) || null : null; };
+const mitgeben = (packenRef, modus) => { const d = dossierAn() && packenRef && packenRef.current ? packenRef.current(modus, hoeheVon()) : null; return d ? dossierMerken(d, werJetzt()) : null; };   // → das Dossier für die Stadt, oder null
 const NICHTS = Object.freeze({ aus: new Set(), satz: "" });
 function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
   const { tt, kontext, tueren } = ctx, profil = profilVon(ctx), zu = useMemo(() => inhaltVon(karte), [karte]), [merk, setMerk] = useState(NICHTS), [laeuft, setLaeuft] = useState(false);
@@ -85,7 +85,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
   };
   const um = (id) => { const n = new Set(aus); if (n.has(id)) n.delete(id); else n.add(id); setMerk({ zu, aus: n, satz }); }, ansehen = { label: tt(auf ? "Schließen" : "Ansehen"), zeichen: "chevron", offen: auf, onClick: () => setAuf(!auf) };
   useEffect(() => { if (packenRef) packenRef.current = (modus, scroll) => planDossier(karte, { aus, um: karte.um, auf, scroll, modus }); return () => { if (packenRef) packenRef.current = null; }; }, [packenRef, karte, aus, auf]);
-  const inStadt = () => stadtTuer(ctx, { haus: "wochenplan" }, mitgeben(packenRef, "jetzt"));
+  const inStadt = () => { const d = mitgeben(packenRef, "jetzt"); return stadtTuer(ctx, d ? { dossier: d } : { haus: "wochenplan" }); };
   const neben = besser ? (stadt ? { label: tt("Im Zwilling ansehen"), onClick: inStadt } : ansehen)
     : karte.art === "ohne" ? { label: tt("Funktion im Wochenplan eintragen"), zeichen: "plan", onClick: () => geh({ view: "plan" }) }
       : karte.art === "bester" ? { label: tt("Zum Wochenplan"), zeichen: "plan", onClick: () => geh({ view: "plan" }) }
@@ -108,7 +108,7 @@ function Smart(ctx) {
   const um = (id) => setAuf((x) => (x === id ? null : id)), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
   const wurzel = useRef(null), da0 = !!nacht && nacht.art !== "laedt"; useEffect(() => (dossier && da0 ? zurHoehe(wurzel.current, dossier.zurueck.scroll) : undefined), [dossier, da0]);
   const entscheid = useMemo(() => (teile.entscheidungen && teile.entscheidungen.stand === "laedt" ? { stand: "laedt" } : karten.find((k) => k.id === "entscheidungen") || null), [teile.entscheidungen, karten]);
-  const mitDossier = dossierAn(), probeAuf = () => { if (!mitDossier) return stadtTuer(ctx); return stadtTuer(ctx, { modus: "simulation" }, mitgeben(packenRef, "simulation")); };
+  const mitDossier = dossierAn(), probeAuf = () => { if (!mitDossier) return stadtTuer(ctx); const d = mitgeben(packenRef, "simulation"); return stadtTuer(ctx, d ? { dossier: d } : { modus: "simulation" }); };
   const tore = TORE.filter((t) => wahr(() => t.da(profil))), gelernt = !!profil && wahr(einGedaechtnisAn);   // à chaque dessin : un droit peut arriver après l'écran (daten/rechtStand.js)
   // la pièce reçoit le résultat déjà calculé : `holen` / `lesen` sont ses propres portes (gardées stables, sinon elle relirait à chaque dessin)
   const N = teile.nacht && teile.nacht.wert, B = teile.bericht && teile.bericht.wert, holen = useMemo(() => () => Promise.resolve(N || null), [N]), lesen = useMemo(() => () => Promise.resolve(B ? B.roh : null), [B]);

@@ -1,10 +1,8 @@
 // ============================================================
 //  ZWILLING-SMART-2 · 25.12.2026 — LE DOSSIER PART DANS LA VILLE (clé zwilling:dossier_1225, lue par l'appelant).
-//  Smart, la Lage et Wily rangeaient le dossier dans la mémoire partagée, la ville attendait qu'on le lui remette (post.js#zielLegen) : personne ne le faisait. Ici les deux se rejoignent.
-//  Il emporte la Machbarkeit, la solution et la limite déjà calculées (zwillingFolgen/dossierRechnen.js, les mêmes que chez Wily). Le calcul tarde ou tombe : il part sans elles, la ville le dit.
+//  Smart, la Lage et Wily remettent le dossier à la ville (post.js#zielLegen). Il emporte la Machbarkeit, la solution et la limite déjà calculées (zwillingFolgen/dossierRechnen.js, les mêmes que chez Wily). Le calcul tarde ou tombe : il part sans elles, la ville le dit.
 // ============================================================
 import { fassungFuer } from "../../planspiel1215/host/fassungRecht1223.js";
-import { stadtOeffnen } from "./oeffnen.js";
 
 /** Le calcul ne retient jamais la porte plus longtemps. */
 export const WARTEN_MS = 1500;
@@ -26,5 +24,3 @@ export async function dossierVoll(d, wer, { rechnen = rechner, warten = WARTEN_M
     const m = machbarWorte(r.machbar); return { ...d, ...(r.dossier.loesungen.length ? { loesungen: r.dossier.loesungen } : {}), ...(r.dossier.frist ? { frist: r.dossier.frist } : {}), ...(m ? { machbar: m } : {}) };
   } catch (e) { console.warn("[dossier] ohne Prüfung in die Stadt", e && e.message); return d; } finally { clearTimeout(t); }
 }
-/** Ouvre la ville sur ce dossier ; elle ne le prend pas : sur sa maison, comme avant. false : rien ne s'est ouvert. */
-export const stadtMitDossier = (dossier, sonst = null, oeffnen = stadtOeffnen) => (!!dossier && oeffnen({ dossier })) || (!!sonst && oeffnen(sonst));

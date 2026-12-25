@@ -304,7 +304,7 @@
   "src/modules/einsatzsteuerung/components/SaatPanel.jsx:279 — updateWeek(i, …) prend l'index de `alleWeeks` ; en repli `[week]` (data.weeks absent) l'index vaut 0 et non `wi` : la purge filtrerait les blocs de la mauvaise semaine.",
   "src/modules/einsatzsteuerung/components/SaatPanel.jsx:122 — neuBi = week.blocks.length lu sur la prop avant la mutation d'updateWeek : si la semaine a reçu un bloc entre-temps, les Ist-Zeiten du semis (l.137) visent un autre Kasten.",
   "src/modules/einsatzsteuerung/components/SaatPanel.jsx:56 — le commentaire affirme que setQualis/setIst de l'hôte refusent une fonction de mise à jour, or src/legacy/App.jsx:1984 (setQualis) accepte `typeof v === \"function\"` : commentaire périmé, le correctif par relecture de ref pourrait être un updater.",
-  "src/modules/einsatzsteuerung/components/WochePruefen.jsx:33 — tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") : branches identiques.",
+  "src/modules/einsatzsteuerung/components/WochePruefen.jsx:42 — tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") : branches identiques.",
   "src/modules/einsatzsteuerung/ersatzListe.js:77 — `fuer` compte les remplacés par nom en minuscules alors que `leute` compte par maId : deux homonymes remplacés n'en font qu'un.",
   "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx:58 — onClick async sans try/catch (idem l.129) : un rejet de medizinVorab ou du calcul n'affiche rien et reste une promesse non gérée.",
   "src/modules/einsatzsteuerung/entferntMaId.js:15 — schalterAn importé de data/backendFlag.js alors qu'entferntWieder.js:23 et kastenFluss1121.js:12 lisent lib/schalterKarte.js : deux sources pour les interrupteurs read_from du même module (à vérifier si équivalentes)."

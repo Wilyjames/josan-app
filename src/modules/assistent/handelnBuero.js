@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { ausNebensatz } from "./ausNebensatz1225.js";
+import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -19,10 +19,10 @@ import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "..
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAGE_GESTEN, lageTueren } from "./voll1224/lageGesten.js"; import { NACHT_GESTEN, nachtTueren } from "./voll1224/zwillingNacht.js"; import { weitergeben, fragenStatt, PLAN_GESTE } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
-import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { VORNE1225_GESTEN, PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
-import { PERSONAL_GESTEN, PERSONAL_VOR, personalTueren } from "./voll1224/personal.js";
+import { PERSONAL_GESTEN, PERSONAL_VOR, personalTueren } from "./voll1224/personal.js"; import { GRUPPEN1225_GESTEN } from "./voll1224/gruppen1225.js";
 import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere, werFreiFrage } from "./voll1224/planOrdres.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
@@ -216,7 +216,7 @@ function planHand(s, welt) {
 }
 const planFremd = (titel, satz) => ({ titel, fehlt: [], lesart: { roh: satz }, buero: { id: "plan-fremd", satz, unklar: null, fremd: true }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
   auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: titel }], vorschau: [titel, VERLAUF] } });
-const planWas = (s) => (/\bleistungszeitr[aä]um/iu.test(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
+const planWas = (s) => (ersatzFragen(s) || /\bleistungszeitr[aä]um/iu.test(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
@@ -226,7 +226,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 const GESTEN = Object.freeze([
   ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
   ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
-  ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
+  ...VORNE1225_GESTEN, ...GRUPPEN1225_GESTEN, ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: mitQuelle("r_kraftstoff", belegLesen) },
   { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },
@@ -276,7 +276,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   if (hand) return planFremd(hand, satz);
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) {   // un ordre du plan chez qui ne l'écrit pas : Wily dit qui le fait et propose de le lui donner (S2 24.12 ; avant, un écran s'ouvrait sans un mot)
-      if (!PLAN_MIT_JA.has(was) || (was === "Ersatz suchen" && menue.includes("abwesenheiten"))) return null;   // une question du plan, ou la chaîne d'Ersatz qui s'ouvre chez les Abwesenheiten : le chemin d'hier
+      if (!PLAN_MIT_JA.has(was)) return null;   // une question du plan : le chemin d'hier
       return planFremd(was, satz);
     }
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
@@ -285,7 +285,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
-  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
+  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
   const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
   const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],

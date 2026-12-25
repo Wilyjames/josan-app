@@ -2,6 +2,7 @@
 import { personenImSatz } from "../handelnEmpfaenger.js";
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { txt, klein, homonym, maVon, sdVon, periodeLesen, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
+import { ohneFunktionen } from "./funktionsWorte.js";
 
 export const kurz = (l, n = 6) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und ${l.length - n} weitere` : l.join(" · "));
 export const spanne = (v) => (v.von === v.bis ? anzeigeTag(v.von) : `${anzeigeTag(v.von)} bis ${v.bis ? anzeigeTag(v.bis) : "offen"}`);
@@ -18,7 +19,7 @@ const KEIN_NAME = /^(?:kw|woche|heute|gestern|morgen|übermorgen|montag|dienstag
 /** Un mot à majuscule que l'app ne connaît ni comme personne ni comme lieu : il arrête l'ordre, sinon quelqu'un manquerait sans que personne ne le voie. */
 export function fremdesWort(rest, personen, { bekannt = [] } = {}) {
   const teile = [...personen.map((p) => p.name), ...bekannt].flatMap((n) => klein(n).split(/[^\p{L}\d]+/u)).filter(Boolean);
-  for (const m of txt(rest).replace(/^(?:bitte\s+)?\S+/iu, "").matchAll(/(?:^|[^\p{L}\d-])(\p{Lu}[\p{L}'’-]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !w.split("-").every((x) => teile.includes(x))) return m[1]; }
+  for (const m of ohneFunktionen(txt(rest).replace(/^(?:bitte\s+)?\S+/iu, "")).matchAll(/(?:^|[^\p{L}\d-])(\p{Lu}[\p{L}'’-]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !w.split("-").every((x) => teile.includes(x))) return m[1]; }
   return null;
 }
 

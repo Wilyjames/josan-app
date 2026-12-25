@@ -31,7 +31,7 @@ export function virtuellCode(namen) {
 }
 /** Rein : chaque chargement de l'app attend aussi la feuille. */
 export function laderUmschreiben(code, von) {
-  const re = /import\(\s*"(?:\.{1,2}\/)+legacy\/App\.jsx"\s*\)/g, n = (code.match(re) || []).length;
+  const re = /import\(\s*"\.{1,2}\/legacy\/App\.jsx"\s*\)/g, n = (code.match(re) || []).length;
   if (!n) throw new Error("css-datei-1223 : le chargement d'App.jsx est introuvable dans " + von);
   const r = path.posix.relative(path.posix.dirname(PFADE.racine + von), LADEN);
   return `import { mitAppStil as __mitAppStil } from ${JSON.stringify(r.startsWith(".") ? r : "./" + r)}; ` + code.replace(re, (t) => `__mitAppStil(${t})`);
