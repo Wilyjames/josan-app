@@ -12,19 +12,20 @@ import { ZielPlanHost } from "../ZielPlanHost.jsx";
 import { dreiPlaeneAnschliessen } from "./empfang.js";
 import "./dreiPlaeneStadt.css";
 
-export function DreiPlaeneBlatt({ offen = true, onZu, inhalt = <ZielPlanHost /> }) {
+export function DreiPlaeneBlatt({ offen = true, onZu, mitDossier = false, inhalt = <ZielPlanHost mitDossier={mitDossier} /> }) {
   const ref = useRef(null);
   useEffect(() => { const d = ref.current; if (!d) return; if (offen && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } else if (!offen && d.open && d.close) d.close(); }, [offen]);
   useEffect(() => { const d = ref.current; return () => { if (d && d.open && d.close) d.close(); }; }, []);
   const da = (q) => !!ref.current && !!ref.current.querySelector(q), zu = () => { if (!da("[data-ja]:disabled,[data-zurueck]:disabled")) onZu(da("[data-zurueck]")); };   // pendant une écriture : rien ne ferme
   return createPortal(
     <dialog ref={ref} className="zps-dialog" data-theme="dark" aria-label={tt("Ein Ziel, drei Pläne")} data-drei-plaene-stadt="" onCancel={(e) => { e.preventDefault(); zu(); }}>
-      <header className="zps-kopf"><p>{tt("Neue Baustelle: Plan A, B oder C")}</p><button type="button" className="v2e-knopf" data-klein="" data-zps-zu="" onClick={zu}>{tt("Schließen")}</button></header>
+      <header className="zps-kopf"><p>{tt(mitDossier ? "Offene Posten: Plan A, B oder C" : "Neue Baustelle: Plan A, B oder C")}</p><button type="button" className="v2e-knopf" data-klein="" data-zps-zu="" onClick={zu}>{tt("Schließen")}</button></header>
       <div className="zps-inhalt">{inhalt}</div>
     </dialog>, document.body);
 }
 export default function DreiPlaeneEmpfang() {
+  const [mitDossier, setDossier] = useState(false);
   const [stand, setStand] = useState("");   // "" : rien · "auf" · "gemerkt" : fermée, mais un plan vient d'être écrit et son « Rückgängig » reste au même endroit
-  useEffect(() => dreiPlaeneAnschliessen(() => setStand("auf")), []);
-  return stand ? <DreiPlaeneBlatt offen={stand === "auf"} onZu={(merken) => setStand(merken ? "gemerkt" : "")} /> : null;
+  useEffect(() => dreiPlaeneAnschliessen((d) => { setStand((s) => { if (!s) setDossier(d === true); return "auf"; }); }), []);   // un « Rückgängig » qui attend garde sa feuille
+  return stand ? <DreiPlaeneBlatt mitDossier={mitDossier} offen={stand === "auf"} onZu={(merken) => setStand(merken ? "gemerkt" : "")} /> : null;
 }

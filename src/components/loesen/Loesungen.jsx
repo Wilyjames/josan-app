@@ -13,7 +13,8 @@ import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehm
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
-import DatumFeld from "../DatumFeld.jsx";
+import DatumFeld from "../DatumFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
+import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
 import Beweis from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
@@ -34,7 +35,7 @@ function Feld({ f, wert, setzen, wahl }) {
   return (
     <label>{tt(f.wort)}
       {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <input type="time" {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
-        : f.art === "wahl" ? <select {...p} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</select>
+        : f.art === "wahl" ? <JosanWahl {...p} className="inp" aria-label={tt(f.wort)} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</JosanWahl>
           : <textarea rows={2} {...p} />}
     </label>
   );
@@ -88,16 +89,16 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 }
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null });
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
   // Wie in der Stadt (planspielFassung/loesen/empfang.js) : erst die Knöpfe, dann lesen, was hier wirklich geht ; ein Knopf, der gleich nein sagt, fällt weg. Eine Zeile einer Liste (`klein`) liest nichts : dort sagt der Druck, was fehlt.
   useEffect(() => {
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
-    if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
+    if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}).finally(() => { if (da) setGerechnet((n) => n + 1); }); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
     return () => { da = false; };
-  }, [klein, ursache, dinge, wer.drole, tueren]);
+  }, [klein, ursache, dinge, wer.drole, tueren, runde]);
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
@@ -138,7 +139,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-beweis={wieder ? "offen" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
       <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt("Mehr")}</button> : null}{vorn ? null : neben}</div>
-      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : <p className="loes-w">{haupt.wirkung}</p>}
+      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} wirkung={haupt.wirkung} /> : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
     </div>

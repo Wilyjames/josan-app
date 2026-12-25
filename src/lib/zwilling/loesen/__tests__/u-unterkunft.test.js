@@ -27,4 +27,9 @@ describe("Der Zwilling löst · das leere Haus", () => {
     await meldungLesen("termin", [tank, ...haeuser], { H: { tanken: async () => [{ id: "a-8" }] } }); const k = knoepfeFuer("termin", [tank, ...haeuser], { drole: "chefin" }).knoepfe;
     expect(k.slice(0, 2).map((x) => [x.id, x.n, x.haupt])).toEqual([["leer-kuendigen", 3, true], ["leer-fragen", 3, false]]); expect(k.filter((x) => x.haupt)).toHaveLength(1); expect(k.map((x) => x.id)).toContain("ja-tankgeld-freigeben");
   });
+  it("viele verschiedene Meldungen : oben höchstens sechs Knöpfe, auf der Zeile bleiben alle", async () => {
+    const A = "voraus:assistent:", haus = { id: `${A}unterkunft_leerstand:unterkunft:${kurzHash("unterkunft:h-1")}` }, tank = { id: `${A}kraftstoff:anfrage:${kurzHash("a-8")}` }, lv = { id: `${A}lv_waechter:los:${kurzHash("p:l")}:ursache` }, mn = { id: `${A}statistik:entscheidung:${kurzHash("e")}`, name: "Maßnahme fällig · Ort · Vorgeschlagen" }, l = [haus, tank, lv, mn], C = { drole: "chefin" };
+    await meldungLesen("termin", l, { H: { tanken: async () => [{ id: "a-8" }], projekte: async () => [{ id: "p", lose: [{ id: "l" }] }] } }); const r = knoepfeFuer("termin", l, C); expect(r.knoepfe.length).toBeLessThanOrEqual(6); expect(r.knoepfe.filter((x) => x.haupt)).toHaveLength(1);
+    expect(r.zeilen[haus.id].map((x) => x.id)).toEqual(expect.arrayContaining(["leer-kuendigen", "leer-fragen", "leer-mietende"])); expect(r.zeilen[mn.id][0].id).toBe("massnahme-annehmen"); expect(knoepfeFuer("termin", [haus], C).knoepfe.map((x) => x.id)).toContain("leer-mietende");
+  });
 });

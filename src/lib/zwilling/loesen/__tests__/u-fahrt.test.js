@@ -24,7 +24,7 @@ describe("Der Zwilling löst · Fahrgemeinschaft", () => {
   });
   it("Auto : nur eines mit TÜV, das an dem Tag keine andere Fahrt hat ; ein Auto ohne TÜV kommt nicht zurück", async () => {
     expect((await TUEREN.faAutoWahl({ dinge: ["fahrgemeinschaft:f1"] }, wer)).map((x) => x[0])).toEqual(["z2"]); const r = await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z2" }, wer);
-    expect(r.getan).toEqual(["fahrgemeinschaft:f1"]); expect(rufe[0]).toMatchObject(["fahrtWagenSetzen", { id: "f1", fahrzeugId: "z2", vorher: { fahrzeugId: "z1" } }]); expect(r.zurueck).toBeNull(); expect((await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z3" }, wer)).getan).toEqual([]);
+    expect(r.getan).toEqual(["fahrgemeinschaft:f1"]); expect(rufe[0]).toMatchObject(["fahrtWagenSetzen", { id: "f1", fahrzeugId: "z2", vorher: { fahrzeugId: "z1" } }]); expect(r.zurueck).toBeNull(); expect(r.hinweis).toContain("darf an dem Tag nicht fahren"); expect((await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z3" }, wer)).getan).toEqual([]);
   });
   it("Zusage : nur wer noch nicht geantwortet hat ; eintragen und zurück", async () => {
     expect(await TUEREN.faZusageKann({ dinge: ["fahrgemeinschaft:f1", "fahrgemeinschaft:f2"] }, wer)).toEqual(["fahrgemeinschaft:f1"]); const e = await TUEREN.faZusageErinnern({ dinge: ["fahrgemeinschaft:f1"] }, wer); expect(e.namen).toEqual(["Bo"]); expect(rufe[0][1].an).toBe("ma:b"); expect((await TUEREN.faZurueck(e.zurueck.args, wer)).getan).toEqual(["fahrgemeinschaft:f1"]);

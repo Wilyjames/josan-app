@@ -28,6 +28,11 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { funktionsCode } from "../../lib/funktionen.js";
 import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "./zwillingWocheSchalter.js"; import { paarAn, wocheGemeinsam } from "../../lib/zwilling/paar1215.js"; import { homonymeAn, personenRegister, ZUORDNUNG_UNKLAR } from "../../lib/zwilling/homonyme1222.js";
 
+import { schalterAn } from "../../lib/schalterKarte.js"; import { ANTWORT, dossierMachbarkeit } from "../../lib/zwilling/dossierMachbarkeit1225.js";
+
+/** 25.12.2026 (zwilling:dossier_1225) : le dossier de Smart, la ville et « Diese Woche prüfen » donnent la même réponse, par la même fonction ; qui n'a ni la fonction ni un titre n'est plus « zu bestätigen ». AUS : le calcul d'hier. */
+const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === true; } catch { return false; } };
+
 /** L'interrupteur : read_from["smart.zwilling_woche"] = "an" (zwillingWocheSchalter.js). */
 export { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn };
 
@@ -100,14 +105,13 @@ export function offenePosten(week) {
 }
 
 /** Les sources du Zwilling, telles que `machbarkeit` les attend. */
-const zwilling = (q, auftrag) => machbarkeit({
-  auftrag,
+const zwilling = (q, auftrag) => machbarkeit({ auftrag, ...zwillingQuellen(q), material: null, unterkuenfte: null, preise: null });
+const zwillingQuellen = (q) => ({
   weeks: Array.isArray(q.weeks) ? q.weeks : null,
   sd: q.sd && Array.isArray(q.sd.mitarbeiter) ? q.sd : null,
   verf: q.verf && typeof q.verf === "object" ? q.verf : null,
   antraege: Array.isArray(q.antraege) ? q.antraege : null,
   dokumente: q.dokumente && typeof q.dokumente === "object" ? q.dokumente : null,
-  material: null, unterkuenfte: null, preise: null,
   jetzt: q.jetzt || null,
 });
 
@@ -125,6 +129,7 @@ export function wochePruefen(q = {}) {
     return { gelesen: false, posten: null, luecken: null, zeilen: null, schreibt: false };
   }
   const weeks = Array.isArray(o.weeks) ? o.weeks : [o.week];
+  if (dossierAn()) return wocheAlsDossier(o, posten, weeks);
   const zeilen = [];
   for (const p of posten) {
     const r = zwilling({ ...o, weeks }, {
@@ -152,6 +157,21 @@ export function wochePruefen(q = {}) {
     ohneFunktion: schichtenOhneFunktion(o.week).map((s) => ({ block: s.bi, baustelle: s.baustelle, iso: s.datum, tag: s.d, uhrzeit: s.uhrzeit })),
   };
 }
+
+const STAND_AUS = { [ANTWORT.GESPERRT]: ZEILEN_STAND.LUECKE, [ANTWORT.UNGEPRUEFT]: ZEILEN_STAND.NICHT_BEURTEILBAR, [ANTWORT.BEDINGUNG]: ZEILEN_STAND.ZU_BESTAETIGEN, [ANTWORT.BEREIT]: ZEILEN_STAND.GEDECKT };
+/** Les mêmes lignes qu'hier, remplies par la fonction du dossier (lib/zwilling/dossierMachbarkeit1225.js). */
+function wocheAlsDossier(o, posten, weeks) {
+  const id = (p) => `${o.week.tag}|${p.block}|${p.tag}`, q = zwillingQuellen(o), tag = String(o.week.tag), alle = weeks.some((w) => w && String(w.tag) === tag) ? weeks.map((w) => (w && String(w.tag) === tag ? o.week : w)) : [...weeks, o.week], r = dossierMachbarkeit({ ...q, weeks: alle, schichten: posten.map((p) => ({ id: id(p), weekTag: o.week.tag, block: p.block, tag: p.tag })), mitHilfe: false }), zeilen = [];
+  for (const p of posten) for (const f of p.offen) {
+    const s = r.je[id(p)] || {}, x = (s.posten || []).find((y) => y.code === f.code), gesamt = (p.funktionen.find((y) => y.code === f.code) || {}).anzahl || f.anzahl;
+    zeilen.push({ block: p.block, baustelle: p.baustelle, iso: p.iso, tag: p.tag, code: f.code, label: x ? x.label : f.code, benoetigt: gesamt, offen: f.anzahl, fehlt: x ? x.fehlt : null, status: x ? STAND_AUS[x.antwort] : ZEILEN_STAND.NICHT_BEURTEILBAR, mobilisierbar: x ? x.frei : null, zuBestaetigen: x ? x.zuBestaetigen : null,
+      vorbehalt: quellenFehlend(q), ...(x ? { uhrzeit: p.uhrzeit, konflikt: x.konflikt } : {}) });
+  }
+  return { gelesen: true, fehlen: zeilen.reduce((a, z) => a + (z.fehlt || 0), 0), posten: posten.reduce((s, p) => s + p.offen.reduce((t, f) => t + f.anzahl, 0), 0), luecken: zeilen.filter((z) => z.status === ZEILEN_STAND.LUECKE).length, zeilen, schreibt: false,
+    ohneFunktion: schichtenOhneFunktion(o.week).map((s) => ({ block: s.bi, baustelle: s.baustelle, iso: s.datum, tag: s.d, uhrzeit: s.uhrzeit })) };
+}
+/** Les juges qui n'ont pas été lus, sous leur clé (comme `vorbehalt` du juge). */
+const quellenFehlend = (q) => { const D = q.dokumente || {}; return [["antraege", q.antraege], ["schulungen", Array.isArray(D.schulungen)], ["maDokumente", Array.isArray(D.maDokumente) && Array.isArray(D.dokumentTypen)], ["qualis", Array.isArray(D.qualis)]].filter(([, da]) => !da).map(([k]) => k); };
 
 /** fix:homonyme_1222 : le verdict de la personne désignée par son id. Sans id, le nom ne vaut que si UNE personne le porte ;
  *  sinon rien n'est jugé à sa place : « à confirmer ». */
