@@ -13,7 +13,7 @@ import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 import { gleich, schritt, wertText, GRUND_MAX } from "../../planspiel1215/host/einstellen/einfach1222/lage.js";
 import { useLage } from "../../planspiel1215/host/einstellen/einfach1222/useLage.js";
 import { ANSICHTEN, LOHN, TEILE, THEMEN, filtern, standardText, standardVon, wirktText, zahlLesen, zeilenBauen } from "./themen1225.js";
-import { EINGESTELLT, quelleBauen, wertRegler } from "./laden1225.js";
+import { EINGESTELLT, quelleBauen, wertRegler } from "./laden1225.js"; import { gemessenText, spurText } from "./gemessen1225.js"; import { einstellungAbonnieren } from "../leitstand/einstellungSofort1225.js";
 import "./einstellungen1225.css";
 
 const zahlText = (w) => (typeof w === "number" ? String(w).replace(".", ",") : "");
@@ -96,7 +96,13 @@ function Danach({ lage, r, Z, nurLesen, gesagt = "" }) {
 }
 const hatNeu = (Z, id) => Object.prototype.hasOwnProperty.call(Z.entwurf, id);
 
-function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt }) {
+/** Ce que la valeur vaut (mesurée sur combien de cas, ou pas encore) et qui l'a changée en dernier ; pas lu : rien. */
+function Beleg({ r, beleg }) {
+  const g = gemessenText(r, beleg.messung), s = spurText(beleg.spuren && beleg.spuren.get(r.id));
+  return <>{g ? <small data-ez-gemessen="">{tt(g)}</small> : null}{s ? <small data-ez-spur="">{tt(s)}</small> : null}</>;
+}
+
+function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt, beleg }) {
   if (z.betrieb) {
     const b = z.betrieb;
     return (
@@ -110,7 +116,7 @@ function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt }) {
     const v = lage.nach(`verteilung.${z.aufgabe}`), a = lage.nach(`autonomie.${z.aufgabe}`); if (!v && !a) return null;
     return (
       <li className="ez-zeile ez-aufgabe" data-ez={z.id} data-neu={(v && hatNeu(Z, v.id)) || (a && hatNeu(Z, a.id)) || undefined}>
-        <div className="ez-text"><h5>{tt(z.name)}</h5>{v ? <small>{tt("Bekommt")}: {tt(standardText(v))}</small> : null}</div>
+        <div className="ez-text"><h5>{tt(z.name)}</h5>{v ? <small>{tt("Bekommt")}: {tt(standardText(v))}</small> : null}{a ? <Beleg r={a} beleg={beleg} /> : null}</div>
         <div className="ez-hand">{v ? <Steller lage={lage} r={v} Z={Z} nurLesen={nurLesen} /> : null}{a ? <Steller lage={lage} r={a} Z={Z} nurLesen={nurLesen} /> : null}</div>
         {[v, a].filter((r) => r && (hatNeu(Z, r.id) || Z.fehler[r.id])).map((r) => <Danach key={r.id} lage={lage} r={r} Z={Z} nurLesen={nurLesen} />)}
       </li>
@@ -119,7 +125,7 @@ function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt }) {
   const r = z.regler, w = wirktText(r);
   return (
     <li className="ez-zeile" data-ez={r.id} data-neu={hatNeu(Z, r.id) || undefined}>
-      <div className="ez-text"><h5>{tt(z.name)}</h5><p>{z.ablauf ? `${tt(z.ablauf)}. ` : ""}{tt(r.satz)}</p><small>{[tt(standardText(r)), w].filter(Boolean).join(" · ")}</small></div>
+      <div className="ez-text"><h5>{tt(z.name)}</h5><p>{z.ablauf ? `${tt(z.ablauf)}. ` : ""}{tt(r.satz)}</p><small>{[tt(standardText(r)), w].filter(Boolean).join(" · ")}</small><Beleg r={r} beleg={beleg} /></div>
       <div className="ez-hand"><Steller lage={lage} r={r} Z={Z} nurLesen={nurLesen} /></div>
       <Danach lage={lage} r={r} Z={Z} nurLesen={nurLesen} gesagt={gesagt} />
     </li>
@@ -159,6 +165,7 @@ export function EinstellungenSicht({ quelle, nr = 0, standard = null, nurLesen =
   const zahl = (a) => filtern(zeilen, { ansicht: a, neu }).length, jeThema = THEMEN.map((_, i) => zeilen.filter((z) => z.thema === i).length);
   const wahl = (i) => { setSuch(""); setAnsicht(""); setThema(i); const e = oben.current; if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: "start" }); };
   const themen = THEMEN.map((t, i) => ({ ...t, i, liste: sicht.filter((z) => z.thema === i) })).filter((t) => t.liste.length);
+  const beleg = { messung: quelle.messung ? quelle.messung() : null, spuren: quelle.spuren ? quelle.spuren() : null };
   const fehlt = [...kat.nichtGelesen.map((x) => x.text), ...(quelle.betriebFehlt() ? ["Betriebswerte: nicht gelesen"] : [])];
   return (
     <div className="ez" ref={oben} data-anker="zwilling.einstellungen">
@@ -178,8 +185,8 @@ export function EinstellungenSicht({ quelle, nr = 0, standard = null, nurLesen =
         {betrieb || quelle.betriebFehlt() ? null : <p className="ez-hinweis" role="status">{tt("Die Betriebswerte werden gelesen …")}</p>}
         {themen.length ? null : <p className="ez-hinweis" role="status">{tt(such.trim() ? "Dazu gibt es keine Einstellung. Versuche ein anderes Wort." : ansicht === "neu" ? "Du hast noch nichts geändert." : ansicht === "leer" ? "Jede Einstellung hat einen Wert." : "Hier ist noch nichts eingestellt.")}</p>}
         {themen.map((t) => (
-          <div key={t.name} className="ez-thema"><h3>{tt(t.name)}{t.i === LOHN ? <span>{tt("nur ansehen")}</span> : null}</h3>
-            {TEILE.map(([name], k) => { const l = t.liste.filter((z) => z.teil === k); return l.length ? <Teil key={`${t.i}.${k}.${such}.${ansicht}`} name={name} liste={l} vorn={k === 5 ? AUFGABEN_VORN : Infinity} lage={lage} Z={Z} nurLesen={nurLesen} zeigen={zeigen} /> : null; })}
+          <div key={t.name} className="ez-thema"><h3>{tt(t.name)}{t.i === LOHN && !t.liste.some((z) => z.regler && !z.regler.fest) ? <span>{tt("nur ansehen")}</span> : null}</h3>
+            {TEILE.map(([name], k) => { const l = t.liste.filter((z) => z.teil === k); return l.length ? <Teil key={`${t.i}.${k}.${such}.${ansicht}`} name={name} liste={l} vorn={k === 5 ? AUFGABEN_VORN : Infinity} lage={lage} Z={Z} nurLesen={nurLesen} zeigen={zeigen} beleg={beleg} /> : null; })}
           </div>
         ))}
       </div>
@@ -199,7 +206,8 @@ export default function EinstellungenThemen({ nurLesen = false, gespeichert = ()
     quelleBauen({ profil: profilEcht(), standard: { stand: () => stRef.current, speichern: standardSpeichern }, geaendert: () => { if (lebt) setNr((n) => n + 1); } }).catch(() => ({ fehler: true })).then((x) => {
       if (!lebt) { if (x.ab) x.ab(); return; }
       q = x; setQuelle(x); if (x.fehler) return;
-      ab = zwillingEchtzeit(() => { if (!document.hidden && !Object.keys(q.lage.stand().entwurf).length) q.neu(); }, { an: () => true });
+      const nachlesen = () => { if (!document.hidden && !Object.keys(q.lage.stand().entwurf).length) q.neu(); }, a1 = zwillingEchtzeit(nachlesen, { an: () => true }), a2 = einstellungAbonnieren(nachlesen);   // a2 : jede Einstellung, auch Stufen und Betriebswerte, auf einem anderen Gerät geändert
+      ab = () => { a1(); a2(); };
     });
     window.addEventListener(EINGESTELLT, hoert);
     return () => { lebt = false; ab(); window.removeEventListener(EINGESTELLT, hoert); if (q && q.ab) q.ab(); };

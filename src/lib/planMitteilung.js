@@ -14,7 +14,7 @@
 //     l'efface jamais (règle du dépôt : on archive, on ne supprime pas) ;
 //   · un message lu par le MA, un message sans `planTag` (tous ceux d'avant),
 //     tout autre sujet : intouchés.
-//  Branchement (2 lignes dans planSenden.js, fichier de ma-erreichbarkeit) :
+//  Branché le 25.12.2026 par lib/planErsetzt1225.js (clé planung:plan_ersetzt_ungelesen_1225 ; le remplacé reste dans le nouveau). Idée du 06.11. :
 //  `planTag: week.tag` dans l'objet poussé, et `setMsgs((p) => planMitteilungenEinfuegen(p, add).liste)`.
 //  Banc : src/__tests__/lenteur-0611/l5a-plan-ersetzt.test.js
 // ============================================================

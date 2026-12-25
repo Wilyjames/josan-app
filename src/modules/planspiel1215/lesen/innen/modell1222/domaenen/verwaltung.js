@@ -3,7 +3,7 @@
 // Sources : verwaltung { typen, dokumente } (sans Personalakte, sans type médical), personen [{ id, name, eintritt, austritt }] (dates seules).
 import { txt, liste, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
-import { funktionsCode, funktionsName } from "../../../../../../lib/funktionen.js";
+import { nachweisTage, NACHWEIS_STANDARD } from "../../../../../../lib/warnFristen1225.js"; import { funktionsCode, funktionsName } from "../../../../../../lib/funktionen.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -19,7 +19,6 @@ export const AUSGANG = Object.freeze({ name: "Wochenplan", domaene: "wochenplan"
 /** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
 export const INHALT_ORT = Object.freeze([[/eintritt|austritt|einstell|einlad|konto|zugang|stammdat|unvollst/i, "empfang"], [/abgelaufen|blockiert/i, "abgelaufen"], [/ablauf|l[äa]uft|frist|unterweis|f[äa]llig|mahn/i, "bald"], [/pr[üu]f|eingereicht|auff[äa]llig|unklar/i, "ungeprueft"], [/./, "gueltig"]]);
 const GESPERRT = /medizin|gesundheit|krank|arzt|befund|\bau\b|attest|impf|lohn|gehalt|vorschuss|pf[äa]nd|steuer|sozialvers|bank/i;
-const WARN_TAGE = 30;
 export const Q_DOK = "dok-q-";   // = lib/befaehigungen.js#Q_DOK_PRAEFIX (comparé au banc)
 
 const code = (f) => funktionsCode(f) || txt(f).toUpperCase(), zahl = (n) => (n === 1 ? "1 Schicht" : `${n} Schichten`);
@@ -40,7 +39,7 @@ function dokument(k, d, typ) {
   const ablauf = isoTag(d.ablaufAm) || null, n = tageBis(k.tag, ablauf), wer = k.wer(d.mitarbeiterId);
   const ungueltig = d.status === "ungueltig", unklar = d.status !== "geprueft";
   const aus = n != null && n < 0, woche = !aus && ablauf && k.woche && ablauf <= k.woche.bis;
-  const stufe = aus || ungueltig ? "abgelaufen" : woche ? "woche" : n != null && n <= WARN_TAGE ? "bald" : unklar ? "ungeprueft" : "gueltig";
+  const stufe = aus || ungueltig ? "abgelaufen" : woche ? "woche" : n != null && n <= nachweisTage() ? "bald" : unklar ? "ungeprueft" : "gueltig";
   const S = schichtenVon(k, d.mitarbeiterId, { ab: aus || ungueltig || !ablauf ? k.tag : null });
   // les Schichten que l'échéance touche : celles d'après le dernier jour valable
   const betroffen = S && stufe !== "gueltig" && stufe !== "ungeprueft" ? S.filter((s) => aus || ungueltig || s.datum > ablauf) : null;
@@ -99,5 +98,5 @@ export function modell(ein = {}) {
   // un Nachweis déjà repris dans les Dokumente (id « dok-q-… ») est montré là, pas deux fois
   const da = new Set(liste(V && V.dokumente).map((d) => txt(d && d.id)));
   objekte.push(...belegObjekte(k, { neu: "ungeprueft", pruefung: "ungeprueft", fertig: "gueltig" }, { nimm: (z) => !da.has(`${Q_DOK}${txt(z.schluessel)}`) }));
-  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, leer: "verwaltung", ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
+  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: nachweisTage() === NACHWEIS_STANDARD ? STUFEN : STUFEN.map((s) => (s.id === "bald" ? { ...s, name: `Läuft in den nächsten ${nachweisTage()} Tagen ab` } : s)), leer: "verwaltung", ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }

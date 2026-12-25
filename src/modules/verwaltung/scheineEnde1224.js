@@ -2,7 +2,7 @@
 // parce que la Lage ne regarde que les Schichten déjà planifiées. Ici la date du papier suffit, plan ou pas. Lu par ScheineEnde.jsx (Lage, Tagesübersicht, Mein Überblick) et par Wily.
 // La règle est celle de la Verwaltung (laeuftAbListe : un exemplaire plus long et geprüft couvre). Jamais un papier médical.
 import { laeuftAbListe, dokumentPruefung } from "./logic.js";
-import { schonAngefordert } from "./anforderungSammeln.js";
+import { nachweisTage } from "../../lib/warnFristen1225.js"; import { schonAngefordert } from "./anforderungSammeln.js";
 
 export const SCHEIN_KATEGORIEN = Object.freeze(["schein", "pruefung"]);
 export const VORLAUF_TAGE = 30, NACHLAUF_TAGE = 14;
@@ -35,7 +35,7 @@ export const nachSorte = (l) => [...l.reduce((m, x) => m.set(x.typ, [...(m.get(x
 
 /** Ce que la ligne montre ; `null` : rien ne finit. `schichten` : [{ maId, name, datum }] ; `glocken` : les demandes ouvertes, ou null (pas lues). */
 export function scheineEnde({ maDokumente, dokumentTypen, mitarbeiter, schichten = [], glocken = null, heute, plus, jetzt = new Date() }) {
-  const l = scheineZwischen({ maDokumente, dokumentTypen, mitarbeiter, jetzt, von: plus(heute, -NACHLAUF_TAGE), bis: plus(heute, VORLAUF_TAGE) }); if (!l.length) return null;
+  const l = scheineZwischen({ maDokumente, dokumentTypen, mitarbeiter, jetzt, von: plus(heute, -NACHLAUF_TAGE), bis: plus(heute, nachweisTage(VORLAUF_TAGE)) }); if (!l.length) return null;
   const ab = plus(heute, 7), ids = new Set(l.map((x) => x.maId)), namen = new Map(l.map((x) => [x.name, x.maId])), dran = new Set();
   for (const s of L(schichten)) { const id = s && (txt(s.maId) || namen.get(txt(s.name))); if (id && ids.has(id) && s.datum >= heute && s.datum < ab) dran.add(id); }
   const da = glocken ? schonAngefordert(glocken) : null, fehlt = l.filter((x) => !x.wartet), offen = da ? fehlt.filter((x) => !da.has(`${x.maId}:${x.typId}`)) : fehlt;

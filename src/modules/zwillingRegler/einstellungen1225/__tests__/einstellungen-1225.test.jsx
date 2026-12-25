@@ -33,10 +33,12 @@ describe("Einstellungen nach Themen", () => {
     expect(thema("wert.nacht")).toBe("Unterkunft");
     expect(thema("aufgabe.z1")).toBe("Planung und Schichten");
   });
-  it("le Lohn est ensemble et reste à regarder", () => {
-    const l = alle().filter((z) => z.regler && z.regler.fest);
+  it("le Lohn est ensemble : ses Fristen et objectifs se règlent, qui voit la paie reste fermé", () => {
+    const l = alle().filter((z) => z.regler && z.regler.lohn);
     expect(l.length).toBeGreaterThan(5);
     expect(l.every((z) => z.thema === LOHN)).toBe(true);
+    expect(alle().filter((z) => z.regler && z.regler.fest && z.thema !== LOHN)).toEqual([]);
+    expect(l.filter((z) => !z.regler.fest).length).toBeGreaterThan(2);
   });
   it("d'où vient la valeur : Standard, Von der Leitung avec le standard, In der App leer", () => {
     const k = kat(), t = (id) => standardText(REGLER.reglerNach(k, id));

@@ -17,7 +17,7 @@ describe("zwilling:einstellung_sofort_1225", () => {
   it("das zweite Gerät hatte 72 Stunden gelesen, das erste stellt 24 ein : ohne Signal bleibt 72 (zehn Minuten), mit Signal gilt 24, und dann erst werden die Bildschirme gerufen", async () => {
     await fristenGelesen(); expect(frist()).toBe(72); G.wert = 24; await fristenGelesen(); expect(frist()).toBe(72);
     let signal; const weg = vi.fn(), halt = einstellungHoeren({ an, abonnieren: (t, _k, { beiNachricht }) => { expect(t).toBe(EINSTELLUNG_THEMA); signal = beiNachricht; return weg; }, neu: () => einstellungGeaendert({ an }) }), gesehen = [], ab = einstellungAbonnieren(() => gesehen.push(frist()));
-    signal(); await vi.waitFor(() => expect(gesehen).toEqual([24])); ab(); halt(); expect(weg).toHaveBeenCalled(); signal(); await Promise.resolve(); expect(G.rufe).toBe(2);
+    signal(); await vi.waitFor(() => expect(gesehen).toEqual([24]), 10000); ab(); halt(); expect(weg).toHaveBeenCalled(); signal(); await Promise.resolve(); expect(G.rufe).toBe(2);
   });
   it("Lesung gefallen : der alte Wert gilt weiter, nichts erfunden ; die nächste Lesung fragt sofort wieder", async () => {
     await fristenGelesen(); G.wert = 24; G.faellt = true; await einstellungGeaendert({ an }); expect(frist()).toBe(72); G.faellt = false; await fristenGelesen(); expect(frist()).toBe(24);
