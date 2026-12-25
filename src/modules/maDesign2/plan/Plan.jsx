@@ -471,7 +471,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           {/* La ligne LN de la carte (comme la carte de MaPlan, data-testid « mc-ln-nachweis ») : jour même ou
               passé, Schicht planifiée, et seulement pour qui dépose (pas de Sakra ou soi-même Sakra). Hors du
               bouton de la carte (pas de bouton dans un bouton). Aucun <div> dedans (banc coquille-app-schichtkarte). */}
-          <div className="mx-sc-a" data-testid="mc-ln-nachweis">
+          <div className="mx-sc-a" data-testid="mc-ln-nachweis" data-ln={lnKey(week.tag, e.block, d)}>
             <span className="mx-quiet mx-q-voll">{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
               {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={lnKey(week.tag, e.block, d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : tt("fehlt")}
