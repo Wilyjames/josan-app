@@ -60,7 +60,7 @@ Sätze: 1590, richtig: 1539, falsch: 51. Nicht aus dem Code lesbar: 96.
 | fg_angaben | Setz den Treffpunkt nach Bahnhof Muster am 18.12.2026 auf Bahnhof | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | master, chefin, einsatzleiter | Tafel |
 | uk_auszug | Max Muster zieht am 18.12.2026 aus | antwortet: „Das habe ich. / Auf welche Baustelle soll Max Muster?“ | master, chefin, einsatzleiter, verwaltung | Tafel |
 
-## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 4 (quatre lignes réparées, K7 2f87ab0f7fb ; « Nachweis » sans date : Wily demande la date)
+## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 4 (quatre lignes réparées, K7 14f653783c9 ; « Nachweis » sans date : Wily demande la date)
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
