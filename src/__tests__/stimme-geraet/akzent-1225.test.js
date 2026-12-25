@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { hausListe } from "../../lib/stimme/hausSprache.js";
 import { grobKlang, hausSatz, klangAbstand } from "../../lib/stimme/hausSatz.js";
 import { AKZENT_SCHALTER, GERAET_SCHALTER, HAUS_SCHALTER, PAUSE_MS, PAUSE_OFFEN_MS, abLetzterPause, akzentAn, angehoben, diktierenGeraet, offenesEnde } from "../../modules/assistent/stimmeGeraet.js";
+import { namenDavor } from "../../modules/assistent/namenDavor.js";
 import { STIMME_KEY } from "../../modules/assistent/stimme.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 
@@ -34,6 +35,23 @@ describe("ein ganzer Satz des Hauses", () => {
     expect(sag("streiche linus tann reich morgen", "eine linus danach morgen")).toBe(null);
   });
   it("ein Wort, das beide Ohren hörten, bleibt", () => { expect(sag("wie lange arbeite ich heute noch bitte", "wie lange arbeite ich heute noch bitte")).toBe(null); });
+  it("der ganze Satz, der am ähnlichsten klingt : « gern » ist « krank », « vera du » ist « wer hat »", () => {
+    expect(sag("wer ist diese woche gestern", "wer ist diese woche gern")).toBe("wer ist diese woche krank");
+    expect(sag("wer vertritt no nächste gestempelt", "vera du noch nicht gestempelte")).toMatch(/^wer hat (heute )?noch nicht gestempelt$/);
+  });
+  it("eine gehörte Zahl oder Zeit geht dabei nicht verloren, und worin beide Ohren einig sind, bleibt", () => {
+    const zahl = "zeig mir die leistungsnachweise von kalenderwoche einundfünfzig"; expect(sag(zahl, zahl) || zahl).toBe(zahl);
+    for (const t of ["welche leistungsnachweise soll ich heute prüfen", "wann bekomme ich mein geld"]) expect(sag(t, t) || t).toBe(t);
+  });
+  it("nur wahrscheinlich : es wird gefragt ; klar : nicht ; ein Befehl zeigt ohnehin seine Karte", () => {
+    const f = (a, b) => P(satz(a), satz(b)); expect(f("wer ist diese woche gestern", "wer ist diese woche kommt").frage).toBe(true); expect(f("welche fahrzeuge sind morgen frei", "welche vorsorge sind morgen frei").frage).toBe(false);
+    const echt = (l) => l.map(([word, start, end]) => ({ word, conf: 0.9, start, end }));   // die Zeiten aus dem Lauf : « gestempelt », gehört als « fisch stinkt »
+    expect(P(echt([["wer", 0.18, 0.51], ["hat", 0.51, 0.63], ["heute", 0.63, 0.84], ["noch", 0.84, 1.02], ["nicht", 1.02, 1.35], ["gestempelt", 1.38, 2.16]]), echt([["vera", 0.18, 0.57], ["du", 0.57, 0.72], ["denn", 0.72, 0.87], ["noch", 0.87, 1.02], ["nie", 1.02, 1.17], ["stücke", 1.17, 1.53], ["fisch", 1.53, 1.74], ["stinkt", 1.74, 2.16]])).frage).toBe(true); expect(f("plane linus tann reich am montag ein", "blonde linus danach am montag eine")?.frage).not.toBe(true);
+  });
+  it("zwei Lesarten : zwei Knöpfe, nichts wird gewählt", () => {
+    const r = namenDavor("Wer ist heute krank", { gleich: { meinst: ["Wer ist heute krank", "Wer ist heute dann"], gehoert: true } }); expect(r.q).toBeUndefined(); expect(r.e.antwort.kopf).toMatch(/Meinst du/);
+expect(r.f.vorschlaege.map((v) => [v.text, v.ersetzen])).toEqual([["Wer ist heute krank?", "Wer ist heute krank?"], ["Nein, wie gehört: „Wer ist heute dann?“", "Wer ist heute dann?"]]); expect(r.f.saetze).toHaveLength(1);
+  });
   it("grober Klang", () => { expect(grobKlang("ich")).toBe(grobKlang("isch")); expect(klangAbstand("heute", "ute")).toBeLessThan(0.4); expect(klangAbstand("plane", "streiche")).toBeGreaterThan(0.5); });
 });
 

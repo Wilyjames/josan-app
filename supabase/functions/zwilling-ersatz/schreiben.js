@@ -1,7 +1,7 @@
 // ============================================================
 //  T5 · L'ERSATZ SANS BUREAU OUVERT, LOT 2 : ÉCRIT (25.12.2026, ZWILLING-SMART-3 ; oui de COORD du 24.12. à 23:04 : « Wily (automatisch) », heure, ordre, Rückgängig).
 //  Un ordre échu que l'app n'a pas pris depuis cinq minutes : jugé par ersatzUrteil (kern.js), puis la chaîne « Ersatz » de l'app tourne en mémoire (speicher.js) et la
-//  base écrit en UNE transaction la case, la chaîne, le Verlauf et l'ordre (zwilling_ersatz_schreiben, migration 20261224016800). « Rückgängig » est celui de l'app.
+//  base écrit en UNE transaction la case, la chaîne, le Verlauf et l'ordre (zwilling_ersatz_schreiben, migration 20261224017200). « Rückgängig » est celui de l'app.
 //  Un refus de l'app est aussi un refus ici, avec la même phrase. Une source pas lue, un Stopp : rien n'est écrit, l'ordre attend.
 //  Clé zwilling:ersatz_server_schreibt_1225 éteinte : seule la carte des clés est lue.
 // ============================================================

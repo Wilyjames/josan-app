@@ -1,12 +1,12 @@
 -- =============================================================================
--- 20261224016800_zwilling_ersatz_schreibt_1225 · ZWILLING-SMART-3 (25.12.2026 ; oui de COORD du 24.12. à 23:04 ; suite de 20261224016200)
+-- 20261224017200_zwilling_ersatz_schreibt_1225 · ZWILLING-SMART-3 (25.12.2026 ; oui de COORD du 24.12. à 23:04 ; suite de 20261224016200)
 -- L'ERSATZ SANS BUREAU OUVERT, ÉCRIT : un ordre du niveau 4 échu, que l'app n'a pas pris depuis CINQ MINUTES, est inscrit par le serveur sous « Wily (automatisch) ».
 -- L'app reste première, et la réservation est la sienne (reserviert_marke) : jamais deux écritures.
 -- CLÉ : zwilling:ersatz_server_schreibt_1225 (éteinte), et zwilling:ersatz_server_1224 allumée. AUS : aucune de ces portes n'écrit.
 -- CE QUE LA PORTE PEUT ÉCRIRE, ET RIEN D'AUTRE : dans la case nommée par l'ORDRE, le remplaçant nommé par l'ORDRE (« abgerechnet als » et son identifiant), si la case
 -- porte encore la personne absente ; l'heure de la Schicht ; le dossier « Ersatz » (pour Rückgängig) ; trois lignes au plus du Verlauf ; la fin de l'ordre.
 -- Une transaction : tout, ou rien. Aucun compte n'est emprunté, aucun droit n'est élargi : seul le service peut appeler. Aucun message ne part.
--- INVERSE : supabase/rollback/20261224016800_zwilling_ersatz_schreibt_1225_inverse.sql · BANC : src/__tests__/zwilling-nacht-1224/ersatz-schreibt-pglite.test.js
+-- INVERSE : supabase/rollback/20261224017200_zwilling_ersatz_schreibt_1225_inverse.sql · BANC : src/__tests__/zwilling-nacht-1224/ersatz-schreibt-pglite.test.js
 -- =============================================================================
 create table if not exists public.zwilling_ersatz_schreibt (
   auftrag_id uuid primary key references public.zwilling_auftraege (id) on delete cascade,
@@ -21,7 +21,7 @@ do $kl$
 begin
   if to_regclass('public.tabellen_klassen') is null then return; end if;
   insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
-    ('zwilling_ersatz_schreibt', 'system', '25.12 (20261224016800) : welchen Ersatz der Server selbst eingesetzt hat (ohne Namen).', null, 0)
+    ('zwilling_ersatz_schreibt', 'system', '25.12 (20261224017200) : welchen Ersatz der Server selbst eingesetzt hat (ohne Namen).', null, 0)
   on conflict (tabelle) do nothing;
 end $kl$;
 

@@ -8,6 +8,8 @@ const WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`;
 /** Was die Tür gerechnet hat : { [ding.id]: { wege: [{ kennung, namen, folgen, rest, schichten, bleibt? }], grund? } } ; null : alles vergessen. */
 export function ersatzWissenSetzen(ursache, je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(k(ursache, id), w); }
 export const wegVon = (ursache, id, i = 0) => { const w = WISSEN.get(k(ursache, id)); return (w && w.wege && w.wege[i]) || null; };
+/** Was hinter den Knöpfen stand, ganz : inzwischen.js vergleicht es mit dem neu gelesenen Plan. */
+export const wissenVon = (ursache, id) => WISSEN.get(k(ursache, id)) || null;
 const grundVon = (ursache, id) => { const w = WISSEN.get(k(ursache, id)); return (w && w.grund) || ""; };
 
 const namen = (l) => (l.length < 2 ? l[0] || "" : l.length === 2 ? `${l[0]} und ${l[1]}` : `${l[0]} und ${l.length - 1} weitere`);

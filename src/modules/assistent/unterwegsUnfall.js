@@ -10,16 +10,18 @@ import { txt } from "./handelnBueroHilfe.js";
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
 const KEINER = /\bkeine[nr]?\s+(?:\p{L}+\s+)?(?:arbeits)?unfall\b|\b(?:niemand|keiner|nicht|nie)\b.*\bverletzt\b/iu;
-const LISTE = /^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
+const LISTE = /\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
 const RAT = /^was\b.*\b(?:mach\S*|tun|tue|muss|soll\S*)\b|^wie\s+melde\S*\b/iu;
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verkehrsunfall|autounfall)\b/iu;
 
 // Z0 24.12 (examen, passage 2) : au téléphone « Kollege gefallen hier, Bein tut weh, sag schnell dem Chef » était pris pour un ordre inconnu. Un blessé passe avant tout ordre ; « Mir gefallen die Pläne » et « Ich bin krank » n'en sont pas.
 const WER = /\b(?:kolleg\p{L}*|jemand|einer|eine|mann|frau|person|mitarbeiter\p{L}*|arbeiter\p{L}*|teamleiter\p{L}*|chef|er|sie|ich|bin)\b/iu;
-const STURZ = /\b(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt)\b/iu;
-const KOERPER = /\b(?:arm|bein|fuß|fuss|hand|finger|kopf|knie|rücken|schulter|rippe\p{L}*|nase|auge)\b.*\b(?:gebrochen|blutet|eingeklemmt|gequetscht|abgetrennt)\b|\b(?:blutet|verblutet)\b|\b(?:kriegt|bekommt)\s+(?:keine|kaum)\s+luft\b/iu;
+const STURZ = /\b(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt|verletzt|schwerverletzt|verunglückt)\b/iu;
+const KOERPER = /\b(?:arm|bein|fuß|fuss|hand|finger|kopf|knie|rücken|schulter|rippe\p{L}*|nase|auge)\b.*\b(?:gebrochen|blutet|eingeklemmt|gequetscht|abgetrennt)\b|\b(?:blutet|verblutet)\b|\bstrom\s*schlag\b|\b(?:kriegt|bekommt)\s+(?:keine|kaum)\s+luft\b/iu;
 const KEIN_NOTFALL = /\b(?:mir|uns|dir|euch|ihm|ihr)\b.*\bgefallen\b|\bgefallen\s+(?:tun|mir|uns|dir)\b|\b(?:einen|den|nen)\s+gefallen\b|\b(?:krank\p{L}*|gestern|letzte\p{L}*|vorgestern|arzt|preis\p{L}*|ausgefallen)\b/iu;
-export const notfallJetzt = (roh) => { const q = txt(roh); return !!q && !KEIN_NOTFALL.test(q) && !LISTE.test(q) && ((WER.test(q) && STURZ.test(q)) || KOERPER.test(q)); };
+/** « Der Kollege ist verletzt » : auch ohne Sturz und ohne Körperteil (A5, 25.12. : in der App der Mitarbeiter wurde daraus nur « Problem auf der Baustelle »). */
+const VERLETZT = /\b(?:verletzt|schwerverletzt|verunglückt|blutet)\b/iu;
+export const notfallJetzt = (roh) => { const q = txt(roh); return !!q && !KEIN_NOTFALL.test(q) && !/\b(?:nicht|niemand|keiner|falls|wenn|regel\p{L}*|vorschrift\p{L}*|ruhezeit\p{L}*|datenschutz|gesetz\p{L}*|pflicht\p{L}*)(?![\p{L}]).*\bverletzt\b/iu.test(q) && !LISTE.test(q) && ((WER.test(q) && STURZ.test(q) && !KEINER.test(q) && !SACHE.test(q)) || KOERPER.test(q) || (WER.test(q) && VERLETZT.test(q) && !SACHE.test(q) && !KEINER.test(q))); };
 /** « Zug ist gefahren, keine Warnung gekommen » : personne n'est blessé, mais c'est l'évènement le plus grave d'une Sicherung. Rien n'est écrit. */
 const WARNUNG = /\b(?:kein\p{L}*|ohne|nicht|nie)\b.*\b(?:gewarnt|warnung|warnsignal|vorwarnung|warnton|gehupt)\b|\b(?:gewarnt|warnung|warnsignal|warnton)\b.*\b(?:nicht|kein\p{L}*|ausgeblieben|gefehlt)\b/iu;
 const ZUG = /\b(?:zug|züge|bahn|ice|güterzug|lok|gleis)\b/iu, BEINAHE = /\b(?:beinahe?\s*-?\s*unfall|beinaheunfall|fast\s+(?:überfahren|erwischt|angefahren|ein\s+unfall|einen\s+unfall))\b/iu;
@@ -30,6 +32,7 @@ export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleite
 export function unfallGemeldet(roh, { jetzt = new Date() } = {}) {
   const q = txt(roh); if (beinaheUnfall(q)) return { kopf: BEINAHE_KOPF, mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich dem Qualitätsmanagement Bescheid geben?",
     chips: [{ text: "Ja, QM", frage: `Weise dem Qualitätsmanagement eine Aufgabe zu: Es gab einen Beinahe-Unfall, bitte sofort bei mir melden und den Fall aufnehmen, bis ${anzeigeTag(berlinTag(jetzt))}` }] };
+  if (/\b(?:regel|vorschrift|ruhezeit|pausenzeit|arbeitszeit|gesetz|pflicht|frist)\p{L}*\s+(?:ist\s+|wurde\s+|sind\s+)?verletzt\b/iu.test(q) && !/\b(?:blut\p{L}*|bewusstlos|unfall|gestürzt|ohnmächtig|kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q)) return null;   // 25.12 : verletzt ist eine Regel, kein Mensch ; steht ein Mensch im Satz, gilt die Hilfe
   if (!notfallJetzt(q) && (!(UNFALL.test(q) || /\b(?:verkehrs|auto)unfall\b/iu.test(q)) || KEINER.test(q) || (/\bverletzt\b/iu.test(q) && SACHE.test(q)) || (LISTE.test(q) && !RAT.test(q)))) return null;
   const heute = anzeigeTag(berlinTag(jetzt)), wagen = WAGEN.test(q);
   return { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.",

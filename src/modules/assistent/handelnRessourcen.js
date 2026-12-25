@@ -7,13 +7,13 @@
 //  N3 (24.12.2026, ordre du Chef : chaque ordre se fait après le « Ja ») : les gestes écrivent maintenant, par les portes des écrans, et se
 //  reprennent (voll1224/rsFuhrpark.js, rsKraft.js, rsMaterial.js). Aucun droit ne change. Josan n'envoie rien à Lexoffice, jamais.
 // ============================================================
-import { STUFE } from "../../lib/assistent/auftraege.js"; import { wegnehmenLesen, kaputtLesen, ganzLesen, fzTueren } from "./voll1224/rsFuhrpark.js"; import { tankLesen, lohnLesen, kfTueren } from "./voll1224/rsKraft.js";
+import { STUFE } from "../../lib/assistent/auftraege.js"; import { wegnehmenLesen, kaputtLesen, ganzLesen, sperrenLesen, fzTueren } from "./voll1224/rsFuhrpark.js"; import { tankLesen, lohnLesen, kfTueren } from "./voll1224/rsKraft.js";
 import { zurueckLesen, defektLesen, bestellenLesen, nichtErhaltenLesen, mtTueren } from "./voll1224/rsMaterial.js"; import { RS_LESEN } from "./voll1224/rsLesen.js";
 import { preisLesen, kostenLesen, policeLesen, koTueren, KOSTEN_WORT, POLICE_WORT } from "./voll1224/rsKosten.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { KORB_GESTEN, korbOrdre, korbTueren } from "./voll1224/korb1224.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js";
-import { kraftExtraGesten, kraftExtraTueren } from "./voll1224/rsKraftExtra.js"; import { materialMehrGesten, materialMehrTueren } from "./voll1224/rsMaterialMehr.js"; import { fuhrparkMehrGesten, fuhrparkMehrTueren } from "./voll1224/rsFuhrparkMehr.js";   // A4 24.12
+import { kraftExtraGesten, kraftExtraTueren } from "./voll1224/rsKraftExtra.js"; import { materialMehrGesten, materialMehrTueren } from "./voll1224/rsMaterialMehr.js"; import { fuhrparkMehrGesten, fuhrparkMehrTueren } from "./voll1224/rsFuhrparkMehr.js"; import { fuhrpark1225Gesten, fuhrpark1225Tueren } from "./voll1224/fuhrpark1225.js";   // A4 24.12
 import { BELEG_GESTEN, belegTueren } from "./voll1224/rsKraftBelege.js"; import { BELEG_SETZEN } from "./voll1224/geldKraft.js"; import { KRAFTGELD_GESTEN, kraftgeldTueren } from "./voll1224/rsKraftGeld.js";   // A4 24.12
-import { restGesten, restTueren } from "./voll1224/rsRest1225.js";   // A4 25.12
+import { restGesten, restTueren } from "./voll1224/rsRest1225.js"; import { zwillingGesten, zwillingTueren, zwillingWagen } from "./voll1224/rsFuhrparkZwilling.js";   // A4 25.12
 import { personenImSatz } from "./handelnEmpfaenger.js";
 import { txt, klein, homonym, maVon } from "./handelnBueroHilfe.js";
 
@@ -34,7 +34,7 @@ const NEUER = /\b(?:dem|den|der)\s+(?:neuen|neue)\b/iu;
 export const werIstNeu = (satz) => (NEUER.test(satz) ? "Wily weiß nicht, wen du mit „dem Neuen“ meinst. Sag bitte den Namen." : null);
 /** « Gib Max den Kleinwagen 8 », « Gib ihm den Schlüssel » : une remise de véhicule, jamais une nouvelle. */
 export const FAHRZEUG_GEBEN = ab(`(?:weise|gib|teile)\\b.*(?:(?:^|[^\\p{L}])${WAGEN}(?![\\p{L}])|schlüssel)`);
-export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !KEINE_GABE.test(s) && (!/schlüssel/iu.test(s) || (sieht(kontext, "fzzuord") && !/wohnung|zimmer|unterkunft|haus|lager/iu.test(s)));
+export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !zwillingWagen(s) && !KEINE_GABE.test(s) && (!/schlüssel/iu.test(s) || (sieht(kontext, "fzzuord") && !/wohnung|zimmer|unterkunft|haus|lager/iu.test(s)));
 
 // ---- lire ce qui est dit -----------------------------------------------------------
 function werIm(o) { const neu = werIstNeu(o.satz); const { personen, mehrdeutig } = personenImSatz(o.satz.replace(/:\s/u, " "), maVon(o.welt)); return mehrdeutig.length ? { halt: homonym(mehrdeutig) } : personen.length > 1 ? { halt: "Bitte nur eine Person nennen." } : { person: personen[0] || null, neu: personen[0] ? null : neu }; }
@@ -46,7 +46,9 @@ const lexLesen = async () => ({ zeilen: [["An Lexoffice", "Wily schickt nichts d
 const artName = (a) => txt(txt(a && a.name).replace(/\s*\([^)]*\)\s*$/u, "")) || txt(a && a.name);
 const inventar = (welt) => { const q = quelle(welt, "r_material"); return q && Array.isArray(q.inventar) ? q.inventar.filter((a) => a && !a.deletedAt && !a.archiviert && txt(a.name)) : null; };
 /** « Warnleuchten » dit « Warnleuchte » ; le nom le plus long gagne. */
-function artikelIm(satz, welt) { const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const l = (inventar(welt) || []).filter((a) => new RegExp(` ${klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim()}\\p{L}{0,2} `, "u").test(s)); const max = Math.max(0, ...l.map((a) => artName(a).length)); return l.filter((a) => artName(a).length === max); }
+function artikelIm(satz, welt) { const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `, inv = inventar(welt) || []; const l = inv.filter((a) => new RegExp(` ${klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim()}\\p{L}{0,2} `, "u").test(s)); const max = Math.max(0, ...l.map((a) => artName(a).length)); return l.length ? l.filter((a) => artName(a).length === max) : kurzname(s, inv); }
+/** « 20 Gitter » meint « Absperrgitter », « Baken » die « Absperrbake » : das Wort ist das Ende von genau EINEM Artikel (A5 25.12). */
+const kurzname = (s, inv) => { const w = s.trim().split(" ").filter((x) => x.length >= 4 && !/^(?:geräte?n?|material|teile?|stück|sachen)$/u.test(x)), l = inv.filter((a) => { const n = klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim(); return !n.includes(" ") && w.some((x) => [x, x.replace(/(?:en|n|s)$/u, ""), x.replace(/n$/u, "")].some((y) => y.length >= 4 && n.length > y.length + 2 && n.endsWith(y))); }); return new Set(l.map(artName)).size === 1 ? l : []; };
 const hatDing = (s, welt) => (DING.test(s) || artikelIm(s, welt).length > 0) && !hatWagen(s, welt);
 const dingWort = (s) => (DING.exec(s) ? txt((new RegExp(`\\p{L}*${DING.source}`, "iu").exec(s) || [])[0]) : "");
 export const MATERIAL_GEBEN = ab("(?:gib|händige?)\\b");
@@ -56,24 +58,25 @@ const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, s
 export const mitZiffern = (satz) => txt(satz).replace(/(^|\s)(eine[n]?|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig)(?=\s+\p{L})/giu, (_, v, w) => `${v}${ZAHL[klein(w)]}`);
 /** L'article dit n'est pas dans l'inventaire : la phrase le dit, avec son nom. */
 export function artikelFehlt(satz, welt) { const inv = inventar(welt); if (!inv || artikelIm(satz, welt).length) return null; const w = dingWort(satz); return w ? `„${w}“ steht nicht im Material.${/^(?:bitte\s+)?(?:gib|händig|bestell|kauf|order|bereite)/iu.test(satz) ? " Leg den Artikel dort zuerst an." : ""}` : null; }
-const HILFE = Object.freeze({ person: werIm, artikel: artikelIm, fehlt: artikelFehlt, wort: dingWort, ziffern: (s) => mitZiffern(s) });
+const HILFE = Object.freeze({ person: werIm, artikel: artikelIm, fehlt: artikelFehlt, wort: dingWort, ziffern: (s) => mitZiffern(s), hatWagen: (s, w) => hatWagen(s, w) });
 export { KORB_GESTEN };
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
 export const RESSOURCEN_LESEN = RS_LESEN;
-export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...restTueren() });
+export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...fuhrpark1225Tueren(), ...restTueren(), ...zwillingTueren() });
 
 const ZEIGEN = { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }, FZ = { auftrag: "fahrzeug-zuweisen", recht: ["fuhrpark"] }, KF = { ansichten: ["fuel"], recht: ["kraftstoff"] }, MT = { auftrag: "aufgabe-zuweisen", recht: ["material"] };
 const KEIN_BEFEHL = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|weise)(?!\p{L})/iu, EINTRAGEN = /^(?:bitte\s+)?(?:trag\p{L}*|setz\p{L}*|buch\p{L}*|erfass\p{L}*|notier\p{L}*|gib)(?!\p{L})/iu;
 export const GESTEN_RESSOURCEN = Object.freeze([
-  ...restGesten(HILFE, KF, MT), ...kraftExtraGesten(KF), BELEG_SETZEN, ...BELEG_GESTEN, ...KRAFTGELD_GESTEN,   // A4 24.12 : les décisions du Kraftstoff, comme on les dit (rsKraftBelege.js, rsKraftGeld.js)
-  ...materialMehrGesten(HILFE, MT, hatDing), ...fuhrparkMehrGesten(HILFE, FZ),   // A4 24.12 : le reste des boutons du Material et du Fuhrpark (rsMaterialMehr.js, rsFuhrparkMehr.js)
+  ...zwillingGesten(HILFE, FZ), ...restGesten(HILFE, KF, MT), ...kraftExtraGesten(KF), BELEG_SETZEN, ...BELEG_GESTEN, ...KRAFTGELD_GESTEN,   // A4 24.12 : les décisions du Kraftstoff, comme on les dit (rsKraftBelege.js, rsKraftGeld.js)
+  ...materialMehrGesten(HILFE, MT, hatDing), ...fuhrpark1225Gesten(HILFE, FZ), ...fuhrparkMehrGesten(HILFE, FZ),   // A4 24.12 : le reste des boutons du Material et du Fuhrpark (rsMaterialMehr.js, rsFuhrparkMehr.js)
   { id: "mt_preis", titel: "Preis eintragen", ...MT, ansichten: ["material"], re: /\bpreise?\b|\bkostet\b/iu, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (artikelIm(s, w).length > 0 || (/\bpreis\s+(?:von|vom|für|bei|der|des)\b/iu.test(s) && DING.test(s))) && !hatWagen(s, w), lesen: (o) => preisLesen(o, HILFE) },
   { id: "fz_versicherung", titel: "Versicherung eintragen", ...FZ, ansichten: ["fzversicherung"], re: POLICE_WORT, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (/^(?:bitte\s+)?versicherung/iu.test(s) || EINTRAGEN.test(s)) && hatWagen(s, w), lesen: policeLesen },
   { id: "fz_kosten", titel: "Fahrzeugkosten eintragen", ...FZ, ansichten: ["fzkosten"], re: EINTRAGEN, passt: (s, w) => EINFACH(s) && !/tank|sprit|diesel|benzin|panne|termin/iu.test(s) && KOSTEN_WORT.test(s) && hatWagen(s, w), lesen: kostenLesen },
   { id: "fz_weg", titel: "Fahrzeug wegnehmen", ...FZ, ansichten: ["fzzuord"], re: ab("(?:nimm|entzieh\\S*|hol\\S*)\\s.*\\b(?:weg|ab|zurück)[.!]*$"), passt: (s, w) => EINFACH(s) && hatWagen(s, w), lesen: (o) => wegnehmenLesen(o, HILFE) },
   { id: "fz_kaputt", titel: "Panne eintragen", ...FZ, ansichten: ["fzereignis"], re: /\b(?:springt\s+nicht\s+an|kaputt|defekt|panne|liegen\s*geblieben|platten|streikt|qualmt)\b/iu, passt: (s, w, k) => rolle(k, "fuhrpark") && EINFACH(s) && !/^(?:wer|wie|was|wann|wo|welche|ist|is\b|hat|war|warum)/iu.test(s) && !/^(?:bitte\s+)?(?:schreib|schick|sag|informier)/iu.test(s) && hatWagen(s, w), lesen: kaputtLesen },
-  { id: "fz_ganz", titel: "Fahrzeug wieder verfügbar", ...FZ, ansichten: ["fzliste"], re: /\b(?:wieder\s+(?:ganz|heil|fertig|da|in\s+ordnung|fahrbereit|ok|einsatzbereit)|repariert|aus\s+der\s+werkstatt\s+zurück)\b/iu, passt: (s, w) => EINFACH(s) && !/^(?:wer|wie|was|wann|wo|welche|ist|hat|war|warum|schreib|schick|sag)/iu.test(s) && hatWagen(s, w), lesen: ganzLesen },
+  { id: "fz_sperren", titel: "Fahrzeug sperren", ...FZ, ansichten: ["fzliste"], re: ab("(?:(?:sperr|blockier)\\S*\\s|(?:setz|stell|mach|nimm|leg)\\S*\\s.*\\b(?:gesperrt|außer\\s+betrieb|still|auf\\s+werkstatt|in\\s+die\\s+werkstatt)\\b)"), passt: (s, w) => EINFACH(s) && !/tankkarte|\bkonto|zugang/iu.test(s) && hatWagen(s, w), lesen: sperrenLesen },
+  { id: "fz_ganz", titel: "Fahrzeug wieder verfügbar", ...FZ, ansichten: ["fzliste"], re: /\b(?:wieder\s+(?:frei|verfügbar|ganz|heil|fertig|da|in\s+ordnung|fahrbereit|ok|einsatzbereit)|repariert|aus\s+der\s+werkstatt\s+zurück)\b/iu, passt: (s, w) => EINFACH(s) && !/^(?:wer|wie|was|wann|wo|welche|ist|hat|war|warum|schreib|schick|sag)/iu.test(s) && hatWagen(s, w), lesen: ganzLesen },
   { id: "kf_lex", titel: "Belege an Lexoffice", ...KF, ...ZEIGEN, re: ab("(?:schick|send|lad|übertrag|buch|gib)\\S*\\s.*\\blex(?:office|ware)?\\b"), passt: EINFACH, lesen: lexLesen },
   { id: "kf_lohn", titel: "Abzug vom Lohn", ...KF, auftrag: "aufgabe-zuweisen", re: ab("(?:zieh|behalt)\\S*\\s.*\\b(?:lohn|gehalt)\\b.*\\b(?:ab|ein)[.!]*$"), passt: (s, w, k) => EINFACH(s) && (rolle(k, "kraftstoff") || /tank|sprit|kraftstoff/iu.test(s)), lesen: lohnLesen },
   { id: "mt_zurueck", titel: "Rückgabe buchen", ...MT, ansichten: ["matverfolgung"], re: ab("(?:(?:hol|nimm)\\S*\\s.*\\b(?:zurück|rückgaben?\\b.*\\ban)|(?:buch|prüf)\\S*\\s.*\\brückgaben?)[.!]*$"), passt: (s, w) => EINFACH(s) && (/rückgabe/iu.test(s) || hatDing(s, w) || /\bmaterial\b/iu.test(s)) && !hatWagen(s, w), lesen: (o) => zurueckLesen(o, HILFE) },

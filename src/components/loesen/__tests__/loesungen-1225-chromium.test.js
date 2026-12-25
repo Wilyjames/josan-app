@@ -75,7 +75,7 @@ describe("was die Lösung noch wissen will", () => {
     await zeigen(p); await knopf("Ersatz suchen").click(); await page.getByText("Dafür gibt es gerade keine Auswahl.").waitFor(); await knopf("Abbrechen").click(); expect(await page.locator(".loes-feld").count()).toBe(0); expect((await lesen()).rufe).toHaveLength(1);
   });
   it("viele : eine Liste und ein Knopf", async () => {
-    if (!browser()) return; await zeigen({ ursache: "zusage", dinge: [ZUSAGEN.dinge[0]] }, { wahl: Array.from({ length: 12 }, (_, i) => [`m${i}`, `Person ${i}`]) }); await knopf("Ersatz suchen").click(); await page.locator("select").selectOption("m9"); await page.locator(".loes-feld .loes-ja").click(); await page.getByText("23:12").first().waitFor(); expect((await lesen()).rufe[1][3]).toBe("m9");
+    if (!browser()) return; await zeigen({ ursache: "zusage", dinge: [ZUSAGEN.dinge[0]] }, { wahl: Array.from({ length: 12 }, (_, i) => [`m${i}`, `Person ${i}`]) }); await knopf("Ersatz suchen").click(); await page.locator(".loes-feld .jw-knopf").click(); await page.getByRole("option", { name: "Person 9", exact: true }).click(); if (process.env.BILD_LOESEN) await page.screenshot({ path: process.env.BILD_LOESEN }); await page.locator(".loes-feld .loes-ja").click(); await page.getByText("23:12").first().waitFor(); expect((await lesen()).rufe[1][3]).toBe("m9");
   });
   it("eine Rückfrage nur, wo der Vertrag sie nennt", async () => {
     if (!browser()) return; await zeigen({ ursache: "defekt", dinge: [{ id: "defekt:a" }] }); await knopf("Endgültig löschen").click(); expect((await lesen()).text).toContain("Wirklich löschen?"); expect((await lesen()).rufe).toEqual([]); await page.locator(".loes-feld .loes-ja").click(); await page.getByText("23:12").first().waitFor(); expect((await lesen()).rufe).toHaveLength(1);
@@ -111,9 +111,9 @@ describe("der Beweis (25.12., ZWILLING-SMART-3 ; zwilling:dossier_1225)", () => 
   it("geprüft, wartet, nicht gelesen ; wieder offen : der Grund und die Knöpfe sind zurück", async () => {
     if (!browser()) return; await zeigen(ZUSAGEN); await knopf("2 Personen jetzt erinnern").click(); await page.getByText("2 Personen erinnert, 23:12").waitFor(); expect(await page.locator("[data-beweis]").count()).toBe(0);   // Schlüssel aus : wie gestern
     const b = (x) => page.evaluate(([p, y]) => window.__beweis(p, y), [ZUSAGEN, { schritte: [], offen: [], ...x }]);
-    await b({ stand: "wartet", satz: "2 Zusagen fehlen noch.", schritte: [{ id: "gesendet", da: true }, { id: "zugesagt", da: false }, { id: "geprueft", da: false }] }); await page.getByText("2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-beweis li").allInnerTexts()).toEqual(["Gesendet", "Zusage fehlt", "Noch nicht gelöst"]);
+    await b({ stand: "wartet", satz: "2 Zusagen fehlen noch.", schritte: [{ id: "gesendet", da: true }, { id: "zugesagt", da: false }, { id: "geprueft", da: false }] }); await page.getByText("2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-schritte li").count()).toBe(0); await knopf("Einzelheiten").click(); expect(await page.locator(".loes-schritte li").allInnerTexts()).toEqual(["Gesendet", "Zusage fehlt", "Noch nicht gelöst"]);
     await b({ stand: "ungelesen", satz: "Noch nicht nachgelesen." }); await knopf("Neu lesen").waitFor(); expect((await lesen()).text).not.toContain("Gelöst");
-    expect(await b({ stand: "geprueft", satz: "Gelöst um 23:13 · geprüft" })).toEqual({}); await page.getByText("Gelöst um 23:13 · geprüft").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(0);
+    expect(await b({ stand: "geprueft", satz: "Gelöst um 23:13 · geprüft" })).toEqual({}); await page.getByTitle("Gelöst um 23:13 · geprüft").getByText("geprüft").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(0);
     expect(await b({ stand: "offen", satz: "Wieder offen: 2 Zusagen fehlen noch.", offen: [["schicht:2026-12-21:1-3", "x"]] })).toEqual({ "schicht:2026-12-21:1-3": "Wieder offen: 2 Zusagen fehlen noch." }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(1);
   });
 });

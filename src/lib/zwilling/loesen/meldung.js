@@ -5,12 +5,14 @@
 //  Hat die Meldung schon eigene Knöpfe, bleibt es bei ihnen. PUR bis auf `meldungLesen` (liest nur, nie bei jedem Bild).
 // ============================================================
 import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../dates.js";
+import { dossierAn } from "./beweis-lauf.js";
+import { RELAIS_HAUS, OFFEN, sachenVon } from "./relais.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase();
 const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen|Prüfung durch|eingereicht/iu;
 /** « stoerungen:kompass:regel:rest » → { regel, rest } ; « stoerungen:schirm:art:rest » → { regel: "schirm:art", rest } ; sonst null. */
 export function meldungLesenId(id) {
-  const m = /^(?:(?:stoerungen|voraus|signale?):)?(kompass|schirm):([a-z_]+)(?::([\s\S]*))?$/u.exec(txt(id)); return m ? { regel: m[1] === "schirm" ? `schirm:${m[2]}` : m[2], rest: txt(m[3]) } : null;
+  const m = /^(?:(?:stoerungen|voraus|signale?):)?(kompass|schirm|assistent):([a-z_]+)(?::([\s\S]*))?$/u.exec(txt(id)); return m ? { regel: m[1] === "kompass" ? m[2] : `${m[1]}:${m[2]}`, rest: txt(m[3]) } : null;
 }
 const eins = (u, id, mehr = {}) => [{ u, id, ...mehr }];
 /** Regel → ihre Sache, wenn die Kennung sie schon nennt. */
@@ -24,6 +26,8 @@ const REGEL = Object.freeze({
   ma_nicht_planbar: (_r, d) => eins("nachweis", txt(d.id)),
   tausch_offen: (r) => (r && r !== "gesamt" ? eins("ja", `antrag:${r}`) : []),
 });
+/** Ein Assistent nennt seine Sache nur als Fingerabdruck (kurzHash) : « assistent:<Name>:unterkunft:<16 Zeichen> ». */
+const ABDRUCK = /^(anfrage|artikel|unterkunft|los|ln|baustelle|schicht|entscheidung):([0-9a-f]{16})(?::[a-z0-9_]+)?$/u;
 /** Eine Sache, deren Knöpfe unter einer anderen Ursache stehen, oder die anders heißt. */
 function andereUrsache(u, d) {
   const id = txt(d.id); let m;
@@ -47,11 +51,14 @@ export function jedeEinmal(l) {
   const m = new Map(); for (const d of l) { const k = `${d.u || ""}|${d.id}`, x = m.get(k); if (x) m.set(k, { ...x, von: [...new Set([...(x.von || [x.id]), ...(d.von || [d.id])])] }); else m.set(k, d); }
   return [...m.values()];
 }
+/** Für das Relais : jede Zeile mit den Sachen, die sie meint ; so steht « Liegt beim Fuhrpark » auch auf der Meldung zu demselben Fahrzeug. */
+export const mitGemeint = (ursache, dinge) => L(dinge).map((d) => ({ id: d.id, auch: /^aufgabe:/u.test(d.id) ? [] : gemeintVon(ursache, d).map((x) => ({ u: x.u, id: x.id })) }));
 /** Die Kennungen, die die Seite kennt. */
 export const seitenIds = (dinge) => [...new Set(L(dinge).flatMap((d) => d.von || [d.id]))];
 
 /** Was die Lesung braucht (Bänke : eigenes). */
 export const MELDUNG_HAUS = Object.freeze({
+  aufgaben: (wer) => RELAIS_HAUS.todos(wer),
   async wochen() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), w = await wochenLesen(L(await planungRepository.listWeeks()), { basis: false }); return w ? w.filter(Boolean) : null; },
   async ln() { return (await import("../../../modules/ln/repository.js")).lnRepository.list(); },
   async tanken() { const s = await (await import("../../../modules/kraftstoff/repository.js")).kraftstoffRepository.leitstand(), l = Array.isArray(s) ? s : s && s.anfragen; return Array.isArray(l) ? l : null; },
@@ -61,19 +68,38 @@ export const MELDUNG_HAUS = Object.freeze({
     const je = new Map(); for (const x of L(z.zeilen)) for (const e of [...L(x.offen), ...L(x.pendeln), ...L(x.geaendert)]) { const id = `schicht:${M.montagHeute}:${e.block}-${e.tag}`, d = je.get(id) || { id, name: txt(e.baustelle), leute: [], namen: [] }; if (!d.namen.includes(txt(e.name))) { d.namen.push(txt(e.name)); if (txt(e.maId)) d.leute.push(txt(e.maId)); } je.set(id, d); }
     return { dinge: [...je.values()].map((d) => (d.leute.length === d.namen.length ? d : { ...d, leute: [] })) };
   },
+  async artikel() { const s = await (await import("../../../modules/material/repository.js")).materialRepository.uebersicht(), l = Array.isArray(s) ? s : s && s.inventar; return Array.isArray(l) ? l : null; },
+  async projekte() { const l = await (await import("../../../modules/projekte/repository.js")).projekteRepository.liste(); return Array.isArray(l) ? l : null; },
   async fuhrpark() { return (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht(); },
 });
 const montag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTag(d) : ""; }, tage = (t) => [...txt(t).matchAll(/(\d\d)\.(\d\d)\.(\d{4})/gu)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), tagVon = (w, d) => isoDay(dayDate(w.monday, d));
 const LN_U = new Set(["ln", "pruefen"]);
 /** Welche Lesung ein Ding braucht ; null : keine. */
 function lesungFuer(u, d) {
-  const id = txt(d.id), m = meldungLesenId(id);
+  const id = txt(d.id), m = meldungLesenId(id); if (/^aufgabe:./u.test(id)) return dossierAn() ? "relais" : null;
+  const h = m && /^assistent:/u.test(m.regel) && ABDRUCK.exec(m.rest); if (h) return `abdruck-${h[1]}`;
   if (m) return m.regel === "ln_fehlt" ? "sid" : m.regel === "ln_ruecklauf_zu_pruefen" ? "ruecklauf" : m.regel === "beleg_fehlt" ? "beleg" : m.regel === "kraftstoff_offen" ? "tanken" : m.regel === "schirm:ereignis" ? "panne" : m.regel === "schicht_unbestaetigt" && m.rest === "gesamt" ? "zusage" : null;
   if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
   return LN_U.has(u) && /^(?:mitarbeiter|baustelle):/u.test(id) && /Leistungsnachweis/u.test(txt(d.grund)) && tage(d.grund).length ? "lntag" : null;
 }
 async function loese(art, u, d, Q, jetzt) {
+  if (art === "relais") { const l = await Q.aufgaben(), t = l && l.find((x) => x && `aufgabe:${txt(x.id)}` === txt(d.id)); return l && (t && OFFEN.includes(t.status || "offen") ? sachenVon(t).map((x) => ({ u: x.u, id: x.id, name: x.name || txt(d.name), grund: x.grund, leute: [], fuer: txt(t.besitzerRolle) })) : []); }   // V7 : die Sachen, um die diese Aufgabe bittet
   const m = meldungLesenId(d.id), r = m ? m.rest : txt(d.id).replace(/^[a-z]+:/u, "");
+  if (art === "abdruck-unterkunft") return eins("bett", `haus-leer:${ABDRUCK.exec(r)[2]}`);
+  if (art === "abdruck-los") {   // « los:<Projekt und Los> » : der Vertrag geht zu Ende, dieselben Knöpfe wie bei der Meldung des Kompass
+    const l = await Q.projekte(), h = ABDRUCK.exec(r)[2], { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"); if (!l) return null;
+    for (const p of l) for (const los of [...L(p.lose).map((x) => txt(x.id)), "gesamt"]) if (kurzHash(`${txt(p.id)}:${los}`) === h) return eins("projekt", `kompass:lv_waechter:lv-ursache:${txt(p.id)}:${los}`); return [];
+  }
+  if (art === "abdruck-entscheidung") return eins("defizit", `massnahme:${ABDRUCK.exec(r)[2]}`);
+  if (/^abdruck-(?:ln|baustelle|schicht)$/u.test(art)) {   // « ln:<Woche|Kasten|Tag> », « baustelle:<Woche|Kasten> » (Postfach-Radar) oder « baustelle:<Name> » (Unterkunft), « schicht:<Woche|Kasten|Tag> » (Besetzungsabgleich)
+    const W = await Q.wochen(), h = ABDRUCK.exec(r)[2], { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"), radar = /^assistent:ln_/u.test(m.regel); if (!W) return null;
+    for (const w of W) for (const [i, b] of (w.blocks || []).entries()) { const k = `${txt(w.tag)}|${i}`; if (!b) continue;
+      if (art === "abdruck-baustelle") { if (radar) { if (kurzHash(k) === h) return eins("ln", `ln-woche:${montag(w)}:${i}`); } else { const o = L(b.titles).map(txt).find((x) => x && kurzHash(x) === h); if (o) return eins("bett", `zeile:${o}: ${(/(\d+) Person/u.exec(txt(d.name)) || [])[1] || 1} Personen ohne Unterkunft`); } continue; }
+      for (let t = 0; t < 7; t += 1) if (kurzHash(`${k}|${t}`) === h || kurzHash(`schicht:${k}|${t}`) === h) return art === "abdruck-ln" ? eins("ln", `ln:${montag(w)}:${i}-${t}`, { grund: "Leistungsnachweis wartet auf die Prüfung" }) : eins("person", `schicht:${montag(w)}:${i}-${t}`);
+    }
+    return [];
+  }
+  if (/^abdruck-/u.test(art)) { const [, a, h] = ABDRUCK.exec(r), l = a === "anfrage" ? await Q.tanken() : await Q.artikel(), { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"), x = l && l.find((y) => kurzHash(y.id) === h); return l && (x ? eins(a === "anfrage" ? "ja" : "bestand", `${a}:${txt(x.id)}`) : []); }
   if (art === "beleg") { const l = await Q.tanken(), { belegFehlt } = await import("../../../modules/kraftstoff/logic.js"); return l && l.filter((a) => belegFehlt(a, jetzt)).map((a) => ({ u: "beleg", id: `anfrage:${txt(a.id)}` })); }
   if (art === "tanken" || art === "tanktag") { const l = await Q.tanken(); if (!l) return null; const tag = r.slice(0, 10), o = l.filter((a) => a.status === "eingereicht" && (art === "tanken" || berlinTag(a.schichtDatum || a.datum || a.createdAt) === tag && (!L(d.leute).length || d.leute.includes(txt(a.maId))))); return art === "tanktag" && o.length !== 1 ? [] : o.map((a) => ({ u: "ja", id: `anfrage:${txt(a.id)}` })); }
   if (art === "panne") { const s = await Q.fuhrpark(), e = L(s && s.ereignisse).find((x) => txt(x.id) === r); return s ? (e && txt(e.fahrzeugId) ? eins("fahrzeug", `fahrzeug:${txt(e.fahrzeugId)}`, { grund: `Panne. ${txt(d.grund)}` }) : []) : null; }
@@ -93,9 +119,9 @@ async function loese(art, u, d, Q, jetzt) {
   return [...new Map(aus.map((x) => [x.id, x])).values()];
 }
 /** Liest, was die Kennung allein nicht sagt. → true : es gibt Neues, die Knöpfe neu bauen. Nicht gelesen : nichts wird behauptet. */
-export async function meldungLesen(ursache, dinge, { H = MELDUNG_HAUS, jetzt = new Date() } = {}) {
+export async function meldungLesen(ursache, dinge, { H = MELDUNG_HAUS, jetzt = new Date(), wer = {} } = {}) {
   const offen = L(dinge).map((d) => [d, lesungFuer(ursache, d)]).filter(([d, a]) => a && !((GELESEN.get(schluessel(ursache, d)) || {}).um > Date.now() - HALTBAR)); if (!offen.length) return false;
-  const je = {}, Q = Object.fromEntries(Object.entries(H).map(([k, f]) => [k, () => (je[k] = je[k] || f())])); let neu = false;   // jede Quelle einmal
+  const je = {}, Q = Object.fromEntries(Object.entries(H).map(([k, f]) => [k, () => (je[k] = je[k] || f(wer))])); let neu = false;   // jede Quelle einmal
   for (const [d, a] of offen) { try { const l = await loese(a, ursache, d, Q, jetzt); if (l) { GELESEN.set(schluessel(ursache, d), { um: Date.now(), l }); neu = true; } } catch (e) { console.warn("[zwilling-loesen] Meldung", a, e && e.message); } }
   if (GELESEN.size > 600) GELESEN.delete(GELESEN.keys().next().value); return neu;
 }

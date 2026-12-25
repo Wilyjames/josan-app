@@ -14,7 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { leuteDer } from "./abfrage1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
 import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -64,8 +64,14 @@ function akteLuecken(x) {
 
 export const ALLTAG = {
   "plan-f16": {
-    titel: "Wer mit wem arbeitet", quelle: "Wochenplan", ansicht: "plan", braucht: ["plan"],
+    titel: "Wer mit wem arbeitet", quelle: "Wochenplan", ansicht: "plan", zuZweit: /\bund\b/i, braucht: ["plan"],
     leser(x) {
+      const zwei = /\bund\b/i.test(x.f.roh || x.f.text || "") ? leuteDer(x) : [];
+      if (zwei.length === 2) {   // MA-1 25.12 : « Sverre und Arvid zusammen gearbeitet letzte Woche? » : ja oder nein, dann die Schichten
+        const z = zeitraum(x.f, "tag"), alle = schichtenIn(x, z).sort(nachTag), [a, b] = zwei.map((m) => alle.filter((e) => istPerson({ ...x, f: { ...x.f, person: m.name } }, e.name, e.maId))), am = z.art === "tag" ? `Am ${z.wort}` : z.wort, namen = `${zwei[0].name} und ${zwei[1].name}`;
+        const beide = a.filter((e) => b.some((o) => o.iso === e.iso && o.week === e.week && o.block === e.block));
+        return satz(`${beide.length ? "Ja" : "Nein"}. ${am}: ${namen} ${beide.length ? `stehen ${beide.length === 1 ? "einmal" : `${beide.length} Mal`} in derselben Schicht` : "stehen in keiner gemeinsamen Schicht"}.`, beide.map((e) => ({ text: `${tagWort(e.iso)}, ${wo(e)}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Gelesen aus dem Wochenplan." });
+      }
       if (!x.f.person) return rueckfrage("Mit wem? Nenne den Namen der Person.");
       const z = zeitraum(x.f, "tag"), alle = schichtenIn(x, z), eigen = alle.filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), am = z.art === "tag" ? `Am ${z.wort}` : z.wort;
       if (!eigen.length) return satz(`${am}: ${x.f.person} hat keine Schicht im Plan.`, [], { ziel: PLAN });
@@ -74,8 +80,9 @@ export const ALLTAG = {
     },
   },
   "plan-f17": {   // Schicht, Abwesenheit oder frei : ein Satz über EINE Person, nie die Liste aller
-    titel: "Stand einer Person", quelle: "Wochenplan und Abwesenheiten", ansicht: "plan", braucht: ["plan"], gern: ["antraege", "maVerfuegbar"],
+    titel: "Stand einer Person", quelle: "Wochenplan und Abwesenheiten", ansicht: "plan", zuZweit: /\bund\b/i, braucht: ["plan"], gern: ["antraege", "maVerfuegbar"],
     leser(x) {
+      const zwei = !x.einzeln && /\bund\b/i.test(x.f.roh || x.f.text || "") ? leuteDer(x) : []; if (zwei.length > 1) { const T = zwei.slice(0, 6).map((m) => ALLTAG["plan-f17"].leser({ ...x, einzeln: true, f: { ...x.f, person: m.name } })); return satz(T.map((t) => t.kopf).join(" "), T.flatMap((t, i) => t.zeilen.map((r) => ({ ...r, text: `${zwei[i].name}: ${r.text}` }))), { ziel: PLAN, grenze: T[0].grenze }); }   // « Elif und Enno, wo sind die heute? » : jede Person ihr Satz
       if (!x.f.person) return rueckfrage("Von welcher Person?");
       const wer = x.f.person, sieht = x.menu.includes("abwesenheiten") && Array.isArray(x.q.antraege), grenze = sieht ? "Den Grund einer Abwesenheit nenne ich nicht." : x.menu.includes("abwesenheiten") ? "Die Abwesenheiten: nicht gelesen." : "Abwesenheiten siehst du mit deinem Profil nicht.";
       const kommt = () => schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 90) }).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag);
@@ -113,6 +120,8 @@ export const ALLTAG = {
     titel: "Personen je Funktion", quelle: "Stammdaten und Verwaltung (Funktionen der aktiven Mitarbeiter)", ansicht: "stamm", braucht: ["stammdaten", "verwaltung"],   // la Zuordnung de la Verwaltung d'abord, la fiche ensuite (funktionsliste.js) : la fiche seule disait « niemand »
     leser(x) {
       const w = teile(x.f.text), code = (FUNKTIONSWORT.find(([, re]) => w.some((y) => re.test(y))) || [])[0] || w.map((y) => funktionsCode(y)).find(Boolean), von = (m) => bestaetigteFunktionen(m, x.q.verwaltung.maFunktionen).codes.map((f) => funktionsCode(f)).filter(Boolean), hat = (m, c) => von(m).includes(c), da = aktive(x);
+      const eine = x.f.person ? da.find((m) => txt(m.name) === txt(x.f.person)) : null;
+      if (eine) { const c = einmal(von(eine)); return satz(!c.length ? `${txt(eine.name)}: Es ist keine Funktion eingetragen.` : code && /\b(?:darf|kann|ist|könnte|dürfte)\b/i.test(x.f.text) && !/\b(?:rolle|welche|was)\b/i.test(x.f.text) ? `${hat(eine, code) ? "Ja" : "Nein"}. ${txt(eine.name)} ist als ${c.map(funktionsLabel).join(", ")} eingetragen.` : `${txt(eine.name)}: ${c.map(funktionsLabel).join(", ")}.`, [], { ziel: STAMM, grenze: "So eingetragen in den Stammdaten. Ob der Nachweis gilt, steht bei den Dokumenten." }); }   // MA-1 25.12 : « darf Bruno Sicherungsaufsicht machen »
       if (!code) { const je = new Map(); for (const m of da) for (const c of einmal(von(m))) je.set(c, (je.get(c) || 0) + 1); return satz(`${zahlWort(je.size, "Funktion ist", "Funktionen sind")} bei den aktiven Mitarbeitern eingetragen.`, [...je].sort((a, b) => b[1] - a[1]).map(([c, n]) => ({ text: `${funktionsLabel(c)}: ${zahlWort(n, "Person", "Personen")}`, ziel: STAMM })), { ziel: STAMM }); }
       const l = da.filter((m) => hat(m, code)).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
       return satz(`${funktionsLabel(code)}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} diese Funktion.`, l.map((n) => ({ text: n, ziel: STAMM })), { ziel: STAMM, max: 30, grenze: "So eingetragen in den Stammdaten. Ob der Nachweis gilt, steht bei den Dokumenten." });

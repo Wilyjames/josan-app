@@ -116,6 +116,17 @@ export function lies(roh, l) {
 /** Die Sprache, die am meisten erklärt ; Deutsch bei Gleichstand. */
 export function bestes(roh) { let b = null; for (const l of SPRACHEN6) { const x = lies(roh, l); if (!x) continue; const s = x.stark + x.fuell * 0.8 + (x.zeit.length ? 0.2 : 0) - x.fremd.length; if (!b || s > b.s + 0.01) b = { ...x, s }; } return b; }
 
+/** « sag Ben, er soll … » : ein Auftrag für einen Kollegen, keine erledigte Meldung. */
+const AUFTRAG = /^(?:bitte |wily )*(?:sag|sage|schreib|schreibe|schick|schicke|gib|dis|dites|dire|ecris|tell|write|powiedz|napisz|spune|scrie|soyle|yaz)\b/u;
+const DING_DA = /\b(?:est|sont|ist|sind|has|have|is|are) (?:\w+ )?(?:arrive\w*|angekommen|arrived)\b/u, ICH_DA = /\b(?:je|j|on|nous|ich|wir|we|i)\b/u;
+const FAEHRT_NICHT = /\b(?:auto|bus|wagen|karre|transporter) (?:fahrt|lauft|geht) nicht\b/u;
+const SCHEIN = /\b(?:krankenschein|krankschein|krankschreibung|krankenschreibung|attest|au schein|(?:foto|bild|zettel|schein|papier) vom (?:arzt|doktor)|arret(?: de travail| maladie)?|certificat(?: medical)?|photo du (?:medecin|docteur|certificat)|doctor s note|sick note|zwolnieni\w*|l4|adeverint\w*|rapor\w*)\b/u;
+/** Z0 25.12 : « voici la photo du médecin », « mon Krankenschein est arrivé ? » wurden eine neue Krankmeldung für heute. */
+function scheinSatz(n) {
+  if (!SCHEIN.test(n) || /\b(?:bin|suis|jestem|sunt|hastayim|am) (?:krank|malade|sick|chor\w*|bolnav\w*)\b/u.test(n) || /\b(?:bis|jusqu\w*|until|wo|wann|wohin|ou|where|when)\b/u.test(n)) return null;
+  if (/\b(?:angekommen|bekommen|erhalten|arrive\w*|recu\w*|received|dotar\w*|ajuns|geldi)\b/u.test(n)) return "Ist mein Krankenschein angekommen?";
+  return /\b(?:foto|photo|bild|zdjecie|poza|hier ist|voici|voila|here is|oto|iata|iste)\b/u.test(n) ? "Hier ist mein Krankenschein" : null;
+}
 const am = (z) => (z ? ` ${z}` : ""), HEUTE = (z) => !z || z === "heute", NAH = (z) => HEUTE(z) || z === "morgen", WM = (z) => /Woche$|Monat$|Jahr$/u.test(z), TAG = (z) => (WM(z) ? "" : z);
 const frage = 1, melden = 2;
 /** [nötig, dazu, Satz, Art]. Es gewinnt die Regel, die am wenigsten übrig lässt ; bei Gleichstand die obere. */
@@ -220,6 +231,8 @@ const krankBis = (roh, x) => {
 const TEILEN = /\s*[,;.](?!\d)\s*|\s+(?:weil|denn|wegen|because|cos|parce qu\S*|car|bo|poniewaz|cunku|ca sa|pentru ca|deoarece|ca mi|ca am)\s+/iu;
 export function verstehen(ganz) {
   const b = BUERO_SAG.exec(String(ganz == null ? "" : ganz)); if (b) { const rest = String(ganz).replace(b[0], " ").trim(), r = rest.length > 3 ? eins(rest) : null; if (r && (/^(?:Bestätige|Es |Uns |Das |Hier |Ich (?:bin|komme|brauche|habe))/u.test(r))) return r; return rest.split(/\s+/u).length > 2 ? `Schreib dem Büro: ${rest.replace(/^(?:bitte\s+)?(?:dass?\s+)?/iu, "").replace(/[\s,;]+$/u, "")}` : null; }
+  const n = flach(ganz); const schein = scheinSatz(n); if (schein) return schein;
+  if (!/\?\s*$/u.test(String(ganz)) && ((DING_DA.test(n) && !ICH_DA.test(n)) || FAEHRT_NICHT.test(n))) return null;   // « mes équipements sont arrivés », « mein Bus fährt nicht … » : das geht mit den eigenen Worten ans Büro
   const v = eins(ganz); if (v) return v; const s = ausTeilen(ganz); return s.length === 1 ? s[0] : null;
 }
 /** « sag dem Büro, dass … » : was gesagt werden soll, geht als Nachricht ans Büro ; ist es eine Meldung, wird es die Meldung. */
@@ -248,14 +261,14 @@ function eins(ganz) {
   else if (nein && da.has("LN")) nein = false; else if (nein && da.has("SIGN")) nein = false; else if (nein && (da.has("KOMM") || (da.has("ORT") && andere)) && (da.has("TEAM") || andere || da.has("MANN"))) { da.add("MANN"); nein = false; } else if (nein && da.has("KOMM") && !da.has("SPAET")) { da.add("NKOMM"); da.delete("KOMM"); nein = false; }
   if (nein && da.has("WC")) nein = false; if (nein && da.has("WETTER")) { nein = false; da.add("WEITER"); ["AUTO", "ARBEIT", "WILL", "LAUF"].forEach((k) => da.delete(k)); } if (nein && x.zahlen.length === 2) nein = false; if (da.has("GENUG") && DING) { if (/\b(?:hochstens|grad noch|gerade noch|nur noch|knapp|noch bis|nicht)\b/u.test(x.w.join(" "))) { da.delete("GENUG"); da.add("FEHLT"); } else return NICHTS; }
   if (nein && !x.frage) return MELDBAR.some((k) => da.has(k) && verneint(x, k)) || x.l === "tr" && MELDBAR.some((k) => da.has(k)) ? NICHTS : null;
-  if (andere && !da.has("UNFALL") && !da.has("MITWEM") && !da.has("WER")) { if (da.has("KRANK")) return "Meld den Kollegen krank"; if (da.has("MANN") || da.has("NKOMM")) return "Uns fehlt ein Kollege"; if (!x.frage && !vonMir(x) && EIGEN.some((k) => da.has(k))) return NICHTS; }
+  if (andere && !da.has("UNFALL") && !da.has("MITWEM") && !da.has("WER")) { if (da.has("KRANK")) return "Meld den Kollegen krank"; if (da.has("MANN") || da.has("NKOMM")) return "Uns fehlt ein Kollege"; if (!x.frage && !vonMir(x) && EIGEN.some((k) => da.has(k))) return AUFTRAG.test(flach(roh)) || da.size < 3 && !["KRANK", "SPAET", "UNFALL", "FERTIG", "ORT"].some((k) => da.has(k)) ? null : NICHTS; }
   if (da.has("KRANK") && x.zeit.includes("gestern") || x.zeit.some((t) => /^letzte/u.test(t) && !/Monat/u.test(t)) && (!x.frage || da.has("UNFALL")) && MELDBAR.some((k) => da.has(k))) return NICHTS;
   const vonSich = (meldung) => (!andere || vonMir(x) || (da.has("WILL") && (da.has("FREI") || da.has("URLAUB"))) || da.has("MITWEM") || da.has("WER")) && (!(meldung ? x.fremdOrt.some((i) => i < 2) : x.fremd.length) || ICH[x.l].test(`${flach(roh)} ${x.w.join(" ")}`)); if (da.has("SONST") && !da.has("URLAUB") && !da.has("FREI")) return null; da.delete("SONST"); if (x.zeit.includes("gestern") && ["SPAET", "NKOMM", "FREI", "ORT", "FERTIG"].some((k) => da.has(k)) && !da.has("GEARB")) return x.frage ? null : NICHTS;
   if (da.has("UEBER") && da.has("URLAUB") && x.frage) return null;
   if (da.has("KRANK") && (!x.frage || (/^(?:ich )?(?:bin|bleibe?) (?!ich\b)/u.test(flach(roh)) && !/\?\s*$/u.test(String(roh))))) { const bis = krankBis(roh, x); if (bis) return bis.includes("|") ? `Ich bin krank von ${bis.replace("|", " bis ")}` : `Ich bin krank bis ${bis}`; }
   if (da.has("NACHWEIS") && da.has("KRANK") && x.frage && !/\bkrank/u.test(x.roh)) return "Läuft ein Nachweis von mir ab?";   // « arzt g25 muss ich wieder? » : die Untersuchung, keine Krankheit
   if (x.frage || /\b(?:oder|noch)\b/u.test(x.roh)) { if (/\b(?:hab\w*|schlussel|werkzeug|gerat)\b.*\bnoch\b.*\bbei mir\b/u.test(x.roh)) return "Welches Material habe ich noch?"; if (/\bpausen?\b.*\b(?:abgezogen|abzug|abziehen|zieht)\b/u.test(x.roh)) return "Wird die Pause abgezogen?"; }
-  const wieGeht = WIE_GEHT.test(flach(roh)); let best = null; const z = x.zeit.find((t) => t !== "heute") || x.zeit[0] || "";
+  const wieGeht = WIE_GEHT.test(flach(roh)); let best = null; const zwei = /\b(?:morgen und ubermorgen|demain et apres demain)\b/u.test(flach(roh)) ? "morgen und übermorgen" : /\b(?:heute und morgen|aujourd ?hui et demain|today and tomorrow)\b/u.test(flach(roh)) ? "heute und morgen" : ""; const z = zwei || x.zeit.find((t) => t !== "heute") || x.zeit[0] || "";
   for (const r of REGELN) {
     if ((wieGeht && r.art === melden) || !r.noetig.every((g) => g.some((k) => da.has(k)))) continue; const zusatz = [...da].filter((k) => !r.darf.has(k)); if (zusatz.some((k) => SCHWER.includes(k))) continue; let kosten = zusatz.reduce((s, k) => s + (LEICHTGEWICHT.has(k) ? 1 : /^(?:URLAUB|VOR|LOHN|NACHTZ)$/u.test(k) ? 3 : 2), 0); if (!r.zahl && x.zahlen.length > 1) kosten += 1; if (r.art === frage && !x.frage && r.noetig.length === 1 && !z) kosten += 0.5; if (r.art === melden && x.frage && !["VOR", "URLAUB"].some((k) => da.has(k))) kosten += 1.5;
     if (best && kosten >= best.kosten) continue; const s = r.satz(x, z) || (z && r.art === frage ? r.satz(x, "") : null); if (s && (z !== "gestern" || !/gestern/u.test(s) || /^(?:Ich habe|Trag) /u.test(s)) && (vonSich(r.art === melden && !x.frage) || !/\b(?:ich|meine?|mein Team|wir)\b/iu.test(s) || /^Ich brauche (?:ein|neu)/u.test(s))) best = { satz: s, kosten, r };
@@ -271,6 +284,7 @@ const NAHES = [["UNFALL", "Es gab einen Unfall", "Wen kann ich anrufen?"], ["KOR
   ["SCHLAF", "Wo schlafe ich heute?", "Wo arbeite ich morgen?"], ["HOLT FAHREN LOS", "Mit wem fahre ich morgen?", "Wann fahren wir morgen los?"], ["TREFF ADRESSE", "Wo ist der Treffpunkt?", "Wie ist die Adresse der Baustelle?"], ["MITWEM TEAM", "Wer ist heute mit mir im Team?", "Uns fehlt ein Kollege"], ["FREI", "Wann habe ich wieder frei?", "Ich möchte Urlaub beantragen"], ["RUF BUERO CHEF", "Wen kann ich anrufen?", "Wer ist mein Teamleiter?"],
   ["WETTER", "Arbeiten wir bei Regen weiter?", "Wen kann ich anrufen?"], ["PAUSE", "Wir machen jetzt Pause", "Wann habe ich Pause?"], ["FERTIG", "Ich mache Feierabend", "Wie lange muss ich heute arbeiten?"], ["KAPUTT FEHLT", "Das Gerät ist kaputt", "Hier fehlt Material"], ["ANFANG WANN SCHICHT ARBEIT BAU WO", "Wo arbeite ich morgen?", "Wann fange ich morgen an?"]].map(([k, ...s]) => [k.split(" "), s]);
 export function meinst(roh) {
+  if (DING_DA.test(flach(roh)) && !ICH_DA.test(flach(roh)) && !/\?\s*$/u.test(String(roh))) return null;   // « mes équipements sont arrivés » : nicht « Ich bin vor Ort »
   const zweiTeile = ausTeilen(roh); if (zweiTeile.length === 2) return zweiTeile; const x = bestes(roh); if (!x || !x.da.size || x.n < 2) return null; const da = x.da, z = x.zeit.find((t) => t !== "heute") || x.zeit[0] || ""; for (const k of ["NEIN", "FERTIGSCHON", "ANDERE", "FAM", "SONST"]) da.delete(k); x.frage = FRAGEWORT.some((k) => da.has(k));
   if ((x.frage || x.fremdOrt.some((i) => i < 2)) && x.fremd.length && !ICH[x.l].test(`${flach(roh)} ${x.w.join(" ")}`)) return null; const thema = NAHES.filter(([k]) => k.some((i) => da.has(i))); if (!thema.length) return null; const aus = [];
   const l = REGELN.filter((r) => r.noetig.every((g) => g.some((k) => da.has(k)))).map((r) => ({ s: r.satz(x, z), k: [...da].filter((k) => !r.darf.has(k)).reduce((s, k) => s + (LEICHTGEWICHT.has(k) ? 1 : 2), 0) })).filter((r) => r.s && r.s !== "Danke").sort((a, b) => a.k - b.k);

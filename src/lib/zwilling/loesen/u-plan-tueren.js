@@ -97,13 +97,13 @@ async function erinnern(a, wer, H) {
   }
   let vermerk = ""; if (erreicht.length && darf("bestaetigung", wer)) for (const tag of new Set(erreicht.flatMap((p) => [...p.wochen]))) try { await H.erinnert(tag, erreicht.filter((p) => p.wochen.has(tag)).map((p) => p.name), jetzt); } catch { vermerk = " Die Uhrzeit ist bei den Bestätigungen nicht vermerkt."; }
   if (erreicht.length) await H.neuLesen([...new Set(erreicht.flatMap((p) => [...p.wochen]))]).catch(() => {});
-  return fertig(getan, nicht, `${viele(erreicht.length, "Person", "Personen")} erinnert, ${uhrVon(jetzt)}.${vermerk}`, { namen: erreicht.map((p) => p.name), ...(erreicht.length ? { zurueck: { porte: PLAN_LOESEN.ERINNERT_ZURUECK, args: { dinge: [...new Set(getan)], glocken: erreicht.map((p) => p.gid), ts: jetzt.toISOString(), wochen: [...new Set(erreicht.flatMap((p) => [...p.wochen]))].map((tag) => [tag, erreicht.filter((p) => p.wochen.has(tag)).map((p) => p.name)]) } } } : {}), ...(erste && !getan.length ? { text: `Schon erinnert, ${erste}.` } : {}) });
+  return fertig(getan, nicht, `${viele(erreicht.length, "Person", "Personen")} erinnert, ${uhrVon(jetzt)}${vermerk && `.${vermerk}`}`, { namen: erreicht.map((p) => p.name), ...(erreicht.length ? { zurueck: { porte: PLAN_LOESEN.ERINNERT_ZURUECK, args: { dinge: [...new Set(getan)], glocken: erreicht.map((p) => p.gid), ts: jetzt.toISOString(), wochen: [...new Set(erreicht.flatMap((p) => [...p.wochen]))].map((tag) => [tag, erreicht.filter((p) => p.wochen.has(tag)).map((p) => p.name)]) } } } : {}), ...(erste && !getan.length ? { text: `Schon erinnert, ${erste}.` } : {}) });
 }
 /** Die Erinnerung verschwindet bei der Person, und ihr Vermerk mit ihr. Wer sie schon gelesen hat, hat sie gelesen. */
 async function erinnertZurueck({ dinge, glocken, ts, wochen }, wer, H) {
   try { await H.zurueckziehen(L(glocken)); } catch (e) { return nichts(dinge, wort(e)); }
   let vermerk = ""; if (darf("bestaetigung", wer)) for (const [tag, namen] of L(wochen)) try { await H.erinnertZurueck(tag, namen, ts); } catch { vermerk = " Der Vermerk bei den Bestätigungen steht noch da."; }
-  await H.neuLesen(L(wochen).map(([tag]) => tag)).catch(() => {}); return { getan: L(dinge), nicht: [], text: `Erinnerung zurückgezogen, ${uhrVon(H.jetzt())}.${vermerk}`, zurueck: null };
+  await H.neuLesen(L(wochen).map(([tag]) => tag)).catch(() => {}); return { getan: L(dinge), nicht: [], text: `Erinnerung zurückgezogen, ${uhrVon(H.jetzt())}${vermerk && `.${vermerk}`}`, zurueck: null };
 }
 /** War der Plan noch gar nicht draußen, hilft keine Erinnerung : dann geht er mit demselben Druck raus, und die Person kann zusagen. */
 async function erinnernOderSenden(a, wer, H) {
@@ -115,7 +115,7 @@ async function bestaetigen(a, wer, H) {
   const posten = [], schon = new Set(), nicht = [...r.nicht];
   const s = await einzeln([...r.je.keys()], async (id) => { let grund = ""; for (const x of r.je.get(id)) { if (schon.has(x.e.id)) continue; try { const g = await H.zusagen({ week: x.week, e: x.e, wer, grund: "Im Zwilling vom Büro eingetragen" }); if (!g) { grund = `${x.e.name}: Es gibt inzwischen eine neuere Antwort.`; continue; } schon.add(x.e.id); posten.push({ id: g.id, weekTag: x.week.tag, name: x.e.name, ding: id }); } catch (e) { grund = `${x.e.name}: ${wort(e)}`; } } return grund; });
   await H.neuLesen([...new Set(posten.map((p) => p.weekTag))]).catch(() => {}); const leute = [...new Set(posten.map((p) => p.name))];
-  return { ...fertig(s.getan, [...nicht, ...s.nicht], `${viele(posten.length, "Zusage", "Zusagen")} eingetragen, ${uhrVon(H.jetzt())}.`), namen: leute, zurueck: posten.length ? { porte: PLAN_LOESEN.BESTAETIGT_ZURUECK, args: { posten, dinge: s.getan } } : null };
+  return { ...fertig(s.getan, [...nicht, ...s.nicht], `${viele(posten.length, "Zusage", "Zusagen")} eingetragen, ${uhrVon(H.jetzt())}`), namen: leute, zurueck: posten.length ? { porte: PLAN_LOESEN.BESTAETIGT_ZURUECK, args: { posten, dinge: s.getan } } : null };
 }
 async function bestaetigtZurueck({ posten, dinge }, wer, H) {
   if (!darf("bestaetigung", wer)) return nichts(dinge, KEIN_RECHT); const weeks = wochenVon(wer) || [], nicht = []; let n = 0;
@@ -161,7 +161,7 @@ async function senden(a, wer, H) {
     let r; try { r = await H.planSenden({ weekTag: weeks[wi].tag, wi, nur, namen: an, stempel: l.stempel, von: wer.name }); } catch (e) { r = { ok: false, refus: { text: wort(e) } }; }
     if (!r || r.ok !== true) { alle.forEach((id) => nicht.push([id, (r && r.refus && r.refus.text) || "Der Plan ist nicht gesendet."])); continue; } getan.push(...alle); namen.push(...an);
   }
-  const n = [...new Set(namen)]; return fertig(getan, nicht, `Plan an ${viele(n.length, "Person", "Personen")} gesendet, ${uhrVon(H.jetzt())}.`, { namen: n });
+  const n = [...new Set(namen)]; return fertig(getan, nicht, `Plan an ${viele(n.length, "Person", "Personen")} gesendet, ${uhrVon(H.jetzt())}`, { namen: n });
 }
 
 // ---------- Uhrzeit ----------
@@ -173,18 +173,26 @@ export function letzteUhrzeit(weeks, x) {
   const da = zeitraum(x.uhr), l = []; weeks.forEach((w) => { if (w && w.monday) L(w.blocks).forEach((b) => L(b.titles).length && b.titles.forEach((t, d) => { if (klein(t) !== klein(x.ort)) return; const D = (b.days || [])[d] || {}, z = zeitraum(D.uhrzeit); if (z.von && z.bis && z.von !== z.bis && !niemandVorOrt(D.status) && (!da.von || z.von === da.von)) l.push({ iso: isoDay(dayDate(w.monday, d)), ...z }); })); });
   const vor = l.filter((y) => y.iso <= x.iso).sort((p, q) => q.iso.localeCompare(p.iso)), nach = l.filter((y) => y.iso > x.iso).sort((p, q) => p.iso.localeCompare(q.iso)); return vor[0] || nach[0] || null;
 }
+/** Eine Schicht, oder « baustelle:<Name> » : ihre Schichten ab heute, denen Beginn oder Ende fehlt (JUMEAU-2, 25.12.). */
+function zeitSchichten(id, weeks, heute, name) {
+  const ort = (/^baustelle:(.+)$/u.exec(txt(id)) || [])[1]; if (!ort) { const x = schichtVon(id, weeks, heute, name); return x.grund ? x : { l: [x] }; }
+  const l = []; weeks.forEach((w) => { if (w && w.monday) L(w.blocks).forEach((b, bi) => L(b && b.titles).forEach((t, d) => { if (klein(t) !== klein(ort)) return; const x = schichtVon(`schicht:${isoDay(dayDate(w.monday, 0))}:${bi}-${d}`, weeks, heute); if (x.grund || x.iso < heute) return; const z = zeitraum(x.uhr); if (!z.von || !z.bis) l.push(x); })); });
+  return l.length ? { l } : { grund: "Dort fehlt ab heute keine Uhrzeit mehr." };
+}
 async function uhrzeit(a, wer, H) {
   if (!darf("plan", wer)) return nichts(a.dinge, KEIN_RECHT); if (!wochenVon(wer)) return nichts(a.dinge, UNGELESEN); const fest = txt(a.eingabe) ? zeitraum(a.eingabe) : null, erg = [], text = []; if (fest && (!fest.von || !fest.bis || fest.von === fest.bis)) return nichts(a.dinge, "Bitte Beginn und Ende angeben, zum Beispiel 07:00 bis 15:00.");
   const heute = berlinTag(H.jetzt()), r = await einzeln(a.dinge, async (id) => {
-    const weeks = wochenVon(wer), x = schichtVon(id, weeks, heute, (a.namen || {})[id]); if (x.grund) return x.grund; const da = zeitraum(x.uhr); if (!fest && da.von && da.bis) return `Dort steht schon eine Uhrzeit: ${da.von} bis ${da.bis}.`;
-    const z = fest || letzteUhrzeit(weeks, x); if (!z) return `${x.ort} hatte noch keine Schicht mit Uhrzeit. Trag Beginn und Ende ein.`;
-    erg.push(await schreiben(wer, { was: "ordre", art: "zeit", ort: x.ort, bi: x.bi, iso: [x.iso], beginn: z.von, ende: z.bis })); text.push(`${x.ort}, ${tagKurz(x.iso)}: ${z.von} bis ${z.bis}`); return "";
+    const weeks = wochenVon(wer), S = zeitSchichten(id, weeks, heute, (a.namen || {})[id]); if (S.grund) return S.grund; let gut = 0;
+    for (const x of S.l) { const da = zeitraum(x.uhr); if (!fest && da.von && da.bis) return `Dort steht schon eine Uhrzeit: ${da.von} bis ${da.bis}.`;
+      const z = fest || letzteUhrzeit(weeks, x); if (!z) continue;
+      erg.push(await schreiben(wer, { was: "ordre", art: "zeit", ort: x.ort, bi: x.bi, iso: [x.iso], beginn: z.von, ende: z.bis })); text.push(`${x.ort}, ${tagKurz(x.iso)}: ${z.von} bis ${z.bis}`); gut += 1; }
+    if (!gut) return `${S.l[0].ort} hatte noch keine Schicht mit Uhrzeit. Trag Beginn und Ende ein.`; return "";
   });
-  return fertig(r.getan, r.nicht, `${text.length === 1 ? `Eingetragen: ${text[0]}` : `${text.length} Uhrzeiten eingetragen`}, ${uhrVon(H.jetzt())}.`, { zeilen: text, zurueck: planZurueck(erg, r.getan) });
+  return fertig(r.getan, r.nicht, `${text.length === 1 ? `Eingetragen: ${text[0]}` : `${text.length} Uhrzeiten eingetragen`}, ${uhrVon(H.jetzt())}`, { zeilen: text, zurueck: planZurueck(erg, r.getan) });
 }
 
 /** Wo es eine frühere (oder nächste) Schicht mit Uhrzeit gibt. */
-async function uhrzeitKann(a, wer, H) { const weeks = wochenVon(wer); return !weeks ? null : a.dinge.filter((id) => { const x = schichtVon(id, weeks, berlinTag(H.jetzt()), (a.namen || {})[id]); return !x.grund && !!letzteUhrzeit(weeks, x); }); }
+async function uhrzeitKann(a, wer, H) { const weeks = wochenVon(wer); return !weeks ? null : a.dinge.filter((id) => { const S = zeitSchichten(id, weeks, berlinTag(H.jetzt()), (a.namen || {})[id]); return !S.grund && S.l.some((x) => letzteUhrzeit(weeks, x)); }); }
 
 // ---------- Sakra ----------
 const SAKRA = new Set(["150", "175"]), istSakra = (f) => SAKRA.has(String(funktionsCode(f) || "")), leer = (z) => !txt(z && z.gemeldet) && !txt(z && z.abgerechnet);
@@ -214,7 +222,7 @@ async function sakra(a, wer, H) {
 async function zurueck({ ergebnisse, dinge }, wer, H) {
   if (!darf("plan", wer)) return nichts(dinge, KEIN_RECHT); if (typeof hausVon(wer).tueren.planZuruecknehmen !== "function") return nichts(dinge, UNGELESEN); let n = 0;
   try { for (const e of [...L(ergebnisse)].reverse()) { const r = await hausVon(wer).tueren.planZuruecknehmen({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
-  return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
+  return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}`, zurueck: null };
 }
 const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnernOderSenden, [T.ERINNERT_ZURUECK]: erinnertZurueck, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, planUhrzeitKann: uhrzeitKann, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */

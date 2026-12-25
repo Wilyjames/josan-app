@@ -3,6 +3,7 @@
 //  Eine Tür handelt auf GENAU die gezeigten Dinge, liest vorher frisch, und sagt für jedes, was nicht ging. Rechte : dieselben wie auf dem Schirm.
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js";
 import { GELD_TUER, dingTeile, ohneHaus } from "./u-geld.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
@@ -191,7 +192,7 @@ async function aufgabe({ dinge: gezeigt, an, art, brief = "", bis = "" }, wer, H
   const liste = namen.slice(0, 20).join(", ") + (namen.length > 20 ? ` und ${namen.length - 20} weitere` : ""), titel = mahnung ? `${BRIEF[brief]} an den Kunden senden: Rechnung ${liste}` : art === "zahlung" ? `Beim Kunden nach der Zahlung fragen: Rechnung ${liste}` : TITEL[art] ? `${TITEL[art]}: ${liste}` : `Kosten einer Baustelle zuordnen: ${viele(namen.length, "Posten", "Posten")}`;
   if (wer.drole === "qm") { const h = await H.hinweis({ dinge, an, ursache: art === "nachtrag" ? "defizit" : mahnung ? "zahlung" : art, namen }, wer); return { ...h, nicht }; }   // das Qualitätsmanagement schlägt vor, es weist nicht zu (GF-03)
   const selbst = an === wer.drole;
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, ...(beschreibung ? { beschreibung } : {}), besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
+  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, ...(beschreibung ? { beschreibung } : {}), besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: dinge, nicht, ...(mahnung ? { hinweis: "Der fertige Text steht in der Aufgabe. An den Kunden ging noch nichts." } : {}), text: `${selbst ? "In deinen Aufgaben" : `Aufgabe an ${DIENST[an]}`}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {

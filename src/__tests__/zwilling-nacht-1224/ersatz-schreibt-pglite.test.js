@@ -1,5 +1,5 @@
 // ============================================================
-//  ZWILLING-SMART-3 (25.12.2026) · T5, l'Ersatz ÉCRIT par le serveur : la migration 20261224016800 et le PAQUET déployé, sur le monde de banc.
+//  ZWILLING-SMART-3 (25.12.2026) · T5, l'Ersatz ÉCRIT par le serveur : la migration 20261224017200 et le PAQUET déployé, sur le monde de banc.
 //  La même case, la même chaîne que l'app, sous « Wily (automatisch) » ; l'app reste première ; tout ou rien.
 // ============================================================
 import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";
@@ -16,7 +16,7 @@ import { planStandStempeln } from "../../lib/planStand.js";
 import { packWeek, unpackWeek } from "../../lib/woche.js";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", f), "utf8"));
-const NAME = "20261224016800_zwilling_ersatz_schreibt_1225", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), VOR = lies("migrations/20261224016200_zwilling_ersatz_server_1224.sql"), GESTE = "pl.app.ersatzKette.ersatzSchichtUebernehmen";
+const NAME = "20261224017200_zwilling_ersatz_schreibt_1225", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), VOR = lies("migrations/20261224016200_zwilling_ersatz_server_1224.sql"), GESTE = "pl.app.ersatzKette.ersatzSchichtUebernehmen";
 let db, MO, W, ZELLE, AB, ER, T, START;
 const q = async (s, p) => (await db.query(s, p)).rows, eins = async (s, p) => Object.values((await q(s, p))[0])[0];
 const karte = (o) => q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);

@@ -97,7 +97,7 @@ Deno.serve(async (req: Request) => {
       return Response.json({ version: FUNKTION_VERSION, ...(await ersatzMessen({ karteLesen, standHolen, weekTag: w.tag })) });
     }
     const r = await ersatzLauf({ karteLesen, standHolen, nehmen: () => rpc("zwilling_ersatz_nehmen", {}), speichern: (m: string, p: unknown) => rpc("zwilling_ersatz_speichern", { p_marke: m, p }) });
-    // T5 lot 2 (migration 20261224016800, clé zwilling:ersatz_server_schreibt_1225) : éteinte, seule la carte est lue
+    // T5 lot 2 (migration 20261224017200, clé zwilling:ersatz_server_schreibt_1225) : éteinte, seule la carte est lue
     const geschrieben = await ersatzSchreiben({ karteLesen, standHolen, reifen: () => rpc("zwilling_ersatz_reifen", {}),
       kettenLesen: async () => { const t = await db.appState("state:ketten"); return t == null ? null : JSON.parse(t); },
       schreiben: (id: string, m: string, p: unknown) => rpc("zwilling_ersatz_schreiben", { p_id: id, p_marke: m, p }),
