@@ -1086,7 +1086,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:44` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:208` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1173,8 +1173,8 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | ketten.eineHandMessen | `src/lib/ketten/eineHand.js:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | glocke.geschwisterQuittieren | `src/lib/zwilling/signalEinmal.js:323` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:55` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:46` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.meldungenZurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.divergenzAufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.lesequelleSetzen | `src/modules/diagnose/components/DiagnoseView.jsx:688` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1526,8 +1526,8 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | assistent.dauerauftraegeSichern | `src/modules/assistent/dauerauftragServer.js:33` | D4 | Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:41) |
 | antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:179` | D5 |  |
 | assistent.dauerauftragSetzen | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224` | D5 |  |
-| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:55` | D5 |  |
-| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:46` | D5 |  |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:54` | D5 |  |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 |  |
 | band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:48` | D5 |  |
 | chat.problemAlsFall | `src/modules/zwillingRegler/q2/chatProblem.js:43` | D5 |  |
 | datencenter.anfrageErledigen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 |  |
@@ -1650,7 +1650,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | Diagnose (DivergenzAufheben.jsx) |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | Diagnose › Reparatur (DiagnoseView.jsx) |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | Diagnose (DiagnoseView.jsx « Backfill ») |
-| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:44` | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
 | planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:208` | D5 | Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js) |
 | planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | Planspiel › Einstellen (geste netzSteuerung) |
 | server.edge.admin-accounts | — | D5 | Stammdaten › Konto, Diagnose (liste) |

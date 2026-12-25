@@ -1852,11 +1852,11 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:24 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
-    "src/modules/autopilotPlanung/tauschAuto.js:45",
-    "src/modules/autopilotPlanung/tauschAuto.js:55"
+    "src/modules/autopilotPlanung/tauschAuto.js:44",
+    "src/modules/autopilotPlanung/tauschAuto.js:54"
    ]
   },
   {

@@ -1205,7 +1205,7 @@
     "src/modules/antraege/repository.js:748",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311",
-    "src/modules/autopilotPlanung/tauschAuto.js:55",
+    "src/modules/autopilotPlanung/tauschAuto.js:54",
     "src/modules/antraege/hooks.js:55"
    ],
    "ecrit": [
@@ -2432,7 +2432,7 @@
    "domaene": "plan",
    "regler": {
     "wo": [
-     "src/modules/autopilotPlanung/tauschAuto.js:64 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
+     "src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
      "src/modules/autopilotPlanung/schalter.js:45",
      "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
     ],
@@ -2462,7 +2462,7 @@
    "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
    "schutz": [
     {
-     "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
+     "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
      "plafond": "TAUSCH_AUTO_FREIGEGEBEN = false",
      "quoi": "l'inscription automatique reste éteinte même sous autopilote niveau 4"
     }
@@ -2516,7 +2516,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:33) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
+      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:32) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
       "schwelle": "autopilotDarf('plan', 4)",
       "sichtbar": "toast « Tausch automatisch im Plan eingetragen », trace autopilot_planung_melden, cloches tausch_umgesetzt",
       "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1389)"
@@ -2532,7 +2532,7 @@
       "1": "src/modules/antraege/repository.js:634 (cloche émise à tout niveau)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
       "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311)",
-      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:64 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
+      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:63 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
     }
@@ -3597,7 +3597,7 @@
    "quoi": "antragLoeschen n'a aucun appelant (seul hooks.js:45 l'expose) : la corbeille et antragWiederherstellen ne servent jamais."
   },
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false : l'inscription automatique du Tausch est lue sous niveau 4 mais coupée en dur."
   },
   {
@@ -3882,7 +3882,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "gelesen ohne Wirkung",
-   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:24)"
+   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:23)"
   },
   {
    "ablauf": "D4.antraege.tauschEntscheiden",
@@ -4251,7 +4251,7 @@
  ],
  "schutz": [
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "plafond": "Tausch auto 0",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false"
   }

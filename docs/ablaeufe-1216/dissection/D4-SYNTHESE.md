@@ -23,7 +23,7 @@ Il y a trois lecteurs, et un seul agit vraiment.
 2. **`src/lib/assistent/wissen/vollHandeln.js:145-155`.** Josan lit le niveau de la ligne du catalogue jumeau.
    - Au niveau 4 et plus, il pose quand même `wartetAufJa: true` (l.152).
    - Les niveaux 4 et 5 sont donc « Regler ohne Wirkung, gelesen ohne Wirkung ».
-3. **`src/modules/autopilotPlanung/tauschAuto.js:24`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.
+3. **`src/modules/autopilotPlanung/tauschAuto.js:23`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.
    - Le niveau « plan » est lu, mais l'inscription automatique d'un Tausch ne se fait jamais.
    - C'est encore « gelesen ohne Wirkung ».
 
@@ -38,7 +38,7 @@ Leurs niveaux 1 à 3 sont donc « gelesen ohne Wirkung » ou « nicht gelesen »
 
 | réglage | maille | lu par du code D4 ? |
 |---|---|---|
-| `zwilling_selbststaendigkeit_setzen` → `autopilot_stufen_lesen` (`…120400_autopilot_lecteur.sql:28`) → `autopilotStufe/Darf` (`src/lib/autopilot/autopilot.js:55-66`) | **domaine** (verw, komm, geld, plan, terrain, ln, res, netz) | verw : 1 pas ; plan : 1 pas (coupé en dur) ; les autres : non |
+| `zwilling_selbststaendigkeit_setzen` → `autopilot_stufen_lesen` (`…120400_autopilot_lecteur.sql:28`) → `autopilotStufe/Darf` (`src/lib/autopilot/autopilot.js:55-68`) | **domaine** (verw, komm, geld, plan, terrain, ln, res, netz) | verw : 1 pas ; plan : 1 pas (coupé en dur) ; les autres : non |
 | `zwilling_autonomie_setzen` (l.139) | **ligne du catalogue jumeau** (≈ geste) | Josan seulement (`vollHandeln.js:142`), et le niveau 4 attend un Ja |
 | `netz_steuerung_anwenden` (échelle 0–3, `…20261201003100_netz_steuerung.sql`) / `netz_schritt_steuerung_*` | **geste du Netz / pas d'un Ablauf Netz** | non : aucun Ablauf D4 n'est un Ablauf du Netz |
 
@@ -68,7 +68,7 @@ La liste complète est dans `D4.json › schutz`. Ceux que la Chefin veut transf
   - sinon 4, et 5 seulement avec seuil stufe5.
 - `…autopilot_autonomie.sql:301` : `Lohn bleibt immer Stufe 1` (22023) dans `zwilling_selbststaendigkeit_setzen`.
 - `src/lib/autopilot/autopilot.js:25-31` : un domaine « lohn » ou « paie » est toujours faux.
-- `src/modules/autopilotPlanung/tauschAuto.js:24` : Tausch automatique 0, en dur.
+- `src/modules/autopilotPlanung/tauschAuto.js:23` : Tausch automatique 0, en dur.
 - `src/modules/datencenter/planAusfuehrung.js:45` : un Ja par étape (garde-fou 3).
 - `src/modules/datencenter/domaenen.js:75` : le domaine lohn n'est jamais nachgeführt.
 

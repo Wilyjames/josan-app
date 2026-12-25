@@ -4258,7 +4258,7 @@
     "D2.ln.mahnen",
     "D2.ln.rechnung"
    ],
-   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:62) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository"
+   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:64) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository"
   },
   {
    "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:178",
