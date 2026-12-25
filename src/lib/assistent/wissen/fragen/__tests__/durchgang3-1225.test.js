@@ -14,3 +14,8 @@ it("ein Auftrag, anders gesagt, bleibt ein Auftrag ; eine Frage bleibt eine Frag
   for (const t of ["wann musst du arbeiten", "Was ist mit den Schuhen von Max?"]) expect(istAenderungsauftrag(t), t).toBe(false);
 });
 it("der verneinte Tag ist nicht der gefragte", () => { expect(satzKern("Wer ist am Dienstag in Musterstadt eingeteilt, nicht Montag?")).not.toMatch(/Montag/); expect(satzKern("Wer arbeitet nicht am Montag?")).toMatch(/Montag/); });
+it("Steuerklasse : genau das Recht des Schirms « Löhne », keine eigene Liste", async () => {
+  const { LESER } = await import("../leser/index.js"); const { ansichtenVon } = await import("../../../../roles.js"); const { BUERO_PROFILE } = await import("../../szenario.js"); const q = await import("node:fs");
+  expect(q.readFileSync("src/lib/assistent/wissen/fragen/leser/leute1224.js", "utf8")).not.toMatch(/nur: \["lohn", "chefin", "master"\]/); expect(LESER["pers-f30"]).toBeTruthy();
+  for (const p of BUERO_PROFILE) { const r = LESER["pers-f30"].leser({ f: { text: "steuerklasse", personen: [], zeit: {} }, drole: p, heute: "2026-12-16", leute: [{ id: "m1", name: "Alba Testmann", steuerklasse: "1" }], q: {} }); expect([p, r.recht !== true]).toEqual([p, ansichtenVon(p).includes("loehne")]); }
+});

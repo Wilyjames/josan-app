@@ -13,7 +13,7 @@ const SPERRE = {
   uk_storno: /\b(?:absperr\S*|\S*bake\S*|\S*gitter\S*|\S*leuchte\S*|\S*lampe\S*|material|bagger|\S*wagen|bus|kombi|helme?)\b/iu,
   uk_buchen: /\b(?:\S*wagen|bus|kombi|fahrzeug|auto|bagger|material|absperr\S*)\b/iu,
   uk_vertrag_bis: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu, uk_vertrag_ende: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu,
-  fz_kosten: /\btüv\b(?!.*(?:€|\beuro\b))/iu,
+  fz_kosten: /^(?!.*(?:€|\beuro\b)).*\btüv\b/iu,
   fahrzeug: /\b(?:kaputt|spiegel|kratzer|beule|delle|schaden|unfall|versicherung)\b/iu,
   "lohnabrechnung-da": /\b(?:erstattung\S*|tank\S*|beleg\S*)\b/iu,
   pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,

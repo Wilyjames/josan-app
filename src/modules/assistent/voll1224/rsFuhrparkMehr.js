@@ -2,7 +2,7 @@
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { hatRecht } from "../../../lib/rechte.js";
 import { txt, klein, nein, maVon, tagLesen, datumZahlen, rufNeu, RUECKNAHME, TAGWORT } from "../handelnBueroHilfe.js"; import { holen, frisch, schreiben, recht, GEAENDERT } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js"; import { autoIm } from "./rsFuhrpark.js"; import { fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js"; import { grundSatz } from "./rsKraftBelege.js";
 const repo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository, rein = (s) => txt(s).replace(/[.!]+$/u, ""), R = (p) => ({ rolle: p.profil, schreibRechte: p.schreibRechte });
-const FRAGE = /\?\s*$|^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|erinner\p{L}*|weise)(?!\p{L})/iu, ANFRAGE = /(?:fahrzeug|auto|wagen)-?\s?anfrage/iu;
+const FRAGE = /\?\s*$|^(?:bitte\s+)?(?:(?:bei|an|mit|für|von)\s+(?:wem|welche\p{L}*)|wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|erinner\p{L}*|weise)(?!\p{L})/iu, ANFRAGE = /(?:fahrzeug|auto|wagen)-?\s?anfrage/iu;
 
 export async function anfrageLesen(o, h) {
   const g = grundSatz(o.satz), kopf = g ? rein(o.satz).slice(0, rein(o.satz).lastIndexOf(g)) : o.satz, p = h.person({ ...o, satz: kopf }); if (p.halt) return { halt: p.halt }; const r = await holen(o, "rsFuhrpark"); if (r.halt) return r;
