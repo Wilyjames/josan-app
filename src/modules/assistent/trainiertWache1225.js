@@ -38,7 +38,7 @@ const GEGENTEIL = [
 ];
 export function passt(x, roh) {
   const s = String(roh || ""), auftrag = x.art === "auftrag"; if (!auftrag) return "ja";
-  if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s))) return "nein";
+  if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !BRAUCHT[1][1].test(s))) return "nein";
   if (zweiBitten(s) || x.verliert || BRAUCHT.some(([k, w]) => k.test(x.id || "") && !w.test(s))) return "knopf";
   return "ja";
 }

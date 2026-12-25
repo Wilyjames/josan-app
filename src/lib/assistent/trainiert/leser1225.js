@@ -39,5 +39,5 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     if (aus.length === 3) break;
   }
   // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
-  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => (fehlt(x, m.z) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
+  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => ((fehlt(x, m.z) && !(!drole && x.art === "frage" && /^heute/iu.test(m.z))) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
 }
