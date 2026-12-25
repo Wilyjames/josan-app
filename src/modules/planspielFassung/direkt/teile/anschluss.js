@@ -2,6 +2,7 @@
 // Lecture seule. Chaque source est lue pour elle-même : l'une tombe, les autres restent, et la page nomme celle qui manque. Un profil sans l'écran de l'app ne demande rien.
 import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
+import { maStatus, teamLesen, vierzehnTage } from '../maStatus.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
 import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
 import { planGeoeffnetAn } from '../../../ma-design/planGeoeffnet1224.js'
@@ -28,7 +29,7 @@ export const teil = {
   schluessel: Object.values(SCHLUESSEL), kopieSelbst: Object.values(SCHLUESSEL),
   async rechne(K) {
     const [{ sGetStand }, R, { sichtVon, LEITUNG }, { anschlussBauen }, { notationFuerMa, notationRegelnMitStandard }, { dossierSichtbar }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../rechte.js'), import('../anschluss/dinge.js'), import('../../../notation/logic.js'), import('../../../../lib/smart/dossierBestand.js')])
-    const rechte = K.werte.has('RECHTE') ? K.werte.get('RECHTE') : null, sicht = R.ansichtenVon(K.profil), stand = {}, wert = {}, seit = new Date(Date.parse(K.heute + 'T00:00:00Z') - 14 * 864e5).toISOString().slice(0, 10)   // un jour, pas un instant : la demande part d'avance (vorrat.gen.js)
+    const rechte = K.werte.has('RECHTE') ? K.werte.get('RECHTE') : null, sicht = R.ansichtenVon(K.profil), stand = {}, wert = {}, seit = vierzehnTage(K.heute)   // un jour, pas un instant : la demande part d'avance (vorrat.gen.js)
     const los = [
       ...Object.entries(SCHLUESSEL).map(async ([q, key]) => {
         if (!SCHIRME[q].some((v) => sicht.includes(v)) || sichtVon(rechte, key) === 'zu') { stand[q] = 'zu'; return }
@@ -38,7 +39,7 @@ export const teil = {
         ['geoeffnet', 'ma_plan_geoeffnet_lesen', { p_tags: [...new Set((K.IQ.weeks || []).map((w) => w && w.tag).filter(Boolean))] }, planGeoeffnetAn() && sicht.includes('unbest')]].map(async ([q, rpc, p, darf]) => {
         if (!darf) { stand[q] = q === 'geoeffnet' ? 'aus' : 'zu'; return }   // geoeffnet : clé éteinte ou profil qui ne voit pas les Zusagen → rien n'est demandé, rien n'est dit
         if (q === 'josan' && readFromKarte()['smart.dauerauftrag_server'] !== 'ein') { stand[q] = 'aus'; return }   // die App selbst zeigt es dann nicht
-        try { const { data, error } = await (NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
+        try { const { data, error } = await (q === 'checkin' ? maStatus(K) : q === 'team' || q === 'gruppe' ? teamLesen(K, rpc) : NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
       }),
     ]
     los.push(bilanzLesen(K, sicht, (k) => sichtVon(rechte, k)).then(([s, w]) => { stand.bilanz = s; wert.bilanz = w }, (e) => { stand.bilanz = zustand(e) }),

@@ -92,7 +92,9 @@ beforeAll(async () => {
 
 // P1 (24.12) : seule différence, vue champ par champ : « verlauf[].am » des lignes nées des migrations porte l'heure où CHAQUE monde a été
 // construit (deux mondes, deux heures). L'heure devient son rang dans la réponse (la 1re, la 2e …) ; tout le reste reste égal au caractère.
-const ohneBauzeit = (t) => { const r = new Map(); return t.replace(/"am":\s*"(\d{4}-[^"]*)"/g, (_, z) => { if (!r.has(z)) r.set(z, r.size + 1); return `"am":"Zeit ${r.get(z)}"`; }); };
+// Z3 (25.12.) : dasselbe für die Fristen, die eine Migration setzt : ihre Kennung ist gewürfelt, ihr « geaendert_am » die Bauzeit. Auch sie werden zum Rang.
+const ohneBauzeit = (t) => { const rang = (r, z) => { if (!r.has(z)) r.set(z, r.size + 1); return r.get(z); }, zeit = new Map(), kenn = new Map();
+  return t.replace(/"(am|geaendert_am)":\s*"(\d{4}-[^"]*)"/g, (_, f, z) => `"${f}":"Zeit ${rang(zeit, z)}"`).replace(/"id":\s*"([0-9a-f]{8}-[0-9a-f-]{27})"/g, (_, z) => `"id":"Kennung ${rang(kenn, z)}"`); };
 
 describe("HOTFIX 120800 — la Zwilling-Steuerung, même réponse, en une requête", () => {
   it("① le JSON des deux lectures est égal au caractère, dans les cinq états", () => {

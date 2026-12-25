@@ -67,3 +67,16 @@ hab hier 89,90 bar bezahlt für druckerpapier und toner, heute, kasse
 12,50 Euro bar ausgegeben für Kaffee
 Barausgabe 30 Euro für Briefmarken
 hab 45 euro ausgelegt für schrauben
+== nt_schritt | chefin | N-002
+N-002 bitte zur prüfung geben || Gib den Nachtrag N-002 zur Prüfung
+nachtrag n-002 in die prüfung || zur Prüfung
+gib nachtrag n-002 zur prüfung || zur Prüfung
+nachtrag n-002 nochmal prüfen || zur Prüfung
+== lnmail_adresse | chefin | ln@probe.example;Kunde Eins
+bei kunde eins kommt noch die mail ln@probe.example dazu || dazu
+die ln von kunde eins ab jetzt auch an ln@probe.example || dazu
+trag ln@probe.example zusätzlich bei kunde eins ein || dazu
+füg bei kunde eins die adresse ln@probe.example hinzu || dazu
+ln@probe.example bei kunde eins rausnehmen || Entfern
+nimm ln@probe.example bei kunde eins raus || Entfern
+lösch die mail ln@probe.example bei kunde eins || Entfern

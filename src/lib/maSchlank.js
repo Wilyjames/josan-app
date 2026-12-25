@@ -18,8 +18,14 @@
 // ============================================================
 import { umgebungVonHost, HOSTS_PRODUKTION } from "./umgebung.js";
 // R3637A · 31.10.2026 : der Merker lebt in lib/letzteRolle.js (ohne Seiteneffekt) ; hier weitergereicht.
-import { letzteRolleLesen } from "./letzteRolle.js";
-export { LETZTE_ROLLE_KEY, letzteRolleMerken, letzteRolleLesen } from "./letzteRolle.js";
+import { letzteRolleLesen, letzteRolleMerken as merken } from "./letzteRolle.js"; import { nachDerWelle } from "./startSchlank.jsx";
+export { LETZTE_ROLLE_KEY, letzteRolleLesen } from "./letzteRolle.js";
+/** Das Profil ist gelesen (AuthGate). Die Rolle wird gemerkt ; 12 s nach dem Laden der Seite kommen Hören und Stimme von Wily leise auf das Gerät (josan:stimme_bereit_1225 ; AUS : nichts). */
+let bereitGeplant = false;
+export function letzteRolleMerken(role) {
+  merken(role); if (bereitGeplant || !role || typeof window === "undefined") return; bereitGeplant = true;
+  nachDerWelle(() => { import("./stimme/bereitHalten1225.js").then((m) => m.bereitHalten({ rolle: letzteRolleLesen() || role })).catch(() => {}); }, 12000);
+}
 export const UEBERSTEUERUNG_KEY = "v2:ma_schlank";
 
 // LENTEUR 06.11 · point 2 (ordre du coordinateur) : AN aussi sur l'hôte de prod RÉEL

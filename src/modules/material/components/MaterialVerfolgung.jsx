@@ -26,7 +26,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // §6.4 — le retour par exception : la logique est pure et testée.
 import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js"; import { sammelTransferFehlt } from "../baustellenSicht.js";   // 11.11 · revue §17.16 : la lacune du transfert se nomme là où la maison garde ses planificateurs purs
-import { matDeepLink } from "../../../lib/qr.js"; import { einheitZusatz } from "../materialName.js";   // §17.23 : le mot d'unité qui s'ajoute à un nombre, une seule autorité
+import { matDeepLink } from "../../../lib/qr.js"; import { artikelNameOder, einheitZusatz } from "../materialName.js";   // §17.23 : le mot d'unité qui s'ajoute à un nombre, une seule autorité
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
@@ -532,7 +532,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     const fo = folgeFuer("mat_buchung_weg", { artikelId: b.artikelId, bewegungId: b.id }, "Löschen");
     const a = await frage({ folgen: fo,
       titel: tt("Diese Verlaufszeile wirklich löschen?"),
-      text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge}${einheitZusatz(artById.get(b.artikelId))} · ${b.baustelle || "—"}`,
+      text: `${artikelNameOder(artById.get(b.artikelId), b.artikelId)} · ${b.menge}${einheitZusatz(artById.get(b.artikelId))} · ${b.baustelle || "—"}`,
       // 04.09.2026 (règle 1) — audit A2-31 : le motif était obligatoire, mais
       // AUCUNE phrase ne disait ce qu'on perd. Une ligne du Journal est la
       // preuve d'un mouvement de stock : elle ne revient pas.
@@ -708,7 +708,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   //  porte rejuge tout derrière l'écran : le droit (`rolle`), le mois clos, le
   //  plafond du stock. L'écran ne fait qu'annoncer — il ne décide pas.
   // ============================================================
-  const artName = (b) => (artById.get(b.artikelId) || {}).name || b.artikelId;
+  const artName = (b) => artikelNameOder(artById.get(b.artikelId), b.artikelId);
   /** La quantité encore dehors sur la Baustelle de cette écriture. */
   const nochDraussen = (b) => {
     const stand = artikelStand(artById.get(b.artikelId), bewegungen);
@@ -1170,7 +1170,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   <div className="mat-pruef-label">📸 {tt("Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen")}</div>
                   <PruefFoto fileId={r.fotoId} name={r.fotoName} onOpen={setVorschau}
                     onLoaded={()=>setGepruefteUploads((s)=>{if(s.has(r.id))return s;const n=new Set(s);n.add(r.id);return n;})} />
-                  <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
+                  <div className="kf-item-h"><b className="kf-item-t">📦 {artikelNameOder(a, r.artikelId)}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
                   <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span><span>🕒 {zeitLang(r.createdAt)}</span></div>
                   <div className="mat-pruef-details">
                     <span>{tt("Zustand bei Rückgabe")}: <b>{tt(zustandWort(r.zustand || "einsatzbereit"))}</b></span>
@@ -1230,7 +1230,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   const a = artById.get(r.artikelId);
                   const frei = r.status === "akzeptiert";
                   return <div className={"kf-item " + (frei ? "gruen" : "rot")} key={"e-" + r.id}>
-                    <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b>
+                    <div className="kf-item-h"><b className="kf-item-t">📦 {artikelNameOder(a, r.artikelId)}</b>
                       <span className="grow" />
                       <span className={"kf-chip " + (frei ? "gruen" : "rot")}>
                         {frei ? tt("freigegeben") : tt("abgelehnt")}</span><WartetAufNetz schluessel="state:material" liste="rueckgaben" id={r.id} klasse="kf-chip orange" wort="noch nicht beim Server" /></div>
@@ -1324,7 +1324,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         : b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}
                         {b.storniert && <span className="wchip red mv-storno" title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
                         {b.fehlgeschlagen && <span className="wchip amber mv-fehl" title={(b.fehlgeschlagenGrund||"")+(b.fehlgeschlagenVon?` · ${b.fehlgeschlagenVon}`:"")}>{tt("fehlgeschlagen")}</span>}</td>
-                      <td className="b" data-l={tt("Material")}>{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
+                      <td className="b" data-l={tt("Material")}>{artikelNameOder(artById.get(b.artikelId), b.artikelId)}</td>
                       <td className="r tnum" data-l={tt("Menge")}>{b.menge}</td>
                       <td className="fns" data-l={tt("Baustelle")}>{b.baustelle || "—"}</td>
                       {/* 09.08 : l'AUTEUR n'est pas le DESTINATAIRE.
@@ -1459,7 +1459,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // `artikelId`. La boîte affichait « · 2 · T12-C »,
                               // sans dire DE QUOI on parle. Même motif que
                               // `journalLoeschen` (l. ~317), qui le fait bien.
-                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${draussen}${draussen<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
+                              text:`${artikelNameOder(artById.get(b.artikelId), b.artikelId)} · ${draussen}${draussen<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
                               // La phrase ne parle QUE du cas dont elle parle :
                               // « une PARTIE seulement » suppose qu'il en reste
                               // une. À zéro, le nombre `0/n` dit déjà tout, et
@@ -1508,7 +1508,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // engage — même autorité que les deux boîtes
                               // voisines, nommée ici avant l'appel pour ne pas
                               // se faire compter comme l'une d'elles.
-                              const artName=(artById.get(b.artikelId)||{}).name||b.artikelId;
+                              const artName=artikelNameOder(artById.get(b.artikelId), b.artikelId);
                               const fo=folgeFuer("mat_storno_auf",{artikelId:b.artikelId,menge:b.menge,baustelle:b.baustelle,person:b.empfaenger||""},"Aufheben");const a=await frage({folgen:fo,titel:tt("Fehlschlag aufheben — warum?"),
                                 text:`${artName} · ${b.baustelle||"—"}`,
                                 details:tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf."),
@@ -1559,7 +1559,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               const fo=folgeFuer("mat_storno",{artikelId:b.artikelId,menge:rueck,baustelle:b.baustelle},"Stornieren");const a=await frage({folgen:fo,titel:tt("Diese Ausgabe wirklich stornieren?"),
                               // Même défaut, trouvé au balayage : ce bouton
                               // n'a JAMAIS nommé son article non plus.
-                              text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${rueck}${rueck<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
+                              text:`${artikelNameOder(artById.get(b.artikelId), b.artikelId)} · ${rueck}${rueck<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
                               // Mesuré à l'écran le 21.08 sur une Ausgabe dont
                               // tout était rentré : `0/4` + « une PARTIE
                               // seulement est encore dehors » — le nombre disait

@@ -49,7 +49,7 @@ describe("fristen · probe schreibt nichts", () => {
     expect(fristen.probe({ art: "schritt", element: "x", portee: "projekt", ref: "", wert: 3 }).nein).toBe("Zuerst Profil oder Projekt wählen.");
     expect(fristen.probe({ art: "schritt", element: "x", wert: 0 }).nein).toBe("Bitte einen Wert über 0 eingeben.");
     expect(fristen.probe({ art: "schritt", element: "x", wert: 4000 }).ok).toBe(false);
-    expect(fristen.probe({ art: "schritt", element: "lohn_monat", wert: 3 }).nein).toMatch(/Lohn bleibt außen/);
+    expect(fristen.probe({ art: "schritt", element: "lohn_monat", wert: 3 }).ok).toBe(true);   // Chef, 25.12. : la paie se règle aussi
     expect(P.fristSetzen).not.toHaveBeenCalled();
   });
 });

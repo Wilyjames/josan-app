@@ -500,7 +500,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -550,7 +550,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -600,7 +600,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -650,7 +650,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -2405,7 +2405,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2413,7 +2413,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:898",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:900",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2433,7 +2433,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:905",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:910",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "geaendert",
@@ -2540,7 +2540,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -2640,7 +2640,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:904",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:908",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2686,9 +2686,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30}",
     "status": "Problem",
@@ -2751,9 +2751,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -2813,7 +2813,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2821,7 +2821,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1194",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1200",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2831,7 +2831,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1193",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1199",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même statut, la porte repose la même valeur : l'état final ne change pas, mais chaque répétition ajoute une ligne de Verlauf",
@@ -2841,7 +2841,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1211",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1217",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "status_gesetzt",
@@ -2895,9 +2895,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -2933,7 +2933,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -2983,9 +2983,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30}",
     "status": "Beendet",
@@ -3002,7 +3002,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1210"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1216"
      },
      {
       "was": "état final",
@@ -3032,14 +3032,14 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1210",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1216",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1210"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1216"
      },
      "endzustand": "le statut est Beendet : le dernier écrivain gagne, la porte ne compare pas à l'état lu ; deux lignes status_gesetzt au Verlauf, la pièce reste unique"
     }
@@ -6176,7 +6176,7 @@
      "porte": "fuhrparkAbzugRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:131",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:151",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6304,7 +6304,7 @@
      "porte": "fuhrparkAbzugRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:131",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:151",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -13362,7 +13362,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -13440,7 +13440,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -13543,7 +13543,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -14005,7 +14005,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14091,7 +14091,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14201,7 +14201,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14280,7 +14280,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14433,7 +14433,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14515,7 +14515,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14618,7 +14618,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14697,7 +14697,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    }
   },
   {
@@ -14848,7 +14848,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.stornieren#kontrolle"
@@ -14925,7 +14925,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -15027,7 +15027,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -17511,9 +17511,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m07",
@@ -17533,7 +17533,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund des Fahrerwechsels ist Pflicht.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1003"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1009"
    },
    "lesen": [
     {
@@ -17551,11 +17551,11 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1003",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1009",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund des Fahrerwechsels ist Pflicht.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1003"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1009"
     }
    ],
    "deckt": [
@@ -17583,9 +17583,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m07",
@@ -17673,7 +17673,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17681,7 +17681,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1011",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1017",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17691,7 +17691,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1005",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1011",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit la liste (l.1001-1002) et réécrit le même conducteur : même état, mais une seconde trace et de secondes cloches",
@@ -17701,7 +17701,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1015",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1021",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_gewechselt",
@@ -17754,9 +17754,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m07",
@@ -17794,7 +17794,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17838,9 +17838,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m09",
@@ -17889,7 +17889,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1014",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1020",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21821,7 +21821,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -21870,9 +21870,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:971)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:965",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:971",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
@@ -21907,7 +21907,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -21995,7 +21995,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22043,9 +22043,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1438)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1444)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1438",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1444",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -22070,7 +22070,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1463"
     }
    },
    "erwartet": {
@@ -22094,7 +22094,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22204,7 +22204,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22253,9 +22253,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:935)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:941)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:935",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:941",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
@@ -22290,7 +22290,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22338,9 +22338,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1219)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1225)",
    "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1219",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1225",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
     "ja": true,
@@ -22376,7 +22376,7 @@
      "porte": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22424,9 +22424,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1256)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1250",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1256",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -22464,7 +22464,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22512,9 +22512,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1295)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1301)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1295",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1301",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
@@ -22553,7 +22553,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22601,9 +22601,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -22631,7 +22631,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22679,9 +22679,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m07",
@@ -22719,7 +22719,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerWechseln",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22761,9 +22761,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1159)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1165)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1159",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1165",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -22790,7 +22790,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22838,9 +22838,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1334)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1340)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1334",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1340",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -22879,7 +22879,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -22927,9 +22927,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -22965,7 +22965,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -23684,9 +23684,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1612)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1618)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1612",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1618",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Fahrgemeinschaft",
@@ -23721,7 +23721,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1665",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1671",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -23770,9 +23770,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1594)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1588",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1594",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -23808,7 +23808,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1665",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1671",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -23857,9 +23857,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1647)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1641",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1647",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Mitarbeiter 15 attend toujours au Treffpunkt",
@@ -23894,7 +23894,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1665",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1671",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -23942,9 +23942,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1527)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1533)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1527",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1533",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -23988,7 +23988,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1551",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1557",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -35683,7 +35683,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -35853,9 +35853,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:935)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:941)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:935",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:941",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "",
@@ -35872,7 +35872,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:936"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:942"
    },
    "lesen": [
     {
@@ -35890,11 +35890,11 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:936",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:942",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:936"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:942"
     }
    ],
    "deckt": [
@@ -35928,9 +35928,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:935)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:941)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:935",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:941",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
@@ -35965,7 +35965,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -36015,9 +36015,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:935)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:941)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:935",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:941",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30}",
     "grund": "second onglet, même retrait",
@@ -36029,13 +36029,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:941",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:947",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:946"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:952"
      },
      {
       "was": "état final",
@@ -36065,16 +36065,16 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:946",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:952",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:941",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:947",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:946"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:952"
      },
      "endzustand": "la pièce est en « Änderung erforderlich » une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut déjà changé"
     }
@@ -38231,9 +38231,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:129)",
    "tor": "fuhrparkAbzugRepository.ablehnen",
-   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:129",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg2»>",
     "grund": "",
@@ -38262,7 +38262,7 @@
      "porte": "fuhrparkAbzugRepository.ablehnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:112",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:132",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -38300,9 +38300,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:129)",
    "tor": "fuhrparkAbzugRepository.ablehnen",
-   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:129",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg2»>",
     "grund": "LAUF 4, essai : Bescheid an den Halter adressiert, kein Abzug",
@@ -38316,7 +38316,7 @@
      "filter": {
       "key": "eq.state:lohnabzug_fuhrpark"
      },
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:119"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:139"
     }
    },
    "erwartet": {
@@ -38340,7 +38340,7 @@
      "porte": "fuhrparkAbzugRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:131",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:151",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -38388,9 +38388,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.ablehnen (src/modules/lohn/fuhrparkAbzug.js:129)",
    "tor": "fuhrparkAbzugRepository.ablehnen",
-   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:129",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg2»>",
     "grund": "LAUF 4, essai : second onglet, autre motif",
@@ -38404,13 +38404,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-    "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:134",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnabzug_fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:119"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:139"
      },
      {
       "was": "état final",
@@ -38440,16 +38440,16 @@
      "porte": "fuhrparkAbzugRepository.ablehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:119",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:139",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:134",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnabzug_fuhrpark",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:119"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:139"
      },
      "endzustand": "une seule décision abgelehnt, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus la proposition ouverte"
     }
@@ -38478,9 +38478,429 @@
    ]
   },
   {
-   "id": "2026-11-30|material|ohne-grund|materialAbzugTuer.zurueckziehen#kontrolle",
+   "id": "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T21:16",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.zuruecknehmen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "tor": "fuhrparkAbzugRepository.zuruecknehmen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "",
+    "bearbeiter": "Lohnbuchhaltung",
+    "rolle": "lohn",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:112"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:112",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:112"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|MISSING REASON",
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Lohnbuchhaltung tente fuhrparkAbzugRepository.zuruecknehmen sans motif : refus (la confirmation d'une retenue (Fuhrpark ou Material) est reprise par le Lohn tant que la paie du mois n'est pas libérée : la proposition redevient ouverte)",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerVorschlag": [
+     "josan-frage"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:16",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.zuruecknehmen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "tor": "fuhrparkAbzugRepository.zuruecknehmen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : falscher Monat",
+    "bearbeiter": "Lohnbuchhaltung",
+    "rolle": "lohn",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "fuhrpark_lohnabzug_zurueckgenommen"
+    },
+    {
+     "profil": "mitarbeiter",
+     "konto": "p-vt2609-m09",
+     "ref": {
+      "maId": "m09"
+     },
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "fuhrpark_lohnabzug"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "fuhrpark_lohnabzug"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:151",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:115",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Abzug ist nicht bestätigt",
+      "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+     },
+     "gelesen": "une seule reprise ; le second appel ne trouve plus de décision bestaetigt et refuse"
+    },
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:113",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, aucune décision bestaetigt ne reste : la porte refuse sans écrire",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+    },
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:122",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "fuhrpark_lohnabzug_zurueckgenommen",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:122"
+    },
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:118",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{maId}",
+      "dispo:fuhrpark"
+     ]
+    },
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "ohne R0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|GOOD ACTOR",
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|DOUBLE CLICK",
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|IDEMPOTENCE",
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|AUDIT",
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|NOTIFICATION",
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|RÜCKWEG",
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Lohnbuchhaltung : la confirmation d'une retenue (Fuhrpark ou Material) est reprise par le Lohn tant que la paie du mois n'est pas libérée : la proposition redevient ouverte (fuhrparkAbzugRepository.zuruecknehmen), passage du geste",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerVorschlag": [
+     "josan-frage"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+    "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:17",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.zuruecknehmen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "tor": "fuhrparkAbzugRepository.zuruecknehmen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : falscher Monat",
+    "bearbeiter": "Qualitätsmanagement",
+    "rolle": "qm",
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnabzug_fuhrpark"
+     },
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:116"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:151",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "lohn"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|WRONG ACTOR",
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente fuhrparkAbzugRepository.zuruecknehmen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerVorschlag": [
+     "josan-frage"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:17",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.zuruecknehmen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "tor": "fuhrparkAbzugRepository.zuruecknehmen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : second onglet",
+    "bearbeiter": "Geschäftsführung",
+    "rolle": "chefin",
+    "schreibRechte": null,
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieser Abzug ist nicht bestätigt",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:lohnabzug_fuhrpark",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:116"
+     },
+     {
+      "was": "état final",
+      "wert": "la proposition est ouverte une seule fois, la seconde reprise est refusée"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lohnauto",
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:116",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Dieser Abzug ist nicht bestätigt",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: state:lohnabzug_fuhrpark",
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:116"
+     },
+     "endzustand": "la proposition est ouverte une seule fois, la seconde reprise est refusée"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|STALE VERSION/CAS",
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit fuhrparkAbzugRepository.zuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerVorschlag": [
+     "josan-frage"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|material|ohne-grund|materialAbzugTuer.zurueckziehen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38545,7 +38965,7 @@
   {
    "id": "2026-11-30|material|passage|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:16",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38712,7 +39132,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38789,7 +39209,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38881,7 +39301,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38960,7 +39380,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -39049,7 +39469,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39144,7 +39564,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39222,7 +39642,7 @@
   {
    "id": "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39392,7 +39812,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -39480,7 +39900,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39574,7 +39994,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39641,7 +40061,7 @@
   {
    "id": "2026-11-30|material|passage|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39803,7 +40223,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -39891,7 +40311,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39989,7 +40409,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -40057,7 +40477,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -40211,7 +40631,7 @@
   {
    "id": "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -40291,7 +40711,7 @@
   {
    "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -40386,7 +40806,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40448,7 +40868,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40605,7 +41025,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40677,7 +41097,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40749,7 +41169,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40811,7 +41231,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40969,7 +41389,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41041,7 +41461,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41113,7 +41533,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41175,7 +41595,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41332,7 +41752,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41404,7 +41824,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41476,7 +41896,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41556,7 +41976,7 @@
   {
    "id": "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41728,7 +42148,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41820,7 +42240,7 @@
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41926,7 +42346,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42004,7 +42424,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42195,7 +42615,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42283,7 +42703,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42382,7 +42802,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42448,7 +42868,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42460,7 +42880,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:36",
+   "uhr": "2026-11-30T21:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42621,7 +43041,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42639,7 +43059,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:36",
+   "uhr": "2026-11-30T21:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42707,7 +43127,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42727,7 +43147,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:37",
+   "uhr": "2026-11-30T21:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42809,7 +43229,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42822,7 +43242,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:37",
+   "uhr": "2026-11-30T21:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42891,7 +43311,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -42900,7 +43320,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:38",
+   "uhr": "2026-11-30T21:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43045,7 +43465,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43063,7 +43483,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:38",
+   "uhr": "2026-11-30T21:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43134,7 +43554,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43153,7 +43573,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:39",
+   "uhr": "2026-11-30T21:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43238,7 +43658,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43250,7 +43670,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:39",
+   "uhr": "2026-11-30T21:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43316,7 +43736,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:367 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43325,7 +43745,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:40",
+   "uhr": "2026-11-30T21:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43478,7 +43898,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:367 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43495,7 +43915,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:40",
+   "uhr": "2026-11-30T21:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43563,7 +43983,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:367 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43582,7 +44002,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:41",
+   "uhr": "2026-11-30T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43664,7 +44084,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:367 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43676,7 +44096,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:41",
+   "uhr": "2026-11-30T21:43",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -43753,7 +44173,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:42",
+   "uhr": "2026-11-30T21:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43842,7 +44262,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:42",
+   "uhr": "2026-11-30T21:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -43919,7 +44339,7 @@
   {
    "id": "2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:43",
+   "uhr": "2026-11-30T21:45",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43995,7 +44415,7 @@
   {
    "id": "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:43",
+   "uhr": "2026-11-30T21:45",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44157,7 +44577,7 @@
   {
    "id": "2026-11-30|lohn|falscher-akteur|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:44",
+   "uhr": "2026-11-30T21:46",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -44245,7 +44665,7 @@
   {
    "id": "2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:44",
+   "uhr": "2026-11-30T21:46",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -44340,15 +44760,15 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:45",
+   "uhr": "2026-11-30T21:47",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:971)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:965",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:971",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "",
@@ -44365,7 +44785,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:966"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:972"
    },
    "lesen": [
     {
@@ -44383,11 +44803,11 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:966",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:972",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:966"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:972"
     }
    ],
    "deckt": [
@@ -44415,15 +44835,15 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:45",
+   "uhr": "2026-11-30T21:47",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:971)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:965",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:971",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
@@ -44458,7 +44878,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -44502,15 +44922,15 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:46",
+   "uhr": "2026-11-30T21:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:971)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:965",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:971",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30}",
     "grund": "second onglet, même levée de refus",
@@ -44522,13 +44942,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:971",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:977",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:978"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:984"
      },
      {
       "was": "état final",
@@ -44558,16 +44978,16 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:978",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:984",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:971",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:977",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:978"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:984"
      },
      "endzustand": "la Fahrgemeinschaft est Bestätigt une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut Bestätigt"
     }
@@ -44600,7 +45020,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:46",
+   "uhr": "2026-11-30T21:48",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44669,7 +45089,7 @@
   {
    "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:47",
+   "uhr": "2026-11-30T21:49",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44814,7 +45234,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:47",
+   "uhr": "2026-11-30T21:49",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44904,7 +45324,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:48",
+   "uhr": "2026-11-30T21:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45004,7 +45424,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:48",
+   "uhr": "2026-11-30T21:50",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -45107,7 +45527,7 @@
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:49",
+   "uhr": "2026-11-30T21:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45217,7 +45637,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:49",
+   "uhr": "2026-11-30T21:51",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -45297,7 +45717,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:50",
+   "uhr": "2026-11-30T21:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -45387,7 +45807,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:50",
+   "uhr": "2026-11-30T21:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45483,7 +45903,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:51",
+   "uhr": "2026-11-30T21:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45561,7 +45981,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:51",
+   "uhr": "2026-11-30T21:53",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45723,7 +46143,7 @@
   {
    "id": "2026-11-30|mitarbeiter|falscher-akteur|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:52",
+   "uhr": "2026-11-30T21:54",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m02"
@@ -45815,7 +46235,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-s3|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:52",
+   "uhr": "2026-11-30T21:54",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45893,7 +46313,7 @@
   {
    "id": "2026-11-30|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:53",
+   "uhr": "2026-11-30T21:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45977,7 +46397,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:53",
+   "uhr": "2026-11-30T21:55",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -46068,15 +46488,15 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:54",
+   "uhr": "2026-11-30T21:56",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1195)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1189",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1195",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -46144,7 +46564,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:54",
+   "uhr": "2026-11-30T21:56",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46219,7 +46639,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:55",
+   "uhr": "2026-11-30T21:57",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46302,7 +46722,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:55",
+   "uhr": "2026-11-30T21:57",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46391,7 +46811,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.ausgabeKlassieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:56",
+   "uhr": "2026-11-30T21:58",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46476,7 +46896,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:56",
+   "uhr": "2026-11-30T21:58",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46564,7 +46984,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:57",
+   "uhr": "2026-11-30T21:59",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46645,7 +47065,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:57",
+   "uhr": "2026-11-30T21:59",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46730,7 +47150,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.konfigSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:58",
+   "uhr": "2026-11-30T22:00",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -46815,7 +47235,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.nachweisErzeugt#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:58",
+   "uhr": "2026-11-30T22:00",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -46891,7 +47311,7 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.vmaRegelSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:59",
+   "uhr": "2026-11-30T22:01",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -46980,7 +47400,7 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.inventarFeld#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:59",
+   "uhr": "2026-11-30T22:01",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -47059,7 +47479,7 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:00",
+   "uhr": "2026-11-30T22:02",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -47160,7 +47580,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markGelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:00",
+   "uhr": "2026-11-30T22:02",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -47242,7 +47662,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|notificationsRepository.raeumeAuf#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:01",
+   "uhr": "2026-11-30T22:03",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -47313,7 +47733,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-r2|statistikRepository.zuordnungSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:01",
+   "uhr": "2026-11-30T22:03",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -47401,7 +47821,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:02",
+   "uhr": "2026-11-30T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47489,7 +47909,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:02",
+   "uhr": "2026-11-30T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47553,7 +47973,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -47576,7 +47996,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:03",
+   "uhr": "2026-11-30T22:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47645,7 +48065,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r0|unterkunftVertragRepository.stornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:03",
+   "uhr": "2026-11-30T22:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47708,7 +48128,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -47717,7 +48137,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:04",
+   "uhr": "2026-11-30T22:06",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47812,7 +48232,7 @@
   {
    "id": "2026-11-30|gf|ohne-r2|vorhersageRepository.festhalten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:04",
+   "uhr": "2026-11-30T22:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -47895,15 +48315,15 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:05",
+   "uhr": "2026-11-30T22:07",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1000)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerWechseln (src/modules/fahrgemeinschaft/repository.js:1006)",
    "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1000",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1006",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "fahrerId": "m07",
@@ -47979,7 +48399,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:05",
+   "uhr": "2026-11-30T22:07",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -48060,7 +48480,7 @@
   {
    "id": "2026-11-30|gf|ohne-r0|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:06",
+   "uhr": "2026-11-30T22:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -48142,7 +48562,7 @@
   {
    "id": "2026-11-30|verwaltung|ohne-r2|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:06",
+   "uhr": "2026-11-30T22:08",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -48234,7 +48654,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|abwesenheitAenderungTor.datumAntworten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:07",
+   "uhr": "2026-11-30T22:09",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m15"
@@ -48311,7 +48731,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:07",
+   "uhr": "2026-11-30T22:09",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -48386,7 +48806,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:08",
+   "uhr": "2026-11-30T22:10",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -48469,7 +48889,7 @@
   {
    "id": "2026-11-30|lohn|rueckweg|fuhrparkAbzugRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:08",
+   "uhr": "2026-11-30T22:10",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -48537,7 +48957,7 @@
   {
    "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:09",
+   "uhr": "2026-11-30T22:11",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -48612,7 +49032,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:09",
+   "uhr": "2026-11-30T22:11",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48669,7 +49089,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -48681,7 +49101,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:10",
+   "uhr": "2026-11-30T22:12",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

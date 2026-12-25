@@ -1,0 +1,56 @@
+# Zwei Einstellungen (geldRegler1225.js) : der Kopf der DATEV-Datei, der automatische Versand der Leistungsnachweise.
+== datev_kopf | chefin | DATEV
+Setz in DATEV die Beraternummer auf 1234567 || 1234567;Beraternummer
+stell die datev beraternummer auf 1234 || Beraternummer;1234
+datev mandantennummer ist 77 || Mandantennummer;77
+unser steuerberater hat die beraternummer 445566 || Beraternummer;445566
+trag mal bei datev die beraternummer 98765 ein || Beraternummer;98765
+beraternummer 1234567 und mandant 42 || 1234567;42
+beraternr 1234567 für datev || 1234567
+berater nummer ändern auf 2002002 || 2002002
+wir buchen nach skr04 || SKR04
+kontenrahmen auf skr 03 umstellen || SKR03
+der steuerberater will skr 04 haben || SKR04
+datev auf SKR04 umstellen bitte || SKR04
+die sachkontenlänge ist 4 || Sachkontenlänge;4
+sachkonten haben bei uns 5 stellen || 5
+stell die sachkontenlänge in datev auf 6 || 6
+unser wirtschaftsjahr fängt am 01.07. an, trag das bei datev ein || 01.07.
+datev wirtschaftsjahr beginn 01.01. || 01.01.
+mandantennr 12345 eintragen || 12345
+mandanten-nummer für datev lautet 815 || 815
+datev berater 1234567 mandant 12 skr03 || 1234567;12;SKR03
+schreib ma bei datev de mandantennummer 33 nei || 33
+bitte die mandantennummer auf 99 ändern || 99
+die mandanten nr vom steuerberater ist 5501 || 5501
+kannst du bei datev die beraternummer 300300 hinterlegen || 300300
+datev beraternummer ändern || Beraternummer
+datev kontenrahmen ändern || Kontenrahmen
+== ln_versandplan | chefin | Versand der Leistungsnachweise
+Schalte den Versand der Leistungsnachweise für Projekt Übung Eins ein, jeden Montag um 08:00 || Übung Eins;Montag;08:00;ein
+schalt den automatischen versand der leistungsnachweise für kunde eins ein || Kunde Eins;ein
+leistungsnachweise für kunde eins automatisch jeden freitag schicken || Kunde Eins;Freitag
+die ln von kunde eins sollen automatisch montags um 7 uhr rausgehen || Kunde Eins;Montag;07:00
+mach den automatischen ln versand bei kunde zwei aus || Kunde Zwei;aus
+ln versand für kunde zwei ausschalten || Kunde Zwei;aus
+ln-versand für kunde eins einschalten || Kunde Eins;ein
+pausier den versand der leistungsnachweise für kunde eins || Pausier;Kunde Eins
+den ln versand bei kunde zwei mal pausieren || Pausier;Kunde Zwei
+stell den ln versand von kunde eins auf täglich || Kunde Eins;täglich
+stell den ln versand von kunde eins auf täglich um 18 uhr || täglich;18:00
+stell den ln-versand für kunde eins auf mittwoch || Mittwoch
+der ln versand für kunde eins soll automatisch donnerstags laufen || Donnerstag
+aktivier den versand der leistungsnachweise für kunde zwei || Kunde Zwei;ein
+automatischer versand der leistungsnachweise für kunde eins jede woche || Kunde Eins
+schick die leistungsnachweise für kunde eins automatisch jeden dienstag um 9 || Dienstag;09:00
+schalt den ln versand für kunde eins auf nur manuell || manuell
+stell bei kunde eins den ln versand auf von hand || manuell
+schalt mol de ln versand für kunde eins aus || aus
+schalte den versand der leistungsnachweise für kunde eins aus || aus
+ln versand bei kunde eins wieder einschalten || Kunde Eins;ein
+automatik für den ln versand kunde zwei ausschalten || Kunde Zwei;aus
+die ln für kunde zwei gehen ab jetzt automatisch freitags um 15 uhr raus || Kunde Zwei;Freitag;15:00
+kein automatischer ln versand mehr für kunde zwei || Kunde Zwei;aus
+ln-versand kunde eins stoppen || Kunde Eins;aus
+ln versand kunde eins wieder an || Kunde Eins;ein
+ln versand für kunde eins pausieren bis januar || Pausier

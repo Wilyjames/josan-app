@@ -42,7 +42,10 @@
 .zlv-leer{margin:0;font-size:var(--fs-sm);color:var(--zn-leise)}
 .zlv footer{display:flex;flex-wrap:wrap;gap:.5rem}
 .zlv :is(button,input):focus-visible{outline:.1875rem solid var(--zn-blau);outline-offset:.125rem}
-@container zlv (max-width:34rem){.zlv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.zlv-text{grid-template-columns:minmax(0,1fr);gap:.125rem}.zlv-mehr dl>div{grid-template-columns:minmax(0,1fr);gap:0}}
+@container zlv (max-width:34rem){.zlv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.zlv-text{grid-template-columns:minmax(0,1fr);gap:.125rem}.zlv-mehr dl>div{grid-template-columns:minmax(0,6rem) minmax(0,1fr);gap:.75rem}
+/* MA-TELEFON 25.12 : les rayons de la maison (carte 16, bouton 10), le bouton en haut de sa ligne, le détail en deux colonnes */
+.zlv-knopf,.zlv-wahl .datum-feld{border-radius:.625rem}.zlv-zeile>.zlv-knopf{align-self:start;margin-top:.625rem}.zlv-zeit .zlv-knopf{flex:none}}
+@media (max-width:40rem){.zlv{padding:1rem;border-radius:1rem}}
 @keyframes zlv-neu{from{opacity:0;transform:translateY(-.375rem);background:color-mix(in srgb,var(--zn-mint) 18%,transparent)}}
 @keyframes zlv-puls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--zn-mint) 55%,transparent)}70%,100%{box-shadow:0 0 0 .5rem transparent}}
 @media(prefers-reduced-motion:reduce){.zlv-zeile,.zlv h3 i{animation:none!important}}

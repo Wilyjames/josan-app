@@ -25,3 +25,5 @@ Une phrase apprise ne donne aucun droit : elle est relue comme si la personne l'
 ## Essais
 
 `src/__tests__/wily-lernt-1224/` (SQL dans PGlite, le fil, l'écran dans Chromium), `src/lib/assistent/__tests__/wily-lernt-1224.test.js`.
+
+**25.12.2026, die Sätze kommen an (A5).** Die Tabelle blieb in der Produktion leer. Drei Ursachen: Der Zähler kannte nur drei alte Antworttexte, eine Zahl am Wort (« A-9001 ») und ein Name wie « von der … » sperrten den Satz auf dem Server ohne ein Wort. Jetzt zählt jede Antwort « nicht verstanden », die Zahl wird ein Platzhalter, und Wörter des Alltags gelten nicht mehr als Name (Migration `20261224022000_wily_lernt_namen_1225.sql`, mit Umkehr). Ein Name bleibt draußen. Tests: `src/__tests__/wily-lernt-1224/ankommt-1225.test.js`, `ankommt-sql.test.js`.
