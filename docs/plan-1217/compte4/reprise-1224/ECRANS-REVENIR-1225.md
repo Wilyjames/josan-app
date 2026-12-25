@@ -92,3 +92,8 @@ Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `cs
 ## Rendus
 | Module | Onglet | Ce qui manquait | Cause, depuis quand, sur quel ordre | Corrigé par | Images |
 |---|---|---|---|---|---|
+| Material (A4) | Lager & Bestand · Bestand & Radar, 1440 | L'inventaire n'avait plus son cadre : 28 articles à la suite, « Nachbestell-Radar » et « Rückgabe-Radar » 2 400 px plus bas | `src/modules/smart/schirm1225.css`, règle ② (max-height:none, CSS-BUERO, 25.12.) | 877b0a66590 : la règle ne vise plus Material ; la page fait 3 010 px, comme avant (3 033) | bilder-revenir-1225/material-bestand-1440.jpg |
+| Material (A4) | Bestand & Radar, 1440 | ✎ et 🗑 de chaque article coupés à droite | `(Standardwert)` à côté du prix élargit le tableau | 877b0a66590, `src/modules/material/wieder1225.css` | la même |
+| Material (A4) | Material-QR · Vorschläge, 390 | « Rückgabe-Prozess öffnen » et « Ablehnen » cachés dans une boîte de 62 % de l'écran | `src/styles/listenBox1224.js` (24.12., ordre des longues listes) | 877b0a66590 : jusqu'à dix Vorschläge, liste entière ; au-delà, une boîte où une carte tient avec ses gestes | bilder-revenir-1225/material-vorschlaege-390.jpg |
+| Material (A4) | Verlauf, 390 | Le choix Tag · Woche · Monat · Jahr · Alle était coupé (déjà le 17.12.) | la barre d'outils à deux colonnes | 877b0a66590 : sa propre ligne, les cinq mots se voient | bilder-revenir-1225/material-verlauf-390.jpg |
+| Material (A4) | Kalenderwoche, 1440 et 390 | Rien : essayé par des appuis, en tête de page et dans « Material ausgeben & zurücknehmen », la semaine ET le contenu changent | `scripts/josan-handeln-1223/kw-wechsel.mjs` | — | — |
