@@ -106,7 +106,7 @@ const LOESEN = (() => {
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
     const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = zeigt(q.z), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
-    SCHRITT = null; los(q.z, q.b, q.D, w, q.an);
+    SCHRITT = null; los(q.z, q.b, q.D, w, q.an); const e = zeigt(q.z); if (e) e.scrollIntoView({ block: 'nearest' });   /* die Rückfrage ist zu und die Tafel kürzer: Das Ergebnis steht da, wo man hinsieht (JUMEAU-3, 25.12.) */
   };
   ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
   ACT.loesungWarte = (n, v, w, s) => { const z = Z.get(s.split(':')[1]); if (!z || z.laeuft || !z.fertig || !z.fertig.wartet) return; z.laeuft = 'warte'; malen(z); senden('loesung-wartet-weg', { von: z.fertig.nr }, { z, art: 'warte' }); };
