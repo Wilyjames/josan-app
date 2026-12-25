@@ -55,3 +55,5 @@ export function frageZeigen(satz, M) {
   if (M.z && !setz(/(?:in\s+diesem\s+Monat|diesen\s+Monat|diese\s+Woche|in\s+dieser\s+Woche|heute|morgen|gestern|nächste\s+Woche|dieses\s+Jahr|am\s+\p{L}+tag|im\s+(?:Januar|November|Dezember))/u, M.z)) dazu.push(M.z);
   return dazu.length ? `${s.replace(/\?$/u, "")} (${dazu.join(", ")})?` : s;
 }
+/** Klassen ohne Tür : « w: » und « x: » = wonach oft gefragt wird und was die App nicht führt oder nicht tut ; « st: » = die neun Werkzeuge der Stadt. Ihr Satz ist fest ; Wily antwortet darauf mit seinem eigenen ehrlichen Satz. */
+export const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u;

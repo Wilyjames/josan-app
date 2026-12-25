@@ -1,6 +1,6 @@
 // T4 : l'Anfahrt dans les trois plans. Monde inventé.
 import { describe, it, expect } from "vitest";
-import { anfahrtDesPlans, adresseVon } from "../anfahrt.js";
+import { anfahrtDesPlans, adresseVon, spritDesPlans } from "../anfahrt.js";
 import { dreiPlaene } from "../dreiPlaene.js";
 import { entfernung } from "../../planenSmart/planung/saetze.js";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
@@ -16,6 +16,11 @@ describe("anfahrtDesPlans", () => {
     expect(anfahrtDesPlans(TAGE, null)).toMatchObject({ gelesen: false, text: "nicht gelesen" });
     expect(anfahrtDesPlans(TAGE, () => ({ km: null, grund: "Adresse der Baustelle fehlt" }))).toMatchObject({ km: null, text: "Adresse der Baustelle fehlt", ohne: 3 });
     expect(anfahrtDesPlans([{ personen: [{ id: "x", extern: true }] }], () => ({ km: 1 })).text).toBe("keine eigene Person im Plan");
+  });
+  it("der Sprit : dieselbe Regel wie im Kraftstoff, hin und zurück ; fehlt Verbrauch oder Preis, wird es gesagt ; ohne Strecke nichts", () => {
+    const a = (o = {}) => ({ gelesen: true, km: 500, ohne: 0, ...o }), sd = { verbrauch: 8, preis: 2 };
+    expect(spritDesPlans(a(), sd)).toEqual({ euro: 160, text: "etwa 160\u00a0€ Sprit hin und zurück, wenn jeder selbst fährt" }); expect(spritDesPlans(a({ ohne: 1 }), sd).text).toMatch(/^mindestens 160/);
+    expect(spritDesPlans(a(), { verbrauch: 8 })).toEqual({ euro: null, text: "Sprit nicht gerechnet: Der Preis fehlt in den Stammdaten" }); expect(spritDesPlans(a(), null).text).toContain("Verbrauch und Preis fehlen"); expect(spritDesPlans(a({ km: null }), sd)).toBeNull();
   });
   it("adresseVon : dite, sinon celle du Kasten qui porte ce chantier", () => {
     const weeks = [{ blocks: [{ addr: "Musterweg 1, 00000 Musterstadt", titles: ["Baustelle 07", "", "", "", "", "", ""] }] }];
@@ -36,7 +41,10 @@ describe("dans les trois plans, avec la lecture du Wochenplan", () => {
     const ohne = dreiPlaene(STAND, { heute: W.von, ziel: ZIEL, rolle: "chefin", anfahrt: fn("") });
     expect(new Set(ohne.plaene.map((p) => p.anfahrt.text)).size).toBe(1);
     expect(ohne.plaene[0].anfahrt.text).toMatch(/^(Adresse der Baustelle fehlt|Startadresse der Person fehlt)$/);
-    expect(ohne.plaene[0].anfahrt.km).toBe(null);
+    expect(ohne.plaene[0].anfahrt.km).toBe(null); expect(ohne.plaene[0].anfahrt.sprit).toBeNull();
+    //  ohne das Recht auf Beträge steht der Sprit nicht einmal im Ergebnis
+    const zu = dreiPlaene({ ...STAND, sd: { ...W.stammdaten, verbrauch: 8, preis: 2 } }, { heute: W.von, ziel: ZIEL, rolle: "einsatzleiter", anfahrt: () => ({ km: 10 }) }); expect(zu.plaene[0].anfahrt.km).toBeGreaterThan(0); expect(zu.plaene.every((p) => p.betraegeVerborgen && !("sprit" in p.anfahrt))).toBe(true);
+    const auf = dreiPlaene({ ...STAND, sd: { ...W.stammdaten, verbrauch: 8, preis: 2 } }, { heute: W.von, ziel: ZIEL, rolle: "chefin", anfahrt: () => ({ km: 10 }) }); expect(auf.plaene[0].anfahrt.sprit.text).toMatch(/^etwa \d+/);
     expect(ohne.grenzen[0]).toMatch(/^Anfahrt: einfache Strecke/);
   }, 60000);
 });

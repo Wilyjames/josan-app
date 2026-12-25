@@ -38,14 +38,18 @@ export function nichtsErfunden(lesart, roh, { woerter = null, jetzt = new Date()
   return !namen.some((n) => l.includes(klein(n)) && !teile(n).some((t) => quelle.includes(t)));
 }
 
+/** « mach nei », « ja das da » : kein Wort, das eine Sache nennt ; daraus liest niemand etwas. */
+const LEER = new Set("mach mache machen macht nein nicht bitte doch jetzt dann aber noch auch schon wieder einfach okay genau also halt eben gleich mal dass diese dieser dieses alles alle nichts etwas kann kannst soll will muss haben hast sein sind wird warum wieso weiter fertig hallo danke wily".split(" "));
+const inhalt = (x) => klein(x).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3 && !LEER.has(w)), hatInhalt = (x) => inhalt(x).length > 0;
+const gleicheWorte = (a, b) => { const x = inhalt(a).sort().join(" "); return !!x && x === inhalt(b).sort().join(" "); };
 /** Die Lesarten für einen Satz, den niemand las : `{ satz }`, `{ auswahl: [ … ] }` oder `null`. `lies(satz)` → "ja" | "recht" | null (die Türen des Schirms). */
 export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter = null, lies }) {
   if (!trainiertAn() || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
   let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt) }); } catch { return null; }
   const S = { ...SCHWELLEN, ...(leser.SCHWELLEN || {}) }, gesehen = new Set([klein(roh)]);
   const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer);
-  if (!gut.length) return null; gut.forEach(merke); const [a, b] = gut, R = (x) => x.ruf || x.satz;
-  if (a.sicher >= S.gilt && (!b || a.sicher - b.sicher >= S.abstand)) return { satz: R(a) };
+  if (!gut.length || !hatInhalt(roh)) return null; const [a, b] = gut, R = (x) => x.ruf || x.satz; if (a.sicher < S.frag) return null; gut.forEach(merke);
+  if (!a.verliert && (a.sicher >= S.gilt && (!b || a.sicher - b.sicher >= S.abstand) || (!b && a.sicher >= 0.6) || gleicheWorte(a.satz, roh))) return { satz: R(a) };
   if (a.tuer === "recht" && gut.every((x) => x.tuer === "recht")) return { satz: R(a) };
   return { auswahl: gut.filter((x) => x.tuer === "ja").map(R) };
 }
@@ -53,19 +57,21 @@ export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter 
 // ============================================================
 //  DIE GEGENPROBE (MA-1, 25.12.2026). Gemessen an 1109 Bürosätzen fremder Hand, die das Modell nicht kannte : die Regeln lasen 36 % richtig und antworteten bei 39 % auf etwas
 //  anderes, ohne es zu merken. War das Modell sehr sicher und anderer Meinung, hatte es 104-mal recht, die Regel 3-mal. Darum :
-//   ① beide lesen dasselbe : alles bleibt, wie es ist ; ② das Modell ist sehr sicher und liest etwas anderes : seine Lesart gilt (« Verstanden als » steht darüber) ;
-//   ③ es ist sich halb sicher und liest etwas anderes : « Meinst du … oder … ? », mit der Lesart der Regeln als Knopf ; ④ sonst : wie heute.
+//   ① beide lesen dasselbe : alles bleibt, wie es ist ; ② das Modell ist sehr sicher (ab 0,85) und liest etwas anderes : seine Lesart gilt, die der Regeln bleibt als Knopf darunter ;
+//   ③ es ist sich halb sicher : die Antwort der Regeln bleibt stehen, seine Lesart ist der Knopf darunter (`oder`). Bis 1907b355c79 fragte er hier « Meinst du … ? » : das nahm 27 richtige Antworten weg (Z0) ; ④ sonst : wie heute.
 //  In der App des Mitarbeiters gilt nur ①, ② und ④ ; `zeichen(satz)` sagt dort, was ein Satz auslöst (welche Karte, welche Frage).
 //  Ein Notfall (Unfall, verletzt, 112) kommt nie hierher.
 // ============================================================
-const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
+const SICHER = 0.85, NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
+/** Was die App nicht führt oder nicht tut, sagen die Regeln schon selbst (koo-f7, « unterwegs ») ; die Werkzeuge der Stadt öffnet « oeffnen ». */
+const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
 export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null }) {
   const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn() || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
-  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.2) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id)) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
-    const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null; gut.forEach(merke); const R = (x) => x.ruf || x.satz;
-    if (a.sicher >= 0.8 && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2) return a.tuer === "ja" ? { satz: R(a) } : null; if (zeichen) return null;
-    if (!gut.some((x) => leser.gleich(x.id, h)) && (h === "unterwegs" || a.sicher < 0.3)) return null;   // die Lesart der Regeln hat keinen Knopf : sie bleibt nur, wenn das Modell sehr unsicher ist oder Wily schon nachfragt
-    const w = gut.filter((x) => x.tuer === "ja" && (x.sicher >= 0.08 || leser.gleich(x.id, h))).map(R); return w.length ? { auswahl: w } : null;
+  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.2) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
+    if (!hatInhalt(t)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
+    const R = (x) => x.ruf || x.satz, regel = gut.find((x) => x !== a && leser.gleich(x.id, h)); merke(a); merke(regel);
+    if (a.sicher >= SICHER && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2 && !a.verliert) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
+    return !zeichen && a.sicher >= 0.3 ? { oder: R(a) } : null;
   } catch { return null; }
 }

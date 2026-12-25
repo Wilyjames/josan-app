@@ -5,7 +5,7 @@
 import { normSd } from "../../lib/lohn.js"; import { allEinsaetze } from "../../lib/woche.js"; import { isoDay, berlinTag, dayDate } from "../../lib/dates.js"; import { clean, namensSchluessel, parseHM } from "../../lib/format.js";
 import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "../../lib/arbzg.js"; import { istEinsatz } from "../../lib/lohn.js"; import { istVonQuelle } from "./istStunden.js"; import { periodenFenster } from "./logic.js"; import { oder } from "./baustellenKosten1222.js"; import { ZEIT_TUEREN } from "./zeitraumLesen1224.js";
 
-const nachtMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return 0; return nachtMinutenImDienst(e.monday, e.tag, e.tag * 1440 + a, e.tag * 1440 + b + (b <= a ? 1440 : 0)); };
+export const nachtMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return 0; return nachtMinutenImDienst(e.monday, e.tag, e.tag * 1440 + a, e.tag * 1440 + b + (b <= a ? 1440 : 0)); };
 /** Die Zahlen einer Zeit. `min` : bis heute ; `dann` : was danach noch im Plan steht. */
 export function stundenZaehlen({ einsaetze, istVon = null, von, bis, heute }) {
   const S = { min: 0, plan: 0, dann: 0, ohneIst: 0, schichten: 0, schichtenDann: 0, nacht: 0, nachtschichten: 0, wochenende: 0, tage: 0, kopfTage: 0, je: { person: {}, baustelle: {}, kunde: {}, funktion: {}, auftrag: {} } }, tage = new Set(), koepfe = new Set();

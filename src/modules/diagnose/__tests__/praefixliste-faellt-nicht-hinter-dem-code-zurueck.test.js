@@ -322,6 +322,7 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspielFassung/loesen/warten1225.js  k",   // JUMEAU-3, 25.12 : « josan-loesen-angefangen:<Nummer> », ohne Netz begonnen, höchstens ein Tag
   "modules/planspielFassung/projekt/ProjektEmpfang.jsx  AN_MARKE",   // 23.12 (h97b) : constante de projekt/vertrag.js, « josan-planspiel-projekt-an »
   "modules/planspielFassung/rechte/planspielRechte.js  marke",
+  "modules/planspielFassung/stadtStimme/anschluss.js  MARKE",   // 25.12. : sagt der Seite der Stadt, dass die App zuhört ; nur sessionStorage
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
   "modules/pwa/rueckkehr.js  k",
