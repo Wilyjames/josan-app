@@ -11,7 +11,7 @@ V1 à V10 rejoués avec SMART-2 710ddd9f7ec, SMART-4 cc3c3e54f0f et le 53 à 8c4
 - **V2 et V10, reste rouge** (SMART-2) : après l'appui, l'écran dit encore « Hier fehlt noch jemand ». Dans le plan du lundi 28.12., Probeheim a reçu une quatrième ligne où la personne est sa propre remplaçante. Donné avec la ligne lue dans la base.
 - **V6** : réparé (LOTS-VILLE bdb6c8a95f18). « Jetzt · Danach » est là à 390 aussi dans la pièce ; à 1440 la barre est sous les chiffres. Rejoué en mettant seulement le style de ce sha dans la page du 53, pas avec la page entière.
 - **V9** : rouge une fois à 390 pendant que d'autres essais tournaient, vert rejoué seul.
-- **V8 sous Einsatzleitung** : S5 n'a pas encore répondu.
+- **V8** : réparé (S5 d22cc4d3441). Einsatzleitung « Eine Sache ist fertig vorbereitet. », Geschäftsführung « Drei Sachen », à 1440 et 390 ; « später » est compris. Le bouton « Maßnahme festlegen » n'a pas été pressé.
 - V3 et V7 verts ; V1, V4 et V5 vus.
 
 ## Neuvième passage, 25.12., 15:30 à 16:25 (train 53 dbdcdf84790 + c4/abwesend-mit-ja-1225 a8d3687e8ee, `planung:nur_einsatzleitung_1225` allumée)
