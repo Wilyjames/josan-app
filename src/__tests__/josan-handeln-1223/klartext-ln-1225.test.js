@@ -17,3 +17,6 @@ it("andere Nachweise und andere Profile bleiben", () => {
   for (const s of ["fordere den sipo nachweis von bruno an", "mahne die fehlenden tankbelege an", "erinnere mich morgen an die nachweise", "leg den scan zu testdorf"]) expect(String(k(s)), s).not.toMatch(/Leistungsnachweis/);
   expect(String(k("fordere die nachweise von bruno an", "verwaltung"))).not.toMatch(/Leistungsnachweis/); expect(String(f("hat arvid seinen nachweis geschickt", "verwaltung"))).not.toMatch(/Leistungsnachweis/);
 });
+it("Zugang sperren und öffnen, wie man es sagt", () => {
+  expect(k("sperr den Zujang vom Enno, Handy jeklaut", "master")).toBe("Sperr den Zugang von Enno Sandmark"); expect(k("Entsperr ma Bruno wieder", "master")).toBe("Entsperr den Zugang von Bruno Probst"); expect(k("warum ist der zugang von enno gesperrt", "master")).toBe(null);
+});

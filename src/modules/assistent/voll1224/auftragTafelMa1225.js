@@ -1,6 +1,6 @@
 // S5, 25.12.2026 (Auftrag von COORD) — DIE TAFEL DER AUFTRÄGE FÜR MITARBEITER : dieselbe Tafel und derselbe Füller wie im Büro (auftragTafel1225.js), für Schicht, Krank, Urlaub, Stunden, Tank, Material, Fahrt, Unterkunft.
 // Immer für sich selbst. Der Unfall steht nicht hier : er wird vorher gelesen und bleibt zuerst. PUR : hier wird nichts geschrieben.
-import { gross } from "./werteImSatz1225.js"; import { txt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { zahlwort } from "./klartextWorte.js";
+import { gross } from "./werteImSatz1225.js"; import { txt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { zahlwort } from "./klartextWorte.js"; import { tageWorte } from "./maFrage1225.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 const NEIN = "nicht|nix|nichts|nich|ned|net|nie|niemals|kein\\p{L}*|nimmer|ohne", KOMM = "komm\\p{L}*|kann|schaff\\p{L}*|arbeit\\p{L}*|geht|dabei|da|mach\\p{L}*|nehm\\p{L}*|einspringen", HAB = "bekommen|gekriegt|kriegt|erhalten|angekommen|geliefert|gegeben|gefehlt|fehlt|fehlen|da|dabei|gekommen";
@@ -51,7 +51,7 @@ export const MA_TAFEL = Object.freeze([
   // Fahrt
   ["ma_fahrt_problem", W("nicht|kein\\p{L}*|niemand|wart\\p{L}*"), W("(?:mein|der)\\s+fahrer|abgeholt|abholen|fahrer|fahrer\\p{L}*"), { nie: W("morgen|brauch\\p{L}*|weiß|wer|wann|wo|telefon|nummer"), wenn: (w) => /\bfahrer|\babgeholt/u.test(w.k) && !/\bselbst|\bselber/u.test(w.k) }, "Der Fahrer ist nicht gekommen"],
   ["ma_fahrt_nein", W("nicht|kein\\p{L}*|allein\\p{L}*|selb(?:st|er)|eigene[nms]?\\s+auto"), W("fahr\\p{L}*|mitfahr\\p{L}*|abhol\\p{L}*"), { nie: W("wer|wann|wo|krank|verstehe?|führerschein|fahrer|heim\\p{L}*"), wenn: (w) => !w.wer }, "Ich fahre[ {am}] nicht mit"],
-  ["ma_fahrt_ja", W("fahr\\p{L}*\\s+(?:.*\\s)?mit|mitfahr\\p{L}*\\s+(?:.*\\s)?(?:passt|ok|okay|ja|geht)|(?:hol|holt)\\s+mich\\s+ab|mitfahren"), W("mit|mitfahr\\p{L}*|ab"), { nie: W(`${NEIN}|wer|wann|wo|fahrer|plätze|platz|womit`) }, "Ich fahre[ {am}] mit"],
+  ["ma_fahrt_ja", W("fahr\\p{L}*\\s+(?:.*\\s)?mit|mitfahr\\p{L}*\\s+(?:.*\\s)?(?:passt|ok|okay|ja|geht)|(?:hol|holt)\\s+mich\\s+ab|mitfahren"), W("mit|mitfahr\\p{L}*|ab"), { nie: W(`${NEIN}|wer|wem|wen|wann|wo|fahrer|plätze|platz|womit`) }, "Ich fahre[ {am}] mit"],
   ["ma_auto", W("brauch\\p{L}*|haben|bitte|nehmen|möchte|will"), W("auto|transporter|bus|firmenwagen|wagen|sprinter|kombi"), { frage: true, nie: W(`${NEIN}|${KAPUTT}|fahrer|foto|tank\\p{L}*|schlüssel|wer|wo|wann|welche\\p{L}*|unfall|werkstatt`), wenn: (w) => !!w.wannMa && !w.wer }, "Ich brauche {wannMa} ein Auto"],
   // Schäden : was genau, in den Worten der Person
   ["ma_unterkunft", W(`${KAPUTT}|nicht|nix|kein\\p{L}*|laut|stinkt|voll|andere[snr]?|wissen`), W(HAUS), { nie: W("baustelle|adresse|wann|wer|quittung|tankzettel|krankenhaus|hause|nach\\s+hause|frei|auszieh\\p{L}*") }, "In der Unterkunft gibt es ein Problem: {alles}"],
@@ -94,7 +94,7 @@ const iso = (d) => d.split(".").reverse().join("-");
 /** Werte, die nur die App der Mitarbeiter braucht. `q` : der Satz, wie er gesagt ist (Mundart gelesen). */
 export function dazuMa(w, q) {
   const s = w.s, dauer = new RegExp(`(?:^|\\s)(\\d{1,2}|${WORT_ZAHL})\\s+(tage?|wochen?)(?!\\p{L})`, "iu").exec(s), n = dauer ? zahl(dauer[1]) * (/^w/iu.test(dauer[2]) ? 7 : 1) : 0, start = w.tag ? iso(w.tag) : "", von = w.wann.startsWith("ab") || /^am\s/u.test(w.wann) ? start : "";
-  const spanne = (ab) => (ab && n > 1 && n < 90 ? `vom ${anzeigeTag(ab)} bis ${anzeigeTag(berlinTagPlus(ab, n - 1))}` : ""), wannMa = spanne(von) || w.wann, heute = iso(w.heute);
+  const spanne = (ab) => (ab && n > 1 && n < 90 ? `vom ${anzeigeTag(ab)} bis ${anzeigeTag(berlinTagPlus(ab, n - 1))}` : ""), beide = /(?:^|\s)(\d{1,2}\.\d{1,2}\.) bis (\d{1,2}\.\d{1,2}\.)/u.exec(tageWorte(txt(q || s))), wannMa = spanne(von) || (beide ? `vom ${beide[1]} bis ${beide[2]}` : w.wann), heute = iso(w.heute);
   const ohneTag = !w.wann || w.wann === `am ${w.heute}`, uhrBis = (/\bbis\s+(?:um\s+)?(\d{1,2})(?::(\d{2}))?(?:e|\s*uhr)?(?![\d.])/iu.exec(s) || (() => { const m = /\bbis\s+(?:um\s+)?(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)e?(?!\p{L})/iu.exec(s); return m ? [m[0], String(zahlwort(m[1]) || ""), ""] : null; })());
   const h = uhrBis ? Number(uhrBis[1]) : 0, ding = new RegExp(`(?:^|\\s)((?:(?:\\d+|${WORT_ZAHL}|das|die|der|den|mein\\p{L}*|kein\\p{L}*)\\s+)?)(${DING})(?!\\p{L})`, "iu").exec(s), art = ding ? txt(ding[1]) : "", wort = ding ? gross(ding[2]) : "", mz = /(?:e|en)$/iu.test(wort) && !/^(?:lampe|weste|jacke|hose|brille|leuchte|bake)$/iu.test(wort);
   const teil = /\bnur\s+(?:noch\s+)?(\d+|ein(?:e[rnms]?)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)(?!\p{L})/iu.exec(s), mann = new RegExp(`(?:^|\\s)(\\d{1,2}|${WORT_ZAHL})\\s+(?:mann|leute|sipos?|sakra|kollegen|helfer)|noch\\s+(\\d{1,2}|${WORT_ZAHL})(?!\\p{L})`, "iu").exec(s);
