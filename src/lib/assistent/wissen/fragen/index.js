@@ -36,6 +36,8 @@ export function lohnGeldMonate(f) {
   const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
 }
 
+/** Ab wann die Meldungen « Vor Ort » gelesen werden : der gesagte Tag, der Anfang der gesagten Zeit, sonst der Montag dieser Woche (Z0 25.12 : « diese Woche zu spät » sah nur heute). */
+export const checkinSeit = (z) => (!z ? "" : z.genannt === "tag" ? z.tag : z.genannt === "spanne" && z.spanne ? z.spanne.von : z.genannt === "monat" && z.monat ? `${z.monat}-01` : (z.woche && z.woche.montag && (z.genannt === "woche" || z.woche.montag < z.heute) ? z.woche.montag : z.heute));
 /** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
 export function quellenSchluessel(name, f) {
   const z = f && f.zeit;
@@ -49,7 +51,7 @@ export function quellenSchluessel(name, f) {
   if (name === "statistikZahlen") return `${name}|${statSchluessel(f)}`;
   if (name === "lohnJahr") return `${name}|${txt(f.person)}|${(/\b(20\d\d)\b/.exec(f.text || "") || [])[1] || z.heute.slice(0, 4)}`;
   if (name === "statistikZeit") return `${name}|${geldSchluessel(f)}`;
-  if (name === "checkin") return `${name}|${z.genannt === "tag" ? z.tag : z.heute}`;
+  if (name === "checkin") return `${name}|${checkinSeit(z)}`;
   if (name === "bauChat") return `${name}|${txt(f.baustelle)}|${seit}`;
   return name;
 }
@@ -128,7 +130,7 @@ function statistikStatt(f, text0, roh, { namen, woerter, jetzt, alt = null, dire
   const projektStunden = !!f && f.id === "pro-f20" && /\bstunden\b/i.test(text) && !/budget|soll|reich|übrig|rest/i.test(text), weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && (istKatalogSatz(roh) || SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text)))) return null;   // der Satz des Katalogs selbst
   if (f && !STAT_STATT.test(f.id) && !projektStunden && darfFrage(f.id, kontext)) return null; if (!darfFrage("wi-f35", kontext)) return null;
   const nackt = String(text).replace(/^⇢\S+\s*/, "").replace(/[〔〕]/g, " "), g = erkennen(`⇢wi-f35 ${nackt}`, { namen, woerter, jetzt, saetze: SAETZE }); if (!g) return null; g.roh = String(roh).replace(/^⇢wi-f3[56]\s*/u, ""); g.personen = woerter.personen;
-  const folge = alt && alt.stat ? statFolge(alt.stat, g, woerter) : null, s = folge || statFrage(g, woerter); if (!s || (f && darfFrage(f.id, kontext) && !s.stark && ((!THEMA_ZAHL.test(f.id) && !projektStunden) || geldUmleiten(f)))) return null; if (direkt && /\b\d{1,2}\.\s?\d{1,2}\./u.test(nackt) && !s.zeiten.some((p) => p.art === "tag")) return null;   /* ein einzelner Tag ist nicht das Jahr */ if (!f && !s.stark && !direkt) { const id = freiFinden(nackt, g.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text))); if (id && darfFrage(id, kontext)) return null; } const menu = menuVon(kontext.drole); if ((brauchtGeld(s) && !(menu.includes("rentab") && (!f || /^wi-f3[13]$/.test(f.id) || menu.includes("statkosten")))) || (brauchtStunden(s) && !menu.includes("monat"))) return null; const zeitwort = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { stat: s, unbekannt: null, offen: null, fahrzeug: null, artikel: null, haus: null, verstanden: [...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeitwort, text: zeitwort }] : [])], person: (s.namen.find((n) => n.art === "person") || {}).n || null });
+  const folge = alt && alt.stat ? statFolge(alt.stat, g, woerter) : null, s = folge || statFrage(g, woerter); if (s && !folge && f && f.id === "unt-f10" && !s.je && /unterk|pension|hotel|wohnung|zimmer/iu.test(nackt) && darfFrage(f.id, kontext)) return null;   /* S2 25.12 : das Geld für die Häuser rechnet die Unterkunft selbst, Monat für Monat */ if (!s || (f && darfFrage(f.id, kontext) && !s.stark && ((!THEMA_ZAHL.test(f.id) && !projektStunden) || geldUmleiten(f)))) return null; if (direkt && /\b\d{1,2}\.\s?\d{1,2}\./u.test(nackt) && !s.zeiten.some((p) => p.art === "tag")) return null;   /* ein einzelner Tag ist nicht das Jahr */ if (!f && !s.stark && !direkt) { const id = freiFinden(nackt, g.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text))); if (id && darfFrage(id, kontext)) return null; } const menu = menuVon(kontext.drole); if ((brauchtGeld(s) && !(menu.includes("rentab") && (!f || /^wi-f3[13]$/.test(f.id) || menu.includes("statkosten")))) || (brauchtStunden(s) && !menu.includes("monat"))) return null; const zeitwort = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { stat: s, unbekannt: null, offen: null, fahrzeug: null, artikel: null, haus: null, verstanden: [...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeitwort, text: zeitwort }] : [])], person: (s.namen.find((n) => n.art === "person") || {}).n || null });
 }
 
 /** Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste (wi-f36) : wenn sonst niemand antwortet oder der Satz mehr will als der andere Leser kann ; der Satz des Katalogs bleibt bei seinem Leser. */
