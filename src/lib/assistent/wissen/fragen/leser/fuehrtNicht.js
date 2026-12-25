@@ -127,6 +127,14 @@ export const FUEHRT_NICHT = Object.freeze({
   zuschlagrechnung: ["Ob ein Zuschlag auf einer Rechnung steht, lese ich nicht.", "Das zeigt die Rechnung selbst."],
   kontenrahmen: ["Der Kontenrahmen ist eine Einstellung für DATEV: SKR03 oder SKR04.", "Er steht in der Statistik bei den DATEV-Einstellungen. Ohne ihn erstellt die App keinen Buchungsstapel."],
   projektarchiv: ["Ein Projekt archivierst du auf seiner Seite im Bereich Projekte, mit dem Knopf „Archivieren“.", "Nichts wird gelöscht. „Archiv anzeigen“ holt es zurück."],
+  bettdoppelt: ["Ob ein Bett doppelt belegt ist, prüfe ich hier nicht.", "Wer in welcher Unterkunft wohnt und was frei ist, sage ich dir."],
+  datei: ["Eine PDF oder Tabelle mache ich hier nicht daraus.", "Zahlen und Listen lese ich dir vor. Frag mich nach einer davon."],
+  stammdaten: ["Adresse, Telefonnummer oder Namen von Baustellen, Kunden und Vermietern ändere ich hier nicht.", "Geändert ist nichts."],
+  folgeauftrag: ["Ob ein Auftrag einen Folgeauftrag hat, führt die App nicht.", "Welches Projekt als Nächstes endet, sage ich dir."],
+  quote: ["Solche Anteile und Durchschnitte rechne ich hier nicht.", "Einzelne Zahlen sage ich dir, zum Beispiel Umsatz, Stunden oder offene Nachträge."],
+  leistungsverzeichnis: ["Positionen eines Leistungsverzeichnisses lese und ändere ich hier nicht.", "Geändert ist nichts."],
+  letzteaenderung: ["Die letzte Änderung nehme ich hier nicht allgemein zurück.", "Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."],
+  papierunterschrift: ["Eine Unterschrift auf Papier vermerke ich hier nicht.", "Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."],
 });
 const antwort = (x) => {
   const k = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
