@@ -84,7 +84,7 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 }
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true);
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
@@ -105,11 +105,11 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, sonst = nu
   useEffect(() => { const k = ja.id ? knoepfe.find((x) => x.id === ja.id) : null; if (k && einmalDruecken(ort, k.id, ja.nr) && !fertig && !laeuftHier(ort)) queueMicrotask(() => druck(k)); }, [ja.id, ja.nr, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
 
   if (fertig) {
-    const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])];
+    const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])].filter((n) => !String(fertig.text).includes(n));   // der Beweis in einer Zeile : ein Name, der schon im Satz steht, kommt nicht zweimal
     return (
       <div className="loes-ganz" data-anker="loesen">
-        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <small>{namen.slice(0, 6).join(", ")}{namen.length > 6 ? ` +${namen.length - 6}` : ""}</small> : null}</p>
-          {fertig.zurueck ? <button type="button" className="loes-weg" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div>
+        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <button type="button" className="loes-link" aria-expanded={werAuf} onClick={() => setWerAuf(!werAuf)}>{tt("Wer?")}</button> : null}
+          {fertig.zurueck ? <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}{namen.length && werAuf ? <small>{namen.join(", ")}</small> : null}</p></div>
         {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
         {rest.length ? <div className="loes" data-loesen="rest"><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
         {rest.length && rest.length < dinge.length && !klein ? <Loesungen ursache={ursache} dinge={rest} onErledigt={onErledigt} tueren={tueren} /> : null}

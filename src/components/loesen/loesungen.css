@@ -9,6 +9,15 @@
 .loes .loes-wahl small { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
 .loes .loes-offen { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
 .loes .loes-offen b { font-weight: 600; color: var(--tinte); }
+/* der Beweis : eine Zeile, was getan ist und wann, dann leise « Wer? » und « Rückgängig » */
+.loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
+.loes.fertig > i { translate: 0 -1px; }
+.loes.fertig p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.loes.fertig p > small { flex: 1 0 100%; }
+.loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
+.loes button.loes-link.loes-link:disabled { opacity: .55; cursor: default; }
+@media (pointer: coarse), (max-width: 640px) { .loes button.loes-link.loes-link { min-height: 44px; } }
 .loes-ganz { display: grid; gap: 8px; }
 .loes-ganz > .loes.loes { margin-block: 0; }
 /* in einer Zeile : ein kleiner Knopf, die Zeile bleibt so hoch wie sie war ; fragt er nach oder ist es getan, nimmt er die Breite darunter */
