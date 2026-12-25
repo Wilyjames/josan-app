@@ -5968,7 +5968,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
         {view==="assistent"&&<div data-anker="assistent.tor"><WilyTor Feld={AssistentFrage} gross ki={kiUmschreiben} sprache={LANG} key={assistentStart.t} startText={assistentStart.text} meldungen={smartMeldungen.list}
           fileWelt={menueWelt} aufschuebe={smartAufschuebe}
-          kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(props.account&&props.account.id)||null,
+          kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),kontoId:(props.account&&props.account.id)||null,
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
@@ -6162,7 +6162,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           onLage={()=>{setJosanTiroir(false);go("lage");}}
           onGanz={()=>{setJosanTiroir(false);go("assistent");}}>{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
       const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki={kiUmschreiben} sprache={LANG} meldungen={smartMeldungen.list}
-            kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(props.account&&props.account.id)||null,
+            kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),kontoId:(props.account&&props.account.id)||null,
               schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
             welt={()=>({data,ctxFuer:assistentCtxFuer({data,antraege,verf:props.verf,qualis:props.qualis,vw:vwAssistent,unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,distanzMatrix:distMenueQ.isSuccess?distMenueQ.data:null,bewertungEreignisse:notationAssistent.bewertungEreignisse}),verfuegbarGelesen:props.verf!=null,zeitbefundeQuelle:zeitbefundRepository,abschluesseQuelle:abschlussRepository,lnState:props.lnState,abweichungen:abwWelt,
               verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
@@ -11212,7 +11212,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les
         fonctions qui servent déjà cet écran ; aucun modèle, rien ne sort de la maison. */}
     <DispoFalte k="frage" telefon={telefon} titel={tt("Frage an Wily")}><AssistentFrageSpaet ki={kiUmschreiben} sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
-      kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},kontoId:(account&&account.id)||null}}
+      kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},akte:eigeneAkte({mitarbeiterId:account?.mitarbeiter_id,email:account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),kontoId:(account&&account.id)||null}}
       welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,maFunktionen:(vw&&vw.maFunktionen)||null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
       tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel?oeffneZiel(z):false}}/></DispoFalte>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
