@@ -52,8 +52,8 @@ describe("hotfix 07.11 · le logo de chargement est statique", () => {
   });
 
   it("② App.jsx, écran `boot` : le LinienLogo de chargement n'est pas animé", () => {
-    const app = lire("src/legacy/App.jsx");
-    const boot = app.match(/<LinienLogo[^>]*className="boot-logo"[^>]*\/>/);
+    expect(lire("src/legacy/App.jsx")).toContain("<StartBild app/>");
+    const boot = lire("src/components/StartBild.jsx").match(/<LinienLogo[^>]*className="startbild-logo"[^>]*\/>/);
     expect(boot, "le logo de l'écran boot existe").not.toBeNull();
     expect(boot[0], "pas de prop `animiert`").not.toMatch(/\banimiert\b/);
   });

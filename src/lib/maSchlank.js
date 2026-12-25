@@ -61,12 +61,21 @@ export const maSchlankFuer = (role, an = MA_SCHLANK_AN) => !!an && role === "mit
 // App, Menü 1,2 s weg, 15 Daten-Requests neu. Einmal für ein Konto gewählt, bleibt die Schale ; sie
 // übergibt selbst an die App (MaSchlank.jsx, ladeApp → setVoll). Schalter AUS : nie die Schale, wie bisher.
 let schaleKonto = null;
+/** MA-TELEFON · 25.12.2026 (clé perf:ma_erstes_bild_1225, AUS : comme hier) — l'app est déjà là, mais elle met une à deux secondes à se dessiner
+ *  sur un téléphone lent. Si CE compte a SA Schicht d'AUJOURD'HUI gardée ici (josan:ma:heute, MSK.A), le premier écran la montre tout de suite. */
+export function schichtZuerst(konto, { speicher = typeof localStorage !== "undefined" ? localStorage : null, jetzt = new Date() } = {}) {
+  try {
+    const an = JSON.parse(speicher.getItem("v2:schalter_gemerkt") || "{}"); if (an["perf:ma_erstes_bild_1225"] !== "an" || an["ma:heute_block_1219"] !== "an") return false;
+    const k = JSON.parse(speicher.getItem("josan:ma:heute") || "null"), p = (n) => String(n).padStart(2, "0");
+    return !!k && !!konto && k.konto === konto && !!k.heute && k.tag === `${jetzt.getFullYear()}-${p(jetzt.getMonth() + 1)}-${p(jetzt.getDate())}`;
+  } catch { return false; }
+}
 /** Nimmt die Weiche (AuthGate) für dieses Konto die Schale ? `appBereit` = die volle App ist schon geladen. */
 export function schaleNehmen({ role, konto, appBereit, an = MA_SCHLANK_AN } = {}) {
   if (!maSchlankFuer(role, an)) { schaleKonto = null; return false; }
   const k = String(konto == null ? "" : konto);
   if (schaleKonto !== null && schaleKonto === k) return true;
-  if (appBereit) { schaleKonto = null; return false; }
+  if (appBereit && !schichtZuerst(k)) { schaleKonto = null; return false; }   // MA-TELEFON 25.12 : la Schicht du jour gardée sur ce téléphone passe devant, l'app se dessine derrière
   schaleKonto = k;
   return true;
 }

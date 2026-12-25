@@ -3,7 +3,7 @@
 import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js"; import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
-import { berlinTag, heuteIso } from "../../../lib/dates.js";
+import { berlinTag, heuteIso } from "../../../lib/dates.js"; import { KEIN_GRUND } from "../../antraege/ohneGrund.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 /** Qui décide un Vorschuss : le même droit que la porte (`kannBearbeiten`, antraege/logic.js). */
 const entscheidetVorschuss = (d) => { try { return rechtOderStandard("antraege.vorschuss_entscheiden", d, ["master", "chefin", "lohn"]); } catch { return false; } };
@@ -126,9 +126,9 @@ async function vorschussLesen(o) {
 }
 async function vorschussNeinLesen(o) {
   const w = await wartenderVorschuss(o, ohneGrund(o.satz), { muss: "Für wen? Zum Beispiel: Lehne den Vorschuss von Max Muster ab: der letzte ist noch offen", folge: "", wort: "Abgelehnt" }); if (w.halt) return w; const { a, person } = w; const grund = grundIm(o.satz);
-  if (!grund) return { zeilen: w.zeilen, halt: `Dafür braucht es einen Grund. Zum Beispiel: Lehne den Vorschuss von ${person.name} ab: der letzte ist noch offen` };
-  return { zeilen: [["Person", person.name], ["Betrag", euro(a.betrag)], ["Dein Grund", grund]], offen: [`${person.name} bekommt eine Nachricht mit deinem Grund.`],
-    schritt: { porte: LOHN5_TUER.VORSCHUSS_NEIN, args: { id: a.id, betrag: a.betrag, status: a.status, grund, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} ablehnen` } };
+  // A1 (25.12, COORD) : le motif est facultatif ici, comme à l'écran ; la personne lit alors « Kein Grund angegeben. »
+  return { zeilen: [["Person", person.name], ["Betrag", euro(a.betrag)], ["Dein Grund", grund || "keiner angegeben"]], offen: [`${person.name} bekommt eine Nachricht${grund ? " mit deinem Grund" : ""}.`],
+    schritt: { porte: LOHN5_TUER.VORSCHUSS_NEIN, args: { id: a.id, betrag: a.betrag, status: a.status, grund: grund || KEIN_GRUND, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} ablehnen` } };
 }
 /** Le Brutto encore libre du mois d'échéance : la même limite que l'écran « Lohnabzüge ». `undefined` : pas lisible, donc rien ne part. */
 async function grenzeIm(monat, name, maId, alle, profil, lesenD = lesenMonat) {

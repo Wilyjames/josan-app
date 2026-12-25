@@ -4584,7 +4584,7 @@
    "titel": "Kopie auf dem Gerät (loesen/konto-liste.js)",
    "grund": "la liste gardée du compte (josan_gedaechtnis) a sa copie sur l'appareil ; sans réseau elle attend là",
    "wo": [
-    "src/lib/zwilling/loesen/konto-liste.js:26"
+    "src/lib/zwilling/loesen/konto-liste.js:27"
    ]
   },
   {
@@ -4608,14 +4608,14 @@
    "grund": "la ligne de Verlauf du rappel, et le retour : les demandes de Leistungsnachweis posées par ce rappel se ferment (lnAnfrageRepository.erledigen)",
    "wo": [
     "src/lib/zwilling/loesen/u-erinnern-tueren.js:12",
-    "src/lib/zwilling/loesen/u-erinnern-tueren.js:68"
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:87"
    ]
   },
   {
    "titel": "Personalnummer und Lohn-Anfragen (loesen/u-lohn-*.js)",
    "grund": "la Personalnummer manquante passe par la porte de Wily, l'ancienne valeur se remet ; les demandes envoyées aux personnes se retirent au retour ; aucun montant ici ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
    "wo": [
-    "src/lib/zwilling/loesen/u-lohn-schritte-tueren.js:124",
+    "src/lib/zwilling/loesen/u-lohn-schritte-tueren.js:144",
     "src/lib/zwilling/loesen/u-lohn-tueren.js:60"
    ]
   },
@@ -4640,8 +4640,8 @@
    "grund": "un champ du véhicule change par fuhrparkRepository.speichern, refusé si le véhicule a changé ; la cloche et la tâche posées se reprennent ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
    "wo": [
     "src/lib/zwilling/loesen/u-ressourcen-tueren.js:22",
-    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:42",
-    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:52"
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:47",
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:57"
    ]
   },
   {

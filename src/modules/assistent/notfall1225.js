@@ -84,7 +84,7 @@ function klausel(f, namen) {
   if (W(BRAND).test(f)) return mensch && !ding1 ? 2 : ding1 || ding ? 0 : 1;
   if (/\b(?:kolleg\w*|jemand|einer|mann|frau|person|er|sie)\s+(?:\w+\s+)?brennt\b/u.test(f)) return 2;
   if (/\bverletzt\b/u.test(f)) return mensch && (!ding1 || /\b(?:ich\s+bin|bin|kolleg\w*|jemand|einer|mann|frau|person)\s+(?:\w+\s+){0,3}verletzt\b/u.test(f)) ? 2 : ding ? 0 : 1;
-  if (/\b(?:tot|dod|gestorben|gstorbn|leiche)\b/u.test(f)) return ding1 || FAMILIE.test(f) ? 0 : mensch ? 2 : ding ? 0 : unbekannt ? 1 : 0;
+  if (/\b(?:tot|dod|gestorben|gstorbn|leiche)\b/u.test(f)) return ding1 || FAMILIE.test(f) ? 0 : mensch ? 2 : ding || /\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw\s*\d+|termin|nachtschicht|fruhschicht|einsatz)\b/u.test(f) ? 0 : unbekannt ? 1 : 0;   // « modellingen dienstag ist gestorben » : der Einsatz fällt aus (Z0, 25.12.)
   if (FEUER.test(f) && !LICHT.test(f) && !/\b(?:feuer\s*(?:loscher|zeug|wehr\s*zufahrt)|kein\s+feuer|feuer\s+haben|hast\s+(?:du\s+)?feuer)\b/u.test(f)) return 1;
   if (/^(?:hilfe|hiafe|hilf|notfall|help|pomocy|imdat|yardim)(?:\s+(?:hilfe|schnell|bitte|sofort|kolleg\w*|hier|notfall|help))*$/u.test(f)) return 1;
   return 0;

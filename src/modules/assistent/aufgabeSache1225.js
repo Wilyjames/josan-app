@@ -27,6 +27,7 @@ export function sacheAus(titel, an, zeilen) {
   const raus = (z, l) => l.slice(0, MAX).map((d) => ({ u: z.u, id: d.id, name: txt(d.name), grund: txt(d.grund) }));
   const alle = (l, feld) => { const u = l[0].u, da = new Map(l.filter((z) => z.u === u).flatMap((z) => z[feld]).map((d) => [d.id, d])); return raus(l[0], [...da.values()]); };   // vier fehlende Nachweise einer Person sind vier Zeilen und eine Aufgabe
   const genannt = je.filter((z) => z.genannt.length).sort((a, b) => b.n - a.n); if (genannt.length) return alle(genannt, "genannt");   // eine Sache in zwei Zeilen : die Zeile, die mehr vom Satz sagt
+  if (/\d{1,2}\.\s?\d{1,2}\./u.test(titel)) return [];   // S2 25.12 : « Mach die Schicht in Musterstadt Gbf am 28.12. später » nennt seine Sache selbst ; ein gemeinsames Wort (« Schicht ») macht daraus keinen anderen Ort
   const thema = je.filter((z) => z.n).sort((a, b) => b.n - a.n), beste = thema.filter((z) => z.n === thema[0].n); return beste.length && beste.every((z) => z.u === beste[0].u) ? alle(beste, "dinge") : [];
 }
 

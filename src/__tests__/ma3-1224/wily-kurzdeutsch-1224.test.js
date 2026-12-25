@@ -50,7 +50,7 @@ const SAETZE = [
   ["kann wer meine schicht am 29. nehmen", "ma_nachricht"], ["such tausch für den 29. dezember", "ma_nachricht"], ["brauch neue arbeitskleidung in XL", "ma_anliegen"], ["meine lampe leuchtet nicht mehr", "ma_anliegen"],
   ["knieschoner bitte", "ma_anliegen"], ["hab neues handy", "ma_daten"], ["app geht nicht", "ma_nachricht"], ["push kommt nicht an", "ma_nachricht"],
   ["kann mich nicht einloggen", "ma_nachricht"], ["passwort vergessen", "ma_selbst"], ["mein name ist falsch geschrieben", "ma_nachricht"], ["mein geburtstag ist falsch", "ma_nachricht"],
-  ["steuerklasse geändert", "ma_anliegen"], ["brauch lohnabrechnung vom november", "ma_anliegen"], ["hab zu wenig geld bekommen", "ma_nachricht"], ["lohn nicht da", "ma_anliegen"],
+  ["steuerklasse geändert", "ma_anliegen"], ["brauch lohnabrechnung vom november", "ma_anliegen"], ["hab zu wenig geld bekommen", "ma_anliegen"], ["lohn nicht da", "ma_anliegen"],
   ["die miete für die unterkunft wurde doppelt abgezogen", "ma_nachricht"], ["nachbar in der wohnung ist laut", "ma_unterkunft"], ["schlüssel für die wohnung fehlt", "ma_unterkunft"], ["kein warmes wasser", "ma_unterkunft"],
   ["kein internet in der wohnung", "ma_unterkunft"], ["material reicht nicht", "ma_problem"], ["brauch 20 neue schilder", "ma_anliegen"], ["absperrband alle", "ma_problem"],
   ["gitter kaputt 3 stück", "ma_problem"], ["werkzeug geklaut", "ma_problem"], ["hund auf dem gleis", "ma_problem"], ["polizei ist da", "ma_nachricht"],

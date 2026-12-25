@@ -20,7 +20,7 @@ vi.mock("react", () => ({ useEffect: (f) => { effekte.push(f); }, useRef: (v) =>
 
 function fauxDocument() {
   return { boot: true, body: { appendChild() {} }, createElement: () => ({ setAttribute() {}, appendChild() {}, addEventListener() {} }),
-    querySelector(sel) { return sel === ".boot .boot-c" && this.boot ? {} : null; } };
+    querySelector(sel) { return sel === ".boot[data-boot='app']" && this.boot ? {} : null; } };
 }
 
 let onLine = true;

@@ -20,7 +20,7 @@ describe("Dokumentation · Lohn : la porte du Lohn-Monat", () => {
     expect(fn).not.toContain("berechneLohnMonat(");
   });
   it("③ les Einsätze portent la marque lohnZaehltNicht, comme pour le Nachweis et l'AZK", () => {
-    expect(fn).toMatch(/const einsaetze = lohnZaehltMarkiert\(allEinsaetze\(/);
+    expect(fn).toMatch(/const einsaetze = lohnZaehltMarkiert\(mitNamenAusStamm\(allEinsaetze\(/);   // Z2, 25.12.2026 : zuerst die Namen des Plans, wie im Lohn-Monat
     const e = { id: "x", date: "2026-11-02", wirk: { lohn: true, zuschl: true } };
     const K = lohnMonatKonfig({}, "2026-11-30");
     expect(lohnZaehltMarkiert([e], K, new Map())[0].lohnZaehltNicht).toBe(!zaehltMit(e, K, new Map()));
