@@ -1,0 +1,7 @@
+/* « FRAG WILY » · sa ligne et sa place dans le Team du bureau (25.12.2026). La sphère a déjà son bord d'or : ni fond, ni initiales. */
+#komm-maquette.teamapp .row.km-wily .km-wily-av{background:none;overflow:visible;box-shadow:none}
+#komm-maquette.teamapp .row.km-wily .km-wily-av img{display:block;width:100%;height:100%;border-radius:50%}
+#komm-maquette.teamapp .km-wily-platz{position:relative;overflow:hidden;background:#071120}
+.jt-tor[data-wily-team-auf]>.jd-knopf{visibility:hidden}
+/* au téléphone, plein écran, la colonne de la conversation prend la largeur de ce qu'elle contient ; ici le contenu est posé par-dessus : elle la dit elle-même */
+@media (max-width:720px),(max-height:520px) and (max-width:1000px){#komm-maquette.teamapp .km-wily-platz{width:100vw}}

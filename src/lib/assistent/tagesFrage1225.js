@@ -50,6 +50,20 @@ const KERN = [
   /^qu'?\s?(?:est|es)[\s-]ce\s+qu(?:i|e|'?on|'?il)\s+(?:nous\s+attend|vient(?:\s+(?:à|vers|chez)\s+nous)?|arrive|nous\s+arrive|se\s+passe|est\s+prévu|y\s+a|a|on\s+a)(?:\s+(?:chez|pour|à)\s+nous)?$/iu,
   /^what(?:'s|\s+is|\s+do\s+we\s+have)?\s*(?:coming\s+up|coming|planned|going\s+on|up|happening|on)?(?:\s+for\s+us)?$/iu,
 ];
+// ---- S2 25.12 (Z0 : 7 von 16 Fragen nach einem Tag trafen) : dieselbe Frage mit Gerede drumherum. Nicht der Satzbau zählt, sondern dass JEDES Wort zu « wer arbeitet an dem Tag » gehört.
+const GEREDE = /^(?:(?:hey|hallo|hi|ok|okay|so|du|na|also|und|bitte|w[iy]l+(?:[iy]e?|ey)|josan|ja|ähm?|öhm?|hm+|alors|sag\s+mal|sagt\s+mal|hör\s+mal|pass\s+auf|eine?\s+frage|kurze\s+frage|(?:ich\s+)?(?:wollte|will|möchte|würde\s+gern[e]?|muss)(?:\s+(?:mal|nur|gern[e]?|kurz|noch|eben))*\s+(?:wissen|fragen)|mich\s+(?:würde\s+)?interessier(?:t|en)(?:\s+mal)?)(?![\p{L}])[\s,!.:]*)+/iu, LAUT = /(^|[\s,])(?:ähm?|öhm?|hm+|halt|ne|gell|nä|weißte)(?=$|[\s,?.!])/giu;
+/** « also ich wollte wissen äh am ersten januar … » → « am ersten januar … » : ohne die Laute und die Anrede. */
+export const ohneGerede = (satz) => { const s = String(satz == null ? "" : satz).trim(), r = s.replace(LAUT, "$1").trim().replace(GEREDE, "").replace(/\s+/gu, " ").trim(); return r.split(" ").length < 2 ? s : r; };
+const RUND = new Set(`wer was welcher welche welchen ist sind war waren haben hat hatten wir wird werden muss müssen muß soll sollen darf raus ran los dran draußen draussen arbeitet arbeiten arbeite gearbeitet jemand jemanden einer irgendwer irgendjemand leute alle alles man da dort denn eigentlich trotzdem überhaupt noch schon auf der den die dem das unser unsere unseren bei uns irgendwo irgendwas baustelle baustellen bau stelle stellen arbeit schicht schichten dienst einsatz einsätze eingeteilt eingeplant geplant im plan drin unterwegs zu oder und ja feiertag nacht nachts nachtschicht in an am für es gibt gab hier so firma betrieb personen kollegen jungs männer mann gerade jetzt mal bitte genau auch dann vor ort`.split(/\s+/u));
+const UM_ARBEIT = /^(?:raus|ran|dran|los|draußen|draussen|arbeite[tn]?|gearbeitet|arbeit|schicht|schichten|dienst|einsatz|einsätze|eingeteilt|eingeplant|geplant|baustellen?|unterwegs|nachtschicht|plan)$/iu, VORHER = new RegExp(`${A}(?:am\\s+)?(?:(?:letzte[nrms]?|vergangene[nrms]?|vorige[nrms]?)\\s+(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|vorgestern|gestern)${E}`, "iu"), LANG = /woche(?!nende)/iu;
+/** Wer an dem Tag dran ist, wo und wann : { zeit, nacht, einfach } oder null. `einfach` : ohne Gerede ist es « wer arbeitet … », das ein Leser schon gut kennt. */
+export function tagWer(satz, jetzt = new Date()) {
+  const roh = String(satz || "").trim(); if (!roh || roh.length > 200 || roh.startsWith("⇢")) return null; const s = ohneGerede(roh).replace(BITTE, ""), v = VORHER.exec(s);
+  const t = v ? { zeit: v[0].replace(/^[^\p{L}]+/u, "").trim().toLowerCase(), rest: `${s.slice(0, v.index)} ${s.slice(v.index + v[0].length)}` } : tagImSatz(s, jetzt); if (!t || LANG.test(t.zeit)) return null;
+  const w = t.rest.toLowerCase().replace(/[^\p{L}\s]+/gu, " ").split(/\s+/u).filter(Boolean); if (!w.length || !w.every((x) => RUND.has(x)) || !w.some((x) => UM_ARBEIT.test(x))) return null;
+  if (/^gestern$/u.test(t.zeit) && !w.some((x) => /^(?:bau|baustellen?|stellen?)$/u.test(x) || /arbeit|schicht/u.test(x))) return null;   // « was war gestern los » : was passiert ist, nicht wer dran war
+  return { zeit: t.zeit, nacht: w.some((x) => /^nacht/u.test(x)), einfach: /^wer (?:arbeitet|arbeitete|war|ist)(?: (?:draußen|eingeteilt|eingeplant|dran|unterwegs|im einsatz|im plan))?$/u.test(w.filter((x) => !/^(?:denn|eigentlich|überhaupt|genau|mal|bitte|noch|alles|da|so)$/u.test(x)).join(" ")) };
+}
 /** Wer den Tag der ganzen Firma liest (dieselbe Liste wie gesprochenMehr.js) ; die anderen behalten ihre eigene Antwort. */
 export const TAG_ROLLEN = Object.freeze(["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"]);
 /** Die Frage nach einem Tag, wie auch immer gesagt → { zeit } oder null. Ein Name, ein Ort, ein Ding im Satz : nicht diese Frage. */
@@ -74,4 +88,10 @@ const KORRIGIERT = /(?:^|[\s,])(?:nein|nee|warte|quatsch|korrektur|vielmehr|ich\
 export function ohneBitte(satz) {
   const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !/sag|erzähl|erklär|verrat|wei(?:ß|ss)t|wissen/iu.test(s.slice(0, s.length - r.length)) || KORRIGIERT.test(s) || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
   let h = hauptsatz(r); if (/^ob\s/iu.test(r)) { const w = h.split(" ").slice(1), v = w.at(-1); if (w.length < 2 || !VERB.test(v) || KEIN_VERB.test(v)) return null; h = [v, ...w.slice(0, -1)].join(" "); } return `${h[0].toLocaleUpperCase("de")}${h.slice(1)}?`;
+}
+
+/** « ist am neunundzwanzigsten einer doppelt drin » → « ist am 29.12.2026 einer … » : der ausgesprochene Tag wird das Datum, das jeder Leser kennt. Ohne so ein Wort : der Satz selbst. */
+export function tagAusgesprochen(satz, jetzt = new Date()) {
+  const s = String(satz || ""), m = new RegExp(`(^|[^\\p{L}\\d])((?:am|den|zum|vom|bis zum|ab dem|seit dem)\\s+)(${TW})[nr](?:\\s+(${M}))?${E}`, "iu").exec(s); if (!m || /^(?:erste|zweite|dritte|vierte|fünfte)$/iu.test(m[3]) && !m[4]) return s;   // « am ersten » kann « zuerst » meinen
+  const t = tagImSatz(`am ${m[3]}n${m[4] ? ` ${m[4]}` : ""}`, jetzt); return t ? `${s.slice(0, m.index)}${m[1]}${m[2]}${t.zeit.slice(3)}${s.slice(m.index + m[0].length)}` : s;
 }

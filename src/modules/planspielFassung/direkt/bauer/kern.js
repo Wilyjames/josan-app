@@ -7,7 +7,7 @@
 import { kernWelt, scheinZeiten } from '../kern/welt.js'
 import { kernSchalter } from '../kern/schalter.js'
 import { kernFaelle, faelleKurz, faelleDanach, ohneSchichten } from '../kern/faelle.js'
-import { filmFakten, filmGesten, filmMeldungen, filmTeam, filmVorgaenge, kleinName } from '../kern/film.js'
+import { filmAntraege, filmFakten, filmGesten, filmMeldungen, filmTeam, filmVorgaenge, kleinName } from '../kern/film.js'
 import { magasin } from '../schluessel.js'
 import { maStatus, teamLesen } from '../maStatus.js'
 
@@ -51,6 +51,13 @@ async function gestenBauen(K, zeit, o) {
   const [psa, gruppe, team] = await Promise.all([rechtOderStandard('psa.select', K.wer ?? K.profil, []) ? P.ausgabenLesen().catch(() => null) : null, lesen('dispo_gruppe_lesen'), lesen('team_alle_lesen')])
   return filmGesten({ psa, gruppe, team }, { person: o.person, minutenVon: o.minutenVon, von: zeit.berlinMinuten(o.tage[0], '00:00'), bis: zeit.berlinMinuten(zeit.plusTage(o.tage[1], 1), '00:00'), jetzt: K.jetzt / 60000 })
 }
+/** Krankmeldungen et Anträge : par la porte de l'écran « Anträge », avec son droit ; refusé ou tombé → dit, jamais « keine ». */
+export const ANTRAG_SCHLUESSEL = ['state:antraege']
+async function antraegeBauen(K, st, zeit, o) {
+  const R = await import('../../../../lib/roles.js'); if (!(R.ansichtenVon(K.profil) || []).includes('antr')) return filmAntraege(null, o)
+  const A = await lies(st, ANTRAG_SCHLUESSEL[0])
+  return filmAntraege(A.gefallen ? null : L(A.wert), { person: o.person, minutenVon: o.minutenVon, von: zeit.berlinMinuten(o.tage[0], '00:00'), bis: zeit.berlinMinuten(zeit.plusTage(o.tage[1], 1), '00:00'), jetzt: K.jetzt / 60000 })
+}
 /** Ce qui avance sans corps (ln, messages, tâches, ordres du Zwilling) : chaque lecture tombée ou interdite reste null, le reste est montré. Le Lohn reste dehors. */
 export const VORGANG_SCHLUESSEL = ['state:ln', 'state:msgs', 'state:koordination']
 const LN_ZU = { akzeptiert: 'angenommen', archiviert: 'angenommen', abgelehnt: 'abgelehnt', in_korrektur: 'abgelehnt', angefordert: 'fehlt' }
@@ -90,16 +97,16 @@ async function filmBauen(K, st, zeit, stand) {
       minuten: zeit.berlinMinuten, plusTage: zeit.plusTage, tage: [zeit.plusTage(K.montag, -1), zeit.plusTage(K.montag, 13)],
       einsaetze: (w) => L(W.weekEinsaetze(w)).map((e) => ({ e, datum: D.berlinTag(D.dayDate(w.monday, e.tag)) })),
       minutenVon: (t) => (t == null || t === '' ? null : (typeof t === 'number' ? t : Date.parse(t)) / 60000), gehoert: (z, e) => A.istGehoertZu(z, e) }
-    const F1 = filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, o), [V1, G1, meldungen, T1] = await Promise.all([vorgaengeBauen(K, st, zeit, stand, o, o.einsaetze), gestenBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Gesten', e); return { gesten: [], nichtGelesen: GESTEN_NAMEN } }), meldungenBauen(K, st, stand, o).catch((e) => { console.error('[planspiel-fassung] Film, Meldungen', e); return null }), teamBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Team', e); return filmTeam(null) })])
-    return { ...F1, meldungen, vorgaenge: [...V1.vorgaenge, ...T1.vorgaenge], gesten: G1.gesten, nichtGelesen: [...F1.nichtGelesen, ...(meldungen ? [] : ['Meldungen vor Ort']), ...V1.nichtGelesen, ...T1.nichtGelesen, ...G1.nichtGelesen] }
-  } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], meldungen: null, vorgaenge: [], gesten: [], nichtGelesen: [...GESTEN_NAMEN, 'Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten', 'Meldungen vor Ort', 'Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
+    const F1 = filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, o), [V1, G1, meldungen, T1, A1] = await Promise.all([vorgaengeBauen(K, st, zeit, stand, o, o.einsaetze), gestenBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Gesten', e); return { gesten: [], nichtGelesen: GESTEN_NAMEN } }), meldungenBauen(K, st, stand, o).catch((e) => { console.error('[planspiel-fassung] Film, Meldungen', e); return null }), teamBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Team', e); return filmTeam(null) }), antraegeBauen(K, st, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Anträge', e); return { gesten: [], nichtGelesen: ['Anträge'] } })])
+    return { ...F1, meldungen, vorgaenge: [...V1.vorgaenge, ...T1.vorgaenge], gesten: [...G1.gesten, ...A1.gesten], nichtGelesen: [...F1.nichtGelesen, ...(meldungen ? [] : ['Meldungen vor Ort']), ...V1.nichtGelesen, ...T1.nichtGelesen, ...G1.nichtGelesen, ...A1.nichtGelesen] }
+  } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], meldungen: null, vorgaenge: [], gesten: [], nichtGelesen: [...GESTEN_NAMEN, 'Anträge', 'Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten', 'Meldungen vor Ort', 'Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
 }
 
 export const teil = {
   name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'KOSTENWELT', 'WIRT'], liefert: ['Z_kern'],
   // la semaine, les personnes et les coûts arrivent par ce qu'il lui faut ; ici ce qu'il lit lui-même : les clés, les Tankanfragen, les contrats, et l'heure
-  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr', 'ist_zeiten', 'zwilling_auftraege', 'ma_checkin_status', 'psa_ausgaben', 'dispo_gruppe_nachrichten', 'team_alle_nachrichten', ...magasin([...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL, ...MELDUNG_SCHLUESSEL])],
-  kopieSelbst: ['state:fuelreq', 'state:projekte', ...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL, ...MELDUNG_SCHLUESSEL],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
+  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr', 'ist_zeiten', 'zwilling_auftraege', 'ma_checkin_status', 'psa_ausgaben', 'dispo_gruppe_nachrichten', 'team_alle_nachrichten', ...magasin([...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL, ...MELDUNG_SCHLUESSEL, ...ANTRAG_SCHLUESSEL])],
+  kopieSelbst: ['state:fuelreq', 'state:projekte', ...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL, ...MELDUNG_SCHLUESSEL, ...ANTRAG_SCHLUESSEL],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
   async rechne(K) {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app

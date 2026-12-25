@@ -9,7 +9,7 @@ import { rolleWort, werName } from '../../verlauf/wer.js'
 import { VERLAUF } from '../../zwillingNeu/live/quelle.js'
 import { klingel, THEMA } from '../../zwillingNeu/live/klingel.js'
 import { subscribeBroadcast } from '../../../data/broadcast.js'
-import { istLohn, NACH } from '../direkt/teile/verlauf.js'
+import { IST_STATUS, istLohn, NACH, statusWort } from '../direkt/teile/verlauf.js'
 import { GESCHLOSSEN, istKlartext, nurTechnik } from '../direkt/verlaufWorte.js'
 import { filmAn } from '../direkt/filmSchalter.js'
 
@@ -22,10 +22,10 @@ const wort = (v) => (typeof v === 'string' || typeof v === 'number' ? String(v) 
 export function gesteVon(e) {
   const am = Date.parse(e && e.ts); if (!e || e.id == null || !Number.isFinite(am) || e.demo || /saat/i.test(e.aktion || '')) return null
   if (nurTechnik(e.aktion, e.details)) return null   // la machine pour elle-même : la ville ne le montre pas non plus dans « Verlauf »
-  const d = O(e.details), r = O(e.ref), konto = werName(wort(e.akteur)), was = aktionLabel(e.aktion), lohn = istLohn(e.domaene, e.aktion), zu = lohn || GESCHLOSSEN.test(`${was} ${e.aktion} ${e.domaene}`)
+  const d = O(e.details), r = O(e.ref), konto = werName(wort(e.akteur)), status = IST_STATUS.test(e.aktion || ''), was = (status && statusWort(e.nachher)) || aktionLabel(e.aktion), lohn = istLohn(e.domaene, e.aktion), zu = lohn || GESCHLOSSEN.test(`${was} ${e.aktion} ${e.domaene}`)
   // la paie, les demandes et la santé restent fermées dans la ville : on voit qu'il s'est passé quelque chose, jamais pour qui ni quoi
   if (zu) return { id: String(e.id), am, a: lohn ? 'lohn_vorgang' : 'antrag_vorgang', was: lohn ? 'Vorgang in der Lohnbuchhaltung' : 'Vorgang im Personalbüro', wer: '', rolle: '', von: '', nach: lohn ? 'lohn' : 'verwaltung', bau: '', person: '', vorher: '', nachher: '', grund: '' }
-  return { id: String(e.id), am, a: String(e.aktion || ''), was, wer: konto || 'System', rolle: e.rolle ? rolleWort(e.rolle) : '', von: BUERO[e.rolle] || (e.rolle ? '' : 'zwilling'), nach: NACH[e.domaene] || '', bau: klar(d.baustelle || d.baustelleName || r.baustelle), person: klar(d.mitarbeiter) || klar(d.name) || klar(d.person) || klar(r.name) || (e.rolle === 'mitarbeiter' ? konto : ''), vorher: klar(e.vorher), nachher: klar(e.nachher), grund: klar(e.grund) }
+  return { id: String(e.id), am, a: String(e.aktion || ''), was, wer: konto || 'System', rolle: e.rolle ? rolleWort(e.rolle) : '', von: BUERO[e.rolle] || (e.rolle ? '' : 'zwilling'), nach: status ? 'baustelle' : NACH[e.domaene] || 'zwilling', bau: klar(d.baustelle || d.baustelleName || r.baustelle), person: klar(d.mitarbeiter) || klar(d.name) || klar(d.person) || klar(r.name) || (e.rolle === 'mitarbeiter' ? konto : ''), vorher: klar(e.vorher), nachher: status ? '' : klar(e.nachher), grund: klar(e.grund) }
 }
 
 /** Les sonnettes de la bande « Live », et le savoir si celle du serveur marche : signal(true) à chacun de ses coups */
