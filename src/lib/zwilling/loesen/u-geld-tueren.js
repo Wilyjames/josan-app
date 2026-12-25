@@ -3,6 +3,7 @@
 //  Eine Tür handelt auf GENAU die gezeigten Dinge, liest vorher frisch, und sagt für jedes, was nicht ging. Rechte : dieselben wie auf dem Schirm.
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js";
 import { GELD_TUER, dingTeile, ohneHaus } from "./u-geld.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
@@ -114,6 +115,13 @@ async function rechnungZurueck({ posten }, wer, H) {
 }
 
 /** « Fehlende Leistungsnachweise anfordern » : dieselbe Erinnerung wie bei « Leistungsnachweis fehlt », für alle Wochen dieser Zeilen. */
+/** Der Knopf « Fehlende Leistungsnachweise anfordern » bleibt nur, wo ein Druck jemanden fragt : ist alles eingereicht und wartet auf die Prüfung, fällt er weg. Nicht gelesen : er bleibt. */
+async function nachweiseKann({ dinge }, wer, H) {
+  const R = await H.rechnungen(); if (!R) return null; const wo = await orteVon(dinge, H), je = new Map();
+  for (const id of L(dinge)) { const z = wo.get(id); if (!z || z.grund) continue; const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); }
+  const alle = [...new Set([...je.values()].flat())]; if (!alle.length) return [];
+  const T = await H.nachweisTueren(); if (typeof T.lnErinnernKann !== "function") return null; const ja = await T.lnErinnernKann({ dinge: alle }, { ...wer, jetzt: wer.jetzt || new Date() }); return ja ? [...je].filter(([, l]) => l.some((x) => ja.includes(x))).map(([id]) => id) : null;
+}
 async function nachweise({ dinge }, wer, H) {
   if (!darf("ln", wer) && !darf("ln_anforderung", wer)) return nichts(dinge, KEIN_RECHT); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN); const wo = await orteVon(dinge, H), je = new Map(), nicht = [];
   for (const id of L(dinge)) { const z = wo.get(id); if (z.grund) { nicht.push([id, z.grund]); continue; } const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); else nicht.push([id, "Hier fehlt kein Leistungsnachweis."]); }
@@ -191,7 +199,7 @@ async function aufgabe({ dinge: gezeigt, an, art, brief = "", bis = "" }, wer, H
   const liste = namen.slice(0, 20).join(", ") + (namen.length > 20 ? ` und ${namen.length - 20} weitere` : ""), titel = mahnung ? `${BRIEF[brief]} an den Kunden senden: Rechnung ${liste}` : art === "zahlung" ? `Beim Kunden nach der Zahlung fragen: Rechnung ${liste}` : TITEL[art] ? `${TITEL[art]}: ${liste}` : `Kosten einer Baustelle zuordnen: ${viele(namen.length, "Posten", "Posten")}`;
   if (wer.drole === "qm") { const h = await H.hinweis({ dinge, an, ursache: art === "nachtrag" ? "defizit" : mahnung ? "zahlung" : art, namen }, wer); return { ...h, nicht }; }   // das Qualitätsmanagement schlägt vor, es weist nicht zu (GF-03)
   const selbst = an === wer.drole;
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, ...(beschreibung ? { beschreibung } : {}), besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
+  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, ...(beschreibung ? { beschreibung } : {}), besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: dinge, nicht, ...(mahnung ? { hinweis: "Der fertige Text steht in der Aufgabe. An den Kunden ging noch nichts." } : {}), text: `${selbst ? "In deinen Aufgaben" : `Aufgabe an ${DIENST[an]}`}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
@@ -209,7 +217,7 @@ async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
   const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));
   return { getan: L(dinge).filter((id) => !zu.has(id)), nicht, text: zu.size ? nicht[0][1] : `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
-const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseZurueck: nachweiseZurueck };
+const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseKann: nachweiseKann, geldNachweiseZurueck: nachweiseZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
 export const TUEREN = geldTueren();

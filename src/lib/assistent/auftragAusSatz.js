@@ -18,8 +18,9 @@
 //  RIEN NE PART D'ICI. L'écran montre l'aperçu ; le oui de la personne
 //  appelle le livre des ordres, qui appelle les portes de l'hôte.
 // ============================================================
+import { istAenderungsauftrag } from "./auftragOffen1224.js";
 import { fragenAn } from "./wissen/fragen/schalter.js";
-import { lesen } from "./grammatik.js";
+import { lesen } from "./grammatik.js"; import { klarerKopf } from "./klarerKopf1225.js";
 import { zuAuftrag, TUER } from "./auftragKatalog.js";
 import { katalogAuftrag } from "./auftragKatalog1219.js";   // c3/z1-josan-1219 (josan:auftraege_katalog_1219)
 
@@ -57,15 +58,18 @@ const NUR_FRAGE = /^(wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wan
  *  @param opt.jetzt
  *  @returns `null`, ou `{ auftrag, fehlt, titel, lesart }`
  */
+const AUFMACHEN = /^(?:bitte\s+)?(?:öffne|zeig|geh|gehe|spring|wechsel|bring\s+mich|navigier|führ\s+mich|show|open)\p{L}*(?!\p{L})|\b(?:mach|schlag)\p{L}*\b.*\bauf[.!]*$|\baufmachen\b/iu;
 export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter = null, jetzt = null, zusatz = null } = {}) {   // G3 : `zusatz` (ex. ["antrag"]) passé à lesen et zuAuftrag ; absent = comme avant
   if (erkannt) return null;
   const t = String(text || "").trim();
   if (!t || (NUR_FRAGE.test(t) && fragenAn())) return null;
-  const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) });
+  const lesart = klarerKopf(t, lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) }));
   const kat = katalogAuftrag(t, lesart, { tueren: tuerNamen(tueren), zusatz });   // c3/z1-josan-1219 : AUS → null, chemin d'hier
+  const nurSeite = (a) => !!a && (a.id === "oeffnen" || a.titel === "Öffnen und zeigen") && t.split(/\s+/u).length >= 5 && !AUFMACHEN.test(t) && istAenderungsauftrag(t);   // S2 25.12 : « nimm den Kleinwagen 7 aus der Liste, verkauft » öffnete still den Wochenplan. Ein Auftrag endet nie als aufgeschlagene Seite
+  if (kat && nurSeite(kat.auftrag || kat)) return null;
   if (kat) return { auftrag: kat.auftrag, fehlt: kat.fehlt, titel: kat.titel, lesart: kat.lesart };
   if (!lesart || !lesart.verb) return null;
   const r = zuAuftrag(lesart, { tueren: tuerNamen(tueren), ...(zusatz ? { zusatz } : {}) });
-  if (!r.auftrag && !r.titel) return null;
+  if ((!r.auftrag && !r.titel) || nurSeite(r.auftrag || r)) return null;
   return { auftrag: r.auftrag, fehlt: r.fehlt || [], titel: r.auftrag ? r.auftrag.titel : r.titel, lesart };
 }

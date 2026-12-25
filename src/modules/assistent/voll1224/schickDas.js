@@ -4,7 +4,7 @@ import { txt, abteilungIm } from "../handelnBueroHilfe.js";
 
 const RE = /^(?:bitte\s+)?(?:schick\S*|send\S*|leite\S*|gib|übergib|reich\S*)\s+(?:das|dies|dieses|es|(?:die|diese)\s+(?:sache|aufgabe)|(?:den|diesen)\s+(?:fall|vorgang|punkt|staffelstab))\s+(?:bitte\s+)?(?:an\s+(?:(?:die|den|das)\s+)?|(?:der|dem)\s+)(\S+(?:\s+\S+)?)(?:\s+weiter)?[.!]*$/iu;   // « an … » ou le datif : « Gib das Material … » n'est pas un envoi
 /** Le mot que « Frag die … » relit pour chaque service. */
-const WORT = Object.freeze({ lohn: "Lohnbuchhaltung", verwaltung: "Verwaltung", einsatzleiter: "Einsatzleitung", fuhrpark: "Fuhrpark", kraftstoff: "Kraftstoffabteilung", material: "Materialwirtschaft", lnb: "LN-Abteilung",
+export const WORT = Object.freeze({ lohn: "Lohnbuchhaltung", verwaltung: "Verwaltung", einsatzleiter: "Einsatzleitung", fuhrpark: "Fuhrpark", kraftstoff: "Kraftstoffabteilung", material: "Materialwirtschaft", lnb: "LN-Abteilung",
   projektmanager: "Projektmanagement", unterkunft: "Unterkunftsabteilung", fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement", statistiker: "Statistik", teamleiter: "Teamleitung", chefin: "Geschäftsführung" });
 
 /** `null` : une autre phrase. `{ satz }` : l'ordre à préparer. `{ frage }` : il n'y a rien à envoyer, ou c'est le propre service. */
@@ -25,6 +25,10 @@ const LEHN = /^(?:bitte\s+)?lehn\S*\s+(?:das|es|dies|die|den)\s+ab\b[\s,:]*(?:we
 const DIE_N = /^(?:bitte\s+)?erinner\S*\s+(?:die|alle)\s+(?:\d{1,3}|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\s+(?:(?:leute|personen|mitarbeiter|kollegen)\s+)?an\s+(?:die|ihre)\s+bestätigung(?:en)?[.!]*$/iu;
 // S5 24.12 (die 60 häufigen Sätze) : Alltagsworte des Büros, die einen Satz meinen, den Wily schon beantwortet. Links der ganze Satz, rechts die Frage. `?` und Punkt zählen nicht.
 const EIN = new RegExp(`^(?:bitte\\s+)?(?:setz|teil)\\S*\\s+(.*(?:heute|morgen|\\p{L}+tag|\\d{1,2}\\.\\d{1,2}\\.).*\\s(?:in|auf|bei|nach)\\s.+|.*\\s(?:in|auf|bei|nach)\\s.+(?:heute|morgen|\\p{L}+tag|\\d{1,2}\\.\\d{1,2}\\.).*)\\s+ein$`, "iu");   // « Setz Max morgen in Kandel ein » = « Plane … ein »
+// Z0 25.12 (COORD) : « Ist morgen alles besetzt? », « alles klar für Montag? », « fehlt morgen noch wer? », « sind wir morgen voll? » : une seule question, les postes sans personne ce jour-là.
+const TAG_W = "((?:(?:am|für|fürs|zum)\\s+)?(?:den\\s+|kommenden\\s+|nächsten\\s+)?(?:heute|morgen|übermorgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|wochenende|\\d{1,2}\\.\\s?\\d{1,2}\\.(?:\\d{2,4})?)|(?:für\\s+)?(?:diese|nächste|kommende)\\s+woche)", FUELL = "(?:\\s+(?:schon|noch|denn|auch|eigentlich|jetzt|soweit|wirklich|überall|komplett|ganz|gut|bei\\s+uns|uns))*", WER_W = "(?:alles?|wir|alle\\s+(?:posten|schichten|plätze|stellen|baustellen)|die\\s+(?:posten|schichten|baustellen)|der\\s+plan|jeder\\s+posten)", VOLL_W = "(?:besetzt|voll(?:ständig)?|komplett|vollzählig|klar|durchgeplant|verplant|abgedeckt)";
+const BESETZT = [`(?:ist|sind|wird|werden)\\s+(?:${WER_W}${FUELL}\\s+${TAG_W}|${TAG_W}${FUELL}\\s+${WER_W})${FUELL}\\s+${VOLL_W}`, `(?:ist\\s+)?alles\\s+(?:klar|besetzt|voll|komplett)\\s+${TAG_W}`, `${TAG_W}\\s+(?:ist\\s+)?alles\\s+(?:klar|besetzt|voll|komplett)`, `fehlt${FUELL}\\s+${TAG_W}${FUELL}\\s+(?:wer|jemand|einer|irgendwer)`, `fehl(?:t|en)${FUELL}\\s+(?:wer|jemand|einer|irgendwer|leute)\\s+${TAG_W}`, `fehlen${FUELL}\\s+${TAG_W}${FUELL}\\s+(?:noch\\s+)?leute`].map((x) => new RegExp(`^(?:und\\s+|sag\\s+mal\\s+|wily\\s+)?${x}$`, "iu"));
+function besetztFrage(kahl) { const s = kahl.replace(/,/gu, " ").replace(/\s+/gu, " "); for (const re of BESETZT) { const m = re.exec(s); if (!m) continue; const t = m.slice(1).find(Boolean).replace(/^(?:am|fürs?|zum)\s+(?:den\s+)?/iu, "").replace(/^(?:den|kommenden|nächsten)\s+(?=\p{L}|\d)/iu, "").toLowerCase(); return `Sind ${/^(?:heute|morgen|übermorgen)$|woche$/u.test(t) ? t.replace("woche", "Woche") : `am ${t.replace(/^\p{Ll}/u, (c) => c.toUpperCase())}`} noch Posten offen?`; } return null; }
 const WOCHE = "(diese|nächste|kommende|letzte|vorige)", ALLTAG = [
   [new RegExp(`^(?:ist|sind|wird)\\s+(?:die\\s+|der\\s+plan\\s+(?:für\\s+)?(?:die\\s+)?)?${WOCHE}\\s+woche\\s+(?:schon\\s+|noch\\s+)?(?:voll|alles|komplett|ganz|vollständig|gut|alle\\s+posten)?\\s*besetzt$`, "iu"), (m) => `Sind ${m[1].toLowerCase()} Woche noch Posten offen?`],
   [new RegExp(`^(?:was|wie\\s?viel)\\s+kostet\\s+(?:uns\\s+)?(?:die|${WOCHE})\\s+woche$`, "iu"), (m) => `Was haben wir ${(m[1] || "diese").toLowerCase()} Woche ausgegeben?`],
@@ -38,7 +42,7 @@ const WOCHE = "(diese|nächste|kommende|letzte|vorige)", ALLTAG = [
   [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => `Wann endet ${m[1]}?`],
 ];
 export function kurzSatz(q) {
-  const kahl = txt(q).replace(/[\s?.!]+$/u, ""), e = EIN.exec(kahl); if (e) return { satz: `Plane ${e[1]} ein` }; for (const [re, zu] of ALLTAG) { const m = re.exec(kahl); if (m) return { satz: zu(m) }; }
+  const kahl = txt(q).replace(/[\s?.!]+$/u, ""), e = EIN.exec(kahl); if (e) return { satz: `Plane ${e[1]} ein` }; for (const [re, zu] of ALLTAG) { const m = re.exec(kahl); if (m) return { satz: zu(m) }; } const bf = besetztFrage(kahl); if (bf) return { satz: bf };
   const s = txt(q), l = LEHN.exec(s); if (l) return { frage: `Was soll ich ablehnen? Sag zum Beispiel: Lehn die Aufgabe „Zeiten prüfen“ ab, weil ${txt(l[1]) || "die Zeit nicht stimmt"}` };
   return DIE_N.test(s) ? { satz: "Erinnere alle, die noch nicht bestätigt haben, an die Bestätigung" } : null;
 }

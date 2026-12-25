@@ -149,7 +149,7 @@
    "von": "DL.lohn.fuhrparkAbzugEntscheiden",
    "nach": "DL.lohn.lohnmonatAbrechnen",
    "art": "code",
-   "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+   "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
    "liest": "src/modules/lohn/logic.js:758",
    "signal": "décisions Fuhrpark confirmées lues par abzuegeJeMitarbeiter"
   },

@@ -9,7 +9,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; imp
 import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, stand, orteImSatz } from "../handelnBueroHilfe.js"; import { euro, betragIm } from "./geldHilfe.js";
 import { kurz, spanne, grundTrennen, personenLesen, zeitraumLesen, ohneNamen } from "./personalHilfe.js"; import { typGenannt, verwaltungLesen, darf, nichtMein, fehler, nachlesen, wer, rechte, PANNE } from "./personalPapier.js"; import { antraegeLesen, UNGELESEN } from "./personalAbwesenheit.js";
 
-export const MEHR_TUER = Object.freeze({ ANLEGEN: "verwaltungAnlegen", LOESCHEN: "verwaltungLoeschen", HOLEN: "verwaltungZurueckholen", ZAHL: "psaArtikelZahlSetzen", GELIEFERT: "psaBestellungGeliefert", PRUEFEN: "nachweisPruefen", PFLICHT: "dokumentPflichtSetzen", FREIGABE: "einsatzFreigeben", FUNKTION: "funktionenAendern", CHECKIN: "checkinZeitSetzen" });
+export const MEHR_TUER = Object.freeze({ ANLEGEN: "verwaltungAnlegen", LOESCHEN: "verwaltungLoeschen", HOLEN: "verwaltungZurueckholen", ZAHL: "psaArtikelZahlSetzen", GELIEFERT: "psaBestellungGeliefert", PRUEFEN: "nachweisPruefen", PFLICHT: "dokumentPflichtSetzen", FREIGABE: "einsatzFreigeben", FUNKTION: "funktionenAendern", CHECKIN: "checkinZeitSetzen", VERFALL: "urlaubVerfallAufheben" });
 /** Celle-ci n'a pas de retour dans l'app : la carte le dit avant le « Ja ». */
 export const AENDERUNG_TUER = "urlaubAenderungEntscheiden";
 const lebt = (x) => x && !x.deletedAt, flach = (s) => ` ${klein(s).replace(/ß/gu, "ss").replace(/[^\p{L}\d]+/gu, " ").trim()} `, tag10 = (v) => txt(v).slice(0, 10);
@@ -201,7 +201,22 @@ async function aenderungSetzen({ id, wunsch, annehmen, grund, profil }) {
   } catch (e) { return fehler(e); }
 }
 
+// ---- 7. der Verfall des Resturlaubs : die Marke des Jahres nehmen, wie der Knopf unter « Urlaub » ----------------------
+async function verfallLesen(o) {
+  const q = await lesenV(o); if (q.halt) return q; const { kopf, grund } = grundTrennen(o.satz), heute = berlinTag(o.jetzt), jahr = Number((/\b(20\d\d)\b/u.exec(kopf) || [])[1] || heute.slice(0, 4)), am = (q.v.uebertragVerfallGebucht || {})[jahr], zeilen = [["Jahr", String(jahr)], ["Verfall gebucht", am ? anzeigeTag(berlinTag(new Date(am))) : "nein"], ...(grund ? [["Grund", grund]] : [])];
+  if (!am) return { zeilen, halt: "Für dieses Jahr ist kein Verfall gebucht. Es gibt nichts aufzuheben." }; if (!grund) return { zeilen, halt: brauchtGrund(`Heb den Urlaubsverfall ${jahr} auf: falsch gebucht`) };
+  return { zeilen, offen: ["Das gilt für alle Urlaubskonten zusammen, nicht für eine Person.", "Ist der Verfall fällig, bucht die App ihn beim nächsten Öffnen wieder. Einzelne Tage änderst du im Urlaubskonto der Person."], schritt: { porte: MEHR_TUER.VERFALL, args: { jahr, am, grund, profil: o.kontext.drole }, text: `Den Urlaubsverfall ${jahr} aufheben` } };
+}
+async function verfallSetzen({ jahr, am, grund, profil }) {
+  const v = await stand("state:verwaltung"); if (!v) return nein("nicht_gelesen", PANNE); if ((v.uebertragVerfallGebucht || {})[jahr] !== am) return nein("geaendert", "Der Verfall ist inzwischen aufgehoben oder neu gebucht. Es wird nichts geändert.");
+  try { await (await lager()).uebertragVerfallAufheben({ jahr, grund, akteur: await wer(profil), drole: profil }); await nachlesen(); return { ok: true }; } catch (e) { return fehler(e); }
+}
+async function verfallWieder({ jahr, profil }) {
+  try { const { verfallBetroffene } = await import("../../verwaltung/uebertragVerfall.js"), [v, sd] = await Promise.all([stand("state:verwaltung"), stand("app:stammdaten")]); if (!v || !sd) return nein("nicht_gelesen", PANNE); await (await lager()).uebertragVerfallBuchen({ jahr, betroffene: verfallBetroffene(sd.mitarbeiter || [], v.urlaubKonto || {}, new Date()), akteur: await wer(profil) }); await nachlesen(); return { ok: true }; } catch (e) { return fehler(e); }
+}
+
 export const mehrPersonalTueren = () => ({
+  [MEHR_TUER.VERFALL]: verfallSetzen, urlaubVerfallWieder: verfallWieder,
   [AENDERUNG_TUER]: aenderungSetzen,
   [MEHR_TUER.ANLEGEN]: anlegen, verwaltungAnlegenZurueck: ({ sorte, profil, ergebnis }) => weglegen({ sorte, id: ergebnis && ergebnis.id, grund: RUECKNAHME, profil }),
   [MEHR_TUER.LOESCHEN]: weglegen, verwaltungLoeschenZurueck: ({ sorte, id, profil }) => holen({ sorte, id, grund: RUECKNAHME, profil }),
@@ -226,6 +241,7 @@ const eigen = (s, welt, k) => ok(s, welt, k) && !/\b(?:kfz|steuer|versicherung|m
 const PFLICHT_PAPIER = new RegExp(`(?:^|[^\\p{L}])(?:nachweis\\p{L}*|\\p{L}*schein|\\p{L}*ausweis|\\p{L}*erlaubnis|\\p{L}*zeugnis|dokument\\p{L}*)(?![\\p{L}])`, "iu");
 export const MEHR_GESTEN = Object.freeze([
   g("urlaub_aenderung", "Urlaubsänderung entscheiden", `${B}(?:genehmig|nimm|bestätig|akzeptier|lehn)\\S*\\s.*(?:\\burlaubsänderung|\\bänderung\\b.*\\burlaub)`, aenderungLesen, ["abwesenheiten"], (s, welt, k) => !!k && !!k.drole),
+  g("urlaub_verfall", "Urlaubsverfall aufheben", `${B}(?:heb|nimm|storn)\\S*\\s.*(?:\\burlaubsverfall\\b|\\bverfall\\b.*(?:urlaub|übertrag))`, verfallLesen, ["urlaubverw"], (s, welt, k) => buero(s, welt, k)),
   g("verwaltung_zurueckholen", "Aus dem Papierkorb holen", `${B}(?:(?:hol|nimm)\\S*\\s.*${DINGE}.*\\b(?:zurück|papierkorb)\\b|stell\\S*\\s.*${DINGE}.*\\bwieder\\s*her\\b)`, korbLesen("her"), ["dokumente", "psakleidung", "kosten"], (s, welt, k) => eigen(s, welt, k) && (!/\bartikel/iu.test(s) || /\b(?:psa|schutzausrüstung)/iu.test(s))),
   g("verwaltung_loeschen", "In den Papierkorb legen", `${B}(?:lösch|entfern|streich)\\S*\\s.*${DINGE}`, korbLesen("weg"), ["dokumente", "psakleidung", "kosten"], (s, welt, k) => eigen(s, welt, k) && !/\bfunktion/iu.test(s)),
   g("psa_artikel_neu", "Artikel anlegen", `${B}(?:leg|erfass|erstell)\\S*\\s.*\\b(?:psa-?artikel|artikel)\\b.*(?:schutzausrüstung|psa|\\ban\\b|:)`, artikelNeuLesen, ["psakleidung"]),

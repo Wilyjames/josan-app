@@ -212,7 +212,7 @@ function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen
             <div className="zp-fuss">
               <p>{getan.status === "eingetragen" && getan.schritte ? tt("„Rückgängig“ nimmt alles zusammen zurück, und das Team bekommt Bescheid.") : getan.status === "eingetragen" ? tt("Die Personen erfahren es erst mit „Plan senden“.") : tt("Der Wochenplan ist wieder wie vorher.")}</p>
               {getan.status === "eingetragen" ? <button type="button" className="v2e-knopf" data-zurueck="" disabled={laeuft} onClick={zurueck}>{laeuft ? tt("Wird zurückgenommen …") : tt("Rückgängig")}</button>
-                : <button type="button" className="v2e-knopf" data-neu-rechnen="" onClick={() => { setGetan(null); setFehler(""); }}>{tt("Neu rechnen")}</button>}
+                : <button type="button" className="v2e-knopf" data-neu-rechnen="" onClick={() => { setGetan(null); setFehler(""); setVor({ frage: null, b: null, bild: "", a: null }); setGew({ frage: null, b: null, bild: "" }); }}>{tt("Neu rechnen")}</button>}
             </div>
           </div>
         ) : !r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>

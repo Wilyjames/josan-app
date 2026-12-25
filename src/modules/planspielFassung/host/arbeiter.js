@@ -7,6 +7,7 @@
 //   · les sonnettes, telles quelles.
 //  Un Worker qui ne démarre pas (vieux navigateur, fichier absent, erreur) : le même moteur sur le fil de l'écran, et la console le dit.
 // ============================================================
+import { stillZeugnis } from '../../../lib/frische.js'
 import { ohneErneuern } from '../direkt/arbeiter/zugang.js'
 import { Werte, auspacke } from './texte.js'
 
@@ -28,7 +29,7 @@ const fabrik = () => new Worker(new URL('../direkt/arbeiter/motor.worker.js', im
  * @param w.hier       () => antriebNeu(…) : le repli, sur le fil de l'écran
  */
 export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, rechte = () => null, gelesen = () => null, netz = () => null, huelle = null, hier, neu = fabrik, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
-  let lebt = true, W = null, E = null, frist = null, bereit = false, ab = null, karteText = '', stand = null, tab = null
+  let lebt = true, W = null, E = null, frist = null, bereit = false, ab = null, karteText = '', stand = null, tab = null, attestiert = false
   const werte = new Werte(), wach = []   // wach : les réveils d'avant « bereit », rejoués si le moteur doit tourner ici
   const schick = (x) => { if (W) W.postMessage(x) }, karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k }
   const geliehen = () => { try { return leihe() } catch (e) { console.error(e); return null } }
@@ -66,7 +67,7 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
   return {
     /** Le Worker démarre maintenant, sans rien lire encore. */
     vorbereiten: () => los(),
-    async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await los(); if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
+    async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await los(); if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); const z = stillZeugnis(); if (z || attestiert) schick({ art: 'still', zeugnis: z }); attestiert = !!z; schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
     tabellen: () => (E ? E.tabellen() : new Promise((ok, nein) => { tab = { ok, nein }; los().then(() => { if (!E) schick({ art: 'tabellen' }) }) })),
     stand: () => (E ? E.stand() : stand),
     /** La page fermée, il peut rester (halten.js) : dans son Worker il ne gêne personne ; sur le fil de l'écran, si. */

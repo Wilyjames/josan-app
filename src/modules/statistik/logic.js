@@ -26,7 +26,7 @@
 //  kosten_zuordnungen, stats_rentabilitaet_*). Aucune I/O ici — le
 //  repository (kv/tables) et le composant branchent ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
+import { zuordnungVon } from "./kostenFolgt1225.js"; import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
 import { lohnAufCentAn, linienInCent, aufteilen } from "./lohnAufCent1224.js"; import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
@@ -467,7 +467,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
   const modell = kostenmodell(einstellungen);
   const liste = (kostenPositionen || []).map((kp) => {
     const v = kostenVorschlag(kp, modell, baustellen);
-    const d = decisions[kp.id] || null;
+    const d = zuordnungVon(decisions, kp);
     const eff = effektiveZuordnung(kp, d, modell, baustellen);
     return {
       ...kp,
@@ -489,7 +489,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
 /** Nombre de Vorschläge encore à traiter (badge sidebar). */
 export function offeneVorschlaege(kostenPositionen, decisions) {
   return (kostenPositionen || []).filter((kp) => {
-    const d = (decisions || {})[kp.id];
+    const d = zuordnungVon(decisions, kp);
     if (automatischZugeordnet(kp, d)) return false;   // R3.4 S3 : rien à traiter
     return !d || !d.status || d.status === "vorschlag";
   }).length;
@@ -779,7 +779,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     const eTag = tagIsoVon(e.date);
     const teile = lohnTeile && lohnTeile[e.id]; person = String(e.maId || clean(e.name).toLowerCase() || e.id);
     if (teile) {
-      lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);
+      row._freiEur = (row._freiEur || 0) + (+teile.vma || 0) + (+teile.frei || 0); lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);   // 25.12.2026 : trägt keinen Arbeitgeberanteil (lib/beitragsfrei1225.js)
       for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur, eTag);
       // BEFUND LNS-005 : le VMA versé est un coût de main-d'œuvre du chantier,
       // et il entre ici comme toute autre ligne de Lohnart — un arrondi par
@@ -816,7 +816,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     row.tage = row._tage.size; if (row._kopfTage) row.kopfTage = row._kopfTage.size;
     let lohnCt = 0;
     const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); if (inCent) for (const c of inCent.get(row).values()) lohnCt += c; else for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
-    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
+    row.lohnCt = lohnCt; row.lohnFreiCt = Math.min(lohnCt, ct(row._freiEur || 0));   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
     for (const [k, jt] of row._lohnTage || new Map()) {
@@ -1126,7 +1126,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
   let nichtUmgelegtCt = 0; const gemein = []; const satzJe = {};
   for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
-    const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
+    const eff = effektiveZuordnung(kp, zuordnungVon(decisions, kp), modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
     const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis, lohnBy) : satzBasis;   // ST-06
@@ -1496,7 +1496,7 @@ export function rentabilitaetJeBaustelle({
   const restCt = pauschalGesamtCt - verteiltCt;
   if (restCt !== 0 && rows.length) {
     let ziel = null;
-    for (const r of rows) if (r.pauschalCt > 0 && (!ziel || r.pauschalCt > ziel.pauschalCt)) ziel = r;
+    for (const r of rows) if (r.pauschalCt && (!ziel || Math.abs(r.pauschalCt) > Math.abs(ziel.pauschalCt))) ziel = r;   // 25.12.2026 : auch zurückgekommenes Geld (negativ) verliert keinen Cent
     // Personne ne porte de part : le pool ne se répartit sur personne. On ne
     // l'invente pas sur un chantier au hasard — `pauschal.gesamt` continue de
     // dire ce qui n'a pas trouvé preneur.
@@ -1528,7 +1528,7 @@ export function rentabilitaetJeBaustelle({
     const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
-      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt), ...(r.kraftstoffOffen ? { kraftstoffOffen: r.kraftstoffOffen } : {}), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
+      lohn: eur2(r.lohnCt), ...(r.lohnFreiCt ? { lohnFrei: eur2(r.lohnFreiCt) } : {}), kraftstoff: eur2(r.kraftstoffCt), ...(r.kraftstoffOffen ? { kraftstoffOffen: r.kraftstoffOffen } : {}), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
       material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
       pauschalUmlage: eur2(r.pauschalCt),
       unterkunft: eur2(unterkunftCt), kfz: eur2(kfzCt),

@@ -38,7 +38,7 @@ import { lokalDiktieren, zustimmungLesen, zustimmungSetzen, zustimmungAbonnieren
 // F4b (clé tagesbericht:diktat_online) : le repli EN LIGNE du navigateur, son accord distinct (diktatOnline.js).
 import { onlineDiktieren, onlineZustimmungLesen, onlineZustimmungSetzen, onlineZustimmungAbonnieren, onlineMoeglich, diktatWeg, textEinsetzen, teamZustimmung,
   DIKTAT_ONLINE_ZUSTIMMUNG_TEXT, DIKTAT_ONLINE_ZUSTIMMUNG_KEY } from "../diktatOnline.js";
-import { tagesberichtDiktatOnlineAn } from "../schalter.js";
+import { tagesberichtDiktatOnlineAn } from "../schalter.js"; import { diktatGeraet } from "../diktatGeraet.js"; import DiktatPruefen from "./DiktatPruefen.jsx";
 // TB-3 (décision TB.2 n° 5) : au téléphone, « Diktieren » devient un bouton-icône compact (le micro de la maison, celui des
 // Sprachnachrichten de dispoteam) ; au PC, le mot reste et l'icône est masquée (feuille §15). Le nom accessible ne change pas.
 import AudioIcon from "../../dispoteam/audio/AudioIcon.jsx";
@@ -49,6 +49,7 @@ const GRUND_TEXT = Object.freeze({
   "fehler:audio-capture": "Kein Mikrofon gefunden.",
   "fehler:language-not-supported": "Diese Sprache erkennt das Gerät nicht.",
   nicht_erlaubt: "Die Zustimmung zum Diktat auf diesem Gerät fehlt — bitte zuerst zustimmen.",
+  "fehler:geraet": "Die Spracherkennung konnte nicht geladen werden. Bitte Netz und freien Speicher prüfen, dann noch einmal.",
   nicht_lokal: "Die Spracherkennung auf diesem Gerät ist nicht bereit — es wird nichts gesendet.",
   nicht_verfuegbar: "Die Spracherkennung auf diesem Gerät ist nicht bereit — es wird nichts gesendet.",
 });
@@ -68,7 +69,7 @@ const GRUND_ONLINE = Object.freeze({
 
 /** F4b : le micro en ligne est-il à montrer ? Les trois clés ET une classe de reconnaissance (lecture seule, aucune sonde). */
 export function diktatOnlineSichtbar(w) {
-  try { return tagesberichtDiktatOnlineAn() && onlineMoeglich(w || (typeof window === "undefined" ? null : window)); } catch { return false; }
+  try { const f = w || (typeof window === "undefined" ? null : window); return tagesberichtDiktatOnlineAn() && (diktatGeraet(f) || onlineMoeglich(f)); } catch { return false; }
 }
 
 /** F4b : la sélection d'un champ du DOM ([début, fin]) — elle reste lisible quand le focus est passé au micro. */
@@ -200,7 +201,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
   const stelle = useRef(null);
   const [stand, setStand] = useState("ruhe");         // ruhe · frage · hoert
   const [vorlaeufig, setVorlaeufig] = useState("");
-  const [meldung, setMeldung] = useState("");
+  const [meldung, setMeldung] = useState(""); const [pruefen, setPruefen] = useState(null);   // { text, unsicher } : die Wörter, die der Motor auf dem Gerät nicht sicher gehört hat
   const lauf = useRef(null);
   const fokus = useRef(null);                          // le bouton qui doit prendre le focus au prochain rendu
   const name = feldLabel ? ": " + feldLabel : "";
@@ -235,17 +236,23 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
   };
 
   const starten = (m = "lokal") => {
-    setMeldung(""); setVorlaeufig("");
+    setMeldung(""); setVorlaeufig(""); setPruefen(null);
     if (online) setFehlerZeile(false);
     let vorbei = false;
     const diktieren = m === "online" ? onlineDiktieren : lokalDiktieren;
     const l = diktieren({
       ...(w ? { w } : {}), speicher, ...(team ? { team: true } : {}),
-      onText: (text, endgueltig) => {
+      onText: (text, endgueltig, mehr) => {
         if (!endgueltig) { setVorlaeufig(text); return; }
         setVorlaeufig("");
         const t = String(text || "").trim();
-        if (t && nehmen(t)) setMeldung(tt("Diktierter Text eingefügt."));
+        if (t && nehmen(t)) { setMeldung(tt("Diktierter Text eingefügt.")); if (mehr && mehr.unsicher && mehr.unsicher.length) setPruefen({ text: t, unsicher: mehr.unsicher }); }
+      },
+      onZustand: (z, mehr) => {   // unser Motor auf dem Gerät : beim ersten Mal lädt er sich, danach hört er sofort
+        if (vorbei) return;
+        if (z === "laedt") setMeldung(mehr && mehr.mb ? tt("Die Spracherkennung wird einmal auf dieses Gerät geladen") + ` (${mehr.mb} MB) … ${Math.round((mehr.anteil || 0) * 100)} %` : tt("Einen Moment …"));
+        else if (z === "hoert") setMeldung(tt("Ich höre zu … (nur auf diesem Gerät)"));
+        else if (z === "denkt" || z === "genauer") setMeldung(tt("Einen Moment …"));
       },
       onEnde: (grund) => {
         vorbei = true;
@@ -263,7 +270,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
     });
     if (!vorbei) {
       lauf.current = l; fokus.current = "beenden"; setStand("hoert");
-      setMeldung(tt(m === "online" ? "Ich höre zu … (Erkennung über den Browser)" : "Ich höre zu … (nur auf diesem Gerät)"));
+      setMeldung(tt(m === "online" ? "Ich höre zu … (Erkennung über den Browser)" : diktatGeraet(w) ? "Einen Moment …" : "Ich höre zu … (nur auf diesem Gerät)"));
     }
   };
 
@@ -337,6 +344,7 @@ export default function DiktatKnopf({ feldLabel = "", onText, speicher = geraetS
         </div>
       )}
       {stand === "hoert" && vorlaeufig ? <p className="tb-diktat-vorlaeufig">{vorlaeufig}</p> : null}
+      {pruefen && stand === "ruhe" ? <DiktatPruefen {...pruefen} feldId={feldId} zu={() => setPruefen(null)} /> : null}
       <p className="tb-diktat-text" role="status" {...(online && fehlerZeile && meldung ? { "data-art": "fehler" } : {})}>{meldung}</p>
     </div>
   );

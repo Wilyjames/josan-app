@@ -14,7 +14,7 @@ import { WARTET_AUF_NETZ } from "../../lib/assistent/antwortFehlt.js";
 import { ausstehendeSchreibungen } from "../../lib/storage.js";
 import { laufMelden, laufNehmen, laufRuf, NEHMEN_REFUS } from "./handelnKonto.js";
 
-export const JA_WARTET = "josan:wily:ja:warten:";
+import { JA_WARTET, jaDa, jaTorSteht } from "./jaWartenTor.js"; export { JA_WARTET };
 /** Une réponse est là : { id, titel, lauf }. La carte du fil et l'écran l'écoutent. */
 export const JA_DA = "josan:wily-ja";
 const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "maTankAnfrage", "maTankAnfrageZurueckziehen", "maBelegVerloren", "maUebergabeAntwort", "maMaterialVerlust", "maZeitMeldung", "maAntragWeg", "maVerfuegbar", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maUnfall", "maMeineDaten", "maKollegeFehlt", "maKollegeSchreiben", "maTeamSchreiben", "maNichtStoeren", "maProblem", "maAllesGelesen", "maAushangGelesen", "maPsaDa", "maAnfrageErledigt", "logEreignis"]);
@@ -31,16 +31,31 @@ export const wartetLauf = (auftrag) => ({ ok: false, refus: null, auftragId: nul
 export const grundVon = (lauf) => { const g = gefallenerSchritt(lauf && lauf.bericht); return lauf && lauf.ok ? null : (g && g.refus && g.refus.text) || (lauf && lauf.refus && lauf.refus.text) || null; };
 
 let host = null;   // { tueren, akteur, speicher } : l'app du Mitarbeiter, tant qu'elle est ouverte (JaWarten1224.jsx)
-export const jaHostSetzen = (h) => { host = h; };
+const wartende = new Set();
+export const jaHostSetzen = (h) => { host = h; if (h) { wartende.forEach((f) => f()); wartende.clear(); } };
+/** Les portes se chargent avec l'assistant (jaWartenTor.js) : un « Ja » dit au même instant les attend un peu, il n'est pas perdu. */
+const hostKommt = (ms = 3000) => (host || !jaTorSteht() ? null : new Promise((ok) => { const f = () => { clearTimeout(uhr); ok(); }, uhr = setTimeout(() => { wartende.delete(f); ok(); }, ms); wartende.add(f); }));
 const keinNetz = () => Object.assign(new Error("Failed to fetch"), { frist: true });
+/** Ni refusé, ni fait pour sûr. */
+const OFFEN = new Set([SCHRITT_STAND.WARTET, SCHRITT_STAND.UNKLAR]);
+/** Envoyé sans réponse : ne repart que ce que le serveur reconnaît (jeton), ou une réponse qui, redite, ne change rien. */
+const nochmalGleich = (s) => !!s && (s.porte === "maSchichtBestaetigen" || !!(s.args && s.args.ruf));
 async function senden({ id, ruf, auftrag, frage }) {
   const h = host; if (!h) throw keinNetz();
+  if (typeof navigator !== "undefined" && navigator.onLine === false) throw keinNetz();   // MA-TELEFON 25.12 : l'appareil se sait sans réseau → l'ordre entier est gardé tout de suite ; pas à pas, onze Schichten prenaient plus de 20 s, et l'app fermée avant la fin perdait le reste
   laufRuf(id, ruf); const nein = await laufNehmen(id, auftrag.titel);
   if (nein && nein.code === NEHMEN_REFUS.stumm.code) throw keinNetz();
   let lauf;
   if (nein) lauf = { ok: false, refus: nein, bericht: [], rueckgaengig: [] };
   else {
-    lauf = await auftragAusfuehren(auftrag, { akteur: h.akteur, tueren: h.tueren, speicher: h.speicher || null, frage, wahl: true, ausstand: () => ausstehendeSchreibungen() });
+    const laeuft = (schritte) => auftragAusfuehren({ ...auftrag, schritte }, { akteur: h.akteur, tueren: h.tueren, speicher: h.speicher || null, frage, wahl: true, ausstand: () => ausstehendeSchreibungen() });
+    // MA-TELEFON 25.12, vu au banc : au retour du réseau, un pas dont l'écriture attendait encore dans la file de l'appareil arrêtait l'ordre, et l'ordre quittait la liste :
+    // de onze Schichten « Ja », trois arrivaient. L'écriture en file part seule → les pas suivants continuent. Le réseau retombe → le reste redevient un ordre gardé.
+    for (let rest = auftrag.schritte, bericht = [], zurueck = []; ;) {
+      const l = await laeuft(rest), b = l.bericht || [], i = b.findIndex((x) => OFFEN.has(x.stand)); bericht = [...bericht, ...b.slice(0, i < 0 ? b.length : i + 1)]; zurueck = [...zurueck, ...(l.rueckgaengig || [])]; lauf = { ...l, bericht, rueckgaengig: zurueck, ok: l.ok && !gefallenerSchritt(bericht) };
+      if (i < 0) break; const inSchlange = "ergebnis" in b[i]; rest = rest.slice(inSchlange || (b[i].stand === SCHRITT_STAND.UNKLAR && !nochmalGleich(rest[i])) ? i + 1 : i); if (!rest.length) break; if (inSchlange) continue;
+      if (String(id).split("~").length < 5) await jaWarten.sendenOderWarten({ id: `${id}~`, auftrag: { ...auftrag, schritte: rest }, frage }); else lauf = { ...lauf, bericht: [...bericht, ...b.slice(i + 1)] }; break;
+    }
     if (!laufOffen(lauf)) laufMelden(id, lauf.ok, grundVon(lauf));
   }
   try { window.dispatchEvent(new CustomEvent(JA_DA, { detail: { id, titel: auftrag.titel, lauf } })); } catch { /* sans fenêtre */ }
@@ -49,12 +64,15 @@ async function senden({ id, ruf, auftrag, frage }) {
 export const jaWarten = warteliste({ vor: JA_WARTET, verzug: 3000, karte: true, senden });
 
 /** Après un « Ja » que le serveur n'a pas entendu : gardé → le compte rendu « wartet auf Netz » ; sinon null (le refus d'hier). */
-export async function jaBehalten({ id, auftrag, frage = null }) {
-  if (!zweiGeraeteAn() || !host || !id || !kannWarten(auftrag)) return null;
+export async function jaBehalten({ id, auftrag, frage = null, foto = null }) {
+  if (!zweiGeraeteAn() || !id || !kannWarten(auftrag)) return null;
+  await hostKommt(); if (!host) return null;
   const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am: (s.args && s.args.am) || am } } : { ...s }));
   for (const s of schritte) if (FOTO.has(s.porte)) {
-    const vorab = host.tueren.maFotoVorab; if (typeof vorab !== "function") return null; const f = await vorab({ porte: s.porte, ruf: (s.args && s.args.ruf) || laufRuf(id) }).catch(() => null);
+    const vorab = foto || host.tueren.maFotoVorab;   // `foto` : le bouton de « Heute » l'a déjà fait choisir (knopfTun1224.js), on ne la redemande pas
+    if (typeof vorab !== "function") return null; const f = await vorab({ porte: s.porte, ruf: (s.args && s.args.ruf) || laufRuf(id) }).catch(() => null);
     if (!f || !f.ok) return { ok: false, refus: (f && f.refus) || WARTET_AUF_NETZ, auftragId: null, bericht: [], rueckgaengig: [] }; s.args = { ...s.args, fotos: { ids: f.ids, namen: f.namen } };
   }
   try { const r = await jaWarten.sendenOderWarten({ id, ruf: laufRuf(id), auftrag: { id: auftrag.id || null, titel: auftrag.titel, stufe: auftrag.stufe || null, schritte }, frage }); return r && r.wartet ? wartetLauf(auftrag) : r && r.lauf ? r.lauf : null; } catch { return null; }
 }
+jaDa();   // l'assistant est chargé : l'écran du Mitarbeiter pose ses portes (jaWartenTor.js)

@@ -534,6 +534,8 @@
 {"schluessel":"entfernung","satz":null,"kopf":"Eine Entfernung zur Baustelle rechne ich hier nicht aus.","statt":"Die Karte und die Wege zeigt die Seite Fahrgemeinschaft."},
 {"schluessel":"fahrtkosten","satz":null,"kopf":"Was die Fahrten kosten, führt die App nicht je Fahrt.","statt":"Gesparte Kilometer und Tankbelege kenne ich."},
 {"schluessel":"lnpruefer","satz":null,"kopf":"Wer einen Leistungsnachweis geprüft hat, sage ich hier nicht.","statt":"Den Stand sage ich dir. Wer etwas geändert hat, steht im Verlauf."},
+{"schluessel":"hochrechnung","satz":null,"kopf":"Eine Hochrechnung bis zum Jahresende rechnet die App nicht.","statt":"Was bis heute berechnet ist, sage ich dir. Frag mich: „Wie hoch ist der Umsatz in diesem Jahr?“"},
+{"schluessel":"lnspaet","satz":null,"kopf":"Wie viele Leistungsnachweise zu spät kamen, zählt die App nicht als Anteil.","statt":"Welche gerade fehlen und seit wann, sage ich dir. Frag mich: „Welche Leistungsnachweise fehlen?“"},
 {"schluessel":"lndauer","satz":null,"kopf":"Wie lange es bis zur Unterschrift dauert, misst die App nicht.","statt":"Frag mich: „Welche Leistungsnachweise sind nicht unterschrieben?“"},
 {"schluessel":"kontrolle","satz":"Wann war die letzte Kontrolle?","kopf":"Eine Liste der Kontrollen führt die App nicht.","statt":"Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"},
 {"schluessel":"prozessstand","satz":null,"kopf":"Wann ein Prozess veraltet ist, führt die App nicht.","statt":"Die Unterlagen findest du im Bereich Qualität."},

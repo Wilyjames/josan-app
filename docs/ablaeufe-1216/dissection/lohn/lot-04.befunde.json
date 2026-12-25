@@ -234,7 +234,7 @@
       "1": "Regler ohne Wirkung: kein Hinweis auf verwerfbare Fälle.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
       "3": "Regler ohne Wirkung: keine.",
-      "4": "Regler ohne Wirkung: keine (Recht abschluss, src/modules/lohn/klaerung.js:445).",
+      "4": "Regler ohne Wirkung: keine (Recht abschluss, src/modules/lohn/klaerung.js:447).",
       "5": "Regler ohne Wirkung: keine."
      },
      "ausfuehrung": {
@@ -427,12 +427,12 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:354",
-     "schirm": "src/modules/lohn/lohnMonatQuelle.js:188",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:193",
      "stufen": {
-      "1": "Prüfzähler (konstatOffenImMonat src/modules/lohn/logic.js:1970) und Postfach-Eintrag zeigen den offenen Monat.",
+      "1": "Prüfzähler (konstatOffenImMonat src/modules/lohn/logic.js:1975) und Postfach-Eintrag zeigen den offenen Monat.",
       "2": "Regler ohne Wirkung: kein Vorschlag eines Abrechnungslaufs.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Paie-Deckel 1 (src/lib/zwilling/katalog.js:153).",
+      "4": "Regler ohne Wirkung: Paie-Deckel 1 (src/lib/zwilling/katalog.js:154).",
       "5": "Regler ohne Wirkung: keine."
      },
      "ausfuehrung": {
@@ -458,16 +458,16 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:354",
-     "schirm": "src/modules/lohn/lohnMonatQuelle.js:188",
+     "schirm": "src/modules/lohn/lohnMonatQuelle.js:193",
      "stufen": {
-      "1": "Negative Auszahlung wird nur rot angezeigt (src/modules/lohn/logic.js:1080).",
+      "1": "Negative Auszahlung wird nur rot angezeigt (src/modules/lohn/logic.js:1081).",
       "2": "Regler ohne Wirkung: kein Vorschlag bei Überzug.",
       "3": "Regler ohne Wirkung: keine.",
       "4": "Regler ohne Wirkung: keine.",
       "5": "Regler ohne Wirkung: keine."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/logic.js:1080",
+      "1": "src/modules/lohn/logic.js:1081",
       "2": null,
       "3": null,
       "4": null,
@@ -515,7 +515,7 @@
      "nr": 4,
      "geste": "lohn.datevExport",
      "titel_de": "DATEV-/CSV-Datei nur mit freigegebenen Zeilen und Vermerk 'teilweise — n von m'",
-     "beleg": "src/modules/lohn/logic.js:1642",
+     "beleg": "src/modules/lohn/logic.js:1647",
      "schreibt": "Datei (Browser-Download), keine DB",
      "profil": "lohn",
      "auch": [],
@@ -632,7 +632,7 @@
       "5": "Regler ohne Wirkung: keine."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/logic.js:1243",
+      "1": "src/modules/lohn/logic.js:1244",
       "2": null,
       "3": null,
       "4": null,
@@ -730,22 +730,22 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
-    "beleg": "src/modules/lohn/konditionen.js:647"
+    "beleg": "src/modules/lohn/konditionen.js:652"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/konditionen.js:647 lohnMotorNachziehen (Realtime-Refresh)",
+    "heute": "src/modules/lohn/konditionen.js:652 lohnMotorNachziehen (Realtime-Refresh)",
     "fehlt_de": null
    },
    "signal": {
     "name": "Rückgabe true (Schirm rechnet neu), kein Fakt",
-    "beleg": "src/modules/lohn/konditionen.js:658"
+    "beleg": "src/modules/lohn/konditionen.js:663"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "lohn.konditionenAnwenden",
      "titel_de": "Lebende Versionen über setLohnSdAm in den Lohnmotor setzen",
-     "beleg": "src/modules/lohn/konditionen.js:484",
+     "beleg": "src/modules/lohn/konditionen.js:488",
      "schreibt": "Modulzustand (setLohnSdAm), keine DB",
      "profil": "system",
      "auch": [],
@@ -762,7 +762,7 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/lohn/konditionen.js:656",
+      "4": "src/modules/lohn/konditionen.js:661",
       "5": null
      },
      "regler": {
@@ -837,7 +837,7 @@
      "nr": 2,
      "geste": "lohn.abzuegeDatev",
      "titel_de": "Lohnart 2000 'Abzuege (Vorschuss/Kraftstoff)' negativ im DATEV",
-     "beleg": "src/modules/lohn/logic.js:1622",
+     "beleg": "src/modules/lohn/logic.js:1625",
      "schreibt": "Datei",
      "profil": "lohn",
      "auch": [],
@@ -897,8 +897,8 @@
    "id": "RW.lohn.katalogNiveauMonatsabschluss",
    "art": "gelesen_ohne_wirkung",
    "regler": "katalog niveau für monatsabschluss_lohn / personal_lohn",
-   "beleg": "src/lib/zwilling/katalog.js:153",
-   "anschluss_de": "Jeder Niveau-Regler über 1 wird durch SCHUTZ_ABLAUF/SCHUTZ_FUNKTION auf 'vorbereiten' gekappt (src/lib/zwilling/katalog.js:232); im Lohn-Code dieses Loses liest ohnehin keine Funktion eine Stufe."
+   "beleg": "src/lib/zwilling/katalog.js:154",
+   "anschluss_de": "Jeder Niveau-Regler über 1 wird durch SCHUTZ_ABLAUF/SCHUTZ_FUNKTION auf 'vorbereiten' gekappt (src/lib/zwilling/katalog.js:233); im Lohn-Code dieses Loses liest ohnehin keine Funktion eine Stufe."
   },
   {
    "id": "RW.lohn.klaerungKeinRegler",
@@ -913,8 +913,8 @@
    "id": "lohn_paie_deckel_1",
    "art": "lohn_0",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:153",
-   "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn=['paie'] und SCHUTZ_FUNKTION personal_lohn=['paie'] (src/lib/zwilling/katalog.js:154) setzen über NIVEAU_SCHUTZ_MAX=1 (src/lib/zwilling/katalog.js:75) jede Lohn-Stufe auf 'vorbereiten'.",
+   "beleg": "src/lib/zwilling/katalog.js:154",
+   "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn=['paie'] und SCHUTZ_FUNKTION personal_lohn=['paie'] (src/lib/zwilling/katalog.js:155) setzen über NIVEAU_SCHUTZ_MAX=1 (src/lib/zwilling/katalog.js:76) jede Lohn-Stufe auf 'vorbereiten'.",
    "als_regler_de": "Regler 'Paie-Deckel' je Ablauf mit Standard 1; Stufe 2 (Vorschlag) könnte für Klärung/Monatsende freigegeben werden, Stufe 3+ nur nach ausdrücklichem Inhaber-Entscheid."
   },
   {
@@ -937,7 +937,7 @@
    "id": "lohn_abschluss_recht",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/lohn/klaerung.js:445",
+   "beleg": "src/modules/lohn/klaerung.js:447",
    "text_de": "Verwerfen und Rücknahmen verlangen das Recht des Monatsabschlusses (darfSchreiben('abschluss')) und einen Grund; Refus wird als zugriff_verweigert protokolliert.",
    "als_regler_de": "Kein Autonomieregler: Korrekturen bleiben Hand (Stufe 1 = Hinweis)."
   },
@@ -945,7 +945,7 @@
    "id": "lohn_monat_zu",
    "art": "garde_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/klaerung.js:455",
+   "beleg": "src/modules/lohn/klaerung.js:457",
    "text_de": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:483), Verwerfen und Rücknahmen in geschlossenem Monat.",
    "als_regler_de": "Fester Riegel, kein Regler."
   },
@@ -961,7 +961,7 @@
    "id": "lohn_konditionen_monat_zu",
    "art": "garde_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/konditionen.js:532",
+   "beleg": "src/modules/lohn/konditionen.js:537",
    "text_de": "konditionGeschlossenerMonat: eine datierte Version oder ihre Rücknahme, die einen geschlossenen Monat ändern würde, wird gemeldet/abgelehnt.",
    "als_regler_de": "Fester Riegel; ein Zwilling dürfte nur informieren."
   }
@@ -1001,7 +1001,7 @@
    "quelle": "D4",
    "eintrag": "stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben",
    "ablauf": "DL.lohn.konditionDatiertWirken",
-   "beleg": "src/modules/lohn/konditionen.js:647"
+   "beleg": "src/modules/lohn/konditionen.js:652"
   }
  ],
  "katalog_alt": [
@@ -1010,7 +1010,7 @@
    "urteil": "ersetzt",
    "durch": null,
    "beleg": "src/modules/lohn/logic.js:298",
-   "hinweis_de": "Die Lohnschritte 4/5 (personal_lohn) des Modells trägt der Code als DL.lohn.lohnmonatAbrechnen (berechneLohnMonat, Freigabe-Filter src/modules/lohn/logic.js:1506, DATEV src/modules/lohn/logic.js:1642) und DL.lohn.klaerungFall; Schritte 1–3/6–7 liegen außerhalb dieses Loses. Die Fristen frist_werktage des Modells hat kein Code."
+   "hinweis_de": "Die Lohnschritte 4/5 (personal_lohn) des Modells trägt der Code als DL.lohn.lohnmonatAbrechnen (berechneLohnMonat, Freigabe-Filter src/modules/lohn/logic.js:1508, DATEV src/modules/lohn/logic.js:1647) und DL.lohn.klaerungFall; Schritte 1–3/6–7 liegen außerhalb dieses Loses. Die Fristen frist_werktage des Modells hat kein Code."
   },
   {
    "id": "vorschuss",

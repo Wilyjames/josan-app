@@ -133,6 +133,9 @@ export function seaueVon(agregat) {
 /** Un chantier, ou un seau ? Les écrans en ont besoin pour ne pas afficher une
  *  clé réservée comme si c'était un chantier. */
 export const istSeau = (schluessel) => String(schluessel || "").startsWith(SEAU);
+/** 25.12.2026 — was im Lohn einer Baustelle keinen Arbeitgeberanteil trägt (VMA, freie Zuschläge ; lib/beitragsfrei1225.js). Es reist neben der Summe mit, damit ein Profil ohne Sätze dieselben Kosten liest ; es ist IN der Summe schon drin und zählt nie dazu. */
+export const FREI = "#ohneBeitrag:";
+export const freiOrt = (schluessel) => (String(schluessel || "").startsWith(FREI) ? String(schluessel).slice(FREI.length) : null);
 
 /** L'agrégat d'une période, tel que la rentabilité vient de le calculer.
  *  `zeilen` sont les lignes de `rentabilitaetJeBaustelle` (en euros).
@@ -144,7 +147,7 @@ export function agregatVon(zeilen, seaue = null) {
   for (const z of zeilen || []) {
     const b = clean(z && z.baustelle);
     if (!b) continue;
-    out[b] = (out[b] || 0) + ct(z.lohn);
+    out[b] = (out[b] || 0) + ct(z.lohn); if (ct(z.lohnFrei) > 0) out[FREI + b] = (out[FREI + b] || 0) + ct(z.lohnFrei);
   }
   // Un seau à zéro ne se transporte pas : il n'y a rien à montrer, et une
   // ligne vide à l'écran serait du bruit, pas une information.
@@ -295,7 +298,7 @@ export function mitLohnkosten(res, agregat) {
   const neu = (res.zeilen || []).map((z) => {
     const lohnCt = agregat[clean(z.baustelle)] ?? (z.anzahl === 0 ? 0 : undefined);   // 24.12.2026 : aucune Schicht dans la période (seulement un coût) : le Lohn est 0, il ne manque pas
     if (!Number.isFinite(lohnCt)) { fehlend++; return teilAblageEhrlichAn() ? { ...z, lohnkostenFehlen: true } : z; }   // G15 Teil-Ablage (statistik:teil_ablage_ehrlich_1122, fin de fichier) : AN, la ligne se dit « Lohnkosten fehlen » ; AUS, intacte
-    ergaenzt++;
+    ergaenzt++; const { lohnFrei: _weg, ...ohne } = z, freiCt = agregat[FREI + clean(z.baustelle)]; z = freiCt > 0 ? { ...ohne, lohnFrei: eur2(freiCt) } : ohne;
     const c = z._ct || {};
     const deltaCt = lohnCt - (c.lohn || 0);
     if (deltaCt === 0) return z;

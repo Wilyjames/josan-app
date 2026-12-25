@@ -15,7 +15,7 @@
     },
     {
      "art": "kv",
-     "cible": "plan:week:<tag> (writeWeekZusammengefuehrt, src/data/repositories/planung.js:1026)"
+     "cible": "plan:week:<tag> (writeWeekZusammengefuehrt, src/data/repositories/planung.js:1028)"
     },
     {
      "art": "repository",
@@ -35,13 +35,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/data/repositories/planung.js:1015",
+     "ou": "src/data/repositories/planung.js:1017",
      "quoi": "plan_konflikt_geloest (wahl server)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/data/repositories/planung.js:1035",
+     "ou": "src/data/repositories/planung.js:1037",
      "quoi": "plan_konflikt_geloest (wahl meins)",
      "devrait": false
     },
@@ -300,7 +300,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
@@ -361,7 +361,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -419,7 +419,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
@@ -478,7 +478,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
@@ -577,7 +577,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:340",
+     "ou": "src/modules/abwesenheit/wirkung.js:343",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
@@ -2050,7 +2050,7 @@
    "appels": [
     "src/legacy/App.jsx:12182"
    ],
-   "raison": "fermeture du panneau PlanKonflikte : vide un cache mémoire (Map.delete, src/lib/planAntwortUebernehmen.js:65), rien de persistant"
+   "raison": "fermeture du panneau PlanKonflikte : vide un cache mémoire (Map.delete, src/lib/planAntwortUebernehmen.js:67), rien de persistant"
   }
  ],
  "nonEcritures": [
