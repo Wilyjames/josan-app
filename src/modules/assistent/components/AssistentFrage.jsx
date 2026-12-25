@@ -936,7 +936,7 @@ export default function AssistentFrage({
                   sans citation reste exactement ce qu'il était. */}
               {x.befehl && !x.f ? null : ruhig ? <AntwortRuhig eintrag={zeigen(x)} zeit={zeitText(x.zeit)} laeuft={laeuft} kannLesen={kannLesen} spricht={spricht === x.id} onLesen={() => lesen(zeigen(x))} onVorschlag={(_e, v) => vorschlag(x, v)} onGeste={(_e, g) => ausfuehren(x, g)}
                 relais={relaisFuer(x)} onRelais={(_e, r) => relaisSenden(x, r)} gehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} verstanden={<VerstandenLeiste eintrag={x} onKorrektur={(neu) => stellen(neu)} />} extra={planKnopf(x)}
-                onAendern={(satz) => { setText(satz); if (eingabeFeld.current) eingabeFeld.current.focus(); }} kennzahl={i === faden.length - 1 ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole }) : null}
+                onAendern={(satz) => { setText(satz); const s = ende.current && ende.current.closest(".ja"), feld = s && s.querySelector(".ja-inp"); if (feld) feld.focus(); }} kennzahl={i === faden.length - 1 ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole }) : null}
                 urteil={zeigtRueckmeldung(x) && !zeigen(x).leicht ? { wert: urteilFuer(rueckmeldungen, x.text, kontext && kontext.drole), geben: (u) => beurteilen(x.text, u, x) } : null} /> : <AntwortPremium Standard={Antwort} eintrag={zeigen(x)} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(zeigen(x))} onVorschlag={(_e, v) => vorschlag(x, v)} onGeste={(_e, g) => ausfuehren(x, g)}
                 onKorrektur={(neu) => stellen(neu)}

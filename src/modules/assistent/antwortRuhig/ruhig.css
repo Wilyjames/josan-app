@@ -58,7 +58,7 @@
 /* ---------- « Quelle » : ce qui était étalé sous chaque réponse, sur demande ---------- */
 .jr-warum{display:flex;flex-direction:column;align-items:flex-start;gap:.625rem;margin-top:.625rem;padding:.875rem 1rem;border-radius:.75rem;background:var(--jr-form,transparent);color:var(--tx-body);font-size:var(--fs-md);line-height:1.5}
 .ja-ruhig:not(#_):not(#_) .jr-warum>:is(.hk-wrap,.ja-verstanden){display:block;width:100%;margin:0;padding:0;border:0;background:none}
-.ja-ruhig:not(#_):not(#_) .jr-warum .hk-knopf{display:none}
+.ja-ruhig:not(#_):not(#_) .jr-warum :is(.hk-knopf,[data-anker="herkunft.woher"]){display:none}   /* « woche.weekEinsaetze », « jahrQuelle: relativ » : des mots de programme ; les sources et leur heure sont juste dessous */
 .ja-ruhig:not(#_):not(#_) .jr-warum .hk-blatt{position:static;width:auto;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none}
 .ja-ruhig:not(#_):not(#_) .jr-warum .ja-verstanden>.ja-quelle{display:block;margin:0 0 .25rem;font-size:var(--fs-md)}
 
@@ -87,9 +87,10 @@
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *) .ja-frage{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:.25rem;width:100%;max-width:none;padding:0;border:0;background:none;box-shadow:none}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *) .ja-frage>.ja-frage-t{max-width:min(32.5rem,84%);padding:.625rem 1.125rem;border-radius:1.25rem;background:var(--jr-form);color:var(--tinte);font-size:var(--fs-lg);font-weight:400;line-height:1.45}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe{position:sticky;bottom:calc(var(--ja-unten,0px) + .75rem);z-index:5;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:0 .375rem;min-height:3.5rem;margin-block:0;padding:.375rem .5rem .375rem 1.125rem;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);box-shadow:none}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe:focus-within::after{border-color:var(--akzent)}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe:focus-within{border-color:var(--akzent);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--akzent) 22%,transparent)}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe::before{content:"";position:absolute;z-index:-1;inset:-.75rem -.75rem -1rem;border-radius:0;background:linear-gradient(180deg,transparent,var(--grund) .625rem);pointer-events:none}   /* ce qui défile passe derrière, dessus et dessous */
-.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:1.1875rem;background:var(--flaeche);pointer-events:none}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe::after{content:"";position:absolute;z-index:-1;inset:-1px;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);pointer-events:none}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-hoert{flex:0 0 100%}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-inp{flex:1 1 8rem;width:auto;min-width:0;height:2.625rem;min-height:0;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;color:var(--tinte);font-size:max(1rem,var(--fs-lg))}
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-ic{flex:none;display:grid;place-items:center;width:2.625rem;height:2.625rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.75rem;background:none;box-shadow:none;color:var(--tx-body)}

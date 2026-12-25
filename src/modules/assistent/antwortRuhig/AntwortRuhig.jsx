@@ -110,7 +110,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
         </div>}
         {quelle && hatQuelle ? (
           <div className="jr-warum" data-anker="assistent.woher">
-            {quellen.length ? <p data-anker="assistent.quelle">{tt("Quelle")}: {quellen.join(" · ")}</p> : null}
+            {quellen.length && !f.herkunft ? <p data-anker="assistent.quelle">{tt("Quelle")}: {quellen.join(" · ")}</p> : null}
             {verstanden}
             {f.herkunft ? <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" gleichOffen /> : null}
             {kennzahl && kennzahl.anteilHilfreich != null ? <p data-anker="assistent.kennzahl">{kennzahl.anteilHilfreich}% {tt("hilfreich")}. {tt("Diese Zahl zählt dieses Gerät.")}</p> : null}
