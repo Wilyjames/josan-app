@@ -1,19 +1,21 @@
 # TOUT LE RÉPERTOIRE : LES RATÉS PAR MODULE (S5, 25.12.2026)
 
-Essai : `src/__tests__/wily-1224/repertoire-1225.test.js`, branche `c4/wily-suite-1224` @ 9a2ce41352572c6286fd41088bc636472243ee07 (base zug53). Il lit dans le code chaque phrase que l'app montre elle-même, la dit à Wily pour chaque profil qui a le droit, et rougit si une seule ne donne pas sa carte ou sa réponse.
+Essai : `src/__tests__/wily-1224/repertoire-1225.test.js`, branche `c4/wily-suite-1224` @ fd09d9f84e5b263d302b257571a9ad4bf4a40af2 (base zug53). Il lit dans le code chaque phrase que l'app montre elle-même, la dit à Wily pour chaque profil qui a le droit, et rougit si une seule ne donne pas sa carte ou sa réponse.
 
 - Lancer (4 minutes) : `WILY_REPERTOIRE=an BERICHT=/tmp/rates.md npx vitest run src/__tests__/wily-1224/repertoire-1225.test.js`. Avec le lecteur entraîné : `LESER=an` en plus.
 - Sans `WILY_REPERTOIRE=an`, il ne juge rien et **n'arrête aucun train**. Il passera dans la chaîne normale quand la liste sera vide.
 - Lecteur entraîné éteint pour cette liste. L'essai s'arrête au choix de la carte : il ne la joue pas jusqu'au « Ja ».
 - Chaque fenêtre prend sa partie, répare dans son fichier, et efface la ligne ici avec son sha. Une ligne fausse (Wily a raison) : dites-le-moi, je corrige l'essai.
 
-Sätze: 1590, richtig: 1497, falsch: 93. Nicht aus dem Code lesbar: 96.
+Premier passage à 14:30 : 93 ratés. Après ma réparation du catalogue et de l'aide :
+
+Sätze: 1590, richtig: 1539, falsch: 51. Nicht aus dem Code lesbar: 96.
 
 | Quelle | Sätze | falsch |
 |---|---|---|
-| Katalog | 361 | 38 |
-| Bereich | 71 | 6 |
-| Hilfe | 41 | 1 |
+| Katalog | 361 | 3 |
+| Bereich | 71 | 0 |
+| Hilfe | 41 | 0 |
 | Erste Fragen | 8 | 0 |
 | Sauberer Satz | 439 | 38 |
 | Tafel | 106 | 10 |
@@ -21,28 +23,17 @@ Sätze: 1590, richtig: 1497, falsch: 93. Nicht aus dem Code lesbar: 96.
 | Knopf | 102 | 0 |
 | Zum Beispiel | 391 | 0 |
 
-## A1 · Wochenplan, Einsatz, Bestätigung, Anträge, Urlaub: 30
+## A1 · Wochenplan, Einsatz, Bestätigung, Anträge, Urlaub: 19
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| plan-f2 | Wer ist an einem bestimmten Tag frei? | andere Antwort: fz-f1 | fuhrpark, unterkunft, fahrgemeinschaft | Katalog |
-| plan-f8 | Wer ist in der nächsten Woche abwesend? | andere Antwort: unt-f12 | unterkunft | Katalog |
-| plan-f9 | Wie viele Nächte hat eine Person in diesem Monat? | andere Antwort: mat-f9 | material | Katalog |
-| plan-f12 | Wie viele Stunden ist eine Person geplant? | andere Antwort: pro-f3 | projektmanager | Katalog |
-| plan-f17 | Ist eine Person an einem Tag frei? | andere Antwort: fz-f1 | fuhrpark, unterkunft, fahrgemeinschaft | Katalog |
-| plan-f18 | Wer hat die meisten Stunden im Plan? | andere Antwort: fuel-f6 | kraftstoff, material, projektmanager | Katalog |
-| plan-f19 | Welcher Kunde und welche A-Nummer gehören zu einer Baustelle? | in zwei Bitten geteilt | alle | Katalog |
-| plan-f23 | Welcher Sakra ist frei? | andere Antwort: unt-f2 | unterkunft, fahrgemeinschaft | Katalog |
-| plan-f28 | Ist diese Woche alles bereit? | andere Antwort: mat-f3 | material | Katalog |
-| bestaetigung | Welche Schichten sind noch nicht bestätigt? | abgelehnt: „Schicht-Bestätigungen“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung od | verwaltung | Bereich |
-| abwesenheit | Welche Urlaubsanträge sind offen? | abgelehnt: „Offene Anträge“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Einsatzl | unterkunft, fahrgemeinschaft | Bereich |
 | g:antrag_entscheiden | Entscheide den Antrag von Max Muster | Antwort statt Karte: pers-f6 | alle | Sauberer Satz |
 | g:krank_eintragen | Melde Max Muster krank | antwortet: „Max Muster ist heute noch nicht als abwesend eingetragen. / Eingeteilt: 06:00 bis 14:00, Bahnhof Muster. / Sol“ | teamleiter, statistiker, kraftstoff, fuhrpark, material, lnb, projektmanager, qm | Sauberer Satz |
-| g:pl_schicht | Lege für Bahnhof Muster in KW 51 eine Nachtschicht an | Antwort statt Karte: wissen:wochenplan | alle | Sauberer Satz |
-| g:pl_schicht | Lege für Bahnhof Muster am 18.12.2026 eine Nachtschicht an | Antwort statt Karte: wissen:wochenplan | alle | Sauberer Satz |
-| g:pl_schicht | Lege für Bahnhof Muster eine Nachtschicht an | Antwort statt Karte: wissen:wochenplan | alle | Sauberer Satz |
-| g:po_dazu | Leg am 18.12.2026 in Bahnhof Muster eine neue Schicht an | Antwort statt Karte: wissen:wochenplan | alle | Sauberer Satz |
-| g:po_dazu | Anna Musterfrau braucht am 18.12.2026 noch einen Helfer | Antwort statt Karte: pers-f31 | alle | Sauberer Satz |
+| g:pl_schicht | Lege für Bahnhof Muster in KW 51 eine Nachtschicht an | sagt, dass es nichts tut | alle | Sauberer Satz |
+| g:pl_schicht | Lege für Bahnhof Muster am 18.12.2026 eine Nachtschicht an | sagt, dass es nichts tut | alle | Sauberer Satz |
+| g:pl_schicht | Lege für Bahnhof Muster eine Nachtschicht an | sagt, dass es nichts tut | alle | Sauberer Satz |
+| g:po_dazu | Leg am 18.12.2026 in Bahnhof Muster eine neue Schicht an | sagt, dass es nichts tut | alle | Sauberer Satz |
+| g:po_dazu | Anna Musterfrau braucht am 18.12.2026 noch einen Helfer | sagt, dass es nichts tut | alle | Sauberer Satz |
 | g:po_laufzeit | Verlängere die Baustelle Bahnhof Muster bis 19.12.2026 | andere Karte: g:uk_verlaengern (Aufenthalt verlängern) | alle | Sauberer Satz |
 | g:po_person_tag | Verschieb Max Muster von 18.12.2026 auf 19.12.2026 | nicht verstanden | alle | Sauberer Satz |
 | g:po_zeit | Setz Max Muster am 18.12.2026 auf 06:00 bis 15:00 Uhr | andere Karte: g:ist-aendern (Arbeitszeit korrigieren) | alle | Sauberer Satz |
@@ -54,21 +45,12 @@ Sätze: 1590, richtig: 1497, falsch: 93. Nicht aus dem Code lesbar: 96.
 | g:po_zusage | Max Muster hat für 19.12.2026 zugesagt | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat seine  | alle | Sauberer Satz |
 | ohne:Nach der Verfügbarkeit fragen | Frag Max Muster, ob er am 18.12.2026 arbeiten kann | andere Karte: nachricht-senden (Nachricht senden) | alle | Sauberer Satz |
 | plan-tausch | Tausche Max Muster und Anna Musterfrau am 18.12.2026 | andere Karte: g:po_ersatz (Ersatz einplanen) | alle | Tafel |
-| po_versatz | Mach die Schicht in Bahnhof Muster am 18.12.2026 30 Minuten später | Antwort statt Karte: wissen:wochenplan | alle | Tafel |
+| po_versatz | Mach die Schicht in Bahnhof Muster am 18.12.2026 30 Minuten später | sagt, dass es nichts tut | alle | Tafel |
 
-## A4 · Unterkunft, Fahrgemeinschaft, Projekte, Baustellen: 17
+## A4 · Unterkunft, Fahrgemeinschaft, Projekte, Baustellen: 8
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| unt-f2 | Welche Häuser sind frei? | andere Antwort: fg-f5 | fahrgemeinschaft | Katalog |
-| fg-f2 | Wer hat keinen Platz im Auto? | andere Antwort: fz-f6 | master, chefin, fuhrpark | Katalog |
-| fg-f4 | Wie viele Kilometer spart die Woche? | andere Antwort: fz-f9 | fuhrpark | Katalog |
-| fg-f5 | In welchem Auto ist noch ein Platz frei? | andere Antwort: fz-f1 | fuhrpark, unterkunft | Katalog |
-| pro-f9 | Welche Projektanfragen sind neu? | andere Antwort: qm-f14 | qm | Katalog |
-| unt-f11 | Welche Adresse hat eine Unterkunft? | andere Antwort: plan-f14 | alle | Katalog |
-| unt-f10 | Was kosten die Unterkünfte im Monat? | andere Antwort: wi-f35 | master, chefin, qm | Katalog |
-| pro-f15 | Welche Aufträge haben wir von einem Kunden? | andere Antwort: frei-f5 | alle | Katalog |
-| stamm_funktionen | Wer hat die Funktion Sipo? | abgelehnt: „Wer hat diesen Nachweis“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder | teamleiter, einsatzleiter | Bereich |
 | g:fg_adresse | Schicke dem Fahrer von Sprinter die Adresse von Bahnhof Muster | antwortet: „Eine Nachricht an Max Muster. / Was soll ich schreiben?“ | master, chefin, einsatzleiter, fuhrpark | Sauberer Satz |
 | g:fg_versatz | Verschiebe die Abfahrt | andere Karte: g:fg_angaben (Abfahrt oder Treffpunkt ändern) | alle | Sauberer Satz |
 | g:uk_schluessel | Max Muster hat den Schlüssel bekommen | Antwort statt Karte: unt-f14 | alle | Sauberer Satz |
@@ -78,78 +60,51 @@ Sätze: 1590, richtig: 1497, falsch: 93. Nicht aus dem Code lesbar: 96.
 | fg_angaben | Setz den Treffpunkt nach Bahnhof Muster am 18.12.2026 auf Bahnhof | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | master, chefin, einsatzleiter | Tafel |
 | uk_auszug | Max Muster zieht am 18.12.2026 aus | antwortet: „Das habe ich. / Auf welche Baustelle soll Max Muster?“ | master, chefin, einsatzleiter, verwaltung | Tafel |
 
-## A6 · Lohn, Zeiterfassung, Vorschuss: 3
+## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 9
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| lohn-f1 | Prüfe einen Monat und sag mir, was auffällt. | in zwei Bitten geteilt | alle | Katalog |
-| zeitbefund | Welche Ist-Zeiten sind offen? | abgelehnt: Das habe ich nicht sicher verstanden. Sag es mir bitte mit anderen Worten. | teamleiter, einsatzleiter | Bereich |
-| zeitmeldung | Welche Stunden-Reklamationen sind offen? | abgelehnt: „Stunden-Reklamationen“ gehört nicht zu deinem Bereich. Sehen können es: Lohnbuchhaltung o | teamleiter, einsatzleiter, verwaltung | Bereich |
-
-## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 13
-
-| Auftrag | Satz | was Wily tut | Profil | Quelle |
-|---|---|---|---|---|
-| qm-f2 | Welche Maßnahmen sind überfällig? | andere Antwort: mat-f2 | material | Katalog |
-| dok-a3 | Zeig mir den Verlauf einer Person in dieser Woche. | Antwort statt Karte: wissen:kf_verlauf | alle | Katalog |
-| qm-f8 | Welche Reklamationen sind offen? | andere Antwort: lohn-f18 | lohn | Katalog |
-| pers-f14 | Wie viele Personen haben eine Funktion? | andere Antwort: plan-f1 | teamleiter | Katalog |
-| qm-f16 | Was fehlt, um eine Abweichung zu schließen? | andere Antwort: mat-f3 | material, projektmanager, qm | Katalog |
 | g:bw-loeschen | Lösche den Vorfall in Bahnhof Muster | andere Karte: g:po_frei (Aus dem Plan nehmen) | alle | Sauberer Satz |
 | g:dokument_pflicht | Mach den Nachweis zur Pflicht | andere Karte: g:sch-pflicht (Pflicht einer Schulung) | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Sauberer Satz |
-| g:funktion_aendern | Trag bei Max Muster die Funktion ein | Antwort statt Karte: wissen:stamm_funktionen | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Sauberer Satz |
+| g:funktion_aendern | Trag bei Max Muster die Funktion ein | sagt, dass es nichts tut | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Sauberer Satz |
 | g:nachweis_eintragen | Trag für Max Muster einen Nachweis ein: Sipo-Schein | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | alle | Sauberer Satz |
 | g:nachweis_eintragen | Trag für Max Muster einen Nachweis ein | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | alle | Sauberer Satz |
-| funktion_aendern | Nimm Max Muster die Funktion SAKRA weg: weil es so ist | Antwort statt Karte: wissen:stamm_funktionen | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Tafel |
+| funktion_aendern | Nimm Max Muster die Funktion SAKRA weg: weil es so ist | sagt, dass es nichts tut | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Tafel |
 | funktion_aendern | Trag die Funktion SAKRA bei Max Muster ein | andere Karte: g:po_funktion (Funktion ändern) | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Tafel |
 | bw-loeschen | Lösche den Vorfall in Bahnhof Muster: weil es so ist | andere Karte: g:po_frei (Aus dem Plan nehmen) | alle | Tafel |
 
-## MA-3 · App Mitarbeiter und Teamleiter: 7
+## MA-3 · App Mitarbeiter und Teamleiter: 6
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
 | ma-f25 | Wo sind meine Leistungsnachweise? | antwortet: „Der Leistungsnachweis von heute lädt gerade nicht. / Das heißt nicht, dass er fehlt.“ | mitarbeiter | Katalog |
-| ma-f20 | Wo ist meine Baustelle, und wer ist dort mein Ansprechpartner? | in zwei Bitten geteilt | mitarbeiter | Katalog |
 | ma_gesund | Ich bin wieder gesund | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
 | ma_ist | Ich möchte meine Stunden am 15.12.2026 eintragen | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
 | ma_ist | Ich möchte meine Stunden eintragen | antwortet: „Deine Zeiten trägst du selbst ein. / Öffne deine Schicht und trag Beginn und Ende ein.“ | mitarbeiter | Sauberer Satz |
 | ma_tag_fehlt | In meinen Stunden fehlt der 19.12.2026 | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
 | ma_psa_neu | Mein Anliegen: Ich brauche neue Schuhe | andere Karte: g:ma_anliegen (Anliegen senden) | mitarbeiter | Sauberer Satz |
 
-## SMART-1 · Zwilling, Koordination, Berichte, Chat, Aufgaben, Einstellungen: 3
+## SMART-1 · Zwilling, Koordination, Berichte, Chat, Aufgaben, Einstellungen: 1
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| koo-f3 | Was ist überfällig? | andere Antwort: mat-f2 | material, qm | Katalog |
-| zwilling_ketten | Welche Ketten laufen? | abgelehnt: Das habe ich nicht sicher verstanden. Sag es mir bitte mit anderen Worten. | einsatzleiter, kraftstoff, fuhrpark, verwaltung, lohn, material, unterkunft, fahrgemeinschaft | Bereich |
-| hilfe | Welche Urlaubsanträge sind offen? | abgelehnt: „Offene Anträge“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Einsatzl | unterkunft, fahrgemeinschaft | Hilfe |
+| koo-f3 | Was ist überfällig? | andere Antwort: mat-f2 | material | Katalog |
 
-## Z1 · Fuhrpark, Kraftstoff, Material: 13
+## Z1 · Fuhrpark, Kraftstoff, Material: 6
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| mat-f2 | Was ist überfällig zurück? | andere Antwort: qm-f2 | qm | Katalog |
-| fz-f1 | Welche Fahrzeuge sind an einem Tag frei? | andere Antwort: fg-f5 | fahrgemeinschaft | Katalog |
-| fz-f4 | Wessen Führerschein läuft demnächst ab? | andere Antwort: pers-f12 | master, chefin, einsatzleiter | Katalog |
-| fz-f6 | Wer fährt in dieser Woche welches Fahrzeug? | andere Antwort: fg-f1 | fahrgemeinschaft | Katalog |
-| fuel-f3 | Wer schuldet noch einen Beleg oder einen Betrag? | andere Antwort: fuel-f2 | kraftstoff | Katalog |
-| fuel-f6 | Wer hat am meisten getankt? | andere Antwort: qm-f6 | qm | Katalog |
-| fuel-f7 | Welche Tankbelege muss ich prüfen? | antwortet: „“ | master, chefin, kraftstoff | Katalog |
-| fuel-f10 | Wie viele Tankbelege sind eingegangen? | andere Antwort: fuel-f7 | teamleiter | Katalog |
-| g:ausgabe_geben | Gib Max Muster Material aus | Antwort statt Karte: wissen:material_bestand | alle | Sauberer Satz |
-| g:fz_notiz | Schreib bei Sprinter die Notiz: Zaun fehlt | Antwort statt Karte: wissen:fuhrpark_fahrzeuge | alle | Sauberer Satz |
+| g:ausgabe_geben | Gib Max Muster Material aus | sagt, dass es nichts tut | alle | Sauberer Satz |
+| g:fz_notiz | Schreib bei Sprinter die Notiz: Zaun fehlt | sagt, dass es nichts tut | alle | Sauberer Satz |
 | g:fz_schaden | Panne am Sprinter: Zaun fehlt | antwortet: „MU-ST 1 fällt aus. / Zugeordnet ist es Max Muster. / Soll der Fuhrpark ein Ersatzfahrzeug stellen?“ | alle | Sauberer Satz |
 | g:mm_verlust | Zwei Helme sind weg, trag den Verlust ein | antwortet: „Verstanden: Helme fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | alle | Sauberer Satz |
 | g:mm_lieferung | Die Lieferung ist da | Antwort statt Karte: mat-f25 | master, chefin, einsatzleiter | Sauberer Satz |
 
-## Z2 · Finanzen, Rechnungen, Kunden, Leistungsnachweise: 7
+## Z2 · Finanzen, Rechnungen, Kunden, Leistungsnachweise: 4
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| ln-f3 | Welche Scans sind keiner Baustelle zugeordnet? | andere Antwort: dok-f6 | alle | Katalog |
-| ln-f6 | Welche Kunden lehnen am häufigsten ab? | andere Antwort: qm-f6 | qm | Katalog |
-| wi-f2 | Woher kommt eine schlechte Marge? | andere Antwort: koo-f7 | alle | Katalog |
-| wi-f36 | Wie hoch ist der Krankenstand je Monat? | abgelehnt: „Krankheitstage“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Geschäft | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Katalog |
+| wi-f36 | Wie hoch ist der Krankenstand je Monat? | abgelehnt: Der Krankenstand: für dein Profil nicht sichtbar. Sehen können es: Geschäftsführung oder L | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Katalog |
 | g:kosten_neu | Trag Kosten ein | nicht verstanden | alle | Sauberer Satz |
 | lnmail_adresse | Setz die E-Mail-Adresse von Probe GmbH auf ln@probe.example | andere Karte: g:person_feld (Angabe ändern) | alle | Tafel |
 | lnmail_adresse | Setz die E-Mail-Adresse von Projekt Muster-Projekt auf ln@probe.example | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | alle | Tafel |
