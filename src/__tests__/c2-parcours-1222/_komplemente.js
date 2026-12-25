@@ -48,6 +48,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
+    // Zug 47 (fa36e90dc31) : der Fußsatz kurz, der ganze Satz bleibt im title
+    Object.freeze(['<p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>', '<p className="ja-fuss">']),
+    Object.freeze(["{tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "{tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"]),
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
@@ -1068,7 +1071,24 @@ const EIN_EURO_APP = Object.freeze([
   ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
+const TIROIR_RAHMEN = `      return <div className="jt-tor" data-anker="josan-tiroir.tor">
+        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
+          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
+          beifahrer={hier.beifahrer}
+          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
+          onSpaeter={bandSpaeter}
+          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
+          onLage={()=>{setJosanTiroir(false);go("lage");}}
+          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>
+`;
 const ZUG25_APP = Object.freeze([
+  // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
+  [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
+  ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
+  ["      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  [`}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */
+${TIROIR_RAHMEN}          {wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}`, "}/>\n        </JosanTiroir>"],
   // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
   ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
   ["import { umbenennenAnmelden } from \"../modules/stammdaten/umbenennenTuer.js\"; ", ""],
