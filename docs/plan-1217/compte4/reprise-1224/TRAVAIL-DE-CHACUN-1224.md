@@ -179,3 +179,10 @@ Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, g
 - Train 45 : S1 (S2 88712950b64, Z0, A1), A4 page, JUMEAU-3 page, langues et dictée (FONCTIONS-2), « Meinst du » , MA-TELEFON, Z2 autres postes. **Partir de 69a8ebe035f5.**
 - Interdit partout : `(?<!` et `(?<=` (vieux iPhone, l'app ne se charge plus).
 - Phrases de Wily, qui fait quel profil : A5 = Fahrgemeinschaft, Unterkunft, Verwaltung, Lohn, Geschäftsführung ; S5 = Einsatzleitung, Fuhrpark, Kraftstoff, Material ; MA-3 = Mitarbeiter, Teamleiter ; Z0 = QM, LN-Management, Projektmanagement, Statistik, Administrator ; Z3 = gestes QM. Tout passe par S1.
+
+## 25.12. 04:50 · Train 44 EN PRODUCTION (04:40, 4c65b793a19)
+- Clé zwilling:dossier_1225 allumée test + production. lohnkosten-rechnen redéployée, recalcul fait.
+- Personnes sans Stundensatz (comptes seulement) : Oktober leer 5, später 1, unbekannt 2 ; November leer 5, unbekannt 1 ; Dezember leer 8, später 1 ; September 0. (Pour Z2.)
+- « Allen » dit à Wily : Teamleitung = son équipe ; Einsatzleitung, Geschäftsführung, Verwaltung, Administrator = tout le monde. Tranché.
+- Train 45 : tête c4/zug45-stand-0350 c29a4fe3833, série en cours. Dedans : CSS-BUERO 720ef1bc3a5, FONCTIONS-2 (langues, dictée, « Meinst du »), S1 + MA-1 926d070c7ef, Z3 77df2faa5b9, A4 be690878cc7, K7 bd8d5615bf9, JUMEAU-1 651b6c627b7, JUMEAU-2 b105b812fc7, FONCTIONS-1 ee8099e3a71, SMART-1 ce184bdb254, SMART-2 ad59ea0d6c0, SMART-4 a7b2c5813f9, MA-TELEFON ded488b2e9b, Z1 7d323faa332, MAQUETTE a2aaa041066, page LOTS-VILLE bdbb2c3742b. Attendus : SMART-3 (réunion), listes de LOTS-RESTES.
+- Migrations : 017300 SMART-3, 017400 Z1, 017500 LOTS-RESTES ; libre 017600.
