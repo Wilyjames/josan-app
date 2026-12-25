@@ -169,7 +169,7 @@
 
 ## 25.12., 03:12 (COORD) — UNE SEULE PORTE POUR LA LANGUE DE WILY
 Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, gesprochen.js, planOrdres.js) : chaque réunion cogne.
-- **S1 réunit** tous les lots de langue de Wily sur une branche : **c4/wily-eins-1225** (départ : c4/zug44-stand-0225). Lots en attente : MA-1 6d2b0b9ed67, Z2 d878f7a8ad4, S2 (17 ordres), Z0 (cartes sûres), S5, A5, A1, MA-3.
+- **S1 réunit** tous les lots de langue de Wily sur une branche : **c4/wily-eins-1225** (départ : c4/zug44-stand-0225). Lots en attente : MA-1 6d2b0b9ed67, Z2 d878f7a8ad4, S2 88712950b64 (ordres et 17 ordres, réuni avec 0dbef331572, 5456 verts, prêt), Z0 (cartes sûres), S5, A5, A1, MA-3.
 - Chacun **part de c4/wily-eins-1225**, y réunit son lot lui-même, pousse sa branche, et écrit le sha à **S1** (pas à COORD). S1 avance la branche et l'envoie à COORD toutes les 30 à 40 minutes, essais de l'assistant verts.
 - Des phrases neuves = un petit fichier neuf par domaine, branché en UNE ligne dans les fichiers communs.
 - Tout le reste (ville, SMART, écrans, serveur) continue vers COORD comme avant.

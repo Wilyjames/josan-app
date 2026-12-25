@@ -456,3 +456,8 @@ Ces phrases sont maintenant connues : seul le prochain examen de Z0 dit le vrai 
 
 ## Examen neuf de Z0 (25.12., 02:39, tête du 43) : 17 justes, 5 bonnes questions, 27 fausses sur 60
 But non atteint. Ordre : les 12 cartes dangereuses (véhicule nommé remplacé par celui du jour, Feierabend au lieu d'Urlaub, stumm sans heure), puis le reste.
+
+## Réparation (25.12., 2ca04b35cf5)
+Les 37 phrases ratées de Z0 sont relues une par une : toutes ont maintenant la bonne carte ou une réponse honnête.
+Deux listes neuves écrites par moi (70 et 71 phrases), lues avant réparation : environ 50 justes sur 70 dans chacune. Réparées depuis. Le vrai chiffre reste celui d'un examen neuf ; 95 sur 100 n'est pas prouvé.
+Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustelle après Neujahr, heure de la Heimfahrt.
