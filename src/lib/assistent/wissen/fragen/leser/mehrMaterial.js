@@ -17,7 +17,10 @@ export function artikelWie(inv, gesagt) {
   const passt = (a, w) => teile(name(a)).some((t) => [w, ...(AUCH[w] || [])].some((k) => t.startsWith(k) || (k.length >= 5 && t.includes(k))));
   return inv.filter((a) => W.every((w) => passt(a, w)));
 }
-const gesagt = (x) => txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel);
+/** « wie viele Baken » : das Wort ist das Ende eines Artikels (« Absperrbake »), wenn sonst kein Artikel genannt ist. */
+const kurz = (w) => w.replace(/(?:en|n|e|s)$/, ""), endet = (a, w) => name(a).toLowerCase().split(/[^a-zäöüß]+/).some((n) => n.length > 4 && kurz(n).endsWith(w));
+const amEnde = (x) => { const W = String(x.f.roh || x.f.text || "").toLowerCase().split(/[^a-zäöüß]+/).filter((w) => w.length > 3).map(kurz).filter((w) => w.length > 2); return W.find((w) => inventar(x).some((a) => endet(a, w))) || ""; };
+export const gesagt = (x) => txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel) || amEnde(x);
 /** Was draußen ist, mit dem Tag der ältesten offenen Ausgabe und dem Ende der Baustelle im Plan. */
 const draussen = (x) => offeneRueckgaben(inventar(x), liste(x.q.material.bewegungen), x.weeks, x.jetzt, liste(x.q.material.rueckgaben)).filter((r) => r.menge > 0 && istOrt(x, r.baustelle === "—" ? "" : r.baustelle));
 const wo = (r) => (r.baustelle && r.baustelle !== "—" ? r.baustelle : "ohne Baustelle"), einheit = (x, r) => txt((inventar(x).find((a) => a.id === r.artikelId) || {}).einheit);
@@ -26,8 +29,8 @@ export const MEHR_MATERIAL = {
   "mat-f12": {
     titel: "Wo ein Artikel ist", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: ["material", "matverfolgung"], braucht: ["material"], nenntSelbst: true,
     leser(x) {
-      const inv = inventar(x), wort = gesagt(x), l = artikelWie(inv, wort), B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
-      if (!wort) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
+      const inv = inventar(x), wort = gesagt(x), wie = artikelWie(inv, wort), kern = wie.length ? "" : amEnde(x), l = kern ? inv.filter((a) => endet(a, kern)) : wie, B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
+      if (!wort && !l.length) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) return rueckfrage(`Einen Artikel „${wort}“ gibt es im Lager nicht. Diese gibt es:`, inv.map(name));
       if (/^preis/.test(x.f.text)) {
         if (!mieteGeldSicht(x.drole)) return { gemessen: false, recht: true, kopf: "Preise siehst du mit deinem Profil nicht.", zeilen: [], ziel: MAT };

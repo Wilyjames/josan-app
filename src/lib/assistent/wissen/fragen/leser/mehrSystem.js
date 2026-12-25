@@ -12,6 +12,9 @@ const wort = (p) => (p.role === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[txt(
 const wer = (e) => txt(e.akteur).replace(/@.*$/, "");   // nie eine Adresse
 const name = (x, p) => txt(p.name) || (txt(p.mitarbeiter_id) ? nameVon(x, p.mitarbeiter_id) : "") || "Konto ohne Namen";
 
+/** « Wer darf Führerscheine sehen? » : jeder Bereich des Menüs mit seinem Namen, nicht nur die sechs häufigen. */
+const bereichIm = (t) => { const w = t.split(/[^\p{L}]+/u).filter((k) => k.length >= 5 && !/^(?:welche\p{L}*|sehen|darf|dürfen|außer|öffnen|ändern|person\p{L}*|profil\p{L}*)$/u.test(k)), l = Object.entries(ANSICHT_LABEL).filter(([, v]) => txt(v[0]).toLowerCase().split(/[^\p{L}]+/u).some((k) => k.length >= 5 && w.some((y) => k.startsWith(y) || y.startsWith(k)))); return l.length ? [l.length === 1 ? txt(l[0][1][0]) : l.map(([, v]) => txt(v[0])).slice(0, 3).join(", "), l.map(([k]) => k)] : null; };
+
 export const MEHR_SYSTEM = {
   "sys-f6": {
     titel: "Konten", quelle: "Konten (Liste der Administration), Stammdaten", ansicht: "diagnose", braucht: ["sysKonten", "stammdaten"],
@@ -29,7 +32,7 @@ export const MEHR_SYSTEM = {
   "sys-f7": {   // wer einen Bereich im Menü hat, heute, mit den gespeicherten Rechten
     titel: "Wer darf was sehen", quelle: "Rechte der Profile (Menü)", ansicht: "diagnose", braucht: ["stammdaten"],
     leser(x) {
-      const t = txt(x.f.text).toLowerCase(), was = /l[oö]hn|gehalt|gehälter/.test(t) ? ["Lohn", ["lohnmonat", "lohn", "loehne"]] : /finanz|umsatz|geld/.test(t) ? ["Finanzen", ["finanzen"]] : /plan/.test(t) ? ["Wochenplan", ["plan"]] : /stamm|personal/.test(t) ? ["Stammdaten", ["stamm"]] : /kosten/.test(t) ? ["Kosten", ["statkosten", "kosten"]] : /medizin|kranken|gesundheit/.test(t) ? ["Medizinische Unterlagen", ["medizinisch"]] : /verlauf/.test(t) ? ["Verlauf", ["verlauf"]] : null;
+      const t = txt(x.f.text).toLowerCase(), was = /l[oö]hn|gehalt|gehälter/.test(t) ? ["Lohn", ["lohnmonat", "lohn", "loehne"]] : /finanz|umsatz|geld/.test(t) ? ["Finanzen", ["finanzen"]] : /plan/.test(t) ? ["Wochenplan", ["plan"]] : /stamm|personal/.test(t) ? ["Stammdaten", ["stamm"]] : /kosten/.test(t) ? ["Kosten", ["statkosten", "kosten"]] : /medizin|kranken|gesundheit/.test(t) ? ["Medizinische Unterlagen", ["medizinisch"]] : /verlauf/.test(t) ? ["Verlauf", ["verlauf"]] : /rechnung/.test(t) ? ["Rechnungen und Erlöse", ["finanzen", "rentab"]] : bereichIm(t);
       if (!was) return satz("Welchen Bereich meinst du?", ["Lohn", "Finanzen", "Wochenplan", "Stammdaten", "Kosten", "Verlauf"].map((w) => ({ text: `Wer darf ${w} sehen?`, ersetzen: `Wer darf ${w} sehen?` })));
       const l = Object.keys(DROLE_LABEL).map((r) => [DROLE_LABEL[r], was[1].filter((v) => (ansichtenVon(r) || []).includes(v))]).filter(([, v]) => v.length);
       return satz(`${was[0]}: ${zahlWort(l.length, "Profil darf", "Profile dürfen")} das im Menü öffnen.`, l.map(([w, v]) => ({ text: `${w}: ${einmal(v.map((k) => (ANSICHT_LABEL[k] || [k])[0])).join(", ")}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(was[0] === "Lohn" ? { grenze: "Ein Mitarbeiter sieht nur seine eigene Abrechnung." } : {}) });

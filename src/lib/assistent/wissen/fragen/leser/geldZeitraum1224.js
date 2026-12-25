@@ -1,6 +1,6 @@
 // Z2, 24.12.2026 (COORD) — wi-f34 : Kosten, Umsatz und Gewinn einer Woche oder eines Monats, und warum es mehr oder weniger ist. Die Zahlen sind die der Statistik (statistik/zeitraumLesen1224.js, gleiche Rechnung wie « Rentabilität je Baustelle »).
 // Arbeitskosten : nur die Summe der Firma, wie auf dem Schirm ; bei ein oder zwei Personen steht sie nicht einzeln. Nicht gemessen ist nie eine Null. PUR.
-import { satz, txt, liste, euro, monatWort, spanne } from "../werkzeug.js"; import { verborgen } from "./wirtschaft.js"; import { geldZeit } from "../geldZeit1224.js";
+import { satz, txt, liste, euro, monatWort, spanne } from "../werkzeug.js"; import { verborgen } from "./wirtschaft.js"; import { geldZeit, zeitenVon } from "../geldZeit1224.js";
 import { berlinTagPlus } from "../../../../dates.js"; import { isoWeek } from "../../../../dates.js"; import { prozent as prozentWort } from "../../../../format.js";
 
 const RENTAB = { view: "rentab" }, rund = (x) => Math.round((+x || 0) * 100) / 100, gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
@@ -48,12 +48,24 @@ function vergleich(x, g, n, a, ort) {
     [...zeilen, ...orte.map((o) => ({ text: `${o.b}: ${euro(Math.abs(o.d))} ${o.d < 0 ? "weniger" : "mehr"} ${NAME[was]}`, ziel: RENTAB }))], { ziel: RENTAB, max: 14, grenze });
 }
 
+/** Die Arbeitskosten der Firma, oder ein Wert Monat für Monat. Bei ein oder zwei Personen steht die Summe nicht da : sie wäre ihr Verdienst. */
+const WERT = { arbeit: "Arbeitskosten", kosten: "Kosten", umsatz: "Umsatz", gewinn: "Gewinn" };
+function kurve(x, g, P, D) {
+  const arbeit = (d) => { const p = liste(d.posten).find((k) => k.label === "Arbeitskosten"); return d.ohneLohn || !p ? null : p.betrag; }, W = D.map((d) => (g.was === "arbeit" ? arbeit(d) : g.was !== "gewinn" && !d.erloes && !d.kosten ? null : wertVon(d, g.was))), wort1 = WERT[g.was];
+  const leer = (d) => (d.ohneLohn && g.was !== "umsatz" ? "noch nicht gerechnet" : d.kosten && g.was === "arbeit" ? "nicht einzeln" : "nichts eingetragen"), verdeckt = g.was === "arbeit" && D.some((d, i) => W[i] == null && !d.ohneLohn && d.kosten > 0), grenze = [...(g.was === "umsatz" ? [] : hinweise(x, P, D)), verdeckt ? "Bei einer oder zwei Personen im Monat steht die Summe der Löhne nicht einzeln da, oder es war keine Arbeit geplant." : "", g.was === "arbeit" ? "Es ist die Summe der ganzen Firma." : ""].filter(Boolean).join(" ");
+  if (P.length === 1) { const d = D[0]; return satz(W[0] == null ? `${wort(P[0])}: ${wort1}: ${leer(d)}.` : `${wort(P[0])}: ${euro(W[0])} ${wort1}.`, d.kosten && W[0] != null ? [{ text: `Alle Kosten zusammen: ${euro(d.kosten)}`, ziel: RENTAB }] : [], { ziel: RENTAB, grenze }); }
+  const da = W.map((w, i) => ({ w, p: P[i] })).filter((e) => e.w != null), jahr = P[0].key.slice(6, 10); if (!da.length) return satz(`${wort1} ${jahr}: Für keinen Monat gibt es eine Zahl.`, [], { ziel: RENTAB, grenze });
+  const hoch = [...da].sort((a, b) => b.w - a.w)[0], summe = rund(da.reduce((s, e) => s + e.w, 0));
+  return satz(`${wort1} ${jahr}: ${euro(summe)} zusammen, am höchsten im ${monatWort(hoch.p.anker.slice(0, 7))} mit ${euro(hoch.w)}.`, P.map((p, i) => ({ text: `${monatWort(p.anker.slice(0, 7))}: ${W[i] == null ? leer(D[i]) : euro(W[i])}${ende(p) > x.heute ? " bisher" : ""}`, ziel: RENTAB })), { ziel: RENTAB, max: 12, grenze });
+}
+
 export const GELD_ZEITRAUM = {
   "wi-f34": {
     titel: "Kosten und Gewinn im Zeitraum", quelle: "Statistik (Rentabilität): Umsatz und alle Kosten, Arbeitskosten eingeschlossen", ansicht: "rentab", braucht: ["statistikZeit"],
     leser(x) {
       const zu = x.q.statistikZeit.verborgen ? verborgen({ ...x, q: { wirtschaftBild: x.q.statistikZeit } }, "Kosten und Gewinn") : null; if (zu) return zu;
-      const g = geldZeit(x.f), Z = x.q.statistikZeit.zeiten || {}, roh = [g.neu, g.alt].filter(Boolean).map((p) => Z[p.key]); if (roh.some((d) => !d)) return { gemessen: false, kopf: "Kosten und Gewinn: nicht gelesen.", zeilen: [], ziel: RENTAB };
+      const g = geldZeit(x.f), Z = x.q.statistikZeit.zeiten || {}, roh = zeitenVon(g).map((p) => Z[p.key]); if (roh.some((d) => !d)) return { gemessen: false, kopf: "Kosten und Gewinn: nicht gelesen.", zeilen: [], ziel: RENTAB };
+      if (g.was === "arbeit" || g.kurve) return kurve(x, g, zeitenVon(g), roh);
       const ort = txt(x.f.baustelle), D = !ort ? roh : roh.map((d) => { const z = liste(d.zeilen).find((y) => gleich(y.baustelle, ort)); return { ...d, erloes: 0, kosten: 0, gewinn: 0, marge: null, ...(z || {}), posten: [], ohneLohn: d.ohneLohn || !!(z && z.gewinn == null) }; });
       return g.alt ? vergleich(x, g, D[0], D[1], ort) : g.je && !ort ? jeBaustelle(x, g, D[0]) : einer(x, g, D[0], ort);
     },

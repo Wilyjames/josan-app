@@ -112,7 +112,8 @@ const MESSEN = () => {
     const li = s.parentElement, b = li.querySelector(":scope>b");
     const st = getComputedStyle(s);
     return { text: s.textContent, ellipse: st.textOverflow === "ellipsis" && st.whiteSpace === "nowrap", ueber: s.scrollWidth - s.clientWidth,
-      bRechts: b ? li.getBoundingClientRect().right - b.getBoundingClientRect().right : null };
+      bRechts: b ? li.getBoundingClientRect().right - b.getBoundingClientRect().right : null,
+      bLinks: b ? b.getBoundingClientRect().left - li.getBoundingClientRect().left : null, bUnter: b ? b.getBoundingClientRect().top - s.getBoundingClientRect().bottom : null };
   });
   const bloecke = [...K.querySelectorAll(".zkr4-block")].map((b) => {
     const st = getComputedStyle(b), last = b.lastElementChild;
@@ -176,7 +177,12 @@ describe("Leitstand › Lage · Kette der Stunde et Tempo des Regelkreises (hotf
       for (const l of m.labels) {
         expect(l.ellipse, `${wo} : ① « ${l.text} » jamais en « … »`).toBe(false);
         expect(l.ueber, `${wo} : ① « ${l.text} » ne déborde pas`).toBeLessThanOrEqual(1);
-        if (l.bRechts != null) expect(Math.abs(l.bRechts), `${wo} : ① la valeur de « ${l.text} » au bord droit`).toBeLessThan(1);
+        if (l.bRechts == null) continue;
+        if (breite > 640) { expect(Math.abs(l.bRechts), `${wo} : ① la valeur de « ${l.text} » au bord droit`).toBeLessThan(1); continue; }
+        // téléphone (MA-TELEFON 24.12, langeTexte1223.js ⑰) : la valeur SOUS son nom, au même bord gauche, et entière dans la ligne
+        expect(Math.abs(l.bLinks), `${wo} : ① la valeur de « ${l.text} » au bord gauche, comme son nom`).toBeLessThan(1);
+        expect(l.bUnter, `${wo} : ① la valeur de « ${l.text} » sous son nom`).toBeGreaterThanOrEqual(0);
+        expect(l.bRechts, `${wo} : ① la valeur de « ${l.text} » ne déborde pas`).toBeGreaterThanOrEqual(-1);
       }
       expect(m.fsSektion, `${wo} : ② section > projet`).toBeGreaterThan(m.fsProjekt);
       expect(m.fsLn, `${wo} : ② LN-Schritte au même rang que le Soll`).toBe(m.fsSektion);
