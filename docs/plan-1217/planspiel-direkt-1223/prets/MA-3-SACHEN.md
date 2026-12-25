@@ -491,3 +491,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **25.12., 20:30** 8e lot rendu : 7794e5be884f (c4/ma3-teamleiter-1225), réuni avec S5 3061a05cd619 et Z0 a2a5a5a415bd. Nouveaux fichiers : tlKarten1225, tlMehr1225, tlAlltag1225, maAlltag1225. Les phrases étiquetées pour l'entraînement : src/__tests__/ma3-1224/tl-karten-1225.txt, tl-karten2-1225.txt, tl-karten3-1225.txt. À faire : « kannst du den jungs … stecken » ne passe pas dans l'app montée alors que l'essai la lit ; listes suivantes à l'aveugle.
 
 **25.12., 21:20** 7794e5be884f à 931f5d5ad819 : j'avais écrasé voll1224/maAlltag1225.js (il existait déjà). Réparé en 64ecbd592088 : l'ancien fichier est revenu, le mien s'appelle maBitten1225.js. 29 phrases de plus (fautes de frappe, dialecte) dans tl-karten5-1225.txt et tlVier1225.js. Grande série en cours sur 64ecbd592088.
+
+**25.12., 22:00** 9e lot rendu : 004968fdeddb, remplace 7794e5be884f. Listes : tlVier1225.js, maBitten1225.js, essais tl-karten5-1225.txt et ma-alltag-1225.test.js. Avant de créer un fichier : regarder si le nom existe déjà.
