@@ -132,9 +132,25 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 122 | vorfall, entwurf, aufenthaltGrenze : une fonction plus neuve fait la même chose, images l64-gleich-* | | | **fait** |
 | 123 | Machbarkeit, Ziel, Empfehlung contre un calcul à part : 41 cas à l'écran aux deux largeurs, 70 000 semaines au hasard ; neuf fautes réparées | | | **fait** |
 | 124 | Wirkung : 24 cas à l'écran, 30 000 événements au hasard ; cinq fautes réparées (Schicht en cours, voiture partagée, voiture trop petite, voiture d'un absent) | | | **fait** |
-| 125 | Fristen : 29 cas à l'écran ; un Schein échu disait « läuft heute ab », une assurance finie attendait le jour du TÜV | | | **fait** |
+| 125 | Fristen : 31 cas à l'écran ; un Schein échu disait « läuft heute ab », une assurance finie attendait le jour du TÜV | | | **fait** |
 | 126 | Le moteur calcule quatre fois plus vite, même réponse ; au bureau Machbarkeit au premier clic : 0,3 s au lieu de 0,66 s, but 0,2 s | | | **fait**, but pas encore atteint |
 | 127 | CSS-BUERO : « Rückgängig » avec son écart, heures « 07:00–15:00 Uhr » sur la carte des heures | | | **fait** |
+| 128 | Les huit moteurs : une question, une réponse, au plus un bouton plein ; le reste sous « Mehr », rien supprimé | | | **fait** |
+
+## Les huit moteurs, avant et après
+
+Avant : dix à vingt éléments ouverts d'un coup. Après : la question, la réponse, au plus un bouton plein. À gauche avant, à droite après.
+
+| Moteur | La question | 1440 | 390 |
+|---|---|---|---|
+| Machbarkeit | Kann die Woche so laufen? | [image](bilder-JUMEAU-3/l65-machbarkeit-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-machbarkeit-avant-apres-390.webp) |
+| Wirkung | Was passiert, wenn niemand handelt? | [image](bilder-JUMEAU-3/l65-wirkung-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-wirkung-avant-apres-390.webp) |
+| Empfehlung | Welcher Plan ist der beste? | [image](bilder-JUMEAU-3/l65-empfehlung-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-empfehlung-avant-apres-390.webp) |
+| Absicherung | Was ist, wenn jemand ausfällt? | [image](bilder-JUMEAU-3/l65-absicherung-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-absicherung-avant-apres-390.webp) |
+| Fristen | Was muss zuerst fertig werden? | [image](bilder-JUMEAU-3/l65-fristen-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-fristen-avant-apres-390.webp) |
+| Mehrkosten | Was kostet der Plan zusätzlich? | [image](bilder-JUMEAU-3/l65-mehrkosten-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-mehrkosten-avant-apres-390.webp) |
+| Erfahrung | Auf wen kann ich mich verlassen? | [image](bilder-JUMEAU-3/l65-erfahrung-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-erfahrung-avant-apres-390.webp) |
+| Autopilot | Was wartet auf mein Ja? | [image](bilder-JUMEAU-3/l65-autopilot-avant-apres-1440.webp) | [image](bilder-JUMEAU-3/l65-autopilot-avant-apres-390.webp) |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.

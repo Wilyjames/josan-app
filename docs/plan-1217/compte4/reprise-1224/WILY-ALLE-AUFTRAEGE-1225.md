@@ -36,6 +36,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | Module | Aufträge | Façons justes / dites | Joués à l'écran | Nouveaux | sha |
 |---|---|---|---|---|---|
 | A1 (départ) | 57 | 247 / 1140 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| A1 (25.12., 18:35) | 57 | 986 / 1140, voisins admis par A1 (à juger par S5) ; phrases déjà vues par A1, donc pas une mesure à l'aveugle. Phrases du planning écrites par A1 avant les règles : 177 / 222 au premier passage, 214 / 222 après réparation | 222 du planning à 1440 (carte lue) ; 20 ordres du planning à 1440 et à 390 : 11 joués jusqu'au « Ja », base relue, 10 repris par « Rückgängig » avec la base revenue (« Plan senden » n'a pas de retour) ; 20 sans le droit : renvoyés, sauf « Erinner Enno » permis au Fuhrpark ; absences : 1440 seulement | aucun encore ; suite : boutons sans Auftrag | `82e6fa49bdb` et `da07affe19a`, branche c4/a1-auftraege-1225 |
 | A4 (départ) | 72 | 195 / 1440 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | A6 (départ) | 48 | 230 / 960 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | K7 (départ) | 84 | 220 / 1680 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
@@ -43,6 +44,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | MA-3 (25.12., 18:10) | 28 (MA-3b) + Teamleiter | MA-3b 503 / 560 ; Teamleiter 390 / 390 écrites, 33 / 43 à l'aveugle | Prüfstand de Z0 : 88 phrases, environ 65 bonnes au premier passage, le reste réparé et à rejouer | questions avec boutons quand la Baustelle manque | 7e858f096918 (c4/ma3-teamleiter-1225) |
 | SMART-1 (départ) | 49 | 102 / 980 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z1 (départ) | 93 | 457 / 1860 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| Fuhrpark, Kraftstoff, Material, Material-QR (Z1, 25.12., 18:40) | 108 | à moi 2 124 / 2 160 dans l'app ; à l'aveugle (S5) 782 / 1 860, en cours | tous les neufs, 27 Material, 14 QR, 20 Kraftstoff jusqu'au Ja ; 6 à 390 ; 6 sans droit | 14. Sans Auftrag, exprès : vider les mouvements ; protocole avec signature et photos | 415d11bd6d5 (c4/z1-auftraege-1225) |
 | Z2 (départ) | 40 | 85 / 800 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Finanzen, Rechnungen, Statistik, Kunden, Leistungsnachweise (Z2) | 58 | 1469 / 1469 ; phrases neuves au premier essai du premier lot : 64 %, puis 91 %, puis 95 % | 54 à 1440, 30 à 390 | 17 : relier une facture, la délier, refuser une proposition, paiement annulé, une dépense vers un chantier, corriger son montant, question au planning, travail confirmé retiré, frais mensuels, leur arrêt, statistique en PDF/Excel/CSV/DATEV, réglages DATEV, envoi des LN (jour, pause, arrêt), LN-Zeitraum, Absender, Testmail, envoyer de nouveau. Pas joués jusqu’au bout : Testmail et envoyer de nouveau (pas de messagerie au banc ; testés à la porte). Trou serveur : « LN-Zeitraum speichern » est refusé au LN-Management (app:stammdaten) | 8c4fdad57cf (zug53) |
 
