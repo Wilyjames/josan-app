@@ -61,3 +61,5 @@ Base : `c4/zug40-stand-2306`. Un sha par domaine dès qu'il marche. Preuve : l'a
 **Répond avec une raison, n'écrit rien** : rechnung-nummer, projekt-ergaenzen, fahrzeug-bereit, nachweis- et termin-geprueft, ja-wahl-genehmigen, material-umbuchen, material-rest, rueckgabe-erinnern, konto-einladen, konto-einladen-mail (le banc n'a pas cette fonction), antwort-tankgeld-freigeben. **beleg-selbst** : la carte s'ouvre devant la ville, pas remplie.
 
 **Pas encore appuyé** : uhrzeit, sakra, plan, absage, ablauf (sauf la tâche), alt, nachricht, defizit ; recht, konto-akte, konto-doppelt, niemand ; lohn-schritt, -ist, -klaerung, stunden ; defekt, lager-ausgeben ; fahrzeug-reparatur-geben, ja-tankgeld-freigeben ; Z3 (pas arrivé). Les autres profils : JUMEAU-2.
+
+**Rejoué sur le train 43 (01:48)** : zusage-erinnern dit 4, en écrit 4, et revient ; projekt-nachtrag et pruefen-rueckgabe-ablehnen reviennent. Reste sans retour : bericht-erinnern (le message est parti ; le bouton le dit avant l'appui).
