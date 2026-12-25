@@ -1,52 +1,57 @@
 /* ---------- LEBEN im Zeitfilm (MAQUETTE, 25.12.2026 ; Schalter zwilling:zeitfilm_1225) ----------
-   Uhr, Pisten und Plätze kommen aus film-uhr.js und film-szene.js ; hier wird nur gezeichnet: je Bild FILM.t() → alle Figuren auf eine Fläche.
-   Gleiche Zeit und gleiche Gangart → gleiches Bild. Ohne diese Datei zeigt film-szene.js ihre eigenen Figuren. */
+   Uhr und Pisten kommen aus film-uhr.js und film-szene.js. Gezeichnet wird in einem EIGENEN Rechner (Worker) auf eine eigene Fläche: Er bekommt einmal die Pisten, danach nur den Anker der Uhr und die Kamera.
+   Darum läuft das Bild weiter, auch wenn die Seite rechnet. Kann ein Browser das nicht, bleiben die Figuren aus film-szene.js stehen, wie sie waren. */
 const LEBENFILM = (() => {
-  if (!FILM.an || !FILMSZ.an) return { an: false };
-  const L = LEBEN, { klemm, sanft, misch, zufall } = L, BAHN = new Map(), WERK = ['schaufel', 'schrauber', 'schaufel', 'fahne', 'tablet'], HALT = { arbeitet: 'arbeitet', pause: 'sitzt', schlaeft: 'liegt', geht: 'geht' }, TON = { abwesend: .35, unbekannt: .5, werkstatt: .5, frei: .75 };
-  let fl = null, c = null, dichte = 1, TUERME = null, letzte = [], bilder = 0, lang = 0, vor = 0, schnell = 0, rech = 0;
-  /* Wer schläft, ist im Haus: Die Figur blendet aus, ihr Schild bleibt und antwortet auf den Finger */
-  const ton = (s, auto) => (s.zustand === 'schlaeft' ? 0 : TON[s.zustand] && (!auto || s.zustand !== 'frei') ? TON[s.zustand] : 1);
-  const nr = id => { let h = 7; for (const x of id) h = (h * 31 + x.charCodeAt(0)) % 9973; return h; };
-  const amBau = s => /^bs\./.test(s.ort || '') || (s.weg && (/^bs\./.test(s.weg.von) || /^bs\./.test(s.weg.nach)));
-  /* Fahrzeuge halten ein Stück vor der Baustelle, damit niemand unter ihnen arbeitet */
-  const punkt = (ort, p) => { const q = FILMSZ.punkt(ort, p.id); return q && p.art === 'fahrzeug' && /^bs\./.test(ort || '') ? [q[0] - 26, q[1] + 17] : q; };
-  const bahn = (p, s, art) => { const k = p.id + '|' + s.weg.von + '>' + s.weg.nach + art; if (BAHN.has(k)) return BAHN.get(k); const a = punkt(s.weg.von, p), z = punkt(s.weg.nach, p); let b = null; if (a && z) { const r = Wege.route(O[s.weg.von] || O[p.id], O[s.weg.nach] || O[p.id]).pts; b = L.bahn([a, ...r.slice(1, -1), z], art); } BAHN.set(k, b); return b; };
-  /* Wo steht jemand, wenn er an einem Ort ist? Blick: dorthin, wo er herkam, sonst fest nach seiner Nummer. Fahrzeuge stehen in Reihe. */
-  const platz = (p, s, art, vorige) => { const q = punkt(s.ort, p); if (!q) return null; if (vorige && vorige.weg && vorige.weg.nach === s.ort) { const b = bahn(p, vorige, art); if (b) { const e = L.bei(b, 1); return { x: q[0], y: q[1], blick: e.blick }; } } return { x: q[0], y: q[1], blick: art === 'mensch' ? .3 + zufall(nr(p.id), 11) * 1.4 : 0 }; };
-  const imWagen = s => s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m));
-  /** Ein Ding zur Minute t. sek = Filmsekunden je echter Sekunde (die Gangart) */
-  function ding(p, t, sek, k) {
-    const s = FILM.stueck(p, t); if (!s) return null; const i = p.s.indexOf(s), v = p.s[i - 1], n = p.s[i + 1], auto = p.art === 'fahrzeug', keim = nr(p.id), dm = x => x * sek / 60;   /* dm: echte Sekunden → Filmminuten */
-    if (auto ? !s.ort && !s.weg : imWagen(s)) return null; const faehrt = !auto && s.zustand === 'faehrt', art = auto || faehrt ? 'wagen' : amBau(s) ? 'helm' : 'mensch', gang = art === 'wagen' ? 'wagen' : 'mensch', z = { art, keim, id: p.id, zeit: S.ruhig ? 0 : t * 60 / sek, sz: Math.min(L.groesse(k, art), gang === 'mensch' ? 2.8 : 1.9), stueck: s, deck: ton(s, auto) };
-    if (faehrt) z.farbe = '#8b98a3', z.band = '#8b98a3';   /* unterwegs, aber kein Fahrzeug eingetragen: ein graues ohne Linie */
-    const D = s.bis - s.de, seit = t - s.de, bis = s.bis - t;
-    if (s.weg) { const b = bahn(p, s, gang); if (!b) return null; const q = L.bei(b, seit / D); Object.assign(z, q, { haltung: 'geht', meter: S.ruhig ? 0 : L.meter(b, q.strecke, D * 60, sek, z.sz) }); if (faehrt) z.deck *= sanft(seit / Math.min(dm(.5), D / 4)) * sanft(bis / Math.min(dm(.5), D / 4)); return z; }
-    const q = platz(p, s, gang, v); if (!q) return null; Object.assign(z, q, { tempo: 0, meter: 0, haltung: HALT[s.zustand] || 'steht', werkzeug: WERK[keim % 5], licht: auto ? 0 : 1 });
-    /* Übergang aus dem Stück davor: Haltung, Blick und Deckkraft wechseln in 0,8 echten Sekunden */
-    const m = klemm(seit / Math.min(dm(.8), D / 3)); if (v && m < 1) { const da = v.ort === s.ort || (v.weg && v.weg.nach === s.ort), tv = ton(v, auto); if (da) { z.misch = m; z.vorher = v.weg ? 'steht' : HALT[v.zustand] || 'steht'; if (v.weg && !auto && v.zustand === 'faehrt') z.deck *= sanft(m); else z.deck = misch(tv, z.deck, m); if (auto && v.weg) z.licht = 1 - m; } else z.deck *= sanft(m); }
-    /* Wechselt der Ort ohne bekannten Weg, blendet die Figur hier aus und dort ein: es wird keine Fahrt erfunden */
-    if (n) { const e = Math.min(dm(.8), D / 3), fort = (n.weg && n.weg.von === s.ort ? !auto && n.zustand === 'faehrt' : !n.weg && n.ort !== s.ort); if (fort && bis < e) z.deck *= sanft(bis / e); else if (n.weg && bis < e) { const b = bahn(p, n, gang), u = sanft(1 - bis / e); if (b) { let d = L.bei(b, 0).blick - z.blick; d = Math.atan2(Math.sin(d), Math.cos(d)); z.blick += d * u; } if (z.haltung !== 'steht' && !auto) Object.assign(z, { vorher: z.haltung, haltung: 'steht', misch: 1 - bis / e }); if (auto) z.licht = u; } }
-    /* Fahrzeugtür: auf, solange gerade jemand ein- oder aussteigt */
-    if (auto) { const auf = x => sanft(x / dm(.8)) * (1 - sanft((x - dm(3)) / dm(.8))); z.tuer = Math.max(v && v.weg ? auf(seit) : 0, n && n.weg ? auf(bis) : 0); }
-    return z;
+  if (!FILM.an || !FILMSZ.an || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || !HTMLCanvasElement.prototype.transferControlToOffscreen) return { an: false };
+  /* Dieser Teil läuft im eigenen Rechner. Er sieht nichts von der Seite. */
+  function werker(L) {
+    let R = null, U = { t0: 0, p0: 0, j0: 0, pj: 0, tempo: 1, lauf: false }, ur = 0, F = [], dichte = 1, vor = 0, mittel = 16, n = 0, stat = { bilder: 0, lang: 0, rechnen: 0, seit: 0 }, letzt = 0, alt = null; const ab = new Map();
+    const uhr = () => performance.timeOrigin + performance.now() - ur, jetzt = () => U.j0 + (uhr() - U.pj) / 60000, zeit = () => { let t = U.lauf ? U.t0 + (uhr() - U.p0) / 60000 * U.tempo : U.t0; return R ? Math.max(R.von, Math.min(R.bis, t)) : t; };
+    const eine = (f, t) => { const B = f.b, W = Math.round(B.w * dichte), H = Math.round(B.h * dichte); if (f.o.width !== W || f.o.height !== H) { f.o.width = W; f.o.height = H; } return R.malen(f.c, { x: B.x * dichte, y: B.y * dichte, k: B.k * dichte, dichte }, t, { br: W, ho: H, sek: Math.max(1, U.tempo), jetzt: jetzt(), ruhig: U.ruhig, ab }); };
+    const takt = () => {
+      requestAnimationFrame(takt); const p = performance.now(), d = vor ? p - vor : 0; vor = p; if (!R || U.zu) { vor = 0; return; }
+      /* Wird das Gerät langsam, wird feiner Strich geopfert, nicht die Bewegung */
+      if (d) { stat.lang = Math.max(stat.lang, d); mittel = mittel * .93 + Math.min(d, 120) * .07; if (++n > 40 && mittel > 18.6 && dichte > 1) { dichte = Math.max(1, dichte - (mittel > 24 ? 1 : .5)); mittel = 16; n = 0; } }
+      const t = zeit(); let r = null; for (const f of F) if (f.b && f.an) { r = eine(f, t); if (f.b.warten && !--f.b.warten) postMessage({ a: 'da', f: F.indexOf(f), n: f.b.n }); }
+      if (r) { stat.bilder++; stat.rechnen = stat.rechnen * .95 + (performance.now() - p) * .05; if (p - letzt > 90) { letzt = p; postMessage({ a: 'liste', t, l: r.l.map(z => ({ id: z.id, art: z.art, x: z.x, y: z.y, sz: z.sz, deck: z.deck, plan: z.plan, zustand: z.zustand, quelle: z.quelle })), g: r.g.map(z => ({ geste: z.geste, x: z.x, y: z.y, plan: z.plan, zahl: z.zahl, quelle: z.quelle, id: z.id, reihe: z.reihe, text: z.text })) }); } }
+    };
+    self.onmessage = e => { const m = e.data; if (m.a === 'start') { ur = m.ur; dichte = m.dichte; F = m.o.map(o => ({ o, c: o.getContext('2d'), b: null, an: false })); L.stadt(m.stadt); if (m.schrift && self.FontFace) { const s = new FontFace('Inter', `url(${m.schrift})`, { weight: '100 900' }); s.load().then(x => self.fonts.add(x), () => 0); } requestAnimationFrame(takt); }
+      else if (m.a === 'daten') { R = L.rechner(m.d); const j = jetzt(), neu = new Set(R.BUND.filter(g => !g.plan && g.zeit > j - 15 && g.zeit <= j).map(g => g.quelle.id + '|' + g.zeit)); if (alt && U.folgt) for (const k of neu) if (!alt.has(k)) ab.set(k, zeit()); /* eben erst angekommen: spielt jetzt ganz */ alt = neu; postMessage({ a: 'bereit', gesten: R.BUND.length }); }
+      else if (m.a === 'uhr') U = m.u; else if (m.a === 'kamera') { const f = F[m.f]; f.b = m.b; f.an = true; if (R) { const t = zeit(); eine(f, t); } } else if (m.a === 'aus') F[m.f].an = false; else if (m.a === 'mass') { postMessage({ a: 'mass', s: { bilder: stat.bilder, lang: +stat.lang.toFixed(1), rechnen: +stat.rechnen.toFixed(2), dichte, sek: (performance.now() - stat.seit) / 1000 } }); stat = { bilder: 0, lang: 0, rechnen: stat.rechnen, seit: performance.now() }; } };
   }
-  function liste(t, sek, k) { const l = []; for (const f of FILMSZ.F.values()) { const z = ding(f.p, t, sek, k); if (z) l.push(z); }
-    for (const p of FILM.alle) if (p.art === 'baustelle') { const s = FILM.stueck(p, t), o = O[p.id]; if (!o || !s || s.zustand !== 'arbeitet') continue; const e = Math.min(5, (s.bis - s.de) / 4), deck = sanft((t - s.de) / e) * sanft((s.bis - t) / e); l.push({ art: 'mast', x: o.x + 46, y: o.y + 4, blick: 2.4, keim: nr(p.id), sz: Math.min(1.5, L.groesse(k, 'wagen')), weit: 13, deck }); }
-    return l; }
-  /* Die Kamera ist die der Karte ; im Flug wird sie Bild für Bild abgelesen */
+  let W = null, el = null, FL = [], vorn = -1, wartet = null, nummer = 0, letzte = { l: [], g: [] }, massFrage = [], ruheSeit = 0, zuletzt = '', D = null, hell = -1; const RAND = .12;
   const kamera = () => { if ($('welt').classList.contains('flug')) { const m = new DOMMatrixReadOnly(getComputedStyle($('welt')).transform); return { x: m.e, y: m.f, k: m.a }; } return { x: S.ox, y: S.oy, k: S.scale }; };
-  function malen1(t = FILM.t()) {
-    const R = $('szene'), w = R.clientWidth, h = R.clientHeight; if (!w || !h) return; const W = Math.round(w * dichte), H = Math.round(h * dichte); if (fl.width !== W || fl.height !== H) { fl.width = W; fl.height = H; fl.style.width = w + 'px'; fl.style.height = h + 'px'; }
-    const K = kamera(), Li = L.licht(t * 60000), l = liste(t, Math.max(1, FILM.tempo), K.k); letzte = l; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); L.bild(c, { x: K.x * dichte, y: K.y * dichte, k: K.k * dichte, dichte }, Li, l, W, H, TUERME);
+  const daten = () => { const orte = {}; for (const [id, o] of Object.entries(O)) if (Number.isFinite(o.x)) orte[id] = [o.x, o.y]; const K = typeof ZUSATZ !== 'undefined' && ZUSATZ.kern && ZUSATZ.kern.film; return { pisten: FILM.alle, orte, gesten: [...((K && K.gesten) || []), ...EXTRA] }; };
+  /** Eine Zeile der App ist eben angekommen: { id, art, zeit, ort | wer, quelle: { art, id, zeit }, text } ; ohne quelle bleibt sie weg. Sie spielt sofort und bleibt im Film. Ohne Liste: die Pisten neu lesen */
+  const EXTRA = [], melden = l => { for (const g of [].concat(l || [])) if (!EXTRA.some(x => x.id === g.id && x.zeit === g.zeit)) EXTRA.push(g); if (W) { uhrHin(); W.postMessage({ a: 'daten', d: daten() }); } D = null; };
+  const stadt = () => Object.fromEntries(Object.entries(O).map(([id, o]) => [id, { id, art: o.art, x: o.x, y: o.y, aa: o.aa, hh: o.hh }]));
+  const uhrHin = () => { const [t0, p0] = FILM.anker; W.postMessage({ a: 'uhr', u: { t0, p0, j0: FILM.jetzt(), pj: performance.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, ruhig: !!S.ruhig, zu: document.hidden } }); };
+  /* Zwei Flächen: Die vordere haftet an der Karte und wandert mit ihr ; ist sie zu weit weg, zeichnet der Rechner die hintere am neuen Ort, dann wird getauscht. So schwimmt nichts. */
+  function neu(K, w, h) { const f = vorn === 0 ? 1 : 0, rx = Math.round(w * RAND), ry = Math.round(h * RAND), b = { x: K.x + rx, y: K.y + ry, k: K.k, w: w + 2 * rx, h: h + 2 * ry, n: ++nummer, warten: vorn < 0 ? 1 : 2 }; wartet = { f, b, n: nummer }; W.postMessage({ a: 'kamera', f, b }); }
+  function haften(K) { const f = FL[vorn]; if (!f) return; const s = K.k / f.b.k; f.e.style.transform = `translate(${K.x - s * f.b.x}px,${K.y - s * f.b.y}px) scale(${s})`; }
+  /* Das Licht der Karte folgt der Stunde des Films: mittags hell bis in die Straßen, nachts dunkel, dazwischen warm. Eine Kurve je Farbe, nur neu gesetzt, wenn sich die Stufe ändert */
+  let LF = null; function licht() {
+    const Li = LEBEN.licht(FILM.t() * 60000), v = Math.round((1 - Li.nacht) * 48) / 48, w = Math.round(Li.warm * 8) / 8, k = v * 100 + w; if (k === hell) return; hell = k;
+    if (!LF) { const d = document.createElement('div'); d.innerHTML = '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="stundenlicht" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1"/><feComponentTransfer><feFuncR type="gamma"/><feFuncG type="gamma"/><feFuncB type="gamma"/></feComponentTransfer></filter></svg>'; document.body.append(d.firstChild); LF = document.getElementById('stundenlicht'); }
+    const m = LEBEN.misch, e = m(1.04, .47, v), h = m(.94, 1.1, v), q = w * (.35 + .65 * v); LF.firstChild.setAttribute('values', m(.95, 1.3, v).toFixed(3)); [[.985 - .1 * q, 1 + .06 * q], [1, 1], [.985 + .2 * q, 1 - .04 * q]].forEach(([x, y], i) => { const n = LF.lastChild.children[i]; n.setAttribute('exponent', (e * x).toFixed(3)); n.setAttribute('amplitude', (h * y).toFixed(3)); });
   }
-  /* Wird das Gerät langsam, wird feiner Strich geopfert, nicht die Bewegung: 2 → 1,5 → 1 */
-  const MAX = Math.min(2, window.devicePixelRatio || 1); dichte = MAX;
-  let R = 0; const takt2 = n => { R = requestAnimationFrame(takt2); if (document.hidden) { vor = 0; return; } if (vor) { const d = n - vor; lang = Math.max(lang, d); schnell = schnell * .95 + d * .05; if (bilder > 300 && schnell > 21 && dichte > 1) { dichte = Math.max(1, dichte - .5); schnell = 16; bilder = 0; } } vor = n; bilder++; const a = performance.now(); malen1(); rech = rech * .95 + (performance.now() - a) * .05; };
+  let R = 0; const takt2 = n => {
+    R = requestAnimationFrame(takt2); const s = $('szene'), w = s.clientWidth, h = s.clientHeight; if (!w || !h) return; const K = kamera(), k = [K.x, K.y, K.k, w, h].join(); if (k !== zuletzt) { zuletzt = k; ruheSeit = n; } haften(K); licht();
+    if (wartet) return; const f = FL[vorn]; if (!f) { neu(K, w, h); return; } const q = K.k / f.b.k, dx = Math.abs(K.x - q * f.b.x + (f.b.w * q - w) / 2), dy = Math.abs(K.y - q * f.b.y + (f.b.h * q - h) / 2), anders = Math.abs(q - 1) > .0005 || dx > .5 || dy > .5 || f.w !== w || f.h !== h;
+    if (anders && (Math.abs(q - 1) > .02 || dx > w * RAND * .45 || dy > h * RAND * .45 || n - ruheSeit > 140 || f.w !== w || f.h !== h)) neu(K, w, h);
+  };
+  function von(e) { const m = e.data; if (m.a === 'liste') letzte = m; else if (m.a === 'mass') massFrage.splice(0).forEach(f => f(m.s)); else if (m.a === 'da' && wartet && m.n === wartet.n) { const a = FL[vorn], f = FL[wartet.f]; f.b = wartet.b; f.w = $('szene').clientWidth; f.h = $('szene').clientHeight; f.e.style.width = f.b.w + 'px'; f.e.style.height = f.b.h + 'px'; vorn = wartet.f; haften(kamera()); f.e.style.visibility = 'visible'; if (a) { a.e.style.visibility = 'hidden'; W.postMessage({ a: 'aus', f: wartet.f ? 0 : 1 }); } wartet = null; document.documentElement.classList.add('leben'); } }
+  function weg() { if (W) W.terminate(); W = null; cancelAnimationFrame(R); R = 0; if (el) el.remove(); document.documentElement.classList.remove('leben'); }
+  function los() {
+    el = document.createElement('div'); el.id = 'leben'; el.setAttribute('aria-hidden', 'true'); FL = [0, 1].map(() => { const e = document.createElement('canvas'); el.append(e); return { e, b: null }; }); $('welt2').after(el);
+    const q = "'use strict';const LEBEN={};" + LEBENBAU.map(f => `(${f})(LEBEN);`).join('\n') + `(${werker})(LEBEN);`; W = new Worker(URL.createObjectURL(new Blob([q], { type: 'text/javascript' }))); W.onmessage = von; W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); console.warn('LEBEN: ' + (e && e.message)); weg(); };
+    const o = FL.map(f => f.e.transferControlToOffscreen()); W.postMessage({ a: 'start', o, ur: performance.timeOrigin, dichte: Math.min(2, window.devicePixelRatio || 1), stadt: stadt(), schrift: /^http/.test(location.origin) ? new URL('/fonts/josan-1.woff2', location.href).href : '' }, o); FILM.hoeren(() => W && uhrHin()); document.addEventListener('visibilitychange', () => W && uhrHin());
+  }
   BEW.push(() => {
-    if (!FILMSZ.F.size) return; TUERME = L.haeuser(O); if (!fl) { fl = document.createElement('canvas'); fl.id = 'leben'; fl.setAttribute('aria-hidden', 'true'); $('welt2').after(fl); c = fl.getContext('2d'); document.documentElement.classList.add('leben'); } BAHN.clear(); if (!R) R = requestAnimationFrame(takt2);
-    const alt = unter; unter = (cx, cy, dick) => { const K = kamera(), x = (cx - K.x) / K.k, y = (cy - K.y) / K.k, z = L.treffer(letzte.filter(q => q.id && q.deck > .1), x, y, (dick ? 10 : 3) / K.k); return z ? { o: { ...O[z.id], x: z.x, y: z.y, film: z.stueck }, n: 1, x, y } : alt(cx, cy, dick); };
+    if (!FILMSZ.F.size) return; const erst = !W && !el; try { if (erst) los(); } catch (e) { weg(); return; } if (!W) return; uhrHin(); W.postMessage({ a: 'daten', d: daten() }); D = null; if (!R) R = requestAnimationFrame(takt2);
+    if (erst) { const alt = unter; unter = (cx, cy, dick) => { if (!W) return alt(cx, cy, dick); const K = kamera(), x = (cx - K.x) / K.k, y = (cy - K.y) / K.k, z = LEBEN.treffer(letzte.l.filter(q => q.deck > .1), x, y, (dick ? 10 : 3) / K.k); return z ? { o: { ...O[z.id], x: z.x, y: z.y, film: FILM.stueck(FILM.piste(z.id), FILM.t()) }, n: 1, x, y } : alt(cx, cy, dick); }; }
   });
-  return { an: true, liste, ding, malen: malen1, mass: () => { const r = { bilder, lang: +lang.toFixed(1), rechnen: +rech.toFixed(2), dichte }; lang = 0; return r; } };
+  /* rechner(): dieselbe Rechnung auf der Seite, für Proben und für das Fenster, das Auskunft gibt */
+  return { an: true, rechner: () => { if (!D) { LEBEN.stadt(stadt()); D = LEBEN.rechner(daten()); } return D; }, sicht: () => letzte, melden, mass: () => new Promise(f => { massFrage.push(f); W ? W.postMessage({ a: 'mass' }) : f(null); }), laeuft: () => !!W && document.documentElement.classList.contains('leben') };
 })();
-window.LEBENFILM = LEBENFILM;
+window.LEBENFILM = LEBENFILM; window.LEBEN = LEBEN;
