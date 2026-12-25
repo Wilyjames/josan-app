@@ -1,9 +1,9 @@
 // JOSAN HANDELN 15 (A4, 24.12.2026, N3) — Fuhrpark : reprendre un véhicule, noter une panne, remettre un véhicule en service. Appelé par handelnRessourcen.js ; les portes sont celles des écrans.
 import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
-import { txt, nein, maVon, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, nein, maVon, rufNeu, RUECKNAHME, datumZahlen, tagLesen } from "../handelnBueroHilfe.js";
 import { holen, frisch, schreiben, recht, GEAENDERT, oeffnen } from "./rsLesen.js";
 
-export const FZ_TUER = Object.freeze({ WEG: "fahrzeugWegnehmen", PANNE: "panneEintragen", GANZ: "fahrzeugWiederDa" });
+export const FZ_TUER = Object.freeze({ WEG: "fahrzeugWegnehmen", PANNE: "panneEintragen", GANZ: "fahrzeugWiederDa", SPERREN: "fahrzeugSperren" });
 const repo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository; const logik = () => import("../../fuhrpark/logic.js");
 const nameVon = (o, id) => txt((maVon(o.welt).find((m) => txt(m.id) === txt(id)) || {}).name) || "Name fehlt";
 /** Qui a le véhicule aujourd'hui : l'attribution datée, sinon la fiche. Une période fermée aujourd'hui par un retrait ne compte plus. */
@@ -41,7 +41,19 @@ export async function ganzLesen(o) {
     schritt: { porte: FZ_TUER.GANZ, args: { fahrzeugId: f.id, status: f.status || "verfuegbar", pannen: da.map((e) => ({ id: e.id, stand: e.panneStatus || "gemeldet" })), ...recht(o) }, text: [da.length ? (da.length === 1 ? "Die Panne abschließen" : `${da.length} Pannen abschließen`) : "", zu(f.status) ? `${fahrzeugWort(f)} auf „verfügbar“ setzen` : ""].filter(Boolean).join(" und ") } };
 }
 
+/** « Sperr den Bus 6 », « … bis Freitag », « … Bremse schleift » : das Fahrzeug steht dann auf Werkstatt oder stillgelegt, und niemand kann es bekommen. */
+export async function sperrenLesen(o) {
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge.filter((x) => x && !x.deletedAt)); if (a.halt) return a; const { f } = a, L = await logik(), heute = berlinTag(o.jetzt), zeilen = kopfVon(L, o, q, f, heute), h = halter(L, q, f, heute);
+  if (zu(f.status)) return { halt: `Dieses Fahrzeug ist schon gesperrt (${L.statusInfo(f.status).label}).`, zeilen, fertig: true }; const status = /still\s?ge?leg|abgemeldet|außer\s+betrieb/iu.test(o.satz) ? "stillgelegt" : "werkstatt", b = /\bbis\s+(?:einschließlich\s+)?(?:zum\s+)?(\S+)/iu.exec(datumZahlen(o.satz)), bis = b ? tagLesen(b[1].replace(/[,!]+$/u, ""), o.jetzt) : null;
+  return { zeilen: [...zeilen, ["Neuer Status", L.statusInfo(status).label], ...(bis ? [["Gesperrt bis", anzeigeTag(bis)], ["Wieder frei ab", anzeigeTag(berlinTagPlus(bis, 1))]] : [])], offen: ["Niemand kann es dann übernehmen.", ...(h ? [`${nameVon(o, h.maId)} hat es heute und braucht ein anderes.`] : []), bis ? `Von selbst geht es nicht wieder auf. Sag am ${anzeigeTag(bis)}: ${fahrzeugWort(f)} ist wieder da.` : `Zum Freigeben sag: ${fahrzeugWort(f)} ist wieder da.`],
+    schritt: { porte: FZ_TUER.SPERREN, args: { fahrzeugId: f.id, alt: f.status || "verfuegbar", neu: status, ...recht(o) }, text: `${fahrzeugWort(f)} sperren` } };
+}
+
 const gleich = (a, b) => txt(a) === txt(b);
+async function statusTausch({ fahrzeugId, profil: rolle, schreibRechte } = {}, erwartet, neu) {
+  const { q, zu: fehlt } = await frisch("rsFuhrpark"); if (fehlt) return fehlt; const f = q.fahrzeuge.find((x) => x && x.id === fahrzeugId && !x.deletedAt); if (!f) return nein("weg", "Dieses Fahrzeug gibt es nicht mehr."); if ((f.status || "verfuegbar") !== erwartet) return nein("geaendert", GEAENDERT);
+  return schreiben(async () => { await (await repo()).speichern({ ...f, status: neu, vorher: f, rolle, schreibRechte }); return { ok: true, id: f.id }; });
+}
 export const fzTueren = () => ({
   [FZ_TUER.WEG]: async ({ fahrzeugId, maId, zId, zVon, zBis, profil: rolle, schreibRechte, von } = {}) => {
     const { q, zu: fehlt } = await frisch("rsFuhrpark"); if (fehlt) return fehlt; const f = q.fahrzeuge.find((x) => x && x.id === fahrzeugId && !x.deletedAt); if (!f) return nein("weg", "Dieses Fahrzeug gibt es nicht mehr."); const heute = berlinTag(new Date()), h = halter(await logik(), q, f, heute);
@@ -60,6 +72,7 @@ export const fzTueren = () => ({
       else await R.zuordnen({ fahrzeugId, mitarbeiterId: maId, mitarbeiterName: name, akteur: von, erwartetMaId: null, ...Re }); return { ok: true };
     });
   },
+  [FZ_TUER.SPERREN]: (a) => statusTausch(a, a.alt, a.neu), fahrzeugSperrenZurueck: (a) => statusTausch(a, a.neu, a.alt),
   [FZ_TUER.PANNE]: async ({ fahrzeugId, beschreibung, ruf, von } = {}) => {
     const { q, zu: fehlt } = await frisch("rsFuhrpark"); if (fehlt) return fehlt; const f = q.fahrzeuge.find((x) => x && x.id === fahrzeugId && !x.deletedAt); if (!f) return nein("weg", "Dieses Fahrzeug gibt es nicht mehr.");
     return schreiben(async () => { const e = await (await repo()).panneMelden({ fahrzeugId, maId: null, maName: von, beschreibung, fotoId: null, clientRequestId: ruf }); return { ok: true, id: e.id, status: f.status || "verfuegbar" }; });

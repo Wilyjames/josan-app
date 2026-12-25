@@ -235,7 +235,7 @@ export function alltag(roh, o = {}) {
   const pl = buero ? PLANEN.exec(k) : null; if (pl) return { satz: `Füll die offenen Posten ${pl[1] || pl[2]} Woche` };
   const im = /^(?:such\S*|google|schau)(?: mir)?(?: bitte)?(?: mal)? (?:im internet|im netz|bei google|online)?(?: ?(?:nach|:))? ?(.{2,})$/u.exec(k); if (im && /internet|netz|google|online/u.test(k)) { const w = txt(im[1]); return F(`Hier ist die Suche nach „${w}“.`, { gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(w)}`)] }); }
   if (/^mach\S*(?: mir)?(?: ein| einen| eine)? (?:foto|bild|selfie|video|screenshot)$/u.test(k)) return F("Die Kamera öffnest du selbst. Ein Foto als Beleg oder Nachweis hängst du in der App direkt an die Sache an.");
-  const an = anders(k, q, z); if (an) return an; const n = notiz(q); if (n) return n;
+  const an = anders(k, q, z); if (an) return an; const n = z.ordre && z.ordre(q) ? null : notiz(q); if (n) return n;
   const er = erinnern(k, q) || fuerMich(k, z, q); if (er) return er; const neben = zeit(k, z) || zahlen(k) || ich(k, z); if (neben) return { ...neben, nebenbei: true };   // « Wie spät ist es? » zwischendurch : « Und am Samstag? » gehört noch zur Frage davor
   return unterwegsHin(k, q, z);
 }

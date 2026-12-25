@@ -2364,7 +2364,7 @@
   },
   {
    "was": "Übernehmen de la Steuerung seulement avec l'id d'une simulation annoncée du même brouillon (55000 sinon)",
-   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:451"
+   "beleg": "src/modules/tagesbericht/netzVorschlaege.js:437"
   },
   {
    "was": "Verbindung : au plus « Vorschlagen », plafond 0 sans Ja (Lohn bleibt aus)",
@@ -2392,15 +2392,15 @@
   },
   {
    "was": "Saisie : envoi entier avec version lue ; 40001 → plus aucun envoi avant relecture, la saisie différente est proposée jamais appliquée seule",
-   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:520"
+   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:565"
   },
   {
    "was": "Brouillons locaux : celui d'un autre profil jamais lu et effacé, 14 jours au plus, purge à la déconnexion",
-   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:675"
+   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:730"
   },
   {
    "was": "Les heures du Tagesbericht ne vont dans aucune paie (phrase fixe à l'écran)",
-   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1158"
+   "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1213"
   }
  ],
  "stufen_befunde": [
@@ -3437,12 +3437,12 @@
   {
    "id": "tagesbericht.tagSpeichern",
    "titre_de": "Tagesbericht des Tages speichern (Status, Zeiten, Aufgaben)",
-   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:501",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:531",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/TagEditor.jsx:525",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1336",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1341",
+    "src/modules/tagesbericht/components/TagEditor.jsx:557",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1380",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1385",
     "src/modules/tagesbericht/hooks.js:115",
     "src/modules/tagesbericht/repository.js:191"
    ],
@@ -3456,7 +3456,7 @@
      "cible": "brouillon local entwurfAblage (localStorage, par profil et jour)"
     }
    ],
-   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1095",
+   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1139",
    "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
@@ -3476,7 +3476,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1346",
+     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1390",
      "quoi": "« Gespeichert » / « Offline — wird gesendet … »",
      "devrait": false
     }
@@ -3493,9 +3493,9 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/components/TagEditor.jsx:420 (zeitVorschlag : heures habituelles)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:980 (zuletztStatus)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:1036 (VorschlagPanel : faits du Cockpit)"
+      "src/modules/tagesbericht/components/TagEditor.jsx:450 (zeitVorschlag : heures habituelles)",
+      "src/modules/tagesbericht/components/TagEditor.jsx:1024 (zuletztStatus)",
+      "src/modules/tagesbericht/components/TagEditor.jsx:1080 (VorschlagPanel : faits du Cockpit)"
      ],
      "schwelle": "le jumeau PRÉ-REMPLIT (statut habituel, heures « wie immer », lignes du Cockpit) ; la personne valide d'un tap « Tag fertig » — jamais d'envoi d'un texte qu'elle n'a pas vu (le texte est le sien, Art. 17)",
      "sichtbar": "propositions marquées « aus Vorschlag » + SchnellLeiste",
@@ -3786,7 +3786,7 @@
   {
    "id": "tagesbericht.vorschlagHerkunftSetzen",
    "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:629",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:673",
    "appels": [],
    "autres_lieux": [
     "src/modules/tagesbericht/components/VorschlagPanel.jsx:40",
@@ -3820,17 +3820,17 @@
    "ereignis": {
     "art": "geste",
     "was": "enregistrement réussi d'un champ repris d'une proposition",
-    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:629"
+    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:673"
    },
    "signal_aus": "marque visible sur la carte de tâche",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:629 (posée seule après l'enregistrement, sans clic de plus)"
+    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:673 (posée seule après l'enregistrement, sans clic de plus)"
    },
    "stufen": {
     "1": {
      "tut": "posée par le code après le geste de reprise",
-     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:629"
+     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:673"
     },
     "ref": "keiner",
     "regler": "aucun"

@@ -45,7 +45,7 @@
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
 import { zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import AufgabeSachen from "../../../components/loesen/AufgabeSachen.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -64,10 +64,10 @@ import {
   aufgabeAnlagen, abhaengigkeit, nachweisPflichtig, urteilRolle, zuweisungsNutzlast,
 } from "../aufgabe.js";
 
-const rolleLabel = (r) => tt(DROLE_LABEL[r] || r || "—");
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r || "—"), tagWort = (v) => { const s = String(v || ""), d = new Date(/^\d{4}-\d\d-\d\d$/.test(s) ? `${s}T12:00:00` : s); return Number.isNaN(d.getTime()) ? s : dateLabel(d); };   // 25.12 : dateLabel nimmt ein Date, die Aufgabe trägt Text ; die Frist stand leer
 const fristText = (t) => {
   const f = massgeblicheFrist(t);
-  return f ? dateLabel(f) : tt("ohne Termin");
+  return f ? tagWort(f) : tt("ohne Termin");
 };
 
 /** La pastille d'un état. Le MOT y est écrit, jamais la couleur seule. */
@@ -165,14 +165,14 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
         <div><dt>{tt("Priorität")}</dt><dd>{tt(prioInfo(t.prioritaet).label)}</dd></div>
         <div><dt>{tt("Verantwortlich")}</dt>
           <dd><TodoIc e={DROLE_IC[t.besitzerRolle] || ""} />{clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</dd></div>
-        <div><dt>{tt("Gegeben von")}</dt><dd>{clean(t.gesetztVon) || clean(t.zugewiesenVon) || tt("niemand — selbst gesetzt")}</dd></div>
+        <div><dt>{tt("Gegeben von")}</dt><dd>{(clean(t.gesetztVon) || clean(t.zugewiesenVon)) ? rolleLabel(clean(t.gesetztVon) || clean(t.zugewiesenVon)) : tt("niemand — selbst gesetzt")}</dd></div>
         <div><dt>{tt("Baustelle")}</dt><dd>{clean(t.baustelle) || tt("zu ergänzen")}</dd></div>
         <div><dt>{tt("Schicht")}</dt><dd>{clean(t.sid) || tt("zu ergänzen")}</dd></div>
       </dl>
 
       {clean(t.beschreibung)
         ? <p className="aufg-d-text schirm-lese" data-anker="aufgabe-panel-beschreibung">{clean(t.beschreibung)}</p>
-        : null}
+        : null}<AufgabeSachen t={t} />
 
       {/* LA SOURCE. Une table hors catalogue s'écrit telle quelle : l'écran
           dit qu'il ne la connaît pas au lieu de la replier sur une voisine. */}
@@ -364,7 +364,7 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
             <ol>
               {lauf.map((e, i) => (
                 <li key={`${e.ts || i}-${i}`}>
-                  <span className="aufg-v-zeit">{e.ts ? dateLabel(e.ts) : tt("ohne Datum")}</span>
+                  <span className="aufg-v-zeit">{e.ts ? tagWort(e.ts) : tt("ohne Datum")}</span>
                   <span>{tt(statusInfo(e.von).label)} → {tt(statusInfo(e.nach).label)}</span>
                   <span className="aufg-v-wer">{clean(e.wer) || clean(e.rolle) || tt("ohne Namen")}</span>
                 </li>

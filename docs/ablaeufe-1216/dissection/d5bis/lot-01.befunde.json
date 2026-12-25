@@ -556,7 +556,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Baustelle aus dem Auftrag anlegen (Akte, nach Machbarkeit).",
-    "beleg": "src/lib/ketten/neuerAuftrag.js:143"
+    "beleg": "src/lib/ketten/neuerAuftrag.js:148"
    },
    "erkennung": {
     "heute": null,
@@ -571,7 +571,7 @@
      "nr": 1,
      "geste": "ketten.baustelle_anlegen",
      "titel_de": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:150",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:155",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -602,7 +602,7 @@
      "nr": 2,
      "geste": "ketten.machbarkeit_entscheiden",
      "titel_de": "Machbarkeit pruefen und entscheiden (projektmanager)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:152",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:157",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -633,7 +633,7 @@
      "nr": 3,
      "geste": "ketten.posten_eroeffnen",
      "titel_de": "Offene Posten je Funktion eroeffnen",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:154",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:159",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -664,7 +664,7 @@
      "nr": 4,
      "geste": "ketten.material_planen",
      "titel_de": "Material planen (material)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:156",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:161",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -695,7 +695,7 @@
      "nr": 5,
      "geste": "ketten.unterkunft_pruefen",
      "titel_de": "Unterkunft pruefen (unterkunft)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:158",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:163",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -726,7 +726,7 @@
      "nr": 6,
      "geste": "ketten.einweisung_vorbereiten",
      "titel_de": "Einweisung vorbereiten",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:160",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:165",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "profil": "einsatzleiter",
      "auch": [],
@@ -2160,7 +2160,7 @@
    "id": "RW3",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen Stufe 5",
-   "beleg": "src/lib/autopilot/autopilot.js:52",
+   "beleg": "src/lib/autopilot/autopilot.js:55",
    "anschluss_de": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen."
   },
   {
@@ -2198,7 +2198,7 @@
    "id": "S2.garde_1_katalog",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:359",
+   "beleg": "src/lib/zwilling/katalog.js:360",
    "text_de": "Jeder Schritt mit Schutz paie/person/signatur/kunde/geld/unumkehrbar ist im Katalog auf Stufe 1 gedeckelt.",
    "als_regler_de": "Schutz je Art als Deckel-Regler (Standard 1, paie 0), sichtbar im Regler."
   },
@@ -2222,7 +2222,7 @@
    "id": "S5.freigabe_pflicht",
    "art": "garde_ja",
    "deckel": 3,
-   "beleg": "src/lib/ketten/kette.js:448",
+   "beleg": "src/lib/ketten/kette.js:454",
    "text_de": "Kein Ketten-Schritt ohne ausdrueckliches Ja einer Person; zurueckgezogener Schritt verlangt neues Ja (repository.js:1071).",
    "als_regler_de": "Ab Stufe 4 der Katalogzeile koennte ein System-Ja gelten; Standard = heute (Mensch)."
   },
@@ -2238,7 +2238,7 @@
    "id": "S7.lehre_nie_person",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/erfahrung/lehren.js:191",
+   "beleg": "src/lib/erfahrung/lehren.js:192",
    "text_de": "Lehre gilt nie fuer eine Person, Aktionen schreiben nie (schreibt:false).",
    "als_regler_de": "Fest; Lehre bleibt Anzeige."
   },
@@ -2270,7 +2270,7 @@
    "id": "S11.erneuerung_nur_vorschlag",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "src/lib/ketten/erneuerung.js:173",
+   "beleg": "src/lib/ketten/erneuerung.js:201",
    "text_de": "Frist-Vorschlaege oeffnen nie selbst ein Dossier (gestartet:false).",
    "als_regler_de": "Regler je Fristkette: ab Stufe 3 Dossier vorbereiten (ohne Effekt), Standard 2."
   },
@@ -2328,7 +2328,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/lib/zwilling/katalog.js:153",
+   "beleg": "src/lib/zwilling/katalog.js:154",
    "text_de": "SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn.",
    "marke": "Lohn — D-LOHN"
   }

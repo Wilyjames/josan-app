@@ -289,6 +289,7 @@ export const GEFRAGT = [
   ["chefin", "wer pennt grad im haus übungsblick", "unt-f3"],
   ["master", "wer is nächste woche noch nirgends drin", "plan-f2"],
   ["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f3"],   // MA-1 25.12 : gefragt ist der TÜV, nicht das wenig gebrauchte Auto
+ 
   ["master", "ln die seit wochen auf unterschrift warten?", "ln-f9"],
   ["master", "was hab ich noch auf meiner liste", "koo-f20"],
   ["teamleiter", "Wer hat zwischen Weihnachten und Neujahr frei?", "plan-f8"],
