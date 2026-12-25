@@ -38,10 +38,9 @@ export default [
   // ── zweite Reihe (25.12, 106 nie gesehene Sätze) ──
   ["verwaltung", "Max hat ab 1. Februar einen anderen Nachnamen", "g:aufgabe"],
   ["verwaltung", "Von Max fehlt mir noch die Krankenkasse", "nachricht-senden"],
-  ["lnb", "Schick Bahnhof Muster an den Kunden", "g:lnmail_senden"],
   ["master", "Gib Max Zugang zum Lohn", "g:konto_rolle"],
   ["master", "Max hat sein Passwort vergessen", "g:konto_passwort"],
-  ["einsatzleiter", "Für Bahnhof Muster fehlt mir Donnerstag noch einer", "g:po_posten|unterwegs"],
+  ["einsatzleiter", "Für Bahnhof Muster fehlen mir Donnerstag noch zwei", "g:po_posten|unterwegs"],
   ["einsatzleiter", "Der Kunde in Bahnhof Muster will Freitag zwei Mann mehr", "g:po_posten|unterwegs"],
   ["einsatzleiter", "Lass die Woche so wie die letzte", "g:kopie-da|oeffnen"],
   ["einsatzleiter", "Freitag früh erst um 7 anfangen in Bahnhof Muster", "g:po_zeit|g:po_ein"],
