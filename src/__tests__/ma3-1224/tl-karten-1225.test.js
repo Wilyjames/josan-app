@@ -1,0 +1,10 @@
+// MA-3 · 25.12.2026 : 45 neue Sätze des Teamleiters, blind geschrieben, für Karten, die nur mit dem genauen Satz aufgingen. « ? » : eine Frage mit Knöpfen. Alles erfunden.
+import { readFileSync } from "node:fs"; import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
+import { lies, laden, firmaSetzen, karteFertig, KARTE } from "../wily-1224/_lies1225.js";
+const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = readFileSync(new URL("./tl-karten-1225.txt", import.meta.url), "utf8").split("\n").filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
+beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
+it.each(SAETZE)("« %s » → %s", (satz, soll) => { const r = lies(satz, "teamleiter"); if (soll === "?") { expect(r.ziel).toBe("unterwegs"); return; } expect(r.ziel).toBe(soll); });
+it("die Karte trägt, was gesagt wurde, und nichts ist verdreht", async () => {
+  for (const [satz, werte] of [["die adresse von probeheim stimmt nicht, richtig ist bahnhofstraße 3 in 12345 kleinstadt", ["Probeheim Strecke", "Bahnhofstraße 3, 12345"]], ["notfallkontakt von dario: seine frau 0170 1234567", ["Dario Beispiel", "491701234567"]], ["allen vorarbeitern bescheid geben dass die sperrung verschoben ist", ["Die sperrung ist verschoben"]], ["dario hat heute neue schuhe größe 44 gekriegt", ["Schuhe größe 44", "Dario Beispiel"]]]) { const r = lies(satz, "teamleiter"), k = await karteFertig(r, satz); expect(k.wache).toBe(false); for (const w of werte) expect(k.text).toContain(w); }
+});
+it("nicht bekommen ist keine Ausgabe, eine alte Erinnerung ist keine neue", () => { for (const d of ["teamleiter", "verwaltung"]) expect(lies("dario hat den helm nicht bekommen", d).ziel).not.toBe("g:psa_ausgabe"); expect(lies("die erinnerung morgen brauch ich nicht mehr", "teamleiter").ziel).not.toBe("josan-wache"); });
