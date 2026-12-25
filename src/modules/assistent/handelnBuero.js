@@ -202,7 +202,7 @@ async function besatzungLesen(o) {
   return nachrichten(leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: eigen || standard })), { ...o, zeilen: [["Fahrt", `${anzeigeTag(tag(f))}, ${txt(f.baustelle)}`]] });
 }
 
-const PLAN_WAS = [[/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b|material|unterk[uü]nft))(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b))(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"],
+const PLAN_WAS = [[/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b|material|unterk[uü]nft))(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b))(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?!.*\bund\s+(?:plan|setz|trag|teil)\S*\s.*\b(?:ein|rein)\b)(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"],
   // Z0 24.12 (V5 §7.4.3, §7.4.4, §7.4.8) : ce que le Planungsassistent lit déjà (planenSmart/planung/saetze.js) part chez lui, au lieu de « Diese Frage kenne ich nicht ».
   [/^wie weit\b(?!.*\b(?:unterkunft|haus|bett|hotel|pension)).*\bvon\b/iu, "Entfernung zeigen"], [/^wer\b.*\b(?:am nächsten|am nähesten|in der nähe)\b/iu, "Wer am nächsten wohnt"], [/^welche\s+(?:strecken|entfernungen)\b.*\b(?:nicht berechnet|fehlen)\b/iu, "Fehlende Strecken zeigen"],
   [/^warum\b.+\bund nicht\b/iu, "Vorschlag erklären"], [/^(?:bitte\s+)?bevorzug\S*\b|^zurück auf\b/iu, "Reihenfolge der Vorschläge ändern"], [/^(?:bitte\s+)?vergleich\S*\b.*\bvarianten?\b|^(?:bitte\s+)?vergleich\S*\b.*\b(?:günstig\S*|ausgewogen|kurze wege|wenigste änderungen)\b/iu, "Varianten vergleichen"],
@@ -216,7 +216,7 @@ function planHand(s, welt) {
 }
 const planFremd = (titel, satz) => ({ titel, fehlt: [], lesart: { roh: satz }, buero: { id: "plan-fremd", satz, unklar: null, fremd: true }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
   auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: titel }], vorschau: [titel, VERLAUF] } });
-const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
+const planWas = (s) => (/\bleistungszeitr[aä]um/iu.test(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */

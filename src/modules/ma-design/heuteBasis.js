@@ -33,7 +33,7 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
     const g = alle ? Math.min(alle.geaendert || 0, offenSchichten)
       : hWoche && hWoche.stand !== "nicht_gelesen" ? Math.min(hWoche.geaendert || 0, offenSchichten) : 0;
     const geaendert = g === 1 ? tt("eine davon geändert") : g > 1 ? `${g} ${tt("davon geändert")}` : null;
-    tun.push({ id: "bestaetigen", verb: offenSchichten === 1 ? "Schicht bestätigen" : "Schichten bestätigen",
+    tun.push({ id: "bestaetigen", verb: offenSchichten === 1 ? "Schicht bestätigen" : "Schichten bestätigen", anzahl: offenSchichten,
       sub: [`${offenSchichten} ${tt("offen")}`, geaendert].filter(Boolean).join(" · "), tuer: onPlan, ...(alle ? { due: "ab heute" } : {}) });   // P001-6 : le compte (c) couvre toutes les semaines à venir — jamais « diese Woche »
   }
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(zurUnterschrift.liste) ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.UNTERSCHREIBEN) : [];

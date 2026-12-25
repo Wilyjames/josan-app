@@ -32,7 +32,7 @@ describe("avant le oui : ce que la carte montre", () => {
     expect(a.args.zeilen.map((z) => z.funktion)).toEqual(["100 SI", "150 SA", "300 SAS"]);
     for (const z of a.args.zeilen) for (const d of [0, 1, 2, 3, 4]) { expect(z.perDay[d].name).toMatch(/^Testperson \d{3}$/); expect(z.perDay[d].maId).toMatch(/^ma-\d{3}$/); }
     expect(a.args.gesehen).toBe(wocheBild(WOCHE));
-    expect(a.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Uhrzeit", "Plan", "Team"]);
+    expect(a.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Uhrzeit", "Plan", "Team", "Im Plan"]);
     expect(a.zeilen[2][1]).toBe("Mo 30.11., Di 01.12., Mi 02.12., Do 03.12., Fr 04.12.");
     expect(a.text).toBe("Baustelle X in KW 49 mit dem Team von Plan B in den Wochenplan eintragen");
     expect(a.offen.at(-1)).toMatch(/Plan senden/);

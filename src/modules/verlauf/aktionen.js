@@ -828,6 +828,7 @@ export const AKTION_LABEL = {
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
+  rueckgabe_ablehnung_zurueck: "Ablehnung der Rückgabe zurückgenommen",
   rueckgabe_freigegeben: "Rückgabe freigegeben",
   rueckzahlung_angefordert: "Rückzahlung angefordert",
   rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt", rueckzahlung_ausnahme_zurueckgenommen: "Rückzahlung: Ausnahme zurückgenommen",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)
@@ -901,7 +902,7 @@ export const AKTION_LABEL = {
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
   tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen", tankbeleg_teil_eingereicht: "Teilbeleg eingereicht", tankbeleg_teil_geprueft: "Teilbeleg geprüft", tankbeleg_teil_abgelehnt: "Teilbeleg abgelehnt",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
-  tausch_umgesetzt: "Tausch umgesetzt",
+  tausch_umgesetzt: "Tausch umgesetzt", tausch_zurueckgenommen: "Tausch zurückgenommen",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
   // 16.10.2026 · BUGS-947 / L12 (défaut 9 de L16, routé) — LE CODE QUI DIT
@@ -1379,7 +1380,7 @@ export const AKTION_LABEL = {
   // « tag_duplizieren_zurueck » : la trace nommait un autre acte.
   aenderung_uebertragen: "Änderung übertragen",
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
-  schichten_angelegt: "Schichten der Baustelle angelegt",
+  schichten_angelegt: "Schichten der Baustelle angelegt", posten_besetzt: "Offene Posten besetzt", posten_wieder_frei: "Besetzte Posten wieder freigegeben",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js

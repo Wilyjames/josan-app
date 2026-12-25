@@ -11,12 +11,13 @@ export const AUFGABE_WORT = Object.freeze({
   durch: "Durchführung eintragen", uhrzeit: "Uhrzeit eintragen", ln: "Leistungsnachweis anfordern", bericht: "Tagesbericht schreiben", pruefen: "Prüfen", beleg: "Tankbeleg anfordern", rechnung: "Rechnung schreiben", zahlung: "Nach der Zahlung fragen", zuordnung: "Kosten zuordnen", defizit: "Ursache des Defizits prüfen",
   projekt: "Auftrag oder Projekt ergänzen", adresse: "Adresse ergänzen", konto: "Zugang klären", recht: "Recht geben", lager: "Ausgabe buchen", nachricht: "Nachricht beantworten", abweichung: "Abweichung bewerten", unfall: "Unfall bearbeiten", bestand: "Material nachbestellen",
   material: "Material auf die Baustelle bringen", rueckgabe: "Rückgabe buchen", defekt: "Defektes Material entscheiden", bau: "In der App ergänzen", anders: "Ansehen und erledigen", termin: "Vor der Frist erledigen", spaet: "Meldung erledigen", offen: "Meldung bestätigen",
-  alt: "Alte Meldung erledigen", stunden: "Stunden prüfen", kenntnis: "Ansehen",
+  alt: "Alte Meldung erledigen", stunden: "Stunden prüfen", kenntnis: "Ansehen", todo: "Ansehen und erledigen",
 });
 export const wortFuer = (ursache) => AUFGABE_WORT[ursache] || "Ansehen und erledigen";
 /** « Aufgabe an die Lohnbuchhaltung » ; le service lui-même : null (il a ses propres boutons), sauf s'il n'y a que lui : la tâche se pose alors dans sa liste. */
 export function aufgabeFuer(ursache, dinge, wer) {
-  const wort = AUFGABE_WORT[ursache]; if (!wort || !dinge.length) return null; const an = dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
+  const wort = AUFGABE_WORT[ursache]; if (!wort || !dinge.length || (ursache === "todo" && dinge.every((d) => /^aufgabe:/u.test(d.id)))) return null;   // eine Aufgabe über eine Aufgabe hilft niemandem (JUMEAU-2 25.12)
+  const an = dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
   return Object.freeze({
     id: `aufgabe-${ursache}`, ursache, aufgabe: true, kurz: selbst ? "In meine Aufgaben" : hinweis ? "Hinweis" : "Aufgabe geben", haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",
     knopf: () => (selbst ? "In meine Aufgaben" : hinweis ? `Hinweis an ${DIENST[an]}` : `Aufgabe an ${DIENST[an]}`),

@@ -44,7 +44,7 @@ describe("AUD-D02-G1-003 — Pflichtangaben fehlen", () => {
   });
   it("④ la table MITARBEITER (App.jsx) porte l'alerte", () => {
     const s = quelle();
-    expect(s).toContain("<FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>");
+    expect(s).toContain("<FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!(vwFn.laedt||vwFn.lesefehler||vwFn.ohneWert)} heute={heuteIso()}/>");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });

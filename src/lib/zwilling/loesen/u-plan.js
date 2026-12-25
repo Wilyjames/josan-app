@@ -7,7 +7,7 @@ export const PLAN_LOESEN = Object.freeze({ ERINNERN: "planZusageErinnern", BESTA
   ZEIT: "planUhrzeit", SAKRA: "planSakra", SAKRA_LISTE: "planSakraListe", ZURUECK: "planLoesenZurueck", BESTAETIGT_ZURUECK: "planZusageZurueck", ERINNERT_ZURUECK: "planErinnertZurueck", WISSEN: "planZusageWissen" });
 /** Was die Tür WISSEN je Ding gelesen hat : { erinnern, eintragen, senden, ersatz } (wahr : der Weg führt zu etwas). Unbekannt : der Knopf bleibt da. */
 const WISSEN = new Map();
-export function zusageWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(id, { ...(WISSEN.get(id) || {}), ...w }); }
+export function zusageWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) if (w) WISSEN.set(id, { ...(WISSEN.get(id) || {}), ...w }); else WISSEN.delete(id); }
 const geht = (weg) => (d) => { const w = WISSEN.get(kennung(d)), x = zusageDing(d); return !!x && !(x.alle && weg !== "erinnern") && !(x.ort && weg === "ersatz") && (!w || w[weg] !== false); };
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -28,6 +28,8 @@ const zeitWort = (e) => (e && typeof e === "object" ? (txt(e.beginn) || txt(e.en
 const args = (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), namen: namen(dinge), ...(zeitWort(eingabe) ? { eingabe: zeitWort(eingabe) } : {}) });
 const schicht = (d) => { const x = planDing(d); return !!x && Number.isInteger(x.bi); }, beides = (d) => !!planDing(d);
 const n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
+/** Wen die Erinnerung wirklich erreicht : gelesen, nicht nur gezeigt. */
+const offene = (dinge) => { const l = L(dinge).map((d) => (WISSEN.get(kennung(d)) || {}).leute); return l.length && l.every(Boolean) ? new Set(l.flat()).size : 0; };
 /** « 6 Personen » : wenn die Seite sagt, wer dahintersteht ; sonst zählen die Schichten. */
 const leute = (dinge) => personenZahl(dinge) || (L(dinge).length && L(dinge).every((d) => (planDing(d) || {}).maId) ? L(dinge).length : 0);
 
@@ -36,7 +38,7 @@ const ZUSAGE = { ursache: "zusage", wissen: PLAN_LOESEN.WISSEN }, PLAN = { ursac
 export const LOESUNGEN = Object.freeze([
   // --- Zusage fehlt
   { ...ZUSAGE, recht: null, id: "zusage-erinnern", passt: geht("erinnern"), haupt: true, einzeln: true, porte: PLAN_LOESEN.ERINNERN, args,
-    knopf: (n, dinge) => n1(n, "Jetzt erinnern", (z) => (leute(dinge) ? `${viele(leute(dinge), "Person", "Personen")} jetzt erinnern` : `Bei ${z} Schichten erinnern`)),
+    knopf: (n, dinge) => { const p = offene(dinge); return p > 1 || (p && n > 1) ? `${viele(p, "Person", "Personen")} jetzt erinnern` : n1(n, "Jetzt erinnern", (z) => (leute(dinge) ? `${viele(leute(dinge), "Person", "Personen")} jetzt erinnern` : `Bei ${z} Schichten erinnern`)); },
     wirkung: (n) => `Jede Person ohne Zusage bekommt eine Erinnerung in die App.${n > 1 ? " Wer mehrere Schichten offen hat, bekommt eine einzige, die alle nennt." : ""}` },
   // der Plan ist noch nicht gesendet : erst dann kann jemand zusagen ; nur, wo die Tür das gelesen hat
   { ...ZUSAGE, recht: ["plan"], id: "zusage-plan-senden", passt: (d) => !!zusageDing(d) && !zusageDing(d).alle && (WISSEN.get(kennung(d)) || {}).senden === true, haupt: false, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,

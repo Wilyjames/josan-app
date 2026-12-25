@@ -12,8 +12,8 @@ export default function LerntFrage({ paar, ja, nein }) {
       {DANACH[paar.stand] ? <p>{tt(DANACH[paar.stand])}</p> : <>
         <p>{tt("Meintest du das auch mit")} „{paar.erst}“?</p>
         <div className="ja-gesten">
-          <button type="button" className="ja-btn" data-anker="assistent.lernt.ja" disabled={paar.stand === "laeuft"} onClick={ja}>{tt("Ja, merk dir das")}</button>
-          <button type="button" className="ja-btn" data-anker="assistent.lernt.nein" disabled={paar.stand === "laeuft"} onClick={nein}>{tt("Nein")}</button>
+          <button type="button" className="ja-btn" data-anker="assistent.lernt.ja" disabled={paar.stand === "laeuft"} title={paar.stand === "laeuft" ? tt("Wird gespeichert") : ""} onClick={ja}>{tt("Ja, merk dir das")}</button>
+          <button type="button" className="ja-btn" data-anker="assistent.lernt.nein" disabled={paar.stand === "laeuft"} title={paar.stand === "laeuft" ? tt("Wird gespeichert") : ""} onClick={nein}>{tt("Nein")}</button>
         </div></>}
     </div>
   );

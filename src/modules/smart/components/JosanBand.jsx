@@ -29,7 +29,7 @@
 import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js"; import { useGesehen } from "../useBandMessung.js"; import { useLesenUnterwegs } from "../../../lib/lesenUnterwegs.js";
 import "../bandRuhig1224.css"; import "../loesen1224.css"; import "../kartenRuhig1224.css"; import "../listenRuhig1224.css"; import "../../unterkunft/hausRuhig1224.css"; import "../../antraege/personalRuhig1224.css"; import "../arbeitRuhig1224.css"; import "../../statistik/geldRuhig1224.css"; import "../../koordination/koordRuhig1224.css"; import "../../material/restRuhig1225.css"; import "../schirm1225.css"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
-import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
+import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx"; import { useLoest } from "../../../components/loesen/useLoest.js";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
 /** L'emblème de la couche : un « W » (Wily) dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
@@ -47,11 +47,18 @@ export function JosanMarke({ gross = false }) {
 /** UNE PHRASE DE JOSAN, exportée : la bande et la Lage la rendent de la même
  *  façon. Sans `offen`/`onWarum` (la Lage), elle tient son « Warum » seule. */
 export function JosanSatz({ s, onGehZu = null, onSpaeter = null, onDossier = null }) {
-  const [offen, setOffen] = useState(false);
-  return <Satz s={s} offen={offen} onWarum={() => setOffen((o) => !o)} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />;
+  const [offen, setOffen] = useState(false), Z = useLoest(), lage = Z.von(s);
+  return <Satz s={s} lage={lage} onErledigt={Z.merken(s, lage, 0)} offen={offen} onWarum={() => setOffen((o) => !o)} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />;
 }
 
-function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
+/** 25.12.2026 · « Der Zwilling löst » (zwilling:loest_alles_1224) : ein kleiner Knopf an der Stelle des Knopfes von heute ; ohne eigene Lösung bleibt der von heute. */
+const Loest = ({ lage: l, klein = false, heute = null, onErledigt }) => (l ? <l.Loesungen ursache={l.ursache} dinge={l.dinge} klein={klein} sonst={heute} neben={klein ? null : heute} onErledigt={onErledigt} /> : heute);
+
+function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null, lage = null, onErledigt = null }) {
+  const heute = onGehZu && s.aktion && s.aktion.view
+    ? <button type="button" className="jd-g jd-g-tun" data-anker="josan-erledigen"
+      onClick={() => onGehZu(s.aktion, s)}>{tt(s.geste || "Erledigen")}</button>
+    : null;
   const d = dimension(s.dimension);
   const namen = s.namen.map((n) => anzeigeTag(n)).filter((n) => !String(tt(s.text)).includes(n));   // 23.12 : une date déjà dans la phrase ne se répète pas
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
@@ -70,16 +77,14 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
       <div className={"jd-gesten" + (s.geste ? " lgn-gesten" : "")}>
         <button type="button" className="jd-g" data-anker="josan-warum" aria-expanded={offen}
           onClick={() => onWarum(offen ? null : s.id)}>{tt("Warum?")}</button>
-        {onGehZu && s.aktion && s.aktion.view
-          ? <button type="button" className="jd-g jd-g-tun" data-anker="josan-erledigen"
-            onClick={() => onGehZu(s.aktion, s)}>{tt(s.geste || "Erledigen")}</button>
-          : null}
+        {lage && offen ? null : <Loest lage={lage} klein heute={heute} onErledigt={onErledigt} />}
         {onSpaeter
           ? <button type="button" className="jd-g" data-anker="josan-spaeter"
             onClick={() => onSpaeter(s)}>{tt("Später")}</button>
           : null}
       </div>
-      {s.eintrag ? <JosanTat e={s.eintrag} klasse="jd-g" /> : null}{/* S5, 24.12 : Josan erledigt den nächsten Schritt gleich hier */}
+      {lage && offen ? <Loest lage={lage} heute={heute} onErledigt={onErledigt} /> : null}
+      {s.eintrag && !(lage && lage.echt && !offen) ? <JosanTat e={s.eintrag} klasse="jd-g" /> : null}{/* S5, 24.12 : Josan erledigt den nächsten Schritt gleich hier */}
       {offen
         ? <div className="jd-warum" data-anker="josan-warum-text">
           {warumErstesAn() ? <BandWarumKette s={s} /> : s.ursache ? <p>{tt(s.ursache)}</p> : null}
@@ -103,6 +108,9 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   );
 }
 
+/** Die eine Zeile der Bande und, rechts daneben, der kleine Knopf ; ohne eigene Lösung nur die Zeile, wie heute. */
+const Reihe = ({ lage, onErledigt, children }) => (lage && lage.echt ? <div className="jd-loes" data-anker="josan-band-loest">{children}<Loest lage={lage} klein onErledigt={onErledigt} /></div> : children);
+
 /** « Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. » avec le compte et la porte. */
 function Anderswo({ zahl, unterwegs, onLage }) {
   return (
@@ -123,7 +131,7 @@ function Anderswo({ zahl, unterwegs, onLage }) {
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
 export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false, anfangsAuf = false, onGesehen = null }) {
-  const unterwegs = useLesenUnterwegs(); const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
+  const unterwegs = useLesenUnterwegs(); const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(), Z = useLoest(!!onLage);   /* nur im Büro : die Bande der Mitarbeiter-App hat keine Lage */ // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
   // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : `kompakt` = auf dem
   // Plan-Reiter des Mitarbeiters EINE dezente Zeile unter der Schichtkarte.
   // Antippen klappt die ganze Bande auf (Warum?, Erledigen) : nichts entfernt.
@@ -143,19 +151,19 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
     );
   }
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
-    const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
+    const s0 = b.gelesen ? Z.mit(b.saetze)[0] : null, lage = Z.von(s0); const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Wily hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)).filter((n) => !text.includes(n)) : [];
     const woanders = !!(s0 && s0.anderswo && onLage);   // 24.12 (ordre du Chef « tu me les remets ») : rien ici, mais quelque chose dans la Lage → le titre, la phrase et « Lage öffnen » du 22.12. sont de nouveau visibles, sans clic
     return (
       <section ref={gesehenRef} className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Wily denkt mit")}>
         {woanders ? <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Wily denkt mit")}</b></div> : null}
-        <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
+        <Reihe lage={lage} onErledigt={Z.merken(s0, lage, 0)}><button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           {woanders ? null : <JosanMarke />}<span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{(s0.kurz || arten.slice(0, 1)).join(" · ")}</span> : null}
           {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
           <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
-        </button>
+        </button></Reihe>
         {woanders ? <Anderswo zahl={b.anderswo} unterwegs={unterwegs} onLage={onLage} /> : null}
       </section>
     );
@@ -180,10 +188,10 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
       </div>
       {b.saetze.length
         ? <ul className="jd-liste" ref={listeRef}>
-          {b.saetze.map((s) => (
-            <Satz key={s.id} s={s} offen={offen === s.id} onWarum={setOffen}
+          {Z.mit(b.saetze).map((s, i) => { const lage = Z.von(s); return (
+            <Satz key={s.id} s={s} lage={lage} onErledigt={Z.merken(s, lage, i)} offen={offen === s.id} onWarum={setOffen}
               onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />
-          ))}
+          ); })}
         </ul>
         : null}
       {b.grund === BEIFAHRER_GRUND.ANDERSWO && onLage

@@ -54,7 +54,7 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   const D = { darf: true, jePerson: !!siehtLohnJePerson(profil), monat: m, sd, abschluss, antraege: antr, freigaben: freigaben && !leseFehlerFuer("state:lohnfreigabe") ? freigaben : null,
     exporte: exporte && !leseFehlerFuer("state:lohnexporte") ? exporte : null, abrechnungen: sicher("state:lohn", abrechnungen || []), konditionen: konditionen || null, ...(auszahlungen !== undefined ? { auszahlungen } : {}),
     klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
-    vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
+    vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && ["beantragt", "pruefung"].includes(a.status)), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
     kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen" && (!l.monat || l.monat <= m)), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
     sperren: null, ungeprueft: null, res: null, zeilen: null, anomalien: null, blocker: null, planFehlt: "", planFrueher: "", pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
   // une semaine du plan pas lue (planUngelesen.js, la même question que l'écran Lohn) : dans le mois, il serait trop petit → rien n'est calculé ; avant, l'AZK et l'Ausgleich peuvent être faux → rien n'est « prêt »
