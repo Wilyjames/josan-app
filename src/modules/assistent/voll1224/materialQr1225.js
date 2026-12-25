@@ -4,7 +4,7 @@
 //  Jede Tür ist die des Bildschirms und prüft das Recht. Die Sätze kommen fertig aus materialWort1225.js.
 // ============================================================
 import { txt, klein, nein, maVon, orteIm, RUECKNAHME, rufNeu } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
-import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js"; import { euro } from "./geldHilfe.js"; import { lage } from "./rsMaterial.js";
+import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js"; import { euro } from "./geldHilfe.js";
 
 const repo = async () => (await import("../../material/repository.js")).materialRepository, qrRepo = async () => (await import("../../material/baustellenQr.js")).baustellenQrRepository, logik = () => import("../../material/logic.js"), qrLogik = () => import("../../material/baustellenQrLogik.js"), abzug = () => import("../../material/verlustLohnabzug1224.js");
 const zahl = (n) => String(n).replace(".", ","), nur = (x) => txt(txt(x).replace(/\s*\([^)]*\)\s*$/u, "")) || txt(x), R = (p) => ({ rolle: p.profil, schreibRechte: p.schreibRechte });
