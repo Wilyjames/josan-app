@@ -5,7 +5,7 @@ import { torLaden } from './woche.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
 import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
 import { planGeoeffnetAn } from '../../../ma-design/planGeoeffnet1224.js'
-import { planBedarfAn } from '../../../projektierung/planBedarf1225.js'
+import { bedarfOffen, planBedarfAn } from '../../../projektierung/planBedarf1225.js'
 /** Ce que « alles lesen » n'ouvre pas : sans le droit de la personne, aucune demande, et l'état dit « zu ». */
 const NUR_MIT = { checkin: REGEL.PLAN_SCHREIBEN, berichte: REGEL.TAGESBERICHT_KURZ }
 const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
@@ -45,6 +45,7 @@ export const teil = {
       K.sb.auth && K.sb.auth.getSession ? K.sb.auth.getSession().then((r) => { wert.ich = (((r.data || {}).session || {}).user || {}).id || '' }, () => {}) : null)
     await Promise.all(los)
     // das Lager nur, wenn ein Sicherungsplan Material verlangt ; nicht gelesen: dann steht dort nichts
+    const imPlan = { weeks: K.IQ.weeks || [], heute: K.heute }; if (stand.plaene === 'da' && bedarfOffen(wert.plaene, imPlan).length) try { wert.plaene = await (await import('../../../projektierung/repository.js')).bedarfNachlesen(wert.plaene, imPlan) } catch { /* diese Pläne nennen dann keinen Bedarf */ }
     if (stand.plaene === 'da' && (Array.isArray(wert.plaene) ? wert.plaene : []).some((p) => p && p.bedarf) && planBedarfAn() && sichtVon(rechte, 'state:material') !== 'zu') try { const r = await sGetStand('state:material', null); if (!r.gefallen && r.wert && Array.isArray(r.wert.inventar)) wert.lager = r.wert } catch { /* siehe oben */ }
     const N = wert.notation || {}, start = notationRegelnMitStandard(N.regeln).startwert, ev = Array.isArray(N.bewertungEreignisse) ? N.bewertungEreignisse : [], ma = [...new Set(ev.map((x) => x && x.mitarbeiterId).filter(Boolean))]
     const ko = wert.koordination || {}, wort = (r) => R.DROLE_LABEL[r] || ''

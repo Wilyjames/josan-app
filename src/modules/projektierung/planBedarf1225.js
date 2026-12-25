@@ -33,3 +33,8 @@ export function planBedarf({ eintrag, weeks, lager, heute }) {
   const abgleich = lagerAbgleich(liste, lager, { weeks }), meldung = lagerMeldung(abgleich, liste, { weeks }), offen = new Map(); for (const z of meldung.zeilen) if (!offen.has(z.schluessel)) offen.set(z.schluessel, z.zeile.name);
   return { schichten, abgleich, meldung, offen: [...offen.values()], orte: [...new Set(schichten.map((s) => txt(L(L(weeks[s.wi].blocks)[s.bi].titles)[s.tag]) || txt(s.baustelle)).filter(Boolean))] };
 }
+/** Welche Zeilen noch keinen Bedarf tragen und im Wochenplan ab heute genannt sind (repository.js bedarfNachlesen). */
+export function bedarfOffen(eintraege, { weeks, heute }) {
+  if (!planBedarfAn()) return [];
+  return L(eintraege).filter((e) => e && !("bedarf" in e) && !e.beispiel && txt(e.id) && txt(e.nummer) && schichtenZumPlan(L(weeks), { nummer: e.nummer }).schichten.some((s) => isoDay(dayDate(weeks[s.wi].monday, s.tag)) >= heute)).slice(0, 12);
+}

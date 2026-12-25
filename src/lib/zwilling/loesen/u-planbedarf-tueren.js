@@ -10,7 +10,7 @@ const UNGELESEN = "Der Plan ist gerade nicht gelesen. Es wurde nichts geändert.
 
 /** Was die Türen lesen und schreiben (Bänke : eigene, nie die echte Datenbank). */
 export const PB_HAUS = Object.freeze({
-  async index() { const l = await (await import("../../../modules/projektierung/repository.js")).projektierungRepository.auflisten(); return Array.isArray(l) ? l : L(l && l.eintraege); },
+  async index(plan) { const P = await import("../../../modules/projektierung/repository.js"), l = await P.projektierungRepository.auflisten(); return P.bedarfNachlesen(Array.isArray(l) ? l : L(l && l.eintraege), plan); },
   async lager() { return (await import("./u-ressourcen-tueren.js")).RS_HAUS.lesen("rsMaterial"); },
   async rechnen(a) { return (await import("../../../modules/projektierung/planBedarf1225.js")).planBedarf(a); },
   async tueren() { return (await import("./u-ressourcen-tueren.js")).RS_HAUS.wily(); },
@@ -20,7 +20,7 @@ export const PB_HAUS = Object.freeze({
 const planHaus = (H) => { const h = H.haus() || {}, welt = typeof h.welt === "function" ? h.welt() : h.welt || {}; return { tueren: h.tueren || {}, weeks: ((welt || {}).data || {}).weeks || null }; };
 /** Je Ding { eintrag, b } oder { grund } ; frisch gelesen. */
 async function lage(dinge, wer, H) {
-  const { weeks, tueren } = planHaus(H); if (!Array.isArray(weeks)) return null; const [index, lager] = await Promise.all([H.index(), H.lager().catch(() => null)]), heute = berlinTag(wer.jetzt), je = new Map();
+  const { weeks, tueren } = planHaus(H); if (!Array.isArray(weeks)) return null; const heute = berlinTag(wer.jetzt), je = new Map(), [index, lager] = await Promise.all([H.index({ weeks, heute }), H.lager().catch(() => null)]);
   for (const id of L(dinge)) { const m = PLANBEDARF.exec(id), eintrag = m && index.find((x) => x && txt(x.id) === m[1]), b = eintrag ? await H.rechnen({ eintrag, weeks, lager, heute }) : null; je.set(id, b ? { eintrag, b } : { grund: WEG }); }
   return { je, weeks, tueren, lager, heute };
 }

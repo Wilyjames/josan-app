@@ -7,7 +7,7 @@ import { ordreSchreiben, ordreZuruecknehmen } from "../../../assistent/planOrdre
 import { siplaModell } from "../../../../modules/projektierung/siplaModell.js";
 import { schulfall } from "../../../../modules/projektierung/__tests__/siplaFixture.js";
 import { dossierAnlegen } from "../../../../modules/projektierung/dossier.js";
-import { projektierungRepository } from "../../../../modules/projektierung/repository.js";
+import { bedarfNachlesen, projektierungRepository } from "../../../../modules/projektierung/repository.js";
 import { planBedarf } from "../../../../modules/projektierung/planBedarf1225.js";
 import { anschlussBauen } from "../../../../modules/planspielFassung/direkt/anschluss/dinge.js";
 import { PB_TUER as T, planbedarfWissenSetzen } from "../u-planbedarf.js";
@@ -51,5 +51,9 @@ describe("Material laut Sicherungsplan", () => {
     const t = await D[T.BESTELLEN]({ dinge: [ID] }, WER); expect(t.getan).toEqual([ID]); expect(x.todos[0]).toMatchObject({ besitzerRolle: "material", zugewiesenVon: "chefin" }); expect(t.zurueck).toEqual({ porte: "aufgabeZurueck", args: { id: "t1", dinge: [ID] } });
   });
   it("bestellen nennt auch, was das Lager gar nicht führt, und sagt es", async () => { await ablegen(); const x = haus({ lager: async () => ({ inventar: [LAGER.inventar[2]], bewegungen: [], miete: [] }) }), D = planbedarfTueren(x.H); expect((await D[T.BESTELLEN]({ dinge: [ID] }, WER)).getan).toEqual([ID]); expect(`${x.todos[0].titel} ${x.todos[0].beschreibung}`).toMatch(/\d+ × .+ \(führt das Lager noch nicht\) für Musterstadt Nord, bis /u); });
+  it("ein Plan von gestern, ohne Bedarf in der Liste : er wird aus dem Dossier gelesen, geschrieben wird nichts ; ohne Schicht im Plan liest niemand", async () => {
+    an = false; await ablegen(); an = true; const alt = [await eintrag()], davor = JSON.stringify(MEM); expect("bedarf" in alt[0]).toBe(false); const [neu] = await bedarfNachlesen(alt, { weeks, heute: TAG }); expect(neu.bedarf.p.length).toBeGreaterThan(1); expect(JSON.stringify(MEM)).toBe(davor);
+    expect(await bedarfNachlesen(alt, { weeks: [], heute: TAG })).toBe(alt); expect(await bedarfNachlesen(alt, { weeks, heute: "2026-04-01" })).toBe(alt); an = false; expect(await bedarfNachlesen(alt, { weeks, heute: TAG })).toBe(alt);
+  });
   it("Lager oder Plan nicht gelesen : nichts geschieht, der Satz sagt es", async () => { await ablegen(); const D = planbedarfTueren(haus({ lager: async () => { throw new Error("weg"); } }).H); for (const t of [T.PLAN, T.LAGER, T.BESTELLEN]) expect((await D[t]({ dinge: [ID] }, WER)).text).toBe("Das Lager ist gerade nicht gelesen. Es wurde nichts geändert."); expect(matZahl()).toEqual([0, 0]); expect((await planbedarfTueren(haus({ haus: () => null }).H)[T.PLAN]({ dinge: [ID] }, WER)).getan).toEqual([]); });
 });

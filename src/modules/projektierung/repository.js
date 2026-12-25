@@ -72,7 +72,7 @@
 //
 //  Banc : src/modules/projektierung/__tests__/repository.test.js
 // ============================================================
-import { bedarfKurz, planBedarfAn } from "./planBedarf1225.js";
+import { bedarfKurz, bedarfOffen, planBedarfAn } from "./planBedarf1225.js";
 import { sGet, sSet, sGetPraefix, frischGelesen, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -194,13 +194,19 @@ const eintragVon = (h, haus = null) => {
     planer: person(d.planer), pruefer: person(d.pruefer),
     revision: h.revision, gespeichert: h.gespeichert,
     ...angaben, geltung: g, inKraft: kopfZeit(kopf.inKraft), ausserKraft: kopfZeit(kopf.ausserKraft),
-    ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}), ...(bedarf ? { bedarf } : {}),   // der Materialbedarf für den Digitalen Zwilling (planBedarf1225.js)
+    ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}), ...(haus ? { bedarf } : {}),   // der Materialbedarf für den Digitalen Zwilling (planBedarf1225.js) ; null : gerechnet, nichts zu melden
     ...(istObjekt(d.pruefPerson) && typeof d.pruefPerson.konto === "string" ? { pruefPerson: { konto: d.pruefPerson.konto } } : {}),   // F3 C19 : l'adresse de la cloche « pruefung » (jamais un nom)
   };
 };
 
 /** Die Regeln des Hauses für den Materialbedarf ; `null` : Schalter aus, dann rechnet niemand. */
 const hausFuerBedarf = async () => { if (!planBedarfAn()) return null; try { const { wert } = await lesen(PROJEKTIERUNG_REGELWERK_KEY); return istRegelwerk(wert) ? wert.werte : {}; } catch { return {}; } };
+/** Zeilen von vor dem 25.12. tragen noch keinen Bedarf : Für die Pläne, die der Wochenplan ab heute nennt, wird er aus dem Dossier gerechnet. Nur gelesen, nichts geschrieben ; ein nicht gelesenes Dossier bleibt, wie es ist. */
+export async function bedarfNachlesen(eintraege, { weeks, heute }) {
+  const offen = bedarfOffen(eintraege, { weeks, heute }); if (!offen.length) return eintraege; const haus = await hausFuerBedarf(); if (!haus) return eintraege;
+  const je = new Map(await Promise.all(offen.map(async (e) => { try { const { wert } = await lesen(dossierKey(e.id)); return [e.id, istHuelle(wert, e.id) ? eintragVon(wert, haus).bedarf : undefined]; } catch { return [e.id, undefined]; } })));
+  return eintraege.map((e) => (e && je.get(e.id) !== undefined ? { ...e, bedarf: je.get(e.id) } : e));
+}
 const istEintrag = (e) => istObjekt(e) && dossierIdGueltig(e.id);
 const indexAus = (wert) => (Array.isArray(wert) ? wert.filter(istEintrag) : []);
 const sortiert = (eintraege) => [...eintraege].sort((a, b) => {
