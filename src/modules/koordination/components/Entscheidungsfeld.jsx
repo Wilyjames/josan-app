@@ -42,7 +42,7 @@
 //  encore dans cette base.
 // ============================================================
 import { useCallback, useInsertionEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion, zustandNachGeste } from "../../zwillingZustand/zustand.js"; import { fileUnterwegs } from "../../../lib/entscheidungen.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./entscheidungsfeld1225.css"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js"; import { folgeVon, fristWorte, regelFuerKarte, titelJetzt, woherWorte } from "../../../lib/entscheidungKlar.js";

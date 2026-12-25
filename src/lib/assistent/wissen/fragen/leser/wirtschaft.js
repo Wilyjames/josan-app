@@ -83,11 +83,14 @@ export const summe = (m) => runden([...m.values()].reduce((s, n) => s + n, 0));
 const veraendert = (d) => (d > 0 ? `${euro(d)} mehr` : d < 0 ? `${euro(-d)} weniger` : "gleich viel");
 export const OHNE_LOHN = "Löhne sind hier nicht dabei.";
 
+const EINE_ART = [[/verwaltung|büro/iu, "verwaltung"], [/leasing/iu, "leasing"], [/fremdleistung/iu, "fremdleistung"], [/verpflegung/iu, "verpflegung"], [/ausbildung/iu, "ausbildung"], [/versicherung/iu, "steuern"]];
 /** Les coûts d'UN mois, par sorte ; « Fahrtkosten » : la part Kraftstoff, et ce que l'app ne compte pas est dit. */
 export function monatsKostenAntwort(x) {
   const mk = x.f.zeit.monat, wort = monatWort(mk), m = monatKosten(x, mk, allEinsaetze({ weeks: x.weeks })), laeuft = mk >= x.heute.slice(0, 7) ? ` ${wort} ist noch nicht vorbei.` : "";
   if (/fahrt|reise/i.test(x.f.text)) return satz(m.get("kraftstoff") ? `${wort}: ${euro(m.get("kraftstoff"))} für Kraftstoff.` : `${wort}: Es ist kein Kraftstoff ausgezahlt.`, [], { ziel: KOSTEN, grenze: `Fahrtkosten als eine Zahl führt die App nicht. Die Kosten der Fahrzeuge stehen im Fuhrpark, dieser Betrag ist nur der Kraftstoff.${laeuft}` });
   if (!m.size) return satz(`Für ${wort} sind keine Kosten erfasst.`, [], { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
+  const eine = EINE_ART.find(([re]) => re.test(txt(x.f.roh || x.f.text)));   // S1 25.12 : « Kosten der Verwaltung » nannte alle Kosten
+  if (eine) return satz(m.get(eine[1]) ? `${wort}: ${euro(m.get(eine[1]))} für ${kat(eine[1])}.` : `${wort}: Für ${kat(eine[1])} sind keine Kosten erfasst.`, [], { ziel: KOSTEN, grenze: `Alle Kosten zusammen: ${euro(summe(m))}. ${OHNE_LOHN}${laeuft}` });
   const G = [...m].sort((a, b) => b[1] - a[1]);
   return satz(/größt/i.test(x.f.text) ? `${wort}: Am meisten kostet ${kat(G[0][0])}, ${euro(G[0][1])} von ${euro(summe(m))}.` : `${wort}: ${euro(summe(m))} Kosten.`, G.map(([k, n]) => ({ text: `${kat(k)}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze: `${OHNE_LOHN}${laeuft}` });
 }
@@ -174,6 +177,7 @@ export const WIRTSCHAFT = {
       if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: MONAT });
       const fkt = (/\b(?:funktion|als) (\d{3})\b/i.exec(txt(x.f.roh || x.f.text)) || /\b(\d{3}) (?:SAS|SA|SI|BÜP|HELFER|HiBa|MO)\b/.exec(txt(x.f.roh)) || [])[1] || (/\bsas\b/i.test(txt(x.f.roh)) ? "300" : ""), mitF = fkt ? ` (Funktion ${fkt})` : "";   // S1 25.12 : « Stunden SAS bei Kunde Zwei » waren alle Funktionen
       const l = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde)) && (!fkt || txt(e.funktion).startsWith(fkt)));
+      const fremd = x.f.kunde ? "" : (/\b(infrago|fwd|fsg)\b/iu.exec(txt(x.f.roh || x.f.text)) || [])[1] || "", heissen = fremd ? einmal(schichtenIn(x, z).map((e) => txt(e.kunde)).filter((k) => klein(k).includes(klein(fremd)))) : []; if (heissen.length === 1) x = { ...x, f: { ...x.f, kunde: heissen[0] } }; else if (fremd && !heissen.length) return satz(`${z.wort}: Zu ${/infrago/iu.test(fremd) ? "InfraGo" : fremd.toUpperCase() === "FWD" ? "Fwd" : fremd} steht keine Schicht im Plan.`, [], { ziel: MONAT, grenze: "Der Kunde einer Schicht kommt aus den Projekten und dem Wochenplan. Dort steht dieser Name nicht." });   // S1 25.12 : sonst kamen die Stunden aller Kunden
       const satzWort = ` ${flachWorte(x.f.roh || x.f.text)} `, ZK = einmal(schichtenIn(x, z).map((e) => txt(e.kunde)).filter((k) => k && satzWort.includes(` ${flachWorte(k)} `)));
       if (ZK.length > 1) { const S = ZK.map((k) => ({ k, h: schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && txt(e.kunde) === k).reduce((s, e) => s + (Number(e.net) || 0), 0) })).sort((a, b) => b.h - a.h); return satz(`${z.wort}: ${S.map((e) => `${e.k} ${stunden(e.h)}`).join(", ")}.`, [], { ziel: MONAT, grenze: `Das sind die Stunden aus dem Wochenplan, Pausen abgezogen${z.bis > x.heute ? ", geplante Schichten zählen mit" : ""}.` }); }   // S1 24.12 : zwei Kunden nebeneinander
       const wer = x.f.kunde || x.f.auftrag || x.f.baustelle, min = (xs) => xs.reduce((s, e) => s + (Number(e.net) || 0), 0), je = (xs, von) => { const m = new Map(); for (const e of xs) { const k = von(e); m.set(k, [...(m.get(k) || []), e]); } return [...m].sort((a, b) => min(b[1]) - min(a[1])); };

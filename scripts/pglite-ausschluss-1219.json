@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1951,
+ "anzahl": 1953,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1157,6 +1157,7 @@
   "src/__tests__/smart-srv/josan-rueckmeldung-pglite.test.js",
   "src/__tests__/smart-srv/smart-ki-setzen-pglite.test.js",
   "src/__tests__/smart-srv/staffelstab-lage-pglite.test.js",
+  "src/__tests__/smart-srv/zwilling-geprueft-1225-pglite.test.js",
   "src/__tests__/sonder-aufgabe-geben-pglite.test.js",
   "src/__tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.js",
   "src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js",
@@ -1544,6 +1545,7 @@
   "src/__tests__/zwilling-nacht-1224/ersatz-server-pglite.test.js",
   "src/__tests__/zwilling-nacht-1224/frist-minute-pglite.test.js",
   "src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js",
+  "src/__tests__/zwilling-nacht-1224/nacht-woche-pglite.test.js",
   "src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js",
   "src/__tests__/zwilling-nacht-1224/testdaten-ersatz-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js",

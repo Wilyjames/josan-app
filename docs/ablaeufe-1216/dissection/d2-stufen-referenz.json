@@ -257,7 +257,7 @@
    },
    {
     "lot": "ln2",
-    "text": "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:127, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung »."
+    "text": "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:132, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung »."
    },
    {
     "lot": "ln2",

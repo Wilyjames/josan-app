@@ -13,7 +13,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
-import { LN_ZONEN, SEG_ZONE, LN_SEGS_HEUTE, LN_SEGS_NEU, LN_NEU_LABEL, segAn, LN_ZONE_START, zoneVonSeg, zoneSegs, zoneStartSeg, kopfZahlen, zuPruefenFile,
+import { LN_ZONEN, SEG_ZONE, LN_SEGS_HEUTE, LN_SEGS_NEU, LN_NEU_LABEL, segAn, zielSeg, LN_ZONE_START, zoneVonSeg, zoneSegs, zoneStartSeg, kopfZahlen, zuPruefenFile,
   dateiIds, belegIds, nachBaustelle, lnStrukturAn, lnStrukturSetzen, LN_STRUKTUR_SCHALTER } from "../lnStruktur.js";
 import { lnZielReiter } from "../lnBereiche.js";
 import { lmvQuelle } from "./_ln-struktur-a.js";
@@ -23,9 +23,9 @@ const lies = (f) => readFileSync(join(process.cwd(), f), "utf8");
 afterEach(() => lnStrukturSetzen(null));
 
 describe("① chaque onglet d'aujourd'hui a une zone", () => {
-  it("les cinq zones, dans l'ordre ; Zu prüfen d'abord", () => {
-    expect(LN_ZONEN.map((z) => z.id)).toEqual(["pruefen", "fehlend", "abrechnung", "woche", "archiv"]);
-    expect(LN_ZONEN.map((z) => z.titel)).toEqual(["Zu prüfen", "Fehlend", "Abrechnung", "Woche", "Archiv"]);
+  it("les six zones, dans l'ordre ; Zu prüfen d'abord", () => {
+    expect(LN_ZONEN.map((z) => z.id)).toEqual(["pruefen", "ausgabe", "fehlend", "abrechnung", "woche", "archiv"]);   // 25.12.2026 (Chef) : « Ausgabe · Rückgabe » de nouveau une entrée
+    expect(LN_ZONEN.map((z) => z.titel)).toEqual(["Zu prüfen", "Ausgabe · Rückgabe", "Fehlend", "Abrechnung", "Woche", "Archiv"]);
     expect(LN_ZONE_START).toBe("pruefen");
   });
   it("les onglets lus dans le code de la vue = l'inventaire ; chacun a exactement UNE zone", () => {
@@ -35,10 +35,12 @@ describe("① chaque onglet d'aujourd'hui a une zone", () => {
     expect(Object.keys(SEG_ZONE).sort()).toEqual([...LN_SEGS_HEUTE, ...LN_SEGS_NEU].sort());
     const vu = LN_ZONEN.flatMap((z) => z.segs);
     expect(vu.length).toBe(new Set(vu).size);   // aucun sous-onglet dans deux zones
-    // chaque onglet d'hier a un sous-onglet sous AN, qui existe dans une zone ; seuls « offen » et « zeitraum » changent de nom
+    // chaque onglet d'hier a un sous-onglet sous AN, qui existe dans une zone ; depuis le 25.12. TOUS gardent leur nom (« Nach Tag » et « Ohne LN » sont revenus)
     for (const s of LN_SEGS_HEUTE) expect(vu, s).toContain(segAn(s));
-    expect(LN_SEGS_HEUTE.filter((s) => segAn(s) !== s)).toEqual(["zeitraum", "offen"]);
-    expect([segAn("offen"), segAn("zeitraum"), segAn("postfach"), segAn("x")]).toEqual(["pruefen", "fehlend", "postfach", "pruefen"]);
+    expect(LN_SEGS_HEUTE.filter((s) => segAn(s) !== s)).toEqual([]);
+    expect([segAn("offen"), segAn("zeitraum"), segAn("postfach"), segAn("x")]).toEqual(["offen", "zeitraum", "postfach", "pruefen"]);
+    expect([zielSeg("offen"), zielSeg("zeitraum"), zielSeg("postfach"), zielSeg("x")]).toEqual(["pruefen", "fehlend", "postfach", "pruefen"]);   // un LIEN ouvre toujours la file neuve
+    expect([zoneSegs("pruefen"), zoneSegs("ausgabe"), zoneSegs("fehlend"), zoneSegs("woche")]).toEqual([["pruefen", "offen", "projekte"], ["ar"], ["fehlend", "zeitraum"], ["praesenz", "lnw"]]);
     expect(Object.keys(LN_NEU_LABEL).sort()).toEqual([...LN_SEGS_NEU].sort());
   });
   it("les cibles de lien d'aujourd'hui mènent à une zone : lnZielReiter, la recherche, LnKopf", () => {
@@ -66,13 +68,13 @@ describe("① chaque onglet d'aujourd'hui a une zone", () => {
 describe("② la tête : quatre chiffres", () => {
   it("sur les compteurs de la vue ; la file prime pour Zu prüfen ; rien de négatif ni de texte", () => {
     const k = kopfZahlen({ bilanz: { zuPruefen: 9, ohneRe: 2, komplett: 3, gesamt: 7 }, boxBilanz: { ohneLn: 4 },
-      rgBilanz: { vorschlag: 1, manuell: 1 }, pruefenAnzahl: 5 });
-    expect(k).toEqual({ pruefen: 5, pruefenMindestens: false, fehlend: 4, abrechnung: 4, woche: { komplett: 3, gesamt: 7 } });
+      rgBilanz: { vorschlag: 1, manuell: 1 }, pruefenAnzahl: 5, ausgabe: 2 });
+    expect(k).toEqual({ ausgabe: 2, pruefen: 5, pruefenMindestens: false, fehlend: 4, abrechnung: 4, woche: { komplett: 3, gesamt: 7 } });
     // C-2 (a) : une source de la file manque (Postfach non lu) → « au moins »
     expect(kopfZahlen({ pruefenAnzahl: 2, pruefenVollstaendig: false }).pruefenMindestens).toBe(true);
     expect(kopfZahlen({ bilanz: { zuPruefen: 9 } }).pruefen).toBe(9);
     expect(kopfZahlen({ bilanz: { zuPruefen: -1, ohneRe: "3" }, boxBilanz: null, rgBilanz: undefined }))
-      .toEqual({ pruefen: 0, pruefenMindestens: false, fehlend: 0, abrechnung: 0, woche: { komplett: 0, gesamt: 0 } });
+      .toEqual({ ausgabe: 0, pruefen: 0, pruefenMindestens: false, fehlend: 0, abrechnung: 0, woche: { komplett: 0, gesamt: 0 } });
     expect(JSON.stringify(kopfZahlen())).not.toMatch(/€|eur/i);
   });
 });

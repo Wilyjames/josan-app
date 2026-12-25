@@ -7,6 +7,7 @@
 //    règle 19), six statuts, acomptes cumulés, In Klärung décidé (§5D).
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
+import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
 import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
@@ -95,7 +96,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   // R33 · décision du 27.10 — l'annulation d'un contrat PAS ENCORE COMMENCÉ.
   const stornoRufRef = useRef({});
   const stornieren = async (v) => {
-    const a = await frage({ titel: tt("Vertrag stornieren?"),
+    const fo = folgeFuer("uk_vertrag_weg", { id: v.unterkunftId, ab: v.von }, "Stornieren"); const a = await frage({ folgen: fo, titel: tt("Vertrag stornieren?"),
       text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
       details: tt("Der Vertrag hat noch nicht begonnen. Er bleibt dokumentiert, erzeugt aber nie ein Soll."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Stornieren"), gefahr: true });
@@ -105,7 +106,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     try {
       await unterkunftVertragRepository.stornieren(v.id, a.text, akteur, ruf);
       delete stornoRufRef.current[v.id];
-      toast && toast(tt("Vertrag storniert — bleibt dokumentiert."));
+      toast && toast(tt("Vertrag storniert — bleibt dokumentiert.")); folgeTun(fo);
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // R35 · U4-Altbestand — le bail de la fiche devient une ligne par CE geste

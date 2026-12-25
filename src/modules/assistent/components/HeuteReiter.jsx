@@ -14,7 +14,7 @@
 //  CE COMPOSANT N'ÉCRIT RIEN LUI-MÊME : l'hôte (AssistentFrage) tient
 //  l'appareil et rend les gestes.
 // ============================================================
-import { useState } from "react"; import { berlinJetzt } from "../../zwillingNeu/kern/zeit.js";
+import { useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
@@ -53,8 +53,6 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
   const morgen = l.morgen || null;
   const abend = l.abend || { saetze: [] };
   const dauer = l.dauer || null;
-  // Ordre du Chef (25.12.) : am Morgen keine drei leeren Zahlen. Vor 14 Uhr steht der Abend nur da, wenn heute schon etwas getan ist oder offen bleibt.
-  const abendDa = !an || Number(berlinJetzt(liste.jetzt ? new Date(liste.jetzt).getTime() : Date.now()).uhr.slice(0, 2)) >= 14 || abend.saetze.some((s) => s.id !== "morgen" && s.zahl > 0);
 
   const anlegen = () => {
     if (typeof onNeu !== "function") return;
@@ -80,7 +78,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
           </ul>}
       </section>
 
-      {!abendDa ? null : <section className="jah-teil" data-anker="assistent.heute.abend">
+      <section className="jah-teil" data-anker="assistent.heute.abend">
         <h4 className="jah-h">{tt("Der Bericht des Abends")}</h4>
         <ul className="jah-liste">
           {abend.saetze.map((s) => (s.id === "morgen" && fuerMorgen !== null ? { ...s, text: "Wartet auf morgen", zahl: fuerMorgen, grenze: undefined } : s)).map((s) => (
@@ -90,7 +88,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
             </li>
           ))}
         </ul>
-      </section>}
+      </section>
 
       {dauerKontoAn() ? <DauerKonto person={person} onVorbereiten={onKonto} busy={busy} /> : <section className="jah-teil" data-anker="assistent.heute.dauer">
         <h4 className="jah-h">{tt("Daueraufträge")}</h4>
