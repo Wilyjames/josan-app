@@ -112,8 +112,9 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   await T.zeig('#tafelR'); await T.bild('vorhersage-naechste-stunde');
   await T.tu('hor:2'); await hin('#tafelR .zdl'); await T.bild('vorhersage-worauf-das-beruht');
   /* die Annahmen der Probe: geteilter Stand */
-  await T.js(() => AN.setze('aus', 7, 1)); await T.p.waitForTimeout(250); const r0 = await T.js(() => ({ ann: document.getElementById('zAnn').innerText, laeuft: R.laeuft, band: !!document.querySelector('#tafelR .anband') }));
-  T.pruefe('Mit einer Annahme: Solange gerechnet wird, steht keine alte Zahl da', r0.laeuft === 0 || /Wird neu gerechnet/.test(r0.ann), r0.laeuft ? 'rechnet' : 'schon fertig');
+  await T.js(() => AN.setze('aus', 7, 1)); await T.p.waitForTimeout(250); const r0 = await T.js(() => ({ ann: document.getElementById('zAnn').innerText, woche: R.woche() !== null, laeuft: R.laeuft, band: !!document.querySelector('#tafelR .anband') }));
+  /* gemeint ist die Woche, die hier steht ; andere Fragen dürfen danach noch in der Reihe sein */
+  T.pruefe('Mit einer Annahme: Solange gerechnet wird, steht keine alte Zahl da', r0.woche || /Wird neu gerechnet/.test(r0.ann), r0.woche ? 'Woche schon fertig' : 'rechnet');
   await T.rechnet(); const r1 = await T.js(() => ({ ann: document.getElementById('zAnn').innerText, probe: document.getElementById('zProbe') ? document.getElementById('zProbe').innerText.replace(/\s+/g, ' ') : '', band: [...document.querySelectorAll('#tafelR .anband')].map(e => e.className).join(' | '), vorZahl: [...document.querySelectorAll('#tafelR .zbhf strong.zv')].map(e => e.innerText).join('|') }));
   T.pruefe('Mit einer Annahme: „mit deiner Annahme“, als lila Probe neben der Vorhersage', /mit deiner Annahme/.test(r1.ann) && /^Probe mit deiner Annahme: In dieser Woche/.test(r1.probe) && /offen in \d+ Schicht/.test(r1.probe), r1.probe.replace(/^Probe /, '').slice(0, 96));
   T.pruefe('Die Karten rechnen mit der Annahme und sagen es ; die Einzelheiten zeigen den echten Stand und sagen es', /anband neu/.test(r1.band) && /anband echt/.test(r1.band), r1.band);
@@ -170,17 +171,19 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
     await T.tu('profil:gf'); }
   /* eine Annahme, die eine Zeile wirklich ändert: jemand aus dem Team einer dieser Schichten fällt aus (höchstens vier Versuche, der Reihe nach) */
   const kand = await T.js((l) => { const K = ZUSATZ.kern; return l.flatMap(z => K.welt.personal.zuteilungen.filter(q => K.eo[q.engagementId] === z.o).map(q => ({ m: K.p[+String(q.ressourceId).slice(1)], schicht: z.schicht }))).filter(q => q.m != null); }, ger0);
+  /* gelesen wird, wenn der Schirm nachgezogen ist ; bleibt „wird gerechnet“ 30 s stehen, ist das ein Fehler */
+  const steht = async () => { await T.rechnet(); await T.warte("R.laeuft === 0 && ![...document.querySelectorAll('#tafelR .zvk[data-fall]')].some(e => e.dataset.art === 'rechnet')", 30000).catch(() => T.pruefe('Die Rechnung kommt in 30 s auf den Schirm', false)); };
   let s1 = null, mit = null, alt = true, wartend = 0, zuletzt = null;
   for (const q of kand.slice(0, 4)) { await zuStunde();
     /* gleich nach dem Setzen (zwei Bilder später) lesen: Was noch gerechnet wird, zeigt „wird gerechnet“ und keine Stunde */
     const w = await T.js(async (m) => { AN.setze('aus', m, 1); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return [...document.querySelectorAll('#tafelR .zvk[data-fall]')].map(e => ({ art: e.dataset.art, zahl: e.querySelector('.zvh').innerText.trim(), text: e.innerText.replace(/\s+/g, ' '), da: R.fall(e.dataset.fall) !== null })); }, q.m);
     alt = alt && w.length > 0 && w.every(x => x.art === 'rechnet' ? x.zahl === 'wird gerechnet' && /Wird neu gerechnet …/.test(x.text) && !/\d Std\./.test(x.text) : x.da); wartend = Math.max(wartend, w.filter(x => x.art === 'rechnet').length);
-    await T.rechnet(); s1 = await stunde(); if (sig(s1) !== sig(s0)) { mit = q; break; } zuletzt = q; await T.tu('anleer'); await T.rechnet(); }
+    await steht(); s1 = await stunde(); if (sig(s1) !== sig(s0)) { mit = q; break; } zuletzt = q; await T.tu('anleer'); await T.rechnet(); }
   T.pruefe('Mit einer Annahme: Solange gerechnet wird, steht in keiner nachgerechneten Zeile eine alte Stunde', alt && wartend > 0, wartend + ' von ' + ger0.length + ' Zeilen zeigten dabei „wird gerechnet“');
   /* Ändert keine dieser Annahmen eine Zeile, dann darf das nur einen Grund haben: Alle nachgerechneten Schichten laufen schon. Die Regel des Hauses heißt
      „Was schon läuft, läuft zu Ende“ ; sie muss dann auf der Tafel stehen. Die Annahme bleibt gesetzt: Vorschau und Simulation müssen sie trotzdem teilen. */
   const laufen = ger0.length > 0 && ger0.every(z => z.laeuft);
-  if (!mit && zuletzt) { await zuStunde(); await T.js((m) => AN.setze('aus', m, 1), zuletzt.m); await T.rechnet(); s1 = await stunde(); }
+  if (!mit && zuletzt) { await zuStunde(); await T.js((m) => AN.setze('aus', m, 1), zuletzt.m); await steht(); s1 = await stunde(); }
   const rg1 = await T.js(() => document.getElementById('zRegel') ? document.getElementById('zRegel').innerText.replace(/\s+/g, ' ') : '');
   T.pruefe('Jemand aus dem Team fällt aus: Die Zeile ändert sich, oder ihre Schicht läuft schon. Dann bleibt sie, und der Grund steht da: Was schon läuft, läuft zu Ende', mit ? true : !!zuletzt && laufen && sig(s1) === sig(s0) && /Ein Ausfall aus der Probe gilt für Schichten, die noch nicht begonnen haben: Was schon läuft, läuft zu Ende\./.test(rg1),
     mit ? 'Team der Schicht ' + mit.schicht + ' · ' + kand.length + ' mögliche Annahmen · Zeile geändert' : Math.min(4, kand.length) + ' von ' + kand.length + ' Annahmen versucht · alle ' + ger0.length + ' nachgerechneten Schichten laufen schon: ' + laufen);
