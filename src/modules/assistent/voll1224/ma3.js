@@ -6,7 +6,7 @@
 import { txt, klein } from "../handelnBueroHilfe.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA3_TUER = Object.freeze({ PRAESENZ: "maPraesenz", TEAM: "maTeamDa", BUCH: "maBautagebuch" });
-const PLAN_FEHLT = { halt: "Dein Plan ist gerade nicht gelesen. Es wird nichts gesendet." };
+const PLAN_FEHLT = { halt: "Dein Plan lädt gerade nicht. Es wird nichts gesendet." };
 const kahl = (s) => txt(s).replace(/^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+|bitte\s+|(?:ok|okay|so|ja|hallo|hi|moin|guten\s+morgen)[\s,.!]+)+/iu, "").replace(/[\s.!]+$/u, "").replace(/\s+bitte$/iu, "");
 const F = "(?:\\s+(?:jetzt|nun|gerade|eben|schon|gut|endlich|mal|alle|heute|auch|soweit|pünktlich|wieder))*";
 const VOR_ORT = new RegExp(`^(?!da\\b)(?:(?:ich|wir)\\s+(?:bin|sind)${F}\\s+|bin${F}\\s+|sind${F}\\s+)?(?:vor\\s+ort|angekommen|da|auf\\s+(?:der\\s+)?(?:baustelle|arbeit)(?:\\s+angekommen)?|an\\s+der\\s+baustelle(?:\\s+angekommen)?)${F}$|^(?:melde?\\s+mich|ich\\s+melde\\s+mich)${F}\\s+(?:als\\s+)?vor\\s+ort$|^(?:ich|wir)\\s+(?:fangen?${F}\\s+an|hab\\S*${F}\\s+angefangen)${F}$`, "iu");
@@ -27,7 +27,7 @@ async function jetztige(o, { ende = false } = {}) {
 }
 const wann = (ts) => { const d = ts ? new Date(ts) : null; return d && !Number.isNaN(d.getTime()) ? d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }) : ""; };
 const praesenzLesen = (st) => async (o) => {
-  const r = await jetztige(o, { ende: st === "feierabend" }); if (r.halt) return r; const { x, stand, zeile, M } = r, zeilen = [zeile, ["Meldung", st === "vorort" ? "Vor Ort" : "Feierabend"]]; if (!M.anwesen || typeof M.anwesen !== "object") return { halt: "Dein Stand von heute ist gerade nicht gelesen. Es wird nichts gesendet.", zeilen };
+  const r = await jetztige(o, { ende: st === "feierabend" }); if (r.halt) return r; const { x, stand, zeile, M } = r, zeilen = [zeile, ["Meldung", st === "vorort" ? "Vor Ort" : "Feierabend"]]; if (!M.anwesen || typeof M.anwesen !== "object") return { halt: "Dein Stand von heute lädt gerade nicht. Es wird nichts gesendet.", zeilen };
   const da = stand && stand.st, um = wann(stand && stand.ts); if (da === st && stand.von !== "sakra") return { halt: `Das ist schon gemeldet${um ? `, um ${um} Uhr` : ""}.`, fertig: true, zeilen };
   if (st === "vorort" && da === "feierabend") return { halt: `Du hast${um ? ` um ${um} Uhr` : ""} schon Feierabend gemeldet.`, fertig: true, zeilen };
   if (st === "vorort") { const [{ schichtStartIso }, { vorOrtZuFrueh }] = await Promise.all([import("../../antraege/logic.js"), import("../../maHeute/vorOrtAb.js")]); const f = vorOrtZuFrueh(schichtStartIso(x.tag, txt(x.e.uhrzeit) || txt(x.e.von)), o.jetzt); if (f) return { halt: `Das geht ab ${f.ab} Uhr. Deine Schicht beginnt um ${f.beginn} Uhr.`, zeilen }; }
@@ -42,14 +42,14 @@ export async function alsSakra(o) {
   return { ...r, team: alle.filter((y) => y.block === x.e.block && y.tag === x.e.tag && !istIchZelle(y, M.name, M.maId) && txt(y.name)) };
 }
 async function teamLesen(o) {
-  const r = await alsSakra(o); if (r.halt) return r; const { M, x, team, zeile } = r; if (!M.anwesen || typeof M.anwesen !== "object") return { halt: "Die Anwesenheit deines Teams ist gerade nicht gelesen. Es wird nichts gesendet.", zeilen: [zeile] };
+  const r = await alsSakra(o); if (r.halt) return r; const { M, x, team, zeile } = r; if (!M.anwesen || typeof M.anwesen !== "object") return { halt: "Die Anwesenheit deines Teams lädt gerade nicht. Es wird nichts gesendet.", zeilen: [zeile] };
   if (x.tag !== berlinTag(o.jetzt)) return { halt: "Das Team meldest du am Tag der Schicht.", zeilen: [zeile] }; if (!team.length) return { halt: "Auf dieser Schicht steht außer dir niemand im Plan.", zeilen: [zeile] };
   const { anwesenVon } = await import("../../maDesign2/plan/planGesten.js"); const st = (k) => { const a = anwesenVon(M.anwesen, k); return a && (typeof a === "object" ? a.st : a); }, offen = team.filter((k) => !st(k)), schon = team.filter((k) => st(k)); if (!offen.length) return { halt: "Dein Team ist schon gemeldet.", fertig: true, zeilen: [zeile] };
   return { zeilen: [zeile, ["Anwesend", offen.map((k) => txt(k.name)).join(", ")], ...(schon.length ? [["Schon gemeldet", schon.map((k) => `${txt(k.name)}: ${{ abwesend: "abwesend", feierabend: "Feierabend" }[st(k)] || "da"}`).join(", ")]] : [])], offen: ["Fehlt doch jemand, änderst du es auf der Schichtkarte."],
     schritt: { porte: MA3_TUER.TEAM, args: { weekTag: x.week.tag, sid: x.e.id, leute: offen.map((k) => k.id) }, text: offen.length === 1 ? "Einen Kollegen als anwesend melden" : `${offen.length} Kollegen als anwesend melden` } };
 }
 async function buchLesen(o) {
-  const { schalterAn } = await import("../../../data/backendFlag.js"), { BAUTAGEBUCH_SCHALTER } = await import("../../bautagebuch/logic.js"); if (!schalterAn(BAUTAGEBUCH_SCHALTER)) return { halt: "Das Bautagebuch ist nicht freigeschaltet." };
+  const { schalterAn } = await import("../../../data/backendFlag.js"), { BAUTAGEBUCH_SCHALTER } = await import("../../bautagebuch/logic.js"); if (!schalterAn(BAUTAGEBUCH_SCHALTER)) return { halt: "Das Bautagebuch ist für dich noch nicht offen. Bitte frag das Büro." };
   const r = await alsSakra(o); if (r.halt) return r; const text = buchText(o.satz), zeilen = [r.zeile, ["Leistung", text || "fehlt"]]; if (!text) return { halt: "Was soll im Bautagebuch stehen? Zum Beispiel: Schreib ins Bautagebuch: Gleis 4 gestopft", zeilen };
   return { zeilen, offen: ["Was schon im Eintrag von heute steht, bleibt. Ändern kannst du alles im Bautagebuch."], schritt: { porte: MA3_TUER.BUCH, args: { weekTag: r.x.week.tag, sid: r.x.e.id, text }, text: "In das Bautagebuch von heute schreiben" } };
 }

@@ -10,6 +10,7 @@
 // ============================================================
 
 import { fehler, klang } from "../assistent/namen1224.js";
+import { ohrFuer, saetzeDer } from "./hausSprachen.js";
 
 /** Die Wörter des Modells, aus dem Kopf von Gr.fst (OpenFst : Köpfe klein, dann die Worttafel). `null`, wenn die Datei anders aussieht.
  *  `pause` : alle 12 000 Wörter kurz Luft holen, damit der Schirm eines langsamen Telefons nicht stehen bleibt. */
@@ -127,6 +128,7 @@ const UM_ORT = `wer arbeitet {T} in {O}|wer ist {T} in {O} eingeplant|wer ist {T
 /** {T} und {TAG} füllen, der Reihe nach : jede Form kommt vor, die Liste bleibt kurz. */
 let dreh = 0;
 const fuellen = (satz) => satz.replace(/\{TAG\}/g, () => TAGE[dreh++ % 7]).replace(/\{T\}/g, () => WANN[dreh++ % WANN.length]).replace(/\{Z\}/g, () => ZAHLEN[3 + dreh++ % 16]);
+const ZEIT = new Set([...WANN, ...TAGE]), ZAHL = new Set([...ZAHLEN, ...ORDNUNG]);
 const KURZ = { hbf: "hauptbahnhof", bf: "bahnhof", bhf: "bahnhof", gbf: "güterbahnhof", rbf: "rangierbahnhof", bü: "bahnübergang" };
 
 /** namen : { personen: [Text], orte: [Text] } ; kennt(wort) : steht es im Modell ?
@@ -169,10 +171,30 @@ export function hausListe(namen, kennt) {
   // Namen, die GLEICH klingen (« Meier », « Mayer ») : das Ohr kann sie nicht trennen, also fragt Wily.
   const klaenge = new Map(); for (const [s, w] of wege) { const k = klang(s.replace(/ /g, "")); if (!klaenge.has(k)) klaenge.set(k, new Set()); for (const x of w) klaenge.get(k).add(x); }
   const gleich = (text) => { const t = ` ${text} `; for (const s of [...wege.keys()].sort((a, b) => b.length - a.length)) if (t.includes(` ${s} `)) { const l = [...klaenge.get(klang(s.replace(/ /g, "")))]; if (l.length > 1) return { von: [...wege.get(s)][0], namen: l.sort((a, b) => a.localeCompare(b)).slice(0, 4) }; if (s.includes(" ")) return null; } return null; };
+  //  Ein Satz als Folge von Plätzen (hausSatz.js) : Name, Baustelle, Zeit und Zahl sind austauschbar, alles andere steht für sich.
+  const rufe = [...P, ...O].flatMap((x, i) => { const st = x.worte.map((w) => (teile(w)[0] || [])); return st.every((y) => y.length) ? [{ art: i < P.length ? "{P}" : "{O}", text: st.flat().join(" "), klang: x.worte.map((w) => KURZ[klein(w)] || w).join(""), wert: x.wert }] : []; });
+  const orte = new Set(O.map((x) => x.wert)), FW = new Set(FACH), weit = Math.max(1, ...lang.map((s) => s.split(" ").length));
+  const stelle = (w) => { const aus = []; for (let i = 0; i < w.length;) { let n = Math.min(weit, w.length - i), art = null, s = ""; for (; n > 0; n--) { s = w.slice(i, i + n).join(" "); if (wege.has(s)) { const x = [...wege.get(s)][0]; art = FW.has(x) ? klein(x) : orte.has(x) ? "{O}" : "{P}"; break; } if (ZEIT.has(s)) { art = "{T}"; break; } if (n === 1 && ZAHL.has(s)) { art = "{Z}"; break; } } if (!art) { n = 1; art = s = w[i]; } aus.push({ art, text: s }); i += n; } return aus; };
   const drin = new Set(saetze.join(" ").split(" ")), alles = ` ${saetze.join(" | ")} `;
   const laute = [...new Set([...P, ...O].flatMap((x) => x.worte).map((x) => klang(x)).filter((x) => x.length >= 5))];
   const klingtWieName = (w) => { const k = klang(w); return k.length >= 5 && laute.some((n) => { const l = Math.max(n.length, k.length); return fehler(k, n, l) / l <= 0.45; }); };
-  return { saetze, zurueck, gleich, klingtWieName, kennt: (w) => drin.has(w), folge: (f) => alles.includes(` ${f} `), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
+  return { saetze, zurueck, stelle, rufe, gleich, klingtWieName, kennt: (w) => drin.has(w), folge: (f) => alles.includes(` ${f} `), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
+}
+
+/** Dieselbe Liste für einen Mitarbeiter, der Französisch, Englisch, Türkisch oder Polnisch spricht (hausSprachen.js) : ohne Namen, denn sein Schirm fragt nicht nach Personen.
+ *  Ein Wort, das sein Modell nicht kennt, steht so da, wie das Modell es hören kann (« pay slip »), und `zurueck` schreibt es richtig ; geht das nicht, endet der Satz dort. `null` : keine Liste für diese Sprache. */
+export function sprachListe(sprache, kennt) {
+  const saetze = [], wege = new Map();
+  for (const satz of saetzeDer(sprache)) {
+    const fremd = satz.split(" ").filter((w) => !kennt(w)), formen = fremd.map((w) => ohrFuer(sprache, w).filter((f) => f.split(" ").every(kennt)));
+    for (let i = 0; i < Math.max(1, ...formen.map((f) => f.length)); i++) {
+      let n = 0; const l = [[]]; for (const w of satz.split(" ")) { if (kennt(w)) { l.at(-1).push(w); continue; } const f = formen[n++], x = f[i % (f.length || 1)]; if (x) { l.at(-1).push(x); wege.set(x, w); } else l.push([]); }
+      for (const s of l) if (s.length) saetze.push(s.join(" "));
+    }
+  }
+  if (!saetze.length) return null; const drin = new Set(saetze.join(" ").split(" ")), lang = [...wege.keys()].sort((x, y) => y.length - x.length);
+  const zurueck = (text) => { let t = ` ${text} `; for (const s of lang) t = t.split(` ${s} `).join(` ${wege.get(s)} `); return t.trim(); };
+  return { saetze, zurueck, gleich: () => null, klingtWieName: () => false, kennt: (w) => drin.has(w), name: () => false, fremd: true };
 }
 
 // ------------------------------------------------------------ zwei Hörer, ein Satz
@@ -211,8 +233,8 @@ export function sichereStuecke(erst, { kennt = () => true, klingtWieName = () =>
 /** erst, zweit : [{ word, conf, start, end }] : das freie Hören und das Hören mit der Liste ; kennt(wort) : steht es in der Liste ? name(stücke, ganz) : ist (oder enthält) das ein Name ?
  *  → { worte, vertraut } : die Wörter des Satzes ; `vertraut` : es war ein Satz des Hauses. Ist der Satz des Hauses durchweg sicher und klingt er wie das Gehörte, gilt er. Sonst Stück für Stück : ein Name, der so klang, wird eingesetzt ;
  *  ein Wort, das die Liste gar nicht kennt (« Bagger », « Stellwerk »), bleibt, wie es frei gehört wurde. */
-export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true } = {}) {
-  const e = erst || [], z = zweit || [], fertig = (l, vertraut) => ({ worte: fragewort(l, e, z), vertraut }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
+export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true, fremd: andereSprache = false } = {}) {
+  const e = erst || [], z = zweit || [], fertig = (l, vertraut) => ({ worte: andereSprache ? l : fragewort(l, e, z), vertraut }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
   const gut = (x) => (x.word === "[unk]" ? 0 : Number(x.conf) || 0), mittel = (l) => (l.length ? l.reduce((s, x) => s + gut(x), 0) / l.length : 0), worte = (l) => l.map((x) => x.word).join(" ");
   const laut = (l) => klang(l.map((x) => (x.word === "[unk]" ? "" : x.word)).join("")), abstand = (a, b) => { const x = laut(a), y = laut(b), n = Math.max(x.length, y.length, 1); return fehler(x, y, n) / n; };
   const weit = abstand(e, z);

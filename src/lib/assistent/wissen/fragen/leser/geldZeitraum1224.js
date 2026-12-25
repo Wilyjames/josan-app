@@ -1,4 +1,4 @@
-// Z2, 24.12.2026 (COORD) — wi-f18 : Kosten, Umsatz und Gewinn einer Woche oder eines Monats, und warum es mehr oder weniger ist. Die Zahlen sind die der Statistik (statistik/zeitraumLesen1224.js, gleiche Rechnung wie « Rentabilität je Baustelle »).
+// Z2, 24.12.2026 (COORD) — wi-f34 : Kosten, Umsatz und Gewinn einer Woche oder eines Monats, und warum es mehr oder weniger ist. Die Zahlen sind die der Statistik (statistik/zeitraumLesen1224.js, gleiche Rechnung wie « Rentabilität je Baustelle »).
 // Arbeitskosten : nur die Summe der Firma, wie auf dem Schirm ; bei ein oder zwei Personen steht sie nicht einzeln. Nicht gemessen ist nie eine Null. PUR.
 import { satz, txt, liste, euro, monatWort, spanne } from "../werkzeug.js"; import { verborgen } from "./wirtschaft.js"; import { geldZeit } from "../geldZeit1224.js";
 import { berlinTagPlus } from "../../../../dates.js"; import { isoWeek } from "../../../../dates.js"; import { prozent as prozentWort } from "../../../../format.js";
@@ -49,7 +49,7 @@ function vergleich(x, g, n, a, ort) {
 }
 
 export const GELD_ZEITRAUM = {
-  "wi-f18": {
+  "wi-f34": {
     titel: "Kosten und Gewinn im Zeitraum", quelle: "Statistik (Rentabilität): Umsatz und alle Kosten, Arbeitskosten eingeschlossen", ansicht: "rentab", braucht: ["statistikZeit"],
     leser(x) {
       const zu = x.q.statistikZeit.verborgen ? verborgen({ ...x, q: { wirtschaftBild: x.q.statistikZeit } }, "Kosten und Gewinn") : null; if (zu) return zu;

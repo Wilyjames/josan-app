@@ -1,0 +1,37 @@
+/* CSS-BUERO · 25.12.2026 (ordre du Chef) — LES GRANDS ÉCRANS DU BUREAU, SANS RIEN DE COUPÉ.
+   ① Le menu de gauche ne glisse jamais de côté (il débordait d'un pixel : le navigateur montrait une barre).
+   ② Une liste courte (30 lignes, un tableau de 40) prend sa hauteur : la page défile, pas une boîte dans la page ;
+      aucune dernière ligne n'est tranchée. Les longues listes gardent leur cadre.
+   ③ Lohn-Freigabe : des colonnes fixes ; date, Baustelle, client, semaine et geste tombent les uns sous les autres. */
+@media screen and (min-width: 1021px) {
+  .side .side-nav.side-nav { overflow-x: hidden; }
+
+  .shell .content :is(.table-scroll, .tbl-wrap, .table-scroll > .tbl):not(#_):not(.stamm-schirm *, .rf-komm-antr *, .dz-tabelle > *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
+  .shell .content .sec-b:not(#_):not(.stamm-schirm *, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
+
+  .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow > .linkbtn) { padding-block: 4px 8px; }
+  .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow:nth-child(31)) { max-height: 572px; scroll-snap-type: y mandatory; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow { display: grid; grid-template-columns: 6.5rem minmax(0, 5fr) minmax(0, 3fr) 6.5rem 6rem; column-gap: 16px; align-items: center; min-height: 40px; padding: 0; border-bottom: 1px solid var(--linie-weich); scroll-snap-align: start; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow > * { width: auto; min-width: 0; margin: 0; text-align: left; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow > :is(.fns:nth-child(4), .linkbtn) { text-align: right; justify-self: end; white-space: nowrap; }
+}
+
+@media screen and (min-width: 1021px) {
+  /* Bestätigungen · Stand der ganzen Woche : la liste entière, pas une boîte. */
+  .shell .content .feed-scroll:not(#_):not(:has(> :nth-child(31))) { max-height: none; }
+  /* Lohn-Monat : la barre d'outils tient sur une ligne. */
+  .rf-lohn-monat .plan-toolbar > .inp.search { flex: 1 1 130px; width: auto; min-width: 130px; max-width: 280px; }
+  /* Stundenlöhne : les treize fonctions tiennent dans la carte, le nom sur deux lignes au plus. */
+  .shell .content .tarif-matrix.tarif-matrix :is(th, td):not(:first-child) { padding-inline: 4px; }
+  /* Monatsabschluss · Was den Abschluss aufhält : une liste, pas des boîtes dans une boîte. */
+  .shell .content [data-anker="abschluss.hindernisse"].tb-auftrag { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; box-shadow: none; background: none; padding: 16px 0 0; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht { display: block; margin: 8px 0 0; padding: 0; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht > li { display: grid; grid-template-columns: 12rem 6rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; min-height: 0; margin: 0; padding: 10px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; text-align: left; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht > li > * { margin: 0; text-align: left; justify-self: start; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht .tb-auftrag-zustand { padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+}
+@media screen and (min-width: 1600px) {
+  /* Kraftstoff : deux Anfragen côte à côte commencent à la même hauteur, avec de l'air entre elles. */
+  .shell .content .rf-kraft .kf-liste.kf-liste { column-gap: 40px !important; }
+  .shell .content .rf-kraft .kf-liste.kf-liste > .kf-item[data-anker="kraftstoff.anfrage"]:nth-child(-n + 2) { padding: 4px 0 16px !important; border-top: 0 !important; }
+}

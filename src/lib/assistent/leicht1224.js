@@ -26,7 +26,7 @@ const ERSETZEN = [
   [/^Auf deinen Namen ist keine Schutzausrüstung eingetragen\.$/u, "Für dich ist noch keine Schutzkleidung eingetragen."],
   [/^Auf deinen Namen stehen (\d+) Ausgaben, (\d+) musst du noch unterschreiben\.?$/u, "Du hast $1 Mal Schutzkleidung bekommen. Bei $2 fehlt deine Unterschrift."],
   [/^Für dich ist kein (Führerschein|Nachweis) hinterlegt\.$/u, "Für dich ist noch kein $1 eingetragen."], [/^In deinem Profil ist kein Nachweis hinterlegt\.$/u, "In deinem Profil ist noch kein Nachweis."],
-  [/^Der Leistungsnachweis von heute ist gerade nicht gelesen\.$/u, "Den Leistungsnachweis von heute kann ich gerade nicht sehen."],
+  [/^Der Leistungsnachweis von heute lädt gerade nicht\.$/u, "Den Leistungsnachweis von heute kann ich gerade nicht sehen."],
   [/^Einstieg in die Fahrgemeinschaft: /u, "Einsteigen: "], [/\bEinstieg:? /u, "Einsteigen: "], [/, bei (\d+) ist die Rückgabe überfällig/u, ". Bei $1 bist du mit dem Zurückgeben zu spät"], [/\bAnsprechpartner\b/gu, "Kontakt"],
   [/^(?:(?:Den|Die|Das|Schulungen|Nachweise) .*)?\b(?:trägt|stellt|teilt|macht|tragen) (?:die |der |das )?(?:Einsatzleitung|Verwaltung|Lohnbuchhaltung|Fuhrpark|Büro)\b[^.]*\.$/u, "Das macht das Büro."],
   [new RegExp(`\\bVerwaltung, Lohn und Leitung bekommen\\b`, "u"), "das Büro bekommt"], [/\bVerwaltung und Lohn entscheiden\b/u, "das Büro entscheidet"],

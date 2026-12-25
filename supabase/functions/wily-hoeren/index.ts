@@ -1,0 +1,214 @@
+// Edge Function "wily-hoeren" — 25.12.2026 (FONCTIONS-2, Auftrag von COORD, 01:07) : Wily hört auf dem Server zu.
+//
+// EIN Beruf : bis zu 30 Sekunden Ton werden zu Text (Cloudflare Workers AI, whisper-large-v3-turbo, dasselbe Konto wie assistent-ki).
+// Der Ton wird im Speicher gelesen, weitergereicht und vergessen : keine Ablage, keine Tabelle, kein Protokoll. Ins Journal gehen nur
+// Sekunden, geschätzte Neuronen und Status ; nie der Ton, der Text, die Namen oder das Konto.
+//
+// Ein : { ton: base64 (WAV, 16 kHz, mono, 16 Bit), namen?: [Text], sprache?: "de" } . Aus : { text, sprache, sekunden, neuronen } .
+// `namen` : was der Schirm dieser Person schon zeigt (Baustellen zuerst) ; ein Mitarbeiter schickt keine. Sie gehen als Schreibhilfe mit.
+// Kein Secret, kein Kontingent, zu langsam : Fehler, und das Gerät nimmt sein eigenes Ohr.
+// Secrets : CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_TOKEN (schon gesetzt für assistent-ki). OHR_AUS = "an" schaltet die Funktion ohne Deploy ab.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
+const json = (obj: unknown, status = 200) =>
+  new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
+
+const FUNKTION_VERSION = "wily-hoeren 2026-12-25.1";
+const MODELL = "@cf/openai/whisper-large-v3-turbo";
+const TAKT = 16_000, MAX_S = 30, KOPF = 44;
+const KOERPER_MAX = Math.ceil((KOPF + (MAX_S + 1) * TAKT * 2) / 3) * 4 + 16 * 1024;
+const KI_ZEIT_MS = 8000;
+//  Je Konto höchstens 60 Aufnahmen in zehn Minuten ; gezählt im Bereich « assistent_ki » (der Zähler kennt nur seine fünf Bereiche ; so braucht es keine Migration).
+const PLAFOND = 60, FENSTER_MS = 10 * 60_000;
+const zaehler = new Map<string, number[]>();
+
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
+
+// ---- hoeren:rein — rein, die Bank liest es in dieser Datei
+/** 0,000513 $ je Minute, 0,011 $ je 1000 Neuronen : 46,64 Neuronen je Minute Ton. */
+export const neuronen = (sekunden: number): number => Math.round((sekunden / 60) * 46.64 * 10) / 10;
+export const SPRACHEN = ["de", "fr", "en", "tr", "pl", "ro"];
+const NAME_SPRACHE: Record<string, string> = { german: "de", french: "fr", english: "en", turkish: "tr", polish: "pl", romanian: "ro" };
+export const spracheKurz = (x: unknown): string => { const s = String(x ?? "").toLowerCase(); return NAME_SPRACHE[s] || s.slice(0, 2); };
+/** Die Sekunden einer WAV-Datei 16 kHz, mono, 16 Bit ; null : etwas anderes, dann wird nichts weitergereicht. */
+export function wavSekunden(b: Uint8Array): number | null {
+  if (b.length <= KOPF) return null;
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), t = (i: number) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
+  if (t(0) !== "RIFF" || t(8) !== "WAVE" || t(12) !== "fmt " || t(36) !== "data") return null;
+  if (v.getUint16(20, true) !== 1 || v.getUint16(22, true) !== 1 || v.getUint32(24, true) !== TAKT || v.getUint16(34, true) !== 16) return null;
+  return (b.length - KOPF) / (TAKT * 2);
+}
+const FACH = "Wily, wer arbeitet morgen? Wo arbeite ich heute? Baustelle, Schicht, Sakra, Sicherungsposten, Bahnerder, Bahnübergangsposten, Sperrpause, Leistungsnachweis, Kalenderwoche, Urlaub, Krankmeldung, Vorschuss, Lohnabrechnung, Überstunden, Unterkunft, Tankbeleg.";
+/** Whisper liest nur die letzten 224 Stücke : die Namen bekommen 500 Zeichen, die Wörter des Berufs den Rest. */
+export function schreibhilfe(namen: unknown): string {
+  const aus: string[] = []; let n = 0;
+  for (const x of Array.isArray(namen) ? namen.slice(0, 200) : []) {
+    const t = String(x ?? "").replace(/[^\p{L}\p{M}\d .\/-]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!t || aus.includes(t)) continue; if (n + t.length + 2 > 500) break; aus.push(t); n += t.length + 2;
+  }
+  return (aus.length ? aus.join(", ") + ". " : "") + FACH;
+}
+//  Was Whisper aus Stille macht (Abspänne von Filmen) : das hat niemand gesagt.
+const STILLE = /^((vielen dank( fürs zuschauen)?|danke fürs zuschauen|bis zum nächsten mal|merci d'avoir regardé.{0,20}|thanks for watching|thank you for watching)[.! ]*|(untertitel|untertitelung|sous-titr|altyazı|napisy|subtitrarea)\S*( |$).{0,60})$/i;
+export function textPutzen(roh: unknown, hilfe = ""): string {
+  const t = String(roh ?? "").replace(/\s+/g, " ").trim();
+  if (!/[\p{L}\d]/u.test(t) || STILLE.test(t) || (t.length > 60 && hilfe.includes(t))) return "";
+  return t.slice(0, 2000);
+}
+// ---- /hoeren:rein
+
+const behandeln = async (req: Request): Promise<Response> => {
+  if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
+  const KEY = Deno.env.get("CLOUDFLARE_AI_TOKEN"), KONTO = (Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "").trim();
+  if (Deno.env.get("OHR_AUS") === "an" || !KEY || !/^[0-9a-f]{32}$/i.test(KONTO)) return json({ error: "Zuhören nicht eingerichtet" }, 503);
+  try {
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
+    const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: u, error: uErr } = await admin.auth.getUser(jwt);
+    if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: prof } = await admin.from("profiles").select("aktiv").eq("id", u.user.id).maybeSingle();
+    if (!prof || prof.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
+
+    const gelesen = await koerperLesen(req, KOERPER_MAX);
+    if (gelesen.zuGross) return json({ error: "Aufnahme zu lang.", grund: "zu_lang" }, 413);
+    const body = gelesen.wert ?? {}, ton = typeof body?.ton === "string" ? body.ton : "";
+    let bytes: Uint8Array | null = null;
+    try { bytes = Uint8Array.from(atob(ton), (c) => c.charCodeAt(0)); } catch { /* kein base64 */ }
+    const sekunden = bytes ? wavSekunden(bytes) : null;
+    if (sekunden === null) return json({ error: "Aufnahme fehlt" }, 400);
+    if (sekunden > MAX_S + 0.5) return json({ error: "Aufnahme zu lang.", grund: "zu_lang" }, 413);
+    if (sekunden < 0.3) return json({ text: "", sprache: null, sekunden, neuronen: 0 });
+    if (!(await drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, Date.now(), FENSTER_MS)))
+      return json({ error: "Zu viele Aufnahmen. Bitte kurz warten.", grund: "zu_viele" }, 429);
+
+    const hilfe = schreibhilfe(body?.namen), gewuenscht = SPRACHEN.includes(String(body?.sprache ?? "")) ? String(body.sprache) : "";
+    const ctl = new AbortController(), uhr = setTimeout(() => ctl.abort(), KI_ZEIT_MS); let rufe = 0;
+    const hoeren = async (sprache: string): Promise<{ status: number; daten: any }> => {
+      rufe += 1;
+      const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/run/${MODELL}`, {
+        method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
+        body: JSON.stringify({ audio: ton, task: "transcribe", vad_filter: true, condition_on_previous_text: false, initial_prompt: hilfe, ...(sprache ? { language: sprache } : {}) }),
+      });
+      if (!r.ok) { try { await r.body?.cancel(); } catch { /* leer */ } return { status: r.status, daten: null }; }
+      return { status: r.status, daten: await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; }) };
+    };
+    let a: { status: number; daten: any };
+    try {
+      a = await hoeren(gewuenscht);
+      //  Eine Sprache, die hier niemand spricht (Niederländisch, Luxemburgisch …) : es war Deutsch, einmal neu.
+      const erkannt = spracheKurz(a.daten?.result?.transcription_info?.language);
+      if (a.status === 200 && !gewuenscht && erkannt && !SPRACHEN.includes(erkannt)) a = await hoeren("de");
+    } catch (e) {
+      if (ctl.signal.aborted) return json({ error: "Zuhören dauert zu lange" }, 504);
+      throw e;
+    } finally { clearTimeout(uhr); }
+    const verbraucht = neuronen(sekunden * rufe);
+    console.log("wily-hoeren", JSON.stringify({ v: FUNKTION_VERSION, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht, status: a.status }));
+    if (a.status === 429) return json({ error: "Kontingent erreicht" }, 429);
+    if (a.status !== 200 || !a.daten?.result) return json({ error: "Zuhören nicht erreichbar" }, 502);
+    return json({ text: textPutzen(a.daten.result.text, hilfe), sprache: spracheKurz(a.daten.result.transcription_info?.language) || null, sekunden: Math.round(sekunden * 10) / 10, neuronen: verbraucht });
+  } catch (e) {
+    console.error("wily-hoeren error:", String((e as Error)?.name || "Fehler"));   // nur der Name, nie ein Inhalt
+    return json({ error: "Fehler beim Zuhören" }, 500);
+  }
+};
+
+Deno.serve((req) => mitCors(req, behandeln));

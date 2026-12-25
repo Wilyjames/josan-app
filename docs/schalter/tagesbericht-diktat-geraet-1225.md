@@ -13,7 +13,9 @@
 
 Première fois sur un appareil : le modèle allemand se charge (49 Mo, une fois ; rien de plus si Wily a déjà écouté ici). L'avancement se lit sous le champ. Appareil trop ancien : comme avant. Le texte va au curseur, la personne le relit et enregistre elle-même.
 
-MESURE
+**Mesuré le 25.12. DANS L'APP** (voix de synthèse au micro de la page, profil Verwaltung, 1440) : 16 phrases de rapport et 2 rapports de deux phrases avec une pause, la moitié avec un bruit de chantier. 8 textes sur 18 exacts (chiffres écrits en chiffres, sans virgule ni point non dits) ; les autres ont un à trois mots faux : « kam » → « kann », « Ein Kollege » → « Mein Kollege », « Schwellen » → « Schwein », « drei » → « der Reihe ». La personne relit avant d'enregistrer. Aucune reconnaissance du navigateur, aucune demande vers l'extérieur. À 390 de large, une phrase, juste.
+
+Au tout premier chargement, la phrase en cours est gardée (avant, le début se perdait). Pas prouvé : une vraie voix, un vrai micro, un vrai téléphone.
 
 Fichiers : `src/modules/tagesbericht/diktatGeraet.js`, `src/modules/tagesbericht/diktat.js`, `src/modules/tagesbericht/components/DiktatKnopf.jsx`, `src/lib/stimme/gross.js`, `public/stimme/nomen-1.txt` (19 688 noms ; tirés de « german-nouns », Wiktionnaire, CC BY-SA 4.0), `src/modules/assistent/stimmeGeraet.js` (`frei`, `darf`).
 

@@ -172,6 +172,8 @@ const CLIENT_DROLES = [
   // un DROIT, une session, une trace — aucune distribution (aucun travail adressé par l'addition des droles)
   "src/lib/adminTuer.js",   // copie de KontoView (legacy/App.jsx, déjà revu) : setDroles = l'administration des Zugänge (le serveur juge, 409 veraltet), garde « garder Administrator ou GF pour soi », cloche « Recht entzogen » à la personne ; Vorführmodus
   "src/lib/vernetzung/ich.js",   // l'identité de la session (verlaufAkteur) gelée, lecture seule : le Zwilling écrit AU NOM de la session, les portes jugent au serveur
+  "src/modules/assistent/voll1224/konto.js",   // 25.12 : le geste « Rolle ändern » de Wily passe par zugangRollenSetzen (adminTuer.js), le droit est jugé avant (darf) et au serveur ; aucune distribution
+  "src/lib/assistent/wissen/fragen/leser/betrieb1224.js",   // 25.12 : affichage seul, quels comptes sont Administrator ; aucune distribution
   "src/lib/vernetzung/wirkung/zugangTuer.js",   // la porte du Zwilling vers zugangRollenSetzen (adminTuer.js) : entwurf / ausfuehren / rueckgaengig (vorher ↔ droles), rien d'autre
   // revue C25 (18.12, REPRISE) — ERREURS SERVEUR, exceptions ÉTROITES comme behinderungKandidaten.js et freigabe1216.js : drole +
   // droles servent seulement à PRÉDIRE un refus du serveur (même règle que lui) pour ne pas envoyer une lecture refusée ; aucune
