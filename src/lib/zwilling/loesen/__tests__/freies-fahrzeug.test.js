@@ -104,7 +104,7 @@ describe("eine Panne : die Person bekommt ein anderes Auto, und ihre Fahrten geh
     expect((await r.weg()).ok).toBe(true); expect([auto("f7"), auto("f5")]).toEqual(["m9", null]); expect(["a", "b"].map((x) => [fg(x).fahrzeugId, fg(x).status])).toEqual([["f7", "Bestätigt"], ["f7", "Bestätigt"]]);
   });
   it("das alte steht in der Werkstatt : zurück heißt, das neue ist wieder frei ; keine Fahrt fährt je wieder mit dem defekten", async () => {
-    kaputt(); fahrten([R("a", FR)]); const r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect(fg("a").fahrzeugId).toBe("f5"); expect(r.hinweis).toContain("gibt nur TT-E 5 wieder frei");
+    kaputt(); fahrten([R("a", FR)]); const r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect(fg("a").fahrzeugId).toBe("f5"); expect(r.hinweis).toContain("macht das neue Fahrzeug wieder frei");
     const z = await r.weg(); expect(z.ok, JSON.stringify(z)).toBe(true); expect([auto("f7"), auto("f5"), fg("a").fahrzeugId]).toEqual([null, null, null]);
   });
   it("sagt die Fahrgemeinschaft nein, bleibt der Tausch, und die Fahrt wird mit dem Grund genannt", async () => {
@@ -118,7 +118,7 @@ describe("eine Panne : die Person bekommt ein anderes Auto, und ihre Fahrten geh
     const { wissenLesen } = await import("../ausfuehren.js"), weiss = (dinge) => wissenLesen({ ursache: "fahrzeug", dinge, wer: wer("fuhrpark") }), D = [{ id: "fahrzeug:f7", grund: "Werkstatt" }, { id: "fahrzeug:f2", grund: "Werkstatt" }];
     await weiss([{ id: "fahrzeug:f7" }]); expect((await knoepfe([{ id: "fahrzeug:f7" }], "fuhrpark")).knoepfe.map((x) => x.id)).not.toContain("fahrzeug-ersatz"); kaputt(); fahrten([R("a", FR), R("b", SA, { mitfahrer: mit(6), plaetze: 8 })]);
     await weiss(D); const k = (await knoepfe(D, "fuhrpark")).knoepfe; expect(k[0]).toMatchObject({ id: "fahrzeug-ersatz", haupt: true, dinge: ["fahrzeug:f7"] });
-    const r = await druck("fahrzeug-ersatz", [{ id: "fahrzeug:f7", grund: "Werkstatt" }], "chefin"); expect(r.text).toMatch(/^Ersatzfahrzeug zugeteilt/); expect([auto("f6"), fg("a").fahrzeugId, fg("b").fahrzeugId]).toEqual(["m9", "f6", "f6"]); expect((await r.weg()).ok).toBe(true); expect([auto("f7"), auto("f6"), fg("a").fahrzeugId]).toEqual([null, null, null]);
+    const r = await druck("fahrzeug-ersatz", [{ id: "fahrzeug:f7", grund: "Werkstatt" }], "chefin"); expect(r.text).toMatch(/^Ersatzfahrzeug zugeteilt/); expect(r.namen).toEqual(["Rosa Muster: TT-F 6, 2 Fahrten damit"]); expect([auto("f6"), fg("a").fahrzeugId, fg("b").fahrzeugId]).toEqual(["m9", "f6", "f6"]); expect((await r.weg()).ok).toBe(true); expect([auto("f7"), auto("f6"), fg("a").fahrzeugId]).toEqual([null, null, null]);
     expect((await TUEREN.rsErsatzGeben({ dinge: ["fahrzeug:f2"] }, wer("chefin"))).text).toBe("Dieses Fahrzeug hat gerade niemand.");
   });
 });
