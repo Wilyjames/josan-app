@@ -35,3 +35,4 @@ Clés récentes éteintes : 29 sur 2 109.
 | Wily comprend sans IA | 28 à 30 % sur 176 phrases neuves | nouvelle méthode donnée à MA-1 |
 - 12:33 « Il n'y a plus le Vollbild modus dans le Zwilling » → cause trouvée, LOTS-VILLE le remet, 51.
 - 12:35 « Comment on utilise le moteur inversé ? » → expliqué : moteur « Woche » (Wochenziel) dans la ville.
+- 12:45 « le truc inversé est très mal fait… même pas un peu compréhensif. Comment tu peux appeler ça Woche ? » → JUMEAU-1 le refait maintenant : nom « Ziel », trois temps (question, étapes, un bouton) ; JUMEAU-3 passe les huit autres moteurs au même test.
