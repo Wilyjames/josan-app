@@ -283,6 +283,7 @@ const HOTES = {
 const SANS_PROP = new Set([
   "fuhrpark/FahrzeugProtokollSheet", "ln/RechnungAbgleich",
   "statistik/WirtschaftCockpit", "todo/Kalender",
+  "chat/TeamAnhang",   // 25.12. : nur mit einem Anhang aufgerufen (anhaenge[id] && …, dreimal)
   "notifications/AndereProfile",   // C2-EINSTELLEN K1 (23.12) : `stand` vient de son hook ; clé AUS, jamais monté ; peint dans notifications/__tests__/c2-andere-profile-1223
 ]);
 
