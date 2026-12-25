@@ -1,7 +1,7 @@
 // ADAPT-JUMEAU-2 (16.12) — banc du lot 6 : l'App Mitarbeiter, « Mein Zwilling » (tiroir d'hier et Premium), clé
 // concept:jumeau_ablaeufe_1216 (livrée AUS). Données du catalogue tiré du code ; aucune personne, aucun montant, aucune paie.
 //  ⑱ AUS : maKatalog null ; le tiroir (deux rendus) au caractère près, avec et sans la clé (rien n'est chargé au rendu) ;
-//  ⑲ AN : les pas « mitarbeiter » du catalogue (168 ; 252 depuis la pose 1217, 535 Abläufe ; 246 depuis C8 K4 : les 6 pas « Tagesbericht schreiben » sont au bureau — recompté pas par pas ci-dessous), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
+//  ⑲ AN : les pas « mitarbeiter » du catalogue (168 ; 252 depuis la pose 1217, 535 Abläufe ; 246 depuis C8 K4 : les 6 pas « Tagesbericht schreiben » sont au bureau ; « Notifications: Senden » (247 au zug44) était un faux pas du scan, une ligne citée avait bougé — recompté pas par pas ci-dessous), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
 //     sous les deux clés ; le rendu : allemand, aucun <select>, ancres neuves, aucun mot de paie.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";

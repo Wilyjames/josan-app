@@ -14,6 +14,7 @@
 .loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
 .loes.fertig > i { translate: 0 -1px; }
 .loes.fertig p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.loes-links { display: inline-flex; flex: none; gap: 0 10px; }
 .loes.fertig p > small { flex: 1 0 100%; }
 .loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
 .loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
@@ -49,7 +50,7 @@
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
 /* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
 .loes[data-einzeln] .loes-wirkung { margin: 0; }
-.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
+.loes.loes[data-einzeln] button.loes-weg:is([data-loesen="mehr"], [data-dossier="ansehen"]) { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
 .loes[data-einzeln] .loes-haupt { gap: 4px 12px; }
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
 .loes.fertig .loes-gelesen { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
@@ -74,3 +75,5 @@
 .loes .loes-stand li b { font-weight: 600; color: var(--tinte); }
 .loes .loes-stand > .loes-hilfe { color: var(--tinte); }
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
+/* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
+.loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }

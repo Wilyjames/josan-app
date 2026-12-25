@@ -131,3 +131,54 @@
 /* En sombre, le geste principal d'une carte Zwilling est doré comme partout, pas blanc. */
 [data-theme=dark] .shell .content .zvh-k[data-haupt] { background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
 [data-theme=dark] .shell .content .zvh-k[data-haupt]:hover:not(:disabled) { background: color-mix(in srgb, var(--nacht-gold, var(--akzent)) 88%, var(--akzent-tinte)); }
+
+/* 25.12.2026 · CSS-BUERO — LE DOSSIER, SMART ET WILY (clé zwilling:dossier_1225), relu à 1500, 1280 et 390, clair et sombre. */
+/* « Das hat Wily nicht verstanden » collait à la feuille du catalogue et au champ de Wily. */
+[data-wpl-auf] > [data-anker="wily-lernt.tor"]:not(#_) { margin-top: 1.25rem; }
+/* En sombre, un geste plein est doré partout : dans Smart, « Jetzt lösen » et les cartes étaient blancs à côté de boutons dorés. */
+[data-theme=dark] .loes button.loes-ja.loes-ja:not(#_),
+[data-theme=dark] .wpl[data-wpl] .wpl-knopf-voll:not(#_):not(.wpl-f2 *) { border-color: transparent; background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+[data-theme=dark] .loes button.loes-ja.loes-ja:not(#_):hover:not(:disabled),
+[data-theme=dark] .wpl[data-wpl] .wpl-knopf-voll:not(#_):not(.wpl-f2 *):hover:not(:disabled) { background: color-mix(in srgb, var(--nacht-gold, var(--akzent)) 88%, var(--akzent-tinte)); }
+/* Drei Pläne côte à côte : chaque ligne d'une carte est à la même hauteur que chez ses voisines. */
+@media screen and (min-width: 1021px) {
+  .zp.zp.zp .zp-drei:not(:has(> .zp-plan > :nth-child(7))):not(:has(> .zp-plan > :last-child:nth-child(-n + 5))) > .zp-plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+}
+@media screen and (max-width: 640px) {
+  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. Dans le volet de Wily ce sont de simples mots : ils restent à gauche. */
+  .loes:not(.wpl-dos *) .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+@media screen and (max-width: 640px) {
+  /* « Wily denkt mit » : un filet égal, pas de barre de couleur à gauche. */
+  .shell .content .jd-zeile-knopf:not(#_) { border-left: 1px solid var(--linie); }
+}
+@media screen and (min-width: 1021px) and (max-width: 1599px) {
+  /* Datencenter : toute la table tient dans la carte, les gestes aussi. */
+  .shell .content .dz-tabelle .tbl.tbl :is(th, td):not(#_) { padding-inline: 6px; }
+  .shell .content .dz-tabelle .tbl.tbl > tbody > tr > td.b:not(#_) { min-width: 8rem; max-width: 8.5rem; }
+  .shell .content .dz-tabelle .tbl.tbl td:first-child > .wchip:not(#_) { padding-inline: 0; border: 0; background: none; }
+  .shell .content .dz-tabelle .tbl.tbl td[data-l="Stand"] > .jw:not(#_) { width: 8.25rem; }
+}
+@media screen and (min-width: 1021px) {
+  /* Mein digitaler Zwilling : tous les petits gestes ont la même largeur, donc les dates commencent au même endroit, aussi après l'appui. */
+  .zn-zeile > .loes:not(.fertig):not(#_) { min-width: 7.5rem; }
+  .zn-zeile > .loes:not(.fertig) > .loes-haupt > .zn-knopf:not(#_) { width: 100%; min-height: 36px; }
+  .zn-zeile > .loes:not(.fertig) > .loes-haupt:not(#_) { width: 100%; }
+  .zn-zeile:has(> .loes) > .zn-zeile-text:not(#_):not(#_) { padding-inline-end: 0; }
+  .zn-zeile:has(> .loes-ganz) > .zn-zeile-text:not(#_):not(#_) { padding-inline-end: 7.5rem; }
+  /* « Wieder offen: … » se lit sous le titre ; le bouton reste seul à droite. */
+  .zn-zeile > .loes[data-beweis="offen"]:not(#_) { display: contents; }
+  .zn-zeile > .loes[data-beweis="offen"] > .loes-w:not(#_) { grid-column: 2; grid-row: 2; margin: 0 0 8px; }
+  .zn-zeile > .loes[data-beweis="offen"] > .loes-haupt:not(#_) { grid-column: 3; grid-row: 1 / span 2; align-self: center; min-width: 7.5rem; }
+}
+/* Dans une carte du bureau en sombre : « Neue Scheine anfordern » aussi en doré. */
+[data-theme=dark] .shell .content .sch-ende-akt > .btn-prim:not(#_):not(:disabled) { border-color: transparent; background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+/* Mein digitaler Zwilling : pas de barre rouge à gauche d'une ligne ; la date en rouge dit déjà l'urgence. */
+.zn .zn-zeile:not(#_)::before { display: none; }
+@media screen and (max-width: 640px) { .zn .zn-mehr .zn-zeile:not(#_) { padding-inline: 12px; } }
+@media screen and (max-width: 1020px) {
+  /* Téléphone et tablette : pas de barre de couleur à gauche ; le chiffre, le mot ou le point disent déjà l'urgence. */
+  .shell .content .zvh .zvh-zahl:not(#_), .shell .content .zvh .zvh-z:not(#_) { border-inline-start: 0; }
+  .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
+  .shell .content .qmu .qmu-f.qmu-f:not(#_) { border-inline-start: 0; padding-inline-start: 18px; background: none; }
+}

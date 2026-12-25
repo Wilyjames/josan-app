@@ -303,6 +303,6 @@
   "src/modules/koordination/logic.js:397 — isoTag lit le jour LOCAL de l appareil alors que fristVorbei/istUeberfaellig lisent le jour de Berlin : meinArbeitstag peut classer « heute » une tâche que le même écran dit überfällig hors fuseau Berlin.",
   "src/modules/koordination/gfKontrolle.js:206 — gfMenuGruppe/gfNav/gfReiterAktiv (l. 199, 206, 214) testent le NOM de rôle « chefin » en dur, alors que gfAbteilungSteuerung.js:40 passe par le droit sonder.gf_abteilung_steuerung (Rechte-Regel ③).",
   "src/modules/koordination/quelleLabel.js:30 — quellenRohText rend le préfixe « Unvollständig gezählt — mindestens eine Quelle schweigt: » même pour une liste vide, quand quellenSchweigenText rend \"\".",
-  "src/modules/koordination/kostenAbteilung.js:106 — periodenKey/periodenLabel de kraftstoff appelés avec l art « tag » : si kraftstoff ne connaît pas « tag », kraftstoffKosten d un jour ne trouve jamais sa ligne et rend 0 au lieu de « nicht gemessen » (doute, non vérifié hors lot)."
+  "src/modules/koordination/kostenAbteilung.js:107 — periodenKey/periodenLabel de kraftstoff appelés avec l art « tag » : si kraftstoff ne connaît pas « tag », kraftstoffKosten d un jour ne trouve jamais sa ligne et rend 0 au lieu de « nicht gemessen » (doute, non vérifié hors lot)."
  ]
 }

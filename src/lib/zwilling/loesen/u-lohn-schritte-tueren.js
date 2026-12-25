@@ -4,7 +4,7 @@
 //  Gelesen wird frisch, mit der Rechnung des Schirms Lohn-Monat. Nichts Gelesenes ist « nichts offen » : dann wird nichts geändert.
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { darfLohnKette } from "../../lohnRecht1223.js"; import { berlinTag } from "../../dates.js";
-import { LOHN_SCHRITT_TUER as T } from "./u-lohn-schritte.js"; import { LOHN_HAUS, lohnLesen } from "./u-lohn-tueren.js"; import { nichts, uhr, viele } from "./vertrag.js";
+import { LOHN_SCHRITT_TUER as T, satzDing } from "./u-lohn-schritte.js"; import { LOHN_HAUS, lohnLesen } from "./u-lohn-tueren.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const KEIN_RECHT = "Dein Profil darf das im Lohn nicht. Gib es als Aufgabe weiter.", UNGELESEN = "Der Lohn-Monat ist gerade nicht gelesen. Es wurde nichts geändert.", BETRAG = "Das kann nur, wer die Beträge je Person sieht.", RUECK = "Im Zwilling zurückgenommen";
@@ -52,6 +52,17 @@ async function satzEintragen({ dinge, person, satz }, wer, H) {
   const r = await einzeln(p, (x) => x.name, async (x) => { const k = await karte(S.lesen, { wer, D: g.D, fest: { maId: x.maId, name: x.name, wert, ab } }); if (k.halt) throw new Error(k.halt); const y = await S.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); return y.neu ? { maId: x.maId, wert, ab, ergebnis: y } : null; });
   const rest = l.length - r.gut.length, weg = r.gut.map(([, x]) => x).filter(Boolean), e = ergebnis(dinge, r, (n) => `${viele(n, "Stundensatz", "Stundensätze")} eingetragen`, (x) => x.name, weg.length ? { porte: "lohnSatzZurueck", args: { dinge: L(dinge), l: weg } } : null);
   return r.gut.length && rest && !r.schlecht.length ? { ...e, hinweis: `Noch ${viele(rest, "Person", "Personen")} ohne Stundensatz.` } : e;
+}
+/** Jede genannte Person bekommt den Satz ab dem Ersten ihres Monats. Was nicht geht (abgeschlossener Monat, Satz schon da), steht bei ihr. */
+async function satzJePerson({ dinge, satz, namen = {} }, wer, H) {
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const wert = Math.round(Number(txt(satz).replace(",", ".")) * 100) / 100; if (!(wert > 0)) return nichts(dinge, "Bitte einen Betrag je Stunde eingeben.");
+  const S = await H.satz(), gut = [], nicht = [];
+  for (const id of L(dinge)) try {
+    const x = satzDing(id); if (!x) throw new Error("Diese Person ist hier nicht bekannt."); const k = await karte(S.lesen, { wer, D: { sd: {} }, fest: { maId: x.maId, name: txt(namen[id]), wert, ab: x.ab } }); if (k.halt) throw new Error(k.halt);
+    const y = await S.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); gut.push([id, y.neu ? { ding: id, maId: x.maId, wert, ab: x.ab, ergebnis: y } : null]);
+  } catch (e) { nicht.push([id, wort(e)]); }
+  if (!gut.length) return { getan: [], nicht, text: nicht.length === 1 ? nicht[0][1] : "Es wurde kein Stundensatz eingetragen.", zurueck: null }; const weg = gut.map(([, x]) => x).filter(Boolean);
+  return { getan: gut.map(([id]) => id), nicht, text: `${viele(gut.length, "Stundensatz", "Stundensätze")} eingetragen, ${uhr()}`, namen: einmal(gut.map(([id]) => namen[id])), zurueck: weg.length ? { porte: "lohnSatzZurueck", args: { dinge: weg.map((x) => x.ding), l: weg } } : null };
 }
 async function satzZurueck({ dinge, l }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const { tueren } = await H.satz(), r = await einzeln(L(l), () => "Stundensatz", async ({ ergebnis: e, ...x }) => { const y = await tueren.stundensatzZurueck({ ...x, ergebnis: e, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); });
@@ -121,6 +132,6 @@ async function bezahlt({ dinge }, wer, H) {
 }
 async function bezahltZurueck({ dinge, monat, personen }, wer, H) { const A = await H.auszahlung(); if (!A.darfAuszahlung(wer && wer.drole)) return nichts(dinge, "Die Auszahlung bestätigt nur die Administration."); const r = await A.auszahlungZuruecknehmen({ monat, personen, grund: RUECK }); return r && !r.fehler ? { getan: L(dinge), nicht: [], text: `Nicht mehr als bezahlt eingetragen, ${uhr()}`, zurueck: null } : nichts(dinge, txt(r && r.fehler) || "Nicht gespeichert."); }
 
-const ALLE = { [T.SATZ]: satzEintragen, [T.SATZ_WAHL]: satzWahl, lohnSatzZurueck: satzZurueck, [T.AUFFAELLIG]: auffaellig, [T.ABZUG]: abzuege, lohnAbzuegeStornieren: abzuegeZurueck, [T.VOR]: vorschuss, [T.VOR_AB]: vorschussAb, lohnVorschussZurueck: vorschussZurueck, [T.ABSCHLUSS]: schliessen, lohnMonatWiederAuf: wiederAuf, [T.DATEV]: datev, [T.PNR]: pnrEintragen, [T.PNR_WAHL]: pnrWahl, lohnPnrZurueck: pnrZurueck, [T.BEZAHLT]: bezahlt, lohnBezahltZurueck: bezahltZurueck };
+const ALLE = { [T.SATZ]: satzEintragen, [T.SATZ_WAHL]: satzWahl, [T.SATZ_JE]: satzJePerson, lohnSatzZurueck: satzZurueck, [T.AUFFAELLIG]: auffaellig, [T.ABZUG]: abzuege, lohnAbzuegeStornieren: abzuegeZurueck, [T.VOR]: vorschuss, [T.VOR_AB]: vorschussAb, lohnVorschussZurueck: vorschussZurueck, [T.ABSCHLUSS]: schliessen, lohnMonatWiederAuf: wiederAuf, [T.DATEV]: datev, [T.PNR]: pnrEintragen, [T.PNR_WAHL]: pnrWahl, lohnPnrZurueck: pnrZurueck, [T.BEZAHLT]: bezahlt, lohnBezahltZurueck: bezahltZurueck };
 export const lohnSchrittTueren = (H = SCHRITT_HAUS) => Object.fromEntries(Object.entries(ALLE).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
 export const TUEREN = Object.freeze(lohnSchrittTueren());

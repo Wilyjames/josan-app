@@ -35,7 +35,7 @@
       "1": "Regler ohne Wirkung: Hinweis „freigabebereit“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Mensch klickt „Lohn freigeben“, frage gefahr (src/modules/lohn/components/LohnBereich.jsx:784), Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -69,7 +69,7 @@
       "1": "Regler ohne Wirkung: Hinweis „Freigabe veraltet (Brutto geändert)“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Mensch klickt ↩, frage mit Pflichtgrund (src/modules/lohn/components/LohnBereich.jsx:805), Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -144,7 +144,7 @@
       "1": "Regler ohne Wirkung: Liste der prüfbaren Zeilen an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick, sammelPruefen, eine Rückfrage (SammelFreigabeKnopf.jsx:44), Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -178,7 +178,7 @@
       "1": "Regler ohne Wirkung: keine Meldung nötig (Rücknahme ist immer eine Entscheidung).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: nur unter Schalter lohn:sammelruecknahme (SammelRuecknahmeKnopf.jsx:31), zwei Rückfragen, Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -246,7 +246,7 @@
       "1": "Informieren: Quelle monatNichtAbschliessbar geht an die Warteschlange (nur laufender Monat, gelesen).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Regler ohne Wirkung: Schritt ist reine Meldung.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -259,7 +259,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "S.lohn.band_nie"
     },
@@ -280,7 +280,7 @@
       "1": "Regler ohne Wirkung: Prüfpunkte und Blocker an Lohn (Prüfassistent).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick in MonatsAbschluss (Modul abschluss) nach Prüfung; erzwungen nur per „Trotzdem schließen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -352,7 +352,7 @@
       "1": "Informieren: Typ der Anomalie und zuständige Rollen, ohne Betrag und Namen.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Regler ohne Wirkung: der Sprung zur Stelle (onZiel) ist reine Navigation; nichts wird geändert.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -423,7 +423,7 @@
       "1": "Regler ohne Wirkung: Hinweis „Export fällig“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick, Rückfragen (datevOhnePnr.js:55, src/modules/lohn/components/LohnBereich.jsx:898), Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -454,7 +454,7 @@
       "1": "Regler ohne Wirkung: keine Meldung (Folgeschritt).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Läuft automatisch nach jedem gelungenen Export (Folgeschritt, kein eigener Klick).",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -467,7 +467,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     }
@@ -525,7 +525,7 @@
       "1": "Regler ohne Wirkung: Hinweis „Abzug wartet“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick, frage gefahr (src/modules/lohn/components/LohnabzuegeTab.jsx:82), Folgemonat-Rückfrage, Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -559,7 +559,7 @@
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Grund eingeben, „Ablehnung senden“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -590,7 +590,7 @@
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Grund Pflicht, Klick „Zurücknehmen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -659,7 +659,7 @@
       "1": "Regler ohne Wirkung: Hinweis „Vorschuss fällig am 15.“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick, frage gefahr (src/modules/lohn/components/LohnabzuegeTab.jsx:349), Folgemonat-Rückfrage, Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -693,7 +693,7 @@
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Grund Pflicht, Klick „Zurücknehmen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -764,7 +764,7 @@
       "1": "Glocke an Lohn existiert (Fuhrpark-Tür).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Entscheidung im Teil FuhrparkAbzuegeTeil, Ausführung über die Tür.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -798,7 +798,7 @@
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Grund Pflicht (fuhrparkAbzug.js:107), Ausführung über die Tür.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -864,7 +864,7 @@
       "1": "Regler ohne Wirkung: Hinweis „Nachweis fällig“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick PDF (Vorlage), danach Spur/Glocke best-effort.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -877,7 +877,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -895,7 +895,7 @@
       "1": "Regler ohne Wirkung: Hinweis nach Freigabe.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Alle freigegebenen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -908,7 +908,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     }
@@ -956,7 +956,7 @@
       "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Eingabe, beim Blur Pflichtgrund-Frage falls Geldquelle, dann Schreiben.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -969,7 +969,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -987,7 +987,7 @@
       "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Stunden + Grund, Klick „Korrektur buchen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1000,7 +1000,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1018,7 +1018,7 @@
       "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: frage mit Pflichtgrund, Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1031,7 +1031,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     }
@@ -1079,7 +1079,7 @@
       "1": "Regler ohne Wirkung: Vorschlag erscheint heute als Zeile (Stufe 2 am Schirm, ohne Zwilling).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Tage + Grund, Klick „Kürzung anwenden“ oder „Nicht kürzen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1110,7 +1110,7 @@
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Grund, Klick „Zurücknehmen“.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1173,7 +1173,7 @@
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Vorschau ist Pflicht vor Speichern (Stufe 2 am Schirm, Mensch).",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1186,7 +1186,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1206,7 +1206,7 @@
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Speichern nach Vorschau, Grund und Bestätigung.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1242,7 +1242,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2852"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2853"
    },
    "erkennung": {
     "heute": null,
@@ -1257,30 +1257,30 @@
      "nr": 1,
      "geste": "lohn.konfigSetzen",
      "titel_de": "Lohn-Konfig (nur bestätigt, Rundung, Ziel-Wochenstunden)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056",
      "schreibt": "Lohn-Konfig über lohnRepository.konfigSetzen + Verlauf lohn_regel_geaendert",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1996",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2385",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1997",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2386",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Änderung schreibt sofort, ohne Rückfrage.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2055",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2056",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1288,30 +1288,30 @@
      "nr": 2,
      "geste": "lohn.konditionenSetzen",
      "titel_de": "Absenz-Matrix, Zuschlagsregeln, Pausen, Nachweis-Sätze, UP-Stichtag, Urlaubsentgelt in Stammdaten",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2002",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2003",
      "schreibt": "Stammdaten (zuschlaege.regeln, absenzRegeln, pausenregel, nachweisSaetze, upRegelAb, urlaubsentgelt) + Journal",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2289",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2482",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2290",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2483",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Sofort-Schreiben ohne Rückfrage; Rechte am Schirm nur unter FIX_GROS1 bzw. lohn.zuschlaege_bearbeiten.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2002",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2003",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1319,30 +1319,30 @@
      "nr": 3,
      "geste": "lohn.vmaRegelSetzen",
      "titel_de": "VMA-Regel (Auszahlung/Hinweis, gültig ab)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241",
      "schreibt": "state:lohnsaetze über lohnRepository.vmaRegelSetzen",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2600",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2600",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2601",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2601",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
-      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2227), Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2228), Ausführung nach Ja.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2240",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2241",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1360,7 +1360,7 @@
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Übernehmen“ nach eingabePruefen und Sperre geschlossener Monate.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1373,7 +1373,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1381,30 +1381,30 @@
      "nr": 5,
      "geste": "lohn.wochenstundenSetzen",
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
-     "schirm": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
+     "schirm": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Übernehmen“/„Speichern“ in der Zeile.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1422,7 +1422,7 @@
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: eindeutige Zeilen vorangekreuzt (Vorschlag, datevPnrUebernahme.js:132), Mensch klickt Übernehmen.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1435,7 +1435,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     },
@@ -1453,7 +1453,7 @@
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick im Nachweis, Monatssperre nur unter Schalter lohn.aussendienst_monatssperre.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1466,14 +1466,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2079"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2080"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -1514,7 +1514,7 @@
       "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Datei wählen, Rückfragen in registerEinlesen, Schreiben bei status ok.",
-      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
+      "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:13); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
@@ -1527,7 +1527,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/autopilot/autopilot.js:12"
+      "beleg": "src/lib/autopilot/autopilot.js:13"
      },
      "schutz": null
     }
@@ -1540,7 +1540,7 @@
    "weiter_soll": [
     {
      "nach": "DL.lohn.monatAbschluss",
-     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2805) braucht das Register."
+     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2806) braucht das Register."
     }
    ],
    "verkettung_stufe": {
@@ -1556,7 +1556,7 @@
    "art": "server_ignoriert",
    "regler": "Stufen 2–5 für jedes Lohn-Ablauf (zwilling_autonomie_setzen / Regler)",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:111",
-   "anschluss_de": "Server deckelt Modul lohn auf 1; Domäne lohn fehlt in AUTOPILOT_DOMAENEN (src/lib/autopilot/autopilot.js:12). Eigener Lohn-Regler je Ablauf mit Standard 1 nötig, sonst wirkt kein Schieber über 1."
+   "anschluss_de": "Server deckelt Modul lohn auf 1; Domäne lohn fehlt in AUTOPILOT_DOMAENEN (src/lib/autopilot/autopilot.js:13). Eigener Lohn-Regler je Ablauf mit Standard 1 nötig, sonst wirkt kein Schieber über 1."
   },
   {
    "id": "ROW.lohn.einst_bundesland",
@@ -1593,15 +1593,15 @@
    "id": "S.lohn.katalog_paie",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:153",
-   "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn/urlaub_antrag = paie, SCHUTZ_FUNKTION personal_lohn = paie; NIVEAU_SCHUTZ_MAX = 1 (src/lib/zwilling/katalog.js:75).",
+   "beleg": "src/lib/zwilling/katalog.js:154",
+   "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn/urlaub_antrag = paie, SCHUTZ_FUNKTION personal_lohn = paie; NIVEAU_SCHUTZ_MAX = 1 (src/lib/zwilling/katalog.js:76).",
    "als_regler_de": "Schutzart paie als Regler mit Standard 1; Erhöhung nur durch Inhaberin."
   },
   {
    "id": "S.lohn.autopilot_ohne_lohn",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/lib/autopilot/autopilot.js:12",
+   "beleg": "src/lib/autopilot/autopilot.js:13",
    "text_de": "AUTOPILOT_DOMAENEN enthält lohn nicht → autopilotAn(lohn) immer falsch: Autopilot handelt nie in der Paie.",
    "als_regler_de": "Domäne lohn mit eigenem Schalter, Standard AUS (= heute)."
   },
@@ -1633,7 +1633,7 @@
    "id": "S.lohn.export_garden",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:513",
    "text_de": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:892) verhindern Export/Abschluss mit falschem Plafond.",
    "als_regler_de": "Harte Garde, kein Regler."
   },
@@ -1649,7 +1649,7 @@
    "id": "S.lohn.fuhrpark_monat",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/fuhrparkAbzug.js:49",
+   "beleg": "src/modules/lohn/fuhrparkAbzug.js:50",
    "text_de": "Fuhrpark-Abzug nur in offenem Zielmonat; unter lohn:audit_fix_1208 failclosed bei unlesbarer Sperre.",
    "als_regler_de": "Harte Garde."
   }
@@ -1719,13 +1719,13 @@
    "quelle": "D4",
    "eintrag": "arbeitsunfall.verbandbuchBearbeiten auf Lohn › Büro (LohnBereich.jsx:2826)",
    "ablauf": "keiner (nur Montage; Ablauf bleibt arbeitsunfall bei D4)",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2841"
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2842"
   },
   {
    "quelle": "D5bis",
    "eintrag": "katalog.js:153 SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/lib/zwilling/katalog.js:153"
+   "beleg": "src/lib/zwilling/katalog.js:154"
   },
   {
    "quelle": "D5bis",
@@ -1929,24 +1929,24 @@
   },
   {
    "id": "lohn.konfigSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056",
    "schreibt": "Lohn-Konfig über lohnRepository.konfigSetzen + Verlauf lohn_regel_geaendert",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1996"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1997"
   },
   {
    "id": "lohn.konditionenSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2002",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2003",
    "schreibt": "Stammdaten (zuschlaege.regeln, absenzRegeln, pausenregel, nachweisSaetze, upRegelAb, urlaubsentgelt) + Journal",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2289"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2290"
   },
   {
    "id": "lohn.vmaRegelSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241",
    "schreibt": "state:lohnsaetze über lohnRepository.vmaRegelSetzen",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2600"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2601"
   },
   {
    "id": "lohn.zuschlagSatzEintragen",
@@ -1957,10 +1957,10 @@
   },
   {
    "id": "lohn.wochenstundenSetzen",
-   "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
+   "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
    "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41"
+   "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:40"
   },
   {
    "id": "lohn.datevPnrUebernehmen",
@@ -2013,18 +2013,18 @@
   },
   {
    "id": "lohn.pausenregelSetzen",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2015",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2016",
    "schreibt": "Stammdaten pausenregel + globale PAUSENREGEL",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2607"
+   "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2608"
   }
  ],
  "zweifel": [
-  "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1951 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1818). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots.",
+  "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1952 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1819). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots.",
   "AZK-Vormonat schreibt state:nachweis direkt vom Schirm (src/modules/lohn/components/NachweisTab.jsx:167) ohne Rechteprüfung; die Monat-zu-Sperre wirkt nur unter Schalter lohn:azk_vormonat_monat_zu (src/modules/lohn/components/NachweisTab.jsx:138, Standard AUS).",
   "lohnEinstellungenRepository.setzen prüft das Recht nur, wenn drole übergeben wird (src/modules/lohn/einstellungen/repository.js:41); der Schirm übergibt es, andere Aufrufer nicht zwingend (Server-Trigger laut Kopf, nicht gelesen).",
   "Die Frist-Erkennung monat_nicht_abschliessbar lebt im Browser (onVorschau nur wenn Lohn-Monat offen, src/modules/lohn/components/LohnBereich.jsx:713); ohne geöffneten Schirm entsteht kein Ereignis.",
-  "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2540) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen.",
+  "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2541) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen.",
   "Kommentar in src/modules/lohn/farben.js nennt #8A5119, der Code setzt #7A5A12 (Z.45) — nur Doku-Abweichung.",
   "Rechte der Profile (master/chefin/lohn) für darfLohn stammen aus rechte.js (außerhalb dieses Lots); auch[] nach Code-Kommentar src/modules/lohn/components/LohnBereich.jsx:763, nicht nach rechte.js verifiziert."
  ]

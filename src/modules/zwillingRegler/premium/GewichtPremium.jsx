@@ -10,8 +10,8 @@ import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
 const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${zpStunden(l.stunden)} ${STD}` : `${l.faelle} ${tt(l.faelle === 1 ? "Fall" : "Fälle")}`);
 
 export default function GewichtPremium({ drole = "", g = null }) {
-  const laedt = useLadephase();
-  const x = g || { gelesen: false, glied: "" };
+  const phase = useLadephase();
+  const x = g || { gelesen: false, glied: "" }, laedt = phase || x.laedt === true;   // liest noch : kein « nicht gelesen »
   const anteil = x.gelesen ? (x.anteil ?? x.anteilFaelle ?? null) : null;
   const nichts = x.gelesen && !x.gesamt.faelle;
   return (

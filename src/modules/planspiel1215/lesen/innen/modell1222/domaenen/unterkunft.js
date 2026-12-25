@@ -92,6 +92,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const wer = (b) => P.name(b.maId, b.name) || "eine Person";
   const tage = g ? g.tage : [];
   const inWoche = (b) => tage.some((t) => deckt(b, t));
+  // une nuit passée ne se règle plus : à régler, ce sont les nuits qui restent ; une semaine entièrement passée se lit telle qu'elle était (A4, 25.12.)
+  const kommend = tag ? tage.filter((t) => t >= tag) : tage, zuKlaeren = new Set(kommend.length ? kommend : tage);
   const objekte = [];
   let ohneStunden = false;
   const stundenAn = (maId, naechte) => {
@@ -139,7 +141,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         const w = hier.filter((b) => deckt(b, t)), n = belegt1(w);
         return { tag: t, zustand: n > 1 ? "doppelt" : n ? "belegt" : hausZu(u, t) ? "zu" : "frei", namen: n === w.length ? w.map(wer) : [...new Set(w.map(wer))] };
       });
-      const doppelt = naechte.filter((n) => n.zustand === "doppelt"), belegt = naechte.filter((n) => n.zustand === "belegt" || n.zustand === "doppelt");
+      const doppelt = naechte.filter((n) => n.zustand === "doppelt" && zuKlaeren.has(n.tag)), belegt = naechte.filter((n) => n.zustand === "belegt" || n.zustand === "doppelt");
       const frei = naechte.filter((n) => n.zustand === "frei"), zu = naechte.filter((n) => n.zustand === "zu");
       const auf = hier.map((b) => ({ b, a: aufenthalt(b) })), imBett = alle.filter((b) => gleich(b.bett, bett));
       const danach = (b) => imBett.some((x) => x !== b && tagAus(x.von) && tagAus(b.bis) && tagAus(x.von) > tagAus(b.bis));
@@ -208,7 +210,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
     // la maison elle-même : ses places cette semaine (les liens `haus:…` y mènent)
     if (P.team && g) {
-      const belegt = tage.map((t) => belegt1(dieWoche.filter((b) => deckt(b, t)))), max = Math.max(...belegt), schliesst = tage.find((t) => hausZu(u, t));
+      const belegt = tage.map((t) => belegt1(dieWoche.filter((b) => deckt(b, t)))), max = Math.max(...belegt.filter((_n, i) => zuKlaeren.has(tage[i]))), schliesst = tage.find((t) => hausZu(u, t));
       objekte.push({ ...objekt({
         id: `haus:${uid}`, art: "bett", name: `${name} · ganzes Haus`, stufe: "bewohnt", zustand: schliesst || plaetze == null ? "ohne" : max > plaetze ? "blockiert" : "ok",
         grund: schliesst ? `Ab ${datumDe(schliesst)} nicht nutzbar.` : plaetze == null ? "Die Zahl der Plätze ist nicht eingetragen." : `Höchstens ${max} von ${mehr(plaetze, "Platz", "Plätzen")} belegt.`,
@@ -235,7 +237,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
     // 3 · plus de têtes que de places
     if (P.team && g && plaetze != null) {
-      const je = tage.map((t) => ({ t, n: belegt1(dieWoche.filter((b) => deckt(b, t))) })), voll = je.filter((x) => x.n > plaetze);
+      const je = tage.map((t) => ({ t, n: belegt1(dieWoche.filter((b) => deckt(b, t))) })), voll = je.filter((x) => x.n > plaetze && zuKlaeren.has(x.t));
       if (voll.length) objekte.push(objekt({
         id: `ueberbelegt:${uid}`, art: "signal", name: `${name}: mehr Personen als Plätze`, stufe: "zuweisen", zustand: "blockiert",
         grund: `${mehr(Math.max(...voll.map((x) => x.n)), "Person", "Personen")} auf ${mehr(plaetze, "Platz", "Plätze")} ab ${datumDe(voll[0].t)}.`,
@@ -253,7 +255,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     for (const [uid, u] of haus) for (const b of wach(u).filter((x) => txt(x.id) && txt(x.maId) && inWoche(x))) je.set(txt(b.maId), [...(je.get(txt(b.maId)) || []), { uid, u, b }]);
     for (const [ma, alle] of je) {
       const ort = (x) => `${txt(x.u.name) || "Unterkunft ohne Namen"}${txt(x.b.bett) ? ` · ${txt(x.b.bett)}` : ", Bett nicht eingetragen"}`;
-      const naechte = tage.map((t) => ({ t, orte: [...new Map(alle.filter((x) => deckt(x.b, t)).map((x) => [ort(x), x])).values()] })).filter((n) => n.orte.length > 1);
+      const naechte = tage.filter((t) => zuKlaeren.has(t)).map((t) => ({ t, orte: [...new Map(alle.filter((x) => deckt(x.b, t)).map((x) => [ort(x), x])).values()] })).filter((n) => n.orte.length > 1);
       if (!naechte.length) continue;
       const beide = [...new Map(naechte.flatMap((n) => n.orte).map((x) => [ort(x), x])).values()], nm = wer(beide[0].b);
       objekte.push(objekt({
@@ -351,7 +353,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const u = haus.get(txt(v.unterkunftId)), bis = tagAus(v.bis), st = txt(v.status);
     if (!txt(v.id) || !u || st === "Storniert" || st === "Beendet") continue;
     const rest = bis ? tageBis(tag, bis) : null, fr = zahl(v.kuendigungsfristTage), kuend = fr ? plusTage(bis, -fr) : null;
-    const danach = !bis ? [] : liste(u.belegungen).filter((b) => istObj(b) && tagAus(b.von) && (!tagAus(b.bis) || tagAus(b.bis) > bis) && (!tagAus(b.bis) || tagAus(b.bis) >= tag));
+    const danach = !bis ? [] : liste(u.belegungen).filter((b) => istObj(b) && tagAus(b.von) && (!tagAus(b.bis) || tagAus(b.bis) > bis) && (!tagAus(b.bis) || tagAus(b.bis) > tag));
     if (rest != null && rest < 0 && !danach.length) continue;
     if (rest == null || rest > VERTRAG_TAGE) {
       const kommt = tagAus(v.von) && tagAus(v.von) > tag, haeuser = txt(u.name) || "Unterkunft";

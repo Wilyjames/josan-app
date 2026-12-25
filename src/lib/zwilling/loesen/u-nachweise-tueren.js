@@ -57,27 +57,33 @@ async function lnVorbereiten({ dinge }, wer, H) {
     const e = await G.lesen({ satz: `Bereite die Leistungsnachweise der KW ${kw(montagVon(x.w))} für ${ort} vor`, welt: { data: { weeks: K.P.weeks, stammdaten: K.P.sd } }, kontext: { drole: wer.drole, person: { name: wer.name }, schreibRechte: wer.schreibRechte }, jetzt: new Date(`${montagVon(x.w)}T12:00:00Z`), lesen: G.quellen });
     if (e.halt) { je.set(k, e.halt); return e.halt; } const a = await G.tueren[e.schritt.porte]({ ...e.schritt.args, von: wer.name }); neu.push(...L(a.neu)); if (!a.ok) { je.set(k, a.refus.text); return a.refus.text; } n += L(a.neu).length; je.set(k, ""); return "";
   });
-  return fertig(r, `${viele(n, "Leistungsnachweis", "Leistungsnachweise")} aus dem Plan ausgefüllt, die Unterschrift fehlt noch`, neu.length ? { porte: "nwLnVorbereitenZurueck", args: { dinge: r.getan, neu } } : null);
+  return fertig(r, `${viele(n, "Leistungsnachweis", "Leistungsnachweise")} aus dem Plan ausgefüllt, die Unterschrift fehlt noch`, neu.length && darf(["dokument_archivieren"], wer) /* archivieren darf nicht jedes Profil : kein Knopf, der abweist (A4) */ ? { porte: "nwLnVorbereitenZurueck", args: { dinge: r.getan, neu } } : null);
 }
 async function lnVorbereitenZurueck({ dinge, neu }, wer, H) { const a = await (await H.lnVorbereiten()).tueren.lnVorbereitetWeg({ ergebnis: { neu }, von: wer.name }); return a.ok ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, a.refus.text); }
 
+/** Die eingereichten Blätter hinter einem Ding : ein Tag, eine Woche einer Baustelle, oder genau ein Blatt (« ln:kl:… »). → posten, oder ein Grund */
+async function eingereicht(H) {
+  const [P, st, { lnManagementListe }] = await Promise.all([H.plan(), H.ln(), import("../../../modules/ln/management.js")]); if (!P || !st) return null;
+  return (id) => {
+    const x = dingLesen(id), w = x && (x.art === "beleg" ? P.weeks.find((y) => y.tag === x.woche) : x.montag && wocheVon(P, x.montag)); if (!w) return WEG; const blatt = (e) => txt(e.rec.fileId) === x.rec || txt(e.gedecktVon || e.key).split("|")[2] === x.rec;
+    const l = lnManagementListe(w, st, P.sd).filter((e) => e.bi === x.bi && (x.d == null || e.d === x.d) && e.rec && e.lnStatus === "eingereicht" && (x.art !== "beleg" || blatt(e))), je = [...new Map(l.map((e) => [e.gedecktVon || e.key, e])).entries()]; if (!je.length) return "Hier wartet kein eingereichter Leistungsnachweis mehr.";
+    return je.map(([key, e]) => ({ key, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: isoDay(e.dd), weekTag: w.tag, bi: e.bi, d: e.d }));
+  };
+}
 /** Der eingereichte Nachweis dieses Tages gilt ; die Tür ist die von Wily (Haken im Plan, genau zurücknehmbar). */
 async function lnAnnehmen({ dinge }, wer, H) {
-  if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); const [P, st, { lnManagementListe }] = await Promise.all([H.plan(), H.ln(), import("../../../modules/ln/management.js")]); if (!P || !st) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen(), neu = [];
+  if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); const E = await eingereicht(H); if (!E) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen(), neu = [], schon = new Set();
   const r = await einzeln(dinge, async (id) => {
-    const x = dingLesen(id), w = x && x.montag && wocheVon(P, x.montag); if (!w) return WEG; const l = lnManagementListe(w, st, P.sd).filter((e) => e.bi === x.bi && (x.d == null || e.d === x.d) && e.rec && e.lnStatus === "eingereicht"), je = [...new Map(l.map((e) => [e.gedecktVon || e.key, e])).entries()]; if (!je.length) return "Hier wartet kein eingereichter Leistungsnachweis mehr.";
-    const a = await t.lnAnnehmen({ posten: je.map(([key, e]) => ({ key, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: isoDay(e.dd), weekTag: w.tag, bi: e.bi, d: e.d })), von: wer.name }); if (!a.ok) return a.refus.text; neu.push(...a.neu); return "";
+    const alle = E(id); if (typeof alle === "string") return alle; const l = alle.filter((p) => !schon.has(p.key)); if (!l.length) return "";   // zwei Tage auf einem Blatt : einmal angenommen gilt für beide
+    const a = await t.lnAnnehmen({ posten: l, von: wer.name }); if (!a.ok) return a.refus.text; neu.push(...a.neu); a.neu.forEach((p) => schon.add(p.key)); return "";
   });
-  return fertig(r, neu.length === 1 ? "Leistungsnachweis angenommen" : `${neu.length} Leistungsnachweise angenommen`, { porte: "nwLnAnnehmenZurueck", args: { dinge: r.getan, neu } });
+  return fertig(r, neu.length === 1 ? "Leistungsnachweis angenommen" : r.getan.length > 1 && neu.length > r.getan.length ? `${r.getan.length} Rückläufe angenommen, zusammen ${neu.length} Leistungsnachweise` : `${neu.length} Leistungsnachweise angenommen`, { porte: "nwLnAnnehmenZurueck", args: { dinge: r.getan, neu } });
 }
 /** Zurück an den, der ihn geschickt hat : die Tür des LN-Managements, mit Grund. Eine Nachricht geht raus, darum kein « Rückgängig ». */
 async function lnZurueckgeben({ dinge, grund, notiz = "" }, wer, H) {
   if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); if (!LN_GRUND.some(([k]) => k === grund)) return nichts(dinge, "Bitte wählen, was nicht stimmt."); if (grund === "sonstiges" && !txt(notiz)) return nichts(dinge, "Bitte in die Notiz schreiben, was nicht stimmt.");
-  const [P, st, { lnManagementListe }] = await Promise.all([H.plan(), H.ln(), import("../../../modules/ln/management.js")]); if (!P || !st) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen();
-  const r = await einzeln(L(dinge).slice(0, 1), async (id) => {
-    const x = dingLesen(id), w = x && x.montag && wocheVon(P, x.montag); if (!w) return WEG; const l = lnManagementListe(w, st, P.sd).filter((e) => e.bi === x.bi && (x.d == null || e.d === x.d) && e.rec && e.lnStatus === "eingereicht"), je = [...new Map(l.map((e) => [e.gedecktVon || e.key, e])).entries()]; if (!je.length) return "Hier wartet kein eingereichter Leistungsnachweis mehr."; if (je.length > 1) return "Hier warten mehrere Leistungsnachweise. Bitte den einzelnen Tag wählen.";
-    const [key, e] = je[0], a = await t.lnZurueckgeben({ posten: [{ key, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: isoDay(e.dd), weekTag: w.tag, bi: e.bi, d: e.d }], grundId: grund, note: txt(notiz), von: wer.name }); return a.ok ? "" : a.refus.text;
-  });
+  const E = await eingereicht(H); if (!E) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen();
+  const r = await einzeln(L(dinge).slice(0, 1), async (id) => { const l = E(id); if (typeof l === "string") return l; if (l.length > 1) return "Hier warten mehrere Leistungsnachweise. Bitte den einzelnen Tag wählen."; const a = await t.lnZurueckgeben({ posten: l, grundId: grund, note: txt(notiz), von: wer.name }); return a.ok ? "" : a.refus.text; });
   return fertig(r, "Leistungsnachweis zurückgegeben", null);
 }
 async function lnAnnehmenZurueck({ dinge, neu }, wer, H) { const a = await (await H.lnPruefen()).lnAnnahmeZurueck({ ergebnis: { neu }, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }); return a.ok ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, a.refus.text); }

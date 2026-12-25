@@ -3,14 +3,14 @@
 //  Sources : les lecteurs RÉELS existants de la V2 « echte Daten » (aucune requête de plus, aucune migration) :
 //   · Schichten heute offen : la Lage réelle filtrée par les droits (anschluss/lageTor.js `v2LageFuerLeser`), les Schichten
 //     dont le segment commence aujourd'hui (Berlin) et dont le PLAN laisse au moins un poste ouvert (lage/planPosten1219.js) ;
-//   · Anträge warten : l'état relayé (anschluss/appStand.js, champ `antraege`), statut « eingereicht » (= App.jsx, Diagnose).
+//   · Anträge warten : l'état relayé (anschluss/appStand.js, champ `antraege`), noch nicht entschieden (lib/antraegeWarten1225.js, dieselbe Regel wie Lage, Cockpit, Diagnose).
 //  Rien d'inventé : une source absente, non lue, sans droit, ou une semaine lue qui ne contient pas aujourd'hui → null,
 //  dit « nicht gelesen » (jamais 0). Aucun montant, aucun motif, aucun id, aucune ville : seulement deux nombres.
 //  PUR : aucune horloge (le jour est passé), aucune I/O.
 // ============================================================
 import { tagVon, istIsoTag } from "../../kern/zeit.js";
 import { planPosten } from "../lage/planPosten1219.js";
-import { offenePosten } from "../../../../lib/planung/wochenVorschlag.js"; import { wocheMitTag } from "../../../../lib/smart/startTag.js";
+import { offenePosten } from "../../../../lib/planung/wochenVorschlag.js"; import { wocheMitTag } from "../../../../lib/smart/startTag.js"; import { wartendeAntraegeVon } from "../../../../lib/antraegeWarten1225.js";
 
 /** Les profils du bureau qui voient la phrase : Geschäftsführung, Administrator, Disposition (Einsatzleitung). */
 export const HEUTE_BUERO_PROFILE = Object.freeze(["chefin", "master", "einsatzleiter"]);
@@ -40,11 +40,11 @@ export function offeneSchichtenPlan(weeks, heute, jetztMin = null) {
 /** Le nombre d'Anträge de la ligne « Anträge entscheiden » de la même page ; pas là : undefined, on compte ici. */
 export const antraegeDerSeite = (zeilen) => { const z = (Array.isArray(zeilen) ? zeilen : []).find((x) => x && x.id === "antr"); return z && Number.isInteger(z.zahl) ? z.zahl : undefined; };
 
-/** Le nombre d'Anträge qui attendent une décision (« eingereicht ») ; null sans droit ou sans source lue. */
+/** Le nombre d'Anträge qui attendent une décision ; null sans droit ou sans source lue. */
 export function wartendeAntraege(stand, leser) {
   if (!(leser && leser.darf && leser.darf.antraege === true)) return null;
   if (!stand || !Array.isArray(stand.antraege)) return null;
-  return stand.antraege.filter((a) => a && a.status === "eingereicht").length;
+  return wartendeAntraegeVon(stand.antraege).length;
 }
 
 /** Les deux morceaux de la phrase : [{ zahl, text }] ; zahl null → « nicht gelesen », ou « wird geladen » tant que la première lecture court (23.12.). */

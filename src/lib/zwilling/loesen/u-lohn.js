@@ -67,7 +67,7 @@ export const LOESUNGEN = Object.freeze([
   { ...STUNDEN, id: "stunden-plan", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.STUNDEN, eingabe: { art: "text", wort: "Grund, falls eine Schicht unter 8 Stunden bleibt", frei: true }, bestaetigen: "Mit den geplanten Stunden abrechnen? Das kann den Lohn ändern.",
     knopf: schichten("Geplante Stunden übernehmen", (z) => `Bei ${z} Schichten die geplanten Stunden übernehmen`, "Überall die geplanten Stunden übernehmen"), wirkung: () => "Der Lohn rechnet mit den Stunden aus dem Plan. Die gemeldete Zeit bleibt lesbar daneben.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), wahl: "plan", grund: txt(eingabe) }) },
-  { ...STUNDEN, id: "stunden-nachfragen", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.NACHFRAGEN,
+  { ...STUNDEN, id: "stunden-nachfragen", kann: "lohnNachfragenKann", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.NACHFRAGEN,
     knopf: () => "Bei der Person nachfragen", wirkung: () => "Jede Person bekommt eine Anfrage mit ihren eigenen Schichten: Zeiten prüfen und sagen, wenn etwas nicht stimmt. Antwort bis morgen, 18:00 Uhr.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...STUNDEN, id: "stunden-ist-grund", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.STUNDEN, eingabe: { art: "text", wort: "Grund, warum weniger als 8 Stunden zählen" },

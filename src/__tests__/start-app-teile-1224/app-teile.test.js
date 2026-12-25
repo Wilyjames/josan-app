@@ -44,6 +44,7 @@ describe("① le découpage", () => {
   it("un nom pris au clic (import()) reste exporté, et le lecteur le prend là où il vit ; une autre forme arrête le build (25.12 : « Plan als PDF » de Wily)", () => {
     const klick = 'const f = async () => { const { Rest } = await import("../../legacy/App.jsx"); Rest(); };';
     expect(leserSpaeter(klick).map((x) => x.namen)).toEqual([["Rest"]]); expect(leserUmschreiben(klick, new Map([["Rest", "spaet"]]))).toBe(klick.replace("App.jsx", "appSpaet.gebaut.jsx")); expect(leserUmschreiben(klick, new Map([["Rest", "kern"]]))).toBe(klick);
+    const mitStil = klick.replace(/import\([^)]*\)/u, (x) => `__mitAppStil(${x})`); expect(mitStil).not.toBe(klick); expect(leserSpaeter(mitStil).map((x) => x.namen)).toEqual([["Rest"]]);   // S5 25.12 : so kommt die Datei nach css-datei-1223.mjs an ; der Build stand
     expect(() => leserSpaeter('import("../../legacy/App.jsx").then((m) => m.Rest());')).toThrow(/sans les noms/); expect(() => leserSpaeter('const m = await import("../../legacy/App.jsx");')).toThrow(/sans les noms/);
     expect(() => leserUmschreiben('const { A, B } = await import("../legacy/App.jsx");', new Map([["A", "ma"], ["B", "spaet"]]))).toThrow(/plusieurs morceaux/);
     const wily = lies("src/modules/assistent/alltag1224.js"); expect(leserSpaeter(wily).flatMap((x) => x.namen)).toEqual(["printEinsatzplan"]);

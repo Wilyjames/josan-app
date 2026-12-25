@@ -28,7 +28,7 @@
       "von": "D5.zustand.aufnahme",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:80",
+      "schreibt": "src/modules/zwillingZustand/laden.js:93",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -44,7 +44,7 @@
       "von": "D5.zustand.baustellenende",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:80",
+      "schreibt": "src/modules/zwillingZustand/laden.js:93",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -60,7 +60,7 @@
       "von": "D5.zustand.neuerAuftrag",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:80",
+      "schreibt": "src/modules/zwillingZustand/laden.js:93",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -76,7 +76,7 @@
       "von": "D5.zustand.nachweisAblauf",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:80",
+      "schreibt": "src/modules/zwillingZustand/laden.js:93",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -92,7 +92,7 @@
       "von": "D5.zustand.lnAbgelehnt",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:80",
+      "schreibt": "src/modules/zwillingZustand/laden.js:93",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -108,7 +108,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:91",
+      "schreibt": "src/modules/zwillingZustand/laden.js:104",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -124,7 +124,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.q2.abwesenheitErsatz",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:91",
+      "schreibt": "src/modules/zwillingZustand/laden.js:104",
       "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
       "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     },
@@ -308,7 +308,7 @@
       "von": "D5.kraftstoff.schaetzWaechter",
       "nach": "D5.kraftstoff.schaetzAlarm",
       "art": "code",
-      "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:94",
+      "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:109",
       "liest": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178",
       "signal": "RPC ks_schaetz_glocken_fuehren(p) mit lot/jeWoche"
     },
@@ -317,7 +317,7 @@
       "nach": "D5.kraftstoff.tankbelegLexoffice",
       "art": "code",
       "schreibt": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
-      "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:260",
+      "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:262",
       "signal": "net.http_post {aktion: abgleichen} an Edge lexoffice-tankbeleg (Abgleich ohne POST)"
     },
     {
@@ -365,7 +365,7 @@
       "nach": "D5.notify.glockeZustellen",
       "art": "code",
       "schreibt": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
-      "liest": "supabase/functions/push-dispatch/index.ts:336",
+      "liest": "supabase/functions/push-dispatch/index.ts:424",
       "signal": "push_uhr_ticken → net.http_post an push-dispatch → push_faellige_beanspruchen (sichtbar_ab erreicht)"
     },
     {
