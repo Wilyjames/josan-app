@@ -96,7 +96,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     if (tage.length) { const zu = await monatZu(monate(w, tage)); if (zu) return nein("monat_geschlossen", zu); }
     const r = await schreiben(weekTag, (s) => { const x = kastenUrteil(s, neu, inhalt, gefuellt, baustelle); if (x) return x; if (neu != null) s.blocks.pop(); leeren(s, gefuellt); return s; });
     if (!r.ok) return r;
-    await verlauf({ aktion: neu != null ? "schicht_geloescht" : "posten_wieder_frei", ref: weekTag, vorher: baustelle, details: { woche: weekTag, block: neu != null ? neu : gefuellt[0].block, ...(gefuellt.length ? { gefuellt: gefuellt.length } : {}), ueber: "zwilling", rueckgaengig: true, freigegebenVon: txt(wer) || null } });
+    await verlauf({ ...(neu != null ? { aktion: "schicht_geloescht" } : { aktion: "posten_wieder_frei" }), ref: weekTag, vorher: baustelle, details: { woche: weekTag, block: neu != null ? neu : gefuellt[0].block, ...(gefuellt.length ? { gefuellt: gefuellt.length } : {}), ueber: "zwilling", rueckgaengig: true, freigegebenVon: txt(wer) || null } });
     return { ok: true };
   }
   const kastenUrteil = (s, neu, inhalt, gefuellt = [], baustelle = "") => {
@@ -119,7 +119,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
       const offen = zeilen.reduce((s, z) => s + tage.filter((d) => !txt(z.perDay[d] && (z.perDay[d].maId || z.perDay[d].name))).length, 0);
-      await verlauf({ aktion: n ? "schichten_angelegt" : "posten_besetzt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
+      await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {
         //  deuxième pas : les lits. Un refus reprend tout, dans l'ordre inverse, et dit quel pas a manqué.

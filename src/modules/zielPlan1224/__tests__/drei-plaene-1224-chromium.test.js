@@ -36,6 +36,11 @@ window.__mitTueren = (karte, rolle, ziel, schon = null) => {
   window.__root = createRoot(document.getElementById("wurzel"));
   zeichnen();
 };
+import { DreiPlaeneBlatt } from "src/modules/zielPlan1224/stadt/DreiPlaeneEmpfang.jsx";
+window.__inStadt = (karte, rolle, ziel) => {
+  _readFromFuerBank(karte); schalterLeserSetzen(() => karte); if (window.__root) window.__root.unmount();
+  window.__root = createRoot(document.getElementById("wurzel")); window.__root.render(h(DreiPlaeneBlatt, { onZu: () => {}, inhalt: h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel }) }));
+};
 const ANFAHRT = () => (id) => { const n = [...String(id)].reduce((x, c) => x + c.charCodeAt(0), 0); return n % 7 === 0 ? { km: null, grund: "Diese Strecke ist noch nicht berechnet." } : { km: 12 + (n % 80) }; };
 // T6 : la première semaine a vraiment tourné (UNE personne abgerechnet par Schicht sur « Baustelle 01 ») ; on est la semaine d'après
 window.__gelernt = (karte, rolle) => {
@@ -56,6 +61,7 @@ window.__zeigen = (karte, rolle, ziel) => {
 `;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:120rem;margin:0 auto}";
 const KARTE = fs.readFileSync(path.resolve("src/modules/zielPlan1224/dreiPlaene1224.css"), "utf8");   // la feuille que le build charge avec la carte
+const STADT = fs.readFileSync(path.resolve("src/modules/zielPlan1224/stadt/dreiPlaeneStadt.css"), "utf8");
 const ZIEL = process.env.SV_CAPTURES ? path.resolve(process.env.SV_CAPTURES) : null;
 const AN = { "zwilling:ziel_drei_plaene_1224": "an" };
 const BUT = { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" };
@@ -69,7 +75,7 @@ async function seite({ breite, dunkel, karte = AN, rolle = "chefin", ziel = BUT,
   await ctx.route(/^(https?|wss?):\/\//, (r) => { anfragen.push(r.request().url()); return r.abort(); });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => fehler.push(String(e && e.message).slice(0, 200)));
-  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style><style>${KARTE}</style></head><body><div id="wurzel"></div></body></html>`);
+  await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style><style>${KARTE}</style><style>${STADT}</style></head><body><div id="wurzel"></div></body></html>`);
   await page.addScriptTag({ content: skript });
   await page.evaluate(([k, r, z]) => window.__zeigen(k, r, z), [karte, rolle, ziel]);
   return { page, ctx, anfragen, fehler };
@@ -179,6 +185,20 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await bild(page, `ja-${breite}-${dunkel ? "dunkel" : "hell"}-1-mit-betten-und-fahrten`); await ctx.close();
   }, 120000);
 
+  for (const breite of [1440, 390]) it(`au-dessus de la ville : la feuille est sombre, même si l'app est claire · ${breite}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel: false, dsf: ZIEL ? 2 : 1 }); await page.evaluate(([k, z]) => window.__inStadt(k, "chefin", z), [AN, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); await page.click('[data-plan-wahl="B"]');
+    const m = await page.evaluate(() => {
+      const f = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), hell = (x) => { f.clearRect(0, 0, 1, 1); f.fillStyle = x; f.fillRect(0, 0, 1, 1); const [r, g, b, a] = f.getImageData(0, 0, 1, 1).data; return a < 200 ? null : (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+      const d = document.querySelector(".zps-dialog"), alle = [...d.querySelectorAll("*")].filter((e) => e.getClientRects().length), eigen = (e) => [...e.childNodes].some((k) => k.nodeType === 3 && k.textContent.trim());
+      const grund = (e) => { for (let x = e; x; x = x.parentElement) { const v = hell(getComputedStyle(x).backgroundColor); if (v != null) return v; } return 1; };
+      return { blatt: grund(d), schlecht: alle.filter(eigen).filter((e) => { const g = grund(e), s = hell(getComputedStyle(e).color); return s != null && Math.abs(g - s) < 0.25; }).map((e) => e.textContent.slice(0, 40)), hellGross: alle.filter((e) => { const b = e.getBoundingClientRect(); return b.width * b.height > 20000 && grund(e) > 0.5; }).length, quer: d.scrollWidth - d.clientWidth };
+    });
+    expect(m).toMatchObject({ schlecht: [], hellGross: 0, quer: 0 }); expect(m.blatt).toBeLessThan(0.2); expect(fehler).toEqual([]);
+    if (ZIEL) await page.screenshot({ path: path.join(ZIEL, `stadt-blatt-${breite}.png`) }); await ctx.close();
+  }, 120000);
+
   for (const [breite, dunkel] of [[1440, false], [1440, true], [390, false], [390, true]]) it(`la Baustelle a déjà son entrée : les places ouvertes d'abord · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 });
@@ -190,8 +210,8 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await page.evaluate(() => { const b = document.querySelector("[data-ja]"); b.click(); b.click(); });   // deux appuis : une inscription
     await page.waitForSelector('[data-getan="eingetragen"]'); await page.waitForTimeout(300);
     expect(await page.evaluate(() => [window.__lager.schreibungen, window.__lager.weeks[1].blocks.length, window.__lager.weeks[1].blocks.at(-1).pers.length])).toEqual([1, vorher[1] + 1, 1]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); await bild(page, `platz-${breite}-${dunkel ? "dunkel" : "hell"}-2-eingetragen`);
-    await page.click("[data-zurueck]"); await page.waitForSelector('[data-getan="zurueck"]'); expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher[0]); expect(fehler).toEqual([]); await ctx.close();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); expect(await page.locator("[data-fehler]").count(), "le deuxième appui ne laisse pas de faux message").toBe(0); await bild(page, `platz-${breite}-${dunkel ? "dunkel" : "hell"}-2-eingetragen`);
+    await page.evaluate(() => { const b = document.querySelector("[data-zurueck]"); b.click(); b.click(); }); await page.waitForSelector('[data-getan="zurueck"]'); await page.waitForTimeout(200); expect(await page.locator("[data-fehler]").count()).toBe(0); expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher[0]); expect(fehler).toEqual([]); await ctx.close();
   }, 240000);
 
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {
