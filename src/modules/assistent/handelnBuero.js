@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -325,7 +325,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
-  return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
+  return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
   ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan

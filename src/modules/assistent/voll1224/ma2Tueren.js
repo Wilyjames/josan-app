@@ -17,7 +17,8 @@ export function ma2Tueren(K, tuer) {
   const nachricht = async (a) => {
     if (!K.setMsgs) return nein("kein_chat", "Der Chat ist gerade nicht bereit. Es ist nichts gesendet."); const { rueckmeldung } = await import("../../../lib/ehrlicheRueckmeldung.js");
     const m = { id: a.ruf, maId: K.me && K.me.id, name: K.name, from: "ma", topic: a.thema, text: a.text, ts: new Date().toISOString(), rd: false, rm: true };
-    const r = await rueckmeldung(K.setMsgs((p) => ((p || []).some((x) => x && x.id === m.id) ? p : [...(p || []), m])), "state:msgs"); return r && !r.ok ? nein("nicht_gesendet", "Die Nachricht ist nicht gesendet. Bitte versuch es gleich noch einmal.") : { ok: true, id: m.id };
+    const r = await rueckmeldung(K.setMsgs((p) => ((p || []).some((x) => x && x.id === m.id) ? p : [...(p || []), m])), "state:msgs"); if (r && !r.ok) return nein("nicht_gesendet", "Die Nachricht ist nicht gesendet. Bitte versuch es gleich noch einmal.");
+    const { maNachrichtLaeuten } = await import("../../notifications/maNachrichtGlocke.js"); await maNachrichtLaeuten(m); return { ok: true, id: m.id };   // S5 25.12. : von Hand geschrieben läutet es bei der Einsatzleitung, über Wily blieb es still
   };
   const anliegen = async (a) => {
     const id = `a${a.ruf}`, r = await K.submit("sonstige", { entwurfId: id, erstellt: new Date().toISOString(), grund: a.text, detail: a.text }); return r && r.ok ? { ok: true, id } : nein("nicht_gesendet", txt(r && r.fehler) || "Dein Anliegen ist nicht gesendet.");

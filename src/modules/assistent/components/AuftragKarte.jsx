@@ -97,7 +97,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
           {stand === "offen" && befehl.blockiert && typeof onWahl === "function" && (befehl.wahl || []).length ? (
             <div className="ja-gesten" data-anker="assistent.befehl.wahl">{befehl.wahl.map((v) => <button key={v.frage} type="button" className="ja-btn ja-btn-stark" disabled={busy} onClick={() => onWahl(v)}>{tt(v.text)}</button>)}</div>
           ) : null}
-          {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch"))) ? null : <>
+          {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch") || (befehl.pruefungen || []).some((p) => p && p.art === "konto" && p.stand === "verweigert"))) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
             <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
               {a.vorschau.filter((v) => a.vorschau.length < 2 || v !== VERLAUF).map((v, i) => <li key={i}>{tt(v)}</li>)}
