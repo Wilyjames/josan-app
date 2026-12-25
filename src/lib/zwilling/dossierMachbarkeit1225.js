@@ -12,6 +12,7 @@ import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js";
 import { ZUORDNUNG_UNKLAR } from "./homonyme1222.js";
 import { zeitfenster, konfliktGruppen, kollidiert, zuteilenZweiStufen, RUHE_MIN } from "./paar1215.js";
 import { scheinLage } from "../hotfixAbdeckung1214.js";
+import { serverGesperrt, serverSperreAn } from "../../modules/v2/anschluss/juges/richter.js";
 import { ohneFunktionUndTitel } from "../../modules/verwaltung/sperreFrage1223.js";
 import { DIENST } from "./loesen/vertrag.js";
 import { weekEinsaetze } from "../woche.js";
@@ -41,12 +42,12 @@ const BEDINGUNG = {
 function plaetzeVon(week, block, tag, leute, weg) {
   const b = L(week && week.blocks)[block]; if (!b) return null;
   const je = new Map(), kennt = (z) => leute.some((m) => (z.maId ? txt(m.id) === z.maId : gleicherName(m.name, z.name))), fort = (z) => weg.some((w) => (w.maId && z.maId ? w.maId === z.maId : gleicherName(w.name, z.name)));
-  let ohneFunktion = 0, zeilen = 0;
-  for (const p of L(b.pers)) { const pd = L(p && p.perDay)[tag]; if (!pd) continue; const z = effektiveZelle(pd), f = txt(pd.funktion); if (!z.name && !f) continue; zeilen += 1; if (z.name && !fort(z) && !kennt(z)) continue; if (!f) { ohneFunktion += 1; continue; } const c = funktionsCode(f) || f; je.set(c, (je.get(c) || 0) + 1); }
-  return { ort: txt(L(b.titles)[tag]) || txt(L(b.titles).find(Boolean)), uhrzeit: txt((L(b.days)[tag] || {}).uhrzeit), iso: isoDay(dayDate(week.monday, tag)) || "", funktionen: [...je].map(([code, anzahl]) => ({ code, anzahl })), ohneFunktion, zeilen };
+  let ohneFunktion = 0, zeilen = 0; const da = [];
+  for (const p of L(b.pers)) { const pd = L(p && p.perDay)[tag]; if (!pd) continue; const z = effektiveZelle(pd), f = txt(pd.funktion); if (!z.name && !f) continue; zeilen += 1; if (z.name && !fort(z) && !kennt(z)) continue; if (!f) { ohneFunktion += 1; continue; } const c = funktionsCode(f) || f; je.set(c, (je.get(c) || 0) + 1); if (z.name && !fort(z)) da.push({ code: c, name: z.name, maId: z.maId }); }
+  return { ort: txt(L(b.titles)[tag]) || txt(L(b.titles).find(Boolean)), uhrzeit: txt((L(b.days)[tag] || {}).uhrzeit), iso: isoDay(dayDate(week.monday, tag)) || "", funktionen: [...je].map(([code, anzahl]) => ({ code, anzahl })), ohneFunktion, zeilen, da };
 }
-const kLesen = (n, fremd) => new Map(L(n && n.kandidaten).map((c) => [c.k, { ...c, grund: c.sicher ? null : (L(n.unsicher).find((u) => (u.maId ? u.maId === c.k : u.name === c.name)) || {}).grund || UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT }]).filter(([k, c]) => c.schonHier || c.sicher || !fremd({ maId: k, name: c.name })));
-const drinNach = (r, code, x, fremd) => { const n = (L(r && r.zeilen).find((z) => z.art === "funktion" && z.code === code) || { naechte: [] }).naechte[0]; if (!n) return null; if (L(n.mobilisierbar).includes(x.name)) return "sicher"; return !fremd(x) && L(n.unsicher).some((u) => (x.maId && u.maId ? u.maId === x.maId : u.name === x.name)) ? "offen" : null; };
+const kLesen = (n, fremd) => new Map(L(n && n.kandidaten).map((c) => [c.k, { ...c, grund: c.sicher ? null : (L(n.unsicher).find((u) => (u.maId ? u.maId === c.k : u.name === c.name)) || {}).grund || UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT }]).filter(([k, c]) => c.schonHier || !["sperre", ...(c.sicher ? [] : ["ohne"])].includes(fremd({ maId: k, name: c.name }))));
+const drinNach = (r, code, x, fremd) => { const n = (L(r && r.zeilen).find((z) => z.art === "funktion" && z.code === code) || { naechte: [] }).naechte[0]; if (!n) return null; if (fremd(x) === "sperre") return null; if (L(n.mobilisierbar).includes(x.name)) return "sicher"; return !fremd(x) && L(n.unsicher).some((u) => (x.maId && u.maId ? u.maId === x.maId : u.name === x.name)) ? "offen" : null; };
 
 /**
  * @param {object} q
@@ -67,9 +68,9 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
     weeks: nah(mehr.weeks || weeks, s.p.iso), sd: s.sd, verf: mehr.verf !== undefined ? mehr.verf : verf, antraege, dokumente: mehr.dokumente !== undefined ? mehr.dokumente : dokumente, jetzt });
 
   /** Ni la fonction ni un titre : le moteur des solutions n'envoie jamais cette personne (FUNKTION_FEHLT) ; ici non plus, sinon le dossier promettrait en haut ce qu'il refuse en bas.
-   *  Le juge, lui, ne nomme que le premier motif (« Verfügbarkeit nicht erklärt ») : on relit donc la même règle (sperreFrage1223.js). Qualifikationen pas lues : personne n'est écarté. */
-  const D = dokumente || {}, fremdLeser = (code, iso) => { const merk = new Map(); return (u) => { if (!Array.isArray(D.qualis)) return false; const m = leute.find((y) => (u.maId ? txt(y.id) === txt(u.maId) : gleicherName(y.name, u.name))), k = m && txt(m.id); if (!m) return false;
-    if (!merk.has(k)) merk.set(k, ohneFunktionUndTitel(scheinLage(D.qualis, m, k, code, new Date(`${iso}T12:00:00`), iso, L(D.maDokumente).filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === k), D.dokumentTypen), m, D.maFunktionen || null, code)); return merk.get(k); }; };
+   *  Le juge, lui, ne nomme que le premier motif (« Verfügbarkeit nicht erklärt ») : on relit donc la même règle (sperreFrage1223.js). « sperre » : la base elle-même refuse cette fonction pour cette personne (plan.sperre_serveur). Qualifikationen pas lues : personne n'est écarté pour un titre. */
+  const D = dokumente || {}, fremdLeser = (code, iso) => { const merk = new Map(); return (u) => { const m = leute.find((y) => (u.maId ? txt(y.id) === txt(u.maId) : gleicherName(y.name, u.name))), k = m && txt(m.id); if (!m) return "";
+    if (!merk.has(k)) merk.set(k, serverSperreAn() && serverGesperrt(m, code) ? "sperre" : Array.isArray(D.qualis) && ohneFunktionUndTitel(scheinLage(D.qualis, m, k, code, new Date(`${iso}T12:00:00`), iso, L(D.maDokumente).filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === k), D.dokumentTypen), m, D.maFunktionen || null, code) ? "ohne" : ""); return merk.get(k); }; };
 
   for (const s0 of S.values()) {
     const s = { ...s0, weg: L(s0.weg) }, week = L(weeks).find((w) => w && txt(w.tag) === txt(s.weekTag));
@@ -81,7 +82,10 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
     s.sd = s.weg.length ? { ...sd, mitarbeiter: leute.filter((m) => !s.weg.some((w) => (w.maId ? w.maId === txt(m.id) : gleicherName(w.name, m.name)))) } : sd;
     s.r = richten(s); s.quellen = L(s.r.stand.fehlendeQuellen); s.posten = [];
     for (const z of L(s.r.zeilen).filter((x) => x.art === "funktion")) {
-      const fremd = fremdLeser(z.code, s.p.iso), n = z.naechte[0], K = kLesen(n, fremd), paar = Array.isArray(n.kandidaten), x = { s, fremd, code: z.code, label: z.label, n, K, paar, offen: paar ? Math.max(0, z.anzahl - [...K.values()].filter((c) => c.schonHier).length) : n.fehlt, kommt: paar ? [] : n.zuBestaetigen.filter((u) => !fremd(u)).map((u) => ({ ...u, sicher: false })), fehlt: n.fehlt + (paar ? 0 : n.zuBestaetigen.filter(fremd).length), konflikt: [] };
+      const fremd = fremdLeser(z.code, s.p.iso), n = z.naechte[0], K = kLesen(n, fremd), paar = Array.isArray(n.kandidaten);
+      // qui tient déjà sa place dans CE Kasten, et que le juge laisse entrer ; absente ou gesperrt, sa place est ouverte
+      const hier = s.p.da.filter((h) => h.code === z.code && (paar ? [...K].some(([k, c]) => c.schonHier && (h.maId ? h.maId === k : gleicherName(c.name, h.name))) : L(n.mobilisierbar).some((m) => gleicherName(m, h.name)))).map((h) => h.name), offen = Math.max(0, z.anzahl - hier.length);
+      const x = { s, fremd, code: z.code, label: z.label, n, K, paar, offen, kommt: paar ? [] : [...n.sicher.filter((name) => !hier.some((h) => gleicherName(h, name))).map((name) => ({ name, sicher: true })), ...n.zuBestaetigen.filter((u) => !fremd(u)).map((u) => ({ ...u, sicher: false }))], fehlt: n.fehlt + (paar ? 0 : n.zuBestaetigen.filter(fremd).length), konflikt: [] };
       s.posten.push(x); POSTEN.push(x);
     }
     S.set(s.id, s);
@@ -102,7 +106,7 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
     if (je[s.id] || !s.posten) continue;
     const kommt = s.posten.flatMap((x) => x.kommt), namen = einmal(kommt.map((c) => c.name)), offen = s.posten.reduce((a, x) => a + x.offen, 0), luecke = s.posten.filter((x) => x.fehlt > 0), quellen = s.quellen.map((q) => QUELLEN[q] || q);
     if (luecke.length) {
-      const zahl = new Map(), gesehen = new Set(); for (const x of luecke) for (const a of [...x.n.ausgeschlossen, ...x.n.unsicher.filter(x.fremd)].map((u) => (x.fremd(u) ? { ...u, grund: AUSNAHME.SCHEIN_FEHLT } : u))) { const k = `${a.maId || a.name}`; if (gesehen.has(k)) continue; gesehen.add(k); zahl.set(a.grund, (zahl.get(a.grund) || 0) + 1); }
+      const zahl = new Map(), gesehen = new Set(); for (const x of luecke) for (const a of [...x.n.ausgeschlossen, ...x.n.unsicher.filter(x.fremd), ...x.n.mobilisierbar.map((name) => ({ name })).filter((u) => x.fremd(u) === "sperre")].map((u) => ({ ...u, grund: { sperre: AUSNAHME.NACHWEIS, ohne: AUSNAHME.SCHEIN_FEHLT }[x.fremd(u)] || u.grund }))) { const k = `${a.maId || a.name}`; if (gesehen.has(k)) continue; gesehen.add(k); zahl.set(a.grund, (zahl.get(a.grund) || 0) + 1); }
       // qui n'a pas la fonction n'explique rien, sauf quand il n'y a personne d'autre
       const alle = [...zahl].sort((a, b) => b[1] - a[1]), mit = alle.filter(([g]) => g !== AUSNAHME.SCHEIN_FEHLT), gruende = (mit.length ? mit : alle).map(([grund, anzahl]) => ({ grund, anzahl, text: `${anzahl} ${GRUND_KURZ[grund] || "nicht einsetzbar"}` })), orte = einmal(luecke.flatMap((x) => x.konflikt));
       const fehlt = luecke.reduce((a, x) => a + x.fehlt, 0), was = und(luecke.map((x) => `${x.fehlt} × ${x.label}`)), warum = [...(orte.length ? [`wer frei ist, wird schon gebraucht für ${und(orte)}`] : []), ...gruende.slice(0, 2).map((g) => g.text)];
