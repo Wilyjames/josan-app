@@ -61,7 +61,7 @@ const GELDENDE = (() => {
       const k0 = plan ? kost(r0.o || { wahl: [] }) : null, k1 = plan ? kost(r1.o || { wahl: [] }) : null; return { t: plan ? 'Mit bestem Plan' : 'Ohne Handeln', g: betrag(plus, minus), k: k1 && { eur: r2(k1.eur - k0.eur), voll: k1.voll && k0.voll, fehlt: [...new Set([...k1.fehlt, ...k0.fehlt])] } }; });
     if (!bns.size) for (const q of l) if (q.bn) bns.add(q.bn); /* Fällt eine Baustelle ganz weg, sind ihre Schichten ab diesem Tag die ausgefallenen: Daran misst sich der Leistungszeitraum der Rechnung. */
     if (!wegS.length) for (const q of l) if (q.art === 'bsweg' && q.bn) { const ab = q.ab && typeof KERN !== 'undefined' ? KERN.berlinMinuten(q.ab, '00:00') : null; for (const x of R.basis({ art: 'woche' }).woche) if (x.bn === q.bn && (ab == null || x.von >= ab)) wegS.push(x); }
-    return tafel(sp, { bns: [...bns], ab: fruehst(wegS), vons: vonAlle(wegS), bsweg: l.filter(q => q.art === 'bsweg').map(q => q.bn), ln: lnB.length > 0 && l.every(q => q.art === 'ln'), gegen: 'Die Woche mit deinen Annahmen, gegenüber heute. Links handelt niemand, heute wie in der Probe. Rechts gilt beide Male der beste Plan.' + (r1.wartet ? ` ${stdM(r1.wartet)} warten auf eine Fahrzeit und zählen hier noch nicht als geleistet.` : '') });
+    return tafel(sp, { bns: [...bns], ab: fruehst(wegS), vons: vonAlle(wegS), bsweg: l.filter(q => q.art === 'bsweg').map(q => q.bn), ln: lnB.length > 0 && l.every(q => q.art === 'ln'), gegen: 'Die Woche mit deinen Annahmen, gegenüber heute. Links handelt niemand, heute wie in der Probe. Rechts gilt beide Male die Planempfehlung.' + (r1.wartet ? ` ${stdM(r1.wartet)} warten auf eine Fahrzeit und zählen hier noch nicht als geleistet.` : '') });
   }
   return { fall, wenn, betrag, tafel };
 })();

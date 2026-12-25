@@ -1,8 +1,8 @@
 // Abnahme 26 · Eine Rechnung, überall dieselbe (Abnahme der vereinten Seite, 23.12.2026: E1, E2, E3)
 //   PS_DIREKT=<ordner>/planspiel-fassung PS_APP_DATEN=<daten.json> node abnahme/test-26-eine-rechnung.mjs      1440×900 und 390×844
 //   E1  Die Vorschau nennt für eine laufende Schicht dieselbe Ankunft wie die Simulation: Stand plus Fahrzeit, nie „ab jetzt“.
-//   E2  „Geht es auf?“: Eine Baustelle, der ein nutzbares Fahrzeug fehlt, heißt nie „geht“. Die Stunden je Baustelle ergeben zusammen die offenen Stunden oben.
-//   E3  Wer erst nach dem Ende einer Schicht ankäme, wird für sie nicht gefragt: kein Schritt, keine Fahrt, keine Kosten, in jedem Vorschlag, in „Vom Ziel her“ und in „Der beste Plan“.
+//   E2  „Machbarkeit“: Eine Baustelle, der ein nutzbares Fahrzeug fehlt, heißt nie „geht“. Die Stunden je Baustelle ergeben zusammen die offenen Stunden oben.
+//   E3  Wer erst nach dem Ende einer Schicht ankäme, wird für sie nicht gefragt: kein Schritt, keine Fahrt, keine Kosten, in jedem Vorschlag, in „Wochenziel“ und in „Die Planempfehlung“.
 //       Trägst du eine kürzere Fahrzeit ein, ist die Schicht wieder dabei.
 // Ankunft und Kosten werden hier noch einmal gerechnet. In der Ausgabe steht kein Name und kein Betrag: nur Anzahl, Minuten, wahr oder falsch.
 import { probe } from './lib.mjs';
@@ -44,13 +44,13 @@ await probe('test-26', process.argv[2], async (T) => {
     await T.js(() => { AN.geldLeeren(); AN.geaendert(); }); await T.rechnet(LANG); const D = await zahlen(); T.pruefe('E3 Ohne die Angabe steht wieder der erste Stand da', D.n === A.n && D.k === A.k && D.std === A.std);
   }
 
-  /* ----- E3 · Vom Ziel her, Der beste Plan ----- */
+  /* ----- E3 · Wochenziel, Die Planempfehlung ----- */
   await rechne('sim:1'); await T.warte(() => { const q = zielSchritte(); return !!q && (q.z.haelt || !!document.querySelector('#tafelR [data-streifen]')); }, LANG); const Z = await T.js(() => { const q = zielSchritte(); return { roh: q.z.s.filter(P26.tot).length, tot: q.n.filter(P26.tot).length, n: q.n.length, soll: P26.von(q.n.filter(s => !P26.tot(s))), ist: KOSTEN.von({ wahl: q.n }).fahrten, moeg: P26.streif('moeg'), mach: P26.streif('mach') }; });
-  T.pruefe('E3 „Vom Ziel her“: kein Schritt und keine Fahrt für eine Schicht, die nicht mehr zu erreichen ist', Z.roh > 0 && !Z.tot && (Z.soll.bett || Z.soll.fahrten === Z.ist), `${Z.roh} im Rechenkern, ${Z.tot} im Vorschlag, ${Z.n} Schritte`); await T.bild('ziel');
+  T.pruefe('E3 „Wochenziel“: kein Schritt und keine Fahrt für eine Schicht, die nicht mehr zu erreichen ist', Z.roh > 0 && !Z.tot && (Z.soll.bett || Z.soll.fahrten === Z.ist), `${Z.roh} im Rechenkern, ${Z.tot} im Vorschlag, ${Z.n} Schritte`); await T.bild('ziel');
   await rechne('sim:3'); await T.warte(() => { const w = R.woche(); return !!w && !!R.ziel('woche') && (!KOMB().length || !!document.querySelector('#tafelR [data-streifen]')); }, LANG); await T.p.waitForTimeout(400); const K = await T.js(() => ({ l: KOMB().map(k => ({ tot: k.x.wahl.filter(P26.tot).length, soll: P26.von(k.x.wahl.filter(s => !P26.tot(s))), ist: KOSTEN.von(k.x).fahrten })), moeg: P26.streif('moeg'), mach: P26.streif('mach') }));
-  T.pruefe('E3 „Der beste Plan“: ebenso, in jedem Plan', K.l.length > 0 && K.l.every(k => !k.tot && (k.soll.bett || k.soll.fahrten === k.ist)), K.l.map(k => k.tot).join(' / ')); T.pruefe('E3 Beide Ansichten zählen dieselben Minuten', Z.moeg === K.moeg && Z.mach === K.mach, `${Z.moeg}/${K.moeg}, ${Z.mach}/${K.mach}`); await T.bild('plan');
+  T.pruefe('E3 „Die Planempfehlung“: ebenso, in jedem Plan', K.l.length > 0 && K.l.every(k => !k.tot && (k.soll.bett || k.soll.fahrten === k.ist)), K.l.map(k => k.tot).join(' / ')); T.pruefe('E3 Beide Ansichten zählen dieselben Minuten', Z.moeg === K.moeg && Z.mach === K.mach, `${Z.moeg}/${K.moeg}, ${Z.mach}/${K.mach}`); await T.bild('plan');
 
-  /* ----- E2 · Geht es auf? ----- */
+  /* ----- E2 · Machbarkeit ----- */
   await rechne('sim:2'); await T.warte(() => !!document.querySelector('#tafelR [data-streifen]'), LANG); await T.p.waitForTimeout(400);
   const G = await T.js(() => { const T0 = STUNDEN.rechne(R.ziel('woche'), []), je = {}; for (const q of T0.l) je[q.bn] = (je[q.bn] || 0) + q.off; const h = [...document.querySelectorAll('#tafelR h3')].find(e => /Jede Baustelle der Woche/.test(e.textContent)), l = [], gr = h && h.closest('details.kuz') /* am Telefon in einer Gruppe (kurz.js) */; for (let e = gr ? gr.lastElementChild.querySelector('button') : h && h.nextElementSibling; e && e.tagName === 'BUTTON'; e = e.nextElementSibling) l.push({ bn: e.querySelector('b').textContent, wort: e.querySelector('strong').textContent, off: e.dataset.offen == null ? null : +e.dataset.offen }); return { je, l, off: T0.off, fahrzeug: T0.fahrzeug }; });
   const falsch = G.l.filter(q => (G.je[q.bn] > 0) === /^geht$/.test(q.wort)).length;

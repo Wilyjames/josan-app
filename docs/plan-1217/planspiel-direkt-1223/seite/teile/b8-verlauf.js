@@ -67,7 +67,7 @@ const VERLAUFK = (() => {
 })();
 window.VERLAUFK = VERLAUFK;
 function pVerlauf() {
-  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['korrekturen', 'Korrekturen', false, 'undo', 'Was geändert wurde: der alte und der neue Wert, wer und wann', KORREKTUR.liste().length || ''], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
+  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Erfahrungswerte', S.verl === 2, 'memo'], ['korrekturen', 'Korrekturen', false, 'undo', 'Was geändert wurde: der alte und der neue Wert, wer und wann', KORREKTUR.liste().length || ''], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
   if (S.verl === 2) return GED.tafel('');   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
   if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}</div>`;
   NACHLESEN.hin();   /* ein nachgelesener Tag */

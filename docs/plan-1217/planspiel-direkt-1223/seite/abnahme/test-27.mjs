@@ -18,7 +18,7 @@ const inAnsicht = (T, i) => T.js(i => {
   if (i === 2) return z(/([\d.]+) Vorg[äa]nge? h[äa]ng/);
   if (i === 3) return z(/(\d+ Personen) springen ein, (\d+ Fahrzeuge) wechseln\. ([\d.,]+ Std\.) bleiben offen/);
   if (i === 4) { const a = z(/(\d+) (?:Ausfälle reißen|Ausfall reißt) Schichten auf/), b = z(/(\d+) Ausfälle geprüft/); return a && b ? [a[0] + ' von ' + b[0]] : null; }
-  if (i === 6) { const m = z(/Der beste Plan der Woche.*?([\d.]+,\d\d) €/); return m ? [Math.round(+m[0].replace(/\./g, '').replace(',', '.')).toLocaleString('de-DE') + ' €'] : null; }
+  if (i === 6) { const m = z(/Die Planempfehlung der Woche.*?([\d.]+,\d\d) €/); return m ? [Math.round(+m[0].replace(/\./g, '').replace(',', '.')).toLocaleString('de-DE') + ' €'] : null; }
   if (i === 7) return z(/(\d+ Personen) haben zuletzt/);
   if (i === 8) return z(/(\d+)warten auf dein Ja/) /* die Kachel: Zahl und Wort ohne Lücke */;
   return null;
@@ -67,7 +67,7 @@ await probe('test-27', null, async T => {
   /* ---------- E ---------- */
   await T.js(() => { S.ruhig = false; }); const vor = await schilder(T); await T.js(() => { const x = R.halt().p.find(q => q.art !== 'fahrzeug'); AN.setze('aus', x.i, 1); }); await T.tu('modus:2', 200); /* seit R32 ändert eine Annahme das Band nur noch in der Simulation (test-60) */ await T.rechnet(LANG); await fertig(T); const nachher = await schilder(T);
   await klickSchild(T, 3); await T.rechnet(LANG); const v4 = await inAnsicht(T, 3);
-  T.pruefe('E1 Ein Ausfall ändert das Schild „Der beste Plan“, und die Ansicht sagt dasselbe', nachher[3].t !== vor[3].t && (!v4 || v4.every(x => nachher[3].t.includes(x.replace(/\s+/g, ' ')))), vor[3].t + ' → ' + nachher[3].t);
+  T.pruefe('E1 Ein Ausfall ändert das Schild „Die Planempfehlung“, und die Ansicht sagt dasselbe', nachher[3].t !== vor[3].t && (!v4 || v4.every(x => nachher[3].t.includes(x.replace(/\s+/g, ' ')))), vor[3].t + ' → ' + nachher[3].t);
   await T.js(() => AN.leeren()); await T.rechnet(LANG); await fertig(T); const wieder = await schilder(T); T.pruefe('E2 Annahme gelöst: Alle Schilder stehen wieder wie zuvor', JSON.stringify(wieder.map(q => q.t)) === JSON.stringify(vor.map(q => q.t)));
   /* ---------- F: ohne Fall ---------- */
   await T.tu('modus:0', 100); const lo = await T.js(async () => { profil('lo'); await new Promise(r => setTimeout(r, 900)); return [...document.querySelectorAll('#motoren button')].map(e => [e.dataset.z, e.innerText.replace(/\s+/g, ' ')]); });

@@ -8,7 +8,7 @@ const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' })
 const einer = async () => { while (i < L.length) {
   const [w, h] = L[i++], N = `${w} × ${h}`, c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 951, isMobile: w < 951 }), p0 = await c.newPage(), err = []; p0.on('pageerror', e => err.push(String(e).slice(0, 140))); const p = await oeffne(p0, f);
   await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 60000 }); await p.evaluate(() => { S.ruhig = true; });
-  for (const [n, a] of [['Jetzt', 'modus:0'], ['Verlauf', 'modus:1'], ['Ersatz', 'modus:2'], ['Der beste Plan', 'motor:3'], ['Vorschau', 'modus:3'], ['Autopilot', 'motor:8']]) {
+  for (const [n, a] of [['Jetzt', 'modus:0'], ['Verlauf', 'modus:1'], ['Ersatz', 'modus:2'], ['Die Planempfehlung', 'motor:3'], ['Vorschau', 'modus:3'], ['Autopilot', 'motor:8']]) {
     await p.evaluate(a => { act('zu'); act(a); }, a); await p.waitForTimeout(700);
     const q = await p.evaluate(() => {
       const sicht = e => { for (let x = e; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).clipPath !== 'none') return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, H = document.querySelector('#rahmen header'), K = [...H.querySelectorAll('button,a')].filter(sicht), T = [], roll = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(x).overflowX) && x.scrollWidth > x.clientWidth + 2) return true; return false; };

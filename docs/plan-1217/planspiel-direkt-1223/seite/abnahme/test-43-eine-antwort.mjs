@@ -1,4 +1,4 @@
-// Der Raum „Probe“ im Zwilling und „Der beste Plan“: eine Rechnung, eine Zahl. Auch mit einer Annahme.
+// Der Raum „Probe“ im Zwilling und „Die Planempfehlung“: eine Rechnung, eine Zahl. Auch mit einer Annahme.
 import { probe } from './lib.mjs';
 const gut = await probe('test-43-eine-antwort', process.argv[2], async T => {
   const ruhe = async () => { await T.p.waitForTimeout(250); await T.warte('R.laeuft===0', 60000); await T.p.waitForTimeout(400); };

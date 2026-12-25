@@ -7,7 +7,7 @@ const EINEANTWORT = (() => {
   l.forEach((d, i) => {
     const o = OBJ[d], live = (k, f, leer) => Object.defineProperty(o, k, { configurable: true, enumerable: true, get: () => { if (!auf()) return leer; const p = plan(i); return p ? f(p) : k === 'u' ? liest() : leer; }, set: () => {} });
     o.n = 'Plan ' + 'ABCDEF'[i] + ' für die Woche'; o.k = 'Plan ' + 'ABCDEF'[i];
-    live('u', p => p.n, 'Dieselbe Rechnung wie „Der beste Plan“'); live('s', p => p.std, null);
+    live('u', p => p.n, 'Dieselbe Rechnung wie „Die Planempfehlung“'); live('s', p => p.std, null);
     live('g', p => `${std(p.std)} lassen sich retten, ${std(p.of)} bleiben offen. ${p.si > .04 ? 'Davon sicher: ' + std(p.si) + '.' : 'Die Zusagen fehlen noch.'} Gezählt ab jetzt, mit fehlenden Personen und Fahrzeugen, ${AN.zahl() ? 'mit deinen Annahmen' : 'nach der Anfahrt'}.`, '');
   });
   /* Was die App selbst durchgespielt hat, zählt anders: Das sagt es dazu. */

@@ -3,7 +3,7 @@
 Object.assign(MSATZ, {
   ziel: () => { const z = R.ziel('woche'); return !z ? 'Wird gerechnet …' : z.gelesen ? z.satz : z.grund; },
   geht: () => { const w = R.woche(); return !w ? 'Wird gerechnet …' : w.gelesen ? `${w.lage.d.n} Schichten zusammen gerechnet: ${stdM(STUNDEN.plan(w).off)} offen in ${zahl(STUNDEN.plan(w).no, 'Schicht', 'Schichten')}.` : w.grund; },
-  plan: () => { const w = R.woche(); return !w ? 'Wird gerechnet …' : !w.gelesen ? w.grund : w.opt[0] ? `Der beste Plan rettet ${stdM(w.opt[0].ger)}. ${stdM(w.opt[0].off)} bleiben offen.` : 'Diese Woche braucht keinen Plan.'; },
+  plan: () => { const w = R.woche(); return !w ? 'Wird gerechnet …' : !w.gelesen ? w.grund : w.opt[0] ? `Die Planempfehlung rettet ${stdM(w.opt[0].ger)}. ${stdM(w.opt[0].off)} bleiben offen.` : 'Diese Woche braucht keinen Plan.'; },
   halt: () => { const h = R.halt(); return !h ? 'Jeder Ausfall wird einzeln gerechnet …' : h.gelesen ? h.satz : h.grund; },
   kosten: () => 'Jeder Vorschlag hat eigene Mehrkosten. Was fehlt, heißt „fehlt“ und zählt nie als 0 €.',
 });

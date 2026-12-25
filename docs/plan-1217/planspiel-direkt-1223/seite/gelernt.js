@@ -255,7 +255,7 @@ const GED = (() => {
   /** die Antwort in einem Satz */
   const kurzSatz = () => { if (!DA) return 'Die echten Antworten sind nicht gelesen: Aus ihnen folgt hier noch nichts.'; if (!G.n) return 'Noch nichts: Es gibt noch keine echte Antwort auf eine Schicht.'; const a = mitAbzugL().length;
     return a ? `${a === 1 ? 'Eine Person hat' : a + ' Personen haben'} zuletzt oft abgesagt, spät geantwortet oder ${a === 1 ? 'war' : 'waren'} unsicher. Gibt es einen gleich guten Vorschlag mit jemand anderem, schlägt die App den vor.` : 'Die App weiß, wer oft absagt und wie schnell geantwortet wird. Im Moment bekommt deshalb niemand einen Abzug.'; };
-  const gvNav = v => funktionen('Was die App gelernt hat', [['verl:0', 'Was ist passiert?', false, 'back']].concat(NAV.map((n, i) => ['gv:' + i, n, v === i, ['memo', 'check', 'chat', 'future', 'cal'][i]])));
+  const gvNav = v => funktionen('Erfahrungswerte', [['verl:0', 'Was ist passiert?', false, 'back']].concat(NAV.map((n, i) => ['gv:' + i, n, v === i, ['memo', 'check', 'chat', 'future', 'cal'][i]])));
   function tKurz(l0, tabs, unten) {
     const W = DA ? wirkung() : [], rech = W.some(q => q.rechnet), ge = W.filter(q => !q.rechnet && (q.neu || q.geaendert)), anders = W.filter(q => !q.rechnet && q.ohne != null && q.ohne >= 0 && q.mit >= 0 && q.ohne !== q.mit), D = (() => { try { return aufDauer(); } catch (e) { return null; } })(), pz = v => komma(v) + ' %';
     const z = (t, c = C.blau, k = '') => `<div class="vc2" style="--t:${c}"><i class="pkt"></i><span>${t}${k ? `<small>${k}</small>` : ''}</span></div>`;
@@ -385,6 +385,6 @@ LEGX.push(({ pk }) => `<h3 class="grp">Gedächtnis</h3><div class="lg">${pk(C.li
 (function gedAn() {
   try {
     const g = GED.daten.g || { n: 0, ab: 0 };
-    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Vorschläge, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], [UNGELESEN.has('stück ged') ? 'Echte Antworten: nicht gelesen' : 'Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
+    PRUEF.push(['Gedächtnis', [['Erfahrungswerte: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Vorschläge, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], [UNGELESEN.has('stück ged') ? 'Echte Antworten: nicht gelesen' : 'Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
   } catch (e) { if ((gedAn.n = (gedAn.n || 0) + 1) < 600) setTimeout(gedAn, 5); else console.error('Gedächtnis: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();
