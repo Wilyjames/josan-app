@@ -1158,6 +1158,8 @@ export const AKTION_LABEL = {
   zielgespraech_eingetragen: "Zielgespräch eingetragen",
   schritt_erledigt_gemeldet: "Schritt als erledigt gemeldet",
   zwilling_hinweis_geschlossen: "Hinweis des Zwillings geschlossen",
+  fuhrpark_lohnabzug_zurueckgenommen: "Fuhrpark-Lohnabzug zurückgenommen",
+  material_lohnabzug_zurueckgenommen: "Material-Lohnabzug zurückgenommen",
   abwesenheit_abgleich_zurueckgenommen: "Abgleich einer Abwesenheit zurückgenommen",
   ausgangsdokument_vorbereitung_zurueckgenommen: "Vorbereitung eines Ausgangsdokuments zurückgenommen", ausgangsdokument_zuordnung_zurueckgenommen: "Zuordnung eines Ausgangsdokuments zurückgenommen",
   lehre_bestaetigt: "Erfahrung bestätigt", lehre_bestaetigung_zurueck: "Bestätigung einer Erfahrung zurückgenommen",
