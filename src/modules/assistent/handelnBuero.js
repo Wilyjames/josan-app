@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { angabeFehlt, angabeText } from "./voll1224/fehltAngabe1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -345,7 +345,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
   else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
   else {
-    const lies = async () => { try { return await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { return { halt: NICHT_GELESEN }; } }; r = await lies();
+    const lies = async () => { try { return await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch (err) { return { halt: angabeFehlt(err) ? angabeText(b.id) : NICHT_GELESEN }; } }; r = await lies();
     // S2 24.12 : une lecture tombée se refait UNE fois avant d'arrêter l'ordre (rien n'est écrit ici) ; les sources de mitQuelle l'ont déjà fait (« ausfall »).
     if (r.halt && !r.ausfall && /\bnicht (?:vollständig )?gelesen\b(?!: Der Server hat zweimal)/u.test(r.halt)) { const p = lesen ? lesen.rsPause || 0 : 900; if (p) await new Promise((f) => setTimeout(f, p)); r = await lies(); }
   }

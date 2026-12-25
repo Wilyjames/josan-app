@@ -120,3 +120,8 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? 0.35 : a.ruf && a.art === "frage" ? FRAGEN.knopf : 0.6)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= Math.max(0.2, a.sicher * 0.6) && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 2).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) };
   } catch { return null; }
 }
+/** « Melde Cleo krank » stand zweimal da : in der Rückfrage und unter « Oder meinst du ». Gezeigt wird darunter nur, was die Antwort nicht schon anbietet. */
+export function oderNeu(liste, f) {
+  const da = new Set((((f || {}).vorschlaege) || []).flatMap((v) => [v && v.ersetzen, v && v.frage, v && v.text]).concat((((f || {}).chips) || []).flatMap((v) => [v && v.frage, v && v.text])).filter(Boolean).map((s) => klein(String(s)).replace(/[\s.?!]+$/u, "")));
+  return (liste || []).filter((s) => !da.has(klein(String(s)).replace(/[\s.?!]+$/u, "")) && !da.has(klein(sagbar(s)).replace(/[\s.?!]+$/u, "")));
+}
