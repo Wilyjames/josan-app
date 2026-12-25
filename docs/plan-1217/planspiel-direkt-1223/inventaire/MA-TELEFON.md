@@ -201,3 +201,4 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 183. 25.12. Photo du Leistungsnachweis : allait au lundi, va maintenant au jour que la ligne nomme ; relue dans la base au banc. 51085966259a8ab0b953eb79556acebc1f87e522
 184. 25.12. Boutons de « Heute » sans réseau, app fermée, rouverte, puis réseau : 11 Schichten, PSA, Fahrt, Zeiten, Material, Krankenschein, LN et Tankbeleg arrivent une fois chacun, à 360 et 390.
 185. 25.12. Ouverture sur un téléphone lent simulé (processeur ×4, 150 ms, 1,5 Mo/s) : la Schicht du jour à 1,3 s au lieu de 3,1 à 3,5 s (clé perf:ma_start_karte_1225) ; l'app entière reste à environ 3,5 s.
+186. 25.12. Première carte de Wily (app du Mitarbeiter) : elle choisissait ses mots selon la phrase de la personne, pas selon la clé ; mêmes mots clairs partout maintenant. ded488b2e9b26e04a65599dade15cb31e6fe3402
