@@ -50,7 +50,9 @@ describe("gedaechtnis · pureté", () => {
       // C2 KONZEPT P3 (22.12, ordre du Chef : le Planspiel porte tout le concept ; planspiel:konzept_lernen_1221 AUS) : l'alignement des semaines (15.1), pur
       "src/modules/planspiel1215/host/lernen1221.js": ["../../v2/gedaechtnis/wochen.js"],
       // JUMEAU-3 (24.12, zwilling:ln_ruecklauf_karte_1224) : les pièces LN par semaine de prestation, pur ; aucune paie
-      "src/modules/zwillingRegler/lnRuecklauf1224/modell.js": ["../../v2/gedaechtnis/lernenLn1220.js"] };
+      "src/modules/zwillingRegler/lnRuecklauf1224/modell.js": ["../../v2/gedaechtnis/lernenLn1220.js"],
+      // JUMEAU-3 (25.12, « Stimmt das noch? ») : la date de révision et le mot du signal, purs ; aucune paie
+      "src/lib/erfahrung/lehreRevision1225.js": ["../../modules/v2/gedaechtnis/voreinstellung.js", "../../modules/v2/gedaechtnis/lektionSchalter.js"] };
     for (const [h, ziele] of Object.entries(HOTES)) {
       const t = readFileSync(resolve(WURZEL, h), "utf8");
       expect([...t.matchAll(/["']([^"']*v2\/gedaechtnis[^"']*)["']/g)].map((m) => m[1]), h).toEqual(ziele);

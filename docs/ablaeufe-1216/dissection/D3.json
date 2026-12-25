@@ -11514,7 +11514,7 @@
       "dispo:chefin",
       "ma (Fahrer par protocole)"
      ],
-     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1678, fuhrparkGlockeEmpfaenger logic.js:1690)"
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1681, fuhrparkGlockeEmpfaenger logic.js:1690)"
     },
     {
      "art": "raeumen",
@@ -15747,7 +15747,7 @@
   },
   {
    "fundstellen": [
-    "src/modules/fuhrpark/reglerSeuils.js:61"
+    "src/modules/fuhrpark/reglerSeuils.js:62"
    ],
    "raison": "RPC de LECTURE netz_signal_regler_waechter_tage (seuils des gardiens, seuilsLaden reglerSeuils.js:55-63)",
    "teil": "fuhrpark"

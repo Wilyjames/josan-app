@@ -63,3 +63,5 @@
 }
 /* « AZK-Aufbau je Mitarbeiter » : am Büro alle Personen auf einmal, wie am 17.12. */
 @media screen and (min-width: 621px) { .shell .content .rf-lohn-auto .lange-liste.lange-liste { max-height: none; overflow: visible; } }
+/* A6 (25.12.2026) : ein Feld für den Grund war am Telefon einen Buchstaben breit, weil Frage und Knopf daneben stehen blieben. Es braucht seinen Platz, der Rest rückt darunter. */
+:is(.kf-beleg-row, .rowbtns, .kf-lt-akt) > .lbl.grow:has(> textarea) { flex-basis: 280px; }
