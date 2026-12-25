@@ -54,5 +54,6 @@ describe("ein Knopf, der nur nein sagt, steht nicht da", () => {
   it("« 7 Tage mehr » nur mit einer offenen Maßnahme ; nicht gelesen : bleibt", async () => {
     const N = [{ id: "NK-20261201-001", massnahmen: [{ id: "1" }] }, { id: "NK-20261201-002", massnahmen: [{ id: "1", gemeldetAm: "x" }] }, { id: "NK-20261201-003", massnahmen: [{ id: "1" }], abschluss: {} }], ids = N.map((n) => `abweichung:${n.id}`);
     expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetFristKann({ dinge: ids })).toEqual([ids[0]]); expect(await qualitaetTueren({ nk: { liste: async () => { throw new Error("x"); } } }).qualitaetFristKann({ dinge: ids })).toBe(null);
+    expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetSchliessenKann({ dinge: ids })).toEqual([]); expect(await qualitaetTueren({ nk: { liste: async () => { throw new Error("x"); } } }).qualitaetSchliessenKann({ dinge: ids })).toBe(null);
   });
 });

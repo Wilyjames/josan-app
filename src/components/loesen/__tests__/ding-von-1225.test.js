@@ -59,7 +59,16 @@ describe("die Sachen des berechneten Falls", () => {
     expect(dingVon(e(6), MEM)).toBe(null); expect(dingVon(e(2), MEM).dinge.map((d) => d.id)).toEqual(["ln:2026-12-21:0-0", "ln:2026-12-21:1-1"]);
   });
   it("fehlendes Material : Baustelle und Artikel", () => { expect(dingVon(fall("material-x", "material_nicht_bereit", ["bedarf:Testdorf BÜ|pa-m5"], { was: "Testdorf BÜ: Absperrbake (Übung) ist nicht bereit" }), MEM)).toMatchObject({ ursache: "material", dinge: [{ id: "bedarf:Testdorf BÜ|pa-m5" }] }); });
-  it("73 Baustellen-Wochen in 14 Nummern : der Knopf von heute", () => { expect(dingLage(fall("rechnung-fehlt", "rechnung_fehlt", ["ergebnis:A"], { was: "Für 73 Baustellen-Wochen fehlt die Rechnung", ids: ["rechnung_fehlt:aelter|a", "rechnung_fehlt:aelter|b"], anzahl: 73 }), MEM).grund).toMatch(/73 gezeigt/); });
+  it("73 Baustellen-Wochen in zwei Bündeln : jede Baustelle, und der Knopf zählt Baustellen, nie Wochen als Rechnungen", () => {
+    const l = dingVon(fall("rechnung-fehlt", "rechnung_fehlt", ["ergebnis:A"], { was: "Für 73 Baustellen-Wochen fehlt die Rechnung", ids: ["rechnung-fehlt", "rechnung_fehlt:aelter|vor|a", "rechnung_fehlt:aelter|vor|b"], anzahl: 73 }), MEM);
+    expect(l.dinge.map((d) => d.id)).toEqual(["kompass:rechnung_fehlt:aelter|vor|a", "kompass:rechnung_fehlt:aelter|vor|b"]); expect(wort(l, { drole: "chefin" })[0]).toBe("Rechnungen von 2 Baustellen zuordnen oder schreiben lassen");
+  });
+  it("Rückläufe je Baustelle und Woche, das Fahrzeug mit seiner eigenen Nummer, die Baustelle ohne Haus", () => {
+    const w = ["ln-woche:2026-12-14:2:Probeheim Strecke", "ln-woche:2026-12-14:1:Beispielhausen Bf"]; expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", w, { was: "2 Rückläufe warten auf die Prüfung" }), MEM)).toMatchObject({ ursache: "pruefen", dinge: [{ id: w[0], name: "Probeheim Strecke" }, { id: w[1] }] });
+    expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", ["ln:2026-12-21:0-0", ...w], { was: "2 Rückläufe warten auf die Prüfung" }), MEM).dinge.map((d) => d.id)).toEqual(w); expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", w, { was: "5 Rückläufe warten auf die Prüfung" }), MEM)).toBe(null);
+    expect(dingVon({ id: "x", art: "meldung", regel: "fahrzeug_bedarf", ids: ["fz-bedarf:2026-12-21:pa-ma-07:2026-12-26_2026-12-27"], anzahl: 1, was: "Für einen Einsatz fehlt ein passendes Fahrzeug" }, MEM)).toMatchObject({ ursache: "fahrzeug", dinge: [{ id: "kompass:fahrzeug_bedarf:fz-bedarf:2026-12-21:pa-ma-07:2026-12-26_2026-12-27" }] });
+    expect(dingVon(fall("unterkunft-x", "unterkunft_fehlt", ["haus:h1"], { was: "Probeheim Strecke: Bedarf bestätigt, kein Haus gebucht" }), MEM)).toEqual({ ursache: "bett", dinge: [{ id: "bedarf-ort:Probeheim Strecke", name: "Probeheim Strecke" }] });
+  });
   it("die Zahl im Satz", () => { expect(["Fehlende Tankbelege: 2", "6 Rückläufe warten", "Für 73 Baustellen-Wochen fehlt", "Abgelaufen: SiPo-Schein", "Testdorf BÜ: ein Posten fehlt", "24.12. fehlt"].map(zahlImSatz)).toEqual([2, 6, 73, null, null, null]); });
 });
 

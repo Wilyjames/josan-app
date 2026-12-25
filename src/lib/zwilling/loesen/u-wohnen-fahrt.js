@@ -12,6 +12,7 @@ export function wohnDing(d) {
   const id = txt(d && typeof d === "object" ? d.id : d), name = txt(d && d.name); let m;
   if ((m = /^bedarf:([^:|]+):(.+)$/u.exec(id))) return { art: "bedarf", ma: m[1], ort: m[2] };
   if ((m = /^ohnebett:(.+)$/u.exec(id))) return { art: "bedarf", ma: m[1] };
+  if ((m = /^bedarf-ort:(.+)$/u.exec(id))) return { art: "bedarf", ort: txt(m[1]) };   // die ganze Baustelle (Fall « kein Haus gebucht »)
   if (/^ohnehaus:/u.test(id)) { m = OHNE.exec(name); return m ? { art: "bedarf", ort: txt(m[1]) } : null; }
   if ((m = /^ohnefahrt:(\d{4}-\d\d-\d\d):(.+)$/u.exec(id))) return { art: "fahrt", tag: m[1], ort: m[2], name: txt((OHNE.exec(name) || [])[1]) || name };
   if (/^unterkunft:./u.test(id) && name && /kein Bett/u.test(txt(d.grund) || "kein Bett")) return { art: "bedarf", name };   // « In der App ist kein Bett dafür eingetragen » : die Zeile heißt wie die Person
