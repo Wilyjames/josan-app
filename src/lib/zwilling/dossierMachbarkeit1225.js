@@ -134,6 +134,10 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
   for (const s of S.values()) if (s.posten && je[s.id]) je[s.id].posten = s.posten.map((x) => ({ code: x.code, label: x.label, benoetigt: x.anzahl, offen: x.offen, fehlt: x.fehlt, antwort: x.fehlt > 0 ? ANTWORT.GESPERRT : je[s.id].antwort === ANTWORT.UNGEPRUEFT ? ANTWORT.UNGEPRUEFT : x.kommt.some((c) => !c.sicher) ? ANTWORT.BEDINGUNG : ANTWORT.BEREIT,
     frei: L(x.n.mobilisierbar).filter((name) => x.fremd({ name }) !== "sperre").length, zuBestaetigen: L(x.n.unsicher).filter((u) => !x.fremd(u)).length, konflikt: x.konflikt }));
   if (mittel) for (const [id, x] of Object.entries(je)) if (mittel[id]) mitMitteln(x, mittel[id]);
+  return ergebnis(je, gelesenAm);
+}
+/** La réponse au-dessus des Schichten. */
+function ergebnis(je, gelesenAm) {
   const l = Object.values(je), zahlen = Object.fromEntries(RANG.map((a) => [a, l.filter((x) => x.antwort === a).length])), antwort = schlimmste(l.map((x) => x.antwort));
   return { antwort, wort: ANTWORT_WORT[antwort], zahlen, satz: l.length < 2 ? (l[0] || {}).satz || "Keine Schicht zu prüfen." : ["bereit", "bedingung", "gesperrt", "ungeprueft"].filter((a) => zahlen[a]).map((a) => `${zahlen[a]} ${{ bereit: "bereit", bedingung: "mit Bedingung", gesperrt: "gesperrt", ungeprueft: "nicht geprüft" }[a]}`).join(" · "), gelesenAm, neuLesen: zahlen.ungeprueft > 0, je };
 }
@@ -148,6 +152,22 @@ function mitMitteln(x, m) {
   const fehlen = einmal([...x.quellen, ...L(m.quellen)]); if (L(m.quellen).length) { x.quellen = fehlen; return setzen(ANTWORT.UNGEPRUEFT, `Nicht gelesen: ${und(fehlen)}.`); }
   if (gelb.length && x.antwort !== ANTWORT.UNGEPRUEFT) { x.bedingungen = [...x.bedingungen, ...gelb.map((g) => ({ text: MITTEL[g.grund][0], dienst: MITTEL[g.grund][1], wer: DIENST[MITTEL[g.grund][1]], name: "", maId: "" }))]; return setzen(ANTWORT.BEDINGUNG, `${und(x.bedingungen.map((b) => b.text))}.`); }
   return x;
+}
+
+/** Un lit manque, un véhicule, du matériel : le problème ouvert n'est pas une place vide. */
+export const BEREICH_VON = Object.freeze({ bett: ["unterkunft", "Unterkunft"], fahrzeug: ["fahrzeug", "Fahrzeug|Fuhrpark"], material: ["material", "Material"] });
+/**
+ * JUMEAU-2 (25.12.2026 ; vu à l'écran : sous « kein Haus gebucht », « 2 gesperrt · Material fehlt ») : pour ces causes, seulement ce qui parle d'elles ; le reste a son propre cas.
+ * Une Schicht sans rien à en dire se tait. → le même résultat, plus court, ou null : rien à dire ici.
+ */
+export function nurBereich(r, art, mittel) {
+  const b = BEREICH_VON[art]; if (!b || !r) return r; const quelle = new RegExp(b[1], "u"), je = {};
+  for (const [id, x] of Object.entries(r.je)) {
+    const m = (mittel || {})[id]; if (!m) continue;
+    const y = mitMitteln({ ...x, antwort: ANTWORT.BEREIT, wort: ANTWORT_WORT.bereit, satz: "", gruende: [], bedingungen: [], quellen: [], hilfe: null }, { gruende: L(m.gruende).filter((g) => g.grund === b[0]), quellen: L(m.quellen).filter((q) => quelle.test(q)) });
+    if (y.antwort !== ANTWORT.BEREIT) je[id] = y;
+  }
+  return Object.keys(je).length ? ergebnis(je, r.gelesenAm) : null;
 }
 
 // ---------- le plus petit changement ----------
