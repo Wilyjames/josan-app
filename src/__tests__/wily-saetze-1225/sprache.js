@@ -60,4 +60,14 @@ export default [
   ["lohn", "Mach den Lohn von Max fertig", "g:lohn-freigeben"],
   ["lohn", "Schick allen ihre Abrechnung", "g:lohnabrechnung-da"],
   ["statistiker", "Mach mir eine Excel von den Stunden", "g:stat_export"],
+  // S1 25.12 : dritte Reihe (106 nie gesehene Sätze)
+  ["lohn", "Max hat im Dezember zwei Nachtschichten zu wenig drauf", "g:klaerung-neu"],
+  ["chefin", "Stell einen neuen Kunden an, die Muster Gleisbau", "g:kunde_neu"],
+  ["master", "Mach aus Max einen Teamleiter", "g:konto_rolle"],
+  ["master", "Wer darf alles die Löhne sehen?", "sys-f7"],
+  ["einsatzleiter", "Mach Max am Montag in Bahnhof Muster zum Teamleiter", "g:po_ein"],
+  ["chefin", "Gib Anna den Brückentag frei", "g:urlaub_eintragen"],
+  ["material", "Die Bestellung von letzter Woche ist angekommen", "mat-f25"],
+  ["lnb", "Auf dem Zettel von Bahnhof Muster steht eine Stunde zu viel", "g:ln_nein"],
+  ["statistiker", "Mach mir eine Übersicht vom Dezember als PDF", "g:stat_export"],
 ];

@@ -118,6 +118,7 @@ const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:
 export const neueBitteMa = (q, welt) => !!(welt && welt.ma) && !!maReich(q, { ...maZeug({ welt }), nurRegel: true });
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
+  if (EIGENER_SATZ(txt(q).replace(/[.!\s]+$/u, "")) && /beginn|tag|wann|betrag|uhr|bis/iu.test(haltText(x && x.befehl))) return false;
   if (eigeneMeldung(q, x)) return false;   // A5 25.12 : « material fehlt » ist kein Grund für den Tausch
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || NEUE_FRAGE.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (/^Wie viel\b|\bBetrag\b.*\?/u.test(haltText(x.befehl)) && !/\d|zwei|drei|vier|fünf|hundert|tausend|weil|wegen|für/iu.test(s)) return false;   // MA-1 25.12 : « Wie viel brauchst du? » schluckte « ich brauche eine Kopie von meinem Vertrag »
@@ -151,7 +152,9 @@ export function anderePerson(befehl, wert, art, welt) {
   const worte = klein(wert).split(/[^\p{L}-]+/u); return ((woerterDerWelt(welt) || {}).personen || []).map((x) => klein(x && x.name !== undefined ? x.name : x).split(/\s+/u)).some((n) => n[0] && n[0].length > 2 && worte.includes(n[0]) && !da.includes(n[0]));
 }
 /** Sieht das wie ein Wert aus (« KW 52 », « Musterstadt », « am Freitag », « 300 Euro »), nicht wie eine Frage oder ein neuer Auftrag? */
-export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && !eigeneMeldung(s, null) && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne|hat|hab|habe|haben|kann|darf|sind|gibts?|muss|soll|azk)(?![\p{L}])/iu.test(s) && !NEUE_FRAGE.test(s); };
+/** S1 25.12 : « Cleo soll am Montag nicht arbeiten » ist ein eigener Auftrag und kein Wert (es wurde der Beginn des Stundensatzes davor). */
+const EIGENER_SATZ = (s) => s.split(/\s+/u).length >= 5 && /^\p{Lu}\p{L}+(?:\s+\p{Lu}\p{L}+)?\s+(?:soll|will|möchte|muss|braucht)\s/u.test(s) && /(?:heute|morgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|woche|\d)(?!\p{L})/iu.test(s) && /\s(?:nicht\s+)?(?:arbeiten|kommen|fahren|haben|frei|machen|mitfahren|raus|weg|bleiben|gehen)$/iu.test(s);
+export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && !EIGENER_SATZ(s) && !eigeneMeldung(s, null) && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne|hat|hab|habe|haben|kann|darf|sind|gibts?|muss|soll|azk)(?![\p{L}])/iu.test(s) && !NEUE_FRAGE.test(s); };
 const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
 export async function wertAufKarte(befehl, satz, wert, { lies, welt = null, angabe = false, kurz = true } = {}) {
