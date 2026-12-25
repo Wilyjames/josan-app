@@ -82,3 +82,12 @@ it("voir : chaque pièce une fois, une lecture tombée ne compte pas, un non gar
   expect((await belegAnsehen({ beleg: b, name: "x", frag }, { lesen: async () => ({ stand: "nicht_lesbar" }), zeig, fragen: async () => true })).code).toBe("nicht_lesbar"); expect(ungesehen(b)).toEqual(["d1", "d2"]);
   expect((await belegAnsehen({ beleg: b, name: "x", frag }, { lesen: async (n) => ({ datei: { n } }), zeig, fragen: async () => false })).code).toBe("nicht_bestaetigt"); expect(gezeigt).toEqual(["d1", "d2"]); expect(ungesehen(b)).toEqual([]);
 });
+it("ein Beleg aus mehreren Teilen : alles, ein Teil, ein Teil mit anderem Betrag, ein Teil abgelehnt ; ohne Teil fragt Wily, welcher", async () => {
+  const x = WELTQ.anfragen.find((a) => a.beleg && a.beleg.id === "b4"); const T = (id, betrag, status = "eingereicht") => ({ id, dateien: [], betrag, status }); x.beleg = { ...x.beleg, teile: [T("t1", 40), T("t2", 20), T("t3", 10, "geprueft")] };
+  const s1 = async (s) => { const b = await karte(s), k = b.auftrag && b.auftrag.schritte.find((y) => /Teil/.test(y.porte)); return k ? [k.porte, k.args.teilId || "", k.args.ablehnen ? k.args.grund : k.args.betrag ?? "", k.text] : halt(b); };
+  expect(await s1("Gib den Beleg von Piet frei")).toEqual(["tankbelegTeileFreigeben", "", "", "Beim Beleg von Piet Entwurf 2 Teile mit 60,00 € freigeben und den Beleg abschließen"]);
+  for (const s of ["Gib Teil 2 vom Beleg von Piet frei", "Gib den zweiten Teil vom Beleg von Piet frei", "Genehmige den 2. Teil vom Beleg von Piet"]) expect([s, id(s), await s1(s)]).toEqual([s, "kb_entscheiden", ["tankbelegTeilEntscheiden", "t2", "", "Teil 2 vom Beleg von Piet Entwurf mit 20,00 € freigeben"]]);
+  expect(await s1("Gib Teil 2 vom Beleg von Piet mit 18,50 Euro frei")).toEqual(["tankbelegTeilEntscheiden", "t2", 18.5, "Teil 2 vom Beleg von Piet Entwurf mit 18,50 € freigeben"]);
+  expect(await s1("Lehn Teil 1 vom Beleg von Piet ab, foto is unscharf")).toEqual(["tankbelegTeilEntscheiden", "t1", "unleserlich", "Teil 1 vom Beleg von Piet Entwurf ablehnen: unleserlich"]);
+  expect(await s1("Gib Teil 3 vom Beleg von Piet frei")).toContain("schon geprüft"); expect(await s1("Gib Teil 5 vom Beleg von Piet frei")).toContain("nur 3 Teile"); const w = await karte("Lehn den Beleg von Piet ab, foto is unscharf"); expect(w.antwort.vorschlaege.map((c) => c.text)).toEqual(["Teil 1", "Teil 2"]); expect((await s1(w.antwort.vorschlaege[1].frage)).slice(0, 3)).toEqual(["tankbelegTeilEntscheiden", "t2", "unleserlich"]);
+});
