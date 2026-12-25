@@ -947,22 +947,32 @@
    ]
   },
   "src/modules/ln/rueckweg1224.js": {
-   "lignes": 151,
+   "lignes": 168,
    "tranches": [
     [
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ],
+    [
+     152,
+     168,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : ne reprend que NOTRE refus (rec.pruefTs === am, état encore « abgelehnt », état d'avant connu et différent) ; remet st, motif, note, compteur, pruefTs d'avant ; écrit la copie serveur si dualSchreiben, journal ln_ablehnung_zurueckgenommen avec motif obligatoire, enlève les cloches du refus sauf ln-eingereicht, ferme l'entrée du refus, cloche au collaborateur dans sa langue (un envoi raté est seulement noté en console)"
     ]
    ]
   },
   "src/modules/ln/zwillingLn1225.js": {
-   "lignes": 8,
+   "lignes": 15,
    "tranches": [
     [
      1,
      8,
      "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ],
+    [
+     9,
+     15,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : lnDanach : la phrase d'avant le « Ja » ; refus : le jour reste sans Nachweis valable ; acceptation : compte les autres jours du même Kasten qui en attendent encore un ; un Nachweis sur plusieurs jours rend une phrase vide plutôt qu'un compte faux"
     ]
    ]
   },
@@ -973,6 +983,26 @@
      1,
      18,
      "Neuf, lu en entier le 2026-12-25 : « Nachweis ansehen » dans la ville : l'aperçu du LN-Management (DateiVorschau), une feuille après l'autre ; rien d'ouvrable : la phrase le dit ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnHinweise.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 2026-12-25 : bandeau des autres semaines (nombre, six semaines au plus, chacune une fois) et LnPruefPanel, posés sous le contenu ; hinweiseOben : en haut seulement pour « pruefen » et « fehlend », ou sans la structure ; aucune lecture, aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/ln/useLnDokumente1225.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-25 : lecture seule des têtes de documents (dokumenteListeAbfrage, même clé de cache) pour que menu, cockpits et Aufgaben ne comptent plus manquant un Nachweis rempli dans l'app ; seulement pour les profils dont le menu LN lit déjà ces têtes ; null quand non lu ou en erreur : la liste compte alors comme sans elles"
     ]
    ]
   }
@@ -2458,6 +2488,10 @@
     "src/modules/ln/rueckweg1224.js:119",
     "src/modules/ln/rueckweg1224.js:120",
     "src/modules/ln/rueckweg1224.js:121",
+    "src/modules/ln/rueckweg1224.js:131",
+    "src/modules/ln/rueckweg1224.js:132",
+    "src/modules/ln/rueckweg1224.js:133",
+    "src/modules/ln/rueckweg1224.js:135",
     "src/modules/ln/rueckweg1224.js:146",
     "src/modules/ln/rueckweg1224.js:147",
     "src/modules/ln/rueckweg1224.js:148",

@@ -1,12 +1,17 @@
 {
  "fichiers": {
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 58,
+   "lignes": 65,
    "tranches": [
     [
      1,
      58,
      "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     59,
+     65,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : deux règles d'écran : le Monatsabschluss sans boîte à toutes les largeurs, la liste AZK entière à partir de 621 px ; que de la hauteur, aucun montant ni bouton caché"
     ]
    ]
   },

@@ -1,0 +1,8 @@
+/* 25.12.2026 : « Nach Tag » (22 Zeilen), « Ohne LN » (6 Kästen) und « Dateien » standen in einer Box von 540 px. Im Büro ist die Liste ganz ;
+   am Telefon auch, bis 30 Zeilen (dieselbe Grenze wie überall), darüber behält sie ihre Box. */
+@media screen and (min-width: 621px) {
+  .shell .content .ln-mgmt .sec > .sec-b.sec-b { max-height: none; overflow-y: visible; }
+}
+@media screen and (max-width: 620px) {
+  .shell .content .ln-mgmt .sec > .sec-b.sec-b:not(:has(> :nth-child(33))) { max-height: none; overflow-y: visible; }
+}
