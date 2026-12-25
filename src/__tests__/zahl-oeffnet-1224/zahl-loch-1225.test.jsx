@@ -1,5 +1,7 @@
 // Z2, 25.12.2026 — Cockpit, Koordination, Verwaltung : jede Summe öffnet ihre Teile, auf den Cent ; zeigt eine Zahl ein Loch, trägt sie den Knopf, der es schließt.
 import { afterEach, describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import ZahlLoch from "../../modules/statistik/components/ZahlLoch.jsx";
 import { SUMME, zahlTeile } from "../../modules/statistik/zahlTeile1224.js";
 import { loecherVon, ueberfaellig } from "../../modules/statistik/zahlLoch1225.js";
 import { kostenPostenAus } from "../../modules/statistik/firmenkosten.js";
@@ -54,6 +56,12 @@ describe("das Loch und sein Knopf", () => {
   });
   it("jedes Loch hat für jedes Profil der Statistik mindestens einen Knopf", () => {
     for (const drole of ["chefin", "statistiker", "teamleiter", "lohn", "verwaltung", "qm"]) for (const [k, s] of [[SUMME, "kosten"], [SUMME, "erloes"], [SUMME, "gewinn"], [SUMME, "zuKassieren"]]) for (const l of loch(k, s)) expect([drole, l.ursache, knoepfeFuer(l.ursache, l.dinge, { drole, name: "Test" }).knoepfe.length > 0]).toEqual([drole, l.ursache, true]);
+  });
+});
+
+describe("am Schirm", () => {
+  it("jedes Loch mit Zahl, Betrag und seinen Zeilen ; ohne Loch nichts", () => {
+    const h = renderToStaticMarkup(<ZahlLoch loecher={loch(SUMME, "kosten")} />).replace(/\u00a0/g, " "); expect(h).toContain("Kosten ohne Baustelle: 1 · 25,00 €"); expect(h).toContain("Bohrer · 07.12.2026"); expect(h).toContain("Personen ohne Stundensatz: 2"); expect(renderToStaticMarkup(<ZahlLoch />)).toBe("");
   });
 });
 

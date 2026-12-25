@@ -63,7 +63,7 @@ import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
 // WirtschaftCockpit) l'importent, la copie jumelle d'ici est supprimée.
 import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
-import { useMaterial } from "../../material/hooks.js"; import ZahlTeile, { Zahl } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
+import { useMaterial } from "../../material/hooks.js"; import { ZahlTeile, Zahl, useZahlAuf, SUMME } from "../../statistik/zahlOeffnen1225.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   darfAufgabeZuweisen,   // GF-03 (07.11.2026)
