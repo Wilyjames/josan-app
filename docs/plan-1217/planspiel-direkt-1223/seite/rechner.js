@@ -311,8 +311,8 @@ var RECHNER = (() => {
   }
   /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
   function* vorabFolge() {
-    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; for (const id of ids) yield { art: 'fall', id }; for (const id of ids) yield { art: 'gegen', id };
-    const h = yield { art: 'halt' }, z = yield { art: 'ziel', zid: 'woche' }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
+    /* zuerst, was Machbarkeit, Ziel, Empfehlung und Absicherung als erste Antwort zeigen ; die Vergleiche der Fälle (gegen) dauern am längsten und kommen danach */
+    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; const z = yield { art: 'ziel', zid: 'woche' }; for (const id of ids) yield { art: 'fall', id }; const h = yield { art: 'halt' }; for (const id of ids) yield { art: 'gegen', id }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
     for (const p of L(h && h.p).slice(0, 40)) yield p.hid ? { art: 'punkt', wie: p.art, i: p.i, hid: p.hid } : { art: 'punkt', wie: p.art, i: p.i };
   }
   /* Dieselbe Lage? Nur die Uhr ging weiter, keine Schicht hat dazwischen begonnen oder geendet, und es ist keine Viertelstunde her: dann gilt das Gerechnete weiter, mit SEINER Uhrzeit. */
