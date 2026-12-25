@@ -32,7 +32,7 @@ describe("die Frist kommt aus echten Daten oder gar nicht", () => {
   it("die nächste vor uns, nie eine vergangene, nie eine geratene", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fristVon("fahrzeug", [{ id: "fahrzeug:f1" }, { id: "fahrzeug:f2" }], "2026-12-25", H)).toEqual({ am: "2026-12-30", warum: "Bis dahin gilt der TÜV" }); expect(await fristVon("fahrzeug", [{ id: "fahrzeug:f2" }], "2026-12-25", H)).toBe(null); expect(await fristVon("abweichung", [{ id: "abweichung:NK-1" }], "2026-12-25", H)).toBe(null);
-    expect(await fristVon("bett", [{ id: "bedarf:m1:X", tag: "2026-12-28" }, { id: "bedarf:m2:X", tag: "2026-12-27" }], "2026-12-25", H)).toMatchObject({ am: "2026-12-27" }); expect(await fristVon("beleg", [{ id: "anfrage:1", tag: "2026-12-28" }], "2026-12-25", H)).toBe(null);
+    expect(await fristVon("person", [{ id: "schicht:2026-12-21:0-6", tag: "2026-12-28" }, { id: "schicht:2026-12-21:1-6", tag: "2026-12-27" }], "2026-12-25", H)).toMatchObject({ am: "2026-12-27" }); expect(await fristVon("beleg", [{ id: "anfrage:1", tag: "2026-12-28" }], "2026-12-25", H)).toBe(null); expect(await fristVon("fahrzeug", [{ id: "schein:a", tag: "2027-01-06" }], "2026-12-25", H)).toBe(null); expect(await fristVon("ln", [{ id: "schicht:2026-12-21:0-6", tag: "2026-12-27" }], "2026-12-25", H)).toBe(null);
     expect(fristSatz({ am: "2026-12-30", warum: "Bis dahin gilt der TÜV" })).toBe("Zeit bis 30.12.2026. Bis dahin gilt der TÜV."); expect(fristSatz(null)).toBe("");
   });
 });
