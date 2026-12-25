@@ -181,4 +181,10 @@
   .shell .content .zvh .zvh-zahl:not(#_), .shell .content .zvh .zvh-z:not(#_) { border-inline-start: 0; }
   .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
   .shell .content .qmu .qmu-f.qmu-f:not(#_) { border-inline-start: 0; padding-inline-start: 18px; background: none; }
+  /* Le geste d'une ligne du Zwilling : la même forme qu'au bureau, 44 px pour le doigt. */
+  .shell .content .zvh .zvh-fn-k:not(#_) { min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-md); font-weight: 600; }
 }
+/* Un bouton sur sa propre ligne : « Begründung » dessous commence au même bord que lui. */
+.shell .content .zvh .zvh-fn-b ~ .zvh-warum-zeile:not(#_) { margin-inline-start: 0; }
+/* QM-Übersicht : les trois cartes ont le même filet tout autour ; le numéro et le titre disent la phase. */
+.shell .content .qmu .qmu-phase:not(#_) { border-top: 1px solid var(--linie); }
