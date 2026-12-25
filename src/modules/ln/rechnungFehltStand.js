@@ -12,3 +12,5 @@ export function rechnungFehltMerken(liste) { const neu = Array.isArray(liste) &&
 export const rechnungFehltFuerTodo = (liste) => liste.flatMap((x) => (Array.isArray(x.wochen) ? x.wochen.map((w) => ({ ...w, baustelle: x.baustelle })) : [x])).map((x) => ({ key: x.id, baustelle: x.baustelle, datum: x.tag ? new Date(`${x.tag}T00:00:00`) : null, ...(x.alle ? { titel: "Rechnungsregister ist leer", satz: x.satz } : null) }));
 const an = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
 export function useRechnungFehlt() { const l = useSyncExternalStore(an, () => stand, () => stand); return n3An(N3_SCHALTER.rechnungFehltAlle) ? l : null; }
+/** Le même état, hors de React (vorschlaege.js, pour Wily). */
+export const rechnungFehltJetzt = () => (n3An(N3_SCHALTER.rechnungFehltAlle) ? stand : null);

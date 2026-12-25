@@ -130,6 +130,13 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
   return { je };
 }
 
+/** « Schichttausch » (FolgenKopie.jsx) : le geste déjà traduit devient un chemin, avec son lit et sa voiture. `platz` : l'échange lui-même, { id, bau, von, ziel, iso } ; sa voiture change aussi de personne. */
+export async function tauschWeg(e, g, platz = null, { darf = null, fahrten = undefined, jetzt = Date.now() } = {}) {
+  const [kann, F] = await Promise.all([darfLesen(darf), fahrten !== undefined ? fahrten : fahrtenLesen()]), stand = e.stand, alle = kommendeSchichten(stand.weeks, jetzt), tagVon = (id) => (alle.find((s) => s.id === id) || {}).iso || "", o = L(e.r && e.r.optionen)[0];
+  const begleit = [...begleitungVon(o, { g, teil: g, faelltAus: g.faelltAus, haeuser: stand.unterkuenfte, heute: berlinTag(new Date(jetzt)), darf: kann }), ...(platz ? fahrtVon(F, { teil: { schichten: [{ id: platz.id, bau: platz.bau, personen: [platz.ziel] }] }, faelltAus: [{ ...platz.von, von: platz.iso, bis: platz.iso }], tagVon, darf: kann }) : []), ...fahrtVon(F, { teil: g, faelltAus: g.faelltAus, tagVon, darf: kann })];
+  return { kennung: kennungVon(g), namen: namenVon(g), begleit, folgen: folgenWort(g, begleit), rest: 0, schichten: g.schichten.map((s) => s.id), g };
+}
+
 // ---------- faire, et défaire ----------
 /** La main de l'app, avec la fenêtre de SA semaine prêtée par la coque ; l'écran de la personne ne bouge pas. */
 async function handHolen(weekTag) {
@@ -144,10 +151,11 @@ async function planAn({ weekTag, wi, name, maId }) {
 /**
  * Exécute les chemins choisis. @param auftraege [{ ding, weg }]
  * Chaque Schicht part seule : un refus n'arrête pas les autres. Les tâches d'un autre service viennent à la fin, une par service.
+ * `drin` : une Schicht déjà réglée avant (l'échange que l'app vient d'inscrire), dont la voiture suit ici.
  * @returns {{ getan: [ding], nicht: [[ding, raison]], eingesetzt: [{ name, maId, weekTag, block, tag, pi, baustelle, wi, gesendet }], hinweise: [texte], ergebnisse }}
  */
-export async function wegeTun(auftraege, { hand = handHolen, senden = planAn } = {}) {
-  const gut = new Set(), schlecht = new Map(), eingesetzt = [], hinweise = [], ergebnisse = [], gs = new Map(), aus = new Map(), offen = new Map(), begleit = new Map(), drin = new Set(), dazu = new Set();
+export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, drin: schon = [] } = {}) {
+  const gut = new Set(), schlecht = new Map(), eingesetzt = [], hinweise = [], ergebnisse = [], gs = new Map(), aus = new Map(), offen = new Map(), begleit = new Map(), drin = new Set(schon), dazu = new Set();
   for (const { weg } of auftraege) { for (const x of L(weg.begleit)) begleit.set(JSON.stringify([x.aktion.art, x.aktion.werte]), x); for (const s of weg.g.schichten) gs.set(s.id, s); for (const x of L(weg.g.faelltAus)) aus.set(`${x.name}|${x.von}`, x); for (const x of L(weg.g.offen)) offen.set(`${x.profil}|${x.titel || ""}|${x.text}`, x); }
   for (const tag of new Set([...gs.keys()].map((id) => id.split("|")[0]))) {
     const { H, U, V, porten } = await hand(tag), schichten = [...gs.values()].filter((s) => s.id.startsWith(`${tag}|`)), f = porten.fenster(), titel = "Ersatz einsetzen", rest = [];
@@ -166,6 +174,9 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn } =
     if (eingesetzt.some((x) => x.weekTag === tag)) for (const [k, x] of dran) { begleit.delete(k); if (x.nurAufgabe) { klaeren.push(x); continue; }
       const p = (await tun([x.aktion], { danach: true }))[0] || {}; if (p.stand === H.STAND.erledigt || schonSo(p.grund)) { if (x.wort) dazu.add(DIENST[x.profil]); continue; } klaeren.push({ ...x, grund: txt(p.grund) }); hinweise.push(`${DIENST[x.profil]}: Aufgabe an die Abteilung`); }
     rest.push(...begleitAufgaben(klaeren, (schichten[0] || {}).bau || "Schicht"));
+    // une tâche sans date est refusée par l'app : jusqu'au début de la première Schicht, sinon demain (comme les autres boutons du Zwilling)
+    const ab = Math.min(...schichten.map((s) => Number(s.von) * 60000).filter((v) => v > Date.now())), bis = Number.isFinite(ab) ? new Date(ab).toISOString() : berlinTagPlus(berlinTag(new Date()), 1);
+    for (const x of rest) if (x.art === H.ART.aufgabe && !x.werte.deadline) x.werte = { ...x.werte, deadline: bis };
     if (rest.length && eingesetzt.some((x) => x.weekTag === tag)) for (const p of await tun(rest)) if (p.stand !== H.STAND.erledigt) hinweise.push(`${p.titel}: ${txt(p.grund) || "offen"}`);
   }
   for (const [k, x] of new Map(eingesetzt.map((p) => [`${p.weekTag}|${p.maId || klein(p.name)}`, p]))) { let g; try { g = await senden(x); } catch (e) { g = txt(e && e.message) || "nicht gesendet"; } for (const p of eingesetzt) if (`${p.weekTag}|${p.maId || klein(p.name)}` === k) p.gesendet = !g; if (g) hinweise.push(`${x.name} hat den Plan noch nicht: ${g.replace(/\.$/, "")}`); }

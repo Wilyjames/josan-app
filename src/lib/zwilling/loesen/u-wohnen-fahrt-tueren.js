@@ -18,7 +18,7 @@ export const WF_HAUS = {
   },
   async haeuser() { return (await import("../../../modules/assistent/voll1224/haus-unterkunft.js")).UK_LESEN.unterkuenfte(); },
   async tueren() { const [{ hausTueren }, { HAUS_WIDERRUF }, { akteTueren }] = await Promise.all([import("../../../modules/assistent/voll1224/haus.js"), import("../../assistent/widerruf1224/haus.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { tueren: { ...hausTueren({}), ...akteTueren(), ...EIGEN }, zurueck: { ...Object.fromEntries(Object.entries(HAUS_WIDERRUF).map(([k, v]) => [k, v.porte])), wfFaehrt: "wfFaehrtZurueck" } }; },
-  async adresse(a, wer) { return (await import("./u-stamm-tueren.js")).TUEREN.stammAdresse(a, wer); },
+  async adresse(tuer, a, wer) { return (await import("./u-stamm-tueren.js")).TUEREN[tuer](a, wer); },
   async entscheidung() { return (await import("../../../modules/unterkunft/repository.js")).unterkunftEntscheidungRepository; },
   async fahrtWelt() { return (await import("../../../modules/assistent/voll1224/haus-fahrten.js")).FG_LESEN.fahrtWelt(); },
   async fahrten(a) { return (await import("../../../modules/assistent/voll1224/haus-fahrten.js")).vorschlaegeFuer(a); },
@@ -115,13 +115,17 @@ async function adressBedarf(id, namen, W) { const x = wohnDing({ id, name: (name
 const ortVon = ({ l }) => (l.find((p) => p.fehlt.some((t) => /Baustelle/u.test(t))) || {}).baustelle || "";
 const fehltStart = ({ l }) => l.find((p) => p.maId && p.fehlt.includes("Startadresse")) || null;
 const adresseKann = (f) => async ({ dinge, namen }) => { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) if (f(await adressBedarf(id, namen, W))) gut.push(id); return gut; };
+async function zeile({ dinge, namen, strasse, plz, ort }, wer, wohin) {
+  const W = await WF_HAUS.welt(), id = L(dinge)[0]; if (!W) return nichts([id], UNGELESEN); const z = wohin(await adressBedarf(id, namen, W)); if (!z) return nichts([id], "Diese Adresse steht schon da.");
+  const r = await WF_HAUS.adresse(z[0], { strasse, plz, ort, ...z[1] }, wer), da = L(r && r.getan).length > 0; return { ...r, getan: da ? [id] : [], nicht: da ? [] : [[id, (L(r && r.nicht)[0] || [])[1] || "Nichts geändert."]] };
+}
 
 export const TUEREN = {
   wfHaeuser: haeuserWahl, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
   wfAufenthaltKann: aufenthaltKann, wfWohntNoch: (a, wer) => aufenthalt(a, wer, ({ u, b }) => ({ porte: "unterkunftAufenthaltBestaetigen", args: { unterkunftId: u.id, belegungId: b.id } }), (n) => `${viele(n, "Person wohnt", "Personen wohnen")} noch dort`), wfAuszug: (a, wer) => aufenthalt(a, wer, auszug(txt(a.eingabe)), () => "Auszug eingetragen"),
   wfFahrten: fahrten, wfFahrerWahl: fahrerWahl, wfFahrer: fahrerNehmen, async wfFahrtenKann({ dinge, namen }, wer) { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (!f.grund || f.offen) gut.push(id); } return gut; },
-  /** « zeile:<Person> » nennt die Baustelle nicht : sie steht im Bedarf. Geschrieben wird durch dieselbe Tür (u-stamm-tueren.js). */
-  async wfZeileAdresse({ dinge, namen, ...f }, wer) { const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const ort = ortVon(await adressBedarf(L(dinge)[0], namen, W)); if (!ort) return nichts(L(dinge), "Die Adresse dieser Baustelle steht schon da."); const id = L(dinge)[0], r = await WF_HAUS.adresse({ dinge: [`bedarf:zeile:${ort}`], baustelle: ort, ...f }, wer), da = L(r && r.getan).length > 0; return { ...r, getan: da ? [id] : [], nicht: da ? [] : [[id, ((L(r && r.nicht)[0] || [])[1]) || "Nichts geändert."]] }; },
+  /** Die Zeile nennt Person oder Baustelle nicht mit Nummer : sie steht im Bedarf. Geschrieben wird durch dieselben Türen (u-stamm-tueren.js). */
+  wfZeileAdresse: (a, wer) => zeile(a, wer, (q) => { const ort = ortVon(q); return ort && ["stammAdresse", { dinge: [`bedarf:zeile:${ort}`], baustelle: ort }]; }), wfZeileStart: (a, wer) => zeile(a, wer, (q) => { const p = fehltStart(q); return p && ["stammStartadresse", { dinge: [`bedarf:${p.maId}:${p.baustelle}`], person: p.maId }]; }),
   wfAdresseBaustelleKann: adresseKann(ortVon), wfAdressePersonKann: adresseKann(fehltStart),
   /** Der Weg zurück, in umgekehrter Reihenfolge ; was inzwischen anders ist, bleibt stehen und wird genannt. */
   async wfZurueck({ schritte }, wer) {

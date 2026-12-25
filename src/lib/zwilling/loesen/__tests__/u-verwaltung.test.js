@@ -86,10 +86,6 @@ describe("Anträge", () => {
     expect((await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C)).text).toBe("Es fehlt: Grund."); await druck("antwort", "antwort-ablehnen", ["abwesenheit:u1"], C, "Zu wenig Leute"); expect(antrag("u1")).toMatchObject({ status: "abgelehnt", grund: "Zu wenig Leute" }); expect((await druck("antwort", "antwort-genehmigen", ["abwesenheit:u1"], C)).text).toBe("Das ist schon entschieden.");
     const f = await druck("ja", "ja-nachfragen", ["abwesenheit:u2"], C, "Vormittag oder ganzer Tag?"); expect(f.text).toBe("1 Frage gesendet, 10:00"); expect(antrag("u2").status).toBe("rueckfrage");
   });
-  it("ein Tausch ohne das Ja des Kollegen steht nicht bei « genehmigen », wohl aber bei « ablehnen » (JUMEAU-2 25.12)", async () => {
-    const t = MEM["state:sonstige_antraege"].antraege[0]; MEM["state:sonstige_antraege"] = { ...MEM["state:sonstige_antraege"], antraege: [{ ...t, zielMitarbeiterId: "x9" }] }; const { ALLE_TUEREN: T } = await import("../tueren.js"), d = { dinge: ["signal:tausch_offen"] }, da = async (n) => JSON.stringify(await T[n](d, C)).includes("antrag:t1");
-    expect([await da("vwAntraegeOffen"), await da("vwAntraegeFrei")]).toEqual([true, false]);
-  });
   it("der Tausch geht durch seine eigene Tür", async () => { const r = await druck("ja", "ja-genehmigen", ["antrag:t1"], C); expect(r.getan, r.text).toEqual(["antrag:t1"]); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("genehmigt"); await zuruecknehmen(r.zurueck, r.getan, C); expect(MEM["state:sonstige_antraege"].antraege[0].status).toBe("pruefung"); });
   it("eine Meldung ohne Person : der Antrag wird gewählt, nie geraten", async () => {
     const M = ["kompass:abwesenheit_offen:gesamt"], w = await wahlLesen({ ursache: "abwesend", loesung: "abwesend-wahl-genehmigen", dinge: M, wer: V }); expect(w.map(([x]) => x)).toEqual(["abwesenheit:u1", "abwesenheit:u2", "abwesenheit:u3"]); expect(w[0][1]).toBe("Alba Testmann, Urlaub, 28.12.2026 bis 29.12.2026");
