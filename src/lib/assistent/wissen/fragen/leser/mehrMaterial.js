@@ -6,7 +6,7 @@ import { ansichtenVon } from "../../../../roles.js";
 import { teile } from "../erkennen.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, tagVon, plusTage, txt, liste, lebt, einmal, euro, rueckfrage, schichtenIn } from "../werkzeug.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { lebend, projektName } from "./projekte.js";
+import { lebend, projektName } from "./projekte.js"; import { artikelDer } from "./dinge1224.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const name = (a) => txt(a.name || a.bezeichnung) || "Artikel ohne Namen", stueck = (n, e) => mengeMitEinheit(n, e || "Stück"), inventar = (x) => liste(x.q.material.inventar).filter(lebt);
@@ -29,7 +29,7 @@ export const MEHR_MATERIAL = {
   "mat-f12": {
     titel: "Wo ein Artikel ist", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: ["material", "matverfolgung"], braucht: ["material"], nenntSelbst: true,
     leser(x) {
-      const inv = inventar(x), wort = gesagt(x), wie = artikelWie(inv, wort), kern = wie.length ? "" : amEnde(x), l = kern ? inv.filter((a) => endet(a, kern)) : wie, B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
+      const inv = inventar(x), wort = gesagt(x), wie = artikelWie(inv, wort), kern = wie.length ? "" : amEnde(x), l0 = kern ? inv.filter((a) => endet(a, kern)) : wie, ruf = l0.length ? null : artikelDer(x), l = ruf ? inv.filter((a) => a.id === ruf.id) : l0, B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       if (!wort && !l.length) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) return rueckfrage(`Einen Artikel „${wort}“ gibt es im Lager nicht. Diese gibt es:`, inv.map(name));
       if (/^preis/.test(x.f.text)) {
