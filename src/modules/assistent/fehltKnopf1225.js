@@ -115,6 +115,7 @@ export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || NEUE_FRAGE.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
+  if (/^(?:Von wann|Ab wann|Ab welchem Tag|An welchem Tag|Welcher Tag|Für welchen Tag|Um wie viel Uhr)/iu.test(haltText(x.befehl)) && s.split(/\s+/u).length > 3 && !/\d|tag(?!\p{L}*buch)|woche|monat|morgen|heute|gestern|früh|abend|mittag|nacht|uhr|halb|viertel|bis|ab\s|ende|anfang|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|silvester|neujahr|weihnacht|ostern|(?:^|\s)(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)/iu.test(s)) return false;   // MA-3 25.12 (Z0) : « die bestellten akkus sind nie gekommen » ist kein Zeitraum für den Urlaub davor
   return !(ordre && ordre(s));
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);

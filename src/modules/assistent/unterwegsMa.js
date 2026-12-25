@@ -48,7 +48,7 @@ function lnHeute(welt) {
 const FRAGE = /^(?:und\s+)?(?:(?:wer|wen|wem|wie|wieviel\S*|was|wann|wo|wohin|woher|warum|wieso|welche\S*)\b|(?:gibt|hat|hab(?:e|en)?|ist|sind|bin|muss|kann|können|darf|soll|bekomm\S*|krieg\S*|steht|läuft|arbeite|fahre?)\s+(?:ich|wir|du|ihr|er|sie|es|man|jemand|der|die|das|mein\S*|unser\S*)\b)/iu;
 const ICH = /\b(?:ich|wir|mich|uns)\b/iu;
 const KRANK = /\bkrank\S*\b/iu;
-const ANDERER_KRANK = /^(?:bitte\s+)?(?:meld\S*|trag\S*|mach\S*|schreib\S*)\s+(?!mich\b|uns\b)(?:bitte\s+)?\S+.*\bkrank/iu;
+const ANDERER_KRANK = /^(?!.*(?:^|\s)(?:mich|mir|mi|bin|ich\s+hab\S*|uns)(?=[\s,.!]|$))(?:bitte\s+)?(?:ich\s+)?(?:meld\S*|trag\S*|mach\S*|schreib\S*)\s+(?:bitte\s+|mal\s+)*(?!(?:bitte|mal|ab|heute|morgen|übermorgen|krank\S*|dass|dem|der|ins?|das|die|eine|am)(?!\p{L}))\S+.*(?:^|\s)krank/iu;   // MA-3 25.12 : der trainierte Leser machte daraus « Ich bin krank », für den, der spricht
 const NICHT_KRANK = /\bnicht\s+krank\b/iu;
 const FERTIG = /\b(?:feierabend|schichtende|arbeitsende)\b|\b(?:wir|ich|bin|sind)\b.*\bfertig\b|^fertig\b|\b(?:schicht|arbeit)\s+(?:ist\s+)?(?:vorbei|zu\s+ende|aus|fertig)\b|\bschluss\s+für\s+heute\b/iu;
 const NICHT_FERTIG = /\b(?:nicht|noch\s+nicht|nie)\s+(?:ganz\s+)?fertig\b|\bfertig\s+(?:gemacht|machen|werden)\b|\bfix\s+und\s+fertig\b/iu;
@@ -145,7 +145,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
     const frei = FREIFRAGE.exec(q); if (frei && /\S/.test(frei[1] + frei[2])) return { satz: `Muss ich ${txt(`${frei[1]} ${frei[2]}`.replace(/[?!]|(^|[^\d])\./g, "$1")).replace(/\s+/g, " ")} arbeiten?` };
     return null;
   }
-  if (ANDERER_KRANK.test(q)) return { f: F("Krank melden kann sich jeder nur selbst, in seiner App.", { mehr: [`Kommt jemand nicht zur Schicht? ${problem}`], gesten: melden }) };
+  if (ANDERER_KRANK.test(q)) return { klar: true, f: F("Krank melden kann sich jeder nur selbst, in seiner App.", { mehr: [`Kommt jemand nicht zur Schicht? ${problem}`], gesten: melden }) };
   if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };
   if (NICHT_KRANK.test(q)) return { f: F("Dann sag es gleich der Einsatzleitung.", { mehr: [problem], gesten: melden }) };
   if (KRANK.test(q)) return null;   // « Bin krank » : Josan öffnet die Krankmeldung, wie bisher
