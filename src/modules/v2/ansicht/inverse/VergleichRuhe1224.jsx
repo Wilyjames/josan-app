@@ -7,7 +7,7 @@
 //  ne sait pas résumer).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js";
+import { neuUntenAn } from "../../../../lib/neuUnten1221.jsx"; import { tt } from "../../../../i18n.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { V2Stil } from "../Teile.jsx";
 import { useAppStand } from "../../anschluss/QuellenBand.jsx";
@@ -84,7 +84,7 @@ function Ruhe({ kinder }) {
       <section className="v2e" aria-label={tt("Ziel, Abstand, bester Schritt")}><V2Stil /><style>{RUHE_CSS}</style><Blick stand={stand} heute={heute} rolle={rolle} gf={gf} /></section>
       <ZielPlanHost offene />
       <details className="v2r-alle" data-anker="v2.vergleich.alle" open={auf} onToggle={(e) => { setAuf(e.currentTarget.open); if (e.currentTarget.open) setWar(true); }}>
-        <summary>{tt("Alle Modelle und Rechnungen")}<small>{tt("Vergleich der echten Woche, engste Nacht, Varianten, Strategie, Gewissheit und Abwägung, Szenarien A und B")}</small></summary>
+        <summary>{tt("Alle Modelle und Rechnungen")}<small>{neuUntenAn() ? tt("Vergleich der echten Woche, engste Nacht, Varianten, Strategie, Gewissheit und Abwägung") : tt("Vergleich der echten Woche, engste Nacht, Varianten, Strategie, Gewissheit und Abwägung, Szenarien A und B")}</small></summary>
         {auf || war ? <ZielOben.Provider value={true}>{kinder}</ZielOben.Provider> : null}
       </details>
     </>

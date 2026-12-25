@@ -16,7 +16,7 @@ const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-
 // les listes qui n'avaient de boîte à aucune largeur ; elles l'ont au téléphone seulement (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
 const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".v2e-karte>ul"];
 /** Au téléphone seulement : les listes de la Lage et du Zahlen-Cockpit qui grandissent avec le nombre de Baustellen (production, 24.12. : 45 000 px à 360). Au bureau, telles qu'au 22.12. */
-export const LISTEN_TELEFON = [".v2t-karten", ".v2l-gruppe", ".v2l-offen", ".v2w", ".zls-aus", '[data-anker="mein-zwilling.signale"] ul'];
+export const LISTEN_TELEFON = [".v2t-karten", ".v2l-gruppe", ".v2l-offen", ".v2w", ".zls-aus", '[data-anker="mein-zwilling.signale"] ul', ".v2e [data-v2-fristen-echt]"];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). La dernière ligne s'efface dans la couleur de la carte, la même règle partout ;
  *  lib/boxMehr.js pose « data-lb-mehr » tant qu'il reste des lignes, et l'enlève au bout. */
 export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".taa-zeilen", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN, ...LISTEN_TELEFON];

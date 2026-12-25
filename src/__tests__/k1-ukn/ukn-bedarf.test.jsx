@@ -128,9 +128,9 @@ describe("K1-UNTERKUNFT-NAVI · Schirm « Bedarf »", () => {
     expect(h).not.toMatch(/class="ukb-wahl"/);
   });
 
-  it("⑧ Block « Eingeplant, noch ohne Unterkunft (N) » und Verdrahtung im Modul, ohne neue Zeile", () => {
+  it("⑧ Block « Neue Anfragen von Mitarbeitern (N) » und Verdrahtung im Modul, ohne neue Zeile", () => {
     const n = renderToStaticMarkup(createElement(NeueAnfragen, { weeks: WEEKS, unterkuenfte: UK, mitarbeiter: MA, baustellenAdr: ADR, onOeffnen: () => {} }));
-    expect(n).toMatch(/Eingeplant, noch ohne Unterkunft/);
+    expect(n).toMatch(/Neue Anfragen von Mitarbeitern/);
     expect(n).toMatch(/data-anker="unterkunft\.neue-anfragen"/);
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/unterkunft/components/UnterkunftBereich.jsx"), "utf8");
     expect(src).toMatch(/data-anker="unterkunft\.seg-bedarf"/);

@@ -1,0 +1,840 @@
+funktion_aendern	kurz	Alba jetzt auch SAS	wer=Alba Testmann; text=SAS
+funktion_aendern	kurz	Joris Funktion BÜP dazu	wer=Joris Fernbach; text=BÜP
+funktion_aendern	kurz	neue Funktion für Linus: SI	wer=Linus Tannreich; text=SI
+funktion_aendern	kurz	Cleo ab heute SA	wer=Cleo Musterfeld; text=SA; wann=24.12.2026
+funktion_aendern	rede	du, der Sverre hat gestern die Prüfung bestanden, der darf jetzt als SI, pfleg das mal ein	wer=Sverre Morgental; text=SI
+funktion_aendern	rede	also beim Bruno, äh, da muss die Funktion angepasst werden, der macht künftig auch BÜP	wer=Bruno Probst-Probe; text=BÜP
+funktion_aendern	rede	hör mal, Elif steht noch ohne SA drin, das gehört da rein	wer=Elif Übungsberg; text=SA
+funktion_aendern	rede	wenn du grad dran bist, nimm beim Dario das SAS raus, das stimmt nicht mehr	wer=Dario Beispiel; text=SAS
+funktion_aendern	mundart	Gell, trag em Enno no d'Funktion SAS ei, der kann des jetz	wer=Enno Sandmark; text=SAS
+funktion_aendern	mundart	Geh, da Arvid is jetzt aa a BÜP, schreib eahm des nei	wer=Arvid Brachfeld; text=BÜP
+funktion_aendern	mundart	Mach dem Piet ma die Funktion SI dabei, dat hätt er jetz	wer=Piet Entwurf; text=SI
+funktion_aendern	tipp	funktion von linus ändern er ist jetz sas	wer=Linus Tannreich; text=SAS
+funktion_aendern	tipp	cleo musterfled zusatzlich bup eintargen	wer=Cleo Musterfeld; text=BÜP
+funktion_aendern	ohnewort	Joris darf seit dem Lehrgang als Sicherungsaufsicht raus, vermerk das bei ihm	wer=Joris Fernbach; text=SA
+funktion_aendern	ohnewort	Alba soll in den Stammdaten nicht mehr nur Posten sein, sondern auch SAS	wer=Alba Testmann; text=SAS
+funktion_aendern	ohnewort	Bei Dario muss hinterlegt sein, dass er Bahnübergänge sichern kann, also BÜP	wer=Dario Beispiel; text=BÜP
+funktion_aendern	wenigdeutsch	Elif jetzt SI, bitte schreiben in Computer	wer=Elif Übungsberg; text=SI
+funktion_aendern	zwei	Setz beim Arvid die Funktion SI dazu und schreib ihm, dass es drin ist	wer=Arvid Brachfeld; text=SI
+funktion_aendern	fehlt	Ändere mal die Funktion beim Bruno	fragt=text
+funktion_aendern	fehlt	Trag die Funktion SAS noch ein	fragt=wer
+person_pnr	kurz	Arvid braucht Personalnummer	wer=Arvid Brachfeld
+person_pnr	kurz	PNR 5103 für Cleo	wer=Cleo Musterfeld; text=5103
+person_pnr	kurz	Joris Nummer 4933 eintragen	wer=Joris Fernbach; text=4933
+person_pnr	rede	so, das Lohnbüro hat mir grad die Nummer vom Sverre durchgegeben, 5012, hinterleg die bitte	wer=Sverre Morgental; text=5012
+person_pnr	rede	der Dario hat noch gar keine Personalnummer, gib dem einfach die nächste, die frei ist	wer=Dario Beispiel
+person_pnr	rede	ähm, bei der Elif fehlt das Feld mit der Personalnummer, da muss 4777 rein	wer=Elif Übungsberg; text=4777
+person_pnr	rede	pass auf, Bruno läuft bei der Abrechnung unter 4658, das muss auch bei uns stehen	wer=Bruno Probst-Probe; text=4658
+person_pnr	mundart	Du, em Piet sei Personalnommer isch 5230, schreib se nei	wer=Piet Entwurf; text=5230
+person_pnr	mundart	Trag ma bei Enno die Personalnummer 4402 ein, dalli, ick brauch det für die Abrechnung	wer=Enno Sandmark; text=4402
+person_pnr	mundart	Die Alba kriecht die Personalnummer 4519, tu die ma rein	wer=Alba Testmann; text=4519
+person_pnr	tipp	personalnumer joris 4881	wer=Joris Fernbach; text=4881
+person_pnr	tipp	trag bei cleo die perosnalnummer 4660 ein	wer=Cleo Musterfeld; text=4660
+person_pnr	tipp	linus tanreich persnr 4712	wer=Linus Tannreich; text=4712
+person_pnr	ohnewort	Sverre hat noch keine Nummer für den Lohn, vergib ihm eine freie	wer=Sverre Morgental
+person_pnr	ohnewort	Beim Dario die PNR auf 4299 setzen	wer=Dario Beispiel; text=4299
+person_pnr	wenigdeutsch	Elif Nummer von Lohn 5150, bitte speichern	wer=Elif Übungsberg; text=5150
+person_pnr	wenigdeutsch	Piet kein Personalnummer, du geben neu	wer=Piet Entwurf
+person_pnr	zwei	Trag bei Bruno die Personalnummer 4650 ein und sag mir, welche als nächste frei ist	wer=Bruno Probst-Probe; text=4650
+person_pnr	zwei	Enno bekommt die Personalnummer 4390, und Alba die 4391	wer=Enno Sandmark; wer2=Alba Testmann; text=4390, 4391
+person_pnr	fehlt	Trag die Personalnummer 4806 ein	fragt=wer
+person_name	kurz	Elif heißt jetzt Entwurf	wer=Elif Übungsberg; text=Elif Entwurf
+person_name	kurz	Name von Joris korrigieren: Jorris	wer=Joris Fernbach; text=Jorris Fernbach
+person_name	kurz	Cleo Nachname jetzt Beispiel	wer=Cleo Musterfeld; text=Cleo Beispiel
+person_name	kurz	Sverre mit nur einem R	wer=Sverre Morgental; text=Svere Morgental
+person_name	rede	du, die Alba hat geheiratet, die läuft ab sofort unter Alba Fernbach	wer=Alba Testmann; text=Alba Fernbach
+person_name	rede	also der Name vom Linus ist falsch geschrieben, da gehört Tannenreich hin, mit en in der Mitte	wer=Linus Tannreich; text=Linus Tannenreich
+person_name	rede	sag mal, beim Arvid steht ein d am Ende, das muss aber Arvit heißen, mach das richtig	wer=Arvid Brachfeld; text=Arvit Brachfeld
+person_name	mundart	Du, der Enno Sandmark schreibt sich hinte mit ck, änder des	wer=Enno Sandmark; text=Enno Sandmarck
+person_name	mundart	Beim Bruno kimmt des Probe weg, der hoaßt nur no Bruno Probst	wer=Bruno Probst-Probe; text=Bruno Probst
+person_name	mundart	Der Piet will als Pieter drinstehn, mach dat ma eben	wer=Piet Entwurf; text=Pieter Entwurf
+person_name	tipp	nahme von cleo falsch richtig ist kleo	wer=Cleo Musterfeld; text=Kleo Musterfeld
+person_name	tipp	jorris fernbach nur ein r korigieren	wer=Joris Fernbach; text=Joris Fernbach
+person_name	ohnewort	Auf der Liste steht Linus Tanreich, da fehlt ein n, bring das in Ordnung	wer=Linus Tannreich; text=Linus Tannreich
+person_name	ohnewort	Alba möchte überall als Alba Musterfeld geführt werden	wer=Alba Testmann; text=Alba Musterfeld
+person_name	wenigdeutsch	Mein Kollege Arvid, falsch geschrieben, richtig Arwid	wer=Arvid Brachfeld; text=Arwid Brachfeld
+person_name	wenigdeutsch	Dario nicht Beispiel, ist Beispiele mit e	wer=Dario Beispiel; text=Dario Beispiele
+person_name	zwei	Änder bei Enno den Nachnamen auf Fernbach und druck mir danach nichts mehr mit dem alten	wer=Enno Sandmark; text=Enno Fernbach
+person_name	zwei	Bruno heißt künftig Bruno Probe, und bei Piet schreib Entwurff mit zwei f	wer=Bruno Probst-Probe; wer2=Piet Entwurf; text=Bruno Probe, Piet Entwurff
+person_name	fehlt	Bei Cleo stimmt der Name nicht, korrigier das	fragt=text
+person_name	fehlt	Der Nachname muss auf Morgental geändert werden	fragt=wer
+datei_stand_weg	kurz	Lageplan Testdorf wieder freigeben	text=Lageplan Testdorf
+datei_stand_weg	kurz	Bearbeitung Sicherungsplan Probeheim raus	text=Sicherungsplan Probeheim
+datei_stand_weg	kurz	Haken bei Dienstplan wegnehmen	text=Dienstplan
+datei_stand_weg	rede	also der Elif hat vergessen, den Vermerk zu lösen, beim Lageplan Modellingen, mach du das	wer=Elif Übungsberg; text=Lageplan Modellingen
+datei_stand_weg	rede	ich bin doch längst fertig mit dem Wochenbericht, nimm mal das »in Arbeit« da weg	text=Wochenbericht
+datei_stand_weg	rede	ähm, bei der Stundenliste Dezember hängt noch die Markierung, keiner arbeitet da mehr dran	text=Stundenliste Dezember
+datei_stand_weg	mundart	Nemm bei dem Plan Beispielhausen des »isch in Ärbet« widder raus	text=Plan Beispielhausen
+datei_stand_weg	mundart	Jung, bei der Datei Baustellenordnung schaff ich nix mehr, mach dat Zeichen fott	text=Baustellenordnung
+datei_stand_weg	mundart	Beim Aufmaß A-9002 hock koana mehr dro, dua den Vermerk weg	text=Aufmaß A-9002
+datei_stand_weg	tipp	bearbeitung von lageplan testorf entfrenen	text=Lageplan Testdorf
+datei_stand_weg	tipp	nim die makierung beim angebot kunde drei weg	text=Angebot; kunde=Kunde Drei
+datei_stand_weg	tipp	datei gefahrenanalyse nich mehr in bearbietung	text=Gefahrenanalyse
+datei_stand_weg	ohnewort	Beim Rechnungsentwurf A-9004 steht, ich sitz dran, stimmt aber nicht mehr, lösch den Hinweis	text=Rechnungsentwurf A-9004
+datei_stand_weg	ohnewort	Der Sicherungsplan Musterstadt soll nicht länger als belegt angezeigt werden	text=Sicherungsplan Musterstadt
+datei_stand_weg	ohnewort	Linus ist raus aus dem Protokoll Probeheim, andere dürfen wieder ran, nimm seinen Vermerk ab	wer=Linus Tannreich; text=Protokoll Probeheim
+datei_stand_weg	wenigdeutsch	Datei Plan Testdorf, ich nicht mehr arbeiten, bitte wegmachen	text=Plan Testdorf
+datei_stand_weg	wenigdeutsch	Liste Material, da Zeichen arbeiten, soll weg	text=Liste Material
+datei_stand_weg	zwei	Nimm die Bearbeitung beim Dienstplan weg, und bei der Urlaubsliste auch	text=Dienstplan, Urlaubsliste
+datei_stand_weg	fehlt	Nimm die Bearbeitung wieder weg	fragt=text
+datei_stand_weg	fehlt	Da hängt noch mein Vermerk an einer Datei, mach den ab	fragt=text
+datei_stand	kurz	Lageplan Testdorf auf erledigt	text=Lageplan Testdorf, erledigt
+datei_stand	kurz	Angebot Kunde Eins: offen	text=Angebot, offen; kunde=Kunde Eins
+datei_stand	kurz	Sicherungsplan Probeheim in Arbeit	text=Sicherungsplan Probeheim, in Bearbeitung
+datei_stand	rede	du, ich sitz jetzt am Wochenbericht, stell den mal auf in Bearbeitung	text=Wochenbericht, in Bearbeitung
+datei_stand	rede	also das Aufmaß A-9001 ist durch, kannst du auf fertig setzen	text=Aufmaß A-9001, fertig
+datei_stand	rede	der Plan für Modellingen liegt noch bei mir, markier den als wartend	text=Plan Modellingen, wartend
+datei_stand	mundart	Stell des Dokument Gefahrenanalyse uff fertisch	text=Gefahrenanalyse, fertig
+datei_stand	mundart	Setz ma die Stundenliste uff »in Arbeit«, ick bin da bei	text=Stundenliste, in Bearbeitung
+datei_stand	mundart	S'Protokoll Beispielhausen isch erledigt, hakts ab	text=Protokoll Beispielhausen, erledigt
+datei_stand	tipp	dokumnet ln_uebung_C.pdf auf erledgit	text=ln_uebung_C.pdf, erledigt
+datei_stand	tipp	stand vom angebot kunde zwei in bearbeitng	text=Angebot, in Bearbeitung; kunde=Kunde Zwei
+datei_stand	tipp	lageplan musterstadt gepruft setzen	text=Lageplan Musterstadt, geprüft
+datei_stand	ohnewort	Ich häng gerade an der Baustellenordnung, das sollen die anderen sehen	text=Baustellenordnung, in Bearbeitung
+datei_stand	ohnewort	Die Urlaubsliste kann als abgeschlossen gelten, kennzeichne sie so	text=Urlaubsliste, erledigt
+datei_stand	wenigdeutsch	Papier Materialliste fertig, du zeigen fertig	text=Materialliste, fertig
+datei_stand	wenigdeutsch	Ich mache jetzt Plan Probeheim, schreib Arbeit dran	text=Plan Probeheim, in Bearbeitung
+datei_stand	zwei	Setz den Dienstplan auf fertig und sag Alba Bescheid	text=Dienstplan, fertig
+datei_stand	zwei	Markier die Gefahrenanalyse als in Bearbeitung, und das Protokoll als erledigt	text=Gefahrenanalyse in Bearbeitung, Protokoll erledigt
+datei_stand	fehlt	Setz das Dokument auf erledigt	fragt=text
+datei_stand	fehlt	Änder den Stand vom Lageplan Testdorf	fragt=text
+datei_neu	kurz	Joris: Attest nochmal anfordern	wer=Joris Fernbach; text=Attest
+datei_neu	kurz	neuer Scan Ausweis, Cleo	wer=Cleo Musterfeld; text=Ausweis
+datei_neu	kurz	Linus SiPo-Schein bitte erneut	wer=Linus Tannreich; text=SiPo-Schein
+datei_neu	rede	du, das Erste-Hilfe-Ding vom Sverre kann man nicht lesen, der soll das nochmal schicken	wer=Sverre Morgental; text=Erste Hilfe
+datei_neu	rede	ähm, Elif hat die G25 schief fotografiert, wir brauchen das noch einmal	wer=Elif Übungsberg; text=G25
+datei_neu	rede	sag dem Bruno, sein BÜP-Schein ist als Datei kaputt, er soll ihn neu hochladen	wer=Bruno Probst-Probe; text=BÜP-Schein
+datei_neu	mundart	Der Piet soll sei Führerschei nomol fotografiere, ma sieht nix	wer=Piet Entwurf; text=Führerschein
+datei_neu	mundart	Hol ma vom Enno den Ausweis neu rein, die Rückseite fehlt, wa	wer=Enno Sandmark; text=Ausweis
+datei_neu	mundart	Alba ihrn Sehtest is total verschwomme, loss dir den neu schicke	wer=Alba Testmann; text=Sehtest
+datei_neu	tipp	fordere von joris das dokumnet g26 neu an	wer=Joris Fernbach; text=G26
+datei_neu	tipp	arvid scan unscharf neu anfodern sas schein	wer=Arvid Brachfeld; text=SAS-Schein
+datei_neu	tipp	cleo soll krankenkassenkarte nochmal hcohladen	wer=Cleo Musterfeld; text=Krankenkassenkarte
+datei_neu	ohnewort	Linus' Foto von der Bescheinigung ist abgeschnitten, er muss es wiederholen	wer=Linus Tannreich; text=Bescheinigung
+datei_neu	ohnewort	Was Sverre als Führungszeugnis hochgeladen hat, ist eine leere Seite, ich will das richtige	wer=Sverre Morgental; text=Führungszeugnis
+datei_neu	ohnewort	Dario soll den Lehrgangsnachweis noch mal einreichen, diesmal gerade und hell	wer=Dario Beispiel; text=Lehrgangsnachweis
+datei_neu	wenigdeutsch	Elif Papier schlecht, Ausweis, bitte neu schicken	wer=Elif Übungsberg; text=Ausweis
+datei_neu	wenigdeutsch	Bruno Bild Führerschein dunkel, er noch einmal machen	wer=Bruno Probst-Probe; text=Führerschein
+datei_neu	zwei	Piet muss den SiPo-Schein nochmal schicken und den Ausweis gleich mit	wer=Piet Entwurf; text=SiPo-Schein, Ausweis
+datei_neu	fehlt	Fordere den Führerschein neu an, der ist unleserlich	fragt=wer
+datei_neu	fehlt	Von Alba brauchen wir da was noch einmal	fragt=text
+gr_nachweis	kurz	alle wegen Nachweisen erinnern	-
+gr_nachweis	kurz	Erinnerung Erste Hilfe rausschicken	text=Erste Hilfe
+gr_nachweis	kurz	G25-Ablauf, Leute anstupsen	text=G25
+gr_nachweis	rede	du, bei einigen läuft bald der SiPo-Schein aus, schick denen mal eine Erinnerung	text=SiPo-Schein
+gr_nachweis	rede	also im Januar verfallen wieder Sachen, sag allen Bescheid, die es in den nächsten 30 Tagen trifft	text=Ablauf in 30 Tagen
+gr_nachweis	rede	ähm, alle, wo der BÜP-Schein demnächst fällig ist, die sollen eine Nachricht kriegen	text=BÜP-Schein
+gr_nachweis	rede	hör zu, ich will nicht wieder, dass wem was abläuft, erinner die, bei denen es in 60 Tagen soweit ist	text=Ablauf in 60 Tagen
+gr_nachweis	mundart	Schreib denne, wo ihr Erschte-Hilfe-Schei ausläuft, se solle sich drum kümmre	text=Erste Hilfe
+gr_nachweis	mundart	Die mit dem olden Sehtest kriegen ne Erinnerung, aber zackig	text=Sehtest
+gr_nachweis	mundart	Sag alle Bescheid, bei denne der Nachweis bal aflööf	text=bald ablaufende Nachweise
+gr_nachweis	tipp	erinner alle deren nachweiß in 90 tagen ablauft	text=Ablauf in 90 Tagen
+gr_nachweis	tipp	erinerung an alle wegen sas schein	text=SAS-Schein
+gr_nachweis	tipp	alle mit ablafenden scheinen anschreiben bitte erinern	-
+gr_nachweis	ohnewort	Wer demnächst keinen gültigen SiPo mehr hat, soll von uns einen Hinweis bekommen	text=SiPo-Schein
+gr_nachweis	ohnewort	Gib den Kollegen mit auslaufenden Bescheinigungen Bescheid, damit sie neue Termine machen	-
+gr_nachweis	wenigdeutsch	Leute Schein bald kaputt Datum, du sagen ihnen	-
+gr_nachweis	zwei	Erinnere alle mit ablaufendem SiPo-Schein und schick mir danach die Namen	text=SiPo-Schein
+gr_nachweis	zwei	Erinner die Leute an ihre Nachweise, die in 45 Tagen auslaufen, und auch wegen Sehtest	text=Ablauf in 45 Tagen, Sehtest
+gr_nachweis	fehlt	Erinnere an den Nachweis	fragt=text
+gr_nachweis	fehlt	Schick eine Erinnerung an die, deren Schein bald abläuft, aber nur in dem Zeitraum, den ich meine	fragt=wann
+gr_fahrer	kurz	Fahrer: heute früher tanken	text=heute früher tanken
+gr_fahrer	kurz	an alle Fahrer: Glatteis	text=Glatteis
+gr_fahrer	kurz	Fahrern schreiben, Fahrtenbuch abgeben	text=Fahrtenbuch abgeben
+gr_fahrer	kurz	Fahrer informieren: A8 gesperrt	text=A8 gesperrt
+gr_fahrer	rede	also die Waschanlage ist ab Montag zu, das müssen alle wissen, die fahren	text=Waschanlage ab Montag zu; wann=28.12.2026
+gr_fahrer	rede	ähm, gib an die Fahrer raus, Schneeketten gehören ins Auto	text=Schneeketten gehören ins Auto
+gr_fahrer	rede	sag den Leuten am Steuer, die Tankkarte vom Kunden gilt nicht mehr, Rundnachricht	text=Tankkarte gilt nicht mehr
+gr_fahrer	mundart	Schreib de Fahrer, se solle morge 's Eis vom Dach ra mache	text=morgen Eis vom Dach machen; wann=25.12.2026
+gr_fahrer	mundart	An alle Fahrer: Bittschön die Quittungen vom Tanken abgebn	text=Tankquittungen abgeben
+gr_fahrer	tipp	nachicht an die fahrer parkplatz hinten gesprrt	text=Parkplatz hinten gesperrt
+gr_fahrer	tipp	schreib alen fahrern schlüssel ins buro	text=Schlüssel ins Büro
+gr_fahrer	ohnewort	Jeder, der bei uns ein Auto lenkt, soll lesen: Scheibenfrostschutz nachfüllen	text=Scheibenfrostschutz nachfüllen
+gr_fahrer	ohnewort	Die Kollegen hinterm Lenkrad brauchen die Info, dass ab heute kein Sprit mehr an der Autobahn geholt wird	text=nicht mehr an der Autobahn tanken
+gr_fahrer	ohnewort	Wer einen unserer Wagen bewegt, soll am Montag den Verbandskasten kontrollieren, sag ihnen das	text=Montag Verbandskasten kontrollieren; wann=28.12.2026
+gr_fahrer	wenigdeutsch	Alle Fahrer Nachricht: Auto sauber bitte	text=Auto sauber bitte
+gr_fahrer	wenigdeutsch	Du schreiben Fahrer, morgen nicht vor Tor parken	text=morgen nicht vor dem Tor parken; wann=25.12.2026
+gr_fahrer	zwei	Schreib den Fahrern, dass der Hof um sechs geräumt wird, und dass niemand davor parkt	text=Hof wird um sechs geräumt, nicht davor parken
+gr_fahrer	zwei	Meld an alle Fahrer Sturmwarnung für morgen, und häng dran, sie sollen langsam fahren	text=Sturmwarnung morgen, langsam fahren; wann=25.12.2026
+gr_fahrer	fehlt	Schreib mal allen Fahrern	fragt=text
+gr_fahrer	fehlt	Ich hab was für die Fahrer, schick das rum	fragt=text
+gr_vorarbeiter	kurz	Vorarbeiter: Stundenzettel heute abgeben	text=Stundenzettel heute abgeben
+gr_vorarbeiter	kurz	an alle Vorarbeiter: Frostwarnung	text=Frostwarnung
+gr_vorarbeiter	kurz	Vorarbeitern schreiben, Berichte fehlen	text=Berichte fehlen
+gr_vorarbeiter	kurz	Vorarbeiter Besprechung Montag sieben	text=Besprechung Montag sieben Uhr; wann=28.12.2026
+gr_vorarbeiter	rede	du, die Vorarbeiter sollen alle bis Jahresende ihre Aufmaße schicken, schreib denen das	text=Aufmaße bis Jahresende schicken; wann=31.12.2026
+gr_vorarbeiter	rede	also sag mal den Vorarbeitern, die Warnleuchten gehören abends eingesammelt	text=Warnleuchten abends einsammeln
+gr_vorarbeiter	rede	ähm, ich brauch eine Rundmail an die Vorarbeiter, neue Notfallnummer hängt im Büro	text=neue Notfallnummer hängt im Büro
+gr_vorarbeiter	mundart	Schreib alle Vorarbeiter, se solle d'Rottewarngerät lade	text=Rottenwarngeräte laden
+gr_vorarbeiter	mundart	Saag dä Vörarbeiter, die solle de Jitter zälle	text=Absperrgitter zählen
+gr_vorarbeiter	mundart	An die Vorarbeeter: Keener macht früher Schluss ohne Meldung	text=nicht ohne Meldung früher Schluss machen
+gr_vorarbeiter	tipp	alle vorarbeter bitte fotos von der baustele schicken	text=Fotos von der Baustelle schicken
+gr_vorarbeiter	tipp	schreib den vorarbeitrn helme kontrolieren	text=Helme kontrollieren
+gr_vorarbeiter	ohnewort	Alle, die draußen eine Truppe leiten, sollen wissen: Sicherungspläne liegen neu im Fach	text=neue Sicherungspläne im Fach
+gr_vorarbeiter	ohnewort	Jeder Kolonnenführer soll mir seine Urlaubswünsche für die Leute sammeln, gib das weiter	text=Urlaubswünsche der Leute sammeln
+gr_vorarbeiter	ohnewort	Die Teamchefs draußen müssen die Handlampen vor Silvester zurückbringen, lass es sie wissen	text=Handlampen vor Silvester zurückbringen
+gr_vorarbeiter	wenigdeutsch	Alle Chef von Gruppe auf Baustelle, Nachricht: Zettel bringen	text=Zettel bringen
+gr_vorarbeiter	wenigdeutsch	Vorarbeiter alle, du schreiben: Montag früh Material zählen	text=Montag früh Material zählen; wann=28.12.2026
+gr_vorarbeiter	zwei	Schreib den Vorarbeitern, dass Montag die Abnahme ist, und dass sie pünktlich sein sollen	text=Montag Abnahme, pünktlich sein; wann=28.12.2026
+gr_vorarbeiter	zwei	Meld den Vorarbeitern neue Pausenzeiten ab Januar und erinnere auch an die Tagesberichte	text=neue Pausenzeiten ab Januar, Tagesberichte
+gr_vorarbeiter	fehlt	Schick was an alle Vorarbeiter	fragt=text
+verwaltung_zurueckholen	kurz	G25 von Arvid zurückholen	wer=Arvid Brachfeld; text=G25
+verwaltung_zurueckholen	kurz	Linus SiPo-Schein zurückholen	wer=Linus Tannreich; text=SiPo-Schein
+verwaltung_zurueckholen	kurz	Papierkorb: Joris Führerschein raus	wer=Joris Fernbach; text=Führerschein
+verwaltung_zurueckholen	rede	also der Nachweis G26 vom Dario, den ich gelöscht hab, den brauchen wir doch noch	wer=Dario Beispiel; text=G26
+verwaltung_zurueckholen	rede	ähm, mach das rückgängig mit dem Attest von Elif, das ist im Papierkorb gelandet	wer=Elif Übungsberg; text=Attest
+verwaltung_zurueckholen	rede	kannst abhaken, der Vertrag von Bruno war doch der richtige, raus aus dem Papierkorb damit	wer=Bruno Probst-Probe; text=Vertrag
+verwaltung_zurueckholen	mundart	Hol mr den Lageplan Testdorf widder ausm Babierkorb	text=Lageplan Testdorf
+verwaltung_zurueckholen	mundart	Dem Piet sei SAS-Schein hob i aus Versehn glöscht, hol eahm zruck	wer=Piet Entwurf; text=SAS-Schein
+verwaltung_zurueckholen	mundart	Kram ma den Ausweis vom Enno wieder aus die Tonne	wer=Enno Sandmark; text=Ausweis
+verwaltung_zurueckholen	tipp	hol cleos büp schein aus dem papirkorb	wer=Cleo Musterfeld; text=BÜP-Schein
+verwaltung_zurueckholen	tipp	wiederherstelen angebot kunde eins	text=Angebot; kunde=Kunde Eins
+verwaltung_zurueckholen	tipp	arvid erste hilfe zuruckholen war falsch geloscht	wer=Arvid Brachfeld; text=Erste Hilfe
+verwaltung_zurueckholen	ohnewort	Der Sehtest von Joris ist weg, weil ich draufgedrückt hab, ich will ihn wiederhaben	wer=Joris Fernbach; text=Sehtest
+verwaltung_zurueckholen	ohnewort	Den Dienstplan, den Linus entsorgt hat, bitte wieder sichtbar machen	text=Dienstplan
+verwaltung_zurueckholen	ohnewort	Alba ihr Führungszeugnis war gar nicht doppelt, stell es wieder her	wer=Alba Testmann; text=Führungszeugnis
+verwaltung_zurueckholen	wenigdeutsch	Papier von Dario weg, Müll, bitte wieder holen, Führerschein	wer=Dario Beispiel; text=Führerschein
+verwaltung_zurueckholen	zwei	Hol den G25 von Sverre zurück und markier ihn als geprüft	wer=Sverre Morgental; text=G25
+verwaltung_zurueckholen	zwei	Stell das Attest von Bruno wieder her, und das von Piet auch	wer=Bruno Probst-Probe; wer2=Piet Entwurf; text=Attest
+verwaltung_zurueckholen	fehlt	Hol das wieder aus dem Papierkorb	fragt=text
+verwaltung_zurueckholen	fehlt	Den gelöschten BÜP-Schein zurückholen	fragt=wer
+verwaltung_loeschen	kurz	Attest Arvid in Papierkorb	wer=Arvid Brachfeld; text=Attest
+verwaltung_loeschen	kurz	alten Führerschein Cleo löschen	wer=Cleo Musterfeld; text=Führerschein
+verwaltung_loeschen	kurz	G26 von Sverre weg	wer=Sverre Morgental; text=G26
+verwaltung_loeschen	kurz	Entwurf Angebot Zwei wegwerfen	text=Angebot Entwurf; kunde=Kunde Zwei
+verwaltung_loeschen	rede	du, beim Joris liegt der Sehtest zweimal drin, schmeiß den einen raus	wer=Joris Fernbach; text=Sehtest
+verwaltung_loeschen	rede	also der BÜP-Schein von Alba ist der falsche, das ist eigentlich vom Kollegen, lösch den mal	wer=Alba Testmann; text=BÜP-Schein
+verwaltung_loeschen	rede	ähm, den Lageplan Probeheim brauchen wir nicht mehr, der ist überholt, ab in den Müll	text=Lageplan Probeheim
+verwaltung_loeschen	rede	hör mal, bei Dario hängt ein Foto vom Hund statt vom Ausweis, entfern das Dokument	wer=Dario Beispiel; text=Ausweis
+verwaltung_loeschen	mundart	Schmeiß em Bruno sein alte Erschte-Hilfe-Schei fort	wer=Bruno Probst-Probe; text=Erste Hilfe
+verwaltung_loeschen	mundart	Dem Linus sei doppelter SiPo-Schein kommt in Babbierkorb, gell	wer=Linus Tannreich; text=SiPo-Schein
+verwaltung_loeschen	mundart	Hau dat Attest vom Enno inne Tonne, is doppelt	wer=Enno Sandmark; text=Attest
+verwaltung_loeschen	tipp	losch den nachweis g25 von elif	wer=Elif Übungsberg; text=G25
+verwaltung_loeschen	tipp	piet ausweis in den paperkorb	wer=Piet Entwurf; text=Ausweis
+verwaltung_loeschen	tipp	dienstplan kw 50 löchen	text=Dienstplan KW 50
+verwaltung_loeschen	ohnewort	Der SAS-Schein bei Arvid gehört gar nicht dahin, nimm ihn raus	wer=Arvid Brachfeld; text=SAS-Schein
+verwaltung_loeschen	ohnewort	Sverre hat die G25 aus Versehen doppelt hochgeladen, eine davon muss fort	wer=Sverre Morgental; text=G25
+verwaltung_loeschen	wenigdeutsch	Cleo Papier falsch, Sehtest, bitte Müll	wer=Cleo Musterfeld; text=Sehtest
+verwaltung_loeschen	wenigdeutsch	Alte Schein von Joris SiPo nicht gut, du weg machen	wer=Joris Fernbach; text=SiPo-Schein
+verwaltung_loeschen	zwei	Wirf bei Dario das doppelte Attest raus, und bei Bruno auch	wer=Dario Beispiel; wer2=Bruno Probst-Probe; text=Attest
+verwaltung_loeschen	fehlt	Bei Enno muss ein Dokument raus	fragt=text
+psa_artikel_neu	kurz	neuer Artikel: Gehörschutz	text=Gehörschutz
+psa_artikel_neu	kurz	Winterjacke als Artikel anlegen	text=Winterjacke
+psa_artikel_neu	kurz	Artikel Sicherheitsschuhe neu	text=Sicherheitsschuhe
+psa_artikel_neu	kurz	Schutzbrille in Artikelliste aufnehmen	text=Schutzbrille
+psa_artikel_neu	rede	du, wir führen ab jetzt auch Thermohandschuhe, leg die als Artikel an	text=Thermohandschuhe
+psa_artikel_neu	rede	also in der Kleiderliste gibt's noch keine Warnhose, die brauchen wir da drin	text=Warnhose
+psa_artikel_neu	rede	ähm, mach mal einen neuen Eintrag bei den Sachen, Stirnlampe	text=Stirnlampe
+psa_artikel_neu	rede	der Händler liefert jetzt Knieschoner, die haben wir noch gar nicht als Posten, nimm die auf	text=Knieschoner
+psa_artikel_neu	mundart	Mir brauchn an neia Artikel, Fleecemütze, hau den rei	text=Fleecemütze
+psa_artikel_neu	mundart	Nimm ma Gummistiefel inne Liste auf, die hamwa noch nich	text=Gummistiefel
+psa_artikel_neu	tipp	artikl warnschutz softshell anlgen	text=Warnschutz-Softshell
+psa_artikel_neu	tipp	neuen artikel gehorschutzstopsel anlegen	text=Gehörschutzstöpsel
+psa_artikel_neu	tipp	leg den atrikel kinnriemen an	text=Kinnriemen
+psa_artikel_neu	ohnewort	Für die Ausgabe soll man künftig auch Sonnenschutzcreme auswählen können	text=Sonnenschutzcreme
+psa_artikel_neu	ohnewort	Ich will Schnittschutzhandschuhe in unserem Katalog haben	text=Schnittschutzhandschuhe
+psa_artikel_neu	wenigdeutsch	Neu Sache: Jacke Regen gelb, bitte in Liste	text=Regenjacke gelb
+psa_artikel_neu	zwei	Leg den Artikel Visier an und setz den Bestand gleich auf 10	text=Visier; menge=10
+psa_artikel_neu	zwei	Neuer Artikel Trinkflasche, und Thermokanne auch	text=Trinkflasche, Thermokanne
+psa_artikel_neu	fehlt	Leg einen neuen Artikel an	fragt=text
+psa_artikel_neu	fehlt	Da fehlt ein Teil in der Artikelliste, nimm es auf	fragt=text
+dokumenttyp_neu	kurz	neuer Dokumenttyp: Staplerschein	text=Staplerschein
+dokumenttyp_neu	kurz	Typ Motorsägenschein anlegen	text=Motorsägenschein
+dokumenttyp_neu	kurz	Dokumentart Hubarbeitsbühne neu	text=Hubarbeitsbühne
+dokumenttyp_neu	rede	du, wir müssen ab nächstem Jahr auch den Brandschutzhelfer ablegen können, leg die Art an	text=Brandschutzhelfer
+dokumenttyp_neu	rede	also für die Führungszeugnisse gibt es noch keine Kategorie, mach mal eine	text=Führungszeugnis
+dokumenttyp_neu	rede	ähm, ich will Scheine vom Gleisbauseminar hochladen, aber den Typ gibt's nicht, erstell den	text=Gleisbauseminar
+dokumenttyp_neu	rede	der Kunde verlangt jetzt eine Streckenkunde-Bescheinigung, die brauchen wir als eigene Sorte Dokument	text=Streckenkunde-Bescheinigung
+dokumenttyp_neu	mundart	Mach en neie Dokumenttyp: Aufenthaltstitel	text=Aufenthaltstitel
+dokumenttyp_neu	mundart	Mir brauchn an Typ für d'Unterweisung Bahnstrom	text=Unterweisung Bahnstrom
+dokumenttyp_neu	tipp	dokumenttyp ladekranschein anlgen	text=Ladekranschein
+dokumenttyp_neu	tipp	neue dokumentatr gefahrgut	text=Gefahrgut
+dokumenttyp_neu	tipp	leg den dokumententyp höhentauglichkiet an	text=Höhentauglichkeit
+dokumenttyp_neu	ohnewort	Es soll eine neue Rubrik geben, unter der wir Sozialversicherungsausweise ablegen	text=Sozialversicherungsausweis
+dokumenttyp_neu	ohnewort	In der Auswahl beim Hochladen fehlt Schweißerzeugnis, ergänz das	text=Schweißerzeugnis
+dokumenttyp_neu	wenigdeutsch	Neue Art Papier: Pass, bitte machen	text=Pass
+dokumenttyp_neu	wenigdeutsch	Liste Dokumente fehlt Krankenkarte, neu Sorte	text=Krankenkarte
+dokumenttyp_neu	zwei	Leg den Dokumenttyp Bedienerausweis an und mach ihn gleich zur Pflicht	text=Bedienerausweis, Pflicht
+dokumenttyp_neu	zwei	Erstelle die Dokumentart Hygienebelehrung, und noch eine für Atemschutz	text=Hygienebelehrung, Atemschutz
+dokumenttyp_neu	fehlt	Leg einen neuen Dokumenttyp an	fragt=text
+dokumenttyp_neu	fehlt	Für so ein neues Papier brauchen wir eine Kategorie	fragt=text
+psa_bestand	kurz	Bestand Helm: 12	text=Helm; menge=12
+psa_bestand	kurz	noch 30 Warnwesten da	text=Warnweste; menge=30
+psa_bestand	kurz	Handlampen Bestand auf 8	text=Handlampe; menge=8
+psa_bestand	kurz	Warnleuchte: Lager jetzt 55	text=Warnleuchte; menge=55
+psa_bestand	rede	du, ich hab grad durchgezählt, es sind 17 Helme im Regal, schreib das so rein	text=Helm; menge=17
+psa_bestand	rede	ähm, setz mal die Gehörschützer auf null, die sind alle weg	text=Gehörschutz; menge=0
+psa_bestand	rede	Inventur ist durch, Regenjacken liegen 14 Stück da, korrigier den Lagerstand	text=Regenjacke; menge=14
+psa_bestand	mundart	Mir hen no sechs Paar Handschuh im Lager, stell des so ei	text=Handschuhe; menge=6
+psa_bestand	mundart	Setz den Bestand von de Westen uff fuffzich	text=Warnweste; menge=50
+psa_bestand	mundart	Im Schrank han mer noch nüng Lampe, dräch dat en	text=Handlampe; menge=9
+psa_bestand	tipp	bestadn helme 25	text=Helm; menge=25
+psa_bestand	tipp	setz warnwseten auf 18	text=Warnweste; menge=18
+psa_bestand	ohnewort	Im Regal liegen tatsächlich nur 4 Rottenwarngeräte, passe die Zahl an	text=Rottenwarngerät; menge=4
+psa_bestand	ohnewort	Sicherheitsschuhe haben wir noch genau elf im Schrank, führ das nach	text=Sicherheitsschuhe; menge=11
+psa_bestand	wenigdeutsch	Lager Helm jetzt 7, schreiben bitte	text=Helm; menge=7
+psa_bestand	wenigdeutsch	Ich zählen Weste, ist 28 in Raum	text=Warnweste; menge=28
+psa_bestand	zwei	Setz den Bestand Regenhose auf 15 und bestell 10 dazu	text=Regenhose; menge=15
+psa_bestand	zwei	Helme stehen bei 20, und Westen bei 35	text=Helm, Warnweste; menge=20, 35
+psa_bestand	fehlt	Setz den Bestand von den Helmen neu	fragt=menge
+psa_bestand	fehlt	Im Lager sind es jetzt 16, trag das ein	fragt=text
+psa_geliefert	kurz	Helme sind angekommen	text=Helm
+psa_geliefert	kurz	Lieferung Handlampen da	text=Handlampe
+psa_geliefert	kurz	Warnleuchten geliefert, abhaken	text=Warnleuchte
+psa_geliefert	rede	du, das Paket mit den Westen ist heute gekommen, setz die Bestellung auf geliefert	text=Warnweste; wann=24.12.2026
+psa_geliefert	rede	also der Paketbote war grad da, die Sicherheitsschuhe sind drin, buch das	text=Sicherheitsschuhe
+psa_geliefert	rede	ähm, die bestellten Absperrbaken stehen jetzt unten im Hof	text=Absperrbake
+psa_geliefert	rede	gestern ist der Gehörschutz reingekommen, den wir beim Händler geordert hatten, vermerk das	text=Gehörschutz; wann=23.12.2026
+psa_geliefert	mundart	D'Handschuh send komme, hak die Bschtellung ab	text=Handschuhe
+psa_geliefert	mundart	Die Jitter sin anjekumme, maach dä Hoke dran	text=Absperrgitter
+psa_geliefert	mundart	Die bestellten Rottenwarngeräte sind endlich da, kannste austragen als jeliefert	text=Rottenwarngerät
+psa_geliefert	tipp	bestelung helm ist geleifert	text=Helm
+psa_geliefert	tipp	warnwesten sind engetroffen	text=Warnweste
+psa_geliefert	tipp	trag schutzbrilen als geliefrt ein	text=Schutzbrille
+psa_geliefert	ohnewort	Der Spediteur hat die Winterjacken abgeladen, die offene Order ist damit erledigt	text=Winterjacke
+psa_geliefert	ohnewort	Die Stirnlampen vom Lieferanten sind jetzt bei uns	text=Stirnlampe
+psa_geliefert	wenigdeutsch	Bestellen Weste jetzt da, fertig	text=Warnweste
+psa_geliefert	zwei	Die Regenjacken sind geliefert, und sag Elif, dass ihre dabei ist	text=Regenjacke
+psa_geliefert	zwei	Trag die Handlampen als geliefert ein und die Warnleuchten auch	text=Handlampe, Warnleuchte
+psa_geliefert	fehlt	Die Bestellung ist angekommen, trag das ein	fragt=text
+psa_geliefert	fehlt	Hak die Lieferung als erhalten ab	fragt=text
+nachweis_pruefen	kurz	Sehtest Arvid ist geprüft	wer=Arvid Brachfeld; text=Sehtest, geprüft
+nachweis_pruefen	kurz	Linus G25 in Ordnung	wer=Linus Tannreich; text=G25, in Ordnung
+nachweis_pruefen	kurz	Joris Erste Hilfe unklar	wer=Joris Fernbach; text=Erste Hilfe, unklar
+nachweis_pruefen	rede	du, ich hab mir den BÜP-Schein von Sverre angeschaut, der passt, markier den als gültig geprüft	wer=Sverre Morgental; text=BÜP-Schein, geprüft
+nachweis_pruefen	rede	also das Attest vom Dario, da fehlt die Unterschrift, setz das auf unklar	wer=Dario Beispiel; text=Attest, unklar: Unterschrift fehlt
+nachweis_pruefen	rede	ähm, der Führerschein von Elif ist angeschaut und okay, hak die Kontrolle ab	wer=Elif Übungsberg; text=Führerschein, geprüft
+nachweis_pruefen	rede	den SAS-Schein von Bruno kann ich so nicht annehmen, falscher Name drauf, vermerk das	wer=Bruno Probst-Probe; text=SAS-Schein, abgelehnt: falscher Name
+nachweis_pruefen	mundart	Em Piet sei G26 hab i kontrolliert, passt, mach en Hake na	wer=Piet Entwurf; text=G26, geprüft
+nachweis_pruefen	mundart	Dem Enno sei Schein is ned gscheit lesbar, des SiPo-Dings, setz auf unklar	wer=Enno Sandmark; text=SiPo-Schein, unklar: schlecht lesbar
+nachweis_pruefen	tipp	arvid büp schein gepruft ok	wer=Arvid Brachfeld; text=BÜP-Schein, geprüft
+nachweis_pruefen	tipp	cleo ertse hilfe als geprft makieren	wer=Cleo Musterfeld; text=Erste Hilfe, geprüft
+nachweis_pruefen	ohnewort	Joris' Sehtest hab ich angeschaut, da stimmt alles, das soll man sehen	wer=Joris Fernbach; text=Sehtest, in Ordnung
+nachweis_pruefen	ohnewort	Beim G26 von Sverre ist das Datum verschmiert, so lass ich das nicht durchgehen	wer=Sverre Morgental; text=G26, unklar: Datum verschmiert
+nachweis_pruefen	ohnewort	Darios Führerschein hab ich mit dem Original verglichen, stimmt überein, vermerk es	wer=Dario Beispiel; text=Führerschein, geprüft
+nachweis_pruefen	wenigdeutsch	Schein Elif SAS ich gucken, gut, du Haken	wer=Elif Übungsberg; text=SAS-Schein, gut
+nachweis_pruefen	wenigdeutsch	Bruno Attest nicht klar lesen, bitte so markieren	wer=Bruno Probst-Probe; text=Attest, unklar
+nachweis_pruefen	zwei	Markier den SiPo-Schein von Piet als unklar und schreib ihm, warum: Foto verwackelt	wer=Piet Entwurf; text=SiPo-Schein, unklar: Foto verwackelt
+nachweis_pruefen	zwei	Ennos G25 ist geprüft, und sein Sehtest auch	wer=Enno Sandmark; text=G25, Sehtest geprüft
+nachweis_pruefen	fehlt	Setz den BÜP-Schein auf geprüft	fragt=wer
+nachweis_pruefen	fehlt	Den Nachweis von Alba hab ich kontrolliert, trag das Ergebnis ein	fragt=text
+dokument_pflicht	kurz	G25 verpflichtend für alle	text=G25
+dokument_pflicht	kurz	Pflicht: Führerschein	text=Führerschein
+dokument_pflicht	kurz	SiPo-Schein zum Pflichtdokument	text=SiPo-Schein
+dokument_pflicht	rede	du, ab sofort muss jeder den Ausweis bei uns hinterlegt haben, stell das so ein	text=Ausweis
+dokument_pflicht	rede	also die G26, die muss künftig jeder vorweisen, mach die verbindlich	text=G26
+dokument_pflicht	rede	der Kunde will, dass ohne Unterweisung Bahnstrom keiner rausgeht, mach das Dokument zur Pflicht	text=Unterweisung Bahnstrom
+dokument_pflicht	mundart	Mach den BÜP-Schei zur Pflicht, des braucht jeder	text=BÜP-Schein
+dokument_pflicht	mundart	Dä Erste-Hilfe-Schein muss jetz jede han, maach Flicht drus	text=Erste Hilfe
+dokument_pflicht	mundart	Det Führungszeugnis muss jeder ham, mach det verpflichtend	text=Führungszeugnis
+dokument_pflicht	tipp	mach das dokumnet attest zur plicht	text=Attest
+dokument_pflicht	tipp	sozialversicherungausweis pflicht machn	text=Sozialversicherungsausweis
+dokument_pflicht	tipp	sas schein als pflichtdokment setzen	text=SAS-Schein
+dokument_pflicht	ohnewort	Ohne Streckenkunde soll künftig bei jedem etwas als fehlend angezeigt werden	text=Streckenkunde
+dokument_pflicht	ohnewort	Jeder Neue muss ab jetzt zwingend den Aufenthaltstitel abgeben, hinterleg das beim Dokument	text=Aufenthaltstitel
+dokument_pflicht	ohnewort	Den Impfnachweis brauchen wir nicht mehr nur freiwillig, sondern von allen	text=Impfnachweis
+dokument_pflicht	wenigdeutsch	Papier Pass alle müssen haben, bitte einstellen	text=Pass
+dokument_pflicht	wenigdeutsch	Sehtest nicht egal, jeder muss, du machen so	text=Sehtest
+dokument_pflicht	zwei	Mach den Staplerschein zur Pflicht und erinnere alle, die keinen haben	text=Staplerschein
+dokument_pflicht	zwei	G25 wird Pflicht, und das Attest gleich mit	text=G25, Attest
+dokument_pflicht	fehlt	Den einen Nachweis sollen ab jetzt alle haben müssen	fragt=text
+nachweis_eintragen	kurz	Arvid G25 bis 30.06.2027	wer=Arvid Brachfeld; text=G25; wann=30.06.2027
+nachweis_eintragen	kurz	neuer SiPo-Schein für Linus	wer=Linus Tannreich; text=SiPo-Schein
+nachweis_eintragen	kurz	Cleo Sehtest eintragen, 2029	wer=Cleo Musterfeld; text=Sehtest; wann=2029
+nachweis_eintragen	kurz	Joris BÜP seit gestern	wer=Joris Fernbach; text=BÜP-Schein; wann=23.12.2026
+nachweis_eintragen	rede	du, der Sverre war beim Arzt, G26 ist bestanden, gilt bis Ende März 29, schreib ihm das rein	wer=Sverre Morgental; text=G26; wann=31.03.2029
+nachweis_eintragen	rede	also Dario hat mir den Erste-Hilfe-Schein hingelegt, gültig bis 03.11.2028, pfleg den ein	wer=Dario Beispiel; text=Erste Hilfe; wann=03.11.2028
+nachweis_eintragen	rede	ähm, Elif hat jetzt den SAS-Schein, den gibt's noch nicht in der Akte, leg den an	wer=Elif Übungsberg; text=SAS-Schein
+nachweis_eintragen	rede	beim Bruno fehlt der Führerschein in der Übersicht, der läuft bis 12.05.2031	wer=Bruno Probst-Probe; text=Führerschein; wann=12.05.2031
+nachweis_eintragen	mundart	Trag beim Piet de Erschte Hilfe ei, goht bis 20.01.2029	wer=Piet Entwurf; text=Erste Hilfe; wann=20.01.2029
+nachweis_eintragen	mundart	Die Alba hat ne neue G25, bis Oktober 2029, hau dat rein	wer=Alba Testmann; text=G25; wann=10.2029
+nachweis_eintragen	tipp	linus sehtset gultig bis 2029 reinschreiben	wer=Linus Tannreich; text=Sehtest; wann=2029
+nachweis_eintragen	tipp	trag cleo atest ein vom 22.12	wer=Cleo Musterfeld; text=Attest; wann=22.12.2026
+nachweis_eintragen	ohnewort	Joris hat am Montag den Lehrgang Ersthelfer gemacht, das muss in seine Akte	wer=Joris Fernbach; text=Erste Hilfe; wann=21.12.2026
+nachweis_eintragen	ohnewort	Sverre darf jetzt offiziell Stapler fahren, Schein vom 18.12., vermerk ihn	wer=Sverre Morgental; text=Staplerschein; wann=18.12.2026
+nachweis_eintragen	ohnewort	Dario war beim Betriebsarzt, G25 bestanden, hält bis 14.02.2029	wer=Dario Beispiel; text=G25; wann=14.02.2029
+nachweis_eintragen	wenigdeutsch	Elif neue Schein SiPo, Datum bis 2028 Mai, schreiben	wer=Elif Übungsberg; text=SiPo-Schein; wann=05.2028
+nachweis_eintragen	zwei	Trag für Piet den SiPo-Schein bis 30.11.2028 ein und sag ihm Bescheid	wer=Piet Entwurf; text=SiPo-Schein; wann=30.11.2028
+nachweis_eintragen	zwei	Enno bekommt G26 eingetragen, gültig bis 2028, und Alba auch	wer=Enno Sandmark; wer2=Alba Testmann; text=G26; wann=2028
+nachweis_eintragen	fehlt	Trag den neuen Erste-Hilfe-Schein ein, gültig bis 04.04.2029	fragt=wer
+nachweis_eintragen	fehlt	Für Arvid muss ein Nachweis rein	fragt=text
+psa_ausgabe	kurz	Joris neuen Helm gegeben	wer=Joris Fernbach; text=Helm; menge=1
+psa_ausgabe	kurz	Ausgabe Cleo: zwei Westen	wer=Cleo Musterfeld; text=Warnweste; menge=2
+psa_ausgabe	kurz	Linus Handlampe mitgenommen	wer=Linus Tannreich; text=Handlampe
+psa_ausgabe	rede	du, ich hab dem Dario grad eine Regenjacke in die Hand gedrückt, schreib das auf	wer=Dario Beispiel; text=Regenjacke; menge=1
+psa_ausgabe	rede	also Elif war im Lager und hat sich Sicherheitsschuhe geholt, buch die auf sie	wer=Elif Übungsberg; text=Sicherheitsschuhe
+psa_ausgabe	rede	Piet fängt neu an, dem hab ich Helm und Weste ausgehändigt	wer=Piet Entwurf; text=Helm, Warnweste
+psa_ausgabe	mundart	Dr Enno hot a Schutzbrill kriegt, trag's ei	wer=Enno Sandmark; text=Schutzbrille
+psa_ausgabe	mundart	Die Alba hat sich drei Paar Handschuhe jeholt, schreib det uff	wer=Alba Testmann; text=Handschuhe; menge=3
+psa_ausgabe	mundart	Mer han dem Arvid ne neue Helm jejovve, donn dat endrage	wer=Arvid Brachfeld; text=Helm
+psa_ausgabe	tipp	ausgabe an joris 1 regenhsoe	wer=Joris Fernbach; text=Regenhose; menge=1
+psa_ausgabe	tipp	cleo hat gehorschutz bekomen	wer=Cleo Musterfeld; text=Gehörschutz
+psa_ausgabe	tipp	linus warnwete ausgegebn	wer=Linus Tannreich; text=Warnweste
+psa_ausgabe	ohnewort	Sverre läuft seit heute mit einer neuen Winterjacke von uns rum, halt das fest	wer=Sverre Morgental; text=Winterjacke; wann=24.12.2026
+psa_ausgabe	ohnewort	Dario hat vom Lager Stiefel gekriegt, das soll auf seinem Konto stehen	wer=Dario Beispiel; text=Stiefel
+psa_ausgabe	ohnewort	An Elif ging gestern eine Stirnlampe raus	wer=Elif Übungsberg; text=Stirnlampe; wann=23.12.2026
+psa_ausgabe	wenigdeutsch	Ich geben Piet Jacke, bitte aufschreiben	wer=Piet Entwurf; text=Jacke
+psa_ausgabe	zwei	Trag ein, dass Enno eine Regenhose bekommen hat, und bestell gleich eine nach	wer=Enno Sandmark; text=Regenhose; menge=1
+psa_ausgabe	zwei	Alba hat einen Helm gekriegt, und Arvid auch	wer=Alba Testmann; wer2=Arvid Brachfeld; text=Helm
+psa_ausgabe	fehlt	Ich hab eine Warnweste ausgegeben, trag das ein	fragt=wer
+psa_ausgabe	fehlt	Joris hat sich was aus dem Lager geholt, buch das	fragt=text
+psa_rueckgabe	kurz	Linus Helm zurück	wer=Linus Tannreich; text=Helm
+psa_rueckgabe	kurz	Rückgabe Sverre: Handlampe	wer=Sverre Morgental; text=Handlampe
+psa_rueckgabe	kurz	Joris Schuhe retour	wer=Joris Fernbach; text=Schuhe
+psa_rueckgabe	rede	du, der Dario hat seine Regenjacke wieder ins Lager gehängt, nimm die aus seiner Liste	wer=Dario Beispiel; text=Regenjacke
+psa_rueckgabe	rede	also Elif hört auf und hat mir grad den Helm auf den Tisch gestellt	wer=Elif Übungsberg; text=Helm
+psa_rueckgabe	rede	ähm, der Bruno hat zwei Westen zurückgebracht, die er nicht braucht	wer=Bruno Probst-Probe; text=Warnweste; menge=2
+psa_rueckgabe	rede	Piet hat die Winterjacke wieder abgeliefert, die war zu groß	wer=Piet Entwurf; text=Winterjacke
+psa_rueckgabe	mundart	Dr Enno hot sei Handschuh zrückbrocht, buch des aus	wer=Enno Sandmark; text=Handschuhe
+psa_rueckgabe	mundart	D'Alba hot ihrn Gehörschutz wieda higlegt, trog de Ruckgab ei	wer=Alba Testmann; text=Gehörschutz
+psa_rueckgabe	mundart	Dä Arvid hät die Lamp zurückjebraat	wer=Arvid Brachfeld; text=Handlampe
+psa_rueckgabe	tipp	joris helm zuruckgegeben	wer=Joris Fernbach; text=Helm
+psa_rueckgabe	tipp	rueckgabe linus schutzbrile	wer=Linus Tannreich; text=Schutzbrille
+psa_rueckgabe	ohnewort	Sverres Stiefel stehen wieder bei uns im Regal, er braucht sie nicht mehr	wer=Sverre Morgental; text=Stiefel
+psa_rueckgabe	ohnewort	Dario hat beim Austritt die Stirnlampe abgeliefert, nimm sie von seinem Konto	wer=Dario Beispiel; text=Stirnlampe
+psa_rueckgabe	ohnewort	Die Jacke, die Elif hatte, ist wieder im Lager	wer=Elif Übungsberg; text=Jacke
+psa_rueckgabe	wenigdeutsch	Piet Weste gegeben zurück an mich	wer=Piet Entwurf; text=Warnweste
+psa_rueckgabe	zwei	Enno hat den Helm zurückgegeben, gib ihm dafür eine Mütze ins Konto	wer=Enno Sandmark; text=Helm
+psa_rueckgabe	zwei	Trag die Weste von Alba als zurück ein und auch ihre Lampe	wer=Alba Testmann; text=Warnweste, Handlampe
+psa_rueckgabe	fehlt	Ein Helm ist zurückgekommen, trag das ein	fragt=wer
+psa_rueckgabe	fehlt	Arvid hat was zurückgegeben	fragt=text
+psa_bestellen	kurz	10 Helme nachbestellen	text=Helm; menge=10
+psa_bestellen	kurz	Order: 20 Warnleuchten	text=Warnleuchte; menge=20
+psa_bestellen	kurz	für Cleo Regenhose ordern	wer=Cleo Musterfeld; text=Regenhose
+psa_bestellen	kurz	Handschuhe nachordern, 40 Paar	text=Handschuhe; menge=40
+psa_bestellen	rede	du, die Westen gehen aus, bestell mal 25 neue	text=Warnweste; menge=25
+psa_bestellen	rede	ähm, wir bräuchten noch sechs Handlampen vom Händler, gib das in Auftrag	text=Handlampe; menge=6
+psa_bestellen	rede	für Sverre muss eine Winterjacke her, Größe XL, veranlass das beim Lieferanten	wer=Sverre Morgental; text=Winterjacke XL
+psa_bestellen	mundart	Bschtell mr fuffzehn Absperrbake noch	text=Absperrbake; menge=15
+psa_bestellen	mundart	Mir brauchn zwoa neie Rottenwarngerät, bstoi de	text=Rottenwarngerät; menge=2
+psa_bestellen	tipp	bestel 12 schutzbrilen	text=Schutzbrille; menge=12
+psa_bestellen	tipp	dario braucht neuen helm bitte bestelen	wer=Dario Beispiel; text=Helm
+psa_bestellen	tipp	50x gehorschutz nachbetellen	text=Gehörschutz; menge=50
+psa_bestellen	ohnewort	Uns gehen die Regenjacken aus, sorg dafür, dass 9 neue kommen	text=Regenjacke; menge=9
+psa_bestellen	ohnewort	Elif hat keine passende Weste, es muss eine in S für Elif beschafft werden	wer=Elif Übungsberg; text=Warnweste S
+psa_bestellen	ohnewort	Der Händler soll uns 30 Paar warme Socken schicken	text=Warme Socken; menge=30
+psa_bestellen	wenigdeutsch	Weste fertig im Lager, du holen 15 neu von Firma	text=Warnweste; menge=15
+psa_bestellen	zwei	Bestell für Piet Stiefel und sag ihm, dass sie nächste Woche kommen	wer=Piet Entwurf; text=Stiefel
+psa_bestellen	zwei	Ordere 5 Helme, und 10 Westen dazu	text=Helm, Warnweste; menge=5, 10
+psa_bestellen	fehlt	Bestell mal Warnwesten nach	fragt=menge
+psa_bestellen	fehlt	Bitte 7 Stück nachbestellen	fragt=text
+motiv_eintragen	kurz	Arvid heute Schlechtwetter	wer=Arvid Brachfeld; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	kurz	Linus Montag Kurzarbeit	wer=Linus Tannreich; text=Kurzarbeit; wann=28.12.2026
+motiv_eintragen	kurz	Kurzarbeit Cleo 29.12.	wer=Cleo Musterfeld; text=Kurzarbeit; wann=29.12.2026
+motiv_eintragen	kurz	SW für Sverre gestern	wer=Sverre Morgental; text=Schlechtwetter; wann=23.12.2026
+motiv_eintragen	rede	also für die Elif haben wir nächste Woche Mittwoch nix, setz Kurzarbeit	wer=Elif Übungsberg; text=Kurzarbeit; wann=30.12.2026
+motiv_eintragen	rede	ähm, Dario, heute, Schlechtwetter, die Strecke war komplett vereist	wer=Dario Beispiel; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	rede	beim Bruno bitte Kurzarbeit vom 28. bis 30. Dezember, der Kunde hat abgesagt	wer=Bruno Probst-Probe; text=Kurzarbeit; wann=28.12.2026-30.12.2026
+motiv_eintragen	mundart	Trag beim Piet morge Schlechtwetter ei, 's schneit wie d'Sau	wer=Piet Entwurf; text=Schlechtwetter; wann=25.12.2026
+motiv_eintragen	mundart	Die Alba hat heut Schietwetter, äh, Schlechtwetter, mach dat rin, is ja am Schütten wie bekloppt	wer=Alba Testmann; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	tipp	kurzarbiet arvid am 28.12	wer=Arvid Brachfeld; text=Kurzarbeit; wann=28.12.2026
+motiv_eintragen	tipp	schlechwetter joris heute	wer=Joris Fernbach; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	tipp	linus 22.12 schlechtweter eintrgen	wer=Linus Tannreich; text=Schlechtwetter; wann=22.12.2026
+motiv_eintragen	ohnewort	Cleo ist am Dienstag wegen Starkregen nicht einsetzbar gewesen, buch den Tag entsprechend, also den 22.	wer=Cleo Musterfeld; text=Schlechtwetter; wann=22.12.2026
+motiv_eintragen	ohnewort	Sverre hat am 29. keine Arbeit, weil die Aufträge fehlen, das läuft dann über die Agentur als verkürzte Zeit	wer=Sverre Morgental; text=Kurzarbeit; wann=29.12.2026
+motiv_eintragen	ohnewort	Heute lag zu viel Schnee, Dario konnte nicht arbeiten, vermerk das als Wetterausfall	wer=Dario Beispiel; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	wenigdeutsch	Elif morgen kein Arbeit, Regen viel, schreiben Wetter schlecht	wer=Elif Übungsberg; text=Schlechtwetter; wann=25.12.2026
+motiv_eintragen	zwei	Setz bei Piet heute Schlechtwetter und sag dem Kunden ab	wer=Piet Entwurf; text=Schlechtwetter; wann=24.12.2026
+motiv_eintragen	zwei	Enno am 28. Kurzarbeit, und am 29. auch	wer=Enno Sandmark; text=Kurzarbeit; wann=28.12.2026, 29.12.2026
+motiv_eintragen	fehlt	Trag Schlechtwetter für Alba ein	fragt=wann
+motiv_eintragen	fehlt	Am 30. bitte Kurzarbeit eintragen	fragt=wer
+vertragsart	kurz	Arvid ab Januar Vollzeit	wer=Arvid Brachfeld; text=Vollzeit; wann=01.01.2027
+vertragsart	kurz	Linus Vertrag Teilzeit 120	wer=Linus Tannreich; text=Teilzeit 120 Std.
+vertragsart	kurz	Cleo jetzt Minijob	wer=Cleo Musterfeld; text=Minijob
+vertragsart	rede	also Dario wird übernommen, mach aus der Befristung einen unbefristeten Vertrag	wer=Dario Beispiel; text=unbefristet
+vertragsart	rede	ähm, die Elif arbeitet ab Februar nur noch 20 Stunden die Woche, pass den Vertrag an	wer=Elif Übungsberg; text=Teilzeit 20 Std./Woche; wann=01.02.2027
+vertragsart	rede	beim Bruno wird's Werkstudent, ändere die Vertragsart	wer=Bruno Probst-Probe; text=Werkstudent
+vertragsart	mundart	Dr Piet schafft jetz bloß no halbtags, änder sein Vertrag	wer=Piet Entwurf; text=Teilzeit
+vertragsart	mundart	Stell ma den Enno uff Vollzeit um, der kloppt wieder volle Stunden	wer=Enno Sandmark; text=Vollzeit
+vertragsart	mundart	Die Alba es jetz op Aushilfe, donn dä Vertrach ändere	wer=Alba Testmann; text=Aushilfe
+vertragsart	tipp	vertrag arvid auf teilziet 80	wer=Arvid Brachfeld; text=Teilzeit 80
+vertragsart	tipp	cleo vetrag volzeit	wer=Cleo Musterfeld; text=Vollzeit
+vertragsart	tipp	ander joris vertrag auf minijb	wer=Joris Fernbach; text=Minijob
+vertragsart	ohnewort	Linus macht ab nächstem Monat nur noch drei Tage die Woche, so soll er angestellt geführt sein	wer=Linus Tannreich; text=3 Tage/Woche; wann=01.01.2027
+vertragsart	ohnewort	Sverre kommt von 160 Monatsstunden auf 140 runter	wer=Sverre Morgental; text=140 Std.
+vertragsart	ohnewort	Dario ist ab 01.01. fest und ohne Enddatum angestellt	wer=Dario Beispiel; text=unbefristet; wann=01.01.2027
+vertragsart	wenigdeutsch	Bruno jetzt ganze Zeit arbeiten, Vertrag Vollzeit bitte	wer=Bruno Probst-Probe; text=Vollzeit
+vertragsart	zwei	Setz Piet auf Teilzeit 90 Stunden und schick ihm das zur Info	wer=Piet Entwurf; text=Teilzeit 90 Std.
+vertragsart	zwei	Ändere Ennos Vertrag auf Vollzeit, und Albas auf Minijob	wer=Enno Sandmark; wer2=Alba Testmann; text=Vollzeit, Minijob
+vertragsart	fehlt	Ändere den Vertrag von Arvid	fragt=text
+vertragsart	fehlt	Ein Vertrag muss auf Teilzeit 60 gestellt werden	fragt=wer
+person_entfernen	kurz	Arvid rausnehmen, gekündigt	wer=Arvid Brachfeld; text=gekündigt
+person_entfernen	kurz	Mitarbeiter Linus löschen	wer=Linus Tannreich
+person_entfernen	kurz	Cleo aus Personalliste entfernen	wer=Cleo Musterfeld
+person_entfernen	kurz	Joris ist raus, entfernen	wer=Joris Fernbach
+person_entfernen	rede	du, der Sverre hat aufgehört, nimm den bitte aus den Leuten raus	wer=Sverre Morgental; text=hat aufgehört
+person_entfernen	rede	also Dario kommt nicht wieder, Vertrag ist ausgelaufen, der kann weg aus dem System	wer=Dario Beispiel; text=Vertrag ausgelaufen
+person_entfernen	rede	ähm, die Elif ist doppelt nie angetreten, schmeiß die aus der Belegschaft	wer=Elif Übungsberg; text=nie angetreten
+person_entfernen	mundart	Dr Piet isch nemme bei ons, lösch den raus	wer=Piet Entwurf
+person_entfernen	mundart	Da Enno hod kündigt, hau eahm aus da Listn	wer=Enno Sandmark; text=gekündigt
+person_entfernen	mundart	Die Alba is wech, schmeiß die ausm Programm	wer=Alba Testmann
+person_entfernen	tipp	mitarbeter arvid brachfeld enfernen	wer=Arvid Brachfeld
+person_entfernen	tipp	cleo musterfeld raus aus dem sytem	wer=Cleo Musterfeld
+person_entfernen	ohnewort	Joris arbeitet seit Monatsende nicht mehr für uns, er soll nirgends mehr auftauchen	wer=Joris Fernbach
+person_entfernen	ohnewort	Wir haben uns von Sverre getrennt, nimm ihn aus dem Personalstamm	wer=Sverre Morgental
+person_entfernen	ohnewort	Dario ist zur Konkurrenz gewechselt, streich ihn aus unserem Team	wer=Dario Beispiel; text=zur Konkurrenz gewechselt
+person_entfernen	wenigdeutsch	Elif fertig mit Firma, du weg aus Liste	wer=Elif Übungsberg
+person_entfernen	wenigdeutsch	Bruno nicht mehr hier Arbeit, Name löschen	wer=Bruno Probst-Probe
+person_entfernen	zwei	Nimm Enno raus, der geht in Rente, und Alba auch	wer=Enno Sandmark; wer2=Alba Testmann
+person_entfernen	fehlt	Entferne den Mitarbeiter, der gekündigt hat	fragt=wer
+person_entfernen	fehlt	Einer ist nicht mehr bei uns, nimm ihn raus	fragt=wer
+person_feld	kurz	Arvid neue Handynummer 0151 0000022	wer=Arvid Brachfeld; text=Telefon 0151 0000022
+person_feld	kurz	Linus Adresse ändern: Übungsweg 3	wer=Linus Tannreich; text=Adresse Übungsweg 3
+person_feld	kurz	Cleo Mail cleo@beispiel.example	wer=Cleo Musterfeld; text=E-Mail cleo@beispiel.example
+person_feld	kurz	Joris Schuhgröße 45 eintragen	wer=Joris Fernbach; text=Schuhgröße 45
+person_feld	rede	du, der Sverre ist umgezogen, neue Anschrift Musterallee 12 in Musterstadt, änder das	wer=Sverre Morgental; text=Adresse Musterallee 12, Musterstadt
+person_feld	rede	also Dario hat ein neues Handy, die Nummer ist 0160 0000033	wer=Dario Beispiel; text=Telefon 0160 0000033
+person_feld	rede	ähm, bei Elif stimmt das Geburtsdatum nicht, richtig ist der 04.07.1994	wer=Elif Übungsberg; text=Geburtsdatum 04.07.1994
+person_feld	rede	der Bruno trägt jetzt Kleidergröße L, korrigier das bei ihm	wer=Bruno Probst-Probe; text=Kleidergröße L
+person_feld	mundart	Em Piet sei Notfallnummer isch jetz 0171 0000044, schreib se nei	wer=Piet Entwurf; text=Notfallnummer 0171 0000044
+person_feld	mundart	Da Enno wohnt jetz im Probeweg 8, ändas eahm	wer=Enno Sandmark; text=Adresse Probeweg 8
+person_feld	mundart	Die Alba hat ne neue Mail, alba@beispiel.example, pack die bei die rein	wer=Alba Testmann; text=E-Mail alba@beispiel.example
+person_feld	tipp	telefonnumer arvid andern 0152 0000055	wer=Arvid Brachfeld; text=Telefon 0152 0000055
+person_feld	tipp	linus iban neu DE00 0000 0000 0000 0000 01	wer=Linus Tannreich; text=IBAN DE00 0000 0000 0000 0000 01
+person_feld	tipp	cleo wohnort jetzt testdrof	wer=Cleo Musterfeld; text=Wohnort Testdorf
+person_feld	ohnewort	Joris erreicht man ab jetzt nur noch unter 0175 0000066	wer=Joris Fernbach; text=Telefon 0175 0000066
+person_feld	ohnewort	Sverre lebt seit dem Ersten in Beispielhausen, das sollte bei ihm stehen	wer=Sverre Morgental; text=Wohnort Beispielhausen
+person_feld	wenigdeutsch	Elif neue Telefon 0159 0000077, bitte	wer=Elif Übungsberg; text=Telefon 0159 0000077
+person_feld	wenigdeutsch	Bruno neu Haus, Straße Testring 5, ändern	wer=Bruno Probst-Probe; text=Adresse Testring 5
+person_feld	zwei	Trag bei Enno die neue Adresse Modellweg 2 ein, und die Mail enno@beispiel.example	wer=Enno Sandmark; text=Adresse Modellweg 2, E-Mail enno@beispiel.example
+person_feld	fehlt	Ändere die Telefonnummer von Alba	fragt=text
+nk-mangel	kurz	Mangel Testdorf: Schild umgefallen	ort=Testdorf BÜ; text=Schild umgefallen
+nk-mangel	kurz	Probeheim: Gitter fehlen, erfassen	ort=Probeheim Strecke; text=Gitter fehlen
+nk-mangel	kurz	Abweichung Modellingen, Leuchte defekt	ort=Modellingen Hbf; text=Leuchte defekt
+nk-mangel	rede	du, in Beispielhausen steht die Absperrung offen, da kann jeder durchlaufen, nimm das als Mangel auf	ort=Beispielhausen Bf; text=Absperrung offen
+nk-mangel	rede	also am BÜ Testdorf hat einer ohne Warnweste gearbeitet, halt das als Abweichung fest	ort=Testdorf BÜ; text=Arbeit ohne Warnweste
+nk-mangel	rede	ähm, Meldung aus dem Tunnel, das Rottenwarngerät hat nicht ausgelöst, leg da was an	ort=Übungstal Tunnel; text=Rottenwarngerät hat nicht ausgelöst
+nk-mangel	rede	in Musterstadt liegen Baken im Gleisbereich, das muss dokumentiert werden	ort=Musterstadt Gbf; text=Baken im Gleisbereich
+nk-mangel	mundart	En Probeheim isch dr Zaun umkippt, schreib des als Mangel uff	ort=Probeheim Strecke; text=Zaun umgekippt
+nk-mangel	mundart	In Testdorf is die Warnleuchte am Arsch, mach ma ne Meldung	ort=Testdorf BÜ; text=Warnleuchte defekt
+nk-mangel	tipp	mangel musterstatd absperrbake fehlt	ort=Musterstadt Gbf; text=Absperrbake fehlt
+nk-mangel	tipp	abweichnug beispilhausen kabel ungeschützt	ort=Beispielhausen Bf; text=Kabel ungeschützt
+nk-mangel	tipp	trag mngel ubungstal ein handlampe kaputt	ort=Übungstal Tunnel; text=Handlampe kaputt
+nk-mangel	ohnewort	Am Bahnhof Modellingen ist der Fluchtweg mit Material zugestellt, das muss ins System	ort=Modellingen Hbf; text=Fluchtweg zugestellt
+nk-mangel	ohnewort	In Probeheim stand heute kein Posten, obwohl einer hingehört, halt das fest	ort=Probeheim Strecke; text=kein Posten vor Ort; wann=24.12.2026
+nk-mangel	ohnewort	Der Bauzaun in Musterstadt hat ein Loch, dokumentier das als Beanstandung	ort=Musterstadt Gbf; text=Loch im Bauzaun
+nk-mangel	wenigdeutsch	Testdorf Schranke kaputt Zaun, bitte Problem schreiben	ort=Testdorf BÜ; text=Zaun kaputt
+nk-mangel	wenigdeutsch	Beispielhausen Licht nicht geht, Fehler melden	ort=Beispielhausen Bf; text=Licht defekt
+nk-mangel	zwei	Erfass einen Mangel in Übungstal: Gitter verbogen, und häng gleich das Foto dran	ort=Übungstal Tunnel; text=Gitter verbogen
+nk-mangel	zwei	Leg in Modellingen eine Abweichung an, Schild fehlt, und sag Sverre Bescheid	ort=Modellingen Hbf; text=Schild fehlt
+nk-mangel	fehlt	Leg in Probeheim eine Abweichung an	fragt=text
+nk-bewerten	kurz	Testdorf Abweichung: gering	ort=Testdorf BÜ; text=gering
+nk-bewerten	kurz	Probeheim als kritisch einstufen	ort=Probeheim Strecke; text=kritisch
+nk-bewerten	kurz	Mangel Modellingen: mittel	ort=Modellingen Hbf; text=mittel
+nk-bewerten	kurz	Übungstal hoch bewerten	ort=Übungstal Tunnel; text=hoch
+nk-bewerten	rede	du, die Sache in Beispielhausen würd ich als wesentlich einordnen, trag das so ein	ort=Beispielhausen Bf; text=wesentlich
+nk-bewerten	rede	also der Mangel in Musterstadt ist harmlos, stuf den als niedrig und nicht wesentlich ein	ort=Musterstadt Gbf; text=niedrig, nicht wesentlich
+nk-bewerten	rede	ähm, bei Testdorf muss die Einstufung rauf, das ist schon hoch	ort=Testdorf BÜ; text=hoch
+nk-bewerten	mundart	Dui Sach z'Probeheim isch a Kleinigkeit, stufs als gring ei	ort=Probeheim Strecke; text=gering
+nk-bewerten	mundart	Des in Modellingen is fei schlimm, bewerts als hoch	ort=Modellingen Hbf; text=hoch
+nk-bewerten	mundart	Die Jeschicht in Testdorf is halb so wild, mach ma »gering« draus	ort=Testdorf BÜ; text=gering
+nk-bewerten	tipp	beispielhausen einstufng kritisch	ort=Beispielhausen Bf; text=kritisch
+nk-bewerten	tipp	mangel ubungstal nicht wesentlcih	ort=Übungstal Tunnel; text=nicht wesentlich
+nk-bewerten	ohnewort	Das in Probeheim war richtig gefährlich, ordne es ganz oben ein	ort=Probeheim Strecke; text=sehr hoch
+nk-bewerten	ohnewort	Modellingen ist nur eine Formsache, gib dem die kleinste Stufe	ort=Modellingen Hbf; text=niedrigste Stufe
+nk-bewerten	ohnewort	Wie schwer wiegt Testdorf: meiner Meinung nach erheblich, hinterleg das	ort=Testdorf BÜ; text=erheblich
+nk-bewerten	wenigdeutsch	Problem Musterstadt ist groß, du schreiben hoch	ort=Musterstadt Gbf; text=hoch
+nk-bewerten	wenigdeutsch	Beispielhausen Fehler klein, so markieren	ort=Beispielhausen Bf; text=gering
+nk-bewerten	zwei	Stuf die Abweichung in Übungstal als hoch ein und informier die Chefin	ort=Übungstal Tunnel; text=hoch
+nk-bewerten	zwei	Bewerte Probeheim mit mittel, und Modellingen mit gering	ort=Probeheim Strecke, Modellingen Hbf; text=mittel, gering
+nk-bewerten	fehlt	Bewerte die Abweichung in Testdorf	fragt=text
+nk-sofort	kurz	Sofortmaßnahme Testdorf: Posten aufgestellt	ort=Testdorf BÜ; text=Posten aufgestellt
+nk-sofort	kurz	Probeheim sofort: Gleis gesperrt	ort=Probeheim Strecke; text=Gleis gesperrt
+nk-sofort	kurz	Modellingen: Leuchte gleich getauscht	ort=Modellingen Hbf; text=Leuchte getauscht
+nk-sofort	kurz	Sofort erledigt Übungstal: abgeflattert	ort=Übungstal Tunnel; text=abgeflattert
+nk-sofort	rede	du, in Beispielhausen haben wir direkt den Zaun wieder aufgestellt, trag das als Sofortmaßnahme ein	ort=Beispielhausen Bf; text=Zaun wieder aufgestellt
+nk-sofort	rede	also zu Musterstadt, der Linus hat auf der Stelle die Arbeit gestoppt, halt das fest	ort=Musterstadt Gbf; text=Arbeit gestoppt
+nk-sofort	rede	ähm, beim Mangel Testdorf, wir haben erstmal ein Ersatzschild hingestellt	ort=Testdorf BÜ; text=Ersatzschild aufgestellt
+nk-sofort	mundart	Z'Probeheim hen mr glei no Gitter nagstellt, schreib des als Sofortmaßnahm	ort=Probeheim Strecke; text=Gitter hingestellt
+nk-sofort	mundart	In Modellingen hammer die Leit glei runter vom Gleis gschickt, trog des ei	ort=Modellingen Hbf; text=Leute vom Gleis geschickt
+nk-sofort	mundart	In Testdorf hamse sofort ne Weste anjezogen, notier det bei der Abweichung	ort=Testdorf BÜ; text=Weste angezogen
+nk-sofort	tipp	sofortmasnahme musterstadt kabel abgedekt	ort=Musterstadt Gbf; text=Kabel abgedeckt
+nk-sofort	tipp	beispielhausen direkt abgesichrt mit baken	ort=Beispielhausen Bf; text=mit Baken abgesichert
+nk-sofort	tipp	ubungstal sofortmaßname ersatzlampe geholt	ort=Übungstal Tunnel; text=Ersatzlampe geholt
+nk-sofort	ohnewort	Bei Modellingen hat Elif den Fluchtweg gleich freigeräumt, vermerk das bei dem Mangel	ort=Modellingen Hbf; text=Fluchtweg freigeräumt
+nk-sofort	ohnewort	Als erste Reaktion in Testdorf wurde der Übergang gesperrt, halt das zur Abweichung fest	ort=Testdorf BÜ; text=Übergang gesperrt
+nk-sofort	wenigdeutsch	Musterstadt wir schnell Zaun zu gemacht, bitte schreiben bei Problem	ort=Musterstadt Gbf; text=Zaun geschlossen
+nk-sofort	wenigdeutsch	Beispielhausen sofort Helm gegeben Mann, notieren	ort=Beispielhausen Bf; text=Helm ausgegeben
+nk-sofort	zwei	Halt als Sofortmaßnahme in Übungstal fest, dass wir abgesperrt haben, und informier den Kunden	ort=Übungstal Tunnel; text=abgesperrt
+nk-sofort	zwei	Sofortmaßnahme Probeheim: Posten verstärkt, und in Testdorf auch	ort=Probeheim Strecke, Testdorf BÜ; text=Posten verstärkt
+nk-sofort	fehlt	Zu Modellingen noch die Sofortmaßnahme eintragen	fragt=text
+nk-ursache	kurz	Ursache Testdorf: Sturm	ort=Testdorf BÜ; text=Sturm
+nk-ursache	kurz	Modellingen Ursache Akku leer	ort=Modellingen Hbf; text=Akku leer
+nk-ursache	kurz	Warum Übungstal: keine Einweisung	ort=Übungstal Tunnel; text=keine Einweisung
+nk-ursache	rede	du, das in Beispielhausen kam, weil der Lieferwagen den Zaun angefahren hat, schreib das als Ursache rein	ort=Beispielhausen Bf; text=Lieferwagen hat Zaun angefahren
+nk-ursache	rede	ähm, beim Mangel Testdorf, der Grund war, dass der Plan veraltet war	ort=Testdorf BÜ; text=Plan veraltet
+nk-ursache	rede	zum Tunnel, da hat die Übergabe zwischen den Schichten nicht geklappt, das ist der Auslöser	ort=Übungstal Tunnel; text=Schichtübergabe nicht geklappt
+nk-ursache	mundart	Des z'Probeheim isch passiert, weil koiner kontrolliert hot, trags als Ursach ei	ort=Probeheim Strecke; text=keine Kontrolle
+nk-ursache	mundart	In Testdorf war schuld, det zu wenig Leute da warn, schreib det als Ursache	ort=Testdorf BÜ; text=zu wenig Personal
+nk-ursache	tipp	ursche musterstadt material nicht gelifert	ort=Musterstadt Gbf; text=Material nicht geliefert
+nk-ursache	tipp	beispielhausen ursachen sprachprobelme	ort=Beispielhausen Bf; text=Sprachprobleme
+nk-ursache	tipp	ubungstal grund gerat nicht geladne	ort=Übungstal Tunnel; text=Gerät nicht geladen
+nk-ursache	ohnewort	In Probeheim ist das nur passiert, weil die Befestigung zu schwach war, halt das zum Fall fest	ort=Probeheim Strecke; text=Befestigung zu schwach
+nk-ursache	ohnewort	Dahinter steckt bei Modellingen, dass niemand die neuen Kollegen eingelernt hat, notier es	ort=Modellingen Hbf; text=Neue nicht eingelernt
+nk-ursache	ohnewort	Testdorf: Auslöser war ein falsch verstandener Funkspruch, gehört in die Analyse	ort=Testdorf BÜ; text=Funkspruch falsch verstanden
+nk-ursache	wenigdeutsch	Musterstadt Fehler weil Nacht dunkel, schreiben Grund	ort=Musterstadt Gbf; text=Dunkelheit
+nk-ursache	wenigdeutsch	Beispielhausen warum: Mann müde, bitte eintragen	ort=Beispielhausen Bf; text=Müdigkeit
+nk-ursache	zwei	Halte in Übungstal als Ursache Wassereinbruch fest und leg gleich eine Maßnahme an	ort=Übungstal Tunnel; text=Wassereinbruch
+nk-ursache	zwei	Ursache Probeheim ist Glätte, und in Testdorf genauso	ort=Probeheim Strecke, Testdorf BÜ; text=Glätte
+nk-ursache	fehlt	Trag die Ursache ein: fehlendes Werkzeug	fragt=ort
+nk-ursache	fehlt	Halte zu Modellingen fest, woran es lag	fragt=text
+nk-ergebnis	kurz	Maßnahme Testdorf: hat geklappt	ort=Testdorf BÜ; text=hat geklappt
+nk-ergebnis	kurz	Ergebnis Probeheim: Zaun steht	ort=Probeheim Strecke; text=Zaun steht
+nk-ergebnis	kurz	Modellingen Ergebnis: Leuchten getauscht	ort=Modellingen Hbf; text=Leuchten getauscht
+nk-ergebnis	kurz	Übungstal Resultat: Gerät repariert	ort=Übungstal Tunnel; text=Gerät repariert
+nk-ergebnis	rede	du, bei der Maßnahme in Beispielhausen ist rausgekommen, dass alle neu unterwiesen sind, schreib das als Ergebnis rein	ort=Beispielhausen Bf; text=alle neu unterwiesen
+nk-ergebnis	rede	also Musterstadt, die Kontrolle hat ergeben, zwei Baken mussten ersetzt werden, trag das zur Maßnahme ein	ort=Musterstadt Gbf; text=zwei Baken ersetzt
+nk-ergebnis	rede	zum Tunnel noch das Ergebnis der Maßnahme, Akkus werden jetzt täglich geladen	ort=Übungstal Tunnel; text=Akkus werden täglich geladen
+nk-ergebnis	mundart	Bei dr Maßnahm z'Probeheim isch rauskomme, dass drei Gitter gfehlt hen	ort=Probeheim Strecke; text=drei Gitter fehlten
+nk-ergebnis	mundart	Des Ergebnis vo Modellingen: Ois passt, neie Schuidl hänga	ort=Modellingen Hbf; text=neue Schilder hängen
+nk-ergebnis	mundart	Bei die Maßnahme in Testdorf is rausjekommen: Lampe war durchjebrannt	ort=Testdorf BÜ; text=Lampe war durchgebrannt
+nk-ergebnis	tipp	ergebnis musterstadt kabel jetz abgedekt	ort=Musterstadt Gbf; text=Kabel jetzt abgedeckt
+nk-ergebnis	tipp	beispielhausen masnahme ergbnis alles dicht	ort=Beispielhausen Bf; text=alles dicht
+nk-ergebnis	tipp	ubungstal ergebis beleuchtung ausreichned	ort=Übungstal Tunnel; text=Beleuchtung ausreichend
+nk-ergebnis	ohnewort	Was die Schulung für Modellingen gebracht hat: seitdem tragen alle Helm, schreib es dazu	ort=Modellingen Hbf; text=seitdem tragen alle Helm
+nk-ergebnis	ohnewort	Bei Testdorf kam am Ende raus, der Lieferant hatte falsche Füße geschickt	ort=Testdorf BÜ; text=Lieferant schickte falsche Füße
+nk-ergebnis	wenigdeutsch	Musterstadt Arbeit gemacht, Zaun neu gut, schreib was raus kam	ort=Musterstadt Gbf; text=Zaun neu und gut
+nk-ergebnis	wenigdeutsch	Beispielhausen Aufgabe Ende: Licht geht wieder	ort=Beispielhausen Bf; text=Licht geht wieder
+nk-ergebnis	zwei	Trag als Ergebnis für Übungstal ein, dass die Kabel verlegt sind, und schick das an Kunde Eins	ort=Übungstal Tunnel; text=Kabel verlegt; kunde=Kunde Eins
+nk-ergebnis	fehlt	Trag das Ergebnis der Maßnahme ein: Gerät funktioniert	fragt=ort
+nk-ergebnis	fehlt	Zur Maßnahme in Modellingen will ich das Ergebnis festhalten	fragt=text
+nk-m-zurueck	kurz	Maßnahme Testdorf zurückziehen	ort=Testdorf BÜ
+nk-m-zurueck	kurz	Probeheim Maßnahme stornieren	ort=Probeheim Strecke
+nk-m-zurueck	kurz	Aufgabe Modellingen wieder streichen	ort=Modellingen Hbf
+nk-m-zurueck	rede	du, die Maßnahme für Beispielhausen, die ich angelegt hab, die war Quatsch, nimm die zurück	ort=Beispielhausen Bf
+nk-m-zurueck	rede	also in Musterstadt muss der Arvid das Gitter doch nicht prüfen, zieh den Auftrag an ihn zurück	ort=Musterstadt Gbf; wer=Arvid Brachfeld
+nk-m-zurueck	rede	zum Tunnel hab ich die falsche Aufgabe verteilt, mach die bitte rückgängig	ort=Übungstal Tunnel
+nk-m-zurueck	mundart	Nemm die Maßnahm z'Probeheim widder z'rück, die brauchts net	ort=Probeheim Strecke
+nk-m-zurueck	mundart	Stornier de Maßnahm in Modellingen, des war a Schmarrn	ort=Modellingen Hbf
+nk-m-zurueck	mundart	Die Maßnahme Testdorf kannste knicken, nimm se raus	ort=Testdorf BÜ
+nk-m-zurueck	tipp	masnahme musterstadt zuruckziehen	ort=Musterstadt Gbf
+nk-m-zurueck	tipp	ubungstal maßnahme ruckgangig	ort=Übungstal Tunnel
+nk-m-zurueck	ohnewort	Sverre soll in Probeheim doch nichts mehr erledigen, nimm ihm die zugeteilte Aufgabe ab, ganz streichen	ort=Probeheim Strecke; wer=Sverre Morgental
+nk-m-zurueck	ohnewort	Was wir Joris zu Modellingen aufgetragen hatten, ist hinfällig, hol das zurück	ort=Modellingen Hbf; wer=Joris Fernbach
+nk-m-zurueck	ohnewort	Die geplante Korrekturaktion am BÜ Testdorf wird doch nicht gemacht, entfern sie	ort=Testdorf BÜ
+nk-m-zurueck	wenigdeutsch	Musterstadt Aufgabe nicht machen mehr, bitte weg	ort=Musterstadt Gbf
+nk-m-zurueck	wenigdeutsch	Ich falsch Maßnahme Beispielhausen, zurück bitte	ort=Beispielhausen Bf
+nk-m-zurueck	zwei	Zieh die Maßnahme in Übungstal zurück und sag Dario, dass er nicht hinfahren muss	ort=Übungstal Tunnel; wer=Dario Beispiel
+nk-m-zurueck	zwei	Die Maßnahme in Probeheim zurückziehen, und die in Testdorf genauso	ort=Probeheim Strecke, Testdorf BÜ
+nk-m-zurueck	fehlt	Zieh die Maßnahme wieder zurück	fragt=ort
+nk-m-zurueck	fehlt	Die Aufgabe, die ich gerade vergeben hab, nimm die weg, die beim Mangel	fragt=ort
+nk-f-zurueck	kurz	Frage an Arvid zurück	wer=Arvid Brachfeld
+nk-f-zurueck	kurz	Rückfrage Linus streichen	wer=Linus Tannreich
+nk-f-zurueck	kurz	Cleo muss nicht antworten	wer=Cleo Musterfeld
+nk-f-zurueck	kurz	Frage Testdorf zurückziehen	ort=Testdorf BÜ
+nk-f-zurueck	rede	du, die Frage, die ich Sverre geschickt hab, hat sich erledigt, nimm die zurück	wer=Sverre Morgental
+nk-f-zurueck	rede	also Dario braucht sich zu Probeheim nicht mehr zu äußern, zieh die Anfrage zurück	wer=Dario Beispiel; ort=Probeheim Strecke
+nk-f-zurueck	rede	ähm, ich hab Elif was gefragt, was ich eigentlich Alba fragen wollte, mach das bei Elif rückgängig	wer=Elif Übungsberg
+nk-f-zurueck	rede	die Erklärung vom Bruno brauchen wir doch nicht, stornier die Frage an ihn	wer=Bruno Probst-Probe
+nk-f-zurueck	mundart	Nemm die Frog an de Piet widder raus, i han's scho selber gsehe	wer=Piet Entwurf
+nk-f-zurueck	mundart	Die Frag an da Enno ziagst zruck, hod se erledigt	wer=Enno Sandmark
+nk-f-zurueck	mundart	Die Alba muss mir nix mehr erklären, hol de Fraach zeröck	wer=Alba Testmann
+nk-f-zurueck	tipp	frage an arvid zuruckziehn	wer=Arvid Brachfeld
+nk-f-zurueck	tipp	frag an joris bitte stornieren	wer=Joris Fernbach
+nk-f-zurueck	ohnewort	Linus soll gar keine Stellungnahme mehr abgeben, nimm ihm das wieder weg	wer=Linus Tannreich
+nk-f-zurueck	ohnewort	Was ich Cleo zu dem Vorfall in Übungstal wissen lassen wollte, will ich doch nicht mehr beantwortet haben	wer=Cleo Musterfeld; ort=Übungstal Tunnel
+nk-f-zurueck	ohnewort	Die offene Nachfrage an Sverre zu Musterstadt soll verschwinden	wer=Sverre Morgental; ort=Musterstadt Gbf
+nk-f-zurueck	wenigdeutsch	Dario nicht mehr antworten, Frage weg bitte	wer=Dario Beispiel
+nk-f-zurueck	zwei	Nimm die Frage an Enno raus, und die an Alba auch	wer=Enno Sandmark; wer2=Alba Testmann
+nk-f-zurueck	fehlt	Zieh die Frage wieder zurück	fragt=wer
+nk-f-zurueck	fehlt	Die eine Rückfrage soll weg, die ist überflüssig	fragt=wer
+nk-frist	kurz	Probeheim bis Montag verlängern	ort=Probeheim Strecke; wann=28.12.2026
+nk-frist	kurz	Modellingen Termin: 08.01.	ort=Modellingen Hbf; wann=08.01.2027
+nk-frist	kurz	Übungstal zwei Tage länger	ort=Übungstal Tunnel; menge=2 Tage
+nk-frist	rede	du, die Maßnahme in Beispielhausen schaffen die nicht, setz die Frist auf den 15. Januar	ort=Beispielhausen Bf; wann=15.01.2027
+nk-frist	rede	ähm, gib dem Arvid bei Testdorf noch eine Woche drauf	ort=Testdorf BÜ; wer=Arvid Brachfeld; menge=1 Woche
+nk-frist	rede	wegen Feiertagen, schieb das Fälligkeitsdatum beim Tunnel auf den 5.1.	ort=Übungstal Tunnel; wann=05.01.2027
+nk-frist	mundart	Verlänger d'Frischt z'Probeheim bis Endi Januar	ort=Probeheim Strecke; wann=31.01.2027
+nk-frist	mundart	Die Frist in Modellingen schiab ma auf'n 4. Jänner	ort=Modellingen Hbf; wann=04.01.2027
+nk-frist	mundart	Testdorf schaffen wa nich, leg den Termin uff nächsten Donnerstag	ort=Testdorf BÜ; wann=31.12.2026
+nk-frist	tipp	frist musterstatd auf 11.1 andern	ort=Musterstadt Gbf; wann=11.01.2027
+nk-frist	tipp	beispielhausen massnahme verlangern bis 30.12	ort=Beispielhausen Bf; wann=30.12.2026
+nk-frist	tipp	ubungstal fris 7.1.	ort=Übungstal Tunnel; wann=07.01.2027
+nk-frist	ohnewort	Der Arvid hat in Probeheim bis zum 12. Januar Zeit statt wie bisher	ort=Probeheim Strecke; wer=Arvid Brachfeld; wann=12.01.2027
+nk-frist	ohnewort	Die Sache in Modellingen muss erst am 18.01. abgehakt sein, pass das Datum an	ort=Modellingen Hbf; wann=18.01.2027
+nk-frist	ohnewort	Schieb in Testdorf den Stichtag der Korrektur auf den 29.	ort=Testdorf BÜ; wann=29.12.2026
+nk-frist	wenigdeutsch	Musterstadt Arbeit nicht fertig, mehr Zeit bis 6 Januar	ort=Musterstadt Gbf; wann=06.01.2027
+nk-frist	wenigdeutsch	Beispielhausen Datum Ende neu: Freitag nächste Woche	ort=Beispielhausen Bf; wann=01.01.2027
+nk-frist	zwei	Verschieb die Frist in Übungstal auf den 14.01. und sag Linus Bescheid	ort=Übungstal Tunnel; wann=14.01.2027
+nk-frist	zwei	Frist Probeheim auf den 8.1., und Testdorf auch	ort=Probeheim Strecke, Testdorf BÜ; wann=08.01.2027
+nk-frist	fehlt	Setz die Frist auf den 20. Januar	fragt=ort
+nk-fragen	kurz	Erklärung von Arvid anfordern	wer=Arvid Brachfeld
+nk-fragen	kurz	Stellungnahme Cleo, Probeheim	wer=Cleo Musterfeld; ort=Probeheim Strecke
+nk-fragen	kurz	Rückfrage an Joris: Warum?	wer=Joris Fernbach; text=Warum?
+nk-fragen	rede	du, ich will von Sverre wissen, was in Modellingen los war, schick dem eine Anfrage zur Abweichung	wer=Sverre Morgental; ort=Modellingen Hbf
+nk-fragen	rede	also der Dario soll mal schriftlich erklären, warum der Zaun in Musterstadt offen war	wer=Dario Beispiel; ort=Musterstadt Gbf; text=warum war der Zaun offen
+nk-fragen	rede	ähm, frag die Elif bei dem Mangel in Übungstal, wann ihr das aufgefallen ist	wer=Elif Übungsberg; ort=Übungstal Tunnel; text=wann ist es aufgefallen
+nk-fragen	mundart	Frog amol de Piet, warom in Testdorf koi Poschte gstande isch	wer=Piet Entwurf; ort=Testdorf BÜ; text=warum stand kein Posten
+nk-fragen	mundart	Da Enno soi sogn, wos in Probeheim passiert is, frog eahm in da Abweichung	wer=Enno Sandmark; ort=Probeheim Strecke
+nk-fragen	mundart	Die Alba sull ens verzälle, wat in Modellingen war, hol dir die Erklärung	wer=Alba Testmann; ort=Modellingen Hbf
+nk-fragen	tipp	erklarung von arvid zu musterstadt anforden	wer=Arvid Brachfeld; ort=Musterstadt Gbf
+nk-fragen	tipp	frag linus zur abweichnug ubungstal wer war dabei	wer=Linus Tannreich; ort=Übungstal Tunnel; text=wer war dabei
+nk-fragen	tipp	cleo soll stelungnahme schreiben beispielhausen	wer=Cleo Musterfeld; ort=Beispielhausen Bf
+nk-fragen	ohnewort	Joris muss mir zu dem Vorfall am BÜ seine Sicht schildern	wer=Joris Fernbach; ort=Testdorf BÜ
+nk-fragen	ohnewort	Bevor wir Modellingen bewerten, soll Dario seine Version liefern	wer=Dario Beispiel; ort=Modellingen Hbf
+nk-fragen	wenigdeutsch	Elif sagen warum Problem Musterstadt, du fragen Elif	wer=Elif Übungsberg; ort=Musterstadt Gbf
+nk-fragen	wenigdeutsch	Bruno muss erzählen Tunnel, bitte Frage schicken	wer=Bruno Probst-Probe; ort=Übungstal Tunnel
+nk-fragen	zwei	Fordere von Piet eine Erklärung zu Beispielhausen an und setz ihm Freitag als Termin	wer=Piet Entwurf; ort=Beispielhausen Bf; wann=25.12.2026
+nk-fragen	zwei	Frag Enno zu Testdorf, und Alba gleich mit	wer=Enno Sandmark; wer2=Alba Testmann; ort=Testdorf BÜ
+nk-fragen	fehlt	Fordere eine Erklärung zur Abweichung in Probeheim an	fragt=wer
+nk-fragen	fehlt	Der Arvid soll sich dazu äußern, schick ihm die Frage zum Mangel	fragt=ort
+nk-wirksam	kurz	Testdorf Maßnahme wirksam	ort=Testdorf BÜ; text=wirksam
+nk-wirksam	kurz	Probeheim: nicht wirksam	ort=Probeheim Strecke; text=nicht wirksam
+nk-wirksam	kurz	Wirksamkeit Modellingen: ja, Besichtigung	ort=Modellingen Hbf; text=wirksam, Nachweis Besichtigung
+nk-wirksam	kurz	Übungstal Kontrolle: hat gewirkt	ort=Übungstal Tunnel; text=wirksam
+nk-wirksam	rede	du, ich war nochmal in Beispielhausen, die Maßnahme greift, trag das als wirksam ein	ort=Beispielhausen Bf; text=wirksam
+nk-wirksam	rede	ähm, bei Testdorf hab ich geprüft, funktioniert, Nachweis ist das Protokoll	ort=Testdorf BÜ; text=wirksam, Nachweis Protokoll
+nk-wirksam	rede	im Tunnel haben wir nachgeschaut, seit zwei Wochen keine Ausfälle, die Sache hält	ort=Übungstal Tunnel; text=wirksam: seit zwei Wochen keine Ausfälle
+nk-wirksam	mundart	Han in Probeheim nochguckt, die Maßnahm hot was brocht	ort=Probeheim Strecke; text=wirksam
+nk-wirksam	mundart	In Modellingen hot des nix gholfn, schreib ned wirksam	ort=Modellingen Hbf; text=nicht wirksam
+nk-wirksam	mundart	Testdorf hab ick kontrolliert, det hat jefunzt, mach wirksam	ort=Testdorf BÜ; text=wirksam
+nk-wirksam	tipp	wirksamkiet musterstadt geprüft ok foto	ort=Musterstadt Gbf; text=wirksam, Nachweis Foto
+nk-wirksam	tipp	beispielhausen masnahme unwirksm	ort=Beispielhausen Bf; text=unwirksam
+nk-wirksam	ohnewort	Nachkontrolle in Probeheim: seit dem neuen Zaun läuft keiner mehr durch, das Problem ist wirklich weg, halt das so fest	ort=Probeheim Strecke; text=wirksam
+nk-wirksam	ohnewort	In Modellingen ist trotz Unterweisung wieder einer ohne Helm erwischt worden, die Aktion hat also versagt	ort=Modellingen Hbf; text=nicht wirksam
+nk-wirksam	ohnewort	Testdorf hat den Test bestanden, das Schild steht auch nach dem Sturm	ort=Testdorf BÜ; text=wirksam
+nk-wirksam	wenigdeutsch	Beispielhausen Lösung nicht gut, Problem noch da, so eintragen	ort=Beispielhausen Bf; text=nicht wirksam
+nk-wirksam	zwei	Trag in Übungstal wirksam ein und häng das Foto als Nachweis dran	ort=Übungstal Tunnel; text=wirksam, Nachweis Foto
+nk-wirksam	zwei	Probeheim ist wirksam, Testdorf leider nicht	ort=Probeheim Strecke, Testdorf BÜ; text=wirksam, nicht wirksam
+nk-wirksam	fehlt	Prüf die Wirksamkeit in Modellingen	fragt=text
+nk-wirksam	fehlt	Die Maßnahme war wirksam, vermerk das	fragt=ort
+nk-erledigt	kurz	Testdorf Maßnahme erledigt	ort=Testdorf BÜ
+nk-erledigt	kurz	Probeheim fertig gemeldet	ort=Probeheim Strecke
+nk-erledigt	kurz	Übungstal Maßnahme abhaken	ort=Übungstal Tunnel
+nk-erledigt	rede	du, ich hab das Schild in Beispielhausen jetzt geprüft, meld die Maßnahme als erledigt	ort=Beispielhausen Bf
+nk-erledigt	rede	also Musterstadt ist gemacht, der Arvid hat den Zaun gestellt, setz das auf fertig	ort=Musterstadt Gbf; wer=Arvid Brachfeld
+nk-erledigt	rede	ähm, die Sache, die ich in Testdorf tun sollte, ist seit gestern abgearbeitet	ort=Testdorf BÜ; wann=23.12.2026
+nk-erledigt	rede	beim Tunnel kannst du Vollzug melden, die Lampen hängen	ort=Übungstal Tunnel
+nk-erledigt	mundart	Z'Probeheim bin i fertig mit dera Maßnahm, meld's	ort=Probeheim Strecke
+nk-erledigt	mundart	Modellingen hamma erledigt, gib des durch	ort=Modellingen Hbf
+nk-erledigt	mundart	Die Maßnahme Testdorf is jebongt, melde fertich	ort=Testdorf BÜ
+nk-erledigt	tipp	maßnahme musterstadt erldigt melden	ort=Musterstadt Gbf
+nk-erledigt	tipp	beispielhausen aufgabe fertg	ort=Beispielhausen Bf
+nk-erledigt	tipp	ubungstal masnahme ist erledit	ort=Übungstal Tunnel
+nk-erledigt	ohnewort	Linus sagt, in Modellingen ist alles getan, was aufgetragen war, gib das so weiter	ort=Modellingen Hbf; wer=Linus Tannreich
+nk-erledigt	ohnewort	In Testdorf hab ich das Gitter ersetzt, das war mein Punkt auf der Liste	ort=Testdorf BÜ; text=Gitter ersetzt
+nk-erledigt	wenigdeutsch	Musterstadt Arbeit von Maßnahme ich fertig	ort=Musterstadt Gbf
+nk-erledigt	zwei	Meld die Maßnahme in Übungstal als erledigt und schreib dazu, dass Joris geholfen hat	ort=Übungstal Tunnel; wer=Joris Fernbach
+nk-erledigt	zwei	Probeheim ist erledigt, und Testdorf auch	ort=Probeheim Strecke, Testdorf BÜ
+nk-erledigt	fehlt	Meld die Maßnahme als erledigt	fragt=ort
+nk-erledigt	fehlt	Ich bin mit meiner Aufgabe aus dem Mangel fertig, gib das weiter	fragt=ort
+nk-oeffnen	kurz	Testdorf Abweichung wieder auf	ort=Testdorf BÜ
+nk-oeffnen	kurz	Probeheim Mangel erneut öffnen	ort=Probeheim Strecke
+nk-oeffnen	kurz	Modellingen reaktivieren, Lampe aus	ort=Modellingen Hbf; text=Lampe aus
+nk-oeffnen	kurz	Übungstal doch nicht zu	ort=Übungstal Tunnel
+nk-oeffnen	rede	also Musterstadt haben wir zu früh zugemacht, hol die wieder auf offen	ort=Musterstadt Gbf
+nk-oeffnen	rede	ähm, der Kunde ist mit Testdorf nicht zufrieden, die muss noch mal aufgemacht werden	ort=Testdorf BÜ
+nk-oeffnen	rede	zum Tunnel, das Problem ist zurück, setz den abgeschlossenen Fall wieder auf offen	ort=Übungstal Tunnel
+nk-oeffnen	mundart	Mach dui Abweichung z'Probeheim widder uff, 's wackelt scho wieder	ort=Probeheim Strecke
+nk-oeffnen	mundart	Modellingen muasst wieda aufmacha, des passt no ned	ort=Modellingen Hbf
+nk-oeffnen	tipp	abweichung musterstadt wieder ofnen	ort=Musterstadt Gbf
+nk-oeffnen	tipp	beispielhausen mangel weider aufmachen	ort=Beispielhausen Bf
+nk-oeffnen	tipp	offne ubungstal nochmal	ort=Übungstal Tunnel
+nk-oeffnen	ohnewort	Der geschlossene Fall in Probeheim ist doch nicht vom Tisch, da fehlt wieder ein Gitter	ort=Probeheim Strecke; text=Gitter fehlt wieder
+nk-oeffnen	ohnewort	Ich hab Testdorf irrtümlich als beendet markiert, mach das rückgängig, der Mangel läuft weiter	ort=Testdorf BÜ
+nk-oeffnen	wenigdeutsch	Musterstadt Problem wieder da, alte Sache wieder offen machen	ort=Musterstadt Gbf
+nk-oeffnen	wenigdeutsch	Beispielhausen nicht fertig, bitte nochmal auf	ort=Beispielhausen Bf
+nk-oeffnen	zwei	Öffne die Abweichung in Übungstal wieder und schick Cleo hin	ort=Übungstal Tunnel; wer=Cleo Musterfeld
+nk-oeffnen	zwei	Mach Probeheim wieder auf, und Testdorf gleich mit	ort=Probeheim Strecke, Testdorf BÜ
+nk-oeffnen	fehlt	Öffne die Abweichung wieder	fragt=ort
+nk-oeffnen	fehlt	Die geschlossene Sache muss noch mal auf, die mit dem Schild	fragt=ort
+nk-schliessen	kurz	Testdorf Abweichung zumachen	ort=Testdorf BÜ
+nk-schliessen	kurz	Probeheim Fall abschließen	ort=Probeheim Strecke
+nk-schliessen	kurz	Modellingen Mangel schließen	ort=Modellingen Hbf
+nk-schliessen	kurz	Übungstal kann zu	ort=Übungstal Tunnel
+nk-schliessen	rede	du, die Sache in Beispielhausen ist komplett rum, mach die Abweichung zu	ort=Beispielhausen Bf
+nk-schliessen	rede	also Musterstadt, da ist alles geprüft und gut, den Vorgang kannst du beenden	ort=Musterstadt Gbf
+nk-schliessen	rede	den Tunnelmangel nehmen wir vom Tisch, endgültig abschließen bitte	ort=Übungstal Tunnel
+nk-schliessen	mundart	Mach dr Deckel druff bei Probeheim, die Abweichung isch fertig	ort=Probeheim Strecke
+nk-schliessen	mundart	Modellingen konnst zuamacha, ois erledigt	ort=Modellingen Hbf
+nk-schliessen	mundart	Testdorf kann zujemacht werden, klapp die Akte zu	ort=Testdorf BÜ
+nk-schliessen	tipp	abweichung musterstadt schlisen	ort=Musterstadt Gbf
+nk-schliessen	tipp	beispielhausen mangel abschliesen	ort=Beispielhausen Bf
+nk-schliessen	tipp	schlies ubungstal ab	ort=Übungstal Tunnel
+nk-schliessen	ohnewort	Probeheim hat sich endgültig erledigt, ich will den Fall nicht mehr unter den offenen sehen	ort=Probeheim Strecke
+nk-schliessen	ohnewort	Unter Modellingen kann der Schlussstrich gezogen werden	ort=Modellingen Hbf
+nk-schliessen	wenigdeutsch	Musterstadt Problem ganz fertig, bitte zu	ort=Musterstadt Gbf
+nk-schliessen	zwei	Schließ die Abweichung in Übungstal und schick Kunde Zwei den Bericht	ort=Übungstal Tunnel; kunde=Kunde Zwei
+nk-schliessen	zwei	Mach Probeheim zu, und Modellingen auch	ort=Probeheim Strecke, Modellingen Hbf
+nk-schliessen	fehlt	Schließ die Abweichung	fragt=ort
+nk-schliessen	fehlt	Den Mangel kannst du jetzt zumachen	fragt=ort
+sch-hol	kurz	Schulung Brandschutz Arvid zurückholen	wer=Arvid Brachfeld; text=Brandschutz
+sch-hol	kurz	gelöschte Unterweisung Linus wiederherstellen	wer=Linus Tannreich; text=Unterweisung
+sch-hol	kurz	Cleo Ladungssicherung wieder her	wer=Cleo Musterfeld; text=Ladungssicherung
+sch-hol	kurz	Joris Erste-Hilfe-Kurs zurückholen	wer=Joris Fernbach; text=Erste Hilfe
+sch-hol	rede	du, ich hab beim Sverre die Schulung Bahnstrom gelöscht, die war aber richtig, hol die wieder	wer=Sverre Morgental; text=Bahnstrom
+sch-hol	rede	also der Gleisbau-Lehrgang von Dario ist weg, hab ich aus Versehen rausgehauen, bring den zurück	wer=Dario Beispiel; text=Gleisbau-Lehrgang
+sch-hol	rede	ähm, bei der Elif muss die entfernte Schulung Staplerfahren wieder rein, aus dem Papierkorb	wer=Elif Übungsberg; text=Staplerfahren
+sch-hol	rede	mach das Löschen rückgängig, die Hygieneschulung vom Bruno brauchen wir doch	wer=Bruno Probst-Probe; text=Hygieneschulung
+sch-hol	mundart	Hol em Piet sei Brandschutzschulung widder raus, die isch ausversehe fort	wer=Piet Entwurf; text=Brandschutz
+sch-hol	mundart	Die Schulung Höhenarbeit von die Alba kram ma wieder raus	wer=Alba Testmann; text=Höhenarbeit
+sch-hol	tipp	schulung ladungssicherung arvid widerherstellen	wer=Arvid Brachfeld; text=Ladungssicherung
+sch-hol	tipp	hol linus schulugn erste hilfe zuruck	wer=Linus Tannreich; text=Erste Hilfe
+sch-hol	tipp	cleo unterweisug gleissperrung aus papierkob	wer=Cleo Musterfeld; text=Gleissperrung
+sch-hol	ohnewort	Sverres Lehrgang Funk war gar nicht falsch, ich will ihn wiederhaben	wer=Sverre Morgental; text=Funk
+sch-hol	ohnewort	Was ich gerade bei Darios Unterweisung Elektro gelöscht habe, bitte ungeschehen machen	wer=Dario Beispiel; text=Elektro
+sch-hol	wenigdeutsch	Elif Kurs Erste Hilfe weg, falsch, bitte zurück	wer=Elif Übungsberg; text=Erste Hilfe
+sch-hol	zwei	Hol die Schulung Brandschutz von Piet zurück und mach sie zur Pflicht	wer=Piet Entwurf; text=Brandschutz
+sch-hol	zwei	Stell Ennos Schulung Ladungssicherung wieder her, und die von Alba auch	wer=Enno Sandmark; wer2=Alba Testmann; text=Ladungssicherung
+sch-hol	fehlt	Hol die gelöschte Schulung zurück	fragt=wer
+sch-hol	fehlt	Bei Arvid fehlt jetzt ein Lehrgang, den ich gelöscht hab, hol ihn wieder	fragt=text
+sch-weg	kurz	Schulung Brandschutz Linus löschen	wer=Linus Tannreich; text=Brandschutz
+sch-weg	kurz	Cleo Staplerkurs entfernen	wer=Cleo Musterfeld; text=Staplerkurs
+sch-weg	kurz	Joris Unterweisung Funk raus	wer=Joris Fernbach; text=Funk
+sch-weg	kurz	Lehrgang Bahnstrom Sverre streichen	wer=Sverre Morgental; text=Bahnstrom
+sch-weg	rede	du, beim Dario steht eine Schulung Motorsäge, die hat er nie besucht, nimm die raus	wer=Dario Beispiel; text=Motorsäge
+sch-weg	rede	also die Elif hat die Erste Hilfe zweimal als Kurs drin, eine davon löschen	wer=Elif Übungsberg; text=Erste Hilfe
+sch-weg	rede	ähm, der Bruno ist beim Lehrgang Höhenarbeit gar nicht erschienen, entfern den Eintrag	wer=Bruno Probst-Probe; text=Höhenarbeit
+sch-weg	mundart	Dua da Alba ihrn Kurs Ladungssicherung weg, des war da foische	wer=Alba Testmann; text=Ladungssicherung
+sch-weg	mundart	Dä Lehrjang Brandschutz beim Arvid, dä kanns de fottwerfe	wer=Arvid Brachfeld; text=Brandschutz
+sch-weg	tipp	losche die schulung erste hife von linus	wer=Linus Tannreich; text=Erste Hilfe
+sch-weg	tipp	cleo hygeneschulung entfrenen	wer=Cleo Musterfeld; text=Hygieneschulung
+sch-weg	tipp	joris lerhgang stapler raus	wer=Joris Fernbach; text=Stapler
+sch-weg	ohnewort	Sverre hat den Kurs Funk nie gemacht, der darf nicht länger in seiner Liste stehen	wer=Sverre Morgental; text=Funk
+sch-weg	ohnewort	Die Fortbildung Gleisbau bei Dario war ein Testeintrag, weg damit	wer=Dario Beispiel; text=Gleisbau
+sch-weg	ohnewort	Unter Elifs Lehrgängen taucht Motorsäge auf, das gehört einem anderen, streich es bei Elif	wer=Elif Übungsberg; text=Motorsäge
+sch-weg	wenigdeutsch	Piet Schulung Stapler nicht richtig, löschen bitte	wer=Piet Entwurf; text=Stapler
+sch-weg	zwei	Entferne Ennos Schulung Brandschutz und trag dafür Erste Hilfe ein	wer=Enno Sandmark; text=Brandschutz
+sch-weg	zwei	Lösch bei Alba den Lehrgang Bahnstrom, und bei Arvid auch	wer=Alba Testmann; wer2=Arvid Brachfeld; text=Bahnstrom
+sch-weg	fehlt	Lösch die Schulung Ladungssicherung	fragt=wer
+sch-weg	fehlt	Bei Linus muss ein Kurs raus	fragt=text
+sch-pflicht	kurz	Brandschutzschulung Arvid wird Pflicht	wer=Arvid Brachfeld; text=Brandschutz
+sch-pflicht	kurz	Linus Staplerkurs verpflichtend	wer=Linus Tannreich; text=Staplerkurs
+sch-pflicht	kurz	Pflichtschulung Cleo: Bahnstrom	wer=Cleo Musterfeld; text=Bahnstrom
+sch-pflicht	kurz	Joris Funkkurs als Pflicht	wer=Joris Fernbach; text=Funkkurs
+sch-pflicht	rede	du, die Höhenarbeit-Schulung beim Sverre, die ist für ihn zwingend, setz den Haken	wer=Sverre Morgental; text=Höhenarbeit
+sch-pflicht	rede	also der Dario muss die Ladungssicherung machen, ohne geht nicht, stell die auf verpflichtend	wer=Dario Beispiel; text=Ladungssicherung
+sch-pflicht	rede	ähm, bei Elif ist die Unterweisung Gleissperrung nur freiwillig drin, ändere das auf Pflicht	wer=Elif Übungsberg; text=Gleissperrung
+sch-pflicht	rede	der Lehrgang Motorsäge vom Bruno soll als Muss geführt werden	wer=Bruno Probst-Probe; text=Motorsäge
+sch-pflicht	mundart	Mach em Piet sei Elektroschulung zur Pflicht, gell	wer=Piet Entwurf; text=Elektro
+sch-pflicht	mundart	Beim Enno muass da Kurs Gleisbau a Pflicht sei, stell des ei	wer=Enno Sandmark; text=Gleisbau
+sch-pflicht	mundart	Die Hygieneschulung bei die Alba is keen Wunschkonzert, mach Pflicht draus	wer=Alba Testmann; text=Hygiene
+sch-pflicht	tipp	schulung erste hilfe arvid zur plicht machen	wer=Arvid Brachfeld; text=Erste Hilfe
+sch-pflicht	tipp	linus brandschutz pflciht	wer=Linus Tannreich; text=Brandschutz
+sch-pflicht	ohnewort	Sverre darf den Kurs Ladungssicherung nicht auslassen, markier ihn entsprechend	wer=Sverre Morgental; text=Ladungssicherung
+sch-pflicht	ohnewort	Für Dario ist die Funkschulung ab jetzt nicht mehr freiwillig	wer=Dario Beispiel; text=Funk
+sch-pflicht	wenigdeutsch	Elif muss machen Kurs Brandschutz, schreib muss	wer=Elif Übungsberg; text=Brandschutz
+sch-pflicht	zwei	Mach Piets Schulung Erste Hilfe zur Pflicht und erinnere ihn an den Termin	wer=Piet Entwurf; text=Erste Hilfe
+sch-pflicht	zwei	Ennos Brandschutzkurs soll Pflicht sein, und der von Alba auch	wer=Enno Sandmark; wer2=Alba Testmann; text=Brandschutz
+sch-pflicht	fehlt	Mach die Schulung Gleissperrung zur Pflicht	fragt=wer
+sch-pflicht	fehlt	Bei Arvid soll ein Lehrgang verpflichtend werden	fragt=text
+sch-gilt	kurz	Arvid Brandschutz bis 30.06.2028	wer=Arvid Brachfeld; text=Brandschutz; wann=30.06.2028
+sch-gilt	kurz	Linus Staplerkurs gilt 2029	wer=Linus Tannreich; text=Staplerkurs; wann=2029
+sch-gilt	kurz	Cleo Bahnstrom Ablauf 01.03.2027	wer=Cleo Musterfeld; text=Bahnstrom; wann=01.03.2027
+sch-gilt	kurz	Funkschulung Joris bis Jahresende 2027	wer=Joris Fernbach; text=Funk; wann=31.12.2027
+sch-gilt	rede	du, die Schulung Höhenarbeit vom Sverre läuft bis 15. Mai 2028, trag das Datum ein	wer=Sverre Morgental; text=Höhenarbeit; wann=15.05.2028
+sch-gilt	rede	also beim Dario seiner Ladungssicherung, die ist nur bis Ende September 27 gut	wer=Dario Beispiel; text=Ladungssicherung; wann=30.09.2027
+sch-gilt	rede	ähm, bei der Elif ihrem Kurs Gleissperrung steht kein Ablauf, setz den 10.10.2028	wer=Elif Übungsberg; text=Gleissperrung; wann=10.10.2028
+sch-gilt	rede	der Motorsägenlehrgang vom Bruno gilt laut Zettel bis 22.02.2029, pfleg das nach	wer=Bruno Probst-Probe; text=Motorsäge; wann=22.02.2029
+sch-gilt	mundart	Dem Piet sei Elektroschulung goht bis 05.05.2028, schreib des nei	wer=Piet Entwurf; text=Elektro; wann=05.05.2028
+sch-gilt	mundart	Da Enno sei Gleisbau-Kurs glangt bis zum 1. August 2027	wer=Enno Sandmark; text=Gleisbau; wann=01.08.2027
+sch-gilt	tipp	arvid erste hilfe schulung gultig bis 3.4.2029	wer=Arvid Brachfeld; text=Erste Hilfe; wann=03.04.2029
+sch-gilt	tipp	linus brandschutz lauft bis 19.11.28	wer=Linus Tannreich; text=Brandschutz; wann=19.11.2028
+sch-gilt	tipp	cleo stapler schulugn bis ende 2028	wer=Cleo Musterfeld; text=Stapler; wann=31.12.2028
+sch-gilt	ohnewort	Die Unterweisung Bahnstrom von Joris verfällt erst am 17.06.2027, stell das Ablaufdatum richtig	wer=Joris Fernbach; text=Bahnstrom; wann=17.06.2027
+sch-gilt	ohnewort	Sverres Lehrgang Ladungssicherung muss spätestens am 28.02.2028 wiederholt werden, hinterleg das als Ende	wer=Sverre Morgental; text=Ladungssicherung; wann=28.02.2028
+sch-gilt	ohnewort	Darios Funkkurs läuft am 09.09.2028 aus	wer=Dario Beispiel; text=Funk; wann=09.09.2028
+sch-gilt	wenigdeutsch	Elif Kurs Brandschutz Datum Ende 2028 Juli 1, schreiben	wer=Elif Übungsberg; text=Brandschutz; wann=01.07.2028
+sch-gilt	zwei	Setz bei Piet die Schulung Erste Hilfe auf gültig bis 24.12.2028 und sag ihm das	wer=Piet Entwurf; text=Erste Hilfe; wann=24.12.2028
+sch-gilt	fehlt	Die Schulung Gleissperrung von Arvid ist länger gültig, trag das ein	fragt=wann
+sch-gilt	fehlt	Die Erste-Hilfe-Schulung gilt bis 30.04.2029	fragt=wer

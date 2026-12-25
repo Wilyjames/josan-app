@@ -115,7 +115,7 @@
           "regler": {
             "wo": "autopilot_stufen_lesen",
             "ebene": "bereich",
-            "beleg": "src/modules/autopilotPlanung/schalter.js:41"
+            "beleg": "src/modules/autopilotPlanung/schalter.js:47"
           },
           "schutz": "S.tausch.freigabe_false"
         },
