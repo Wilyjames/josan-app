@@ -105,4 +105,4 @@ Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vo
 | Rechnung | envoyer à Lexoffice | — | jamais automatique | hors de cette ligne |
 | La ville | chaque geste ci-dessus | les cas ouverts ont leur solution | oui | **MANQUE** : la suite dite avant le geste, dans la ville |
 
-Lot 57 (25.12., ZWILLING-SMART-2) : « Mein digitaler Zwilling », lignes « Fahrzeug fehlt » et « kein Haus gebucht » : un appui donne la tâche à l'Einsatzleitung avec le véhicule ou le lit libre. FINI au banc (fuhrpark, einsatzleiter, fahrgemeinschaft, unterkunft), pas en production.
+Lot 57 (25.12., ZWILLING-SMART-2) : retiré, contraire à l'ordre du Chef de 14:56 (les métiers gardent leurs boutons).
