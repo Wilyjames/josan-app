@@ -73,3 +73,5 @@
 .loes .loes-stand li b { font-weight: 600; color: var(--tinte); }
 .loes .loes-stand > .loes-hilfe { color: var(--tinte); }
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
+/* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
+.loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }
