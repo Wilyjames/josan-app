@@ -42,12 +42,12 @@
 //  encore dans cette base.
 // ============================================================
 import { useCallback, useInsertionEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion, zustandNachGeste } from "../../zwillingZustand/zustand.js"; import { fileUnterwegs } from "../../../lib/entscheidungen.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./entscheidungsfeld1225.css"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js"; import { folgeVon, fristWorte, regelFuerKarte, titelJetzt, woherWorte } from "../../../lib/entscheidungKlar.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 // 07.10.2026 · Q5 — la logique PURE du fil attache au fait delegue.
 import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
@@ -206,7 +206,7 @@ function DelegierBox({ eintrag, rollen, onAbbrechen, onDelegieren, busy }) {
       >
         <option value="">{tt("Abteilung wählen …")}</option>
         {rollen.map((r) => (
-          <option key={r} value={r}>{`${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r)}`.trim()}</option>
+          <option key={r} value={r}>{tt(DROLE_LABEL[r] || r)}</option>
         ))}
       </JosanWahl>
       <div className="ef-box-akt">
@@ -244,7 +244,7 @@ function Zeile({
   const chip = e.schwere === "info" && !e.nichtGemessen ? { ...SCHWERE_CHIP.info, label: "Zur Info" } : SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const box = offenBox === e.id ? "schliessen" : offenBox === `d:${e.id}` ? "delegieren" : "";
   const kannGehen = !e.nichtGemessen && erreichbar;
-  const schonUebernommen = !!aufgabe;
+  const schonUebernommen = !!aufgabe, [auf, setAuf] = useState(false), offen = auf || !!box, fw = e.frist ? (fristWorte(e.frist) || {}).worte || tagText(e.frist) : "", wer = werIstDran(e), wo = [clean(e.baustelle) || e.objekte.slice(0, 2).join(", "), fw, wer ? tt(DROLE_LABEL[wer] || wer) : ""].filter(Boolean).join(" · ");   // 25.12.2026 (ordre du Chef) : eine Zeile je Sache ; alles andere nach einem Tipp
 
   return (
     // L'IDENTIFIANT DU FAIT EST POSÉ SUR LA CARTE. C'est ce qui permet à une
@@ -252,7 +252,7 @@ function Zeile({
     // vues de cette file — de prouver que les trois endroits montrent bien le
     // MÊME fait, et non trois lignes qui se ressemblent.
     <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}
-      data-entscheidung={e.id} data-regel={e.regel} data-such-key={entSchluessel(e)}>
+      data-entscheidung={e.id} data-regel={e.regel} data-such-key={entSchluessel(e)} data-auf={offen ? "" : undefined}>
       {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la
           phrase reste une clé de dictionnaire, le compte tient dans sa
           pastille, et les noms se lisent tels quels — un chantier ne se
@@ -264,7 +264,7 @@ function Zeile({
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
           : null}
         <span className={`ef-chip ${chip.klasse}`}>{tt(chip.label)}</span>
-      </div>
+        <button type="button" className="ef-auf" aria-expanded={offen} aria-label={`${tt(offen ? "Weniger zeigen" : "Einzelheiten")}: ${tt(titelJetzt(e))}`} onClick={() => { setAuf(!offen); if (box) setOffenBox(""); }}>{wo ? <small>{wo}</small> : null}</button></div>
 
       {e.objekte.length
         ? (
@@ -324,7 +324,7 @@ function Zeile({
         <Paar dt="Frist">{e.frist ? <Wert wert={[tagText(e.frist), (fristWorte(e.frist) || {}).worte].filter(Boolean).join(" · ")} /> : <span className="ef-offen">{tt("kein Datum hinterlegt")}</span>}</Paar>
         <Paar dt="Verantwortlich">
           <span className="ef-w">
-            {werIstDran(e) ? `${DROLE_IC[werIstDran(e)] || ""} ${tt(DROLE_LABEL[werIstDran(e)] || werIstDran(e))}`.trim() : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
+            {werIstDran(e) ? tt(DROLE_LABEL[werIstDran(e)] || werIstDran(e)) : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
           </span>
         </Paar>
         <Paar dt="Nachweis">
