@@ -1,6 +1,6 @@
 // A4, 25.12.2026 (Ordre du Chef : « Wily doit faire tous les Aufträge ») — UNTERKUNFT UND FAHRTEN, WIE SIE GESAGT WERDEN : Mundart, kurzes Deutsch, Tippfehler → die Wörter der Tafel (auftragTafelHaus1225.js). PUR.
 // Namen, Orte und Häuser der App bleiben, wie sie sind. Ein Tippfehler wird nur berichtigt, wenn genau ein Wort der Liste einen Buchstaben daneben liegt.
-import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+import { txt, klein, maVon } from "../handelnBueroHilfe.js"; import { woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { selbstKorrektur } from "./selbstKorrektur.js";
 
 const L = (l) => l.map(([w, z]) => [new RegExp(`(^|[^\\p{L}])(?:${w})(?!\\p{L})`, "giu"), `$1${z}`]);
 const MUND = L([
@@ -35,7 +35,9 @@ const FRAGWORT = /(?:^|[^\p{L}])(?:sagen|zeigen|verraten|wissen|gucken|nachsehen
 const bitteStatt = (s) => { const m = HOEFLICH.exec(s); return m && !FRAGWORT.test(s) ? `Bitte ${s.slice(m[0].length).replace(/\s*\?\s*$/u, "")}` : s; };
 export function hausDeutsch(roh, welt) {
   const W = woerterDerWelt(welt) || {}, fest = new Set([...maVon(welt).map((m) => txt(m && m.name)), ...(W.haeuser || []), ...(W.orte || [])].flatMap((n) => klein(n).split(/[\s-]+/u)));
-  let s = bitteStatt(txt(roh)); for (const [re, z] of MUND) s = s.replace(re, (g, v) => { const w = g.slice(txt(v) ? v.length : (v || "").length); return fest.has(klein(w)) ? g : z.replace("$1", v || ""); });
+  let s = bitteStatt(selbstKorrektur(roh, welt) || txt(roh)).replace(/(?:^|\s)(gestrige|heutige|morgige)[nr]?\s+(Fahrt|Tour|Runde)(?!\p{L})/giu, (g, w, f) => ` ${f} ${{ gestrige: "von gestern", heutige: "von heute", morgige: "von morgen" }[klein(w)]}`); for (const [re, z] of MUND) s = s.replace(re, (g, v) => { const w = g.slice(txt(v) ? v.length : (v || "").length); return fest.has(klein(w)) ? g : z.replace("$1", v || ""); });
+  s = s.replace(/[\s,]+(?:nur|bloß)\s+(?:de[rmn]\s+|die\s+)?(\p{L}+)(?:\s+\p{L}+)?\s+nicht(?!\p{L}).*$/iu, (g, n) => (fest.has(klein(n)) ? "" : g));   // « alle in die Pension, nur Joris nicht » : Joris ist nicht gemeint
+  s = s.replace(/(\s(?:beim|zum|im)\s+projekt)\s+fest(?=[\s.!]*$)/iu, "$1");
   // Rechnen ist keine Frage an das Lexikon : « Schaffen wir das überhaupt? », « Pendeln oder Hotel? »
   if (/^(?:äh\s+|bitte\s+)*(?:(?:rechne|vergleich)(?!\p{L}))/iu.test(s)) s = `Bitte ${s}`;
   if (/machbar(?!keit\s+vom)|(?:schaffen|kriegen|packen|wuppen|stemmen|leisten)\s.*(?:wir|auftrag|job|anfrage)|(?:wir|auftrag|anfrage).*(?:schaffen|gewuppt|gestemmt|leisten|packen|packet|wuppen|hinkriegen|hinkriagn)|genug\s+(?:leute|posten|sakra|si|sa)|geht\s+die\s+bei\s+uns|ist\s+das\s+drin|ja\s+sagen\s+dürfen|wir\s+können\s+oder\s+nicht|besetzen\s+können|möglich\s+ist\s+diese\s+arbeit/iu.test(s) && !/(?:^|[^\p{L}])(?:wer|wann|warum|urlaub|krank|schicht\s+am)(?!\p{L})|(?:ins|unter|zum|in\s+das|dem)\s+(?:projekt|P-?\d)/iu.test(s)) s = `Bitte machbar prüfen: ${s.replace(/\boder\s+nicht\b/giu, "").replace(/\süberhaupt(?!\p{L})/giu, "").replace(/,\s*(?=(?:was|wer|wo|wann|wie|warum)\s)/giu, " ").replace(/^(?:haben|ist|hat)\s/iu, "").replace(/[\s?]+$/u, "")}`;

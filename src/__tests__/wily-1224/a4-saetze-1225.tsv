@@ -1838,3 +1838,54 @@ fg_fahrer	fahrgemeinschaft	prüf ma nen anderen fahrer statt linus
 fg_fahrer	fahrgemeinschaft	Arvid darf nicht mehr fahren
 fg_fahrer	fahrgemeinschaft	Joris darf nicht fahren, lass Linus lenken
 fg_fahrer	fahrgemeinschaft	cleo kann morgen ned lenken
+fg_dazu	fahrgemeinschaft	Arvid hat nix Fahrbares, Enno nimmt ihn übermorgen mit
+fg_fahrer	fahrgemeinschaft	ab montag lenkt die Oda und der Sverre sitzt nur mit drin
+fg_gefahren	fahrgemeinschaft	Fahrt von heute morgen ich habe gemacht, fertig.
+fg_gefahren	fahrgemeinschaft	Piet ist vorgestern, nein, gestern gefahren, abhaken
+fg_gefahren	fahrgemeinschaft	d Oda isch gestan gfohra, hak des ob
+fg_gefahren	fahrgemeinschaft	für die Kilometerabrechnung fehlt noch, dass Max am Freitag tatsächlich unterwegs war, ergänze das
+fg_gefahren	fahrgemeinschaft	hak die fahrten von heute früh ab
+fg_neu	fahrgemeinschaft	piet fährt do mit linus und ida nach hanau leg an
+fg_neu	fahrgemeinschaft	plan bus 6 für morgen mit fünf leuten
+fg_neu	fahrgemeinschaft	richte eine fahrt ein joris fahrer
+fg_pruefen	fahrgemeinschaft	Die Schichten haben sich verschoben, schau dass keiner am Parkplatz vergeblich wartet
+fg_pruefen	fahrgemeinschaft	Sitzt jetzt noch der richtige Mensch in den Kisten? Gleich das mit der Einteilung ab
+fg_pruefen	fahrgemeinschaft	schau amoi d Fuhrn noch, weil da Joris ersetzt worn is
+fg_spaet	fahrgemeinschaft	Die am Treffpunkt sollen wissen, dass Dario noch nicht um die Ecke ist, wird halb acht.
+fg_spaet	fahrgemeinschaft	abfahrt klappt nicht pünktlich sag bescheid
+fg_spaet	fahrgemeinschaft	ich schaff's erst um halb acht statt um sieben, sag das meinen Mitfahrern
+fg_spaet	fahrgemeinschaft	linus kommt zu spät zum treffpunkt meld das den mitfahrern
+fg_spaet	fahrgemeinschaft	wir kommen erst um fünf weg aus testdorf, gib den mitfahrern von oda bescheid
+fg_stopp	fahrgemeinschaft	Halt bei der Pension, nein, beim Haus Muster, alle benachrichtigen
+fg_stopp	fahrgemeinschaft	Sag alle im Bus, mir halten no beim Haus, mit Adress
+fg_stopp	fahrgemeinschaft	auf dem weg noch piet einsammeln sag das den mitfahrern
+fg_stopp	fahrgemeinschaft	auf der hinfahrt ida an der wohnung mitnehmen mitteilen
+fg_stopp	fahrgemeinschaft	du sag Leute im Auto wir holen Max Adresse
+fg_stopp	fahrgemeinschaft	pause in übungstal mitteilen
+fg_stopp	fahrgemeinschaft	vorher noch beim lager kisten laden sags den mitfahrern
+fg_stopp	fahrgemeinschaft	wir kommen bei max vorbei allen adresse schicken
+fg_treffpunkt_alle	fahrgemeinschaft	Kompletter Wechsel des Einsammelorts ab 12.: Kirchplatz raus, Supermarkt rein
+fg_versatz	fahrgemeinschaft	eine halbe, nein, eine ganze Stunde früher nach Modellingen
+fg_versatz	fahrgemeinschaft	fahr ma a stund später weg am mittwoch, beim Piet seim bus
+fg_wagen	fahrgemeinschaft	Da der Bus 5 noch steht, geben Sie der Gruppe von Herrn Fernbach bitte den Kombi 3
+fg_wagen	fahrgemeinschaft	die von arvid fahren mit bus 5 nicht mit kombi
+kunde_neu	chefin	legg den neen Kunnen Kunde Acht an
+po_laufzeit	projektmanager	modellingen endet schon am 10.1 kürzen
+uk_auszug	unterkunft	cleo wont ab 1.2 nich mehr da
+uk_bett	unterkunft	oda bekommt das zimmer von joris zieh sie um
+uk_bett_tausch	unterkunft	Dario und Enno wechseln die Zimmer
+uk_buchen	unterkunft	Der Piet is jestern einjezogen, schreib dat uff
+uk_buchen	unterkunft	Vermerk, dass Linus heute in die Pension Probe gekommen ist
+uk_buchen	unterkunft	die Vermieterin schreibt, Ida ist gestern angekommen und eingezogen
+uk_miete	unterkunft	März-Zahlung Unterkunft Modellingen erledigt, Haken dran
+uk_miete	unterkunft	Pension Rechnung bezahlt Chef
+uk_miete	unterkunft	Setz bei der Wohnung den Monatsbetrag auf erledigt
+uk_miete	unterkunft	Trag ein, dass wir die Pension für Dezember beglichen haben
+uk_noch_da	unterkunft	Die Vermieterin fragt, ob Sverre noch drin ist, ja ist er
+uk_noch_da	unterkunft	Ich seh Odas Jacke und Tasche im Zimmer, Oda wohnt also noch dort
+uk_notiz	unterkunft	Info ans Haus Muster anhängen, Rauchen nur draußen
+uk_notiz	unterkunft	Kommentar an die Unterkunft in Probeheim: Hausmeister heißt Herr Muster
+uk_auszug	unterkunft	ida fährt heim und kommt nicht wieder zimmer beenden
+fg_angaben	fahrgemeinschaft	Abfahrt um fünf, nein, um Viertel nach fünf
+uk_buchen	unterkunft	dui ganze Mannschaft von Übungstal ins Gästehaus, bloß dr Piet fährt hoim
+pj_soll	projektmanager	Das Soll bei Übungstal auf, äh, 260, nein 270 Stunden

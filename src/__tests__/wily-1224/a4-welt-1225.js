@@ -10,4 +10,6 @@ export function karteVon(satz, drole, { bueroBefehl, unterwegs }) {
   for (let i = 0; i < 3; i += 1) { const u = unterwegs(s, { welt, kontext, faden: [], ordre: (x) => !!B(x), karte: (x) => { const b = B(x); return b && b.buero ? b.buero.id : null; }, kennt: () => false, jetzt: JETZT }, i > 0); if (!u) break; if (!u.satz || u.satz.startsWith("⇢")) return "Antwort"; s = u.satz; }
   const b = B(s); return b && b.buero ? b.buero.id : "nichts";
 }
+/** Derselbe Weg, aber der gelesene Satz : was auf der Karte steht. */
+export function satzVon(satz, drole, { bueroBefehl, unterwegs }) { const gelesen = []; karteVon(satz, drole, { bueroBefehl, unterwegs: (...a) => { const u = unterwegs(...a); if (u && u.satz) gelesen.push(u.satz); return u; } }); return gelesen.at(-1) || satz; }
 export const saetze = (bereich) => { const l = new Map(); for (const z of fs.readFileSync(new URL("./a4-saetze-1225.tsv", import.meta.url), "utf8").split("\n")) { const [c, r, q] = z.split("\t"); if (!q || c.startsWith("#") || !bereich.test(c)) continue; if (!l.has(c)) l.set(c, []); l.get(c).push([r, q]); } return [...l]; };
