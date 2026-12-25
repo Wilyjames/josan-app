@@ -11,7 +11,7 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useOhneSatzServer } from "../lohnStand1224.js"; import { useFehltInKosten } from "../useFehltInKosten1224.js"; import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
-import { Fragment, useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js"; import { exportAnker, exportNehmen, exportSteht } from "../exportWunsch1225.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { kopfZeitVon } from "../kopfZeit1225.js"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import KopfWocheFilter from "../../kraftstoff/components/KopfWocheFilter.jsx"; import { useQuery } from "@tanstack/react-query"; import { Zahl, ZahlTuer, ZahlTeileZeile } from "./ZahlAuf.jsx"; import { useZahlAuf, zumEintrag } from "../zahlAuf1224.js"; import { SUMME, seauTuer, positionZiel, zahlOeffnetAn, ausserhalbDerSpalte } from "../zahlTeile1224.js"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; import GeldRuhig from "./GeldRuhig1223.jsx";   // Z1 N3 (13.12)
@@ -1225,6 +1225,9 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
       return { saetze, p: buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey }) };
   }
 
+  // Z2 25.12 : Wily hat eine Datei bestellt. Sie entsteht mit dem Knopf dieses Schirms, sobald die Zahlen eineinhalb Sekunden ruhig stehen.
+  useEffect(() => { if (!exportSteht()) return undefined; const t = setTimeout(() => { const f = { pdf, excel, csv, datev: datevBuchungen }[exportNehmen()]; if (f) f(); }, 1500); return () => clearTimeout(t); });
+
   const analyse = (r) => {
     try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
     goto && goto("defizit");
@@ -2057,7 +2060,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // la derniere fois — « Jahr » tant que personne n'a choisi.
   const [periode, setPeriodeRoh] = useState(() => periodeLesen(tabSpeicher()));
   const setPeriode = (p) => setPeriodeRoh(periodeSchreiben(tabSpeicher(), p));
-  const [anker, setAnker] = useState(() => new Date());
+  const [anker, setAnker] = useState(() => exportAnker() || new Date());
   const [sortBy, setSortBy] = useState("gewinn");
 
   const rentab = useRentabilitaet({
