@@ -21,7 +21,7 @@ const spanne = ([a, b]) => (a === b ? `am ${anzeigeTag(a)}` : `vom ${anzeigeTag(
 
 export function antragReden(roh, o = {}) {
   const drole = o.kontext && o.kontext.drole, q = txt(roh).replace(/\s+/gu, " "); if (!drole || q.length < 6 || q.length > 200) return null; const z = zerlegen(q, { jetzt: new Date(), ...o }), { P, O, T, W, heute } = z, t = z.t.replace(/[.!]+$/u, "");
-  if (P.length > 1) return null; const n = P[0], frage = /\?/u.test(q) && !/^(?:du,?\s+)?(?:kannst|könntest)\s/u.test(t), von = n ? ` von ${n}` : "";
+  if (P.length > 1 || /\bwie\s+(?:oft|lange|viele?)\b/u.test(z.t) || (P[0] && /krank/u.test(z.t) && P[0].toLowerCase() === txt(((o.kontext || {}).person || {}).name).toLowerCase())) return null; const n = P[0], frage = /\?/u.test(q) && !/^(?:du,?\s+)?(?:kannst|könntest)\s/u.test(t), von = n ? ` von ${n}` : "";
   // Resturlaub als Datei
   if (/(?:excel\S*|exel|xlsx|tabelle|spreadsheet|liste)/u.test(t) && (/(?:resturlaub\S*|rest\s?urlaub|resturlab|urlaub\S*\s+übrig|übrige[nr]?\s+urlaub\S*|offene[nr]?\s+urlaubstage)/u.test(t) || (/(?:urlaub|ferien|freie\s+tage|tage\s+je\s+kopf)/u.test(t) && /(?:noch|übrig|zustehen)/u.test(t)) || /nicht\s+genommenen\s+tage/u.test(t)) && !/(?:schreib\s+§p|erinner|§t)/u.test(t)) return "Erstell den Resturlaub als Excel";
   if (/^(?:wer|wie|was|wann|wo|ist|hat|wurde|warum|welche\S*|zeig\S*)\s/u.test(t) || frage) return null;
