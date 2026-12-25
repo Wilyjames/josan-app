@@ -2,7 +2,7 @@
 // Laufende Woche : nichts gefiltert. Andere Woche : der Reiter zeigt sie, eine Zeile sagt es, « Alle Wochen zeigen » gibt den Rest zurück. Erfundene Welt.
 import { describe, it, expect } from "vitest"; import { renderToStaticMarkup } from "react-dom/server"; import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { kopfWocheVon } from "../../kraftstoff/kopfWoche1225.js"; import { spanneInWoche, inWoche } from "../../unterkunft/wocheOben1225.js";
-import FgProbleme from "../../fahrgemeinschaft/components/FgProbleme.jsx"; import UnterkunftVertraege from "../../unterkunft/components/UnterkunftVertraege.jsx";
+import FgStatistik from "../../fahrgemeinschaft/components/FgStatistik.jsx"; import FgProbleme from "../../fahrgemeinschaft/components/FgProbleme.jsx"; import UnterkunftVertraege from "../../unterkunft/components/UnterkunftVertraege.jsx";
 import FahrzeugBedarf from "../../fuhrpark/components/FahrzeugBedarf.jsx"; import { bedarfWochen } from "../../fuhrpark/planBedarf.js";
 
 const LAUFEND = bedarfWochen(new Date())[0];
@@ -27,6 +27,10 @@ describe("die gewählte Woche in den anderen Modulen", () => {
     expect(h).toContain("Fall Eins"); expect(h).toContain("Fall Zwei"); expect(h).not.toContain("Alle Wochen");
     h = zeig(<FgProbleme probleme={probleme} kopf={kopfWocheVon(woche(ANDERE))} />);
     expect(h).toContain("Fall Eins"); expect(h).not.toContain("Fall Zwei"); expect(h).toContain("1 von 2"); expect(h).toContain("Alle Wochen zeigen"); expect(h).toMatch(/\(2 (<[^>]*>)*offen/);
+  });
+  it("Fahrgemeinschaft › Statistik : eine andere Woche zeigt « Woche », die laufende den Tag", () => {
+    const an = (kopf, datum) => alle(zeig(<FgStatistik datum={datum} kopf={kopf} />), /<button[^>]*class="on"[^>]*>([^<]+)/g);
+    expect(an(kopfWocheVon(woche(LAUFEND)), LAUFEND)).toEqual(["Tag"]); expect(an(kopfWocheVon(woche(ANDERE)), ANDERE)).toEqual(["Woche"]);
   });
   it("Unterkunft › Verträge : nur die Verträge, die in der Woche laufen", () => {
     const u = [{ id: "u1", name: "Haus Eins" }], v = [{ id: "v1", unterkunftId: "u1", partner: "P1", von: "2020-01-01", betrag: 1 }, { id: "v2", unterkunftId: "u1", partner: "P2", von: LAUFEND, betrag: 1 }];

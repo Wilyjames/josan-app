@@ -10,21 +10,21 @@ import { tt } from "../../../i18n.js"; import { LeerOderFehlerSchalter } from ".
 import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
 export default function FgNichtOptimiert({ kopf = null, zusammen = [], leer = [], doppel = [],
-  erkannt = [], konflikte: alleK = [], onFahrtAusVorschlag, darfIchSchreiben = false }) {
-  const wf = useWochenFilter(kopf), konflikte = wf.nur(alleK, (k) => k.datum);   // 25.12 : die Glocken gehen weiter über alle Wochen
+  erkannt = [], konflikte = [], onFahrtAusVorschlag, darfIchSchreiben = false }) {
+  const wf = useWochenFilter(kopf), gezeigt = wf.nur(konflikte, (k) => k.datum);   // 25.12 : die Glocken gehen weiter über alle Wochen
   const automatik = useAutomatikDarf(); const gesendet = useRef("");   // 07-B-04 : la signature du dernier lot parti
   // §16 — l'alerte carburant part chez Kraftstoff, id déterministe :
   // elle se remplace au fil des jours, elle ne s'empile pas. 07-B-04 : et seulement d'une session qui ÉCRIT, une fois par contenu.
   useEffect(() => { if (!automatik) return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
-    const { senden, signatur } = konfliktGlocken(alleK, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
+    const { senden, signatur } = konfliktGlocken(konflikte, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
     // Un LOT : une lecture pour tous les conflits, pas une par conflit.
-    notificationsRepository.sendeAlle(alleK.map((k) => ({
+    notificationsRepository.sendeAlle(konflikte.map((k) => ({
       id: `fg-kstoff:${k.datum}:${String(k.baustelle).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       an: "dispo:kraftstoff", typ: "fahrgemeinschaft_kraftstoff_konflikt",
       prioritaet: "warnung", titel: tt("Kraftstoff-Anfragen prüfen"),
       text: k.text, ziel: { view: "fuel" },
     }))).catch(() => { gesendet.current = ""; });
-  }, [alleK, darfIchSchreiben, automatik]);
+  }, [konflikte, darfIchSchreiben, automatik]);
 
   const nichts = !zusammen.length && !leer.length && !doppel.length && !erkannt.length && !konflikte.length;
 
@@ -45,7 +45,7 @@ export default function FgNichtOptimiert({ kopf = null, zusammen = [], leer = []
             CINQ listes (`nichts`, plus haut), pas sur quatre. */}
         <span className="sec-t">{tt("NICHT OPTIMIERTE FAHRTEN")} ({zusammen.length + leer.length + doppel.length + erkannt.length + konflikte.length})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Gleiche Baustelle, getrennte Autos, leere Plätze — und Kraftstoff-Anfragen, die einer bestätigten Fahrgemeinschaft widersprechen. Die App zeigt; zusammengelegt wird von Hand.")}</div>{alleK.length > 0 && <KopfWocheZeile filter={wf} n={konflikte.length} von={alleK.length} />}
+        <div className="hint">{tt("Gleiche Baustelle, getrennte Autos, leere Plätze — und Kraftstoff-Anfragen, die einer bestätigten Fahrgemeinschaft widersprechen. Die App zeigt; zusammengelegt wird von Hand.")}</div>{konflikte.length > 0 && <KopfWocheZeile filter={wf} n={gezeigt.length} von={konflikte.length} />}
 
         {/* ============================================================
             04.09.2026, ronde « formatage » — QUATRE LISTES, QUATRE
@@ -61,7 +61,7 @@ export default function FgNichtOptimiert({ kopf = null, zusammen = [], leer = []
             colonne FIXE à gauche, texte qui replie au milieu, valeur à
             droite en chiffres tabulaires.
             ============================================================ */}
-        {konflikte.map((k, i) => (
+        {gezeigt.map((k, i) => (
           <div key={"k" + i} className="drow">
             <span className="w150 dchip"><span className="wchip red">⛽ {tt("Kraftstoff")}</span></span>
             <span className="grow">{k.text}</span></div>))}
