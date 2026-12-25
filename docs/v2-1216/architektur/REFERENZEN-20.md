@@ -62,7 +62,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S18 | `src/modules/zwillingRegler/leitstand/simulator.js` · L312-L360 | vorhanden | an derselben Stelle · 44/44 Ankerzeilen |
 | S19 | `src/modules/zwillingRegler/q2/neueBaustelle.js` · L24-L75 | vorhanden | an derselben Stelle · 40/44 Ankerzeilen |
 | S20 | `src/modules/zwillingRegler/conceptReste/vorplan.js` · L1-L17 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
-| S21 | `src/modules/einsatzsteuerung/wochePruefen.js` · L99-L148 | vorhanden | heute ~L101-L150 (+2) · 35/37 Ankerzeilen |
+| S21 | `src/modules/einsatzsteuerung/wochePruefen.js` · L99-L148 | vorhanden | heute ~L106-L155 (+7) · 33/37 Ankerzeilen |
 | S22 | `src/lib/zwilling/machbarkeit.js` · L387-L492 | vorhanden | heute ~L395-L500 (+8) · 77/85 Ankerzeilen |
 | S23 | `src/lib/zwilling/machbarkeit.js` · L604-L625 | vorhanden | heute ~L622-L643 (+18) · 16/18 Ankerzeilen |
 | S24 | `src/lib/zwilling/__tests__/_musterstadt-welt.js` | vorhanden |  |
