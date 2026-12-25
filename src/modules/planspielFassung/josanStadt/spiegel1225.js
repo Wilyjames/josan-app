@@ -5,6 +5,8 @@
 const BLOCK = new Set(["P", "LI", "DIV", "DL", "DT", "DD", "UL", "OL", "TABLE", "TBODY", "THEAD", "TR", "H1", "H2", "H3", "H4", "H5", "SECTION", "ARTICLE", "HEADER", "ASIDE", "FORM", "FIELDSET"]);
 /** Worte, die in der App eine Reihe Knöpfe beschriften oder den Ablauf erklären ; in der Stadt stehen die Knöpfe selbst da. */
 const FUELL = /^(?:Verfeinern|Fakten|Zu beachten|Das passiert nach deinem Ja:|Wily führt das erst nach deinem Ja aus\.|Empfänger gefunden\.)$/u;
+/** Wie der Auftrag ausging, zuerst gesagt : « Erledigt. », nicht noch einmal der Name der Karte. Der letzte Stand gilt. */
+const ENDE = [[/^Ausgeführt/u, "Erledigt."], [/^Zurückgenommen/u, "Zurückgenommen."], [/^Nicht vollständig ausgeführt/u, "Nicht vollständig ausgeführt."], [/^Nicht vollständig zurückgenommen/u, "Nicht vollständig zurückgenommen."], [/^Nicht ausgeführt/u, "Nicht ausgeführt."]];
 /** Was die Stadt nicht zeigt : Werkzeuge des Gesprächs (vorlesen, merken, beurteilen), der Kopf mit Name und Uhrzeit, die Lesart. */
 const WEG = ".ja-ic, .ja-antwort-kopf, [aria-hidden='true'], [data-anker='assistent.vorlesen'], [data-anker='assistent.stern'], [data-anker^='assistent.rueckmeldung'], [data-anker='assistent.verstanden'], [data-anker='assistent.frage'], [data-anker='assistent.woher'], [data-anker='assistent.lernt'], .ja-verstanden, .ja-block-t, .ja-hinweise-t, svg, style";
 /** Der Text mit einem Abstand zwischen zwei Teilen : « 3 Personen », nicht « 3Personen ». */
@@ -42,8 +44,8 @@ export function abbild(wurzel, jetzt = new Date()) {
   const w = letzter(wurzel); if (!w) return null;
   const karte = w.querySelector("[data-anker='assistent.befehl']"), K = knoepfeIn(w); let titel = "", karten = [];
   if (karte) {
-    const kopf = karte.querySelector(".jab-t"), wort0 = satz(kopf && kopf.textContent), alle = zeilenVon(karte).filter((t) => t !== wort0), sub = satz((karte.querySelector(".jab-sub") || {}).textContent);
-    titel = sub && sub !== "Dein Auftrag" ? `${wort0}. ${sub}` : wort0; karten = [{ name: wort0, zahl: "", zeilen: alle.filter((t) => t !== sub && !FUELL.test(t)).slice(0, 40) }];
+    const kopf = karte.querySelector(".jab-t"), wort0 = satz(kopf && kopf.textContent), alle = zeilenVon(karte).filter((t) => t !== wort0), subs = [...karte.querySelectorAll(".jab-sub")].map((x) => satz(x.textContent)), sub = subs[0] || "", ende = subs.filter((t) => ENDE.some(([r]) => r.test(t))).at(-1);
+    titel = karte.querySelector("[data-anker='assistent.befehl.verworfen']") ? "Nicht ausgeführt: du hast Nein gesagt." : ende ? ENDE.find(([r]) => r.test(ende))[1] : sub && sub !== "Dein Auftrag" ? `${wort0}. ${sub}` : wort0; karten = [{ name: wort0, zahl: "", zeilen: alle.filter((t) => t !== sub && !ENDE.some(([r]) => r.test(t)) && !FUELL.test(t)).slice(0, 40), offen: true }];
   }
   // Die Karten einer Antwort (eine Schicht, eine Person) bleiben Karten ; der Rest sind Sätze.
   const kk = [...w.querySelectorAll("li.ja-karte")].filter((x) => !weg(x, w)); if (kk.length) karten = [...karten, ...kk.slice(0, 12).map((x) => ({ name: satz(tief(x.querySelector(".ja-name"))) || "Dazu", zahl: satz(tief(x.querySelector(".ja-pille"))), zeilen: [...x.children].filter((z) => !z.matches(".ja-karte-kopf")).flatMap((z) => zeilenVon(z, w)).filter(Boolean) }))];

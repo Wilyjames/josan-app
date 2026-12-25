@@ -4,7 +4,7 @@
 //  Avant : fristenWirken.js garde les Fristen dix minutes, même sur l'appareil qui venait de les changer.
 //   · un changement ici (etape7/stand.js, selbst/…) appelle einstellungGeaendert() ; un changement ailleurs arrive par le thème « zwilling_einstellung » (message vide) ;
 //   · alors : les Fristen sont relues d'abord, puis chaque abonné est prévenu, une fois. Relecture tombée : les valeurs gardées restent, et l'on réessaie à la prochaine
-//     lecture (fristenVeraltet) ; jamais un délai inventé ;
+//     lecture (GELESEN_AM = 0) ; jamais un délai inventé ;
 //   · le signal perdu (réseau coupé) : au retour du réseau, on relit une fois. Clé AUS : rien n'est écouté, rien n'est relu.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -16,11 +16,11 @@ const HOERER = new Set(); let laeuft = null, nochmal = false;
 /** f() après chaque changement, les Fristen déjà relues. → se désabonner */
 export function einstellungAbonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; }
 
-/** Les Fristen, puis les niveaux des Abläufe et les plafonds, tenus en mémoire dès l'ouverture (vernetzung/leser.js) : un niveau baissé ailleurs vaut ici aussi, sans recharger.
+/** Les Fristen, les objectifs par profil (gardés cinq minutes, eineSeite/sollZiele.js), les niveaux des Abläufe et les plafonds, tenus en mémoire dès l'ouverture (vernetzung/leser.js) : un niveau baissé ailleurs vaut ici aussi, sans recharger.
  *  Niveaux non lus → null, comme au démarrage : lauf.js les redemande avant d'agir. */
 const wertLesen = async () => {
-  const [f, l] = await Promise.all([import("./fristenWirken.js"), import("../../../lib/vernetzung/leser.js"), import("../../../lib/vernetzung/leserRpc.js")]);
-  f.fristenVeraltet(); await Promise.all([f.fristenGelesen(), l.ketteAn() ? l.ablaufStufenLaden() : null, l.schutzReglerAn() ? l.schutzReglerLaden() : null]);
+  const [f, z, l] = await Promise.all([import("./fristenWirken.js"), import("../eineSeite/sollZiele.js"), import("../../../lib/vernetzung/leser.js"), import("../../../lib/vernetzung/leserRpc.js")]);
+  z.profilSollNeu(); await Promise.all([f.fristenNeuLesen(), l.ketteAn() ? l.ablaufStufenLaden() : null, l.schutzReglerAn() ? l.schutzReglerLaden() : null]);
 };
 /** Un écran ouvert relit sa source après un changement ; lecture tombée : ce qu'il montre reste. `lesen` rend { fehler } ou les données. → se désabonner */
 export function einstellungNachlesen(lesen, setzen) {

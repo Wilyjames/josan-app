@@ -19,11 +19,11 @@
 //
 //  CE COMPOSANT NE CALCULE RIEN ET N'ÉCRIT RIEN. Échap et le voile ferment.
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
-import { faul } from "../../../components/FaulerBildschirm.jsx"; import { leerlaufNach } from "../../../lib/leerlauf.js"; import { wilyPlattformAn } from "../../wilyPlattform1224/schalter.js";
+import { faul } from "../../../components/FaulerBildschirm.jsx"; import { leerlaufNach } from "../../../lib/leerlauf.js"; import { wilyPlattformAn } from "../../wilyPlattform1224/schalter.js"; import { stadtFensterMelden, stadtFrage, stadtFrageAbo, stadtFrageWeg } from "../../wilyPlattform1224/stadtFrage.js"; import { stadtStimmeAn } from "../../planspielFassung/stadtStimme/schalter.js";
 
 /**
  * @param {object}   p
@@ -102,9 +102,11 @@ function Tiroir({ offen = false, onZu = null, beruf = "", kontext = [],
 /* 24.12.2026 — clé josan:wily_plattform_1224 allumée : la fenêtre « Wily » (wilyPlattform1224/Lade.jsx), chargée au repos après le démarrage. Un téléchargement tombé
    (hors ligne) : le tiroir d'au-dessus s'ouvre à sa place, le bouton ne reste jamais sans effet. Clé éteinte : le tiroir, tel quel. */
 const Lade = faul(() => import("../../wilyPlattform1224/Lade.jsx"), { still: true });
-function Neu(p) {
-  const { offen = false } = p, [stand, setStand] = useState("");
-  useEffect(() => leerlaufNach(() => { Lade.vorladen().catch(() => {}); }, { verzoegerung: 6000 }), []);
+function Neu({ offen: auf = false, onZu, ...rest }) {
+  const stadt = useSyncExternalStore(stadtFrageAbo, stadtFrage, () => null), offen = auf || !!stadt, [stand, setStand] = useState("");   // 25.12 (FONCTIONS-2) : une question de la ville ouvre la fenêtre par-dessus elle
+  const zu = useCallback(() => { stadtFrageWeg(); onZu(); }, [onZu]), p = { ...rest, offen, onZu: zu, stadtFrage: stadt };
+  useEffect(() => (stand === "da" ? stadtFensterMelden() : undefined), [stand]);
+  useEffect(() => leerlaufNach(() => { Lade.vorladen().then(() => { if (stadtStimmeAn()) setStand((x) => x || "da"); }, () => {}); }, { verzoegerung: 6000 }), []);
   useEffect(() => {
     if (!offen || stand === "da") return undefined;
     let hier = true; Lade.vorladen().then(() => { if (hier) setStand("da"); }, () => { if (hier) setStand("weg"); }); return () => { hier = false; };

@@ -26,6 +26,9 @@ describe("zwilling:einstellung_sofort_1225", () => {
     const lesen = vi.fn(async () => { await new Promise((r) => setTimeout(r, 5)); }), f = vi.fn(), a1 = einstellungAbonnieren(() => { throw new Error("x"); }), a2 = einstellungAbonnieren(f); vi.spyOn(console, "warn").mockImplementation(() => {});
     await Promise.all([1, 2, 3].map(() => einstellungGeaendert({ an, lesen }))); expect(lesen).toHaveBeenCalledTimes(2); expect(f).toHaveBeenCalledTimes(2); a1(); a2(); vi.restoreAllMocks();
   });
+  it("eine Lesung, die vor der Änderung losging, bringt den alten Wert nicht zurück", async () => {
+    G.wert = 72; const alt = fristenGelesen(); G.wert = 24; await einstellungGeaendert({ an }); await alt; expect(frist()).toBe(24); expect(G.rufe).toBe(2);
+  });
   it("ein Niveau, das ein anderes Gerät senkt, gilt hier sofort ; nicht gelesen : null, dann fragt der Lauf vor dem Handeln neu", async () => {
     const L = await import("../../../../lib/vernetzung/leser.js"), R = await import("../../../../lib/vernetzung/leserRpc.js"), { VERNETZUNG_SCHALTER } = await import("../../../../lib/vernetzung/stufe.js"); let stufe = 4, faellt = false;
     L.vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, L.KETTE_SCHALTER].includes(k)); R._leserRpcSetzen({ q: { an: () => false, akteur: () => null, warten: () => false }, rpc: async () => (faellt ? { data: null, error: { message: "weg" } } : { data: { stufen: { "x.a": { stufe, quelle: "eigen" } } }, error: null }) });

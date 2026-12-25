@@ -3,7 +3,7 @@
 //  Clé AN (et seulement « an ») : le relais du Wochenplan (planHost#PlanZwilling, rendu par App.jsx JUSTE AVANT la racine du
 //  planning `.dispo-plan[data-anker="plan"]`) ne rend plus la pile V2 au-dessus ; il pose un repère invisible et monte UNE
 //  section « Analyse der Woche » (portail React) dans un conteneur placé juste APRÈS la racine du planning — App.jsx et
-//  PlanEdit ne sont pas touchés (épinglés). Chaque bloc est une ligne fermée, visible sous le planning : fermé, RIEN n'est
+//  PlanEdit ne sont pas touchés (épinglés). Chaque bloc est une ligne sous le planning (« hinweise » s'ouvre seul, 25.12.) : fermé, RIEN n'est
 //  monté, donc rien n'est lu ni calculé ; un clic l'ouvre et son compteur paraît. Les composants sont
 //  ceux d'hier, inchangés (aucun calcul changé, rien supprimé). Sans planning trouvé : la section reste à sa place, fermée.
 //  Clé absente ou ≠ « an » : planHost rend exactement l'élément d'hier.
@@ -22,7 +22,7 @@ import { terrainAn } from "./terrain/schalter.js";
 const bloeckeFuer = (hinweise) => [
   ...(terrainAn() ? [{ k: "heute", titel: "Heute auf den Baustellen", el: () => v2TerrainLeitungDazu(null, { ort: "plan" }), zaehlen: "[data-verdikt-karte]" }] : []),
   ...(v2WochenplanAn() ? [{ k: "verdikt", titel: "Wochenplan · Verdikt je Schicht, Nächste 24 Std., Prognosen, Neue Baustelle", el: () => <V2WochenplanBand />, zaehlen: "tr[data-engagement]" }] : []),
-  { k: "hinweise", titel: "Hinweise und Nach Tag aufteilen", el: hinweise, zaehlen: "[data-anker] > summary, .zw-befund, li" },
+  { k: "hinweise", offen: true, titel: "Hinweise und Nach Tag aufteilen", el: hinweise, zaehlen: "[data-anker] > summary, .zw-befund, li" },
 ];
 
 /** Ouvert, un bloc se montre en entier : la feuille commune borne à 480 px (.dispo-falte-koerper), la table des verdicts y restait coupée. */
@@ -37,6 +37,16 @@ function Block({ b }) {
   const [auf, setAuf] = useState(() => b.k === "verdikt" && planFallDa());
   const [zahl, setZahl] = useState(null);
   const koerper = useRef(null);
+  const zeile = useRef(null);
+  // 25.12. (Chef : « comme avant ») : ce qui était à l'écran le 17.12. (Abdeckung, Ablauf, Gewohnheit der Woche) est de nouveau ouvert, à sa place
+  // en bas. Il se monte quand la page en approche : l'ouverture du planning reste aussi rapide.
+  useEffect(() => {
+    if (!b.offen || !zeile.current) return undefined;
+    if (typeof IntersectionObserver !== "function") { setAuf(true); return undefined; }
+    const io = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { io.disconnect(); setAuf(true); } }, { rootMargin: "800px 0px" });
+    io.observe(zeile.current);
+    return () => io.disconnect();
+  }, [b.offen]);
   useEffect(() => {
     if (!auf) return undefined;
     const zaehlen = () => { if (koerper.current) setZahl(koerper.current.querySelectorAll(b.zaehlen).length); };
@@ -47,7 +57,7 @@ function Block({ b }) {
   }, [auf, b.zaehlen]);
   // pas de « 0 » : pendant le chargement, le bloc est vide sans que rien soit à zéro
   return (
-    <div className="dispo-falte" data-anker="wochenplan.analyse.block" data-block={b.k}>
+    <div ref={zeile} className="dispo-falte" data-anker="wochenplan.analyse.block" data-block={b.k}>
       <button type="button" className="dispo-falte-kopf" aria-expanded={auf} onClick={() => setAuf((x) => !x)} data-anker="wochenplan.analyse.block.kopf"
         style={{ width: "100%", display: "flex", alignItems: "center", gap: ".5rem", background: "none", border: 0, padding: ".625rem var(--sp-4, 1rem)", flexWrap: "nowrap", textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit" }}>
         <span className="dispo-falte-titel" style={{ flex: "1 1 0", minWidth: 0 }}>{tt(b.titel)}</span>

@@ -1,6 +1,6 @@
 // JUMEAU-3 (24.12.2026, COORD 18:39) — la cloche « N Punkte gehen nicht weiter … Die Gründe stehen in der Zwilling-Steuerung » ouvre DIRECTEMENT
 // « Warum geht es nicht weiter? ». Le clic de la cloche (notifications/glockeWeg.js) note l'intention ; la page (Host.jsx) la prend une fois,
-// ouvre « Alle weiteren Einstellungen » et descend sur la carte. Sans stockage : la page s'ouvre comme avant, la ligne du haut reste (un clic).
+// descend sur la carte des raisons. Sans stockage : la page s'ouvre comme avant, la ligne du haut reste (un clic).
 const KEY = "zwilling:stau_absicht";
 export const STAU_GLOCKE_TYP = "zwilling_stau";
 /** La cloche parle-t-elle des points qui ne vont pas plus loin ? */

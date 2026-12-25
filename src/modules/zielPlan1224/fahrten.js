@@ -4,7 +4,7 @@
 //  maison Fahrgemeinschaft (assistent/voll1224/haus-fahrten.js : `vorschlaegeFuer`, `fahrtenPlanen` avec `fest: false`). Aucune personne
 //  n'est prévenue : seul le bureau voit les Vorschläge. Calculés après les lits, parce qu'un lit change le point de départ.
 // ============================================================
-import { dossierAn } from "./nachJa.js";
+import { dossierAn } from "./nachJa.js"; import { DIENSTE, hausAbgelehnt } from "./wartet1225.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const L = (x) => (Array.isArray(x) ? x : []);
 const haus = () => import("../assistent/voll1224/haus-fahrten.js");
@@ -28,7 +28,10 @@ const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 export function zusteigText(mit) {
   const je = new Map(); for (const x of L(mit)) je.set(x.wort, [...(je.get(x.wort) || []), x.tag]);
   if (je.size > 3) return `${new Set(mit.map((x) => x.maId)).size} Personen fahren in eingetragenen Fahrten mit`;
-  return [...je].map(([w, t]) => `${w} (${t.sort((p, q) => p - q).map((d) => TAGE[d]).join(", ")})`).join(", ");
+  //  même voiture, mêmes jours : une seule phrase, « A, B und C fahren bei D mit (Mo bis Fr) »
+  const tageWort = (t) => { const l = t.sort((p, q) => p - q); return l.length > 2 && l[l.length - 1] - l[0] === l.length - 1 ? `${TAGE[l[0]]} bis ${TAGE[l[l.length - 1]]}` : l.map((d) => TAGE[d]).join(", "); }, zusammen = new Map();
+  for (const [w, t] of je) { const m = /^(.+?) fährt (.+ mit)$/u.exec(w), k = `${m ? m[2] : w} (${tageWort(t)})`; zusammen.set(k, [...(zusammen.get(k) || []), ...(m ? [m[1]] : [])]); }
+  return [...zusammen].map(([k, n]) => (!n.length ? k : n.length === 1 ? `${n[0]} fährt ${k}` : `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]} fahren ${k}`)).join(", ");
 }
 const hausHand = async () => { const [H, P] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../planspiel1215/host/plan1222/hand/porten.js")]); return { H, porten: P.echtePorten() }; };
 /** Après le oui : chacun monte dans sa voiture. Ne lève jamais. → { da: [mit], ohne: [{ name, grund }], ergebnis } */
@@ -40,11 +43,15 @@ export async function zusteigen(mit, { hand = hausHand } = {}) {
   } catch (e) { console.warn("[ziel] Mitfahren", e); return { da: [], ohne: mit.map((x) => ({ name: x.name, tag: x.tag, grund: "Die Antwort des Servers fehlt. Sieh bitte in der Fahrgemeinschaft nach." })), ergebnis: null }; }
 }
 /** « Rückgängig » : chacun redescend. */
-export async function zusteigenZurueck(ergebnis, { hand = hausHand } = {}) {
+export async function zusteigenZurueck(ergebnis, { hand = hausHand, abgelehnt = hausAbgelehnt } = {}) {
   if (!ergebnis) return { ok: true };
   try { const { H, porten } = await hand();
+    //  refusé par le serveur : la place n'est que sur l'appareil, on l'y reprend ; attendre le réseau n'aboutirait jamais
+    if (ergebnis.schritte.some((x) => x.stand === H.STAND.wartet) && (await abgelehnt(DIENSTE.fahrten.keys))) ergebnis = { ...ergebnis, schritte: ergebnis.schritte.map((x) => (x.stand === H.STAND.wartet ? { ...x, stand: H.STAND.erledigt } : x)) };
     //  encore dans la file de l'appareil : on ne reprend pas ce que le serveur n'a pas reçu ; la file vide, l'état se relit d'abord
     if (ergebnis.schritte.some((x) => x.stand === H.STAND.wartet)) { const e = await H.handNachziehen(ergebnis, { porten }); if (!e) return { ok: false, text: "Die Fahrt ist noch nicht gesendet. Versuch es noch einmal, sobald wieder Netz da ist." }; ergebnis = e; }
+    //  « nicht angekommen » se relit avant de reprendre : une place arrivée plus tard serait restée après « Rückgängig »
+    if (ergebnis.schritte.some((x) => x.stand === H.STAND.unklar)) { const e = await H.handNachziehen({ ...ergebnis, schritte: ergebnis.schritte.map((x) => (x.stand === H.STAND.unklar ? { ...x, stand: H.STAND.wartet } : x)) }, { porten }); if (!e) return { ok: false, text: "Die Fahrt ist gerade nicht gelesen. Versuch es gleich noch einmal." }; ergebnis = e; }
     const r = await H.handZurueck(ergebnis, { porten }), s = r.schritte.find((x) => x.stand === H.STAND.erledigt && H.kannZurueck(x)); return s ? { ok: false, text: txt(s.grund) || "Das ließ sich nicht zurücknehmen." } : { ok: true }; } catch (e) { return { ok: false, text: txt(e && e.message) || "Die Antwort des Servers fehlt." }; }
 }
 

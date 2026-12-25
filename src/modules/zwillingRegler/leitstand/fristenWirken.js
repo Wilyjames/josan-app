@@ -30,8 +30,8 @@ export function fristenSetzen(liste, jetzt = Date.now()) {
   GELESEN_AM = FRISTEN ? jetzt : 0;
 }
 export const fristenStand = () => FRISTEN;
-/** REGLER-100 (25.12.) : les Fristen gardées ne sont plus sûres ; elles valent encore, la prochaine lecture part tout de suite (einstellungSofort1225.js). */
-export function fristenVeraltet() { GELESEN_AM = 0; }
+/** Une Frist vient d'être réglée ici : la prochaine demande la relit (la valeur gardée vaut jusque-là) ; avant, l'ancienne valait encore jusqu'à 10 minutes. */
+export function fristenVeraltet() { GELESEN_AM = 0; fristenAuffrischen(); }
 
 async function lesen() {
   try {
@@ -201,6 +201,8 @@ export async function fristenGelesen(jetzt = Date.now()) {
   if (!FRISTEN || jetzt - GELESEN_AM >= FRISTEN_HALTEN_MS) { if (!LAEUFT) LAEUFT = lesen(); await LAEUFT; }
   return FRISTEN;
 }
+/** REGLER-100 (25.12.) : après un changement ; une lecture déjà partie peut encore porter l'ancienne valeur : on l'attend, puis on relit. */
+export async function fristenNeuLesen() { if (LAEUFT) await LAEUFT; GELESEN_AM = 0; return fristenGelesen(); }
 export const lnFristAn = () => { try { return schalterAn(LN_NACHWEIS_SCHALTER) === true; } catch { return false; } };
 
 /** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de F2B et de Q1, chacune sous sa clé (toutes

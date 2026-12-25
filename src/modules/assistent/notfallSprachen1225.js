@@ -53,7 +53,7 @@ const S = {
 };
 const FELD = Object.fromEntries(Object.entries(S).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).map(([n, t]) => [n, n === "frage" ? R(`^(?:${t})(?![a-z0-9])| (?:${t})$`) : n === "hilfe" ? R(`^(?:(?:${t}|repede|vite|schnell|quick|fast|quickly|please|cabuk|hemen|szybko|prosze|va rog|te rog|svp|lutfen)\\s*)+$`) : w(t)]))]));
 /** Wörter, die auch im Deutschen stehen, zählen allein nicht als fremde Sprache. */
-const DEUTSCH = /\b(?:ich|isch|der|das|die|den|dem|ein|eine|einen|einer|und|ist|nicht|ned|hab|habe|bin|mir|mich|wir|auf|mit|vom|beim|für|heute|gestern|ihr|sich|haben|zum|zur|kein\w*|ohne|muss|kann|bitte)\b/u;
+const DEUTSCH = /\b(?:ich|isch|der|das|die|den|dem|ein|eine|einen|einer|und|ist|nicht|ned|hab|habe|bin|mir|mich|wir|auf|mit|vom|beim|für|heute|gestern|ihr|sich|haben|zum|zur|kein\w*|ohne|muss|kann|bitte|neue[nrsm]?|artikel\w*|anlegen|eintragen|zeig\w*|welche[rsnm]?|von|nach|noch|wieder|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/u;
 
 /** « tak, proszę », « please » : höflich, kein Hilferuf. */
 const BITTE = /^(?:(?:repede|vite|quick|fast|quickly|please|cabuk|hemen|szybko|prosze|va rog|te rog|svp|lutfen)\s*)+$/u;

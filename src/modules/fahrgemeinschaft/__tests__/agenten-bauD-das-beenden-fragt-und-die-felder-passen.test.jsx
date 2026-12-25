@@ -89,7 +89,7 @@ describe("A1-36 · ⏹ beenden ne dissout plus un équipage en silence", () => {
   it("`mitGrund` sait porter un objet et un effet — sans rien changer aux quatre voisins", () => {
     // Les quatre appels d'origine ne passent pas le 4ᵉ argument : le patron
     // doit continuer à rendre exactement la même boîte pour eux.
-    expect(SRC).toMatch(/const mitGrund = async \(titel, okLabel, fn, \{ text = "", details = "" \} = \{\}\)/);
+    expect(SRC).toMatch(/const mitGrund = async \(titel, okLabel, fn, \{ text = "", details = "", folgen = null \} = \{\}\)/);
     for (const voisin of ["Durchführung zurücknehmen — warum? (Pflicht)",
       "Bestätigung zurücknehmen — warum? (Pflicht)",
       "Ablehnung aufheben — warum? (Pflicht)",

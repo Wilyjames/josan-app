@@ -15,11 +15,14 @@ export const istStandard = (s) => !!s && (s.standard === true || !!(s.abgeleitet
 /** D'où vient un Soll : « Standardwert » | « von der Leitung » | « Startwert » (rien de posé). */
 export const sollHerkunftText = (s) => (!s ? "Startwert" : istStandard(s) ? "Standardwert" : "von der Leitung");
 
+/** Z1 25.12.2026 : deux objectifs ont été séparés en deux (leitstand/ziele.js#GETRENNT) ; la valeur réglée sous l'ancien nom n'agissait plus sur rien. Elle vaut pour les deux, jusqu'à ce que chacun ait la sienne. */
+const GETEILT = [["fahrgemeinschaft:fahrt", ["fahrgemeinschaft:fahrt_person", "fahrgemeinschaft:gruppe_fahrer"]], ["material:rueckgabe", ["material:rueckgabe_ende", "material:miete"]]];
 /** La lecture des objectifs de profil → Map « profil:ziel » → { wert, stand } (vide si refus ou rien). */
 export function profilSollKarte(lesung) {
   const m = new Map();
   if (!lesung || lesung.fehler) return m;
   for (const s of liste(lesung.soll)) if (s && s.profil && s.ziel && Number.isFinite(Number(s.wert))) m.set(`${s.profil}:${s.ziel}`, { wert: Number(s.wert), stand: s.stand || null, ...(istStandard(s) ? { standard: true } : null) });
+  for (const [alt, neu] of GETEILT) if (m.has(alt)) for (const k of neu) if (!m.has(k)) m.set(k, m.get(alt));
   return m;
 }
 

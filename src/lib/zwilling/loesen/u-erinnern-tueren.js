@@ -37,8 +37,7 @@ export function stelleVon(id, jetzt = new Date()) {
 const dokumente = async () => { try { const { dokumenteListeAbfrage } = await import("../../dokument/listenLeser.js"), l = await dokumenteListeAbfrage().queryFn(); return Array.isArray(l) ? l : null; } catch (e) { console.warn("[zwilling-loesen] Dokumente", e && e.message); return null; } };
 /** Zurückgegeben : was daran nicht stimmt, so wie es im LN-Management steht. */
 const mangel = (rec) => txt(rec && (rec.grundId === "sonstiges" ? rec.note || rec.motiv : [rec.motiv, rec.note].map(txt).filter(Boolean).join(", ")));
-/** Frisch gelesen : wo der Nachweis fehlt, zurückgegeben wurde oder auf die Unterschrift wartet, und wer ihn schuldet ; null : nicht gelesen.
- *  `montage` : dazu jede Baustelle dieser Wochen (Vernetzung, lnFehlt1225.js). */
+/** Frisch gelesen : wo der Nachweis fehlt, zurückgegeben wurde oder auf die Unterschrift wartet, und wer ihn schuldet ; null : nicht gelesen. `montage` : dazu jede Baustelle dieser Wochen (Vernetzung, lnFehlt1225.js). */
 export async function lnFehlt(dinge, wer, montage = []) {
   const [{ planungRepository, wochenLesen }, M, { lnRepository }, { stammdatenLesen }, { lnVorhanden }, { schichtBeendet }, { lnEinreicherName }, { maByName }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../../modules/ln/management.js"), import("../../../modules/ln/repository.js"), import("../../lohnsaetze.js"), import("../../../modules/ln/logic.js"), import("../../../modules/abschluss/offen.js"), import("../../../modules/ln/einreicher.js"), import("../../lohn.js")]);
   const montag = (t) => { const m = montagVonWeekTag(t); return m ? isoDay(new Date(m)) : ""; }, alt = dinge.some((id) => ANFRAGE.test(id)) ? L(await (await import("../../../modules/ln/anfrageRepository.js")).lnAnfrageRepository.list()) : [];

@@ -3,7 +3,7 @@
 //  Clé zwilling:regler_1213. AUS : rien n'est lu, rien n'est rendu (l'app d'hier). Toutes les portes rendent { … } ou
 //  { fehler, code } ; le texte montré vient de REFUS (allemand, sans mot technique), jamais le message brut du serveur.
 // ============================================================
-import { schalterAn } from "../../../data/backendFlag.js"; import { einstellungGeaendert } from "../leitstand/einstellungSofort1225.js";   // REGLER-100 (25.12.) : gespeichert, dann rechnet alles mit dem neuen Wert
+import { schalterAn } from "../../../data/backendFlag.js"; import { fristenVeraltet } from "../leitstand/fristenWirken.js"; import { einstellungGeaendert } from "../leitstand/einstellungSofort1225.js";   // REGLER-100 (25.12.) : gespeichert, dann rechnet alles mit dem neuen Wert
 import { freigabeTor, zwillingBuero, NICHT_FREIGEGEBEN } from "../freigabe1216.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
 
 export const REGLER_SCHALTER = "zwilling:regler_1213";
@@ -61,12 +61,20 @@ export function reglerPorten(rpc = echtesRpc) {
       const mitLeer = async (n, a) => { const d = await rpc(n, a); leer = d == null; return d; };
       let r = await tor("zwilling_frist_setzen", { p_art: art, p_element: element, p_portee: portee, p_portee_ref: ref, p_wert: wert, p_einheit: einheit, p_grund: grund || null }, mitLeer);
       if (r.fehler && leer && wert == null && fristEntfernenAn()) r = { entfernt: true };
+      if (!r.fehler) fristenVeraltet();   // Z1 25.12 : gilt sofort, nicht erst in 10 Minuten
       if (!r.fehler) { einstellungGeaendert(); await verlauf("zwilling_frist", `${art}:${element}@${portee}`, null, { wert, einheit }, grund || null); }
       return r;
     },
     async sollSetzen({ objektiv, wert, grund = "" }) {
       const r = await t("zwilling_regler_soll_setzen", { p_objektiv: objektiv, p_wert: wert, p_grund: grund || null });
       if (!r.fehler) { einstellungGeaendert(); await verlauf("zwilling_regler_soll", objektiv, { wert: r.vorher }, { wert }, grund || null); }
+      return r;
+    },
+    /** Z1 25.12.2026 : was wirklich gemessen wurde (90 Tage), für die Vorschläge der Fristen und Ziele ; fehlt die Funktion auf dem Server : { fehler }. */
+    zeitenLesen: () => t("zwilling_zeiten_lesen_1225", {}),
+    async profilzielSetzen({ profil, ziel, wert, grund = "" }) {
+      const r = await t("zwilling_profilziel_soll_setzen", { p_profil: profil, p_ziel: ziel, p_wert: wert });
+      if (!r.fehler) { await import("../eineSeite/sollZiele.js").then((m) => m.profilSollNeu(), () => {}); einstellungGeaendert(); await verlauf("zwilling_profilziel", `${profil}:${ziel}`, { wert: r.vorher }, { wert }, grund || null); }
       return r;
     },
     async autonomieSetzen({ id, stufe, grund = "" }) {

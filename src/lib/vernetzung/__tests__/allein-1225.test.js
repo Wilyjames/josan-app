@@ -29,7 +29,7 @@ export function alleinListe() {
     if (leer.length) return { ...basis, gruppe: "folge", grund: `Folgt auf ${[...new Set(leer.flatMap((x) => folgeVon.get(x.id)))].join(", ")} ; die Angabe bringt : ${[...new Set(leer.map((x) => (BRAUCHT[x.id] || ["", "?"])[1]))].join(", ")}`, schritte: leer.map((x) => x.text) };
     if (vier.length) return { ...basis, gruppe: art === "eingabe" ? "mensch" : "anlass", schritte: vier.map((x) => x.text) };
     if (tuer.length) { const x = tuer.sort((p, q) => gesteDeckel(q) - gesteDeckel(p))[0]; return { ...basis, gruppe: "ja", grund: x.vierAugen ? "Vier Augen" : gesteGrenzeText(x), schritte: tuer.map((y) => y.text) }; }
-    if (g.length) return { ...basis, gruppe: "ohne", grund: [...new Set(g.map((x) => gesteGrenzeText(x)))].join(" ; "), schritte: [] };
+    if (g.length && !OHNE_REGISTER[a.id]) return { ...basis, gruppe: "ohne", grund: [...new Set(g.map((x) => gesteGrenzeText(x)))].join(" ; "), schritte: [] };
     if (a.schritte.length && a.schritte.every((s) => s.profil === "system")) return { ...basis, gruppe: "system", schritte: [] };
     const [art1, grund] = OHNE_REGISTER[a.id] || (art === "eingabe" ? ["mensch", EINGABE] : ["", ""]);
     return { ...basis, gruppe: { laeuft: "oLaeuft", mensch: "oMensch", fehlt: "oFehlt" }[art1] || "offen", grund, schritte: [] };

@@ -95,7 +95,7 @@ it("Leistungsnachweise einer Woche : seulement ceux de ce Kunde, une fois ; un L
   const lauf = await ja(b); lief(lauf); const l = await dokumentAblage.liste(); expect(l).toHaveLength(1); expect(l[0].vorlage).toMatch(/^LNW-/u); expect(["Entwurf", "zu ergänzen"]).toContain(l[0].zustand);
   const zwei = await ja(b); lief(zwei); expect(zwei.bericht[0].ergebnis.hinweis).toContain("Lag schon bereit"); expect(await dokumentAblage.liste()).toHaveLength(1); expect((await zurueck(zwei)).ok).toBe(false); expect(grund(await karte(satz))).toContain("schon alles vorbereitet");
   expect((await zurueck(lauf)).ok).toBe(true); expect((await dokumentAblage.liste())[0].zustand).toBe("archiviert");
-  expect(grund(await karte("Bereite die Leistungsnachweise für Muster Bau vor"))).toContain("die Woche"); expect(grund(await karte(satz, { lesen: { pjAbwesend: async () => null } }))).toContain("Nicht gelesen: Abwesenheiten");
+  expect(grund(await karte("Bereite die Leistungsnachweise für Muster Bau vor"))).toContain("Welche Woche?"); expect(grund(await karte(satz, { lesen: { pjAbwesend: async () => null } }))).toContain("Nicht gelesen: Abwesenheiten");
   expect(wort(await karte(satz.replace("Muster Bau", "Probe Gleis"), { kontext: { drole: "lnb", person: { name: "Eva Probe" } } }))).toContain("nur die Geschäftsführung");
 });
 

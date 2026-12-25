@@ -911,6 +911,7 @@ export function fuehrerscheinSperre(st) {
 //  assoient. Ceci est ce que l'ÉCRAN MONTRE. Seul « Führerschein abgelaufen
 //  seit » est neuf (rendu dans i18n_manquant).
 export const FS_SEIT_WORT = "Führerschein abgelaufen seit";
+export const FS_BIS_WORT = "Führerschein nur gültig bis";
 
 /** « 2026-09-09 » → « 09.09.2026 ». La même fonction pure que celle du TÜV :
  *  ni locale, ni fuseau, ni `Date` — une échéance ne doit pas glisser d'un
@@ -945,10 +946,12 @@ export function fuehrerscheinSperrGrund(fsAkte, now = new Date()) {
  *  correctif. `sp` vient de `fuehrerscheinSperre` (aujourd'hui) ou de
  *  `fuehrerscheinSperreFuerZeitraum` (sur la période) : les deux se composent
  *  pareil. */
-export function fuehrerscheinSperrTeile(sp, fsAkte) {
+export function fuehrerscheinSperrTeile(sp, fsAkte, now = new Date()) {
   const datum = sp && sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
     ? fuehrerscheinDatumLabel(fsAkte.gueltigBis) : "";
-  return { wort: datum ? FS_SEIT_WORT : ((sp && sp.grund) || ""), datum };
+  // Z0 25.12 : ein Schein, der erst während der Periode endet, ist heute noch gültig ; « abgelaufen seit » + künftiges Datum war falsch
+  const kommt = datum && String(fsAkte.gueltigBis).slice(0, 10) >= berlinTag(now);
+  return { wort: datum ? (kommt ? FS_BIS_WORT : FS_SEIT_WORT) : ((sp && sp.grund) || ""), datum };
 }
 
 /** Le motif COMPLET en une ligne allemande : « <Nom> · Führerschein abgelaufen
@@ -1072,7 +1075,7 @@ export function fuehrerscheinBestand(fuehrerscheine, mitarbeiter, now = new Date
 /** Libellé d'une option « Fahrer wählen » : le permis se lit AVANT le geste.
  *  Vert = rien à dire ; les trois autres états se nomment. `t` traduit les
  *  parties FIXES (le nom et le nombre de jours n'ont pas à l'être). */
-export function fahrerOptionLabel(name, fs, t = (s) => s) {
+export function fahrerOptionLabel(roh, fs, t = (s) => s) { const name = roh || t("Person ohne Namen");   // Z3 (25.12) : jamais « undefined »
   if (!fs || fs.status === "gueltig") return name;
   if (fs.status === "laeuft_ab") return "⏳ " + name + " — " + t(fs.label);
   return "⛔ " + name + " — " + t((fuehrerscheinSperre(fs) || {}).grund);

@@ -331,6 +331,61 @@
      "Changement du même jour, relu (diff entier) : zurueckVon rend un retour seulement là où l'état d'avant revient exactement (Mitfahrt, Ist-Zeit, Krankenschein, PSA) ; une Schicht confirmée n'en a pas ; en vue empruntée : refus."
     ]
    ]
+  },
+  "src/modules/bestaetigung/zwillingBest1225.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : les Absagen encore à venir et les personnes sans Zusage deviennent des choses du Zwilling (schicht:<Montag>:<Kasten>-<Tag>, bestaetigung:<maId>) ; sans numéro de fiche : rien, un nom peut désigner deux personnes ; pur."
+    ],
+    [
+     12,
+     18,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : fallSachen garde les seuls Planungsfälle nés d'une absence ; fallStadt trouve la Schicht derrière le cas (b/t du schichtKey), null si elle n'est pas dans le plan. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zuTunZwilling1225.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 2026-12-25 : « Zu tun » : chaque Schicht ouverte d'un jour déplié, une fois, comme chose du Zwilling ; un jour ouvert à la main reste montré quand son dernier point est réglé, avec « Rückgängig » ; sans Funktion : pas dedans ; pur."
+    ]
+   ]
+  },
+  "src/modules/ma-design/letzterPlan.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     51,
+     51,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : la dernière semaine gardée sur l'appareil porte aussi le propre nom de la personne, pour que la tête du premier écran la salue ; lié au compte (konto), rien d'une autre personne."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/alleErinnern1225.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-25 : « Alle erinnern » avec preuve et chemin de retour : relit state:msgs après l'envoi (geprueft/fehlt/ungelesen, jamais un succès sans lecture) ; Rückgängig retire les Mitteilungen, puis les cloches, puis l'étape du compteur ; nomme ce qui reste."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/ErinnertStand.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 2026-12-25 : La ligne calme après le geste : qui est rappelé, la preuve relue, « Wer? », « Rückgängig » occupé pendant l'écriture ; n'écrit rien elle-même, passe par erinnertZurueck."
+    ]
+   ]
   }
  }
 }
