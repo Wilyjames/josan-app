@@ -8,7 +8,7 @@ import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
-import { BUERO_PROFILE } from "../../szenario.js";
+import { BUERO_PROFILE } from "../../szenario.js"; import { darfKrankZahl } from "./mehrLohn.js"; import { berlinTag } from "../../../../dates.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
 import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
@@ -165,6 +165,7 @@ export const PERSONEN = {
         const l = x.q.antraege.filter((a) => lebt(a) && a.typ === "urlaub" && a.status === "abgelehnt" && (!x.f.zeit.genannt || inZeit(a.von, zeitraum(x.f))) && istPerson(x, a.name, a.maId || a.mitarbeiterId)).sort((a, b) => txt(b.von).localeCompare(txt(a.von))), wer = x.f.person ? `Von ${x.f.person} ` : "";
         return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
       }
+      const neuKrank = krankEingang(x); if (neuKrank) return neuKrank;
       const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
@@ -258,3 +259,13 @@ export const PERSONEN = {
     },
   },
 };
+
+/** « Welche Krankmeldungen sind heute seit 12:00 Uhr eingegangen? » (Z0, 25.12.2026) : nur Krankmeldungen, nach der Uhr ihres Eingangs in Berlin ; vorher kamen alle offenen Anträge. Nur wer Krankmeldungen liest ; nie ein Grund. */
+function krankEingang(x) {
+  const t = txt(x.f.text); if (!/\bkrankmeldung(?:en)?\b/iu.test(t) || !/\b(?:eingegangen|reingekommen|gekommen|neue?)\b/iu.test(t) || !darfKrankZahl(x.drole)) return null;
+  const u = /\bseit\s+(\d{1,2})(?::(\d{2}))?\s*uhr/iu.exec(t), ab = u ? `${u[1].padStart(2, "0")}:${u[2] || "00"}` : "", z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: x.heute };
+  const wann = (a) => { const d = new Date(txt(a.erstellt || a.createdAt || a.ts)); return Number.isNaN(+d) ? null : { tag: berlinTag(d), uhr: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d) }; };
+  const alle = x.q.antraege.filter((a) => lebt(a) && a.typ === "krank").map((a) => ({ a, w: wann(a) })), l = alle.filter(({ w }) => w && inZeit(w.tag, z) && (!ab || w.uhr >= ab)).sort((p, q) => `${q.w.tag}${q.w.uhr}`.localeCompare(`${p.w.tag}${p.w.uhr}`)), ohne = alle.filter(({ w }) => !w).length;
+  const wort = `${z.von === x.heute && z.bis === x.heute ? "Heute" : z.von === z.bis ? `Am ${datum(z.von)}` : `Vom ${datum(z.von)} bis ${datum(z.bis)}`}${ab ? ` seit ${ab} Uhr` : ""}`, ziel = { view: "antr" };
+  return satz(l.length ? `${wort} ${l.length === 1 ? "ist eine Krankmeldung" : `sind ${zahlWort(l.length, "Krankmeldung", "Krankmeldungen")}`} eingegangen.` : `${wort} ist keine Krankmeldung eingegangen.`, l.map(({ a, w }) => ({ text: `${txt(a.name) || "ohne Namen"}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}, eingegangen ${z.von === z.bis ? "" : `${datum(w.tag)} `}um ${w.uhr} Uhr`, ziel })), { ziel, grenze: `Gezählt sind Krankmeldungen in der App, keine Nachricht im Chat.${ohne ? ` Bei ${zahlWort(ohne, "Krankmeldung", "Krankmeldungen")} fehlt die Uhrzeit des Eingangs.` : ""}` });
+}
