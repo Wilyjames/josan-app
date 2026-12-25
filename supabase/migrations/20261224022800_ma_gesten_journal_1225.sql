@@ -22,7 +22,7 @@ declare
 begin
   if v_uid is null then return; end if;   -- kein Mensch, keine Geste
   select p.mitarbeiter_id, coalesce(m.name, nullif(btrim(p.name), '')), case when p.role::text = 'mitarbeiter' then 'mitarbeiter' else p.drole::text end
-    into v_ma, v_name, v_rolle from public.profiles p left join public.mitarbeiter m on m.id = p.mitarbeiter_uuid where p.id = v_uid;
+    into v_ma, v_name, v_rolle from public.profiles p left join public.mitarbeiter m on m.id = p.mitarbeiter_uuid or (p.mitarbeiter_uuid is null and m.source_key = p.mitarbeiter_id) where p.id = v_uid;
   insert into public.event_idempotenz (idempotenz_key) values ('verlauf:' || v_id) on conflict do nothing;
   if not found then return; end if;
   insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, nachher, payload, demo, idempotenz_key, quelle_key)
@@ -68,7 +68,7 @@ begin
     a := coalesce(nullif(case when tg_op = 'UPDATE' then old.value end, '')::jsonb, '{}'::jsonb);
     n := coalesce(nullif(new.value, '')::jsonb, '{}'::jsonb);
     if jsonb_typeof(a) <> 'object' or jsonb_typeof(n) <> 'object' then return null; end if;
-    select lower(btrim(m.name)) into v_eigen from public.profiles p join public.mitarbeiter m on m.id = p.mitarbeiter_uuid where p.id = auth.uid();
+    v_eigen := lower(btrim(public.app_state_eigener_name()));   -- derselbe Name, mit dem der Server die eigene Zeile erkennt
     if v_eigen is null then return null; end if;
     for x in
       with roh as (
