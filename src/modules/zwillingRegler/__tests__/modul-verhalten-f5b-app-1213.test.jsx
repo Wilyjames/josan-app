@@ -239,7 +239,7 @@ describe("⑥ montage — couche F5B d'App.jsx, des lignes existantes seulement"
     aufBestehenderZeile(APP, "<ZwVh.PlanZwilling weeks={data.weeks} sd={data.stammdaten} verf={props.verf} antraege={props.antraege} qualis={props.qualis} vw={vwSchale} waehlen={setWi} week={week}/>");
     aufBestehenderZeile(APP, "<ZwVh.BilanzZwilling drole={drole} weeks={data.weeks} welt={menueWelt} akten={bilanzAkten}/>");
     aufBestehenderZeile(APP, "<ZwVh.AntrZwilling drole={drole} data={data} vw={vwSchale} welt={menueWelt}/>");
-    aufBestehenderZeile(APP, "<ZwVh.FinanzenZwilling recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund} drole={drole} goto={goto}/>");   // Z2 24.12 : statistik:zahl_oeffnet_1224
+    aufBestehenderZeile(APP, "<ZwVh.FinanzenZwilling zeit={(finPerioden[0]||{}).anker?finPerioden[0]:null} recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund} drole={drole} goto={goto}/>");   // Z2 24.12 : statistik:zahl_oeffnet_1224
   });
   it("les épingles d'hier restent : <PlanEdit {...props}, <Bilanz week={week} … anfragen=, co-finanzen l.17267, la ligne finanzen de la coque", () => {
     const L = lies(APP).split("\n");

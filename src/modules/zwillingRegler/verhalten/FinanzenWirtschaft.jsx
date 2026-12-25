@@ -13,11 +13,12 @@ import { useRentabilitaet } from "../../statistik/components/StatistikBereich.js
 import GeldZwillingPanel from "./GeldZwilling.jsx";
 import ZvhPlatz from "./ZvhPlatz.jsx";
 
-export default function FinanzenWirtschaft({ data, fin, fuelwk, rechnreg, ist, befund = null, drole = null, goto = null }) {
+export default function FinanzenWirtschaft({ data, fin, fuelwk, rechnreg, ist, befund = null, drole = null, goto = null, zeit = null }) {
   const st = useStatistik();
   const ks = useLeitstand();
-  const anker = useMemo(() => new Date(), []);
-  const rentab = useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen, periode: "jahr", anker, sortBy: "gewinn", befund, ablegen: false });
+  // 25.12.2026 (Chef : « changer les dates pour voir les changements ») : la carte écrivait « im gewählten Zeitraum » et mesurait toujours l'année ; elle suit la semaine ou le mois choisi
+  const periode = (zeit && zeit.periode) || "jahr", tag = (zeit && zeit.anker) || "", anker = useMemo(() => (tag ? new Date(`${tag}T12:00:00`) : new Date()), [tag]);
+  const rentab = useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen, periode, anker, sortBy: "gewinn", befund, ablegen: false });
   // CSS-BUERO (23.12) : la carte arrive 1,5 s après l'écran et le poussait ; sa place est gardée pendant la lecture
-  return <ZvhPlatz name="finanzen" hoehe={616}><GeldZwillingPanel an view="rentab" rentab={st.laedt ? null : rentab} periode="jahr" anker={anker} drole={drole} goto={goto} weeks={data && data.weeks} alleKosten={st.alleKosten} /></ZvhPlatz>;
+  return <ZvhPlatz name="finanzen" hoehe={616}><GeldZwillingPanel an view="rentab" rentab={st.laedt ? null : rentab} periode={periode} anker={anker} drole={drole} goto={goto} weeks={data && data.weeks} alleKosten={st.alleKosten} /></ZvhPlatz>;
 }

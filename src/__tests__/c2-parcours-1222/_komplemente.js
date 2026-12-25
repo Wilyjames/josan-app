@@ -1268,6 +1268,9 @@ export const START_BILD_APP = Object.freeze([
 // FONCTIONS-2 · 25.12.2026 (ordre du Chef : la semaine change chaque onglet) — Abwesenheiten › Zeiterfassung : la semaine ne s'y choisissait pas. [neuf, d'hier, combien de fois] ; tous ou aucun, sinon lève.
 export const KOPF_WOCHE_1225 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
   Object.freeze(["{abwVolet===\"zeit\"&&week&&<div className=\"no-print\" data-anker=\"abw-woche\" style={{width:\"min(100%,30rem)\",marginBottom:\"var(--sp-2)\"}}><WeekPicker data={data} wi={wi} setWi={setWi}/></div>}", "", 1]),
+  /* Kosten & Erlöse : die Karte des Zwillings und « Zeit & Trend » folgen der gewählten Zeit */
+  Object.freeze(["zeit={(finPerioden[0]||{}).anker?finPerioden[0]:null} ", "", 1]),
+  Object.freeze(["{mode===\"woche\"&&proWoche.some(w=>w.tag===selW)&&<div className=\"hint\" data-anker=\"finanzen.trend-woche\">{tt(\"Gewählte Woche\")} {selW}: <b>{stunden((proWoche.find(w=>w.tag===selW)||{}).h||0)}</b>. {tt(\"Die Tabelle und die Kurve zeigen alle Monate und Wochen.\")}</div>}", "", 1]),
 ]) });
 function ohneKopfWoche(pfad, quelle) {
   const liste = KOPF_WOCHE_1225[pfad] || [], n = liste.map(([neu]) => quelle.split(neu).length - 1); if (n.every((x) => x === 0)) return quelle;
