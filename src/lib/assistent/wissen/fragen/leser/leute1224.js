@@ -3,6 +3,7 @@ import { gleicherName } from "../../../../format.js";
 import { hatRecht } from "../../../../rechte.js"; import { ansichtenVon } from "../../../../roles.js"; import { BUERO_PROFILE } from "../../szenario.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { darfKrankZahl } from "./mehrLohn.js"; import { freieNachweise } from "./nachweise1224.js";
+import { maUnterkunftAm } from "../../../../../modules/unterkunft/logic.js";
 import { rueckfrage, montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
 import { flachWorte } from "../../../themaWahl1224.js"; import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
 
@@ -23,6 +24,7 @@ const FELD = {
 };
 const naechsterGeburtstag = (iso, heute) => { const md = txt(iso).slice(5, 10); if (!/^\d\d-\d\d$/.test(md)) return ""; const j = +heute.slice(0, 4); return `${j}-${md}` >= heute ? `${j}-${md}` : `${j + 1}-${md}`; };
 
+const hausJetzt = (x, m) => { const h = liste((x.q.unterkunft || {}).liste).filter((u) => lebt(u) && !u.archiviert), d = (txt(m.id) && maUnterkunftAm(h, txt(m.id), x.heute)) || maUnterkunftAm(h, txt(m.name), x.heute); return d ? txt(d.unterkunft.name) : ""; };
 function angabe(x) {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], F = FELD[k], wer = leuteDer(x), da = aktive(x), t = ` ${wortlaut(x)} `;
   if (k === "schuhgroesse") return satz(`${wer.length ? `${wer.map((m) => txt(m.name)).join(", ")}: ` : ""}Eine Schuhgröße oder Kleidergröße je Person hat die App nicht.`, [], { ziel: { view: "psakleidung" }, grenze: "Größen stehen nur bei den Artikeln der Schutzkleidung und bei jeder Ausgabe. Frag mich: „Welche Schutzausrüstung ist ausgegeben?“" });
@@ -32,6 +34,8 @@ function angabe(x) {
     const zeilen = wer.map((m) => ({ m, w: F.wert(m) })), eine = zeilen[0];
     if (k === "sprache" && /deutsch|sprich|sprech/.test(t) && !/app|nachricht|schreib/.test(t)) return satz(`${txt(eine.m.name)}: Die App ist auf ${eine.w || "Deutsch"} eingestellt.`, [], { ziel: STAMM, grenze: "Wie gut jemand eine Sprache spricht, steht nicht in der App. Das hier ist nur die gewählte Sprache der App." });
     if (k === "eintritt" && eine.w && zeilen.length === 1) return satz(txt(eine.m.eintritt).slice(0, 10) > x.heute ? `${txt(eine.m.name)} fängt am ${eine.w} bei uns an.` : `${txt(eine.m.name)} ist seit ${eine.w} bei uns.`, [], { ziel: STAMM });
+    const haus = k === "adresse" && x.q.unterkunft ? hausJetzt(x, eine.m) : null, dazu = haus == null ? [] : [{ text: haus ? `Schläft gerade in ${haus}` : "Gerade in keiner Unterkunft", ziel: { view: "unterkunft" } }];   // Z0 q13 : « wo wohnt … grad » meint beides
+    if (zeilen.length === 1 && dazu.length) return satz(eine.w ? `${txt(eine.m.name)}, ${F.wort}: ${eine.w}.` : `${txt(eine.m.name)}: Es ist ${F.kein} eingetragen.`, dazu, { ziel: STAMM });
     if (zeilen.length === 1) return eine.w ? satz(`${txt(eine.m.name)}, ${F.wort}: ${eine.w}.`, [], { ziel: STAMM, ...(k === "adresse" && /noch|alte|neue|geandert/.test(t) ? { grenze: "Das ist die Adresse, die jetzt eingetragen ist." } : {}) }) : leerImFeld(`${txt(eine.m.name)}: Es ist ${F.kein} eingetragen.`, STAMM);
     return satz(`${F.wort} von ${zeilen.map((e) => txt(e.m.name)).join(" und ")}:`, zeilen.map((e) => ({ text: `${txt(e.m.name)}: ${e.w || "nicht eingetragen"}`, ziel: STAMM })), { ziel: STAMM });
   }
@@ -148,7 +152,7 @@ function ruhe(x) {
 }
 
 export const LEUTE = {
-  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], leser: angabe },
+  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], gern: ["unterkunft"], leser: angabe },
   "lohn-f32": { titel: "Steuerklasse", quelle: "Stammdaten", ansicht: "loehne", mehrere: true, braucht: ["stammdaten"], leser: angabe },   // die Lohnbuchhaltung sieht sie auf ihrem Schirm « Löhne », ohne die Stammdaten
   "pers-f31": { titel: "Nachweise", quelle: "Verwaltung (Nachweise), dazu die selbst eingetragenen", ansicht: "dokumente", mehrere: true, braucht: ["verwaltung", "stammdaten"], gern: ["qualis", "plan"], leser: nachweise },
   "pers-f32": { titel: "Krankheitstage", quelle: "Abwesenheiten (Krankmeldungen)", ansicht: "abwesenheiten", darf: darfKrankZahl, mehrere: true, braucht: ["antraege", "stammdaten"], leser: krank },
