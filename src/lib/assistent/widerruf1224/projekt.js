@@ -41,6 +41,10 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   lnUmhaengen: { porte: "lnUmhaengenZurueck", text: "Den Leistungsnachweis wieder zur alten Baustelle hängen" },
   lnEntkoppeln: { porte: "lnEntkoppelnZurueck", text: "Den Leistungsnachweis wieder an der Baustelle annehmen" },
   lnDateiLoeschen: { porte: "lnDateiZurueck", text: "Die Datei aus dem Papierkorb zurückholen" },
+  ablehnungsgrundAendern: { porte: "ablehnungsgrundZurueck", text: "Den alten Grund wieder eintragen" },
+  vorschlagAlsAufgabe: { porte: "aufgabeWeg", text: "Die Aufgabe wieder löschen, solange niemand daran arbeitet" },
+  rechnungZeitraumSetzen: { porte: "rechnungZeitraumZurueck", text: "Den Leistungszeitraum der Rechnung wieder wie vorher setzen" },
+  tbVorschlagSchalten: { porte: "tbVorschlagZurueck", text: "Den Vorschlag wieder umschalten" },
   qmNachfassen: { porte: "qmNachfassenZurueck", text: "Die Erinnerung wieder zurückziehen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });
