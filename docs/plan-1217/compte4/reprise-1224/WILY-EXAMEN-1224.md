@@ -850,3 +850,7 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction, sixième passage (25.12., 21:44)
 
 - Lecteur du plan refait, 5afc5bf1551, 80 questions jamais vues : **30 justes (38 %)**, 42 à côté, 2 écrans, 6 rien. Jours 4 sur 20, Baustellen 1 sur 14, véhicules 6 sur 8. Liste et droits à trancher : `wily-fehler/FRAGEN-LEITUNG-6-5afc5bf1551.md`.
+
+## Questions de direction, septième passage (25.12., 22:20)
+
+- 4a225b5ea9d (réuni avec le 56), 80 questions jamais vues, plus larges : **22 justes (28 %)**, 38 à côté, 20 rien. Cause principale : une chose que l'app n'a pas, et Wily parle d'autre chose. Liste : `wily-fehler/FRAGEN-LEITUNG-7-4a225b5ea9d.md`.
