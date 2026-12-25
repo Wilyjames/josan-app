@@ -43,10 +43,10 @@ body:has(.pfh[data-phase="seite"]) .netz-band{display:none!important}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
 .pfh button:focus-visible{outline:.125rem solid #83baff;outline-offset:.125rem}
 .pfh-fall{position:absolute;z-index:1;left:50%;top:calc(var(--pfh-oben,0rem) + 7.25rem);transform:translateX(-50%);display:flex;align-items:center;gap:.75rem;width:max-content;max-width:calc(100% - 1.5rem);box-sizing:border-box;padding:.5rem .5rem .5rem 1rem;border-radius:.75rem;background:#13283a;box-shadow:0 .75rem 1.5rem -.75rem #000a}
-.pfh-fall p{margin:0;min-width:0;text-align:left;font-size:.875rem;line-height:1.25rem}.pfh-fall b,.pfh-fall small{display:block}.pfh-fall b{color:#f2f7fa}.pfh-fall small{font-size:.8125rem;color:#a9bccb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfh-fall p{margin:0;min-width:0;text-align:left;font-size:var(--fs-md);line-height:1.25rem}.pfh-fall b,.pfh-fall small{display:block}.pfh-fall b{color:#f2f7fa}.pfh-fall small{font-size:var(--fs-sm);color:#a9bccb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:60rem){.pfh-fall{left:4.75rem;transform:none;max-width:32rem}}
 @media (max-width:30rem){.pfh-fall{gap:.25rem;width:calc(100% - 1.5rem)}.pfh-fall p{flex:1}}
-.pfh-fall button{flex:none;padding:0 .875rem;font-size:.875rem;font-weight:600}.pfh-fall button.weg{width:2.75rem;padding:0;border:0;background:none;font-size:1.25rem;font-weight:400}`
+.pfh-fall button{flex:none;padding:0 .875rem;font-size:var(--fs-md);font-weight:600}.pfh-fall button.weg{width:2.75rem;padding:0;border:0;background:none;font-size:var(--fs-2xl);font-weight:400}`
 
 /** « 23.12., 14:05 Uhr », in Berlin : die Lesung kann von gestern sein. */
 const uhrzeit = (ms) => `${new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(ms)} ${tt('Uhr')}`

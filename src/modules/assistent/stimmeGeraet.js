@@ -39,11 +39,11 @@ import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
 import { befehl, hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
 import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../../lib/stimme/berichtSprache.js";
-import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
+import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
 import { OHR_MAX_S, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
-import { hausSatz, nameErgaenzen } from "../../lib/stimme/hausSatz.js";
+import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
 import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
@@ -231,22 +231,23 @@ export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }
   return roh ? { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut, gleich: liste.gleich(roh) } : null;
 }
 
-/** Das Diktat eines Berichts (Tagesbericht) : dieselbe zweite Runde, mit den Sätzen, Worten und Namen eines Berichts (lib/stimme/berichtSprache.js). */
+/** Das Diktat eines Berichts (Tagesbericht) oder einer Nachricht (`art` « chat ») : dieselbe zweite Runde, mit den Sätzen, Worten und Namen eines Berichts (lib/stimme/berichtSprache.js). */
 const berichtMerk = { schluessel: null, liste: null };
-export async function berichtBereit(geraet, namen) {
+export async function berichtBereit(geraet, namen, art = "bericht") {
   const n = namen || {}, personen = Array.isArray(n.personen) ? n.personen : [], orte = [...(Array.isArray(n.baustellen) ? n.baustellen : []), ...(Array.isArray(n.haeuser) ? n.haeuser : [])];
-  const schluessel = JSON.stringify([personen, orte]); if (berichtMerk.schluessel === schluessel) return berichtMerk.liste;
+  const schluessel = JSON.stringify([art, personen, orte]); if (berichtMerk.schluessel === schluessel) return berichtMerk.liste;
   const worte = await geraet.vokabeln(); if (!worte) return null;
-  berichtMerk.liste = hausListe({ personen, orte }, (x) => worte.has(x), { bericht: { saetze: BERICHT_SAETZE, fach: BERICHT_FACH, person: BERICHT_PERSON, ort: BERICHT_ORT } }); berichtMerk.schluessel = schluessel; return berichtMerk.liste;
+  berichtMerk.liste = hausListe({ personen, orte }, (x) => worte.has(x), { bericht: { saetze: art === "chat" ? [...CHAT_SAETZE, ...BERICHT_SAETZE] : BERICHT_SAETZE, fach: BERICHT_FACH, person: BERICHT_PERSON, ort: BERICHT_ORT } }); berichtMerk.schluessel = schluessel; return berichtMerk.liste;
 }
 /** Kurze Wörter ohne Inhalt lohnen das Nachsehen nicht. */
 const FUELL = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|in|im|an|am|auf|aus|um|bis|von|vom|zu|zum|zur|mit|bei|für|ist|sind|war|hat|haben|wir|ich|er|sie|es|noch|so|da|dann)$/;
 /** Ein Abschnitt des Diktats, noch einmal gehört → { text, unsicher } ; `unsicher` : die Wörter, die die Person nachsehen soll. */
-export async function berichtHoeren({ geraet, liste, ton, woerter }) {
+export async function berichtHoeren({ geraet, liste, ton, woerter: gehoert }) {
+  const woerter = gehoert.map((x) => (derb(x.word) && Number(x.conf) < 0.97 ? { ...x, word: "…", conf: 0 } : x));   // ein Schimpfwort, das nicht sicher gesagt wurde (« regnet » wurde einmal eines) : « … », die Person sieht die Lücke ; das zweite Hören darf sie füllen
   const roh = woerter.map((x) => x.word).join(" "), wach = (l) => [...new Set(l.filter((x) => !FUELL.test(x)).map((x) => textAufbereiten(x)))];
   if (!liste) return { text: roh, unsicher: wach(woerter.filter((x) => Number(x.conf) < 0.65).map((x) => x.word)) };
   const zwei = await nurSaetze(geraet, [...liste.saetze, ...sichereStuecke(woerter, liste)], angehoben(ton)); if (!zwei.length) return { text: roh, unsicher: [] };
-  const { worte, strittig } = zusammen(woerter, zwei, { ...liste, fremd: true, streit: true }), text = liste.zurueck(nameErgaenzen(worte, liste.rufe).join(" ")), da = new Set(text.toLowerCase().split(" ")); return { text, unsicher: wach(strittig.filter((x) => da.has(x))) };
+  const { worte, strittig } = zusammen(woerter, zwei, { ...liste, fremd: true, streit: true }), text = liste.zurueck(nameGanz(nameErgaenzen(worte, liste.rufe), liste.rufe).join(" ")), da = new Set(text.toLowerCase().split(" ")); return { text, unsicher: wach(strittig.filter((x) => da.has(x))) };
 }
 
 const mikroGrund = (e) => {
@@ -281,7 +282,7 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
     tonAb += q; aufnahmeLaenge -= q; const warten = 12000 + (n / ZWEIT_TAKT) * 500;
     abschnitte.push(Promise.race([Promise.resolve().then(() => berichtHoeren({ geraet, liste: haus, ton, woerter: l.map((x) => ({ ...x, start: x.start - ab, end: x.end - ab })) })), new Promise((ok) => { w.setTimeout(() => ok(null), warten); })]).catch(() => null).then((r) => r || { text: roh, unsicher: [] }));
   };
-const hausHolen = () => (frei && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => berichtBereit(geraet, typeof namen === "function" ? namen() : namen)).then((l) => { haus = l; }, () => {}) : !frei && nachAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen, sprache)).then((l) => { haus = l; }, () => {}) : null);
+const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => berichtBereit(geraet, typeof namen === "function" ? namen() : namen, frei === "chat" ? "chat" : "bericht")).then((l) => { haus = l; }, () => {}) : !frei && nachAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen, sprache)).then((l) => { haus = l; }, () => {}) : null);
   if (zweitAn()) Promise.resolve().then(() => zweit.stand()).then((s) => { zweitStand = s || null; if (s && s.kann && s.da) zweit.bereit().catch(() => {}); }, () => {});
   const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
   const zustand = (z, mehr) => { if (onZustand && !fertig) { try { onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } } };
@@ -312,7 +313,7 @@ const hausHolen = () => (frei && typeof geraet.vokabeln === "function" ? Promise
     const liefern = !gesagt && !verworfen && gehoert.trim() && (g === "ende" || gestoppt);
     if (frei && liefern) {
       abschnitt(); gesagt = true; wartetZweit = true; aufraeumen(); zustand("genauer", { text: schreiben(gehoert) }); const rest = gehoert.trim().split(/\s+/).slice(woerter.length).join(" ");   // was Vosk gezeigt, aber nie abgeschlossen hat
-      Promise.all(abschnitte).then((l) => { if (!wartetZweit) return; wartetZweit = false; const t = [...l.map((x) => x.text), rest].filter(Boolean).join(" "); if (!verworfen && onText) onText(textAufbereiten(t), true, { unsicher: [...new Set(l.flatMap((x) => x.unsicher))] }); fertig = true; if (onEnde) onEnde(g); });
+      Promise.all(abschnitte).then((l) => { if (!wartetZweit) return; wartetZweit = false; const t = [...l.map((x) => x.text), rest].filter(Boolean).join(" "); if (!verworfen && onText) onText(schreiben(t), true, { unsicher: [...new Set(l.flatMap((x) => x.unsicher))] }); fertig = true; if (onEnde) onEnde(g); });
       return;
     }
     const kannZweit = !!(liefern && zweitStand && zweitStand.kann && zweifelt(gehoert, sicher)), hoertZweit = kannZweit && zweitStand.da && aufnahmeLaenge > ZWEIT_TAKT / 2;
