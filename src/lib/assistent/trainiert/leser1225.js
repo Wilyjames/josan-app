@@ -3,7 +3,7 @@
 //  und kommen erst mit laden(). Er sagt nur, WAS gemeint ist (Klasse und Sicherheit) ; Namen, Tage und Zahlen kommen aus dem gesagten Satz (marken1225.js) ;
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
-import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
+import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
 export const SCHWELLEN = Object.freeze({ gilt: 0.8, abstand: 0.3, knopf: 0.12 });
 let M = null;
 const ausBase64 = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };
@@ -34,6 +34,7 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
   for (const x of L) {
     if (x.id === "nix" || x.sicher < 0.04) continue;
     if (/^[a-z]+-f\d+$/u.test(x.id)) aus.push({ id: x.id, art: "frage", sicher: x.sicher, ...frage(x, m, roh, drole) });
+    else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
     else { const s = auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
     if (aus.length === 3) break;
   }
