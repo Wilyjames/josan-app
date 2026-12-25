@@ -20,6 +20,7 @@ import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import { fadenAnhangVon, fadenOrt, ohneDateiname } from "../chat/teamAnhang1225.js"; import TeamAnhang from "../chat/components/TeamAnhang.jsx";   // Z3 25.12. : la photo ou le document que le bureau a envoyé
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js"; import { antwortThema, insAbteilungsFach } from "./antwortThema.js";   // 09.11 KOMM-12 : répondre à un message précis
 import { quittungAuto } from "../../lib/quittungAuto.js"; import "./team-kontrast-1111.css";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
@@ -110,7 +111,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ok" onClick={speichern}>{tt("OK")}</button>
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
-              ) : <span className="mx-txt"><NachrichtText text={m.text} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
+              ) : <span className="mx-txt">{fadenAnhangVon(m.anhang) && <TeamAnhang ort={fadenOrt(maId)} id={m.anhang.id} a={m.anhang} toast={toast} />}<NachrichtText text={ohneDateiname(m.text, fadenAnhangVon(m.anhang))} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
               <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
               {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
                 onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
