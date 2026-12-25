@@ -31,13 +31,15 @@ function useEntscheid(profil) {
 }
 const geprueft = (x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; };
 
+/** Dreißig Fälle rechnen nacheinander : ihre Lösungen gehen gesammelt hinaus, nicht dreißigmal die ganze Liste. */
+const SAMMELN_MS = 400;
 /** Monté seulement une fois la liste demandée : la ville qui ne la demande pas ne coûte rien. */
 export function Liste({ sag }) {
   const profil = werJetzt().drole, ctx = useMemo(() => ({ kontext: { drole: profil } }), [profil]), [n, neu] = useReducer((x) => x + 1, 0), [minute, setMinute] = useState(() => Math.floor(Date.now() / 6e4));
   useEffect(() => { const t = setInterval(() => setMinute(Math.floor(Date.now() / 6e4)), 20000); return () => clearInterval(t); }, []);
   useEffect(() => erledigtAbonnieren(neu), []);   // un appui dans la ville, son Rückgängig, sa preuve
   const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
-  const reihe = useMemo(() => dossierReihe({ melden: neu }), []); useEffect(() => () => reihe.halt(), [reihe]);
+  const reihe = useMemo(() => { let t = null; return dossierReihe({ melden: () => { t ||= setTimeout(() => { t = null; neu(); }, SAMMELN_MS); } }); }, []); useEffect(() => () => reihe.halt(), [reihe]);
   useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
   return null;
 }
