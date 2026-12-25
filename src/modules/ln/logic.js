@@ -20,7 +20,7 @@
 //    Aucun champ v1 n'est renommé : le LNView v1 et la vue MA v1 continuent de
 //    lire/écrire state:ln exactement comme avant.
 // ============================================================
-import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
+import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // MA-TELEFON 25.12 : la semaine dépliée une fois (weekEinsaetzeCache.js) ; à l'ouverture l'app du Mitarbeiter la dépliait quinze fois
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";

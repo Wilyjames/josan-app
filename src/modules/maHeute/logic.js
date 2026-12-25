@@ -2,7 +2,7 @@
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
 import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
-import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
+import { weekIndexForDate, sakraOf } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { alsBerlin, dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin, berlinWand } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
 import { maeClientAn } from "../bestaetigung/maeClient.js";

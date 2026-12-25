@@ -20,7 +20,7 @@
 //
 //  Ces fonctions sont testables sans React ni base.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // MA-TELEFON 25.12 : la semaine dépliée une fois (weekEinsaetzeCache.js) ; à l'ouverture l'app du Mitarbeiter la dépliait quinze fois
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
 import { slug, clean, gleicherName } from "../../lib/format.js"; /** D1 (rev-chat 11.11) : le jour où une Schicht FINIT — le lendemain si « 22:00-06:00 » passe minuit. */ export const schichtEndeTag = (datum, uhrzeit) => { const m = /(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(String(uhrzeit || "")); if (!datum || !m || +m[3] * 60 + +m[4] > +m[1] * 60 + +m[2]) return datum; const d = new Date(datum); d.setDate(d.getDate() + 1); return d; };
 import { spracheFeld } from "./sprache/vertrag.js";   // B.ma2 t-3

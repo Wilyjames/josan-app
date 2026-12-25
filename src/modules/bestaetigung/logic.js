@@ -26,7 +26,7 @@ import { nichtAntretenPruefer, personenLage } from "../abwesenheit/trittAn1224.j
 import { alsBerlin, dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { sKey, gehoertZu, alleSchichtenVonKern, leseLegacyConf, statusFuer, vergleicheSchnappschuss, wochenStatusKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu, leseLegacyConf, statusFuer, vergleicheSchnappschuss };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
-import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (01.12) F4 : + schalterAn (hier : sans)
 import { nurIchAn, meineId } from "../maHeute/nurIch1219.js";   // I157d (19.12) : ma:sicht_nur_ich_1219 (une seule clé, une seule fonction) ; AUS = rien
 import { wochenEintrag, wochenEintragSchluessel, a22LesenAn, wochenEintragFusion } from "../../lib/wochenEintrag.js";   // HF 19.11 (homonym-lesen) : l'entrée d'une semaine se lit maId d'abord sous A22 ; AUS : conf2[wKey(tag, nom)], comme hier
