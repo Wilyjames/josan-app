@@ -4,7 +4,7 @@ import { mitD3, probe } from './lib.mjs';
 if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen'); process.exit(2); }
 const JARGON = /Restschicht|Lockerung|Überschreitung|Kombination|Schritt gerechnet|\+\d+([.,]\d+)? Std|undefined|NaN|null/, I = [1, 2, 3, 4, 5, 6, 7, 8];
 const ok = await probe('test-77-motoren-klar', null, async T => {
-  const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), auf = async i => { await js(i => act('motor:' + i), i); await p.waitForFunction(i => MOTV.offen() === i, i, { timeout: 30000 }).catch(() => 0); await w(1500); await T.warte(() => { const s = document.querySelector('.zp.mk'); return !s || !s.hasAttribute('data-wartet'); }, 120000).catch(() => 0); await w(300); };
+  const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), auf = async i => { await js(i => act('motor:' + i), i); await p.waitForFunction(i => MOTV.offen() === i, i, { timeout: 30000 }).catch(() => 0); await w(1500); await T.warte(() => { const s = document.querySelector('.zp.mk'); return !s || !s.hasAttribute('data-wartet'); }, 120000).catch(() => 0); await T.warte(() => !R.laeuft, 120000).catch(() => 0) /* beide Male alles gerechnet: Sonst fehlen Griffe, die erst mit einer späten Antwort kommen */; await w(300); };
   const griffe = () => js(() => [...new Set([...document.querySelectorAll('#tafelR [data-do]')].map(e => e.dataset.do))]);
   mitD3.ruhe = true; delete mitD3.dossier1225; await p.reload(); await w(1500); const alt = {}; for (const i of I) { await auf(i); alt[i] = await griffe(); }
   pruefe('ohne Schalter bleiben die alten Ansichten', Object.values(alt).every(l => l.length > 3) && await js(() => !document.querySelector('.zp.mk')));
