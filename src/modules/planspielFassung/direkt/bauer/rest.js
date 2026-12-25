@@ -6,7 +6,7 @@ import { FOLGE_SCHALTER } from '../wegeFolge.js'
 import { schalterAn } from '../../../../lib/schalterKarte.js'
 import { berlin } from '../kontext.js'
 import { darf as lohnDarf } from '../teile/lohn.js'
-const GERN = ['LOHN', 'BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK', 'QM', 'QM2']
+const GERN = ['LOHN', 'BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK', 'QM', 'QM2', 'SAKRA']   // SAKRA : die Fristen der Unterkunft (form/ukMass.js)
 export const teil = {
   name: 'rest', braucht: ['D1', 'KENN', 'IQ'], gern: GERN, liefert: ['D2'], tabellen: ['uhr'],   // Tag und Woche; alles andere kommt durch die Teile
  
