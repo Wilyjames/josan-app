@@ -13,6 +13,7 @@
 .loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
 .loes.fertig > i { translate: 0 -1px; }
 .loes.fertig p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.loes-links { display: inline-flex; flex: none; gap: 0 10px; }
 .loes.fertig p > small { flex: 1 0 100%; }
 .loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
 .loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
