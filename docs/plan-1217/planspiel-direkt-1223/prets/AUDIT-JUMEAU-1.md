@@ -123,7 +123,7 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 ## 25.12.2026, 05:35 · restes de COORD2, SMART-2 et dossier
 | Quoi | État |
 |---|---|
-| Boutons absents 17 à 25 s à chaque démarrage | CORRIGÉ (banc : 0,4 s au lieu de 7,0 s), à revoir en production |
+| Boutons absents 17 à 25 s à chaque démarrage | Corrigé dans le code, essai vert ; temps pas encore mesuré (première mesure retirée : le banc tournait avec une ancienne app) |
 | « Bleibt offen: nichts » alors que des Schichten attendent | CORRIGÉ, à revoir en production |
 | 128 + 48 + 24 = 200 sous 120 | CORRIGÉ (les heures déjà passées étaient comptées dans les lignes), à revoir en production |
 | Bedarf an Betten : 19 et 21 | CORRIGÉ (21 cas chez 19 personnes, dit ainsi), à revoir en production |
