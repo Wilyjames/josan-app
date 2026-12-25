@@ -44,3 +44,6 @@ Clés récentes éteintes : 29 sur 2 109.
 - **Changement de droits** : Ja, Nein, Rückgängig d'une proposition de planification = Einsatzleitung et Administrator (7 comptes) ; les 14 autres comptes du bureau lisent « Das entscheidet: Einsatzleitung. » Paie : qui dit Ja ne change pas.
 - **Pas encore fait** : planifier à la main dans les écrans (A5, clé `planung:hand_nur_einsatzleitung_1225`, livrée éteinte, tableau des gestes par profil avant d'allumer).
 - Règle pour toutes les fenêtres : aucun texte « wird automatisch … » ni délai de 24 h pour un geste de planning ou de paie.
+
+## 14:10 · Wily doit faire tous les Aufträge de son répertoire, toutes ses phrases, et bien plus ; relancer tout ce qui s'est arrêté
+Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque vidé, machine neuve), Z1, Z2, A4, K7, S5, SMART-1.
