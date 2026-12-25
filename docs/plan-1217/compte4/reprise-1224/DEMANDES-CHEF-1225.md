@@ -83,3 +83,6 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 
 ## 16:17 · « L'animation doit représenter un événement réel qui se passe en temps réel sur l'application. Ça ne doit pas être des animations inventées. L'animation doit correspondre à ce qui se passe en temps réel dans toute l'application. »
 - Règle du film, ajoutée à ZEITFILM-1225.md : aucun mouvement sans donnée réelle derrière.
+
+## 16:37 · « Continue d'entraîner Willy, il doit être ultra méga puissant, ultra méga excellent, ultra méga performant dans les réponses aux questions et même dans la façon de faire les aufträge »
+- COORD mesure désormais trois choses à chaque passage : le bon ordre, la bonne réponse aux QUESTIONS (valeur juste, S5), la façon de faire (valeurs lues, rien redemandé, peu d'appuis). S2 relève la qualité des 100 réponses les plus utiles.
