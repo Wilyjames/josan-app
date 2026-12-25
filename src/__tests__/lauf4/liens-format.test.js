@@ -103,13 +103,19 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
     expect(inconnus.slice(0, 5)).toEqual([]);
     // forme 1 -> forme 2 -> forme 1 : identique, clefs et ordre compris
     const forme2 = alsTextKompakt(r);
-    expect(memeJson(registreAusText(forme2), r), "le registre recodé puis relu diffère").toBe(true);
+    // relu par tranches : deux registres dépliés à la fois ne tiennent pas dans la mémoire ordinaire de Node (le processus mourait sans un mot)
+    const f2 = JSON.parse(forme2), hors = { ...dekodieren({ ...f2, liens: f2.liens.map((l) => ({ ...l, lecteurs: [] })) }), liens: [] };
+    expect(memeJson(hors, { ...r, liens: [] }), "le registre recodé puis relu diffère (hors liens)").toBe(true);
+    expect(f2.liens.length).toBe(r.liens.length);
+    for (let i = 0; i < f2.liens.length; i += 500) {
+      const relu = dekodieren({ format: f2.format, tables: f2.tables, liens: f2.liens.slice(i, i + 500) });
+      expect(memeJson(relu, { liens: r.liens.slice(i, i + 500) }), `le registre recodé puis relu diffère (liens ${i} et suivants)`).toBe(true);
+    }
     // la forme 1 se relit : par tranches de 500 liens, chacune dans le registre entier
     for (let i = 0; i < r.liens.length; i += 500) {
       const teil = { ...r, liens: r.liens.slice(i, i + 500) };
       expect(memeJson(registreAusText(J(teil)), teil), `la forme 1 ne se relit plus (liens ${i} et suivants)`).toBe(true);
     }
-    expect(Object.keys(registreAusText(forme2))).toEqual(Object.keys(r));
     // l'écriture est déterministe : recoder le registre posé rend le fichier posé
     if (brut.format === FORMAT) expect(forme2 === text, "recoder le registre posé ne rend pas le fichier posé").toBe(true);
     // et la forme 2 de ce registre tient sous la borne, que le fichier posé soit ancien ou neuf
