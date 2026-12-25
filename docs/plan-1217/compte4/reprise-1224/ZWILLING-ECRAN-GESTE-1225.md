@@ -76,7 +76,7 @@ Images : planspiel-direkt-1223/prets/images-a4-vor-geste. Banc : scripts/josan-h
 
 ## Unterkunft, Fahrgemeinschaft, QM, Rechnung · JUMEAU-2, 25.12.2026
 
-Lot : c4/jumeau2-suite-1224. Clés existantes (`zwilling:folgen_vor_geste_1224`, `zwilling:loest_alles_1224`, `zwilling:dossier_1225`), pas de migration. Même pièce que A4 (`folge.js`, calcul dans `hausVier.js`). « JOUÉ » = bouton pressé dans l'app au banc puis « Rückgängig » ; « EXISTE » = dans le code et testé, pas pressé à l'écran.
+Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vor_geste_1224`, `zwilling:loest_alles_1224`, `zwilling:dossier_1225`), pas de migration. Même pièce que A4 (`folge.js`, calcul dans `hausVier.js`). « JOUÉ » = bouton pressé dans l'app au banc puis « Rückgängig » ; « EXISTE » = dans le code et testé, pas pressé à l'écran.
 
 | Écran | Geste | Suite dite avant | Solution en un bouton | État |
 |---|---|---|---|---|
@@ -86,11 +86,11 @@ Lot : c4/jumeau2-suite-1224. Clés existantes (`zwilling:folgen_vor_geste_1224`,
 | Unterkunft | Aufenthalt entfernen ; Vertrag stornieren | oui | la même | EXISTE |
 | Unterkunft | Vertrag beenden ; Bett zuweisen | oui (lots d'avant) | oui | EXISTE |
 | Unterkunft | Auszug zurücknehmen ; Zahlungen ; Zuordnung beenden | dans la question de l'app | — | RIEN À RÉGLER : aucun lit ne se perd |
-| Unterkunft | dates « von » et « bis » dans le tableau ; Status « Nicht verfügbar » | non | après le geste, dans Bettenbedarf | **MANQUE** la phrase avant |
-| Fahrt | un problème signalé | ce que chaque voie change | Platz frei machen ; Anderen Fahrer nehmen ; Freies Fahrzeug, retour | Platz frei : JOUÉ (1440, 390) |
-| Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | beenden : JOUÉ (1440) ; les deux autres : EXISTE |
-| Fahrt | aussteigen ; Vorschlag ablehnen | oui | phrase seule | EXISTE |
-| Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là | phrase seule | EXISTE |
+| Unterkunft | dates « von » et « bis » ; Status « Nicht verfügbar », « Beendet » | seulement si quelqu'un perd son lit ou habite encore là | in <Haus> buchen ou Aufgabe anlegen, retour | Status : JOUÉ (1440) ; dates : EXISTE |
+| Fahrt | un problème signalé | ce que chaque voie change | Platz frei machen ; Anderen Fahrer nehmen ; Freies Fahrzeug, retour | Platz frei et Anderen Fahrer : JOUÉ (1440, 390, base relue) |
+| Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | beenden, löschen : JOUÉ (1440) ; Bestätigung zurücknehmen : EXISTE |
+| Fahrt | aussteigen ; Vorschlag ablehnen | oui | phrase seule | aussteigen : phrase vue (1440) ; l'autre : EXISTE |
+| Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là, ou n'a pas de permis | phrase seule | phrase vue (1440) |
 | Fahrt | Treffpunkt, Abfahrt ; durchgeführt | dans la question de l'app | — | RIEN À RÉGLER |
 | QM | une Abweichung ouverte | ce que la Maßnahme change | Maßnahme festlegen, registre relu, retour | JOUÉ (1440, 390) |
 | QM | Maßnahme zurückziehen | il n'en reste aucune | Zurückziehen und neue Maßnahme festlegen, retour | JOUÉ (1440, 390) |

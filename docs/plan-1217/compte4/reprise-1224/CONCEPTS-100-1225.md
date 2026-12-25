@@ -70,3 +70,9 @@ Images : `prets/smart4-bilder/kette-1225`, `prets/smart4-bilder/stunden-1225`.
 ### S2, 25.12., 09:10
 - **Concept 2 n° 8 · Wily commence dans la ville : fait au code, MANQUE** le panneau dans la page de LOTS-VILLE, la clé `zwilling:wily_antwortet_1225` et la relecture en production. Le côté app est prêt et joué pour 14 profils (c4/wily-stadt-1225 @ fc620e482df, détail dans S2.md).
 - **Chaque ordre du catalogue · MANQUE.** 406 ordres côté bureau. 210 phrases d'essai écrites pour les ordres pas encore prouvés, jouées en ce moment dans l'app montée avec « Ja » et « Rückgängig ». La table et le compte faits / restants arrivent avec ce lot.
+
+### Concept 1 n° 1 · Unterkunft, Fahrt, QM, Rechnung (JUMEAU-2, a4be27544a9)
+MANQUE : la pose et la relecture en production ; la phrase avant le geste dans la ville. Fait dans l'app montée : la suite avant chaque geste qui touche un lit, un trajet, une Maßnahme ou une facture, et la solution dans le même appui. 11 gestes joués puis repris, le reste dans le code et testé ; table geste par geste dans ZWILLING-ECRAN-GESTE-1225.md. Images : `prets/bilder-JUMEAU-2/vier-*` et `geste-*`.
+
+### Concept 1 n° 3 · une solution et deux alternatives (JUMEAU-2, f757fad3c4d puis a4be27544a9)
+MANQUE : la pose et la relecture en production ; la table à 390 ; « bett » à revoir chez quatre profils (outil). Fait : table lue dans la ville montée à 1440 pour les 15 profils, 42 à 48 sortes par profil. Toutes ont trois voies ou plus, sauf « kenntnis » (à lire) et « bau » (information), qui ne sont pas des problèmes. Outil : `scripts/zwilling-loest-1224/drei.mjs`.
