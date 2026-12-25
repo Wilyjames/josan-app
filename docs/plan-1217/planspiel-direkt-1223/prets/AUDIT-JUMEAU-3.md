@@ -118,6 +118,8 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 108 | TauschEcht et Repli22Echt, écrans sans entrée : remplacés, voir CODES-SANS-ECRAN-1225.md. Images l59, l60 | rien à changer | | **fait** |
 | 109 | Les 90 fichiers de v2 sans écran : une ligne chacun dans CODES-SANS-ECRAN-1225.md. 1 rebranché, 37 portes, 9 outils, 36 remplacés, 7 sans remplaçant complet | | | **classés** ; les 7 restent ouverts |
 | 110 | Zwilling-Steuerung › Ziele : « verloren: 37,5 Std.. », deux points. **Après** : un seul | `KettenZielBand.jsx` | `210e8cf0b20` | **fait, à poser** |
+| 111 | Remarques de CSS-BUERO et MA-TELEFON : bouton coupé par la barre du bas, résultat coupé par la recherche, champs étroits, plusieurs boutons pleins, phrases en double. **Après** : la feuille grandit jusqu'à 120 px quand une affaire est ouverte, le résultat commence sous la recherche, champs pleine largeur, un seul bouton plein. Images l62 | page `blatt.js`, `loesen.js`, `dingkarte.js`, `stil-zz9-zz-loesen.css` | page `7396809cf21` | **fait, à juger**. « PLZ und Ort fehlen noch. » écrit, pas revu à l'écran |
+| 112 | Au téléphone, après de nouvelles données, la rangée des étapes d'une maison était à moitié sous la feuille : la page neuve gardait 272 px au lieu de 312. **Après** : 312, mesuré dans quatre maisons | page `blatt.js` | page `7396809cf21` | **fait, à poser** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.
