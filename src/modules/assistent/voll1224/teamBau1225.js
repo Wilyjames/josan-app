@@ -8,11 +8,15 @@ const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new 
 const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const WANN = `(?:${TAG}|(?:nächste|diese|letzte)\\s+woche|(?:diesen|letzten|nächsten)\\s+monat)`;
 
+/** « wir brauchen 20 lampen bis morgen » : der genannte Tag ist die Frist ; sonst heute. */
+const TAGE = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"];
+const frist = (was, jetzt) => { const m = /(?:^|\s)(?:bis|für)\s+(?:zum\s+)?(morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\p{L}])/iu.exec(was || ""), heute = berlinTag(jetzt); if (!m) return heute; const w = m[1].toLowerCase(), d = new Date(`${heute}T12:00:00Z`), n = w === "morgen" ? 1 : w === "übermorgen" ? 2 : (TAGE.indexOf(w) - d.getUTCDay() + 7) % 7 || 7; d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
 /** Die Karte « Anwesenheit eintragen » nimmt eine Person ; fürs ganze Team geht die Meldung an die Einsatzleitung (in der App gemessen, 25.12). */
 const teamDa = (an) => ({ kopf: "Verstanden, dein Team ist da. Die Anwesenheit trage ich nur für einzelne Personen ein.", frage: "Soll ich der Einsatzleitung melden, dass alle da sind?", chips: [chip("Ja, melden", an("der Einsatzleitung", "Mein Team ist vollständig da")), chip("Wer ist eingeteilt?", "Wer ist heute in meinem Team?")] });
 /** s : ohne Punkt am Ende ; wen : der volle Name, wenn der Satz einen nennt. → null · Satz · { kopf, mehr, frage, chips } */
 export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt = false } = {}) {
-  const t = s.replace(/\?$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").trim(), hat = (x) => R(x).test(t), an = (wer, was) => `Weise ${wer} eine Aufgabe zu: ${gross(was)}, bis ${anzeigeTag(berlinTag(jetzt))}`; let m; if (!t || t.length > 200 || /:\s/u.test(t)) return null;
+  const t = s.replace(/\?$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").trim(), hat = (x) => R(x).test(t), an = (wer, was) => `Weise ${wer} eine Aufgabe zu: ${gross(was)}, bis ${anzeigeTag(frist(was, jetzt))}`; let m; if (!t || t.length > 200 || /:\s/u.test(t)) return null;
   const frage = /\?\s*$/u.test(s), tag = ((m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t)) ? m[1].toLowerCase().replace(/^(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/u, "am ").replace(/\p{L}+tag$|mittwoch$/u, gross) : "");
   { const p = plausch(t); if (p) return p; }
   //  « Wo ist Schlüssel … nein, wo steht Kombi 3 » : der verbesserte Satz gilt
@@ -56,6 +60,10 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt
   if (hat("^kein\\s+material(?:\\s+da)?$")) return "Material fehlt";
   if (hat("^wir\\s+sind\\s+(?:hier\\s+)?durch$")) return "Fertig für heute";
   if (hat("^was\\s+(?:hat|haben)\\s+(?:die\\s+)?(?:frühschicht|nachtschicht|spätschicht|die\\s+anderen)\\s+(?:gemacht|geschafft)$")) return { kopf: "Was die andere Schicht geschafft hat, steht im Bautagebuch.", frage: "Was möchtest du?", chips: [chip("Bautagebuch öffnen", "Öffne das Bautagebuch")] };
+  if (wen && hat("^(?:darf|kann)\\b.*\\b(?:bahnübergang|büp|bü)\\b")) return `Darf ${wen} als BÜP arbeiten?`;
+  if ((m = R("^(?:der\\s+)?kunde\\s+hat\\b.*\\bunterschrieben\\b.*\\bfoto\\b.*\\bzu[rm]?\\s+(.{3,40})$").exec(t))) return `Ordne einen Scan der Baustelle ${gross(m[1])} zu`;
+  if (hat("\\bwochenplan\\b.*\\bpdf\\b") || hat("\\bpdf\\b.*\\bwochenplan\\b")) return `Drucke den Wochenplan${hat("nächste") ? " für nächste Woche" : ""}`;
+  if (hat("\\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\\b") && hat("\\b(?:wir|alle)\\b.*\\b(?:hören|machen|brechen)\\b.*\\b(?:auf|schluss|ab)\\b")) return an("der Einsatzleitung", t.replace(/[\s,]+(?:und\s+)?schreib(?:e)?\s+das(?=[\s,]|$)/iu, "").replace(/[\s,]+(?:und\s+)?frag\p{L}*\s+(?:im\s+|das\s+)?büro\s+ob\s+(?:es\s+)?(.+?)\s+gibt$/iu, ". Gibt es $1?"));
   //  die Sperrung und die Schicht
   if (hat("\\b(?:sperrung|sperrpause|gleis)\\b") && !frage && !hat("^(?:wann|wie|wo|wer|was|ist|welche\\w*)\\b") && hat("\\b(?:da|begonnen|angefangen|beginnt|steht|frei|vorbei|beendet|zu\\s+ende|aufgehoben|verschoben|später|verspätet|gesperrt|verlängert|abgesagt)$")) return an("der Einsatzleitung", t);
   if (hat("^(?:wir\\s+)(?:fangen|legen)\\s+(?:jetzt\\s+)?(?:an|los)$") || hat("^(?:wir\\s+)?sind\\s+(?:jetzt\\s+)?(?:angefangen|gestartet)$")) return an("der Einsatzleitung", "Wir fangen jetzt an");
@@ -153,6 +161,12 @@ function lage(t, hat, an, { wen, tag }) {
 export function masterBau(roh, { namen = [] } = {}) {
   const t = String(roh || "").trim().replace(/[\s.!?]+$/u, "").replace(/\bwat\b/giu, "was").replace(/\bn(?:i|ü)ch\b/giu, "nicht").replace(/\bdarf'n\b/giu, "darf"), hat = (x) => R(x).test(t); if (!t || t.length > 200) return null;
   const wer = namen.find((n) => n && n.split(/\s+/u).some((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1 && new RegExp(`(?:^|\\s)${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}])`, "iu").test(t)));
+  if (hat("\\b(?:keine?|ohne)\\s+(?:telefon\\s*-?\\s*nummer|handy\\s*-?\\s*nummer|nummer)\\b") && hat("^(?:\\p{L}+\\s+)?(?:wie\\s*viele?|wer|welche\\w*|gibt|zeig\\w*|liste)\\b")) return "Wer hat keine Telefonnummer?";
+  if (hat("\\b(?:push|benachrichtigung\\w*|mitteilung\\w*)\\b") && hat("^(?:warum|wieso|weshalb|bekommt|kriegt|hat)\\b") && !hat("\\b(?:ich|mir|mich)\\b") && wer) return { kopf: `Push schaltet jeder auf seinem eigenen Telefon ein. Ob es bei ${wer} an ist, sehe ich hier nicht.`, frage: `Soll ich ${wer} schreiben?`, chips: [chip("Ja, schreiben", `Schick ${wer} eine Nachricht: Bitte schalte auf deinem Telefon die Benachrichtigungen der App ein`)] };
+  if (hat("\\b(?:zusammenlegen|zusammenführen|zusammenfügen|vereinen)\\b") && hat("\\b(?:doppelt\\w*|beide\\w*|akte\\w*|person\\w*|datensätze|mitarbeiter)\\b")) return { kopf: "Doppelte Akten führe ich nicht zusammen. Es ist nichts geändert.", frage: "Was möchtest du sehen?", chips: [chip("Doppelte zeigen", "Gibt es doppelte Mitarbeiter?"), chip("Benutzerverwaltung", "Öffne die Benutzerverwaltung")] };
+  if (hat("\\b(?:benutzer|konto|zugang|account|benutzerkonto)\\b") && hat("\\b(?:anlegen|erstellen|einrichten|neu\\w*|leg\\w*|erstell\\w*|mach\\w*)\\b") && !hat("^(?:wer|wie|wann|was|welche\\w*|gibt|hat|ist)\\b") && !hat("\\b(?:sperr\\w*|öffn\\w*|lösch\\w*|kunden?|bank\\w*)\\b")) return { kopf: "Ein neues Konto lege ich nicht selbst an. Das machst du in der Benutzerverwaltung, dort geht auch die Einladung raus. Es ist nichts geändert.", frage: null, chips: [chip("Benutzerverwaltung öffnen", "Öffne die Benutzerverwaltung")] };
+  { const m = R("^(?:kann|darf|sieht|können|dürfen)\\s+(?:(?:ein|eine|der|die|bei\\s+uns)\\s+)*(teamleiter|mitarbeiter|einsatzleiter|sipo|sakra|fuhrpark|verwaltung|lohnbuchhaltung|materialwirtschaft|statistiker|projektmanager)\\b.*?\\b(\\p{L}+)(?:\\s+(?:sehen|sehn|einsehen|lesen|ändern|öffnen))?$").exec(t); if (m && hat("\\b(?:sehen|sehn|einsehen|lesen|ändern|öffnen|sieht)\\b")) return hat("(?:lohn|löhne|stundens(?:a|ä)tz\\p{L}*|gehalt|gehälter|stundenlöhne)") ? "Wer darf Löhne sehen?" : `Was darf ein ${gross(m[1].toLowerCase())}?`; }
+  { const m = R("^(?:schick|send|mach|schreib)\\p{L}*\\s+(?:mal\\s+|ma\\s+|bitte\\s+)*(?:eine?\\s+|ne\\s+)?(?:rundmail|rundschreiben|nachricht|mitteilung|info)\\s+an\\s+alle[\\s,:]+(?:dass\\s+)?(.{4,})$").exec(t); if (m) return `Schick allen eine Nachricht: ${gross(m[1])}`; }
   if (wer && hat("^was\\s+(?:darf|kann)\\b.*\\b(?:sehen|sehn|machen|ändern|öffnen|lesen)$")) return `Welche Rechte hat ${wer}?`;
   if (hat("^(?:wer|ob\\s+wer)\\b.*\\bnicht\\s+(?:rin|rein|einloggen|anmelden|hinein)\\b") || hat("^wer\\b.*\\b(?:ausgesperrt|abgeschaltet)\\b")) return "Welche Zugänge sind gesperrt?";
   if (hat("\\b(?:alte\\w*|veraltete\\w*|neue\\w*|aktuelle\\w*|welche)\\s+(?:app-?)?version\\b") && hat("\\b(?:wer|jemand|handy|telefon|gerät\\w*|app)\\b")) return { kopf: "Welche Version auf welchem Telefon läuft, steht nicht in der App." };
