@@ -69,7 +69,7 @@ const tauschAntwortLesen = (ja) => async (o) => {
 };
 
 const FRAGE = /\?|^(?:wann|wo|wer|wie|was|warum|kann\s+ich|darf\s+ich|muss\s+ich|soll\s+ich)\b/iu;
-const ANDERES = /\b(?:urlaub|krank(?!enhaus)\S*|vorschuss|tausch\S*|später|spaeter|pünktlich|früher|länger|mitfahr\S*|fahre?n?|auto|tank\S*|material|lesen|sehen|öffnen|finden|verstehen|nicht\s+mehr\s+krank)\b/iu;
+const ANDERES = /(?:\b|\B(?=[äöüÄÖÜ]))(?:urlaub|krank(?!enhaus)\S*|vorschuss|tausch\S*|später|spaeter|pünktlich|früher|länger|mitfahr\S*|fahre?n?|auto|tank\S*|material|lesen|sehen|öffnen|finden|verstehen|nicht\s+mehr\s+krank)\b/iu;
 const KOMMEN = "(?:kommen|arbeiten|antreten|da\\s+sein|dabei\\s+sein|erscheinen|zur\\s+(?:arbeit|schicht))";
 const vor = (s) => kahl(s).replace(/(?::\s|,\s|\b(?:weil|wegen|denn)\b).*$/iu, "");
 const ABSAGE = new RegExp(`^(?:ich\\s+)?(?:kann|schaffe?|schaff)\\b.*\\bnicht\\b(?:.*\\b${KOMMEN})?$|^ich\\s+komme\\b.*\\bnicht$|^ich\\s+(?:sage?|muss|möchte|will)\\b.*\\babsagen$|^ich\\s+sage?\\b.*\\bab$|^(?:ich\\s+)?lehne?\\b.*\\b(?:schicht|dienst)\\b.*\\bab$|^(?:sag|lehn)\\S*\\b.*\\b(?:schicht|dienst)\\b.*\\bab$`, "iu");

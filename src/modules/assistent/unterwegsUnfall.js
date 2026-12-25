@@ -16,7 +16,7 @@ const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verke
 
 // Z0 24.12 (examen, passage 2) : au téléphone « Kollege gefallen hier, Bein tut weh, sag schnell dem Chef » était pris pour un ordre inconnu. Un blessé passe avant tout ordre ; « Mir gefallen die Pläne » et « Ich bin krank » n'en sont pas.
 const WER = /\b(?:kolleg\p{L}*|jemand|einer|eine|mann|frau|person|mitarbeiter\p{L}*|arbeiter\p{L}*|teamleiter\p{L}*|chef|er|sie|ich|bin)\b/iu;
-const STURZ = /\b(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt|verletzt|schwerverletzt|verunglückt)\b/iu;
+const STURZ = /(?:\b|\B(?=[äöüÄÖÜ]))(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt|verletzt|schwerverletzt|verunglückt)\b/iu;
 const KOERPER = /\b(?:arm|bein|fuß|fuss|hand|finger|kopf|knie|rücken|schulter|rippe\p{L}*|nase|auge)\b.*\b(?:gebrochen|blutet|eingeklemmt|gequetscht|abgetrennt)\b|\b(?:blutet|verblutet)\b|\bstrom\s*schlag\b|\b(?:kriegt|bekommt)\s+(?:keine|kaum)\s+luft\b/iu;
 const KEIN_NOTFALL = /\b(?:mir|uns|dir|euch|ihm|ihr)\b.*\bgefallen\b|\bgefallen\s+(?:tun|mir|uns|dir)\b|\b(?:einen|den|nen)\s+gefallen\b|\b(?:krank\p{L}*|gestern|letzte\p{L}*|vorgestern|arzt|preis\p{L}*|ausgefallen)\b/iu;
 /** « Der Kollege ist verletzt » : auch ohne Sturz und ohne Körperteil (A5, 25.12. : in der App der Mitarbeiter wurde daraus nur « Problem auf der Baustelle »). */

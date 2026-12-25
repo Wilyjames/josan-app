@@ -23,7 +23,7 @@ const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|ci
 const ORT_VOR = new Set(["in", "auf", "bei", "nach", "aus", "von", "zu", "richtung"]);
 
 /** « Wer hat am Sonntag … ? » : la phrase devenue ⇢question garde son passé, sinon le dimanche serait le prochain (erkennen.js#VORBEI). */
-const GESTERN = /\b(?:war|waren|hatte|hatten|wurde|wurden)\b|\b(?:hat|haben|ist|sind)\b.*\b(?:gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|gewohnt|übergeben|verschickt)$/i, WOCHENTAG = /\bam (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende)\b/i;
+const GESTERN = /\b(?:war|waren|hatte|hatten|wurde|wurden)\b|\b(?:hat|haben|ist|sind)\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|gewohnt|übergeben|verschickt)$/i, WOCHENTAG = /\bam (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende)\b/i;
 /** Le mot entier de la maison que cette abréviation commence, ou null (aucun, ou plusieurs). */
 function ganz(kurz, namen) {
   const k = flach(kurz); if (k.length < 4) return null;

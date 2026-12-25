@@ -65,7 +65,7 @@ const BEISPIEL = Object.freeze({ abgelehnt: (n, w) => `Lehne ${w} von ${n} ab: z
 
 /** S2 25.12.2026 : « alle mit einem Tag », « alle bis zu drei Tagen » : nur diese. Vorher ging der Zusatz verloren und der Antrag über fünf Tage wurde mitgenehmigt. → { passt(Tage), wort } oder `null`. */
 export function dauerIm(kopf) {
-  const Z = { ein: 1, eine: 1, einen: 1, einem: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7 }, m = /\b(?:(bis\s+zu|höchstens|maximal|unter|weniger\s+als|länger\s+als|mehr\s+als|über|ab|mindestens)\s+|(?:mit|nur|von|für|über|die)\s+(?:nur\s+)?)(eine[mn]?|ein|zwei|drei|vier|fünf|sechs|sieben|\d{1,2})\s+(?:einzelne[nr]?\s+)?tage?n?(?!\p{L})/iu.exec(kopf); if (!m) return null;
+  const Z = { ein: 1, eine: 1, einen: 1, einem: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7 }, m = /(?:\b|\B(?=[äöüÄÖÜ]))(?:(bis\s+zu|höchstens|maximal|unter|weniger\s+als|länger\s+als|mehr\s+als|über|ab|mindestens)\s+|(?:mit|nur|von|für|über|die)\s+(?:nur\s+)?)(eine[mn]?|ein|zwei|drei|vier|fünf|sechs|sieben|\d{1,2})\s+(?:einzelne[nr]?\s+)?tage?n?(?!\p{L})/iu.exec(kopf); if (!m) return null;
   const n = Z[klein(m[2])] || Number(m[2]), art = klein(m[1] || ""), t = `${n === 1 ? "einen Tag" : `${n} Tage`}`; return /^(?:bis|höch|max)/u.test(art) ? { passt: (x) => x <= n, wort: `höchstens ${t}` } : /^(?:unter|weniger)/u.test(art) ? { passt: (x) => x < n, wort: `weniger als ${t}` } : /^(?:länger|mehr|über)/u.test(art) ? { passt: (x) => x > n, wort: `mehr als ${t}` } : /^(?:ab|mind)/u.test(art) ? { passt: (x) => x >= n, wort: `mindestens ${t}` } : { passt: (x) => x === n, wort: `genau ${t}` };
 }
 const tageZahl = (a) => { const t = tage(a); return Math.round((Date.parse(`${txt(t.bis).slice(0, 10)}T12:00:00Z`) - Date.parse(`${txt(t.von).slice(0, 10)}T12:00:00Z`)) / 864e5) + 1; };
@@ -120,7 +120,7 @@ async function vorbereitenLesen(o) {
 
 /** Z0 24.12 (examen, passage 2) : « Dario raus morgen, er ist krank, nimm Cleo dafür » inscrivait la maladie pour Dario ET pour Cleo. Qui remplace n'est pas malade : ce bout de phrase sort de la lecture, et la carte dit que l'Ersatz n'est pas encore planifié. */
 const ERSATZ_TEIL = [/(?:^|[,;.]|\s(?:und|dann|also))\s*(?:(?:bitte|dann|also)\s+)*(?:nimm|nehmt?|setz\p{L}*|hol\p{L}*|plan\p{L}*|schick\p{L}*|frag\p{L}*)\s+[^,;.]*\b(?:dafür|stattdessen|ersatz|rein|ein|an seiner stelle|an ihrer stelle)(?![\p{L}])[^,;.]*/iu,
-  /(?:^|[,;.]|\s(?:und|dann))\s*(?:(?:dafür|stattdessen|als ersatz|ersatz(?:\s+ist)?|vertretung(?:\s+ist)?)\s+)[^,;.]+/iu, /(?:[,;.]|\s(?:und|dann|dafür))\s*[^,;.]*\b(?:springt|übernimmt|vertritt|ersetzt)(?![\p{L}])[^,;.]*/iu];
+  /(?:^|[,;.]|\s(?:und|dann))\s*(?:(?:dafür|stattdessen|als ersatz|ersatz(?:\s+ist)?|vertretung(?:\s+ist)?)\s+)[^,;.]+/iu, /(?:[,;.]|\s(?:und|dann|dafür))\s*[^,;.]*(?:\b|\B(?=[äöüÄÖÜ]))(?:springt|übernimmt|vertritt|ersetzt)(?![\p{L}])[^,;.]*/iu];
 function ersatzTrennen(kopf, welt) {
   for (const re of ERSATZ_TEIL) { const m = re.exec(kopf); if (!m) continue; const rest = `${kopf.slice(0, m.index)} ${kopf.slice(m.index + m[0].length)}`.replace(/\s+/gu, " ").trim(), e = personenImSatz(m[0], maVon(welt)).personen, da = personenImSatz(rest, maVon(welt)).personen; if (e.length && da.length) return { kopf: rest, ersatz: e.map((x) => x.name) }; }
   return { kopf, ersatz: [] };

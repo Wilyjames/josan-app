@@ -38,7 +38,7 @@ export const TAFEL = Object.freeze([
   ["ist-aendern", T.ANDERS, W("pausen?"), { zurueck: true, vorbei: true, nie: W("raus|weg|streich\\p{L}*|bis|passt|reicht|ruhezeit"), wenn: (w) => w.min || /\b(?:auf|statt|falsch|sondern|nur|nicht)\b/u.test(w.k) }, "Ändere die Pause von {wer} am {tag}: {min} Minuten", "Ändere die Pause von {wer} am {tag}: {zahl} Minuten"],
   ["ist-aendern", T.ANDERS, W("(?:schicht)?ende|feierabend|schluss|bis"), { zurueck: true, vorbei: true, nie: W("aufgabe|vertrag|urlaub|krank|miete|unterkunft|abfahrt|treffpunkt|termin") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: bis {uhrEnde} Uhr"],
   ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|bürostunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
-  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /\böffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
+  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /(?:\b|\B(?=[äöüÄÖÜ]))öffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
   ["lohn-freigeben", T.JA, W("lohn\\p{L}*|löhne|abrechnung\\p{L}*"), { nie: W("vorschuss|abschlie\\p{L}*|klärung\\p{L}*|bei\\s+denen|außer|wurden?|nicht") }, "Gib die Lohnabrechnung von {wer} frei", "Gib alle Löhne im {monat} frei"],
   ["monat-abschluss", T.FERTIG, W("lohn\\p{L}*|löhne|monat|abrechnung\\p{L}*"), { wenn: (w) => !w.wer }, "Schließ den {monat}"],
   ["lohnabrechnung-da", W("schick\\p{L}*|send\\p{L}*"), W("lohn(?:abrechnung|zettel|schein)\\p{L}*"), {}, "Schick {wer} die Lohnabrechnung[ für {monat}]"],
@@ -68,7 +68,7 @@ export const TAFEL = Object.freeze([
   // Unterkunft
   ["uk_vertrag_ende", W("kündig\\p{L}*|beend\\p{L}*"), W("(?:miet)?vertrag|haus|pension|hotel|wohnung|gasthof|ferienhaus"), { nie: W("aufenthalt|auszug") }, "Kündige den Vertrag von {haus} zum {tag}", "Kündige den Vertrag von {haus}"],
   ["uk_vertrag_bis", T.LANG, W("(?:miet)?vertrag"), { wenn: (w) => w.haus }, "Verlängere den Mietvertrag von {haus}[ bis {bisTag}]"],
-  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|\büberwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
+  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|(?:\b|\B(?=[äöüÄÖÜ]))überwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
   ["uk_auszug", W("auszieh\\p{L}*|ausziehn|auszug|aus(?:gezogen|checken)|zieht\\s+.*aus|abmeld\\p{L}*|(?:fährt|geht|zieht)\\s+.*(?:nach\\s+hause|heim)"), W("auszieh\\p{L}*|auszug|ausgezogen|auschecken|aus|unterkunft|zimmer|bett|pension|haus"), { wenn: (w, d) => d === "unterkunft" || /auszieh|auszug|ausgezogen|zieht\s.*\saus|zimmer|bett|unterkunft|pension/u.test(w.k) }, "{wer} zieht am {tag} aus", "Trag den Auszug von {wer} ein"],
   ["uk_verlaengern", T.LANG, W("unterkunft|zimmer|pension|bett|aufenthalt|hotel|wohnung|haus|bleib\\p{L}*"), { nie: W("vertrag|krank\\p{L}*|baustelle|schicht"), wenn: (w, d) => d === "unterkunft" || !/\bbleib/u.test(w.k) || w.haus }, "Verlängere die Unterkunft von {wer} bis {bisTag}"],
   ["uk_buchen", W("buch\\p{L}*|reservier\\p{L}*|brauch\\p{L}*|besorg\\p{L}*|such\\p{L}*"), W("unterkunft|zimmer|pension|bett|hotel|quartier|schlafplatz|übernachtung"), { nie: W("stornier\\p{L}*|kosten|umbuch\\p{L}*|bagger|dran|länger") }, "Buche eine Unterkunft für {leute} {wann}", "Buche eine Unterkunft für {leute}"],
@@ -145,7 +145,7 @@ export function fuellen(muster, w) {
   let fehlt = false; const ein = (t, muss) => { let leer = false; const r = t.replace(/\{(\p{L}[\p{L}\d]*)\}/gu, (_, n) => { const v = txt(w[n]); if (!v) leer = true; return v; }); if (leer && muss) fehlt = true; return leer && !muss ? "" : r; };
   const s = ein(muster.replace(/\[([^\]]+)\]/gu, (_, t) => ein(t, false)), true); return fehlt ? null : s.replace(/\s+/gu, " ").trim();
 }
-const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|\büberhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
+const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|(?:\b|\B(?=[äöüÄÖÜ]))überhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
 /** Ein « nein, … », das noch niemand aufgelöst hat : lieber fragen als das Falsche füllen. */
 const OFFENES_NEIN = /,\s*(?:ah\s+na|na|nein|noi|nee|ne|nö|quatsch|das\s+heißt)(?!\p{L})/iu;
 const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+(?:bitte\s+|mal\s+)*(?:an\s+)?(?:de[mnr]\s+|die\s+)?\p{L}+[^,:]*(?:[,:]|\bdass\b|\bob\b)/iu;

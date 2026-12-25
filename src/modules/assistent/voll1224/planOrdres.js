@@ -222,7 +222,7 @@ async function werFreiLesen(o) {
 }
 
 // ---- 8. in die Runde fragen --------------------------------------------------------------------
-const RUNDE = /^(?:bitte\s+)?(?:frag|hör|horch)\S*\s+(?:.*\b)?(?:rum|herum|alle|leute|jeden|runde|mitarbeiter|jungs|kollegen)\b.*\b(?:wer|ob)\b.*\b(?:arbeit\p{L}*|kann|könn\p{L}*|will|möchte|lust|zeit|einspring\p{L}*|übernehm\p{L}*|schicht)\b/iu;
+const RUNDE = /^(?:bitte\s+)?(?:frag|hör|horch)\S*\s+(?:.*\b)?(?:rum|herum|alle|leute|jeden|runde|mitarbeiter|jungs|kollegen)\b.*\b(?:wer|ob)\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:arbeit\p{L}*|kann|könn\p{L}*|will|möchte|lust|zeit|einspring\p{L}*|übernehm\p{L}*|schicht)\b/iu;
 const istRunde = (s) => (RUNDE.test(txt(s)) || ersatzFragen(txt(s))) && !/\bder\s+(?:abteilung|verwaltung)\b/iu.test(s);
 async function rundeLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const T = tage(o.satz, o.jetzt), fuer = leute(o.satz, o.welt).personen[0] || null, [ortS] = orte(o.satz, o.welt); if (!T || T.iso.length !== 1) return BRAUCHT_TAG(fuer ? `Frag alle, wer am Montag für ${fuer.name} einspringen kann` : "Frag alle, wer an Silvester nachts arbeiten will"); const [iso] = T.iso, t = wochenTag(weeks, iso);
