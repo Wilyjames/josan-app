@@ -9,4 +9,6 @@ export const aenderungSpur = {
   beantragt: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_aenderung_beantragt", ...ohneAktion(x) }),
   angenommen: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_aenderung_angenommen", ...ohneAktion(x) }),
   abgelehnt: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_aenderung_abgelehnt", ...ohneAktion(x) }),
+  /** A1 25.12 : la réponse aux jours proposés (datumVorschlag.js). */
+  datumBeantwortet: (x) => logEreignis({ domaene: "antraege", aktion: "urlaub_datum_beantwortet", ...ohneAktion(x) }),
 };

@@ -13,9 +13,9 @@
 import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; phrase de la maison pour ce meme nurLesen (dispoteam/komm/NeueGruppe.jsx l.58, komm/MaFaden.jsx l.48, chat/alleProfil.js l.42)
 import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 import { abwesenheitSatz, NOCH_AUF_TELEFON } from "../../ma-design/infoSatz.js";   // MA-3 23.12 : seit wann, was gilt bis dahin, ein Griff
-import { maGrundText } from "../maAntragListe.js"; import GespraechTerminMaZeile from "./GespraechTerminMaZeile.jsx"; import { gespraechTerminMaZeigen } from "../gespraechTermin.js";   // M9 C24 (30.11) : le Gesprächstermin du MA, sous antraege:gespraech_termin_ma_1130 (AUS : rien)
+import MaDatumVorschlag from "./MaDatumVorschlag.jsx"; import { maGrundText } from "../maAntragListe.js"; import GespraechTerminMaZeile from "./GespraechTerminMaZeile.jsx"; import { gespraechTerminMaZeigen } from "../gespraechTermin.js";   // M9 C24 (30.11) : le Gesprächstermin du MA, sous antraege:gespraech_termin_ma_1130 (AUS : rien)
 
-export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = null }) {
+export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = null, name = "", maId = null }) {
   if (!antrag) return null;
   const grund = maGrundText(antrag);
   const rueckfrage = antrag.status === "rueckfrage";
@@ -27,7 +27,7 @@ export default function MaAntragAktionen({ antrag, nurLesen = false, zumChat = n
       {info && info.text && <div className="hint" data-anker="ma-antrag-info"><WartetAufNetz schluessel="state:antraege" id={antrag.id} klasse="" wort={NOCH_AUF_TELEFON}>{tt(info.text)}</WartetAufNetz></div>}
       {fragen && <button type="button" className="btn-ghost sm" data-anker="ma-antrag-nachfragen" onClick={() => zumChat(antrag)}>💬 {tt("Nachfragen")}</button>}
       {grund && <div className="hint" data-anker="ma-antrag-grund">
-        <b>{tt(rueckfrage ? "Rückfrage" : "Begründung")}:</b> {grund}</div>}<GespraechTerminMaZeile antrag={antrag} nurLesen={nurLesen} />
+        <b>{tt(rueckfrage ? "Rückfrage" : "Begründung")}:</b> {grund}</div>}<MaDatumVorschlag key={antrag.id + antrag.status} antrag={antrag} name={name} maId={maId} nurLesen={nurLesen} /><GespraechTerminMaZeile antrag={antrag} nurLesen={nurLesen} />
       {rueckfrage && zumChat && <button type="button" className="btn-ghost sm" data-anker="ma-antrag-antworten" title={nurLesen ? tt("In der Ansicht nur lesen") : ""}
         disabled={nurLesen} onClick={() => zumChat(antrag)}>💬 {tt("Antworten")}</button>}
     </div>
