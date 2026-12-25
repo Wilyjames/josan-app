@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (zweite Prüfung von Z0, 960 Sätze, 318 daneben) — WAS GEMEINT IST, WENN KEIN BEFEHL VORN STEHT. « bruno fährt kombi 4 ab montag », « bus fünfe is fertig », « elif ab januar 18,75 »,
 // « frist nummer 12 eine woche weiter » : der Satz wird zu dem Auftrag, den ein Geste schon liest. Hier entscheidet und schreibt niemand : Rechte, Prüfungen, Karte und Ja bleiben beim Geste.
 // Eine Regel greift nur, wenn sie ALLES hat (Person, Sache, Wert) ; sonst bleibt der Satz, wie er war (« ok, aber erst ab dienstag » ist keine ganze Genehmigung). Für alle Profile dieselben Regeln. PUR.
-import { txt, klein, maVon, orteImSatz, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { MEHR, VORNE, frageKlar } from "./klartextMehr1225.js"; import { txt, klein, maVon, orteIm, orteImSatz, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort, wagenKlar } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const D = "\\d{2}\\.\\d{2}\\.\\d{4}", WT = "(?:heute|übermorgen|morgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", W = "(?:Kastenwagen|Kleinwagen|Kombi|Bus) \\d{1,2}|XX-?UE \\d+|[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} \\d{1,4}", G = "\\d+(?:[.,]\\d+)?";
 const de = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`, FRAGT = /\?\s*$|^(?:wer|wen|wem|was|welche\S*|wie|wieviel\S*|wo|wohin|wann|warum|wieso|ob|gibt|zeig\S*|nenn\S*|liste|öffne)(?![\p{L}])/iu;
@@ -125,7 +125,7 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
   return klein(s) === klein(q) ? null : s;
 }
 /** Der Satz als klarer Auftrag, oder `null`. */
-export function klartext(roh, { welt = null, jetzt = new Date(), kontext = null } = {}) {
+export function klartext(roh, { welt = null, jetzt = new Date(), kontext = null, ordre = null } = {}) {
   const q = txt(roh); if (!q || q.length > 260 || FRAGT.test(q) || !(kontext && kontext.drole) || /["„“]/u.test(q)) return null; const s0 = schriftdeutsch(q, jetzt).replace(/[.!]+$/u, "").replace(/(\d+)(\s+\p{L}+)?\s*,?\s+(?:oder|nee?|besser|lieber)\s+(?:mach|nimm|lieber|besser)\s+(\d+)/iu, "$3$2"), s = selbstKorrektur(s0, welt) || s0, heute = berlinTag(jetzt); if (FRAGT.test(s)) return null;
   const P = genannte(s, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0]), viele = genannte(s, maVon(welt)).some((l) => l.length > 1); if (viele) return null; const O = orteImSatz(s, welt);
   const w = (new RegExp(`\\b(?:${W})`, "u").exec(s) || [])[0] || null, d = [...s.matchAll(new RegExp(D, "gu"))].map((m) => m[0]), wt = [...s.matchAll(new RegExp(`(?:^|[\\s,])((?:letzten?\\s+|nächsten?\\s+)?(${WT}))(?![\\p{L}])`, "giu"))], tag = (m, zur) => { let iso = /gestern/iu.test(m[2]) ? null : tagLesen(klein(m[2]), jetzt); if (!iso && /gestern/iu.test(m[2])) iso = berlinTagPlus(heute, klein(m[2]) === "gestern" ? -1 : -2); while (iso && (zur || /letzte/iu.test(m[1])) && iso >= heute && !/^(?:heute)$/iu.test(m[2])) iso = berlinTagPlus(iso, -7); return iso ? de(iso) : null; };
@@ -133,6 +133,14 @@ export function klartext(roh, { welt = null, jetzt = new Date(), kontext = null 
   const x = { s, P, O, Oroh, w, d, heute, drole: kontext.drole, vorn: (n) => new RegExp(`^(?:und\\s+|also\\s+|ach\\s+|na\\s+)?(?:de[rmn]\\s+|die\\s+|da\\s+)?${vor(n)}(?![\\p{L}])`, "iu").test(s), Proh: P.length === 1 ? new RegExp(`(?:\\b(?:de[rmn]|die|da)\\s+)?(?:${P[0].replace(/\s+/gu, "\\s+")}|${vor(P[0])})(?![\\p{L}])`, "iu") : null,
     tag: d[0] || (wt[0] && tag(wt[0])) || null, erster: d[0] || (wt[0] && tag(wt[0])) || null, letzterTag: d.at(-1) || (wt.length ? tag(wt.at(-1)) : null), vergangen: d[0] || (wt[0] && tag(wt[0], true)) || null, kannBedarf: true,
     menge: () => { const m = /(?:^|\s)(\d+)\s+(?:stück\s+|neue\s+)?(\p{L}{4,})/u.exec(s); return m && darfMaterial.test(m[2]) ? [m[1], gross(m[2])] : null; } };
-  for (const [re, tun] of R) { if (!re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
+  x.rest = rest; x.orte = [...new Set(orteIm(welt))].filter((o) => new RegExp(`(?:^|[^\\p{L}])${o.split(/[\s-]+/u)[0].replace(/[^\p{L}\p{N}]/gu, "")}(?![\\p{L}])`, "iu").test(s)); const hoch = !!ordre && klein(mundart(q)) === klein(q) && !!ordre(q); for (const [re, tun] of hoch ? R : [...VORNE, ...R, ...MEHR]) {   // S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist
+    if (!re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
   return null;
+}
+/** S5 25.12 : eine Frage in Mundart oder um die Sache herum → die Frage, die Wily kennt (klartextMehr1225.js) ; `null` : sie bleibt. `kennt(satz)` : der Faktenraum kennt sie. */
+export function frageText(roh, { welt = null, jetzt = new Date(), kontext = null, kennt = null, ordre = null } = {}) {
+  const q = txt(roh); if (!q || q.length > 260 || !(kontext && kontext.drole) || /["„“]|:\s/u.test(q)) return null; const s = wagenKlar(mundart(q)).replace(/^.{0,40}?(?:\.{2,}|…)\s*(?=\p{L})/u, "").replace(/^(?:sag\s+mal|hör(?:ens|en\s+sie)?(?:\s+mal)?|ach|och|du|ey|hey|mei|warte)\s*,?\s+/iu, "");
+  if (!(FRAGT.test(s) || /^(?:kannst\s+du|gibt|hat|haben|ist|sind|darf|wieviel\S*)(?![\p{L}])|,\s*(?:wo|wer|was|wie|ob|stimmt)\s/iu.test(s)) || (ordre && ordre(q))) return null; const P = genannte(s, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0]), O = orteImSatz(s, welt), w = (new RegExp(`\\b(?:${W})`, "u").exec(s) || [])[0] || null;
+  const heute = berlinTag(jetzt), T = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], vt = /(?:^|\s)(gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\p{L}])/iu.exec(s); let vorbei = null; if (vt) for (let i = 1; i < 8 && !vorbei; i += 1) { const t = berlinTagPlus(heute, -i); if (/gestern/iu.test(vt[1]) || new Date(`${t}T12:00:00Z`).getUTCDay() === T.indexOf(vt[1].toLowerCase())) vorbei = de(t); }
+  const f = frageKlar({ s, P, O, w, heute, vorbei, drole: kontext.drole }); if (f) return klein(f) === klein(q) ? null : f; const m = s.replace(/^\p{Ll}/u, (c) => c.toUpperCase()); return klein(m) !== klein(q) && typeof kennt === "function" && !kennt(q) && kennt(m) ? m : null;
 }

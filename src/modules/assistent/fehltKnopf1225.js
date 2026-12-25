@@ -23,7 +23,7 @@ const ART = [
   ["betrag", /\bwie viel brauchst du\b|\bwelcher betrag\b/iu], ["monat", /\bwelcher monat\b|\bbraucht\b[^.]*\bden (?:ersten )?monat\b/iu],
   ["person", /\bfür wen\b|\bwer fehlt\b|\bwen soll\b|\bbraucht\b[^.]*\b(?:die|eine|genau eine) person(?:en)?\b|\bes fehlt ein name\b/iu],
   ["ort", /\b(?:auf|für) welche baustelle\b|\bbraucht\b[^.]*\bbaustelle\b/iu],
-  ["liste", /\bwelche[rns]?\b[^?]*\?|\bbraucht\b/iu],
+  ["grund", /\bwarum möchtest du tauschen\b|\bwas stimmt nicht\b/iu], ["liste", /\bwelche[rns]?\b[^?]*\?|\bbraucht\b/iu],
 ];
 export const fehlArt = (halt) => { const k = kernVon(halt); if (!k) return null; if (/von wann bis wann(?! hast du)/iu.test(k) && !/deine zeit/iu.test(k)) return "zeitraum"; return (ART.find(([, re]) => re.test(k)) || [null])[0]; };
 
@@ -40,11 +40,13 @@ function wochenVon(satz, heute) {
   for (let i = 0; i < 4; i += 1) { const von = berlinTagPlus(t, i * 7), bis = berlinTagPlus(von, 4); l.push([`${m < 0 && i === 0 ? "Nächste Woche, " : ""}${datum(von).slice(0, 6)} bis ${datum(bis).slice(0, 6)}`, `vom ${datum(von)} bis ${datum(bis)}`]); }
   return l;
 }
+/** Wer kein Büro ist, kennt nur seine eigenen Wochen : zuerst, wer dort mit ihm steht. */
+function kollegen(welt) { const M = welt && welt.ma; if (!M || !Array.isArray(M.stamm)) return []; const ich = klein(M.name), da = (M.weeks || []).flatMap((w) => (w && w.blocks) || []).map((b) => klein(JSON.stringify((b && b.pers) || []))).filter((s) => ich && s.includes(ich)).join(" "); return M.stamm.map((m) => txt(m && m.name)).filter((n) => n && klein(n) !== ich).sort((a, b) => da.includes(klein(b)) - da.includes(klein(a))); }
 /** Die Werte dieser Art : [Text des Knopfs, [Sätze zum Probieren, der beste zuerst]]. */
 export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {}) {
   const heute = berlinTag(jetzt), W = woerterDerWelt(welt) || {}, ein = (w) => hinein(satz, w), namen = (l) => (l || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter(Boolean), liste = inListe(b);
   const ding = (v) => { const m = /(?:^|\s)(?:rechnung|aufgabe|unterkunft|wohnung|haus|baustelle|projekt|fahrzeug|auto|beleg)(?![\p{L}])/iu.exec(satz); return [ein(v), ...(m ? [`${satz.slice(0, m.index + m[0].length)} ${v}${satz.slice(m.index + m[0].length)}`] : []), ein(`: ${v}`).replace(/\s+:/u, ":"), ein(`für ${v}`), ein(`von ${v}`)]; };
-  if (art === "tag") return tageVor(heute).map(([t, w, iso]) => [t, [ein(w), ein(`am ${datum(iso)}`), ein(`ab ${datum(iso)}`)]]);
+  if (art === "tag") return tageVor(heute).filter(([, , iso]) => wt(iso) !== 0 || !/werkstatt|tüv/iu.test(satz)).map(([t, w, iso]) => [t, [ein(w), ein(`am ${datum(iso)}`), ein(`ab ${datum(iso)}`)]]);
   if (art === "tagVorbei") return [["Heute", heute], ["Gestern", berlinTagPlus(heute, -1)], ...[2, 3, 4].map((n) => { const t = berlinTagPlus(heute, -n); return [`${WOCHENTAG[wt(t)]}, ${anzeigeTag(t).replace(/\.\d{4}$/u, ".")}`, t]; })].map(([t, iso]) => [t, [ein(`am ${datum(iso)}`), satz.replace(/\bstunden\b/iu, (x) => `${x} vom ${datum(iso)}`)]]);
   if (art === "zeitraum") return wochenVon(satz, heute).map(([t, w]) => [t, [ein(w), satz.replace(new RegExp(`\\s+(?:im\\s+|in\\s+)?(?:${MONATE.join("|")})(?![\\p{L}])`, "iu"), "") + ` ${w}`]]);
   if (art === "betrag") return [100, 200, 300, 500].map((n) => [`${n} €`, [ein(`von ${n} Euro`), ein(`${n} Euro`)]]);
@@ -55,7 +57,8 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
     const plus = (min) => { const g = (+u[1] * 60 + +u[2] + min) % 1440; return `${String(Math.floor(g / 60)).padStart(2, "0")}:${String(g % 60).padStart(2, "0")}`; }, von = `${u[1]}:${u[2]}`;
     return [...new Set([...(n ? [plus(n * 60), plus(n * 60 + 30)] : []), ...(u[3] ? [u[3]] : n ? [] : [plus(480), plus(510), plus(600)])])].map((bis) => [`${von} bis ${bis}${bis === u[3] ? " (wie im Plan)" : ""}`, [`Melde meine Ist-Zeiten für ${d[0]}: ${von} bis ${bis}`]]);
   }
-  if (art === "person" || art === "mitWem") { const alle = namen(W.personen), da = [...new Set([...liste.filter((x) => alle.includes(x)), ...alle])]; return da.map((x) => [x, art === "mitWem" ? [ein(`mit ${x}`)] : [ein(x), ein(`für ${x}`), ein(`von ${x}`), `${x}: ${satz}`, `${x} fehlt heute`].slice(0, /fehlt|nicht da/iu.test(satz) ? 5 : 3)]); }
+  if (art === "person" || art === "mitWem") { const alle = namen(W.personen).length ? namen(W.personen) : kollegen(welt), da = [...new Set([...liste.filter((x) => !alle.length || alle.includes(x)), ...alle])]; return da.map((x) => [x, art === "mitWem" ? [ein(`mit ${x}`)] : [ein(x), ein(`für ${x}`), ein(`von ${x}`), `${x}: ${satz}`, `${x} fehlt heute`].slice(0, /fehlt|nicht da/iu.test(satz) ? 5 : 3)]); }
+  if (art === "grund") return (/\bstunden\b/iu.test(satz) ? ["Zu wenig Stunden", "Das Ende stimmt nicht", "Die Pause stimmt nicht"] : ["Arzttermin", "Familie", "Termin beim Amt"]).map((x) => [x, [`${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${x}`]]);
   if (art === "ort") return [...new Set([...liste, ...namen(W.baustellen)])].map((x) => [x, [ein(`in ${x}`), ein(`nach ${x}`), ein(`für ${x}`), ein(`auf ${x}`)]]);
   return liste.map((x) => [x, ding(x)]);
 }
