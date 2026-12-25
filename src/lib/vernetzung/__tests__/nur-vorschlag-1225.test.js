@@ -9,7 +9,8 @@ import { gesteRegistrieren, _bancGestenLeeren } from "../gesten.js";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 
 const PLAN = "D5.fuhrpark.fahrzeugVorschlagUebernehmen", ANDER = "D5.koordination.anfrageAlsAufgabe", AN = { "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an" };
-const liste = (datei, f) => { const s = fs.readFileSync(`supabase/migrations/${datei}.sql`, "utf8"), i = s.indexOf(`function public.${f}`), a = s.indexOf("array[", i); return [...s.slice(a, s.indexOf("]),", a)).matchAll(/'([^']+)'/g)].map((m) => m[1]); };
+/** Die jüngste Migration, die diese Liste setzt : ändert der Server sie, wird dieser Versuch rot. */
+const liste = (f) => { const D = "supabase/migrations/", kopf = `create or replace function public.${f}(`, s = fs.readdirSync(D).filter((n) => n >= "20261224019800" && n.endsWith(".sql")).sort().map((n) => fs.readFileSync(D + n, "utf8")).filter((t) => t.includes(kopf)).at(-1), i = s.indexOf(kopf), a = s.indexOf("array[", i); return [...s.slice(a, s.indexOf("]),", a)).matchAll(/'([^']+)'/g)].map((m) => m[1]); };
 const konfigSetzen = (k) => schalterLeserSetzen(() => k);
 let darf = true, getan = 0;
 const geste = (id, ablauf) => gesteRegistrieren({ id, ablauf, schritt: "x.y", text: "Übung", darf: () => darf, entwurf: () => ({ a: "1" }), ausfuehren: async () => { getan += 1; return {}; }, rueckgaengig: async () => {} });
@@ -18,7 +19,7 @@ afterEach(() => { konfigSetzen({}); vernetzungLeserKarteSetzen(null); _bancGeste
 
 describe("planung:nur_einsatzleitung_1225 in der App", () => {
   it("die Listen sind die des Servers", () => {
-    expect([...PLANUNG]).toEqual(liste("20261224019800_planung_nur_einsatzleitung_1225", "zwilling_planung_ablauf")); expect([...NEBENAN]).toEqual(liste("20261224019900_planung_lohn_nebenan_1225", "zwilling_nebenan_ablauf"));
+    expect([...PLANUNG]).toEqual(liste("zwilling_planung_ablauf")); expect([...NEBENAN]).toEqual(liste("zwilling_nebenan_ablauf"));
   });
   it("Stufe des Bereichs 4 : Planung und Lohn höchstens 3, eine Frage der Koordination bleibt 4 ; Schlüssel aus : wie gestern", () => {
     const q = () => vernetzungQuellen({ domaenen: { plan: 4, res: 5 }, lohnWirkung: true, standard: 4 });
