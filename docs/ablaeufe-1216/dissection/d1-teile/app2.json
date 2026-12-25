@@ -2778,7 +2778,7 @@
    "id": "app.josanVorschlagSpaeter",
    "appels": [
     "src/legacy/App.jsx:6140",
-    "src/legacy/App.jsx:6160"
+    "src/legacy/App.jsx:6173"
    ],
    "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)"
   },
