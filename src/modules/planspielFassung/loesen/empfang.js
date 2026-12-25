@@ -17,7 +17,8 @@ import { relaisLesen, relaisSatz, schonMit } from "../../../lib/zwilling/loesen/
 import { mitGemeint } from "../../../lib/zwilling/loesen/meldung.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { beweisStand, beweisVon, beweisWeg, erledigtLegen, schluessel } from "../../../components/loesen/erledigt.js";
+import { stadtMerken } from "./stadtMerken.js";
+import { beweisStand, beweisVon, beweisWeg, erledigtLegen } from "../../../components/loesen/erledigt.js";
 import { dossierLesen } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
 import { planGelesen, planKeys } from "./planGelesen1225.js";
@@ -33,8 +34,7 @@ const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? 
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
 export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt, mappe = dossierLesen, vorab = tun === ausfuehren ? vorabLesen : null, geaendert = planGelesen } = {}) {
-  /** Was in der Stadt gedrückt wurde, steht auch bei Wily und in Smart an seiner Stelle, mit Beweis und « Rückgängig ». Die Stadt nennt dieselbe Sache manchmal anders (« absage » statt « person ») oder löst nur einen Teil : es zählt das Dossier in der Hand. → Stelle | "" */
-  const merken = (ursache, dinge, w, r) => { if (!dossier() || !r.getan.length) return ""; const d = mappe(w), da = new Set(d ? d.dinge.map((x) => x.id) : []), sein = dinge.every((x) => da.has(x.id)), art = sein ? d.art : ursache, ort = schluessel(art, dinge, w); beweisWeg(ort); erledigtLegen(ort, sein ? { ...r, stadt: { dossier: d.id, ursache: art, dinge } } : r); return ort; };
+  const merken = (ursache, dinge, w, r) => stadtMerken(ursache, dinge, w, r, { an: dossier, mappe });
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const GEZEIGT = new Map();   // ursache → les choses dont la page montre les boutons
   const GEHT = new Map();   // Ursache → was beim letzten Lesen gehen konnte, und ob die Seite « Vergessen » zeigen kann (gelernt.js)
@@ -86,7 +86,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     return antworten(nr, r, m, merken(ursache, dinge, w, r), gewaehlt, planKeys(dinge));
   }
   /** Ein Druck, der gewartet hat, ist jetzt gesendet : dieselbe Antwort, unter seiner Nummer. */
-  annehmen.gesendet = (id, r, sag) => antworten(id, r, (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr: id, ...x }));
+  annehmen.gesendet = (id, r, sag, ort = "") => antworten(id, r, (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr: id, ...x }), ort);
   return annehmen;
 }
 /** Écoute la page ; rend la fonction qui arrête. */
@@ -97,7 +97,7 @@ export function loesenAnschliessen({ fenster = window, annehmen = empfangNeu() }
     const sag = (m) => { try { an.postMessage(harmlos(m), fenster.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } };
     letzte = sag; Promise.resolve(annehmen(d, sag)).catch((err) => { console.warn("[zwilling-loesen]", err && err.message); sag({ kanal: KANAL, v: VERSION, art: "loesung-stand", nr: txt(d.nr), ok: false, getan: [], nicht: [], text: "Das hat nicht geklappt. Bitte noch einmal versuchen.", namen: [], zurueck: false }); });
   };
-  const da = (e) => { const x = e.detail; if (letzte && x && x.r && annehmen.gesendet) Promise.resolve(annehmen.gesendet(x.id, x.r, letzte)).catch((err) => console.warn("[zwilling-loesen]", err && err.message)); };
+  const da = (e) => { const x = e.detail; if (letzte && x && x.r && annehmen.gesendet) Promise.resolve(annehmen.gesendet(x.id, x.r, letzte, x.ort)).catch((err) => console.warn("[zwilling-loesen]", err && err.message)); };
   fenster.addEventListener("message", hoeren); fenster.addEventListener(LOESEN_DA, da); try { if (sp) sp.setItem(AN_MARKE, "1"); } catch { /* rien */ }
   return () => { fenster.removeEventListener("message", hoeren); fenster.removeEventListener(LOESEN_DA, da); try { if (sp) sp.removeItem(AN_MARKE); } catch { /* rien */ } };
 }
