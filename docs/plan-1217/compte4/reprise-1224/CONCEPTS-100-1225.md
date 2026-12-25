@@ -41,3 +41,6 @@ Chacun remplit ici sa ligne : FINI + preuve (sha, essai, image), ou MANQUE + quo
 - **Concept 1 n° 7 : MANQUE** « Prévu / réel » (SMART-4). « Das habe ich gelernt » se lit et s'efface (V9).
 - **Concept 2 n° 9 : MANQUE** la preuve en production et dans la ville directe. Le choix retenu, visible et effaçable marche dans l'app montée à 390 et 1440 (images `prets/images-zwilling-smart-3/lernt`).
 - **Concept 2 n° 10 : MANQUE** la pose de 017800 et la preuve en production et dans la ville. Dans l'app montée, 1440 et 390 : réglé, le lendemain « Zuletzt gelöst », aussi chez une collègue, puis « Wieder offen » en tête avec son bouton. « Person eingeteilt · geprüft. Fahrt fehlt noch. » y est. La carte du dossier dans Wily ne le dit pas encore (SMART-1).
+
+### Concept 1 n° 1 · Fuhrpark, Kraftstoff, Material (A4, 08:15)
+MANQUE, table geste par geste dans ZWILLING-ECRAN-GESTE-1225.md. Fait : 7 gestes joués base relue (fa99e8bd736, à 1440 et 390, clair et sombre), les autres gestes qui touchent plan, stock ou véhicule ont la phrase dans l'app. Il manque : la pose et la relecture en production ; presser les gestes notés EXISTE ; la phrase dans la ville ; l'app du Mitarbeiter ; Vorschläge, Rückzahlung anfordern, Zuordnung aufheben, Teilbelege, Reparatur erledigt, ADAC, Versicherung speichern.
