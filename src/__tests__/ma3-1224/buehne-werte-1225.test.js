@@ -1,6 +1,6 @@
 // MA-3 · 25.12.2026 (Prüfstand von Z0, 88 Sätze in der gebauten App) : was gesagt wurde, steht auf der Karte. Alles erfunden.
 import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { lies, laden, firmaSetzen, karteFertig, KARTE } from "../wily-1224/_lies1225.js"; import { pfaelzisch } from "../../lib/assistent/pfaelzisch1225.js"; import { gehoertRichten } from "../../lib/assistent/gehoert1225.js"; import { istAngabe } from "../../modules/assistent/fehltKnopf1225.js";
+import { grundAus } from "../../modules/assistent/voll1224/ma4.js"; import { lies, laden, firmaSetzen, karteFertig, KARTE } from "../wily-1224/_lies1225.js"; import { pfaelzisch } from "../../lib/assistent/pfaelzisch1225.js"; import { gehoertRichten } from "../../lib/assistent/gehoert1225.js"; import { istAngabe, fehltKnoepfe } from "../../modules/assistent/fehltKnopf1225.js";
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" };
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each([
@@ -16,4 +16,10 @@ it("der Teamleiter nennt die Baustelle bei ihrem Wort ; fehlt sie, kommen Knöpf
 it("ein anderer ist krank : nie die Krankmeldung dessen, der spricht", () => {
   for (const s of ["Meld den Müller krank", "Melde bitte Max Muster ab morgen krank", "ich melde den müller krank", "der müller ist krank", "müller krank", "der fahrer ist krank", "einer von uns ist krank", "der sipo hat sich krank gemeldet"]) expect(lies(s, "mitarbeiter").ziel, s).not.toBe("g:ma_krank");
   for (const s of ["meld mich krank", "melde bitte mich krank", "krank melden", "bin total krank", "liege krank im bett", "erkältet und krank", "meld krank ab morgen", "Ich komm heut nicht, mich hat's richtig erwischt, bin krank"]) expect(lies(s, "mitarbeiter").ziel, s).toBe("g:ma_krank");
+});
+it("ein Tausch, den man annimmt oder ablehnt, ist kein neuer Tausch", () => { for (const s of ["Ich lehne den Tausch mit Bruno ab", "Ich nehme den Tausch mit Bruno an"]) expect(lies(s, "mitarbeiter").ziel, s).not.toBe("g:ma_tausch"); });
+it("ein Tag mit Schicht : der Knopf sagt sie ab, das Datum ist kein Grund", async () => {
+  const b = { blockiert: true, pruefungen: [{ art: "halt", text: "An diesem Tag hast du eine Schicht. Sag dafür: Ich kann nicht kommen, und den Grund dazu." }], entwurf: { zeilen: [["Schicht", "25.12.2026 · 07:00–15:00 · Musterstadt Gbf"]] } };
+  expect(await fehltKnoepfe(b, "Ich bin am Freitag nicht verfügbar", { lies: async () => null })).toEqual([{ text: "Diese Schicht absagen", frage: "Ich kann am 25.12. nicht kommen" }]);
+  expect(grundAus("Ich lehne die Schicht am 4.1. ab")).toBe(""); expect(grundAus("Ich kann am 4.1. nicht kommen")).toBe(""); expect(grundAus("Ich kann am 4.1. nicht kommen. Mein Kind ist krank")).toBe("Mein Kind ist krank");
 });

@@ -93,6 +93,7 @@ function weiter(alt, neu, art, wert = "") {
 /** `lies(satz)` liest wie der Schirm. → [{ text, frage }], höchstens vier ; leer : die Karte bleibt, wie sie ist. */
 export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = new Date() } = {}) {
   if (!befehl || !(befehl.blockiert || ohneAuftrag(befehl)) || befehl.antwort || befehl.zusammen || (befehl.buero && befehl.buero.fremd) || (befehl.pruefungen || []).some((p) => p && p.fertig) || typeof lies !== "function") return [];
+  const schicht = /An diesem Tag hast du eine Schicht/u.test(haltText(befehl)) ? /(\d{1,2})\.(\d{1,2})\./u.exec(txt((zeilenVon(befehl).find(([k]) => k === "Schicht") || [])[1])) : null; if (schicht) return [{ text: "Diese Schicht absagen", frage: `Ich kann am ${schicht[1]}.${schicht[2]}. nicht kommen` }];   // MA-3 25.12 : die Karte fragt danach den Grund
   const steht = (re) => zeilenVon(befehl).some(([k, w]) => re.test(txt(k)) && !/^fehl(?:t|en)$|^nicht genannt$/iu.test(txt(w))), GEFUNDEN = { person: /^(?:Person|Personen|Bekommt)$/u, ort: /^(?:Baustelle|Auftrag|Projekt)$/u, fahrzeug: /^Fahrzeug$/u, kunde: /^Kunde$/u, zeitraum: /^Zeitraum$/u, tag: /^Tag$/u };
   for (const art of new Set([fehlArt(haltText(befehl)), ...arten(kernVon(haltText(befehl)))].filter(Boolean))) {
     if (/\bbraucht\b/iu.test(haltText(befehl)) && GEFUNDEN[art] && steht(GEFUNDEN[art])) continue;   // das steht schon auf der Karte : nach dem Nächsten fragen

@@ -46,7 +46,7 @@ export async function nachrichtLesen(o) {
 // ---- 4. une demande libre : au Teamleiter --------------------------------------------------------
 const DING = "handschuh\\S*|arbeitshose\\S*|hose\\S*|jacke\\S*|warnweste\\S*|weste\\S*|schuhe?|sicherheitsschuh\\S*|arbeitsschuh\\S*|stiefel|helm\\S*|brille|schutzbrille|gehörschutz|arbeitskleidung|schutzkleidung|schutzausrüstung|lampe\\S*|helmlampe|gurt\\S*|auffanggurt|kleidung|regenjacke|shirts?|t-shirts?|mütze|ausweis";
 async function anliegenLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^(?:mein\s+anliegen:\s+)+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^(?:(?:mein\s+anliegen|schreib\s+der\s+disposition):\s+)+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
   return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
