@@ -18,7 +18,7 @@ describe("Unterkunft-Zentrale · Bereiche", () => {
   it("chaque bouton porte le data-gruppe de son Bereich", () => {
     for (const s of SEGS) expect(src.includes(`seg === "${s}" ? "on" : ""} data-gruppe="${bereichVonSeg(UK_BEREICHE, s)}"`), s).toBe(true);
   });
-  it("la feuille cache par Bereich", () => {
-    for (const b of UK_BEREICHE) expect(sheet.includes(`.uk-bereich[data-uk-gruppe="${b.id}"]`), b.id).toBe(true);
+  it("Chef, 25.12. : jeder Schirm ist wieder ein sichtbarer Reiter unter der Leiste, keine Regel versteckt einen (die Regel vom 03.11. ist weg)", () => {
+    expect(sheet).not.toMatch(/data-uk-gruppe="[^{]*\{[^}]*display:none/);
   });
 });

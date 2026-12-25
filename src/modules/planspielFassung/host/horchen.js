@@ -6,6 +6,8 @@
 //      elle-même y écrire : sans cette pause, un passage réveillerait le suivant ;
 //   ③ toute autre table ne sonne jamais. Aucun abonnement inutile n'est ouvert : elle est relue toutes les 5 min (STUMM_MS), tout toutes les 30 min.
 //   ④ l'app a relu un plan elle-même et l'a trouvé changé (« josan:plan-gelesen », zwillingFolgen/inzwischen.js) : ces clés sonnent tout de suite, même si la base n'a rien dit.
+//   ⑤ une personne vient d'enregistrer un réglage depuis la ville (« josan:einstellung-gespeichert », regeln/EinstellenEmpfang.jsx) : les tables des réglages sonnent tout de suite.
+//      Sans cela : 30 s pour une Frist, 5 min pour l'autonomie ou un objectif de profil, dont la base n'annonce rien (JUMEAU-1, 25.12.2026).
 //  Le canal coupé : tout, chaque minute ; son retour, ou celui du réseau : tout, une fois. Un message perdu pendant une coupure n'est jamais rejoué.
 // ============================================================
 import { trifft } from '../direkt/lauf.js'
@@ -20,6 +22,9 @@ export const KANAL = 'app_state_rt', ANLAUF_MS = 10000
 /** Les tables dont une écriture part en signal sur « zwilling » (migrations 20261213730500, 20261216100000). */
 export const ZWILLING_TABELLEN = Object.freeze(['zwilling_fakten', 'zwilling_katalog', 'zwilling_regler_soll', 'zwilling_soll', 'zwilling_frist', 'zwilling_profil_traeger', 'zwilling_vertretung'])
 export const ALLES = '*'
+export const EINGESTELLT = 'josan:einstellung-gespeichert'
+/** Les tables où vivent les réglages ; aucune autre n'est relue pour un réglage. */
+export const istEinstellung = (t) => /^(zwilling_|netz_|app_config$)/.test(t) && t !== 'zwilling_fakten'
 /** Un Teil qui dépend de l'heure le déclare ainsi : relu chaque minute. */
 export const UHR = 'uhr'
 
@@ -64,6 +69,7 @@ export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null,
   const hoer = (z, typ, f) => { if (!z || !z.addEventListener) return; z.addEventListener(typ, f); weg.push(() => z.removeEventListener(typ, f)) }
   hoer(fenster, 'online', () => { klingel(ALLES, 0); melden() }); hoer(fenster, 'offline', melden)
   hoer(fenster, 'josan:plan-gelesen', (e) => { for (const k of (e && e.detail && e.detail.keys) || []) for (const n of namenAus({ key: String(k) })) if (teil.schluessel.some((x) => trifft(x, n))) klingel(n, 0) })
+  hoer(fenster, EINGESTELLT, () => { for (const t of [...teil.zwilling, ...teil.stumm]) if (istEinstellung(t)) klingel(t, 0) })
   hoer(dok, 'visibilitychange', () => { if (sichtbar() && offen.size) { if (timer !== null) abbrechen(timer); timer = planen(leeren, 0) } })
   netzTimer = planen(netz, NETZ_MS); pruefen()
 

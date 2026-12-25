@@ -133,7 +133,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       if (breite < 600) expect(await page.evaluate(() => Math.min(...[...document.querySelectorAll("[data-plan-wahl]")].map((b) => b.getBoundingClientRect().height))), "au doigt : 44 px").toBeGreaterThanOrEqual(44);
       expect(m.voll, "aucun bouton plein avant le choix").toBe(0);
       expect(m.kosten, "chefin : la ligne Kosten sur chaque plan").toBe(3);
-      expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]*\u00a0km in der Woche · weiteste \d+\u00a0km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
+      expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]*\u00a0km in der Woche weiteste \d+\u00a0km/.test([...d.childNodes].map((x) => x.textContent).join(" ")))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
       const anders = await page.evaluate(() => [...document.querySelectorAll("[data-unterschied]")].filter((e) => e.getClientRects().length).map((e) => e.textContent));
       expect(anders.length, "chaque plan dit SA différence").toBe(3); expect(new Set(anders).size).toBe(3);
       expect(anders.slice(1).every((x) => /^Anders als Plan [AB]: /.test(x)), anders.join(" / ")).toBe(true); expect(anders.join(" ")).not.toMatch(/€/);

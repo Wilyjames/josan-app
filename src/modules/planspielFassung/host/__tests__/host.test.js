@@ -56,6 +56,9 @@ describe('horchen', () => {
   it('die App hat den Plan selbst neu gelesen: die Woche klingelt sofort, auch ohne Signal der Basis ; fremde Schlüssel nie', () => {
     const w = hoerWelt(['app_state#plan:*']); w.fenster.h['josan:plan-gelesen']({ detail: { keys: ['plan:week:x', 'state:fremd'] } }); vi.advanceTimersByTime(0); expect(w.was()).toEqual([['app_state#plan:week:x']]); w.fenster.h['josan:plan-gelesen']({}); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toHaveLength(1); w.h.stop()
   })
+  it('ein Regler, in der Stadt gespeichert: nur die Tabellen der Regler klingeln, sofort und einmal', () => {
+    const w = hoerWelt(['zwilling_frist', 'zwilling_fakten', 'zwilling_autonomie', 'mitarbeiter', 'app_state#plan:*']); w.fenster.h['josan:einstellung-gespeichert'](); vi.advanceTimersByTime(0); expect(w.was().map((l) => [...l].sort())).toEqual([['zwilling_autonomie', 'zwilling_frist']]); w.h.stop()
+  })
   it('300 Signale: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', () => {
     const w = hoerWelt(); for (let i = 0; i < 300; i++) w.H.kv('state:a'); vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['app_state#state:a']]); for (let i = 0; i < 20; i++) { w.H.kv('state:b'); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
   })
