@@ -5,7 +5,7 @@
 // ============================================================
 import { emptyBlock } from "../../lib/woche.js";
 import { hausBetten, bettenReservieren, bettenZurueck } from "./betten.js";
-import { hausFahrten, fahrtenVorschlagen, fahrtenZurueck } from "./fahrten.js";
+import { hausFahrten, fahrtenVorschlagen, fahrtenZurueck, zusteigen, zusteigenZurueck } from "./fahrten.js";
 import { hausSenden, leuteAus, teamSenden } from "./nachJa.js"; import { platzVerteilen } from "./platz.js"; import { normOrt } from "../../lib/schichtNorm.js";
 import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js";
 
@@ -76,7 +76,7 @@ export function geplantAus(tage, zeilen) {
   for (const d of liste(tage)) { const ids = liste(zeilen).map((z) => z && z.perDay && z.perDay[d] && txt(z.perDay[d].maId)).filter(Boolean); if (ids.length) g[d] = ids; }
   return g;
 }
-export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten, personenHaus = hausPersonen, sendenHaus = hausSenden } = {}) {
+export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten, personenHaus = hausPersonen, sendenHaus = hausSenden, mitfahrt = { zusteigen, zurueck: zusteigenZurueck } } = {}) {
   const monate = (w, tage) => { const mo = montagVon(w); return mo ? [...new Set(tage.map((d) => { const t = new Date(`${mo}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 7); }))] : []; };
   async function schreiben(weekTag, bauen) {
     const r0 = await repo(); let grund = null;
@@ -106,19 +106,19 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     const fremd = gefuellt.some((g) => { const b = s.blocks[g.block], p = liste(b && b.pers)[g.pi]; return !p || (baustelle && normOrt(liste(b.titles)[g.tag]) !== normOrt(baustelle)) || zelleBild(liste(p.perDay)[g.tag]) !== g.bild; });
     return fremd ? nein("geaendert", "An einem der besetzten Posten wurde schon etwas geändert. Es wird nichts zurückgenommen. Sieh bitte im Plan nach.") : null; };
   return {
-    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, material = [], adresse = "", betten = [], fahrten = null, senden = null, gesehen, plan = "", von: wer } = {}) => {
+    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, kaesten = null, material = [], adresse = "", betten = [], fahrten = null, senden = null, gesehen, plan = "", von: wer } = {}) => {
       if (!txt(weekTag) || !txt(baustelle) || !liste(tage).length || !liste(zeilen).length) return nein("unvollstaendig", "Der Plan ist nicht vollständig. Es wird nichts eingetragen.");
       const w = await (await repo()).readWeek(weekTag, { basis: false });
       if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
       if (wocheBild(w) !== gesehen) return nein("geaendert", GEAENDERT);
       const zu = await monatZu(monate(w, tage)); if (zu) return nein("monat_geschlossen", zu);
       let neu = null, gefuellt = [];
-      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); ({ neu, gefuellt } = einsetzen(s, { baustelle, uhrzeit, tage, zeilen, material, adresse })); return neu == null && !gefuellt.length ? nein("nichts", "Dieser Plan bringt keine Person dazu. Es wird nichts eingetragen.") : s; });
+      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); ({ neu, gefuellt } = einsetzen(s, { baustelle, uhrzeit, tage, zeilen, kaesten, material, adresse })); return neu == null && !gefuellt.length ? nein("nichts", "Dieser Plan bringt keine Person dazu. Es wird nichts eingetragen.") : s; });
       if (!r.ok) return r;
       const n = neu == null ? null : r.woche.blocks[neu], steht = (g) => zelleBild(liste((liste(r.woche.blocks[g.block] && r.woche.blocks[g.block].pers)[g.pi] || {}).perDay)[g.tag]) === g.bild;
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
-      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => !txt(z.perDay[d] && (z.perDay[d].maId || z.perDay[d].name))).length, 0);
+      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => z.perDay[d] && !txt(z.perDay[d].maId || z.perDay[d].name)).length, 0);
       await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {
@@ -146,10 +146,12 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
         }
         vorgeschlagen = f.ergebnis;
       }
+      //  une place dans une voiture déjà inscrite : prise entre-temps, elle se dit et ne défait rien
+      const mitfahren = fahrten && liste(fahrten.mit).length ? await mitfahrt.zusteigen(fahrten.mit) : null;
       //  tout est écrit : le Team l'apprend dans le même appui. Un envoi raté ne défait rien, il se dit (nachJa.js `schritteNach`).
       let team = null; if (senden) { try { team = await teamSenden({ weekTag, wi: senden.wi, leute: leuteAus(zeilen), von: wer }, await sendenHaus()); } catch (e) { team = { an: [], ohne: leuteAus(zeilen).map((p) => p.name), grund: txt(e && e.message) || "Der Versand hat nicht geantwortet." }; } }
       const nichtAlle = team && (team.grund || team.ohne.length) ? `Team informieren: ${team.grund || `${team.ohne.length} ${team.ohne.length === 1 ? "Person hat" : "Personen haben"} den Plan nicht bekommen.`}` : "";
-      return { ok: true, ...(team ? { team } : {}), neu, inhalt, ...(gefuellt.length ? { gefuellt } : {}), offen, ...(vorgeschlagen ? { fahrten: vorgeschlagen } : {}), ...(reserviert ? { betten: reserviert } : {}), hinweis: [offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : "", nichtAlle].filter(Boolean).join(" ") || null };
+      return { ok: true, ...(team ? { team } : {}), neu, inhalt, ...(gefuellt.length ? { gefuellt } : {}), offen, ...(vorgeschlagen ? { fahrten: vorgeschlagen } : {}), ...(mitfahren ? { mitfahrt: mitfahren } : {}), ...(reserviert ? { betten: reserviert } : {}), hinweis: [offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : "", nichtAlle].filter(Boolean).join(" ") || null };
     },
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {
       const e = ergebnis || {}, gefuellt = liste(e.gefuellt), neu = Number.isInteger(e.neu) ? e.neu : null;
@@ -160,6 +162,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       const x = kastenUrteil(w, neu, e.inhalt, gefuellt, baustelle); if (x) return x;
       const bekam = new Set(liste(e.team && e.team.an).map((p) => txt(p.maId))), gesendet = bekam.size > 0 || [...(neu == null ? [] : [neu]), ...gefuellt.map((g) => g.block)].some((i) => gesendetDa(w.blocks[i])); let zellen = null;
       if (gesendet) { try { zellen = (await zellenLesen(w, { neu, gefuellt }, baustelle, personenHaus)).map((z) => (bekam.has(z.maId) ? { ...z, zugesagt: true } : z)); } catch (f) { console.warn("[ziel] Zusagen", f); return nein("nicht_gelesen", "Der Plan war schon gesendet, und die Zusagen sind gerade nicht lesbar. Es wird nichts zurückgenommen."); } }
+      if (e.mitfahrt && e.mitfahrt.ergebnis) { const m = await mitfahrt.zurueck(e.mitfahrt.ergebnis); if (!m.ok) return nein("schritt_fahrten", `Fahrten: ${txt(m.text).replace(/\.?$/, ".")} ${neu == null ? "Das Team" : "Die Baustelle"} bleibt im Plan.`); }
       if (liste(e.betten).length || e.fahrten) {
         const f = e.fahrten ? await fahrtenZurueck(e.fahrten, { ...(await fahrtHaus()), von: wer }) : { ok: true };
         if (!f.ok && f.code !== "teilweise") return nein("schritt_fahrten", `Fahrten: ${txt(f.text).replace(/\.?$/, ".")} ${neu == null ? "Team" : "Baustelle"} und Betten bleiben.`);   // « teilweise » : quelqu'un a déjà de nouveaux Vorschläge, les nôtres sont partis

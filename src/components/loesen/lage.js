@@ -8,5 +8,5 @@ import Loesungen from "./Loesungen.jsx";
 /** { ursache, dinge, echt, Loesungen } ; `echt` : dieses Profil kann es selbst lösen, nicht nur weitergeben. null : keine Knöpfe, der von heute bleibt. */
 export function lageVon(e) {
   const d = dingVon(e, memJetzt()); if (!d) return null;
-  const l = loesungenFuer(d.ursache, d.dinge, werJetzt()); return l.length ? { ...d, echt: l.some((x) => !x.loesung.aufgabe), Loesungen } : null;
+  const l = loesungenFuer(d.ursache, d.dinge, werJetzt()); return l.length ? { ...d, echt: l.some((x) => !x.loesung.aufgabe || x.loesung.haupt), Loesungen } : null;
 }

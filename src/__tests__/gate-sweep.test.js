@@ -231,6 +231,14 @@ const RUECK = GLEICHE_REGEL ? VERLUSTE.map((v) => v.text) : [];
 //  présente, jamais sur un comportement.
 // ============================================================
 const REGEL_GEAENDERT = {
+  "CLOSED MONTH": {
+    wort: "monatErreichbar",
+    nur: ["mehrleistungBestaetigen", "mehrleistungMelden", "mehrleistungUebernehmen", "mehrleistungWiederOeffnen", "nachtragNachweisErgaenzen"]
+      .map((x) => `nachtragTerrainRepository.${x}`),
+    motif: "25.12.2026 (A6) : le nom d'une fonction d'appui au verrou du mois ne vaut que la ou il s'atteint (son fichier, ou "
+      + "une exportation). Cinq verts retires, tous dans nachtragTerrainRepository : leur « pruefen(wache, porte) » juge le "
+      + "DROIT, il portait seulement le nom d'un autre « pruefen » qui lit le mois. Aucun verrou n'a bouge dans le code.",
+  },
   "RÜCKWEG": {
     wort: "rueckwegGrenze",
     motif: "18.10 (train 4) : la declaration @rueckweg ne deborde plus sur la porte voisine — "
@@ -328,7 +336,8 @@ const REGEL_GEAENDERT = {
  *  déclaration laissée là ne doit pas devenir un passe-droit permanent. */
 function unerklaerteVerluste(verluste, erklaert, gleicheRegel) {
   if (gleicheRegel) return verluste;
-  return verluste.filter((v) => !erklaert[v.kontrolle]);
+  // 25.12.2026 (A6) : une declaration peut nommer ses portes (`nur`) ; elle n'excuse alors qu'elles.
+  return verluste.filter((v) => { const d = erklaert[v.kontrolle]; return !d || (d.nur && !d.nur.includes(v.porte)); });
 }
 
 // Wortlaut 541 : les preuves du LAUF 4, et les colonnes banc et écran qu'elles portent.
@@ -1282,7 +1291,9 @@ describe("GATE SWEEP · ce que la maison montre", () => {
     // rapport de mission, pas maquillé ici.
     expect(SUMME.portes).toBe(TORE.length);
     expect(SUMME.portes).toBeGreaterThan(400);
-    expect(SUMME.portes).toBeLessThan(800);
+    // 25.12.2026 : 807 portes mesurées (borne 800 du début dépassée par les portes ouvertes depuis le 24.12.).
+    // La borne ne garde que contre un balayage devenu fou ; la mémoire, porte par porte, est gate-sweep.json.
+    expect(SUMME.portes).toBeLessThan(1000);
   });
 
   it("les portes de lecture pure ne portent aucun rouge : rien ne leur est demandé", () => {

@@ -1,6 +1,7 @@
 // JOSAN · Rechnungen, Kosten einer Baustelle, LV und Budget, Aufträge und Nachträge (P1, 24.12.2026) : Fragen des Büros, die vorher eine andere Antwort bekamen.
 // Die Zahlen sind die der Bildschirme : Rechnungsausgang (rechnungObjekt), Zahlungseingang (rechnungBezahlt.js), Kosten-Zuordnung (statistik), LV (lvVerbrauch1213.js), Projekt (pjpZahlen).
 // Ein Betrag kommt nur, wenn die Quelle ihn mitgibt : dieselbe Regel wie bei Marge und Umsatz (betraegeSicht). Nie ein Satz je Stunde. PUR.
+import { rechnungen } from "./geld1224.js";
 import { satz, zahlWort, zeitraum, wochenIn, istOrt, datum, spanne, txt, liste, einmal, euro, zahl, inZeit, beruehrt, rueckfrage, nichtGelesen, plusTage, spitze } from "../werkzeug.js";
 import { teile } from "../erkennen.js";
 import { gehoertZuProjekt, projektIstGemerkt } from "../../../../../modules/projekte/logic.js";
@@ -71,7 +72,7 @@ function rechnungAntwort(x) {
   if (art === "woche") return wocheAbgerechnet(x, R, ziel);
   if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);
   const { name, l, fehlt } = rechnungenVon(x, R), wo = name ? `${name}: ` : "", zeile = (r) => rechnungZeile(x, r, ziel);
-  if (fehlt) return satz(`Zu ${name} steht keine Rechnung im Rechnungsausgang.`, [], { ziel });
+  if (fehlt || (x.f.kunde && !l.length)) return rechnungen({ ...x, f: { ...x.f, kunde: x.f.kunde || name } });   // die Rechnung nennt oft nur die Baustelle, das Projekt nennt den Kunden
   if (art === "neueste") {
     const d = l.filter((r) => r.gestellt).sort(nachTag("gestellt")), r = d[0]; if (!r) return satz("Bei keiner Rechnung steht, wann sie gestellt wurde.", [], { ziel });
     const gleich = d.filter((k) => k.gestellt === r.gestellt);
@@ -209,7 +210,7 @@ function nachtragAntwort(x) {
 }
 
 export const MEHR_GELD = {
-  "wi-f14": { titel: "Rechnungen", quelle: "Rechnungsausgang und Zahlungseingang", ansicht: ["finanzen", "ln"], nenntSelbst: true, braucht: ["rechnungen"], gern: ["plan", "file"], leser: rechnungAntwort },
+  "wi-f14": { titel: "Rechnungen", quelle: "Rechnungsausgang und Zahlungseingang", ansicht: ["finanzen", "ln"], nenntSelbst: true, braucht: ["rechnungen"], gern: ["plan", "file", "projekteListe"], leser: rechnungAntwort },
   "wi-f15": { titel: "Kosten einer Baustelle", quelle: "Statistik (Zuordnung der Kosten)", ansicht: "statkosten", nenntSelbst: true, braucht: ["wirtschaftKosten", "plan"], leser: kostenAntwort },
   "pro-f14": { titel: "LV und Budget", quelle: "Projekte (LV, Soll-Stunden, Budget) und Wochenplan", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe", "projekteLv", "plan"], leser: lvAntwort },
   "pro-f15": { titel: "Aufträge und Projekt-Nr.", quelle: "Projekte (Nummern, Kunde, Zeitraum)", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe"], gern: ["plan"], leser: auftragAntwort },

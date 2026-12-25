@@ -34,6 +34,14 @@ describe("ein ganzer Satz des Hauses", () => {
     expect(sag("streiche linus tann reich morgen", "eine linus danach morgen")).toBe(null);
   });
   it("ein Wort, das beide Ohren hörten, bleibt", () => { expect(sag("wie lange arbeite ich heute noch bitte", "wie lange arbeite ich heute noch bitte")).toBe(null); });
+  it("der ganze Satz, der am ähnlichsten klingt : « gern » ist « krank », « vera du » ist « wer hat »", () => {
+    expect(sag("wer ist diese woche gestern", "wer ist diese woche gern")).toBe("wer ist diese woche krank");
+    expect(sag("wer vertritt no nächste gestempelt", "vera du noch nicht gestempelte")).toMatch(/^wer hat (heute )?noch nicht gestempelt$/);
+  });
+  it("eine gehörte Zahl oder Zeit geht dabei nicht verloren, und worin beide Ohren einig sind, bleibt", () => {
+    const zahl = "zeig mir die leistungsnachweise von kalenderwoche einundfünfzig"; expect(sag(zahl, zahl) || zahl).toBe(zahl);
+    for (const t of ["welche leistungsnachweise soll ich heute prüfen", "wann bekomme ich mein geld"]) expect(sag(t, t) || t).toBe(t);
+  });
   it("grober Klang", () => { expect(grobKlang("ich")).toBe(grobKlang("isch")); expect(klangAbstand("heute", "ute")).toBeLessThan(0.4); expect(klangAbstand("plane", "streiche")).toBeGreaterThan(0.5); });
 });
 
