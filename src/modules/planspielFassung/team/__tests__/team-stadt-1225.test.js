@@ -1,0 +1,55 @@
+// JUMEAU-2 (zwilling:team_1225) : ce que la ville touche ouvre le bon fil, jamais un fil deviné. Tout est inventé.
+import { describe, it, expect, vi } from "vitest";
+import { kollegen, zielZuFaden } from "../ziel.js";
+import { gilt } from "../schmal.js";
+import { gespraechOeffnen, loesungSchreiben } from "../gespraech.js";
+import { filmTeam } from "../../direkt/kern/film.js";
+import { empfangNeu } from "../../loesen/empfang.js";
+const W = { ich: "ich@bank.test", mitarbeiter: [{ id: "m1", name: "Ada Muster", funktion: "SiPo" }, { id: "m2", name: "Doppel Name" }, { id: "m3", name: "Doppel Name" }],
+  profile: [{ email: "ich@bank.test", name: "Ich", drole: "einsatzleiter" }, { email: "F1@bank.test", name: "Fee", drole: "fuhrpark" }, { email: "l1@bank.test", name: "Lin", drole: "lohn" }, { email: "l2@bank.test", name: "Lou", drole: "lohn" }], faeden: [{ id: "w|0", baustelle: "Nord", zeitraumLabel: "Mo bis Fr" }] };
+describe("ein Ziel, ein Faden", () => {
+  const f = (z) => zielZuFaden(z, W);
+  it("Person, Kollege, Baustelle, Dienst, eigener Faden", () => {
+    expect(f({ art: "person", id: "m1", name: "Ada Muster" }).faden).toBe("ma:m1"); expect(f({ art: "person", name: "ada muster" }).faden).toBe("ma:m1");
+    expect(f({ art: "person", name: "Fee" }).faden).toBe("dm:f1@bank.test"); expect(f({ art: "baustelle", name: "nord" }).faden).toBe("bs:w|0");
+    expect(f({ art: "dienst", id: "fuhrpark" }).faden).toBe("dm:f1@bank.test"); expect(f({ art: "dienst", id: "mitarbeiter" }).faden).toBe("alle"); expect(f({ art: "faden", id: "team" }).faden).toBe("team");
+  });
+  it("zwei passen : der Mensch wählt ; niemand passt : ein Satz, kein Faden", () => {
+    expect(f({ art: "person", name: "Doppel Name" }).wahl.map((w) => w.faden)).toEqual(["ma:m2", "ma:m3"]); expect(f({ art: "dienst", id: "lohn" }).wahl).toHaveLength(2);
+    for (const z of [{ art: "person", name: "Fremd" }, { art: "dienst", id: "material" }, { art: "baustelle", name: "Süd" }, { art: "faden", id: "https://x" }, { art: "problem", id: "x:1", name: "X" }, null, { art: "x", id: "1" }]) { const r = f(z); expect(r.satz).toBeTruthy(); expect(r.faden).toBeUndefined(); }
+  });
+  it("ein Kollege heißt wie in seinem Profil ; ein abgeschaltetes Konto bekommt nichts", () => { const k = kollegen([{ email: "A@bank.test", drole: "qm", aktiv: true }, { email: "b@bank.test", drole: "qm", aktiv: false }], { "a@bank.test": { name: "Ali" } }); expect(k).toEqual([{ email: "a@bank.test", drole: "qm", name: "Ali" }]); expect(zielZuFaden({ art: "dienst", id: "qm" }, { profile: k }).faden).toBe("dm:a@bank.test"); });
+  it("ein Problem öffnet sein Gespräch mit seinen Diensten", () => expect(f({ art: "problem", id: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter", "einsatzleiter", "<b>"] }).problem).toEqual({ schluessel: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter"] }));
+});
+it("die Regeln eines Schirms gelten für die Spalte ; eine andere Frage bleibt, wie sie ist", () => {
+  expect(gilt("(max-width: 720px)", 430, 800)).toBe(true); expect(gilt("(min-width: 721px)", 430, 800)).toBe(false); expect(gilt("(min-width: 700px) and (max-width: 1100px)", 430, 800)).toBe(false); expect(gilt("(max-width: 45rem)", 430, 800)).toBe(true);
+  expect(gilt("(width<=720px),(height<=520px) and (width<=1000px)", 430, 800)).toBe(true); expect(gilt("(width >= 721px) and (height >= 521px)", 430, 800)).toBe(false);
+  expect(gilt("(max-width: 720px) and (hover: none)", 430, 800)).toBe(null); expect(gilt("(prefers-color-scheme: dark)", 430, 800)).toBe(null);
+});
+describe("die Türen", () => {
+  it("abgelehnt heißt ein Satz ; der Schalter aus : keine Frage ; ein Fehler hält nichts auf", async () => {
+    expect(await gespraechOeffnen({ schluessel: "a:1", name: "N", dienste: ["lohn"] }, async () => ({ error: { code: "42501" } }))).toEqual({ satz: "Dieses Gespräch führen andere Dienste." });
+    const ruf = vi.fn(async () => ({ data: 1 })), x = { ursache: "niemand", dinge: ["7", "7"], text: "Ada eingesetzt.", nr: "n1" };
+    expect(await loesungSchreiben(x, { an: () => false, ruf })).toBe(0); expect(ruf).not.toHaveBeenCalled(); expect(await loesungSchreiben(x, { an: () => true, ruf })).toBe(1); expect(ruf).toHaveBeenCalledWith("zwilling_gespraech_loesung", { p_schluessel: ["niemand:7"], p_text: "Ada eingesetzt.", p_nr: "n1" });
+    const w = vi.spyOn(console, "warn").mockImplementation(() => {}); expect(await loesungSchreiben(x, { an: () => true, ruf: async () => ({ error: { message: "weg" } }) })).toBe(0); w.mockRestore();
+  });
+  it("nach dem Ja steht die Lösung im Gespräch, nach « Rückgängig » auch das ; was nicht gelang, wird nicht geschrieben", async () => {
+    const gespraech = vi.fn(async () => 1), ann = (getan) => empfangNeu({ wer: () => ({ drole: "einsatzleiter" }), darf: () => true, warten: async () => null, ohneNetz: () => false, vorab: null, vorabOffen: null, geaendert: () => {}, gespraech, tun: async () => ({ ok: getan.length > 0, getan, nicht: [], text: "Ada eingesetzt.", namen: [], zurueck: { porte: "p", args: {} } }), zurueck: async () => ({ ok: true, getan, nicht: [], text: "Ada ist wieder frei." }) });
+    const d = { v: 1, art: "loesung-tun", nr: "n1", ursache: "niemand", loesung: "x", dinge: [{ id: "7" }] }, a = ann(["7"]);
+    await a(d, () => {}); expect(gespraech).toHaveBeenLastCalledWith({ ursache: "niemand", dinge: ["7"], text: "Ada eingesetzt.", nr: "n1" });
+    await a({ v: 1, art: "loesung-zurueck", nr: "n2", von: "n1" }, () => {}); expect(gespraech).toHaveBeenLastCalledWith({ ursache: "niemand", dinge: ["7"], text: "Zurückgenommen: Ada ist wieder frei.", nr: "n1:zurueck" });
+    gespraech.mockClear(); await ann([])({ ...d, nr: "n3" }, () => {}); expect(gespraech).not.toHaveBeenCalled();
+  });
+});
+describe("ein Zeichen in der Stadt", () => {
+  const m = (t) => Date.parse(t) / 60000, o = { person: (id) => ["a", "b"].indexOf(id), minutenVon: (t) => (t ? m(t) : null), von: m("2026-12-20T00:00:00Z"), bis: m("2027-01-04T00:00:00Z"), jetzt: m("2026-12-30T12:00:00Z") };
+  const zeig = (l) => Object.fromEntries(filmTeam(l, o).vorgaenge.map((v) => [v.id, v.schritte.map((s) => `${s.zustand} ${s.ort || `${s.weg.von}>${s.weg.nach}`} ${new Date(s.ab * 6e4).toISOString().slice(8, 16)}`)]));
+  it("geht los, kommt an, wird gelesen, zu seiner echten Zeit ; ohne Quelle nichts", () => {
+    expect(zeig([{ id: "1", art: "nachricht", am: "2026-12-29T10:00:00Z", von: "einsatzleiter", an: [{ d: "lohn", g: "2026-12-29T11:30:00Z", gelesen: true }, { d: "fuhrpark", g: null, gelesen: false }] }, { id: "2", art: "gruppe", am: "2026-12-29T10:00:00Z", von: "lnb", an: [{ d: "lnb", gelesen: null }] }, { id: "3", art: "anforderung", am: "2026-12-29T10:00:00Z", von: "lnb", an: [{ ma: "b", g: null, gelesen: false }, { ma: "fremd", gelesen: false }] }, { id: "4", art: "nachricht", am: null, von: "lnb", an: [{ d: "lohn" }] }, { id: "5", art: "nachricht", am: "2026-12-31T10:00:00Z", von: "lnb", an: [{ d: "lohn" }] }])).toEqual({
+      "team:1:lohn:0": ["unterwegs prof.einsatzleiter>prof.lohn 29T10:00", "ungelesen prof.lohn 29T10:01", "gelesen prof.lohn 29T11:30"], "team:1:fuhrpark:1": ["unterwegs prof.einsatzleiter>prof.fuhrpark 29T10:00", "ungelesen prof.fuhrpark 29T10:01"],
+      "team:2:lnb:0": ["angekommen prof.lnb 29T10:00"], "team:3:b:0": ["unterwegs prof.lnb>ma.1 29T10:00", "ungelesen ma.1 29T10:01"] });
+  });
+  it("der Faden steht nur dran, wenn der Server ihn gab ; nicht gelesen wird gesagt", () => {
+    const x = { id: "1", art: "nachricht", am: "2026-12-29T10:00:00Z", von: "lnb", an: [{ d: "lohn", gelesen: false }] }; expect(filmTeam([x], o).vorgaenge[0]).not.toHaveProperty("faden"); expect(filmTeam([{ ...x, faden: "dm:a@b.test" }], o).vorgaenge[0].faden).toBe("dm:a@b.test"); expect(filmTeam(null, o).nichtGelesen).toEqual(["Nachrichten im Team"]);
+  });
+});
