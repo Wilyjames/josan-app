@@ -514,3 +514,34 @@ Réglages : mêmes clés que le passage 3 ; `josan:motor_namen_1225` et `ma:klar
 Les plus hauts : Mitarbeiter 44 sur 60, Verwaltung 40, Fuhrpark 39, Geschäftsführung 33. Les plus bas : Statistiker 16, LN-Management 17, Lohn 18, Fahrgemeinschaft 18.
 **Ce chiffre flatte** : les fenêtres avaient ces phrases sous les yeux. Sur des phrases neuves, le même code fait 23 %. L'écart entre 44 et 23, c'est ce que rapportent des listes de phrases ; c'est la raison du lecteur entraîné de MA-1.
 Matière pour lui : `wily-training-760.jsonl` (760 des 960, avec le sens voulu, la note et la réponse de Wily). 200 tirées au sort restent chez Z0.
+
+## 25.12.2026, 08:05 · Le lecteur entraîné de MA-1 (1907b355c79), clé éteinte puis allumée, 573 phrases, sans IA
+
+Réponse finale dans l'app (1440, téléphone 390). Notes à l'aveugle : les lecteurs ne savaient pas quelle réponse venait d'où. Les prénoms et lieux absents du monde du banc ont été remplacés par ceux du banc.
+
+| | justes | « Meinst du » avec la bonne réponse | refus juste | « rien fait » | pas compris | à côté |
+|---|---|---|---|---|---|---|
+| 573, éteinte | 246 (43 %) | 41 | 18 | 60 | 47 | 161 |
+| 573, allumée | 237 (41 %) | 83 | 16 | 34 | 69 | 134 |
+| 160 jamais vues, éteinte | 55 (34 %) | 11 | 8 | 17 | 12 | 57 |
+| 160 jamais vues, allumée | 49 (31 %) | 15 | 6 | 11 | 24 | 55 |
+| cinquième A1 (122), éteinte / allumée | 53 / 57 | 10 / 21 | 0 / 0 | 24 / 13 | 10 / 13 | 25 / 18 |
+| cinquième A5 (120), éteinte / allumée | 61 / 56 | 7 / 25 | 1 / 1 | 8 / 3 | 6 / 10 | 37 / 25 |
+| cinquième MA-3 (131), éteinte / allumée | 59 / 60 | 10 / 19 | 6 / 5 | 10 / 7 | 15 / 14 | 31 / 26 |
+| 40 de MA-1 (27 déjà dans son livre), éteinte / allumée | 18 / 15 | 3 / 3 | 3 / 4 | 1 / 0 | 4 / 8 | 11 / 10 |
+
+**Verdict : pas encore allumer.** Il enlève 27 réponses à côté, mais remplace 33 réponses justes (17 par une bonne question, 10 par rien d'utile, 6 par du faux). Sur les phrases vraiment neuves il ne gagne rien. Deux des 10 « rien d'utile » viennent peut-être du banc (même réponse deux fois de suite, mal coupée).
+Pour allumer : quand les règles ont une réponse, un lecteur à moitié sûr ne la remplace pas ; sa proposition vient en bouton dessous. Calculé sur les mêmes notes : 262 justes.
+Accidents : 4 sur 4 donnent 112, avec et sans. Six cartes fausses trouvées et réparées (0b060039a27).
+Fautes par classe : `wily-fehler/ma1-leser-1907b355.md`.
+
+### Les 161 « à côté » par cause (clé éteinte)
+32 mauvais sujet · 31 ordre qui reçoit une réponse de question · 20 bon sujet mais donnée absente · 19 « pas ton domaine » à tort · 15 mauvaise carte · 12 mauvais jour · 10 personne, lieu ou voiture perdu · 10 message au bureau au lieu de la vraie déclaration (téléphone) · 8 deuxième demande perdue · 4 question prise pour un ordre. Avec les phrases, par fenêtre : `wily-fehler/A-COTE-161.md`.
+
+### Essai avec l'IA (accord de COORD, 60 questions au plus), 08:18 : pas de résultat
+30 des 160 phrases où les règles hésitent. 12 appels, 12 refus : le quota du jour était déjà vide. Aucune réponse de l'IA, donc aucun chiffre. À refaire après minuit UTC (01:00), avant les autres essais.
+
+### 09:05 · Garde devant les réponses (9aba4ac522d), les mêmes 573 phrases, clé du lecteur éteinte
+26 des 161 réponses à côté disent maintenant d'elles-mêmes ce qui manque. Trois cartes fausses sont devenues une question en retour. 240 des 246 réponses justes sont identiques, mot pour mot. Réglée sur 1 533 réponses déjà notées : 57 fausses signalées, 4 justes touchées. Pas renoté par des lecteurs : c'est une comparaison des textes.
+Reste : environ 128 réponses à côté, surtout le mauvais sujet et les ordres que personne ne sait encore faire ; elles sont chez leurs fenêtres (`A-COTE-161.md`).
+
