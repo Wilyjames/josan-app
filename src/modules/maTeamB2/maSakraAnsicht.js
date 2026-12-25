@@ -5,7 +5,7 @@
 //  Aucune horloge lue ici (« jetzt » vient de l'écran), aucune écriture.
 // ============================================================
 import { kanalSichtFuerLeser, KANAL_ROLLEN } from "../ln/kanal.js";
-import { tagPille, uhrzeit } from "./maGruppeAnsicht.js";
+import { tagPille, uhrzeit } from "./maGruppeAnsicht.js"; import { fadenAnhangVon } from "../chat/teamAnhang1225.js";
 
 // P106 (14.11., repris le 23.12.2026) : la même phrase que l'ancien écran (chat/maKanaele/kanaele.js) et que celui du LN — Sakras ET
 // BÜPs, et la direction écrit aussi. « Du bist Sakra … » est ajouté plus bas, avec la Baustelle.
@@ -34,7 +34,7 @@ export function maSakraAnsicht(store, { michId = null, michName = "", baustelle 
     return {
       id: m.id, mein, erste, tag: neuerTag ? tag : null, zeit: uhrzeit(m.ts),
       wer: mein ? "Du" : m.vonName, rolle: rolleLabel(m.vonRolle), farbe: senderFarbe(m.vonRolle),
-      text: m.text, bezug: ref && ref.baustelle ? String(ref.baustelle) : null,
+      text: m.text, anhaenge: (Array.isArray(m.dateien) ? m.dateien : []).map(fadenAnhangVon).filter(Boolean), bezug: ref && ref.baustelle ? String(ref.baustelle) : null,
     };
   });
   return {

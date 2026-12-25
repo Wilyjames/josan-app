@@ -56,14 +56,16 @@ const antraege = (u) => [
 ];
 
 /** Fehlende und ablaufende Papiere ; bei « Frist kommt erst » dieselben Knöpfe, bevor die Frist da ist. */
-const nachweise = (u) => { const VW = { ursache: u, recht: ["verwaltung"], wissen: VERW_TUER.WISSEN }; return [
-  { ...VW, id: `${u}-anfordern`, kurz: "Anfordern", haupt: true, einzeln: true, passt: geht("anfordern", u === "nachweis" ? NACHWEIS : EINZELN), porte: VERW_TUER.ANFORDERN,
+/** Das Papier liegt vor und wartet nur auf die Prüfung : prüfen ist die beste Lösung, neu anfordern der andere Weg (A6 25.12 ; der Schirm bot nur « anfordern » an). */
+const LIEGT_VOR = (d) => /liegt vor, noch nicht geprüft/u.test(txt(d.grund)) && ist("dokument")(d);
+const nachweise = (u) => { const VW = { ursache: u, recht: ["verwaltung"], wissen: VERW_TUER.WISSEN }, auch = (l) => [{ ...l, passt: (d) => !LIEGT_VOR(d) && l.passt(d) }, { ...l, id: `${l.id}-vorlage`, haupt: !l.haupt, passt: (d) => LIEGT_VOR(d) && l.passt(d) }]; return [
+  ...auch({ ...VW, id: `${u}-anfordern`, kurz: "Anfordern", haupt: true, einzeln: true, passt: geht("anfordern", u === "nachweis" ? NACHWEIS : EINZELN), porte: VERW_TUER.ANFORDERN,
     knopf: (n, dinge) => { const p = leute(n, dinge); return n > 1 && p && !personenZahl(gemeint(dinge)) ? `${n} Nachweise anfordern` : p === null ? (n === 1 ? "Nachweis anfordern" : "Fehlende Nachweise anfordern") : p === 1 ? (n === 1 && !erst(dinge) ? "Nachweis anfordern" : `${erst(dinge) || "1 Person"} den Nachweis anfordern`) : `${p} Personen den neuen Nachweis anfordern`; },
-    wirkung: (n, dinge) => (leute(n, dinge) === 1 ? "Die Person bekommt eine Nachricht aufs Telefon und lädt den neuen Nachweis in ihrer Personalakte hoch." : "Jede Person bekommt eine einzige Nachricht aufs Telefon, in der alle ihre fehlenden Nachweise stehen.") },
+    wirkung: (n, dinge) => (leute(n, dinge) === 1 ? "Die Person bekommt eine Nachricht aufs Telefon und lädt den neuen Nachweis in ihrer Personalakte hoch." : "Jede Person bekommt eine einzige Nachricht aufs Telefon, in der alle ihre fehlenden Nachweise stehen.") }),
   { ...VW, id: `${u}-datum`, kurz: "Datum eintragen", haupt: false, einzeln: true, nurEinzeln: true, passt: geht("datum", EINZELN), porte: VERW_TUER.DATUM, eingabe: { art: "tag", wort: "Neu gültig bis" }, knopf: () => "Neues Datum eintragen", wirkung: () => "Der neue Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft." },
   { ...VW, id: `${u}-stueck-datum`, kurz: "Datum eintragen", haupt: false, einzeln: true, nurEinzeln: true, passt: ist("person"), porte: VERW_TUER.DATUM, eingabe: [{ id: "stueck", art: "wahl", wort: "Nachweis", quelle: VERW_TUER.STUECKE }, { id: "tag", art: "tag", wort: "Neu gültig bis" }], knopf: () => "Neues Datum eintragen", wirkung: () => "Der gewählte Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft.",
     args: (dinge, { eingabe = {} } = {}) => ({ dinge: dinge.map((d) => d.id), stueck: txt(eingabe && eingabe.stueck), eingabe: txt(eingabe && eingabe.tag) }) },
-  { ...VW, id: `${u}-geprueft`, haupt: false, einzeln: true, kann: "vwGeprueftKann", passt: geht("pruefen", ist("dokument")), porte: VERW_TUER.GEPRUEFT, knopf: (n) => (n === 1 ? "Ist geprüft" : `${viele(n, "Nachweis", "Nachweise")} sind geprüft`), wirkung: () => "Der Nachweis zählt ab jetzt als geprüft. Ein abgelaufenes Datum bleibt abgelaufen." },
+  ...auch({ ...VW, id: `${u}-geprueft`, haupt: false, einzeln: true, kann: "vwGeprueftKann", passt: geht("pruefen", ist("dokument")), porte: VERW_TUER.GEPRUEFT, knopf: (n) => (n === 1 ? "Ist geprüft" : `${viele(n, "Nachweis", "Nachweise")} sind geprüft`), wirkung: () => "Der Nachweis zählt ab jetzt als geprüft. Ein abgelaufenes Datum bleibt abgelaufen." }),
 ].filter((l) => u === "nachweis" || l.id !== "termin-stueck-datum"); };
 
 export const LOESUNGEN = Object.freeze([

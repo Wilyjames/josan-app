@@ -4,7 +4,7 @@
 //  Ein Knopf trägt den GANZEN Satz mit dem Wert darin. Jeder Satz wird vorher wie ein getippter gelesen (`lies`) : steht nur da, wenn die Karte damit
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
-import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
+import { weiterKnoepfe } from "./voll1224/werMacht.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
@@ -91,8 +91,11 @@ function weiter(alt, neu, art, wert = "") {
   return /\?|\bWily braucht\b|\bZum Beispiel\b|\bEs fehlt\b/iu.test(h) && wert && zeilenVon(neu).some(([, w]) => klein(w).includes(klein(wert))) && wissen(neu) >= wissen(alt) ? 1 : 0;   // der Wert steht auf der Karte, gefragt ist nur noch der Rest
 }
 /** `lies(satz)` liest wie der Schirm. → [{ text, frage }], höchstens vier ; leer : die Karte bleibt, wie sie ist. */
-export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = new Date() } = {}) {
+export async function fehltKnoepfe(befehl, satz, { lies, welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!befehl || !(befehl.blockiert || ohneAuftrag(befehl)) || befehl.antwort || befehl.zusammen || (befehl.buero && befehl.buero.fremd) || (befehl.pruefungen || []).some((p) => p && p.fertig) || typeof lies !== "function") return [];
+  if (/ob sie für den Auftraggeber wesentlich ist/u.test(haltText(befehl))) { const z = Object.fromEntries(zeilenVon(befehl)), ort = txt(z.Abweichung).split(": ")[0], s = klein(z.Schwere), f = (x) => `Bewerte die Abweichung in ${ort} als ${x}`; if (ort && !/^fehlt$/iu.test(ort)) return (["gering", "mittel", "hoch"].includes(s) ? [`${s} und wesentlich`, `${s} und nicht wesentlich`] : ["gering und nicht wesentlich", "mittel und nicht wesentlich", "hoch und wesentlich"]).map((x) => ({ text: `${x[0].toUpperCase()}${x.slice(1)}`, frage: f(x) })); }   // MA-3 25.12 : der Knopf « Hoch » fragte dasselbe noch einmal
+  { const w = weiterKnoepfe(haltText(befehl), { satz: txt(satz), kontext, jetzt }); if (w.length) return w; }   // das Profil darf es nicht : an wen es geht, als Knopf
+  const schicht = /An diesem Tag hast du eine Schicht/u.test(haltText(befehl)) ? /(\d{1,2})\.(\d{1,2})\./u.exec(txt((zeilenVon(befehl).find(([k]) => k === "Schicht") || [])[1])) : null; if (schicht) return [{ text: "Diese Schicht absagen", frage: `Ich kann am ${schicht[1]}.${schicht[2]}. nicht kommen` }];   // MA-3 25.12 : die Karte fragt danach den Grund
   const steht = (re) => zeilenVon(befehl).some(([k, w]) => re.test(txt(k)) && !/^fehl(?:t|en)$|^nicht genannt$/iu.test(txt(w))), GEFUNDEN = { person: /^(?:Person|Personen|Bekommt)$/u, ort: /^(?:Baustelle|Auftrag|Projekt)$/u, fahrzeug: /^Fahrzeug$/u, kunde: /^Kunde$/u, zeitraum: /^Zeitraum$/u, tag: /^Tag$/u };
   for (const art of new Set([fehlArt(haltText(befehl)), ...arten(kernVon(haltText(befehl)))].filter(Boolean))) {
     if (/\bbraucht\b/iu.test(haltText(befehl)) && GEFUNDEN[art] && steht(GEFUNDEN[art])) continue;   // das steht schon auf der Karte : nach dem Nächsten fragen

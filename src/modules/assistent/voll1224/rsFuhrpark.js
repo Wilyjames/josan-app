@@ -30,7 +30,7 @@ export async function wegnehmenLesen(o, { person }) {
 }
 
 export async function kaputtLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a; const [L, { fahrzeugFrei }] = await Promise.all([logik(), import("../../fuhrpark/planBedarf.js")]); const heute = berlinTag(o.jetzt); const text = txt(o.satz).replace(/[.!]+$/u, "");
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a; const [L, { fahrzeugFrei }] = await Promise.all([logik(), import("../../fuhrpark/planBedarf.js")]); const heute = berlinTag(o.jetzt); const text = txt(o.sache || o.satz).replace(/[.!]+$/u, "");
   const frei = q.fahrzeuge.filter((x) => x && !x.deletedAt && x.id !== f.id && !zu(x.status) && !L.fahrzeugNutzungssperre(x, new Date(`${heute}T12:00:00`)) && fahrzeugFrei({ fahrzeug: x, zuordnungen: q.zuordnungen, von: heute, bis: heute }));
   const da = offenePannen(q, f.id); const zeilen = [...kopfVon(L, o, q, f, heute), ["Panne", text], ["Heute frei", frei.length ? frei.slice(0, 5).map(fahrzeugWort).join(" · ") : "kein anderes Fahrzeug"]];
   if (da.some((e) => txt(e.beschreibung) === text)) return { halt: "Diese Panne ist schon eingetragen.", zeilen };

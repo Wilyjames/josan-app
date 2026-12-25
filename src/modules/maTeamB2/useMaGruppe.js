@@ -7,7 +7,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { gruppenServer, gruppenText } from "../chat/gruppen.js";
-import { kanalWarten } from "../chat/kanalWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js";   // MA-TELEFON 23.12
+import { kanalWarten } from "../chat/kanalWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import { gruppeZeigen } from "../chat/letzterFaden1225.js"; import { useNachlesen } from "../../lib/letzterStandHook1225.js";   // MA-TELEFON 23.12
 import { zitateEinmischen } from "../chat/teamZitate.js";
 import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
@@ -70,7 +70,7 @@ export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false,
   if (nurLesen || !gruppeId) return null;
   // Monde palette (DEV, ?dev=ma&welt=palette) : le seed, AUCUN appel serveur ; import dynamique, hors du bundle de prod.
   if (palette && import.meta.env.DEV) return import("./seedPalette.maTeamB2.js").then((m) => m.SEED_GRUPPE_LESEN);
-  return server.lesen(gruppeId);
+  return server === gruppenServer ? gruppeZeigen(gruppeId) : server.lesen(gruppeId);
 }
 
 // rev-mateam : une lecture qui rend « rien » (plus membre, groupe archivé) est un échec DIT — sinon l'écran restait « wird geladen » (mod-mateam 5)
@@ -87,7 +87,8 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     return () => { lebt = false; };
   }, [gruppeId, server, nurLesen]);
   // MA-TELEFON 23.12 : ce qui attend le réseau dans CE groupe ; une ligne arrivée → le fil se relit
-  const wartend = useWartende(kanalWarten, () => { const l = ladeGruppe({ server, gruppeId, nurLesen }); if (l) l.then((g) => { if (g) setStand(gruppeGelesen(gruppeId, g)); }, () => {}); })
+  const neuLesen = () => { const l = ladeGruppe({ server, gruppeId, nurLesen }); if (l) l.then((g) => { if (g) setStand(gruppeGelesen(gruppeId, g)); }, () => {}); }; useNachlesen((arten) => { if (arten.has("g:" + gruppeId)) neuLesen(); });
+  const wartend = useWartende(kanalWarten, neuLesen)
     .filter((e) => e.art === "gruppe" && e.gruppe === gruppeId);
   // 09.11 KOMM-12 · lot ② : les citations du groupe { id : citation }, lues à côté (jamais en Nur-Ansicht ni en monde palette)
   const [karte, setKarte] = useState({ id: null, k: null });

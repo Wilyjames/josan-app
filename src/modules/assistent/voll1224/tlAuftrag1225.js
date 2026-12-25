@@ -3,7 +3,7 @@
 //  « max is da », « wochenbericht: 40 meter fertig », « die aufgabe schaff ich erst freitag » → der klare Satz, den die Karte schon liest. Karte, Recht und « Ja » bleiben, wo sie sind.
 //  Gemessen an 117 eigenen Sätzen : 48 fanden ihre Karte. « schick den wochenbericht » bot « Plan senden » an, « mach die leistungsnachweise fertig » schloss die Woche ab.
 // ============================================================
-import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js";
+import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js"; import { tlMehr } from "./tlMehr1225.js"; import { tlAlltag, tlFrageKlar } from "./tlAlltag1225.js"; import { frageAus, tlKarten } from "./tlKarten1225.js";
 const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 600) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), fest = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], TAG = "(?:heute|gestern|vorgestern|morgen|übermorgen|(?:am\\s+|nächsten\\s+|letzten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?\\d{1,2}\\.(?:0?[1-9]|1[0-2])(?![\\d])(?:\\.(?:\\d{4})?)?(?!\\s*uhr))";
 const ZAHLWORT = { ein: 1, einen: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5 };
@@ -17,6 +17,11 @@ const ABT = [["einsatzleitung|disposition|dispo", "die Einsatzleitung"], ["verwa
 const ABT_ALLE = ABT.map(([a]) => a).join("|"), abt = (w) => ABT.find(([a]) => R(`^(?:${a})$`).test(w))[1];
 const TEAM = "(?:team|jungs|leuten?|truppe|mannschaft|kolonne|kollegen)";
 
+/** Zuerst die Baustellen, auf denen heute jemand arbeitet : sie stehen auf den Knöpfen. */
+export function orteZuerst(orte, weeks, jetzt = new Date()) {
+  const h = berlinTag(jetzt), an = new Set(); for (const w of weeks || []) { const mo = w && w.monday ? berlinTag(new Date(w.monday)) : ""; if (!mo || h < mo || h > berlinTagPlus(mo, 6)) continue; const d = Math.round((Date.parse(`${h}T12:00:00Z`) - Date.parse(`${mo}T12:00:00Z`)) / 864e5); for (const b of w.blocks || []) if (b && b.titles && b.titles[d] && (b.pers || []).some((p) => p && p.perDay && p.perDay[d] && String(p.perDay[d].gemeldet || "").trim())) an.add(String(b.titles[d]).trim()); }
+  return [...orte].sort((a, b) => Number(an.has(b)) - Number(an.has(a)));
+}
 /** « wo is der sicherungsplan für musterstadt » : die Baustelle heißt « Musterstadt Gbf », gesagt wird ihr eigenes Wort. Nur wenn es genau eine Baustelle meint und in keinem Namen steht. */
 const ORT_ART = /^(?:bahnhof|gleis\p{L}*|tunnel|strecke|brücke|abschnitt|baustelle|bereich|nord|süd|ost|west)$/iu;
 function ortKurz(s, orte, andere) {
@@ -24,14 +29,22 @@ function ortKurz(s, orte, andere) {
   for (const o of new Set(orte)) for (const w of worte(o)) if (da.has(w) && !fremd.has(w)) l.push({ ort: o, wort: w }); return l.length && new Set(l.map((x) => x.ort)).size === 1 ? l[0] : null;
 }
 /** → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage (tlBuehne1225.js). namen, orte, kunden : die vollen Namen aus den Stammdaten und dem Plan. */
-export function tlAuftrag(roh, o = {}) {
-  const r = lesenTl(roh, o), orte = o.orte || [], t = typeof r === "string" && orte.length > 1 ? /^Gib dem Team Bescheid: (.+)$/u.exec(r) : null; if (!t) return r;
-  return { kopf: `Verstanden: Das Team soll wissen: ${t[1]}`, frage: "Welche Baustelle ist es?", chips: orte.slice(0, 3).map((x) => ({ text: x, frage: `Schick dem Team von ${x} am ${anzeigeTag(tagIso((R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(t[1]) || [])[1] || "heute", o.jetzt || new Date(), false))} eine Nachricht: ${t[1].replace(/[.!]+$/u, "")}.` })) };   // ohne Baustelle weiß die Karte nicht, wer das Team ist
+/** « bis Freitag », gesagt an einem Freitag : heute oder in einer Woche? Das fragt Wily mit zwei Knöpfen. */
+function heuteOderWoche(roh, satz, jetzt) {
+  const heute = berlinTag(jetzt), wd = WT[new Date(`${heute}T12:00:00Z`).getUTCDay()], in7 = anzeigeTag(berlinTagPlus(heute, 7)), da = anzeigeTag(heute), s = String(roh || ""); if (!R(`(?:^|\\s)bis\\s+(?:zum\\s+)?${wd}(?![\\p{L}])`).test(s) || R("(?:^|\\s)(?:heute|morgen|nächst\\p{L}*|kommend\\p{L}*|diese[nr]?)(?![\\p{L}])|\\d\\.\\d").test(s)) return null;
+  const steht = [in7, da].find((d) => satz.includes(d)); if (!steht) return null; const mit = (d) => satz.split(steht).join(d);
+  return { kopf: "Bis wann genau?", mehr: ["Heute ist selbst dieser Wochentag."], frage: "Heute oder in einer Woche?", chips: [{ text: `Heute, ${da.slice(0, 6)}`, frage: mit(da) }, { text: `In einer Woche, ${in7.slice(0, 6)}`, frage: mit(in7) }] };
+}
+export function tlAuftrag(roh, o = {}) { const r = tlGelesen(roh, o), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
+function tlGelesen(roh, o = {}) {
+  const r0 = lesenTl(roh, o), fr = typeof r0 === "string" ? /^(Frag [^:]{4,40}: )(Wann|Wo|Wie|Was|Warum|Wer) (.+)\?$/u.exec(r0) : null, r = fr ? `${fr[1]}${fr[2]} ${frageAus(fr[2], fr[3])}?` : r0, orte = o.orte || [], t = typeof r === "string" && orte.length > 1 ? /^Gib dem Team Bescheid: (.+)$/u.exec(r) : null; if (!t) return r;
+  return { kopf: `Verstanden, Bescheid an das Team: ${t[1]}`, frage: "Welche Baustelle ist es?", chips: orte.slice(0, 3).map((x) => ({ text: x, frage: `Schick dem Team von ${x} am ${anzeigeTag(tagIso((R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(t[1]) || [])[1] || "heute", o.jetzt || new Date(), false))} eine Nachricht: ${t[1].replace(/[.!]+$/u, "")}.` })) };   // ohne Baustelle weiß die Karte nicht, wer das Team ist
 }
 function lesenTl(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] } = {}) {
   let s = String(roh || "").trim().replace(/[\s.!]+$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").replace(/\s+/gu, " "); if (!s || s.length > 220) return null; const frageZeichen = /\?$/u.test(s); s = s.replace(/\?$/u, "").trim();
   const ohneBitte = s.replace(/^(?:bitte\s+|mal\s+)?(?:kannst\s+du|könntest\s+du|kannste)\s+(?:bitte\s+|mal\s+)*/iu, ""), gebeten = ohneBitte !== s; s = ohneBitte.replace(/^bitte\s+/iu, ""); if (frageZeichen && !gebeten) return null;
   let m; const hat = (x) => R(x).test(s), nimm = (x) => (m = R(x).exec(s));
+  { const f = tlFrageKlar(s, { namen, orte }); if (f) return f; }
   if (/^(?:wer|wann|wo|wie|warum|wieso|welche\S*|was)\s/iu.test(s) && !/\b(?:wetter|sicherungsplan|sicherungsanweisung|lageplan)\b|^wer\s.*\b(?:bei|mit)\s+mir$|^wer\s.*\bin\s+meine[mr]\s+\S+$/iu.test(s) && !hat("\\b(?:erinner|mahn)\\p{L}*\\s+(?:die|sie|alle)$|^wer\\s.*\\bleistungsnachweis\\p{L}*\\b.*\\bsoll\\b")) return null;
   const ganzer = [...orte].sort((a, b) => b.length - a.length).find((o) => o && s.toLowerCase().includes(o.toLowerCase())) || "", kurz = ganzer ? null : ortKurz(s, orte, [...namen, ...kunden]), ort = ganzer || (kurz ? kurz.ort : ""), ortRe = ganzer ? fest(ganzer) : kurz ? fest(kurz.wort) : "", ohneOrt = ort ? s.replace(new RegExp(ortRe, "iu"), " ") : s;
   const kunde = kunden.find((k) => k && ohneOrt.toLowerCase().includes(k.toLowerCase())) || "", ohneKunde = kunde ? ohneOrt.replace(new RegExp(fest(kunde), "iu"), " ") : ohneOrt;
@@ -40,9 +53,11 @@ function lesenTl(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] }
   const tag = (m = R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(s)) ? m[1] : "", vor = tagIso(tag, jetzt, true), nach = tagIso(tag, jetzt, false), heute = berlinTag(jetzt), D = (iso) => anzeigeTag(iso);
   const text = (t) => { const x = String(t || "").trim().replace(/^[,:\s]+/u, ""); return gross(/^dass\s/iu.test(x) ? ausNebensatz(x) : x); };
 
+  const ZK = { abt, ABT_ALLE, TAG, TEAM, s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross }, neu = tlKarten(ZK) || tlMehr(ZK) || tlAlltag(ZK); if (neu) return neu;   // MA-3 25.12 : Karten, die nur mit dem genauen Satz aufgingen
+
   //  Das Team, der Ort steht dabei
   if (ort && (nimm(`^(?:sag|gib|schreib|info|informier)\\p{L}*\\s+(?:an\\s+)?(?:dem|den|der|die|das|allen|alle)?\\s*(?:${TEAM}\\s+)?(?:in|auf|bei|von)\\s+${ortRe}\\s*(?:bescheid)?\\s*[,:]?\\s*(?:(heute|morgen|übermorgen)\\s+)?(.{4,})$`) || nimm(`^(?:dem|den|der|allen|alle)\\s*(?:${TEAM}\\s+)?(?:in|auf|bei|von)\\s+${ortRe}\\s+(?:bescheid\\s+)?(?:geben|sagen|schreiben)\\s*[,:]?\\s*(?:(heute|morgen|übermorgen)\\s+)?(.{4,})$`)))
-    return `Gib dem Team in ${ort}${m[1] ? ` ${m[1].toLowerCase()}` : ""} Bescheid: ${text(m[2])}`;
+    return `Gib dem Team in ${ort}${m[1] ? ` ${m[1].toLowerCase()}` : ""} Bescheid: ${m[1] && /^(?:geht|gehts|ist|sind|kommt|kommen|fangen|fängt|beginnt|beginnen|treffen|wird|werden|gibt|haben|hat|starten|startet|bleibt|fällt|brauchen|müssen)\s/iu.test(m[2]) ? `${gross(m[1].toLowerCase())} ${m[2]}` : text(m[2])}`;
   if (nimm(`^info\\s+an\\s+(?:die|das|den|alle|meine?)?\\s*${TEAM}?\\s*[,:]\\s*(.{4,})$`)) return `Gib dem Team Bescheid: ${text(m[1])}`;
 
   //  Aufgaben

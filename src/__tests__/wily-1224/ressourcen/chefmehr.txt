@@ -1,0 +1,42 @@
+@Reparatur freigeben
+Gib die Reparatur vom Bus 5 frei
+Reparatur Bus 5 freigeben
+Genehmige die Reparatur vom Bus 5
+Reparatur Bus 5 genehmigt
+Die Reparatur am Bus 5 ist ok
+Die Reparatur vom Bus 5 passt
+Bus 5 Reparatur geht in Ordnung
+Die Reparatur vom Bus 5 darf gemacht werden
+Reparatur für XX-UE 104 freigeben
+Bin mit der Reparatur vom Bus 5 einverstanden
+reperatur bus 5 freigeben
+gib de reparatur vom bus 5 frei
+Der Kostenvoranschlag vom Bus 5 ist genehmigt
+Kostenvoranschlag Bus 5 freigeben
+Reparatur freigeben
+Eine Reparatur freigeben
+Reparatur Kombi 3 bitte freigeben
+Bewillige die Reparatur vom Bus 5
+Reparatur Bus 5 okay
+Ich gebe die Reparatur vom Bus 5 frei
+@Reparatur ablehnen
+Lehn die Reparatur vom Bus 5 ab
+Reparatur Bus 5 ablehnen
+Lehn die Reparatur vom Bus 5 ab: zu teuer
+Die Reparatur vom Bus 5 ist zu teuer
+Die Reparatur vom Bus 5 wird nicht gemacht
+Reparatur Bus 5 abgelehnt
+Reparatur Bus 5 nicht freigeben
+Die Reparatur vom Bus 5 genehmige ich nicht
+Lehn den Kostenvoranschlag vom Bus 5 ab
+Kostenvoranschlag Bus 5 ablehnen, lohnt sich nicht mehr
+reperatur bus 5 ablehnen
+lehn de reparatur vom bus 5 ab
+Reparatur ablehnen
+Eine Reparatur ablehnen
+Keine Freigabe für die Reparatur vom Bus 5
+Reparatur XX-UE 104 ablehnen weil das Auto verkauft wird
+Bitte die Reparatur vom Kombi 3 ablehnen
+Die Reparatur am Bus 5 nicht genehmigen
+Reparatur vom Achter ablehnen
+640 Euro für die Reparatur vom Bus 5 sind zu teuer

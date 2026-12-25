@@ -11,6 +11,8 @@ import { holen } from "./voll1224/rsLesen.js"; import { euro, MONATE } from "./v
 
 const Z = "(?!\\p{L})", hat = (s, w) => new RegExp(`(?:^|[^\\p{L}])(?:${w})${Z}`, "iu").test(s);
 const TANK = "tank\\p{L}*|getankt|vertankt|sprit\\p{L}*|benzin\\p{L}*|diesel\\p{L}*|kraftstoff\\p{L}*|adblue|ad\\s+blue|säule|zapfsäule", BELEG = "(?:tank|sprit)?beleg\\p{L}*|quittung\\p{L}*|bons?";
+/** « Wieviel Sprit haben wir im Dezember verbraucht » : die Summe aller, nicht der Verbrauch eines Autos. */
+const insgesamt = (s, o) => !o.orte.length && !o.leute.length && !o.autos.length && hat(s, "verbraucht|gebraucht") && hat(s, "wieviel|wie\\s+viel") && hat(s, TANK) && hat(s, "wir|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|jahr|monat|woche|insgesamt") && !hat(s, "liter|km|kilometer|hundert");
 const SCHLUSS = /^(?:bitte\s+)?(?:gib|lehn\p{L}*|schick\p{L}*|schreib\p{L}*|sag|frag|setz\p{L}*|trag\p{L}*|buch\p{L}*|erinner\p{L}*|forder\p{L}*|mach|öffne|ordne?)(?!\p{L})/iu;
 const zwei = (n) => String(n).padStart(2, "0"), letzter = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate(), gross = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const n = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`, zahl = (x, st = 1, mind = 0) => (Math.round(x * 10 ** st) / 10 ** st).toLocaleString("de-DE", { minimumFractionDigits: mind, maximumFractionDigits: st }), rund = (x) => Math.round(x * 100) / 100, summe = (l, f) => rund(l.reduce((s, x) => s + (f(x) || 0), 0));
@@ -36,7 +38,7 @@ const FRAGEN = [
   ["art", (s) => hat(s, "benziner|dieselfahrzeug") || (hat(s, "benzin|super|diesel") && hat(s, "oder|welchen?|was") && hat(s, "oder|tankt|tanken|braucht|schluckt|rein"))],
   ["verlauf", (s) => hat(s, "verbrauch\\p{L}*|liter\\s+auf\\s+(?:100|hundert)") && hat(s, "gestiegen|gesunken|höher|mehr geworden|verändert|seit")],
   ["meist", (s) => hat(s, "säuft|schluckt|frisst|verbraucht") && hat(s, "am meisten|meisten") || (hat(s, "höchsten?|größten?|niedrigsten?|geringsten?") && hat(s, "verbrauch"))],
-  ["verbrauch", (s) => hat(s, "verbrauch\\p{L}*|schluckt|säuft") || /(?:auf|pro|je|\/)\s*(?:100|hundert)\s*(?:km|kilometer)/iu.test(s)],
+  ["verbrauch", (s, kf, o) => (hat(s, "verbrauch\\p{L}*|schluckt|säuft") && !insgesamt(s, o)) || /(?:auf|pro|je|\/)\s*(?:100|hundert)\s*(?:km|kilometer)/iu.test(s)],
   ["zuletzt", (s, kf, o) => hat(s, "zuletzt|letzte\\s+mal|letztes\\s+mal|letzte\\s+tankung") && hat(s, `${TANK}|tankung`) && o.autos.length === 1],
   ["vergleich", (s, kf) => (kf || hat(s, TANK)) && hat(s, "als\\s+im|gegenüber|verglichen|im\\s+vergleich|vergleich") && monateIm(s).length === 2],
   ["budget", (s, kf) => hat(s, "budget|überm\\s+budget|soll|prognose") && (kf || hat(s, TANK)) && hat(s, TANK)],
@@ -55,7 +57,7 @@ const FRAGEN = [
   ["belegTag", (s, kf, o) => hat(s, BELEG) && !hat(s, "fehl\\p{L}*|lexoffice") && (o.autos.length === 1 || (o.leute.length === 1 && hat(s, "zeig|welche|alle|liste")))],
   ["rang", (s) => hat(s, "wer") && hat(s, "am meisten|meisten|wenigsten") && hat(s, "euro|geld|teuer\\p{L}*|kosten|€") && hat(s, `${TANK}|vertankt`)],
   ["baustelle", (s, kf, o) => o.orte.length === 1 && hat(s, TANK) && hat(s, "gekostet|kostet|kosten|ausgegeben|bezahlt") && hat(s, "bisher|insgesamt|bis\\s+jetzt|bis\\s+heute|schon")],
-  ["gesamt", (s, kf, o) => !o.orte.length && !o.leute.length && !o.autos.length && !hat(s, "liter|wer|baustellen?|teuerste\\p{L}*") && hat(s, "vertankt|ausgegeben|gekostet|kostet|kosten|getankt|verfahren") && hat(s, "was|wieviel|wie\\s+viel|summe|gesamt\\p{L}*") && (hat(s, TANK))],
+  ["gesamt", (s, kf, o) => insgesamt(s, o) || !o.orte.length && !o.leute.length && !o.autos.length && !hat(s, "liter|wer|baustellen?|teuerste\\p{L}*") && hat(s, "vertankt|ausgegeben|gekostet|kostet|kosten|getankt|verfahren") && hat(s, "was|wieviel|wie\\s+viel|summe|gesamt\\p{L}*") && (hat(s, TANK))],
 ];
 /** « Was hat der Sprit in Kassel gekostet » : un nom que l'app ne connaît pas. Le total de tout le monde serait une réponse fausse : on laisse la question au chemin qui demande. */
 const BEKANNT = new RegExp(`^(?:${TANK}|${BELEG}|${MONATE.join("|")}|jan|feb|apr|jun|jul|aug|sept?|okt|nov|dez|d[iae][ersmn]\\p{L}*|d(?:em|en|er|as|ie)|letzte\\p{L}*|vorige\\p{L}*|vergangene\\p{L}*|laufende\\p{L}*|ganze\\p{L}*|erste\\p{L}*|zweite\\p{L}*|dritte\\p{L}*|vierte\\p{L}*|monat\\p{L}*|jahr\\p{L}*|quartal\\p{L}*|woche\\p{L}*|uns\\p{L}*|heute|gestern|mir|mich|meine\\p{L}*|euro|prüfung|allen?|welche\\p{L}*|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|geld|insgesamt|q)$`, "iu");

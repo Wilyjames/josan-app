@@ -10,7 +10,8 @@
 //  Réf absente ou illisible → null → le banc dit « NON PROUVÉ » (jamais un vert).
 // ============================================================
 import { execFileSync } from "node:child_process";
-import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
+import { netzPaare } from "../ma-telefon-1223/_netzKomm1225.js"; import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
+import { KOMM_1225, KOMM_BLOECKE_1225 } from "./_kommTeam1225.js";
 
 export const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
 export const PROD_QUELLE = "origin/reprise/plan-1217";
@@ -64,6 +65,8 @@ export const Z5_KOPFZAHL = Object.freeze([
   Object.freeze([' andere={kopf.andere} andereRot={kopf.andereRot}', '']),
 ]);
 // S5 (24.12, sans clé) : la cloche « … kann einspringen » ouvre sa carte dans Anforderungen ; prouvé par anforderungen/__tests__/glocke-einspringen-karte-1224. LISTE FERMÉE.
+/** Le bloc « Ganzes Team » (photo ou texte) ligne par ligne : la file d'attente (netzPaare) a complété sa deuxième ligne, le diff ne la montre plus nue. */
+const einzelnTeam = (p) => { const [l1, l2, reste] = p[0].split("\n"); return reste === "" && l2.startsWith("        else await dispoGruppeRepository.senden(") ? [[l1, ""], [l2, p[1].slice(0, -1)]] : [p]; };
 export const S5_ANTWORT = Object.freeze([
   ['aria-label={tt("Wily öffnen")} title={tt("Wily öffnen")}', 'aria-label={tt("Josan öffnen")} title={tt("Josan öffnen")}'],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
   Object.freeze(['dtZielAnfrage, dtAusstehendNehmen', 'dtAusstehendNehmen']),
@@ -134,7 +137,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
@@ -164,6 +167,10 @@ function zeileVorher(zeile, liste) {
   for (const [neu, alt] of liste) { const n = ohneNl(neu); if (z.includes(n)) z = z.replace(n, () => ohneNl(alt)); }
   return z;
 }
+/** Un complément fait de lignes entières (il finit par un retour à la ligne). */
+export const istBlock = ([neu]) => neu.endsWith("\n");
+/** Combien de lignes les blocs de la liste ajoutent. */
+export const blockZeilen = (liste) => liste.filter(istBlock).reduce((n, [neu, alt]) => n + neu.split("\n").length - alt.split("\n").length, 0);
 /** Chaque ligne + ou − du diff doit être un complément connu ; rend les lignes « fremd » (hors liste). */
 export function diffFremd(diff, liste) {
   const plus = [], minus = [];
@@ -173,9 +180,16 @@ export function diffFremd(diff, liste) {
     else if (l.startsWith("-")) minus.push(l.slice(1));
   }
   const fremd = [], erwartet = [];
+  // un complément de plusieurs lignes entières (25.12) : ses lignes se suivent toutes dans le diff, sinon chacune reste « fremd »
+  for (const [neu, alt] of liste.filter(istBlock)) {
+    const N = ohneNl(neu).split("\n"), i = plus.findIndex((_, k) => N.every((z, j) => plus[k + j] === z));
+    if (i < 0) continue;
+    plus.splice(i, N.length); if (alt) erwartet.push(...ohneNl(alt).split("\n"));
+  }
+  const einzeln = liste.filter((p) => !istBlock(p));
   for (const L of plus) {
-    if (!liste.some(([neu]) => ohneNl(neu) && L.includes(ohneNl(neu)))) { fremd.push(`+ ${L}`); continue; }
-    const v = zeileVorher(L, liste);
+    if (!einzeln.some(([neu]) => ohneNl(neu) && L.includes(ohneNl(neu)))) { fremd.push(`+ ${L}`); continue; }
+    const v = zeileVorher(L, einzeln);
     if (v !== "") erwartet.push(v);
   }
   for (const M of minus) { const i = erwartet.indexOf(M); if (i < 0) fremd.push(`- ${M}`); else erwartet.splice(i, 1); }
