@@ -123,3 +123,18 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 ## Arrivé après l'arrêt, PAS FAIT (à faire avant les essais)
 1. **Z2 : joindre 2caac60674431506c688d926dc5a2acc8e349467** (`c4/z2-finanzen-karte-1224`). La tête contient e0b382da779, qui descend la carte Zwilling de Finanzen ; COORD4 a tranché : elle reste EN HAUT, comme le 22.12. Sans ce commit, la tête va contre cette décision.
 2. **COORD4 : les clés « avant » du 22.12. étaient mal lues** (509 clés ; « autre » pris pour éteint, 384 valent « ein »). Toutes mes hauteurs et comparaisons « 22.12. » de cette page viennent de l'ancienne liste : elles sont à refaire avec `docs/plan-1217/controle/CLES-AVANT-1222-CORRIGE.tsv`. Ensuite, corriger `listenBox1224.js` si une liste avait déjà sa boîte au bureau le 22.12.
+
+## 25.12.2026, 04:50 — état
+- En ligne ou pris par COORD : 32466ec5fdf et 54e5b8890d2 (43), 6ffe25eaf9e (44, mots clairs : `MOTS-CLAIRS-1225.md`).
+- À prendre : **fcc2330cd1f** (`c4/buero-dunkel-1280-1225`, base `c4/zug44-stand-0225`) : sombre et 1280, quatre essais rouges réparés, filtre « Blockiert » remis.
+- OUI : JUMEAU-3 l36, l38, l42, l43 (d94701a7e04) ; JUMEAU-1 barre ; MAQUETTE Wily (8d17ee25186) ; LOTS-VILLE boutons (5 corrections) ; SMART-3 lot 6g, « Beweis » (3 corrections).
+- Rouges anciens, pas réparés : 13 essais de `src/__tests__/lauf4` (registres en retard sur le code).
+- Reste : la table du Datencenter glisse de côté à 1280 ; la suite entière n'a pas été jouée.
+- J'attends : LOTS-VILLE (5 corrections), SMART-3 (3 corrections), les images de la ville refaite.
+
+## 25.12.2026, 05:35 — état
+- À prendre : **720ef1bc3a5** (`c4/buero-dossier-1225`, base 69a8ebe035f5). Il REMPLACE fcc2330cd1f, qui casse la construction une fois réuni avec le 44.
+- Smart lit la semaine lui-même (avant : « Nicht gelesen: Wochenplan » tant que le Wochenplan n'était pas ouvert).
+- Écrans du dossier regardés à 1500, 1280, 390 ; Datencenter entier à 1280 ; les 3 points de SMART-3 faits pour le bureau.
+- Rouge pas de moi : kein-falsches-gruen-1219 ⑦ PlanWirkungBand.jsx (MAQUETTE prévenue). Les 13 de lauf4 : LOTS-RESTES.
+- J'attends : JUMEAU-3 (bouton du dossier au téléphone), MAQUETTE a2aaa041066 (images), LOTS-VILLE (5 corrections).

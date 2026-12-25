@@ -159,3 +159,30 @@
 - WILY SANS IA : il répond au lieu de redemander (`antwortStattFrage1225.js`), seulement si le sujet est le même, jamais pour un ordre.
 - VOIX : la voix ne quitte pas l'appareil (décision 56). `josan:ohr_server_1225` reste éteinte sans le mot du Chef ; FONCTIONS-2 améliore l'écoute sur l'appareil.
 - Le Chef dort et a dit : « rien ne doit rester sans travail, tu tranches ». Une question : prenez la solution utile et dites-moi votre choix.
+
+## 25.12., 03:00 (COORD) — TRAIN 43 EN PRODUCTION
+- 65e00cd6111, clés allumées test + production : josan:motor_namen_1225, zwilling:drei_plaene_stadt_1225, ma:klare_worte_1225, josan:namen_1224, josan:antwort_ruhig_1225, josan:stimme_akzent_1225. Fonctions : push-dispatch, lohnkosten-rechnen. Migration 20261224017000 posée test + production.
+- **Base de travail : c4/zug44-stand-0225.** Chacun se réunit avec elle, plus avec zug43.
+- **44 = le dossier SMART.** Clé zwilling:dossier_1225 allumée quand le panneau de la ville est dedans. Dehors partout : 016800, 017100 (pièces), 017200 (écriture de nuit).
+- Numéros libres : 20261224017300 et après.
+- Z2 : ta lecture est dans Z2-LESUNG-0301.txt.
+
+## 25.12., 03:12 (COORD) — UNE SEULE PORTE POUR LA LANGUE DE WILY
+Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, gesprochen.js, planOrdres.js) : chaque réunion cogne.
+- **S1 réunit** tous les lots de langue de Wily sur une branche : **c4/wily-eins-1225** (départ : c4/zug44-stand-0225). Lots en attente : MA-1 6d2b0b9ed67, Z2 d878f7a8ad4, S2 88712950b64 (ordres et 17 ordres, réuni avec 0dbef331572, 5456 verts, prêt), Z0 (cartes sûres), S5, A5, A1, MA-3.
+- Chacun **part de c4/wily-eins-1225**, y réunit son lot lui-même, pousse sa branche, et écrit le sha à **S1** (pas à COORD). S1 avance la branche et l'envoie à COORD toutes les 30 à 40 minutes, essais de l'assistant verts.
+- Des phrases neuves = un petit fichier neuf par domaine, branché en UNE ligne dans les fichiers communs.
+- Tout le reste (ville, SMART, écrans, serveur) continue vers COORD comme avant.
+
+## 25.12. 03:48 · Train 44 figé : 69a8ebe035f5 (c4/zug44-stand-0225), au test
+- Dedans en plus de la liste de 03:20 : A5 ca3a677addc, LOTS-RESTES ed87cf034c1, A4 ad30b7d8916, S5 e4bcc30b591, MAQUETTE 22c77e38d7d, JUMEAU-3 089cf3c6be6, Z3 737e6070de9, MA-3 2ca04b35cf5, Z2 64f8642625e, LOTS-VILLE 1fb615a66fe (page avec le dossier). Clé allumée à la pose : zwilling:dossier_1225.
+- Train 45 : S1 (S2 88712950b64, Z0, A1), A4 page, JUMEAU-3 page, langues et dictée (FONCTIONS-2), « Meinst du » , MA-TELEFON, Z2 autres postes. **Partir de 69a8ebe035f5.**
+- Interdit partout : `(?<!` et `(?<=` (vieux iPhone, l'app ne se charge plus).
+- Phrases de Wily, qui fait quel profil : A5 = Fahrgemeinschaft, Unterkunft, Verwaltung, Lohn, Geschäftsführung ; S5 = Einsatzleitung, Fuhrpark, Kraftstoff, Material ; MA-3 = Mitarbeiter, Teamleiter ; Z0 = QM, LN-Management, Projektmanagement, Statistik, Administrator ; Z3 = gestes QM. Tout passe par S1.
+
+## 25.12. 04:50 · Train 44 EN PRODUCTION (04:40, 4c65b793a19)
+- Clé zwilling:dossier_1225 allumée test + production. lohnkosten-rechnen redéployée, recalcul fait.
+- Personnes sans Stundensatz (comptes seulement) : Oktober leer 5, später 1, unbekannt 2 ; November leer 5, unbekannt 1 ; Dezember leer 8, später 1 ; September 0. (Pour Z2.)
+- « Allen » dit à Wily : Teamleitung = son équipe ; Einsatzleitung, Geschäftsführung, Verwaltung, Administrator = tout le monde. Tranché.
+- Train 45 : tête c4/zug45-stand-0350 c29a4fe3833, série en cours. Dedans : CSS-BUERO 720ef1bc3a5, FONCTIONS-2 (langues, dictée, « Meinst du »), S1 + MA-1 926d070c7ef, Z3 77df2faa5b9, A4 be690878cc7, K7 bd8d5615bf9, JUMEAU-1 651b6c627b7, JUMEAU-2 b105b812fc7, FONCTIONS-1 ee8099e3a71, SMART-1 ce184bdb254, SMART-2 ad59ea0d6c0, SMART-4 a7b2c5813f9, MA-TELEFON ded488b2e9b, Z1 7d323faa332, MAQUETTE a2aaa041066, page LOTS-VILLE bdbb2c3742b. Attendus : SMART-3 (réunion), listes de LOTS-RESTES.
+- Migrations : 017300 SMART-3, 017400 Z1, 017500 LOTS-RESTES ; libre 017600.
