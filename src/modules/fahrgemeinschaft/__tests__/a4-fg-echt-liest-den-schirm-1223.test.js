@@ -13,7 +13,7 @@ describe("R58 dans l'écran Fahrgemeinschaft", () => {
   });
   it("sans véhicule dans la proposition, le motif ne met pas le Fuhrpark en cause", () => {
     const [ohne] = fgZeilen(wert({}), { heute: "2026-12-23", fuhrpark: { zuordnungen: [] } });
-    expect(ohne.text).toContain("der Vorschlag nennt kein Fahrzeug");
+    expect(ohne.text).toContain("Der Fahrer hat an diesem Tag kein Fahrzeug im Fuhrpark"); expect(ohne.text).not.toContain("Fuhrpark nicht gelesen");
     const [ungelesen] = fgZeilen(wert({ fahrzeugId: "f" }), { heute: "2026-12-23", fuhrpark: null });
     expect(ungelesen.text).toContain("Fuhrpark nicht gelesen");
   });
