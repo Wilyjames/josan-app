@@ -159,3 +159,10 @@
 - WILY SANS IA : il répond au lieu de redemander (`antwortStattFrage1225.js`), seulement si le sujet est le même, jamais pour un ordre.
 - VOIX : la voix ne quitte pas l'appareil (décision 56). `josan:ohr_server_1225` reste éteinte sans le mot du Chef ; FONCTIONS-2 améliore l'écoute sur l'appareil.
 - Le Chef dort et a dit : « rien ne doit rester sans travail, tu tranches ». Une question : prenez la solution utile et dites-moi votre choix.
+
+## 25.12., 03:00 (COORD) — TRAIN 43 EN PRODUCTION
+- 65e00cd6111, clés allumées test + production : josan:motor_namen_1225, zwilling:drei_plaene_stadt_1225, ma:klare_worte_1225, josan:namen_1224, josan:antwort_ruhig_1225, josan:stimme_akzent_1225. Fonctions : push-dispatch, lohnkosten-rechnen. Migration 20261224017000 posée test + production.
+- **Base de travail : c4/zug44-stand-0225.** Chacun se réunit avec elle, plus avec zug43.
+- **44 = le dossier SMART.** Clé zwilling:dossier_1225 allumée quand le panneau de la ville est dedans. Dehors partout : 016800, 017100 (pièces), 017200 (écriture de nuit).
+- Numéros libres : 20261224017300 et après.
+- Z2 : ta lecture est dans Z2-LESUNG-0301.txt.
