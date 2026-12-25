@@ -8528,7 +8528,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "josan-frage",
+     "anker": "assistent.befehl.ja",
      "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
@@ -8562,10 +8562,10 @@
    "text": "Lohnbuchhaltung, droit retiré dans la même session, tente fuhrparkAbzugRepository.zuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "josan-frage"
+    "anker": [
+     "assistent.befehl.ja"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:116 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
@@ -22810,9 +22810,78 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+   "id": "2026-12-03|lohn|monat-zu|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T20:22",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.zuruecknehmen (src/modules/lohn/fuhrparkAbzug.js:109)",
+   "tor": "fuhrparkAbzugRepository.zuruecknehmen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : reprise après la clôture",
+    "bearbeiter": "Lohnbuchhaltung",
+    "rolle": "lohn",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat {ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:50"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "assistent.befehl.ja",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.zuruecknehmen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:50",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Monat {ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:50"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|CLOSED MONTH",
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Lohnbuchhaltung écrit fuhrparkAbzugRepository.zuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "schirm": "lohnauto",
+    "anker": [
+     "assistent.befehl.ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:116 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
+   },
+   "nach": [
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T20:23",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -22951,7 +23020,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:23",
+   "uhr": "2026-12-03T20:24",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -23092,7 +23161,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:24",
+   "uhr": "2026-12-03T20:25",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -23223,7 +23292,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:25",
+   "uhr": "2026-12-03T20:26",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -23355,7 +23424,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:26",
+   "uhr": "2026-12-03T20:27",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -23495,7 +23564,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:27",
+   "uhr": "2026-12-03T20:28",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -23633,7 +23702,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:28",
+   "uhr": "2026-12-03T20:29",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -23769,7 +23838,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:29",
+   "uhr": "2026-12-03T20:30",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -23899,7 +23968,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.verlustNachtraeglichStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:30",
+   "uhr": "2026-12-03T20:31",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -24036,7 +24105,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.bewertungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:31",
+   "uhr": "2026-12-03T20:32",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24144,7 +24213,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:32",
+   "uhr": "2026-12-03T20:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -24258,7 +24327,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:33",
+   "uhr": "2026-12-03T20:34",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24366,7 +24435,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:34",
+   "uhr": "2026-12-03T20:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24503,7 +24572,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:35",
+   "uhr": "2026-12-03T20:36",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24652,7 +24721,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:36",
+   "uhr": "2026-12-03T20:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24793,7 +24862,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:37",
+   "uhr": "2026-12-03T20:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24929,7 +24998,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:38",
+   "uhr": "2026-12-03T20:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -25069,7 +25138,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:39",
+   "uhr": "2026-12-03T20:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -25206,7 +25275,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:40",
+   "uhr": "2026-12-03T20:41",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25342,7 +25411,7 @@
   {
    "id": "2026-12-03|master|ohne-m3|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:41",
+   "uhr": "2026-12-03T20:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -25462,7 +25531,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:42",
+   "uhr": "2026-12-03T20:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25597,7 +25666,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:43",
+   "uhr": "2026-12-03T20:44",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25734,7 +25803,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:44",
+   "uhr": "2026-12-03T20:45",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25882,7 +25951,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:45",
+   "uhr": "2026-12-03T20:46",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -26035,7 +26104,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:46",
+   "uhr": "2026-12-03T20:47",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -26173,7 +26242,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkPapierkorb.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:47",
+   "uhr": "2026-12-03T20:48",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -26307,7 +26376,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:48",
+   "uhr": "2026-12-03T20:49",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -26443,7 +26512,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:49",
+   "uhr": "2026-12-03T20:50",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -26578,7 +26647,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:50",
+   "uhr": "2026-12-03T20:51",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -26715,7 +26784,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:51",
+   "uhr": "2026-12-03T20:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26857,7 +26926,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:52",
+   "uhr": "2026-12-03T20:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26993,7 +27062,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:53",
+   "uhr": "2026-12-03T20:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -27131,7 +27200,7 @@
   {
    "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:54",
+   "uhr": "2026-12-03T20:55",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27379,7 +27448,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:55",
+   "uhr": "2026-12-03T20:56",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -27571,7 +27640,7 @@
   {
    "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:56",
+   "uhr": "2026-12-03T20:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -27825,7 +27894,7 @@
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:57",
+   "uhr": "2026-12-03T20:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -28077,7 +28146,7 @@
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:58",
+   "uhr": "2026-12-03T20:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -28346,7 +28415,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|pfaendungRepository.eintragZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:59",
+   "uhr": "2026-12-03T21:00",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -28526,7 +28595,7 @@
   {
    "id": "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:00",
+   "uhr": "2026-12-03T21:01",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -28703,7 +28772,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|pfaendungRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:01",
+   "uhr": "2026-12-03T21:02",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -28848,7 +28917,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|pfaendungRepository.monatFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:02",
+   "uhr": "2026-12-03T21:03",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -28996,7 +29065,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:03",
+   "uhr": "2026-12-03T21:04",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"

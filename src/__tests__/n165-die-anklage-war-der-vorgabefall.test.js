@@ -143,7 +143,7 @@ describe("n°165 · KETTE — de la requête à l'écran, le fait ne se perd plu
     }
     const bloc = (GATE.match(/onAuthStateChange\([\s\S]*?\n\s{2,}\}\);/) || [""])[0];
     expect(bloc).toMatch(/setZustand\(zustandBeiNeuerSitzung\)/);
-    expect(GATE).toMatch(/getSession\(\)\.then\([\s\S]{0,60}setZustand\(zustandBeiNeuerSitzung\)/);
+    expect(GATE).toMatch(/(?:getSession\(\)|sitzungLesen\(supabase\.auth\))\.then\([\s\S]{0,60}setZustand\(zustandBeiNeuerSitzung\)/);
   });
 
   it("⑬ et les deux faits ne sont plus tenus dans deux états séparés", () => {

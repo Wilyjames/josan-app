@@ -249,7 +249,7 @@ export function aktionenBalayen(wurzel) {
   if (fs.existsSync(freigabe)) for (const m of fs.readFileSync(freigabe, "utf8").matchAll(/p_aktion => '([^']+)'/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), "supabase/migrations/20261223661100_planspiel_freigabe_1223.sql"]));
   // LIVE 25.12.2026 : la table porte → ligne de lib/liveSpur1225.js, et ses deux écritures directes ; lues là, nommées en dur.
   const live = path.join(wurzel, "lib/liveSpur1225.js");
-  if (fs.existsSync(live)) for (const m of fs.readFileSync(live, "utf8").matchAll(/(?:\w+: \[(?:"\w+"|[KSPC]), |regler\(|zurueck\()"([a-z][a-z0-9_]+)"/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), "lib/liveSpur1225.js"]));
+  if (fs.existsSync(live)) for (const m of fs.readFileSync(live, "utf8").matchAll(/(?:\w+: \[(?:"\w+"|[KSPC]), |regler\(|zurueck\()"([a-z][a-z0-9_]+)"|"(passwort_geaendert|profilfoto_\w+)"/g)) codes.set(m[1] || m[2], new Set([...(codes.get(m[1] || m[2]) || []), "lib/liveSpur1225.js"]));
   for (const d of ["modules/projekte/lnVersand/lnVersandDaten.js", "modules/projekte/vertragsdaten.js", "modules/v2/anschluss/LernenKarte.jsx"]) { const f = path.join(wurzel, d); if (fs.existsSync(f)) for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:spurDanach\(|liveZeile\(\{ domaene: "\w+", aktion: )"([a-z_]+)"/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), d])); }
   // 04.11.2026 · AUD-D01-G1-009 — LA PORTE SERVEUR : `admin-accounts`.
   // Les gestes de compte (domaine `zugaenge`) ne sont plus tracés par le

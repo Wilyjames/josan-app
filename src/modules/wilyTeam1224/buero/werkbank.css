@@ -1,0 +1,30 @@
+/* « FRAG WILY » IM TEAM DES BÜROS · LA TABLE DE TRAVAIL (25.12.2026). Les pièces de Smart et des Aufträge gardent leur habit (wilyPlattform1224/stil) ; il compte la largeur de l'ÉCRAN,
+   et elles sont ici dans une colonne : ce fichier leur redonne la forme étroite, selon la largeur de la table. Couleurs : celles de l'app, claires en clair, sombres en sombre. */
+.wtb .wtb-bank{container:wtb-bank/inline-size;box-sizing:border-box;display:flex;flex-direction:column;gap:1.75rem;min-width:0;color:var(--tinte);font-family:var(--jf,Inter,sans-serif);font-size:var(--fs-md);line-height:1.5;text-align:left}
+.wtb[data-breit]>.wtb-bank{flex:0 0 clamp(25rem,42%,32rem);padding:1.25rem 1.25rem 2rem;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;border-left:1px solid var(--linie);background:var(--grund,var(--flaeche-tief))}
+.wtb #wily-faden .wtb-bank{margin-top:1rem;padding:1.25rem 0 .75rem;border-top:1px solid var(--wtm-haar)}
+.wtb .wtb-teil{min-width:0;margin:0}
+.wtb .wtb-teil:empty{display:none}
+.wtb .wtb-stadt>h3{margin:0 0 .75rem;color:var(--tinte);font-size:var(--fs-lg);font-weight:650;line-height:1.3;letter-spacing:-.012em}
+.wtb .wtb-stadt>.wtb-orte{margin-bottom:.5rem}
+.wtb .wtb-bank .wpl[data-wpl]:not(#_) .wpl-vorschlag:first-child{margin-top:0}
+/* « Smart » : le même écart entre toutes ses pièces */
+.wtb .wtb-bank .wpl[data-wpl="smart"]:not(#_):not(#_){margin-top:0}
+.wtb .wtb-bank [data-anker="wily.smart"]{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+.wtb .wtb-bank [data-anker="wily.smart"][data-anker]>:not(#_):not(#_):not(#_){margin-block:0}
+@container wtb-bank (max-width:40rem){
+.wtb .wtb-bank .wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht{gap:1.375rem;min-height:0;padding:1.5rem 1.375rem}
+/* « Aufträge » : une colonne ; ce que c'est, puis dessous l'état à gauche et le geste à droite */
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2{display:block;margin:0}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2>.wpl-f2-haupt{padding:0;border:0}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2>.wpl-f2-neben{margin-top:1.25rem;padding:1.25rem 0 0;border:0;border-top:1px solid var(--linie)}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-satz{font-size:var(--fs-lg);font-weight:650;line-height:1.35;letter-spacing:-.012em}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-satz+.wpl-f-zeilen{margin-top:.5rem}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-zeilen{display:block}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-zeile{grid-template-columns:minmax(0,1fr) auto;gap:.5rem .875rem;min-height:0;padding:.875rem 0}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-text{grid-column:1/-1;padding:0}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-stand{justify-self:start;padding:0;text-align:start}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-taten{padding:0}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-taten:empty{display:none}
+.wtb .wtb-bank .wpl:not(#_):not(#_) .wpl-f2 .wpl-f-frage{margin:.375rem 0 .25rem;padding:1rem 1.0625rem}
+}

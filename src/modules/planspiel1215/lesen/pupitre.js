@@ -118,7 +118,7 @@ export function pupitreLesen({ gen = null, karte = null, ablaufStufen = null, au
   const quellen = {
     kette,
     ablauf: kette && eigene ? Object.fromEntries(Object.entries(eigene).filter(([, v]) => v && ganz(v.stufe, 0, 5) != null).map(([k, v]) => [k, v.stufe])) : undefined,
-    domaenen: apGelesen ? autopilot : undefined,
+    domaenen: apGelesen ? autopilot : undefined, gewollt: apGelesen && Array.isArray(autopilot.gewollt) ? autopilot.gewollt : [],
     netz: netz || undefined,
     // C2-PS-EING (planspiel:eingestellt_1221 AN) : un Ablauf que personne n'a réglé tourne au Standard 4 (ordre du Chef 21.12),
     // et un domaine sans niveau lu (« {} ») prend aussi le Standard 4. AUS : le défaut d'hier (1), à l'octet.

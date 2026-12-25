@@ -34,16 +34,21 @@ describe("die Gegenprobe", () => {
     const o = { drole: "chefin", woerter: W }; expect(bleibtGanz("Wer nemmt de Dario mit, un wann holt der en ab", ["Wer nemmt de Dario mit", "Wann holt der en ab"], o)).toBe(true); expect(bleibtGanz("Wer hat morgen Urlaub und welche Rechnungen sind offen", ["Wer hat morgen Urlaub", "Welche Rechnungen sind offen"], o)).toBe(false);
     expect(bleibtGanz("Meld Dario krank und schreib Piet", ["Meld Dario krank", "Schreib Piet"], o)).toBe(false); K["josan:wily_trainiert_1225"] = "aus"; expect(bleibtGanz("Wer nemmt de Dario mit, un wann holt der en ab", ["a", "b"], o)).toBe(false);
   });
-  const S = "der piet hat fieber und fällt bis freitag aus", mach = (heute, l, s = S, drole = "chefin") => { leserSetzen({ ...leser, klassen: () => l.map(([id, sicher]) => ({ id, sicher })), trainiert: () => l.map(([id, sicher]) => ({ id, sicher, satz: `Satz ${id}`, ruf: `⇢${id}`, art: "frage" })) }); return gegenprobe(s, { drole, jetzt, woerter: W, heute: () => heute, lies: () => "ja" }); };
+  const S = "der piet hat fieber und fällt bis freitag aus", mach = (heute, l, s = S, drole = "chefin", art = "frage") => { leserSetzen({ ...leser, klassen: () => l.map(([id, sicher]) => ({ id, sicher })), trainiert: () => l.map(([id, sicher]) => ({ id, sicher, satz: `Satz ${id}`, ruf: `⇢${id}`, art })) }); return gegenprobe(s, { drole, jetzt, woerter: W, heute: () => heute, lies: () => "ja" }); };
   it("was Wily fand, bleibt stehen : Karte, Auftrag, Antwort ; der Leser ist höchstens ein Knopf (Z0 und COORD, 25.12, 18:25)", () => {
     const l = [["g:krank_eintragen", 0.99]], knopf = { oder: ["⇢g:krank_eintragen"] }; for (const h of ["g:po_ein", "auftrag", "plan-f1", "wissen:etwas"]) expect(mach(h, l), h).toEqual(knopf);
     expect(mach(null, l)).toEqual({ satz: "⇢g:krank_eintragen" });
+  });
+  it("auch ein AUFTRAG des Lesers nimmt einer gefundenen Karte nie den Platz (beim Zusammenführen von Zug 53 verloren, zurück)", () => {
+    const l = [["g:krank_eintragen", 0.99]]; for (const h of ["g:po_ein", "auftrag", "plan-f1", "wissen:etwas"]) expect(mach(h, l, S, "chefin", "auftrag"), h).toEqual({ oder: ["⇢g:krank_eintragen"] });
+    expect(mach(null, l, S, "chefin", "auftrag")).toEqual({ satz: "⇢g:krank_eintragen" });
   });
   it("ohne diese Regel (NUR_LEER aus) : gleich gelesen : nichts ; sehr sicher anders : das Modell, die Regel als Knopf ; halb sicher : die Regel bleibt, das Modell als Knopf", () => {
     NUR_LEER.an = false; try {
     expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
     expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f1", 0.03]])).toEqual({ satz: "⇢g:krank_eintragen", oder: "⇢plan-f1" });
-    expect(mach("plan-f1", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.65], ["plan-f8", 0.2], ["plan-f1", 0.05]])).toEqual({ oder: ["⇢g:krank_eintragen"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.6], ["plan-f8", 0.38]])).toEqual({ oder: ["⇢g:krank_eintragen", "⇢plan-f8"] });   // ein zweiter Knopf nur, wenn er fast so sicher ist (Z0, 25.12.) expect(mach("plan-f1", [["g:krank_eintragen", 0.25], ["plan-f8", 0.2]])).toBeNull();
+    expect(mach("plan-f1", [["g:krank_eintragen", 0.44], ["plan-f8", 0.2]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2]])).toEqual({ oder: ["⇢g:krank_eintragen"] });   // eine Frage : ab 0,45 ein Knopf (FRAGEN.knopf, S5, 25.12.)
+    expect(mach("plan-f1", [["g:krank_eintragen", 0.65], ["plan-f8", 0.2], ["plan-f1", 0.05]])).toEqual({ oder: ["⇢g:krank_eintragen"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.6], ["plan-f8", 0.38]])).toEqual({ oder: ["⇢g:krank_eintragen", "⇢plan-f8"] });   // ein zweiter Knopf nur, wenn er fast so sicher ist (Z0, 25.12.) expect(mach("plan-f1", [["g:krank_eintragen", 0.25], ["plan-f8", 0.2]])).toBeNull();
     expect(mach("plan-f1", [["g:krank_eintragen", 0.35], ["plan-f8", 0.2]])).toBeNull(); expect(mach("auftrag", [["g:krank_eintragen", 0.35], ["plan-f8", 0.28], ["plan-f2", 0.05]])).toEqual({ oder: ["⇢g:krank_eintragen", "⇢plan-f8"], schwach: true });   // reicht die Regel den Satz nur weiter, kommen die Knöpfe früher
     expect(mach("plan-f1", [["g:krank_eintragen", 0.99]], "mach nei jetzt")).toBeNull(); expect(mach("koo-f7", [["w:mahnung", 0.99]])).toBeNull();
     } finally { NUR_LEER.an = true; }

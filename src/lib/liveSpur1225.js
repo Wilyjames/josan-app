@@ -46,6 +46,7 @@ export const SPUREN = Object.freeze({
   tagesbericht_gf_punkt_setzen: [K, "punkt_leitung_gesetzt", id("p_datum")], tagesbericht_gf_punkt_zurueckziehen: [K, "punkt_leitung_zurueckgezogen", id("p_id")], tagesbericht_gf_punkt_erledigen: [K, "punkt_leitung_erledigt", id("p_id")],
   tagesbericht_weitergabe_anbieten: [K, "aufgabe_angeboten", id("p_datum")], tagesbericht_weitergabe_entscheiden: [K, "aufgabe_angebot_entschieden", id("p_id"), aus("p_ja", { true: "angenommen", false: "abgelehnt" })], tagesbericht_weitergabe_zurueckziehen: [K, "aufgabe_angebot_zurueckgezogen", id("p_id")],
   tagesbericht_messpunkt_schreiben: [K, "messpunkt_geschrieben", id("p_datum")], tagesbericht_fenster_schreiben: regler("berichtsfenster_geaendert"), tagesbericht_draht_entscheiden: [S, "verbindung_entschieden", id("p_draht_id")],
+  tagesbericht_anhang_bestaetigen: [K, "bericht_anhang_angefuegt", id("p_id")], zwilling_erinnern_zurueck_1224: [K, "erinnerung_zurueckgenommen", () => null], team_reaktion_setzen: [C, "reaktion_gesetzt", id("p_nachricht")], dispo_gruppe_reagieren: [C, "reaktion_gesetzt", id("p_id")],
   // Kraftstoff, LN, Projekte, Verwaltung
   geld_lexoffice_einspruch_setzen: ["kraftstoff", "lexoffice_einspruch", id("p_beleg_id"), aus("p_aufheben", { true: "aufgehoben", false: "gesetzt" })], kraftstoff_lexoffice_doch_senden: ["kraftstoff", "lexoffice_doch_gesendet", id("p_beleg_id")], kraftstoff_lexoffice_erledigt: ["kraftstoff", "lexoffice_erledigt", id("p_beleg_id")],
   ln_nummer_zuordnen: ["ln", "ln_nummer_zugeordnet", id("p_ln_id")], projekt_doku_speichern: ["projekte", "projekt_doku_gespeichert", id("p_projekt")], projekt_doku_unterschreiben: ["projekte", "projekt_doku_unterschrieben", id("p_id")],
@@ -77,10 +78,16 @@ export function liveSpurJournal(schreiben) { journal = schreiben; if (journal) f
 /** Pour une écriture directe dans une table : sa ligne, sous la même clé. */
 export const liveZeile = (z) => { import("./schalterKarte.js").then((m) => { if (m.schalterAn(LIVE_SPUR) === true) return schreibe(z); }).catch(() => { /* jamais contre le geste */ }); };
 /** Pose l'écoute sur le client de l'app, une fois. La requête, sa réponse et ses erreurs passent telles quelles. */
-export function liveSpurAnlegen(client, { an, schreiben = schreibe } = {}) {
+export function liveSpurAnlegen(client, { an, schreiben = schreibe, speicher = null } = {}) {
   if (!client || typeof client.rpc !== "function" || client._liveSpur) return; const roh = client.rpc; client._liveSpur = true;
   client.rpc = function rpc(name, args, ...rest) {
     const b = roh.call(this, name, args, ...rest); let z = null; try { if (Object.hasOwn(SPUREN, name) && b && typeof b.then === "function" && an()) z = spurVon(name, args); } catch { z = null; } if (!z) return b;
     const dann = b.then; b.then = function then(ja, nein) { return dann.call(b, (r) => { if (z && r && !r.error) { const x = z; z = null; try { if (serverJa(r.data) && !zuOft(x)) schreiben(x); } catch { /* jamais contre le geste */ } } return ja ? ja(r) : r; }, nein); }; return b;
   };
+  const gut = (z) => { try { if (an()) schreiben(z); } catch { /* jamais contre le geste */ } };
+  // Das eigene Passwort : dass, nie welches. Nur nach dem Ja des Servers.
+  const auth = client.auth; if (auth && typeof auth.updateUser === "function") { const alt = auth.updateUser; auth.updateUser = async function updateUser(was, ...rest) { const r = await alt.call(this, was, ...rest); if (was && was.password && r && !r.error) gut({ domaene: S, aktion: "passwort_geaendert" }); return r; }; }
+  // Das Profilfoto (Schlüssel « foto:… ») : nach dem Speichern, höchstens eine Zeile in fünf Sekunden (eine Wiederherstellung schreibt viele auf einmal). Später gesetzt : supabase.js tauscht `set` noch beim Laden.
+  if (speicher) Promise.resolve().then(() => { const alt = speicher.set; if (typeof alt !== "function") return; let zuletztFoto = -Infinity; speicher.set = async function set(key, wert, ...rest) { const r = await alt.call(this, key, wert, ...rest);
+    if (/^foto:/.test(String(key)) && serverJa(r) && Date.now() - zuletztFoto > 5000) { zuletztFoto = Date.now(); gut({ domaene: "verwaltung", aktion: wert == null || wert === "null" ? "profilfoto_entfernt" : "profilfoto_gespeichert", ref: String(key).slice(5, 85) }); } return r; }; });
 }

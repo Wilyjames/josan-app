@@ -104,6 +104,7 @@ export function sitzungsPoll({ lesen, ms, takt = (fn, t) => setInterval(fn, t), 
  *  @returns Promise<boolean>  true si une session est là (ou si le client ne sait pas le dire) */
 export async function sitzungDa(auth) {
   if (!auth || typeof auth.getSession !== "function") return true;
-  try { const r = await auth.getSession(); return !!(r && r.data && r.data.session); }
+  try { const r = await sitzungLesen(auth, 800); return !!(r && r.data && r.data.session); }   // 25.12 : une session enregistrée que le réseau n'a pas pu renouveler est là
   catch { return false; }
 }
+import { sitzungLesen } from "../lib/sitzungGeraet1225.js";
