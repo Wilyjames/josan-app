@@ -169,4 +169,4 @@ Branche `c4/buero-dossier-1225` (base c4/zug47-stand-0810).
 - Outil de comparaison des trois versions : `css-buero-outils/reiter.mjs` et `vgl.py`.
 
 ## 25.12., 11 h 30 · « Einstellungen » de l'app (REGLER-100 n° 4)
-Code : `src/modules/zwillingRegler/einstellungen1225/` (themen1225.js = sujets, laden1225.js = lire et écrire, EinstellungenThemen.jsx, css). Sha 2ef3a82f8792. Détail dans REGLER-100-1225.md.
+Code : `src/modules/zwillingRegler/einstellungen1225/` (themen1225.js = sujets, laden1225.js = lire et écrire, EinstellungenThemen.jsx, css). Sha 9ef88fed9379. Détail dans REGLER-100-1225.md.
