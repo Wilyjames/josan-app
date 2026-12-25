@@ -12,7 +12,9 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 export const NICHT_GESCHRIEBEN = Object.freeze({
   veraltet: "Nichts geschrieben: Der Wochenplan hat sich seit der Ankündigung geändert.",
   ohne_recht: "Nichts geschrieben: Das Recht, den Wochenplan zu ändern, fehlt.",
-  gesperrt: "Nichts geschrieben: Die Woche oder der Monat ist geschlossen.",
+  monat_zu: "Nichts geschrieben: Die Woche oder der Monat ist geschlossen.",
+  nicht_planbar: "Nichts geschrieben: Der Ersatz darf für diese Schicht nicht eingeplant werden. Bitte Abwesenheit und Nachweise prüfen.",
+  ohne_abwesenheit: "Nichts geschrieben: Für die ausgefallene Person ist an diesem Tag keine Abwesenheit eingetragen.",
   nicht_gelesen: "Nichts geschrieben: Der Wochenplan war nicht lesbar.",
   person: "Nichts geschrieben: Eine der beiden Personen steht nicht mehr in den Stammdaten.",
   angabe_fehlt: "Nichts geschrieben: Die Schicht ist im Wochenplan nicht mehr zu finden.",
@@ -20,6 +22,11 @@ export const NICHT_GESCHRIEBEN = Object.freeze({
   sonst: "Nichts geschrieben: Der Ersatz ließ sich in dieser Schicht nicht einsetzen.",
 });
 export const NICHT_GESCHRIEBEN_TEXTE = Object.freeze(Object.values(NICHT_GESCHRIEBEN));
+/** « gesperrt » de la main veut dire plusieurs choses (handgriffe/plan.js, ersatz.pruefen) : la phrase de l'ordre dit laquelle, sans répéter le nom. Trouvé le 25.12 au banc à treize
+ *  ordres : un Ersatz en congé s'entendait répondre « Die Woche oder der Monat ist geschlossen ». Un texte que l'on ne connaît pas : « sonst », jamais une raison devinée. */
+const GENAU = [[/^In dieser Schicht steht jetzt /, "veraltet"], [/ist an diesem Tag keine Abwesenheit gemeldet/, "ohne_abwesenheit"], [/darf für diese Schicht nicht eingeplant werden/, "nicht_planbar"],
+  [/^Diese Schicht steht nicht mehr im Wochenplan/, "angabe_fehlt"], [/konnte nicht prüfen/, "nicht_gelesen"], [/(ist|sind) (abgeschlossen|geschlossen)/, "monat_zu"]];
+export const genauWarum = (stand, grund) => (stand === "gesperrt" || stand === "fehler" ? (GENAU.find(([r]) => r.test(txt(grund))) || [null, "sonst"])[1] : stand);
 /** Une erreur que l'ordre a le droit de répéter (ausfuehren.js : `sagbar`). */
 export function sagbar(code) { const e = new Error(NICHT_GESCHRIEBEN[code] || NICHT_GESCHRIEBEN.sonst); e.sagbar = true; e.name = "HandNein"; return e; }   // « HandNein » : un refus de l'app AVANT toute écriture (lib/assistent/antwortFehlt.js)
 
@@ -71,11 +78,11 @@ export async function ersatzTun(e, { hand = null, stand: st = undefined, woche =
   if (a.fehlt) throw sagbar(a.fehlt);
   const b = t.woche ? schichtBeginn(t.woche, e) : null; if (b && b.mitUhr && b.ms <= jetzt) throw sagbar("begonnen");   // aucun poste ouvert à temps : jamais après coup
   const plan = await H.handPlan([a.aktion], { titel: "Ersatz einsetzen", ...mit }), s = plan.schritte[0];
-  if (!s || s.stand !== H.STAND.bereit) throw sagbar(s ? s.stand : "sonst");
+  if (!s || s.stand !== H.STAND.bereit) throw sagbar(s ? genauWarum(s.stand, s.grund) : "sonst");
   const erg = await H.handAusfuehren(plan, { ja: true, ...mit }), f = (erg.schritte || [])[0];
   if (f && f.stand === H.STAND.erledigt && f.ergebnis && f.ergebnis.merk && f.ergebnis.merk.ketteId) return { ketteId: txt(f.ergebnis.merk.ketteId) };
   if (f && [H.STAND.unklar, H.STAND.wartet, H.STAND.teil].includes(f.stand)) throw Object.assign(new Error("Nicht bestätigt: Der Server hat nicht geantwortet."), { code: "nicht_bestaetigt" });   // peut-être écrit : jamais « nichts geschrieben »
-  throw sagbar(f && f.stand === H.STAND.ausgelassen ? "veraltet" : f ? f.stand : "sonst");
+  throw sagbar(f && f.stand === H.STAND.ausgelassen ? "veraltet" : f ? genauWarum(f.stand, f.grund) : "sonst");
 }
 
 /** Défait, par la porte de retour de la main. Lève si ce n'est pas revenu. */
