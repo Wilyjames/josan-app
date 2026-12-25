@@ -4,6 +4,8 @@
 #dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
 .do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
 .do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}
+/* Der Ort steht in seiner Zeile, Tag und Ansicht darunter: kein Punkt am Anfang einer Zeile */
+.do-wo .do-ort{flex:1 1 100%}.do-wo .do-ort+span::before{content:none}
 .do-probe{display:flex;align-items:center;gap:var(--a2,8px);padding:10px 12px;border-radius:var(--r1,8px);background:#b79cff1f;color:var(--txt,#eef4f9);font-size:14px;line-height:20px}
 .do-frise{display:grid;grid-template-columns:repeat(3,1fr);font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}
 .do-frise li{position:relative;padding-top:16px}.do-frise li::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#ffffff24;transition:background .18s}
