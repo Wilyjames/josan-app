@@ -281,9 +281,9 @@ Aucun de ces fichiers n'est un écran.
 | Fichier | Verdict |
 |---|---|
 | plan1222/stunde/organisation | **branché et joué** : la ville dit où les heures se perdent, par Abteilung, avec un bouton vers les cas ouverts. App f811519dc51, page c6822f1a630. Images `prets/bilder-JUMEAU-2/wo-chefin-*` (1440 et 390) |
-| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville) ; image à faire avec REGLER n° 2 |
-| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par le Stopp de la ville ; image à faire |
-| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (ce qui n'est pas lu, avec son motif) ; image à faire |
+| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville : « betrifft 29 Schichten diese Woche »). Image ersetzt-einst-1440.jpg |
+| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par Autopilot › Rechte › « Echter Stopp je Bereich » : dix domaines, leur état, « Stopp » (lu à l'écran, pas pressé). Image ersetzt-stopp-1440.jpg |
+| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (« Woher kommen die Daten? » : onze sources, leur heure, leur nombre). Image ersetzt-quellen-1440.jpg |
 | einstellen/einfach1222/index | une porte de renvoi : les écrans ouvrent directement `OrtHier` et `montage` |
 | dinge/index, heute/index, regler/teil, ville-passation/tor | portes de renvoi vides ou d'une ligne : l'app ouvre directement les fichiers derrière |
 | inventar/bauen, heute/pruefen, les trois ville-module-*/inventar | outils : lancés par des scripts, pas un écran |
@@ -363,17 +363,17 @@ Comparés aux fichiers que l'app ouvre vraiment (tous les chemins suivis depuis 
 | `ziel/probe.js` | « Drei Pläne » et Absicherung |
 | `vergleichng/texte.js` | vergleich/echt |
 
-**Pas branchés, et rien ne les remplace tout à fait (7)**
+**Les sept derniers : chacun a son écran, ou une fonction plus neuve fait la même chose** (JUMEAU-3, 25.12., app 48085622d59, images prets/bilder-JUMEAU-3/l64-*)
 
-| Fichier | |
+| Fichier | Où c'est maintenant |
 |---|---|
-| `propagation/geldAuftrag.js` | « Auftrag geändert » et facture corrigée comme événements. Le concept les laisse à la main (Projekte : manuell, auf Wunsch des Chefs) |
-| `propagation/signalEintraege.js` | quatre signaux. « Posten ohne Lösung » est couvert par « Schicht ohne Ersatz », « Lektion » par la ville. « Als bereit gemeldet, war es nicht » et « Machbarkeitsnachweis neu prüfen » n'existent nulle part : ils vont dans le pupitre, chez K7 |
-| `gedaechtnis/lektionSchalter.js` | un mot (« Revision » au lieu de « Prüfung ») et un seuil par niveau |
-| `dossier/vorfall.js` | plusieurs alertes d'un même incident en un seul dossier |
-| `ressourcen/aufenthalt1219/aufenthaltGrenze.js` | « ce séjour dépasse la semaine calculée » |
-| `szenario/entwurf1219/entwurf.js` | garder une simulation comme brouillon : il manque l'endroit où l'enregistrer |
-| `zeit/ablesung1219/ablesungDiff.js` | « pourquoi ce chiffre a changé depuis la dernière lecture », Schicht par Schicht |
+| `propagation/geldAuftrag.js` | **Annonce « Auftrag geändert »** : un Nachtrag passe à « genehmigt (Kunde) » dans Projekte, l'Einsatzleitung, la Fahrgemeinschaft et l'Unterkunft la reçoivent avec « Öffnen ». Storniert ou au Papierkorb : elle s'en va. La « facture corrigée » reste à la main |
+| `propagation/signalEintraege.js` | **Les deux signaux partent.** « Als bereit gemeldet, war es nicht » : une Schicht dite « gelöst · geprüft » est relue et de nouveau ouverte ; « Öffnen » mène à la Schicht, l'annonce s'en va quand elle est réglée. « Machbarkeitsnachweis neu prüfen » : la réponse est moins bonne qu'avant ; le dossier dit « War heute um 10:10 „Bereit“ ». « Posten ohne Lösung » reste « Schicht ohne Ersatz » |
+| `gedaechtnis/lektionSchalter.js` | **« Das habe ich gelernt », dans la Lage** : après douze semaines « Stimmt das noch? », boutons « Stimmt noch » et « Stimmt nicht mehr », « Rückgängig ». L'annonce va à la Teamleitung, qui a le droit de répondre. Le seuil par niveau est dans la Zwilling-Steuerung (« Neues Gesamt-Soll … übernehmen ») |
+| `zeit/ablesung1219/ablesungDiff.js` | **Carte « Bestätigte Stunden dieser Woche »** dans Mein Tagesbericht (équipe) : ce qui a changé, Schicht par Schicht, « Ab jetzt neu vergleichen » et « Rückgängig » |
+| `dossier/vorfall.js` | Déjà fait par plus neuf : une ligne par cause (« 25.12.2026 und 1 weiterer Fall ») dans la Lage et la ville (`planspielFassung/direkt/form/buendeln.js`), et un appui traite chaque chose une seule fois |
+| `szenario/entwurf1219/entwurf.js` | Déjà fait par plus neuf : Zwilling-Steuerung, « Szenarien » : « Als Entwurf speichern », « Übernehmen », « Verwerfen » ; un plan changé depuis se dit avant « Übernehmen » |
+| `ressourcen/aufenthalt1219/aufenthaltGrenze.js` | Déjà fait par plus neuf : maison Unterkunft de la ville, « Aufenthalt zu bestätigen » avec « Wohnt noch dort » / « Ist ausgezogen », sur tout le séjour |
 
 ## FONCTIONS-1, 25.12. : les fichiers de mes modules
 | Fichier | Verdict |

@@ -294,3 +294,9 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - « Ja » cliqué et base relue : message à un collègue, absence avec motif, plainte d'un client, déplacement d'une personne.
 - Encore à côté dans l'examen : numéro du Hausmeister, « Glocke aus », fin d'une pause non prise, code d'entrée de la Baustelle, entrée au Bautagebuch, équipe trop nombreuse, « warum steht Falk rot », Sakra pour la nuit, départ d'une personne.
 - Vu en passant, pas de moi : Bruno déplacé au 31.12. de nuit n'a plus qu'une heure de repos avant le 1er ; la cloche le dit, la carte de Wily non.
+
+## 25.12., 14:30 : 9f97dd1649b, les tournures suivantes
+- Ajouté et joué dans l'app : cloche muette, heures de l'équipe, personnes en trop, retard d'un collègue, plainte du client, Sakra pour la nuit, départ d'une personne.
+- Reste à côté : pause non prise (la bonne phrase est trouvée, un autre lecteur passe devant), numéro du Hausmeister, code d'entrée, entrée au Bautagebuch, « warum steht Falk rot », même équipe la semaine prochaine.
+- Pour le Chef : la carte « einplanen » ne dit rien quand il ne reste qu'une heure de repos avant le poste suivant. Le contrôle existe ; sa clé planung:arbzg_streng est éteinte.
+- 14:42 : gardes de Z0 livrées, b605552ac55. Ensuite : tout le répertoire de l'app Mitarbeiter et Teamleiter.

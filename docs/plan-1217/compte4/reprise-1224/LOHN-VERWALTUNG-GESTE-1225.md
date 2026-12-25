@@ -1,6 +1,6 @@
 # Lohn et Verwaltung · la suite réelle avant chaque geste (concept 1, n° 1)
 
-A6, 25.12.2026. Branche c4/a6-suite-1225 (32e50189a2c, dans zug49), puis c4/a6-wily-1225 (831be6f7f6c, zug51 du 25.12. dedans), clé `zwilling:folgen_vor_geste_1224`. Clé éteinte : l'écran d'hier.
+A6, 25.12.2026. Branche c4/a6-suite-1225 (32e50189a2c, dans zug49), puis c4/a6-wily-1225 (cb734d7f795, zug51 du 25.12. dedans), clé `zwilling:folgen_vor_geste_1224`. Clé éteinte : l'écran d'hier.
 « JOUÉ » = appuyé sur le banc (monde inventé, clés de production), la ligne vue à 1440 et à 390, profils Lohn et Verwaltung. La fenêtre a été refermée sans écrire, sauf « relu ».
 « relu » = enregistré, puis le lohn recalculé et comparé au chiffre annoncé.
 Rien n'est en production. Aucune ligne n'est donc FINIE au sens du Chef.
@@ -27,6 +27,7 @@ Rien n'est en production. Aucune ligne n'est donc FINIE au sens du Chef.
 | Büropersonal | Monat schließen | heures et personnes figées | non | JOUÉ |
 | Anträge | Vorschuss genehmigen | quand et combien sera retenu | non | JOUÉ |
 | Dokumente | Dokument löschen, unklar, ungültig | Schichten bloquées, la première nommée | Anfordern | JOUÉ ; Anfordern et Rückgängig appuyés |
+| Dokumente, « Wer ist nicht planbar » | papier présent, pas contrôlé | qu'il attend seulement un contrôle (avant : l'app proposait de le redemander) | « Ist geprüft », avec Rückgängig (pièce ZwillingHier) | JOUÉ, bouton et Rückgängig appuyés : 1440 Geschäftsführung, 390 Verwaltung |
 | Dokumente | geprüft | Schichten de nouveau permises | le geste lui-même | JOUÉ |
 | Dokumente | Dokumenttyp Pflicht, löschen | qui n'a pas le document, qui est bloqué | Anfordern | JOUÉ pour Pflicht ; löschen EXISTE |
 | Dokumente | Plansperre je Funktion | qui est bloqué, quelles Schichten de cette fonction | Anfordern | JOUÉ |
@@ -59,6 +60,7 @@ Rejouées dans l'app (banc, sans IA, profil Verwaltung, 1440) sur c4/a6-wily-122
 2. La même phrase dans la ville ouverte directement : pas faite pour Lohn et Verwaltung.
 3. Les gestes notés EXISTE : à appuyer. Stundensatz à 390.
 4. Autres profils : Geschäftsführung jouée à 1440 seulement, Administrator à 390 seulement. Pas atteints chez eux : clôture du Büro (cas ouverts), Schulungen. Les lignes vues sont les mêmes que pour Lohn et Verwaltung.
-5. La pièce `ZwillingHier` de SMART-2 n'est pas encore posée sur ces écrans.
+5. La pièce `ZwillingHier` est posée dans Dokumente seulement. Pas encore : Lohn, Schulungen, PSA, Kosten.
+6. Après « Rückgängig », le papier est marqué « unklar » et non « pas encore contrôlé » : la porte ne sait pas remettre l'ancien état. La personne reste bloquée, comme avant.
 
 Images : `prets/a6-gesten-1225`.
