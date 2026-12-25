@@ -17,6 +17,11 @@ describe("Der Zwilling löst · das leere Haus", () => {
     expect((await T.ukMietende({ dinge: [D], bis: "2027-01-31" }, { drole: "lohn" })).getan).toEqual([]); expect((await T.ukMietende({ dinge: [D], bis: "" }, UK)).getan).toEqual([]); expect(G.tat).toEqual([]); expect(H.tat).toHaveLength(2);
   });
   it("Tankgeld prüfen : der Fingerabdruck führt zur Anfrage", async () => { const d = { id: `stoerungen:assistent:kraftstoff:anfrage:${kurzHash("a-7")}` }; await meldungLesen("beleg", [d], { H: { tanken: async () => [{ id: "a-7" }] } }); expect(gemeintVon("beleg", d)).toMatchObject([{ u: "ja", id: "anfrage:a-7" }]); });
+  it("LV fast verbraucht : der Fingerabdruck führt zum Projekt, mit Nachtrag prüfen und erfassen", async () => {
+    const H = { projekte: async () => [{ id: "pj-1", lose: [{ id: "los-1" }] }, { id: "pj-2", lose: [{ id: "los-2" }] }] }, d = { id: `voraus:assistent:lv_waechter:los:${kurzHash("pj-2:los-2")}:ursache` }, g = { id: `voraus:assistent:lv_waechter:los:${kurzHash("pj-1:gesamt")}:ursache` };
+    await meldungLesen("termin", [d, g], { H }); expect(gemeintVon("termin", d)).toMatchObject([{ u: "projekt", id: "kompass:lv_waechter:lv-ursache:pj-2:los-2", von: [d.id] }]); expect(gemeintVon("termin", g)[0].id).toBe("kompass:lv_waechter:lv-ursache:pj-1:gesamt");
+    const k = knoepfeFuer("termin", [d], { drole: "chefin" }).knoepfe; expect(k.map((x) => x.id)).toEqual(expect.arrayContaining(["vertrag-nachtrag", "projekt-nachtrag"])); expect(k[0].dinge).toEqual([d.id]);
+  });
   it("verschiedene Sachen in einem Fenster : der volle Knopf löst die meisten, seine Alternativen stehen daneben", async () => {
     const tank = { id: `voraus:assistent:kraftstoff:anfrage:${kurzHash("a-8")}` }, haeuser = ["h-1", "h-2", "h-3"].map((x) => ({ id: `voraus:assistent:unterkunft_leerstand:unterkunft:${kurzHash(`unterkunft:${x}`)}` }));
     await meldungLesen("termin", [tank, ...haeuser], { H: { tanken: async () => [{ id: "a-8" }] } }); const k = knoepfeFuer("termin", [tank, ...haeuser], { drole: "chefin" }).knoepfe;

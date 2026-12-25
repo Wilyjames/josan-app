@@ -25,7 +25,7 @@ const REGEL = Object.freeze({
   tausch_offen: (r) => (r && r !== "gesamt" ? eins("ja", `antrag:${r}`) : []),
 });
 /** Ein Assistent nennt seine Sache nur als Fingerabdruck (kurzHash) : « assistent:<Name>:unterkunft:<16 Zeichen> ». */
-const ABDRUCK = /^(anfrage|artikel|unterkunft):([0-9a-f]{16})$/u;
+const ABDRUCK = /^(anfrage|artikel|unterkunft|los):([0-9a-f]{16})(?::[a-z0-9_]+)?$/u;
 /** Eine Sache, deren Knöpfe unter einer anderen Ursache stehen, oder die anders heißt. */
 function andereUrsache(u, d) {
   const id = txt(d.id); let m;
@@ -64,6 +64,7 @@ export const MELDUNG_HAUS = Object.freeze({
     return { dinge: [...je.values()].map((d) => (d.leute.length === d.namen.length ? d : { ...d, leute: [] })) };
   },
   async artikel() { const s = await (await import("../../../modules/material/repository.js")).materialRepository.uebersicht(), l = Array.isArray(s) ? s : s && s.inventar; return Array.isArray(l) ? l : null; },
+  async projekte() { const l = await (await import("../../../modules/projekte/repository.js")).projekteRepository.liste(); return Array.isArray(l) ? l : null; },
   async fuhrpark() { return (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht(); },
 });
 const montag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTag(d) : ""; }, tage = (t) => [...txt(t).matchAll(/(\d\d)\.(\d\d)\.(\d{4})/gu)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), tagVon = (w, d) => isoDay(dayDate(w.monday, d));
@@ -79,6 +80,10 @@ function lesungFuer(u, d) {
 async function loese(art, u, d, Q, jetzt) {
   const m = meldungLesenId(d.id), r = m ? m.rest : txt(d.id).replace(/^[a-z]+:/u, "");
   if (art === "abdruck-unterkunft") return eins("bett", `haus-leer:${ABDRUCK.exec(r)[2]}`);
+  if (art === "abdruck-los") {   // « los:<Projekt und Los> » : der Vertrag geht zu Ende, dieselben Knöpfe wie bei der Meldung des Kompass
+    const l = await Q.projekte(), h = ABDRUCK.exec(r)[2], { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"); if (!l) return null;
+    for (const p of l) for (const los of [...L(p.lose).map((x) => txt(x.id)), "gesamt"]) if (kurzHash(`${txt(p.id)}:${los}`) === h) return eins("projekt", `kompass:lv_waechter:lv-ursache:${txt(p.id)}:${los}`); return [];
+  }
   if (/^abdruck-/u.test(art)) { const [, a, h] = ABDRUCK.exec(r), l = a === "anfrage" ? await Q.tanken() : await Q.artikel(), { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"), x = l && l.find((y) => kurzHash(y.id) === h); return l && (x ? eins(a === "anfrage" ? "ja" : "bestand", `${a}:${txt(x.id)}`) : []); }
   if (art === "beleg") { const l = await Q.tanken(), { belegFehlt } = await import("../../../modules/kraftstoff/logic.js"); return l && l.filter((a) => belegFehlt(a, jetzt)).map((a) => ({ u: "beleg", id: `anfrage:${txt(a.id)}` })); }
   if (art === "tanken" || art === "tanktag") { const l = await Q.tanken(); if (!l) return null; const tag = r.slice(0, 10), o = l.filter((a) => a.status === "eingereicht" && (art === "tanken" || berlinTag(a.schichtDatum || a.datum || a.createdAt) === tag && (!L(d.leute).length || d.leute.includes(txt(a.maId))))); return art === "tanktag" && o.length !== 1 ? [] : o.map((a) => ({ u: "ja", id: `anfrage:${txt(a.id)}` })); }
