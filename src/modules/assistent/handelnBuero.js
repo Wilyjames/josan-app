@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -202,7 +202,7 @@ async function besatzungLesen(o) {
   return nachrichten(leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: eigen || standard })), { ...o, zeilen: [["Fahrt", `${anzeigeTag(tag(f))}, ${txt(f.baustelle)}`]] });
 }
 
-const PLAN_WAS = [[/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b|material|unterk[uü]nft))(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b))(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?!.*\bund\s+(?:plan|setz|trag|teil)\S*\s.*\b(?:ein|rein)\b)(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"],
+const PLAN_WAS = [[/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b|material|unterk[uü]nft))(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?!.*(?:fahrgemeinschaft|\bfahrten|\bautos\b|\brollen?\b|\brechte\b|\bauftrag|\bprojekt|vorlage|template|checkliste|\bvertrag))(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?!.*\bund\s+(?:plan|setz|trag|teil)\S*\s.*\b(?:ein|rein)\b)(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"],
   // Z0 24.12 (V5 §7.4.3, §7.4.4, §7.4.8) : ce que le Planungsassistent lit déjà (planenSmart/planung/saetze.js) part chez lui, au lieu de « Diese Frage kenne ich nicht ».
   [/^wie weit\b(?!.*\b(?:unterkunft|haus|bett|hotel|pension)).*\bvon\b/iu, "Entfernung zeigen"], [/^wer\b.*\b(?:am nächsten|am nähesten|in der nähe)\b/iu, "Wer am nächsten wohnt"], [/^welche\s+(?:strecken|entfernungen)\b.*\b(?:nicht berechnet|fehlen)\b/iu, "Fehlende Strecken zeigen"],
   [/^warum\b.+\bund nicht\b/iu, "Vorschlag erklären"], [/^(?:bitte\s+)?bevorzug\S*\b|^zurück auf\b/iu, "Reihenfolge der Vorschläge ändern"], [/^(?:bitte\s+)?vergleich\S*\b.*\bvarianten?\b|^(?:bitte\s+)?vergleich\S*\b.*\b(?:günstig\S*|ausgewogen|kurze wege|wenigste änderungen)\b/iu, "Varianten vergleichen"],
@@ -328,6 +328,9 @@ const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_L
   ist: () => stand("state:ist"), anwesen: () => stand("state:anwesen", {}), durchfuehrung: () => stand("state:durchfuehrung", {}), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });
+
+/** S5 25.12 (fehltKnopf1225.js) : les mêmes sources, chacune lue une seule fois pour toutes les valeurs à essayer. */
+export const quellenEinmal = () => einmalLesen(STANDARD_LESEN);
 
 // ---- les portes ---------------------------------------------------------------
 /** AUS : `tueren` lui-même. Chaque porte est l'écriture que l'écran du module fait déjà. */

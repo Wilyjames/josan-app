@@ -27,3 +27,13 @@ it("ein Satz mit eigener Sache gehört nicht dem Dossier ; ohne Dossier und bei 
   expect(los("mach das", null)).toBe(null); expect(texte(los("nimm B", null).f)).toMatch(/^Gerade ist keine Sache offen/u); expect(los("nimm B", null, [{ f: { vorschlaege: [{ text: "x" }] } }])).toBe(null); expect(los("nimm B", D, [{ befehl: {}, stand: "offen" }])).toBe(null);
   const u = unterwegs("nur Samstag", { welt: { data: {} }, kontext: { drole: "master", permissions: {} }, faden: [], jetzt, dossier: D }); expect(u.klar).toBe(true); expect(u.f.loesen.dinge).toHaveLength(1);
 });
+
+describe("« do » auf Schwäbisch ist da, nicht Donnerstag", () => {
+  it("nur der gesagte Tag wird ein Tag", async () => {
+    const { tagKurz } = await import("../../modules/assistent/voll1224/planWorte.js");
+    expect(tagKurz("goht net, do fehlet scho zwoi")).toBe("goht net, da fehlet scho zwoi");
+    expect(tagKurz("dr bruno isch am do krank")).toBe("dr bruno isch am donnerstag krank");
+    expect(tagKurz("bruno do 7 uhr")).toBe("bruno donnerstag 7 uhr");
+    expect(tagKurz("bruno do frei")).toBe("bruno donnerstag frei");
+  });
+});

@@ -35,15 +35,18 @@ export function ueberfaellig(geld, { k, periode, anker, heute }) {
 }
 const imMinus = (res, k) => L(res && res.zeilen).filter((z) => echt(z) && (k === SUMME || z.baustelle === k) && ct(z.erloes) > 0 && ct(z.gewinn) < 0).map(bau);
 
+/** Wer Stunden hat und keinen Stundensatz : die Personen, jede mit ihrem Knopf (`satzDinge`, ohneSatz1225.js) ; wer die Namen nicht sieht, eine Sache für alle. */
+export const ohneSatzLoch = (n, satzDinge = null) => ({ ursache: "lohn", wort: "Personen ohne Stundensatz", n: +n, ...(L(satzDinge).length > 1 ? { jeZeile: true } : {}), dinge: L(satzDinge).length ? satzDinge : [{ id: "lohnschritt:pruefung", name: "Stundensatz fehlt", grund: "Stundensatz fehlt" }] });
+
 /**
  * Die Löcher der offenen Zahl. `auf` : { k, s } (Baustelle oder SUMME ; Spalte der Rentabilität oder des Cockpits).
  * `q` : was zahlTeile braucht, dazu `ohneSatz` (Zahl der Personen ohne Stundensatz) ; `heute` : JJJJ-MM-TT.
  */
-export function loecherVon(auf, { res, geld = null, alleKosten = [], periode, anker, ohneSatz = 0, lohnUnbekannt = false } = {}, heute = "") {
+export function loecherVon(auf, { res, geld = null, alleKosten = [], periode, anker, ohneSatz = 0, satzDinge = null, lohnUnbekannt = false } = {}, heute = "") {
   if (!auf || !res) return []; const { k, s } = auf, ganz = k === SUMME, aus = [];
   const dazu = (ursache, wort, dinge, mitBetrag = false) => { if (dinge.length) aus.push({ ursache, wort, n: dinge.length, ...(mitBetrag ? { betrag: summe(dinge) } : {}), dinge }); };
   if (["kosten", "sonstige", "pauschalUmlage", "ohneBaustelle"].includes(s) && ganz) dazu("zuordnung", "Kosten ohne Baustelle", kostenOhneBaustelle(res, alleKosten), true);
-  if (["kosten", "lohn"].includes(s) && ganz && !lohnUnbekannt && +ohneSatz > 0) aus.push({ ursache: "lohn", wort: "Personen ohne Stundensatz", n: +ohneSatz, dinge: [{ id: "lohnschritt:pruefung", name: "Stundensatz fehlt", grund: "Stundensatz fehlt" }] });
+  if (["kosten", "lohn"].includes(s) && ganz && !lohnUnbekannt && +ohneSatz > 0) aus.push(ohneSatzLoch(ohneSatz, satzDinge));
   if (s === "erloes") dazu("rechnung", "Baustellen ohne Rechnung", ohneRechnung(res, k));
   if (s === "erloes" || s === "zuKassieren") dazu("zahlung", "Überfällige Rechnungen", ueberfaellig(geld, { k, periode, anker, heute }), true);
   if ((s === "gewinn" || s === "marge") && !lohnUnbekannt) dazu("defizit", "Baustellen im Minus", imMinus(res, k));

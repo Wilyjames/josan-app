@@ -165,6 +165,12 @@
 .shell .zt-wort small{display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
 .shell .zt-geld{font-variant-numeric:tabular-nums;white-space:nowrap}
 .shell .zt-pfeil{color:var(--tx-muted)}
+.shell .ohne-satz{margin:0 0 var(--sp-3);max-width:46rem;padding:var(--sp-2) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-size:.875rem}
+.shell .ohne-satz-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);min-height:var(--tap)}
+.shell .ohne-satz-kopf>p{margin:0;min-width:0;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;text-wrap:balance}
+.shell .ohne-satz-kopf>.btn,.shell .ohne-satz-kopf>.loes{flex:none;margin:0}
+.shell .ohne-satz .zt-loch{margin:var(--sp-1) 0 0;padding:0}
+@media (max-width:620px){.shell .ohne-satz-kopf{flex-wrap:wrap;padding-block:var(--sp-1)}.shell .ohne-satz-kopf>p{flex:1 1 12rem}}
 .shell .zt-loch{margin:var(--sp-3) 0;padding:var(--sp-3) 0 0;border-top:1px solid var(--linie-weich)}
 .shell .zt-loch h4{margin:0;font-size:inherit;font-weight:600;line-height:1.35;color:var(--tinte);font-variant-numeric:tabular-nums}
 .shell .zt-loch>p{margin:0}
