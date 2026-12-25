@@ -45,3 +45,24 @@ Chacun remplit ici sa ligne : FINI + preuve (sha, essai, image), ou MANQUE + quo
 ### Concept 1 n° 1 · Fuhrpark, Kraftstoff, Material (A4, 08:20)
 MANQUE, table geste par geste dans ZWILLING-ECRAN-GESTE-1225.md. Fait : 11 gestes joués base relue (574df339cc4), les autres gestes qui touchent plan, stock ou véhicule ont la phrase dans l'app. Il manque : la pose et la relecture en production ; presser les gestes notés EXISTE ; la phrase avant le geste dans la ville ; l'app du Mitarbeiter.
 
+### ZWILLING-SMART-4, 25.12., 08:55 (c4/zwilling-smart-4-1224 721feaa2d67, zug47 dedans ; rien de ceci n'est encore en ligne)
+**Concept 1 n° 4 · un « Ja », un « Rückgängig » : FINI au code, pour les cinq sortes de cas. MANQUE la pose et la relecture en production.**
+Joué depuis la ville, clés de production, app montée, 1440 et 390 clair et sombre, base relue champ par champ avant, après, et après le retour (`scripts/planspiel-direkt-1223/kette-ja-1225.mjs` ; nouvelle Baustelle : `ziel-ja-1224.mjs`). Profils : Geschäftsführung (tout), Fuhrpark (panne), Unterkunft (lit), Fahrgemeinschaft (trajets), Einsatzleitung (lit, trajets, absence).
+
+| Cas | Un appui écrit | Le retour défait | Base relue |
+|---|---|---|---|
+| Absence | la personne au plan, l'envoi à elle | le plan comme avant ; elle apprend qu'elle n'est plus prévue | identique ; l'heure de l'envoi et les messages restent, c'est arrivé |
+| Panne | une voiture libre à la personne, tous ses trajets à venir avec, message à l'équipage avec la plaque | la nouvelle voiture libre, les trajets sans voiture | 47 champs repartis. **La voiture en panne ne revient pas à la personne** : la règle du Fuhrpark l'interdit, l'écran le dit. Les trajets reviennent alors comme cas à régler |
+| Lit | le lit neuf, la fin de l'ancien séjour, message | les deux séjours comme avant, message | identique, 8 champs |
+| Trajet cassé ou absent | une voiture libre par trajet, ou un conducteur et les passagers | comme avant ; un trajet créé va à la corbeille | identique |
+| Neue Baustelle | le Kasten et son équipe, les lits (muets jusqu'à « Plan senden »), les trajets proposés | tout, avant comme après l'envoi ; qui avait confirmé l'apprend | identique |
+
+Une étape tombe : lit ou trajet des trois plans → la page la nomme, « Noch einmal versuchen » ou « Ohne Unterkunft / Ohne Fahrten eintragen » ; service éteint (503) → « Noch nicht gesendet », ça part seul (essai 9) ; trajet qui ne suit pas la panne → nommé avec son motif, bouton Fahrgemeinschaft ; déménagement → rien ne reste à moitié.
+Sans retour, exprès : « Freies Bett » d'un lit occupé deux fois (il remettrait deux personnes dans un lit).
+Une fois sur dix environ, à 390, la ville s'est relue juste après l'appui et a fermé la fenêtre, « Rückgängig » compris (image `kette-chefin-390-dunkel-fehler`) : **à corriger dans la page, LOTS-VILLE / SMART-1.**
+
+**Concept 1 n° 5 · un but, trois plans : FINI au code. MANQUE la pose** (clés zwilling:ziel_drei_plaene_1224 et zwilling:drei_plaene_stadt_1225).
+Trois entrées, un seul calcul : bouton de la ville ; phrase dans le champ de Wily de la ville (« Mach mir einen Plan für 4 Mann in …, KW 53, von 8 bis 16 Uhr » : la page s'ouvre au-dessus de la ville avec ce but) ; phrase chez Wily, « Nimm Plan B », « Mach es rückgängig ». Joué à 1440 et 390, base relue. Corrigé en route : sans semaine dite un vendredi matin, la page répondait « schon vorbei » ; elle prend la semaine suivante et le dit. Une semaine pas en mémoire, Wily la lit lui-même. À S2 : la voix de la ville passe par le même message, pas essayée au micro.
+
+**Concept 1 n° 7 · prévu / réel : FINI au code pour ma part, MANQUE la pose** (lots 1f256121d65). La carte montre geplant et gelaufen du dernier plan, le plan suivant en tient compte ; la même page s'ouvre dans la ville. Lire et corriger ce qui est appris : SMART-3.
+Images : `prets/smart4-bilder/kette-1225`, `prets/smart4-bilder/stunden-1225`.
