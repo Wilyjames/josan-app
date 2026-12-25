@@ -60,7 +60,7 @@ function karteDing(d, wo) {
 const loesHaus = (h, karte) => {
   if (karte || typeof LOESEN === 'undefined' || !LOESEN.da() || S.tour) return ''; const u = (STAU.haus(h) || { u: [] }).u, erst = l => l.find(x => /^(steht|wartet)$/.test(x.kl)) || l.find(x => x.kl === 'meldung' && x.u !== 'anders');
   const r = S.raumW === h + ':' + S.raum && HAUS[h] && HAUS[h].r[S.raum] ? new Set(HAUS[h].r[S.raum][3]) : null, w = S.ursW && S.ursW.startsWith(h + ':') ? S.ursW.slice(h.length + 1) : '', q = (w && u.find(x => x.u === w && x.kl !== 'hinweis' && x.kl !== 'termin')) || (r && erst(u.map(x => ({ ...x, l: x.l.filter(d => r.has(d)) })).filter(x => x.l.length))) || erst(u); if (!q) return '';
-  const z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.U[q.u][0]} <small>${q.l.length}${wo}</small></h3>${z}</div>` : '';
+  const z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.titel(q.u)} <small>${q.l.length}${wo}</small></h3>${z}</div>` : '';
 };
 /* Am Telefon steht der Knopf gleich unter dem Namen des Gebäudes: öffnen, drücken (Ordre vom 25.12.: zwei Handgriffe) */
 const loesOben = matchMedia('(max-width:760px)');
