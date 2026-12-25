@@ -6,8 +6,8 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { zweiteChance } from "./voll1224/zweiteChance1225.js";
-import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { zweiteChance } from "./voll1224/zweiteChance1225.js"; import { glattDann } from "./voll1224/ganzesWort1225.js";
+import { FESTE_KARTEN, festeFormen } from "./voll1224/fuhrWortKarten1225.js"; import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -243,7 +243,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
-  ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
+  ...FESTE_KARTEN, ...festeFormen(GESTEN_MEHR), ...PERSONAL_VOR,   // A6 25.12 : für den Urlaub freigeben, eine Funktion eintragen (voll1224/personalMehr1224.js)
   ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
   ...VORNE1225_GESTEN, ...GRUPPEN1225_GESTEN, ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
@@ -344,8 +344,9 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
   if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
-  else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
-  else {
+  else if (b.unklar || b.zu) { r = { halt: b.zu || unbekanntText(b.unklar) };
+    if (b.unklar) for (const satz of glattDann(b.satz, { welt, kontext, jetzt })) { if (unbekannt(satz, welt)) continue; try { const x = await g.lesen({ satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); if (x) { r = x; break; } } catch { /* die erste Frage bleibt */ } }   // S5 25.12 : « Tunnel » ist Übungstal Tunnel, « Testdorfer » Testdorf
+  } else {
     const lies = async (satz = b.satz) => { try { return await g.lesen({ satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { return { halt: NICHT_GELESEN }; } }; r = await lies();
     // S2 24.12 : une lecture tombée se refait UNE fois avant d'arrêter l'ordre (rien n'est écrit ici) ; les sources de mitQuelle l'ont déjà fait (« ausfall »).
     if (r.halt && !r.ausfall && /\bnicht (?:vollständig )?gelesen\b(?!: Der Server hat zweimal)/u.test(r.halt)) { const p = lesen ? lesen.rsPause || 0 : 900; if (p) await new Promise((f) => setTimeout(f, p)); r = await lies(); }

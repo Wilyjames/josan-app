@@ -17,7 +17,7 @@ export const REGEL_TAFEL = [
   [["verwaltung", "chefin", "master"], ja((s, w) => w.wer && X("(?:^|\\s)(?:app-?)?(?:konto|account|zugang)(?!\\p{L})").test(s) && X("lösch|entfern|verschwind|für\\s+immer").test(s) && !X("stunden|urlaub|minus|plus|sperr").test(s)), an("konto_loeschen")],
   [["verwaltung", "chefin", "master"], ja((s, w) => w.wer && w.tel && X("notfall|(?:im|beim?)\\s+unfall").test(s)), an("person_notfall")],
   [["verwaltung", "chefin", "master"], ja((s, w) => w.wer && X("schein|nachweis|zertifikat|zeugnis").test(s) && X("wieder\\s+(?:rein|zurück|her)|zurück\\s?hol").test(s) && !X("krank").test(s)), an("verwaltung_zurueckholen")],
-  [["material", "chefin", "master"], ja((s) => X("lieferung|bestell\\p{L}*").test(s) && X("(?:ist|sind|is)\\s+(?:heute\\s+|jetzt\\s+)?(?:da|angekommen|eingetroffen|gekommen)(?!\\p{L})").test(s) && !X("nicht|noch\\s+kein|erst|aufgabe|teil|\\d|stück").test(s)), an("psa_geliefert")],
+  [["material", "chefin", "master"], ja((s) => X("lieferung|bestell\\p{L}*").test(s) && X("(?:ist|sind|is)\\s+(?:heute\\s+|jetzt\\s+)?(?:da|angekommen|eingetroffen|gekommen)(?!\\p{L})").test(s) && !X("nicht|noch\\s+kein|erst|aufgabe|teil|\\p{L}*bake\\p{L}*|\\p{L}*gitter\\p{L}*|\\p{L}*leuchte\\p{L}*|\\p{L}*lampe\\p{L}*|\\p{L}*gerät\\p{L}*|\\d|stück").test(s)), an("psa_geliefert")],
   [["projektmanager", "chefin", "master"], ja((s) => X("(?:^|\\s)projekt(?!\\p{L})").test(s) && X("(?:^|\\s)dicht(?!\\p{L})").test(s)), (w) => `⇢g:projektab ${w.s}`],
   [["unterkunft", "chefin", "master"], ja((s, w) => w.wer && X("zimmer|unterkunft|(?:^|\\s)bett(?!\\p{L})|pension|aufenthalt").test(s) && X("stornier").test(s)), an("uk_storno")],
   [["unterkunft", "chefin", "master"], ja((s, w) => w.wer && X("umquartier").test(s)), an("uk_umzug")],

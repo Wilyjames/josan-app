@@ -9,8 +9,11 @@ const psa = (z) => ({ maId: z.mitarbeiterId, was: z.titel, tag: z.ausgegebenTag,
 export const QUELLEN = {
   /** « Unterwegs / Vor Ort / Feierabend » du téléphone, par la porte de la Präsenz-Kontrolle (droit schreiben.plan ; sans lui, null). Depuis le jour dit (aujourd'hui sinon), sans nom : la référence se construit depuis le plan. */
   async checkin(ctx, f) {
-    const { statusLesenFuer } = await import("../../../antraege/checkinStatus.js"), z = f && f.zeit, l = await statusLesenFuer(ctx.drole, (z && (z.genannt === "tag" ? z.tag : z.heute)) || null);
-    return Array.isArray(l) ? l.filter((z) => z && z.ref).map((z) => ({ ref: String(z.ref), unterwegs: txt(z.unterwegsAm), vorOrt: txt(z.vorOrtAm), feierabend: txt(z.feierabendAm) })) : null;
+    const { statusLesenFuer } = await import("../../../antraege/checkinStatus.js"), { checkinSeit } = await import("../../../../lib/assistent/wissen/fragen/index.js"), tag = checkinSeit(f && f.zeit), l = await statusLesenFuer(ctx.drole, tag || null);
+    if (!Array.isArray(l)) return null; const A = await kv("state:anwesen", {}).catch(() => null);
+    /* Z0 25.12 : die Anwesenheit auf dem Plan (Teamleiter, Einsatzleitung, ältere App) gehört dazu ; ohne sie hieß es « 0 von 13 vor Ort », obwohl 11 gemeldet waren. `platz` = Woche_Block_Tag_Platz. */
+    const dazu = A && typeof A === "object" ? Object.entries(A).map(([platz, w]) => [platz, typeof w === "string" ? { st: w } : w]).filter(([, w]) => w && w.st && (!tag || !w.ts || String(w.ts).slice(0, 10) >= tag)).map(([platz, w]) => ({ ref: "", platz, name: txt(w.name), st: txt(w.st), am: txt(w.ts) })) : [];
+    return [...l.filter((c) => c && c.ref).map((c) => ({ ref: String(c.ref), unterwegs: txt(c.unterwegsAm), vorOrt: txt(c.vorOrtAm), feierabend: txt(c.feierabendAm) })), ...dazu];
   },
   /** Les remises de PSA, sans celles qui sont annulées. Clé psa:ausgabe_signatur_1130 éteinte : l'écran ne les montre pas, Josan non plus. */
   async psaAusgaben() {

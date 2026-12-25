@@ -1,0 +1,74 @@
+// 25.12.2026 · « FRAG WILY » DANS TEAM DU BUREAU — BANC (clé team:wily_buero_1225).
+import { describe, it, expect, afterEach } from "vitest";
+import { createElement as h } from "react";
+import { renderToStaticMarkup as r } from "react-dom/server";
+import fs from "node:fs";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { BERUF } from "../../../lib/assistent/lesart.js";
+import { istBekannt } from "../../../lib/ki/beispiele1224.js";
+import { HAUS_LISTE } from "../../planspielFassung/direkt/form/hausListe.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import AssistentFrage from "../../assistent/components/AssistentFrage.jsx";
+import { WILY_BUERO_SCHALTER, WILY_FADEN_SCHALTER, wilyBueroAn, wilyFadenAn } from "../schalter.js";
+import { BUERO_PROFILE, bueroFragen } from "../buero/fragen.js";
+import { gastMelden, platz, platzAbo, platzGeben, wilyDa } from "../buero/platz.js";
+import { zielDer } from "../buero/ziel.js";
+import { WilyZeile, wilyPasst } from "../buero/WilyZeile.jsx";
+import WilyFaden from "../WilyFaden.jsx";
+
+afterEach(() => schalterLeserSetzen(null));
+const quelle = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8"), mal = (t, s) => t.split(s).length - 1;
+
+it("la clé : absente, autre valeur, illisible = AUS ; « an » = AN ; elle n'allume pas celle du Mitarbeiter", () => {
+  for (const k of [null, () => ({}), () => ({ [WILY_BUERO_SCHALTER]: true }), () => ({ [WILY_FADEN_SCHALTER]: "an" }), () => { throw new Error("x"); }]) { schalterLeserSetzen(k); expect(wilyBueroAn()).toBe(false); }
+  schalterLeserSetzen(() => ({ [WILY_BUERO_SCHALTER]: "an" })); expect(wilyBueroAn()).toBe(true); expect(wilyFadenAn()).toBe(false);
+});
+
+describe("les questions", () => {
+  it("chaque profil du bureau a les siennes, quatre, sans doublon", () => {
+    expect([...BUERO_PROFILE].sort()).toEqual(Object.keys(BERUF).filter(Boolean).sort());
+    for (const d of BUERO_PROFILE) { const l = bueroFragen(d); expect(l.length, d).toBe(4); expect(new Set(l.map((x) => x.id)).size, d).toBe(4); }
+  });
+  it("chacune est une phrase que Wily connaît pour CE profil, et son dessin existe", () => {
+    for (const d of BUERO_PROFILE) for (const f of bueroFragen(d)) { expect(istBekannt(f.satz, { drole: d }), `${d}: ${f.satz}`).toBe(true); expect(r(h(LinienIcon, { name: f.icon })), f.icon).toMatch(/<(path|circle|rect|line|polyline|g)/); }
+  }, 60000);
+});
+
+describe("le lien vers la ville", () => {
+  it("la maison dont parle la question ; rien de sûr : la ville sans but", () => {
+    const z = (frage, text = "") => (zielDer({ frage, text }) || {}).haus || null;
+    expect(z("Welche Leistungsnachweise fehlen?")).toBe("berichte"); expect(z("Welche Tankbelege fehlen?")).toBe("kraftstoff"); expect(z("Welche Betten sind frei?")).toBe("unterkunft");
+    expect(z("Wer hat noch keine Fahrt für morgen?")).toBe("fahrgemeinschaft"); expect(z("Welche Fahrzeuge sind morgen frei?")).toBe("fuhrpark"); expect(z("Welche Anträge sind offen?")).toBe("antraege");
+    expect(z("Wer kann morgen einspringen?")).toBe("wochenplan"); expect(z("Welche Nachweise laufen demnächst ab?")).toBe("verwaltung"); expect(z("Was gibt es Neues?")).toBeNull(); expect(zielDer(null)).toBeNull();
+    for (const d of BUERO_PROFILE) for (const f of bueroFragen(d)) { const x = zielDer({ frage: f.satz }); if (x) expect(HAUS_LISTE[x.haus], f.satz).toBeTruthy(); }
+  });
+});
+
+describe("la rencontre de Team et de Wily", () => {
+  it("sans Wily (profil sans la vue, clé éteinte) : rien ; la place se rend quand le chat se ferme", () => {
+    let n = 0; const ab = platzAbo(() => { n += 1; }); expect(wilyDa()).toBe(false);
+    const weg = gastMelden(); expect(wilyDa()).toBe(true); const el = {}, zu = () => {}; platzGeben(el, zu); expect(platz()).toMatchObject({ knoten: el, zurueck: zu }); const m = n; platzGeben(el, zu); expect(n).toBe(m);
+    platzGeben(null); expect(platz()).toMatchObject({ knoten: null, zurueck: null }); weg(); expect(wilyDa()).toBe(false); ab();
+  });
+  it("la ligne : son nom, sa phrase, aucun compteur ; la recherche la trouve", () => {
+    const t = r(h(WilyZeile, { onOeffnen() {} })); expect(t).toContain("Frag Wily"); expect(t).toContain("Dein Assistent aus dem Cockpit"); expect(t).not.toContain("badge");
+    expect([wilyPasst(""), wilyPasst("wily"), wilyPasst("Assist"), wilyPasst("Zwilling"), wilyPasst("Rechnung")]).toEqual([true, true, true, true, false]);
+  });
+});
+
+describe("le chat", () => {
+  const wily = { Feld: AssistentFrage, sprache: "de", kontext: { drole: "einsatzleiter", person: { name: "Bruno Probe", maId: "" } }, welt: () => ({}), tueren: { gehZu() {} } };
+  const buero = { unter: BERUF.einsatzleiter, wer: "Ich bin Wily.", fragen: bueroFragen("einsatzleiter"), stadt: h("i", { id: "stadt" }), stadtKnopf: () => h("i", { id: "knopf" }) };
+  it("au bureau : son métier, ses questions, ses deux liens ; chez le Mitarbeiter : le chat d'hier", () => {
+    const b = r(h(WilyFaden, { wily, name: "Bruno Probe", onZurueck() {}, buero })), m = r(h(WilyFaden, { wily, name: "Bruno Probe", onZurueck() {} }));
+    expect(b.replace(/<[^>]+>/g, "")).toContain(BERUF.einsatzleiter); expect(b).toContain('id="stadt"'); expect(b).toContain('id="knopf"'); expect(b).not.toContain("Wo ist mein Treffpunkt?"); for (const f of buero.fragen) expect(b).toContain(f.satz);
+    expect(m).toContain("Wo ist mein Treffpunkt?"); expect(m).toContain("aus dem Cockpit"); expect(m).not.toContain('id="stadt"');
+  });
+});
+
+it("le montage : une fois dans App.jsx, à côté du tiroir, seulement sur Team et sous la clé ; une ligne et une place dans KommTeam", () => {
+  const app = quelle("../../../legacy/App.jsx"), team = quelle("../../dispoteam/komm/KommTeam.jsx");
+  expect(mal(app, '{view==="showroom"&&<WilyGast wily={wily}/>}')).toBe(1); expect(mal(app, "<WilyGast")).toBe(1);
+  expect(quelle("../buero/WilyGast.jsx")).toContain("wilyBueroAn() ? <Gast"); expect(mal(team, "<WilyZeile ")).toBe(1); expect(mal(team, "<WilyPlatz ")).toBe(1);
+  expect(quelle("../buero/WilyGast.jsx")).toMatch(/faul\(\(\) => import\("\.\/WilyBuero\.jsx"\)\)/);
+});
