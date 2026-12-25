@@ -5,9 +5,18 @@
 //  Jamais devinée : une route pas calculée, une adresse absente se disent ; zéro n'est jamais une absence.
 //  `entf(personId)` → { km, grund } ; absente : la matrice n'est pas lue (« nicht gelesen »).
 // ============================================================
-import { betragVorschlag } from "../kraftstoff/logic.js";
+import { betragVorschlag } from "../kraftstoff/logic.js"; import { fahrMinuten } from "../fahrgemeinschaft/fahrzeit.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const zahl = (n) => Math.round(n).toLocaleString("de-DE");
+
+const klein = (x) => String(x ?? "").trim().toLowerCase();
+/** La distance mesurée passe d'abord ; sans elle (pas de route, ou une simple estimation), les km déjà déclarés par cette personne pour ce chantier. `km` : [[personId, Baustelle, km]]. */
+export function mitErfahrung(entf, km, baustelle) {
+  const da = new Map(L(km).filter((z) => klein(z[1]) === klein(baustelle) && Number(z[2]) > 0).map((z) => [String(z[0]), Number(z[2])]));
+  return (id) => { const e = entf(id); return (e && e.km != null && !e.geschaetzt) || !da.has(String(id)) ? e : { km: Math.round(da.get(String(id))), gelernt: true }; };
+}
+/** La règle du temps de trajet de la maison (fahrzeit.js, 50 km/h) : une estimation, et la ligne le dit. */
+export const fahrzeitText = (km) => { const m = fahrMinuten(km), h = Math.floor(m / 60), r = m % 60; return `etwa ${[h ? `${h}\u00a0Std.` : "", r || !h ? `${r}\u00a0Min.` : ""].filter(Boolean).join(" ")} Fahrt (geschätzt)`; };
 
 /** @returns { gelesen, km, weiteste, einsaetze, ohne, text } — km : aller simple, sur tous les Einsätze du plan. */
 export function anfahrtDesPlans(tage, entf) {
@@ -15,18 +24,18 @@ export function anfahrtDesPlans(tage, entf) {
   const je = new Map(), gruende = new Map(); let km = 0, weiteste = null, einsaetze = 0;
   for (const t of L(tage)) for (const p of L(t.personen)) {
     if (!p || p.extern || !p.id) continue;
-    if (!je.has(p.id)) { const e = (() => { try { return entf(p.id); } catch { return null; } })(); je.set(p.id, e && e.km != null && Number.isFinite(Number(e.km)) ? { km: Number(e.km) } : { km: null, grund: (e && e.grund) || "Diese Strecke ist noch nicht berechnet." }); }
+    if (!je.has(p.id)) { const e = (() => { try { return entf(p.id); } catch { return null; } })(); je.set(p.id, e && e.km != null && Number.isFinite(Number(e.km)) ? { km: Number(e.km), ...(e.gelernt ? { gelernt: true } : {}) } : { km: null, grund: (e && e.grund) || "Diese Strecke ist noch nicht berechnet." }); }
     const e = je.get(p.id); einsaetze++;
     if (e.km == null) continue;
     km += e.km; if (weiteste == null || e.km > weiteste) weiteste = e.km;
   }
   const ohneP = [...je.values()].filter((e) => e.km == null);
   for (const e of ohneP) gruende.set(e.grund, (gruende.get(e.grund) || 0) + 1);
-  const grund = [...gruende].sort((a, b) => b[1] - a[1])[0]?.[0] || null, mit = je.size - ohneP.length;
+  const grund = [...gruende].sort((a, b) => b[1] - a[1])[0]?.[0] || null, mit = je.size - ohneP.length, gelernt = [...je.values()].filter((e) => e.gelernt).length;
   if (!je.size) return { gelesen: true, km: null, weiteste: null, einsaetze: 0, ohne: 0, text: "keine eigene Person im Plan" };
   if (!mit) return { gelesen: true, km: null, weiteste: null, einsaetze, ohne: ohneP.length, grund, text: String(grund).replace(/\.$/, "") };
-  return { gelesen: true, km, weiteste, einsaetze, ohne: ohneP.length, grund,
-    text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
+  return { gelesen: true, km, weiteste, einsaetze, ohne: ohneP.length, grund, ...(gelernt ? { gelernt } : {}),
+    text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km, ${fahrzeitText(weiteste)}${gelernt ? ` · ${gelernt} aus früheren Fahrten` : ""}${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
 }
 
 /**
