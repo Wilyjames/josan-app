@@ -108,7 +108,7 @@ function Alle({ lage, karten, stufe, oeffnen, meldung, zu }) {
 /** Le Lohn a son propre compte, à part : le mois contrôlé dans cette session, sinon « noch nicht geprüft ». Un nombre, jamais un nom ni un montant. */
 const LohnReihe = ({ lohn, hin }) => <ul className="zn-reihen"><Reihe data-lohn={lohn.punkte ?? "ungeprueft"} was={tt(lohn.was)} unter={tt(lohn.unter)} knopf={lohn.ziel ? <ZnKnopf onClick={() => hin(lohn.ziel)}>{tt(lohn.geste)}</ZnKnopf> : null} /></ul>;
 
-export default function MeinZwillingNeu({ liste: roh, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, nennen = null, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null, lohnMonat = null /* { z, profil, Karte, Blatt } : le mois de paie, chez qui il est au travail */, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
+export default function MeinZwillingNeu({ liste: roh, von = null, vorschlaege, getan, angekuendigt = null, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, nennen = null, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null, lohnMonat = null /* { z, profil, Karte, Blatt } : le mois de paie, chez qui il est au travail */, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
   const liste = useWiederOben(roh);   // ce qui est de nouveau ouvert passe en tête (V10)
   const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle)), [stufe, setStufe] = useState((kam && kam.stufe) || null);
   // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
@@ -202,6 +202,7 @@ export default function MeinZwillingNeu({ liste: roh, von = null, vorschlaege, g
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}
       <Geloest />
+      {angekuendigt}
       {vorne && eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
       <div className="zn-fach">
       {ruhe ? <>{vorschlaegeZu}{getanZu}

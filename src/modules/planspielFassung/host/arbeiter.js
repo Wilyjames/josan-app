@@ -68,7 +68,10 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
     /** Le Worker démarre maintenant, sans rien lire encore. */
     vorbereiten: () => los(),
     async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await los(); if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); const z = stillZeugnis(); if (z || attestiert) schick({ art: 'still', zeugnis: z }); attestiert = !!z; schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
-    tabellen: () => (E ? E.tabellen() : new Promise((ok, nein) => { tab = { ok, nein }; los().then(() => { if (!E) schick({ art: 'tabellen' }) }) })),
+    tabellen: () => {   // zwei können fragen, bevor die Antwort da ist (still gelesen, dann geöffnet) : eine Frage, beide bekommen sie
+      if (E) return E.tabellen(); if (tab) return tab.p
+      let ok, nein; const p = new Promise((j, n) => { ok = j; nein = n }); tab = { ok, nein, p }; los().then(() => { if (!E) schick({ art: 'tabellen' }) }); return p
+    },
     stand: () => (E ? E.stand() : stand),
     /** La page fermée, il peut rester (halten.js) : dans son Worker il ne gêne personne ; sur le fil de l'écran, si. */
     kannWarten: () => lebt && !E && !!W,

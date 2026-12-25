@@ -202,8 +202,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
   const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe aller Wochen, je */ /* Baustelle — dieselbe Box-Regel, eine Woche nach der anderen. */ const ausgabeRueckgabe = useMemo(() => lnAusgabeRueckgabe((data && data.weeks) || [], lnState, sd, dokumente), [data, lnState, sd, dokumente]);
-  const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
-    [data, lnState]);
+  const qualitaet = useMemo(() => sakraQualitaet(data, lnState, dokumente),
+    [data, lnState, dokumente]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
     [fuelreqQ.data, sd, tbZuordnungQ.data]);
   // n°274 : `data` en 4ᵉ argument — la double affectation d'une facture se voit

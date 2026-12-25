@@ -1,0 +1,18 @@
+/* ZWILLING-SMART-3 · 25.12.2026 — « Angekündigt » : les mêmes lignes dans Smart, dans « Mein Zwilling » et dans la Lage. Seulement les couleurs de l'app : clair et sombre sans règle à part. */
+.zan{margin:0;padding:0;list-style:none;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);color:var(--tinte);min-width:0;container-type:inline-size;font-size:var(--fs-md);line-height:1.4;text-align:start}
+.zan *{box-sizing:border-box}
+.zan-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.375rem 1rem;align-items:center;min-width:0;padding:.75rem .875rem}
+.zan-zeile+.zan-zeile{border-top:1px solid var(--linie-weich,var(--linie))}
+.zan-zeile strong{display:block;font-weight:620;line-height:1.35;overflow-wrap:anywhere}
+.zan-zeile small{display:block;margin-top:.125rem;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:anywhere}
+.zan-zeile small[data-worauf]{color:var(--tinte)}
+.zan-zeile small[data-antwort]{color:var(--tinte);font-weight:600}
+.zan-zeile[data-stand=ok] strong{font-weight:500;color:var(--tx-muted)}
+.zan-knopf,.zan-mehr{min-height:2.75rem;margin:0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.zan-knopf{padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.5625rem;background:var(--flaeche);color:var(--tinte)}
+.zan-knopf:hover:not(:disabled){background:var(--flaeche-tief,var(--flaeche))}
+.zan-knopf:disabled{opacity:.55;cursor:default}
+.zan-mehr{align-self:flex-start;padding:0;border:0;background:none;color:var(--akzent-tx,var(--tinte))}
+.zan :is(button):focus-visible,.zan-mehr:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+.zan-leer{margin:0;padding:.625rem 0;font-size:var(--fs-sm);color:var(--tx-muted)}
+@container (max-width:30rem){.zan-zeile{grid-template-columns:minmax(0,1fr)}.zan-knopf{width:100%}}

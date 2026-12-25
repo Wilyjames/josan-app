@@ -217,7 +217,7 @@ describe("n°27 — verrou illisible ≠ mois clos, côté Fuhrpark (clé + sper
 describe("n°29 / 30 / 32 / 33 — textes (clé)", () => {
   it("n°30 : « vom nächsten Lohn » cède au mois réel sous la clé", () => {
     const src = quelle("../components/LohnabzuegeTab.jsx");
-    expect(src).toMatch(/details: auditFix1208An\(\) && l\.monat/);
+    expect(src).toMatch(/details: <>\{auditFix1208An\(\) && l\.monat/);
   });
   it("n°29 : les mois des toasts et puces Fuhrpark se lisent par leur nom sous la clé", () => {
     const src = quelle("../components/FuhrparkAbzuegeTeil.jsx");

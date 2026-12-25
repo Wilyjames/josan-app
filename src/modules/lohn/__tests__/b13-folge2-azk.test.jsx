@@ -190,7 +190,7 @@ describe("③ R6-Notizen", () => {
     expect(leer.getQueryCache().find({ queryKey: AZK_AUSZAHLUNG_KETTE_QK }), "alle Schalter AUS : keine Abfrage").toBeUndefined();
     const L = lies("../components/LohnBereich.jsx");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(L).toContain("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");
+    expect(L).toContain('<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdatenF(tt("AZK-Regel ändern?"))} journal={journal} />');
   });
   it("(b) das Etikett im Grund-Dialog ist ein Etikett, kein graues Kästchen", () => {
     const h = renderToStaticMarkup(<Bestaetigen titel="AZK Vormonat von Hand setzen" text="x" eingabe={{ label: "Grund", pflicht: true }} onOk={() => {}} onAbbrechen={() => {}} gefahr={false} />);
