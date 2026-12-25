@@ -846,3 +846,7 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction, cinquième passage (25.12., 21:27)
 
 - Premier lecteur du plan, f8e5d900a8d, 80 questions jamais vues : **21 justes (26 %)**, 1 question utile, 43 à côté, 1 écran, 14 rien. Trop strict, refait en 0aa87df29d1, nouvelle liste à venir. Liste : `wily-fehler/FRAGEN-LEITUNG-5-f8e5d900a8d.md`.
+
+## Questions de direction, sixième passage (25.12., 21:44)
+
+- Lecteur du plan refait, 5afc5bf1551, 80 questions jamais vues : **30 justes (38 %)**, 42 à côté, 2 écrans, 6 rien. Jours 4 sur 20, Baustellen 1 sur 14, véhicules 6 sur 8. Liste et droits à trancher : `wily-fehler/FRAGEN-LEITUNG-6-5afc5bf1551.md`.
