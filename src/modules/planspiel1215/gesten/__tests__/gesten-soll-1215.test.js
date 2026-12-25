@@ -50,8 +50,8 @@ describe("soll · probe schreibt nichts", () => {
     expect(r.glieder).toEqual([{ nr: 4, vorher: 0.5, nachher: 0.97, gedeckelt: null }]);
     expect(P.sollSetzen).not.toHaveBeenCalled();
   });
-  it("Glied 1 und 6, ungültige Werte : abgelehnt, nichts berechnet", () => {
-    expect(soll.probe({ ziel: "glied:6", geste: "ersetzen", wert: 0.9 }).nein).toMatch(/Lohn bleibt außen/);
+  it("Glied 6 geht (Chef, 25.12.), Glied 1 und ungültige Werte : abgelehnt, nichts berechnet", () => {
+    expect(soll.probe({ ziel: "glied:6", geste: "ersetzen", wert: 0.9 }).ok).toBe(true);
     expect(soll.probe({ ziel: "glied:1", geste: "ersetzen", wert: 0.9 }).nein).toMatch(/Vertrag/);
     expect(soll.probe({ ziel: "glied:3", geste: "ersetzen", wert: 0 }).ok).toBe(false);
     expect(soll.probe({ ziel: "glied:3", geste: "ersetzen", wert: 1.2 }).ok).toBe(false);

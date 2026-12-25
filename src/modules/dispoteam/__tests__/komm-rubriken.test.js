@@ -59,10 +59,10 @@ describe("komm-rubriken · lecture", () => {
 });
 
 describe("komm-rubriken · ce qui n'existe pas au serveur", () => {
-  it("pièce jointe dans un groupe : drapeau fermé (240500 non livré), aucun envoi", () => {
-    expect(GRUPPE_ANHANG_SERVER).toBe(false);
+  it("pièce jointe dans un groupe : ouverte depuis le 25.12.2026 (ordre du Chef), message et pièce en un appel", () => {
+    expect(GRUPPE_ANHANG_SERVER).toBe(true);
     const src = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    expect(src).toMatch(/if \(istGruppe && !GRUPPE_ANHANG_SERVER\) \{ if \(toast\) toast\(tt\("Anhänge in Gruppen kommen bald\."\), "info"\); return; \}/);
+    for (const ort of ['anhangMit("dispo"', 'anhangMit("alle"', 'anhangMit("gruppe:" + gId']) expect(src).toContain(ort);
   });
   it("les RPC branchées sont celles posées en staging (noms exacts)", () => {
     const src = readFileSync("src/modules/dispoteam/kommServer.js", "utf8");

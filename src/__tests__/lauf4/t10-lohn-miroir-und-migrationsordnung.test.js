@@ -50,6 +50,7 @@
 //     la RLS éteinte — c'est-à-dire pire que l'arrêt franc. Le correctif doit
 //     rendre l'ÉTAT, pas seulement le silence.
 // ============================================================
+import { BETRIEBSWERT_KEYS } from "../../lib/betriebswerte1225.js";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -149,6 +150,7 @@ function lecturesDeAppConfig() {
       // 14.11 (P1 P25, train 41) : un filtre .in("key", [...]) est aussi un filtre (src/data/backendFlag.js au gel 39).
       const dans = /\.in\(\s*["']key["']\s*,\s*\[([^\]]*)\]\s*\)/.exec(queue);
       if (eq) clefs.add(eq[1]);
+      else if (/\.in\(\s*["']key["']\s*,\s*BETRIEBSWERT_KEYS\s*\)/.test(queue)) for (const c of BETRIEBSWERT_KEYS) clefs.add(c);   // 25.12 : la liste fermée des Betriebswerte, nommée par sa constante
       else if (dans) for (const c of dans[1].matchAll(/["']([^"']+)["']/g)) clefs.add(c[1]);
       else nues.push(`${path.relative(ROOT, f)} (JS)`);
     }

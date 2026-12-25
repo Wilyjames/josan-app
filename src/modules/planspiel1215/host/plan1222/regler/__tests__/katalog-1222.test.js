@@ -50,7 +50,7 @@ describe("les mots couvrent toutes les Fristen de l'app", () => {
 describe("valeur, origine, conseil", () => {
   it("une Frist réglée par la Leitung, une autre au standard, une étape d'Ablauf", () => {
     const k = bauen(), a = reglerNach(k, "frist.objektiv.ln_3t"), b = reglerNach(k, "frist.objektiv.ruecklauf_2t"), s = reglerNach(k, "frist.schritt.ersatz#1");
-    expect([a.heute.text, a.heute.herkunft.key, a.empfohlen.wert]).toEqual(["5 Werktage", "leitung", 3]);
+    expect([a.heute.text, a.heute.herkunft.key, a.empfohlen]).toEqual(["5 Werktage", "leitung", null]);   // 25.12. : le conseil vient de la mesure, jamais « zurück zum Standard »
     expect([b.heute.text, b.heute.herkunft.key, b.empfohlen]).toEqual(["2 Werktage", "standard", null]);
     expect([s.name, s.heute.text, s.orte]).toEqual(["Frist: Ersatz suchen", "1 Werktag", ["abl.ersatz"]]);
   });
@@ -89,9 +89,15 @@ describe("droits et choses fermées", () => {
     for (const id of ["selbst.global", "autonomie.z1", "ablauf.D1.x", "verteilung.z2"]) expect(reglerNach(k, id).darf, id).toMatchObject({ ja: false, warum: expect.stringMatching(/Geschäftsführung/) });
   });
   it("le droit du serveur gagne : sans lui, rien", () => { expect(alle(bauen("chefin", probeQuellen(), {})).filter((r) => r.darf.ja)).toEqual([]); });
-  it("Lohn est visible, jamais réglable, partout", () => {
-    const k = bauen(), lohn = [...k.regler, reglerNach(k, "autonomie.zl"), reglerNach(k, "verteilung.zl")].filter((r) => /lohn|vorschuss|glied\.6/.test(r.id) || /zl$/.test(r.id));
-    expect(lohn.length).toBeGreaterThan(8); expect(lohn.filter((r) => !r.fest || r.darf.ja || r.empfohlen).map((r) => r.id)).toEqual([]);
+  it("Lohn se règle comme le reste (Chef, 25.12.) ; fermé : qui VOIT la paie, et l'Ablauf tant que son effet est éteint ; jamais un conseil de monter seul", () => {
+    const les = (q) => { const k = bauen("chefin", q); return [k, [...k.regler, reglerNach(k, "autonomie.zl"), reglerNach(k, "verteilung.zl")].filter((r) => r.lohn)]; };
+    const [k, lohn] = les(probeQuellen()), zu = lohn.filter((r) => r.fest).map((r) => r.id);
+    expect(lohn.length).toBeGreaterThan(8); expect(zu.filter((id) => !/^(vertretung|traeger|verteilung|ablauf)\./.test(id))).toEqual(["soll.profil.lohn.au_3t"]);   // sans mesure : sa propre phrase, pas « Lohn »
+    for (const id of ["frist.objektiv.vorschuss_2t", "autonomie.zl"]) expect(reglerNach(k, id).darf.ja, id).toBe(true);
+    expect(reglerNach(bauen("master"), "autonomie.zl").darf.ja).toBe(false); expect(reglerNach(bauen("lohn"), "frist.objektiv.vorschuss_2t").darf.ja).toBe(false);
+    expect(lohn.filter((r) => ["ablauf", "autonomie"].includes(r.art) && r.empfohlen && r.empfohlen.wert > 3)).toEqual([]);
+    const an = les({ ...probeQuellen(), lohnWirktAn: true })[1].filter((r) => r.art === "ablauf"); expect(an.length).toBeGreaterThan(0); expect(lohn.filter((r) => r.art === "ablauf" && !r.fest)).toEqual([]);
+    expect(an.some((r) => !r.fest) || an.every((r) => /noch nicht verbunden/.test(r.fest.satz))).toBe(true);
     expect(reglerNach(k, "vertretung.lnb").grenzen.optionen.find((o) => o.wert === "lohn").gesperrt).toBe(true);
   });
 });

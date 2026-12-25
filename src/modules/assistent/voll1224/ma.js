@@ -156,8 +156,8 @@ export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGera
 const SAG_IHM = /^(?:bitte\s+)?(?:sag|sage|schreib|schreibe)\s+(?:bitte\s+)?(?:(?:dem|der)\s+)?(?!mir\b|uns\b|dem\b|der\b|büro\b|chef\b)\p{L}+,?\s+(?:bitte\s+)?(?:er|sie|dass?)\s+\S/iu;
 vorrangSetzen(maVorrang, maKurz, (s) => (FRAGT_ICH.test(txt(s)) ? null : alsMeldung(s) || maUnbekannt(s)), (s) => (FRAGT_ICH.test(txt(s)) ? null : maAussage(s) || (SAG_IHM.test(txt(s)) ? `Schreib der Disposition: ${txt(s)}` : null)));
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
-export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
-  const satz = lesbar(roh), g = geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
+export function maBefehl(roh, { welt = null, id = null } = {}, { STUFE, VERLAUF }) {
+  const satz = lesbar(roh), g = id ? MA_GESTEN.find((x) => x.id === id) : geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
   return { titel: g.titel, fehlt: [], lesart: { roh }, buero: { id: g.id, satz, unklar: null, fremd: false, zu: welt && welt.ma && welt.ma.nurLesen ? NUR_LESEN : null }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
 }
