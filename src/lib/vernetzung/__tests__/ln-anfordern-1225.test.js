@@ -18,6 +18,7 @@ import { ereignisMelden, folgenVon } from "../ereignis.js";
 import { ANGABEN_SCHALTER, BRAUCHT, HEBT_AUF, fehlendeAngaben } from "../angaben1225.js";
 import { LN_ANFORDERN_SCHALTER } from "../wirkung/lnFehlt1225.js";
 import { DOMAENE } from "../wirkung/index.js";
+import { klartext } from "../../../modules/zwillingRegler/vernetzung/auftragKlartext.js";
 import { server } from "./_server1225.js";
 
 const G = vi.hoisted(() => ({ gesendet: [], weg: [], woche: null, faellt: null }));
@@ -55,6 +56,10 @@ describe("Der Fund « Nachweis fehlt »", () => {
     await passage(S); S.tick(); await faelligeAusfuehren({}, S); expect(S.alle()).toHaveLength(1); expect(G.gesendet.filter((g) => g.typ === "ln_angefordert")).toHaveLength(1);
     expect(await rueckgaengigMachen(S.alle()[0], {}, S)).toMatchObject({ lief: true }); expect(M.get("state:lnanfragen")).toEqual([]);
     await passage(S); expect(S.alle()).toHaveLength(1);   // zurückgenommen heißt : nicht noch einmal
+  });
+  it("die Zeile nennt Baustelle, Zeitraum und Person, keine technischen Felder", () => {
+    const e = { key: "k", tag: TAG, bi: "1", titel: "Probe Nord", anr: "A-1", von: "2026-12-14", bis: "2026-12-18", empfaenger: "m1, m2" }, personen = new Map([["m1", { name: "Probe Eins" }], ["m2", { name: "Probe Zwei" }]]);
+    expect(klartext(e, { personen })).toBe("Probe Nord, 14.12.2026 bis 18.12.2026 · an Probe Eins, Probe Zwei"); expect(klartext({ ...e, bis: e.von, empfaenger: "m1" }, { personen: null })).toBe("Probe Nord, 14.12.2026 · an 1 Person, Namen nicht gelesen"); expect(klartext({ ...e, empfaenger: "a, b, c, d" }, { personen })).toContain("an 4 Personen");
   });
   it("Stufe 3 : eine Frage ; Stufe 2 : ein Vorschlag ; Stufe 1 : nichts entsteht", async () => {
     for (const [n, s] of [[3, ["wartet_ja"]], [2, ["vorschlag"]], [1, []]]) { stufe(n); const S = server(); await passage(S); S.tick(); await faelligeAusfuehren({}, S); expect([n, S.alle().map((x) => x.status)]).toEqual([n, s]); } expect(G.gesendet).toEqual([]);
