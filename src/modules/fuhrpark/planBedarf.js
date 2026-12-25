@@ -24,7 +24,7 @@ import { allEinsaetzeGemerkt as allEinsaetze } from "../../lib/woche.js";   // 2
 import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
 import { ohneTuevDatumAn, OHNE_TUEV_DATUM_TEXT } from "../v2/ressourcen/ohneTuevDatum1224.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
-import { fahrzeugEmpfehlung } from "./effizienz.js";
+import { fahrzeugEmpfehlung } from "./effizienz.js"; import { baldTage } from "../../lib/warnFristen1225.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
 import { schalterAn } from "../../data/backendFlag.js"; import { abHeute } from "../../lib/abHeute1223.js";
 import { mitFahrerPlatz } from "../v2/ressourcen/plaetze1222.js";   // fix:v2_fahrzeug_plaetze_1222 (AUS : la valeur d'avant)
@@ -265,7 +265,7 @@ export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge =
   const fahrzeugeGenutzt = proFz.filter((x) => x.summe.anzahl > 0 || kostenFz.has(x.fahrzeug.id)).map((x) => ({
     fahrzeugId: x.fahrzeug.id, kennzeichen: clean(x.fahrzeug.kennzeichen), fahrten: x.summe.anzahl, km: Math.round(x.summe.km * 10) / 10,
     kraftstoff: x.summe.betrag || 0, kfzKosten: kostenFz.get(x.fahrzeug.id) || 0 }));
-  const ende = new Date(`${sonntag}T12:00:00`), grenze = new Date(`${plusTage(sonntag, 30)}T12:00:00`);
+  const ende = new Date(`${sonntag}T12:00:00`), grenze = new Date(`${plusTage(sonntag, baldTage())}T12:00:00`);
   // BA-05 / R-05 (M2.audit-flotte) : la semaine EN COURS se juge à aujourd'hui, pas au dimanche — un TÜV
   // encore valable mercredi n'est pas « abgelaufen » ; le permis compte ses jours depuis aujourd'hui.
   // Semaine passée ou à venir : au dimanche, comme avant. La liste « frei » (planifier la semaine) reste au dimanche.

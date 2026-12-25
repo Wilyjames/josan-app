@@ -190,6 +190,7 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B("wo (?:können|könnten|sollten) wir (?:am meisten |noch )?(?:geld )?sparen", Z("wi-f5"), GELD),
   B(`(?:wie viel|wie viele) prozent(?: der| von den| aller)? (?:schichten|posten|plätze|stellen) (?:sind|waren)${ZEIT} besetzt|wie (?:hoch|gut) (?:ist|sind)(?: die| unsere)? (?:besetzung|besetzungsquote|auslastung|schichten besetzt)${ZEIT}`, Z("plan-f26", "$1$2")),
   B(`(?:was|welche) (?:sind|waren)(?: die| unsere)? größten? (?:kosten|ausgaben|kostenarten?)${ZEIT}|was kostet(?: uns)?${ZEIT} am meisten`, Z("wi-f9", "größte$1$2"), GELD),
+  B(`wie (?:war|lief|ist|läuft)(?: denn)? (?:der |im )?${MONATE} (?:im vergleich|verglichen|gegenüber)(?: zum?| mit| zu)?(?: dem)? ${MONATE}|(?:der )?${MONATE} (?:gegen|gegenüber|verglichen mit|im vergleich zu[mr]?)(?: dem| den)? ${MONATE}`, "Vergleiche $1$3 mit $2$4"),
   B(`(?:ist|war) (?:der |dieser )?${MONATE} (?:besser|schlechter|teurer|günstiger|billiger) als (?:der |letzter )?${MONATE}`, "Vergleiche die Kosten $1 mit $2", GELD),
   B(`(?:wie viel )?umsatz (?:macht|bringt)(?: uns)?(?: ein| jeder| je)? (?:mitarbeiter|person|kopf|kollege)|wie viel (?:bringt|erwirtschaftet) (?:ein|jeder) mitarbeiter`, Z("koo-f7", "umsatzperson"), GELD),
   B("(?:welche|wie viele) rechnungen (?:kommen|müssen|sollen)(?: noch)? (?:rein|reinkommen|bezahlt werden)|welches geld kommt noch(?: rein)?|wie viel geld kommt noch(?: rein)?", "Welche Rechnungen sind noch nicht bezahlt", GELD),

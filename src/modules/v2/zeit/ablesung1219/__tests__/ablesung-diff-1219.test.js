@@ -16,7 +16,7 @@ const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 /** La ligne exacte du lot dans la liste pilote (plan.js, SCHLUESSEL). */
 const PLAN_LIGNE = "  { key: \"concept:v2_ablesung_diff_1219\", phase: \"vorbereitung\", sieht: MOTOR, was: \"Unterschied zwischen zwei Ablesungen (Motor)\" },   // compte 3 (pilot-173-174 ①)";
 /** Liste FERMÉE des fichiers de l'app qui ont le droit d'importer le moteur du lot : aucun. */
-const IMPORTEURE_ERLAUBT = [];
+const IMPORTEURE_ERLAUBT = ["src/modules/v2/ansicht/zwilling/StundenSeit1225.jsx", "src/modules/v2/ansicht/zwilling/__tests__/stunden-seit-1225.test.jsx"];   // JUMEAU-3, 25.12. : « Bestätigte Stunden dieser Woche »
 
 const T1 = berlinMinuten("2026-12-14", "16:00"), T2 = berlinMinuten("2026-12-15", "09:30");
 const S = (id, baustelle, zeit, geplant, bestaetigt) => ({ id, baustelle, tag: "2026-12-14", zeit, geplant, bestaetigt });
