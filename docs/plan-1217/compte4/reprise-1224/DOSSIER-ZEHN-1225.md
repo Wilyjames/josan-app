@@ -4,7 +4,7 @@ Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 9fb7a00
 
 ## Sixième passage, 25.12., 07:40 à 08:05
 
-Tous les dix sur b15e2f3c57d ; puis 7 et 6 (1440) et 9 (1440 et 390) sur la tête zug46 72062500064. **Huit essais sur dix sont verts.**
+Tous les dix sur b15e2f3c57d ; puis 7 et 6 (1440) et 9 (1440 et 390) sur la tête zug46 72062500064. **Sept essais sur dix sont verts** (1, 2, 3, 6, 7, 8, 9).
 
 | N° | Essai | Résultat | Reste |
 |---|---|---|---|
