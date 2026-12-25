@@ -265,7 +265,7 @@ export const GEFRAGT = [
   ["ma", "telefon von aufsicht musterstadt brauche", "ma-f22"],
   ["ma", "mein ausweis sipo bis wann gut", "ma-f14"],
   ["ma", "muss ich warnleuchte mitbringen oder is schon da", "ma-f3"],
-  ["ma", "wieviel plus stunden ich hab auf konto", "ma-f90"],
+  ["ma", "wieviel plus stunden ich hab auf konto", "ma-f5"],
   ["ma", "neue jacke wann kommt, ich warte schon lang", "ma-f90"],
   ["ma", "treffpunkt is wo genau bitte karte", "ma-f2"],
   ["ma", "Wie lange war ich dieses Jahr krank?", "ma-f42"],
