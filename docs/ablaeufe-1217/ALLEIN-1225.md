@@ -5,9 +5,9 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 21 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 22 |
 | Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 43 |
-| FEHLT : das Ende eines anderen Ablaufs stößt ihn an, gibt aber die nötigen Angaben nicht mit : er führt nichts aus | 18 |
+| Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
 | Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 16 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
@@ -15,13 +15,14 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | Noch ohne Eintrag im Register der Türen | 147 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (21)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (22)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
 | D1.app.ersatzKette | Ersatz über die Ersatzkette einplanen | ein gemeldeter Ausfall |
 | D1.app.lnEskalation | Status einer Aufgabe setzen | das Ende eines anderen Ablaufs |
 | D1.koordination.organisationAkzeptieren | Organisation akzeptieren | das Ende eines anderen Ablaufs |
+| D2.ln.anfordern | Leistungsnachweis beim Sakra anfordern | ein Fund |
 | D4.arbeitsunfall.verbandbuch | Abweichung zum Arbeitsunfall eröffnen (Ursache klären) | ein Fund |
 | D4.audit.auditMappeVorbereiten | Korrektur als erledigt melden (Nachweis in der Kette vorhanden) | ein Fund |
 | D4.audit.nkAbschlussTl | Abweichung schließen (Wirksamkeit bestätigt) | ein Fund |
@@ -89,28 +90,27 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | projekte.ablauf.nachtragBeantragen | Nachtrag aus dem LV-Alarm erfassen | Ein Nachtrag mit Betrag entsteht nur nach deinem Ja: höchstens Stufe 3 |
 | unterkunft.ablauf.vertragZahlung | Vertrag zur Fiche nehmen, Vertrag anlegen, Zahlungsplan erzeugen, Zahlung klären | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 
-## FEHLT : das Ende eines anderen Ablaufs stößt ihn an, gibt aber die nötigen Angaben nicht mit : er führt nichts aus (18)
+## Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) (17)
 
 | Ablauf | Was | Warum |
 |---|---|---|
-| D1.koordination.aufgabeZuweisenUndPruefen | Aufgabe zuweisen | Folgt auf D1.koordination.befundWiederkehr |
-| D1.koordination.organisationVorschlagen | Organisation vorschlagen | Folgt auf D1.koordination.berichtLesenUndBearbeiten, D1.koordination.entscheidungsfeld |
-| D2.ln.anfordern | Leistungsnachweis beim Sakra anfordern | Folgt auf D2.ln.selbstHochladen, D5.band.bandHandeln, D2.ln.unterschrift, D5.ln.kwFehlt |
-| D2.ln.klaerung | Klärung zu einem LN-Eintrag stellen | Folgt auf D2.ln.pruefung |
-| D2.ln.zeitraum | Zeitraum der Box akzeptieren | Folgt auf D2.ln.selbstHochladen |
-| D2.notation.stellungnahmeAnfordern | Stellungnahme erfassen und anfordern | Folgt auf D2.notation.durchfuehrungMalus |
-| D2.projektierung.planLesen | Dossier der Projektierung speichern | Folgt auf D2.projektierung.erinnerungen, D2.projektierung.planErneuern, D2.projektierung.tafelAufgaben |
-| D4.phasec.kontrolle | Freigabe des QM erteilen | Folgt auf D4.phasec.checklistePruefen |
-| D4.statistik.kostenZuordnung | Kostenmodell einstellen | Folgt auf D4.statistik.eigeneKosten |
-| D4.statistik.wirtschaftsAlarme | Wirtschafts-Regeln setzen | Folgt auf D4.statistik.kostenZuordnung, D4.statistik.leistungszeitraum |
-| D4.todo.zugewieseneAufgabeBearbeiten | Organisation vorschlagen | Folgt auf D4.todo.aufgabeZuweisen, D4.todo.fristErinnerung |
-| fahrgemeinschaft.ablauf.fahrten | Fahrt anlegen | Folgt auf fahrgemeinschaft.ablauf.fahrerAusfall |
-| fahrgemeinschaft.ablauf.pflege | Fahrgemeinschaft ändern | Folgt auf fahrgemeinschaft.ablauf.austritt, fahrgemeinschaft.ablauf.fahrerAusfall, fahrgemeinschaft.ablauf.maAntwort, fahrgemeinschaft.ablauf.storno, fahrgemeinschaft.ablauf.vorschlag |
-| kraftstoff.ablauf.einstellungen | Verbrauchsregeln speichern | Folgt auf kraftstoff.ablauf.system |
-| kraftstoff.ablauf.leitstandPruefung | Beleg prüfen | Folgt auf kraftstoff.ablauf.papierkorb, kraftstoff.ablauf.postfachTankbeleg |
-| kraftstoff.ablauf.papierkorb | Tankbeleg wiederherstellen | Folgt auf kraftstoff.ablauf.postfachTankbeleg |
-| material.ablauf.baustellen_qr | QR-Code der Baustelle erzeugen | Folgt auf material.ablauf.katalog |
-| material.ablauf.verlust | Verlust durch Mitarbeiter entscheiden | Folgt auf material.ablauf.austritt, material.ablauf.ma_rueckgabe, material.ablauf.uebergabe_nachsorge |
+| D1.koordination.aufgabeZuweisenUndPruefen | Aufgabe zuweisen | Folgt auf D1.koordination.befundWiederkehr ; die Angabe bringt : wer die Aufgabe vergibt |
+| D1.koordination.organisationVorschlagen | Organisation vorschlagen | Folgt auf D1.koordination.berichtLesenUndBearbeiten, D1.koordination.entscheidungsfeld ; die Angabe bringt : wer die Aufgabe hat, nennt seinen Termin |
+| D2.ln.klaerung | Klärung zu einem LN-Eintrag stellen | Folgt auf D2.ln.pruefung ; die Angabe bringt : wer den Nachweis prüft, stellt die Frage |
+| D2.ln.zeitraum | Zeitraum der Box akzeptieren | Folgt auf D2.ln.selbstHochladen ; die Angabe bringt : wer den Nachweis liest, kennt den Zeitraum |
+| D2.notation.stellungnahmeAnfordern | Stellungnahme erfassen und anfordern | Folgt auf D2.notation.durchfuehrungMalus ; die Angabe bringt : wer den Vorfall kennt |
+| D2.projektierung.planLesen | Dossier der Projektierung speichern | Folgt auf D2.projektierung.erinnerungen, D2.projektierung.planErneuern, D2.projektierung.tafelAufgaben ; die Angabe bringt : der gelesene Sicherungsplan |
+| D4.phasec.kontrolle | Freigabe des QM erteilen | Folgt auf D4.phasec.checklistePruefen ; die Angabe bringt : das QM gibt frei |
+| D4.statistik.kostenZuordnung | Kostenmodell einstellen | Folgt auf D4.statistik.eigeneKosten ; die Angabe bringt : die Buchhaltung wählt |
+| D4.statistik.wirtschaftsAlarme | Wirtschafts-Regeln setzen | Folgt auf D4.statistik.kostenZuordnung, D4.statistik.leistungszeitraum ; die Angabe bringt : die Geschäftsführung setzt die Grenze |
+| D4.todo.zugewieseneAufgabeBearbeiten | Organisation vorschlagen | Folgt auf D4.todo.aufgabeZuweisen, D4.todo.fristErinnerung ; die Angabe bringt : wer die Aufgabe hat, nennt seinen Termin |
+| fahrgemeinschaft.ablauf.fahrten | Fahrt anlegen | Folgt auf fahrgemeinschaft.ablauf.fahrerAusfall ; die Angabe bringt : wer die Fahrt plant |
+| fahrgemeinschaft.ablauf.pflege | Fahrgemeinschaft ändern | Folgt auf fahrgemeinschaft.ablauf.austritt, fahrgemeinschaft.ablauf.fahrerAusfall, fahrgemeinschaft.ablauf.maAntwort, fahrgemeinschaft.ablauf.storno, fahrgemeinschaft.ablauf.vorschlag ; die Angabe bringt : wer die Gruppe ändert |
+| kraftstoff.ablauf.einstellungen | Verbrauchsregeln speichern | Folgt auf kraftstoff.ablauf.system ; die Angabe bringt : die Geschäftsführung setzt die Grenze |
+| kraftstoff.ablauf.leitstandPruefung | Beleg prüfen | Folgt auf kraftstoff.ablauf.papierkorb, kraftstoff.ablauf.postfachTankbeleg ; die Angabe bringt : wer den Beleg sieht, kennt den Betrag |
+| kraftstoff.ablauf.papierkorb | Tankbeleg wiederherstellen | Folgt auf kraftstoff.ablauf.postfachTankbeleg ; die Angabe bringt : wer den Beleg zurückholen will |
+| material.ablauf.baustellen_qr | QR-Code der Baustelle erzeugen | Folgt auf material.ablauf.katalog ; die Angabe bringt : wer die Baustelle wählt |
+| material.ablauf.verlust | Verlust durch Mitarbeiter entscheiden | Folgt auf material.ablauf.austritt, material.ablauf.ma_rueckgabe, material.ablauf.uebergabe_nachsorge ; die Angabe bringt : wer über den Verlust entscheidet |
 
 ## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (16)
 
