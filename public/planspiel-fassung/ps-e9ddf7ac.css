@@ -3970,7 +3970,7 @@ html.dos #tafelR.modi .fkt button.an{font-weight:var(--jo-fest);box-shadow:none}
 html.dos #tafelR.modi .fkt .ico{display:none}
 html.dos #tafelR .teil.eng:has(>.fkt:last-child){padding-bottom:12px}
 @media(max-width:950px){
-html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -24px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
+html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -16px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
 html.dos #tafelR.modi .fkt::-webkit-scrollbar{display:none}
 html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){min-height:44px;font-size:var(--jo-14)}
 html.dos #tafelR.modi .fkt::after{content:"";flex:0 0 24px}
