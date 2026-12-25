@@ -1,6 +1,6 @@
 # Appels et Ko d'une page ouverte (Z1, 25.12.2026)
 
-Banc, réglages de la production, données d'essai, Ko compressés. Avant : zug43-stand-0045. Après : 7d323faa332, les deux clés allumées.
+Banc, réglages de la production, données d'essai, Ko compressés. Avant : zug43-stand-0045. Après : le même état plus ce lot, les deux clés allumées. L'état livré (7d323faa332, repris sur zug44-stand-0225) a été ouvert quatre minutes au banc : aucun refus, aucune erreur ; il n'a pas été remesuré en entier.
 
 ## Temps réel, 16 minutes, trois postes ouverts ensemble, sonnette entre eux (la mesure la plus proche de la réalité)
 
