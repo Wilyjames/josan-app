@@ -1805,9 +1805,10 @@
         "src/modules/bestaetigung/rueckweg1224.js:42",
         "src/modules/bestaetigung/rueckweg1224.js:59",
         "src/modules/bestaetigung/rueckweg1224.js:60",
+        "src/modules/bestaetigung/rueckweg1224.js:74",
         "src/modules/bestaetigung/rueckweg1224.js:90"
       ],
-      "raison": "« Rückgängig » d'une reprise de semaine, d'un retour WhatsApp ou d'un cas clos : l'image d'avant se remet si rien n'a changé depuis ; motif et Verlauf ; inverse des gestes de toujours"
+      "raison": "« Rückgängig » d'une reprise de semaine, d'un retour WhatsApp, d'une Zusage levée pour absence ou d'un cas clos : l'image d'avant se remet si rien n'a changé depuis ; motif et Verlauf ; inverse des gestes de toujours"
     }
   ],
   "nonEcritures": [

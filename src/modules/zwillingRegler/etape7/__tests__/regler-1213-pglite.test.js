@@ -191,7 +191,7 @@ describe("④ Fristen", () => {
     await s("chefin", "profil", "verwaltung", null);
     expect((await w("P-1", "verwaltung")).wert).toBe(21);
     expect((await H.q("select count(*)::int n from public.zwilling_frist where element = 'nachweis' and portee = 'profil' and not aktiv"))[0].n).toBe(1);
-    expect((await H.q("select count(*)::int n from public.zwilling_regler_verlauf where art = 'frist'"))[0].n).toBe(4);
+    expect((await H.q("select count(*)::int n from public.zwilling_regler_verlauf where art = 'frist' and ziel like 'vorwarnung:nachweis@%'"))[0].n).toBe(4);   // 25.12. : nur die vier Schritte von hier ; Migrationen setzen eigene Fristen mit eigener Spur
   });
 });
 

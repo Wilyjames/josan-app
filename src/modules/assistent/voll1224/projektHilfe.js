@@ -47,10 +47,12 @@ export const mitOrt = (z, o) => { const gesagt = orteImSatz(o.satz, o.welt)[0]; 
 export function einProjekt(satz, projekte, bsp) {
   const r = projektFinden(satz, projekte); if (r.projekt) return r;
   if (r.mehrere.length) return { halt: `Mehrere Projekte passen. Nenn bitte die Nummer. ${bsp}`, zeilen: [["Passt", kurz(r.mehrere.map(projektZeile))]] };
+  const nr = /(?:^|[^\p{L}\d])(A-\d{3,6})(?!\d)/iu.exec(txt(satz)); if (nr && projekte.length) return { halt: `Den Auftrag ${nr[1].toUpperCase()} finde ich in keinem Projekt. ${bsp}`, zeilen: [["Projekte", kurz(projekte.map(projektZeile))]] };   // A5 25.12 : die Nummer war gesagt, es gibt sie nur nicht
   return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 
-export const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
+/** Gerechnet, nicht gesucht : ein Tag, der keiner ist, ließ die Schleife nie enden (S1 25.12). */
+export const montag = (iso) => { const t = new Date(`${iso}T12:00:00Z`).getUTCDay(); return Number.isFinite(t) ? berlinTagPlus(iso, -((t + 6) % 7)) : iso; };
 export const kwVonTag = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
 /** Le lundi de la semaine dite (KW, letzte, diese, nächste) ; la KW la plus proche d'aujourd'hui ; `null` : aucune semaine dite. */
 export function wocheDit(satz, jetzt) {

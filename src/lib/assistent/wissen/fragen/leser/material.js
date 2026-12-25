@@ -7,7 +7,7 @@ import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer }
 const zahlImSatz = (t) => txt(t).split(/[^\p{L}\d]+/u).map((w) => (/^\d+$/.test(w) ? +w : zahlAus(w) || 0)).find((n) => n > 1) || 0;
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive, ding, spitze } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive, ding, spitze, zahl } from "../werkzeug.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
@@ -61,8 +61,10 @@ export const MATERIAL = {
     titel: "Überfällige Rückgaben", quelle: "Lager (Ausgaben ohne Rückgabe) und Wochenplan (Ende der Baustelle)", braucht: ["plan", "material"],
     leser(x) {
       const m = x.q.material, l = materialRueckgabeQuelle({ inventar: m.inventar, bewegungen: m.bewegungen, weeks: x.weeks, rueckgaben: m.rueckgaben, jetzt: x.jetzt }).filter((r) => (x.f.baustelle ? istOrt(x, r.baustelle) : true) && istArtikel(x, r.name));
-      return satz(l.length ? `${zahlWort(l.length, "Rückgabe ist", "Rückgaben sind")}${ORT(x)} überfällig.` : `Keine Rückgabe ist${ORT(x)} überfällig.`,
-        l.map((r) => ({ text: `${r.name}${r.baustelle ? `, ${r.baustelle}` : ""}${r.frist ? `: fällig seit ${datum(r.frist)}` : ": überfällig"}`, ziel: VER, ...draussenDing(r) })), { ziel: VER });
+      const wer = (r) => { const [aid, ort] = txt(r.id).split("|"), a = liste(m.inventar).find((e) => txt(e.id) === aid); if (!a) return null; const n = (artikelStand(a, liste(m.bewegungen)).jeBaustelle || {})[ort]; if (!(n > 0)) return null; const { anteile } = traegerAnteile(liste(m.bewegungen), { artikelId: a.id, baustelle: ort, menge: n }); return { n, e: txt(a.einheit), namen: [...new Set(anteile.map((t) => txt(t.name)).filter(Boolean))] }; };   // S2 25.12 : « Wer hat noch …? » nennt die Person und die Menge
+      const W = new Map(l.map((r) => [r.id, wer(r)])), leute = [...new Set(l.flatMap((r) => (W.get(r.id) || { namen: [] }).namen))], fragtWer = /^\s*wer\b/iu.test(txt(x.f.roh)) && leute.length > 0, bei = (r) => { const w = W.get(r.id); return w ? `${zahl(w.n)} ${w.e || "Stück"}${w.namen.length ? ` bei ${w.namen.join(" und ")}` : ", ohne Namen ausgegeben"}, ` : ""; };
+      return satz(fragtWer ? `${leute.slice(0, 3).join(", ")}${leute.length > 3 ? ` und ${leute.length - 3} weitere` : ""} ${leute.length > 1 ? "haben" : "hat"} noch Material. ${zahlWort(l.length, "Rückgabe ist", "Rückgaben sind")}${ORT(x)} überfällig.` : l.length ? `${zahlWort(l.length, "Rückgabe ist", "Rückgaben sind")}${ORT(x)} überfällig.` : `Keine Rückgabe ist${ORT(x)} überfällig.`,
+        l.map((r) => ({ text: `${r.name}${r.baustelle ? `, ${r.baustelle}` : ""}${W.get(r.id) ? `, ${bei(r).slice(0, -2)}` : ""}${r.frist ? `: fällig seit ${datum(r.frist)}` : ": überfällig"}`, ziel: VER, ...draussenDing(r) })), { ziel: VER });
     },
   },
   "mat-f3": {

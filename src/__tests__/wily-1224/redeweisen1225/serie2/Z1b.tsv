@@ -1,0 +1,920 @@
+mm_meldung	mundart	Dem Joris sei Verlustmeldung lehn mr ab, s Zeig liegt im Wage	wer=Joris Fernbach; text=ablehnen
+mm_meldung	mundart	De Valustmeidung vom Piet kannst oanehma, des is wirkli weg	wer=Piet Entwurf; text=annehmen
+mm_meldung	mundart	Dat wat dr Arvid als verlore jemeldet hät, wees mer aff	wer=Arvid Brachfeld; text=ablehnen
+mm_meldung	mundart	Die Verlustmeldung vonne Alba winkste durch, stimmt schon	wer=Alba Testmann; text=annehmen
+mm_meldung	mundart	Dem Dario seine Valustmäldung nähm mor nich an, der had das noch	wer=Dario Beispiel; text=ablehnen
+mm_meldung	diktat	lehn die verlust meldung von linus ab liegt im lager	wer=Linus Tannreich; text=ablehnen
+mm_meldung	diktat	verlust meldung sverre annehmen	wer=Sverre Morgental; text=annehmen
+mm_meldung	diktat	ähm die meldung wegen verlust von kleo ab lehnen	wer=Cleo Musterfeld; text=ablehnen
+mm_meldung	diktat	bruno verlust mel dung bestätigen punkt	wer=Bruno Probst-Probe; text=annehmen
+mm_meldung	ohnewort	Elif meldet die Lampe als weg, aber ich hab das Ding gerade selber im Regal gesehen	wer=Elif Übungsberg; text=ablehnen
+mm_meldung	ohnewort	Was Enno als verschwunden angegeben hat, ist tatsächlich nicht auffindbar, das akzeptieren wir	wer=Enno Sandmark; text=annehmen
+mm_meldung	ohnewort	Joris sein angeblich verlorener Helm hängt am Haken in der Werkstatt	wer=Joris Fernbach; text=ablehnen
+mm_meldung	ohnewort	Arvid hat glaubhaft erklärt dass das Gitter vom Zug erfasst wurde, die Meldung geht so durch	wer=Arvid Brachfeld; text=annehmen
+mm_meldung	wenigdeutsch	Piet sagen weg, aber nicht weg, Meldung nein	wer=Piet Entwurf; text=ablehnen
+mm_meldung	wenigdeutsch	Alba Sache verloren wirklich, Meldung ja OK	wer=Alba Testmann; text=annehmen
+mm_meldung	rede	Du, ich hab mit dem Polier gesprochen, die Sachen von Dario liegen noch im Container, weis seine Verlustmeldung also bitte zurück	wer=Dario Beispiel; text=ablehnen
+mm_meldung	rede	Es bringt nichts länger zu suchen, die von Linus gemeldete Warnleuchte ist futsch, nimm die Verlustmeldung bitte an	wer=Linus Tannreich; text=annehmen
+mm_meldung	kurz	Sverres Verlustmeldung ablehnen	wer=Sverre Morgental; text=ablehnen
+mm_meldung	zwei	Lehn Cleos Verlustmeldung ab und mahne bei Cleo die Rückgabe an	wer=Cleo Musterfeld; text=ablehnen
+mm_meldung	fehlt	Die Verlustmeldung lehnst du ab, das Zeug ist da	fragt=wer
+mm_storno	mundart	Dr Helm isch wieder da, nemm de Verlust zrück	text=Helm
+mm_storno	mundart	De Handlampn is wieda auftaucht, storniers	text=Handlampe
+mm_storno	mundart	Dat Rottenwarngerät es widder do, Verlust stornieren	text=Rottenwarngerät
+mm_storno	mundart	Die Warnweste hat sich anjefunden, mach den Verlust rückgängig	text=Warnweste
+mm_storno	mundart	De Warnleichde is widdor da, nimm dn Valust naus	text=Warnleuchte
+mm_storno	diktat	stor niere den verlust vom absperr gitter wieder da	text=Absperrgitter
+mm_storno	diktat	verlust absperr bake zurück nehmen	text=Absperrbake
+mm_storno	diktat	ähm der verlust von der hand lampe stornieren gefunden	text=Handlampe
+mm_storno	diktat	warn leuchte verlust storno punkt	text=Warnleuchte
+mm_storno	ohnewort	Das Warngerät, das wir abgeschrieben hatten, lag die ganze Zeit unter der Plane im Kombi 4	text=Rottenwarngerät
+mm_storno	ohnewort	Ein Nachbar hat die Absperrbake vorbeigebracht, die als weg gebucht war	text=Absperrbake
+mm_storno	ohnewort	Die drei vermissten Gitter stehen doch in Übungstal hinterm Tunnelportal, die sind gar nicht verloren	text=Absperrgitter; menge=3; ort=Übungstal Tunnel
+mm_storno	ohnewort	Der Helm, der gestern als verschwunden eingetragen wurde, lag im Spind	text=Helm
+mm_storno	wenigdeutsch	Weste nicht verloren, ist da, Verlust weg machen	text=Warnweste
+mm_storno	wenigdeutsch	Lampe wieder gefunden, verloren streichen	text=Handlampe
+mm_storno	rede	Gute Nachricht zwischendurch, der Sverre hat beim Aufräumen die Warnleuchte entdeckt, die wir als Verlust gebucht hatten, bitte stornieren	text=Warnleuchte
+mm_storno	rede	Wily, die Absperrgitter aus der Verlustbuchung sind heute mit dem LKW zurückgekommen, mach also die Buchung wieder rückgängig	text=Absperrgitter
+mm_storno	kurz	Helmverlust stornieren	text=Helm
+mm_storno	zwei	Storniere den Verlust vom Rottenwarngerät und buch es danach nach Testdorf um	text=Rottenwarngerät
+mm_storno	fehlt	Das ist wieder aufgetaucht, storniere den Verlust	fragt=text
+mm_bestand	mundart	Vo de Helm hemm mr 42 im Lager, setz des so	text=Helm; menge=42
+mm_bestand	mundart	De Warnwestn san 65, stöi an Bestand um	text=Warnweste; menge=65
+mm_bestand	mundart	Bei de Handlampe sen et jetz 18, maach dat en et System	text=Handlampe; menge=18
+mm_bestand	mundart	Absperrbaken ham wa noch 87, schreib dat so rein	text=Absperrbake; menge=87
+mm_bestand	mundart	Vun dn Glämborn, also Warnleichdn, sin 23 da, drag das ein	text=Warnleuchte; menge=23
+mm_bestand	diktat	setz den be stand von warn leuchte auf vierzehn	text=Warnleuchte; menge=14
+mm_bestand	diktat	bestand absperr gitter auf hundert zwanzig	text=Absperrgitter; menge=120
+mm_bestand	diktat	ähm rotten warn gerät bestand ist jetzt sechs	text=Rottenwarngerät; menge=6
+mm_bestand	diktat	helm bestand ändern auf drei und dreißig	text=Helm; menge=33
+mm_bestand	ohnewort	Ich hab gezählt, im Regal liegen genau 52 Westen und im Computer steht was anderes	text=Warnweste; menge=52
+mm_bestand	ohnewort	Inventur Handlampen ergab 11 Stück	text=Handlampe; menge=11
+mm_bestand	ohnewort	Laut Liste 90 Gitter, auf dem Hof stehen aber 104, die Zahl muss stimmen	text=Absperrgitter; menge=104
+mm_bestand	ohnewort	Von den Baken sind es in Wirklichkeit nur 70	text=Absperrbake; menge=70
+mm_bestand	wenigdeutsch	Warnleuchte Lager jetzt 30, ändern Zahl	text=Warnleuchte; menge=30
+mm_bestand	wenigdeutsch	Helm ich zählen 27, du schreiben richtig	text=Helm; menge=27
+mm_bestand	rede	Wily, wir haben heute Nachmittag alles durchgezählt und bei den Rottenwarngeräten kommen wir auf 9, korrigier bitte den Bestand	text=Rottenwarngerät; menge=9
+mm_bestand	rede	Damit ich Montag nicht falsch ausgebe, stell mir den Lagerbestand der Warnwesten bitte jetzt auf 44 Stück	text=Warnweste; menge=44
+mm_bestand	kurz	Handlampen: Bestand 16	text=Handlampe; menge=16
+mm_bestand	zwei	Setz den Bestand vom Helm auf 38 und bestell 10 Warnwesten nach	text=Helm; menge=38
+mm_bestand	fehlt	Ändere den Bestand bei den Absperrgittern	fragt=menge
+mm_lieferung	mundart	30 Warnweste send komme, buch se ei	text=Warnweste; menge=30
+mm_lieferung	mundart	De Lieferung is do, 15 Handlampn, nimm s auf	text=Handlampe; menge=15
+mm_lieferung	mundart	Dä LKW hät 40 Absperrjitter jebraat, buch die	text=Absperrgitter; menge=40
+mm_lieferung	mundart	Grad sind 25 Helme anjekommen, pack die innen Bestand	text=Helm; menge=25
+mm_lieferung	mundart	Es sin 8 Waarnleichdn geliefärd wordn, dräg die ein	text=Warnleuchte; menge=8
+mm_lieferung	diktat	buch die lieferung zwölf absperr baken	text=Absperrbake; menge=12
+mm_lieferung	diktat	lieferung da vier rotten warn geräte	text=Rottenwarngerät; menge=4
+mm_lieferung	diktat	ähm zwanzig warn leuchten sind geliefert worden buchen	text=Warnleuchte; menge=20
+mm_lieferung	diktat	waren eingang fünfzig warn westen	text=Warnweste; menge=50
+mm_lieferung	ohnewort	Der Paketdienst hat eben einen Karton mit 10 Handlampen abgestellt	text=Handlampe; menge=10
+mm_lieferung	ohnewort	Vom Händler stehen 60 neue Baken auf der Palette vor der Tür	text=Absperrbake; menge=60
+mm_lieferung	ohnewort	Die bestellten Helme sind endlich eingetrudelt, 18 Stück	text=Helm; menge=18
+mm_lieferung	ohnewort	Ich hab gerade beim Spediteur für 24 Gitter unterschrieben, die sind jetzt bei uns	text=Absperrgitter; menge=24
+mm_lieferung	wenigdeutsch	Neue Weste gekommen 35, Lager schreiben	text=Warnweste; menge=35
+mm_lieferung	wenigdeutsch	Lieferung Lampe sechs Stück heute	text=Handlampe; menge=6; wann=24.12.2026
+mm_lieferung	rede	Du, kurz vor den Feiertagen kam doch noch was an, nämlich 5 Rottenwarngeräte, sei so gut und buch die Lieferung	text=Rottenwarngerät; menge=5
+mm_lieferung	rede	Hallo, der Arvid hat die Sendung angenommen und nachgezählt, es sind 32 Warnleuchten, bitte als Zugang erfassen	text=Warnleuchte; menge=32
+mm_lieferung	kurz	Lieferung: 45 Baken	text=Absperrbake; menge=45
+mm_lieferung	zwei	Buch die Lieferung von 14 Helmen und druck danach den Lieferschein für Testdorf	text=Helm; menge=14
+mm_lieferung	fehlt	Die Absperrgitter sind geliefert worden, buch sie ein	fragt=menge
+mm_defekt	mundart	Die Warnleuchte goht wieder, s war bloß d Batterie	text=Warnleuchte; menge=1
+mm_defekt	mundart	Des Rottenwarngerät is nimma zum retten, schmeiß ma weg	text=Rottenwarngerät
+mm_defekt	mundart	Dä Helm es durchjeresse, dä kütt en de Tonn	text=Helm
+mm_defekt	mundart	Die Absperrbake hamwa wieder zusammenjeflickt, is wieder heil	text=Absperrbake
+mm_defekt	mundart	Dor Sperrzaun, das Gittor, is widdor gschweißt, gannste als ganz buchn	text=Absperrgitter
+mm_defekt	diktat	die hand lampe ist repariert neue birne	text=Handlampe
+mm_defekt	diktat	warn weste weg geworfen weil zerrissen	text=Warnweste
+mm_defekt	diktat	ähm zwei defekte warn leuchten sind jetzt ent sorgt	text=Warnleuchte; menge=2
+mm_defekt	diktat	rotten warn gerät wieder heile von der reparatur zurück	text=Rottenwarngerät
+mm_defekt	ohnewort	Die kaputte Handlampe liegt jetzt im Elektroschrott	text=Handlampe
+mm_defekt	ohnewort	Das defekte Gitter hat der Joris geschweißt, steht wie neu da	text=Absperrgitter
+mm_defekt	ohnewort	Beim Helm mit dem Riss war nichts mehr zu machen, ab in den Container damit	text=Helm
+mm_defekt	ohnewort	Die drei Baken aus der Defektkiste leuchten und stehen wieder	text=Absperrbake; menge=3
+mm_defekt	wenigdeutsch	Lampe kaputt jetzt wieder gut, ich machen	text=Handlampe
+mm_defekt	wenigdeutsch	Weste alt kaputt, Müll, du schreiben	text=Warnweste
+mm_defekt	rede	Ich hab den Vormittag in der Werkstatt gebastelt und die Warnleuchte mit dem Wackelkontakt läuft wieder, buch sie bitte als repariert	text=Warnleuchte
+mm_defekt	rede	Der Hersteller meint, eine Reparatur lohnt sich nicht, deshalb ist das defekte Rottenwarngerät bei uns in den Müll gewandert	text=Rottenwarngerät
+mm_defekt	kurz	Handlampe repariert: Kabel	text=Handlampe
+mm_defekt	zwei	Die Absperrbake ist repariert, und bestell außerdem 5 neue Helme nach	text=Absperrbake
+mm_defekt	fehlt	Das defekte Teil ist wieder ganz, trag das ein	fragt=text
+mm_weg	mundart	Schmeiß dr Artikel Flatterband aus dr Lischt, brauchet mr nimme	text=Flatterband
+mm_weg	mundart	Den Artikl Schneeschaufel kannst ausse haun	text=Schneeschaufel
+mm_weg	mundart	Dä Artikel Kniematte kann us de Lis russ	text=Kniematte
+mm_weg	mundart	Hau ma den Artikel Signalhorn ausm System	text=Signalhorn
+mm_weg	mundart	Dn Ardiggl Regenjagge löschde, den führn mor nimmeh	text=Regenjacke
+mm_weg	diktat	lösch den artikel kabel trommel fünfzig meter doppelt angelegt	text=Kabeltrommel 50 Meter
+mm_weg	diktat	artikel funk gerät löschen	text=Funkgerät
+mm_weg	diktat	ähm den arti kel span gurt ent fernen	text=Spanngurt
+mm_weg	diktat	material stamm kabel brücke raus löschen punkt	text=Kabelbrücke
+mm_weg	ohnewort	Feuerlöscher verwalten wir nicht mehr selber, der Eintrag soll aus der Materialliste verschwinden	text=Feuerlöscher
+mm_weg	ohnewort	Hammer als eigene Position im Lager ist Unsinn, weg mit dem Eintrag	text=Hammer
+mm_weg	ohnewort	Sandsack steht zweimal in der Artikelliste, der leere zweite muss raus	text=Sandsack
+mm_weg	ohnewort	Die Leiter wurde versehentlich als Lagerartikel angelegt, die gehört da gar nicht hin	text=Leiter
+mm_weg	wenigdeutsch	Pylone Artikel nicht brauchen, weg aus Liste	text=Pylone
+mm_weg	wenigdeutsch	Sache Gehörschutz in Liste doppelt, löschen eine	text=Gehörschutz
+mm_weg	rede	Wir haben uns entschieden, die Stirnlampen nicht weiter zu führen, nimm den Artikel bitte komplett aus dem Lagerprogramm raus	text=Stirnlampe
+mm_weg	rede	Du, beim Testen hatte jemand einen Artikel namens Stromaggregat angelegt, den wir gar nicht besitzen, lösch den bitte wieder	text=Stromaggregat
+mm_weg	kurz	Artikel Erdungsstange löschen	text=Erdungsstange
+mm_weg	zwei	Lösch den Artikel Kabelbinder und leg dafür den Artikel Klettband mit Bestand 50 an	text=Kabelbinder
+mm_weg	fehlt	Da ist ein Artikel doppelt angelegt, lösch den	fragt=text
+mm_transfer	mundart	Bring 5 Warnleuchte vo Musterstadt nüber nach Beispielhause	text=Warnleuchte; menge=5; ort=Beispielhausen Bf
+mm_transfer	mundart	Fiar Absperrbaken ziag ma vo Modellinge nach Übungstal um	text=Absperrbake; menge=4; ort=Übungstal Tunnel
+mm_transfer	mundart	Schuv 10 Absperrjitter vun Testdorf no Probeheim	text=Absperrgitter; menge=10; ort=Probeheim Strecke
+mm_transfer	mundart	Die zwei Handlampen aus Probeheim sollen rüber auf Modellingen, buch dat um	text=Handlampe; menge=2; ort=Modellingen Hbf
+mm_transfer	mundart	Sächs Warnwästn machsde von Ibungsdal nach Musterstadd riwwer	text=Warnweste; menge=6; ort=Musterstadt Gbf
+mm_transfer	diktat	lager zwei absperr gitter von muster stadt nach test dorf um an joris	text=Absperrgitter; menge=2; ort=Testdorf BÜ; wer=Joris Fernbach
+mm_transfer	diktat	ver leg drei hand lampen von musterstadt nach test dorf	text=Handlampe; menge=3; ort=Testdorf BÜ
+mm_transfer	diktat	ähm ein rotten warn gerät von beispiel hausen nach probe heim um lagern	text=Rottenwarngerät; menge=1; ort=Probeheim Strecke
+mm_transfer	diktat	acht helme von modell ingen nach übungs tal verschieben	text=Helm; menge=8; ort=Übungstal Tunnel
+mm_transfer	ohnewort	In Testdorf stehen 12 Baken nutzlos rum und in Beispielhausen fehlen genau so viele	text=Absperrbake; menge=12; ort=Beispielhausen Bf
+mm_transfer	ohnewort	Der Arvid hat vier Leuchten von Probeheim mitgenommen nach Musterstadt, das soll im System auch so stehen	text=Warnleuchte; menge=4; ort=Musterstadt Gbf; wer=Arvid Brachfeld
+mm_transfer	ohnewort	Die 20 Gitter liegen nicht mehr in Übungstal, die sind seit heute früh in Modellingen	text=Absperrgitter; menge=20; ort=Modellingen Hbf
+mm_transfer	ohnewort	Alba braucht in Testdorf zwei von den Warngeräten, die in Musterstadt übrig sind	text=Rottenwarngerät; menge=2; ort=Testdorf BÜ; wer=Alba Testmann
+mm_transfer	wenigdeutsch	3 Weste von Modellingen gehen Probeheim, umschreiben	text=Warnweste; menge=3; ort=Probeheim Strecke
+mm_transfer	wenigdeutsch	Lampen zwei Testdorf nach Übungstal, du buchen	text=Handlampe; menge=2; ort=Übungstal Tunnel
+mm_transfer	rede	Wily, der Sverre fährt sowieso rüber, also buch bitte fünf Absperrbaken von Musterstadt an die Baustelle Modellingen um	text=Absperrbake; menge=5; ort=Modellingen Hbf
+mm_transfer	rede	Weil Kunde Drei früher anfängt, müssen 15 Absperrgitter direkt von Beispielhausen nach Übungstal wandern, ohne Umweg übers Lager	text=Absperrgitter; menge=15; ort=Übungstal Tunnel
+mm_transfer	kurz	2 Leuchten Probeheim→Testdorf	text=Warnleuchte; menge=2; ort=Testdorf BÜ
+mm_transfer	zwei	Verschieb 6 Helme von Musterstadt nach Probeheim und druck dafür einen Lieferschein	text=Helm; menge=6; ort=Probeheim Strecke
+mm_transfer	fehlt	Bring 4 Warnleuchten von Musterstadt rüber auf die andere Baustelle	fragt=ort
+mm_verbrauch	mundart	In Testdorf send 3 Warnweschte verbraucht worde, buch des	text=Warnweste; menge=3; ort=Testdorf BÜ
+mm_verbrauch	mundart	Buach zwoa Absperrbaken in Übungstal als verbraucht	text=Absperrbake; menge=2; ort=Übungstal Tunnel
+mm_verbrauch	mundart	En Probeheim sen 5 Handlampe opjebruch, schriev dat fott	text=Handlampe; menge=5; ort=Probeheim Strecke
+mm_verbrauch	mundart	Vier Helme sind in Modellingen draufjejangen, als Verbrauch rin	text=Helm; menge=4; ort=Modellingen Hbf
+mm_verbrauch	mundart	In Beispielhausn had mor 6 Warnleichdn vobrauchd, das buchsde	text=Warnleuchte; menge=6; ort=Beispielhausen Bf
+mm_verbrauch	diktat	buch ein absperr gitter in muster stadt als ver braucht	text=Absperrgitter; menge=1; ort=Musterstadt Gbf
+mm_verbrauch	diktat	verbrauch zehn absperr baken modell ingen	text=Absperrbake; menge=10; ort=Modellingen Hbf
+mm_verbrauch	diktat	ähm in test dorf sind acht warn westen auf gebraucht	text=Warnweste; menge=8; ort=Testdorf BÜ
+mm_verbrauch	diktat	drei warn leuchten übungs tal ver brauch buchen	text=Warnleuchte; menge=3; ort=Übungstal Tunnel
+mm_verbrauch	ohnewort	In Musterstadt haben die Jungs 7 Westen so eingesaut, die sind durch, war ja Einwegzeug	text=Warnweste; menge=7; ort=Musterstadt Gbf
+mm_verbrauch	ohnewort	Die 12 Baken in Probeheim sind einbetoniert und kommen nie mehr zurück	text=Absperrbake; menge=12; ort=Probeheim Strecke
+mm_verbrauch	ohnewort	Zwei Lampen in Beispielhausen sind leergebrannt, die waren nur für einmal gedacht	text=Handlampe; menge=2; ort=Beispielhausen Bf
+mm_verbrauch	ohnewort	Von den Gittern in Modellingen bleiben 3 fest beim Kunden stehen, die sind aufgebraucht für uns	text=Absperrgitter; menge=3; ort=Modellingen Hbf
+mm_verbrauch	wenigdeutsch	Testdorf 2 Helm benutzt fertig, verbraucht schreiben	text=Helm; menge=2; ort=Testdorf BÜ
+mm_verbrauch	wenigdeutsch	Übungstal Weste fünf alle weg benutzt, Verbrauch	text=Warnweste; menge=5; ort=Übungstal Tunnel
+mm_verbrauch	rede	Du, ich hab mit dem Teamleiter in Musterstadt telefoniert, dort sind 9 Warnleuchten durch den normalen Einsatz aufgebraucht, bitte so buchen	text=Warnleuchte; menge=9; ort=Musterstadt Gbf
+mm_verbrauch	rede	Für die Kostenaufstellung an Kunde Zwei erfass bitte noch, dass wir in Probeheim 4 Absperrbaken verbraucht haben	text=Absperrbake; menge=4; ort=Probeheim Strecke
+mm_verbrauch	kurz	Verbrauch Beispielhausen: 6 Westen	text=Warnweste; menge=6; ort=Beispielhausen Bf
+mm_verbrauch	zwei	Buch 2 Baken in Testdorf als verbraucht und bestell dafür gleich neue nach	text=Absperrbake; menge=2; ort=Testdorf BÜ
+mm_verbrauch	fehlt	In Modellingen haben wir Warnwesten verbraucht, buch das	fragt=menge
+mm_art	mundart	D Warnwescht isch ab jetzt Verbrauchszeig, stell des um	text=Warnweste
+mm_art	mundart	De Handlampn führst ab sofort ois Verbrauchsmaterial	text=Handlampe
+mm_art	mundart	Dat Flatterband es Verbruchsmaterial, änder dat	text=Flatterband
+mm_art	mundart	Mach ma die Kabelbinder zu Verbrauchskram	text=Kabelbinder
+mm_art	mundart	Dor Sandsagg zählt nu als Vobrauchsmaderial, sdell das ein	text=Sandsack
+mm_art	diktat	mach absperr bake zum ver brauchs material	text=Absperrbake
+mm_art	diktat	warn leuchte als verbrauchs material kennzeichnen	text=Warnleuchte
+mm_art	diktat	ähm der helm soll verbrauchs material werden	text=Helm
+mm_art	diktat	kniem atte auf verbrauch umstellen	text=Kniematte
+mm_art	ohnewort	Gehörschutz kriegen wir eh nie zurück, das soll das System auch nicht mehr erwarten	text=Gehörschutz
+mm_art	ohnewort	Regenjacken behält jeder, führ die künftig nicht mehr als Leihsache	text=Regenjacke
+mm_art	ohnewort	Die Pylone geht nach dem Einsatz sowieso in den Müll, ändere ihre Art entsprechend	text=Pylone
+mm_art	ohnewort	Bei Spanngurten soll keine Rückgabe mehr verlangt werden, die sind zum Aufbrauchen	text=Spanngurt
+mm_art	wenigdeutsch	Weste nicht zurück bringen, Art Verbrauch machen	text=Warnweste
+mm_art	wenigdeutsch	Kabelbrücke jetzt Verbrauch Sache, ändern	text=Kabelbrücke
+mm_art	rede	Wir haben in der Runde beschlossen, dass die Stirnlampen nicht mehr zurückkommen müssen, stell den Artikel bitte auf Verbrauchsmaterial um	text=Stirnlampe
+mm_art	rede	Damit mich die App nicht ständig an offene Ausgaben erinnert, markier die Absperrbake doch bitte als Verbrauchsartikel	text=Absperrbake
+mm_art	kurz	Flatterband ist Verbrauchsmaterial	text=Flatterband
+mm_art	zwei	Stell die Handlampe auf Verbrauchsmaterial um und setz ihren Preis auf 12 Euro	text=Handlampe
+mm_art	fehlt	Mach den Artikel zum Verbrauchsmaterial	fragt=text
+mm_verlust	mundart	In Testdorf fehlet 2 Warnleuchte, buch se als Verluscht	text=Warnleuchte; menge=2; ort=Testdorf BÜ
+mm_verlust	mundart	In Übungstal is a Absperrgitter gstoin wordn	text=Absperrgitter; menge=1; ort=Übungstal Tunnel
+mm_verlust	mundart	En Probeheim sen drei Bake fott, schriev die als verlore	text=Absperrbake; menge=3; ort=Probeheim Strecke
+mm_verlust	mundart	In Modellingen is ne Handlampe flöten jejangen	text=Handlampe; menge=1; ort=Modellingen Hbf
+mm_verlust	mundart	In Beispielhausn fähln vier Wästn, dräg dn Valust ein	text=Warnweste; menge=4; ort=Beispielhausen Bf
+mm_verlust	diktat	buch ein absperr gitter in muster stadt als ver lust	text=Absperrgitter; menge=1; ort=Musterstadt Gbf
+mm_verlust	diktat	zwei helme sind weg trag den verlust ein	text=Helm; menge=2
+mm_verlust	diktat	ähm ein rotten warn gerät in test dorf verloren gegangen	text=Rottenwarngerät; menge=1; ort=Testdorf BÜ
+mm_verlust	diktat	fünf warn leuchten verlust übungs tal	text=Warnleuchte; menge=5; ort=Übungstal Tunnel
+mm_verlust	ohnewort	Über Nacht haben uns in Musterstadt drei Baken die Füße bekommen	text=Absperrbake; menge=3; ort=Musterstadt Gbf
+mm_verlust	ohnewort	Ich zähl in Probeheim nur 8 statt 10 Gittern und gefunden werden die nicht mehr	text=Absperrgitter; menge=2; ort=Probeheim Strecke
+mm_verlust	ohnewort	Der Bagger hat in Modellingen eine Warnleuchte mitgenommen, keine Spur mehr davon	text=Warnleuchte; menge=1; ort=Modellingen Hbf
+mm_verlust	ohnewort	Sechs Westen sind spurlos verschwunden, abschreiben	text=Warnweste; menge=6
+mm_verlust	wenigdeutsch	Beispielhausen ein Lampe weg, nicht finden, Verlust	text=Handlampe; menge=1; ort=Beispielhausen Bf
+mm_verlust	wenigdeutsch	Helm drei geklaut Testdorf, schreiben verloren	text=Helm; menge=3; ort=Testdorf BÜ
+mm_verlust	rede	Schlechte Nachricht aus Übungstal, bei der Kontrolle heute früh war ein Warngerät nicht mehr da, buch das bitte als Verlust	text=Rottenwarngerät; menge=1; ort=Übungstal Tunnel
+mm_verlust	rede	Die Polizei meint, wir sehen die Sachen nicht wieder, also erfass bitte sieben Absperrbaken in Probeheim als verloren	text=Absperrbake; menge=7; ort=Probeheim Strecke
+mm_verlust	kurz	Verlust: 2 Gitter Modellingen	text=Absperrgitter; menge=2; ort=Modellingen Hbf
+mm_verlust	zwei	Buch 3 Warnleuchten in Musterstadt als Verlust und bestell gleich 10 neue	text=Warnleuchte; menge=3; ort=Musterstadt Gbf
+mm_verlust	fehlt	In Testdorf sind Helme weggekommen, buch den Verlust	fragt=menge
+mm_korr	mundart	Beim Joris warns bloß 4 Warnleuchte, ned 6, verbesser des	wer=Joris Fernbach; text=Warnleuchte; menge=4
+mm_korr	mundart	Am Arvid hob i 12 Baken gebn und ned 10, richt des	wer=Arvid Brachfeld; text=Absperrbake; menge=12
+mm_korr	mundart	Dä Piet hät nur zwei Lampe kräje, nit drei, änder die Usjab	wer=Piet Entwurf; text=Handlampe; menge=2
+mm_korr	mundart	Bei die Ausgabe anne Alba stimmt die Zahl nich, waren 5 Westen	wer=Alba Testmann; text=Warnweste; menge=5
+mm_korr	mundart	Dor Dario had sieben Helme gegricht, ni acht, korrigier das	wer=Dario Beispiel; text=Helm; menge=7
+mm_korr	diktat	korrigier die ausgabe an enno acht absperr gitter statt zehn verzählt	wer=Enno Sandmark; text=Absperrgitter; menge=8
+mm_korr	diktat	ausgabe linus ändern auf drei warn leuchten	wer=Linus Tannreich; text=Warnleuchte; menge=3
+mm_korr	diktat	ähm bei sverre waren es vierzehn baken nicht vier	wer=Sverre Morgental; text=Absperrbake; menge=14
+mm_korr	diktat	kleo ausgabe hand lampen auf sechs be richtigen	wer=Cleo Musterfeld; text=Handlampe; menge=6
+mm_korr	ohnewort	Ich hab Bruno nur ein Warngerät in die Hand gedrückt, gebucht sind aber zwei	wer=Bruno Probst-Probe; text=Rottenwarngerät; menge=1
+mm_korr	ohnewort	Elif sagt zu Recht, dass sie 9 Westen mitgenommen hat und keine 19	wer=Elif Übungsberg; text=Warnweste; menge=9
+mm_korr	ohnewort	Da hab ich mich vertippt, der Joris hat 20 Gitter auf dem Wagen, im Lieferschein-Eintrag stehen 2	wer=Joris Fernbach; text=Absperrgitter; menge=20
+mm_korr	ohnewort	Die Helmzahl bei Ennos Ausgabe ist falsch, es sind vier	wer=Enno Sandmark; text=Helm; menge=4
+mm_korr	wenigdeutsch	Piet bekommen 3 Lampe, nicht 5, Ausgabe falsch	wer=Piet Entwurf; text=Handlampe; menge=3
+mm_korr	wenigdeutsch	Arvid Weste zwei nur, ich falsch schreiben vorher	wer=Arvid Brachfeld; text=Warnweste; menge=2
+mm_korr	rede	Wily, beim Nachzählen auf der Pritsche kam raus, dass Dario nur 11 Baken dabei hat, ändere bitte die gebuchte Ausgabe	wer=Dario Beispiel; text=Absperrbake; menge=11
+mm_korr	rede	Mir ist ein Fehler unterlaufen, an Alba gingen heute Morgen nicht sechs sondern acht Warnleuchten raus, stell das richtig	wer=Alba Testmann; text=Warnleuchte; menge=8
+mm_korr	kurz	Linus' Ausgabe: 5 Gitter	wer=Linus Tannreich; text=Absperrgitter; menge=5
+mm_korr	zwei	Korrigier Sverres Ausgabe auf 2 Helme und mahne bei Sverre die Rückgabe an	wer=Sverre Morgental; text=Helm; menge=2
+mm_korr	fehlt	Die Ausgabe an Cleo stimmt nicht, da war eine andere Anzahl Warnleuchten, korrigier das	fragt=menge
+fz_neu	mundart	Mir hent en neue Kombi, XX-UE 120, leg den a	text=Kombi; wagen=XX-UE 120
+fz_neu	mundart	Legst an neia Bus o mit XX-UE 121	text=Bus; wagen=XX-UE 121
+fz_neu	mundart	Maach ne neue Kleinwage en et System, XX-UE 122	text=Kleinwagen; wagen=XX-UE 122
+fz_neu	mundart	Nimm ma nen neuen Transporter auf, Nummernschild XX-UE 123	text=Transporter; wagen=XX-UE 123
+fz_neu	mundart	Mor ham en neien Anhängor, XX-UE 124, lech den ma an	text=Anhänger; wagen=XX-UE 124
+fz_neu	diktat	leg ein neues fahr zeug an kasten wagen ix ix u e eins null acht	text=Kastenwagen; wagen=XX-UE 108
+fz_neu	diktat	neuer pritschen wagen xx ue hundert fünf und zwanzig anlegen	text=Pritschenwagen; wagen=XX-UE 125
+fz_neu	diktat	ähm fahrzeug neu kombi kenn zeichen xx ue eins zwei sechs	text=Kombi; wagen=XX-UE 126
+fz_neu	diktat	neues auto anlegen punkt	-
+fz_neu	ohnewort	Heute steht ein weiterer Kleinbus auf dem Hof, den wir gekauft haben, Schild XX-UE 127, der fehlt in der Liste	text=Kleinbus; wagen=XX-UE 127
+fz_neu	ohnewort	Seit eben gehört uns ein zusätzlicher Kastenwagen mit XX-UE 128	text=Kastenwagen; wagen=XX-UE 128
+fz_neu	ohnewort	Der Leasing-Kombi XX-UE 129 ist da und taucht noch nirgendwo auf	text=Kombi; wagen=XX-UE 129
+fz_neu	ohnewort	Unsere Flotte ist um einen Kleinwagen gewachsen, Kennzeichen XX-UE 130	text=Kleinwagen; wagen=XX-UE 130
+fz_neu	wenigdeutsch	Neu Auto Bus, Nummer XX-UE 131, in App machen	text=Bus; wagen=XX-UE 131
+fz_neu	wenigdeutsch	Firma kaufen Transporter XX-UE 132, du schreiben neu	text=Transporter; wagen=XX-UE 132
+fz_neu	rede	Hallo Wily, ich komme gerade vom Händler und habe einen gebrauchten Kastenwagen mitgebracht, Kennzeichen XX-UE 133, nimm den bitte auf	text=Kastenwagen; wagen=XX-UE 133
+fz_neu	rede	Ab Januar wollen wir ein zusätzliches Fahrzeug disponieren können, es ist ein Kombi mit der Nummer XX-UE 134, leg ihn an	text=Kombi; wagen=XX-UE 134
+fz_neu	kurz	Neuwagen XX-UE 135 anlegen	wagen=XX-UE 135
+fz_neu	zwei	Leg den neuen Bus XX-UE 136 an und weis ihn Piet zu	text=Bus; wagen=XX-UE 136
+fz_neu	fehlt	Wir haben ein neues Auto bekommen, leg es an	fragt=text
+fz_kennzeichen	mundart	Dr Bus 6 hot jetzt XX-UE 215 als Nummer	wagen=Bus 6; text=XX-UE 215
+fz_kennzeichen	mundart	Am Kombi 3 is a neis Kennzeichn dro, XX-UE 216	wagen=Kombi 3; text=XX-UE 216
+fz_kennzeichen	mundart	Dä Kastewage 1 hät en neu Nummernschild, XX-UE 217	wagen=Kastenwagen 1; text=XX-UE 217
+fz_kennzeichen	mundart	Beim Kleinwagen 7 musste dat Schild ändern auf XX-UE 218	wagen=Kleinwagen 7; text=XX-UE 218
+fz_kennzeichen	mundart	Dor Gombi 4 läuft nu unter XX-UE 219	wagen=Kombi 4; text=XX-UE 219
+fz_kennzeichen	diktat	änder das kenn zeichen von klein wagen acht auf ix ix u e zwei null acht	wagen=Kleinwagen 8; text=XX-UE 208
+fz_kennzeichen	diktat	bus fünf neues nummern schild xx ue zwei zwanzig	wagen=Bus 5; text=XX-UE 220
+fz_kennzeichen	diktat	ähm kasten wagen zwei kennzeichen ist jetzt xx ue 221	wagen=Kastenwagen 2; text=XX-UE 221
+fz_kennzeichen	diktat	kenn zeichen kombi drei um schreiben xx ue 222	wagen=Kombi 3; text=XX-UE 222
+fz_kennzeichen	ohnewort	Die Zulassungsstelle hat dem Bus 6 ein anderes Schild verpasst, XX-UE 223	wagen=Bus 6; text=XX-UE 223
+fz_kennzeichen	ohnewort	Am Kombi 4 schraube ich gerade XX-UE 224 dran, das alte ist weg	wagen=Kombi 4; text=XX-UE 224
+fz_kennzeichen	ohnewort	Nach dem Ummelden steht am Kleinwagen 7 jetzt XX-UE 225	wagen=Kleinwagen 7; text=XX-UE 225
+fz_kennzeichen	ohnewort	In der App hat der Kastenwagen 1 noch die alte Nummer, richtig ist XX-UE 226	wagen=Kastenwagen 1; text=XX-UE 226
+fz_kennzeichen	wenigdeutsch	Bus 5 Nummer neu XX-UE 227, ändern bitte	wagen=Bus 5; text=XX-UE 227
+fz_kennzeichen	wenigdeutsch	Kleinwagen 8 Schild anders jetzt, XX-UE 228	wagen=Kleinwagen 8; text=XX-UE 228
+fz_kennzeichen	rede	Du, weil das vordere Schild geklaut wurde, hat der Kastenwagen 2 eine neue Zulassung mit XX-UE 229 bekommen, trag das um	wagen=Kastenwagen 2; text=XX-UE 229
+fz_kennzeichen	rede	Wily, die Papiere vom Kombi 3 sind zurück vom Amt und darin steht XX-UE 230, bitte pass das Kennzeichen an	wagen=Kombi 3; text=XX-UE 230
+fz_kennzeichen	kurz	Bus 6 jetzt XX-UE 231	wagen=Bus 6; text=XX-UE 231
+fz_kennzeichen	zwei	Ändere beim Kombi 4 das Kennzeichen auf XX-UE 232 und trag die neue Versicherung ein	wagen=Kombi 4; text=XX-UE 232
+fz_kennzeichen	fehlt	Der Bus 5 hat ein neues Kennzeichen, änder das	fragt=text
+fz_tuev_neu	mundart	Dr Bus 6 isch frisch durch dr TÜV, goht bis 03.2029	wagen=Bus 6; wann=03.2029
+fz_tuev_neu	mundart	Da Kombi 4 hod den TÜV gschafft, bis Juli 2028	wagen=Kombi 4; wann=07.2028
+fz_tuev_neu	mundart	Dä Kleinwage 8 hät neue Plakett, bes 09.2028	wagen=Kleinwagen 8; wann=09.2028
+fz_tuev_neu	mundart	Kastenwagen 2 is übern TÜV, hält bis Februar 29	wagen=Kastenwagen 2; wann=02.2029
+fz_tuev_neu	mundart	Dor Bus 5 had neiä Blaggedde bis Novembor 2028	wagen=Bus 5; wann=11.2028
+fz_tuev_neu	diktat	kombi drei hat neuen tüv bis zwölf zweitausend acht und zwanzig	wagen=Kombi 3; wann=12.2028
+fz_tuev_neu	diktat	neuer tüf klein wagen sieben bis mai acht und zwanzig	wagen=Kleinwagen 7; wann=05.2028
+fz_tuev_neu	diktat	ähm kasten wagen eins haupt untersuchung neu bis oktober 2028	wagen=Kastenwagen 1; wann=10.2028
+fz_tuev_neu	diktat	bus sechs tüv neu gültig august zwei tausend neun und zwanzig	wagen=Bus 6; wann=08.2029
+fz_tuev_neu	ohnewort	Beim Kombi 4 ist die Prüfung bestanden, jetzt haben wir Ruhe bis 04.2029	wagen=Kombi 4; wann=04.2029
+fz_tuev_neu	ohnewort	Die Dekra hat dem Kleinwagen 8 bis Januar 2029 ihren Segen gegeben	wagen=Kleinwagen 8; wann=01.2029
+fz_tuev_neu	ohnewort	Hinten am Kastenwagen 2 klebt seit heute eine frische Plakette für 06.2028	wagen=Kastenwagen 2; wann=06.2028
+fz_tuev_neu	ohnewort	Der Bus 5 darf wieder zwei Jahre, bis 12.2028 laut Bericht	wagen=Bus 5; wann=12.2028
+fz_tuev_neu	wenigdeutsch	Kleinwagen 7 TÜV gut neu, Jahr 2029 März	wagen=Kleinwagen 7; wann=03.2029
+fz_tuev_neu	wenigdeutsch	Kombi 3 Kontrolle TÜV fertig, bis 07.2028	wagen=Kombi 3; wann=07.2028
+fz_tuev_neu	rede	Ich hab heute den Kastenwagen 1 zur Untersuchung gebracht und er ist glatt durchgekommen, neuer Termin erst im Februar 2029	wagen=Kastenwagen 1; wann=02.2029
+fz_tuev_neu	rede	Du kannst die TÜV-Warnung beim Bus 6 ausschalten, wir haben die neue Prüfung gemacht und sie gilt bis September 2028	wagen=Bus 6; wann=09.2028
+fz_tuev_neu	kurz	Kombi 4 TÜV 10.2028	wagen=Kombi 4; wann=10.2028
+fz_tuev_neu	zwei	Der Kleinwagen 8 hat neuen TÜV bis 05.2029, und trag dafür 130 Euro Kosten ein	wagen=Kleinwagen 8; wann=05.2029
+fz_tuev_neu	fehlt	Kombi 3 war beim TÜV und hat bestanden, trag den neuen ein	fragt=wann
+fz_schaden	mundart	Am Bus 5 isch d Stoßstang verbeult, trag den Schade ei	wagen=Bus 5; text=Stoßstange verbeult
+fz_schaden	mundart	Da Kombi 3 hod an Sprung in da Scheibn, schreib den Schodn auf	wagen=Kombi 3; text=Sprung in der Scheibe
+fz_schaden	mundart	Beim Kastewage 2 es dr Spiejel avjefahre, Schade melde	wagen=Kastenwagen 2; text=Spiegel abgefahren
+fz_schaden	mundart	Am Kleinwagen 7 is ne fette Delle inne Tür, als Schaden rein	wagen=Kleinwagen 7; text=Delle in der Tür
+fz_schaden	mundart	Dor Bus 6 had hindn ä Loch ins Riglichd, dräg dn Schadn ein	wagen=Bus 6; text=Rücklicht kaputt
+fz_schaden	diktat	trag einen schaden an kombi vier ein kratzer an der tür	wagen=Kombi 4; text=Kratzer an der Tür
+fz_schaden	diktat	schaden kasten wagen eins anhänger kupplung verbogen	wagen=Kastenwagen 1; text=Anhängerkupplung verbogen
+fz_schaden	diktat	ähm klein wagen acht stein schlag front scheibe melden	wagen=Kleinwagen 8; text=Steinschlag Frontscheibe
+fz_schaden	diktat	bus fünf schaden schiebe tür aus der schiene	wagen=Bus 5; text=Schiebetür aus der Schiene
+fz_schaden	ohnewort	Mir ist beim Rangieren ein Poller in den Kotflügel vom Kombi 3 geraten, sieht übel aus	wagen=Kombi 3; text=Kotflügel beschädigt
+fz_schaden	ohnewort	Am Bus 6 fehlt die hintere Radkappe und der Lack ist aufgeschrammt	wagen=Bus 6; text=Radkappe fehlt, Lack zerschrammt
+fz_schaden	ohnewort	Irgendwer hat dem Kastenwagen 2 auf dem Parkplatz die Seite zerkratzt	wagen=Kastenwagen 2; text=Seite zerkratzt
+fz_schaden	ohnewort	Der Fahrersitz im Kombi 4 hat jetzt ein Brandloch	wagen=Kombi 4; text=Brandloch im Fahrersitz
+fz_schaden	wenigdeutsch	Kleinwagen 7 Licht vorne kaputt, Unfall klein, schreiben Schaden	wagen=Kleinwagen 7; text=Licht vorne kaputt
+fz_schaden	wenigdeutsch	Bus 5 Tür Beule, ich nicht schuld, melden	wagen=Bus 5; text=Beule in der Tür
+fz_schaden	rede	Du, ich muss dir was beichten, beim Zurücksetzen in Beispielhausen habe ich die Heckklappe vom Kastenwagen 1 eingedrückt, nimm das auf	wagen=Kastenwagen 1; text=Heckklappe eingedrückt
+fz_schaden	rede	Der Sverre hat mir gerade ein Foto geschickt, am Kleinwagen 8 ist der Außenspiegel gebrochen, leg bitte einen Schadenseintrag an	wagen=Kleinwagen 8; text=Außenspiegel gebrochen
+fz_schaden	kurz	Bus 6: Kratzer links	wagen=Bus 6; text=Kratzer links
+fz_schaden	zwei	Trag am Kombi 3 eine Delle am Dach als Schaden ein und gib Elif solange den Kombi 4	wagen=Kombi 3; text=Delle am Dach
+fz_schaden	fehlt	Da ist eine Beule drin, trag den Schaden ein	fragt=wagen
+fz_arbeit	mundart	Beim Bus 5 hent se heit d Bremsbeläg gwechselt, trag des ei	wagen=Bus 5; text=Bremsbeläge gewechselt; wann=24.12.2026
+fz_arbeit	mundart	Am Kombi 4 is gestan da Ölwechsl gmacht wordn	wagen=Kombi 4; text=Ölwechsel; wann=23.12.2026
+fz_arbeit	mundart	Dä Kastewage 1 hät am 21. neue Reife kräje, schriev dat als Wartung	wagen=Kastenwagen 1; text=neue Reifen; wann=21.12.2026
+fz_arbeit	mundart	Kleinwagen 7 hat ne neue Batterie drin, notier dat als Wartung	wagen=Kleinwagen 7; text=neue Batterie
+fz_arbeit	mundart	Dor Bus 6 had de große Inspekzion gehabt am 18., dräg die ein	wagen=Bus 6; text=Inspektion; wann=18.12.2026
+fz_arbeit	diktat	trag bei kombi drei einen öl wechsel am zwei und zwanzigsten zwölften ein	wagen=Kombi 3; text=Ölwechsel; wann=22.12.2026
+fz_arbeit	diktat	wartung klein wagen acht wischer blätter getauscht	wagen=Kleinwagen 8; text=Wischerblätter getauscht
+fz_arbeit	diktat	ähm kasten wagen zwei luft filter neu am montag	wagen=Kastenwagen 2; text=Luftfilter neu; wann=21.12.2026
+fz_arbeit	diktat	bus fünf zahn riemen ge wechselt eintragen	wagen=Bus 5; text=Zahnriemen gewechselt
+fz_arbeit	ohnewort	Ich hab dem Kombi 4 heute Kühlflüssigkeit und AdBlue nachgekippt, das gehört ins Wartungsheft	wagen=Kombi 4; text=Kühlflüssigkeit und AdBlue nachgefüllt; wann=24.12.2026
+fz_arbeit	ohnewort	Beim Bus 6 sind seit gestern die Winterräder drauf	wagen=Bus 6; text=Winterräder montiert; wann=23.12.2026
+fz_arbeit	ohnewort	Die Klimaanlage vom Kombi 3 wurde am 15. desinfiziert und befüllt	wagen=Kombi 3; text=Klimaservice; wann=15.12.2026
+fz_arbeit	ohnewort	Kastenwagen 1 hat neue Zündkerzen bekommen, damit man später weiß wann	wagen=Kastenwagen 1; text=neue Zündkerzen
+fz_arbeit	wenigdeutsch	Kleinwagen 7 Öl neu heute, aufschreiben	wagen=Kleinwagen 7; text=Ölwechsel; wann=24.12.2026
+fz_arbeit	wenigdeutsch	Bus 5 Bremse neu gemacht gestern, Buch eintragen	wagen=Bus 5; text=Bremsen erneuert; wann=23.12.2026
+fz_arbeit	rede	Fürs Protokoll, die Werkstatt hat beim Kleinwagen 8 am 17. Dezember die Bremsflüssigkeit erneuert, leg das bitte bei den Wartungen ab	wagen=Kleinwagen 8; text=Bremsflüssigkeit erneuert; wann=17.12.2026
+fz_arbeit	rede	Damit wir beim nächsten Mal den Überblick haben, erfass bitte, dass der Kastenwagen 2 heute frisches Motoröl und einen Ölfilter bekam	wagen=Kastenwagen 2; text=Ölwechsel mit Filter; wann=24.12.2026
+fz_arbeit	kurz	Ölwechsel Bus 6 gestern	wagen=Bus 6; text=Ölwechsel; wann=23.12.2026
+fz_arbeit	zwei	Trag beim Kombi 4 den Reifenwechsel von heute ein und den Kilometerstand 47100	wagen=Kombi 4; text=Reifenwechsel; wann=24.12.2026
+fz_arbeit	fehlt	Wir haben was am Wagen gewartet, trag den Ölwechsel ein	fragt=wagen
+fz_termin_weg	mundart	Dr Werkstatt-Termin vom Kombi 3 fällt aus, sag en ab	wagen=Kombi 3
+fz_termin_weg	mundart	An Termin fian Bus 6 in da Werkstod storniast	wagen=Bus 6
+fz_termin_weg	mundart	Dä Termin för dä Kastewage 2 bruche mer nit, sach av	wagen=Kastenwagen 2
+fz_termin_weg	mundart	Den Werkstatttermin vom Kleinwagen 7 kannste canceln	wagen=Kleinwagen 7
+fz_termin_weg	mundart	Dn Dermin beim Schraubor für dn Gombi 4 sachsde ab	wagen=Kombi 4
+fz_termin_weg	diktat	sag den werk statt termin für bus fünf ab	wagen=Bus 5
+fz_termin_weg	diktat	werkstatt termin kasten wagen eins stornieren	wagen=Kastenwagen 1
+fz_termin_weg	diktat	ähm der termin klein wagen acht werkstatt findet nicht statt ab sagen	wagen=Kleinwagen 8
+fz_termin_weg	diktat	ter min kombi drei werk statt streichen	wagen=Kombi 3
+fz_termin_weg	ohnewort	Der Bus 6 braucht gar nicht mehr zum Mechaniker, das Klappern hat sich erledigt, der Termin kann raus	wagen=Bus 6
+fz_termin_weg	ohnewort	Wir schaffen es mit dem Kombi 4 nicht in die Werkstatt und einen neuen Tag brauchen wir erst mal nicht	wagen=Kombi 4
+fz_termin_weg	ohnewort	Die Werkstatt soll nicht mehr auf den Kastenwagen 2 warten	wagen=Kastenwagen 2
+fz_termin_weg	ohnewort	Den Besuch beim Autohaus mit dem Kleinwagen 7 lassen wir ganz sein	wagen=Kleinwagen 7
+fz_termin_weg	wenigdeutsch	Bus 5 Werkstatt Termin nicht kommen, absagen	wagen=Bus 5
+fz_termin_weg	wenigdeutsch	Kombi 3 Termin Mechaniker weg, nein	wagen=Kombi 3
+fz_termin_weg	rede	Du, der Kastenwagen 1 läuft wieder einwandfrei, deshalb kannst du den vereinbarten Termin in der Werkstatt ersatzlos streichen	wagen=Kastenwagen 1
+fz_termin_weg	rede	Hallo Wily, weil wir den Kleinwagen 8 ohnehin Ende des Monats abgeben, sag bitte seinen Werkstatttermin ab	wagen=Kleinwagen 8
+fz_termin_weg	kurz	Werkstattbesuch Kombi 4 absagen	wagen=Kombi 4
+fz_termin_weg	zwei	Sag den Werkstatt-Termin für den Bus 6 ab und gib den Wagen wieder frei	wagen=Bus 6
+fz_termin_weg	fehlt	Sag den Termin in der Werkstatt ab	fragt=wagen
+fm_termin	mundart	Dr Termin vom Bus 5 goht erscht am 18. Januar, verschieb en	wagen=Bus 5; wann=18.01.2027
+fm_termin	mundart	An Werkstodtermin vom Kombi 3 vaschiabst auf 7. Jänner	wagen=Kombi 3; wann=07.01.2027
+fm_termin	mundart	Dä Termin för dä Kastewage 2 leje mer op dä 21.01.	wagen=Kastenwagen 2; wann=21.01.2027
+fm_termin	mundart	Schieb ma den Kleinwagen 7 in die Werkstatt auf nächsten Dienstag	wagen=Kleinwagen 7; wann=29.12.2026
+fm_termin	mundart	Dn Dermin vom Bus 6 machsde lieber am 5. Februar	wagen=Bus 6; wann=05.02.2027
+fm_termin	diktat	ver schieb den werkstatt termin von kombi vier auf den vierzehnten ersten	wagen=Kombi 4; wann=14.01.2027
+fm_termin	diktat	werkstatt termin kasten wagen eins auf acht und zwanzigsten zwölften	wagen=Kastenwagen 1; wann=28.12.2026
+fm_termin	diktat	ähm klein wagen acht termin um legen auf elften januar	wagen=Kleinwagen 8; wann=11.01.2027
+fm_termin	diktat	termin bus fünf werkstatt neu am zwanzigsten ersten um sieben uhr	wagen=Bus 5; wann=20.01.2027 07:00
+fm_termin	ohnewort	Die Werkstatt hat angerufen, für den Kombi 3 wird es nicht der geplante Tag, sondern erst der 25. Januar	wagen=Kombi 3; wann=25.01.2027
+fm_termin	ohnewort	Mit dem Bus 6 passt uns der eingetragene Werkstatttag nicht, der 12.01. wäre besser	wagen=Bus 6; wann=12.01.2027
+fm_termin	ohnewort	Der Mechaniker ist krank, Kastenwagen 2 ist jetzt am 4. Januar dran	wagen=Kastenwagen 2; wann=04.01.2027
+fm_termin	ohnewort	Kleinwagen 7 erst eine Woche später zum Schrauber als ausgemacht, also am 15.01.	wagen=Kleinwagen 7; wann=15.01.2027
+fm_termin	wenigdeutsch	Werkstatt Kombi 4 andere Tag, 22 Januar	wagen=Kombi 4; wann=22.01.2027
+fm_termin	wenigdeutsch	Kastenwagen 1 Termin nicht Montag, Mittwoch gehen	wagen=Kastenwagen 1; wann=30.12.2026
+fm_termin	rede	Du, am ursprünglichen Tag brauchen wir den Kleinwagen 8 dringend in Testdorf, verleg seinen Werkstatttermin deshalb bitte auf den 19. Januar	wagen=Kleinwagen 8; wann=19.01.2027
+fm_termin	rede	Ich habe eben mit dem Autohaus gesprochen und wir haben uns geeinigt, dass der Bus 5 nun am 8. Januar um halb acht kommt	wagen=Bus 5; wann=08.01.2027 07:30
+fm_termin	kurz	Kombi-3-Termin auf 13.01.	wagen=Kombi 3; wann=13.01.2027
+fm_termin	zwei	Verschieb den Werkstatt-Termin vom Bus 6 auf den 27.01. und gib Linus den Termin über den Kombi 4 Bescheid	wagen=Bus 6; wann=27.01.2027
+fm_termin	fehlt	Der Werkstatt-Termin vom Kombi 4 muss verschoben werden	fragt=wann
+fm_anfrage	mundart	Dem Joris sei Audoafrog kaasch genehmige	wer=Joris Fernbach; text=genehmigen
+fm_anfrage	mundart	De Fahrzeigofrog vom Arvid lehnst ob, mia ham nix	wer=Arvid Brachfeld; text=ablehnen
+fm_anfrage	mundart	Dat Alba well e Auto, dat jeht klar, sach jo	wer=Alba Testmann; text=genehmigen
+fm_anfrage	mundart	Dem Dario seine Anfrage wegen nem Wagen musste abschmettern	wer=Dario Beispiel; text=ablehnen
+fm_anfrage	mundart	Dor Linus darf das Audo ham, winkde de Anfrache durch	wer=Linus Tannreich; text=genehmigen
+fm_anfrage	diktat	lehn die fahr zeug anfrage von pit ab gerade ist keins frei	wer=Piet Entwurf; text=ablehnen
+fm_anfrage	diktat	genehmige die fahrzeug anfrage von enno	wer=Enno Sandmark; text=genehmigen
+fm_anfrage	diktat	ähm sverre auto anfrage ab gelehnt	wer=Sverre Morgental; text=ablehnen
+fm_anfrage	diktat	kleo fahr zeug an frage bewilligen punkt	wer=Cleo Musterfeld; text=genehmigen
+fm_anfrage	ohnewort	Bruno hat um einen Wagen gebeten, das können wir ihm ruhig geben	wer=Bruno Probst-Probe; text=genehmigen
+fm_anfrage	ohnewort	Elif möchte ein Auto fürs Wochenende, das ist leider nicht drin	wer=Elif Übungsberg; text=ablehnen
+fm_anfrage	ohnewort	Was der Joris da beantragt hat in Sachen Fahrzeug, da bin ich dagegen	wer=Joris Fernbach; text=ablehnen
+fm_anfrage	ohnewort	Arvids Wunsch nach einem eigenen Wagen für nächste Woche geht in Ordnung	wer=Arvid Brachfeld; text=genehmigen
+fm_anfrage	wenigdeutsch	Alba fragen Auto, antworten nein	wer=Alba Testmann; text=ablehnen
+fm_anfrage	wenigdeutsch	Dario will Wagen, ja gut, erlauben	wer=Dario Beispiel; text=genehmigen
+fm_anfrage	rede	Du, der Linus hat doch nach einem Fahrzeug gefragt, sag ihm bitte offiziell ab, die Wagen sind alle verplant	wer=Linus Tannreich; text=ablehnen
+fm_anfrage	rede	Ich sehe hier die offene Anfrage von Piet und da gerade zwei Autos herumstehen, kannst du sie ruhig annehmen	wer=Piet Entwurf; text=genehmigen
+fm_anfrage	kurz	Ennos Autoanfrage ablehnen	wer=Enno Sandmark; text=ablehnen
+fm_anfrage	zwei	Genehmige Sverres Fahrzeuganfrage und teil Sverre den Kombi 4 zu	wer=Sverre Morgental; text=genehmigen
+fm_anfrage	fehlt	Die Fahrzeug-Anfrage kannst du ablehnen	fragt=wer
+fm_neu	mundart	Trag den neue Bus ei: Bus 10, XX-UE 140	wagen=Bus 10; text=XX-UE 140
+fm_neu	mundart	Legst an Kombi 11 o, Kennzeichn XX-UE 141	wagen=Kombi 11; text=XX-UE 141
+fm_neu	mundart	Maach dä Kastewage 12 neu aan met XX-UE 142	wagen=Kastenwagen 12; text=XX-UE 142
+fm_neu	mundart	Tu ma den Kleinwagen 13 ins System, XX-UE 143	wagen=Kleinwagen 13; text=XX-UE 143
+fm_neu	mundart	Nimm dn Bus 14 nei off, Schild is XX-UE 144	wagen=Bus 14; text=XX-UE 144
+fm_neu	diktat	leg ein neues fahr zeug an bus neun ix ix u e eins null neun	wagen=Bus 9; text=XX-UE 109
+fm_neu	diktat	neues fahrzeug kombi fünfzehn kenn zeichen xx ue 145	wagen=Kombi 15; text=XX-UE 145
+fm_neu	diktat	ähm kasten wagen sechzehn neu anlegen xx ue hundert sechs und vierzig	wagen=Kastenwagen 16; text=XX-UE 146
+fm_neu	diktat	fahr zeug an legen klein wagen siebzehn xx ue 147	wagen=Kleinwagen 17; text=XX-UE 147
+fm_neu	ohnewort	Der Bus 18 mit XX-UE 148 wurde geliefert und steht noch in keiner Liste	wagen=Bus 18; text=XX-UE 148
+fm_neu	ohnewort	Wir nennen den frisch gekauften Kombi einfach Kombi 19, Schild XX-UE 149, so muss er ins Programm	wagen=Kombi 19; text=XX-UE 149
+fm_neu	ohnewort	XX-UE 150 ist unser zusätzlicher Transporter, bisher kennt ihn die App nicht	wagen=Transporter; text=XX-UE 150
+fm_neu	ohnewort	Ab sofort gibt es bei uns auch einen Kastenwagen 20, angemeldet als XX-UE 151	wagen=Kastenwagen 20; text=XX-UE 151
+fm_neu	wenigdeutsch	Neue Bus 21 haben wir, XX-UE 152, rein schreiben	wagen=Bus 21; text=XX-UE 152
+fm_neu	wenigdeutsch	Kleinwagen 22 neu Firma, Nummer XX-UE 153	wagen=Kleinwagen 22; text=XX-UE 153
+fm_neu	rede	Hallo, das Leasingfahrzeug ist heute angekommen, wir führen es als Kombi 23 mit dem Kennzeichen XX-UE 154, bitte anlegen	wagen=Kombi 23; text=XX-UE 154
+fm_neu	rede	Damit die Kollegen ihn ab Januar buchen können, erfass bitte den neuen Pritschenwagen mit der Zulassung XX-UE 155	wagen=Pritschenwagen; text=XX-UE 155
+fm_neu	kurz	Neues Fahrzeug: Bus 24	wagen=Bus 24
+fm_neu	zwei	Leg den Kombi 25 mit XX-UE 156 an und trag gleich seine Versicherung ein	wagen=Kombi 25; text=XX-UE 156
+fm_neu	fehlt	Leg ein neues Fahrzeug mit dem Kennzeichen XX-UE 157 an	fragt=text
+fm_tuev	mundart	Beim Kombi 4 isch dr TÜV gmacht, gilt bis 08.01.2029	wagen=Kombi 4; wann=08.01.2029
+fm_tuev	mundart	TÜV fian Bus 6 is nei, güitig bis 30.11.2028	wagen=Bus 6; wann=30.11.2028
+fm_tuev	mundart	Dä TÜV vum Kleinwage 7 jilt bes zom 15.04.2028	wagen=Kleinwagen 7; wann=15.04.2028
+fm_tuev	mundart	Kastenwagen 2, TÜV frisch, läuft bis 3. Juni 2028	wagen=Kastenwagen 2; wann=03.06.2028
+fm_tuev	mundart	Dn Düff vom Bus 5 dräächsde bis 22.09.2028 ein	wagen=Bus 5; wann=22.09.2028
+fm_tuev	diktat	tüv für kombi drei neu gültig bis zwanzigsten zwölften zwei tausend acht und zwanzig	wagen=Kombi 3; wann=20.12.2028
+fm_tuev	diktat	tüf klein wagen acht neu bis ersten märz neun und zwanzig	wagen=Kleinwagen 8; wann=01.03.2029
+fm_tuev	diktat	ähm kasten wagen eins tüv gültig bis mitte juli also fünfzehnten siebten 2028	wagen=Kastenwagen 1; wann=15.07.2028
+fm_tuev	diktat	bus sechs neuer tüv bis fünften mai acht und zwanzig	wagen=Bus 6; wann=05.05.2028
+fm_tuev	ohnewort	Der Prüfer hat beim Bus 5 nichts gefunden, Gültigkeit jetzt bis 09.01.2029	wagen=Bus 5; wann=09.01.2029
+fm_tuev	ohnewort	Kombi 4 muss erst am 11.11.2028 wieder zur Hauptuntersuchung	wagen=Kombi 4; wann=11.11.2028
+fm_tuev	ohnewort	Laut Bericht darf der Kleinwagen 7 bis 28.02.2029 ohne Prüfung fahren	wagen=Kleinwagen 7; wann=28.02.2029
+fm_tuev	ohnewort	Die abgelaufene Plakette am Kombi 3 ist Geschichte, die neue reicht bis 17.08.2028	wagen=Kombi 3; wann=17.08.2028
+fm_tuev	wenigdeutsch	Bus 6 TÜV okay bis 2029, 4. April	wagen=Bus 6; wann=04.04.2029
+fm_tuev	wenigdeutsch	Kleinwagen 8 TÜV neu Datum 31.10.2028, speichern	wagen=Kleinwagen 8; wann=31.10.2028
+fm_tuev	rede	Ich habe den Kastenwagen 2 eben von der Prüfstelle geholt, sei bitte so gut und notiere die neue Gültigkeit bis zum 24.05.2028	wagen=Kastenwagen 2; wann=24.05.2028
+fm_tuev	rede	Vor lauter Feiertagsstress hätte ich es fast vergessen, der Kombi 4 hat TÜV bekommen und zwar bis 12.12.2028	wagen=Kombi 4; wann=12.12.2028
+fm_tuev	kurz	Bus 5 TÜV 06.2029	wagen=Bus 5; wann=06.2029
+fm_tuev	zwei	Trag für den Kastenwagen 1 den TÜV bis 14.02.2029 ein und sag den alten Werkstatt-Termin ab	wagen=Kastenwagen 1; wann=14.02.2029
+fm_tuev	fehlt	Trag den neuen TÜV bis 30.06.2028 ein	fragt=wagen
+fm_kontrolle	mundart	Beim Joris hemm mr heit dr Führerschei agschaut, passt	wer=Joris Fernbach; wann=24.12.2026
+fm_kontrolle	mundart	An Arvid sein Führerschein hob i kontrolliert, hak des ob	wer=Arvid Brachfeld
+fm_kontrolle	mundart	Dä Lappe vum Piet han ich jesin, alles joot	wer=Piet Entwurf
+fm_kontrolle	mundart	Die Fleppe vonne Alba hab ich mir gestern angeguckt, abhaken	wer=Alba Testmann; wann=23.12.2026
+fm_kontrolle	mundart	Dn Dario sei Fiehrorschein is gebrieft, dräg das ein	wer=Dario Beispiel
+fm_kontrolle	diktat	die führer schein kontrolle von enno ist heute gemacht	wer=Enno Sandmark; wann=24.12.2026
+fm_kontrolle	diktat	führerschein linus geprüft ein tragen	wer=Linus Tannreich
+fm_kontrolle	diktat	ähm sverre führ er schein kontrolle erledigt am montag	wer=Sverre Morgental; wann=21.12.2026
+fm_kontrolle	diktat	kleo führerschein check erledigt punkt	wer=Cleo Musterfeld
+fm_kontrolle	ohnewort	Bruno hat mir eben die Karte vorgezeigt, gültig und das Foto passt	wer=Bruno Probst-Probe; wann=24.12.2026
+fm_kontrolle	ohnewort	Ich hatte Elifs Fahrerlaubnis heute Morgen im Original in der Hand	wer=Elif Übungsberg; wann=24.12.2026
+fm_kontrolle	ohnewort	Bei Joris ist die halbjährliche Sichtung durch, nichts zu beanstanden	wer=Joris Fernbach
+fm_kontrolle	ohnewort	Arvid war im Büro und hat den Schein auf den Tisch gelegt, ich hab draufgeschaut, fertig	wer=Arvid Brachfeld
+fm_kontrolle	wenigdeutsch	Piet Führerschein ich gesehen, ist gut, schreiben	wer=Piet Entwurf
+fm_kontrolle	wenigdeutsch	Alba Karte Auto kontrolliert heute, OK	wer=Alba Testmann; wann=24.12.2026
+fm_kontrolle	rede	Damit die rote Erinnerung verschwindet, vermerk bitte, dass ich beim Dario gestern Nachmittag den Führerschein persönlich überprüft habe	wer=Dario Beispiel; wann=23.12.2026
+fm_kontrolle	rede	Du, der Linus war gerade kurz hier und die Sichtkontrolle seines Führerscheins ist damit erledigt, bitte dokumentieren	wer=Linus Tannreich
+fm_kontrolle	kurz	Sverres Führerschein kontrolliert	wer=Sverre Morgental
+fm_kontrolle	zwei	Trag ein, dass Cleos Führerschein geprüft ist, und gib Cleo dann den Kleinwagen 7	wer=Cleo Musterfeld
+fm_kontrolle	fehlt	Die Führerscheinkontrolle ist gemacht, trag das ein	fragt=wer
+fm_permis	mundart	Trag am Joris sein Führerschei ei, Klass BE, bis 12.05.2031	wer=Joris Fernbach; text=Klasse BE; wann=12.05.2031
+fm_permis	mundart	An Fiahrerschein vom Piet schreibst auf, Nummer P4471XX, Klasse B	wer=Piet Entwurf; text=Nummer P4471XX, Klasse B
+fm_permis	mundart	Dat Alba hät Klass B, Lappe jilt bes 2033, drach dä en	wer=Alba Testmann; text=Klasse B; wann=2033
+fm_permis	mundart	Beim Dario musste Führerschein anlegen, Klasse C1, bis 03.09.2029	wer=Dario Beispiel; text=Klasse C1; wann=03.09.2029
+fm_permis	mundart	Dn Linus sei Fiehrorschein, Nummor L900AB12, dräächsde ein	wer=Linus Tannreich; text=Nummer L900AB12
+fm_permis	diktat	trag den führer schein von sverre ein klasse be gültig bis ersten sechsten zwei und dreißig	wer=Sverre Morgental; text=Klasse BE; wann=01.06.2032
+fm_permis	diktat	führerschein daten ar wid nummer a b eins zwei drei klasse b	wer=Arvid Brachfeld; text=Nummer AB123, Klasse B
+fm_permis	diktat	ähm kleo führerschein klasse b ab laufdatum fünfzehnten januar 2030	wer=Cleo Musterfeld; text=Klasse B; wann=15.01.2030
+fm_permis	diktat	bruno führer schein c e bis 2028 ein tragen	wer=Bruno Probst-Probe; text=Klasse CE; wann=2028
+fm_permis	ohnewort	Elif hat jetzt den Anhängerschein bestanden, also BE, das muss in die Fahrerdaten	wer=Elif Übungsberg; text=Klasse BE
+fm_permis	ohnewort	Auf Ennos neuer Karte steht die Nummer E77Q201 und Ablauf 04.04.2034, das haben wir noch nicht hinterlegt	wer=Enno Sandmark; text=Nummer E77Q201; wann=04.04.2034
+fm_permis	ohnewort	Joris hat seit gestern auch Klasse C1E, ergänz das beim Schein	wer=Joris Fernbach; text=Klasse C1E
+fm_permis	ohnewort	Bei Piet ist im Profil noch kein Führerschein, er hat B und der läuft bis 09.2031	wer=Piet Entwurf; text=Klasse B; wann=09.2031
+fm_permis	wenigdeutsch	Alba Führerschein Klasse B bis 2030, du speichern	wer=Alba Testmann; text=Klasse B; wann=2030
+fm_permis	wenigdeutsch	Dario Karte Fahren Nummer D55K909, eintragen	wer=Dario Beispiel; text=Nummer D55K909
+fm_permis	rede	Ich habe hier die Kopie vom neuen Kollegen Arvid vor mir, Klasse B, gültig bis 20.07.2035, leg das bitte bei ihm an	wer=Arvid Brachfeld; text=Klasse B; wann=20.07.2035
+fm_permis	rede	Hallo, der Linus hat seinen Führerschein umgetauscht, der neue gilt bis zum 30.09.2041, trag die Angaben bitte nach	wer=Linus Tannreich; wann=30.09.2041
+fm_permis	kurz	Führerschein Sverre: Klasse B	wer=Sverre Morgental; text=Klasse B
+fm_permis	zwei	Trag Cleos Führerschein Klasse BE ein und vermerk die Kontrolle von heute	wer=Cleo Musterfeld; text=Klasse BE
+fm_permis	fehlt	Trag den Führerschein ein, Klasse B, gültig bis 01.06.2030	fragt=wer
+mt_preis	mundart	En Helm koscht jetzt 24 Euro, trag des ei	text=Helm; betrag=24
+mt_preis	mundart	De Warnwestn san auf 6 Euro, ändert an Preis	text=Warnweste; betrag=6
+mt_preis	mundart	Dä Priis för de Handlamp es 17 Euro, maach dat en	text=Handlampe; betrag=17
+mt_preis	mundart	Die Absperrbake kostet uns 31 Mäuse, schreib den Preis rein	text=Absperrbake; betrag=31
+mt_preis	mundart	Fürs Absberrgiddor nimmsde 48 Euro als Breis	text=Absperrgitter; betrag=48
+mt_preis	diktat	setz den preis von warn leuchte auf neun euro	text=Warnleuchte; betrag=9
+mt_preis	diktat	preis rotten warn gerät zwei tausend vier hundert euro	text=Rottenwarngerät; betrag=2400
+mt_preis	diktat	ähm helm neuer preis neun zehn euro fünfzig	text=Helm; betrag=19,50
+mt_preis	diktat	warn weste preis auf vier euro achtzig ändern	text=Warnweste; betrag=4,80
+mt_preis	ohnewort	Der Lieferant hat aufgeschlagen, die Baken kosten jetzt 35 Euro das Stück	text=Absperrbake; betrag=35
+mt_preis	ohnewort	Auf der neuen Rechnung steht die Handlampe mit 21 Euro, das System rechnet noch mit dem alten Wert	text=Handlampe; betrag=21
+mt_preis	ohnewort	Ein verlorenes Gitter soll mit 55 Euro bewertet werden	text=Absperrgitter; betrag=55
+mt_preis	ohnewort	Warnleuchten sind billiger geworden, nur noch 7,50	text=Warnleuchte; betrag=7,50
+mt_preis	wenigdeutsch	Helm Geld 22 Euro ein Stück, ändern	text=Helm; betrag=22
+mt_preis	wenigdeutsch	Weste teuer jetzt, 8 Euro, schreiben Preis	text=Warnweste; betrag=8
+mt_preis	rede	Ich pflege gerade die Stammdaten nach und brauch dich kurz, hinterleg beim Rottenwarngerät bitte einen Stückpreis von 1800 Euro	text=Rottenwarngerät; betrag=1800
+mt_preis	rede	Damit die Verluste richtig berechnet werden, stell den Einzelpreis der Absperrbake bitte ab heute auf 29 Euro um	text=Absperrbake; betrag=29
+mt_preis	kurz	Handlampe kostet 19 Euro	text=Handlampe; betrag=19
+mt_preis	zwei	Setz den Preis vom Absperrgitter auf 52 Euro und den Bestand auf 130	text=Absperrgitter; betrag=52
+mt_preis	fehlt	Ändere den Preis von der Warnleuchte	fragt=betrag
+fz_versicherung	mundart	Fürn Bus 5 die Versicherung eitrage: Musterversicherung, V-205, bis 31.12.2027	wagen=Bus 5; text=Musterversicherung V-205; wann=31.12.2027
+fz_versicherung	mundart	Da Kombi 4 is bei da Musterversicherung mit V-304, bis Juni 2027	wagen=Kombi 4; text=Musterversicherung V-304; wann=06.2027
+fz_versicherung	mundart	Dä Kastewage 2 es versichert unger V-402, bes 30.09.2027, drach dat en	wagen=Kastenwagen 2; text=V-402; wann=30.09.2027
+fz_versicherung	mundart	Beim Kleinwagen 7 schreibste Versicherung V-507 rein, Jahresbeitrag 620	wagen=Kleinwagen 7; text=V-507; betrag=620
+fz_versicherung	mundart	Dor Bus 6 had e neie Vorsicherung, Nummor V-611, ab erstn Januar	wagen=Bus 6; text=V-611; wann=01.01.2027
+fz_versicherung	diktat	trag die versicherung für kombi drei ein muster versicherung nummer v hundert bis ein und dreißigsten zwölften sieben und zwanzig	wagen=Kombi 3; text=Musterversicherung V-100; wann=31.12.2027
+fz_versicherung	diktat	versicherung kasten wagen eins ein tragen	wagen=Kastenwagen 1
+fz_versicherung	diktat	ähm klein wagen acht versichert bei muster versicherung v acht hundert acht	wagen=Kleinwagen 8; text=Musterversicherung V-808
+fz_versicherung	diktat	bus fünf neue police v zwei sechs null kosten acht hundert vierzig	wagen=Bus 5; text=V-260; betrag=840
+fz_versicherung	ohnewort	Die neue Police für den Kombi 4 ist in der Post gewesen, Nummer V-340, läuft bis 2028	wagen=Kombi 4; text=V-340; wann=2028
+fz_versicherung	ohnewort	Kastenwagen 2 ist jetzt über die Musterversicherung gedeckt, das steht noch nirgends	wagen=Kastenwagen 2; text=Musterversicherung
+fz_versicherung	ohnewort	Beim Kleinwagen 7 kostet der Schutz ab nächstem Jahr 710 Euro, Vertrag V-715	wagen=Kleinwagen 7; text=V-715; betrag=710
+fz_versicherung	ohnewort	Im Fahrzeugblatt vom Bus 6 fehlt die Haftpflicht mit der Nummer V-620	wagen=Bus 6; text=Haftpflicht V-620
+fz_versicherung	wenigdeutsch	Kombi 3 Versicherung neu Nummer V-133, schreiben	wagen=Kombi 3; text=V-133
+fz_versicherung	wenigdeutsch	Kleinwagen 8 Papier Versicherung bis 2027 Ende, eintragen	wagen=Kleinwagen 8; wann=31.12.2027
+fz_versicherung	rede	Ich hab den Versicherungsschein vom Bus 5 endlich gefunden, Musterversicherung mit der Nummer V-275, bitte beim Fahrzeug hinterlegen	wagen=Bus 5; text=Musterversicherung V-275
+fz_versicherung	rede	Wir haben zum Jahreswechsel umgestellt, deshalb erfass für den Kastenwagen 1 bitte den Vertrag V-190, gültig bis 31.03.2028	wagen=Kastenwagen 1; text=V-190; wann=31.03.2028
+fz_versicherung	kurz	Versicherung Bus 6: V-650	wagen=Bus 6; text=V-650
+fz_versicherung	zwei	Trag beim Kombi 4 die Versicherung V-360 ein und ändere das Kennzeichen auf XX-UE 233	wagen=Kombi 4; text=V-360
+fz_versicherung	fehlt	Ich will eine Versicherung hinterlegen, Nummer V-999, bis Ende 2027	fragt=wagen
+fz_kosten	mundart	Beim Bus 5 send 45 Euro für neue Wischer agfalle, trag des ei	wagen=Bus 5; betrag=45; text=Wischer
+fz_kosten	mundart	Fian Kombi 4 ham mia 12 Euro fias Parkn zoit, schreib de Kostn auf	wagen=Kombi 4; betrag=12; text=Parken
+fz_kosten	mundart	Dä Kastewage 2 hät 85 Euro för et Avschleppe jekost	wagen=Kastenwagen 2; betrag=85; text=Abschleppen
+fz_kosten	mundart	Beim Kleinwagen 7 hab ich 9 Euro fürt Frostschutz ausjegeben, buch dat auf die Karre	wagen=Kleinwagen 7; betrag=9; text=Frostschutz
+fz_kosten	mundart	Offn Bus 6 gommn 320 Euro Gosdn fir Reifn	wagen=Bus 6; betrag=320; text=Reifen
+fz_kosten	diktat	trag für kombi drei kosten von achtzehn euro für die wäsche ein	wagen=Kombi 3; betrag=18; text=Wäsche
+fz_kosten	diktat	kasten wagen eins zwei hundert euro kosten	wagen=Kastenwagen 1; betrag=200
+fz_kosten	diktat	ähm klein wagen acht maut gebühr sieben und zwanzig euro	wagen=Kleinwagen 8; betrag=27; text=Maut
+fz_kosten	diktat	bus fünf ad blue dreißig euro als fahr zeug kosten	wagen=Bus 5; betrag=30; text=AdBlue
+fz_kosten	ohnewort	Die Rechnung vom Glaser für den Kombi 4 ist da, 390 Euro	wagen=Kombi 4; betrag=390; text=Glaser
+fz_kosten	ohnewort	Ich hab am Kombi 3 aus eigener Tasche 6 Euro in den Staubsauger geworfen	wagen=Kombi 3; betrag=6; text=Staubsauger
+fz_kosten	ohnewort	Für die Schneeketten vom Kastenwagen 2 sind 115 Euro draufgegangen	wagen=Kastenwagen 2; betrag=115; text=Schneeketten
+fz_kosten	ohnewort	Der Kleinwagen 7 hat uns gestern 54 Euro für eine Glühbirne samt Einbau gekostet	wagen=Kleinwagen 7; betrag=54; text=Glühbirne mit Einbau; wann=23.12.2026
+fz_kosten	wenigdeutsch	Bus 6 waschen 15 Euro bezahlt, schreiben	wagen=Bus 6; betrag=15; text=Wäsche
+fz_kosten	wenigdeutsch	Kombi 4 Lampe kaufen 8 Euro, Auto Kosten	wagen=Kombi 4; betrag=8; text=Lampe
+fz_kosten	rede	Du, damit die Fahrzeugabrechnung vollständig ist, erfass beim Kleinwagen 8 bitte noch 140 Euro für die Achsvermessung	wagen=Kleinwagen 8; betrag=140; text=Achsvermessung
+fz_kosten	rede	Hier liegt ein Beleg über 62 Euro für neue Fußmatten im Bus 5, pack den bitte zu den Kosten des Wagens	wagen=Bus 5; betrag=62; text=Fußmatten
+fz_kosten	kurz	Kombi 3: 20 Euro Wäsche	wagen=Kombi 3; betrag=20; text=Wäsche
+fz_kosten	zwei	Trag beim Kastenwagen 1 Kosten von 75 Euro ein und vermerk dort den Ölwechsel von heute	wagen=Kastenwagen 1; betrag=75
+fz_kosten	fehlt	Für die Autowäsche sind 18 Euro angefallen, trag das ein	fragt=wagen
+fz_weg	mundart	Nemm em Arvid s Auto ab, der brauchts nimme	wer=Arvid Brachfeld
+fz_weg	mundart	Da Piet soi den Wogn hergebn, nimm eam weg	wer=Piet Entwurf
+fz_weg	mundart	Dat Alba kritt dat Auto avjenomme	wer=Alba Testmann
+fz_weg	mundart	Zieh dem Dario die Karre wieder ab	wer=Dario Beispiel
+fz_weg	mundart	Dor Linus gibd sei Audo ab, nimms dem weg	wer=Linus Tannreich
+fz_weg	diktat	nimm joris das fahr zeug weg	wer=Joris Fernbach
+fz_weg	diktat	nimm enno den kast den wagen eins weg	wer=Enno Sandmark; wagen=Kastenwagen 1
+fz_weg	diktat	ähm sverre soll kein auto mehr haben ent fernen	wer=Sverre Morgental
+fz_weg	diktat	kleo fahr zeug zu weisung auf heben	wer=Cleo Musterfeld
+fz_weg	ohnewort	Bruno hat seit heute Fahrverbot und darf keinen Firmenwagen mehr haben	wer=Bruno Probst-Probe; wann=24.12.2026
+fz_weg	ohnewort	Elif geht in Elternzeit, der Wagen soll nicht mehr auf ihrem Namen laufen	wer=Elif Übungsberg
+fz_weg	ohnewort	Joris hat den Schlüssel vom Bus 6 abgegeben und bekommt keinen Ersatz	wer=Joris Fernbach; wagen=Bus 6
+fz_weg	ohnewort	Ab Januar fährt Arvid mit der Bahn, sein Auto ist dann nicht mehr seins	wer=Arvid Brachfeld; wann=01.01.2027
+fz_weg	wenigdeutsch	Piet Auto nicht mehr, wegnehmen	wer=Piet Entwurf
+fz_weg	wenigdeutsch	Alba kein Kombi 4 jetzt, zurück nehmen Auto	wer=Alba Testmann; wagen=Kombi 4
+fz_weg	rede	Du, das war das dritte Mal mit leerem Tank zurückgestellt, ich will, dass Dario das Fahrzeug erst mal entzogen wird	wer=Dario Beispiel
+fz_weg	rede	Weil Linus ab nächster Woche nur noch im Büro sitzt, braucht es keinen eigenen Wagen mehr für Linus, trag den bitte aus	wer=Linus Tannreich; wann=28.12.2026
+fz_weg	kurz	Auto von Sverre entziehen	wer=Sverre Morgental
+fz_weg	zwei	Nimm Cleo den Kleinwagen 7 weg und sperr ihn wegen der Kupplung	wer=Cleo Musterfeld; wagen=Kleinwagen 7
+fz_weg	fehlt	Nimm ihm das Fahrzeug wieder weg	fragt=wer
+fz_kaputt	mundart	Dr Kombi 3 isch liegebliebe, Kühler kocht	wagen=Kombi 3; text=Kühler kocht
+fz_kaputt	mundart	Da Bus 6 is varreckt, nix gäht mehr, schreib a Panne auf	wagen=Bus 6; text=nichts geht mehr
+fz_kaputt	mundart	Dä Kastewage 2 hät ne Platte, meld en Pann	wagen=Kastenwagen 2; text=platter Reifen
+fz_kaputt	mundart	Beim Kleinwagen 7 is der Auspuff abjefallen mitten auffe Straße	wagen=Kleinwagen 7; text=Auspuff abgefallen
+fz_kaputt	mundart	Dor Bus 5 orgelt bloß noch un sbringt ni an	wagen=Bus 5; text=springt nicht an
+fz_kaputt	diktat	trag eine panne für kombi vier ein springt nicht an	wagen=Kombi 4; text=springt nicht an
+fz_kaputt	diktat	panne kasten wagen eins batterie leer	wagen=Kastenwagen 1; text=Batterie leer
+fz_kaputt	diktat	ähm klein wagen acht reifen geplatzt auf der auto bahn	wagen=Kleinwagen 8; text=Reifen geplatzt
+fz_kaputt	diktat	bus sechs panne kupplung durch	wagen=Bus 6; text=Kupplung defekt
+fz_kaputt	ohnewort	Ich steh mit dem Kombi 3 vor Testdorf am Straßenrand, Motorlampe rot und er zieht nicht mehr	wagen=Kombi 3; text=Motorlampe rot, keine Leistung
+fz_kaputt	ohnewort	Der Bus 5 muss abgeschleppt werden, das Getriebe macht keinen Mucks	wagen=Bus 5; text=Getriebe defekt
+fz_kaputt	ohnewort	Kombi 4 qualmt wie ein Schlot und wir mussten anhalten	wagen=Kombi 4; text=Rauch, liegen geblieben
+fz_kaputt	ohnewort	Der Kastenwagen 2 hat falschen Sprit geschluckt und läuft jetzt gar nicht mehr	wagen=Kastenwagen 2; text=falsch getankt, läuft nicht
+fz_kaputt	wenigdeutsch	Kleinwagen 7 kaputt, nicht fahren, stehen Straße	wagen=Kleinwagen 7; text=liegen geblieben
+fz_kaputt	wenigdeutsch	Bus 6 Motor aus, nix starten, Panne	wagen=Bus 6; text=Motor startet nicht
+fz_kaputt	rede	Hallo Wily, ich häng hier auf dem Rastplatz fest, beim Kastenwagen 1 ist der Keilriemen gerissen, nimm das bitte als Panne auf	wagen=Kastenwagen 1; text=Keilriemen gerissen
+fz_kaputt	rede	Der Enno rief eben ganz aufgeregt an, sein Schlüssel dreht sich im Kleinwagen 8 nicht und nichts passiert, erfass eine Panne	wagen=Kleinwagen 8; text=Zündschloss blockiert
+fz_kaputt	kurz	Panne Bus 5: Reifen	wagen=Bus 5; text=Reifen
+fz_kaputt	zwei	Meld beim Kombi 3 eine Panne, Batterie tot, und gib der Fahrt nach Probeheim ein anderes Auto	wagen=Kombi 3; text=Batterie tot
+fz_kaputt	fehlt	Ich bin liegen geblieben, die Karre springt nicht mehr an, trag die Panne ein	fragt=wagen
+fz_sperren	mundart	Dr Bus 5 derf nimme fahre, d Lenkung wackelt, sperr en	wagen=Bus 5; text=Lenkung wackelt
+fz_sperren	mundart	Sperr an Kombi 4, de Reifn san blank	wagen=Kombi 4; text=Reifen abgefahren
+fz_sperren	mundart	Dä Kastewage 2 kütt mer nit mieh op de Stroß, sperre	wagen=Kastenwagen 2
+fz_sperren	mundart	Den Kleinwagen 7 machste dicht, Licht jeht nich	wagen=Kleinwagen 7; text=Licht defekt
+fz_sperren	mundart	Dn Bus 6 nimmd geenor mehr, dn sperrsde, TÜV abgeloofn	wagen=Bus 6; text=TÜV abgelaufen
+fz_sperren	diktat	sperr klein wagen acht bremse de fekt	wagen=Kleinwagen 8; text=Bremse defekt
+fz_sperren	diktat	sperr den kasten wagen eins	wagen=Kastenwagen 1
+fz_sperren	diktat	ähm kombi drei bitte sperren front scheibe ge rissen	wagen=Kombi 3; text=Frontscheibe gerissen
+fz_sperren	diktat	bus fünf für alle block ieren	wagen=Bus 5
+fz_sperren	ohnewort	Mit dem Kombi 4 soll bis auf weiteres niemand losfahren, da stimmt was mit den Bremsen nicht	wagen=Kombi 4; text=Bremsen
+fz_sperren	ohnewort	Der Bus 6 bleibt auf dem Hof bis der Gurt repariert ist, nicht dass ihn einer einplant	wagen=Bus 6; text=Gurt defekt
+fz_sperren	ohnewort	Ich will den Kleinwagen 7 nicht mehr in der Auswahl sehen, der ist nicht verkehrssicher	wagen=Kleinwagen 7; text=nicht verkehrssicher
+fz_sperren	ohnewort	Kastenwagen 2 verliert Bremsflüssigkeit, Schlüssel hab ich eingezogen	wagen=Kastenwagen 2; text=verliert Bremsflüssigkeit
+fz_sperren	wenigdeutsch	Kombi 3 gefährlich, nicht fahren niemand, zu machen	wagen=Kombi 3
+fz_sperren	wenigdeutsch	Bus 5 Rad locker, Stopp für Auto	wagen=Bus 5; text=Rad locker
+fz_sperren	rede	Du, bevor morgen früh jemand aus Versehen damit losdüst, setz den Kleinwagen 8 bitte auf gesperrt, die Heizung und das Gebläse streiken	wagen=Kleinwagen 8; text=Heizung und Gebläse defekt
+fz_sperren	rede	Nach dem Vorfall gestern möchte die Chefin, dass der Kastenwagen 1 bis zur Prüfung nicht benutzt werden darf, bitte sperren	wagen=Kastenwagen 1
+fz_sperren	kurz	Kombi 4 sofort sperren	wagen=Kombi 4
+fz_sperren	zwei	Sperr den Bus 6 und teil Sverre stattdessen den Kombi 3 zu	wagen=Bus 6
+fz_sperren	fehlt	Der Wagen darf nicht mehr gefahren werden, sperr ihn	fragt=wagen
+fz_ganz	mundart	Dr Kombi 4 isch wieder einsatzbereit, gib en frei	wagen=Kombi 4
+fz_ganz	mundart	Da Bus 6 is zruck und kann wieda gfohrn wern	wagen=Bus 6
+fz_ganz	mundart	Dä Kastewage 2 kann widder jenomme wede	wagen=Kastenwagen 2
+fz_ganz	mundart	Den Kleinwagen 7 kannste wieder freischalten, der is fit	wagen=Kleinwagen 7
+fz_ganz	mundart	Dor Kombi 3 is widdor zu ham, dn gannsde endsbärrn	wagen=Kombi 3
+fz_ganz	diktat	bus fünf ist wieder ver fügbar	wagen=Bus 5
+fz_ganz	diktat	kasten wagen eins ist wieder da frei geben	wagen=Kastenwagen 1
+fz_ganz	diktat	ähm klein wagen acht sperre auf heben	wagen=Kleinwagen 8
+fz_ganz	diktat	kombi vier wieder ein planbar setzen	wagen=Kombi 4
+fz_ganz	ohnewort	Den Bus 6 hab ich aus der Werkstatt geholt, ab sofort kann ihn jeder wieder nehmen	wagen=Bus 6
+fz_ganz	ohnewort	Alles am Kombi 3 geprüft, die Sperre braucht es nicht länger	wagen=Kombi 3
+fz_ganz	ohnewort	Der Kastenwagen 2 steht wieder auf dem Hof und wartet auf den nächsten Fahrer	wagen=Kastenwagen 2
+fz_ganz	ohnewort	Beim Kleinwagen 7 war es falscher Alarm, der darf raus auf die Straße	wagen=Kleinwagen 7
+fz_ganz	wenigdeutsch	Kleinwagen 8 wieder gut, kann fahren alle	wagen=Kleinwagen 8
+fz_ganz	wenigdeutsch	Bus 5 zurück Werkstatt, jetzt frei	wagen=Bus 5
+fz_ganz	rede	Gute Nachricht für die Disposition, der Kombi 4 ist repariert abgeliefert worden und darf ab heute wieder verplant werden	wagen=Kombi 4; wann=24.12.2026
+fz_ganz	rede	Wily, du hattest den Kastenwagen 1 gesperrt, inzwischen haben wir das behoben, also nimm die Sperre bitte raus	wagen=Kastenwagen 1
+fz_ganz	kurz	Bus 6 entsperren	wagen=Bus 6
+fz_ganz	zwei	Gib den Kombi 3 wieder frei und teil ihn direkt Alba zu	wagen=Kombi 3
+fz_ganz	fehlt	Der Wagen ist zurück, mach ihn wieder verfügbar	fragt=wagen
+kf_lex	mundart	Schick d Belege vom November nüber an Lexoffice	wann=11.2026
+kf_lex	mundart	De Tankbeleg vom Oktoba schiabst an Lexoffice	wann=10.2026
+kf_lex	mundart	Dun de Belege vun September no Lexoffice schecke	wann=09.2026
+kf_lex	mundart	Hau ma die Zettel von die KW 51 nach Lexoffice rüber	wann=KW 51
+kf_lex	mundart	Dä gannsd de Belege vom ganzn Quartal an Lexoffice schiggn	wann=01.10.2026-31.12.2026
+kf_lex	diktat	schick die belege von dezember an lex office	wann=12.2026
+kf_lex	diktat	belege november zu lecks office über tragen	wann=11.2026
+kf_lex	diktat	ähm die tank belege dieser woche an lex offis senden	wann=KW 52
+kf_lex	diktat	lex office export belege oktober punkt	wann=10.2026
+kf_lex	ohnewort	Die Buchhaltung wartet in Lexoffice noch auf alles vom November	wann=11.2026
+kf_lex	ohnewort	Vor Jahresende muss der Dezember drüben in Lexoffice liegen	wann=12.2026
+kf_lex	ohnewort	In Lexoffice ist für die KW 50 noch kein einziger Tankzettel angekommen, hol das nach	wann=KW 50
+kf_lex	ohnewort	Was im September getankt wurde, fehlt der Steuerfrau noch in ihrem Lexoffice	wann=09.2026
+kf_lex	wenigdeutsch	Belege Dezember gehen Lexoffice, du schicken	wann=12.2026
+kf_lex	wenigdeutsch	Lexoffice Zettel November bitte rein	wann=11.2026
+kf_lex	rede	Du, ich mache heute noch die Umsatzsteuer fertig und brauch dafür die Belege vom Oktober in Lexoffice, schieb die bitte rüber	wann=10.2026
+kf_lex	rede	Weil zwischen den Jahren keiner im Büro ist, übermittle bitte jetzt schon die Belege der KW 51 an Lexoffice	wann=KW 51
+kf_lex	kurz	Dezemberbelege zu Lexoffice	wann=12.2026
+kf_lex	zwei	Schick die Belege vom November an Lexoffice und archivier danach die KW 48	wann=11.2026
+kf_lex	fehlt	Schick die Belege rüber an Lexoffice	fragt=wann
+kf_lohn	mundart	Ziah em Joris s Tankgeld vom Lohn ra	wer=Joris Fernbach
+kf_lohn	mundart	Beim Arvid ziagst des Spritgöid vom Lohn ob	wer=Arvid Brachfeld
+kf_lohn	mundart	Däm Piet weed dat Tankjeld vum Luhn avjetrocke	wer=Piet Entwurf
+kf_lohn	mundart	Der Alba kürzte die Spritkohle gleich vonne Löhnung	wer=Alba Testmann
+kf_lohn	mundart	Beim Dario ziehsde das Dankgäld vom Lohn ab	wer=Dario Beispiel
+kf_lohn	diktat	zieh bruno das tank geld vom lohn ab	wer=Bruno Probst-Probe
+kf_lohn	diktat	enno tankgeld mit dem lohn ver rechnen abziehen	wer=Enno Sandmark
+kf_lohn	diktat	ähm lohn abzug für linus wegen tanken	wer=Linus Tannreich
+kf_lohn	diktat	sverre tank geld lohn abzug punkt	wer=Sverre Morgental
+kf_lohn	ohnewort	Cleo will nicht extra überweisen, Cleo hat gesagt das Spritgeld soll einfach vom Gehalt runter	wer=Cleo Musterfeld
+kf_lohn	ohnewort	Elifs private Tankung holen wir uns über die nächste Lohnabrechnung zurück	wer=Elif Übungsberg
+kf_lohn	ohnewort	Bei Joris soll der offene Spritbetrag am Monatsende weniger auf dem Konto ankommen	wer=Joris Fernbach
+kf_lohn	ohnewort	Arvid kriegt diesen Monat die privaten Liter weniger ausgezahlt	wer=Arvid Brachfeld
+kf_lohn	wenigdeutsch	Piet Benzin Geld von Lohn weg nehmen	wer=Piet Entwurf
+kf_lohn	wenigdeutsch	Alba Tanken privat, Gehalt minus machen	wer=Alba Testmann
+kf_lohn	rede	Die Lohnabrechnung geht morgen raus, deshalb setz bitte jetzt noch den Abzug des Tankgelds bei Dario auf die Liste	wer=Dario Beispiel
+kf_lohn	rede	Du, Linus hat mehrfach nicht reagiert, also behalten wir den Betrag fürs Tanken direkt von der Vergütung ein	wer=Linus Tannreich
+kf_lohn	kurz	Tankgeld Sverre: Lohnabzug	wer=Sverre Morgental
+kf_lohn	zwei	Zieh Cleo das Tankgeld vom Lohn ab und schreib danach die Begründung zur KW 51: Feiertage	wer=Cleo Musterfeld
+kf_lohn	fehlt	Das Tankgeld ziehst du vom Lohn ab, mach das	fragt=wer
+mt_zurueck	mundart	Dr Joris hot s Zeig wieder brocht, buch d Rückgab	wer=Joris Fernbach
+mt_zurueck	mundart	Da Arvid hod ois zruckbrocht, trog des ei	wer=Arvid Brachfeld
+mt_zurueck	mundart	Dat Piet hät dat Material avjejovve, buch dat zeröck	wer=Piet Entwurf
+mt_zurueck	mundart	Die Alba hat ihren Krempel abjeliefert, als zurück buchen	wer=Alba Testmann
+mt_zurueck	mundart	Dor Dario had sei Zeig widdorgebrachd, buch das ein	wer=Dario Beispiel
+mt_zurueck	diktat	buch die rück gabe von linus ein	wer=Linus Tannreich
+mt_zurueck	diktat	hol das material von enno zurück	wer=Enno Sandmark
+mt_zurueck	diktat	ähm sverre hat zurück gegeben alles bitte buchen	wer=Sverre Morgental
+mt_zurueck	diktat	rück gabe kleo erfassen punkt	wer=Cleo Musterfeld
+mt_zurueck	ohnewort	Bruno steht gerade am Lagertor und stellt seine ganzen Sachen wieder ins Regal	wer=Bruno Probst-Probe
+mt_zurueck	ohnewort	Die Lampen und die Weste von Elif liegen wieder bei uns, Elif braucht die nicht mehr auf dem Zettel	wer=Elif Übungsberg
+mt_zurueck	ohnewort	Joris hat eben zwei Warnleuchten auf meinen Schreibtisch gestellt, die er hatte	wer=Joris Fernbach; text=Warnleuchte; menge=2
+mt_zurueck	ohnewort	Was Arvid ausgeliehen hatte, ist vollständig wieder da	wer=Arvid Brachfeld
+mt_zurueck	wenigdeutsch	Piet Helm zurück gebracht, schreiben Lager	wer=Piet Entwurf; text=Helm
+mt_zurueck	wenigdeutsch	Alba alles Material wieder hier, du buchen	wer=Alba Testmann
+mt_zurueck	rede	Du, der Dario war vorhin kurz vor Feierabend da und hat drei Handlampen wieder abgegeben, trag die Rückgabe bitte ein	wer=Dario Beispiel; text=Handlampe; menge=3
+mt_zurueck	rede	Weil Linus die Firma verlässt, sammeln wir alles ein, was noch auf seinen Namen läuft, buch das bitte als zurück	wer=Linus Tannreich
+mt_zurueck	kurz	Sverre hat abgegeben	wer=Sverre Morgental
+mt_zurueck	zwei	Buch Cleos Rückgabe ein und gib danach Bruno 2 Warnleuchten aus	wer=Cleo Musterfeld
+mt_zurueck	fehlt	Er hat das Material wieder abgegeben, buch die Rückgabe	fragt=wer
+mt_defekt	mundart	Am Joris sei Handlamp isch hee, trag se als kaputt ei	wer=Joris Fernbach; text=Handlampe defekt; menge=1
+mt_defekt	mundart	Da Piet hod an Helm valorn, buach den ois Valust	wer=Piet Entwurf; text=Helm Verlust; menge=1
+mt_defekt	mundart	Bei däm Alba sing Warnleuch es et Glas kapott, als defekt melde	wer=Alba Testmann; text=Warnleuchte defekt
+mt_defekt	mundart	Dem Dario sind zwei Westen flöten gegangen, schreib dat als Verlust auf ihn	wer=Dario Beispiel; text=Warnweste Verlust; menge=2
+mt_defekt	mundart	Dor Linus sei Rottenwarngerät is im Eimor, als deffekt eindraachn	wer=Linus Tannreich; text=Rottenwarngerät defekt; menge=1
+mt_defekt	diktat	trag ein rotten warn gerät von ar wid als defekt ein	wer=Arvid Brachfeld; text=Rottenwarngerät defekt; menge=1
+mt_defekt	diktat	sverre hat eine absperr bake verloren ein tragen	wer=Sverre Morgental; text=Absperrbake Verlust; menge=1
+mt_defekt	diktat	ähm die hand lampe von kleo ist kaputt gegangen	wer=Cleo Musterfeld; text=Handlampe defekt
+mt_defekt	diktat	bruno drei absperr gitter defekt melden	wer=Bruno Probst-Probe; text=Absperrgitter defekt; menge=3
+mt_defekt	ohnewort	Elif ist der Helm vom Gerüst gefallen und hat jetzt einen Sprung	wer=Elif Übungsberg; text=Helm defekt; menge=1
+mt_defekt	ohnewort	Enno findet seine ausgegebene Warnleuchte nirgendwo mehr	wer=Enno Sandmark; text=Warnleuchte Verlust; menge=1
+mt_defekt	ohnewort	Über die Bake, die Joris bei sich hatte, ist ein Laster gerollt	wer=Joris Fernbach; text=Absperrbake defekt; menge=1
+mt_defekt	ohnewort	Arvid hat zwei von seinen Lampen im Zug liegen lassen, die sehen wir nie wieder	wer=Arvid Brachfeld; text=Handlampe Verlust; menge=2
+mt_defekt	wenigdeutsch	Piet Weste zerrissen, nicht gut, melden	wer=Piet Entwurf; text=Warnweste defekt
+mt_defekt	wenigdeutsch	Alba Gerät Warnung weg, verloren, Alba Liste	wer=Alba Testmann; text=Rottenwarngerät Verlust
+mt_defekt	rede	Du, der Dario hat angerufen, bei dem Warngerät, das wir ihm mitgegeben haben, kommt kein Ton mehr raus, nimm das als defekt auf	wer=Dario Beispiel; text=Rottenwarngerät defekt; menge=1
+mt_defekt	rede	Leider muss ich nachmelden, dass dem Linus auf der Heimfahrt eine der ausgegebenen Warnleuchten abhandengekommen ist, buch den Verlust	wer=Linus Tannreich; text=Warnleuchte Verlust; menge=1
+mt_defekt	kurz	Sverres Handlampe defekt	wer=Sverre Morgental; text=Handlampe defekt
+mt_defekt	zwei	Trag Cleos Helm als kaputt ein und gib Cleo gleich einen neuen aus	wer=Cleo Musterfeld; text=Helm defekt; menge=1
+mt_defekt	fehlt	Bruno ist was kaputtgegangen, trag den Schaden am Material ein	fragt=text
+mt_bestellen	mundart	Mir brauchet 30 neue Warnweschte, bstell die nach	text=Warnweste; menge=30
+mt_bestellen	mundart	Bstö 15 Handlampn noch, de san boid aus	text=Handlampe; menge=15
+mt_bestellen	mundart	Bestell ma 40 Absperrjitter nohh, mer han zo winnisch	text=Absperrgitter; menge=40
+mt_bestellen	mundart	Ordar ma 25 Helme, unsre sind alle	text=Helm; menge=25
+mt_bestellen	mundart	Mor brauchn nochema 12 Warnleichdn, beschdell die	text=Warnleuchte; menge=12
+mt_bestellen	diktat	be stell zehn absperr baken nach	text=Absperrbake; menge=10
+mt_bestellen	diktat	zwanzig hand lampen nach bestellen	text=Handlampe; menge=20
+mt_bestellen	diktat	ähm nach bestellung zwei rotten warn geräte	text=Rottenwarngerät; menge=2
+mt_bestellen	diktat	hundert warn westen neu ordern punkt	text=Warnweste; menge=100
+mt_bestellen	ohnewort	Von den Helmen sind nur noch drei im Regal, wir brauchen 20 frische vom Händler	text=Helm; menge=20
+mt_bestellen	ohnewort	Die Baken gehen uns zur Neige, 50 Stück sollten wieder rein	text=Absperrbake; menge=50
+mt_bestellen	ohnewort	Für Januar reichen die Leuchten nie, da müssen 35 dazu gekauft werden	text=Warnleuchte; menge=35
+mt_bestellen	ohnewort	Beim Lieferanten sollten wir uns 60 Gitter sichern, sonst stehen wir blank da	text=Absperrgitter; menge=60
+mt_bestellen	wenigdeutsch	Weste leer Lager, neu kaufen 45	text=Warnweste; menge=45
+mt_bestellen	wenigdeutsch	Helm fehlen, bestellen acht Stück bitte	text=Helm; menge=8
+mt_bestellen	rede	Du, ich hab gerade ins Regal geschaut und mir wird bange, leg bitte eine Nachbestellung über 6 Rottenwarngeräte an	text=Rottenwarngerät; menge=6
+mt_bestellen	rede	Damit wir nach den Feiertagen nicht mit leeren Händen dastehen, gib heute noch 18 Handlampen in die Bestellung	text=Handlampe; menge=18
+mt_bestellen	kurz	30 Baken nachordern	text=Absperrbake; menge=30
+mt_bestellen	zwei	Bestell 10 Warnleuchten nach und setz den aktuellen Bestand auf 4	text=Warnleuchte; menge=10
+mt_bestellen	fehlt	Bestell mal Warnwesten nach	fragt=menge
+tank_entscheiden	mundart	Dr Joris derf tanke, gib d Afrog frei	wer=Joris Fernbach; text=genehmigen
+tank_entscheiden	mundart	An Arvid sei Tankofrog lehnst ob, der hod erst gestan tankt	wer=Arvid Brachfeld; text=ablehnen
+tank_entscheiden	mundart	Dat Piet kann tanke fahre, sach im jo	wer=Piet Entwurf; text=genehmigen
+tank_entscheiden	mundart	Der Alba ihre Tankanfrage winkste ma durch	wer=Alba Testmann; text=genehmigen
+tank_entscheiden	mundart	Dor Dario grischd heide geen Schbrid, lehn die Anfrache ab	wer=Dario Beispiel; text=ablehnen
+tank_entscheiden	diktat	gib die tank anfrage von linus frei	wer=Linus Tannreich; text=genehmigen
+tank_entscheiden	diktat	genehmige die tank anfrage von enno	wer=Enno Sandmark; text=genehmigen
+tank_entscheiden	diktat	ähm sverre tank anfrage ab lehnen	wer=Sverre Morgental; text=ablehnen
+tank_entscheiden	diktat	kleo tanken frei geben anfrage punkt	wer=Cleo Musterfeld; text=genehmigen
+tank_entscheiden	ohnewort	Bruno steht an der Zapfsäule und wartet auf unser Okay, das soll Bruno kriegen	wer=Bruno Probst-Probe; text=genehmigen
+tank_entscheiden	ohnewort	Elif will volltanken, obwohl der Wagen über die Feiertage nur rumsteht, das muss nicht sein	wer=Elif Übungsberg; text=ablehnen
+tank_entscheiden	ohnewort	Joris hat um Erlaubnis zum Tanken gebeten, klar, sonst kommt Joris nicht nach Testdorf	wer=Joris Fernbach; text=genehmigen
+tank_entscheiden	ohnewort	Was Arvid da zum Tanken angefragt hat, das bezahlen wir nicht	wer=Arvid Brachfeld; text=ablehnen
+tank_entscheiden	wenigdeutsch	Piet fragen tanken, ja darf	wer=Piet Entwurf; text=genehmigen
+tank_entscheiden	wenigdeutsch	Alba Tank Frage, nein heute	wer=Alba Testmann; text=ablehnen
+tank_entscheiden	rede	Du, der Dario muss morgen früh weit fahren und hat kaum noch was drin, also gib die offene Tankanfrage bitte frei	wer=Dario Beispiel; text=genehmigen
+tank_entscheiden	rede	Wir haben ja ausgemacht, dass nach Monatsende nichts mehr rausgeht, deshalb weis bitte die Anfrage von Linus zum Tanken zurück	wer=Linus Tannreich; text=ablehnen
+tank_entscheiden	kurz	Sverre darf tanken	wer=Sverre Morgental; text=genehmigen
+tank_entscheiden	zwei	Genehmige Cleos Tankanfrage und ordne sie als laut Plan ein	wer=Cleo Musterfeld; text=genehmigen
+tank_entscheiden	fehlt	Die Tankanfrage kannst du freigeben	fragt=wer
+protokoll	mundart	Hol mr vom Joris s Protokoll ei	wer=Joris Fernbach
+protokoll	mundart	Da Arvid soi des Protokoi schicka, forder des o	wer=Arvid Brachfeld
+protokoll	mundart	Dat Piet soll singe Protokoll erövver reiche	wer=Piet Entwurf
+protokoll	mundart	Sach der Alba, se soll ma ihr Protokoll abjeben	wer=Alba Testmann
+protokoll	mundart	Vom Dario fählt das Brodogoll noch, fordor das ma	wer=Dario Beispiel
+protokoll	diktat	fordere das proto koll von linus an	wer=Linus Tannreich
+protokoll	diktat	protokoll von enno an fordern	wer=Enno Sandmark
+protokoll	diktat	ähm sverre muss noch das proto koll schicken	wer=Sverre Morgental
+protokoll	diktat	kleo protokoll ein fordern punkt	wer=Cleo Musterfeld
+protokoll	ohnewort	Bruno hat den Wagen abgestellt aber nichts Schriftliches dazu gemacht, das brauch ich noch von Bruno, das Protokoll	wer=Bruno Probst-Probe
+protokoll	ohnewort	Ohne Elifs Protokoll zur Übergabe kann ich die Akte nicht schließen	wer=Elif Übungsberg
+protokoll	ohnewort	Joris sein Übergabeprotokoll ist nie bei mir gelandet	wer=Joris Fernbach
+protokoll	ohnewort	Arvid hat das Fahrzeugprotokoll vergessen, erinner Arvid dran es nachzureichen	wer=Arvid Brachfeld
+protokoll	wenigdeutsch	Piet Protokoll Papier nicht da, Piet soll geben	wer=Piet Entwurf
+protokoll	wenigdeutsch	Alba Protokoll schicken, du sagen	wer=Alba Testmann
+protokoll	rede	Du, die Chefin will nachher alles abheften und von Dario liegt nichts vor, fordere bitte das Protokoll bei ihm an	wer=Dario Beispiel
+protokoll	rede	Wegen des Kratzers will ich sehen, was bei der Übernahme festgehalten wurde, lass dir von Linus das Protokoll geben	wer=Linus Tannreich
+protokoll	kurz	Protokoll Sverre anfordern	wer=Sverre Morgental
+protokoll	zwei	Fordere von Cleo das Protokoll an und auch die Unterschrift für die Übernahme	wer=Cleo Musterfeld
+protokoll	fehlt	Da fehlt ein Protokoll, fordere das an	fragt=wer
+termin	mundart	Mach mr en Termin en dr Werkstatt für d Bus 5 am 07.01.	wagen=Bus 5; wann=07.01.2027
+termin	mundart	An Kombi 3 meldst in da Werkstod o fian 13. Jänner	wagen=Kombi 3; wann=13.01.2027
+termin	mundart	Dä Kastewage 2 bruch ne Termin, am 20.01. en de Werkstatt	wagen=Kastenwagen 2; wann=20.01.2027
+termin	mundart	Trag ma fürn Kleinwagen 7 nen Werkstatttermin am Montag ein	wagen=Kleinwagen 7; wann=28.12.2026
+termin	mundart	Dn Bus 6 gannsde fürn 4. Februar beim Schraubor anmäldn	wagen=Bus 6; wann=04.02.2027
+termin	diktat	lege einen werk statt termin für kombi vier am zwölften ersten an	wagen=Kombi 4; wann=12.01.2027
+termin	diktat	bring den kasten wagen eins am neun und zwanzigsten zwölften in die werkstatt	wagen=Kastenwagen 1; wann=29.12.2026
+termin	diktat	ähm klein wagen acht termin werkstatt fünfzehnten januar acht uhr	wagen=Kleinwagen 8; wann=15.01.2027 08:00
+termin	diktat	neuer werkstatt ter min bus fünf am ersten februar	wagen=Bus 5; wann=01.02.2027
+termin	ohnewort	Die Bremsen vom Kombi 3 sollten am 8. Januar beim Mechaniker angeschaut werden, mach das fest	wagen=Kombi 3; wann=08.01.2027
+termin	ohnewort	Das Autohaus kann den Bus 6 am 19.01. drannehmen, halt den Tag fest	wagen=Bus 6; wann=19.01.2027
+termin	ohnewort	Der Kastenwagen 2 muss zur Inspektion, ich hab den 26. Januar ausgemacht	wagen=Kastenwagen 2; wann=26.01.2027
+termin	ohnewort	Für den Reifenwechsel beim Kleinwagen 7 ist der 5.1. um 9 Uhr reserviert, bitte in den Kalender	wagen=Kleinwagen 7; wann=05.01.2027 09:00
+termin	wenigdeutsch	Kombi 4 Mechaniker Tag 21 Januar, machen Termin	wagen=Kombi 4; wann=21.01.2027
+termin	wenigdeutsch	Kastenwagen 1 Werkstatt nächste Mittwoch, schreiben	wagen=Kastenwagen 1; wann=30.12.2026
+termin	rede	Ich habe gerade am Telefon mit der Werkstatt etwas vereinbart, der Kleinwagen 8 soll am 11.02. gebracht werden, leg den Termin an	wagen=Kleinwagen 8; wann=11.02.2027
+termin	rede	Damit er vor dem Einsatz in Übungstal durchgecheckt ist, plan für den Bus 5 bitte am 6. Januar einen Besuch in der Werkstatt ein	wagen=Bus 5; wann=06.01.2027
+termin	kurz	Werkstatt Kombi 3, 18.01.	wagen=Kombi 3; wann=18.01.2027
+termin	zwei	Leg für den Bus 6 einen Werkstatt-Termin am 14.01. an und such Piet für den Tag ein anderes Auto	wagen=Bus 6; wann=14.01.2027
+termin	fehlt	Mach einen Werkstatt-Termin für den Kombi 4 aus	fragt=wann
+tank	mundart	Richt mr d Entscheidung über a Tankafrog her	-
+tank	mundart	Bereit ma de Tankofrog vom Joris zum Entscheidn vor	wer=Joris Fernbach
+tank	mundart	Maach mer die Tankanfroch vum Arvid fäädich för zo entscheide	wer=Arvid Brachfeld
+tank	mundart	Leg ma die Tankanfrage vom Piet zum Draufgucken zurecht	wer=Piet Entwurf
+tank	mundart	Mach dor Alba ihre Dankanfrache mal entscheidungsreif	wer=Alba Testmann
+tank	diktat	bereite die ent scheidung über eine tank anfrage vor	-
+tank	diktat	tank anfrage dario vor bereiten	wer=Dario Beispiel
+tank	diktat	ähm linus tank anfrage zur entscheidung fertig machen	wer=Linus Tannreich
+tank	diktat	vor bereitung tankanfrage sverre punkt	wer=Sverre Morgental
+tank	ohnewort	Es wartet jemand aufs Tanken und ich will mir das in Ruhe ansehen, bevor ich Ja oder Nein sage	-
+tank	ohnewort	Cleo hat wegen Sprit geschrieben, stell mir alles zusammen, was ich zum Entscheiden brauche	wer=Cleo Musterfeld
+tank	ohnewort	Bevor die Chefin über Brunos Spritwunsch urteilt, soll das sauber vor ihr liegen	wer=Bruno Probst-Probe
+tank	ohnewort	Über Elifs Bitte ums Volltanken muss noch befunden werden, mach den Vorgang auf	wer=Elif Übungsberg
+tank	wenigdeutsch	Enno fragen Benzin, du vorbereiten für Chef	wer=Enno Sandmark
+tank	wenigdeutsch	Tankfrage Joris, fertig machen zum Ja oder Nein	wer=Joris Fernbach
+tank	rede	Du, ich bin gleich mit der Chefin verabredet und wir wollen über das Tanken von Arvid reden, bereite die Entscheidung dafür vor	wer=Arvid Brachfeld
+tank	rede	Ich möchte nicht blind zustimmen, deshalb hol mir bitte erst die offene Tankanfrage von Piet so auf den Schirm, dass ich entscheiden kann	wer=Piet Entwurf
+tank	kurz	Tankanfrage Alba vorbereiten	wer=Alba Testmann
+tank	zwei	Bereite die Entscheidung über Darios Tankanfrage vor und frag Dario nach dem Kilometerstand	wer=Dario Beispiel
+tank	fehlt	Bereite die Entscheidung vor, da liegt was wegen Tanken von einem der Jungs	fragt=wer
+nichterhalten	mundart	D Meldung vom Joris, dass er s Material ned kriegt hot, erledig die	wer=Joris Fernbach
+nichterhalten	mundart	De Meidung vom Arvid wega de ned kriagtn Lampn machst fertig	wer=Arvid Brachfeld; text=Handlampe
+nichterhalten	mundart	Dä Piet hät jemeld, et wör nix akumme, arbeit dat av	wer=Piet Entwurf
+nichterhalten	mundart	Kümmer dich ma um die Meldung vonne Alba, von wegen nix jekriegt	wer=Alba Testmann
+nichterhalten	mundart	Dn Dario seine Mäldung, dass de Wästn ni angegomm sin, hagsde ab	wer=Dario Beispiel; text=Warnweste
+nichterhalten	diktat	er ledige die meldung material nicht er halten	-
+nichterhalten	diktat	bearbeite die mel dung von linus nicht erhaltenes material	wer=Linus Tannreich
+nichterhalten	diktat	ähm sverre hat gemeldet nicht be kommen meldung ab schließen	wer=Sverre Morgental
+nichterhalten	diktat	meldung nicht erhalten kleo erledigen punkt	wer=Cleo Musterfeld
+nichterhalten	ohnewort	Bruno hatte reklamiert, dass die Helme fehlen, inzwischen sind die bei Bruno, der Vorgang kann zu	wer=Bruno Probst-Probe; text=Helm
+nichterhalten	ohnewort	Elifs Beschwerde, sie habe nie Warnleuchten gesehen, ist geklärt, die lagen im falschen Wagen	wer=Elif Übungsberg; text=Warnleuchte
+nichterhalten	ohnewort	Dass Enno angeblich nichts bekommen hat, hab ich geprüft, räum die Sache vom Tisch	wer=Enno Sandmark
+nichterhalten	ohnewort	Die rote Meldung von Joris wegen der ausgebliebenen Ware ist abgehandelt	wer=Joris Fernbach
+nichterhalten	wenigdeutsch	Arvid sagen nicht bekommen Sache, Problem fertig machen	wer=Arvid Brachfeld
+nichterhalten	wenigdeutsch	Meldung Material nicht da von Piet, erledigt bitte	wer=Piet Entwurf
+nichterhalten	rede	Ich hab eben mit Alba telefoniert, das angeblich nie angekommene Zeug stand hinter dem Container, schließ bitte die Meldung dazu	wer=Alba Testmann
+nichterhalten	rede	Da ist noch die offene Reklamation von Dario über nicht erhaltenes Material, kannst du die bitte bearbeiten, bevor das Jahr rum ist	wer=Dario Beispiel
+nichterhalten	kurz	Nicht-erhalten-Meldung Linus abschließen	wer=Linus Tannreich
+nichterhalten	zwei	Erledige Sverres Meldung zum nicht erhaltenen Material und buch ihm die Ausgabe neu	wer=Sverre Morgental
+nichterhalten	fehlt	Die Meldung wegen dem nicht angekommenen Material kannst du erledigen, die von dem einen da	fragt=wer
+ausgabe	mundart	Richt mr d Ausgab für Testdorf: 5 Warnleuchte für dr Joris	ort=Testdorf BÜ; text=Warnleuchte; menge=5; wer=Joris Fernbach
+ausgabe	mundart	Bereit fia Übungstal de Ausgab vor, 10 Baken fian Arvid	ort=Übungstal Tunnel; text=Absperrbake; menge=10; wer=Arvid Brachfeld
+ausgabe	mundart	Maach för Probeheim fäädich: zwei Lampe för dä Piet	ort=Probeheim Strecke; text=Handlampe; menge=2; wer=Piet Entwurf
+ausgabe	mundart	Stell ma für Modellingen 8 Gitter parat, die holt die Alba ab	ort=Modellingen Hbf; text=Absperrgitter; menge=8; wer=Alba Testmann
+ausgabe	mundart	Fir Beispielhausn machsde dn Dario 4 Helme zurächd	ort=Beispielhausen Bf; text=Helm; menge=4; wer=Dario Beispiel
+ausgabe	diktat	bereite die ausgabe für muster stadt vor drei warn leuchten für enno	ort=Musterstadt Gbf; text=Warnleuchte; menge=3; wer=Enno Sandmark
+ausgabe	diktat	ausgabe vor bereiten linus sechs warn westen test dorf	ort=Testdorf BÜ; text=Warnweste; menge=6; wer=Linus Tannreich
+ausgabe	diktat	ähm für sverre ein rotten warn gerät bereit legen übungs tal	ort=Übungstal Tunnel; text=Rottenwarngerät; menge=1; wer=Sverre Morgental
+ausgabe	diktat	vor bereiten zwölf baken probe heim für kleo	ort=Probeheim Strecke; text=Absperrbake; menge=12; wer=Cleo Musterfeld
+ausgabe	ohnewort	Morgen früh holt Bruno für Modellingen 7 Leuchten ab, das soll dann schon fertig gepackt und erfasst bereitstehen	ort=Modellingen Hbf; text=Warnleuchte; menge=7; wer=Bruno Probst-Probe
+ausgabe	ohnewort	Elif braucht Montag in Beispielhausen 15 Gitter, leg das schon mal an	ort=Beispielhausen Bf; text=Absperrgitter; menge=15; wer=Elif Übungsberg; wann=28.12.2026
+ausgabe	ohnewort	Für Joris in Musterstadt soll eine Kiste mit 9 Westen am Tor warten	ort=Musterstadt Gbf; text=Warnweste; menge=9; wer=Joris Fernbach
+ausgabe	ohnewort	Arvid fängt in Testdorf an und wird 3 Handlampen mitnehmen wollen, bau das vor	ort=Testdorf BÜ; text=Handlampe; menge=3; wer=Arvid Brachfeld
+ausgabe	wenigdeutsch	Übungstal Piet 5 Helm, fertig machen für holen	ort=Übungstal Tunnel; text=Helm; menge=5; wer=Piet Entwurf
+ausgabe	wenigdeutsch	Alba Probeheim Lampe 4, vorbereiten bitte	ort=Probeheim Strecke; text=Handlampe; menge=4; wer=Alba Testmann
+ausgabe	rede	Damit es morgen nicht wieder hektisch wird, stell bitte heute schon die Ausgabe von 20 Baken an Dario für Modellingen zusammen	ort=Modellingen Hbf; text=Absperrbake; menge=20; wer=Dario Beispiel
+ausgabe	rede	Der Linus kommt nach den Feiertagen vorbei, bereite für die Baustelle Beispielhausen bitte 2 Warngeräte auf seinen Namen vor	ort=Beispielhausen Bf; text=Rottenwarngerät; menge=2; wer=Linus Tannreich
+ausgabe	kurz	Ausgabe Musterstadt: 10 Gitter, Sverre	ort=Musterstadt Gbf; text=Absperrgitter; menge=10; wer=Sverre Morgental
+ausgabe	zwei	Bereite für Testdorf die Ausgabe von 6 Leuchten an Cleo vor und druck den Lieferschein	ort=Testdorf BÜ; text=Warnleuchte; menge=6; wer=Cleo Musterfeld
+ausgabe	fehlt	Bereite die Ausgabe für Übungstal vor, für Bruno, Warnwesten	fragt=menge
+ausgabe_geben	mundart	Gib em Joris 4 Helm raus	wer=Joris Fernbach; text=Helm; menge=4
+ausgabe_geben	mundart	Da Arvid kriagt zwoa Handlampn, gib s eam aus	wer=Arvid Brachfeld; text=Handlampe; menge=2
+ausgabe_geben	mundart	Jiv däm Piet drei Warnweste met	wer=Piet Entwurf; text=Warnweste; menge=3
+ausgabe_geben	mundart	Drück der Alba ma 6 Absperrbaken inne Hand, also buch die raus	wer=Alba Testmann; text=Absperrbake; menge=6
+ausgabe_geben	mundart	Dn Dario gibsde e Roddnwarngerät mid	wer=Dario Beispiel; text=Rottenwarngerät; menge=1
+ausgabe_geben	diktat	gib sverre zwei warn leuchten für test dorf aus	wer=Sverre Morgental; text=Warnleuchte; menge=2; ort=Testdorf BÜ
+ausgabe_geben	diktat	gib enno material aus zwei hand lampen	wer=Enno Sandmark; text=Handlampe; menge=2
+ausgabe_geben	diktat	ähm linus bekommt acht absperr gitter raus geben	wer=Linus Tannreich; text=Absperrgitter; menge=8
+ausgabe_geben	diktat	an kleo fünf warn westen aus geben	wer=Cleo Musterfeld; text=Warnweste; menge=5
+ausgabe_geben	ohnewort	Bruno steht am Lagertresen und nimmt sich gerade 3 Warnleuchten mit	wer=Bruno Probst-Probe; text=Warnleuchte; menge=3
+ausgabe_geben	ohnewort	Elif hat ihren Helm vergessen und kriegt jetzt einen von unseren	wer=Elif Übungsberg; text=Helm; menge=1
+ausgabe_geben	ohnewort	Ich hab Joris eben 12 Baken auf den Wagen geladen, das muss auf Joris laufen	wer=Joris Fernbach; text=Absperrbake; menge=12
+ausgabe_geben	ohnewort	Arvid ist mit zwei Warngeräten aus dem Lager spaziert, mit meinem Segen	wer=Arvid Brachfeld; text=Rottenwarngerät; menge=2
+ausgabe_geben	wenigdeutsch	Piet brauchen Lampe drei, geben jetzt	wer=Piet Entwurf; text=Handlampe; menge=3
+ausgabe_geben	wenigdeutsch	Alba neue Weste eine, du raus schreiben	wer=Alba Testmann; text=Warnweste; menge=1
+ausgabe_geben	rede	Du, der Dario ist gerade hier und muss gleich weiter nach Modellingen, gib ihm bitte 10 Absperrgitter aus dem Lager aus	wer=Dario Beispiel; text=Absperrgitter; menge=10; ort=Modellingen Hbf
+ausgabe_geben	rede	Weil in Probeheim nachts gearbeitet wird, braucht Linus zusätzlich Licht, buch ihm also 4 Warnleuchten als ausgegeben	wer=Linus Tannreich; text=Warnleuchte; menge=4; ort=Probeheim Strecke
+ausgabe_geben	kurz	Sverre kriegt 2 Helme	wer=Sverre Morgental; text=Helm; menge=2
+ausgabe_geben	zwei	Gib Cleo 3 Handlampen aus und mahne danach bei Enno die Rückgabe an	wer=Cleo Musterfeld; text=Handlampe; menge=3
+ausgabe_geben	fehlt	Gib Bruno Warnleuchten aus	fragt=menge
+bedarf	mundart	Für Testdorf brauchet mr 20 Absperrgitter bis zum 11. Januar, leg de Bedarf a	ort=Testdorf BÜ; text=Absperrgitter; menge=20; wann=11.01.2027
+bedarf	mundart	Leg an Bedoaf o fia Übungstal, 8 Handlampn	ort=Übungstal Tunnel; text=Handlampe; menge=8
+bedarf	mundart	Maach ne Bedarf för Probeheim op, 15 Bake bes 18.01.	ort=Probeheim Strecke; text=Absperrbake; menge=15; wann=18.01.2027
+bedarf	mundart	Schreib ma auf, Modellingen braucht 6 Warnwesten ab Montag	ort=Modellingen Hbf; text=Warnweste; menge=6; wann=28.12.2026
+bedarf	mundart	In Beispielhausn brauchn mor 3 Roddnwarngeräde, dräg das als Bedarf ein	ort=Beispielhausen Bf; text=Rottenwarngerät; menge=3
+bedarf	diktat	lege den bedarf für muster stadt an zehn warn leuchten bis zwölften ersten	ort=Musterstadt Gbf; text=Warnleuchte; menge=10; wann=12.01.2027
+bedarf	diktat	bedarf muster stadt zaun fehlt anlegen	ort=Musterstadt Gbf; text=Zaun fehlt
+bedarf	diktat	ähm neuer bedarf test dorf fünf helme	ort=Testdorf BÜ; text=Helm; menge=5
+bedarf	diktat	bedarfs meldung übungs tal dreißig baken bis fünften februar	ort=Übungstal Tunnel; text=Absperrbake; menge=30; wann=05.02.2027
+bedarf	ohnewort	Die in Probeheim kommen ab 4. Januar ohne 25 Gitter nicht weiter, das muss auf die Liste, was die kriegen sollen	ort=Probeheim Strecke; text=Absperrgitter; menge=25; wann=04.01.2027
+bedarf	ohnewort	Für die Nachtschicht in Modellingen werden 12 Leuchten gebraucht werden, halt das als Anforderung fest	ort=Modellingen Hbf; text=Warnleuchte; menge=12
+bedarf	ohnewort	Kunde Zwei will in Beispielhausen bis 20.01. vier Lampen zusätzlich, die müssen wir einplanen	ort=Beispielhausen Bf; text=Handlampe; menge=4; wann=20.01.2027
+bedarf	ohnewort	Übermorgen fangen in Musterstadt sieben Neue an und jeder muss eine Weste haben	ort=Musterstadt Gbf; text=Warnweste; menge=7; wann=26.12.2026
+bedarf	wenigdeutsch	Testdorf brauchen Gitter 10, Liste schreiben	ort=Testdorf BÜ; text=Absperrgitter; menge=10
+bedarf	wenigdeutsch	Probeheim Helm nicht genug, 4 bis Freitag, Bedarf	ort=Probeheim Strecke; text=Helm; menge=4; wann=25.12.2026
+bedarf	rede	Wily, der Polier in Übungstal hat eben durchgegeben, dass er bis zum 15. Januar noch 2 Warngeräte haben muss, erfass das als Bedarf	ort=Übungstal Tunnel; text=Rottenwarngerät; menge=2; wann=15.01.2027
+bedarf	rede	Damit der Einkauf rechtzeitig Bescheid weiß, trag bitte für die Baustelle Modellingen ein, dass dort 40 Absperrbaken benötigt werden	ort=Modellingen Hbf; text=Absperrbake; menge=40
+bedarf	kurz	Bedarf Beispielhausen: 8 Gitter	ort=Beispielhausen Bf; text=Absperrgitter; menge=8
+bedarf	zwei	Leg für Testdorf einen Bedarf über 6 Leuchten an und bestell 6 nach	ort=Testdorf BÜ; text=Warnleuchte; menge=6
+bedarf	fehlt	Leg einen Bedarf an, 10 Warnleuchten bis 12.01.	fragt=ort
+vs_meldung	mundart	Richt d Meldung an d Versicherung wege em Kombi 3 her	wagen=Kombi 3
+vs_meldung	mundart	Mach ma de Schadnsmeidung fia d Vasicherung vom Bus 6 fertig	wagen=Bus 6
+vs_meldung	mundart	Dä Unfall met däm Kastewage 2 muss an de Versicherung, bereit dat vür	wagen=Kastenwagen 2
+vs_meldung	mundart	Setz ma wat für die Versicherung auf wegen dem Kleinwagen 7	wagen=Kleinwagen 7
+vs_meldung	mundart	Bereide das Schreim an de Vorsicherung fürn Gombi 4 vor	wagen=Kombi 4
+vs_meldung	diktat	bereite die meldung an die ver sicherung vor	-
+vs_meldung	diktat	versicherungs meldung bus fünf vorbereiten	wagen=Bus 5
+vs_meldung	diktat	ähm für die ver sicherung kasten wagen eins die meldung fertig machen	wagen=Kastenwagen 1
+vs_meldung	diktat	klein wagen acht unfall an versicherung melden vor bereiten	wagen=Kleinwagen 8
+vs_meldung	ohnewort	Mir ist einer in den Kombi 3 reingefahren, das zahlt deren Versicherung nicht von allein, unsere muss es erfahren	wagen=Kombi 3
+vs_meldung	ohnewort	Der Steinschlag am Bus 6 läuft über die Teilkasko, mach die Unterlagen für die startklar	wagen=Bus 6; text=Steinschlag
+vs_meldung	ohnewort	Nach dem Wildunfall mit dem Kombi 4 brauch ich etwas, das ich der Versicherung schicken kann	wagen=Kombi 4; text=Wildunfall
+vs_meldung	ohnewort	Die Police verlangt, dass wir den Parkrempler vom Kastenwagen 2 innerhalb einer Woche anzeigen	wagen=Kastenwagen 2; text=Parkrempler
+vs_meldung	wenigdeutsch	Unfall Bus 5, Papier für Versicherung machen	wagen=Bus 5
+vs_meldung	wenigdeutsch	Kleinwagen 7 Schaden, Versicherung schreiben vorbereiten	wagen=Kleinwagen 7
+vs_meldung	rede	Du, gestern hat in Testdorf jemand den Spiegel vom Kastenwagen 1 abgerissen und wir haben das Kennzeichen, stell die Versicherungsmeldung zusammen	wagen=Kastenwagen 1; text=Spiegel abgerissen
+vs_meldung	rede	Bevor die Frist abläuft, möchte ich die Anzeige an unseren Versicherer zum Hagelschaden am Kleinwagen 8 fertig auf dem Tisch haben	wagen=Kleinwagen 8; text=Hagelschaden
+vs_meldung	kurz	Versicherungsmeldung Kombi 4	wagen=Kombi 4
+vs_meldung	zwei	Bereite die Meldung an die Versicherung für den Bus 6 vor und sperr den Wagen	wagen=Bus 6
+vs_meldung	fehlt	Das muss der Versicherung gemeldet werden, bereite das vor	fragt=wagen
+tankbeleg-zuordnen	mundart	Am Joris sein Zettel vom 21. ghört zu seiner Fahrt, häng en dra	wer=Joris Fernbach; wann=21.12.2026
+tankbeleg-zuordnen	mundart	An Beleg vom Arvid ordnst da Fahrt nach Testdorf zua	wer=Arvid Brachfeld; ort=Testdorf BÜ
+tankbeleg-zuordnen	mundart	Dä Tankzeddel vum Piet jehöt bei de Tour vun Mondaach	wer=Piet Entwurf; wann=21.12.2026
+tankbeleg-zuordnen	mundart	Pappste Albas Tankbeleg an die Fahrt nach Modellingen	wer=Alba Testmann; ort=Modellingen Hbf
+tankbeleg-zuordnen	mundart	Dn Dario sei Zeddl vom 22. häng an seine Fuhre dran	wer=Dario Beispiel; wann=22.12.2026
+tankbeleg-zuordnen	diktat	ordne den beleg von sverre vom zwanzigsten zwölften seiner fahrt zu	wer=Sverre Morgental; wann=20.12.2026
+tankbeleg-zuordnen	diktat	buch den beleg von enno auf muster stadt gbf	wer=Enno Sandmark; ort=Musterstadt Gbf
+tankbeleg-zuordnen	diktat	ähm linus tank beleg zur fahrt nach übungs tal zu ordnen	wer=Linus Tannreich; ort=Übungstal Tunnel
+tankbeleg-zuordnen	diktat	kleo beleg gestern mit fahrt ver knüpfen	wer=Cleo Musterfeld; wann=23.12.2026
+tankbeleg-zuordnen	ohnewort	Bruno hat unterwegs nach Probeheim getankt, die Quittung hängt noch lose in der Luft	wer=Bruno Probst-Probe; ort=Probeheim Strecke
+tankbeleg-zuordnen	ohnewort	Elifs Sprit vom Dienstag war für die Tour nach Beispielhausen, das sollte man an der Tour auch sehen	wer=Elif Übungsberg; wann=22.12.2026; ort=Beispielhausen Bf
+tankbeleg-zuordnen	ohnewort	Bei Joris steht die Tankung ohne Fahrt da, gemeint ist die nach Testdorf	wer=Joris Fernbach; ort=Testdorf BÜ
+tankbeleg-zuordnen	ohnewort	Arvids Zettel vom 18.12. gehört nirgends hin im Moment, dabei ist Arvid an dem Tag gefahren	wer=Arvid Brachfeld; wann=18.12.2026
+tankbeleg-zuordnen	wenigdeutsch	Piet Tankzettel zu Fahrt Modellingen kleben	wer=Piet Entwurf; ort=Modellingen Hbf
+tankbeleg-zuordnen	wenigdeutsch	Alba Beleg und Fahrt gestern zusammen machen	wer=Alba Testmann; wann=23.12.2026
+tankbeleg-zuordnen	rede	Für die Weiterberechnung an Kunde Eins muss klar sein, wofür Dario getankt hat, verbinde seinen Beleg bitte mit der Fahrt nach Musterstadt	wer=Dario Beispiel; ort=Musterstadt Gbf
+tankbeleg-zuordnen	rede	Du, der Linus hat am Montag auf dem Weg zum Tunnel nachgetankt, hänge den Zettel bitte an genau diese Fahrt	wer=Linus Tannreich; wann=21.12.2026; ort=Übungstal Tunnel
+tankbeleg-zuordnen	kurz	Sverres Beleg zur Fahrt	wer=Sverre Morgental
+tankbeleg-zuordnen	zwei	Ordne Cleos Beleg der Fahrt nach Probeheim zu und gib ihn anschließend frei	wer=Cleo Musterfeld; ort=Probeheim Strecke
+tankbeleg-zuordnen	fehlt	Ordne den Tankbeleg seiner Fahrt zu	fragt=wer
+material-anfragen	mundart	Mir fehlet in Testdorf 5 Warnleuchte, frog die mol a	ort=Testdorf BÜ; text=Warnleuchte; menge=5
+material-anfragen	mundart	Mia brauchatn no 10 Baken in Übungstal, frog de bittschee o	ort=Übungstal Tunnel; text=Absperrbake; menge=10
+material-anfragen	mundart	Mer han en Probeheim zo winnisch Lampe, frach dat aan	ort=Probeheim Strecke; text=Handlampe
+material-anfragen	mundart	Uns fehln hier in Modellingen vier Helme, kannste die anfordern	ort=Modellingen Hbf; text=Helm; menge=4
+material-anfragen	mundart	In Beispielhausn langn de Giddor ni, mor brauchn noch achde	ort=Beispielhausen Bf; text=Absperrgitter; menge=8
+material-anfragen	diktat	uns fehlt material zaun fehlt	text=Zaun fehlt
+material-anfragen	diktat	material an fragen drei warn westen muster stadt	ort=Musterstadt Gbf; text=Warnweste; menge=3
+material-anfragen	diktat	ähm wir hier in test dorf brauchen noch ein rotten warn gerät	ort=Testdorf BÜ; text=Rottenwarngerät; menge=1
+material-anfragen	diktat	an frage material sechs absperr baken übungs tal	ort=Übungstal Tunnel; text=Absperrbake; menge=6
+material-anfragen	ohnewort	Mein Trupp steht in Probeheim und hat für die halbe Strecke keine Gitter	ort=Probeheim Strecke; text=Absperrgitter
+material-anfragen	ohnewort	Hier in Modellingen ist es stockdunkel und wir haben nur zwei Leuchten, da müssten noch sechs her	ort=Modellingen Hbf; text=Warnleuchte; menge=6
+material-anfragen	ohnewort	Morgen kommen zwei Mann dazu nach Beispielhausen und ich hab keine Westen für die	ort=Beispielhausen Bf; text=Warnweste; menge=2; wann=25.12.2026
+material-anfragen	ohnewort	Am Gleis in Musterstadt reicht das Absperrzeug hinten und vorne nicht	ort=Musterstadt Gbf; text=Absperrmaterial
+material-anfragen	wenigdeutsch	Testdorf Lampe fehlen, wir wollen 4	ort=Testdorf BÜ; text=Handlampe; menge=4
+material-anfragen	wenigdeutsch	Hier Übungstal Helm kein mehr, schicken bitte zwei	ort=Übungstal Tunnel; text=Helm; menge=2
+material-anfragen	rede	Hallo Wily, hier draußen in Probeheim sind uns die Warnleuchten ausgegangen, ich hätte gern zwölf Stück bis Montag, gib das bitte weiter	ort=Probeheim Strecke; text=Warnleuchte; menge=12; wann=28.12.2026
+material-anfragen	rede	Ich rufe aus Modellingen an, weil uns für den zweiten Abschnitt ein Warngerät fehlt, kannst du das beim Lager anfragen	ort=Modellingen Hbf; text=Rottenwarngerät; menge=1
+material-anfragen	kurz	Brauchen Baken, Testdorf	ort=Testdorf BÜ; text=Absperrbake
+material-anfragen	zwei	Frag für Beispielhausen 10 Gitter an und vermerk, dass der Kombi 3 kein Warndreieck hat	ort=Beispielhausen Bf; text=Absperrgitter; menge=10
+material-anfragen	fehlt	Uns fehlen hier Warnleuchten, frag welche an	fragt=menge
