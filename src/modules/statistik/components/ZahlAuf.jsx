@@ -1,11 +1,11 @@
 // FONCTIONS-1, 24.12.2026 (COORD) — ein Klick auf eine Zahl der Statistik zeigt gleich darunter ihre Teile, je Teil ein Klick zum Eintrag. Regeln : ../zahlTeile1224.js. Schalter aus : die nackte Zahl von gestern.
-import { lazy, Suspense, useEffect, useRef, useState } from "react"; import "./wirtschaftLageStil.js";
+import { faul } from "../../../components/FaulerBildschirm.jsx"; import { Suspense, useEffect, useRef, useState } from "react"; import "./wirtschaftLageStil.js";
 import { tt } from "../../../i18n.js"; import { euro, prozent } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { ansichtenVon } from "../../../lib/roles.js"; import { zumEintrag } from "../zahlAuf1224.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";
 import { zahlTeile } from "../zahlTeile1224.js"; import { lnZielVon } from "../kostenZiel1224.js"; import { berlinTag } from "../../../lib/dates.js";
  import { loecherVon } from "../zahlLoch1225.js"; import { loestAn } from "../../../components/loesen/schalter.js";
 
-const ZahlLoch = lazy(() => import("./ZahlLoch.jsx"));   // die Knöpfe kommen erst, wenn eine Zahl ein Loch zeigt
+const ZahlLoch = faul(() => import("./ZahlLoch.jsx"), { still: true });   // die Knöpfe kommen erst, wenn eine Zahl ein Loch zeigt
 const ZUERST = 12, geld2 = (x) => euro(Math.round((+x || 0) * 100) / 100), n1 = (n, ein, viele) => `${n} ${tt(n === 1 ? ein : viele)}`;
 
 /** Die Zahl als Knopf. `leer` : nichts dahinter, dann bleibt sie Text. */

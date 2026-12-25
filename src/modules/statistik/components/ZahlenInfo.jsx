@@ -4,9 +4,9 @@ import { heuteIso } from "../../../lib/dates.js";
 import { istEinsatz } from "../../../lib/lohn.js";
 import { controllingInfoAn } from "../wirtschaftLage.js";
 import { eingangLage, monatLage } from "../zahlenLage.js";
-import InfoLage from "./InfoLage.jsx"; import { zahlOeffnetAn } from "../zahlTeile1224.js"; import { lazy, Suspense } from "react";
+import InfoLage from "./InfoLage.jsx"; import { zahlOeffnetAn } from "../zahlTeile1224.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { Suspense } from "react";
 
-const BetriebZahlen = lazy(() => import("./BetriebZahlen.jsx"));   // Z2 25.12 : Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste
+const BetriebZahlen = faul(() => import("./BetriebZahlen.jsx"), { still: true });   // Z2 25.12 : Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste
 
 const sicher = (f) => { try { return f(); } catch (e) { console.warn("[controlling] Lage nicht lesbar, Kacheln bleiben:", e && e.message); return null; } };
 
