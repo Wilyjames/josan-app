@@ -9,3 +9,5 @@ export function absageSachen(week, abgelehnte, vergangen = () => false) {
 }
 /** Eine Person ohne Zusage. Ohne Nummer im Stammblatt : nichts, ein Name allein kann zwei Personen meinen. */
 export const zusageSachen = (z) => (z && z.maId ? [{ id: `bestaetigung:${z.maId}`, name: String(z.name || ""), leute: [String(z.maId)], namen: [String(z.name || "")] }] : []);
+/** Die offenen Planungsfälle aus einer Abwesenheit : jemand mit Zusage ist nicht mehr da. Andere Fälle haben ihren eigenen Satz und bleiben, wie sie sind. */
+export const fallSachen = (faelle) => (Array.isArray(faelle) ? faelle : []).filter((f) => f && f.id && f.quelle === "abwesenheit").map((f) => ({ id: `planungsfall:${f.id}`, name: String(f.name || "") }));
