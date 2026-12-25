@@ -66,11 +66,30 @@ export async function anhangSenden(ort, id, inhalt, datei, text) {
 }
 function merken(ort, id, f) { const k = ort + "|" + id; speicher.delete(k); speicher.set(k, f); while (speicher.size > SPEICHER_MAX) speicher.delete(speicher.keys().next().value); }
 
+// Z3 25.12. — le fil d'un seul Mitarbeiter (« ma:<id> ») et le Sakra-Kanal (« sakra ») : leurs messages vivent dans app_state, pas dans une table de groupe.
+//  La pièce part d'abord (20261224022900 : team_faden_anhang_ablegen), le message la nomme ensuite ({ id, name, mime, groesse }). Qui lit le message lit la pièce.
+export const FADEN_SAKRA = "sakra";
+export const fadenOrt = (maId) => "ma:" + String(maId || "");
+const istFaden = (ort) => ort === FADEN_SAKRA || String(ort || "").startsWith("ma:");
+/** La référence rangée dans un message, telle que l'écran la montre ; tout autre contenu : null. */
+export const fadenAnhangVon = (x) => (x && typeof x === "object" && /^[A-Za-z0-9_-]{16,80}$/.test(String(x.id || "")) && x.name && x.mime ? x : null);
+/** Une clé par fichier choisi : renvoyé après une panne, le même envoi ne range pas la pièce deux fois. */
+const fadenIds = new WeakMap();
+export async function fadenAnhangAblegen(ort, datei) {
+  if (!fadenIds.has(datei)) fadenIds.set(datei, crypto.randomUUID());
+  const id = fadenIds.get(datei), { prepFile } = await import("../../lib/files.js"), d = anhangDatei(await prepFile(datei, 1600));
+  const url = "data:" + d.mime + ";base64," + d.daten; let r = { id, name: d.name, mime: d.mime, groesse: Math.floor(d.daten.length * 3 / 4) };
+  if (vorfuehrung()) demoGib(ort)[id] = { ...r, url };
+  else r = await rpc("team_faden_anhang_ablegen", { p_ort: ort, p_id: id, p_datei: d });
+  merken(ort, id, { name: d.name, type: d.mime, data: url });
+  return { id, name: r.name, mime: r.mime, groesse: r.groesse };
+}
+
 /** Les octets d'une pièce : { name, type, data }. Lue une fois, gardée le temps de la page. */
 export async function anhangLesen(ort, id) {
   const da = speicher.get(ort + "|" + id); if (da) return da;
   if (vorfuehrung()) { const x = demoGib(ort)[id]; if (!x) throw new Error("fehlt"); return { name: x.name, type: x.mime, data: x.url }; }
-  const r = await rpc("team_anhang_lesen", { p_ort: ort, p_nachricht: id });
+  const r = istFaden(ort) ? await rpc("team_faden_anhang_lesen", { p_ort: ort, p_id: id }) : await rpc("team_anhang_lesen", { p_ort: ort, p_nachricht: id });
   const f = { name: r.name, type: r.mime, data: "data:" + r.mime + ";base64," + r.daten };
   merken(ort, id, f); return f;
 }

@@ -15,7 +15,7 @@ export function useStartWache({ session = null, aktiv = false, notausgang = null
     const amNetz = () => { wartetAufNetz = false; uhr = setTimeout(pruefen, ms); };   // FAUTE StartWache (A.l-horsligne) : le réseau revient → la même minuterie, une fois
     const pruefen = () => {
       const r = rufe.current; const offline = (typeof navigator !== "undefined" && navigator.onLine === false) || (!!(r.notausgang && r.notausgang.netzTot) && (() => { try { return schalterAnGemerkt("start_wache_netz_tot"); } catch { return false; } })()); const sichtbar = bootSichtbar(document);
-      const urteil = startWacheEntscheid({
+      const urteil = startWacheEntscheid({ langsam: (() => { try { return schalterAnGemerkt("netz:letzter_stand_1225"); } catch { return false; } })(),   // 25.12 : un réseau lent ne déconnecte personne
         bootSichtbar: sichtbar,
         durchNotausgang: !!(r.notausgang && r.notausgang.current),
         abgelaufen: sitzungAbgelaufen(r.session),

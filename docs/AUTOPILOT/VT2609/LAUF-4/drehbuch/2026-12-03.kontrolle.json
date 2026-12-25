@@ -8528,7 +8528,7 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "josan-frage",
+     "anker": "assistent.befehl.ja",
      "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
@@ -8562,10 +8562,10 @@
    "text": "Lohnbuchhaltung, droit retiré dans la même session, tente fuhrparkAbzugRepository.zuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "josan-frage"
+    "anker": [
+     "assistent.befehl.ja"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:116 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
@@ -22822,8 +22822,8 @@
    "tor": "fuhrparkAbzugRepository.zuruecknehmen",
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
    "eingabe": {
-    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1», confirmée le 30.11 pour 2026-11>",
-    "grund": "LAUF 4, essai : reprise après la clôture du mois",
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : reprise après la clôture",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
     "schreibRechte": null
@@ -22831,13 +22831,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen",
-    "quelle": "src/modules/lohn/fuhrparkAbzug.js:51"
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:50"
    },
    "lesen": [
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "josan-frage",
+     "anker": "assistent.befehl.ja",
      "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
@@ -22853,7 +22853,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen",
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:51"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:50"
     }
    ],
    "deckt": [
@@ -22869,10 +22869,10 @@
    "text": "Lohnbuchhaltung écrit fuhrparkAbzugRepository.zuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
-     "josan-frage"
+    "anker": [
+     "assistent.befehl.ja"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/assistent/components/AuftragKarte.jsx:116 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"

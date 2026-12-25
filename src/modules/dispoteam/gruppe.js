@@ -8,7 +8,7 @@
 //  Reaktionen, Zitat, Audio dieselben bleiben), die Haken der Gruppe, die
 //  Liste « Gelesen von / Zugestellt an », die Zahl der Ungelesenen.
 // ============================================================
-import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { dispoGruppeSeit } from "../chat/gruppeSeit.js";
+import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { rpcFehler } from "../../lib/netzAusfall.js"; import { mitLetztemStand } from "../../lib/letzterStand1225.js"; import { dispoGruppeSeit } from "../chat/gruppeSeit.js";
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
 import { personName } from "../../lib/roles.js";
 import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./logic.js";
@@ -225,9 +225,9 @@ const demo = {
 };
 const rpc = async (name, args) => {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Gruppe nicht erreichbar");
-  return data;
+  const r = await supabase.rpc(name, args);
+  if (r.error) throw rpcFehler(r, "Gruppe nicht erreichbar");   // 25.12 : der Code und « Störung » gehen mit (Kopie des Geräts, Warteliste)
+  return r.data;
 };
 const server = {
   lesen: (ich) => dispoGruppeSeit(rpc, (ich && (ich.id || ich.kontoId || ich.email)) || ""),   // SERVEUR RAPIDE : seulement ce qui a changé si le serveur le sait (20261110110900) ; sinon TEAM CONFORT 1 (sans la photo, 20261110111000), dispo_gruppe_lesen sinon
@@ -246,7 +246,7 @@ export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.re
 export const dispoGruppeRepository = {
   /** { nachrichten, mitglieder, stumm } — oder null (kein Mitglied, oder die Migration fehlt noch). */
   async lesen(ich, dispoProfiles = {}) {
-    try { const r = await weg().lesen(ich, dispoProfiles); leseFehler = false; return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
+    try { const r = await (DEMO ? demo.lesen(ich, dispoProfiles) : mitLetztemStand("team", () => server.lesen(ich, dispoProfiles))); leseFehler = false; return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
     catch (e) { console.warn("[dispoteam] Gruppe lesen", e); leseFehler = true; return null; }
   },
   /** KOMM-12 · nom, description et photo du groupe Dispo. Rend le profil normalisé. */
@@ -258,6 +258,10 @@ export const dispoGruppeRepository = {
     if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil");
     return weg().senden(ich, id, gruppeInhalt(eingabe));
   },
+  /** Was gesendet würde, geprüft wie in `senden`. */
+  inhalt(ich, eingabe) { if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil"); return gruppeInhalt(eingabe); },
+  /** Der fertige Inhalt aus der Warteliste (chat/kanalWarten.js) : dieselbe Tür, dieselbe Id. */
+  sendenRoh: (id, inhalt) => server.senden(null, id, inhalt),
   /** EINE Schreibung für alle Ids (zugestellt, oder gelesen). Nichts zu tun → nichts. */
   async vermerken(ich, ids, gelesen = false) { if (liste(ids).length) await weg().vermerken(ich, liste(ids), gelesen); },
   /** Meine Reaktion umschalten ; die Glocke NUR an den Autor (dieselben Regeln wie im Zweiergespräch :

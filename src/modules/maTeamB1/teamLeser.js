@@ -8,8 +8,7 @@
 //  (pas de chiffre, pas de Gruppen, pas d'Alle) — jamais les données du Dispo comme celles du MA.
 // ============================================================
 import { anforderungenRepository } from "../anforderungen/anforderungen.js";
-import { gruppenServer } from "../chat/gruppen.js";
-import { teamServer } from "../chat/teamRechte.js";
+import { alleZeigen, gruppenZeigen } from "../chat/letzterFaden1225.js";   // 25.12 : ohne Antwort die Kopie des Geräts (netz:letzter_stand_1225 ; aus : gruppenServer und teamServer allein)
 import { tauschRepository } from "../anforderungen/tauschRepository.js";
 import { sonstigeAntraegeRepository, SONSTIGE_KEY } from "../antraege/repository.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { paletteLaden } from "./paletteLaden.js";
@@ -34,8 +33,8 @@ export function teamLeser(nurLesen) {
   if (nurLesen) return { fuerDich: nichts, gruppenMeine: nichts, alleLesen: nichts, tauschLesen: nichts, antraege: nichts };
   return {
     fuerDich: fuerDichEinmal(ohnePalette(() => anforderungenRepository.fuerDich())),   // PR-ma-l-06
-    gruppenMeine: ohnePalette(() => gruppenServer.meine().catch(() => null)),
-    alleLesen: ohnePalette(() => teamServer.alleLesen(null).catch(() => null)),
+    gruppenMeine: ohnePalette(() => gruppenZeigen().catch(() => null)),
+    alleLesen: ohnePalette(() => alleZeigen().catch(() => null)),
     tauschLesen: ohnePalette(() => tauschRepository.lesen()),
     antraege: ohnePalette(() => sonstigeAntraegeRepository.uebersicht().then((r) => { if (lesbarAn() && leseFehlerFuer(SONSTIGE_KEY)) throw new Error("Anträge nicht gelesen"); return r; })),
   };

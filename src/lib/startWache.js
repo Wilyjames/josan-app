@@ -39,9 +39,9 @@ export function sitzungAbgelaufen(session, jetztMs = Date.now()) {
 
 /** Rein : la décision de la garde.
  *  @returns {"ok"|"anmelden"|"hilfe"} */
-export function startWacheEntscheid({ bootSichtbar = false, durchNotausgang = false, abgelaufen = false, schonEntschieden = false, online = null, offline = online === false || (online == null && typeof navigator !== "undefined" && navigator.onLine === false) } = {}) {
+export function startWacheEntscheid({ langsam = false, bootSichtbar = false, durchNotausgang = false, abgelaufen = false, schonEntschieden = false, online = null, offline = online === false || (online == null && typeof navigator !== "undefined" && navigator.onLine === false) } = {}) {
   if (!bootSichtbar || schonEntschieden || (offline && !abgelaufen)) return "ok";   // revue 11.11 (P010-1 = P020-F4) : hors ligne, un jeton valable ne s'efface jamais — la lenteur vient du réseau, pas de la session
-  return offline ? "hilfe" : durchNotausgang || abgelaufen ? "anmelden" : "hilfe";   // hors ligne et jeton échu : on propose, on n'efface pas (aucune connexion possible sans réseau)
+  return offline ? "hilfe" : !langsam && (durchNotausgang || abgelaufen) ? "anmelden" : "hilfe";   // hors ligne et jeton échu : on propose, on n'efface pas (aucune connexion possible sans réseau)
 }
 
 /** L'écran de démarrage de l'app est-il encore à l'écran ? (App : `.boot`,

@@ -90,3 +90,10 @@ describe("lese-sammler 1225", () => {
     const g = ["eq.state:a", "eq.state:a", "eq.state:b"].map((k) => ({ form: sammelForm(`${B}app_state?select=value&key=${k}`, "GET") })); expect(decodeURIComponent(sammelAnfrage(g).url)).toContain('key=in.("state:a","state:b")'); expect(sammelTeil(g[0].form, { message: "x" })).toBeUndefined(); expect(sammelTeil(sammelForm(B + "rpc/plan_woche_lesen", "POST", '{"p_tag":"w"}'), {})).toBeUndefined();
   });
 });
+
+describe("COORD 25.12. : der Link aus der Mail", () => {
+  it("fragt, bevor SAMMLER steht : createClient läuft vor der Zuweisung, das nackte Netz springt ein", async () => {
+    const { readFileSync } = await import("node:fs"), t = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
+    if (t.indexOf("var SAMMLER =") > t.indexOf("createClient(welt.url")) expect(t).toContain("ohneSitzungFetch(() => SAMMLER || demoWeltFetch(globalThis.fetch))");
+  });
+});

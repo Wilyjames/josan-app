@@ -161,7 +161,7 @@ describe("① clé AUS : les écrans touchés sont ceux de la prod cea39e9d30, �
       // écart voulu, mot pour mot (0abee84ec80, 25.12.) : le serveur garde la prévision avant la semaine, plus besoin d'un clic
       const VORHER = [" wird vor der Woche festgehalten und nach dem Sonntag ", " wird mit einem Klick festgehalten und nach dem Sonntag "];
       for (const key of Object.keys(base).filter((k) => k.startsWith("vorhersage"))) expect(r[key].split(VORHER[0]).length - 1, key).toBe(1);
-      for (const key of Object.keys(base)) expect(r[key].replace(VORHER[0], VORHER[1]).replace(ABLAUF[0], ABLAUF[1]).replace(TITEL, (x) => x.replace("clamp:3", "clamp:2")), key).toBe(base[key]);
+      for (const key of Object.keys(base)) expect(r[key].replace(VORHER[0], VORHER[1]).replace(ABLAUF[0], ABLAUF[1]).replace(TITEL, (x) => x.replace("clamp:3", "clamp:2")).replace("wird vor der Woche festgehalten", "wird mit einem Klick festgehalten")   /* 25.12. (0abee84ec80) : der Server hält sie selbst fest */, key).toBe(base[key]);
     });
   }
 });
