@@ -78,7 +78,7 @@ const LOESEN = (() => {
     return wort + `<button class="loes-z" data-do="loesungZ:${z.k}:${d}:${b.id}" title="${rein(b.knopf)}"${z.laeuft === d + ':' + b.id ? ' aria-busy="true"' : ''}>${rein(b.kurz)}</button>`;
   }
   /* Dieselbe Zone kann im Fenster und auf der Karte der Sache liegen: Es gilt die, die man sieht */
-  const zeigt = z => { const l = [...document.querySelectorAll(`[data-loes="${z.k}"]`)]; return l.find(e => e.getClientRects().length) || l[0] || null; };
+  const zeigt = z => { const l = [...document.querySelectorAll(`[data-loes="${z.k}"]`)]; const s = l.filter(e => e.getClientRects().length); return s.find(e => e.closest('dialog[open]')) || s[0] || l[0] || null; };   /* ein offenes Fenster liegt vorn: was dort ausgefüllt ist, gilt (Z2) */
   function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; e.dataset.leer = leer(z); }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { const d = +e.dataset.loesz.split(':')[1], r = e.closest('.loes-r'); e.innerHTML = innenZ(z, d); if (r) r.hidden = istWeg(z, d); }); }
   /* Was gerade getan wurde und „Rückgängig“ stehen im Bild, auch am Telefon, wo sie sonst unter dem Rand liegen (MA-TELEFON, 25.12.2026) */
   const hinsehen = z => requestAnimationFrame(() => { const e = zeigt(z), f = e && e.querySelector('.loes.fertig'); if (f && Date.now() - ((z.fertig || {}).um || 0) < 15000) f.scrollIntoView({ block: 'nearest', behavior: S.ruhig ? 'auto' : 'smooth' }); });
