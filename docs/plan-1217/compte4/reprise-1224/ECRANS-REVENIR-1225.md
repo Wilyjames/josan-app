@@ -179,3 +179,14 @@ Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; 
 | Lohn (CSS-BUERO) | Monatsabschluss, 1440 et 390 | « Was den Abschluss aufhält » et « Monat schließen » au fond d'un cadre qui défile | la boîte commune des cartes (déjà le 17.12., pas le 02.11.) | `lohnAutoZiele.css` | la même |
 | Lohn (CSS-BUERO) | AZK-Einstellungen, 1440 | 11 personnes sur 24 | `.lange-liste`, fb1886f0140 (24.12., A4, lot 21) | `lohnAutoZiele.css` | la même |
 | Lohn, Abwesenheiten, Urlaub, Anträge, Personal (CSS-BUERO) | 25 onglets et sous-onglets, trois versions (02.11., 17.12., aujourd'hui) | Rien d'autre : chaque titre, bouton et liste retrouvé ; changer le mois dans Lohn-Monat change le tableau et la Lohn-Freigabe. « Stunden » n'est pas une page : c'est « Zeiterfassung » dans Abwesenheiten et dans Lohn-Monat, les deux complètes | — | — | — |
+
+## Kommunikation · JUMEAU-2, 25.12. (17.12. à gauche, aujourd'hui à droite ; 1440, direction ; images `prets/bilder-JUMEAU-2/komm-*`)
+| Écran | Ce qui a changé | Verdict |
+|---|---|---|
+| Team (Showroom) | rien ne manque ; en plus « Personen warten auf Antwort » | là. Corrigé : ouvert par une cloche, il ne montrait que les non-lus et le bouton disait « Nur diese zeigen » ; il dit « Alle Chats zeigen » et le fait (f28cb269030) |
+| Baustellen-Postfach | les cartes du Zwilling sont en bas (ordre du 21.12.) | là. Joué : Nach Zeitraum, Deckung, Eingang, Projekte, Rechnung, Tankbeleg, Foto, semaine d'avant, d'après, retour |
+| WhatsApp | « 4 Personen jetzt erinnern » est devenu « Noch niemand zu erinnern », parce que ces 4 n'ont pas encore reçu le plan ; « Plan an alle senden » est juste dessous | là |
+| Alle Aufgaben | cartes du Zwilling en bas ; Kalender et Liste marchent | là. La liste défile dans un cadre de 540 px, comme le 17.12. et le 02.11. |
+| Mitteilungen (onglet du 02.11.) | retiré par ordre du propriétaire, 08.11., 23:52 : « Mitteilungen löschen partout, Team le remplace » | reste retiré |
+
+Pas regardé : 390, et les autres profils.
