@@ -88,6 +88,13 @@
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
 /* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
 .loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }
+/* V7 : die Sachen einer Aufgabe, jede mit ihren Knöpfen (AufgabeSachen.jsx) */
+.loes-sachen { display: grid; gap: 0; margin: 0 0 12px; padding: 0; list-style: none; border-block: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li { display: grid; gap: 8px; padding: 12px 0; }
+.loes-sachen > li + li { border-top: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li > p { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); text-wrap: pretty; }
+.loes-sachen > li > .loes.loes { margin: 0; }
+.loes-sachen .loes-wirkung { display: none; }
 /* Zuletzt gelöst (Geloest.jsx) : unter der Liste, ruhig ; links was, rechts wann. */
 .loes-geloest { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 14px 18px; border: 1px solid var(--zn-linie, var(--line)); border-radius: 14px; background: var(--zn-flaeche, var(--card)); }
 .loes-geloest h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--zn-leise, var(--muted)); }

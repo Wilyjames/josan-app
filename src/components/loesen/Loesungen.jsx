@@ -106,7 +106,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   useEffect(() => {
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
     const vor = tueren.wissenLesen ? tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}).finally(() => { if (da) setGerechnet((n) => n + 1); }) : Promise.resolve();
-    if (tueren.relaisLesen) vor.then(() => tueren.relaisLesen(ursache, mitGemeint(ursache, dinge), w)).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
+    if (tueren.relaisLesen && !dinge.every((d) => d.fuer)) vor.then(() => tueren.relaisLesen(ursache, mitGemeint(ursache, dinge), w)).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
     if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
     return () => { da = false; };
   }, [klein, ursache, dinge, wer.drole, tueren, runde]);
