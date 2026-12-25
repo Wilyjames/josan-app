@@ -487,6 +487,11 @@
 "nichtInDerApp": [
 {"schluessel":"pfaendung","satz":null,"kopf":"Pfändungen einer Person führt die App nicht.","statt":"In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."},
 {"schluessel":"eingangsrechnung","satz":null,"kopf":"Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.","statt":"Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."},
+{"schluessel":"zahlungsziel","satz":null,"kopf":"Ein eigenes Zahlungsziel je Kunde führt die App nicht.","statt":"Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"},
+{"schluessel":"arbeitserlaubnis","satz":null,"kopf":"Eine Arbeitserlaubnis oder einen Aufenthaltstitel führt die App nicht als eigenes Feld.","statt":"Ist ein Dokument dazu abgelegt, steht es in der Personalakte unter Dokumente."},
+{"schluessel":"appnutzung","satz":null,"kopf":"Wer die App noch nie geöffnet hat, führe ich nicht als Liste.","statt":"Wer eine Schicht noch nicht bestätigt hat, sage ich dir."},
+{"schluessel":"fahrzeugkauf","satz":null,"kopf":"Wann ein Fahrzeug gekauft wurde, führt die App nicht.","statt":"Kennzeichen, TÜV, Versicherung und Kilometer sage ich dir."},
+{"schluessel":"versicherungsbeitrag","satz":null,"kopf":"Was eine Versicherung für ein Fahrzeug kostet, führt die App nicht als eigenes Feld.","statt":"Welche Fahrzeuge versichert sind und bis wann, sage ich dir."},
 {"schluessel":"bank","satz":null,"kopf":"Bankverbindungen führt die App nicht.","statt":"Sie stehen beim Steuerbüro oder bei der Bank."},
 {"schluessel":"abgabe","satz":null,"kopf":"Einen Abgabetermin für den Lohn führt die App nicht.","statt":"Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"},
 {"schluessel":"lohnlauf","satz":"Bis wann muss die Lohnabrechnung fertig sein?","kopf":"Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.","statt":"Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"},

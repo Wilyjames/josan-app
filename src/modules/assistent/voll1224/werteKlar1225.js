@@ -60,7 +60,7 @@ export function ortKlar(s0, welt) {
   const orte = orteIm(welt); if (!orte.length || orteImSatz(s, welt).length) return s; const w = orte.map((o) => [o, o.split(/[\s\-/]+/u).filter(Boolean)]);
   for (const m of s.matchAll(/\p{L}[\p{L}\d]{2,}/gu)) {
     const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^-/u.test(s.slice(m.index + m[0].length))) continue;
-    if (hat.length === 1 && !w.some(([o, l]) => o !== hat[0][0] && l.some((x) => klein(x) === k)) && (/^\p{L}?[^aeiouäöü]+$/iu.test(k) || /(?:^|\s)(?:im|am|beim|zum|vom|den|dem|der|auto)\s+$/iu.test(davor))) return `${davor}${hat[0][0]}${s.slice(m.index + m[0].length)}`;
+    if (hat.length === 1 && !w.some(([o, l]) => o !== hat[0][0] && l.some((x) => klein(x) === k)) && (/^\p{L}?[^aeiouäöü]+$/iu.test(k) || (k.length >= 6 ? /^\s*$|(?:^|\s)(?:im|am|beim|zum|vom|den|dem|der|auto|is|ist|isch|für|fürs|mängel|mangel|abweichungen)\s+$/iu : /(?:^|\s)(?:im|am|beim|zum|vom|den|dem|der|auto)\s+$/iu).test(davor))) return `${davor}${hat[0][0]}${s.slice(m.index + m[0].length)}`;
     const f = FLACH(k), nah = k.length >= 7 ? w.filter(([, l]) => l[0].length >= 7 && fast(f, FLACH(l[0]))) : []; if (nah.length === 1 && klein(nah[0][1][0]) !== k) return `${davor}${nah[0][1][0]}${s.slice(m.index + m[0].length)}`;
   }
   return s;
@@ -84,6 +84,8 @@ const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
   if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q); s = ganzeWoerter(s, welt);
+  s = s.replace(/(^|[^\p{L}])f\s+s\s+g(?!\p{L})/giu, "$1FSG").replace(/(^|[^\p{L}])f\s+w\s+d(?!\p{L})/giu, "$1FWD").replace(/(^|[^\p{L}])infra\s+go(?!\p{L})/giu, "$1InfraGo");   // Z0 t25 : das Mikrofon buchstabiert die Firma
+  if (/\?\s*$|^\s*(?:wer|wie|was|wann|wo|welche\p{L}*|hat|haben|ist|sind|sin)(?!\p{L})/iu.test(q)) s = s.replace(/(^|\s)(am\s+)?mo(?=\s|[?!.,]|$)/giu, (_, v, a) => `${v}${a || (v ? "am " : "")}Montag`);   // « welches auto is mo no frei »
   s = s.replace(KORR_ART, (_, a, _n, b) => `${a} ${b}`).replace(KORR_ORD, (_, a, b) => `${a || ""}${b}`).replace(KORR_ORD2, (_, a, b) => `${a}${b}`);   // Z0 25.12 : « Kunde zwei äh nein Kunde drei », « am dritten nein am vierten Januar » : das Zweite gilt
   for (const [z, re] of TAGE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === klein(z) ? m : wie(z, m, v)));
   for (const [z, re] of HEUTE) s = s.replace(re, (m, v) => (klein(m.slice(v.length)) === z ? m : v + z)); s = s.replace(MORGE, (m, v, i) => (AM_MORGE.test(s.slice(0, i) + v) ? m : `${v}morgen`));

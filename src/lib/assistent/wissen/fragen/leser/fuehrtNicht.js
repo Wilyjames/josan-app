@@ -17,6 +17,11 @@ const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null 
 export const FUEHRT_NICHT = Object.freeze({
   pfaendung: ["Pfändungen einer Person führt die App nicht.", "In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."],
   eingangsrechnung: ["Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.", "Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."],
+  zahlungsziel: ["Ein eigenes Zahlungsziel je Kunde führt die App nicht.", "Bei jeder Rechnung steht, wann sie fällig ist. Frag mich: „Welche Rechnungen sind noch offen?“"],
+  arbeitserlaubnis: ["Eine Arbeitserlaubnis oder einen Aufenthaltstitel führt die App nicht als eigenes Feld.", "Ist ein Dokument dazu abgelegt, steht es in der Personalakte unter Dokumente."],
+  appnutzung: ["Wer die App noch nie geöffnet hat, führe ich nicht als Liste.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
+  fahrzeugkauf: ["Wann ein Fahrzeug gekauft wurde, führt die App nicht.", "Kennzeichen, TÜV, Versicherung und Kilometer sage ich dir."],
+  versicherungsbeitrag: ["Was eine Versicherung für ein Fahrzeug kostet, führt die App nicht als eigenes Feld.", "Welche Fahrzeuge versichert sind und bis wann, sage ich dir."],
   bank: ["Bankverbindungen führt die App nicht.", "Sie stehen beim Steuerbüro oder bei der Bank."],
   abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
   lohnlauf: ["Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.", "Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],

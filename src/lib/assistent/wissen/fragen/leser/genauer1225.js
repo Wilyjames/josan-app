@@ -41,7 +41,7 @@ function warumNichtDa(x, a) {
 }
 /** « für welchen Kunden ist Testdorf » : der Kunde des Projekts, das diese Baustelle führt. */
 function kundeVomOrt(x) {
-  if (!x.f.baustelle || !gesagt(x, / kunden? | auftraggeber /) || !x.q.projekteListe) return null; const P = lebend(x.q.projekteListe.projekte).filter((p) => liste(p.baustellen).some((b) => txt(b).toLowerCase() === x.f.baustelle.toLowerCase()));
+  if (!x.f.baustelle || !gesagt(x, / kunden? | auftraggeber | fur wen /) || !x.q.projekteListe) return null; const P = lebend(x.q.projekteListe.projekte).filter((p) => liste(p.baustellen).some((b) => txt(b).toLowerCase() === x.f.baustelle.toLowerCase()));
   if (!P.length) return satz(`${x.f.baustelle} gehört zu keinem Projekt, deshalb steht kein Kunde dabei.`, [], { ziel: PRO }); const K = einmal(P.map((p) => txt(p.kunde)).filter(Boolean));
   return satz(K.length ? `${x.f.baustelle} ist für ${K.join(" und ")}.` : `${x.f.baustelle}: Beim Projekt ist kein Kunde eingetragen.`, P.map((p) => ({ text: `${projektName(p)}${txt(p.pnr) ? ` (${txt(p.pnr)})` : ""}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}`, ziel: PRO })), { ziel: PRO });
 }
