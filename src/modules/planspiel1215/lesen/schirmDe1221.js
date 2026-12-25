@@ -38,12 +38,12 @@ const PAARE = [
     "kein Bildschirm: exportierte Schnittstelle einheitUmstellen (src/modules/verwaltung/urlaubEinheitSchreiben.js:72)"],
   ["aucun \u00e9cran : porte export\u00e9e stammdaten.neuerMitarbeiterMitSpur (src/modules/verwaltung/mitarbeiterAnlegen.js:124)",
     "kein Bildschirm: exportierte Schnittstelle stammdaten.neuerMitarbeiterMitSpur (src/modules/verwaltung/mitarbeiterAnlegen.js:124)"],
-  ["aucun \u00e9cran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
-    "kein eigener Bildschirm: Wirkung der Genehmigung (src/modules/abwesenheit/wirkung.js:105)"],
-  ["aucun \u00e9cran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
-    "kein eigener Bildschirm: Wirkung der Genehmigung eines Antrags (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)"],
-  ["aucun \u00e9cran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
-    "kein eigener Bildschirm: Wirkung der Stornierung eines Antrags (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)"],
+  ["aucun \u00e9cran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107)",
+    "kein eigener Bildschirm: Wirkung der Genehmigung (src/modules/abwesenheit/wirkung.js:107)"],
+  ["aucun \u00e9cran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)",
+    "kein eigener Bildschirm: Wirkung der Genehmigung eines Antrags (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)"],
+  ["aucun \u00e9cran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)",
+    "kein eigener Bildschirm: Wirkung der Stornierung eines Antrags (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)"],
 ];
 
 /** Pour le générateur : texte d'hier → allemand. */

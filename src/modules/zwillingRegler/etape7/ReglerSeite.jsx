@@ -21,7 +21,7 @@ import { createPortal } from "react-dom";   // LE PORTAIL (n°301) : le panneau 
 import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js"; import { listeSoll1219, listeSollText1219, kachelOhneSoll1219 } from "./zieleSoll1219.js";   // AUDIT-SELBST D5 (fix:ziele_soll_1219 ; AUS : à l'octet)
 import { profilName } from "../components/VerteilungRegler.jsx";
-import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
+import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js"; import { einstellungNachlesen } from "../leitstand/einstellungSofort1225.js";
 import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, DossierWahl, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
 import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, GliederPremium, FristenPremium, VergleichPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx"; import { tiefDarf, simulierenDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
@@ -162,7 +162,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
   const ref = useRef(null);
   const laden = useCallback(async () => { const r = await P.lesen(); setDaten(r); return r; }, [P]);
-  useEffect(() => { if (!start) laden(); }, [laden, start]);
+  useEffect(() => { if (!start) laden(); }, [laden, start]); useEffect(() => (P.uebung ? undefined : einstellungNachlesen(() => P.lesen(), setDaten)), [P]);   // REGLER-100 (25.12.) : réglé ailleurs → relu ici
   useEffect(() => {
     if (seite || typeof document === "undefined") return undefined;   // page du menu : ni voile, ni Échap, ni défilement bloqué
     const vorher = document.activeElement;

@@ -23,6 +23,7 @@ import { merkAus, merkSchreiben } from "../../zwillingNacht/merken.js";
 import { nachtProbeAn } from "../../zwillingNacht/schalter.js";
 import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
 import { planVon, profilVon, zeitVon } from "./quellen.js";
+import { einstellungAbonnieren } from "../../zwillingRegler/leitstand/einstellungSofort1225.js";
 import { useRechtStand } from "./rechtStand.js";
 
 /** L'onglet « Smart » ouvert : plus vieux que cela, on refait (comme la liste, kern/faelle.js) ; ailleurs, passé une heure, ce n'est plus montré. */
@@ -133,6 +134,7 @@ export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
     return imLeerlauf(() => { SMART.holen({ wer, profil, plan }); }, 800);
   }, [offen, halt, profil, wer, plan, jetzt]);
   useEffect(() => (offen ? () => SMART.still() : undefined), [offen]);
+  useEffect(() => (offen ? einstellungAbonnieren(() => { SMART.nochmal(TEILE.map((t) => t.id)); }) : undefined), [offen]);   // REGLER-100 (25.12.) : un délai, un seuil réglé ici ou ailleurs : Smart recalcule
   const teile = useMemo(() => (S.wer !== wer ? LEER.teile : offen ? S.teile : nochGueltig(S.teile, { plan, jetzt })), [S, wer, offen, plan, jetzt]);
   return { teile, jetzt };
 }

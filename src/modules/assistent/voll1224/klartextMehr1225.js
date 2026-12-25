@@ -1,7 +1,7 @@
 // S5, 25.12.2026 (dritte Prüfung von Z0 : 47 Aufträge, halb gesagt oder in Mundart) — WEITERE REGELN FÜR klartext1225.js, dieselbe Form : [trifft?, Satz].
 // « d baka send do, vierzg stück » → « Die Lieferung mit den Absperrbaken ist da, 40 Stück ». Eine Regel greift nur, wenn sie alles hat, was die Karte braucht ; das letzte Wort hat immer die Karte mit ihrem « Ja ». PUR.
 import { euroGesagt } from "../../../lib/format.js";
-import { berlinTagPlus } from "../../../lib/dates.js";
+import { berlinTagPlus } from "../../../lib/dates.js"; import { LN_FRAGEN } from "./klartextLn1225.js";
 
 const DING = "\\p{L}*(?:leuchten?|lampen?|baken?|gittern?|kellen?|hörner|horn|geräte?|magnete?|schilder|schild|kabel|helme?|westen?|bagger|zelte?|kegel|tafeln?|funkgeräte?)";
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -100,4 +100,4 @@ const FRAGEN = [
   [/\bauf\s+(?:meine|die)\s+nachricht\b.*\b(?:geantwortet|gelesen|reagiert)\b/iu, (x) => (x.P.length === 1 ? `Hat ${x.P[0]} meine Nachricht gelesen?` : null)],
 ];
 /** `x` wie in klartext1225.js ; `null` : die Frage bleibt, wie sie ist. */
-export function frageKlar(x) { for (const z of ZIEL) { const r = z(x.s, x); if (r) return r; } for (const [re, tun] of FRAGEN) { const m = re.exec(x.s); const r = m && tun(x, m); if (r) return r; } return null; }
+export function frageKlar(x) { for (const z of ZIEL) { const r = z(x.s, x); if (r) return r; } for (const [re, tun] of [...LN_FRAGEN, ...FRAGEN]) { const m = re.exec(x.s); const r = m && tun(x, m); if (r) return r; } return null; }

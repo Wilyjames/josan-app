@@ -5,7 +5,7 @@
 //  hors paie, sans toucher une ligne « eigen ») ; membre : zwilling_ablauf_stufe_setzen (ligne « eigen »). Geschäftsführung,
 //  Grund obligatoire. Les Abläufe de paie sont montrés, jamais réglables ici (V11). Textes allemands, aucun nom de personne.
 // ============================================================
-import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js"; import { einstellungNachlesen } from "../leitstand/einstellungSofort1225.js";
 import { tt } from "../../../i18n.js";
 import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
 import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
@@ -40,7 +40,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
   const [grund, setGrund] = useState("");
   const [offen, setOffen] = useState(null);
   const [meldung, setMeldung] = useState(null);
-  useEffect(() => { let weg = false; P.lesen().then((r) => { if (!weg) setD(r); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { let weg = false; P.lesen().then((r) => { if (!weg) setD(r); }); const ab = einstellungNachlesen(() => P.lesen(), setD); return () => { weg = true; ab(); }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
   if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(fehlerWort(d.code) || "Nicht geladen — bitte erneut versuchen.")}</p>;
   const stufen = d.stufen || {};

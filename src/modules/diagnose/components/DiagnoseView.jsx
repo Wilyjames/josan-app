@@ -45,7 +45,7 @@ import { useVerwaltung } from "../../verwaltung/hooks.js"; import DiagnoseZwilli
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { wartendeAntraegeVon } from "../../../lib/antraegeWarten1225.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
-import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
+import { lnManagementListe, arbeitsliste } from "../../ln/management.js"; import { useLnDokumente } from "../../ln/useLnDokumente1225.js";
 import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js"
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
@@ -381,7 +381,7 @@ export default function DiagnoseView(props) {
   // ---- Sources d'anomalies : mêmes hooks/logic que le coin todo (source unique) ----
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
-  const ub = useUnbestaetigt(week, { waState: props.waState });
+  const ub = useUnbestaetigt(week, { waState: props.waState }), lnKoepfe = useLnDokumente();
   // 17.09.2026 — LES DONNÉES DES CONTRÔLES ①, ④ ET ⑪.
   //  · le modèle de coûts réglé (statistique) : sans lui, un coût pauschal
   //    passerait pour « sans chantier » ;
@@ -463,14 +463,14 @@ export default function DiagnoseView(props) {
     const dokListe = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || []);
     const dokAblauf = dokListe.filter((d) => d.status !== "abgelaufen").length;
     const dokAbgelaufen = dokListe.filter((d) => d.status === "abgelaufen").length;
-    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnListe = week ? lnManagementListe(week, lnState || {}, null, lnKoepfe) : [];
     const lnOffen = arbeitsliste(lnListe).filter((e) => e.lnStand === "fehlt").length;
     const antraegeOffen = wartendeAntraegeVon(antraege).length;
     return anomalienKarten({
       belegeFehlen, dokAblauf, dokAbgelaufen, lnOffen,
       schichtUnbestaetigt: ub.badge || 0, antraegeOffen,
     });
-  }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.badge, antraege]);
+  }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, lnKoepfe, mitarbeiter, ub.badge, antraege]);
 
   // ---- Fehler-Journal (a + e) ----
   //  S108-4 : le journal previent ses lecteurs (`aufFehler`), et ce compteur

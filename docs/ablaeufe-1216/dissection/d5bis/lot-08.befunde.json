@@ -983,7 +983,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Gemessene Fälle (Median 4 Wochen) einer Schwellenzeile (relance aufgabe_eskalation/nachtrag, vorwarnung nachweis)",
-    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:76"
+    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:77"
    },
    "erkennung": {
     "heute": null,
@@ -1001,7 +1001,7 @@
      "schutz": "S.stufe5.grenzen",
      "geste": "regler.stufe5Grenzen",
      "titel_de": "Grenzen Minimum/Maximum setzen (Stufe 5 aktivieren) oder Anpassung zurücknehmen",
-     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:53",
      "schreibt": "RPC zwilling_stufe5_setzen / zwilling_stufe5_rueckgaengig + Client-Journal",
      "profil": "Geschäftsführung (darf_setzen), Leitung (darf_zurueck)",
      "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60",
@@ -1016,8 +1016,8 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/stufe5/useStufe5.js:26",
-      "5": "src/modules/zwillingRegler/stufe5/stand.js:52"
+      "4": "src/modules/zwillingRegler/stufe5/useStufe5.js:27",
+      "5": "src/modules/zwillingRegler/stufe5/stand.js:53"
      },
      "regler": {
       "wo": "Regler",
@@ -1034,7 +1034,7 @@
    "weiter_soll": [],
    "verkettung_stufe": {
     "art": "eigen",
-    "beleg": "src/modules/zwillingRegler/stufe5/useStufe5.js:26"
+    "beleg": "src/modules/zwillingRegler/stufe5/useStufe5.js:27"
    },
    "katalog_alt": []
   }
@@ -1144,7 +1144,7 @@
    "id": "S.stufe5.grenzen",
    "art": "grenze",
    "deckel": null,
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:83",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:84",
    "text_de": "Stufe-5-Grenzen ganzzahlig, Minimum ≥1, Maximum ≤90 Tage bzw. 720 Stunden; Hinweis 'nie Lohn oder Geld' nur Text (Stufe5Zeile.jsx:108).",
    "als_regler_de": "Kappen als einstellbare Obergrenzen; Lohn/Geld-Ausschluss serverseitig prüfen."
   },
@@ -1417,14 +1417,14 @@
   },
   {
    "id": "regler.stufe5Setzen",
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:53",
    "schreibt": "RPC zwilling_stufe5_setzen + Journal",
    "profil": "Geschäftsführung (darf_setzen)",
    "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60"
   },
   {
    "id": "regler.stufe5Rueckgaengig",
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:57",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:58",
    "schreibt": "RPC zwilling_stufe5_rueckgaengig + Journal",
    "profil": "Leitung (darf_zurueck)",
    "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:61"

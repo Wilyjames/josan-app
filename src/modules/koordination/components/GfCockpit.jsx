@@ -48,7 +48,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js";
 import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
-import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
+import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { useLnDokumente } from "../../ln/useLnDokumente1225.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 // 01.10.2026 · S2 (Wortlaut 274) — la lecture pure de la Vorschau d'une
@@ -172,7 +172,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /* 23.12.2026 : ein Zahlungseingang aus dem LN-Management zählt auch hier */ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg: regRoh = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) { const rechnreg = useRechnregEineQuelle(regRoh);   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /* 23.12.2026 : ein Zahlungseingang aus dem LN-Management zählt auch hier */ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg: regRoh = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) { const rechnreg = useRechnregEineQuelle(regRoh), lnKoepfe = useLnDokumente();   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
@@ -283,7 +283,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
       jetzt: new Date(),
     });
     const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
-    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnListe = week ? lnManagementListe(week, lnState || {}, (data && data.stammdaten) || null, lnKoepfe) : [];
     const lnBil = mgmtBilanz(lnListe);
     const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {}, inventar: mat.inventar, bewegungen: mat.bewegungen });
     // Digest Leitung (P8) : materiel dehors alors que l'Einsatz est fini.
@@ -358,7 +358,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, medT, leute, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, lnKoepfe, medT, leute, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis, gfGefallen, jahrVorab]);
 }
