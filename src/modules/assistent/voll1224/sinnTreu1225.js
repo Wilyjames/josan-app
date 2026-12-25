@@ -7,6 +7,7 @@ const UHR = `(\\d{1,2}(?::\\d{2})?|${Object.keys(Z).join("|")})`, zeit = (x) => 
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const FRAGE = /\?\s*$|^(?:wer|wen|wem|wie|was|wann|wo|wohin|warum|welche\p{L}*|ist|sind|hat|haben|gibt)(?!\p{L})/iu;
 
+const L0 = "(\\p{Lu}[\\p{L}-]+(?:\\s\\p{Lu}[\\p{L}-]+)?)";
 /** Die App des Mitarbeiters. */
 export function maSinn(roh) {
   const q = txt(roh).replace(/^(?:so|ok|okay|also|ja)[\s,]+(?=\S)/iu, ""), s = q.replace(/[\s.!?]+$/u, ""), q0 = txt(roh).replace(/[\s.!?]+$/u, ""); if (!s || s.length > 240) return null; let m;
@@ -15,6 +16,7 @@ export function maSinn(roh) {
   if (!FRAGE.test(q) && /(?:schlecht|übel|krank|elend|nicht gut)/iu.test(s) && /(?:^|\s)(?:morgen\s+auch|auch\s+morgen|heute\s+und\s+morgen)(?!\p{L})/iu.test(s) && !/(?:nicht|nimmer)\s+(?:mehr\s+)?(?:krank|schlecht)/iu.test(s)) return "Ich bin heute und morgen krank";
   if ((m = new RegExp(`^(?:ich\\s+)?(?:stehe?|bin)\\s+im\\s+stau[\\s,.]+(?:und\\s+)?(?:ich\\s+)?(?:bin|komme|werde?|wird|da)\\s+(?:so\\s+)?(?:gegen\\s+|um\\s+)?${UHR}(?:\\s+uhr)?\\s*(?:rum|herum|da|dort)*(?:\\s+(?:sein|da|dort))?$`, "iu").exec(s))) return `Schreib der Disposition: Ich stehe im Stau, ich bin gegen ${zeit(m[1])} Uhr da`;
   if (!/(?:^|\s)(?:nicht|kein\p{L}*)(?!\p{L})/iu.test(s) && (m = /^(.*?(?:tausch\p{L}*).*?)[\s,.]+(?:da\s+|weil\s+)?(?:ich\s+)?(?:habe?\s+)(?:ich\s+)?(?:da|dann|dort)?\s*(?:einen|nen|ein)\s+((?:\p{L}+\s+){0,2}\p{L}*termin(?:\s+(?:beim|bei der|im|am)\s+\p{L}+)?)$/iu.exec(s))) { const w = /^(\p{L}+(?:\s\p{L}+)?)\s+(?:würde|will|kann)\s+(?:mit\s+mir\s+)?(?:(am\s+\p{L}+)\s+)?(?:mit\s+mir\s+)?tauschen(?:\s+(am\s+\p{L}+))?$/iu.exec(txt(m[1])), t = w && (w[2] || w[3]); if (w && !/^(?:ich|wer)$/iu.test(w[1])) return `Ich möchte${t ? ` ${t}` : ""} mit ${w[1]} tauschen wegen ${txt(m[2])}`; }
+  if (/^(?:mach|stell|schalt)\p{L}*\s+(?:(?:mir|mal|bitte|heute|jetzt)\s+)*(?:die|meine)\s+(?:glocke|klingel|benachrichtigung(?:en)?|töne|meldungen)(?:\s+in der App)?\s+(?:(?:mal|bitte|jetzt)\s+)*(?:aus|stumm|leise|ab)(?:[\s,]+ich\s+(?:will|möchte|muss)\s+(?:jetzt\s+)?schlafen)?$/iu.test(s)) return "Schalte meine Benachrichtigungen aus";
   // « ich ziehe zum 1. Februar um » war ein Urlaub ab dem 1. Februar
   if ((m = /^ich\s+zieh?e?\s+(?:(?:bald|jetzt|wieder)\s+)?((?:zum|am|ab|im|nächsten?|heute|morgen)(?:\s+[\p{L}\d.]+){0,3}?)\s+um(?:[\s,]+.*)?$/iu.exec(s))) return `Ich habe ab ${txt(m[1]).replace(/^(?:zum|am|ab|im)\s+/iu, "")} eine neue Adresse`;
   if ((m = /^(?:ab|zum)\s+(.{3,20}?)\s+wohne?\s+ich\s+(?:woanders|in\s+\p{L}+|bei\s+.+)$/iu.exec(s))) return `Ich habe ab ${txt(m[1])} eine neue Adresse`;
@@ -38,8 +40,16 @@ export function tagMitMonat(s, jetzt = new Date()) {
 /** Das Büro und der Teamleiter. `namen` : die Leute, `orte` : die Baustellen. */
 export function bueroSinn(roh, o = {}) { const s = tagMitMonat(txt(roh), o.jetzt || new Date()); return wendung(s, o) || (s !== txt(roh) ? s : null); }
 export function wendung(roh, { namen = [], orte = [], drole = "" } = {}) {
-  const q = txt(roh), s = q.replace(/^(?:nein|ja|so|ok|okay|also)[\s,]+(?=\S)/iu, "").replace(/[\s.!]+$/u, ""); if (!s || s.length > 260 || s.startsWith("⇢") || FRAGE.test(s)) return null; let m;
+  const q = txt(roh), s = q.replace(/^(?:nein|ja|so|ok|okay|also)[\s,]+(?=\S)/iu, "").replace(/[\s.!]+$/u, ""); if (!s || s.length > 260 || s.startsWith("⇢")) return null; let m;
   const teil = (w) => { const k = txt(w).toLowerCase(); return !!k && namen.filter((n) => { const f = String(n || "").toLowerCase(); return f === k || f.split(/\s+/u).includes(k); }).length === 1; };
+  // Fragen, die ihre Antwort schon haben
+  if (drole === "teamleiter" && /^(?:schau\s+(?:mal\s+)?|sag\s+(?:mir\s+)?(?:mal\s+)?|zeig\s+(?:mir\s+)?(?:mal\s+)?)?wie\s*viele?\s+stunden\s+(?:haben\s+)?(?:meine\s+(?:leute|jungs)|mein\s+team|unser\s+team)\s+(?:in\s+)?diese[r]?\s+woche(?:\s+(?:schon|bisher|bis\s+jetzt|gearbeitet|haben|hat))*\s*\??$/iu.test(s)) return "Wie viele Stunden hat mein Team diese Woche schon?";
+  if (/pause/iu.test(s) && /(?:nicht|keine)\s+(?:\p{L}+\s+)?gemacht/iu.test(s) && /abgezogen|abziehen|zieh\p{L}*\s.*\sab/iu.test(s)) return "Wird die Pause von den Stunden abgezogen";
+  if (FRAGE.test(s)) return null;
+  if ((m = /^(?:wir\s+brauchen|ich\s+brauche|es\s+fehlt)\s+(?:noch\s+)?(?:für\s+(?:die|den)\s+(\p{L}*schicht|nacht)\s+)?(?:noch\s+)?(?:einen|ein)\s+(sakra|sicherungsaufsicht)$/iu.exec(s)) && drole !== "teamleiter") return `Uns fehlt ${m[1] ? `für die ${gross(m[1].toLowerCase())} ` : ""}noch ein ${gross(m[2])}`;
+  if ((m = new RegExp(`^${L0}\\s+(?:arbeitet|schafft|ist|bleibt)\\s+ab\\s+(\\S+(?:\\s\\p{L}+)?)\\s+nicht\\s+mehr\\s+(?:bei\\s+uns|in der Firma|da)$`, "u").exec(s))) return `${m[1]} verlässt uns ${/^\d/u.test(m[2]) ? "am" : "im"} ${m[2]}`;
+  if (drole === "teamleiter" && (m = /^(?:ich|wir)\s+haben?\s+(?:heute\s+|hier\s+|da\s+)?(einen|eine|zwei|drei|vier|\d)\s+(?:(?:mann|leute|personen?|posten)\s+)?(?:zu\s*viel|übrig)(?:\s+(?:da|hier|heute))*(?:[\s,.]+(?:und\s+)?(?:kannst|könnt|können|braucht|brauchst)\s.*)?[?]?$/iu.exec(s))) { const eins = /^(?:eine?n?|1)$/iu.test(m[1]); return `Frag die Einsatzleitung: Ich habe ${eins ? "eine Person" : `${m[1].toLowerCase()} Personen`} zu viel. ${eins ? "Kann sie" : "Können sie"} woanders arbeiten?`; }
+  if (drole === "teamleiter" && (m = new RegExp(`^${L0}\\s+(?:ist|kam)\\s+(?:heute\\s+)?erst\\s+um\\s+(\\S+(?:\\s+[Uu]hr)?)(?:\\s+(?:gekommen|aufgetaucht|da|da gewesen|erschienen))?$`, "u").exec(s)) && teil(m[1])) return `Frag die Einsatzleitung: Zur Kenntnis, ${s}`;
   const L = "(\\p{Lu}[\\p{L}-]+(?:\\s\\p{Lu}[\\p{L}-]+)?)";
   // « nimm Falk da raus und setz Alba ein » : einer für den anderen
   if ((m = new RegExp(`^(?:[Nn]imm|[Tt]u|[Hh]ol)\\s+(?:mal\\s+)?${L}\\s+(.*?)\\s*(?:raus|weg|heraus|aus der Schicht|aus dem Plan)(?:\\s+(.*?))?[\\s,]+(?:und\\s+)?(?:dafür\\s+)?(?:setz|nimm|tu|trag|plan)e?\\s+(?:dafür\\s+)?${L}\\s+(?:dafür\\s+)?(.*?)\\s*(?:ein|rein|hin|dafür)?$`, "u").exec(s)) && teil(m[1]) && teil(m[4])) { const r = [m[2], m[3], m[5]].map(txt).map((x) => x.replace(/(?:^|\s)(?:da|dort|bitte|mal|wieder|und)(?=\s|$)/giu, " ").trim()).filter(Boolean).join(" "); if (/(?:^|\s)(?:als|vom|bus|kombi|wagen|kastenwagen|fahrer|unterkunft|zimmer|haus)(?!\p{L})/iu.test(r)) return null; return `Ersetze ${m[1]}${r ? ` ${r}` : ""} durch ${m[4]}`; }
@@ -54,6 +64,7 @@ export function wendung(roh, { namen = [], orte = [], drole = "" } = {}) {
   // « die Wärter in Probeheim sollen ab morgen um 5 Uhr da sein »
   if (ort && (m = new RegExp(`^(?:die|unsere|alle)\\s+(?:wärter|leute|jungs|posten|sicherungsposten|sipos?|kollegen|mannschaft)\\s+(?:in|auf|bei)\\s+(${ort})\\s+(?:sollen|müssen)\\s+(?:(ab\\s+(?:jetzt|heute|morgen|sofort|\\p{L}+tag|mittwoch)|am\\s+\\p{L}+|heute|morgen)\\s+)?(?:schon\\s+|erst\\s+)?um\\s+${UHR}(?:\\s+uhr)?\\s+(?:da|dort|vor\\s+ort)(?:\\s+sein)?$|^$(?!)`, "iu").exec(s))) { const z = String(zeit(m[3])); return `Verschieb die Schicht in ${m[1]}${m[2] ? ` ${m[2].replace(/jetzt|sofort/iu, "heute")}` : ""} auf ${/:/u.test(z) ? z.padStart(5, "0") : `${z.padStart(2, "0")}:00`} Uhr`; }
   // « der Kunde hat sich über den Lärm beschwert » : melden, nicht nachschlagen
+  if (/^(?:da\s+hat|es\s+hat|heute\s+hat|hat)\s+(?:einer|jemand|der\s+chef|der\s+bauleiter)\s+vom\s+kunden\s+(?:gemeckert|geschimpft|sich\s+beschwert)/iu.test(s)) return `Erfasse eine Abweichung: ${gross(s)}`;
   if ((m = /^(?:der|unser)\s+(?:kunde|auftraggeber|bauleiter)(?:\s+(?:in|von|bei|auf)\s+\p{L}+)?\s+(?:hat\s+(?:sich\s+)?|beschwert\s+sich\s*)(.*?)(?:beschwert|gemeckert|reklamiert)?$/iu.exec(s)) && /beschwert|gemeckert|reklamiert/iu.test(s)) { const o = ort && new RegExp(`(?:^|\\s)(${ort})(?!\\p{L})`, "iu").exec(s); return `Erfasse eine Abweichung${o ? ` in ${o[1]}` : ""}: ${gross(s)}`; }
   // « sag der Verwaltung, die Adresse von Enno hat sich geändert » : die Abteilung ist der Empfänger, nicht der Name im Text
   if ((m = /^(?:sag|schreib|gib|meld)\p{L}*\s+(?:(?:mal|bitte)\s+)*(?:(?:der|die|dem|den|an|zum|zur)\s+)+(verwaltung|einsatzleitung|disposition|lohnbuchhaltung|materialwirtschaft|geschäftsführung|fuhrpark|qualitätsmanagement|projektmanager|ln-management|kraftstoff)(?:\s+(?:bescheid|weiter))?[\s,]+(\S.{6,})$/iu.exec(s)) && !/:|(?:^|[\s,])(?:dass|ob|ich)(?!\p{L})/iu.test(s)) return `Schreib der ${gross(m[1])}: ${gross(txt(m[2]))}`;

@@ -32,7 +32,7 @@ export async function beweisStarten(nachlesen, melden, { lesen = null, warte = (
   async function blick() {
     if (zu) return; if (verdeckt()) return plan(30000); liest = true; let b = beweisAus({ ids, porte, lagen: await einmal(), am: jetzt(), vor });
     if ((b.stand === "offen" && !(vor && vor.stand === "offen")) || (b.stand === "geprueft" && !vor && bittetNur(porte))) { await new Promise((ok) => warte(ok, NOCHMAL_MS)); if (!zu) b = beweisAus({ ids, porte, lagen: await einmal(), am: jetzt(), vor }); }   // ein einziger Blick ruft niemanden zurück ; und eine Bitte, die nach zwei Sekunden « gelöst » heißt, kann eine Kopie von eben sein (A4)
-    liest = false; if (zu) return; n = vor && vor.stand === b.stand ? n + 1 : 0; if (b.stand === "geprueft" ? !(vor && vor.stand === "geprueft") : b.stand === "offen") geprueftMerken(ursache, dinge, b.stand === "geprueft", { am: jetzt() }); vor = b; melden({ ...b, offen: b.offen.flatMap(([id, g]) => zeilen(dinge, id).map((z) => [z, g])) }); plan(naechsteLesung(b.stand, n));
+    liest = false; if (zu) return; n = vor && vor.stand === b.stand ? n + 1 : 0; if (b.stand === "geprueft" ? !(vor && vor.stand === "geprueft") : b.stand === "offen") geprueftMerken(ursache, dinge, b.stand === "geprueft", { am: jetzt(), wieder: !!b.warFertig }); vor = b; melden({ ...b, offen: b.offen.flatMap(([id, g]) => zeilen(dinge, id).map((z) => [z, g])) }); plan(naechsteLesung(b.stand, n));
   }
   melden({ stand: "liest", satz: "Wird nachgelesen …", schritte: [], offen: [] }); plan(ERST_MS); return ich;
 }

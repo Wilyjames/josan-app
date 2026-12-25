@@ -6,7 +6,7 @@
 //  Aucune lecture en plus, aucun droit neuf : les messages et le plan que l'écran a déjà. Clé `komm:ohne_antwort_1223`, éteinte.
 //  Fiche : docs/schalter/komm-ohne-antwort-1223.md
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { ohneAntwortTage } from "../../../lib/warnFristen1225.js";
 import { msgTopic } from "../../../lib/roles.js";
 import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -31,7 +31,7 @@ export function schichtenHeute(weeks, now = new Date()) {
 
 /** Pur. Les fils où la personne attend : [{ id, maId, name, seit, rang, satz }], le plus pressé d'abord. */
 export function ohneAntwort(msgs, { themen = null, weeks = null, now = new Date() } = {}) {
-  const erlaubt = erlaubteThemen(themen), je = new Map(), ab = new Date(now.getTime() - OHNE_ANTWORT_TAGE * 864e5).toISOString();
+  const erlaubt = erlaubteThemen(themen), je = new Map(), ab = new Date(now.getTime() - ohneAntwortTage(OHNE_ANTWORT_TAGE) * 864e5).toISOString();
   for (const m of (Array.isArray(msgs) ? msgs : []).filter((x) => x && x.maId && x.ts && erlaubt.includes(msgTopic(x)) && !istAutomatisch(x)).sort((a, b) => String(a.ts).localeCompare(String(b.ts)))) {
     if (m.from !== "ma") { je.delete(m.maId); continue; }
     const e = je.get(m.maId) || { id: maZeilenId(m.maId), maId: t(m.maId), name: t(m.name), seit: m.ts, rang: 2 };

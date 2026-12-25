@@ -10,8 +10,10 @@ let forciert = null;
 /** Nur für Bänke : true / false erzwingt, null gibt die Karte zurück. */
 export const planungNurSetzen = (an) => { forciert = an == null ? null : !!an; };
 export function planungNurAn(an = schalterAn) { if (forciert !== null) return forciert; try { return an(PLANUNG_NUR) === true; } catch { return false; } }
+/** Plant dieses Profil, gleich wie der Schalter steht ? (Wily fragt so und liest den Schalter selbst) */
+export const planer = (drole) => PLANER.includes(drole);
 /** Darf dieses Profil planen ? (zusätzlich zu seinem Schreibrecht) */
-export const darfPlanen = (drole, an = schalterAn) => !planungNurAn(an) || PLANER.includes(drole);
+export const darfPlanen = (drole, an = schalterAn) => !planungNurAn(an) || planer(drole);
 
 /** Die Türen des Zwillings, die entscheiden, wer wohin geht → was dort entschieden wird. Eine neue Tür dieser Art gehört hier hinein.
  *  Was ausführt oder pflegt, was schon geplant ist (Werkstatt, TÜV, Ausgabe aus dem Lager, Auszug, « Richtiges Bett wählen » bei zwei Buchungen), bleibt beim Dienst (FONCTIONS-1). */

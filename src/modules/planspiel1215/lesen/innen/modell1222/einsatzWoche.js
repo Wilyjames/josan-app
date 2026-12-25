@@ -15,7 +15,7 @@ import { txt, liste, istObj, isoTag, namenRegel, baustellenIndex } from "../_inn
 import { kwGrenzen, kwVon } from "../kw.js";
 import { lnStand } from "./lnStand.js";
 import { namenWorte, planAuskunft } from "../../../../../lib/planAuskunft1223.js";
-import { fahrtRegel } from "./fahrtRegel1223.js";
+import { fahrtRegel } from "./fahrtRegel1223.js"; import { baldTage } from "../../../../../lib/warnFristen1225.js";
 import { adresseBauen, linkAdresse } from "../../../../../lib/navigation/adresse.js";
 
 export const NG = "nicht gelesen";
@@ -98,7 +98,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     if (!txt(f.id) || f.geloescht) continue;
     const tuev = isoTag(f.tuevBis) || null;
     fahrzeuge.set(txt(f.id), { id: `fahrzeug:${txt(f.id)}`, art: "fahrzeug", titel: txt(f.kennzeichen) || "Fahrzeug", typ: txt(f.typ) || null, status: txt(f.status) || null,
-      tuev, tuevVorbei: !!(tuev && heute && tuev < heute), tuevBald: !!(tuev && heute && tuev >= heute && tageBis(heute, tuev) <= 30), schichten: [], personen: [] });
+      tuev, tuevVorbei: !!(tuev && heute && tuev < heute), tuevBald: !!(tuev && heute && tuev >= heute && tageBis(heute, tuev) <= baldTage()), schichten: [], personen: [] });
   }
   const zuordnungAm = (maId, datum) => {
     const c = liste(ZU).filter((z) => txt(z.mitarbeiterId) === maId && isoTag(z.von) && isoTag(z.von) <= datum && (!isoTag(z.bis) || datum <= isoTag(z.bis)));

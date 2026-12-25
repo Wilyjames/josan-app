@@ -32,7 +32,7 @@ import { tt, ttSatz } from "../../../i18n.js"; import LetzteUebergaben from "./L
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx"; import { platzAn } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
-import { herkunftText } from "../../../lib/herkunft.js";
+import { herkunftText } from "../../../lib/herkunft.js"; import { baldTage, warnText } from "../../../lib/warnFristen1225.js";
 import { dateLabel, isoDay, dayDate, heuteIso, berlinTag, monthKey as monthKeyLokal } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js"; import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js"; import { kfGeldMaske } from "../kfGeld.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -213,10 +213,10 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {f.adac && (() => { const bis = f.adacBis ? String(f.adacBis).slice(0, 10) : "", tage = bis ? Math.round((Date.parse(bis) - Date.parse(heuteIso())) / 864e5) : null; /* F5 (audit M12 05.12) : l'échéance comme l'onglet ADAC ; bald = 30 Tage, le palier du serveur (fuhrpark:adac_frist_1204) */ return <Hinweis className={"kf-chip " + (tage == null ? "gruen" : tage < 0 ? "rot" : tage <= FUHRPARK_WARN_STUFEN[1] ? "orange" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}><LinienIcon name="schild" size={14} className="zeile-ic" /> {tt("ADAC")}{bis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : ""}{tage == null ? "" : tage < 0 ? " · " + tt("abgelaufen") : tage <= FUHRPARK_WARN_STUFEN[1] ? " · " + tt(inTagenWort(tage)) : ""}</Hinweis>; })()}
         {tuev && (
-          <Hinweis className={"kf-chip " + tuev.farbe} title={tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
+          <Hinweis className={"kf-chip " + tuev.farbe} title={warnText(tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen."))}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
-              : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tt(tageZahl(tuev.tage))}` : ""}   {/* REP.5 : 30 */}
+              : tuev.tage <= baldTage() ? ` · ${tt(tageZahl(tuev.tage))}` : ""}   {/* REP.5 : 30 */}
           </Hinweis>
         )}
       </div>
@@ -553,7 +553,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur, preisEurL = null }) 
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} /></Kurz>
           ))}
         </div>
-        <Erklaerung><div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div></Erklaerung>
+        <Erklaerung><div className="hint">{warnText(tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“."))}</div></Erklaerung>
         </div>
       </section>{infoAn() ? <LetzteUebergaben fahrzeuge={fp.fahrzeuge} protokolle={fp.protokolle} /> : null}
     </div>
@@ -1574,7 +1574,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
-          <Erklaerung><div className="hint">{tt("Erinnerung ab 60 Tagen vor dem TÜV. Farbe wie die TÜV-Ampel der Fahrzeugliste: orange ≤ 30 · rot ≤ 7 oder abgelaufen · grau = nur Erinnerung.")}</div></Erklaerung>
+          <Erklaerung><div className="hint">{warnText(tt("Erinnerung ab 60 Tagen vor dem TÜV. Farbe wie die TÜV-Ampel der Fahrzeugliste: orange ≤ 30 · rot ≤ 7 oder abgelaufen · grau = nur Erinnerung."))}</div></Erklaerung>
           {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt(leerSatz("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).", QUELLE.fuhrpark))}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (

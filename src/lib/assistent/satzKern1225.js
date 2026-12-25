@@ -50,6 +50,7 @@ export function satzKern(text, woerter = null) {
   let t = roh.replace(/\s+/g, " ").trim().replace(/,\s*(?:sagen wir(?: mal)?|wie gesagt|wenn (?:es|das) geht|sozusagen|glaub(?:e)? ich|weißt du)\s*,/giu, "");
   t = t.replace(/\s*\(([^()]*)\)/gu, (alles, innen) => (BEHALTEN.test(innen) && !/bereich/i.test(innen) ? ` ${innen.trim()}` : "")).replace(NACH_FRAGE, "?");
   t = t.replace(NICHT_TAG, "");
+  t = t.replace(/((?:^|\s)(?:et)?was),\s+(das|was)\s+(ich|wir|man)(?=\s)/iu, "$1 $2 $3");   // S1 25.12 : « Gibt es was, das ich noch klären muss? » : der Nebensatz ist die Frage
   t = t.replace(NEBEN_HEUTE, "$1").replace(TAG_DATUM, "$1").replace(/\bin der (KW \d+), (?=\S)/giu, "in der $1 ");
   for (let i = 0; i < 6; i++) { const v = t; for (const re of EINLEITUNG) t = t.replace(re, (m, g) => (typeof g === "string" ? `${g}, ` : "")); if (t === v) break; }
   for (let i = 0; i < 4; i++) { const v = t; for (const re of SCHLUSS) { const n = t.replace(re, (m, z) => z || ""); if (n.trim().split(" ").length >= 2) t = n; } if (t === v) break; }
