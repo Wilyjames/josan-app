@@ -1,0 +1,14 @@
+/* 25.12.2026 · A4 (ordre du Chef : « tout doit être remis comme c'était avant ») : ce que Material avait perdu depuis le 17.12. */
+/* Bestand : « (Standardwert) » passe sous le chiffre ; le tableau tient, donc ✎ et 🗑 de chaque article se voient de nouveau. */
+.shell .content .mat-mod .tbl td.r.mono:not(#_) { white-space: normal; overflow-wrap: normal; }
+@media screen and (min-width: 1021px) {
+  .shell .content .mat-mod [data-anker="mat.inventar"] .tbl :is(th, td):not(#_) { padding-inline: 7px; }
+}
+@media screen and (max-width: 620px) {
+  /* Vorschläge : la carte entière avec ses gestes, pas une boîte qui les cache ; au-delà de dix, une boîte où une carte tient avec ses gestes. */
+  .shell .content .mat-verf .mat-vorschl:not(#_):not(:has(> :nth-child(11))) { max-height: none; overflow-y: visible; }
+  .shell .content .mat-verf .mat-vorschl:not(#_):has(> :nth-child(11)) { max-height: 88vh; }
+  /* Verlauf : Tag, Woche, Monat, Jahr et Alle ont leur propre ligne, aucun n'est coupé. */
+  .shell .content .mat-mod .plan-toolbar > .seg2:not(#_) { flex: 1 1 100%; width: 100%; max-width: 100%; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; }
+  .shell .content .mat-mod .plan-toolbar > .seg2 > button:not(#_) { flex: 1 1 auto; min-width: 0; padding-inline: 6px; }
+}
