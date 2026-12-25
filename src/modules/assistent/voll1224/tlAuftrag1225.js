@@ -29,7 +29,14 @@ function ortKurz(s, orte, andere) {
   for (const o of new Set(orte)) for (const w of worte(o)) if (da.has(w) && !fremd.has(w)) l.push({ ort: o, wort: w }); return l.length && new Set(l.map((x) => x.ort)).size === 1 ? l[0] : null;
 }
 /** → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage (tlBuehne1225.js). namen, orte, kunden : die vollen Namen aus den Stammdaten und dem Plan. */
-export function tlAuftrag(roh, o = {}) {
+/** « bis Freitag », gesagt an einem Freitag : heute oder in einer Woche? Das fragt Wily mit zwei Knöpfen. */
+function heuteOderWoche(roh, satz, jetzt) {
+  const heute = berlinTag(jetzt), wd = WT[new Date(`${heute}T12:00:00Z`).getUTCDay()], in7 = anzeigeTag(berlinTagPlus(heute, 7)), da = anzeigeTag(heute), s = String(roh || ""); if (!R(`(?:^|\\s)bis\\s+(?:zum\\s+)?${wd}(?![\\p{L}])`).test(s) || R("(?:^|\\s)(?:heute|morgen|nächst\\p{L}*|kommend\\p{L}*|diese[nr]?)(?![\\p{L}])|\\d\\.\\d").test(s)) return null;
+  const steht = [in7, da].find((d) => satz.includes(d)); if (!steht) return null; const mit = (d) => satz.split(steht).join(d);
+  return { kopf: "Bis wann genau?", mehr: ["Heute ist selbst dieser Wochentag."], frage: "Heute oder in einer Woche?", chips: [{ text: `Heute, ${da.slice(0, 6)}`, frage: mit(da) }, { text: `In einer Woche, ${in7.slice(0, 6)}`, frage: mit(in7) }] };
+}
+export function tlAuftrag(roh, o = {}) { const r = tlGelesen(roh, o), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
+function tlGelesen(roh, o = {}) {
   const r0 = lesenTl(roh, o), fr = typeof r0 === "string" ? /^(Frag [^:]{4,40}: )(Wann|Wo|Wie|Was|Warum|Wer) (.+)\?$/u.exec(r0) : null, r = fr ? `${fr[1]}${fr[2]} ${frageAus(fr[2], fr[3])}?` : r0, orte = o.orte || [], t = typeof r === "string" && orte.length > 1 ? /^Gib dem Team Bescheid: (.+)$/u.exec(r) : null; if (!t) return r;
   return { kopf: `Verstanden, Bescheid an das Team: ${t[1]}`, frage: "Welche Baustelle ist es?", chips: orte.slice(0, 3).map((x) => ({ text: x, frage: `Schick dem Team von ${x} am ${anzeigeTag(tagIso((R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(t[1]) || [])[1] || "heute", o.jetzt || new Date(), false))} eine Nachricht: ${t[1].replace(/[.!]+$/u, "")}.` })) };   // ohne Baustelle weiß die Karte nicht, wer das Team ist
 }
