@@ -7,7 +7,7 @@ import { emptyBlock } from "../../lib/woche.js";
 import { hausBetten, bettenReservieren, bettenZurueck } from "./betten.js";
 import { hausFahrten, fahrtenVorschlagen, fahrtenZurueck, zusteigen, zusteigenZurueck } from "./fahrten.js";
 import { hausSenden, leuteAus, teamSenden } from "./nachJa.js"; import { platzVerteilen } from "./platz.js"; import { normOrt } from "../../lib/schichtNorm.js";
-import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js";
+import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js"; import { versprochenAus } from "./planStunden1225.js";
 
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert.";
 const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Rechne die Pläne bitte neu.";
@@ -119,7 +119,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
       const offen = zeilen.reduce((s, z) => s + tage.filter((d) => z.perDay[d] && !txt(z.perDay[d].maId || z.perDay[d].name)).length, 0);
-      await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
+      await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])], plaetze: gefuellt.map((g) => [g.block, g.pi, g.tag]) } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), ...versprochenAus(uhrzeit, geplantAus(tage, zeilen)), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {
         //  deuxième pas : les lits. Un refus reprend tout, dans l'ordre inverse, et dit quel pas a manqué.
