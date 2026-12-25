@@ -1,7 +1,7 @@
 // ZWILLING-SMART-2 (25.12.2026) · Bett und Fahrt im selben Druck. Erfundene Welt, keine Datenbank.
 import { describe, it, expect } from "vitest";
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
-import { fahrtVon, begleitungVon, begleitWorte, begleitDienste, begleitAufgaben, schonSo } from "../begleitung.js";
+import { fahrtVon, begleitungVon, begleitWorte, begleitDienste, begleitAufgaben, schonSo, mitVersprochen } from "../begleitung.js";
 import { ohneAbwesenheitSchritt } from "../kette.js";
 import { voll, KARTE, materialWerkzeuge, MI, SUED } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js"; import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { _workerFabrik } from "../rechnen.js";
 import { freigabeWege, wegeTun, wegeZurueck } from "../ersatzLoesen.js";
@@ -26,13 +26,18 @@ describe("was die Person begleitet", () => {
     expect(art(fahrtVon([f("a", { fahrerId: "p3", fahrer: { maId: "p3", name: "Person p3" }, mitfahrer: [] })], o))).toEqual([[ART.fahrer, "p3", true]]); expect(art(fahrtVon([f("a", { fgId: "x" })], o)).every((x) => x[2])).toBe(true);
     expect(fahrtVon(null, o)).toEqual([]); expect(fahrtVon([f("a", { mitfahrer: [{ maId: "p5" }, { maId: "p6" }] })], { ...o, faelltAus: [] })).toEqual([]); expect(fahrtVon([f("a", { plaetze: null, mitfahrer: [] })], o)).toEqual([]);
   });
+  it("versprochen und jetzt nicht mehr da : trotzdem versucht, die Tür nennt den Grund ; ein anderes Bett ersetzt das alte", () => {
+    const f = (l) => begleitungVon({ aktionen: l }, um), alt = f([bett("p5"), mit("p6"), raus]), H2 = { ...bett("p5"), werte: { ...bett("p5").werte, unterkunftId: "H2" } };
+    expect(mitVersprochen([], alt).map((x) => x.aktion.art)).toEqual([ART.belegen, ART.mitfahren]); expect(mitVersprochen(f([H2]), alt).map((x) => x.aktion.werte.unterkunftId || x.aktion.art)).toEqual(["H2", ART.mitfahren]); expect(mitVersprochen(alt, alt)).toEqual(alt); expect(mitVersprochen(undefined, undefined)).toEqual([]);
+    expect(mitVersprochen([], alt.map((x) => ({ ...x, nurAufgabe: true })))).toEqual([]);
+  });
   it("eine Aufgabe je Abteilung, mit Grund", () => {
     const l = begleitungVon({ aktionen: [bett("p5"), bett("p6")] }, { ...um, g: { schichten: [s(S1, "p5", "p6")] }, teil: { schichten: [s(S1, "p5", "p6")] } }).map((x) => ({ ...x, grund: "Kein Platz." })), a = begleitAufgaben(l, "Süd");
     expect(a).toHaveLength(1); expect(a[0].werte).toMatchObject({ besitzerRolle: "unterkunft", titel: "Süd · Bett: 2 Punkte klären" }); expect(a[0].werte.beschreibung).toContain("- Bett für Person p5 in Haus Süd eintragen, 23.12. bis 25.12. (Kein Platz)"); expect(schonSo("Person p5 fährt schon mit.")).toBe(true);
   });
 });
 describe("im selben Druck, mit einem Rückgängig", () => {
-  const hand = (halt = {}) => { const ruf = [], STAND = { erledigt: "erledigt", zurueck: "z" }, H = { ART, STAND, kannZurueck: (x) => x.stand === "erledigt", handPlan: async (l) => l, handAusfuehren: async (l) => { ruf.push(...l.map((a) => a.art)); return { l, schritte: l.map((aktion) => ({ aktion, titel: aktion.art, ...(halt[aktion.art] ? { stand: "gesperrt", grund: halt[aktion.art] } : { stand: "erledigt" }) })) }; },
+  const hand = (halt = {}) => { const ruf = [], STAND = { erledigt: "erledigt", zurueck: "z", wartet: "wartet" }, H = { ART, STAND, kannZurueck: (x) => x.stand === "erledigt", handPlan: async (l) => l, handAusfuehren: async (l) => { ruf.push(...l.map((a) => a.art)); return { l, schritte: l.map((aktion) => ({ aktion, titel: aktion.art, ...(halt[aktion.art] ? { stand: halt[aktion.art] === "Netz weg" ? "wartet" : "gesperrt", grund: halt[aktion.art] } : { stand: "erledigt" }) })) }; },
     handZurueck: async (e) => { ruf.push(...e.l.map((a) => `zurück ${a.art}`)); return { schritte: e.schritte.map((x) => ({ ...x, stand: halt.fest && x.aktion.art === ART.besetzen ? "erledigt" : "z", grund: "geht nicht" })) }; } };
     return { ruf, H, f: async () => ({ H, porten: { fenster: () => ({ weeks: [{ tag: "W" }] }) }, V: { KANAL: "k", VERSION: 1, wahlLesen: (x) => ({ ok: true, wahl: x }) }, U: { uebersetzen: async (w) => ({ selbst: [], aktionen: w.schichten.map((x) => ({ art: ART.besetzen, objekt: { id: x.id }, werte: { name: x.personen[0].name, maId: x.personen[0].id, block: 1, tag: 2, pi: 0 } })) }) } }) }; };
   const g = { schichten: [s(S1, "p5")], offen: [], faelltAus: [] }, auf = (l) => [{ ding: "d", weg: { g, rest: 0, begleit: begleitungVon({ aktionen: l }, { ...um, g, teil: g }) } }], senden = async () => "";
@@ -45,8 +50,13 @@ describe("im selben Druck, mit einem Rückgängig", () => {
     expect(await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).toEqual([]); expect(h.ruf).toEqual([`zurück ${ART.besetzen}`, `zurück ${ART.mitfahren}`, `zurück ${ART.belegen}`]);
   });
   it("Bett abgelehnt : Aufgabe und Hinweis ; Person nicht eingesetzt : weder Bett noch Aufgabe", async () => {
-    const h = hand({ [ART.belegen]: "Kein Recht." }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect(h.ruf).toEqual([ART.besetzen, ART.belegen, ART.aufgabe]); expect(r.hinweise).toEqual(["Bett: Aufgabe an die Abteilung"]); expect(r.getan).toEqual(["d"]);
+    const h = hand({ [ART.belegen]: "Kein Recht." }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect(h.ruf).toEqual([ART.besetzen, ART.belegen, ART.aufgabe]); expect(r.hinweise).toEqual(["Bett nicht eingetragen: Kein Recht. Die Abteilung hat dafür eine Aufgabe"]); expect(r.nachholen).toEqual(["unterkunft"]); expect(r.getan).toEqual(["d"]);
+    const a = hand({ [ART.belegen]: "", [ART.mitfahren]: "Die Fahrt ist voll.", [ART.aufgabe]: "Netz" }), q = await wegeTun(auf([bett("p5"), mit("p5")]), { hand: a.f, senden }); expect(q.hinweise.slice(-1)).toEqual(["Fahrt nicht eingetragen: Die Fahrt ist voll. Bitte dort selbst eintragen"]); expect(q.nachholen).toEqual(["fahrgemeinschaft"]);
     const n = hand({ [ART.besetzen]: "Nachweis fehlt." }); await wegeTun(auf([bett("p5")]), { hand: n.f, senden }); expect(n.ruf).toEqual([ART.besetzen]);
+  });
+  it("kein Netz : die App schickt es selbst ; keine Aufgabe, kein « selbst eintragen », sonst stünde es zweimal da", async () => {
+    const h = hand({ [ART.mitfahren]: "Netz weg" }), r = await wegeTun(auf([bett("p5"), mit("p5")]), { hand: h.f, senden }); expect(h.ruf).not.toContain(ART.aufgabe); expect(r.hinweise).toEqual(["Fahrt: noch nicht gesendet, geht von selbst raus, sobald wieder Netz da ist"]); expect(r.nachholen).toEqual([]); expect(r.dazu).toEqual(["Bett"]);
+    const x = hand({ [ART.belegen]: "Kein Platz.", [ART.aufgabe]: "Netz weg" }); expect((await wegeTun(auf([bett("p5")]), { hand: x.f, senden })).hinweise).toEqual(["Bett nicht eingetragen: Kein Platz. Die Abteilung bekommt die Aufgabe, sobald wieder Netz da ist"]);
   });
   it("die Schicht geht nicht zurück : das Bett bleibt, und es wird gesagt", async () => { const h = hand({ fest: true }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect((await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).join(" ")).toContain("Bett und Fahrt bleiben"); expect(h.ruf).not.toContain(`zurück ${ART.belegen}`); });
 });
