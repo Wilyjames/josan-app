@@ -165,7 +165,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (dort) { s = txt(s.replace(DORT, " ")); neu = true; }
   if (!c.person && !c.offen && FUERWORT.test(s) && !VIELE.test(s)) {
     if (eine) { s = s.replace(FUERWORT, eine); neu = true; if (G.stand && /^lohn-/.test(G.stand.id || "") && /stunden/iu.test(s) && !c.zeit) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); if (wann) s = anhaengen(s, wann); } }   // « Wie viele Stunden hat er gearbeitet? » nach dem Lohn im November : derselbe Monat
-    else if (L(G.personen).length > 1 && !SIE_KEINE.test(s)) return { f: F("Da sind mehrere Personen.", { frage: "Wen meinst du?", chips: G.personen.slice(0, 8).map((p) => ({ text: p, frage: `${s.replace(FUERWORT, p)}?` })) }) };
+    else if (L(G.personen).length > 1 && !SIE_KEINE.test(s) && !/(?:^|\s)(?:einer|jemand|irgendwer|niemand|keiner|wer)\s.*\s(?:er|sie|ihm|ihn)(?!\p{L})/iu.test(s)) return { f: F("Da sind mehrere Personen.", { frage: "Wen meinst du?", chips: G.personen.slice(0, 8).map((p) => ({ text: p, frage: `${s.replace(FUERWORT, p)}?` })) }) };
   }
   if (mitUnd || korrektur || dort) {
     const zeit = c.zeit || /^wann(?![\p{L}])/iu.test(s) ? "" : G.stand ? zeitText(G.stand.zeit, heute, G.zeitWort) : txt((ZEIT.exec(txt(G.satz)) || [])[0]);

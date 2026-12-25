@@ -1,6 +1,6 @@
 // JOSAN HANDELN 16 (A4, 24.12.2026) — le reste des décisions du Kraftstoff, comme on les dit : Rückzahlung anfordern, erledigen, wieder öffnen ; Aufrechnung ; Ausgabe einordnen ; Woche begründen ; fehlendes Geld zurücknehmen.
 // Les portes de LeitstandRueckzahlungen.jsx, LeitstandBelege.jsx et Wochenprognose.jsx. Les mêmes cas que l'écran, calculés par les mêmes fonctions.
-import { anzeigeTag, berlinTag, dayDate } from "../../../lib/dates.js"; import { txt, klein, nein, kwIm, RUECKNAHME } from "../handelnBueroHilfe.js"; import { wocheFinden } from "../handelnEmpfaenger.js";
+import { anzeigeTag, berlinTag, dayDate } from "../../../lib/dates.js"; import { txt, klein, nein, kwIm, RUECKNAHME, maVon } from "../handelnBueroHilfe.js"; import { wocheFinden } from "../handelnEmpfaenger.js";
 import { holen, frisch, schreiben, recht, GEAENDERT } from "./rsLesen.js"; import { eine, euro } from "./geldHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { grundSatz, tagVorbei } from "./rsKraftBelege.js";
 
 const repo = async () => (await import("../../kraftstoff/repository.js")).kraftstoffRepository;
@@ -49,7 +49,7 @@ async function begruendenLesen(o) {
   return { zeilen: [["Woche", wort], ...(alt ? [["Bisher", alt]] : []), ["Begründung", text]], offen: alt ? [] : ["Einmal gespeichert, lässt sie sich ändern, aber nicht löschen."], schritt: { porte: "wocheBegruenden", args: { weekTag: w.tag, text, vorher: alt, ...recht(o) }, text: `Die Begründung für ${wort} speichern` } };
 }
 async function fehlgeldLesen(o) {
-  const p = eine(o.satz.replace(/(?:^|\s)(?:Fehlende[ns]?|Geld|Buchung)(?!\p{L})/gu, " "), o); if (p.halt) return p; const r = await holen(o, "rsKraftstoff"); if (r.halt) return r; const B = r.q.bewegungen || []; const wer = (b) => txt((r.q.anfragen.find((a) => a && txt(a.maId) === txt(b.maId)) || {}).name) || txt(b.maId);
+  const p = eine(o.satz.replace(/(?:^|\s)(?:Fehlende[ns]?|Geld|Buchung)(?!\p{L})/gu, " "), o); if (p.halt) return p; const r = await holen(o, "rsKraftstoff"); if (r.halt) return r; const B = r.q.bewegungen || []; const wer = (b) => txt((r.q.anfragen.find((a) => a && txt(a.maId) === txt(b.maId)) || {}).name) || txt((maVon(o.welt).find((m) => m && txt(m.id) === txt(b.maId)) || {}).name) || "Person nicht gefunden";
   const l = B.filter((b) => b && b.grund === "storno_vorschuss" && (!p.person || txt(b.maId) === p.person.maId) && !B.some((g) => g && g.grund === "storno_vorschuss_storno" && g.refId === b.id)); if (!l.length) return { halt: `${p.person ? `Bei ${p.person.name} ist` : "Es ist"} kein fehlendes Geld gebucht.` }; const kurz = (b) => [euro(Math.abs(+b.betrag)), txt(b.notiz)].filter(Boolean).join(", "); const mehr = einer(l, `${l.length} Buchungen kommen in Frage.`, wer, kurz); if (mehr) return mehr;
   const b = l[0], grund = grundSatz(o.satz), z = [["Person", wer(b)], ["Gebucht", kurz(b)]]; if (!grund) return { halt: `Warum? Zum Beispiel: Nimm das fehlende Geld von ${wer(b)} zurück, weil es bezahlt ist`, zeilen: z };
   return { zeilen: [...z, ["Dein Grund", grund]], offen: ["Die Schuld verschwindet vom Konto. Neu buchen kannst du sie beim Kraftstoff unter Rückzahlungen."], schritt: { porte: "fehlgeldStornieren", args: { bewegungId: b.id, grund, ...recht(o) }, text: `Das fehlende Geld von ${wer(b)} zurücknehmen` } };
