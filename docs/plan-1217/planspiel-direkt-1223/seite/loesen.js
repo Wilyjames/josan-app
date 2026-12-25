@@ -32,11 +32,10 @@ const LOESEN = (() => {
   const tat = l => { const w = [...new Set(l.map(q => String(q.wort).replace(/, \d\d:\d\d.*$/, '').replace(/^(An|In) /, x => x.toLowerCase())))]; return w.length === 1 ? rein(w[0]) : 'bearbeitet'; };
   const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`).join(''); };
   /** Nach dem Druck auf viele: wer übrig bleibt, warum, und der nächste Weg für ihn (V3, JUMEAU-2, 25.12.2026). „17 erinnert“, darunter „Noch 2 offen“ */
-  const naechster = (z, f, id) => L(z.zeilen[id]).find(q => q.id !== f.loesung) || null, stelle = (z, id) => { for (const [d, l] of z.von) if (l.includes(id)) return d; return -1; };
   function restT(z, f) {
-    const l = f.nicht.map(([id, g]) => ({ id, g, d: stelle(z, id), n: (z.dinge.find(x => x.id === id) || {}).name || '' })).filter(x => x.d >= 0), mal = new Map(); if (!l.length) return nichtT(f.nicht); l.forEach(x => mal.set(x.g, (mal.get(x.g) || 0) + 1));
-    const eins = mal.size === 1 && l.length > 1, zeig = l.slice(0, 5), mehr = l.length - zeig.length;
-    return `<div class="loes-rest"><p class="loes-w"><b>Noch ${l.length} offen</b>${eins ? ': ' + rein(l[0].g) : ''}</p>${zeig.map(x => { const b = naechster(z, f, x.id); return `<div class="loes-r"><p><b>${rein(x.n)}</b>${eins ? '' : `<small>${rein(x.g)}</small>`}</p><span class="loes-p">${b ? `<button class="loes-z" data-do="loesungZ:${z.k}:${x.d}:${b.id}" title="${rein(b.knopf)}">${rein(b.kurz)}</button>` : ''}</span></div>`; }).join('')}${mehr ? `<p class="loes-w">und ${mehr} weitere, unten in der Liste.</p>` : ''}</div>`;
+    const je = new Map(), l = f.nicht.map(([id, g]) => ({ g, n: (z.dinge.find(x => x.id === id) || {}).name || '' })), b = L(z.knoepfe).find(q => q.id !== f.loesung || q.eingabe); l.forEach(x => je.set(x.g, [...(je.get(x.g) || []), x.n]));
+    const wer = a => { const w = [...new Set(a.filter(Boolean))]; return w.length > 3 ? `${w.slice(0, 2).map(rein).join(', ')} und ${w.length - 2} weitere` : w.map(rein).join(', '); };
+    return `<div class="loes-rest"><p><b>Noch ${l.length} offen</b></p>${[...je].slice(0, 4).map(([g, a]) => `<p class="loes-w">${je.size > 1 ? a.length + '-mal: ' : ''}${rein(g)}${l.length > 1 && wer(a) ? `<small>${wer(a)}</small>` : ''}</p>`).join('')}${b ? `<div class="loes-haupt"><button class="loes-weg" data-do="loesung:${z.k}:${b.id}" title="${rein(b.wirkung)}">${rein(b.knopf)}</button></div>` : ''}</div>`;
   }
   const namenT = l => (l.length > 1 ? `<small>${l.slice(0, 12).map(rein).join(', ')}${l.length > 12 ? ` und ${l.length - 12} weitere` : ''}</small>` : '');
   function feld(e) {
