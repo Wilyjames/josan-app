@@ -15,9 +15,9 @@ import { NACHWEIS_GESTEN, nachweisTueren } from "./geldNachweis.js";
 import { ZEITFREI_GESTEN, zeitFreiTueren } from "./geldZeitFrei.js";
 import { BUERO_STD_GESTEN, BUERO_STD_LESEN, bueroStdTueren } from "./bueroStunden.js";
 
-import { AZK_GESTEN, azkTueren } from "./geldAzkA5.js"; import { STUNDEN_GESTEN, stundenTueren } from "./geldStundenA5.js";
-export const GELD_GESTEN = Object.freeze([...BUERO_STD_GESTEN, ...ZEITFREI_GESTEN, ...PERSONEN_GESTEN, ...LOHNZ4_GESTEN, ...ZEIT_GESTEN, ...STUNDEN_GESTEN, ...LOHN_GESTEN, ...AZK_GESTEN, ...LOHN5_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
+import { NEU_GESTEN, neuTueren } from "./geldNeu1225.js"; import { AZK_GESTEN, azkTueren } from "./geldAzkA5.js"; import { STUNDEN_GESTEN, stundenTueren } from "./geldStundenA5.js";
+export const GELD_GESTEN = Object.freeze([...NEU_GESTEN, ...BUERO_STD_GESTEN, ...ZEITFREI_GESTEN, ...PERSONEN_GESTEN, ...LOHNZ4_GESTEN, ...ZEIT_GESTEN, ...STUNDEN_GESTEN, ...LOHN_GESTEN, ...AZK_GESTEN, ...LOHN5_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
 /** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
 export const GELD_LESEN = Object.freeze({ ...BUERO_STD_LESEN });
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({ ...bueroStdTueren(), ...zeitFreiTueren(), ...personenTueren(), ...lohnTueren(), ...lohn5Tueren(), ...azkTueren(), ...stundenTueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren(), ...lohnZ4Tueren(), ...zeitTueren() });
+export const geldTueren = () => ({ ...bueroStdTueren(), ...zeitFreiTueren(), ...personenTueren(), ...lohnTueren(), ...lohn5Tueren(), ...azkTueren(), ...stundenTueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren(), ...lohnZ4Tueren(), ...zeitTueren(), ...neuTueren() });
