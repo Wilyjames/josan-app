@@ -14,12 +14,12 @@ export function tagWort(iso, jetzt) { const n = berlinTageDiff(berlinTag(jetzt),
 
 const DABEI = { fahrgemeinschaft: "Fahrt", unterkunft: "Bett", fuhrpark: "Fahrzeug" };
 /**
- * L'effet d'une solution « une personne vient », en trois morceaux. @param wege [{ namen, schichten: [id], tage: { [id]: iso }, rest, begleit, fahrzeug }] : un chemin par chose choisie
+ * L'effet d'une solution « une personne vient », en trois morceaux. `folgen` : les phrases déjà montrées, pour ce que le moteur confie à un service. @param wege [{ namen, schichten: [id], tage: { [id]: iso }, rest, begleit, fahrzeug }] : un chemin par chose choisie
  * @param ziel combien de Schichten sont ouvertes, quand on le sait
  */
 export function effektVon(wege, { jetzt = new Date(), ziel = 0 } = {}) {
   const l = L(wege).filter(Boolean); if (!l.length) return ""; const tage = Object.assign({}, ...l.map((w) => w.tage || {})), ids = einmal(l.flatMap((w) => L(w.schichten))), rest = l.reduce((a, w) => a + (w.rest || 0), 0), voll = Math.max(0, ids.length - rest), alle = Math.max(ziel, ids.length);
-  const namen = einmal(l.flatMap((w) => L(w.namen))), b = l.flatMap((w) => L(w.begleit)), gut = einmal(b.filter((x) => !x.nurAufgabe && x.wort).map((x) => DABEI[x.profil])).filter(Boolean), weiter = einmal(b.filter((x) => x.nurAufgabe).map((x) => DABEI[x.profil])).filter((x) => x && !gut.includes(x));
+  const namen = einmal(l.flatMap((w) => L(w.namen))), b = l.flatMap((w) => L(w.begleit)), gut = einmal(b.filter((x) => !x.nurAufgabe && x.wort).map((x) => DABEI[x.profil])).filter(Boolean), weiter = einmal([...b.filter((x) => x.nurAufgabe).map((x) => DABEI[x.profil]), ...l.flatMap((w) => L(w.folgen)).flatMap((f) => { const m = /^(.+): Aufgabe an die Abteilung$/.exec(f); return m ? m[1].split(" und ") : /^Fahrzeug und Unterkunft bleiben/.test(f) ? ["Fahrzeug", "Bett"] : []; })]).filter((x) => x && !gut.includes(x));
   if (l.some((w) => w.fahrzeug) && !gut.includes("Fahrzeug")) gut.push("Fahrzeug"); const tag = ids.length === 1 && tage[ids[0]] ? tagWort(tage[ids[0]], jetzt) : "";
   const wort = alle === 1 ? (voll ? `${tag ? tag[0].toUpperCase() + tag.slice(1) : "Schicht"} besetzt` : `${tag ? tag[0].toUpperCase() + tag.slice(1) : "Schicht"}: danach fehlt noch jemand`) : voll === alle ? `${alle} Schichten besetzt` : `${voll} von ${alle} Schichten besetzt`;
   return [wort, gut.length ? `${und(gut)} dabei` : "", weiter.length ? `${und(weiter)} als Aufgabe` : "", namen.length ? `${namen.length} ${namen.length === 1 ? "Person" : "Personen"} informiert` : ""].filter(Boolean).join(" · ");

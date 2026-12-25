@@ -4,7 +4,7 @@ import { voll, KARTE, materialWerkzeuge, SUED, MI, TAG } from "../../planspiel12
 import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { _workerFabrik } from "../rechnen.js"; import { ersatzWege } from "../ersatzLoesen.js"; import { ersatzWissenSetzen, wegeHinter } from "../../../lib/zwilling/loesen/u-ersatz.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js"; import { dossierOeffnen, dossierWahl } from "../../../lib/zwilling/dossier1225.js"; import { effektVon, fristAus, fristText, loesungenAus, momentVon, tagWort } from "../../../lib/zwilling/dossierLoesungen1225.js";
-import { dossierLoesungen, dossierMachbar, dossierMitLoesungen } from "../dossierRechnen.js";
+import { dossierLoesungen, dossierMachbar, dossierMitLoesungen, dossierRechnen } from "../dossierRechnen.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), WEST = `${TAG}|2|3`;
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
 const leer = (st, b, name) => { for (const p of st.weeks[0].blocks[b].pers) for (const c of p.perDay) if (c && c.gemeldet === name) { c.gemeldet = ""; c.maId = ""; } return st; };
@@ -22,6 +22,10 @@ describe("V1 : déjà résolu, il ne manque que l'appui", () => {
     const andere = d.loesungen.slice(1).filter((x) => /^person-loesung-/.test(x.id)); expect(andere.length).toBeGreaterThan(0); for (const a of andere) { expect(a.knopf).toMatch(/^Lieber Person/); const w = wegeHinter("person", a.id, [D, E]); expect(w).toHaveLength(2); expect(new Set(w.flatMap((x) => x.nr)).size).toBeGreaterThan(0); }
     expect(new Set(d.loesungen.map((x) => x.knopf)).size).toBe(d.loesungen.length);
   });
+  it("les mêmes personnes, autrement réparties : le bouton dit laquelle, et quel jour ; deux boutons ne portent jamais le même mot", () => {
+    const w = (n, nr, tag) => ({ kennung: `${tag}${n}`, namen: [n], folgen: [], rest: 0, schichten: [tag], nr, tage: { [tag]: tag }, begleit: [] }); ersatzWissenSetzen("person", { [D.id]: { wege: [w("Ada", [0, 2], MI), w("Bea", [1], MI)] }, [E.id]: { wege: [w("Bea", [0, 1], "2026-12-24"), w("Cem", [2], "2026-12-24")] } });
+    expect(knoepfeFuer("person", [D, E], EL).knoepfe.map((k) => k.knopf)).toEqual(["Beste Lösung für alle 2 übernehmen", "Lieber Bea statt Ada am 23.12.", "Lieber Cem statt Bea", expect.stringMatching(/Aufgabe/)]);
+  });
   it("clé éteinte : pour plusieurs choses, une seule solution, comme hier", async () => { const st = leer(leer(voll(), 1, "Person p3"), 2, "Person p1"); await wissenAus(st, { mehrere: false })({ ursache: "person", dinge: [D, E] }); expect(knoepfeFuer("person", [D, E], EL).knoepfe.map((k) => k.id)).toEqual(["person-beste-loesung", "aufgabe-person"]); });
   it("rien de coché, ou une simulation : aucun bouton", () => { const d = dossierOeffnen({ art: "person", dinge: [D] }); expect(dossierMitLoesungen(dossierWahl(d, { ding: { [D.id]: false } }), { wer: EL }).loesungen).toEqual([]); expect(dossierMitLoesungen({ ...d, modus: "simulation" }, { wer: EL }).loesungen).toEqual([]); });
   it("tous les problèmes : un Beleg a aussi sa meilleure solution, avec la phrase de son bouton ; la lecture ratée ne vide rien", async () => {
@@ -30,7 +34,7 @@ describe("V1 : déjà résolu, il ne manque que l'appui", () => {
   it("les mots de l'effet", () => {
     const jetzt = new Date(JETZT), w = (m = {}) => ({ namen: ["Ada"], schichten: ["a"], tage: { a: "2026-12-26" }, rest: 0, begleit: [{ profil: "fahrgemeinschaft", wort: "x" }, { profil: "unterkunft", wort: "y" }], ...m });
     expect(effektVon([w()], { jetzt })).toBe("Samstag besetzt · Fahrt und Bett dabei · 1 Person informiert"); expect(effektVon([w({ begleit: [{ profil: "unterkunft", wort: "y", nurAufgabe: true }], tage: { a: "2026-12-21" } })], { jetzt })).toBe("Heute besetzt · Bett als Aufgabe · 1 Person informiert");
-    expect(effektVon([w({ schichten: ["a", "b"], rest: 1, begleit: [], fahrzeug: true }), w({ namen: ["Bea"], schichten: ["c"], begleit: [] })], { jetzt })).toBe("2 von 3 Schichten besetzt · Fahrzeug dabei · 2 Personen informiert"); expect(effektVon([w({ rest: 1, begleit: [] })], { jetzt })).toBe("Samstag: danach fehlt noch jemand · 1 Person informiert"); expect(effektVon([])).toBe("");
+    expect(effektVon([w({ schichten: ["a", "b"], rest: 1, begleit: [], fahrzeug: true }), w({ namen: ["Bea"], schichten: ["c"], begleit: [] })], { jetzt })).toBe("2 von 3 Schichten besetzt · Fahrzeug dabei · 2 Personen informiert"); expect(effektVon([w({ rest: 1, begleit: [] })], { jetzt })).toBe("Samstag: danach fehlt noch jemand · 1 Person informiert"); expect(effektVon([w({ begleit: [], folgen: ["Bett: Aufgabe an die Abteilung"] })], { jetzt, ziel: 4 })).toBe("1 von 4 Schichten besetzt · Bett als Aufgabe · 1 Person informiert"); expect(effektVon([])).toBe("");
     expect(loesungenAus([{ id: "a", knopf: "A", wirkung: "w", haupt: true }, { id: "aufgabe-x", knopf: "Aufgabe" }, { id: "b", knopf: "B" }, { id: "c", knopf: "C" }]).map((x) => x.id)).toEqual(["a", "b", "c"]);
   });
 });
@@ -46,6 +50,10 @@ describe("V5 : ce que coûte l'attente", () => {
 describe("la Machbarkeit sur le plan de l'app", () => {
   const o = (st, m = {}) => ({ standVon: () => st, jetzt: JETZT, absagen: ohne, ...m }), d = (...dinge) => dossierOeffnen({ art: "person", dinge });
   it("Bereit et la place vide ; la réponse va à chaque chose", async () => { const r = await dossierMachbar(d(D, E), o(leer(voll(), 1, "Person p3"))); expect(r.dinge[D.id]).toMatchObject({ antwort: "bereit", wort: "Bereit", schichten: [SUED] }); expect(r.je[SUED].offen).toBe(1); expect(r.je[WEST].satz).toBe("Alle Plätze sind besetzt."); });
+  it("une seule porte : les boutons, la solution, puis SA Machbarkeit ; elle nomme la personne du bouton plein", async () => {
+    const st = leer(voll(), 1, "Person p3"), g = [], r = await dossierRechnen(d(D), { ...uhr, wissen: wissenAus(st), zeigen: (x) => g.push(x), ...o(st), jetzt: () => new Date(JETZT) }); expect(g).toHaveLength(3); expect(g.map((x) => !!x.machbar)).toEqual([false, false, true]); expect(r.dossier.gelesenAm).toBe(new Date(JETZT).toISOString()); expect(r.dossier.loesungen[0].knopf).toBe(`${r.machbar.je[SUED].namen[0]} einsetzen`);
+  });
+  it("le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt »", async () => { const st = leer(voll(), 1, "Person p3"), r = await dossierMachbar(d(D), o(st, { nachweise: async () => ({ dokumente: { maDokumente: [], dokumentTypen: [], schulungen: [], qualis: st.qualis }, urteilen: async (f) => f(), offen: () => true }) })); expect(r.je[SUED]).toMatchObject({ antwort: "ungeprueft", quellen: ["Mitarbeiter-Dokumente"] }); });
   it("abgelehnt : sa place est ouverte, et elle n'est pas proposée", async () => { const r = await dossierMachbar(d(D), o(voll(), { absagen: async (S) => Object.fromEntries(S.map((s) => [s.id, [{ name: "Person p3", maId: "p3" }]])) })); expect(r.je[SUED].offen).toBe(1); expect(r.je[SUED].namen).not.toContain("Person p3"); });
   it("les Zusagen pas lues, ou le plan : « Nicht geprüft », jamais « Bereit » ; un Beleg n'a pas de Machbarkeit", async () => {
     expect(await dossierMachbar(d(D), o(voll(), { absagen: async () => { throw new Error("x"); } }))).toMatchObject({ antwort: "ungeprueft", satz: "Nicht gelesen: Zusagen.", neuLesen: true }); expect(await dossierMachbar(d(D), { standVon: () => null, jetzt: JETZT })).toMatchObject({ antwort: "ungeprueft" });

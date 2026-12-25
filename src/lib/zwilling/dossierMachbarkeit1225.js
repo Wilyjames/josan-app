@@ -51,7 +51,7 @@ const drinNach = (r, code, x, fremd) => { const n = (L(r && r.zeilen).find((z) =
 
 /**
  * @param {object} q
- * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }] }] : id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore)
+ * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }], wahl?: [{ name, maId }] }] : `wahl` = qui vient avec la solution montrée à côté : c'est elle qu'on juge d'abord, le dossier ne nomme pas deux personnes différentes ; id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore)
  * @param {Array|null} q.weeks, {object|null} q.sd, q.verf, {Array|null} q.antraege, {object|null} q.dokumente   comme pour machbarkeit() ; null = pas lu
  * @param {string|Date} q.jetzt  l'heure de la lecture
  * @param {boolean} [q.mitHilfe] false : sans chercher le plus petit changement (longues listes)
@@ -98,8 +98,10 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
     const plaetze = new Map(), sicher = new Map(), offen = new Map(), dazu = (m, k, i) => { if (!m.has(k)) m.set(k, []); m.get(k).push(i); };
     for (const i of gruppe) { const x = POSTEN[i]; if (!x.paar) continue; plaetze.set(i, x.offen); for (const c of x.K.values()) if (!c.schonHier) dazu(c.sicher ? sicher : offen, c.k, i); }
     for (const [k, l] of offen) if (sicher.has(k)) sicher.get(k).push(...l.filter((i) => !sicher.get(k).includes(i)));
+    // la solution montrée d'abord ; qui y est promis ne sert plus ailleurs dans ce créneau
+    const fest = new Map(); for (const i of gruppe) { const x = POSTEN[i]; if (!x.paar) continue; for (const w of L(x.s.wahl)) { const c = [...x.K.values()].find((y) => !y.schonHier && (w.maId ? y.k === txt(w.maId) : gleicherName(y.name, w.name))); if (!c || !plaetze.get(i) || !(sicher.has(c.k) || offen.has(c.k))) continue; fest.set(i, [...(fest.get(i) || []), c.k]); plaetze.set(i, plaetze.get(i) - 1); sicher.delete(c.k); offen.delete(c.k); } }
     const r = zuteilenZweiStufen(plaetze, sicher, offen);
-    for (const i of gruppe) { const x = POSTEN[i]; if (!x.paar) continue; x.kommt = [...L(r.sicher.get(i)), ...L(r.offen.get(i))].map((k) => x.K.get(k)); x.fehlt = Math.max(0, x.offen - x.kommt.length); for (const c of x.kommt) da.push({ name: c.name, fenster: fenster[i], x });
+    for (const i of gruppe) { const x = POSTEN[i]; if (!x.paar) continue; x.kommt = [...L(fest.get(i)), ...L(r.sicher.get(i)), ...L(r.offen.get(i))].map((k) => x.K.get(k)); x.fehlt = Math.max(0, x.offen - x.kommt.length); for (const c of x.kommt) da.push({ name: c.name, fenster: fenster[i], x });
       if (x.fehlt > 0) x.konflikt = gruppe.filter((j) => POSTEN[j].s !== x.s && POSTEN[j].kommt.some((c) => x.K.has(c.k) && !x.K.get(c.k).schonHier)).map((j) => ({ baustelle: POSTEN[j].s.p.ort, iso: POSTEN[j].s.p.iso, uhrzeit: POSTEN[j].s.p.uhrzeit, label: POSTEN[j].label })); }
   }
 
