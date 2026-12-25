@@ -1,6 +1,6 @@
 // Abnahme 09 · Die fünf Motoren, jeder mit seiner entscheidenden Probe (Pflichtenheft, Abschnitt 6 ; Audit V2).
 // Jede Zahl wird in der Seite aus R, RECHNER, KOSTEN und den gelesenen Plandaten nachgerechnet und mit dem Text der Tafel verglichen: nie ein fester Satz.
-//   Motor 1 · Vom Ziel her     Motor 2 · Geht es auf?     Motor 3 · Was folgt?     Motor 4 · Der beste Plan     Motor 5 · Was hält es aus?
+//   Motor 1 · Wochenziel     Motor 2 · Machbarkeit     Motor 3 · Auswirkungen     Motor 4 · Die Planempfehlung     Motor 5 · Ausfallsicherheit
 // Zu jedem Motor: mindestens ein Bild je Größe und eine Gegenprobe. Aufruf: node abnahme/test-09-motoren.mjs [datei.html]
 // In den Ergebnissen stehen keine Namen und keine Beträge: Was Namen oder Geld vergleicht, läuft in der Seite und kommt als wahr/falsch zurück.
 import { probe, direktDa } from './lib.mjs';
@@ -34,7 +34,7 @@ const stimmt2 = (X) => { if (!X) return ['nicht gelesen']; const t = X.t, f = []
   if (!(t.includes('(' + X.s.kn + ' Kombinationen)') && (X.voll ? /Die Suche war vollständig/ : /Die Suche wurde begrenzt/).test(t))) f.push('Suchgrenze');
   return f; };
 
-/* ---------- Motor 4 · der beste Plan ---------- */
+/* ---------- Motor 4 · die Planempfehlung ---------- */
 const lies4 = (T) => T.js(() => {
   const w = R.woche(), e = R.einzeln(), l = KOMB(); if (!w || !w.gelesen || !e || !e.l) return null;
   document.querySelectorAll('#tafelR details').forEach(d => { d.open = true; });
@@ -121,7 +121,7 @@ await probe('test-09', process.argv[2], async (T) => {
   const teil = async (name, f) => { try { await sauber(T); await f(); } catch (e) { T.pruefe(name + ' · läuft bis zum Ende', false, String((e && e.message) || e).split('\n')[0].slice(0, 180)); } };
   let A = null, B = null;   // die Werte des Ausgangsplans für Motor 2 und Motor 4: gebraucht für die Gegenprobe unter einer Annahme
 
-  // ===================== Motor 2 · Geht es auf? =====================
+  // ===================== Motor 2 · Machbarkeit =====================
   await teil('M2', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:2'); A = await lies2(T); const f = stimmt2(A);
     T.pruefe('M2 · Mindestens zwei Baustellen sind für sich allein lösbar', !!A && A.loesbar >= 2, A ? A.loesbar + ' von ' + A.n + ' offenen Baustellen' : 'nicht gelesen');
@@ -150,7 +150,7 @@ await probe('test-09', process.argv[2], async (T) => {
     await T.tu('zu');
   });
 
-  // ===================== Motor 4 · Der beste Plan =====================
+  // ===================== Motor 4 · Die Planempfehlung =====================
   await teil('M4', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:3'); B = await lies4(T);
     T.pruefe('M4 · Der erste Zugriff je Baustelle nimmt einer anderen Baustelle ihre Wahl: benannt und mit Stunden', !!B && B.naivW > 0 && B.verl.length > 0 && B.verl.every(v => B.t.includes(v)) && B.t.includes('stehen ' + B.s.weg + ' nur auf dem Papier'), B ? B.verl.length + ' Baustelle(n) verlieren zusammen ' + B.s.weg : 'nicht gelesen');
@@ -164,7 +164,7 @@ await probe('test-09', process.argv[2], async (T) => {
     await zu(T, 'anderen Baustelle'); await T.bild('m4-wege-und-woche');
   });
 
-  // ===================== Motor 5 · Was hält es aus? =====================
+  // ===================== Motor 5 · Ausfallsicherheit =====================
   await teil('M5', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await T.tu('sim:4'); await rechne(T, 'art4:0');
     const H5 = await T.js(() => { const h = R.halt(); if (!h || !h.gelesen) return null; const t = document.getElementById('tafelR').innerText, kosten = h.p.filter(x => x.einzel).length; return { n: h.n, voll: h.voll, kosten, knapp: h.p.filter(x => x.knapp).length, punkte: h.p.length, p: h.p.map((x, i) => ({ i, art: x.art, verl: x.verl, betr: x.betr })), kopf: t.includes(h.n + ' Ausfälle geprüft' + (h.voll ? ', alle' : ' (begrenzt)')) && (b => !!b && +b.dataset.geprueft === h.n && +b.dataset.ohne === kosten && +b.dataset.zusage === h.p.length - kosten)(document.querySelector('#tafelR [data-bilanz4]')) && (kosten ? t.includes('Bei ' + kosten + ' findet die App keinen vollen Ersatz') : t.includes('Für jeden gibt es einen Vorschlag')) }; });
@@ -175,7 +175,7 @@ await probe('test-09', process.argv[2], async (T) => {
       const schritte = [...faelle().flatMap(f => { const r = R.fall(f.id); return r && r.gelesen ? alle(r.opt) : []; }), ...alle(R.woche())];
       return { laufend: lauf.size, getroffen: h.p.filter(x => x.o.some(o => lauf.has(o))).length, satz: /Was um \d\d:\d\d Uhr schon läuft, läuft zu Ende/.test(document.getElementById('tafelR').innerText), schritte: schritte.length, zuFrueh: schritte.filter(x => x.min > 0 && x.beginn < j).length, mehrAlsRest: schritte.filter(x => x.von < j && x.min > (x.bis - Math.max(j, x.beginn)) * (plaetze.get(x.o) || 1)).length }; });
     T.pruefe('M5 · Was schon läuft, läuft zu Ende: Kein Ausfall zählt eine Schicht, die zur Zeit der Kopie schon läuft, und so steht es da', U5.laufend > 0 && U5.getroffen === 0 && U5.satz, U5.laufend + ' laufende Schichten, ' + U5.getroffen + ' davon in einem Ausfall gezählt');
-    T.pruefe('M4 · Die Uhr gilt für jeden Schritt: Keiner beginnt vor der Zeit der Kopie, und keiner rettet mehr, als von seiner Schicht noch übrig ist', U5.schritte > 0 && U5.zuFrueh === 0 && U5.mehrAlsRest === 0, U5.schritte + ' Schritte in allen Fällen und im besten Plan');
+    T.pruefe('M4 · Die Uhr gilt für jeden Schritt: Keiner beginnt vor der Zeit der Kopie, und keiner rettet mehr, als von seiner Schicht noch übrig ist', U5.schritte > 0 && U5.zuFrueh === 0 && U5.mehrAlsRest === 0, U5.schritte + ' Schritte in allen Fällen und in der Planempfehlung');
     /* die Person, deren Ausfall am meisten kostet ; kostet keiner Stunden (jeder hat einen Ersatz), die, deren Ausfall am meisten aufreißt */
     const beste = art => { const l = H5.p.filter(x => x.art === art).sort((a, b) => b.verl - a.verl || b.betr - a.betr); return l.length ? l[0].i : -1; };
     const ip = beste('person'), ifz = beste('fahrzeug'), Z = {}; await T.js(() => { S.dt = 'k4rf,k4zt,k4log,k4std'; malen(); });   /* Rückfall, Gültigkeit, Prüfungen und Wochenstunden stehen in Fächern: für die Probe offen */
@@ -196,7 +196,7 @@ await probe('test-09', process.argv[2], async (T) => {
     await T.js(() => { const e = [...document.querySelectorAll('#tafelR .wahl')].find(q => /Eine Unterkunft fällt aus/.test(q.textContent)); if (e) e.scrollIntoView({ block: 'center' }); }); await T.p.waitForTimeout(250); await T.bild('m5-unterkunft');
   });
 
-  // ===================== Motor 3 · Was folgt? =====================
+  // ===================== Motor 3 · Auswirkungen =====================
   await teil('M3', async () => {
     await T.tu('profil:gf'); await rechne(T, 'fallId:~abgesagt'); await T.tu('mfolgen'); await rechne(T, 'fv:-1'); const O = await lies3(T);
     T.pruefe('M3 · Ohne Handeln bleibt jede Abhängigkeit offen (Posten, Fahrt, Leistungsnachweis, Rechnung)', !!O && O.fv === -1 && O.nIst === 4 && O.gleich && Object.values(O.ist).every(z => z === 'offen'), O ? O.nIst + ' Abhängigkeiten, alle offen' : 'nicht gelesen');
@@ -217,7 +217,7 @@ await probe('test-09', process.argv[2], async (T) => {
     await T.tu('nehmen', 700); const fen = await T.js(() => /Das passiert nach deinem Ja/.test((document.getElementById('fenster') || { innerText: '' }).innerText)); await T.tu('ja', 700); await T.rechnet(LANG);
     const gi = await T.js(() => AN.genommen.findIndex(g => g.fall .startsWith('abgesagt-') && !g.verfallen));
     await rechne(T, 'mfolgen'); const U0 = await lies3(T);
-    T.pruefe('M3 · Nach dem Ja öffnet „Was folgt?“ auf dem übernommenen Vorschlag: Er ist übernommen, aber der Posten läuft nur, die Antworten fehlen noch', fen && gi >= 0 && U0.fv === 0 && U0.chipUeb === 1 && U0.uebern && U0.uebT && U0.gleich && U0.per.length > 0 && U0.per.every(s => s === 'wartet') && U0.ist.Posten === 'läuft' && U0.ist.Rechnung === 'offen', U0.per ? U0.per.length + ' Anfragen warten' : 'nicht übernommen');
+    T.pruefe('M3 · Nach dem Ja öffnet „Auswirkungen“ auf dem übernommenen Vorschlag: Er ist übernommen, aber der Posten läuft nur, die Antworten fehlen noch', fen && gi >= 0 && U0.fv === 0 && U0.chipUeb === 1 && U0.uebern && U0.uebT && U0.gleich && U0.per.length > 0 && U0.per.every(s => s === 'wartet') && U0.ist.Posten === 'läuft' && U0.ist.Rechnung === 'offen', U0.per ? U0.per.length + ' Anfragen warten' : 'nicht übernommen');
     for (let i = 0; i < (U0.per ? U0.per.length : 0); i++) { await T.tu('antwort:' + gi + ':' + i + ':1', 500); await T.rechnet(LANG); }
     await T.tu('zu'); const U1 = await lies3(T);
     T.pruefe('M3 · Nach der Zusage schließt sich allein der Posten: Fahrt, Leistungsnachweis und Rechnung bleiben, wie sie sind', U1.gleich && U1.per.every(s => s === 'ja') && U1.ist.Posten === 'geregelt' && U1.ist.Fahrt === (U1.fahrten ? 'gerechnet' : 'geregelt') && U1.ist.Leistungsnachweis === 'offen' && U1.ist.Rechnung === 'offen' && U1.ist.Unterkunft === (U1.naechte ? 'offen' : 'geregelt'), U1.zeile.join(' / ') + ' (geregelt / alle / offen)');
@@ -250,7 +250,7 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M3 · Gegenprobe: Nach dem Zurücknehmen ist derselbe Weg wieder nur gerechnet, nichts ist geregelt', R0.fv === 0 && !R0.uebern && R0.nichts && R0.gleich && R0.ist.Posten === 'gerechnet' && R0.ist.Rechnung === 'offen', R0.zeile.join(' / ') + ' (geregelt / alle / offen)');
   });
 
-  // ===================== Motor 1 · Vom Ziel her =====================
+  // ===================== Motor 1 · Wochenziel =====================
   await teil('M1', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await rechne(T, 'sim:1');
     const zi = await T.js(() => (ZIELE() || []).findIndex(z => z.id === 'naechte3'));
@@ -292,7 +292,7 @@ await probe('test-09', process.argv[2], async (T) => {
       T.pruefe('M2 · Gegenprobe unter der Annahme „Fahrer fällt aus“: neu gerechnet (andere Stunden, andere Kombinationen), und jede Zahl der Tafel stimmt wieder', !!A2 && A2.an === 1 && !f2.length && (A2.zus !== A.zus || A2.s.kn !== A.s.kn) && A2.t.includes('Im Wochenplan der App waren ' + A.s.off + ' offen'), A2 ? A.s.zus + ' → ' + A2.s.zus + ' · ' + A.s.kn + ' → ' + A2.s.kn + ' Kombinationen' + (f2.length ? ' · falsch: ' + f2.join(', ') : '') : 'nicht gelesen');
       await zu(T, 'Einzeln möglich, zusammen auch?'); await T.bild('m2-gegenprobe-annahme'); }
     if (B) { await rechne(T, 'sim:3'); const B2 = await lies4(T);
-      T.pruefe('M4 · Gegenprobe unter derselben Annahme: Der beste Plan ist neu gesucht, ohne die ausgefallene Person, und der Abstand zum ersten Zugriff ist neu beziffert', !!B2 && B2.an === 1 && B2.ohneAusgefallene === true && (B2.zus !== B.zus || B2.kn !== B.kn) && B2.t.includes('Alle zusammen gesucht: ' + B2.s.zus) && (B2.naivW > 0 ? B2.t.includes('Zusammen gesucht sind es ' + B2.s.zus + ': ' + B2.s.mehr + ' mehr (' + B2.s.mehrMin + ')') : /überschneidet sich nichts/.test(B2.t)), B2 ? B.s.zus + ' → ' + B2.s.zus + ' · ' + B.kn + ' → ' + B2.kn + ' Kombinationen' : 'nicht gelesen');
+      T.pruefe('M4 · Gegenprobe unter derselben Annahme: Die Planempfehlung ist neu gesucht, ohne die ausgefallene Person, und der Abstand zum ersten Zugriff ist neu beziffert', !!B2 && B2.an === 1 && B2.ohneAusgefallene === true && (B2.zus !== B.zus || B2.kn !== B.kn) && B2.t.includes('Alle zusammen gesucht: ' + B2.s.zus) && (B2.naivW > 0 ? B2.t.includes('Zusammen gesucht sind es ' + B2.s.zus + ': ' + B2.s.mehr + ' mehr (' + B2.s.mehrMin + ')') : /überschneidet sich nichts/.test(B2.t)), B2 ? B.s.zus + ' → ' + B2.s.zus + ' · ' + B.kn + ' → ' + B2.kn + ' Kombinationen' : 'nicht gelesen');
       await zu(T, 'Baustelle für Baustelle entschieden'); await T.bild('m4-gegenprobe-annahme'); }
     // --- zurück zum Ausgangsplan, dann fällt ein Fahrzeug aus
     await rechne(T, 'anleer'); await rechne(T, 'sim:1'); const M0 = await lies1(T);
@@ -314,7 +314,7 @@ await probe('test-09', process.argv[2], async (T) => {
       // --- Gegenprobe für Motor 4: Unter dieser Annahme darf kein Weg so aussehen, als nähme er der Woche eine Schicht, die schon vorbei ist
       await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G2 = await lies40(T);
       T.pruefe('M4 · Gegenprobe unter der Annahme „Fahrzeuge fallen aus“: Jede Karte stimmt mit der neu gerechneten Woche, und kein Vorschlag nimmt ihr etwas, das er nicht berührt', !!G2 && G2.an === wagen.n && G2.n >= 1 && G2.karten.every(k => k.ok) && G2.karten.every(k => !k.nimmt && k.bau === 0), G2 ? G2.karten.filter(k => k.nimmt).length + ' von ' + G2.n + ' Wegen nehmen der Woche etwas' : 'nicht gelesen');
-      await zu(T, 'Passt zum besten Plan der Woche'); await T.bild('m4-gegenprobe-fahrzeuge');
+      await zu(T, 'Passt zur Planempfehlung der Woche'); await T.bild('m4-gegenprobe-fahrzeuge');
     }
     await rechne(T, 'anleer'); const ende = await T.js(() => AN.zahl() === 0 && AN.genommen.length === 0);
     T.pruefe('M1 · Am Ende gilt wieder der Ausgangsplan: keine Annahme, keine Übernahme', ende);

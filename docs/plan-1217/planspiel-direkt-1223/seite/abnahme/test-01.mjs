@@ -1,5 +1,5 @@
 // Abnahme 01 · Absage: Geschäftsführung, erster Fall, Simulation, „Dieser Fall“, die erste Absage ankreuzen.
-// Erwartet: Der Fall, die Woche und der beste Plan sind neu gerechnet. Die Person steht in keinem Schritt mehr. Jede Ansicht sagt, was sie zeigt.
+// Erwartet: Der Fall, die Woche und die Planempfehlung sind neu gerechnet. Die Person steht in keinem Schritt mehr. Jede Ansicht sagt, was sie zeigt.
 import { probe } from './lib.mjs';
 await probe('test-01', process.argv[2], async (T) => {
   await T.tu('profil:gf'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet();
@@ -13,8 +13,8 @@ await probe('test-01', process.argv[2], async (T) => {
   T.pruefe('Das Band der Annahmen steht in der Tafel', n.band); T.pruefe('Der alte Weg ist als weggefallen genannt', n.weg); await T.zeig('#tafelR'); await T.bild('nach-absage-fall');
   await T.tu('sim:3'); await T.rechnet();
   const b = await T.js((p) => { const w = R.woche(), k = KOMB()[0]; return { gelesen: !!(w && w.gelesen), drin: k ? k.x.wahl.filter(s => s.bes.some(q => q.p === p)).length : 0, schritte: k ? k.x.wahl.length : 0, ger: k ? k.std : 0, of: k ? k.of : 0, band: !!document.querySelector('#tafelR .anband.neu'), satz: document.querySelector('#tafelR').innerText.includes('Deine Annahmen sind eingerechnet') }; }, p);
-  T.pruefe('Der beste Plan ist neu gerechnet', b.gelesen && b.band); T.pruefe('Die Person steht in keinem Schritt des besten Plans', b.drin === 0, 'vorher in ' + vorPlan + ' Schritten, jetzt in ' + b.drin + ' von ' + b.schritte);
-  T.pruefe('Der beste Plan sagt, dass die Annahme eingerechnet ist', b.satz); await T.zeig('#tafelR'); await T.bild('nach-absage-bester-plan');
+  T.pruefe('Die Planempfehlung ist neu gerechnet', b.gelesen && b.band); T.pruefe('Die Person steht in keinem Schritt der Planempfehlung', b.drin === 0, 'vorher in ' + vorPlan + ' Schritten, jetzt in ' + b.drin + ' von ' + b.schritte);
+  T.pruefe('Die Planempfehlung sagt, dass die Annahme eingerechnet ist', b.satz); await T.zeig('#tafelR'); await T.bild('nach-absage-bester-plan');
   await T.tu('sim:2'); await T.rechnet(); T.pruefe('Die Woche ist neu gerechnet (Band „neu gerechnet“)', await T.js(() => !!document.querySelector('#tafelR .anband.neu'))); await T.zeig('#tafelR'); await T.bild('nach-absage-woche');
   await T.tu('modus:0'); T.pruefe('„Jetzt“ sagt, dass es den echten Stand zeigt', await T.hat('#tafelR .anband', 'echten Stand')); await T.zeig('#tafelR'); await T.bild('jetzt-echter-stand');
   await T.tu('modus:3'); await T.rechnet(); T.pruefe('Die Vorschau trägt das Band der Annahmen', await T.js(() => !!document.querySelector('#tafelR .anband'))); await T.zeig('#tafelR'); await T.bild('vorschau-mit-annahme');

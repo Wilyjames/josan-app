@@ -1,4 +1,4 @@
-// L12 · „Vorlieben (nur bei Gleichstand)“ in „Der beste Plan“: an der direkten Seite (PS_DIREKT), wo die App antwortet. Die Antwort hat die Form von src/modules/planspielFassung/vorlieben/vertrag.js. Erfundene Daten.
+// L12 · „Vorlieben (nur bei Gleichstand)“ in „Die Planempfehlung“: an der direkten Seite (PS_DIREKT), wo die App antwortet. Die Antwort hat die Form von src/modules/planspielFassung/vorlieben/vertrag.js. Erfundene Daten.
 import { probe, direktDa } from './lib.mjs';
 if (!direktDa) { console.log('test-37-vorlieben: braucht PS_DIREKT'); process.exit(2); }
 const gut = await probe('test-37-vorlieben', process.argv[2], async T => {

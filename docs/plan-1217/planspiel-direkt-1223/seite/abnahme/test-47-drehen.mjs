@@ -16,7 +16,7 @@ const sehen = () => p.evaluate(() => {
 const drehe = async g => { await p.setViewportSize(g); await p.waitForTimeout(1100); };
 const gleich = (x, y) => ['modus', 'motor', 'ding', 'karte', 'haus', 'fall', 'titel', 'fenster', 'text'].filter(k => x[k] !== y[k]).map(k => `${k}: ${x[k]} → ${y[k]}`);
 const LAGEN = [
-  ['Jetzt', () => { act('zu'); act('modus:0'); }], ['Vorschau', () => { act('zu'); act('modus:3'); }], ['Der beste Plan', () => { act('zu'); act('motor:3'); }], ['Autopilot', () => { act('zu'); act('motor:8'); }],
+  ['Jetzt', () => { act('zu'); act('modus:0'); }], ['Vorschau', () => { act('zu'); act('modus:3'); }], ['Die Planempfehlung', () => { act('zu'); act('motor:3'); }], ['Autopilot', () => { act('zu'); act('motor:8'); }],
   ['Gegenstand', () => { act('zu'); act('modus:0'); act('ding:0'); }], ['Haus', () => { act('zu'); act('modus:0'); act('haus:' + F().haus); }], ['Legende', () => { act('zu'); act('modus:0'); act('legende'); }],
 ];
 for (const [name, tun] of LAGEN) {

@@ -1,9 +1,22 @@
 /* ---------- RUHE, der Schalter (zwilling:ruhe_1224): Die App schickt ZUSATZ.ruhe === true mit jeder Lesung, auch mit der gemerkten. Ohne ihn bleibt die Seite genau, wie sie war ----------
    Diese Datei steht früh, weil schon Karte und Überblick fragen. Die ruhige Seite selbst: ruhe.js (Schreibtisch, JUMEAU-1) und ruhe-telefon.js (Telefon, MA-TELEFON). */
+/* ---------- Die neun Motoren: Name und was er sagt (Chef, 25.12.2026, 0:34) ----------
+   DIE EINE Liste. Band, Fenster, Tour, Verlauf und jeder Verweis lesen sie ; die Namen der App (REST.m) gelten hier nicht. Reihenfolge wie motor:0 bis motor:8. */
+const MOTN = [
+  ['Wochenziel', 'Wie viele offene Stunden diese Woche noch besetzt werden können und bis wann du entscheiden musst.'],
+  ['Machbarkeit', 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.'],
+  ['Auswirkungen', 'Welche Vorgänge im Betrieb an einem Ereignis hängen und wer als Nächstes dran ist.'],
+  ['Planempfehlung', 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.'],
+  ['Ausfallsicherheit', 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.'],
+  ['Fristenvorschau', 'Was in der nächsten Stunde, heute und in den nächsten 7, 30 und 90 Tagen fällig wird.'],
+  ['Mehrkosten', 'Was die Planempfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel.'],
+  ['Erfahrungswerte', 'Was aus früheren Zusagen, Absagen und Entscheidungen in die Vorschläge einfließt.'],
+  ['Autopilot-Freigaben', 'Was der Zwilling selbst vorbereitet hat und auf dein Ja wartet.'],
+];
+['ziel', 'geht', 'folgen', 'plan', 'halt', 'kommt', 'kosten', 'gelernt', 'selbst'].forEach((id, i) => { const m = RE.m && RE.m[id]; if (m) { m.n = MOTN[i][0]; m.macht = MOTN[i][1]; } });
 const RUHE = (() => {
   const Z = typeof ZUSATZ !== 'undefined' && ZUSATZ ? ZUSATZ : {}, an = Z.ruhe === true, T = matchMedia('(max-width:950px)');
-  const W = ['Ziel', 'Machbar', 'Folgen', 'Bester Plan', 'Belastung', 'Was kommt', 'Kosten', 'Gelernt', 'Autopilot'];
   if (an) document.documentElement.classList.add('ruhe');
-  return { an, tel: () => an && T.matches, wort: i => (an ? W[i] : ''),
+  return { an, tel: () => an && T.matches, wort: i => MOTN[i][0],
     weg: () => false /* true = dieses Schild bleibt von Weitem weg */, karte: () => 1 /* so viel größer liegt die Stadt */, oben: () => 62 /* Platz der Zahlen am Telefon */ };
 })();

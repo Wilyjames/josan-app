@@ -67,3 +67,5 @@
 #tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
 #tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
 #tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}
+/* Unter dem Namen einer Ansicht steht in einer Zeile, was sie zeigt ; eine genauere Frage darunter (motoren-vorn.js, titel) */
+.mvsatz{margin:2px 0 0;font-size:12.5px;line-height:18px;color:var(--txt2)}.mvfrage{margin:var(--a3) 0 0;color:var(--txt);font-weight:560}.mvsatz+p:not(.mvfrage){margin-top:var(--a3)}

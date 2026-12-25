@@ -14,16 +14,16 @@ if (!REST.e && REST.ng) UNGELESEN.add('verlauf');
 if ((REST.ng || []).length) {
   const N = BALD ? 'Wird gelesen.' : 'Nicht gelesen.', O = '–', D = REST, m = D.m || (D.m = {}), NAME = { f: 'faelle', sh: 'stunde', pr: 'profile', si: 'signale', ab: 'ablaeufe', ei: 'einstellen' }, leg = (k, form) => { if (D[k] == null) { D[k] = form; return UNGELESEN.add(k).add(NAME[k]); } };   /* beide Namen gelten: der des Stücks und der seines Teils in REST.ng */
   const motor = (id, name, k, form) => { const q = m[id] || (m[id] = { n: name, macht: '', wort: NGW, satz: N, um: '' }); if (q[k] == null) { q[k] = form; UNGELESEN.add('motor ' + id); } };
-  leg('f', []);
-  motor('ziel', 'Vom Ziel her rechnen', 'z', []); if (!m.ziel.w) m.ziel.w = { ma: [], va: [], x: N, hw: [], ng: [] };
-  motor('geht', 'Geht das überhaupt?', 'g', { x: N, sch: O, so: O, st: { gefordert: O, gedeckt: O, offen: O }, b: [], ng: [], we: [] });
-  motor('folgen', 'Was folgt daraus?', 'e', { n: O, v: O, a: [], l: [], li: [], w: [] });
-  motor('plan', 'Der beste Plan', 'p', { x: N, v: O, k: O, o: [], kr: { t: NGW, x: N, oh: '', fr: [], pl: [], em: '' }, en: { x: N, d: '', v: [], e: '', st: '' } });
-  motor('halt', 'Was hält die Woche aus?', 'h', { x: N, g: O, p: [], b: [], s: [[N.slice(0, -1), [['jetzt', N, null, null, [], '', '']]]], ng: [] });
-  motor('kommt', 'Was kommt auf uns zu?', 'k', { fr: [], fu: [], x: N, ue: O, seit: '', wo: O, vo: [], lw: [], h: [['1h', 'die nächste Stunde'], ['heute', 'heute'], ['7', '7 Tage'], ['30', '30 Tage'], ['90', '90 Tage']].map(([k, t]) => ({ k, t, von: '', bis: '', n: O, sch: [O, O], jo: [], li: 0, rot: [], be: [], gr: N, ve: '', pr: [] })) });
-  motor('kosten', 'Was es kostet', 'c', { x: N, w: '', lohn: '', g: { vertraege: O, kostenBekannt: O, kosten: null, unvollstaendig: O, erloes: null, ergebnis: null, defizitVermutet: O, unbekannt: O }, r: { margeGruen: O, margeOrange: O }, p: [], b: [] });
-  motor('gelernt', 'Was wir gelernt haben', 'l', { x: N, vo: O, en: O, au: O, wo: O, ge: [O, null, []], st: [], et: '', ei: [] });
-  motor('selbst', 'Was der Zwilling selbst macht', 'a', { x: N, x28: N, st: [], re: [], du: { l: NGW, n: NGW, t: N, v: O, li: [] }, be: [], lohn: 'Lohn bleibt geschlossen.' });
+  leg('f', []);   /* den Namen eines Motors setzt ruhe-grund.js (MOTN) */
+  motor('ziel', '', 'z', []); if (!m.ziel.w) m.ziel.w = { ma: [], va: [], x: N, hw: [], ng: [] };
+  motor('geht', '', 'g', { x: N, sch: O, so: O, st: { gefordert: O, gedeckt: O, offen: O }, b: [], ng: [], we: [] });
+  motor('folgen', '', 'e', { n: O, v: O, a: [], l: [], li: [], w: [] });
+  motor('plan', '', 'p', { x: N, v: O, k: O, o: [], kr: { t: NGW, x: N, oh: '', fr: [], pl: [], em: '' }, en: { x: N, d: '', v: [], e: '', st: '' } });
+  motor('halt', '', 'h', { x: N, g: O, p: [], b: [], s: [[N.slice(0, -1), [['jetzt', N, null, null, [], '', '']]]], ng: [] });
+  motor('kommt', '', 'k', { fr: [], fu: [], x: N, ue: O, seit: '', wo: O, vo: [], lw: [], h: [['1h', 'die nächste Stunde'], ['heute', 'heute'], ['7', '7 Tage'], ['30', '30 Tage'], ['90', '90 Tage']].map(([k, t]) => ({ k, t, von: '', bis: '', n: O, sch: [O, O], jo: [], li: 0, rot: [], be: [], gr: N, ve: '', pr: [] })) });
+  motor('kosten', '', 'c', { x: N, w: '', lohn: '', g: { vertraege: O, kostenBekannt: O, kosten: null, unvollstaendig: O, erloes: null, ergebnis: null, defizitVermutet: O, unbekannt: O }, r: { margeGruen: O, margeOrange: O }, p: [], b: [] });
+  motor('gelernt', '', 'l', { x: N, vo: O, en: O, au: O, wo: O, ge: [O, null, []], st: [], et: '', ei: [] });
+  motor('selbst', '', 'a', { x: N, x28: N, st: [], re: [], du: { l: NGW, n: NGW, t: N, v: O, li: [] }, be: [], lohn: 'Lohn bleibt geschlossen.' });
   const BN = [['Beauftragt', 'pm'], ['Geplant', 'el'], ['Bestätigt', 'el'], ['Durchgeführt', 'el'], ['Nachgewiesen', 'ln'], ['Freigegeben', 'lo'], ['Bilanz', 'st']];
   leg('sh', { su: { stunden: null, verloren: null, unterwegs: null }, wo: { schichten: null, stunden: null, einsaetze: null }, eng: { bahnhof: '', name: NGW, stunden: null }, b: BN.map(([n, o]) => ({ n, o, w: N, x: NGW, j: [null, null, null, null, null, NGW, null], wo: [], z: null, g: [], p: '', wf: [] })), k: [] });
   const PRO = () => ({ n: NGW, ro: N, tr: [], vt: '', z: [['Aufgaben', O, '', 's'], ['Heute', O, '', 's'], ['Diese Woche', O, '', 's']], zt: N, rk: { ziel: N, satz: N, abw: '', s: [], zi: [], zt: '', st: [], nb: '' }, ma: [], he: [], er: [O, O, O], dr: { g: O, ja: [], top: [] }, la: [O, O, O], an: [], mo: [] });
