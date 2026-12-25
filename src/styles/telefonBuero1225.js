@@ -50,7 +50,7 @@ ${W} .sec .ln-card.ln-card.ln-card.ln-card{border-radius:var(--jo-r);background:
 /* petits boutons pleins : la couleur remplit les 44 px que le doigt touche déjà */
 ${W} .btn-mini{min-height:44px;border-width:0;border-radius:var(--jo-r);background-clip:border-box;font-weight:var(--jo-fest)}
 /* le nom du matériel se lit en entier dans le tableau de la semaine ; le tableau glisse déjà */
-${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf,${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf>.inp{width:13rem;min-width:13rem;font-size:1rem}
+${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf,${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf>.inp{width:13rem;min-width:13rem;font-size:var(--fs-lg)}
 ${W} .mat-mod .kf-item-h>.fns{min-width:0}
 /* Kraftstoff : les lignes d'une demande restent des lignes ; montants, comptes et sommes sur le même fond clair */
 ${W} .kf-item .kf-lt-betraege.kf-lt-betraege.kf-lt-betraege.kf-lt-betraege{border-radius:0;background:none;box-shadow:none}
