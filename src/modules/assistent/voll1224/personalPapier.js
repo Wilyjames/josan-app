@@ -6,7 +6,7 @@
 //  Une date sans fichier n'est pas une pièce vérifiée : la carte le dit. Un résultat d'examen ne s'écrit et ne se dit jamais.
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoDay, dayDate } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
-import { txt, klein, nein, rufNeu, RUECKNAHME, sdVon, maVon, stand, nachrichten } from "../handelnBueroHilfe.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { antwortBauen } from "./rechnen.js";
+import { txt, klein, nein, rufNeu, RUECKNAHME, sdVon, maVon, stand, nachrichten, alsMuster } from "../handelnBueroHilfe.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { antwortBauen } from "./rechnen.js";
 import { kurz, namen, personenLesen, zeitraumLesen, ohneNamen } from "./personalHilfe.js"; import { antraegeLesen, UNGELESEN, weitergeben, kern } from "./personalAbwesenheit.js"; import { istBuero } from "../../../lib/einsatzbereich.js";
 
 export const PAPIER_TUER = Object.freeze({ NACHWEIS: "nachweisEintragen", AUSGABE: "psaAusgabeEintragen", BESTELLUNG: "psaBestellungAnlegen", EXCEL: "excelLaden" });
@@ -52,7 +52,7 @@ export function sachenIm(text) {
 const sachText = (l) => l.map((x) => `${x.menge} × ${x.was}`).join(", ");
 /** L'article du stock que ces mots désignent, si un seul convient (nom, puis taille). */
 export function artikelZu(was, artikel) {
-  const gr = (/Größe\s+(\S+)/u.exec(was) || [])[1], stamm = (w) => klein(w).replace(/(?:e?n|e|s)$/u, ""), w = stamm(was.replace(/\s*Größe\s+\S+/u, "").split(/\s+/u).at(-1) || ""), l = (artikel || []).filter((a) => lebt(a) && w.length >= 3 && klein(a.name).includes(w)), g = gr ? l.filter((a) => klein(a.groesse) === klein(gr) || new RegExp(`(^|\\s)${gr}(\\s|$)`, "iu").test(txt(a.name))) : l; return g.length === 1 ? g[0] : null;
+  const gr = (/Größe\s+(\S+)/u.exec(was) || [])[1], stamm = (w) => klein(w).replace(/(?:e?n|e|s)$/u, ""), w = stamm(was.replace(/\s*Größe\s+\S+/u, "").split(/\s+/u).at(-1) || ""), l = (artikel || []).filter((a) => lebt(a) && w.length >= 3 && klein(a.name).includes(w)), g = gr ? l.filter((a) => klein(a.groesse) === klein(gr) || new RegExp(`(^|\\s)${alsMuster(gr)}(\\s|$)`, "iu").test(txt(a.name))) : l; return g.length === 1 ? g[0] : null;
 }
 async function ausgabeLesen(o) {
   const { psaAusgabeAn, psaAusgabeSchreibrecht } = await import("../../verwaltung/psaAusgabe.js"); if (!psaAusgabeSchreibrecht(o.kontext.drole)) return nichtMein("Eine Ausgabe von Schutzausrüstung eintragen"); if (!psaAusgabeAn()) return { halt: "Die Ausgabe mit Unterschrift ist in der App ausgeschaltet." };
