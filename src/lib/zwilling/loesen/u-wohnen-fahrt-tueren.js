@@ -48,6 +48,11 @@ async function bedarfe(ids, W, namen = {}) {
     je.set(id, l.filter((p) => p.kw === kw).filter((p) => { const k = `${p.id}|${p.kw}`; if (vergeben.has(k)) return false; vergeben.add(k); return true; }));
   } return je;
 }
+/** Nur lesen, für den Beweis nach dem Druck (beweis-ressourcen.js) : → Map(id → [Bedarf]) | null */
+async function wohnBedarf({ dinge: ids, namen }) {
+  const W = await WF_HAUS.welt(); if (!W) return null; const R = await WF_HAUS.entscheidung(), E = R && R.liste ? L(await R.liste()).filter((e) => e && !e.zurueckgenommen && !e.ruecknahmeAm && txt(e.wahl) === "fahrt") : [];   // « fährt täglich » ist entschieden, auch ohne Bett
+  const je = await bedarfe(ids, W, namen); for (const [id, l] of je) je.set(id, l.filter((p) => !E.some((e) => txt(e.mitarbeiterId) === txt(p.maId) && gleich(e.baustelle, p.baustelle) && txt(e.von) <= (txt(p.bis) || "9999") && txt(p.von) <= (txt(e.bis) || "9999")))); return je;
+}
 const offeneIds = async (ids, namen) => { const W = await WF_HAUS.welt(); if (!W) return null; const je = await bedarfe(ids, W, namen); return ids.filter((id) => je.get(id).length); };
 /** Nach dem Druck (beweis-leser.js) : wer hat hier noch kein Bett ? → Map(id → LAGE), oder null : nicht gelesen. */
 export async function bettLage(dinge) {
@@ -131,7 +136,7 @@ async function zeile({ dinge, namen, strasse, plz, ort }, wer, wohin) {
 }
 
 export const TUEREN = {
-  wfHaeuser: haeuserWahl, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
+  wfHaeuser: haeuserWahl, wfWohnBedarf: wohnBedarf, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
   wfAufenthaltKann: aufenthaltKann, wfWohntNoch: (a, wer) => aufenthalt(a, wer, ({ u, b }) => ({ porte: "unterkunftAufenthaltBestaetigen", args: { unterkunftId: u.id, belegungId: b.id } }), (n) => `${viele(n, "Person wohnt", "Personen wohnen")} noch dort`), wfAuszug: (a, wer) => aufenthalt(a, wer, auszug(txt(a.eingabe)), () => "Auszug eingetragen"),
   wfFahrten: fahrten, wfFahrerWahl: fahrerWahl, wfFahrer: fahrerNehmen, async wfFahrtenKann({ dinge, namen }, wer) { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (!f.grund || f.offen) gut.push(id); } return gut; },
   /** Die Zeile nennt Person oder Baustelle nicht mit Nummer : sie steht im Bedarf. Geschrieben wird durch dieselben Türen (u-stamm-tueren.js). */
