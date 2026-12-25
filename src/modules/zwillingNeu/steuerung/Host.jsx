@@ -57,11 +57,11 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   // « Was wäre, wenn? » d'un autre écran demande un onglet des pages d'hier : on y va
   const [ziel] = useState(tabVerlangt), da = d !== null && !!bisher;
   useEffect(() => { if (da && ziel && unten.current) unten.current.scrollIntoView({ block: "start" }); }, [da, ziel]);
-  // Ruhe (ordre du Chef, 14:32, tranché par COORD) : les pages d'hier sont derrière « Alle weiteren Einstellungen », un clic ; ouvertes d'office si un autre écran en demande un onglet
+  // Ruhe (ordre du Chef, 14:32, tranché par COORD) : les pages d'hier sont sous un bouton qui les ferme ; elles sont OUVERTES d'office (Chef, 25.12. : rien de replié ; REGLER-100 n° 4 : « Einstellungen » en premier)
   const [vonGlocke] = useState(() => stauAbsichtNehmen());   // la cloche « Punkte gehen nicht weiter » vient d'être cliquée : les pages s'ouvrent et la carte des raisons vient sous les yeux
   // Wily hat eine Zeile dieser Seite geöffnet (« Zuletzt umgestellt », ein Bereich) : aufklappen und hinbringen, nichts einstellen
   const gelesen = d !== null && !d.fehler; useEffect(stelleAnmelden, []); useEffect(() => (gelesen ? stelleHolen() : undefined), [gelesen]);
-  const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(() => !!ziel), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
+  const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(true), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
   useEffect(() => { if (vonGlocke) setAuf(true); }, [vonGlocke]);
   // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans les pages d'hier → une ligne en haut les ouvre et y descend
   const [stauN, setStauN] = useState(null), zumStau = useRef(vonGlocke), stauDa = ruhe && stauAn();
