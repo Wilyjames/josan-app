@@ -234,3 +234,15 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Règles et lecteur ensemble, 1109 phrases du bureau, par calcul : 53 % justes tout de suite, 32 % « Meinst du … ? » avec la bonne réponse, 7 % « Meinst du … ? » sans elle, **8 % à côté** (39 % avec les règles seules, 15 % à la première vague).
 - Limite : j'ai choisi les classes à renforcer d'après les fautes sur ces 1460 phrases ; aucune phrase n'a été copiée, mais le chiffre est un peu trop beau. Celui de Z0 compte.
 - Vu, pas à moi : « bei Linus am Mittwoch bitte Arvid statt ihm » est lu à l'envers par les règles du plan (Arvid sort, Linus entre). Rien ne part sans « Ja ». Dit à S2.
+
+## 25.12. 09:01 — Lecteur entraîné, troisième vague (1802a8593bd)
+| Sur des phrases jamais apprises | Hier (1907b355c79) | Maintenant |
+|---|---|---|
+| 1460 phrases (MA-3, A5, A1) : première / trois premières | 76 % / 90 % | 78 % / 91 % |
+| Sûr à 80 %, et faux | 6 à 7 % | 6 % (57 % des phrases au lieu de 47 %) |
+| 140 phrases de Z0 mises de côté : première / trois premières | 61 % / 78 % | 64 % / 80 % |
+- Deux juges neutres ont relu les 395 « fautes » d'une version d'essai, sans savoir laquelle était attendue : 87 étaient bonnes aussi. Avec eux : 81 % sur les 1460, 75 % sur les 140.
+- La cible de COORD (85 % / 95 %) n'est pas atteinte.
+- Calculé sur 1109 phrases du bureau : là où je suis sûr à 85 % et contredis les règles, j'ai raison 154 fois, les règles 5 fois.
+- À côté, ici seulement : un grand modèle libre sert de professeur (`scripts/wily-trainiert-1225/lehrer/`). Un plus grand s'entraîne en ce moment.
+- Les 160 phrases de Z0 qui servent d'examen n'ont pas été prises, malgré la demande de COORD : elles perdraient leur valeur. J'ai pris ses 760 d'entraînement, dont un quart mis de côté.
