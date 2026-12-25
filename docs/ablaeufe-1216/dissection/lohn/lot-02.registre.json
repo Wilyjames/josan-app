@@ -86,7 +86,7 @@
    ]
   },
   "src/modules/lohn/buero.js": {
-   "lignes": 1543,
+   "lignes": 1547,
    "tranches": [
     [
      1,
@@ -162,6 +162,11 @@
      1426,
      1543,
      "vierAugenFehler (QCM B6), Schalter lohn:buero_freigabe_tueren und lohn:buero_korrektur_uhr (backendFlag), freigabeTuer, fh, Sammel-Pfad eintragenVieleRoh unter buero:monat_uebernehmen_sammel: eine Schreibung state:buero, ein Verlauf; Befund: der Sammelpfad prueft Beginn=Ende (Lohn-Entscheid G) nicht und der Verlauf-ref nennt nur den ersten MA. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1544,
+     1547,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : le calcul des heures nettes d'un jour de bureau sort de eintragen vers bueroNetto (exporté) : même formule, même jour passé à netMinutes sous lohn:algo_okt_1114 ; sert aussi à la ligne des conséquences"
     ]
    ]
   },
@@ -366,7 +371,7 @@
    ]
   },
   "src/modules/lohn/components/AzkEinstellungen.jsx": {
-   "lignes": 191,
+   "lignes": 193,
    "tranches": [
     [
      1,
@@ -377,6 +382,11 @@
      92,
      191,
      "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     192,
+     193,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ligne FolgenLohnTor « satz » sous le formulaire AZK, seulement avec le droit, réglage lisible, saisie sans faute et non vide ; un réglage fictif id probe est passé au calcul, rien n'est écrit"
     ]
    ]
   },
@@ -451,7 +461,7 @@
    ]
   },
   "src/modules/lohn/components/BueroTab.jsx": {
-   "lignes": 1045,
+   "lignes": 1049,
    "tranches": [
     [
      1,
@@ -492,6 +502,11 @@
      912,
      1045,
      "Monat pruefen und schliessen: 'Alle Eintraege validieren' ruft monatPruefen(monat, wer) OHNE Rolle (Rechtspruefung nur ueber torWache); 'Monat schliessen' gesperrt bei offenen Eintraegen, frage() mit Wort SCHLIESSEN, monatSchliessen mit Rolle. Ventilationstabelle Baustelle/Buero mit Photo-Kaskade, AZK-Chip, Fixgehalt-Abzug, Stundenkonto-Anzeige, Buero-Soll. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1046,
+     1049,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquences affichées avant condition, nouvelle entrée, suppression, réouverture et clôture d'un mois de bureau (nom, heures, somme du mois, Soll, fixe) ; les écritures et les questions restent les mêmes ; condition lue au mois affiché par konfigImMonat"
     ]
    ]
   },
@@ -536,12 +551,17 @@
    ]
   },
   "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx": {
-   "lignes": 108,
+   "lignes": 109,
    "tranches": [
     [
      1,
      108,
      "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     109,
+     109,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquence « auszahlung » dans la question de confirmation (personne, montant, mois) ; au refus, sous la clé des conséquences seulement, la phrase « geht nichts vom Lohn ab »"
     ]
    ]
   },
@@ -556,7 +576,7 @@
    ]
   },
   "src/modules/lohn/components/KlaerungTab.jsx": {
-   "lignes": 599,
+   "lignes": 600,
    "tranches": [
     [
      1,
@@ -577,11 +597,16 @@
      403,
      599,
      "Gesten je Fall: Frage an Einsatzleitung (lohnKlaerungRepository.fragen mit Sendeschluessel, Glocke an Einsatzleitung im Repository), Entscheidung festhalten (geklaert), fuer Lohn freigeben mit frage() (freigeben, entsperrt den Monatsabschluss), Fall verwerfen mit Pflichtgrund (fallVerwerfen mit Rolle), wieder oeffnen (verwerfenZuruecknehmen), Freigabe zuruecknehmen (freigabeZuruecknehmen). Alles menschlich, Stufe 3."
+    ],
+    [
+     600,
+     600,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquence « klaerung » à la clôture et à la réouverture d'un cas : nombre de cas encore ouverts du mois, null quand la liste n'est pas lue"
     ]
    ]
   },
   "src/modules/lohn/components/KonditionenGueltigAb.jsx": {
-   "lignes": 366,
+   "lignes": 367,
    "tranches": [
     [
      1,
@@ -602,6 +627,11 @@
      297,
      366,
      "Serien und Verlauf je Kondition (Status gilt/kuenftig/abgeloest, Spanne, Notiz) mit Zuruecknehmen-Knopf je Version (gesperrt im geschlossenen Monat) und Ruecknahme-Karte mit Pflichtgrund; schreibt nur ueber die Porte des Repositorys (torWache lohn)."
+    ],
+    [
+     367,
+     367,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquence « satz » pour la condition en cours de saisie, seulement avec le droit, sans faute, date permise ; virgule lue comme point ; aucun enregistrement"
     ]
    ]
   }

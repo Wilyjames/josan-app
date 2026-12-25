@@ -48,7 +48,7 @@ import {
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
-import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, echtzeitAnfang, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
+import MaterialBaustellen from "./MaterialBaustellen.jsx"; import KopfWocheMaterial from "./KopfWocheMaterial.jsx"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { kopfWocheVon, useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import { periodenKey } from "../../kraftstoff/logic.js"; import { echtzeitOrdnen, echtzeitAnfang, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -91,13 +91,14 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
       onLoad={onLoaded} onError={() => setFehler(true)} /></button>;
 }
 
+const nurKW = (l, tag, key) => (key ? l.filter((x) => tag(x) && periodenKey(tag(x), "woche") === key) : l), LEER_KW = "In dieser Woche nichts. „Alle Wochen zeigen“ zeigt den Rest.";
 export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId: openIdRoh, openEinheit=null, onOpenConsumed,
   admin = false, darfStorno = false, onPlanMengeAendern, // 04.09 (13 h) : darfStorno = darfSchreiben("material", drole) — le storno n est plus reserve a admin
   // 04.09.2026, R7 — le rôle, pour les gestes NEUFS de cet écran (la révision
   // d'une décision de Rückgabe). Le défaut « material » garde le
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
-  drole = "material", startTab = "uebersicht", eingebettet = false }) {   /* 03.11.2026 : eingebettet = im Reiter « QR-Verfolgung » des Moduls Material — dort trägt der Material-Kopf, hier keiner */
+  drole = "material", startTab = "uebersicht", eingebettet = false, week = null }) {   /* 03.11.2026 : eingebettet = im Reiter « QR-Verfolgung » des Moduls Material — dort trägt der Material-Kopf, hier keiner */
   const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const transferGrau = transferGrauAn(), transferAus = !darfIchSchreiben, transferZeigen = darfIchSchreiben || transferGrau;   /* MT-08 (R33) : sous la clé, « ⇄ Transferieren » se grise et dit pourquoi au lieu de disparaître ; AUS = l'écran d'aujourd'hui */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt(baustellenQrAn() ? "Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“" : BS_QR_AUS), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]); const lfMat = useLeseFehler(MATERIAL_KEY), mqFehler = !!mat.fehler || (!!lfMat && !inventar.length), mqLeer = keinFalscherNullAn() && (mat.gelesen === false || mqFehler);   // N4 (13.12, fix:kein_falscher_null_1213) : inventaire non lu ou en cours = aucun chiffre, l'écran le dit
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
@@ -133,8 +134,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     return `⚠ ${tt("Transfer")}: ${von} → ${clean(b && b.baustelle) || "—"}`
       + `\n${tt("Ausgabe in Prüfung")} · ${tt("Quelle")}: ${von}`;
   };
-  const offenePruefungen = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung")
-    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
+  const wf = useWochenFilter(kopfWocheVon(week)), wfKey = wf.an ? wf.kopf.key : "";   /* 25.12 (Chef) : die Woche oben, eingebettet in Material ; Salden bleiben ganz */
+  const alleP = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung").sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]), offenePruefungen = nurKW(alleP, (r) => r.createdAt, wfKey);
   // ============================================================
   //  04.09.2026, constructeur R7 — L'ONGLET NE MONTRAIT QUE CE QUI ATTEND
   //  (ronde-6-offen n°7 : « l onglet Prufung ne liste que `pruefung` […]
@@ -146,10 +147,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   //  démentir. La liste est bornée : cet onglet sert à décider, pas à
   //  archiver (le Journal, lui, garde tout).
   // ============================================================
-  const entschiedeneRueckgaben = useMemo(() => rueckgaben
+  const entschiedeneRueckgaben = useMemo(() => nurKW(rueckgaben, (r) => r.pruefTs || r.createdAt, wfKey)
     .filter((r) => r.status === "akzeptiert" || r.status === "abgelehnt")
     .sort((a, b) => String(b.pruefTs || b.createdAt).localeCompare(String(a.pruefTs || a.createdAt)))
-    .slice(0, 20), [rueckgaben]);
+    .slice(0, 20), [rueckgaben, wfKey]);
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
   // Bloc 18 : l'aperçu Echtzeit — recalculé à chaque invalidation (QR + plan).
   // n°257 : les Rückgaben en Prüfung font partie du statut réel d'une position
@@ -157,8 +158,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
     [inventar, bewegungen, weeks, rueckgaben]);
   const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(echtzeitAnfang);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
-  const echtzeitZeilen = useMemo(() => ((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
-    .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen]);
+  const echtzeitZeilen = useMemo(() => nurKW((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()), (r) => r.datum, wfKey)
+    .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen, wfKey]);
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
@@ -402,11 +403,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // lignes du journal et personne ne sait ce qui est PRÊT mais pas parti.
   const [nurGeplant, setNurGeplant] = useState(false);
   const journal = useMemo(() => {
-    const alle = [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+    const alle = nurKW([...bewegungen], (b) => b.ts, wfKey).sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
     return (nurGeplant ? alle.filter((b) => !!b.geplantFuer) : alle).slice(0, 300);
-  }, [bewegungen, nurGeplant]);
+  }, [bewegungen, nurGeplant, wfKey]);
   const geplanteAnzahl = useMemo(() => bewegungen.filter((b) => !!b.geplantFuer).length, [bewegungen]);
-  const bericht = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]);
+  const berichtAlle = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]), imBericht = wfKey ? new Set(nurKW(bewegungen, (b) => b.ts, wfKey).map((b) => clean(b.baustelle) || "—")) : null, bericht = imBericht ? berichtAlle.filter((g) => imBericht.has(g.baustelle)) : berichtAlle;   // andere Woche : die Baustellen mit Bewegung in dieser Woche, ihre Zahlen bleiben die ganzen
 
   const kategorien = useMemo(() => [...new Set(inventar.map((a) => a.kategorie).filter(Boolean))].sort(), [inventar]);
   const gruppen = useMemo(() => [...new Set(inventar.map((a) => clean(a.gruppe)).filter(Boolean))].sort(), [inventar]);
@@ -838,7 +839,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   const TABS = [
     ["uebersicht", "📊 " + tt("Übersicht")],
-    ["pruefung", "✅ " + tt("Prüfung") + (offenePruefungen.length ? " (" + offenePruefungen.length + ")" : "")],
+    ["pruefung", "✅ " + tt("Prüfung") + (alleP.length ? " (" + alleP.length + ")" : "")],
     ["vorschlaege", "🤖 " + tt("Vorschläge") + (vorschlaege.length ? " (" + vorschlaege.length + ")" : "")],
     ["bericht", "📋 " + tt("Bericht")],
     ["journal", "🕓 " + tt("Journal")],
@@ -846,15 +847,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   ];
 
   const modell = !eingebettet && enteteVueAn("matverfolgung");   // n°1058-a : AN (écran autonome) → ni scène ni ModulBereiche ; la bande porte les 3 Bereiche. Eingebettet : Material porte la bande, rien n'est annoncé.
-  useModulBandMelden("matverfolgung", modell ? { bereiche: MATQR_BEREICHE, aktiv: bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick"), onWahl: setTab, zahlReiter: { pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] } } : null);
+  useModulBandMelden("matverfolgung", modell ? { bereiche: MATQR_BEREICHE, aktiv: bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick"), onWahl: setTab, zahlReiter: { pruefen: [{ seg: "pruefung", n: alleP.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] } } : null);
   return (
-    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}>{!eingebettet && <MaterialZwillingPanel mat={mat} weeks={weeks} nurRueckgaben />}<VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && !modell && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${vorschlagZahlWort(vorschlaege.length)}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} {...(mqLeer ? { satz: tt(mqFehler ? "Inventar nicht gelesen" : "Wird geladen …"), kennzahl: { wert: "—", label: "draußen" } } : {})} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /* G4 (P100) : la somme des n, et le clic ouvre le premier seg qui a n > 0 — « prüfen » additionne deux onglets. Sous la clé AUS, `zahlReiter` n'est pas lue. */ zahlReiter={{ pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] }} /></>}{mqLeer ? <NichtGelesenZustand fehler={mqFehler} ikone="📦" anker="material-qr.nicht-gelesen" titel={tt("Material-Inventar nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — was draußen, offen oder überfällig ist, wird darum nicht gezählt.")} ladeGrund={tt("Inventar, Ausgaben und Rückgaben werden gelesen.")} onErneut={eingebettet ? null : mat.refresh} /> : <>
+    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}>{!eingebettet && <MaterialZwillingPanel mat={mat} weeks={weeks} nurRueckgaben />}<VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && !modell && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${vorschlagZahlWort(vorschlaege.length)}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} {...(mqLeer ? { satz: tt(mqFehler ? "Inventar nicht gelesen" : "Wird geladen …"), kennzahl: { wert: "—", label: "draußen" } } : {})} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: alleP.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /* G4 (P100) : la somme des n, et le clic ouvre le premier seg qui a n > 0 — « prüfen » additionne deux onglets. Sous la clé AUS, `zahlReiter` n'est pas lue. */ zahlReiter={{ pruefen: [{ seg: "pruefung", n: alleP.length }, { seg: "vorschlaege", n: vorschlaege.length }], ueberblick: [{ seg: "uebersicht", n: kz.ueberfaellig || 0 }] }} /></>}{mqLeer ? <NichtGelesenZustand fehler={mqFehler} ikone="📦" anker="material-qr.nicht-gelesen" titel={tt("Material-Inventar nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — was draußen, offen oder überfällig ist, wird darum nicht gezählt.")} ladeGrund={tt("Inventar, Ausgaben und Rückgaben werden gelesen.")} onErneut={eingebettet ? null : mat.refresh} /> : <>
       {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">⚠ <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}{(kz.verbrauchOhneAusgabe || []).length > 0 && <div className="hint" data-anker="material-verbrauch-ohne-ausgabe">ⓘ <b>{tt("Verbrauch ohne Ausgabe")}</b>: {kz.verbrauchOhneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
         <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
           <button key={k} className={tab === k ? "on" : ""} data-anker={"material.verfolgung-tab-" + k} data-gruppe={bereichVonSeg(MATQR_BEREICHE, k)} onClick={() => setTab(k)}>{l}</button>))}</div>
       </div>
 
+      {eingebettet && <><KopfWocheMaterial seg={tab} week={week} /><KopfWocheZeile filter={{ uebersicht: 1, pruefung: 1, bericht: 1, journal: 1 }[tab] ? wf : null}
+        n={tab === "uebersicht" ? echtzeitZeilen.length : tab === "pruefung" ? offenePruefungen.length : tab === "bericht" ? bericht.length : journal.length}
+        von={tab === "uebersicht" ? echtzeit.length : tab === "pruefung" ? alleP.length : tab === "bericht" ? berichtAlle.length : bewegungen.length} /></>}
       {tab === "uebersicht" && <>
         {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — die Kacheln sagen, was sie zählen
             (Artikelarten / Stück gesamt, mit Untertitel), und jede öffnet ihr Ziel. */}
@@ -864,7 +868,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               titel="Zur Liste" onOpen={() => kpiSprung(k.sprung)} />))}
         </div>
         {/* 30.10.2026 · Inhaber-Auftrag — die Hauptansicht gruppiert nach Baustelle: Ausgabe und Rückgabe Baustelle für Baustelle (MaterialBaustellen.jsx, baustellenSicht.js). */}
-        <MaterialBaustellen sprung={bstSprung} mat={mat} inventar={inventar} bewegungen={bewegungen} rueckgaben={rueckgaben} verbrauch={mat.verbrauch} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben} baustellen={baustellen} geplanteAuf={geplanteAuf} />
+        <MaterialBaustellen sprung={bstSprung} mat={mat} inventar={inventar} bewegungen={bewegungen} rueckgaben={rueckgaben} verbrauch={mat.verbrauch} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben} baustellen={baustellen} geplanteAuf={geplanteAuf} wocheVon={wf.an ? wf.kopf.montag : ""} />
 
         {/* ---------- Bloc 18 : L'APERÇU ECHTZEIT — huit colonnes ---------- */}
         <section className="sec">
@@ -1159,7 +1163,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <span className="sec-t">{tt("RÜCKGABEN PRÜFEN")} ({offenePruefungen.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Foto und Menge prüfen. Erst mit „Freigeben“ wird die Rückgabe gebucht und der Bestand überall aktualisiert.")}</div>
-            {!offenePruefungen.length ? <div className={nichtAllesGeladen(QUELLE.material) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.material) ? null : "✓ "}<span>{tt(leerSatz("Keine Rückgabe wartet auf Prüfung.", QUELLE.material))}</span></div>
+            {!offenePruefungen.length ? (alleP.length ? <div className="hint" style={{ marginTop: 8 }}>{tt(LEER_KW)}</div> : <div className={nichtAllesGeladen(QUELLE.material) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.material) ? null : "✓ "}<span>{tt(leerSatz("Keine Rückgabe wartet auf Prüfung.", QUELLE.material))}</span></div>)
               : <div className="mat-pruef-grid" style={{ marginTop: 10 }}>{offenePruefungen.map((r) => {
                 const a = artById.get(r.artikelId);
                 return <article className="kf-item orange" key={r.id}>
@@ -1257,7 +1261,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
             {!bericht.length
-              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📋</span>{tt(leerSatz("Noch keine Materialbewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📋</span>{wfKey ? tt(LEER_KW) : tt(leerSatz("Noch keine Materialbewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {bericht.map((g) => (
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
@@ -1304,7 +1308,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div><Papierkorb1224 art="journal" mat={mat} akteur={wer} toast={toast} /></div>}
             {!journal.length
-              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{tt(leerSatz("Noch keine Bewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{wfKey ? tt(LEER_KW) : tt(leerSatz("Noch keine Bewegungen erfasst.", QUELLE.material))}</div></LeerOderFehlerSchalter>
               : <div className="table-scroll tbl-karten mv-journal-wrap" data-anker="material.journal.liste"><table className="tbl mv-journal">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>

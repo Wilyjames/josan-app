@@ -9,7 +9,7 @@ import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { ding, tagDing, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
+import { ding, tagDing, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
 /** La porte de l'app ouvre ce Leistungsnachweis-là (App.jsx, `lnKey` : « semaine|Kasten|jour »). */
@@ -67,7 +67,7 @@ export const LN = {
   "ln-f2": auchImProjekt({
     titel: "Abgelehnte Leistungsnachweise", quelle: "LN-Management (Prüfung mit Grund)", braucht: ["plan", "lnMagazin"],
     leser(x) {
-      const z = wannDann(x), l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt"), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
+      const z = wannDann(x), P = x.f.person, l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt" && (!P || (txt(e.sakra) && istPerson(x, e.sakra)))), wo = `${P ? `${P}, ` : ""}${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} abgelehnt und noch nicht ersetzt.` : `${wo}: Kein Leistungsnachweis ist abgelehnt.`,
         l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: genau(e) })), { ziel: LNZ });
     },

@@ -91,7 +91,7 @@ export const MOBIL_FEIN_CSS = `
  /* 25.12.2026 (MA-TELEFON, « premium même au tél ») : im Büro am Telefon EIN Kleid. Vorher in einer Seite : Pillen, Ecken von 7 bis 18 px, Schrift 650 bis 750, Kasten im Kasten.
     Ein Radius je Knopf, ein Radius je Karte, ein weicher Schatten statt Rahmen und Schatten, kein Farbbalken links. Farben, Wörter und Plätze bleiben. */
  .shell .content:not(#_):not(#_) :is(.v2e-knopf,.zpl-knopf,.zp-aktion,.zq1b-knopf,.zq1s-knopf,.tb-knopf:not(.tb-knopf-prim),.btn-prim,.btn-ghost,.zn-knopf,.sx-alle-knopf,.jd-g,.loes-z){border-radius:var(--jo-r);font-weight:var(--jo-fest);letter-spacing:0;box-shadow:none}
- .shell .content:not(#_):not(#_) :is(.zp-karte,.v2e-karte,.zpl-karte,.zpl-held,.tb-cp-tafel,.tb-cp-liste,.tb-person-karte,.tb-funktion,.tb-kachel-reihe,.zq1b,.zq1s,.lgn-block,.jd-band){border-width:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
+ .shell .content:not(#_):not(#_) :is(.zp-karte,.v2e-karte,.zpl-karte,.zpl-held,.tb-cp-tafel,.tb-cp-liste,.tb-person-karte,.tb-funktion,.tb-kachel-reihe,.zq1b,.zq1s,.lgn-block,.jd-band){border-width:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)} html[data-hf-texte-1214] .shell .content:not(#_):not(#_) .zpl>.zcp-seite{border-width:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
  .shell .content:not(#_):not(#_) :is(.zq1b-zeile,.v2t-vk,.v2w,.zq1s){border-left-width:0}
  .shell .content:not(#_):not(#_) .v2l-zeile{box-shadow:none}
  .shell .content:not(#_):not(#_) .v2z-zeile>.v2e-vd{padding:0;border:0;background:none;font-weight:var(--jo-fest)}

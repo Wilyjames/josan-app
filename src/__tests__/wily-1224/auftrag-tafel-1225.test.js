@@ -75,6 +75,8 @@ describe("« bis » bleibt « bis »", () => {
     const u = await lies("Ich möchte Urlaub bis 30.12.2026"); expect(u.blockiert).toBe(true); expect(u.pruefungen.map((p) => p.text).join(" ")).toContain("Ab welchem Tag?"); expect(zeit(await lies("Ich möchte Urlaub bis 30.12.2026 ab 28.12.2026"))).toBe("28.12.2026 bis 30.12.2026");
   });
 });
+// A5 25.12 : « gib den lohn von gesa im dezember frei » machte die Karte für November.
+it("der gesagte Monat bleibt auf der Karte « Lohn freigeben »", () => { for (const q of ["gib den lohn von cleo dezember frei", "gib den lohn von cleo im dezember frei", "lohn cleo dezember freigeben"]) expect(tafelSatz(q, o("lohn")).satz, q).toBe("Gib die Lohnabrechnung von Cleo Musterfeld im Dezember frei"); expect(tafelSatz("gib den lohn von cleo frei", o("lohn")).satz).toBe("Gib die Lohnabrechnung von Cleo Musterfeld frei"); });
 describe("⑥ die zweite Bitte geht nicht verloren (Z0, A-COTE-161)", () => {
   it.each([
     ["fahrgemeinschaft", "enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht", ["enno fährt morgen statt piet", "Informiere die Besatzung von Enno Sandmark am 25.12.2026: Es geht um 5 los"]],

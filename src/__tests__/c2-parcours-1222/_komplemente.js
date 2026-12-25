@@ -600,6 +600,16 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
+  Object.freeze(["<FuhrparkBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} view={view}", "<FuhrparkBereich view={view}"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
+  Object.freeze(["<UnterkunftBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} mitarbeiter", "<UnterkunftBereich mitarbeiter"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
+  Object.freeze(["<FahrgemeinschaftBereich week={week} wochenWahl={(i,tun)=><WeekPicker data={data} wi={i} setWi={x=>{setWi(x);tun(x);}}/>} mitarbeiter", "<FahrgemeinschaftBereich mitarbeiter"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
+  Object.freeze(["import KopfWocheZeile from \"../modules/kraftstoff/components/KopfWocheZeile.jsx\"; import { kopfWocheVon, useWechsel } from \"../modules/kraftstoff/kopfWoche1225.js\"; ", ""]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["const kopfW=kopfWocheVon(week),kopfWM=kopfW&&kopfW.andere?kopfW.montag:\"\";const[vPer,setVPer]=useState(kopfWM?\"woche\":\"alle\");   /* 25.12 (Chef) : die Woche oben gilt auch im Verlauf */", "const[vPer,setVPer]=useState(\"alle\");"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["useState(kopfWM||ft3Heute(ft3()));useWechsel(kopfW?kopfW.key:\"\",()=>{setVPer(kopfWM?\"woche\":\"alle\");setVAnker(kopfWM||ft3Heute(ft3()));});", "useState(ft3Heute(ft3()));"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["{kopfWM&&<KopfWocheZeile filter={{kopf:kopfW,an:vPer===\"woche\"&&vAnker===kopfWM,alle:vPer===\"alle\",setAlle:(x)=>{setVPer(x?\"alle\":\"woche\");setVAnker(kopfWM);}}} n={gefiltert.length} von={verlauf.length}/>}", ""]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["<MaterialMiete mat={mat} week={week}", "<MaterialMiete mat={mat}"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["toast={toast} eingebettet week={week}", "toast={toast} eingebettet"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
+  Object.freeze(["{tt(\"Schicht wählen\")}{week?` · ${weekLabel(week)} (${schichten.length})`:\"\"}</label>", "{tt(\"Schicht wählen\")}</label>"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
   Object.freeze(["<button type=\"button\" className={seg===\"ar\"?\"on\":\"\"} data-gruppe=\"planung\" data-anker=\"mat-volet-ausgabe-rueckgabe\" title={tt(\"Rückgaben zu prüfen\")} onClick={()=>setSeg(\"ar\")}>{tt(\"Ausgabe · Rückgabe\")}{(n=>n?` (${n})`:\"\")((mat.rueckgaben||[]).filter(r=>r&&r.status===\"pruefung\").length)}</button>", ""]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
   Object.freeze(["{weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE", "{weekLabel(week)}</div>}<button type=\"button\" className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")} data-gruppe=\"planung\" aria-pressed={seg===\"ar\"} data-anker=\"mat-volet-ausgabe-rueckgabe\" onClick={()=>setSeg(seg===\"ar\"?\"woche\":\"ar\")}>⇄ {tt(\"Ausgabe · Rückgabe\")}</button>{/* K1-AUSGABE-RUECKGABE"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
   Object.freeze(["{invNach.length?` (${invNach.length})`:\"\"}</button>", "</button>"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
@@ -897,6 +907,21 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    // 25.12 (Ordre du Chef) : die gewählte Woche ändert jeden Reiter mit Datum ; bewiesen von gemeinsam/__tests__/woche-oben-module-1225
+    Object.freeze(["import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""]),
+    Object.freeze(["const MIT_WOCHE = new Set([\"entscheidung\", \"zuordnungen\", \"vertraege\"]); ", ""]),
+    Object.freeze(["week = null, wochenWahl = null, ", ""]),
+    Object.freeze(["const kopf = kopfWocheVon(week), [kwBedarf, setKwBedarf] = useState(null); ", ""]),
+    Object.freeze(["const planVon = (wochen) => {", "const planEintraege = useMemo(() => {"]),
+    Object.freeze(["for (const w of wochen || [])", "for (const w of weeks || [])"]),
+    Object.freeze(["  }; const planEintraege = useMemo(() => planVon(weeks), [weeks, mitarbeiter]), planWoche = useMemo(() => (kopf && kopf.andere ? planVon([week]) : null), [week, mitarbeiter, kopf && kopf.andere]); // eslint-disable-line react-hooks/exhaustive-deps -- 25.12 : planWoche = der Plan der gewählten Woche", "  }, [weeks, mitarbeiter]);"]),
+    Object.freeze(["{wochenWahl && MIT_WOCHE.has(seg) && <div className=\"wo-wahl no-print\">{wochenWahl}</div>}", ""]),
+    Object.freeze(["kopf={kopf} messen", "messen"]),
+    Object.freeze([" kopf={kopf} planWoche={planWoche}", ""]),
+    Object.freeze(["<UnterkunftVertraege kopf={kopf}", "<UnterkunftVertraege"]),
+    Object.freeze(["<UnterkunftBuchhaltung kopf={kopf}", "<UnterkunftBuchhaltung"]),
+    Object.freeze(["<WochenBedarfTafel kw={kwBedarf}", "<WochenBedarfTafel"]),
+    Object.freeze(["<UnterkunftBedarf onKw={setKwBedarf}", "<UnterkunftBedarf"]),
     // S2 24.12 (a72a8b86282, f61482b226f) : nicht gelesen ist nicht leer ; der Bedarf weiß, ob der Plan gelesen ist
     Object.freeze([" && !lf /* S2 24.12 : gefallen ist nicht leer, sonst räumt das Abgleichen echte Glocken weg */}", "}"]),
     Object.freeze([" planEintraege={planEintraege} weeks={weeks}", " planEintraege={planEintraege}"]),
@@ -1258,8 +1283,6 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 ]) });
 
 /** 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen » — trois passages d'App.jsx, rendus à leur état d'avant. */
-/** CSS-BUERO 25.12 (ordre du Chef, 06:58) : la phrase sous le champ de Wily, plus courte ; la phrase entière reste dans l'info-bulle. */
-export const WILY_FUSS = Object.freeze([Object.freeze(["<p className=\"ja-fuss\" title={tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}>\n        {tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "<p className=\"ja-fuss\">\n        {tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"])]);
 export const START_BILD_APP = Object.freeze([
   Object.freeze(["planung.js\"; import LadeWache from \"../components/LadeWache.jsx\"; import StartBild from \"../components/StartBild.jsx\"", "planung.js\"; import PlanSpeicherWartet from \"../components/PlanSpeicherWartet.jsx\"; import LadeWache from \"../components/LadeWache.jsx\"; import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>"]),
   Object.freeze(["  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.\n     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.\n     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */\n\n\n\nif(!loaded)return bootBild();", "  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>\n    <div className=\"boot-c\">\n      <LinienLogo farbe=\"gold\" breite={200} className=\"boot-logo\"/>\n      <div className=\"boot-mark\"><b>JOSAN</b><i>COCKPIT</i></div>\n      <div className=\"boot-bar\"><span/></div>\n      <div className=\"boot-sub\">{tt(\"wird geladen\")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>\n    </div></div>;if(!loaded)return bootBild();"]),
@@ -1276,9 +1299,11 @@ function ohneKopfWoche(pfad, quelle) {
   if (n.some((x, i) => x !== liste[i][2])) throw new Error(`NON PROUVÉ : ${pfad} : complément « semaine du haut » trouvé ${n.join(", ")} fois`);
   return liste.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle);
 }
+/** fa5eb8e7f24 (25.12.2026) : Wily weiß, welche Akte zum angemeldeten Konto gehört (« mein Team ») ; drei Aufrufe von <AssistentFrage>, sonst nichts. [heute, vorher, wie oft] ; andere Zahl : bleibt stehen, der Wächter wird rot. */
+const EIGENE_AKTE_APP = Object.freeze([["akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),", "", 2], ["akte:eigeneAkte({mitarbeiterId:account?.mitarbeiter_id,email:account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),", "", 1]].map(Object.freeze));
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   quelle = ohneKopfWoche(pfad, quelle);
-  if (/components\/AssistentFrageSpaet\.jsx$/.test(pfad)) for (const [neu, alt] of WILY_FUSS) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of EIN_EURO_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // Z2 25.12 : das jüngste zuerst

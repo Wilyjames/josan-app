@@ -96,7 +96,7 @@
    ]
   },
   "src/modules/lohn/konditionen.js": {
-   "lignes": 664,
+   "lignes": 670,
    "tranches": [
     [
      1,
@@ -132,6 +132,11 @@
      660,
      664,
      "Changement depuis le registre, relu le 25.12 (diff entier) : aufKonditionen : qui écoute apprend que les conditions appliquées ont changé ; une oreille qui tombe ne retient pas la paie ; rien n'est écrit."
+    ],
+    [
+     665,
+     670,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : stellen() isole la pose des conditions appliquées ; konditionenProbe pose une autre liste pendant un calcul synchrone puis remet ANGEWANDT dans finally, sans prévenir personne ni écrire ; konditionenAnwenden rend le même Befund qu'avant"
     ]
    ]
   },

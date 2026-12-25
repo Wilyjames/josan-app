@@ -30,6 +30,13 @@ function finden(name, namen) {
 }
 
 // ---------- Rechnungen ----------
+const ZAHLEN = { ein: 1, einen: 1, einem: 1, einer: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, acht: 8, zehn: 10, vierzehn: 14, zwanzig: 20, dreißig: 30, dreissig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, neunzig: 90 };
+/** « länger als 30 Tage (überfällig) » → { tage, wort, faellig } ; ohne Dauer null. */
+export function seitMehrAls(t) {
+  const m = /(?:^|[^\p{L}])(?:länger|älter|mehr|laenger|aelter)\s+als\s+(\d{1,3}|\p{L}+)\s+(tag|woche|monat)\p{L}*/iu.exec(t) || /(?:^|\s)(?:über|seit)\s+(\d{1,3}|\p{L}+)\s+(tag|woche|monat)\p{L}*/iu.exec(t); if (!m) return null;
+  const n = +m[1] || ZAHLEN[m[1].toLowerCase()] || 0; if (!n) return null; const k = m[2].toLowerCase(), eins = k === "woche" ? "einer Woche" : k === "monat" ? "einem Monat" : "einem Tag";
+  return { tage: n * (k === "woche" ? 7 : k === "monat" ? 30 : 1), wort: n === 1 ? eins : `${n} ${k === "woche" ? "Wochen" : k === "monat" ? "Monaten" : "Tagen"}`, faellig: /überfällig|ueberfaellig|\bfällig|im verzug/iu.test(t) };
+}
 const offen = (r) => r.stufe === "offen" || r.stufe === "ueberfaellig";
 const nachTag = (feld) => (a, b) => txt(b[feld]).localeCompare(txt(a[feld]));
 /** Kunde oder Baustelle der Frage : { name, l } ; { fehlt } wenn der Name in keiner Rechnung steht. */
@@ -99,6 +106,11 @@ function rechnungAntwort(x) {
     return satz(`${z.wort}: ${d.length ? `${zahlWort(d.length, "Rechnung ist", "Rechnungen sind")} bezahlt worden${zusammen(d)}` : "Es ist keine Zahlung eingetragen"}.`, d.map(zeile), { ziel, max: 20, grenze: geldGrenze(d, rest) });
   }
   const o = l.filter(offen).sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), spaet = o.filter((r) => r.stufe === "ueberfaellig").length, zu = l.filter((r) => !offen(r)).sort(nachTag("gestellt"));
+  const frist = seitMehrAls(`${txt(x.f.roh)} ${txt(x.f.text)}`);   // « länger als dreißig Tage überfällig », « älter als zwei Monate » : nur die, die wirklich so alt sind
+  if (frist) {
+    const ab = plusTage(x.heute, -frist.tage), feld = frist.faellig ? "faellig" : "gestellt", d = o.filter((r) => r[feld] && r[feld] < ab), ohne = o.filter((r) => !r[feld]).length, wort = frist.faellig ? `seit mehr als ${frist.wort} überfällig` : `älter als ${frist.wort}`;
+    return satz(`${wo}${d.length ? `${zahlWort(d.length, "Rechnung ist", "Rechnungen sind")} ${wort}${zusammen(d)}` : `Keine offene Rechnung ist ${wort}`}.`, (d.length ? d : o.slice(0, 3)).map(zeile), { ziel, max: 20, grenze: geldGrenze(d, ohne ? `Bei ${zahlWort(ohne, "Rechnung", "Rechnungen")} fehlt das Datum.` : "") });
+  }
   const teil = o.filter((r) => r.teil).length, grenze = geldGrenze(o, teil ? `${zahlWort(teil, "Rechnung ist", "Rechnungen sind")} zum Teil bezahlt.` : "");
   if (art === "bezahlt") return satz(!o.length ? `Ja, ${name || "alle Kunden"} ${name ? "hat" : "haben"} alles bezahlt.` : zu.length ? `Nicht alles: ${name ? `Bei ${name} ` : ""}${o.length === 1 ? "ist 1 Rechnung" : `sind ${o.length} Rechnungen`} offen, ${zu.length} bezahlt.` : `Nein, ${name ? `bei ${name} ` : ""}${o.length === 1 ? "ist 1 Rechnung" : `sind ${o.length} Rechnungen`} noch offen${spaet ? `, ${spaet} davon überfällig` : ""}.`, [...o, ...zu].map(zeile), { ziel, max: 20, grenze });
   return satz(`${wo}${o.length ? `${zahlWort(o.length, "Rechnung ist", "Rechnungen sind")} noch nicht bezahlt${spaet ? `, ${spaet} davon überfällig` : ""}` : "Keine Rechnung ist offen"}.`, o.map(zeile), { ziel, max: 20, grenze });

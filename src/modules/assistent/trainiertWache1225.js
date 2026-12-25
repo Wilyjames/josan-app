@@ -18,10 +18,12 @@ export function istFrage(roh) {
   return /\?\s*$/u.test(s) || AM_ANFANG.test(s) || (AM_ENDE.test(s) && !s.match(TUN)) || VERB_VORN.test(s) || (s.split(/\s+/u).length <= 5 && KURZ.test(s) && !s.match(TUN));
 }
 const zweiBitten = (s) => new Set([...s.toLowerCase().matchAll(TUN)].map((m) => m[0].replace(/[^\p{L}]/gu, "").slice(0, 4))).size > 1 && /[,;]|\s(?:und|un|dann|außerdem|auch)\s/iu.test(s);
+const UEBERSETZT = /übersetz|uebersetz|heißt|heisst|(?:schreib|schick|sag)/iu;
 //  Klasse → das Wort, ohne das sie nur ein Knopf ist
 const BRAUCHT = [
-  [/^(?:nachricht-senden|kom-|g:(?:team|besatzung|gruppe_schreiben|plan-senden)|ma_(?:nachricht|kollege|team_schreiben))/u, /schreib|schick|send|sag|bescheid|nachricht|info|richt|teil|meld|text|mitteil/iu],
-  [/^g:uebersetzen/u, /übersetz|uebersetz|heißt|heisst|(?:schreib|schick|sag)/iu],
+  [/^g:plan-senden/u, /schick|send|verteil|bescheid|nachricht|mitteil|(?:^|\s)(?:raus|naus|an\s+all\p{L}*)(?![\p{L}])/iu],
+  [/^(?:nachricht-senden|kom-|g:(?:team|besatzung|gruppe_schreiben)|ma_(?:nachricht|kollege|team_schreiben))/u, /schreib|schick|send|sag|bescheid|nachricht|info|richt|teil|meld|text|mitteil/iu],
+  [/^g:uebersetzen/u, UEBERSETZT],
   [/^(?:g:po_(?:kann_nicht|ersatz)|po_ersatz)/u, /ersatz|ersetz|statt|spring|vertret|ablös|anstelle|fäll\p{L}*\s.*aus|ausfall|ausgefallen|besetz|such|(?:raus|rein|weg)(?![\p{L}])|für\s+(?:ihn|sie|den|die)/iu],
   [/^g:(?:aufgabe|vorschlag-aufgabe)$/u, /aufgabe|to-?do|erledig|kümmer|zuweis|soll\s/iu],
   [/^g:meldungag|^ma_(?:problem|abweichung|anliegen|frage)/u, /meld|problem|kaputt|gefähr|fehlt|büro|frag|bitte|brauch|defekt|umgefallen|abweich|mangel|schad|ruf/iu],
@@ -36,9 +38,16 @@ const GEGENTEIL = [
   [/^Fordere\s.*zurück/u, (s) => /(?:ist|sind|hat|wurde|wieder)\s.*zurück|zurück(?:gezahlt|gegeben|gekommen|bekommen)/iu.test(s)],
   [/neue\s+(?:Schicht|Posten)|einen\s+Posten|noch\s+(?:einen|eine)\s/u, (s) => /nur\s+noch|reich(?:t|en)|genüg|weniger|zu\s+viel|kein\p{L}*\s+(?:zwei|drei|vier|fünf|\d)/iu.test(s)],
 ];
+//  Das Wort, das filtert (S1, Rejeu 25.12.) : steht es im Satz und fehlt es in der Lesart, dann hat die Lesart es verloren (« Wie viele Nachtstunden » → alle Stunden)
+const FILTER = [
+  [/nacht|nächte/iu], [/quartal/iu], [/fehl\p{L}*|(?:^|\s)(?:ohne|kein\p{L}*|nie|niemals|noch\s+nicht)(?=\s|$|[?.,!])/iu, /fehl|ohne|kein|nie|nicht|offen|unvollständig|überfällig/iu], [/geschlossen|abgeschlossen|erledigt/iu], [/doppelt/iu, /doppelt|zwei/iu], [/verlust|(?:im|ins)\s+minus/iu, /verlust|minus|gewinn|mehr\s+Kosten/iu],
+  [/vergleich|verglichen|\sgegen\s|gegenüber/iu, /vergleich|gegen|entwickelt|mehr|weniger/iu], [/teilzeit|minijob|vollzeit/iu], [/seit\s+wann/iu, /seit|wann/iu], [/letzte[ns]?\s+mal|zuletzt/iu, /letzte|zuletzt|wann/iu], [/pro\s+(?:monat|woche|tag|jahr|kopf|person|mann)|je\s+(?:monat|woche|tag|person|kunde)/iu, /pro|je|monat\s+für|woche\s+für|durchschnitt|schnitt/iu],
+  [/sprach\p{L}*|(?:polnisch|rumänisch|russisch|türkisch|arabisch|englisch|deutsch|ukrainisch)(?!\p{L})/iu, /sprach|sprich/iu], [/wochenende|samstags?|sonntags?/iu, /wochenende|samstag|sonntag/iu], [/feiertag/iu], [/meiste[nrs]?|wenigste[nrs]?|höchste[nrs]?|teuerste[nrs]?/iu, /meiste|wenigste|höchste|teuerste|am\s+\p{L}+sten|stark|größte/iu],
+];
+export const verliertFilter = (lesart, roh) => FILTER.some(([da, dort]) => da.test(roh) && !(dort || da).test(lesart));
 export function passt(x, roh) {
   const s = String(roh || ""), auftrag = x.art === "auftrag"; if (!auftrag) return "ja";
-  if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !BRAUCHT[1][1].test(s))) return "nein";
+  if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !UEBERSETZT.test(s))) return "nein";
   if (zweiBitten(s) || x.verliert || BRAUCHT.some(([k, w]) => k.test(x.id || "") && !w.test(s))) return "knopf";
   return "ja";
 }

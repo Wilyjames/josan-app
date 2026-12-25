@@ -3,7 +3,7 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { Fragment, useState } from "react"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE, LUECKE_TEXT, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { Fragment, useState } from "react"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE, LUECKE_TEXT, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository, FAHRG_PROBLEM_KEY } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -17,13 +17,13 @@ const TYP_WORT = {
   sonstiges: "Sonstiges",
 };
 
-export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur,
+export default function FgProbleme({ kopf = null, probleme: alleP = [], fahrgemeinschaften = [], toast, akteur,
   drole = "einsatzleiter", schreibRechte = null }) {
   // BUGS-947 S131-5 / S131-7 : le droit se juge avec la SURCHARGE, comme chez
   // le parent. Sans `schreibRechte`, un droit retire dans les Stammdaten
   // laissait l ecran ouvrir et rouvrir des cas.
   const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte); let geklaertIdAn = false; try { geklaertIdAn = schalterAn("fahrgemeinschaft:geklaert_id_1123") === true; } catch { geklaertIdAn = false; }   // n°606 d3-23 : AUS = la ligne sans id, comme avant
-  const offen = probleme.filter((p) => p.status === "offen"), [hier, setHier] = useState([]);   // JUMEAU-2 25.12 : im Zwilling gelöst, bleibt die Zeile bis zum Verlassen stehen, mit « Rückgängig »
+  const wf = useWochenFilter(kopf), tagVon = (p) => { const f = fahrgemeinschaften.find((x) => x.id === p.fgId); return (f && f.datum) || p.ts || p.erstelltAm || ""; }, probleme = wf.nur(alleP, tagVon); const offen = alleP.filter((p) => p.status === "offen"), [hier, setHier] = useState([]);   // JUMEAU-2 25.12 : im Zwilling gelöst, bleibt die Zeile bis zum Verlassen stehen, mit « Rückgängig »
   const geklaert = probleme.filter((p) => p.status !== "offen"); const [alleGeklaert, setAlleGeklaert] = useState(false);   /* BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable */
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
@@ -53,7 +53,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
       <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PROBLEME")} ({zahlOderStrich(offen.length, [FAHRG_PROBLEM_KEY])} {tt("offen")})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.")}</div>
+        <div className="hint">{tt("Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.")}</div><KopfWocheZeile filter={wf} n={probleme.length} von={alleP.length} />
         {/* ============================================================
             04.09.2026, ronde « formatage » — LE CAS ET SA VIE SUR UNE SEULE
             LIGNE. Le jeton de type prenait la largeur de son mot

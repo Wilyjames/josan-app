@@ -66,7 +66,6 @@ export const ALLE_TUEREN_WARUM = Object.freeze([
   ["D5.ketten.auditProbe", "ketten.probe_ziehen", "Audit-Probe vorbereiten (vier Aufgaben)", "Welche Akte geprüft wird, wählt das Qualitätsmanagement"],
   ["D5.ketten.aufnahme", "ketten.stammdaten_anlegen", "Aufnahme einer neuen Person (fuenf Aufgaben)", "Der Anfang läuft schon von selbst: eine neue Akte startet den Ablauf « Aufnahme » im Netz"],
   ["D5.ketten.baustellenende", "ketten.ln_abschliessen", "Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)", "Der Anfang läuft schon von selbst: eine archivierte Baustelle startet den Ablauf « Baustellenende » im Netz"],
-  ["D5.ketten.ersatzAbgelehnt", "ketten.ersatzAbgelehntWeiter", "Ersatz hat abgelehnt - naechster Ersatz", "Den nächsten Ersatz setzt « Ersatz über die Ersatzkette einplanen » ein"],
   ["D5.ketten.ersatzVorbereiten", "ketten.plan_ersetzen", "Ersatz vorbereiten (Abwesenheit, sechs Schritte)", "Den Ersatz setzt « Ersatz über die Ersatzkette einplanen » ein"],
   ["D5.ketten.neuerAuftrag", "ketten.baustelle_anlegen", "Neue Baustelle aus Auftrag (sechs Aufgaben)", "Der Anfang läuft schon von selbst: ein neues Projekt startet den Ablauf « Neuer Auftrag » im Netz"],
   ["D5.leitstand.ausnahmeOption", "leitstand.ausnahmeOptionWaehlen", "Ausnahme nach Stunden: Optionen vorschlagen, Wahl der Leitung als Autonomie-Verlauf melden", "Zwischen den Möglichkeiten wählt die Leitung"],

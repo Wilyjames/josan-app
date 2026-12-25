@@ -21,7 +21,7 @@
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
 import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
-import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -217,8 +217,8 @@ function Schnittstellen({ speicher }) {
 
 export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], weeks = [], mitarbeiter = [],
   baustellenAdr = {}, regeln = null, drole = "verwaltung", schreibRechte = null, akteur = "Verwaltung", toast, speicher, schmal,
-  onHaus, onNeu, onAdressen }) {
-  const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal });
+  onHaus, onNeu, onAdressen, onKw = null }) {
+  const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal }); useEffect(() => { if (onKw) onKw(nav.kw === "heute" ? null : nav.kw); }, [nav.kw]); // eslint-disable-line react-hooks/exhaustive-deps -- 25.12 : die Tafel darüber zeigt dieselbe Woche
   const lage = useMemo(() => ukBedarf({ kw: nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln }),
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });

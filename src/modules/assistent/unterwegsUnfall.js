@@ -10,13 +10,13 @@ import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLese
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
 const KEINER = /\bkeine[nr]?\s+(?:\p{L}+\s+)?(?:arbeits)?unfall\b|\b(?:niemand|keiner|nicht|nie)\b.*\bverletzt\b/iu;
-const LISTE = /\bwurden?\s+(?:da\s+|hier\s+|schon\s+)*(?:was|etwas|welche|einer|einen)\b.*\bgemeldet\b|\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
+const LISTE = /\bwurden?\s+(?:da\s+|hier\s+|schon\s+)*(?:was|etwas|welche[rsnm]?|einer|einen)\b.*\bgemeldet\b|\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
 const RAT = /^was\b.*\b(?:mach\S*|tun|tue|muss|soll\S*)\b|^wie\s+melde\S*\b/iu;
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verkehrsunfall|autounfall)\b/iu;
 
 // Z0 24.12 (examen, passage 2) : au téléphone « Kollege gefallen hier, Bein tut weh, sag schnell dem Chef » était pris pour un ordre inconnu. Un blessé passe avant tout ordre ; « Mir gefallen die Pläne » et « Ich bin krank » n'en sont pas.
 const WER = /\b(?:kolleg\p{L}*|jemand|einer|eine|mann|frau|person|mitarbeiter\p{L}*|arbeiter\p{L}*|teamleiter\p{L}*|chef|er|sie|ich|bin)\b/iu;
-const STURZ = /\b(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt|verletzt|schwerverletzt|verunglückt)\b/iu;
+const STURZ = /(?:\b|\B(?=[äöüÄÖÜ]))(?:(?:hin|runter|herunter|rein|ab|um)gefallen|gefallen|gestürzt|abgestürzt|umgekippt|zusammengebrochen|zusammengeklappt|ohnmächtig|bewusstlos|angefahren|überfahren|eingeklemmt|verletzt|schwerverletzt|verunglückt)\b/iu;
 const KOERPER = /\b(?:arm|bein|fuß|fuss|hand|finger|kopf|knie|rücken|schulter|rippe\p{L}*|nase|auge)\b.*\b(?:gebrochen|blutet|eingeklemmt|gequetscht|abgetrennt)\b|\b(?:blutet|verblutet)\b|\bstrom\s*schlag\b|\b(?:kriegt|bekommt)\s+(?:keine|kaum)\s+luft\b/iu;
 const KEIN_NOTFALL = /\b(?:mir|uns|dir|euch|ihm|ihr)\b.*\bgefallen\b|\bgefallen\s+(?:tun|mir|uns|dir)\b|\b(?:einen|den|nen)\s+gefallen\b|\b(?:krank\p{L}*|gestern|letzte\p{L}*|vorgestern|arzt|preis\p{L}*|ausgefallen)\b/iu;
 /** « Der Kollege ist verletzt » : auch ohne Sturz und ohne Körperteil (A5, 25.12. : in der App der Mitarbeiter wurde daraus nur « Problem auf der Baustelle »). */

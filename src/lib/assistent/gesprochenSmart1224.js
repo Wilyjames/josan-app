@@ -11,11 +11,12 @@ export const FACH_WORTE = Object.freeze({
   SiPla: "der Sicherungsplan. Er legt fest, wie die Arbeitsstelle gesichert wird. Im Wochenplan steht er am Tag der Baustelle.",
   Sperrpause: "die Zeit, in der das Gleis für die Arbeit gesperrt ist.",
 });
-const imGlossar = (wort) => { const w = klein(wort); return !!w && [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+const imGlossar = (wort) => { const w = klein(wort); return !!w && (/^(?:h?büp|h?buep|sas|hib|sakra|sipo)$/u.test(w) || [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w))); };
 /** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
 const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => { const n = klein(o); return n === w || n.startsWith(`${w} `) || n.split(/\s+/).includes(w); }); };   // « Musterstadt » meint « Musterstadt Gbf », wie überall bei Wily
+const OHNE_MACHBAR = ["teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "unterkunft", "fahrgemeinschaft", "qm"];
 const ABT = "(?:verwaltung|einsatzleitung|einsatzleiter|dispo|disposition|lohnbuchhaltung|lohn|lohnbüro|büro|geschäftsführung|chefin|chef|fuhrpark|materialwirtschaft|material|lager|qualitätsmanagement|qm|teamleitung|teamleiter|unterkunft|kraftstoff|fahrgemeinschaft|statistik|statistiker|projektmanager|projektmanagement|administration|ln-management)";
-export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
+export const smartSaetze = ({ B: b, Z }, B = ganz(b)) => [
   // Dossier
   B(`welche dossiers (?:sind|gibt es|haben wir|habe ich)(?: gerade| noch| schon)*( offen| aufgeschoben| erledigt| abgeschlossen)?|wie viele dossiers (?:sind|gibt es|haben wir|habe ich)(?: gerade| noch| schon)*( offen| aufgeschoben| erledigt| abgeschlossen)?`, Z("sm-f1", "$1$2")),
   B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)?(?: die| meine| alle| unsere)?( offenen| aufgeschobenen| erledigten)? dossiers`, Z("sm-f1", "$1")),
@@ -62,6 +63,11 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Z0 (V5) : alles, was abläuft ; was zu einer Baustelle offen ist ; ein Betrag ohne Namen
   B(`was läuft(?: alles| bald| demnächst)*(?: in (?:den )?(?:nächsten |kommenden )?\\d+ tagen)?(?: alles)? ab|was läuft(?: alles)? (?:bald|demnächst|in (?:den )?(?:nächsten |kommenden )?\\d+ tagen) aus`, Z("sm-f11", "")),
   [...B(`was ist(?: noch| alles| gerade)* offen (?:zu|bei|für|auf|in) (?:der baustelle )?(.+)|was (?:blockiert|bremst|behindert|stoppt|hält)(?: gerade| noch)? (?:die baustelle |auf |in |bei )?(.+?)(?: auf)?`, Z("sm-f12", "〔$1$2〕")), istOrt],
+  // S2 25.12 : « Was fehlt für Musterstadt? », « Was fehlt Max Muster noch? » meint die Baustelle und die Person, nicht die eigene Schicht (die Führung und das Projektmanagement haben dafür die Machbarkeit)
+  [...B(`was fehlt(?: uns)?(?: noch)?(?: alles)? (?:für|in|bei|auf|an) (?:der baustelle )?(.+?)(?: noch)?(?: am \\S+| heute| morgen| diese woche)?(?: noch)?`, Z("sm-f12", "〔$1〕"), OHNE_MACHBAR.filter((d) => d !== "einsatzleiter")), istOrt],
+  [...B(`was fehlt(?: uns)?(?: noch)?(?: alles)? (?:für|in|bei|an) (?:der baustelle )?(.+?)(?: noch)?(?: am \\S+| heute| morgen| diese woche)?(?: noch)?`, Z("sm-f12", "〔$1〕"), ["einsatzleiter"]), istOrt],   // « Was fehlt auf X? » : die offenen Posten im Plan
+  [...B(`was fehlt(?: noch)? (?:bei |von |für )?(.+?)(?: noch)?`, Z("pers-f3", "〔$1〕"), ["master", "chefin", "verwaltung", "qm"]), istMensch],
+  [...B(`was fehlt(?: noch)? (?:bei |von |für )?(.+?)(?: noch)?`, Z("sm-f10", "〔$1〕"), ["teamleiter", ...OHNE_MACHBAR.filter((d) => !/^(?:teamleiter|verwaltung|qm)$/.test(d)), "projektmanager"]), istMensch],
   B(`wie kommt (?:der|dieser|ein) betrag zustande|woher kommt (?:der|dieser) betrag|wie (?:ist|wurde) (?:der|dieser) betrag (?:gerechnet|berechnet)`, Z("sm-f7", "betrag")),
   // Z0 (V5), zweite Hälfte : nicht zugeordnet ; beim letzten Mal ; die Fälle der Unterkunft ohne Urteil ; ein Monat, der anders war
   B(`was ist(?: noch| alles| gerade)*(?: nicht| keiner baustelle| noch keiner baustelle) zugeordnet|was hat(?: noch)? keine (?:zuordnung|baustelle)`, Z("sm-f13", "")),

@@ -3748,6 +3748,19 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 .stuecke .loes-r:has(>.loes-p>.loes-s)>.loes-p.loes-p{margin:0 0 8px 52px}
 /* Am Telefon liegt die Suche fest oben: Springt die Tafel zur Rückfrage, bleibt ihr erstes Feld darunter zu sehen */
 @media(max-width:760px){#tafelR .loes[data-loes],#tafelR .loes-e :is(input,select,button){scroll-margin-top:96px}}
+/* CSS-BUERO und MA-TELEFON, 25.12.2026 (JUMEAU-3): Knöpfe einer Liste gleich breit, Felder über die ganze Breite, ein voller Knopf je Tafel */
+.stuecke .loes-r .loes-z{min-width:128px}
+#seite .loes-e:not(:has([name=strasse]))>label{flex:1 1 100%;min-width:0}
+#seite .loes-e:not(:has([name=strasse])) :is(input,select,.wknopf){width:100%;min-width:0;min-height:44px}
+#seite .dk .loes:has(.loes-e)~.dkeins{display:none}
+/* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
+#seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:88px}}
+/* CSS-BUERO, 25.12.2026: „Ganze Stadt“ steht schon über dem Raum ; das Ergebnis hält denselben Abstand wie der volle Knopf davor */
+#seite #tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .mini[data-do=raus]{display:none}
+#seite .dk .loes[data-loes]:has(>.fertig){margin-top:8px}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
@@ -4034,6 +4047,7 @@ input[type=date][hidden]{display:none!important}
 .dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
 .dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 @media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
+:is(.wknopf,.wliste [role=option])>span>small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
 /* ---- RUHE am Telefon (24.12.2026, Schalter zwilling:ruhe_1224): Stadt oben, ein Blatt mit drei Höhen, eine Suche ----
    Gilt nur mit html.ruhe (ruhe.js). Gegenstück: ruhe-telefon.js, blatt.js. Maße und Farben aus stil-zz0-grund.css. */
 #ruheSuche{display:none}
@@ -4126,11 +4140,11 @@ html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
 /* « erinnert, 23:12 » auf zwei Zeilen: der Text links behält seinen Platz */
 .loes-r .loes-s{white-space:normal;max-width:8ch;text-align:right}
 /* die Karte eines Falls: löst schon ein voller Knopf oben, ist der zweite Weg ein ruhiger Knopf am Ende der Karte und schwebt nicht über dem Text */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Fenster, ein voller Knopf */
 #fenster:has(.loes-ja) .paar>button:not(.neben){background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* ein Haus mit Knopf: der Weg zum nächsten Raum schwebt nicht über den Knöpfen, er steht am Ende der Karte */
-#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun){position:static}
+#rahmen #tafelR:has(.loes-ja,.dk .loes>.fertig) .tun:not(.vgtun){position:static}
 /* drei und mehr Wege: zwei nebeneinander, gleich breit und gleich hoch; bleibt einer allein, füllt er seine Reihe */
 .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px);max-width:none;padding:6px 10px;font-size:13px;line-height:18px}
 #seite .loes-haus .loes:not(.fertig) .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px)}

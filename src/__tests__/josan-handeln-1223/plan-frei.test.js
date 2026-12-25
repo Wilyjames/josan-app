@@ -29,13 +29,15 @@ it("heures en mots et fonctions", () => {
 it("ce qui n'est pas le plan reste à son geste", () => {
   for (const s of ["Wer arbeitet am Montag in Testdorf?", "Nimm Enno den Bus 6 weg", "Trag für Enno Urlaub ein, vom 28.12. bis 30.12.", "Sag Enno, er soll Montag nach Testdorf", "Setz den Stundensatz von Enno auf 18 €", "Weise Enno Sandmark eine Aufgabe zu: Montag nach Testdorf", "cleo is krank bis freitag", "Setz Enno auf die Schulung am 14. Januar", "Enno war am Montag in Testdorf", "Tausche Enno und Elif am Montag", "Plane Alba Testmann am 28.12.2026 in Testdorf BÜ ein"]) expect(f(s), s).toBe(null);
 });
-it("l'un sort, l'autre entre : deux pas, la Baustelle et la fonction viennent du plan ; les heures d'une Schicht se lisent", () => {
+it("l'un sort, l'autre entre : un ordre, ou le choix si l'autre travaille déjà ; la Baustelle et la fonction viennent du plan ; les heures d'une Schicht se lisent", () => {
   const w = { data: { stammdaten: { mitarbeiter: L }, weeks: [{ monday: "2026-12-28", blocks: [{ titles: sieben("Testdorf BÜ"), days: sieben({ uhrzeit: "06:00-14:00" }), pers: [{ perDay: sieben({ gemeldet: "Enno Sandmark", funktion: "SA" }) }] }] }] } };
   const eins = { satz: "Ersetze Enno Sandmark am 28.12.2026 durch Bruno Probst-Probe" };   // A1 25.12 : hat die neue Person dort noch keine Schicht, ist es ein Auftrag mit einem Ja
   expect(planFrei("nimm Enno Montag raus und pack Bruno dafür rein", { welt: w, jetzt })).toEqual(eins); expect(planFrei("am Montag Bruno statt Enno", { welt: w, jetzt })).toEqual(eins);
+  // S2 25.12 (fund von MA-1) : wer hinter « statt » genannt ist, geht ; steht dort ein Fürwort oder nichts, geht der zuerst Genannte
+  for (const t of ["bei Enno am Montag bitte Bruno statt ihm hinstellen", "für Enno am Montag Bruno stattdessen einsetzen", "statt Enno am Montag den Bruno einsetzen", "statt dem Enno am Montag Bruno nehmen", "am Montag Bruno anstatt Enno einsetzen"]) expect(planFrei(t, { welt: w, jetzt }), t).toEqual(eins);
   const beide = structuredClone(w); beide.data.weeks[0].blocks.push({ titles: sieben("Musterstadt Gbf"), days: sieben({ uhrzeit: "06:00-14:00" }), pers: [{ perDay: sieben({ gemeldet: "Bruno Probst-Probe", funktion: "SI" }) }] });
-  const r = planFrei("nimm Enno Montag raus und pack Bruno dafür rein", { welt: beide, jetzt }); expect(r.wahl.map((x) => x[1])).toEqual(["Nimm Enno Sandmark am 28.12.2026 aus dem Plan", "Plane Bruno Probst-Probe am 28.12.2026 in Testdorf BÜ als SA ein"]);
-  expect(planFrei("am Montag Bruno statt Enno", { welt: beide, jetzt }).wahl.map((x) => x[0])).toEqual(["Enno Sandmark herausnehmen", "Bruno Probst-Probe einsetzen"]);
+  const r = planFrei("nimm Enno Montag raus und pack Bruno dafür rein", { welt: beide, jetzt }); expect(r.wahl.map((x) => x[1])).toEqual(["Tausche Enno Sandmark und Bruno Probst-Probe am 28.12.2026", "Nimm Enno Sandmark am 28.12.2026 aus dem Plan"]);
+  expect(planFrei("am Montag Bruno statt Enno", { welt: beide, jetzt }).wahl.map((x) => x[0])).toEqual(["Die beiden tauschen", "Nur Enno Sandmark herausnehmen"]);
   expect(uhrzeitDort(w, "2026-12-28", "Testdorf BÜ")).toEqual([{ von: "06:00", bis: "14:00" }]);
   const b = { titel: "Im Plan schreiben", auftrag: { id: "plan-schreiben", schritte: [{ args: { was: "plane", person: "Enno Sandmark", ort: "Testdorf BÜ", zeit: { datum: { tag: 28, monat: 12, jahr: 2026 }, roh: "28.12.2026" } } }] }, entwurf: { zeilen: [["Person", "Enno Sandmark"]] } }; const s = (h) => `Plane Enno Sandmark am 28.12.2026 ${h} in Testdorf BÜ ein`;
   expect(kartenLuecke([s("von 22:00 bis 06:00 Uhr")], b, { welt: w, jetzt }).text).toContain("06:00 bis 14:00"); expect(kartenLuecke([s("von 6 bis 14 Uhr")], b, { welt: w, jetzt })).toBe(null);
