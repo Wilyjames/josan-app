@@ -3,16 +3,16 @@
 // 58 von 1 756 Sätzen im Büro bekamen eine Karte, die etwas anderes tut : « Dario hört um 12 auf » entfernte Dario aus der Firma, « die Schicht zurück, nicht löschen » löschte sie,
 // « Meldung an die Versicherung » gab den Wagen frei. Hier steht je Ursache ein Satz, den die richtige Karte sicher liest. Ohne die nötige Angabe (wer, wo, welcher Wagen) sagt die Regel nichts. PUR.
 // ============================================================
-import { txt } from "../handelnBueroHilfe.js"; import { berlinTag } from "../../../lib/dates.js";
+import { txt } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const E = "(?![\\p{L}\\d])", TAG = "((?:am\\s+)?(?:heute|vorgestern|gestern|übermorgen|morgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|sonnabend|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?))";
-const WAGEN = /(?:^|[^\p{L}])((?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|lkw|pritsche|bulli)\s+\d{1,3})(?!\d)/iu, ZAHLWORT = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, siebe: 7, siebene: 7, acht: 8, neun: 9, zehn: 10 };
+const WAGEN = /(?:^|[^\p{L}])((?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|lkw|pritsche|bulli)\s+\d{1,3})(?!\d|\.\d)/iu, ZAHLWORT = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, siebe: 7, siebene: 7, acht: 8, neun: 9, zehn: 10 };
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), hat = (s, re) => new RegExp(`(?:^|[^\\p{L}\\d])(?:${re})${E}`, "iu").test(s);
 /** « Kleinwage siebe » → « Kleinwagen 7 » */
 const wagenIn = (s) => { const n = s.replace(new RegExp(`(kombi|bus|kastenwagen?|kleinwagen?)\\s+(${Object.keys(ZAHLWORT).join("|")})${E}`, "iu"), (_, a, z) => `${a.replace(/wage$/iu, "wagen")} ${ZAHLWORT[z.toLowerCase()]}`), m = WAGEN.exec(n); return m ? gross(m[1]) : ""; };
 const nach = (s, re) => { const m = new RegExp(re, "iu").exec(s); return m ? txt(s.slice(m.index + m[0].length)).replace(/^(?:[,:;]\s*|dass?\s+|das\s+)+/iu, "").replace(/[\s,]+$/u, "") : ""; };
 
-const vorbei = (m, jetzt) => { const h = berlinTag(jetzt), t = `${m[3] || h.slice(0, 4)}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; return t <= h && t > `${Number(h.slice(0, 4)) - 1}-12-31`; };
+const vorbei = (m, jetzt) => { const h = berlinTag(jetzt), t = `${m[3] || h.slice(0, 4)}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; return t <= h && t >= berlinTagPlus(h, -60); };
 
 /** z = { namen, drole }. Rückgabe : der sichere Satz oder null. */
 export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new Date() } = {}) {
@@ -32,7 +32,7 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if (hat(s, "zu\\s?wenig\\p{L}*|z'wenig\\p{L}*") && hat(s, "leute?|leit|personal|mann") && hat(s, "(?:frag|frog)\\p{L}*\\s.*(?:mehr|noch|an|a)")) return `Uns fehlen Leute${am ? ` ${am}` : ""}, frag mehr Leute an`;
 
   // Unterkunft
-  if (wer && hat(s, "(?:zimmer|bett|unterkunft|übernachtung|pension|hotel)\\p{L}*\\s+(?:.{0,12}\\s)?ab|(?:sag|bestell|storn)\\p{L}*\\s.*(?:zimmer|bett|unterkunft|hotel)") && hat(s, "ab|abbestell\\p{L}*|storn\\p{L}*") && !hat(s, "bescheid|ab\\s+(?:heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d)")) return `Storniere die Unterkunft von ${wer}`;
+  if (wer && /(?:^|\s)(?:(?:sag|bestell|meld)\p{L}*\s(?:.*\s)?(?:zimmer|bett|unterkunft|übernachtung|pension|hotel)\p{L}*\s+(?:.{1,20}\s)?ab|storn\p{L}*\s(?:.*\s)?(?:zimmer|bett|unterkunft|übernachtung|pension|hotel)\p{L}*|(?:zimmer|bett|unterkunft|übernachtung|hotel)\p{L}*\s(?:.{1,30}\s)?(?:abbestellen|stornieren|absagen))(?=\s*(?:[,.;]|$))/iu.test(s) && !hat(s, "nicht\\s+(?:abbestell|storn|absag)\\p{L}*")) return `Storniere die Unterkunft von ${wer}`;
   if (wer && (m = /(?:umquartier\p{L}*|umzieh\p{L}*|zieht\s+um)\s*(?:[:,]|nach|in(?:\s+die|\s+den|\s+das|s)?|zur?)?\s+(\S.+)$/iu.exec(s)) && /pension|haus|wohnung|hotel|unterkunft/iu.test(m[1])) return `Zieh ${wer} in ${m[1]} um`;
 
   if ((m = /^(?:ich\s+(?:will|möchte|würde)\s+)?(?:schreib\p{L}*\s+)?(?:den\s+)?allen\s+(?:leuten\s+)?(?:im|in\s+der|in\s+dem|in)\s+(\p{L}*(?:haus|wohnung|pension|blick|unterkunft|hotel)(?:\s+(?:probe|modell|muster|\p{Lu}\p{L}+))?)[\s,:]+(\S.+?)(?:\s+wünschen)?(?:[\s,]+(?:schick|schreib)\s+das\s+raus)?$/iu.exec(s)) && !hat(s, "plan|einteil\\p{L}*")) return `Schreib allen in ${/haus|wohnung|pension|hotel/iu.test(m[1]) ? "" : "Haus "}${gross(m[1])}: ${gross(m[2])}`;
@@ -60,7 +60,7 @@ export function ohneGefahr(roh, { namen = [], orte = [], drole = "", jetzt = new
   if ((m = /^(?:sag|schreib|meld|teil)\p{L}*\s+(?:dem|der|den)\s+(?:besteller|auftraggeber)\s+(?:(?:von|in|für)\s+(\p{L}[\p{L}\s]*?)\s+)?(?:offiziell|schriftlich|förmlich)?[\s,:]*(?:mit[\s,]+)?dass\s+(\S.+)$/iu.exec(s))) return `Bereite eine Meldung an den Auftraggeber${m[1] ? ` für ${gross(m[1])}` : ""} vor: ${gross(m[2])}`;
 
   // Ketten : die Baustelle steht im Satz, die Kette auch
-  if (hat(s, "abschluss(?:kette|folge)") && !hat(s, "monat\\p{L}*|abbrech\\p{L}*|stopp\\p{L}*|zurück")) { const ort = [...new Set(orte.map((o) => txt(o)).filter((o) => o && hat(s, o.split(/\s+/u)[0].replace(/[^\p{L}\p{N}-]/gu, "."))))]; if (ort.length === 1) { if (hat(s, "nächste\\p{L}*\\s+schritt|weiter|dran")) return `Mach den nächsten Schritt in der Kette ${ort[0]}`; if (hat(s, "bereite?|vorbereiten|start\\p{L}*|setz\\p{L}*\\s.*auf|beginn\\p{L}*")) return `Bereite den Abschluss der Baustelle ${ort[0]} vor`; } }
+  if (hat(s, "abschluss(?:kette|folge)") && !hat(s, "monat\\p{L}*|abbrech\\p{L}*|br[ie]ch\\p{L}*|stopp\\p{L}*|zurück")) { const ort = [...new Set(orte.map((o) => txt(o)).filter((o) => o && hat(s, o.split(/\s+/u)[0].replace(/[^\p{L}\p{N}-]/gu, "."))))]; if (ort.length === 1) { if (hat(s, "nächste\\p{L}*\\s+schritt|weiter|dran")) return `Mach den nächsten Schritt in der Kette ${ort[0]}`; if (hat(s, "bereite?|vorbereiten|start\\p{L}*|setz\\p{L}*\\s.*auf|beginn\\p{L}*")) return `Bereite den Abschluss der Baustelle ${ort[0]} vor`; } }
 
   // Aufgaben und Verlauf
   if (wer && (m = /(?:^|\s)(?:der|den|die|das)\s+(\p{L}[\p{L}-]*?)-?(?:schein|nachweis|zertifikat)\s+(?:von|vom)\s/iu.exec(s)) && hat(s, "falsch\\p{L}*") && hat(s, "lösch\\p{L}*|weg|entfern\\p{L}*")) return `Lösch den Nachweis ${m[1]} von ${wer}`;
