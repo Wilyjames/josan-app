@@ -37,7 +37,7 @@ export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
   if (wen) { const w = wen[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|melde?)\\S*\\s+(?:an\\s+|dem\\s+|der\\s+)?${w}(?:\\s+bescheid)?\\s*(?:[,:]\\s*(?:dass\\s+)?|\\s+dass\\s+)(.{3,})$`, "iu").exec(s))) return `Schick ${wen[1]} eine Nachricht: ${gross(anDich(m[1].trim()))}`;
     if ((m = new RegExp(`^${w}\\s+(?:kommt\\s+(.*?)\\s*(?:später|zu\\s+spät)|verspätet\\s+sich(.*))$`, "iu").exec(s)) && String(m[1] || m[2] || "").length < 40) return AN("der Einsatzleitung", `${wen[1]} kommt ${`${String(m[1] || m[2] || "").trim()} später`.trim()}`, jetzt); }
-  { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich }); if (b) return b; }
+  { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich, bekannt: !!ich && namen.includes(ich) }); if (b) return b; }
   // Z0 25.12 : elf Sätze, auf die etwas anderes kam
   if (/\bwer\b.*\b(?:bei|mit)\s+mir\b.*\b(?:team|schicht|baustelle)\b/iu.test(s) && !/\b(?:morgen|gestern|\p{L}*tag|mittwoch)(?![\p{L}])/iu.test(s)) return "Wer ist heute in meinem Team?";
   if (/\bpause\b/iu.test(s) && /\bwie\s+lang\S*/iu.test(s) && !/\bnoch\b/iu.test(s)) return "Wie lang ist die Pause?";

@@ -9,7 +9,7 @@ const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:montag|dienstag|m
 const WANN = `(?:${TAG}|(?:nächste|diese|letzte)\\s+woche|(?:diesen|letzten|nächsten)\\s+monat)`;
 
 /** s : ohne Punkt am Ende ; wen : der volle Name, wenn der Satz einen nennt. → null · Satz · { kopf, mehr, frage, chips } */
-export function teamBau(s, { jetzt = new Date(), wen = null, ich = null } = {}) {
+export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt = false } = {}) {
   const t = s.replace(/\?$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").trim(), hat = (x) => R(x).test(t), an = (wer, was) => `Weise ${wer} eine Aufgabe zu: ${gross(was)}, bis ${anzeigeTag(berlinTag(jetzt))}`; let m; if (!t || t.length > 200 || /:\s/u.test(t)) return null;
   const frage = /\?\s*$/u.test(s), tag = ((m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t)) ? m[1].toLowerCase().replace(/^(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/u, "am ").replace(/\p{L}+tag$|mittwoch$/u, gross) : "");
   //  die Leute
@@ -17,6 +17,7 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null } = {}) 
   if (hat("^(?:wir\\s+sind\\s+|sind\\s+|die\\s+|das\\s+|mein\\s+)?(?:team|mannschaft|truppe|leute|kolonne|alle|alles)\\s+(?:ist\\s+|sind\\s+|is\\s+)?(?:heute\\s+|jetzt\\s+)?(?:komplett|vollzählig|vollständig|da|vor\\s+ort|angekommen)$") && !frage) return { kopf: "Verstanden, dein Team ist da.", frage: "Soll ich es der Einsatzleitung melden?", chips: [chip("Ja, melden", an("der Einsatzleitung", "Mein Team ist vollständig da")), chip("Wer ist eingeteilt?", "Wer ist heute in meinem Team?")] };
   if (hat("^(?:bei\\s+(?:mir|uns)\\s+)?(?:fehlt|fehlen)\\s+(?:heute\\s+)?(?:noch\\s+)?(?:einer|jemand|zwei|drei|\\d+)(?:\\s+(?:heute|mann|leute|hier))*$") && !frage) return { kopf: "Verstanden, dir fehlt jemand.", frage: "Was brauchst du?", chips: [chip("Ersatz anfragen", "Ich brauche noch einen Mann heute"), chip("Wer ist eingeteilt?", "Wer ist heute in meinem Team?")] };
   if (wen && hat("\\b(?:hat\\s+)?(?:verschlafen|verpennt)\\b")) return an("der Einsatzleitung", `${wen} hat verschlafen und kommt später`);
+  if (!wen && (m = R("^(?:der\\s+|die\\s+)?(\\p{L}{2,}(?:\\s+\\p{L}{2,})?)\\s+(?:hat\\s+)?(?:verschlafen|verpennt)$").exec(t)) && !/^(?:ich|hab\w*|er|sie|wir|bin)(?![\p{L}])/iu.test(m[1])) return an("der Einsatzleitung", `${gross(m[1])} hat verschlafen und kommt später`);
   if (wen && hat("^(?:ich\\s+|wir\\s+)?brauch\\w*\\s+(?:einen\\s+|noch\\s+)*ersatz\\s+(?:für|von)\\b")) return `Wer kann für ${wen} einspringen?`;
   if ((m = R("^(?:bitte\\s+)?(?:schickt?|gebt?|gib)\\s+(?:mir|uns)\\s+(?:bitte\\s+)?(?:noch\\s+)?(\\d{1,2}|ein\\w*|zwei|drei|vier)\\s+(?:leute|mann|männer|helfer|mehr)\\b").exec(t))) return `Ich brauche noch ${m[1]} ${/^ein/iu.test(m[1]) ? "Mann" : "Leute"} ${tag || "heute"}`;
   if (hat("^wer\\s+(?:hat|darf)\\b.*\\b(?:bagger|radlader|kran|stapler|zweiwege\\w*|motorsäge|sipo|sakra|führer)\\s*(?:schein|fahren|bedienen|ausbildung|nachweis)?$") && hat("schein|darf|nachweis|ausbildung")) return { kopf: "Nachweise und Scheine sehen Verwaltung und Geschäftsführung, nicht dieses Profil.", frage: "Soll ich dort fragen?", chips: [chip("Ja, fragen", `Frag die Verwaltung: ${gross(t)}?`)] };
@@ -38,10 +39,11 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null } = {}) 
   if (hat("^wer\\b.*\\bstunden\\b.*\\b(?:nicht|fehlen|vergessen)\\b") || hat("^(?:wessen|bei\\s+wem)\\b.*\\bstunden\\b.*\\bfehlen\\b")) return "Öffne die Stunden";
   if (hat("^(?:wir\\s+(?:haben|ham)|alle)\\b.*\\b(?:stunden?\\s+länger|länger\\s+gemacht|überstunden|von\\s+\\d{1,2}(?::\\d{2})?\\s*(?:uhr\\s*)?bis\\s+\\d{1,2})\\b") || hat("^stunden\\s+(?:von\\s+\\p{L}+|für\\s+alle|fürs\\s+team)\\s+(?:eintragen|melden)$")) return { kopf: "Seine Stunden trägt jeder in seiner App unter „Stunden“ ein. Für andere trage ich nichts ein.", frage: "Soll ich es der Einsatzleitung schreiben?", chips: [chip("Ja, schreiben", an("der Einsatzleitung", `${t}, bitte die Stunden prüfen`))] };
   //  er selbst
-  if (ich) {
+  const EIGEN = { kopf: "Deine eigenen Stunden und Schichten stehen in deiner Mitarbeiter-App. Zu diesem Konto finde ich keine Personalakte.", frage: "Soll ich die Verwaltung fragen?", chips: [chip("Ja, fragen", `Frag die Verwaltung: ${gross(t)}?`)] }, selbst = (x) => (bekannt ? x : EIGEN);
+  {
     const w = (m = R(`(?:^|\\s)(${WANN})(?![\\p{L}])`).exec(t)) ? m[1].toLowerCase().replace(/\p{L}*(?:tag|woche|monat)$/u, (x) => gross(x)) : "";
-    if (hat("^wie\\s*viele?\\s+(?:stunden|std)\\s+(?:hab\\w*|hatte)\\s+ich\\b") || hat("^meine\\s+stunden$")) return `Wie viele Stunden hat ${ich} ${w || "diesen Monat"}?`;
-    if (hat("^(?:was|wo)\\s+(?:hab\\w*|arbeite|bin|muss|soll|schaff\\w*)\\s+ich\\b") && w && !hat("\\b(?:gemacht|gearbeitet|offen|vergessen|noch|tun|erledigen)\\b")) return `Welche Schichten hat ${ich} ${w}?`;
+    if (hat("^wie\\s*viele?\\s+(?:stunden|std)\\s+(?:hab\\w*|hatte)\\s+ich\\b") || hat("^meine\\s+stunden$")) return selbst(`Wie viele Stunden hat ${ich} ${w || "diesen Monat"}?`);
+    if (hat("^(?:was|wo)\\s+(?:hab\\w*|arbeite|bin|muss|soll|schaff\\w*)\\s+ich\\b") && w && !hat("\\b(?:gemacht|gearbeitet|offen|vergessen|noch|tun|erledigen)\\b")) return selbst(`Welche Schichten hat ${ich} ${w}?`);
     if (hat("^wann\\s+(?:krieg\\w*|bekomm\\w*|kommt|gibts?|gibt\\s+es)\\b.*\\b(?:geld|lohn|gehalt)$")) return { kopf: "Deine Lohnabrechnung steht in deiner Mitarbeiter-App, im Profil.", frage: "Soll ich die Verwaltung fragen?", chips: [chip("Ja, fragen", "Frag die Verwaltung: Wann kommt mein Lohn?")] };
     if (hat("^ich\\s+komme?\\s+(?:(?:heute|morgen)\\s+)?(?:(?:\\d+|eine\\w*|zwei|halbe|ne)\\s+(?:halbe\\s+)?(?:minuten|min|stunden?)\\s+)?(?:zu\\s+spät|später)$")) return an("der Einsatzleitung", t);
   }
