@@ -838,3 +838,7 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 - Version de S2 66ccff42e23 : 76 sur 80 justes sur les questions déjà vues ; **31 sur 80 (39 %) sur des questions jamais vues**, plus dures en jours que la fois d'avant. 4 questions utiles, 36 à côté, 0 écran, 9 sans réponse. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-3-66ccff42e23.md`.
 - Lecteur de MA-1 b3b6a769c7e, 160 phrases jamais vues, éteint → allumé : bien servi 83 → 89, faux 47 → 48, dangereux 8 → 8. Oui pour le bureau avec 6cc5afc96ba, pas encore pour l'app Mitarbeiter : `wily-fehler/LESER-b3b6a769c7e.md`.
 - Mesuré au banc : monde inventé, sans IA, Chromium. Pas mesuré : production, vrai téléphone, vrai micro.
+
+## Questions de direction, quatrième passage (25.12., 20:10)
+
+- Version de S2 f5abce454f1, 80 questions jamais vues : **36 justes (45 %)**, 3 questions utiles, 34 à côté, 0 écran, 7 rien. Jours : 3 sur 20. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-4-f5abce454f1.md`.
