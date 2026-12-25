@@ -3428,6 +3428,8 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 #dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
 .do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
 .do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}
+/* Der Ort steht in seiner Zeile, Tag und Ansicht darunter: kein Punkt am Anfang einer Zeile */
+.do-wo .do-ort{flex:1 1 100%}.do-wo .do-ort+span::before{content:none}
 .do-probe{display:flex;align-items:center;gap:var(--a2,8px);padding:10px 12px;border-radius:var(--r1,8px);background:#b79cff1f;color:var(--txt,#eef4f9);font-size:14px;line-height:20px}
 .do-frise{display:grid;grid-template-columns:repeat(3,1fr);font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}
 .do-frise li{position:relative;padding-top:16px}.do-frise li::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#ffffff24;transition:background .18s}
@@ -3444,6 +3446,9 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 #seite .do-loes .loes:not(.fertig) .loes-ja{flex:1 1 100%}#seite .do-loes .loes:not(.fertig) .loes-weg{flex:1 1 auto}
 .do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
 .do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
+/* Was die App nachreicht, tritt an seinen Platz: ohne Antwort kein leerer Abstand */
+[data-re]{display:contents}.do-loes:has(.loes.fertig) .do-best{display:none}
+#seite #dossier .do-aus{margin-top:var(--a2,8px)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
 .do-band{order:-1;display:flex;align-items:center;gap:var(--a2,8px);margin:var(--a3,12px) var(--rand,24px) 0;padding:8px 8px 8px 14px;border-radius:var(--r2,12px);background:#61ebc517}.do-band p{flex:1;min-width:0;margin:0;font-size:14px;line-height:20px}.do-band small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3571,6 +3576,18 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 .loes-e:has([name=strasse])>label:has([name=plz]){grid-column:1}
 .loes-e:has([name=strasse])>label:has([name=ort]){grid-column:2/-1}
 @media(max-width:640px){.loes-e:has([name=strasse])>label:has(select),.loes-e>label:has(select)~label:has([name=strasse]){grid-column:1/-1}}
+/* nach dem Druck: eine Zeile je Artikel */
+.loes-m{display:block}
+@media(max-width:640px){
+/* « Adresse eingetragen, 02:45 » steht unter dem Text der Zeile, links ; die Zeile behält ihre ganze Breite, und kein halber grauer Grund */
+.loes-r:has(>.loes-p>.loes-s)>.zeile{flex-basis:100%}
+.loes-r:has(>.loes-p>.loes-s)>.loes-p{flex:1 1 100%;margin:0 0 var(--a2,8px) 42px}
+.loes-r .loes-p>.loes-s.loes-s{display:block;max-width:none;text-align:left}
+.loes-r>.zeile:is(:hover,:active){background:none}
+#fenster#fenster:has(.loes)>.paar:has(>button:nth-child(2):last-child){grid-template-columns:auto auto}
+#fenster#fenster:has(.loes)>.paar>button{padding-inline:12px;white-space:nowrap}
+.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr);align-items:start}.loes.fertig:has(.loes-m)>i{margin-top:6px}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:2;justify-self:start;margin-top:var(--a2,8px)}
+}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
