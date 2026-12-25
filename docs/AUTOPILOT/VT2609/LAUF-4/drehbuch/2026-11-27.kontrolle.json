@@ -1557,9 +1557,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1256)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1250",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1256",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -1627,7 +1627,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1635,7 +1635,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1258",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1264",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1645,7 +1645,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1252",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1258",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée par la même personne, la porte voit sa Zusage déjà posée et rend la pièce : ni écriture, ni ligne de Verlauf, ni second avis (l'avis a l'id fg-empfang:{id}:{wer})",
@@ -1655,7 +1655,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1262",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1268",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "empfang_bestaetigt",
@@ -1665,7 +1665,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1271",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1277",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1718,9 +1718,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1256)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1250",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1256",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -1758,7 +1758,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -1808,9 +1808,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1256)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1250",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1256",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
@@ -1829,7 +1829,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1261"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1267"
      },
      {
       "was": "état final",
@@ -1859,14 +1859,14 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1261",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1267",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1261"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1267"
      },
      "endzustand": "empfangen porte les Zusagen de m07 et de m15 : la seconde écriture relit la pièce fraîche avant d'ajouter son horodatage, rien n'est perdu"
     }
@@ -17238,9 +17238,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1295)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1301)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1295",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1301",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
@@ -17261,7 +17261,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1296"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1302"
    },
    "lesen": [
     {
@@ -17279,11 +17279,11 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1296",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1302",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1296"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1302"
     }
    ],
    "deckt": [
@@ -17317,9 +17317,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1295)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1301)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1295",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1301",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
@@ -17425,7 +17425,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17433,14 +17433,14 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1303",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1309",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Person liegt keine Zusage vor.",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:1303"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:1309"
      },
      "gelesen": "un seul retrait de Zusage : une ligne empfang_zurueckgezogen, une volée d'avis à l'équipage ; le second appel ne trouve plus de Zusage et la refuse"
     },
@@ -17448,7 +17448,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1298",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1304",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit empfangen, ne trouve plus la Zusage et refuse : aucune seconde ligne, aucun second avis",
@@ -17458,7 +17458,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1312",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1318",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "empfang_zurueckgezogen",
@@ -17535,9 +17535,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1295)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1301)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1295",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1301",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
@@ -17576,7 +17576,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17626,9 +17626,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1295)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1301)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1295",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1301",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
@@ -17644,13 +17644,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diese Person liegt keine Zusage vor.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1303",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1309",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1311"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1317"
      },
      {
       "was": "état final",
@@ -17680,16 +17680,16 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1311",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1317",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Person liegt keine Zusage vor.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1303",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1309",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1311"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1317"
      },
      "endzustand": "la Zusage est retirée une seule fois, rangée dans empfangZurueckgezogen avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de Zusage"
     }
@@ -17728,9 +17728,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1334)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1340)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1334",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1340",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -17751,7 +17751,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1335"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1341"
    },
    "lesen": [
     {
@@ -17769,11 +17769,11 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1335",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1341",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1335"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1341"
     }
    ],
    "deckt": [
@@ -17807,9 +17807,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1334)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1340)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1334",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1340",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -17915,7 +17915,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17923,7 +17923,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1338",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1344",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17933,7 +17933,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1337",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1343",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte repose le même état (Problem, empfangen sans la personne, absagen écrasé) mais ne reconnaît pas la répétition : chaque appel ajoute une ligne de Verlauf et une volée d'avis",
@@ -17943,7 +17943,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1371",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1377",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "mitfahrt_abgesagt",
@@ -18020,9 +18020,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1334)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1340)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1334",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1340",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -18061,7 +18061,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -18111,9 +18111,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1334)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1340)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1334",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1340",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
@@ -18133,7 +18133,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1370"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1376"
      },
      {
       "was": "état final",
@@ -18163,14 +18163,14 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1370",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1376",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1370"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1376"
      },
      "endzustand": "absagen porte les deux passagers (m15 et m07), statut Problem : la seconde écriture relit la pièce fraîche avant d'ajouter son absage, rien n'est perdu"
     }
@@ -24195,9 +24195,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1250)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1256)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1250",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1256",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {

@@ -51,6 +51,8 @@ export const weltRest = () => async (db) => {
 
   // ---- Kraftstoff : bezahlt für eine Schicht, in der die Person nicht steht ----
   const f = await hol("state:fuelreq", {}), a = (f.anfragen || []).find((x) => x.id === "wa-kf-cleo"), tt = (iso) => iso.slice(8, 10) + "." + iso.slice(5, 7), so = plus(MONTAG, 6), tag = `${tt(MONTAG)}-${tt(so)}.${so.slice(2, 4)}`;
+  // ein ganz normaler Beleg : lange Strecke, passender Betrag (für « Gib alle unauffälligen Belege frei »)
+  const nor = f.anfragen.find((x) => x.id === "wa-kf-alba"), nk = nor && f.transaktionen.find((x) => x.anfrageId === nor.id), nb = nk && f.belege.find((x) => x.transaktionId === nk.id), nl = p("Falk Demowski"); if (nb) { f.anfragen.push({ ...nor, id: "wa-kf-falk", clientRequestId: "wa-kf-falk", maId: nl.id, name: nl.name, maName: nl.name, kmEinfach: 120, kmBerechnet: 240, betragVorschlag: 20, besonderheit: false, besonderheitGrund: "", createdAt: vor(30) }); f.transaktionen.push({ ...nk, id: "wa-kt-falk", anfrageId: "wa-kf-falk", gesendetAm: vor(29) }); f.belege.push({ ...nb, id: "wa-kb-falk", transaktionId: "wa-kt-falk", maId: nl.id, maName: nl.name, belegBetrag: 20, ocrBetrag: 20, createdAt: vor(26) }); await setz("state:fuelreq", f); }
   if (a) { a.schichtId = `${tag}_3_1_0`; await setz("state:fuelreq", f); } else fehler.push("Kraftstoff ohne Anfrage");
 
   // ---- Unterkunft : ein laufender Vertrag mit einem Schlüssel, eine offene Miete ----

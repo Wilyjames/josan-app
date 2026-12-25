@@ -67,6 +67,8 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   const S0 = vor0.S0 || schichtenLesen(alt.welt, { geplant });
   const weltDanach = fahrerSetzen(stoerungAnwenden(A.welt, A.stoerung), stand1);
   const S1 = schichtenLesen(weltDanach, { geplant });
+  // la règle de la maison vaut aussi pour l'auto : une Schicht déjà partie finit avec lui, TÜV ou panne valent pour les suivantes (25.12.2026, beweis-wirkung.mjs)
+  if (Number.isInteger(E.jetzt)) for (const [id, s] of S1) if (s.segment.von < jetzt && !vorbei(s) && S0.has(id) && [...s.gruende, ...S0.get(id).gruende].every((g) => g.bedingung === "fahrzeug")) S1.set(id, S0.get(id));
   // ce que la personne laisse : les places perdues par l'événement
   const nochDa = new Set(liste(weltDanach.personal.zuteilungen).map((z) => `${z.engagementId}|${z.ressourceId}|${z.rolle}`));
   const verloren = liste(alt.welt.personal.zuteilungen).filter((z) => !A.weg.has(z.engagementId) && (!nochDa.has(`${z.engagementId}|${z.ressourceId}|${z.rolle}`)
@@ -83,8 +85,9 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // sinon deux écrans donnent deux plans pour la même semaine (l'un avec les véhicules qui ne servent plus, l'autre sans).
   const ganz = opt.umfang === "alle" || A.auchOffene;
   if (ganz) {
-    const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
-    if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
+    // seulement pour les heures où il manque : un TÜV qui finit jeudi ne retire pas le véhicule lundi (25.12.2026, beweis-zufall.mjs)
+    const kaputt = [...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen)).map((id) => ({ id, von: s.segment.von, bis: s.segment.bis })));
+    if (kaputt.length) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
   for (const x of fahrerTausch) verloren.push(...liste(alt.welt.personal.zuteilungen).filter((z) => z.engagementId === x.engagementId && z.ressourceId === x.personId));
   // un nom que deux personnes portent travaille à ce moment-là : aucune des deux n'est proposée, repos compris
