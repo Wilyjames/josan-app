@@ -15138,9 +15138,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id d'une ligne Büro de m01 datée du 27.11>",
     "stunden": 3.5,
@@ -15169,7 +15169,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:419",
+     "zeile": "src/modules/lohn/buero.js:417",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist geschlossen.",
@@ -15277,9 +15277,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
@@ -15350,9 +15350,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Geschäftsführung"
@@ -15416,9 +15416,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Lohnbuchhaltung",
@@ -15445,7 +15445,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:717",
+     "zeile": "src/modules/lohn/buero.js:715",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
@@ -15483,9 +15483,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id d'une ligne Büro de m01 datée du 27.11>",
     "akteur": "Geschäftsführung"
@@ -15511,7 +15511,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:494",
+     "zeile": "src/modules/lohn/buero.js:492",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist geschlossen.",
@@ -16445,7 +16445,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1193 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -16660,7 +16660,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1607 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -22456,9 +22456,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Lohnbuchhaltung",
@@ -22524,9 +22524,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 datée du 27.11>",
     "akteur": "Lohnbuchhaltung",
@@ -22592,9 +22592,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai : réouverture de novembre avant sa clôture",
@@ -22622,7 +22622,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:843",
+     "zeile": "src/modules/lohn/buero.js:841",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
@@ -22660,9 +22660,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id d'une ligne Büro validée de m01 datée du 27.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -23328,7 +23328,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -23743,7 +23743,7 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    }
   },
   {
@@ -26362,9 +26362,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 datée du 27.11, jetée avant la clôture>",
     "akteur": "Lohnbuchhaltung",
@@ -27035,7 +27035,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
