@@ -61,7 +61,7 @@ export const UEBERBLICK = {
       const grenze = `${nicht.length ? `Nicht gelesen: ${nicht.join(", ")}. Das zähle ich nicht als bereit. ` : ""}Fahrzeuge und Unterkunft prüfe ich hier nicht.`, orte = einmal([...S.map((e) => e.baustelle), ...offen.map((p) => p.baustelle)]).length;
       const wie = `${zahlWort(S.length, "Schicht", "Schichten")} auf ${zahlWort(orte, "Baustelle", "Baustellen")}`;
       if (!T.length) return satz(`${z.wort}${ortWort(x)}: ${nicht.length ? "Bis jetzt sehe ich nichts, was fehlt" : "Ja, alles ist bereit"}, ${wie}.`, [], { ziel: PLAN, grenze });
-      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([, l]) => l), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
+      return satz(`${z.wort}${ortWort(x)}: Nein, noch nicht alles. ${T.map(([k]) => k).join(", ")}.`, T.flatMap(([k, l]) => (l.length > 4 && T.length > 1 ? [...l.slice(0, 3), { text: `… und ${l.length - 3} weitere: ${k}`, ziel: PLAN }] : l)), { ziel: PLAN, max: 30, grenze: `Geprüft: ${wie}. ${grenze}` });
     },
   },
   "plan-f29": {
