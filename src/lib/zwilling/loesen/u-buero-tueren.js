@@ -84,7 +84,7 @@ async function rechtGeben({ dinge }, wer, H) {
   if (!darfRechteAendern(wer.drole)) {   // Rechte ändert nur der Administrator (Inhaber, 27.10.2026): die Geschäftsführung gibt es ihm als Aufgabe
     const warum = (id) => { const d = rechtDing(id); return !d || !rolle(d) ? "Das Konto ist nicht gelesen." : R.rollenMitRecht(d.recht).includes(rolle(d)) ? HAT : ""; }, nicht = L(dinge).map((id) => [id, warum(id)]).filter(([, g]) => g), gut = L(dinge).filter((id) => !warum(id)); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts geändert.", zurueck: null };
     const l = [...new Set(gut.map((id) => satz(rechtDing(id))))], a = await aufgabeGeben(H, { an: "master", titel: `Recht geben: ${kurzL(l, 2)}`, beschreibung: l.join("\n") }, wer);
-    return { ...fertig({ getan: gut, nicht }, "Aufgabe an den Administrator", wer, { namen: l, zurueck: a && a.id ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ id: a.id, dinge: gut }] } } : null }) };
+    return { worte: Object.fromEntries(gut.map((id) => [id, "An den Administrator übergeben"])), ...fertig({ getan: gut, nicht }, "Aufgabe an den Administrator", wer, { namen: l, zurueck: a && a.id ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ id: a.id, dinge: gut }] } } : null }) };
   }
   const neu = new Map(), namen = [];
   const r = await einzeln(dinge, async (id) => {
