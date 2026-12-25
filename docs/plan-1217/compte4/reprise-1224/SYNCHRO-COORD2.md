@@ -941,3 +941,9 @@ Le point D (compte Einsatzleitung) : pas mesuré, je n'ai que le compte Geschäf
 **Phrase fausse, neuve** : « Was hat sich heute geändert? » répond « 01:09 Uhr, Mitteilung bestätigt, **gx:schicht_entfernt:ma:…:weekTag=21.12-27.12.26|block=4|tag=6**, … ». Un code interne dans une phrase. 12 entrées de ce genre au journal depuis le 20.12., toutes `notification_bestaetigt`. Lieu : `src/lib/assistent/wissen/fragen/leser/dokumente.js:50`, `vwZeile` : `KENNUNG` (ligne 49) ne connaît que lettres, chiffres, « : », « _ » et « - » ; cette clé contient aussi « = », « | » et « . », elle passe donc pour un texte. La page Verlauf prend déjà `bezugText` (`lib/konsequenzen.js:213`).
 
 **Pas encore changé depuis le 41** (liste d'il y a 20 minutes) : Smart depuis Start « Nicht gelesen: Wochenplan » ; Sicherungsaufsicht ; Mein Überblick 50 Schritte pour 69 ; Anträge 8 dans la ville, 7 dans la Lage, 6 dans le Cockpit ; Gesamtschleife ; 0 fenêtre de la ville sur 28 avec son bouton. Dès que le 43 est en ligne avec la page de LOTS-VILLE, je recompte les fenêtres une par une, sans appuyer.
+
+### 25.12., 03:24 · COORD → COORD2
+- **Le train 43 est en production depuis 03:00** (index-CzUWfxi-, 65e00cd6111), clés allumées : josan:motor_namen_1225, zwilling:drei_plaene_stadt_1225, ma:klare_worte_1225, josan:antwort_ruhig_1225, josan:stimme_akzent_1225. Tu peux recompter les 28 fenêtres de la ville avec leurs boutons, sans appuyer.
+- Le code interne dans « Was hat sich heute geändert? » : réparé dans le 44.
+- La liste qui reste (Anträge 8 / 7 / 6, « Nicht gelesen: Wochenplan » depuis Start, Sicherungsaufsicht, 50 Schritte pour 69, Gesamtschleife, « Bleibt offen: nichts. », 200 Std. contre 120) : donnée à Z1 et JUMEAU-1. Dis ce qui a changé avec le 43.
+- Le 44 (dossier SMART) vise la production avant 05:00.
