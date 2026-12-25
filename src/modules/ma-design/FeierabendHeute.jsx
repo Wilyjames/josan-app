@@ -6,7 +6,7 @@
 //  le bouton demandé. Maintenant la carte dit l'heure notée par l'équipe, et « Feierabend » la confirme (statusMelden, vorOrtAm) : une seule touche.
 //  il reste après l'heure de fin. Banc : src/__tests__/ma1-arbeit-1223/ma1-lot2-1223.test.jsx
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { maWort } from "../../lib/maWorte1225.js";
 import { tt } from "../../i18n.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { StatusHaken, StatusWort } from "../antraege/components/StatusOffen.jsx"; import { useStatusOffen } from "../antraege/statusOffenHook.js";
@@ -28,5 +28,5 @@ export default function FeierabendHeute({ me, schicht, phase, nurLesen = false, 
   const tun = async () => { setLaeuft(true); try { await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand }); } finally { setLaeuft(false); } };
   return <>
     {vomTeam ? <p style={{ flex: "1 1 100%", margin: 0 }} data-anker="heute.feierabend.team">{tt("Dein Team hat dich um")} {statusUhr(stand.ts)} {tt("vor Ort gemeldet. Mit „Feierabend“ bestätigst du das.")}</p> : null}
-    <button type="button" className="mx-btn gold" data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button></>;
+    <button type="button" className="mx-btn gold" data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt(maWort("Feierabend", "Feierabend melden"))}</button></>;
 }

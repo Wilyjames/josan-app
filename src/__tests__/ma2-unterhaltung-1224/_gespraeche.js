@@ -102,7 +102,7 @@ export const GESPRAECHE = [
     ["schick das Anna Musterfrau", /An Anna Musterfrau Text Donnerstag, 17\.12\.2026 auf Tunnel Probe/]]],
   ["Nicht verstanden: der Faden bleibt", {}, [
     ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /Gleis Beispiel/],
-    ["blub blab", /in der App nichts gefunden|nicht verstanden/],
+    ["blub blab", /kenne ich nicht|in der App nichts gefunden|nicht verstanden/],
     ["und am Freitag?", /18\.12\.2026 auf Gleis Beispiel/],
     ["Schick Max Muster eine Nachricht: Bitte ruf im Büro an.", /An Max Muster Text Bitte ruf im Büro an/],
     ["und am Donnerstag?", /17\.12\.2026 auf Gleis Beispiel/]]],

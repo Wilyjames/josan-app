@@ -23,7 +23,7 @@ import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBuer
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
 import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js";
-import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere } from "./voll1224/planOrdres.js";
+import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere, werFreiFrage } from "./voll1224/planOrdres.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
@@ -216,11 +216,11 @@ function planHand(s, welt) {
 }
 const planFremd = (titel, satz) => ({ titel, fehlt: [], lesart: { roh: satz }, buero: { id: "plan-fremd", satz, unklar: null, fremd: true }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
   auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: titel }], vorschau: [titel, VERLAUF] } });
-const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
+const planWas = (s) => (/\bleistungszeitr[aä]um/iu.test(s) ? null : (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null);
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
-export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || (!!planWas(txt(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
+export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || ((!!planWas(txt(roh)) || werFreiFrage(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([

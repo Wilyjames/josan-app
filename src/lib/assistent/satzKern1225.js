@@ -8,10 +8,9 @@
 //   · « Anzahl der … », « Liste aller … », « Datum der letzten … » werden die Frage, die sie sind.
 //  Ein Auftrag kommt nie hierher. Bleibt nichts übrig, bleibt der Satz.
 // ============================================================
-import { normalisieren, monatVon } from "./lesehilfe.js";
+import { monatVon } from "./lesehilfe.js";
 import { phraseLesen, sachWort } from "./themaWahl1224.js";
 
-const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const FORM = "(?:kurze |aktuelle[rs]? |genaue |voraussichtliche[rs]? |letzte[rs]? )*(?:liste|übersicht|auflistung|aufstellung|name[n]?|anzahl|summe|datum|uhrzeit|betrag|restbetrag|ja oder nein|vergleich|rangliste|tabelle|bestand|status|enddatum|stand|baustelle|ort|zahl|höhe|gesamtsumme|resturlaub|urlaubstag|unterkunft|fahrer|kennzeichen|die neueste|bis wann|mein kontakt|nach)\\b";
 const NACH_FRAGE = new RegExp(`\\?\\s*\\(?\\s*${FORM}[^?]*$`, "iu");
 const BEHALTEN = /\b[ap]-?\d{3,6}\b|\b[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
