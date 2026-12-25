@@ -1075,7 +1075,7 @@
   },
   {
    "id": "planspiel.fristen",
-   "beleg": "src/modules/planspiel1215/gesten/fristen.js:74",
+   "beleg": "src/modules/planspiel1215/gesten/fristen.js:73",
    "schreibt": "RPC zwilling_frist_setzen",
    "profil": "master/chefin mit reglerRegeln",
    "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"
@@ -1089,7 +1089,7 @@
   },
   {
    "id": "planspiel.soll",
-   "beleg": "src/modules/planspiel1215/gesten/soll.js:181",
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:180",
    "schreibt": "RPC zwilling_leitstand_soll_setzen",
    "profil": "master/chefin mit sollRegeln",
    "rechtZeile": "src/modules/planspiel1215/gesten/rechte.js:18"

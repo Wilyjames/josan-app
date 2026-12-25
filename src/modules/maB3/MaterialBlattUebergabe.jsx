@@ -10,7 +10,7 @@
 //  Règles : materialUebergabe.js. Bancs : src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx,
 //  scripts/fix-tank/material-uebergabe.cjs (navigateur).
 // ============================================================
-import { wortOderWartet, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { useRef, useState } from "react";
+import { artikelNameOder } from "../material/materialName.js"; import { wortOderWartet, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
@@ -42,7 +42,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const einheit = (artikel && artikel.einheit) || null; const stk = stueckEinheit(einheit);   /* AUDIT2-1113 A2-ma-21 */ const max = teilMax(menge, draussen, einheit);
   const n = teilMenge(erhalten);
   const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel, einheit });
-  const name = (artikel && artikel.name) || (b && b.artikelId) || "";
+  const name = artikelNameOder(artikel, b && b.artikelId);
 
   const fotoWaehlen = async (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;

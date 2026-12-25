@@ -8,7 +8,7 @@ import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState }
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx"; import UebergabeNichtGezaehlt from "../material/components/UebergabeNichtGezaehlt.jsx";   // MA-3 23.12 : nicht geladen ≠ 0 ; MA-TELEFON 23.12
-import { kartenPuces } from "../material/maKartenPuces.js";
+import { artikelNameOder, mengeOder } from "../material/materialName.js"; import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
 import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben, NICHT_GESENDET_WORT } from "../material/rueckgabeTuer.js";
@@ -184,7 +184,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                   <span className="mx-tx">
                     <b>
-                      {(a ? a.name : b.artikelId) + " · " + draussen + " " + ((a && a.einheit) || "Stück")}
+                      {artikelNameOder(a, b.artikelId) + " · " + draussen + " " + ((a && a.einheit) || "Stück")}
                     </b>
                     <small>
                       {(b.baustelle || "—") + " · Vom Lager übermittelt" + (b.wer ? ": " + b.wer : "")}
@@ -347,7 +347,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                   <span className="mx-tx">
                     <b>
-                      {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
+                      {artikelNameOder(a, x.artikelId) + " · " + mengeOder(x.menge, a && a.einheit)}
                     </b>
                     <small>
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
