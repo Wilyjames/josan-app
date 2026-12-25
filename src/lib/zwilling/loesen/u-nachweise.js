@@ -40,7 +40,7 @@ export const LOESUNGEN = Object.freeze([
     wirkung: () => "Der Leistungsnachweis wird mit den Zeiten und Personen aus dem Plan vorbereitet. Es fehlt dann nur noch die Unterschrift." },
   { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, knopf: () => "Geprüft, annehmen", wirkung: () => "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts." },
   // --- Tagesbericht fehlt
-  { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag." },
+  { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag. Das lässt sich nicht zurücknehmen." },
   // --- Durchführung nicht eingetragen
   { ...DF, id: "durch-ja", haupt: true, einzeln: true, porte: NACHWEIS_TUER.DURCH, args: alles, knopf: (n) => n1(n, "Hat stattgefunden", (z) => `Alle ${z} haben stattgefunden`), wirkung: () => "Alle eingeteilten Personen gelten an diesem Tag als da. Das zählt für den Lohn. Wer abwesend gemeldet ist, bleibt offen." },
   { ...DF, id: "durch-nein", kurz: "Fand nicht statt", haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.NICHT, knopf: () => "Hat nicht stattgefunden", wirkung: () => "Die Schicht zählt für niemanden, und die Personen bekommen Bescheid.",

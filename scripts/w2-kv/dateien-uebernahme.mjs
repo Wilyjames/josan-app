@@ -143,7 +143,7 @@ export async function rueckweg({ journal, lauf, bucket, ja = false, log = () => 
 // ---------------------------------------------------------------------------
 //  La porte réelle (REST, service_role). Rien ici n'est joué par le banc.
 // ---------------------------------------------------------------------------
-async function serviceSchluessel(ref) {
+export async function serviceSchluessel(ref) {
   if (process.env.SUPABASE_SERVICE_ROLE_KEY) return process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!process.env.SUPABASE_ACCESS_TOKEN) throw new Error("SUPABASE_SERVICE_ROLE_KEY oder SUPABASE_ACCESS_TOKEN fehlt");
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/api-keys?reveal=true`, {
