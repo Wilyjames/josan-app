@@ -54,6 +54,9 @@
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
 //    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu
+//    app → page  { art: 'loesung-beweis', nr, von: <nr de l'appui>, stand, satz, schritte: [{ id, da, wort }], offen: [[ding.id, raison]] }   la source relue, toute seule, plusieurs fois (beweis.js ; clé zwilling:dossier_1225)
+//                  stand : 'liest' | 'geprueft' (« Gelöst um 14:05 · geprüft ») | 'wartet' | 'offen' (le problème est encore ou de nouveau là : ses boutons reviennent, la ligne remonte) | 'ungelesen' (jamais un succès)
+//    page → app  { art: 'loesung-nachlesen', nr, von: <nr de l'appui> }                    « Neu lesen »
 //  KNOPF = { id, knopf, kurz, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen? }
 //  Dans la page : data-do="loesung:<Zone>:<id>" (tout le groupe), "loesungZ:<Zone>:<Ding>:<id>" (une ligne), "loesungZurueck:<nr>".
 // ============================================================

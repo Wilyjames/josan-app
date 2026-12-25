@@ -6,11 +6,12 @@ const BUEHNE = `
 import { createElement as h, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Loesungen from "src/components/loesen/Loesungen.jsx";
-import { erledigtLeer } from "src/components/loesen/erledigt.js";
+import { erledigtLeer, erledigtLegen, erledigtLesen, schluessel, wiederOffen } from "src/components/loesen/erledigt.js";
 import { loesungenSetzen } from "src/lib/zwilling/loesen/register.js";
 import * as GELD from "src/lib/zwilling/loesen/u-geld.js"; import * as PLAN from "src/lib/zwilling/loesen/u-plan.js"; import * as BUERO from "src/lib/zwilling/loesen/u-buero.js";
 const FRAGT = { id: "test-fragt", ursache: "defekt", haupt: true, einzeln: true, recht: null, porte: "x", knopf: () => "Endgültig löschen", wirkung: () => "Alles ist weg.", bestaetigen: "Wirklich löschen?" };
 loesungenSetzen([...GELD.LOESUNGEN, ...PLAN.LOESUNGEN, ...BUERO.LOESUNGEN, FRAGT]);
+window.__beweis = (p, b) => { const k = schluessel(p.ursache, p.dinge, { drole: "chefin", id: "k1", jetzt: new Date("2026-12-24T22:12:00Z") }); erledigtLegen(k, { ...erledigtLesen(k), beweis: b }); return wiederOffen(); };
 window.__zeigen = (p, { drole = "chefin", antwort = null, wahl = [] } = {}) => {
   window.__rufe = []; window.__erledigt = []; erledigtLeer(); if (window.__root) window.__root.unmount();
   const wer = () => ({ drole, name: "Testleitung", id: "k1", schreibRechte: null, jetzt: new Date("2026-12-24T22:12:00Z") });
@@ -84,4 +85,15 @@ describe("« Ja » zu Wily drückt denselben Knopf", () => {
     await zeigen({ ursache: "zahlung", dinge: [{ id: "rechnung:ue-1" }], druecken: "zahlung-bezahlt" }); await page.locator('input[type="date"]').waitFor(); await ruhe(); expect((await lesen()).rufe).toEqual([]);
   });
   it("eine Lösung, die dieses Profil nicht hat : nichts", async () => { if (!browser()) return; await zeigen({ ursache: "zahlung", dinge: [{ id: "rechnung:ue-1" }], druecken: "zahlung-bezahlt" }, { drole: "fuhrpark" }); await ruhe(); expect((await lesen()).rufe).toEqual([]); expect(await page.locator(".loes-feld").count()).toBe(0); expect(await page.locator("#wurzel button").count()).toBeGreaterThan(0); });
+});
+
+describe("der Beweis (25.12., ZWILLING-SMART-3 ; zwilling:dossier_1225)", () => {
+  it("geprüft, wartet, nicht gelesen ; wieder offen : der Grund und die Knöpfe sind zurück", async () => {
+    if (!browser()) return; await zeigen(ZUSAGEN); await knopf("2 Personen jetzt erinnern").click(); await page.getByText("2 Personen erinnert, 23:12").waitFor(); expect(await page.locator("[data-beweis]").count()).toBe(0);   // Schlüssel aus : wie gestern
+    const b = (x) => page.evaluate(([p, y]) => window.__beweis(p, y), [ZUSAGEN, { schritte: [], offen: [], ...x }]);
+    await b({ stand: "wartet", satz: "2 Zusagen fehlen noch.", schritte: [{ id: "gesendet", da: true }, { id: "zugesagt", da: false }, { id: "geprueft", da: false }] }); await page.getByText("2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-beweis li").allInnerTexts()).toEqual(["Gesendet", "Zusage fehlt", "Noch nicht gelöst"]);
+    await b({ stand: "ungelesen", satz: "Noch nicht nachgelesen." }); await knopf("Neu lesen").waitFor(); expect((await lesen()).text).not.toContain("Gelöst");
+    expect(await b({ stand: "geprueft", satz: "Gelöst um 23:13 · geprüft" })).toEqual({}); await page.getByText("Gelöst um 23:13 · geprüft").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(0);
+    expect(await b({ stand: "offen", satz: "Wieder offen: 2 Zusagen fehlen noch.", offen: [["schicht:2026-12-21:1-3", "x"]] })).toEqual({ "schicht:2026-12-21:1-3": "Wieder offen: 2 Zusagen fehlen noch." }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(1);
+  });
 });
