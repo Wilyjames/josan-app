@@ -1,11 +1,11 @@
 -- =============================================================================
--- 20261224018300 · REGLER-100 N° 2 (25.12.2026, ZWILLING-SMART-3) — EINE EINSTELLUNG ÄNDERT SICH : DIE ANDEREN GERÄTE ERFAHREN ES SOFORT.
+-- 20261224019100 · REGLER-100 N° 2 (25.12.2026, ZWILLING-SMART-3) — EINE EINSTELLUNG ÄNDERT SICH : DIE ANDEREN GERÄTE ERFAHREN ES SOFORT.
 --   Bisher : das zweite Gerät behielt die alten Fristen bis zu zehn Minuten, und die Tabellen der Stufen und Schwellen meldeten gar nichts.
 --   ① ein eigenes Thema « zwilling_einstellung » (Broadcast, privat) : jedes angemeldete Konto darf es hören. Die Nachricht ist LEER, sie sagt nur « neu lesen » ;
 --      gelesen wird durch die Türen von gestern, mit den Rechten der Person.
 --   ② auf jeder Tabelle mit Einstellungen des Zwillings drei Auslöser : ein Signal, nur wenn sich wirklich ein Wert geändert hat, höchstens eines je Transaktion.
 --   Schlüssel zwilling:einstellung_sofort_1225, AUS : kein Signal. Kein Wert, keine Stufe, kein Recht wird geändert. Ein Fehler beim Senden hält das Schreiben nie auf.
---   Noch einmal ausführbar. Inverse : supabase/rollback/20261224018300_zwilling_einstellung_sofort_1225_inverse.sql.
+--   Noch einmal ausführbar. Inverse : supabase/rollback/20261224019100_zwilling_einstellung_sofort_1225_inverse.sql.
 --   Bank : src/__tests__/smart-srv/einstellung-sofort-1225-pglite.test.js
 -- =============================================================================
 do $$

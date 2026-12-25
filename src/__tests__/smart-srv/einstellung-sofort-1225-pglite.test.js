@@ -1,8 +1,8 @@
-// REGLER-100 N° 2 (25.12.2026) — 20261224018300 in der PGlite-Welt (alle Migrationen) : eine geänderte Einstellung sendet EIN leeres Signal, sonst nichts ; Inverse und noch einmal.
+// REGLER-100 N° 2 (25.12.2026) — 20261224019100 in der PGlite-Welt (alle Migrationen) : eine geänderte Einstellung sendet EIN leeres Signal, sonst nichts ; Inverse und noch einmal.
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
-const N = "20261224018300_zwilling_einstellung_sofort_1225"; let W;
+const N = "20261224019100_zwilling_einstellung_sofort_1225"; let W;
 const q = async (sql, p) => (await W.query(sql, p)).rows, signale = async () => (await q("select payload, event, topic, privat from realtime.probe order by nr")), leer = () => q("delete from realtime.probe");
 const schalter = (w) => q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [JSON.stringify({ "zwilling:einstellung_sofort_1225": w })]);
 const frist = (wert) => q("insert into public.zwilling_frist (art, element, portee, wert, einheit) values ('vorwarnung', 'abfahrt', 'firma', $1, 'stunden') on conflict (art, element, portee, portee_ref) do update set wert = excluded.wert, geaendert_am = now()", [wert]);

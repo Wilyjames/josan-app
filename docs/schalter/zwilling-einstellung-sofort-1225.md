@@ -1,6 +1,6 @@
 # `zwilling:einstellung_sofort_1225` : une valeur réglée agit tout de suite, sur tous les appareils
 
-**Clé** : `read_from["zwilling:einstellung_sofort_1225"] = "an"`. Livrée AUS. Migration `20261224018300` avant la clé (sans elle, seul l'appareil qui change la valeur suit tout de suite).
+**Clé** : `read_from["zwilling:einstellung_sofort_1225"] = "an"`. Livrée AUS. Migration `20261224019100` avant la clé (sans elle, seul l'appareil qui change la valeur suit tout de suite).
 
 **Avant** : chaque appareil gardait les Fristen dix minutes, même celui qui venait de les changer ; les tables des niveaux et des seuils ne prévenaient personne.
 
@@ -13,5 +13,5 @@
 
 La nuit et l'Ersatz au serveur ne demandent jamais un délai réglé, toutes clés allumées : changer un délai ne rend pas leur résultat faux, rien à y refaire. Deux essais le gardent (`src/__tests__/zwilling-nacht-1224/`) ; le jour où un calcul du serveur lit un délai, ils tombent.
 **Aucune valeur, aucun niveau, aucun droit n'est changé ici.**
-**AUS** : comme hier. **Rückweg** : clé sur « aus », puis l'inverse de `20261224018300`.
+**AUS** : comme hier. **Rückweg** : clé sur « aus », puis l'inverse de `20261224019100`.
 **Bancs** : `src/modules/zwillingRegler/leitstand/__tests__/einstellung-sofort-1225.test.js`, `src/__tests__/smart-srv/einstellung-sofort-1225-pglite.test.js`.

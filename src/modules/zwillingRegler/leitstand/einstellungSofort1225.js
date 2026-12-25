@@ -1,6 +1,6 @@
 // ============================================================
 //  REGLER-100 N° 2 (25.12.2026, ZWILLING-SMART-3) — UN DÉLAI, UN SEUIL, UN OBJECTIF CHANGE : CE QUI EN DÉPEND LE SUIT TOUT DE SUITE, ici et sur les autres appareils.
-//  CLÉ NEUVE, ÉTEINTE : zwilling:einstellung_sofort_1225 (avec la migration 20261224018300). Fiche : docs/schalter/zwilling-einstellung-sofort-1225.md.
+//  CLÉ NEUVE, ÉTEINTE : zwilling:einstellung_sofort_1225 (avec la migration 20261224019100). Fiche : docs/schalter/zwilling-einstellung-sofort-1225.md.
 //  Avant : fristenWirken.js garde les Fristen dix minutes, même sur l'appareil qui venait de les changer.
 //   · un changement ici (etape7/stand.js, selbst/…) appelle einstellungGeaendert() ; un changement ailleurs arrive par le thème « zwilling_einstellung » (message vide) ;
 //   · alors : les Fristen sont relues d'abord, puis chaque abonné est prévenu, une fois. Relecture tombée : les valeurs gardées restent, et l'on réessaie à la prochaine
