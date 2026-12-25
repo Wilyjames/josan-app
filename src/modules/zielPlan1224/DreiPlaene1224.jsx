@@ -109,7 +109,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   //  le oui et le retour : `vor` = ce qui sera écrit, montré avant le oui ; `getan` = ce qui a été écrit (il survit à la relecture du plan)
   const [vorS, setVor] = useState({ frage: null, b: null, bild: "", a: null });
   const [getan, setGetan] = useState(null);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuftBild] = useState(false), schreibt = useRef(false), setLaeuft = (x) => { schreibt.current = x; setLaeuftBild(x); };   // `schreibt` : vu tout de suite, un deuxième appui avant le rendu ne repart pas
   const [fehler, setFehler] = useState("");
   //  la semaine du but pas encore en mémoire : la page la fait relire elle-même, une fois par semaine demandée
   const [lade, setLade] = useState({ montag: null, text: "", stand: "" }), [versuch, setVersuch] = useState(0), gefragt = useRef(null);
@@ -135,14 +135,14 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
     setVorbereitet(false); merken(x);
   };
   const ja = async () => {
-    if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
+    if (!vor || !vor.ok || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
     setLaeuft(false);
     if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
     setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x });
   };
   const zurueck = async () => {
-    if (!getan || laeuft) return; setLaeuft(true); setFehler("");
+    if (!getan || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.ZURUECK]({ weekTag: getan.args.weekTag, baustelle: getan.args.baustelle, ergebnis: getan.ergebnis, von: wer }); } catch { x = { ok: false, refus: { text: "Es wurde nichts zurückgenommen." } }; }
     setLaeuft(false);
     if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Es wurde nichts zurückgenommen."); return; }
@@ -175,7 +175,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
         <div className="zp-mitte" ref={mitte} style={hoch && !getan && (!r || (r.gelesen && !r.fertig)) ? { minHeight: hoch } : undefined}>
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">
-            <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt("steht nicht mehr im Wochenplan.")}`}</p>
+            <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt(getan.ergebnis.neu == null ? "hat die Posten wieder offen." : "steht nicht mehr im Wochenplan.")}`}</p>
             {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
             {getan.status === "eingetragen" && getan.ergebnis.hinweis ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
             {getan.status === "zurueck" && getan.hinweis ? <p className="v2e-leise" data-zurueck-hinweis="">{tt(getan.hinweis)}</p> : null}

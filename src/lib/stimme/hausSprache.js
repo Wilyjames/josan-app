@@ -128,7 +128,7 @@ const UM_ORT = `wer arbeitet {T} in {O}|wer ist {T} in {O} eingeplant|wer ist {T
 /** {T} und {TAG} füllen, der Reihe nach : jede Form kommt vor, die Liste bleibt kurz. */
 let dreh = 0;
 const fuellen = (satz) => satz.replace(/\{TAG\}/g, () => TAGE[dreh++ % 7]).replace(/\{T\}/g, () => WANN[dreh++ % WANN.length]).replace(/\{Z\}/g, () => ZAHLEN[3 + dreh++ % 16]);
-const ZEIT = new Set([...WANN, ...TAGE]), ZAHL = new Set([...ZAHLEN, ...ORDNUNG]);
+const ZEIT = new Set([...WANN, ...TAGE, ...MONATE]), ZAHL = new Set([...ZAHLEN, ...ORDNUNG]);
 const KURZ = { hbf: "hauptbahnhof", bf: "bahnhof", bhf: "bahnhof", gbf: "güterbahnhof", rbf: "rangierbahnhof", bü: "bahnübergang" };
 
 /** namen : { personen: [Text], orte: [Text] } ; kennt(wort) : steht es im Modell ?

@@ -5,6 +5,8 @@ import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../mod
 import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
+/** Der Grund an der Zeile : ohne ihn hält das Register eine Tankanfrage für einen Beleg und zeigt « Beleg ansehen » (u-ressourcen.js#TANK). */
+const WARTET = "Tankanfrage wartet auf eine Entscheidung";
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
 const wer = (x, a) => txt(a.name) || txt(a.maName) || nameVon(x, a.maId);
 const ort = (a) => txt(a.schichtInfo && a.schichtInfo.baustelle);
@@ -40,7 +42,7 @@ export const KRAFTSTOFF = {
           [...zahlen.map(zeile("genehmigt, nicht ausgezahlt")), ...offen.map(zeile("noch nicht entschieden"))], { ziel: FUEL, max: 20, grenze: "Beträge nenne ich hier nicht." });
       }
       return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
-        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL, ...ding(txt(a.id) && `anfrage:${txt(a.id)}`, `${wer(x, a)}, ${wofuer(a)}`, { id: a.maId, name: wer(x, a) }) })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
+        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL, ...ding(txt(a.id) && `anfrage:${txt(a.id)}`, `${wer(x, a)}, ${wofuer(a)}`, { id: a.maId, name: wer(x, a) }, WARTET) })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
     },
   },
   "fuel-f2": {

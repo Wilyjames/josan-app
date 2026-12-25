@@ -125,7 +125,7 @@ const GEARBEITET = { test: (s) => /^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+)?(
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
   ...MA6_VORNE, ...MA9_GESTEN, ...MA4_GESTEN, ...MA5_GESTEN, ...MA3_GESTEN, { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: GEARBEITET, lesen: istLesen },
-  { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|ich\\s+(?:kann|komme)\\b.*\\bnicht\\b.*(?:\\bich\\s+bin\\s+(?:leider\\s+|sehr\\s+|heute\\s+)?krank\\b|\\bich\\s+krank\\s+bin\\b)|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
+  { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|(?:(?:über)?morgen\\s+|heute\\s+)?(?:ich\\s+(?:kann|komme?)|(?:kann|komme?)\\s+ich)\\b.*\\bnicht\\b.*(?:\\bbin\\s+(?:leider\\s+|sehr\\s+|heute\\s+)?krank\\b|\\bich\\s+krank\\s+bin\\b)|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
   ...MA2_GESTEN,
   { id: "ma_urlaub", titel: "Urlaub beantragen", auftrag: "urlaub-beantragen", re: new RegExp(`${V}(?:beantrag\\S*\\b.*\\burlaub\\b|(?:ich\\s+(?:möchte|will|brauche|hätte)\\b.*\\burlaub\\b)|urlaub\\b.*\\bbeantragen\\b)`, "iu"), lesen: antragLesen("urlaub") },
   { id: "ma_material", titel: "Material nicht erhalten", auftrag: "material-fehlt", re: new RegExp(`${V}meld\\S*\\b.*\\b(?:nicht\\s+(?:erhalten|bekommen|da|gekommen)|fehlt|fehlendes\\s+material)\\b`, "iu"), passt: (s) => !/\babweichung\b/iu.test(s), lesen: materialLesen },
@@ -139,13 +139,17 @@ export const MA_GESTEN = Object.freeze([
 const lesbar = (satz) => { const s = tageGerade(gesprochenGerade(satz)); return kurzdeutsch(s) || s; };
 /** Un ordre dont les mots ne doivent pas être réécrits avant lecture (unterwegs.js) : les gestes de ma5, ma6 et l'allemand court. */
 const EIGEN = new Set([...MA4_GESTEN, ...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN, ...MA9_GESTEN].map((g) => g.id));
-export function maVorrang(satz, M = null) { const g0 = gesprochenGerade(satz), s = tageGerade(g0); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g0 !== txt(satz).replace(/\s+/gu, " ") || g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
+/** MA-1 25.12 : « arbeite ich morgen » ohne Fragezeichen (das Mikrofon setzt keins) ist eine Frage, keine Nachricht an die Disposition. */
+const FRAGT_ICH = /^(?:arbeite?|muss|soll|darf|schlafe?|fahre?|verdiene?|kriege?|bekomme?) ich\b|^(?:habe?|bin) ich\b.*\b(?:frei|eingeplant|eingeteilt|urlaub|schicht|dienst|dran)\b/iu;
+export function maVorrang(satz, M = null) { if (FRAGT_ICH.test(txt(satz))) return false; const g0 = gesprochenGerade(satz), s = tageGerade(g0); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g0 !== txt(satz).replace(/\s+/gu, " ") || g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
 /** `M` (welt.ma) : seulement pour reconnaître le nom d'un collègue. */
 const geste = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
 export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
 /** Une phrase courte ou en dialecte → la phrase entière, montrée comme elle a été dite (unterwegs.js) ; sinon null. */
 export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGerade(satz)), s = kurzdeutsch(s0) || (geste(s0, M) ? null : anUnbekannt(s0)); return s && klein(s) !== klein(satz) ? s : null; };
-vorrangSetzen(maVorrang, maKurz, (s) => alsMeldung(s) || maUnbekannt(s), maAussage);
+/** « sag dem Ben, er soll das Werkzeug mitbringen » und Ben ist nicht im Team : die Disposition gibt es weiter. */
+const SAG_IHM = /^(?:bitte\s+)?(?:sag|sage|schreib|schreibe)\s+(?:bitte\s+)?(?:(?:dem|der)\s+)?(?!mir\b|uns\b|dem\b|der\b|büro\b|chef\b)\p{L}+,?\s+(?:bitte\s+)?(?:er|sie|dass?)\s+\S/iu;
+vorrangSetzen(maVorrang, maKurz, (s) => (FRAGT_ICH.test(txt(s)) ? null : alsMeldung(s) || maUnbekannt(s)), (s) => (FRAGT_ICH.test(txt(s)) ? null : maAussage(s) || (SAG_IHM.test(txt(s)) ? `Schreib der Disposition: ${txt(s)}` : null)));
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
 export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
   const satz = lesbar(roh), g = geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
