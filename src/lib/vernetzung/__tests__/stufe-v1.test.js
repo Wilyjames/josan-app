@@ -45,6 +45,7 @@ const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : n
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
+  "src/modules/planspielFassung/direkt/vergessen.js",   // f28cb269030 (25.12.) : la ville relit les Stufen et les réglages de protection quand un autre appareil les change ; il ne fait que lire
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
