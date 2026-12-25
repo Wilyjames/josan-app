@@ -451,5 +451,5 @@ Les 61 phrases ratées rejouées. Lues maintenant par le sujet, puis le jour, sa
 | Kleinwagen 8 abîmé | carte sur sa propre voiture | message au bureau |
 
 Ce que l'app ne sait pas, et Wily le dit : le salaire d'un autre, l'argent de la firme, la pointure, où se garer, pourquoi le salaire a baissé, si les vêtements sont arrivés.
-Reste : les phrases à deux demandes (« heute keiner holt mich, ich fahr mit eigene auto, sag Sverre … ») partent entières au bureau, pas à Sverre. Le montant d'un Feiertagszuschlag n'est pas dit.
+Phrases à deux demandes (« heute keiner holt mich, ich fahr mit eigene auto, sag <Kollege> … ») : Wily dit « Das sind zwei Sachen. Womit soll ich anfangen? » avec deux boutons (93ce8fdbc99). Reste : le montant d'un Feiertagszuschlag n'est pas dit.
 Ces phrases sont maintenant connues : seul le prochain examen de Z0 dit le vrai chiffre.
