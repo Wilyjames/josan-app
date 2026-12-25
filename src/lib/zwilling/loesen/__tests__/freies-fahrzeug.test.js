@@ -29,7 +29,7 @@ beforeEach(() => {
 
 describe("Fahrzeug fehlt im Wochenplan", () => {
   it("die Knöpfe : zuteilen oder selbst wählen ; ohne Führerschein erst anfordern ; ohne Recht nur die Aufgabe", async () => {
-    const k = (await knoepfe([A], "fuhrpark")).knoepfe; expect(k.map((x) => x.id)).toEqual(["fahrzeug-bedarf-geben", "fahrzeug-bedarf-wahl", "aufgabe-fahrzeug"]); expect(k[0]).toMatchObject({ haupt: true, knopf: "Freies Fahrzeug zuteilen" });
+    const k = (await knoepfe([A], "fuhrpark")).knoepfe; expect(k.map((x) => x.id)).toEqual(["fahrzeug-bedarf-frei", "aufgabe-fahrzeug"]); expect(k[0]).toMatchObject({ haupt: true, knopf: "Freies Fahrzeug zuteilen" });
     expect((await knoepfe([C], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-bedarf-schein", "aufgabe-fahrzeug"]); expect((await knoepfe([A], "statistiker")).knoepfe.map((x) => x.id)).toEqual(["aufgabe-fahrzeug"]);
     const r = await druck("fahrzeug-bedarf-schein", [C], "fuhrpark"); expect(r.getan).toEqual([C]); expect(POST.da).toMatchObject([{ an: "ma:m3", titel: "Führerschein bitte zeigen" }]); await r.weg(); expect(POST.da).toEqual([]);
   });
@@ -37,18 +37,18 @@ describe("Fahrzeug fehlt im Wochenplan", () => {
     expect((await TUEREN.rsBedarfWahl({ dinge: [A] }, wer("fuhrpark"))).map((x) => x[0]).sort()).toEqual(["f1", "f6"]);
   });
   it("ein Druck für alle : jede Person ein anderes Fahrzeug, der Bedarf ist gedeckt, und zurück", async () => {
-    const r = await druck("fahrzeug-bedarf-geben", [A, B, C], "fuhrpark"); expect(r.getan).toEqual([A, B]); expect(r.nicht).toEqual([[C, expect.stringContaining("keinen gültigen Führerschein")]]); expect(r.text).toMatch(/^2 Fahrzeuge zugeteilt/);
-    expect(neu().map((z) => [z.mitarbeiterId, z.von.slice(0, 10), z.bis.slice(0, 10)])).toEqual([["m1", DO, FR], ["m2", FR, FR]]); expect(new Set(neu().map((z) => z.fahrzeugId))).toEqual(new Set(["f1", "f6"])); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug.");
+    const r = await druck("fahrzeug-bedarf-frei", [A, B, C], "fuhrpark"); expect(r.getan).toEqual([A, B]); expect(r.nicht).toEqual([[C, expect.stringContaining("keinen gültigen Führerschein")]]); expect(r.text).toMatch(/^2 Fahrzeuge zugeteilt/);
+    expect(neu().map((z) => [z.mitarbeiterId, z.von.slice(0, 10), z.bis.slice(0, 10)])).toEqual([["m1", DO, FR], ["m2", FR, FR]]); expect(new Set(neu().map((z) => z.fahrzeugId))).toEqual(new Set(["f1", "f6"])); expect((await druck("fahrzeug-bedarf-frei", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug.");
     expect(await r.weg()).toMatchObject({ ok: true }); expect(neu()).toEqual([]);
   });
   it("die Schicht der Lage meint die Person, der dort das Auto fehlt ; selbst gewählt gilt die Wahl ; ist nichts frei, steht kein Knopf", async () => {
     const r = await druck("fahrzeug-bedarf-wahl", ["schicht:2026-12-21:0-4"], "fuhrpark", "f6"); expect(r.namen).toEqual(["Alba Testmann: TT-F 6, 24.12.2026 bis 25.12.2026"]); expect(neu()).toMatchObject([{ fahrzeugId: "f6", mitarbeiterId: "m1" }]); await r.weg();
-    expect((await druck("fahrzeug-bedarf-wahl", [A], "fuhrpark", "f5")).text).toBe("Dieses Fahrzeug ist nicht mehr frei.");
-    const f = F(); f.fahrzeuge.forEach((x) => { x.status = "werkstatt"; }); MEM[FUHRPARK_KEY] = f; expect((await knoepfe([A], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["aufgabe-fahrzeug"]); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toContain("kein passendes Fahrzeug frei");
+    expect((await druck("fahrzeug-bedarf-wahl", [B], "fuhrpark", "f5")).text).toBe("Dieses Fahrzeug ist nicht mehr frei.");
+    const f = F(); f.fahrzeuge.forEach((x) => { x.status = "werkstatt"; }); MEM[FUHRPARK_KEY] = f; expect((await knoepfe([A], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["aufgabe-fahrzeug"]); expect((await druck("fahrzeug-bedarf-frei", [A], "fuhrpark")).text).toContain("kein passendes Fahrzeug frei");
   });
   it("wer ein gesperrtes Fahrzeug hat, bekommt ein anderes, und damit ist der Bedarf gedeckt", async () => {
     const f = F(); f.zuordnungen.push({ id: "z2", fahrzeugId: "f2", mitarbeiterId: "m1", mitarbeiterName: "Alba Testmann", von: "2026-12-01", bis: null }); f.fahrzeuge[1].mitarbeiterId = "m1"; MEM[FUHRPARK_KEY] = f;
-    const r = await druck("fahrzeug-bedarf-geben", [A], "fuhrpark"); expect(r.getan).toEqual([A]); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug."); await r.weg(); expect(F().zuordnungen.find((z) => z.id === "z2").bis).toBe(null);
+    const r = await druck("fahrzeug-bedarf-frei", [A], "fuhrpark"); expect(r.getan).toEqual([A]); expect((await druck("fahrzeug-bedarf-frei", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug."); await r.weg(); expect(F().zuordnungen.find((z) => z.id === "z2").bis).toBe(null);
   });
 });
 
@@ -68,12 +68,14 @@ describe("Fahrzeug-Problem einer Fahrgemeinschaft", () => {
     expect((await knoepfe([d], "fahrgemeinschaft")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-fahrt-wahl", "aufgabe-fahrzeug"]); let r = await druck("fahrzeug-fahrt-wagen", [d], "fahrgemeinschaft"); expect(r.text).toBe("1 Fahrt hat ein anderes Fahrzeug, 10:00"); expect(["f1", "f6"]).toContain(h().fahrzeugId); expect(await r.weg()).toMatchObject({ ok: true }); expect(h()).toMatchObject({ fahrzeugId: "f3", plaetze: 4 });
     r = await druck("fahrzeug-fahrt-wahl", ["fg:g1"], "fahrgemeinschaft", "f6"); expect(fg("g1")).toMatchObject({ fahrzeugId: "f6", status: "Bestätigt" }); await r.weg(); expect(fg("g1")).toMatchObject({ fahrzeugId: "f5", plaetze: 4, status: "Bestätigt" });
   });
-  it("« Fahrzeug fährt wieder » nur, wenn es das darf ; eine vergangene oder geänderte Fahrt bleibt stehen", async () => {
-    expect((await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft")).text).toContain("TT-B 2 kann an diesem Tag nicht fahren"); const f = F(); f.fahrzeuge[1].status = "verfuegbar"; MEM[FUHRPARK_KEY] = f;
-    const r = await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft"); expect([fg("g2").status, fg("g2").fahrzeugId, pb("q1").status]).toEqual(["Bestätigt", "f2", "geklaert"]);
-    const g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].fahrzeugId = "f1"; MEM[FAHRGN_KEY] = g; expect(await r.weg()).toMatchObject({ ok: false, text: expect.stringContaining("inzwischen geändert") }); expect(fg("g2").fahrzeugId).toBe("f1");
+  it("eine Fahrt, die inzwischen anders oder schon vorbei ist, bleibt stehen", async () => {
+    const r = await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft"), g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].fahrzeugId = "f7"; MEM[FAHRGN_KEY] = g; expect(await r.weg()).toMatchObject({ ok: false, text: expect.stringContaining("inzwischen geändert") }); expect(fg("g2").fahrzeugId).toBe("f7");
     const q = st(FAHRG_PROBLEM_KEY); q.probleme[0].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = q; g.fahrgemeinschaften[1].datum = "2026-12-22"; MEM[FAHRGN_KEY] = g; expect((await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft")).text).toBe("Diese Fahrt ist schon vorbei.");
-    q.probleme[0].fgId = null; MEM[FAHRG_PROBLEM_KEY] = q; expect((await knoepfe([P], "fahrgemeinschaft")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-fahrt-geklaert", "aufgabe-fahrzeug"]); const z = await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft"); expect(pb("q1").status).toBe("geklaert"); await z.weg(); expect(pb("q1").status).toBe("offen");
+  });
+  it("mit allen Lösungen der App : ein voller Knopf, die anderen Wege daneben, nichts doppelt", async () => {
+    loesungenSetzen(null); tuerenSetzen(null); const da = async (d, drole) => (await knoepfe([d], drole)).knoepfe.map((x) => x.id);
+    expect(await da(P, "fahrgemeinschaft")).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-problem-geklaert", "fahrzeug-fahrt-wahl", "aufgabe-fahrzeug"]); expect(await da(A, "fuhrpark")).toEqual(["fahrzeug-bedarf-frei", "fahrzeug-bedarf-geben", "aufgabe-fahrzeug"]);
+    const { alleLoesungen } = await import("../register.js"), l = alleLoesungen().map((x) => x.id); expect(LOESUNGEN.filter((x) => l.filter((y) => y === x.id).length !== 1).map((x) => x.id)).toEqual([]);
   });
 });
 
