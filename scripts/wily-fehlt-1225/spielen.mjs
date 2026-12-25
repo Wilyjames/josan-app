@@ -54,6 +54,7 @@ for (const [n, rolle, satz] of LISTE) {
       await s.geh("/unterkunft"); await s.ruhig(12000, 1500); const f = p.locator('[data-anker="unterkunft.haeuser.karte.fotos"] button'); const r = p.locator('[data-anker="unterkunft.seg-haeuser"]').first(); await r.waitFor({ state: "attached", timeout: 15000 }); await r.evaluate((x) => x.click()); await f.first().waitFor({ timeout: 10000 }).catch(() => {});
       if (!(await f.count())) await bild("4-ohne"); console.log("   FOTO AUF DER KARTE : " + (await f.count())); if (await f.count()) { await f.first().scrollIntoViewIfNeeded(); await bild("4-hauskarte"); await f.first().click(); await p.waitForTimeout(1500); await bild("5-vorschau"); } continue;
     }
+    if (/\+$/.test(n)) continue;   // K7 : « 3+ » laisse l'ordre fait, le suivant s'appuie dessus
     const z = p.getByRole("button", { name: /^(?:Ja, )?rückgängig/i }).filter({ visible: true }).last();
     if (!(await z.count())) { console.log("   PAS DE « Rückgängig »"); continue; }
     await z.click(); for (let i = 0; i < 80 && !/Zurückgenommen|Nicht zurückgenommen/.test(await letzte()); i++) await warte(250);
