@@ -102,6 +102,9 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab),.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite{display:flex;flex-flow:row wrap}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab)>*,.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite>*{flex:0 0 100%;min-width:0}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung:not(.jab)>:is(.ja-rueck,.ja-gesten),.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .jab-seite>:is(.ja-rueck,.ja-gesten){flex:0 0 auto;width:auto;margin:0}}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .ja-rueck>:is(.loes,.loes-ganz){margin:0}
+@media (min-width:761px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung :is(.ja-rueck,.ja-gesten){align-self:flex-start}}
+@media (max-width:760px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung .loes-haupt>button{flex:1 1 100%}}
 @media (max-width:760px){.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort.ja-hat-loesung :is(.ja-rueck,.ja-gesten) :is(.ja-btn.ja-btn,.ja-chip){min-height:44px}}
 .shell .ja.ja.ja.ja.ja section.jab.jab{display:flex;flex-direction:column;gap:12px}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-t{margin:0;font-size:18px;line-height:26px;font-weight:650;letter-spacing:-.01em;color:var(--tinte)}

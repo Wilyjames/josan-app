@@ -6,12 +6,12 @@
 //  `frage` : le geste part dès le choix (une liste, pas de bouton « Speichern ») : la ligne attend derrière une question discrète,
 //  rien n'est calculé avant le clic.
 // ============================================================
-import { useMemo, useState } from "react"; import { faul } from "../../components/FaulerBildschirm.jsx";
+import { useEffect, useMemo, useState } from "react"; import { faul } from "../../components/FaulerBildschirm.jsx";
 import "./reihen1224.css";
 import { tt } from "../../i18n.js";
-import { folgenVorGesteAn } from "./schalter.js";
+import { folgenVorGesteAn, loestAllesAn } from "./schalter.js"; import { berlinTag } from "../../lib/dates.js";
 import { zweiOrteKommend } from "../../lib/planung/zweiOrte1224.js";
-import { ausPlanAenderung, kopierteZellen } from "./ereignis.js";
+import { ausPlanAenderung, kopierteZellen } from "./ereignis.js"; import { beiGetan, getanArt } from "./getan.js";
 
 const FolgenVorGeste = faul(() => import("./FolgenVorGeste.jsx"), { warte: (p) => p.mehr || null });
 const FolgenMaterial = faul(() => import("./FolgenMaterial.jsx"), { still: true });
@@ -37,6 +37,12 @@ export const FolgenZweiOrte = (p) => (folgenVorGesteAn() && zweiOrteKommend(p).l
 /** « Schichttausch genehmigen » (Anträge) : `mehr`, l'aperçu d'hier, reste là tant que rien n'est lu. */
 const FolgenTausch = faul(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })), { warte: (p) => p.mehr || null });
 export const FolgenTauschTor = ({ antrag, mehr = null }) => <FolgenTausch antrag={antrag} mehr={mehr} />;
+/** Au-dessus des Tauschanträge : ce que « … einsetzen » a fait, avec « Rückgängig ». Rien de fait : rien de chargé. */
+const TauschGetan = faul(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.TauschGetan })), { still: true });
+export function TauschGetanTor() {
+  const [, neu] = useState(0); useEffect(() => beiGetan(() => neu((n) => n + 1)), []);
+  const liste = getanArt("tausch"); return liste.length ? <TauschGetan liste={liste} /> : null;
+}
 
 /**
  * Dans le bandeau « Wirkung dieser Änderung » du Wochenplan (einsatzsteuerung/planWirkung) : le geste vient d'être fait, le bandeau porte déjà
@@ -52,3 +58,8 @@ function ImBand({ stand }) {
   if (kopie.length) return <FolgenKopie stand={stand} zellen={kopie} />;
   return g ? <Offen still geste={g.geste} daten={g.daten} /> : null;
 }
+
+/** « Einsatz freigeben » (Abwesenheiten) : qui prend les Schichten que la décision vide, et le bouton. Les deux clés allumées, demande ouverte ou freigegeben, pas encore passée ; sinon rien, rien de chargé. */
+const FolgenFreigabe = faul(() => import("./FolgenFreigabe.jsx"), { still: true });
+const freigabeBetrifft = (f, heute) => !!f && !!f.maId && (f.status === "offen" || f.status === "freigegeben") && String(f.bis || f.von || "").slice(0, 10) >= heute;
+export const FolgenFreigabeTor = (p) => (folgenVorGesteAn() && loestAllesAn() && freigabeBetrifft(p.f, berlinTag(new Date())) ? <FolgenFreigabe {...p} /> : null);

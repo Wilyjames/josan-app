@@ -309,11 +309,11 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Auto-Vorschläge live (mêmes anomalies que le cockpit Teamleiter) ----------
-function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt();   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
-  const lt = useLeitstand({ enabled: true });
-  const vw = useVerwaltung();
-  const ub = useUnbestaetigt(week, {});
-  return useMemo(() => {
+function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt(), lt = useLeitstand({ enabled: true }), vw = useVerwaltung(), ub = useUnbestaetigt(week, {});   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
+  return useMemo(() => vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos }), [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);   // eslint-disable-line react-hooks/exhaustive-deps -- les mêmes sources qu'hier : `lt`, `vw` et `ub` changent d'objet à chaque rendu
+}
+// 25.12.2026 (ZWILLING-SMART-4) : le calcul seul, pur ; écran et Wily (todo/vorschlaege.js) lisent la même liste.
+export function vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos, jetzt = new Date() }) {
     const anfragen = lt.anfragen || [];
     // n154 : chaque anomalie transporte la DATE DE SON EVENEMENT. Sans elle,
     // `autoTodos` ne pouvait ancrer ses echeances que sur `now` — donc elles
@@ -321,7 +321,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const re
     const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a))
       .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
         datum: a.createdAt || a.datum || null }));
-    const sperrt = ablaufSperrtFrage(vw, mitarbeiter || [], new Date()); const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
+    const sperrt = ablaufSperrtFrage(vw, mitarbeiter || [], jetzt); const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
       .map((d) => ({ maName: d.maName, typ: d.typName, refId: d.id, tage: d.tage,
         // n154 : la date de peremption etait DEJA la (`ablaufAm`), le
         // producteur ne transmettait que le nombre de jours restants — donc
@@ -378,11 +378,11 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const re
       // n a de sens qu AVANT qu elle ait lieu. `ub.zeilen` porte deja les
       // Einsatze eux-memes — il suffisait de les deplier.
       schichtUnbestaetigt: unbestDatiert,
-    });
+    }, jetzt);
     return neueVorschlaege(vorschlaegeFuer(vorratRuheVorschlaege(drafts), drole), todos || []);   // C4 : sans les 5 familles qui doublent la file
   // n154 : `ub.badge` a quitte cette liste avec son usage — la source est
 // desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
-}, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);
+//
 }
 
 // ============================================================

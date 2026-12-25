@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { auftragEhrlich } from "./auftragOffen1224.js"; import { ohneDatei } from "./listeDatei1224.js";
+import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js"; import { ohneDatei } from "./listeDatei1224.js"; import { antwortStattFrage, ohneVerb } from "./antwortStattFrage1225.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
@@ -349,7 +349,7 @@ const imText = (text, namen) => {
 //  le droit de PLANIFIER dans `DISPO_PLAN_SCHREIBT`. L'assistant ne s'en donne
 //  aucun autre : il ne montre que ce que l'écran du profil montre déjà.
 // ------------------------------------------------------------
-const BEKANNT_NEUN = "Bekannt sind neun Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind; zwei Zeiträume oder Baustellen vergleichen; was wäre wenn jemand ausfällt; Auffälligkeiten; eine Prozedur Schritt für Schritt.";
+const BEKANNT_NEUN = "Sag es bitte mit anderen Worten. Eine Person, eine Baustelle, ein Fahrzeug oder ein Tag im Satz hilft mir.";
 export const REFUS = Object.freeze({
   leer: { code: "leer", text: "Bitte eine Frage eingeben." },
   nicht_erkannt: {
@@ -1266,7 +1266,7 @@ export function grammatikErkennen(text, welt = null) {
 /** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
-export function frageStellen(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); return einsAn() ? auftragEhrlich(text, e, kontext) : e; }
+export function frageStellen(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext); }
 function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
@@ -1309,7 +1309,7 @@ function frageLesen(text, kontext = null, welt = null) {
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
     const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
     if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
-    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: "Das habe ich nicht sicher verstanden. Meintest du:", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
+    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(roh, kontext, welt) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: nah.length === 1 ? "Das habe ich nicht sicher verstanden. Meinst du:" : "Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere?", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
     return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
   }
   //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.

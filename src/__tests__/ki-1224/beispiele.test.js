@@ -6,7 +6,7 @@ import { frageStellen } from "../../lib/assistent/faktenraum.js"; import { frage
 import { ALLE_FRAGEN, darfFrage } from "../../lib/assistent/wissen/fragen/index.js"; import { domaenenFuer } from "../../lib/assistent/wissen/stellen.js"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
 const K = { "josan:wissen_voll_1213": "an", "josan:zwilling_eins_1223": "an" }, ktx = (d) => ({ drole: d, person: { name: "Muster Anna" } });
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); await fragenTuerLaden(); }); afterAll(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
-const mitNamen = (s) => s.replace(/⟦P1⟧/g, "Max Muster").replace(/⟦P2⟧/g, "Beispiel Ben").replace(/⟦B1⟧/g, "Bahnhof Muster").replace(/⟦K1⟧/g, "Muster AG");
+const mitNamen = (s) => s.replace(/⟦P1⟧/g, "Max Muster").replace(/⟦P2⟧/g, "Beispiel Ben").replace(/⟦B1⟧/g, "Bahnhof Muster").replace(/⟦K1⟧/g, "Muster AG").replace(/⟦G1⟧/g, "200 €");
 /** Lues par les phrases courtes de l'app montée (unterwegs.js), pas par le Faktenraum seul. */
 const UNTERWEGS = new Set(["Was kostet uns die Woche?", "Was ist heute wichtig?", "Was ist diese Woche schiefgelaufen?", "Ist mein Team vollständig?", "Was liegt im Papierkorb?"]);
 describe("les phrases du catalogue", () => {

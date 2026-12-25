@@ -14,8 +14,8 @@ const wieviel = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`, zeit = (t,
 const RUECK = "Im Zwilling zurückgenommen", NICHT_GELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", FREMD = "Diese Meldung gehört jemand anderem.", ANTWORT_FEHLT = "Nicht bestätigt: Die Antwort des Servers fehlt.", OHNE_WEG = "Diese Nachricht erledigt sich, wenn die anderen sie lesen.", NIEMAND = "Hier ist niemand genannt.";
 const glocke = async () => (await import("../../../modules/notifications/repository.js")).notificationsRepository, koordination = async () => (await import("../../../modules/koordination/repository.js")).koordinationRepository;
 /** Das Konto der Sitzung, wie « Mein Zwilling » es liest : ohne es weist die Tür der Abläufe jeden Schritt ab. */
-const konto = () => { try { return txt(kontoAktuell()) || null; } catch { return null; } };
-const werVon = (wer) => ({ art: "dispo", drole: wer.drole, name: wer.name, kontoId: konto() }), ids = (l) => l.map((d) => d.id);
+const konto = (wer) => { try { return txt(kontoAktuell()) || txt(wer.id) || null; } catch { return txt(wer.id) || null; } };
+const werVon = (wer) => ({ art: "dispo", drole: wer.drole, name: wer.name, kontoId: konto(wer) }), ids = (l) => l.map((d) => d.id);
 /** Kurze Kennung derselben Zeilen : zweimal derselbe Druck am selben Tag ist eine Nachricht, eine Aufgabe. */
 const kennung = (l) => { let h = 5381; for (const c of einmal(ids(l).map(txt)).sort().join("|")) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 const grundVon = (e) => txt(e && (e.text || (e.refus && e.refus.text) || e.message || e.fehler)).slice(0, 160) || ANTWORT_FEHLT;
@@ -79,6 +79,8 @@ async function chat() {
     zurueckziehen: async (id) => { await G.zurueckziehen(ich, id); neu(); },
   };
 }
+const post = () => import("./post.js"), LEER = Object.freeze({ getan: [], nicht: [] });
+const nachWeg = (zeilen) => { const T = { ma: [], post: [], chat: [] }; for (const d of zeilen) { const a = (nachrichtVon(d) || {}).art; (T[a] && a !== "chat" ? T[a] : T.chat).push(d); } return T; };
 const gruppeGelesen = async (N) => { const l = await N.gruppeUngelesen(); if (!l) return NICHT_GELESEN; if (l.length) await N.gruppeGelesen(l); const nach = await N.gruppeUngelesen(); return nach && !l.some((i) => nach.includes(i)) ? null : ANTWORT_FEHLT; };
 
 export const TUEREN = {
@@ -86,6 +88,8 @@ export const TUEREN = {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.bestaetigen(w, id), fertig: (x) => !!x.bestaetigt_am });
     return { getan: r.getan, nicht: r.nicht, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Meldung", "Meldungen")} bestätigt`, wer) : "Nichts bestätigt", zurueck: r.ids.length ? { porte: "meldungBestaetigenZurueck", args: { glocken: r.ids, dinge: r.getan } } : null };
   },
+  /** Liest nur : welche Zeilen meine eigene Glocke trägt. Was jemand anderem gehört, hat keinen Knopf « Bestätigen » (JUMEAU-2 25.12). null : nicht gelesen. */
+  async meldungMeine({ dinge, auch }, wer0) { const vor = await (await glocke()).list(werVon(wer0)); if (!Array.isArray(vor)) return null; const da = new Set(vor.map((n) => txt(n.id))); return L(dinge).filter((id) => { const l = glockenIds({ id, auch: (auch || {})[id] }); return l.length > 0 && l.every((i) => da.has(i)); }); },
   meldungBestaetigenZurueck: (a, wer) => markeZurueck(a, wer, "quittungZuruecknehmen", (x) => !!x.bestaetigt_am),
   async meldungGelesen({ zeilen }, wer) {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.markGelesen(w, id), fertig: (x) => !!x.gelesen_am });
@@ -117,7 +121,7 @@ export const TUEREN = {
 
   /** « Schritt erledigt » : la porte de « Mein Zwilling » (ablaufGesten.weitergeben) ferme l'étape de qui la porte et donne la suivante. L'étape d'un autre : refusée par elle, avec sa raison. */
   async schrittErledigen({ zeilen }, wer) {
-    const G = (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten, { sitzungsIch } = await import("../../../modules/tagesbericht/ablaufSicht.js"), ich = { ...sitzungsIch(konto(), verlaufAkteur()), drole: wer.drole, name: wer.name }, s = await G.liste().catch(() => null); if (!s || s.fehler || !Array.isArray(s.ketten)) return { getan: [], nicht: zeilen.map((d) => [d.id, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
+    const G = (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten, { sitzungsIch } = await import("../../../modules/tagesbericht/ablaufSicht.js"), ich = { ...sitzungsIch(konto(wer), verlaufAkteur()), drole: wer.drole, name: wer.name }, s = await G.liste().catch(() => null); if (!s || s.fehler || !Array.isArray(s.ketten)) return { getan: [], nicht: zeilen.map((d) => [d.id, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
     let weiter = 0; const r = await jeZeile(zeilen, async (d) => {
       const w = schrittVon(d), k = w && s.ketten.find((x) => x && x.kette && txt(x.kette.id) === w.ketteId), z = k && L(k.lage).find((x) => x && Number(x.nr) === w.nr); if (!z) return "Diesen Schritt gibt es nicht mehr.";
       const l = z.teile && z.teile.length ? L(z.teile).filter((t) => t && !["erledigt", "geprueft", "storniert"].includes(t.stand) && txt(t.profil) === wer.drole).map((t) => t.aufgabe) : [z.aufgabe], a = l.find((x) => x && x.id); if (!a) return "Zu diesem Schritt steht bei dir keine Aufgabe offen.";
@@ -127,15 +131,23 @@ export const TUEREN = {
   },
 
   async nachrichtLesen({ zeilen }, wer) {
-    const N = await chat(), r = await jeZeile(zeilen, (d) => { const n = nachrichtVon(d); return !n || /^mein/.test(n.art) ? OHNE_WEG : n.art === "neu" ? gruppeGelesen(N) : n.art === "erinnerung" ? N.erledigt(n.id) : N.alleGelesen(n.id); });
-    return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Nachricht", "Nachrichten")} gelesen`, wer) : "Nichts geändert", zurueck: null };
+    const T = nachWeg(zeilen), P = await post(), k = konto(wer), ma = T.ma.length ? await P.mitteilungLesen(T.ma, wer) : LEER, po = T.post.length ? await P.postfachLesen(T.post, wer, k) : LEER, N = T.chat.length ? await chat() : null;
+    const c = await jeZeile(T.chat, (d) => { const n = nachrichtVon(d); return !n || /^mein/.test(n.art) ? OHNE_WEG : n.art === "neu" ? gruppeGelesen(N) : n.art === "erinnerung" ? N.erledigt(n.id) : N.alleGelesen(n.id); });
+    const getan = [...ma.getan, ...po.getan, ...c.getan], zu = [...L(ma.gelesen), ...L(po.faeden)].length > 0;
+    return { getan, nicht: [...ma.nicht, ...po.nicht, ...c.nicht], text: getan.length ? zeit(`${wieviel(getan.length, "Nachricht", "Nachrichten")} gelesen`, wer) : "Nichts geändert", zurueck: zu ? { porte: "nachrichtLesenZurueck", args: { gelesen: L(ma.gelesen), faeden: L(po.faeden), dinge: [...ma.getan, ...po.getan] } } : null };
   },
+  async nachrichtLesenZurueck({ gelesen, faeden, dinge }, wer) { const P = await post(); await P.mitteilungUngelesen(gelesen); await P.postfachUngelesen(faeden, konto(wer)); return { getan: dinge, nicht: [], text: zeit("Wieder ungelesen", wer), zurueck: null }; },
   async nachrichtAntworten({ zeilen, text }, wer) {
     if (!txt(text)) return { getan: [], nicht: zeilen.map((d) => [d.id, "Es fehlt: Antwort."]), text: "Es fehlt: Antwort.", zurueck: null };
-    const N = await chat(), id = await N.senden(txt(text)); await gruppeGelesen(N).catch(() => null);   // die Antwort steht ; ein stummes « gelesen » macht sie nicht ungeschehen
-    return { getan: ids(zeilen), nicht: [], text: zeit("In der Gruppe geantwortet", wer), zurueck: zurueckZu("nachrichtAntwortenZurueck", { nachricht: id }, zeilen) };
+    const T = nachWeg(zeilen), P = await post(), k = konto(wer), t = txt(text), ma = T.ma.length ? await P.mitteilungAntworten(T.ma, t, wer) : LEER, po = T.post.length ? await P.postfachAntworten(T.post, t, wer, k) : LEER; let id = null, c = LEER;
+    if (T.chat.length) c = await jeZeile(T.chat, async (d) => { if ((nachrichtVon(d) || {}).art !== "neu") return "Hier gibt es keine Antwort in der Gruppe."; const N = await chat(); id = await N.senden(t); await gruppeGelesen(N).catch(() => null); return null; });   // die Antwort steht ; ein stummes « gelesen » macht sie nicht ungeschehen
+    const getan = [...ma.getan, ...po.getan, ...c.getan], n = L(ma.gesendet).length + L(po.gesendet).length;
+    return { getan, nicht: [...ma.nicht, ...po.nicht, ...c.nicht], text: getan.length ? zeit(id ? (n ? "Geantwortet" : "In der Gruppe geantwortet") : `${wieviel(n, "Person hat", "Personen haben")} deine Antwort`, wer) : "Nicht gesendet", zurueck: getan.length ? { porte: "nachrichtAntwortenZurueck", args: { nachricht: id, ma: L(ma.gesendet), gelesen: L(ma.gelesen), post: L(po.gesendet), dinge: getan } } : null };
   },
-  async nachrichtAntwortenZurueck({ nachricht, dinge }, wer) { await (await chat()).zurueckziehen(nachricht); return { getan: dinge, nicht: [], text: zeit("Antwort zurückgezogen", wer), zurueck: null }; },
+  async nachrichtAntwortenZurueck({ nachricht, ma, gelesen, post: faeden, dinge }, wer) {
+    const P = await post(), g = []; if (nachricht) await (await chat()).zurueckziehen(nachricht); if (L(ma).length) g.push(await P.mitteilungAntwortWeg(ma, gelesen)); if (L(faeden).length) g.push(await P.postfachAntwortWeg(faeden, konto(wer)));
+    const nein = g.filter(Boolean).join(" "); return nein ? { getan: [], nicht: dinge.map((d) => [d, nein]), text: nein, zurueck: null } : { getan: dinge, nicht: [], text: zeit("Antwort zurückgezogen", wer), zurueck: null };
+  },
   /** Mon message que tous n'ont pas lu : une cloche par profil concerné, jamais un nom de lecteur ni le texte dedans. */
   async nachrichtNochmal({ zeilen }, wer) {
     const N = await chat(), je = new Map(), r = await jeZeile(zeilen, async (d) => { const n = nachrichtVon(d); if (!n || n.art !== "mein") return OHNE_WEG; const p = await N.nichtGelesenVon(n.id); if (!p) return NICHT_GELESEN; if (!p.length) return "Inzwischen haben es alle gelesen."; for (const x of p) je.set(x, [...(je.get(x) || []), d]); return null; });

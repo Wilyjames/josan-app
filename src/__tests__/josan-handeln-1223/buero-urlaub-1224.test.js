@@ -174,3 +174,10 @@ it("Z0, Prüfung 24.12. : wer nur einspringt, wird nicht krank gemeldet", async 
   const erste = await sag("Max Muster raus morgen, er ist krank, nimm Erika Beispiel dafür", E); expect(erste.auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2026-12-25" });
   const zwei = await sag("Melde Max Muster und Erika Beispiel morgen krank", E); expect(zwei.auftrag.schritte[0].args.faelle.map((f) => f.name).sort()).toEqual(["Erika Beispiel", "Max Muster"]);
 });
+
+it("ein Name, den niemand hat, nimmt nie den Antrag eines anderen, auch klein gesprochen (« Urlaub von elfe genehmigen », Z0 25.12.)", async () => {
+  await sSet("state:antraege", ANTRAEGE().filter((a) => a.id === "u3"));   // ein einziger Antrag wartet, von jemand anderem
+  for (const s of ["Genehmige den Urlaub von elfe", "Lehne den Urlaub von elfe ab: zu wenig Leute", "Genehmige den Antrag von elfe"]) expect(halt(await sag(s)), s).toContain("elfe");
+  expect(texte(await sag("Genehmige den Urlaub von stefan probe"))).toContain("Stefan Probe");
+  expect(texte(await sag("Genehmige den Urlaub von februar"))).toContain("Stefan Probe"); expect(antrag("u3").status).toBe("eingereicht");
+});
