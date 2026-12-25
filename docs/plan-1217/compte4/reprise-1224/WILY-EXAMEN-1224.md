@@ -862,3 +862,7 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction de tous les jours, neuvième passage (25.12., 23:30)
 
 - cb989c0963f, 80 questions courantes jamais vues : **46 justes (58 %)**, 30 à côté, 4 sans réponse. Tapées 25 sur 40, comme le micro 21 sur 40. Deux réponses donnent une valeur fausse comme vraie (r29, q31, argent). Liste, causes et droits à trancher : `wily-fehler/FRAGEN-LEITUNG-9-cb989c0963f.md`. Huit ratés du plan sont réparés dans 8de1c29f8ce, à remesurer sur une liste neuve.
+
+## Questions de direction de tous les jours, dixième passage (25.12., 23:58)
+
+- 8de1c29f8ce, 80 questions courantes jamais vues : **60 justes (75 %)**, 18 à côté, 2 sans réponse. Le passage d'avant, même sorte de liste : 46. Jours 17 sur 20 (avant 11), argent 8 sur 14. Tapées 31 sur 40, comme le micro 29 sur 40. Cinq réponses donnent une valeur fausse comme vraie. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-10-8de1c29f8ce.md`.
