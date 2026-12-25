@@ -15,7 +15,7 @@ export function kriseLage(KE, { titel, um = null, titelVon = (o) => o.titel } = 
   const f = liste(KE.fristen), e = KE.ergebnis || {}, n = f[0] || null, p = liste(KE.plaene).find((x) => x.key === KE.empfohlen && x.option) || null, weg = new Set(liste(e.schichten).flatMap((s) => liste(s.verloren))).size
   const offen = f.reduce((q, x) => q + (x.minutenOffen || 0), 0), warum = [...new Set(liste(e.ereignisse).map((x) => satz(x.satz)).filter(Boolean))]
   return { was: titel, wen: [f.length ? mehrzahl(f.length, 'Schicht', 'Schichten') : null, orte(f.map((x) => x.baustelle)), weg ? mehrzahl(weg, 'Person fällt aus', 'Personen fallen aus') : null].filter(Boolean).join(' · ') || 'Keine Schicht betroffen',
-    seit: 'Beginn nicht eingetragen', bis: n ? `${n.wann}, ${n.restText}` : 'Keine Frist: Keine kommende Schicht ist betroffen', warum: warum.length ? warum.map(punkt).join(' ') : 'Grund nicht eingetragen',
+    seit: 'Seit wann, ist nicht eingetragen', bis: n ? `${n.wann}, ${n.restText}` : 'Keine Frist: Keine kommende Schicht ist betroffen', warum: warum.length ? warum.map(punkt).join(' ') : 'Grund nicht eingetragen',
     folge: punkt((KE.ohneHandeln && KE.ohneHandeln.text) || (offen ? `Ohne Handeln fehlen ${zahl(std(offen))} Std` : 'Die Folge ist nicht gerechnet')), tun: p ? rein(titelVon(p.option)) || p.titel : (liste(KE.plaene)[0] || {}).grund || 'Kein fertiger Schritt in der App', wer: n ? WER[n.profil] || 'niemand eingetragen' : 'niemand eingetragen',
     quelle: quelle(um), dringend: !n ? 4 : n.stufe === 'laeuft' ? 1 : n.stufe === 'heute' ? 2 : 3 }
 }
@@ -23,9 +23,9 @@ export function kriseLage(KE, { titel, um = null, titelVon = (o) => o.titel } = 
 export function mandatLage(x, { wann = () => null, um = null } = {}) {
   const u = x && x.u; if (!u || !u.minuten) return null
   const m = u.minuten, l = liste(u.schritte), erst = l.filter((s) => s.segment).sort((a, b) => a.segment.von - b.segment.von)[0] || null, ue = u.uebernehmen, offen = std(m.offen), ohne = std(Math.max(0, m.offen - (m.mitUns || 0)))
-  if (!m.offen) return { was: 'Die Woche ist vollständig besetzt', wen: 'Keine Schicht offen', seit: 'Beginn nicht eingetragen', bis: 'Keine Frist nötig', warum: punkt(rein(u.satz)) || 'Es fehlt keine Person.', folge: 'Es geht keine Stunde verloren.', tun: 'Nichts zu tun', wer: 'niemand', quelle: quelle(um), dringend: 4 }
+  if (!m.offen) return { was: 'Die Woche ist vollständig besetzt', wen: 'Keine Schicht offen', seit: 'Seit wann, ist nicht eingetragen', bis: 'Keine Frist nötig', warum: punkt(rein(u.satz)) || 'Es fehlt keine Person.', folge: 'Es geht keine Stunde verloren.', tun: 'Nichts zu tun', wer: 'niemand', quelle: quelle(um), dringend: 4 }
   const f = liste(u.fehlt).map((q) => rein(q.text || q.satz)).filter((q) => q && q !== GRUND_VERDECKT), schichten = new Set(l.map((s) => s.engagementId)).size
   return { was: `${zahl(offen)} Std. dieser Woche sind noch nicht besetzt`, wen: [schichten ? mehrzahl(schichten, 'Schicht', 'Schichten') : null, orte(l.map((s) => s.baustelle))].filter(Boolean).join(' · ') || 'Keine Schicht genannt',
-    seit: 'Beginn nicht eingetragen', bis: erst ? `bis ${wann(erst.segment)}: die erste Schicht` : 'Keine Frist eingetragen', warum: f.length ? f.slice(0, 2).map(punkt).join(' ') : punkt(rein(u.satz)) || 'Grund nicht eingetragen',
+    seit: 'Seit wann, ist nicht eingetragen', bis: erst ? `bis ${wann(erst.segment)}: die erste Schicht` : 'Keine Frist eingetragen', warum: f.length ? f.slice(0, 2).map(punkt).join(' ') : punkt(rein(u.satz)) || 'Grund nicht eingetragen',
     folge: `Ohne diese Schritte bleiben ${zahl(offen)} Std. offen.${ohne ? ` Auch mit ihnen fehlen noch ${zahl(ohne)} Std.` : ''}`, tun: (ue && rein(ue.titel)) || (l[0] && rein(l[0].text)) || 'Kein fertiger Schritt in der App', wer: (erst && WER[erst.rolle]) || 'Einsatzleitung', quelle: quelle(um), dringend: 3 }
 }

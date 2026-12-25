@@ -2,7 +2,7 @@
 //  25.12.2026 (COORD, 03:34) — DER VMA IN DEN KOSTEN : EINMAL JE PERSON UND TAG, WIE IM LOHN-MONAT.
 //  Der Lohn-Monat addiert die Schichten eines Tages und zahlt dann höchstens EINEN VMA (modules/lohn/logic.js, Audit L-M4). buildGeld rechnete je Schicht :
 //  zwei Schichten zu 5 h : Lohn 8 €, Kosten 0 € ; zwei zu 8 h : Lohn 8 €, Kosten 16 €. Auch der Außendienst-Satz und wer ausgeschieden ist, folgen jetzt derselben Regel.
-//  Arbeitet jemand an einem Tag auf zwei Baustellen, trägt jede ihren Teil nach Minuten. Rein.
+//  Arbeitet jemand an einem Tag auf zwei Baustellen, trägt jede ihren Teil nach Minuten, in ganzen Cent : sonst rundete jede Baustelle für sich, und die Statistik nannte einen Cent mehr als der Lohn-Monat. Rein.
 // ============================================================
 import { clean, namensSchluessel } from "./format.js"; import { isoDay } from "./dates.js";
 import { lohnStamm, vmaTagesSatz } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
@@ -22,7 +22,8 @@ export function vmaJeTagSammler(sd) {
     },
     /** [[Id der Schicht, Euro]] : zusammen genau der eine VMA des Tages. */
     fertig() {
-      return [...tage.values()].flatMap((t) => { const satz = t.aussen || vmaTagesSatz(t.min, t.regel); return !satz ? [] : t.teile.map((x, i) => [x.id, t.min > 0 ? (satz * x.min) / t.min : i ? 0 : satz]); });
+      return [...tage.values()].flatMap((t) => { const satz = t.aussen || vmaTagesSatz(t.min, t.regel); if (!satz) return []; const ganz = Math.round(satz * 100); let min = 0, bis = 0;
+        return t.teile.map((x, i) => { min += x.min; const soll = t.min > 0 ? Math.round((ganz * min) / t.min) : ganz, c = t.min > 0 || !i ? soll - bis : 0; bis = soll; return [x.id, c / 100]; }); });
     },
   };
 }

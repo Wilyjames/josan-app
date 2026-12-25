@@ -22,8 +22,9 @@ export function wochenMitLnSchirm(weeks, lnState, stamm = null, dokumente = null
   return weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
     let liste; try { liste = lnManagementListe(w, lnState, stamm, dokumente); } catch { return w; }
-    const je = new Map(liste.map((e) => [`${e.bi}|${e.d}`, lnVorhanden(e.lnStatus) ? "X" : ""]));
-    const tag = (D, k) => (D && je.has(k) && String(D.ln || "") !== je.get(k) ? { ...D, ln: je.get(k) } : D);
+    const je = new Map(liste.map((e) => [`${e.bi}|${e.d}`, e.lnStatus]));
+    // JUMEAU-3 (25.12.2026) : la croix seule disait « angenommen » dans la ville pour un Nachweis à peine rempli depuis le plan. L'heure de la chaîne ne change pas (516) ; `lnSchirm` dit laquelle des deux choses c'est.
+    const tag = (D, k) => { if (!D || !je.has(k)) return D; const st = je.get(k), ln = lnVorhanden(st) ? "X" : "", offen = st === "abgeleitet" || st === "unterschrieben"; return String(D.ln || "") !== ln || offen ? { ...D, ln, ...(offen ? { lnSchirm: st } : {}) } : D; };
     return { ...w, blocks: w.blocks.map((b, bi) => (b && Array.isArray(b.days) ? { ...b, days: b.days.map((D, d) => tag(D, `${bi}|${d}`)) } : b)) };
   });
 }

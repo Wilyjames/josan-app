@@ -41,6 +41,7 @@
 //  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], hinweis?, zurueck: { porte, args } | null, oeffnen?: { text, view, lohnSeg?, anker?, monat? } }
 //    neu     facultatif true : rien n'est (tout) écrit parce que le plan avait changé ; la porte a relu et recalculé, les boutons se refont avec la solution suivante (ZWILLING-SMART-4, 25.12)
 //    worte   facultatif { [ding.id]: mot } : quand la même porte fait des gestes différents ; sinon le mot du bouton (danach.js)
+//    angesehen  facultatif true : la porte a seulement MONTRÉ quelque chose (un Nachweis) ; rien n'est fait, rien n'a échoué, les boutons restent (JUMEAU-3, 25.12)
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
 //    oeffnen : ici seule une personne décide ; la page montre `text` et un bouton `oeffnen.text` qui ouvre exactement cet endroit (même porte que les gestes de la ville)
@@ -79,11 +80,11 @@ export const URSACHEN = Object.freeze({
   unfall: "verwaltung", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin", todo: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
-const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln(-woche)?:/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
+const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^(ln(-woche)?|lnanfrage):/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
 /** Der eine Dienst, dem alle diese Dinge gehören ; sonst null. */
 export const immerDienst = (dinge) => { const s = new Set(dinge.map(immerVon)); return s.size === 1 ? [...s][0] : null; };
 /** Diese Dinge gehören immer demselben Dienst, unter welcher Ursache sie auch stehen (A4, 25.12.). */
-const IMMER = [[/^(bett|belegung|ueberbelegt|zweibetten|vertrag):/, "unterkunft"], [/^(defekt|verlust|stueckdoppelt|uebergabe|rueckgabe):/, "material"]], immerVon = (d) => (IMMER.find(([re]) => re.test(d.id)) || [])[1] || (/^problem:/.test(d.id) && /^Problem gemeldet/.test(d.name || "") ? "unterkunft" : null);
+const IMMER = [[/^(?:(?:stoerungen|voraus|signale?):)?(?:kompass|assistent):ln_/, "lnb"], [/^(bett|belegung|ueberbelegt|zweibetten|vertrag):/, "unterkunft"], [/^(defekt|verlust|stueckdoppelt|uebergabe|rueckgabe):/, "material"]], immerVon = (d) => (IMMER.find(([re]) => re.test(d.id)) || [])[1] || (/^problem:/.test(d.id) && /^Problem gemeldet/.test(d.name || "") ? "unterkunft" : null);
 export const dienstVon = (ursache, dinge = []) => { const fest = immerDienst(dinge); if (fest) return fest; const l = new Set(dinge.map((d) => (/^anfrage:/.test(d.id) && /\sbraucht\s/u.test(d.name || "") ? "fuhrpark" : null) || (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (["pruefen", "termin", "ja", "antwort"].includes(ursache) && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
 /** Les sortes de cas de la ville (« Das brennt », c7-zahlen.js SO) → leur cause. */
 export const SORTE_URSACHE = Object.freeze({

@@ -618,7 +618,7 @@
    ]
   },
   "src/modules/lohn/abzugVerfuegbar.js": {
-   "lignes": 73,
+   "lignes": 74,
    "tranches": [
     [
      1,
@@ -629,6 +629,11 @@
      38,
      73,
      "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     74,
+     74,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : ce qu'une Pfändung retient n'est plus libre pour un Vorschuss ; pur."
     ]
    ]
   },
@@ -1028,12 +1033,17 @@
    ]
   },
   "src/modules/lohn/bueroEinsaetze.js": {
-   "lignes": 27,
+   "lignes": 28,
    "tranches": [
     [
      1,
      27,
      "bueroEinsaetzeGelesen: nur unter lohn:buero_arbeit_vor_urlaub_1117 liest es plan:index, state:lohnkonfig, state:conf, state:conf2, state:ist (sGetStand, wirft bei gefallener Lesung) und liefert die zaehlenden Einsaetze und das Ist fuer die Buero-Photo; nur Lesen, AUS = leeres Objekt."
+    ],
+    [
+     28,
+     28,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la carte des statuts sort les jours d'absence (statusMapOhneAbwesende) avec les Anträge, Freigaben, Abschlüsse et la Durchführung ; lecture seule."
     ]
    ]
   },
@@ -1973,7 +1983,7 @@
    ]
   },
   "src/modules/lohn/components/PruefassistentPanel.jsx": {
-   "lignes": 408,
+   "lignes": 409,
    "tranches": [
     [
      1,
@@ -1989,6 +1999,11 @@
      250,
      408,
      "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Points ouverts une ligne chacun, « kommt wieder » groupé par cause, emojis retirés. Affichage seul."
+    ],
+    [
+     409,
+     409,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le solde AZK inscrit contre le solde calculé, dit en une phrase ; affichage."
     ]
    ]
   },
@@ -2068,7 +2083,7 @@
    ]
   },
   "src/modules/lohn/components/LohnBereich.jsx": {
-   "lignes": 2855,
+   "lignes": 2856,
    "tranches": [
     [
      1,
@@ -2209,6 +2224,11 @@
      2765,
      2855,
      "Prefetch, useLohnStatusMap, Einsätze mit lohnZaehltMarkiert, fremde Bestätigungen; Skelett beim Laden; zielOeffnen (lohnSeg + Name oder Host-Ziel), lohnkostenRechnen für den Abschluss; Reiterleiste (Postfach unter postfach:lohn, Einstellungen unter lohn:einstellungen); Segmente MonatTab, VerlaufTab, NachweisTab im StammdatenSchreiben-Provider, Büro mit Verbandbuch (Schalter Arbeitsunfall, Z.2826), RechnungsausgangImport, BueroTab, LohnabzuegeTab, LohnPostfach, KlaerungTab, KonditionenTab, LohnEinstellungen, AzkEinstellungen, AzkModusJeMa. Kein eigener Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : sous planenSmartAn, les Tankbelege manquants du mois (useTankbelege, belegeImMonat ; pas lus = null) entrent dans abschlussPruefung ; gruende (befund.fuerEinsatz, seulement si Ist et Zeitbefunde sont bien lus) et nachweise (nachweiseVorbereiten1224, chargé à la demande) passent à l'onglet du mois ; pas de Nachweise tant qu'une Abzugs-Sperre ou satzWeg tient."
+    ],
+    [
+     2856,
+     2856,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la Pfändung est lue, neutre pour qui n'est pas au Lohn, avec sa Lohnart ; colonnes et marques Kurzarbeit / Schlechtwetter ; « War vor Ort » dit le VMA avant et après ; le Verlauf la montre par mois."
     ]
    ]
   },
@@ -2308,7 +2328,7 @@
    ]
   },
   "src/modules/lohn/konditionen.js": {
-   "lignes": 659,
+   "lignes": 664,
    "tranches": [
     [
      1,
@@ -2339,6 +2359,11 @@
      625,
      659,
      "konditionText (Verlauf/Glocke-Zeile) und lohnMotorNachziehen: bei Realtime-Refresh von state:lohnkonfig/state:lohnkonditionen werden Ausfall-bezahlt-Zuschläge und lebende Konditionen neu in den Motor gesetzt, Rückgabe true nur bei Änderung. Ereignis = DB-Schreiben auf Lohnkonfig, Reaktion lokal ohne Stufe, kein Signal an den Zwilling."
+    ],
+    [
+     660,
+     664,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : aufKonditionen : qui écoute apprend que les conditions appliquées ont changé ; une oreille qui tombe ne retient pas la paie ; rien n'est écrit."
     ]
    ]
   },
@@ -2363,7 +2388,7 @@
    ]
   },
   "src/modules/lohn/logic.js": {
-   "lignes": 2100,
+   "lignes": 2105,
    "tranches": [
     [
      1,
@@ -2479,6 +2504,11 @@
      2023,
      2100,
      "konstatOffenJeName je Namensschlüssel; MINDEST_V2_AB 2026-11-09, mindestZeile, mindestZeileIstAusfall, LOHN_MANAGER_IST_VOR_BODEN true, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestOhneMinijob (Schalter lohn:minijob_baustelle_mindest), MINDEST_BUERO_CODE 999, mindestZeileIstBuero, mindestIstMinijob; Import berlinTag am Dateiende. Feste Konstanten statt Regler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     2101,
+     2105,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les heures VMA d'un Ausfall suivent « War vor Ort » (avant et après par jour) ; la Pfändung se retient après Brutto, VMA et les autres retenues ; heures Kurzarbeit / Schlechtwetter et la Pfändung ont leur ligne au CSV et à DATEV ; pur."
     ]
    ]
   },
@@ -2508,12 +2538,17 @@
    ]
   },
   "src/modules/lohn/lohnGruppeAbzuege.js": {
-   "lignes": 41,
+   "lignes": 42,
    "tranches": [
     [
      1,
      41,
      "abzuegeJeFiche: nur unter lohn:gruppe_maid_1122 und bei Namen mit mehreren Fichen ordnet jede Kürzung (Vorschuss/Kraftstoff/Fuhrpark) über maId der eigenen Zeile zu ('name #maId'), ohne maId oder ohne Lohnzeile im Monat landet sie in res.abzuegeOffen (gemeldet, nicht einbehalten), sonst null und mitAbzuegen bleibt unverändert. Rein, Vorschuss-Bezug."
+    ],
+    [
+     42,
+     42,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le calcul de la Pfändung voyage avec les retenues regroupées par fiche ; pur."
     ]
    ]
   },
@@ -2573,7 +2608,7 @@
    ]
   },
   "src/modules/lohn/lohnMonatQuelle.js": {
-   "lignes": 201,
+   "lignes": 206,
    "tranches": [
     [
      1,
@@ -2589,6 +2624,11 @@
      151,
      201,
      "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     202,
+     206,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : useAbwesendQuellen lit Anträge, Freigaben et Abschlüsse sous lohn:abwesend_sofort_1224 ; tant qu'une lecture manque ou tombe, la carte reste telle quelle."
     ]
    ]
   },
@@ -2993,7 +3033,7 @@
    ]
   },
   "src/modules/lohn/repository.js": {
-   "lignes": 1143,
+   "lignes": 1156,
    "tranches": [
     [
      1,
@@ -3049,11 +3089,16 @@
      1042,
      1143,
      "lohnRepository = seriellesRepository mit torWache('lohn') und ohneWache-Leseliste (Z.1050-1055); freigabeZuruecknehmenRoh für Sammel-Rücknahme; seedeDemoLohn (Demo-Konfig + drei Demo-Klärungsfälle mit Fantasienamen); verwaltungCacheNachfuehren setzt Query-Cache."
+    ],
+    [
+     1144,
+     1156,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : freigabenZuruecknehmen : plusieurs reprises en une seule écriture, mêmes verrous, Verlauf et cloche par personne ; ce qui a changé depuis reste et est rendu dans « nicht » ; chaque écriture d'une carte est le geste de cette carte (sSeriell)."
     ]
    ]
   },
   "src/modules/lohn/sammelfreigabe.js": {
-   "lignes": 357,
+   "lignes": 370,
    "tranches": [
     [
      1,
@@ -3079,6 +3124,11 @@
      306,
      357,
      "sammelRuecknahmeAn liest backendFlag-Schalter (Bank darf überstimmen), lohnSammelRepository mit torWache('lohn') und nurLesen sammelPruefen, freigabeFehler invalidiert Freigabe-Query bei CAS-Kollision."
+    ],
+    [
+     358,
+     370,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les lectures de contrôle partent ensemble, la carte des Freigaben d'abord ; le mois peut se lire pendant ce temps (laden) ; Verlauf et cloches sortent après l'écriture, en un appel."
     ]
    ]
   },
@@ -3428,7 +3478,7 @@
    ]
   },
   "src/modules/statistik/lohnkosten.js": {
-   "lignes": 594,
+   "lignes": 597,
    "tranches": [
     [
      1,
@@ -3469,6 +3519,11 @@
      544,
      594,
      "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur. · Lignes réancrées le 23.12 (diff depuis 2d051620cbd) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen: vomServer: mit statistik:kosten_voll_1224 überschreibt der Schirm keine Summe des Servers, die jünger als 26 Stunden ist; ist sie älter oder nur ein Tag, legt er ab wie bisher."
+    ],
+    [
+     595,
+     597,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la part de paie sans charges patronales (VMA, suppléments libres) voyage à côté de la somme, déjà comprise dedans ; pur."
     ]
    ]
   },
@@ -5343,12 +5398,17 @@
    ]
   },
   "src/modules/lohn/freigabeWartet.js": {
-   "lignes": 168,
+   "lignes": 172,
    "tranches": [
     [
      1,
      168,
      "Freigaben, die noch in der Schlange liegen: Merker je Konto (ausstand:lohnfreigabe_zeilen), Zustand wartet/abgelehnt/konflikt, Zeilen im Verlauf bei Ablehnung und späterer Annahme, gleiche Freigabe zweier Personen klären, Glocke erst nach dem Server. MA-2 24.12: fällt Lesung oder Senden, bleibt die Glocke gemerkt und geht später einmal hinaus."
+    ],
+    [
+     169,
+     172,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : glockenDanach : les cloches des Freigaben sortent l'une après l'autre, une reprise sonne après ; ne lève jamais."
     ]
    ]
   },
@@ -5373,7 +5433,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 221,
+   "lignes": 223,
    "tranches": [
     [
      1,
@@ -5389,11 +5449,16 @@
      111,
      221,
      "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur. 24.12 (Z5) : l'étape abschluss ajoute la raison des Tankbelege manquants quand la Prüfung en compte (punkt « belege »). Pur."
+    ],
+    [
+     222,
+     223,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : une Freigabe reprise par « Rückgängig » laisse la paie prête ; une reprise avec un vrai motif reste à trancher ; pur."
     ]
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 126,
+   "lignes": 142,
    "tranches": [
     [
      1,
@@ -5404,6 +5469,11 @@
      60,
      126,
      "Rechnet den Monat in Etappen (lohnMonatArgumente, mitAbzuegen), Sperren, Auffälligkeiten, Abschlussprüfung, AZK, Vormonat; am Ende ohneBetraege. Schreibt nichts. 24.12 (Z5) : les Tankbelege manquants jusqu'au mois (kraftstoffRepository.leitstand, belegeFehlenBis), même interrupteur que l'écran ; state:fuelreq mal lu : pas comptés, rien d'inventé. Lecture seule. · Relu 24.12 : Une source tombée est relue une fois (jamais après un refus). Lecture seule."
+    ],
+    [
+     127,
+     142,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les semaines, les conditions et la Pfändung se lisent ensemble et sans la file de la paie ; les absences sortent de la carte ; Vorschuss « in Prüfung » compte comme demandé ; une Pfändung non lue : aucun résultat ; lecture seule."
     ]
    ]
   },
@@ -5518,12 +5588,17 @@
    ]
   },
   "src/modules/lohn/pruefassistent.css.txt": {
-   "lignes": 21,
+   "lignes": 25,
    "tranches": [
     [
      1,
      21,
      "Nur CSS-Text des Prüfassistenten, keine Logik."
+    ],
+    [
+     22,
+     25,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : quatre règles de base du panneau ; sa mise en page est dans pruefRuhig1224.css."
     ]
    ]
   },

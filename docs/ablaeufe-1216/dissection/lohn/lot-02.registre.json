@@ -196,12 +196,17 @@
    ]
   },
   "src/modules/lohn/bueroEinsaetze.js": {
-   "lignes": 27,
+   "lignes": 28,
    "tranches": [
     [
      1,
      27,
      "bueroEinsaetzeGelesen: nur unter lohn:buero_arbeit_vor_urlaub_1117 liest es plan:index, state:lohnkonfig, state:conf, state:conf2, state:ist (sGetStand, wirft bei gefallener Lesung) und liefert die zaehlenden Einsaetze und das Ist fuer die Buero-Photo; nur Lesen, AUS = leeres Objekt."
+    ],
+    [
+     28,
+     28,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la carte des statuts sort les jours d'absence (statusMapOhneAbwesende) avec les Anträge, Freigaben, Abschlüsse et la Durchführung ; lecture seule."
     ]
    ]
   },

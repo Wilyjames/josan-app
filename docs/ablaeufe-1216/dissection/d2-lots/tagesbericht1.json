@@ -272,7 +272,7 @@
    ]
   },
   "src/modules/tagesbericht/components/DiktatKnopf.jsx": {
-   "lignes": 343,
+   "lignes": 351,
    "tranches": [
     [
      1,
@@ -283,6 +283,11 @@
      300,
      343,
      "Rendu : dialogue d'accord (local ou « Einverstanden » en ligne), bouton micro / « Diktat beenden » (rouge pulsé en ligne), texte provisoire, région role=status pour l'état et les erreurs. Aucune écriture serveur."
+    ],
+    [
+     344,
+     351,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les états du moteur sur l'appareil et les mots peu sûrs ; rien n'est gardé en plus."
     ]
    ]
   },
@@ -753,6 +758,36 @@
      1,
      44,
      "Neuf, lu en entier le 24.12.2026 : un refus du serveur ou une chute du réseau devient une phrase lisible et un code ; sorti tel quel de repository.js. Pur, n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DiktatPruefen.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 25.12 : la phrase dictée avec ses mots peu sûrs à vérifier avant de la prendre ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktatGeraet.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 25.12 : clé tagesbericht:diktat_geraet_1225 : le moteur de Wily chargé à la demande, le son reste sur l'appareil, rien n'est stocké."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktatPruefen.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Neuf, lu en entier le 25.12 : les mots peu sûrs d'une dictée, trouvés dans la réponse du moteur ; pur."
     ]
    ]
   }

@@ -29,7 +29,7 @@ export function fertige(zeilen, wer, max = 3) {
     let l; try { l = loesungenFuer(z.ursache, dinge, wer, { geht: z.geht || null }); } catch { continue; } if (!l.length || l[0].loesung.aufgabe) continue;
     const k = knopfVon(l[0]), d = dossierOeffnen({ art: z.ursache, titel: z.titel, ort: z.ort, dinge, loesungen: l.slice(0, 3).map(knopfVon).map((x, i) => ({ id: x.id, knopf: x.knopf, wirkung: x.wirkung, beste: i === 0 })), gelesenAm: z.gelesenAm || "" });
     if (k.eingabe || k.bestaetigen || NUR_TIPPEN.has(k.id) || NUR_SIE.test(k.knopf) || ENDGUELTIG.test(k.wirkung) || !d || schon.has(k.id) || schon.has(sauber(z.titel))) continue; schon.add(k.id).add(sauber(z.titel));   // derselbe Knopf zweimal : eine Sache
-    da.push({ dossier: d, loesen: { ursache: z.ursache, dinge, haupt: { id: k.id, knopf: k.knopf, wirkung: k.wirkung } } });
+    da.push({ dossier: d, loesen: { ursache: z.ursache, dinge, haupt: { id: k.id, knopf: k.knopf, wirkung: k.wirkung }, geht: z.geht || null } });
   }
   return da;
 }
@@ -40,7 +40,7 @@ const zeile = (x) => sauber(x.dossier.titel);
 const andere = (n, nr) => [...Array(n).keys()].filter((i) => i !== nr).map((i) => chip(`Die ${ORDNUNG[i].slice(0, -1)}`));
 /** Eine der fertigen Sachen steht vorn, mit ihren Knöpfen ; die anderen bleiben antippbar. */
 function zeigen(liste, nr, kopf) {
-  const x = liste[nr]; return F(kopf || zeile(x), { mehr: !kopf ? [] : liste.length > 1 ? liste.map((y, i) => `${i + 1}. ${zeile(y)}`) : [zeile(x)], frage: kopf && liste.length > 1 ? "Soll ich mit der ersten anfangen?" : "Soll ich?", chips: [...andere(liste.length, nr), chip("Später")], loesen: x.loesen, dossier: x.dossier, fertig: { liste, nr } });
+  const x = liste[nr]; return F(kopf || zeile(x), { mehr: !kopf ? [] : liste.length > 1 ? liste.map((y, i) => `${i + 1}. ${zeile(y)}`) : [zeile(x)], frage: kopf && liste.length > 1 ? "Soll ich mit der ersten anfangen?" : "Soll ich?", chips: [...andere(liste.length, nr), chip("Später")], loesen: x.loesen, dossier: x.dossier, fertig: { liste, nr }, ...(kopf ? { uebersicht: true } : {}) });
 }
 /** → f | null : nichts fertig, dann sagt Wily nichts. */
 export const wilyBeginnt = (liste) => (L(liste).length ? zeigen(liste, 0, `${ZAHL[liste.length]} fertig vorbereitet.`) : null);

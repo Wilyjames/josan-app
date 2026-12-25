@@ -96,7 +96,7 @@
    ]
   },
   "src/modules/lohn/konditionen.js": {
-   "lignes": 659,
+   "lignes": 664,
    "tranches": [
     [
      1,
@@ -127,6 +127,11 @@
      625,
      659,
      "konditionText (Verlauf/Glocke-Zeile) und lohnMotorNachziehen: bei Realtime-Refresh von state:lohnkonfig/state:lohnkonditionen werden Ausfall-bezahlt-Zuschläge und lebende Konditionen neu in den Motor gesetzt, Rückgabe true nur bei Änderung. Ereignis = DB-Schreiben auf Lohnkonfig, Reaktion lokal ohne Stufe, kein Signal an den Zwilling."
+    ],
+    [
+     660,
+     664,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : aufKonditionen : qui écoute apprend que les conditions appliquées ont changé ; une oreille qui tombe ne retient pas la paie ; rien n'est écrit."
     ]
    ]
   },
@@ -151,7 +156,7 @@
    ]
   },
   "src/modules/lohn/logic.js": {
-   "lignes": 2100,
+   "lignes": 2105,
    "tranches": [
     [
      1,
@@ -267,6 +272,11 @@
      2023,
      2100,
      "konstatOffenJeName je Namensschlüssel; MINDEST_V2_AB 2026-11-09, mindestZeile, mindestZeileIstAusfall, LOHN_MANAGER_IST_VOR_BODEN true, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestOhneMinijob (Schalter lohn:minijob_baustelle_mindest), MINDEST_BUERO_CODE 999, mindestZeileIstBuero, mindestIstMinijob; Import berlinTag am Dateiende. Feste Konstanten statt Regler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     2101,
+     2105,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les heures VMA d'un Ausfall suivent « War vor Ort » (avant et après par jour) ; la Pfändung se retient après Brutto, VMA et les autres retenues ; heures Kurzarbeit / Schlechtwetter et la Pfändung ont leur ligne au CSV et à DATEV ; pur."
     ]
    ]
   },
@@ -296,12 +306,17 @@
    ]
   },
   "src/modules/lohn/lohnGruppeAbzuege.js": {
-   "lignes": 41,
+   "lignes": 42,
    "tranches": [
     [
      1,
      41,
      "abzuegeJeFiche: nur unter lohn:gruppe_maid_1122 und bei Namen mit mehreren Fichen ordnet jede Kürzung (Vorschuss/Kraftstoff/Fuhrpark) über maId der eigenen Zeile zu ('name #maId'), ohne maId oder ohne Lohnzeile im Monat landet sie in res.abzuegeOffen (gemeldet, nicht einbehalten), sonst null und mitAbzuegen bleibt unverändert. Rein, Vorschuss-Bezug."
+    ],
+    [
+     42,
+     42,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le calcul de la Pfändung voyage avec les retenues regroupées par fiche ; pur."
     ]
    ]
   },
@@ -361,7 +376,7 @@
    ]
   },
   "src/modules/lohn/lohnMonatQuelle.js": {
-   "lignes": 201,
+   "lignes": 206,
    "tranches": [
     [
      1,
@@ -377,6 +392,11 @@
      151,
      201,
      "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     202,
+     206,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : useAbwesendQuellen lit Anträge, Freigaben et Abschlüsse sous lohn:abwesend_sofort_1224 ; tant qu'une lecture manque ou tombe, la carte reste telle quelle."
     ]
    ]
   },
