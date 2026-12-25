@@ -700,6 +700,7 @@ export const AKTION_LABEL = {
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
+  fuhrpark_lohnabzug_zurueckgenommen: "Fuhrpark-Lohnabzug zurückgenommen", material_lohnabzug_zurueckgenommen: "Material-Lohnabzug zurückgenommen",
   lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", material_lohnabzug_vorgeschlagen: "Material-Lohnabzug vorgeschlagen", material_lohnabzug_bestaetigt: "Material-Lohnabzug bestätigt", material_lohnabzug_abgelehnt: "Material-Lohnabzug abgelehnt", material_lohnabzug_zurueckgezogen: "Material-Lohnabzug zurückgezogen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
   // ============================================================
   //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
