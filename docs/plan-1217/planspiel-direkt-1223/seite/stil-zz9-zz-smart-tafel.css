@@ -48,7 +48,7 @@
 .sm-wily{scroll-margin-top:72px}@media(min-width:761px){.sm-wily{scroll-margin-top:0}}
 /* Wily schlägt etwas zum Drücken vor: sein Hauptknopf ist dann der eine volle Knopf der Tafel */
 .joh{background:var(--mint)!important;color:#06231d!important;box-shadow:none!important;border:0!important;justify-content:center;font-weight:600}.joh:hover{filter:brightness(1.06)}
-.smart:has(.joh) .sm-fall .loes:not(:has(.loes-e)) .loes-ja{background:var(--p3);color:var(--mint);box-shadow:inset 0 0 0 1px #61ebc538}
+#rahmen #tafelR .smart:has(.joh) .sm-fall .loes:not(:has(.loes-e)) .loes-ja{background:var(--p3);color:var(--mint);box-shadow:inset 0 0 0 1px #61ebc538}
 /* „Mehr“ gehört hier zu „Andere Lösung“ */
 .smart .sm-fall .loes .loes-mehr[data-do^=loesungMehr]{display:none!important}
 .smart>.loes.fertig{margin:var(--a3) 0}
