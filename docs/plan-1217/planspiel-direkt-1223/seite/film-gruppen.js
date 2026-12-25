@@ -3,7 +3,7 @@
    Vollfarbig = gemeldet ; heller und gestrichelt = laut Plan ; gelb = der Beginn ist vorbei, und niemand hat sich gemeldet.
    Kein Zeichen liegt auf einem Namen der Stadt oder auf einem anderen Zeichen: Jedes sucht sich den nächsten freien Platz. */
 const FILMGR = (() => {
-  if (!FILM.an) return { bauen() {}, zeigen() {}, liste: () => [] };
+  if (!FILM.an) return { bauen() {}, zeigen() {}, liste: () => [], frei: () => null, zahlen: () => [0, 0] };
   const G = new Map(), MELD = /checkin_gebucht|checkout_gebucht|praesenz_|ist_gemeldet/; let ebene = null, melder = new Map(), jetzt = 0, neuT = 0, war = '';
   const ICO = { person: 'mensch', fahrzeug: 'wagen', bett: 'bett', ln: 'blatt', nachricht: 'brief', aufgabe: 'mappe', auftrag: 'blatt', material: 'paket' }, FARBE = { person: C.mint, fahrzeug: C.blau, bett: C.lila || '#c7a6ff', ln: C.mint, nachricht: C.blau, aufgabe: C.gelb, auftrag: C.mint, material: C.gelb };
   const WORT = { person: ['Person', 'Personen'], fahrzeug: ['Fahrzeug', 'Fahrzeuge'], bett: ['Bett belegt', 'Betten belegt'], ln: ['Nachweis liegt hier', 'Nachweise liegen hier'], nachricht: ['Nachricht ungelesen', 'Nachrichten ungelesen'], aufgabe: ['Aufgabe offen', 'Aufgaben offen'], auftrag: ['Auftrag des Zwillings läuft', 'Aufträge des Zwillings laufen'], material: ['Artikel hier', 'Artikel hier'] };
@@ -22,13 +22,17 @@ const FILMGR = (() => {
   }
   /* ---- Der freie Platz ---- */
   const platzBald = () => { if (!neuT) neuT = requestAnimationFrame(() => { neuT = 0; platz(); }); };
+  let belegt = [], rand = [0, 0];
+  /** Der nächste Platz neben einem Punkt des Schirms, auf dem nichts steht (weit = wie weit weg höchstens) */
+  function frei(x0, y0, w, h, weit) { for (let d = 0; d <= weit; d += 9) for (let a = 0; a < (d ? 16 : 1); a++) { const x = x0 + Math.cos(a / 16 * 6.2832 + 1.57) * d * 1.25 - w / 2, y = y0 + Math.sin(a / 16 * 6.2832 + 1.57) * d - (d ? h / 2 : 0); if (x < 4 || y < 4 || x + w > rand[0] - 4 || y + h > rand[1] - 4) continue; if (!belegt.some(q => x < q[2] + 3 && x + w > q[0] - 3 && y < q[3] + 3 && y + h > q[1] - 3)) return [x, y]; } return null; }
   function platz() {
-    if (!ebene || ebene.hidden) return; const R = $('szene').getBoundingClientRect(), belegt = [...$('schilder').querySelectorAll('button,.wl')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(r => [r.left - R.left, r.top - R.top, r.right - R.left, r.bottom - R.top]); for (const id of ['zeit', 'werkzeug', 'motoren']) { const e = $(id), r = e && e.getBoundingClientRect(); if (r && r.width) belegt.push([r.left - R.left, r.top - R.top, r.right - R.left, r.bottom - R.top]); }
-    const maße = [...G.values()].filter(e => e.an).sort((a, b) => (a.art === 'person' ? 0 : 1) - (b.art === 'person' ? 0 : 1) || (a.o < b.o ? -1 : 1)).map(e => [e, e.el.offsetWidth, e.el.offsetHeight]);
-    for (const [e, w, h] of maße) { const o = FILMSZ.ort(e.o); if (!o) { e.el.classList.add('aus'); continue; } const x0 = o.x * S.scale + S.ox, y0 = o.y * S.scale + S.oy + 6; let best = null;
-      for (let d = 0; d <= 170 && !best; d += 10) for (let a = 0; a < (d ? 12 : 1); a++) { const x = x0 + Math.cos(a / 12 * 6.283 + 1.57) * d * 1.25 - w / 2, y = y0 + Math.sin(a / 12 * 6.283 + 1.57) * d - (d ? h / 2 : 0); if (x < 4 || y < 4 || x + w > R.width - 4 || y + h > R.height - 4) continue; if (belegt.some(q => x < q[2] + 3 && x + w > q[0] - 3 && y < q[3] + 3 && y + h > q[1] - 3)) continue; best = [x, y]; break; }
-      e.el.classList.toggle('eng', !best); if (!best) continue; belegt.push([best[0], best[1], best[0] + w, best[1] + h]); e.el.style.left = ((best[0] - S.ox) / S.scale).toFixed(1) + 'px'; e.el.style.top = ((best[1] - S.oy) / S.scale).toFixed(1) + 'px'; }
+    if (!ebene || ebene.hidden) return; const R = $('szene').getBoundingClientRect(), zu = r => [r.left - R.left, r.top - R.top, r.right - R.left, r.bottom - R.top]; rand = [R.width, R.height]; belegt = [...$('schilder').querySelectorAll('button,.wl')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0).map(zu); for (const id of ['zeit', 'werkzeug', 'motoren', 'seite']) { const e = $(id), r = e && e.getBoundingClientRect(); if (r && r.width) belegt.push(zu(r)); }
+    const l = [...G.values()].filter(e => e.an).sort((a, b) => (a.art === 'person' ? 0 : 1) - (b.art === 'person' ? 0 : 1) || (b.n || 0) - (a.n || 0) || (a.o < b.o ? -1 : 1)); l.forEach(e => e.el.classList.remove('knapp')); const breit = l.map(e => [e.el.offsetWidth, e.el.offsetHeight]); l.forEach(e => e.el.classList.add('knapp')); const schmal = l.map(e => [e.el.offsetWidth, e.el.offsetHeight]);
+    /* zuerst bekommt JEDE Gruppe ihren Platz, klein ; mit Namen steht sie da, wo in der Nähe genug Platz ist. Keine verschwindet. */
+    l.forEach((e, i) => { const o = FILMSZ.ort(e.o); if (!o) { e.el.classList.add('aus'); return; } const x0 = o.x * S.scale + S.ox, y0 = o.y * S.scale + S.oy + 6; let [w, h] = breit[i], p = frei(x0, y0, w, h, 120); if (p) e.el.classList.remove('knapp'); else { [w, h] = schmal[i]; p = frei(x0, y0, w, h, 420); } e.el.classList.toggle('eng', !p); if (!p) return; belegt.push([p[0], p[1], p[0] + w, p[1] + h]); e.el.style.left = ((p[0] - S.ox) / S.scale).toFixed(1) + 'px'; e.el.style.top = ((p[1] - S.oy) / S.scale).toFixed(1) + 'px'; });
   }
+  /** Für den Satz am Regler: wie viele eingeteilt sind und wie viele sich gemeldet haben */
+  const zahlen = t => { let n = 0, g = 0; zaehlen(t).forEach(x => { if (x.art === 'person') { n += x.l.length; g += x.gemeldet; } }); return [n, g]; };
   { const alt = lage; lage = (...a) => { const r = alt(...a), k = S.scale.toFixed(3) + '|' + S.zoom; if (ebene) ebene.style.setProperty('--fk', (1 / S.scale).toFixed(4)); if (k !== war || !$('welt').classList.contains('flug')) { war = k; platzBald(); } return r; }; }
   function karte(k) { const e = G.get(k); if (!e || !e.g) return; const g = e.g, o = O[g.o] || {}, art = { gemeldet: 'gemeldet', plan: 'laut Plan', offen: 'noch nicht gemeldet', da: '' };
     FILMG.karte({ titel: `${o.name || ''}: ${g.l.length} ${WORT[g.art][g.l.length === 1 ? 0 : 1]}`, saetze: g.l.map(([p, s]) => [p.name, `${FILMG.uhr(s.de)} bis ${FILMG.uhr(s.bis)}`, art[stand(p, s)]].filter(Boolean).join(' · ')), quelle: [...new Set(g.l.map(([, s]) => FILMG.quelleWort(s.quelle)))].join(', ') + (g.gemeldet ? ' und Meldungen im Verlauf' : ''), ort: g.o }); }
@@ -36,6 +40,6 @@ const FILMGR = (() => {
     if (!ebene) { ebene = document.createElement('div'); ebene.id = 'filmb'; $('schilder').after(ebene); const q = $('welt2'), mit = () => { ebene.style.transform = q.style.transform; ebene.classList.toggle('flug', q.classList.contains('flug') || $('welt').classList.contains('flug')); }; new MutationObserver(mit).observe(q, { attributes: true, attributeFilter: ['style', 'class'] }); mit(); ebene.style.setProperty('--fk', (1 / S.scale).toFixed(4)); ebene.addEventListener('click', e => { const b = e.target.closest('.fgr'); if (b) { e.stopPropagation(); karte(b.dataset.gr); } }); }
     G.forEach(e => e.el.remove()); G.clear(); jetzt = FILM.jetzt(); melder = new Map(); if (NE) FAKT.forEach((q, i) => { if (q.m >= 0 && MELD.test(q.a)) { const k = 'ma.' + q.m; if (!melder.has(k)) melder.set(k, []); melder.get(k).push(FILMG.wann(i)); } });
   }
-  return { bauen, zeigen, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => s.quelle), el: e.el })), platz };
+  return { bauen, zeigen, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => s.quelle), el: e.el })), platz, frei, zahlen };
 })();
 window.FILMGR = FILMGR;
