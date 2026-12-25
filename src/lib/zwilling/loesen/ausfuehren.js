@@ -50,6 +50,10 @@ async function mitAufgabe(r, l, ursache, dinge, wer) {
   if (!r.getan.length || r.rest || !dossierAn() || !loestWirklich(l.porte, l.id)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
   try { const x = await f({ geloest: relaisVon(ursache, dinge.filter((d) => da.has(d.id))), davor: r.zurueck }, wer); return x ? { ...r, zurueck: x.zurueck, hinweis: [r.hinweis, x.hinweis].filter(Boolean).join(" ") } : r; } catch (e) { console.warn("[zwilling-loesen] Relais", e && e.message); return r; }
 }
+/** Während die Stadt fragt, ob das Netz trägt : die Türen holen, und was die Tür « <porte>Vorab » schon lesen kann (Z4, 25.12.2026). Schreibt nichts, urteilt nichts, wirft nie. */
+export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
+}
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);

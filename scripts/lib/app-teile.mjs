@@ -23,7 +23,7 @@ export const SPAET = ["PlanEdit", "LohnMonatView", "FinanzenView", "MaterialView
 /** Atteints seulement par un morceau sorti, mais ils AGISSENT à leur chargement (une lecture ou une écriture s'inscrit, un geste s'écoute) : le noyau les charge
  *  pour eux-mêmes, chez tout le monde, comme avant. Banc qui les cherche : src/__tests__/start-app-teile-1224/. */
 export const WIRKEN = ["../hooks/einmalTor1224.js", "../modules/smart/zeilenTuer.js", "../lib/fixProfileSicht1216.js", "../modules/standardwerte/repository.js", "../lib/boxMehr.js",
-  "../modules/stammdaten/baustellenAdressen.js", "../modules/smart/StartLage.jsx",
+  "../modules/stammdaten/baustellenAdressen.js",
   "../lib/reiterOben.js", "../components/sichtbarDruck.js", "../modules/arbeitsunfall/repository.js",
   "../lib/homonymRestMaId.js", "../modules/antraege/checkinStatus.js", "../modules/chat/eingangWarten.js", "../modules/einsatzsteuerung/repository.js"];
 /** Les écrans sortis d'App.jsx dans leur propre fichier, qui y lisent encore des noms → le morceau avec lequel ils arrivent. */

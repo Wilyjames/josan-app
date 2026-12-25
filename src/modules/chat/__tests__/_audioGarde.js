@@ -1,6 +1,7 @@
 // rev-chat F20-H2 (11.11) : le garde « audio de Team intact » laisse passer UNE correction, celle de l'audit dispoteam
 // (H2) : la clé "stopp-fehler" ajoutée et `scheitern("stopp-fehler")` au lieu de `scheitern("fehler")` à l'arrêt.
 // Toute autre ligne changée dans dispoteam/audio rougit, comme avant.
+import { vorDiktat } from "../../../__tests__/stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
 export function audioNurStoppFehler(patch) {
   const zeilen = String(patch || "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
   const norm = (z) => z.slice(1).trim().replace(/,$/, "");
@@ -12,7 +13,7 @@ export function audioNurStoppFehler(patch) {
 // rev-chat (11.11) : la même règle pour DispoChatFaeden.jsx — seule passe la correction « le brouillon tapé
 // pendant l'envoi n'est plus effacé » (brouillonNachSenden, comme côté Mitarbeiter depuis le 13.09).
 export function dispoNurEntwurf(patch) {
-  const zeilen = String(patch || "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
+  const zeilen = (patch ? vorDiktat("src/modules/chat/components/DispoChatFaeden.jsx", String(patch)) : "").split("\n").filter((z) => /^[+-]/.test(z) && !/^(\+\+\+|---) /.test(z));
   const weg = zeilen.filter((z) => z[0] === "-").map((z) => z.slice(1).trim()).sort();
   const neu = zeilen.filter((z) => z[0] === "+").map((z) => z.slice(1).trim()
     .replace("todayMitternacht, brouillonNachSenden,", "todayMitternacht,")

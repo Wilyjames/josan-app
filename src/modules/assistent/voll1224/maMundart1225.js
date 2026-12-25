@@ -76,7 +76,8 @@ export function spaeterSatz(q) {
 export function maTreu(m, q) {
   const s = String(q || "").trim(), viel = s.split(/\s+/u).length > 4, gross = `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`.replace(/[\s.!]+$/u, "");
   if (m === "Das Auto ist kaputt" && viel) return `Am Auto ist ein Schaden: ${gross}`;
-  if (m === "Es gab einen Unfall" && /\b(?:app|handy|telefon|tablet|programm)\b/iu.test(s) && !/\b(?:verletzt|blutet|kopf|kollege)\b/iu.test(s)) return `Schreib der Disposition: ${gross}`;
+  if (m === "Es gab einen Unfall" && /\bblut\s*(?:spend|abnahme|abnehm|test|probe)/iu.test(s)) return `Schreib der Disposition: ${gross}`;
+  if (m === "Es gab einen Unfall" && /\b(?:app|handy|tele(?:f|ph)on\w*|phone|portable|tablet|programm)\b/iu.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) && !/\b(?:verletzt|blutet|kopf|kollege)\b/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Ich mache Feierabend" && (!FEIERABEND.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || ANDERES.test(s))) return null;
   if (/^(?:Das Gerät ist kaputt|Hier fehlt Material)$/u.test(m || "") && viel && /\b\d/u.test(s)) return `Schreib der Disposition: ${gross}`;
   if (/^Ich habe (?:heute|gestern) von /u.test(m || "") && /\b(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|\p{L}+tag|mittwoch)\b|\d\s*(?:std|stunden)\b|\d\.\d/iu.test(s)) return `Schreib der Disposition: ${gross}`;   // « am 3 dezember 10 stunden, nicht 8 » ist nicht « heute von 3 bis 8 »

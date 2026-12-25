@@ -60,7 +60,7 @@ export const FAELLE = [
       /Dienst-Std\. im Plan \(alle Posten\) 48 Std\. Std\. möglich, wenn bestätigt 16 Std\. Teams vollständig 2 von 3/,   // 3 × 2 × 8 Std.
       /Fahrzeug: V-B: Fahrzeug in der Werkstatt \(Panne\)/,
       // d35194252ff (« 150 SA + 100 SI ») et 6155fb07649 (concept:v2_lage_komplett_1219 : raison et chaîne par Einsatz) — chaîne EXACTE, sans .{0,20}
-      /blockiert 2 nicht möglich Baustelle Los B Mo 14\.12\., 22–6 Uhr · Team 150 SA \+ 100 SI blockiert · Fahrzeug fehlt: 1 × zulässiges Fahrzeug Kette bricht bei 2 · Geplant: Fahrzeug fehlt: 1 × zulässiges Fahrzeug nicht möglich Baustelle Los C/,
+      /nicht möglich 2 nicht möglich Baustelle Los B Mo 14\.12\., 22–6 Uhr · Team 150 SA \+ 100 SI nicht möglich · Fahrzeug fehlt: 1 × zulässiges Fahrzeug Kette bricht bei 2 · Geplant: Fahrzeug fehlt: 1 × zulässiges Fahrzeug nicht möglich Baustelle Los C/,
       /Quellen: 8 gelesen · 7 nicht gelesen/,
     ] }],
     fehlt: [{ stand: null, heute: HEUTE, schirme: ["wochenplan", "krise", "lageVoll"], muss: [...LEER_ECHT, ...LEER_LAGE, /Diese Woche: nicht gelesen\./] }],

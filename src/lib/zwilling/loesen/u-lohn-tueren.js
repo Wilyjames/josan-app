@@ -98,14 +98,26 @@ async function schrittKann({ dinge }, wer, H) {
 }
 
 // ---------- Freigabe ----------
+/** Beim Druck auf « freigeben » fragt die Stadt zuerst, ob das Netz trägt (warten1225.js) : in derselben Zeit liest der Lohn schon den Monat (nur lesen). Er gilt für diesen einen Druck, höchstens zehn Sekunden ; sonst wird neu gelesen. */
+let VORAB = null;
+async function freigebenVorab(_a, wer, H) { if (!darf(wer)) return; const v = VORAB = { H, drole: wer.drole, am: Date.now(), M: lohnLesen(H, wer) }; await v.M; }
+const vorabOderJetzt = async (H, wer) => {
+  const v = VORAB; VORAB = null; const M = v && v.H === H && v.drole === wer.drole && Date.now() - v.am < 10000 ? await v.M : null;
+  return M && L(M.kette.schritte).some((x) => x.id === "freigabe" && x.stand !== "nicht_gelesen") ? M : lohnLesen(H, wer);
+};
+/** Ein Gang durch den Monat (Z4, 25.12.2026) : die Tür des Lohns liest ihre Prüfungen, während `wahl` den Monat liest und sagt, wer fertig ist. */
 async function freigeben({ dinge }, wer, H) {
-  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "freigabe"); if (!s || s.stand === "nicht_gelesen") return nichts(dinge, UNGELESEN);
-  const p = L(dinge).map(lohnDing), nur = p.length && p.every((x) => x.art === "person") ? p.map((x) => x.schluessel) : null, l = L(s.bereite).filter((x) => !nur || nur.includes(txt(x.mitarbeiterId)));
-  if (!l.length) return nichts(dinge, s.stand === "fertig" ? "Alle Löhne sind schon freigegeben." : `Noch kein Lohn ist fertig. ${L(s.grund).slice(1)[0] || L(s.grund)[0] || ""}`.trim());
-  if (l.some((x) => x.brutto == null)) return nichts(dinge, "Das kann nur, wer die Beträge je Person sieht.");
-  const args = { monat: M.D.monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }, r = await (await H.freigaben()).loehneFreigeben({ ...args, ids: l.map((x) => x.mitarbeiterId), bruttos: Object.fromEntries(l.map((x) => [x.mitarbeiterId, x.brutto])) });
-  if (!r || !r.ok) return nichts(dinge, txt(r && r.refus && r.refus.text) || "Es wurde nichts freigegeben."); const neu = L(r.neu), da = neu.map(([id]) => txt((l.find((x) => x.mitarbeiterId === id) || {}).name)).filter(Boolean);
-  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(M.D.monat)} freigegeben, ${uhr()}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", namen: da, zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat: M.D.monat, neu, dinge: L(dinge) } } : null };
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); let l = [], monat = "";
+  const wahl = async () => {
+    const M = await vorabOderJetzt(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "freigabe"), abbruch = (text) => ({ abbruch: { eigen: nichts(dinge, text) } }); if (!s || s.stand === "nicht_gelesen") return abbruch(UNGELESEN);
+    const p = L(dinge).map(lohnDing), nur = p.length && p.every((x) => x.art === "person") ? p.map((x) => x.schluessel) : null; l = L(s.bereite).filter((x) => !nur || nur.includes(txt(x.mitarbeiterId))); monat = M.D.monat;
+    if (!l.length) return abbruch(s.stand === "fertig" ? "Alle Löhne sind schon freigegeben." : `Noch kein Lohn ist fertig. ${L(s.grund).slice(1)[0] || L(s.grund)[0] || ""}`.trim());
+    if (l.some((x) => x.brutto == null)) return abbruch("Das kann nur, wer die Beträge je Person sieht.");
+    return { D: M.D, ids: l.map((x) => x.mitarbeiterId), bruttos: Object.fromEntries(l.map((x) => [x.mitarbeiterId, x.brutto])) };
+  };
+  const r = await (await H.freigaben()).loehneFreigeben({ wahl, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name });
+  if (r && r.eigen) return r.eigen; if (!r || !r.ok) return nichts(dinge, txt(r && r.refus && r.refus.text) || "Es wurde nichts freigegeben."); const neu = L(r.neu), da = neu.map(([id]) => txt((l.find((x) => x.mitarbeiterId === id) || {}).name)).filter(Boolean);
+  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(monat)} freigegeben, ${uhr()}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", namen: da, zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat, neu, dinge: L(dinge) } } : null };
 }
 async function freigabenZurueck({ monat, neu, dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.freigaben()).loehneFreigebenZurueck({ monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name, ergebnis: { neu } });
@@ -186,7 +198,7 @@ async function nachfragenKann({ dinge }, wer, H) {
   return Array.isArray(ohne) ? [...new Set(l.filter(([, f]) => txt(f.person.maId) && !ohne.includes(txt(f.person.maId))).map(([id]) => id))] : null;
 }
 
-const alle = { [T.SCHRITT]: schritt, lohnSchrittKann: schrittKann, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen, lohnNachfragenKann: nachfragenKann };
+const alle = { [T.SCHRITT]: schritt, lohnSchrittKann: schrittKann, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, [`${T.FREI}Vorab`]: freigebenVorab, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen, lohnNachfragenKann: nachfragenKann };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const lohnLoesenTueren = (H = LOHN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e)); } }]));
 export const TUEREN = lohnLoesenTueren();

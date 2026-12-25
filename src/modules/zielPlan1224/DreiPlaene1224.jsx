@@ -20,7 +20,7 @@ const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
 import { offeneZiele, wochenFehlen, zielAusOffen, TAGE_VORAUS } from "./offeneZiele.js"; import { uhrVon } from "./uhr.js";
-import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js";
+import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js"; import { usePlanErfahrung } from "./planErfahrung1225.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 /** Ce qu'un plan écrirait : qui, quel jour, dans quelle fonction. Deux calculs qui rendent la même image proposent le même plan. */
@@ -126,7 +126,8 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
   const fehlen = useMemo(() => (offenListe ? wochenFehlen(stand, { heute }) : []), [offenListe, stand, heute]), geholt = useRef(new Set());
   useEffect(() => { if (onWocheLaden) for (const m of fehlen) if (!geholt.current.has(m)) { geholt.current.add(m); Promise.resolve().then(() => onWocheLaden(m)).catch(() => {}); } }, [fehlen, onWocheLaden]);
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
-  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const erfahrung = usePlanErfahrung(ziel.baustelle, heute);
+  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren, erfahrung]);   // eslint-disable-line react-hooks/exhaustive-deps
   //  L'app relit son plan pendant que la page est ouverte (surtout devant la ville) : tant que le but, le jour et le droit sur les montants sont les mêmes, le dernier résultat
   //  complet reste à l'écran pendant le nouveau calcul, et le choix reste si le même plan en ressort. L'écriture relit la semaine de toute façon (args.gesehen).
   const frage = useMemo(() => ({}), [heute, ziel, rolle]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -204,7 +205,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
   //  un plan par tour : le premier affichage n'attend pas la recherche, et un but changé arrête le calcul d'avant
   useEffect(() => {
     if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
-    let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren };
+    let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren, erfahrung };
     const zeigen = (x) => setErg((e) => (e.frage === frage && e.r && e.r.fertig && x.gelesen && !x.fertig ? e : { marke, frage, r: x, k: x.ziel || e.k }));
     //  dans un Worker : l'écran reste vivant ; sans Worker, le même calcul ici, un plan par tour
     const aufDerSeite = () => {
@@ -214,7 +215,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
     };
     const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, () => { if (lebt) aufDerSeite(); });
     return () => { lebt = false; halt(); if (uhr) clearTimeout(uhr); };
-  }, [stand, heute, ziel, rolle, marke, frage, eingetragen, anfahrtVon, lehren]);
+  }, [stand, heute, ziel, rolle, marke, frage, eingetragen, anfahrtVon, lehren, erfahrung]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const unterschiede = unterschiedZeilen(plaene, namen);

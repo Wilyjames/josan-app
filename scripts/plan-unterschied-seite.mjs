@@ -18,7 +18,7 @@ ${m[1]}/* </gemeinsam> */
   /* Der Weg: die ganze Woche, hin und zurück. Fehlt eine Entfernung oder eine Fahrzeit, wird sie nicht verglichen. */
   const weg = x => { const k = KOSTEN.von(x), z = k.z || []; return { eur: k.unvoll ? null : k.eur, km: k.ohneKm ? null : k.km, wegMin: z.every(q => q.zeit != null) ? z.reduce((n, q) => n + q.zeit * 2 * q.fahrten, 0) : null, geschaetzt: !!k.gesch }; };
   const plan = o => ({ ...lesen(o.x), ...weg(o.x), minuten: Math.round(o.std * 60) });
-  return { gleich: (a, b) => planGleich(lesen(a), lesen(b)), zeilen: l => planUnterschiede(l.map(plan), { namen: l.map(o => o.t), betraege: KOSTEN.darf() }) };
+  return { gleich: (a, b) => planGleich(lesen(a), lesen(b)), zeilen: l => planUnterschiede(l.map(plan), { namen: l.map(o => o.t), betraege: KOSTEN.darf() && (v => Math.round(v).toLocaleString('de-DE') + ' €') }) };
 })();
 `;
 }

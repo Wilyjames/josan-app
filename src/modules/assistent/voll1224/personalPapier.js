@@ -16,7 +16,7 @@ const lebt = (x) => x && !x.deletedAt, flach = (s) => ` ${klein(s).replace(/ß/g
 /** Le type nommé dans la phrase : le nom entier, sinon tous ses mots longs, sinon un sigle (« G25 », « SiPo ») qu'un seul type porte. */
 export function typGenannt(satz, typen) {
   const s = flach(satz), da = (typen || []).filter((t) => lebt(t) && txt(t.name)), ganz = da.filter((t) => s.includes(flach(t.name))).sort((a, b) => b.name.length - a.name.length); if (ganz.length) return [ganz[0]];
-  const w = (t) => flach(t.name).trim().split(" ").filter((x) => (x.length >= 4 && !/^(?:nachweis|schein|ausweis|dokument|bescheinigung)$/u.test(x)) || /^\p{L}\d+$/u.test(x)), passt = (x) => s.includes(` ${x} `) || (x.length >= 6 && s.includes(` ${x.replace(/(?:schein|nachweis|ausweis)$/u, "")}`)) || s.trim().split(" ").some((y) => y.length >= 4 && x.startsWith(y));
+  const w = (t) => flach(txt(t.name).replace(/\([^)]*\)/gu, " ")).trim().split(" ").filter((x) => (x.length >= 4 && !/^(?:nachweis|schein|ausweis|dokument|bescheinigung)$/u.test(x)) || /^\p{L}\d+$/u.test(x)), passt = (x) => s.includes(` ${x} `) || (x.length >= 6 && s.includes(` ${x.replace(/(?:schein|nachweis|ausweis)$/u, "")}`)) || s.trim().split(" ").some((y) => y.length >= 4 && x.startsWith(y));
   return da.filter((t) => w(t).length && w(t).every(passt));
 }
 
@@ -140,7 +140,7 @@ export const papierTueren = () => ({
 const B = "^(?:bitte\\s+)?", PSA = "(?:schutzausrüstung|psa|arbeitskleidung|(?:warn|sicherheits|arbeits|schutz|winter|regen)?(?:westen?|jacken?|hosen?|schuhe?|stiefel|helme?|brillen?|handschuhe?|kleidung))(?![\\p{L}])";
 const g = (id, titel, re, lesen, mehr = {}) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ["dokumente", "psakleidung"], re: new RegExp(re, "iu"), lesen, ...mehr }), KEIN = /\b(?:aufgabe|baustelle|kunde|fahrzeug|unterkunft|projekt|schicht|frist|abweichung)\b/iu, ok = (s) => !KEIN.test(teilen(s).kopf);
 export const PAPIER_GESTEN = Object.freeze([
-  g("nachweis_eintragen", "Nachweis eintragen", `${B}(?:trag|erfass|änder|aktualisier|verlänger|setz)\\S*\\b.*(?:nachweis|schein|ausweis|erlaubnis|\\bg\\s?\\d{2}\\b|bescheinigung|zeugnis|erste\\s+hilfe)\\b.*\\b(?:gültig|bis)\\b.*\\d`, nachweisLesen, { passt: ok }),
+  g("nachweis_eintragen", "Nachweis eintragen", `${B}(?:trag|erfass|änder|aktualisier|verlänger|setz)\\S*\\b.*(?:nachweis|schein|ausweis|erlaubnis|\\bg\\s?\\d{2}\\b|bescheinigung|zeugnis|erste\\s+hilfe)\\b.*\\b(?:gültig|bis)\\b.*\\d|${B}trag\\S*\\s+bei\\s.*\\bden\\s+nachweis\\s.*\\sein$`, nachweisLesen, { passt: ok }),
   g("psa_ausgabe", "Schutzausrüstung ausgeben", `${B}(?:trag|erfass|buch)\\S*\\b.*\\bausgabe\\b.*${PSA}`, ausgabeLesen, { passt: ok }),
   g("psa_rueckgabe", "Schutzausrüstung zurück", `${B}(?:trag|erfass|buch)\\S*\\b.*${PSA}.*\\b(?:zurückgegeben|rückgabe|zurück)\\b`, rueckgabeLesen, { passt: (s, welt, k) => ok(s) && !!k && ["verwaltung", "chefin", "master"].includes(k.drole) }),
   g("psa_bestellen", "Schutzausrüstung bestellen", `${B}bestell\\S*\\b.*${PSA}`, bestellungLesen, { passt: (s, welt, k) => ok(s) && !!k && !(k.drole !== "verwaltung" && /\bnach[.!]?$/iu.test(s)) && (["verwaltung", "chefin", "master"].includes(k.drole) || /schutzausrüstung|sicherheitsschuh|warnweste|warnjacke/iu.test(s)), wer: (d) => ["verwaltung", "chefin", "master"].includes(d) }),

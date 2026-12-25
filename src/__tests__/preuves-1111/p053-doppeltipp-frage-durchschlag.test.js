@@ -13,6 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import process from "node:process";
 import { css } from "../../styles.js";
 import { buendeln } from "../mod-gemeinsam-1111/_chromium.js";
@@ -46,11 +47,13 @@ beforeAll(async () => {
     await ctx.route(/^https?:\/\//, (r) => r.abort());
     page = await ctx.newPage();
     page.on("pageerror", (e) => { seitenFehler.push(String(e.message).slice(0, 200)); });
-    await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head>
+    // 25.12 (LOTS-RESTES) : en UN morceau le script pèse 89 Mo (l'app, elle, garde ses morceaux) ; setContent l'envoyait par le fil de Playwright, qui coupe. La page le lit sur le disque.
+    writeFileSync(path.join(tmp, "banc.js"), js); writeFileSync(path.join(tmp, "banc.html"), `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head>
       <body><div id="host"></div>
       <button id="dessous" style="position:fixed;left:0;right:0;bottom:0;height:90px;width:100%;z-index:1">Lage</button>
       <script>window.__dessous=0;document.getElementById("dessous").addEventListener("click",()=>{window.__dessous++;});</script>
-      <script>${js}</script></body></html>`);
+      <script src="banc.js"></script></body></html>`);
+    await page.goto(pathToFileURL(path.join(tmp, "banc.html")).href);
     await page.waitForFunction(() => typeof window.__frage === "function");
   } catch (e) { grund = String((e && e.message) || e).slice(0, 200); }
 }, 120000);

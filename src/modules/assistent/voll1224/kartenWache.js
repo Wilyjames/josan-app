@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
+import { verbessert } from "../../../lib/assistent/freieSaetze1225.js"; import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -48,7 +48,7 @@ function tage(satz, jetzt) { return [...datumZahlen(satz).matchAll(TAGE_RE)].map
 const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})(?:\.(?!\d{3}(?!\d))|(?=\s*(?:·|$)))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
 
 /** App des Mitarbeiters (MA-3 25.12) : « die Stunden von Dienstag » ist der letzte Dienstag, « Freitag frei », gesagt an einem Freitag, der nächste ; die Karte zeigt das Datum, und es ist derselbe Wochentag. */
-const gleicherWochentag = (t, b, k) => /^ma_/u.test(txt(b.buero && b.buero.id)) && /(?:tag|mittwoch)$/iu.test(t.wort) && [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)].some((m) => new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00Z`).getUTCDay() === new Date(`${t.iso}T12:00:00Z`).getUTCDay());
+const gleicherWochentag = (t, b, k) => /^(?:ma_|ist-aendern$)/u.test(txt(b.buero && b.buero.id)) && /(?:tag|mittwoch)$/iu.test(t.wort) && [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)].some((m) => new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00Z`).getUTCDay() === new Date(`${t.iso}T12:00:00Z`).getUTCDay());
 /** « Mittwoch bis Freitag », gesagt an einem Donnerstag : der Freitag nach dem Mittwoch, nicht der morgige (A1). */
 const hatWochentag = (t, k) => [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)].some((m) => new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00Z`).getUTCDay() === new Date(`${t.iso}T12:00:00Z`).getUTCDay());
 /**
@@ -86,6 +86,6 @@ function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
 }
 /** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */
 export function gewacht(saetze, b, o = {}) {
-  let l = null; try { l = kartenLuecke(saetze, b, o); } catch { l = null; } if (!l) return b; let W = []; try { const S = (saetze || []).filter(Boolean); W = l.wege || wege(S.at(-1), { ...o, dazu: besser(S.at(-1), o.welt, o.jetzt, o.kontext && o.kontext.drole) }); } catch { W = []; }
+  let l = null; try { l = kartenLuecke([saetze].flat().map((s) => (s ? verbessert(s) : s)), b, o); } catch { l = null; } if (!l) return b; let W = []; try { const S = [saetze].flat().filter(Boolean); W = l.wege || wege(S.at(-1), { ...o, dazu: besser(S.at(-1), o.welt, o.jetzt, o.kontext && o.kontext.drole) }); } catch { W = []; }
   return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, W.length ? "Was soll ich tun?" : "Sag es mir bitte noch einmal: wer, was und wann."], chips: W }) };
 }

@@ -4,6 +4,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   baustellenAdresse1225: { porte: "baustellenAdresse1225Zurueck", text: "Die alte Adresse wieder eintragen" },
   auftragProjekt1225: { porte: "auftragProjekt1225Zurueck", text: "Den Auftrag wieder zum alten Projekt legen" },
   fahrzeugTausch1225: { porte: "fahrzeugTausch1225Zurueck", text: "Die Fahrzeuge wieder zurücktauschen" },
+  personName1225: { porte: "personName1225Zurueck", text: "Den alten Namen wieder eintragen" },
   personalnummer1225: { porte: "personalnummer1225Zurueck", text: "Die Personalnummer wieder wie vorher setzen" },
   projektAnlegen: { porte: "projektAnlegenWeg", text: "Das neue Projekt wieder löschen" },
   projektAbschliessen: { porte: "projektWiederOeffnen", text: "Das Projekt wieder aus dem Archiv holen" },

@@ -4,6 +4,7 @@
 //  « telefonnummer vom sakra » wollte die eigene Nummer ändern. Hier steht nur, was der Satz eindeutig sagt ; alles andere bleibt bei den anderen Lesern.
 //  Gelesen wird ohne Umlaut (« fr[ue]h »), damit \b überall stimmt.
 // ============================================================
+import { euroGesagt } from "../../../lib/format.js";
 import { spaeterSatz } from "./maMundart1225.js";
 const ohne = (s) => String(s).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[\s,;]+/g, " ").replace(/[?.!\s]+$/g, "").trim();
 const MONAT = "(januar|februar|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)";
@@ -21,9 +22,9 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if (/^(?:hatte |es gab )?(?:einen |ein )?unfall mit (?:dem |unserem |meinem )?(?:auto|bus|wagen|transporter|kombi)$/.test(s)) return { unfallAuto: true };
   // Geld
   if (/\bgeld (?:fuer|zum|fuers) (?:den |das )?(?:diesel|benzin|sprit|tanken|tank)$/.test(s) && !hat("wann|wo|wie|wieviel")) return "Ich brauche Tankgeld";
-  if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
+  if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${euroGesagt(m[1])}`;
   if (/\b(?:lohn|geld|gehalt) (?:schon )?(?:frueher|eher|vorher)\b/.test(s) && hat("kann|koennen|will|moechte|brauch\\w*")) return "Ich brauche einen Vorschuss";
-  if (/\bgetankt\b/.test(s) && !/\beuro \d\d\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
+  if (/\bgetankt\b/.test(s) && !/\beuro \d\d\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${euroGesagt(m[1] || m[2])}`;
   // Unterkunft
   if (/\b(?:zimmer|haus|wohnungs?) ?schluessel\b/.test(s) && hat("passt|geht|klemmt|abgebrochen|kaputt|funktioniert")) return `In der Unterkunft gibt es ein Problem: ${worte}`;
   if ((/^(?:wer|mit wem)\b/.test(s) && /\b(?:wohn\w*|schlaef\w*|schlaf\w*|zimmer|unterkunft)\b/.test(s) && !kollege) || /\bzimmer raus\b|\bauszug\b|\bzimmer (?:abgeben|raeumen|verlassen)\b/.test(s)) return `Schreib der Disposition: ${worte}`;

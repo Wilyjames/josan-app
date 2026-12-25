@@ -250,13 +250,15 @@ export function zusammen(erst, zweit, { kennt = () => true, name = () => false, 
   //  Was frei gehört wurde und selbst in einem Satz des Hauses steht, bleibt (« frei haben » wurde « feierabend », gemessen am 24.12. an langen Befehlen).
   const ew = e.map((x) => x.word), steht = (t) => { const von = e.indexOf(t.a[0]), bis = von + t.a.length; if (t.a.length < 2 || mittel(t.a) < 0.8 || name(worte(t.b))) return false; for (let k = Math.max(0, von - 1); k <= von && k + 3 <= e.length; k++) if (k + 3 >= bis && folge(ew.slice(k, k + 3).join(" "))) return true; return false; };
   const geraten = (t) => worte(t.a) !== worte(t.b) && t.b.length > 0 && !name(worte(t.b)) && !belegt(t);
-  if (z.length <= 16 && weit <= 0.4 && !teile.some(gehoertSicher) && !teile.some(geraten) && !teile.some((t) => worte(t.a) !== worte(t.b) && steht(t)) && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
+  const erfunden = (t) => streit && t.b.length === 1 && worte(t.a) !== worte(t.b) && name(worte(t.b)) && abstand(t.a, t.b) > 0.34;   // im Diktat nie ein Vorname, wo er nicht klang (« Ladekabel » wurde « Alba die Kabel », gemessen am 25.12.)
+  if (z.length <= 16 && weit <= 0.4 && !teile.some(erfunden) && !teile.some(gehoertSicher) && !teile.some(geraten) && !teile.some((t) => worte(t.a) !== worte(t.b) && steht(t)) && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
   const vertraut = z.filter((x) => gut(x) >= 0.75).length / z.length >= 0.65 && weit <= 0.5 && verdraengt < 2;
-  const strittig = []; const l = teile.flatMap((t, nr) => { const r = waehlen(t, nr); if (r === t.a && worte(t.a) !== worte(t.b)) strittig.push(...t.a.filter((x) => (gut(x) < 0.9 || mittel(t.b) >= 0.9) && !t.b.some((y) => y.word === x.word))); else strittig.push(...r.filter((x) => gut(x) < 0.65)); return r; });   // `strittig` : hier waren sich die beiden Hörer nicht einig, oder keiner war sicher
+  const strittig = []; const l = teile.flatMap((t, nr) => { const r = waehlen(t, nr); if (r === t.a && worte(t.a) !== worte(t.b)) strittig.push(...t.a.filter((x) => (gut(x) < 0.9 || mittel(t.b) >= 0.9) && !t.b.some((y) => y.word === x.word))); else strittig.push(...r.filter((x) => gut(x) < 0.65 || (r === t.b && worte(t.a) !== worte(t.b) && name(x.word) && abstand(t.a, t.b) > 0.25))); return r; });   // `strittig` : hier waren sich die beiden Hörer nicht einig, oder keiner war sicher
   return fertig(l.map((x) => x.word), vertraut, strittig.map((x) => x.word));
   function waehlen(t, nr) {
     const { a, b } = t; if (worte(a) === worte(b)) return b; if (!b.length || b.some((x) => x.word === "[unk]")) return a;
     const d = abstand(a, b), cb = mittel(b);
+    if (erfunden(t)) return a;
     if (name(worte(b))) return cb >= 0.6 && (vertraut ? d <= 0.62 : d <= 0.4 && name(worte(b), true)) ? b : a;
     if (!vertraut || gehoertSicher(t, nr) || geraten(t) || steht(t)) return a;
     if (nr === 0 && b.length <= 2 && a.length <= 3 && cb >= 0.55 && d <= 0.8 && teile.length > 2) return b;   // das erste Wort trägt den Befehl (« Plane », « Zeig ») und geht am leichtesten unter ; der Rest ist hier schon sicher

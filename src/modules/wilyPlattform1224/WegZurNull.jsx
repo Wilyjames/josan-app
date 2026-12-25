@@ -28,17 +28,19 @@ export default function WegZurNull({ ctx, start = null, entscheidungen = null, o
   const liste = useGemeinsameListe(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen }), [liste, minute, entscheidungen]);
   return woche ? <Weg ctx={ctx} woche={woche} start={start} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }
+/** Une chose réglée se reconnaît à sa cause et à elle-même : relue, la liste donne parfois un autre nom à la même étape, elle reviendrait en double. */
+const dingKey = (x, d) => `${x.loesen.ursache}|${d.id}`, dingeVon = (x) => (x.loesen ? x.loesen.dinge.map((d) => dingKey(x, d)) : []);
 /** Dans la ville, une partie seulement a été réglée : l'étape garde les autres choses, son bouton ne reprend pas ce qui est fait. */
-const restVon = (x, getan) => { const l = x.loesen ? x.loesen.dinge.filter((d) => !getan.has(`${x.id}|${d.id}`)) : []; return !x.loesen || l.length === x.loesen.dinge.length ? x : { ...x, teil: [x.loesen.dinge.length - l.length, x.loesen.dinge.length], loesen: { ...x.loesen, dinge: l } }; };
+const restVon = (x, getan) => { const l = x.loesen ? x.loesen.dinge.filter((d) => !getan.has(dingKey(x, d))) : []; return !x.loesen || l.length === x.loesen.dinge.length ? x : { ...x, teil: [x.loesen.dinge.length - l.length, x.loesen.dinge.length], loesen: { ...x.loesen, dinge: l } }; };
 /** `bank` : des portes comptées, pour les essais seulement. */
 export function Weg({ ctx, woche, start = null, oeffne = null, sonst = null, bank = {}, tuer }) {
   const { tt, tueren } = ctx, [fertig, setFertig] = useState(() => schonGetan()), [auf, setAuf] = useState(start);
   useEffect(() => erledigtAbonnieren(() => setFertig((l) => (l.some(wiederOffen) ? l.filter((x) => !wiederOffen(x)) : l))), []);   // der Beweis aus der Stadt kommt oft erst hier an
   useEffect(() => { getanMerken(fertig); }, [fertig]);
   // la source relue a dit « geprüft » (components/loesen/erledigt.js#beweisLegen) : cette étape n'attend plus rien, même si la liste la porte encore un moment
-  const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).map((x) => x.id).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
+  const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).flatMap(dingeVon).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
   // réglé ici : seulement CES choses-là ; une nouvelle du même genre arrive, elle est une étape de plus
-  const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)).map((x) => restVon(x, getan)), steht = woche.schritte.filter((x) => durch(x) && !geprueft.has(x.id)).length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
+  const getan = new Set(fertig.flatMap(dingeVon)), durch = (x) => !!x.loesen && dingeVon(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)).map((x) => restVon(x, getan)), steht = woche.schritte.filter((x) => durch(x) && !dingeVon(x).every((id) => geprueft.has(id))).length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
   if (!n && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return sonst;
   const titel = !woche.zaehlt || (!woche.ganz && !n) ? tt("Deine nächsten Schritte") : !woche.ganz ? `${tt("Noch")} ${n} ${tt(n === 1 ? "Schritt für diese Woche" : "Schritte für diese Woche")}` : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt("Diese Woche ist bei dir nichts mehr zu tun");
   const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : "";

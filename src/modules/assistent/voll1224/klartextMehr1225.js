@@ -1,5 +1,6 @@
 // S5, 25.12.2026 (dritte Prüfung von Z0 : 47 Aufträge, halb gesagt oder in Mundart) — WEITERE REGELN FÜR klartext1225.js, dieselbe Form : [trifft?, Satz].
 // « d baka send do, vierzg stück » → « Die Lieferung mit den Absperrbaken ist da, 40 Stück ». Eine Regel greift nur, wenn sie alles hat, was die Karte braucht ; das letzte Wort hat immer die Karte mit ihrem « Ja ». PUR.
+import { euroGesagt } from "../../../lib/format.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 
 const DING = "\\p{L}*(?:leuchten?|lampen?|baken?|gittern?|kellen?|hörner|horn|geräte?|magnete?|schilder|schild|kabel|helme?|westen?|bagger|zelte?|kegel|tafeln?|funkgeräte?)";
@@ -48,7 +49,7 @@ export const MEHR = [
   [/^(?:ruf|hol|mach|zeig)\p{L}*\b.*\bakte\b.*\b(?:auf|her|an)\b/iu, (x) => (x.P.length === 1 ? `Zeig mir die Personalakte von ${x.P[0]}` : null)],
   [/\burlaub\b.*\bgenehmigen\b/iu, (x) => (x.P.length === 1 && /^(?:tu|mach|bitte|den|der|die)\b/iu.test(x.s) && !/\b(?:nicht|wer|kann|darf)\b/iu.test(x.s) ? `Genehmige den Urlaub von ${x.P[0]}` : null)],
   [/\bstunden\b.*\bdrauf\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s+stunden/iu.exec(x.s); return x.P.length === 1 && n && x.vergangen ? `Trag bei ${x.P[0]} am ${x.vergangen} ${n[1]} Stunden mehr ein` : null; }],
-  [/^(?:raise|erhöh\p{L}*|lohnerhöhung|gehaltserhöhung)\b|\beuro\s+mehr\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.s), m = /\bab\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/iu.exec(x.s); if (x.P.length !== 1 || !n) return null; const i = m ? "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|").indexOf(m[1].toLowerCase()) + 1 : 0, j = +x.heute.slice(0, 4), ab = x.d[0] || (i ? `01.${String(i).padStart(2, "0")}.${i <= +x.heute.slice(5, 7) ? j + 1 : j}` : ""); return `Erhöhe den Stundenlohn von ${x.P[0]}${ab ? ` ab ${ab}` : ""} um ${n[1]} Euro`; }],
+  [/^(?:raise|erhöh\p{L}*|lohnerhöhung|gehaltserhöhung)\b|\beuro\s+mehr\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.s), m = /\bab\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/iu.exec(x.s); if (x.P.length !== 1 || !n) return null; const i = m ? "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|").indexOf(m[1].toLowerCase()) + 1 : 0, j = +x.heute.slice(0, 4), ab = x.d[0] || (i ? `01.${String(i).padStart(2, "0")}.${i <= +x.heute.slice(5, 7) ? j + 1 : j}` : ""); return `Erhöhe den Stundenlohn von ${x.P[0]}${ab ? ` ab ${ab}` : ""} um ${euroGesagt(n[1])}`; }],
   // ---- Leistungsnachweis, Projekt --------------------------------------------------------------------------------------------------
   [/^(?:bitte\s+)?schließ\p{L}*\s.*\bab\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n ? `Setz das Projekt ${n[1].toUpperCase()} auf abgeschlossen` : null; }],
   [/\binvoice\b|\brechnung\b.*\braus\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n && !/\?/u.test(x.s) ? `Schreib die Rechnung für ${n[1].toUpperCase()}` : null; }],

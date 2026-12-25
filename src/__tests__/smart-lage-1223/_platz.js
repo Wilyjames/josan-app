@@ -35,9 +35,6 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([
-  // 25.12 (JUMEAU-2, 55645d52d26) : « Das siehst du mit » quand aucune ligne n'est à la personne
-  Object.freeze(["import { useContext, useInsertionEffect, useState } from \"react\";", "import { useInsertionEffect, useState } from \"react\";"]),
-  Object.freeze(["{tt(aufgabenTitel(fremd))}</h3>", "{tt(\"Deine Aufgaben\")}</h3>"]),
   // A1 24.12 : « 14 Baustellen » étaient 14 Kästen de 5 Baustellen ; un seul nombre d'Anträge sur la page
   Object.freeze(["<Stat zahl={orteZahl(h.baustellen)} wort={orteZahl(h.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\"}", "<Stat zahl={h.baustellen.length} wort={h.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\"}"]),
   Object.freeze(["{tt(h.baustellen.length - MAX === 1 ? \"weiterer Einsatz\" : \"weitere Einsätze\")}", "{tt(h.baustellen.length - MAX === 1 ? \"weitere Baustelle\" : \"weitere Baustellen\")}"]),
