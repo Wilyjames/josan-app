@@ -416,7 +416,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
-                  <td className="r tnum" data-lbl={tt("Erlöse")}>{tuer(r, "erloes", euro(r.erloes))}{r.erloesOffen > 0 &&
+                  <td className="r tnum" data-lbl={tt("Erlöse")}>{tuer(r, "erloes", euro(r.erloes))}{r.margeBasis === "rechnung" ? (r.offenDazu > 0 ? <small className="muted" data-anker="wirtschaft-cockpit.offen-dazu"> · {tt("dazu offen aus anderer Zeit")}: {euro(r.offenDazu)}</small> : null) : r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{tuer(r, "zuKassieren", euro(r.erloesOffen))}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{tuer(r, "kosten", euro(zeileWieRentab(r).kosten))}<Ohne von={r} />{r.verwaltung > 0 ? <small className="muted" data-anker="wirtschaft.cockpit.verwaltung" style={{ display: "block" }}>+ {euro(r.verwaltung)} {tt("Verwaltung")}</small> : null}</td>
                   <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (zeileWieRentab(r).gewinn < 0 ? "st-rot" : "")}>{tuer(r, "gewinn", euro(zeileWieRentab(r).gewinn))}<Ohne von={r} />{r.verwaltung > 0 ? <small className={"muted" + (r.gewinn < 0 ? " st-rot" : "")} style={{ display: "block" }}>{tt("nach Verwaltung")} {euro(r.gewinn)}</small> : null}</td>
@@ -523,7 +523,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   // trois niveaux viennent d'une seule fonction ; sans registre lu, on l'écrit.
   const forderungenGelesen = Array.isArray(forderungen);
   // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la période ; les Forderungen ouvertes à part (toutes, au jour).
-  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [], periode, anker });
+  const stufen = erloesStufenJeBaustelle({ zeile: eingangsZeile(row), forderungen: forderungenGelesen ? forderungen : [], periode, anker });
   const betragWort = (s, gelesen = true) => (!gelesen ? tt("nicht gemessen") : (s.fest ? euro(s.wert) : tt("unbekannt")));
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);

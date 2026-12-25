@@ -83,6 +83,13 @@ describe("die anderen Schirme gegen die Statistik", () => {
     const { geldeingangJeBaustelle } = await import("../../modules/ln/erloesSchicht.js"), data = { weeks: W.wochen, stammdaten: sd }, l = W.wochen.flatMap((week) => geldeingangJeBaustelle({ data, fin: normFin(MEM["state:finanzen"]), rechnreg: reg, week }).zeilen);
     const soll = geld.valid.reduce((a, e) => a + (+geld.erloes[e.id] || 0), 0); expect(ct(soll)).toBeGreaterThan(0); expect(Math.abs(l.reduce((a, z) => a + ct(z.geldeingang), 0) - ct(soll))).toBeLessThanOrEqual(l.length);
   });
+  it("Wirtschaft : « fakturiert » und « eingegangen » wie die Rentabilität, und die Prognose zählt keine offene Rechnung zweimal", async () => {
+    const { erloesStufenJeBaustelle, erloesOffenJeBaustelle, pilotUebersicht } = await import("../../modules/statistik/wirtschaft.js"), { eingangsZeile } = await import("../../lib/geld.js"), { readFileSync } = await import("node:fs");
+    let offenGesehen = 0; ZEITEN.forEach(([periode, anker], i) => { const zeilen = E[i].res.zeilen, by = erloesOffenJeBaustelle(geld.forderungen, zeilen), tag = new Date(`${anker}T12:00:00`), rows = pilotUebersicht({ zeilen, erloesOffenBy: by }).rows;
+      for (const r of rows) { const wo = `${anker} ${r.baustelle}`, s = erloesStufenJeBaustelle({ zeile: eingangsZeile(r), forderungen: geld.forderungen, periode, anker: tag }); expect(ct(s.eingegangen.wert), wo).toBe(ct(an ? r.eingegangen : r.erloes)); if (an) expect(ct(s.fakturiert.wert), wo).toBe(ct(r.erloes));
+        const ein = ct(s.eingegangen.wert), offen = ct(r.erloesOffen); if (offen) { offenGesehen += 1; expect(ct(r.prognose.erloesEnde), wo).toBe(ein + offen); } expect(ct(r.offenDazu), wo).toBe(an ? ein + offen - ct(r.erloes) : offen); } });
+    expect(offenGesehen).toBeGreaterThan(0); expect(readFileSync(new URL("../../modules/statistik/components/WirtschaftCockpit.jsx", import.meta.url), "utf8")).toContain("erloesStufenJeBaustelle({ zeile: eingangsZeile(row),");
+  });
   it("Dokumentation", async () => {
     for (const [i, sp] of [[1, { art: "monat", von: "2026-10-01", bis: "2026-10-31" }], [3, { art: "monat", von: "2026-12-01", bis: "2026-12-31" }], [4, { art: "quartal", von: "2026-10-01", bis: "2026-12-31" }], [5, { art: "jahr", von: "2026-01-01", bis: "2026-12-31" }]]) { const { rent } = await LESER_FUER_TEST.statistik(sp, {}); expect(nur(rent.summe), sp.von).toEqual(nur(E[i].res.summe)); }
   });
