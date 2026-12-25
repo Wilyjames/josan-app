@@ -13,7 +13,7 @@ import { sGetStand } from "../../storage.js";
 import { lesungenGefallenSeitLaden } from "../../lesungGefallen.js";
 import { packen, auspacken, mitBild, sagbar, RUECK_TEXT } from "../../rueckBild1224.js";
 import { VORSCHAU_KETTE_SCHALTER } from "../../ketten/erneuerung.js";
-import { fristKettenJetzt } from "../../ketten/fristKettenJetzt.js";
+import { fristKettenJetzt, fristKettenVollstaendig } from "../../ketten/fristKettenJetzt.js";
 import { gesteRegistrieren } from "../gesten.js";
 import { ausloeserRegistrieren, wirkungKarteLesen } from "../lauf.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
@@ -100,7 +100,7 @@ const darfAuf = (kette) => vorschlaege(kette).filter((k) => k._frist && (kette !
 const zuOeffnen = (kette) => { const da = new Set(); return darfAuf(kette).sort((a, b) => a._frist.localeCompare(b._frist)).filter((k) => { const p = klein(k.person) || txt(k.objektId); return !da.has(p) && !!da.add(p); }); };
 const kettenRepo = async () => import("../../ketten/repository.js");
 const ketteGeste = ([kette, [ablauf, schritt, text]]) => ({ id: `ne.${ablauf.slice(3)}`, ablauf, schritt, text, darf: () => recht("kette"), braucht: ["objekt"],
-  entwurf: (c) => ({ objekt: txt(c.objekt) }), bereit: async () => fristKettenJetzt() !== null,
+  entwurf: (c) => ({ objekt: txt(c.objekt) }), bereit: async (e = {}) => fristKettenVollstaendig() || darfAuf(kette).some((k) => abdruck(k.objektId) === e.objekt),
   ausfuehren: async (e, ctx) => {
     const { _tage, _frist, ...kontext } = darfAuf(kette).find((k) => abdruck(k.objektId) === e.objekt) || {}; if (!_tage || !_frist) throw sagbar(WEG); const { kettenRepository } = await kettenRepo(), r = await kettenRepository.vorbereiten({ kette, kontext, von: wer(ctx), drole: (ich() || {}).drole });
     if (!r || r.refus || !r.neu) throw sagbar(WEG); return { kette: abdruck(r.kette.id), wieder: "ja" };   // schon offen : von jemand anderem, also nicht unsere
