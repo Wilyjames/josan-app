@@ -24,6 +24,6 @@ it("in der Probe kein Knopf ; « zurück » geht dorthin, wo es offen war ; das 
 });
 it("ein Satz mit eigener Sache gehört nicht dem Dossier ; ohne Dossier und bei offener Karte bleibt alles, wie es war", () => {
   for (const q of ["nimm Enno aus dem Plan", "nur Bruno Probst am Montag nach Hanau", "mach das Licht im Lager an", "ohne Helm darf niemand rein", "nimm zwei Helme", "Setz B auf Samstag", "alles gut", "zurück an den Absender"]) expect(los(q), q).toBe(null);
-  expect(los("mach das", null)).toBe(null); expect(los("nimm B", D, [{ befehl: {}, stand: "offen" }])).toBe(null);
+  expect(los("mach das", null)).toBe(null); expect(texte(los("nimm B", null).f)).toMatch(/^Gerade ist keine Sache offen/u); expect(los("nimm B", null, [{ f: { vorschlaege: [{ text: "x" }] } }])).toBe(null); expect(los("nimm B", D, [{ befehl: {}, stand: "offen" }])).toBe(null);
   const u = unterwegs("nur Samstag", { welt: { data: {} }, kontext: { drole: "master", permissions: {} }, faden: [], jetzt, dossier: D }); expect(u.klar).toBe(true); expect(u.f.loesen.dinge).toHaveLength(1);
 });
