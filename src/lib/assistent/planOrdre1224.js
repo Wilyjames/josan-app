@@ -12,7 +12,7 @@ import { clean } from "../format.js"; import { monatSatz } from "../monatUngeles
 import { isoDay, dayDate, monthKey, monthLabel, anzeigeTag } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { niemandVorOrt, emptyBlock, weekEinsaetze } from "../woche.js";
-import { funktionsCode } from "../funktionen.js";
+import { funktionsCode } from "../funktionen.js"; import { istStornoStatus } from "../../modules/notifications/ereignisse.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { planBestaetigungFuer } from "../../modules/assistent/planBestaetigt.js";
@@ -29,7 +29,7 @@ export const ORDRE_REFUS = Object.freeze({
   schon: R("schon", "Das steht schon so im Plan."),
 });
 export const istOrdre = (a) => !!a && clean(a.was) === "ordre";
-export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen", MATERIAL: "material" });
+export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen", WIEDER: "wieder", MATERIAL: "material" });
 
 // ---- finden ------------------------------------------------------------------------------
 /** Woche und Tag eines Datums ; `null` : keine solche Woche im Plan. */
@@ -189,12 +189,29 @@ function absagen({ T, a }) {
   }
   return { l, info, spuren };
 }
+/** Eine abgesagte Schicht findet doch statt (A1 25.12.) : der Status geht auf « geplant » zurück, wie von Hand. Wer dort steht und an dem Tag inzwischen woanders arbeitet, hält den Auftrag auf. */
+function wieder({ T, a }) {
+  const l = [], info = [], spuren = [], ort = clean(a.ort);
+  for (const t of T.l) {
+    const s = (t.week.blocks || []).map((b, bi) => ({ bi, D: ((b && b.days) || [])[t.d] || {}, titel: clean(((b && b.titles) || [])[t.d]) })).filter((x) => x.titel && klein(x.titel) === klein(ort) && istStornoStatus(x.D.status) && passtSpur(clean(x.D.uhrzeit), a.schicht)); if (!s.length) return nein(R("nicht_abgesagt", `In ${ort} ist am ${anzeigeTag(t.iso)} keine Schicht abgesagt.`), { iso: t.iso });
+    for (const x of s) {
+      const leute = weekEinsaetze(t.week).filter((e) => e && e.block === x.bi && e.tag === t.d); for (const e of leute) { const wo = clean(e.name) && schonEingeplantAmTag(t.week, { block: x.bi, pi: e.pi, tag: t.d }, e.name, e.maId); if (wo) return nein(R("doppelt", `${clean(e.name)} arbeitet am ${anzeigeTag(t.iso)} inzwischen woanders: ${wo}.`), { iso: t.iso }); }
+      l.push({ k: "tag", bi: x.bi, d: t.d, feld: "status", vor: x.D.status || "", neu: "geplant" }); info.push({ iso: t.iso, uhr: clean(x.D.uhrzeit), bi: x.bi, d: t.d, leute: [...new Set(leute.map((e) => clean(e.name)).filter(Boolean))] }); spuren.push(spurZeile({ bi: x.bi, d: t.d, titel: ort }, { aktion: "schicht_status_geaendert", vorher: clean(x.D.status), nachher: "geplant" }));
+    }
+  }
+  return { l, info, spuren };
+}
+/** Die Mitteilung « findet nicht statt » gilt nicht mehr : sie wird eingezogen, wie von Hand. */
+async function stornoEinziehen(week, wi, r) {
+  try { const [{ notificationsRepository }, { hinfaelligeStornoNotifs }] = await Promise.all([import("../../modules/notifications/repository.js"), import("../../modules/notifications/ereignisse.js")]);
+    for (const i of r.info) for (const id of new Set(weekEinsaetze(week).filter((e) => e && e.block === i.bi && e.tag === i.d).map((e) => clean(e.maId)).filter(Boolean))) await notificationsRepository.zurueckziehenAlle(hinfaelligeStornoNotifs(await notificationsRepository.list({ art: "ma", id }), { wi, weekTag: r.weekTag, block: i.bi, tag: i.d })); } catch { /* der Plan ist schon zurück */ }
+}
 /** Material in Schichten vormerken : `zeilen` = [{ bi, d, zeile }], der Bedarf eines Sicherungsplans (projektierung/bedarfLager.js#lagerMeldung). */
 function material({ T, a }) {
   const l = [], je = new Map(), wo = []; for (const x of a.zeilen || []) { const b = (T.week.blocks || [])[x.bi]; if (!b || !clean((b.titles || [])[x.d]) || niemandVorOrt((((b.days || [])[x.d]) || {}).status)) return nein(ORDRE_REFUS.geaendert); const mi = je.get(x.bi) ?? (b.mat || []).length; je.set(x.bi, mi + 1); l.push({ k: "mat", bi: x.bi, mi, zeile: { ...x.zeile, tag: x.d } }); const w = wo.find((y) => y.bi === x.bi && y.d === x.d); if (w) w.n += 1; else wo.push({ bi: x.bi, d: x.d, n: 1, titel: clean(b.titles[x.d]) }); }
   return l.length ? { l, info: [], spuren: wo.map((x) => spurZeile(x, { aktion: "schicht_geaendert", vorher: null, nachher: `${x.n} Artikel vorgemerkt`, feld: "material" })) } : nein(ORDRE_REFUS.schon);
 }
-const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen, [ART.MATERIAL]: material };
+const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen, [ART.WIEDER]: wieder, [ART.MATERIAL]: material };
 /** Das Bild der Karte : steht später etwas anderes da, wird nichts geschrieben. */
 const bild = (l) => JSON.stringify(l.map((a) => (a.k === "tag" ? [a.k, a.bi, a.d, a.feld, clean(a.vor), a.neu] : a.k === "zelle" ? [a.k, a.bi, a.pi, a.d, a.patch, a.davor.map(([, , v]) => clean(v))] : a.k === "zeile" ? [a.k, a.bi, a.pi, a.zeile.perDay.map((z) => clean(z.funktion) + clean(z.gemeldet))] : a.k === "mat" ? [a.k, a.bi, a.mi, MAT_FELDER.map((k) => clean(a.zeile[k]))] : [a.k, a.bi, a.kasten.titles, a.kasten.pers.length])));
 
@@ -250,6 +267,7 @@ export async function ordreSchreiben(h, args) {
   if (args.stand && args.stand !== r.stand) wirf(ORDRE_REFUS.geaendert); await monate(h, r.tage.map((t) => t.iso)); const week = h.weeks()[r.wi], status = r.ordre === ART.POSTEN || r.ordre === ART.FUNKTION || r.ordre === ART.MATERIAL ? null : await bestaetigungen(h, week);
   await schreibe(h, r.wi, r.weekTag, (w) => vor(w, r.l), (w) => heim(w, mitKern(r.l))); const ok = await spur(h, r, args.von, false, args.grund), n = await bescheid(h, r, week, status, args);
   if (r.ordre === ART.ABSAGEN) try { const { sonstigeAntraegeRepository } = await import("../../modules/antraege/repository.js"); for (const i of r.info) await sonstigeAntraegeRepository.schichtStorniert({ tag: r.weekTag, schichtRef: { weekTag: r.weekTag, block: i.bi, tag: i.d }, akteur: clean(args.von), grund: args.grund || null }); } catch { /* wie im Plan : die Anträge gleichen sich beim nächsten Öffnen ab */ }
+  if (r.ordre === ART.WIEDER) await stornoEinziehen(week, r.wi, r);
   return { ok: true, art: "ordre", ordre: { ...r, l: mitKern(r.l), text: clean(args.text) }, spur: ok, glocke: n.length > 0, bescheid: n };
 }
 const mitKern = (l) => l.map((a) => (a.k === "kasten" ? { ...a, kern: kern(a.kasten) } : a));
@@ -262,8 +280,8 @@ export function ordreRueckgabe({ weeks, ergebnis } = {}) {
 export async function ordreZuruecknehmen(h, args) {
   tuerPruefen(h, args.von); const weeks = h.weeks ? h.weeks() : [], g = ordreRueckgabe({ weeks, ergebnis: args.ergebnis }); if (!g.ok) wirf(g.refus); const r = { ...args.ergebnis.ordre, wi: g.wi }, hatten = new Set(args.ergebnis.bescheid || []), status = r.ordre === ART.ZEIT && hatten.size ? new Map(weekEinsaetze(weeks[g.wi]).filter((e) => e && hatten.has(`ma:${clean(e.maId)}`)).map((e) => [e.id, { st: "bestaetigt" }])) : null;
   await monate(h, r.tage.map((t) => t.iso)); await schreibe(h, g.wi, r.weekTag, (w) => heim(w, r.l), (w) => vor(w, r.l)); const ok = await spur(h, r, args.von, true);
-  if (r.ordre === ART.ABSAGEN) try { const [{ notificationsRepository }, { hinfaelligeStornoNotifs }] = await Promise.all([import("../../modules/notifications/repository.js"), import("../../modules/notifications/ereignisse.js")]);
-    for (const i of r.info) for (const id of new Set(weekEinsaetze((h.weeks ? h.weeks() : weeks)[g.wi]).filter((e) => e && e.block === i.bi && e.tag === i.d).map((e) => clean(e.maId)).filter(Boolean))) await notificationsRepository.zurueckziehenAlle(hinfaelligeStornoNotifs(await notificationsRepository.list({ art: "ma", id }), { wi: g.wi, weekTag: r.weekTag, block: i.bi, tag: i.d })); } catch { /* der Plan ist schon zurück */ }
+  const jetztDa = (h.weeks ? h.weeks() : weeks)[g.wi]; if (r.ordre === ART.ABSAGEN) await stornoEinziehen(jetztDa, g.wi, r);
+  if (r.ordre === ART.WIEDER) await bescheid(h, { ...r, ordre: ART.ABSAGEN }, jetztDa, await bestaetigungen(h, jetztDa), {});   // wieder abgesagt : die Leute erfahren es wieder
   if (status) await bescheid(h, { ...r, info: r.info.map((i) => ({ ...i, uhr: i.vorher, vorher: i.uhr })) }, weeks[g.wi], status, {});   // wer die neue Uhrzeit bekommen hat, bekommt auch die alte wieder
   if (r.ordre === ART.EINPLANEN && r.maId) try { const { schichtGlockenErledigen } = await import("../../modules/notifications/repository.js"); for (const i of r.info) await schichtGlockenErledigen(r.maId, { weekTag: r.weekTag, block: i.bi, tag: i.d }); } catch { /* der Plan ist schon zurück */ }
   return { ok: true, spur: ok, glocke: false };
