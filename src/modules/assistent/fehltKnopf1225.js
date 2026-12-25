@@ -87,12 +87,24 @@ export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); retur
 const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
 export async function wertAufKarte(befehl, satz, wert, { lies, welt = null } = {}) {
+  if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
   if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert)) return null;
   const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
   const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
   const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "] : [...new Set([...FORM[art], ...FORM.liste])]; let halb = null;
   for (const v of vor) { const s = (v === ": " ? `${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${voll}` : hinein(satz, `${v}${voll}`)); let r; try { const neu = await lies(s); r = weiter(befehl, neu, art); if (!r && neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && wissen(neu) > wissen(befehl)) r = 1; } catch { r = 0; } if (r === 2) return s; if (r === 1 && !halb) halb = s; }
   return halb;
+}
+const TAGWERT = "(?:heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)", REIN = new RegExp(`^(?:(?:in |für |die )*(?:kw|kalenderwoche) ?\\d{1,2}|(?:am |ab |bis |für |erst )*${TAGWERT}|(?:um |ab )?\\d{1,2}(?::\\d{2}| uhr(?: \\d{2})?)|\\d+(?:[.,]\\d+)? ?(?:€|euro|stück))$`, "iu");
+/** Die Karte ist fertig und wartet auf das Ja ; die Person sagt noch « KW 52 » oder « am Dienstag » : das meint diese Karte, nie eine ältere Frage. Steht es schon darauf, kommt dieselbe Karte wieder. */
+async function wertAufFertige(befehl, satz, wert, { lies, welt }) {
+  const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), orte = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => klein(x && x.name !== undefined ? x.name : x)), ort = k.length > 3 && orte.filter((n) => n === k || n.startsWith(`${k} `)).length === 1; if (befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !(REIN.test(w) || ort)) return null;
+  const bild = (b) => klein(JSON.stringify(zeilenVon(b))), gut = (b) => !!b && !b.antwort && !b.blockiert && txt(b.titel) === txt(befehl.titel), nr = /kw|kalenderwoche/iu.test(w) ? Number(/\d{1,2}/.exec(w)[0]) : 0, lesen = async (s) => { try { return await lies(s); } catch { return null; } }; if (!nr && bild(befehl).includes(k)) return satz;
+  for (const v of /^(?:am|ab|in|für|bis|um|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(w) ? [""] : nr || ort ? ["in ", "für ", ""] : ["", "am "]) {
+    const s = hinein(satz, `${v}${w}`), neu = await lesen(s); if (!gut(neu)) continue; if (bild(neu) !== bild(befehl)) return s;
+    if (nr) { const andere = await lesen(hinein(satz, `${v}KW ${nr > 1 ? nr - 1 : nr + 1}`)); if (gut(andere) && bild(andere) !== bild(befehl)) return s; }   // die Karte liest die Woche und zeigt sie schon
+  }
+  return null;
 }
 /** Dieselbe Quelle für alle Proben nur einmal lesen. */
 export function einmalLesen(quellen) { const m = new Map(); return Object.fromEntries(Object.entries(quellen || {}).map(([k, f]) => [k, typeof f !== "function" ? f : (...a) => { const s = `${k}:${JSON.stringify(a)}`; if (!m.has(s)) m.set(s, f(...a)); return m.get(s); }])); }
