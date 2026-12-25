@@ -1,0 +1,34 @@
+/* Zeitfilm (film-szene.js, Schalter zwilling:zeitfilm_1225). Die Figuren liegen in Karten-Punkten in #welt2. */
+#film{position:absolute;inset:0;contain:layout style;pointer-events:none}
+.ff{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity}
+.ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
+.ff2 svg{display:block;overflow:visible}
+.ff-fahrzeug .ff2{transform:scale(calc(var(--fs,1)*.8)) scaleX(var(--bl,1))}
+/* Wer arbeitet, bewegt sich am Platz ; nur Verschiebung, das macht der Browser ohne die Seite */
+.ff-person .ff2[data-z=arbeitet] svg{animation:ffwerk 1.6s ease-in-out infinite alternate}
+.ff-person:nth-child(3n) .ff2[data-z=arbeitet] svg{animation-duration:1.9s;animation-delay:-.7s}.ff-person:nth-child(3n+1) .ff2[data-z=arbeitet] svg{animation-duration:2.3s;animation-delay:-1.2s}
+@keyframes ffwerk{from{transform:translate(-3px,0) rotate(-2deg)}to{transform:translate(3px,-3px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.ff2 svg{animation:none!important}}
+html.film #leute use[href^="#p"],html.film #leute use[href^="#fz"]{display:none}
+#welt2.filmt #akteure{display:none}
+#filmz{display:none}
+#zeit.film>:not(#filmz){display:none!important}
+#zeit.film #filmz{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-width:0}
+#filmz button{flex:none;min-height:36px;border:1px solid var(--haar);border-radius:var(--r1,10px);background:var(--p2);color:var(--txt);font-size:13px;font-weight:500;padding:0 12px;cursor:pointer;white-space:nowrap}
+#filmz button:hover{background:var(--p3)}
+#filmz .fz-los{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+#filmz .fz-tag{width:32px;padding:0;display:grid;place-items:center}#filmz .ico{width:18px;height:18px}
+#filmz .fz-tempo{min-width:84px}
+#filmz .fz-live.an{border-color:transparent;background:color-mix(in srgb,var(--mint,#6fe0b0) 20%,transparent);color:var(--mint,#6fe0b0)}
+.fz-uhr{flex:none;width:118px}.fz-uhr small{display:block;font-size:12px;line-height:16px;color:var(--txt3);white-space:nowrap}.fz-uhr b{font-size:19px;line-height:24px;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+.fz-mitte{flex:1 1 auto;min-width:0;position:relative}
+.fz-satz{margin:0;font-size:12.5px;line-height:17px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-gleis{position:relative;height:20px}
+.fz-gleis input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:20px;margin:0;background:none;cursor:pointer;touch-action:none}
+.fz-gleis input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint,#6fe0b0) var(--p,0%),var(--p3) var(--p,0%))}
+.fz-gleis input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint,#6fe0b0) var(--p,0%),var(--p3) var(--p,0%))}
+.fz-gleis input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px #0008}
+.fz-gleis input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:#fff}
+.fz-jetzt{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--gelb,#f2c14e)}
+.fz-marken{position:relative;height:13px;font-size:11px;line-height:13px;color:var(--txt3)}.fz-marken span{position:absolute;transform:translateX(-50%)}.fz-marken span:first-child{transform:none}.fz-marken span:last-child{transform:translateX(-100%)}
+@media(max-width:950px){#zeit.film{display:flex!important;height:auto!important;min-height:64px;padding:8px!important}#zeit.film #filmz{gap:8px}#zeit.film #filmz{flex-wrap:wrap;row-gap:2px}.fz-mitte{display:contents}.fz-satz{order:-1;flex:0 0 100%}.fz-gleis{flex:1 1 60px;min-width:0}.fz-marken{display:none}.fz-uhr{width:auto;min-width:62px}.fz-uhr b{font-size:16px;line-height:20px}.fz-uhr small{max-width:62px;overflow:hidden;text-overflow:clip}#filmz .fz-tag{display:none}#filmz .fz-tempo{min-width:0;padding:0 8px;font-size:12px}#filmz .fz-live{padding:0 9px;font-size:12px}}
