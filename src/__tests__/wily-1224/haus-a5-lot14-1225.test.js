@@ -51,6 +51,7 @@ describe("Haus und Auftrag", () => {
 describe("auf dem ganzen Weg", () => {
   const u = (d, q, faden = []) => unterwegs(q, { welt: WELT, jetzt: JETZT, kontext: { drole: d, person: { name: "Vera Büro" } }, faden });
   it("die Nummer des Auftrags geht nicht verloren", () => expect(u("projektmanager", "auftrach neuntausendfünf kannste zumachen").satz).toBe("Schließ den Auftrag A-9005 ab"));
+  it("« Schließ den Auftrag A-9005 ab » ist die Karte des Projekts", () => { const b = bueroBefehl("Schließ den Auftrag A-9005 ab", { welt: WELT, jetzt: JETZT, kontext: { drole: "projektmanager" } }); expect(b.buero.id).toBe("projektab"); });
   it("Piets Bett an Enno : zwei Karten, das Haus bleibt", () => { const q = "nimm piet raus aus pension und gib sein bett an enno, gleich ab morgen"; expect(zweiBitten(q, { welt: WELT, jetzt: JETZT, kontext: { drole: "unterkunft" } })).toBe(null); expect(u("unterkunft", q).satz).toMatch(/ Dann Buche Enno Sandmark .* in Pension$/u); });
   it("ein neuer Auftrag ist keine Angabe zur offenen Karte", () => { const offen = { id: "a1", text: "Schließ das Projekt ab", stand: "offen", befehl: { titel: "Projekt abschließen", auftrag: { id: "p" }, blockiert: true, entwurf: { zeilen: [["Projekt", "fehlt"]] } } }; const r = u("projektmanager", "Leg für Kunde Zwei ein Angebot an, sechs Sicherungsposten für zwei Wochen im Februar.", [offen]); expect(JSON.stringify(r)).toContain("Ein Angebot schreibe ich nicht selbst"); });
 });
