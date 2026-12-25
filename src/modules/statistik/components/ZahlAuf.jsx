@@ -25,10 +25,15 @@ const nebenText = (n) => {
 /** Eine Zahl, deren Teile auf einem anderen Schirm oder in einem anderen Block stehen : der Klick führt hin. */
 export function ZahlTuer({ an, tat, children }) { return an && tat ? <button type="button" className="zahl-auf" data-anker="statistik.zahl-tuer" title={tt("Zeigen, woraus diese Zahl besteht")} onClick={tat}>{children}</button> : children; }
 
+/* Der Kasten steht im Blick und nicht unter der Leiste unten ; beim Schließen geht es zurück zur Zahl (am Telefon liegen oft mehrere Karten dazwischen). */
+const zeigen = (el) => { try { const o = el.getBoundingClientRect().top; if (o < 70 || o > window.innerHeight * 0.45) el.scrollIntoView({ block: "start", behavior: "smooth" }); } catch { /* kein Bildlauf */ } };
+const knopfVon = (s) => typeof document === "undefined" ? null : [...document.querySelectorAll('.zahl-auf[aria-expanded="true"]')].find((b) => b.dataset.spalte === String(s)) || null;
+const zurueck = (el) => { if (el) try { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* kein Bildlauf */ } };
+
 /** Die Teile der offenen Zahl. `z` : die Zeile ; `fest` : bleibt unter dieser Zeile (je Kunde) ; `rechne(auf, darf)` : eigene Teile statt der Rentabilität ; `wahl(name)` : diese Baustelle zeigen. `q` : was zahlTeile braucht ; `drole`, `goto` : die des Schirms. */
 export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "", rechne = null, wahl = null }) {
   const [alle, setAlle] = useState(false), ort = useRef(null), offen = !!(za && za.auf && za.auf.z === z);
-  useEffect(() => { if (offen && ort.current) try { ort.current.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* kein Bildlauf */ } }, [offen]);
+  useEffect(() => { if (offen) zeigen(ort.current); }, [offen]);
   if (!offen) return null;
   const { k: jetzt, s } = za.auf, menue = new Set(drole ? ansichtenVon(drole) : []), darf = (v) => typeof goto === "function" && menue.has(v);
   const x = rechne ? rechne(za.auf, darf) : zahlTeile({ ...q, k: jetzt, s, darf, tagWort: (t) => anzeigeTag(berlinTag(new Date(t))) }); if (!x) return null;
@@ -38,7 +43,7 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
   const zeigt = alle ? x.teile : x.teile.slice(0, ZUERST), wert = s === "marge" ? prozent(x.wert) : (x.form || geld2)(x.wert), zeile = x.zeilenForm || x.form || geld2;   // Z2 24.12 : Stunden und Anzahlen (einsatzTeile1224.js)
   return (
     <div ref={ort} className="zt no-print" data-anker="statistik.zahl-teile" role="region" aria-label={tt("Woraus diese Zahl besteht")}>
-      <header><b>{x.titel[0] || name || (rechne ? "" : tt("Summe"))}{x.titel[0] || name || !rechne ? ": " : ""}{tt(x.titel[1])} {wert}</b><button type="button" className="btn ghost sm" onClick={za.zu}>{tt("Schließen")}</button></header>
+      <header><b>{x.titel[0] || name || (rechne ? "" : tt("Summe"))}{x.titel[0] || name || !rechne ? ": " : ""}{tt(x.titel[1])} {wert}</b><button type="button" className="btn ghost sm" onClick={() => { const von = knopfVon(s); za.zu(); zurueck(von); }}>{tt("Schließen")}</button></header>
       {x.satz && x.satz.art === "marge" ? <p>{tt("Gewinn geteilt durch Erlös.")}</p> : null}
       {x.satz && x.satz.art === "gewinn" ? <p>{tt("Erlös minus alle Kosten.")}</p> : null}
       {x.satz && x.satz.art === "umlage" ? <p>{tt("Diese Kosten gehören zu keiner einzelnen Baustelle. Sie werden verteilt.")} {tt("Anteil hier")}: {geld2(x.satz.anteil)}{x.satz.ganz ? ` ${tt("von")} ${geld2(x.satz.ganz)}` : ""}.</p> : null}
