@@ -62,7 +62,10 @@ describe("A15 ③ · Version der Bestätigung im Signal", () => {
     for (const p of ["src/modules/bestaetigung/hooks.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) {
       const b = base(p);
       if (b == null) continue;   // clone superficiel : la base n'est pas lisible ici
-      expect(readFileSync(join(process.cwd(), p), "utf8").split("\n").length, p).toBe(b.split("\n").length);
+      // 84ef18cd192 (25.12) : la pièce commune des boutons du Zwilling ajoute deux lignes à hooks.js, nommées mot pour mot ; rien d'autre
+      const DAZU = p.endsWith("hooks.js") ? ['  useEffect(() => { zusagenMelden(tag, stand.laedt || !q.isSuccess ? null : stand); }, [tag, stand, q.isSuccess]);', "  return stand;"] : [];
+      const jetzt = readFileSync(join(process.cwd(), p), "utf8").split("\n"); for (const z of DAZU) expect(jetzt.filter((x) => x.startsWith(z)), z).toHaveLength(1);
+      expect(jetzt.length - DAZU.length, p).toBe(b.split("\n").length);
     }
     const q = readFileSync(join(process.cwd(), "src/modules/v2/quellen/bestaetigungVersion.js"), "utf8");
     expect(q).not.toMatch(/^\s*import\s/m);
