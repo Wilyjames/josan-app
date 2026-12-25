@@ -25,6 +25,7 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt
   if ((m = R("^(?:(gestern|heute)\\s+)?ich\\s+(?:war|hab\\w*)\\s+(?:gestern\\s+|heute\\s+)?(\\S+)\\s+stunden\\b.*\\b(?:app|plan|zettel|steht|sagt)\\b").exec(t))) return { kopf: `Verstanden: ${tag || "gestern"} waren es ${m[2]} Stunden.`, frage: "Soll ich die Einsatzleitung um Prüfung bitten?", chips: [chip("Ja, bitten", an("der Einsatzleitung", `Bitte meine Stunden von ${tag || "gestern"} prüfen: es waren ${m[2]}`))] };
   //  die Leute
   if (hat("^wie\\s*viele?\\s+(?:mann|leute|personen|männer)\\s+(?:hab\\w*|sind|ham|kommen|bekomm\\w*)\\b") && !hat("\\b(?:betrieb|firma|insgesamt|krank)\\b")) return `Wer ist ${tag || "heute"} in meinem Team?`;
+  if (hat("^wir\\s+sind\\s+(?:alle\\s+)?(?:komplett|vollzählig|vollständig|da)$")) return teamDa(an);
   if (hat("^(?:wir\\s+sind\\s+|die\\s+|das\\s+|mein\\s+)?(?:team|mannschaft|truppe|leute|kolonne|alle|alles)\\s+(?:ist\\s+|sind\\s+|is\\s+)?(?:heute\\s+|jetzt\\s+)?(?:komplett|vollzählig|vollständig|da|vor\\s+ort|angekommen)$") && !frage) return teamDa(an);
   if (hat("^(?:bei\\s+(?:mir|uns)\\s+)?(?:fehlt|fehlen)\\s+(?:heute\\s+)?(?:noch\\s+)?(?:einer|jemand|zwei|drei|\\d+)(?:\\s+(?:heute|mann|leute|hier))*$") && !frage) return { kopf: "Verstanden, dir fehlt jemand.", frage: "Was brauchst du?", chips: [chip("Ersatz anfragen", "Ich brauche noch einen Mann heute"), chip("Wer ist eingeteilt?", "Wer ist heute in meinem Team?")] };
   if (wen && hat("\\b(?:hat\\s+)?(?:verschlafen|verpennt)\\b")) return an("der Einsatzleitung", `${wen} hat verschlafen und kommt später`);
@@ -32,6 +33,17 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt
   if (wen && hat("^(?:ich\\s+|wir\\s+)?brauch\\w*\\s+(?:einen\\s+|noch\\s+)*ersatz\\s+(?:für|von)\\b")) return `Wer kann für ${wen} einspringen?`;
   if ((m = R("^(?:bitte\\s+)?(?:schickt?|gebt?|gib)\\s+(?:mir|uns)\\s+(?:bitte\\s+)?(?:noch\\s+)?(\\d{1,2}|ein\\w*|zwei|drei|vier)\\s+(?:leute|mann|männer|helfer|mehr)\\b").exec(t))) return `Ich brauche noch ${m[1]} ${/^ein/iu.test(m[1]) ? "Mann" : "Leute"} ${tag || "heute"}`;
   if (hat("^wer\\s+(?:hat|darf)\\b.*\\b(?:bagger|radlader|kran|stapler|zweiwege\\w*|motorsäge|sipo|sakra|führer)\\s*(?:schein|fahren|bedienen|ausbildung|nachweis)?$") && hat("schein|darf|nachweis|ausbildung")) return { kopf: "Nachweise und Scheine sehen Verwaltung und Geschäftsführung, nicht dieses Profil.", frage: "Soll ich dort fragen?", chips: [chip("Ja, fragen", `Frag die Verwaltung: ${gross(t)}?`)] };
+  if ((m = R("^(heute|morgen|am\\s+\\p{L}+tag)?\\s*brauch\\w*\\s+(?:ich|wir)\\s+(?:noch\\s+)?(einen?|zwei|drei|vier|\\d{1,2})(?:\\s+(?:mann|leute|mehr|dazu))?$").exec(t))) return `Ich brauche noch ${/^ein/iu.test(m[2]) ? "einen Mann" : `${m[2]} Leute`} ${m[1] ? m[1].toLowerCase() : "heute"}`;
+  if (wen && hat("\\b(?:ist\\s+)?nicht\\s+(?:gekommen|erschienen|aufgetaucht)$")) return `${wen} ist nicht da`;
+  if (wen && hat("\\bsoll\\b.*\\b(?:frei\\s+haben|nicht\\s+kommen|zu\\s+hause\\s+bleiben)$")) return an("der Einsatzleitung", t);
+  if (hat("^wer\\s+kann\\s+(?:den\\s+|einen\\s+)?(?:bagger|radlader|kran|stapler)(?:\\s+fahren|\\s+bedienen)?$")) return { kopf: "Nachweise und Scheine sehen Verwaltung und Geschäftsführung, nicht dieses Profil.", frage: "Soll ich dort fragen?", chips: [chip("Ja, fragen", `Frag die Verwaltung: ${gross(t)}?`)] };
+  if (hat("^wo\\s+ist\\s+(?:die|unsere)\\s+baustelle$")) return "Adresse der Baustelle";
+  if (hat("^(?:wann|wie\\s+spät|um\\s+wie\\s*viel\\s+uhr)\\s+treffen\\s+wir\\s+uns\\b")) return `Wo ist der Treffpunkt ${tag || "heute"}?`;
+  if (hat("^(?:der\\s+)?(?:ln|leistungsnachweis)\\s+(?:ist\\s+)?unterschrieben$") || hat("^(?:der\\s+)?kunde\\s+hat\\s+unterschrieben$")) return an("der Einsatzleitung", t);
+  if (hat("^(?:die\\s+)?stunden\\s+stimmen\\s+nicht$") || hat("^übergabe\\b.*\\b(?:schicht|nachtschicht|frühschicht|spätschicht)$")) return an("der Einsatzleitung", t);
+  if (hat("^kein\\s+material(?:\\s+da)?$")) return "Material fehlt";
+  if (hat("^wir\\s+sind\\s+(?:hier\\s+)?durch$")) return "Fertig für heute";
+  if (hat("^was\\s+(?:hat|haben)\\s+(?:die\\s+)?(?:frühschicht|nachtschicht|spätschicht|die\\s+anderen)\\s+(?:gemacht|geschafft)$")) return { kopf: "Was die andere Schicht geschafft hat, steht im Bautagebuch.", frage: "Was möchtest du?", chips: [chip("Bautagebuch öffnen", "Öffne das Bautagebuch")] };
   //  die Sperrung und die Schicht
   if (hat("\\b(?:sperrung|sperrpause|gleis)\\b") && !frage && !hat("^(?:wann|wie|wo|wer|was|ist|welche\\w*)\\b") && hat("\\b(?:da|begonnen|angefangen|beginnt|steht|frei|vorbei|beendet|zu\\s+ende|aufgehoben|verschoben|später|verspätet|gesperrt|verlängert|abgesagt)$")) return an("der Einsatzleitung", t);
   if (hat("^(?:wir\\s+)(?:fangen|legen)\\s+(?:jetzt\\s+)?(?:an|los)$") || hat("^(?:wir\\s+)?sind\\s+(?:jetzt\\s+)?(?:angefangen|gestartet)$")) return an("der Einsatzleitung", "Wir fangen jetzt an");
@@ -100,7 +112,7 @@ function lage(t, hat, an, { wen, tag }) {
   if (hat("\\b(?:beule|kratzer|schramme|delle)\\b") && hat("\\b(?:im|am|an|in)\\s+(?:dem\\s+|der\\s+)?" + FAHRZEUG + "\\b")) return an(F, t);
   if (hat("\\b(?:sprit|diesel|benzin)\\s+(?:ist\\s+)?(?:alle|leer)$") || hat("^kein\\w*\\s+(?:sprit|diesel|benzin)\\b")) return "Wir brauchen Sprit";
   if (hat("(?:^|\\s)(?:öl|diesel|benzin)\\b.*\\b(?:läuft|tritt|ausgelaufen)\\b") || hat("(?:^|\\s)(?:ölleck|ölspur)\\b")) return an(Q, t);
-  if (hat("\\b(?:schwellen?|schienen?|weichen?|kabel|leitung\\w*|rohr|fundament|masten?|schweißnaht|gleis|oberleitung|signalkabel)\\b") && hat("\\b(?:gerissen|gebrochen|defekt|kaputt|durchtrennt|getroffen|beschädigt|locker|verbogen|abgerissen|durchgeschnitten)\\b")) return an(Q, t);
+  if (hat("\\b(?:schwellen?|schienen?|weichen?|kabel|leitung\\w*|rohr|fundament|masten?|schweißnaht|gleis|oberleitung|signalkabel)\\b") && hat("\\b(?:gerissen|gebrochen|defekt|kaputt|durchtrennt|getroffen|erwischt|beschädigt|locker|verbogen|abgerissen|durchgeschnitten)\\b")) return an(Q, t);
   if (hat("\\b(?:diebstahl|geklaut|gestohlen|eingebrochen|einbruch|polizei|vandalismus)\\b")) return an(E, t);
   if (hat("\\b(?:lieferung|material|schwellen|schienen|schrauben|lampen|baken)\\s+(?:ist\\s+|sind\\s+)?falsch$") || hat("^falsche?s?\\s+\\p{L}+\\s+(?:geliefert|gekommen|bekommen)$")) return an(M, t);
   if (hat("^(?:(?:ich|wir)\\s+)?brauch\\w*\\s+(?:noch\\s+|bitte\\s+|" + TAG + "\\s+)*(?:\\d+\\s+|ein\\w*\\s+|nen\\s+|mehr\\s+|neue\\s+)*" + GERAETE + "(?:\\s+(?:für\\s+)?" + TAG + ")?$")) return an(M, t);
