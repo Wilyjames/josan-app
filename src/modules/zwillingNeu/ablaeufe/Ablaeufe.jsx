@@ -84,8 +84,9 @@ function GesteKnopf({ e, haupt, laeuft, onGeste, kurz = false }) {
     <div className="abn-reihe"><Knopf art="prim" data-geste="abn-weitergeben-ja" disabled={laeuft} onClick={() => { setFrage(false); onGeste(e); }}>{tt("Ja, weitergeben")}</Knopf><Knopf onClick={() => setFrage(false)}>{tt("Später")}</Knopf></div></div>;
   const ganz = `${tt(e.geste.text)}${e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? `, ${tt("unter")} „${tt(e.geste.ort)}“` : ""}`;
   if (kurz) return <Knopf art={haupt ? "prim" : null} aria-label={`${ganz}: ${e.name}`} title={ganz} data-geste={`abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => (gibt ? setFrage(true) : onGeste(e))}>{tt(kurzVon(e.geste))}</Knopf>;
-  return <Knopf art={haupt ? "prim" : null} data-geste={`abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => (gibt ? setFrage(true) : onGeste(e))}>
-    <span>{tt(e.geste.text)}{e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? <small>{tt("unter")} „{tt(e.geste.ort)}“</small> : null}</span></Knopf>;
+  const wo = e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? <small>{tt("unter")} „{tt(e.geste.ort)}“</small> : null;   // am Schreibtisch neben dem Knopf (CSS-BUERO, 24.12.), am Telefon darin
+  return <div className="abn-tat"><Knopf art={haupt ? "prim" : null} data-geste={`abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => (gibt ? setFrage(true) : onGeste(e))}>
+    <span>{tt(e.geste.text)}{wo}</span></Knopf>{wo ? <span className="abn-klein" aria-hidden="true">{wo}</span> : null}</div>;
 }
 
 function Schritte({ schritte, wartet = false, ohneJa = false }) {

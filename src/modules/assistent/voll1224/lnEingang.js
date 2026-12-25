@@ -1,8 +1,8 @@
 // WILY UND DER EINGANG DER LEISTUNGSNACHWEISE (ZWILLING-SMART-4, 25.12.2026 ; ordre du Chef : tout bouton de l'app peut être dit). Clé `josan:zwilling_eins_1223`, appelé par projekt.js.
 // Trois boutons sans phrase : « Erwartung bestätigen », « Priorität setzen » (ln/components/LnPostfach.jsx) et « Nachfassen » (audit/components/QmUebersicht.jsx).
-// La lecture est celle de l'écran (postfachRechnen, postfachAufgaben, antwortLage) ; la porte aussi, et elle juge le droit. Le motif vient de la phrase, jamais de Wily.
+// `lnStand`, `lnPostfach`, `lnZeiger` : les lectures de lnPruefen.js (S2). La lecture est celle de l'écran (postfachRechnen, postfachAufgaben, antwortLage) ; la porte aussi, et elle juge le droit. Le motif vient de la phrase, jamais de Wily.
 import { txt, klein, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { kurz, enthaelt, planWochen, PLAN_FEHLT, lies, zeitDit, ohneEnde } from "./projektHilfe.js";
+import { kurz, enthaelt, planWochen, PLAN_FEHLT, zeitDit, ohneEnde } from "./projektHilfe.js";
 
 export const EINGANG_TUER = Object.freeze({ ERWARTUNG: "lnErwartungBestaetigen", PRIO: "lnPrioritaetSetzen", NACHFASSEN: "qmNachfassen" });
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -19,7 +19,7 @@ const refusText = (r) => txt(r.refus.grund || r.refus.text) || "Das wurde nicht 
 // ---- la même lecture que l'écran « Eingang » -----------------------------------------------------------------------
 async function eingang(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT };
-  const [ln, dokumente, stand, zeiger, projekte, { postfachRechnen }, { postfachRechte }, { lnProjektBueroAn, bueroVarianteLeser }] = await Promise.all([o.lesen.lnKlassisch(), o.lesen.pjDokumente(), o.lesen.lnEingang(), o.lesen.lnZeiger(), o.lesen.pjProjekte(), import("../../ln/postfachLage.js"), import("../../ln/postfachFile.js"), import("../../ln/projektBuero.js")]);
+  const [ln, dokumente, stand, zeiger, projekte, { postfachRechnen }, { postfachRechte }, { lnProjektBueroAn, bueroVarianteLeser }] = await Promise.all([o.lesen.lnStand(), o.lesen.pjDokumente(), o.lesen.lnPostfach(), o.lesen.lnZeiger(), o.lesen.pjProjekte(), import("../../ln/postfachLage.js"), import("../../ln/postfachFile.js"), import("../../ln/projektBuero.js")]);
   const fehlt = [!ln && "Leistungsnachweise", !dokumente && "Dokumente", !stand && "Entscheidungen im Eingang", !zeiger && "Zuordnungen", lnProjektBueroAn() && !projekte && "Projekte"].filter(Boolean); if (fehlt.length) return { halt: `Nicht gelesen: ${fehlt.join(", ")}. Es wird nichts geändert.` };
   return { r: postfachRechnen({ dokumente, lnState: ln, weeks, stand, zeiger, varianteFuer: bueroVarianteLeser(lnProjektBueroAn() ? projekte : null) }), rechte: postfachRechte(o.kontext.drole, (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || null) };
 }
@@ -77,9 +77,6 @@ export const EINGANG_GESTEN = Object.freeze([
   { id: "qm-nachfassen", titel: "Nachfassen", auftrag: "erinnern", ansichten: ["qmcockpit"], recht: ["nachfassen"], re: /^(?:bitte\s+)?(?:(?:fass|hak)\S*\s+(?:.*\s)?nach(?=[\s,.:]|$)|frag\S*\s+(?:.*\s)?nach,?\s+(?:beim|bei)\b)/iu, passt: (s) => /\b(?:tankanfrage|urlaub|antrag)/iu.test(s), lesen: nachfassenLesen },
 ]);
 export const EINGANG_LESEN = Object.freeze({
-  lnKlassisch: () => lies("state:ln", {}),
-  lnEingang: async () => { const [{ lnPostfachRepository }, { leseFehlerFuer }] = await Promise.all([import("../../ln/postfachRepository.js"), import("../../../lib/leseFehler.js")]); const s = await lnPostfachRepository.stand(); return leseFehlerFuer(["state:ln_postfach"]) ? null : s; },
-  lnZeiger: async () => { const z = await (await import("../../datencenter/registerRepository.js")).registerRepository.zeiger(); return Array.isArray(z) ? z : null; },
   qmRegard: async (art) => { const [{ nachfassenRepository }, { leseFehlerFuer }] = await Promise.all([import("../../audit/nachfassenRepository.js"), import("../../../lib/leseFehler.js")]); const r = await nachfassenRepository.regardJe(art); return leseFehlerFuer(["state:nachfassen"]) ? null : r; },
   qmTank: async () => { const { RS_LESEN } = await import("./rsLesen.js"); const d = await RS_LESEN.rsKraftstoff(); return d ? d.anfragen : null; },
 });

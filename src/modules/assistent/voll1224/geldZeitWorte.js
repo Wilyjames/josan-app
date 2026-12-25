@@ -13,7 +13,7 @@ const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag"
 const iso = (j, m, t) => { const s = `${j}-${String(m).padStart(2, "0")}-${String(t).padStart(2, "0")}`, d = new Date(`${s}T12:00:00Z`); return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s ? null : s; };
 /** Ein Tag, der schon war (oder heute) : « 08.12. », « 08.12.2026 », « gestern », « am Montag » = der letzte Montag. Sonst null. */
 export function tagVergangen(satz, jetzt) {
-  const s = txt(satz), heute = berlinTag(jetzt), m = /(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d))?/u.exec(s); if (m) return datum(m, heute);
+  const s = txt(satz), heute = berlinTag(jetzt), m = /(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d))?/u.exec(s); if (m) return datum(m, heute);
   if (/\bvorgestern\b/iu.test(s)) return berlinTagPlus(heute, -2); if (/\bgestern\b/iu.test(s)) return berlinTagPlus(heute, -1); if (/\bheute\b/iu.test(s)) return heute;
   const w = WT.findIndex((x) => new RegExp(`\\b${x}\\b`, "iu").test(s)); if (w < 0) return null; const h = new Date(`${heute}T12:00:00Z`).getUTCDay(); return berlinTagPlus(heute, -(((h - w + 6) % 7) + 1));
 }

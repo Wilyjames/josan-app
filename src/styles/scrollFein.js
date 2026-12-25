@@ -67,17 +67,15 @@ export const SCROLL_FEIN_CSS = `
 // ============================================================
 export const SCROLL_FEIN_VOILE_CSS = `
 @media screen and (min-width:1021px){
- /* L'EFFET COCKPIT (Inhaber 03.11 soir : « c'est penché un peu, ça doit
-    plutôt faire effet cockpit »). Un écran de cockpit est courbé de GAUCHE
-    à DROITE : ses deux montants s'assombrissent à égalité, l'arête haute
-    porte un reflet, le haut et le bas restent nets — rien ne voile ce qu'on
-    lit et rien ne penche d'un côté. La profondeur suit la largeur (5 vw,
-    de 56 à 170 px) : plus l'écran est large, plus il « s'enroule ». */
- .app-bg::after{--cockpit-seite:clamp(56px,5vw,170px);box-shadow:
+ /* L'EFFET COCKPIT, DROIT (Chef, 25.12. : « j'aime bien l'effet cockpit … mais celui-ci est faux », « tout est penché »).
+    La bande de droite suivait la largeur (5 vw : 95 px à 1900, sur les cartes et leurs chiffres) alors qu'à gauche le menu
+    n'en laissait voir que 30 : l'écran penchait à droite. Les deux montants ont maintenant la même ombre, courte, dans la marge :
+    elle finit avant la première et la dernière carte. Le haut garde son reflet, le bas reste net. */
+ .app-bg::after{--cockpit-seite:36px;box-shadow:
   inset 0 1px 0 var(--kurve-licht),
   inset 0 var(--sp-5) var(--sp-6) calc(var(--sp-5) * -1) var(--kurve-licht),
-  inset var(--cockpit-seite) 0 calc(var(--cockpit-seite) * 1.7) calc(var(--cockpit-seite) * -.8) var(--kurve-rand),
-  inset calc(var(--cockpit-seite) * -1) 0 calc(var(--cockpit-seite) * 1.7) calc(var(--cockpit-seite) * -.8) var(--kurve-rand)}
+  inset var(--cockpit-seite) 0 calc(var(--cockpit-seite) * 1.6) calc(var(--cockpit-seite) * -1) var(--kurve-rand),
+  inset calc(var(--cockpit-seite) * -1) 0 calc(var(--cockpit-seite) * 1.6) calc(var(--cockpit-seite) * -1) var(--kurve-rand)}
  html{scroll-padding-top:calc(var(--sp-7) + var(--sp-6))}
 }
 .content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,

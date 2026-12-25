@@ -46,8 +46,15 @@ describe("die Wege", () => {
   it("« 1 Posten ohne Person » als Meldung oder mit Frist : derselbe Knopf ; andere Meldungen nicht", () => {
     for (const u of ["termin", "offen", "spaet"]) { const k = (name) => knoepfeFuer(u, [{ id: "signal:1", name, tag: MI }], EL).knoepfe.map((x) => x.id); expect(k("1 Posten ohne Person: Süd")).toContain(`${u}-beste-loesung`); expect(k("TÜV läuft ab: XX-UE 102")).not.toContain(`${u}-beste-loesung`); }
   });
+  it("ein leerer Posten der NÄCHSTEN Woche : gerechnet wird bis dorthin, nie « hier fehlt niemand »", async () => {
+    const st = voll(), w = structuredClone(st.weeks[0]); w.tag = "KW53-2026"; w.monday = "2026-12-28T11:00:00.000Z"; st.weeks.push(w); for (const v of Object.values(st.verf)) for (const t of ["2026-12-29", "2026-12-30", "2026-12-31"]) v[t] = "ja"; for (const p of w.blocks[1].pers) for (const c of p.perDay) if (c.gemeldet === "Person p3") { c.gemeldet = ""; c.maId = ""; }
+    const x = (await ersatzWege([{ id: "schicht:2026-12-28:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne })).je["schicht:2026-12-28:1-2"]; expect(x.grund).toBeUndefined(); expect(x.wege[0].g.schichten.map((s) => s.id)).toEqual(["KW53-2026|1|2"]);
+  });
   it("vor dem Rechnen und für mehrere : derselbe Knopf, mit der Zahl", () => {
-    expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösung für alle 2 übernehmen");
+    expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösungen übernehmen");
+    const w = (name, id, rest = 0) => ({ wege: [{ kennung: id, namen: [name], folgen: [], rest, schichten: [id] }] }), D2 = { id: "schicht:2-3" }, kn = (je) => { ersatzWissenSetzen("", null); ersatzWissenSetzen("absage", je); return knoepfeFuer("absage", [D, D2], EL).knoepfe[0]; };
+    expect(kn({ [D.id]: w("Ada", "a"), [D2.id]: w("Bea", "b") }).knopf).toBe("Beste Lösung für alle 2 übernehmen"); expect(kn({ [D.id]: w("Ada", "a", 1), [D2.id]: w("Bea", "b") })).toMatchObject({ knopf: "Beste Lösung für 2 Schichten übernehmen" });
+    expect(kn({ [D.id]: w("Ada", "a"), [D2.id]: { wege: [], grund: "Dafür ist gerade niemand frei." } }).knopf).toBe("Ada einsetzen"); ersatzWissenSetzen("", null);
     for (const l of LOESUNGEN) expect(loesungFehler(l)).toEqual([]); expect(knoepfeFuer("person", [D], { drole: "material", jetzt: new Date() }).knoepfe[0].id).toBe("aufgabe-person");
   });
   it("doppelt zur selben Zeit : sie behält eine Baustelle, die andere bekommt einen Ersatz (ohne den Schalter des Wochenplans)", async () => {

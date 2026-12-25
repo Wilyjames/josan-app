@@ -16,11 +16,11 @@ import { statusWirkung } from "../../../../lohn.js";
 import { tagGeplant } from "../../../../tagMarken.js";
 import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { gleicherName } from "../../../../format.js";
+import { namensSchluessel, gleicherName } from "../../../../format.js";
 import { isoDay, dayDate } from "../../../../dates.js";
 import { istNachtEinsatz } from "./planung.js";
 import { funktionIm } from "./einsatz.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, monatWort, uhr, zahl, stunden, txt, liste, lebt, einmal, aktive, plusTage, spanne, nichtGelesen, tagVon, offenePostenMit } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, monatWort, uhr, zahl, stunden, txt, liste, lebt, einmal, aktive, plusTage, spanne, nichtGelesen, tagVon, offenePostenMit, spitze } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, WT = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const wochentag = (iso) => WT[(new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7];
@@ -123,7 +123,7 @@ export const GEGENSTAND = {
     zeile: (r) => `${r.titel}: ${[r.baustelle, r.offen ? "offen" : "abgeschlossen", r.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[r.schwere] || r.schwere)}` : "noch nicht bewertet", datum(r.tag) ? `erfasst am ${datum(r.tag)}` : "", r.ursache ? `Ursache: ${r.ursache}` : ""].filter(Boolean).join(", ")}`,
     vorher: (x, z, n, l) => { const d = l.filter((r) => Number.isFinite(r.dauer)); if (/\b(wie lange|dauer|dauert)\b/.test(n)) return d.length ? satz(`Im Schnitt ${zahlWort(Math.round(d.reduce((s, r) => s + r.dauer, 0) / d.length), "Tag", "Tage")} von der Erfassung bis zum Abschluss, gerechnet aus ${zahlWort(d.length, "Abweichung", "Abweichungen")}.`, d.map((r) => ({ text: `${r.titel}: ${zahlWort(r.dauer, "Tag", "Tage")}`, ziel: { view: "abweichungen" } })), { ziel: { view: "abweichungen" } }) : satz("Es ist noch keine Abweichung abgeschlossen. Eine Dauer gibt es deshalb nicht.", [], { ziel: { view: "abweichungen" } });
       if (/\bschlimmste[nr]?\b|\bschwerste[nr]?\b/.test(n)) { const o = l.filter((r) => r.offen); return satz(o.length ? `Am schwersten ist „${o[0].titel}“${o[0].baustelle ? ` auf ${o[0].baustelle}` : ""}${o[0].schwere ? `, Schwere ${klein(NK_SCHWERE_WORT[o[0].schwere] || o[0].schwere)}` : ", noch nicht bewertet"}.` : "Es ist keine Abweichung offen.", o.slice(1).map((r) => ({ text: GEGENSTAND["frei-f4"].zeile(r), ziel: { view: "abweichungen" } })), { ziel: { view: "abweichungen" } }); }
-      if (/\bursachen?\b/.test(n) && !NEG.test(n)) { const m = new Map(); for (const r of l) if (r.ursache) m.set(r.ursache, (m.get(r.ursache) || 0) + 1); const g = [...m].sort((a, b) => b[1] - a[1]), o = l.filter((r) => !r.ursache).length; return satz(g.length ? `Am häufigsten: ${g[0][0]} (${g[0][1]}-mal).` : `Bei keiner Abweichung ist eine Ursache eingetragen.`, g.map(([k, v]) => ({ text: `${k}: ${v}-mal`, ziel: { view: "abweichungen" } })), { ziel: { view: "abweichungen" }, ...(o ? { grenze: `Bei ${zahlWort(o, "Abweichung fehlt", "Abweichungen fehlt")} die Ursache.` } : {}) }); }
+      if (/\bursachen?\b/.test(n) && !NEG.test(n)) { const m = new Map(); for (const r of l) if (r.ursache) m.set(r.ursache, (m.get(r.ursache) || 0) + 1); const g = [...m].sort((a, b) => b[1] - a[1]), o = l.filter((r) => !r.ursache).length; return satz(g.length ? `Am häufigsten: ${spitze(g, (e) => e[1], (e) => e[0]).wort} (${spitze(g, (e) => e[1], (e) => e[0]).n > 1 ? "je " : ""}${g[0][1]}-mal).` : `Bei keiner Abweichung ist eine Ursache eingetragen.`, g.map(([k, v]) => ({ text: `${k}: ${v}-mal`, ziel: { view: "abweichungen" } })), { ziel: { view: "abweichungen" }, ...(o ? { grenze: `Bei ${zahlWort(o, "Abweichung fehlt", "Abweichungen fehlt")} die Ursache.` } : {}) }); }
       return null; },
   },
   "frei-f5": {
@@ -218,11 +218,11 @@ function lesen(x, S) {
   }
   if (gr && gr !== S.kern) {
     const g = gruppen(l, DIM[gr], menge); return satz(kopf(g.length ? `${zahlWort(g.length, DIM[gr].ein, DIM[gr].viele)}${mit}${g.length <= 4 ? `: ${g.map((e) => e[0]).join(", ")}` : ""}.` : an.length ? `Keine ${DIM[gr].ein}${mit}.` : `Es gibt keine ${S.viele}.`),
-      g.map(([k]) => { const t = l.filter((r) => DIM[gr].von(r) === k), T = einmal(t.map((r) => r.tag)).filter(Boolean); return { text: `${k}${T.length ? `: ${T.length > 3 ? `${zahlWort(T.length, "Tag", "Tage")}, ${datum(T[0])} bis ${datum(T[T.length - 1])}` : T.map((d) => tagWort(d)).join(" und ")}` : ""}`, ziel: S.ziel }; }), opt);
+      g.map(([k]) => { const t = l.filter((r) => DIM[gr].von(r) === k || (gr === "person" && namensSchluessel(txt(r.person)) === namensSchluessel(k))), T = einmal(t.map((r) => r.tag)).filter(Boolean); const E = gr === "person" && T.length === 1 ? einmal(t.map((r) => [r.baustelle, r.e && uhr(r.e)].filter(Boolean).join(", "))).filter(Boolean) : []; if (E.length) return { text: `${k}: ${E.join(" und ")}`, ziel: S.ziel }; return { text: `${k}${T.length ? `: ${T.length > 3 ? `${zahlWort(T.length, "Tag", "Tage")}, ${datum(T[0])} bis ${datum(T[T.length - 1])}` : T.map((d) => tagWort(d)).join(" und ")}` : ""}`, ziel: S.ziel }; }), opt);
   }
   return satz(kopf(l.length ? `${sag(std ? menge(l) : l.length)}${mit}.` : `Keine ${S.viele}${mit}.`), zeilen(l), opt);
 }
-const gruppen = (l, D, menge) => { const m = new Map(); for (const r of l) { const k = txt(D.von(r)); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return [...m].map(([k, v]) => [k, menge(v)]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+const gruppen = (l, D, menge) => { const m = new Map(), wer = new Map(); for (const r of l) { let k = txt(D.von(r)); if (!k) continue; if (D === DIM.person) { const id = txt(r.maId) || namensSchluessel(k); k = wer.get(id) || wer.get(namensSchluessel(k)) || k; wer.set(id, k); wer.set(namensSchluessel(k), k); } if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return [...m].map(([k, v]) => [k, menge(v)]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
 /** Wonach gefragt ist : das Wort nach « welche », « bei welchem », « je » ; « wer » = die Person ; « wo » = die Baustelle. */
 function gruppeIm(n, S, rang) {
   const m = /\b(?:welche[rsnm]?|je|pro|nach) ((?:\w+ ?){1,2})/.exec(n), wort = m ? ` ${m[1]} ` : /\b(wer|wessen|wem|wen)\b/.test(n) ? " wer " : /\bwo\b/.test(n) ? " baustelle " : "";
@@ -236,7 +236,7 @@ const BEDARF = {
     const z = zeitraum(x.f, "woche"); if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür ist kein Wochenplan geladen.`, [], { ziel: PLAN, grenze: geladenWort(x, z) });
     const code = funktionIm(x.f.text), nurOffen = /\bfehlt\b/.test(x.f.text), alle = new Map(), auf = new Map(), plus = (m, k, n) => m.set(k, (m.get(k) || 0) + n), wo = [];
     for (const r of schichtZeilen(x, z)) plus(alle, funktionsCode(r.funktion) || r.funktion || "ohne", 1);
-    for (const p of wochenIn(x, z).flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle))) for (const o of p.offen) if (!code || o.code === code) { plus(auf, p.ohneFunktion ? "ohne" : o.code, o.anzahl); wo.push({ text: p.ohneFunktion ? `${tagWort(p.iso)}: ${p.baustelle}, niemand eingeteilt, Funktion fehlt` : `${tagWort(p.iso)}: ${p.baustelle}, ${o.anzahl} ${funktionsLabel(o.code)} offen`, ziel: PLAN }); }
+    for (const p of wochenIn(x, z).flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle))) for (const o of p.offen) if (!code || o.code === code) { plus(auf, p.ohneFunktion ? "ohne" : o.code, o.anzahl); wo.push({ text: p.ohneFunktion ? `${tagWort(p.iso)}: ${p.baustelle}${txt(p.uhrzeit) ? `, ${txt(p.uhrzeit)}` : ""}, niemand eingeteilt, Funktion fehlt` : `${tagWort(p.iso)}: ${p.baustelle}${txt(p.uhrzeit) ? `, ${txt(p.uhrzeit)}` : ""}, ${o.anzahl} ${funktionsLabel(o.code)} offen`, ziel: PLAN }); }
     const K = einmal([...alle.keys(), ...auf.keys()]).filter((c) => !code || c === code), summe = (m) => K.reduce((s, c) => s + (m.get(c) || 0), 0), b = summe(alle), o = summe(auf), kopf = `${z.wort}${ORT(x)}${code ? `, ${funktionsLabel(code)}` : ""}`;
     if (nurOffen) return satz(`${kopf}: ${o ? `${zahlWort(o, "Posten ist", "Posten sind")} offen: ${K.filter((c) => auf.get(c)).map((c) => `${auf.get(c)} ${c === "ohne" ? "ohne Funktion" : funktionsLabel(c)}`).join(", ")}` : "Es fehlt keine Funktion, jeder Posten ist besetzt"}.`, wo, { ziel: PLAN, max: 20 });
     return satz(b + o ? `${kopf}: ${zahlWort(b + o, "Posten ist", "Posten sind")} geplant, ${b} besetzt, ${o} offen.` : `${kopf}: Es ist kein Posten geplant.`, [...K.map((c) => ({ text: `${c === "ohne" ? "Ohne Funktion" : funktionsLabel(c)}: ${(alle.get(c) || 0) + (auf.get(c) || 0)}, davon ${auf.get(c) || 0} offen`, ziel: PLAN })), ...wo], { ziel: PLAN, max: 20, grenze: "Gezählt sind die Posten im Plan, je Tag einmal. Was der Kunde zusätzlich will, sehe ich hier nicht." });

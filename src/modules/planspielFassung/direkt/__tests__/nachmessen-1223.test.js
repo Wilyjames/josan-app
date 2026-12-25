@@ -7,13 +7,13 @@ import { standBauen } from '../../../planspiel1215/host/plan1222/stunde/stand.js
 beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T11:00:00+01:00') }) })
 afterAll(() => { vi.useRealTimers() })
 const jetzt = new Date('2026-12-23T09:00:00Z')
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: jetzt }) }); afterAll(() => { vi.useRealTimers() })   // die Regel der Fahrten liest die Uhr selbst : ohne feste Uhr wird der Test am 25.12. rot
 const tag = (pflicht, status = 'zu_tun') => ({ uhrzeit: '08:00 - 16:00', sid: 'T-3', z: { einweisung: { pflicht, status } } })
 const LEER = {}
 const woche = (d) => ({ tag: '21.12-27.12.26', monday: '2026-12-21', blocks: [{ titles: Array(7).fill('Testbau Nord'), addr: 'Musterweg 1, 10115 Berlin', days: Array.from({ length: 7 }, (_, i) => (i === 3 ? d : LEER)), pers: [{ perDay: { 3: { gemeldet: 'Mara Muster', maId: 'm1', funktion: 'Sipo' } } }] }] })
 const n = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.length]))
 
 describe('nachmessen', () => {
-  beforeAll(() => { vi.useFakeTimers({ now: jetzt, toFake: ['Date'] }) }); afterAll(() => { vi.useRealTimers() })   // die Fahrgemeinschaft misst am heutigen Tag, nicht an `jetzt` : ohne feste Uhr rot ab dem 25.12.
   it('eine fällige Einweisung ist ein Fall mit Baustelle und Tag; eine erledigte ist eine echte Null', async () => {
     const a = await messen({ week: woche(tag(true)), jetzt }); expect(n(a)).toEqual({ einweisung_fehlt: 1 }); expect(a.einweisung_fehlt[0]).toMatchObject({ regel: 'einweisung_fehlt', baustelle: 'Testbau Nord', tag: '2026-12-24' })
     expect(n(await messen({ week: woche(tag(false)), jetzt }))).toEqual({ einweisung_fehlt: 0 })

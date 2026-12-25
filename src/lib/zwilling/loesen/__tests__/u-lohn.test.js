@@ -25,8 +25,8 @@ afterEach(() => vi.restoreAllMocks());
 describe("Der Zwilling löst · Lohn", () => {
   it("jede Lösung hat ihre Tür, ein Hauptknopf je Ursache, und kein Knopf ist je ohne Lösung", () => {
     const T = lohnLoesenTueren(haus()); for (const l of LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function"); expect(Object.values(LOHN_LOESEN_TUER).every((t) => T[t])).toBe(true);
-    for (const u of ["lohn", "stunden"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt && !(l.id === "stunden-anfordern"))).toHaveLength(1);
-    for (const [u, id] of [["lohn", "haus:lohn"], ["lohn", "zahl:lohn"], ["lohn", "lohnschritt:abzuege"], ["lohn", "klaerung:k1"], ["lohn", "lohnperson:ma-1"], ["stunden", "kompass:lohn_ist_abweichung:alle"]]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.recht && l.passt(id)).length, id).toBeGreaterThan(0);
+    for (const u of ["lohn", "stunden"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt && !["stunden-anfordern", "lohn-freigeben"].includes(l.id))).toHaveLength(1);   // diese zwei gelten für andere Dinge (eine Schicht, der Schritt Freigabe)
+    for (const [u, id] of [["lohn", "haus:lohn"], ["lohn", "zahl:lohn"], ["lohn", "lohnschritt:stunden"], ["lohn", "klaerung:k1"], ["lohn", "lohnperson:ma-1"], ["stunden", "kompass:lohn_ist_abweichung:alle"]]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.recht && l.passt(id)).length, id).toBeGreaterThan(0);
   });
   it("die Zahl im Knopf : je Schicht, und bei der einen Zeile für alle die gelesene Zahl oder keine", () => {
     const k = LOESUNGEN.find((l) => l.id === "stunden-ist").knopf; expect(k(1, ["kompass:lohn_ist_abweichung:x"])).toBe("Ist-Stunden übernehmen"); expect(k(3, ["a", "b", "c"].map((x) => `kompass:lohn_ist_abweichung:${x}`))).toBe("Bei 3 Schichten die Ist-Stunden übernehmen");

@@ -34,7 +34,7 @@ it("Leistung bestätigen: ein Tag oder mehrere, mit Grund; die Rücknahme nimmt 
   expect((await zurueck(l)).ok).toBe(true); expect((await stand()).erwartungen.slice(2).map((e) => e.art)).toEqual(["zurueckgenommen", "zurueckgenommen"]); gut(await karte(`Bestätige die Leistung in Hanau am ${de(mo)}, weil x y`));
 });
 it("nichts wird bestätigt auf einer fehlenden Lesung, und nur wer den Eingang schreiben darf", async () => {
-  const s = `Bestätige die Leistung in Hanau am ${de(mo)}, weil der Kunde angerufen hat`; expect(wort(await karte(s, { lesen: { lnEingang: async () => null } }))).toContain("Nicht gelesen: Entscheidungen im Eingang");
+  const s = `Bestätige die Leistung in Hanau am ${de(mo)}, weil der Kunde angerufen hat`; expect(wort(await karte(s, { lesen: { lnPostfach: async () => null } }))).toContain("Nicht gelesen: Entscheidungen im Eingang");
   const { postfachRechte } = await import("../../modules/ln/postfachFile.js");
   const alle = ["master", "chefin", "teamleiter", "lnb", "lohn", "material", "statistiker", "fuhrpark", "qm"], wie = {}; for (const d of alle) wie[d] = !(await karte(s, { kontext: P(d) })).blockiert; expect(wie).toEqual(Object.fromEntries(alle.map((d) => [d, postfachRechte(d).erwartung.darf]))); expect([wie.lnb, wie.material]).toEqual([true, false]);   // genau wie der Knopf
 });

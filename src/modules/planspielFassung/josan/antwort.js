@@ -81,10 +81,12 @@ async function brennt(b, rechne) {
   return fertig([satz(`Offene Fälle: ${[ganz && dir.length === l.length ? '' : n(dir, 'bei dir'), ganz ? n(l, 'im ganzen Betrieb') : ''].filter(Boolean).join(', ')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Digitalen Zwilling.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
 }
 
-/** Ce qui reste à faire pour CHAQUE personne de la liste, dit une seule fois dessous (CSS-BUERO, 24.12. : quatre fois le même texte) ; sous un nom, seulement ce qui n'est qu'à elle. */
+/** Ce qui reste à faire chez plusieurs personnes de la liste, dit une seule fois dessous avec leurs noms (CSS-BUERO, puis MA-TELEFON, 24.12. : la même longue phrase deux fois) ; sous un nom, seulement ce qui n'est qu'à elle. */
 function einmalDarunter(personen) {
-  const l = personen.length > 1 && personen.every((p) => !!p.tun === !!personen[0].tun) ? personen[0].offen.filter((t) => personen.every((p) => p.offen.includes(t))) : []
-  return { alle: l, je: personen.map((p) => p.offen.filter((t) => !l.includes(t))) }
+  const wer = (p, t) => personen.filter((q) => !!q.tun === !!p.tun && q.offen.includes(t)), m = new Map()
+  for (const p of personen) for (const t of p.offen) { const l = wer(p, t); if (l.length < 2) continue; const k = `${!!p.tun}|${l.map((q) => personen.indexOf(q)).join()}`; if (!m.has(k)) m.set(k, { l, t: [] }); if (!m.get(k).t.includes(t)) m.get(k).t.push(t) }
+  const namen = (l) => (l.length === personen.length ? 'jeder Person' : `${l.slice(0, -1).map((p) => p.name).join(', ')} und ${l[l.length - 1].name}`)
+  return { unten: [...m.values()].sort((a, b) => b.l.length - a.l.length).map(({ l, t }) => `${OFFEN_WORT(l[0])}, bei ${namen(l)}: ${t.join(' · ')}`), je: personen.map((p) => p.offen.filter((t) => wer(p, t).length < 2)) }
 }
 const OFFEN_WORT = (p) => (p.tun ? 'Noch zu tun' : 'Noch zu bestätigen')
 /** Une place et la liste du Planungsassistent (assistent/handelnErsatz.js) : mêmes personnes, même ordre, ce qui manque dit sous chaque nom. */
@@ -92,7 +94,7 @@ const ersatzKarte = (s, mitWem, E = einmalDarunter(s.personen)) => ({ name: `${s
   s.zeit ? `${s.zeit} Uhr.` : '',
   mitWem && s.ersetzt ? `Eingeteilt ist ${s.ersetzt}.` : '',
   ...s.personen.map((p, i) => `${i + 1}. ${p.name}${p.gut.length ? `: ${p.gut.join(' · ')}` : ''}${E.je[i].length ? `\n${OFFEN_WORT(p)}: ${E.je[i].join(' · ')}` : ''}`),
-  E.alle.length ? `${OFFEN_WORT(s.personen[0])}, bei jeder Person: ${E.alle.join(' · ')}` : '',
+  ...E.unten,
   s.personen.length ? '' : ende(s.keiner || 'Niemand kommt in Frage'),
 ].filter(Boolean).join('\n') })
 const ersatzZahl = (l) => { const n = l.filter((s) => s.personen.length).length, k = l.filter((s) => s.personen.length && s.personen[0].offen.length).length

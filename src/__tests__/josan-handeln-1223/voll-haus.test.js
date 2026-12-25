@@ -207,7 +207,7 @@ it("uk_verlaengern : bis zu einem Tag, um eine Woche, das Zurück ; ohne Tag fra
   expect(grund(await karte(`Verlängere die Unterkunft von Erika Beispiel bis ${de(T(12))}`))).toContain("Das geht: Buche Erika Beispiel"); const alt = await karte(`Verlängere die Unterkunft von Max Muster bis ${de(T(12))}`); betten()[0].bis = T(6); expect((await ja(alt)).ok).toBe(false); expect(betten()[0].bis).toBe(T(6));
 });
 it("uk_adresse : die Person bekommt Haus, Adresse und Zeitraum ; ohne Unterkunft sagt die Karte es", async () => {
-  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte("Schick Max Muster die Adresse seiner Unterkunft"); expect(b.buero.id).toBe("uk_adresse"); expect(b.blockiert, grund(b)).toBe(false);
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte("Schick Max Muster die Adresse seiner Unterkunft"); expect(b.buero.id).toBe("uk_adresse"); expect((await karte("Schick Max Muster die Adresse")).buero.id).toBe("uk_adresse"); expect(((await karte("Schick Max Muster die Adresse: Musterweg 1")) || {}).buero?.id).not.toBe("uk_adresse"); expect(b.blockiert, grund(b)).toBe(false);
   expect(b.auftrag.schritte).toHaveLength(1); expect(b.auftrag.schritte[0].args).toMatchObject({ an: "ma:m1" }); expect(b.auftrag.schritte[0].args.text).toContain("Pension Linde"); expect(b.auftrag.schritte[0].args.text).toContain("Adresse: Lindenweg 7");
   expect(grund(await karte("Schick Erika Beispiel die Adresse ihrer Unterkunft"))).toContain("in keiner Unterkunft eingetragen");
 });
@@ -215,6 +215,8 @@ it("fg_dazu, fg_weg : ein Mitfahrer kommt dazu und geht wieder ; der Fahrer geht
   FUHR(); FG1(); const b = await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`); expect(b.buero.id).toBe("fg_dazu"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Danach im Auto")).toBe("Max Muster, Erika Beispiel, Stefan Probe");
   const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel", "Stefan Probe"]]); expect(grund(await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`))).toContain("sitzt schon in diesem Auto");
   const r = await zurueck(lauf); expect(r.ok, bericht(r)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]);
+  const v = await karte(`Nimm Erika Beispiel am ${de(DI)} aus dem Auto von Max Muster`); expect(v.buero.id).toBe("fg_weg"); expect(v.blockiert, grund(v)).toBe(false); expect(zeile(v, "Fährt nicht mehr mit")).toBe("Erika Beispiel");   // der genannte Fahrer nennt das Auto, er steigt nicht aus
+  expect(grund(await karte(`Nimm Stefan Probe am ${de(DI)} aus dem Auto von Max Muster`))).toContain("fährt am");
   const w = await karte(`Nimm Erika Beispiel am ${de(DI)} aus der Fahrgemeinschaft`); expect(w.buero.id).toBe("fg_weg"); expect(w.blockiert, grund(w)).toBe(false); expect(wort(w)).toContain("Danach fährt Max Muster allein"); const l2 = await ja(w); expect(l2.ok, bericht(l2)).toBe(true); expect((await crew())[0]).toBe("Beendet");
   expect((await zurueck(l2)).ok).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]); expect(grund(await karte(`Nimm Max Muster am ${de(DI)} aus der Fahrgemeinschaft`))).toContain("ist der Fahrer dieses Autos. Das geht: Mach Erika Beispiel");
   FG1({ plaetze: 1 }); expect(grund(await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`))).toContain("überfüllt");
@@ -268,4 +270,32 @@ it("uk_storno : ein Aufenthalt, der noch nicht begonnen hat, wird entfernt (mit 
   const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(betten()).toHaveLength(0); expect((await zurueck(lauf)).ok).toBe(true); expect(betten().map((x) => [x.name, x.von, x.bis])).toEqual([["Max Muster", T(3), T(9)]]);
   HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const lang = await karte("Storniere die Unterkunft von Max Muster"); expect(zeile(lang, "Neu")).toContain("Auszug heute"); expect(lang.auftrag.schritte[0].porte).toBe("unterkunftAuszug");
   expect(grund(await karte("Storniere die Unterkunft von Erika Beispiel"))).toContain("in keiner Unterkunft eingetragen");
+});
+
+// ---- A5, dritte Reihe : der Mietvertrag ; kein Satz wird vor seinem Auftrag umgeschrieben ----
+const VERTRAG = (extra = {}) => { MEM["state:unterkunft_vertraege"] = { vertraege: [{ id: "v1", unterkunftId: "u1", partner: "Erfundener Vermieter", von: T(-60), bis: T(30), betrag: 900, nebenkosten: 0, kaution: 0, zyklus: "monatlich", kuendigungsfristTage: 14, status: "Aktiv", ...extra }] }; };
+const vertrag = () => MEM["state:unterkunft_vertraege"].vertraege[0];
+it("uk_vertrag_bis : den Mietvertrag verlängern, mit Zurück ; ohne Haus, ohne Tag, ohne Vertrag fragt die Karte", async () => {
+  HAEUSER(); VERTRAG(); const b = await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(90))}`); expect(b.buero.id).toBe("uk_vertrag_bis"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neu bis")).toBe(de(T(90)));
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(vertrag().bis).toBe(T(90)); expect((await zurueck(lauf)).ok).toBe(true); expect(vertrag().bis).toBe(T(30));
+  expect(grund(await karte("Verlängere den Vertrag von Pension Linde"))).toContain("Bis wann?"); expect(grund(await karte(`Verlängere den Vertrag bis ${de(T(90))}`))).toContain("Welche Unterkunft?"); expect(grund(await karte(`Verlängere den Vertrag von Haus Rose bis ${de(T(90))}`))).toContain("kein Ende eingetragen");
+  expect(grund(await karte(`Verlängere den Vertrag von Pension Linde bis ${de(T(10))}`))).toContain("Kündige den Vertrag von Pension Linde");
+});
+it("ohne eigenen Vertrag : das Ende steht auf der Karte der Unterkunft, dort wird es verlängert oder gesetzt, mit Zurück", async () => {
+  HAEUSER(); const rose = () => MEM["state:unterkunft"].unterkuenfte[1]; rose().vertragsBeginn = T(-30); rose().vertragsEnde = T(20);
+  const b = await karte("Verlängere den Vertrag von Haus Rose um einen Monat"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Ende bisher")).toContain("Karte der Unterkunft");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(rose().vertragsEnde > T(40)).toBe(true); expect((await zurueck(lauf)).ok).toBe(true); expect(rose().vertragsEnde).toBe(T(20));
+  const k = await karte(`Kündige Haus Rose zum ${de(T(10))}: Baustelle beendet`); expect(k.blockiert, grund(k)).toBe(false); const l2 = await ja(k); expect(l2.ok, bericht(l2)).toBe(true); expect(rose().vertragsEnde).toBe(T(10)); expect((await zurueck(l2)).ok).toBe(true); expect(rose().vertragsEnde).toBe(T(20));
+});
+it("uk_vertrag_ende : den Mietvertrag beenden, mit Grund und Zurück ; die Frist und wer noch dort wohnt stehen auf der Karte", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(20) }]); VERTRAG(); const b = await karte(`Kündige den Vertrag von Pension Linde zum ${de(T(7))}: Baustelle beendet`); expect(b.buero.id).toBe("uk_vertrag_ende"); expect(b.blockiert, grund(b)).toBe(false);
+  expect(zeile(b, "Ende neu")).toBe(de(T(7))); expect(wort(b)).toContain("Kündigungsfrist ist 14 Tage"); expect(wort(b)).toContain("wohnen dort noch: Max Muster");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect([vertrag().status, vertrag().bis]).toEqual(["Beendet", T(7)]); expect((await zurueck(lauf)).ok).toBe(true); expect([vertrag().status, vertrag().bis]).toEqual(["Aktiv", T(30)]);
+  expect(grund(await karte(`Kündige den Vertrag von Pension Linde zum ${de(T(7))}`))).toContain("Es fehlt der Grund"); expect(grund(await karte("Kündige Pension Linde"))).toContain("Zu welchem Tag?");
+  expect(bueroBefehl("Kündige die leere Unterkunft", { welt: WELT, kontext: M, jetzt: JETZT })?.buero?.id).not.toBe("uk_vertrag_ende");
+});
+it("die Aufträge von Unterkunft und Fahrgemeinschaft bleiben, wie sie gesagt sind : siebenOrdre schreibt sie nicht um", async () => {
+  const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js"); const U = { drole: "unterkunft", person: { name: "Uta" } }, F = { drole: "fahrgemeinschaft", person: { name: "Fa" } };
+  for (const s of ["Pass die Fahrten dem Plan an", "Setz Max Muster morgen in das Auto von Erika Beispiel", "Mach Erika Beispiel morgen zum Fahrer", "Nimm Erika Beispiel morgen aus der Fahrgemeinschaft", "Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr", "Lös die Fahrgemeinschaft von Max Muster morgen auf"]) expect(siebenOrdre(s, { welt: WELT, kontext: F }), s).toBeNull();
+  for (const s of ["Verlängere die Unterkunft von Max Muster bis Ende Januar", "Leg Max Muster ab Montag in Bett 2", "Schick Max Muster die Adresse seiner Unterkunft", "Storniere die Unterkunft von Max Muster", "Verlängere den Vertrag von Pension Linde bis Ende März"]) expect(siebenOrdre(s, { welt: WELT, kontext: U }), s).toBeNull();
 });
