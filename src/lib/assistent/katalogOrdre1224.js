@@ -75,6 +75,9 @@ function knopfWort(t) {
 /** Un ordre du catalogue que rien d'autre ne prépare : son écran, plutôt qu'une réponse à côté. */
 export const katalogSchirm = (kat) => (kat ? { titel: "Öffnen und zeigen", fehlt: [], lesart: { roh: kat.satz }, auftrag: { id: "oeffnen", titel: "Öffnen und zeigen", stufe: "zeigen", schritte: [{ porte: "gehZu", args: { ziel: kat.ansicht, view: kat.ansicht }, text: "Den Bereich öffnen" }], vorschau: ["Den Bereich öffnen"] } } : null);
 
+/** L'écran ou le bouton nommé par son nom gagne sur ce que la phrase laisse deviner (essayé dans l'app, 25.12. : « Öffne den Lohn (automatisch) » ouvrait la Fahrzeugliste). Le même écran deviné : il garde ce qu'il sait (le mois …) ; un ordre du bureau : inchangé. */
+export const schirmRichtig = (kat, befehl) => { if (!kat || !kat.schirm || (befehl && befehl.buero)) return befehl; const a = ((((befehl && befehl.auftrag) || {}).schritte || [])[0] || {}).args || {}; return befehl && befehl.auftrag.id === "oeffnen" && txt(a.view || a.ziel) === kat.ansicht ? befehl : katalogSchirm(kat); };
+
 /**
  *  « Öffnen und zeigen » n'écrit rien : l'écran s'ouvre tout de suite, sans « Ja », et la réponse dit lequel.
  *  @returns `null` (un autre ordre, un écran sans nom ici, clé AUS : la carte d'hier) ou { ziel, f } ; `ziel` null : pas pour ce profil.
