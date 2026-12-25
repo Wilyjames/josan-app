@@ -27,6 +27,7 @@ import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
 import { WILY_KOMM, A5_KOMM, Z5_KOPFZAHL, S5_ANTWORT } from "./_hoteKomplemente.js";
+import { KOMM_1225, ohneBloecke } from "./_kommTeam1225.js";   // 25.12. : photo dans un groupe, Wily depuis un chat, Team à côté de la ville
 import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
@@ -99,9 +100,9 @@ describe("③ gardes", () => {
   const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}|quellenNamen|zahlOderStrich/;   // zahlOderStrich : A3 23.12, « – » au lieu de 0 quand la source est tombée   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
-      const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, vorDiktat(p, lies(p))).split("\n");
+      const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, vorDiktat(p, p.endsWith("/KommTeam.jsx") ? ohneBloecke(lies(p)) : lies(p))).split("\n");
       expect(n.length).toBe(a.length);
-      const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? [...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT].reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
+      const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? [...KOMM_1225, ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT].reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
       const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => ohneA5(z) !== a[i - 1]);
       expect(geaendert.length).toBeGreaterThan(0);
       for (const [i, z] of geaendert) expect(TRAEGT.test(z), `${p}:${i}`).toBe(true);

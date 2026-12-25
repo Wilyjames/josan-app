@@ -11,6 +11,7 @@
 // ============================================================
 import { execFileSync } from "node:child_process";
 import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
+import { KOMM_1225, KOMM_BLOECKE_1225 } from "./_kommTeam1225.js";
 
 export const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
 export const PROD_QUELLE = "origin/reprise/plan-1217";
@@ -134,7 +135,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...KOMM_BLOECKE_1225, ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
@@ -164,6 +165,10 @@ function zeileVorher(zeile, liste) {
   for (const [neu, alt] of liste) { const n = ohneNl(neu); if (z.includes(n)) z = z.replace(n, () => ohneNl(alt)); }
   return z;
 }
+/** Un complément fait de lignes entières (il finit par un retour à la ligne). */
+export const istBlock = ([neu]) => neu.endsWith("\n");
+/** Combien de lignes les blocs de la liste ajoutent. */
+export const blockZeilen = (liste) => liste.filter(istBlock).reduce((n, [neu, alt]) => n + neu.split("\n").length - alt.split("\n").length, 0);
 /** Chaque ligne + ou − du diff doit être un complément connu ; rend les lignes « fremd » (hors liste). */
 export function diffFremd(diff, liste) {
   const plus = [], minus = [];
@@ -173,9 +178,16 @@ export function diffFremd(diff, liste) {
     else if (l.startsWith("-")) minus.push(l.slice(1));
   }
   const fremd = [], erwartet = [];
+  // un complément de plusieurs lignes entières (25.12) : ses lignes se suivent toutes dans le diff, sinon chacune reste « fremd »
+  for (const [neu, alt] of liste.filter(istBlock)) {
+    const N = ohneNl(neu).split("\n"), i = plus.findIndex((_, k) => N.every((z, j) => plus[k + j] === z));
+    if (i < 0) continue;
+    plus.splice(i, N.length); if (alt) erwartet.push(...ohneNl(alt).split("\n"));
+  }
+  const einzeln = liste.filter((p) => !istBlock(p));
   for (const L of plus) {
-    if (!liste.some(([neu]) => ohneNl(neu) && L.includes(ohneNl(neu)))) { fremd.push(`+ ${L}`); continue; }
-    const v = zeileVorher(L, liste);
+    if (!einzeln.some(([neu]) => ohneNl(neu) && L.includes(ohneNl(neu)))) { fremd.push(`+ ${L}`); continue; }
+    const v = zeileVorher(L, einzeln);
     if (v !== "") erwartet.push(v);
   }
   for (const M of minus) { const i = erwartet.indexOf(M); if (i < 0) fremd.push(`- ${M}`); else erwartet.splice(i, 1); }
