@@ -626,3 +626,29 @@ Même version des deux côtés. Ces phrases ont déjà été montrées aux fenê
 - Boutons « Oder meinst du » : 35 vus, 9 exacts, 14 à moitié, 12 à côté.
 - Réparé par Z0 après cette mesure : arrêt maladie « drei tage », départ futur qui ouvrait la suppression, éclat de vitre.
 - Dangers restants sans le lecteur : N4.11 (LN de trois jours : toute la semaine), N4.29 et A4.140 (rappel LN : aussi des personnes dont le LN est là), A1.20 (copier un jour), A1.141 (nouveau rôle : devient une tâche).
+
+## 25.12.2026, 14:30 · Examen neuf : 176 phrases jamais vues, tête 91c26894f2d (zug52), sans IA
+
+| Profil | phrases | juste, éteint | juste, lecteur allumé | bien servi, éteint | bien servi, allumé | faux, éteint |
+|---|---|---|---|---|---|---|
+| chefin | 12 | 6 | 6 | 8 | 8 | 2 |
+| einsatzleiter | 12 | 5 | 6 | 7 | 8 | 3 |
+| fahrgemeinschaft | 12 | 5 | 6 | 6 | 7 | 4 |
+| fuhrpark | 12 | 5 | 5 | 7 | 7 | 5 |
+| kraftstoff | 12 | 4 | 5 | 8 | 9 | 3 |
+| lnb | 12 | 1 | 1 | 5 | 6 | 5 |
+| lohn | 12 | 5 | 5 | 5 | 5 | 4 |
+| master | 12 | 5 | 5 | 10 | 10 | 2 |
+| material | 12 | 4 | 4 | 6 | 6 | 5 |
+| projektmanager | 12 | 2 | 2 | 8 | 8 | 3 |
+| qm | 12 | 5 | 6 | 6 | 8 | 6 |
+| statistiker | 12 | 3 | 3 | 6 | 6 | 6 |
+| teamleiter | 8 | 3 | 3 | 4 | 4 | 3 |
+| unterkunft | 12 | 4 | 5 | 5 | 6 | 4 |
+| verwaltung | 12 | 8 | 8 | 10 | 10 | 2 |
+| **Total** | 176 | **65 (37 %)** | **70 (40 %)** | 101 (57 %) | 108 (61 %) | 57 (32 %) |
+
+- Examens neufs d'avant : 28 %, puis 32 %, maintenant 37 % sans lecteur ; 30, 34, 40 % avec. Le but est 95 %.
+- Cartes dangereuses : 2 sans lecteur (deux heures mal lues : « nee halb neune », « früh um sieben »), 1 de plus avec le lecteur (une question « kann de Arvid SA mache odder nur SI » devient un ordre qui change sa fonction).
+- Mitarbeiter : pas mesuré, il ne reste plus de phrase neuve pour ce profil.
+- Phrases ratées par fenêtre : wily-fehler/A-COTE-176B.md.
