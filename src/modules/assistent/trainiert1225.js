@@ -9,7 +9,7 @@
 //   ④ Sicher : sie gilt, und « Verstanden als » steht darüber. Weniger sicher : « Meinst du … oder … ? » mit Knöpfen.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { schriftdeutsch } from "./voll1224/klartextWorte.js";
+import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { passt } from "./trainiertWache1225.js";
 
 export const TRAINIERT_SCHALTER = "josan:wily_trainiert_1225";
 export const trainiertAn = () => { try { return schalterAn(TRAINIERT_SCHALTER) === true; } catch { return false; } };
@@ -47,9 +47,9 @@ export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter 
   if (!trainiertAn() || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
   let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt) }); } catch { return null; }
   const S = { ...SCHWELLEN, ...(leser.SCHWELLEN || {}) }, gesehen = new Set([klein(roh)]);
-  const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer);
+  const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, passt: passt(x, roh) })).filter((x) => x.passt !== "nein").map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer);
   if (!gut.length || !hatInhalt(roh)) return null; const [a, b] = gut, R = (x) => x.ruf || x.satz; if (a.sicher < S.frag) return null; gut.forEach(merke);
-  if (!a.verliert && (a.sicher >= S.gilt && (!b || a.sicher - b.sicher >= S.abstand) || (!b && a.sicher >= 0.6) || gleicheWorte(a.satz, roh))) return { satz: R(a) };
+  if (!a.verliert && a.passt === "ja" && (a.sicher >= S.gilt && (!b || a.sicher - b.sicher >= S.abstand) || (!b && a.sicher >= 0.6) || gleicheWorte(a.satz, roh))) return { satz: R(a) };
   if (a.tuer === "recht" && gut.every((x) => x.tuer === "recht")) return { satz: R(a) };
   return { auswahl: gut.filter((x) => x.tuer === "ja").map(R) };
 }
@@ -69,9 +69,9 @@ const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|
 export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null }) {
   const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn() || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
   let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.2) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id) || (EHRLICH.test(k[0].id) && EHRLICH_HEUTE.test(h))) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
-    if (!hatInhalt(t)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
+    if (!hatInhalt(t)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein").map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
     const R = (x) => x.ruf || x.satz, regel = gut.find((x) => x !== a && leser.gleich(x.id, h)); merke(a); merke(regel);
-    if (a.sicher >= SICHER && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2 && !a.verliert) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
-    return !zeichen && a.sicher >= 0.3 ? { oder: R(a) } : null;
+    if (a.sicher >= SICHER && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2 && !a.verliert && a.passt === "ja" && a.id !== "ma-f10") return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
+    return !zeichen && a.sicher >= 0.5 ? { oder: R(a) } : null;
   } catch { return null; }
 }
