@@ -379,3 +379,17 @@ Comment : direction, mêmes données inventées, chaque onglet ouvert. Comparé 
 **Ouvert** : Stammdaten au téléphone fait 27 218 px, car les 24 fiches Mitarbeiter sont ouvertes ; l'ordre du 24.12. disait huit écrans au plus. À K7 ou MA-TELEFON.
 **Essais** : styles, Verlauf, Datencenter, Lohn, parcours : 8 rouges, les mêmes 8 sans mon travail ; un neuvième (S18) rouge une fois sur trois, vert seul. La suite entière n'a pas tourné.
 **Pas regardé** : les autres profils (Z3) et si chaque bouton fait encore son travail.
+
+## Les quatre écrans qui étaient vides (25.12., après-midi, tête du 53)
+Données inventées : `scripts/planspiel-abnahme-1222/welt-vier-1225.mjs` (`weltVier()`), sur deux semaines. Joué en master à 1440 et 390. Images `captures/fonctions-2/vier-*`.
+
+| Écran | Vu | Résultat |
+|---|---|---|
+| Übergabe-Protokolle | 5 protocoles, un retiré, un long texte de dégât, un par QR | rien de cassé ; la semaine d'avant : « 2 von 5 » |
+| Kfz-Kosten | 5 coûts, total 778,15 € | rien de cassé ; **la carte « Steuerung » en bas disait 124,25 €** : corrigé, c3795b2af1a, clé `gf:kachel_fuhrpark_ganz_1225` éteinte |
+| Kraftstoff › Rückzahlungen | 2 ouvertes, 1 réglée | rien de cassé ; le « · » seul après 40,00 € sur l'image venait de mes données, corrigé |
+| Kraftstoff › Lexoffice | 2 prêtes, 1 envoyée (écrite à la main) | rien de cassé ; regardé seulement, aucun bouton pressé |
+| Kraftstoff › Einstellungen | semaine 51 choisie | « Die Einstellungen gelten für alle Wochen. » se lit dans les deux largeurs (`phrase-einstellungen-kw51-*`) |
+
+À 390, ce qui dépasse à droite est la rangée d'onglets, qui glisse. La page ne dépasse jamais.
+**Pas vu** : Lexoffice avec une ligne en erreur (la base la refuse sans validation d'une personne) ; les autres profils ; les boutons de ces écrans n'ont pas été pressés.
