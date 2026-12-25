@@ -122,19 +122,26 @@ describe("Wochenplan 390 · scène réelle (150 personnes, 40 Baustellen)", () =
       if (process.env.WP_MESS) fs.writeFileSync(`${process.env.WP_MESS}-${wert}.json`, JSON.stringify(messungen, null, 1));
       if (ZIEL) { fs.mkdirSync(ZIEL, { recursive: true }); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(ZIEL, `wochenplan-390-${wert}.png`) }); }
       if (wert === "an") {
-        // les trois lignes sont SOUS le planning, visibles sans clic, fermées ; aucune pile V2 n'est montée
+        // les trois lignes sont SOUS le planning, visibles sans clic ; « heute » et « verdikt » fermées : aucune de leurs piles V2 n'est montée.
+        // Depuis 754925b115f (Chef, 25.12. : « comme avant »), « hinweise » s'ouvre SEULE quand la page en approche : ses cartes à elle ne comptent pas ici,
+        // et plus bas on exige qu'elle s'ouvre sans clic.
         const lage = await page.evaluate(() => { const p = document.querySelector('.dispo-plan[data-anker="plan"]'); const a = document.querySelector('[data-anker="wochenplan.analyse"]');
-          return { nachPlan: !!(a && (p.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)), v2: document.querySelectorAll('[data-anker="v2.wochenplan.band"], .v2e-karte').length, bloecke: document.querySelectorAll('[data-anker="wochenplan.analyse.block"]').length }; });
+          return { nachPlan: !!(a && (p.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)), v2: [...document.querySelectorAll('[data-anker="v2.wochenplan.band"], .v2e-karte')].filter((x) => !x.closest('[data-block="hinweise"]')).length, bloecke: document.querySelectorAll('[data-anker="wochenplan.analyse.block"]').length }; });
         expect(lage).toEqual({ nachPlan: true, v2: 0, bloecke: 3 });
         const kopf = await page.locator('[data-anker="wochenplan.analyse.block.kopf"]').allInnerTexts();
         expect(kopf.length).toBe(3);
-        expect(await page.locator('[data-anker="wochenplan.analyse.block.zahl"]').count(), "pas de nombre avant l'ouverture").toBe(0);
-        expect(await page.locator('[data-anker="v2.wochenplan.band"], .v2e-karte').count(), "blocs fermés : rien monté").toBe(0);
+        for (const k of ["heute", "verdikt"]) {
+          expect(await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.kopf"]`).getAttribute("aria-expanded"), `${k} : fermé`).toBe("false");
+          expect(await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.zahl"]`).count(), `${k} : pas de nombre avant l'ouverture`).toBe(0);
+          expect(await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.koerper"]`).count(), `${k} : fermé, rien monté`).toBe(0);
+        }
         if (ZIEL) { await page.locator('[data-anker="wochenplan.analyse"]').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(ZIEL, "wochenplan-390-an-analyse.png") }); }
         const oeffnen = [];
         for (const k of ["heute", "verdikt", "hinweise"]) {
           const t0 = await page.evaluate(() => performance.now());
-          await page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.kopf"]`).click();
+          const kopfK = page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.kopf"]`);
+          if (k === "hinweise") { await kopfK.scrollIntoViewIfNeeded(); await page.waitForSelector(`[data-block="hinweise"] [aria-expanded="true"]`, { timeout: 10000 }); }   // sans clic
+          else await kopfK.click();
           await page.waitForFunction((kk) => { const b = document.querySelector(`[data-block="${kk}"] [data-anker="wochenplan.analyse.block.koerper"]`); const x = b ? (b.textContent || "").trim() : ""; return x && !/wird geladen/.test(x); }, k, { timeout: 60000 });   // le contenu est là, calculé
           const z = page.locator(`[data-block="${k}"] [data-anker="wochenplan.analyse.block.zahl"]`);
           oeffnen.push({ block: k, ms: Math.round((await page.evaluate(() => performance.now())) - t0), zahl: (await z.count()) ? await z.innerText() : null });

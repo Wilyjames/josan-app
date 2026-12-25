@@ -168,9 +168,9 @@
 /* 25.12.2026 (CSS-BUERO, ligne « Beweis ») : la colonne des boutons a une largeur fixe, toutes les dates commencent au même endroit ; tous les boutons font 36 px ; « Wieder offen … » se lit sous le titre, à gauche. Rien ne revient : même écran, clé éteinte : aucun .loes. */
 @media(min-width:48rem){
   .zn-rolle .zn-liste:has(>.zn-zeile>:is(.loes,.loes-ganz))>.zn-zeile{grid-template-columns:auto minmax(0,1fr) 9.5rem}
-  .zn-rolle .zn-liste:has(>.zn-zeile>:is(.loes,.loes-ganz))>.zn-zeile>.zn-knopf{width:100%;min-height:2.25rem;padding-block:.25rem;font-size:.875rem;line-height:1.3125rem}
+  .zn-rolle .zn-liste:has(>.zn-zeile>:is(.loes,.loes-ganz))>.zn-zeile>.zn-knopf{width:100%;min-height:2.25rem;padding-block:.25rem;font-size:var(--fs-md);line-height:1.3125rem}
   .zn-rolle .zn-zeile>.loes.loes:not(.fertig){justify-items:stretch;width:100%}
-  .zn-rolle .zn-zeile>.loes .loes-haupt>button.zn-knopf.zn-knopf,.zn-rolle .zn-zeile>.loes .loes-haupt>button.loes-z.loes-z{width:100%;border-radius:.625rem;font-weight:600;min-height:2.25rem;padding-block:.25rem;font-size:.875rem;line-height:1.3125rem}
+  .zn-rolle .zn-zeile>.loes .loes-haupt>button.zn-knopf.zn-knopf,.zn-rolle .zn-zeile>.loes .loes-haupt>button.loes-z.loes-z{width:100%;border-radius:.625rem;font-weight:600;min-height:2.25rem;padding-block:.25rem;font-size:var(--fs-md);line-height:1.3125rem}
   .zn-rolle .zn-zeile>.loes.loes[data-beweis=offen]{display:contents}
   .zn-rolle .zn-zeile:has(>.loes[data-beweis=offen]){row-gap:.125rem;padding-block:.625rem}
   .zn-rolle .zn-zeile:has(>.loes[data-beweis=offen])>.zn-symbol{grid-row:1/span 2}

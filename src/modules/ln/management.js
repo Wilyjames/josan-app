@@ -883,10 +883,10 @@ export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
 //  source pour un seul fait. Elle hérite au passage du n°94 : un BÜP qui porte
 //  le Nachweis entre dans la statistique, comme il entre dans le canal.
 // ============================================================
-/* MOD-LN 1111 · 11 */ function lnStateJeWoche(lnState) { const m = new Map(); for (const k of Object.keys(lnState || {})) { const t = k.split("|").slice(0, -2).join("|"); if (!m.has(t)) m.set(t, {}); m.get(t)[k] = lnState[k]; } return m; } export function sakraQualitaet(data, lnState = {}) {
+/* MOD-LN 1111 · 11 */ function lnStateJeWoche(lnState) { const m = new Map(); for (const k of Object.keys(lnState || {})) { const t = k.split("|").slice(0, -2).join("|"); if (!m.has(t)) m.set(t, {}); m.get(t)[k] = lnState[k]; } return m; } export function sakraQualitaet(data, lnState = {}, dokumente = null) {
   const stat = new Map(); const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11 : chaque semaine ne relit que SES clés (avant : toutes les clés × chaque jour × chaque semaine)
   (data && data.weeks || []).forEach((week) => {
-    for (const e of lnManagementListe(week, jeWoche.get(week && week.tag) || {}, (data && data.stammdaten) || null)) {
+    for (const e of lnManagementListe(week, jeWoche.get(week && week.tag) || {}, (data && data.stammdaten) || null, dokumente)) {
       if (!e.zaehlt || !e.sakra) continue;
       const s = stat.get(e.sakra) ||
         { name: e.sakra, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };

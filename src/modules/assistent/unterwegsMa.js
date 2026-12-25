@@ -97,7 +97,7 @@ const GELDFRAGE = /^wann\s+(?:krieg\S*|bekomm\S*|kommt|gibt)\b.*\b(?:geld|lohn|g
 
 /** La phrase d'une personne sans profil de bureau. `null` : le chemin d'hier. */
 /** MA-3 : die Sprache der App lässt sich nicht umstellen (die Spalte ist seit 26.10. weg) ; Wily versteht sechs. */
-const UMSTELLEN = /\b(?:app|sprache|plan|stell|mach|schreib\S*)\b.*\b(?:auf|in)\s+(türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch)(?![\p{L}])|\bsprache\b.*\b(?:ändern|umstellen|wechseln|einstellen)\b/iu, SPRICHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
+const UMSTELLEN = /\b(?:app|sprache|plan|stell|mach|schreib\S*)\b.*\b(?:auf|in)\s+(türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch)(?![\p{L}])|\bsprache\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:ändern|umstellen|wechseln|einstellen)\b/iu, SPRICHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
 export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge = false } = {}) {
   const person = (kontext && kontext.person) || null; if (!person || !txt(person.name)) return null;
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);

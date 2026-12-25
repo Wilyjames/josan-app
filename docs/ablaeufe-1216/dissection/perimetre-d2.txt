@@ -197,6 +197,7 @@ src/modules/ln/speicherFreigabe.js
 src/modules/ln/sucheQuellen.js
 src/modules/ln/unterschriftAnfordern.js
 src/modules/ln/useBueroProjekte.js
+src/modules/ln/useLnDokumente1225.js
 src/modules/ln/useLnDossiers.js
 src/modules/ln/usePlanAbgleich.js
 src/modules/ln/useRechnregEineQuelle1213.js

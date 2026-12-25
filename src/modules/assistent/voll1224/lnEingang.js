@@ -2,7 +2,7 @@
 // Trois boutons sans phrase : « Erwartung bestätigen », « Priorität setzen » (ln/components/LnPostfach.jsx) et « Nachfassen » (audit/components/QmUebersicht.jsx).
 // `lnStand`, `lnPostfach`, `lnZeiger` : les lectures de lnPruefen.js (S2). La lecture est celle de l'écran (postfachRechnen, postfachAufgaben, antwortLage) ; la porte aussi, et elle juge le droit. Le motif vient de la phrase, jamais de Wily.
 import { txt, klein, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { kurz, enthaelt, planWochen, PLAN_FEHLT, zeitDit, ohneEnde } from "./projektHilfe.js";
+import { kurz, enthaelt, nennt, planWochen, PLAN_FEHLT, zeitDit, ohneEnde } from "./projektHilfe.js";
 
 export const EINGANG_TUER = Object.freeze({ ERWARTUNG: "lnErwartungBestaetigen", PRIO: "lnPrioritaetSetzen", NACHFASSEN: "qmNachfassen" });
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -23,7 +23,7 @@ async function eingang(o) {
   const fehlt = [!ln && "Leistungsnachweise", !dokumente && "Dokumente", !stand && "Entscheidungen im Eingang", !zeiger && "Zuordnungen", lnProjektBueroAn() && !projekte && "Projekte"].filter(Boolean); if (fehlt.length) return { halt: `Nicht gelesen: ${fehlt.join(", ")}. Es wird nichts geändert.` };
   return { r: postfachRechnen({ dokumente, lnState: ln, weeks, stand, zeiger, varianteFuer: bueroVarianteLeser(lnProjektBueroAn() ? projekte : null) }), rechte: postfachRechte(o.kontext.drole, (sdVon(o.welt) || {}).schreibrechte || o.kontext.schreibRechte || null) };
 }
-const hatOrt = (kopf, x) => [x.baustelle, x.anr, x.nummer].some((w) => txt(w) && enthaelt(kopf, w));
+const hatOrt = (kopf, x) => [x.baustelle, x.anr, x.nummer].some((w) => txt(w) && nennt(kopf, w));
 
 // ---- 1. la prestation a eu lieu : un LN est attendu ------------------------------------------------------------------
 const leistung = (e) => [txt(e.baustelle), txt(e.anr), anzeigeTag(e.datum), txt(e.kunde)].filter(Boolean).join(", ");

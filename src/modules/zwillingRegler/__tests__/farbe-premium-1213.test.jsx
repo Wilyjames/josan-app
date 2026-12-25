@@ -55,6 +55,8 @@ describe("① AUS : le rendu de la prod, à l'octet", () => {
   it("les huit onglets (clé absente) = l'empreinte prise sur 5b7489ad20", async () => {
     lade.aktuell = () => lade();
     const jetzt = await seiten();
+    // REGLER-100 n° 4 (Chef, 25.12.2026) : l'onglet « Einstellungen » est nouveau sur la page ; sans lui, tout le reste est encore l'empreinte d'hier
+    for (const t of TABS) { expect(jetzt[t]).toContain('data-tab="einstellungen"'); jetzt[t] = jetzt[t].replace(/<button[^>]*data-tab="einstellungen"[^>]*>Einstellungen<\/button>/, ""); }
     const abdruck = Object.fromEntries(TABS.map((t) => [t, { laenge: jetzt[t].length, sha256: crypto.createHash("sha256").update(jetzt[t]).digest("hex") }]));
     if (process.env.FARBE_GOLD_SCHREIBEN === "1") { fs.writeFileSync(GOLD, `${JSON.stringify(abdruck, null, 1)}\n`); return; }
     const gold = JSON.parse(fs.readFileSync(GOLD, "utf8"));

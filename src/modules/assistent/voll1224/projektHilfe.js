@@ -9,6 +9,9 @@ export const ohneEnde = (s) => txt(s).replace(/^["„“»«,;\s]+|["“”»«.
 const flach = (s) => ` ${klein(s).replace(/[^\p{L}\d]+/gu, " ").trim()} `;
 /** Le mot entier, jamais un morceau : « A-1 » n'est pas dans « A-10 ». */
 export const enthaelt = (satz, wort) => { const w = flach(wort); return w.trim().length > 0 && flach(satz).includes(w); };
+const ALLGEMEIN = /^(?:projekt|baustelle|auftrag|bahnhof|strecke|gleis|kunde|haus|pension|hotel)$/iu;
+/** Le nom entier d'une Baustelle, ou son premier mot dès quatre lettres (« Musterstadt » pour « Musterstadt Gbf ») : personne ne dit « Gbf ». Deux Baustellen du même mot restent deux, celui qui lit demande. */
+export const nennt = (satz, name) => enthaelt(satz, name) || (() => { const w = txt(name).split(/\s+/u)[0]; return w.length >= 4 && !ALLGEMEIN.test(w) && enthaelt(satz, w); })();
 
 /** Un magasin de la maison. `null` : pas lu (panne, ou ce profil ne le lit pas). Un vide n'est « rien » que si le serveur le confirme. */
 export async function lies(key, leer) {
@@ -33,7 +36,7 @@ export function projektFinden(satz, projekte) {
   for (const p of projekte) { if (!p || p.geloescht) continue;
     const nr = [p.pnr, ...(p.anrs || [])].map(txt).find((x) => x && enthaelt(satz, x)); if (nr) { treffer.push({ p, w: nr, rang: 1000 }); continue; }
     const name = [p.titel, ...(p.baustellen || [])].map(txt).filter((x) => x && enthaelt(satz, x)).sort((a, b) => b.length - a.length)[0]; if (name) { treffer.push({ p, w: name, rang: name.length }); continue; }
-    const kurzName = [p.titel, ...(p.baustellen || [])].map(txt).filter(Boolean).find((x) => { const erst = x.split(/\s+/u)[0]; return erst.length >= 4 && erst !== x && !/^(?:projekt|baustelle|auftrag|bahnhof)$/iu.test(erst) && enthaelt(satz, erst); }); if (kurzName) treffer.push({ p, w: kurzName, rang: 1 }); }   // Z0 24.12 : « Schließ Musterstadt ab » dit le nom court
+    const kurzName = [p.titel, ...(p.baustellen || [])].map(txt).filter(Boolean).find((x) => { const erst = x.split(/\s+/u)[0]; return erst.length >= 4 && erst !== x && !/^(?:projekt|baustelle|auftrag|bahnhof)$/iu.test(erst) && enthaelt(satz, erst); }); if (kurzName) treffer.push({ p, w: kurzName, rang: 1 }); else if (txt(p.kunde).length >= 4 && enthaelt(satz, p.kunde)) treffer.push({ p, w: txt(p.kunde), rang: 0.5 }); }   // Z0 24.12 : « Schließ Musterstadt ab » dit le nom court
   const best = Math.max(0, ...treffer.map((t) => t.rang)); const l = treffer.filter((t) => t.rang === best);
   return l.length === 1 ? { projekt: l[0].p, genannt: l[0].w } : { mehrere: l.map((t) => t.p) };
 }
@@ -86,7 +89,7 @@ export function zeitDit(satz, jetzt) {
 /** La Baustelle du plan chargé que la phrase nomme (nom ou A-Nummer) : `{ gruppe, name }`, ou `{ halt, zeilen }`. */
 export async function eineBaustelle(satz, weeks, bsp) {
   const { checklisteGrappen } = await import("../../../lib/checkliste.js"); const { OHNE_KUNDE } = await import("../../../lib/lnwPlanEingaben.js"); const alle = checklisteGrappen({ weeks }).map((g) => ({ g, name: txt(g.baustelle) || (g.namen || []).map(txt).filter(Boolean)[0] || "", kunde: txt(g.kunde) === OHNE_KUNDE ? "" : txt(g.kunde) }));
-  const treffer = alle.map((x) => { const nr = (x.g.anrs || []).map(txt).some((n) => n && enthaelt(satz, n)); const w = [x.name, ...(x.g.namen || [])].map(txt).filter((n) => n && enthaelt(satz, n)).sort((a, b) => b.length - a.length)[0]; return { ...x, rang: nr ? 1000 : w ? w.length : 0 }; }).filter((x) => x.rang);
+  const treffer = alle.map((x) => { const nr = (x.g.anrs || []).map(txt).some((n) => n && enthaelt(satz, n)); const w = [x.name, ...(x.g.namen || [])].map(txt).filter((n) => n && enthaelt(satz, n)).sort((a, b) => b.length - a.length)[0]; return { ...x, rang: nr ? 1000 : w ? w.length + 1 : [x.name, ...(x.g.namen || [])].some((n) => nennt(satz, n)) ? 1 : 0 }; }).filter((x) => x.rang);
   const best = Math.max(0, ...treffer.map((x) => x.rang)); let l = treffer.filter((x) => x.rang === best); if (l.length > 1) { const k = l.filter((x) => x.kunde && enthaelt(satz, x.kunde)); if (k.length === 1) l = k; }
   if (l.length === 1) return { gruppe: l[0].g, name: l[0].name, kunde: l[0].kunde }; const zeig = (x) => [x.name, (x.g.anrs || []).map(txt).filter(Boolean).join(", "), x.kunde].filter(Boolean).join(", ");
   return l.length ? { halt: `Mehrere Baustellen passen. Nenn bitte die A-Nummer. ${bsp}`, zeilen: [["Passt", kurz(l.map(zeig))]] } : { halt: `Wily braucht die Baustelle, so geschrieben wie im Plan. ${bsp}`, zeilen: [["Baustellen im Plan", kurz([...new Set(alle.map((x) => x.name).filter(Boolean))]) || "keine"]] };

@@ -31,8 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";
-import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, FristPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -43,8 +42,7 @@ import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
-import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js";
-import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
+import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
@@ -328,8 +326,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
       <div className="nk-d-kopf">
         <b className="nk-d-t">{n.titel}</b>
         <span className="nk-pille" data-anker="nk.status">{tt(STATUS_WORT[stand] || stand)}</span>
-      </div>
-      {geschlossen ? null : <HierWennNah ursache="abweichung" dinge={[{ id: `abweichung:${n.id}`, name: n.titel }]} titel={n.titel} ort={n.ziel && n.ziel.bezeichnung ? n.ziel.bezeichnung : ""} />}{/* JUMEAU-2 25.12 */}
+      </div> {geschlossen ? null : <HierWennNah ursache="abweichung" dinge={[{ id: `abweichung:${n.id}`, name: n.titel }]} titel={n.titel} ort={n.ziel && n.ziel.bezeichnung ? n.ziel.bezeichnung : ""} />}{/* JUMEAU-2 25.12 */}
 
       {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
       <div className="nk-d-meta" data-anker="nk.herkunft">
@@ -569,8 +566,7 @@ const NK_ERST_WIRKSAMKEIT = "Noch nicht zu schließen: Erst muss geprüft und be
   return (
     <div className="nk-panel" data-anker={anker}>
       <b className="nk-panel-t">{tt(titel)}</b>
-      {children}
-      {folge ? <FolgenTor geste="haus" folge={folgeFuer(folge[0], folge[1], senden)} onTun={(fo) => { if (busy || !kannSenden) return false; Promise.resolve(onSenden()).then((r) => { if (r) folgeTun(fo); }); return true; }} /> : null}{/* JUMEAU-2 25.12 : was der Schritt auslöst */}
+      {children} {folge ? <FolgenTor geste="haus" folge={folgeFuer(folge[0], folge[1], senden)} onTun={(fo) => { if (busy || !kannSenden) return false; Promise.resolve(onSenden()).then((r) => { if (r) folgeTun(fo); }); return true; }} /> : null}{/* JUMEAU-2 25.12 : was der Schritt auslöst */}
       <div className="nk-panel-akt">
         <button type="button" className="nk-btn" onClick={onAbbrechen} disabled={busy}
           data-anker="nk.panel.abbrechen">{tt("Abbrechen")}</button>

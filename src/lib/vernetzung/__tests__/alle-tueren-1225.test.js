@@ -27,13 +27,14 @@ import { messungLeihen } from "../../../modules/zwillingZustand/zustand.js";
 import { emptyBlock } from "../../woche.js";
 import { _dokuVergessen } from "../wirkung/projektDoku1225.js";
 import { _bancDokuClientSetzen } from "../../../modules/projekte/projektDokuRepository.js";
+import { klartext, klartextLaden } from "../../../modules/zwillingRegler/vernetzung/auftragKlartext.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 const NAME = "Anna Probe", woche = () => { const b = emptyBlock(), row = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }; b.titles = Array(7).fill(""); for (const d of [0, 4]) { b.titles[d] = "Bahnhof Muster"; b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Kunde Muster", anr: "A-77" }; row.perDay[d] = { funktion: "100 SI", gemeldet: NAME, abgerechnet: "", auto: "" }; } b.pers.push(row); return { tag: "KW 2", monday: new Date(2027, 0, 11).toISOString(), blocks: [b] }; };
 const fund = async (id) => ausloeserAlle().find((a) => a.id === id).finden(new Map());
 /** Der Weg eines Auftrags : Fund → Entwurf (nur einfache Werte) → Schritt → Ergebnis (nur einfache Werte). */
-const ctx = { mensch: true };
-async function tun(id) { const f = await fund(id), g = gesteVon(id), e = JSON.parse(JSON.stringify(g.entwurf(f[0].ctx))); expect(gesteDeckel(g, f[0].ctx)).toBe(gesteDeckel(g)); const r = await g.ausfuehren(e, ctx); expect(Object.values({ ...e, ...r }).every((v) => v === null || ["string", "number", "boolean"].includes(typeof v))).toBe(true); expect(JSON.stringify([f, e])).not.toContain(NAME); return { f, g, e, r }; }
+const ctx = { mensch: true }, NICHTSAGEND = /Nicht mehr offen|nicht gelesen|Nur für Zuständige/u;
+async function tun(id) { const f = await fund(id), g = gesteVon(id), e = JSON.parse(JSON.stringify(g.entwurf(f[0].ctx))); expect(gesteDeckel(g, f[0].ctx)).toBe(gesteDeckel(g)); const satz = await g.worauf(e); expect(satz).toMatch(/[A-Za-z]{3}/u); expect(satz).not.toMatch(NICHTSAGEND); for (const v of Object.values(e)) if (/^[0-9a-z]{6,8}$/u.test(v)) expect(satz).not.toContain(v); const r = await g.ausfuehren(e, ctx); expect(Object.values({ ...e, ...r }).every((v) => v === null || ["string", "number", "boolean"].includes(typeof v))).toBe(true); expect(JSON.stringify([f, e])).not.toContain(NAME); return { f, g, e, r, satz }; }
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-13T11:00:00Z") }); M.kv = { "app:stammdaten": { mitarbeiter: [{ id: "ma-1", name: NAME, funktion: "SI", status: "aktiv" }] } }; M.wochen = [woche()]; M.T = {}; M.gefallen = "";
   setVerlaufAkteur({ name: "Chef Test", drole: "master", droles: ["master"] }); wirkungKarteSetzen(() => true); _bancGestenLeeren(); _bancLaufLeeren(); _alleTuerenVergessen(); fristKettenMerken(null); messungLeihen(null); for (const d of Object.values(DOMAENE)) d.registrieren();
@@ -41,8 +42,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
 describe("die Türen, die im Register fehlten", () => {
-  it("147 Abläufe : dreizehn mit Tür, 134 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
-    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(13); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
+  it("147 Abläufe : vierzehn mit Tür, 133 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
+    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(14); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
     for (const a of ids) { expect(ABLAUF_DOMAENE[a], a).toBeTruthy(); expect(gestenAlle().filter((g) => g.ablauf === a), a).toHaveLength(1); } for (const z of ALLE_TUEREN_WARUM) expect(z[3].length, z[0]).toBeGreaterThan(15);
     const an = gestenAlle().length; _bancGestenLeeren(); _bancLaufLeeren(); wirkungKarteSetzen((k) => k !== ALLE_TUEREN_SCHALTER); for (const d of Object.values(DOMAENE)) d.registrieren(); expect(an - gestenAlle().length).toBe(147); expect(gestenAlle().some((g) => ids.includes(g.ablauf))).toBe(false);
   });
@@ -79,13 +80,19 @@ describe("die Türen, die im Register fehlten", () => {
       blatt.length = 0; _dokuVergessen(); M.gefallen = "state:ln"; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/nicht gelesen/u); expect(blatt).toHaveLength(0);
     } finally { _bancDokuClientSetzen(null); _readFromFuerBank(null); }
   });
+  it("eine abgelehnte Schicht : die nächste Person kommt nach Ja, durch die Tür des Zwillings ; ohne Namen ; Absage zurückgenommen : nichts", async () => {
+    const id = "ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter", ruf = []; let frei = true; M.T.ersatzEinsetzen = async (a) => { ruf.push(a); return frei ? { getan: ["x"], namen: ["Ida Erfunden"], zurueck: { porte: "ersatzZurueck", args: {} } } : { getan: [], nicht: [["x", "Ida Erfunden ist krank"]] }; };
+    const sag = (st) => { M.kv["state:conf2"] = { [`KW 2_${NAME.toLowerCase()}`]: { ts: "2027-01-13T11:00:00.000Z", schichten: { "b0:t4:p0": { st, ts: "2027-01-13T11:00:00.000Z" } } } }; }; sag("abgelehnt");
+    const { f, g, e, r, satz } = await tun(id); expect(satz).toBe(`Bahnhof Muster · 15.01.2027 · abgelehnt von ${NAME}`); expect(f).toHaveLength(1); expect(e.schicht).toBe("KW 2|0|4"); expect(gesteDeckel(g)).toBe(3); expect(r).toEqual({ anzahl: 1 }); expect(ruf).toEqual([{ ursache: "absage", dinge: [{ id: "KW 2|0|4" }] }]); expect(JSON.stringify([f, e, r])).not.toMatch(/Anna|Ida/u);
+    frei = false; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/niemand frei/u); sag("bestaetigt"); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen besetzt/u); expect(ruf).toHaveLength(2); _alleTuerenVergessen(); expect(await fund(id)).toEqual([]);
+  });
   it("eine Baustelle ohne Projekt wird ein Projekt, höchstens nach Ja, und geht zurück", async () => {
     const id = "pj.projekte.ablauf.projektAufsetzen.projektAnlegen", { f, g, e, r } = await tun(id), l = () => M.kv["state:projekte"]; expect(f.map((x) => x.ctx.ding)).toEqual(["ohne-projekt:Bahnhof Muster"]); expect(gesteDeckel(g)).toBe(3); expect(l()).toHaveLength(1); expect(l()[0]).toMatchObject({ kunde: "Kunde Muster" }); await g.rueckgaengig(e, ctx, r); expect(l()).toHaveLength(0);
   });
   it("die Kette einer Frist öffnet sich und schließt sich wieder ; das Medizinische bleibt ungenannt ; ohne Rechnung der Lage wartet der Auftrag", async () => {
     const id = "ne.ketten.erneuerungNachweis"; expect(await gesteVon(id).bereit({})).toBe(false);
     fristKettenMerken(erneuerungVorschlaege({ jetzt: "2027-01-13", nachweisLaeuftAb: [{ id: "ma-1:dt-g25", name: "G25", medizinisch: true, person: NAME, frist: "2027-01-20", betroffen: [{ sid: "s1" }] }] }, { jetzt: "2027-01-13" }));
-    const { g, e, r } = await tun(id), k = () => M.kv["state:ketten"][0]; expect(JSON.stringify(e)).not.toMatch(/g25/iu); expect(await g.bereit(e)).toBe(true); expect(k()).toMatchObject({ kette: "erneuerung_nachweis", abgebrochen: null }); expect(await fund(id)).toEqual([]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(); await g.rueckgaengig(e, ctx, r); expect(k().abgebrochen).toBeTruthy(); expect(JSON.stringify([e, r])).not.toMatch(/ma-1/u);
+    const { g, e, r, satz } = await tun(id), k = () => M.kv["state:ketten"][0]; expect(satz).toContain(NAME); expect(satz).not.toMatch(/g25|20\.01/iu); expect(JSON.stringify(e)).not.toMatch(/g25/iu); expect(await g.bereit(e)).toBe(true); expect(k()).toMatchObject({ kette: "erneuerung_nachweis", abgebrochen: null }); expect(await fund(id)).toEqual([]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(); await g.rueckgaengig(e, ctx, r); expect(k().abgebrochen).toBeTruthy(); expect(JSON.stringify([e, r])).not.toMatch(/ma-1/u);
   });
   it("eine Quelle, die noch nicht da ist, ist keine weggefallene Frist : der Auftrag wartet, erst nach fünf Minuten zählt sie als weg", async () => {
     const g = gesteVon("ne.ketten.erneuerungNachweis"), e = { objekt: kurzHash("nachweisLaeuftAb:x") }; fristKettenMerken([]); expect(await g.bereit(e)).toBe(false); vi.setSystemTime(new Date("2027-01-13T11:06:00Z")); fristKettenMerken([]); expect(await g.bereit(e)).toBe(true); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen geändert/u);
@@ -97,7 +104,7 @@ describe("die Türen, die im Register fehlten", () => {
   it("ein freies Fahrzeug : nur wo wirklich eines frei ist, durch die Tür des Zwillings, mit Zurück ; eine Zeile ohne Akte macht ein Mensch", async () => {
     const id = "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ding = "kompass:fahrzeug_bedarf:fz-bedarf:2027-01-11:ma-1:2027-01-14_2027-01-15"; messungLeihen({ gemessen: ["fahrzeug_bedarf"], fakten: [{ regel: "fahrzeug_bedarf", id: ding.slice(8) }, { regel: "fahrzeug_bedarf", id: "fahrzeug_bedarf:fz-bedarf:2027-01-11:anna probe:2027-01-14_2027-01-15" }] });
     const zu = vi.fn(async () => ({ getan: ["x"], nicht: [] })); M.T = { rsBedarfKann: async ({ dinge }) => dinge.filter((x) => !/anna/u.test(x)), rsBedarfGeben: vi.fn(async ({ dinge }) => ({ getan: dinge, nicht: [], zurueck: { porte: "rsZurueck", args: { schritte: [{ ding: dinge[0], porte: "rsPeriodeWeg", args: { ruf: "ruf-1", maId: "ma-1", name: NAME } }] } } })), rsZurueck: zu };
-    const { f, g, e, r } = await tun(id); expect(f.map((x) => x.ctx.ding)).toEqual([kurzHash(ding)]); expect(JSON.stringify(f)).not.toMatch(/anna/iu); expect(M.T.rsBedarfGeben.mock.calls[0][0]).toEqual({ dinge: [ding] }); await g.rueckgaengig(e, ctx, r); expect(JSON.stringify(r)).not.toMatch(/ma-1|Anna/u); expect(zu).toHaveBeenCalledWith({ schritte: [{ ding: e.ding, porte: "rsPeriodeWeg", args: { ruf: "ruf-1" } }] }, expect.objectContaining({ drole: "master" })); M.T.rsBedarfGeben = async ({ dinge }) => ({ getan: [], nicht: [[dinge[0], `Für ${NAME} ist nichts frei.`]] }); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/^Das hat sich inzwischen geändert/u);
+    const { f, g, e, r, satz } = await tun(id); expect(satz).toBe(`${NAME} · 14.01.2027 bis 15.01.2027`); expect(f.map((x) => x.ctx.ding)).toEqual([kurzHash(ding)]); expect(JSON.stringify(f)).not.toMatch(/anna/iu); expect(M.T.rsBedarfGeben.mock.calls[0][0]).toEqual({ dinge: [ding] }); await g.rueckgaengig(e, ctx, r); expect(JSON.stringify(r)).not.toMatch(/ma-1|Anna/u); expect(zu).toHaveBeenCalledWith({ schritte: [{ ding: e.ding, porte: "rsPeriodeWeg", args: { ruf: "ruf-1" } }] }, expect.objectContaining({ drole: "master" })); M.T.rsBedarfGeben = async ({ dinge }) => ({ getan: [], nicht: [[dinge[0], `Für ${NAME} ist nichts frei.`]] }); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/^Das hat sich inzwischen geändert/u);
   });
   it("ein Nachtrag ohne Nachweis wird eine Aufgabe des LN-Managements, einmal, und geht zurück ; ist der Nachweis da : nichts", async () => {
     const id = gestenAlle().find((g) => g.id.endsWith("nachweisFehlt")).id, L = (l) => l || []; M.kv["state:nachtraege"] = [{ id: "n1", nr: "NT-1", status: "eingereicht", betrag: 900 }];
@@ -106,14 +113,21 @@ describe("die Türen, die im Register fehlten", () => {
   });
   it("ein Aushang ohne Bestätigung : höchstens nach Ja, erinnert nur, wer fehlt ; haben alle bestätigt, geht nichts hinaus", async () => {
     const g = gestenAlle().find((x) => x.id.endsWith("aushangOffen")); expect(gesteDeckel(g)).toBe(3); M.kv["state:anschlaege"] = { items: [{ id: "a1", titel: "Regel", text: "x", zielgruppe: ["mitarbeiter"], ts: "2027-01-08T08:00:00.000Z", status: "aktiv" }] }; const raus = vi.spyOn(notificationsRepository, "sendeAlle");
-    const e = { aushangId: "a1" }, r = await g.ausfuehren(e, ctx); expect(r.anzahl).toBeGreaterThan(0); expect(raus.mock.calls[0][0].every((n) => n.id.startsWith("anschlag_erinnerung:a1:"))).toBe(true); await expect(g.ausfuehren({ aushangId: "weg" }, ctx)).rejects.toThrow(/niemand erinnert/u); raus.mockRestore();
+    const e = { aushangId: "a1" }; expect(await g.worauf(e)).toMatch(/^Regel · \d+ Bestätigung/u); const r = await g.ausfuehren(e, ctx); expect(r.anzahl).toBeGreaterThan(0); expect(raus.mock.calls[0][0].every((n) => n.id.startsWith("anschlag_erinnerung:a1:"))).toBe(true); await expect(g.ausfuehren({ aushangId: "weg" }, ctx)).rejects.toThrow(/niemand erinnert/u); raus.mockRestore();
   });
   it("eine Fahrgemeinschaft passt nicht mehr zum Plan : wer nicht mehr eingeplant ist, fährt nicht mehr mit ; danach zurück, und nur solange sie niemand geändert hat", async () => {
     const id = "rs.fahrgemeinschaft.neuZusammensetzen", w = woche(), b = structuredClone(w.blocks[0].pers[0]); for (const d of [0, 4]) b.perDay[d].gemeldet = "Bert Probe"; w.blocks[0].pers.push(b); M.wochen = [w]; M.kv["app:stammdaten"].mitarbeiter.push({ id: "ma-2", name: "Bert Probe", status: "aktiv" }, { id: "ma-3", name: "Cora Probe", status: "aktiv" });
     M.kv["state:fuhrpark"] = { fahrzeuge: [{ id: "fz-1", kennzeichen: "X-1", status: "aktiv", sitze: 5 }], fuehrerscheine: { "ma-1": { maId: "ma-1", gueltigBis: "2030-01-01", klassen: ["B"], status: "gueltig" } } };
     M.kv["state:fahrgemeinschaften"] = { fahrgemeinschaften: [{ id: "fg-1", status: "Bestätigt", datum: "2027-01-15", baustelle: "Bahnhof Muster", fahrer: { name: NAME }, mitfahrer: [{ maId: "ma-2", name: "Bert Probe" }, { maId: "ma-3", name: "Cora Probe" }], fahrzeugId: "privat", plaetze: 5 }] };
-    const mit = () => M.kv["state:fahrgemeinschaften"].fahrgemeinschaften[0].mitfahrer.map((m) => m.name), { f, g, e, r } = await tun(id); expect(f).toHaveLength(1); expect(e.tag).toBe("2027-01-15"); expect(mit()).toEqual(["Bert Probe"]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen geändert/u);
+    const mit = () => M.kv["state:fahrgemeinschaften"].fahrgemeinschaften[0].mitfahrer.map((m) => m.name), { f, g, e, r, satz } = await tun(id); expect(satz).toMatch(/^Bahnhof Muster · 15\.01\.2027 · Fahrer oder Mitfahrer/u); expect(f).toHaveLength(1); expect(e.tag).toBe("2027-01-15"); expect(mit()).toEqual(["Bert Probe"]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen geändert/u);
     await g.rueckgaengig(e, ctx, r); expect(mit()).toEqual(["Bert Probe", "Cora Probe"]); await expect(g.rueckgaengig(e, ctx, r)).rejects.toThrow();
+  });
+  it("was man vor dem Ja liest : ohne Recht kein Name, gefallene Lesung gesagt, weg gesagt ; nie ein Abdruck", async () => {
+    const a = gesteVon("pj.projekte.ablauf.projektAbschluss.projektArchivieren"), k = gesteVon("ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter"); M.kv["state:projekte"] = []; expect(await a.worauf({ id: "p9" })).toBe("Nicht mehr offen"); expect(await k.worauf({ schicht: "KW 2|0|4", wer: "x" })).toBe("Bahnhof Muster · 15.01.2027 · Nicht mehr offen");
+    _alleTuerenVergessen(); M.gefallen = "state:msgs"; expect(await gesteVon("pl.koordination.anfrageAlsAufgabe").worauf({ anfrage: "x" })).toBe("Gerade nicht gelesen"); M.gefallen = "";
+    const wert = { schicht: "KW 2|0|4", wer: "x" }, karten = await klartextLaden([{ geste: k.id, entwurf: wert }]); expect(klartext(wert, karten)).toBe("Bahnhof Muster · 15.01.2027 · Nicht mehr offen");
+    const vier = { Personen: 4, maId: "a|b|c|d" }; expect(klartext(vier, { personen: new Map(["a", "b", "c", "d"].map((x) => [x, { name: `P ${x}` }])) })).toBe("Personen: 4 · Namen: P a, P b, P c und 1 weitere");
+    setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) if (!/anfrageAlsAufgabe/u.test(g.id)) expect(await gesteVon(g.id).worauf({}), g.id).toBe("Nur für Zuständige lesbar");
   });
   // Aufgaben darf jedes Profil des Büros schreiben
   it("wer das Recht nicht hat, findet nichts", async () => { setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) { expect(await fund(g.id), g.id).toEqual([]); if (!/anfrageAlsAufgabe/u.test(g.id)) expect(g.darf(), g.id).toBe(false); } });

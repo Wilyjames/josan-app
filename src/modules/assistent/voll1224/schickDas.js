@@ -40,7 +40,7 @@ const WOCHE = "(diese|nächste|kommende|letzte|vorige)", ALLTAG = [
   [/^ist\s+(?:mein|unser|das)\s+team\s+(heute|morgen)?\s*(?:vollständig|komplett|voll|besetzt)$/iu, (m) => `Sind ${(m[1] || "heute").toLowerCase()} noch Posten offen?`],
   [/^wer\s+(?:ist|arbeitet)\s+(heute|morgen)\s+in\s+meinem\s+team$|^wer\s+(?:ist|arbeitet)\s+in\s+meinem\s+team\s+(heute|morgen)$/iu, (m) => `Wer arbeitet ${(m[1] || m[2]).toLowerCase()}?`],
   [/^welche\s+baustellen\s+(?:laufen|sind)\s+(?:gerade|heute|jetzt|aktuell|diese\s+woche)(?:\s+aktiv|\s+offen)?$/iu, () => "Wie viele Baustellen haben wir?"],
-  [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => `Wann endet ${m[1]}?`],
+  [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!(?:(?:den|unseren|allen)\s+)?(?:\p{L}*ziele?n?|leistungsnachweisen?|lns|rechnungen|aufgaben)\b|es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => `Wann endet ${m[1]}?`],
 ];
 export function kurzSatz(q) {
   const kahl = txt(q).replace(/[\s?.!]+$/u, ""), e = EIN.exec(kahl); if (e) return { satz: `Plane ${e[1]} ein` }; for (const [re, zu] of ALLTAG) { const m = re.exec(kahl); if (m) return { satz: zu(m) }; } const bf = besetztFrage(kahl); if (bf) return { satz: bf };
