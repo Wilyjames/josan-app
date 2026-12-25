@@ -9,12 +9,12 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/lib/storage.js", "src/lib/torwache.js", "src/supabase.js", "src/modules/fuhrpark/repository.js", "src/modules/projekte/repository.js", "src/modules/projekte/nachtragTerrainRepository.js" /* K7 25.12 : pontHoerer.js seul, la file des gestes faits avant le pont */,
+  "src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
   "src/modules/zwillingRegler/leitstand/einstellungSofort1225.js" /* 25.12 : relit niveaux et plafonds quand un réglage change ailleurs */, "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx",
-  "src/modules/planspielFassung/direkt/vergessen.js",   // Zug 50 : das Vergessen der Stadt liest denselben Stand
   "src/modules/zwillingRegler/vernetzung/auftragKlartext.js",   // FONCTIONS-1 (25.12.) : la phrase d'une porte (`worauf`) se lit dans le registre des gestes
   "src/modules/datencenter/registerNachfuehrung.js",
   // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
@@ -46,7 +46,6 @@ const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : n
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
-  "src/modules/planspielFassung/direkt/vergessen.js",   // f28cb269030 (25.12.) : la ville relit les Stufen et les réglages de protection quand un autre appareil les change ; il ne fait que lire
   // + 25.12 (Zug 49) : avant une relecture, la ville oublie les niveaux gardés et les relit ; lecture seule, gardée ci-dessous
   "src/modules/planspielFassung/direkt/vergessen.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,

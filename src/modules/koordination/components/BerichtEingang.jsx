@@ -27,11 +27,11 @@
 //  sans monter un DOM.
 // ============================================================
 import { oderLuecke } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
-import { useState } from "react"; import FilterKnopf from "../../../components/FilterKnopf1224.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useMemo, useState } from "react"; import FilterKnopf from "../../../components/FilterKnopf1224.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
   BERICHT_STATUS, BERICHT_SORTIERUNG, berichtStatusMeta,
-  berichtGelesenText, berichtAnlagen, anlageGroesse, anlageEntfernenRefus,
+  berichtZeiten, berichtGelesenText, berichtAnlagen, anlageGroesse, anlageEntfernenRefus,
 } from "../logic.js";
 
 /** Le libellé d'un tri, en un seul endroit — l'écran ne réinvente pas les
@@ -48,10 +48,10 @@ const SORT_LABEL = {
   status: "Status",
 };
 
-export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r) => r, zaehler = null }) {
+export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r) => r, zaehler = null, berichte = null }) { const zeiten = useMemo(() => berichtZeiten(berichte), [berichte]);   // 25.12.2026 (Chef : « changer les dates ») : Woche oder Monat wählen
   const setz = (p) => setF({ ...f, ...p }); const [filterAuf, setFilterAuf] = useState(true);   // 25.12.2026 (Chef : « remis comme avant ») : am Telefon stehen die Filter wieder offen da ; der Knopf klappt sie zu
   return (
-    <div className="koo-wrap no-print" data-tel-filter="" data-zu={filterAuf ? undefined : ""} data-testid="bericht-filter"><FilterKnopf auf={filterAuf} setAuf={setFilterAuf} gesetzt={[f.status, f.abteilung].filter(Boolean).length} anker="koordination.berichte-filter" />
+    <div className="koo-wrap no-print" data-tel-filter="" data-zu={filterAuf ? undefined : ""} data-testid="bericht-filter"><FilterKnopf auf={filterAuf} setAuf={setFilterAuf} gesetzt={[f.zeit, f.status, f.abteilung].filter(Boolean).length} anker="koordination.berichte-filter" />
       {/* Le COMPTE d'abord : « 3 neu · 2 in Bearbeitung » dit en un coup d'œil
           s'il reste du courrier non ouvert, avant même de filtrer. */}
       {zaehler && (
@@ -62,7 +62,7 @@ export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r
           {!BERICHT_STATUS.some((s) => zaehler[s] > 0) && tt(oderLuecke("Keine Berichte."))}
         </span>
       )}
-      <label className="lbl">{tt("Status")}
+      {berichte && <label className="lbl">{tt("Zeitraum")}<JosanWahl className="inp" data-testid="bericht-f-zeit" value={f.zeit || ""} onChange={(e) => setz({ zeit: e.target.value })}><option value="">{tt("alle Zeiträume")}</option>{zeiten.wochen.map((z) => <option key={z.wert} value={z.wert}>{z.titel}</option>)}{zeiten.monate.map((z) => <option key={z.wert} value={z.wert}>{z.titel}</option>)}</JosanWahl></label>}<label className="lbl">{tt("Status")}
         <JosanWahl className="inp" data-testid="bericht-f-status" value={f.status || ""}
           onChange={(e) => setz({ status: e.target.value })}>
           <option value="">{tt("alle Status")}</option>

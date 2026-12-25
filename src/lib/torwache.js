@@ -43,7 +43,7 @@
 //  exister et contenir l'appel) — une tolérance invérifiable est refusée.
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL, SCHREIB_BEREICHE, istProfil } from "./roles.js";
-import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } from "../i18n.js"; // (même ligne : les lignes 68-93 sont citées par LAUF-4, voir la note en fin de fichier)
+import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } from "../i18n.js"; import { pontFrueh } from "./vernetzung/pontHoerer.js"; // (même ligne : les lignes 68-93 sont citées par LAUF-4, voir la note en fin de fichier)
 
 /** La garde d'un repository : rend le message de refus, ou `null`.
  *
@@ -139,7 +139,7 @@ export function mitWache(repo, wache, { nurLesen = [], still = [] } = {}) {   //
       return wert.apply(repo, a);
     };
   }
-  return raus;
+  return pontFrueh(raus);   // K7 25.12 : la file du pont des Abläufe
 }
 
 // ============================================================

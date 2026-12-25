@@ -269,7 +269,7 @@ const EREIGNIS_V = { ok: "var(--st-ok)", warn: "var(--st-warn)", info: "var(--st
 // ============================================================
 // M3 fix-gros2 n°22 : la signature d'un fichier choisi (un nouvel essai rechoisit souvent le MÊME fichier, objet neuf).
 const dateiSig = (f) => (f ? [f.name, f.size, f.lastModified].join("|") : "");
-function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) { const eurG = betragFormat(drole, eur);   // écrans M6
+function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone, artWahl = null, onArt = null }) { const eurG = betragFormat(drole, eur);   // écrans M6
   const qc = useQueryClient();
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — la clef du lot de dépôt, frappée
   // au premier clic et gardée tant que le dépôt n'a pas abouti (voir `addLn`).
@@ -295,7 +295,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   // LOCAL — c'est la règle écrite par l'audit du 23.07 (ln/hooks.js l. 283).
   const isoOf = (d) => isoDay(dayDate(week.monday, d));
 
-  const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : canTank ? "tankbeleg" : "foto");
+  const [typ, setTypRoh] = useState(() => { const m = artWahl, erlaubt = { ln: canLn, rechnung: canRech, tankbeleg: canTank, foto: canFoto }; return m && kasten && m.titel === kasten.title && erlaubt[m.typ] ? m.typ : canLn ? "ln" : canRech ? "rechnung" : canTank ? "tankbeleg" : "foto"; }); const setTyp = (v) => { setTypRoh(v); if (onArt) onArt({ titel: kasten && kasten.title, typ: v }); };   // 25.12.2026 (Chef) : eine andere Woche DERSELBEN Baustelle behält die Art (Rechnung, Tankbeleg, Foto) ; die Eingaben beginnen neu
   // Wortlaut 24.07 (21) : garnir la box DEPUIS le Datencenter, sans re-téléverser.
   const [dcOffen, setDcOffen] = useState(false);
   // Cible : le LN-Manager choisit AUSSI le nom de la Baustelle et l'A-Nummer
@@ -747,7 +747,7 @@ export default function BaustellenPostfach(props) {
     return baustellen.filter((b) => [b.title, b.kunde, b.addr, (b.anrs || []).join(" "), b.von ? dateLabel(b.von) : ""]
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
-  const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne ; A5 (23.12) : le clic d'une cloche ouvre SA Baustelle (postfachZiel.js)
+  const [artWahl, setArtWahl] = useState(null); const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne ; A5 (23.12) : le clic d'une cloche ouvre SA Baustelle (postfachZiel.js)
   useEffect(() => { if (props.baustelleKey) return undefined; const nehmen = () => { const k = postfachZielNehmen(baustellen); if (k) { setSuche(""); setSel(k); } }; nehmen(); window.addEventListener(POSTFACH_ZIEL, nehmen); return () => window.removeEventListener(POSTFACH_ZIEL, nehmen); }, [baustellen, props.baustelleKey]);
   const baustelleOeffnen = useMemo(() => (key) => { setSuche(""); setSel(key); setTimeout(() => document.querySelector('[data-anker="postfach"] .ln-card-t')?.scrollIntoView({ block: "center" }), 60); }, []); useEffect(() => postfachGesehen(sel, drole), [sel, drole]);   // A5 (23.12, clé glocke:erledigt_sieben_1223) : la Baustelle est ouverte, ses cloches « Foto hinzugefügt » sont réglées ; clé ln:postfach_je_baustelle_1223 : la ligne d'un LN attendu ouvre sa Baustelle
   const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
@@ -1368,7 +1368,7 @@ export default function BaustellenPostfach(props) {
         {/* ---------- Dokument hinzufügen (LN / Rechnung / Tankbeleg + Einsatzzeitraum) ---------- */}
         {kannSchreiben && (
           <AktionenPanel key={kasten.key} kasten={kasten} week={week} weeks={weeks} akteur={akteur} drole={drole}
-            rechnreg={rechnreg} updateWeek={updateWeek} setLnState={setLnState} toast={toast} />
+            rechnreg={rechnreg} updateWeek={updateWeek} setLnState={setLnState} toast={toast} artWahl={artWahl} onArt={setArtWahl} />
         )}
 
         {/* ---------- Leistungsnachweise + Rechnung ---------- */}
