@@ -21,7 +21,7 @@ const SPRICH = (() => {
     if (a.wie !== 'fahrzeug' && MA.filter(m => m.n === name).length > 1) return false;   /* zwei Personen mit demselben Namen: nicht raten */
     act(`faelltAus:${a.wie === 'fahrzeug' ? 'fz' : 'ma'}:${i}`); return true;
   }
-  const zeig = z => { try { return !!z && (z.fall ? fall(String(z.fall)) : z.ausfall ? ausfall(z.ausfall) : z.haus ? haus(String(z.haus)) : false); } catch (e) { console.warn('[planspiel] Mit der Stadt sprechen: ' + (e && e.message)); return false; } };
+  const zeig = z => { try { return !!z && (z.fall ? fall(String(z.fall)) : z.ausfall ? ausfall(z.ausfall) : Number.isInteger(z.motor) && MOTOR[z.motor] ? (S.haus = '', act('motor:' + z.motor), true) : z.haus ? haus(String(z.haus)) : false); } catch (e) { console.warn('[planspiel] Mit der Stadt sprechen: ' + (e && e.message)); return false; } };
   /* Nach josan-antwort.js (steht in reihenfolge.txt davor): Die Antwort steht im Fenster, jetzt geht die Stadt hin. Jede Antwort nur einmal (ihre Nummer). */
   addEventListener('message', e => {
     const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-stand' || d.stand !== 'antwort') return;
