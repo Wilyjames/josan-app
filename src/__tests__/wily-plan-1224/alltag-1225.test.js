@@ -45,3 +45,12 @@ it.each([
   ["Bruno ist krank, nimm ihn raus bis Sonntag", "Melde Bruno Probst-Probe krank bis 27.12.2026. Dann Nimm Bruno Probst-Probe vom 24.12.2026 bis 27.12.2026 aus dem Plan"],
 ])("%s", (q, satz) => { expect(sag(q)).toBe(satz); });
 it.each(["kopier mir den dienstag auf mittwoch", "ist einer doppelt im lager nächste woche", "haben alle den Mietvertrag gesehen", "wer war letzte woche in testdorf krank"])("bleibt, wie es ist: %s", (q) => { expect(planAlltag(q, { welt: welt(), jetzt: JETZT })).toBe(null); });
+// Aufschreiben, was passiert ist : ein Vorfall. Verletzte und Namen gehen nicht diesen Weg.
+it.each([
+  ["schreib auf, in Musterstadt ist ein Absperrgitter umgefallen, niemand verletzt", "Erfasse einen Vorfall in Musterstadt Gbf: Absperrgitter umgefallen, niemand verletzt"],
+  ["bitte trag ein: in testdorf wurde gestern ein kabel gestohlen", "Erfasse einen Vorfall in Testdorf BÜ: Kabel gestohlen, am 23.12.2026"],
+])("%s", (q, satz) => { expect(sag(q)).toBe(satz); });
+it.each(["schreib auf, in Musterstadt wurde ein Mann verletzt, Gerüst umgefallen", "schreib auf, in Musterstadt ist die Heizung kaputt", "schreib auf, in Testdorf hat Joris Fernbach ein Gitter beschädigt", "schreib auf, in Testdorf wurde die Arbeit abgebrochen"])("kein Vorfall von hier: %s", (q) => { expect(planAlltag(q, { welt: welt(), jetzt: JETZT })).toBe(null); });
+it("einplanen und ihr schreiben : zwei Bitten, die Nachricht geht an die Person", async () => { schalterLeserSetzen(() => KARTE); const { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js"), z = (q) => (zweiBitten(q, { welt: welt(), kontext: kontext(), jetzt: JETZT }) || []).map((x) => x.satz);
+  expect(z("setz kira am montag nach modellingen und schreib ihr: treffpunkt ist das tor")).toEqual(["setz kira am montag nach modellingen", "Schick Kira Vorlage eine Nachricht: Treffpunkt ist das tor"]);
+  expect(z("hol kira am montag aus modellingen und sag ihr, sie soll anrufen")[1]).toBe("Sag Kira Vorlage, sie soll anrufen"); });
