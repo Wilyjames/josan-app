@@ -96,7 +96,7 @@ export const TAFEL = Object.freeze([
   ["mm_transfer", W("verleg\\p{L}*|bring\\p{L}*|umlager\\p{L}*|schaff\\p{L}*|von"), W("nach|rüber"), { wenn: (w) => w.ort2 && w.n && w.ding }, "Verleg {n} {ding} von {ort} nach {ort2}"],
   ["mt_bestellen", W("bestell\\p{L}*|nachbestell\\p{L}*|order\\p{L}*|kauf\\p{L}*"), W("\\p{L}{4,}"), { nie: W("bestellungen|essen|zimmer|noch\\s+offen|größe|gr|xs|s|m|l|xl|xxl"), wenn: (w) => w.ding && !w.wer }, "Bestell {n} {ding}"],
   ["mt_zurueck", T.HOL, W("\\p{L}{4,}"), { wenn: (w, d) => w.ding && d === "material" && !w.wagen }, "Hol {n} {ding} von {wer} zurück"],
-  ["ausgabe_geben", T.GIB, W("\\p{L}{4,}"), { nie: W("nicht|kein\\p{L}*|frei|wagen|auto|euro|vorschuss|aufgabe|stunden|minuten|bescheid|nachricht|leute|mann|schichten|lieferschein\\p{L}*|liste|pdf|rechnung"), wenn: (w, d) => w.ding && d === "material" && !w.wagen && !w.min }, "Gib {n} {ding} an {wer} aus", "Gib {n} {ding} an {ort} aus"],
+  ["ausgabe_geben", T.GIB, W("\\p{L}{4,}"), { nie: W("bedarf|nicht|kein\\p{L}*|frei|wagen|auto|euro|vorschuss|aufgabe|stunden|minuten|bescheid|nachricht|leute|mann|schichten|lieferschein\\p{L}*|liste|pdf|rechnung"), wenn: (w, d) => w.ding && d === "material" && !w.wagen && !w.min }, "Gib {n} {ding} an {wer} aus", "Gib {n} {ding} an {ort} aus"],
   // Projekte und Kunden
   ["pj_soll", T.ANDERS, W("soll(?:-?\\s?stunden)?"), { wenn: (w) => w.zahl && /\bsoll-?\s?stunden\b|\bsoll\b.*\bauf\b/u.test(w.k) }, "Setz die Soll-Stunden vom Auftrag {auftrag} auf {zahl}", "Setz die Soll-Stunden vom Projekt {projekt} auf {zahl}"],
   ["pj_feld", T.ANDERS, W("budget"), {}, "Setz das Budget vom Projekt {projekt} auf {geld}"],
