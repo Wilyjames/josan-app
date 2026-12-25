@@ -36,7 +36,7 @@ const welt = () => frei(async () => {
 });
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db;
+  db = (await weltBauen({ log: () => {} })).db; await db.exec(lies("supabase/rollback/20261224016500_ablauf_faecher_1225_inverse.sql"));   // posée plus tard, elle a son propre essai
   const an = ["tagesbericht:modul", "zwilling:mein_zwilling_1205", "fix:eine_abwesenheit_1217", "zwilling:ja_nur_zustaendige_1223", "concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "zwilling:nach_planspiel_1223", "zwilling:regler_1213", "zwilling:q2_konzept_1213", "zwilling:katalog_verteilung_1213", "zwilling:ein_zustand_1213", "fix:nur_hauptprofil_1213", "perf:abwesenheit_einmal_1222", "perf:zwilling_regler_lesen_1222"];
   await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(Object.fromEntries(an.map((x) => [x, "an"])))]);
   P = KONTEN.map((k) => k.id); PROFILE = (await q("select unnest(public.zwilling_buero_profile()) p")).map((x) => x.p);

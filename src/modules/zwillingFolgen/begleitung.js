@@ -30,8 +30,30 @@ export function begleitungVon(o, { g, teil, faelltAus = [], haeuser = null, heut
   }
   return aus;
 }
+/**
+ * La voiture : la ville calcule sans les Fahrten (mêmes nombres partout), elles sont donc reliées ici, après le choix, avec la règle du moteur (kombination.js, « freier Platz in einer bestehenden
+ * Fahrgemeinschaft ») : même Baustelle, même jour, une place libre. Trajet simple : la main monte et descend. Fahrgemeinschaft (fgId), conducteur qui part : l'Aufgabe du service.
+ * @param fahrten la liste de l'app, null = pas lue (rien n'est dit) ; tagVon : (schichtId) => « AAAA-MM-JJ »
+ */
+export function fahrtVon(fahrten, { teil, faelltAus = [], tagVon, darf = () => true }) {
+  const aus = [], besetzt = new Map(), gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase(), ist = (x, p) => (txt(x && x.maId) && p.id ? txt(x.maId) === p.id : gleich(x && x.name, p.name));
+  const echt = L(fahrten).filter((f) => f && f.id && !/storn|abgesagt|entf/i.test(txt(f.status)) && !f.durchgefuehrt), fahrer = (f) => ({ maId: txt(f.fahrer && f.fahrer.maId) || txt(f.fahrerId), name: txt(f.fahrer && f.fahrer.name) || txt(f.fahrerName) });
+  for (const s of L(teil.schichten)) {
+    const iso = tagVon(s.id), amTag = echt.filter((f) => txt(f.datum).slice(0, 10) === iso), hier = amTag.filter((f) => gleich(f.baustelle, s.bau)), wo = `${s.bau}, ${tag(iso)}`;
+    const einfach = (f) => f.fahrerId !== undefined && !txt(f.fgId) && !/^fg:/.test(String(f.id)), dazu = (art, f, p, wort, auftrag, geht) => aus.push({ profil: "fahrgemeinschaft", aktion: { art, objekt: { typ: "fahrt", id: f.id }, werte: { fahrtId: f.id, maId: p.id, name: p.name }, basis: {} }, ids: [s.id], nurAufgabe: !geht || !darf("fahrgemeinschaft"), wort, auftrag });
+    const weg = L(faelltAus).filter((x) => x.von <= iso && x.bis >= iso).map((x) => ({ id: txt(x.id), name: x.name })), frei = new Map(hier.map((f) => [f.id, txt(f.plaetze) === "" ? 0 : Number(f.plaetze) - L(f.mitfahrer).filter((m) => !weg.some((p) => ist(m, p))).length - (besetzt.get(f.id) || 0)])), ohneFahrer = new Set();
+    for (const p of weg) for (const f of hier) { if (ist(fahrer(f), p)) { ohneFahrer.add(f.id); dazu(ART.fahrer, f, p, "", `Neuen Fahrer bestimmen: ${wo}, statt ${p.name}`, false); } else if (L(f.mitfahrer).some((m) => ist(m, p))) dazu(ART.aussteigen, f, p, "", `${p.name} aus der Fahrt nehmen: ${wo}`, einfach(f) && !!p.id); }
+    for (const q of L(s.personen)) { const p = { id: txt(q.id), name: q.name }; if (amTag.some((f) => ist(fahrer(f), p) || L(f.mitfahrer).some((m) => ist(m, p)))) continue;
+      const f = hier.find((x) => !ohneFahrer.has(x.id) && frei.get(x.id) > 0); if (!f) continue; frei.set(f.id, frei.get(f.id) - 1); besetzt.set(f.id, (besetzt.get(f.id) || 0) + 1);
+      dazu(ART.mitfahren, f, p, `${p.name} fährt bei ${fahrer(f).name || "der Fahrt"} mit`, `${p.name} in die Fahrt aufnehmen: ${wo}`, einfach(f) && !!p.id); }
+  }
+  // d'abord descendre, puis monter : la place de qui part est celle de qui vient
+  return aus.sort((a, b) => (a.aktion.art === ART.mitfahren) - (b.aktion.art === ART.mitfahren));
+}
+/** Les Fahrten de l'app, par la porte de la main. Pas lues : null. */
+export async function fahrtenLesen() { try { const P = await import("../planspiel1215/host/plan1222/hand/porten.js"), l = await (await P.echtePorten().fahrten()).fahrten.liste(); return Array.isArray(l) ? l : null; } catch (e) { console.warn("[ersatz] Fahrten nicht gelesen", e && e.message); return null; } }
 /** Les mots avant l'appui : ce que l'appui réserve ; et, une fois par service, ce qui part en Aufgabe. */
-export const begleitWorte = (l) => l.filter((x) => !x.nurAufgabe && x.wort).map((x) => x.wort);
+export const begleitWorte = (l) => [...new Set(l.filter((x) => !x.nurAufgabe && x.wort).map((x) => x.wort))];
 export const begleitDienste = (l) => l.filter((x) => x.nurAufgabe).map((x) => DIENST[x.profil]);
 /** « Schon da » n'est pas un échec : la personne est déjà dans la voiture, ou n'y est plus. */
 export const schonSo = (grund) => /fährt schon|fährt hier nicht mit/.test(txt(grund));
