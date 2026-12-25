@@ -4,11 +4,11 @@
    Was gerade erst angekommen ist, spielt sofort bei der Ankunft (frisch) und bleibt danach an seiner Uhrzeit im Film. */
 const FILMG = (() => {
   const leer = { bauen() {}, zeigen() {}, neu() {}, letzte: () => null, satz: () => '', striche: () => '', karte() {}, liste: () => [], da: () => new Map(), dazu() {} }; if (!FILM.an) return leer;
-  const SEK = 5, VIEL = 5, EBENE = () => $('filmb'), DA = new Map(); let L = [], T = [], frisch = [], tempo = 0;
+  const WANN = i => (RE.t0 + EVT[i][0] * 1000) / 60000, SEK = 5, VIEL = 5, EBENE = () => $('filmb'), DA = new Map(); let L = [], T = [], frisch = [], tempo = 0;
   const dauer = () => SEK * FILM.tempo / 60, haus = k => (O[k] ? O[k].name : ''), quelle = q => ({ art: 'Verlauf der App', id: q.i, zeit: q.tag + ' ' + q.z });
   /** Ein Eintrag → eine Geste. Gleiches zur selben Minute am selben Ort ist EINE Geste mit Zahl ; ihre Einträge stehen darin. */
   function lesen() {
-    const m = new Map(); if (NE) FAKT.forEach((q, i) => { const t = EVT[i][0] / 60000; if (!Number.isFinite(t)) return; const nach = q.b >= 0 && O['bs.' + q.b] ? 'bs.' + q.b : HORT(q.nach), von = HORT(q.von), k = [Math.floor(t), q.a, von, nach].join('|'), g = m.get(k); if (g) { g.l.push(q); return; } m.set(k, { k, t, z: q.z, von, nach, fig: q.fig, c: C[q.c] || C.blau, l: [q], quelle: quelle(q) }); });
+    const m = new Map(); if (NE) FAKT.forEach((q, i) => { const t = WANN(i); if (!Number.isFinite(t)) return; const nach = q.b >= 0 && O['bs.' + q.b] ? 'bs.' + q.b : HORT(q.nach), von = HORT(q.von), k = [Math.floor(t), q.a, von, nach].join('|'), g = m.get(k); if (g) { g.l.push(q); return; } m.set(k, { k, t, z: q.z, von, nach, fig: q.fig, c: C[q.c] || C.blau, l: [q], quelle: quelle(q) }); });
     L = [...m.values()].sort((a, b) => a.t - b.t); T = L.map(g => g.t);
   }
   const bis = t => { let a = 0, b = T.length; while (a < b) { const m = (a + b) >> 1; if (T[m] <= t) a = m + 1; else b = m; } return a; };
@@ -40,6 +40,6 @@ const FILMG = (() => {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.fk-auf')) setTimeout(() => karte(null), 0); });
   const QUELLE = { plan: 'Wochenplan der App', gemessen: 'gemeldete Arbeitszeit', fehlt: 'Die Angabe fehlt in der App' }, uhr = m => KERN.berlinTeile(Math.floor(m)).uhr;
   { const alt = tippe; tippe = (cx, cy, dick) => { const u = S.modus === 0 ? unter(cx, cy, dick) : null; if (u && u.o.figur) { const p = u.o.figur, s = u.o.film; return karte({ titel: p.name || (O[p.id] || {}).name || 'Unterwegs', saetze: [s.text].filter(Boolean), wann: `${uhr(s.de)} bis ${uhr(s.bis)} Uhr`, quelle: QUELLE[s.quelle] || s.quelle, ort: O[p.id] ? p.id : (s.ort || (s.weg || {}).nach) }); } karte(null); return alt(cx, cy, dick); }; }
-  return { bauen() { lesen(); DA.forEach(weg); DA.clear(); }, zeigen, neu, letzte, satz, striche, karte, liste: () => L, da: () => DA, quelleWort: q => QUELLE[q] || q, uhr };
+  return { wann: WANN, bauen() { lesen(); DA.forEach(weg); DA.clear(); }, zeigen, neu, letzte, satz, striche, karte, liste: () => L, da: () => DA, quelleWort: q => QUELLE[q] || q, uhr };
 })();
 window.FILMG = FILMG;
