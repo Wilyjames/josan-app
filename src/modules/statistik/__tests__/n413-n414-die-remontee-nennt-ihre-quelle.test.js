@@ -52,6 +52,6 @@ describe("n°413 — les coûts Fuhrpark remontent au Kostenmodell", () => {
     // qui court de son titre à sa fermeture (`</section>`).
     const section = JSX.slice(i, JSX.indexOf("</section>", i));
     expect(section, "le compte les inclut").toContain("st.verwaltungKosten.length + (st.fuhrparkKosten || []).length");
-    expect(section, "la liste les inclut").toContain("[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map(");
+    expect(section, "la liste les inclut").toContain("liste={[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])]}>{(sicht) => sicht.map(");
   });
 });

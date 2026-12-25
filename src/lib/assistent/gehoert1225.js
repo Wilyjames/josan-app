@@ -110,7 +110,7 @@ export function gehoertRichten(text, { bezug = false } = {}) {
   const w0 = f(0), viele = /^(?:welche|wieviele?)$/.test(w0) || (w0 === "wie" && /^viele?$/.test(f(1))) || hat(/^(?:belege|leute|nachweise|tankbelege|leistungsnachweise)$/);
   if (T.length <= 9) T.forEach((t, i) => {
     const v = f(i - 1), nah = /^(?:viele?|wieviele?|welche|alle|offene)$/.test(v);
-    if (nah && MEHRZAHL[t.f]) setz(i, MEHRZAHL[t.f]); if (t.f === "tag" && f(i + 1) === "urlaub") setz(i, "Tage"); if (/^tankbelege?$/.test(t.f) && /^(?:der|ein|einen|den)$/.test(v)) setz(i, "Tankbeleg");
+    if (nah && MEHRZAHL[t.f]) setz(i, MEHRZAHL[t.f]); if (t.f === "tag" && f(i + 1) === "urlaub" && !/^(?:ein|einen|1|halbe[nr]?|diese[nr]?|der|den)$/.test(v)) setz(i, "Tage"); if (/^tankbelege?$/.test(t.f) && /^(?:der|ein|einen|den)$/.test(v)) setz(i, "Tankbeleg");
     if (/^fehle?$/.test(t.f) && !hat(ICH)) setz(i, viele ? "fehlen" : "fehlt");
     if (!hat(ICH) && (t.f === "arbeite" || (t.f === "arbeit" && (/^(?:wer|wo|wann)$/.test(w0) || f(i + 1) === "wo") && !/^(?:die|der|keine|meine|viel|eine|zur|bei|fur|nach|unser)$/.test(v)))) setz(i, viele && w0 !== "wer" ? "arbeiten" : "arbeitet");
     if (/^schlaf(?:e|t)?$/.test(t.f) && !/ä/i.test(t.w) && !hat(ICH) && !/^woll/.test(v)) setz(i, hat(/^leute$/) ? "schlafen" : "schläft");
