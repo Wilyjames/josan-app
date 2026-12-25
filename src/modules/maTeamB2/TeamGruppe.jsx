@@ -39,10 +39,10 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
           <Fragment key={n.id}>
             {n.tag && <div className="mx-sysm">{n.tag}</div>}
             {i === 0 && a.beitritt && <div className="mx-sysm"><I id="info" />{a.beitritt}</div>}
-            {(() => { const zv = kann && !n.unterweisung ? teamZitatVon({ id: n.id, wer: n.name, text: n.text, zurueckgezogen: n.zurueckgezogen }) : null; return (
+            {(() => { const zv = kann && !n.unterweisung ? teamZitatVon({ id: n.id, wer: n.name, text: n.text, zurueckgezogen: n.zurueckgezogen }) : null, wz = !!onWily && !nurLesen && n.wer !== "Du" && !n.unterweisung && !n.zurueckgezogen && !!String(n.text || "").trim();   /* 25.12 (ZWILLING-SMART-4) : Wily fragen geht auch, wo man nur liest ; zurückschreiben nicht (senden : null) */ return (
             <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id} data-m={n.id}>
               {n.wer !== "Du" && <div className="mx-who">{n.wer}</div>}
-              <div className="mx-bb" onClick={zv ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
+              <div className="mx-bb" onClick={zv || wz ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
                 {n.zitat && <button type="button" className="mx-zitat" data-weg={n.zitat.weg ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); zuZitat(box.current, n.zitat.id); }} data-anker="team.ma.gruppe.zitat"><b>{n.zitat.name}</b><span>{n.zitat.text}</span></button>}
                 {n.zurueckgezogen ? (
                   <span className="mx-txt"><i>{"Nachricht zurückgezogen"}</i></span>
@@ -63,7 +63,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
                 <span className="mx-tm2">{n.zeit}</span>
                 {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="team.ma.gruppe.antworten"
                   onClick={(e) => { e.stopPropagation(); onZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ Antworten"}</button>}
-                {zv && onWily && n.wer !== "Du" && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); setGewaehlt(null); onWily(n); }} data-anker="ma-team.wily-beauftragen">{"Wily damit beauftragen"}</button>}
+                {wz && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); setGewaehlt(null); onWily(n); }} data-anker="ma-team.wily-beauftragen">{"Wily damit beauftragen"}</button>}
               </div>
             </div>); })()}
           </Fragment>
