@@ -39,7 +39,7 @@ function Zeilen({ b, onTun }) {
         {zeigt.map((z, i) => (
           <li key={i} className={"jr-zeile" + (z.name ? "" : " satz") + (z.wort ? " wort" : "") + (z.pille || z.tun ? " mit" : "")} data-anker="assistent.satz">
             {z.name ? <b className="jr-name">{z.name}</b> : null}
-            {z.teile.length ? (n > 1 ? z.teile.map((t, j) => <span key={j} className="jr-teil">{mitTelefon(t)}</span>) : <span className="jr-teil">{mitTelefon(z.teile.join(z.trenner))}</span>) : null}
+            {z.teile.length ? <span className="jr-teile">{(n > 1 ? z.teile : [z.teile.join(z.trenner)]).map((t, j) => <span key={j} className="jr-teil">{mitTelefon(t)}</span>)}</span> : null}
             {z.pille || (z.tun && onTun) ? <span className="jr-ende">{z.pille ? <span className="jr-pille">{z.pille}</span> : null}{z.tun && onTun ? <button type="button" className="jr-klein" data-anker="assistent.zeile-tun" onClick={() => onTun(z.tun)}>{tt(z.tun.text)}</button> : null}</span> : null}
           </li>
         ))}
