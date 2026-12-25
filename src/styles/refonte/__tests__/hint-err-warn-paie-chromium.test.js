@@ -430,8 +430,13 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 // du Vorschuss vue à l'ouverture ; 7ab161baf08 : « Zu viel abgezogen: zurückzahlen » (lohn:abzug_erstattung_1224, éteinte). Les deux derniers changent des
 // fichiers de la paie, avec leurs propres essais (paie-1224-*) ; ils ne sont pas du lot M9. Leurs mots sont une LISTE FERMÉE, chacun une fois.
 const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
-const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08"];
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e"];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
 const LAT_PAARE = [
+  // 106adf3a97e (25.12) : la carte « Pfändungen » et sa lecture ; le site M9 (l. 473) n'est pas touché
+  ["import PfaendungTeil from \"./PfaendungTeil.jsx\"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from \"../pfaendung.js\"; ", ""],
+  [", pfQ = useQuery({ queryKey: PFAENDUNG_QK, queryFn: () => pfaendungRepository.stand(), enabled: pfaendungAn() })", ""],
+  [", pfaendungen: pfQ.data || null", ""],
+  ["<PfaendungTeil sd={sd} drole={drole} bearbeiter={bearbeiter} toast={toast} />", ""],
   ["hrparkAbzuegeTeil.jsx\"; import ZuVielAbgezogenTeil from \"./ZuVielAbgezogenTeil.jsx\"; import { erstattetSumme, erstattungen } from \"../../kraftstoff/erstattung1224.js\";   // T07", "hrparkAbzuegeTeil.jsx\";   // T07"],
   ["euro(l.gekuerzt)}` : \"\"}{erstattungen(l).map((e) => ` · ↩ ${euro(e.betrag)} ${tt(\"zurück mit Lohn\")} ${anzeigeDatum(e.monat)}`).join(\"\")}", "euro(l.gekuerzt)}` : \"\"}"],
   [" => s + (+l.betrag || 0) - erstattetSumme(l), 0);", " => s + (+l.betrag || 0), 0);"],
