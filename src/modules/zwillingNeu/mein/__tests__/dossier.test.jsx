@@ -5,6 +5,7 @@ vi.mock("../../../../supabase.js", () => ({ supabase: null, IST_STAGING: false, 
 import DossierEinzeln, { istEntscheidung } from "../DossierEinzeln.jsx";
 import { FAELLE, JETZT } from "../../entscheidung/__tests__/beispiel.js";
 const halt = vi.fn(), geteilt = () => ({ stand: () => ({ FAELLE, DRAN: null, gelesen: 1 }), abonnieren: () => () => {}, halt });
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"], now: JETZT }); }); afterAll(() => { vi.useRealTimers(); });   // die Beispiele tragen feste Tage : am 25.12.2026 um 14 Uhr war ihr letzter vorbei
 describe("Dossier aus der Karte (Z1)", () => {
   // l'exemple est daté du 23.12. : l'heure de l'essai aussi, sinon ses échéances passent avec le calendrier
   beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"], now: JETZT }); }); afterAll(() => { vi.useRealTimers(); });

@@ -2821,6 +2821,16 @@
     ]
    ]
   },
+  "src/modules/projekte/auftragGeaendert1225.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 2026-12-25 : JUMEAU-3 (25.12) : ein genehmigter Nachtrag, der den Auftrag ändert (Regel aus v2/propagation/geldAuftrag.js), läutet je einmal bei Einsatzleitung, Fahrgemeinschaft und Unterkunft, feste Kennung je Profil und Nachtrag, ohne Betrag ; schreibt selbst nichts."
+    ]
+   ]
+  },
   "src/modules/projekte/auftragssumme1224.js": {
    "lignes": 49,
    "tranches": [

@@ -1,5 +1,5 @@
 31+	qm	In Testdorf is die Warnleuchte kaputt, mach a Abweichung
-32	qm	Abweichung Testdorf Beispiel: gering
+32	qm	Testdorf Abweichung: gering
 33	qm	Sofortmaßnahme Testdorf: Posten aufgestellt
 34	qm	Ursache Testdorf: Sturm
 35+	qm	Maßnahme Testdorf Enno bis 4.1 Leuchte tauschen
@@ -17,6 +17,16 @@
 47	verwaltung	Bruno sein Vertrag verlängern bis Ende Juni, nee halt, bis Ende September
 48+	verwaltung	Alba hat einen Helm bekommen, trag das ein
 49	verwaltung	Die Ausgabe an Alba war falsch, storniere sie
-50	verwaltung	trag bei linus die personalnummer 4712 ein
+50	lohn	trag bei linus die personalnummer 4712 ein
 51	verwaltung	du, die Alba ist umgezogen, neue Adresse Musterallee 12
 52	chefin	kontrollbogen ubungstal vorbereitn
+53+	chefin	Vorfall in Testdorf: Cleo hat Material vergesen 22.12
+54	chefin	Die Sache mit dem Vorfall von Cleo ist jeklärt, mach den Vorfall fertich
+55	chefin	Vorfall Cleo raus, war doppelt
+56+	chefin	Testdorf Abweichung zumachen
+57	chefin	abweichung testdorf weider aufmachen
+58	chefin	Cleo Login blockieren
+59	chefin	alba soll als teamleiterin im system stehen
+60	qm	die neue Vorlage Tagesbericht passt so, QM gibt sie frei
+61	qm	Kontrollbogen für die Baustellenkontrolle freigeben, QM
+62	chefin	alle fahrer: morgen Winterreifen prüfen

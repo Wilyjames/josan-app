@@ -23,6 +23,9 @@ import { reglerDeckel } from "../../../lesen/pupitre.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { TIEFE_SATZ } from "../../../../planspielFassung/regeln/tiefe.js";
 
 const LOHN_RE = /lohn|paie|vorschuss/i;
+/** Chef, 25.12. (« la possibilité de pouvoir les paramétrer dans tous les modes, même automatique ») : objectifs, Fristen et niveaux de la paie se règlent ici comme les autres ; le serveur dit
+ *  qui le peut, comme avant. Fermé : qui VOIT la paie (Vertretung, Träger, Verteilung), c'est un droit. `lohn` : l'écran les range sous « Lohn ». */
+const LOHN_SACHE = Object.freeze({ lohn: true });
 const LEITUNG = ["chefin", "master"];
 const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
@@ -72,8 +75,8 @@ function sollRegler(k) {
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
   const voll = zeilen ? sollJeGliederVoll(zeilen, anteileAusHistorie(s.historie), { ...(s.optionen || {}), ...(gem ? { gemessen: gem } : {}) }) : {};
-  for (const nr of [2, 3, 4, 5, 7]) {
-    const v = voll[nr], n = GLIED[nr], gemessen = gem ? gem.has(nr) : null, prof = { 2: "einsatzleiter", 3: "einsatzleiter", 4: "einsatzleiter", 5: "lnb", 7: "projektmanager" }[nr];
+  for (const nr of [2, 3, 4, 5, 6, 7]) {
+    const v = voll[nr], n = GLIED[nr], gemessen = gem ? gem.has(nr) : null, prof = { 2: "einsatzleiter", 3: "einsatzleiter", 4: "einsatzleiter", 5: "lnb", 6: "lohn", 7: "projektmanager" }[nr];
     let e = null;
     if (v && gemessen) {
       if (v.vorschlag != null) e = { wert: R1(v.vorschlag * 100), warum: "Das Ziel wurde vier Wochen in Folge gehalten. Es darf etwas höher sein." };
@@ -85,10 +88,8 @@ function sollRegler(k) {
       darf: darf.ja && gemessen === false ? { ja: false, warum: "Diese Stufe wurde in den letzten 5 Wochen nicht gemessen. Ohne Messung gibt es kein Ziel." } : darf,
       heute: !zeilen ? nicht("Ziele der Stunden") : v ? gelesen(R1(v.wert * 100), prozentText(v.wert), her(v.quelle), v.stand || null) : nicht("Ziel dieser Stufe"),
       empfohlen: e, zurueck: { moeglich: true, text: v && v.quelle === "leitung" ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der abgeleitete Wert." },
-      wirktAuf: [`g${nr}`], orte: [`g${nr}`, `prof.${prof}`], abgeleitet: v ? { wert: v.wert, quelle: v.quelle } : null }));
+      wirktAuf: [`g${nr}`], orte: [`g${nr}`, `prof.${prof}`], abgeleitet: v ? { wert: v.wert, quelle: v.quelle } : null, ...(nr === 6 ? LOHN_SACHE : {}) }));
   }
-  aus.push(bauen({ id: "soll.glied.6", art: "soll", name: GLIED[6].name, satz: GLIED[6].satz, form: "zahl", grenzen, rang: 16, fest: { satz: TEXT.lohn },
-    heute: voll[6] ? gelesen(R1(voll[6].wert * 100), prozentText(voll[6].wert), her(voll[6].quelle)) : nicht("Ziel dieser Stufe"), wirktAuf: ["g6"], orte: ["g6", "prof.lohn"] }));
   return aus;
 }
 
@@ -123,7 +124,7 @@ function profilzielRegler(k) {
         grenzen: { min: 0, max: 999, schritt: 1, einheit: "faelle", einheitText: "offene Fälle", optionen: null }, darf: darfVon(k, "profilzielRegeln"), rang: 30 + (i += 1),
         heute: !l ? nicht("Ziele der Profile") : s ? gelesen(Number(s.wert), text(Number(s.wert)), herSoll(s), s.stand || null) : gelesen(0, text(0), her("start")),
         empfohlen: l && s && Number(s.wert) > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: kein Fall bleibt liegen." } : null,
-        ...(p === "lohn" ? { fest: { satz: TEXT.lohn } } : ohne ? { fest: { satz: ohne } } : {}),
+        ...(ohne ? { fest: { satz: ohne } } : {}), ...(p === "lohn" ? LOHN_SACHE : {}),
         zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: PROFIL_ORT[p] || [], orte: [`prof.${p}`] }));
     }
   }
@@ -137,7 +138,7 @@ const ortVon = (p, ref) => (p === "projekt" ? `proj.${ref}` : `prof.${ref}`);
 const fristZeile = (k, art, element, portee, ref) => liste(k.q.regler && k.q.regler.fristen)
   .find((f) => f && f.art === art && f.element === element && (f.portee || "firma") === portee && txt(f.portee_ref) === txt(ref)) || null;
 
-function fristRegler(k, { art, element, einheit, hier, portee = "firma", ref = "", titel = null, modell = null, fest = null }) {
+function fristRegler(k, { art, element, einheit, hier, portee = "firma", ref = "", titel = null, modell = null, fest = false }) {
   const n = fristName(art, element), da = !!(k.q.regler && Array.isArray(k.q.regler.fristen)), firma = portee === "firma";
   const zeile = fristZeile(k, art, element, portee, ref), oben = firma ? null : fristZeile(k, art, element, "firma", "");
   const e = (zeile && zeile.einheit) || einheit, std = Number.isFinite(Number(hier)) && hier != null ? Number(hier) : null;
@@ -152,14 +153,13 @@ function fristRegler(k, { art, element, einheit, hier, portee = "firma", ref = "
     name: n ? n.name : titel ? `Frist: ${titel}` : "Eigene Frist", satz: `${n ? n.satz : "So viele Werktage hat dieser Schritt."}${firma ? "" : ` Gilt ${PORTEE_TEXT[portee]}.`}`,
     grenzen: { min: 1, max: (n && n.max) || 30, schritt: e === "stunden" && Number(heute.wert) >= 24 ? 12 : 1, einheit: e, einheitText: einheitText(e), optionen: null },
     darf: darfVon(k, "reglerRegeln"), heute, rang: firma ? (n && n.glieder.length ? 20 : 25) : 22, frist: { art, element, portee, ref, einheit: e, zeile: zeile ? { wert: Number(zeile.wert), einheit: zeile.einheit } : null, hier: std },
-    empfohlen: std != null && heute.wert != null && (heute.wert !== std || e !== einheit) && firma && e === einheit
-      ? { wert: std, text: dauerText(std, einheit), warum: art === "schritt" ? "So steht es im Ablauf." : "Das ist der Startwert aus dem Konzept." } : null,
+    empfohlen: null,   // der Rat kommt aus der Messung (einstellungen1225/gemessen1225.js) ; « zurück zum Standard » ist kein Rat gegen einen eingestellten Wert
     zurueck: { moeglich: true, text: zeile ? "Der Wert von vorher kommt zurück." : firma ? "Danach gilt wieder der Standard." : "Danach gilt wieder der Wert des ganzen Betriebs." },
-    wirktAuf: wirktAuf.length || !modell ? wirktAuf : ["bed.system"], orte, ...(lohn || fest ? { fest: fest || { satz: TEXT.lohn } } : {}) });
+    wirktAuf: wirktAuf.length || !modell ? wirktAuf : ["bed.system"], orte, ...(lohn || fest ? LOHN_SACHE : {}) });
 }
 const modelle = (k) => liste(Array.isArray(k.q.modelle) ? k.q.modelle : k.q.modelle && k.q.modelle.ablaeufe).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
 const schritteVon = (k, m) => liste(m.schritte).map((s) => fristRegler(k, { art: "schritt", element: `${m.id}#${s.nr}`, einheit: "werktage", hier: s.frist_werktage || null, titel: txt(s.titel), modell: m.id,
-  fest: LOHN_RE.test(`${m.id} ${m.name || ""} ${s.funktion_id || ""}`) ? { satz: TEXT.lohn } : null }));
+  fest: LOHN_RE.test(`${m.id} ${m.name || ""} ${s.funktion_id || ""}`) }));
 function fristenRegler(k) {
   const aus = liste(k.q.bekannt).map((f) => fristRegler(k, f));
   for (const m of modelle(k)) aus.push(...schritteVon(k, m));
@@ -173,14 +173,14 @@ function fristOrtRegler(k, art, element, portee, ref) {
   if (f) return fristRegler(k, { ...f, portee, ref });
   const m = /^([a-z0-9_]{2,40})#([1-8])$/.exec(element), mo = art === "schritt" && m ? modelle(k).find((x) => x.id === m[1]) : null;
   const s = mo && liste(mo.schritte).find((x) => String(x.nr) === m[2]);
-  return s ? fristRegler(k, { art, element, einheit: "werktage", hier: s.frist_werktage || null, titel: txt(s.titel), modell: mo.id, portee, ref, fest: LOHN_RE.test(`${mo.id} ${mo.name || ""} ${s.funktion_id || ""}`) ? { satz: TEXT.lohn } : null }) : null;
+  return s ? fristRegler(k, { art, element, einheit: "werktage", hier: s.frist_werktage || null, titel: txt(s.titel), modell: mo.id, portee, ref, fest: LOHN_RE.test(`${mo.id} ${mo.name || ""} ${s.funktion_id || ""}`) }) : null;
 }
 
 // ---------- ② LEUTE : Vertretung et Träger ----------
 function leuteRegler(k) {
   const aus = [], matrix = k.q.regler && Array.isArray(k.q.regler.matrix) ? k.q.regler.matrix : null, tr = k.q.traeger;
   for (const p of Object.keys(PROFIL_REGELKREISE)) {
-    const z = matrix && matrix.find((m) => m && m.profil === p), v = VERTRETUNG_VORSCHLAG[p], lohn = p === "lohn" ? { fest: { satz: TEXT.lohn } } : {};
+    const z = matrix && matrix.find((m) => m && m.profil === p), v = VERTRETUNG_VORSCHLAG[p], lohn = p === "lohn" ? { fest: { satz: TEXT.lohnRecht }, ...LOHN_SACHE } : {};
     const wahl = [{ wert: "keine", text: "niemand" }, ...Object.keys(PROFIL_REGELKREISE).filter((x) => x !== p).map((x) => ({ wert: x, text: profilName(x), ...(x === "lohn" ? { gesperrt: true } : {}) }))];
     aus.push(bauen({ id: `vertretung.${p}`, art: "vertretung", name: `Vertretung für ${profilName(p)}`, satz: "Wer übernimmt die Aufgaben, wenn hier niemand da ist?", form: "wahl",
       grenzen: { min: null, max: null, schritt: null, einheit: null, einheitText: "", optionen: wahl }, darf: darfVon(k, "reglerRegeln"), rang: z && !z.vertretung ? 5 : 40,
@@ -205,25 +205,25 @@ const BEREICH_ORT = Object.freeze({ planung: ["g2", "g3"], terrain: ["g4"], leis
 function selbstRegler(k) {
   const l = k.q.selbst, darf = darfVon(k, "selbstDarf", true), g = l ? (typeof l.global === "number" ? l.global : l.global && l.global.stufe) : null;
   const opt = (dazu = []) => ({ min: 1, max: 5, schritt: 1, einheit: null, einheitText: "", optionen: [...dazu, ...stufenOptionen(5, { fuenf: k.q.stufe5An === true })] });
-  const aus = [bauen({ id: "selbst.global", art: "selbst", name: "Wie viel macht der Zwilling allein?", satz: "Gilt überall, wo nichts anderes eingestellt ist. Lohn bleibt außen vor.", form: "stufe", grenzen: opt(), darf, rang: 2,
+  const aus = [bauen({ id: "selbst.global", art: "selbst", name: "Wie viel macht der Zwilling allein?", satz: "Gilt überall, wo nichts anderes eingestellt ist. Planung und Lohn fragen dich immer, bis du sie selbst höher stellst.", form: "stufe", grenzen: opt(), darf, rang: 2,
     heute: Number.isInteger(g) ? gelesen(g, STUFEN_TEXT[g], her("leitung")) : nicht("Selbstständigkeit"), empfohlen: Number.isInteger(g) && g < 4 ? VIER : null, wirktAuf: ["regler"], orte: ["regler", "prof.chefin"] })];
   for (const [b, name] of Object.entries(SELBST_BEREICHE)) {
     const z = l && liste(l.bereiche).find((x) => x && x.bereich === b), eigen = z && Number.isInteger(z.stufe), w = z ? (eigen ? z.stufe : z.wirksam ?? g) : null;
     aus.push(bauen({ id: `selbst.bereich.${b}`, art: "selbst", name: `${name}: wie viel allein?`, satz: `Wie viel macht der Zwilling im Bereich ${name} von allein?${b === "geld" ? ` ${TEXT.lexoffice}` : ""}`, form: "stufe",
       grenzen: opt([{ wert: "wie_ueberall", text: "Wie überall" }]), darf, rang: 45, heute: !z ? nicht("Selbstständigkeit") : gelesen(eigen ? w : "wie_ueberall", eigen ? STUFEN_TEXT[w] : `Wie überall: ${STUFEN_TEXT[w] || TEXT.nichtGelesen}`, her(eigen ? "leitung" : "ueberall")),
-      empfohlen: z && Number.isInteger(w) && w < 4 && b !== "geld" && b !== "projekte" ? VIER : null, wirktAuf: BEREICH_ORT[b] || [], orte: ["regler", ...(BEREICH_ORT[b] || [])] }));
+      empfohlen: z && Number.isInteger(w) && w < 4 && !["geld", "projekte", "planung", "ressourcen"].includes(b) ? VIER : null, wirktAuf: BEREICH_ORT[b] || [], orte: ["regler", ...(BEREICH_ORT[b] || [])] }));
   }
   return aus;
 }
 function ablaufRegler(k) {
   const pult = k.q.pult, aus = [];
   for (const g of pult ? [...liste(pult.domaenen), pult.lohn].filter(Boolean) : []) for (const a of liste(g.ablaeufe)) {
-    const lohn = g.id === "lohn" || a.paie, max = lohn ? 0 : reglerDeckel(a), b = AUTOPILOT_BEREICH[g.id];
+    const zu = !!a.paie || (g.id === "lohn" && k.q.lohnWirktAn !== true), max = reglerDeckel(a) ?? 0, fragt = ["plan", "res", "lohn"].includes(g.id), b = AUTOPILOT_BEREICH[g.id];
     aus.push(bauen({ id: `ablauf.${a.id}`, art: "ablauf", name: `${a.titel}: wie viel allein?`, satz: "Wie weit geht der Zwilling in diesem Ablauf ohne dich?", form: "stufe", rang: 46, grundNoetig: true, darf: darfVon(k, "ablaufDarf", true),
       grenzen: { min: 0, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max || 0, { von: 0 }) },
       heute: !Number.isInteger(a.stufe) ? nicht("Selbstständigkeit der Abläufe") : gelesen(a.stufe, STUFEN_TEXT[a.stufe], a.eigen && a.eigen.quelle === "eigen" ? her("leitung") : her("bereich")),
-      empfohlen: Number.isInteger(a.stufe) && max > a.stufe && g.id !== "projekte" ? { wert: max, text: STUFEN_TEXT[max], warum: max === 4 ? VIER.warum : "Mehr geht hier nicht: ein Schritt braucht dich." } : null,
-      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(a.eigen && a.eigen.quelle === "kette" ? { ausKette: a.eigen.stufe } : {}), ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
+      empfohlen: Number.isInteger(a.stufe) && max > a.stufe && g.id !== "projekte" && !fragt ? { wert: max, text: STUFEN_TEXT[max], warum: max === 4 ? VIER.warum : "Mehr geht hier nicht: ein Schritt braucht dich." } : null,
+      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(a.eigen && a.eigen.quelle === "kette" ? { ausKette: a.eigen.stufe } : {}), ...(zu ? { fest: { satz: TEXT.lohnWirkt } } : {}), ...(g.id === "lohn" ? LOHN_SACHE : {}) }));
   }
   return aus;
 }
@@ -255,7 +255,7 @@ function verteilungRegler(k, id) {
   return bauen({ id: `verteilung.${id}`, art: "verteilung", name: `Wer bekommt „${txt(z.e)}“?`, satz: "Diese Profile sehen die Aufgabe und können sie erledigen.", form: "profile", rang: 6,
     grenzen: { min: 1, max: null, schritt: null, einheit: null, einheitText: "", optionen: Object.keys(PROFIL_REGELKREISE).map((p) => ({ wert: p, text: profilName(p) })) },
     darf: darfVon(k, "verteilungRegeln", nurGf), heute: gelesen(v, namen(v), her(z.herkunft === "inhaberin" || z.herkunft === "administrator" ? "leitung" : "start"), z.geaendert_am || null),
-    empfohlen: !gleich && rat.length && !nurGf ? { wert: rat, text: namen(rat), warum: "So schlägt es das Konzept vor." } : null, wirktAuf: v.map((p) => `prof.${p}`), orte: [`kat.${id}`], ...(lohnZeile(z) ? { fest: { satz: TEXT.lohn } } : {}) });
+    empfohlen: !gleich && rat.length && !nurGf ? { wert: rat, text: namen(rat), warum: "So schlägt es das Konzept vor." } : null, wirktAuf: v.map((p) => `prof.${p}`), orte: [`kat.${id}`], ...(lohnZeile(z) ? { fest: { satz: TEXT.lohnRecht }, ...LOHN_SACHE } : {}) });
 }
 function autonomieRegler(k, id) {
   const l = k.q.autonomie, z = l && liste(l.zeilen).find((x) => x && x.id === id);
@@ -265,7 +265,7 @@ function autonomieRegler(k, id) {
     grenzen: { min: 1, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max) }, darf: darfVon(k, "autonomieDarf", true),
     heute: Number.isInteger(z.stufe) ? gelesen(z.stufe, STUFEN_TEXT[z.stufe], her(z.gesetzt ? "leitung" : "bereich")) : nicht("Selbstständigkeit"),
     empfohlen: Number.isInteger(z.stufe) && z.stufe < rat ? { wert: rat, text: STUFEN_TEXT[rat], warum: rat > 2 ? `In vier Wochen ${z.verlauf.ausgefuehrt} Mal gelaufen, ${z.verlauf.korrigiert} Mal korrigiert.` : "Vorschlagen kostet nichts: du entscheidest weiter selbst." } : null,
-    wirktAuf: BEREICH_ORT[z.d] || [], orte: [`kat.${id}`], ...(lohnZeile(z) ? { fest: { satz: TEXT.lohn } } : {}) });
+    wirktAuf: BEREICH_ORT[z.d] || [], orte: [`kat.${id}`], ...(lohnZeile(z) ? LOHN_SACHE : {}) });
 }
 /** Les bornes que le niveau 5 peut utiliser pour son seuil (les seules lignes qui ont un seuil réglable). */
 function schwelleRegler(k) {

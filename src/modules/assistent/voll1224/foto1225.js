@@ -17,7 +17,7 @@ export async function lnFotoLesen(o) {
 }
 export const FOTO_GESTEN = Object.freeze([
   { id: "ln_foto", titel: "Unterschriebenen Leistungsnachweis ablegen", auftrag: "aufgabe-zuweisen", ansichten: ["ln", "postfach"], recht: ["dateien"], re: /\b(?:unterschrieben\p{L}*|unterschrift)\b/iu, passt: (s, w) => LN.test(s) && !FRAGE.test(s) && !/\bLN-?\s?\d/iu.test(s) && (FOTO.test(s) || /^(?:bitte\s+)?leg\p{L}*\s/iu.test(s)) && orteImSatz(s, w).length === 1, lesen: lnFotoLesen },
-  { id: "uk_foto", titel: "Foto zur Unterkunft", auftrag: "unterkunft-buchen", ansichten: ["unterkunft"], recht: ["unterkunft"], re: FOTO, passt: (s) => HAUS.test(s) && !FRAGE.test(s) && !/\b(?:kaputt|defekt|schimmel|schaden|mangel|problem|rechnung|vertrag|protokoll|nicht)\b/iu.test(s) && /\b(?:leg\p{L}*|speicher\p{L}*|häng\p{L}*|pack\p{L}*|tu|füg\p{L}*|lad\p{L}*)(?!\p{L})/iu.test(s), lesen: zimmerFotoLesen },
+  { id: "uk_foto", titel: "Foto zur Unterkunft", auftrag: "unterkunft-buchen", ansichten: ["unterkunft"], recht: ["unterkunft"], re: FOTO, passt: (s) => HAUS.test(s) && !FRAGE.test(s) && !/\b(?:kaputt|defekt|schimmel|schaden|mangel|problem|rechnung|vertrag|protokoll|nicht)\b/iu.test(s) && /\b(?:leg\p{L}*|speicher\p{L}*|häng\p{L}*|pack\p{L}*|tu|füg\p{L}*|lad\p{L}*|hochlad\p{L}*|ablegen)(?!\p{L})/iu.test(s), lesen: zimmerFotoLesen },
 ]);
 
 const ukRepo = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository, hausVon = async (R, id) => (await R.liste()).find((u) => u && u.id === id && lebt(u)), neueId = (i) => `ukfoto-${Date.now().toString(36)}${i}${Math.random().toString(36).slice(2, 7)}`;

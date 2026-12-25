@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 438,
+ "anzahl": 439,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",
@@ -275,6 +275,7 @@
   "src/__tests__/stimme-geraet-1224/geraet-browser.test.js",
   "src/__tests__/stimme-geraet-1224/laute-lager-browser.test.js",
   "src/__tests__/stimme-geraet-1224/sprecher-browser.test.js",
+  "src/__tests__/stimme-geraet-1224/wily-ohne-netz-1225.test.js",
   "src/__tests__/tb2-fix10/abbrechen-kontrast-hover.test.js",
   "src/__tests__/team-chev-meta-1118/team-chev-meta-chromium.test.js",
   "src/__tests__/team-chev-premium-1118/team-chev-premium-chromium.test.js",

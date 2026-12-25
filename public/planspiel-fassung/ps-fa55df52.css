@@ -1939,6 +1939,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #fenster small{font-size:12.5px;line-height:18px;color:var(--txt3)}
 #fenster>.paar{position:sticky;bottom:0;z-index:2;margin:var(--a4) calc(var(--a5)*-1) 0!important;padding:var(--a3) var(--a5) var(--a5);background:linear-gradient(transparent,var(--p1) 12px)}
 #fenster>.paar:not(:last-child){position:static;margin-bottom:0!important;padding-bottom:0;background:none}
+@media(min-width:741px){#fenster>.paar:last-child{bottom:calc(var(--a5)*-1);margin-bottom:calc(var(--a5)*-1)!important}}   /* der Fuß reicht bis an den Rand: Sonst liefe die Liste darunter durch (JUMEAU-2, 25.12.) */
 /* „Schließen“ ist nie der wichtigste Knopf */
 #fenster .haupt[data-do="zu"]{background:none;color:var(--txt);border:1px solid var(--haar);box-shadow:none}
 #fenster .haupt[data-do="zu"]:hover{background:#ffffff0d;filter:none}

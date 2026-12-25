@@ -17,7 +17,7 @@ const FRIST = /^([a-z]+):(.+)@(firma|projekt|profil)(?::(.*))?$/;
 const ZURUECK = "wieder der abgeleitete Wert";
 
 /** Une ligne de journal → { id, vorher, nachher (valeurs du catalogue ; null = plus rien de réglé là), vorherText, nachherText } | null. */
-function lesen(e, katalog) {
+export function spurLesen(e, katalog) {
   const v = e.vorher, n = e.nachher, z = String(e.ziel || ""); let m;
   if (e.art === "frist" && (m = FRIST.exec(z))) {
     const ort = m[3] === "firma" ? "" : `@${m[3]}:${m[4] || ""}`, t = (x) => (hat(x) ? dauerText(x.wert, x.einheit) : ort ? "wie im ganzen Betrieb" : "Standard der App");
@@ -71,7 +71,7 @@ export function reglerVerlauf({ quellen = {}, katalog = null, hoechstens = 40 } 
   const gesehen = new Set(), aus = [];
   for (const { e } of alle) {
     if (aus.length >= hoechstens) break;
-    const x = lesen(e, katalog), r = x && reglerNach(katalog, x.id);
+    const x = spurLesen(e, katalog), r = x && reglerNach(katalog, x.id);
     if (!r) continue;
     const spaeter = gesehen.has(x.id); gesehen.add(x.id);
     const gilt = x.nachher != null && !r.heute.nichtGelesen && JSON.stringify([r.heute.wert].flat().map(String).sort()) === JSON.stringify([x.nachher].flat().map(String).sort());

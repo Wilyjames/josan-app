@@ -401,7 +401,8 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c", "a9f1d0e2a8"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
-const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
+const URLAUB_1225 = "85b09f592f95";   // A6 25.12 : eine Zeile je Person statt einer Wand ; nur Anzeige, die Konflikte rechnet weiter arbeitStattUrlaub.js. Verglichen wird mit genau diesem Stand : jede weitere Zeile bleibt gesehen
+const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224, URLAUB_1225].some((x) => c.startsWith(x));
 const ABW_PAARE = [
   // b349d31dd13 (25.12) : « zurücknehmen » nennt, wer im Plan bleibt ; ein Satz mehr in der Frage
   [/ import \{ satzFreigabeZurueck \} from "\.\.\/\.\.\/zwillingFolgen\/bleibtImPlan1225\.js";/g, "", 1],
@@ -486,7 +487,7 @@ const ZS_ZEILEN = [
   "        {vorschau && <FolgenLohnTor geste=\"satz\" drole={drole} daten={{ ab, regel: vorschau }} />}",
 ];
 const zsZurueck = (t) => ZS_ZEILEN.reduce((x, z) => { if (x.split(`${z}\n`).length > 2) throw new Error(`NON PROUVÉ : ${z} plus d'une fois`); return x.replace(`${z}\n`, () => ""); }, t);
-const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : t);
+const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : rel === UAH && t === git("show", `${URLAUB_1225}:${UAH}`) ? git("show", `${URLAUB_1225}^:${UAH}`) : t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -532,6 +533,11 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     const alle = [...new Set(da.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src/lib", "src/modules/lohn", "src/modules/abschluss", "src/modules/zeitbefund", "supabase").trim().split("\n").filter(Boolean)))];
     const rest = alle.filter((d) => !/\/components\/|\/__tests__\//.test(d)).filter((d) => /^src\/modules|lohn|zuschlag|datev|sql$/i.test(d));
     expect(rest.sort()).toEqual(FOLGEN_PAIE);
+  });
+  it("une autre ligne changée dans UrlaubArbeitHinweis.jsx reste vue ; le commit nommé ne touche aucun calcul", (ctx) => {
+    if (git("merge-base", "--is-ancestor", URLAUB_1225, "HEAD") == null) return ctx.skip("le commit nommé n'est pas dans ce dépôt");
+    const heute = lies(UAH), vorher = git("show", `${URLAUB_1225}^:${UAH}`); expect(heim(UAH, heute)).toBe(vorher); expect(heim(UAH, heute.replace("length > 5", "length > 6"))).not.toBe(vorher);
+    expect(git("show", "--format=", "--name-only", URLAUB_1225).trim().split("\n").sort()).toEqual(["src/modules/abwesenheit/__tests__/urlaub-arbeit-je-person-1225.test.js", UAH]);
   });
   it("une autre ligne changée dans AbwesenheitenView.jsx reste vue", (ctx) => {
     if (!basisDa) return ctx.skip("une des bases n'est pas dans ce dépôt");

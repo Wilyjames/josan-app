@@ -31,7 +31,7 @@ const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (co
 const sitzungen = {};
 /** Un cliché inventé, dessiné par le navigateur : une feuille, ou une chambre. */
 const bildDatei = async (p, titel) => { const x = await p.context().newPage(); await x.setViewportSize({ width: 900, height: 1200 }); await x.setContent(`<body style="margin:60px;font:28px sans-serif;background:#f6f3ec"><h1>${titel}</h1><p>Übung, alles erfunden</p><hr><p style="margin-top:700px;font:italic 40px serif">~ Muster ~</p>`); const buffer = await x.screenshot({ type: "jpeg", quality: 80 }); await x.close(); return { name: "foto-uebung.jpg", mimeType: "image/jpeg", buffer }; }; let nr = 0;
-const EIGEN = /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => EIGEN.test(x) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
+const EIGEN = /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => (EIGEN.test(x) || hat("alles")) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
 for (const [n, rolle, satz] of LISTE) {
   try {
     const s = sitzungen[rolle] || (sitzungen[rolle] = await bank.sitzung({ drole: rolle, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 })), p = s.page; nr++;

@@ -14,7 +14,7 @@ import { ausfuehrerAn, vernetzungQuellen, REAL_STANDARD_SCHALTER, ketteAn, ablau
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
-import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
+import { autopilotStufe, autopilotGewollt, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
 import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js"; import { gesehenMelden } from "./pflege1223.js"; import { ausloeserLeserSetzen, HEBUNGEN, wartendeHeben } from "./plafonds1223.js";   // C2-BLOCKADEN, C2-PLAFONDS 23.12. (AUS : rien)
 
 export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation", "lohn"]);   // LOT 54 (18.12) : + lohn, sous sa propre clé (AUS : comme avant)
@@ -35,7 +35,7 @@ export function wirkungAn(domaene) {
 export function laufQuellen() {
   const domaenen = {};
   for (const d of AUTOPILOT_DOMAENEN) { const n = autopilotStufe(d); if (n != null) domaenen[d] = n; }
-  return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen, ...(wirkungAn("lohn") ? { lohnWirkung: true } : {}) });   // LOT 54 : paie reliée → plus de plafond 0 « Schutz: Lohn » (clé AUS : la source d'hier)
+  return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen, gewollt: ["plan", "res"].filter((d) => autopilotGewollt(d)) /* 25.12. : le Bereich réglé exprès (20261224020700) */, ...(wirkungAn("lohn") ? { lohnWirkung: true } : {}) });   // LOT 54 : paie reliée → plus de plafond 0 « Schutz: Lohn » (clé AUS : la source d'hier)
 }
 
 /**
