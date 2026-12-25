@@ -39,8 +39,8 @@ const datumZeit = (iso) => {
 
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
 
-export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null, druckAuf = "" }) {
-  const [offen, setOffen] = useState(false); const ort = useRef(null), da = !!herkunft;
+export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null, druckAuf = "", gleichOffen = false }) {
+  const [offen, setOffen] = useState(gleichOffen === true); const ort = useRef(null), da = !!herkunft;
   // Au téléphone, l'appui long sur le nombre (ce qui entoure le bouton, ou `druckAuf` : son sélecteur) ouvre la même explication.
   useEffect(() => (da && ort.current && zwillingEinsAn() ? langDruck(druckAuf ? ort.current.parentElement.parentElement.querySelector(druckAuf) : ort.current.parentElement, () => setOffen(true)) : undefined), [da, druckAuf]);
   if (!herkunft) return null;

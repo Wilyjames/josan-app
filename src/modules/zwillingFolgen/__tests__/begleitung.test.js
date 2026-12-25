@@ -36,6 +36,10 @@ describe("im selben Druck, mit einem Rückgängig", () => {
     handZurueck: async (e) => { ruf.push(...e.l.map((a) => `zurück ${a.art}`)); return { schritte: e.schritte.map((x) => ({ ...x, stand: halt.fest && x.aktion.art === ART.besetzen ? "erledigt" : "z", grund: "geht nicht" })) }; } };
     return { ruf, H, f: async () => ({ H, porten: { fenster: () => ({ weeks: [{ tag: "W" }] }) }, V: { KANAL: "k", VERSION: 1, wahlLesen: (x) => ({ ok: true, wahl: x }) }, U: { uebersetzen: async (w) => ({ selbst: [], aktionen: w.schichten.map((x) => ({ art: ART.besetzen, objekt: { id: x.id }, werte: { name: x.personen[0].name, maId: x.personen[0].id, block: 1, tag: 2, pi: 0 } })) }) } }) }; };
   const g = { schichten: [s(S1, "p5")], offen: [], faelltAus: [] }, auf = (l) => [{ ding: "d", weg: { g, rest: 0, begleit: begleitungVon({ aktionen: l }, { ...um, g, teil: g }) } }], senden = async () => "";
+  it("die Aufgabe hat immer ein Datum, sonst nimmt die App sie nicht", async () => {
+    const h = hand({ [ART.belegen]: "Kein Platz." }), f = async (t) => { const x = await h.f(t), alt = x.H.handAusfuehren; return { ...x, H: { ...x.H, handAusfuehren: async (l) => { for (const y of l) if (y.art === ART.aufgabe) h.ruf.push(y.werte.deadline); return alt(l); } } }; };
+    await wegeTun(auf([bett("p5")]), { hand: f, senden }); expect(h.ruf.at(-1)).toBe(ART.aufgabe); expect(h.ruf.at(-2)).toMatch(/^\d{4}-\d\d-\d\d/);
+  });
   it("Person, dann Bett und Fahrt ; zurück : erst die Schicht, dann das Bett", async () => {
     const h = hand(), r = await wegeTun(auf([bett("p5"), mit("p5")]), { hand: h.f, senden }); expect(h.ruf).toEqual([ART.besetzen, ART.belegen, ART.mitfahren]); expect(r.hinweise).toEqual([]); expect(r.dazu).toEqual(["Bett", "Fahrt"]); h.ruf.length = 0;
     expect(await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).toEqual([]); expect(h.ruf).toEqual([`zurück ${ART.besetzen}`, `zurück ${ART.mitfahren}`, `zurück ${ART.belegen}`]);

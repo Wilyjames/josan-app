@@ -32,7 +32,7 @@
 //     comme pour un geste à la main ; si elle échoue, la porte le DIT
 //     (`glocke: false`), elle ne l'avale pas.
 // ============================================================
-import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
+import { planFrisch } from "./planFrisch.js"; import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { anzeigeTag, dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { funktionsCode, funktionsLabel } from "../funktionen.js"; import { schalterAn } from "../schalterKarte.js";
 import { niemandVorOrt } from "../woche.js";
@@ -252,7 +252,7 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
  *  @param h.logEreignis le journal.
  *  @param h.sende      la porte des cloches, ou `null`.
  */
-export function planSchreibenTuer(h = {}) {
+export const planSchreibenTuer = (h = {}) => planFrisch(planSchreibenTuerRoh, h); function planSchreibenTuerRoh(h = {}) {
   return async function planSchreiben(args = {}) {
     const wirf = (refus) => { const err = new Error(refus.text); err.code = refus.code; throw err; };
     const von = clean(args && args.von);

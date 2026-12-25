@@ -9,6 +9,7 @@
 import { ort, PROFILE } from "../../planspielFassung/geste/vertrag.js";
 import { berlin } from "../../planspielFassung/direkt/kontext.js";
 import { AUTO_SORTE, huerdeVon } from "../../planspielFassung/direkt/wegeFolge.js";
+import { SORTE } from "../kern/worte.js";
 import { antwortenVon, bedingungVon, fallsWort, fkt, satz, fristWort, gruppeVon, klar, mittelVon, schichtenVon, tageVon, tagKurz, verlustVon, wegTitel, zeitraumVon, zieleVon } from "./worte.js";
 
 export const NICHT = "nicht gelesen";
@@ -124,7 +125,9 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
     // l'ordre commun à l'app, au Planspiel et à Josan : direkt/wegeFolge.js
     wege: ohneTausch(wege.sort((a, b) => a.huerde - b.huerde || (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr)), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
-    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug), auto), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
+    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug), auto), vorschlag: fallsWort(f), weitere: txt(f.weitere),
+    // dieselbe Sache in der Form der gemeinsamen Liste (kern/liste.js#ausFall) : daraus kommen die Knöpfe « Der Zwilling löst » (components/loesen)
+    zeile: { art: "fall", id: txt(f.id), ids: [txt(f.id)], regel: (SORTE[f.sorte] || [])[0] || txt(f.sorteId) || txt(f.sorte), was: txt(f.titel), wo: txt(f.baustelle) || null, person: txt(f.person) || null, tag: txt(f.fristIso).slice(0, 10) || null, anzahl: 1, objekte: L(f.objekte).map(txt).filter(Boolean) } };
 }
 
 /**
