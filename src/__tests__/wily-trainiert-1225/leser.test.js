@@ -43,6 +43,10 @@ describe("die Gegenprobe", () => {
     const l = [["g:krank_eintragen", 0.99]]; for (const h of ["g:po_ein", "auftrag", "plan-f1", "wissen:etwas"]) expect(mach(h, l, S, "chefin", "auftrag"), h).toEqual({ oder: ["⇢g:krank_eintragen"] });
     expect(mach(null, l, S, "chefin", "auftrag")).toEqual({ satz: "⇢g:krank_eintragen" });
   });
+  it("auch eine BITTE nimmt die Karte nicht weg, die Wily schon hat (Z0 25.12 : beim Zusammenführen im Train 55 verloren)", () => {
+    leserSetzen({ ...leser, klassen: () => [{ id: "g:krank_eintragen", sicher: 0.99 }], trainiert: () => [{ id: "g:krank_eintragen", sicher: 0.99, satz: "Trag Piet krank ein", ruf: "⇢g:krank_eintragen", art: "auftrag" }] });
+    for (const h of ["g:po_ein", "auftrag", "plan-f1"]) { const r = gegenprobe("trag bitte den piet bis freitag krank ein", { drole: "chefin", jetzt, woerter: W, heute: () => h, lies: () => "ja" }); expect(r && r.satz, h).toBeFalsy(); }
+  });
   it("ohne diese Regel (NUR_LEER aus) : gleich gelesen : nichts ; sehr sicher anders : das Modell, die Regel als Knopf ; halb sicher : die Regel bleibt, das Modell als Knopf", () => {
     NUR_LEER.an = false; try {
     expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
@@ -56,7 +60,7 @@ describe("die Gegenprobe", () => {
   it("nie bei einem Notfall, nie ohne Schlüssel, nie beim Mitarbeiter ; hat Wily nichts gefunden, spricht der Leser", () => {
     const l = [["pers-f1", 0.99]]; expect(mach("ma_unfall", l, "der piet ist gestürzt und blutet")).toBeNull(); expect(mach("plan-f1", l, S, null)).toBeNull(); expect(mach(null, l)).toEqual({ satz: "⇢pers-f1" }); K["josan:wily_trainiert_1225"] = "aus"; expect(mach("plan-f1", l)).toBeNull();
   });
-  it("der Mensch sieht den sauberen Satz, nie die Nummer", () => { leserSetzen(leser); const r = gegenprobe("wie viel urlaub hat der piet eigentlich noch übrig", { drole: "chefin", jetzt, woerter: W, heute: () => "plan-f1", lies: () => "ja" }); for (const s of [r.satz, r.oder].filter(Boolean)) expect(sagbar(s)).not.toMatch(/⇢/); });
+  it("der Mensch sieht den sauberen Satz, nie die Nummer", () => { leserSetzen(leser); const r = gegenprobe("wie viel resturlaub hat der piet noch", { drole: "chefin", jetzt, woerter: W, heute: () => "plan-f1", lies: () => "ja" }); expect(r).toBeTruthy(); for (const s of [r.satz, r.oder].filter(Boolean)) expect(sagbar(s)).not.toMatch(/⇢/); });
   it("was die App nicht führt, sagt Wily mit seinem eigenen Satz", () => { const l = leser.trainiert("bei wem ist die probezeit bald rum", { drole: "chefin", jetzt, woerter: W }); expect(l[0]).toMatchObject({ id: "w:probezeit", ruf: "⇢koo-f7 probezeit" }); });
   it("niemand hat ihn verstanden : ein Satz ohne Sache bleibt unverstanden ; ein verlorener Tag gilt nie allein", () => {
     const lies = () => "ja", mit = (l) => leserSetzen({ ...leser, trainiert: () => l }); mit([{ id: "plan-a4", art: "auftrag", sicher: 0.95, satz: "Fülle die offenen Posten" }]); expect(trainiertLesen("mach nei", { drole: "chefin", jetzt, woerter: W, lies })).toBeNull(); expect(trainiertLesen("posten auffüllen", { drole: "chefin", jetzt, woerter: W, lies })).toEqual({ satz: "Fülle die offenen Posten" });

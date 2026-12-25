@@ -137,7 +137,7 @@ export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
 /** Compris, mais Wily ne sait pas encore le faire : il le dit, sans répondre à côté ; les questions voisines restent à toucher. */
 export function fehltAntwort(sinn, sprache, nah = []) {
   const t = (x) => ttFor(sprache, x), s = String(sinn).replace(/[.\s]+$/, "");
-  return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_fehlt", werte: null, text: t("Das kann ich noch nicht."), kopf: true }, { schluessel: "ki_fehlt_sinn", werte: null, text: `${t("Verstanden habe ich")}: ${s}${/\?$/.test(s) ? "" : "."}`, quelleText: "" }], ...(nah.length ? { vorschlaege: nah.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : {}) };
+  return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_fehlt", werte: null, text: t("Das kann ich noch nicht."), kopf: true }, { schluessel: "ki_fehlt_sinn", werte: null, text: `${t("Verstanden habe ich")}: ${String(s).replace(/^⇢\S+\s+/u, "")}${/\?$/.test(s) ? "" : "."}`, quelleText: "" }], ...(nah.length ? { vorschlaege: nah.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : {}) };
 }
 /** L'IA D'ABORD (S5, 24.12.2026) : quand la phrase n'est pas une phrase connue. `wissen` = beispiele1224.js déjà chargé ; sinon, le chemin d'hier (l'IA après l'échec). */
 export function kiZuerst(wissen, q, { w0, kontext, sicherHier = false }) {

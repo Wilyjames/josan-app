@@ -92,7 +92,7 @@ const seine = (l, p) => l.filter((a) => a && a.typ === "vorschuss" && !a.geloesc
 const darfVor = async (drole) => (await import("../../antraege/logic.js")).kannBearbeiten(drole, "vorschuss"), wannText = (a) => tagWort(berlinTag(new Date(a.createdAt || a.erstellt || 0)));
 /** « 300 Vorschuss », « Vorschuss 300 » : hier ist die nackte Zahl der Betrag. */
 const betragVor = (s) => { const b = betragIm(s); if (b != null) return b; const m = /\b(\d{2,5}(?:,\d{1,2})?)\s+(?:vorschuss|bar)\b|\bvorschuss\s+(?:von\s+|über\s+)?(\d{2,5}(?:,\d{1,2})?)(?![\d.])/iu.exec(s); return m ? Number((m[1] || m[2]).replace(",", ".")) : null; };
-async function vorNeuLesen(o) {
+export async function vorNeuLesen(o) {
   if (!(await darfVor(o.kontext.drole))) return { halt: "Einen Vorschuss trägt die Lohnbuchhaltung oder die Geschäftsführung ein." }; const BV = "Zum Beispiel: Trag für Max Muster 300 € Vorschuss ein";
   const p = eine(o.satz, o, { muss: `Für wen? ${BV}` }); if (p.halt) return p; const b = betragVor(o.satz), zeilen = [["Person", p.person.name]]; if (Number.isNaN(b)) return { zeilen, halt: "Bitte nur einen Betrag nennen." }; if (!b) return { zeilen, halt: `Welcher Betrag? ${BV.replace("Max Muster", p.person.name)}` };
   if (b > 5000) return { zeilen, halt: "Das ist ein ungewöhnlich hoher Vorschuss. Bitte prüf den Betrag." }; const alle = await vorschuesse(o); if (!alle) return { zeilen, halt: VOR_NICHT };
