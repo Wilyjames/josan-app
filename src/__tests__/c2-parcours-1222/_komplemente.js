@@ -1104,7 +1104,7 @@ const EIN_EURO_APP = Object.freeze([
   // Z2 (25.12.2026, Chef : « changer les dates ») : Woche und Monat wirken in jedem Reiter von Finanzen ; die Cockpits sagen, welche Woche sie zeigen (statistik/kopfZeit1225.js)
   ["import FinanzenZeit from \"../modules/statistik/components/FinanzenZeit.jsx\"; import { kopfFinanzen } from \"../modules/statistik/kopfZeit1225.js\"; import KopfWocheFilter from \"../modules/kraftstoff/components/KopfWocheFilter.jsx\"; import KopfWocheSatz from \"../modules/kraftstoff/components/KopfWocheSatz.jsx\"; ", ""],
   ["const kopfF=kopfFinanzen({mode,selM,montag:zrK.montag,titel:label,gehoert:(a)=>ausP.some(x=>x.id===a.id)});", ""],
-  ["<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>", ""],
+  ["{mode===\"monat\"&&<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>}", ""],
   ["mk===(mode===\"monat\"?selM:zrK.montag.slice(0,7))?\"lm-row\"", "mk===selM?\"lm-row\""],
   ["<KopfWocheFilter kopf={kopfF} liste={F.ausgaben}>{(sicht)=>sicht.slice().sort(", "F.ausgaben.slice().sort("],
   ["          </div>))}</KopfWocheFilter>\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}", "          </div>))\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}"],
@@ -1298,7 +1298,19 @@ export const START_BILD_APP = Object.freeze([
 ]);
 /** fa5eb8e7f24 (25.12.2026) : Wily weiß, welche Akte zum angemeldeten Konto gehört (« mein Team ») ; drei Aufrufe von <AssistentFrage>, sonst nichts. [heute, vorher, wie oft] ; andere Zahl : bleibt stehen, der Wächter wird rot. */
 const EIGENE_AKTE_APP = Object.freeze([["akte:eigeneAkte({mitarbeiterId:props.account?.mitarbeiter_id,email:props.account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),", "", 2], ["akte:eigeneAkte({mitarbeiterId:account?.mitarbeiter_id,email:account?.email,mitarbeiter:data?.stammdaten?.mitarbeiter||[]}),", "", 1]].map(Object.freeze));
+// FONCTIONS-2 · 25.12.2026 (ordre du Chef : la semaine change chaque onglet) — Abwesenheiten › Zeiterfassung : la semaine ne s'y choisissait pas. [neuf, d'hier, combien de fois] ; tous ou aucun, sinon lève.
+export const KOPF_WOCHE_1225 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  Object.freeze(["{abwVolet===\"zeit\"&&week&&<div className=\"no-print\" data-anker=\"abw-woche\" style={{width:\"min(100%,30rem)\",marginBottom:\"var(--sp-2)\"}}><WeekPicker data={data} wi={wi} setWi={setWi}/></div>}", "", 1]),
+  /* Kosten & Erlöse : « Zeit & Trend » nennt die gewählte Woche */
+  Object.freeze(["{mode===\"woche\"&&proWoche.some(w=>w.tag===selW)&&<div className=\"hint\" data-anker=\"finanzen.trend-woche\">{tt(\"Gewählte Woche\")} {selW}: <b>{stunden((proWoche.find(w=>w.tag===selW)||{}).h||0)}</b> {tt(\"Die Tabelle und die Kurve zeigen alle Monate und Wochen.\")}</div>}", "", 1]),
+]) });
+function ohneKopfWoche(pfad, quelle) {
+  const liste = KOPF_WOCHE_1225[pfad] || [], n = liste.map(([neu]) => quelle.split(neu).length - 1); if (n.every((x) => x === 0)) return quelle;
+  if (n.some((x, i) => x !== liste[i][2])) throw new Error(`NON PROUVÉ : ${pfad} : complément « semaine du haut » trouvé ${n.join(", ")} fois`);
+  return liste.reduce((t, [neu, alt]) => t.split(neu).join(alt), quelle);
+}
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);

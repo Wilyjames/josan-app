@@ -36,7 +36,7 @@ export default function GeldZwillingPanel({ view, an = undefined, ...rest }) {
   return <StatistikInnen view={view} {...rest} />;
 }
 
-function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr", anker = null, heute = undefined, drole = null, goto = null, weeks = null, alleKosten = null }) {
+function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr", anker = null, heute = undefined, drole = null, goto = null, weeks = null, alleKosten = null, zeitWort = undefined }) {
   const v = STATISTIK[view];
   const daten = useMemo(() => {
     const h = heute || heuteIso();
@@ -46,9 +46,9 @@ function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr
     if (view === "defizit") return { zeilen: res.zeilen };
     const f = periodenFenster(periode, anker || new Date()) || { von: tagMinus(h, 365), bis: h };
     const einsaetze = ausGeld(rentab.geld && rentab.geld.all);
-    if (view === "rentab") return { zeilen: jahreslohnAn() ? res.zeilen.map(mitSummeOhneTag) : res.zeilen, einsaetze, heute: h, von: f.von, bis: f.bis, ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) };
+    if (view === "rentab") return { zeilen: jahreslohnAn() ? res.zeilen.map(mitSummeOhneTag) : res.zeilen, einsaetze, heute: h, von: f.von, bis: f.bis, ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat), zeitWort };
     const nach = new Map((alleKosten || []).map((k) => [String(k && k.id), k])); return { posten: postenAusHerkunft(res.zeilen, mitPosition((h) => nach.get(String(h.id)) || { id: h.id, bezeichnung: h.label, quelle: h.quelle === "eigene" ? null : h.quelle, eigen: h.quelle === "eigene" })), einsaetze, heute: h, von: f.von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" };
-  }, [view, rentab, zuordnung, periode, anker, heute, alleKosten]);
+  }, [view, rentab, zuordnung, periode, anker, heute, alleKosten, zeitWort]);
   const teile = useMemo(() => (daten && zahlOeffnetAn() ? { drole, goto, rechne: geldTeile(view, daten, { res: rentab && rentab.res, geld: rentab && rentab.geld, weeks, alleKosten: alleKosten || [], periode, anker: anker || new Date(), lohnUnbekannt: !!(rentab && rentab.lohnDatenFehlen && !rentab.ausAgregat), jePerson: siehtLohnJePerson(drole), agregatTs: rentab && rentab.ausAgregat ? rentab.agregatTs || null : null }) } : null), [view, daten, rentab, weeks, alleKosten, periode, anker, drole, goto]);
   return <ZwillingBefund an rechne={v.rechne} daten={daten} ueber={v.ueber} anker={v.anker} bereit={!!daten} teile={teile} />;
 }
