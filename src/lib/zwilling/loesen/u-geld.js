@@ -27,7 +27,7 @@ const RECHNUNG = { recht: ["ln"], passt: (d) => nurArt("ergebnis", "bau", "baust
 const ueberfaellig = (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfällig|überschritten/u.test(d.grund));
 export const LOESUNGEN = Object.freeze([
   // --- Rechnung fehlt
-  { ...RECHNUNG, id: "rechnung-loesen", kurz: "Rechnung klären", ursache: "rechnung", haupt: true, einzeln: true, porte: GELD_TUER.LOESEN,
+  { ...RECHNUNG, id: "rechnung-loesen", kurz: "Klären", ursache: "rechnung", haupt: true, einzeln: true, porte: GELD_TUER.LOESEN,
     knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
