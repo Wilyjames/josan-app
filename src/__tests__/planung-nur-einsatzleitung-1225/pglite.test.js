@@ -11,7 +11,7 @@ const schalter = (o) => q("insert into public.app_config (key, value) values ('r
 const wirksam = async (a, k = null, d = null) => (await q("select public.vernetzung_stufe($1, null, $2, $3, null, 0) r", [a, k, d]))[0].r;
 const garde = async (wer, ablauf) => (await q("select public.zwilling_ja_darf_fuer($1, $2, null, 'x') d, public.zwilling_ja_satz($2, null, 'x') s", [KONTEN[wer].sub, ablauf]))[0];
 beforeAll(async () => {
-  W = await weltAufbauen();
+  W = await weltAufbauen(); await W.exec(lies("rollback/20261224020800_ja_beim_fach_1225_inverse.sql")); await W.exec(lies("rollback/20261224020700_auto_nur_wenn_gewollt_1225_inverse.sql"));   // 020700 (3 ist der Standard, keine Decke mehr) hat ihren eigenen Versuch
   await schalter({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:kette_1217": "an", "zwilling:regler_1213": "an", "fix:autonomie_ohne_deckel_1221": "an" });
   await q("insert into public.zwilling_katalog (id, domaene, modul, bildschirm, eintrag, art, profile, profile_vorschlag, herkunft) values ('aaaa000001','ressourcen','fuhrpark','x','x','aktion','{}','{}','vorschlag'), ('aaaa000003','ressourcen','fuhrpark','x','x','meldung','{}','{}','vorschlag'), ('aaaa000002','zentral','legacy/App.jsx (Lohn)','x','x','aktion','{}','{}','vorschlag'), ('aaaa000004','personal','verwaltung','x','x','aktion','{}','{}','vorschlag')");
   await q("insert into public.zwilling_autonomie (katalog_id, stufe) values ('aaaa000001',4), ('aaaa000003',4), ('aaaa000002',4), ('aaaa000004',4)");

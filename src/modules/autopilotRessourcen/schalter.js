@@ -5,7 +5,7 @@
 //  Une clé AUS, niveaux non lus, niveau < 4 = faux : l'app d'aujourd'hui, bit pour bit.
 //  Côté serveur : rien ne lit cette clé pour le domaine (le journal 20261214170000 est retiré, décision DOK 14.12).
 // ============================================================
-import { autopilotDarf, autopilotDomaeneSchalter, AUTOPILOT_REGEL, AUTOPILOT_SCHALTER } from "../../lib/autopilot/autopilot.js";
+import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js"; import { autopilotDarf, autopilotGewollt, autopilotDomaeneSchalter, AUTOPILOT_REGEL, AUTOPILOT_SCHALTER } from "../../lib/autopilot/autopilot.js";
 
 export const AUTOPILOT_RES_DOMAENE = "res";
 export const AUTOPILOT_RESSOURCEN_SCHALTER = autopilotDomaeneSchalter(AUTOPILOT_RES_DOMAENE);   // « autopilot:res_1214 »
@@ -14,7 +14,7 @@ export const AUTOPILOT_MASTER_SCHALTER = AUTOPILOT_SCHALTER;
 /** Vrai seulement si le domaine « res » peut agir seul (niveau ≥ 4). Toute erreur = faux. */
 export function autopilotRessourcenAn() {
   try {
-    return autopilotDarf(AUTOPILOT_RES_DOMAENE, AUTOPILOT_REGEL.ALLEIN) === true;
+    return autopilotDarf(AUTOPILOT_RES_DOMAENE, AUTOPILOT_REGEL.ALLEIN) === true && (!nurVorschlagAn() || autopilotGewollt(AUTOPILOT_RES_DOMAENE));   // 25.12. : seul seulement si réglé exprès
   } catch {
     return false;
   }
