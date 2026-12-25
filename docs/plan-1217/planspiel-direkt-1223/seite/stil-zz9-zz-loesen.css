@@ -65,3 +65,12 @@
 /* CSS-BUERO, 25.12.2026: auf der Karte kein Strich vor dem Satz, kein zweiter Ruf nach dem Druck ; am Fall ruft die Folge nicht mehr dreizeilig in Farbe, der Punkt trägt sie */
 #seite .dk .dkwas{padding-left:0;border-left:0}#seite .dk .loes:has(.fertig)~.dkeins{display:none}
 #seite .t-kopf .folgeS{display:flex;gap:var(--a2,8px);font-size:14px;line-height:21px;font-weight:400;color:var(--txt,#eef4f9)}#seite .t-kopf .folgeS::before{content:"";flex:none;width:8px;height:8px;margin-top:6.5px;border-radius:50%;background:var(--t)}
+/* Eine Adresse: zwei Zeilen mit denselben Rändern wie die Liste darunter (CSS-BUERO, 25.12.). Baustelle und Straße, dann Postleitzahl und Ort */
+.loes-e:has([name=strasse]){display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.4fr);align-items:end}
+.loes-e:has([name=strasse])>label{min-width:0;grid-column:1/-1}
+.loes-e:has([name=strasse]) :is(input,select,.wknopf){width:100%;min-width:0}
+.loes-e:has([name=strasse])>label:has(select){grid-column:1/3}
+.loes-e>label:has(select)~label:has([name=strasse]){grid-column:3}
+.loes-e:has([name=strasse])>label:has([name=plz]){grid-column:1}
+.loes-e:has([name=strasse])>label:has([name=ort]){grid-column:2/-1}
+@media(max-width:640px){.loes-e:has([name=strasse])>label:has(select),.loes-e>label:has(select)~label:has([name=strasse]){grid-column:1/-1}}
