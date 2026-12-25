@@ -8,7 +8,6 @@
 //  par l'écran « Vergleich » (garde c2-vergleich-ng-1219 « aucune paie chargée »). Tant qu'il n'est pas là : pas de bouton.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { adresseVon } from "./anfahrt.js";
 import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
@@ -38,8 +37,8 @@ function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
   //  l'Anfahrt : la matrice des distances et LA lecture du Wochenplan, chargées une fois ; pas lues : la ligne dit « nicht gelesen »
   const [mx, setMx] = useState(null);
-  useEffect(() => { let lebt = true; Promise.all([import("../einsatzsteuerung/repository.js").then((m) => m.distanzRepository.lesen()), import("../planenSmart/planung/saetze.js")]).then(([matrix, S]) => { if (lebt) setMx({ matrix, entfernung: S.entfernung }); }, () => {}); return () => { lebt = false; }; }, []);
-  const anfahrtVon = useMemo(() => (mx && stand ? (ziel) => { const addr = adresseVon(stand.weeks, ziel && ziel.baustelle, ziel && ziel.adresse); return (id) => mx.entfernung(mx.matrix, { id }, { addr }, stand.sd); } : null), [mx, stand]);
+  useEffect(() => { let lebt = true; import("./anfahrtLaden.js").then((m) => m.anfahrtLaden(a.drole)).then((f) => { if (lebt && f) setMx(() => f); }, () => {}); return () => { lebt = false; }; }, [a.drole]);
+  const anfahrtVon = useMemo(() => (mx && stand ? mx(stand) : null), [mx, stand]);
   const bettenVon = useCallback(async (auftrag, s) => (await import("./betten.js")).vorbereiten(auftrag, s, { drole: akteur().drole, schreibRechte: (s && s.sd && s.sd.schreibrechte) || null }), []);
   //  le dossier en main (dossierZiel.js) : lu avant le premier calcul ; clé éteinte : null, rien n'est chargé
   const [hand, setHand] = useState(() => (mitDossier && dossierAn() ? { laedt: true } : null));

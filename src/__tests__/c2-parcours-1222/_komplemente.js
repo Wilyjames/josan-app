@@ -113,7 +113,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
     ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
-  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT]),
+  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT, Object.freeze([" import KommAutopilotKarte from \"./KommAutopilotKarte.jsx\";", ""]), Object.freeze(["{sicht.autopilot ? <><AutopilotKarte autopilot={sicht.autopilot} /><KommAutopilotKarte /></> : null}", "{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}"])]),   // Z1 25.12 : die Karte bekommt ihren Schirm
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
@@ -586,6 +586,9 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
+  Object.freeze(["<button type=\"button\" className={seg===\"ar\"?\"on\":\"\"} data-gruppe=\"planung\" data-anker=\"mat-volet-ausgabe-rueckgabe\" title={tt(\"Rückgaben zu prüfen\")} onClick={()=>setSeg(\"ar\")}>{tt(\"Ausgabe · Rückgabe\")}{(n=>n?` (${n})`:\"\")((mat.rueckgaben||[]).filter(r=>r&&r.status===\"pruefung\").length)}</button>", ""]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
+  Object.freeze(["{weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE", "{weekLabel(week)}</div>}<button type=\"button\" className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")} data-gruppe=\"planung\" aria-pressed={seg===\"ar\"} data-anker=\"mat-volet-ausgabe-rueckgabe\" onClick={()=>setSeg(seg===\"ar\"?\"woche\":\"ar\")}>⇄ {tt(\"Ausgabe · Rückgabe\")}</button>{/* K1-AUSGABE-RUECKGABE"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
+  Object.freeze(["{invNach.length?` (${invNach.length})`:\"\"}</button>", "</button>"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
   Object.freeze(["{b.mat.length>0?<Spalten><div className=\"table-scroll", "{b.mat.length>0?<div className=\"table-scroll"]),   // lot 15 : la table en fiches
   Object.freeze(["</datalist></div></Spalten>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}", "</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}"]),   // lot 15 : la table en fiches
   Object.freeze([" import { Kurz, Spalten } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),

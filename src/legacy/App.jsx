@@ -15055,7 +15055,7 @@ function KraftstoffFuelView(props){
         <div key={i} className="drow"><span className="wchip red">⛽</span>
           <span className="grow">{k.text}</span></div>))}</div>
     </section>}
-    {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
+    {seg==="leitstand"&&<KraftstoffLeitstand kopfWoche={props.week} wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
       preisEurL={+((props.data.stammdaten||{}).preis)||null} baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null}/* K4 30.10 : das zentrale Adressbuch (K1-UNTERKUNFT-ADRESSEN) bis zur Navigation — an DIESE Zeile geklebt, App.jsx bleibt zeilenneutral */
       /* 05.09.2026 · S71 — la surcharge SCHREIBRECHTE de la maison descend
          jusqu'au Leitstand : sans elle, le droit retiré au tableau des droits
@@ -15613,9 +15613,9 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   return(<div data-anker="material" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} weeks={data.weeks} stammdaten={data.stammdaten} engpass={engpass} total={total} wocheText={week?weekLabel(week):""} drole={drole}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
-        <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
+        <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button><button type="button" className={seg==="ar"?"on":""} data-gruppe="planung" data-anker="mat-volet-ausgabe-rueckgabe" title={tt("Rückgaben zu prüfen")} onClick={()=>setSeg("ar")}>{tt("Ausgabe · Rückgabe")}{(n=>n?` (${n})`:"")((mat.rueckgaben||[]).filter(r=>r&&r.status==="pruefung").length)}</button>
         <button className={seg==="verlauf"?"on":""} data-gruppe="verfolgung" onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
-        <button className={seg==="bestand"?"on":""} data-gruppe="lager" data-anker="mat-volet-bestand" onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
+        <button className={seg==="bestand"?"on":""} data-gruppe="lager" data-anker="mat-volet-bestand" onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}{invNach.length?` (${invNach.length})`:""}</button>
         {/* 30.09.2026 · F1 (update 12, clause 219) — LE SIXIÈME SEGMENT, entre
             « Bestand & Radar » et « QR-Verfolgung », à la place que le rapport
             F1 nomme. Une entrée NEUVE ; aucune des cinq existantes n'est
@@ -15627,7 +15627,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
         <button className={seg==="lage"?"on":""} data-gruppe="analyse" onClick={()=>setSeg("lage")}>{reiterEmoji("📉 ")}{tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-gruppe="lager" data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>{reiterEmoji("⚖️ ")}{tt("Lager-Abgleich")}</button><button className={seg==="miete"?"on":""} data-gruppe="miete" data-anker="mat-volet-miete" onClick={()=>setSeg("miete")}>{reiterEmoji("📄 ")}{tt("Mietmaterial")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} data-gruppe="planung" aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
+      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant

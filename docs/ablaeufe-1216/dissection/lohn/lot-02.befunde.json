@@ -1973,7 +1973,7 @@
    "id": "rw.stufen.lohnBuero",
    "art": "nie_gelesen",
    "regler": "STUFEN (Regler zwillingRegler)",
-   "beleg": "src/modules/zwillingRegler/etape7/stand.js:73",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:81",
    "anschluss_de": "Keine Datei dieses Loses liest STUFEN, autopilot_stufen_lesen, netzSteuerung oder zwilling_autonomie_setzen. Anschluss: je Geste (z. B. lohn.bueroMonatUebernehmen, lohn.einsatzbereichSetzen, lohn.datevPnrUebernehmen) vor der Porte die Stufe lesen; Standard = heute (3)."
   },
   {

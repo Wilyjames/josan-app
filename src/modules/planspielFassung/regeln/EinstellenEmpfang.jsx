@@ -15,6 +15,7 @@ import { useLage } from "../../planspiel1215/host/einstellen/einfach1222/useLage
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
 import { werteLesen, ablageNehmen, AN_MARKE } from "./vertrag.js";
 import { vorbereiten } from "./vorbereiten.js";
+import { EINGESTELLT } from "../host/horchen.js";
 import { darfPlanspiel, markeFolgen, NUR_ANSEHEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
@@ -94,7 +95,7 @@ export default function EinstellenEmpfang({ laden = vorbereiten }) {
     const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("einstellen") ? r : { ok: false, grund: NUR_ANSEHEN }, null);
     return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
-  const onStand = useCallback((st, satz) => { const x = offen.current; if (x) melden(x.an, x.ruf, st, satz); }, [melden]);
+  const onStand = useCallback((st, satz) => { if (st === "ganz" || st === "teilweise" || st === "zurueck") window.dispatchEvent(new CustomEvent(EINGESTELLT)); const x = offen.current; if (x) melden(x.an, x.ruf, st, satz); }, [melden]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Einstellungen sind geschlossen. Nichts wurde geändert."); };
   const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz }; setAuf({ nein: satz }); };
   if (!auf) return null;

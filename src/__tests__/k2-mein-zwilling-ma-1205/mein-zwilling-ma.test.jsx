@@ -132,7 +132,7 @@ describe("④ montage et forme", () => {
     expect(s).toMatch(/^import MeinZwillingPlatz from "\.\.\/maHeute\/components\/MeinZwillingPlatz\.jsx";$/m);
     expect(s.match(/<MeinZwillingPlatz /g)).toHaveLength(1);
     expect(s).toMatch(/^  const zu = <><ZurUnterschriftKarte [^\n]*\/><MeinZwillingPlatz nurLesen=\{nurLesen\} \/><\/>;/m);
-    expect(s).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}");
+    expect(s).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{lageKarte}{leise}{josan}</>)}");
   });
   it("LageMitarbeiter.jsx : import posé sur une ligne existante (aucun numéro de ligne ne bouge), une seule place", () => {
     const s = src("../../modules/smart/components/LageMitarbeiter.jsx");

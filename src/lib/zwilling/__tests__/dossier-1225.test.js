@@ -1,7 +1,7 @@
 // LE DOSSIER (ordre du Chef, 25.12.2026) : le contrat et la mémoire partagée. Tout est INVENTÉ.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BEWEIS_STAND, DOSSIER_MAX_DINGE, dossierBeweis, dossierGewaehlt, dossierId, dossierLoesen, dossierOeffnen, dossierPruefen, dossierRein, dossierStand, dossierWahl, dossierZurueck } from "../dossier1225.js";
-import { DOSSIER_FACH, dossierAbonnieren, dossierDarf, dossierLesen, dossierMerken } from "../dossierSpeicher1225.js";
+import { DOSSIER_FACH, dossierAbonnieren, dossierDarf, dossierGelistet, dossierLesen, dossierMerken } from "../dossierSpeicher1225.js";
 import { dossierPutzen } from "../dossierPutzen1225.js";
 import { URSACHEN } from "../loesen/vertrag.js";
 import { knoepfeFuer } from "../loesen/register.js";
@@ -63,6 +63,15 @@ describe("das Dossier in der Hand", () => {
     const lohn = { art: "lohn", dinge: ["lohnperson:m1"] }; expect(dossierMerken(lohn, { drole: "lohn", id: "k2" })).not.toBe(null); expect(dossierLesen({ drole: "fuhrpark", id: "k2" })).toBe(null); expect(FACH.size).toBe(0); expect(dossierMerken(lohn, EL)).toBe(null); expect(FACH.size).toBe(0);
     dossierMerken(P(), EL); expect(dossierLesen({ drole: "chefin", id: "k1" })).toBe(null); expect(FACH.size).toBe(0); dossierMerken(P(), EL); expect(dossierLesen(EL)).not.toBe(null); expect(dossierLesen(null)).toBe(null); expect(dossierLesen({ drole: "einsatzleiter", id: "k9" })).toBe(null); expect(FACH.size).toBe(0); FACH.set(DOSSIER_FACH, "{kaputt"); expect(dossierLesen(EL)).toBe(null);
     for (const [d, w] of [["lohn", "einsatzleiter"], ["lohn", "teamleiter"], ["defizit", "fuhrpark"], ["nachweis", "material"]]) expect([d, w, dossierDarf(dossierOeffnen({ art: d, dinge: ["x:1"] }), { drole: w })]).toEqual([d, w, false]);
+  });
+  it("was in ihrer eigenen Liste steht, geht auch auf (eine Aufgabe, ein Schritt im Ablauf) ; auch neu geladen ; nur ihr, nur diese Sache", () => {
+    const T = { art: "todo", titel: "Ersatz stellen", dinge: [{ id: "aufgabe:t1", name: "Ersatz stellen" }] }, M = { drole: "material", id: "k7" }; expect(dossierMerken(T, M)).toBe(null);
+    dossierGelistet("todo", T.dinge, M); expect(dossierDarf(T, M)).toBe(true); expect(dossierDarf({ ...T, dinge: ["aufgabe:t2"] }, M)).toBe(false); expect(dossierDarf(T, { drole: "kraftstoff", id: "k7" })).toBe(false); expect(dossierDarf(T, { ...M, id: "k8" })).toBe(false);
+    dossierMerken(T, M); const fach = FACH.get(DOSSIER_FACH); dossierGelistet("todo", ["aufgabe:x"], { drole: "qm", id: "k9" }); expect(dossierDarf(T, M)).toBe(false); expect(dossierLesen(M).titel).toBe("Ersatz stellen");   // die Liste ist noch nicht wieder da : das Fach genügt
+    expect(dossierLesen({ drole: "kraftstoff", id: "k7" })).toBe(null); expect(FACH.size).toBe(0); FACH.set(DOSSIER_FACH, fach); expect(dossierLesen({ ...M, id: "k8" })).toBe(null);
+  });
+  it("Lohn und Abwesenheiten : nie über die Liste, nur mit ihrer Ansicht", () => {
+    const M = { drole: "material", id: "k7" }; for (const [art, id] of [["lohn", "lohnperson:m1"], ["stunden", "x:1"], ["abwesend", "abwesenheit:a1"]]) { dossierGelistet(art, [id], M); expect([art, dossierDarf({ art, dinge: [id] }, M)]).toEqual([art, false]); }
   });
   it("Ablage voll : diese Seite behält es, und die Stadt liest kein altes", () => { dossierMerken(P(), EL); voll = true; const d = dossierMerken(P({ titel: "neu" }), EL); expect(dossierLesen(EL)).toEqual(d); expect(FACH.size).toBe(0); });
 });

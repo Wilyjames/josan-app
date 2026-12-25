@@ -5,7 +5,7 @@
 //  (belegungAm, la règle du module), et un bouton qui ouvre la maison par la porte existante (`oeffneHaus`).
 //  Clé concept:v2_audit_10_4_1219 : AUS (ou aucun cas dans l'adresse) → rien. Lecture seule, aucune réservation.
 // ============================================================
-import { useState } from "react";
+import "../../fuhrpark/wiederTelefon1225.css"; import "../../gemeinsam/reiterAlle1225.css"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { belegungAm } from "../logic.js";
 import { fallOrtHier, tagText, fristZeile } from "../../v2/ansicht/mz/fallOrt.js";
