@@ -9,8 +9,10 @@ const FILMSZ = (() => {
   /* ---- Orte: Wer am selben Ort ist, steht nebeneinander, immer an derselben Stelle ---- */
   const FIG = () => FILM.alle.filter(p => KL[p.art]), KL = { person: 'person', fahrzeug: 'fahrzeug', ln: 'blatt', nachricht: 'blatt', aufgabe: 'blatt', auftrag: 'blatt', bett: 'ding', material: 'ding' }; const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + KL[p.art], m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
     for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { if (art === 'blatt') return PLATZ.set(o + '|' + id, [30 + (i % 5) * 14, -20 - Math.floor(i / 5) % 6 * 13]); if (art === 'ding') return PLATZ.set(o + '|' + id, [-46 - Math.floor(i / 5) % 4 * 15, 2 + (i % 5) * 9]); const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
-  const punkt = (ort, id) => { const o = O[ort] || O[id]; if (!o) return null; const d = PLATZ.get(ort + '|' + id) || [0, 0]; return [o.x + d[0], o.y + d[1]]; };
-  const WEGE = new Map(); function strecke(w, id) { const k = w.von + '>' + w.nach + '|' + id; if (WEGE.has(k)) return WEGE.get(k); const a = punkt(w.von, id), b = punkt(w.nach, id); let r = null; if (a && b) { const R0 = Wege.route(O[w.von] || O[id], O[w.nach] || O[id]); r = Wege.linie([a, ...R0.pts.slice(1, -1), b]); } WEGE.set(k, r); return r; }
+  /* Zuhause liegt außerhalb der Stadt: Der Weg beginnt an einer der vier Straßen am Rand, immer derselben je Person. Gerechnet, nicht gemessen: Darum steht dort „laut Plan“. */
+  const RAND = [[234, 559], [2366, 559], [702, 1079], [1898, 1079]].map(([x, y], i) => ({ x, y, id: 'rand.' + i })), ORT = k => (/^ma\./.test(k) ? RAND[+k.slice(3) % 4] : O[k]);
+  const punkt = (ort, id) => { const o = ORT(ort) || ORT(id); if (!o) return null; const d = PLATZ.get(ort + '|' + id) || [0, 0]; return [o.x + d[0], o.y + d[1]]; };
+  const WEGE = new Map(); function strecke(w, id) { const k = w.von + '>' + w.nach + '|' + id; if (WEGE.has(k)) return WEGE.get(k); const a = punkt(w.von, id), b = punkt(w.nach, id); let r = null; if (a && b) { const R0 = Wege.route(ORT(w.von) || ORT(id), ORT(w.nach) || ORT(id)); r = Wege.linie([a, ...R0.pts.slice(1, -1), b]); } WEGE.set(k, r); return r; }
   /* Anfahren und Bremsen: q = Teil der Zeit → Teil der Strecke, stetig und in beide Richtungen gleich */
   const RA = .12, fahrt = q => { const v = 1 / (1 - RA); return q < RA ? v * q * q / (2 * RA) : q > 1 - RA ? 1 - v * (1 - q) * (1 - q) / (2 * RA) : v * (q - RA / 2); };
   const wann = s => { let a = 0, b = 1; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (fahrt(m) < s) a = m; else b = m; } return (a + b) / 2; };
@@ -20,7 +22,7 @@ const FILMSZ = (() => {
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const q = Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))), l = r.proben || (r.proben = proben(r)); let k = 1; while (k < l.length - 1 && l[k][0] < q) k++; const [q0, x0, y0] = l[k - 1], [q1, x1, y1] = l[k], u = (q - q0) / ((q1 - q0) || 1), d = Wege.bei(r, fahrt(q))[2]; return { x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
   /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
-  const sicht = (p, s) => (KL[p.art] === 'blatt' ? RUHT[s.zustand] ?? .9 : KL[p.art] === 'ding' ? DING[s.zustand] ?? .85 : p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : TON[s.zustand] && (p.art === 'person' || s.zustand !== 'frei') ? TON[s.zustand] : 1), RUHT = { nicht_da: 0, weg: 0, erledigt: 0, gelesen: 0, angenommen: 0, unterwegs: 1, fehlt: .45, unbekannt: .4 }, DING = { frei: .4, unbekannt: .35, nicht_da: 0 }, TON = { abwesend: .35, schlaeft: .42, unbekannt: .5, werkstatt: .5, frei: .66 };
+  const sicht = (p, s) => (!s.weg || (KL[p.art] === 'blatt' && NE) || (p.art === 'person' && (s.mit || []).some(m => FILM.piste(m))) ? 0 : s.quelle === 'gemessen' ? 1 : .8);   /* Was steht, zählt eine Gruppe mit (film-gruppen.js) ; Blätter bewegt der Eintrag im Verlauf (film-gesten.js) */
   /* ---- Die Bilder einer Piste im Zeitfenster ---- */
   function bilder(p) {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
@@ -55,31 +57,31 @@ const FILMSZ = (() => {
   }
   /* Haltung und Farbe: nur, wenn sich der Zustand ändert */
   function haltung(t) { F.forEach(f => { const s = FILM.stueck(f.p, t); if (!s) return; const d = s.weg ? (lage1(f.p, t) || {}).d || 1 : f.d || 1, k = s.zustand + '|' + d; if (k === f.k) return; f.k = k; f.d = d; f.in.dataset.z = s.zustand; f.in.style.setProperty('--bl', f.p.art === 'fahrzeug' ? d : 1); if (f.p.art === 'person') { const r = f.in.querySelector('rect'); if (r) r.style.fill = FARBE[s.zustand] || '#9db4c6'; } }); }
-  const groesse = () => blatt && blatt.style.setProperty('--fs', Math.min(1.15, Math.max(.42, .34 / S.scale)).toFixed(3));
+  const groesse = () => { if (!blatt) return; const px = (innerWidth < 620 ? 21 : 27) * Math.min(2.4, Math.max(1, Math.sqrt(S.zoom))); blatt.style.setProperty('--fs', (px / 47 / S.scale).toFixed(3)); };   /* auf dem Schirm immer gut zu sehen, egal wie weit die Karte weg ist */
   /* ---- Der Takt: Uhr und Regler. Läuft immer weiter, solange die Seite zu sehen ist ---- */
   let R = 0, letzt = 0, bilderN = 0, lang = 0, vorher = 0; function takt1(n) {
     R = requestAnimationFrame(takt1); if (vorher) lang = Math.max(lang, n - vorher); vorher = n; bilderN++;
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
     if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
-    if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); }
+    if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
   }
-  FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); });
+  FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); FILMGR.zeigen(t); FILMG.neu(t); });
   document.addEventListener('visibilitychange', () => { vorher = 0; });
   /* ---- Tippen und Zeigen: die Figur dort, wo sie gerade ist ---- */
-  { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { const zu = O[f.p.id] || O[q.s.ort || q.s.weg.nach]; if (!zu) return; bd = d; b = { ...zu, x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
+  { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { const zu = O[f.p.id] || O[q.s.ort || q.s.weg.nach]; if (!zu) return; bd = d; b = { ...zu, x: q.x, y: q.y, film: q.s, figur: f.p }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
   { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
   function bauen() {
     const K = ZUSATZ.kern; if (!K || !K.welt) return;
     FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER() })); if (!FILM.alle.length) return;
-    WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); if (!R) R = requestAnimationFrame(takt1);
+    WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); typeof FILMG !== 'undefined' && FILMG.bauen(); typeof FILMGR !== 'undefined' && FILMGR.bauen(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
   const nameVon = p => p.art + '|' + ((O[p.id] ? p.name : p.id) || (O[p.id] || {}).name);
   Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o }; },
     set(v) { if (!v || !F.size) return; if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
   BEW.push(bauen);
-  return { an: true, F, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
+  return { an: true, F, ort: ORT, strecke, haengen, blatt: () => blatt, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
 })();
 window.FILMSZ = FILMSZ;
 /* ---------- Der Zeitregler: ein Tag von 0 bis 24 Uhr, stufenlos ---------- */
@@ -88,16 +90,17 @@ const FILMZ = (() => {
   const TEMPI = [[1, 'Echtzeit'], [60, '1 Min/s'], [600, '10 Min/s'], [1800, '30 Min/s']], WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']; let el = null, tag = '', zieht = 0, war = '';
   const mitternacht = t => { const k = KERN.berlinTeile(Math.floor(t)), m = +k.uhr.slice(0, 2) * 60 + +k.uhr.slice(3, 5); return Math.floor(t) - m; };
   const hier = () => FILM.alle.length && S.modus === 0 && !S.live && !S.tour && !S.bezug;
-  function bauen() { const z = $('zeit'); el = document.createElement('div'); el.id = 'filmz'; el.innerHTML = `<button type="button" class="fz-los" data-do="filmLos"></button><div class="fz-uhr"><small></small><b></b></div><div class="fz-mitte"><p class="fz-satz"><span></span> · laut Plan</p><div class="fz-gleis"><i class="fz-jetzt" title="Jetzt"></i><input type="range" min="0" max="1440" step="0.1" aria-label="Uhrzeit im Film"></div><div class="fz-marken">${[0, 6, 12, 18, 24].map(h => `<span style="left:${h / .24}%">${h}</span>`).join('')}</div></div><button type="button" class="fz-tag" data-do="filmTag:-1" aria-label="Ein Tag zurück">${ico('prev')}</button><button type="button" class="fz-tag" data-do="filmTag:1" aria-label="Ein Tag weiter">${ico('next')}</button><button type="button" class="fz-tempo" data-do="filmTempo"></button><button type="button" class="fz-live" data-do="filmJetzt">Jetzt</button>`; z.append(el);
+  function bauen() { const z = $('zeit'); el = document.createElement('div'); el.id = 'filmz'; el.innerHTML = `<button type="button" class="fz-los" data-do="filmLos"></button><div class="fz-uhr"><small></small><b></b></div><div class="fz-mitte"><p class="fz-satz"><span></span> · laut Plan</p><button type="button" class="fz-geste" data-do="filmGeste"><time></time><span></span></button><div class="fz-gleis"><svg class="fz-striche" viewBox="0 0 1440 10" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i class="fz-jetzt" title="Jetzt"></i><input type="range" min="0" max="1440" step="0.1" aria-label="Uhrzeit im Film"></div><div class="fz-marken">${[0, 6, 12, 18, 24].map(h => `<span style="left:${h / .24}%">${h}</span>`).join('')}</div></div><button type="button" class="fz-tag" data-do="filmTag:-1" aria-label="Ein Tag zurück">${ico('prev')}</button><button type="button" class="fz-tag" data-do="filmTag:1" aria-label="Ein Tag weiter">${ico('next')}</button><button type="button" class="fz-tempo" data-do="filmTempo"></button><button type="button" class="fz-live" data-do="filmJetzt">Jetzt</button>`; z.append(el);
     const r = el.querySelector('input'); r.addEventListener('input', e => { e.stopPropagation(); zieht = 1; FILM.setzen(M0 + +r.value, { lauf: false }); }); const los = () => { if (!zieht) return; zieht = 0; if (weiter) FILM.los(); }; r.addEventListener('pointerdown', () => { weiter = FILM.lauf; }); r.addEventListener('change', los); }
   let M0 = 0, weiter = true;
   /* Was gerade passiert, in einem Satz. Eine Fahrt ohne bekannte Dauer wird gesagt, nicht gezeigt. */
   function satz(t) { let a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; if (s.zustand === 'arbeitet') a++; else if (s.weg) f++; else if (s.zustand === 'unbekannt') o++; } const l = [a ? `${a} ${a === 1 ? 'arbeitet' : 'arbeiten'}` : '', f ? `${f} unterwegs` : '', o ? `bei ${o} fehlt der Ort` : '']; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
   function zeigen(t, ganz) {
-    const da = hier(); $('zeit').classList.toggle('film', !!da); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
+    const da = hier(); $('zeit').classList.toggle('film', !!da); document.documentElement.classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug && FILM.alle.length > 0); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
     M0 = t < M0 || t >= M0 + 1440 || !M0 ? mitternacht(t) : M0; const u = KERN.berlinTeile(Math.floor(t)).uhr, sek = FILM.tempo === 1 && FILM.lauf ? ':' + String(Math.floor((t % 1) * 60)).padStart(2, '0') : '', r = el.querySelector('input'); if (!zieht) r.value = t - M0; r.style.setProperty('--p', ((t - M0) / 14.4) + '%');
     const d = new Date((M0 + 720) * 60000), k = [u, sek, FILM.tempo, FILM.lauf, FILM.folgt].join(); if (k === war && !ganz) return; war = k;
     el.querySelector('.fz-uhr small').textContent = `${WT[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.`; el.querySelector('.fz-uhr b').textContent = u + sek; el.querySelector('.fz-satz span').textContent = satz(t);
+    { const g = FILMG.letzte(t), k = g ? g.k : '', x = el.querySelector('.fz-geste'); if (x.dataset.k !== k) { x.dataset.k = k; x.hidden = !g; if (g) { x.querySelector('time').textContent = g.z; x.querySelector('span').textContent = FILMG.satz(g); } } if (tag !== M0) { tag = M0; el.querySelector('.fz-striche path').setAttribute('d', FILMG.striche(M0)); } }
     const b = el.querySelector('.fz-los'), bk = FILM.lauf || zieht ? 'pause' : 'play'; if (b.dataset.k !== bk) { b.dataset.k = bk; b.innerHTML = ico(bk); b.setAttribute('aria-label', bk === 'pause' ? 'Pause' : 'Abspielen'); } el.querySelector('.fz-tempo').textContent = (TEMPI.find(q => q[0] === FILM.tempo) || TEMPI[0])[1]; el.querySelector('.fz-live').classList.toggle('an', FILM.folgt);
     const j = (FILM.jetzt() - M0) / 14.4, jz = el.querySelector('.fz-jetzt'); jz.hidden = j < 0 || j > 100; jz.style.left = j + '%';
   }
@@ -105,7 +108,7 @@ const FILMZ = (() => {
     if (typeof takt === 'function') { const alt = zeitleiste; zeitleiste = () => { alt(); if (FILM.alle.length) { zeigen(FILM.t(), 1); if (hier()) $('zeit').hidden = false; } }; }
     ACT.filmLos = () => (FILM.lauf ? FILM.halt() : FILM.los()); ACT.filmJetzt = () => FILM.live();
     ACT.filmTempo = () => { const i = TEMPI.findIndex(q => q[0] === FILM.tempo); FILM.setzen(FILM.t(), { tempo: TEMPI[(i + 1) % TEMPI.length][0], lauf: true }); };
-    ACT.filmTag = n => FILM.setzen(FILM.t() + n * 1440, { lauf: FILM.lauf });
+    ACT.filmGeste = () => { const g = FILMG.letzte(FILM.t()); if (g) FILMG.karte(g); }; ACT.filmKarteZu = () => FILMG.karte(null); ACT.filmTag = n => FILM.setzen(FILM.t() + n * 1440, { lauf: FILM.lauf });
   });
   return { zeigen, satz };
 })();
