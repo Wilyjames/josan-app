@@ -54,7 +54,7 @@ const SACHEN = [
 /** Eine Notiz, eine Nachricht, ein Schaden : keine Frage. Wenige Wörter ohne Verb (« dario krankenkasse ») fragen wie ein Telegramm. */
 const MELDET = /:|(?:^|\s)(?:notiz|notitz|hinweis|nachricht|nachicht|bemerkung|merken|vermerk\p{L}*|kaputt|defekt|tot|spinnt|gesperrt|ändern|bereite|beantrag\p{L}*|schreib\p{L}*|sag ihnen|fra[gc]h? den|will wissen|brauch\p{L}*)(?=\s)/u, KURZ = /^ (?:\S+ ){1,8}$/u, KURZ_GILT = new Set(["streckennummer", "zuggeschwindigkeit", "fahrdienstleiter", "abnahme", "krankenkasse", "kontostand", "baujahr", "firmenzertifikat", "abmahnung"]);
 /** Auch ohne Fragezeichen eine Frage : « wie … », « … darf der … », « … hat der … ». */
-const DREHT = /(?:^|\s)(?:wie|von wann|bis wann)(?=\s)|\s(?:darf|hat|ist|sind|haben|gibt|gibts|kann|gilt|läuft) (?:der|die|das|er|sie|es|da|man|wir|den|unser\p{L}*|eigentlich)(?=\s)|(?:^|\s)wie ?viele?(?=\s)/u;
+const DREHT = /(?:^|\s)(?:wie|von wann|bis wann)(?=\s)|\s(?:darf|hat|haben|gibt|gibts|kann|gilt) (?:der|die|das|er|sie|es|da|man|wir|den|unser\p{L}*|eigentlich)(?=\s)|\s(?:ist|sind|läuft) .* (?:oder|noch gut|noch gültig|schon alt)(?=\s)|(?:^|\s)wie ?viele?(?=\s)/u;
 /** Der Schlüssel der Sache, nach der gefragt wird, oder leer ; « qm-f10 » : diese Frage hat ihren Leser, nur unter einem anderen Wort. */
 export function feldFrage(satz) {
   const s = ` ${String(satz || "").toLowerCase().replace(/[.,;!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `; if (s.length > 170 || MELDET.test(s)) return ""; const fragt = istFrageForm(satz) || (DREHT.test(s) && !/^ (?:bitte |trag|setz|mach|gib|schick)/u.test(s));

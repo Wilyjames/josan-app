@@ -52,7 +52,7 @@ function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i
 /** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
 function ortZusammen(s, orte) {
   const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
-  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
+  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].map((c) => c.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
   return neu;
 }
 export function ortKlar(s0, welt) {

@@ -13,8 +13,8 @@ g:praesenz|sverre hat gestern gefehlt ohne was zu sagen
 g:krank_eintragen|piet meldet sich krank bis mittwoch
 g:krank_eintragen|bruno hat ne au bis 8.1.
 g:aufgabe|cleo hat am 5.1. nen arzttermin
-frei-f1|was hat arvid diese woche noch vor sich
-plan-f1|wer ist morgen in musterstadt
+plan-f50|was hat arvid diese woche noch vor sich
+plan-f50|wer ist morgen in musterstadt
 ln-f1|welche nachweise fehlen von meinem team
 erinnern|enno hat seinen nachweis noch nicht hochgeladen, erinner ihn mal
 g:ln|erinner alle an die nachweise
