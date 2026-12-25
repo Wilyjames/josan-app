@@ -409,3 +409,18 @@ Listes : `wily-fehler/parle-accent-train43/` (6 paquets).
 Deux cartes dangereuses : « mon Krankenschein est arrivé ? » et « voici la photo du médecin » → une **nouvelle Krankmeldung pour aujourd'hui**.
 Nombres et dates en lettres pas lus : « acht februar bis neunzehn februar », « bis achtzehn uhr », « vierte und fünfte januar ».
 Toujours aujourd'hui au lieu du jour demandé : « mit wem arbeite ich Dienstag », « Bett nächste Woche ».
+
+## Les 204 phrases parlées, rejouées après réparation (25.12., 01:55, sans IA)
+
+| | juste | redemande | faux | pas compris | dit « rien fait » |
+|---|---|---|---|---|---|
+| Train 43 (d3442458b47) | 63 (31 %) | 15 | 67 | 54 | 5 |
+| Avec mon lot 2321afcf868 (l'oreille + la règle de COORD) | 130 (64 %) | 12 | 45 | 14 | 3 |
+| Pareil, clé `josan:namen_1224` allumée | **135 (66 %)** | 11 | 44 | 11 | 3 |
+
+Mitarbeiter 23 sur 30, Geschäftsführung 69 sur 104, Administrator 26 sur 40, Einsatzleitung 17 sur 30. Les quatre vraies phrases du Chef sont justes. Notées par Z0 seul.
+Attention : ces phrases ont servi à réparer. Le vrai chiffre viendra avec des phrases neuves.
+
+La règle « répondre au lieu de redemander » (803ff3c5c3a) jouée seule : 30 réponses changent, environ 10 deviennent justes, **15 répondent au mauvais sujet**. Cas le plus fréquent : une personne reconnue + un reste pas lu → « ses heures de décembre ». Liste : `wily-fehler/parle-accent-apres-oreille/MAUVAIS-SUJET-antwortStattFrage.md`. Avec l'oreille devant, la plupart ont disparu.
+
+Ce qui reste, par fenêtre : `wily-fehler/parle-accent-apres-oreille/` S1 (31), S2-S5 (31), MA-3 (7).
