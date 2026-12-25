@@ -42,3 +42,12 @@ Déjà dans `klassen.json` et répondus par d'autres lecteurs du plan : f1 (qui 
 | **avec le bon numéro donné par le lecteur entraîné** | **882 (89 %)** | 81 | 27 |
 
 Les règles ont été élargies avec ces phrases sous les yeux : 661 n'est donc pas une note d'examen. La note d'examen reste celle des listes secrètes (60 sur 80).
+
+## Pour l'entraînement
+
+- Phrases : `c4/z0-allgemein-1225` @ e9a91aac687, `scripts/wily-trainiert-1225/fragen-leitung-1225.tsv`.
+- À ajouter dans `klassen.json` : le contenu de `RECHNUNGEN` (même fichier, `src/lib/assistent/planFrage1225.js`), 22 lignes.
+- À ajouter dans `namen.mjs`, sinon le modèle ne voit pas que ce sont des noms :
+  - personen : Jonas Kreidl, Aylin Dorukan, Ralf Wolfrum, Marta Zielonka, Yilmaz Tekdal, Petra Lindig, Uwe Brömel, Karl Steinmetzler, Igor Baranow, Anke Ostertag, Milan Petrovic, Schorsch Huaba, Ines Dressel, Atze Kulicke, Emil Santner, Olena Hrytsak, Bodo Pfitzenreuter, Darius Mocanu, Lea Brandhuber, Tobias Eckerlin, Sina Vogelsang, Rachid Benhallou, Karsten Uhlig, Mirko Jankovski, Jens Kowalke, Olaf Stübner, Nguyen Van Tai, Karim Osseiran, Sepp Angerlechner, Resi Häberlin, Schorsch Kappes, Ronny Quaas, Hinnerk Lühmann, Jupp Schmitzkamp
+  - baustellen : Birkenau Bf, Lindental Tunnel, Neuhof Abzweig, Steinach West, Kaltenbrunn Süd, Erlenbach BÜ 7, Hasselbach Brücke, Rotfeld Kurve, Wiesengrund Hp, Moosbach Nord, Ahornkamp Gbf, Quellental Viadukt.
+- Rien d'autre à changer dans l'app : « ⇢plan-f51 … » à « ⇢plan-f72 … » sont déjà compris.
