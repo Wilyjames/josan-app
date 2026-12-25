@@ -444,7 +444,8 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const erloesOffen = +hol(erloesOffenBy, k, z.baustelle) || 0;
     const restKosten = +hol(restKostenBy, k, z.baustelle) || 0;
     const zeit = hol(zeitraumBy, k, z.baustelle) || null;
-    const prognose = prognoseRechnen({ erloesIst: z.erloes, erloesOffen,
+    const offenDazu = z.margeBasis === "rechnung" ? Math.max(0, R2(erloesOffen - (+z.zuKassieren || 0))) : erloesOffen;   // Z2, 25.12.2026 : steht der Erlös schon auf Rechnungen, ist ihr offener Rest darin ; dazu kommt nur, was aus anderer Zeit offen ist
+    const prognose = prognoseRechnen({ erloesIst: z.erloes, erloesOffen: offenDazu,
       kostenIst: z.kosten, restKosten,
       tageGelaufen: zeit ? +zeit.tageGelaufen || 0 : 0,
       tageRest: zeit ? +zeit.tageRest || 0 : 0,
@@ -462,7 +463,7 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
       datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0), ohne: ohneText(z) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
     return { ...z, status, prognose: prognoseAktiv ? prognose : null, ...(zuKurz ? { prognoseVerlauf: { tage: 0, text: WIRTSCHAFT_OHNE_TAG } } : tageBasis ? { prognoseBasis: { tage: tageBasis, text: wirtschaftBasisText(tageBasis), ...(ohneSignal ? { ohneSignal: true } : {}) } } : {}),
-      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
+      erloesOffen, offenDazu, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
   rows.sort((a, b) => (rang[a.status.stufe] - rang[b.status.stufe])

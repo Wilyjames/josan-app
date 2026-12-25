@@ -21,6 +21,7 @@ import Zeichen from "./Zeichen.jsx";
 import "../stil/grund.css";
 import "../stil/smart.css";
 import "../stil/smart-fein.css";
+import "../stil/smart-offen.css";
 
 export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "", satz = "", ja = null, neben = null, schritte = [], klaeren = null, laedt = false, children = null }) {
   const mitZahl = !laedt && zahl != null && zahl !== "", kann = (k) => !!(k && k.label && typeof k.onClick === "function"), offen = neben && typeof neben.offen === "boolean" ? neben.offen : undefined;

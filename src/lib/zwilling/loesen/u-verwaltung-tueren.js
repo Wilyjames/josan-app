@@ -119,14 +119,12 @@ async function einwand(x, status) {
 /** « 1 geplante Schicht(en) », « 2 Urlaubstag(e) » : in der Stadt steht Einzahl oder Mehrzahl. */
 const klarZahl = (s) => s.replace(/\b(\d+) (geplante )?(\p{L}+)\((en|e)\)/gu, (_, z, g, w, e) => `${z} ${g || ""}${w}${z === "1" ? "" : e}`);
 const WORT = { genehmigt: ["Antrag genehmigt", "Anträge genehmigt"], abgelehnt: ["Antrag abgelehnt", "Anträge abgelehnt"], rueckfrage: ["Frage gesendet", "Fragen gesendet"] };
-/** Hier ist der Grund freiwillig (COORD, 25.12.2026) ; die anderen Arten brauchen ihn weiter. */
-const OHNE_GRUND = new Set(["urlaub", "krank", "vorschuss"]);
 async function entscheiden({ dinge, wahl = null, eingabe = "", vorschlag = null }, wer, H, status) {
   if (!["abwesenheit", "antraege"].some((b) => darf(b, wer))) return nichts(dinge, KEIN_RECHT); let grund = txt(eingabe); if (status === "rueckfrage" && !grund && !vorschlag) return nichts(dinge, "Bitte die Frage schreiben."); if (wahl != null && !txt(wahl)) return nichts(dinge, "Bitte den Antrag wählen.");
   const ziele = wahl != null ? [[dinge[0], txt(wahl)]] : dinge.map((d) => [d, d]), S = await antraegeVon(ziele.map(([, z]) => z), wer, H), T = await H.tueren(), getan = [], nicht = [], namen = [], rueck = [], worte = [];
   for (const [id, z] of ziele) {
     const x = S.finde(z); if (x.grund) { nicht.push([id, x.grund]); continue; } const a = x.a, name = txt(a.name); if (!S.Q.antragWartetAufEntscheidung(a.status) || (status === "rueckfrage" && a.status === "rueckfrage")) { nicht.push([id, a.status === "rueckfrage" ? "Hier wartet schon eine Frage auf Antwort." : "Das ist schon entschieden."]); continue; }
-    if (status === "abgelehnt" && !txt(eingabe)) { if (!OHNE_GRUND.has(a.typ)) { nicht.push([id, "Hier braucht es einen Grund. Er geht an die Person."]); continue; } grund = a.typ === "vorschuss" ? "Kein Grund angegeben." : ""; }   // der Vorschuss-Speicher nimmt keine leere Ablehnung an
+    if (status === "abgelehnt" && !txt(eingabe)) { const { ohneGrundOk, KEIN_GRUND } = await import("../../../modules/antraege/ohneGrund.js"); if (!ohneGrundOk(a.typ)) { nicht.push([id, "Hier braucht es einen Grund. Er geht an die Person."]); continue; } grund = a.typ === "vorschuss" ? KEIN_GRUND : ""; }   // der Vorschuss-Speicher nimmt keine leere Ablehnung an
     if (vorschlag) { const f = await vorschlagNein(a, vorschlag, S.A, wer); if (f.nein) { nicht.push([id, f.nein]); continue; } grund = f.frage; }
     try {
       const nein = await einwand(x, vorschlag ? "rueckfrage" : status); if (nein) { nicht.push([id, nein]); continue; } const v = txt(a.von).slice(0, 10) || berlinTag(wer.jetzt);

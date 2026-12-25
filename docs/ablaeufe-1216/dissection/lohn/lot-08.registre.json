@@ -136,7 +136,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 223,
+   "lignes": 224,
    "tranches": [
     [
      1,
@@ -157,11 +157,16 @@
      222,
      223,
      "Changement depuis le registre, relu le 25.12 (diff entier) : une Freigabe reprise par « Rückgängig » laisse la paie prête ; une reprise avec un vrai motif reste à trancher ; pur."
+    ],
+    [
+     224,
+     224,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : « ohne Stundensatz » compte des personnes, avec leurs Schichten, comme la Statistik ; un nom du plan sans fiche est dit à part (« nicht im Personal ») : il s'attribue, il ne reçoit pas de taux ; pur."
     ]
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 142,
+   "lignes": 146,
    "tranches": [
     [
      1,
@@ -177,6 +182,11 @@
      127,
      142,
      "Changement depuis le registre, relu le 25.12 (diff entier) : les semaines, les conditions et la Pfändung se lisent ensemble et sans la file de la paie ; les absences sortent de la carte ; Vorschuss « in Prüfung » compte comme demandé ; une Pfändung non lue : aucun résultat ; lecture seule."
+    ],
+    [
+     143,
+     146,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : les noms des semaines du dernier calcul restent sur l'appareil (josan:lohn:wochen_zuletzt, aucun nom de personne, aucun montant) : l'index et les semaines partent ensemble dès la première ouverture ; seul l'index du moment vaut."
     ]
    ]
   },
