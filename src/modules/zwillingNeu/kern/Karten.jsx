@@ -30,10 +30,10 @@ export const ZnHin = ({ ding, oeffnen, ...p }) => ding.entscheidet ? <ZnEntschei
 export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** La grande carte : tout ce qu'on sait d'une chose et son bouton. Elle ne vit que dans la feuille ouverte par la ligne. */
-export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
+export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) {
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
-  const loesen = loesenVon([e]);
+  const loesen = loesenVon([e]), stadt = loesen ? <ImZwilling loesen={loesen} titel={tt(e.was)} ort={e.wo || ""} zuerst={onZu} /> : null;
   const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
   const ort = [e.wer, e.wo === e.wer ? null : ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
@@ -48,8 +48,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
-      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : loesen && loesen.eigen ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} neben={<ZnKnopf onClick={tun}>{tt(e.geste)}</ZnKnopf>} sonst={<ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>} /> : <><ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>{loesen ? <Loesungen klein kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}</>}
-      {loesen && !e.entscheidet ? <ImZwilling loesen={loesen} titel={tt(e.was)} ort={e.wo || ""} /> : null}
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : loesen && loesen.eigen ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} neben={<><ZnKnopf onClick={tun}>{tt(e.geste)}</ZnKnopf>{stadt}</>} sonst={<ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>} /> : <><ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>{loesen ? <><Loesungen klein kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} />{stadt}</> : null}</>}
       {e.tun ? null : <JosanTat e={e} klasse="zn-knopf" />}{/* `tun` : le bouton d'au-dessus est déjà un ordre à Josan (assistent/HeuteListe.jsx), pas deux fois */}
       {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
@@ -65,7 +64,7 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   return (
     <dialog ref={ref} className="zn-blatt" aria-label={tt(e.was)} data-anker="zn.blatt" onCancel={(x) => { x.preventDefault(); onZu(); }} onClick={(x) => { if (x.target === x.currentTarget) onZu(); }}>
-      <div><ZnGrosseKarte eintrag={e} tun={() => { onZu(); tun(); }} tunTeil={tunTeil && ((x) => { onZu(); tunTeil(x); })} /><ZnKnopf data-geste="zn-blatt-zu" onClick={onZu}>{tt("Schließen")}</ZnKnopf></div>
+      <div><ZnGrosseKarte eintrag={e} onZu={onZu} tun={() => { onZu(); tun(); }} tunTeil={tunTeil && ((x) => { onZu(); tunTeil(x); })} /><ZnKnopf data-geste="zn-blatt-zu" onClick={onZu}>{tt("Schließen")}</ZnKnopf></div>
     </dialog>
   );
 }
