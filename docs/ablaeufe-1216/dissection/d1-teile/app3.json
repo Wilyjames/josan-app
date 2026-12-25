@@ -300,19 +300,19 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:112",
+     "ou": "src/modules/abwesenheit/wirkung.js:114",
      "quoi": "urlaub_freigabe → dispo:einsatzleiter (Urlaub accordé sur-le-champ)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:157",
+     "ou": "src/modules/abwesenheit/wirkung.js:159",
      "quoi": "antrag_neu → dispo:einsatzleiter (Krank)",
      "devrait": false
     }
@@ -361,7 +361,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -419,13 +419,13 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:112",
+     "ou": "src/modules/abwesenheit/wirkung.js:114",
      "quoi": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
      "devrait": false
     }
@@ -472,13 +472,13 @@
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:139",
+     "ou": "src/modules/abwesenheit/wirkung.js:141",
      "quoi": "krank_im_urlaub → Verwaltung/Lohn",
      "devrait": false
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
@@ -577,7 +577,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },

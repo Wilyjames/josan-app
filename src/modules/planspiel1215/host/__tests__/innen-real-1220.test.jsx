@@ -3,6 +3,7 @@
 //  (Bild, Liste, nur Bild) a l'empreinte écrite SUR 3c602da826 avant toute ligne de ce lot (_innenReal1220Ref.json, INNEN_REAL_REF=schreiben).
 //  AN : cas INVENTÉS (aucun nom de personne, aucune paie) — demandes ouvertes, reçu manquant, reçu perdu, Papierkorb, véhicule au TÜV
 //  dépassé, véhicule sans Tankkarte connue, lecture ratée, profil sans l'écran Kraftstoff, autre profil (Einsatzleitung).
+//  25.12.2026 : référence réécrite, le catalogue a gagné un vrai déroulé (« Einsatz-Freigabe für Urlaub entscheiden ») ; comparé ligne à ligne, rien d’autre ne change.
 //  À rejouer en TZ=UTC et TZ=Europe/Berlin.
 import { ohneSchritt } from "./_ohneSchritt7.js";
 import React from "react";

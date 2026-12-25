@@ -35,9 +35,9 @@ describe("P-16 — le PDF client ne nomme pas le salarié", () => {
     expect(z).toContain("04.11.2026 · P16-Süd — Ausfallschicht bezahlt");
     expect(z).not.toContain("Max Erfunden");
   });
-  it("interrupteur AUS (défaut) : le PDF d'avant, tel quel", () => {
+  it("interrupteur AUS (défaut) : le PDF d'avant, avec la date allemande (betreffAnzeige)", () => {
     const z = zeilen({ nr: "N-019", typ: "zeitraum", betreff: "2026-11-03 · P16-Nord · Erika Erfunden — außerhalb des vereinbarten Zeitraums", betrag: 1 }, false);
-    expect(z).toContain("2026-11-03 · P16-Nord · Erika Erfunden — außerhalb");
+    expect(z).toContain("03.11.2026 · P16-Nord · Erika Erfunden — außerhalb");
   });
   it("un Nachtrag libre garde son Betreff tel quel", () => {
     expect(zeilen({ nr: "N-018", typ: "frei", betreff: "Zusatzleistung · Sicherung · Abend", betrag: 10 })).toContain("Zusatzleistung · Sicherung · Abend");

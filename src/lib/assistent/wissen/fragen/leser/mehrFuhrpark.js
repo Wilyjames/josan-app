@@ -55,6 +55,7 @@ export const MEHR_FUHRPARK = {
     titel: "Sitze und Verbrauch", quelle: "Fuhrpark (Fahrzeuge)", ansicht: "fzliste", braucht: F,
     leser(x) {
       const ziel = { view: "fzliste" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt"), v = eins(x, alle); if (!alle.length) return kein(ziel);
+      if (/^(?:⇢\S+\s+)?antrieb/i.test(x.f.text)) return satz("Ob ein Fahrzeug Benzin oder Diesel tankt, steht nicht in der App.", [], { ziel, grenze: "Du kannst es am Fahrzeug als Notiz eintragen lassen." });
       if (/verbrauch/i.test(x.f.text)) {
         const l = (f) => `${zahl(+f.verbrauch, 1)} Liter auf 100 Kilometer`, da = alle.filter((f) => +f.verbrauch > 0).sort((a, b) => (x.f.wenig ? a.verbrauch - b.verbrauch : b.verbrauch - a.verbrauch)), ohne = alle.length - da.length, grenze = `Das ist der eingetragene Verbrauch, nicht gemessen.${ohne && !v ? ` Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} fehlt er.` : ""}`;
         if (v) return satz(da.length ? `${fzName(v)}: ${l(v)}.` : `${fzName(v)}: Es ist kein Verbrauch eingetragen.`, [], { ziel, ...(da.length ? { grenze } : {}) });

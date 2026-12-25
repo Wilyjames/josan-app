@@ -204,7 +204,7 @@ var RECHNER = (() => {
     const r = roh(f, an), s = schlank(r, an, { woche: true }); if (!s.gelesen) return s;
     s.opt.forEach(o => { o.warum = o.warum.filter(t => !/^(davon )?[\d.,]+ Std\./i.test(t)); });
     s.plaene = KERN.dreiPlaene(r.optionen).map(p => ({ key: p.key, titel: p.titel, fehlt: !!p.fehlt, grund: p.grund || '', rang: p.option ? p.option.rang : 0 }));
-    const je = new Map(); for (const z of s.woche) { const b = je.get(z.bn) || { b: z.b, bn: z.bn, n: 0, min: 0, off: 0, ang: 0, ids: [], gr: new Set() }; b.n++; b.min += z.min; b.off += z.off; if (z.off && z.bis > Z.jetzt) b.ids.push(z.id); z.gr.forEach(g => b.gr.add(g)); je.set(z.bn, b); }
+    const je = new Map(); for (const z of s.woche) { const b = je.get(z.bn) || { b: z.b, bn: z.bn, n: 0, min: 0, off: 0, ab: 0, ang: 0, ids: [], gr: new Set() }; b.n++; b.min += z.min; b.off += z.off; if (z.off && z.bis > Z.jetzt) { b.ab += z.off; b.ids.push(z.id); } z.gr.forEach(g => b.gr.add(g)); je.set(z.bn, b); }
     s.bau = [...je.values()].map(b => ({ ...b, gr: [...b.gr].slice(0, 3) })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1));
     return s;
   }
@@ -214,7 +214,7 @@ var RECHNER = (() => {
     for (const b of offene) { const r = roh({ art: 'bau', ids: b.ids }, an), o0 = r.gelesen && r.optionen[0] ? optS(r.optionen[0], 0, r) : null;
       /* „für sich allein“ heißt: nur die Schichten DIESER Baustelle. Mit einer Annahme (jemand fällt aus) löst der Kern sonst auch die Schichten anderer Baustellen mit und zählt sie hier doppelt. */
       const eigen = o0 ? o0.wahl.filter(x => x.bn === b.bn) : [], o = o0 ? { wahl: eigen, ger: eigen.reduce((n, x) => n + x.min, 0), p: [...new Set(eigen.flatMap(x => x.bes.map(q => q.p)))].filter(i => i >= 0), f: [...new Set(eigen.filter(x => x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0).map(x => x.fz.f))] } : null;
-      l.push({ b: b.b, bn: b.bn, off: b.off, ger: o ? o.ger : 0, p: o ? o.p : [], f: o ? o.f : [] }); wege.push({ b: b.b, bn: b.bn, wahl: o ? o.wahl : [] });
+      l.push({ b: b.b, bn: b.bn, off: b.ab /* offen ab jetzt, wie der Balken darüber: Was vorbei ist, zählt hier nicht mit */, ger: o ? o.ger : 0, p: o ? o.p : [], f: o ? o.f : [] }); wege.push({ b: b.b, bn: b.bn, wahl: o ? o.wahl : [] });
       if (o) for (const x of o.wahl) { for (const q of x.bes) { const k = wer.get(q.p) || []; k.push({ bn: b.bn, von: x.von, bis: x.bis }); wer.set(q.p, k); } if (x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0) { const k = wagen.get(x.fz.f) || []; k.push({ bn: b.bn, von: x.von, bis: x.bis }); wagen.set(x.fz.f, k); } } }
     /* dieselbe Person (mit 11 Std. Ruhe dazwischen) oder dasselbe Fahrzeug (zur selben Zeit) an zwei Baustellen */
     const kreuz = (m, ruhe) => { const d = []; for (const [i, k] of m) { const bs = new Set(k.map(x => x.bn)); if (bs.size < 2) continue; if (k.some((x, a) => k.some((y, c) => c > a && x.bn !== y.bn && x.von < y.bis + ruhe && y.von < x.bis + ruhe))) d.push({ i, bn: [...bs] }); } return d; };
