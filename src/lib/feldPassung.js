@@ -44,16 +44,16 @@ export function kanteSetzen(box) {
   if (!hoehe || box.scrollHeight <= hoehe + 1) return null;
   const nullpunkt = box.getBoundingClientRect().top + box.clientTop - box.scrollTop;
   const knoepfe = [...box.querySelectorAll(KNOEPFE)].map((k) => k.getBoundingClientRect()).filter((r) => r.height >= 2 && r.width >= 2);
-  let kante = hoehe;
+  const kuerzen = (rand) => { let k = hoehe;
   for (let runde = 0; runde < 6; runde++) {
-    let neu = kante;
+    let neu = k;
     for (const r of knoepfe) {
       const oben = r.top - nullpunkt, unten = r.bottom - nullpunkt;
-      if (oben < kante - 1 && unten > kante + 1) neu = Math.min(neu, oben - 6);
+      if (oben < k - 1 && unten > k + 1) neu = Math.min(neu, oben - rand);
     }
-    if (neu === kante) break;
-    kante = neu;
-  }
+    if (neu === k) break;
+    k = neu;
+  } return k; }; let kante = kuerzen(6); if (kante < hoehe * 0.8) kante = kuerzen(0); if (kante < hoehe * 0.8) kante = hoehe;   // 25.12.2026 : dicht stehende Knöpfe zogen Schnitt um Schnitt nach — Lohn zeigte 5 statt 9 Personen
   if (kante >= hoehe || kante < hoehe * 0.4) return null;
   const px = (v) => parseFloat(v) || 0;
   const zusatz = cs.boxSizing === "border-box"

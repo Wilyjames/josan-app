@@ -56,3 +56,10 @@
   .shell .rf-lohn-auto .tbl.lohn-tbl.verlauf-eng tr > :last-child { position: sticky; right: 0; z-index: 1; background: var(--flaeche); box-shadow: -1px 0 0 var(--linie); }
   .shell .rf-lohn-auto .tbl.lohn-tbl.verlauf-eng :is(thead tr, tr.st-sum) > :last-child { z-index: 4; background: var(--grund); }
 }
+
+/* 25.12.2026 (Chef : nichts wird versteckt) — « Monatsabschluss » steht ganz da : « Trotzdem schließen » und das Archiv lagen am Ende eines Rollkastens. */
+@media screen {
+  .shell .content .sec:has(> .sec-h [data-anker^="lohn-abschluss-zustand"]) > .sec-b.sec-b { max-height: none; overflow: visible; }
+}
+/* « AZK-Aufbau je Mitarbeiter » : am Büro alle Personen auf einmal, wie am 17.12. */
+@media screen and (min-width: 621px) { .shell .content .rf-lohn-auto .lange-liste.lange-liste { max-height: none; overflow: visible; } }
