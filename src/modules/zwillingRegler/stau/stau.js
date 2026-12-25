@@ -3,6 +3,7 @@
 // jamais le texte d'une Meldung ni un motif, et rien de la paie.
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { linkAdresse } from "../../../lib/navigation/adresse.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 
 export const STAU_SCHALTER = "zwilling:warum_stau_1223";
 export const stauAn = (an = schalterAn) => { try { return an(STAU_SCHALTER) === true; } catch { return false; } };
@@ -48,4 +49,6 @@ async function rpc(name, args) {
     return error ? { fehler: true, code: String(error.code || "") } : data;
   } catch { return { fehler: true, code: "" }; }
 }
-export const STAU_PORTEN = Object.freeze({ lesen: () => rpc("zwilling_stau_lesen"), schliessen: (id) => rpc("zwilling_fakt_schliessen", { p_id: id }) });
+/** Le serveur ne répond qu'à la direction : un autre profil ne demande pas, il reçoit la même réponse sans 403 (FONCTIONS-1, 25.12.). Profil pas encore connu : on demande. */
+const nurLeitung = () => { const a = verlaufAkteur(), d = a && a.drole; return !!d && !["chefin", "master"].includes(d); };
+export const STAU_PORTEN = Object.freeze({ lesen: async () => (nurLeitung() ? { fehler: true, code: "42501" } : rpc("zwilling_stau_lesen")), schliessen: (id) => rpc("zwilling_fakt_schliessen", { p_id: id }) });
