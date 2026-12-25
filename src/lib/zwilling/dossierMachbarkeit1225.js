@@ -49,6 +49,13 @@ function plaetzeVon(week, block, tag, leute, weg) {
 const kLesen = (n, fremd) => new Map(L(n && n.kandidaten).map((c) => [c.k, { ...c, grund: c.sicher ? null : (L(n.unsicher).find((u) => (u.maId ? u.maId === c.k : u.name === c.name)) || {}).grund || UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT }]).filter(([k, c]) => c.schonHier || !["sperre", ...(c.sicher ? [] : ["ohne"])].includes(fremd({ maId: k, name: c.name }))));
 const drinNach = (r, code, x, fremd) => { const n = (L(r && r.zeilen).find((z) => z.art === "funktion" && z.code === code) || { naechte: [] }).naechte[0]; if (!n) return null; if (fremd(x) === "sperre") return null; if (L(n.mobilisierbar).includes(x.name)) return "sicher"; return !fremd(x) && L(n.unsicher).some((u) => (x.maId && u.maId ? u.maId === x.maId : u.name === x.name)) ? "offen" : null; };
 
+/** Ni la fonction ni un titre : le moteur des solutions n'envoie jamais cette personne (FUNKTION_FEHLT) ; ici non plus, sinon le dossier promettrait en haut ce qu'il refuse en bas.
+ *  Le juge, lui, ne nomme que le premier motif (« Verfügbarkeit nicht erklärt ») : on relit donc la même règle (sperreFrage1223.js). « sperre » : la base elle-même refuse cette fonction pour cette personne (plan.sperre_serveur). Qualifikationen pas lues : personne n'est écarté pour un titre. */
+export function ohneFunktionLeser(leute, dokumente) {
+  const D = dokumente || {}; return (code, iso) => { const merk = new Map(); return (u) => { const m = leute.find((y) => (u.maId ? txt(y.id) === txt(u.maId) : gleicherName(y.name, u.name))), k = m && txt(m.id); if (!m) return "";
+    if (!merk.has(k)) merk.set(k, serverSperreAn() && serverGesperrt(m, code) ? "sperre" : Array.isArray(D.qualis) && ohneFunktionUndTitel(scheinLage(D.qualis, m, k, code, new Date(`${iso}T12:00:00`), iso, L(D.maDokumente).filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === k), D.dokumentTypen), m, D.maFunktionen || null, code) ? "ohne" : ""); return merk.get(k); }; };
+}
+
 /**
  * @param {object} q
  * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }], wahl?: [{ name, maId }] }] : `wahl` = qui vient avec la solution montrée à côté : c'est elle qu'on juge d'abord, le dossier ne nomme pas deux personnes différentes ; id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore)
@@ -69,10 +76,7 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
   const richten = (s, mehr = {}, nurCode = null) => machbarkeit({ auftrag: { titel: s.p.ort, baustelle: s.p.ort, naechte: [s.p.iso], uhrzeit: s.p.uhrzeit, funktionen: nurCode ? s.p.funktionen.filter((f) => f.code === nurCode) : s.p.funktionen, ...(mehr.auftrag || {}) },
     weeks: nah(mehr.weeks || weeks, s.p.iso), sd: s.sd, verf: mehr.verf !== undefined ? mehr.verf : verf, antraege, dokumente: mehr.dokumente !== undefined ? mehr.dokumente : dokumente, jetzt });
 
-  /** Ni la fonction ni un titre : le moteur des solutions n'envoie jamais cette personne (FUNKTION_FEHLT) ; ici non plus, sinon le dossier promettrait en haut ce qu'il refuse en bas.
-   *  Le juge, lui, ne nomme que le premier motif (« Verfügbarkeit nicht erklärt ») : on relit donc la même règle (sperreFrage1223.js). « sperre » : la base elle-même refuse cette fonction pour cette personne (plan.sperre_serveur). Qualifikationen pas lues : personne n'est écarté pour un titre. */
-  const D = dokumente || {}, fremdLeser = (code, iso) => { const merk = new Map(); return (u) => { const m = leute.find((y) => (u.maId ? txt(y.id) === txt(u.maId) : gleicherName(y.name, u.name))), k = m && txt(m.id); if (!m) return "";
-    if (!merk.has(k)) merk.set(k, serverSperreAn() && serverGesperrt(m, code) ? "sperre" : Array.isArray(D.qualis) && ohneFunktionUndTitel(scheinLage(D.qualis, m, k, code, new Date(`${iso}T12:00:00`), iso, L(D.maDokumente).filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === k), D.dokumentTypen), m, D.maFunktionen || null, code) ? "ohne" : ""); return merk.get(k); }; };
+  const fremdLeser = ohneFunktionLeser(leute, dokumente);
 
   for (const s0 of S.values()) {
     const s = { ...s0, weg: L(s0.weg) }, week = L(weeks).find((w) => w && txt(w.tag) === txt(s.weekTag));
