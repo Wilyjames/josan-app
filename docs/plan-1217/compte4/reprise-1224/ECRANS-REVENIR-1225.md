@@ -323,3 +323,59 @@ Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image ca
 | Projekte : Register et Katalog quand « Projekte » est ouvert | leurs propres onglets, un clic | non ; déjà ainsi le 17.12. |
 
 Aucune des douze n'est à la fois sans mot du Chef et sans autre endroit : rien à remettre ici.
+
+### Z3, 25.12., 14:52 : les 14 autres profils (17.12. contre le train 51, 1440 et 390)
+Environ 4 000 écrans et onglets ouverts sur la tête, 0 faute. Une liste par profil : `z3-inventar-1225/<profil>.txt` (noms inventés).
+- **Aucune règle CSS de plus** ne cache un titre, un bouton ou un onglet : les mêmes que chez l'Administrator.
+- **Presque tout ce qui est « weg » a changé de nom** : « Netto h » → « Netto Std. », « Erlös je Baustelle » → « Eingegangen je Baustelle », « App-Cache leeren & neu laden » → « App neu laden », « Ergebnis » → « Ergebnis mit Plan », les lignes « # fehlt » du plan disent maintenant « Material fehlt » ou « Person fehlt ».
+- **Une vraie perte, réparée** : QM, Entscheidungen : la recherche, les cinq filtres et les boutons de chaque carte n'étaient revenus le 24.12. que pour la direction et l'Administrator. Remis pour QM.
+- **Les droits, pas l'écran** : QM « Ziel anlegen » (23.12., le serveur refusait déjà), « Matrix füllen » pour qui ne planifie pas, Teamleiter « Lohn automatisch » (à confirmer par MA-3, qui tient Teamleiter, Lohn, Verwaltung et Kraftstoff).
+- **Voulu par le Chef** : Lage (23.12., 19:40 : la Lage connue en haut, le reste dans « Mehr zur Lage »), « Mein digitaler Zwilling » (la ville).
+**L'essai avant une pose** ne rougit plus que pour une perte neuve : `vergleich.mjs A B --bekannt scripts/vor-der-pose/bekannt-1712.json`. Essayé à l'envers : la recherche retirée chez l'Administrator sort seule en rouge.
+### La semaine et le mois avec les autres profils (FONCTIONS-2, 25.12., joué sur le train 51 avec mon lot des coûts)
+App construite, données inventées, 1440 et 390. Dans chaque onglet : semaine ou mois d'avant, lecture, retour.
+
+| Profil | Écrans joués | Résultat |
+|---|---|---|
+| Geschäftsführung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Kommunikation, Kraftstoff, Material, Leistungsnachweise, Abwesenheiten, Monat & Statistik, Postfach | suit, revient |
+| Einsatzleitung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Material, Unterkunft, Fahrgemeinschaft, Abwesenheiten, Fahrten je Fahrzeug, Monat, Postfach | suit, revient |
+| LN-Management | Leistungsnachweise, Wochenplan, Wochenbilanz, Monat, Postfach (WhatsApp, Bestätigungen, Durchführung ne sont pas dans son menu) | suit, revient |
+| Lohn | Lohn (automatisch), Lohn-Monat, Lohnabrechnungen, Wochenplan, Wochenbilanz, Bestätigungen, Durchführung, Kraftstoff, Abwesenheiten, Monat, Postfach | suit, revient |
+| Fuhrpark | Protokolle, Ereignisse, Fahrten, Kfz-Kosten, Fahrgemeinschaft, Auto ↔ Mitarbeiter, Wochenplan, Wochenbilanz, Monat, Postfach ; Fahrzeugliste n'a pas de date | suit, revient ; Protokolle et Kfz-Kosten sont vides dans le monde inventé, le contenu n'a donc pas pu être vu |
+| Material | Material (tous les onglets), Wochenplan, Wochenbilanz, Monat, Postfach ; QR-Verfolgung (l'écran à part) n'a pas de date | suit, revient |
+| Verwaltung | Unterkunft, Abwesenheiten, Kosten, Kfz-Kosten, Wochenplan, Wochenbilanz, Monat, Postfach ; Urlaub n'a pas de date | suit, revient ; Kfz-Kosten vide, comme plus haut |
+
+- **Corrigé, 1fc5cafefb9** : Kraftstoff › Einstellungen n'a pas de date et ne le disait pas ; une autre semaine choisie en haut, il dit « Die Einstellungen gelten für alle Wochen. »
+- Kraftstoff › Rückzahlungen et Lexoffice : le filtre est branché, mais leurs listes sont vides dans le monde inventé.
+- Lohn-Monat : le bloc « Lohnkosten für die Statistik » a sa propre période, à côté du mois de la table, comme avant.
+
+## MA-3, 25.12., 15:00 : Teamleiter, Lohn, Verwaltung, Kraftstoff, chaque onglet, 390, 17.12. contre le train 53
+Comment : `alle-schirme.mjs --inventar` et `vergleich.mjs`, 481 écrans le 17.12., 510 aujourd'hui, 0 faute ; 832 différences lues, les écrans douteux ouverts côte à côte. Droits de production relevés le 22.11., données inventées. Pas vu sur un vrai téléphone.
+| Module | Onglet | Ce qui manquait | Cause, depuis quand, sur quel ordre | Corrigé par | Images |
+|---|---|---|---|---|---|
+| Kraftstoff | Belege & Geld, Verbrauch & Bericht, Einstellungen, 390 (Kraftstoff, Lohn, Teamleiter) | L'alerte « Tankbelege FEHLEN » (avec les noms) et « Neu von Mitarbeitern » étaient tout en bas, environ 2 000 px plus loin | `src/styles/langeTexte1223.js:117`, `order:9`, adfaededc08, 24.12., décision de fenêtre, sans ordre du Chef | 8e290cab925 : de nouveau au-dessus des onglets, comme le 17.12. | bilder-revenir-1225/kraftstoff-alarm-1712-train53-remis-390.jpg |
+
+Regardé et laissé, avec la raison :
+- **Teamleiter, Lohn** : Hochladen, Erfassen, Speichern, Tag für Tag, Monatskalender, DATEV, CSV et « Lohn freigeben » ne sont plus offerts. C'est la décision du propriétaire du 14.11. (« Teamleiter et paie : lecture seule ») : le serveur refusait déjà ces gestes, l'app ne les montre plus (75d1e1b860a, 23.12.). Les tableaux à lire (Lohn-Monat, Nachweis, Mitarbeiter-Verlauf) sont tous là. Si le Chef veut que le Teamleiter exporte ou voie le calendrier du mois, c'est un droit à donner, pas un écran à réparer.
+- **Teamleiter, Lohnabrechnungen « (–) »** : la liste n'est pas lisible pour lui ; avant, l'app écrivait « 0 », ce qui était faux.
+- **Bande et cartes « Zwilling · … »** en bas de page : ordre écrit du Chef, 21.12. **Stammdaten** repliées : ordre du 24.12. **Verwaltung, Mein Tagesbericht** : les deux vieux Ablauf-Schritte ne se montrent plus, ordre de la Chefin, 17.12.
+- **Seulement le mot a changé** : Finanzen (« Eingegangen je Woche », « Selbst €/Std. → Ziel »), Führerscheine, Dokumente, Postfach (« 9 Leistungsnachweise … fehlen »), Monat, Wochenbilanz.
+- **Fausses alertes de l'outil** : onglets et boutons « coupés » de Kraftstoff, Lohn, Rentabilität et Team. La bande glisse jusqu'à l'onglet choisi, les tableaux sont des fiches au téléphone. Tous s'atteignent. « Mitarbeiter suchen … » (Lohnabrechnungen) est là aussi.
+
+## CSS-BUERO, 25.12., 15 h : les 15 modules au TÉLÉPHONE (390, puis 360), 17.12. contre les trains 52 et 53
+Comment : direction, mêmes données inventées, chaque onglet ouvert. Comparé : onglets, boutons, filtres, dates, colonnes, recherches, titres, puis les images côte à côte. À 360, un essai cherche dans 39 écrans les mots qui sortent de leur bouton. Tout est dans a2739870afb (c4/buero-dossier-1225, posé sur le train 53).
+
+| Module | Manque ou défaut | Remis |
+|---|---|---|
+| Lohn | Lohn-Monat : « Einsätze » était la deuxième colonne, elle était passée derrière « Brutto » | ordre du 17.12. ; le nom reste en place. Comme le 17.12., « Brutto » se lit en glissant |
+| QM (Verlauf) | les quatre comptes étaient 2 × 2, ils étaient empilés | 2 × 2 |
+| Dokumente | Datencenter : les mots de deux rangées de filtres se touchaient | espacés (MA-TELEFON l'a aussi fait dans 732701b66ec ; les deux vont ensemble) |
+| Dokumente | Baustellen-Postfach : « Leistungsnachweis » passait sur « Rechnung » | un mot par bouton, la rangée glisse |
+| Fuhrpark | Kraftstoff : « Ausgabe · Rückgabe » et « Belege & Konten » passaient sur le voisin | pareil |
+| Zeiterfassung | « An den Nachweis », « An die LNW-Vorbereitung », « Monat abschließen », « Letzten Schritt zurücknehmen » cachés | Z3, 93a6ab328c7, dans le train 53 |
+| Planung, Koordination, Urlaub, Personal, Verwaltung, Unterkunft, Kunden, Statistik, Chat, Einstellungen | rien ne manque | — |
+
+**Laissé** : le tableau « Zuständigkeit » de l'Audit-Probe est plus large qu'avant (chaque colonne garde la place d'un mot) et glisse, comme le 17.12. ; Koordination, Eskalationen (43 lignes) dans sa boîte, règle des plus de 30.
+**Ouvert** : Stammdaten au téléphone fait 27 218 px, car les 24 fiches Mitarbeiter sont ouvertes ; l'ordre du 24.12. disait huit écrans au plus. À K7 ou MA-TELEFON.
+**Essais** : styles, Verlauf, Datencenter, Lohn, parcours : 8 rouges, les mêmes 8 sans mon travail ; un neuvième (S18) rouge une fois sur trois, vert seul. La suite entière n'a pas tourné.
+**Pas regardé** : les autres profils (Z3) et si chaque bouton fait encore son travail.

@@ -1,0 +1,168 @@
+# lnb : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	lnb-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	lnb-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	lnb-1440	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	lnb-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	lnb-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	lnb-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	lnb-1440	assistent	Feld: Frage an Josan	
+weg	lnb-390	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	lnb-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	lnb-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	lnb-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	lnb-390	assistent	Feld: Frage an Josan	
+weg	lnb-1440	bilanz	Spalte: Netto h	
+weg	lnb-1440	lage	Titel: Schickt jeden Leistungsnachweis vollständig, unterschrieben 	
+weg	lnb-1440	lage	Knopf: Jetzt öffnen	
+weg	lnb-1440	lage	Titel: Meine Ziele # Abweichungen	
+weg	lnb-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	lnb-1440	lage	Titel: Deine Hebel	
+weg	lnb-1440	lage	Knopf: LN freigeben	
+weg	lnb-1440	lage	Knopf: LN versenden (Vorschau, Senden)	
+weg	lnb-1440	lage	Knopf: Rücklauf prüfen / Korrektur anfordern	
+weg	lnb-1440	lage	Knopf: Nachweis-Vorlage wählen	
+weg	lnb-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	lnb-1440	lage	Titel: Was bei dir liegt	
+weg	lnb-1440	lage	Titel: Deine Schritte nach Profil	
+weg	lnb-1440	lage	Knopf: Abläufe zeigen	
+weg	lnb-1440	lage	Titel: Überfällig	
+weg	lnb-1440	lage	Titel: LN anmahnen und Unterschrift des Kunden einholen	
+weg	lnb-1440	lage	Titel: Signale #	
+weg	lnb-1440	lage	Titel: Vertretung	
+weg	lnb-1440	lage	Titel: Heute zuerst	
+weg	lnb-1440	lage	Knopf: LN fehlt · Übungstal Tunnel · # Schichten Fehlende Leistungs	
+weg	lnb-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	lnb-1440	lage	Titel: Deine Aufgaben	
+weg	lnb-1440	lage	Knopf: LN fehlt · Übungstal Tunnel · # Schichten #	
+weg	lnb-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	lnb-1440	lage	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	lnb-1440	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	lnb-1440	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	lnb-1440	lage	Titel: Alle Aufgaben #	
+weg	lnb-1440	lage	Titel: Ablauf-Kontrolle	
+weg	lnb-1440	lage	Titel: Vorausblick	
+weg	lnb-1440	lage	Titel: Deckung je KW	
+weg	lnb-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	lnb-1440	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	lnb-1440	lage	Titel: Machbarkeit und Kraftstoff	
+weg	lnb-1440	lage	Titel: Machbarkeit je KW	
+weg	lnb-1440	lage	Titel: Kraftstoff-Prognose je KW	
+weg	lnb-1440	lage	Titel: Prognose gegen Ist	
+weg	lnb-1440	lage	Titel: Ketten	
+weg	lnb-1440	lage	Knopf: Ketten öffnen	
+weg	lnb-1440	lage	Titel: Fristen, die eine Kette brauchen	
+weg	lnb-1440	lage	Titel: Wartet auf dich	
+weg	lnb-1440	lage	Titel: Compliance-Radar	
+weg	lnb-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	lnb-1440	lage	Knopf: # LN fehlen	
+weg	lnb-1440	lage	Knopf: # Rücklauf prüfen	
+weg	lnb-390	lage	Titel: Schickt jeden Leistungsnachweis vollständig, unterschrieben 	
+weg	lnb-390	lage	Knopf: Jetzt öffnen	
+weg	lnb-390	lage	Titel: Meine Ziele # Abweichungen	
+weg	lnb-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	lnb-390	lage	Titel: Deine Hebel	
+weg	lnb-390	lage	Knopf: LN freigeben	
+weg	lnb-390	lage	Knopf: LN versenden (Vorschau, Senden)	
+weg	lnb-390	lage	Knopf: Rücklauf prüfen / Korrektur anfordern	
+weg	lnb-390	lage	Knopf: Nachweis-Vorlage wählen	
+weg	lnb-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	lnb-390	lage	Titel: Was bei dir liegt	
+weg	lnb-390	lage	Titel: Deine Schritte nach Profil	
+weg	lnb-390	lage	Knopf: Abläufe zeigen	
+weg	lnb-390	lage	Titel: Überfällig	
+weg	lnb-390	lage	Titel: LN anmahnen und Unterschrift des Kunden einholen	
+weg	lnb-390	lage	Titel: Signale #	
+weg	lnb-390	lage	Titel: Vertretung	
+weg	lnb-390	lage	Titel: Heute zuerst	
+weg	lnb-390	lage	Knopf: LN fehlt · Übungstal Tunnel · # Schichten Fehlende Leistungs	
+weg	lnb-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	lnb-390	lage	Titel: Deine Aufgaben	
+weg	lnb-390	lage	Knopf: LN fehlt · Übungstal Tunnel · # Schichten #	
+weg	lnb-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	lnb-390	lage	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	lnb-390	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	lnb-390	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	lnb-390	lage	Titel: Alle Aufgaben #	
+weg	lnb-390	lage	Titel: Ablauf-Kontrolle	
+weg	lnb-390	lage	Titel: Vorausblick	
+weg	lnb-390	lage	Titel: Deckung je KW	
+weg	lnb-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	lnb-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	lnb-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	lnb-390	lage	Titel: Machbarkeit je KW	
+weg	lnb-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	lnb-390	lage	Titel: Prognose gegen Ist	
+weg	lnb-390	lage	Titel: Ketten	
+weg	lnb-390	lage	Knopf: Ketten öffnen	
+weg	lnb-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	lnb-390	lage	Titel: Wartet auf dich	
+weg	lnb-390	lage	Titel: Compliance-Radar	
+weg	lnb-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	lnb-390	lage	Knopf: # LN fehlen	
+weg	lnb-390	lage	Knopf: # Rücklauf prüfen	
+weg	lnb-1440	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	lnb-1440	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	lnb-1440	ln	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	lnb-390	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	lnb-390	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	lnb-390	ln	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	lnb-1440	monat	Spalte: Netto h	
+weg	lnb-1440	monat	Spalte: Ist h	
+weg	lnb-390	monat	Spalte: Netto h	
+weg	lnb-390	monat	Spalte: Ist h	
+weg	lnb-1440	plan	Feld: Frage an Josan	
+weg	lnb-1440	plan	Knopf: # × Pflichtnachweis	
+weg	lnb-1440	plan	Knopf: Matrix füllen	
+weg	lnb-1440	plan	Knopf: Mo., #. # Konflikte	
+weg	lnb-1440	plan	Knopf: Mi., #. # Konflikte	
+weg	lnb-1440	plan	Knopf: Fr., #. # Konflikte # Posten offen	
+weg	lnb-1440	plan	Knopf: Sa., #. # Konflikte	
+weg	lnb-1440	plan	Knopf: So., #. # Konflikte	
+weg	lnb-1440	plan	Knopf: # Schichten unvollständig	
+weg	lnb-1440	plan	Knopf: #-# SA Enno Sandmark SI Alba Testmann SI	
+weg	lnb-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	lnb-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	lnb-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	lnb-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	lnb-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	lnb-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN	
+weg	lnb-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden	
+weg	lnb-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	lnb-390	plan	Titel: Disposition	
+weg	lnb-390	plan	Titel: Frage an Josan ›	
+weg	lnb-390	plan	Knopf: # Schichten unvollständig	
+weg	lnb-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	lnb-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	lnb-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	lnb-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	lnb-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	lnb-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+css	lnb-1440	projekte	Knopf: Was hier ansteht (#)	? ¦ visibility ¦ 
+css	lnb-1440	projekte	Knopf: Was wäre wenn?	? ¦ visibility ¦ 
+weg	lnb-1440	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	lnb-390	projekte	Titel: Projekte	
+weg	lnb-390	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	lnb-390	quartal	Titel: Disposition	
+weg	lnb-1440	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	lnb-1440	speicher	Knopf: App-Cache leeren & neu laden	
+weg	lnb-390	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	lnb-390	speicher	Knopf: App-Cache leeren & neu laden	
+weg	lnb-1440	tagesbericht	Titel: Meine Ablauf-Schritte	
+weg	lnb-1440	tagesbericht	Knopf: Erledigt melden	
+weg	lnb-1440	tagesbericht	Knopf: Erledigt melden und an Tank und LN weitergeben	
+weg	lnb-1440	tagesbericht	Titel: Vom Profil erledigt	
+weg	lnb-1440	tagesbericht	Knopf: Ich bin abwesend	
+weg	lnb-1440	tagesbericht	Titel: Rückmeldungen zum Tag	
+weg	lnb-1440	tagesbericht	Knopf: Notiz an die GF	
+weg	lnb-1440	tagesbericht	Knopf: Braucht GF	
+weg	lnb-390	tagesbericht	Knopf: Erledigt melden	
+weg	lnb-390	tagesbericht	Knopf: Erledigt melden und an Tank und LN weitergeben	
+weg	lnb-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	lnb-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	lnb-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	lnb-390	unterkunft	Titel: Unterkunft	
+weg	lnb-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	lnb-390	unterkunft › Unterkünfte	Knopf: auszieht heute	
+weg	lnb-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	

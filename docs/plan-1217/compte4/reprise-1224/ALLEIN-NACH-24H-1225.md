@@ -28,4 +28,4 @@ Un autre compte lit la proposition et « Das entscheidet: Einsatzleitung. », sa
 
 **Ne partent pas seuls aujourd'hui, seulement si le Chef règle ce niveau** : Fakt für die Bewertung, Projekt archivieren, Nachtrag ohne Nachweis (réglé à « Vorschlag »).
 
-**Technique** : deux migrations avant l'app. `20261224019700_tueren_nur_neues_1225.sql` (seulement les nouveaux cas) et `20261224020000_nur_vorschlag_haelt_1225.sql` (un ordre de planification ou de salaire déjà annoncé redevient une question ; suit la clé `planung:nur_einsatzleitung_1225`).
+**Technique** : deux migrations avant l'app. `20261224019700_tueren_nur_neues_1225.sql` (seulement les nouveaux cas) et `20261224020400_nur_vorschlag_haelt_1225.sql` (un ordre de planification ou de salaire déjà annoncé redevient une question ; suit la clé `planung:nur_einsatzleitung_1225`).

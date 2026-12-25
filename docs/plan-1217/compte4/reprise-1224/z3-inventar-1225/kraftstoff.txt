@@ -1,0 +1,153 @@
+# kraftstoff : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	kraftstoff-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	kraftstoff-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	kraftstoff-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	kraftstoff-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	kraftstoff-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	kraftstoff-1440	assistent	Feld: Frage an Josan	
+weg	kraftstoff-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	kraftstoff-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	kraftstoff-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	kraftstoff-390	assistent	Feld: Frage an Josan	
+weg	kraftstoff-1440	bilanz	Spalte: Netto h	
+weg	kraftstoff-1440	bilanz	Knopf: Berechne …	
+weg	kraftstoff-390	bilanz	Knopf: Berechne …	
+weg	kraftstoff-1440	fuel	Knopf: Tankbeleg fehlt + # ›	
+schnitt	kraftstoff-390	fuel	Titel: Kraftstoff	
+weg	kraftstoff-390	fuel	Knopf: Tankbeleg fehlt + # ›	
+schnitt	kraftstoff-390	fuel › Belege & Konten #	Reiter: Postfach	
+schnitt	kraftstoff-390	fuel › Belege & Konten #	Reiter: Ausgabe · Rückgabe	
+schnitt	kraftstoff-390	fuel › Rückzahlungen	Reiter: Anfragen #	
+weg	kraftstoff-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	kraftstoff-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	kraftstoff-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	kraftstoff-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	kraftstoff-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	kraftstoff-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	kraftstoff-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	kraftstoff-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+schnitt	kraftstoff-390	fzliste	Titel: Fuhrpark	
+weg	kraftstoff-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	kraftstoff-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	kraftstoff-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	kraftstoff-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	kraftstoff-390	fzzuord	Titel: Fuhrpark	
+weg	kraftstoff-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	kraftstoff-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	kraftstoff-1440	lage	Titel: Prüft den Kraftstoff und sendet ihn an Lexoffice — die einzi	
+weg	kraftstoff-1440	lage	Knopf: Jetzt öffnen	
+weg	kraftstoff-1440	lage	Titel: Meine Ziele # Abweichungen	
+weg	kraftstoff-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	kraftstoff-1440	lage	Titel: Deine Hebel	
+weg	kraftstoff-1440	lage	Knopf: Tankbeleg prüfen	
+weg	kraftstoff-1440	lage	Knopf: Tankgeld-Anfrage entscheiden	
+weg	kraftstoff-1440	lage	Knopf: Zuordnung freigeben / verwerfen	
+weg	kraftstoff-1440	lage	Knopf: An Lexoffice senden	
+weg	kraftstoff-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	kraftstoff-1440	lage	Titel: Was bei dir liegt	
+weg	kraftstoff-1440	lage	Titel: Deine Schritte nach Profil	
+weg	kraftstoff-1440	lage	Knopf: Abläufe zeigen	
+weg	kraftstoff-1440	lage	Titel: Heute nichts für dich	
+weg	kraftstoff-1440	lage	Titel: Signale #	
+weg	kraftstoff-1440	lage	Titel: Vertretung	
+weg	kraftstoff-1440	lage	Titel: Heute zuerst	
+weg	kraftstoff-1440	lage	Knopf: Kraftstoff-Anfrage offen Offene Kraftstoff-Anfragen #	
+weg	kraftstoff-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	kraftstoff-1440	lage	Titel: Deine Aufgaben	
+weg	kraftstoff-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	kraftstoff-1440	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	kraftstoff-1440	lage	Knopf: Tankbeleg fehlt #	
+weg	kraftstoff-1440	lage	Knopf: Fahrzeug benötigt Beispielhausen Bf · # · +# #	
+weg	kraftstoff-1440	lage	Knopf: TÜV eines Fahrzeugs läuft ab #	
+weg	kraftstoff-1440	lage	Titel: Alle Aufgaben #	
+weg	kraftstoff-1440	lage	Titel: Ablauf-Kontrolle	
+weg	kraftstoff-1440	lage	Titel: Vorausblick	
+weg	kraftstoff-1440	lage	Titel: Deckung je KW	
+weg	kraftstoff-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	kraftstoff-1440	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	kraftstoff-1440	lage	Titel: Machbarkeit und Kraftstoff	
+weg	kraftstoff-1440	lage	Titel: Machbarkeit je KW	
+weg	kraftstoff-1440	lage	Titel: Kraftstoff-Prognose je KW	
+weg	kraftstoff-1440	lage	Titel: Prognose gegen Ist	
+weg	kraftstoff-1440	lage	Titel: Ketten	
+weg	kraftstoff-1440	lage	Knopf: Ketten öffnen	
+weg	kraftstoff-1440	lage	Titel: Fristen, die eine Kette brauchen	
+weg	kraftstoff-1440	lage	Titel: Wartet auf dich	
+weg	kraftstoff-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	kraftstoff-390	lage	Titel: Prüft den Kraftstoff und sendet ihn an Lexoffice — die einzi	
+weg	kraftstoff-390	lage	Knopf: Jetzt öffnen	
+weg	kraftstoff-390	lage	Titel: Meine Ziele # Abweichungen	
+weg	kraftstoff-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	kraftstoff-390	lage	Titel: Deine Hebel	
+weg	kraftstoff-390	lage	Knopf: Tankbeleg prüfen	
+weg	kraftstoff-390	lage	Knopf: Tankgeld-Anfrage entscheiden	
+weg	kraftstoff-390	lage	Knopf: Zuordnung freigeben / verwerfen	
+weg	kraftstoff-390	lage	Knopf: An Lexoffice senden	
+weg	kraftstoff-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	kraftstoff-390	lage	Titel: Was bei dir liegt	
+weg	kraftstoff-390	lage	Titel: Deine Schritte nach Profil	
+weg	kraftstoff-390	lage	Knopf: Abläufe zeigen	
+weg	kraftstoff-390	lage	Titel: Heute nichts für dich	
+weg	kraftstoff-390	lage	Titel: Signale #	
+weg	kraftstoff-390	lage	Titel: Vertretung	
+weg	kraftstoff-390	lage	Titel: Heute zuerst	
+weg	kraftstoff-390	lage	Knopf: Kraftstoff-Anfrage offen Offene Kraftstoff-Anfragen #	
+weg	kraftstoff-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	kraftstoff-390	lage	Titel: Deine Aufgaben	
+weg	kraftstoff-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	kraftstoff-390	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	kraftstoff-390	lage	Knopf: Tankbeleg fehlt #	
+weg	kraftstoff-390	lage	Knopf: Fahrzeug benötigt Beispielhausen Bf · # · +# #	
+weg	kraftstoff-390	lage	Knopf: TÜV eines Fahrzeugs läuft ab #	
+weg	kraftstoff-390	lage	Titel: Alle Aufgaben #	
+weg	kraftstoff-390	lage	Titel: Ablauf-Kontrolle	
+weg	kraftstoff-390	lage	Titel: Vorausblick	
+weg	kraftstoff-390	lage	Titel: Deckung je KW	
+weg	kraftstoff-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	kraftstoff-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	kraftstoff-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	kraftstoff-390	lage	Titel: Machbarkeit je KW	
+weg	kraftstoff-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	kraftstoff-390	lage	Titel: Prognose gegen Ist	
+weg	kraftstoff-390	lage	Titel: Ketten	
+weg	kraftstoff-390	lage	Knopf: Ketten öffnen	
+weg	kraftstoff-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	kraftstoff-390	lage	Titel: Wartet auf dich	
+weg	kraftstoff-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	kraftstoff-1440	monat	Spalte: Netto h	
+weg	kraftstoff-1440	monat	Spalte: Ist h	
+weg	kraftstoff-390	monat	Spalte: Netto h	
+weg	kraftstoff-390	monat	Spalte: Ist h	
+weg	kraftstoff-1440	plan	Feld: Frage an Josan	
+weg	kraftstoff-1440	plan	Knopf: # × Pflichtnachweis	
+weg	kraftstoff-1440	plan	Knopf: Matrix füllen	
+weg	kraftstoff-1440	plan	Knopf: Mo., #. # Konflikte	
+weg	kraftstoff-1440	plan	Knopf: Mi., #. # Konflikte	
+weg	kraftstoff-1440	plan	Knopf: Fr., #. # Konflikte # Posten offen	
+weg	kraftstoff-1440	plan	Knopf: Sa., #. # Konflikte	
+weg	kraftstoff-1440	plan	Knopf: So., #. # Konflikte	
+weg	kraftstoff-1440	plan	Knopf: # Schichten unvollständig	
+weg	kraftstoff-1440	plan	Knopf: #-# SA Enno Sandmark SI Alba Testmann SI	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN	
+weg	kraftstoff-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden	
+weg	kraftstoff-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	kraftstoff-390	plan	Titel: Disposition	
+weg	kraftstoff-390	plan	Titel: Frage an Josan ›	
+weg	kraftstoff-390	plan	Knopf: # Schichten unvollständig	
+weg	kraftstoff-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	kraftstoff-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	kraftstoff-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	kraftstoff-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	kraftstoff-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	kraftstoff-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	kraftstoff-390	quartal	Titel: Disposition	
+weg	kraftstoff-1440	showroom	Knopf: Schwarzes Brett # Geschäftsführung: Aushang: Wichtig	
+weg	kraftstoff-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	kraftstoff-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
