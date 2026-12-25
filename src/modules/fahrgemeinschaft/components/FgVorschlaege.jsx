@@ -184,7 +184,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const folge = folgeFuer("fg_nein", { v }, tt("Ablehnen")), a = await frage({ folgen: folge, gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
+    const folge = folgeFuer("fg_nein", { v }, tt("Ablehnen")), a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"), folgen: folge,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok) return;
     const grund = a.text;

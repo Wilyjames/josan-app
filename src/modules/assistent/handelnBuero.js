@@ -88,7 +88,9 @@ async function lnLesen(o) {
   const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
   const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : []; if (liegt) offen.push(liegt === 1 ? "Eine Baustelle ist nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung." : `${liegt} Baustellen sind nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung.`);
+  const frist = /\b(?:abgabe\s+)?(bis\s+(?:zum\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.)[^,.]*)/iu.exec(o.satz); if (frist) offen.push(`Die Frist (${txt(frist[1])}) steht nicht in der Anforderung. Sag sie den Leuten bitte dazu.`);   // S2 25.12
   if (!nur.length) return { halt: offen.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
+  const frist = /\b(?:abgabe\s+)?(bis\s+(?:zum\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.)[^,.]*)/iu.exec(o.satz); if (frist) offen.push(`Die Frist (${txt(frist[1])}) steht nicht in der Anforderung. Sag sie den Leuten bitte dazu.`);   // S2 25.12
   return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}${(b.fehlt || []).length ? `; fehlt: ${b.fehlt.map((x) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`).join(", ")}` : ""}`])],
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur.map(({ fehlt: _f, ...b }) => b) }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
@@ -126,8 +128,14 @@ async function aufgabeLesen(o0) {
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
 /** « Verschieb das auf Freitag » : nur wenn « das » bekannt ist (lib/assistent/dasBezug1224.js). */
 const FRIST_DAS = new RegExp(`^(?:bitte\\s+)?(?:versch(?:ieb|ieben)|verleg|vertag)\\S*\\s+(?:das|es|sie|die|diese\\s+aufgabe|die\\s+aufgabe)\\s+(?:bitte\\s+)?auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
+/** « Verschieb eine Aufgabe » : erst welche, dann auf welchen Tag (A5 25.12, voll1224/aufgabeWahl1225.js). */
+async function fristWahl(o) {
+  const n = /^(?:bitte\s+)?versch(?:ieb|ieben)\S*\s+(?:die\s+|eine\s+)?aufgabe(?:\s+(\S.*?))?[\s.!]*$/iu.exec(o.satz); if (!n) return null; const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return null; const ich = o.kontext.drole, { istEndzustand } = await import("../koordination/logic.js"), { aufgabeWahl, aufgabeTag, aufgabeFremd } = await import("./voll1224/aufgabeWahl1225.js");
+  const wort = klein(txt(n[1]).replace(/["„“”»«]/gu, "")), l = todos.filter((t) => t && !istEndzustand(t) && (t.zugewiesenVon ? t.zugewiesenVon === ich : t.besitzerRolle === ich)), da = wort ? l.filter((t) => klein(t.titel).includes(wort)) : l, genau = da.filter((t) => klein(t.titel) === wort), eins = genau.length === 1 ? genau : da;
+  const weiter = wort && eins.length === 1 ? aufgabeTag(eins[0].titel, eins[0].deadline ? berlinTag(new Date(eins[0].deadline)) : null, o.jetzt) : wort && !eins.length ? null : l.length ? aufgabeWahl(eins.map((t) => t.titel), "verschieben") : aufgabeFremd(); return weiter ? { halt: "Welche Aufgabe, und auf welchen Tag?", zeilen: [], weiter } : null;
+}
 async function fristLesen(o) {
-  const m = FRIST.exec(o.satz); if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
+  const m = FRIST.exec(o.satz); if (!m) { const w = await fristWahl(o); if (w) return w; } if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
   const wort = klein(m[1].replace(/["„“”»«]/gu, "")); const bis = tagLesen(m[2], o.jetzt); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
   const todos = await o.lesen.todos(o.kontext.drole); if (!todos) return { halt: "Die Aufgaben sind nicht gelesen. Es wird nichts geändert." };
   const ich = o.kontext.drole; const { istEndzustand } = await import("../koordination/logic.js");

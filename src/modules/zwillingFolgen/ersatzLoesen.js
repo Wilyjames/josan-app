@@ -111,7 +111,7 @@ const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === t
 /** Jusqu'à quand ce chemin reste possible, d'après ce que l'app sait : la première Schicht, le lit, la voiture. */
 const fristVon = (g, begleit, jetzt) => fristAus([...g.schichten.map((s) => ({ am: Number(s.von) > 0 ? new Date(Number(s.von) * 60000).toISOString() : "", warum: `danach hat die Schicht${s.bau ? ` ${s.bau}` : ""} schon begonnen` })), ...L(begleit).filter((x) => !x.nurAufgabe && x.frist).map((x) => ({ am: momentVon(x.frist.tag, x.frist.zeit), warum: x.frist.warum }))], new Date(jetzt));
 
-const MERK_MS = 5 * 60000, WISSEN = new Map();
+const DINGE = new Set(["fahrzeug", "fahrt", "unterkunft", "material"]), MERK_MS = 5 * 60000, WISSEN = new Map();
 export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folgenVergessen(); };
 /**
  * Les solutions pour les choses montrées. Une seule chose : jusqu'à trois chemins, chacun avec ses personnes. Plusieurs : une recherche commune, personne n'est promis deux fois.
@@ -160,8 +160,10 @@ async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahr
   const wegeVon = (e) => L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: mitDa({ ...g, faelltAus }, alle), danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
   const eintragen = (e, l, mehr = []) => {
     const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), wege = wegeVon(e);
+    // Fällt nur das Fahrzeug, das Haus oder das Material aus, fehlt dort niemand : das ist die Ursache mit ihren eigenen Knöpfen (Z4, 25.12. : nach dem Druck stand « Hier fehlt noch jemand », und alle waren da)
+    const nurDing = new Set(L(e.r.woche).filter((x) => L(x.gruende).length && x.gruende.every((g) => DINGE.has(g.bedingung))).map((x) => x.schichtId));
     for (const d of l) {
-      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Map(), aus = [];
+      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0 && !nurDing.has(id)), gesehen = new Map(), aus = [];
       if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person && ohne(d) === KEINE_SCHICHT ? SCHON : ohne(d) }; continue; }
       if (eigen.some((id) => !offen.has(id)) && !fehlt.length) { je[d.id] = { wege: [], grund: UNGERECHNET }; continue; }
       if (!fehlt.length) { je[d.id] = { wege: [], grund: mehr.length ? NUR_MITTEL : SCHON }; continue; }   // zweiter Durchgang : ohne Fahrzeug und Bett fehlt nichts, also ist jede Person da
@@ -171,9 +173,11 @@ async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahr
     }
   };
   // Clé du dossier : le moteur tient pour possible une fonction sans titre lu ; qui n'a NI la fonction NI un titre n'est pas proposé (même règle que la Machbarkeit). Il est retiré de ce jour et le moteur cherche la suite.
-  const ohneFn = mehrere ? await funktionLeser(stand, leute, standVon) : null, unpassend = (g) => L(g.schichten).flatMap((s) => L(s.personen).filter((p) => p.funktion && ohneFn(funktionsCode(p.funktion) || txt(p.funktion).split(" ")[0], tagVon(s.id))({ maId: p.id, name: p.name })).map((p) => ({ art: "ausfall", personId: p.id || `name:${p.name}`, von: tagVon(s.id), bis: tagVon(s.id) })));
+  const ohneFn = mehrere ? await funktionLeser(stand, leute, standVon) : null, // Der Motor zählt jemanden, dessen Nachweis dort nicht gilt, als frei ; im Wochenplan steht er an dem Tag trotzdem, und die Hand setzt niemanden zweimal am selben Tag ein (Z4, 25.12. : versprochen 4, gesetzt 3).
+    imPlan = kommendeSchichten(stand.weeks, jetzt, { laufende: true }), steht = (s, p) => imPlan.some((x) => x.id !== s.id && x.iso === tagVon(s.id) && x.leute.some((y) => (p.id && y.maId ? txt(y.maId) === txt(p.id) : gleicherName(y.name, p.name)))),
+    unpassend = (g) => L(g.schichten).flatMap((s) => L(s.personen).filter((p) => steht(s, p) || (!!ohneFn && p.funktion && ohneFn(funktionsCode(p.funktion) || txt(p.funktion).split(" ")[0], tagVon(s.id))({ maId: p.id, name: p.name }))).map((p) => ({ art: "ausfall", personId: p.id || `name:${p.name}`, von: tagVon(s.id), bis: tagVon(s.id) })));
   const sauber = async (st, ids) => { for (let i = 0; ; i += 1) {
-    const e = await suchen(st, ids); if (!ohneFn || !e.r || e.r.gelesen !== true) return e;
+    const e = await suchen(st, ids); if (!e.r || e.r.gelesen !== true) return e;
     const neu = wegeVon(e).flatMap((w) => unpassend(w.g)); if (!neu.length) return e; if (i > 2) return { ...e, r: { ...e.r, optionen: L(e.r.optionen).filter((o) => !wegeVon({ ...e, r: { ...e.r, optionen: [o] } }).some((w) => unpassend(w.g).length)) } };
     for (const x of neu) if (!ev.some((y) => y.personId === x.personId && y.von === x.von)) ev.push(x);
   } };

@@ -214,14 +214,14 @@ export function a5HausTueren() {
       if (bildFg(f) !== vorher) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben: bitte noch einmal fragen.");
       const [r, { fuehrerscheinPruefen }] = await Promise.all([R(), import("../../fahrgemeinschaft/logic.js")]); fuehrerscheinPruefen(fahrer.maId, fuehrerscheine, f.datum);   // sans permis valable, rien ne s'écrit
       const rest = (f.mitfahrer || []).filter((x) => !gleich(x, fahrer)); const danach = alt ? [...rest, alt] : rest; const klein2 = !rest.length;   // deux personnes : la porte « Fahrer wechseln » laisserait l'auto sans Mitfahrer, donc une seule écriture
-      if (klein2) await r.aendern(id, { fahrer: { maId: fahrer.maId || null, name: fahrer.name }, mitfahrer: danach }, wer); else { await r.fahrerWechseln(id, { fahrerId: fahrer.maId, fahrerName: fahrer.name, fuehrerscheine }, GRUND, wer); if (alt) await r.aendern(id, { mitfahrer: danach }, wer); }
+      if (klein2) await r.aendern(id, { fahrer: { maId: fahrer.maId || null, name: fahrer.name }, mitfahrer: danach }, wer); else { await r.fahrerWechseln(id, { fahrerId: fahrer.maId, fahrerName: fahrer.name, fuehrerscheine }, GRUND, wer); if (alt) await r.aendern(id, { mitfahrer: danach }, wer, { altFahrer: alt }); }
       const nach = ((await fgs()) || []).find((x) => x && x.id === id); return { ok: true, neu: true, klein: klein2, alt: alt || f.fahrer || null, altMit: f.mitfahrer || [], nachher: nach ? bildFg(nach) : "" };
     },
     fahrtFahrerSetzenZurueck: async ({ id, ergebnis, von: wer } = {}) => {
       const fuehrerscheine = await scheine(); if (!fuehrerscheine) return nein("nicht_gelesen", "Die Führerscheine sind nicht gelesen. Es wird nichts geändert.");
       if (!ergebnis || !ergebnis.neu || !ergebnis.alt) return nein("nichts", "Hier ist nichts zurückzunehmen."); const l = await fgs(); if (!l) return nein("nicht_gelesen", FG_NICHT); const f = l.find((x) => x && x.id === id);
       if (!f || bildFg(f) !== ergebnis.nachher) return nein("geaendert", "Diese Fahrgemeinschaft wurde inzwischen geändert. Es wird nichts überschrieben."); const r = await R();
-      if (ergebnis.klein) await r.aendern(id, { fahrer: ergebnis.alt, mitfahrer: ergebnis.altMit }, wer); else { await r.aendern(id, { mitfahrer: (f.mitfahrer || []).filter((x) => !gleich(x, ergebnis.alt)) }, wer); await r.fahrerWechseln(id, { fahrerId: ergebnis.alt.maId, fahrerName: ergebnis.alt.name, fuehrerscheine: fuehrerscheine || {} }, "Rücknahme durch Wily", wer); await r.aendern(id, { mitfahrer: ergebnis.altMit }, wer); }
+      if (ergebnis.klein) await r.aendern(id, { fahrer: ergebnis.alt, mitfahrer: ergebnis.altMit }, wer); else { await r.aendern(id, { mitfahrer: (f.mitfahrer || []).filter((x) => !gleich(x, ergebnis.alt)) }, wer, { altFahrer: ergebnis.alt }); await r.fahrerWechseln(id, { fahrerId: ergebnis.alt.maId, fahrerName: ergebnis.alt.name, fuehrerscheine: fuehrerscheine || {} }, "Rücknahme durch Wily", wer); await r.aendern(id, { mitfahrer: ergebnis.altMit }, wer); }
       return { ok: true };
     },
   };
