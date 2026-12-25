@@ -28,13 +28,13 @@ for (const [p, saetze] of je) {
     });
     const hin = async () => { if (!ma) await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); } await s.ruhig(15000, 900); };
     await hin(); const ort = () => new URL(s.page.url()).pathname, daheim = ort();
-    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 1600) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
+    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 1600) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]), alle: [...document.querySelectorAll(`.ja-antwort, ${K}`)].filter((x) => !x.parentElement.closest(`.ja-antwort, ${K}`)).map((x) => t(x)) }; }, KARTE);
     for (const q of saetze) {
-      const z = { p, q }; try {
+      const z = { p, q }; let b, vor2 = 0; try {
         if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();
-        const vor = await bild(), feld = s.page.locator(FELD).first(); rufe = []; await feld.fill(q); await feld.press("Enter"); const t0 = Date.now(); let b;
+        const vor = await bild(); vor2 = vor.alle.length; const feld = s.page.locator(FELD).first(); rufe = []; await feld.fill(q); await feld.press("Enter"); const t0 = Date.now();
         do { await s.page.waitForTimeout(150); b = ort() === daheim ? await bild() : null; }
-        while (b && (b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) || b.kn !== vor.kn && /wird geprüft|Wily liest nach/.test(b.k || "")) && Date.now() - t0 < (KI ? 20000 : 12000));
+        while (b && (b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) || b.kn !== vor.kn && /wird geprüft|Wily liest nach/.test(b.k || "") || b.alle.slice(ma ? 0 : vor2).some((x) => /denkt nach|versteht gerade|wird gelesen …|Wily liest nach|wird geprüft/.test(x))) && Date.now() - t0 < (KI ? 20000 : 12000));
         if (KI && b) { let alt = b, ruhe = 0; while (ruhe < 5 && Date.now() - t0 < 22000) { await s.page.waitForTimeout(200); if (ort() !== daheim) { b = null; break; } b = await bild(); ruhe = b.a === alt.a && b.kn === alt.kn && !/denkt nach/.test(b.a) ? ruhe + 1 : 0; alt = b; } }
         z.ms = Date.now() - t0;
         if (!b) { z.art = "schirm"; z.r = ort(); await s.page.waitForTimeout(600); z.r = ort(); }
@@ -42,6 +42,7 @@ for (const [p, saetze] of je) {
         else if (b.n === vor.n && b.a === vor.a) { z.art = "nichts"; z.r = await s.page.evaluate(() => (document.querySelector('[data-anker="assistent.faden"], .ja-faden') || document.body).innerText.replace(/\s+/g, " ").slice(-400)); }
         else { z.art = "antwort"; z.r = b.a; }
       } catch (e) { z.art = "fehler"; z.r = String(e && e.message).slice(0, 200); }
+      if (b && b.alle && b.alle.length > (ma ? 1 : vor2 + 1)) z.r = b.alle.slice(ma ? 0 : vor2).join(" ⏎ DANN: ");   // zwei Bitten : zwei Antworten
       if (rufe.length) z.ki = rufe; bericht.push(z); fs.writeFileSync(aus, JSON.stringify(bericht));
     }
     z_schreiben(s, p);

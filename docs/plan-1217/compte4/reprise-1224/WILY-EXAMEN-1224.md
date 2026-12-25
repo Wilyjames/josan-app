@@ -485,7 +485,7 @@ Clé `josan:namen_1224` allumée. Notes : quatre lecteurs sans le code ; Z0 en a
 
 D'abord : `wily-fehler/passage3-train43/CARTES-DANGEREUSES.md` (35). Ensuite les listes S1, S2, S5, A5, MA-1, MA-3 du même dossier. Ces phrases ne sont plus secrètes.
 
-## 25.12.2026, 05:25 · Mesure neuve sur la tête du train 45 (dd1cd2701d7), 160 phrases jamais montrées, sans IA
+## 25.12.2026, 05:17 · Mesure neuve sur la tête du train 45 (dd1cd2701d7), 160 phrases jamais montrées, sans IA
 
 | | justes | bonne question en retour | juste refus (droit) | honnête « rien fait » | pas compris | faux |
 |---|---|---|---|---|---|---|
@@ -498,5 +498,19 @@ Cartes ou boutons dont le « Ja » aurait fait autre chose : 2 sur 160 (passage 
 Les 40 de MA-1 (questions et congés) : 11 justes, 2 « Meinst du … » avec la bonne question, 2 justes refus, 13 faux, 12 pas compris.
 
 Les causes les plus fréquentes : ① le bon sujet mais pas la donnée demandée (vue d'ensemble, autre mois, autre chantier) ; ② un ordre que Wily ne sait pas faire ou ne remplit pas (57 des 80 ordres) ; ③ des mots de dialecte ou de tous les jours pas compris (« kaschta zwoi », « lappa », « offene posten », « geschdern » pris pour un nom) ; ④ deux demandes dans une phrase, la deuxième se perd sans le dire (3 justes sur 33) ; ⑤ question et ordre confondus.
-Listes : wily-fehler/neu160-train45.md, wily-fehler/neu40-ma1-train45.md.
+Liste des 40 de MA-1 : wily-fehler/neu40-ma1-train45.md. La liste des 160 est retirée du bus : elles servent d'examen (COORD). Elle y est restée environ deux heures ; MA-1 en a vu les neuf premières.
 Réglages : mêmes clés que le passage 3 ; `josan:motor_namen_1225` et `ma:klare_worte_1225`, allumées en production, étaient éteintes ici. Pas testé : IA allumée, vrai téléphone, vrai micro.
+
+## 25.12.2026, 05:45 · Les 960 phrases connues du passage 3, rejouées sur le train 45, sans IA
+
+| | justes | bonne question en retour | juste refus (droit) | honnête « rien fait » | pas compris | faux |
+|---|---|---|---|---|---|---|
+| 960 en tout | **422 (44 %)** | 62 | 36 | 143 | 48 | 249 (26 %) |
+| avant (train 43) | 209 (22 %) | 37 | 14 | 119 | 204 | 377 (39 %) |
+| 433 questions | 230 | 9 | 13 | 0 | 35 | 146 |
+| 447 ordres | 124 | 53 | 23 | 140 | 12 | 95 |
+| 80 hors du domaine | 68 | 0 | 0 | 3 | 1 | 8 |
+
+Les plus hauts : Mitarbeiter 44 sur 60, Verwaltung 40, Fuhrpark 39, Geschäftsführung 33. Les plus bas : Statistiker 16, LN-Management 17, Lohn 18, Fahrgemeinschaft 18.
+**Ce chiffre flatte** : les fenêtres avaient ces phrases sous les yeux. Sur des phrases neuves, le même code fait 23 %. L'écart entre 44 et 23, c'est ce que rapportent des listes de phrases ; c'est la raison du lecteur entraîné de MA-1.
+Matière pour lui : `wily-training-760.jsonl` (760 des 960, avec le sens voulu, la note et la réponse de Wily). 200 tirées au sort restent chez Z0.
