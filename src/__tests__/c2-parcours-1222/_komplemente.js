@@ -1104,7 +1104,7 @@ const EIN_EURO_APP = Object.freeze([
   // Z2 (25.12.2026, Chef : « changer les dates ») : Woche und Monat wirken in jedem Reiter von Finanzen ; die Cockpits sagen, welche Woche sie zeigen (statistik/kopfZeit1225.js)
   ["import FinanzenZeit from \"../modules/statistik/components/FinanzenZeit.jsx\"; import { kopfFinanzen } from \"../modules/statistik/kopfZeit1225.js\"; import KopfWocheFilter from \"../modules/kraftstoff/components/KopfWocheFilter.jsx\"; import KopfWocheSatz from \"../modules/kraftstoff/components/KopfWocheSatz.jsx\"; ", ""],
   ["const kopfF=kopfFinanzen({mode,selM,montag:zrK.montag,titel:label,gehoert:(a)=>ausP.some(x=>x.id===a.id)});", ""],
-  ["<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>", ""],
+  ["{mode===\"monat\"&&<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>}", ""],
   ["mk===(mode===\"monat\"?selM:zrK.montag.slice(0,7))?\"lm-row\"", "mk===selM?\"lm-row\""],
   ["<KopfWocheFilter kopf={kopfF} liste={F.ausgaben}>{(sicht)=>sicht.slice().sort(", "F.ausgaben.slice().sort("],
   ["          </div>))}</KopfWocheFilter>\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}", "          </div>))\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}"],

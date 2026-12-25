@@ -2,10 +2,10 @@
 //  DER ZWILLING LÖST · UNTERKUNFT, FAHRT, ADRESSE, DIE TÜREN (JUMEAU-2, 25.12.2026) — jede liest frisch, rechnet wie der Bildschirm « Bedarf » und geht durch die Tür, die Wily schon hat (haus-unterkunft.js, haus-fahrten.js, personalAkte.js).
 //  Ein Bett, das heute beginnt, geht am selben Tag noch zurück (keine Nacht vergangen) ; hat es früher begonnen, steht dort « Ist ausgezogen », kein Rückgängig.
 // ============================================================
-import { berlinTag, dayDate } from "../../dates.js"; import { clean, slug } from "../../format.js";
+import { berlinTag, berlinTagPlus, dayDate } from "../../dates.js"; import { clean, slug } from "../../format.js";
 import { wohnDing } from "./u-wohnen-fahrt.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
-const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = clean, gleich = (a, b) => !!txt(a) && slug(txt(a)) === slug(txt(b)), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", RUECK = "Im Zwilling zurückgenommen";
+const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = clean, gleich = (a, b) => !!txt(a) && slug(txt(a)) === slug(txt(b)), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", RUECK = "Im Zwilling zurückgenommen", STATT = "Im Zwilling neu entschieden: fährt täglich";
 const UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KEIN_BEDARF = "Hier braucht nach Plan und Adresse niemand mehr ein Bett.";
 
 /** Was die Türen lesen und schreiben (Bänke : eigene, nie die echte Datenbank). */
@@ -17,7 +17,7 @@ export const WF_HAUS = {
     return { weeks: L(weeks), haeuser, sd, leute: baustellenPersonal(sd.mitarbeiter), regeln, zuordnungen: L(zuordnungen) };
   },
   async haeuser() { return (await import("../../../modules/assistent/voll1224/haus-unterkunft.js")).UK_LESEN.unterkuenfte(); },
-  async tueren() { const [{ hausTueren }, { HAUS_WIDERRUF }, { akteTueren }] = await Promise.all([import("../../../modules/assistent/voll1224/haus.js"), import("../../assistent/widerruf1224/haus.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { tueren: { ...hausTueren({}), ...akteTueren(), ...EIGEN }, zurueck: { ...Object.fromEntries(Object.entries(HAUS_WIDERRUF).map(([k, v]) => [k, v.porte])), wfFaehrt: "wfFaehrtZurueck" } }; },
+  async tueren() { const [{ hausTueren }, { HAUS_WIDERRUF }, { akteTueren }] = await Promise.all([import("../../../modules/assistent/voll1224/haus.js"), import("../../assistent/widerruf1224/haus.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { tueren: { ...hausTueren({}), ...akteTueren(), ...EIGEN }, zurueck: { ...Object.fromEntries(Object.entries(HAUS_WIDERRUF).map(([k, v]) => [k, v.porte])), wfFaehrt: "wfFaehrtZurueck", wfFaehrtStatt: "wfFaehrtStattZurueck" } }; },
   async adresse(tuer, a, wer) { return (await import("./u-stamm-tueren.js")).TUEREN[tuer](a, wer); },
   async entscheidung() { return (await import("../../../modules/unterkunft/repository.js")).unterkunftEntscheidungRepository; },
   async fahrtWelt() { return (await import("../../../modules/assistent/voll1224/haus-fahrten.js")).FG_LESEN.fahrtWelt(); },
@@ -25,7 +25,13 @@ export const WF_HAUS = {
 };
 const EIGEN = {
   wfFaehrt: async ({ daten, von }) => { const e = await (await WF_HAUS.entscheidung()).entscheidungFesthalten({ ...daten, entschiedenVon: von }, von); return { ok: true, id: e && e.id }; },
-  wfFaehrtZurueck: async ({ ergebnis, von }) => { await (await WF_HAUS.entscheidung()).entscheidungZuruecknehmen({ id: ergebnis.id, grund: RUECK, akteur: von }); return { ok: true }; }
+  wfFaehrtZurueck: async ({ ergebnis, von }) => { await (await WF_HAUS.entscheidung()).entscheidungZuruecknehmen({ id: ergebnis.id, grund: RUECK, akteur: von }); return { ok: true }; },
+  /** « Fährt täglich » statt einer Entscheidung, die schon da ist : erst die alte zurücknehmen, dann die neue ; geht die neue nicht, steht die alte wieder da. */
+  wfFaehrtStatt: async ({ daten, alt, von }) => {
+    const R = await WF_HAUS.entscheidung(); await R.entscheidungZuruecknehmen({ id: alt.id, grund: STATT, akteur: von });
+    try { const e = await R.entscheidungFesthalten({ ...daten, entschiedenVon: von }, von); return { ok: true, id: e && e.id }; } catch (e) { await R.entscheidungFesthalten(alt, von).catch(() => { throw new Error(`${wort(e)} Die alte Entscheidung ist zurückgenommen: Sieh bitte in der Unterkunft nach.`); }); throw e; }
+  },
+  wfFaehrtStattZurueck: async ({ alt, ergebnis, von }) => { const R = await WF_HAUS.entscheidung(); await R.entscheidungZuruecknehmen({ id: ergebnis.id, grund: RUECK, akteur: von }); await R.entscheidungFesthalten(alt, von); return { ok: true }; },
 };
 const rechte = (wer) => ({ profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name });
 /** `schritte` : [{ ding, porte, args, wer?, fest? }] nacheinander ; ein Nein hält die anderen nicht auf. */
@@ -40,10 +46,25 @@ async function gehen(schritte, nicht, wer, text, mehr = {}) {
 }
 
 // ---------- ein Bett ----------
+/** « unterkunft:<Kennung> » ist eine Entscheidung mit ihrer Person, ihrer Baustelle und ihren Tagen : genau darum geht es, nicht um die nächste Woche dieser Person. */
+async function ausEntscheidung(ids, haeuser) {
+  const mein = ids.filter((id) => /^unterkunft:./u.test(txt(id))), je = new Map(); if (!mein.length) return je;
+  const l = await (await WF_HAUS.entscheidung()).liste(); if (!Array.isArray(l)) return null; const { bettDeckt } = await import("../../../modules/planspielFassung/direkt/faelle/bettDeckt.js");
+  for (const id of mein) {
+    const e0 = l.find((x) => x && `unterkunft:${txt(x.id)}` === txt(id)); if (!e0) continue;
+    //  zurückgenommen und neu entschieden : es gilt, was jetzt für dieselbe Person, Baustelle und denselben Beginn steht (die Stadt nennt bis zum nächsten Lesen die alte Nummer)
+    const e = e0.zurueckgenommen ? l.find((x) => x && !x.zurueckgenommen && gleich(x.baustelle, e0.baustelle) && txt(x.von).slice(0, 10) === txt(e0.von).slice(0, 10) && (txt(x.mitarbeiterId) || txt(x.mitarbeiterName)) === (txt(e0.mitarbeiterId) || txt(e0.mitarbeiterName))) || e0 : e0;
+    const von = txt(e.von).slice(0, 10), bis = txt(e.bis).slice(0, 10), zeit = { ma: txt(e.mitarbeiterId), name: txt(e.mitarbeiterName), von, bis };
+    if (e.zurueckgenommen || txt(e.wahl) === "fahrt" || !von || bettDeckt(haeuser, zeit)) { je.set(id, []); continue; }
+    const tage = [von]; while (tage.length < 62 && tage.at(-1) < bis) tage.push(berlinTagPlus(tage.at(-1), 1));
+    je.set(id, [{ id: txt(id), maId: zeit.ma, name: zeit.name, baustelle: txt(e.baustelle), baustellenAdresse: "", von, bis, tage, naechte: tage.length, kw: von, entscheidung: e }]);
+  } return je;
+}
 /** Wer hinter einem Ding noch ein Bett braucht : die nächste Woche, in der es fehlt ; dieselbe Rechnung wie der Bildschirm. */
 async function bedarfe(ids, W, namen = {}) {
-  const { neueAnfragen } = await import("../../../modules/unterkunft/ukBedarf.js"), alle = neueAnfragen({ weeks: W.weeks, unterkuenfte: W.haeuser, mitarbeiter: W.leute, baustellenAdr: W.sd.baustellenAdr || {}, regeln: W.regeln, wochen: 4 }), je = new Map(), vergeben = new Set();
+  const { neueAnfragen } = await import("../../../modules/unterkunft/ukBedarf.js"), alle = neueAnfragen({ weeks: W.weeks, unterkuenfte: W.haeuser, mitarbeiter: W.leute, baustellenAdr: W.sd.baustellenAdr || {}, regeln: W.regeln, wochen: 4 }), je = new Map(), vergeben = new Set(), fest = await ausEntscheidung(L(ids), W.haeuser); if (!fest) throw new Error(UNGELESEN);
   for (const id of ids) {
+    if (fest.has(id)) { je.set(id, fest.get(id)); continue; }
     const x = wohnDing({ id, name: namen[id] }) || {}, l = alle.filter((p) => (x.ma ? txt(p.maId) === x.ma || gleich(p.name, x.ma) : true) && (x.ort ? gleich(p.baustelle, x.ort) : true) && (x.name ? gleich(p.name, x.name) : true) && (x.ma || x.ort || x.name)), kw = l.map((p) => p.kw).sort()[0];
     je.set(id, l.filter((p) => p.kw === kw).filter((p) => { const k = `${p.id}|${p.kw}`; if (vergeben.has(k)) return false; vergeben.add(k); return true; }));
   } return je;
@@ -53,11 +74,11 @@ async function wohnBedarf({ dinge: ids, namen }) {
   const W = await WF_HAUS.welt(); if (!W) return null; const R = await WF_HAUS.entscheidung(), E = R && R.liste ? L(await R.liste()).filter((e) => e && !e.zurueckgenommen && !e.ruecknahmeAm && txt(e.wahl) === "fahrt") : [];   // « fährt täglich » ist entschieden, auch ohne Bett
   const je = await bedarfe(ids, W, namen); for (const [id, l] of je) je.set(id, l.filter((p) => !E.some((e) => txt(e.mitarbeiterId) === txt(p.maId) && gleich(e.baustelle, p.baustelle) && txt(e.von) <= (txt(p.bis) || "9999") && txt(p.von) <= (txt(e.bis) || "9999")))); return je;
 }
-const offeneIds = async (ids, namen) => { const W = await WF_HAUS.welt(); if (!W) return null; const je = await bedarfe(ids, W, namen); return ids.filter((id) => je.get(id).length); };
+const offeneIds = async (ids, namen) => { const je = await wohnBedarf({ dinge: ids, namen }).catch(() => null); if (!je) return null; return ids.filter((id) => je.get(id).length); };
 /** Nach dem Druck (beweis-leser.js) : wer hat hier noch kein Bett ? → Map(id → LAGE), oder null : nicht gelesen. */
 export async function bettLage(dinge) {
-  const W = await WF_HAUS.welt(); if (!W) return null; const aus = new Map();
-  for (const d of L(dinge)) { const l = [...(await bedarfe([d.id], W, { [d.id]: txt(d.name) })).values()].flat(), n = [...new Set(l.map((p) => p.name))]; aus.set(d.id, n.length ? { offen: true, grund: n.length < 4 ? `${n.join(", ")} ${n.length === 1 ? "hat" : "haben"} noch kein Bett.` : `${n.length} Personen haben noch kein Bett.` } : { offen: false, eingetragen: true }); }
+  const aus = new Map();
+  for (const d of L(dinge)) { const q = await wohnBedarf({ dinge: [d.id], namen: { [d.id]: txt(d.name) } }); if (!q) return null; const l = [...q.values()].flat(), n = [...new Set(l.map((p) => p.name))]; aus.set(d.id, n.length ? { offen: true, grund: n.length < 4 ? `${n.join(", ")} ${n.length === 1 ? "hat" : "haben"} noch kein Bett.` : `${n.length} Personen haben noch kein Bett.` } : { offen: false, eingetragen: true }); }
   return aus;
 }
 async function haeuserWahl({ dinge, namen }) {
@@ -80,8 +101,9 @@ async function bettBuchen({ dinge, namen, eingabe }, wer) {
   return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person wohnt", "Personen wohnen")} in ${txt(haus.name)}`, { hinweis: [ohne.size ? `Noch ohne Bett: ${[...ohne].slice(0, 4).join(", ")}${ohne.size > 4 ? ` und ${ohne.size - 4} weitere` : ""}.` : "", begonnen ? "Der Aufenthalt hat schon begonnen. Zieht doch niemand ein, trag bitte einen Auszug ein." : ""].filter(Boolean).join(" ") });
 }
 async function keinBett({ dinge, namen }, wer) {
-  const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const nicht = [], schritte = [];
-  for (const [id, l] of await bedarfe(L(dinge), W, namen)) { if (!l.length) nicht.push([id, KEIN_BEDARF]); for (const p of l) schritte.push({ ding: id, porte: "wfFaehrt", wer: p.name, args: { daten: { mitarbeiterId: p.maId, mitarbeiterName: p.name, baustelle: p.baustelle, von: p.von, bis: p.bis, naechte: p.naechte, wahl: "fahrt", notiz: "Im Zwilling entschieden: fährt täglich" } } }); }
+  const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const nicht = [], schritte = [], { entscheidungFehler } = await import("../../../modules/unterkunft/entscheidung.js");
+  for (const [id, l] of await bedarfe(L(dinge), W, namen)) { if (!l.length) nicht.push([id, KEIN_BEDARF]); for (const p of l) { const alt = p.entscheidung ? { ...p.entscheidung, entschiedenVon: txt(p.entscheidung.entschiedenVon) || wer.name } : null;
+    schritte.push({ ding: id, porte: alt ? "wfFaehrtStatt" : "wfFaehrt", wer: p.name, fest: !!alt && !!entscheidungFehler(alt), args: { ...(alt ? { alt } : {}), daten: { mitarbeiterId: p.maId, mitarbeiterName: p.name, baustelle: p.baustelle, von: p.von, bis: p.bis, naechte: p.naechte, wahl: "fahrt", notiz: "Im Zwilling entschieden: fährt täglich" } } }); } }
   return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person fährt", "Personen fahren")} täglich`);
 }
 
