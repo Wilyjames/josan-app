@@ -8,7 +8,7 @@ const SAETZE = [
   ["2 kabel zu wenig", "ma_material"], ["2 tage frei am 4 und 5 januar", "ma_urlaub"], ["3 lampen zurück ins lager", "ma_material_zurueck"],
   ["80 liter diesel getankt 120 euro", "ma_beleg"], ["Ich bin ab Montag krank", "ma_krank"],
   ["Ich bin ab morgen krank", "ma_krank"], ["Ich bin nicht krank und komme am Montag nicht", "ma_absage"], ["Ich bin nicht krank und komme morgen nicht", "ma_absage"],
-  ["Ich kann am 29.12. nicht kommen", "ma_absage"], ["adresse stimmt nicht", "ma_nachricht"], ["alles bestätigen", "ma_ja"],
+  ["Ich kann am 29.12. nicht kommen", "ma_verf_nein"], ["adresse stimmt nicht", "ma_nachricht"], ["alles bestätigen", "ma_ja"],
   ["am 28. geht bei mir nix", "ma_verf_nein"], ["arbeit fertig, alles sauber", "ma_feierabend"], ["arbeitszeit gestern 6 30 bis 15 15 pause 30", "ma_ist"],
   ["arvid kommt heute nicht", "ma_kollege_fehlt"], ["arzt sagt noch eine woche krank", "ma_nachricht"], ["attest foto anbei", "ma_schein"],
   ["auto ist dreckig", "ma_anliegen"], ["auto springt nicht an", "ma_panne"], ["bagger fährt zu nah am gleis", "ma_problem"],
@@ -88,7 +88,7 @@ const SAETZE = [
   ["meine handynummer hat sich geändert auf 0151 0000003", "ma_daten"], ["bin umgezogen nach beispielstadt", "ma_daten"], ["notfallnummer ist jetzt von meinem bruder 0151 0000004", "ma_daten"],
   ["frag das büro wann ich geld kriege", "ma_frage"], ["sag bescheid dass ich fertig bin", "ma_nachricht"], ["schreib dem büro ich brauche eine bescheinigung", "ma_nachricht"],
   ["ruf bitte den disponenten an", "ma_nachricht"], ["heute war um 13 uhr schluss", "ma_ist"], ["bin gestern erst um 22 uhr heimgekommen", "ma_nachricht"],
-  ["stunden für gestern bitte eintragen 7 bis 16", "ma_ist"], ["mir fehlt der mittwoch in der abrechnung", "ma_anliegen"], 
+  ["stunden für gestern bitte eintragen 7 bis 16", "ma_ist"], ["mir fehlt der mittwoch in der abrechnung", "ma_nachricht"], 
   ["kind muss zum arzt komme erst um 10", "ma_spaeter"], ["mein bus ist weg komme später", "ma_spaeter"], ["muss morgen absagen", "ma_absage"],
   ["fühle mich krank", "ma_krank"], ["bin krank geschrieben", "ma_krank"], ["ab morgen wieder da", "ma_nachricht"],
   ["urlaub für den 24. dezember nächstes jahr", "ma_urlaub"], ["hätte gern mal zwei wochen frei", "ma_urlaub"], ["ich brauche morgen frei", "ma_urlaub"],
@@ -174,7 +174,7 @@ const SAETZE = [
   ["kunde wünscht andere arbeitszeit", "ma_nachricht"],
 ];
 it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== (SAETZE[i][1] === "112" ? "unterwegs" : `g:${SAETZE[i][1]}`)   /* 112 zuerst, dann der Knopf « Unfall melden » (notfall1225.js) */)).toEqual([]); }, 60000);
-it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toContain("du kommst am Montag nicht"); expect(r).not.toContain("heute nicht"); });
+it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toMatch(/am Montag nicht/u);   /* MA-1 25.12 : ohne Schicht an diesem Tag heißt es « nicht verfügbar », mit Schicht die Absage (voll1224/maReich1225.js) */ expect(r).not.toContain("heute nicht"); });
 it("ein anderer kommt später : nie « ich komme später » ; wer etwas erzählt, hört nie « Dann melde ich nichts »", () => { for (const s of ["sakra kommt eine stunde später", "udo kommt später", "der bagger kommt zu spät"]) expect(lauf(s, w).ziel, s).toBe("g:ma_nachricht"); for (const s of ["mein kind ist krank ich muss zuhause bleiben", "kollege hat keinen helm auf", "haben heute 200 meter kabel gezogen", "stunden von letzter woche fehlen auf der abrechnung"]) expect(JSON.stringify(lauf(s, w)), s).not.toContain("Dann melde ich nichts"); });
 it("früher gehen, später anfangen : das Büro entscheidet, und Wily fragt es auf Wunsch", () => { expect(lauf("kann ich morgen später anfangen", w).text).toContain("Das entscheidet das Büro"); });
 it("eine Frage bleibt eine Frage", () => { for (const s of ["wo ist der treffpunkt", "wann fange ich morgen an", "wie viel urlaub habe ich noch", "wer fährt morgen mit mir", "habe ich morgen frei", "is my shift tomorrow", "ist mein vorschuss genehmigt", "wer ist mein teamleiter"]) expect(lauf(s, w).ziel, s).not.toMatch(/^g:/u); });

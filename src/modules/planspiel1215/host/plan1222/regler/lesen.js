@@ -61,7 +61,7 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
   aus.bekannt = bekannteFristen();
   aus.stufe5An = stufe5An();
   aus.schwellenAn = schwellenAdminAn();
-  aus.bedingungSollAn = bedingungSollAn();
+  aus.bedingungSollAn = bedingungSollAn(); aus.lohnWirktAn = schalterAn("vernetzung:wirkung_lohn_1217") === true;   // sans elle, le serveur refuse le niveau d'un Ablauf de la paie (0A000)
   return aus;
 }
 
