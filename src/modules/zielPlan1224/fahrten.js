@@ -35,14 +35,17 @@ const hausHand = async () => { const [H, P] = await Promise.all([import("../plan
 export async function zusteigen(mit, { hand = hausHand } = {}) {
   try {
     const { H, porten } = await hand(), plan = await H.handPlan(mit.map((x) => x.aktion), { titel: "Mitfahren lassen", porten, accord: false }), erg = await H.handAusfuehren(plan, { ja: true, porten, accord: false }), da = [], ohne = [];
-    mit.forEach((x) => { const s = erg.schritte.find((y) => y.aktion && y.aktion.objekt.id === x.aktion.objekt.id && y.aktion.werte.maId === x.maId), grund = txt(s && s.grund); if (s && (s.stand === H.STAND.erledigt || /fährt schon/.test(grund))) da.push(x); else ohne.push({ name: x.name, tag: x.tag, grund: grund || "Der Schritt ging nicht." }); });
-    return { da, ohne, ergebnis: erg.schritte.some((s) => H.kannZurueck(s)) ? erg : null };
+    mit.forEach((x) => { const s = erg.schritte.find((y) => y.aktion && y.aktion.objekt.id === x.aktion.objekt.id && y.aktion.werte.maId === x.maId), grund = txt(s && s.grund); if (s && ([H.STAND.erledigt, H.STAND.wartet].includes(s.stand) || /fährt schon/.test(grund))) da.push(x); else ohne.push({ name: x.name, tag: x.tag, grund: grund || "Der Schritt ging nicht." }); });
+    return { da, ohne, ergebnis: erg.schritte.some((s) => H.kannZurueck(s) || s.stand === H.STAND.wartet) ? erg : null };
   } catch (e) { console.warn("[ziel] Mitfahren", e); return { da: [], ohne: mit.map((x) => ({ name: x.name, tag: x.tag, grund: "Die Antwort des Servers fehlt. Sieh bitte in der Fahrgemeinschaft nach." })), ergebnis: null }; }
 }
 /** « Rückgängig » : chacun redescend. */
 export async function zusteigenZurueck(ergebnis, { hand = hausHand } = {}) {
   if (!ergebnis) return { ok: true };
-  try { const { H, porten } = await hand(), r = await H.handZurueck(ergebnis, { porten }), s = r.schritte.find((x) => x.stand === H.STAND.erledigt && H.kannZurueck(x)); return s ? { ok: false, text: txt(s.grund) || "Das ließ sich nicht zurücknehmen." } : { ok: true }; } catch (e) { return { ok: false, text: txt(e && e.message) || "Die Antwort des Servers fehlt." }; }
+  try { const { H, porten } = await hand();
+    //  encore dans la file de l'appareil : on ne reprend pas ce que le serveur n'a pas reçu ; la file vide, l'état se relit d'abord
+    if (ergebnis.schritte.some((x) => x.stand === H.STAND.wartet)) { const e = await H.handNachziehen(ergebnis, { porten }); if (!e) return { ok: false, text: "Die Fahrt ist noch nicht gesendet. Versuch es noch einmal, sobald wieder Netz da ist." }; ergebnis = e; }
+    const r = await H.handZurueck(ergebnis, { porten }), s = r.schritte.find((x) => x.stand === H.STAND.erledigt && H.kannZurueck(x)); return s ? { ok: false, text: txt(s.grund) || "Das ließ sich nicht zurücknehmen." } : { ok: true }; } catch (e) { return { ok: false, text: txt(e && e.message) || "Die Antwort des Servers fehlt." }; }
 }
 
 /** L'ordre (lits compris) → le même avec les trajets à proposer, ou la phrase qui dit pourquoi il n'y en a pas. N'écrit rien. */
