@@ -26,6 +26,8 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import {
   FORMAT, kodieren, dekodieren, registreAusText, registreLesen, alsTextKompakt,
 } from "../../../scripts/v10/lauf4/liens-format.mjs";
@@ -34,6 +36,8 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
 const ZIEL = join(RACINE, ZIEL_REL);
 const J = JSON.stringify;
+/** Node ne rend la mémoire d'une copie morte que très tard : la série montait à 6,7 Go et le système tuait ce processus. Ici elle est rendue après chaque copie. */
+setFlagsFromString("--expose-gc"); const rendre = runInNewContext("gc");
 /** 24.12 : le registre déplié fait 640 Mo, plus que la plus longue chaîne de Node. Le même texte, octet pour octet, en morceaux :
  *  chaque clef dans son ordre, puis chaque élément d'une liste. Deux suites de morceaux égales = deux JSON égaux. */
 function* morceaux(r) {
@@ -54,7 +58,7 @@ let text, brut, registre;
 beforeAll(() => {
   text = existsSync(ZIEL) ? readFileSync(ZIEL, "utf8") : null;
   brut = text ? JSON.parse(text) : null;
-  registre = text ? registreAusText(text) : null;
+  registre = text ? registreAusText(text) : null; rendre();
 });
 
 describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", () => {
@@ -102,7 +106,7 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
     ].filter((id) => !ids.has(id));
     expect(inconnus.slice(0, 5)).toEqual([]);
     // forme 1 -> forme 2 -> forme 1 : identique, clefs et ordre compris
-    const forme2 = alsTextKompakt(r);
+    const forme2 = alsTextKompakt(r); rendre();
     // relu par tranches : deux registres dépliés à la fois ne tiennent pas dans la mémoire ordinaire de Node (le processus mourait sans un mot)
     const f2 = JSON.parse(forme2), hors = { ...dekodieren({ ...f2, liens: f2.liens.map((l) => ({ ...l, lecteurs: [] })) }), liens: [] };
     expect(memeJson(hors, { ...r, liens: [] }), "le registre recodé puis relu diffère (hors liens)").toBe(true);
@@ -111,9 +115,12 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
       const relu = dekodieren({ format: f2.format, tables: f2.tables, liens: f2.liens.slice(i, i + 500) });
       expect(memeJson(relu, { liens: r.liens.slice(i, i + 500) }), `le registre recodé puis relu diffère (liens ${i} et suivants)`).toBe(true);
     }
-    // la forme 1 se relit : par tranches de 500 liens, chacune dans le registre entier
+    rendre();
+    // la forme 1 se relit : le reste du registre une fois, les liens par tranches de 500
+    const reste = { ...r, liens: [] };
+    expect(memeJson(registreAusText(J(reste)), reste), "la forme 1 ne se relit plus (hors liens)").toBe(true);
     for (let i = 0; i < r.liens.length; i += 500) {
-      const teil = { ...r, liens: r.liens.slice(i, i + 500) };
+      const teil = { liens: r.liens.slice(i, i + 500) };
       expect(memeJson(registreAusText(J(teil)), teil), `la forme 1 ne se relit plus (liens ${i} et suivants)`).toBe(true);
     }
     // l'écriture est déterministe : recoder le registre posé rend le fichier posé
@@ -129,8 +136,9 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
   });
 
   it("③ bis registreLesen lit le fichier posé et rend la forme de toujours", () => {
+    const n = registre.liens.length; registre = null; rendre();   // dernier usage : une seule copie dépliée (1,4 Go) à la fois
     const r = registreLesen(ZIEL);
-    expect(r.liens.length).toBe(registre.liens.length);
+    expect(r.liens.length).toBe(n);
     expect(Array.isArray(r.liens[0].lecteurs)).toBe(true);
     expect(() => registreLesen(join(RACINE, "docs", "absent-de-ce-depot.json"))).toThrow();
   });
