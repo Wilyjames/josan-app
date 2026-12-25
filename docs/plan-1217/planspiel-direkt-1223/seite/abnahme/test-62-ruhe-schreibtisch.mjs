@@ -22,7 +22,7 @@ const ok = await probe('test-62-ruhe-schreibtisch', null, async T => {
   const neu = await js(ZAEHLE);
   /* Bis 24.12. abends galt „halb so viele“. Seither ist auch die gewohnte Seite ruhiger (248 Wörter), darum eine feste Grenze.
      Knöpfe: ohne die Schilder der Karte (o), denn die ruhige Seite gibt die Karte frei und zeigt dort mehr Orte ; alle zusammen höchstens 116 (24.12., 23 Uhr: 114, gewohnte Seite 112 statt 116, weil ihre Zeitleiste kürzer wurde) */
-  pruefe('weniger Knöpfe und höchstens 135 Wörter beim Öffnen', neu.o < alt.o && neu.k <= 116 && neu.w <= 135 && neu.w < alt.w * .6, `${alt.o} → ${neu.o} Knöpfe, mit Karte ${alt.k} → ${neu.k}, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
+  pruefe('weniger Knöpfe und höchstens 175 Wörter beim Öffnen, die Namen der Gebäude eingeschlossen', neu.o < alt.o && neu.k <= 116 && neu.w <= 175 && neu.w < alt.w * .75, `${alt.o} → ${neu.o} Knöpfe, mit Karte ${alt.k} → ${neu.k}, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
   /* die neun Fragen */
   const worte = await js(() => [...document.querySelectorAll('#motoren .mvn b')].map(b => b.textContent));
   pruefe('neun Motoren mit ihrem Namen, keiner gekürzt', worte.join(' · ') === 'Wochenziel · Machbarkeit · Auswirkungen · Planempfehlung · Ausfallsicherheit · Fristenvorschau · Mehrkosten · Erfahrungswerte · Autopilot-Freigaben' && (await js(() => [...document.querySelectorAll('#motoren .mvn b')].every(b => b.scrollWidth <= b.clientWidth + 1))) && worteAlt.length === 9, worte.join(' · '));
@@ -48,7 +48,7 @@ const ok = await probe('test-62-ruhe-schreibtisch', null, async T => {
   if (f0.alle > 3) { await p.waitForSelector('.ruhe-alle'); await klick('.ruhe-alle'); pruefe('ein Klick zeigt alle Fälle', (await js(() => [...document.querySelectorAll('#tafelR .uebf')].filter(e => e.checkVisibility()).length)) === f0.alle && (await js(() => document.body.dataset.ruhe)) === 'tiefe'); await p.waitForSelector('.ruhe-alle'); await klick('.ruhe-alle'); pruefe('und wieder drei', (await js(() => [...document.querySelectorAll('#tafelR .uebf')].filter(e => e.checkVisibility()).length)) === 3); }
   /* die Namen auf der Stadt */
   const sch = await js(() => { const l = [...document.querySelectorAll('#schilder button.s')], name = e => { const n = e.querySelector('.n'); return !!n && n.checkVisibility(); }; return { n: l.length, namen: l.filter(name).length, ich: l.filter(e => e.matches('.ich')).length, punkteMitNamen: l.filter(e => e.matches('.ruhe-pt,.neb') && name(e)).length }; });
-  pruefe('auf der Stadt stehen wenige Namen, die anderen Orte sind Punkte', sch.namen <= 12 && sch.namen < sch.n && !sch.punkteMitNamen, JSON.stringify(sch));
+  pruefe('auf der Stadt trägt jeder Ort seinen Namen (Chef, 24.12., 23:16)', sch.n > 20 && sch.namen === sch.n, JSON.stringify(sch));
   const pt = await js(() => { const e = document.querySelector('#schilder button.s.neb:not([data-ort^="g"]), #schilder button.s.ruhe-pt:not([data-ort^="g"])'); return e ? e.dataset.ort : ''; });
   if (pt) { await p.hover(`#schilder button.s[data-ort="${pt}"]`, { force: true }); pruefe('beim Zeigen kommt der Name', await js(o => { const n = document.querySelector(`#schilder button.s[data-ort="${o}"] .n`); return !!n && n.checkVisibility(); }, pt)); await pg.mouse.move(700, 860); }
   /* Verlauf : der Kalender ist zu, die Blase nennt den Eintrag */
