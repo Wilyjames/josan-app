@@ -6,7 +6,7 @@
 import { txt, klein, periodeLesen, EIN_TAG, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js";
 
 export const MA4_TUER = Object.freeze({ ABLEHNEN: "maSchichtAblehnen", UNSICHER: "maSchichtNochUnsicher", ABSAGE: "maAbsage", DOCH: "maDochKommen", FAHRT_JA: "maMitfahrtJa", FAHRT_NEIN: "maMitfahrtNein", FAHRT_PROBLEM: "maMitfahrtProblem", TAUSCH_ANTWORT: "maTauschAntwort" });
-const PLAN_FEHLT = { halt: "Dein Plan ist gerade nicht gelesen. Es wird nichts gesendet." };
+const PLAN_FEHLT = { halt: "Dein Plan lädt gerade nicht. Es wird nichts gesendet." };
 export const kahl = (s) => txt(s).replace(/^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+|bitte\s+|(?:ok|okay|so|ja|nein|hallo|hi|moin|sorry|leider|entschuldigung|guten\s+(?:morgen|tag|abend))[\s,.!]+)+/iu, "").replace(/[\s.!]+$/u, "");
 export const nenn = (x) => [anzeigeTag(x.tag), txt(x.e.von) && txt(x.e.bis) ? `${x.e.von}–${x.e.bis}` : txt(x.e.uhrzeit), txt(x.e.baustelle)].filter(Boolean).join(" · ");
 /** Le motif : après « : », derrière « weil / wegen / denn / da », ou la phrase qui suit une virgule. Pas le jour, pas la demande elle-même. */
@@ -28,7 +28,7 @@ const SCHON_AB = "Diese Schicht hast du schon abgelehnt. Kannst du doch, sag: Ic
 // ---- 1. je ne peux pas venir -----------------------------------------------------------------
 /** Encore sans réponse → « Ablehnen » (la Bestätigung). Déjà confirmée, ou plan pas encore envoyé → « Kann nicht » : le mot au bureau et sa cloche. */
 async function absageLesen(o) {
-  const r = await meineKommende(o, { alleImZeitraum: true }); if (r.halt) return r.keine && r.wann ? { halt: `${r.halt} Es gibt nichts abzusagen.` } : r; const { M, liste } = r, st = await standVon(o, liste); if (!st) return { halt: "Deine Bestätigungen sind gerade nicht gelesen. Es wird nichts gesendet." };
+  const r = await meineKommende(o, { alleImZeitraum: true }); if (r.halt) return r.keine && r.wann ? { halt: `${r.halt} Es gibt nichts abzusagen.` } : r; const { M, liste } = r, st = await standVon(o, liste); if (!st) return { halt: "Deine Bestätigungen laden gerade nicht. Es wird nichts gesendet." };
   const offen = liste.filter((x) => st(x) !== "abgelehnt"), zeilen = liste.map((x) => ["Schicht", nenn(x)]); if (!offen.length) return { halt: SCHON_AB, fertig: true, zeilen };
   const grund = grundAus(o.satz); if (!grund) return { halt: `Warum kannst du nicht? Die Einsatzleitung braucht den Grund. Zum Beispiel: Ich kann ${txt((EIN_TAG.exec(kahl(o.satz)) || [])[1]) || "morgen"} nicht kommen, weil ich einen Arzttermin habe`, zeilen: [...zeilen, ["Grund", "fehlt"]] };
   return { zeilen: [...offen.map((x) => ["Schicht", nenn(x)]), ["Grund", grund]], offen: ["Die Einsatzleitung plant dann um."],
@@ -37,7 +37,7 @@ async function absageLesen(o) {
 // ---- 2. je ne sais pas encore ------------------------------------------------------------------
 async function unsicherLesen(o) {
   const r = await meineKommende(o); if (r.halt) return r; const { M, x } = r, zeilen = [["Schicht", nenn(x)], ["Deine Antwort", "Noch unsicher"]]; if (M.frei && !M.frei(x.week)) return { halt: "Der Plan für diesen Tag ist noch nicht an dich gesendet. Sobald er da ist, kannst du antworten.", zeilen };
-  const st = await standVon(o, [x]); if (!st) return { halt: "Deine Bestätigungen sind gerade nicht gelesen. Es wird nichts gesendet." }; const s = st(x); if (s === "pendeln") return { halt: "Das steht schon so im Plan: noch unsicher.", fertig: true, zeilen };
+  const st = await standVon(o, [x]); if (!st) return { halt: "Deine Bestätigungen laden gerade nicht. Es wird nichts gesendet." }; const s = st(x); if (s === "pendeln") return { halt: "Das steht schon so im Plan: noch unsicher.", fertig: true, zeilen };
   if (s === "abgelehnt") return { halt: SCHON_AB, zeilen }; return { zeilen, offen: [...(s === "bestaetigt" ? ["Du hattest diese Schicht schon bestätigt. Danach gilt: noch unsicher."] : []), "Du kannst danach jederzeit bestätigen oder absagen."], schritt: { porte: MA4_TUER.UNSICHER, args: { weekTag: x.week.tag, sid: x.e.id }, text: `„Noch unsicher“ antworten: ${nenn(x)}` } };
 }
 // ---- 3. finalement si --------------------------------------------------------------------------
@@ -49,7 +49,7 @@ export const schichtText = (x) => { const dd = x.week && x.week.monday ? dayDate
 
 // ---- 4. le covoiturage ----------------------------------------------------------------------------
 const fahrtLesen = (art) => async (o) => {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PLAN_FEHLT; const heute = berlinTag(o.jetzt), wann = periodeLesen(kahl(o.satz).replace(/:\s.*$/u, ""), o.jetzt); const l = await o.lesen.maFahrten({ maId: M.maId, name: M.name }); if (!Array.isArray(l)) return { halt: "Deine Mitfahrten sind gerade nicht gelesen. Es wird nichts gesendet." };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PLAN_FEHLT; const heute = berlinTag(o.jetzt), wann = periodeLesen(kahl(o.satz).replace(/:\s.*$/u, ""), o.jetzt); const l = await o.lesen.maFahrten({ maId: M.maId, name: M.name }); if (!Array.isArray(l)) return { halt: "Deine Mitfahrten laden gerade nicht. Es wird nichts gesendet." };
   const da = l.filter((f) => f.datum >= heute && (!wann || (f.datum >= wann.von && f.datum <= wann.bis))), f = da[0]; if (!f && art === "problem" && grundAus(o.satz)) return { zeilen: [["An", "Disposition"], ["Text", `${kahl(o.satz)}.`]], offen: ["Eine gesendete Nachricht lässt sich nicht zurückholen."], schritt: { porte: "maNachricht", args: { text: `${kahl(o.satz)}.`, thema: "problem", ruf: rufNeu() }, text: "Die Nachricht an die Disposition senden" } }; if (!f) return { halt: wann ? `Am ${anzeigeTag(wann.von)} ist keine Fahrgemeinschaft für dich eingetragen.` : "Für dich ist keine kommende Fahrgemeinschaft eingetragen." };
   const zeilen = [["Fahrt", [anzeigeTag(f.datum), f.baustelle].filter(Boolean).join(" · ")], [f.binFahrer ? "Du" : "Fahrer", f.binFahrer ? "fährst" : f.fahrer || "offen"]], args = { fgId: f.id, datum: f.datum, baustelle: f.baustelle };
   if (art === "ja") return f.zugesagt ? { halt: "Das hast du schon bestätigt.", fertig: true, zeilen } : { zeilen: [...zeilen, ["Deine Antwort", "Ich komme mit"]], schritt: { porte: MA4_TUER.FAHRT_JA, args, text: "Die Mitfahrt bestätigen" } };
@@ -61,7 +61,7 @@ const fahrtLesen = (art) => async (o) => {
 
 // ---- 5. le collègue répond à un échange --------------------------------------------------------------
 const tauschAntwortLesen = (ja) => async (o) => {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return { halt: "Dein Profil ist gerade nicht gelesen. Es wird nichts gesendet." }; const l = await o.lesen.maTauschAnMich(M.maId); if (!Array.isArray(l)) return { halt: "Die Tauschanfragen an dich sind gerade nicht gelesen. Es wird nichts gesendet." };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." }; const l = await o.lesen.maTauschAnMich(M.maId); if (!Array.isArray(l)) return { halt: "Die Tauschanfragen an dich laden gerade nicht. Es wird nichts gesendet." };
   if (!l.length) return { halt: "Kein Kollege wartet auf deine Antwort zu einem Tausch." }; const s = klein(o.satz), nach = l.filter((t) => klein(t.von).split(/\s+/u).some((w) => w.length > 2 && s.includes(w))), t = (nach.length ? nach : l).length === 1 ? (nach.length ? nach : l)[0] : null;
   if (!t) return { halt: "Mehrere Kollegen warten auf dich. Nenn bitte den Namen dazu.", zeilen: l.slice(0, 5).map((x) => [x.von, x.schicht]) }; const zeilen = [["Tausch mit", t.von], ["Schicht", t.schicht || "ohne Angabe"], ...(t.grund ? [["Sein Grund", t.grund]] : []), ["Deine Antwort", ja ? "Ja, ich tausche" : "Nein"]]; const grund = ja ? null : grundAus(o.satz);
   if (!ja && !grund) return { halt: "Warum geht es nicht? Zum Beispiel: Ich lehne den Tausch ab, weil ich an dem Tag selbst arbeite", zeilen: [...zeilen, ["Grund", "fehlt"]] };

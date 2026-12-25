@@ -193,6 +193,7 @@ export const LESER = {
   "scripts/planspiel-ville-prognose-1222/vergangenheit.mjs": [1, "nom", "23.12. (h97b) : banc, monde inventé : pose des envois dans la banque locale"],
   "src/modules/planspielFassung/direkt/teile/sakra.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/wirtschaft.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
+  "scripts/zwilling-loest-1224/welt-ursachen.mjs": [1, "nennt", "25.12. (Z1, relu) : banc, monde inventé : la clé dans un commentaire"],
   "scripts/ma-arbeit-1223/welt.mjs": [1, "ganz", "23.12. (MA-1) : banc, monde inventé : pose deux réponses dans la banque locale"],
   "scripts/ma-telefon-1223/welt-ma-gross.mjs": [1, "nom", "24.12. (MA-TELEFON) : banc, monde inventé : la clé dans une liste de noms, un an de données inventées dans la banque locale"],
   "scripts/planspiel-direkt-1223/gleich-zeit.mjs": [1, "filtre", "23.12. (h96c) : banc, monde inventé : recule des dates, parcourt toutes les clés et écarte ^[^_#]+#"],

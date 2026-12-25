@@ -943,7 +943,7 @@ export default function AssistentFrage({
               {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
                   et s'ouvre dans le Planungsassistent, en brouillon. Le geste
                   ne paraît que si l'hôte donne la porte de navigation. */}
-              {!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? (
+              {!x.briefing && tueren && typeof tueren.gehZu === "function" && kontext && kontext.drole && planSatz(x.text).erkannt ? (
                 <div className="ja-gesten" data-anker="assistent.plan-satz">
                   <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.plan-satz-oeffnen"
                     onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>

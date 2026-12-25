@@ -20,12 +20,14 @@ export function dingLesen(id) {
   if ((m = /^(?:ln|schicht):(?:(\d{4}-\d\d-\d\d):)?(\d+)-(\d)$/u.exec(t))) return { art: "tag", montag: m[1] || dieseWoche(), bi: +m[2], d: +m[3] };
   if ((m = /^ln-woche:(?:(\d{4}-\d\d-\d\d):)?(\d+)(?::|$)/u.exec(t))) return { art: "woche", montag: m[1] || dieseWoche(), bi: +m[2] };
   if ((m = /^(lnanfrage|tagesbericht|projekt|ohne-projekt):([\s\S]+)$/u.exec(t))) return { art: m[1], schluessel: m[2] };
+  // die Meldungen des Kompass zum Vertrag (« lv_alarm », « stunden_ohne_lv ») meinen ihr Projekt
+  if ((m = /^(?:[a-z]+:)?kompass:(?:lv_alarm|lv_waechter|stunden_ohne_lv):(?:lv-ursache|lv-alarm|lv-verbrauch|ohne-lv):([^:]+)/u.exec(t))) return { art: "projekt", schluessel: m[1], meldung: true };
   return null;
 }
 const art = (...a) => (d) => { const x = dingLesen(d); return !!x && a.includes(x.art); }, konto = (d) => { const x = dingLesen(d); return !!x && x.art === "tagesbericht" && !/^\d{4}-\d\d-\d\d$/u.test(x.schluessel); };
 const LN = { ursache: "ln", recht: ["ln", "ln_anforderung"], passt: art("tag", "woche", "lnanfrage") }, TB = { ursache: "bericht", recht: null, darf: (wer) => darfTagesberichtStand(wer && wer.drole), passt: konto }, DF = { ursache: "durch", recht: ["durchfuehrung"], passt: art("tag") }, PJ = { ursache: "projekt", recht: ["projekte"] };
 /** Der Satz der Zeile sagt, was dem Projekt fehlt ; ohne Satz gilt jeder Weg. */
-const wegen = (re) => (d) => { const x = dingLesen(d), g = txt(d && d.grund); return !!x && x.art === "projekt" && (!g || re.test(g)); };
+const wegen = (re) => (d) => { const x = dingLesen(d), g = txt(d && d.grund); return !!x && x.art === "projekt" && (x.meldung ? re === MEHR : !g || re.test(g)); };
 const ENDE = /Projektende|außerhalb des Zeitraums/u, WERT = /Vertragswert|Preis/u, STUNDEN = /Stunden im Vertrag/u, MEHR = /mehr als im Vertrag|Nachtrag|% des Vertrag/u, ANGABE = /Zuordnung|Nummer|Zeitraum|Kunde/u;
 const wert = (feld) => ({ porte: NACHWEIS_TUER.WERT, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), feld, wert: txt(eingabe) }) });
 /** Da liegt schon einer : dann hilft keine Erinnerung, sondern ein Urteil. */

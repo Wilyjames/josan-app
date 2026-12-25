@@ -77,7 +77,8 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const alle = migrationsListe();
-  const NACH = ["20261208010200_uk_plan_kreis.sql"];   // 08.12 (M3 · uk-plan-kreis) : redéfinit uk_bedarf_fuehren À PARTIR du corps F1 — joué APRÈS MIG, sinon le « sans 192000 » porterait déjà F1
+  const NACH = ["20261208010200_uk_plan_kreis.sql", ...alle.filter((f) => f >= "20261223648000")];   // 25.12 : 648000 et 653000 se taisent sans le corps de 192000, et les suivantes (005600…) attendent leurs corps : jouées après MIG, dans leur ordre
+  // 08.12 (M3 · uk-plan-kreis) : redéfinit uk_bedarf_fuehren À PARTIR du corps F1 — joué APRÈS MIG, sinon le « sans 192000 » porterait déjà F1
   for (const f of alle) if (f !== MIG && !NACH.includes(f)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);

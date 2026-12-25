@@ -68,6 +68,12 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
     expect(n.ziel).toEqual({ view: "ueberwachung" });
   });
 
+  it("`zugewiesenVon` ist ein NAME : die Glocke geht ans Profil, das sie gab ; wer die eigene zurücknimmt, bekommt keine (25.12.)", async () => {
+    const neu = () => koordinationRepository.todoSpeichern({ besitzerRolle: "unterkunft", titel: "Bett eintragen", quelle: "zugewiesen", zugewiesenVon: "Erfundener Name", gesetztVon: TL, deadline: "2026-09-10" }), da = async (d) => (await glockeDispo(d)).filter((x) => x.typ === "aufgabe_geloescht").length;
+    await koordinationRepository.todoLoeschen((await neu()).id, "Zurückgenommen", { rolle: TL }); expect(await da(TL)).toBe(0); expect(await da("Erfundener Name")).toBe(0);
+    await koordinationRepository.todoLoeschen((await neu()).id, "Nicht nötig"); expect(await da(TL)).toBe(1);
+  });
+
   it("elle NOMME la personne de la session, jamais le porteur ni un role", async () => {
     const t = await delegierte();
     await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");

@@ -107,6 +107,7 @@ NACH_32.push("20261223135000");   // redéfinit dokumente_ablauf_pruefen de 2026
 NACH_32.push("20261220700000");   // v2_pilot_passage : sa politique est posée en Production longtemps après la 3.2, donc hors de la réécriture « (select auth.uid()) » de la 3.2 — après, comme en Production
 NACH_32.push("20261224001400", "20261224001500");   // greffent tagesbericht_team et planspiel_zeit_lesen_1223, dont le corps attendu vient de NACH_32 — après, comme en Production (sinon elles avertissent et ne changent rien)
 NACH_32.push("20261224005000");   // greffe la liste d'edge_drossel_zaehlen (corps de 433740, dans NACH_32) — après, comme en Production
+NACH_32.push("20261224");   // Z1 (25.12.2026) : tout ce qui porte le numéro du 24.12. a été écrit et posé en Production longtemps après la 3.2, sur les corps de NACH_32 — après, dans l'ordre des numéros (005600 : dokumente_ablauf_pruefen de 653000)
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
