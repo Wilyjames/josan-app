@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -286,8 +286,9 @@ function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\b(?:kw|woche
 /** COORD 25.12 : « ⇢g:<Karte> <gesagter Satz> » — der trainierte Leser nennt die Karte, sie liest den gesagten Satz selbst. Kein Umweg über eine Wendung, die eine Regel kennt ; Rechte, Kartenwache und « Ja » bleiben davor. */
 const DIREKT = /^\s*⇢g:(\S+)\s+(\S[\s\S]*)$/u;
 export const direktKennt = (id) => GESTEN.some((x) => x.id === id) || MA_GESTEN.some((x) => x.id === id);
-function direktBefehl(id, gesagt, { welt, kontext, jetzt }) {
-  if (!kontext.drole) return welt && welt.ma ? maBefehl(gesagt, { welt, id }, { STUFE, VERLAUF }) : null;
+function direktBefehl(id0, gesagt, { welt, kontext, jetzt }) {
+  const da = richtigRum(id0, gesagt), id = da !== id0 && direktKennt(da) ? da : id0;   // S5 25.12 : « Rückgabe Schutzbrille » ist nie die Ausgabe (voll1224/gegenteil1225.js)
+  if (!kontext.drole) return welt && welt.ma ? maBefehl(werteKlar(gesagt, { jetzt, welt }), { welt, id }, { STUFE, VERLAUF }) : null;
   const g = GESTEN.find((x) => x.id === id); if (!g) return null; const satz = ohneSchlusspunkt(datumZahlen(werteKlar(schriftdeutsch(gesagt, jetzt), { jetzt, welt }))); let menue = []; try { menue = ansichtenVon(kontext.drole) || []; } catch { /* kein Menü */ }
   return gestenKarte(g, { satz, roh: gesagt, welt, kontext, menue });
 }
