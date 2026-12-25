@@ -203,7 +203,7 @@ async function aufgabe({ dinge: gezeigt, an, art, brief = "", bis = "" }, wer, H
   return { getan: dinge, nicht, ...(mahnung ? { hinweis: "Der fertige Text steht in der Aufgabe. An den Kunden ging noch nichts." } : {}), text: `${selbst ? "In deinen Aufgaben" : `Aufgabe an ${DIENST[an]}`}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
-  const repo = await H.koordination(); try { const s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, UNGELESEN); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
+  const repo = await H.koordination(); try { const s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, UNGELESEN); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole, eigene: true }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
 }
 

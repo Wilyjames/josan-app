@@ -8,6 +8,7 @@ const TEILE = new RegExp(`^(.{8,}?)[?,]?\\s+und\\s+((?:(?:${FRAGT})|alles)(?![\\
 export function zweiFragen(text) {
   const t = String(text == null ? "" : text).replace(/\s+/gu, " ").trim(); if (t.length > 240 || t.startsWith("⇢") || /(?:^|\s)(?:schreib\S*|sag|frag|schick\S*|trag|mach|plan\S*|gib|meld\S*|erinner\S*)(?=\s)/iu.test(t)) return null;
   const m = TEILE.exec(t); if (!m) return null; const [a, b] = [m[1].trim(), m[2].trim()]; if (!(ANFANG.test(a) || INNEN.test(a)) || b.split(" ").length < 3 || /^(?:welche\S*|wie ?viele?|was für(?: ein\S*)?)\s+\S+$/iu.test(a)) return null;   // « Welche Rolle und welche Rechte hat … » : das Tätigkeitswort kommt erst hinten, es ist eine Frage
+  if (/^(?:ist|sind|hat|haben)\s+(?:heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))?\s*(?:noch\s+)?(?:frei|verfügbar|da|Zeit)\S*$/iu.test(b)) return null;   // « Wer kann SAS und ist Dienstag frei? » : dieselbe Person, eine Frage
   const gross = (s) => `${s[0].toUpperCase()}${s.slice(1).replace(/[?.!\s]+$/u, "")}?`; return [gross(a), gross(b)];
 }
 /** « kto… äh wer ist heute da » : der abgebrochene Anfang gehört nicht zum Satz. */

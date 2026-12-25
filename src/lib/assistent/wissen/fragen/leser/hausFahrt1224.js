@@ -3,7 +3,7 @@
 import { hausFahrtFrage } from "../../../gesprochenHausFahrt1224.js";
 import { belegungAm, monatsKostenAm, vertragStorniert, bettenListe } from "../../../../../modules/unterkunft/logic.js";
 import { unterkunftNaechte, SUCHE_KMH } from "../../../../../modules/unterkunft/buchhaltung.js";
-import { fgAlsFahrten, freiePlaetze } from "../../../../../modules/fahrgemeinschaft/logic.js";
+import { freiePlaetze } from "../../../../../modules/fahrgemeinschaft/logic.js"; import { fahrtenAm } from "../../../../../modules/fahrgemeinschaft/fahrtenTag1225.js";
 import { fuehrerscheinStatus } from "../../../../../modules/fuhrpark/logic.js";
 import { planungsDistanz, MATRIX_ART } from "../../../../../modules/einsatzsteuerung/logic.js";
 import { baustellenAdresse } from "../../../../baustellen-adresse.js";
@@ -111,7 +111,7 @@ export const HAUS_FAHRT = {
     titel: "Fahrten geprüft", quelle: "Fahrgemeinschaften, Wochenplan und Fuhrpark", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"], gern: ["plan", "stammdaten", "fuhrpark", "unterkunft", "unterkunftPruefung"],
     leser(x) {
       const w = was(x), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 7), wort: "In den nächsten 7 Tagen" }, tage = []; for (let t = z.von; t <= z.bis && tage.length < 40; t = plusTage(t, 1)) if (t >= x.heute || z.bis < x.heute) tage.push(t);
-      const am = (t) => { const g = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, t), id = (f) => `${txt(f.fahrerId) || klein(f.fahrerName)}|${klein(f.baustelle || f.zielOrt)}|${txt(f.abfahrtZeit)}`, da = new Set(g.map(id)); return [...g, ...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === t && !da.has(id(f)))]; };
+      const am = (t) => fahrtenAm(x.q.fahrtListe.gemeinschaften, x.q.fahrtListe.hand, t, x.heute);
       const F = tage.flatMap((t) => am(t).map((f) => ({ ...f, tag: t }))).filter((f) => istOrt(x, f.baustelle)), nach = (f) => txt(f.baustelle) || txt(f.zielOrt) || "ohne Ziel", wer = (f) => txt(f.fahrerName) || "Fahrer offen", ab = (f) => (txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"), leute = (f) => [{ n: txt(f.fahrerName), id: txt(f.fahrerId) }, ...liste(f.mitfahrer).map((m) => ({ n: txt(m.name), id: txt(m.maId) }))].filter((p) => p.n), eins = tage.length === 1, tagDavor = (f) => (eins ? "" : `${tagWort(f.tag)}: `);
       const keine = () => satz(`${z.wort}: Es ist keine Fahrt eingetragen${x.f.baustelle ? ` nach ${x.f.baustelle}` : ""}.`, [], { ziel: FG }), eingeplant = (t) => { const g = new Set(); return schichtenIn(x, { von: t, bis: t }).filter((e) => istOrt(x, e.baustelle)).filter((e) => { const k = `${txt(e.maId) || klein(e.name)}|${klein(e.baustelle)}`; return !g.has(k) && g.add(k); }); };
       if (w === "weg") {

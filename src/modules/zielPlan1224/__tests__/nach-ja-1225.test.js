@@ -26,9 +26,13 @@ function haus(v, mehr = {}) {
 const mitAllem = (a) => mitSenden({ ...a, nachJa: { ...a.nachJa, unterkunft: { stand: "macht", text: "Haus Eins (2 Personen)" }, fahrten: { stand: "macht", text: "5 Vorschläge, noch nicht bestätigt" } } }, STAND);
 
 describe("avant le oui", () => {
+  it("le matériel d'une semaine pas chargée (dernier plan pris) entre dans le même « Ja » ; une semaine d'après le but : non", () => {
+    const mit = (montag) => auftragAus(R.plaene[1], { ...R, ziel: { ...R.ziel, material: { montag, kw: 45, artikel: [{ artikelId: "", name: "Leitbake", einheit: "Stk", menge: "10" }] } } }, STAND), a = mit("2026-11-02");
+    expect(a.args.material).toHaveLength(1); expect(a.nachJa.material).toMatchObject({ stand: "macht", text: expect.stringMatching(/^10 Stk Leitbake je Tag/) }); expect(mit("2026-12-07").args.material).toBeUndefined();
+  });
   it("cinq lignes, dans l'ordre de l'ordre du Chef ; « Plan senden » ne se demande plus", () => {
     const a = mitAllem(AUFTRAG()), s = schritteVor(a), n = leuteAus(a.args.zeilen).length; expect(s.map((x) => x.name)).toEqual(["Wochenplan", "Material", "Unterkunft", "Fahrten", "Team informieren"]);
-    expect(s[0]).toMatchObject({ stand: "macht", text: "neuer Eintrag" }); expect(s[1]).toMatchObject({ stand: "offen", text: "Für diese Baustelle ist noch kein Material bekannt" }); expect(s[4].text).toBe(`${n} Personen bekommen den Wochenplan als Mitteilung in der App`);
+    expect(s[0]).toMatchObject({ stand: "macht", text: "neuer Eintrag" }); expect(s[1]).toMatchObject({ stand: "offen", text: "In den gelesenen Wochen steht für diese Baustelle kein Material" }); expect(s[4].text).toBe(`${n} Personen bekommen den Wochenplan als Mitteilung in der App`);
     expect(a.args.senden).toEqual({ wi: 1 }); expect(a.offen.join(" ")).not.toContain("Plan senden"); expect(offenDazu(a).join(" ")).not.toMatch(/trägst du danach ein/);
   });
   it("pas lu : dit tel quel, jamais « nichts zu tun »", () => { const s = schritteVor(mitSenden(AUFTRAG(), STAND)); expect(s[2]).toMatchObject({ stand: "offen", text: "nicht gelesen" }); expect(s[3].stand).toBe("offen"); });

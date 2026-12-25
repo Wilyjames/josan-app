@@ -80,7 +80,7 @@ export const URSACHEN = Object.freeze({
   unfall: "verwaltung", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin", todo: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
-const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^(ln(-woche)?|lnanfrage):/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
+const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^(ln(-woche|-scan)?|lnanfrage):/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
 /** Der eine Dienst, dem alle diese Dinge gehören ; sonst null. */
 export const immerDienst = (dinge) => { const s = new Set(dinge.map(immerVon)); return s.size === 1 ? [...s][0] : null; };
 /** Diese Dinge gehören immer demselben Dienst, unter welcher Ursache sie auch stehen (A4, 25.12.). */

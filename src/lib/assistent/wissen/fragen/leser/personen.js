@@ -57,7 +57,7 @@ export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE, gern: ["qualis"],
     leser(x) {
-      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return vorsorge(x);
+      const arzt = /untersuchung|vorsorge/i.test(x.f.text || ""), auchSchein = arzt && /\b(?:sipo|schein\w*|ausweis\w*|erste hilfe|führerschein\w*)\b/i.test(x.f.roh || x.f.text || ""); if (arzt && !auchSchein) return vorsorge(x);   // S1 25.12 (Z0) : « SiPo oder G25 » : der SiPo-Schein wird genannt, zur Untersuchung steht der Hinweis dabei ; Name und Datum einer Untersuchung nennt Wily in keinem Profil
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
@@ -70,7 +70,7 @@ export const PERSONEN = {
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
-      const schein = fragtSchein(x), typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie) && !(schein && KEIN_SCHEIN.has(t.kategorie))).map((t) => ({ ...t, warnungTage: [400] }));
+      const ohneArzt = arzt ? `${vorsorge(x).kopf} ${vorsorge(x).grenze}` : "Ohne Gesundheits-Nachweise.", schein = fragtSchein(x), typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie) && !(schein && KEIN_SCHEIN.has(t.kategorie))).map((t) => ({ ...t, warnungTage: [400] }));
       const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ frei: true, maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK, ...ding(!d.frei && txt(d.id) && `dokument:${txt(d.id)}`, `${d.maName}, ${d.typName}`, { id: d.mitarbeiterId, name: d.maName }) });
@@ -80,10 +80,10 @@ export const PERSONEN = {
       if (schein && x.f.zeit.genannt && bald.some((d) => !d.frei)) {   // die Zahl ist die der Zeile in der Lage : die Scheine der Verwaltung ; selbst eingetragene stehen dabei, mit eigener Zahl
         const amt = bald.filter((d) => !d.frei).sort(nachTag), frei = bald.filter((d) => d.frei).sort(nachTag), n = einmal(amt.map((d) => d.mitarbeiterId)).length;
         return satz(`${zahlWort(amt.length, "Schein läuft", "Scheine laufen")} ${z.wort} ab${amt.length > 1 ? `, bei ${zahlWort(n, "Person", "Personen")}` : ""}.${frei.length ? ` Dazu ${zahlWort(frei.length, "selbst eingetragener", "selbst eingetragene")}.` : ""}${weg.length ? ` Schon abgelaufen: ${weg.length}.` : ""}`,
-          [...(amt.length > 8 ? zaehlen(amt, (d) => txt(d.typName)).map(([name, k]) => ({ text: `${k} × ${name}`, ziel: DOK })) : []), ...[...amt, ...frei, ...weg.sort(nachTag)].map(zeile)], { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
+          [...(amt.length > 8 ? zaehlen(amt, (d) => txt(d.typName)).map(([name, k]) => ({ text: `${k} × ${name}`, ziel: DOK })) : []), ...[...amt, ...frei, ...weg.sort(nachTag)].map(zeile)], { ziel: DOK, grenze: ohneArzt });
       }
       return satz(weg.length ? `${zahlWort(weg.length, `${wort1} ist`, `${wortN} sind`)} schon abgelaufen${bald.length ? `, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} ${z.wort} ab` : `. ${kommt}`}.` : `${kommt}.`,
-        [...weg.sort(nachTag), ...bald.sort(nachTag)].map(zeile), { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
+        [...weg.sort(nachTag), ...bald.sort(nachTag)].map(zeile), { ziel: DOK, grenze: ohneArzt });
     },
   },
   "pers-f2": {

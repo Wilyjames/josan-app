@@ -36,6 +36,7 @@ export const FRIST = Object.freeze({
   "relance:signal:person": f("Störung: eine Person wartet", "So viele Werktage darf eine Frage, ein Antrag oder eine Nachricht warten.", { profil: "teamleiter", max: 10 }),
   "relance:signal:bericht": f("Störung: Tagesbericht", "So viele Tage später muss der Tagesbericht um 10:00 Uhr da sein.", { profil: "teamleiter", max: 7 }),
   "relance:signal:ln": f("Störung: Leistungsnachweis", "So viele Werktage nach dem Einsatz muss der Nachweis da sein.", { profil: "lnb", glieder: [5], wirkt: [5, 6], max: 20 }),
+  "relance:ln_nachweis": f("Leistungsnachweis: fällig nach der Schicht", "So viele Tage nach der Schicht muss der Leistungsnachweis da sein.", { profil: "lnb", glieder: [5], wirkt: [5, 6] }),   // REGLER-100 (25.12.) : la seule Frist connue sans nom (« Eigene Frist »)
   "relance:signal:daten": f("Störung: Angabe fehlt", "So viele Tage darf eine Angabe fehlen.", { profil: "statistiker", max: 60 }),
   "relance:signal:geld": f("Störung: Geld", "So viele Werktage darf eine Zahlung oder eine Rechnung offen bleiben.", { profil: "statistiker", glieder: [7], wirkt: [7], max: 30 }),
   "veraltet:messung": f("Ab wann eine Zahl alt ist", "Nach so vielen Stunden gilt eine Messung als veraltet.", { profil: "master", bed: ["system"], max: 168 }),

@@ -18,7 +18,7 @@ for (const [p, fragen] of je) { const drole = p === "ma" ? "mitarbeiter" : p, B 
     const vorher = await s.page.evaluate(() => { const a = [...document.querySelectorAll(".ja-antwort")]; return `${a.length}|${a.length ? a[a.length - 1].innerText.replace(/\s+/g, " ").slice(0, 900) : ""}`; });
     const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first(); await feld.fill(q); await feld.press("Enter");
     const t0 = Date.now(), lesen = () => s.page.evaluate((n) => { const a = [...document.querySelectorAll(".ja-antwort")], t = a.length ? a[a.length - 1].innerText.replace(/\s+/g, " ").slice(0, 900) : ""; return `${a.length}|${t}` === n ? "" : t; }, vorher); let r;   // nur eine neue Blase zählt : ein Auftrag (Karte) hat keine
-    do { await s.page.waitForTimeout(120); r = await lesen(); } while ((/wird gelesen|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(r) || !r) && Date.now() - t0 < 12000);
+    do { await s.page.waitForTimeout(120); r = await lesen(); } while ((/wird gelesen|Ich schaue in den Zwilling|denkt nach|noch nicht gelesen. Kommt/.test(r) || !r) && Date.now() - t0 < 12000);
     if (!r) r = "⟂ " + await s.page.evaluate(() => (document.querySelector('[data-anker="assistent.feld"]')?.closest("main, section, body") || document.body).innerText.replace(/\s+/g, " ").slice(-700));   // keine Antwortblase : was stattdessen auf dem Schirm steht (ein Auftrag, eine Karte)
     bericht.push({ p, q, ms: Date.now() - t0, r });
   }

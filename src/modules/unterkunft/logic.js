@@ -12,7 +12,7 @@
 //      vertragsEnde,                    — "YYYY-MM-DD" ou "" (sans terme)
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
-import { clean, euro, gleicherName, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, gleicherName, zahlAusDe } from "../../lib/format.js"; /** Z3 (25.12) : une Unterkunft sans nom se dit, jamais « undefined ». */ export const ukName = (u) => (u && u.name) || "Unterkunft ohne Namen";
 // 05.09.2026 · S98 — `bettKonfliktSatz` est la phrase de l'ÉCRAN : elle se dit
 // dans la langue du lecteur. Les autres logic.js du dépôt (abschluss,
 // kraftstoff, notifications) importent déjà `tt` pour la même raison.
@@ -787,7 +787,7 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     // ① VIDE : ça coûte, personne n'y dort.
     if (kosten > 0 && belegt === 0)
       funde.push({ typ: "leer", unterkunftId: u.id, name: u.name, kostenMonat: kosten,
-        text: `${u.name}: leer — ${euro(kosten)}/Monat für niemanden` });
+        text: `${ukName(u)}: leer — ${euro(kosten)}/Monat für niemanden` });
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
     else if (quote != null && quote < schwelle && belegt > 0) {
       // ============================================================
@@ -817,21 +817,21 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
         // Écrire « 3/12 belegt » quand les 3 sont seulement RÉSERVÉES faisait
         // croire à trois personnes sur place — pendant que le panneau voisin
         // annonçait « niemand untergebracht ». On dit ce qu'on compte.
-        text: `${u.name}: ${belegt}/${plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
+        text: `${ukName(u)}: ${belegt}/${plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
           + ` — ${euro(kostenJeKopf(u, heute, zuordnungen, vertraege))} je Kopf`
           + (leerKosten > 0 ? ` · ${euro(leerKosten)}/Monat für ${plaetze - belegt === 1 ? "1 leeren Platz" : `${Math.max(0, plaetze - belegt)} leere Plätze`}` : "") });
     }
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
-        text: `${u.name}: Baustelle „${u.baustelle}" ist nicht mehr im Plan` });
+        text: `${ukName(u)}: Baustelle „${u.baustelle}" ist nicht mehr im Plan` });
     // ③b Bloc 24 : INUTILE — vide ET sans chantier actif (ou sans chantier
     //     du tout) : elle ne sert à rien ni à personne.
     if (kosten > 0 && belegt === 0
       && (!clean(u.baustelle) || (aktiv && !aktiv.has(clean(u.baustelle).toLowerCase()))))
       funde.push({ typ: "nutzlos", unterkunftId: u.id, name: u.name,
         kostenMonat: kosten,
-        text: `${u.name}: nutzlos — leer und ohne aktive Baustelle (${euro(kosten)}/Monat)` });
+        text: `${ukName(u)}: nutzlos — leer und ohne aktive Baustelle (${euro(kosten)}/Monat)` });
     // ④ CONTRAT QUI EXPIRE : décider avant l'échéance, pas après.
     // n°253 : le terme sort de l'autorité unique. Quand c'est la COLLECTION
     // qui répond, `vertragsAlarm` (Übersicht) dit déjà l'échéance — on ne la
@@ -843,10 +843,10 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       if (rest >= 0 && rest <= (+warnTage > 0 ? +warnTage : VERTRAG_WARNUNG_TAGE))
         funde.push({ typ: "vertrag_endet", unterkunftId: u.id, name: u.name,
           vertragsEnde: term.ende, tage: rest,
-          text: `${u.name}: Vertrag endet ${rest === 0 ? "heute" : rest === 1 ? "in 1 Tag" : `in ${rest} Tagen`} (${datumDe(term.ende)})` });   // AUD-D12-005
+          text: `${ukName(u)}: Vertrag endet ${rest === 0 ? "heute" : rest === 1 ? "in 1 Tag" : `in ${rest} Tagen`} (${datumDe(term.ende)})` });   // AUD-D12-005
       else if (rest < 0 && (kosten > 0 || belegt > 0))
         funde.push({ typ: "vertrag_abgelaufen", unterkunftId: u.id, name: u.name,
-          vertragsEnde: term.ende, text: `${u.name}: Vertrag ist am ${datumDe(term.ende)} abgelaufen` });
+          vertragsEnde: term.ende, text: `${ukName(u)}: Vertrag ist am ${datumDe(term.ende)} abgelaufen` });
     }
   }
   return funde;
@@ -2273,13 +2273,13 @@ export function unterkunftZusammenlegung(unterkuenfte = [], zuordnungen = [],
         if (n.stufe !== "nah" && n.stufe !== "mittel") continue;
       }
       const ersparnis = sollKostenMonat(a.u, (vertraege || []).filter((v) => v.unterkunftId === a.u.id), monat);
-      out.push({ vonId: a.u.id, vonName: a.u.name, nachId: z.u.id, nachName: z.u.name,
+      out.push({ vonId: a.u.id, vonName: ukName(a.u), nachId: z.u.id, nachName: ukName(z.u),
         koepfe, kapazitaetNach: z.score.kapazitaet, entfernungKm: km,
         ersparnisMonat: ersparnis,
-        text: `${a.u.name}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${z.u.name}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
+        text: `${ukName(a.u)}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${ukName(z.u)}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
           + (km != null ? ` · ${km} km` : "")
           + (unterkunftPasstZuBaustelle(a.u, z.u.baustelle) ? "" : ` · verschiedene Baustellen: ${clean(a.u.baustelle)}, ${clean(z.u.baustelle)}`)   // A4 23.12 : deux maisons voisines pour deux chantiers — se dit avant de décider
-          + ` — ${koepfe} Mitarbeiter passen in ${z.u.name}`
+          + ` — ${koepfe} Mitarbeiter passen in ${ukName(z.u)}`
           + (ersparnis > 0 ? ` (spart ${euro(ersparnis)}/Monat)` : "") });
     }
   }
@@ -2321,7 +2321,7 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
   const verpasst = !!(deadline && deadline < heute);
   return { unterkunftId: u.id, name: u.name, bedarfsEnde, vertragsEnde, deadline,
     monatsKosten, unnoetigKosten, dringend, verpasst,
-    text: `${u.name}: wird nach dem ${datumDe(bedarfsEnde)} voraussichtlich nicht mehr gebraucht`   // AUD-D12-005
+    text: `${ukName(u)}: wird nach dem ${datumDe(bedarfsEnde)} voraussichtlich nicht mehr gebraucht`   // AUD-D12-005
       + (deadline ? ` · kündbar bis ${datumDe(deadline)}` : "")
       + (unnoetigKosten > 0 ? ` · sonst ${euro(unnoetigKosten)} unnötig` : "")
       + (verpasst ? " — Frist bereits verstrichen" : "") };

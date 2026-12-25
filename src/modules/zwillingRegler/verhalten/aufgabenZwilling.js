@@ -185,7 +185,7 @@ const stunden = (min) => `${String(Math.round((min / 60) * 10) / 10).replace("."
 
 /** Les faits MESURÉS d'un jour (ISO) dans la semaine ouverte. `lnState` : null/undefined = non lu ;
  *  `ist` : { anwesen, ist, durchfuehrung } lus (null/undefined = non lu) ; `checkin` : lignes ma_status_lesen (non tableau = non lu). */
-export function tagesFakten({ week = null, lnState = undefined, datum = "", ist = undefined, checkin = undefined } = {}) {
+export function tagesFakten({ week = null, lnState = undefined, dokumente = null, datum = "", ist = undefined, checkin = undefined } = {}) {
   const tag = txt(datum).slice(0, 10);
   if (!tag || !week || !week.monday) return { gemessen: false, tag, grund: "die geöffnete Woche ist nicht gelesen" };
   let eins;
@@ -204,7 +204,7 @@ export function tagesFakten({ week = null, lnState = undefined, datum = "", ist 
   }
   const konstatGemessen = durch + nicht + offen > 0;
   let liste = null;
-  if (lnState != null && typeof lnState === "object") { try { liste = lnManagementListe(week, lnState); } catch { liste = null; } }
+  if (lnState != null && typeof lnState === "object") { try { liste = lnManagementListe(week, lnState, null, dokumente); } catch { liste = null; } }
   const lnGelesen = Array.isArray(liste);
   let lnDa = 0, lnFehlt = 0;
   for (const k of liste || []) { if (!k || !k.zaehlt || isoDay(k.dd) !== tag) continue; if (k.lnStand === "fehlt") lnFehlt++; else if (k.lnStand !== "kommt") lnDa++; }   // S5 23.12 : was erst kommt, fehlt nicht (ln/lnZahlen1223.js)
@@ -232,9 +232,9 @@ export function tagesberichtText(f) {
 
 /** berichte — le Befund de la proposition. `periode` : seul le Tagesbericht (« tag ») est vorbelegt ;
  *  `text` : le champ tel qu'il est ; `uebernehmen(neuerText)` : le geste (pose le texte, n'envoie rien). */
-export function tagesberichtBefund({ week = null, lnState = undefined, datum = "", periode = "tag", text = "", uebernehmen = null, ist = undefined, checkin = undefined } = {}) {
+export function tagesberichtBefund({ week = null, lnState = undefined, dokumente = null, datum = "", periode = "tag", text = "", uebernehmen = null, ist = undefined, checkin = undefined } = {}) {
   if (periode !== "tag") return { titel: "Nur der Tagesbericht wird vorbelegt", ruhig: true, ruhigText: "Der Wochenbericht wird nicht vorbelegt — nur der Tagesbericht" };
-  const f = tagesFakten({ week, lnState, datum, ist, checkin });
+  const f = tagesFakten({ week, lnState, dokumente, datum, ist, checkin });
   if (!f.gemessen) return { titel: "Tag nicht gemessen", ruhig: true, ruhigText: `Aus dem Tag nichts gemessen — ${f.grund}`, ruhigSub: "Der Bericht wird wie gewohnt geschrieben." };
   const block = tagesberichtText(f);
   const schon = txt(text).includes(block);

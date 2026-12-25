@@ -103,7 +103,7 @@ describe("① AUS : le comportement d'hier", () => {
     // dans la case `aufgaben` : les deux mises en page (bureau, téléphone) la placent sans que leur ordre écrit change
     expect(src).toMatch(/const aufgaben = <><AufgabenKarte [^\n]*\n[^\n]*\/><GespraechTerminHeuteKarte nurLesen=\{nurLesen\} jetzt=\{zeit\} \/>(?:\{stand \? <div [^\n]* : null\}\{morgenKarte\})?<\/>;/);
     expect(src.match(/<GespraechTerminHeuteKarte /g)).toHaveLength(1);
-    expect(src).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}");
+    expect(src).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{lageKarte}{leise}{josan}</>)}");
   });
 });
 

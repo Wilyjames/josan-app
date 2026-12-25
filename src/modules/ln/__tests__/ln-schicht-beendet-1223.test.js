@@ -21,5 +21,5 @@ describe("lnSchichtBeendet", () => {
     }
   });
   it("sans date : pas finie, donc pas manquante", () => { expect(lnSchichtBeendet({ uhrzeit: "07:00-15:30" }, null)).toBe(false); });
-  it("la coque compte par elle, une fois", () => { expect(readFileSync("src/legacy/App.jsx", "utf8").split('lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand==="fehlt")')).toHaveLength(2); });   // 24.12 : la liste du LN-Management décide, et elle suit lnSchichtBeendet (lnZahlen1223.js)
+  it("la coque compte par elle, une fois", () => { expect(readFileSync("src/legacy/App.jsx", "utf8").split('lnManagementListe(week,props.lnState||{},lnSd,lnKoepfe).filter(e=>e.nachweisPflichtig&&e.lnStand==="fehlt")')).toHaveLength(2); });   // 24.12 : la liste du LN-Management décide, et elle suit lnSchichtBeendet (lnZahlen1223.js)
 });

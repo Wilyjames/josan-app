@@ -2,7 +2,7 @@
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
 import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
-import { txt, klein, orteIm } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js";
+import { txt, klein, orteIm } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 /** Was getan wird. */
@@ -22,6 +22,9 @@ const T = {
   ERSATZ: W("ersatz|wer\\s+kann|jemand|einspring\\p{L}*|ersetz\\p{L}*|vertret\\p{L}*"),
 };
 const AUTO = "auto|wagen|fahrzeug|karre|kasten|kiste|bus|kombi|firmenwagen|dienstwagen", BELEG = "(?:tank|diesel|sprit)?(?:beleg|quittung|bon)\\p{L}*", ABEND = "(?:schicht)?ende|feierabend|schluss|beginn|anfang|arbeitszeit\\p{L}*|ist-?zeit\\p{L}*|(?:geleistete?n?\\s+)?stunden";
+const SOLL_TUN = "schreiben|erledigen|fertig\\s+machen|fertigmachen|klären|vorbereiten|prüfen|anrufen|besorgen|nachhaken|abholen|erstellen|raussuchen|heraussuchen|ausdrucken";
+/** « Mila soll das Angebot Übungstal schreiben und erinner sie am Mittwoch » : eine Aufgabe mit ihrem Tag. */
+const sollAufgabe = (w) => { const m = new RegExp(`^\\p{L}+(?:\\s+\\p{Lu}[\\p{L}-]+)?\\s+soll\\s+(?:bitte\\s+|mal\\s+)*(.+?\\s(?:${SOLL_TUN}))(?=[\\s,.!]|$)`, "iu").exec(w.s), t = m ? txt(m[1]).replace(/^(?:das|die|den|ein|eine|einen)\s+/iu, "").replace(/(?:^|\s)(?:bis|am|zum)\s+(?:zum\s+)?\d{2}\.\d{2}\.\d{4}/gu, "").trim() : ""; const iso = (d) => d.split(".").reverse().join(""); return { sollText: t.length > 7 ? gross(t) : "", sollBis: w.tag && iso(w.tag) >= iso(w.heute) ? w.tag : anzeigeTag(berlinTagPlus(w.heute.split(".").reverse().join("-"), 2)) }; };
 const EIGENER = W("ich|mir|mich|mein\\p{L}*");
 /** [Karte, was getan wird, womit, { nie, wenn }, Satz, andere Sätze …] : der erste Satz, dessen Werte alle gesagt sind, gilt. Das Engere steht oben. */
 export const TAFEL = Object.freeze([
@@ -37,8 +40,8 @@ export const TAFEL = Object.freeze([
   ["wochenstunden", T.ANDERS, W("wochenstunden|stunden\\s+(?:die|pro|in\\s+der)\\s+woche"), {}, "Setz die Wochenstunden von {wer} auf {zahl}[ {ab}]"],
   ["ist-aendern", T.ANDERS, W("pausen?"), { zurueck: true, vorbei: true, nie: W("raus|weg|streich\\p{L}*|bis|passt|reicht|ruhezeit"), wenn: (w) => w.min || /\b(?:auf|statt|falsch|sondern|nur|nicht)\b/u.test(w.k) }, "Ändere die Pause von {wer} am {tag}: {min} Minuten", "Ändere die Pause von {wer} am {tag}: {zahl} Minuten"],
   ["ist-aendern", T.ANDERS, W("(?:schicht)?ende|feierabend|schluss|bis"), { zurueck: true, vorbei: true, nie: W("aufgabe|vertrag|urlaub|krank|miete|unterkunft|abfahrt|treffpunkt|termin") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: bis {uhrEnde} Uhr"],
-  ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|bürostunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
-  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /\böffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
+  ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|büro-?\\s?stunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
+  ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /(?:\b|\B(?=[äöüÄÖÜ]))öffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
   ["lohn-freigeben", T.JA, W("lohn\\p{L}*|löhne|abrechnung\\p{L}*"), { nie: W("vorschuss|abschlie\\p{L}*|klärung\\p{L}*|bei\\s+denen|außer|wurden?|nicht") }, "Gib die Lohnabrechnung von {wer} frei", "Gib alle Löhne im {monat} frei"],
   ["monat-abschluss", T.FERTIG, W("lohn\\p{L}*|löhne|monat|abrechnung\\p{L}*"), { wenn: (w) => !w.wer }, "Schließ den {monat}"],
   ["lohnabrechnung-da", W("schick\\p{L}*|send\\p{L}*"), W("lohn(?:abrechnung|zettel|schein)\\p{L}*"), {}, "Schick {wer} die Lohnabrechnung[ für {monat}]"],
@@ -68,16 +71,19 @@ export const TAFEL = Object.freeze([
   // Unterkunft
   ["uk_vertrag_ende", W("kündig\\p{L}*|beend\\p{L}*"), W("(?:miet)?vertrag|haus|pension|hotel|wohnung|gasthof|ferienhaus"), { nie: W("aufenthalt|auszug") }, "Kündige den Vertrag von {haus} zum {tag}", "Kündige den Vertrag von {haus}"],
   ["uk_vertrag_bis", T.LANG, W("(?:miet)?vertrag"), { wenn: (w) => w.haus }, "Verlängere den Mietvertrag von {haus}[ bis {bisTag}]"],
-  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|\büberwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
+  ["uk_miete_neu", T.ANDERS, W("preis|miete|kostet|(?:pro|die)\\s+nacht"), { wenn: (w) => w.haus && !/\bbezahlt|(?:\b|\B(?=[äöüÄÖÜ]))überwiesen/u.test(w.k) }, "Ändere die Miete von {haus} auf {geld}[ {ab}]"],
   ["uk_auszug", W("auszieh\\p{L}*|ausziehn|auszug|aus(?:gezogen|checken)|zieht\\s+.*aus|abmeld\\p{L}*|(?:fährt|geht|zieht)\\s+.*(?:nach\\s+hause|heim)"), W("auszieh\\p{L}*|auszug|ausgezogen|auschecken|aus|unterkunft|zimmer|bett|pension|haus"), { wenn: (w, d) => d === "unterkunft" || /auszieh|auszug|ausgezogen|zieht\s.*\saus|zimmer|bett|unterkunft|pension/u.test(w.k) }, "{wer} zieht am {tag} aus", "Trag den Auszug von {wer} ein"],
   ["uk_verlaengern", T.LANG, W("unterkunft|zimmer|pension|bett|aufenthalt|hotel|wohnung|haus|bleib\\p{L}*"), { nie: W("vertrag|krank\\p{L}*|baustelle|schicht"), wenn: (w, d) => d === "unterkunft" || !/\bbleib/u.test(w.k) || w.haus }, "Verlängere die Unterkunft von {wer} bis {bisTag}"],
-  ["uk_buchen", W("buch\\p{L}*|reservier\\p{L}*|brauch\\p{L}*|besorg\\p{L}*|such\\p{L}*"), W("unterkunft|zimmer|pension|bett|hotel|quartier|schlafplatz|übernachtung"), { nie: W("stornier\\p{L}*|kosten|umbuch\\p{L}*|bagger|dran|länger") }, "Buche eine Unterkunft für {leute} {wann}", "Buche eine Unterkunft für {leute}"],
+  ["uk_buchen", W("buch\\p{L}*|reservier\\p{L}*|brauch\\p{L}*|besorg\\p{L}*|such\\p{L}*"), W("unterkunft|zimmer|pension|bett|hotel|quartier|schlafplatz|übernachtung"), { nie: W("stornier\\p{L}*|kosten|umbuch\\p{L}*|bagger|dran|länger"), wenn: (w) => !/(?:^|\s)(?:Haus|Pension|Hotel)\s+\p{Lu}\p{L}{3,}/u.test(w.s) }, "Buche eine Unterkunft für {leute} {wann}", "Buche eine Unterkunft für {leute}"],
   ["uk_storno", W("stornier\\p{L}*|storno|absag\\p{L}*"), W("unterkunft|zimmer|pension|bett|hotel|buchung|aufenthalt"), {}, "Storniere die Unterkunft von {wer}"],
   // Personal
   ["krank_ende", W("wieder|gesund\\p{L}*|beend\\p{L}*"), W("gesund|krank\\p{L}*"), { wenn: (w) => /\bgesund|\bnicht\s+mehr\s+krank|\bbeend/u.test(w.k) }, "Beende die Krankmeldung von {wer}[, gesund ab {tag}]"],
   ["krank_lang", T.LANG, W("krank\\p{L}*"), {}, "Verlängere die Krankmeldung von {wer} bis {bisTag}"],
   ["krank_eintragen", T.EIN, W("krank(?:meld\\p{L}*|geschrieben|schreibung)?"), { nie: W("nicht|weil|auto|wagen|krankenschein|lohn"), wenn: (w) => !/,\s*(?:der|die|er|sie|weil|denn)\s+(?:\p{L}+\s+){0,2}krank/u.test(w.k) }, "Trag eine Krankmeldung für {leute} ein, {wannOhne}", "Trag eine Krankmeldung für {leute} ein"],
   ["urlaub_stornieren", T.WEG, W("urlaub\\p{L}*"), { nie: W("genehmig\\p{L}*|ablehn\\p{L}*|lehn\\p{L}*|rest\\p{L}*|konto") }, "Storniere den Urlaub von {wer}[: {grund}]"],
+  ["urlaub_entscheiden", W("ja|jo|ok|okay|passt|klar"), W("urlaub"), { nie: W("nicht|kein\\p{L}*|nein|wann|wie|noch|vielleicht"), wenn: (w) => !!w.wer && w.s.split(" ").length < 8 && /^(?:de[rn]\s+)?urlaub\b/u.test(w.k) }, "Genehmige den Urlaub von {wer}[ {wann}]"],
+  ["urlaub_entscheiden", W("nein|nee|ne|nö"), W("urlaub"), { wenn: (w) => !!w.wer && w.s.split(" ").length < 8 && /^(?:de[rn]\s+)?urlaub\s.*\s(?:nein|nee|ne|nö)$/u.test(w.k) }, "Lehn den Urlaub von {wer}[ {wann}] ab"],
+  ["aufgabe", W("soll"), W(SOLL_TUN), { nie: W("nicht|büro|schicht|arbeiten|allen?|wer|wann|warum|bescheid"), wenn: (w) => !!w.wer && !w.wer2 && !!w.sollText }, "Weise {wer} eine Aufgabe zu: {sollText}, bis {sollBis}"],
   ["urlaub_entscheiden", T.NEIN, W("urlaub\\p{L}*|frei|freie\\s+tage|antrag"), { nie: W("vorschuss|tank\\p{L}*|beleg\\p{L}*|fahrzeug\\p{L}*|wagen|auto|lohn\\p{L}*|freigabe") }, "Lehn den Urlaub von {wer}[ {wann}] ab[: {grund}]"],
   ["urlaub_entscheiden", T.JA, W("urlaub\\p{L}*|antrag"), { nie: W("vorschuss|nicht|kein\\p{L}*|tank\\p{L}*|vorbereit\\p{L}*") }, "Genehmige den Urlaub von {wer}[ {wann}]"],
   ["urlaub_eintragen", T.EIN, W("urlaub"), { nie: W("nicht|genehmig\\p{L}*"), wenn: (w) => !EIGENER.test(w.k) && /\b(?:bis|am)\b/u.test(w.wann) }, "Trag für {wer} Urlaub ein {wann}"],
@@ -137,7 +143,7 @@ function dazu(w) {
   const pl = /\b(?:treffpunkt|abhol\p{L}+)\b.*?\b(?:ist\s+(?:jetzt|nun|neu|ab\s+\S+)|jetzt|auf|am|beim|zum|wird|nun)\s+(?:(?:der|die|das|den|dem|am|beim)\s+)?(\p{L}[\p{L}\d .-]{2,40}?)(?=\s+(?:und|statt|nicht|ab|am|um|für|ändern|setzen)(?!\p{L})|[,.;]|$)/iu.exec(s), auf = /\baufgabe\s+(?:mit\s+)?(?:(?:der|die|das|den|dem)\s+)?[„"]?([^,.:;“"]{3,60}?)[“"]?\s+(?:ist|auf|fertig|erledigt|abhaken|abschließen|ab|habe|hab|zu)(?!\p{L})/iu.exec(s) || /\b(?:gemacht|erledigt|fertig)\s+(?:das\s+)?(?:mit\s+)?(?:der|die|das|den|dem)\s+([^,.:;]{3,50})(?=[,.:;]|$)/iu.exec(s) || /\bdas\s+mit\s+(?:der|die|das|den|dem)\s+([^,.:;]{3,50}?)\s+(?:ist\s+|habe?\s+ich\s+)?(?:gemacht|erledigt|fertig)/iu.exec(s);
   const andere = w.tageListe.map((t) => t.iso.split("-").reverse().join("."));
   const alles = gross(txt(w.roh).replace(/^bitte\s+/iu, "").replace(/[\s.!]+$/u, ""));
-  return { ...w, alles, bisHeute: w.tageListe.length && /\bbis\b/u.test(w.k) && w.tag.split(".").reverse().join("") >= w.heute.split(".").reverse().join("") ? w.tag : w.heute, vonTag: andere.length > 1 ? andere[0] : "", heuteOder: w.tag && w.tag !== w.heute ? `am ${w.tag}` : "heute", wannOhne: w.wann.replace(/^vom\s/u, "von ").replace(/^am\s/u, ""), doppelt: /\bdoppelt|\bzweimal/u.test(w.k) ? "doppelt" : "", neuKunde: neuK ? namenGross(/^(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)$/iu.test(neuK[1]) ? `Kunde ${neuK[1]}` : neuK[1]) : "", neuProjekt: neuP && !/^(?:die|der|das|den|es|sie|eine?|neu)$/iu.test(neuP[1]) ? namenGross(neuP[1].replace(/\s+kunde\s+.*$/iu, "")) : "", platz: pl ? namenGross(pl[1]) : "", aufgabe: auf && !/^(?:von|für)\s/iu.test(auf[1]) ? gross(txt(auf[1])) : "",
+  return { ...w, ...sollAufgabe(w), alles, bisHeute: w.tageListe.length && /\bbis\b/u.test(w.k) && w.tag.split(".").reverse().join("") >= w.heute.split(".").reverse().join("") ? w.tag : w.heute, vonTag: andere.length > 1 ? andere[0] : "", heuteOder: w.tag && w.tag !== w.heute ? `am ${w.tag}` : "heute", wannOhne: w.wann.replace(/^vom\s/u, "von ").replace(/^am\s/u, ""), doppelt: /\bdoppelt|\bzweimal/u.test(w.k) ? "doppelt" : "", neuKunde: neuK ? namenGross(/^(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)$/iu.test(neuK[1]) ? `Kunde ${neuK[1]}` : neuK[1]) : "", neuProjekt: neuP && !/^(?:die|der|das|den|es|sie|eine?|neu)$/iu.test(neuP[1]) ? namenGross(neuP[1].replace(/\s+kunde\s+.*$/iu, "")) : "", platz: pl ? namenGross(pl[1]) : "", aufgabe: auf && !/^(?:von|für)\s/iu.test(auf[1]) ? gross(txt(auf[1])) : "",
     ausKw: w.kw ? `aus KW ${w.kw}` : w.tag && w.tag !== w.heute ? `vom ${w.tag}` : "", kwText: w.kw ? `für KW ${w.kw}` : "", sache: gross(restSache(w.personen.reduce((x, n) => (x.includes(n) ? x : x.replace(new RegExp(`(^|\\s)${n.split(" ")[0]}(?!\\p{L})`, "iu"), `$1${n}`)), s), /\b(?:erinner\p{L}*|bescheid)(?!\p{L})/giu)) };
 }
 /** « Gib {wer} den {wagen}[ {wann}] » mit den Werten ; `null` : ein Wert, der dasein muss, fehlt. */
@@ -145,17 +151,20 @@ export function fuellen(muster, w) {
   let fehlt = false; const ein = (t, muss) => { let leer = false; const r = t.replace(/\{(\p{L}[\p{L}\d]*)\}/gu, (_, n) => { const v = txt(w[n]); if (!v) leer = true; return v; }); if (leer && muss) fehlt = true; return leer && !muss ? "" : r; };
   const s = ein(muster.replace(/\[([^\]]+)\]/gu, (_, t) => ein(t, false)), true); return fehlt ? null : s.replace(/\s+/gu, " ").trim();
 }
-const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|\büberhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
+const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|weshalb|welche[rsnm]?|ob|ist|sind|war|hat|haben|gibt|zeig|nenn|liste|vergleich|rechne|wieviel)(?!\p{L})|,\s*(?:wer|was|wo|wann|wie|warum)\s|\bstimmt\s+(?:das|dat|des)|(?:\b|\B(?=[äöüÄÖÜ]))überhaupt\b|\boder\s+(?:kann|nicht|schon|doch)\b|\bmir\s+sagen\b/iu;
 /** Ein « nein, … », das noch niemand aufgelöst hat : lieber fragen als das Falsche füllen. */
 const OFFENES_NEIN = /,\s*(?:ah\s+na|na|nein|noi|nee|ne|nö|quatsch|das\s+heißt)(?!\p{L})/iu;
 const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+(?:bitte\s+|mal\s+)*(?:an\s+)?(?:de[mnr]\s+|die\s+)?\p{L}+[^,:]*(?:[,:]|\bdass\b|\bob\b)/iu;
 /** « Kann ich … ? » in der App der Mitarbeiter ist oft ein Antrag. */
 const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:haben|hat|habt|hast|ist|hams)\b|\bwie\s+schick/iu;
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
+/** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
+const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
 export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
+  if (NUR_GEFRAGT.test(String(roh || ""))) return null;
   const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
   if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };
-  const q = M ? mundart(txt(roh), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...orteIm(welt)] }) : txt(roh).replace(/^sind\s+(?=fertig|komplett|vollzählig)/iu, "Wir sind "), fragt = FRAGT.test(q); if (!q || q.length > 260 || q.startsWith("⇢") || (fragt && (!M || !KANN_ICH.test(q))) || frageMitten(q)) return null;
+  const q = M ? mundart(txt(roh).replace(/^sind\s+(?=(?:jetzt|schon|gut|gerade|nun|heute|beide|vor\s+ort|angekommen)\s[^?]+$)/iu, "Wir sind ").replace(/^war\s+(?=(?:bis|von|doch)\s[^?]+$)/iu, "Ich war "), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...orteIm(welt)] }) : txt(roh).replace(/^sind\s+(?=fertig|komplett|vollzählig)/iu, "Wir sind "), fragt = FRAGT.test(q) || frageMitten(q); if (!q || q.length > 260 || q.startsWith("⇢") || (fragt && (!M || !KANN_ICH.test(q)))) return null;
   // `vorher` : die Werte der Bitte davor im selben Satz. Was hier nicht noch einmal gesagt ist, kommt von dort (« … und nimm sie aus dem Plan »).
   const mit = (w) => (vorher ? { ...w, ...Object.fromEntries(["wer", "leute", "wann", "am", "tag", "ort", "geld", "wagen", "haus", "auftrag"].filter((n) => !w[n] && vorher[n]).map((n) => [n, vorher[n]])) } : w), davor = vorher && q.split(" ").length < 8 ? txt(vorher.satz) : "";
   const mehr = (w) => (M ? dazuMa(w, q) : drole === "teamleiter" ? dazuMa(dazu(w), q) : dazu(w)), W1 = mit(mehr(werteImSatz(q, { welt, jetzt }))), W2 = mit(mehr(werteImSatz(q, { welt, jetzt, zurueck: true }))); if ((FRAGT.test(W1.s) && !fragt) || OFFENES_NEIN.test(W1.s.replace(/^(?:ne|nein|noi)[,\s]+/iu, ""))) return null; const text = ERZAEHLT.test(W1.s);

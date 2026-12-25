@@ -500,7 +500,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -550,7 +550,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -600,7 +600,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -650,7 +650,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    }
   },
   {
@@ -11794,7 +11794,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -11946,7 +11946,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12036,7 +12036,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12150,7 +12150,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12305,7 +12305,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12382,7 +12382,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12486,7 +12486,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -13362,7 +13362,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -13440,7 +13440,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -13543,7 +13543,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -14005,7 +14005,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14091,7 +14091,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14201,7 +14201,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
@@ -14280,7 +14280,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14433,7 +14433,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14515,7 +14515,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14618,7 +14618,7 @@
     "anker": [
      "unterkunft-vertrag-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
@@ -14697,7 +14697,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    }
   },
   {
@@ -14848,7 +14848,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.stornieren#kontrolle"
@@ -14925,7 +14925,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -15027,7 +15027,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -23171,7 +23171,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:366 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -23257,7 +23257,7 @@
     "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:434 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -23347,7 +23347,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:396 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -23581,7 +23581,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -23660,7 +23660,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:548 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:550 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -24199,7 +24199,7 @@
     "anker": [
      "fg.analyse"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -27275,7 +27275,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -27367,7 +27367,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -27454,7 +27454,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -27709,7 +27709,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -27792,7 +27792,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -27886,7 +27886,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -27977,7 +27977,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -28062,7 +28062,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -34119,7 +34119,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -34203,7 +34203,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -34295,7 +34295,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -41547,7 +41547,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41710,7 +41710,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41801,7 +41801,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41914,7 +41914,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -42448,7 +42448,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:385 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42621,7 +42621,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:385 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42707,7 +42707,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:385 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42809,7 +42809,7 @@
     "anker": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:385 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:386 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -42891,7 +42891,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43045,7 +43045,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43134,7 +43134,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43238,7 +43238,7 @@
     "anker": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -43316,7 +43316,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43478,7 +43478,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43563,7 +43563,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -43664,7 +43664,7 @@
     "anker": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:365 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -44660,7 +44660,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44801,7 +44801,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44885,7 +44885,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44992,7 +44992,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -47376,7 +47376,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -47553,7 +47553,7 @@
     "anker": [
      "unterkunft-regeln"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:447 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
@@ -47708,7 +47708,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle"
@@ -48369,7 +48369,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -48669,7 +48669,7 @@
     "anker": [
      "unterkunft-vertrag-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"

@@ -1,0 +1,33 @@
+/* MA-TELEFON · 25.12.2026 (Ordre du Chef : « le css doit être premium même au tél ») — DIE LAGE AM TELEFON, bis 40rem. Der Rechner bleibt, wie er ist.
+   Maße nur aus public/fonts/josan-1.css (--jo-) : 24 / 16 / 14 / 12, zwei Stärken, Abstand statt Kästen, 44 unter dem Finger, Rot nur für das, was wirklich zu spät ist. */
+@media screen and (max-width:40rem){
+/* ---------- « Bei dir » : ein Blatt, eine Zeile je Sache, der Knopf immer an derselben Stelle ---------- */
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]{gap:0;padding:0 var(--jo-2);border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]>.lgn-block-kopf{height:auto;min-height:3.5rem;padding:var(--jo-2) 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]>.lgn-block-kopf::before{display:none}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]>.lgn-block-kopf b{font-weight:var(--jo-fest)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .lgn-block-inhalt{gap:0;padding-bottom:var(--jo-1)}
+.shell .content .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .lgn-block-inhalt>.zn-liste{gap:0;padding:0;border-radius:0;background:none;box-shadow:none}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile{grid-template-columns:minmax(0,1fr) minmax(6.75rem,auto);gap:0 .75rem;align-items:center;min-height:0;padding:.75rem 0;border:0;border-top:1px solid var(--jo-linie);border-radius:0;background:none;box-shadow:none}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile::before{display:none}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.zn-zeile-text{align-self:center;min-height:2.75rem;padding:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile-text strong{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:1.35;letter-spacing:0;hyphens:manual}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile-text small{margin-top:.125rem;font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile-text small b{font-weight:var(--jo-ruhig)}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes:is(:not(.fertig):not(:has(form,.loes-feld,.loes-w))){grid-column:2;max-width:none;margin:0;justify-items:stretch}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes .loes-haupt{width:100%}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.zn-knopf{justify-self:stretch}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] [data-geste="zn-alle-zeilen"]{width:100%;min-height:3rem;margin:0;border:0;border-top:1px solid var(--jo-linie);border-radius:0;background:none;color:var(--jo-gold);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+/* ---------- die vier Zahlen : ruhige Karten, Rot trägt nur die Zahl ---------- */
+.lgn:not(#_):not(#_) .zpl-zahlen{gap:.75rem}
+.lgn:not(#_):not(#_) .zpl-zahl,.lgn:not(#_):not(#_) .zpl-zahl[data-ton=gefahr]{border:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+.lgn:not(#_):not(#_) .zpl-zahl :is(span,small){color:var(--jo-leise);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.lgn:not(#_):not(#_) .zpl-zahl b{font-size:min(calc(var(--jo-28)*.9167),6.5cqi);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng);hyphens:manual}
+}
+/* große Schrift auf schmalem Glas : der Knopf nimmt die Zeile darunter, überall gleich (em : die Schrift, die die Person gewählt hat) */
+@media screen and (max-width:40rem){@container zn (max-width:20em){
+.lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile:not(#_){grid-template-columns:minmax(0,1fr);gap:.5rem 0}
+.lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes:not(#_):not(#_){grid-column:1}
+.lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja):not(#_):not(#_){max-width:none}
+}}

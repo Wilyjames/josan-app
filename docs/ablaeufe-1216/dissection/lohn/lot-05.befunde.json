@@ -365,7 +365,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:811"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
    },
    "erkennung": {
     "heute": null,
@@ -388,7 +388,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:652",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:811",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:813",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, wenn eine Freigabe durch Brutto-Änderung veraltet.",
       "2": "Regler ohne Wirkung: kein Vorschlag zur Rücknahme.",
@@ -422,7 +422,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/sammelfreigabe.js:278",
-     "schirm": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
+     "schirm": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:66",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2074"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1063",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2056",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2074",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2260"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:760",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2241",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2260",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:818), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1129,7 +1129,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag im Schirm Zuschlagssätze.",
-    "beleg": "src/modules/lohn/components/ZuschlagSaetze.jsx:51"
+    "beleg": "src/modules/lohn/components/ZuschlagSaetze.jsx:53"
    },
    "erkennung": {
     "heute": null,
@@ -1152,7 +1152,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/zuschlagSaetze.js:200",
-     "schirm": "src/modules/lohn/components/ZuschlagSaetze.jsx:51",
+     "schirm": "src/modules/lohn/components/ZuschlagSaetze.jsx:53",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt (anders als vmaRegelSetzen im Repository).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",

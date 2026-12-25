@@ -41,7 +41,7 @@ import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweic
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js"; import { personenLage } from "../../abwesenheit/trittAn1224.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand, nurBeantwortet } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
-import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
+import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { useLnDokumente } from "../../ln/useLnDokumente1225.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
@@ -108,14 +108,14 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
   // source » (section 4A, règle 1). Sans `waState`, les relances envoyées ne
   // sont pas connues : cela ne change NI la population des non confirmés NI
   // son compte, seulement l'échéance de relance, qui ne sert pas ici.
-  const ub = useUnbestaetigt(week);
+  const ub = useUnbestaetigt(week), lnKoepfe = useLnDokumente();
 
   const medTakt = medizinStand(), leute = personenLage(); return useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait le calcul
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
     const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, new Date(), einstellungen);
-    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnListe = week ? lnManagementListe(week, lnState || {}, null, lnKoepfe) : [];
     const lnBil = mgmtBilanz(lnListe);
     // n°212 : une escalade n'appartient pas à la semaine affichée, et le
     // paramètre s'appelle `lnAbgelehnt2x` — donc le SEUIL s'applique. On lit
@@ -155,7 +155,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt, leute]);
+  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, lnKoepfe, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt, leute]);
 }
 
 // ============================================================
@@ -965,7 +965,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     return nurUeberfaellige(s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l, fUeber);
   }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche, fUeber]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
-  const [filterAuf, setFilterAuf] = useState(false); /* téléphone : filtres pliés */ const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
+  const [filterAuf, setFilterAuf] = useState(true); /* téléphone : filtres ouverts, comme le 17.12. (Chef, 25.12.) ; le bouton les plie */ const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
   const filterLeeren = () => {
     setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
     setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche(""); setFUeber(false);

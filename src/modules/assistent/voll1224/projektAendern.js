@@ -2,7 +2,7 @@
 // Les portes sont celles de l'écran « Projekte » (projekte/repository.js), avec leurs droits. Le retour vérifie d'abord que personne n'a écrit entre-temps.
 import { txt, klein, nein, RUECKNAHME, tagLesen, datumZahlen } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { euro, zahlAusDe } from "../../../lib/format.js";
-import { kurz, ohneEnde, enthaelt, projektName, nummern, einProjekt, projektFinden, monatEnde, Halt, mitHalt } from "./projektHilfe.js";
+import { kurz, ohneEnde, enthaelt, projektName, nummern, einProjekt, mitOrt, projektFinden, monatEnde, Halt, mitHalt } from "./projektHilfe.js";
 
 export const AENDERN_TUER = Object.freeze({ FELD: "projektFeldAendern", SCHRITT: "nachtragSchritt", ANGABE: "nachtragAngabe", ZAHLUNG: "nachtragBezahlt", VARIANTE: "varianteAnnehmen" });
 const kopfZeilen = (p) => [["Projekt", projektName(p)], ...(nummern(p) ? [["Nummer", nummern(p)]] : [])];
@@ -28,7 +28,7 @@ const FELD_BSP = "Zum Beispiel: Setz das Budget vom Projekt Hanau Nord auf 85.00
 export const feldIm = (s) => (/\bbudget\b/iu.test(s) ? "budget" : /\b(?:auftraggeber|kunden?)\b.*\bauf\b/iu.test(s) ? "kunde" : /\b(?:beginn\S*|start\S*)\b/iu.test(s) ? "von" : /\bverläng\S*|\bend(?:e|datum|et|en)\b|\bläuft\s+bis\b|\bbis\b/iu.test(s) ? "bis" : null);
 async function feldLesen(o) {
   const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts geändert." }; const r = einProjekt(o.satz, offenVon(alle), FELD_BSP); if (r.halt) return r;
-  const p = r.projekt, feld = feldIm(o.satz), zeilen = kopfZeilen(p); if (!feld) return { halt: `Was soll sich ändern? ${FELD_BSP}`, zeilen };
+  const p = r.projekt, feld = feldIm(o.satz), zeilen = mitOrt(kopfZeilen(p), o); if (!feld) return { halt: `Was soll sich ändern? ${FELD_BSP}`, zeilen };
   let neu = null; if (feld === "budget") { neu = betragIm(o.satz, [r.genannt, p.pnr, ...(p.anrs || []), projektName(p)]); if (neu == null || !Number.isFinite(neu)) return { halt: `Auf welchen Betrag? ${FELD_BSP}`, zeilen }; }
   else if (feld === "kunde") { neu = ohneEnde((/\bauf\s+(?:den\s+kunden\s+)?(.+)$/iu.exec(o.satz) || [])[1] || ""); if (!neu) return { halt: "Welcher Kunde?", zeilen }; } else { neu = endeIm(o.satz, o.jetzt); if (!neu) return { halt: `Welcher Tag? ${FELD_BSP}`, zeilen }; }
   const alt = liesFeld(p, feld), z = { ...(p.zeitraum || {}), [feld]: neu }; if ((feld === "bis" || feld === "von") && txt(z.von) && txt(z.bis) && z.bis < z.von) return { halt: `Das Ende läge vor dem Beginn (${anzeigeTag(z.von)} bis ${anzeigeTag(z.bis)}).`, zeilen };
@@ -43,7 +43,7 @@ async function nachtragWaehlen(o, passt, bsp) {
   const [alle, projekte] = await Promise.all([o.lesen.pjNachtraege(), o.lesen.pjProjekte()]); if (!alle || !projekte) return { halt: "Die Nachträge sind nicht gelesen. Es wird nichts geändert." };
   const gibt = alle.filter((n) => n && n.status !== "storniert"), nr = gibt.filter((n) => txt(n.nr) && enthaelt(o.satz, n.nr)), p = projektFinden(o.satz, offenVon(projekte)).projekt, rein = nr.length ? nr : p ? gibt.filter((n) => n.projektId === p.id) : gibt;
   const wort = rein.length > 1 ? rein.filter((n) => txt(n.betreff) && enthaelt(o.satz, n.betreff)) : [], l = (wort.length ? wort : rein), ja = l.filter(passt);
-  const zeilen = p ? kopfZeilen(p) : []; if (!l.length) return { halt: p ? "In diesem Projekt gibt es keinen Nachtrag." : "Es gibt keinen Nachtrag.", zeilen }; if (ja.length !== 1) return { halt: ja.length ? `Welcher Nachtrag? Nenn bitte die Nummer. ${bsp}` : "Kein Nachtrag steht gerade an der Stelle, an der das geht.", zeilen: [...zeilen, ["Nachträge", kurz((ja.length ? ja : l).map(ntZeile))]] };
+  const zeilen = p ? mitOrt(kopfZeilen(p), o) : []; if (!l.length) return { halt: p ? "In diesem Projekt gibt es keinen Nachtrag." : "Es gibt keinen Nachtrag.", zeilen }; if (ja.length !== 1) return { halt: ja.length ? `Welcher Nachtrag? Nenn bitte die Nummer. ${bsp}` : "Kein Nachtrag steht gerade an der Stelle, an der das geht.", zeilen: [...zeilen, ["Nachträge", kurz((ja.length ? ja : l).map(ntZeile))]] };
   const n = ja[0], pr = projekte.find((x) => x && x.id === n.projektId); return { n, zeilen: [...(pr ? kopfZeilen(pr) : []), ["Nachtrag", `${txt(n.nr)} ${txt(n.betreff)}`.trim()], ["Betrag", euro(n.betrag || 0)], ["Stand", STATUS[n.status] || n.status]] };
 }
 const GRUND = /[,;.]?\s*\b(?:weil|wegen|grund:?|begründung:?|denn)\s+(.+)$/iu, NACH = /\b(?:ab|zurück)\s*,\s*(.+)$/iu;
@@ -65,7 +65,7 @@ async function schrittLesen(o) {
 // ---- 3. Betrag, Menge oder Begründung eines Nachtrags ; 4. Geld ist da ------------------------------------------------
 async function angabeLesen(o) {
   const bsp = "Zum Beispiel: Setz den Betrag vom Nachtrag N-003 auf 1.200 Euro"; const w = await nachtragWaehlen(o, (n) => ["erfasst", "pruefung"].includes(n.status), bsp); if (!w.n) return w; const { n, zeilen } = w;
-  const b = (/\bbegründung\b.*?(?::|\bauf\b|\bändern?\s+in\b)\s*(.+)$/iu.exec(o.satz) || [])[1], betr = (/\bbetreff\b.*?(?::|\bauf\b|\bin\b)\s*(.+)$/iu.exec(o.satz) || [])[1], geld = b || betr ? null : betragIm(o.satz, [n.nr]);
+  const b = (/\bbegründung\b.*?(?::|\bauf\b|(?:\b|\B(?=[äöüÄÖÜ]))ändern?\s+in\b)\s*(.+)$/iu.exec(o.satz) || [])[1], betr = (/\bbetreff\b.*?(?::|\bauf\b|\bin\b)\s*(.+)$/iu.exec(o.satz) || [])[1], geld = b || betr ? null : betragIm(o.satz, [n.nr]);
   const f = b ? ["begruendung", ohneEnde(b), "Begründung"] : betr ? ["betreff", ohneEnde(betr), "Betreff"] : Number.isFinite(geld) && geld != null ? ["betrag", geld, "Betrag"] : null; if (!f) return { halt: `Was soll sich ändern? ${bsp}`, zeilen };
   const zeig = (v) => (f[0] === "betrag" ? euro(v || 0) : txt(v) || "leer"), alt = n[f[0]] ?? null; if (String(alt) === String(f[1])) return { halt: "Das steht schon so.", zeilen };
   return { zeilen: [...zeilen.filter((z) => z[0] !== f[2]), [f[2], zeig(f[1])], ["Bisher", zeig(alt)]], schritt: { porte: AENDERN_TUER.ANGABE, args: { id: n.id, feld: f[0], alt, neu: f[1] }, text: `${f[2]} am Nachtrag ${txt(n.nr)} ändern` } };
@@ -78,7 +78,7 @@ async function zahlungLesen(o) {
 // ---- 5. eine gespeicherte Variante annehmen ----------------------------------------------------------------------
 async function varianteLesen(o) {
   const bsp = "Zum Beispiel: Nimm die Variante für Hanau Nord an: nur mit zwei Fahrzeugen, weil der Kunde den Termin hält"; const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts geändert." }; const r = einProjekt(o.satz.split(/:\s/u)[0], offenVon(alle), bsp); if (r.halt) return r;
-  const p = r.projekt, zeilen = kopfZeilen(p), l = (p.varianten || []).filter((v) => v && v.status !== "verworfen" && v.status !== "angenommen"); if (l.length !== 1) return { halt: l.length ? "Mehrere Varianten liegen da. Die Wahl triffst du im Projekt, dort stehen sie nebeneinander." : "In diesem Projekt liegt keine offene Variante.", zeilen };
+  const p = r.projekt, zeilen = mitOrt(kopfZeilen(p), o), l = (p.varianten || []).filter((v) => v && v.status !== "verworfen" && v.status !== "angenommen"); if (l.length !== 1) return { halt: l.length ? "Mehrere Varianten liegen da. Die Wahl triffst du im Projekt, dort stehen sie nebeneinander." : "In diesem Projekt liegt keine offene Variante.", zeilen };
   const t = ohneEnde(o.satz.split(/:\s/u).slice(1).join(": ")), g = GRUND.exec(o.satz), grund = g ? ohneEnde(g[1]) : "", bed = ohneEnde(t.replace(GRUND, "")).split(/\s*(?:;|,\s+und\s+|,)\s*/u).filter(Boolean); if (!bed.length || !grund) return { halt: `Wily braucht die Bedingung und den Grund. ${bsp}`, zeilen };
   return { zeilen: [...zeilen, ["Variante", txt(l[0].option)], ["Bedingungen", kurz(bed)], ["Begründung", grund]], offen: ["Der Wochenplan ändert sich damit noch nicht."], schritt: { porte: AENDERN_TUER.VARIANTE, args: { projektId: p.id, varianteId: l[0].id, bedingungen: bed, grund, profil: o.kontext.drole }, text: "Den Auftrag mit dieser Variante annehmen" } };
 }
@@ -86,11 +86,11 @@ async function varianteLesen(o) {
 const NT = /\bnachtr(?:ag|ags|äge|ägen)(?![\p{L}])/iu, KEIN_MANN = /\b(?:aufenthalt|vertrag|miete|aufgabe|krank|urlaub|schicht|stundensatz|unterkunft|bagger|gerät|befristung|frist)\w*/iu;
 const g = (id, titel, recht, re, lesen, passt) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht, re, lesen, ...(passt ? { passt } : {}) });
 export const AENDERN_GESTEN = Object.freeze([
-  g("nt_bezahlt", "Zahlung zum Nachtrag eintragen", ["nachtrag"], /\bnachtrag\b.*\b(?:bezahlt|überwiesen|eingegangen|zahlung\S*)\b/iu, zahlungLesen),
+  g("nt_bezahlt", "Zahlung zum Nachtrag eintragen", ["nachtrag"], /\bnachtrag\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:bezahlt|überwiesen|eingegangen|zahlung\S*)\b/iu, zahlungLesen),
   g("nt_angabe", "Nachtrag ändern", ["nachtrag"], /^(?:bitte\s+)?(?:setz|änder|korrigier|erhöh|senk|stell|mach|schreib)\S*\b.*\bnachtrag\b/iu, angabeLesen, (s) => /\b(?:auf|betrag|begründung|betreff)\b/iu.test(s) && !/^(?:bitte\s+)?(?:schreib|mach)\S*\s+(?:ein|mir)/iu.test(s)),
   g("nt_schritt", "Nachtrag weiterführen", ["nachtrag", "nachtrag_entscheiden", "ln"], /^(?:bitte\s+)?(?:lehn|genehmig|gib|reich|rechne|stornier|akzeptier|nimm|schick|setz|prüf|leg)\S*\b.*\bnachtrag\b|\bnachtrag\b.*\b(?:ablehnen|genehmigen|freigeben|einreichen|abrechnen|stornieren|genehmigt|abgelehnt|eingereicht)\b/iu, schrittLesen, (s) => NT.test(s) && !!schrittIm(s) && !/^(?:bitte\s+)?leg\S*\s.*\ban\b/iu.test(s)),
   g("var_annehmen", "Variante annehmen", ["nachtrag_entscheiden"], /^(?:bitte\s+)?(?:nimm|akzeptier|genehmig)\S*\b.*\bvariante\b/iu, varianteLesen),
-  g("pj_feld", "Projekt ändern", ["projekte"], /^(?:bitte\s+)?(?:setz|stell|änder|erhöh|senk|kürz|verläng|verschieb|leg)\S*\b.*(?:\bbudget\b|\b(?:projekts?|auftrags?|baustelle)\b.*\b(?:bis|auf|zum|ab)\b)|^(?:das\s+)?budget\b.*\b(?:auf|ist\s+jetzt)\b/iu, feldLesen, (s) => !!feldIm(s) && !NT.test(s) && !(KEIN_MANN.test(s) && !/\bbudget\b/iu.test(s)) && !/\babgeschlossen\b|\bscan\b|\bwarn/iu.test(s)),
+  g("pj_feld", "Projekt ändern", ["projekte"], /^(?:bitte\s+)?(?:setz|stell|änder|erhöh|senk|kürz|verläng|verschieb|leg)\S*\b.*(?:\bbudget\b|\b(?:projekts?|auftrags?|baustelle)\b.*\b(?:bis|auf|zum|ab)\b)|^(?:das\s+)?budget\b.*\b(?:auf|ist\s+jetzt)\b/iu, feldLesen, (s) => !!feldIm(s) && !/^(?:bitte\s+)?leg\p{L}*\s(?:[^,:]*\s)?an(?!\p{L})/iu.test(s) && !NT.test(s) && !(KEIN_MANN.test(s) && !/\bbudget\b/iu.test(s)) && !/\babgeschlossen\b|\bscan\b|\bwarn/iu.test(s)),
 ]);
 
 const repo = async () => (await import("../../projekte/repository.js")).projekteRepository; const ntVon = async (r, id) => ((await r.nachtraege()) || []).find((n) => n && n.id === id) || null, WEG = () => nein("weg", "Diesen Nachtrag gibt es nicht mehr."), ANDERS = () => nein("geaendert", "Daran wurde inzwischen gearbeitet. Es wird nichts geändert.");

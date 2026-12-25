@@ -4,7 +4,7 @@
 //  Eine Schicht ohne Montag (« schicht:0-1 ») meint die Woche von heute : gemerkt wird sie mit ihrem Montag, sonst wäre es nächste Woche eine andere.
 //  Speicher : geprueft-speicher.js.
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../../dates.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../dates.js"; import { uhr } from "./vertrag.js";
 
 const txt = (v) => String(v ?? "").trim(), FEHLT = new Set(["person", "absage", "niemand"]);
 /** So viele Zeilen nimmt auch der Server ; die ältesten gehen zuerst. */
@@ -28,3 +28,5 @@ export function schichtOrt(ding, weeks) {
   const w = (Array.isArray(weeks) ? weeks : []).find((x) => x && x.monday && berlinTag(new Date(x.monday)) === m[1]), b = w && Array.isArray(w.blocks) ? w.blocks[+m[2]] : null, d = m[3] == null ? null : +m[3], t = b && (b.titles || []);
   const ort = t ? txt(d == null ? "" : t[d]) || txt(t.find((x) => txt(x))) : ""; return ort ? { ort, tag: d == null ? "" : berlinTagPlus(m[1], d) } : null;
 }
+/** « heute um 14:05 », « gestern um 14:05 », sonst « am 23.12.2026 um 14:05 » : dieselben Worte bei « Zuletzt gelöst » und bei « Wieder offen ». */
+export const wannWort = (am, jetzt = new Date()) => { const d = new Date(am), t = berlinTag(d), h = berlinTag(jetzt); return `${t === h ? "heute" : t === berlinTagPlus(h, -1) ? "gestern" : `am ${anzeigeTag(t)}`} um ${uhr(d)}`; };

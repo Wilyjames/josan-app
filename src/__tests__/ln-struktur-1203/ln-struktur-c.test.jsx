@@ -254,7 +254,7 @@ describe("④ les liens d'hier mènent à leur zone ; les ancres des onglets res
   });
   it("les ancres du bandeau d'hier sont portées par le même onglet", () => {
     expect(LN_STRUKTUR_ANKER).toEqual({ ar: "ln-volet-ausgabe-rueckgabe", praesenz: "ln-volet-praesenz", postfach: "ln-volet-postfach", dossier: "ln-volet-dossier" });
-    expect(lies(VUE)).toContain('<span className="fns" data-anker="ln-ar-andere-wochen"> +{arZp.andere} {tt("in anderen Wochen")}</span> : null }}');
+    expect(lies(VUE)).toContain('hinweis={{ ausgabe: arZp.andere > 0 ? <span data-anker="ln-ar-andere-wochen">+{arZp.andere} {tt("in anderen Wochen")}</span> : ""');   // 25.12.2026 (Chef) : « Ausgabe · Rückgabe » est de nouveau une entrée
   });
 });
 
@@ -300,7 +300,7 @@ describe("⑥ la paie", () => {
       expect(s, f).not.toMatch(/from "[^"]*(lohn|zeitbefund|zeiterfassung|abwesenheit)[^"]*"/);
     }
     const panels = lies(VUE).match(/<LnPruefPanel [^>]*\/>/g);
-    expect(panels).toHaveLength(2);
+    expect(panels).toHaveLength(1);   // 25.12.2026 (Chef) : une seule fois, en haut de chaque onglet, comme avant la nouvelle structure
     for (const p of panels) expect(p).toBe("<LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />");
   });
 });
@@ -393,7 +393,7 @@ describe("C-2 · revue M3 (a)–(h)", () => {
   });
   it("(f) la bande du Ressort sous AN : les titres des zones ; chaque sous-onglet a un libellé, aucun id brut", () => {
     const g = modulBandGlieder({ bereiche: LN_ZONEN, aktiv: "pruefen", onWahl: () => {} });
-    expect(g.map((x) => x.label)).toEqual(["Zu prüfen", "Fehlend", "Abrechnung", "Woche", "Archiv"]);
+    expect(g.map((x) => x.label)).toEqual(["Zu prüfen", "Ausgabe · Rückgabe", "Fehlend", "Abrechnung", "Woche", "Archiv"]);
     for (const z of LN_ZONEN) for (const sg of z.segs) expect(LN_NEU_LABEL[sg] || LN_REITER_LABEL[sg], sg).toBeTruthy();
     expect(lies("src/modules/ln/components/LnStrukturKopf.jsx")).toContain("reiterLabel={{ ...LN_REITER_LABEL, ...LN_NEU_LABEL }}");
     // C-3 : les compteurs « à faire » sont peints par ZentraleBand (enteteModell.js intact) ; LMV les annonce dans `zahlen`

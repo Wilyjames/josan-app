@@ -11,7 +11,7 @@ Ensuite, il se COMPORTE selon le niveau d'autonomie réglé (1 à 5). Tout doit 
 Hors de la paie, tout doit pouvoir tourner seul.
 
 ## Les niveaux, tels que le code les porte (à citer, ne pas réinventer)
-- Les 5 niveaux sont `STUFEN` (`src/modules/zwillingRegler/etape7/stand.js:104`) : 1 Informieren, 2 Vorschlagen,
+- Les 5 niveaux sont `STUFEN` (`src/modules/zwillingRegler/etape7/stand.js:112`) : 1 Informieren, 2 Vorschlagen,
   3 Nach Ja ausführen, 4 Selbst in Grenzen, 5 Lernt selbst (« Noch nicht verfügbar »).
 - Lecteur client par domaine : `autopilotStufe(domaine)` et `autopilotDarf(domaine, noetig)` (`src/lib/autopilot/autopilot.js:55-66`).
   La règle (`AUTOPILOT_REGEL`, l.37) : ≤ 2 propose, 3 prépare et attend un Ja, ≥ 4 agit seul.

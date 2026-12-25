@@ -32,7 +32,7 @@ import { maAnsichtLesequittung } from "../../lib/roles.js";
 import { useNotifications } from "../notifications/hooks.js";
 import { zaehleUngelesen } from "../notifications/logic.js";
 import DispoFaden from "./DispoFaden.jsx";
-import TeamChats from "./TeamChats.jsx";
+import TeamChats from "./TeamChats.jsx"; import { zuAntraege } from "../../lib/navigation/zuAntraege.js";
 import TeamGesendet from "./TeamGesendet.jsx";
 import TeamFuerDich from "./TeamFuerDich.jsx"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { leseFehlerOhneKopie, zustandNeuLesen } from "../../lib/leseFehler.js";
 import { useTeamFuerDich } from "./useTeamFuerDich.js";
@@ -176,7 +176,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "bell") return setAnsicht("todo");   // FIX-TEAM 09.11 (Proprietaire) : plus de Mitteilungen — toute cible « bell » mène à Für dich, où vivent les Hinweise
     if (v === "archive") return setAnsicht("archiv");   // M28 : « Archiviert » mène aux chats archivés
     if (v === "todo") return setAnsicht("todo");
-    if (v === "sent") return setAnsicht("sent");
+    if (v === "sent") return setAnsicht("sent"); if (v === "antr") return zuAntraege();   // 25.12 : l'onglet « Anträge » du 02.11. redevient visible
     setAnsicht("list");
   }, []);   // rev-mateam F16 : rien d'autre n'est lu (onMitteilungen ne sert plus depuis FIX-TEAM 09.11)
   // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)

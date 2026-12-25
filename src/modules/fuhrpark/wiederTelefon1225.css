@@ -1,0 +1,14 @@
+/* 25.12.2026 · A4 (ordre du Chef : « tout doit être remis comme c'était avant ») : Fuhrpark, Unterkunft et Fahrgemeinschaft au téléphone.
+   Une boîte de 62 % de l'écran cachait les gestes des fiches. Jusqu'à dix fiches : la liste entière, comme avant.
+   Au-delà : une boîte où une fiche tient avec ses gestes (les longues listes gardent leur boîte, ordre du 24.12.). */
+@media screen and (max-width: 620px) {
+  .shell .content :is([data-anker="fp.fahrzeuge"], [data-anker="fzzuord"], [data-anker="fp.uebergabe"], [data-anker="fzpostfach"]) .kf-liste:not(#_):not(:has(> :nth-child(11))),
+  .shell .content .fg-bereich :is(.lange-liste, .sec-b):not(#_):not(:has(> :nth-child(11))),
+  .shell .content .uke-liste:not(#_):not(:has(> :nth-child(11))),
+  .shell .content :is([data-anker="fzbedarf-woche"], [data-anker="baustellen-adressen.panel"]) .table-scroll:not(#_):not(:has(tbody > tr:nth-child(11))) { max-height: none; overflow-y: visible; }
+  .shell .content :is([data-anker="fp.fahrzeuge"], [data-anker="fzzuord"], [data-anker="fp.uebergabe"], [data-anker="fzpostfach"]) .kf-liste:not(#_):has(> :nth-child(11)),
+  .shell .content .fg-bereich :is(.lange-liste, .sec-b):not(#_):has(> :nth-child(11)),
+  .shell .content .uke-liste:not(#_):has(> :nth-child(11)),
+  .shell .content :is([data-anker="fzbedarf-woche"], [data-anker="baustellen-adressen.panel"]) .table-scroll:not(#_):has(tbody > tr:nth-child(11)),
+  .shell .content :is([data-anker="fzzuord"], [data-anker="fzfuehrerschein"]) .tbl-karten > .tbl:not(#_) { max-height: 88vh; }
+}

@@ -1,0 +1,51 @@
+// ============================================================
+//  DIE WACHE VOR DEM TRAINIERTEN LESER (MA-1, 25.12.2026 ; Befunde von Z0 an 1802a8593bd). PUR.
+//  Das Modell nennt eine Klasse ; diese Wache fragt nur, ob der gesagte Satz dazu passt :
+//   ① Eine Frage öffnet durch den Leser nie eine Karte, auch nicht als Knopf.
+//   ② Eine Karte Nachricht, Übersetzung, Ersatz, Aufgabe braucht ihr Wort im Satz ; sonst bleibt sie ein Knopf.
+//   ③ Zwei Bitten in einem Satz : die Karte für eine davon gilt nie allein (die zweite würde verschwiegen).
+//   ④ Das Gegenteil des Gesagten ist nicht einmal ein Knopf (« ablehnen » → « Genehmige »).
+//  passt(lesart, satz) → "ja" (darf allein gelten) | "knopf" | "nein".
+// ============================================================
+const FRAGEWORT = "(?:wer|wem|wen|wessen|wie|wieviele?|was|wann|wo|woher|wohin|womit|warum|wieso|weshalb|welche[rsnm]?|obs?)";
+const AM_ANFANG = new RegExp(`^(?:(?:und|also|äh|ähm|sag\\s+mal|du|wily|hallo|na)[\\s,]+)*(?:(?:bis|seit|ab|von|für|mit|bei|an|in|auf|zu|aus|um)\\s+)?${FRAGEWORT}(?![\\p{L}])`, "iu"), AM_ENDE = new RegExp(`(?:^|\\s)${FRAGEWORT}[\\s.!]*$`, "iu");
+const VERB_VORN = /^(?:(?:und|also|du|wily|sag\s+mal)[\s,]+)*(?:hat|hot|hod|hatte|haben|habt|ist|is|isch|sind|san|war|waren|gibt['’]?s?|gibbet|gibts|darf|muss|brauch(?:t|en)|fährt|kommt|arbeitet|läuft|stimmt)(?![\p{L}])/iu, HOEFLICH = /^(?:kannst|könntest|kann|könnte|würdest|magst|willst|könnten|können|würden)(?![\p{L}])/iu;
+const KURZ = new RegExp(`(?:^|\\s)(?:wer|wem|wen|wie|wann|wo|warum|welche[rsnm]?)(?=\\s|$)`, "iu");
+const TUN = /(?:^|[^\p{L}])(?:sag|sagt|schicke?|gib|setze?|mache?|trage?|nimm|stelle?|lösche?|buche?|frage?|schreibe?|plane?|lege?|bestelle?|erinnere?|suche?|hole?|ruf|zieh|streich|storniere?|verschiebe?|genehmige?|häng|lass|kündige?|bestätige?)(?![\p{L}])/giu;
+/** Eine Frage : Fragezeichen (außer « kannst du … ? »), Fragewort vorn, hinten oder in einem ganz kurzen Satz, oder das Verb vorn. */
+export function istFrage(roh) {
+  const s = String(roh || "").trim(); if (HOEFLICH.test(s)) return false;
+  return /\?\s*$/u.test(s) || AM_ANFANG.test(s) || (AM_ENDE.test(s) && !s.match(TUN)) || VERB_VORN.test(s) || (s.split(/\s+/u).length <= 5 && KURZ.test(s) && !s.match(TUN));
+}
+const zweiBitten = (s) => new Set([...s.toLowerCase().matchAll(TUN)].map((m) => m[0].replace(/[^\p{L}]/gu, "").slice(0, 4))).size > 1 && /[,;]|\s(?:und|un|dann|außerdem|auch)\s/iu.test(s);
+//  Klasse → das Wort, ohne das sie nur ein Knopf ist
+const BRAUCHT = [
+  [/^(?:nachricht-senden|kom-|g:(?:team|besatzung|gruppe_schreiben|plan-senden)|ma_(?:nachricht|kollege|team_schreiben))/u, /schreib|schick|send|sag|bescheid|nachricht|info|richt|teil|meld|text|mitteil/iu],
+  [/^g:uebersetzen/u, /übersetz|uebersetz|heißt|heisst|(?:schreib|schick|sag)/iu],
+  [/^(?:g:po_(?:kann_nicht|ersatz)|po_ersatz)/u, /ersatz|ersetz|statt|spring|vertret|ablös|anstelle|fäll\p{L}*\s.*aus|ausfall|ausgefallen|besetz|such|(?:raus|rein|weg)(?![\p{L}])|für\s+(?:ihn|sie|den|die)/iu],
+  [/^g:(?:aufgabe|vorschlag-aufgabe)$/u, /aufgabe|to-?do|erledig|kümmer|zuweis|soll\s/iu],
+  [/^g:meldungag|^ma_(?:problem|abweichung|anliegen|frage)/u, /meld|problem|kaputt|gefähr|fehlt|büro|frag|bitte|brauch|defekt|umgefallen|abweich|mangel|schad|ruf/iu],
+];
+//  [die Lesart sagt …, der Satz sagt …] : das Gegenteil, oder es fehlt jedes Wort dafür
+const WEG = /stornier|lösch|entfern|streich|absag|aufheb|annull|beend|rückgängig|zurücknehm|zieh\p{L}*\s.*zurück|nimm\s.*zurück|doch\s+nicht|nicht\s+mehr|abmeld|(?:raus|weg)(?![\p{L}])/iu, NEIN = /ablehn|abgelehnt|lehn\p{L}*\s.*ab(?![\p{L}])|nicht\s+genehm|keinesfalls|(?:gibt['’]?s|gibts)\s+nicht|sag\s+nein/iu;
+const GEGENTEIL = [
+  [/^(?:Genehmig|Bestätig|Gib\s.*\sfrei(?![\p{L}])|Übernimm|Zahl\s)/u, (s) => NEIN.test(s)],
+  [/^(?:Lehn)/u, (s) => !/ablehn|abgelehnt|lehn|nein|nicht|kein|zu\s+teuer|(?:gibt['’]?s|gibts)\s+nicht/iu.test(s)],
+  [/^(?:Stornier|Lösch)/u, (s) => !WEG.test(s)],
+  [/^Storniere\s+den\s+Urlaub/u, (s) => !/urlaub\p{L}*\s(?:(?!wagen|auto|kasten|bus).)*(?:stornier|lösch|entfern|streich|absag|raus|weg|zurück|doch\s+nicht|nicht\s+mehr)|(?:stornier|lösch|entfern|streich)\p{L}*\s.*urlaub|kein\p{L}*\s+urlaub/iu.test(s)],
+  [/^Fordere\s.*zurück/u, (s) => /(?:ist|sind|hat|wurde|wieder)\s.*zurück|zurück(?:gezahlt|gegeben|gekommen|bekommen)/iu.test(s)],
+  [/neue\s+(?:Schicht|Posten)|einen\s+Posten|noch\s+(?:einen|eine)\s/u, (s) => /nur\s+noch|reich(?:t|en)|genüg|weniger|zu\s+viel|kein\p{L}*\s+(?:zwei|drei|vier|fünf|\d)/iu.test(s)],
+];
+//  Das Wort, das filtert (S1, Rejeu 25.12.) : steht es im Satz und fehlt es in der Lesart, dann hat die Lesart es verloren (« Wie viele Nachtstunden » → alle Stunden)
+const FILTER = [
+  [/nacht|nächte/iu], [/fehl\p{L}*|(?:^|\s)(?:ohne|kein\p{L}*|nie|niemals|noch\s+nicht)(?=\s|$|[?.,!])/iu, /fehl|ohne|kein|nie|nicht|offen|unvollständig|überfällig/iu], [/geschlossen|abgeschlossen|erledigt/iu], [/doppelt/iu, /doppelt|zwei/iu], [/verlust|(?:im|ins)\s+minus/iu, /verlust|minus|gewinn|mehr\s+Kosten/iu],
+  [/vergleich|verglichen|\sgegen\s|gegenüber/iu, /vergleich|gegen|entwickelt|mehr|weniger/iu], [/teilzeit|minijob|vollzeit/iu], [/seit\s+wann/iu, /seit|wann/iu], [/letzte[ns]?\s+mal|zuletzt/iu, /letzte|zuletzt|wann/iu], [/pro\s+(?:monat|woche|tag|jahr|kopf|person|mann)|je\s+(?:monat|woche|tag|person|kunde)/iu, /pro|je|monat\s+für|woche\s+für|durchschnitt|schnitt/iu],
+  [/sprach\p{L}*|(?:polnisch|rumänisch|russisch|türkisch|arabisch|englisch|deutsch|ukrainisch)(?!\p{L})/iu, /sprach|sprich/iu], [/wochenende|samstags?|sonntags?/iu, /wochenende|samstag|sonntag/iu], [/feiertag/iu], [/meiste[nrs]?|wenigste[nrs]?|höchste[nrs]?|teuerste[nrs]?/iu, /meiste|wenigste|höchste|teuerste|am\s+\p{L}+sten|stark|größte/iu],
+];
+export const verliertFilter = (lesart, roh) => FILTER.some(([da, dort]) => da.test(roh) && !(dort || da).test(lesart));
+export function passt(x, roh) {
+  const s = String(roh || ""), auftrag = x.art === "auftrag"; if (!auftrag) return "ja";
+  if (istFrage(s) || GEGENTEIL.some(([l, g]) => l.test(x.satz) && g(s)) || (/^g:uebersetzen/u.test(x.id || "") && !BRAUCHT[1][1].test(s))) return "nein";
+  if (zweiBitten(s) || x.verliert || BRAUCHT.some(([k, w]) => k.test(x.id || "") && !w.test(s))) return "knopf";
+  return "ja";
+}

@@ -49,7 +49,7 @@ export const ressourcenFragen = ({ B, P, Z, ZEIT }) => [
   B(`welche[rsn]? ${FZ} (?:ist|sind)${ZEIT}(?: gerade)? (?:gesperrt|nicht fahrbereit|nicht einsatzbereit)${ZEIT}`, Z("fz-f8", "gesperrt $1$2")),
   B(`(?:wer|welcher fahrer) hat (?:sein|das|ihr|sein[en]*) (?:${FZ}|protokoll|übergabe)(?: noch| immer)* nicht (?:unterschrieben|bestätigt|übernommen|quittiert)`, Z("fz-f2")),
   B(`(?:was|wie viel) (?:kostet|kosten|kostete)(?: uns)?${ZEIT} (?:der|die|unser|unsere) (?:ganze )?(?:fuhrpark|autos|fahrzeuge|flotte|wagen)${ZEIT}(?: im monat| pro monat| monatlich)?`, Z("fz-f5", "$1$2")),
-  B(`(?:kann|darf|könnte) (?:.+?)${ZEIT} (?:den|das|die) (.*(?:auto|wagen|bus|fahrzeug|transporter|kombi|sprinter|vito|caddy)(?: \\S+)?)(?: haben| nehmen| fahren| bekommen| kriegen)${ZEIT}`, Z("fz-f1", "〔$2〕$1$3"), FUHR),
+  B(`(?!darf \\S+(?: \\S+)? (?:den|einen|das) (?:bus|auto|wagen|transporter|sprinter) fahren)(?:kann|darf|könnte) (?:.+?)${ZEIT} (?:den|das|die) (.*(?:auto|wagen|bus|fahrzeug|transporter|kombi|sprinter|vito|caddy)(?: \\S+)?)(?: haben| nehmen| fahren| bekommen| kriegen)${ZEIT}`, Z("fz-f1", "〔$2〕$1$3"), FUHR),
   // Kraftstoff
   B(`wer (?:hat|tankt)${ZEIT} (?:zu viel|zuviel|auffällig viel)(?: getankt| sprit| geld)*${ZEIT}(?: getankt)?`, Z("fuel-f5", "$1$2")),
   P(`(?:ist|passt|geht|stimmt)(?: die| der)? (?:tank)?(?:anfrage|antrag) (?:von|vom)(?: der)? (.+?)(?: so)?(?: ok| okay| in ordnung| richtig| gut| plausibel| zu hoch| zu teuer| klar)*`, Z("fuel-f5", "offen 〔$1〕"), 1),

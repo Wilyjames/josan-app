@@ -11,7 +11,7 @@
 //  Mitarbeiter à cliquer sans lire — et le jour où l'horaire change
 //  vraiment, il clique sans lire.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { vorAbfahrt } from "../../lib/betriebswerte1225.js";
 import { dayDate } from "../../lib/dates.js";
 // La normalisation et la comparaison d'empreintes vivent DANS lib/woche.js,
 // à côté de `schnappschuss`/`fingerprint` : la porte de confirmation (« sans
@@ -99,7 +99,7 @@ export const RELANCE_REGELN_STANDARD = {
   elAlarmAb: 24,
   ersatzAb: 8,       // imminente : on ne relance plus, on remplace
 };
-export const relanceRegelnMitStandard = (r) => ({ ...RELANCE_REGELN_STANDARD, ...(r || {}) });
+export const relanceRegelnMitStandard = (r) => ({ ...RELANCE_REGELN_STANDARD, ...vorAbfahrt(), ...(r || {}) });
 
 // §3.4 (Konzept Optimierung 08.08) — L'ESCALADE SUIT LE TEMPS QUI RESTE,
 // pas le nombre de rappels déjà envoyés. À six heures du départ, un premier
