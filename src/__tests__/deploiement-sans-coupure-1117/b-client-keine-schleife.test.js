@@ -29,27 +29,29 @@ function lagerNeu(werte = {}) {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, m };
 }
 function el(tag) {
-  return { tag, enfants: [], ecoute: {}, isConnected: true, setAttribute() {}, appendChild(c) { this.enfants.push(c); return c; },
+  return { tag, enfants: [], ecoute: {}, isConnected: true, setAttribute() {}, appendChild(c) { this.enfants.push(c); return c; }, removeChild() {},
     addEventListener(t, fn) { (this.ecoute[t] ||= []).push(fn); }, querySelector() { return null; } };
 }
-/** Un départ de page où l'app ne démarre pas : boot-wache tourne, ses 12 s passent. */
+/** Un départ de page où l'app ne démarre pas : boot-wache tourne, ses 12 s passent. 25.12.2026 (Ordre du Chef) : l'image reste nue ; le bouton
+ *  ne vient que sans réseau (netz-weg-1225.test.js). */
 function bootStart({ local = null, sitzung = null }) {
-  const log = { reload: 0 }; const uhren = []; const boot = el("div");
+  const log = { reload: 0 }; const uhren = []; const boot = el("div"); let takt = null, vor = -12_000;
   const fenster = {
     location: { reload: () => { log.reload++; quellen.push({ quelle: "boot-wache", t: Date.now() }); } },
     setTimeout: (fn, ms) => { uhren.push({ fn, ms }); return uhren.length; },
     addEventListener() {},
     document: { getElementById: (id) => (id === "boot0" ? boot : null), createElement: el },
     navigator: { onLine: true },   // sans serviceWorker ni caches : rechargement direct
-    Date, Promise,
+    setInterval: (fn) => { takt = fn; return 1; }, clearInterval() {},
+    Date: { now: () => Date.now() + vor }, Promise,
   };
   if (local) fenster.localStorage = local;
   if (sitzung) fenster.sessionStorage = sitzung;
   fenster.window = fenster;
   vm.runInNewContext(BOOT, fenster);
-  uhren.find((u) => u.ms === 12000).fn();
+  takt(); expect(log.reload, "rien avant 12 s").toBe(0); vor = 0; takt();
   for (const u of uhren.filter((x) => x.ms === 2500)) u.fn();
-  return { log, schirm: boot.enfants.length === 1 };
+  return { log, schirm: boot.enfants.length === 0 };
 }
 
 // Le DOM minimal des chemins de rechargement (pas de jsdom dans la maison) : un onglet sans saisie, visible,
@@ -65,7 +67,7 @@ beforeEach(() => { quellen.length = 0; vi.useFakeTimers({ toFake: ["Date", "setT
 afterEach(() => { vi.useRealTimers(); });
 
 describe("① TÉMOIN — sans clé : l'app ne démarre pas, l'écran parle, rien ne recharge", () => {
-  it("bundle d'entrée en HTML → 12 s → écran « Die App startet nicht », zéro rechargement (09:24Z)", () => {
+  it("bundle d'entrée en HTML → 12 s → l'image seule, zéro rechargement (09:24Z)", () => {
     const { log, schirm } = bootStart({ sitzung: lagerNeu() });
     expect(schirm).toBe(true);
     expect(log.reload).toBe(0);

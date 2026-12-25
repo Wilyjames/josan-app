@@ -16,7 +16,7 @@ import { cssDateiAn } from "./css-datei-1223.mjs";
 
 export const META = "app-stil-start";
 /** Les modules dont le morceau (et tout ce qu'il importe) peut dessiner avant la feuille entière. */
-export const WURZELN = Object.freeze(["/src/main.jsx", "/src/AuthGate.jsx", "/src/ma/MaSchlank.jsx", "/src/ma/heuteSofort.js", "/src/legacy/App.jsx", "/src/legacy/bueroTeile.gebaut.js", "/src/legacy/appDispo.gebaut.jsx", "/src/legacy/appMa.gebaut.jsx"]);
+export const WURZELN = Object.freeze(["/src/main.jsx", "/src/AuthGate.jsx", "/src/ma/MaSchlank.jsx", "/src/legacy/App.jsx", "/src/legacy/bueroTeile.gebaut.js", "/src/legacy/appDispo.gebaut.jsx", "/src/legacy/appMa.gebaut.jsx"]);
 export const cssStartAn = (env = process.env) => !!env && env.VITE_PERF_CSS_START_1225 === "an" && env.VITE_PERF_MA_LEICHT_1223 === "an" && cssDateiAn(env);
 const norm = (id) => String(id).split("?")[0].split("\\").join("/");
 

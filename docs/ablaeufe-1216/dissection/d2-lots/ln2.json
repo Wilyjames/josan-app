@@ -3599,7 +3599,8 @@
     "src/modules/ln/managementRepository.js:1476",
     "src/modules/ln/managementRepository.js:1489",
     "src/modules/ln/managementRepository.js:1525",
-    "src/modules/ln/kanalRepository.js:247"
+    "src/modules/ln/kanalRepository.js:247",
+    "src/modules/ln/managementRepository.js:1462"
    ],
    "raison": "Semis de démonstration (state:ln, aperçus file:, Tankbelege state:fuelreq/state:tankbelegzuordnung, Verlauf de démo, canal Sakra) : aucune valeur métier."
   },

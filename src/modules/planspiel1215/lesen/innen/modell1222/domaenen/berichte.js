@@ -41,6 +41,7 @@ const anfragen = (K) => liste(K.q.lnAnfragen).filter((a) => istObj(a) && txt(a.i
     fuenf: { geplant: zeit ? `Nachweis für ${zeit}.` : "Nachweis ohne eingetragenen Zeitraum.", getan: `Angefordert${a.am ? ` am ${datum(a.am)}` : ""}.`, beweise: "Die Anforderung in der App.", fehlt: offen ? "Der Nachweis." : "Nichts.", geste: gesteSatz(gesten) } };
 });
 
+const MEHR = { fehlt: "fehlen", abgeleitet: "warten auf die Unterschrift" };
 /** Les preuves ouvertes d'une Baustelle dans UNE semaine passée, réunies. */
 function alteKiste(K, l) {
   const s0 = l[0], je = (st) => l.filter((s) => s.ln.st === st), zahlen = ["fehlt", "abgelehnt", "abgeleitet", "eingereicht"].map((st) => [st, je(st).length]).filter(([, n]) => n);
@@ -49,7 +50,7 @@ function alteKiste(K, l) {
   const wer = nurPruefen ? "LN-Management" : lnVerantwortlich(l.find((s) => s.ln.st !== "eingereicht") || s0);
   const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich, objekt: { art: "kasten", bi: s0.bi } });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
-  const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${st === "fehlt" && n > 1 ? "fehlen" : LN_TEXT[st]}`).join(", ");
+  const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${n > 1 && MEHR[st] ? MEHR[st] : LN_TEXT[st]}`).join(", ");
   const sorten = gruppeSorten(K.q, l.map((s) => (s.je == null || !s.personen.length ? null : s.je)));
   return { ...(sorten ? { sorten } : {}), id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: s0.baustelle, titel: `Leistungsnachweise ${s0.baustelle}, ${kw}`, kurz: `Nachweise ${kw} · ${zahlWort(l.length, "Tag", "Tage")}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
     links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}${dateiSatz(K, s) ? `. ${dateiSatz(K, s)}` : ""}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,

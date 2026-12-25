@@ -34,7 +34,7 @@ export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
   gefahr = true, wort = null, eingabe = null, geheimnis = null,
-  onOk, onAbbrechen, zurueckSchliesst = false, ic = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
+  onOk, onAbbrechen, zurueckSchliesst = false, ic = null, folgen = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
 }) {
   const okRef = useRef(); const offenSeit = useRef(0);   // P084-01 / 093-F2 : l'instant d'ouverture — le clic du voile qui arrive avec elle (2e tap d'un double tap) n'est pas un « Abbrechen »
   const [wortEingabe, setWortEingabe] = useState("");
@@ -138,6 +138,7 @@ export default function Bestaetigen({
                 placeholder={wort} />
             </div>
           )}
+          {folgen ? folgen({ ok: () => (frei ? (onOk && onOk(freitext), true) : false), weg: onAbbrechen }) : null}
         </div>
         <div className="m-actions">
           {/* Annuler d'abord : c'est le choix sans conséquence.

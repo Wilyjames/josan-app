@@ -12,6 +12,7 @@
 //  « rendu hors ligne » sans défaut ; il est monté par l'aiguillage de
 //  FahrzeugProtokollSheet.
 // ============================================================
+import FolgenTor from "../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useRef, useState } from "react"; import { fz4Toast, fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../i18n.js"; import DatumZeitFeld from "../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
 import { clean } from "../../lib/format.js";
@@ -95,7 +96,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
 
   const formular = () => ({ ...f, version: FORMULAR_VERSION, empfaenger: uebernahme ? (ma?.name || maName) : (f.uebergeber || null), uebergeber: uebernahme ? f.uebergeber : (ma?.name || maName) });
 
-  const speichern = async () => {
+  const speichern = async (fo = null) => {
     if (laeuft.current) return;
     laeuft.current = true; setBusy(true); setFehler("");
     try {
@@ -124,7 +125,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
       const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
       toast && toast(fz4Toast("✓", tt(uebernahme ? "Fahrzeug übernommen — Protokoll unterschrieben" : "Fahrzeug zurückgegeben — Protokoll unterschrieben") + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt)), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit
-      onClose && onClose();
+      folgeTun(fo); onClose && onClose();
     } catch (e) {
       setFehler(klartextBreit(tt(e && e.message ? e.message : "Nicht gespeichert")));
       toast && toast(tt(e && e.message ? e.message : "Nicht gespeichert"), "err");
@@ -210,8 +211,9 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           </div>
           <p className="jf-fuss">{FUSS} · {FORMULAR_VERSION}</p>
           {fehler && <div className="hint rot fp-form-fehler">{fzI("✕")}{fehler}</div>}
+          {!selbst && (!uebernahme || ma) ? <FolgenTor geste="haus" folge={folgeFuer("fz_fahrer", { fahrzeugId: fahrzeug.id, maId: uebernahme ? ma.id : null, name: uebernahme ? ma.name : "" }, "Unterschreiben")} onTun={(fo) => { if (busy || !allesBestaetigt || gesperrt || !sigMa) return false; speichern(fo); return true; }} /> : null}
           <div className="kf-lt-akt">
-            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} title={statusSperre || rueckSperre ? tt(statusSperre || rueckSperre) : uebernahme && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}` : gesperrt ? tt(fs.label) : !allesBestaetigt ? tt("Erst die Bestätigungen in Abschnitt 6 ankreuzen — dann unterschreiben.") : ""} onClick={speichern}>
+            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} title={statusSperre || rueckSperre ? tt(statusSperre || rueckSperre) : uebernahme && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}` : gesperrt ? tt(fs.label) : !allesBestaetigt ? tt("Erst die Bestätigungen in Abschnitt 6 ankreuzen — dann unterschreiben.") : ""} onClick={() => speichern()}>
               {fzI("✓")}{uebernahme ? tt("Übergabe verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
             <button type="button" className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
           </div>

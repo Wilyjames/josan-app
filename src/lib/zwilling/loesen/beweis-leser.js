@@ -48,10 +48,11 @@ async function posten(ursache, dinge, Q) {
   const heute = await montagJetzt(Q), [weeks, antraege, M, roh] = await Promise.all([Q.wochen(montageVon(dinge, heute)), Q.lies("state:antraege", []), Q.motor(), Q.stand()]); if (!roh || !Array.isArray(roh.weeks)) throw FEHLT("Plan der App");
   const stufen = await schichtStufen(dinge, weeks, Q), neu = new Map(weeks.map((w) => [txt(w.tag), w])), stand = { ...roh, antraege: L(antraege), weeks: [...roh.weeks.filter((w) => !neu.has(txt(w && w.tag))), ...weeks].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) };
   const r = await (ursache === "doppelt" ? M.doppeltWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt() }) : M.ersatzWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt(), anzahl: 1 })); if (!r) throw FEHLT("Plan im Motor");
-  const aus = new Map();
+  const aus = new Map(), R = ursache === "doppelt" ? null : await import("./beweis-rest.js"), D = await import("../../dates.js");
   for (const d of dinge) {
-    const x = r.je[d.id], s = stufen.get(d.id), wege = L(x && x.wege).length > 0, zu = !!x && !wege && [M.SCHON, M.NICHT_DOPPELT].includes(x.grund), da = wege || (!!x && x.grund === M.KEIN_ERSATZ);
-    aus.set(d.id, zu ? { offen: false, eingetragen: true, ...(s ? { gesendet: s.gesendet, zugesagt: s.zugesagt } : {}) } : da ? { offen: true, grund: ursache === "doppelt" ? "Die Person steht noch auf zwei Baustellen." : "Hier fehlt noch jemand.", eingetragen: false } : null);   // nicht gerechnet oder keine kommende Schicht : kein Urteil
+    const x = r.je[d.id], s = stufen.get(d.id), o = ort(d.id, heute), wege = L(x && x.wege).length > 0, zu = !!x && !wege && [M.SCHON, M.NICHT_DOPPELT].includes(x.grund), da = wege || (!!x && x.grund === M.KEIN_ERSATZ);
+    const rest = zu && R && s && o && d.leute ? await R.restLage({ leute: s.leute, namen: d.leute, tag: D.berlinTagPlus(o.montag, o.tag), weeks, stamm: L(roh.sd && roh.sd.mitarbeiter) }, Q) : null;   // nur nach dem Druck (d.leute) : wer gerade eingesetzt wurde
+    aus.set(d.id, zu ? { offen: false, eingetragen: true, ...(s ? { gesendet: s.gesendet, zugesagt: s.zugesagt } : {}), ...(rest ? { rest } : {}) } : da ? { offen: true, grund: ursache === "doppelt" ? "Die Person steht noch auf zwei Baustellen." : "Hier fehlt noch jemand.", eingetragen: false } : null);   // nicht gerechnet oder keine kommende Schicht : kein Urteil
   }
   return aus;
 }
@@ -90,11 +91,19 @@ async function nachweisLn(ursache, dinge, Q) {
 /** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
 async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
 
+/** Abweichung : das Register noch einmal gelesen (JUMEAU-2 25.12). Eine Maßnahme löst sie nicht : offen bis geschlossen, und der Satz sagt, was als Nächstes fehlt. */
+async function abweichung(_u, dinge, Q) {
+  const l = await Q.lies("state:nichtkonformitaeten", null), { nummer } = await import("./u-qualitaet-tueren.js"), R = Array.isArray(l) ? l : l && (l.nichtkonformitaeten || l.liste); if (!Array.isArray(R)) throw FEHLT("Register"); const aus = new Map();
+  for (const d of dinge) { const n = R.find((x) => x && txt(x.id) === nummer(d, "abweichung")), m = L(n && n.massnahmen).filter((x) => !x.zurueckgezogenAm); aus.set(d.id, !n ? null : n.abschluss ? { offen: false, eingetragen: true } : { offen: true, eingetragen: m.length > 0, wartet: m.length > 0, grund: !m.length ? "Die Maßnahme fehlt noch." : m.every((x) => x.gemeldetAm) ? "Die Wirkung muss noch geprüft werden." : "Die Abweichung bleibt offen, bis die Maßnahme erledigt ist." }); }
+  return aus;
+}
+
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
   [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
+  [["abweichung"], nur(/^abweichung:|NK-\d{8}-\d+/u), abweichung],
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */

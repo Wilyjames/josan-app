@@ -73,8 +73,9 @@ describe("Die Post", () => {
     await E.gesendet("7-abc", { ok: true, getan: ["anfrage:1"], nicht: [], text: "Erinnert", namen: [], zurueck: { porte: "p", args: {} } }, (m) => seen.push(m)); expect(seen[0]).toMatchObject({ art: "loesung-stand", nr: "7-abc", ok: true, zurueck: true });
     expect(typeof loesenAnschliessen({ fenster: F, annehmen: E })).toBe("function"); expect(q && post).toEqual([]);
   });
-  it("während das Netz gefragt wird, wird schon gelesen ; ohne Netz nicht, und geschrieben wird erst nach dem Ja", async () => {
+  it("während das Netz gefragt wird (und wenn der Knopf erscheint), wird schon gelesen ; ohne Netz nicht, und geschrieben wird erst nach dem Ja", async () => {
     const lauf = []; let ohne = false; const E = empfangNeu({ ...teile, ohneNetz: () => ohne, vorab: async () => { lauf.push("vorab"); }, warten: async () => { lauf.push("netz"); return null; }, tun: async () => { lauf.push("tun"); return antwort({ dinge: D }); } });
     await ruf(E, { art: "loesung-tun", ...P }); expect(lauf).toEqual(["vorab", "netz", "tun"]); lauf.length = 0; ohne = true; await ruf(E, { art: "loesung-tun", ...P }); expect(lauf).not.toContain("vorab");
+    const offen = [], L = empfangNeu({ ...teile, ohneNetz: () => ohne, vorabOffen: (x) => { offen.push(x.dinge.length); } }), { nr, ursache, dinge } = P; await ruf(L, { art: "loesung-lesen", nr, ursache, dinge }); expect(offen).toEqual([]); ohne = false; await ruf(L, { art: "loesung-lesen", nr, ursache, dinge }); expect(offen).toEqual([dinge.length]);
   });
 });

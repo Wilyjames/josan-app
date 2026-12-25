@@ -337,7 +337,7 @@
    ]
   },
   "src/modules/projektierung/repository.js": {
-   "lignes": 490,
+   "lignes": 499,
    "tranches": [
     [
      1,
@@ -348,6 +348,11 @@
      301,
      490,
      "Portes d'écriture : speichern (sSet dossier l.340 puis index l.348, Verlauf projektierung_dossier_gespeichert avec les pas de spur), loeschen (motif obligatoire, sSet null l.384, index l.387), indexNeuAufbauen (l.414), regelwerkSpeichern (l.446, motif, Verlauf avant/après), regelwerkZuruecksetzen (l.471) ; aucune cloche : le passage à zur_pruefung ou geprueft n'avertit personne ici ; seriellesRepository + torWache(\"plan\") l.486-489, refus keine_berechtigung en valeur. Seul appelant : ProjektierungBereich.jsx (lot projektierung2)."
+    ],
+    [
+     491,
+     499,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la ligne d'index porte le besoin de matériel ; enregistrer, supprimer et refaire l'index accordent la tâche ; bedarfNachlesen lit seulement."
     ]
    ]
   },

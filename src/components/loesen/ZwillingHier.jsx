@@ -6,11 +6,16 @@
 //  Vor einer Geste, die der Motor rechnet (Person, Schicht, Fahrzeug, Bett) : modules/zwillingFolgen/FolgenTor.jsx.
 //  Schalter : zwilling:folgen_vor_geste_1224 und zwilling:loest_alles_1224 ; einer aus : null, nichts wird geladen. « Im Zwilling ansehen » : zwilling:dossier_1225.
 // ============================================================
+import { useState } from "react";
 import { folgenVorGesteAn } from "../../modules/zwillingFolgen/schalter.js";
 import { faul } from "../FaulerBildschirm.jsx";
+import { hierBleibt, hierNach } from "./hierBleibt.js";
 import { loestAn } from "./schalter.js";
 
 const Teil = faul(() => import("./ZwillingHierTeil.jsx"), { still: true });
-export default function ZwillingHier(p) {
-  return folgenVorGesteAn() && loestAn() && p.ursache && Array.isArray(p.dinge) && p.dinge.length ? <Teil {...p} /> : null;
+/** Nach dem Druck nimmt der Schirm die Sache oft aus seiner Liste : Ergebnis und « Rückgängig » bleiben trotzdem stehen, bis es zurückgenommen ist oder der Schirm zugeht. */
+export default function ZwillingHier({ onErledigt = null, dinge, ...p }) {
+  const [war, setWar] = useState(null), { alle, weg } = hierBleibt(war, dinge);
+  if (!folgenVorGesteAn() || !loestAn() || !p.ursache || !alle.length) return null;
+  return <Teil {...p} dinge={alle} satz={weg ? "" : p.satz} onErledigt={(e) => { setWar(hierNach(war, alle, e)); if (onErledigt) onErledigt(e); }} />;
 }
