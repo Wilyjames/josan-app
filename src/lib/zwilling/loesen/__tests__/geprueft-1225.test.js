@@ -4,7 +4,7 @@ import { anwenden, HOECHSTENS, merkId, schichtOrt, teile } from "../geprueft.js"
 import { geprueftListe, geprueftMerken, geprueftSetzen, wiederGestern, wiederLeer, wiederPruefen } from "../geprueft-speicher.js";
 import { beweisAlleAus, beweisStarten, dossierSetzen } from "../beweis-lauf.js";
 import { wiederOffen, wiederSatz } from "../../../../components/loesen/erledigt.js";
-import { zeilenVon } from "../../../../components/loesen/Geloest.jsx";
+import { zeilenVon } from "../../../../components/loesen/geloest.js";
 
 const am = new Date("2026-12-25T13:05:00Z"), wer = { id: "k1" }, S = "schicht:2026-12-21:0-4", K = `person¦${S}`;
 vi.mock("../../../akteurKarte.js", async (o) => ({ ...(await o()), verlaufAkteur: () => ({ id: "k1", drole: "einsatzleiter", name: "Test" }) }));
