@@ -374,7 +374,7 @@ export const THEMEN = [
   ["plan-f40", "B", "weniger|mehr|mindestens|hochstens als|zwei|drei|vier|funf|sechs schichten !kosten"],
   ["plan-f40", "PB", "stunden vergleich*|gegen|gegenuber|starker|schwacher|differenz|unterschied|als|zu +jahr +letztes +dezember !soll !@rechnung !@projekt !kunde* !ln !@minus !@lohn"],
   ["plan-f40", "PB", "nachtstunden", "", "einsatzleiter,teamleiter,lohn,verwaltung,projektmanager"],
-  ["plan-f40", "PB", "nachtschichten|sonntagsstunden|wochenendstunden !zuschlag*"],
+  ["plan-f40", "PB", "nachtschichten|sonntagsstunden|wochenendstunden !zuschlag* !hatten"],
   ["plan-f40", "P!", "nachte gemacht|hat|hatte|gearbeitet !unterkunft !pension !haus !hotel !ubernacht*"],
   ["plan-f40", "PB", "stunden stimmt|meint|sagt|hatt|wirklich|geleistet !lohn* !abrechnung !abgerechnet !@projekt !kunde*"],
   ["koo-f7", "", "schicht* kosten|kostet|koste schnitt|durchschnitt*|durchschnittlich*|eine|ne|je|pro", "schichtkosten"],
