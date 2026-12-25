@@ -40,6 +40,16 @@ describe("die Knöpfe", () => {
     expect(k("rueckgabe", "rueckgabe:r1", "Diese Menge ist nicht mehr bei der Person: Freigeben geht nicht, bitte ablehnen.", "material")).toEqual(["rueckgabe-rueckgabe-ablehnen", "aufgabe-rueckgabe"]);
     const auf = (u, id) => knoepfeFuer(u, [{ id }], wer("statistiker")).knoepfe[0].knopf; expect([auf("termin", "schein:m1"), auf("pruefen", "rueckgabe:r1"), auf("pruefen", "anfrage:1")]).toEqual(["Aufgabe an den Fuhrpark", "Aufgabe an die Materialwirtschaft", "Aufgabe an Kraftstoff"]);
   });
+  it("ein abgelaufener TÜV bietet weder Versicherung noch Führerschein an, auch ohne Grund ; steht gar nichts da, liest die Tür nach", async () => {
+    const k = (d, dr = "fuhrpark") => knoepfeFuer("fahrzeug", [d], wer(dr)).knoepfe.map((x) => x.id), nur = ["fahrzeug-tuev", "fahrzeug-tauschen", "fahrzeug-werkstatt", "aufgabe-fahrzeug"];
+    expect(k({ id: "stoerungen:kompass:fahrzeug_tuev_laeuft_ab:f1" })).toEqual(nur); expect(k({ id: "fahrzeug:f1", name: "TT-A 1: TÜV abgelaufen" })).toEqual(nur); expect(k({ id: "fahrzeug:f1", name: "TT-A 1" })).toContain("fahrzeug-versicherung");
+    const w = wer("fuhrpark"); expect(await TUEREN.rsPoliceKann({ dinge: ["fahrzeug:f1", "fahrzeug:weg"] }, w)).toEqual(["fahrzeug:f1"]); expect(await TUEREN.rsFahrerScheinKann({ dinge: ["fahrzeug:f1", "fahrzeug:f3", "schein:m1"] }, w)).toEqual(["fahrzeug:f1", "schein:m1"]);
+    const f = F(); f.versicherungen[0].bis = "2027-12-01"; f.fuehrerscheine.m1.gueltigBis = "2031-01-01"; MEM[FUHRPARK_KEY] = f; expect([await TUEREN.rsPoliceKann({ dinge: ["fahrzeug:f1"] }, w), await TUEREN.rsFahrerScheinKann({ dinge: ["fahrzeug:f1"] }, w)]).toEqual([[], []]);
+  });
+  it("nachbestellen und TÜV-Termin : eine einzige Aufgabe, kein zweites « In meine Aufgaben » daneben", async () => {
+    for (const [u, id, d, l] of [["bestand", "artikel:g", "material", "bestand-bestellen"], ["material", "bedarf:x|k", "material", "material-bestellen"], ["defekt", "defekt:h", "material", "defekt-ersetzen"], ["termin", "stoerungen:kompass:fahrzeug_tuev_laeuft_ab:f1", "fuhrpark", "termin-tuev-aufgabe"]]) { const k = knoepfeFuer(u, [{ id }], wer(d)).knoepfe.map((x) => x.id); expect(k, u).toContain(l); expect(k.filter((x) => x.startsWith("aufgabe-")), u).toEqual([]); }
+    const r = await druck("bestand", "bestand-bestellen", ["artikel:g"], "material"); expect(r.worte).toEqual({ "artikel:g": "vorgemerkt" }); await r.weg();
+  });
   it("wer nicht schreiben darf, sieht keinen dieser Knöpfe ; die Aufgabe bleibt", () => { expect(knoepfeFuer("fahrzeug", [{ id: "fahrzeug:f1" }], wer("statistiker")).knoepfe.map((k) => k.id)).toEqual(["aufgabe-fahrzeug"]); });
 });
 

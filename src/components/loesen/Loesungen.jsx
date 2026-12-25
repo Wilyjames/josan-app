@@ -126,7 +126,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     );
   }
   // nur weitergeben kann dieses Profil : der Knopf der Seite bleibt der erste, die Aufgabe ist der andere Weg
-  const nurAufgabe = knoepfe.length > 0 && loesungenFuer(ursache, dinge, wer).every((x) => x.loesung.aufgabe); if (!knoepfe.length || (klein && nurAufgabe && sonst)) return sonst;
+  const nurAufgabe = knoepfe.length > 0 && loesungenFuer(ursache, dinge, wer).every((x) => x.loesung.aufgabe && !x.loesung.haupt); if (!knoepfe.length || (klein && nurAufgabe && sonst)) return sonst;
   const vorn = nurAufgabe && !!neben && !klein;
   const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), sicht = alle || andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && !klein ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
