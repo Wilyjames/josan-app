@@ -123,8 +123,10 @@ function weg(x) {
 const MAT = { view: "material" }, SYN = { gitter: "absperrgitter", lampen: "lampe", leuchten: "leuchte", baken: "bake", leuchte: "leuchte", warngerat: "warngerat", rottenwarngerate: "rottenwarngerat", akkus: "akku", ersatzakkus: "akku", ersatzakku: "akku", batterien: "batterie" };
 /** Gerufen wird die Sache, wie man sie kennt : das « Funkgerät » ist das GSM-R, die « Warnbake » die Absperrbake (S5 25.12). Gilt nur, wenn genau ein Artikel so heißt. */
 const RUFNAME = [[/^(?:funkgerat\w*|funke|funken|bahnhandy|gsm)$/, /gsm|funk/], [/^\w*bake$/, /bake/], [/^\w*gitter$/, /gitter/], [/^\w*band$/, /band/], [/^\w*helm$/, /helm/], [/^\w*weste$/, /weste/], [/^\w*schild$/, /schild/]];
+/** Das Mikrofon trennt : « funk geräte » war « Geräte » und damit das Rottenwarngerät (Z0 25.12). */
+export const zusammen = (t) => String(t).replace(/(^| )(funk|warn|hand|absperr|signal|stirn) (?=(?:gerat|lampe|leuchte|gitter|bake|band|horn|weste)[a-z]*(?: |$))/g, "$1$2");
 export function artikelDer(x) {
-  const roh = wortlaut(x).split(" ").map((k) => SYN[k] || k.replace(/(?:en|n|e|s)$/, "")), w = roh.filter((k) => k.length > 3 || k === "gsm"), da = liste(x.q.material.inventar).filter(lebt);
+  const roh = zusammen(wortlaut(x)).split(" ").map((k) => SYN[k] || k.replace(/(?:en|n|e|s)$/, "")), w = roh.filter((k) => k.length > 3 || k === "gsm"), da = liste(x.q.material.inventar).filter(lebt);
   const l = da.map((a) => ({ a, p: Math.max(0, ...flachWorte(a.name).split(" ").flatMap((n) => w.map((k) => (n === k || n.replace(/(?:en|n|e|s)$/, "") === k ? 10 + k.length : (n.includes(k) && k.length > 4) || (k.length === 4 && n.length > 6 && n.endsWith(k)) ? k.length : 0)))) })).filter((e) => e.p).sort((a, b) => b.p - a.p || (+b.a.bestand || 0) - (+a.a.bestand || 0)); if (l.length) return l[0].a;
   for (const k0 of roh) { const k = k0 === "bak" || /bak$/.test(k0) ? "bake" : /west$/.test(k0) ? "weste" : k0, r = RUFNAME.find(([re]) => re.test(k)); if (!r) continue; const m = da.filter((a) => r[1].test(flachWorte(a.name))); if (m.length === 1) return m[0]; } return null;
 }
