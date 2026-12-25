@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
+import { useMemo, useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -26,10 +26,10 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { LeerOderFehlerSc
 
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
-export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen = [],
+export default function UnterkunftZuordnungen({ kopf = null, planWoche = null, unterkuenfte = [], zuordnungen = [],
   baustellen = [], baustellenAdr = {}, planEintraege = {}, regeln = {}, toast, akteur = "Verwaltung",
   drole = "verwaltung", schreibRechte = null, weeks = null }) {
-  const urteil = useUrteilMoeglich(weeks, null), planFehlt = !urteil.plan || !urteil.conf;   // S2 24.12 : ohne gelesenen Plan ist « keine Baustelle » erfunden
+  const wf = useWochenFilter(kopf), ab = wf.an ? kopf.montag : "", inW = (z) => spanneInWoche(wf, z), offeneZ = zuordnungen.filter((z) => z && !z.beendet); const urteil = useUrteilMoeglich(weeks, null), planFehlt = !urteil.plan || !urteil.conf;   // S2 24.12 : ohne gelesenen Plan ist « keine Baustelle » erfunden
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
   // 04.09.2026, ronde ABC (liste A n°7) — LA VUE « BEENDETE ». `beenden`
@@ -45,15 +45,15 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
 
   // §6 — le besoin par Baustelle active : qui vient de loin, qui est couvert.
   const bedarf = useMemo(() => baustellen.map((b) => bedarfJeBaustelle({
-    baustelle: b, von: heute(), bis: "",
-    eintraege: planEintraege[b] || [],
+    baustelle: b, von: ab || heute(), bis: "",
+    eintraege: ((ab && planWoche) || planEintraege)[b] || [],
     baustellenAdr: baustellenAdresse(baustellenAdr, b),   // n°175 — jamais le nom
     zuordnungen, unterkuenfte, regeln,
   })).map((r) => {   // A4 23.12 : les personnes déjà logées ici comptent « gedeckt » et ne sont plus « Adressen prüfen »
     if (!r.mitBett.length) return r;
     const gedeckt = Math.max(r.gedeckt, r.mitBett.length), ohne = (l) => l.filter((p) => !r.mitBett.includes(p));
     return { ...r, gedeckt, pruefen: ohne(r.pruefen), fehlt: Math.max(0, r.mitBedarf.length - Math.max(r.gedeckt, r.mitBedarf.length - ohne(r.mitBedarf).length)) };
-  }).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
+  }).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln, ab, planWoche]);
 
   /** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
    *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
@@ -200,7 +200,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
         <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
           <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({fehlt("zuordnung") ? "–" : zuordnungen.filter((z) => !z.beendet).length})</span></div>
         <div className="sec-b">{belegungFehlt && <div className="hint">{tt("Gerade nicht gelesen: hier fehlen Häuser oder Zuordnungen.")}</div>}
-          <div className="lange-liste">{unterkuenfte.map((u) => {
+          <KopfWocheZeile filter={wf} n={offeneZ.filter(inW).length} von={offeneZ.length} /><div className="lange-liste">{unterkuenfte.map((u) => {
             // ============================================================
             //  12.08 · DÉFAUT n°101 — LA RÉSERVATION QU'ON ENREGISTRE ET
             //  QU'ON NE REVOIT JAMAIS.
@@ -222,7 +222,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
             //  La pastille de capacité, elle, ne bouge pas : elle parle
             //  d'aujourd'hui, et c'est son droit — à condition de le dire.
             // ============================================================
-            const eigene = zuordnungenJeUnterkunft(zuordnungen, u.id);
+            const eigene = zuordnungenJeUnterkunft(zuordnungen, u.id).filter(inW); if (wf.an && !eigene.length) return null;
             const lage = (z) => zuordnungLage(z, heute());
             const b = kapazitaetsBilanz(u, zuordnungen, heute());
             if (!eigene.length && !b.geplant) return null;

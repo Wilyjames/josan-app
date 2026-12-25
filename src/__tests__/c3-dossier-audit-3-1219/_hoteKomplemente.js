@@ -30,7 +30,7 @@ export const A5_KOMM = Object.freeze([
   // c3bd1f5c608 (25.12., Chef 09.11.) : nach dem Einschalten kommt sofort eine Testnachricht
   Object.freeze([", pushProbeSenden } from", " } from"]),
   Object.freeze([" — eine Testnachricht kommt gleich.", ""]),
-  Object.freeze([" pushProbeSenden({ titel: \"Josan\", text: tt(\"Benachrichtigungen sind aktiv ✓\") }).catch(() => {});", ""]),
+  Object.freeze([" pushProbeSenden({ titel: \"Wily\", text: tt(\"Benachrichtigungen sind aktiv ✓\") }).catch(() => {});", ""]),
   Object.freeze(["   // Chef, 09.11. : la preuve tout de suite ; perdue au passage de TeamPushHinweis à ce bandeau (08.11., remise le 25.12.)", ""]),
   Object.freeze(['{zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite)', '{zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite)']),
   Object.freeze(['{!zeilenSicht.length && <div className="empty-l">{tt(q', '{!zeilen.length && <div className="empty-l">{tt(q']),

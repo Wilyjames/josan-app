@@ -40,12 +40,12 @@ function OrtZelle({ ort, r }) {
   </span>);
 }
 
-export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
+export default function FahrzeugBedarf({ kopf = null, fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
   const fp = fpRoh || {};
   const [nurOffen, setNurOffen] = useState(() => platzAn());
   const [busy, setBusy] = useState("");
   const ruf = useRef(new Map());
-  const wochen = useMemo(() => bedarfWochen(heute || new Date()), [heute]);
+  const andere = kopf && kopf.andere ? kopf.montag : ""; const wochen = useMemo(() => bedarfWochen(heute || (andere ? new Date(`${andere}T12:00:00`) : new Date())), [heute, andere]);   // 25.12 : die gewählte Woche und die nächste
   const bedarf = useMemo(() => fahrzeugBedarf({ data, montage: wochen, mitarbeiter, fahrzeuge: fp.fahrzeuge || [],
     zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
@@ -104,7 +104,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
           </div>
         </div>
       </section>
-      {tab === "rueckblick" && <WochenRueckblick wochen={wochen} bedarf={bedarf} data={data} fp={fp} mitarbeiter={mitarbeiter} drole={drole} />}
+      {tab === "rueckblick" && <WochenRueckblick andere={andere} wochen={wochen} bedarf={bedarf} data={data} fp={fp} mitarbeiter={mitarbeiter} drole={drole} />}
       {tab === "bedarf" && wochen.map((m) => {
         const liste = bedarf.filter((b) => b.montag === m && (!nurOffen || b.status === "offen"));
         const kw = (uebersicht.find((w) => w.montag === m) || {}).kw;
@@ -154,10 +154,10 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
 
 /** RÉCAPITULATIF DE LA SEMAINE (complément 2 de Proprietaire) : semaine courante (faits) et suivante (besoin anticipé).
  *  Les € suivent P023-D1 (kfGeldMaske : interrupteur AUS ; AN, l'Einsatzleitung lit « ••• »). */
-function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" }) {
+function WochenRueckblick({ andere = "", wochen, bedarf, data, fp, mitarbeiter, drole = "" }) {
   const lt = useLeitstand({ enabled: true });
   const geld = kfGeldMaske(drole) ? () => BETRAG_VERDECKT : euro;
-  return wochen.map((m, i) => {
+  const laufend = bedarfWochen(new Date())[0]; return wochen.map((m, j) => { const i = !andere ? j : m > laufend ? 1 : 0;   // 1 : die Woche kommt noch (Vorschau)
     const r = wochenRueckblick({ montag: m, bedarf, data, fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], mitarbeiter,
       fuehrerscheine: fp.fuehrerscheine || {}, anfragen: (lt && lt.anfragen) || [], kfzKosten: fp.kfzKosten || [] });
     return (

@@ -766,7 +766,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   //  l'écran du Teamleiter pose exactement la même question à la même
   //  fonction.
   // ------------------------------------------------------------
-  const [f, setF] = useState({ status: "", abteilung: "", sortierung: "datum", suche: "" });
+  const [f, setF] = useState({ zeit: "", status: "", abteilung: "", sortierung: "datum", suche: "" });
   const liste = useMemo(() => berichteEingang(ko.berichte, { ...f, archiv: false }), [ko.berichte, f]);
   const zaehler = useMemo(() => berichteZaehler(ko.berichte), [ko.berichte]);
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
@@ -961,7 +961,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
               recherche, et le compte par état. Un seul composant, partagé avec
               le cockpit du Teamleiter (BerichtEingang.jsx). */}
           <BerichtFilterLeiste f={f} setF={setF} abteilungen={KOORD_ROLLEN}
-            rolleLabel={rolleLabel} zaehler={zaehler} />
+            rolleLabel={rolleLabel} zaehler={zaehler} berichte={ko.berichte} />
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium, §7) :
               bord tireté, icône estompée, texte centré. Le mot ne bouge pas. */}
           {!liste.length &&

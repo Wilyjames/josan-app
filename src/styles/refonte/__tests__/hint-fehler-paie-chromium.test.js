@@ -426,9 +426,9 @@ describe("①②③ .hint.rot = l'erreur voulue sous Finanzen, Pilotage, Lohn-Ko
         expect(noten.length, "une note voisine dans la racine").toBeGreaterThan(0);
         for (const x of noten) {
           expect(x.pfad).toMatch(/> div\.sec-b > div\.hint$/);
-          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(lohnSombre ? /^1px dashed / : /^1px solid /);
+          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(k.pouce ? /^0px / : lohnSombre ? /^1px dashed / : /^1px solid /);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
           expect(x.fond, `${w.name} : fond de note (pas l'erreur)`).not.toBe(m.ref.fond);
-          if (lohnSombre) expect(x.fond, `${w.name} : fond de la note Lohn`).toBe("rgba(0, 0, 0, 0)");
+          if (lohnSombre || k.pouce) expect(x.fond, `${w.name} : fond de la note Lohn`).toBe("rgba(0, 0, 0, 0)");
           else expect(x.fond, `${w.name} : fond papier de la note`).not.toBe("rgba(0, 0, 0, 0)");
           expect(x.farbe, `${w.name} : couleur de note (pas l'erreur)`).not.toBe(m.ref.farbe);
           expect(x.farbe, `${w.name} : couleur de note (pas l'erreur Lohn)`).not.toBe(m.lohnJeton.farbe);
@@ -446,7 +446,7 @@ describe("①②③ .hint.rot = l'erreur voulue sous Finanzen, Pilotage, Lohn-Ko
       expect(m.vb.gras).toBe("600");
       expect(m.vb.rand, "pas la barre de la maison : c'est la règle Lohn").not.toEqual(m.ref.rand);
       // sa note « Vertraulich » garde la note Lohn (lohn.js:68, pointillée)
-      for (const seite of m.vbNote.rand) expect(seite).toMatch(/^1px dashed /);
+      for (const seite of m.vbNote.rand) expect(seite).toMatch(k.pouce ? /^0px / : /^1px dashed /);
     }, 90000);
   }
 });
