@@ -287,6 +287,13 @@ function ausMundAmt(q, z, o) {
 }
 /** Der Satz im Hochdeutschen : erst übersetzen, dann verbessern (« vo Montag uff Dienschdag, ne, doch Mittwoch » ersetzte sonst den Montag). */
 const imDialekt = (q, welt) => { const namen = [...maVon(welt).map((m) => m && m.name), ...orteIm(welt)]; return betragGesprochen(hochdeutsch(ausDemSueden(diktiert(q), namen), namen)); };
+/** S2 25.12 : der ganze Satz, bevor ihn jemand an « und » teilt oder einen Namen darin sucht (« zeig mir wer keine Stunden hat und schick denen eine Erinnerung »). Ein Notfall und eine offene Rückfrage gehen vor. */
+/** Ein Unfall, der schon in den Akten steht : gefragt wird nach der Meldung, geholfen werden muss niemandem mehr. */
+export const UNFALL_AKTE = /\bunfall\s+(?:vom|von|der|des)\s.*(?:\bbg\b|gemeldet|abschließ|abgeschlossen|bericht)/iu;
+export function mundFrueh(saetze, o = {}) {
+  if (!(o.kontext && o.kontext.drole) || o.kontext.drole === "mitarbeiter" || !kontoHandelnAn() || unfallOffen(o.faden) || txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) return null; const z = { jetzt: new Date(), ...o };
+  for (const roh of new Set(saetze.map(txt).filter(Boolean))) { if ((notfallStufe(roh) && !UNFALL_AKTE.test(roh)) || zugGefahr(roh, { melden: false })) return null; for (const q of new Set([roh, imDialekt(roh, z.welt)])) { const am = ausMundAmt(q, z, o); if (am) return am; } } return null;
+}
 function unterwegsGanz(roh, o = {}, folge = false) {
   if (!folge && !o.schonKlar && !o.schonKurz && o.kontext && o.kontext.drole && kontoHandelnAn() && !unfallOffen(o.faden)) { const g = geldSatz(roh, { jetzt: new Date(), ...o }); const offen = !!txt((((o.faden || []).at(-1) || {}).f || {}).weiter); if (offen && !(g && g.satz && txt(roh).split(" ").length > 4)) { /* die Antwort auf eine offene Frage */ } else if (g && g.f) return { klar: true, f: F(g.f.kopf, { mehr: g.f.mehr, frage: g.f.frage, chips: g.f.chips }) }; else if (g && !gleichGesagt(g.satz, roh)) return { satz: g.satz, zeigt: txt(roh), klar: true }; else if (g) return null; }   // Z2 25.12 : Finanzen, Rechnungen, Kunden, Leistungsnachweise, wie gesagt (voll1224/mundGeld1225.js)
   if (!folge && o.kontext && o.kontext.drole && kontoHandelnAn() && !unfallOffen(o.faden) && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) { const g = hausTag(tagKlar(txt(roh)), o.welt), pa = imPlan(g, o); if (pa) return typeof pa === "string" ? { satz: pa, zeigt: txt(roh), klar: true } : { klar: true, f: F(pa.kopf, pa) }; }   // A1 25.12 : « arvid vertritt elif am dienstag », « modellingen dienstag ist gestorben » : vor der Unfall-Frage, vor jedem Rater (voll1224/planAlltag1225.js)

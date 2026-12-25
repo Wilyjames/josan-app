@@ -88,7 +88,7 @@ async function autosLesen(o, { woche = false } = {}) {
   const fremd = fremdesWort(rest, [], { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ im Plan nicht. Schreib die Baustelle bitte so wie im Plan.` };
   const geladen = tageDer(weeks); let zeit = wann; let ziele;
   if (woche) {
-    let so = heute; while (new Date(`${so}T12:00:00Z`).getUTCDay() !== 0) so = berlinTagPlus(so, 1); zeit = wann || { von: heute, bis: so }; ziele = await zieleIm(o, orte, zeit.von, zeit.bis);
+    let so = heute; while (so && new Date(`${so}T12:00:00Z`).getUTCDay() !== 0) so = berlinTagPlus(so, 1); zeit = wann || { von: heute, bis: so }; ziele = await zieleIm(o, orte, zeit.von, zeit.bis);
     if (!ziele.length && !wann) { zeit = { von: berlinTagPlus(so, 1), bis: berlinTagPlus(so, 7) }; ziele = await zieleIm(o, orte, zeit.von, zeit.bis); }   // la semaine en cours n'a plus rien : la suivante, et la carte montre laquelle
   } else if (wann) ziele = await zieleIm(o, orte, wann.von, wann.bis);
   else {
