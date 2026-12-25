@@ -10,7 +10,10 @@ Lu sur `c4/zug52-stand-1318`. « Vérifié » = rejoué au banc ou relu ligne pa
 | Ersatz écrit par le serveur (`zwilling-ersatz`, chaque minute) | `zwilling_ersatz_reif` (20261224017200:34) | prenait un ancien ordre de niveau 4 | bloqué par la même garde |
 | Tausch accordé, inscrit seul au plan dès qu'un écran l'affiche | `src/modules/autopilotPlanung/tauschAuto.js:62` | seul, si « plan » est à 4 et les trois clés allumées | plus jamais seul ; le bouton reste |
 
-## Reste ouvert : une décision par ligne
+## Fermé sur `c4/abwesend-mit-ja-1225` (a8d3687e8ee)
+Les n° 1 et 2 ci-dessous : une question avec Ja dans « Mein Zwilling », seule seulement si `D1.app.abwesenheitAbgleich` est réglé exprès à 4 ; au serveur pareil (migration 20261224021000). Vérifié au banc, 1440 et 390 : `scripts/dossier-1225/abwesend.mjs`.
+
+## Reste ouvert : une décision par ligne (n° 3 à 8)
 | N° | Ce qui s'écrit seul | Où | Clé | Proposition |
 |---|---|---|---|---|
 | 1 | Absence acceptée : la Schicht confirmée redevient « noch unsicher » ou « abgelehnt », Planungsfall ouvert, cloches | client `src/legacy/App.jsx:7631` → `src/modules/bestaetigung/repository.js:991`, à l'ouverture de la semaine (vérifié) | aucune, actif | l'ouvrir comme Planungsfall avec un Ja de l'Einsatzleitung, ne plus changer la confirmation seul |

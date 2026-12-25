@@ -227,3 +227,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224018900 | annoncé dans REGLER-100, les niveaux | S2 |
 | 20261224019300 | zwilling_einstellung_sofort_1225 (avant : 018300, 019100 ; un délai, un seuil, un objectif ou un niveau change : signal vide aux autres appareils ; aucune valeur changée) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |
 | 20261224020000 | planung_lohn_angekuendigt_1225 (sous planung:nur_einsatzleitung_1225 : un ordre de planification ou de paie déjà annoncé attend un Ja, un neuf naît comme proposition ; après 019900) ; inverse et banc PGlite | Z4, c4/ln-angekuendigt-1225 |
+| 20261224021000 | abwesend_mit_ja_1225 (absent mais confirmé : le serveur ne lève plus rien seul sous planung:nur_einsatzleitung_1225 tant que l'Ablauf n'est pas réglé à 4 ; plafond 1 → 4 ; après 020700 et 018100) ; inverse et banc PGlite | Z4, c4/abwesend-mit-ja-1225 |
