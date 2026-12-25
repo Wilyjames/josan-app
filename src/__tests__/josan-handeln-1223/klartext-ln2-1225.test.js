@@ -14,3 +14,8 @@ it("nichts geht verloren : zwei Funktionen, das Ende der Krankmeldung, der neue 
   expect(k("Ich brauch zwei SI und einen SA in Modellingen am 29.12., Nachtschicht", "einsatzleiter")).toBe("Leg in Modellingen Hbf am 29.12.2026 2 SI und 1 SA als Posten an für die Nachtschicht"); expect(k("arvid ist seit heute krank, trag ein bis sonntag", "lohn")).toBe("Melde Arvid Brachfeld krank bis 27.12.2026");
   expect(k("der Treffpunkt für den Enno ist jetzt der Bahnhof und nicht mehr der Supermarkt", "fahrgemeinschaft")).toBe("Ändere den Treffpunkt von Enno Sandmark heute auf Bahnhof"); expect(k("arvid behauptet er hätte letzte woche 48 stunden gehabt, was haben wir da stehen", "lohn")).toBe("Wie viele Stunden hatte Arvid Brachfeld letzte Woche?");
 });
+it("fehlt, fertig, durchwinken", () => {
+  for (const [s, y] of [["von wem fehlt mir noch der nachweis für ein und zwanzigsten zwölften", "Welche Leistungsnachweise fehlen am 21.12.2026?"], ["wie viel elenns haben wir im dezember schon fertig", "Wie viele Leistungsnachweise sind im Dezember angenommen?"]]) expect(f(s), s).toBe(y);
+  expect(k("testdorf letzte woche komma sind die alle da")).toBe("Welche Leistungsnachweise fehlen für Testdorf BÜ letzte Woche?");
+  expect(k("der von arvid passt komma kannste durchwinken")).toBe("Nimm den Leistungsnachweis von Arvid Brachfeld an"); expect(String(k("der von arvid passt nicht komma kannste durchwinken"))).not.toMatch(/^Nimm/);
+});

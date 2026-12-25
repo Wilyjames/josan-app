@@ -259,3 +259,10 @@ it("Schichten kürzer oder länger (S2) : Wily rechnet aus dem Plan, eine Karte 
   expect((await lies("Kürze die Schicht in Testdorf am Dienstag um 9 Stunden")).text).toMatch(/So viel kürzer geht nicht/u); expect((await lies("Kürze die Schichten in Musterstadt um eine Stunde")).text).toMatch(/./u);
   for (const s of ["Kürze die Pause in Testdorf am Dienstag um 10 Minuten", "Wie lange geht die Schicht in Testdorf am Dienstag?"]) expect((await lies(s)).id, s).not.toBe("po_versatz");
 });
+it("eine abgesagte Schicht findet doch statt : zurück auf geplant, die Absage wird eingezogen, das Rückgängig sagt wieder ab", async () => {
+  for (const q of ["Testdorf am Dienstag findet doch statt", "Mach die Absage für Testdorf am Dienstag rückgängig", "Heb die Absage für Testdorf am Dienstag auf"]) { const k = await lies(q); expect(k.id, q).toBe("po_wieder"); expect(k.text, q).toContain("ist nicht abgesagt"); expect(k.schritte, q).toEqual([]); }
+  weeks[1].blocks[3].days[1].status = "Storniert"; zurueckgezogen.length = 0;
+  await hin("Testdorf am Dienstag findet doch statt", (k) => { expect(k.zeilen).toEqual([["Baustelle", "Testdorf BÜ"], ["Di 29.12.2026", "06:00-14:00, Joris Fernbach und Gesa Muster"]]); expect(weeks[1].blocks[3].days[1].status).toBe("geplant"); expect(zurueckgezogen.length).toBe(2); expect(post).toEqual([]); expect(spur.at(-1)).toMatchObject({ aktion: "schicht_status_geaendert", vorher: "Storniert", nachher: "geplant" }); });
+  expect(weeks[1].blocks[3].days[1].status).toBe("Storniert"); expect(post.map((n) => n.typ)).toEqual(["baustelle_storniert", "baustelle_storniert"]);
+  weeks[1].blocks[0].pers[1].perDay[1] = { ...weeks[1].blocks[0].pers[1].perDay[1], gemeldet: "Gesa Muster", maId: "m7", abgerechnet: "Gesa Muster", abMaId: "m7" }; const b = await lies("Testdorf am Dienstag findet doch statt"); expect(`${b.text} ${b.blockiert}`).toContain("Gesa Muster arbeitet am 29.12.2026 inzwischen woanders"); expect(b.schritte).toEqual([]);
+});
