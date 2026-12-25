@@ -11,7 +11,7 @@
 //  · ausgeben_geplant : le plan prévoit du matériel non sorti → accepter = Ausgabe.
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../wieder1225.css";
 import { folgeFuer } from "../../zwillingFolgen/folge.js"; import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -131,7 +131,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
         <span className="sec-t">{tt("VORSCHLÄGE DES RADARS")} ({vorschlaege.length})</span></div>
       <div className="sec-b">
         {!kompakt && <div className="hint">{tt("Das Material-Radar erkennt in Echtzeit, was zu tun ist, und schlägt es vor. Einsatzplaner & Material-Manager übernehmen oder lehnen ab — abgelehnte Vorschläge kommen nicht wieder.")}</div>}
-        <div className="kf-liste" style={{ marginTop: 10 }}>
+        <div className="kf-liste mat-vorschl" style={{ marginTop: 10 }}>
           {vorschlaege.map((v) => {
             const meta = TYP_META[v.typ] || { ic: "•", farbe: "grau", label: v.typ };
             const traegerMitMa = (v.traeger || []).map((t) => ({ ...t, ma: maByName(t.name) }));
