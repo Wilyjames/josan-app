@@ -17,7 +17,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if (/\b(?:strom ?schlag|stromstoss|eine gewischt gekriegt)\b/.test(s) && !hat("was tun wenn|schulung")) return "Es gab einen Unfall";
   if (kollege && /\b(?:ist|is) (?:nicht|noch nicht|immer noch nicht) (?:da|hier|gekommen|aufgetaucht)\b/.test(s)) return `${kollege} ist nicht da`;
   // Geld
-  if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
+  if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
   if (/\b(?:lohn|geld|gehalt) (?:schon )?(?:frueher|eher|vorher)\b/.test(s) && hat("kann|koennen|will|moechte|brauch\\w*")) return "Ich brauche einen Vorschuss";
   if (/\bgetankt\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
   // Unterkunft

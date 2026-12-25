@@ -37,7 +37,7 @@ describe("Wendungen der Baustelle : der ganze Weg", () => {
 });
 describe("Dritte neue Liste, und die Wache vor der Antwort", () => {
   it.each([
-    ["arvid is ned da, was solln mia mocha", "Arvid ist nicht da"], ["brauche dringend 150 euro", "Ich brauche einen Vorschuss von 150 Euro"],
+    ["arvid is ned da, was solln mia mocha", "Arvid ist nicht da"], ["brauchen 300 euro vorher von lohn, miete zahlen", "Ich brauche einen Vorschuss von 300 Euro: Miete zahlen"], ["brauche dringend 150 euro", "Ich brauche einen Vorschuss von 150 Euro"],
     ["kann ich lohn früher bekommen", "Ich brauche einen Vorschuss"], ["kranke ich bis sonntag", "Ich bin krank bis Sonntag"], ["auto voll getankt 61,30", "Lade meinen Tankbeleg hoch: 61,30 Euro"],
     ["kann eva mich morgen abholen", "Schreib Eva: Kannst du mich morgen abholen?"], ["ich hab meinen plan nicht bestätigt mach das", "Bestätige meine Woche"], ["muss mein kind abholen kann ich 14 uhr gehen", "Schreib der Disposition: Muss mein kind abholen kann ich 14 uhr gehen"],
   ])("%s → %s", (a, b) => expect(satz(a)).toBe(b));
