@@ -15860,8 +15860,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <ZahlFeld className="inp" min="0" nachkomma={0} value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          {invForm.id&&invForm._basis&&String(invForm.bestand)!==String(invForm._basis.bestand??"")&&String(invForm.bestand).trim()?<FolgenTor geste="haus" folge={folgeFuer("mat_bestand",{artikelId:invForm.id,bestand:invForm.bestand},"Speichern")} onTun={(fo) => {invSpeichern(fo);return true;}}/>:null}
-          <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={()=>invSpeichern()}>{tt("Speichern")}</button>
+          {invForm.id&&invForm._basis&&String(invForm.bestand)!==String(invForm._basis.bestand??"")&&String(invForm.bestand).trim()?<FolgenTor geste="haus" folge={folgeFuer("mat_bestand",{artikelId:invForm.id,bestand:invForm.bestand},"Speichern")} onTun={(fo) => {invSpeichern(fo);return true;}}/>:null}<button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={()=>invSpeichern()}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
