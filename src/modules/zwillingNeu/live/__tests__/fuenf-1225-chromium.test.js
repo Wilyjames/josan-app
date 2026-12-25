@@ -1,6 +1,7 @@
 // ZWILLING-SMART-2 (Chef, 25.12.2026, 22:3x) · « voir ce qui s'est passé les 5 dernières heures » : über Mitternacht, ohne Leerlauf, nichts ausgelassen, nichts erfunden. Erfundene Welt.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { inDieStadt } from "../stadt.js"; import { filmZielNehmen, filmZielSetzen } from "../../../planspielFassung/host/filmZiel.js";
 import { FUENF_MS, LES_MS, LEERE_MS, MIN, sicht, spielSchritt, vorWann, zeileVon } from "../strom.js";
 const zeile = (id, ts, x = {}) => ({ id, ts, domaene: "plan", aktion: "uhrzeit_geaendert", akteur: "Ada Beispiel", rolle: "einsatzleiter", ref: null, details: null, ...x });
 
@@ -33,6 +34,10 @@ async function band(ctx, ...a) {
   const text = (s) => p.locator(s).first().textContent(), ids = () => p.evaluate(() => [...document.querySelectorAll("[data-live]")].map((x) => x.dataset.live)), druck = (g) => p.locator(`[data-geste="${g}"]`).click(), folge = async (ms) => { const l = [], t0 = Date.now(); while (Date.now() - t0 < ms) { const x = await p.evaluate(([T]) => ({ ids: [...document.querySelectorAll("[data-live]")].map((e) => e.dataset.live).join(), wort: (document.querySelector(T) || {}).textContent, stand: document.querySelector("section").dataset.stand }), [TEMPO]); if (JSON.stringify(l.at(-1)) !== JSON.stringify(x)) l.push(x); if (x.stand === "jetzt") break; await p.waitForTimeout(40); } return l; };
   return { p, text, ids, druck, folge };
 }
+it("« In der Stadt ansehen » : mit Film die Minute und kein Haus, ohne Film das Haus ; ging sie nicht auf, bleibt keine Minute liegen", () => {
+  const auf = [], P = (an, geht = true) => ({ film: (am) => filmZielSetzen(am, () => an), auf: (z) => { auf.push(z); return geht; } });
+  expect(inDieStadt("fuhrpark", 1000, P(true))).toBe(true); expect(filmZielNehmen()).toBe(1000); expect(inDieStadt("fuhrpark", 2000, P(false))).toBe(true); expect(filmZielNehmen()).toBe(null); expect(auf).toEqual([null, { haus: "fuhrpark" }]); expect(inDieStadt("fuhrpark", 3000, P(true, false))).toBe(false); expect(filmZielNehmen()).toBe(null);
+});
 describe("das Band", () => {
   it("um 01:00 reicht das Bild bis 20:00 am Vortag ; es sagt, seit wann nichts Neues kam, und zeigt die letzten Zeilen mit ihrem Alter", async (ctx) => {
     const b = await band(ctx, NACHT, EINS); expect(Date.parse((await b.p.evaluate(() => window.__fragen))[0].von)).toBeLessThanOrEqual(Date.parse("2026-12-25T19:00:00Z")); expect(await b.ids()).toEqual(["c", "b", "a"]);
@@ -49,6 +54,9 @@ describe("das Band", () => {
   }, 60000);
   it("Echtzeit : eine Sekunde ist eine Sekunde ; bis zum nächsten Vorgang steht seine Uhrzeit da", async (ctx) => {
     const b = await band(ctx, NACHT, EINS); await b.druck("live-fuenf"); await b.druck("live-echt"); await b.druck("live-abspielen"); await b.p.waitForTimeout(4000); expect(await b.text(".zlv-uhr")).toMatch(/^gestern, 20:00:0[3-6]$/); expect(await b.text(TEMPO)).toBe("Eine Sekunde ist eine Sekunde. Nächster Vorgang um 20:30");
+  }, 60000);
+  it("der Knopf in den Details gibt der Stadt die Minute seiner Zeile mit", async (ctx) => {
+    const b = await band(ctx, NACHT, EINS); await b.p.locator('[data-live="b"] .zlv-text').click(); await b.druck("live-stadt"); expect(await b.p.evaluate(() => window.__stadt)).toEqual([["wochenplan", Date.parse("2026-12-25T22:15:00Z")]]);
   }, 60000);
   it("nichts in fünf Stunden : gesagt ; mehr als gelesen werden kann : « Mindestens »", async (ctx) => {
     const b = await band(ctx, [], EINS); expect(await b.text(".zlv")).toContain("In den letzten 5 Stunden ist nichts geschehen."); expect(await b.text(LAGE)).toBe("0 Vorgänge in 5 Stunden");
