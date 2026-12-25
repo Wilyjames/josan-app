@@ -423,6 +423,7 @@ export function nachRegeln(text, woerter = null, drole = null) {
     const w = flach(wort), v = vor; vor = w;
     if (Object.hasOwn(WORTE, w) && !(w === "offne" && (/^(?:ö|oe)/iu.test(wort) || v === "" || v === "wily" || v === "josan" || v === "bitte"))) return WORTE[w] + punkt;   // Z0 24.12 : « Öffne den 22.12. im Plan » ist ein Auftrag, kein « offene »
     if (roh[stelle - 1] === "-" || roh[stelle + alles.length] === "-" || /^\s+(?:AG|GmbH|KG|SE|OHG|UG|mbH)(?![\p{L}])/u.test(roh.slice(stelle + alles.length))) return alles;   // « Muster-Projekt », « Muster AG » : nie ein halber Name
+    if (!punkt && /^\s+(?!(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![\p{L}]))(?:\p{Lu}\p{Ll}|\d)/u.test(roh.slice(stelle + alles.length))) return alles;   // S1 25.12 : « bei Übung Zwei » ist ein Projekt mit zwei Wörtern, nicht die Baustelle Übungstal
     if (punkt || ORT_VOR.has(v)) { const g = ORT_VOR.has(v) ? ganz(wort, orte) : ganz(wort, [...orte, ...leute]); if (g) return g; }
     return alles;
   });

@@ -68,7 +68,7 @@ const ZEILEN = [
   ["wi-f31", ["gebracht|eingebracht|reingebracht|umgesetzt", `${KUNDE}|infrago|fwd|fsg`], "stunden", { statt: [/^.*$/u, (g) => `Umsatz ${g.replace(/\s+und\s.*$/iu, "")}`], nur: ["chefin", "master", "statistiker"], vor: true }],
   ["wi-f1", ["marge|deckungsbeitrag|rohertrag", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn|wie hoch|was ist"], "mindest\\w*|setz|ander|projekt\\w*", { frage: true }],
   ["pro-f20", ["marge|deckungsbeitrag|gewinn", "projekt", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn"], "mindest\\w*|setz|ander", { frage: true }],
-  ["pro-f3", ["stunden", "projekt|p \\d+", MONATSWORT, "summe|wie viele?|wieviele?|wieviel|gesamt"], `${PERSON}|geplant|uberstunden`, { vor: true, nur: ["lnb", "chefin", "master", "projektmanager", "statistiker", "teamleiter", "einsatzleiter"] }],
+  ["pro-f3", ["stunden", "projekt|p \\d+", MONATSWORT], `${PERSON}|geplant|uberstunden`, { vor: true, nur: ["lnb", "chefin", "master", "projektmanager", "statistiker", "teamleiter", "einsatzleiter"] }],
   ["plan-f47", ["los", ORT], `nacht|wer|warum|${PERSON}`, { statt: [/\bwas\s+ist\s+los\b/iu, "Wie steht es"], nur: ["chefin", "master", "teamleiter", "einsatzleiter", "projektmanager"], vor: true }],
   ["koo-f7", ["lns?|l n|leistungsnachweise?s?", "geandert|verandert|anders|bearbeitet", "wer|was"], "trag|plan", { satz: "⇢koo-f7 lnaenderung", nur: ["lnb"], vor: true }],
   // Plan
@@ -247,7 +247,14 @@ function ortKlar(t, woerter) {
 /** S1 25.12 : « vom 01.01. bis 24.12.2026 » : das Jahr am Ende gilt für beide Tage ; sonst las die App Januar 2027. Der Anfang liegt nie nach dem Ende. */
 const jahrDazu = (text) => String(text == null ? "" : text).replace(/(\b\d{1,2})\.(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|–|-)\s*)(\d{1,2})\.(\d{1,2})\.(20\d{2})/giu, (g, t, m, bis, t2, m2, j) => `${t}.${m}.${+m > +m2 || (+m === +m2 && +t > +t2) ? +j - 1 : j}${bis}${t2}.${m2}.${j}`);
 /** Dialekt, Verbesserung, Höflichkeit, englische Wörter : danach steht der Satz so da, wie ihn die Leser kennen. */
-export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
+/** « bei Übung Zwei » : das Projekt heißt « Projekt Übung Zwei ». Nur ein Name aus mehreren Wörtern, der keine Baustelle und keine Person ist, und nur, wenn « Projekt » fehlt. */
+function projektKlar(t, woerter) {
+  const w = woerter || {}, andere = new Set([...(w.baustellen || []), ...(w.personen || []), ...(w.kunden || []), ...(w.haeuser || [])].map((n) => flach(n).trim()));
+  for (const p of w.projekte || []) { const kern = String(p).replace(/^projekt\s+/iu, "").trim(); if (!/\s/u.test(kern) || andere.has(flach(kern).trim())) continue; const re = new RegExp(`(^|[^\\p{L}])(projekt\\s+)?(${kern.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")})(?![\\p{L}\\p{N}])`, "iu"), m = re.exec(t); if (m && !m[2]) return t.replace(re, (g, v) => `${v}Projekt ${kern}`); }
+  return t;
+}
+export const geglaettet = (text, woerter = null) => projektKlar(geglaettetOrt(text, woerter), woerter);
+const geglaettetOrt = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
 /** Der flache Satz ; wer, welcher Kunde und welches Haus darin stehen, steht als Zeichen am Ende. Ein Wort aus dem Namen eines Hauses (« Pension Probe ») ist keine Person. */
