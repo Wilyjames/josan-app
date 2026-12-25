@@ -1,0 +1,370 @@
+ln-f1	kurz	LN Testdorf fehlen?	ort=Testdorf BÜ; tag=15.12.2026
+ln-f1	rede	Ich mach gerade die Ablage, an welchen Tagen haben wir für Musterstadt letzte Woche gar keinen Leistungsnachweis bekommen?	tag=10.12.2026, 11.12.2026
+ln-f1	rede	Sag mal, für Modellingen ist doch letzte Woche nichts reingekommen, wie viele Nachweise fehlen da?	zahl=5
+ln-f1	anders	Von welchen Tagen der KW 50 haben wir aus Übungstal keinen Zettel?	tag=07.12.2026, 08.12.2026, 09.12.2026
+ln-f1	anders	Liegt für Montag diese Woche in Testdorf schon etwas vor oder fehlt da was?	ja=ja; tag=14.12.2026
+ln-f1	mundart	Wos fehlt uns vo Musterstadt no für de Woch bis gestern?	tag=14.12.2026, 15.12.2026
+ln-f1	mundart	Fehlt von Modellingen der LN vom Montach noch?	ja=ja; tag=14.12.2026
+ln-f1	diktat	welche leistungs nachweise fehlen letzte woche in muster stadt	tag=10.12.2026, 11.12.2026
+ln-f1	diktat	fehlt der nachweis von test dorf am dienstag	ja=ja; tag=15.12.2026
+ln-f1	wenigdeutsch	Übungstal Montag Zettel da?	ja=nein
+ln-f4	kurz	Stand LN Testdorf?	ort=Testdorf BÜ; tag=14.12.2026
+ln-f4	rede	Der Kunde fragt nach, wo steht denn der Nachweis von Musterstadt vom Montag letzter Woche?	ja=ja; tag=07.12.2026
+ln-f4	rede	Sag mir bitte, was aus dem Zettel von Musterstadt am 9. Dezember geworden ist, ich find den nirgends	wer=Enno Sandmark; tag=09.12.2026
+ln-f4	anders	Wie weit ist das Papier vom Dienstag, 08.12., in Musterstadt?	ja=nein; tag=08.12.2026
+ln-f4	anders	Hat Linus seinen Nachweis vom Montag schon abgegeben?	ja=ja; wer=Linus Tannreich
+ln-f4	mundart	Is da LN vo Musterstadt vom Donnerstag scho do?	ja=nein
+ln-f4	mundart	Wat is mit dem Nachweis vom Mittwoch letzte Woche in Musterstadt, is der schon durch?	ja=nein
+ln-f4	diktat	wann hat linus den leistungs nachweis hoch geladen	wer=Linus Tannreich; tag=15.12.2026
+ln-f4	diktat	ist der nachweis vom montag aus muster stadt letzte woche geprüft	ja=ja
+ln-f4	wenigdeutsch	Musterstadt Freitag letzte Woche LN wo?	leer=ja; tag=11.12.2026
+ln-f7	kurz	Was muss geprüft werden?	zahl=2; wer=Enno Sandmark, Linus Tannreich
+ln-f7	rede	Ich hab jetzt eine halbe Stunde Luft, welche Leistungsnachweise soll ich mir anschauen?	tag=09.12.2026, 14.12.2026
+ln-f7	rede	Sag mal, liegt von Enno noch ein Nachweis bei mir, den ich abhaken muss?	ja=ja; tag=09.12.2026
+ln-f7	anders	Wie viele Zettel warten noch auf meine Kontrolle?	zahl=2
+ln-f7	anders	Hat Linus was hochgeladen, das noch keiner angeschaut hat?	ja=ja; tag=14.12.2026
+ln-f7	mundart	Wos liegt no zum Prüfn do für Musterstadt?	tag=09.12.2026; wer=Enno Sandmark
+ln-f7	mundart	Muss isch aus Testdorf noch ebbes prüfe?	ja=ja; tag=14.12.2026
+ln-f7	diktat	welche ln muss ich noch prüfen	zahl=2
+ln-f7	diktat	wartet von arvid ein nachweis auf prüfung	leer=ja
+ln-f7	wenigdeutsch	Prüfen für mich wie viel LN?	zahl=2
+ln-f2	kurz	Was wurde abgelehnt?	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f2	rede	Da kam doch irgendwas zurück, welcher Nachweis ist abgelehnt worden und weshalb?	ort=Musterstadt Gbf; tag=08.12.2026; ding=Unterschrift vom Kunden
+ln-f2	rede	Sag mir mal, wie oft der Zettel von Enno vom Dienstag schon durchgefallen ist	zahl=2
+ln-f2	anders	Warum hat Ennos Nachweis die Kontrolle nicht bestanden?	ding=Unterschrift vom Kunden
+ln-f2	anders	Wessen Papier mussten wir zurückweisen?	wer=Enno Sandmark
+ln-f2	mundart	Is vom Linus seine Zettl oana zruckganga?	leer=ja
+ln-f2	mundart	Wann ham se denn den LN aus Musterstadt abjelehnt?	tag=10.12.2026
+ln-f2	diktat	welche leistungs nachweise sind abgelehnt und warum	tag=08.12.2026; ding=Unterschrift vom Kunden
+ln-f2	diktat	ist in test dorf ein nachweis abgelehnt worden	leer=ja
+ln-f2	wenigdeutsch	Abgelehnt LN wer?	wer=Enno Sandmark
+ln-f10	kurz	Wer schuldet LN?	wer=Enno Sandmark, Arvid Brachfeld, Sverre Morgental, Joris Fernbach
+ln-f10	rede	Ich will gleich rumtelefonieren, von wem fehlen noch Nachweise für Modellingen aus der letzten Woche?	wer=Arvid Brachfeld, Sverre Morgental
+ln-f10	rede	Sag mal, wen muss ich wegen Übungstal aus KW 50 anstupsen, damit die Zettel kommen?	wer=Joris Fernbach
+ln-f10	anders	Wer hat mir den Nachweis vom Dienstagabend in Testdorf noch nicht gebracht?	wer=Linus Tannreich
+ln-f10	anders	Hat Enno noch Zettel von letzter Woche offen?	ja=ja; tag=10.12.2026, 11.12.2026
+ln-f10	mundart	Wer is ma no an LN vo Modellingen schuldig?	wer=Arvid Brachfeld, Sverre Morgental
+ln-f10	mundart	Muss der Joris noch wat abjeben aus de letzte Woche?	ja=ja; ort=Übungstal Tunnel
+ln-f10	diktat	wie viele nachweise schuldet mir enno aus der letzten woche	wer=Enno Sandmark; zahl=2
+ln-f10	diktat	schuldet mir piet noch einen leistungs nachweis	leer=ja
+ln-f10	wenigdeutsch	Zettel fehlt, welche Person Testdorf?	wer=Linus Tannreich
+ln-f8	kurz	Welche LN verschickt?	ding=LN-90001, LN-90002; nicht=LN-90003
+ln-f8	rede	Der Kunde behauptet, es sei nichts angekommen, was haben wir gestern rausgeschickt?	ding=LN-90001, LN-90002; tag=15.12.2026
+ln-f8	rede	Sag mir bitte, ob LN-90003 heute früh wirklich rausgegangen ist	ja=nein
+ln-f8	anders	Was ist beim Versenden heute Morgen hängen geblieben?	ding=LN-90003
+ln-f8	anders	Wann ging die Post mit den Nachweisen der Woche ab dem 9. November raus?	tag=20.11.2026
+ln-f8	mundart	Wie vui LN san fia de Woch vom 7. Dezember nausganga?	zahl=2
+ln-f8	mundart	Is des LN-90001 scho weg?	ja=ja; tag=15.12.2026
+ln-f8	diktat	welche leistungs nachweise sind schon verschickt	ding=LN-90001, LN-90002
+ln-f8	diktat	wie viele nachweise gingen am zwanzigsten november raus	zahl=3
+ln-f8	wenigdeutsch	Verschicken Fehler welche Nummer?	ding=LN-90003
+ln-f9	kurz	Wo fehlt Unterschrift?	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	rede	Ich muss beim Kunden nachfassen, bei welchem Nachweis hat er nicht unterschrieben?	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	rede	Sag mal, wessen Zettel ist wegen der fehlenden Kundenunterschrift liegen geblieben?	wer=Enno Sandmark
+ln-f9	anders	Welches Papier hat der Auftraggeber nicht abgezeichnet?	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	anders	Von welchem Kunden brauchen wir noch ein Autogramm auf dem LN?	ding=Kunde Eins
+ln-f9	mundart	Wo hod da Kunde no ned unterschriebn?	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	mundart	Fehlt beim Linus seim Zettel au d Unterschrift?	leer=ja
+ln-f9	diktat	wo fehlt noch die unter schrift vom kunden	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	diktat	an welchem tag fehlt in muster stadt die unterschrift	tag=08.12.2026
+ln-f9	wenigdeutsch	Kunde nicht unterschreiben welcher Tag?	tag=08.12.2026
+ln-f12	kurz	Abrechenbare LN?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	rede	Ich will heute noch eine Rechnung schreiben, welcher Nachweis ist dafür schon freigegeben?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	rede	Sag mir mal, wie viele Zettel fertig geprüft sind und auf die Abrechnung warten	zahl=1
+ln-f12	anders	Was kann ich Kunde Eins anhand geprüfter Nachweise in Rechnung stellen?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	anders	Ist aus Testdorf schon etwas abrechenbar, also geprüft?	ja=nein
+ln-f12	mundart	Wos kon i scho verrechna?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	mundart	Is der LN vom Mittwoch aus Musterstadt schon reif für de Rechnung?	ja=nein
+ln-f12	diktat	welche leistungs nachweise sind bereit für die rechnung	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	diktat	ist der montag in muster stadt letzte woche fertig für die rechnung	ja=ja
+ln-f12	wenigdeutsch	Rechnung machen, welcher LN fertig?	tag=07.12.2026
+ln-f11	kurz	LN im Dezember?	zahl=4
+ln-f11	rede	Für die Statistik, wie viele Leistungsnachweise sind in der KW 50 überhaupt bei uns eingegangen?	zahl=3
+ln-f11	rede	Sag mal, wie viele Zettel haben wir diese Woche schon bekommen?	zahl=1; ort=Testdorf BÜ
+ln-f11	anders	Wie viele Nachweise hat Enno im Dezember eingereicht?	zahl=3; wer=Enno Sandmark
+ln-f11	anders	Zeig mir alles, was aus Musterstadt in der Woche ab 7. Dezember an Papieren da ist	tag=07.12.2026, 08.12.2026, 09.12.2026
+ln-f11	mundart	Wie vui LN hod da Linus im Dezember brocht?	zahl=1; wer=Linus Tannreich
+ln-f11	mundart	Wie viel Nachweise sin für die Woch ab em 9. November nausgange?	zahl=3
+ln-f11	diktat	wie viele leistungs nachweise gibt es im dezember	zahl=4
+ln-f11	diktat	zeig mir alle nachweise von letzter woche	ort=Musterstadt Gbf; tag=07.12.2026, 08.12.2026, 09.12.2026
+ln-f11	wenigdeutsch	Januar 2027 LN wie viele?	leer=ja
+ln-f3	kurz	Scans ohne Baustelle?	ding=scan1
+ln-f3	rede	Ich räum gerade den Eingang auf, hängt da ein Scan rum, der zu keiner Baustelle gehört?	ja=ja; ding=scan1
+ln-f3	rede	Sag mir bitte, wie viele eingescannte Blätter noch nirgends zugeordnet sind	zahl=1
+ln-f3	anders	Welches Dokument weiß noch nicht, auf welche Stelle es gehört?	ding=scan1
+ln-f3	anders	Seit wann liegt das unzugeordnete Blatt schon da?	tag=15.12.2026
+ln-f3	mundart	Wos für a Scan hod no koa Baustell?	ding=scan1
+ln-f3	mundart	Is der Scan von jestern schon irjendwo einsortiert?	ja=nein; ding=scan1
+ln-f3	diktat	welche scans sind keiner bau stelle zu geordnet	ding=scan1
+ln-f3	diktat	zu welcher baustelle gehört scan eins	leer=ja
+ln-f3	wenigdeutsch	Scan ohne Ort wie viel?	zahl=1
+ln-f5	kurz	Offene LN-Entwürfe?	ding=scan1
+ln-f5	rede	Bevor ich Feierabend mache, liegt noch irgendein Entwurf rum, der nicht raus ist?	ja=ja; ding=scan1
+ln-f5	rede	Sag mal, was fehlt dem scan1 noch, damit man ihn rausschicken kann?	ding=scan1
+ln-f5	anders	Welches Blatt ist angefangen, aber noch nicht fertig gemacht?	ding=scan1
+ln-f5	anders	Wann wurde das unfertige Dokument angelegt?	tag=15.12.2026
+ln-f5	mundart	Wie vui Entwürf san no do?	zahl=1
+ln-f5	mundart	Uff welche Vorlage beruht denn der Entwurf?	ding=LNW-INFRAGO
+ln-f5	diktat	was fehlt dem ent wurf damit er raus geht	ding=scan1
+ln-f5	diktat	gibt es einen entwurf vom november	leer=ja
+ln-f5	wenigdeutsch	Entwurf LN fertig oder nicht?	ja=nein; ding=scan1
+ln-f6	kurz	Wer lehnt ab?	ding=Kunde Eins
+ln-f6	rede	Wir haben ständig Ärger mit Rückläufern, bei welchem Kunden wird am meisten abgelehnt?	ding=Kunde Eins
+ln-f6	rede	Sag mir mal, wie viele Ablehnungen bei Kunde Eins zusammengekommen sind	zahl=2
+ln-f6	anders	Welcher Auftraggeber schickt uns die Nachweise am häufigsten zurück?	ding=Kunde Eins
+ln-f6	anders	Gab es bei Kunde Zwei schon mal eine Zurückweisung?	leer=ja
+ln-f6	mundart	Bei welchm Kundn hauts uns de LN am öftern zruck?	ding=Kunde Eins
+ln-f6	mundart	Hat de Kunde Drei och schon mal wat abjelehnt?	leer=ja
+ln-f6	diktat	welche kunden lehnen am häufigsten ab	ding=Kunde Eins
+ln-f6	diktat	wie oft hat kunde eins abgelehnt	zahl=2
+ln-f6	wenigdeutsch	Kunde Nein sagen LN welcher?	ding=Kunde Eins
+ln-f13	kurz	Fehlt wo A-Nummer?	leer=ja
+ln-f13	rede	Die Buchhaltung meckert, gibt es eine Baustelle im Plan, bei der die A-Nummer fehlt?	leer=ja
+ln-f13	rede	Sag mal schnell, welche A-Nummer muss ich für Testdorf eintragen?	ding=A-9001
+ln-f13	anders	Unter welcher Auftragsnummer läuft Modellingen?	ding=A-9003
+ln-f13	anders	Hat Beispielhausen schon eine Auftragsnummer bekommen?	ja=ja; ding=A-9002
+ln-f13	mundart	Hod Probeheim scho a A-Nummer?	ja=ja; ding=A-9003
+ln-f13	mundart	Unter welche Nummer laaft denn der Tunnel in Übungstal?	ding=A-9002
+ln-f13	diktat	wo fehlt die a nummer	leer=ja
+ln-f13	diktat	welche a nummer hat muster stadt	ding=A-9001
+ln-f13	wenigdeutsch	Projekt Übung Zwei welche A Nummer?	ding=A-9002
+frei-f3	kurz	Alte offene LN?	leer=ja
+frei-f3	rede	Ich hab Sorge, dass was verjährt ist, fehlen uns Nachweise, die älter als zwei Wochen sind?	leer=ja
+frei-f3	rede	Sag mir, wer den LN von Musterstadt vom Donnerstag letzter Woche schicken muss	wer=Enno Sandmark
+frei-f3	anders	Wer ist für den Nachweis vom Dienstag in Testdorf zuständig?	wer=Linus Tannreich
+frei-f3	anders	Welche verschickten Zettel stammen noch aus dem November?	zahl=3; tag=20.11.2026
+frei-f3	mundart	Wer muaß eigentli den LN vo Übungstal vom 7. Dezember schickn?	wer=Joris Fernbach
+frei-f3	mundart	Von wem müsst de Nachweis von Modellingen letzte Woch komme?	wer=Arvid Brachfeld, Sverre Morgental
+frei-f3	diktat	wer muss den ln von muster stadt schicken	wer=Enno Sandmark
+frei-f3	diktat	von wann ist der älteste nachweis der noch auf prüfung wartet	tag=09.12.2026
+frei-f3	wenigdeutsch	LN Testdorf wer schicken?	wer=Linus Tannreich
+nb-f17	kurz	Fertige Projekte?	leer=ja
+nb-f17	rede	Ich will die Ordner ins Archiv räumen, welche Projekte sind denn schon abgeschlossen?	leer=ja
+nb-f17	rede	Sag mal, ist Übung Eins eigentlich schon durch?	ja=nein; tag=31.12.2026
+nb-f17	anders	Bei welchen Vorhaben können wir schon den Deckel zumachen?	leer=ja
+nb-f17	anders	Wie viele Projekte haben wir dieses Jahr zu Ende gebracht?	zahl=0
+nb-f17	mundart	Is scho irgendoa Projekt fertig?	leer=ja
+nb-f17	mundart	Ham wa Übung Zwei schon abjeschlossen?	ja=nein
+nb-f17	diktat	welche pro jekte sind fertig	leer=ja
+nb-f17	diktat	ist projekt übung drei erledigt	ja=nein
+nb-f17	wenigdeutsch	Projekt Ende schon, welches?	leer=ja
+nb-f10	kurz	Meiste offene LN?	ort=Modellingen Hbf
+nb-f10	rede	Ich will wissen, wo es am meisten hakt, welche Baustelle hat in der KW 50 die meisten Nachweise offen?	ort=Modellingen Hbf; zahl=5
+nb-f10	rede	Sag mal, wie viele Zettel fehlen uns aus Übungstal von letzter Woche noch?	zahl=3
+nb-f10	anders	Wo liegt seit letzter Woche der größte Papierrückstand?	ort=Modellingen Hbf
+nb-f10	anders	Wie viele Nachweise hängen bei Modellingen seit dem 7. Dezember bis gestern aus?	zahl=7
+nb-f10	mundart	Auf welcha Baustell fehln de meisten LN?	ort=Modellingen Hbf
+nb-f10	mundart	Wat fehlt in Musterstadt von de letzte Woch noch?	tag=10.12.2026, 11.12.2026
+nb-f10	diktat	welche bau stelle hat die meisten offenen ln	ort=Modellingen Hbf
+nb-f10	diktat	wie viele ln sind in modellingen letzte woche offen	zahl=5
+nb-f10	wenigdeutsch	Probeheim LN offen?	leer=ja
+nb-f11	kurz	Heute was geprüft?	leer=ja
+nb-f11	rede	Ich weiß nicht mehr, ob ich heute früh schon was abgehakt habe, was habe ich heute geprüft?	leer=ja
+nb-f11	rede	Sag mir doch mal, welcher Nachweis bei uns schon als geprüft drinsteht	ort=Musterstadt Gbf; tag=07.12.2026
+nb-f11	anders	Was ging am 10. Dezember durch die Kontrolle und wurde zurückgewiesen?	ort=Musterstadt Gbf; tag=08.12.2026
+nb-f11	anders	Wie viele Zettel wurden bisher für gut befunden?	zahl=1
+nb-f11	mundart	Hob i heit scho wos kontrolliert?	leer=ja
+nb-f11	mundart	Is vom Linus schon een Nachweis jeprüft?	leer=ja
+nb-f11	diktat	was habe ich heute geprüft	leer=ja
+nb-f11	diktat	ist vom enno schon was geprüft	ja=ja; tag=07.12.2026
+nb-f11	wenigdeutsch	Heute LN geprüft wie viel?	zahl=0
+pro-f12	kurz	Leute Übung Eins?	wer=Enno Sandmark, Linus Tannreich
+pro-f12	rede	Der Kunde will Namen haben, wer steht diese Woche in Beispielhausen auf dem Projekt?	wer=Cleo Musterfeld, Dario Beispiel
+pro-f12	rede	Sag mal, wen haben wir nächste Woche für das Projekt Übung Drei eingeteilt?	wer=Arvid Brachfeld, Sverre Morgental, Joris Fernbach
+pro-f12	anders	Wer übernimmt nächste Woche Musterstadt bei P-1?	wer=Alba Testmann; nicht=Enno Sandmark
+pro-f12	anders	Ist der Posten am Donnerstag in Musterstadt schon besetzt?	ja=nein; tag=17.12.2026
+pro-f12	mundart	Wer schafft am Mittwoch nächste Woch in Modellinge?	wer=Arvid Brachfeld; nicht=Sverre Morgental
+pro-f12	mundart	Is der Joris nächste Woch in Probeheim?	ja=ja; ort=Probeheim Strecke
+pro-f12	diktat	wer ist auf projekt übung eins eingeplant	wer=Enno Sandmark, Linus Tannreich
+pro-f12	diktat	ist piet auf irgend einem projekt ein geplant	leer=ja
+pro-f12	wenigdeutsch	Übung Zwei Januar wer arbeiten?	leer=ja
+pro-f11	kurz	Stand der Projekte?	ding=Projekt Übung Eins, Projekt Übung Zwei, Projekt Übung Drei
+pro-f11	rede	Ich brauch für die Runde nachher einen Überblick, wie sieht es bei unseren Projekten aus?	ding=Projekt Übung Eins, Projekt Übung Zwei, Projekt Übung Drei
+pro-f11	rede	Sag mal, wie viele Projekte haben wir eigentlich gerade angelegt?	zahl=3
+pro-f11	anders	Was läuft bei uns im Dezember an größeren Vorhaben?	ding=Projekt Übung Eins
+pro-f11	anders	Welche Vorhaben starten erst im neuen Jahr?	ding=Projekt Übung Zwei, Projekt Übung Drei
+pro-f11	mundart	Wos is mit de Projekte, wos laft grod?	ding=Projekt Übung Eins
+pro-f11	mundart	Wie stehts denn um dat Projekt Übung Zwei, läuft da schon wat?	ja=nein; tag=04.01.2027
+pro-f11	diktat	wie laufen unsere pro jekte	zahl=3
+pro-f11	diktat	läuft projekt übung drei schon	ja=nein; tag=11.01.2027
+pro-f11	wenigdeutsch	Projekt jetzt welches arbeiten?	ding=Projekt Übung Eins
+pro-f6	kurz	Nächstes Projektende?	ding=Projekt Übung Eins; tag=31.12.2026
+pro-f6	rede	Ich plane gerade den Januar, welches Projekt geht bei uns als nächstes los?	ding=Projekt Übung Zwei; tag=04.01.2027
+pro-f6	rede	Sag mir bitte, bis wann Übung Drei dauern soll	tag=12.01.2027
+pro-f6	anders	Wann ist bei P-1 Schluss?	tag=31.12.2026
+pro-f6	anders	Seit wann läuft Übung Eins?	tag=01.12.2026
+pro-f6	mundart	Wann fangt Übung Drei o?	tag=11.01.2027
+pro-f6	mundart	Bis wann jeht denn Übung Zwei?	tag=08.01.2027
+pro-f6	diktat	welches projekt endet als nächstes	ding=Projekt Übung Eins; tag=31.12.2026
+pro-f6	diktat	endet ein projekt im februar	leer=ja
+pro-f6	wenigdeutsch	Übung Zwei Start wann?	tag=04.01.2027
+frei-f5	kurz	Projektende im Dezember?	ding=Projekt Übung Eins; tag=31.12.2026
+frei-f5	rede	Wegen dem Jahresabschluss, welcher Auftrag läuft denn noch in diesem Monat aus?	ding=A-9001; tag=31.12.2026
+frei-f5	rede	Sag mal, was für eine Projektnummer hat eigentlich Übung Eins?	ding=P-1
+frei-f5	anders	Welches Vorhaben gehört zu Kunde Drei?	ding=Projekt Übung Drei
+frei-f5	anders	Wie hoch ist das eingetragene Budget von Übung Eins?	fehlt=ja
+frei-f5	mundart	Wos kost des Projekt Übung Eins?	fehlt=ja
+frei-f5	mundart	Für wen mache mer denn des Projekt Übung Zwei?	ding=Kunde Zwei
+frei-f5	diktat	welcher auftrag endet diesen monat	ding=A-9001; tag=31.12.2026
+frei-f5	diktat	was kostet projekt übung eins	fehlt=ja
+frei-f5	wenigdeutsch	Übung Eins Ende welcher Tag?	tag=31.12.2026
+pro-f4	kurz	Nachträge noch offen?	ding=NT-1, NT-3; nicht=NT-4
+pro-f4	rede	Ich will kein Geld liegen lassen, welchen Nachtrag haben wir erfasst, aber noch nicht eingereicht?	ding=NT-1; betrag=500
+pro-f4	rede	Sag mir mal, welcher genehmigte Nachtrag noch abgerechnet werden muss	ding=NT-2; betrag=200
+pro-f4	anders	Auf welche Zusatzforderung warten wir noch auf eine Antwort?	ding=NT-3; betrag=100
+pro-f4	anders	Welche Mehrkosten bei Übung Eins müssen noch an den Kunden raus?	ding=NT-1
+pro-f4	mundart	Is da NT-4 no offn oder scho abgrechnet?	ja=nein; ding=NT-4
+pro-f4	mundart	Seit wann liegt de NT-1 schon bei uns rum?	tag=20.11.2026
+pro-f4	diktat	welche nach träge sind fällig	ding=NT-1
+pro-f4	diktat	wann wurde nt drei eingereicht	tag=15.12.2026
+pro-f4	wenigdeutsch	Nachtrag NT-3 wie viel Geld?	betrag=100
+pro-f16	kurz	Genehmigte Nachträge?	ding=NT-2
+pro-f16	rede	Ich muss das in die Abrechnung nehmen, welchen Nachtrag hat uns der Kunde abgesegnet?	ding=NT-2; betrag=200
+pro-f16	rede	Sag mal, hat Kunde Zwei auf den NT-3 schon geantwortet?	ja=nein
+pro-f16	anders	Wozu hat Kunde Eins schon Ja gesagt?	ding=NT-2
+pro-f16	anders	Ist die Forderung über mehr Stunden vom Kunden bestätigt?	ja=nein; ding=NT-1
+pro-f16	mundart	Hod da Kunde den NT-2 scho gnehmigt?	ja=ja
+pro-f16	mundart	Wat hat de Kunde Zwei denn noch nich beantwortet?	ding=NT-3
+pro-f16	diktat	welche nach träge hat der kunde genehmigt	ding=NT-2
+pro-f16	diktat	wurde der nachtrag für mehr material genehmigt	ja=ja; ding=NT-2
+pro-f16	wenigdeutsch	Kunde Antwort NT-3 ja?	ja=nein
+pro-f5	kurz	Ketten in Testdorf?	ding=baustellenende
+pro-f5	rede	Ich blick gerade nicht durch, was läuft in Beispielhausen an Abläufen?	ding=neuer_auftrag
+pro-f5	rede	Sag mir mal, wie viele Vorgänge insgesamt noch nicht abgeschlossen sind	zahl=2
+pro-f5	anders	Wird Testdorf gerade abgewickelt, also läuft da das Baustellenende?	ja=ja
+pro-f5	anders	Wer hat den Vorgang für den neuen Auftrag angestoßen, welche Rolle?	ding=chefin
+pro-f5	mundart	Seit wann lafft des Baustellenende in Testdorf?	tag=14.12.2026
+pro-f5	mundart	Läuft in Musterstadt grad au so e Kett?	leer=ja
+pro-f5	diktat	welche ketten laufen auf beispiel hausen	ding=neuer_auftrag
+pro-f5	diktat	wann wurde die kette neuer auftrag eröffnet	tag=15.12.2026
+pro-f5	wenigdeutsch	Testdorf Ablauf was laufen?	ding=baustellenende
+pro-f9	kurz	Neue Anfragen?	ding=Projekt Übung Drei; ort=Probeheim Strecke
+pro-f9	rede	War ein paar Tage weg, ist eine neue Projektanfrage reingekommen?	ja=ja; ort=Probeheim Strecke
+pro-f9	rede	Sag mal, von welchem Kunden stammt die Anfrage für Probeheim?	ding=Kunde Drei
+pro-f9	anders	Wer will im Januar neu etwas von uns für die Strecke in Probeheim?	ding=Kunde Drei
+pro-f9	anders	Für welche Termine wurde in Probeheim angefragt?	tag=11.01.2027, 12.01.2027
+pro-f9	mundart	Wann is de Anfrag vo Probeheim eigentli neikemma?	tag=10.12.2026
+pro-f9	mundart	Um wieviel Uhr soll dat in Probeheim losjehn laut Anfrage?	zeit=06:00
+pro-f9	diktat	welche projekt anfragen sind neu	ort=Probeheim Strecke; ding=Kunde Drei
+pro-f9	diktat	wie viele sipo will die anfrage probe heim	zahl=1
+pro-f9	wenigdeutsch	Kunde Eins neue Anfrage?	leer=ja
+pro-f1	kurz	Probeheim-Anfrage machbar?	wer=Linus Tannreich, Alba Testmann
+pro-f1	rede	Kunde Drei wartet auf Antwort, wen mit gültigem Sipo-Schein könnten wir am 11. Januar nach Probeheim schicken?	wer=Linus Tannreich, Alba Testmann
+pro-f1	rede	Sag mal, wie viele Sipos bräuchten wir für die Anfrage in Probeheim pro Termin?	zahl=1
+pro-f1	anders	Könnten wir 100 Sicherungsposten für einen Tag stellen?	ja=nein
+pro-f1	anders	Reicht unser Bestand an Muster-Signal, wenn jemand zwei davon verlangt?	ja=nein; zahl=1
+pro-f1	mundart	Hamma für Probeheim gnua Sipo, wenn oana braucht werd?	ja=ja
+pro-f1	mundart	Hat de Arvid nen Sipo-Schein hinterlegt, dass er det machen kann?	ja=nein
+pro-f1	diktat	können wir den auftrag in probe heim annehmen	ja=ja
+pro-f1	diktat	wer hat einen gültigen sipo schein	wer=Enno Sandmark, Linus Tannreich, Alba Testmann
+pro-f1	wenigdeutsch	Unterkunft für Auftrag haben wir?	leer=ja
+pro-f2	kurz	Was fehlt Übung Eins?	ding=Muster-Signal
+pro-f2	rede	Bevor wir zusagen, welches Material reicht für das Projekt Übung Eins nicht aus?	ding=Muster-Signal; zahl=1
+pro-f2	rede	Sag mal, wen brauchen wir noch für Donnerstag in Musterstadt, da ist doch eine Lücke?	ding=SIPO; tag=17.12.2026
+pro-f2	anders	Welche Qualifikation ist am Freitag in Beispielhausen noch unbesetzt?	ding=SAKRA
+pro-f2	anders	Wie viele Signale müssen wir für P-1 noch besorgen?	zahl=1
+pro-f2	mundart	Wos geht uns beim A-9001 no ob an Material?	ding=Muster-Signal
+pro-f2	mundart	Hamma für Beispielhausen am Freidich alle Leit beisamme?	ja=nein; ding=SAKRA
+pro-f2	diktat	was fehlt uns für den auftrag übung eins	ding=Muster-Signal
+pro-f2	diktat	wie viele muster signal haben wir für übung eins zu wenig	zahl=1
+pro-f2	wenigdeutsch	Muster-Signal genug für Projekt?	ja=nein
+pro-f3	kurz	Soll-Stunden Übung Eins?	zahl=60, 100
+pro-f3	rede	Ich rechne gerade nach, wie viele SAKRA-Stunden sind für Übung Eins eigentlich vorgesehen?	zahl=60
+pro-f3	rede	Sag mir bitte, was wir bei Übung Eins an Sipo-Stunden geplant hatten	zahl=100
+pro-f3	anders	Wie viele Signale sollten es für P-1 sein und wie viele haben wir im Lager?	zahl=2, 1
+pro-f3	anders	Gibt es für Übung Zwei überhaupt eine Vorgabe an Stunden?	fehlt=ja
+pro-f3	mundart	Wia vui Stund san bei P-1 insgsamt eiplant?	zahl=160
+pro-f3	mundart	Wat is bei Übung Drei als Soll an Stunden hinterlegt?	fehlt=ja
+pro-f3	diktat	soll gegen ist material bei projekt übung eins	zahl=2, 1
+pro-f3	diktat	wie viele sakra stunden sind bei übung eins im soll	zahl=60
+pro-f3	wenigdeutsch	Übung Eins Sipo Plan wie viel Stunden?	zahl=100
+pro-f10	kurz	Baustellen von Übung Eins?	ort=Musterstadt Gbf, Testdorf BÜ
+pro-f10	rede	Ich sortier gerade die Ordner, welche Baustellen gehören denn zu Übung Drei?	ort=Modellingen Hbf, Probeheim Strecke
+pro-f10	rede	Sag mal, zu welchem Projekt zählt eigentlich Testdorf?	ding=Projekt Übung Eins
+pro-f10	anders	Wo wird für P-2 gearbeitet?	ort=Beispielhausen Bf
+pro-f10	anders	Unter welchem Vorhaben läuft Modellingen?	ding=Projekt Übung Drei
+pro-f10	mundart	Zu wos für am Projekt ghert Musterstadt?	ding=Projekt Übung Eins
+pro-f10	mundart	Jehört Probeheim zu Übung Drei?	ja=ja
+pro-f10	diktat	welche bau stellen gehören zu projekt übung zwei	ort=Beispielhausen Bf
+pro-f10	diktat	gehört test dorf zu übung zwei	ja=nein; ding=Projekt Übung Eins
+pro-f10	wenigdeutsch	Übung Eins wo arbeiten?	ort=Musterstadt Gbf, Testdorf BÜ
+pro-f15	kurz	Aufträge Kunde Eins?	ding=A-9001, P-1
+pro-f15	rede	Für den Anruf gleich, welche Aufträge haben wir von Kunde Zwei und mit welcher Projektnummer?	ding=A-9002, P-2
+pro-f15	rede	Sag mir mal, unter welcher Projekt-Nr. der A-9003 geführt wird	ding=P-3
+pro-f15	anders	Welche A-Nummer steckt hinter P-1?	ding=A-9001
+pro-f15	anders	Was hat uns Kunde Drei an Bestellungen gegeben?	ding=A-9003, P-3
+pro-f15	mundart	Wos für Aufträg hamma vom Kunde Zwoa?	ding=A-9002
+pro-f15	mundart	Wat für ne Projektnummer hat de A-9001?	ding=P-1
+pro-f15	diktat	welche aufträge haben wir von kunde drei	ding=A-9003
+pro-f15	diktat	gibt es eine projekt nummer p vier	leer=ja
+pro-f15	wenigdeutsch	Kunde Eins Auftrag Nummer?	ding=A-9001
+pro-f7	kurz	Aufträge je Kunde?	ding=A-9001, A-9002, A-9003
+pro-f7	rede	Mich würde interessieren, ob irgendein Kunde bei uns mehr Aufträge hat als die anderen	ja=nein; zahl=1
+pro-f7	rede	Sag mal, wie viele Aufträge laufen für Kunde Eins?	zahl=1; ding=A-9001
+pro-f7	anders	Wie oft hat uns Kunde Zwei beauftragt?	zahl=1
+pro-f7	anders	Von wie vielen Auftraggebern haben wir eine A-Nummer?	zahl=3
+pro-f7	mundart	Wer vo de Kundn hod de meistn Aufträg?	ding=Kunde Eins, Kunde Zwei, Kunde Drei; zahl=1
+pro-f7	mundart	Wie viel Projekte hat denn de Kunde Drei bei uns?	zahl=1
+pro-f7	diktat	welcher kunde hat die meisten aufträge	zahl=1
+pro-f7	diktat	hat kunde vier einen auftrag	leer=ja
+pro-f7	wenigdeutsch	Kunde Zwei wie viel Auftrag?	zahl=1
+pro-f8	kurz	Angebot Probeheim raus?	ja=nein
+pro-f8	rede	Ich will nichts verschlafen, für welche Anfrage müssen wir noch ein Angebot machen?	ding=Projekt Übung Drei; ort=Probeheim Strecke
+pro-f8	rede	Sag mal, haben wir Kunde Drei für Januar schon was angeboten oder liegt das noch?	ja=nein; ort=Probeheim Strecke
+pro-f8	anders	Welche Variante ist nur erfasst und noch nicht beim Kunden?	ort=Probeheim Strecke
+pro-f8	anders	Wer wartet auf einen Preis von uns für Probeheim?	ding=Kunde Drei
+pro-f8	mundart	Is bei Kunde Drei no a Angebot offn?	ja=ja; ort=Probeheim Strecke
+pro-f8	mundart	Seit wann liegt de Anfrage ohne Angebot do?	tag=10.12.2026
+pro-f8	diktat	welche angebote sind offen	ort=Probeheim Strecke
+pro-f8	diktat	haben wir für kunde zwei ein angebot offen	leer=ja
+pro-f8	wenigdeutsch	Angebot Kunde Drei welcher Ort?	ort=Probeheim Strecke
+pro-f13	kurz	Betra im Plan?	fehlt=ja
+pro-f13	rede	Der Sipo ruft gleich an, welche Betra gilt für Testdorf diese Woche?	fehlt=ja
+pro-f13	rede	Sag mal, ist für Musterstadt irgendwo ein Sicherungsplan eingetragen?	fehlt=ja
+pro-f13	anders	Unter welcher Nummer läuft die Betriebsanweisung der Bahn für Modellingen?	fehlt=ja
+pro-f13	anders	Liegt für Übungstal ein SiPla vor?	fehlt=ja
+pro-f13	mundart	Wos für a Betra steht bei Beispielhausen drin?	fehlt=ja
+pro-f13	mundart	Hat de Linus sein SiPla für Donnerstach?	fehlt=ja
+pro-f13	diktat	welche be tra steht im plan	fehlt=ja
+pro-f13	diktat	sipla probe heim nächste woche	fehlt=ja
+pro-f13	wenigdeutsch	Betra Nummer Testdorf?	fehlt=ja
+pro-f14	kurz	Welches LV knapp?	fehlt=ja
+pro-f14	rede	Die Chefin macht sich Sorgen, ist bei irgendeinem Leistungsverzeichnis bald das Ende erreicht?	fehlt=ja
+pro-f14	rede	Sag mir bitte, wie viel vom Budget bei Übung Eins noch übrig ist	fehlt=ja
+pro-f14	anders	Wie viel Geld dürfen wir für P-2 höchstens verbrauchen?	fehlt=ja
+pro-f14	anders	Welche Position bei Kunde Eins ist fast ausgeschöpft?	fehlt=ja
+pro-f14	mundart	Wia schauts beim LV vo da Übung Drei aus?	fehlt=ja
+pro-f14	mundart	Is bei Kunde Zwei det Budget schon uffjebraucht?	fehlt=ja
+pro-f14	diktat	welches lv wird knapp	fehlt=ja
+pro-f14	diktat	budget projekt übung zwei	fehlt=ja
+pro-f14	wenigdeutsch	Übung Eins Budget wie viel Euro?	fehlt=ja
+pro-f20	kurz	Daten zu Übung Zwei?	ding=Kunde Zwei, P-2; tag=04.01.2027, 08.01.2027
+pro-f20	rede	Ich hab den Ordner nicht da, wann läuft Übung Drei und für wen ist das?	ding=Kunde Drei; tag=11.01.2027, 12.01.2027
+pro-f20	rede	Sag mal, wie steht Übung Eins beim Budget, ist da was hinterlegt?	fehlt=ja
+pro-f20	anders	Welches Material ist bei P-1 vorgesehen?	ding=Muster-Signal; zahl=2
+pro-f20	anders	Welche Nachträge hängen an Übung Zwei?	ding=NT-3, NT-4
+pro-f20	mundart	Wos für Nochträg san bei Übung Eins drin?	ding=NT-1, NT-2
+pro-f20	mundart	Welche Baustell is bei Übung Zwei hinterlegt?	ort=Beispielhausen Bf
+pro-f20	diktat	wer ist der kunde von projekt übung eins	ding=Kunde Eins
+pro-f20	diktat	wann läuft projekt übung zwei	tag=04.01.2027, 08.01.2027
+pro-f20	wenigdeutsch	Übung Drei Nummer was?	ding=P-3
+pro-f21	kurz	Projekt mit Soll-Stunden?	ding=Projekt Übung Eins
+pro-f21	rede	Ich will nach Ende sortieren, welches Projekt ist als erstes durch und welches als letztes?	ding=Projekt Übung Eins, Projekt Übung Drei
+pro-f21	rede	Sag mal, welches Projekt hat die meisten Stunden im Soll stehen?	ding=Projekt Übung Eins; zahl=160
+pro-f21	anders	Bei welchen Vorhaben wurde kein Stundenrahmen eingetragen?	ding=Projekt Übung Zwei, Projekt Übung Drei
+pro-f21	anders	Welche Projekte haben ein hinterlegtes Budget über null?	leer=ja
+pro-f21	mundart	Welchs Projekt is z letzt fertig?	ding=Projekt Übung Drei; tag=12.01.2027
+pro-f21	mundart	Welche Projekte höre noch dies Johr uff?	ding=Projekt Übung Eins
+pro-f21	diktat	welche projekte enden im januar	ding=Projekt Übung Zwei, Projekt Übung Drei
+pro-f21	diktat	liegt übung zwei über den soll stunden	fehlt=ja
+pro-f21	wenigdeutsch	Projekte Ende Dezember welche?	ding=Projekt Übung Eins
+pro-f22	kurz	Ansprechpartner Kunde Eins?	fehlt=ja
+pro-f22	rede	Ich müsste da mal durchklingeln, wer ist bei Kunde Zwei unser Ansprechpartner?	fehlt=ja
+pro-f22	rede	Sag mal, hast du eine Telefonnummer von Kunde Drei für mich?	fehlt=ja
+pro-f22	anders	Welche Baustellen in der Jahresrechnung laufen für Kunde Eins?	ort=Musterstadt Gbf, Testdorf BÜ
+pro-f22	anders	Wie viel haben wir Kunde Eins dieses Jahr fakturiert?	betrag=18000
+pro-f22	mundart	Wos für a Projekt hamma mitm Kunde Zwoa?	ding=Projekt Übung Zwei
+pro-f22	mundart	Hat de Kunde Eins noch Rechnungen bei uns offen?	ding=Rechnung R-1, Rechnung R-2
+pro-f22	diktat	wie ist die e mail von kunde eins	fehlt=ja
+pro-f22	diktat	gibt es einen kunde vier	leer=ja
+pro-f22	wenigdeutsch	Kunde Drei Projekt welches?	ding=Projekt Übung Drei
