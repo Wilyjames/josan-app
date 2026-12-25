@@ -7,6 +7,8 @@
 import { kernWelt, scheinZeiten } from '../kern/welt.js'
 import { kernSchalter } from '../kern/schalter.js'
 import { kernFaelle, faelleKurz, faelleDanach, ohneSchichten } from '../kern/faelle.js'
+import { filmFakten, kleinName } from '../kern/film.js'
+import { magasin } from '../schluessel.js'
 
 /** Une clé du magasin : { wert, gefallen }. Tombée = dit dans « nicht gelesen », jamais une liste vide qui passerait pour « rien ». */
 const lies = (st, key) => st.sGetStand(key, null).then((r) => (r && r.gefallen ? { wert: null, gefallen: true } : { wert: (r && r.wert) ?? null, gefallen: false }), () => ({ wert: null, gefallen: true }))
@@ -32,12 +34,27 @@ export async function naechsteWoche(K, bauen) {
   } catch (e) { console.error(e); return { ...kopf, kern: null, grund: 'Die nächste Woche ist nicht gelesen.' } }
 }
 const L = (x) => (Array.isArray(x) ? x : [])
+/** Le film (ZEITFILM-1225) : départs convenus et heures réelles validées, de cette semaine et de la suivante. Une lecture tombée ou interdite reste null : la page dit ce qui manque. */
+export const FILM_SCHLUESSEL = ['state:fahrgemeinschaften', 'state:fahrgemeinschaft', 'state:ist']
+async function filmBauen(K, st, zeit, stand) {
+  try {
+    const [[F, H, I], W, A, D] = await Promise.all([Promise.all(FILM_SCHLUESSEL.map((k) => lies(st, k))), import('../../../../lib/woche.js'), import('../../../zeitbefund/adapter.js'), import('../../../../lib/dates.js')])
+    const maId = new Map(L(K.IQ.mitarbeiter).map((m, i) => [String(m.id), i])), maN = new Map(), bs = new Map(L(K.D1.bs).map((b, i) => [kleinName(b.n), i])); L(K.D1.ma).forEach((m, i) => { const k = kleinName(m.n); if (k && !maN.has(k)) maN.set(k, i) })
+    const liste = (x, k) => (x.gefallen || !x.wert ? (x.gefallen ? null : []) : L(x.wert[k]))
+    return filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, {
+      person: (id, name) => maId.get(String(id ?? '')) ?? maN.get(kleinName(name)) ?? -1, ort: (n) => bs.get(kleinName(n)) ?? -1,
+      fahrzeug: (id) => { const e = L((K.KENN || {})['fahrzeug:' + id]).filter((x) => x[0] === 'fuhrpark'); return e.length ? e[e.length - 1][2] : -1 },
+      minuten: zeit.berlinMinuten, plusTage: zeit.plusTage, tage: [zeit.plusTage(K.montag, -1), zeit.plusTage(K.montag, 13)],
+      einsaetze: (w) => L(W.weekEinsaetze(w)).map((e) => ({ e, datum: D.berlinTag(D.dayDate(w.monday, e.tag)) })),
+      gehoert: (z, e) => A.istGehoertZu(z, e) })
+  } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], nichtGelesen: ['Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten'] } }
+}
 
 export const teil = {
   name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'KOSTENWELT', 'WIRT'], liefert: ['Z_kern'],
   // la semaine, les personnes et les coûts arrivent par ce qu'il lui faut ; ici ce qu'il lit lui-même : les clés, les Tankanfragen, les contrats, et l'heure
-  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr'],
-  kopieSelbst: ['state:fuelreq', 'state:projekte'],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
+  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr', 'ist_zeiten', ...magasin(FILM_SCHLUESSEL)],
+  kopieSelbst: ['state:fuelreq', 'state:projekte', ...FILM_SCHLUESSEL],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
   async rechne(K) {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app
@@ -50,6 +67,6 @@ export const teil = {
       tarif: { verbrauch: zahl(sd.verbrauch), preis: zahl(sd.preis), toleranz: tol.wegToleranzWert((tank && tank.verbrauchRegeln) || {}) },
       kosten: K.werte.has('KOSTENWELT') ? K.werte.get('KOSTENWELT') : null, faelle: (k) => faelleKurz(f, k) })
     const naechste = await naechsteWoche(K, (r, montag) => bauen(r, montag, ohneSchichten(K.KENN), kernFaelle({ faelle: faelleDanach(K.werte.has('FAELLE') ? K.werte.get('FAELLE') : null), welt: r.welt, wk: r.wk, heute: montag, sonntag: zeit.plusTage(montag, 6), jetzt, tagVon: zeit.tagVon })))
-    return { Z_kern: { ...bauen(roh, K.heute, K.KENN, faelle), naechste } }
+    return { Z_kern: { ...bauen(roh, K.heute, K.KENN, faelle), film: await filmBauen(K, st, zeit, roh.stand), naechste } }
   },
 }

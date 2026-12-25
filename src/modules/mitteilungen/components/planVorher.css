@@ -1,0 +1,4 @@
+.plan-vorher{margin-top:var(--sp-1);font-size:var(--fs-sm);text-align:left}
+.plan-vorher>summary{cursor:pointer;min-height:var(--tap,44px);display:flex;align-items:center;gap:var(--sp-1);text-decoration:underline;text-underline-offset:3px}
+.plan-vorher>div{padding:var(--sp-2) 0;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.plan-vorher p{margin:var(--sp-1) 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
