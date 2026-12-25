@@ -26,6 +26,7 @@ const SCHRITTE = [
   ["scripts/v10/lauf4/profil-tage.mjs"],                             // LAUF 4 : la table profil x jour
   ["scripts/v10/lauf4/leser-anker-poser.mjs"],
   ["scripts/c2-gate-sweep/inventar-outils.mjs", "--schreiben"],
+  ["scripts/c2-vitesse/css-kritisch.mjs", "--erneuern"],              // le CSS du premier écran : son empreinte suit chaque feuille
   ["scripts/v10/loi/wortlaut-abdeckung.mjs"],
 ];
 for (const [skript, ...rest] of SCHRITTE) {

@@ -12,7 +12,7 @@
 //  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
 // ============================================================
 import { artikelFuerName } from "../../../../../material/materialName.js";
-import { stueck } from "./_belegeW2.js";
+import { stueck } from "./_belegeW2.js"; import { RADAR_TAGE, MIETE_WARN_TAGE } from "../../../../../../lib/warnFristen1225.js";
 import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
 import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, reihe, woche, leser, personen,
@@ -49,8 +49,7 @@ const RAEUME = {
 };
 const GLEICH = (id) => id.replace(/^bewegung:/, "uebergabe:").replace(/^psaartikel:/, "psa:");
 /** Dehors depuis plus de 7 jours (logic.js#RADAR_TAGE) ; une location se signale 3 jours avant (miete.js#MIETE_WARN_TAGE). */
-export const RADAR_TAGE = 7;
-export const MIETE_TAGE = 3;
+export { RADAR_TAGE, MIETE_WARN_TAGE as MIETE_TAGE };
 
 const G = {
   ausgeben: ["material.bewegungBuchen", "Ausgabe buchen", "matverfolgung"],
@@ -361,7 +360,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   // 6 · le matériel loué (jamais un prix)
   if (P.team && tag) for (const m of liste(U && U.miete).filter(istObj)) {
     if (!txt(m.id) || (istObj(m.archiv) && m.archiv.art) || tagAus(m.rueckgabeIst) || m.status === "zurueckgegeben") continue;
-    const bis = tagAus(m.rueckgabeGeplant), rest = bis ? tageBis(tag, bis) : null, beginn = tagAus(m.beginn), spaet = rest != null && rest < 0, bald = rest != null && rest <= MIETE_TAGE;
+    const bis = tagAus(m.rueckgabeGeplant), rest = bis ? tageBis(tag, bis) : null, beginn = tagAus(m.beginn), spaet = rest != null && rest < 0, bald = rest != null && rest <= MIETE_WARN_TAGE;
     objekte.push(objekt({
       id: `miete:${txt(m.id)}`, art: "material", name: `${txt(m.bezeichnung) || "Mietmaterial"} · gemietet`, stufe: beginn && beginn > tag ? "unterwegs" : "baustelle", zustand: spaet ? "blockiert" : bald || rest == null ? "offen" : "ok",
       grund: spaet ? `Die Rückgabe ist seit ${mehr(-rest, "Tag", "Tagen")} überfällig, die Miete läuft weiter.` : rest === 0 ? "Die Rückgabe ist heute fällig." : rest == null ? "Kein Rückgabetag eingetragen." : `Rückgabe in ${mehr(rest, "Tag", "Tagen")}.`,

@@ -205,6 +205,10 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // « Der Zwilling löst » : le chemin est prêt avant l'appui (direkt.js) ; pas prêt, ou clé éteinte : la feuille
   const gDirekt = useMemo(() => { try { const g = kann && R.nehmen && !uebergeben ? bauen() : null; return g && (mitKette || ohneAbwesenheit) ? ohneAbwesenheitSchritt(g) : g; } catch { return null; } }, [e, plan, kann, R.nehmen, geste, daten]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // eine zweite Absage in derselben Schicht : nach der Zeile gelesen, sie hält nichts auf
+  const [auch, setAuch] = useState({ e: null, satz: "" });
+  useEffect(() => { const ids = e && plan && plan.art === "besser" && loestAllesAn() ? [...new Set(((e.r && e.r.schichten) || []).filter((x) => x && (x.verloren || []).length).map((x) => x.schichtId))] : []; if (!ids.length) return undefined; let lebt = true;
+    import("./ersatzLoesen.js").then((M) => M.auchAbgelehnt(ids, q.ereignisse.map((x) => x && x.personId), e.stand.weeks, jetzt == null ? {} : { jetzt })).then((satz) => { if (lebt) setAuch({ e, satz }); }, (f) => console.warn("[folgen] Absagen nicht gelesen", f)); return () => { lebt = false; }; }, [e, plan]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weg = useWeg(e, gDirekt, true), getan = useGetan(schluessel);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (getan) return <Getan id={schluessel} x={getan} geste={geste} mehr={mehr} />;
@@ -251,7 +255,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
   const restHier = rest.length ? <HierWennNah ursache="person" dinge={rest.map((x) => x.ding)} satz={sicht.laeuft ? "" : laeuftWort(rest)} titel="Schicht nicht besetzt" ort={rest[0].bau} /> : null;
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : wegWort(weg).nehmenText || "Übernehmen"} dazu={wegWort(weg).dazu || ""} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : wegWort(weg).nehmenText || "Übernehmen"} dazu={[wegWort(weg).dazu || "", auch.e === e ? auch.satz : ""].filter(Boolean).join(" ")} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />{restHier}</>;
 }
 

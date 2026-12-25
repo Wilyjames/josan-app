@@ -14,7 +14,8 @@ beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); a
 const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
 const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
 /** MA-3 24.12 : plus rien ne reste. Trois « wer schuldet einen Beleg » nomment la personne (fuel-f2, la même liste) ; « kriegen wir den Auftrag gestemmt » sans nom d'Auftrag dit si des Leute sont frei (plan-f29, index.js) ; les trois autres sont réparées. */
-const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29",
+const AUCH = { "caddy an anna musterfrau ab montag": "g:fz_ab", "anna braucht ab morgen den caddy": "g:fz_ab", "Ben kriegt ab montag den Combo": "g:fz_ab", "gib dem Max Muster ab montag den Vito, der hat ja sonst nix zum fahren": "g:fz_ab",   // 25.12. (Zug 52) : « ab Montag » ohne Ende hat eine eigene Karte, die Zuteilung bleibt offen (fehlt1225.js)
+  "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29",
   // A5 25.12 : S1 hat am 24.12. für diese Sätze eine genauere Antwort gebaut (themen1224.js), jede hier von Hand verglichen.
   "was muss ich freigeben": "sm-f17", "wer is noch ohne auto": "fg-f2", "wann ist das muster-projekt fertig": "pro-f20",   // S1 25.12 : die Tankanfragen und der Zwilling in einer Antwort
   "steht noch irgendwo ein bus rum": "fz-f22", "welche fahrer haben noch kein auto": "fg-f2", "wer hat gestern getankt": "fuel-f20", "bester kunde nach aufträgen": "wi-f13", "größter kunde": "wi-f13", "sind wir über den stunden": "plan-f40", "was läuft demnächst aus an projekten": "pro-f21",
@@ -24,7 +25,7 @@ const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tan
 const A4_KRAFT = new Set(["was haben wir diese woche vertankt", "wer verbraucht am meisten sprit", "was ham wir für diesel ausgegeben", "wer verbraucht den meisten sprit", "wie viel ham wir letzten monat für sprit ausgegeben", "Diesel wird ja immer teurer, was kostet uns das dieses Jahr bisher", "hat da einer zweimal am selben tag getankt oder sonst was verdächtiges"]);
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
   for (const [n, J] of Object.entries({ A, B, C, D })) for (const p of Object.keys(J)) it(`${n} · ${p} · ${J[p].length}`, () => {
-    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s] || (x === "unterwegs" && A4_KRAFT.has(s))); }).map(([s]) => s);
+    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel.map((x) => (x === "g:fz_ab" ? "g:fahrzeug" : x));   /* Zug 53 : « ab Montag » hat seine eigene Karte, dieselbe Zuteilung */ return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s] || (x === "unterwegs" && A4_KRAFT.has(s))); }).map(([s]) => s);
     expect(falsch).toEqual([]);
   });
 });

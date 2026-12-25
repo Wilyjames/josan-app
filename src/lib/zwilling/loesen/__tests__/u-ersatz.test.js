@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { voll, KARTE, materialWerkzeuge, TAG, SUED, MI } from "../../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../../modules/fuhrpark/logic.js";
-import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
+import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { dingeRein } from "../vertrag.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz, laufendeSchicht, restVonGestern, wochenMitRest, auchAbgelehnt } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
 import { LOESUNGEN, ersatzGrund, ersatzRest, ENDE_ERFASSEN, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), nein = (...n) => async (S) => Object.fromEntries(S.map((s) => [s.id, s.leute.filter((p) => n.includes(p.name))]));
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
@@ -48,6 +48,10 @@ it("die Nacht von gestern läuft noch : der Rest gehört zu heute, die Kopie tr�
   const x = await r(um); expect(x.rest).toBe(true); expect(x.grund).toMatch(/^Die Schicht Süd läuft seit gestern 22:00(, Ersatz ab jetzt möglich bis 06:00\. Frei: |\. Bis 06:00 ist gerade niemand frei\.)/); expect(JSON.stringify(st.weeks)).toBe(alt);
   expect((await r(Date.parse("2026-12-24T05:30:00Z"))).grund).toBe("Dieser Eintrag ist keine kommende Schicht im Plan."); expect(kommendeSchichten(st.weeks, um).some((s) => s.id === SUED)).toBe(false);
   const g = restVonGestern(st.weeks, laufendeSchicht(D, st.weeks, um, { heute: "2026-12-24" }), [{ name: "Person p4" }]), w = g.weeks[0], neu = w.blocks.at(-1); expect(g.id).toBe(`schicht:2026-12-21:${w.blocks.length - 1}-3`); expect(neu.titles[3]).toBe("Süd"); expect(neu.days[3].uhrzeit).toBe("02:31-06:00"); expect(JSON.stringify(neu.pers)).not.toMatch(/Person p4/); expect(w.blocks[1].titles[2]).toBe("");
+});
+it("eine zweite Absage in derselben Schicht steht dabei ; die eigene und eine andere Schicht nicht", async () => {
+  const w = voll().weeks, f = (ids, ohneWen, weg) => auchAbgelehnt(ids, ohneWen, w, { jetzt: JETZT, lesen: async () => weg }), A = { [SUED]: [{ name: "Person p3", maId: "p3" }, { name: "Person p4", maId: "p4" }] };
+  expect(await f([SUED], ["p3"], A)).toBe("Auch Person p4 hat dort abgelehnt. Diese Stelle braucht einen eigenen Ersatz."); expect(await f([SUED], ["p3", "name:Person p4"], A)).toBe(""); expect(await f([SUED], ["x"], A)).toBe("Auch Person p3 und Person p4 haben dort abgelehnt. Diese Stellen brauchen einen eigenen Ersatz."); expect(await f(["fremd|0|0"], ["p3"], A)).toBe(""); expect(await f([SUED], ["p3"], {})).toBe("");
 });
 describe("die Wege", () => {
   it("Posten leer : die beste Person mit Namen, andere daneben ; der Plan der App bleibt unberührt", async () => {

@@ -50,6 +50,7 @@
 //     la RLS éteinte — c'est-à-dire pire que l'arrêt franc. Le correctif doit
 //     rendre l'ÉTAT, pas seulement le silence.
 // ============================================================
+import { BETRIEBSWERT_KEYS } from "../../lib/betriebswerte1225.js";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -149,6 +150,7 @@ function lecturesDeAppConfig() {
       // 14.11 (P1 P25, train 41) : un filtre .in("key", [...]) est aussi un filtre (src/data/backendFlag.js au gel 39).
       const dans = /\.in\(\s*["']key["']\s*,\s*\[([^\]]*)\]\s*\)/.exec(queue);
       if (eq) clefs.add(eq[1]);
+      else if (/\.in\(\s*["']key["']\s*,\s*BETRIEBSWERT_KEYS\s*\)/.test(queue)) for (const c of BETRIEBSWERT_KEYS) clefs.add(c);   // 25.12 : la liste fermée des Betriebswerte, nommée par sa constante
       else if (dans) for (const c of dans[1].matchAll(/["']([^"']+)["']/g)) clefs.add(c[1]);
       else nues.push(`${path.relative(ROOT, f)} (JS)`);
     }
@@ -159,7 +161,14 @@ function lecturesDeAppConfig() {
       // 25.12 (20261224017400, nur_neues_lesen_1225) : la porte relaie une lecture du client ; elle n'a de lignes que celles des clefs qu'il NOMME
       // (`key = any (array(… p_a -> 'keys'))`). Ces clefs sont celles de l'appel JS, relevées plus haut : filtrée, jamais nue.
       const genannt = /^\s*(?:\w+\s+)?where\s+(?:\w+\.)?key\s*=\s*any\s*\(\s*array\(select jsonb_array_elements_text\(p_a -> 'keys'\)\)\)\s*$/i.test(m[1]);
+      // 25.12 (20261224019400, betriebswerte) : `key in ('…', '…')` nomme ses clefs ; et `c.key = p_schluessel` ne rend une valeur que pour la liste FERMÉE du même
+      // fichier (betriebswerte_liste : standard et bornes ; hors liste, null). Les deux entrent donc dans le relevé avec leurs noms.
+      const inListe = /^\s*(?:\w+\s+)?where\s+(?:\w+\.)?key\s+in\s*\(((?:\s*'[^']*'\s*,?)+)\)\s*$/i.exec(m[1]);
+      const geschlossen = /^\s*c where c\.key = p_schluessel\s*$/.test(m[1]) && /return case when v between v_von and v_bis then v else v_std end;/.test(txt)
+        ? /function public\.betriebswerte_liste\(\)[\s\S]*?as \$\$([\s\S]*?)\$\$/.exec(txt) : null;
+      const nommees = [...((inListe && inListe[1]) || "").matchAll(/'([^']+)'/g), ...((geschlossen && geschlossen[1]) || "").matchAll(/\('([^']+)'/g)].map((x) => x[1]);
       if (eq) clefs.add(eq[1]);
+      else if (nommees.length) for (const c of nommees) clefs.add(c);
       else if (genannt) continue;
       else if (/\bkey\s*=\s*'/.test(m[1]) === false && !/\|\|/.test(m[1]))
         nues.push(`${path.relative(ROOT, f)} (SQL)`);

@@ -450,33 +450,47 @@ export function klassieren(wurzel = WURZEL, liste = dateien(wurzel)) {
     eigen.set(f, { aus: sv.aus, fils: sv.fils || sa.fils, moeglich: sa.moeglich });
     pdeps.set(f, [...new Set([...prozessZiele(f, src, set), ...sa.ziele])]);
   }
-  // fermeture d'imports (mémo) : l'ensemble des fichiers atteints par imports relatifs
-  const memo = new Map();
-  const huelle = (f) => {
-    if (memo.has(f)) return memo.get(f);
-    const seen = new Set([f]); const q = [f];
-    while (q.length) { const x = q.pop(); for (const z of deps.get(x) || []) if (!seen.has(z)) { seen.add(z); q.push(z); } }
-    memo.set(f, seen); return seen;
+  // Fermeture d'imports. 25.12 : elle recopiait des milliers de fichiers par banc (5 min, plus de temps que l'essai n'en a). Seuls comptent les fichiers
+  // qui portent un fait (serveur, fils, lancement, natif) ; un cycle d'imports partage la même fermeture (Tarjan), un bit par fait. Même résultat, à l'octet.
+  const wichtig = liste.filter((f) => { const e = eigen.get(f); return (e && (e.aus.length || e.fils || (e.moeglich || []).length)) || (pdeps.get(f) || []).length || natifDatei.has(f); });
+  const nr = new Map(wichtig.map((f, i) => [f, i])), WORTE = Math.ceil(wichtig.length / 32) || 1;
+  const setze = (b, i) => { b[i >> 5] |= 1 << (i & 31); }, hat = (b, i) => (b[i >> 5] >>> (i & 31)) & 1, dazu = (b, c) => { for (let i = 0; i < WORTE; i++) b[i] |= c[i]; };
+  const bits = new Map(), zeit = new Map(), tief = new Map(), stapel = [], drin = new Set(); let uhr = 0;
+  const besuche = (start) => {
+    const weg = [[start, 0]]; zeit.set(start, ++uhr); tief.set(start, uhr); stapel.push(start); drin.add(start);
+    while (weg.length) {
+      const o = weg[weg.length - 1], [x] = o, d = deps.get(x) || [];
+      if (o[1] < d.length) { const z = d[o[1]++]; if (!zeit.has(z)) { zeit.set(z, ++uhr); tief.set(z, uhr); stapel.push(z); drin.add(z); weg.push([z, 0]); } else if (drin.has(z)) tief.set(x, Math.min(tief.get(x), zeit.get(z))); continue; }
+      weg.pop(); if (weg.length) { const v = weg[weg.length - 1][0]; tief.set(v, Math.min(tief.get(v), tief.get(x))); }
+      if (tief.get(x) !== zeit.get(x)) continue;
+      const kreis = [], b = new Uint32Array(WORTE); let y; do { y = stapel.pop(); drin.delete(y); kreis.push(y); } while (y !== x);
+      for (const k of kreis) { bits.set(k, b); if (nr.has(k)) setze(b, nr.get(k)); }
+      for (const k of kreis) for (const z of deps.get(k) || []) if (bits.get(z) !== b) dazu(b, bits.get(z));
+    }
   };
-  const arten = (f) => { const s0 = new Set(); for (const x of huelle(f)) for (const a0 of (eigen.get(x) || { aus: [] }).aus) s0.add(a0.art); return s0; };
+  const huelle = (f) => { if (!bits.has(f)) besuche(f); return bits.get(f); };
+  const namen = (b) => wichtig.filter((_, i) => hat(b, i));
   // atteints par au moins UN saut de processus (transitif : processus de processus), avec leur fermeture d'imports
-  const kindMemo = new Map();
-  const kinder = (f) => {
-    if (kindMemo.has(f)) return kindMemo.get(f);
-    const seen = new Set(); const q = [];
-    for (const x of huelle(f)) for (const z of pdeps.get(x) || []) q.push(z);
-    while (q.length) { const z = q.pop(); if (seen.has(z)) continue; for (const y of huelle(z)) { if (seen.has(y)) continue; seen.add(y); for (const w of pdeps.get(y) || []) q.push(w); } }
-    kindMemo.set(f, seen); return seen;
+  const kinder = (von) => {
+    const b = new Uint32Array(WORTE), gesehen = new Set(), q = von.flatMap((x) => pdeps.get(x) || []);
+    while (q.length) { const z = q.pop(); if (gesehen.has(z)) continue; gesehen.add(z); const h = huelle(z); for (const y of namen(h)) if (!hat(b, nr.get(y))) q.push(...(pdeps.get(y) || [])); dazu(b, h); }
+    return namen(b);
+  };
+  const urteile = new Map();   // les bancs d'une même fermeture ont la même classe
+  const urteil = (f) => {
+    const h = huelle(f), wort = h.join(","); if (urteile.has(wort)) return urteile.get(wort);
+    const hu = namen(h), ki = kinder(hu), s0 = new Set(hu.flatMap((x) => (eigen.get(x) || { aus: [] }).aus.map((a0) => a0.art)));
+    const c = [...hu, ...ki].some((x) => (eigen.get(x) || {}).fils) || ki.some((x) => (eigen.get(x) || { aus: [] }).aus.some((a0) => a0.art !== "N"));
+    const p = [...hu, ...ki].some((x) => ((eigen.get(x) || {}).moeglich || []).length);
+    const r = { k: s0.has("B") ? "B" : s0.has("D") ? "D" : c ? "C" : s0.has("A") ? "A" : p ? "P" : s0.has("N") ? "N" : null, natif: hu.some((x) => natifDatei.has(x)) };
+    urteile.set(wort, r); return r;
   };
   const K = { A: [], B: [], C: [], D: [], N: [], P: [], Dnatif: [] };
   for (const f of liste) {
     if (!BANC.test(f) || PAIE_NAME(f)) continue;
-    const s0 = arten(f); const ki = kinder(f);
-    const c = [...huelle(f), ...ki].some((x) => (eigen.get(x) || {}).fils) || [...ki].some((x) => (eigen.get(x) || { aus: [] }).aus.some((a0) => a0.art !== "N"));
-    const p = [...huelle(f), ...ki].some((x) => ((eigen.get(x) || {}).moeglich || []).length);
-    const k = s0.has("B") ? "B" : s0.has("D") ? "D" : c ? "C" : s0.has("A") ? "A" : p ? "P" : s0.has("N") ? "N" : null;
+    const { k, natif } = urteil(f);
     if (k) K[k].push(f);
-    if (k === "D" && [...huelle(f)].some((x) => natifDatei.has(x))) K.Dnatif.push(f);
+    if (k === "D" && natif) K.Dnatif.push(f);
   }
   for (const k of Object.keys(K)) K[k].sort();
   return { ...K, alle: [...K.A, ...K.B, ...K.C, ...K.D, ...K.P].sort() };
