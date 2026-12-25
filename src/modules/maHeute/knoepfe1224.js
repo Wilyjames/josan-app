@@ -50,6 +50,14 @@ export function themaVon(id) {
 /** L'identifiant de la Schicht que la ligne nomme (« psa-<id> », « ist-<id> », « praesenz-<id> »). */
 export const schichtVon = (id) => { const m = /^(?:psa|ist|praesenz)-(.+?)(?:-ein)?$/.exec(String(id || "")); return m ? m[1] : null; };
 
+/** Ce qui attend le réseau : la ligne revient (autre onglet, retour) avec sa phrase, pas avec un bouton à presser une deuxième fois. Le réseau revenu, la relecture décide seule ; on lui laisse 20 s. */
+const wartend = new Map(); const wartSchluessel = (k) => [k.thema, k.schicht, k.bezug && (k.bezug.fgId || k.bezug.ln)].filter(Boolean).join("|"); let hoert = false;
+export function wartetMerken(k, text) {
+  if (!k || !k.thema || !text) return; wartend.set(wartSchluessel(k), text);
+  if (!hoert && typeof window !== "undefined" && window.addEventListener) { hoert = true; window.addEventListener("online", () => setTimeout(() => wartend.clear(), 20000)); }
+}
+export const wartetText = (k) => (k && k.thema && wartend.get(wartSchluessel(k))) || null;
+
 /** Le choix de la photo, ouvert dans l'appui même (après une attente, le téléphone le refuse) ; [] si la personne ferme sans choisir. */
 export function fotoWaehlen() {
   return new Promise((fertig) => { const el = document.createElement("input"); el.type = "file"; el.accept = "image/*,application/pdf"; el.style.display = "none"; const ende = (l) => { el.remove(); fertig(l); };

@@ -176,7 +176,7 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
     for (const q of MA_FAUL) {
       expect(fs.existsSync(q), q).toBe(true);
       if (q === "src/modules/wilyTeam1224/WilyFaden.jsx") { expect(imTeam).toContain('faul(() => import("./WilyFaden.jsx"))'); continue; }
-      expect(app.includes(`faul(()=>import("../${q.slice(4)}"))`) || app.includes(`faul(() => import("../${q.slice(4)}"))`) || app.includes(`faul(()=>import("../${q.slice(4)}").then(`), q).toBe(true);
+      expect(app.includes(`faul(()=>import("../${q.slice(4)}"))`) || app.includes(`faul(() => import("../${q.slice(4)}"))`) || app.includes(`faul(()=>import("../${q.slice(4)}").then(`) || app.includes(`faul(()=>import("../${q.slice(4)}"),{still:true})`), q).toBe(true);
     }
     const p = maVorrat(["src/nirgends.jsx"]);
     const ctx = { error: (m) => { throw new Error(m); } };

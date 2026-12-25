@@ -35,6 +35,7 @@ export const jaHostSetzen = (h) => { host = h; };
 const keinNetz = () => Object.assign(new Error("Failed to fetch"), { frist: true });
 async function senden({ id, ruf, auftrag, frage }) {
   const h = host; if (!h) throw keinNetz();
+  if (typeof navigator !== "undefined" && navigator.onLine === false) throw keinNetz();   // MA-TELEFON 25.12 : l'appareil se sait sans réseau → l'ordre entier est gardé tout de suite ; pas à pas, onze Schichten prenaient plus de 20 s, et l'app fermée avant la fin perdait le reste
   laufRuf(id, ruf); const nein = await laufNehmen(id, auftrag.titel);
   if (nein && nein.code === NEHMEN_REFUS.stumm.code) throw keinNetz();
   let lauf;

@@ -42,6 +42,15 @@ async function ganzeWoche(h, schritte) {
   await queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag] }); const da = await MA_LESEN.maBestaetigung([week]); return da ? offen.filter((x) => st(da, x) === "bestaetigt").length : 0;
 }
 
+/** Pour « Alle » sans réseau : une Schicht dont le « Ja » vient d'être gardé compte comme répondue, la semaine suivante est lue. */
+const ohneGewartete = (m, sids) => (m && sids.size ? new Map([...m].map(([tag, je]) => [tag, new Map([...(je || [])].map(([id, b]) => [id, sids.has(id) ? { ...b, st: "bestaetigt" } : b]))])) : m);
+/** Sans réseau, le magasin du matériel ne se lit pas ; l'app ouverte, elle, tient les remises que la ligne compte (useMaterial). Les mêmes règles. */
+const materialVomGeraet = (h) => async ({ maId, name }) => {
+  const m = h.tueren.maKern.material; if (!m || !Array.isArray(m.bewegungen) || !m.bewegungen.length) return null; const [{ uebergabeNochUnterwegs, uebergabeUnterwegsMenge }, { uebergabeWarten }] = await Promise.all([import("../material/logic.js"), import("../material/uebergabeWarten.js")]);
+  const klein = (x) => String(x || "").trim().toLowerCase(), mir = (b) => (b.empfaengerId ? String(b.empfaengerId) === String(maId) : klein(b.empfaenger) === klein(name)), schon = new Set((await uebergabeWarten.wartende()).map((w) => w.id));
+  return { offen: m.bewegungen.filter((b) => b && !schon.has(b.id) && mir(b) && uebergabeNochUnterwegs(b, m.bewegungen)).map((b) => { const a = (m.inventar || []).find((x) => x.id === b.artikelId) || {}; return { id: b.id, artikelId: b.artikelId, name: a.name || "Material", menge: uebergabeUnterwegsMenge(b, m.bewegungen), einheit: a.einheit, baustelle: b.baustelle || "" }; }), mein: [] };
+};
+
 /** @param k  le bouton (knopfFuer) → { ok, text } ; `zeige(n)` : combien sont faites, pendant l'attente. */
 export async function knopfTun(k, { jetzt = new Date(), lesen = null, zeige = () => {}, dateien = null } = {}) {
   const h0 = knopfHost(), h = h0 && dateien && h0.tueren && h0.tueren.maKern ? { ...h0, tueren: { ...h0.tueren, maKern: { ...h0.tueren.maKern, dateiDa: true, dateiWaehlen: async () => dateien } } } : h0; if (!h || !h.tueren || !h.tueren.maKern) return { ok: false, text: NEIN }; if (h.tueren.maKern.nurLesen) return { ok: false, text: "Du siehst hier die App einer anderen Person." };
@@ -56,15 +65,20 @@ export async function knopfTun(k, { jetzt = new Date(), lesen = null, zeige = ()
     if (!k.bezug || !k.bezug.fgId) return { ok: false, text: NEIN }; const r = await lauf(h, "Mitfahrt bestätigen", [{ porte: "maMitfahrtJa", args: k.bezug, text: "Die Mitfahrt bestätigen" }], "Ich komme mit"); return r.ok && !r.wartet ? da("Zugesagt") : r;
   }
   const G = GESTE[k.tun], g = G && MA_GESTEN.filter((x) => x.id === G.id).pop(); if (!g) return { ok: false, text: NEIN };
-  let getan = 0; const versucht = new Set();
+  let getan = 0, wartet = null; const versucht = new Set(), gewartet = new Set(), sids = new Set(), L = { ...MA_LESEN, maBestaetigung: async (w) => ohneGewartete(await MA_LESEN.maBestaetigung(w), sids), maMaterialWelt: async (o) => (await MA_LESEN.maMaterialWelt(o).catch(() => null)) || materialVomGeraet(h)(o), ...(lesen || {}) };
   for (let runde = 0; runde < 24; runde += 1) {   // Wily confirme semaine par semaine ; la ligne compte toutes les semaines
-    const r = await g.lesen({ satz: G.satz, welt: h.welt(), kontext: { drole: null }, jetzt, lesen: { ...MA_LESEN, ...(lesen || {}) } });
-    if (r.halt) return getan || r.fertig ? da(G.fertig) : { ok: false, text: r.halt };
-    const schritte = r.schritte || (r.schritt ? [r.schritt] : []); if (!schritte.length) return { ok: false, text: NEIN };
+    const r = await g.lesen({ satz: G.satz, welt: h.welt(), kontext: { drole: null }, jetzt, lesen: L });
+    if (r.halt) return wartet || (getan || r.fertig ? da(G.fertig) : { ok: false, text: r.halt });
+    const schritte = r.schritte || (r.schritt ? [r.schritt] : []); if (!schritte.length) return wartet || { ok: false, text: NEIN };
+    if (schritte.some((s) => s.porte === "maNachricht")) return { ok: false, text: NEIN };   // pas lu : Wily en ferait un message au bureau ; ce bouton annonce un geste, jamais autre chose (vu au banc, sans réseau : « Material annehmen » partait en message)
     if (k.schicht && schritte.some((s) => s.args && s.args.sid && s.args.sid !== k.schicht)) return { ok: false, oeffnen: true, text: "Heute hast du mehrere Schichten. Bitte öffne diese hier." };   // jamais une autre Schicht que celle de la ligne
     const woche = G.mehrmals && schritte.length > 1 && schritte[0].args && schritte[0].args.weekTag;
     if (woche && !versucht.has(woche) && !(typeof navigator !== "undefined" && navigator.onLine === false)) { versucht.add(woche); const n = await ganzeWoche(h, schritte).catch((e) => { console.warn("[ma] Woche", e); return 0; }); if (n) { getan += n; zeige(getan); continue; } }
-    const x = await lauf(h, g.titel, schritte, G.satz); if (!x.ok || x.wartet) return x; getan += schritte.length; zeige(getan); if (!G.mehrmals) return da(G.fertig);
+    const x = await lauf(h, g.titel, schritte, G.satz); if (!x.ok) return x;
+    if (x.wartet) { const marke = JSON.stringify(schritte.map((s) => s.args && (s.args.sid || s.args.id || s.args))); if (!G.mehrmals || gewartet.has(marke)) return x; gewartet.add(marke); for (const s of schritte) if (s.args && s.args.sid) sids.add(s.args.sid); wartet = x; }   // sans réseau, « Alle » garde toutes les semaines, pas seulement la première
+    getan += schritte.length; zeige(getan);
+    if (k.tun === "uebergabe" && !x.wartet) { const { uebergabeWarten } = await import("../material/uebergabeWarten.js"), ids = new Set(schritte.map((s) => s.args && s.args.id)); if ((await uebergabeWarten.wartende()).some((w) => ids.has(w.id))) return { ok: true, wartet: true, text: WARTET_TEXT }; }   // la porte rend « gut » quand la réponse attend sur le téléphone : jamais « angenommen » avant le serveur
+    if (!G.mehrmals) return da(G.fertig);
   }
-  return da(G.fertig);
+  return wartet || da(G.fertig);
 }
