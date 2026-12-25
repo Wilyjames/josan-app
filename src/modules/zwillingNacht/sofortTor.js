@@ -9,7 +9,8 @@
 import { nachtProbeAn } from "./schalter.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 
-const zeigen = (quelle) => { if (aktuellerLeser().darf.plan) import("./sofortZeigen.jsx").then((m) => m.sofortZeigen(quelle)).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };
+const darf = () => aktuellerLeser().darf.plan === true;
+const zeigen = (quelle) => { if (darf()) import("./sofortZeigen.jsx").then((m) => m.sofortZeigen(quelle)).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };
 
 /** @returns true : la proposition est lancée ; false : clé éteinte. */
 export function ausfallSofort(antrag) {
@@ -31,11 +32,11 @@ export function fahrzeugSofort(fahrzeugId) {
  */
 export async function hausSofortVor(hausId) {
   const nichts = () => false;
-  if (!nachtProbeAn() || !hausId) return nichts;
+  if (!nachtProbeAn() || !hausId || !darf()) return nichts;   // 25.12. : dieselbe Tür wie oben, vor dem Lesen und vor dem Laden
   try {
     const vorher = await (await import("./rechnen.js")).eingangHolen({});
     if (!vorher) return nichts;
-    return () => { import("./sofortZeigen.jsx").then((m) => m.sofortZeigen({ hausId, vorher })).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); return true; };
+    return () => { zeigen({ hausId, vorher }); return true; };
   } catch (e) { console.warn("[nacht-probe] Stand vor dem Auszug nicht gelesen", e); return nichts; }
 }
 

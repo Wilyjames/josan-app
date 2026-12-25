@@ -9,6 +9,7 @@ export const KERN_SCHALTER = Object.freeze([
   'fix:v2_material_doppelabzug_1222', 'fix:v2_material_transfer_1222', 'fix:v2_panne_je_fahrzeug_1219', 'fix:v2_teilbar_regel_1219',
   'funktion.sipo_425', 'plan.sperre_serveur', 'plansperre.haupt_1223', 'plansperre.je_funktion',   // qui le serveur refuse : sans elles, la page proposerait des personnes bloquées
   'hotfix:abdeckung_1214', 'hotfix:uhrzeit_lesen_1215', 'josan:zwilling_eins_1223', 'leerstand:eine_regel', 'lohn:minuten_seit_basis_berlin', 'planung:tag_mit_personen_sichtbar_1119', 'planspiel:plan_konzept_1222',
+  'zwilling:dossier_1225',   // JUMEAU-1 : wer weder Funktion noch Titel hat, springt nicht ein (simkern/ohneFunktion1225.js)
   'standardwerte:rechnen_1223',   // C2-EINSTELLEN W8 : prix et minimum du dépôt
   'unterkunft:miete_anteilig', 'verwaltung:av02_bestandsschutz_erneuerung', 'verwaltung:pruefung_nach_aenderung',
   'perf:start_lesen_1223', 'perf:start_nach_laden', 'perf:profil_merken_5min', 'perf:akte_nur_mit_recht',

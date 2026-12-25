@@ -101,7 +101,7 @@ async function schichtZeilen(dinge, H) {
   const [P, D, antraege] = await Promise.all([H.plan(), H.durch(), H.antraege()]); if (!P || !antraege) return null; const state = await D.list(), [{ arbeitsliste }, { abwesenheitsPruefer }, { planRefVon }] = await Promise.all([import("../../../modules/durchfuehrung/logic.js"), import("../../../modules/abwesenheit/deckung.js"), import("../../../modules/durchfuehrung/planTor.js")]), je = new Map();
   const maId = (n) => (L(P.sd.mitarbeiter).find((m) => klein(m.name) === klein(n)) || {}).id || null;
   const liste = (w) => { if (!je.has(w.tag)) { const weg = abwesenheitsPruefer({ antraege, monday: w.monday }); je.set(w.tag, arbeitsliste(w, state || {}, H.jetzt(), weekEinsaetze(w)).map((z) => ({ ...z, weg: !!weg(z), planRef: planRefVon(z), maId: maId(z.name), gesehen: z.status }))); } return je.get(w.tag); };
-  return { D, von: (id) => { const t = dingLesen(id), w = t && wocheVon(P, t.montag); if (!w || !L(w.blocks)[t.bi]) return { grund: WEG }; const l = liste(w).filter((z) => z.block === t.bi && z.tag === t.d); if (!l.length) return { grund: "Diese Schicht ist noch nicht vorbei, oder es steht niemand darin." }; const offen = l.filter((z) => z.status === "offen"); return offen.length ? { w, offen } : { grund: "Hier ist schon alles eingetragen." }; } };
+  return { D, von: (id) => { const t = dingLesen(id), w = t && wocheVon(P, t.montag); if (!w || !L(w.blocks)[t.bi]) return { grund: WEG }; const l = liste(w).filter((z) => z.block === t.bi && z.tag === t.d); if (!l.length) return { grund: "Diese Schicht ist noch nicht vorbei, oder es steht niemand darin." }; const offen = l.filter((z) => z.status === "offen"); return offen.length ? { w, offen } : { grund: "Hier ist schon alles eingetragen.", fertig: true }; } };
 }
 async function durchgefuehrt({ dinge }, wer, H) {
   if (!darf(["durchfuehrung"], wer)) return nichts(dinge, KEIN_RECHT); const S = await schichtZeilen(dinge, H); if (!S) return nichts(dinge, UNGELESEN); const posten = []; let weg = 0;
@@ -219,3 +219,9 @@ export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.e
 export const TUEREN = nachweisTueren();
 /** Die Projekte zur Wahl, wie im Schirm Projekte : [{ id, name }]. */
 export const projektWahl = async (H = NACHWEIS_HAUS) => L(await (await H.projekte()).liste()).filter((p) => !p.archiviert && !p.geloescht).map((p) => ({ id: txt(p.id), name: [txt(p.titel) || txt(p.pnr), txt(p.kunde)].filter(Boolean).join(", ") })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+
+/** Der Beweis (beweis-geld.js) : ist eingetragen, was in diesen Schichten geschah ? Liest nur. null : nicht gelesen. */
+export async function durchLage(dinge, H = NACHWEIS_HAUS) {
+  const S = await schichtZeilen(dinge, H); if (!S) return null;
+  return new Map(L(dinge).map((id) => { const x = S.von(id), n = L(x.offen).length; return [id, n ? { offen: true, grund: n === 1 ? `Bei ${x.offen[0].name} ist noch offen, ob gearbeitet wurde.` : `Bei ${n} Personen ist noch offen, ob gearbeitet wurde.` } : x.fertig ? { offen: false, eingetragen: true } : null]; }));
+}

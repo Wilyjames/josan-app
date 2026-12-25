@@ -38,7 +38,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { frageHostSetzen, _frageZuruecksetzen } from "../../../lib/frage.js";
-import { DISPO_ALLOW } from "../../../lib/roles.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "../../../lib/roles.js";
 import { koordinationRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { aufgabeRueckmeldungNotif, aufgabeUrteilNotif, aufgabePruefView, ZIEL_VIEW }
@@ -129,7 +129,7 @@ describe("① Le cycle complet, Abteilung par Abteilung", () => {
       expect(auf.text).toContain("Rückmeldung");
       expect(auf.text).toContain(`Aufgabe für ${rolle}`);
       expect(auf.text).toContain("bitte prüfen");
-      expect(auf.text).toContain(`Abteilung ${rolle}`);
+      expect(DROLE_LABEL[rolle]).toBeTruthy(); expect(auf.text).toContain(`(${DROLE_LABEL[rolle]})`);   // 25.12.2026 : le nom de l'Abteilung, plus son code
       expect(auf.ziel).toEqual({ view: "todosall" });
       expect(DISPO_ALLOW[POSEUR], "le clic mène à un écran que le poseur possède")
         .toContain("todosall");

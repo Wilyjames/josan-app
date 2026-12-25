@@ -80,6 +80,7 @@ export function personenLesen({
         const e = fk[c] || (fk[c] = { gueltig: [], offen: [], abgelaufen: [], gesperrt: [] });
         const q = schein === "scheinLage" ? r.scheinLage(qualis, ma, maId, c, datum, iso, docs, dokumentTypen) : r.qualifikationFuer(qualis, ma.name, c, datum, maId);
         let lage = q === "ja" || q === "unbekannt" ? "gueltig" : q === "abgelaufen" ? "abgelaufen" : q === "ungelesen" || q === "offen" ? "offen" : "fehlt";
+        if (nurAppSperre && docsLesbar && (q === "offen" || q === "fehlt")) (e.ohneTitel || (e.ohneTitel = [])).push({ ...s });   // 25.12. (JUMEAU-1) : aucun titre ce jour-là, dossier lu ; avec la fonction pas inscrite non plus, simkern/ohneFunktion1225.js ne propose pas cette personne
         if (nurAppSperre) {
           if (!e.fehlt) e.fehlt = [];
           if (lage === "fehlt" && fn(r.traegtFunktion) && r.traegtFunktion(ma, c)) e.mitFunktion = true;   // 23.12. : la fonction est inscrite, seul le papier manque

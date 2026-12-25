@@ -1,0 +1,71 @@
+// ============================================================
+//  DER PLATZ DES TRAINIERTEN LESERS (S1, 25.12.2026 ; Schlüssel `josan:wily_trainiert_1225`, aus = kein Laden, kein Aufruf, der Schirm wie heute).
+//
+//  Er kommt nach allen genauen Regeln und vor « Das habe ich nicht verstanden ». Er antwortet nie selbst : er sagt nur, wie der Satz in Schriftdeutsch
+//  heißen könnte. Jede Lesart geht danach durch dieselben Türen wie ein getippter Satz : Rechte des Profils, Wache der Karten, « Ja » vor dem Schreiben.
+//   ① Eine Zahl, ein Name, ein Ort, die nicht im Satz stehen : die Lesart fällt.
+//   ② Eine Lesart, die Wily selbst nicht liest, fällt.
+//   ③ Die sichere Lesart ist für das Profil verboten : Wily sagt das, keine zweite antwortet an ihrer Stelle.
+//   ④ Sicher : sie gilt, und « Verstanden als » steht darüber. Weniger sicher : « Meinst du … oder … ? » mit Knöpfen.
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+import { schriftdeutsch } from "./voll1224/klartextWorte.js";
+
+export const TRAINIERT_SCHALTER = "josan:wily_trainiert_1225";
+export const trainiertAn = () => { try { return schalterAn(TRAINIERT_SCHALTER) === true; } catch { return false; } };
+/** Ab hier gilt die beste allein ; ab hier wird sie angeboten. Der Leser darf eigene Werte mitbringen (`SCHWELLEN`). */
+const SCHWELLEN = Object.freeze({ gilt: 0.8, abstand: 0.15, knopf: 0.3 });
+let leser = null, laedt = null;
+/** Lädt den Leser samt Gewichten einmal, nur wenn der Schlüssel an ist. Eine Panne schweigt : Wily antwortet wie ohne ihn. */
+export function trainiertLaden() {
+  if (!trainiertAn()) return Promise.resolve(null);
+  laedt = laedt || import("../../lib/assistent/trainiert/leser1225.js").then(async (m) => { if (typeof m.laden === "function") await m.laden(); leser = m; return m; }).catch(() => { laedt = null; return null; });
+  return laedt;
+}
+/** MA-1 25.12 : eine Frage liest Wily als « ⇢Nummer gesagter Satz » (nichts geht verloren) ; der Mensch sieht den sauberen Satz. */
+const SAGBAR = new Map(); const merke = (x) => { if (x && x.ruf && x.ruf !== x.satz) { if (SAGBAR.size > 300) SAGBAR.clear(); SAGBAR.set(x.ruf, x.satz); } return x; };
+export const sagbar = (satz) => SAGBAR.get(satz) || satz;
+/** Nur für Prüfungen. */
+export const leserSetzen = (m) => { leser = m; laedt = null; };
+
+const klein = (x) => String(x || "").toLowerCase(), zahlenIn = (x) => String(x).match(/\d+/gu) || [];
+const teile = (n) => klein(n).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+/** ① Nichts erfunden : jede Zahl steht im Satz (auch als Wort : « fünfe », « übermorgen »), von jedem Namen steht ein Teil darin. */
+export function nichtsErfunden(lesart, roh, { woerter = null, jetzt = new Date() } = {}) {
+  const quelle = `${klein(roh)} ${klein(schriftdeutsch(roh, jetzt))}`, da = new Set(zahlenIn(quelle).map(Number)), l = klein(lesart);
+  if (zahlenIn(lesart).some((z) => !da.has(Number(z)))) return false;
+  const W = woerter || {}, namen = [...(W.personen || []), ...(W.baustellen || []), ...(W.kunden || [])].filter(Boolean);
+  return !namen.some((n) => l.includes(klein(n)) && !teile(n).some((t) => quelle.includes(t)));
+}
+
+/** Die Lesarten für einen Satz, den niemand las : `{ satz }`, `{ auswahl: [ … ] }` oder `null`. `lies(satz)` → "ja" | "recht" | null (die Türen des Schirms). */
+export function trainiertLesen(roh, { drole = null, jetzt = new Date(), woerter = null, lies }) {
+  if (!trainiertAn() || typeof lies !== "function") return null; if (!leser) { trainiertLaden(); return null; }   // noch nicht da : beim nächsten Satz
+  let l; try { l = leser.trainiert(String(roh), { drole, jetzt, woerter, klar: schriftdeutsch(roh, jetzt) }); } catch { return null; }
+  const S = { ...SCHWELLEN, ...(leser.SCHWELLEN || {}) }, gesehen = new Set([klein(roh)]);
+  const gut = (Array.isArray(l) ? l : []).slice(0, 3).filter((x) => x && x.satz && x.sicher >= S.knopf && (x.ruf || nichtsErfunden(x.satz, roh, { woerter, jetzt }))).filter((x) => !gesehen.has(klein(x.satz)) && gesehen.add(klein(x.satz))).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer);
+  if (!gut.length) return null; gut.forEach(merke); const [a, b] = gut, R = (x) => x.ruf || x.satz;
+  if (a.sicher >= S.gilt && (!b || a.sicher - b.sicher >= S.abstand)) return { satz: R(a) };
+  if (a.tuer === "recht" && gut.every((x) => x.tuer === "recht")) return { satz: R(a) };
+  return { auswahl: gut.filter((x) => x.tuer === "ja").map(R) };
+}
+
+// ============================================================
+//  DIE GEGENPROBE (MA-1, 25.12.2026). Gemessen an 1109 Bürosätzen fremder Hand, die das Modell nicht kannte : die Regeln lasen 36 % richtig und antworteten bei 39 % auf etwas
+//  anderes, ohne es zu merken. War das Modell sehr sicher und anderer Meinung, hatte es 104-mal recht, die Regel 3-mal. Darum :
+//   ① beide lesen dasselbe : alles bleibt, wie es ist ; ② das Modell ist sehr sicher und liest etwas anderes : seine Lesart gilt (« Verstanden als » steht darüber) ;
+//   ③ es ist sich halb sicher und liest etwas anderes : « Meinst du … oder … ? », mit der Lesart der Regeln als Knopf ; ④ sonst : wie heute.
+//  In der App des Mitarbeiters gilt nur ①, ② und ④ ; `zeichen(satz)` sagt dort, was ein Satz auslöst (welche Karte, welche Frage).
+//  Ein Notfall (Unfall, verletzt, 112) kommt nie hierher.
+// ============================================================
+const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
+/** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
+export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = null, heute, lies, zeichen = null }) {
+  const t = String(roh || "").trim(); if (!(drole || zeichen) || !trainiertAn() || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || NOTFALL.test(t)) return null; if (!leser || typeof leser.klassen !== "function") { trainiertLaden(); return null; }
+  let l, k; try { k = leser.klassen(t, { drole, woerter }); if (!k.length || k[0].id === "nix" || k[0].sicher < 0.3) return null; const h = zeichen ? zeichen(t) : heute(); if (!h || leser.gleich(h, k[0].id)) return null; l = leser.trainiert(t, { drole, jetzt, woerter, klar: schriftdeutsch(t, jetzt), dazu: zeichen ? null : h });
+    const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, tuer: lies(x.ruf || x.satz) })).filter((x) => x.tuer), a = gut[0]; if (!a || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null; gut.forEach(merke); const R = (x) => x.ruf || x.satz;
+    if (a.sicher >= 0.8 && a.sicher - (k[1] ? k[1].sicher : 0) >= 0.2) return a.tuer === "ja" ? { satz: R(a) } : null; if (zeichen) return null;
+    if (!gut.some((x) => leser.gleich(x.id, h))) return null;   // die Lesart der Regeln hat keinen Knopf : dann bleibt sie
+    const w = gut.filter((x) => x.tuer === "ja" && (x.sicher >= 0.08 || leser.gleich(x.id, h))).map(R); return w.length > 1 ? { auswahl: w } : null;
+  } catch { return null; }
+}

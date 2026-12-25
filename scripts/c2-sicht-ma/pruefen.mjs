@@ -47,7 +47,16 @@ const NIE_DURCH = /(^|\/)(legacy\/App\.jsx|planspielFassung\/vorbereiten\/anstos
 // importeur de la même cible reste atteint). Le banc c2-sicht-ma-tete compte chacun et prouve qu'un Mitarbeiter n'y passe pas.
 export const HINTER_TUER = Object.freeze({
   // 24.12 (T3) : « Ersatzplan » après une absence ou une panne ; sofortTor.js ne charge la feuille qu'avec le droit sur le Wochenplan
-  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 1]],
+  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 1], ['import("./rechnen.js")', 1]],
+  // 25.12 : la maison quittée (hausSofortVor) passe par la même porte ; elle lit d'abord l'état du plan
+  // 25.12 (SMART-2) : le dossier sous les boutons se calcule avec le plan entier ; dossierTor.js ne le charge jamais pour un Mitarbeiter
+  "src/components/loesen/dossierTor.js": [['import("../../modules/zwillingFolgen/dossierRechnen.js")', 1]],
+  // 25.12 (LOTS-RESTES) : la preuve après l'appui relit une maison entière du bureau ; hausHolen refuse un Mitarbeiter avant de charger quoi que ce soit
+  "src/lib/zwilling/loesen/beweis-hausTor.js": [['import("../../../modules/planspiel1215/host/innen.js")', 1], ['import("../../../modules/planspiel1215/host/innenQuellenJe.js")', 1], ['import("../../../modules/planspiel1215/host/innenW2Modell1222.js")', 1], ['import("../../../modules/planspiel1215/host/serverSicht1223.js")', 1], ['import("../../../modules/planspiel1215/lesen/innen/kw.js")', 1], ['import("../../../modules/planspielFassung/direkt/schalterDirekt.js")', 1]],
+  // 25.12 : « Was hast du gelernt? » demande la ville seulement à qui l'ouvre (stadtZeigen)
+  "src/lib/gedaechtnisEins1224/stadtTor.js": [['import("../../modules/planspielFassung/josan/lesung.js")', 1]],
+  // 25.12 : la main du bureau dans le plan ; ses oreilles (un écran chacune) ne se montent que pour un profil qui lit la page de la ville (handFensterMelden)
+  "src/modules/planspiel1215/host/plan1222/hand/fenster.js": [['import("../../../../planspielFassung/geste/GesteEmpfang.jsx")', 1], ['import("../../../../planspielFassung/regeln/EinstellenEmpfang.jsx")', 1], ['import("../../../../planspielFassung/stopp/StoppEmpfang.jsx")', 1], ['import("../../../../planspielFassung/antwort/AntwortEmpfang.jsx")', 1], ['import("../../../../planspielFassung/projekt/ProjektEmpfang.jsx")', 1], ['import("../../../../planspielFassung/fahrt/FahrtEmpfang.jsx")', 1], ['import("../../../../planspielFassung/vorlieben/VorliebenEmpfang.jsx")', 1], ['import("../../../../planspielFassung/loesen/LoesenEmpfang.jsx")', 1], ['import("../../../../zielPlan1224/stadt/DreiPlaeneEmpfang.jsx")', 1]],
   // 24.12 (JUMEAU-2) : « Schon getan » lit les marques des signaux (droit « plan ») ; jamais pour le profil mitarbeiter
   "src/modules/signale1216/anbindung.js": [['import("../v2/anschluss/SignalMarken.jsx")', 1]],
 });

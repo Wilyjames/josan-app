@@ -69,10 +69,10 @@ describe("A42 · Widerspruch in der Lage", () => {
     const w = lageWidersprueche({ stand: STAND, zeiten: ZEITEN, leser: BUERO, jetzt: JETZT, an });
     expect(w.schichten).toHaveLength(1);
     const id = w.schichten[0].engagementId, andere = { id: "b", engagementId: "2026-W52|0|0", zustand: "zu_bestaetigen", gruende: [], fehlend: [] };
-    const [a, b] = verdikteOhneAbwesende([{ id: "a", engagementId: id, zustand: "zu_bestaetigen", gruende: [{ text: "offen" }], fehlend: [] }, andere], w);
+    const [a, b] = verdikteOhneAbwesende([{ id: "a", engagementId: id, zustand: "zu_bestaetigen", gruende: ["offen"], fehlend: [] }, andere], w);
     expect(a.zustand).toBe("nicht_moeglich");
-    expect(a.gruende[0].text).toBe("Anna Beispiel ist abwesend: Die Schicht gilt nicht als besetzt");
-    expect(a.gruende).toHaveLength(2);
+    expect(a.gruende[0]).toBe("Anna Beispiel ist abwesend: Die Schicht gilt nicht als besetzt");
+    expect(a.gruende).toHaveLength(2); expect(a.gruende.every((g) => typeof g === "string")).toBe(true);   // l'écran écrit ces raisons telles quelles : un objet ferait tomber la page
     expect(a.fehlend).toHaveLength(1);
     expect(b).toBe(andere);
     const l = [andere]; expect(verdikteOhneAbwesende(l, null)).toBe(l); expect(verdikteOhneAbwesende(l, { befunde: [], weitere: 0 })).toBe(l);

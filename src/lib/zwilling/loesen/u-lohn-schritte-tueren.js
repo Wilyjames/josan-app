@@ -39,7 +39,7 @@ const nein = (r) => txt(r && r.refus && r.refus.text) || "Es wurde nichts geänd
 /** Jede Sache einzeln : ein Fehler hält die anderen nicht auf. `tun` gibt den Rückweg dieser Sache oder null. */
 async function einzeln(l, name, tun) { const gut = [], schlecht = []; for (const x of l) { try { gut.push([x, await tun(x)]); } catch (e) { schlecht.push(`${name(x)}: ${wort(e)}`); } } return { gut, schlecht }; }
 const ergebnis = (dinge, { gut, schlecht }, was, name, zurueck = null) => (gut.length
-  ? { getan: L(dinge), nicht: [], text: `${was(gut.length)}, ${uhr()}`, namen: einmal(gut.map(([x]) => name(x))), hinweis: schlecht.length ? `Offen geblieben: ${kurz(schlecht, 3)}` : "", zurueck }
+  ? { getan: L(dinge), nicht: [], text: `${was(gut.length)}, ${uhr()}`, namen: einmal(gut.map(([x]) => name(x))), hinweis: schlecht.length ? `Offen geblieben: ${kurz(schlecht, 3)}` : "", rest: schlecht.length > 0, zurueck }
   : nichts(dinge, schlecht.length ? kurz(schlecht, 3) : "Hier ist nichts mehr offen."));
 
 // ---------- Prüfung : der fehlende Stundensatz ----------
@@ -51,7 +51,7 @@ async function satzEintragen({ dinge, person, satz }, wer, H) {
   const wert = Math.round(Number(txt(satz).replace(",", ".")) * 100) / 100, ab = `${g.D.monat}-01`; if (!(wert > 0)) return nichts(dinge, "Bitte einen Betrag je Stunde eingeben."); const S = await H.satz();
   const r = await einzeln(p, (x) => x.name, async (x) => { const k = await karte(S.lesen, { wer, D: g.D, fest: { maId: x.maId, name: x.name, wert, ab } }); if (k.halt) throw new Error(k.halt); const y = await S.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); return y.neu ? { maId: x.maId, wert, ab, ergebnis: y } : null; });
   const rest = l.length - r.gut.length, weg = r.gut.map(([, x]) => x).filter(Boolean), e = ergebnis(dinge, r, (n) => `${viele(n, "Stundensatz", "Stundensätze")} eingetragen`, (x) => x.name, weg.length ? { porte: "lohnSatzZurueck", args: { dinge: L(dinge), l: weg } } : null);
-  return r.gut.length && rest && !r.schlecht.length ? { ...e, hinweis: `Noch ${viele(rest, "Person", "Personen")} ohne Stundensatz.` } : e;
+  return r.gut.length && rest && !r.schlecht.length ? { ...e, hinweis: `Noch ${viele(rest, "Person", "Personen")} ohne Stundensatz.`, rest: true } : e;
 }
 /** Jede genannte Person bekommt den Satz ab dem Ersten ihres Monats. Was nicht geht (abgeschlossener Monat, Satz schon da), steht bei ihr. */
 async function satzJePerson({ dinge, satz, namen = {} }, wer, H) {
@@ -90,8 +90,8 @@ async function abzuegeZurueck({ dinge, ids }, wer, H) {
 
 // ---------- Vorschuss ----------
 async function vorschuss({ dinge, wahl, grund }, wer, H) {
-  const g = await lage(H, wer, "vorschuss"); if (g.halt) return nichts(dinge, g.halt); if (!g.D.jePerson) return nichts(dinge, BETRAG); const ja = wahl === "ja"; if (!ja && !txt(grund)) return nichts(dinge, "Bitte einen Grund eingeben."); const { tueren } = await H.lohn5(), l = L(g.D.vorschussBeantragt).filter((x) => txt(x.createdAt || x.datum).slice(0, 7) <= g.D.monat), name = (x) => txt(x.name) || "Ohne Namen";
-  const r = await einzeln(l, name, async (a) => { const x = await tueren[ja ? "vorschussGenehmigen" : "vorschussAblehnen"]({ id: a.id, betrag: a.betrag, status: a.status, ...(ja ? {} : { grund: txt(grund) }), ...wer3(wer) }); if (!x || !x.ok) throw new Error(nein(x)); return { id: a.id, r: x }; });
+  const g = await lage(H, wer, "vorschuss"); if (g.halt) return nichts(dinge, g.halt); if (!g.D.jePerson) return nichts(dinge, BETRAG); const ja = wahl === "ja"; const { tueren } = await H.lohn5(), l = L(g.D.vorschussBeantragt).filter((x) => txt(x.createdAt || x.datum).slice(0, 7) <= g.D.monat), name = (x) => txt(x.name) || "Ohne Namen";
+  const r = await einzeln(l, name, async (a) => { const x = await tueren[ja ? "vorschussGenehmigen" : "vorschussAblehnen"]({ id: a.id, betrag: a.betrag, status: a.status, ...(ja ? {} : { grund: txt(grund) || "Kein Grund angegeben." }), ...wer3(wer) }); if (!x || !x.ok) throw new Error(nein(x)); return { id: a.id, r: x }; });
   return ergebnis(dinge, r, (n) => `${viele(n, "Vorschuss", "Vorschüsse")} ${ja ? "genehmigt" : "abgelehnt"}`, name, { porte: "lohnVorschussZurueck", args: { dinge: L(dinge), tuer: ja ? "vorschussGenehmigenZurueck" : "vorschussAblehnenZurueck", l: r.gut.map(([, x]) => x) } });
 }
 async function vorschussAb({ dinge }, wer, H) {
@@ -122,7 +122,7 @@ async function pnrWahl(_a, wer, H) { const g = await lage(H, wer, "datev"); retu
 async function pnrEintragen({ dinge, person, nummer }, wer, H) {
   const g = await lage(H, wer, "datev"); if (g.halt) return nichts(dinge, g.halt); const P = await H.pnr(), l = P.fehlt(g.D), x = l.find((y) => txt(y.maId) === txt(person)); if (!x) return nichts(dinge, "Diese Person hat inzwischen eine gültige Nummer.");
   const a = { maId: x.maId, name: x.name, vorher: x.wert, neu: txt(nummer), profil: wer.drole }; if (!a.neu) return nichts(dinge, "Bitte die Nummer eingeben."); const r = await P.setzen(a); if (!r || !r.ok) return nichts(dinge, nein(r));
-  return { getan: L(dinge), nicht: [], text: `Personalnummer eingetragen, ${uhr()}`, namen: [x.name], hinweis: l.length > 1 ? `Noch ${viele(l.length - 1, "Person", "Personen")} ohne gültige Nummer.` : "Jetzt kann die DATEV-Datei erstellt werden.", zurueck: { porte: "lohnPnrZurueck", args: { dinge: L(dinge), a } } };
+  return { getan: L(dinge), nicht: [], text: `Personalnummer eingetragen, ${uhr()}`, namen: [x.name], hinweis: l.length > 1 ? `Noch ${viele(l.length - 1, "Person", "Personen")} ohne gültige Nummer.` : "Jetzt kann die DATEV-Datei erstellt werden.", rest: l.length > 1, zurueck: { porte: "lohnPnrZurueck", args: { dinge: L(dinge), a } } };
 }
 async function pnrZurueck({ dinge, a }, wer, H) { if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.pnr()).setzen({ ...a, vorher: a.neu, neu: a.vorher, profil: wer.drole, grund: RUECK }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `Personalnummer wieder entfernt, ${uhr()}`, zurueck: null } : nichts(dinge, nein(r)); }
 async function bezahlt({ dinge }, wer, H) {

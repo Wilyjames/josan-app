@@ -13,6 +13,8 @@
   - « Noch 3, dann ist deine Woche fertig » (`WegZurNull.jsx`) : trois étapes au plus, une ouverte avec les boutons du registre ; réglée, la suivante s'ouvre seule, le résultat reste avec « Rückgängig ». La liste n'est pas entièrement lue : pas de nombre, et ce qui manque est nommé.
 - D'autres fenêtres lisent la même clé pour leur part (voir le concept).
 
+**Migration** : `20261224017300_gedaechtnis_loesungen_1225.sql` (la mémoire du compte reçoit la liste « loesungen » ; inverse dans `supabase/rollback`). Sans elle, tout marche et les choix restent sur l'appareil. **Droits** : aucun nouveau ; la relecture lit ce que le profil peut déjà lire.
+
 **Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/dossier-schalter-1225.test.js`, `src/modules/planspielFassung/host/__tests__/host.test.js`.
 
 **AN, « Ein Ziel, drei Pläne »** (`src/modules/zielPlan1224/nachJa.js`) : « Was passiert nach dem Ja? » en cinq lignes (Wochenplan, Material, Unterkunft, Fahrten, Team informieren) ; « Einsetzen und alles mitregeln » fait les cinq en un appui, message au Team compris ; un seul « Rückgängig ». Plan changé entre-temps : rien n'est écrit, la semaine se relit et les trois plans se refont. Essai : `src/modules/zielPlan1224/__tests__/nach-ja-1225.test.js`.
@@ -33,7 +35,7 @@ Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.
 
 ## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
 
-1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge.
+1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge, les Leistungsnachweise, le TÜV et les Führerscheine, le Mindestbestand.
 2. Le problème est parti : « Gelöst um 14:05 · geprüft ».
 3. Quelqu'un doit encore répondre : « Die Zusage von … fehlt noch. » ; « Eingetragen », « Gesendet », « Zusage fehlt », « Geprüft » sont dits chacun pour soi.
 4. Le problème est encore là, ou revient dans la demi-heure : « Wieder offen: … », et les boutons de solution reviennent.
@@ -41,4 +43,31 @@ Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.
 
 Fuhrpark, Material, Unterkunft et Fahrgemeinschaft (`beweis-ressourcen.js`) : jugés par le modèle qui a montré le problème, sur des sources relues. Une chose disparue ne compte comme réglée que si la source la connaît.
 
-Pour une cause sans lecteur (Leistungsnachweis, Rechnung, Lohn …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
+Rechnung, Zahlung, Lohn, Stunden, Durchführung, Nachweis et Schulung (`beweis-geld.js`) : jugés par le calcul des portes, sur des sources relues. Une Aufgabe donnée, ou un Termin de Schulung posé, dit ce qui manque encore, jamais « geprüft ».
+
+Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
+
+6. Une ligne « wieder offen » passe en tête de la liste, chez « Mein digitaler Zwilling » et dans Smart (`zwillingNeu/kern/wiederOben.js`) ; sous « Alle zeigen », en tête de son groupe. Aucun nombre ne change.
+
+## Le lendemain (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/geprueft*.js`, `src/components/loesen/Geloest.jsx`)
+
+1. Une chose réglée puis relue « geprüft » est notée dans la mémoire du compte (liste `geprueft`, migration 20261224017600) : sa cause, son numéro et l'heure. Jamais un nom ni un montant.
+2. Sous la liste, « Zuletzt gelöst » le montre avec l'heure, aussi le lendemain et sur un autre appareil.
+3. Elle revient dans la liste : la source est relue d'abord. Seulement si le problème y est, la ligne dit « Wieder offen: war am … gelöst » et passe en tête.
+4. « Rückgängig » l'enlève. C'est au compte de la personne : un collègue ne voit pas encore ce qu'elle a réglé.
+
+## Il apprend des choix (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/gelernt*.js`)
+
+1. Une personne prend souvent un autre bouton que le premier : la fois suivante, il est devant, et la feuille dit « Du nimmst hier meist die zweite Lösung. » avec « Vergessen ».
+2. La règle : au moins trois fois (le seuil de `josan.lernen`), et plus souvent que tous les autres choix réunis. Reprendre la première solution la ramène.
+3. Seul l'ordre change : aucun bouton ne part, aucun n'est appuyé tout seul. « Aufgabe an … » n'est pas compté, ni un « Ja » à Wily, ni un bouton de ligne (les autres solutions ne s'y voient pas), ni une première solution qui n'était pas possible.
+4. « Rückgängig » reprend aussi le choix.
+5. C'est à la personne et à son profil : gardé dans la mémoire du compte (`josan_gedaechtnis`), des noms de solutions et un nombre, jamais une chose ni un nom.
+6. « Das habe ich gelernt » (clé `zwilling:ein_gedaechtnis_1224`) le montre et le compte avec le reste, avec « Vergessen ».
+7. La ville : l'ordre appris n'est envoyé qu'à une page qui le demande (`lernt: true`), parce qu'elle doit montrer la raison.
+
+## Material laut Sicherungsplan (A4, 25.12.2026)
+
+- `planbedarf:<Dossier>` a maintenant sa relecture (`beweis-ressourcen.js`) : tant qu'un article n'est dans aucune Schicht, la fenêtre dit « Noch offen: Im Wochenplan fehlt noch … » et rend ses boutons, aussi après « Bestellung vormerken ».
+- La commande est une tâche à part : réserver le reste ne la ferme plus. Une commande déjà ouverte chez le Material n'est pas notée une deuxième fois, qui que ce soit qui appuie (`bestellt.js`).
+- Le profil Material ne lit pas la liste des Sicherungspläne (`schreiben.plan`) : il voit le besoin dès que les articles sont réservés dans le Wochenplan, ou par la tâche de commande.
