@@ -129,3 +129,10 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | Bedarf an Betten : 19 et 21 | CORRIGÉ (21 cas chez 19 personnes, dit ainsi), à revoir en production |
 | Ersatz sans fonction ni titre dessiné par la ville | CORRIGÉ dans simkern. Limite : un profil qui ne peut pas lire les titres reçoit la même réponse qu'avant |
 | « Jetzt \| Danach » absent quand l'app ouvre un dossier | CORRIGÉ, joué sur le vrai panneau |
+
+## 25.12.2026, 06:50 · dossier joué en entier, et le 44 en production
+| Quoi | État |
+|---|---|
+| Ouvrir, laisser, retrouver, appuyer, preuve, retour (banc, Chefin/Administrator, 1440) | BON après deux corrections (preuve et « Rückgängig » perdus ; ville restée sur l'ancien état) |
+| Train 44, page en production direkt-d1cff906.js | Code lu, sans compte : noms des moteurs (J1-69), trois groupes (J1-73), « Jetzt / Danach » (J1-74), dossier lu par les moteurs (J1-75), panneau du dossier et retour refusé (J1-78) y sont. « Rückgängig » qui part tout seul (J1-82) n'y est pas : il vient avec le 45 |
+| Revoir chaque « CORRIGÉ » à l'écran, en production | **PAS FAIT** : cette fenêtre n'a pas de compte en production. Il faut COORD2, qui en a un |
