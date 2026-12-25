@@ -14,13 +14,16 @@ const SMARTSTADT = (() => {
   const BEREICH = { fahrzeug: 'fuhrpark', panne: 'fuhrpark', tank: 'kraftstoff', material: 'material', bett: 'unterkunft', planungsfall: 'einsatzleitung', bestaetigung: 'mod.bestaetigung', antrag: 'antraege', tagesbericht: 'mod.tagesbericht', aufgabe: 'mod.aufgaben', dokument: 'mod.stammdaten', mitteilung: 'kommunikation', signal: 'signale', stoerungen: 'signale', zugang: 'mod.rechte_konto', 'kosten-gruppe': 'mod.kosten' };
   const amBereich = id => { const h = HAUS[BEREICH[String(id).split(':')[0]]]; return h && O[h.o] ? h.o : ''; };
   const ortVon = d => ortSelbst(d) || amBereich(d.id);
+  /* Die Zahl in „schicht:3-1“ ist die Baustelle in der Liste der App, nicht die der Stadt: Den Platz sagt nur die Schicht der gelesenen Woche. */
+  const passt = (x, m, d) => { const t = KERN.tagVon(x.von); return (!d.tag || d.tag === t) && (!m[1] || (Date.parse(t) - Date.parse(m[1])) / 864e5 === +m[3]); };   /* m[1]: der Montag der Woche */
+  const ausWoche = d => { const m = /^schicht:(?:(\d{4}-\d\d-\d\d):)?(\d+)-(\d+)/.exec(String(d.id)), r = m && R.woche(), x = r && L(r.woche).find(x => x.id.endsWith(`|${m[2]}|${m[3]}`) && passt(x, m, d)), k = x && x.b >= 0 ? 'bs.' + x.b : ''; return O[k] ? k : ''; };
   const ortSelbst = d => {
-    const m = /^schicht:(?:\d{4}-\d\d-\d\d:)?(\d+)-\d/.exec(String(d.id)), nr = typeof DOSSIER !== 'undefined' ? DOSSIER.nrVon(d.id) : -1, o = nr >= 0 ? OBJ[nr] : null, b = o && L(o.l).find(x => /^bs\.\d+$/.test(x));
-    return b && O[b] ? b : o ? imHaus(nr) : m && O['bs.' + m[1]] && !/^schicht:\d{4}/.test(String(d.id)) ? 'bs.' + m[1] : '';
+    const nr = typeof DOSSIER !== 'undefined' ? DOSSIER.nrVon(d.id) : -1, o = nr >= 0 ? OBJ[nr] : null, b = o && L(o.l).find(x => /^bs\.\d+$/.test(x));
+    return b && O[b] ? b : ausWoche(d) || (o ? imHaus(nr) : '');
   };
   /** Ort → { n: die Nummern der Fälle, dieser }. Ein Fall mit mehreren Orten steht an jedem, zwei Fälle an einem Ort stehen dort zusammen. */
   let M = null, mk = ''; function orte() {
-    const l = faelle().slice(0, VORN), k = R.datenStand + '|' + l.map(f => f.id + ':' + L(f.dinge).filter(d => d.gewaehlt !== false).map(d => d.id).join(',')).join('|'); if (M && mk === k) return M; mk = k; M = new Map();
+    const l = faelle().slice(0, VORN), w = l.length ? R.woche() : null, k = R.datenStand + '|' + !!(w && w.gelesen) + '|' + l.map(f => f.id + ':' + L(f.dinge).filter(d => d.gewaehlt !== false).map(d => d.id).join(',')).join('|'); if (M && mk === k) return M; mk = k; M = new Map();
     l.forEach((f, i) => { for (const p of new Set(L(f.dinge).filter(d => d.gewaehlt !== false).map(ortVon).filter(Boolean))) { const q = M.get(p) || { n: [], ids: [] }; q.n.push(i + 1); q.ids.push(f.id); M.set(p, q); } }); return M;
   }
   const an = () => !!quelle && S.modus === 0 && !S.haus && !S.live && !S.bezug && !S.tour && !S.folgen && !S.einst && !S.auto && !DOS.dossier() && orte().size > 0;
