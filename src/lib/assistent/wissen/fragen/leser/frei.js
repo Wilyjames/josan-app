@@ -78,6 +78,11 @@ function tagZeilen(x, z) {
   return aus.sort((a, b) => a.tag.localeCompare(b.tag) || a.baustelle.localeCompare(b.baustelle));
 }
 
+/** Z0 25.12 : « der Zettel von Bruno » = die Leistungsnachweise der Baustellen, auf denen Bruno an dem Tag stand, oder die er selbst abgibt. Vorher zählten alle Baustellen des Tages als seine. */
+export function seineTage(x, z) {
+  if (!x.f.person) return () => true; const da = new Set(schichtZeilen({ ...x, f: { ...x.f, baustelle: null, kunde: null, auftrag: null } }, z).filter((r) => !r.storniert).map((r) => `${r.tag}|${r.baustelle}`));
+  return (e) => (txt(e.sakra) && istPerson(x, e.sakra)) || da.has(`${e.iso}|${txt(e.title)}`);
+}
 const LN_WORT = { angefordert: "fehlt noch", eingereicht: "eingereicht, noch nicht geprüft", akzeptiert: "angenommen", abgelehnt: "abgelehnt", abgeleitet: "liegt zur Unterschrift bereit", unterschrieben: "unterschrieben, noch nicht geprüft" };
 /** « älter als zwei Wochen » → Tage. */
 const ZAHLWORT = { ein: 1, eine: 1, einem: 1, einer: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6 };
@@ -108,7 +113,7 @@ export const GEGENSTAND = {
     dims: ["kunde", "baustelle", "person", "monat"], zusatz: (x) => { const t = aelter(teile(x.f.text).join(" ")); return t ? `, älter als ${zahlWort(t, "Tag", "Tage")} und noch nicht angenommen` : ""; },
     filter: [F(/\b(abgelehnt\w*|ablehnen|lehnt)\b/, (r) => r.st === "abgelehnt", "abgelehnt"), { re: /\b(unterschr\w+)\b/, ok: (r, neg) => (neg ? ["abgeleitet"].includes(r.st) || (r.st === "abgelehnt" && r.grund === "unterschrift_fehlt") : ["unterschrieben", "akzeptiert"].includes(r.st)), wort: "unterschrieben" },
       { re: /\b(gepruft\w*|angenommen|akzeptiert|fertig|komplett|vollstandig|abrechnen|abrechenbar)\b/, hat: (r) => r.st === "akzeptiert", adj: "angenommen" }, F(/\b(offene?n?|fehlt|fehlen)\b/, (r) => r.fehlt, "offen")],
-    zeilen: (x, z, n) => { const t = aelter(n), vor = t ? plusTage(x.heute, -t) : null; return lnTage(x, z ? wochenIn(x, z) : x.weeks).filter((e) => (!z || inZeit(e.iso, z)) && e.iso <= x.heute && (!vor || (e.iso < vor && e.lnStatus !== "akzeptiert"))).map((e) => ({ tag: e.iso, baustelle: txt(e.title), kunde: txt(e.kunde), person: txt(e.sakra), st: e.lnStatus, grund: e.grundId, fehlt: !!e.needsLn, min: 0 })); },
+    zeilen: (x, z, n) => { const t = aelter(n), vor = t ? plusTage(x.heute, -t) : null; return lnTage(x, z ? wochenIn(x, z) : x.weeks).filter((e) => (!z || inZeit(e.iso, z)) && e.iso <= x.heute && (!vor || (e.iso < vor && e.lnStatus !== "akzeptiert"))).filter(seineTage(x, z)).map((e) => ({ tag: e.iso, baustelle: txt(e.title), kunde: txt(e.kunde), person: txt(e.sakra), st: e.lnStatus, grund: e.grundId, fehlt: !!e.needsLn, min: 0 })); },
     zeile: (r) => `${r.baustelle}, ${tagWort(r.tag)}: ${LN_WORT[r.st] || r.st}${r.person ? `, zuständig: ${r.person}` : ""}`,
   },
   "frei-f4": {

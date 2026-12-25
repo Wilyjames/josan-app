@@ -3,6 +3,7 @@
 //  Clé zwilling:schwellen_admin_1224 (serveur : 20261224003800). AUS : rien n'est lu, rien n'est rendu, 10, 30 et 5 comme hier.
 //  Le serveur juge (l'Administrator seul, 1 à 500, Stufe 4 jamais sous Stufe 3) ; ici, seulement les mots.
 // ============================================================
+import { einstellungGeaendert } from "../leitstand/einstellungSofort1225.js";
 import { schalterAn } from "../../../data/backendFlag.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const SCHWELLEN_ADMIN_SCHALTER = "zwilling:schwellen_admin_1224";
@@ -33,6 +34,6 @@ async function tor(name, args, rpc) { try { const d = await rpc(name, args); ret
 export function zahlenPorten(rpc = echtesRpc) {
   return {
     lesen: () => tor("zwilling_schwellen_lesen", {}, rpc),
-    setzen: ({ schluessel, wert, grund = "" }) => tor("zwilling_schwelle_setzen", { p_schluessel: schluessel, p_wert: wert, p_grund: grund || null }, rpc),
+    setzen: ({ schluessel, wert, grund = "" }) => tor("zwilling_schwelle_setzen", { p_schluessel: schluessel, p_wert: wert, p_grund: grund || null }, rpc).then((r) => { if (!r.fehler) einstellungGeaendert(); return r; }),
   };
 }

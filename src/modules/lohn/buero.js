@@ -231,9 +231,7 @@ const _roh = {
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(datum).slice(0, 7), mitarbeiterId: maId });
     if (sperre) throw new Error(sperre); if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von, bis })) throw new Error(bueroKeineStundenText({ von, bis }));   // 11.11.2026 · ENTSCHEID (G), Schalter lohn:entscheide_1111_beginn_ende (AUS = wie heute) : Beginn = Ende wird ABGELEHNT — auch mit getippter Stundenzahl (bueroPlausi.js)
-    const net = stunden != null && stunden !== ""
-      ? Math.max(0, +stunden || 0)
-      : Math.round((netMinutes(von, bis, algoOktAn() ? (datum || null) : undefined) / 60) * 100) / 100;   // P1 P21 (lohn:algo_okt_1114, AUS) : MIT dem Tag — die Pausenregel des Tages ; AUS = ohne Tag wie bisher
+    const net = bueroNetto({ von, bis, stunden, datum });   // P1 P21 (lohn:algo_okt_1114, AUS) : MIT dem Tag — die Pausenregel des Tages ; AUS = ohne Tag wie bisher
     if (!(net > 0)) throw new Error(bueroKeineStundenText({ von, bis, stunden })); bueroStundenGrenze(net);   // 11.11 : 07:00–07:00 nennt seine Ursache (bueroPlausi.js) · W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
@@ -1540,4 +1538,10 @@ async function eintragenVieleRoh(eintraege, { akteur } = {}) {
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
   }
   return { geschrieben, fehler };
+}
+
+/** 25.12.2026 (A6) — die Nettostunden eines Büro-Tags, für die Tür (`eintragen`) und für die Zeile « was das auslöst » im Schirm : EINE Rechnung. */
+export function bueroNetto({ von = "", bis = "", stunden = null, datum = null } = {}) {
+  if (stunden != null && stunden !== "") return Math.max(0, +stunden || 0);
+  return Math.round((netMinutes(von, bis, algoOktAn() ? (datum || null) : undefined) / 60) * 100) / 100;
 }

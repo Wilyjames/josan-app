@@ -201,6 +201,8 @@ export async function fristenGelesen(jetzt = Date.now()) {
   if (!FRISTEN || jetzt - GELESEN_AM >= FRISTEN_HALTEN_MS) { if (!LAEUFT) LAEUFT = lesen(); await LAEUFT; }
   return FRISTEN;
 }
+/** REGLER-100 (25.12.) : après un changement ; une lecture déjà partie peut encore porter l'ancienne valeur : on l'attend, puis on relit. */
+export async function fristenNeuLesen() { if (LAEUFT) await LAEUFT; GELESEN_AM = 0; return fristenGelesen(); }
 export const lnFristAn = () => { try { return schalterAn(LN_NACHWEIS_SCHALTER) === true; } catch { return false; } };
 
 /** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de F2B et de Q1, chacune sous sa clé (toutes

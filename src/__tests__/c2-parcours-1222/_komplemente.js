@@ -48,10 +48,26 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
-    // der Fußsatz (fa36e90dc31) steht einmal, in WILY_FUSS
+    // Zug 47 (fa36e90dc31) : der Fußsatz kurz, der ganze Satz bleibt im title
+    Object.freeze(['<p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>', '<p className="ja-fuss">']),
+    Object.freeze(["{tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "{tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"]),
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
+    // Zug 49 (d118abb4281, Chef) : die Woche im Kopf gilt in jedem Reiter
+    Object.freeze(["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", ""]),
+    Object.freeze(["KraftstoffLeitstand({ kopfWoche = null, wer,", "KraftstoffLeitstand({ wer,"]),
+    Object.freeze(["  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n", ""]),
+    Object.freeze(["<KraftstoffPostfach wochenFilter={wochenFilter} ", "<KraftstoffPostfach "]),
+    Object.freeze(["<LeitstandAnfragen wochenFilter={wochenFilter} ", "<LeitstandAnfragen "]),
+    Object.freeze(["mitarbeiter={mitarbeiter} wochenFilter={wochenFilter} onLexoffice=", "mitarbeiter={mitarbeiter} onLexoffice="]),
+    Object.freeze(["drole={drole} wochenFilter={wochenFilter} durchfuehrungNicht", "drole={drole} durchfuehrungNicht"]),
+    Object.freeze(["<LeitstandZuordnung wochenFilter={wochenFilter} ", "<LeitstandZuordnung "]),
+    Object.freeze(["<Wochenprognose kopf={kopf} ", "<Wochenprognose "]),
+    Object.freeze(["<VerbrauchWoche kopf={kopf} ", "<VerbrauchWoche "]),
+    Object.freeze([" ar={ar} kopf={kopf} ", " ar={ar} "]),
+    Object.freeze(["<LeitstandLexoffice lt={lt} wochenFilter={wochenFilter} ", "<LeitstandLexoffice lt={lt} "]),
+    Object.freeze(["<LeitstandBericht kopf={kopf} ", "<LeitstandBericht "]),
     // kraftstoff:nicht_durchgefuehrt_lesen_1224 (24.12, AUS) : une seule lecture du constat ; éteinte, la lecture d'hier
     Object.freeze([" import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\";", ""]),
     Object.freeze(["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.\n  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».\n  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);\n  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;\n\n", "  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {\n    const wk = (durchQ.data || {})[`${tag}_${name}`];\n    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];\n    return !!(rec && rec.status === \"nicht_durchgefuehrt\");\n  };\n"]),
@@ -1060,6 +1076,15 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Zug 49 (d118abb4281) : die Woche im Kopf gilt auch im Kraftstoff
+  ["<KraftstoffLeitstand kopfWoche={props.week} wer={wer}", "<KraftstoffLeitstand wer={wer}"],
+  // Z2 (25.12.2026, Chef : Werte aus dem Verlauf) : unter den Feldern « Verbrauch » steht der Vorschlag aus den Tankbelegen (standardwerte/GeldwertVorschlag.jsx)
+  ["const GeldwertVorschlag=faul(()=>import(\"../modules/standardwerte/GeldwertVorschlag.jsx\"));", ""],
+  ["function FuelSec({week,sd,drole,setStammdaten,mutiereStammdaten,anfragen,toast}){", "function FuelSec({week,sd,drole,setStammdaten,anfragen}){"],
+  ["{canParam&&<GeldwertVorschlag toast={toast} onWert={(f,w)=>mutiereStammdaten&&mutiereStammdaten(x=>({...x,[f]:w})).catch(()=>{})}/>}", ""],
+  ["<FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} mutiereStammdaten={mutiereStammdaten} anfragen={anfragen} toast={toast}/>", "<FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>"],
+  ["drole,setStammdaten,mutiereStammdaten,anfragen,onBeleg}){", "drole,setStammdaten,anfragen,onBeleg}){"],
+  ["Liter = km × ${String(ft3()?(+sd.verbrauch||8):sd.verbrauch).replace(\".\",\",\")} l/100 (Bus ${String(+sd.verbrauchBus||12).replace(\".\",\",\")} l/100)", "Liter = km × ${ft3()?(+sd.verbrauch||8):sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100)"],   // 8,5 mit Komma
   // Z2 (25.12.2026, Chef : « remis comme c'était avant ») : Ist-Zeiten wieder mit ihrer Zahl im Titel ; « Woche » in Kosten & Erlöse beginnt mit dieser Woche
   ["?<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>:", "?tt(\"nicht berechenbar — Lohn fehlt\"):"],   // der Satz passt am Telefon in seine Spalte
   ["const[selW,setSelW]=useState(()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";});", "const[selW,setSelW]=useState(weekTags[0]||\"\");"],
@@ -1076,36 +1101,13 @@ const EIN_EURO_APP = Object.freeze([
   ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
-const TIROIR_RAHMEN = `      return <div className="jt-tor" data-anker="josan-tiroir.tor">
-        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
-        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
-          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
-          beifahrer={hier.beifahrer}
-          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
-          onSpaeter={bandSpaeter}
-          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
-          onLage={()=>{setJosanTiroir(false);go("lage");}}
-          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>
-`;
 const ZUG25_APP = Object.freeze([
   // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
   [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
   ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
-  // 25.12 (Z2) : der Rahmen steht seither als `tor(wily)` vor Wily ; erst ihn wegnehmen, dann die Paare darunter
-  [`      const tor=(wily)=>(<div className="jt-tor" data-anker="josan-tiroir.tor">
-        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
-        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
-          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
-          beifahrer={hier.beifahrer}
-          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
-          onSpaeter={bandSpaeter}
-          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
-          onLage={()=>{setJosanTiroir(false);go("lage");}}
-          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
-`, ""],
-  ["}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    }}/>}", "}/>\n        </JosanTiroir>\n      </div>;}}/>}"],
-  [TIROIR_RAHMEN.replace("      return <div", "      const tor=(wily)=>(<div").slice(0, -1) + `{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
-      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=`, TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  // 25.12 (Z2) : der Rahmen steht seither als `tor(wily)` vor Wily ; zwei kurze Paare, weil eine Zeile dazwischen je nach Reihenfolge schon zurückgestellt ist
+  ["      const tor=(wily)=>(<div className=\"jt-tor\"", "      return <div className=\"jt-tor\""],
+  ["{wily()}</JosanTiroir>{view===\"mein_zwilling\"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);\n      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", "\n          <AssistentFrage ki="],
   ["}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    }}/>}", "}/>\n        </JosanTiroir>\n      </div>;}}/>}"],
   // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
   ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
@@ -1197,8 +1199,9 @@ const ZUG25_APP = Object.freeze([
   Object.freeze([",{rolle:session&&session.drole});\n  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2,session&&session.drole",");\n  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2"]),
   Object.freeze(["st lohnIstRoh","st lohnIstAbweichung"]),
   Object.freeze(["const lohnIstAbweichung=useOhneGeschlosseneMonate(lohnIstRoh);   // Z4 24.12 : ein abgeschlossener Monat meldet keine Abweichung mehr",""]),
-  Object.freeze(["//  24.12.2026 — UNE SEULE RÈGLE. Ce compteur refaisait la sienne et se\n  //  trompait : il disait « LN fehlt » pour un jour déjà couvert par le\n  //  Leistungsnachweis d'un autre jour (Zeitraum), et pour un Kasten où\n  //  personne n'est posé. Il lit maintenant la liste du LN-Management :\n  //  `lnStand` « fehlt » = la Schicht est finie et rien n'est là, ou le\n  //  Nachweis est refusé. Le menu, la Lage et le module disent le même\n  //  nombre. `minuteTick` : une Schicht qui finit entre au compte sans\n  //  attendre que l'écran change pour une autre raison.\n  //  Banc : src/__tests__/alarm-wahr-personen-1224/\n  const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{}).filter(e=>e.nachweisPflichtig&&e.lnStand===\"fehlt\").length:0,[week,props.lnState,minuteTick]","const lnOffen=(()=>{if(!week)return 0;let n=0;\n    week.blocks.forEach((b,bi)=>{\n      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];\n      for(let d=0;d<7;d++){const D=b.days[d];\n      if(!(tagGeplant(D)))continue;\n      if(clean(D.status)===\"Storniert\")continue;\n      if(isX(D.ln))continue;\n      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;\n      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);\n      if(!rec||rec.st===\"abgelehnt\")n++;}});return n;})("]),
+  Object.freeze(["//  24.12.2026 — UNE SEULE RÈGLE. Ce compteur refaisait la sienne et se\n  //  trompait : il disait « LN fehlt » pour un jour déjà couvert par le\n  //  Leistungsnachweis d'un autre jour (Zeitraum), et pour un Kasten où\n  //  personne n'est posé. Il lit maintenant la liste du LN-Management :\n  //  `lnStand` « fehlt » = la Schicht est finie et rien n'est là, ou le\n  //  Nachweis est refusé. Le menu, la Lage et le module disent le même\n  //  nombre. `minuteTick` : une Schicht qui finit entre au compte sans\n  //  attendre que l'écran change pour une autre raison.\n  //  Banc : src/__tests__/alarm-wahr-personen-1224/\n  const lnKoepfe=useLnDokumente(liestLnDokumente(drole)),lnSd=(data&&data.stammdaten)||null;const lnOffen=useMemo(()=>week?lnManagementListe(week,props.lnState||{},lnSd,lnKoepfe).filter(e=>e.nachweisPflichtig&&e.lnStand===\"fehlt\").length:0,[week,props.lnState,lnSd,lnKoepfe,minuteTick]","const lnOffen=(()=>{if(!week)return 0;let n=0;\n    week.blocks.forEach((b,bi)=>{\n      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];\n      for(let d=0;d<7;d++){const D=b.days[d];\n      if(!(tagGeplant(D)))continue;\n      if(clean(D.status)===\"Storniert\")continue;\n      if(isX(D.ln))continue;\n      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;\n      const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);\n      if(!rec||rec.st===\"abgelehnt\")n++;}});return n;})("]),
   Object.freeze(["usePersonenLageMelden({antraege,mitarbeiter:data.stammdaten&&data.stammdaten.mitarbeiter});",""]),
+  Object.freeze([" import { useLnDokumente, liestLnDokumente } from \"../modules/ln/useLnDokumente1225.js\";", ""]),   // Z1 25.12
   Object.freeze([",personenLage()],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks,personenLage()","],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,[\"pflichtVorEinsatz\"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks"]),
   Object.freeze(["(e)<=bis&&geplanteSchicht(e)","(e)<=bis&&clean(e.status)!==\"Storniert\""]),
   Object.freeze([" onMonat={(m)=>go(allow.includes(\"lohnauto\")?\"lohnauto\":\"monat\",{tab:\"monat\",monat:m})}",""]),
@@ -1235,6 +1238,11 @@ const ZUG25_APP = Object.freeze([
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  // ZWILLING-SMART-2 (25.12, lot 45) : « Ablehnen » und « Zurücknehmen » sagen, wer im Plan bleibt
+  Object.freeze(["import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\"; import { satzVorAblehnen, satzVorZurueck } from \"../modules/zwillingFolgen/bleibtImPlan1225.js\";", "import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\";"]),
+  Object.freeze(["      details:satzVorAblehnen(a,data&&data.weeks)||undefined,eingabe:{label:tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\"),", "      eingabe:{label:tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\"),"]),
+  Object.freeze(["                      details:[satzVorZurueck(a,data&&data.weeks),tt(stornoDetails(a))].filter(Boolean).join(\"\\n\"),", "                      details:tt(stornoDetails(a)),"]),
+  Object.freeze(["details:st===\"genehmigt\"?[satzVorZurueck(a,data&&data.weeks),tt(stornoDetails(a))].filter(Boolean).join(\"\\n\"):undefined,gefahr:false,okLabel:tt(\"Ja, wieder öffnen\")", "details:st===\"genehmigt\"?tt(stornoDetails(a)):undefined,gefahr:false,okLabel:tt(\"Ja, wieder öffnen\")"]),
   Object.freeze(["`${r.faelle.length===1?\"1 Schicht steht\":`${r.faelle.length} Schichten stehen`} wieder auf „noch unsicher“: Jemand ist abwesend. Die Einsatzleitung weiß Bescheid.`,\"warn\"", "`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,\"err\""]),   // ZWILLING-SMART-2 (25.12, MA-TELEFON et COORD) : kein Rot, « Schichten » statt « Zuweisung(en) »
   Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
@@ -1257,43 +1265,7 @@ export const START_BILD_APP = Object.freeze([
   Object.freeze(["  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.\n     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.\n     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */\n\n\n\nif(!loaded)return bootBild();", "  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>\n    <div className=\"boot-c\">\n      <LinienLogo farbe=\"gold\" breite={200} className=\"boot-logo\"/>\n      <div className=\"boot-mark\"><b>JOSAN</b><i>COCKPIT</i></div>\n      <div className=\"boot-bar\"><span/></div>\n      <div className=\"boot-sub\">{tt(\"wird geladen\")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>\n    </div></div>;if(!loaded)return bootBild();"]),
   Object.freeze(["  if(account&&!session&&screen!==\"profilwahl\")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist\n\n\n\n\n\n\n\n\n", "  if(account&&!session&&screen!==\"profilwahl\")if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n    return(<div className=\"app-bg\"><AppStil css={css}/>{demoBanner}\n      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot\n          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit\n          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le\n          plancher. Le MOT ne change pas ; il prend la surface de la maison\n          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se\n          reconnaisse d'un ecran a l'autre. */}\n      <div className=\"laedt\">{tt(\"Lädt …\")}\n        <span className=\"laedt-balken\" aria-hidden=\"true\"><span/></span></div></div>);"]),
 ]);
-/** ZWILLING-SMART-1 (25.12, train 48) : tout ce qu'App.jsx a changé depuis 7ae8ad207b9, le dernier état entièrement inscrit, lu ligne par ligne. Paires [aujourd'hui, avant] ; les plus récentes, donc retirées d'abord. */
-const ZUG48_APP = Object.freeze([
-  Object.freeze([".js\"; import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke", ""]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
-  Object.freeze([".jsx\")),WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt", ""]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
-  Object.freeze(["const tor=(wily)=>(", "return "]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
-  Object.freeze(["{wily()}</JosanTiroir>{view===\"mein_zwilling\"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);\n      const wily=(mehr=null)=>(<AssistentFrage {...mehr}", "\n          <AssistentFrage"]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
-  Object.freeze([");   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    ", "\n        </JosanTiroir>\n      </div>;"]),   // derselbe Wily in seiner Schublade und hinter der Stadt (zwilling:wily_antwortet_1225, AUS)
-  Object.freeze([").map(q=>q.name?q:{...q,name:tt(\"ohne Bezeichnung\")}", ""]),   // Z3 : ein Feld ohne Bezeichnung heißt « ohne Bezeichnung », nie « undefined »
-  Object.freeze(["||tt(\"eine Person ohne Namen\")", ""]),   // Z3 : eine Person ohne Namen im Geburtstag
-  Object.freeze(["` (${istOffen.length})`", "istTeil.abweichend.length?` (${istTeil.abweichend.length})`:\"\""]),   // IstWiePlan : die Zahl im Reiter ist die der offenen Zeilen
-  Object.freeze([" kopfWoche={props.week}", ""]),   // Kraftstoff (Chef, 25.12.) : die Woche im Kopf gilt in jedem Reiter
-  Object.freeze(["<button type=\"button\" className={seg===\"ar\"?\"on\":\"\"} data-gruppe=\"planung\" data-anker=\"mat-volet-ausgabe-rueckgabe\" title={tt(\"Rückgaben zu prüfen\")} onClick={()=>setSeg(\"ar\")}>{tt(\"Ausgabe · Rückgabe\")}{(n=>n?` (${n})`:\"\")((mat.rueckgaben||[]).filter(r=>r&&r.status===\"pruefung\").length)}</button>", ""]),   // Material (Chef, 25.12.) : « Ausgabe · Rückgabe » wieder ein sichtbarer Reiter, mit seiner Zahl
-  Object.freeze(["{invNach.length?` (${invNach.length})`:\"\"}", ""]),   // Material : die Zahl der offenen Inventur-Zeilen im Reiter
-  Object.freeze(["}</div>}{/* K1-", "}</div>}<button type=\"button\" className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")} data-gruppe=\"planung\" aria-pressed={seg===\"ar\"} data-anker=\"mat-volet-ausgabe-rueckgabe\" onClick={()=>setSeg(seg===\"ar\"?\"woche\":\"ar\")}>⇄ {tt(\"Ausgabe · Rückgabe\")}</button>{/* K1-"]),   // Material : der Knopf « Ausgabe · Rückgabe » steht nicht mehr bei den Filtern, er ist der Reiter darüber
-  Object.freeze(["()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";}", "weekTags[0]||\"\""]),   // die Woche von heute zuerst gewählt, nicht die erste der Liste
-  Object.freeze(["||tt(\"ohne Art\")", ""]),   // Z3 : ein Abzug ohne Art heißt « ohne Art »
-  Object.freeze(["<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>", "tt(\"nicht berechenbar — Lohn fehlt\")"]),   // der Satz « nicht berechenbar » bricht um, die Spalte bleibt schmal
-]);
-/** Kraftstoff (d118abb4281, ordre du Chef du 25.12.) : la semaine choisie en haut vaut dans chaque onglet ; KraftstoffLeitstand.jsx la passe à ses parties, rien d'autre. */
-export const KOPFWOCHE_KF = Object.freeze([
-  Object.freeze(["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", ""]),
-  Object.freeze([" kopfWoche = null,", ""]),
-  Object.freeze(["const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n  ", ""]),
-  Object.freeze(["KraftstoffPostfach wochenFilter={wochenFilter} anfragen=", "KraftstoffPostfach anfragen="]),
-  Object.freeze(["LeitstandAnfragen wochenFilter={wochenFilter} lt=", "LeitstandAnfragen lt="]),
-  Object.freeze(["} wochenFilter={wochenFilter} onLexoffice=", "} onLexoffice="]),
-  Object.freeze(["{drole} wochenFilter={wochenFilter} ", "{drole} "]),
-  Object.freeze(["<LeitstandZuordnung wochenFilter={wochenFilter} lt", "<LeitstandZuordnung lt"]),
-  Object.freeze(["<Wochenprognose kopf={kopf} lt", "<Wochenprognose lt"]),
-  Object.freeze(["VerbrauchWoche kopf={kopf} lt=", "VerbrauchWoche lt="]),
-  Object.freeze(["} kopf={kopf", ""]),
-  Object.freeze(["} wochenFilter={wochenFilter} drole=", "} drole="]),
-  Object.freeze(["<LeitstandBericht kopf={kopf} lt", "<LeitstandBericht lt"]),
-]);
-const ZUG48 = Object.freeze({ "src/legacy/App.jsx": ZUG48_APP, "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": KOPFWOCHE_KF });
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
-  for (const [neu, alt] of ZUG48[pfad] || []) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // le train 48 d'abord
   if (/components\/AssistentFrageSpaet\.jsx$/.test(pfad)) for (const [neu, alt] of WILY_FUSS) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);

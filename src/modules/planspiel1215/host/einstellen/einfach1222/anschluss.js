@@ -7,7 +7,7 @@
 // ============================================================
 
 export const EXTRA_MS = 5 * 60 * 1000;
-const EXTRA = ["traeger", "profilziel", "stufe5", "pult", "dossier"];
+const EXTRA = ["traeger", "profilziel", "stufe5", "schwellen", "pult", "dossier"];
 const gelesen = (q) => Object.fromEntries(Object.entries(q || {}).filter(([, v]) => v != null));
 
 /** `R` : le module du catalogue ; `neuLaden(quellen)` : la ville reprend ces lectures ; `geaendert()` : redessiner. */
@@ -37,7 +37,7 @@ export function portenBauen(app, R, { neuLaden = null, geaendert = () => {}, jet
       if (laedt || !app._q || (extraAm && jetzt() - extraAm < EXTRA_MS)) return laedt || Promise.resolve();
       const da = gelesen(app._q);
       laedt = R.reglerLesen({ ...kontext(), quellen: { ...da }, nur: EXTRA })
-        .then((q) => { extra = { ...extra, ...Object.fromEntries([...EXTRA, "bekannt", "stufe5An", "bedingungSollAn"].map((n) => [n, q[n]])) }; extraAm = jetzt(); }, () => { extraAm = jetzt(); })
+        .then((q) => { extra = { ...extra, ...Object.fromEntries([...EXTRA, "bekannt", "stufe5An", "schwellenAn", "bedingungSollAn"].map((n) => [n, q[n]])) }; extraAm = jetzt(); }, () => { extraAm = jetzt(); })
         .finally(() => { laedt = null; geaendert(); });
       return laedt;
     },

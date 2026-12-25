@@ -1,5 +1,4 @@
 import { MA_KNOEPFE_PAARE } from "../../modules/ma-design/__tests__/_ma1-1223-zeilen.js";
-import { KOPFWOCHE_KF } from "../c2-parcours-1222/_komplemente.js";
 // C4-GARDES (23.12.2026, c4/app-gardes-1223) — LISTE FERMÉE des lignes changées EXPRÈS par les lots de « app entière », dans des fichiers que des
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
 // mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
@@ -233,33 +232,8 @@ export const GEWOLLT = Object.freeze({
   ],
 });
 
-/** Train 48 (25.12.), des morceaux de ligne, retirés AVANT les lignes ci-dessus ; chacun seulement s'il est là exactement une fois, sinon l'écart reste rouge.
- *  Kraftstoff (d118abb4281, ordre du Chef) : la semaine du haut vaut dans chaque onglet ; Fuhrpark (9966d0f9fc2) : « ohne Kennzeichen », plus jamais « undefined ». */
-const ZUG48 = Object.freeze({
-  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": KOPFWOCHE_KF,
-  "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx": [
-    ["import KopfWocheZeile from \"./KopfWocheZeile.jsx\"; ", ""],
-    ["({ wochenFilter = null, lt,", "({ lt,"],
-    ["  // 25.12.2026 (Chef) : die Woche im Kopf ordnet die vier Listen ; die Zahlen in den Titeln zählen weiter alles.\n  const nurWoche = (liste, datum) => (wochenFilter ? wochenFilter.nur(liste, datum) : liste);\n  const zeigen = { faelle: nurWoche(faelle, (f) => anfrageZeitpunkt(f.anfrage)), differenzen: nurWoche(differenzen, (d) => anfrageZeitpunkt(d.anfrage)),\n    offene: nurWoche(offene, (r) => r.createdAt), erledigt: nurWoche(erledigt, (r) => r.erledigtAm || r.createdAt) };\n  const summe = (o) => o.faelle.length + o.differenzen.length + o.offene.length + o.erledigt.length;\n\n", ""],
-    ["      <KopfWocheZeile filter={wochenFilter} n={summe(zeigen)} von={summe({ faelle, differenzen, offene, erledigt })} />\n", ""],
-    ["{zeigen.faelle.map(", "{faelle.map("],
-    ["{zeigen.differenzen.map(", "{differenzen.map("],
-    ["{zeigen.offene.map(", "{offene.map("],
-    ["{zeigen.erledigt.map(", "{erledigt.map("],
-    // A4 (2bc0e14b788, 73a9b6eb849, 25.12.) : die Folge und die beste Lösung vor jeder Geste ; FolgenTor zeigt sie nur, es ändert keinen Betrag
-    ["import FolgenTor from \"../../zwillingFolgen/FolgenTor.jsx\"; import { folgeFuer } from \"../../zwillingFolgen/folge.js\";   // A4 25.12 : die Folge vor jeder Geste\n", ""],
-    [" folgen: folgeFuer(\"kf_fehlt\", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag }),", ""],
-    ["{darfRevidieren && <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_zurueck\", { a: { id: f.anfrage.id, maId: f.anfrage.maId, name: f.anfrage.name }, betrag: f.betrag })} />}", ""],
-    ["                <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_rueck\", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag })} />\n", ""],
-  ],
-  "src/modules/fuhrpark/components/FahrzeugAkte.jsx": [
-    ["${[f.kennzeichen || tt(\"ohne Kennzeichen\"), f.name].filter(Boolean).join(\" · \")}`}", "${f.kennzeichen}${f.name ? \" · \" + f.name : \"\"}`}"],
-  ],
-});
-
 /** Le fichier `pfad` (texte `txt`) sans les lignes voulues de la liste. Un fichier hors de la liste revient tel quel. */
 export function vorGewollt(pfad, txt) {
-  for (const [neu, alt] of ZUG48[pfad] || []) if (txt.split(neu).length === 2) txt = txt.replace(neu, () => alt);
   let s = "\n" + txt + "\n";
   for (const [neu, alt] of GEWOLLT[pfad] || []) {
     const n = "\n" + neu.join("\n") + "\n", x = s.split(n);

@@ -33,10 +33,14 @@ function Offen({ Host, profil, onZu }) {
 
 async function vorab(profil, Host, lebt) {
   const wer = window.storage.kontoId() || null; if (!wer) return;
+  const lesen = schalterAn("planspiel:vorlesen_1223") ? import("../host/vorlesen.js") : null;   // K7 25.12 : zugleich mit dem Rest geholt, nicht erst nach der Antwort
+  if (lesen) lesen.catch(() => {});
   const [{ vorabHolen, vorabGelesen }, { supabase }, { sitzungDa }] = await Promise.all([import("../host/vorab.js"), import("../../../supabase.js"), import("../host/buehne.js"), Host && Host.vorladen ? Host.vorladen() : null]);
   const da = sitzungDa(wer); if (!da) vorabHolen({ sb: supabase, wer, profil });   // cette session a déjà sa ville en mémoire : rien à demander
-  if (da || !schalterAn("planspiel:vorlesen_1223")) return;
-  const gelesen = await vorabGelesen(); if (lebt()) await (await import("../host/vorlesen.js")).vorlesen({ profil, gelesen });   // la lecture gardée a plus de cinq minutes : le moteur lit déjà
+  if (da || !lesen) return;
+  const gelesen = await vorabGelesen(); if (!lebt()) return;
+  const { vorlesen } = await lesen; if (!lebt()) return; await vorlesen({ profil, gelesen });   // la lecture gardée a plus de cinq minutes : le moteur lit déjà
+  if (lebt()) await (await import("../vorbereiten/stadtDateien.js")).dateienVorDemTippen(profil);   // K7 25.12 : les fichiers de la ville ensuite, jamais devant ses lectures
 }
 const REIHE = { marginBottom: "1rem" };
 export default function Direkt({ profil, Host }) {

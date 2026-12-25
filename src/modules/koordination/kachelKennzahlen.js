@@ -70,7 +70,7 @@ export function einsatzSchichtenWieKachel(week) {
  *  Gewinn du Statistiker, Betrag Kraftstoff) n'est pas lu ici : sa clé reste absente.
  *  `lt` Leitstand, `vw` Verwaltung, `fp` Fuhrpark, `mat` Material, `ub` Unbestätigt : les
  *  objets des hooks de la maison. */
-export function berichtKachelWelt({ week = null, lnState = null, mitarbeiter = null, data = null, lt = {}, vw = {}, fp = {}, mat = {}, ub = {}, jetzt = new Date() } = {}) {
+export function berichtKachelWelt({ week = null, lnState = null, dokumente = null, mitarbeiter = null, data = null, lt = {}, vw = {}, fp = {}, mat = {}, ub = {}, jetzt = new Date() } = {}) {
   const anfragen = lt.anfragen || [];
   const weeks = (data && Array.isArray(data.weeks)) ? data.weeks : null;
   const sd = (data && data.stammdaten) || null;
@@ -95,7 +95,7 @@ export function berichtKachelWelt({ week = null, lnState = null, mitarbeiter = n
       dokLaeuftAb: laeuftAbListe(vw.maDokumente, vw.dokumentTypen, ma, jetzt).length,
     },
     lohn: { mitarbeiter: ma.length || undefined },
-    lnb: week ? (() => { const b = mgmtBilanz(lnManagementListe(week, lnState || {}));
+    lnb: week ? (() => { const b = mgmtBilanz(lnManagementListe(week, lnState || {}, sd, dokumente, jetzt));
       return { offen: b.ohneLn, gesamt: b.gesamt, abgelehnt: b.abgelehnt }; })() : {},
     // Sans inventaire QR, `nachbestellen` voudrait les seuils de la direction : pas de chiffre.
     material: (!mat.laedt && weeks && (mat.inventar || []).length)

@@ -186,4 +186,4 @@ export function alleTuerenRegistrieren(domaene) {
   for (const { finden, ...g } of ALLE_TUEREN_GESTEN) { if (ABLAUF_DOMAENE[g.ablauf] !== domaene) continue; gesteRegistrieren(eigen(g)); ausloeserRegistrieren({ id: g.id, geste: g.id, domaene, ablauf: g.ablauf, schritt: g.schritt, finden }); }
 }
 /** Jeder Bereich trägt nach seinen eigenen Schritten auch diese ein, wenn der Schlüssel an ist. */
-export function alleTuerenNach(d) { if (wirkungKarteLesen(ALLE_TUEREN_SCHALTER)) alleTuerenRegistrieren(d); }
+export const mitAllenTueren = (bereiche) => Object.fromEntries(Object.entries(bereiche).map(([d, m]) => [d, Object.freeze({ ...m, registrieren() { m.registrieren(); if (wirkungKarteLesen(ALLE_TUEREN_SCHALTER)) alleTuerenRegistrieren(d); } })]));

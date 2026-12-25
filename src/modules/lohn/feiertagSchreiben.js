@@ -3,7 +3,7 @@
 //  Ajouter ou retirer un Feiertag change le Feiertagszuschlag du jour. « Zuschlagssätze », juste au-dessus dans le même
 //  écran, refuse déjà un mois clos et l'écrit ; cette liste ne posait pas la question. Rien n'est calculé ici.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { ABGELEHNT } from "./stammdatenRueckleser.js";
 import { monthLabel } from "../../lib/dates.js";
 import { feiertageJahr, feiertagListeRoh } from "../../lib/feiertagListe.js";
 import { sperrSicher, SPERRE_UNBEKANNT_TEXT } from "../../lib/sperrLesung.js";
@@ -29,5 +29,6 @@ export async function feiertagMonatZu(alt, neu, jahr) {
 export async function feiertagAenderungSchreiben({ alt, neu, jahr, setStammdaten }) {
   const zu = await feiertagMonatZu(alt, neu, jahr);
   if (zu) return zu;
-  return (await setStammdaten(neu)) === false ? tt(FEIERTAG_NICHT_GESPEICHERT) : "";
+  const r = await setStammdaten(neu); if (r === ABGELEHNT) return tt("Nichts geändert.");   // 25.12 : die Rückfrage wurde abgebrochen
+  return r === false ? tt(FEIERTAG_NICHT_GESPEICHERT) : "";
 }

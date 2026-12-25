@@ -25,7 +25,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
 import { nachtraegeFuerStreifen, nachtragPeriodeAn } from "../nachtragPeriode.js";   // T44 · 42 PN-18 : le bandeau suit la période, ÉTEINT
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit, anzeigeTag } from "../../../lib/dates.js";
-import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
+import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js"; import { kostenListe, istOffeneKosten } from "../offeneKosten1225.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
@@ -408,17 +408,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
   const darfKosten = darfSchreiben("kosten", drole, schreibRechte);
   const darf = darfKosten;
   // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
-  const baustellen = useMemo(
-    () => [...new Set(allEinsaetze(data).map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))]
-      .map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; })
-      .filter((b) => b.baustelle && b.baustelle !== "—"),
-    [data]
-  );
-  const liste = useMemo(() => kostenZuordnungListe({
-    kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
-    einstellungen: st.einstellungen, baustellen,
-  }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
-  const offen = liste.filter((x) => x.status === "vorschlag" && !x.nichtUmlegen);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
+  const liste = useMemo(() => kostenListe({ alleKosten: st.alleKosten, zuordnungen: st.zuordnungen, einstellungen: st.einstellungen }, allEinsaetze(data)), [st.alleKosten, st.zuordnungen, st.einstellungen, data]);   // R34 S3 : la même position que la Rentabilität ; Z1 25.12 : la même liste chez Smart et Wily
+  const offen = liste.filter(istOffeneKosten);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
   const erledigt = liste.filter((x) => x.status !== "vorschlag" || x.nichtUmlegen); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);

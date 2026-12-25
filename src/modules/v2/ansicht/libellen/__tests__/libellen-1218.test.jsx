@@ -1,7 +1,7 @@
 // ============================================================
 //  V2 · LIBELLÉS §10.2 (plan 1217, V2-TERRAIN LOT 3b) — modèle des six libellés, R53, R54 ; clé AUS = l'élément de l'hôte.
 // ============================================================
-import { SPERRE_1223, KOPFWOCHE_KF, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";
+import { SPERRE_1223, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
@@ -165,6 +165,6 @@ describe("3b-2 · les hôtes", () => {
       expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length + (DAZU[p] || 0));
       expect(s, p).toContain(marke);
     }
-    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(ohneReiterEmoji([...(p.endsWith("/KraftstoffLeitstand.jsx") ? KOPFWOCHE_KF : []), ...(SPERRE_1223[p] || []), ...(p.endsWith("/KraftstoffLeitstand.jsx") ? PARCOURS_KOMPLEMENTE[p] : [])].reduce((t, [neu, alt]) => t.replace(neu, () => alt), lies(p)), p), p).toBe(amBasis(p));   // SPERRE_1223 : liste fermée de C2-SPERRE ; KOPFWOCHE_KF : die Woche im Kopf (Chef, 25.12.), le plus récent d'abord
+    for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(ohneReiterEmoji([...(SPERRE_1223[p] || []), ...(p.endsWith("/KraftstoffLeitstand.jsx") ? PARCOURS_KOMPLEMENTE[p] : [])].reduce((t, [neu, alt]) => t.replace(neu, () => alt), lies(p)), p), p).toBe(amBasis(p));   // SPERRE_1223 : liste fermée de C2-SPERRE
   });
 });
