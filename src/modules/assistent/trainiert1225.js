@@ -77,8 +77,8 @@ const SICHER = (x) => (x.art === "auftrag" ? 0.8 : 0.7);
 export const NUR_LEER = { an: true };
 export const LATTE = { stattAntwort: [0.5, 0.3], stattKarte: [0.62, 0.3], knopf: 0.15 };
 /** S5 25.12, gemessen an 3880 freien Fragen mit Lösung, die das Modell nicht kannte. Versteht Wily nichts oder fragt er zurück : ab 0,42 liest das Modell 7 von 10 richtig ; öffnet er auf eine Frage eine Karte oder gibt er
- *  nur eine allgemeine Auskunft, hatte das Modell fast immer recht. Gegen eine andere echte Antwort bleibt es bei 0,7 ; ab 0,45 steht seine Lesart als Knopf darunter. */
-export const FRAGEN = { stattNichts: [0.42, 0.12], stattKarte: [0.45, 0.15], stattWissen: [0.55, 0.2], knopf: 0.45, frag: 0.14 };
+ *  nur eine allgemeine Auskunft, hatte das Modell fast immer recht. Gegen eine andere echte Antwort bleibt es bei 0,7 ; als Knopf unter einer Antwort steht sie ab 0,6 (Z0 25.12 : von 193 Knöpfen waren 42 gut, tiefer kämen nur mehr falsche). */
+export const FRAGEN = { stattNichts: [0.42, 0.12], stattKarte: [0.45, 0.15], stattWissen: [0.55, 0.2], knopf: 0.6, frag: 0.14 };
 const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
 /** Was die App nicht führt oder nicht tut, sagen die Regeln schon selbst (koo-f7, « unterwegs ») ; die Werkzeuge der Stadt öffnet « oeffnen ». */
 const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
@@ -113,7 +113,7 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     const nurBrief = !!zeichen && /^g:Nachricht an (?:das Büro|die Disposition)$/u.test(h) && !/schreib|sag|nachricht|büro|dispo|bescheid|richt|leitung/iu.test(t);   // App des Mitarbeiters : aus einem Satz, den keine Regel kannte, wurde nur ein Brief ans Büro
     const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h));
     const nurAuskunft = a.art === "frage" && karteDa && h !== "auftrag" && !nurBrief && bittet;   // Z0 25.12 : eine Auskunft nimmt der Karte einer Regel nie den Platz ; wer etwas zu tun gibt, behält sie
-    const steht = NUR_LEER.an && !!h && h !== "offen" && !nurBrief;
+    const steht = regelSicher || NUR_LEER.an && !!h && h !== "offen" && !nurBrief;
     const vor = a.sicher - (k[1] ? k[1].sicher : 0); if (!steht && (ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     const [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
     if (!steht && a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };

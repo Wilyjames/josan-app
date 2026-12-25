@@ -6,7 +6,7 @@ import { txt } from "../handelnBueroHilfe.js"; import { sachen } from "./fuhrWor
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?![\\p{L}])`, "iu"), gross = (s) => s.replace(/^\p{L}/u, (c) => c.toUpperCase());
 const DARF = ["kraftstoff", "chefin", "master"], TANK = /tank|sprit|kraftstoff|diesel|benzin|lexoffice|lexware|aufrechnung|einbehalt|fehlgeld|fehlende[ns]?\s+geld/iu;
 const FRAGE = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wann|wo|wohin|woher|wie|wieso|warum|weshalb|welche\p{L}*|ob|ist|sind|war|hat|haben|hatte|kann|können|darf|dürfen|muss|soll|gibt|gab|zeig\p{L}*|öffne\s+(?:die|den|das)?\s*(?:seite|liste|kraftstoff)|such\s+mir|liste\p{L}*|sag\s+mir|berechne|vergleich\p{L}*|summe)(?!\p{L})/iu;
-const LAGE = /verletz|blut(?:et|end)|krankenwagen|notarzt|\baufgabe\b|\bnachricht\b|\bbescheid\b|\bjeden\s+(?:tag|monat|montag|freitag)|leistungsnachweis|gehaltsabrechnung|\burlaub|krank/iu;
+const LAGE = /verletz|blut(?:et|end)|krankenwagen|notarzt|\baufgabe\b|\bnachricht\b|\bbescheid\b|\bjeden\s+(?:tag|monat|montag|freitag)|leistungsnachweis|gehaltsabrechnung|(?:^|\s)\p{L}{0,4}abrechnung(?!.*(?:tank|sprit|kraft|benzin|diesel))|^(?!.*(?:tankgeld|sprit|^einbehalt)).*einbehalt|geld\s+zurückhalten|zurückbleib|vom\s+geld\s+zurück|\burlaub|krank/iu;
 const BELEG = "(?:tank)?(?:beleg|quittung|bon|zettel)(?:e[ns]?|s|en)?", GELD = "(?:tank|sprit)?(?:geld|vorschuss)|spritvorschuss|tankgeld|spritgeld|vorschuss";
 const FALSCH = /(?:betrag|summe|datum|tag|liter|foto|bild)\s+(?:ist\s+|war\s+)?(?:falsch|passt\s+nicht|stimmt\s+nicht)|falsche[rs]?\s+(?:betrag|datum|tag|foto|summe)/iu;
 const MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";

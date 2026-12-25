@@ -40,12 +40,12 @@ async function neinLesen(o) {
 }
 
 /** Le Postfach de la semaine, calculé comme son écran (postfachLage.js#postfachRechnen). */
-async function postfach(o) {
+export async function postfach(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [st, dok, ps, zeiger, { postfachRechnen }, P] = await Promise.all([o.lesen.lnStand(), o.lesen.pjDokumente(), o.lesen.lnPostfach(), o.lesen.lnZeiger(), import("../../ln/postfachLage.js"), import("../../ln/postfach.js")]); if (!st || !dok || !ps) return { halt: NICHT };
   return { weeks, ps, P, zeiger, r: postfachRechnen({ dokumente: dok, lnState: st, weeks, stand: ps, zeiger }) };
 }
 async function ausnahmeLesen(o) {
-  const bsp = "Zum Beispiel: Für Hanau am 22.12. kommt kein Leistungsnachweis: Kunde hat abgesagt", X = await postfach(o); if (X.halt) return X; const s = kopfVon(o.satz), z = zeitIm(s, o.jetzt), grund = grundIm(o.satz); const schon = new Set((X.ps.ausnahmen || []).map((a) => a.sid));
+  const bsp = "Zum Beispiel: Für Hanau am 22.12. kommt kein Leistungsnachweis: Kunde hat abgesagt", X = await postfach(o); if (X.halt) return X; const s = kopfVon(o.satz), z = zeitIm(s, o.jetzt), grund = grundIm(o.satz); const schon = new Set((X.ps.ausnahmen || []).filter((a) => a && !a.zurueckgenommenAm).map((a) => a.sid));
   const l = (X.r.schichten || []).filter((x) => !x.storniert && teil(s, x.baustelle) && (!z || z.tage.includes(x.datum))), offen = l.filter((x) => !schon.has(x.sid)), zeilen = offen.slice(0, 7).map((x) => [x.baustelle, anzeigeTag(x.datum)]);
   if (!z || !l.length) return { halt: `${!z ? "Für welchen Tag oder welche Woche?" : "Dort steht an diesem Tag nichts im Plan."} ${bsp}`, zeilen }; if (!offen.length) return { halt: "Das ist schon so eingetragen." }; if (!grund) return grundWahl("Warum kommt keiner?", zeilen, bsp, GRUND.KEINER);
   return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Für diese Tage wird kein Leistungsnachweis mehr erwartet. Abgerechnet werden sie damit nicht."], schritt: { porte: LNP_TUER.AUSNAHME, args: { sids: offen.map((x) => x.sid), grund }, text: offen.length === 1 ? "Als Ausnahme eintragen" : `${offen.length} Tage als Ausnahme eintragen` } };
