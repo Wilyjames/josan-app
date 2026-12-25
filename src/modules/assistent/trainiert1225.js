@@ -80,6 +80,6 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     const R = (x) => x.ruf || x.satz, regel = gut.find((x) => x !== a && leser.gleich(x.id, h)); merke(a); merke(regel);
     const vor = a.sicher - (k[1] ? k[1].sicher : 0); if ((ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= SICHER(a) && vor >= 0.2) && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     //  Die Regel antwortet wirklich : Knöpfe erst ab 0,5 ; gibt sie den Satz nur weiter oder sagt sie nichts, schon ab der Frageschwelle. Höchstens drei.
-    if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? (leser.SCHWELLEN || {}).frag || 0.25 : 0.5)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= 0.12 && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 3).map(R) };
+    if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? (leser.SCHWELLEN || {}).frag || 0.25 : 0.5)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= 0.12 && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 3).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) };
   } catch { return null; }
 }
