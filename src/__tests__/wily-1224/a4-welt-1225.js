@@ -7,7 +7,7 @@ export const welt = { wissen: { r_unterkuenfte: U, r_projekte: PJ }, file: { unt
 /** Der ganze Weg eines Satzes wie im Schirm : lesen, umschreiben (bis dreimal), Karte. */
 export function karteVon(satz, drole, { bueroBefehl, unterwegs }) {
   const kontext = { drole, person: { name: "Eva Probe" } }, B = (s) => bueroBefehl(s, { welt, kontext, jetzt: JETZT }); let s = satz;
-  for (let i = 0; i < 3; i += 1) { const u = unterwegs(s, { welt, kontext, faden: [], ordre: (x) => !!B(x), karte: (x) => { const b = B(x); return b && b.buero ? b.buero.id : null; }, kennt: () => false, jetzt: JETZT }, i > 0); if (!u) break; if (!u.satz || u.satz.startsWith("⇢")) return "Antwort"; s = u.satz; }
+  for (let i = 0; i < 3; i += 1) { const u = unterwegs(s, { welt, kontext, faden: [], ordre: (x) => !!B(x), karte: (x) => { const b = B(x); return b && b.buero ? b.buero.id : null; }, kennt: () => false, jetzt: JETZT }, i > 0); if (!u) break; if (/^⇢g:/u.test(u.satz || "")) return u.satz.slice(3).split(" ")[0]; if (!u.satz || u.satz.startsWith("⇢")) return "Antwort"; s = u.satz; }
   const b = B(s); return b && b.buero ? b.buero.id : "nichts";
 }
 export const saetze = (bereich) => { const l = new Map(); for (const z of fs.readFileSync(new URL("./a4-saetze-1225.tsv", import.meta.url), "utf8").split("\n")) { const [c, r, q] = z.split("\t"); if (!q || c.startsWith("#") || !bereich.test(c)) continue; if (!l.has(c)) l.set(c, []); l.get(c).push([r, q]); } return [...l]; };

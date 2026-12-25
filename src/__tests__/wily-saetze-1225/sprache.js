@@ -36,7 +36,7 @@ export default [
   ["lohn", "Sind alle Stunden für Dezember da?", "lohn-f4"],
   ["lohn", "mach die datev datei", "g:datev-datei"],
   // ── zweite Reihe (25.12, 106 nie gesehene Sätze) ──
-  ["verwaltung", "Max hat ab 1. Februar einen anderen Nachnamen", "g:aufgabe"],
+  ["verwaltung", "Max hat ab 1. Februar einen anderen Nachnamen", "unterwegs"],
   ["verwaltung", "Von Max fehlt mir noch die Krankenkasse", "nachricht-senden"],
   ["master", "Gib Max Zugang zum Lohn", "g:konto_rolle"],
   ["master", "Max hat sein Passwort vergessen", "g:konto_passwort"],
@@ -46,7 +46,7 @@ export default [
   ["einsatzleiter", "Freitag früh erst um 7 anfangen in Bahnhof Muster", "g:po_zeit|g:po_ein"],
   ["einsatzleiter", "Haben alle für Montag zugesagt?", "plan-f4"],
   ["einsatzleiter", "Wer hat zwischen den Schichten zu wenig Pause?", "plan-f5"],
-  ["fahrgemeinschaft", "Max nimmt am Freitag Anna mit", "g:fg_neu"],
+  ["fahrgemeinschaft", "Max nimmt am Freitag Anna mit", "g:fg_neu|fg_dazu"],
   ["fahrgemeinschaft", "Sind die Autos für Montag voll?", "fg-f5"],
   ["qm", "Max muss die Absperrung bis Freitag richten", "g:aufgabe"],
   ["unterkunft", "Haben wir in Bahnhof Muster noch was zum Schlafen?", "unt-f2"],

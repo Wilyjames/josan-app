@@ -286,6 +286,9 @@ export function freieFrage(text, woerter = null, drole = null, nurVor = false) {
   if (z.satz) return z.satz;
   return `⇢${z.id} ${z.dazu ? `${z.dazu} ` : ""}${z.statt ? t.replace(z.statt[0], z.statt[1]).replace(/\s+/g, " ").trim() : t}`;
 }
+/** S1 25.12 : eine genaue Zeile der Module (« zuerst ») liest den Satz schon. */
+const GENAU = MODUL_ZEILEN.filter((z) => z[3] && z[3].zuerst).map(zeile);
+export const genaueZeile = (text, woerter = null, drole = null) => { const f = zeichen(String(text || "").trim(), woerter); return GENAU.some((x) => (!x.nur || x.nur.includes(drole)) && passt(x, f)); };
 const ROH = new Map();
 /** Der Satz der Person zu « ⇢Frage Satz » : die Leser prüfen darin Fürwörter und Reihenfolge ; ohne ihn lasen sie den Namen der Frage mit. */
 export const rohVon = (t) => ROH.get(t) || t;
