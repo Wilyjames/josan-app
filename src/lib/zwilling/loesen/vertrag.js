@@ -17,8 +17,8 @@
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
-//    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
-//    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
+//    passt(ding, wer, dinge)   facultatif : cette solution vaut-elle pour cette chose (pour ce profil, parmi ces choses) ? (« pruefen » : anfrage:… ou ln:…)
+//    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen, auch }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
 //                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }

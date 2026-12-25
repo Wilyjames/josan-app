@@ -2965,6 +2965,7 @@ const _materialRepositoryRoh = {
   // la liste BEKANNT ; la déplacer d'un rang ferait passer la dette d'un nom
   // à l'autre sans qu'aucune écriture n'ait changé.
   async rueckgabeNeuEntscheiden(a) { return kv.rueckgabeNeuEntscheiden(a); },
+  async rueckgabeAblehnungZurueck(a) { return kv.rueckgabeAblehnungZurueck(a); },
   // 04.09.2026, constructeur B — les quatre portes de l'ARGENT (liste B) :
   // la Menge gravée, la réception signée, le Storno sans retour, et les deux
   // types NOMMÉS de la perte. Placées ICI, avant `rueckgabeEntscheiden` : le

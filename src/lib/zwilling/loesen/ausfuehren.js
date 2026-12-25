@@ -19,11 +19,13 @@ const txt = (v) => String(v ?? "").trim();
 /** Qui appuie : la session, jamais la page. */
 export function werJetzt(jetzt = new Date()) { const a = verlaufAkteur() || {}; return { drole: a.drole || null, name: txt(a.name || a.akteur), id: a.id || a.userId || null, schreibRechte: schreibRechteAktuell(), jetzt }; }
 
-const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), txt(g) || "Nicht geändert."]);
+/** « 2 Urlaubstag(e) gezählt » : die Sätze der Schirme tragen beide Formen, der Knopf kennt die Zahl. */
+export const ohneKlammer = (t) => txt(t).replace(/(\d+)( (?:[^\s\d()]+ )?[^\s\d()]+)\((e|en|n|s|er)\)/gu, (_g, n, w, e) => `${n}${w}${n === "1" ? "" : e}`);
+const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), ohneKlammer(g) || "Nicht geändert."]);
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: ohneKlammer(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 async function rufen(name, args, wer, dinge, merken = (r) => r) {
@@ -63,7 +65,7 @@ export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
 }
 /** Welche Knöpfe hier nichts ausrichten könnten (LOESUNG.kann, oder eine leere Auswahl). Liest nur. → geht(loesung, ding, zeile) oder null: nichts fällt weg. Was nicht gelesen ist, bleibt stehen. */
 export async function machbarLesen({ ursache, dinge: roh, wer = werJetzt() }) {
-  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return null; const t = await tueren(), nein = new Set(), leer = new Set(), arg = (l) => ({ dinge: ids(l), namen: Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name])) });
+  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return null; const t = await tueren(), nein = new Set(), leer = new Set(), arg = (l) => ({ dinge: ids(l), namen: Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name])), auch: Object.fromEntries(l.filter((d) => d.auch).map((d) => [d.id, d.auch])) });
   const L = new Map(); for (const x of loesungenFuer(ursache, dinge, wer)) L.set(x.loesung.id, x); for (const d of dinge) for (const x of loesungenFuer(ursache, [d], wer, { zeile: true })) { const y = L.get(x.loesung.id); if (!y) L.set(x.loesung.id, { ...x, nurZeile: true }); else if (y.nurZeile) y.dinge = [...y.dinge, ...x.dinge]; }
   const lese = async (n, l) => { if (typeof t[n] !== "function") return null; try { return await t[n](arg(l), wer); } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); return null; } };
   await Promise.all([...L.values()].map(async ({ loesung: l, dinge: d, nurZeile }) => {
