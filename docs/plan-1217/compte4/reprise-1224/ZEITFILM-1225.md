@@ -96,3 +96,18 @@ Les nœuds `<g>` d'une figure sont posés une fois et restent.
 4. **En « Jetzt », le geste joue quand il arrive** : une écriture dans n'importe quel module, sur n'importe quel appareil, devient dans la ville l'animation de CE geste, au bon endroit, en moins de 2 s, et reste dans le film quand on recule.
 5. **Toucher une figure dit la vérité** : quoi, qui, quand, avant → après, d'où vient l'information, « Öffnen ».
 6. **Preuve** : un essai compte les mouvements à l'écran et les données : chaque mouvement a sa source, chaque écriture jouable a son mouvement. Un mouvement sans source rend l'essai rouge. Tableau : geste de l'app × animation × source, avec ceux qui manquent.
+
+## Mesure de l'app montée, 25.12., 21:15 (LOTS-VILLE, `scripts/zwilling-loest-1224/film.mjs --min 5`, page 19fb35e0c8f, app c82a37e1581)
+Rien d'autre d'important sur la machine, sauf une lecture git pendant la première ligne. 5 minutes par ligne, avec fenêtres, maisons, moteur et deux nouvelles données. « Avant » = première version du film.
+
+| Écran | Mode | Figures (leur propre fil) | Leur plus longue image | Page | Page avant | Plus longue image de la page | Avant |
+|---|---|---|---|---|---|---|---|
+| 1440 | Jetzt | 56,7/s | 50 ms | 54,4/s | 58,0/s | 345 ms | 220 ms |
+| 1440 | Wiedergabe | 55,1/s | 49 ms | 52,2/s | 55,2/s | 570 ms | 304 ms |
+| 390, processeur ÷ 4 | Jetzt | 52,9/s | 175 ms | 50,1/s | 55,4/s | 948 ms | 397 ms |
+| 390, processeur ÷ 4 | Wiedergabe | 58,6/s | 169 ms | 43,8/s | 54,5/s | 517 ms | 415 ms |
+
+- Bien : les figures continuent pendant que la page calcule ; à 1440 leur plus longue image est sous 50 ms.
+- Pas encore : la cible de 60 images à 1440 n'est pas tenue tout à fait ; au téléphone une figure peut attendre 0,17 s ; la page elle-même est plus lente qu'avant, surtout à l'arrivée de nouvelles données (0,3 à 0,9 s).
+- « Jetzt » : aucune figure ne se déplace pendant presque toute la mesure. C'est attendu dans la base d'essai (soir du 25.12., personne en route) : le film ne montre que des faits. Wiedergabe : 5 à 7 % du temps sans mouvement, surtout pendant qu'une maison est ouverte.
+- Essais courts, seuls : test-77-zeitfilm 24/24, test-90 14/14, test-91 22/22, à 1440 et 390.
