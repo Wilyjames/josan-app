@@ -39,7 +39,7 @@ function tagesLage(x) {
   const zeilen = [...[...orte].map(([k, o]) => ({ text: `${k}: ${zahlWort(o.leute.size, "Person", "Personen")}${o.zeit.size ? `, ${[...o.zeit].sort().join(" und ")}` : ""}${!tage && o.wer.size ? `: ${[...o.wer].join(", ")}` : ""}`, ziel: PLAN })),
     ...offen.map((p) => ({ text: `Offen: ${tage ? `${tagWort(p.iso)}, ` : ""}${p.baustelle || "ohne Baustelle"}, ${offenWort(p)}`, ziel: PLAN })),
     ...namen.map((name) => ({ text: `Abwesend: ${name}${imPlan(name) ? ", steht trotzdem im Plan" : ""}`, ziel: { view: "abwesenheiten" } })),
-    ...geb.map((g) => ({ text: `Geburtstag: ${g.n}${tage ? `, ${tagWort(g.iso)}` : ""}`, ziel: { view: "stammdaten" } })),
+    ...geb.map((g) => ({ text: `Geburtstag: ${g.n}${tage ? `, ${tagWort(g.iso)}` : ""}`, ziel: { view: "stamm" } })),
     ...wagen.map((v) => ({ text: `TÜV läuft ab: ${txt(v.name) || txt(v.kennzeichen)}${tage ? `, ${datum(txt(v.tuevBis).slice(0, 10))}` : ""}`, ziel: { view: "fzwartung" } }))];
   return satz(kopf, zeilen, { ziel: PLAN, max: 30, grenze: `${gelesen ? "" : "Nicht gelesen: Abwesenheiten. "}Frag „Ist ${z.von === z.bis ? "an dem Tag" : "dann"} alles bereit?“ für Zusagen, Ruhezeit und Material.` });
 }
