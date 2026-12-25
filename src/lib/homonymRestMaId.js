@@ -10,7 +10,7 @@
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
 import { clean } from "./format.js";
-import { allEinsaetze, nextShifts, schichtenVonQuelleSetzen } from "./woche.js";
+import { allEinsaetzeGemerkt as allEinsaetze, nextShifts, schichtenVonQuelleSetzen } from "./woche.js";
 import { istMeineSchicht } from "../modules/einsatzsteuerung/meineSchicht.js";
 import { istSakra, traegtLn } from "../modules/ln/logic.js";
 import { nurIchAn, eigeneEinsaetze } from "../modules/maHeute/nurIch1219.js";   // I157c (19.12) : ma:sicht_nur_ich_1219, AUS = rien

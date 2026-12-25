@@ -11,3 +11,8 @@
 .maapp .mx-loes-t.ok{color:var(--st-ok)}
 .maapp .mx-loes-t.nein{color:var(--st-gefahr)}
 @media (max-width:374px){.maapp .mx-loes-f>.mx-btn{padding:0 12px}}
+/* 25.12 — « Rückgängig » à côté de ce qui est fait : un mot, 44 px à toucher, jamais plus fort que la suite. */
+.maapp .mx-loes-g{flex:1 1 0;min-width:0}
+.maapp .mx-loes-z{flex:none;margin-left:auto;min-height:44px;padding:0 4px;border:0;background:none;color:var(--mx-gold-tief);font-family:inherit;font-weight:600;font-size:var(--mx-fs-md);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.maapp .mx-loes-z[disabled]{opacity:.6;text-decoration:none}
+.maapp .mx-loes-z+.mx-loes-t{padding-left:0}

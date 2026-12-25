@@ -5,6 +5,7 @@ import { tt } from "../../i18n.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dienstVon } from "../../lib/zwilling/loesen/vertrag.js";
 import { dossierDarf, dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
+import { stelleMerken, stelleVon } from "../../lib/zwilling/rueckStelle1225.js";
 import { problemDossier } from "../../lib/zwilling/problemDossier1225.js";
 import { dossierAn } from "../../modules/planspielFassung/direkt/dossierSchalter.js";
 import { stadtOeffnen } from "../../modules/planspielFassung/josan/oeffnen.js";
@@ -18,9 +19,9 @@ const TUER = { oeffnen: stadtOeffnen, zeigen: stadtFuer, an: dossierAn, wer: wer
 export default function ImZwilling({ loesen, titel = "", ort = "", zurueck = null, zuerst = null, tuer = TUER, klasse = "zn-knopf" }) {
   const [laeuft, setLaeuft] = useState(false), [nein, setNein] = useState(false), wer = tuer.wer();
   if (!loesen || !tuer.an() || !wer.drole || !tuer.zeigen(wer.drole) || !dossierDarf({ art: loesen.ursache, dinge: loesen.dinge }, wer)) return null;
-  const auf = async () => {
-    if (laeuft) return; setLaeuft(true); setNein(false); let gut = false;
-    try { const d = await tuer.bauen({ ...loesen, titel, ort, zurueck }, { wer }); const da = d ? dossierMerken(d, wer) : null; gut = !!da; if (gut && zuerst) zuerst(); gut = gut && (tuer.oeffnen({ dossier: d.machbar ? { ...da, machbar: d.machbar } : da }) || tuer.oeffnen({ haus: HAUS[dienstVon(loesen.ursache, loesen.dinge)] || "wochenplan" })); } catch (e) { console.warn("[dossier]", e && e.message); }
+  const auf = async (e) => {
+    if (laeuft) return; const stelle = stelleVon(e && e.currentTarget); setLaeuft(true); setNein(false); let gut = false;
+    try { const d = await tuer.bauen({ ...loesen, titel, ort, zurueck }, { wer }); const da = d ? dossierMerken(d, wer) : null; gut = !!da; if (gut) stelleMerken(stelle); if (gut && zuerst) zuerst(); gut = gut && (tuer.oeffnen({ dossier: d.machbar ? { ...da, machbar: d.machbar } : da }) || tuer.oeffnen({ haus: HAUS[dienstVon(loesen.ursache, loesen.dinge)] || "wochenplan" })); } catch (e) { console.warn("[dossier]", e && e.message); }
     if (!gut) setNein(true); setLaeuft(false);
   };
   return <><button type="button" className={klasse} data-dossier="ansehen" disabled={laeuft} aria-busy={laeuft || undefined} onClick={auf}>{tt("Im Zwilling ansehen")}</button>{nein ? <p className="loes-w nein" role="status">{tt("Der Zwilling ließ sich gerade nicht öffnen.")}</p> : null}</>;
