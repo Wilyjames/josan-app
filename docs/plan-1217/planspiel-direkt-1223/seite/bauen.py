@@ -1,4 +1,4 @@
-import base64,json,zlib,sys,os,glob,hashlib,datetime
+import re,base64,json,zlib,sys,os,glob,hashlib,datetime
 from name import setzen,LESEN   # der Name auf dem Bildschirm steht an EINEM Ort: name.py
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 r=lambda f:open(D+f,encoding='utf-8').read()
@@ -43,9 +43,12 @@ const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x=
  "leute();$('laden').remove();"+LUFT+"profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;'+FERTIG,'})();'])
 kq='\n'.join(r(f) for f in KERNQ)
 js=js.replace('/*KERN-KENNT-VORLIEBEN*/true','true' if 'vorlieben' in kq else 'false') # kennt der Rechner sie nicht, zeigt die Seite sie nicht an: Ein Feld ohne Wirkung hilft niemandem
+# Eine Schrift und ein Maß für App und Stadt (MAQUETTE, public/fonts/josan-1.css, Lizenz josan-OFL.txt): Die Schrift steckt in der Seite, darum fällt ihr @font-face hier weg
+JO=re.sub(r'/\*.*?\*/|@font-face\{[^}]*\}','',r('josan-1.css'),flags=re.S).strip()+'\n'
 h=f'''<!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JOSAN Planspiel</title>
-<style>@font-face{{font-family:Inter;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{b('inter-latin.woff2')}) format('woff2')}}
+<html lang="de" data-jo="stadt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JOSAN Planspiel</title>
+<style>@font-face{{font-family:Inter;font-weight:100 900;font-display:swap;size-adjust:102%;src:url(data:font/woff2;base64,{b('josan-1.woff2')}) format('woff2')}}
+{JO}
 #laden{{position:fixed;inset:0;display:grid;place-items:center;background:#07121d;color:#b4c8d8;z-index:99;font-size:15px;padding:30px;text-align:center}}#laden{{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:14px;color:#a9bccb}}#laden::before{{content:'JOSAN';color:#ffcf80;font-size:20px;font-weight:600;letter-spacing:.2em;text-indent:.2em}}#laden.baut::after{{content:'';width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#61ebc5,transparent) 0 0/90px 2px no-repeat #ffffff14;animation:baut 1.4s ease-in-out infinite}}@keyframes baut{{from{{background-position:-90px 0}}to{{background-position:270px 0}}}}@media(prefers-reduced-motion:reduce){{#laden.baut::after{{animation:none;background-position:45px 0}}}}
 {r('alt-beispiel/stil.css')}{r('stil-neu.css')}{CSS}</style></head><body><div id="laden" class="baut">Die Stadt wird aufgebaut …</div><div id="rahmen">
 <div id="leiste" role="navigation" aria-label="Menü der App"></div>

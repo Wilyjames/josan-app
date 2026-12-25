@@ -1,53 +1,53 @@
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
-html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:18px;box-shadow:0 32px 80px -32px #000}
+html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}
-html.dos #fenster:has(>.zf) .fkopf h2{min-width:0;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-html.dos #fenster .fkopf h2 em{margin-left:6px;font-style:normal;font-weight:400;color:var(--txt3)}
-html.dos #fenster .zueber{display:block;margin-bottom:4px;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--txt3)}
-html.dos #fenster .zf :is(p.zsatz,p.stauh){margin:var(--a2) 0 0;font-size:14px;line-height:20px;font-weight:400;color:var(--txt2)}
+html.dos #fenster:has(>.zf) .fkopf h2{min-width:0;font-size:var(--jo-28);line-height:36px;font-weight:var(--jo-fest);letter-spacing:var(--jo-eng);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+html.dos #fenster .fkopf h2 em{margin-left:6px;font-style:normal;font-weight:var(--jo-ruhig);color:var(--txt3)}
+html.dos #fenster .zueber{display:block;margin-bottom:4px;font-size:var(--jo-12);line-height:18px;font-weight:var(--jo-fest);letter-spacing:0;color:var(--txt3)}
+html.dos #fenster .zf :is(p.zsatz,p.stauh){margin:var(--a2) 0 0;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig);color:var(--txt2)}
 /* der volle Knopf und „Mehr“ */
 html.dos #fenster .zf .loes{margin:var(--a5) 0 0;gap:var(--a3)}
 html.dos #fenster .zf .loes-haupt{align-items:center}
-html.dos .loes .loes-mehr{flex:0 0 auto;padding:0 var(--a3);font-weight:500}
+html.dos .loes .loes-mehr{flex:0 0 auto;padding:0 var(--a3);font-weight:var(--jo-fest)}
 html.dos #fenster .zf .loes-mehr[aria-expanded=true]{flex:1 1 40%;justify-content:flex-start}   /* was aufgeht, steht in seiner eigenen Reihe */
-html.dos #fenster .zf :is(.loes-ja,.loes-weg,.loes-z){min-height:40px;border-radius:10px;font-size:14px;font-weight:500}
+html.dos #fenster .zf :is(.loes-ja,.loes-weg,.loes-z){min-height:40px;border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest)}
 html.dos #fenster .zf .loes-ja{padding:0 20px}
 html.dos #fenster .zf .loes:not(.fertig)>.loes-haupt>.loes-weg{background:var(--hauch);box-shadow:none}
-html.dos #fenster .zf .loes-w{font-size:12px;line-height:18px;color:var(--txt3)}html.dos #fenster .zf .loes-w.nein{color:#ffb3a6}
+html.dos #fenster .zf .loes-w{font-size:var(--jo-12);line-height:18px;color:var(--txt3)}html.dos #fenster .zf .loes-w.nein{color:#ffb3a6}
 /* die Zeilen: die Sache, darunter klein wo und wann, rechts eine Geste gleicher Breite */
 html.dos #fenster .zf .liste{margin:var(--a5) 0 0;gap:0}
 html.dos #fenster .zf .stauo .liste{margin-top:var(--a4)}
 html.dos #fenster .zf .zz{min-height:60px;padding:8px 0;border:0;background:none;box-shadow:none}
 html.dos #fenster .zf .zz>.sym,html.dos #fenster .zf .zz>:first-child:not(strong){display:none}
-html.dos #fenster .zf .zz strong{overflow:hidden;font-size:17px;line-height:24px;font-weight:500;white-space:nowrap;text-overflow:ellipsis;-webkit-hyphens:none;hyphens:none}
-html.dos #fenster .zf .zz small{overflow:hidden;margin-top:2px;font-size:14px;line-height:20px;font-weight:400;color:var(--txt2);white-space:nowrap;text-overflow:ellipsis}
-html.dos #fenster .zf .zz .st{font-size:14px;font-weight:400;color:var(--txt3)}
+html.dos #fenster .zf .zz strong{overflow:hidden;font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest);white-space:nowrap;text-overflow:ellipsis;-webkit-hyphens:none;hyphens:none}
+html.dos #fenster .zf .zz small{overflow:hidden;margin-top:2px;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig);color:var(--txt2);white-space:nowrap;text-overflow:ellipsis}
+html.dos #fenster .zf .zz .st{font-size:var(--jo-14);font-weight:var(--jo-ruhig);color:var(--txt3)}
 html.dos #fenster .zf .zz .ico{width:16px;height:16px;color:var(--txt3);opacity:.7}
 html.dos #fenster .zf .zz:hover strong{color:#fff}html.dos #fenster .zf .zz:hover .ico{opacity:1}
 html.dos #fenster .zf .loes-r .loes-z{width:136px;padding:0 var(--a2);background:var(--hauch);box-shadow:none}
 html.dos #fenster .zf .loes-r .loes-z:hover{background:var(--p3)}
 html.dos #fenster .zf .zviele .ico{transition:rotate .16s}html.dos #fenster .zf .zviele[aria-expanded=true] .ico{rotate:90deg}
-html.dos #fenster .zf .zviele .staumal{font-weight:500;color:var(--txt2)}
-html.dos #fenster .zf .zin{padding-left:var(--a4)}html.dos #fenster .zf .zin strong{font-size:14px;line-height:20px;font-weight:400}
+html.dos #fenster .zf .zviele .staumal{font-weight:var(--jo-fest);color:var(--txt2)}
+html.dos #fenster .zf .zin{padding-left:var(--a4)}html.dos #fenster .zf .zin strong{font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig)}
 /* mehrere Ursachen */
 html.dos #fenster .zf .staul{gap:var(--a5);margin-top:var(--a5)}
-html.dos #fenster .zf .stauk{display:flex;gap:6px;min-height:0;margin:0 0 var(--a1);font-size:12px}
-html.dos #fenster .zf .stauk :is(b,span){font-size:12px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--txt3)}html.dos #fenster .zf .stauk small{display:none}
-html.dos #fenster .zf .staur{min-height:48px;padding:8px 0;border:0;font-size:17px;line-height:24px;font-weight:500}
-html.dos #fenster .zf .staur b{font-size:14px;font-weight:500;color:var(--txt2)}
+html.dos #fenster .zf .stauk{display:flex;gap:6px;min-height:0;margin:0 0 var(--a1);font-size:var(--jo-12)}
+html.dos #fenster .zf .stauk :is(b,span){font-size:var(--jo-12);line-height:18px;font-weight:var(--jo-fest);letter-spacing:0;color:var(--txt3)}html.dos #fenster .zf .stauk small{display:none}
+html.dos #fenster .zf .staur{min-height:48px;padding:8px 0;border:0;font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest)}
+html.dos #fenster .zf .staur b{font-size:var(--jo-14);font-weight:var(--jo-fest);color:var(--txt2)}
 html.dos #fenster .zf .staur:hover{background:none}html.dos #fenster .zf .staur:hover span{color:#fff}
 html.dos #fenster .zf .staur.auf{background:none;box-shadow:none}
 html.dos #fenster .zf .stauo{padding:0 0 var(--a4)}html.dos #fenster .zf .stauo>.stauh{margin:0}html.dos #fenster .zf .stauo .loes{margin-top:var(--a4)}
-html.dos #fenster .zf .stauo .zz strong{font-size:14px;line-height:20px}
-html.dos #fenster .zf .blaett{margin-top:var(--a4);font-size:12px;color:var(--txt3)}
+html.dos #fenster .zf .stauo .zz strong{font-size:var(--jo-14);line-height:20px}
+html.dos #fenster .zf .blaett{margin-top:var(--a4);font-size:var(--jo-12);color:var(--txt3)}
 /* Wege aus dem Fenster: Worte */
 html.dos #fenster#fenster>.zwege{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 var(--a5);margin:var(--a4) 0 0!important;padding:0!important}
-html.dos #fenster#fenster>.zwege>button{flex:0 0 auto;width:auto;min-width:0;max-width:none;min-height:40px;margin:0;padding:0!important;border:0;background:none;box-shadow:none;font-size:14px;font-weight:500;color:var(--txt2)}
+html.dos #fenster#fenster>.zwege>button{flex:0 0 auto;width:auto;min-width:0;max-width:none;min-height:40px;margin:0;padding:0!important;border:0;background:none;box-shadow:none;font-size:var(--jo-14);font-weight:var(--jo-fest);color:var(--txt2)}
 html.dos #fenster#fenster>.zwege>button:hover{color:var(--txt)}html.dos #fenster#fenster>.zwege .ico{width:14px;height:14px;color:currentColor}
 @media(max-width:740px){
 html.dos #fenster:has(>.zf){width:100%;padding:var(--a5) var(--a4) max(16px,env(safe-area-inset-bottom))}
-html.dos #fenster:has(>.zf) .fkopf h2{font-size:24px;line-height:32px}
-html.dos #fenster .zf :is(.zz,.staur) strong,html.dos #fenster .zf .staur,html.dos #fenster .zf .zz strong{font-size:16px}
+html.dos #fenster:has(>.zf) .fkopf h2{font-size:var(--jo-28);line-height:32px}
+html.dos #fenster .zf :is(.zz,.staur) strong,html.dos #fenster .zf .staur,html.dos #fenster .zf .zz strong{font-size:var(--jo-17)}
 html.dos #fenster .zf :is(.loes-ja,.loes-weg,.loes-z,.loes-mehr),html.dos #fenster#fenster>.zwege>button{min-height:44px}
 html.dos #fenster .zf .loes-ja{flex:1 1 auto}
 html.dos #fenster .zf .loes-r>.loes-p:not(:empty){padding:0 0 var(--a3) 0}
