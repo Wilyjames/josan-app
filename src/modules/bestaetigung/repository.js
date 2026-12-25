@@ -793,6 +793,14 @@ const _rueckRepositoryRoh = {
     }
     return (namen || []).length;
   },
+  /** 25.12.2026 — un rappel repris (« Rückgängig » du Zwilling) : son cran, et lui seul (`ts` = l'heure de ce geste), sort du compteur ; sinon la personne reste « gerade erinnert » et monte d'un cran
+   *  vers le Teamleiter pour un message qu'elle n'a plus. Rend le nombre de personnes. */
+  async erinnerungZurueck(tag, namen, ts) {
+    const neu = { ...((await sGet(ERINNER_KEY, {})) || {}) }, raus = [];
+    for (const n of namen || []) { const k = wKey(tag, n), da = neu[k] || []; if (!da.includes(ts)) continue; const rest = da.filter((x) => x !== ts); if (rest.length) neu[k] = rest; else delete neu[k]; raus.push(n); }
+    if (raus.length) { await sSet(ERINNER_KEY, neu); await spure({ aktion: "bestaetigung_erinnert_zurueck", ref: { tag }, details: { namen: raus, anzahl: raus.length, erinnert_am: ts } }); }
+    return raus.length;
+  },
 
   /** 12.10.2026 — Proprietaire : « le chemin retour doit pouvoir se faire ».
    *  Reprend une décision validée : chaque Schicht qu'elle a écrite retrouve

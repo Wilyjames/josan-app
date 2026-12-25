@@ -4,6 +4,7 @@ import { fragenStellen } from "../index.js";
 import { setBestaetigungsTor, weekEinsaetze, geplanteSchicht } from "../../../../woche.js";
 import { wocheLuecken } from "../../../../schichtVollstaendig.js";
 import { welt } from "./welt.js";
+import { personenLageMelden } from "../../../../../modules/abwesenheit/trittAn1224.js";
 import { abwesenheitsListe, heuteAbwesend } from "../../../../../modules/abwesenheit/logic.js";
 
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
@@ -26,6 +27,11 @@ describe("S1-FRAGEN · Planung", () => {
     expect(a.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 10 Schichten sind noch nicht bestätigt (2 Personen), davon 6 ab heute.");
     expect(b.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 9 Schichten sind noch nicht bestätigt (2 Personen), davon 6 ab heute, dazu 1 abgelehnt.");
     expect(a.zeilen[0].text).toContain("16.12.2026"); expect(text(b)).toContain("Max Muster: Montag, 14.12.2026, 06:00–14:00, Bahnhof Muster (abgelehnt)");
+  });
+  it("plan-f4: wer dann abwesend ist, zählt nicht als fehlende Zusage, und es steht da (25.12.)", () => {
+    setBestaetigungsTor({ ab: "2026-01-01", conf: {}, conf2: {} }); const q = "Wer hat seine Schicht am Donnerstag noch nicht bestätigt?";
+    personenLageMelden({ antraege: [{ id: "u1", typ: "urlaub", status: "genehmigt", name: "Beispiel Ben", von: "2026-12-17", bis: "2026-12-17" }] });
+    try { const a = frag(q).antwort; expect(a.kopf).toMatch(/^Donnerstag, 17\.12\.2026: \S+ Schicht(?:en sind| ist) noch nicht bestätigt \(1 Person\)\. Beispiel Ben: abwesend, dort braucht es für \d+ Schicht(?:en)? einen Ersatz statt einer Zusage\.$/); expect(a.zeilen.map((z) => z.text).join()).not.toContain("Beispiel Ben"); } finally { personenLageMelden({}); }
   });
   it("plan-f5: zu wenig Ruhe, mit beiden Schichten", () => {
     expect(text(frag("Wer hat in dieser Woche zu wenig Ruhezeit?"))).toContain("Max Muster: nur 8 Stunden Ruhe, 17.12.2026 06:00–14:00, dann 17.12.2026 22:00–06:00");
