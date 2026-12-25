@@ -10,7 +10,9 @@ import { abwesenheitUnentschieden } from "../modules/abwesenheit/logic.js";
 import { antragWartetAufEntscheidung } from "../modules/antraege/logic.js";
 import { vorStichtag } from "../modules/notifications/stichtag.js";
 
-const L = (x) => (Array.isArray(x) ? x : []), lebt = (a) => !!a && !a.deletedAt && !a.geloescht && !vorStichtag(a.createdAt);
+/** Vor dem Stichtag (01.11.2026) zählt kein Schirm mehr. */
+export const nachStichtag = (a) => !!a && !vorStichtag(a.createdAt);
+const L = (x) => (Array.isArray(x) ? x : []), lebt = (a) => nachStichtag(a) && !a.deletedAt && !a.geloescht;
 /** Aus `state:antraege` (Urlaub, Krankmeldung, Gespräch …). */
 export const wartendeAntraegeVon = (antraege) => L(antraege).filter((a) => lebt(a) && abwesenheitUnentschieden(a.status));
 /** Aus `state:sonstige_antraege` (Tausch …), ohne den Lohn. */
