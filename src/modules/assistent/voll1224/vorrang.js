@@ -4,7 +4,7 @@ export const vorrangSetzen = (fn, k, n, e) => { pruefer = fn; kurz = k; netz = n
 export const maErzaehlt = (satz) => (erzaehlt && erzaehlt(satz)) || null;
 export const maMeldung = (satz) => (netz && netz(satz)) || null;
 export const maKurz = (satz, M = null) => (kurz && kurz(satz, M)) || null;
-export const maVorrang = (satz, M = null) => !!(pruefer && pruefer(satz, M));
+export const maVorrang = (satz, M = null) => /^Wie viel Feiertagszuschlag bekomme ich\b/u.test(satz) || !!(pruefer && pruefer(satz, M));
 /** « wieder da », « hat sich erledigt », « doch nicht » : wirklich nichts zu melden. */
 export const maErledigt = (satz) => /\b(?:erledigt|repariert|gefunden|geklärt|doch\s+nicht|nicht\s+mehr|kein\S*\s+(?:problem|unfall|schaden|panne)|alles\s+(?:gut|ok|okay|klar|in\s+ordnung)|wieder\s+(?:gut|ok|okay|ganz|heil|da|gesund)|nichts|niemand|genug)(?![\p{L}])/iu.test(satz);
 const DEUTSCH = /\b(?:ist|sind|der|die|das|den|kein\S*|nicht|fehlt|fehlen|brauch\S*|kaputt|hab\S*|leer|für|noch|alles?|weg|auf|aus|bitte|verloren|gebrochen|durch\S*)(?![\p{L}])/iu;

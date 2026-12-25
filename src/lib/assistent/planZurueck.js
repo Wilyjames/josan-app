@@ -12,7 +12,7 @@
 //  `schicht_entfernt` (le code que le plan à la main écrit déjà), et le
 //  second message à la personne : elle n'est plus planifiée.
 // ============================================================
-import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
+import { planFrisch } from "./planFrisch.js"; import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 import { tauschZuruecknehmen } from "./planTausch.js"; import { entfernenZurueck } from "./planEntfernen.js"; import { rausZuruecknehmen } from "./planRaus1224.js"; import { ordreZuruecknehmen } from "./planOrdre1224.js"; import { dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
@@ -69,7 +69,7 @@ export async function hatteBestaetigt(h, r) {
 /** L'adaptateur de l'hôte, donné sous `tueren.planZuruecknehmen`. Mêmes
  *  pièces que `planSchreibenTuer` : `weeks`, `updateWeek`, `logEreignis`,
  *  `sende`. Un refus est un THROW, comme à l'aller. */
-export function planZuruecknehmenTuer(h = {}) {
+export const planZuruecknehmenTuer = (h = {}) => planFrisch(planZuruecknehmenTuerRoh, h); function planZuruecknehmenTuerRoh(h = {}) {
   return async function planZuruecknehmen(args = {}) {
     const wirf = (refus) => { const err = new Error(refus.text); err.code = refus.code; throw err; };
     if (args && args.ergebnis && args.ergebnis.art === "tausch") return tauschZuruecknehmen(h, args); if (args && args.ergebnis && args.ergebnis.art === "raus") return rausZuruecknehmen(h, args); if (args && args.ergebnis && args.ergebnis.art === "entfernt") return entfernenZurueck(h, args); if (args && args.ergebnis && args.ergebnis.art === "ordre") return ordreZuruecknehmen(h, args);   // S2 23.12 ; A5 24.12

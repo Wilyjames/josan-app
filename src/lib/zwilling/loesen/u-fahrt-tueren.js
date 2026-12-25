@@ -26,9 +26,9 @@ async function lauf(ids, wer, tun, text, mehr = () => ({})) {
 }
 
 // ---------- das Auto ----------
-/** Autos, die an diesen Tagen fahren dürfen, frei sind und genug Plätze haben ; eine andere Fahrt am selben Tag nimmt sie weg. */
+/** Was heute zurückgegeben wurde, ist wieder frei (wie rsFuhrpark.js#halter). Autos, die an diesen Tagen fahren dürfen, frei sind und genug Plätze haben ; eine andere Fahrt am selben Tag nimmt sie weg. */
 async function autosFuer(id, W, wer) {
-  const A = await FA_HAUS.autos(), q = { fahrzeuge: L(W.fuhr.fahrzeuge).filter((f) => !f.deletedAt), zuordnungen: L(W.fuhr.zuordnungen), protokolle: L(W.fuhr.protokolle) }, b = BEDARF.exec(txt(id));
+  const A = await FA_HAUS.autos(), q = { fahrzeuge: L(W.fuhr.fahrzeuge).filter((f) => !f.deletedAt), zuordnungen: L(W.fuhr.zuordnungen).filter((z) => !(z.bis && z.beendetAm && txt(z.bis).slice(0, 10) >= berlinTag(wer.jetzt))), protokolle: L(W.fuhr.protokolle) }, b = BEDARF.exec(txt(id));
   if (b) {
     const P = await FA_HAUS.plan(b[1]); if (!P) return null; const x = A.fahrzeugBedarf({ data: P, montage: [b[1]], mitarbeiter: P.stammdaten.mitarbeiter, ...q, fuehrerscheine: W.fuhr.fuehrerscheine || {}, vorschlagMax: 30 }).find((e) => A.bedarfSchluessel(e) === `fz-bedarf:${b[1]}:${b[2]}:${b[3]}_${b[4]}`);
     if (!x || x.status !== "offen" || !x.maId) return { liste: [] }; const zeit = abHeute({ von: x.von, bis: x.bis }), liste = L(x.vorschlaege).map((v) => q.fahrzeuge.find((f) => f.id === v.fahrzeugId)).filter(Boolean); return { bedarf: x, zeit: { von: zeit.von, bis: x.bis }, liste };
@@ -53,7 +53,7 @@ export const TUEREN = {
   async faFahrzeugGeben({ dinge, eingabe }, wer) {
     const W = await FA_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const R = await FA_HAUS.fuhrpark(); let auto = null, name = "", tage = "";
     return lauf(dinge, wer, async (id) => { const a = await autosFuer(id, W, wer); if (!a) throw new Error(UNGELESEN); if (!a.bedarf) throw new Error("Nach dem Plan fehlt hier kein Fahrzeug mehr."); auto = a.liste.find((f) => f.id === txt(eingabe)); if (!auto) throw new Error("Dieses Fahrzeug ist nicht mehr frei."); name = a.bedarf.name; tage = a.zeit.von === a.zeit.bis ? `am ${anzeigeTag(a.zeit.von)}` : `bis ${anzeigeTag(a.zeit.bis)}`;
-      const ruf = `zwilling-${a.bedarf.schluessel}-${wer.jetzt.getTime().toString(36)}`; await R.zuordnungPeriodeSpeichern({ fahrzeugId: auto.id, mitarbeiterId: a.bedarf.maId, mitarbeiterName: name, ...a.zeit, akteur: wer.name, rolle: wer.drole, schreibRechte: wer.schreibRechte || null, clientRequestId: ruf }); return { art: "periode", ruf }; },
+      const ruf = `zwilling-${a.bedarf.schluessel}-${wer.jetzt.getTime().toString(36)}`; await R.zuordnungPeriodeSpeichern({ fahrzeugId: auto.id, mitarbeiterId: a.bedarf.maId, mitarbeiterName: name, ...a.zeit, akteur: wer.name, grund: "Im Zwilling gegeben", rolle: wer.drole, schreibRechte: wer.schreibRechte || null, clientRequestId: ruf }); return { art: "periode", ruf }; },
     () => `${name} hat ${kz(auto)} ${tage}`, () => (name ? { namen: [name] } : {}));
   },
 

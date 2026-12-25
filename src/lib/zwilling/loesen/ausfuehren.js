@@ -3,9 +3,10 @@
 //  Ici : le droit relu, la porte trouvée, le résultat mis en forme, le retour gardé dans l'app (la page ne reçoit que « il y a un retour »).
 //  La porte écrit par le repository de l'écran : mêmes contrôles, même trace au Verlauf. Un appui en cours n'est pas rejoué.
 // ============================================================
-import { darf, loesungMit, loesungenFuer } from "./register.js";
+import { alleLoesungen, darf, loesungMit, loesungenFuer } from "./register.js";
 import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
 import { wortDanach } from "./danach.js";
+import { dossierAn } from "./beweis-lauf.js";
 import { jedeEinmal, meldungLesen, zurMeldung } from "./meldung.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
@@ -22,30 +23,37 @@ export function werJetzt(jetzt = new Date()) { const a = verlaufAkteur() || {}; 
 
 /** « 2 Urlaubstag(e) gezählt » : die Sätze der Schirme tragen beide Formen, der Knopf kennt die Zahl. */
 export const ohneKlammer = (t) => txt(t).replace(/(\d+)( (?:[^\s\d()]+ )?[^\s\d()]+)\((e|en|n|s|er)\)/gu, (_g, n, w, e) => `${n}${w}${n === "1" ? "" : e}`);
-const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), ohneKlammer(g) || "Nicht geändert."]);
+/** Ein Schlüssel der Datenbank steht nie auf dem Bildschirm (« Kollision: state:… »). */
+const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)]*\))?(?::\s*\S+)?\s*$/iu.test(s) || /\bstate:[a-z]/iu.test(s) ? "Jemand hat das gerade gleichzeitig geändert. Bitte noch einmal versuchen." : s; };
+const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: ohneKlammer(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
+/** Gelöst : die neue Messung geht in Sekunden an den gemeinsamen Zustand, sonst steht die gelöste Sache noch eine Minute im Band und in der Liste. */
+const sofortMessen = async () => { try { (await import("../../../modules/zwillingZustand/zustand.js")).zustandNachGeste(); } catch { /* ohne sie : nach einer Minute, wie bisher */ } };
 async function rufen(name, args, wer, dinge, merken = (r) => r) {
   const f = (await tueren())[name]; if (typeof f !== "function") return ergebnisRein(nichts(dinge, "Dieser Schritt ist gerade nicht erreichbar. Es wurde nichts geändert."), dinge);
-  try { return ergebnisRein(merken(await f(args, wer)), dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
+  try { const roh = merken(await f(args, wer)); if (roh && Array.isArray(roh.getan) && roh.getan.length) await sofortMessen(); return ergebnisRein(roh, dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
 }
 
 const LAEUFT = new Set();
 /** Le mot de chaque chose faite : celui de la porte, sinon celui du bouton (danach.js). */
 const mitWorten = (r, dinge, l, eingabe, wer, tuer) => ({ ...r, worte: Object.fromEntries(dinge.filter((d) => r.getan.includes(d.id)).map((d) => [d.id, txt((tuer || {})[d.id]) || wortDanach(l, d, { eingabe, wer })]).filter(([, w]) => w)) });
+/** Der Knopf stand noch da, aber es gibt den Weg nicht mehr : das Recht ist nur schuld, wenn es wirklich fehlt (FONCTIONS-1, 25.12.). */
+const keinWeg = (id, wer) => { const l = alleLoesungen().find((x) => x.id === id); return l && darf(l, wer) ? "Das hat sich inzwischen geändert, dieser Weg geht nicht mehr. Es wurde nichts geändert." : "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."; };
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
   if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
-  await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
+  await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, keinWeg(loesung, wer)), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
   LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, q.dinge, (x) => { worte = x && x.worte; return x; });
-    return mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte); } finally { LAEUFT.delete(k); }
+    const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
+    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)) } } : f; } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {

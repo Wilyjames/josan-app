@@ -8,7 +8,7 @@ import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QU
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso, anzeigeTag } from "../../../lib/dates.js";
 import { downloadText } from "../../../lib/files.js";
 import { useWochenPrognosen, useWochenBuch, useFahrzeuge } from "../hooks.js";
 import { wochenTage, VERBRAUCH_SCHWELLE_STANDARD } from "../verbrauchSchaetzung.js";
@@ -98,7 +98,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
               <li key={t.weekTag}>{`${t.weekTag}: ${euro(t.gesamt)} (${t.delta >= 0 ? "+" : ""}${euro(t.delta)} · ${pz(t.deltaPz)} ${tt("zur Vorwoche")})`}</li>
             ))}
             {buch.analyse.groesste.map((p) => (
-              <li key={"g" + p.id}>{`${tt("Große Ausgabe")}: ${euro(p.betrag)} · ${p.name} · ${p.datumIso} · ${tt(AUSGABE_TYP_WORT[p.typ])}`}</li>
+              <li key={"g" + p.id}>{`${tt("Große Ausgabe")}: ${euro(p.betrag)} · ${p.name} · ${anzeigeTag(p.datumIso)} · ${tt(AUSGABE_TYP_WORT[p.typ])}`}</li>
             ))}
           </ul>
           <h4>{tt("Auffälligkeiten")}</h4>

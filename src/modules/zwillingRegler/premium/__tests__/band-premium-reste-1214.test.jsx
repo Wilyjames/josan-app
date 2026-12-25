@@ -12,6 +12,9 @@ import crypto from "node:crypto";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
+// 25.12.2026 (LOTS-RESTES, défaut vu par MAQUETTE) : « Warum? » ne répète plus la phrase de la ligne. Ce seul tri est mis de côté ici, pour que TOUT le reste
+// se compare encore à l'octet ; ce qu'il retire, et qu'il ne retire rien d'autre, se prouve dans src/lib/__tests__/zeitpunkt-1225.test.jsx.
+vi.mock("../../etape5/gesten.js", async (echt) => ({ ...(await echt()), warumZeilen: (k) => k }));
 
 const K = "concept:band_premium_reste_1214";
 const BASIS = { "zwilling:modul_band_1213": "an", "zwilling:premium_ueberall_1213": "an", "zwilling:concept_reste_1213": "an" };
