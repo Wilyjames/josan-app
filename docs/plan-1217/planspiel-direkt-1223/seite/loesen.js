@@ -14,6 +14,9 @@ const LOESEN = (() => {
   /** Ein Ding der Seite → die Dinge der App dahinter (eine Zeile kann mehrere zusammenfassen) */
   function dinge(d) { const q = quelle(), o = OBJ[d]; if (!q || !o) return []; if (typeof LOHND !== 'undefined' && LOHND.has(d)) return [{ id: 'lohnschritt:' + LOHND.get(d), name: klar(o.n, 200), ...(o.v ? { dran: klar(o.v, 300) } : {}), ...(o.g ? { grund: klar(o.g, 200) } : {}) }];   /* ein Schritt des Lohn-Monats entsteht erst hier (echt.js) und hat keine Nummer der App (Z4) */
     let i = q.i[d]; if (i == null) { if (!STAU.von(d) || !o.n) return []; i = 'zeile:' + klar(o.n, 200); }   /* die App führt diese Zeile nicht einzeln: Als Aufgabe lässt sie sich trotzdem weitergeben, mit ihrem Titel */ const leute = L(q.p && q.p[d]), namen = STAU.namen(d); return (Array.isArray(i) ? i : [i]).map(id => ({ id, name: klar(o.n, 200), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen: namen.map(x => klar(x, 200)) } : {}), ...(q.a && (q.a[id] || q.a[d]) ? { auch: q.a[id] || q.a[d] } : {}), ...(q.t && q.t[d] ? { tag: q.t[d] } : {}), ...(o.v ? { dran: klar(o.v, 300) } : {}), ...(o.g ? { grund: klar(o.g, 300) } : {}) })); }
+  /* Welche Sache der App steht hinter dieser Zeile? Danach findet der neue Rahmen die offene Tafel wieder (JUMEAU-3, 25.12.2026): Zwei Nachweise derselben Baustelle heißen gleich, und nach neuen Daten stand unter dem Finger plötzlich die Sache einer anderen Person. */
+  const nummern = d => dinge(d).map(x => x.id).filter(i => !/^zeile:/.test(i));
+  const mitNummer = (ids, h) => { const w = new Set(ids), l = []; OBJ.forEach((o, d) => { if (nummern(d).some(i => w.has(i))) l.push(d); }); const hier = h && HAUS[h] ? new Set(HAUS[h].r.flatMap(r => r[3])) : null, m = hier ? l.filter(d => hier.has(d)) : l, genau = m.filter(d => { const n = nummern(d); return n.length === ids.length && n.every(i => w.has(i)); }); return genau.length ? genau[0] : m.length ? m[0] : -1; };
   const senden = (art, m, ziel) => { const nr = 'l' + Date.now().toString(36) + (++NR); RUF.set(nr, ziel); parent.postMessage({ kanal: KANAL, v: 1, art, nr, ...m }, location.origin); return nr; };
   const schluessel = (u, l) => { let h = 7; for (const x of l) h = (h * 31 + x) >>> 0; return `${u}-${l.length}-${h.toString(36)}`; };
   /* Neue Daten kommen in einem neuen Rahmen an (A4, 25.12.2026): Das Ergebnis des letzten Drucks und sein „Rückgängig“ gehen mit, solange eine der Sachen noch dasteht. */
@@ -66,8 +69,8 @@ const LOESEN = (() => {
     if (getan && f.beweis && f.beweis.stand === 'offen') return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');   /* nachgelesen und noch offen: die Knöpfe kommen zurück */
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
-    if (!z.knoepfe) return ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
-    return `<div class="loes-haupt">${knoepfeT(z)}</div>${lerntT(z)}${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : z.satz ? `<p class="loes-w">${rein(z.satz)}</p>` : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(hs) : `${n} von ${z.dinge.length} heute schon ${tat(hs)}`}, zuletzt von ${rein(neu.von)}.</p>` : b && !(DOS.an && z.knoepfe.length > 1 && !z.mehr && !(f && f.zurueckgenommen)) /* was der volle Knopf bewirkt, steht hinter „Mehr“ und beim Zeigen am Knopf */ ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
+    if (!z.knoepfe) return f && f.zurueckgenommen ? `<p class="loes-w" role="status">${rein(f.text).replace(/\.$/, '')}.</p>` : ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
+    return `<div class="loes-haupt">${knoepfeT(z)}</div>${lerntT(z)}${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : z.satz ? `<p class="loes-w">${rein(z.satz)}</p>` : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(hs) : `${n} von ${z.dinge.length} heute schon ${tat(hs)}`}, zuletzt von ${rein(neu.von)}.</p>` : b && !(DOS.an && z.knoepfe.length > 1 && !z.mehr && !(f && f.zurueckgenommen)) /* was der volle Knopf bewirkt, steht hinter „Mehr“ und beim Zeigen am Knopf */ ? `<p class="loes-w"${f && f.zurueckgenommen ? ' role="status"' : ''}>${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '.' : rein(b.wirkung)}</p>` : ''}`;
   }
   function innenZ(z, d) {
     const l = z.von.get(d) || [], s = l.map(x => z.schon[x]).filter(Boolean)[0], b = l.length ? L(z.zeilen[l[0]])[0] : null; const wort = s && (heute(s.am) || s.relais) ? `<span class="loes-s" title="${rein(s.von)}">${rein(s.wort)}</span>` : ''; if (!b || (wort && !s.offen)) return wort;
@@ -80,11 +83,14 @@ const LOESEN = (() => {
   function zone(u, l, fall, roh) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall, roh), h = z ? innen(z) : ''; return z ? `<div class="loes" data-leer="${leer(z)}" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
   /* Nach dem Druck heißt dieselbe Sache oft anders („abgelehnt“ wird „Zusage fehlt“): Unter der neuen Ursache fände niemand mehr, was gerade getan ist. Das Ergebnis, sein Beweis und „Rückgängig“ bleiben im Dossier stehen, zwei Minuten wie überall (JUMEAU-1, 25.12.2026). ids: die Sachen, schonDa: Ursachen, deren Zone es selbst zeigt */
   function bleibt(ids, schonDa) {
-    if (!da()) return ''; const w = new Set(ids), hat = new Set(schonDa), ok = (u, f, l) => !hat.has(u) && f && f.ok && Date.now() - f.um < 120000 && l.some(i => w.has(i)), aus = new Map();
+    if (!da()) return ''; const w = new Set(ids), hat = new Set(schonDa), ok = (u, f, l) => !hat.has(u) && f && (f.ok || f.zurueckgenommen) && Date.now() - f.um < 120000 && l.some(i => w.has(i)), aus = new Map();
     for (const z of Z.values()) if (ok(z.u, z.fertig, z.dinge.map(x => x.id))) aus.set(z.fertig.nr, z);
     for (const q of MIT) if (!aus.has(q.fertig.nr) && ok(q.u, q.fertig, q.ids)) { const k = 'war-' + String(q.fertig.nr).replace(/[^a-z0-9]/gi, ''); if (Z.has(k)) continue; const z = { k, u: q.u, l: [], q: quelle(), dinge: q.ids.map(id => ({ id })), von: new Map(), knoepfe: null, zeilen: {}, schon: {}, fertig: q.fertig, laeuft: '' }; Z.set(k, z); aus.set(q.fertig.nr, z); }
     return [...aus.values()].map(z => `<div class="loes" data-loes="${z.k}">${innen(z)}</div>`).join('');
   }
+  /* Dasselbe an der Karte einer Sache (sie heißt jetzt anders), und am Gebäude, wenn sie nach dem Druck gar nicht mehr in der Stadt steht: Ohne das verschwand „Rückgängig“ mit den neuen Daten nach wenigen Sekunden (JUMEAU-3, 25.12.2026) */
+  const ander = (d, u) => (d == null ? '' : bleibt(nummern(d), u ? [u] : []));
+  const weg = () => { if (!da()) return ''; const hier = new Set(Object.values(quelle().i || {}).flat()); return bleibt([...[...Z.values()].filter(z => z.fertig).flatMap(z => z.dinge.map(x => x.id)), ...MIT.flatMap(x => x.ids)].filter(i => !hier.has(i)), []); };
   function zeile(u, d, html, l) { if (!da() || !u || !(d >= 0) || !dinge(d).length) return html; const z = zoneVon(u, l); return z ? `<div class="loes-r">${html}<span class="loes-p" data-loesz="${z.k}:${d}">${innenZ(z, d)}</span></div>` : html; }
   /* ---------- Der Druck ---------- */
   function los(z, b, D, eingabe, an) {
@@ -135,6 +141,6 @@ const LOESEN = (() => {
     const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen || f.nicht.length)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
   });
-  return { da, zone, zeile, bleibt, dinge, ruht, offen, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { da, zone, zeile, bleibt, dinge, ruht, offen, raus, nummern, mitNummer, ander, weg, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;
