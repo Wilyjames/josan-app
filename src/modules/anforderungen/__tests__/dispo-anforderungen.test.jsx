@@ -91,6 +91,6 @@ describe("KOMM-2 · le panneau et le rail", () => {
     expect(chat).toMatch(/panel === "outbox"\) links = [\s\S]*<DispoAnforderungen /);
     // A 08.11 : depuis le plein écran de Team (KOMM-11 a979ba37bb, décision de Proprietaire), la colonne porte d'abord la
     // barre « Zurück » + pastilles, puis la même liste.
-    expect(chat).toContain('<aside className="left" id="left" aria-label={tt("Chats")}>{fadenVonAussen ? null : <VollbildLeiste />}{links}</aside>');   // 25.12 (zwilling:team_1225, AUS) : à côté de la ville, « Zurück » appartient à la colonne
+    expect(chat).toContain('<aside className="left" id="left" aria-label={tt("Chats")}><VollbildLeiste />{links}</aside>');   // 25.12 (f4597b987aa) : à côté de la ville aussi ; là-bas, « Zurück » est réglé par planspielFassung/team
   });
 });
