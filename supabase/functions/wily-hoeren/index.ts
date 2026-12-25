@@ -4,8 +4,8 @@
 // Der Ton wird im Speicher gelesen, weitergereicht und vergessen : keine Ablage, keine Tabelle, kein Protokoll. Ins Journal gehen nur
 // Sekunden, geschätzte Neuronen und Status ; nie der Ton, der Text, die Namen oder das Konto.
 //
-// Ein : { ton: base64 (WAV, 16 kHz, mono, 16 Bit), namen?: [Text], sprache?: "de" } . Aus : { text, sprache, sekunden, neuronen } .
-// Seit 25.12.2026 geht nur der Ton hinaus : `namen` wird gelesen und nicht weitergegeben (Wort des Chefs : die Stimme darf hinaus).
+// Ein : { ton: base64 (WAV, 16 kHz, mono, 16 Bit ; oder art: "adpcm", werte: Zahl der Abtastwerte, 4 Bit), sprache?: "de" } . Aus : { text, sprache, sekunden, neuronen } .
+// Nur der Ton geht hinaus (Wort des Chefs, 25.12.2026) : kein Name ; die Namen richtet das Gerät danach selbst.
 // Kein Secret, kein Kontingent, zu langsam : Fehler, und das Gerät nimmt sein eigenes Ohr.
 // Secrets : CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_TOKEN (schon gesetzt für assistent-ki). OHR_AUS = "an" schaltet die Funktion ohne Deploy ab.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -94,7 +94,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
-const FUNKTION_VERSION = "wily-hoeren 2026-12-25.2";
+const FUNKTION_VERSION = "wily-hoeren 2026-12-25.3";
 const MODELL = "@cf/openai/whisper-large-v3-turbo";
 const TAKT = 16_000, MAX_S = 30, KOPF = 44;
 const KOERPER_MAX = Math.ceil((KOPF + (MAX_S + 1) * TAKT * 2) / 3) * 4 + 16 * 1024;
@@ -149,6 +149,21 @@ export function wavSekunden(b: Uint8Array): number | null {
   if (v.getUint16(20, true) !== 1 || v.getUint16(22, true) !== 1 || v.getUint32(24, true) !== TAKT || v.getUint16(34, true) !== 16) return null;
   return (b.length - KOPF) / (TAKT * 2);
 }
+const SCHRITT = [7]; while (SCHRITT.length < 89) { const x = SCHRITT[SCHRITT.length - 1]; SCHRITT.push(SCHRITT.length < 10 ? x + 1 : Math.min(32767, Math.floor(x * 1.1 + 0.5))); }
+const RUECK = [-1, -1, -1, -1, 2, 4, 6, 8];
+/** ADPCM, 4 Bit je Abtastwert → WAV 16 kHz, mono, 16 Bit (für ein schwaches Netz ; Gegenstück : `packen` in src/modules/assistent/ohrServer.js). */
+export function auspacken(b: Uint8Array, werte: number): Uint8Array | null {
+  if (!Number.isInteger(werte) || werte < 1 || Math.ceil(werte / 2) !== b.length || werte > (MAX_S + 1) * TAKT) return null;
+  const aus = new Uint8Array(KOPF + werte * 2), w = new DataView(aus.buffer), t = (o: number, s: string) => { for (let i = 0; i < s.length; i++) aus[o + i] = s.charCodeAt(i); };
+  t(0, "RIFF"); w.setUint32(4, 36 + werte * 2, true); t(8, "WAVEfmt "); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, TAKT, true); w.setUint32(28, TAKT * 2, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); t(36, "data"); w.setUint32(40, werte * 2, true);
+  let v = 0, i = 0;
+  for (let k = 0; k < werte; k++) {
+    const c = (k & 1 ? b[k >> 1] >> 4 : b[k >> 1]) & 15, s = SCHRITT[i]; let g = s >> 3; if (c & 4) g += s; if (c & 2) g += s >> 1; if (c & 1) g += s >> 2;
+    v = Math.max(-32768, Math.min(32767, c & 8 ? v - g : v + g)); i = Math.max(0, Math.min(88, i + RUECK[c & 7])); w.setInt16(KOPF + k * 2, v, true);
+  }
+  return aus;
+}
+const zuBase64 = (b: Uint8Array): string => { let s = ""; for (let i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode(...b.subarray(i, i + 8190))); return s; };
 const FACH = "Wily, wer arbeitet morgen? Wo arbeite ich heute? Baustelle, Schicht, Sakra, Sicherungsposten, Bahnerder, Bahnübergangsposten, Sperrpause, Leistungsnachweis, Kalenderwoche, Urlaub, Krankmeldung, Vorschuss, Lohnabrechnung, Überstunden, Unterkunft, Tankbeleg.";
 /** Whisper liest nur die letzten 224 Stücke : die Namen bekommen 500 Zeichen, die Wörter des Berufs den Rest. */
 export function schreibhilfe(namen: unknown): string {
@@ -184,9 +199,10 @@ const behandeln = async (req: Request): Promise<Response> => {
 
     const gelesen = await koerperLesen(req, KOERPER_MAX);
     if (gelesen.zuGross) return json({ error: "Aufnahme zu lang.", grund: "zu_lang" }, 413);
-    const body = gelesen.wert ?? {}, ton = typeof body?.ton === "string" ? body.ton : "";
+    const body = gelesen.wert ?? {}, gepackt = body?.art === "adpcm"; let ton = typeof body?.ton === "string" ? body.ton : "";
     let bytes: Uint8Array | null = null;
     try { bytes = Uint8Array.from(atob(ton), (c) => c.charCodeAt(0)); } catch { /* kein base64 */ }
+    if (gepackt && bytes) { bytes = auspacken(bytes, Number(body?.werte)); ton = bytes ? zuBase64(bytes) : ""; }
     const sekunden = bytes ? wavSekunden(bytes) : null;
     if (sekunden === null) return json({ error: "Aufnahme fehlt" }, 400);
     if (sekunden > MAX_S + 0.5) return json({ error: "Aufnahme zu lang.", grund: "zu_lang" }, 413);
