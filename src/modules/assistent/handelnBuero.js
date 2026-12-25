@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { ausNebensatz } from "./unterwegs.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./unterwegs.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -284,7 +284,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
     return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
-  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
+  const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
   const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
   const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],

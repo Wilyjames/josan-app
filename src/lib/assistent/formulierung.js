@@ -235,6 +235,7 @@ export function formulieren(ergebnis, sprache = "de") {
     satz(e.refus.code === "nicht_erkannt" && !e.auftragOffen ? "nicht_erkannt" : e.refus.code === "leer" ? "leer" : e.refus.text,
       null, e.refus.code === "kein_recht" || e.refus.code === "keine_person" ? "rechte" : "frage");
     if (e.refus.ausgang && !e.auftragOffen) satz(e.refus.ausgang, null, "rechte", true);
+    if (e.refus.nachfrage) { satz(e.refus.nachfrage.frage, null, "frage", false, { quelleText: "" }); return { sprache: lang, art: "refus", saetze, gesten: [], vorschlaege: [{ text: e.refus.nachfrage.text, frage: e.refus.nachfrage.satz }] }; }   // S2 25.12 : « Soll ich es als Aufgabe hinlegen? » (auftragWeiter1225.js)
     return { sprache: lang, art: "refus", saetze, gesten: [] };
   }
   // Wortlaut 320 — la journée, en phrases. Sert la réponse entière ET la
