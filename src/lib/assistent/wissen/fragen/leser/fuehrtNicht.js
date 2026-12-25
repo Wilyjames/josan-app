@@ -36,6 +36,8 @@ export const FUEHRT_NICHT = Object.freeze({
   lieferung: ["Einen Liefertermin für Material führt die App nicht.", "Was unter dem Mindestbestand liegt, sage ich dir. Frag mich: „Was muss ich nachbestellen?“"],
   ohneanfrage: ["Wer ohne Anfrage tankt, sieht die App nicht.", "Sie kennt nur Tankanfragen und die Belege dazu."],
   tankkarte: ["Eine Liste der Tankkarten führt die App nicht.", "Ob eine Tankkarte im Auto lag, steht im Übergabe-Protokoll des Fahrzeugs."],
+  kontrollnote: ["Kontrollen auf der Baustelle bekommen in der App keine Note.", "Ob eine Kontrolle gemacht ist und welche fehlt, sage ich dir. Frag mich: „Welche Kontrollen fehlen?“"],
+  checkliste: ["Die Checkliste einer Baustelle liegt im Postfach der Baustelle, hinter dem Knopf „Checkliste“.", "Ein Datum der letzten Änderung führt die App für die Vorlage nicht."],
   lnstunden: ["Ob die Stunden auf einem Leistungsnachweis stimmen, prüfe ich nicht.", "Das prüfst du beim Öffnen des Nachweises im LN-Management. Geleistete gegen geplante Stunden stehen in der Zeiterfassung."],
   projektleiter: ["Einen Verantwortlichen je Projekt führt die App nicht.", "Im Projekt steht nur, wer es angelegt hat. Wer auf dem Projekt arbeitet, sage ich dir. Frag mich: „Wer ist auf dem Projekt eingeplant?“"],
   kundenpost: ["Nachrichten von Kunden lese ich nicht.", "Der Chat der App ist nur für die Leute im Betrieb. Reklamationen und offene Nachträge kann ich dir sagen."],

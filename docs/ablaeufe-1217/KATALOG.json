@@ -135,18 +135,18 @@
      "geste": "abwesenheit.urlaubVerbuchen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:91"
+     "beleg": "src/modules/abwesenheit/wirkung.js:92"
     },
     {
      "geste": "abwesenheit.entscheidMaBenachrichtigen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:278"
+     "beleg": "src/modules/abwesenheit/wirkung.js:280"
     }
    ],
    "endSignal": {
     "was": "nachricht Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:278",
+    "beleg": "src/modules/abwesenheit/wirkung.js:280",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:970"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:973"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:728"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:731"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:749"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:752"
    },
    "schritte": [
     {
@@ -17886,25 +17886,25 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag Urlaub genehmigt / storniert (hors lot)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:81"
+    "beleg": "src/modules/abwesenheit/wirkung.js:82"
    },
    "schritte": [
     {
      "geste": "verwaltung.urlaubVerbuchen",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)",
      "beleg": null
     },
     {
      "geste": "verwaltung.einsatzFreigabeAnfordern",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107)",
      "beleg": null
     },
     {
      "geste": "verwaltung.urlaubStornieren",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)",
      "beleg": null
     }
    ],
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:323"
+    "beleg": "src/modules/abwesenheit/wirkung.js:325"
    },
    "schritte": [
     {
@@ -32702,6 +32702,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
@@ -33656,6 +33657,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",

@@ -1,0 +1,490 @@
+{"satz": "der plan steht, verschick ihn", "auftraege": [{"ziel": ["kom-a2"], "felder": {}}]}
+{"satz": "plan raus an alle", "auftraege": [{"ziel": ["kom-a2"], "felder": {}}]}
+{"satz": "schick den plan für nächste woche raus", "auftraege": [{"ziel": ["kom-a2"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "sende den leuten ihren plan für kw 53", "auftraege": [{"ziel": ["kom-a2"], "felder": {"wann": "kw53"}}]}
+{"satz": "wen hab ich schon ewig nicht eingesetzt", "auftraege": [{"ziel": ["nb-f1"], "felder": {}}]}
+{"satz": "wer war am längsten nicht mehr eingeplant", "auftraege": [{"ziel": ["nb-f1"], "felder": {}}]}
+{"satz": "bis wann geht musterstadt am mittwoch", "auftraege": [{"ziel": ["nb-f2"], "felder": {"wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "von wann bis wann ist probeheim heute", "auftraege": [{"ziel": ["nb-f2"], "felder": {"wo": "probeheim", "wann": "heute"}}]}
+{"satz": "wann fängt testdorf am dienstag an", "auftraege": [{"ziel": ["nb-f2"], "felder": {"wo": "testdorf", "wann": "di"}}]}
+{"satz": "gleicher plan wie letzte woche bitte", "auftraege": [{"ziel": ["plan-a10"], "felder": {"von_tag": "letzte woche", "wann": "diese woche"}}]}
+{"satz": "kopier kw 52 auf kw 53", "auftraege": [{"ziel": ["plan-a10"], "felder": {"von_tag": "kw52", "wann": "kw53"}}]}
+{"satz": "nächste woche genauso wie diese", "auftraege": [{"ziel": ["plan-a10"], "felder": {"von_tag": "diese woche", "wann": "nächste woche"}}]}
+{"satz": "nächste woche testdorf wie diese woche", "auftraege": [{"ziel": ["plan-a10"], "felder": {"von_tag": "diese woche", "wann": "nächste woche", "wo": "testdorf"}}]}
+{"satz": "übernimm den ganzen plan in die nächste woche", "auftraege": [{"ziel": ["plan-a10"], "felder": {"von_tag": "diese woche", "wann": "nächste woche"}}]}
+{"satz": "bad muster mi nochmal wie di", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "di", "wann": "mi", "wo": "bad muster"}}]}
+{"satz": "dienstag dieselben leute wie montag in kleinfelde", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "mo", "wann": "di", "wo": "kleinfelde"}}]}
+{"satz": "kopier testdorf von dienstag auf mittwoch", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "di", "wann": "mi", "wo": "testdorf"}}]}
+{"satz": "mittwoch in musterstadt genauso wie dienstag", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "di", "wann": "mi", "wo": "musterstadt"}}]}
+{"satz": "testdorf donnerstag wie mittwoch", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "mi", "wann": "do", "wo": "testdorf"}}]}
+{"satz": "übernimm den montag von beispielhausen für dienstag", "auftraege": [{"ziel": ["plan-a2"], "felder": {"von_tag": "mo", "wann": "di", "wo": "beispielhausen"}}]}
+{"satz": "besetz die freien plätze nächste woche", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "füll mir probeheim heute nacht auf", "auftraege": [{"ziel": ["plan-a4"], "felder": {"schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "füll montag auf und schick dann den plan raus", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "mo"}}, {"ziel": ["kom-a2"], "felder": {}}]}
+{"satz": "für alle leeren stellen am mittwoch leute suchen und rein damit", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "mi"}}]}
+{"satz": "mach am dienstag die lücken zu", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "di"}}]}
+{"satz": "mach musterstadt am dienstag voll", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wo": "musterstadt", "wann": "di"}}]}
+{"satz": "morgen alles besetzen was noch offen ist", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "morgen"}}]}
+{"satz": "offene schichten kw 53 automatisch besetzen", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "kw53"}}]}
+{"satz": "setz überall wo mittwoch noch leer ist wen rein", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "mi"}}]}
+{"satz": "stopf die löcher in testdorf am freitag", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wo": "testdorf", "wann": "fr"}}]}
+{"satz": "verteil die freien leute auf die lücken am donnerstag", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "do"}}]}
+{"satz": "wo am montag noch einer fehlt bitte auffüllen", "auftraege": [{"ziel": ["plan-a4"], "felder": {"wann": "mo"}}]}
+{"satz": "alba mit oda tauschen am dinstag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "alba,oda", "wann": "di"}}]}
+{"satz": "ayse mi mit pavel tauschen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "ayse,pavel", "wann": "mi"}}]}
+{"satz": "elif und falk schicht tauschen donnerstag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "elif,falk", "wann": "do"}}]}
+{"satz": "enno auf den platz von sverre und umgekehrt, mittwoch", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "enno,sverre", "wann": "mi"}}]}
+{"satz": "falk und elif tauschen heute die nacht", "auftraege": [{"ziel": ["plan-a5"], "felder": {"schicht": "N", "wer": "falk,elif", "wann": "heute"}}]}
+{"satz": "gesa und kira freitag tauschen bitte", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "gesa,kira", "wann": "fr"}}]}
+{"satz": "hanno und gesa sollen am montag die plätze wechseln", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "hanno,gesa", "wann": "mo"}}]}
+{"satz": "ida tauscht übermorgen mit joris", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "ida,joris", "wann": "übermorgen"}}]}
+{"satz": "jaro und dario haben sich geeinigt, tausch dienstag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "jaro,dario", "wann": "di"}}]}
+{"satz": "lass arvid und milan am samstag mal wechseln", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "arvid,milan", "wann": "sa"}}]}
+{"satz": "lasse und mila morgen vertauschen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "lasse,mila", "wann": "morgen"}}]}
+{"satz": "mila und silas nächsten dienstag plätze tauschen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "mila,silas", "wann": "di"}}]}
+{"satz": "oda will ihre schicht am freitag mit romy tauschen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "oda,romy", "wann": "fr"}}]}
+{"satz": "quinn und nico sind montag falsch rum, dreh das", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "quinn,nico", "wann": "mo"}}]}
+{"satz": "silas macht dienstag das von tarek und tarek das von silas", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "silas,tarek", "wann": "di"}}]}
+{"satz": "sverre möchte montag mit linus tauschen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "sverre,linus", "wann": "mo"}}]}
+{"satz": "tausch bruno und kira am dienstag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "bruno,kira", "wann": "di"}}]}
+{"satz": "tausch zwischen bruno und lasse am donnerstag eintragen", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "bruno,lasse", "wann": "do"}}]}
+{"satz": "tausche joris gegen alba am freitag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "joris,alba", "wann": "fr"}}]}
+{"satz": "wechsel ida mit enno am donnerstag", "auftraege": [{"ziel": ["plan-a5"], "felder": {"wer": "ida,enno", "wann": "do"}}]}
+{"satz": "alba hat sich verletzt, wer kann dienstag", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "alba", "wann": "di"}}]}
+{"satz": "dario ist weg am mittwoch, hast du wen anders", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "dario", "wann": "mi"}}]}
+{"satz": "die kira fällt die ganze nächste woche aus, vorschläge", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "kira", "wann": "nächste woche"}}]}
+{"satz": "elif fällt heute nacht aus, wer springt ein", "auftraege": [{"ziel": ["plan-a6"], "felder": {"schicht": "N", "statt": "elif", "wann": "heute"}}]}
+{"satz": "ersatz für ida donnerstag bitte", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "ida", "wann": "do"}}]}
+{"satz": "find mir wen für cleo am freitag", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "cleo", "wann": "fr"}}]}
+{"satz": "für den piet brauchen wir donnerstag wen", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "piet", "wann": "do"}}]}
+{"satz": "gesa fehlt mittwoch, wen nehm ich", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "gesa", "wann": "mi"}}]}
+{"satz": "ich brauch jemand für bruno am montag", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "bruno", "wann": "mo"}}]}
+{"satz": "joris steht im stau und kommt heute nicht, wen ruf ich an", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "joris", "wann": "heute"}}]}
+{"satz": "kannst mal gucken wer den enno montag vertritt", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "enno", "wann": "mo"}}]}
+{"satz": "mila will nicht, wen kann ich donnerstag nehmen", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "mila", "wann": "do"}}]}
+{"satz": "morgen ohne jaro, wer passt da rein", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "jaro", "wann": "morgen"}}]}
+{"satz": "nico hat abgesagt für freitag, such mal", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "nico", "wann": "fr"}}]}
+{"satz": "such einen ersatz für joris am dienstag", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "joris", "wann": "di"}}]}
+{"satz": "sverre kommt nich, brauch schnell einen neuen für morgen", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "sverre", "wann": "morgen"}}]}
+{"satz": "wen setz ich statt linus am montag ein", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "linus", "wann": "mo"}}]}
+{"satz": "wer kann dienstag für hanno", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "hanno", "wann": "di"}}]}
+{"satz": "wer könnte arvid in probeheim ablösen am mittwoch", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "arvid", "wo": "probeheim", "wann": "mi"}}]}
+{"satz": "zeig mir drei leute die wanda am montag ersetzen können", "auftraege": [{"ziel": ["plan-a6"], "felder": {"statt": "wanda", "wann": "mo"}}]}
+{"satz": "frag bruno ob er dienstag kann", "auftraege": [{"ziel": ["plan-a7"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "frag gesa nach ihrer verfügbarkeit nächste woche", "auftraege": [{"ziel": ["plan-a7"], "felder": {"wer": "gesa", "wann": "nächste woche"}}]}
+{"satz": "frag mal die kira ob sie samstag arbeiten will", "auftraege": [{"ziel": ["plan-a7"], "felder": {"wer": "kira", "wann": "sa"}}]}
+{"satz": "kann hanno am sonntag, frag ihn bitte", "auftraege": [{"ziel": ["plan-a7"], "felder": {"wer": "hanno", "wann": "so"}}]}
+{"satz": "will enno silvester arbeiten, frag nach", "auftraege": [{"ziel": ["plan-a7"], "felder": {"wer": "enno", "wann": "31.12."}}]}
+{"satz": "erinnere alle die noch nicht bestätigt haben", "auftraege": [{"ziel": ["plan-a8"], "felder": {}}]}
+{"satz": "mahn die leute die für montag nicht zugesagt haben", "auftraege": [{"ziel": ["plan-a8"], "felder": {"wann": "mo"}}]}
+{"satz": "schick den unbestätigten eine erinnerung für nächste woche", "auftraege": [{"ziel": ["plan-a8"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "wer nicht geantwortet hat nochmal anstupsen", "auftraege": [{"ziel": ["plan-a8"], "felder": {}}]}
+{"satz": "enno liegt mit fieber im bett, morgen krank", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "enno", "wann": "morgen"}}]}
+{"satz": "gesa ist krank mittwoch, such ersatz und sag dem joris bescheid", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "gesa", "wann": "mi"}}, {"ziel": ["plan-a6"], "felder": {"statt": "gesa", "wann": "mi"}}, {"ziel": ["kom-a1"], "felder": {"wer": "joris"}}]}
+{"satz": "hanno is krank die ganze woche", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wann": "diese woche", "wer": "hanno"}}]}
+{"satz": "ida ist krank geschrieben bis 2.1.", "auftraege": [{"ziel": ["plan-a9"], "felder": {"bis": "2.1.", "wer": "ida", "wann": "2.1."}}]}
+{"satz": "joris hat sich krank gemeldet für heute", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "joris", "wann": "heute"}}]}
+{"satz": "krankmeldung kira montag bis freitag", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "kira", "wann": "mo-fr"}}]}
+{"satz": "mach mal ne krankmeldung für oda am mittwoch", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "oda", "wann": "mi"}}]}
+{"satz": "trag bruno krank ein, dienstag bis donnerstag", "auftraege": [{"ziel": ["plan-a9"], "felder": {"wer": "bruno", "wann": "di-do"}}]}
+{"satz": "wen hab ich mittwoch in modellingen", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "modellingen", "wann": "mi"}}]}
+{"satz": "wer alles in kleinfelde am donnerstag", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "kleinfelde", "wann": "do"}}]}
+{"satz": "wer arbeitet am montag in testdorf", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "testdorf", "wann": "mo"}}]}
+{"satz": "wer arbeitet an silvester", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wann": "31.12."}}]}
+{"satz": "wer hat montag die sakra in musterstadt", "auftraege": [{"ziel": ["plan-f1"], "felder": {"funktion": "SA", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "wer ist heute nacht in probeheim", "auftraege": [{"ziel": ["plan-f1"], "felder": {"schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "wer ist morgen auf schicht", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wann": "morgen"}}]}
+{"satz": "wer macht am samstag übungstal", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "übungstal", "wann": "sa"}}]}
+{"satz": "wer steht dienstag in musterstadt", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "musterstadt", "wann": "di"}}]}
+{"satz": "zeig mir die leute von beispielhausen am freitag", "auftraege": [{"ziel": ["plan-f1"], "felder": {"wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "gibts änderungen für morgen", "auftraege": [{"ziel": ["plan-f10"], "felder": {"wann": "morgen"}}]}
+{"satz": "was hat sich seit gestern im plan geändert", "auftraege": [{"ziel": ["plan-f10"], "felder": {"wann": "gestern"}}]}
+{"satz": "wer hat am plan für dienstag rumgeschraubt", "auftraege": [{"ziel": ["plan-f10"], "felder": {"wann": "di"}}]}
+{"satz": "kommt hanno auf seine 40 stunden diese woche", "auftraege": [{"ziel": ["plan-f12", "plan-f40"], "felder": {"wer": "hanno", "wann": "diese woche"}}]}
+{"satz": "wie viele stunden steht kira im plan", "auftraege": [{"ziel": ["plan-f12", "plan-f40"], "felder": {"wer": "kira"}}]}
+{"satz": "wieviel nächte hat elif diese woche", "auftraege": [{"ziel": ["plan-f12", "plan-f40"], "felder": {"schicht": "N", "wer": "elif", "wann": "diese woche"}}]}
+{"satz": "wieviel stunden hat bruno nächste woche", "auftraege": [{"ziel": ["plan-f12", "plan-f40"], "felder": {"wer": "bruno", "wann": "nächste woche"}}]}
+{"satz": "mit wem arbeitet bruno am dienstag", "auftraege": [{"ziel": ["plan-f16"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "mit wem ist die gesa in testdorf", "auftraege": [{"ziel": ["plan-f16"], "felder": {"wer": "gesa", "wo": "testdorf"}}]}
+{"satz": "wen hat enno montag dabei", "auftraege": [{"ziel": ["plan-f16"], "felder": {"wer": "enno", "wann": "mo"}}]}
+{"satz": "wer ist mittwoch mit kira zusammen", "auftraege": [{"ziel": ["plan-f16"], "felder": {"wer": "kira", "wann": "mi"}}]}
+{"satz": "arbeitet kira mittwoch", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "kira", "wann": "mi"}}]}
+{"satz": "hat gesa freitag was", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "gesa", "wann": "fr"}}]}
+{"satz": "hat oda am samstag schicht", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "oda", "wann": "sa"}}]}
+{"satz": "is enno morgen eingeteilt", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "enno", "wann": "morgen"}}]}
+{"satz": "ist bruno am dienstag frei", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "kann ich cleo montag noch nehmen", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "cleo", "wann": "mo"}}]}
+{"satz": "was macht ida am donnerstag", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "ida", "wann": "do"}}]}
+{"satz": "wo ist hanno am montag", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "hanno", "wann": "mo"}}]}
+{"satz": "wo steckt der joris heute", "auftraege": [{"ziel": ["plan-f17"], "felder": {"wer": "joris", "wann": "heute"}}]}
+{"satz": "wer arbeitet diese woche zu viel", "auftraege": [{"ziel": ["plan-f18", "plan-f30"], "felder": {"wann": "diese woche"}}]}
+{"satz": "wer hat am wenigsten schichten nächste woche", "auftraege": [{"ziel": ["plan-f18", "plan-f30"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "wer hat nächste woche die meisten stunden", "auftraege": [{"ziel": ["plan-f18", "plan-f30"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "freie leute am 30.12.", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "30.12."}}]}
+{"satz": "hab ich mittwoch noch reserve", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "mi"}}]}
+{"satz": "ist am samstag noch jemand da", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "sa"}}]}
+{"satz": "wen kann ich donnerstag noch einsetzen", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "do"}}]}
+{"satz": "wen könnte ich morgen noch nach testdorf schicken", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wo": "testdorf", "wann": "morgen"}}]}
+{"satz": "wer hat dienstag nachts nichts", "auftraege": [{"ziel": ["plan-f2"], "felder": {"schicht": "N", "wann": "di"}}]}
+{"satz": "wer hat mittwoch noch nix", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "mi"}}]}
+{"satz": "wer is morgen frei", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "morgen"}}]}
+{"satz": "wer is noch zu haben am freitag", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "fr"}}]}
+{"satz": "wer ist am dienstag frei", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "di"}}]}
+{"satz": "wer ist dienstag frei und wo fehlen noch leute", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "di"}}, {"ziel": ["plan-f6"], "felder": {"wann": "di"}}]}
+{"satz": "wer ist montag nicht eingeteilt", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "mo"}}]}
+{"satz": "wer sitzt am dienstag zuhause", "auftraege": [{"ziel": ["plan-f2"], "felder": {"wann": "di"}}]}
+{"satz": "fehlt am freitag irgendwo die aufsicht", "auftraege": [{"ziel": ["plan-f20"], "felder": {"funktion": "SA", "wann": "fr"}}]}
+{"satz": "welche schicht ist nächste woche ohne sakra", "auftraege": [{"ziel": ["plan-f20"], "felder": {"funktion": "SA", "wann": "nächste woche"}}]}
+{"satz": "wo hab ich keine sakra am dienstag", "auftraege": [{"ziel": ["plan-f20"], "felder": {"funktion": "SA", "wann": "di"}}]}
+{"satz": "ist jemand am dienstag doppelt eingeplant", "auftraege": [{"ziel": ["plan-f21"], "felder": {"wann": "di"}}]}
+{"satz": "wer hat mittwoch zwei schichten", "auftraege": [{"ziel": ["plan-f21"], "felder": {"wann": "mi"}}]}
+{"satz": "hab ich den plan schon verschickt", "auftraege": [{"ziel": ["plan-f24"], "felder": {}}]}
+{"satz": "ist der plan für nächste woche schon raus", "auftraege": [{"ziel": ["plan-f24"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "wissen die leute schon wo sie montag hin müssen", "auftraege": [{"ziel": ["plan-f24"], "felder": {"wann": "mo"}}]}
+{"satz": "wie stark ist probeheim am donnerstag besetzt", "auftraege": [{"ziel": ["plan-f25"], "felder": {"wo": "probeheim", "wann": "do"}}]}
+{"satz": "wie viele sind mittwoch in testdorf", "auftraege": [{"ziel": ["plan-f25"], "felder": {"wo": "testdorf", "wann": "mi"}}]}
+{"satz": "wieviele leute hab ich montag in musterstadt", "auftraege": [{"ziel": ["plan-f25"], "felder": {"wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "wo sind dienstag die meisten leute", "auftraege": [{"ziel": ["plan-f25"], "felder": {"wann": "di"}}]}
+{"satz": "was ist diese woche alles ausgefallen", "auftraege": [{"ziel": ["plan-f27"], "felder": {"wann": "diese woche"}}]}
+{"satz": "welche schichten wurden storniert", "auftraege": [{"ziel": ["plan-f27"], "felder": {}}]}
+{"satz": "wieviele ausfälle hatten wir diese woche", "auftraege": [{"ziel": ["plan-f27"], "felder": {"wann": "diese woche"}}]}
+{"satz": "haben wir nächste woche genug leute", "auftraege": [{"ziel": ["plan-f29", "plan-f28"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "ist für montag alles klar", "auftraege": [{"ziel": ["plan-f29", "plan-f28"], "felder": {"wann": "mo"}}]}
+{"satz": "kriegen wir die nächste woche hin mit dem personal", "auftraege": [{"ziel": ["plan-f29", "plan-f28"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "haben alle für testdorf am mittwoch zugesagt", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wo": "testdorf", "wann": "mi"}}]}
+{"satz": "hat bruno den dienstag bestätigt", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "von wem fehlt mir die zusage für morgen", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wann": "morgen"}}]}
+{"satz": "wer hat abgesagt für freitag", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wann": "fr"}}]}
+{"satz": "wer hat für montag noch nicht bestätigt", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wann": "mo"}}]}
+{"satz": "wer hat noch nicht auf den plan reagiert", "auftraege": [{"ziel": ["plan-f4"], "felder": {}}]}
+{"satz": "wieviele zusagen fehlen noch für nächste woche", "auftraege": [{"ziel": ["plan-f4"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "auf wie vielen baustellen sind wir mittwoch", "auftraege": [{"ziel": ["plan-f44"], "felder": {"wann": "mi"}}]}
+{"satz": "was steht dienstag an", "auftraege": [{"ziel": ["plan-f44"], "felder": {"wann": "di"}}]}
+{"satz": "welche baustellen laufen morgen", "auftraege": [{"ziel": ["plan-f44"], "felder": {"wann": "morgen"}}]}
+{"satz": "wo arbeiten wir am montag überall", "auftraege": [{"ziel": ["plan-f44"], "felder": {"wann": "mo"}}]}
+{"satz": "wo sind wir am wochenende", "auftraege": [{"ziel": ["plan-f44"], "felder": {"wann": "sa,so"}}]}
+{"satz": "wo ist der treffpunkt in musterstadt", "auftraege": [{"ziel": ["plan-f45"], "felder": {"wo": "musterstadt"}}]}
+{"satz": "wo treffen sich die leute in testdorf am montag", "auftraege": [{"ziel": ["plan-f45"], "felder": {"wo": "testdorf", "wann": "mo"}}]}
+{"satz": "darf arvid dienstag früh nach der nachtschicht arbeiten", "auftraege": [{"ziel": ["plan-f5", "plan-f43"], "felder": {"schicht": "N", "wer": "arvid", "wann": "di"}}]}
+{"satz": "hat falk genug pause zwischen den schichten", "auftraege": [{"ziel": ["plan-f5", "plan-f43"], "felder": {"wer": "falk"}}]}
+{"satz": "passt die ruhezeit bei elif am montag", "auftraege": [{"ziel": ["plan-f5", "plan-f43"], "felder": {"wer": "elif", "wann": "mo"}}]}
+{"satz": "wer kommt nächste woche nicht auf 11 stunden ruhe", "auftraege": [{"ziel": ["plan-f5", "plan-f43"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "fehlt morgen irgendwo jemand", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "morgen"}}]}
+{"satz": "ist dienstag alles besetzt", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "di"}}]}
+{"satz": "sind in musterstadt am dienstag alle plätze voll", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wo": "musterstadt", "wann": "di"}}]}
+{"satz": "was ist am freitag noch nicht besetzt", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "fr"}}]}
+{"satz": "welche schichten sind nächste woche offen", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "wer fehlt noch in testdorf am mittwoch", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wo": "testdorf", "wann": "mi"}}]}
+{"satz": "wieviel leute fehlen mir am donnerstag", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "do"}}]}
+{"satz": "wo fehlen mir montag noch leute", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "mo"}}]}
+{"satz": "wo hab ich noch lücken", "auftraege": [{"ziel": ["plan-f6"], "felder": {}}]}
+{"satz": "wo klemmt es am montag mit den leuten", "auftraege": [{"ziel": ["plan-f6"], "felder": {"wann": "mo"}}]}
+{"satz": "wer fehlt am montag", "auftraege": [{"ziel": ["plan-f8"], "felder": {"wann": "mo"}}]}
+{"satz": "wer hat freitag frei genommen", "auftraege": [{"ziel": ["plan-f8"], "felder": {"wann": "fr"}}]}
+{"satz": "wer ist grad alles weg", "auftraege": [{"ziel": ["plan-f8"], "felder": {}}]}
+{"satz": "wer ist krank heute", "auftraege": [{"ziel": ["plan-f8"], "felder": {"wann": "heute"}}]}
+{"satz": "wer ist nächste woche im urlaub", "auftraege": [{"ziel": ["plan-f8"], "felder": {"wann": "nächste woche"}}]}
+{"satz": "enno braucht am montag noch jemand dazu", "auftraege": [{"ziel": ["po_dazu"], "felder": {"anzahl": "1", "wer": "enno", "wann": "mo"}}]}
+{"satz": "gib dem joris mittwoch verstärkung", "auftraege": [{"ziel": ["po_dazu"], "felder": {"wer": "joris", "wann": "mi"}}]}
+{"satz": "hanno ist dienstag allein, der braucht nen zweiten mann", "auftraege": [{"ziel": ["po_dazu"], "felder": {"anzahl": "1", "wer": "hanno", "wann": "di"}}]}
+{"satz": "stell der gesa freitag noch einen helfer zur seite", "auftraege": [{"ziel": ["po_dazu"], "felder": {"anzahl": "1", "funktion": "HELFER", "wer": "gesa", "wann": "fr"}}]}
+{"satz": "sverre will für donnerstag noch zwei leute haben", "auftraege": [{"ziel": ["po_dazu"], "felder": {"anzahl": "2", "wer": "sverre", "wann": "do"}}]}
+{"satz": "alba bleibt auch nächste woche in musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "alba", "wo": "musterstadt", "wann": "nächste woche"}}]}
+{"satz": "alba nach modellingen und zwar am donnerstag", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "alba", "wo": "modellingen", "wann": "do"}}]}
+{"satz": "arvid am 30.12. nach probeheim", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "arvid", "wo": "probeheim", "wann": "30.12."}}]}
+{"satz": "arvid soll die nachtschicht mittwoch in probeheim machen", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "N", "wer": "arvid", "wo": "probeheim", "wann": "mi"}}]}
+{"satz": "ayse mit pavel zusammen nach probeheim montag nacht", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "N", "wer": "ayse,pavel", "wo": "probeheim", "wann": "mo"}}]}
+{"satz": "bitte arvid heute noch nach kleinfelde einteilen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "arvid", "wo": "kleinfelde", "wann": "heute"}}]}
+{"satz": "bruno nächsten montag testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "bruno", "wo": "testdorf", "wann": "mo"}}]}
+{"satz": "bruno und alba ab 28.12. musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"offen": "ab", "wer": "bruno,alba", "wo": "musterstadt", "wann": "28.12."}}]}
+{"satz": "cleo donerstag und freitag in modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "cleo", "wo": "modellingen", "wann": "do,fr"}}]}
+{"satz": "dario am 29. nach beispielhausen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wann": "29.", "wer": "dario", "wo": "beispielhausen"}}]}
+{"satz": "der neue, pavel, geht montag mit nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "pavel", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "die ganze truppe von testdorf mittwoch nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "ALLE", "von": "testdorf", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "elif am dinstag nach testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "elif", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "elif die ganze nächste woche testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "elif", "wo": "testdorf", "wann": "nächste woche"}}]}
+{"satz": "enno is montag wieder da, setz ihn nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "enno", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "enno sakra mittwoch testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "SA", "wer": "enno", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "falk hat sich für samstag gemeldet, übungstal passt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "falk", "wo": "übungstal", "wann": "sa"}}]}
+{"satz": "für mittwoch bitte noch den linus nach modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "linus", "wo": "modellingen", "wann": "mi"}}]}
+{"satz": "gesa montag doch nach modellingen statt testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"von": "testdorf", "wo": "modellingen", "wer": "gesa", "wann": "mo"}}]}
+{"satz": "hanno mi nach testdorf und oda nach modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "hanno", "wann": "mi", "wo": "testdorf"}}, {"ziel": ["po_ein"], "felder": {"wer": "oda", "wann": "mi", "wo": "modellingen"}}]}
+{"satz": "hau den lasse noch in testdorf rein am dienstag", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "lasse", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "ich brauch den cleo dienstag in testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "cleo", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "ich will die mila am donnerstag in testdorf sehen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "mila", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "ida ist am mittwoch die sakra in kleinfelde", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "SA", "wer": "ida", "wo": "kleinfelde", "wann": "mi"}}]}
+{"satz": "ida macht dienstag die sakra in modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "SA", "wer": "ida", "wo": "modellingen", "wann": "di"}}]}
+{"satz": "jaro als sipo nach testdorf am montag", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "SI", "wer": "jaro", "wo": "testdorf", "wann": "mo"}}]}
+{"satz": "jaro büp freitag testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "BÜP", "wer": "jaro", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "jaro kann montag in kleinfelde aushelfen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "jaro", "wo": "kleinfelde", "wann": "mo"}}]}
+{"satz": "joris wechselt mittwoch nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "joris", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "kannst du romy am samstag nach übungstal tun", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "romy", "wo": "übungstal", "wann": "sa"}}]}
+{"satz": "kira geht dienstag zu testdorf und bruno dafür nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "kira", "wann": "di", "wo": "testdorf"}}, {"ziel": ["po_ein"], "felder": {"wer": "bruno", "wann": "di", "wo": "musterstadt"}}]}
+{"satz": "kira nach musterstadt montag und mittwoch", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "kira", "wo": "musterstadt", "wann": "mo,mi"}}]}
+{"satz": "kira und oda montag musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "kira,oda", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "kriegst du ayse mittwoch noch in testdorf unter", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "ayse", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "lass lasse am dienstag in testdorf mitlaufen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "lasse", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "lasse di testdorf, mila di musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "lasse", "wann": "di", "wo": "testdorf"}}, {"ziel": ["po_ein"], "felder": {"wer": "mila", "wann": "di", "wo": "musterstadt"}}]}
+{"satz": "lasse kommt donnerstag nach beispielhausen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "lasse", "wo": "beispielhausen", "wann": "do"}}]}
+{"satz": "linus soll ab mittwoch fest nach modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"offen": "ab", "wer": "linus", "wo": "modellingen", "wann": "mi"}}]}
+{"satz": "mach mal den piet für montag in modellingen fest", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "piet", "wo": "modellingen", "wann": "mo"}}]}
+{"satz": "mila darf mittwoch mal nach übungstal", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "mila", "wo": "übungstal", "wann": "mi"}}]}
+{"satz": "mila dienstag nachmittag testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "S", "wer": "mila", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "mila von montag bis mittwoch in testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "mila", "wo": "testdorf", "wann": "mo-mi"}}]}
+{"satz": "milan ab montag drei tage nach kleinfelde", "auftraege": [{"ziel": ["po_ein"], "felder": {"wann": "mo+3", "wer": "milan", "wo": "kleinfelde"}}]}
+{"satz": "milan und zoe die nächsten zwei nächte probeheim", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "N", "wann": "2 nächte", "wer": "milan,zoe", "wo": "probeheim"}}]}
+{"satz": "nico freitach testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "nico", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "nico geht dienstag statt musterstadt nach testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"von": "musterstadt", "wo": "testdorf", "wer": "nico", "wann": "di"}}]}
+{"satz": "nimm nico am freitag mit rein in testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "nico", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "oda di bis do beispielhausen", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "oda", "wo": "beispielhausen", "wann": "di-do"}}]}
+{"satz": "piet soll morgen in musterstadt arbeiten", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "piet", "wo": "musterstadt", "wann": "morgen"}}]}
+{"satz": "plan den falk für die nachtschicht am donnerstag in probeheim ein", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "N", "wer": "falk", "wo": "probeheim", "wann": "do"}}]}
+{"satz": "plane oda vom 28. bis 30. in bad muster ein", "auftraege": [{"ziel": ["po_ein"], "felder": {"wann": "28.-30.", "wer": "oda", "wo": "bad muster"}}]}
+{"satz": "quinn am 2. januar übungstal", "auftraege": [{"ziel": ["po_ein"], "felder": {"wann": "2.1.", "wer": "quinn", "wo": "übungstal"}}]}
+{"satz": "quinn und piet morgen früh modellingen", "auftraege": [{"ziel": ["po_ein"], "felder": {"schicht": "F", "wer": "quinn,piet", "wo": "modellingen", "wann": "morgen"}}]}
+{"satz": "romy hat dienstag luft, tu sie nach testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "romy", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "schieb alle aus kleinfelde am montag nach bad muster", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "ALLE", "von": "kleinfelde", "wo": "bad muster", "wann": "mo"}}]}
+{"satz": "setz mir den silas für silvester nach probeheim", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "silas", "wo": "probeheim", "wann": "31.12."}}]}
+{"satz": "silas springt am freitag in beispielhausen mit ein", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "silas", "wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "stell den tarek mittwoch nach bad muster", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "tarek", "wo": "bad muster", "wann": "mi"}}]}
+{"satz": "tarek und wanda als helfer am dienstag bad muster", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "HELFER", "wer": "tarek,wanda", "wo": "bad muster", "wann": "di"}}]}
+{"satz": "trag ein: silas, mittwoch, testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "silas", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "trag nico für freitag in probeheim ein", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "nico", "wo": "probeheim", "wann": "fr"}}]}
+{"satz": "tu mir den hanno mal auf musterstadt am mittwoch", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "hanno", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "versetz bruno dienstag von musterstadt nach testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"von": "musterstadt", "wo": "testdorf", "wer": "bruno", "wann": "di"}}]}
+{"satz": "wanda soll am wochenende in übungstal arbeiten", "auftraege": [{"ziel": ["po_ein"], "felder": {"wann": "sa,so", "wer": "wanda", "wo": "übungstal"}}]}
+{"satz": "wanda und milan ham zeit donnerstag, testdorf bitte", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "wanda,milan", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "wanda übermorgen beispielhausen helfer", "auftraege": [{"ziel": ["po_ein"], "felder": {"funktion": "HELFER", "wer": "wanda", "wo": "beispielhausen", "wann": "übermorgen"}}]}
+{"satz": "wir nehmen kira am freitag für testdorf", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "kira", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "zieh sverre am dienstag nach testdorf rüber", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "sverre", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "zoe montag bitte zum enno nach musterstadt", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "zoe", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "zoe soll lieber nach testdorf am freitag", "auftraege": [{"ziel": ["po_ein"], "felder": {"wer": "zoe", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "arvid raus und nico rein für heute nacht", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "arvid", "wer": "nico", "schicht": "N", "wann": "heute"}}]}
+{"satz": "ayse kriegt mittwoch die schicht von quinn", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "quinn", "wer": "ayse", "wann": "mi"}}]}
+{"satz": "bruno raus, kira rein, montag", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "bruno", "wer": "kira", "wann": "mo"}}]}
+{"satz": "bruno sagt für mittwoch ab, wir nehmen silas", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "bruno", "wer": "silas", "wann": "mi"}}]}
+{"satz": "der dario hat arzttermin mittwoch, setz pavel für ihn ein", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "dario", "wer": "pavel", "wann": "mi"}}]}
+{"satz": "enno macht montag für linus die sakra", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "linus", "wer": "enno", "funktion": "SA", "wann": "mo"}}]}
+{"satz": "ersetze joris am dienstag durch kira", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "joris", "wer": "kira", "wann": "di"}}]}
+{"satz": "für die gesa kommt freitag die mila", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "gesa", "wer": "mila", "wann": "fr"}}]}
+{"satz": "gesa mittwoch raus ida rein", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "gesa", "wer": "ida", "wann": "mi"}}]}
+{"satz": "hanno kann dienstag nicht, nimm lasse", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "hanno", "wer": "lasse", "wann": "di"}}]}
+{"satz": "ida soll enno am mittwoch ablösen", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "enno", "wer": "ida", "wann": "mi"}}]}
+{"satz": "jaro ist verletzt, dienstag bitte piet", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "jaro", "wer": "piet", "wann": "di"}}]}
+{"satz": "kannst du cleo am montag durch tarek ersetzen", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "cleo", "wer": "tarek", "wann": "mo"}}]}
+{"satz": "kira für joris am dienstag", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "joris", "wer": "kira", "wann": "di"}}]}
+{"satz": "lasse kommt für hanno am mittwoch", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "hanno", "wer": "lasse", "wann": "mi"}}]}
+{"satz": "linus hat donnerstag urlaub, enno macht seine schicht", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "linus", "wer": "enno", "wann": "do"}}]}
+{"satz": "mach für cleo den jaro rein am donnerstag", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "cleo", "wer": "jaro", "wann": "do"}}]}
+{"satz": "montag silas anstelle von bruno", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "bruno", "wer": "silas", "wann": "mo"}}]}
+{"satz": "nicht hanno sondern lasse am mittwoch", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "hanno", "wer": "lasse", "wann": "mi"}}]}
+{"satz": "nico übernimmt freitag die schicht von piet", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "piet", "wer": "nico", "wann": "fr"}}]}
+{"satz": "oda statt alba am montag", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "alba", "wer": "oda", "wann": "mo"}}]}
+{"satz": "pavel den platz von dario geben am freitag", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "dario", "wer": "pavel", "wann": "fr"}}]}
+{"satz": "schick mila statt romy am montag nach testdorf", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "romy", "wer": "mila", "wo": "testdorf", "wann": "mo"}}]}
+{"satz": "sverre donnerstag weg, ida rein als sakra", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "sverre", "wer": "ida", "funktion": "SA", "wann": "do"}}]}
+{"satz": "sverre fehlt am montag, quinn macht das", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "sverre", "wer": "quinn", "wann": "mo"}}]}
+{"satz": "wanda is krank, zoe geht dienstag hin", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "wanda", "wer": "zoe", "wann": "di"}}]}
+{"satz": "wechsel den falk freitag gegen milan aus", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "falk", "wer": "milan", "wann": "fr"}}]}
+{"satz": "zoe springt morgen für ayse ein", "auftraege": [{"ziel": ["po_ersatz"], "felder": {"statt": "ayse", "wer": "zoe", "wann": "morgen"}}]}
+{"satz": "alle raus aus testdorf am mittwoch", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "ALLE", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "arvid mittwoch aus der nachtschicht nehmen", "auftraege": [{"ziel": ["po_frei"], "felder": {"schicht": "N", "wer": "arvid", "wann": "mi"}}]}
+{"satz": "bruno di raus", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "cleo die ganze nächste woche freigeben", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "cleo", "wann": "nächste woche"}}]}
+{"satz": "dario morgen daheim lassen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "dario", "wann": "morgen"}}]}
+{"satz": "der enno macht montag nich mit", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "enno", "wann": "mo"}}]}
+{"satz": "enno montag frei und alba macht die sakra", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "enno", "wann": "mo"}}, {"ziel": ["po_funktion"], "felder": {"wer": "alba", "wann": "mo", "funktion": "SA"}}]}
+{"satz": "falk kriegt den freitag frei", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "falk", "wann": "fr"}}]}
+{"satz": "für mittwoch bitte ida wieder austragen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "ida", "wann": "mi"}}]}
+{"satz": "gesa montag streichen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "gesa", "wann": "mo"}}]}
+{"satz": "hanno ist zu viel in modellingen am montag", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "hanno", "wo": "modellingen", "wann": "mo"}}]}
+{"satz": "hanno und cleo mittwoch frei", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "hanno,cleo", "wann": "mi"}}]}
+{"satz": "jaro braucht mittwoch nicht kommen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "jaro", "wann": "mi"}}]}
+{"satz": "jaro soll sich am dienstag ausruhen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "jaro", "wann": "di"}}]}
+{"satz": "kira soll montag nicht nach testdorf", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "kira", "wo": "testdorf", "wann": "mo"}}]}
+{"satz": "kira und oda bitte am freitag nicht einplanen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "kira,oda", "wann": "fr"}}]}
+{"satz": "lass den enno am montag zuhause", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "enno", "wann": "mo"}}]}
+{"satz": "lasse muss montag zum amt, nimm ihn runter", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "lasse", "wann": "mo"}}]}
+{"satz": "linus am donnerstag bitte weglassen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "linus", "wann": "do"}}]}
+{"satz": "mach mal den tarek am freitag frei", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "tarek", "wann": "fr"}}]}
+{"satz": "mila di mi frei", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "mila", "wann": "di,mi"}}]}
+{"satz": "milan hat donnerstag geburtstag, gib ihm frei", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "milan", "wann": "do"}}]}
+{"satz": "nimm bruno am dienstag raus", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "nimm cleo dienstag raus und frag nico ob er kann", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "cleo", "wann": "di"}}, {"ziel": ["plan-a7"], "felder": {"wer": "nico", "wann": "di"}}]}
+{"satz": "nimm mir die ayse montag vom plan", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "ayse", "wann": "mo"}}]}
+{"satz": "nur den bruno raus am dienstag, rest bleibt", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "bruno", "wann": "di"}}]}
+{"satz": "oda montag bis mittwoch raus", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "oda", "wann": "mo-mi"}}]}
+{"satz": "romy will mittwoch frei haben, mach das", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "romy", "wann": "mi"}}]}
+{"satz": "schmeiß den nico dienstag aus testdorf", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "nico", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "sverre dienstag und donnerstag freimachen", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "sverre", "wann": "di,do"}}]}
+{"satz": "testdorf am dienstag ohne joris", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "joris", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "trag silas am freitag aus", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "silas", "wann": "fr"}}]}
+{"satz": "tu den silas wieder runter für donnerstag", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "silas", "wann": "do"}}]}
+{"satz": "wanda hat genug stunden, freitag frei geben", "auftraege": [{"ziel": ["po_frei"], "felder": {"wer": "wanda", "wann": "fr"}}]}
+{"satz": "alba macht am montag sakra", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SA", "wer": "alba", "wann": "mo"}}]}
+{"satz": "dario am mittwoch nicht helfer sondern sipo", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SI", "vorher": "HELFER", "wer": "dario", "wann": "mi"}}]}
+{"satz": "gesa soll mittwoch die aufsicht machen", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SA", "wer": "gesa", "wann": "mi"}}]}
+{"satz": "ida ist montag nur sicherungsposten", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SI", "wer": "ida", "wann": "mo"}}]}
+{"satz": "joris steht am freitag falsch drin, der ist büp", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "BÜP", "wer": "joris", "wann": "fr"}}]}
+{"satz": "linus di als si laufen lassen", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SI", "wer": "linus", "wann": "di"}}]}
+{"satz": "änder die funktion von enno am dienstag auf sas", "auftraege": [{"ziel": ["po_funktion"], "felder": {"funktion": "SAS", "wer": "enno", "wann": "di"}}]}
+{"satz": "elif packt die nacht heute nicht", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"schicht": "N", "wer": "elif", "wann": "heute"}}]}
+{"satz": "gesa will mittwoch nicht arbeiten", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "gesa", "wann": "mi"}}]}
+{"satz": "ida hat für mittwoch abgesagt", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "ida", "wann": "mi"}}]}
+{"satz": "joris schafft montag nicht", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "joris", "wann": "mo"}}]}
+{"satz": "kira ist am donnerstag verhindert", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "kira", "wann": "do"}}]}
+{"satz": "lasse geht am montag nicht, kind ist da", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "lasse", "wann": "mo"}}]}
+{"satz": "mila möchte dienstag lieber nicht", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "mila", "wann": "di"}}]}
+{"satz": "nico hat da samstag schon was vor", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "nico", "wann": "sa"}}]}
+{"satz": "oda mag freitag nich nach testdorf", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "oda", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "piet am mittwoch unmöglich", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "piet", "wann": "mi"}}]}
+{"satz": "silas hat gesagt er kann donnerstag nicht", "auftraege": [{"ziel": ["po_kann_nicht"], "felder": {"wer": "silas", "wann": "do"}}]}
+{"satz": "bruno soll dienstag statt montag nach musterstadt", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "mo", "wann": "di", "wer": "bruno", "wo": "musterstadt"}}]}
+{"satz": "cleo arbeitet am 30. statt am 29.", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "29.", "wann": "30.", "wer": "cleo"}}]}
+{"satz": "enno macht dienstag frei und dafür samstag übungstal", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "di", "wann": "sa", "wer": "enno", "wo": "übungstal"}}]}
+{"satz": "ida lieber donnerstag als dienstag in testdorf", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "di", "wann": "do", "wer": "ida", "wo": "testdorf"}}]}
+{"satz": "kira kommt mittwoch anstatt freitag", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "fr", "wann": "mi", "wer": "kira"}}]}
+{"satz": "lasse erst mittwoch, montag doch nicht", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "mo", "wann": "mi", "wer": "lasse"}}]}
+{"satz": "leg die schicht von hanno vom montag auf den mittwoch", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "mo", "wann": "mi", "wer": "hanno"}}]}
+{"satz": "mila von mo auf do in beispielhausen", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "mo", "wann": "do", "wer": "mila", "wo": "beispielhausen"}}]}
+{"satz": "oda will freitag gegen samstag haben", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "fr", "wann": "sa", "wer": "oda"}}]}
+{"satz": "verschieb den nico einen tag nach hinten, von di auf mi", "auftraege": [{"ziel": ["po_person_tag"], "felder": {"von_tag": "di", "wann": "mi", "wer": "nico"}}]}
+{"satz": "bruno arbeitet dienstag nur bis 12", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "-12", "wer": "bruno", "wann": "di"}}]}
+{"satz": "enno di erst ab 8", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "8-", "wer": "enno", "wann": "di"}}]}
+{"satz": "hanno mo nur vormittags", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "-12", "wer": "hanno", "wann": "mo"}}]}
+{"satz": "joris am freitag schon ab 5", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "5-", "wer": "joris", "wann": "fr"}}]}
+{"satz": "kira kommt mittwoch erst um 9", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "9-", "wer": "kira", "wann": "mi"}}]}
+{"satz": "lass die ida donnerstag eine stunde früher gehen", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"um": "60", "richtung": "früher", "wer": "ida", "wann": "do"}}]}
+{"satz": "lasse bleibt freitag zwei stunden länger", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"um": "120", "richtung": "länger", "wer": "lasse", "wann": "fr"}}]}
+{"satz": "nico geht montag schon um 11, kita", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "-11", "wer": "nico", "wann": "mo"}}]}
+{"satz": "oda macht am dienstag bis 18 uhr durch", "auftraege": [{"ziel": ["po_person_zeit"], "felder": {"zeit": "-18", "wer": "oda", "wann": "di"}}]}
+{"satz": "bad muster braucht am montag einen büp", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "funktion": "BÜP", "wo": "bad muster", "wann": "mo"}}]}
+{"satz": "bedarf für testdorf nächste woche: jeden tag 3 si", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "3", "funktion": "SI", "wo": "testdorf", "wann": "nächste woche"}}]}
+{"satz": "brauch noch einen für testdorf donnerstag", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "für die sperrung in probeheim am 2.1. brauch ich 4 si und eine sakra", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "4,1", "funktion": "SI,SA", "wo": "probeheim", "wann": "2.1."}}]}
+{"satz": "häng in übungstal am sonntag noch zwei plätze dran", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "wo": "übungstal", "wann": "so"}}]}
+{"satz": "in beispielhausen fehlt freitag ein helfer, mach einen platz auf", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "funktion": "HELFER", "wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "leg eine nachtschicht in musterstadt am mittwoch an", "auftraege": [{"ziel": ["po_posten"], "felder": {"schicht": "N", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "leg in kleinfelde am donnerstag drei sicherungsposten an", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "3", "funktion": "SI", "wo": "kleinfelde", "wann": "do"}}]}
+{"satz": "modellingen mittwoch zwei helfer extra", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "funktion": "HELFER", "wo": "modellingen", "wann": "mi"}}]}
+{"satz": "modellingen mo noch wer als sicherungsaufsicht nötig", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "funktion": "SA", "wo": "modellingen", "wann": "mo"}}]}
+{"satz": "montag testdorf bitte doppelt besetzen", "auftraege": [{"ziel": ["po_posten"], "felder": {"wo": "testdorf", "wann": "mo"}}]}
+{"satz": "neue schicht in bad muster am freitag 6 bis 14 mit 2 sipos", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "funktion": "SI", "zeit": "6-14", "wo": "bad muster", "wann": "fr"}}]}
+{"satz": "noch eine sakra für musterstadt am montag", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "funktion": "SA", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "offene posten anlegen: beispielhausen, dienstag, 2 helfer", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "funktion": "HELFER", "wo": "beispielhausen", "wann": "di"}}]}
+{"satz": "plan am samstag was in kleinfelde mit drei leuten", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "3", "wo": "kleinfelde", "wann": "sa"}}]}
+{"satz": "probeheim heute nacht zwei mann mehr", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "stock testdorf am mittwoch um einen posten auf", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "testdorf mi einer zu wenig", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "wir brauchen in testdorf am dienstag noch 2 si", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "2", "funktion": "SI", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "wir machen dienstag in musterstadt auch eine spätschicht", "auftraege": [{"ziel": ["po_posten"], "felder": {"schicht": "S", "wo": "musterstadt", "wann": "di"}}]}
+{"satz": "übungstal samstag 8 bis 16 ein sa und zwei si", "auftraege": [{"ziel": ["po_posten"], "felder": {"anzahl": "1,2", "funktion": "SA,SI", "zeit": "8-16", "wo": "übungstal", "wann": "sa"}}]}
+{"satz": "bad muster mi keine drei mann, zwei genügen", "auftraege": [{"ziel": ["po_reicht"], "felder": {"anzahl": "2", "wo": "bad muster", "wann": "mi"}}]}
+{"satz": "beispielhausen montag einer weniger", "auftraege": [{"ziel": ["po_reicht"], "felder": {"weniger": "1", "wo": "beispielhausen", "wann": "mo"}}]}
+{"satz": "in kleinfelde sind dienstag zwei zu viel", "auftraege": [{"ziel": ["po_reicht"], "felder": {"weniger": "2", "wo": "kleinfelde", "wann": "di"}}]}
+{"satz": "in testdorf reicht am dienstag einer", "auftraege": [{"ziel": ["po_reicht"], "felder": {"anzahl": "1", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "keine sakra mehr in testdorf am freitag", "auftraege": [{"ziel": ["po_reicht"], "felder": {"funktion": "SA", "anzahl": "0", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "musterstadt braucht mittwoch nur zwei leute", "auftraege": [{"ziel": ["po_reicht"], "felder": {"anzahl": "2", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "musterstadt do einen posten streichen", "auftraege": [{"ziel": ["po_reicht"], "felder": {"weniger": "1", "wo": "musterstadt", "wann": "do"}}]}
+{"satz": "probeheim heute nacht langt eine sakra", "auftraege": [{"ziel": ["po_reicht"], "felder": {"anzahl": "1", "funktion": "SA", "schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "frag alle ob sie montag in testdorf können", "auftraege": [{"ziel": ["po_runde"], "felder": {"wo": "testdorf", "wann": "mo"}}]}
+{"satz": "frag in die runde wer samstag kann", "auftraege": [{"ziel": ["po_runde"], "felder": {"wann": "sa"}}]}
+{"satz": "frag mal alle wer silvester nachts arbeiten will", "auftraege": [{"ziel": ["po_runde"], "felder": {"schicht": "N", "wann": "31.12."}}]}
+{"satz": "kannst du rumfragen wer mittwoch zeit hat", "auftraege": [{"ziel": ["po_runde"], "felder": {"wann": "mi"}}]}
+{"satz": "schreib den freien leuten ob einer dienstag einspringen will", "auftraege": [{"ziel": ["po_runde"], "felder": {"wann": "di"}}]}
+{"satz": "wer hat lust auf sonntag, frag mal rum", "auftraege": [{"ziel": ["po_runde"], "felder": {"wann": "so"}}]}
+{"satz": "alle schichten am mittwoch absagen wegen sturm", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "ALLE", "grund": "sturm", "wann": "mi"}}]}
+{"satz": "bad muster am dienstag flach, kein strom", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "kein strom", "wo": "bad muster", "wann": "di"}}]}
+{"satz": "bahn hat musterstadt am dienstag gesperrt, schicht absagen", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "bahn hat gesperrt", "wo": "musterstadt", "wann": "di"}}]}
+{"satz": "beispielhausen fr zu, kein sipla", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "kein sipla", "wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "cancel mal testdorf am freitag", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "testdorf", "wann": "fr"}}]}
+{"satz": "die frühschicht in musterstadt am mittwoch absagen", "auftraege": [{"ziel": ["po_storno"], "felder": {"schicht": "F", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "die nachtschicht in probeheim am montag braucht keiner, weg damit", "auftraege": [{"ziel": ["po_storno"], "felder": {"schicht": "N", "wo": "probeheim", "wann": "mo"}}]}
+{"satz": "die schicht in beispielhausen am freitag stornieren", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "die sperrung in modellingen ist gecancelt, dienstag fällt weg", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "sperrung ist gecancelt", "wo": "modellingen", "wann": "di"}}]}
+{"satz": "dienstag kein testdorf mehr, geld ist alle", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "geld ist alle", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "freitag ist feiertag, in musterstadt arbeitet keiner", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "feiertag", "wo": "musterstadt", "wann": "fr"}}]}
+{"satz": "heute abend probeheim entfällt", "auftraege": [{"ziel": ["po_storno"], "felder": {"schicht": "S", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "in kleinfelde ist montag keine arbeit", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "kleinfelde", "wann": "mo"}}]}
+{"satz": "in übungstal ist am sonntag nichts los, nimm die schicht raus", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "übungstal", "wann": "so"}}]}
+{"satz": "kein dienst in probeheim heute nacht", "auftraege": [{"ziel": ["po_storno"], "felder": {"schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "kleinfelde am 2.1. fällt ins wasser", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "kleinfelde", "wann": "2.1."}}]}
+{"satz": "kunde hat testdorf für donnerstag abgesagt", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "kunde hat abgesagt", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "lass modellingen am montag ausfallen", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "modellingen", "wann": "mo"}}]}
+{"satz": "mach die baustelle beispielhausen am mittwoch zu", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "beispielhausen", "wann": "mi"}}]}
+{"satz": "musterstadt fällt dienstag aus, bruno und alba nach testdorf", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "musterstadt", "wann": "di"}}, {"ziel": ["po_ein"], "felder": {"wer": "bruno,alba", "wann": "di", "wo": "testdorf"}}]}
+{"satz": "musterstadt mo und di absagen", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "musterstadt", "wann": "mo,di"}}]}
+{"satz": "probeheim donnerstag nacht streichen", "auftraege": [{"ziel": ["po_storno"], "felder": {"schicht": "N", "wo": "probeheim", "wann": "do"}}]}
+{"satz": "sag alles ab am freitag, es schneit", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "ALLE", "grund": "es schneit", "wann": "fr"}}]}
+{"satz": "sag die leute in bad muster für morgen ab", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "bad muster", "wann": "morgen"}}]}
+{"satz": "sag testdorf am mittwoch ab", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "testdorf", "wann": "mi"}}]}
+{"satz": "storno testdorf 30.12.", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "testdorf", "wann": "30.12."}}]}
+{"satz": "testdorf mi ab, gleis ist noch belegt", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "gleis ist noch belegt", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "testdorf muss am donnerstag ausfallen, lok fehlt", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "lok fehlt", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "testdorf wird morgen nix", "auftraege": [{"ziel": ["po_storno"], "felder": {"wo": "testdorf", "wann": "morgen"}}]}
+{"satz": "übungstal am samstag gestrichen, bagger kaputt", "auftraege": [{"ziel": ["po_storno"], "felder": {"grund": "bagger kaputt", "wo": "übungstal", "wann": "sa"}}]}
+{"satz": "bahn hat verschoben: beispielhausen nicht freitag sondern samstag", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "fr", "wann": "sa", "wo": "beispielhausen"}}]}
+{"satz": "mach bad muster am 30.12. statt am 29.12.", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "29.12.", "wann": "30.12.", "wo": "bad muster"}}]}
+{"satz": "musterstadt montag geht erst dienstag", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "mo", "wann": "di", "wo": "musterstadt"}}]}
+{"satz": "schieb kleinfelde einen tag weiter, von mi auf do", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "mi", "wann": "do", "wo": "kleinfelde"}}]}
+{"satz": "sperrpause testdorf ist jetzt freitag und nicht mehr mittwoch", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "mi", "wann": "fr", "wo": "testdorf"}}]}
+{"satz": "testdorf dienstag statt montag", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "mo", "wann": "di", "wo": "testdorf"}}]}
+{"satz": "verleg testdorf von mittwoch auf donnerstag", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "mi", "wann": "do", "wo": "testdorf"}}]}
+{"satz": "übungstal samstag lieber sonntag", "auftraege": [{"ziel": ["po_tag"], "felder": {"von_tag": "sa", "wann": "so", "wo": "übungstal"}}]}
+{"satz": "alle schichten am montag eine halbe stunde später", "auftraege": [{"ziel": ["po_versatz"], "felder": {"wo": "ALLE", "um": "30", "richtung": "später", "wann": "mo"}}]}
+{"satz": "bad muster dienstag zwei stunden dranhängen", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "120", "richtung": "länger", "wo": "bad muster", "wann": "di"}}]}
+{"satz": "beispielhausen montag beginnt eine stunde später", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "später", "teil": "beginn", "wo": "beispielhausen", "wann": "mo"}}]}
+{"satz": "die sperrung verschiebt sich, modellingen am dienstag zwei stunden nach hinten", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "120", "richtung": "später", "wo": "modellingen", "wann": "di"}}]}
+{"satz": "häng in übungstal am samstag noch ne stunde dran", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "länger", "wo": "übungstal", "wann": "sa"}}]}
+{"satz": "in musterstadt is donnerstag ne stunde eher schluss", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "früher", "teil": "ende", "wo": "musterstadt", "wann": "do"}}]}
+{"satz": "mach musterstadt am montag eine stunde länger", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "länger", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "musterstadt mi 15 min früher", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "15", "richtung": "früher", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "nächste woche testdorf jeden tag eine std länger", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "länger", "wo": "testdorf", "wann": "nächste woche"}}]}
+{"satz": "probeheim heute nacht halbe stunde kürzer", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "30", "richtung": "kürzer", "schicht": "N", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "testdorf freitag drei stunden weniger", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "180", "richtung": "kürzer", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "testdorf mittwoch eine stunde früher", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "früher", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "testdorf mittwoch eine stunde länger und noch einen helfer dazu", "auftraege": [{"ziel": ["po_versatz"], "felder": {"wo": "testdorf", "wann": "mi", "um": "60", "richtung": "länger"}}, {"ziel": ["po_posten"], "felder": {"wo": "testdorf", "wann": "mi", "anzahl": "1", "funktion": "HELFER"}}]}
+{"satz": "testdorf morgen anderthalb stunden früher los", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "90", "richtung": "früher", "teil": "beginn", "wo": "testdorf", "wann": "morgen"}}]}
+{"satz": "zieh beispielhausen am freitag eine stunde vor", "auftraege": [{"ziel": ["po_versatz"], "felder": {"um": "60", "richtung": "früher", "wo": "beispielhausen", "wann": "fr"}}]}
+{"satz": "freie sipos am dienstag", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "SI", "wann": "di"}}]}
+{"satz": "gibts noch jemand mit sakra für mittwoch", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "SA", "wann": "mi"}}]}
+{"satz": "hab ich montag noch einen büp übrig", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "BÜP", "wann": "mo"}}]}
+{"satz": "ist noch ein sas frei am samstag", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "SAS", "wann": "sa"}}]}
+{"satz": "wer darf in musterstadt am montag als büp ran", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "BÜP", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "wer kann am mittwoch als sakra", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "SA", "wann": "mi"}}]}
+{"satz": "wer könnte freitag die aufsicht in testdorf machen", "auftraege": [{"ziel": ["po_wer_frei", "plan-f23", "plan-f3"], "felder": {"funktion": "SA", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "arbeitszeit probeheim am montag 22:30 bis 6:30", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "22:30-6:30", "wo": "probeheim", "wann": "mo"}}]}
+{"satz": "die in testdorf sollen freitag schon um 13 uhr heim", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "-13", "wo": "testdorf", "wann": "fr"}}]}
+{"satz": "die schicht in musterstadt geht am dienstag bis 18 uhr", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "-18", "wo": "musterstadt", "wann": "di"}}]}
+{"satz": "dienstag in musterstadt um sechs anfangen", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "6-", "wo": "musterstadt", "wann": "di"}}]}
+{"satz": "in musterstadt ist mittwoch schon um 12 schluss", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "-12", "wo": "musterstadt", "wann": "mi"}}]}
+{"satz": "kannst du kleinfelde montag auf 7 legen", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "7-", "wo": "kleinfelde", "wann": "mo"}}]}
+{"satz": "kleinfelde dienstag lieber spätschicht", "auftraege": [{"ziel": ["po_zeit"], "felder": {"schicht": "S", "wo": "kleinfelde", "wann": "di"}}]}
+{"satz": "mach aus der frühschicht in musterstadt am donnerstag eine nachtschicht", "auftraege": [{"ziel": ["po_zeit"], "felder": {"schicht": "N", "wo": "musterstadt", "wann": "do"}}]}
+{"satz": "mach musterstadt montag ab 8 und testdorf dienstag ab 7", "auftraege": [{"ziel": ["po_zeit"], "felder": {"wo": "musterstadt", "wann": "mo", "zeit": "8-"}}, {"ziel": ["po_zeit"], "felder": {"wo": "testdorf", "wann": "di", "zeit": "7-"}}]}
+{"satz": "modellingen di 9 bis 17", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "9-17", "wo": "modellingen", "wann": "di"}}]}
+{"satz": "montag müssen die in modellingen um 5 da sein", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "5-", "wo": "modellingen", "wann": "mo"}}]}
+{"satz": "musterstadt montag 6 bis 14", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "6-14", "wo": "musterstadt", "wann": "mo"}}]}
+{"satz": "nächste woche testdorf immer erst ab 8", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "8-", "wo": "testdorf", "wann": "nächste woche"}}]}
+{"satz": "probeheim donnerstag 21 bis 5", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "21-5", "wo": "probeheim", "wann": "do"}}]}
+{"satz": "probeheim heute erst um 23 uhr", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "23-", "wo": "probeheim", "wann": "heute"}}]}
+{"satz": "schieb testdorf am donnerstag auf 8", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "8-", "wo": "testdorf", "wann": "do"}}]}
+{"satz": "sperrung in bad muster is mittwoch erst ab 10", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "10-", "wo": "bad muster", "wann": "mi"}}]}
+{"satz": "stell die schicht in testdorf am montag auf nacht um", "auftraege": [{"ziel": ["po_zeit"], "felder": {"schicht": "N", "wo": "testdorf", "wann": "mo"}}]}
+{"satz": "testdorf am dienstag von 7 bis 15 uhr", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "7-15", "wo": "testdorf", "wann": "di"}}]}
+{"satz": "testdorf mi 7-15 uhr", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "7-15", "wo": "testdorf", "wann": "mi"}}]}
+{"satz": "testdorf morgen 6 uhr start nicht 7", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "6-", "wo": "testdorf", "wann": "morgen"}}]}
+{"satz": "verlängere beispielhausen am mittwoch bis 17 uhr", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "-17", "wo": "beispielhausen", "wann": "mi"}}]}
+{"satz": "änder die uhrzeit in bad muster am dienstag auf 5 bis 13", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "5-13", "wo": "bad muster", "wann": "di"}}]}
+{"satz": "übungstal am sonntag von acht bis vier", "auftraege": [{"ziel": ["po_zeit"], "felder": {"zeit": "8-16", "wo": "übungstal", "wann": "so"}}]}
+{"satz": "bruno war mittwoch gelöscht, bitte wieder rein", "auftraege": [{"ziel": ["po_zurueck"], "felder": {"wer": "bruno", "wann": "mi"}}]}
+{"satz": "die gestrichene schicht von gesa am freitag wiederherstellen", "auftraege": [{"ziel": ["po_zurueck"], "felder": {"wer": "gesa", "wann": "fr"}}]}
+{"satz": "hol die schicht von enno am dienstag wieder zurück", "auftraege": [{"ziel": ["po_zurueck"], "felder": {"wer": "enno", "wann": "di"}}]}
+{"satz": "ich hab aus versehen joris am montag entfernt, zurück damit", "auftraege": [{"ziel": ["po_zurueck"], "felder": {"wer": "joris", "wann": "mo"}}]}
+{"satz": "mach das rausnehmen von kira am montag rückgängig", "auftraege": [{"ziel": ["po_zurueck"], "felder": {"wer": "kira", "wann": "mo"}}]}
+{"satz": "bestätige die schicht von kira am montag", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "kira", "wann": "mo"}}]}
+{"satz": "cleo hat dienstag ok gegeben", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "cleo", "wann": "di"}}]}
+{"satz": "enno sagt ja für donnerstag", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "enno", "wann": "do"}}]}
+{"satz": "gesa hat für dienstag zugesagt", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "gesa", "wann": "di"}}]}
+{"satz": "hanno hat angerufen, montag geht klar", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "hanno", "wann": "mo"}}]}
+{"satz": "trag für joris am freitag die zusage ein", "auftraege": [{"ziel": ["po_zusage"], "felder": {"wer": "joris", "wann": "fr"}}]}
