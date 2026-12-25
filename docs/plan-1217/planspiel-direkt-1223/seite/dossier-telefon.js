@@ -28,18 +28,28 @@ const DOST = (() => {
   /* ---------- Die Zeile oben im Blatt ---------- */
   const B = document.createElement('div'); B.id = 'dosTel'; B.hidden = true; ($('ruheSuche') || $('griff')).insertAdjacentElement('afterend', B);
   const worte = w => `<b>${rein(w.ort)}</b><small><span>${rein(w.tag)}</span><i style="color:${w.farbe}">${w.modus}</i></small>`;
+  /* Kommt das Dossier von einem Bildschirm, steht der Weg zurück als eigene Zeile da, daneben „schließen“: Der Kopf der Tafel, in dem beides liegt, ist hier ausgeblendet */
+  const da = d => $('dossier') && $('dossier').querySelector(`[data-do="${d}"]`), kreuz = () => (da('dosZu') ? `<button type="button" class="dtX" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button>` : ''), heim = () => { const z = da('dosZurueck'); return z ? `<span class="dtZ"><button type="button" data-do="dosZurueck">${ico('back')}${rein(z.textContent.trim())}</button>${kreuz()}</span>` : ''; };
   let war = ''; function zeile() {
-    const da = offen(); R.classList.toggle('dostel', da); B.hidden = !da; if (!da) { war = ''; return; }
-    const w = was(), weg = !!(w.haus || S.modus), h = `<button type="button" class="dtO" data-do="dosHin" aria-label="${rein(`${weg ? 'Zurück zum Dossier' : 'Dossier'}: ${w.ort}, ${w.tag}, ${w.modus}`)}">${weg ? ico('prev') : ''}<span>${worte(w)}</span></button><button type="button" class="dtW" data-do="dosWily">${ico('chat')}Wily</button>`;
+    const auf = offen(); R.classList.toggle('dostel', auf); B.hidden = !auf; if (!auf) { war = ''; return; }
+    const w = was(), weg = !!(w.haus || S.modus) && !$('dossier'), h = `${heim()}<button type="button" class="dtO" data-do="dosHin" aria-label="${rein(`${weg ? 'Zurück zum Dossier' : 'Dossier'}: ${w.ort}, ${w.tag}, ${w.modus}`)}">${weg ? ico('prev') : ''}<span>${worte(w)}</span></button><button type="button" class="dtW" data-do="dosWily">${ico('chat')}Wily</button>${da('dosZurueck') ? '' : kreuz()}`;
     if (h !== war) { war = h; B.innerHTML = h; }
   }
   { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); zeile(); zurueck(); return o; }; }
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); zeile(); return o; }; }
   Q.addEventListener('change', zeile);
+  /* ---------- Der volle Knopf ist beim Öffnen zu sehen (CSS-BUERO): Liegt er unter dem Rand, steht er im Fuß des Blattes ; ist er selbst zu sehen, geht der Fuß weg ----------
+     Es ist derselbe Knopf: Der Fuß drückt ihn und bringt die Stelle mit der Antwort ins Bild. */
+  const FU = document.createElement('div'); FU.id = 'dosFuss'; FU.hidden = true; FU.innerHTML = '<button type="button" class="haupt" tabindex="-1" aria-hidden="true"></button>'; $('tafelR').insertAdjacentElement('afterend', FU);
+  const voll = () => [...$('tafelR').querySelectorAll('.loes-ja:not([data-do="loesungJa"])')].find(e => e.getClientRects().length); let bald = 0;
+  const fuss = () => { bald = 0; const e = offen() && voll(), r = e && e.getBoundingClientRect(), zu = !e || r.top < s.getBoundingClientRect().bottom - (r.height + 10), k = FU.firstChild; if (FU.hidden !== zu) FU.hidden = zu; if (zu) return; if (k.textContent !== e.textContent) k.textContent = e.textContent; k.toggleAttribute('aria-busy', e.hasAttribute('aria-busy')); };
+  const gleich = () => { if (!bald) bald = requestAnimationFrame(fuss); };
+  FU.firstChild.addEventListener('click', ev => { ev.stopPropagation(); const e = voll(); if (!e || e.hasAttribute('aria-busy')) return; e.scrollIntoView({ block: 'center', behavior: S.ruhig ? 'auto' : 'smooth' }); e.click(); });
+  s.addEventListener('scroll', gleich, { passive: true }); addEventListener('resize', gleich); new ResizeObserver(gleich).observe(s); new MutationObserver(gleich).observe($('tafelR'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
   /* Dieselbe Zeile in jedem Fenster. Es deckt das Blatt ganz zu: Es ist dasselbe Blatt mit anderem Inhalt, nie zwei übereinander */
   { const alt = fenster; fenster = function (...x) { const o = alt(...x); const F = $('fenster'); F.classList.toggle('dtF', offen()); if (offen()) { F.style.setProperty('--dtH', Math.round(innerHeight - s.getBoundingClientRect().top) + 'px'); const k = F.querySelector('.fkopf'); if (k && !k.querySelector('.dosf')) k.insertAdjacentHTML('beforeend', `<div class="dosf">${worte(was())}</div>`); } return o; }; }
   /* Ein Tipp auf den Ort: aus dem Haus oder der Simulation zurück zum Fall, mit allem, was gewählt war ; im Fall selbst nach oben */
-  ACT.dosHin = () => { zuF(); if (S.haus || S.modus) { const id = S.fall; act('modus:0'); if (S.fall !== id && FALLE(id)) act('fallId:' + id); S.ueb = 0; } s.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); };
+  ACT.dosHin = () => { zuF(); if (!$('dossier') && (S.haus || S.modus)) { const id = S.fall; act('modus:0'); if (S.fall !== id && FALLE(id)) act('fallId:' + id); S.ueb = 0; } s.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); };
   /* ---------- Wily im selben Blatt ---------- */
   const hoert = window.SpeechRecognition || window.webkitSpeechRecognition;
   const feld = () => `<div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Frage oder Auftrag …" aria-label="Frage an Wily" autocomplete="off" enterkeyhint="send"><button data-do="josanFrage:eigen">${ico('chat')}Fragen</button></div><p id="josanSagt" role="status"></p>`;
