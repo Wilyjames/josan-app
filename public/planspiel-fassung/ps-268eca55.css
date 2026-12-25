@@ -3460,7 +3460,7 @@ html.dos #motoren .mvgk:before{display:none}
 html.dos #motoren .mvgk>span{display:inline}
 html.dos #motoren .mvgk em{display:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
 html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
-html.dos #motoren .mvgr.zu>button:not(.mvgk){display:none}
+html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
 @media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
 @media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
 /* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */
