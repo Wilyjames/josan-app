@@ -20,7 +20,7 @@
 // ============================================================
 import { istAenderungsauftrag } from "./auftragOffen1224.js";
 import { fragenAn } from "./wissen/fragen/schalter.js";
-import { lesen } from "./grammatik.js";
+import { lesen } from "./grammatik.js"; import { klarerKopf } from "./klarerKopf1225.js";
 import { zuAuftrag, TUER } from "./auftragKatalog.js";
 import { katalogAuftrag } from "./auftragKatalog1219.js";   // c3/z1-josan-1219 (josan:auftraege_katalog_1219)
 
@@ -63,7 +63,7 @@ export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter =
   if (erkannt) return null;
   const t = String(text || "").trim();
   if (!t || (NUR_FRAGE.test(t) && fragenAn())) return null;
-  const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) });
+  const lesart = klarerKopf(t, lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) }));
   const kat = katalogAuftrag(t, lesart, { tueren: tuerNamen(tueren), zusatz });   // c3/z1-josan-1219 : AUS → null, chemin d'hier
   const nurSeite = (a) => !!a && (a.id === "oeffnen" || a.titel === "Öffnen und zeigen") && t.split(/\s+/u).length >= 5 && !AUFMACHEN.test(t) && istAenderungsauftrag(t);   // S2 25.12 : « nimm den Kleinwagen 7 aus der Liste, verkauft » öffnete still den Wochenplan. Ein Auftrag endet nie als aufgeschlagene Seite
   if (kat && nurSeite(kat.auftrag || kat)) return null;

@@ -173,3 +173,6 @@
 }
 /* Dans une carte du bureau en sombre : « Neue Scheine anfordern » aussi en doré. */
 [data-theme=dark] .shell .content .sch-ende-akt > .btn-prim:not(#_):not(:disabled) { border-color: transparent; background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+/* Mein digitaler Zwilling : pas de barre rouge à gauche d'une ligne ; la date en rouge dit déjà l'urgence. */
+.zn .zn-zeile:not(#_)::before { display: none; }
+@media screen and (max-width: 640px) { .zn .zn-mehr .zn-zeile:not(#_) { padding-inline: 12px; } }
