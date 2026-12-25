@@ -1,0 +1,51 @@
+// ============================================================
+//  WILY · DIE LETZTEN KNÖPFE IN FUHRPARK, KRAFTSTOFF UND MATERIAL-QR (Z1, 25.12.2026, Ordre du Chef 14:10).
+//  Übergabeprotokoll widerrufen, Toleranz beim Tankgeld, Weg-Toleranz, eigener QR-Code je Stück. Oben, wie man es sagt ; unten Karte und Tür. Jede Tür ist die des Bildschirms.
+// ============================================================
+import { txt, nein, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag } from "../../../lib/dates.js"; import { fahrzeugWort, fahrzeugRufname, fahrzeugeImSatz } from "../../../lib/assistent/fahrzeugImSatz.js";
+import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
+
+const zahl = (n) => String(n).replace(".", ","), R = (p) => ({ rolle: p.profil, schreibRechte: p.schreibRechte }), teilen = (s) => { const i = txt(s).indexOf(": "); return i < 0 ? [txt(s), ""] : [txt(s).slice(0, i), txt(txt(s).slice(i + 2))]; };
+export const REST_FORM = /^(?:Übergabeprotokoll widerrufen|Toleranz beim Tankgeld auf \d|Weg-Toleranz auf \d|Eigener QR-Code je Stück )/u;
+const fehlt = (kopf, frage, weiter) => ({ kopf, frage, weiter }), prozent = (t) => (/(\d{1,3}(?:[.,]\d)?)\s*(?:%|prozent)/u.exec(t) || /(?:auf|:)\s*(\d{1,3}(?:[.,]\d)?)(?![\d.])/u.exec(t) || [])[1];
+/** Die Arten im Material, wie man sie nennt. */
+const ART = [["erdungsgarnitur", "Erdungsgarnitur", /erdung/u], ["atws_komponenten", "ATWS", /atws/u], ["sh2_scheiben", "Sh2-Scheiben", /sh\s?2/u], ["el6_signale", "El6-Signale", /el\s?6/u], ["lf_signale", "Lf-Signale", /(?:^|\s)lf/u], ["feste_absperrung", "Feste Absperrung", /feste\s+absperr/u]];
+
+/** Wie man es sagt. d : die Sachen im Satz (fuhrWort1225.js). */
+export const REST_REGELN = Object.freeze({
+  fuhr: [(d) => { if (!/protokoll/u.test(d.t) || !/widerruf|widerrufen|zurückzieh|zieh\p{L}*\s.*zurück|ungültig|stornier|für\s+nichtig|aufheb/u.test(d.t)) return null; const w = d.auto || (d.p && d.bei(d.p) ? fahrzeugRufname(d.bei(d.p)) : ""); if (!w) return { kopf: "Übergabeprotokoll widerrufen", frage: "Von welchem Fahrzeug?", chips: d.alle.slice(0, 12).map((f) => fahrzeugRufname(f) || txt(f.kennzeichen)).map((n) => ({ text: n, frage: `Widerruf das Protokoll vom ${n}` })) }; const g = d.grund; return `Übergabeprotokoll widerrufen ${w}${g ? `: ${g}` : ""}`; }],
+  kraft: [
+    (d) => { if (!/weg-?\s?toleranz|toleranz\s+(?:für\s+den|beim|auf\s+den)\s+weg|aufschlag\s+(?:auf\s+)?(?:den\s+|die\s+)?(?:weg|kilometer)/u.test(d.t)) return null; const n = prozent(d.t); return n ? `Weg-Toleranz auf ${n.replace(".", ",")} Prozent` : /setz|änder|stell|erhöh|senk/u.test(d.t) ? fehlt("Weg-Toleranz", "Auf wie viel Prozent? Schreib einfach die Zahl.", "Weg-Toleranz auf ") : null; },
+    (d) => { if (!/toleranz|(?:alarm)?schwelle/u.test(d.t) || !(d.drole === "kraftstoff" || /tank|kraftstoff|sprit/u.test(d.t)) || /weg/u.test(d.t)) return null; const n = prozent(d.t); return n ? `Toleranz beim Tankgeld auf ${n.replace(".", ",")} Prozent` : /setz|änder|stell|erhöh|senk/u.test(d.t) ? fehlt("Toleranz beim Tankgeld", "Auf wie viel Prozent? Schreib einfach die Zahl.", "Toleranz beim Tankgeld auf ") : null; }],
+  material: [(d) => { if (!/(?:^|[^\p{L}])qr|eti[ck]+et/u.test(d.t) || !/(?:je|pro|jedes|jeden|jede|einzeln\p{L}*|eigene[nrs]?)\s*(?:stück|scheibe|signal|teil|garnitur|qr|code)?|einzel-?\s?qr/u.test(d.t) || !/einzel|je\s|pro\s|jede|stück/u.test(d.t)) return null; const a = ART.filter(([, , re]) => re.test(d.t)), aus = /(?:^|\s)(?:aus|ausschalten|kein\p{L}*|nicht\s+mehr|abschalten)(?!\p{L})/u.test(d.t); if (a.length === 1) return `Eigener QR-Code je Stück für ${a[0][1]} ${aus ? "aus" : "ein"}`; return a.length ? null : { kopf: "Eigener QR-Code je Stück", frage: "Für welche Art von Material?", chips: ART.map(([, n]) => ({ text: n, frage: `Eigener QR-Code je Stück für ${n} ${aus ? "aus" : "ein"}` })) }; }],
+});
+
+// ---- die Karten ------------------------------------------------------------------------------------------
+async function protokollLesen(o) {
+  const [kopf, g] = teilen(o.satz), r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, alle = (q.fahrzeuge || []).filter((f) => f && !f.deletedAt), l = fahrzeugeImSatz(kopf, alle); if (l.length !== 1) return { halt: "Welches Fahrzeug? Nenn bitte den Namen oder das Kennzeichen." };
+  const [f] = l, p = (q.protokolle || []).filter((x) => x && !x.widerrufen && x.fahrzeugId === f.id).at(-1), zeilen = [["Fahrzeug", fahrzeugWort(f)]]; if (!p) return { halt: "Für dieses Fahrzeug gibt es kein gültiges Protokoll.", zeilen }; const wohin = p.mitarbeiterIdVorher !== undefined ? p.mitarbeiterIdVorher || null : p.art === "rueckgabe" ? p.maId || null : null, name = wohin ? txt((maVon(o.welt).find((m) => txt(m.id) === txt(wohin)) || {}).name) || "die Person davor" : "";
+  zeilen.push(["Protokoll", [p.art === "rueckgabe" ? "Rückgabe" : "Übernahme", txt(p.maName), anzeigeTag(txt(p.ts).slice(0, 10)), p.km ? `${p.km} km` : ""].filter(Boolean).join(", ")]); if (!g) { const frage = "Warum gilt das Protokoll nicht mehr?"; return { halt: `${frage} Sag es zum Beispiel so: ${kopf}: Falsches Fahrzeug`, zeilen, weiter: antwortBauen(frage, { mehr: zeilen.map(([a, b]) => `${a}: ${b}.`), chips: ["Falsches Fahrzeug", "Falsche Person", "Kilometerstand falsch"].map((x) => ({ text: x, frage: `${kopf}: ${x}` })) }) }; }
+  return { zeilen: [...zeilen, ["Danach fährt es", name || "niemand"], ["Grund", g]], offen: ["Das lässt sich nicht zurücknehmen. Ein neues Protokoll geht jederzeit.", ...(p.maName ? [`${p.maName} bekommt eine Nachricht.`] : [])], schritt: { porte: "protokollWiderrufen1225", args: { id: p.id, grund: g, ...recht(o) }, text: "Das Protokoll widerrufen" } };
+}
+const regeln = async (o) => { const f = o.lesen && o.lesen.verbrauchRegeln; if (f) return f(); return (await import("../../kraftstoff/repository.js")).kraftstoffRepository.verbrauchRegeln(); };
+const toleranzLesen = (feld, titel, min, max, folge) => async (o) => {
+  let q; try { q = await regeln(o); } catch { q = null; } if (!q) return { halt: "Die Einstellung ist gerade nicht gelesen. Es wird nichts geändert." }; const n = Number(txt((/auf (\d+(?:[.,]\d+)?)/u.exec(txt(o.satz)) || [])[1]).replace(",", ".")), alt = Number(q[feld]), zeilen = [["Einstellung", titel], ["Bisher", `${zahl(alt)} Prozent`]]; if (!(n >= min && n <= max)) return { halt: `Das geht von ${min} bis ${max} Prozent.`, zeilen }; if (n === alt) return { halt: "Das steht schon so da.", zeilen };
+  return { zeilen: [...zeilen, ["Neu", `${zahl(n)} Prozent`]], offen: folge, schritt: { porte: "tankToleranz1225", args: { feld, wert: n, vorher: alt, ...recht(o) }, text: `${titel} auf ${zahl(n)} Prozent setzen` } };
+};
+async function einzelLesen(o) {
+  const m = /für (.+) (ein|aus)$/u.exec(txt(o.satz)) || [], a = ART.find(([, n]) => n === m[1]), an = m[2] === "ein", r = await holen(o, "rsMaterial"); if (r.halt) return r; if (!a) return { halt: "Diese Art gibt es im Material nicht." }; const heute = !!(r.q.qrEinzelKategorien || {})[a[0]], n = r.q.inventar.filter((x) => x && !x.deletedAt && !x.archiviert && x.kategorie === a[0]).length, zeilen = [["Art", a[1]], ["Artikel", String(n)], ["Bisher", heute ? "eigener QR-Code je Stück" : "ein QR-Code für alle"]]; if (heute === an) return { halt: "Das steht schon so da.", zeilen };
+  return { zeilen: [...zeilen, ["Neu", an ? "eigener QR-Code je Stück" : "ein QR-Code für alle"]], offen: [an ? "Druck danach die neuen Etiketten aus." : "Die Etiketten je Stück gelten danach nicht mehr einzeln."], schritt: { porte: "qrJeStueck1225", args: { kategorie: a[0], an, ...recht(o) }, text: `Eigene QR-Codes für ${a[1]} ${an ? "einschalten" : "ausschalten"}` } };
+}
+const g = (id, titel, ansichten, bereich, re, lesen) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten, recht: [bereich], re, passt: (s) => txt(s).length < 300, lesen });
+export const KNOPFREST_GESTEN = Object.freeze([
+  g("fn_protokoll", "Übergabeprotokoll widerrufen", ["fzprotokoll", "fzliste"], "fuhrpark", /^Übergabeprotokoll widerrufen \S/u, protokollLesen),
+  g("kn_wegtol", "Weg-Toleranz", ["fuel"], "kraftstoff", /^Weg-Toleranz auf \d/u, toleranzLesen("wegToleranzProzent", "Weg-Toleranz", 0, 100, ["So viel mehr Weg rechnet der Vorschlag beim Tankgeld dazu."])),
+  g("kn_toleranz", "Toleranz beim Tankgeld", ["fuel"], "kraftstoff", /^Toleranz beim Tankgeld auf \d/u, toleranzLesen("schwelleProzent", "Toleranz beim Tankgeld", 1, 500, ["Darüber warnt die App. Darunter gibt sie frei, wenn die automatische Freigabe an ist."])),
+  g("mq_einzel", "Eigener QR-Code je Stück", ["matverfolgung", "material"], "material", /^Eigener QR-Code je Stück für /u, einzelLesen),
+]);
+const setzen = async ({ feld, wert, vorher, von, ...p } = {}) => { const zu = ohneRecht("kraftstoff", p); if (zu) return zu; return schreiben(async () => { const K = (await import("../../kraftstoff/repository.js")).kraftstoffRepository, q = await K.verbrauchRegeln(); if (Number(q[feld]) !== Number(vorher)) return nein("geaendert", GEAENDERT); if (feld === "wegToleranzProzent") await K.wegToleranzSpeichern({ wegToleranzProzent: wert, akteur: von, ...R(p) }); else await K.verbrauchRegelnSpeichern({ schwelleProzent: wert, akteur: von, ...R(p) }); return { ok: true }; }); };
+const einzel = async ({ kategorie, an, von, ...p } = {}) => { const zu = ohneRecht("material", p); if (zu) return zu; const { q, zu: z } = await frisch("rsMaterial"); if (z) return z; if (!!(q.qrEinzelKategorien || {})[kategorie] === an) return nein("geaendert", GEAENDERT); return schreiben(async () => { await (await import("../../material/repository.js")).materialRepository.qrEinzelKategorieSetzen(kategorie, an, von); return { ok: true }; }); };
+export const knopfRestTueren = () => ({
+  protokollWiderrufen1225: async ({ id, grund, von, ...p } = {}) => { const zu = ohneRecht("fuhrpark", p); if (zu) return zu; return schreiben(async () => { await (await import("../../fuhrpark/repository.js")).fuhrparkRepository.protokollWiderrufen(id, grund, von, R(p)); return { ok: true, id }; }); },
+  tankToleranz1225: setzen, tankToleranz1225Zurueck: (a = {}) => setzen({ ...a, wert: a.vorher, vorher: a.wert }), qrJeStueck1225: einzel, qrJeStueck1225Zurueck: (a = {}) => einzel({ ...a, an: !a.an }),
+});

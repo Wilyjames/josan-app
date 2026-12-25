@@ -28,10 +28,15 @@ async function reglerLesen(o) {
 }
 
 // ---- 2. Zeitkonto korrigieren -------------------------------------------------
+/** « 4 Stunden zu viel auf dem Konto » nimmt 4 weg, « 4 Stunden zu wenig » gibt 4 dazu (S5 25.12 : in der App stand +4) ; bei Minusstunden umgekehrt. */
+export function kontoRichtung(satz, weg = false) {
+  const viel = /\bzu\s+(?:viele?|hoch)\b|\bzuviele?\b/iu.test(satz), wenig = /\bzu\s+(?:wenige?|niedrig)\b|\bzuwenige?\b|\bfehl(?:en|t)\b/iu.test(satz), schuld = /\bminus-?\s?stunden?\b|\bim\s+minus\b/iu.test(satz);
+  if (viel !== wenig) return viel === schuld ? 1 : -1; return weg ? -1 : 1;
+}
 async function kontoLesen(o) {
   const satz = ohneGrund(o.satz), grund = grundIm(o.satz), bsp = "Zum Beispiel: Korrigiere das Zeitkonto von Max Muster um -5 Stunden im November: doppelt gezählt", p = eine(satz, o, { muss: `Von wem? ${bsp}` }); if (p.halt) return p;
   const n = stundenIm(satz), weg = /-\s*\d|\bminus\b|\bab(?:ziehen)?\s*$|\bzieh\w*\b|\bruntersetz|\brunter\b|\bweniger\b|\bherunter\b/iu.test(satz), monat = monatFuer(o, satz), zeilen = [["Person", p.person.name], ["Monat", MON(monat)]];
-  if (!n) return { zeilen, halt: `Wie viele Stunden? ${bsp}` }; const st = weg ? -n : n; zeilen.push(["Änderung", `${st > 0 ? "+" : "-"}${zahlText(n)} Stunden`]); if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. ${bsp}` };
+  if (!n) return { zeilen, halt: `Wie viele Stunden? ${bsp}` }; const st = kontoRichtung(satz, weg) * n; zeilen.push(["Änderung", `${st > 0 ? "+" : "-"}${zahlText(n)} Stunden`]); if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. ${bsp}` };
   const g = await zu(o, monat); if (!g) return { zeilen, halt: NICHT }; if (g.includes(monat)) return { zeilen, halt: `${MON(monat)} ist abgeschlossen. Zuerst den Monat wieder öffnen, sag: Öffne ${MON(monat)} wieder: Stunden fehlen` };
   return { zeilen: [...zeilen, ["Grund", grund]], offen: [`${p.person.name} bekommt eine Nachricht mit diesem Grund.`], schritt: { porte: LOHNZ4_TUER.KONTO, args: { maId: p.person.maId, name: p.person.name, monat, stunden: st, grund, bereich: /\bbüro\b/iu.test(satz) ? "buero" : "baustelle", ...wer(o) }, text: `Das Zeitkonto von ${p.person.name} im ${MON(monat)} um ${st > 0 ? "+" : "-"}${zahlText(n)} Stunden ändern` } };
 }
@@ -53,7 +58,7 @@ const klRepo = async () => (await import("../../lohn/klaerung.js")).lohnKlaerung
 async function fallIm(o, { weg = false } = {}) {
   const satz = ohneGrund(o.satz), K = await import("../../lohn/klaerung.js"), roh = await (o.lesen.klaerungen ? o.lesen.klaerungen() : stand(K.LOHN_KLAERUNG_KEY, [])); if (!Array.isArray(roh)) return { halt: NICHT };
   const alle = K.nummeriert(roh), l0 = weg ? K.verworfeneFaelle(alle) : K.offeneFaelle(alle), nr = (/\bK-\d{4}-\d{2}-\d{3,}\b/iu.exec(satz) || [])[0], p = nr ? { person: null } : eine(satz, o); if (p.halt) return p;
-  const l = nr ? l0.filter((f) => klein(f.nummer) === klein(nr)) : p.person ? l0.filter((f) => txt(f.maId) === p.person.maId || (!txt(f.maId) && klein(f.name) === klein(p.person.name))) : l0, zeige = l.slice(0, 6).map((f) => [f.nummer || "Klärung", [f.name, txt(f.grund)].filter(Boolean).join(": ")]);
+  const l1 = nr ? l0.filter((f) => klein(f.nummer) === klein(nr)) : p.person ? l0.filter((f) => txt(f.maId) === p.person.maId || (!txt(f.maId) && klein(f.name) === klein(p.person.name))) : l0, tag = tagVergangen(satz, o.jetzt), l = l1.length > 1 && tag && l1.some((f) => txt(f.grund).includes(anzeigeTag(tag))) ? l1.filter((f) => txt(f.grund).includes(anzeigeTag(tag))) : l1, zeige = l.slice(0, 6).map((f) => [f.nummer || "Klärung", [f.name, txt(f.grund)].filter(Boolean).join(": ")]);
   if (!l.length) return { halt: weg ? "Dazu gibt es keinen verworfenen Fall." : p.person ? `Zu ${p.person.name} gibt es keine offene Klärung.` : "Es gibt keine offene Klärung dazu.", fertig: !nr && !weg }; if (l.length > 1) return { zeilen: zeige, halt: `${l.length} Fälle passen. Nenn bitte die Nummer, zum Beispiel ${l[0].nummer}.` };
   return { fall: l[0], zeilen: [["Klärung", l[0].nummer || ""], ["Person", txt(l[0].name)], ["Worum es geht", txt(l[0].grund)]] };
 }
@@ -107,6 +112,7 @@ async function vmaLesen(o) {
   const alt = normVmaRegel(ls.vma), satz = betragIm(o.satz), h = stundenIm(o.satz), aus = /\b(?:aus|keine?|nicht\s+mehr)\b/iu.test(o.satz) && !satz, kopf = o.satz.replace(/\bab\s+\d+(?:,\d+)?\s*(?:stunden|std|h)\b/iu, " "), abM = /\bab\b/iu.test(kopf) ? monatFuer(o, kopf.slice(kopf.search(/\bab\b/iu)), { kuenftig: true }) : jetztMonat(o), sagt = (r) => (r.modus === "aus" ? "aus" : `${euro(r.satz)} am Tag ab ${zahlText(r.schwelle)} Stunden`);
   if (Number.isNaN(satz)) return { halt: "Bitte nur einen Betrag nennen." }; if (!satz && !h) return { zeilen: [["Bisher", sagt(alt)]], halt: aus ? "Ausschalten geht im Lohn unter Einstellungen." : "Wie viel am Tag, und ab wie vielen Stunden? Zum Beispiel: Stell die Verpflegung auf 14 € ab 8 Stunden ab Januar" };
   const g = await zu(o, abM); if (!g) return { halt: NICHT }; const neu = normVmaRegel({ ...alt, ...(satz ? { satz } : {}), ...(h ? { schwelle: h } : {}), gueltigAb: `${abM}-01` }), zeilen = [["Bisher", sagt(alt)], ["Neu", sagt(neu)], ["Gilt ab", MON(abM)]]; if (g.length) return { zeilen, halt: `${MON(g[0])} ist abgeschlossen. Bitte einen offenen Monat nennen.` };
+  if (sagt(neu) === sagt(alt) && alt.modus !== "aus") return { zeilen, halt: "Das ist schon so eingestellt.", fertig: true };
   return { zeilen, offen: ["Diese Regel gilt für alle Personen."], schritt: { porte: LOHNZ4_TUER.VMA, args: { regel: { satz: neu.satz, schwelle: neu.schwelle, gueltigAb: neu.gueltigAb }, bisher: ls.vma || null, ...wer(o) }, text: `Verpflegung ab ${MON(abM)}: ${sagt(neu)}` } };
 }
 

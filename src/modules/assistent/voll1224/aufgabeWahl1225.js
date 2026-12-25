@@ -4,9 +4,10 @@ import { antwortBauen } from "./rechnen.js"; import { txt } from "../handelnBuer
 
 const WT = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"], tagText = (iso) => `${WT[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`;
 /** `null` : keine Aufgabe da, dann bleibt die Karte mit ihrem Beispiel. */
-export function aufgabeWahl(titel, art) {
+/** `auf` : der Tag stand schon im Satz (« die Aufgabe schaff ich erst am Mittwoch ») ; dann reicht ein Tipp auf den Titel. */
+export function aufgabeWahl(titel, art, auf = "") {
   const l = [...new Set((titel || []).map(txt).filter((t) => t && !/["„“”»«]/u.test(t)))]; if (!l.length) return null;
-  return antwortBauen(art === "ablehnen" ? "Welche Aufgabe willst du ablehnen?" : "Welche Aufgabe willst du verschieben?", { mehr: l.length > 4 ? [`Du hast ${l.length} offene Aufgaben. Du kannst auch den Titel sagen.`] : [], chips: l.slice(0, 4).map((t) => ({ text: t, frage: art === "ablehnen" ? `Lehn die Aufgabe „${t}“ ab` : `Verschieb die Aufgabe „${t}“` })) });
+  return antwortBauen(art === "ablehnen" ? "Welche Aufgabe willst du ablehnen?" : "Welche Aufgabe willst du verschieben?", { mehr: l.length > 4 ? [`Du hast ${l.length} offene Aufgaben. Du kannst auch den Titel sagen.`] : [], chips: l.slice(0, 4).map((t) => ({ text: t, frage: art === "ablehnen" ? `Lehn die Aufgabe „${t}“ ab` : `Verschieb die Aufgabe „${t}“${auf ? ` auf ${auf}` : ""}` })) });
 }
 /** Vier Arbeitstage ab morgen, ohne den Tag, an dem sie schon steht. */
 export function aufgabeTag(titel, bisher, jetzt) {

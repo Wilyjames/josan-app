@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-25T21:17:41.239Z",
+ "erzeugtAm": "2026-12-25T21:25:04.234Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8270
+   "gestes": 8272
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -28,16 +28,16 @@
   ]
  },
  "summe": {
-  "liens": 10575,
+  "liens": 10572,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8270,
+  "gestes": 8272,
   "gestesPorteurs": 6233,
   "liensOuverts": 10572,
   "liensFermes": 1054,
-  "liensSansGeste": 3,
-  "portesSansGeste": 1,
-  "portesEcriture": 646,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
+  "portesEcriture": 645,
   "chaines": 17,
   "portesCiteesInconnues": 55,
   "lectures": 14390,
@@ -198136,36 +198136,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "dispoGruppeRepository.sendenRoh",
-   "modul": "dispoteam",
-   "datei": "src/modules/dispoteam/gruppe.js",
-   "zeile": 264,
-   "profile": [
-    "mitarbeiter"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/chat/components/WartendeBlasen.jsx",
-     "zeile": 9,
-     "ecran": "WartendeBlasen",
-     "ansichten": [
-      "ma:chat"
-     ],
-     "ancres": [
-      "kanal-wartet"
-     ],
-     "durch": "src/modules/chat/kanalWarten.js#kanalWarten"
-    }
-   ],
-   "liens": [
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -199815,7 +199786,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -207545,7 +207515,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -214810,7 +214779,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -221105,7 +221073,6 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -221760,7 +221727,6 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -223641,7 +223607,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
