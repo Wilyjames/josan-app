@@ -61,7 +61,7 @@ describe("le chat", () => {
   const buero = { unter: BERUF.einsatzleiter, wer: "Ich bin Wily.", fragen: bueroFragen("einsatzleiter"), stadt: h("i", { id: "stadt" }), stadtKnopf: () => h("i", { id: "knopf" }) };
   it("au bureau : son métier, ses questions, ses deux liens ; chez le Mitarbeiter : le chat d'hier", () => {
     const b = r(h(WilyFaden, { wily, name: "Bruno Probe", onZurueck() {}, buero })), m = r(h(WilyFaden, { wily, name: "Bruno Probe", onZurueck() {} }));
-    expect(b).toContain(BERUF.einsatzleiter); expect(b).toContain('id="stadt"'); expect(b).toContain('id="knopf"'); expect(b).not.toContain("Wo ist mein Treffpunkt?"); for (const f of buero.fragen) expect(b).toContain(f.satz);
+    expect(b.replace(/<[^>]+>/g, "")).toContain(BERUF.einsatzleiter); expect(b).toContain('id="stadt"'); expect(b).toContain('id="knopf"'); expect(b).not.toContain("Wo ist mein Treffpunkt?"); for (const f of buero.fragen) expect(b).toContain(f.satz);
     expect(m).toContain("Wo ist mein Treffpunkt?"); expect(m).toContain("aus dem Cockpit"); expect(m).not.toContain('id="stadt"');
   });
 });
