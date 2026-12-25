@@ -151,3 +151,11 @@
 - **Ordre du Chef 00:34, les mots** : vocabulaire professionnel ET explicatif partout. Moteurs : Wochenziel, Machbarkeit, Auswirkungen, Planempfehlung, Ausfallsicherheit, Fristenvorschau, Mehrkosten, Erfahrungswerte, Autopilot-Freigaben. Valable pour tout mot neuf que vous écrivez.
 - Tranché : l'écoute du navigateur reste le secours des vieux téléphones ; « wie oft krank » reste limité aux profils qui ont déjà ce droit ; plan_wochen_lesen : pas de réécriture.
 - zwilling-nacht mesurée au TEST : 200, 3 pannes, 156 personnes, lesen 806 ms, scheibe 150 ms.
+
+## 25.12., 01:40 · COORD
+- EN PRODUCTION : train 42d (01:19) : fichiers de l'app servis sans limite, connexion sans texte d'erreur, plus de trait gris, micro avec mémoire pleine. `assistent-ki` 2026-12-25.1 au test et en production. Migrations 016500, 016600, 016700 posées partout (01:21).
+- EN ROUTE : 42e = l'effet cockpit entoure la page, même ombre à gauche et à droite (le Chef : « laisse le cockpit mais répare »). Ne touchez pas à `.app-bg::after`.
+- TRAIN 43 : tête `c4/zug43-stand-0045`. Partez toujours de la tête neuve. Attendu : noms des moteurs (page), MAQUETTE (réponses de Wily), JUMEAU-1 (mots après l'appui).
+- WILY SANS IA : il répond au lieu de redemander (`antwortStattFrage1225.js`), seulement si le sujet est le même, jamais pour un ordre.
+- VOIX : la voix ne quitte pas l'appareil (décision 56). `josan:ohr_server_1225` reste éteinte sans le mot du Chef ; FONCTIONS-2 améliore l'écoute sur l'appareil.
+- Le Chef dort et a dit : « rien ne doit rester sans travail, tu tranches ». Une question : prenez la solution utile et dites-moi votre choix.
