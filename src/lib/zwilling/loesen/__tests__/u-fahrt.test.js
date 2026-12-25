@@ -12,7 +12,7 @@ beforeEach(() => {
   W = { vorschlaege: [{ id: "v1" }], fgs: [{ id: "f1", datum: morgen, baustelle: "Testort Bf", status: "Bestätigt", fahrzeugId: "z1", kennzeichen: "XX-UE 1", fahrer: { maId: "a", name: "Ada" }, mitfahrer: [{ maId: "b", name: "Bo" }, { maId: "c", name: "Cy" }], empfangen: { c: "x" } }, { id: "f2", datum: morgen, status: "Bestätigt", fahrzeugId: "z3", fahrer: { maId: "d", name: "Di" }, mitfahrer: [] }],
     fuhr: { zuordnungen: [], protokolle: [], fuehrerscheine: {}, fahrzeuge: [{ id: "z1", kennzeichen: "XX-UE 1", tuevBis: "2020-01-01", sitze: 5 }, { id: "z2", kennzeichen: "XX-UE 2", tuevBis: "2099-01-01", sitze: 5 }, { id: "z3", kennzeichen: "XX-UE 3", tuevBis: "2099-01-01", sitze: 5 }] } };
   const ja = (n) => async (...a) => { rufe.push([n, ...a]); return { ok: true, neu: true }; };
-  Object.assign(FA_HAUS, { welt: async () => W, probleme: async () => P, sende: ja("sende"), zieh: ja("zieh"), zusage: ja("zusage"), zusageWeg: ja("zusageWeg"), tueren: async () => Object.fromEntries(["fahrtWagenSetzen", "fahrtWagenSetzenZurueck", "fahrtProblemGeklaert", "fahrtProblemWiederOffen"].map((x) => [x, ja(x)])),
+  Object.assign(FA_HAUS, { welt: async () => W, probleme: async () => P, sende: ja("sende"), zieh: ja("zieh"), zusage: ja("zusage"), zusageWeg: ja("zusageWeg"), tueren: async () => Object.fromEntries(["fahrtWagenSetzen", "fahrtWagenSetzenZurueck", "fahrtProblemGeklaert", "fahrtProblemWiederOffen", "fahrtMitfahrerSetzen", "fahrtMitfahrerSetzenZurueck", "fahrtFahrerSetzen", "fahrtFahrerSetzenZurueck"].map((x) => [x, ja(x)])),
     korb: async () => ({ vorschlagKorbAn: () => true, vorschlagKorb: { entfernen: async (id) => { rufe.push(["weg", id]); return "T1"; }, wiederherstellen: ja("wieder") } }) });
 });
 const ids = (u, d, w = wer) => knoepfeFuer(u, [d], w).knoepfe.map((x) => x.id);
@@ -33,6 +33,14 @@ describe("Der Zwilling löst · Fahrgemeinschaft", () => {
   it("Vorschlag und Problem : weg und zurück ; nicht gelesen : der Knopf bleibt", async () => {
     expect(await TUEREN.faProblemKann({ dinge: ["problem:p1", "problem:p2", "problem:uk9"] }, wer)).toEqual(["problem:p1"]); const r = await TUEREN.faProblemKlar({ dinge: ["stoerungen:schirm:problem:p1"] }, wer); expect(rufe.at(-1)[1].id).toBe("p1"); expect((await TUEREN.faZurueck(r.zurueck.args, wer)).nicht).toEqual([]);
     const v = await TUEREN.faVorschlagWeg({ dinge: ["vorschlag:v1"] }, wer); await TUEREN.faZurueck(v.zurueck.args, wer); expect(rufe.at(-1)[1]).toMatchObject({ id: "v1", geloeschtAm: "T1" }); W = null; P = null; expect(await TUEREN.faVorschlagKann({ dinge: ["vorschlag:v1"] }, wer)).toBeNull(); expect(await TUEREN.faProblemKann({ dinge: ["problem:p1"] }, wer)).toBeNull();
+  });
+  it("Gemeldetes Problem : Platz frei, anderer Fahrer ; danach geklärt, und alles zurück", async () => {
+    P = [{ id: "a", status: "offen", typ: "passagier_offen", fgId: "f1", text: "Bo ist nicht mehr eingeplant — Platz prüfen" }, { id: "b", status: "offen", typ: "fahrer_ausgefallen", fgId: "f1", text: "Fahrer Ada ist nicht mehr da" }, { id: "c", status: "offen", typ: "fahrzeug_problem", fgId: "f1", text: "TÜV abgelaufen" }, { id: "d", status: "offen", typ: "passagier_offen", fgId: "f1", text: "Zed ist nicht mehr eingeplant" }];
+    const alle = ["problem:a", "problem:b", "problem:c", "problem:d"]; W.fuhr.fuehrerscheine = { c: { nummer: "T1", gueltigBis: "2099-01-01" } };
+    expect(await TUEREN.faPlatzKann({ dinge: alle }, wer)).toEqual(["problem:a"]);
+    const r = await TUEREN.faPlatzFrei({ dinge: ["problem:a"] }, wer); expect(r.text).toMatch(/^Platz von Bo ist frei, /); expect(rufe[0]).toMatchObject(["fahrtMitfahrerSetzen", { id: "f1", mitfahrer: [{ maId: "c", name: "Cy" }] }]); expect(rufe[1][0]).toBe("fahrtProblemGeklaert");
+    rufe = []; expect((await TUEREN.faZurueck(r.zurueck.args, wer)).getan).toEqual(["problem:a"]); expect(rufe.map((x) => x[0])).toEqual(["fahrtMitfahrerSetzenZurueck", "fahrtProblemWiederOffen"]);
+    const w = await TUEREN.faNeuerFahrerWahl({ dinge: ["problem:b"] }, wer); expect(await TUEREN.faNeuerFahrerKann({ dinge: ["problem:b"] }, wer)).toEqual(["problem:b"]); expect(w.map((x) => x[0])).toEqual(["c"]); const f = await TUEREN.faNeuerFahrer({ dinge: ["problem:b"], eingabe: "c" }, wer); expect(f.text).toMatch(/^Cy fährt, /);
   });
   it("Fahrzeug fehlt im Plan : nach derselben Rechnung wie der Schirm, und zurück", async () => {
     const id = `stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:${heute}:ada:${heute}_${morgen}`, b = { status: "offen", maId: "a", name: "Ada", von: heute, bis: morgen, motive: ["kein_fahrzeug"], schluessel: `fz-bedarf:${heute}:ada:${heute}_${morgen}`, vorschlaege: [{ fahrzeugId: "z2" }] };

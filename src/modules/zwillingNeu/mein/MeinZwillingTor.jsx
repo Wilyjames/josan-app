@@ -196,6 +196,14 @@ export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
   return <MeinZwillingKarte {...A} onSeite={porten.seite} />;
 }
 
+/** Z1 25.12 : fermée, cette ligne ne lit plus « Mein Zwilling » (cinq fois 18 Ko à chaque ouverture de la Lage, sans que personne ne le voie). Le miroir de la file, lui,
+ *  part toujours une fois, derrière la première lecture de la file. */
+function SpiegelEinmal({ porten }) {
+  const da = !!useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), war = useRef(false);
+  useEffect(() => { if (da && !war.current) { war.current = true; porten.spiegeln(); } }, [da, porten]);
+  return null;
+}
+
 const profilVon = (akteur) => { try { const a = akteur(); return (a && a.drole) || null; } catch { return null; } };
 // eslint-disable-next-line react-refresh/only-export-components
 export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur, porten = PORTEN } = {}) {
@@ -203,7 +211,7 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     if (!an()) return <Alt {...props} />;
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
-    if (props && props.eingebettet) return <><Alt {...props} /><GanzUnten hier anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
+    if (props && props.eingebettet) return <><Alt {...props} /><SpiegelEinmal porten={porten} /><GanzUnten hier erstOffen anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
     return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
   };
 }

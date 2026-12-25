@@ -67,7 +67,7 @@ describe("② le trait remplace la pastille et le PNG doré", () => {
     expect(APP).toMatch(/<div className="mahead-l"><LinienLogo farbe="weissgold" mini/);
   });
   it("écran de chargement React : LinienLogo or, plus /logo.png", () => {
-    expect(APP).toMatch(/<LinienLogo farbe="gold"[^>]*className="boot-logo"/);
+    expect(APP).toContain("<StartBild app/>");   // 25.12.2026 : components/StartBild.jsx, le même trait or
     expect(APP).not.toContain('<img className="boot-logo"');
   });
   it("voile #boot0 : un <svg class=\"b0logo\">, plus d'<img>", () => {
@@ -81,10 +81,10 @@ describe("② le trait remplace la pastille et le PNG doré", () => {
 });
 
 describe("③ rien n'est enlevé autour", () => {
-  it("porte : crédit, trois liens, NetzBand, hinweis, œil, vergessen, vidéo", () => {
+  it("porte : crédit, trois liens, NetzBand, hinweis, œil, vergessen, vidéo", () => {   // 25.12.2026 (Ordre du Chef) : NetzBand est parti
     for (const s of ['className="jg-desktop-credit"', "Entwickelt von", "Romuald Wilfrid Nya",
       'href="/impressum"', 'href="/datenschutz"', 'href="/download/"', 'tt("App installieren")',
-      "<NetzBand />", 'className="jg-hinweis"', 'tt("Anmeldung mit E-Mail und Passwort.")',
+      'className="jg-hinweis"', 'tt("Anmeldung mit E-Mail und Passwort.")',
       'className="jg-eye"', 'tt("Passwort vergessen?")', '<ZugVideo aus={busy} className="jg-video" />',
       'tt("Willkommen zurück.")', 'tt("Planung · Sicherheit · Team — alles im Blick.")']) {
       expect(GATE, s).toContain(s);
@@ -96,9 +96,8 @@ describe("③ rien n'est enlevé autour", () => {
     expect(GATE).not.toContain("EINSATZPLANUNG");
     expect(GATE).not.toContain("RUND UM DIE BAHN");
   });
-  it("app : LogoChip, side-close, BootWache, PlanSpeicherWartet, JOSAN/COCKPIT", () => {
-    for (const s of ["function LogoChip", 'className="side-close no-print"', "<BootWache/>",
-      "<PlanSpeicherWartet/>", '<div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>']) {
+  it("app : LogoChip, side-close, StartBild, JOSAN/COCKPIT", () => {
+    for (const s of ["function LogoChip", 'className="side-close no-print"', "<StartBild app/>"]) {
       expect(APP, s).toContain(s);
     }
     expect(INDEX).toContain('<div class="b0mark"><b>JOSAN</b><i>COCKPIT</i></div>');

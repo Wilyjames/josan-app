@@ -31,7 +31,7 @@ export function rein(t) {
 export { KONTAKT_DARF, nurName }
 const punkt = (t) => (/[.!?]$/.test(t) ? t : t + '.'), klein1 = (t) => t.charAt(0).toLowerCase() + t.slice(1), de = (t) => t.split('-').reverse().join('.')
 /** Les questions dont la réponse peut manquer dans l'app : la phrase qui le dit, et le nom de ce qui manque. */
-const FEHLT = { seit: ['Beginn nicht eingetragen', 'Beginn'], bis: ['Keine Frist eingetragen', 'Frist'], warum: ['Grund nicht eingetragen', 'Grund'], tun: ['Kein fertiger Schritt in der App', 'nächster Schritt'] }
+const FEHLT = { seit: ['Seit wann, ist nicht eingetragen', 'Beginn'], bis: ['Keine Frist eingetragen', 'Frist'], warum: ['Grund nicht eingetragen', 'Grund'], tun: ['Kein fertiger Schritt in der App', 'nächster Schritt'] }
 
 const ohneNachweis = 'Dann gibt es auch keinen Leistungsnachweis.'
 /**
