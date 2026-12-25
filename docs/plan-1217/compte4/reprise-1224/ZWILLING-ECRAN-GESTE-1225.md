@@ -22,8 +22,10 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Wochenplan | Plan senden | l'aperçu d'avant seulement | non | non | MANQUE |
 | Planungsassistent | Zu tun : offener Posten, Konflikt | la phrase de l'assistant | Ersatz vorschlagen, puis Ersetzen (deux appuis) | non | MANQUE : la solution prête, un appui |
 | Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
-| Bestätigungen | eine Schicht abgelehnt | non | non | non | MANQUE |
-| Bestätigungen | Alle erinnern, Fall entschieden | non | dans Smart et la ville seulement | non | MANQUE : ZwillingHier |
+| Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |
+| Bestätigungen | Zusage fehlt, dans « Rückmeldung erfassen » | oui | Jetzt erinnern, retour ; Zusage eintragen et Ersatz derrière « Andere Lösung » | oui | FINI pour la relance (8e2d706dd38, 390 clair, 1440 sombre) ; les deux autres EXISTENT |
+| Bestätigungen | Alle erinnern | sa question d'avant | son bouton d'avant | non | laissé tel quel : un second bouton pareil à côté troublerait |
+| Bestätigungen | Fall entschieden | non | dans Smart et la ville seulement | non | MANQUE |
 | Präsenz | Person fehlt | oui | Ersatz einsetzen | oui | EXISTE |
 | Präsenz | Kontrolle abschließen, wieder öffnen | non | non | non | MANQUE |
 | LN | Tage ohne LN | oui | relancer la personne, retour | oui | FINI (1cd8f02b94c, 390 clair, 1440 sombre) |
