@@ -16,4 +16,6 @@ export const MA_WIDERRUF = Object.freeze({
   maKollegeFehlt: { porte: "maKollegeDa", text: "Diese Person wieder als anwesend melden" },
   maNichtStoeren: { porte: "maNichtStoerenZurueck", text: "Die Benachrichtigungen wieder wie vorher einstellen" },
   maAbweichung: { porte: "maAbweichungZurueck", text: "Zur Meldung nachtragen, dass sie zurückgenommen ist" },
+  maPsaDa: { porte: "maPsaWeg", text: "Deine PSA-Bestätigung zurücknehmen" },
+  maAushangGelesen: { porte: "maAushangZurueck", text: "Deine Bestätigung am Aushang zurücknehmen" },
 });

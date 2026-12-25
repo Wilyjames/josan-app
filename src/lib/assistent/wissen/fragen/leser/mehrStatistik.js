@@ -9,7 +9,7 @@ import { karten, monatKosten, verborgen, summe, OHNE_LOHN } from "./wirtschaft.j
 const KOSTEN = { view: "statkosten" }, RENTAB = { view: "rentab" }, PLAN = { view: "plan" };
 const runden = (n) => Math.round(n * 100) / 100;
 const monatPlus = (mk, n) => { const d = new Date(Date.UTC(+mk.slice(0, 4), +mk.slice(5, 7) - 1 + n, 15)); return d.toISOString().slice(0, 7); };
-const ART = [[/kraftstoff|sprit/i, "kraftstoff"], [/material/i, "material"], [/unterk|hotel|wohnung/i, "unterkunft"]];
+const ART = [[/kraftstoff|sprit|tank|diesel|benzin/i, "kraftstoff"], [/material/i, "material"], [/unterk|hotel|wohnung/i, "unterkunft"]];
 
 export const MEHR_STATISTIK = {
   "wi-f12": {
