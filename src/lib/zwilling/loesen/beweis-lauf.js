@@ -2,20 +2,16 @@
 //  DER BEWEIS · DER LAUF (ZWILLING-SMART-3, 25.12.2026). Nach dem Druck liest er die Quelle nach, meldet den Stand und schaut noch eine Weile hin : kommt das Problem zurück, ist die Sache wieder offen.
 //  Kein Knopf, kein Haken, kein zweites « Ja » : die Person tut nichts. Im Hintergrund (Seite verdeckt) wird nicht gelesen. Höchstens LAEUFE zugleich ; nach dem letzten Blick ist Schluss.
 // ============================================================
-import { schalterAn } from "../../schalterKarte.js";
 import { geprueftMerken } from "./geprueft-speicher.js";
-import { beweisAus, bittetNur, DOSSIER_SCHALTER, ERST_MS, naechsteLesung, NOCHMAL_MS } from "./beweis.js";
-
-let forciert = null;
-export function dossierAn() { if (forciert !== null) return forciert; try { return schalterAn(DOSSIER_SCHALTER) === true; } catch { return false; } }
-/** Nur für Bänke : true / false erzwingt, null gibt die Karte zurück. */
-export function dossierSetzen(an) { forciert = an == null ? null : !!an; }
+import { beweisAus, bittetNur, ERST_MS, naechsteLesung, NOCHMAL_MS } from "./beweis.js";
+export { dossierAn, dossierSetzen } from "./dossier-an.js";
 
 const HOECHSTENS_MS = 25000, LAEUFE = 20, LAUF = new Set();
 const verdeckt = () => typeof document !== "undefined" && document.visibilityState === "hidden";
 /** Das Netz ist zurück : was nicht gelesen war, liest sich von allein nach. */
 const wiederDa = () => { for (const x of [...LAUF]) x.netz(); };
-try { window.addEventListener("online", wiederDa); } catch { /* kein Fenster (Bänke) */ }
+let hoert = false;   // erst mit dem ersten Blick : beim Laden tut diese Datei nichts
+const netzHoeren = () => { if (hoert) return; hoert = true; try { window.addEventListener("online", wiederDa); } catch { /* kein Fenster (Bänke) */ } };
 /** Alle laufenden Blicke beenden (Abmelden, Bänke). */
 export const beweisAlleAus = () => { for (const x of [...LAUF]) x.aus(); };
 
@@ -29,7 +25,7 @@ export async function beweisStarten(nachlesen, melden, { lesen = null, warte = (
   const { ursache, porte, dinge } = nachlesen || {}; if (!dinge || !dinge.length) return null;
   let lies = lesen; if (!lies) { let B; try { B = await import("./beweis-leser.js"); } catch { return null; } if (!B.leserFuer(ursache, dinge)) return null; lies = () => B.lageLesen(ursache, dinge); } else if (kann && !kann()) return null;
   let zu = false, uhr = null, n = 0, vor = null, liest = false; const ids = dinge.map((d) => d.id), ich = { neu: () => { if (!zu && !liest) { n = 0; stopp(uhr); return blick(); } return undefined; }, netz: () => (vor && vor.stand === "ungelesen" ? ich.neu() : undefined), aus: () => { zu = true; stopp(uhr); LAUF.delete(ich); }, zurueck: () => { ich.aus(); geprueftMerken(ursache, dinge, false); } };
-  if (LAUF.size >= LAEUFE) [...LAUF][0].aus(); LAUF.add(ich);
+  if (LAUF.size >= LAEUFE) [...LAUF][0].aus(); LAUF.add(ich); netzHoeren();
   const plan = (ms) => { if (zu) return; if (ms == null) return; uhr = warte(blick, ms); };
   // eine Lesung, die hängen bleibt (Netz weg, während sie lief), darf « Neu lesen » nicht sperren
   const einmal = async () => { let t; try { return await Promise.race([lies(), new Promise((_, nein) => { t = setTimeout(() => nein(new Error("Lesung zu lang")), HOECHSTENS_MS); })]); } catch (e) { console.warn("[beweis]", e && e.message); return null; } finally { clearTimeout(t); } };

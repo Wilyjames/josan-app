@@ -7,7 +7,7 @@ import { knoepfeFuer, loesungenSetzen } from "../register.js";
 import { stelleVon } from "../u-erinnern-tueren.js";
 import { glockeVon, stuecke } from "../erinnern.js";
 import { emptyBlock } from "../../../woche.js";
-import { lnKey } from "../../../../modules/ln/logic.js";
+import { lnKey } from "../../../../modules/ln/logic.js"; import { sidFuer } from "../../../schichtId.js";
 
 const G = vi.hoisted(() => ({ gesendet: [], weg: [], rpc: null, rufe: [] }));
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async (n, a) => { G.rufe.push([n, a]); return G.rpc ? G.rpc(n, a) : { data: null, error: { code: "PGRST202", message: "weg" }, status: 404 }; }, auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
@@ -53,6 +53,14 @@ describe("Leistungsnachweis anfordern", () => {
     const k = knoepfeFuer("ln", dinge, LNB).knoepfe[0]; expect(k).toMatchObject({ id: "ln-erinnern", knopf: "Probe Eins jetzt erinnern", n: 2 }); lnWissenSetzen(Object.fromEntries(dinge.map((d) => [d.id, null])));
   });
   it("die ganze Woche einer Baustelle : ein Ding, alle fehlenden Tage in einer Zeile", async () => { const r = await ausfuehren({ ursache: "ln", loesung: "ln-erinnern", dinge: [{ id: "ln-woche:2026-12-14:0:Probe Nord" }], wer: LNB }); expect(r.getan).toHaveLength(1); expect(G.gesendet[0]).toMatchObject({ titel: "Leistungsnachweis fehlt" }); expect(G.gesendet[0].text).toContain("• Probe Nord, 14.12.2026, 15.12.2026"); });
+  it("zurückgegeben : die Person, die ihn geschickt hat, bekommt den Grund ; ausgefüllt : nur die Unterschrift, ohne neue Anforderung ; läuft schon eine : noch einmal (JUMEAU-3, 25.12.)", async () => {
+    const D0 = "ln:2026-12-14:0-0", druck = (dinge) => ausfuehren({ ursache: "ln", loesung: "ln-erinnern", dinge, wer: LNB });
+    M.set("state:ln", { [lnKey(TAG, 0, 0)]: { st: "abgelehnt", motiv: "Unterschrift fehlt", note: "Seite 2", grundId: "unterschrift_fehlt", wer: "Probe Zwei", quelle: "mitarbeiter", ts: "2026-12-14T16:00:00Z" } });
+    const r = await druck([{ id: D0, grund: "Abgelehnt: Unterschrift fehlt" }]); expect(r.getan).toEqual([D0]); expect(G.gesendet).toHaveLength(1); expect(G.gesendet[0]).toMatchObject({ an: "ma:m2", titel: "Leistungsnachweis korrigieren" }); expect(G.gesendet[0].text).toContain("• Probe Nord, 14.12.2026 (zurückgegeben: Unterschrift fehlt, Seite 2)");
+    const a = M.get("state:lnanfragen")[0]; G.gesendet = []; const n = await druck([{ id: `lnanfrage:${a.id}`, grund: "Angefordert am 24.12.2026, noch nicht erinnert." }]); expect(n.getan).toEqual([`lnanfrage:${a.id}`]); expect(G.gesendet.length).toBeGreaterThan(0); expect((await druck([{ id: "lnanfrage:weg" }])).nicht[0][1]).toContain("gibt es nicht mehr");
+    M.set("state:ln", {}); M.set("state:lnanfragen", []); const sid = sidFuer(WOCHE.blocks[0].days[0].sid, TAG, 0, 0); M.set("state:dokumente", [{ id: "d1", wurzel: "d1", version: 1, vorlage: "LNW-FWD", zustand: "vorbereitet", sids: [sid], unterschriften: [], zuErgaenzen: [] }]); G.gesendet = [];
+    const u = await druck([{ id: D0, grund: "Leistungsnachweis wartet auf die Unterschrift." }]); expect(u.getan, u.text).toEqual([D0]); expect(G.gesendet[0]).toMatchObject({ an: "ma:m1", typ: "ln_unterschrift_angefordert", ziel: { tab: "heute" } }); expect(M.get("state:lnanfragen")).toEqual([]);
+  });
   it("die Kennung ohne Montag meint die laufende Woche", () => { expect(stelleVon("ln:3-2", JETZT)).toEqual({ montag: "2026-12-21", bi: 3, d: 2 }); expect(stelleVon("anfrage:1")).toBe(null); });
 });
 describe("Die Glocke", () => { it("mehr als zwölf : gekürzt, die Zahl stimmt", () => { const g = glockeVon({ titel: "X", titel_mehr: "{n} X", kopf: "Bitte:" }, Array.from({ length: 14 }, (_, i) => ({ text: `z${i}` }))); expect(g.titel).toBe("14 X"); expect(g.text).toMatch(/z11\nund 2 weitere$/); }); });

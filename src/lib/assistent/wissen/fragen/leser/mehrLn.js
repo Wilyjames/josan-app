@@ -8,6 +8,15 @@ const LNZ = { view: "ln" }, QUELLE = "Wochenplan und LN-Management", JE_TAG = "G
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const seit = (x, iso) => Math.max(0, Math.round((Date.parse(x.heute) - Date.parse(iso)) / 864e5)), tagen = (n) => (n ? `seit ${zahlWort(n, "Tag", "Tagen")}` : "seit heute");
 const inZ = (x, sonst) => { const z = x.f.zeit.genannt || sonst ? zeitraum(x.f, sonst || "woche") : null; return { z, l: z ? tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z)) : tage(x, x.weeks) }; };
+/** « Ist der November für A-9004 abgerechnet? » : das Gegenteil von « bereit für die Rechnung ». Gezählt sind die Tage, an denen die Rechnung abgehakt ist. */
+const schonBerechnet = (x) => { const t = txt(x.f.roh || x.f.text).toLowerCase(); return /\babgerechnet\b|\bin rechnung gestellt\b/.test(t) && !/\bnicht\b|\bwerden\b|\bkann\b|\bkönnen\b|\bohne\b/.test(t); };
+function berechnet(x) {
+  const { z, l } = inZ(x), wo = [z ? z.wort : "Im geladenen Plan", x.f.baustelle, x.f.auftrag].filter(Boolean).join(", "), da = l.filter((e) => e.iso <= x.heute), R = da.filter((e) => e.reFlag), O = da.filter((e) => !e.reFlag);
+  if (!da.length) return satz(`${wo}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
+  const kopf = !R.length ? `Nein. ${wo}: Bei ${da.length === 1 ? "dem einen Tag ist die Rechnung nicht" : `keinem der ${da.length} Tage ist die Rechnung`} abgehakt.` : !O.length ? `Ja. ${wo}: Bei ${da.length === 1 ? "dem einen Tag" : `allen ${da.length} Tagen`} ist die Rechnung abgehakt.` : `Zum Teil. ${wo}: Bei ${R.length} von ${da.length} Tagen ist die Rechnung abgehakt.`;
+  const Z = [...je(da, (e) => e.title)].map(([ort, s]) => ({ text: `${ort}: ${s.filter((e) => e.reFlag).length} von ${zahlWort(s.length, "Tag", "Tagen")} abgerechnet`, ziel: LNZ }));
+  return satz(kopf, Z, { ziel: LNZ, max: 20, grenze: "Gezählt ist jeder Tag, der einen Leistungsnachweis braucht und an dem die Rechnung im LN-Management abgehakt ist." });
+}
 const je = (l, von) => { const m = new Map(); for (const e of l) { const k = von(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); } return m; };
 
 export const MEHR_LN = {
@@ -60,12 +69,14 @@ export const MEHR_LN = {
   "ln-f12": {   // die Regel der Glocke « abrechenbar » (ln/abrechenbarGlocke.js) : angenommen, und die Rechnung ist für den Tag noch nicht abgehakt
     titel: "Bereit für die Rechnung", quelle: QUELLE, ansicht: "ln", braucht: ["plan", "lnMagazin"],
     leser(x) {
+      if (schonBerechnet(x)) return berechnet(x);
       const { z, l } = inZ(x), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}`, montag = (iso) => plusTage(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
       const G = [...je(l, (e) => `${e.title}|${montag(e.iso)}`).values()].map((s) => ({ ort: s[0].title, von: montag(s[0].iso), gut: s.filter((e) => e.lnStatus === "akzeptiert" && e.needsRe).length, offen: s.filter((e) => e.lnStatus !== "akzeptiert").length })).filter((g) => g.gut);
       const fertig = G.filter((g) => !g.offen), halb = G.filter((g) => g.offen), zeile = (g) => ({ text: `${g.ort}, Woche ab ${datum(g.von)}: ${zahlWort(g.gut, "Tag", "Tage")} angenommen${g.offen ? `, ${zahlWort(g.offen, "Tag ist", "Tage sind")} noch offen` : ""}`, ziel: LNZ });
-      const kopf = x.f.baustelle ? (fertig.length ? `Ja, für ${x.f.baustelle} ist ${zahlWort(fertig.length, "Woche", "Wochen")} bereit für die Rechnung.` : halb.length ? `Noch nicht ganz: Für ${x.f.baustelle} fehlen noch angenommene Leistungsnachweise.` : `Nein, für ${x.f.baustelle} wartet kein angenommener Leistungsnachweis auf eine Rechnung.`)
+      const kopf = x.f.baustelle ? (fertig.length ? `Ja, für ${x.f.baustelle} ${fertig.length === 1 ? "ist 1 Woche" : `sind ${fertig.length} Wochen`} bereit für die Rechnung.` : halb.length ? `Noch nicht ganz: Für ${x.f.baustelle} fehlen noch angenommene Leistungsnachweise.` : `Nein, für ${x.f.baustelle} wartet kein angenommener Leistungsnachweis auf eine Rechnung.`)
         : fertig.length ? `${wo}: ${zahlWort(fertig.length, "Woche einer Baustelle ist", "Wochen von Baustellen sind")} bereit für die Rechnung, alle Leistungsnachweise sind angenommen.` : halb.length ? `${wo}: Keine Woche ist ganz bereit, bei ${halb.length} fehlen noch angenommene Leistungsnachweise.` : `${wo}: Kein angenommener Leistungsnachweis wartet auf eine Rechnung.`;
-      return satz(kopf, [...fertig, ...halb].map(zeile), { ziel: LNZ, max: 20, grenze: "Bereit heißt: angenommen, und die Rechnung ist für den Tag noch nicht abgehakt. Schreiben tut sie ein Mensch." });
+      const jeOrt = fertig.length > 12 ? [...je(fertig, (g) => g.ort)].map(([ort, s]) => ({ text: `${ort}: ${zahlWort(s.length, "Woche", "Wochen")}, zuletzt die ab ${datum(s.map((g) => g.von).sort().at(-1))}`, ziel: LNZ })) : null;   // eine lange Liste sagt weniger als eine Zeile je Baustelle
+      return satz(kopf, jeOrt ? [...jeOrt, ...halb.slice(-6).map(zeile)] : [...fertig, ...halb].map(zeile), { ziel: LNZ, max: 20, grenze: "Bereit heißt: angenommen, und die Rechnung ist für den Tag noch nicht abgehakt. Schreiben tut sie ein Mensch." });
     },
   },
   "ln-f13": {

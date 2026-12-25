@@ -45,7 +45,7 @@ import { rueckRepository, CONF_KEY, CONF2_KEY, RUECK_KEY, FAELLE_KEY } from "../
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js"; import { FaelleNachUrsache } from "../fallGruppe1223.jsx"; import { fallZahl } from "../fallGruppen1223.js";   // F3 C03 (30.11) : les Fälle des autres semaines
 import { useUnbestaetigt } from "../hooks.js"; import { zweiOrteKommend, ZWEI_ORTE_TEXT } from "../../../lib/planung/zweiOrte1224.js"; import { FolgenZweiOrte } from "../../zwillingFolgen/FolgenTor.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
-import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
+import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { absageSachen, fallSachen, fallStadt, zusageSachen } from "../zwillingBest1225.js"; import { mitRueckwegAn } from "../alleErinnern1225.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErinnertStand = faul(() => import("./ErinnertStand.jsx"), { still: true });   /* erst nach dem Druck, mit seinem Stil (décision 118) */   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}${e.funktion ? ` · ${e.funktion}` : ""}`;   // PR-dispo-f-02 (11.11.2026) : deux fonctions le même jour → deux lignes distinctes
@@ -84,7 +84,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const [grund, setGrund] = useState("");
   const [nurUnbest, setNurUnbest] = useState(false); // A16 — « pointer ce qui traîne »
   const [quelle, setQuelle] = useState("whatsapp"); // §3.4 — le canal, enregistré
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [erinnertStand, setErinnertStand] = useState(null);   // 25.12. : « Alle erinnern » avec preuve et retour (alleErinnern1225.js)
   // §14.2 — le droit d'inscrire À LA PLACE de quelqu'un vient de la matrice
   // des profils (roles.js), pas d'une liste écrite ici. Il était copié dans
   // cinq écrans, chacun avec sa version.
@@ -272,9 +272,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
   const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && nochWartend(z).length > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
-    if (ub.laedt || !zuErinnern.length || busy) return;
+    if (ub.laedt || !zuErinnern.length || busy) return; const rueckweg = mitRueckwegAn();
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
-    if (!await frage({
+    if (!rueckweg && !await frage({
       titel: tt("Unbestätigte erinnern?"), gefahr: false,
       text: `${zuErinnern.length} ${tt("Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.")}`,
       details: zuErinnern.map((z) => z.name).join(", "),
@@ -344,7 +344,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       const mitGlocke = erinnernGlockeAn(); if (!mitGlocke) await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));   // n°152 (21.11) : sous la clé, l'échelon monte APRÈS l'écriture acceptée des Mitteilungen (`danach`) ; clé éteinte : d'abord, comme avant
       const abgelegt = mitGlocke ? await erinnerungenAblegenMitGlocke({ add, msgs, setMsgs, danach: () => rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name)) }) : (setMsgs([...(msgs || []), ...add]), true);   // M8 nuit 21.11 : sous la clé bestaetigung:erinnern_glocke_1121 (AUS), liste fraîche + verdict + cloche en tâche de fond (erinnernGlocke.js)
       if (abgelegt) toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
-      ub.refresh();
+      if (abgelegt && rueckweg) setErinnertStand({ add, tag: week.tag, namen: erreichbar.map(({ z }) => z.name), ts: now, whatsapp: erreichbar.some(({ m }) => !!m.tel) }); ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
 
@@ -589,7 +589,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
           les lignes touchaient le bord de la carte pendant que les listes
           des autres ecrans s en ecartaient de 20 px. */}
-      <div className="sec-b">
+      <div className="sec-b">{erinnertStand && erinnertStand.tag === week.tag ? <ErinnertStand stand={erinnertStand} setMsgs={setMsgs} onZurueck={() => ub.refresh()} /> : null}
       {/* S38 — LE MESSAGE D'ÉCRAN, deuxième des trois endroits. Il ne dit pas
           seulement « non » : il nomme le domaine réglable et qui le détient
           AUJOURD'HUI (surcharge comprise), pour que celui qui bute sache à qui
@@ -709,7 +709,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             // c'est elle qui devra chercher le remplaçant.
             const sperrtAblehnen = busy || fehltGrund; const zugleich = zweiOrteKommend({ week, nur: { name: z.name, maId: z.maId } });   // wochenplan:zwei_orte_1224 (AUS : leer) : zwei Schichten zur selben Zeit werden nie zusammen bestätigt
             return (<div className="ub-erf">
-              <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")}</div>
+              {nochWartend(z).some((e) => !vergangen(e)) && <ZwillingHier ursache="zusage" dinge={zusageSachen(z)} satz="Ohne Zusage ist nicht sicher, ob die Person kommt." titel="Zusage fehlt" ort={z.name} onErledigt={() => ub.refresh()} />}<div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")}</div>
               <div className="ub-erf-row">
                 <label className="ub-erf-q">{tt("Quelle")}
                   <JosanWahl className="inp" value={quelle} disabled={busy}
@@ -792,7 +792,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {ub.ungelesen ? "–" : stand.bestaetigt.length}</span>
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
         <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {ub.ungelesen ? "–" : stand.abgelehnt.length}</span>
-          {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>{abgelehnteSchichten.length > 0 && <div className="ub-hist" data-anker="bestaetigung.abgelehnte">{abgelehnteSchichten.map(({ e, st }) => (<div key={e.id} className="ub-hist-i abgelehnt"><b>{e.name}</b> · {schichtLabel(e)}{vergangen(e) ? ` · ${tt("vorbei")}` : ""}<AblehnungKorrigieren week={week} einsatz={e} status={st} drole={drole} schreibRechte={schreibRechte} toast={toast} onKorrigiert={(name, auswirkungen) => projiziere(name, auswirkungen).then(() => ub.refresh())} /></div>))}</div>}
+          {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>{abgelehnteSchichten.length > 0 && <div className="ub-hist" data-anker="bestaetigung.abgelehnte">{abgelehnteSchichten.map(({ e, st }) => (<div key={e.id} className="ub-hist-i abgelehnt"><b>{e.name}</b> · {schichtLabel(e)}{vergangen(e) ? ` · ${tt("vorbei")}` : ""}<AblehnungKorrigieren week={week} einsatz={e} status={st} drole={drole} schreibRechte={schreibRechte} toast={toast} onKorrigiert={(name, auswirkungen) => projiziere(name, auswirkungen).then(() => ub.refresh())} /></div>))}</div>}<ZwillingHier ursache="absage" dinge={absageSachen(week, abgelehnteSchichten, vergangen)} satz="Wer abgelehnt hat, kommt nicht. Der Platz braucht einen Ersatz." titel="Schicht abgelehnt" ort={(abgelehnteSchichten.find(({ e }) => !vergangen(e)) || { e: {} }).e.baustelle || ""} onErledigt={() => ub.refresh()} />
         {/* A16 — LE COMPTE DE CHACUN, ET LE FILTRE QUI POINTE CE QUI TRAINE.
             Un homme qui a REFUSE toutes ses Schichten ne figure pas dans la
             liste du haut (`ub.zeilen` ne tient que offen/pendeln/geaendert) :
@@ -871,7 +871,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({zahlOderStrich(fallZahl(ub.offeneFaelle, tt), FAELLE_KEY)})</span></div>
-      <div className="sec-b">
+      <div className="sec-b"><ZwillingHier ursache="anders" dinge={darf ? fallSachen(ub.offeneFaelle) : []} stadt={fallStadt(week, ub.offeneFaelle, planEins)} satz="Die Zusage gilt nicht mehr. Ohne Ersatz fehlt dem Team eine Person." titel="Planungsfall" ort={(ub.offeneFaelle[0] || {}).name || ""} onErledigt={() => ub.refresh()} />
       {ub.offeneFaelle.length ? <FaelleNachUrsache faelle={ub.offeneFaelle} darf={darf} busy={busy} onAlle={alleErledigt} zeile={(f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{isoTageLesbar(f.beschreibung)}</div>

@@ -9,6 +9,7 @@ const MONAT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|
 
 export const HAUS_ZEILEN = [
   // ---- Fahrgemeinschaft ----
+  ["fg-f1", ["landkarte|karte|routen?|strecken?", "zeig\\w*|offne|offnen|wo ist|wo finde"], "tankkarte|umweg|kurzere?|schnellere?|lang|weit", { nur: NUR_FG, frage: true, vorn: "fahrten" }],
   ["fz-f20", [AUTO, "werkstatt|tuv|einsatzbereit|kaputt|repariert"], "termin|bring|kosten|kostet", { nur: NUR_FG, frage: true }],
   ["fz-f1", [AUTO, "frei|verfugbar", TAG], "platze?|sitze?|heute", { nur: FG, frage: true }],
   ["fz-f15", [AUTO, "wie ?viele?|wieviele?|sitze|sitzplatze", "rein|passen|passt|sitze|sitzplatze|leute|personen"], "frei|fahren|liter", { nur: FG, frage: true }],
@@ -18,7 +19,7 @@ export const HAUS_ZEILEN = [
   ["fg-f1", [P, "abgeholt|abholt|abholen|abholung|geholt|holen", "wann|wo|wer|wie viel uhr"], "", { nur: FG, frage: true }],
   ["fg-f1", [P, P2, "fahrt|mitfahrt|fahren", "stimmt|richtig|oder nicht"], "tausch\\w*", { nur: FG, frage: true }],
   ["fg-f10", ["treffen|treffpunkt", ORT, "wo|wann|wie viel uhr"], "andern?|geandert", { nur: NUR_FG, frage: true, rest: "#treffpunkt" }],
-  ["fg-f1", ["fahrt|fahren", TAG, "jemand|einer|irgendwer|uberhaupt|wer", ORT], "urlaub|krank|nicht|kann|konnte|frei", { nur: FG, frage: true }],
+  ["fg-f1", ["fahrt|fahren", TAG, "jemand|einer|irgendwer|uberhaupt|wer", ORT], "urlaub|krank|nicht|kann|konnte|frei|schicht|dienst", { nur: FG, frage: true }],
   ["fg-f1", [P, "krank|ausgefallen", "wer|wen", "drin|mitgefahren|mitfahrer|noch mit|sass|sitzt"], "", { nur: FG, frage: true }],
   ["fg-f2", ["nachtschicht|fruhschicht|spatschicht|schicht", "autos?|wagen|fahrt|fahrgelegenheit", "versorgt|alle|platz|haben"], `${P}|stell|mach`, { nur: FG, frage: true }],
   ["fg-f10", ["alle|jeder|leute|wer", "bescheid|bestatigt|gelesen", "abfahrt|abfahrten|fahrt|fahrten|losfahren"], "sag|schreib|schick|gib|sagen|schreiben|noch (?:nicht?|net|ned) bestatigt", { nur: FG, frage: true, rest: "#bestaetigt" }],
@@ -45,7 +46,10 @@ export const HAUS_ZEILEN = [
   ["fuel-f10", [P, BELEG, "da|eingegangen|angekommen|gekommen|abgegeben|eingereicht|drin", "ob|schon|hat|ist"], "fehlt|falsch|offen", { nur: NUR_KF, frage: true }],
   ["fz-f9", [AUTO, "wie weit|wie ?viele? kilometer|kilometer", "gefahren|tankung|getankt"], "nachtragen|trag|eintragen", { nur: ["kraftstoff", "fuhrpark"], frage: true }],
   ["fuel-f5", ["kilometerstand|kilometer|km stand", "fehlt|fehlen|ohne|kein\\w*", `tankungen|${BELEG}|tankanfragen`], `${P}|bei welchen belegen`, { nur: NUR_KF, frage: true, rest: "#ohnekm" }],
+  ["koo-f7", ["karten?", "welche|wessen|wer", "hat|haben|gehort|nimmt", `${P}|${AUTO}|wer|wessen`], "landkarte|bezahlt|getankt", { nur: ["kraftstoff", "fuhrpark"], frage: true, vorn: "tankkarte" }],
+  ["fuel-f20", ["mit(?: der)? karte|bar|mit bargeld", "getankt|bezahlt", "wer|hat|wie ?viele?|welche\\w*"], "stimmt|sagt|behauptet", { nur: NUR_KF, frage: true, vorn: "tankkarte" }],
   ["fuel-f20", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", MONAT], `${P}|${AUTO}|${ORT}|wer|jahr|ausgegeben`, { nur: NUR_KF, frage: true, rest: "vergleich" }],
+  ["fuel-f20", ["wie teuer|wie hoch", "sprit|kraftstoff|tanken|tankkosten|diesel", `war|waren|gekostet|${MONAT}`, MONAT], `${P}|${AUTO}|${ORT}|liter|tankstelle`, { nur: KF, frage: true, vorn: "wie viel haben wir getankt" }],
   ["fuel-f20", [`monat|${MONAT}`, "teurer|billiger|hoher|weniger", "als", "raus|kostet|kommt|war|ist"], `${P}|${AUTO}|${ORT}|wer|jahr`, { nur: NUR_KF, frage: true, vorn: "Sprit", rest: "vergleich" }],
   ["wi-f3", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", "jahr|monat|letztes|voriges|letzten"], `${P}|${AUTO}|${ORT}|wer`, { nur: ["chefin", "master"], frage: true }],
   // ---- Lohn ----
@@ -54,6 +58,7 @@ export const HAUS_ZEILEN = [
   ["plan-f9", ["wer|welche mitarbeiter|welche leute", "nachtschicht|nachts", TAG], "stunden", { nur: NUR_LO, frage: true }],
   ["pers-f19", ["krankheitstage|krankentage|krankheitstagen", `${MONAT}|quartal`], `${P}|wie ?viele?|wieviele?`, { nur: NUR_LO, frage: true }],
   ["lohn-f11", ["fehlt|fehlen", "\\w*abrechnung\\w*", "stundennachweise?|stundenzettel"], P, { nur: NUR_LO, frage: true }],
+  ["lohn-f2", ["was fehlt|was ist noch offen|was fehlt noch", MONAT], `${P}|beleg\\w*|datev|urlaub`, { nur: NUR_LO, frage: true }],
   ["lohn-f2", ["fehlt|fehlen|offen", "\\w*abrechnung|\\w*lohnlauf|monatsabschluss"], `${P}|welche\\w*|tank\\w*|beleg\\w*|stundennachweise?|stundenzettel|spesen|wem|wer`, { nur: NUR_LO, frage: true }],
   ["lohn-f16", ["abrechnungen|lohnabrechnungen|lohne", "entwurf|nicht freigegeben|unfertig|noch offen"], P, { nur: NUR_LO, frage: true }],
   ["lohn-f16", [P, "geld|lohn|gehalt|abrechnung", "freigegeben", "wurde|ist|hat|ob"], "schick|gib|nimm|zahl|vorschuss", { nur: NUR_LO, frage: true }],
@@ -68,6 +73,8 @@ export const HAUS_ZEILEN = [
   // ---- andere Abteilungen ----
   ["sys-f1", ["technische\\w*|system|app|server", "probleme?|storung\\w*|fehler|ausfall"], `${P}|baustelle|schicht|meld|melde|schreib`, { nur: ["master"], frage: true }],
   ["plan-f43", ["ruhezeit|ruhezeiten", "eingehalten|passt|okay|in ordnung"], P, { nur: ["einsatzleiter", "teamleiter", "chefin", "master"], frage: true, statt: [/^.*$/u, "Wer hat diese Woche zu wenig Ruhezeit"] }],
+  ["ln-f12", ["bereit|fertig|reif", "rechnung|abrechnung|abrechnen|abrechenbar"], `stundensatz|lohn\\w*|datev|bezahlt|beleg\\w*|${P}`, { nur: ["lnb", "chefin", "projektmanager", "master"], frage: true }],
+  ["ln-f1", ["welche fehlen|was fehlt|fehlen welche|fehlt was|fehlen noch welche", `${TAG}|noch|letzte\\w*`], `${P}|leute|person\\w*|mitarbeiter|material|nummer\\w*|unterschrift\\w*|rechnung\\w*|datei\\w*`, { nur: ["lnb"], frage: true }],
   ["ln-f1", ["stunden|schichten", "nicht|kein|keinen|ohne", "nachgewiesen|leistungsnachweis|nachweis"], `${P}|fiel|ausgefallen|schon nachgewiesen|nicht die`, { nur: ["lnb", "chefin", "master"], frage: true }],
   ["qm-f1", ["was|welche|wie viele", TAG, "problem\\w*|mangel|mangeln|abweichung\\w*", "gemeldet|gekommen|aufgefallen"], "", { nur: ["qm"], frage: true }],
   ["wi-f32", ["baustelle\\w*|projekt\\w*", "unrentabel\\w*|unrentabelste\\w*|unwirtschaftlich\\w*"], ORT, { nur: ["statistiker", "chefin", "master"], frage: true }],

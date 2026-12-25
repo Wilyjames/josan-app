@@ -38,6 +38,10 @@ describe("Adresse", () => {
     const Z = haus(PLAN), l = [D("a", "Musterstadt Gbf"), D("b", "Testdorf BÜ")]; await Z.T.stammWissen({ dinge: l }); expect(kn("adresse", l, VERW)[0]).toMatchObject({ knopf: "Adresse aus dem Plan übernehmen", n: 1 });
     const r = await druck("adresse-plan", l); expect(r.getan).toEqual(["bedarf:a:Musterstadt Gbf"]); expect(Z.sd.baustellenAdr["Musterstadt Gbf"]).toBe("Gleisweg 1, 12345 Musterstadt");
   });
+  it("steht bei der Person nur ein Ort ohne Postleitzahl, wird er ergänzt, und Rückgängig bringt ihn zurück ; eine mit Postleitzahl bleibt unberührt", async () => {
+    const Z = haus(), l = [D("m1", "X", "Es fehlt: PLZ/Ort der Startadresse.")], e = { strasse: "", plz: "12345", ort: "Neustadt" }; Z.sd.mitarbeiter[0].start = "Neustadt"; expect(kn("adresse", l, VERW).map((k) => k.id)).toEqual(["adresse-person", "aufgabe-adresse"]);
+    const r = await druck("adresse-person", l, e); expect(Z.sd.mitarbeiter[0].start).toBe("12345 Neustadt"); expect((await druck("adresse-person", l, e)).ok).toBe(false); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.mitarbeiter[0].start).toBe("Neustadt");
+  });
   it("fehlt die Startadresse der Person, geht sie in die Personalakte ; Rückgängig leert sie wieder", async () => {
     const Z = haus(), l = [D("m1", "X", "Es fehlt: Startadresse.")]; expect(kn("adresse", l, VERW).map((k) => k.id)).toEqual(["adresse-person", "aufgabe-adresse"]); const r = await druck("adresse-person", l, { strasse: "Hof 1", plz: "12345", ort: "O" }); expect(Z.sd.mitarbeiter[0].start).toBe("Hof 1, 12345 O"); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.mitarbeiter[0].start).toBe("");
   });

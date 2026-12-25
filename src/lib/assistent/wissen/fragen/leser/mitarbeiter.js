@@ -100,7 +100,7 @@ const WEGE = [
 ];
 
 /** « Nachtschicht », in den sechs Sprachen ; was eine Nacht ist, sagt die Regel des Büros (istNachtEinsatz). */
-const NACHTWORT = /\b(nachtschicht\w*|nachts|nachte|nachtdienst|in der nacht|nuits?|night\w*|gece\w*|noc[ey]?|nocn\w*|nopti|noapte\w*)\b/;
+const NACHTWORT = /\b(nachtschicht\w*|nachtstunden?|nachts|nachte|nachtdienst|in der nacht|nuits?|night\w*|gece\w*|noc[ey]?|nocn\w*|nopti|noapte\w*)\b/;
 const FUNKTIONSFRAGE = /\b(bin|mache|arbeite) ich\b.*\b(sakra|sipo|sicherungsposten|sicherungsaufsicht|sas|bup|helfer)\b/;
 /** « meine nächste Schicht », « wann arbeite ich » sans jour dit : ce qui vient à partir de maintenant, aujourd'hui compris. */
 const NAECHSTE = /\b(naechste|nachste|kommende|prochaine?|next|siradaki|gelecek|sonraki|nastepn[a-z]*|najblizsz[a-z]*|urmatoare[a]?|viitoare[a]?|wann|quand|when|ne zaman|kiedy|cand)\b/;

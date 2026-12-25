@@ -16,7 +16,7 @@ it("jede Frage in jeder Sprache : kurz, ohne Büro-Wort, keine erfundene Zahl, d
     const t = T(x.f), voll = T(f).join(" "); if (!x.leicht || t.length > 9 || t.some((s) => AMT.test(s) || /undefined|\.\.$/u.test(s)) || zahlen(t.join(" ")).some((k) => !zahlen(voll).some((v) => v.startsWith(k))) || gliedern(x.f).hinweise.length || JSON.stringify(x.f.vorschlaege) !== JSON.stringify(f.vorschlaege) || x.e.verstanden.length) schlecht.push([q, t]);
   }
   expect(n).toBeGreaterThan(200); expect(schlecht).toEqual([]);
-});
+}, 90000);   // alle Fragen in allen Sprachen : auf einer vollen Maschine länger als 20 s
 it("richtiges Deutsch und das Büro : derselbe Eintrag, unberührt", () => {
   const x = { id: "a", text: "Wo arbeite ich morgen?", f: { saetze: [{ text: "KW 53 (28.12.2026 bis 03.01.2027): Du hast 5 Schichten.", kopf: true }] } }; expect(leichterEintrag(x, true)).toBe(x); expect(leichterEintrag({ ...x, text: "yarın nerede çalışıyorum" }, false).leicht).toBe(undefined);
   for (const q of ["Muss ich morgen arbeiten?", "Ich bin krank", "Wann hab ich Feierabend?", "Abfahrt morgen", "wer ist mein chef", "", null, "blabla xyz"]) expect([q, sprichtLeicht(q)]).toEqual([q, false]); for (const q of ["wann ich morgen anfangen", "where do i work tomorrow", "hastayım", "überstunde wie viel", "wer mein chef"]) expect([q, sprichtLeicht(q)]).toEqual([q, true]);

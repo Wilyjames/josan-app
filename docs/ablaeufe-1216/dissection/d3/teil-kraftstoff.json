@@ -26,10 +26,10 @@
       "ausloeser": "klick",
       "folgende": [
         "kraftstoff.annehmen — la cloche « Neue Kraftstoff-Anfrage » mène au Leitstand (src/modules/kraftstoff/repository.js:643)",
-        "kraftstoff.ablehnen — même file du Leitstand (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:544)",
+        "kraftstoff.ablehnen — même file du Leitstand (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:546)",
         "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren — la demande offen se corrige (src/modules/kraftstoff/hooks.js:77)",
         "kraftstoff.anfrageZurueckziehen — la demande offen se retire (maB3/TankNachtraeglich.jsx:138)",
-        "kraftstoff.nachfassen — le qm peut relancer une demande ouverte (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658)"
+        "kraftstoff.nachfassen — le qm peut relancer une demande ouverte (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660)"
       ],
       "profil": "mitarbeiter",
       "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; RPC : supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:70 (eigene_mitarbeiter_id, 42501 sans profil MA, l.51)",
@@ -419,7 +419,7 @@
       "ausloeser": "klick",
       "folgende": [
         "kraftstoff.belegPruefen — cloche « Tankbeleg eingereicht — bitte prüfen » (src/modules/kraftstoff/repository.js:816)",
-        "kraftstoff.belegAblehnen / kraftstoff.belegTeilAnnehmen — même carte de Prüfung (src/modules/kraftstoff/components/LeitstandBelege.jsx:80)",
+        "kraftstoff.belegAblehnen / kraftstoff.belegTeilAnnehmen — même carte de Prüfung (src/modules/kraftstoff/components/LeitstandBelege.jsx:81)",
         "kraftstoff.belegErgaenzen — « Beleg nachreichen » apparaît une fois le Beleg déposé (src/modules/kraftstoff/components/MeineAnfragen.jsx:597)",
         "kraftstoff.belegTeilHinzufuegen — Teilbelege (src/modules/kraftstoff/components/MeineAnfragen.jsx:555)",
         "kraftstoff.doppelbelegFreigeben — un refus doublon sonne au Leitstand (src/modules/kraftstoff/repository.js:3774)",
@@ -729,16 +729,16 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:599",
-        "komponente": "AnfrageKarte (ouvert par « Annehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:543, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:193 via src/modules/kraftstoff/hooks.js:219)",
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:601",
+        "komponente": "AnfrageKarte (ouvert par « Annehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:545, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:194 via src/modules/kraftstoff/hooks.js:219)",
         "knopf_de": "Annehmen & senden"
       },
       "ausloeser": "klick",
       "folgende": [
         "kraftstoff.belegEinreichen — le MA voit « Tankbeleg fehlt » et l'upload (Beleg status fehlt, src/modules/kraftstoff/repository.js:1341)",
-        "kraftstoff.erinnern — relance du Beleg fehlt (src/modules/kraftstoff/components/LeitstandBelege.jsx:372)",
-        "kraftstoff.freigabeKorrigieren — sur la carte tranchée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452)",
-        "kraftstoff.rueckzahlungAnfordern — si la Schicht tombe (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164)"
+        "kraftstoff.erinnern — relance du Beleg fehlt (src/modules/kraftstoff/components/LeitstandBelege.jsx:374)",
+        "kraftstoff.freigabeKorrigieren — sur la carte tranchée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453)",
+        "kraftstoff.rueckzahlungAnfordern — si la Schicht tombe (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:195 (authorize kraftstoff.bearbeiten)",
@@ -811,13 +811,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:613",
-        "komponente": "AnfrageKarte (ouvert par « Ablehnen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:546, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:226 via src/modules/kraftstoff/hooks.js:220)",
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:615",
+        "komponente": "AnfrageKarte (ouvert par « Ablehnen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:548, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:227 via src/modules/kraftstoff/hooks.js:220)",
         "knopf_de": "Ablehnen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.anfrageWiederOeffnen — « Entscheidung zurücknehmen » sur la carte refusée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449)"
+        "kraftstoff.anfrageWiederOeffnen — « Entscheidung zurücknehmen » sur la carte refusée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:332",
@@ -867,8 +867,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
-        "komponente": "AnfrageKarte (ouvert par « Entscheidung zurücknehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:239 via src/modules/kraftstoff/hooks.js:225)",
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:469",
+        "komponente": "AnfrageKarte (ouvert par « Entscheidung zurücknehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:240 via src/modules/kraftstoff/hooks.js:225)",
         "knopf_de": "Wieder öffnen"
       },
       "ausloeser": "klick",
@@ -915,8 +915,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
-        "komponente": "AnfrageKarte (ouvert par « Freigegeben — Korrigieren » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:252 via src/modules/kraftstoff/hooks.js:226)",
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:469",
+        "komponente": "AnfrageKarte (ouvert par « Freigegeben — Korrigieren » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:253 via src/modules/kraftstoff/hooks.js:226)",
         "knopf_de": "Speichern"
       },
       "ausloeser": "klick",
@@ -961,8 +961,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:372",
-        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:283 via src/modules/kraftstoff/hooks.js:265)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:374",
+        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:285 via src/modules/kraftstoff/hooks.js:265)",
         "knopf_de": "Erinnern"
       },
       "ausloeser": "klick",
@@ -1010,7 +1010,7 @@
       ],
       "ecran": {
         "datei": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
-        "komponente": "TransaktionsChat dans TransaktionsKarte (src/modules/kraftstoff/components/LeitstandBelege.jsx:425, relais src/modules/kraftstoff/hooks.js:266)",
+        "komponente": "TransaktionsChat dans TransaktionsKarte (src/modules/kraftstoff/components/LeitstandBelege.jsx:428, relais src/modules/kraftstoff/hooks.js:266)",
         "knopf_de": "Senden"
       },
       "ausloeser": "klick",
@@ -1059,7 +1059,7 @@
       ],
       "ecran": {
         "datei": "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx:25",
-        "komponente": "ChatZuruecknehmenKnopf → chatZuruecknehmenKlick (src/modules/kraftstoff/chatZuruecknehmenKlick.js:16), passé par src/modules/kraftstoff/components/LeitstandBelege.jsx:426",
+        "komponente": "ChatZuruecknehmenKnopf → chatZuruecknehmenKlick (src/modules/kraftstoff/chatZuruecknehmenKlick.js:16), passé par src/modules/kraftstoff/components/LeitstandBelege.jsx:429",
         "knopf_de": "Zurücknehmen"
       },
       "ausloeser": "klick",
@@ -1103,13 +1103,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:386",
-        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:273 via src/modules/kraftstoff/hooks.js:280)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:389",
+        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:275 via src/modules/kraftstoff/hooks.js:280)",
         "knopf_de": "Verlust erfassen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegverlustZuruecknehmen — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:345)",
+        "kraftstoff.belegverlustZuruecknehmen — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:347)",
         "kraftstoff.lohnabzugVorschlagen / kraftstoff.rueckzahlungAnfordern — la chasse au Beleg s'arrête, la dette reste à trancher"
       ],
       "profil": "kraftstoff",
@@ -1143,8 +1143,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:345",
-        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:351 via src/modules/kraftstoff/hooks.js:251)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:347",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:353 via src/modules/kraftstoff/hooks.js:251)",
         "knopf_de": "Belegverlust zurücknehmen"
       },
       "ausloeser": "klick",
@@ -1396,14 +1396,14 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:213",
-        "komponente": "BelegPruefung (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:110 via src/modules/kraftstoff/hooks.js:243 ; boutons l.213 / 217 / 226)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:214",
+        "komponente": "BelegPruefung (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:111 via src/modules/kraftstoff/hooks.js:243 ; boutons l.213 / 217 / 226)",
         "knopf_de": "Eingabe übernommen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
-        "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
+        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:418)",
+        "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:636)",
         "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:243)"
       ],
       "profil": "kraftstoff",
@@ -1461,8 +1461,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:64",
-        "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:87, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:79 via src/modules/kraftstoff/hooks.js:244)",
+        "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:66",
+        "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:89, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:81 via src/modules/kraftstoff/hooks.js:244)",
         "knopf_de": "Beleg ablehnen"
       },
       "ausloeser": "klick",
@@ -1527,8 +1527,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:67",
-        "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:89, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:82 via src/modules/kraftstoff/hooks.js:244)",
+        "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:69",
+        "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:91, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:84 via src/modules/kraftstoff/hooks.js:244)",
         "knopf_de": "Teilweise annehmen"
       },
       "ausloeser": "klick",
@@ -1737,7 +1737,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)"
+        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:418)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1795,8 +1795,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:415",
-        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:420 via src/modules/kraftstoff/hooks.js:249)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:418",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:423 via src/modules/kraftstoff/hooks.js:249)",
         "knopf_de": "Prüfung wieder öffnen"
       },
       "ausloeser": "klick",
@@ -1952,15 +1952,15 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164",
-        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:129 via src/modules/kraftstoff/hooks.js:268)",
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165",
+        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:130 via src/modules/kraftstoff/hooks.js:268)",
         "knopf_de": "Rückzahlung anfordern"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.rueckzahlungErledigen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242/244)",
-        "kraftstoff.vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250)",
-        "kraftstoff.rueckzahlungAusnahmeGewaehren (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252)"
+        "kraftstoff.rueckzahlungErledigen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244/244)",
+        "kraftstoff.vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252)",
+        "kraftstoff.rueckzahlungAusnahmeGewaehren (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:254)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:2954)",
@@ -2010,13 +2010,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242",
-        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:138 via src/modules/kraftstoff/hooks.js:269 ; second bouton l.244)",
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244",
+        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:139 via src/modules/kraftstoff/hooks.js:269 ; second bouton l.244)",
         "knopf_de": "Zurückgezahlt"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.rueckzahlungWiederOeffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282)",
+        "kraftstoff.rueckzahlungWiederOeffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284)",
         "écran de paie (non lu) — la ligne lohnabzuege[] « mit Lohn » est lue par la paie (src/modules/kraftstoff/repository.js:3609)"
       ],
       "profil": "kraftstoff",
@@ -2061,7 +2061,7 @@
         "src/modules/kraftstoff/repository.js:3513",
         "src/modules/kraftstoff/repository.js:212"
       ],
-      "zweifel": "Appelé aussi en cascade d'écran après vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109, art « fehlendes Geld gebucht »)."
+      "zweifel": "Appelé aussi en cascade d'écran après vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:110, art « fehlendes Geld gebucht »)."
     },
     {
       "id": "kraftstoff.vorschussFehlend",
@@ -2075,14 +2075,14 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250",
-        "komponente": "LeitstandRueckzahlungen · alsFehlend (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:99 via src/modules/kraftstoff/hooks.js:272)",
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252",
+        "komponente": "LeitstandRueckzahlungen · alsFehlend (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:100 via src/modules/kraftstoff/hooks.js:272)",
         "knopf_de": "Nicht zurückgezahlt → fehlendes Geld"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.rueckzahlungErledigen — appelé juste après par l'écran (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109)",
-        "kraftstoff.bewegungStornieren — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:362)",
+        "kraftstoff.rueckzahlungErledigen — appelé juste après par l'écran (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:110)",
+        "kraftstoff.bewegungStornieren — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:364)",
         "kraftstoff.lohnabzugVorschlagen — la dette au compte"
       ],
       "profil": "kraftstoff",
@@ -2132,8 +2132,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:362",
-        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:368 via src/modules/kraftstoff/hooks.js:250)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:364",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:370 via src/modules/kraftstoff/hooks.js:250)",
         "knopf_de": "Buchung zurücknehmen"
       },
       "ausloeser": "klick",
@@ -2178,8 +2178,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282",
-        "komponente": "LeitstandRueckzahlungen · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:287 via src/modules/kraftstoff/hooks.js:252)",
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284",
+        "komponente": "LeitstandRueckzahlungen · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:289 via src/modules/kraftstoff/hooks.js:252)",
         "knopf_de": "Rückzahlung wieder öffnen"
       },
       "ausloeser": "klick",
@@ -2351,8 +2351,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:603",
-        "komponente": "LeitstandBelege · ligne de Saldo (case à cocher, appel src/modules/kraftstoff/components/LeitstandBelege.jsx:610 via src/modules/kraftstoff/hooks.js:264)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:606",
+        "komponente": "LeitstandBelege · ligne de Saldo (case à cocher, appel src/modules/kraftstoff/components/LeitstandBelege.jsx:613 via src/modules/kraftstoff/hooks.js:264)",
         "knopf_de": null
       },
       "ausloeser": "klick",
@@ -2400,8 +2400,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:633",
-        "komponente": "LeitstandBelege · ligne de Saldo (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:639 via src/modules/kraftstoff/hooks.js:283)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:636",
+        "komponente": "LeitstandBelege · ligne de Saldo (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:642 via src/modules/kraftstoff/hooks.js:283)",
         "knopf_de": "Vom Lohn abziehen"
       },
       "ausloeser": "klick",
@@ -2725,7 +2725,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.tankbelegWiederherstellen — le Papierkorb au Leitstand (src/modules/kraftstoff/components/LeitstandBelege.jsx:532)"
+        "kraftstoff.tankbelegWiederherstellen — le Papierkorb au Leitstand (src/modules/kraftstoff/components/LeitstandBelege.jsx:535)"
       ],
       "profil": "lnb",
       "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
@@ -2770,8 +2770,8 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:532",
-        "komponente": "LeitstandBelege · Papierkorb · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:538 via src/modules/kraftstoff/hooks.js:290)",
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:535",
+        "komponente": "LeitstandBelege · Papierkorb · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:541 via src/modules/kraftstoff/hooks.js:290)",
         "knopf_de": "Tankbeleg wiederherstellen"
       },
       "ausloeser": "klick",
@@ -3494,25 +3494,25 @@
     {
       "id": "kraftstoff.nachfassen",
       "titel_de": "Nachfassen",
-      "definition": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:654",
+      "definition": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:656",
       "schreibt": [
         {
           "art": "geste",
           "ziel": "nachfassenRepository.nachfassen (module audit, domaine nachfassen)",
-          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658"
+          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:502",
-        "komponente": "AnfrageKarte (onNachfassen, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:504",
+        "komponente": "AnfrageKarte (onNachfassen, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:859)",
         "knopf_de": "Nachfassen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.annehmen / kraftstoff.ablehnen — relance du décideur (nachfassGlockeLaeuten src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660)"
+        "kraftstoff.annehmen / kraftstoff.ablehnen — relance du décideur (nachfassGlockeLaeuten src/modules/kraftstoff/components/LeitstandAnfragen.jsx:662)"
       ],
       "profil": "qm",
-      "recht": "src/lib/roles.js:1608 (nachfassen = master, chefin, qm) ; bouton seulement si darfNachfassen && !darfEntscheiden (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+      "recht": "src/lib/roles.js:1608 (nachfassen = master, chefin, qm) ; bouton seulement si darfNachfassen && !darfEntscheiden (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:859)",
       "peutAussi": [],
       "signale": [
         {
@@ -3521,7 +3521,7 @@
           "an": [
             "kraftstoff"
           ],
-          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660"
+          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:662"
         }
       ],
       "fundstellen": [],
@@ -4094,8 +4094,8 @@
     },
     {
       "fundstellen": [
-        "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:555",
-        "src/modules/kraftstoff/components/LeitstandBelege.jsx:470",
+        "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:557",
+        "src/modules/kraftstoff/components/LeitstandBelege.jsx:473",
         "src/modules/kraftstoff/components/MeineAnfragen.jsx:216"
       ],
       "raison": "Set.delete d'état React (filtres, cases cochées, Schichten servies) : préférence d'affichage."

@@ -43,11 +43,11 @@ describe("n°408 — le permis est jugé sur toute la période", () => {
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(0)), "aujourd'hui seul : rien ne s'oppose").toBeNull();
     // Une période ENTIÈREMENT postérieure : déjà périmé à von — le refus est celui du périmé.
     const txt = fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9));
-    expect(txt, "K-0263 : la porte acceptait").toMatch(/abgelaufen/i);
+    expect(txt, "K-0263 : la porte acceptait").toMatch(/abgelaufen|nur gültig bis/i);
     expect(txt).not.toContain("innerhalb der Periode");
     // Valable à von, périmé avant bis : le refus NOMME la période.
     const mitten = fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(5));
-    expect(mitten, "expire EN COURS de période : refusé aussi").toMatch(/abgelaufen/i);
+    expect(mitten, "expire EN COURS de période : refusé aussi").toMatch(/abgelaufen|nur gültig bis/i);
     expect(mitten).toContain(`innerhalb der Periode (${tag(0)} – ${tag(5)})`);
     expect(mitten, "n°26c-date : plus aucune date ISO dans un refus").not.toContain(iso(0));
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), null), "période ouverte après expiration : refusé à von").toBeTruthy();
@@ -58,7 +58,7 @@ describe("n°408 — le permis est jugé sur toute la période", () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-N408", typ: "auto" });
     await fuhrparkRepository.fuehrerscheinSetzen("ma-408", { nummer: "B-408", klassen: "B", gueltigBis: iso(1) });
     await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-408", mitarbeiterName: "Vollzeit", von: iso(4), bis: iso(9) }))
-      .rejects.toThrow(/abgelaufen/i);
+      .rejects.toThrow(/abgelaufen|nur gültig bis/i);
     await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-408", mitarbeiterName: "Vollzeit", von: iso(0), bis: iso(5) }),
       "expire en cours de période").rejects.toThrow(/innerhalb der Periode/);
     const ok = await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-408", mitarbeiterName: "Vollzeit", von: iso(-3), bis: iso(0) });

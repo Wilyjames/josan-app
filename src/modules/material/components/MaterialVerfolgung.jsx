@@ -54,6 +54,7 @@ import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from 
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { transferGrauAn, ttTransfer } from "../transferGrau.js";   // MT-08 (R33), sous clé AUS
+import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx";   // A4 25.12 : die Folge vor jeder Geste
 import { wacheAussetzen } from "../fehlschlagWache.js";   // MT-03 · E2 : la veille des 14 j sous clé AUS
 import { rueckgabeZeile, vorschlaegeWort, vorschlagZahlWort } from "../verfolgungWorte.js";   // MT-05 · P064-06 ; 22.11 : « 🤖 1 Vorschlag » au singulier
 
@@ -231,6 +232,24 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // destinataire exige un Grund.
     const geplant = geplanteAuf(transfer.nach);
     const istGeplant = geplant.some((n) => normName(n) === normName(transfer.empfaenger));
+    const senden = async (fo = null) => {
+          if (transferBusy) return;
+          setTransferBusy(true);
+          try {
+            let fotoId = null;
+            if (transfer.foto) { fotoId = "mattr-" + Date.now(); await saveFile(fotoId, transfer.foto); }
+            const ma = mitarbeiter.find((m) => normName(m.name) === normName(transfer.empfaenger));
+            await mat.transferBuchen({ artikelId: transfer.artikelId, vonBaustelle: transfer.von,
+              nachBaustelle: transfer.nach, menge: transfer.menge, wer, grund: transfer.grund,
+              empfaenger: transfer.empfaenger, empfaengerId: (ma && ma.id) || null,
+              zustand: transfer.zustand, fotoId, fotoName: transfer.foto ? transfer.foto.name : null,
+              empfaengerGeplant: istGeplant, abweichungGrund: transfer.abwGrund,
+              gueltigeBaustellen: baustellen });
+            folgeTun(fo); setTransfer(null);
+            toast && toast(tt("Transferiert ✓ — Empfänger, Zustand, Grund und Beleg stehen im Journal."));
+          } catch (err) { toast && toast(tt(err.message), "err"); }
+          finally { setTransferBusy(false); }
+        };
     return (
       <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
         <span className="fns b">⇄ {transfer.artikel} · {transfer.von} →</span>
@@ -292,25 +311,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             marchandise deux fois. Et il n'etait pas ferme pendant que la
             photo se preparait (`_laedt`), donc on pouvait envoyer le
             transfert SANS son beleg. */}
+        {transfer.nach && transfer.empfaenger ? <FolgenTor geste="haus" folge={folgeFuer("mat_transfer", { artikelId: transfer.artikelId, baustelle: transfer.von, nach: transfer.nach, menge: transfer.menge, person: transfer.empfaenger }, "Transferieren")} onTun={(fo) => (transferBusy || transfer._laedt || !clean(transfer.grund) || (!istGeplant && !clean(transfer.abwGrund)) ? false : (senden(fo), true))} /> : null}
         <button className="btn-prim" disabled={!!transferBusy || !!transfer._laedt}
-          onClick={async () => {
-          if (transferBusy) return;
-          setTransferBusy(true);
-          try {
-            let fotoId = null;
-            if (transfer.foto) { fotoId = "mattr-" + Date.now(); await saveFile(fotoId, transfer.foto); }
-            const ma = mitarbeiter.find((m) => normName(m.name) === normName(transfer.empfaenger));
-            await mat.transferBuchen({ artikelId: transfer.artikelId, vonBaustelle: transfer.von,
-              nachBaustelle: transfer.nach, menge: transfer.menge, wer, grund: transfer.grund,
-              empfaenger: transfer.empfaenger, empfaengerId: (ma && ma.id) || null,
-              zustand: transfer.zustand, fotoId, fotoName: transfer.foto ? transfer.foto.name : null,
-              empfaengerGeplant: istGeplant, abweichungGrund: transfer.abwGrund,
-              gueltigeBaustellen: baustellen });
-            setTransfer(null);
-            toast && toast(tt("Transferiert ✓ — Empfänger, Zustand, Grund und Beleg stehen im Journal."));
-          } catch (err) { toast && toast(tt(err.message), "err"); }
-          finally { setTransferBusy(false); }
-        }}>{tt("Transferieren")}</button>
+          onClick={() => senden()}>{tt("Transferieren")}</button>
         <button className="btn-ghost sm" onClick={() => setTransfer(null)}>{tt("Abbrechen")}</button>
       </div>);
   };
@@ -460,7 +463,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // Deux fenêtres système pour un seul geste — le motif PUIS la confirmation.
     // Une seule boîte : le motif y est obligatoire (le bouton reste fermé tant
     // qu'il manque), et ce qu'on va faire est écrit au-dessus.
-    const a = await frage({
+    const fo = folgeFuer("mat_storno", { artikelId: o.artikelId, menge: offenJetzt, baustelle: o.baustelle }, "Stornieren");
+    const a = await frage({ folgen: fo,
       titel: tt("Ganze Position stornieren?"),
       text: `${o.name} · ${offenJetzt} ${einheit} · ${o.baustelle}`,
       details: "⚠ " + tt("Betrifft die GANZE Position — nicht nur eine Übergabe")
@@ -520,11 +524,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       // neuve a `i18n.js`, qui n'appartient pas a ce lot.
       if (!ziele.length || rest > 0)
         toast && toast("◐ " + tt("Nur teilweise …") + " · " + tt("erneut prüfen"), "warn");
-      else toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager"));
+      else { toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager")); folgeTun(fo); }
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const journalLoeschen = async (b) => {
-    const a = await frage({
+    const fo = folgeFuer("mat_buchung_weg", { artikelId: b.artikelId, bewegungId: b.id }, "Löschen");
+    const a = await frage({ folgen: fo,
       titel: tt("Diese Verlaufszeile wirklich löschen?"),
       text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge}${einheitZusatz(artById.get(b.artikelId))} · ${b.baustelle || "—"}`,
       // 04.09.2026 (règle 1) — audit A2-31 : le motif était obligatoire, mais
@@ -542,7 +547,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // magasinier croyait la ligne partie.
     try {
       await mat.bewegungLoeschen(b.id, wer, a.text);
-      toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
+      toast && toast(tt("Verlaufszeile gelöscht und protokolliert")); folgeTun(fo);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const journalLeeren = async () => {
@@ -598,7 +603,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     .map((z) => ({ ...z, fehlt: sammelTransferFehlt(z, sammelAus[z.id] || {}, geplanteAuf) }))
     .filter((x) => x.fehlt);   /* 11.11 · revue §17.16 — la lacune se NOMME (fonction hoistée en fin de fichier) */
 
-  const sammelBuchen = async () => {
+  const sammelFo = sammelOrt && sammelErgebnis.zeilen.some((z) => z.zurueck > 0) ? folgeFuer("mat_sammel", { positionen: sammelErgebnis.zeilen.filter((z) => z.zurueck > 0).map((z) => ({ artikelId: z.artikelId, baustelle: z.baustelle, menge: z.zurueck })) }, "Buchen") : null;
+  const sammelBuchen = async (fo = null) => {
     if (!sammelPositionen.length) return;
     if (transferUnvollstaendig.length) {
       toast && toast(tt(transferUnvollstaendig[0].fehlt), "warn");
@@ -652,17 +658,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       }
       toast && toast("✓ " + gebucht + " " + tt("Rückgabe(n) gebucht")
         + (offenGeblieben ? " — " + offenGeblieben + " " + tt(offenGeblieben === 1 ? "Position bleibt offen" : "Positionen bleiben offen") : ""));
-      setSammelOrt(null); setSammelAus({});
+      setSammelOrt(null); setSammelAus({}); folgeTun(fo);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setSammelBusy(false);
   };
 
-  const pruefen = async (r, status, grund = "") => {
+  const rueckFolge = (r, status) => folgeFuer(status === "akzeptiert" ? "mat_rueckgabe" : "mat_rueckgabe_nein", { artikelId: r.artikelId, baustelle: r.baustelle, menge: r.menge, person: r.maName, zustand: r.zustand, einheitNr: r.einheitNr ?? null }, status === "akzeptiert" ? "Freigeben" : "Ablehnen");
+  const pruefen = async (r, status, grund = "", fo = null) => {
     const notiz = status === "abgelehnt" ? grund : "";
     setBusyId(r.id);
     try {
       await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz, rolle: drole });
-      toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
+      toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt")); folgeTun(fo);
       setAblOffen(null); setAblGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
@@ -671,7 +678,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // DÉCHARGE (ou laisse débiteur) un homme : elle reste révisable, avec un
   // motif Pflicht posé par la boîte de la maison (n°124, jamais un prompt).
   const neuEntscheiden = async (r, status) => {
-    const a = await frage({
+    const fo = status === "akzeptiert" ? rueckFolge(r, status) : folgeFuer("mat_rueckgabe_weg", { artikelId: r.artikelId, baustelle: r.baustelle, menge: r.menge, rueckgabeId: r.id, bewegungId: r.bewegungId || null }, "Zurücknehmen");
+    const a = await frage({ folgen: fo,
       titel: status === "akzeptiert"
         ? tt("Ablehnung zurücknehmen — warum? (Pflicht)")
         : tt("Freigabe zurücknehmen — warum? (Pflicht)"),
@@ -687,7 +695,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text, rolle: drole });
       toast && toast(status === "akzeptiert"
         ? tt("Rückgabe freigegeben — Bestand aktualisiert")
-        : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet"));
+        : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet")); folgeTun(fo);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
   };
@@ -708,26 +716,26 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   };
   /** Deux boîtes : le NOMBRE, puis le MOTIF. `frage` n'en porte qu'un champ —
    *  on ne mélange donc pas un chiffre et une phrase dans la même ligne. */
-  const zahlUndGrund = async ({ titel, text, details, wert, grundLabel, okLabel = tt("Übernehmen") }) => { // 04.09, n145 : la boite nomme toujours son acte
+  const zahlUndGrund = async ({ titel, text, details, wert, grundLabel, okLabel = tt("Übernehmen"), folgen = null }) => { // 04.09, n145 : la boite nomme toujours son acte
     const m = await frage({ titel, text, details,
       eingabe: { label: tt("Menge"), pflicht: true, platzhalter: String(wert ?? "") },
       okLabel: tt("Weiter") });
     if (!m || !m.ok || !clean(m.text)) return null;
-    const g = await frage({ titel, text: `${text} · ${clean(m.text)}`,
+    const fo = folgen ? folgen(clean(m.text)) : null, g = await frage({ titel, text: `${text} · ${clean(m.text)}`, folgen: fo,
       eingabe: { label: grundLabel, pflicht: true }, okLabel: okLabel });
     if (!g || !g.ok || !clean(g.text)) return null;
-    return { menge: clean(m.text), grund: clean(g.text) };
+    return { menge: clean(m.text), grund: clean(g.text), fo };
   };
   const mengeKorrigieren = async (b) => { /* BA-05 · VT2609 material-13 : le mois clos se dit AVANT la boîte — même verrou et même phrase que la porte. */ const monat = berlinTag(b.ts || "").slice(0, 7); if (monat) { let zu = false; try { zu = !!(await abschlussRepository.istGeschlossen(monat)); } catch { /* un lecteur de clôture muet ne ferme pas le mois */ } if (zu) { toast && toast(tt(`Monat ${monat} ist geschlossen — Menge korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen.`), "err"); return; } }
     const a = await zahlUndGrund({
       titel: tt("Menge dieser Buchung korrigieren"),
       text: `${artName(b)} · ${b.baustelle || "—"}`,
       details: tt("Die Buchung bleibt stehen — die alte Menge bleibt auf der Zeile lesbar, mit Name und Grund."),
-      wert: b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"),
+      wert: b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"), folgen: (menge) => folgeFuer("mat_menge", { artikelId: b.artikelId, bewegungId: b.id, menge }, "Korrigieren"),
       okLabel: tt("Menge korrigieren") });
     if (!a) return;
     try { await mat.bewegungMengeKorrigieren(b.id, a.menge, a.grund, wer, { rolle: drole });
-      toast && toast(tt("Menge korrigiert — der Bestand ist aktualisiert ✓")); }
+      toast && toast(tt("Menge korrigiert — der Bestand ist aktualisiert ✓")); folgeTun(a.fo); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const annahmeKorrigieren = async (b, annahme) => {
@@ -738,15 +746,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         // S42 (confirmation) : le reliquat d'un TRANSFERT ne revient pas au
         // comptoir — la feuille dit désormais où il reste.
         details: wohinStrittig(b) || tt("Wie viel wurde wirklich angenommen? Der Rest kehrt ins Lager zurück."),
-        wert: b.mengeErhalten ?? b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"),
+        wert: b.mengeErhalten ?? b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"), folgen: (menge) => folgeFuer("mat_menge", { artikelId: b.artikelId, bewegungId: b.id, menge }, "Korrigieren"),
         okLabel: tt("Annahme korrigieren") });
       if (!a) return;
       try { await mat.annahmeKorrigieren(b.id, { annahme, mengeErhalten: a.menge, grund: a.grund }, wer, { rolle: drole });
-        toast && toast(tt("Annahme korrigiert ✓")); }
+        toast && toast(tt("Annahme korrigiert ✓")); folgeTun(a.fo); }
       catch (e) { toast && toast(tt(e.message), "err"); }
       return;
     }
-    const g = await frage({ titel: tt("Annahme korrigieren"),
+    const fo = folgeFuer("mat_menge", { artikelId: b.artikelId, bewegungId: b.id, menge: annahme === "voll" ? b.menge : 0 }, "Korrigieren"), g = await frage({ titel: tt("Annahme korrigieren"), folgen: fo,
       text: `${artName(b)} · ${b.baustelle || "—"}`,
       details: annahme === "voll"
         ? tt("Die Übergabe gilt als vollständig angenommen — eine offene Rückbuchung wird entfernt.")
@@ -756,17 +764,17 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       okLabel: tt("Annahme korrigieren") });
     if (!g || !g.ok || !clean(g.text)) return;
     try { await mat.annahmeKorrigieren(b.id, { annahme, grund: g.text }, wer, { rolle: drole });
-      toast && toast(tt("Annahme korrigiert ✓")); }
+      toast && toast(tt("Annahme korrigiert ✓")); folgeTun(fo); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const stornoAufheben = async (b) => {
-    const g = await frage({ titel: tt("Storno aufheben — warum?"),
+    const fo = folgeFuer("mat_storno_auf", { artikelId: b.artikelId, menge: b.menge, baustelle: b.baustelle, person: b.empfaenger || "" }, "Aufheben"), g = await frage({ titel: tt("Storno aufheben — warum?"), folgen: fo,
       text: `${artName(b)} · ${b.baustelle || "—"}`,
       details: tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als auf der Baustelle. Beide Schritte bleiben im Verlauf."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Storno aufheben") });
     if (!g || !g.ok || !clean(g.text)) return;
     try { await mat.stornoAufheben(b.id, g.text, wer, { rolle: drole });
-      toast && toast(tt("Storno aufgehoben — die Ausgabe gilt wieder ✓")); }
+      toast && toast(tt("Storno aufgehoben — die Ausgabe gilt wieder ✓")); folgeTun(fo); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const verlustMelden = async (b, art) => {
@@ -800,7 +808,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     //  La porte rejuge : un nom qui ne porte rien ici est refusé, une quantité
     //  supérieure à sa part aussi. L'écran annonce, il ne décide pas.
     // ============================================================
-    const t = await frage({
+    const fo = folgeFuer(art === "verlust" ? "mat_verlust" : "mat_schaden", { artikelId: b.artikelId, menge: a.menge, baustelle: b.baustelle, person: b.empfaenger || "", einheitNr: b.einheitNr ?? null }, art === "verlust" ? "Verlust buchen" : "Schaden buchen");
+    const t = await frage({ folgen: fo,
       titel: art === "verlust" ? tt("Material als verloren melden") : tt("Material als beschädigt melden"),
       text: `${artName(b)} · ${b.baustelle || "—"} · ${a.menge}${einheitZusatz(artById.get(b.artikelId))}`,
       details: tt("Wer hatte das Material? Der Name entlastet diese Person — leer lassen, wenn niemand namentlich zuständig war."),
@@ -811,7 +820,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       menge: a.menge, grund: a.grund, wer, rolle: drole, einheitNr: b.einheitNr ?? null, // 27.10.2026 · audit n°8 ③ — la ligne d'une unité perd CETTE unité
       empfaenger: clean(t.text) || null,
       empfaengerId: normName(clean(t.text)) === normName(b.empfaenger) ? (b.empfaengerId || null) : null });
-      toast && toast(art === "verlust"
+      folgeTun(fo); toast && toast(art === "verlust"
         ? tt("Verlust gebucht — Bestand abgeschrieben ✓")
         : tt("Schaden gebucht — Stück defekt im Lager, nicht mehr verfügbar ✓")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1008,13 +1017,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     ⚠ {tt(transferUnvollstaendig[0].fehlt)}
                   </div>
                 )}
+                {sammelFo ? <FolgenTor geste="haus" folge={sammelFo} onTun={(fo) => { if (sammelBusy || transferUnvollstaendig.length) return false; sammelBuchen(fo); return true; }} /> : null}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
                   {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du
                       `hint` rouge affiché juste au-dessus du bouton. */}
                   {sammelPositionen.length > 0 && (
                     <button className="btn-prim fp-einst-btn" data-anker="material-sammel-rueckgabe"
                       title={transferUnvollstaendig.length > 0 ? tt(transferUnvollstaendig[0].fehlt) : ""}
-                      disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={sammelBuchen}>
+                      disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={() => sammelBuchen()}>
                       {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
                         : tt("Zurückbuchen — mit den Ausnahmen")}</button>
                   )}
@@ -1171,6 +1181,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       magasin et le serveur restent les vraies portes ; un
                       ecran qui offre un bouton que la porte refusera reste un
                       ecran qui ment (c'est la lecon des n°288 et n°394). */}
+                  {darfIchSchreiben && ablOffen !== r.id && gepruefteUploads.has(r.id) && <FolgenTor geste="haus" folge={rueckFolge(r, "akzeptiert")} onTun={(fo) => { pruefen(r, "akzeptiert", "", fo); }} />}
                   {darfIchSchreiben && <div className="kf-lt-akt no-print">
                     {/* S38 (11.09.2026) — Freigeben et Ablehnen sont des DÉCISIONS.
                         SOURCE UNIQUE : la phrase est celle du `hint` déjà
@@ -1191,6 +1202,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         <input className="inp" data-anker="material-rueckgabe-ablehnen-grund" value={ablGrund}
                           onChange={(e) => setAblGrund(e.target.value)}
                           placeholder={tt("Warum wird die Rückgabe abgelehnt?")} /></label>
+                      <FolgenTor geste="haus" folge={rueckFolge(r, "abgelehnt")} />
                       <button className="btn-mini red" data-anker="material-rueckgabe-ablehnen" disabled={busyId === r.id || !clean(ablGrund)}
                         onClick={() => pruefen(r, "abgelehnt", ablGrund)}>{tt("Ablehnung senden")}</button>
                       <button className="btn-ghost sm" disabled={busyId === r.id}
@@ -1438,7 +1450,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // (repository l. ~438) refusera après le motif :
                               // on refuse donc AVANT, avec le mot de la porte.
                               if(!(draussen>0))return toast&&toast(tt("Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen"),"warn");
-                              const a=await frage({titel:tt("Warum ist die Ausgabe nicht angekommen?"),
+                              const fo=folgeFuer(transferQuelle(b, bewegungen)?"mat_transfer":"mat_storno",{artikelId:b.artikelId,menge:draussen,baustelle:b.baustelle,nach:transferQuelle(b, bewegungen)||"",person:b.absender||""},"Melden");const a=await frage({folgen:fo,titel:tt("Warum ist die Ausgabe nicht angekommen?"),
                               // `b.artikel` n'existe pas sur un mouvement — c'est
                               // `artikelId`. La boîte affichait « · 2 · T12-C »,
                               // sans dire DE QUOI on parle. Même motif que
@@ -1462,7 +1474,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                                 +(draussen>0&&draussen<gesamt?`\n⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:"")),
                               eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},gefahr:false,okLabel:tt("Fehlschlag melden")});
                               if(!a||!a.ok||!String(a.text).trim())return;
-                              try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);
+                              try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);folgeTun(fo);
                                 // S42 (confirmation) : le toast nomme la vraie
                                 // destination — le comptoir, ou le litige sur A.
                                 const strittigAuf=transferQuelle(b, bewegungen);
@@ -1493,12 +1505,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // voisines, nommée ici avant l'appel pour ne pas
                               // se faire compter comme l'une d'elles.
                               const artName=(artById.get(b.artikelId)||{}).name||b.artikelId;
-                              const a=await frage({titel:tt("Fehlschlag aufheben — warum?"),
+                              const fo=folgeFuer("mat_storno_auf",{artikelId:b.artikelId,menge:b.menge,baustelle:b.baustelle,person:b.empfaenger||""},"Aufheben");const a=await frage({folgen:fo,titel:tt("Fehlschlag aufheben — warum?"),
                                 text:`${artName} · ${b.baustelle||"—"}`,
                                 details:tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf."),
                                 eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},okLabel:tt("Fehlschlag aufheben")});
                               if(!a||!a.ok||!String(a.text).trim())return;
-                              try{await mat.fehlschlagAufheben(b.id, wer, a.text, { rolle: drole });toast&&toast(tt("Fehlschlag aufgehoben — die Übergabe ist wieder unterwegs ✓"));}
+                              try{await mat.fehlschlagAufheben(b.id, wer, a.text, { rolle: drole });folgeTun(fo);toast&&toast(tt("Fehlschlag aufgehoben — die Übergabe ist wieder unterwegs ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↺ {tt("Fehlschlag aufheben")}</button>}
                         {/* n°314, BALAYAGE DE FAMILLE — même défaut, deux
                             lignes plus bas. `ausgabeStornieren` plafonne LUI
@@ -1540,7 +1552,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // motif pour un geste jamais annoncé. Le titre
                               // demande maintenant si l'on est sûr, et nomme
                               // l'acte ; le motif reste obligatoire.
-                              const a=await frage({titel:tt("Diese Ausgabe wirklich stornieren?"),
+                              const fo=folgeFuer("mat_storno",{artikelId:b.artikelId,menge:rueck,baustelle:b.baustelle},"Stornieren");const a=await frage({folgen:fo,titel:tt("Diese Ausgabe wirklich stornieren?"),
                               // Même défaut, trouvé au balayage : ce bouton
                               // n'a JAMAIS nommé son article non plus.
                               text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${rueck}${rueck<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
@@ -1558,7 +1570,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               gefahr:true,
                               eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
-                              try{await mat.ausgabeStornieren(b.id, wer, grund, { rolle: drole });toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
+                              try{await mat.ausgabeStornieren(b.id, wer, grund, { rolle: drole });folgeTun(fo);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
                         {/* ============================================================
                             04.09.2026, constructeur B — LES QUATRE PORTES DE
