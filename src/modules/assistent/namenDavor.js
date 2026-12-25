@@ -6,6 +6,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { NAMEN_SCHALTER, namenRichten } from "../../lib/assistent/namen1224.js";
+import { gehoertRichten } from "../../lib/assistent/gehoert1225.js";
 import { istAuftrag } from "../../lib/assistent/wissen/fragen/erkennen.js";
 import { alsBefehl } from "../../lib/assistent/hoeflich1224.js";
 
@@ -26,8 +27,10 @@ const WELCHE = { person: "Welche Person", baustelle: "Welche Baustelle", kunde: 
 /** Eine Antwort zum Antippen : wer oder was ist gemeint ? Nichts wird gewählt. */
 const frageNach = (kopf, zeilen) => ({ e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf, zeilen } } });
 /** Zwei Lesarten eines gesprochenen Satzes : eine Frage, zwei Knöpfe, sonst nichts auf dem Schirm. Die Wörter groß, die auf dem Knopf sonst falsch aussähen. */
-const GROSS = /(^|[^\p{L}])(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|woche|monat|baustellen?|schicht(?:en)?|nachtschicht|frühschicht|plan|wochenplan|fahrzeuge?|bus|einsatz|urlaub|stunden|überstunden|rechnung(?:en)?|umsatz|kosten|aufgaben?|anträge|urlaubsanträge|berichte|tagesberichte|leistungsnachweise|leute|mitarbeiter|team|unterkunft|unterkünfte|führerschein|tüv|lohn|geld|feierabend|treffpunkt|nachrichten|material|lager|konflikte|probleme|pause|hotel|uhr|euro)(?![\p{L}])/gu;
+const GROSS = /(^|[^\p{L}])(fuhrpark|qualitätsmanagement|einsatzleitung|leistungsnachweise|projekte|projektmanager|teamleiter|fahrgemeinschaft|materialwirtschaft|verwaltung|lohnbuchhaltung|geschäftsführung|kraftstoff|zwilling|engpass|bedingungen|fahrten|fall|fälle|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|woche|monat|baustellen?|schicht(?:en)?|nachtschicht|frühschicht|plan|wochenplan|fahrzeuge?|bus|einsatz|urlaub|stunden|überstunden|rechnung(?:en)?|umsatz|kosten|aufgaben?|anträge|urlaubsanträge|berichte|tagesberichte|leistungsnachweise|leute|mitarbeiter|team|unterkunft|unterkünfte|führerschein|tüv|lohn|geld|feierabend|treffpunkt|nachrichten|material|lager|konflikte|probleme|pause|hotel|uhr|euro)(?![\p{L}])/gu;
 const schoen = (t) => { const s = txt(t).replace(GROSS, (g, vor, w) => vor + (w === "tüv" ? "TÜV" : w[0].toUpperCase() + w.slice(1))); return /^(wer|wo|was|wie|wann|welche|hat|ist|habe|sind|mit|gibt)/i.test(s) && !/[?.!]$/.test(s) ? `${s}?` : s; };
+/** Ein gehörter Satz, wie ihn die Stadt zeigt (planspielFassung/stadtStimme/) : verhörte Wörter gerichtet, die Wörter des Hauses groß, eine Frage mit Fragezeichen. */
+export const gehoertLesbar = (t) => schoen(gehoertRichten(txt(t)));
 const lesarten = (l, gehoert) => { const kopf = "Ich bin nicht sicher. Meinst du …?", v = l.map((n, i) => ({ art: "frage", text: i && gehoert ? `Nein, wie gehört: „${n}“` : n, ersetzen: n }));
   return { ...frageNach(kopf, v), f: { sprache: "de", art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "meinst_du", werte: null, text: kopf, kopf: true }], vorschlaege: v } }; };
 export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
@@ -41,5 +44,5 @@ export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
   // Un nom écrit juste mais porté par plusieurs : les questions demandent déjà laquelle ; un ordre, lui, a besoin d'une personne avant de se préparer.
   if (m && (!m.exakt || istAuftrag(q) || alsBefehl(q))) return { e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [],
     antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf: m.namen.length === 1 ? `Meinst du ${m.namen[0]}?` : `„${m.von}“: ${(m.felder.length === 1 && WELCHE[m.felder[0]]) || "Wen oder was"} meinst du?`, zeilen: m.saetze } } };
-  return r.ersetzt.length ? { q: r.text } : null;
+  const rein = r.text.replace(/(\([^()]+\))(?:\s+\1)+/gu, "$1"); return r.ersetzt.length && rein !== q ? { q: rein } : null;   // S5 25.12 : ein zweites Lesen hängt « (Übung) » nicht noch einmal an
 }

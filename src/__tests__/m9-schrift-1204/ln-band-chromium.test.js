@@ -137,13 +137,13 @@ describe("bande sombre du Ressort (04.12) — onglets du design, compteur en pet
     const k = `${breite}-${dunkel ? "dunkel" : "hell"}`;
     it(`${k} ⑤ onglets LN sans bande : inactifs AA, actif discret, compteurs égaux${breite >= 1280 ? ", une ligne" : ""}`, () => {
       const mb = M[k].mb;
-      expect(mb).toHaveLength(5);
+      expect(mb).toHaveLength(6);   // 25.12.2026 : « Ausgabe · Rückgabe » de nouveau une entrée
       for (const g of mb) expect(kontrast(g.text, g.fond), `contraste ${g.text} / ${g.fond}`).toBeGreaterThanOrEqual(4.5);
       const z = mb.filter((g) => g.zahl).map((g) => g.zahl);
       expect(z).toHaveLength(3);
       for (const x of z) { expect(x.gr).toBe(z[0].gr); expect(Math.abs(x.h - z[0].h)).toBeLessThanOrEqual(0.5); }
       if (breite >= 1280) {
-        expect(new Set(mb.map((g) => g.oben)).size, "les cinq onglets sur une ligne").toBe(1);
+        expect(new Set(mb.map((g) => g.oben)).size, "les six onglets sur une ligne").toBe(1);
         expect(mb.find((g) => g.an).fond, "plus la pilule moutarde pleine").not.toBe("rgb(201, 164, 76)");
       }
     });

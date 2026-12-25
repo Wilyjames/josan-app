@@ -35,7 +35,7 @@ export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null
           {l.length > 1 && sicht.length ? <ul>{sicht.map((x) => <li key={`${x.ort}|${x.iso}|${x.uhrzeit}`}><b>{wo(x, jetzt)}</b>: {tt(x.wort)}. {x.satz}{x.hilfe ? ` ${x.hilfe.text}` : ""}</li>)}</ul> : null}
           {l.length === 1 && l[0].hilfe ? <p className="loes-hilfe">{l[0].hilfe.text}</p> : null}
           {sicht.length < zeigen.length && l.length > 1 ? <button type="button" className="loes-weg" onClick={() => setAlle(true)}>{`${zeigen.length - sicht.length} ${tt("weitere zeigen")}`}</button> : null}
-          {m.neuLesen ? <button type="button" className="loes-weg" data-loesen="neu-lesen" disabled={liest} aria-busy={liest || undefined} onClick={(e) => { e.stopPropagation(); lesen(); }}>{tt("Neu lesen")}</button> : null}
+          {m.neuLesen ? <button type="button" className="loes-weg" data-loesen="neu-lesen" disabled={liest} title={liest ? tt("Wird geladen …") : ""} aria-busy={liest || undefined} onClick={(e) => { e.stopPropagation(); lesen(); }}>{tt("Neu lesen")}</button> : null}
           {m.neuLesen && m.gelesenAm ? <small>{`Versucht um ${uhr(m.gelesenAm)}`}</small> : null}
         </div>
       ) : null}

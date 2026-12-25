@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1326, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1328, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1332,6 +1332,7 @@ src/__tests__/smart-srv/josan-gedaechtnis-pglite.test.js
 src/__tests__/smart-srv/josan-konto-lesen-1223-pglite.test.js
 src/__tests__/smart-srv/josan-rueckmeldung-pglite.test.js
 src/__tests__/smart-srv/staffelstab-lage-pglite.test.js
+src/__tests__/smart-srv/zwilling-geprueft-1225-pglite.test.js
 src/__tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.js
 src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js
 src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js
@@ -1549,6 +1550,7 @@ src/__tests__/zwilling-nacht-1224/ersatz-schreibt-pglite.test.js
 src/__tests__/zwilling-nacht-1224/ersatz-server-pglite.test.js
 src/__tests__/zwilling-nacht-1224/frist-minute-pglite.test.js
 src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js
+src/__tests__/zwilling-nacht-1224/nacht-woche-pglite.test.js
 src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js
 src/__tests__/zwilling-nacht-1224/testdaten-ersatz-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js

@@ -94,7 +94,7 @@ export function planKarte(p, anders = "") {
   const zeile = [anders || p.bevorzugt, `${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team`,
     `${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}`,
     p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", ...luecken,
-    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
+    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}${!p.betraegeVerborgen && p.anfahrt.sprit ? `, ${p.anfahrt.sprit.text}` : ""}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
   return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} besetzt`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} besetzt, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
 }
 
@@ -122,7 +122,7 @@ async function zielLesen(o, mit = null) {
   if (!r.gelesen && (r.fehlt || []).length) { const laden = (mit && mit.laden) || (await import("./wocheLaden.js")).wocheLadenFuer, neu = await Promise.all(r.fehlt.map((m) => laden(m))), nein = neu.find((x) => !x || !x.ok); if (nein) return { halt: nein.text.replace("Diese Woche ist", `Die ${r.woche.text} ist`) }; stand = { ...stand, weeks: [...stand.weeks, ...neu.map((x) => x.woche)] }; r = await rechne(); }
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
-  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
+  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ...(k.tage.length ? [["Tage", k.tage.map((t) => t.name).join(", ")]] : []), ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
   const annahmen = [...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: annahmen }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));

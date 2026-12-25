@@ -753,7 +753,7 @@
      "cible": "livre des ordres (auftraege) de l'appareil, ou du compte sous smart.auftragsbuch_server (src/modules/smart/speicher.js) : ligne « Entwurf: … » STUFE vorbereiten, stand offen"
     }
    ],
-   "ecran": "Wily › Unterhaltung (AssistentFrage gross, src/legacy/App.jsx:5969) ; tiroir Wily de chaque écran (src/legacy/App.jsx:6164)",
+   "ecran": "Wily › Unterhaltung (AssistentFrage gross, src/legacy/App.jsx:5969) ; tiroir Wily de chaque écran (src/legacy/App.jsx:6165)",
    "declencheur": "événement:phrase tapée/dictée reconnue comme ordre (stellen, AssistentFrage.jsx:446)",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Wily ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -2287,8 +2287,8 @@
       "5": "Apprendre le rythme"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:114",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:134",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
@@ -2308,8 +2308,8 @@
       "5": "Sauter les échéances toujours refusées"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:104",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:107",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:873",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
@@ -2324,10 +2324,10 @@
    "ereignis": {
     "art": "frist",
     "quoi": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
-    "ou": "src/modules/assistent/components/HeuteReiter.jsx:97"
+    "ou": "src/modules/assistent/components/HeuteReiter.jsx:99"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/HeuteReiter.jsx:97 (heuteLage à l'ouverture de l'onglet)",
+    "heute": "src/modules/assistent/components/HeuteReiter.jsx:99 (heuteLage à l'ouverture de l'onglet)",
     "brancher": "Passer par le serveur (smart.dauerauftrag_server) : cron */15"
    },
    "signal_aus": [],

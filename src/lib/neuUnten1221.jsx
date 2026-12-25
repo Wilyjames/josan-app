@@ -34,8 +34,9 @@ export const OBEN_NEU = [
 ];
 
 /** 24.12.2026 (Chef : « tu me les remets ») — ajouté par une clé, mais c'est le travail de la page : reste à sa place d'avant, en haut.
- *  Anträge : « … Tauschantrag wartet auf die Entscheidung », avec ce qui empêche. */
-export const GESTE_OBEN = ["zwilling.antr"];
+ *  Anträge : « … Tauschantrag wartet auf die Entscheidung », avec ce qui empêche. Stammdaten : « Planung nach Vertrag » (Sperre An / Aus, Toleranz,
+ *  Woche) est un réglage, en tête depuis novembre ; la feuille le mettait tout en bas, 13 000 px plus loin (Z1, 25.12, comparé au 17.12). */
+export const GESTE_OBEN = ["zwilling.antr", "stammdaten.planung_nach_vertrag"];
 
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
@@ -46,6 +47,9 @@ export const INNEN = [
   [".kf-lt", AP("zwilling."), false],                                  // Durchführung, Unterkunft
   [A("material"), AP("zwilling."), false],                             // Material
   [".stamm-schirm", AP("zwilling."), false],                           // Stammdaten
+  [A("zwilling.gfcockpit-kette"), `.v2e,.v2hz,${AP("v2.")}`, true],    // Zahlen-Cockpit : le Leitstand et sa semaine d'abord, les blocs ajoutés après
+  [A("finanzen"), AP("zwilling."), true],                              // Kosten & Erlöse (25.12, Chef : l'écran d'origine reste en haut)
+  [A("statistik.wirtschaft"), AP("zwilling."), true],                  // Wirtschaft, comme Rentabilität et Kosten-Zuordnung
   [A("planspiel-1215.tor"), `.v2e,.v2hz,${AP("v2.")},${A("zwilling.gemeinsame-liste")}`, true],   // Mein Zwilling
 ];
 /** La bande « Josan denkt mit » de fin de page : toujours la dernière (« Josan: … » est un apport de clé). */
@@ -61,7 +65,7 @@ export function neuUntenCss() {
   z.push(`${C}{display:flex;flex-direction:column}`);
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
-  z.push(`${C}>${A(...GESTE_OBEN)}{order:0}`);
+  z.push(`${C}>:is(${A(...GESTE_OBEN)}){order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);

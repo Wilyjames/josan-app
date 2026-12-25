@@ -59,3 +59,9 @@
 }
 @media (pointer:coarse),(max-width:40rem){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>:is(.ja-ic,.ja-btn){width:var(--tap,2.75rem);height:var(--tap,2.75rem)}.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-hinweis .ja-btn{min-height:var(--tap,2.75rem)}}
 @media (prefers-reduced-motion:reduce){.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe::after,.wpl:not([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja-eingabe>button{transition:none}}
+/* 25.12.2026 (ordre du Chef) : sur « Heute », « Aufträge », « Verlauf », « Favoriten » le champ est au bout de la liste ; il ne se pose plus dessus */
+.wpl:is([data-wpl="heute"],[data-wpl="auftraege"],[data-wpl="verlauf"],[data-wpl="favoriten"]):not(#_):not(#_) .ja>:is(.ja-eingabe,.ja-fuss){position:relative;bottom:auto}
+.wpl:is([data-wpl="heute"],[data-wpl="auftraege"],[data-wpl="verlauf"],[data-wpl="favoriten"]):not(#_):not(#_) .ja>.ja-eingabe::before{content:none}
+/* « 2 Sachen gelernt. Ansehen » : une ligne calme au-dessus du champ, pas une carte */
+.wpl:not(#_) .gl-tuer>button{justify-content:flex-start;gap:.5rem;width:auto;min-height:2rem;padding:0;border:0;border-radius:.25rem;background:none;box-shadow:none;color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig)}
+.wpl:not(#_) .gl-tuer>button>span:last-child{color:var(--jo-gold);font-size:inherit;font-weight:var(--jo-fest)}

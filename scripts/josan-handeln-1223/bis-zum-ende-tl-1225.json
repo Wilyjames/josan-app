@@ -1,0 +1,56 @@
+{
+ "tl-leuten": [
+  "sag meinen leuten treffpunkt ist halb sechs",
+  "Musterstadt Gbf"
+ ],
+ "tl-truppe": "schreib der truppe in testdorf wir fangen später an",
+ "tl-person": "nachricht an falk bitte schlüssel mitbringen",
+ "tl-fragen": "frag jaro ob er am sonntag arbeiten kann",
+ "tl-tausch": "gesa und ida sollen freitag die plätze wechseln",
+ "tl-ersatz": "such mir ersatz für cleo am montag",
+ "tl-erinnern": "erinner alle die noch nicht zugesagt haben",
+ "tl-erinnern1": "erinner falk an seine bestätigung",
+ "tl-stups": "stups die leute nochmal an wegen bestätigung",
+ "tl-krank": "trag kira ab morgen krank ein",
+ "tl-komplett": "wir sind komplett auf der baustelle",
+ "tl-fehlt": "arvid fehlt der rest ist da",
+ "tl-leute": [
+  "mir fehlen zwei mann für morgen",
+  "Übungstal Tunnel"
+ ],
+ "tl-einsatz": "schreib der einsatzleitung der bauleiter will länger machen",
+ "tl-lager": "aufgabe fürs lager sechs lampen richten bis freitag",
+ "tl-bus": "bus 5 hat einen kratzer an der tür",
+ "tl-ichkrank": "ich bin krank ab morgen",
+ "tl-lagerfrag": "kann das lager uns was bringen frag mal",
+ "tl-verschieb": "Verschieb die Aufgabe „Schlüssel zählen“ auf Montag",
+ "tl-mangel": "trag einen mangel ein kabel liegt offen",
+ "tl-warn": "warnanlage ausgefallen für zehn minuten",
+ "tl-ausgabe": "mach die ausgabe für heute nacht fertig",
+ "tl-lampen": "lampen sind nicht angekommen in testdorf",
+ "tl-westen": "wir brauchen noch vier warnwesten",
+ "tl-horn": "das horn geht nicht mehr",
+ "tl-unterschrift": [
+  "hol die unterschrift vom kunden für gestern",
+  "Musterstadt Gbf"
+ ],
+ "tl-ln": [
+  "mach den leistungsnachweis für musterstadt fertig",
+  "KW 52"
+ ],
+ "tl-scan": [
+  "der scan gehört zu testdorf",
+  "KW 52"
+ ],
+ "tl-autos": "teil die leute auf die autos auf für morgen",
+ "tl-besatzung": "sag der besatzung vom bus wir fahren um vier",
+ "tl-fahrt": "fahrt für montag bestätigen",
+ "tl-tankbelege": [
+  "erinner die leute an die tankbelege",
+  "Musterstadt Gbf"
+ ],
+ "tl-feierabend": [
+  "sind fertig hier machen feierabend",
+  "Musterstadt Gbf"
+ ]
+}
