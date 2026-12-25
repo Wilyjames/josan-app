@@ -38,9 +38,10 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
   const l1 = sachen(ursache, l0, wer);
   const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => !geht || geht(l, d, zeile)) })).filter((x) => x.dinge.length);
   const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
-  // plusieurs causes dans la même fenêtre (alertes devenues leur chose) : la principale est celle qui règle le plus de choses, ses alternatives la suivent
-  const gemischt = l1.some((d) => d.u !== ursache), viele = gemischt ? Math.max(0, ...alle.filter((x) => x.loesung.haupt).map((x) => x.dinge.length)) : 0;
-  const h = alle.findIndex((x) => x.loesung.haupt && x.dinge.length >= viele), i = h >= 0 ? h : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe)); const nah = (x) => (x.haupt ? 2 : gemischt && x.loesung.ursache === alle[i].loesung.ursache ? 1 : 0); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => nah(b) - nah(a));
+  // la principale : la première du fichier ; une autre la remplace si elle règle plus de choses et d'autres choses (9 Nachweise avant 1 TÜV). Dans une fenêtre à plusieurs causes, ses alternatives la suivent
+  const gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
+  const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste), i = beste ? alle.indexOf(beste) : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe));
+  const nah = (x) => (x.haupt ? 2 : gemischt && x.loesung.ursache === alle[i].loesung.ursache ? 1 : 0); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => nah(b) - nah(a));
 }
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
 export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer)).find((x) => x.loesung.id === id) || null;
