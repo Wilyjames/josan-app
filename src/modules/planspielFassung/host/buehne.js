@@ -21,6 +21,7 @@ import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 import { ruheAn } from '../direkt/ruheSchalter.js'
 import { dossierAn } from '../direkt/dossierSchalter.js'
+import { teamStadtAn } from '../team/schalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
 /** « Verbindung unterbrochen » ne se dit que si plus rien ne répond (COORD2, 23.12. : vu en production pendant que l'app lisait, sur un appareil lent).
@@ -42,7 +43,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
   // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
-  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true, dossier1225: true }; if (!ruheAn()) delete d3.ruhe; if (!dossierAn()) delete d3.dossier1225; return d3 }
+  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true, dossier1225: true, team1225: true }; if (!ruheAn()) delete d3.ruhe; if (!dossierAn()) delete d3.dossier1225; if (!teamStadtAn()) delete d3.team1225; return d3 }
   // ZWILLING-SMART-4 24.12 (clé zwilling:ein_gedaechtnis_1224) : « n Sachen gelernt » pour la page (ZUSATZ.gelerntEins) ; le nombre d'aujourd'hui, jamais celui d'une lecture gardée ; null : pas de champ
   const mitGelernt = (d3) => { const x = { ...d3 }; delete x.gelerntEins; const g = (() => { try { return typeof gelernt === 'function' ? gelernt() : null } catch { return null } })(); return g && g.an === true && Number.isInteger(g.n) ? { ...x, gelerntEins: { an: true, n: g.n } } : x }
   /** K7 24.12 : le nombre arrive souvent APRÈS la ville. La même lecture avec le nombre d'aujourd'hui ; rien à changer : le même objet, la page ne reçoit rien. */

@@ -11,6 +11,7 @@
 .ts-wily button[disabled]{opacity:.5;cursor:default}
 .ts-wily p{flex:1 0 100%;margin:0}
 .ts-satz{margin:0;padding:24px 20px}
+.ts-satz p{margin:0 0 16px}
 .ts-wahl{list-style:none;margin:0;padding:12px;display:grid;gap:8px;overflow:auto}
 .ts-wahl button{width:100%;text-align:start}
 .ts-team{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
@@ -23,3 +24,5 @@
 .ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input{padding-right:12px!important}
 .ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .sec-b>.hint:last-child{margin-right:12px!important}
 .ts-team #komm-maquette.teamapp #form .crow{padding-right:0!important}
+/* Der Vollbild-Knopf von Team gehört zu seinem eigenen Schirm. */
+.ts-team #komm-maquette.teamapp .km-voll{display:none}

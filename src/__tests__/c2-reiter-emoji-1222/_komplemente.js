@@ -53,7 +53,7 @@ const norm = (p) => String(p || "").replace(/\\/g, "/");
 // ------------------------------------------------------------
 export const HAND_APP = Object.freeze({
   imp: " import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */",
-  auf: "<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}", zu: "</>",
+  auf: "<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel,team:{account:props.account,drole,toast:props.toast,showroom:props.showroom,dispoProfiles:props.dispoProfiles,setDispoProfiles:props.setDispoProfiles,dispoMsgs:props.dispoMsgs,onListe:props.dispoMsgsAnzeigen,go,data,glockeWer,antraege:props.antraege,week,ziel:oeffneZiel,postIch:dispoIch(props.account?.email,props.dispoProfiles),msgs:Array.isArray(props.msgs)?props.msgs:null,setMsgs:props.setMsgs||null,themen:topics,ansichten:allow,lnState:props.lnState}})}", zu: "</>",
 });
 /** Les mêmes, au format [neu, alt] : pour une ligne de diff. */
 const HAND = Object.freeze([[HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]]);

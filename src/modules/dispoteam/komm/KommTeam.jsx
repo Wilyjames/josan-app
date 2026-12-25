@@ -448,7 +448,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [ziel0] = useState(() => dtAusstehendNehmen()); const [anfZiel, setAnfZiel] = useState(() => dtZielAnfrage(ziel0)); const ausstehend0 = dtZielAnfrage(ziel0) ? null : ziel0; const [panel, setPanel] = useState(anfZiel ? "outboxVerwalten" : panelStart === "antr" && antrSicht ? "antr" : "chats");   // 24.12 : la cloche d'une réponse ouvre sa carte dans Anforderungen
   const [filter, setFilter] = useState("alle");
   const [q, setQ] = useState("");
-  const [cur, setCur] = useState(fadenVonAussen || (ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team)));   // 09.11 : le bouton du haut / la cloche ouvrent Team sur la personne
+  const [cur, setCur] = useState(ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team));   // 09.11 : le bouton du haut / la cloche ouvrent Team sur la personne
   const [ansicht, setAnsicht] = useState(fadenVonAussen || ausstehend0 ? "thread" : "list"); const [postFaden, setPostFaden] = useState(null); const [postAkte, setPostAkte] = useState(false); const [, setAnfrVoll] = useState(false); const [anfrAuf0, setAnfrAuf0] = useState(0);   // un fil MA → Abteilung ouvert dans la colonne du milieu (Postfach)
   const mobil = useResthoehe(rahmen, ansicht);
   // B6–B9 (KOMM-DESIGN-8) : le panneau de droite (« info » | « search » | "") et les menus de la liste (leftMenu, chatMenu).
@@ -1233,7 +1233,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
             <button className="rb sm" aria-label={tt("Einstellungen")} aria-current={panel === "set" ? "true" : "false"} onClick={() => panelWahl("set")} data-anker="team.rail.set"><span className="rpill"><Ro n="gear" /></span></button>
             <button className="rb sm me" aria-label={tt("Profil")} aria-current={panel === "me" ? "true" : "false"} onClick={() => panelWahl("me")} data-anker="team.rail.me"><PersonAv foto={fotoVonAdresse(ich.email)} ab={AVC[0]} ini="DU" cls="xs" label="Profil" /></button>
           </nav>
-          {sakraHier && <SakraZeilenQuelle ich={ich} onStand={setSakraStand} />}<aside className="left" id="left" aria-label={tt("Chats")}>{fadenVonAussen ? null : <VollbildLeiste />}{links}</aside>
+          {sakraHier && <SakraZeilenQuelle ich={ich} onStand={setSakraStand} />}<aside className="left" id="left" aria-label={tt("Chats")}><VollbildLeiste />{links}</aside>
           <main className="chat" id="chat" aria-label={tt("Gespräch")}>
             {panel === "anfr" ? <Suspense fallback={null}><AnfrageDetail z={anfWahl} busy={busy} nurLesen={!!nurLesen} onZurueck={() => { setAnfWahl(null); setAnsicht("list"); }}
               onSchreiben={Array.isArray(msgs) ? (id) => oeffnen(maZeilenId(id)) : null} onArchivieren={anfArchivieren} onGeste={anfGeste} /></Suspense> : panel === "post" && postFaden ? <section className="km-postfach-voll" data-anker="team.postfach.faden" aria-label={tt(postFaden.abteilung ? postFaden.abteilung.label : "Postfach")}><TeamFadenKopf anker="team.postfach.kopf" av={<AbtAv ik={dienstIkone(postFaden.abteilungId, postFaden.abteilung ? postFaden.abteilung.label : "")} cls="sm" />}
