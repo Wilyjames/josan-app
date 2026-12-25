@@ -82,7 +82,7 @@ qr-code musterstadt spern
 Sperre den QR-Code der Baustelle Testdorf BÜ
 Der QR-Code in Testdorf ist ungültig, bitte sperren
 Ausgabe-QR-Code Testdorf sperren
-@Ausgabe stornieren
+@Ausgabe stornieren|Warum wird die Ausgabe|Welche Ausgabe
 Storniere die Ausgabe an Enno
 Ausgabe Enno stornieren
 Ausgabe an Enno stornieren, nicht abgeholt
@@ -103,7 +103,7 @@ Bitte die Ausgabe an Enno Sandmark stornieren
 ausgabe enno storniern
 Materialausgabe stornieren
 Ausgabe an Enno zurücknehmen
-@Rückgabe ablehnen
+@Rückgabe ablehnen|Warum wird die Rückgabe
 Lehn die Rückgabe von Linus ab
 Rückgabe Linus ablehnen
 Rückgabe von Linus ablehnen, Menge stimmt nicht
@@ -208,3 +208,24 @@ lohnabzuk linus verlorenes material
 Das Material hat Linus verloren, das soll vom Gehalt abgezogen werden
 Für den Verlust von Linus einen Lohnabzug vorschlagen
 Mach einen Vorschlag für den Lohnabzug bei Linus, Material verloren
+@Eigener QR-Code je Stück
+Eigener QR-Code je Stück für Sh2-Scheiben
+Jede Sh2-Scheibe soll einen eigenen QR-Code bekommen
+QR-Code je Stück bei den El6-Signalen einschalten
+Schalt den QR-Code je Stück für die Erdungsgarnitur ein
+Einzel-QR für Sh2-Scheiben an
+Einzel-QR für Lf-Signale einschalten
+QR einzeln für El6
+Für ATWS je Stück ein eigener QR-Code
+Jedes Lf-Signal kriegt einen eigenen QR-Code
+Kein QR-Code je Stück mehr für Sh2-Scheiben
+QR-Code je Stück für die Erdungsgarnitur ausschalten
+Einzel-QR für ATWS aus
+einzel qr sh2 scheiben an
+qr je stück für el6 ein
+QR-Code pro Stück bei Sh2
+Eigener QR je Stück
+Einzel-QR einschalten
+QR-Code je Stück einschalten
+Bitte für die feste Absperrung einen QR-Code je Stück
+Schalt Einzel-QR bei der festen Absperrung ab

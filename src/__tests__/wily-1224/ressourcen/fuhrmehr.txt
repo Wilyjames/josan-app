@@ -103,3 +103,24 @@ Die Beule am Bus 6 ist rausgemacht und behoben
 Heizung im Bus 5 repariert
 Scheinwerfer am Kombi 3 ist ersetzt
 Der Auspuff vom Bus 6 ist repariert, 260 Euro
+@Übergabeprotokoll widerrufen|Warum gilt das Protokoll
+Widerruf das Protokoll vom Kombi 4
+Protokoll Kombi 4 widerrufen
+Übergabeprotokoll vom Kombi 4 widerrufen: falsches Fahrzeug
+Das Protokoll vom Kombi 4 ist ungültig
+Das Übergabeprotokoll vom Kombi 4 zurückziehen
+Zieh das Protokoll vom Bus 6 zurück
+Stornier das Protokoll vom Kombi 4
+Das Protokoll von Joris widerrufen
+Protokoll vom Achter widerrufen
+protokoll kombi 4 widerrufen
+widerruf des protokoll vom kombi 4
+Widerruf das Protokoll vom Kombi 4, weil der Kilometerstand falsch ist
+Rückgabeprotokoll Bus 5 widerrufen
+Übernahmeprotokoll Bus 6 widerrufen
+Protokoll widerrufen
+Ein Protokoll widerrufen
+Protokoll XX-UE 103 widerrufen
+Bitte das Protokoll vom Kombi 3 für ungültig erklären
+Protokoll Kastenwagen 1 stornieren, falsche Person
+Das Protokoll vom Kleinwagen 7 aufheben

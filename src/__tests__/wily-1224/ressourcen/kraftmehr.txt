@@ -145,3 +145,45 @@ Setz den Beleg von Enno auf auffällig
 Merk den Tankbeleg von Joris vor, den schau ich nochmal an
 Die Quittung von Enno ist seltsam
 Beleg über 85 Euro von Enno als auffällig markieren
+@Weg-Toleranz
+Setz die Weg-Toleranz auf 10 Prozent
+Weg-Toleranz auf 10 %
+Weg-Toleranz 10 Prozent
+Wegtoleranz auf 12,5 Prozent
+Änder die Weg-Toleranz auf 5 Prozent
+Die Weg-Toleranz soll 10 Prozent sein
+Stell die Toleranz für den Weg auf 8 Prozent
+Toleranz beim Weg auf 15 Prozent
+Erhöh die Weg-Toleranz auf 20 Prozent
+Senk die Weg-Toleranz auf 5 Prozent
+wegtoleranz 10 prozent
+setz de wegtoleranz auf 10 prozent
+Aufschlag auf den Weg 10 Prozent
+Aufschlag auf die Kilometer auf 10 Prozent setzen
+Weg-Toleranz ändern
+Weg-Toleranz einstellen
+Wegtoleranz auf 0 Prozent
+Bitte die Weg-Toleranz auf 7 Prozent stellen
+Weg Toleranz auf 10 Prozent ändern
+Die Wegtoleranz beim Tanken auf 10 Prozent
+@Toleranz beim Tankgeld
+Setz die Toleranz beim Tankgeld auf 20 Prozent
+Toleranz beim Tankgeld auf 20 %
+Toleranz Tankgeld 20 Prozent
+Änder die Toleranz beim Kraftstoff auf 15 Prozent
+Die Toleranz beim Tanken soll 25 Prozent sein
+Schwelle beim Tankgeld auf 30 Prozent
+Alarmschwelle beim Kraftstoff auf 30 Prozent setzen
+Erhöh die Toleranz beim Tankgeld auf 40 Prozent
+Senk die Schwelle beim Kraftstoff auf 10 Prozent
+toleranz tankgeld 20 prozent
+stell de toleranz beim tanken auf 20 prozent
+Toleranz beim Tankgeld ändern
+Toleranz beim Kraftstoff einstellen
+Schwelle beim Tanken ändern
+Toleranz beim Sprit auf 20 Prozent
+Kraftstoff: Toleranz auf 20 Prozent
+Tankgeld Toleranz auf 12,5 Prozent
+Bitte die Alarmschwelle beim Tanken auf 35 Prozent
+Kraftstoff Schwelle 20 Prozent
+Die Schwelle beim Tankgeld auf 50 Prozent stellen
