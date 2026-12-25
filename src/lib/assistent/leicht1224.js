@@ -4,13 +4,13 @@
 //  Einzelheiten (eine Woche bleibt ganz), und « das Büro » statt der Namen der Abteilungen. Wer richtiges Deutsch spricht, sieht alles wie bisher.
 //  PUR : nur die Anzeige und die Stimme. Der Eintrag im Gespräch, seine Knöpfe und der Verlauf behalten den ganzen Wortlaut.
 // ============================================================
-import { ideen, brichtDeutsch, maStimme } from "./maStimme1224.js"; import { gesteAufDeutsch } from "./gestenSprachen1225.js";
+import { ideen, brichtDeutsch, maStimme } from "./maStimme1224.js";
 
 const VERB = /\b(?:ist|is|sind|bin|bist|war|hab|habe|hast|haben|hat|muss|müssen|soll|kann|darf|möchte|will|werde|wird|gibt|steht|arbeite|arbeiten wir|fang|fange|fahr|fahre|fahren wir|schlaf|schlafe|wohne|komm|komme|kommt|krieg|kriege|bekomme|bekomm|brauch|brauche|läuft|fehlt|holt|nimmt|zeig|sag|frag|schick|gib|bestätige|bestätig)(?![\p{L}])/iu;
 /** « überstunde wie viel », « wer mein chef » : drei Wörter und mehr, kein Verb. */
 const ohneVerb = (t) => t.split(/\s+/u).length > 2 && !VERB.test(t);
 /** Spricht hier jemand, der wenig Deutsch kann ? Nur wenn Wily den Satz selbst übersetzt hat, geraten wird nicht. */
-export function sprichtLeicht(roh) { const t = String(roh == null ? "" : roh).trim(); if (!t || t.length > 200) return false; if (ideen(t, "de")) return (brichtDeutsch(t) || ohneVerb(t)) && !!maStimme(t); return !!maStimme(t) || !!gesteAufDeutsch(t); }
+export function sprichtLeicht(roh) { const t = String(roh == null ? "" : roh).trim(); if (!t || t.length > 200) return false; if (ideen(t, "de")) return (brichtDeutsch(t) || ohneVerb(t)) && !!maStimme(t); return !!maStimme(t); }
 
 const AMT = "(?:Verwaltung|Einsatzleitung|Disposition|Lohnbuchhaltung|Lohnabteilung|Materialwirtschaft|Qualitätsstelle)";
 const ERSETZEN = [
