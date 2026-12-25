@@ -1,6 +1,6 @@
 // Z0 · 25.12.2026 — Die Frage an den Plan, aus ihren Teilen gelesen : was, worauf, wann. Ein fremdes Wort : nicht diese Frage. Erfundene Namen.
 import { it, describe, expect } from "vitest";
-import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
+import { planFrage, nurWerte } from "../../lib/assistent/planFrage1225.js"; import { werteKlar } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
 const NAMEN = ["Enno Sandmark", "Arvid Brachfeld", "Elif Übungsberg", "Cleo Musterfeld", "Falk Demowski"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), jetzt = new Date("2026-12-24T21:30:00Z");
 // Woche → [Baustelle, Uhrzeit, Funktion, { Tag : [Personen] }]
 const kasten = (ort, u, fn, je) => ({ titles: Array.from({ length: 7 }, (_, d) => (je[d] ? ort : "")), days: Array.from({ length: 7 }, (_, d) => (je[d] ? { uhrzeit: u } : {})), pers: Array.from({ length: 3 }, (_, i) => ({ perDay: Array.from({ length: 7 }, (_, d) => { const n = (je[d] || [])[i]; return n === "?" ? { funktion: fn } : n ? { gemeldet: n, maId: `m${NAMEN.indexOf(n)}`, funktion: fn } : {}; }) })) });
@@ -84,7 +84,17 @@ describe("die lockere Lesung : ein fremdes Wort ist erlaubt, ein anderes Fach, e
     ["wann haben enno und cleo beide frei", "beideFrei", null],
     ["wie hoch ist der anteil der nachtschichten im dezember", "anteil", null],
     ["wia vui stund hod d'cleo no bis silvester", "anzahl", "Bis 31.12.2026: Cleo Musterfeld 15 Stunden."],
+    ["welche woche im dezember war die stärkste von den stunden her", "wocheMax", null],
+    ["wer ist nächste woche an mehr als zwei tagen eingeteilt", "tageAb", "KW 53 (28.12.2026 bis 03.01.2027): 2 Personen an mehr als 2 Tagen, Cleo Musterfeld und Enno Sandmark."],
+    ["hat enno diesen monat mal mehr als zehn stunden an einem tag gearbeitet", "stundenAb", null],
+    ["haben wir im dezember mehr nachtschichten oder mehr tagschichten", "anteil", null],
+    ["bis wohin ist der plan überhaupt gemacht", "planEnde", null],
+    ["kennt der enno sich in probeheim aus war der da schon mal", "letzt", "Enno Sandmark hatte auf Probeheim Strecke noch keine Schicht. Der Plan beginnt am 14.12.2026."],
+    ["an wie viel sonntagen waren wir im dezember draußen", "anzahl", "Dezember 2026 bis heute, 24.12.2026 an Sonntagen: 1 Tag."],
+    ["letztes jahr am 1. feiertag wieviel leut ham da gschafft", "anzahl", "Donnerstag, 25.12.2025: Dafür gibt es noch keinen Wochenplan."],
     ["wer arbeitet von montag bis dienstag jeden tag", "jedenTag", "28.12.2026 bis 29.12.2026: 1 Person arbeitet an jedem der 2 Tage, Enno Sandmark."],
   ])("%s", (q, was, kopf) => { expect((lies(q) || {}).was).toBe(was); if (kopf) expect(sag(q)).toBe(kopf); else expect(sag(q)).toMatch(/^\p{L}.*\.$/u); });
   it("bleibt still", () => { for (const q of ["Linus BÜP Mittwoch", "enno raus morgen", "cleo macht am montag sakra", "enno und cleo tauschen am montag", "enno kommt am montag nicht, wer springt ein", "alle in musterstadt am mittwoch erst um 7", "wie viel Vorschuss hat Enno im Dezember bekommen", "wer hat heute den Bus 6", "was hat Musterstadt im Oktober gekostet", "wer hat im Dezember Urlaub", "zeig mir den Vertrag von Enno", "wo wohnt Enno", "ist enno am montag krank", "hat enno am montag bestätigt", "warum war enno gestern nicht da", "Setz Enno am Montag in Musterstadt ein", "Dieser Monat", "gib mir für mittwoch einen büp in musterstadt"]) expect(lies(q), q).toBeNull(); });
 });
+it("eine Fortsetzung hat nur Zeit, Person oder Baustelle ; ein fremdes Wort ist eine neue Frage", () => { const o = { orte: ORTE, personen: NAMEN, jetzt }; for (const q of ["und am samstag?", "und elif?", "elif", "und in probeheim nachts?"]) expect(nurWerte(q, o), q).toBe(true); for (const q of ["elif jackengröse?", "und der bus 6?", "enno telefon"]) expect(nurWerte(q, o), q).toBe(false); });
+it("wer sich verbessert, meint das Zweite, auch bei Kunde, Auto und Datum", () => { const k = (q) => werteKlar(q, { jetzt, welt: null }); expect(k("mit kunde zwei äh nein kunde drei was haben wir")).toMatch(/^mit kunde drei was/iu); expect(k("wer kommt am dritten nein am vierten januar zurück")).not.toMatch(/dritten|3\./u); expect(k("Kunde zwei und Kunde drei")).toMatch(/zwei und Kunde drei/iu); });
