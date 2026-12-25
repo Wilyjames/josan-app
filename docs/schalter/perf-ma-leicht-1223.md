@@ -37,3 +37,10 @@ Contenu comparé AUS / AN : Mitarbeiter (7 écrans), Direction et Verwaltung (21
 **Empfehlung: an**
 
 **Bancs** : `src/__tests__/start-ma-leicht-1223/ma-leicht.test.js`.
+
+## K7, 25.12.2026 : au bureau, l'écran d'abord aussi
+
+- Avant : le moteur des Abläufe et les dépôts (`geteilt-lauf`, `geteilt-ma`, `geteilt-app-ma`, `geteilt-depot…`, 1,5 Mo compressés) partaient dès que le code de l'app était là, donc avant que la Lage soit écrite. Maintenant ils attendent qu'elle le soit (`nachApp.js#stehtBuero`), au plus 6 s, comme au téléphone du salarié.
+- Mesuré, Lage de la direction, 390, processeur ÷4, 200 Ko/s, 150 ms, cache vide, 6 essais contre 6, alternés : Lage complète 19,5 s → 18,5 s (médianes) ; chaque essai d'après est plus court que chaque essai d'avant.
+- Essayé et retiré, sans gain mesurable : la feuille de style entière et les écrans tardifs, eux aussi derrière l'écran.
+- Pas essayé : vrai téléphone, vraie base.
