@@ -20,3 +20,8 @@ describe("Lager und Tanken", () => {
   it("summe diesel kombi drei und kombi vier zusammen dezember", () => expect(frag("summe diesel kombi drei und kombi vier zusammen dezember", "kraftstoff", W())).toContain("zusammen 95,00 €"));
   it("wurde irgendwo zweimal getankt", () => expect(frag("wurde irgendwo zweimal getankt", "kraftstoff", W())).toContain("Ja, am 05.12.2026 zweimal getankt"));
 });
+it("die KI sagt « unklar », eine geschriebene Zeile kennt den Satz : Wily antwortet selbst", async () => {
+  const { eigeneZeile } = await import("../../../../../modules/assistent/kiFluss.js");
+  for (const [d, q] of [["material", "ditte rottenwarnding vom bruno piept nich mehr, ham wa ersatz und wo steht der"], ["kraftstoff", "summe diesel kombi drei und kombi vier zusammen dezember"]]) expect(eigeneZeile(q, W(), { drole: d }), q).toBe(true);
+  expect(eigeneZeile("blubb fasel dings", W(), { drole: "material" })).toBe(false); expect(eigeneZeile("wer hat die handlampen", W(), { drole: null })).toBe(false);
+});
