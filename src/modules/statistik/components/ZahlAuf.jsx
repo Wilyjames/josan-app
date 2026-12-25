@@ -1,11 +1,11 @@
 // FONCTIONS-1, 24.12.2026 (COORD) — ein Klick auf eine Zahl der Statistik zeigt gleich darunter ihre Teile, je Teil ein Klick zum Eintrag. Regeln : ../zahlTeile1224.js. Schalter aus : die nackte Zahl von gestern.
-import { lazy, Suspense, useEffect, useRef, useState } from "react"; import "./wirtschaftLageStil.js";
+import { useEffect, useRef, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import "./wirtschaftLageStil.js";
 import { tt } from "../../../i18n.js"; import { euro, prozent } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { ansichtenVon } from "../../../lib/roles.js"; import { zumEintrag } from "../zahlAuf1224.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";
 import { zahlTeile } from "../zahlTeile1224.js"; import { lnZielVon } from "../kostenZiel1224.js"; import { berlinTag } from "../../../lib/dates.js";
  import { loecherVon } from "../zahlLoch1225.js"; import { loestAn } from "../../../components/loesen/schalter.js";
 
-const ZahlLoch = lazy(() => import("./ZahlLoch.jsx"));   // die Knöpfe kommen erst, wenn eine Zahl ein Loch zeigt
+const ZahlLoch = faul(() => import("./ZahlLoch.jsx"), { still: true });   // die Knöpfe kommen erst, wenn eine Zahl ein Loch zeigt
 const ZUERST = 12, geld2 = (x) => euro(Math.round((+x || 0) * 100) / 100), n1 = (n, ein, viele) => `${n} ${tt(n === 1 ? ein : viele)}`;
 
 /** Die Zahl als Knopf. `leer` : nichts dahinter, dann bleibt sie Text. */
@@ -51,7 +51,7 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
       {x.satz && x.satz.art === "median" ? <p>{tt("Der mittlere Wert dieser Baustellen.")}</p> : null}
       {x.satz && x.satz.art === "abweichung" ? <p>{tt("Diese Baustelle minus Median.")}</p> : null}
       {!x.teile.length ? <p>{tt(s === "erloes" ? "Dieser Baustelle ist noch keine Rechnung zugeordnet." : x.nichts || "Hier ist nichts eingetragen.")}{ln ? <> <button type="button" className="btn sm" onClick={() => goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></> : null}</p> : null}
-      {loecher ? <Suspense fallback={null}><ZahlLoch loecher={loecher} nachher={nachher} /></Suspense> : null}
+      {loecher ? <ZahlLoch loecher={loecher} nachher={nachher} /> : null}
       <ul>{zeigt.map((t, i) => {
         const tag = t.tag ? anzeigeTag(t.tag) : "", klein = [t.wort ? tag : "", nebenText(t.neben), t.fahrzeug ? fahrzeugHerkunftText(t.fahrzeug) : ""].filter(Boolean).join(" · "), tat = t.sprung ? () => za.um(t.sprung.k, t.sprung.s, t.sprung.oben ? "oben" : fest ? z : t.sprung.k) : t.wahl && wahl ? () => { za.zu(); wahl(t.wahl); } : t.ziel ? () => hin(t.ziel) : null;
         const inhalt = <><span className="zt-wort"><span>{t.name ? t.wort : t.wort ? tt(t.wort) : tag}{t.nr ? ` ${t.nr}` : ""}</span>{klein ? <small>{klein}</small> : null}</span><span className="zt-geld">{zeile(t.betrag)}</span><span className="zt-pfeil" aria-hidden="true">{tat ? "›" : ""}</span></>;
