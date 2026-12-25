@@ -1,0 +1,100 @@
+# unterkunft : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	unterkunft-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	unterkunft-1440	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	unterkunft-1440	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	unterkunft-390	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	unterkunft-390	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	unterkunft-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	unterkunft-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	unterkunft-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	unterkunft-1440	assistent	Feld: Frage an Josan	
+weg	unterkunft-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	unterkunft-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	unterkunft-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	unterkunft-390	assistent	Feld: Frage an Josan	
+weg	unterkunft-1440	bilanz	Spalte: Netto h	
+weg	unterkunft-390	fahrgemeinschaft › Fahrten	Knopf: Alba Testmann	
+weg	unterkunft-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+schnitt	unterkunft-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	unterkunft-1440	lage	Titel: Bringt jede entsandte Person unter, ohne leere Betten zu bez	
+weg	unterkunft-1440	lage	Knopf: Jetzt öffnen	
+weg	unterkunft-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	unterkunft-1440	lage	Titel: Deine Hebel	
+weg	unterkunft-1440	lage	Knopf: Entscheidung festhalten (Unterkunft oder Tankgeld)	
+weg	unterkunft-1440	lage	Knopf: Belegung ändern	
+weg	unterkunft-1440	lage	Knopf: Vertrag beenden / stornieren	
+weg	unterkunft-1440	lage	Knopf: Parameter bearbeiten	
+weg	unterkunft-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	unterkunft-1440	lage	Titel: Was bei dir liegt	
+weg	unterkunft-1440	lage	Titel: Deine Schritte nach Profil	
+weg	unterkunft-1440	lage	Knopf: Abläufe zeigen	
+weg	unterkunft-1440	lage	Titel: Später	
+weg	unterkunft-1440	lage	Titel: Signale #	
+weg	unterkunft-1440	lage	Titel: Vertretung	
+weg	unterkunft-1440	lage	Titel: Schritte, die eine Person entscheidet	
+weg	unterkunft-1440	lage	Titel: Heute zuerst	
+weg	unterkunft-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	unterkunft-1440	lage	Titel: Deine Aufgaben	
+weg	unterkunft-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	unterkunft-1440	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	unterkunft-1440	lage	Titel: Alle Aufgaben #	
+weg	unterkunft-1440	lage	Titel: Ablauf-Kontrolle	
+weg	unterkunft-1440	lage	Titel: Vorausblick	
+weg	unterkunft-1440	lage	Titel: Deckung je KW	
+weg	unterkunft-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	unterkunft-1440	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	unterkunft-1440	lage	Titel: Machbarkeit und Kraftstoff	
+weg	unterkunft-1440	lage	Titel: Machbarkeit je KW	
+weg	unterkunft-1440	lage	Titel: Kraftstoff-Prognose je KW	
+weg	unterkunft-1440	lage	Titel: Prognose gegen Ist	
+weg	unterkunft-1440	lage	Titel: Ketten	
+weg	unterkunft-1440	lage	Knopf: Ketten öffnen	
+weg	unterkunft-1440	lage	Titel: Fristen, die eine Kette brauchen	
+weg	unterkunft-1440	lage	Titel: Wartet auf dich	
+weg	unterkunft-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	unterkunft-1440	monat	Spalte: Netto h	
+weg	unterkunft-1440	monat	Spalte: Ist h	
+weg	unterkunft-390	monat	Spalte: Netto h	
+weg	unterkunft-390	monat	Spalte: Ist h	
+weg	unterkunft-1440	plan	Feld: Frage an Josan	
+weg	unterkunft-1440	plan	Knopf: Matrix füllen	
+weg	unterkunft-1440	plan	Knopf: # Schichten unvollständig	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	unterkunft-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	unterkunft-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	unterkunft-390	plan	Titel: Disposition	
+weg	unterkunft-390	plan	Titel: Frage an Josan ›	
+weg	unterkunft-390	plan	Knopf: # Schichten unvollständig	
+weg	unterkunft-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	unterkunft-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	unterkunft-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	unterkunft-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	unterkunft-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	unterkunft-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	unterkunft-390	quartal	Titel: Disposition	
+weg	unterkunft-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	unterkunft-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	unterkunft-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	unterkunft-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	unterkunft-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	unterkunft-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	unterkunft-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	unterkunft-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+schnitt	unterkunft-390	showroom	Knopf: Probeheim Strecke #. – #.	
+weg	unterkunft-1440	tagesbericht	Titel: Meine Ablauf-Schritte	
+weg	unterkunft-1440	tagesbericht	Knopf: Erledigt melden	
+weg	unterkunft-1440	tagesbericht	Knopf: Erledigt melden und an Einsatzleitung weitergeben	
+weg	unterkunft-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	unterkunft-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	unterkunft-390	unterkunft	Titel: Unterkunft	
+weg	unterkunft-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	unterkunft-390	unterkunft › Unterkünfte	Knopf: auszieht heute	
+weg	unterkunft-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	

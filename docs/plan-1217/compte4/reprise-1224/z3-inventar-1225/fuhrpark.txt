@@ -1,0 +1,162 @@
+# fuhrpark : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	fuhrpark-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	fuhrpark-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	fuhrpark-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	fuhrpark-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	fuhrpark-1440	assistent	Feld: Frage an Josan	
+weg	fuhrpark-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	fuhrpark-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	fuhrpark-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	fuhrpark-390	assistent	Feld: Frage an Josan	
+weg	fuhrpark-1440	bilanz	Spalte: Netto h	
+weg	fuhrpark-1440	bilanz	Knopf: Berechne …	
+weg	fuhrpark-390	bilanz	Knopf: Berechne …	
+weg	fuhrpark-390	fahrgemeinschaft › Fahrten	Knopf: Alba Testmann	
+weg	fuhrpark-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+weg	fuhrpark-390	fahrgemeinschaft › Fahrten	Knopf: Cleo Musterfeld	
+weg	fuhrpark-390	fahrgemeinschaft › Fahrten	Knopf: Dario Beispiel	
+schnitt	fuhrpark-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	fuhrpark-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	fuhrpark-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	fuhrpark-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	fuhrpark-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	fuhrpark-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	fuhrpark-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	fuhrpark-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	fuhrpark-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+schnitt	fuhrpark-390	fzliste	Titel: Fuhrpark	
+weg	fuhrpark-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	fuhrpark-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	fuhrpark-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	fuhrpark-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	fuhrpark-390	fzzuord	Titel: Fuhrpark	
+weg	fuhrpark-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	fuhrpark-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	fuhrpark-1440	lage	Titel: Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeit	
+weg	fuhrpark-1440	lage	Knopf: Jetzt öffnen	
+weg	fuhrpark-1440	lage	Titel: Meine Ziele # Abweichungen	
+weg	fuhrpark-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	fuhrpark-1440	lage	Titel: Deine Hebel	
+weg	fuhrpark-1440	lage	Knopf: Fahrzeug zuordnen / entziehen	
+weg	fuhrpark-1440	lage	Knopf: Übergabe dokumentieren	
+weg	fuhrpark-1440	lage	Knopf: Schaden bearbeiten	
+weg	fuhrpark-1440	lage	Knopf: Arbeitsunfall als bearbeitet markieren	
+weg	fuhrpark-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	fuhrpark-1440	lage	Titel: Was bei dir liegt	
+weg	fuhrpark-1440	lage	Titel: Deine Schritte nach Profil	
+weg	fuhrpark-1440	lage	Knopf: Abläufe zeigen	
+weg	fuhrpark-1440	lage	Titel: Später	
+weg	fuhrpark-1440	lage	Titel: Fahrzeugbedarf der neuen Baustelle decken	
+weg	fuhrpark-1440	lage	Titel: Signale #	
+weg	fuhrpark-1440	lage	Titel: Vertretung	
+weg	fuhrpark-1440	lage	Titel: Schritte, die eine Person entscheidet	
+weg	fuhrpark-1440	lage	Titel: Heute zuerst	
+weg	fuhrpark-1440	lage	Knopf: Fahrzeug benötigt Offene Aufgaben: # Beispielhausen Bf · #	
+weg	fuhrpark-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	fuhrpark-1440	lage	Titel: Deine Aufgaben	
+weg	fuhrpark-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	fuhrpark-1440	lage	Knopf: Frist heute: Fahrzeugausfall in der Einsatzplanung berücksic	
+weg	fuhrpark-1440	lage	Knopf: Fahrzeug benötigt Beispielhausen Bf · # · +# #	
+weg	fuhrpark-1440	lage	Knopf: TÜV eines Fahrzeugs läuft ab #	
+weg	fuhrpark-1440	lage	Knopf: Fahrzeugausfall in der Einsatzplanung berücksichtigen #	
+weg	fuhrpark-1440	lage	Titel: Alle Aufgaben #	
+weg	fuhrpark-1440	lage	Titel: Ablauf-Kontrolle	
+weg	fuhrpark-1440	lage	Titel: Vorausblick	
+weg	fuhrpark-1440	lage	Titel: Deckung je KW	
+weg	fuhrpark-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	fuhrpark-1440	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	fuhrpark-1440	lage	Titel: Machbarkeit und Kraftstoff	
+weg	fuhrpark-1440	lage	Titel: Machbarkeit je KW	
+weg	fuhrpark-1440	lage	Titel: Kraftstoff-Prognose je KW	
+weg	fuhrpark-1440	lage	Titel: Prognose gegen Ist	
+weg	fuhrpark-1440	lage	Titel: Ketten	
+weg	fuhrpark-1440	lage	Knopf: Ketten öffnen	
+weg	fuhrpark-1440	lage	Titel: Fristen, die eine Kette brauchen	
+weg	fuhrpark-1440	lage	Titel: Wartet auf dich	
+weg	fuhrpark-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	fuhrpark-390	lage	Titel: Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeit	
+weg	fuhrpark-390	lage	Knopf: Jetzt öffnen	
+weg	fuhrpark-390	lage	Titel: Meine Ziele # Abweichungen	
+weg	fuhrpark-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	fuhrpark-390	lage	Titel: Deine Hebel	
+weg	fuhrpark-390	lage	Knopf: Fahrzeug zuordnen / entziehen	
+weg	fuhrpark-390	lage	Knopf: Übergabe dokumentieren	
+weg	fuhrpark-390	lage	Knopf: Schaden bearbeiten	
+weg	fuhrpark-390	lage	Knopf: Arbeitsunfall als bearbeitet markieren	
+weg	fuhrpark-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	fuhrpark-390	lage	Titel: Was bei dir liegt	
+weg	fuhrpark-390	lage	Titel: Deine Schritte nach Profil	
+weg	fuhrpark-390	lage	Knopf: Abläufe zeigen	
+weg	fuhrpark-390	lage	Titel: Später	
+weg	fuhrpark-390	lage	Titel: Fahrzeugbedarf der neuen Baustelle decken	
+weg	fuhrpark-390	lage	Titel: Signale #	
+weg	fuhrpark-390	lage	Titel: Vertretung	
+weg	fuhrpark-390	lage	Titel: Schritte, die eine Person entscheidet	
+weg	fuhrpark-390	lage	Titel: Heute zuerst	
+weg	fuhrpark-390	lage	Knopf: Fahrzeug benötigt Offene Aufgaben: # Beispielhausen Bf · #	
+weg	fuhrpark-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	fuhrpark-390	lage	Titel: Deine Aufgaben	
+weg	fuhrpark-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	fuhrpark-390	lage	Knopf: Frist heute: Fahrzeugausfall in der Einsatzplanung berücksic	
+weg	fuhrpark-390	lage	Knopf: Fahrzeug benötigt Beispielhausen Bf · # · +# #	
+weg	fuhrpark-390	lage	Knopf: TÜV eines Fahrzeugs läuft ab #	
+weg	fuhrpark-390	lage	Knopf: Fahrzeugausfall in der Einsatzplanung berücksichtigen #	
+weg	fuhrpark-390	lage	Titel: Alle Aufgaben #	
+weg	fuhrpark-390	lage	Titel: Ablauf-Kontrolle	
+weg	fuhrpark-390	lage	Titel: Vorausblick	
+weg	fuhrpark-390	lage	Titel: Deckung je KW	
+weg	fuhrpark-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	fuhrpark-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	fuhrpark-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	fuhrpark-390	lage	Titel: Machbarkeit je KW	
+weg	fuhrpark-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	fuhrpark-390	lage	Titel: Prognose gegen Ist	
+weg	fuhrpark-390	lage	Titel: Ketten	
+weg	fuhrpark-390	lage	Knopf: Ketten öffnen	
+weg	fuhrpark-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	fuhrpark-390	lage	Titel: Wartet auf dich	
+weg	fuhrpark-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	fuhrpark-1440	monat	Spalte: Netto h	
+weg	fuhrpark-1440	monat	Spalte: Ist h	
+weg	fuhrpark-390	monat	Spalte: Netto h	
+weg	fuhrpark-390	monat	Spalte: Ist h	
+weg	fuhrpark-1440	plan	Feld: Frage an Josan	
+weg	fuhrpark-1440	plan	Knopf: Matrix füllen	
+weg	fuhrpark-1440	plan	Knopf: # Schichten unvollständig	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	fuhrpark-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	fuhrpark-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	fuhrpark-390	plan	Titel: Disposition	
+weg	fuhrpark-390	plan	Titel: Frage an Josan ›	
+weg	fuhrpark-390	plan	Knopf: # Schichten unvollständig	
+weg	fuhrpark-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	fuhrpark-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	fuhrpark-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	fuhrpark-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	fuhrpark-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	fuhrpark-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	fuhrpark-390	quartal	Titel: Disposition	
+weg	fuhrpark-1440	showroom	Knopf: Schwarzes Brett Keine Aushänge	
+weg	fuhrpark-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	fuhrpark-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	fuhrpark-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	fuhrpark-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	fuhrpark-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	fuhrpark-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	fuhrpark-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	fuhrpark-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+schnitt	fuhrpark-390	showroom	Knopf: Probeheim Strecke #. – #.	
+weg	fuhrpark-1440	tagesbericht	Knopf: Erledigt melden	
+weg	fuhrpark-1440	tagesbericht	Knopf: Erledigt melden und an Rechnung und Unterkunft weitergeben	
+weg	fuhrpark-390	tagesbericht	Knopf: Erledigt melden	
+weg	fuhrpark-390	tagesbericht	Knopf: Erledigt melden und an Rechnung und Unterkunft weitergeben	
+weg	fuhrpark-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	fuhrpark-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	

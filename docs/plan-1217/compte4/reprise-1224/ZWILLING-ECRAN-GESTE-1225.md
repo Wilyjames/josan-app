@@ -95,9 +95,9 @@ Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vo
 | Fahrt | Treffpunkt, Abfahrt ; durchgeführt | dans la question de l'app | — | RIEN À RÉGLER |
 | QM | une Abweichung ouverte | ce que la Maßnahme change | Maßnahme festlegen, registre relu, retour | JOUÉ (1440, 390) |
 | QM | Maßnahme zurückziehen | il n'en reste aucune | Zurückziehen und neue Maßnahme festlegen, retour | JOUÉ (1440, 390) |
-| QM | Wirksamkeit « nein » | la suite | und neue Maßnahme festlegen | « nein » JOUÉ, phrase et bouton vus (1440) ; le bouton à deux gestes pas pressé |
+| QM | Wirksamkeit « nein » | la suite | und neue Maßnahme festlegen | JOUÉ avec sa nouvelle Maßnahme (1440) |
 | QM | bewerten, sofort, Ursache, Maßnahme, Erledigt | ce qui manque encore après | phrase seule | JOUÉ dans l'ordre sur un même cas (1440) ; la phrase raccourcit à chaque pas |
-| QM | Erklärung, schließen, wieder öffnen | ce qui manque encore après | phrase seule | EXISTE : pas pressé ; « schließen » est fermé tant que l'effet n'est pas prouvé |
+| QM | Erklärung, schließen, wieder öffnen | ce qui se passe après | sans le droit de fermer : « Geschäftsführung schließen lassen » | JOUÉ (1440 ; schließen et wieder öffnen chez la Geschäftsführung ; « schließen lassen » chez QM, aussi à 390) |
 | Rechnung | facture impayée | le retard ; rien ne part au client | Beim Kunden nachfassen, retour | JOUÉ (1440, 390) |
 | Rechnung | Baustelle sans facture | ce qui se passera | zuordnen oder schreiben lassen | vue à l'écran, pas pressée ici |
 | Rechnung | Vorschlag ablehnen | la Baustelle reste sans facture | Ablehnen und Aufgabe anlegen, retour | JOUÉ (LN-Management, 1440) |

@@ -1,0 +1,111 @@
+# fahrgemeinschaft : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	fahrgemeinschaft-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	fahrgemeinschaft-1440	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	fahrgemeinschaft-1440	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	fahrgemeinschaft-390	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	fahrgemeinschaft-390	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	fahrgemeinschaft-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	fahrgemeinschaft-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	fahrgemeinschaft-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	fahrgemeinschaft-1440	assistent	Feld: Frage an Josan	
+weg	fahrgemeinschaft-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	fahrgemeinschaft-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	fahrgemeinschaft-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	fahrgemeinschaft-390	assistent	Feld: Frage an Josan	
+weg	fahrgemeinschaft-1440	bilanz	Spalte: Netto h	
+weg	fahrgemeinschaft-390	fahrgemeinschaft › Fahrten	Knopf: Alba Testmann	
+weg	fahrgemeinschaft-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+schnitt	fahrgemeinschaft-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	fahrgemeinschaft-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	fahrgemeinschaft-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	fahrgemeinschaft-390	lage	Titel: Sorgt nach jeder Änderung dafür, dass jeder eine Fahrt hat.	
+weg	fahrgemeinschaft-390	lage	Knopf: Jetzt öffnen	
+weg	fahrgemeinschaft-390	lage	Titel: Meine Ziele # Abweichung	
+weg	fahrgemeinschaft-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	fahrgemeinschaft-390	lage	Titel: Deine Hebel	
+weg	fahrgemeinschaft-390	lage	Knopf: Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)	
+weg	fahrgemeinschaft-390	lage	Knopf: Vorschlag ablehnen	
+weg	fahrgemeinschaft-390	lage	Knopf: Gruppe neu bilden nach Planänderung	
+weg	fahrgemeinschaft-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	fahrgemeinschaft-390	lage	Titel: Was bei dir liegt	
+weg	fahrgemeinschaft-390	lage	Titel: Deine Schritte nach Profil	
+weg	fahrgemeinschaft-390	lage	Knopf: Abläufe zeigen	
+weg	fahrgemeinschaft-390	lage	Titel: Heute nichts für dich	
+weg	fahrgemeinschaft-390	lage	Titel: Signale #	
+weg	fahrgemeinschaft-390	lage	Titel: Vertretung	
+weg	fahrgemeinschaft-390	lage	Titel: Heute zuerst	
+weg	fahrgemeinschaft-390	lage	Knopf: Fahrgemeinschaft · Fahrzeug-Problem Offene Aufgaben: #	
+weg	fahrgemeinschaft-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	fahrgemeinschaft-390	lage	Titel: Deine Aufgaben	
+weg	fahrgemeinschaft-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	fahrgemeinschaft-390	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	fahrgemeinschaft-390	lage	Knopf: Fahrgemeinschaft · Fahrzeug-Problem #	
+weg	fahrgemeinschaft-390	lage	Knopf: Fahrzeug benötigt Beispielhausen Bf · # · +# #	
+weg	fahrgemeinschaft-390	lage	Knopf: Neue Abweichung — bewerten #	
+weg	fahrgemeinschaft-390	lage	Titel: Alle Aufgaben #	
+weg	fahrgemeinschaft-390	lage	Titel: Ablauf-Kontrolle	
+weg	fahrgemeinschaft-390	lage	Titel: Vorausblick	
+weg	fahrgemeinschaft-390	lage	Titel: Deckung je KW	
+weg	fahrgemeinschaft-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	fahrgemeinschaft-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	fahrgemeinschaft-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	fahrgemeinschaft-390	lage	Titel: Machbarkeit je KW	
+weg	fahrgemeinschaft-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	fahrgemeinschaft-390	lage	Titel: Prognose gegen Ist	
+weg	fahrgemeinschaft-390	lage	Titel: Ketten	
+weg	fahrgemeinschaft-390	lage	Knopf: Ketten öffnen	
+weg	fahrgemeinschaft-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	fahrgemeinschaft-390	lage	Titel: Wartet auf dich	
+weg	fahrgemeinschaft-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	fahrgemeinschaft-1440	monat	Spalte: Netto h	
+weg	fahrgemeinschaft-1440	monat	Spalte: Ist h	
+weg	fahrgemeinschaft-390	monat	Spalte: Netto h	
+weg	fahrgemeinschaft-390	monat	Spalte: Ist h	
+weg	fahrgemeinschaft-1440	plan	Feld: Frage an Josan	
+weg	fahrgemeinschaft-1440	plan	Knopf: # × Pflichtnachweis	
+weg	fahrgemeinschaft-1440	plan	Knopf: Matrix füllen	
+weg	fahrgemeinschaft-1440	plan	Knopf: Mo., #. # Konflikte	
+weg	fahrgemeinschaft-1440	plan	Knopf: Mi., #. # Konflikte	
+weg	fahrgemeinschaft-1440	plan	Knopf: Fr., #. # Konflikte # Posten offen	
+weg	fahrgemeinschaft-1440	plan	Knopf: Sa., #. # Konflikte	
+weg	fahrgemeinschaft-1440	plan	Knopf: So., #. # Konflikte	
+weg	fahrgemeinschaft-1440	plan	Knopf: # Schichten unvollständig	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# SA Enno Sandmark SI Alba Testmann SI	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN	
+weg	fahrgemeinschaft-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden	
+weg	fahrgemeinschaft-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	fahrgemeinschaft-390	plan	Titel: Disposition	
+weg	fahrgemeinschaft-390	plan	Titel: Frage an Josan ›	
+weg	fahrgemeinschaft-390	plan	Knopf: # Schichten unvollständig	
+weg	fahrgemeinschaft-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	fahrgemeinschaft-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	fahrgemeinschaft-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	fahrgemeinschaft-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	fahrgemeinschaft-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	fahrgemeinschaft-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	fahrgemeinschaft-390	quartal	Titel: Disposition	
+weg	fahrgemeinschaft-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	fahrgemeinschaft-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	fahrgemeinschaft-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	fahrgemeinschaft-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	fahrgemeinschaft-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	fahrgemeinschaft-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	fahrgemeinschaft-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	fahrgemeinschaft-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+schnitt	fahrgemeinschaft-390	showroom	Knopf: Probeheim Strecke #. – #.	
+weg	fahrgemeinschaft-1440	tagesbericht	Knopf: Ich bin abwesend	
+weg	fahrgemeinschaft-1440	tagesbericht	Titel: Rückmeldungen zum Tag	
+weg	fahrgemeinschaft-1440	tagesbericht	Knopf: Notiz an die GF	
+weg	fahrgemeinschaft-1440	tagesbericht	Knopf: Braucht GF	
+weg	fahrgemeinschaft-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+schnitt	fahrgemeinschaft-390	unterkunft	Titel: Unterkunft	
+weg	fahrgemeinschaft-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	fahrgemeinschaft-390	unterkunft › Übersicht	Knopf: Noch aktuell	
+weg	fahrgemeinschaft-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
