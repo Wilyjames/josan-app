@@ -13,7 +13,7 @@ async function welt(db) {
   const u = await hol("state:unterkunft"); u.unterkuenfte.push({ ...u.unterkuenfte[0], id: "zj-uk", name: HAUS, adresse: "Erfundene Allee 9, 12345 Neudorf", baustelle: "", plaetze: 12, betten: Array.from({ length: 12 }, (_, i) => `Bett ${i + 1}`), vertragsEnde: "2027-12-31", belegungen: [] }); await setz("state:unterkunft", u);
   const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0]; for (const k of Object.keys((sp && sp.value) || {})) await db.query("select public.kv_spiegel_angleichen($1, true)", [k]).catch(() => {});
 }
-const bank = await bankStarten({ karte: arg("karte"), an: ["josan:zwilling_eins_1223", "zwilling:ziel_drei_plaene_1224", "zwilling:ein_gedaechtnis_1224", "planung:nur_einsatzleitung_1225"], ...(arg("quelle") ? { quelle: arg("quelle") } : arg("dist") ? { dist: arg("dist") } : {}), weltFertig: welt }), db = bank.db;
+const bank = await bankStarten({ karte: arg("karte"), an: ["josan:zwilling_eins_1223", "zwilling:ziel_drei_plaene_1224", "zwilling:ein_gedaechtnis_1224", "planung:nur_einsatzleitung_1225", "josan:wily_plattform_1224"], ...(arg("quelle") ? { quelle: arg("quelle") } : arg("dist") ? { dist: arg("dist") } : {}), weltFertig: welt }), db = bank.db;
 const frage = async (s, p) => (await db.query(s, p)).rows, json = (v) => (typeof v === "string" ? JSON.parse(v) : v);
 const lage = async () => { const kv = async (k) => json(((await frage("select value from public.app_state where key = $1", [k]))[0] || {}).value) || {};
   const h = ((await kv("state:unterkunft")).unterkuenfte || []).find((x) => x.id === "zj-uk"), g = await frage("select * from public.notifications order by created_at"), v2 = await kv("state:notifv2"), v = (await kv("state:fahrgemeinschaft_vorschlaege")).vorschlaege || [];
@@ -25,7 +25,9 @@ const kurz = (l) => `lits ${l.betten.length} (muets ${l.betten.filter((b) => b.s
 const todos = async () => { const v = json(((await frage("select value from public.app_state where key = 'state:koordination'"))[0] || {}).value) || {}; return (v.todos || []).filter((t) => t && !t.deletedAt && /^Vorschlag prüfen/.test(t.titel || "")); };
 const seite = async (drole) => {
   const s = await bank.sitzung({ drole, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page; if (process.argv.includes("--dunkel")) await p.addInitScript(() => { const f = () => { if (document.documentElement) document.documentElement.dataset.theme = "dark"; }; f(); document.addEventListener("DOMContentLoaded", f); });
-  await s.geh("/plan"); await s.ruhig(); await s.geh("/zwilling_regler"); await s.ruhig(); await p.waitForSelector('[data-tab="vergleich"]', { timeout: 30000 }); await p.click('[data-tab="vergleich"]');
+  await s.geh("/plan"); await s.ruhig(); 
+  if (drole === "chefin") { await s.geh("/zwilling_regler"); await s.ruhig(); await p.waitForSelector('[data-tab="vergleich"]', { timeout: 30000 }); await p.click('[data-tab="vergleich"]'); }
+  else { await s.geh("/assistent"); await s.ruhig(8000); await p.click('[data-anker="assistent.reiter-smart"]'); await p.getByText("Ziel nennen").filter({ visible: true }).first().click({ timeout: 60000 }); }   // l'Einsatzleitung n'a pas l'écran des réglages : son chemin est Smart
   await p.waitForSelector("[data-ziel-aendern] summary", { timeout: 90000 }); if (process.argv.includes("--dunkel")) await p.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   if (!(await p.$("[data-ziel-wahl]:visible"))) await p.click("[data-ziel-aendern] summary"); await p.fill("[data-ziel-baustelle]", ORT); await p.press("[data-ziel-baustelle]", "Tab");
   await p.waitForFunction((o) => { const t = document.querySelector("[data-ziel-titel]"); return t && t.textContent.includes(o) && document.querySelector('[data-plan="B"]') && !document.querySelector(".zp [aria-busy=true]"); }, ORT, { timeout: 90000 });
