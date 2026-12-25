@@ -173,6 +173,7 @@ export const LESER = {
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
+  "src/lib/zwilling/loesen/beweis-leser.js": [2, "nom", "25.12. (COORD, relu) : la preuve après l’appui (SMART-3) lit state:wa entière et la passe à schichtFreigegeben / au juge des Zusagen, comme u-plan-tueren.js ; n’interprète aucune clé, n’écrit rien"],
   "src/lib/zwilling/loesen/u-plan-tueren.js": [1, "nom", "25.12. (Z1, relu) : passe state:wa entière à schichtFreigegeben avec le nom ET le maId, le même appel que legacy/App.jsx ; n'interprète aucune clé"],
   "supabase/functions/zwilling-ersatz/rechner.gen.js": [1, "nennt", "25.12. (Z3, relu) : fichier ERZEUGT comme zwilling-nacht, les listes de noms de clés des modules réunis"],
   "scripts/zwilling-loest-1224/welt-ursachen.mjs": [1, "nennt", "25.12. (Z3, relu) : un commentaire du monde inventé, aucune lecture"],
