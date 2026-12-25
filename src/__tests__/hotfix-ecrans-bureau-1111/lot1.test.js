@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { css } from "../../styles.js";
 import { BUERO_ECRANS_CSS } from "../../styles/bueroEcrans.js";
 import { BREITE_FEIN_CSS } from "../../styles/breiteFein.js";
+import { TELEFON_BUERO_CSS } from "../../styles/telefonBuero1225.js";
 import { MOBIL_A_CSS } from "../../styles/mobilA.js";   // rouges-1202
 
 
@@ -24,8 +25,16 @@ describe("HOTFIX-ECRANS bureau · lot 1", () => {
       ".shell .main>.mainbar>.wp>button{width:var(--tap,44px)", ".shell .main>.mainbar>.wp .jw .jw-knopf{height:var(--tap,44px)"])
       expect(BUERO_ECRANS_CSS).toContain(sel);
     // rouges-1202 : MOBIL-A (30.11, « le téléphone, en tout dernier ») ferme la feuille ; BUERO_ECRANS_CSS est la dernière pièce AVANT elle
-    expect(css.lastIndexOf(BUERO_ECRANS_CSS)).toBe(css.length - MOBIL_A_CSS.length - BUERO_ECRANS_CSS.length);
-    expect(css.endsWith(BUERO_ECRANS_CSS + MOBIL_A_CSS)).toBe(true);
+    // 25.12 : TELEFON_BUERO_CSS (l'habit du téléphone, ≤ 40rem seulement) se pose entre les deux ; il ne touche aucune des cibles tactiles d'ici
+    const ENDE = BUERO_ECRANS_CSS + TELEFON_BUERO_CSS + MOBIL_A_CSS;
+    expect(css.lastIndexOf(BUERO_ECRANS_CSS)).toBe(css.length - ENDE.length);
+    expect(css.endsWith(ENDE)).toBe(true);
+    expect(TELEFON_BUERO_CSS.trim()).toMatch(/^@media screen and \(max-width:40rem\)\{/); expect(TELEFON_BUERO_CSS.match(/@media/g)).toHaveLength(1);
+    let tiefe = 0; const zu = [...TELEFON_BUERO_CSS.trim()].findIndex((z) => (z === "{" ? (tiefe += 1, false) : z === "}" && (tiefe -= 1) === 0));
+    expect(zu).toBe(TELEFON_BUERO_CSS.trim().length - 1);   // rien après la fermeture du @media
+    // seule exception : l'arrondi de .jw-knopf (aucune hauteur, aucune largeur)
+    const rund = " :is(.inp,.jw-knopf):not(.such-feld *){border-radius:var(--jo-r)}"; expect(TELEFON_BUERO_CSS).toContain(rund);
+    expect(TELEFON_BUERO_CSS.replace(rund, "")).not.toMatch(/\.mbt\b|\.nbell\b|\.wp\b|\.jw-knopf\b|\.nav-faden|\.zentrale-glied|\.linkbtn/);
     expect(BUERO_ECRANS_CSS).not.toMatch(/!important/);
     expect(BUERO_ECRANS_CSS).not.toMatch(/userAgent|iPad|Macintosh/);
   });

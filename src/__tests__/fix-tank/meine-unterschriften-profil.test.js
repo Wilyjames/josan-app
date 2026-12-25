@@ -12,7 +12,7 @@ const APP = lies("legacy/App.jsx"), PM = lies("modules/ma-profil/ProfilMaquette.
 const MU = '{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}';
 
 const app = (q) => q.includes("unterschriften={<>" + MU + "</>}/>}") && q.includes("{!MQ_PROFIL&&<>" + MU + "</>}") && q.split(MU).length - 1 === 2;
-const profil = (q) => /, unterschriften = null\}\) \{/.test(q) && /B = \[sFz, sUnterk, sFg, sUnters\];/.test(q)
+const profil = (q) => /, unterschriften = null(?:, antraege = null)?\}\) \{/.test(q) && /B = \[sFz, sUnterk, sFg, sUnters\];/.test(q)
   && /\{A\}\{B\}\{fuss\}/.test(q) && /"pf-unters": sUnters, fuss \};/.test(q);
 const spalten = (sp) => sp[0].includes("pf-unters") && !sp[1].includes("pf-unters") && HOEHEN_1440["pf-unters"] > 0;
 const haut = (q) => /\.maapp \.macontent\.macontent \.mx-prof-unters>\.sec\{margin:0;background:var\(--flaeche\);border-radius:var\(--mx-r\)/.test(q)
