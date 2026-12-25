@@ -17,7 +17,7 @@
 //  vue « material » OU ne lit pas les montants du Mietmaterial
 //  (`mieteGeldSicht(drole)`, la règle de l'écran) : ligne « nicht gemessen ».
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueries } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -32,7 +32,7 @@ import { materialRepository } from "../../material/repository.js";
 import { mieteGeldSicht, mieteHeute } from "../../material/miete.js";
 import {
   KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, kostenMaterialAn,
-} from "../kostenAbteilung.js";
+} from "../kostenAbteilung.js"; import { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { abteilungTeile } from "../abteilungTeile1225.js";
 
 const KEIN_RECHT = "nicht dein Bereich";
 const bereit = (q) => !!q && q.isSuccess && q.data !== undefined;
@@ -67,6 +67,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
   };
   const t = matAn ? kostenJeAbteilung({ periode, lesbar, quellen, material: true, geldSichtbar: geldMat })
     : kostenJeAbteilung({ periode, lesbar, quellen });
+  const za = useZahlAuf(), auf = { za, drole, goto, spalten: 2, fest: false, rechne: (a, darf) => abteilungTeile(a, darf, { t, quellen, periode }) };   // Z2 25.12. : jeder Betrag öffnet sich (statistik:zahl_oeffnet_1224)
   // N6 24.12 : kein Recht, unterwegs und gefallen sind drei verschiedene Dinge ; eine gefallene Lesung versucht der Schirm selbst noch einmal.
   const fragen = [qKf, qU, qV, qZa, qVw, qFp, qMat].filter(Boolean), laedt = fragen.some((q) => q.isFetching), gefallen = fragen.filter((q) => q.isError);
   const nochmal = () => { gefallen.forEach((q) => q.refetch()); }, zweiter = useRef(false);
@@ -95,17 +96,17 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
           <thead><tr><th>{tt("Abteilung")}</th><th>{tt("Kosten")}</th></tr></thead>
           <tbody>
             {t.zeilen.map((z) => (
-              <tr key={z.rolle} data-rolle={z.rolle} data-gemessen={z.gemessen ? "ja" : "nein"} title={tt("Quelle")+ ": " + z.quelle}>
+              <Fragment key={z.rolle}><tr data-rolle={z.rolle} data-gemessen={z.gemessen ? "ja" : "nein"} title={tt("Quelle")+ ": " + z.quelle}>
                 <td>{z.gemessen && typeof goto === "function"
                   ? <button type="button" className="btn-ghost sm" data-anker={`kostenblick-abteilung.oeffnen.${z.rolle}`}
                     onClick={() => goto(z.view)}>{z.ic} {tt(z.titel)} ›</button>
                   : <span>{z.ic} {tt(z.titel)}</span>}</td>
-                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? zahlOderStrich(euro(z.betrag)) : <span className="hint">{tt(z.grund === "kein_recht" || z.grund === "geld_verborgen" ? KEIN_RECHT : laedt ? "wird gelesen" : "nicht gelesen")}</span>}</td>
-              </tr>
+                <td data-betrag={z.gemessen ? z.betrag.toFixed(2) : ""}>{z.gemessen ? <Zahl za={za} k={z.rolle} s="kosten" leer={!z.betrag}>{zahlOderStrich(euro(z.betrag))}</Zahl> : <span className="hint">{tt(z.grund === "kein_recht" || z.grund === "geld_verborgen" ? KEIN_RECHT : laedt ? "wird gelesen" : "nicht gelesen")}</span>}</td>
+              </tr><ZahlTeileZeile {...auf} k={z.rolle} /></Fragment>
             ))}
           </tbody>
           <tfoot><tr data-rolle="gesamt"><th>{t.vollstaendig ? tt("Gesamt") : tt("Gesamt (gemessen)")}</th>
-            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(laedt ? "wird gelesen" : "nicht gelesen") : zahlOderStrich(euro(t.gesamt))}</th></tr></tfoot>
+            <th data-betrag={t.gesamt == null ? "" : t.gesamt.toFixed(2)}>{t.gesamt == null ? tt(laedt ? "wird gelesen" : "nicht gelesen") : <Zahl za={za} k={SUMME} s="kosten" leer={!t.gesamt}>{zahlOderStrich(euro(t.gesamt))}</Zahl>}</th></tr><ZahlTeileZeile {...auf} k={SUMME} /></tfoot>
         </table>
         {fremd.length > 0 && <div className="hint" data-anker="kostenblick-abteilung.kein-recht">{tt("Gehört nicht zu deinem Profil, das weiß die jeweilige Abteilung")}: {fremd.map((x) => tt(x)).join(", ")}</div>}
         {offen.length > 0 && <div className="hint">{tt(laedt ? "Wird gelesen" : "Nicht gelesen")}: {offen.map((x) => tt(x)).join(", ")}{laedt ? null : <> <button type="button" className="btn-ghost sm" onClick={nochmal}>{tt("Nochmal lesen")}</button></>}</div>}
