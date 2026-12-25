@@ -5,23 +5,24 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 36 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 37 |
 | Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 39 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
 | Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 15 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 74 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
-| Keine Tür : warum | 390 |
+| Keine Tür : warum | 389 |
 | Der Zwilling könnte es, es fehlt noch etwas | 0 |
 | Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 44 |
 | Nur ein Mensch kann es, ohne Tür im Register | 42 |
 | Noch nicht angesehen | 0 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (36)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (37)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
+| D1.app.abwesenheitAbgleich | Zusage aufheben: Person ist abwesend | ein Fund |
 | D1.app.ersatzKette | Ersatz über die Ersatzkette einplanen | ein gemeldeter Ausfall |
 | D1.app.lnEskalation | Status einer Aufgabe setzen | das Ende eines anderen Ablaufs |
 | D1.bestaetigung.abwesenheitKonflikt | Planungsfall erledigen | ein Fund |
@@ -275,12 +276,12 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - D5.zwilling.planSignaleServer : Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)
 - D5.zwilling.psaBestellung : PSA unter Mindestbestand -> Materialbestellung
 
-## Keine Tür : warum (390)
+## Keine Tür : warum (389)
 
 - **Handlung des Mitarbeiters selbst: höchstens Stufe 1** (76) : D1.abwesenheit.auNachreichen, D1.abwesenheit.gespraechBestaetigen, D1.abwesenheit.maAntragZurueckziehen, D1.abwesenheit.maUrlaubAenderung, D1.app.maAntragSonstige, D1.app.maDispoChat, D1.app.maErsteinrichtung, D1.app.maFahrgemeinschaft, D1.app.maFahrzeug, D1.app.maKrank, D1.app.maMaterialNichtErhalten, D1.app.maNachweise, D1.app.maProfilPflegen, D1.app.maSchichtAntwort, D1.app.maUnterkunftProblem, D1.app.maUrlaub, D1.app.maVerfuegbarkeit, D1.app.maZeitMeldung, D1.befehle.tankAnfrage, D1.bestaetigung.maAntwortet, D1.durchfuehrung.sakraMeldung, D1.ma-einreichen.antragEinreichen, D1.ma-profil.fahrgemeinschaft, D1.ma-profil.fahrzeug, D1.ma-profil.meineDaten, D1.ma-profil.nachweise, D1.ma-profil.unterkunft, D1.ma.istZeit, D1.ma.leistungsnachweis, D1.ma.schichtTag, D1.ma.wocheBestaetigen, D1.maB3.materialUebergabe, D1.maB3.tankAnfrage, D1.maB3.tankBeleg, D1.maB3.tankNotfall, D1.maDesign2.kannNicht, D1.maDesign2.planAntworten, D1.maDesign2.zeitMeldung, D1.maHeute.autopilotEinspruch, D1.maHeute.fahrgemeinschaft, D1.maHeute.schichtDurchfuehren, D1.maTeamB1.dispoFaden, D1.maTeamB1.fuerDich, D1.maTeamB1.pushProbeSenden, D1.maTeamB1.teamChat, D1.maTeamB2.gruppe, D1.maTeamB2.sakraKanal, D1.maTeamB2.schwarzesBrett, D2.anschlaege.lesebestaetigung, D2.bautagebuch.eintrag, D2.ln.einreichung, D4.anforderungen.fuerDichBeantworten, D4.antraege.checkin, D4.antraege.tauschBeantragen, D4.antraege.tauschKollegeZusage, D4.chat.alleKanal, D4.chat.gruppeBestaetigung, D4.chat.maEingang, D4.chat.maImFaden, D4.chat.maKorrigiert, D4.chat.maTeamHeute, D4.notifications.glockeMaQuittieren, D4.notifications.meldungAnDispo, D4.notifications.pushEinrichten, D4.notifications.quittungKorrigieren, D4.notifications.schichtAvisEntscheiden, D4.zeitbefund.sakraMeldung, D4.zeitMeldung.nachmelden, fahrgemeinschaft.ablauf.maAntwort, fuhrpark.ablauf.maFahrzeug, kraftstoff.ablauf.maAnfrage, kraftstoff.ablauf.maBeleg, material.ablauf.ma_rueckgabe, material.ablauf.ma_selbstbedienung, material.ablauf.ma_uebernahme, unterkunft.ablauf.problemMa
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (27) : D4.verwaltung.einsatzFreigabe, D4.zeitbefund.istFreigabe, D4.zeitbefund.lohnAbrechnung, D4.zeitbefund.stundenOhnePerson, DL.abwesenheit.auNachreichen, DL.dateien.lohnExportAblegen, DL.lohn.azkEinstellungenPflegen, DL.lohn.baustelleLoeschenLohnmonatSperre, DL.lohn.bueroDatevExport, DL.lohn.bueroPersonalPflegen, DL.lohn.datevPnrPflegen, DL.lohn.einsatzbereichUmstellen, DL.lohn.feiertageListePflegen, DL.lohn.konditionenPflegen, DL.lohn.monatsgrundlagenKorrigieren, DL.lohn.sonderfaelleUmhaengen, DL.lohn.stundenAbrechnen, DL.lohn.uezUmwandeln, DL.lohn.urlaubKuerzungEntscheiden, DL.lohn.vertragVerlaufNachtragen, DL.lohnsaetze.tabellenAbgleichen, DL.netz.lohnSchrittZuteilen, DL.netz.monatsabschlussLohn, DL.netz.vorschuss, DL.statistik.lohnkostenBeimAbschluss, DL.tagesbericht.lohnSignalZuteilen, DL.verwaltung.mitarbeiterUmbenennenLohnspur
 - **Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (27) : D1.abwesenheit.auMahnung, D1.app.laufendeWoche, D1.bestaetigung.erinnerungMitteilungenAblegen, D1.bestaetigung.planUmbau, D1.bestaetigung.umbenennen, D1.bestaetigung.wochenprojektionSetzen, D1.durchfuehrung.fahrerAusfallKaskade, D1.einsatzsteuerung.mitarbeiterUmbenannt, D1.koordination.aufgabeEskalation, D1.projekte.planLvGlockeSenden, D2.projektierung.erinnerungen, D4.antraege.entfallenKaskade, D4.notifications.austrittGlocken, D4.smart.dossierAbgleich, D4.verwaltung.urlaubAntragWirkung, D4.zeitbefund.namenUmhaengen, fahrgemeinschaft.ablauf.aktualitaet, fahrgemeinschaft.ablauf.austritt, fahrgemeinschaft.ablauf.autopilot, fuhrpark.ablauf.austritt, fuhrpark.ablauf.lesen, fuhrpark.ablauf.waechter, material.ablauf.austritt, material.ablauf.fehlschlag_automatisch, material.ablauf.rueckgabe_nachsenden, unterkunft.ablauf.austritt, unterkunft.ablauf.waechter
-- **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1** (13) : D1.app.abwesenheitAbgleich, D1.app.aenderungUebertragen, D1.app.baustelleLoeschen, D1.app.demoLadenModule, D1.app.kastenAusstatten, D1.app.kastenDuplizieren, D1.app.kraftstoffWoche, D1.app.materialPlanen, D1.app.mitAutoPlanen, D1.app.schichtLoeschen, D1.app.schichtStornieren, D1.app.schichttausch, D1.koordination.leserBreiteMerken
+- **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1** (12) : D1.app.aenderungUebertragen, D1.app.baustelleLoeschen, D1.app.demoLadenModule, D1.app.kastenAusstatten, D1.app.kastenDuplizieren, D1.app.kraftstoffWoche, D1.app.materialPlanen, D1.app.mitAutoPlanen, D1.app.schichtLoeschen, D1.app.schichtStornieren, D1.app.schichttausch, D1.koordination.leserBreiteMerken
 - **Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1** (12) : D1.app.baustellenAdressen, D1.app.einsatzplanungEntfernen, D1.app.erloesZuordnen, D1.app.istZeitEntscheiden, D1.app.kostenmodell, D1.app.manuelleRechnung, D1.app.mitarbeiterUmbenennen, D1.app.nachweisVerwaltung, D1.app.rechnungManuell, D1.app.rechnungRegister, D1.app.wocheAbrechnen, D1.befehle.schichtAendern
 - **Eine Einstellung des Hauses setzt nur die Leitung: höchstens Stufe 1** (9) : D2.dokumentation.schwellen, D2.ln.korrekturGrundListe, D2.notation.barem, D2.tagesbericht.auftragAbteilung, D2.tagesbericht.fristenPflegen, D2.tagesbericht.hinweisPflegen, D2.tagesbericht.stammPflegen, D2.tagesbericht.vertretungRangPflegen, projekte.ablauf.projektModusSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1** (6) : DL.lohn.abrechnungLoeschenGlocke, DL.lohn.abwesenheitHinweise, DL.lohn.istzeitFehltHinweis, DL.lohn.klaerungUeberfaellig, DL.lohn.nachweisAusgeben, DL.statistik.lohnkostenAblegen

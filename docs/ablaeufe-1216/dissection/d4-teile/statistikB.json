@@ -1012,7 +1012,7 @@
       "1": "src/modules/statistik/logic.js:490 (offeneVorschlaege — badge, indépendant du réglage)",
       "2": "src/modules/statistik/logic.js:398 (kostenVorschlag affiché dans la file, indépendant du réglage)",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:460 (alleVorschlaegeAnnehmen : le clic humain fait office de Ja, indépendant du réglage)",
-      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — aucune donnée d'apprentissage lue"
      }
     }
@@ -1020,7 +1020,7 @@
    "endSignal": "sSet state:statistik.zuordnungen src/modules/statistik/repository.js:288 (la Rentabilität se recalcule à la lecture suivante)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],
@@ -1091,7 +1091,7 @@
       "1": "Regler ohne Wirkung — aucune détection de décision orpheline",
       "2": "Regler ohne Wirkung — aucune proposition",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:511 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
-      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
     }
@@ -1099,7 +1099,7 @@
    "endSignal": "sSet src/modules/statistik/repository.js:339 + cloche src/modules/statistik/repository.js:360",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],
@@ -1175,7 +1175,7 @@
       "1": "src/modules/statistik/components/StatistikBereich.jsx:846 (pastille « offen », indépendante du réglage)",
       "2": "src/modules/statistik/components/StatistikBereich.jsx:791 (période proposée pré-remplie)",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:785 (uebernehmen : clic humain, indépendant du réglage)",
-      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
     }
@@ -1183,7 +1183,7 @@
    "endSignal": "écriture state:finanzen.regZeit par l'écran src/modules/statistik/components/StatistikBereich.jsx:794 après le oui de la porte (Verlauf src/modules/statistik/repository.js:489)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],
@@ -1287,7 +1287,7 @@
       "1": "src/modules/statistik/wirtschaft.js:154 (doppelVerdacht rend le soupçon à l'écran Wirtschaft, indépendant du réglage)",
       "2": "Regler ohne Wirkung — aucune proposition de suppression",
       "3": "src/modules/statistik/components/StatistikBereich.jsx:1554 (loeschen : clic humain avec motif)",
-      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
     }
@@ -1295,7 +1295,7 @@
    "endSignal": "sSet state:statistik src/modules/statistik/repository.js:671 / src/modules/statistik/repository.js:707 / src/modules/statistik/repository.js:754",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],
@@ -1379,7 +1379,7 @@
    "endSignal": "sSet state:statistik.einstellungen src/modules/statistik/repository.js:211 / src/modules/statistik/repository.js:249",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],
@@ -1450,7 +1450,7 @@
       "1": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (« unvollständig », indépendant du réglage)",
       "2": "src/modules/statistik/components/DatevEinstellungen.jsx:36 (bouton de proposition SKR)",
       "3": "src/modules/statistik/components/DatevEinstellungen.jsx:40 (clic humain)",
-      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:62) n'agit pas ici",
+      "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
     }
@@ -1458,7 +1458,7 @@
    "endSignal": "sSet state:statistik.einstellungen.datev src/modules/statistik/repository.js:1008",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine geld)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze : geld plafonné à 3 hors clé)"
     ],

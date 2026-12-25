@@ -10,7 +10,7 @@ describe("Lohn (automatisch) am Handy: der Monat kommt früher", () => {
     expect(block).toMatch(/\.lohn-pruef \.psp-geste \{ display: flex; flex-wrap: wrap/);
     expect(block).toMatch(/\.psp-geste button \{[^}]*white-space: normal/);
   });
-  it("« Kommt wieder » rollt erst nach dreißig Zeilen (3b85240c2e7), darunter bleibt die Liste ganz", () => {
+  it("« Kommt wieder » rollt erst über dreißig Zeilen (25.12 : wie am 17.12.), darunter bleibt die Liste ganz", () => {
     expect(block).toMatch(/\.pa-gedaechtnis > \.kf-liste:has\(> :nth-child\(31\)\) \{ max-height: 12rem; \}/);
   });
   it("nichts wird versteckt, nur das Handy ist betroffen", () => {

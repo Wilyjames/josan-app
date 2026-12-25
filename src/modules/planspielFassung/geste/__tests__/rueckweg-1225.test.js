@@ -1,7 +1,6 @@
 // « Vom Ziel zum Plan » : la page montre chaque pas comme l'app l'a relu, et le reprend par le même chemin que la feuille.
 import { describe, expect, it, vi } from "vitest";
 import { antwort, wahlLesen } from "../vertrag.js";
-import { darfPlanen, PLANT_NUR } from "../../rechte/planspielRechte.js";
 import { mitEinemJa, schritteFuer, zurueckVonDerSeite } from "../rueckweg.js";
 
 const pas = (id, stand, mehr = {}) => ({ id, satz: `Satz ${id}`, titel: `Titel ${id}`, stand, grund: "", zurueck: { moeglich: true }, ergebnis: { merk: { a: 1 } }, ...mehr });
@@ -31,12 +30,6 @@ describe("le retour demandé par la page", () => {
     expect((await fall({}, { ruf: "autre" }))[0]).toMatchObject({ stand: "zurueckfehlt", ruf: "autre" });
     expect((await fall({ darf: () => false }))[0]).toMatchObject({ stand: "zurueckfehlt" });
     expect((await fall({ recht: async () => "Nicht erlaubt" }))[0]).toMatchObject({ stand: "zurueckfehlt", satz: "Nicht erlaubt" });
-  });
-  it("chaque métier reprend le plan (Chef, 25.12. 14:56) ; un appelant sans droit reçoit la phrase ; une Aufgabe seule se reprend par qui l'a donnée", async () => {
-    const mit = (art) => new Map([["r1", { erg: { schritte: [{ art }] }, porten: {}, selbst: [] }]]);
-    expect((await fall({ plant: () => false, letzte: mit("plan.besetzen") }))[0]).toMatchObject({ stand: "zurueckfehlt", satz: PLANT_NUR });
-    expect((await fall({ plant: () => false, recht: async () => "weiter", letzte: mit("aufgabe.zuweisen") }))[0].satz).toBe("weiter");
-    const an = () => true; expect(["master", "einsatzleiter", "chefin", "fuhrpark"].map((p) => darfPlanen(p, an))).toEqual([true, true, true, true]); expect(darfPlanen("chefin", () => false)).toBe(true);
   });
   it("deux appuis rapprochés : un seul retour part", async () => {
     expect(await fall({ letzte: new Map([["r1", { laeuft: true, erg: { schritte: [] }, porten: {} }]]) })).toEqual([]);

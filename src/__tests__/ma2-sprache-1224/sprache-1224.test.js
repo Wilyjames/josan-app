@@ -25,7 +25,7 @@ const AUCH = { "caddy an anna musterfrau ab montag": "g:fz_ab", "anna braucht ab
 const A4_KRAFT = new Set(["was haben wir diese woche vertankt", "wer verbraucht am meisten sprit", "was ham wir für diesel ausgegeben", "wer verbraucht den meisten sprit", "wie viel ham wir letzten monat für sprit ausgegeben", "Diesel wird ja immer teurer, was kostet uns das dieses Jahr bisher", "hat da einer zweimal am selben tag getankt oder sonst was verdächtiges"]);
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
   for (const [n, J] of Object.entries({ A, B, C, D })) for (const p of Object.keys(J)) it(`${n} · ${p} · ${J[p].length}`, () => {
-    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s] || (x === "unterwegs" && A4_KRAFT.has(s))); }).map(([s]) => s);
+    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel.map((x) => (x === "g:fz_ab" ? "g:fahrzeug" : x));   /* Zug 53 : « ab Montag » hat seine eigene Karte, dieselbe Zuteilung */ return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s] || (x === "unterwegs" && A4_KRAFT.has(s))); }).map(([s]) => s);
     expect(falsch).toEqual([]);
   });
 });

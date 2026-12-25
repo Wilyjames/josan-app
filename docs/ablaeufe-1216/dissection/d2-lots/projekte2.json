@@ -3272,7 +3272,7 @@
     "projekte.checklistePunktAbzeichnen",
     "ln.lnwAkteAnlegen"
    ],
-   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-65) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch"
+   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-67) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch"
   },
   {
    "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (bereich « konformitaet »)",
