@@ -9,6 +9,7 @@
   - Deux personnes conviennent : la personne choisit. Aucune : une phrase, aucun fil créé.
   - « Auftrag an Wily » : une ligne, puis la fenêtre de Wily s'ouvre au-dessus de la ville avec la question ; Wily demande le Ja comme toujours.
   - Sans fenêtre Wily pour ce profil, le bouton n’est pas montré. Au téléphone, « Zurück » ferme le volet, la ville reste.
+- **AN, les boutons de la ville** (page `seite/team-stadt.js`, drapeau `ZUSATZ.team1225`) : « Chat » dans une maison, « Im Team besprechen » sur un problème, « Chat öffnen » sur une lettre de la ville. Un problème concerne les services dans les maisons desquels il se trouve.
 - **AN, un problème a sa conversation** : une vraie Gruppe du Team, avec les comptes des services concernés, créée au premier « ouvrir ». Après le Ja, la phrase du résultat s'y écrit au nom de la personne ; après « Rückgängig », cela aussi. Sans conversation ouverte, rien n'est créé.
 
 **Migrations** : `20261224022600_zwilling_team_zeichen_1225.sql`, `20261224022700_zwilling_gespraech_1225.sql` (inverses dans `supabase/rollback`). **Droits** : aucun changé. Une conversation de problème peut être ouverte par tout service concerné, même sans le droit de créer des Gruppen librement.

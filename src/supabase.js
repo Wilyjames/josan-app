@@ -1,6 +1,6 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js"; import { pontFruehRpc } from "./lib/vernetzung/pontHoerer.js"; import { netzOderWeiter } from "./lib/netzOderWeiter.js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js"; import { fehlerZaehlerFetch, fehlerZaehlerSenderSetzen, fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js"; import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);   /* N1 (13.12) : la liste blanche des messages de refus (sans elle, aucun message) */   // EXT-33 S03 · 29.10 Kollisions-Spur
+import { createClient } from "@supabase/supabase-js"; import { LIVE_SPUR, liveSpurAnlegen } from "./lib/liveSpur1225.js"; import { pontFruehRpc } from "./lib/vernetzung/pontHoerer.js"; import { netzOderWeiter } from "./lib/netzOderWeiter.js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js"; import { fehlerZaehlerFetch, fehlerZaehlerSenderSetzen, fehlerWortschatzSetzen } from "./lib/fehlerZaehler.js"; import { FEHLER_WORTSCHATZ } from "./lib/fehlerWortschatz.js"; fehlerWortschatzSetzen(FEHLER_WORTSCHATZ);   /* N1 (13.12) : la liste blanche des messages de refus (sans elle, aucun message) */   // EXT-33 S03 · 29.10 Kollisions-Spur
 import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
@@ -578,7 +578,7 @@ const SUPABASE_SPEICHER = {
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
  *  le vrai aller-retour, un appelant qui compare les deux magasins). */
-export const supabaseSpeicher = SUPABASE_SPEICHER; import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") }); import("./modules/v2/anschluss/vertretungSicht1219.js").catch(() => null);   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
+export const supabaseSpeicher = SUPABASE_SPEICHER; /* LIVE 25.12.2026 : les gestes sans ligne au Verlauf en reçoivent une, sous sa clé */ liveSpurAnlegen(supabase, { an: () => !!readFromKarteFn && (readFromKarteFn() || {})[LIVE_SPUR] === "an" }); import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") }); import("./modules/v2/anschluss/vertretungSicht1219.js").catch(() => null);   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
 // La garde du n°99 : la place est prise, on n'y touche pas.
 if (!window.storage) window.storage = SUPABASE_SPEICHER;
 else if (window.storage !== SUPABASE_SPEICHER) {

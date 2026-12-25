@@ -1,0 +1,37 @@
+// « WILY DAMIT BEAUFTRAGEN » — DER WEG VOM CHAT ZUM FENSTER « WILY » (Lade.jsx). Nur im Speicher ; das Fenster meldet sich, solange es da ist (JosanTiroir.jsx) : ohne Fenster (Profil ohne Wily) gibt es den Eintrag im Chat nicht.
+import { ausChatAn } from "./schalter.js";
+let frage = null, nr = 0, da = 0; const hoerer = new Set(), ruf = () => { for (const f of [...hoerer]) f(); };
+export const chatFrage = () => frage;
+export const chatFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
+/** Das Fenster gibt es, und es hat ein Feld ; rend le geste qui dit qu'il n'est plus là. */
+export function chatFensterMelden() { let hier = true; da += 1; return () => { if (!hier) return; hier = false; da -= 1; if (!da) chatFrageWeg(); }; }
+export const chatFensterDa = () => da > 0 && ausChatAn();
+/** @param q { text, von, am, mein, vorher, chat: Name des Chats, senden: async (text) => boolean | null (hier darf man nicht schreiben) } */
+export function chatFrageStellen(q) { if (!chatFensterDa() || !q || !String(q.text || "").trim()) return false; frage = { ...q, t: (nr += 1) }; ruf(); return true; }
+export function chatFrageWeg() { if (!frage) return; frage = null; ruf(); }
+
+/** Welche Nachricht das kann : eine empfangene, mit Text ; kein Ton, keine Umfrage, kein Termin, nichts Zurückgezogenes. */
+export const kannWily = (m, mein) => chatFensterDa() && !mein && !!m && !m.zurueckgezogen && !m.poll && !m.event && m.art !== "audio" && String(m.text || m.titel || "").trim().length > 2;
+
+const ZEILEN = 4;
+const GEHEIM = /lohn|gehalt|€|\beuro\b|stundensatz|vorschuss|pfändung|krank|attest|\bau\b|diagnos|arzt|schwanger|abmahn|kündig/iu;
+/** Lesen Mitarbeiter mit (`q.mitarbeiter` : der Name des einen, "" bei allen), bleibt draußen, was eine andere Person nennt. Ohne die Namen der Personen ist nichts sicher. */
+function fremde(q) {
+  if (typeof q.mitarbeiter !== "string") return () => false; const p = Array.isArray(q.personen) ? q.personen : []; if (!p.length) return () => true;
+  const teile = (n) => String(n).split(/\s+/u).filter((x) => x.length > 2).map((x) => x.toLowerCase()), selbst = new Set(teile(q.mitarbeiter)), andere = new Set(p.flatMap(teile).filter((x) => !selbst.has(x)));
+  return (t) => (String(t).toLowerCase().match(/[\p{L}-]+/gu) || []).some((x) => andere.has(x));
+}
+/**
+ * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
+ * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.
+ */
+export function ergebnisText(q, letzte) {
+  if (!q || !letzte) return null; const kurz = String(q.text).replace(/\s+/gu, " ").trim(), zitat = kurz.length > 90 ? `${kurz.slice(0, 88).replace(/\s+\S*$/u, "")} …` : kurz;
+  if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
+  if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
+  const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
+  const fremd = fremde(q); if (fremd(letzte.text)) return { fremd: true };
+  const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
+  const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
+  return { text: [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n") };
+}

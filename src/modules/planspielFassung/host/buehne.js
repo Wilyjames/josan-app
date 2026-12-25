@@ -22,6 +22,7 @@ import { wegeSeite } from '../direkt/teile/wege.js'
 import { ruheAn } from '../direkt/ruheSchalter.js'
 import { dossierAn } from '../direkt/dossierSchalter.js'
 import { filmStromNeu } from './filmStrom.js'
+import { teamStadtAn } from "../team/schalter.js";
 import { filmAn } from '../direkt/filmSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
@@ -44,7 +45,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
   // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
-  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true, dossier1225: true, zeitfilm1225: true }; if (!ruheAn()) delete d3.ruhe; if (!dossierAn()) delete d3.dossier1225; if (!filmAn()) delete d3.zeitfilm1225; return d3 }
+  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true, dossier1225: true, zeitfilm1225: true, team1225: true }; if (!teamStadtAn()) delete d3.team1225; if (!ruheAn()) delete d3.ruhe; if (!dossierAn()) delete d3.dossier1225; if (!filmAn()) delete d3.zeitfilm1225; return d3 }
   // ZWILLING-SMART-4 24.12 (clé zwilling:ein_gedaechtnis_1224) : « n Sachen gelernt » pour la page (ZUSATZ.gelerntEins) ; le nombre d'aujourd'hui, jamais celui d'une lecture gardée ; null : pas de champ
   const mitGelernt = (d3) => { const x = { ...d3 }; delete x.gelerntEins; const g = (() => { try { return typeof gelernt === 'function' ? gelernt() : null } catch { return null } })(); return g && g.an === true && Number.isInteger(g.n) ? { ...x, gelerntEins: { an: true, n: g.n } } : x }
   /** K7 24.12 : le nombre arrive souvent APRÈS la ville. La même lecture avec le nombre d'aujourd'hui ; rien à changer : le même objet, la page ne reçoit rien. */
@@ -58,7 +59,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
   // JUMEAU-1 25.12 : chaque geste neuf du journal joue dans la ville (clé zwilling:zeitfilm_1225, lue à chaque tour)
-  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, speicher: typeof window === 'undefined' ? null : window.storage, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
+  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')

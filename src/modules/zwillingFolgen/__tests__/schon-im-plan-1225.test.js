@@ -15,7 +15,7 @@ it("sein Nachweis gilt in der Nachtschicht nicht, im Plan steht er trotzdem : vo
   for (const frei of [["p6", "p7"], ["p7"]]) { const st = welt("SAKRA", frei, "p7"); st.sd.mitarbeiter = st.sd.mitarbeiter.map((m) => (m.id === "p7" ? { ...m, gesperrteFunktionen: ["100"] } : m));
   for (const mehrere of [true, false]) { const x = (await ersatzWege([{ id: "schicht:2026-12-21:3-0", name: "Ost", tag: MO }], { standVon: () => st, jetzt: JETZT, absagen: async () => ({}), mehrere })).je["schicht:2026-12-21:3-0"]; expect([...new Set(x.wege.flatMap((w) => w.namen))]).toEqual(frei.includes("p6") ? ["Person p6"] : []); } }
 });
-it("alle sind da, nur das Fahrzeug des Teams fällt aus : hier fehlt niemand, und das Fahrzeug steht dabei", async () => {
+it("alle sind da, nur das Fahrzeug des Teams fällt aus : hier fehlt niemand, und das Fahrzeug bleibt zu klären", async () => {
   const F = voll().fuhrpark, st = voll({ fuhrpark: { ...F, fahrzeuge: F.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: "werkstatt" } : f)) } });
   expect((await ersatzWege([{ id: "schicht:2026-12-21:1-2", name: "Süd", tag: MI }], { standVon: () => st, jetzt: JETZT, absagen: async () => ({}) })).je["schicht:2026-12-21:1-2"]).toMatchObject({ wege: [], grund: NUR_MITTEL });
 });
