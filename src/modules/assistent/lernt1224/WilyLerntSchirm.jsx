@@ -25,7 +25,6 @@ export default function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe
   const saetze = useMemo(() => [...new Set(SMART_KATALOG.map((e) => e.satz))].sort((a, b) => a.localeCompare(b, "de")), []);
   if (!aktiv) return null;
   const auf = (liste || []).filter((e) => e.stand === "offen"), da = (liste || []).filter((e) => e.stand === "gelernt"), sag = (kern, text) => setMeldung((m) => ({ ...m, [kern]: text })), zeigt = alle ? auf : auf.slice(0, 10);
-  if (liste && !auf.length && !da.length) return null;   // nichts offen, nichts gelernt : keine leere Karte (ordre du Chef, 25.12.2026)
   const merken = async (e, roh) => {
     const ziel = ausLesbar(roh); if (!ziel) return sag(e.kern, "Bitte einen ganzen Satz."); if (lernKern(ziel) === e.kern) return sag(e.kern, GRUND.gleich); if (!zielPasst(e.satz, ziel)) return sag(e.kern, GRUND.platz);
     sag(e.kern, "Wily prüft …"); let gut; try { const sd = (welt && welt.data && welt.data.stammdaten) || {}, p = ((sd.mitarbeiter || [])[0] || {}).name; gut = await versteht(beispielSatz(ziel, p ? { person: p } : {}), { drole, welt }); } catch { gut = false; }

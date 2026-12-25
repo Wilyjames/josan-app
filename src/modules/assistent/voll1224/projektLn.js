@@ -60,7 +60,7 @@ export function lnTueren() {
       for (const p of posten) {
         const buero = p.buero ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: projekte.find((x) => x && String(x.id) === String(p.buero)), jahr: lnNummerJahr(p.entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {};
         const r = await a.nachfuehren({ ...p.entwurf, baustellen: p.baustellen, von: wer, grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", nurGeburt: true, ...buero });
-        if (r && r.refus) { weg.push(p.name); grund = txt(r.refus.grund || r.refus.text); } else if (r && r.art === "angelegt") neu.push({ id: r.dokument.id, version: r.dokument.version || 1 }); else schon.push(p.name);
+        if (r && r.refus) { weg.push(p.name); grund = txt(r.refus.grund || r.refus.text); } else if (r && r.art === "angelegt") neu.push({ id: r.dokument.id, version: r.dokument.version || 1, am: txt(r.dokument.erstelltAm) }); else schon.push(p.name);
       }
       if (weg.length) return { ...nein("nicht_gespeichert", `Nicht vorbereitet: ${weg.join(", ")}. ${grund || ""}`.trim()), neu, teil: neu.length > 0 };
       return { ok: true, neu, hinweis: schon.length ? `Lag schon bereit: ${kurz(schon)}` : null };

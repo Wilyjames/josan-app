@@ -21,6 +21,7 @@ describe("fehltKnopf1225", () => {
   it("Arbeitszeit aus dem Plan, Urlaub im genannten Monat, Wert vor dem Grund", () => {
     const b = karte("Von wann bis wann hast du gearbeitet?", [["Schicht", "25.12.2026 · 07:00–15:00 · Musterstadt Gbf"]]);
     expect(kandidaten("uhrzeit", "heute acht stunden gearbeitet", b, { jetzt })[0][1][0]).toBe("Melde meine Ist-Zeiten für 25.12.2026: 07:00 bis 15:00");
+    expect(kandidaten("uhrzeit", "Melde meine Ist-Zeiten für gestern", b, { jetzt }).map((x) => x[0])).toEqual(["07:00 bis 15:00 (wie im Plan)", "07:00 bis 15:30", "07:00 bis 16:00"]);   // MA-3 25.12 : ist die Planzeit schon gemeldet, bleibt eine Wahl
     expect(kandidaten("zeitraum", "Ich möchte Urlaub im Januar", karte("x"), { jetzt })[0]).toEqual(["04.01. bis 08.01.", ["Ich möchte Urlaub im Januar vom 04.01.2027 bis 08.01.2027", "Ich möchte Urlaub vom 04.01.2027 bis 08.01.2027"]]);
     expect(kandidaten("tag", "Nimm Enno aus dem Plan: krank", karte("x"), { jetzt })[1][1][0]).toBe("Nimm Enno aus dem Plan morgen: krank");
   });
