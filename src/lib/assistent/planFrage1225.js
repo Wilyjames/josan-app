@@ -172,6 +172,8 @@ export function planFrage(satz, { orte = [], personen = [], jetzt = new Date() }
   if (wer) { if (keiner || / noch nie | nie /u.test(t)) return null; if (max) return !std && (zeiten.length || basis.ort) ? R("werMax", { wenig: max === "wenig", einheit: hat(LANG) ? "stunden" : "schichten" }) : null; return zeiten.length && arbeit && (nacht || basis.funktion || basis.tagsueber || !nurTag) && !basis.person ? R("wer") : null; }
   if (wieViele) return zeiten.length && arbeit && !(basis.person && einheit !== "tage") && !(einheit === "stunden" && !nurTag && !nacht) ? R("anzahl") : null;
   if (/ welche schichten /u.test(t) && nacht && zeiten.length) return R("wer");
+  // ohne Fragewort : « Hat Max gestern gearbeitet » fragt, « Max hat gestern gearbeitet wie geplant » meldet (der Teamleiter bestätigt so die Stunden)
+  if (!/\?/u.test(satz) && !/^\s*(?:und |aber |also |na |sag mal )?(?:ob|hat|hatte|haben|habt|hast|ist|isch|sind|war|waren|wird|werden|gibt|gibts|arbeitet|arbeiten|schafft|schaffen|läuft|kommt|kommen|steht|stehen|fährt|muss|müssen|soll|geht|gab|gabs)(?=[\s'’])/iu.test(ohneGerede(satz)) && (zurueck || / (?:hat|haben|war|waren|ist|sind|gemacht|gearbeitet) /u.test(` ${String(satz).toLowerCase()} `))) return null;
   if (basis.person && zeiten.length === 1 && arbeit && !max) return R("obPerson");
   if (!basis.person && nurTag && (arbeit || hat(/^baustelle$/u)) && !max && !wer && !/ (?:was|wie|welche[rnms]?|warum|wieso) /u.test(t)) return R("obTag");
   return null;

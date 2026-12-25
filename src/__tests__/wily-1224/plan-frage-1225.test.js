@@ -60,3 +60,8 @@ it("was COORD dazu will : wer fehlt wo, um diese Uhrzeit, die nächsten drei Tag
     "Montag, 28.12.2026 auf Musterstadt Gbf: 1 Fahrzeug, Bus 6 (XX-UE 105).",
     "Die nächsten 2 Wochen, 25.12.2026 bis 07.01.2027: 2 Personen, Cleo Musterfeld und Enno Sandmark.",
   ]); });
+it("ein Bericht ist keine Frage : der Teamleiter bestätigt die Stunden", () => {
+  const w = { orte: ["Musterstadt Gbf"], personen: NAMEN, jetzt };
+  for (const s of ["enno hat gestern gearbeitet", "die schicht gestern in musterstadt haben wir gemacht", "enno gestern gearbeitet"]) expect(planFrage(s, w), s).toBeNull();
+  for (const s of ["hat enno gestern gearbeitet", "Enno hat gestern gearbeitet?"]) expect(planFrage(s, w), s).toMatchObject({ was: "obPerson" });
+});
