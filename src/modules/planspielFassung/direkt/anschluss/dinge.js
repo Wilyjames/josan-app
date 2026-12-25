@@ -8,6 +8,7 @@ import { BELEGE_NAME, BELEGE_QUELLE, belegeDazu } from './belege.js'
 import { IN_DER_APP, L, NICHT_FREI, O, abstand, berlinAus, isoTag, klein, link, mehr, namen, plus, tt, txt } from './hilfe.js'
 import { WOCHE_NAME, WOCHE_QUELLE, bilanzDing, gruppeDinge, josanDing } from './woche.js'
 import { schichtenZumPlan } from '../../../projektierung/wochenplan.js'
+import { planBedarf } from '../../../projektierung/planBedarf1225.js'
 
 export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', geoeffnet: 'Plan geöffnet', ...BELEGE_NAME, ...WOCHE_NAME })
 export { NICHT_FREI, IN_DER_APP }
@@ -63,6 +64,16 @@ function vorOrt(e, S, nameVon, dazu) {
 }
 
 const PLAN_STAND = { entwurf: 'Entwurf', zur_pruefung: 'wartet auf die Prüfung', geprueft: 'geprüft', exportiert: 'geprüft und ausgegeben' }
+/** Was der Plan an Material verlangt und noch in keiner Schicht steht (FONCTIONS-1, 25.12.) ; seine Knöpfe : lib/zwilling/loesen/u-planbedarf.js. Steht es im Wochenplan, führt die Material-Verfolgung es weiter, Artikel für Artikel. */
+function planMaterial(e, p, nr, stell) {
+  if (!p.bedarf || !e.lager) return
+  let b; try { b = planBedarf({ eintrag: p, weeks: e.weeks, lager: e.lager, heute: e.heute }) } catch { return }   // nicht zu rechnen: Es wird nichts behauptet
+  if (!b || !b.offen.length) return
+  const n = b.offen.length, erster = b.schichten.map((s) => s.datum).filter(Boolean).sort()[0]
+  stell([['material', 'bedarf']], ding({ id: `planbedarf:${txt(p.id)}`, art: 'material', name: `Material laut Sicherungsplan ${nr}`, unter: b.orte.join(', '), kurz: `${n} offen`, zustand: 'offen', verantwortlich: 'Material', frist: erster ? tt(erster) : null,
+    grund: n === 1 ? `Es fehlt im Wochenplan: ${b.offen[0]}.` : `Es fehlen im Wochenplan: ${namen(b.offen)}.`, links: b.schichten.map((s) => { const w = berlinAus(e.weeks[s.wi].monday); return w ? `schicht:${w.tag}:${s.bi}-${s.tag}` : '' }).filter(Boolean), gesten: oeffnen('Sicherungsplan öffnen', 'projektierung'),
+    fuenf: { geplant: `Der Sicherungsplan ${nr} verlangt ${mehr(L(p.bedarf.p).length, 'Artikel', 'Artikel')}.`, getan: `${mehr(L(p.bedarf.p).length - n > 0 ? L(p.bedarf.p).length - n : 0, 'Artikel steht', 'Artikel stehen')} schon im Wochenplan.`, beweise: '', fehlt: `${n} Artikel in ${mehr(b.schichten.length, 'Schicht', 'Schichten')}.` } }))
+}
 function sicherungsplaene(e, S, dazu, stell) {
   for (const p of L(e.plaene)) {
     if (!p || p.beispiel || !txt(p.id)) continue
@@ -70,7 +81,7 @@ function sicherungsplaene(e, S, dazu, stell) {
     const satz = `Sicherungsplan ${nr}${txt(p.strecke) ? `, Strecke ${txt(p.strecke)}` : ''}, ${bis ? `${vorbei ? 'galt' : 'gilt'} bis ${tt(bis)}${um ? `, ${um} Uhr` : ''}` : 'Geltung nicht eingetragen'}`
     let treffer; try { treffer = p.nummer ? schichtenZumPlan(e.weeks, { nummer: p.nummer }).schichten.map((x) => { const w = berlinAus(e.weeks[x.wi].monday); return S.find((s) => w && s.montag === w.tag && s.bi === x.bi && s.d === x.tag) }).filter(Boolean) : [] } catch { treffer = [] }
     for (const s of treffer) dazu(s.id, { k: 'sipla_stand', text: `${satz}, ${stand}.${(von && s.tag < von) || (bis && s.tag > bis) ? ' Diese Schicht liegt außerhalb der Geltung.' : ''}`, ziel: link('projektierung') })
-    const offen = !fertig && !vorbei
+    planMaterial(e, p, nr, stell); const offen = !fertig && !vorbei
     stell([['projekte', vorbei ? 'fertig' : fertig ? 'laeuft' : 'aufsetzen'], ['einsatzleitung', 'bereitstellung']], ding({ id: `sicherungsplan:${txt(p.id)}`, art: 'dokument', name: `Sicherungsplan ${nr}`, unter: [txt(p.betriebsstelle), txt(p.strecke) && `Strecke ${txt(p.strecke)}`].filter(Boolean).join(' · '), kurz: stand, zustand: offen ? 'offen' : 'ok',
       grund: offen ? (p.zustand === 'zur_pruefung' ? 'Die Prüfung fehlt.' : 'Der Plan ist noch nicht geprüft.') : null, verantwortlich: offen ? txt(p.zustand === 'zur_pruefung' ? p.pruefer : p.planer) || 'Nicht eingetragen' : null, frist: offen && von ? tt(von) : null, links: treffer.map((s) => s.id),
       bedingungen: [{ id: 'geltung', name: bis ? `Gilt ${von ? `ab ${tt(von)}${txt(g.vonZeit) ? `, ${txt(g.vonZeit)} Uhr, ` : ' '}` : ''}bis ${tt(bis)}${um ? `, ${um} Uhr` : ''}` : 'Geltung nicht eingetragen', zustand: bis ? 'ok' : 'offen' }, { id: 'geprueft', name: 'Geprüft', zustand: fertig ? 'ok' : 'offen' }],

@@ -131,7 +131,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
     // qui est déjà promis au premier passage n'est pas promis une deuxième fois
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await sauber({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
-  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
+  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
   return { je, weeks: stand.weeks };
 }
 /** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */

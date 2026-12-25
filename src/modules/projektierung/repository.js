@@ -72,6 +72,7 @@
 //
 //  Banc : src/modules/projektierung/__tests__/repository.test.js
 // ============================================================
+import { bedarfKurz, bedarfOffen, planBedarfAn } from "./planBedarf1225.js";
 import { sGet, sSet, sGetPraefix, frischGelesen, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -181,23 +182,31 @@ const kopfZeit = (z) => (istObjekt(z) && z.datum ? { datum: z.datum, uhrzeit: z.
  *  validité (`geltung` : { von, bis, vonZeit, bisZeit } en ISO, ou `null`) pour
  *  le tableau de bord et la puce de Schicht, et `beispiel` pour un cas d'école.
  *  Un Kopf illisible ne casse pas la liste : la ligne sort sans validité. */
-const eintragVon = (h) => {
+const eintragVon = (h, haus = null) => {
   const d = h.dossier;
   const kopf = istObjekt(d.modell) && istObjekt(d.modell.kopf) ? d.modell.kopf : {};
   const sicher = (lesen, sonst) => { try { return lesen(); } catch { return sonst; } };
   const angaben = sicher(() => kopfAngaben(d), {});
-  const g = sicher(() => geltung(kopf), null);
+  const g = sicher(() => geltung(kopf), null), bedarf = haus ? sicher(() => bedarfKurz(d, haus), null) : null;
   return {
     id: d.id, nummer: d.nummer, zustand: d.zustand, version: d.version,
     angelegt: d.angelegt, geaendert: d.geaendert,
     planer: person(d.planer), pruefer: person(d.pruefer),
     revision: h.revision, gespeichert: h.gespeichert,
     ...angaben, geltung: g, inKraft: kopfZeit(kopf.inKraft), ausserKraft: kopfZeit(kopf.ausserKraft),
-    ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}),
+    ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}), ...(haus ? { bedarf } : {}),   // der Materialbedarf für den Digitalen Zwilling (planBedarf1225.js) ; null : gerechnet, nichts zu melden
     ...(istObjekt(d.pruefPerson) && typeof d.pruefPerson.konto === "string" ? { pruefPerson: { konto: d.pruefPerson.konto } } : {}),   // F3 C19 : l'adresse de la cloche « pruefung » (jamais un nom)
   };
 };
 
+/** Die Regeln des Hauses für den Materialbedarf ; `null` : Schalter aus, dann rechnet niemand. */
+const hausFuerBedarf = async () => { if (!planBedarfAn()) return null; try { const { wert } = await lesen(PROJEKTIERUNG_REGELWERK_KEY); return istRegelwerk(wert) ? wert.werte : {}; } catch { return {}; } };
+/** Zeilen von vor dem 25.12. tragen noch keinen Bedarf : Für die Pläne, die der Wochenplan ab heute nennt, wird er aus dem Dossier gerechnet. Nur gelesen, nichts geschrieben ; ein nicht gelesenes Dossier bleibt, wie es ist. */
+export async function bedarfNachlesen(eintraege, { weeks, heute }) {
+  const offen = bedarfOffen(eintraege, { weeks, heute }); if (!offen.length) return eintraege; const haus = await hausFuerBedarf(); if (!haus) return eintraege;
+  const je = new Map(await Promise.all(offen.map(async (e) => { try { const { wert } = await lesen(dossierKey(e.id)); return [e.id, istHuelle(wert, e.id) ? eintragVon(wert, haus).bedarf : undefined]; } catch { return [e.id, undefined]; } })));
+  return eintraege.map((e) => (e && je.get(e.id) !== undefined ? { ...e, bedarf: je.get(e.id) } : e));
+}
 const istEintrag = (e) => istObjekt(e) && dossierIdGueltig(e.id);
 const indexAus = (wert) => (Array.isArray(wert) ? wert.filter(istEintrag) : []);
 const sortiert = (eintraege) => [...eintraege].sort((a, b) => {
@@ -341,7 +350,7 @@ const roh = {
     }
 
     const eintraege = indexAus(index.wert);
-    const eintrag = eintragVon(huelle);
+    const eintrag = eintragVon(huelle, await hausFuerBedarf());
     const eintragAlt = eintraege.find((e) => e.id === id) || null;
     const indexStimmt = eintragAlt != null && JSON.stringify(eintragAlt) === JSON.stringify(eintrag);
     if (gleicherInhalt && indexStimmt) return { dossier: kopie(huelle.dossier), stand: standVon(huelle), eintrag, unveraendert: true };
@@ -406,9 +415,9 @@ const roh = {
     if (!index.frisch) return { fehler: F.NICHT_FRISCH };
     const { zeilen, abgeschnitten } = await sGetPraefix(PROJEKTIERUNG_DOSSIER_PRAEFIX);
     if (abgeschnitten) return { fehler: F.FAMILIE_ABGESCHNITTEN };
-    const neu = sortiert(zeilen
+    const haus = await hausFuerBedarf(), neu = sortiert(zeilen
       .filter((z) => istHuelle(z.wert, z.key.slice(PROJEKTIERUNG_DOSSIER_PRAEFIX.length)))
-      .map((z) => eintragVon(z.wert)));
+      .map((z) => eintragVon(z.wert, haus)));
     const alt = sortiert(indexAus(index.wert));
     if (JSON.stringify(alt) === JSON.stringify(neu)) return { eintraege: neu, unveraendert: true };
     await sSet(PROJEKTIERUNG_INDEX_KEY, neu);
