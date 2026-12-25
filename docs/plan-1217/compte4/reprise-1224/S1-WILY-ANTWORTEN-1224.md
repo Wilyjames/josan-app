@@ -54,3 +54,9 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - Rejouer les 1339 phrases connues dans l'app montée sur ce sha.
 - Dernière augmentation de salaire avec sa date : pas encore lue.
 - Ordres dits comme des questions : S2.
+
+## 25.12., réunion des lots de langue (c4/wily-eins-1225)
+- Réunis : S2, MA-1, MA-3, Z3, A6, Z0, A1, Z2, zug45. Reste à réunir : S5 ed430faa833.
+- Mesure sur 590 phrases avant et après chaque réunion. Défaut trouvé : des questions prises pour des ordres. Réparé dans auftragOffen1224.js, avec des essais.
+- Vitesse : 19 ms par phrase au banc, comme avant la réunion (20 ms).
+- Qui fait quoi : S5 a les phrases encore ouvertes du passage 3 et les cartes dangereuses encore fausses ; les tournures vont dans satzbuch1225.js, les synonymes dans woerterbuch1224.js, les sons dans mundart1225.js (MA-1).
