@@ -1,0 +1,85 @@
+# Knöpfe rund um den Leistungsnachweis (lnSchalten1225.js) : LN-Zeitraum, Absender, Testmail, noch einmal senden.
+== ln_zeitraum | lnb | LN-Zeitraum
+stell den ln-zeitraum in musterstadt gbf auf 14 tage || Musterstadt Gbf;je 2 Wochen
+ln zeitraum musterstadt auf monat || Musterstadt Gbf;je Monat
+für testdorf bü bitte einen ln je woche || Testdorf BÜ;je Woche
+in musterstadt gbf machen wir die leistungsnachweise immer monatlich || Musterstadt Gbf;je Monat
+testdorf bü leistungsnachweise 14-tägig || Testdorf BÜ;je 2 Wochen
+leistungsnachweis zeitraum für testdorf bü alle 2 wochen || Testdorf BÜ;je 2 Wochen
+ln in probeheim strecke pro tag || Probeheim Strecke;je Tag
+jeden tag ein ln in probeheim strecke || Probeheim Strecke;je Tag
+ln-zeitraum musterstadt gbf wieder auf standard || Musterstadt Gbf;Standard
+ln-zeitraum testdorf bü ganze baustelle || Testdorf BÜ;ganze Baustelle
+der kunde will in testdorf bü nur einen leistungsnachweis pro monat || Testdorf BÜ;je Monat
+stell den ln-zeitraum für musterstadt gbf vom 01.12.2026 bis 15.12.2026 || 01.12.2026 bis 15.12.2026
+ln-zeitraum musterstadt gbf alle zwei monate || je 2 Monate
+änder den ln zeitraum von testdorf bü auf wöchentlich || Testdorf BÜ;je Woche
+mach den zeitraum vom leistungsnachweis in testdorf bü monatlich || je Monat
+ln zeitraum für beispielhausen bf wöchentlich || Beispielhausen Bf;je Woche
+ln-zeitraum ändern || LN-Zeitraum
+ln-zeitraum auf monat || je Monat
+die ln in musterstadt gbf machmer jetzt wöchentlich || Musterstadt Gbf;je Woche
+leistungsnachweise für musterstadt gbf jede woche einen || Musterstadt Gbf;je Woche
+== ln_testmail | chefin | Testmail
+schick eine testmail || -
+testmail von ln@probe.example schicken || ln@probe.example
+mach mal ne testmail || -
+schick ne testmail von ln@probe.example || ln@probe.example
+kannst du eine testmail senden || -
+test mail senden || -
+test-mail schicken bitte || -
+prüf den absender ln@probe.example mit einer testmail || ln@probe.example
+eine testmail über ln@probe.example || ln@probe.example
+testmail || -
+bitte testmail an ln@probe.example || ln@probe.example
+sende eine testmail || -
+schick mir eine testmail || -
+schick eine testmail an mich || -
+ich brauch eine testmail von ln@probe.example || ln@probe.example
+testmail raus || -
+teste die mail ln@probe.example mit ner testmail || ln@probe.example
+nochmal eine testmail schicken || -
+die testmail bitte noch mal || -
+schick ma e testmail || -
+== ln_absender | chefin | Absender;ln@probe.example
+leg den absender ln@probe.example an || an
+neuer absender ln@probe.example || an
+trag ln@probe.example als absender ein || an
+ln@probe.example soll absender werden || an
+absender ln@probe.example hinzufügen || an
+nimm ln@probe.example als neuen absender auf || an
+der absender ln@probe.example ist im urlaub || abwesend
+absender ln@probe.example ist heute nicht da || abwesend
+absender ln@probe.example ist krank || abwesend
+setz den absender ln@probe.example auf abwesend || abwesend
+der absender ln@probe.example ist wieder da || anwesend
+absender ln@probe.example ist zurück || anwesend
+schalte den absender ln@probe.example aus || aus
+absender ln@probe.example deaktivieren || aus
+den absender ln@probe.example wieder einschalten || ein
+absender ln@probe.example aktivieren || ein
+absender ln@probe.example ist die vertretung || Vertretung
+mach den absender ln@probe.example zur vertretung für projekt übung eins || Vertretung;Übung Eins
+absender ln@probe.example ist zuständig für projekt übung eins || zuständig;Übung Eins
+absender ln@probe.example ist für alle projekte verantwortlich || zuständig
+== ln_erneut | chefin | noch einmal
+schick die leistungsnachweise für projekt übung eins noch einmal, weil der kunde sie nicht hat || Übung Eins;weil der Kunde sie nicht hat
+schick die ln nochmal an den kunden eins, der hat nichts bekommen || Kunde Eins
+leistungsnachweise für kunde zwei erneut senden || Kunde Zwei
+kunde eins hat die ln verloren, schick sie nochmal || Kunde Eins
+die ln für kunde zwei bitte nochmal schicken || Kunde Zwei
+ln nochmal an kunde eins mailen || Kunde Eins
+verschick die leistungsnachweise vom 22.12.2026 für kunde eins noch einmal, weil die adresse falsch war || Kunde Eins;22.12.2026;weil die adresse falsch war
+send kunde eins die leistungsnachweise noch mal || Kunde Eins
+noch einmal die ln für projekt übung eins schicken || Übung Eins
+leistungsnachweise erneut an den kunden schicken || -
+kunde zwei braucht die ln nochmal, schick sie || Kunde Zwei
+die leistungsnachweise für kunde eins noch einmal verschicken wegen falscher adresse || Kunde Eins
+schick kunde eins nochmals die leistungsnachweise || Kunde Eins
+schick de ln für kunde eins nomma || Kunde Eins
+ln für kunde zwei nochmal mailen, weil die mail nicht ankam || Kunde Zwei;weil die mail nicht ankam
+bitte leistungsnachweise kunde eins erneut verschicken || Kunde Eins
+den kunden eins nochmal die ln schicken || Kunde Eins
+leistungsnachweise projekt übung eins nochmal senden || Übung Eins
+ln an kunde zwei nochmal raus schicken || Kunde Zwei
+schick die ln für kunde zwei noch ein mal || Kunde Zwei
