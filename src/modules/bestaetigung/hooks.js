@@ -224,7 +224,5 @@ export function useUnbestaetigt(week, { waState } = {}) {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, zeilen, antritt, q.data, q.isLoading, best.laedt, best.statusMap, gilt, ungelesen]);
-  useEffect(() => { zusagenMelden(tag, stand.laedt || !q.isSuccess ? null : stand); }, [tag, stand, q.isSuccess]);   // CONTENU 25.12 : « Offene Zusagen: 2 » nennt den Knöpfen des Zwillings genau diese Personen
-  return stand;
+  }, [tag, zeilen, antritt, q.data, q.isLoading, best.laedt, best.statusMap, gilt, ungelesen]); useEffect(() => { zusagenMelden(tag, stand.laedt || !q.isSuccess ? null : stand); }, [tag, stand, q.isSuccess]); return stand;   /* CONTENU 25.12 : « Offene Zusagen: 2 » nennt den Knöpfen des Zwillings genau diese Personen */
 }

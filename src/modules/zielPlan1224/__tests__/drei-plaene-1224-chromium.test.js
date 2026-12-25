@@ -47,6 +47,11 @@ import { dossierHand } from "src/modules/zielPlan1224/dossierHand.js";
 import { dossierMerken } from "src/lib/zwilling/dossierSpeicher1225.js";
 import { dossierOeffnen, dossierWahl } from "src/lib/zwilling/dossier1225.js";
 import { akteurLeserSetzen } from "src/lib/akteurKarte.js";
+import { _erfahrungPorten } from "src/modules/zielPlan1224/planErfahrung1225.js";
+//  le dernier plan de « Baustelle 01 » a été pris par « Ja » : 5 Tage zu je 2 Personen promis ; une personne par Schicht a tourné
+window.__jaSpur = (offen) => { const w = JSON.parse(JSON.stringify(wocheEntpacken(W.wochen[0]))), block = w.blocks.findIndex((b) => b.titles.includes("Baustelle 01")), b = w.blocks[block], tage = [0, 1, 2, 3, 4, 5, 6].filter((d) => b.titles[d] === "Baustelle 01"), uhrzeit = b.days[tage[0]].uhrzeit, geplant = {};
+  for (const d of tage) { geplant[d] = ["p1", "p2"]; let n = 0; for (const r of b.pers) { const z = r.perDay[d]; if (!z || !z.gemeldet) continue; if (!n) z.abgerechnet = z.gemeldet; else if (!offen) r.perDay[d] = { funktion: z.funktion }; n++; } }
+  _erfahrungPorten({ wer: () => "u", verlauf: async () => [{ id: 1, ts: "2026-11-20T10:00:00Z", aktion: "schichten_angelegt", nachher: "Baustelle 01", details: { woche: "2026-11-23", block, neu: [block], zielPlan: "B", ueber: "zwilling", uhrzeit, tage, geplant } }], woche: async () => w }); };
 const WER = { drole: "chefin", id: "u-test" };
 //  le dossier est ouvert ailleurs (Smart, la ville) : des Schichten du chantier X, cochées ou non
 window.__dossier = (tage, { aus = [], modus = "jetzt", variante = null } = {}) => { akteurLeserSetzen(() => ({ ...WER, name: "Testleitung" })); window.__hand = dossierHand; const b = wocheEntpacken(W.wochen[1]).blocks.length, id = (d) => "schicht:2026-11-30:" + b + "-" + d;
@@ -322,6 +327,18 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     expect(await page.textContent("[data-ziel-titel]")).toBe("Baustelle 01 · KW 49 · 1 Person je Schicht");
     expect(fehler).toEqual([]);
     await bild(page, `gelernt-zeile-${breite}-${dunkel ? "dunkel" : "hell"}`);
+    await ctx.close();
+  }, 180000);
+
+  for (const [breite, dunkel, offen] of [[1440, false, false], [1440, true, true], [390, false, true], [390, true, false]]) it(`geplant et gelaufen : la ligne du dernier plan · ${breite} · ${dunkel ? "sombre" : "clair"} · ${offen ? "pas tout abgerechnet" : "tout abgerechnet"}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler, anfragen } = await seite({ breite, dunkel, dsf: ZIEL ? 2 : 1 });
+    await page.evaluate(([k, o]) => { window.__jaSpur(o); window.__gelernt(k, "chefin"); }, [{ ...AN, "zwilling:ein_gedaechtnis_1224": "an" }, offen]);
+    await page.waitForSelector('[data-gelernt-zeile="stunden"]', { timeout: 60000 }); await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 });
+    const g = await page.evaluate(() => { const e = document.querySelector('[data-gelernt-zeile="stunden"]'); return { t: e.textContent, team: !!document.querySelector('[data-gelernt-zeile="team"]'), quer: document.documentElement.scrollWidth > innerWidth }; });
+    expect(g.t).toMatch(offen ? /^Letzter Plan \(KW 48\): [\d,]+ Std\. geplant, [\d,]+ gelaufen, [\d,]+ noch nicht abgerechnet\. Daraus lernt der Vorschlag erst, wenn alles abgerechnet ist\.$/ : /^Letzter Plan \(KW 48\): [\d,]+ Std\. geplant, [\d,]+ gelaufen\.$/);
+    expect(g.team).toBe(!offen); expect(g.quer).toBe(false); expect([fehler, anfragen]).toEqual([[], []]);
+    await bild(page, `stunden-${breite}-${dunkel ? "dunkel" : "hell"}-${offen ? "offen" : "fertig"}`);
     await ctx.close();
   }, 180000);
 

@@ -6,7 +6,7 @@
 //  Un envoi qui échoue ne défait pas le plan : la ligne dit qui n'a rien reçu et pourquoi.
 //  Clé éteinte : la carte d'hier, et « Plan senden » reste à la main.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { DIENSTE, standVon } from "./wartet1225.js";
 
 export const DOSSIER_SCHALTER = "zwilling:dossier_1225";
 export const dossierAn = (an = schalterAn) => { try { return an(DOSSIER_SCHALTER) === true; } catch { return false; } };
@@ -40,6 +40,8 @@ const mitfahrtNach = (m, vor) => { const ohne = L(m.ohne), rest = [...new Set(oh
   : { stand: L(m.da).length ? "teil" : "offen", text: `Kein Platz eingetragen für ${rest.slice(0, 3).join(", ")}${rest.length > 3 ? ` und ${rest.length - 3} weitere` : ""}: ${ohne[0].grund.replace(/\.?$/, ".")} Das trägst du in der Fahrgemeinschaft ein.` }; };
 /** « füllt 8 offene Posten in X (Mo) » → « 8 offene Posten in X besetzt (Mo) » : après le oui, c'est fait. */
 export const eingetragenText = (t) => { const m = /^füllt (\d+) offenen? Posten in (.*?) (\([^()]*\))(?=;|$)/u.exec(t); return m ? `${m[1]} ${m[1] === "1" ? "offener" : "offene"} Posten in ${m[2]} besetzt ${m[3]}${t.slice(m[0].length)}` : `Eingetragen: ${t}`; };
+/** Un service dont l'écriture attend encore, ou n'est pas arrivée (wartet1225.js) : la ligne le dit au lieu de « Reserviert ». */
+export const wartetZeile = (e, dienst, text) => { const s = standVon(e, dienst); return !s ? null : s === "wartet" ? { stand: "teil", text: `Noch nicht gesendet: ${text.replace(/\.$/, "")}. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.` } : { stand: "offen", text: `Nicht auf dem Server angekommen: ${text.replace(/\.$/, "")}. Bitte dort nachsehen.` }; };
 /** Les mêmes lignes après le oui, d'après ce que les portes ont rendu. */
 export function schritteNach(vor, e = {}) {
   if (!vor) return null;
@@ -49,7 +51,7 @@ export function schritteNach(vor, e = {}) {
     fahrten: () => (e.mitfahrt ? mitfahrtNach(e.mitfahrt, vor.find((s) => s.id === "fahrten")) : e.fahrten ? { ...gut, text: `Vorgeschlagen: ${vor.find((s) => s.id === "fahrten").text}` } : { stand: "offen", text: "Kein gemeinsames Auto gefunden" }),
     team: () => (!t ? { stand: "offen", text: "Nicht gesendet" } : t.grund && !L(t.an).length ? { stand: "offen", text: `Noch nicht gesendet: ${t.grund.replace(/\.?$/u, ".")} Du kannst es im Wochenplan mit „Plan senden“ nachholen.` }
       : { stand: ohne.length ? "teil" : "fertig", text: `${L(t.an).length ? `Gesendet an ${leuteWort(t.an.length)}` : "Alle hatten den Plan schon"}${ohne.length ? `. Nicht erreicht: ${ohne.slice(0, 5).join(", ")}${ohne.length > 5 ? ` und ${ohne.length - 5} weitere` : ""}` : ""}` }) };
-  return vor.map((s) => (s.stand === "macht" || s.stand === "teil" ? { ...s, ...neu[s.id]() } : s));
+  return vor.map((s) => (s.stand === "macht" || s.stand === "teil" ? { ...s, ...neu[s.id](), ...(DIENSTE[s.id] && (s.id === "unterkunft" ? L(e.betten).length : e.fahrten || (e.mitfahrt && !L(e.mitfahrt.ohne).length)) ? wartetZeile(e, s.id, s.text) : null) } : s));
 }
 
 /** Les portes de la maison pour l'envoi, chargées au premier oui. */

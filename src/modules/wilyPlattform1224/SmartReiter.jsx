@@ -69,10 +69,11 @@ function Offen({ id, children }) {
 const mitgeben = (packenRef, modus) => { const d = dossierAn() && packenRef && packenRef.current ? packenRef.current(modus, hoeheVon()) : null; return d ? mitVorrechnung(dossierMerken(d, werJetzt())) : null; };   // → das Dossier für die Stadt, oder null
 const VOR_RUHE_MS = 1500;
 const NICHTS = Object.freeze({ aus: new Set(), satz: "" });
-function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
+function Nacht({ ctx, karte, roh, auf, setAuf, onHand, packenRef, dossier }) {
   const { tt, kontext, tueren } = ctx, profil = profilVon(ctx), zu = useMemo(() => inhaltVon(karte), [karte]), [merk, setMerk] = useState(NICHTS), [laeuft, setLaeuft] = useState(false);
   // clé zwilling:dossier_1225 : ce qui était décoché avant la ville, ou dans la ville, l'est encore ; dès que la personne touche une case ici, c'est elle qui compte
-  const alt = useMemo(() => { const x = dossier ? planZurueck(dossier, karte) : null; return x && { aus: x.aus, satz: x.geaendert ? tt("Der Vorschlag hat sich geändert. Deine Auswahl von vorhin gilt nicht mehr.") : "" }; }, [dossier, karte, tt]);
+  const alt = useMemo(() => { const x = dossier ? planZurueck(dossier, karte) : null; return x && { aus: x.aus, neu: x.neu, satz: x.neu ? [tt("Der Plan hat sich geändert, ich habe neu gerechnet."), x.geaendert ? tt("Deine Auswahl von vorhin gilt nicht mehr.") : ""].filter(Boolean).join(" ") : "" }; }, [dossier, karte, tt]);
+  useEffect(() => { if (alt && alt.neu) dossierMerken(planDossier(karte, { um: karte.um, auf }), werJetzt()); }, [alt, karte]);   // eslint-disable-line react-hooks/exhaustive-deps -- einmal je neuem Plan ; nichts Besseres mehr : das alte Dossier geht zu
   const { aus, satz } = merk.zu === zu ? merk : (!merk.zu && alt) || NICHTS, setSatz = (text) => setMerk({ zu, aus, satz: text });
   const besser = karte.art === "besser", darf = besser && darfSchreiben("plan", profil, (kontext && kontext.schreibRechte) || null) === true, stadt = stadtZeigen(profil), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
   const nehmen = async () => {
@@ -85,7 +86,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
     } catch (e) { setSatz(fehlerKlartext(e)); }
     setLaeuft(false);
   };
-  const um = (id) => { const n = new Set(aus); if (n.has(id)) n.delete(id); else n.add(id); setMerk({ zu, aus: n, satz }); }, ansehen = { label: tt(auf ? "Schließen" : "Ansehen"), zeichen: "chevron", offen: auf, onClick: () => setAuf(!auf) };
+  const um = (id) => { const n = new Set(aus); if (n.has(id)) n.delete(id); else n.add(id); onHand(); setMerk({ zu, aus: n, satz }); }, ansehen = { label: tt(auf ? "Schließen" : "Ansehen"), zeichen: "chevron", offen: auf, onClick: () => setAuf(!auf) };
   useEffect(() => { if (packenRef) packenRef.current = (modus, scroll) => planDossier(karte, { aus, um: karte.um, auf, scroll, modus }); return () => { if (packenRef) packenRef.current = null; }; }, [packenRef, karte, aus, auf]);
   useEffect(() => { if (!besser || !dossierAn()) return undefined; const t = setTimeout(() => { const d = planDossier(karte, { aus, um: karte.um }); if (d) vorrechnen(d, werJetzt()); }, VOR_RUHE_MS); return () => clearTimeout(t); }, [besser, karte, aus]);   // erst wenn Smart ruhig steht
   const inStadt = () => { const d = mitgeben(packenRef, "jetzt"); return stadtTuer(ctx, d ? { dossier: d } : { haus: "wochenplan" }); };
@@ -107,7 +108,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
 }
 
 function Smart(ctx) {
-  const { tt, tueren } = ctx, profil = profilVon(ctx), [auf, setAuf] = useState(null), [dossier] = useState(() => mitgebracht()), [pasAuf, setPasAuf] = useState(() => !!dossier && dossier.zurueck.filter.auf === true), packenRef = useRef(null), { nacht, karten, teile, laedt } = useSmart(ctx, { offen: true, halt: pasAuf });
+  const { tt, tueren } = ctx, profil = profilVon(ctx), [auf, setAuf] = useState(null), [dossier] = useState(() => mitgebracht()), [pasAuf, setPasAuf] = useState(() => !!dossier && dossier.zurueck.filter.auf === true), packenRef = useRef(null), [zurueck, setZurueck] = useState(!!dossier), { nacht, karten, teile, laedt } = useSmart(ctx, { offen: true, halt: pasAuf && !zurueck });   // zurück aus der Stadt : erst neu lesen, auch bei offener Liste ; sobald die Person hier etwas anfasst, ändert sich nichts mehr unter ihren Fingern
   const um = (id) => setAuf((x) => (x === id ? null : id)), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
   const wurzel = useRef(null), da0 = !!nacht && nacht.art !== "laedt"; useEffect(() => (dossier && da0 ? zurHoehe(wurzel.current, dossier.zurueck.scroll) : undefined), [dossier, da0]);
   const entscheid = useMemo(() => (teile.entscheidungen && teile.entscheidungen.stand === "laedt" ? { stand: "laedt" } : karten.find((k) => k.id === "entscheidungen") || null), [teile.entscheidungen, karten]);
@@ -125,7 +126,7 @@ function Smart(ctx) {
   const zuGelernt = gelernt ? { tat: tt("Das habe ich gelernt"), onTat: () => um("gelernt") } : {};
   return (
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
-      {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} packenRef={packenRef} dossier={dossier} /> : null}
+      {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} onHand={() => setZurueck(false)} packenRef={packenRef} dossier={dossier} /> : null}
       {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} sonst={leer ? nichts : null} /> : null}
       {karten.length || gelernt ? (
         <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>

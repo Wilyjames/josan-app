@@ -12,11 +12,13 @@
 //   ③ sinon, le refus d'avant, mot pour mot.
 //  L'IA ne répond jamais elle-même et n'écrit rien.
 // ============================================================
+import { verdachtZeigen } from "./unterwegsUnfall.js";
 import { auftragWeiter } from "./auftragWeiter1225.js";
 import { ttFor } from "../../i18n.js"; import { istAenderungsauftrag, NICHTS_GETAN } from "../../lib/assistent/auftragOffen1224.js"; import { alsAufgabe } from "../../lib/assistent/auftragWeiter1225.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { kiBereit } from "./ki.js"; import { pseudonymisieren } from "../../lib/ki/pseudonym.js";
+import { sagbar } from "./trainiert1225.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
@@ -28,7 +30,7 @@ export function kiBereitFuer(ki) { return typeof ki === "function" && kiBereit()
 
 export function kiVerstanden(f, satz, sprache) {
   const t = (x) => ttFor(sprache, x);
-  return { ...f, saetze: [{ schluessel: "ki_verstanden", werte: null, text: `${t("Verstanden als")}: „${satz}“`,
+  return { ...f, saetze: [{ schluessel: "ki_verstanden", werte: null, text: `${t("Verstanden als")}: „${sagbar(satz)}“`,
     quelle: "ki", quelleText: t("KI — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
 }
 
@@ -120,11 +122,12 @@ export const kiOffen = (e) => !!e && (!e.erkannt || e.frage === "wissen:frage_na
 /** Deux lectures possibles : Wily demande, deux boutons, rien n'est deviné. */
 export function auswahlAntwort(saetze, sprache) {
   const t = (x) => ttFor(sprache, x), l = saetze.slice(0, 3);
-  return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(s).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
-    vorschlaege: l.map((s) => ({ art: "frage", text: s, ersetzen: s })) };
+  return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(sagbar(s)).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
+    vorschlaege: l.map((s) => ({ art: "frage", text: sagbar(s), ersetzen: s })) };
 }
 /** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
 export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
+  const nf = verdachtZeigen(q, { drole: (kontext && kontext.drole) || null }); if (nf) return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "notfall_verdacht", werte: null, text: nf.kopf, kopf: true }, ...nf.mehr.map((x, i) => ({ schluessel: `notfall_verdacht_${i}`, werte: null, text: x, quelleText: "" })), { schluessel: "notfall_verdacht_frage", werte: null, art: "frage", text: nf.frage, quelleText: "" }], vorschlaege: nf.chips };
   const auf = auftragLiegt(q, kontext, sprache); if (auf) return auf;
   const { naechsteFragen, AUSWEG } = await import("../../lib/ki/beispiele1224.js"), l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext), t = (x) => ttFor(sprache, x);
   if (!l.length) return kontext && kontext.drole ? { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_unklar", werte: null, text: t("Das habe ich nicht verstanden."), kopf: true }, { schluessel: "ki_unklar2", werte: null, text: t("Sag es bitte mit anderen Worten, oder tippe auf eine Frage."), quelleText: "" }], vorschlaege: AUSWEG.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : null;

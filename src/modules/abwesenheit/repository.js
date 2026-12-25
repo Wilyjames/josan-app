@@ -51,7 +51,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js"; import { zurueckziehenFicheFremd } from "./zurueckziehenMaId.js"; import { aenderungFicheFremd } from "./aenderungMaId.js";   // audit ba-16 MA-05 · M3.w12c · ROUGES 1218 (fix:abwesenheit_fremd_maid_1218)
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden, auNachreichenFehler, mitAuNachgereicht } from "./logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // K3-FIX-MA-AU · 02-H1 : la règle de l'AU nachgereicht, lue par la porte ci-dessous ; P1 P58 (T42 LU) : luSchalter
-import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js"; import { entscheidGlockenWegNach } from "./rueckzugGlocke.js"; import { gespraechTerminNach } from "./gespraechTermin.js";   /* M9 L5-v2 (30.11) · C20, C24 */   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
+import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js"; import { entscheidGlockenWegNach } from "./rueckzugGlocke.js"; import { gespraechTerminNach } from "./gespraechTermin.js"; import { mitVorschlag, listeMitVorschlag, rueckfrageFelder, vorschlagOffen, vorschlagAntwort, vorschlagGlocken } from "./datumVorschlag.js";   /* M9 L5-v2 (30.11) · C20, C24 */   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden. Die Liste wird neu geladen."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert. Die Liste wird neu geladen.";   // P025-F7
 
@@ -92,7 +92,7 @@ const direktSchreiber = (neu, akteur) => async (liste) => {
 const kv = {
   /** Lecture pure — hors file d'attente. */
   async liste() {
-    return frischeListe();
+    return listeMitVorschlag(await frischeListe());   // A1 25.12 : après le « Ja » de la personne, les nouveaux jours
   },
 
   /**
@@ -158,8 +158,8 @@ const kv = {
    *   · `fehlt` : la demande n'existe plus sur l'etat frais — on n'invente
    *     pas une ligne pour la decision de quelqu'un.
    */
-  async entscheiden({ id, status, grund = null, jetzt = null, schreibe, erwartet = null } = {}, { vorher = erwartet } = {}) {   // P025-F7 : `vorher` = le statut que le décideur VOYAIT (absent : comportement d'avant, PWA en cache) ; PR-gf-c-15 : `erwartet` (1er argument) = même chose
-    const frisch = await frischeListe();
+  async entscheiden({ id, status, grund = null, jetzt = null, schreibe, erwartet = null, vorschlag = null } = {}, { vorher = erwartet } = {}) {   // P025-F7 : `vorher` = le statut que le décideur VOYAIT (absent : comportement d'avant, PWA en cache) ; PR-gf-c-15 : `erwartet` (1er argument) = même chose
+    const frisch = (await frischeListe()).map((x) => (x && x.id === id ? mitVorschlag(x) : x));   // A1 25.12 : la décision vaut pour les jours acceptés, et les écrit
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a || (vorher != null && a.status !== vorher)) zustandNeuLesen([ABWESENHEIT_KEY]);   // MA-TELEFON 23.12 : l'écran de ce poste a vieilli, il se relit au lieu de le demander à la personne
     if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null, antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   if (vorher != null && a.status !== vorher && a.status !== status) return { ok: false, ueberholt: true, veraltet: true, rueckfrage: false, verdikt: null, konflikt: null, antrag: a, antraege: frisch, fehlt: false, meldung: ANTRAG_UEBERHOLT_MELDUNG };   // P025-F7 : décidé ailleurs depuis le rendu — rien n'est écrit   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
@@ -181,7 +181,7 @@ const kv = {
     // (`entscheidGrund`, que lit Für dich › Gesendet) ; et le texte que le MA avait mis dans `grund` (Sonstige : son anliegen)
     // n'est plus perdu quand le motif l'écrase — il passe dans `antragGrund`. `grund` garde son sens d'avant pour ses lecteurs.
     const liste = frisch.map((x) => (x && x.id === id
-      ? { ...x, status, ...(grund ? { grund, entscheidGrund: grund,
+      ? { ...(status === "rueckfrage" ? rueckfrageFelder(x, vorschlag, stempel) : x), status, ...(grund ? { grund, entscheidGrund: grund,
           ...(x.grund && x.grund !== grund && !x.antragGrund && x.grund !== x.entscheidGrund ? { antragGrund: x.grund } : {}) } : {}), entschieden: stempel }
       : x));
     return { ok: entscheidGlockenWegNach(gespraechTerminNach(await durchSchreiber(schreibe, liste), a, status), a, status), rueckfrage: false,   // M9 L5-v2 (30.11) · C20 : sous abwesenheit:entscheid_glocke_weg_1130 (AUS = rien), la décision réussie retire les cloches « Neu: … » du cycle (hier : seul le balai manuel, aufraeumen.js:284) ; `ok` rendu tel quel · M9 L5-v2 · C24 : sous antraege:gespraech_termin_1130 (AUS = rien), un Gespräch accordé reçoit son Termin (dispo_chat_termin_anlegen) ou, sans moment, une tâche C43
@@ -478,6 +478,24 @@ const aenderungKv = {
       ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, art: ae.art, neuVon: zeile.von || null, neuBis: zeile.bis || null } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
     return { ok, aus: false, fehlt: false, keine: false, antrag: ok ? zeile : a, antraege: frisch.map((x) => (ok && x && x.id === id ? zeile : x)), wirkung: w };
+  },
+  /**
+   * A1 · 25.12.2026 — LA PERSONNE RÉPOND AUX JOURS PROPOSÉS (datumVorschlag.js). Seulement SA ligne, seulement une proposition ouverte ;
+   * la ligne revient en « eingereicht » avec la réponse, ce que la garde du serveur admet déjà. Le bureau décide toujours.
+   * → { ok, text?, antrag }
+   */
+  async datumAntworten({ id, wer, ja, maId = null, jetzt = null, schreibe } = {}) {
+    const frisch = await frischeListe(), nein = (text) => ({ ok: false, text, antrag: null }), a = frisch.find((x) => x && x.id === id && !x.deletedAt) || null;
+    if (!a) return nein("Dieser Antrag existiert nicht mehr"); const ich = namensSchluessel(wer || "");
+    if (!ich || namensSchluessel(a.name || "") !== ich || (maId && a.maId && String(a.maId) !== String(maId))) return nein("Dieser Antrag gehört nicht dir");
+    const v = vorschlagOffen(a); if (!v) return nein("Diese Frage ist nicht mehr offen.");
+    const neu = { ...a, status: "eingereicht", rueckfrageAntwort: vorschlagAntwort(v, !!ja), rueckfrageAntwortAm: jetzt || new Date().toISOString() };
+    if (!(await durchSchreiber(schreibe, frisch.map((x) => (x && x.id === id ? neu : x)), { gelesen: a }))) return nein("Nicht gespeichert. Bitte noch einmal.");
+    zustandNeuLesen([ABWESENHEIT_KEY]);
+    await aenderungSpur.datumBeantwortet({ akteur: String(wer).trim(), vorher: a.status, nachher: neu.status, grund: neu.rueckfrageAntwort,
+      ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } }).catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    try { const [{ notificationsRepository }, { antragEntscheider }] = await Promise.all([import("../notifications/repository.js"), import("../antraege/logic.js")]); await notificationsRepository.sendeAlle(vorschlagGlocken(neu, !!ja, antragEntscheider("urlaub"))); } catch (e) { console.warn("[abwesenheit] Glocke", e); }
+    return { ok: true, antrag: neu };
   },
 
 };
