@@ -26,7 +26,7 @@ export const LN_KLAR = [
   // anfordern, anmahnen, erinnern
   [/^(?:bitte\s+)?(?:fordere?|forder|mahn|erinner|hol)\p{L}*\s|\b(?:anfordern|anmahnen|erinnern|mahnen)\b/iu, (x) => (meint(x) && !/\bmich\b|\bnicht\s+(?:an|er)/iu.test(x.s) && !/:\s/u.test(x.s) && (x.drole === "lnb" || /\b(?:schuld\p{L}*|fehl\p{L}*|offen\p{L}*|alle)\b/iu.test(x.s)) && !(x.P.length > 1) ? `Mahne die fehlenden Leistungsnachweise${ort(x)}${kw(x)}${x.P.length ? ` von ${x.P[0]}` : ""} an` : null), true],
   // vorbereiten, anlegen
-  [/^(?:bitte\s+)?(?:bereite?|mach|leg|erstell)\p{L}*\s.*(?:\bvor|\bfertig|\ban|\bbereit)\b/iu, (x) => (x.drole === "lnb" && meint(x) && !x.P.length && !x.d.some((t) => t.split(".").reverse().join("-") < x.heute) && !/\bleistungsnachweise\b/iu.test(x.s) ? `Bereite ${x.O.length || /\b(?:für|von)\s+(?:de[nr]\s+)?kunden?\b/iu.test(x.s) ? "die" : "alle"} Leistungsnachweise${kw(x) || woche(x)}${ort(x)} vor` : null), true],
+  [/^(?:bitte\s+)?(?:bereite?|mach|leg|erstell)\p{L}*\s.*(?:\bvor|\bfertig|\ban|\bbereit)\b/iu, (x) => (x.drole === "lnb" && meint(x) && !x.P.length && !x.d.some((t) => t.split(".").reverse().join("-") < x.heute) && !/\bleistungsnachweise\b/iu.test(x.s) ? `Bereite ${x.O.length || /\b(?:für|von)\s+(?:de[nr]\s+)?kunden?\b/iu.test(x.s) ? "die" : "alle"} Leistungsnachweise${kw(x) || woche(x)}${ort(x)} vor${tageWort(x)}` : null), true],
   // « dario sagt, er hat's am sonntag abgeschickt, sehe ich aber nicht »
   [/\b(?:abgeschickt|hochgeladen|eingereicht|abgegeben)\b.*\b(?:seh\p{L}*|find\p{L}*|schau|guck|prüf\p{L}*)\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 && x.vergangen && !FREMD.test(x.s) ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vergangen}?` : null), true],
   // « auf wen seine unterschrift warten wir bei A-9001 »
@@ -57,6 +57,8 @@ const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samsta
 function tage(x) {
   if (x.d.length === 2) return x.d; const m = new RegExp(`(?:^|\\s)(${TAGE.join("|")})\\s+bis\\s+(${TAGE.join("|")})(?!\\p{L})`, "iu").exec(x.s); if (!m) return null; const h = new Date(`${x.heute}T12:00:00Z`), wt = (h.getUTCDay() + 6) % 7, am = (n) => x.de(new Date(h.getTime() + (n - wt - (/\bletzte/iu.test(x.s) ? 7 : 0)) * 864e5).toISOString().slice(0, 10)), a = TAGE.indexOf(m[1].toLowerCase()), b = TAGE.indexOf(m[2].toLowerCase()); return a <= b ? [am(a), am(b)] : null;
 }
+/** « montag bis mittwoch » bleibt im Satz : die Karte sagt dann, dass der ganze Zeitraum vorbereitet wird. */
+const tageWort = (x) => { const m = new RegExp(`(?:^|\\s)(${TAGE.join("|")})\\s+bis\\s+(${TAGE.join("|")})(?!\\p{L})`, "iu").exec(x.s), g = (w) => w[0].toUpperCase() + w.slice(1).toLowerCase(); return m ? `, ${g(m[1])} bis ${g(m[2])}` : ""; };
 /** Zum Vorbereiten zählt die Woche des nächsten genannten Tages. */
 const woche = (x) => { const iso = x.tag && x.tag.split(".").reverse().join("-"); if (!iso) return ""; const t = new Date(`${iso}T12:00:00Z`), d = new Date(t.getTime() + (3 - ((t.getUTCDay() + 6) % 7)) * 864e5), j = new Date(Date.UTC(d.getUTCFullYear(), 0, 4)); return ` der KW ${1 + Math.round(((d - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7)}`; };
 
