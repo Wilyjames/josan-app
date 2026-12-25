@@ -41,10 +41,10 @@ function abgleichen(wer) {
 }
 function aendern(wer, a) { if (!a) return false; const x = lesen(wer), mit = { ...a, am: new Date().toISOString() }; legen(wer, { merk: anwenden(x.merk, mit, mit.am), offen: [...x.offen, mit].slice(-WARTEND) }); abgleichen(wer); return true; }
 
-/** Nach einem Druck, der etwas getan hat und bei dem alle Knöpfe zu sehen waren. → die Änderung, für « Rückgängig » ; null : nichts gemerkt */
-export function druckMerken({ ursache, loesung, dinge, wer, zeile = false, geht = null }) {
-  if (!dossierAn() || !wer || !kontoVon(wer)) return null; const a = druckVon(loesungenFuer(ursache, dinge, wer, { zeile, geht }), loesung, ursache, wer); return aendern(wer, a) ? a : null;
-}
+/** VOR dem Druck : welche Wahl das wäre (danach ist die Sache gelöst, und die Knöpfe von eben gibt es nicht mehr). Nur, wo alle Knöpfe zu sehen sind. → die Änderung oder null */
+export const druckPlan = ({ ursache, loesung, dinge, wer, zeile = false, geht = null }) => (!dossierAn() || !wer || !kontoVon(wer) ? null : druckVon(loesungenFuer(ursache, dinge, wer, { zeile, geht }), loesung, ursache, wer));
+/** NACH dem Druck, wenn er etwas getan hat. → dieselbe Änderung, für « Rückgängig » ; null : nichts gemerkt */
+export const druckMerken = (a, wer) => (a && aendern(wer, a) ? a : null);
 /** « Rückgängig » nimmt auch die gemerkte Wahl zurück. */
 export const druckZurueck = (a, wer) => (a && wer && kontoVon(wer) ? aendern(wer, { ...a, um: -1 }) : false);
 /** « Vergessen ». */

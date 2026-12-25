@@ -11,7 +11,7 @@ import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
-import { druckMerken, druckVergessen, druckZurueck, merkzettel } from "../../lib/zwilling/loesen/gelernt-speicher.js";
+import { druckMerken, druckPlan, druckVergessen, druckZurueck, merkzettel } from "../../lib/zwilling/loesen/gelernt-speicher.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import DatumFeld from "../DatumFeld.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
@@ -107,9 +107,9 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     amWerk.current = false; laeuftSetzen(ort, false); danach(r); if (lebt.current) setLaeuft("");
     if (onErledigt) onErledigt({ getan: r.getan, nicht: r.nicht, text: r.text, ...(r.zurueckgenommen ? { zurueckgenommen: true } : {}) });
   };
-  const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
-    if (r.getan.length) { const gewaehlt = vonHand.current && !klein && !r.zurueckgenommen ? druckMerken({ ursache, loesung: k.id, dinge, wer, geht: lage.geht }) : null; erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
-  });
+  const los = (k, eingabe = "") => { const wahl = vonHand.current && !klein ? druckPlan({ ursache, loesung: k.id, dinge, wer, geht: lage.geht }) : null; return lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
+    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
+  }); };
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
   const beweis = fertig && fertig.beweis, wieder = !!beweis && beweis.stand === "offen", zeigtFertig = !!fertig && !wieder;   // die Quelle sagt : das Problem steht noch da. Dann stehen auch seine Knöpfe wieder da

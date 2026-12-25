@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { als, KONTEN, weltAufbauen } from "../team-t2k/_welt.js";
-import { druckMerken, druckVergessen, merkzettel, speicherSetzen, speicherWarten } from "../../lib/zwilling/loesen/gelernt-speicher.js";
+import { druckMerken, druckPlan, druckVergessen, merkzettel, speicherSetzen, speicherWarten } from "../../lib/zwilling/loesen/gelernt-speicher.js";
 import { alleLoesungen, loesungenSetzen } from "../../lib/zwilling/loesen/register.js";
 import { dossierSetzen } from "../../lib/zwilling/loesen/beweis-lauf.js";
 
@@ -30,7 +30,7 @@ describe("20261224017300", () => {
   });
   it("der echte Client : drei Drücke liegen auf dem Konto, ein anderes Konto sieht nichts, « Vergessen » leert", async () => {
     dossierSetzen(true); speicherSetzen({ rpc: rpc("tom"), kontoAn: () => true }); const wer = { drole: "chefin", id: KONTEN.tom.sub, jetzt: new Date() }, dinge = [{ id: "schicht:0-1" }];
-    for (let i = 0; i < 3; i += 1) druckMerken({ ursache: "zusage", loesung: "b", dinge, wer }); await speicherWarten(); const lies = (w) => rpc(w)("josan_gedaechtnis_lesen", { p_art: "loesungen" });
+    for (let i = 0; i < 3; i += 1) druckMerken(druckPlan({ ursache: "zusage", loesung: "b", dinge, wer }), wer); await speicherWarten(); const lies = (w) => rpc(w)("josan_gedaechtnis_lesen", { p_art: "loesungen" });
     expect((await lies("tom")).wert).toMatchObject([{ id: "chefin~zusage~a~b", n: 3 }]); expect(merkzettel(wer)).toHaveLength(1); await speicherWarten();   // eine Verbindung im Prüfstand: erst fertig lesen, dann das andere Konto
     expect((await lies(Object.keys(KONTEN).find((k) => k !== "tom"))).wert).toEqual([]);
     druckVergessen({ ursache: "zusage", dinge, wer }); await speicherWarten(); expect((await lies("tom")).wert).toEqual([]);

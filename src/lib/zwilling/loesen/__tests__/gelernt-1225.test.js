@@ -1,7 +1,7 @@
 // V9 : die Knöpfe lernen aus den Drücken (gelernt.js, gelernt-speicher.js ; Schlüssel zwilling:dossier_1225).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { anwenden, druckVon, folgeNach, HOECHSTENS } from "../gelernt.js";
-import { druckMerken, druckVergessen, druckZurueck, merkzettel, speicherSetzen, speicherWarten } from "../gelernt-speicher.js";
+import { druckMerken, druckPlan, druckVergessen, druckZurueck, merkzettel, speicherSetzen, speicherWarten } from "../gelernt-speicher.js";
 import { alleLoesungen, knoepfeFuer, loesungenFuer, loesungenSetzen } from "../register.js";
 import { dossierSetzen } from "../beweis-lauf.js";
 import { empfangNeu } from "../../../../modules/planspielFassung/loesen/empfang.js";
@@ -18,7 +18,7 @@ function server({ stoss = 0, ohne = false } = {}) {
 const MEM = new Map();
 beforeEach(() => { MEM.clear(); globalThis.localStorage = { getItem: (k) => (MEM.has(k) ? MEM.get(k) : null), setItem: (k, v) => MEM.set(k, String(v)) }; dossierSetzen(true); loesungenSetzen([l("a", { haupt: true }), l("b"), l("c")]); });
 afterEach(() => { dossierSetzen(null); loesungenSetzen(echt); speicherSetzen(); delete globalThis.localStorage; });
-const druck = (loesung, n = 1, w = wer) => { let a = null; for (let i = 0; i < n; i += 1) a = druckMerken({ ursache: "zusage", loesung, dinge, wer: w }); return a; };
+const druck = (loesung, n = 1, w = wer) => { let a = null; for (let i = 0; i < n; i += 1) a = druckMerken(druckPlan({ ursache: "zusage", loesung, dinge, wer: w }), w); return a; };
 const eigen = (l) => l.filter((k) => !k.id.startsWith("aufgabe-")), reihe = (w = wer) => eigen(knoepfeFuer("zusage", dinge, w, { gelernt: merkzettel(w) }).knoepfe);
 
 describe("die Regel", () => {
@@ -33,7 +33,7 @@ describe("die Regel", () => {
     speicherSetzen({ kontoAn: () => false }); druck("b", 3); expect(reihe({ ...wer, id: "k2" })[0].id).toBe("a"); expect(reihe({ ...wer, drole: "master" })[0].id).toBe("a"); expect(folgeNach(loesungenFuer("zusage", dinge, wer), merkzettel(wer), "ln", wer)[0].loesung.id).toBe("a");
   });
   it("ein Vorschlag, der gar nicht zu sehen war, gilt nicht als abgelehnt ; ohne Wahl wird nichts gemerkt", () => {
-    speicherSetzen({ kontoAn: () => false }); for (let i = 0; i < 3; i += 1) druckMerken({ ursache: "zusage", loesung: "b", dinge, wer, geht: (x) => x.id !== "a" }); expect(reihe()[0].id).toBe("a");
+    speicherSetzen({ kontoAn: () => false }); for (let i = 0; i < 3; i += 1) druckMerken(druckPlan({ ursache: "zusage", loesung: "b", dinge, wer, geht: (x) => x.id !== "a" }), wer); expect(reihe()[0].id).toBe("a");
     loesungenSetzen([l("a", { haupt: true })]); expect(druckVon(loesungenFuer("zusage", dinge, wer), "a", "zusage", wer)).toBeNull();
   });
   it("der Zettel bleibt endlich, und eine Null fällt weg", () => {
@@ -64,6 +64,10 @@ describe("die Stadt", () => {
   const fahren = async (lernt) => { const m = [], auf = empfangNeu({ wer: () => wer, darf: () => true, wissen: async () => false, machbar: async () => null, erinnert: async () => ({}), tun: async () => ({ ok: true, getan: ["schicht:0-1"], nicht: [], text: "Getan.", namen: [], zurueck: null }) }); const s = (d) => auf({ v: 1, nr: "1", ursache: "zusage", dinge, ...(lernt ? { lernt } : {}), ...d }, (x) => m.push(x)); await s({ art: "loesung-lesen" }); for (let i = 0; i < 3; i += 1) await s({ art: "loesung-tun", loesung: "b" }); m.length = 0; await s({ art: "loesung-lesen" }); return { m, s }; };
   it("eine Seite, die den Grund zeigen kann, bekommt die gelernte Reihe und « Vergessen »", async () => {
     speicherSetzen({ kontoAn: () => false }); const { m, s } = await fahren(true); expect(m[0].knoepfe[0]).toMatchObject({ id: "b", gelernt: "Du nimmst hier meist „b“." }); expect(m[0].zeilen["schicht:0-1"][0].id).toBe("b"); m.length = 0; await s({ art: "loesung-vergessen", loesung: "b" }); expect(m[0].knoepfe[0].id).toBe("a");
+  });
+  it("die Wahl zählt auch, wenn es die Lösung nach dem Druck nicht mehr gibt (die Sache ist gelöst) ; ein Druck, der nichts tat, zählt nicht", async () => {
+    speicherSetzen({ kontoAn: () => false }); let gut = false; const auf = empfangNeu({ wer: () => wer, darf: () => true, wissen: async () => false, machbar: async () => null, erinnert: async () => ({}), tun: async () => { if (gut) loesungenSetzen([l("a", { haupt: true })]); return { ok: gut, getan: gut ? ["schicht:0-1"] : [], nicht: [], text: "x", namen: [], zurueck: null }; } }), s = (d) => auf({ v: 1, nr: "1", ursache: "zusage", dinge, lernt: true, ...d }, () => {});
+    await s({ art: "loesung-lesen" }); await s({ art: "loesung-tun", loesung: "b" }); expect(merkzettel(wer)).toEqual([]); gut = true; await s({ art: "loesung-tun", loesung: "b" }); expect(merkzettel(wer)).toMatchObject([{ id: "chefin~zusage~a~b", n: 1 }]);
   });
   it("die Seite von gestern bleibt wie gestern", async () => { speicherSetzen({ kontoAn: () => false }); const { m } = await fahren(false); expect(eigen(m[0].knoepfe).map((k) => k.id)).toEqual(["a", "b", "c"]); expect(merkzettel(wer)).toEqual([]); });
 });

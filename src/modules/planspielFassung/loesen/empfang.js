@@ -10,7 +10,7 @@ import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { beweisStarten } from "../../../lib/zwilling/loesen/beweis-lauf.js";
-import { druckMerken, druckVergessen, druckZurueck, merkzettel } from "../../../lib/zwilling/loesen/gelernt-speicher.js";
+import { druckMerken, druckPlan, druckVergessen, druckZurueck, merkzettel } from "../../../lib/zwilling/loesen/gelernt-speicher.js";
 import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
@@ -56,8 +56,8 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-vergessen") { druckVergessen({ ursache, dinge, wer: w, zeile, geht: blick.geht }); return m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht: blick.geht, gelernt: merkzettel(w) }) }); }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
-    const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
-    const gewaehlt = blick.lernt && r.getan.length ? druckMerken({ ursache, loesung: txt(d.loesung), dinge, wer: w, zeile, geht: blick.geht }) : null;
+    const wahlJetzt = blick.lernt ? druckPlan({ ursache, loesung: txt(d.loesung), dinge, wer: w, zeile, geht: blick.geht }) : null, r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
+    const gewaehlt = r.getan.length ? druckMerken(wahlJetzt, w) : null;
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan, gewaehlt }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
     m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
     if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
