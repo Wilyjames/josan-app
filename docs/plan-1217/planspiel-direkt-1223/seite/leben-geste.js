@@ -47,6 +47,5 @@ LEBENTEIL(L => {
     c.save(); c.beginPath(); c.arc(0, 0, 13.6, 0, 6.29); c.clip(); c.scale(.92, .92); c.translate(-12, -12); c.lineWidth = 1.55; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = HELL; g.m(c, q); c.restore();
     if (!wort && z.zahl > 1) { c.fillStyle = g.f; c.beginPath(); c.arc(11.5, -11, 7.5, 0, 6.29); c.fill(); c.fillStyle = '#0d1924'; c.textAlign = 'center'; c.font = '700 10px Inter,"Segoe UI",system-ui,sans-serif'; c.fillText(z.zahl > 99 ? '99' : z.zahl, 11.5, -10.5); } c.restore();
   };
-  /* Auf der Baustelle fehlt die Meldung: keine Person, nur diese Zeile */
-  L.offen = (c, z) => { const s = 1 / z.k; c.save(); c.translate(z.x, z.y); c.scale(s, s); c.globalAlpha *= z.deck == null ? 1 : z.deck; c.font = '500 11px Inter,"Segoe UI",system-ui,sans-serif'; c.textBaseline = 'middle'; const t = z.wort ? `${z.zahl} ${z.spaet ? 'nicht gemeldet' : 'noch nicht gemeldet'}` : String(z.zahl), b = c.measureText(t).width + 16; c.fillStyle = 'rgba(13,25,36,.86)'; c.strokeStyle = 'rgba(190,204,214,.7)'; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.roundRect(-b / 2, -9, b, 18, 9); c.fill(); c.stroke(); c.fillStyle = '#cfdae1'; c.textAlign = 'center'; c.fillText(t, 0, .5); c.restore(); };
+  /* « Noch nicht gemeldet » an der Baustelle sagt die Gruppe (film-gruppen.js), nicht das Bild */
 });

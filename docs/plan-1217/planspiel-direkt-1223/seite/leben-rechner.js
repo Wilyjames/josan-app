@@ -60,7 +60,7 @@ LEBENTEIL(L => {
     let von = Infinity, bis = -Infinity; for (const p of P) if (p.s.length) { von = Math.min(von, p.s[0].de); bis = Math.max(bis, p.s[p.s.length - 1].bis); }
     const D = { liste, ding, gesten, offen, punkt, bahn, BUND, alleGesten: GE, ohne, von, bis, FIG,
       /** ein ganzes Bild auf die Fläche c (br × ho Punkte) */
-      malen(c, kam, t, o) { const dk = kam.k / kam.dichte, Li = L.licht(t * 60000), l = liste(t, o.sek, dk, o.jetzt, o.ruhig), G2 = gesten(t, o.sek, dk, o.jetzt, o.ab); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, o.br, o.ho); L.bild(c, kam, Li, l, o.br, o.ho); c.save(); c.translate(kam.x, kam.y); c.scale(kam.k, kam.k); for (const z of offen(t, dk, o.jetzt)) L.offen(c, z); for (const z of G2) L.geste(c, z.geste, z); c.restore(); return { l, g: G2 }; } };
+      malen(c, kam, t, o) { const dk = kam.k / kam.dichte, Li = L.licht(t * 60000), l = liste(t, o.sek, dk, o.jetzt, o.ruhig), G2 = gesten(t, o.sek, dk, o.jetzt, o.ab); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, o.br, o.ho); L.bild(c, kam, Li, l, o.br, o.ho); c.save(); c.translate(kam.x, kam.y); c.scale(kam.k, kam.k); for (const z of G2) L.geste(c, z.geste, z); c.restore(); return { l, g: G2 }; } };
     return D;
   };
 });

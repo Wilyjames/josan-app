@@ -1,5 +1,8 @@
 /* Die Figuren des Zeitfilms auf einer Fläche (leben-film.js). Personen und Fahrzeuge aus film-szene.js bleiben im Blatt, sind aber nicht zu sehen ; Blätter, Nachrichten, Betten und Material zeigt film-szene.js. */
-#leben{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+/* Unter den Namen und Gruppen der Stadt: kein Wagen verdeckt ein Wort. Wo eine Geste spricht, tritt das Schild darunter kurz zurück */
+#leben{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+html.leben #filmb .fgr{transition:opacity .2s}html.leben #rahmen :is(#schilder button,.fgr).weicht:not(:hover):not(:focus-visible){opacity:0!important}
+html.leben .fg-schild.hatbild{display:none}
 #leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
 html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
 /* Die Geste spielt am Ort (leben-geste.js) ; das Schild von film-gesten.js sagt dazu, was es ist */
