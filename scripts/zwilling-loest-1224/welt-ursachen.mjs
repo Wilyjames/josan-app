@@ -7,7 +7,7 @@ const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(
 const NR = Math.round((Date.parse(HEUTE) - Date.parse(MONTAG)) / 864e5);
 const werktage = (iso, n) => { let t = iso; for (let i = Math.abs(n); i > 0;) { t = plus(t, n < 0 ? -1 : 1); if (![0, 6].includes(new Date(`${t}T12:00:00Z`).getUTCDay())) i--; } return t; };
 /** Les chantiers ajoutés, tous demain : une personne libre chacun, aucune Sakra, rien d'envoyé. */
-export const ORTE = Object.freeze({ uhrzeit: "Ohneuhr Haltepunkt", doppeltA: "Doppelberg Nord", doppeltB: "Doppelberg Süd", plan: "Entwurfsheim Bf" });
+export const ORTE = Object.freeze({ uhrzeit: "Ohneuhr Haltepunkt", doppeltA: "Doppelberg Nord", doppeltB: "Doppelberg Süd", plan: "Entwurfsheim Bf", start: "Weitenau Bf" });
 export const weltUrsachen = () => async (db) => {
   const satz = await weltFaelle({})(db);   // il refuse lui-même le samedi et le dimanche
   const als = (k) => db.query("select set_config('request.jwt.claims', $1, false)", [k ? JSON.stringify({ sub: k.id, role: "authenticated" }) : ""]); await als(null);
@@ -18,7 +18,7 @@ export const weltUrsachen = () => async (db) => {
   const w = unpackWeek(await hol("plan:week:" + WOCHE)), kasten = (ort, i, uhrzeit) => {
     const k = emptyBlock(), z = leereZeile(), p = NEUE[i]; k.addr = ort; k.pers = [z]; k.titles[morgen] = ort; z.perDay[morgen] = { ...z.perDay[morgen], funktion: "100 SI", gemeldet: p.name, maId: p.id };
     Object.assign(k.days[morgen], { uhrzeit, kunde: "Kunde Eins", anr: `A-91${w.blocks.length}`, pnr: "P-9001", sid: `pa-ursache-${w.blocks.length}-${morgen}`, tp: `Treffpunkt ${ort}`, ap: "Erfundene Bauleitung", status: "" }); w.blocks.push(k); };
-  kasten(ORTE.uhrzeit, 10, ""); kasten(ORTE.doppeltA, 11, "07:00-15:00"); kasten(ORTE.doppeltB, 11, "09:00-17:00"); kasten(ORTE.plan, 12, "07:00-15:00");
+  kasten(ORTE.uhrzeit, 10, ""); kasten(ORTE.doppeltA, 11, "07:00-15:00"); kasten(ORTE.doppeltB, 11, "09:00-17:00"); kasten(ORTE.plan, 12, "07:00-15:00"); kasten(ORTE.start, 15, "07:00-15:00");
   const roh = packWeek(w); await setz("plan:week:" + WOCHE, roh); await sicher("plan_wochen", db.query("delete from public.plan_wochen where tag = $1", [WOCHE]));
   await als(KONTEN.find((x) => x.drole === "master")); await db.exec("set role authenticated");
   try { const r = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [WOCHE, JSON.stringify(roh)])).rows[0].r; if (!r || !r.ok) fehler.push("plan: " + JSON.stringify(r).slice(0, 160)); } catch (e) { fehler.push("plan: " + e.message.slice(0, 160)); }
@@ -37,6 +37,10 @@ export const weltUrsachen = () => async (db) => {
   await sicher("Ablauf", db.query("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict (id) do nothing", [eigen.id, eigen.name, JSON.stringify(pas.map((s) => ({ funktion_id: s.funktion_id, titel: s.titel, frist_werktage: 2 })))]));
   dossier({ id: "material.ablauf.verlust", name: "Verlust und Schaden buchen (Lager)" }, "ursache_defekt", [{ funktion_id: "lager_fuhrpark", funktion_name: "Lager und Fuhrpark", profil: "material", titel: "Verlust feststellen" }, { funktion_id: "lager_fuhrpark", funktion_name: "Lager und Fuhrpark", profil: "material", titel: "Verlust nachträglich stornieren" }], 1, werktage(HEUTE, 3));
   dossier(eigen, "ursache_niemand", pas, 2, null); await setz("state:ketten", ketten); await setz("state:koordination", koord);
+  // ⑦ les trois appuis que ce monde n'avait pas (JUMEAU-2, 25.12.) : « Ist ausgezogen » (un second séjour sans fin, à confirmer), « Fahrt planen » (Schichten confirmées, une voiture, pas de Fahrt : celle du dernier jour est ôtée), « Startadresse » (un chantier avec son adresse entière, une personne sans la sienne)
+  const uk = await hol("state:unterkunft", { unterkuenfte: [] }), haus = uk.unterkuenfte.find((u) => u.id === "pa-uk-1"), gast = NEUE[16]; if (haus) haus.belegungen.push({ id: "ursache-auszug", maId: gast.id, name: gast.name, von: plus(HEUTE, -12), bis: "", bett: "Bett 3" }); await setz("state:unterkunft", uk);
+  const fgs = await hol("state:fahrgemeinschaften", { fahrgemeinschaften: [] }), hand = await hol("state:fahrgemeinschaft", { fahrten: [] }), ohne = (l) => (l || []).filter((f) => f.id !== "pa-fg-F6"); fgs.fahrgemeinschaften = ohne(fgs.fahrgemeinschaften); hand.fahrten = ohne(hand.fahrten); await setz("state:fahrgemeinschaften", fgs); await setz("state:fahrgemeinschaft", hand);
+  const sd = await hol("app:stammdaten", {}), fern = (sd.mitarbeiter || []).find((m) => m.id === NEUE[15].id); if (fern) fern.start = ""; sd.baustellenAdr = { ...(sd.baustellenAdr || {}), [ORTE.start]: "Erfundene Bahnhofstraße 1, 79098 Freiburg im Breisgau" }; await setz("app:stammdaten", sd);
   // les miroirs : la porte de lecture lit les tables
   const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0]; for (const s of Object.keys((sp && sp.value) || {})) await sicher(s, db.query("select public.kv_spiegel_angleichen($1, true)", [s]));
   // ⑤ unfall : une déclaration au Verbandbuch, pas encore traitée (seuls les profils qui ont « lesen.verbandbuch » la voient)
