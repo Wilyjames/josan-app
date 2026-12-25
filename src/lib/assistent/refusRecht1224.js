@@ -33,6 +33,7 @@ const FELD = [
   [/^wi-/, /\b(umsatz\w*|gewinn\w*|marge\w*|rechnung\w*|bezahlt|gezahlt|mahnung\w*|minus|plus|erloes\w*|deckungsbeitrag|haengen geblieben)\b/],
   [/^(?:pro-|frei-f5$)/, /\b(projekt\w*|budget\w*|nachtrag\w*|nachtraege|soll|lv|a ?\d{3,5}|p ?\d{3,5})\b/],
   [/^(?:plan-f(?:4|13|27))$/, /\b(schicht\w*|einsatz|einsaetze|abgesagt|bestaetigt)\b/],
+  [/^koo-f6$/, /\b(ziele?n?|wochenziele?)\b/], [/^lohn-f6$/, /\b(weniger|unter plan|zu wenig|als geplant)\b/],
   [/^sys-/, /\b(doppelt\w*|rechte?|rolle|konto|konten|angemeldet|eingeloggt|system\w*)\b/],
   [/^(?:dok-f3|plan-f10|koo-f7)$/, /\b(geaendert|geloescht|aenderung\w*|verlauf|wer hat)\b/],
   [/^(?:qm-|frei-f4$)/, /\b(abweichung\w*|massnahme\w*|unfa\w*|audit\w*|maengel|mangel|pruefung\w*|kontrolle\w*|reklamation\w*)\b/],

@@ -8514,7 +8514,7 @@
      "cible": "statistikRepository.zuordnungSetzen"
     }
    ],
-   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:455 et :499 « Vorschlag annehmen »)",
+   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
    "bouton": null,
    "declencheur": "clic",
    "profil": "statistiker",

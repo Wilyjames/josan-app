@@ -1,5 +1,5 @@
 // Les quatre Teile des réglages (données inventées). L'égalité avec les scripts d'origine se prouve à part : scripts/planspiel-direkt-1223/gleich-einstellen.mjs
-import { describe, it, expect, vi } from 'vitest'
+import { beforeAll, describe, it, expect, vi } from 'vitest'
 import { RECHTE_ALLE } from '../../../planspiel1215/host/plan1222/regler/_probe.js'
 import { probeStand } from '../../../planspiel1215/host/plan1222/stunde/_probe.js'
 const gelesen = vi.hoisted(() => ({ args: [] }))
@@ -15,6 +15,7 @@ const TEILE = [einstellen, wirkung, auswahl, katalog], gib = (name, liefert, wer
 const lauf = async (jetzt, mit = true) => { const K = kontextNeu({ jetzt }), r = await laufen(K, [...TEILE, gib('quellen', 'Q', { soll: 'alt', leitstand: { weeks: [] } }), ...(mit ? [gib('graph', 'STUNDE', probeStand())] : [])]); return { K, r, E: K.werte.get('EINSTELLEN') } }
 
 describe('direkt · einstellen', () => {
+  beforeAll(() => lauf(Date.UTC(2026, 11, 23, 9)), 120000)   // le premier chargement des modules prend 18 à 20 s à lui seul : il ne compte pas dans le temps d'un essai
   it('Tag und Woche kommen aus der Uhr der Lesung ; jede Zeile hat Wert, Herkunft und Wirkung oder Grund', async () => {
     const { r, E } = await lauf(Date.UTC(2027, 0, 1, 9)); expect(r.bericht.filter((e) => e.zustand !== 'fertig')).toEqual([])
     expect(E).toMatchObject({ heute: '2027-01-01', kw: 'KW 53', stand: '2027-01-01T09:00:00.000Z' }); expect(E.zahlen.gezeigt).toBeGreaterThan(20)

@@ -21,6 +21,12 @@ describe(N, () => {
     for (let i = 0; i < 2; i++) await W.exec(fs.readFileSync(`supabase/rollback/${DANACH}_inverse.sql`, "utf8")); expect(await liste()).toEqual([LN]); expect(await code(halt("chefin", a, "fakt_weg"))).toBe("22023");
     for (let i = 0; i < 2; i++) await W.exec(fs.readFileSync(`supabase/migrations/${DANACH}.sql`, "utf8")); expect(await liste()).toEqual([LN, F]);
   });
+  it("ein Gerät hatte den Auftrag genommen und schweigt : nie « nichts geschrieben », sondern « unklar » für eine Person ; hält es ihn noch : nichts notiert", async () => {
+    const a = await auftrag("u1", LN), nimm = (id, bis) => q("update public.zwilling_auftraege set reserviert_mal = 1, reserviert_marke = gen_random_uuid(), reserviert_bis = now() + $2::interval where id = $1", [id, bis]);
+    await nimm(a, "1 minute"); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "faellig" }); expect(((await stand(a)).ergebnis || {}).fakt_fehlt_seit).toBeUndefined();
+    await nimm(a, "-1 minute"); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "fehler", ergebnis: { fehler: "unklar" } });
+    const l = (await als(W, "chefin", () => W.query("select public.zwilling_auftrag_unklar_lesen() r"))).rows[0].r; expect(JSON.stringify(l)).toContain(a);
+  });
   it("Grund weg : erst notiert, nach 24 Stunden mit Begründung zurückgezogen", async () => {
     const a = await auftrag("n1", LN); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "faellig", ergebnis: { fakt_fehlt_seit: expect.any(String) } });
     await vorEinemTag(a); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "verworfen", grund: expect.stringMatching(/^Automatisch zurückgezogen/) });
@@ -30,6 +36,12 @@ describe(N, () => {
     for (const [i, g] of [[a, "plafond_aus"], [a, null], [b, "fakt_weg"], [c, "fakt_weg"]]) expect(await code(halt("chefin", i, g))).toBe("22023"); expect(await code(halt("ma", a, "fakt_weg"))).toBe("42501"); expect((await stand(a)).status).toBe("faellig");
     await halt("chefin", s, "fakt_weg"); expect((await stand(s)).ergebnis.fakt_fehlt_seit).toBeTruthy();
     expect((await q("select has_function_privilege('anon', 'public.zwilling_auftrag_hebung_halt(uuid, text)', 'execute') a, has_function_privilege('authenticated', 'public.zwilling_fund_neu_gesten()', 'execute') b"))[0]).toEqual({ a: false, b: false });
+  });
+  it("die Beweisdatei für das TEST-Projekt : jeder Block sagt nur « ja » und lässt nichts stehen", async () => {
+    const sql = fs.readFileSync("scripts/zwilling-loest-1224/ln-anfordern-test.sql", "utf8"), bloecke = sql.match(/^do \$b\$[\s\S]*?^end \$b\$;$/gm); expect(bloecke).toHaveLength(5);
+    const vorher = (await q("select value from public.app_config where key = 'read_from'"))[0].value, n = (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n;
+    for (const [i, b] of bloecke.entries()) { const e = await W.exec(b).then(() => null, (x) => x); expect(String(e && e.message)).toMatch(new RegExp(`^BEWEIS ${i + 1} .*: ja`)); expect(e.message).not.toMatch(/NEIN|nicht geprüft/); }
+    expect((await q("select value from public.app_config where key = 'read_from'"))[0].value).toEqual(vorher); expect((await q("select count(*)::int n from public.zwilling_auftraege"))[0].n).toBe(n);
   });
   it("Inverse zweimal : wie vorher, nichts gelöscht ; noch einmal hin : es geht wieder", async () => {
     const a = await auftrag("n6", LN), n = (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n;

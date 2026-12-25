@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { voll, KARTE, materialWerkzeuge, TAG, SUED, MI } from "../../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../../modules/fuhrpark/logic.js";
-import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
+import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
 import { LOESUNGEN, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), nein = (...n) => async (S) => Object.fromEntries(S.map((s) => [s.id, s.leute.filter((p) => n.includes(p.name))]));
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
@@ -20,6 +20,16 @@ describe("was die Zeile im Plan meint", () => {
   it("eine Abwesenheit meint nur die Schichten dieser Person in ihren Tagen, nie den ganzen Tag ; nicht gelesen : keine", () => {
     const w = voll().weeks, alle = kommendeSchichten(w, JETZT), S = (a) => schichtenVon({ id: "abwesenheit:a1", name: "Abwesenheit", tag: MI }, alle, w, { heute: "2026-12-21", antraege: a }).map((s) => s.id), A = (m) => [{ id: "a1", maId: "p3", name: "Person p3", von: MI, bis: MI, ...m }];
     expect(S(A())).toEqual([SUED]); expect(S(A({ maId: "fremd", name: "Fremd" }))).toEqual([]); expect(S(A({ von: "2026-12-24", bis: "2026-12-24" }))).not.toContain(SUED); expect(S(null)).toEqual([]);
+  });
+});
+describe("die Schicht von heute hat schon begonnen", () => {
+  it("der Grund nennt sie mit ihrer Uhrzeit, statt « keine kommende Schicht » ; vorbei heißt vorbei, und kein Ersatz wird versprochen", async () => {
+    const w = voll().weeks, mit = (uhr) => { const st = leer(voll(), 1, "Person p3"); st.weeks[0].blocks[1].days[2].uhrzeit = uhr; return st; }, um = Date.parse("2026-12-23T11:00:00Z");
+    const g = async (uhr, d = D) => (await ersatzWege([d], { standVon: () => mit(uhr), jetzt: um, absagen: ohne })).je[d.id];
+    expect(await g("08:00-18:00")).toEqual({ wege: [], grund: "Die Schicht Süd läuft schon seit 08:00. Ein Ersatz dafür ist hier nicht gerechnet." });
+    expect((await g("05:00-11:00")).grund).toBe("Die Schicht Süd ist seit 11:00 vorbei."); expect((await g("11:30-02:00")).grund).toMatch(/läuft schon seit 11:30/);
+    expect((await g("08:00-18:00", { id: "signal:x", name: "etwas" })).grund).toBe("Dieser Eintrag ist keine kommende Schicht im Plan.");
+    expect(keineSchichtSatz({ id: "schicht:1-1" }, w, um, { heute: MI })).toBe("Dieser Eintrag ist keine kommende Schicht im Plan.");
   });
 });
 describe("die Wege", () => {

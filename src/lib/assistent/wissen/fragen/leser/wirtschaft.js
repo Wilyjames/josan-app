@@ -1,7 +1,7 @@
 // JOSAN · Fragen des Katalogs : WIRTSCHAFT (wi-f1 … wi-f8). Die Zahlen sind die der Bildschirme: wirtschaftModell1222.js (Kosten, Erlös, Ergebnis je Baustelle),
 // statistik/logic.js (Zuordnung, Kosten je Kategorie), anomalien.js (was aus der Reihe fällt), smart/bilanzWoche.js. Arbeitskosten: nur in der Summe einer Baustelle.
-import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
-import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
+import { defizitAnalyse, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
+import { kostenListe, istOffeneKosten } from "../../../../../modules/statistik/offeneKosten1225.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
 import { BUERO_PROFILE } from "../../szenario.js"; import { ansichtenVon } from "../../../../roles.js";
 import { rechtOderListe1219 } from "../../../../rollenRecht1219.js";
@@ -144,9 +144,8 @@ export const WIRTSCHAFT = {
     titel: "Kosten ohne Zuordnung", quelle: "Statistik (Zuordnung der Kosten)", braucht: ["wirtschaftKosten"], gern: ["plan"],
     leser(x) {
       const { positionen, zuordnungen, einstellungen } = x.q.wirtschaftKosten, eins = allEinsaetze({ weeks: x.weeks }), z = x.f.zeit.genannt ? zeitraum(x.f) : null;
-      const gemein = /gemeinkosten|overhead/iu.test(txt(x.f.text)) || /gemeinkosten|overhead/iu.test(txt(x.f.roh)); const orte = [...new Map(eins.filter((e) => txt(e.baustelle) && e.baustelle !== "—").map((e) => [`${e.baustelle}|${txt(e.anr)}`, { baustelle: txt(e.baustelle), anr: txt(e.anr) }])).values()];
-      const offen = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte })
-        .filter((k) => k.status === "vorschlag" && (!gemein || k.nichtUmlegen) && (!z || inZeit(k.datum, z)));
+      const gemein = /gemeinkosten|overhead/iu.test(txt(x.f.text)) || /gemeinkosten|overhead/iu.test(txt(x.f.roh)); 
+      const offen = kostenListe({ alleKosten: positionen, zuordnungen, einstellungen }, eins).filter((k) => (gemein ? k.status === "vorschlag" && k.nichtUmlegen : istOffeneKosten(k)) && (!z || inZeit(k.datum, z)));
       const wann = z ? `${z.wort}: ` : "";
       if (gemein) { const g = runden(offen.reduce((t, k) => t + (Number(k.betrag) || 0), 0)); return satz(offen.length ? `${wann}${euro(g)} Gemeinkosten, das sind Kosten, die auf keine Baustelle verteilt werden.` : `${wann}Es sind keine Gemeinkosten gebucht.`, offen.map((k) => ({ text: `${txt(kostenPositionLabel(k)).replace(/\s*\[[^\]]+\]$/, "")}: ${euro(Number(k.betrag) || 0)}, ${datum(k.datum)}`, ziel: ZUORD })), { ziel: ZUORD, max: 10, grenze: OHNE_LOHN }); }   // S1 25.12
       if (!offen.length) return satz(`${wann}Alle Kosten sind zugeordnet.`, [], { ziel: ZUORD, grenze: OHNE_LOHN });

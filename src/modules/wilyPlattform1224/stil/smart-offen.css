@@ -148,5 +148,5 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan{padding:var(--jo-2)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl[role="group"]{flex:1 1 100%;flex-wrap:nowrap;gap:.25rem}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl[role="group"]>button{flex:1 1 0;min-width:0;padding:0}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel input{max-width:none;font-size:1rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel input{max-width:none;font-size:max(1rem,var(--fs-md))}
 }

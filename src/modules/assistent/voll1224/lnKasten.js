@@ -2,11 +2,11 @@
 // Six boutons sans phrase : Leistungszeitraum akzeptieren, manuell zuordnen, anderer Baustelle zuordnen ; Leistungsnachweis neu zuordnen, entkoppeln, Datei löschen.
 // Les listes et les conditions sont celles de l'écran (ln/management.js, BoxKarte.jsx, EintragKarte.jsx) ; la croix du plan suit la porte, comme dans hooks.js. Rien ne part au Kunde.
 import { txt, klein, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay } from "../../../lib/dates.js";
-import { enthaelt, kurz, planWochen, PLAN_FEHLT, zeitDit } from "./projektHilfe.js"; import { eintraege, haken, recJetzt, spanne } from "./lnPruefen.js"; import { grundIm, eins } from "./lnEingang.js";
+import { enthaelt, nennt, kurz, planWochen, PLAN_FEHLT, zeitDit } from "./projektHilfe.js"; import { eintraege, haken, recJetzt, spanne } from "./lnPruefen.js"; import { grundIm, eins } from "./lnEingang.js";
 
 export const KASTEN_TUER = Object.freeze({ ZEIT: "lnZeitraumUebernehmen", ZEIT_UM: "lnZeitraumUmhaengen", UM: "lnUmhaengen", LOS: "lnEntkoppeln", DATEI: "lnDateiLoeschen" });
 const NICHT = "Die Leistungsnachweise sind nicht gelesen. Es wird nichts geändert.", iso = (d) => (d instanceof Date ? isoDay(d) : txt(d).slice(0, 10) || null), tagIso = (w, d) => iso(dayDate(w.monday, d));
-const zeitraum = (a, b) => (a === b ? anzeigeTag(a) : `${anzeigeTag(a)} bis ${anzeigeTag(b)}`), da = (s, x) => enthaelt(s, x.title) || (txt(x.anr) && enthaelt(s, x.anr));
+const zeitraum = (a, b) => (a === b ? anzeigeTag(a) : `${anzeigeTag(a)} bis ${anzeigeTag(b)}`), da = (s, x) => nennt(s, x.title) || (txt(x.anr) && enthaelt(s, x.anr));
 /** « … von Hanau auf Kassel um » : d'où, et vers où. */
 const nach = (kopf) => { const m = /^(.*?)\s+(?:auf|zu|zur|nach|an)\s+((?:(?!\s(?:auf|nach)\s).)+?)\s+(?:um|zu)[.!]*$/iu.exec(kopf); return m ? { von: m[1], ziel: m[2] } : { von: kopf, ziel: "" }; };
 const falsch = (bsp) => ({ halt: `Diesen Zeitraum verstehe ich nicht. ${bsp}` });
@@ -51,7 +51,7 @@ const posten = (e) => ({ key: e.key0, st: e.rec.st || "", ts: txt(e.rec.ts), fil
 async function umLesen(o) {
   const bsp = "Zum Beispiel: Häng den Leistungsnachweis von Hanau vom 15.12. auf Kassel um"; const { kopf } = grundIm(o.satz), T = nach(kopf); if (!T.ziel) return { halt: `Wily braucht die neue Baustelle. ${bsp}` };
   const w = await nachweis(o, T.von, ["eingereicht"], () => true, bsp, "Es wartet gerade kein Leistungsnachweis auf eine Prüfung. Ein angenommener muss zuerst zurückgenommen werden."); if (w.halt) return w; const e = w.x;
-  const M = await import("../../ln/management.js"), st = await o.lesen.lnStand(); if (!st) return { halt: NICHT }; const alle = M.reZuordnungZiele(e.week, e, st, sdVon(o.welt)).filter((z) => enthaelt(T.ziel, z.title)), wann = zeitDit(T.ziel, o.jetzt) || { ab: e.iso, bis: e.iso }, z = wann.falsch ? [] : alle.filter((x) => iso(x.dd) >= wann.ab && iso(x.dd) <= wann.bis);
+  const M = await import("../../ln/management.js"), st = await o.lesen.lnStand(); if (!st) return { halt: NICHT }; const alle = M.reZuordnungZiele(e.week, e, st, sdVon(o.welt)).filter((z) => nennt(T.ziel, z.title)), wann = zeitDit(T.ziel, o.jetzt) || { ab: e.iso, bis: e.iso }, z = wann.falsch ? [] : alle.filter((x) => iso(x.dd) >= wann.ab && iso(x.dd) <= wann.bis);
   if (!z.length) return { halt: alle.length ? `Am ${anzeigeTag(e.iso)} ist dort nichts geplant. Nenn den Tag dazu: … auf ${alle[0].title} am ${anzeigeTag(iso(alle[0].dd))} um` : "Die neue Baustelle steht in dieser Woche nicht im Plan.", zeilen: [["Bisher", nwZeile(e)], ...alle.slice(0, 5).map((x) => ["Möglich", `${x.title}, ${anzeigeTag(iso(x.dd))}`])] };
   if (z.length > 1) return { halt: "Mehrere Tage passen. Nenn bitte einen.", zeilen: z.slice(0, 5).map((x) => ["Möglich", `${x.title}, ${anzeigeTag(iso(x.dd))}`]) }; const x = z[0]; if (st[x.key]) return { halt: "Auf der neuen Baustelle liegt an diesem Tag schon ein Leistungsnachweis. Es wird nichts überschrieben.", zeilen: [["Neu", `${x.title}, ${anzeigeTag(iso(x.dd))}`]] };
   return { zeilen: [["Bisher", nwZeile(e)], ["Neu", `${x.title}, ${anzeigeTag(iso(x.dd))}`]], offen: ["Danach wartet er bei der neuen Baustelle auf die Prüfung."], schritt: { porte: KASTEN_TUER.UM, args: { p: posten(e), zielKey: x.key, zielTitel: x.title, zielIso: iso(x.dd) }, text: `Den Leistungsnachweis auf ${x.title} umhängen` } };

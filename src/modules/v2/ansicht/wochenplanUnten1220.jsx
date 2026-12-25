@@ -43,7 +43,7 @@ function Block({ b }) {
   useEffect(() => {
     if (!b.offen || !zeile.current) return undefined;
     if (typeof IntersectionObserver !== "function") { setAuf(true); return undefined; }
-    const io = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { io.disconnect(); setAuf(true); } }, { rootMargin: "800px 0px" });
+    const io = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { io.disconnect(); setAuf(true); } }, { rootMargin: "100% 0%" });
     io.observe(zeile.current);
     return () => io.disconnect();
   }, [b.offen]);

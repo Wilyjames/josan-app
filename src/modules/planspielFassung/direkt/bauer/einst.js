@@ -81,7 +81,7 @@ export function schluesselBauen(rf) {
 }
 
 /** Ce que l'app ne lit que pour la direction (regler/lesen.js, quellen.js) : pour un autre profil ce n'est pas une panne. */
-const NUR_LEITUNG = new Set(['autonomie', 'katalog', 'modelle', 'netzVerlauf', 'traeger', 'stufe5', 'dossier'])
+const NUR_LEITUNG = new Set(['autonomie', 'katalog', 'modelle', 'netzVerlauf', 'traeger', 'stufe5', 'schwellen', 'dossier'])
 /** Les lectures absentes, chacune une fois : refusée à ce profil, ou tombée. Le pupitre est dit par PULT. */
 export function fehlendes(rkat, pult, profil) {
   const zu = !LEITUNG.includes(profil), eigen = pult.some((x) => x.quelle === 'pult')

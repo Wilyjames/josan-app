@@ -441,7 +441,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnmanager setzt im Schirm AZK-Einstellungen einen Wert ab einem Monat (je MA oder Standard).",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:61"
    },
    "erkennung": {
     "heute": "azkEinstellungenRepository.setzen src/modules/lohn/azkEinstellungen.js:74",
@@ -464,7 +464,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
-     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:61",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Regler ohne Wirkung: -",

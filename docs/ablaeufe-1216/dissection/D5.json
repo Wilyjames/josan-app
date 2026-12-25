@@ -370,9 +370,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67",
-    "src/modules/zwillingRegler/stufe5/stand.js:42",
-    "src/modules/zwillingRegler/stufe5/stand.js:51",
-    "src/modules/zwillingRegler/stufe5/stand.js:52"
+    "src/modules/zwillingRegler/stufe5/stand.js:43",
+    "src/modules/zwillingRegler/stufe5/stand.js:52",
+    "src/modules/zwillingRegler/stufe5/stand.js:53"
    ]
   },
   {
@@ -396,7 +396,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:75",
-    "src/modules/zwillingRegler/stufe5/stand.js:57"
+    "src/modules/zwillingRegler/stufe5/stand.js:58"
    ]
   },
   {
@@ -897,7 +897,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -1174,8 +1174,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:29",
-    "src/modules/zwillingZustand/laden.js:31"
+    "src/modules/zwillingZustand/laden.js:30",
+    "src/modules/zwillingZustand/laden.js:32"
    ]
   },
   {
@@ -1212,7 +1212,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:85"
+    "src/modules/zwillingZustand/laden.js:86"
    ]
   },
   {
@@ -1284,7 +1284,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:93"
+    "src/modules/zwillingZustand/laden.js:94"
    ]
   },
   {
@@ -1309,7 +1309,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:104"
+    "src/modules/zwillingZustand/laden.js:105"
    ]
   },
   {
@@ -3205,7 +3205,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:143",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:147",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3213,10 +3213,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:79",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:86",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:83",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:93",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:94"
    ]
   },
   {
@@ -4765,7 +4765,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -5087,7 +5087,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stufe5/stand.js:52"
+    "src/modules/zwillingRegler/stufe5/stand.js:53"
    ]
   },
   {
@@ -5106,7 +5106,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stufe5/stand.js:57"
+    "src/modules/zwillingRegler/stufe5/stand.js:58"
    ]
   },
   {
@@ -5174,7 +5174,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:78",
+   "recht": "src/modules/zwillingZustand/laden.js:79",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5182,7 +5182,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:85"
+    "src/modules/zwillingZustand/laden.js:86"
    ]
   },
   {
@@ -5212,7 +5212,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:91",
+   "recht": "src/modules/zwillingZustand/laden.js:92",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5220,7 +5220,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:93"
+    "src/modules/zwillingZustand/laden.js:94"
    ]
   },
   {
@@ -5230,7 +5230,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:102",
+   "recht": "src/modules/zwillingZustand/laden.js:103",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5238,7 +5238,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:104"
+    "src/modules/zwillingZustand/laden.js:105"
    ]
   },
   {
@@ -8368,7 +8368,7 @@
    "notiz": "D5bis, D5.regler.stufe5Schwellen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stufe5/stand.js:52"
+    "src/modules/zwillingRegler/stufe5/stand.js:53"
    ]
   },
   {
@@ -8995,7 +8995,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:91",
+   "recht": "src/modules/zwillingZustand/laden.js:92",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -9583,7 +9583,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:31"
+    "beleg": "src/modules/zwillingZustand/laden.js:32"
    },
    "endSignal": {
     "name": "Verlauf band_handeln gehandelt",
@@ -18004,7 +18004,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Gemessene Fälle (Median 4 Wochen) einer Schwellenzeile (relance aufgabe_eskalation/nachtrag, vorwarnung nachweis)",
-    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:76"
+    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:77"
    },
    "erkennung": {
     "heute": null,
@@ -18026,7 +18026,7 @@
      "ecran": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:82",
      "nr": 1,
      "titel_de": "Grenzen Minimum/Maximum setzen (Stufe 5 aktivieren) oder Anpassung zurücknehmen",
-     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:53",
      "schreibt": "RPC zwilling_stufe5_setzen / zwilling_stufe5_rueckgaengig + Client-Journal",
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60",
@@ -18041,8 +18041,8 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/stufe5/useStufe5.js:26",
-      "5": "src/modules/zwillingRegler/stufe5/stand.js:52"
+      "4": "src/modules/zwillingRegler/stufe5/useStufe5.js:27",
+      "5": "src/modules/zwillingRegler/stufe5/stand.js:53"
      },
      "regler": {
       "wo": "Regler",
@@ -18058,7 +18058,7 @@
    "von": [],
    "verkettung_stufe": {
     "art": "eigen",
-    "beleg": "src/modules/zwillingRegler/stufe5/useStufe5.js:26"
+    "beleg": "src/modules/zwillingRegler/stufe5/useStufe5.js:27"
    },
    "katalog_alt": []
   },
@@ -19767,7 +19767,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19783,7 +19783,7 @@
      "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:74",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -19812,7 +19812,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:93",
+     "schreibt": "src/modules/zwillingZustand/laden.js:94",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -19854,7 +19854,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:104"
+    "beleg": "src/modules/zwillingZustand/laden.js:105"
    },
    "endSignal": {
     "name": "Fakt geschlossen durch Server bei Datumswechsel (laut Kommentar)",
@@ -19902,7 +19902,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:104",
+     "schreibt": "src/modules/zwillingZustand/laden.js:105",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -19912,7 +19912,7 @@
      "signal": "Netz-Vorschlag starten abwesenheit_ersatz (aus Fakt ausfall)"
     },
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:104",
+     "schreibt": "src/modules/zwillingZustand/laden.js:105",
      "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
      "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     }
@@ -19949,7 +19949,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19969,7 +19969,7 @@
       "unterkunft",
       "fuhrpark"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Startet das Server-Ablauf baustellenende.",
       "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.",
@@ -19998,7 +19998,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:93",
+     "schreibt": "src/modules/zwillingZustand/laden.js:94",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -20040,7 +20040,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    },
    "endSignal": {
     "name": "keins",
@@ -20056,7 +20056,7 @@
      "beleg": "src/modules/zwillingZustand/assistenten.js:89",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Meldet den abgelehnten LN; lnBefund zeigt ihn rot.",
       "2": "Regler ohne Wirkung: kein Neu-Einreichen vorgeschlagen.",
@@ -20085,7 +20085,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:93",
+     "schreibt": "src/modules/zwillingZustand/laden.js:94",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -20241,7 +20241,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20259,7 +20259,7 @@
      "auch": [
       "einsatzleiter"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -20288,7 +20288,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:93",
+     "schreibt": "src/modules/zwillingZustand/laden.js:94",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -20330,7 +20330,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20348,7 +20348,7 @@
      "auch": [
       "chefin"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).",
       "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.",
@@ -20377,7 +20377,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:93",
+     "schreibt": "src/modules/zwillingZustand/laden.js:94",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -20423,7 +20423,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:85"
+    "beleg": "src/modules/zwillingZustand/laden.js:86"
    },
    "endSignal": {
     "name": "Fakt schliesst, wenn Server ihn nicht mehr gemeldet bekommt (Gruppe)",
@@ -20449,7 +20449,7 @@
       "lnb",
       "qm"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:78",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:79",
      "stufen": {
       "1": "Fakt erscheint in der Warteschlange der Inhaber-Profile.",
       "2": "Regler ohne Wirkung: Vorschläge nur über Band-Aktion (D5.band.bandHandeln).",
@@ -20458,7 +20458,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingZustand/laden.js:85",
+      "1": "src/modules/zwillingZustand/laden.js:86",
       "2": null,
       "3": null,
       "4": null,
@@ -21883,7 +21883,7 @@
      "beleg": "src/modules/zwillingZustand/planAenderung.js:28",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:92",
      "stufen": {
       "1": "Meldet die Planänderung an alle Profile des Ereignisses.",
       "2": "Regler ohne Wirkung: kein Folgevorschlag.",
@@ -21941,7 +21941,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
@@ -21949,11 +21949,11 @@
    },
    "signal": {
     "name": "n3_prognose_ist_merken",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    },
    "endSignal": {
     "name": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
    },
    "schritte": [
     {
@@ -21962,7 +21962,7 @@
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
      "nr": 1,
      "titel_de": "Prognosezeilen künftiger KW je Art speichern",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45",
      "schreibt": "RPC n3_prognose_ist_merken",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213660000_n3_prognose_ist.sql:82",
@@ -21977,13 +21977,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+      "4": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:57"
+      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:59"
      },
      "schutz": null
     }
@@ -22522,7 +22522,7 @@
    "titel": "Ab wie vielen Fällen? (SchwellenZahlen.jsx)",
    "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
    "wo": [
-    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
+    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:65"
    ]
   },
   {
@@ -22793,7 +22793,7 @@
    },
    "signal": {
     "name": "Fakt der Bande (zwilling_fakten_lesen)",
-    "beleg": "src/modules/zwillingZustand/laden.js:31"
+    "beleg": "src/modules/zwillingZustand/laden.js:32"
    }
   },
   {
@@ -23808,7 +23808,7 @@
    "ablauf": "D5.regler.stufe5Schwellen",
    "art": "frist_cron",
    "text_de": "Gemessene Fälle (Median 4 Wochen) einer Schwellenzeile (relance aufgabe_eskalation/nachtrag, vorwarnung nachweis)",
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:76",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:77",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Die Anpassung selbst geschieht serverseitig (nicht in diesem Lot); hier nur Grenzen setzen/zurücknehmen."
@@ -24095,7 +24095,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    }
   },
   {
@@ -24109,7 +24109,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:104"
+    "beleg": "src/modules/zwillingZustand/laden.js:105"
    }
   },
   {
@@ -24123,7 +24123,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    }
   },
   {
@@ -24137,7 +24137,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    }
   },
   {
@@ -24165,7 +24165,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    }
   },
   {
@@ -24179,7 +24179,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:93"
+    "beleg": "src/modules/zwillingZustand/laden.js:94"
    }
   },
   {
@@ -24193,7 +24193,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:85"
+    "beleg": "src/modules/zwillingZustand/laden.js:86"
    }
   },
   {
@@ -24424,14 +24424,14 @@
    "ablauf": "D5.zwillingRegler.prognoseFotoMerken",
    "art": "app_eingabe",
    "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
     "fehlt_de": "Ein täglicher Cron fehlt: ohne Besuch des Vorausblicks entsteht kein Foto."
    },
    "signal": {
     "name": "n3_prognose_ist_merken",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    }
   },
   {
@@ -25144,7 +25144,7 @@
    "id": "ROW.prognoseFoto",
    "art": "nie_gelesen",
    "regler": "keiner (Schalter n3:q2_reste_1213)",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:56",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:58",
    "anschluss_de": "Als Systemaufgabe ohne Stufe in einen Cron verlegen.",
    "lot": 7
   },
@@ -25208,7 +25208,7 @@
    "id": "row.lot09.ereignisStufe",
    "art": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
-   "beleg": "src/modules/zwillingZustand/laden.js:90",
+   "beleg": "src/modules/zwillingZustand/laden.js:91",
    "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
    "lot": 9
   },
@@ -26215,7 +26215,7 @@
    "id": "S.stufe5.grenzen",
    "art": "grenze",
    "deckel": null,
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:83",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:84",
    "text_de": "Stufe-5-Grenzen ganzzahlig, Minimum ≥1, Maximum ≤90 Tage bzw. 720 Stunden; Hinweis 'nie Lohn oder Geld' nur Text (Stufe5Zeile.jsx:108).",
    "als_regler_de": "Kappen als einstellbare Obergrenzen; Lohn/Geld-Ausschluss serverseitig prüfen.",
    "lot": 8

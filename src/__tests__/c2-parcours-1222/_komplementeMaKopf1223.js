@@ -5,6 +5,9 @@
 //  fois ; tout autre écart reste rouge. Lue par ma-karten-1222 et titel-normal-ma-1222.
 // ============================================================
 const PAARE = Object.freeze([
+  // Zug 48 (25.12, Chef : ce qui était au menu revient) : « Anträge » de nouveau dans le menu de l'entête
+  [" import { zuAntraege } from \"../../lib/navigation/zuAntraege.js\";", ""],
+  ["<button type=\"button\" className=\"mx-row\" data-anker=\"ma-kopf-antraege\" onClick={() => { zu(); zuAntraege(); }}>\n        <span className=\"mx-ri\" aria-hidden=\"true\"><Ic n=\"doc\" /></span><span className=\"mx-tx\"><b>{tt(\"Anträge\")}</b></span><Ic n=\"chev\" /></button>", ""],
   ["useEffect, useRef, useState } from", "useEffect, useState } from"],
   ['import { herkunftMerken, herkunftDurch, herkunftGeste, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; ', ""],
   ['import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; ', ""],

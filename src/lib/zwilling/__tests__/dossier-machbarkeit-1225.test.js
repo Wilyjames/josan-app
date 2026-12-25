@@ -98,5 +98,10 @@ describe("le plus petit changement, rejoué", () => {
     const w = mit(["Musterstadt", { 3: [["150 SA"]] }]); w.antraege.push({ id: "a-2", typ: "urlaub", status: "genehmigt", mitarbeiterId: "ma-bernd", name: "Bernd Muster", von: "2026-10-15", bis: "2026-10-15" }); expect(eine(w, S(2, 3)).z).toMatchObject({ antwort: "gesperrt", hilfe: null });
     expect(eine(mit(["Musterstadt", { 1: [["325 BÜP"]] }]), S(2, 1), { mitHilfe: false }).z.hilfe).toBe(null);
   });
+  it("ein freies Fahrzeug gibt keine Person : die Hilfe sagt, wer danach noch fehlt", () => {
+    const id = S(2, 3).id, w = (n) => { const x = mit(["Musterstadt", { 3: Array(n).fill(["150 SA"]) }]); x.antraege.push({ id: "a-2", typ: "urlaub", status: "genehmigt", mitarbeiterId: "ma-bernd", name: "Bernd Muster", von: "2026-10-15", bis: "2026-10-15" }); return x; }, mittel = { [id]: { gruende: [{ grund: "fahrzeug", text: "Fahrzeug fehlt.", loesbar: false }], quellen: [] } };
+    expect(eine(w(1), S(2, 3), { mittel }).z.hilfe).toMatchObject({ art: "fahrzeug", bleibt: 1, text: expect.stringMatching(/ Danach fehlt noch 1 Person\.$/) }); expect(eine(w(2), S(2, 3), { mittel }).z.hilfe.text).toMatch(/ Danach fehlen noch 2 Personen\.$/);
+    const frei = eine(mit(["Musterstadt", { 3: [["150 SA"]] }]), S(2, 3), { mittel }).z.hilfe; expect(frei.text).not.toMatch(/Danach/); expect(frei.bleibt).toBeUndefined();
+  });
   it("rien n'est écrit dans le plan reçu", () => { const w = mit(["Musterstadt", { 1: [["325 BÜP"]] }]), v = JSON.stringify(w); eine(w, S(2, 1)); expect(JSON.stringify(w)).toBe(v); });
 });
