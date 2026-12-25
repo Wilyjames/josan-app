@@ -420,4 +420,10 @@ export default [
   ["material", "steht n die bestellung vom piet noch offen oder haste die schon wegjeschickt", "mat-f25"],
   ["material", "kommt die lieferung heut noch oder wat", "mat-f25"],
   ["material", "kiek ma ob die bestellung von letzter woche schon bestätigt is", "mat-f25"],
+  ["kraftstoff", "Gib alle unauffälligen Belege frei", "g:kb_woche_frei"],
+  ["fuhrpark", "Der Kratzer an der Tür von Kombi 3 ist behoben", "g:fz_behoben"],
+  ["verwaltung", "Trag bei Joris Fernbach den Notfallkontakt ein: Schwester, 0170 1234567", "g:person_notfall"],
+  ["unterkunft", "Tausch die Betten von Alba Testmann und Bruno Probst-Probe", "g:uk_bett_tausch"],
+  ["lohn", "Gleich das Minus von Cleo Musterfeld im Dezember nicht aus", "g:azk-minus-lassen"],
+  ["lohn", "Lass die Minusstunden von Cleo Musterfeld im Dezember stehen", "g:azk-minus-lassen"],
 ];
