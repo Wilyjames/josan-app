@@ -12,7 +12,7 @@ const stueckVon = (s) => { const z = [...s.replace(/\d{1,2}\.\d{1,2}\.\d{4}/gu, 
 /** « von Testdorf nach Modellingen » : die zwei Baustellen in dieser Folge, sonst null. */
 const zweiOrte = (s, orte) => { const k = s.toLowerCase(), l = (orte || []).map((o) => ({ o, i: k.indexOf(String(o).toLowerCase().split(/\s/u)[0]) })).filter((x) => x.i >= 0).sort((x, y) => x.i - y.i); return l.length === 2 ? [l[0].o, l[1].o] : null; };
 /** « für Tunnel » : das zweite Wort einer einzigen Baustelle (« Übungstal Tunnel »). */
-const ortWort = (s, orte) => { const l = (orte || []).filter((o) => String(o).split(/\s+/u).slice(1).some((x) => x.length > 4 && new RegExp(`(?:für|auf|in|im|nach|zum?r?)\\s+(?:den\\s+|die\\s+|das\\s+)?${x}(?!\\p{L})`, "iu").test(s))); return l.length === 1 ? l[0] : ""; };
+const ortWort = (s, orte) => { const l = (orte || []).filter((o) => String(o).split(/\s+/u).slice(1).some((x) => x.length > 4 && new RegExp(`(?:für|auf|in|im|nach|zum?r?)\\s+(?:den\\s+|die\\s+|das\\s+)?${x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?!\\p{L})`, "iu").test(s))); return l.length === 1 ? l[0] : ""; };
 const MONATE = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 /** « bis Dezember 28 », « bis 12.2028 » → 12.2028. */
 const bisMonat = (s) => { const m = /(?:bis|gültig)\s+(?:zum\s+|ende\s+|im\s+)?(\p{L}{3,9})\s+(?:20)?(\d{2})(?!\d)/iu.exec(s), i = m ? MONATE.indexOf(m[1].toLowerCase()) : -1; if (i >= 0) return `${String(i + 1).padStart(2, "0")}.20${m[2]}`; const n = /bis\s+(?:zum\s+)?((?:\d{1,2}\.)?\d{1,2}\.20\d{2})/iu.exec(s); return n ? n[1] : ""; };
