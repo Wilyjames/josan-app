@@ -112,7 +112,7 @@ export function vorhersageIstBefund({ vorhersagen = null, weeks = null, heute, f
   const daneben = zeilen.filter((z) => z.key.startsWith("v|") && z.ton === "orange").length;
   return {
     titel: verglichen ? `${verglichen} ${verglichen === 1 ? "Woche" : "Wochen"} verglichen — im Mittel ${mittel}\u00a0% Abweichung` : liste.length ? "Vorhersage festgehalten — noch keine Woche abgeschlossen" : "Noch keine Vorhersage gespeichert",
-    sub: "Die Vorhersage einer Woche (Stunden aus Plan und Status) wird mit einem Klick festgehalten und nach dem Sonntag gegen das gemessene Ist gelegt. Stunden, keine Beträge.",
+    sub: "Die Vorhersage einer Woche (Stunden aus Plan und Status) wird vor der Woche festgehalten und nach dem Sonntag gegen das gemessene Ist gelegt. Stunden, keine Beträge.",
     ruhig: !zeilen.length,
     ruhigText: "Vorhersage gegen Ist: keine Woche im Plan",
     ruhigSub: "Sobald Schichten geplant sind, kann ihre Vorhersage festgehalten werden.",

@@ -176,6 +176,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .ko-aufgaben .sec-h>.kf-chip{margin-inline:0 auto}
  .shell .content [data-tel-filter][data-tel-filter]>:is(.wide,.conf-pill){order:0}
  .shell .content [data-tel-filter][data-tel-filter][data-zu]>:not(.wide,.conf-pill,.tel-filter-knopf){display:none}
+ .shell .content .taa-filter[data-tel-filter]>.taa-f.taa-f:not(.wide){flex:1 1 calc(50% - .5rem);min-width:8rem;max-width:100%}
  .shell .content .sec-b>.kf-lt-akt:has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
 }
 /* ⑫ MA-TELEFON 24.12, téléphone, Wochenplan, les personnes d'une Schicht : une carte par personne au lieu d'un tableau replié en deux colonnes

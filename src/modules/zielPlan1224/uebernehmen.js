@@ -83,7 +83,7 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
   const uhrzeit = `${k.schicht.von}-${k.schicht.bis}`, personen = new Set(zeilen.flatMap((z) => Object.values(z.perDay).map((x) => x.maId).filter(Boolean)));
   const tagText = tage.map((t) => `${TAGE[index.get(t.tag)]} ${t.datum.slice(0, 6)}`).join(", ");
   // le matériel : seulement si ce chantier a déjà tourné — ce qu'il a porté alors, écrit dans le même Kasten (même écriture, même Rückgängig)
-  const mat = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), material = mat ? mat.artikel : [], addr = adresseVon(stand.weeks, k.baustelle, adresse);
+  const m0 = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), m1 = k.material && k.material.montag < k.woche.montag ? k.material : null, mat = m1 && (!m0 || m1.montag > m0.montag) ? m1 : m0, material = mat ? mat.artikel : [], addr = adresseVon(stand.weeks, k.baustelle, adresse);
   const ruf = { baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })), ...(k.kaesten ? { kaesten: k.kaesten } : {}) }, platz = platzVerteilen(wocheEntpacken(woche), ruf), wohin = platzText(platz, k.baustelle), neuerKasten = platz.rest.tage.length > 0;
   if (!platz.fuellen.length && !neuerKasten) return { ok: false, halt: "Dieser Plan bringt keine Person dazu: seine offenen Posten stehen schon im Wochenplan." };
   return { ok: true,
@@ -96,7 +96,7 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
       ...(plan.nachweisOffen ? [`${plan.nachweisOffen} ${plan.nachweisOffen === 1 ? "Nachweis ist" : "Nachweise sind"} noch zu bestätigen.`] : []),
       ...(wohin.hinweis ? [wohin.hinweis] : []), ...(mat && !neuerKasten ? ["Zum bestehenden Eintrag kommt kein Material dazu."] : []),
       "Die Personen erfahren es erst mit „Plan senden“. Unterkunft, Fahrzeug und Fahrt trägst du danach ein."],
-    nachJa: { plan: { stand: "macht", text: wohin.zeile }, material: !mat ? { stand: "offen", text: "Für diese Baustelle ist noch kein Material bekannt" } : !neuerKasten ? { stand: "nichts", text: "Bleibt, wie es im bestehenden Eintrag steht" } : { stand: "macht", text: `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie in KW ${mat.kw}${platz.fuellen.length ? ", nur im neuen Eintrag" : ""}` } },
+    nachJa: { plan: { stand: "macht", text: wohin.zeile }, material: !mat ? { stand: "offen", text: "In den gelesenen Wochen steht für diese Baustelle kein Material" } : !neuerKasten ? { stand: "nichts", text: "Bleibt, wie es im bestehenden Eintrag steht" } : { stand: "macht", text: `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie in KW ${mat.kw}${platz.fuellen.length ? ", nur im neuen Eintrag" : ""}` } },
     text: `${k.baustelle} in KW ${k.woche.kw} mit dem Team von Plan ${plan.buchstabe} in den Wochenplan eintragen` };
 }
 

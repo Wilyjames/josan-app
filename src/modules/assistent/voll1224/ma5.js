@@ -4,14 +4,11 @@
 //  Mêmes juges et mêmes chiffres que les feuilles Tank (KraftstoffAnfrage, TankNachtraeglich) et Material (MaterialBlattUebergabe, VerlustMaMelden).
 //  `lesen` n'écrit rien ; portes : ma5Tueren.js. Une photo se choisit après le « Ja ».
 // ============================================================
-import { euro } from "../../../lib/format.js"; import { txt, klein, periodeLesen, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js"; import { kahl, nenn, grundAus } from "./ma4.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, periodeLesen, rufNeu } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, dayDate, dateLabel, DAYS } from "../../../lib/dates.js"; import { kahl, nenn, grundAus, alsNachricht } from "./ma4.js"; import { vergangenerTag } from "./ma6.js";
 
 export const MA5_TUER = Object.freeze({ TANKGELD: "maTankAnfrage", TANK_ZURUECK: "maTankAnfrageZurueckziehen", BELEG_WEG: "maBelegVerloren", NOTFALL: "maNotfallTankung", ANNAHME: "maUebergabeAntwort", RUECKGABE: "maMaterialZurueck", VERLUST: "maMaterialVerlust" });
 const PROFIL_FEHLT = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
 const zahlDe = (s) => Number(String(s).replace(/\.(?=\d{3}\b)/gu, "").replace(",", ".")); const tagVon = (a) => { const i = (a && a.schichtInfo) || {}; return [i.datum, i.baustelle].filter(Boolean).join(", ") || (a && a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : ""); };
-
-/** Une lecture manque (pas de réseau) : la phrase part telle quelle à la Disposition, qui la traite. Ce message-là sait attendre sur le téléphone. */
-export async function alsNachricht(o, was) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: [`${was} gerade nicht gelesen. Darum geht es als Nachricht an die Disposition.`, ...(r.offen || [])] }; }
 
 // ---- 1. l'argent du carburant ----------------------------------------------------------------
 async function tankgeldLesen(o) {
@@ -20,8 +17,8 @@ async function tankgeldLesen(o) {
   if (!l.length) return { halt: wann ? `Am ${anzeigeTag(wann.von)} steht keine Schicht von dir im Plan. Eine Fahrt ohne Schicht fragst du unter Tank an.` : "In deinem Plan steht keine kommende Schicht." }; const ort = l.filter((x) => txt(x.e.baustelle) && klein(o.satz).includes(klein(x.e.baustelle))), x = (ort.length ? ort : l)[0];
   const stand = await o.lesen.maBestaetigung([x.week]); if (!stand) return { halt: "Deine Bestätigungen laden gerade nicht. Es wird nichts gesendet." }; const st = ((stand.get(x.week.tag) && stand.get(x.week.tag).get(x.e.id)) || { st: "offen" }).st;
   const zeilen = [["Schicht", nenn(x)]]; if (st !== "bestaetigt") return { halt: "Bestätige zuerst diese Schicht. Sag dafür: Ich bestätige meine Schicht", zeilen }; const schon = Q.L.anfrageFuerSchicht ? (Q.anfragen || []).find((a) => a && a.schichtId === x.e.id && a.status !== "abgelehnt") : null; if (schon) return { halt: "Für diese Schicht hast du schon Tankgeld angefragt.", fertig: true, zeilen };
-  const sd = M.stammdaten || Q.sd || {}, start = Q.startVorschlag(me); const ziel = Q.zielVorschlag({ tp: x.e.tp || "", zielAdresse: Q.zielAdresseVon(x.week, x.e, sd) }); const zielAdresse = txt(ziel && ziel.zielAdresse);
-  if (!start) return { halt: "Deine Startadresse fehlt oder ist nicht vollständig. Trag sie im Profil unter Meine Daten ein, mit Straße, Nummer und Ort.", zeilen }; if (!zielAdresse || !Q.L.adresseGenau(zielAdresse)) return { halt: "Für diese Baustelle steht keine genaue Adresse im Plan. Bitte frag unter Tank an und trag dort das Ziel ein.", zeilen: [...zeilen, ["Start", start]] };
+  const sd = M.stammdaten || Q.sd || {}, start = Q.startVorschlag(me); const ziel = Q.zielVorschlag({ tp: x.e.tp || "", zielAdresse: Q.zielAdresseVon(x.week, x.e, sd) }); const gesagt = txt((/\bnach\s+(\p{L}.*\d.*)$/iu.exec(kahl(o.satz)) || [])[1]).replace(/[\s.!]+$/u, ""), zielAdresse = gesagt && Q.L.adresseGenau(gesagt) ? gesagt : txt(ziel && ziel.zielAdresse);
+  if (!start) return { halt: "Deine Startadresse fehlt oder ist nicht vollständig. Trag sie im Profil unter Meine Daten ein, mit Straße, Nummer und Ort.", zeilen }; if (!zielAdresse || !Q.L.adresseGenau(zielAdresse)) return { halt: `Für diese Baustelle steht keine genaue Adresse im Plan. Sag sie mir dazu. Zum Beispiel: Ich brauche Tankgeld für ${anzeigeTag(x.tag)} nach Bahnhofstraße 1, 12345 Musterstadt`, zeilen: [...zeilen, ["Start", start]] };
   const typ = /\b(?:bus|transporter|sprinter)\b/iu.test(o.satz) ? "bus" : "auto", hinRueck = !/\bnur\s+hin\b|\beinfach\b/iu.test(o.satz); const route = await Q.schaetzeRoute({ startAdresse: start, zielAdresse, umwege: [], hinRueck }).catch(() => null); const cfg = Q.einst || {};
   const verbrauch = Q.L.verbrauchFuer(typ, null, { auto: cfg.verbrauchAuto != null ? cfg.verbrauchAuto : sd.verbrauch, bus: cfg.verbrauchBus != null ? cfg.verbrauchBus : sd.verbrauchBus }); const km = route ? route.kmGesamt : null, betrag = Q.vorschlagMitRegel({ kmGesamt: km, verbrauchL100: verbrauch, preisEurL: +sd.preis || 2, regeln: Q.regeln });
   return { zeilen: [...zeilen, ["Fahrt", `${start} → ${zielAdresse}${hinRueck ? ", hin und zurück" : ""}`], ["Fahrzeug", typ === "bus" ? "Bus" : "Auto"], ["Vorschlag", betrag != null ? `${euro(betrag)} für ${String(km).replace(".", ",")} km` : "rechnet das Büro, die Strecke ist gerade nicht bekannt"]], offen: ["Das Büro prüft den Betrag. Umwege oder ein anderes Fahrzeug gibst du unter Tank ein."],
@@ -36,8 +33,8 @@ async function tankZurueckLesen(o) {
 }
 async function belegWegLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const Q = await o.lesen.maTankWelt(M.maId); if (!Q) return alsNachricht(o, "Deine Tankanfragen sind"); if (!Q.N.nachtraeglichAn()) return { halt: NACHTRAG_AUS };
-  const l = Q.anfragen.filter((a) => Q.N.belegVerlustMeldbar(a, o.jetzt)); if (!l.length) return { halt: "Zu keiner deiner Tankanfragen fehlt gerade ein Beleg." }; const s = klein(o.satz), ort = l.filter((a) => a.schichtInfo && txt(a.schichtInfo.baustelle) && s.includes(klein(a.schichtInfo.baustelle))), n = ort.length ? ort : l;
-  if (n.length > 1) return { halt: "Zu welcher Fahrt gehört der Beleg? Nenn bitte die Baustelle dazu.", zeilen: [["Offene Belege", n.slice(0, 5).map(tagVon).join(" / ")]] }; const grund = grundAus(o.satz) || "Der Beleg ist verloren";
+  const l = Q.anfragen.filter((a) => Q.N.belegVerlustMeldbar(a, o.jetzt)); if (!l.length) return { halt: "Zu keiner deiner Tankanfragen fehlt gerade ein Beleg." }; const s = klein(o.satz), vorbei = vergangenerTag(o.satz, o.jetzt), wann = vorbei ? { von: vorbei, bis: vorbei } : null, isoVon = (a) => { const m = /(\d{2})\.(\d{2})\.(\d{4})?/u.exec(tagVon(a)); return m ? `${m[3] || txt(a.createdAt).slice(0, 4)}-${m[2]}-${m[1]}` : ""; }, amTag = wann ? l.filter((a) => isoVon(a) && isoVon(a) >= wann.von && isoVon(a) <= wann.bis) : [], ort = (amTag.length ? amTag : l).filter((a) => a.schichtInfo && txt(a.schichtInfo.baustelle) && s.includes(klein(a.schichtInfo.baustelle))), n = ort.length ? ort : amTag.length ? amTag : l;
+  if (n.length > 1) return { halt: "Zu welcher Fahrt gehört der Beleg? Nenn bitte den Tag oder die Baustelle dazu.", zeilen: [["Offene Belege", n.slice(0, 5).map(tagVon).join(" · ")]] }; const grund = grundAus(o.satz) || "Der Beleg ist verloren";
   return { zeilen: [["Fahrt", tagVon(n[0])], ["Meldung", "Beleg verloren"], ["Grund", grund]], offen: ["Das Büro entscheidet, wie es weitergeht."], schritt: { porte: MA5_TUER.BELEG_WEG, args: { anfrageId: n[0].id, grund }, text: "Den Beleg als verloren melden" } };
 }
 async function notfallLesen(o) {
@@ -63,7 +60,7 @@ const uebergabeLesen = (annahme) => async (o) => {
 };
 const meinsLesen = (art) => async (o) => {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const Q = await o.lesen.maMaterialWelt({ maId: M.maId, name: M.name }); if (!Q) return alsNachricht(o, "Dein Material ist"); if (!Q.mein.length) return { halt: "Auf deinem Namen steht gerade kein Material." };
-  const nach = genannt(Q.mein, o.satz), n = nach.length ? nach : Q.mein.length === 1 && /\b(?:das|mein|alles)\b/iu.test(o.satz) ? Q.mein : []; const liste = [["Bei dir", Q.mein.slice(0, 6).map((m) => `${stk(m.menge, m.einheit)} ${m.name}`).join(", ")]];
+  const nach = genannt(Q.mein, o.satz), n = nach.length ? nach : Q.mein.length === 1 && /\b(?:das\s+(?:zeug|material|ding|teil|ganze)|mein\s+material|alles)\b/iu.test(o.satz) ? Q.mein : []; const liste = [["Bei dir", Q.mein.slice(0, 6).map((m) => `${stk(m.menge, m.einheit)} ${m.name}`).join(", ")]];
   if (n.length !== 1) return { halt: art === "zurueck" ? "Was bringst du zurück? Nenn bitte ein Material." : "Was ist verloren? Nenn bitte ein Material.", zeilen: liste }; const x = n[0], m = MENGE.exec(kahl(o.satz)), menge = m ? zahlDe(m[1]) : art === "zurueck" ? x.menge : 1; const zeilen = [["Material", x.name], ["Menge", stk(menge, x.einheit)], ["Baustelle", x.baustelle]];
   if (x.unterwegs && !(x.menge > 0)) return { halt: "Deine Rückgabe liegt schon beim Lager. Es wird nichts doppelt gesendet.", fertig: true, zeilen: zeilen.slice(0, 1) };
   if (!(menge > 0) || menge > x.menge) return { halt: `Bei dir ${x.menge === 1 ? "steht" : "stehen"} nur ${stk(x.menge, x.einheit)}.`, zeilen };
@@ -79,7 +76,7 @@ const BELEG_WEG = /^(?:(?:ich\s+)?(?:hab\S*|finde?)\b.*\b(?:tank)?(?:beleg|quitt
 const NOTFALL = /^(?:(?:ich\s+)?(?:melde?\S*\s+)?(?:eine?\s+)?notfall-?\s?tankung\b|notfall\b.*\b(?:tank\S*|getankt|sprit|benzin)\b|ich\s+(?:musste|hab\S*)\b.*\b(?:ohne\s+anfrage|im\s+notfall|selbst|notfall)\b.*\b(?:tanken|getankt))/iu;
 const DAS = "(?:das\\s+|mein\\s+|alles\\s+)?(?:material|die\\s+übergabe|übergabe|ware|werkzeug)";
 const ANNEHMEN = new RegExp(`^(?:(?:ich\\s+)?(?:nehme?|bestätige?)\\b.*(?:\\s|^)(?:material|übergabe|werkzeug|ware)\\b(?:\\s+(?:jetzt\\s+)?an)?$|(?:ich\\s+)?hab\\S*\\s+(?:${DAS}|alles)\\s+(?:erhalten|bekommen|übernommen)$|(?:das\\s+)?material\\s+(?:ist\\s+)?(?:da|angekommen|angenommen|vollständig|komplett)$)`, "iu");
-const TEILWEISE = /^ich\s+hab\S*\s+nur\s+\d+\b.*\b(?:bekommen|erhalten)$/iu;
+const TEILWEISE = /^ich\s+hab\S*\s+nur\s+(?:\d+\b|(?:einen\s+|zum\s+)?teil\b|die\s+hälfte\b).*\b(?:bekommen|erhalten)\b/iu;
 const LEHNE_AB = /^(?:ich\s+)?(?:lehne?)\b.*(?:\s|^)(?:übergabe|material|werkzeug)\b.*\bab\b|^(?:ich\s+)?(?:nehme)\b.*(?:\s|^)(?:übergabe|material|werkzeug)\b.*\bnicht\s+an\b/iu;
 const ZURUECK = /^(?:ich\s+(?:bringe?|gebe?|habe?|möchte|will)\b.*\b(?:zurück|zurückgeben|zurückbringen|zurückgebracht|zurückgegeben)|(?:material|werkzeug)\s+(?:zurückgeben|zurückbringen))$/iu;
 const VERLUST = /^(?:(?:ich|wir)\s+(?:hab\S*)\b.*\bverloren|(?:mir|uns)\s+(?:fehlt|wurde)\b.*(?:\bgestohlen)?|(?:das|der|die|mein\S*)\s+\S.*\b(?:ist|sind|wurden?)\s+(?:weg|verloren(?:\s+gegangen)?|gestohlen(?:\s+worden)?|geklaut))$/iu;

@@ -167,7 +167,7 @@ async function aufgabeGeben(H, wer, dinge, { an, dienst, titel }) {
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
   const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, "Die Aufgaben sind nicht gelesen. Es wurde nichts geändert."); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet.");
-  await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
+  await repo.todoLoeschen(id, RUECK, { rolle: wer.drole, eigene: true }); return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
 }
 
 // ---------- andere Stunden als geplant ----------
@@ -226,8 +226,8 @@ export async function lohnLage(dinge, wer, H = LOHN_HAUS) {
     const { l: f } = await faelle(klaerung.map(([id]) => id), wer, H), alle = L(await (await H.klaerung()).liste());
     for (const [i, [id, x]] of klaerung.entries()) aus.set(id, f[i][1] ? { offen: true, grund: f[i][1].status === "Frage gesendet" ? "Die Antwort der Einsatzleitung fehlt noch." : "Die Klärung ist noch nicht entschieden." } : alle.some((k) => k.id === x.schluessel) ? { offen: false, eingetragen: true } : null);
   }
-  if (monat.length) {
-    const M = await lohnLesen(H, wer); if (!M) throw new Error(UNGELESEN); const S = L(M.kette.schritte), offen = (s) => ({ offen: true, grund: `${s.name} ist noch nicht fertig.` }), urteil = (s) => (!s || s.stand === "nicht_gelesen" ? null : s.stand === "fertig" ? { offen: false, eingetragen: true } : offen(s));
+  if (monat.length) {   // der wahre Grund des Schritts : an ihm hängt sein Knopf (« Stundensatz eintragen » bleibt, solange jemandem einer fehlt)
+    const M = await lohnLesen(H, wer); if (!M) throw new Error(UNGELESEN); const S = L(M.kette.schritte), offen = (s) => ({ offen: true, grund: L(s.grund).map(txt).filter(Boolean).join(" · ") || `${s.name} ist noch nicht fertig.` }), urteil = (s) => (!s || s.stand === "nicht_gelesen" ? null : s.stand === "fertig" ? { offen: false, eingetragen: true } : offen(s));
     for (const [id, x] of monat) {
       if (x.art === "schritt") { aus.set(id, urteil(S.find((s) => s.id === x.schluessel))); continue; }
       if (x.art === "monat") { const s = S.find((y) => !["fertig", "nicht_gelesen"].includes(y.stand)); aus.set(id, s ? offen(s) : !S.length || S.some((y) => y.stand === "nicht_gelesen") ? null : { offen: false, eingetragen: true }); continue; }

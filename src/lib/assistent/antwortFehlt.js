@@ -52,8 +52,10 @@ export async function mitZweiterFrage(f, { pause = 600 } = {}) {
   return f(2);
 }
 
+/** S5 25.12, vu au banc (« Kollege fehlt » repris) : le serveur garde la vieille cloche du bureau, la personne ne peut pas l'effacer. Ce refus n'est pas une panne de réseau, et le geste, lui, est fait. */
+const nurGlockeVerweigert = (x) => !!x && x.key === "state:notifv2" && !!x.grund && x.grund !== "netz";
 /** Les écritures qui attendent sur l'appareil, comparées avant et après une porte. */
-export const ausstandBild = (lesen) => { try { return new Map((typeof lesen === "function" ? lesen() : []).map((x) => [txt(x && x.key), txt(x && x.ts)])); } catch { return new Map(); } };
+export const ausstandBild = (lesen) => { try { return new Map((typeof lesen === "function" ? lesen() : []).filter((x) => !nurGlockeVerweigert(x)).map((x) => [txt(x && x.key), txt(x && x.ts)])); } catch { return new Map(); } };
 export const neuImAusstand = (vor, nach) => [...nach].some(([k, ts]) => !vor.has(k) || vor.get(k) !== ts);
 /** Une écriture encore en route n'est pas une écriture qui attend le réseau : on lui laisse le temps d'arriver (essai dans l'app, 24.12 :
  *  « Tausch » et « Unterkunft buchen » disaient « wartet auf Netz » alors que la base avait déjà tout). Vrai seulement si elle est encore là après. */

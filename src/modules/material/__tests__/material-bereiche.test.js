@@ -42,9 +42,8 @@ describe("Material · Bereiche", () => {
   it("les onglets QR portent leur data-gruppe", () => {
     expect(verf).toMatch(/data-gruppe=\{bereichVonSeg\(MATQR_BEREICHE, k\)\}/);
   });
-  it("la feuille a une règle de masque par Bereich (rien retiré du DOM)", () => {
-    for (const b of MAT_BEREICHE) for (const s of b.segs)
-      expect(sheet.includes(`.mat-mod[data-mat-seg="${s}"]`), s).toBe(true);
-    for (const b of MATQR_BEREICHE) expect(sheet.includes(`.mat-verf[data-qr-zentrale][data-qr-gruppe="${b.id}"]`), b.id).toBe(true);
+  it("Chef, 25.12. : jeder Schirm ist wieder ein sichtbarer Reiter unter der Leiste, keine Regel versteckt einen (die Regel vom 03.11. ist weg)", () => {
+    expect(sheet).not.toMatch(/\[data-(mat-seg|qr-gruppe)="[^"]+"\][^{]*\[data-gruppe\][^{]*\{[^}]*display:none/);
+    expect(app).toMatch(/className=\{seg==="ar"\?"on":""\} data-gruppe="planung" data-anker="mat-volet-ausgabe-rueckgabe"/);
   });
 });

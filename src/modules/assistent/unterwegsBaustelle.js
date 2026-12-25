@@ -32,7 +32,7 @@ export function unterwegsBaustelle(q, z, h) {
 
   const krank = ANDERER_KRANK_SATZ.exec(q);
   if (krank && /\b(?:bis|ab|seit|von\s+\S+\s+bis)\b/iu.test(q)) return null;   // ein Zeitraum : die Karte « Krankmeldung » nimmt beide Tage (A6, 24.12.), hier ginge das Ende verloren
-  if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?\\b(?:heute|morgen|übermorgen)\\b`, "giu"), "").trim();
+  if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?\\b(?:heute|morgen|übermorgen)\\b`, "giu"), "").replace(/\s*\b(?:am|für)\s+(?:den\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu, "").trim();
     return h.kennt(wer, welt) ? { satz: `${wer} ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} krank` } : { f: F(`Den Namen „${wer}“ finde ich nicht.`, { frage: "Wer ist krank? Sag bitte Vor- und Nachnamen.", weiter: `Krank ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} ` }) }; }
   if (anAlle(q)) return teamWahl("Verstanden, eine Nachricht an ein Team.", "Welches Team meinst du?", (o) => h.anTeam(q, o, iso));
 

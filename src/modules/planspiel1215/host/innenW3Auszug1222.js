@@ -99,7 +99,7 @@ export function wirtschaftAuszug(bild) {
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
 export function kostenOffenAuszug(roh) {
   if (!Array.isArray(roh)) return null;
-  return liste(roh).filter((k) => txt(k.id) && k.status === "vorschlag" && !istPaieKosten(k))
+  return liste(roh).filter((k) => txt(k.id) && k.status === "vorschlag" && !k.nichtUmlegen && !istPaieKosten(k))   // Z1 25.12 : Gemeinkosten sind nicht offen, wie am Schirm Kosten-Zuordnung (statistik/offeneKosten1225.js)
     .map((k) => ({ id: txt(k.id), bezeichnung: txt(k.bezeichnung) || null, betrag: zahl(k.betrag), datum: tag(k.datum), vorschlag: istObj(k.vorschlag) ? txt(k.vorschlag.baustelle) || null : null,
       ziel: !istObj(k.vorschlag) || k.vorschlag.offen === true ? "fehlt" : k.vorschlag.nichtUmlegen === true || k.nichtUmlegen === true ? "keine" : txt(k.vorschlag.baustelle) ? "baustelle" : "alle" }));
 }

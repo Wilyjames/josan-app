@@ -21,7 +21,7 @@ import { createPortal } from "react-dom";   // LE PORTAIL (n°301) : le panneau 
 import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js"; import { listeSoll1219, listeSollText1219, kachelOhneSoll1219 } from "./zieleSoll1219.js";   // AUDIT-SELBST D5 (fix:ziele_soll_1219 ; AUS : à l'octet)
 import { profilName } from "../components/VerteilungRegler.jsx";
-import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
+import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js"; import { einstellungNachlesen } from "../leitstand/einstellungSofort1225.js";
 import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, DossierWahl, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
 import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, GliederPremium, FristenPremium, VergleichPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx"; import { tiefDarf, simulierenDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
@@ -162,7 +162,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
   const ref = useRef(null);
   const laden = useCallback(async () => { const r = await P.lesen(); setDaten(r); return r; }, [P]);
-  useEffect(() => { if (!start) laden(); }, [laden, start]);
+  useEffect(() => { if (!start) laden(); }, [laden, start]); useEffect(() => (P.uebung ? undefined : einstellungNachlesen(() => P.lesen(), setDaten)), [P]);   // REGLER-100 (25.12.) : réglé ailleurs → relu ici
   useEffect(() => {
     if (seite || typeof document === "undefined") return undefined;   // page du menu : ni voile, ni Échap, ni défilement bloqué
     const vorher = document.activeElement;
@@ -181,7 +181,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
       <div className="zrg-panel" {...(seite && (tab === "einstellungen" || ((tab === "glieder" || tab === "vergleich") && leitstandAn())) ? { "data-breit": "", style: { maxWidth: "none" } } : {})} {...(seite ? { role: "region" } : { role: "dialog", "aria-modal": "true" })} aria-labelledby="zrg-titel" tabIndex={-1} ref={ref}>
         <header className="zrg-kopf">
           <div className="zrg-kopf-zeile">
-            <div><h2 id="zrg-titel">{tt(seite && ruheAn() ? "Alle weiteren Einstellungen" : seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : glossarWort(RG_TITEL))}</h2><p>{tt(RG_SATZ)}</p></div>
+            <div><h2 id="zrg-titel">{tt(seite && navOrdnungAn() ? EINTRAG_NEU.zwilling_regler : glossarWort(RG_TITEL))}</h2><p>{tt(RG_SATZ)}</p></div>
             {seite ? null : <button type="button" className="zrg-zu" aria-label={tt("Schließen")} data-geste="regler-schliessen" onClick={schliessen}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>}
@@ -516,7 +516,7 @@ export default ReglerKarte;
  *  Clé zwilling:regler_1213 éteinte : null. Le serveur garde ses propres portes (zwilling_regler_garde). */
 export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
-  return <><WarumStau /><ReglerPanel tabStart="einstellungen" {...simAbsichtNehmen()} {...props} seite /></>;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
+  return <><WarumStau /><ReglerPanel {...simAbsichtNehmen()} {...props} seite /></>;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
 import { faul } from "../../../components/FaulerBildschirm.jsx"; const EinstellungenThemen = faul(() => import("../einstellungen1225/EinstellungenThemen.jsx")); import WarumStau from "../stau/WarumStau.jsx"; import { navOrdnungAn, EINTRAG_NEU } from "../../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 : la page du menu porte le nom du menu, « Zwilling-Steuerung » (AUS : « Regler & Simulation »)
 import { V2Vergleich } from "../../v2/ansicht/V2Vergleich.jsx"; import { vergleichRuhe } from "../../v2/ansicht/inverse/VergleichRuhe1224.jsx"; import { ruheAn } from "../../../lib/zwillingRuhe1224.js"; import { V2Krise } from "../../v2/ansicht/V2Krise.jsx"; import { V2Selbst } from "../../v2/ansicht/V2Selbst.jsx"; import { V2Steuerung, V2Szenarien } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";   /* V2 · écrans (concept:v2_ecran_vergleich_1217 ; AUS : rien) */ import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebungswelt.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   import { V2PilotTor } from "../../v2/ansicht/pilot/pilotHost.jsx";   // Z1 corrections après l'audit (13.12) — import en bas ; C2-PILOT (concept 17.3, 17.4) : V2PilotTor

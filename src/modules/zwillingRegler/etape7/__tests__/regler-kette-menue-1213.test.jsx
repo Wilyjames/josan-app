@@ -98,8 +98,8 @@ describe("④ la page du menu", () => {
     expect(r(h(ReglerAnsicht, { porten: {}, start: LESEN }))).toBe("");
     await lade({ [REGLER]: "an" });
     ({ ReglerAnsicht } = await import("../ReglerSeite.jsx"));
-    expect(r(h(ReglerAnsicht, { porten: {}, start: LESEN }))).toMatch(/aria-selected="true" data-tab="einstellungen"/);   // REGLER-100 n° 4 (Chef, 25.12.2026) : la page ouvre sur « Einstellungen »
-    const html = r(h(ReglerAnsicht, { porten: {}, start: LESEN, tabStart: "ziele" }));
+    const html = r(h(ReglerAnsicht, { porten: {}, start: LESEN }));
+    expect(html).toMatch(/aria-selected="true" data-tab="ziele"/); expect(html).toContain('data-tab="einstellungen"');   // REGLER-100 n° 4 : l'onglet en plus ; la page ouvre sur « Ziele » comme avant (Chef, 25.12.)
     expect(html).toContain("data-seite");
     expect(html).not.toContain('aria-modal="true"');
     expect(html).not.toContain("regler-schliessen");

@@ -7507,7 +7507,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7601,7 +7601,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7719,7 +7719,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -11241,7 +11241,7 @@
     "anker": [
      "fg.analyse"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11346,7 +11346,7 @@
     "anker": [
      "fg.analyse"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -11475,7 +11475,7 @@
     "anker": [
      "fg.analyse"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -16904,7 +16904,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16979,7 +16979,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17078,7 +17078,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17231,7 +17231,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17311,7 +17311,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17413,7 +17413,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17573,7 +17573,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17656,7 +17656,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17763,7 +17763,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -20776,7 +20776,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -20853,7 +20853,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -21004,7 +21004,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -21087,7 +21087,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -21133,7 +21133,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:439"
+      "clefQuelle": "src/modules/lohn/buero.js:437"
      },
      {
       "was": "état final",
@@ -21170,7 +21170,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:439"
+      "clefQuelle": "src/modules/lohn/buero.js:437"
      },
      "endzustand": "la ligne porte 3,5 h (premier onglet) ET la note du second : la porte relit la ligne fraîche à la reprise (stunden et von/bis absents gardent e.stunden) ; deux lignes buero_bearbeitet, rien de perdu"
     }
@@ -21191,7 +21191,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -21338,7 +21338,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -21421,7 +21421,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -21467,7 +21467,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:312"
+      "clefQuelle": "src/modules/lohn/buero.js:310"
      },
      {
       "was": "état final",
@@ -21504,7 +21504,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:312"
+      "clefQuelle": "src/modules/lohn/buero.js:310"
      },
      "endzustand": "les deux lignes (m01 et m03) sont là : la porte relit la liste fraîche (_roh.liste) avant d'ajouter la sienne, rien de perdu"
     }
@@ -21525,7 +21525,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -21685,7 +21685,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -21768,7 +21768,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -21815,7 +21815,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buerokonfig",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:655"
+      "clefQuelle": "src/modules/lohn/buero.js:653"
      },
      {
       "was": "état final",
@@ -21852,7 +21852,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buerokonfig",
-      "clefQuelle": "src/modules/lohn/buero.js:655"
+      "clefQuelle": "src/modules/lohn/buero.js:653"
      },
      "endzustand": "les clés m03 et m05 sont là : la porte relit state:buerokonfig frais avant d'écrire { ...alt, [maId]: neu }, rien de perdu"
     }
@@ -21873,7 +21873,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -22043,7 +22043,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22119,7 +22119,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22161,7 +22161,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:541"
+      "clefQuelle": "src/modules/lohn/buero.js:539"
      },
      {
       "was": "état final",
@@ -22198,7 +22198,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:541"
+      "clefQuelle": "src/modules/lohn/buero.js:539"
      },
      "endzustand": "toutes les lignes du mois sont validées une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus rien à valider (n = 0) et n'envoie aucun second avis"
     }
@@ -22219,7 +22219,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22387,7 +22387,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -22464,7 +22464,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -22509,7 +22509,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:777"
+      "clefQuelle": "src/modules/lohn/buero.js:775"
      },
      {
       "was": "état final",
@@ -22548,7 +22548,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:bueroabschluss",
-      "clefQuelle": "src/modules/lohn/buero.js:777"
+      "clefQuelle": "src/modules/lohn/buero.js:775"
      },
      "endzustand": "le mois est clos une seule fois, avec la photo du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà clos"
     }
@@ -22569,7 +22569,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -22728,7 +22728,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22807,7 +22807,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -22850,7 +22850,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:498"
+      "clefQuelle": "src/modules/lohn/buero.js:496"
      },
      {
       "was": "état final",
@@ -22887,7 +22887,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:498"
+      "clefQuelle": "src/modules/lohn/buero.js:496"
      },
      "endzustand": "les deux lignes (m01 et m03) sont validées : la porte relit la liste fraîche avant de remplacer sa ligne, rien de perdu"
     }
@@ -22908,7 +22908,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -23456,7 +23456,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23536,7 +23536,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23644,7 +23644,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -41767,7 +41767,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -41856,7 +41856,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -41942,7 +41942,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -42033,7 +42033,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -42206,7 +42206,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -42290,7 +42290,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -42375,7 +42375,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -42459,7 +42459,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -42546,7 +42546,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -43376,7 +43376,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -53926,7 +53926,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -54083,7 +54083,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -54169,7 +54169,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -54215,7 +54215,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buerokonfig",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:696"
+      "clefQuelle": "src/modules/lohn/buero.js:694"
      },
      {
       "was": "état final",
@@ -54254,7 +54254,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buerokonfig",
-      "clefQuelle": "src/modules/lohn/buero.js:696"
+      "clefQuelle": "src/modules/lohn/buero.js:694"
      },
      "endzustand": "la clé est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus la condition"
     }
@@ -54275,7 +54275,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -54651,7 +54651,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:342"
+      "clefQuelle": "src/modules/lohn/buero.js:340"
      },
      {
       "was": "état final",
@@ -54688,7 +54688,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:342"
+      "clefQuelle": "src/modules/lohn/buero.js:340"
      },
      "endzustand": "la ligne reste à la corbeille avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit geloescht et rend false sans écrire"
     }
@@ -54789,7 +54789,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -54965,7 +54965,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -55051,7 +55051,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -55097,7 +55097,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:853"
+      "clefQuelle": "src/modules/lohn/buero.js:851"
      },
      {
       "was": "état final",
@@ -55136,7 +55136,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:bueroabschluss",
-      "clefQuelle": "src/modules/lohn/buero.js:853"
+      "clefQuelle": "src/modules/lohn/buero.js:851"
      },
      "endzustand": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
     }
@@ -55157,7 +55157,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:929 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -55236,7 +55236,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -55402,7 +55402,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -55489,7 +55489,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -55536,7 +55536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:603"
+      "clefQuelle": "src/modules/lohn/buero.js:601"
      },
      {
       "was": "état final",
@@ -55575,7 +55575,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:603"
+      "clefQuelle": "src/modules/lohn/buero.js:601"
      },
      "endzustand": "le haken est retiré une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà non validée"
     }
@@ -55596,7 +55596,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -55682,7 +55682,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    }
   },
   {
@@ -55831,7 +55831,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|ohne-grund|lohnRepository.freigabenZuruecknehmen#kontrolle"
@@ -55920,7 +55920,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigabenZuruecknehmen#kontrolle"
@@ -56025,7 +56025,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigabenZuruecknehmen#kontrolle"
@@ -56102,7 +56102,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -56277,7 +56277,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -56365,7 +56365,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -56473,7 +56473,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -56564,7 +56564,7 @@
     "anker": [
      "lohn.sammelruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck"
@@ -56726,7 +56726,7 @@
     "anker": [
      "lohn.sammelruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck"
@@ -56824,7 +56824,7 @@
     "anker": [
      "lohn.sammelruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck"
@@ -68391,7 +68391,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/buero.js:363"
+      "clefQuelle": "src/modules/lohn/buero.js:361"
      },
      {
       "was": "état final",
@@ -68430,7 +68430,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:buero",
-      "clefQuelle": "src/modules/lohn/buero.js:363"
+      "clefQuelle": "src/modules/lohn/buero.js:361"
      },
      "endzustand": "la ligne est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà hors de la corbeille"
     }
@@ -72876,7 +72876,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -73778,7 +73778,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:834 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -74030,7 +74030,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:803 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -74118,7 +74118,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -74204,7 +74204,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:920 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -77439,7 +77439,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:592 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
