@@ -18,6 +18,7 @@ import { ereignisMelden, folgenVon } from "../ereignis.js";
 import { ANGABEN_SCHALTER, BRAUCHT, HEBT_AUF, fehlendeAngaben } from "../angaben1225.js";
 import { LN_ANFORDERN_SCHALTER } from "../wirkung/lnFehlt1225.js";
 import { DOMAENE } from "../wirkung/index.js";
+import { server } from "./_server1225.js";
 
 const G = vi.hoisted(() => ({ gesendet: [], weg: [], woche: null, faellt: null }));
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: { code: "PGRST202", message: "weg" }, status: 404 }), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
@@ -29,16 +30,6 @@ const M = new Map(), TAG = "14.12-20.12.26", GESTE = "ln.ln.anfordern.lnAnforder
 const person = (fn) => ({ perDay: Array.from({ length: 7 }, (_, d) => ({ abgerechnet: "", auto: "", gemeldet: d < 2 ? fn[0] : "", funktion: d < 2 ? fn[1] : "" })) });
 const wocheMit = (...tage) => ({ tag: TAG, monday: new Date(2026, 11, 14), blocks: tage.map((l, i) => { const b = emptyBlock(); b.titles = Array(7).fill(`Probe ${i}`); for (const d of l) b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Kunde" };
   b.pers = [person(["Probe Eins", "150 Sakra"]), person(["Probe Zwei", "100 SIPO"])].map((p) => ({ perDay: p.perDay.map((x, d) => (l.includes(d) ? { ...x, gemeldet: p.perDay[0].gemeldet, funktion: p.perDay[0].funktion } : { ...x, gemeldet: "", funktion: "" })) })); return b; }) });
-function server() {
-  const db = new Map(); let n = 0;
-  const nach = (id, von, status, mehr = {}) => { const a = db.get(id); if (!a || !von.includes(a.status)) return { fehler: true, code: "22023" }; Object.assign(a, { status }, mehr); return { ...a }; };
-  return { db, alle: () => [...db.values()], bekannt: async ({ p_schluessel }) => [...db.values()].filter((x) => p_schluessel.includes(x.schluessel)).map((x) => ({ ...x })),
-    anlegen: async (a) => { n += 1; const z = { id: `a${n}`, schluessel: a.p_schluessel, geste: a.p_geste, ablauf: a.p_ablauf, schritt: a.p_schritt, entwurf: a.p_entwurf, stufe: a.p_stufe, status: { 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" }[a.p_stufe] }; db.set(z.id, z); return { ...z, neu: true }; },
-    lesen: async ({ p_status }) => [...db.values()].filter((x) => p_status.includes(x.status)).map((x) => ({ ...x })),
-    erledigt: async ({ p_id, p_ok, p_ergebnis }) => nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", { ergebnis: p_ergebnis }),
-    rueckgaengig: async ({ p_id }) => nach(p_id, ["ausgefuehrt"], "rueckgaengig"),
-    hebungHalt: vi.fn(async ({ p_id }) => ({ ...db.get(p_id) })), tick: () => { for (const x of db.values()) if (x.status === "einspruch_frist") x.status = "faellig"; } };
-}
 let karte = {};
 const setzen = (...k) => { karte = Object.fromEntries([VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER, wirkungSchalter("ln"), ...k].map((x) => [x, "an"])); };
 const stufe = (n) => autopilotStufenSetzen({ ln: n, plan: 4 });

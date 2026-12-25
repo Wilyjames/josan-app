@@ -5,22 +5,26 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 31 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 32 |
 | Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 46 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
-| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 16 |
+| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
-| Keine Tür : warum | 478 |
-| Noch ohne Eintrag im Register der Türen | 0 |
+| Keine Tür : warum | 389 |
+| Der Zwilling könnte es, es fehlt noch etwas | 12 |
+| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 36 |
+| Nur ein Mensch kann es, ohne Tür im Register | 42 |
+| Noch nicht angesehen | 0 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (31)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (32)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
 | D1.app.ersatzKette | Ersatz über die Ersatzkette einplanen | ein gemeldeter Ausfall |
 | D1.app.lnEskalation | Status einer Aufgabe setzen | das Ende eines anderen Ablaufs |
+| D1.bestaetigung.abwesenheitKonflikt | Planungsfall erledigen | ein Fund |
 | D1.koordination.organisationAkzeptieren | Organisation akzeptieren | das Ende eines anderen Ablaufs |
 | D2.ln.anfordern | Leistungsnachweis beim Sakra anfordern | ein Fund |
 | D4.arbeitsunfall.verbandbuch | Abweichung zum Arbeitsunfall eröffnen (Ursache klären) | ein Fund |
@@ -124,11 +128,10 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | material.ablauf.baustellen_qr | QR-Code der Baustelle erzeugen | Folgt auf material.ablauf.katalog ; die Angabe bringt : wer die Baustelle wählt |
 | material.ablauf.verlust | Verlust durch Mitarbeiter entscheiden | Folgt auf material.ablauf.austritt, material.ablauf.ma_rueckgabe, material.ablauf.uebergabe_nachsorge ; die Angabe bringt : wer über den Verlust entscheidet |
 
-## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (16)
+## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (14)
 
 | Ablauf | Was | Warum |
 |---|---|---|
-| D1.bestaetigung.abwesenheitKonflikt | Planungsfall erledigen | FEHLT : Auslöser « der Konflikt ist weg » |
 | D1.bestaetigung.wocheZuruecknehmen | Wochenbestätigung zurücknehmen | Nimmt eine Bestätigung zurück : nur, wenn ein Mensch es will |
 | D1.dispoteam.alleMitarbeiter | Im Kanal „Alle“ schreiben, Im Kanal „Alle“ gratulieren, Im Kanal „Alle“ reagieren, Im Kanal „Alle“ als erledigt markieren | Eine Nachricht schreibt ein Mensch |
 | D1.dispoteam.aufgabeErledigen | Aufgabe direkt erledigen | Ob eine Aufgabe getan ist, sagt, wer sie getan hat |
@@ -141,9 +144,8 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.phasec.lnBuero | Zustand des Dokuments setzen | Freigabe eines Leistungsnachweises : ein Mensch |
 | D4.stammdaten.planungNachVertrag | Regelung „Planung nach Vertrag“ setzen | Eine Regel des Hauses : der Chef |
 | D4.statistik.befund | Aufgabe mit dem Befund verknüpfen, Befund abschließen | Ob ein Befund stimmt und abgeschlossen ist, sagt ein Mensch |
-| D4.statistik.leistungszeitraum | Leistungszeitraum übernehmen, Leistungszeitraum setzen | FEHLT : Auslöser « Zeitraum auf der Rechnung gelesen » |
 | D4.todo.aufgabePruefen | Aufgabe prüfen | Die Arbeit eines anderen prüft ein Mensch |
-| D4.todo.vorschlagUebernehmen | Vorschlag als Aufgabe übernehmen, Aufgabe starten, Aufgabe als erledigt melden | FEHLT : Auslöser « neuer Fund » ; heute legt der Mensch die Aufgabe an |
+| D4.todo.vorschlagUebernehmen | Vorschlag als Aufgabe übernehmen, Aufgabe starten, Aufgabe als erledigt melden | Jeder dieser Funde steht schon als Sache mit seinen Knöpfen im Zwilling : eine Aufgabe dazu wäre dieselbe Sache zweimal |
 
 ## Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte (69)
 
@@ -270,21 +272,20 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - D5.zwilling.planSignaleServer : Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)
 - D5.zwilling.psaBestellung : PSA unter Mindestbestand -> Materialbestellung
 
-## Keine Tür : warum (478)
+## Keine Tür : warum (389)
 
 - **Handlung des Mitarbeiters selbst: höchstens Stufe 1** (76) : D1.abwesenheit.auNachreichen, D1.abwesenheit.gespraechBestaetigen, D1.abwesenheit.maAntragZurueckziehen, D1.abwesenheit.maUrlaubAenderung, D1.app.maAntragSonstige, D1.app.maDispoChat, D1.app.maErsteinrichtung, D1.app.maFahrgemeinschaft, D1.app.maFahrzeug, D1.app.maKrank, D1.app.maMaterialNichtErhalten, D1.app.maNachweise, D1.app.maProfilPflegen, D1.app.maSchichtAntwort, D1.app.maUnterkunftProblem, D1.app.maUrlaub, D1.app.maVerfuegbarkeit, D1.app.maZeitMeldung, D1.befehle.tankAnfrage, D1.bestaetigung.maAntwortet, D1.durchfuehrung.sakraMeldung, D1.ma-einreichen.antragEinreichen, D1.ma-profil.fahrgemeinschaft, D1.ma-profil.fahrzeug, D1.ma-profil.meineDaten, D1.ma-profil.nachweise, D1.ma-profil.unterkunft, D1.ma.istZeit, D1.ma.leistungsnachweis, D1.ma.schichtTag, D1.ma.wocheBestaetigen, D1.maB3.materialUebergabe, D1.maB3.tankAnfrage, D1.maB3.tankBeleg, D1.maB3.tankNotfall, D1.maDesign2.kannNicht, D1.maDesign2.planAntworten, D1.maDesign2.zeitMeldung, D1.maHeute.autopilotEinspruch, D1.maHeute.fahrgemeinschaft, D1.maHeute.schichtDurchfuehren, D1.maTeamB1.dispoFaden, D1.maTeamB1.fuerDich, D1.maTeamB1.pushProbeSenden, D1.maTeamB1.teamChat, D1.maTeamB2.gruppe, D1.maTeamB2.sakraKanal, D1.maTeamB2.schwarzesBrett, D2.anschlaege.lesebestaetigung, D2.bautagebuch.eintrag, D2.ln.einreichung, D4.anforderungen.fuerDichBeantworten, D4.antraege.checkin, D4.antraege.tauschBeantragen, D4.antraege.tauschKollegeZusage, D4.chat.alleKanal, D4.chat.gruppeBestaetigung, D4.chat.maEingang, D4.chat.maImFaden, D4.chat.maKorrigiert, D4.chat.maTeamHeute, D4.notifications.glockeMaQuittieren, D4.notifications.meldungAnDispo, D4.notifications.pushEinrichten, D4.notifications.quittungKorrigieren, D4.notifications.schichtAvisEntscheiden, D4.zeitbefund.sakraMeldung, D4.zeitMeldung.nachmelden, fahrgemeinschaft.ablauf.maAntwort, fuhrpark.ablauf.maFahrzeug, kraftstoff.ablauf.maAnfrage, kraftstoff.ablauf.maBeleg, material.ablauf.ma_rueckgabe, material.ablauf.ma_selbstbedienung, material.ablauf.ma_uebernahme, unterkunft.ablauf.problemMa
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (27) : D4.verwaltung.einsatzFreigabe, D4.zeitbefund.istFreigabe, D4.zeitbefund.lohnAbrechnung, D4.zeitbefund.stundenOhnePerson, DL.abwesenheit.auNachreichen, DL.dateien.lohnExportAblegen, DL.lohn.azkEinstellungenPflegen, DL.lohn.baustelleLoeschenLohnmonatSperre, DL.lohn.bueroDatevExport, DL.lohn.bueroPersonalPflegen, DL.lohn.datevPnrPflegen, DL.lohn.einsatzbereichUmstellen, DL.lohn.feiertageListePflegen, DL.lohn.konditionenPflegen, DL.lohn.monatsgrundlagenKorrigieren, DL.lohn.sonderfaelleUmhaengen, DL.lohn.stundenAbrechnen, DL.lohn.uezUmwandeln, DL.lohn.urlaubKuerzungEntscheiden, DL.lohn.vertragVerlaufNachtragen, DL.lohnsaetze.tabellenAbgleichen, DL.netz.lohnSchrittZuteilen, DL.netz.monatsabschlussLohn, DL.netz.vorschuss, DL.statistik.lohnkostenBeimAbschluss, DL.tagesbericht.lohnSignalZuteilen, DL.verwaltung.mitarbeiterUmbenennenLohnspur
 - **Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (27) : D1.abwesenheit.auMahnung, D1.app.laufendeWoche, D1.bestaetigung.erinnerungMitteilungenAblegen, D1.bestaetigung.planUmbau, D1.bestaetigung.umbenennen, D1.bestaetigung.wochenprojektionSetzen, D1.durchfuehrung.fahrerAusfallKaskade, D1.einsatzsteuerung.mitarbeiterUmbenannt, D1.koordination.aufgabeEskalation, D1.projekte.planLvGlockeSenden, D2.projektierung.erinnerungen, D4.antraege.entfallenKaskade, D4.notifications.austrittGlocken, D4.smart.dossierAbgleich, D4.verwaltung.urlaubAntragWirkung, D4.zeitbefund.namenUmhaengen, fahrgemeinschaft.ablauf.aktualitaet, fahrgemeinschaft.ablauf.austritt, fahrgemeinschaft.ablauf.autopilot, fuhrpark.ablauf.austritt, fuhrpark.ablauf.lesen, fuhrpark.ablauf.waechter, material.ablauf.austritt, material.ablauf.fehlschlag_automatisch, material.ablauf.rueckgabe_nachsenden, unterkunft.ablauf.austritt, unterkunft.ablauf.waechter
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1** (13) : D1.app.abwesenheitAbgleich, D1.app.aenderungUebertragen, D1.app.baustelleLoeschen, D1.app.demoLadenModule, D1.app.kastenAusstatten, D1.app.kastenDuplizieren, D1.app.kraftstoffWoche, D1.app.materialPlanen, D1.app.mitAutoPlanen, D1.app.schichtLoeschen, D1.app.schichtStornieren, D1.app.schichttausch, D1.koordination.leserBreiteMerken
-- **Das tut die Person selbst, mit ihren eigenen Worten: höchstens Stufe 1** (12) : D2.notation.stellungnahmeBeantworten, D2.tagesbericht.auftragAnnehmen, D2.tagesbericht.dialogAntworten, D2.tagesbericht.tagesberichtSchreiben, D2.tagesbericht.uebergabe, D2.tagesbericht.uebergabeAbwesenheit, D2.tagesbericht.uebergabeUebernehmen, D2.tagesbericht.vertretungAbsagen, D2.tagesbericht.weitergabe, D2.tagesbericht.zielgespraechPerson, D2.tagesbericht.zielStandMelden, D4.zeitMeldung.reklamieren
 - **Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1** (12) : D1.app.baustellenAdressen, D1.app.einsatzplanungEntfernen, D1.app.erloesZuordnen, D1.app.istZeitEntscheiden, D1.app.kostenmodell, D1.app.manuelleRechnung, D1.app.mitarbeiterUmbenennen, D1.app.nachweisVerwaltung, D1.app.rechnungManuell, D1.app.rechnungRegister, D1.app.wocheAbrechnen, D1.befehle.schichtAendern
 - **Eine Einstellung des Hauses setzt nur die Leitung: höchstens Stufe 1** (9) : D2.dokumentation.schwellen, D2.ln.korrekturGrundListe, D2.notation.barem, D2.tagesbericht.auftragAbteilung, D2.tagesbericht.fristenPflegen, D2.tagesbericht.hinweisPflegen, D2.tagesbericht.stammPflegen, D2.tagesbericht.vertretungRangPflegen, projekte.ablauf.projektModusSetzen
-- **Läuft schon von selbst: die App meldet das Ereignis, wenn es geschieht: höchstens Stufe 1** (8) : D5.zustand.aufnahme, D5.zustand.ausfallSchichtOffen, D5.zustand.baustellenende, D5.zustand.lnAbgelehnt, D5.zustand.lnPlanUpload, D5.zustand.nachweisAblauf, D5.zustand.neuerAuftrag, D5.zustand.sinneFaktenMelden
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1** (6) : DL.lohn.abrechnungLoeschenGlocke, DL.lohn.abwesenheitHinweise, DL.lohn.istzeitFehltHinweis, DL.lohn.klaerungUeberfaellig, DL.lohn.nachweisAusgeben, DL.statistik.lohnkostenAblegen
-- **Das sieht nur, wer vor Ort ist: höchstens Stufe 1** (5) : projekte.ablauf.checkliste, projekte.ablauf.kontrolleErfassen, projekte.ablauf.mehrleistungBestaetigen, projekte.ablauf.mehrleistungMelden, projekte.ablauf.mehrleistungTerrain
 - **Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja: höchstens Stufe 1** (5) : D4.assistent.auftragMitJa, D4.assistent.auftragsliste, D4.assistent.geste, D4.assistent.relais, D4.assistent.szenario
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState): höchstens Stufe 1** (5) : D1.app.materialWoche, D1.app.personEntfernen, D1.app.tagDuplizieren, D1.app.wochenplanAufbauen, D1.einsatzsteuerung.schichtDetailPflegen
 - **Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1** (5) : DL.lohn.ausgleichFolgemonat, DL.lohn.konditionDatiertWirken, DL.lohn.lohnRechnen, DL.lohn.mindestGrundPflicht, DL.statistik.lohnkostenJeBaustelle
+- **Das sieht nur, wer vor Ort ist: höchstens Stufe 1** (4) : projekte.ablauf.checkliste, projekte.ablauf.mehrleistungBestaetigen, projekte.ablauf.mehrleistungMelden, projekte.ablauf.mehrleistungTerrain
+- **Das tut die Person selbst, mit ihren eigenen Worten: höchstens Stufe 1** (4) : D2.tagesbericht.uebergabeAbwesenheit, D2.tagesbericht.weitergabe, D2.tagesbericht.zielStandMelden, D4.zeitMeldung.reklamieren
 - **Die Porte braucht die Identität des schreibenden Kontos aus der Ansicht (ich, Nachricht als Objekt): der Zwilling legt einen Entwurf vor: höchstens Stufe 2** (4) : D1.dispoteam.aufgabeGeben, D1.dispoteam.erinnerung, D1.dispoteam.showroomUebernahme, D4.chat.faktFaden
 - **Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest: höchstens Stufe 1** (4) : D1.befehle.durchfuehrung, D1.befehle.materialAusgabe, D1.durchfuehrung.praesenzKontrolle, D4.antraege.checkinKorrigieren
 - **Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest: höchstens Stufe 1** (4) : D4.zeitbefund.durchfuehrungBefund, D4.zeitbefund.istErfassung, D4.zeitbefund.korrektur, D4.zeitbefund.praesenzQualifizieren
@@ -297,31 +298,23 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1** (3) : D2.tagesbericht.ablaufFuehren, D2.tagesbericht.netzEskalationEinstellen, D4.assistent.lernen
 - **Wie das Netz arbeitet, stellt nur die Leitung ein: höchstens Stufe 1** (3) : D2.tagesbericht.netzPauseFragt, D2.tagesbericht.netzSteuern, D2.tagesbericht.signalWegEinstellen
 - **Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1** (3) : D4.stammdaten.parameter, D4.stammdaten.sperrregel, D4.stammdaten.vorschauHorizont
-- **Zeigt nur an; geschrieben wird hier nichts: höchstens Stufe 1** (3) : D5.antraege.tauschPruefen, D5.verhalten.arbeitsunfallAnGf, D5.zwillingMa.kettenbruchErkennen
 - **„Gelesen“ ist ein Fakt: nur wer gelesen hat, meldet es: höchstens Stufe 1 ; Die Porte braucht die Identität des schreibenden Kontos aus der Ansicht (ich, Nachricht als Objekt): der Zwilling legt einen Entwurf vor: höchstens Stufe 2** (2) : D1.dispoteam.mitarbeiterFaden, D4.chat.dispoAntwortet
 - **Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState): höchstens Stufe 1 ; Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1** (2) : D1.app.lnKlassisch, D1.app.planVersand
 - **Die Antwort kam per Telefon oder WhatsApp zu einem Menschen: der Zwilling hat diesen Kanal nicht: höchstens Stufe 1** (2) : D1.app.abwesenheitTelefon, D1.bestaetigung.ablehnungKorrigieren
 - **Die Porte nimmt ein ganzes Objekt der Ansicht (Kosten, Datev, Entscheidung, Befund, Fakt): ein Entwurf trägt nur einfache Werte — der Zwilling schlägt vor: höchstens Stufe 2** (2) : D4.statistik.datevEinstellungen, D4.statistik.entscheidungVorschlag
 - **Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx): höchstens Stufe 1** (2) : D1.abwesenheit.urlaubAenderungEntscheiden, D1.app.antragEntscheidung
-- **Ein durchgespieltes Szenario übernimmt nur die Leitung: höchstens Stufe 1** (2) : D5.regler.szenarioUebernehmen, D5.zwillingRegler.szenarioImPlanUebernehmen
 - **Ein Fakt vor Ort (Check-in, Ankunft): nur wer dort war, stellt ihn fest: höchstens Stufe 1** (2) : D1.dispoteam.checkinKorrektur, D1.dispoteam.checkinPruefung
 - **Eine Unterschrift oder ein Abzeichnen wird nie vertreten: höchstens Stufe 1** (2) : D1.ma.psaAusgabe, D4.phasec.checklistePruefen
 - **Handlung des Mitarbeiters selbst: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (2) : D1.bestaetigung.wocheBestaetigen, D4.chat.maSchreibt
 - **Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (2) : kraftstoff.ablauf.system, material.ablauf.system
 - **Konten liest nur die Konten-Prüfung mit Admin-Zugang: höchstens Stufe 1** (2) : D4.stammdaten.kontenPflegen, D4.stammdaten.kontenPruefen
 - **Krankmeldungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1** (2) : D1.abwesenheit.krankAusDurchfuehrung, D1.app.krankmeldung
-- **Läuft schon von selbst auf dem Server: höchstens Stufe 1** (2) : D5.ln.ruecklaufSignal, D5.notify.glockeZustellen
-- **Läuft schon von selbst, ohne diesen Weg: höchstens Stufe 1** (2) : D5.diagnose.clientFehlerMelden, D5.messung.stundenAbgleich
-- **Ob der Schritt getan ist, sagt nur, wer ihn getan hat: höchstens Stufe 1** (2) : D2.tagesbericht.ablaufSchritt, D2.tagesbericht.netzSchrittErledigen
 - **Rechnet auf dem Plan und den Kästen des offenen Fensters (PhaseCSchirme): kein Schreibweg ohne sie: höchstens Stufe 1** (2) : D4.phasec.akteUndCheckliste, D4.phasec.akteWaehlen
 - **Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1 ; Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1** (2) : DL.lohn.pruefAnomalien, DL.vorschau.monatAbschlussFrist
 - **Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1** (2) : D4.smart.kiSchalter, D4.smart.relaisFrage
-- **Was der Auftraggeber sagt oder bekommt, geht durch einen Menschen: höchstens Stufe 1** (2) : projekte.ablauf.lnVersand, projekte.ablauf.nachtragEntscheiden
 - **Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1 ; Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1** (2) : D1.app.arbzgAusnahme, D1.app.kraftstoffAuswertung
-- **Ziele vereinbaren Menschen miteinander: höchstens Stufe 1** (2) : D2.tagesbericht.zieleFuehren, D2.tagesbericht.zielgespraech
 - **„Gelesen“ ist ein Fakt: nur wer gelesen hat, meldet es: höchstens Stufe 1 ; Die Mitteilungen leben im Zustand des offenen Fensters (setMsgs, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1** (1) : D4.mitteilungen.maNachrichtBeantworten
 - **Absender und Empfänger der Post richtet ein Mensch ein: höchstens Stufe 1** (1) : projekte.ablauf.lnVersandEinrichten
-- **An Lexoffice geht nie etwas allein: vorbereitet wird es, senden drückt ein Mensch: höchstens Stufe 1** (1) : D5.geld.lexofficeFreigabe
 - **AU-Bescheinigungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1** (1) : D4.dateien.auFreigeben
 - **Braucht den Dialog und die Repositories der offenen Ansicht: kein Schreibweg außerhalb: höchstens Stufe 1** (1) : kraftstoff.ablauf.nachfassen
 - **Braucht den Dialog und die Repositories der offenen Ansicht: kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt einen Zustand oder Zugriff der offenen Ansicht (Fuhrpark-Stand, Repository, Befehl des Schirms): der Zwilling legt einen Entwurf vor: höchstens Stufe 2** (1) : unterkunft.ablauf.wochenplanBedarf
@@ -332,16 +325,11 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Das Dokument geht mit seiner Vorlage (Gabarit) aus der Ansicht hinaus: kein Versand ohne sie: höchstens Stufe 1 ; Eine Unterschrift oder ein Abzeichnen wird nie vertreten: höchstens Stufe 1** (1) : D4.phasec.dokumentVersand
 - **Das eigene Wort schwärzt nur die Person selbst; es lässt sich nicht zurückholen: höchstens Stufe 1** (1) : D2.tagesbericht.datenschutzSelbst
 - **Das PDF oder die Datei entsteht in der offenen Ansicht (Druckmotor, Gerät): ohne sie nichts abzulegen oder zu senden: höchstens Stufe 1** (1) : D2.projektierung.dossierAblegen
-- **Den Ersatz setzt « Ersatz über die Ersatzkette einplanen » ein: höchstens Stufe 1** (1) : D5.ketten.ersatzVorbereiten
 - **Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor: höchstens Stufe 2 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Die Berechnung läuft im Fenster gegen den Kartendienst (GeoLauf): kein Schreibweg ohne sie: höchstens Stufe 1** (1) : D1.einsatzsteuerung.entfernungsMatrix
-- **Den nächsten Ersatz setzt « Ersatz über die Ersatzkette einplanen » ein: höchstens Stufe 1** (1) : D5.ketten.ersatzAbgelehnt
 - **Den Nachweis der Wirksamkeit bringt nur ein Mensch: ein Vorschlag: höchstens Stufe 2** (1) : D4.audit.nkWirksamkeitQm
-- **Den passenden Nachweis wählt ein Mensch; der Hinweis kommt von selbst: höchstens Stufe 1** (1) : projekte.ablauf.nachtragNachweisTerrain
 - **Den richtigen Wert einer Richtigstellung kennt nur ein Mensch: höchstens Stufe 1** (1) : D4.verlauf.richtigstellen
 - **Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben): höchstens Stufe 1** (1) : D4.antraege.tauschEntscheiden
-- **Der Anfang läuft schon von selbst: ein neues Projekt startet den Ablauf « Neuer Auftrag » im Netz: höchstens Stufe 1** (1) : D5.ketten.neuerAuftrag
-- **Der Anfang läuft schon von selbst: eine archivierte Baustelle startet den Ablauf « Baustellenende » im Netz: höchstens Stufe 1** (1) : D5.ketten.baustellenende
-- **Der Anfang läuft schon von selbst: eine neue Akte startet den Ablauf « Aufnahme » im Netz: höchstens Stufe 1** (1) : D5.ketten.aufnahme
+- **Den Zeitraum speichert nur der Bildschirm der Rentabilität: er verteilt den Erlös der Rechnung auf die Baustellen: höchstens Stufe 1** (1) : D4.statistik.leistungszeitraum
 - **Der Stand folgt schon der Quelle (ein angenommener LN kommt „bearbeitet“): höchstens Stufe 1 ; Die Liste aller Dateien wird hier nicht gelesen: höchstens Stufe 1** (1) : D4.dateien.datencenterStatus
 - **Der Stand folgt schon der Quelle (startStatus): höchstens Stufe 1 ; Ob eine Quelle wieder offen ist, wird nicht festgehalten: höchstens Stufe 1** (1) : D4.datencenter.dokumentBearbeitung
 - **Der Vorschlag entsteht in der Ansicht (FgVorschlaege): der Zwilling legt ihn vor: höchstens Stufe 2** (1) : D1.befehle.fahrgemeinschaft
@@ -351,7 +339,6 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Die Datei des Imports liegt nur in der Vorschau des offenen Fensters: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.app.excelImport
 - **Die Datei des Imports liegt nur in der Vorschau des offenen Fensters: höchstens Stufe 1 ; Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState): höchstens Stufe 1** (1) : D1.einsatzsteuerung.wochePlanenUndSenden
 - **Die Deckung rechnet nur die geöffnete Mitarbeiter-Akte: höchstens Stufe 1** (1) : D4.pflichten.deckung
-- **Die Dokumentation schreibt, wer die Woche auf der Baustelle kennt: höchstens Stufe 1** (1) : projekte.ablauf.projektDoku
 - **Die Dublettenliste baut nur die Datencenter-Ansicht: höchstens Stufe 1 ; Keine sichere Regel: nur auf Wunsch: höchstens Stufe 1** (1) : D4.datencenter.dokumentSchicht
 - **Die Eingabe ist eine ganze Tabelle (Gewichte, Leitlinien): ein Entwurf trägt nur einfache Werte: höchstens Stufe 2** (1) : D1.koordination.gfSteuerung
 - **Die Erinnerung baut der Hook der offenen Ansicht (Lesestand der Liste): kein Schreiber außerhalb davon: höchstens Stufe 1 ; Eine Erinnerung schickt nur ein Mensch: höchstens Stufe 2** (1) : D2.anschlaege.erinnern
@@ -367,94 +354,63 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohnsaetze.stundensaetzeSpeichern
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1** (1) : DL.lohn.rechnungsausgangImport
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1** (1) : DL.lohn.lohnExport
-- **Die Rückmeldung schreibt die Geschäftsführung selbst: höchstens Stufe 1** (1) : D2.tagesbericht.dialogGF
 - **Die Stufen stellt nur der Chef: höchstens Stufe 1** (1) : D2.tagesbericht.netzStufenEinstellen
 - **Die Tür erhöht nur die Mahnstufe; die Erinnerung selbst geht über WhatsApp und die Mitteilungen der Ansicht: höchstens Stufe 1** (1) : D1.bestaetigung.erinnern
 - **Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx): höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.abwesenheit.entscheiden
 - **Die Uhrzeit fragt die Tür beim Menschen ab (Termin-Dialog): ein Vorschlag: höchstens Stufe 2** (1) : D1.abwesenheit.gespraechTermin
 - **Die Unfallmeldung ist eine persönliche, gesetzliche Erklärung: höchstens Stufe 1 ; Die Verknüpfung entsteht beim Senden der Krankmeldung: höchstens Stufe 2** (1) : D4.arbeitsunfall.melden
-- **Die Woche sichert sich von selbst beim ersten Öffnen; ein neues Soll setzt die Leitung: höchstens Stufe 1** (1) : D5.leitstand.wocheSichernUndLernen
 - **Diese alte Karte gibt es nicht mehr; die Verteilung steht im Regler: höchstens Stufe 1** (1) : D2.tagesbericht.verteilungAlt
-- **Diese Karten warten auf das Ja eines Menschen: höchstens Stufe 1** (1) : D5.tagesbericht.naturAlleBestaetigen
 - **Ein abgelehnter LN wird korrigiert und neu gesendet: höchstens Stufe 1 ; Geld und ohne Rückweg: die Zuordnung lebt im Wochenplan des offenen Fensters: höchstens Stufe 1** (1) : D4.dateien.lnRueckbau
 - **Ein abgeschlossener Monat wird nur von einem Menschen mit Grund geändert: höchstens Stufe 1** (1) : D4.zeitbefund.nachtrag
 - **Ein Betrag wird nur von einem Menschen erfasst: höchstens Stufe 1 ; Braucht einen Grund von einem Menschen: höchstens Stufe 1** (1) : D4.verwaltung.kosten
 - **Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest: höchstens Stufe 1 ; Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor: höchstens Stufe 2 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.durchfuehrung.feststellen
 - **Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest: höchstens Stufe 1 ; Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1** (1) : D1.app.materialLager
-- **Ein neues Soll setzt nur die Leitung; vorgeschlagen wird es von selbst: höchstens Stufe 1** (1) : D5.zwillingRegler.monatsSollLernen
 - **Ein nicht eingestellter Kunde wird nie vermutet: höchstens Stufe 1** (1) : D4.verwaltung.kundenStamm
 - **Ein Paket entsteht erst beim Herunterladen: höchstens Stufe 1** (1) : D4.datencenter.nachweisPaket
 - **Ein Passwort darf der Zwilling weder kennen noch vergeben: höchstens Stufe 1** (1) : D1.app.passwortAendern
 - **Ein Vertrag oder eine Bewerbung ist in der App nicht erfasst: höchstens Stufe 1 ; Den Wert kennt nur ein Mensch: höchstens Stufe 2 ; Konten liest nur die Konten-Prüfung mit Admin-Zugang: höchstens Stufe 1 ; Braucht den Wochenplan, der nur im offenen Fenster liegt: höchstens Stufe 1** (1) : D4.stammdaten.neueinstellung
 - **Ein Vorschlag des Zwillings wird von einem Menschen abgelehnt: der Zwilling lehnt sich nicht selbst ab: höchstens Stufe 1** (1) : D1.app.optimierung
 - **Eine Abwesenheit über einen Zeitraum ist ein Fakt; Krankheit sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1** (1) : D4.zeitbefund.abwesenheitZeitraum
-- **Eine Abwesenheit, die außerhalb der App gemeldet wurde, kennt nur ein Mensch; genehmigte Abwesenheiten zählen schon von selbst: höchstens Stufe 1** (1) : D2.tagesbericht.vertretungRegeln
 - **Eine Audit-Probe ist ein Fakt vor Ort: nur wer sie genommen hat, legt sie ab: höchstens Stufe 1** (1) : D4.smart.radarAblage
-- **Eine Lehre schreibt, wer sie erlebt hat: höchstens Stufe 1** (1) : D5.erfahrung.lehreFesthalten
 - **Eine Meldung ist ein Akt des Mitarbeiters: höchstens Stufe 1** (1) : D4.audit.nkMeldungMitarbeiter
-- **Eine neue Schwelle setzt nur die Leitung; vorgeschlagen wird sie von selbst: höchstens Stufe 1** (1) : D5.zwillingRegler.schwellenLernen
 - **Eine persönliche Angabe (Status, Name, Stimme, Zusage, Bestätigung) gibt nur die Person selbst: höchstens Stufe 1** (1) : D1.dispoteam.namenVerwalten
 - **Eine persönliche Angabe (Status, Name, Stimme, Zusage, Bestätigung) gibt nur die Person selbst: höchstens Stufe 1 ; Push erlaubt nur das Gerät des Menschen (Berechtigung des Browsers): höchstens Stufe 1** (1) : D1.dispoteam.profil
-- **Eine Störung meldet, wer sie sieht: höchstens Stufe 1** (1) : D5.zwillingRegler.stoerungMelden
 - **Eine Unterschrift leistet nur ein Mensch: höchstens Stufe 1 ; Braucht die Vorlage des Dokuments, die nur das offene Dokument lädt: höchstens Stufe 1** (1) : D4.dateien.dokumentSakra
 - **Eine Unterschrift wird nie vertreten: höchstens Stufe 1** (1) : D4.verwaltung.psaAusgabeUnterschrift
 - **Einen Auftrag nimmt nur die Geschäftsführung an: höchstens Stufe 1** (1) : projekte.ablauf.machbarkeitAnnehmen
 - **Einen Auftrag schreibt ein Mensch: höchstens Stufe 1** (1) : D2.tagesbericht.auftragGeben
 - **Einen neuen Ablauf entwirft die Leitung; gestartet wird er danach vom Ereignis: höchstens Stufe 1** (1) : D2.tagesbericht.ablaufEinrichten
 - **Einen Schlüssel (Geheimnis) einer Schnittstelle darf der Zwilling weder kennen noch setzen: höchstens Stufe 1** (1) : kraftstoff.ablauf.lexofficeSchluessel
-- **Einen Zugang vergibt nur der Administrator: höchstens Stufe 1** (1) : D5.q1.kontoFehlt
 - **Endgültiges Löschen geschieht nur in der Speicher-Ansicht: höchstens Stufe 2 ; Die Listen (LN, AU, Lohn) rechnet nur die Speicher-Ansicht des offenen Fensters: kein Schreibweg ohne sie: höchstens Stufe 1** (1) : D4.dateien.speicherFreigeben
 - **Entfernen läuft in der Stammdaten-Fiche des offenen Fensters (App.jsx): ein Vorschlag, kein Schreibweg außerhalb: höchstens Stufe 2 ; Teil der Geste „Entfernen“, die in der Stammdaten-Fiche des offenen Fensters läuft (App.jsx): höchstens Stufe 1 ; Teil der Geste „Entfernen“, die in der Stammdaten-Fiche des offenen Fensters läuft (App.jsx); kein eigener Lohn-Schreibweg: höchstens Stufe 1** (1) : D4.stammdaten.austritt
 - **Entscheidung der Geschäftsführung: nur von Hand: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.koordination.berichtGfVerwalten
-- **Erinnert schon von selbst nach sieben Tagen; eine Ausgabe storniert ein Mensch: höchstens Stufe 1** (1) : D5.psa.ausgabeUnterschrift
 - **Folgt dem Plan des offenen Fensters (PlanEdit, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1** (1) : D4.chat.faedenVerschieben
 - **Folgt schon dem Geld-Autopiloten (Freigabe ab Stufe 4, unverändert): höchstens Stufe 1** (1) : D2.ln.tankbeleg
 - **Freigeben kann nur das Qualitätsmanagement: höchstens Stufe 1** (1) : projekte.ablauf.qmFreigabe
-- **Füllt nur das Formular vor; abgeben kann es nur die Person: höchstens Stufe 1** (1) : D5.tagesbericht.vorbelegen
-- **Geld und Rechnungsnummer trägt ein Mensch ein: höchstens Stufe 1** (1) : projekte.ablauf.nachtragAbrechnen
 - **Gelesen hat es nur, wer es gelesen hat: höchstens Stufe 1** (1) : D2.tagesbericht.hinweisBestaetigen
 - **Gelesen oder gesehen hat es nur, wer es gelesen hat: höchstens Stufe 1** (1) : D1.koordination.befundWiederkehr
 - **Gelöscht wird nie von selbst: das macht ein Mensch mit Grund: höchstens Stufe 1** (1) : projekte.ablauf.projektLoeschen
-- **Gesehen hat es nur, wer es gesehen hat: höchstens Stufe 1** (1) : D4.zeitbefund.blick
 - **Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1** (1) : D4.verwaltung.medizinisch
 - **Kein Einspruch gegen ein Schließen wird erfasst: höchstens Stufe 1** (1) : D4.datencenter.zeigerWiederOeffnen
 - **Kein Vorführtermin ist gespeichert: höchstens Stufe 1** (1) : D4.demo.globaleDemo
 - **Keine Eingangsliste: ein LN kommt nur über das Hochladen: höchstens Stufe 1 ; Die Zuordnung lebt im Wochenplan des offenen Fensters: höchstens Stufe 1** (1) : D4.dateien.lnPostfachAblage
-- **Läuft jede Nacht von selbst; auslagern kann nur ein Mensch: höchstens Stufe 1** (1) : D5.verlauf.archivKopieTaeglich
-- **Läuft jede Nacht von selbst; zurückspielen kann nur ein Mensch: höchstens Stufe 1** (1) : D5.system.sicherungTaeglich
 - **Läuft schon selbst (Datenpflege); der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang): höchstens Stufe 1 ; Die Daten eines Dokuments trägt nur ein Mensch ein: höchstens Stufe 1** (1) : D4.verwaltung.dokumentAblauf
 - **Läuft schon selbst (Folge einer genehmigten Nachmeldung, zeitMeldung/folge.js); der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D4.zeitMeldung.folge
 - **Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1 ; Handlung eines Menschen (Mitarbeiter, Einsatzleitung): nur er: höchstens Stufe 1** (1) : DL.lohn.abrechnungAblegen
 - **Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Eine schriftliche Vereinbarung kennt nur ein Mensch: höchstens Stufe 1** (1) : D4.verwaltung.uebertragVerfall
 - **Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Handlung des Mitarbeiters selbst: höchstens Stufe 1** (1) : D4.notifications.sitzungZustellung
-- **Läuft schon von selbst auf dem Server, mit Ankündigung und Einspruch: höchstens Stufe 1** (1) : D5.terrain.anforderungSchliessen
-- **Läuft schon von selbst beim ersten Öffnen am Tag: höchstens Stufe 1** (1) : D5.zwillingRegler.prognoseFotoMerken
 - **Läuft schon von selbst bis zum Entwurf; übernehmen kann ihn nur die Leitung: höchstens Stufe 1** (1) : D2.tagesbericht.netzLernen
-- **Läuft schon von selbst in den Grenzen; die Grenzen setzt der Chef: höchstens Stufe 1** (1) : D5.regler.stufe5Schwellen
-- **Läuft schon von selbst nach seiner eigenen Stufe, wenn der Bildschirm offen ist: höchstens Stufe 1** (1) : D5.band.bandHandeln
-- **Läuft schon von selbst, sobald der Kraftstoff-Bildschirm offen ist: höchstens Stufe 1** (1) : D5.geld.tankbelegZuordnungArchiv
-- **Läuft schon von selbst, sobald der Plan gesendet ist: höchstens Stufe 1** (1) : D5.zwillingRegler.planGesendetNachziehen
 - **Läuft schon von selbst, wenn der Kontrollbogen offen ist: höchstens Stufe 1** (1) : projekte.ablauf.kontrolleVorbereiten
-- **Läuft schon von selbst: das eingegangene Dokument schließt seine Anfrage: höchstens Stufe 1** (1) : D5.datencenter.anfrageErledigen
-- **Läuft schon von selbst: das gemeldete Problem steht sofort als Fall in der Liste: höchstens Stufe 1** (1) : D5.chat.problemGemeldet
-- **Läuft schon von selbst: das gespeicherte Dokument schließt seine Anforderung: höchstens Stufe 1** (1) : D5.verwaltung.anforderungErfuellt
-- **Läuft schon von selbst: das Löschen einer Baustelle archiviert ihre Dokumente: höchstens Stufe 1** (1) : D4.dateien.baustelleArchiv
 - **Läuft schon von selbst: das Zurücknehmen einer Schicht holt ihre Hinweise zurück: höchstens Stufe 1** (1) : D4.rueckgaengig.schichtAvis
 - **Läuft schon von selbst: der Check-in legt den Vorschlag an, ein Mensch entscheidet: höchstens Stufe 1** (1) : D2.notation.puenktlichkeitVorschlag
-- **Läuft schon von selbst: der genehmigte Tausch wird sofort eingetragen: höchstens Stufe 1** (1) : D5.autopilotPlanung.tauschImPlanEintragen
 - **Läuft schon von selbst: der Punktabzug folgt der Feststellung und geht mit ihrer Korrektur zurück: höchstens Stufe 1** (1) : D2.notation.durchfuehrungMalus
-- **Läuft schon von selbst: die App erinnert den Träger, wenn die Frist da ist: höchstens Stufe 1** (1) : D4.todo.fristErinnerung
 - **Läuft schon von selbst: die Glocke kommt, wenn der Rest unter die Schwelle fällt: höchstens Stufe 1** (1) : projekte.ablauf.lvVerbrauchAlarm
-- **Läuft schon von selbst: die Vorwarnung geht hinaus, sobald gemessen ist: höchstens Stufe 1** (1) : D5.leitstand.vorwarnungMelden
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor: höchstens Stufe 2** (1) : D1.app.unterkunftBedarf
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.app.wocheAnlegen
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState): höchstens Stufe 1** (1) : D1.app.wocheKopieren
 - **Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie: höchstens Stufe 1 ; Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1** (1) : D1.app.kontingentFreigabe
 - **Leert alle Bewegungen und Rückgaben: nur von Hand, mit Grund und dem Wort ZURÜCKSETZEN: höchstens Stufe 1** (1) : material.ablauf.uebergabe_nachsorge.chefin
-- **Mehrere Akten passen: ein Mensch wählt: höchstens Stufe 1** (1) : projekte.ablauf.akteWaehlen
 - **Nach 30 Tagen räumt schon der tägliche Lauf des Servers: höchstens Stufe 1** (1) : D4.papierkorb.endgueltig
-- **Neu verteilt wird von selbst; wer was bekommt, stellt die Leitung ein: höchstens Stufe 1** (1) : D5.zwillingRegler.katalogVerteilungSofort
-- **Ob die Frist erledigt ist, sagt nur, wer sie erledigt hat: höchstens Stufe 1** (1) : D2.tagesbericht.fristErledigen
 - **Ob die WhatsApp-Nachricht wirklich ging, weiß nur, wer sie geschickt hat: höchstens Stufe 1** (1) : D1.einsatzsteuerung.planPerWhatsapp
 - **Ob ein Löschen ein Irrtum war, erkennt nur ein Mensch: höchstens Stufe 1** (1) : D4.papierkorb.zurueckholen
 - **Ob eine Nachricht aus „Alle“ weg muss, entscheidet nur ein Mensch der Leitung: höchstens Stufe 1** (1) : D4.chat.alleModeration
@@ -466,23 +422,15 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.bueroMonatUebernehmen
 - **Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohn.azkMonatsentscheid
 - **Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert: höchstens Stufe 1 ; Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.lohnmonatAbrechnen
-- **Rechnet nur; ob der Auftrag kommt, entscheidet die Leitung: höchstens Stufe 1** (1) : D5.zwilling.machbarkeitPruefen
 - **Rückgängig ist eine menschliche Wahl: höchstens Stufe 1** (1) : D4.rueckgaengig.archivRueckgaengig
-- **Schlägt nur vor; einsetzen kann « Ersatz über die Ersatzkette einplanen »: höchstens Stufe 1** (1) : D5.verhalten.abwesenheitErsatz
 - **Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1 ; Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja: höchstens Stufe 1** (1) : D4.assistent.dauerauftragGeraet
 - **Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D5.assistent.dauerauftragVorbereiten
 - **Teil der menschlichen Geste „Entfernen“: höchstens Stufe 1** (1) : D4.verwaltung.austrittDokumente
-- **Über einen Nachtrag entscheidet nur die Geschäftsführung: höchstens Stufe 1** (1) : projekte.ablauf.nachtragEntscheidungGF
 - **Um Geld bittet nur die Person selbst: höchstens Stufe 1** (1) : D4.antraege.vorschussStellen
 - **Unterschreiben kann nur ein Mensch: höchstens Stufe 1** (1) : projekte.ablauf.projektDokuUnterschrift
 - **Verträge und Mengen trägt ein Mensch ein; der Alarm läuft von selbst: höchstens Stufe 1** (1) : projekte.ablauf.lvLoseFuehren
-- **Was zurückgenommen wird, entscheidet ein Mensch: höchstens Stufe 1** (1) : D5.verlauf.rueckweg
-- **Welche Akte geprüft wird, wählt das Qualitätsmanagement: höchstens Stufe 1** (1) : D5.ketten.auditProbe
+- **Was der Auftraggeber sagt oder bekommt, geht durch einen Menschen: höchstens Stufe 1** (1) : projekte.ablauf.nachtragEntscheiden
 - **Welche Baustellen zu einer Akte gehören, entscheidet ein Mensch: höchstens Stufe 1** (1) : projekte.ablauf.akteAnlegen
-- **Welche Vorhersage zählt, wählt ein Mensch: höchstens Stufe 1** (1) : D5.diagnose.vorhersageFesthalten
-- **Welcher Hebel gezogen wird, entscheidet die Leitung; gemessen wird von selbst: höchstens Stufe 1** (1) : D5.leitstand.engpassRegelschleife
-- **Wer wen vertritt, legt die Leitung fest; vorgeschlagen wird es von selbst: höchstens Stufe 1** (1) : D5.zwillingRegler.vertretungVorschlag
-- **Wer wen vertritt, legt die Leitung fest: höchstens Stufe 1** (1) : D5.zwillingRegler.ausfallVertretungRegeln
 - **Wie im Ablauf „Austritt“ der Stammdaten (ein Fall, ein Vorgang): höchstens Stufe 1** (1) : D4.verwaltung.austritt
 - **Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Datei wählt ein Mensch auf seinem Gerät: höchstens Stufe 1** (1) : D1.app.meinZugang
 - **Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1** (1) : D1.app.ersterStart
@@ -490,17 +438,92 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Wirkt schon im Ablauf „Planung nach Vertrag“ (ein Fall, ein Vorgang): hier nur das Signal: höchstens Stufe 1** (1) : D1.stammdaten.wochenkontingentSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.einstellungSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohn.monatAbschluss
-- **Zeigt nur an; angefordert wird bei « Nachweis läuft ab »: höchstens Stufe 1** (1) : D5.vorausblick.nachweisVorEinsatz
-- **Zeigt nur an; der Nachtrag dazu steht bei « Nachtrag beantragen »: höchstens Stufe 1** (1) : D5.bilanz.nachtragNoetig
-- **Zeigt nur an; erinnern kann der Knopf an der Zeile: höchstens Stufe 1** (1) : D5.zwillingRegler.ablaufKontrolle
-- **Zeigt nur das Risiko; der Hinweis dazu ist « Aushang noch nicht von allen bestätigt »: höchstens Stufe 1** (1) : D5.q2.aushangRisiko
-- **Zeigt nur den besten Zeitpunkt; erinnert wird mit « An die offene Anforderung erinnern »: höchstens Stufe 1** (1) : D5.bestaetigung.erinnerungUndRisiko
-- **Zeigt nur die Rangliste; einsetzen kann « Ersatz über die Ersatzkette einplanen »: höchstens Stufe 1** (1) : D5.q2.abwesenheitErsatz
-- **Zeigt nur, was das Netz schon gestartet hat: höchstens Stufe 1** (1) : D5.zwillingRegler.ereignisStartAnzeige
-- **Zeigt nur, welche Gruppe nicht mehr passt; Fahrer oder Auto ändert der Knopf an der Fahrt: höchstens Stufe 1** (1) : D5.fahrgemeinschaft.neuZusammensetzen
-- **Zurückgezogene Meldungen kommen nicht wieder: das drückt nur der Administrator in der Diagnose: höchstens Stufe 1** (1) : D5.diagnose.meldungenOhneEmpfaengerZurueckziehen
-- **Zwischen den Möglichkeiten wählt die Leitung: höchstens Stufe 1** (1) : D5.leitstand.ausnahmeOption
-- **Zwischen den Szenarien A bis D wählt die Leitung: höchstens Stufe 1** (1) : D5.zwillingRegler.fgSzenarioUebernehmen
 
-## Noch ohne Eintrag im Register der Türen (0)
+## Der Zwilling könnte es, es fehlt noch etwas (12)
+
+- **Eine überfällige Frist erinnert niemanden : dafür gibt es noch keine Tür** (1) : D2.tagesbericht.fristErledigen (Frist erledigen)
+- **Der Zeitpunkt wird gerechnet, eine eigene Tür zum Erinnern an diesem Zeitpunkt fehlt** (1) : D5.bestaetigung.erinnerungUndRisiko (Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt)
+- **Nur bei offenem Bildschirm : es fehlt der Takt am Server** (2) : D5.diagnose.vorhersageFesthalten (Wochenvorhersage festhalten und später gegen Ist legen), D5.zwillingRegler.prognoseFotoMerken (Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen)
+- **Der Fund ist da, die Tür « neu zusammensetzen » allein fehlt ; der Knopf steht im Zwilling** (1) : D5.fahrgemeinschaft.neuZusammensetzen (Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen)
+- **Nach einer Absage startet die nächste Person noch nicht allein** (1) : D5.ketten.ersatzAbgelehnt (Ersatz hat abgelehnt - naechster Ersatz)
+- **Nur bei offenem Leitstand : es fehlt der Takt am Server** (2) : D5.leitstand.vorwarnungMelden (Vorwarnung vor einer Fristabweichung (heute/morgen)), D5.leitstand.wocheSichernUndLernen (Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor)
+- **Das Risiko wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.q2.aushangRisiko (Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen)
+- **Der Verzug wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.zwillingRegler.ablaufKontrolle (Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung)
+- **Der fehlende Nachweis zum Nachtrag wird noch nicht allein angefordert** (1) : projekte.ablauf.nachtragNachweisTerrain (LN / Nachweis zum Nachtrag beifügen (LN-Management))
+- **Am Ende der Woche könnte die Dokumentation allein entstehen : es fehlen Takt und Tür** (1) : projekte.ablauf.projektDoku (Projekt-Dokumentation erzeugen)
+
+## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (36)
+
+- **Folgt der Löschung der Baustelle** (1) : D4.dateien.baustelleArchiv
+- **Der Server und die offene App erinnern den Träger** (1) : D4.todo.fristErinnerung
+- **Wird beim Öffnen des Antrags gerechnet** (1) : D5.antraege.tauschPruefen
+- **Nach der Genehmigung, wenn die Stufe der Planung es sagt** (1) : D5.autopilotPlanung.tauschImPlanEintragen
+- **Die offene App handelt nach der Stufe des Reglers** (1) : D5.band.bandHandeln
+- **Aus der Nachricht wird von selbst ein Fall** (1) : D5.chat.problemGemeldet
+- **Ein neues Dokument schließt die Anfrage** (1) : D5.datencenter.anfrageErledigen
+- **Jeder Fehler geht von selbst ans Journal** (1) : D5.diagnose.clientFehlerMelden
+- **Folgt dem Geld-Autopiloten, der aus bleibt** (1) : D5.geld.tankbelegZuordnungArchiv
+- **Den Ersatz plant der Zwilling über die Ersatzkette, wenn seine Stufe es sagt** (1) : D5.ketten.ersatzVorbereiten
+- **Die Glocke kommt vom Server ; bestätigen muss ein Mensch** (1) : D5.ln.ruecklaufSignal
+- **Die offene App misst von selbst** (1) : D5.messung.stundenAbgleich
+- **Jede Glocke wird vom Server zugestellt** (1) : D5.notify.glockeZustellen
+- **Der Server erinnert nach sieben Tagen** (1) : D5.psa.ausgabeUnterschrift
+- **Die Rangliste wird von selbst gerechnet** (1) : D5.q2.abwesenheitErsatz
+- **Innerhalb der Grenzen, die die Leitung gesetzt hat** (1) : D5.regler.stufe5Schwellen
+- **Jede Nacht am Server** (2) : D5.system.sicherungTaeglich, D5.verlauf.archivKopieTaeglich
+- **Der Vorschlag steht schon da ; abgeben tut die Person** (1) : D5.tagesbericht.vorbelegen
+- **Der Server kündigt an, wartet 24 Stunden und zieht zurück** (1) : D5.terrain.anforderungSchliessen
+- **Der Vorschlag entsteht von selbst** (1) : D5.verhalten.abwesenheitErsatz
+- **Erscheint von selbst bei der Geschäftsführung** (1) : D5.verhalten.arbeitsunfallAnGf
+- **Ein gespeichertes Dokument schließt die Anforderung** (1) : D5.verwaltung.anforderungErfuellt
+- **Erscheint von selbst ; das Dokument wird schon allein angefordert** (1) : D5.vorausblick.nachweisVorEinsatz
+- **Das Ereignis entsteht von selbst** (5) : D5.zustand.aufnahme, D5.zustand.baustellenende, D5.zustand.lnAbgelehnt, D5.zustand.nachweisAblauf, D5.zustand.neuerAuftrag
+- **Der Fund entsteht von selbst** (1) : D5.zustand.ausfallSchichtOffen
+- **Der hochgeladene Nachweis schließt die Anforderung** (1) : D5.zustand.lnPlanUpload
+- **Die offene App meldet von selbst** (1) : D5.zustand.sinneFaktenMelden
+- **Wird von selbst gezeigt** (1) : D5.zwillingMa.kettenbruchErkennen
+- **Das Netz startet je nach Stufe oder wartet auf das Ja** (1) : D5.zwillingRegler.ereignisStartAnzeige
+- **Alle Arbeitsplätze lesen von selbst neu** (1) : D5.zwillingRegler.katalogVerteilungSofort
+- **Folgt dem Senden des Plans** (1) : D5.zwillingRegler.planGesendetNachziehen
+
+## Nur ein Mensch kann es, ohne Tür im Register (42)
+
+- **Seine Stellungnahme schreibt der Mitarbeiter** (1) : D2.notation.stellungnahmeBeantworten
+- **Ob ein Schritt getan ist, sagt, wer ihn getan hat** (2) : D2.tagesbericht.ablaufSchritt, D2.tagesbericht.netzSchrittErledigen
+- **Quittieren heißt : die Person hat es gelesen** (1) : D2.tagesbericht.auftragAnnehmen
+- **Eine Antwort schreibt die Person** (1) : D2.tagesbericht.dialogAntworten
+- **Die Rückmeldung schreibt die Geschäftsführung** (1) : D2.tagesbericht.dialogGF
+- **Den Tagesbericht schreibt die Person ; er wird schon vorbelegt** (1) : D2.tagesbericht.tagesberichtSchreiben
+- **Die Übergabe schreibt, wer die Funktion hat ; die Glocken gehen schon von selbst** (1) : D2.tagesbericht.uebergabe
+- **Die Vertretung bestätigt, dass sie gelesen hat** (1) : D2.tagesbericht.uebergabeUebernehmen
+- **Absagen kann nur die Vertretung selbst** (1) : D2.tagesbericht.vertretungAbsagen
+- **Wer vertritt, entscheidet die Leitung** (3) : D2.tagesbericht.vertretungRegeln, D5.zwillingRegler.ausfallVertretungRegeln, D5.zwillingRegler.vertretungVorschlag
+- **Ziele setzt die Leitung** (1) : D2.tagesbericht.zieleFuehren
+- **Ein Gespräch führen zwei Menschen** (2) : D2.tagesbericht.zielgespraech, D2.tagesbericht.zielgespraechPerson
+- **« Gesehen » heißt : die Person hat es gesehen** (1) : D4.zeitbefund.blick
+- **Einen Nachtrag mit Betrag schreibt ein Mensch ; der Hinweis erscheint von selbst** (1) : D5.bilanz.nachtragNoetig
+- **Glocken zieht der Administrator nach Rückfrage zurück** (1) : D5.diagnose.meldungenOhneEmpfaengerZurueckziehen
+- **Eine Lehre schreibt, wer sie erlebt hat** (1) : D5.erfahrung.lehreFesthalten
+- **Lexoffice geht nie allein : ein Mensch gibt frei** (1) : D5.geld.lexofficeFreigabe
+- **Eine Probe beginnt ein Mensch** (1) : D5.ketten.auditProbe
+- **Eine neue Person nimmt ein Mensch auf** (1) : D5.ketten.aufnahme
+- **Das Ende einer Baustelle sagt ein Mensch** (1) : D5.ketten.baustellenende
+- **Ob ein Auftrag angenommen wird, entscheidet ein Mensch** (1) : D5.ketten.neuerAuftrag
+- **Die Wahl der Leitung** (1) : D5.leitstand.ausnahmeOption
+- **Welcher Hebel gezogen wird, wählt die Leitung ; gemessen wird von selbst** (1) : D5.leitstand.engpassRegelschleife
+- **Ein Konto legt der Administrator an ; der Fall entsteht von selbst** (1) : D5.q1.kontoFehlt
+- **Ein Szenario übernimmt die Leitung** (3) : D5.regler.szenarioUebernehmen, D5.zwillingRegler.fgSzenarioUebernehmen, D5.zwillingRegler.szenarioImPlanUebernehmen
+- **Das Ja der Leitung** (1) : D5.tagesbericht.naturAlleBestaetigen
+- **Zurücknehmen will ein Mensch** (1) : D5.verlauf.rueckweg
+- **Welcher Auftrag geprüft wird, wählt ein Mensch** (1) : D5.zwilling.machbarkeitPruefen
+- **Ein neues Soll setzt die Leitung** (1) : D5.zwillingRegler.monatsSollLernen
+- **Eine neue Schwelle setzt die Leitung** (1) : D5.zwillingRegler.schwellenLernen
+- **Eine Störung meldet, wer sie sieht** (1) : D5.zwillingRegler.stoerungMelden
+- **Bei mehreren Akten wählt ein Mensch** (1) : projekte.ablauf.akteWaehlen
+- **Was auf der Baustelle zu sehen ist, trägt ein, wer dort war** (1) : projekte.ablauf.kontrolleErfassen
+- **Geht an den Auftraggeber : nie allein** (1) : projekte.ablauf.lnVersand
+- **Nachtrag und Geld : nur von Hand** (1) : projekte.ablauf.nachtragAbrechnen
+- **Den Nachtrag entscheidet die Geschäftsführung** (1) : projekte.ablauf.nachtragEntscheidungGF
+
+## Noch nicht angesehen (0)
 

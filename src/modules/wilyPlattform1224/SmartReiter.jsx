@@ -94,10 +94,10 @@ function Nacht({ ctx, karte, roh, auf, setAuf, onHand, packenRef, dossier }) {
     : karte.art === "ohne" ? { label: tt("Funktion im Wochenplan eintragen"), zeichen: "plan", onClick: () => geh({ view: "plan" }) }
       : karte.art === "bester" ? { label: tt("Zum Wochenplan"), zeichen: "plan", onClick: () => geh({ view: "plan" }) }
         : karte.art === "nicht" ? { label: tt("Noch einmal lesen"), zeichen: "sync", onClick: () => { SMART.nochmal(["plan"]); } } : null;
-  // trois gestes au plus sur le fil ; le reste (tous les pas, ce qui est à éclaircir) tient en une ligne, qui ouvre la liste sous la carte
-  const liste = karte.liste ? [{ id: "liste", wann: "", was: <button type="button" data-geste="wily-smart-liste" aria-expanded={auf} onClick={() => setAuf(!auf)}>{karte.liste}<Zeichen name="chevron" /></button>, wo: "", gut: false }] : [];
+  // trois gestes au plus sur le fil ; le reste (tous les pas, ce qui est à éclaircir) tient en une ligne, à gauche avant la réponse ; elle ouvre la liste sous la carte
+  const liste = karte.liste ? <button type="button" data-geste="wily-smart-liste" aria-expanded={auf} onClick={() => setAuf(!auf)}>{karte.liste}<Zeichen name="chevron" /></button> : null;
   return (
-    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={[...karte.schritte.map((s) => ({ ...s, wann: fest(s.wann), was: fest(s.was), wo: fest(s.wo) })), ...liste]} laedt={karte.art === "laedt"} neben={neben}
+    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={karte.schritte.map((s) => ({ ...s, wann: fest(s.wann), was: fest(s.was), wo: fest(s.wo) }))} klaeren={liste} laedt={karte.art === "laedt"} neben={neben}
       ja={darf && karte.uebernehmbar ? { label: tt("Ja, übernehmen"), onClick: nehmen, laeuft } : null}>
       {satz || (auf && besser) ? <>
         {satz ? <p role="status" data-anker="wily.smart.satz">{satz}</p> : null}
