@@ -49,6 +49,10 @@ describe("was in den Kosten fehlt", () => {
     expect(satz({ st, weeks, geld: { all: [e({}), e({ baustelle: "C" })] }, fuelwk: {} })).toContain("Kraftstoff (1 Woche nicht berechnet)");
     expect(satz({ st, weeks, geld: { all: [e({})] }, fuelwk: { w1: { eur: 0 } } })).toBe(""); expect(satz({ st, weeks, geld: { all: [e({})] }, fuelwk: {}, heute: "2026-11-03" })).toBe(""); expect(satz({ st: { ...st, echterKraftstoff: new Set(["A"]) }, weeks, geld: { all: [e({})] }, fuelwk: {} })).toBe("");
   });
+  it("Kraftstoff : eine berechnete Woche mit Fahrten ohne Route ist nicht vollständig (sie zählen mit 0 €)", () => {
+    const e = { wi: 0, auto: "XX-YY 1", wirk: { fuel: true }, baustelle: "A", date: new Date(2026, 10, 4) }, x = { st: { alleKosten: POS }, weeks: [{ tag: "w1" }], geld: { all: [e] } };
+    expect(satz({ ...x, fuelwk: { w1: { eur: 0, fails: 3 } } })).toBe("In diesen Kosten fehlt: Strecken (1 Woche mit Fahrten ohne Route)."); expect(satz({ ...x, fuelwk: { w1: { eur: 9, fails: 0 } } })).toBe("");
+  });
   it("jedes Wort öffnet seinen Schirm ; wer ihn nicht hat, liest das Wort ohne Knopf", () => {
     const liste = fehltInKosten({ ...P, sd: {}, st: { alleKosten: [], erfassung: mat({}) } }), goto = vi.fn(), k = knoepfe(FehltInKosten({ fehlt: { liste }, drole: "chefin", goto }));
     for (const x of liste) expect(ansichtenVon("master"), x.wort).toContain(x.view);

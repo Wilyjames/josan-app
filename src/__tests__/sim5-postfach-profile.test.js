@@ -289,7 +289,7 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
 
   it("la liste affichée vient de la boîte CHOISIE, et la cloche propre reste la cloche propre", () => {
     expect(GLOCKE_SRC, "la boîte étrangère remplace la liste du panneau…")
-      .toContain("list={pf.liste || list} laedt={laedt || pf.laedt}");
+      .toContain("list={klareGlocken(pf.liste || list, pf.fremd ? null : who)} laedt={laedt || pf.laedt}");   // 25.12 : les mêmes cloches ; chez le Mitarbeiter, le texte en mots simples
     expect(GLOCKE_SRC, "…et jamais la liste qui fait sonner la cloche (badge, carte d'arrivée)")
       .toContain("const anzahl = zaehleUngelesen(list);");
   });

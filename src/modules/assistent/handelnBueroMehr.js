@@ -96,7 +96,7 @@ async function protokollLesen(o) {
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------
 async function abweichungLesen(o) {
-  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
+  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)).replace(/^(?:an|ein|auf):\s+(?=\S)/iu, "") : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
   if (!ort || !text) return { halt: "Wily braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
   const titel = text.length > 90 ? `${text.slice(0, 87).replace(/\s+\S*$/u, "")} …` : text;
   return { zeilen: [["Baustelle", ort], ["Abweichung", text]], offen: ["Einmal erfasst, bleibt sie im Register und wird dort geschlossen: das lässt sich nicht zurücknehmen."],

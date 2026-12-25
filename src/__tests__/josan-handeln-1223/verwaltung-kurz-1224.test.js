@@ -121,3 +121,38 @@ describe("Papiere und Schutzausrüstung", () => {
     expect(kurz("urlaub von nächster woche genehmigen")).not.toMatch(/von nächster/i); expect(halt(await sag("Urlaub von elfe genehmigen"))).toContain("elfe");
   });
 });
+describe("die gesagte Dauer (Z0, 25.12.2026 : « krank ab heute drei Tage » trug nur einen Tag ein)", () => {
+  const zeit = async (q, k) => { const b = await sag(q, k); return b && b.auftrag && b.auftrag.schritte ? b.auftrag.schritte.map((s) => `${s.args.typ} ${s.args.name || (s.args.faelle || [{}])[0].name} ${s.args.ab} ${s.args.bis} ${s.args.notiz || "-"}`)[0] : b && b.pruefungen ? `HALT ${b.pruefungen.at(-1).text}` : String(b); };
+  for (const [q, soll] of [
+    ["dario krank ab heute drei tage mach rein", "krank Dario Beispiel 2026-12-24 2026-12-26 -"],
+    ["Trag Dario drei Tage krank ein ab Montag", "krank Dario Beispiel 2026-12-28 2026-12-30 -"],
+    ["Melde Dario ab morgen für 5 Tage krank", "krank Dario Beispiel 2026-12-25 2026-12-29 -"],
+    ["dario ist ab heute eine woche krank", "krank Dario Beispiel 2026-12-24 2026-12-30 -"],
+    ["dario krank ab 28. zwei wochen, zettel kommt noch", "krank Dario Beispiel 2026-12-28 2027-01-10 Zettel kommt noch"],
+    ["dario krank ab 28. bis 29., drei tage waren falsch", "krank Dario Beispiel 2026-12-28 2026-12-29"],
+    ["Melde Dario heute krank", "krank Dario Beispiel 2026-12-24 2026-12-24 -"],
+    ["Trag für Dario Urlaub ein ab 11.01., zwei Wochen", "urlaub Dario Beispiel 2027-01-11 2027-01-24 -"],
+    ["Trag Dario ab 04.01. zehn Tage krank ein", "krank Dario Beispiel 2027-01-04 2027-01-13 -"],
+  ]) for (const k of [V, C]) it(`${k.drole} : ${q}`, async () => { expect(await zeit(q, k)).toContain(soll); });
+  it("« in drei Tagen », « seit zwei Wochen » sind keine Dauer", async () => { const { dauerImSatz } = await import("../../modules/assistent/voll1224/personalHilfe.js"); for (const s of ["krank in drei Tagen", "seit zwei Wochen krank", "alle zwei Wochen", "drei Leute krank"]) expect(dauerImSatz(s), s).toBe(null); expect(dauerImSatz("krank 1 Woche").wort).toBe("1 Woche"); });
+});
+describe("Z0, 25.12.2026 : durch den ganzen Weg von Wily", () => {
+  const weg = (q, k) => unterwegs(q, { welt: WELT, kontext: k, faden: [], jetzt: JETZT, ordre: (s) => !!bueroBefehl(s, { welt: WELT, kontext: k, jetzt: JETZT }) }) || {};
+  for (const k of [V, C]) it(k.drole, () => {
+    expect(JSON.stringify(weg("wer hat heute Geburtstag oder diese Woche, ich muss Karte machen", k))).toContain("Wer hat diese Woche Geburtstag?");
+    expect(JSON.stringify(weg("hat jemand geschrieben krank seit mittag", k))).toContain("seit 12:00 Uhr eingegangen");
+    expect(JSON.stringify(weg("an alle wo g25 fehlt schreiben und mir aufgabe montag nachfragen", k))).toContain("nicht verschickt");
+    expect(JSON.stringify(weg("dario krank ab heute drei tage mach rein", k))).toContain("Melde Dario Beispiel krank ab heute für drei Tage");
+  });
+});
+describe("Z0, 25.12.2026, zweite Prüfung : der Name, das Thema und der Tag sind schon gesagt", () => {
+  const karte = async (q) => { const b = await sag(q); return b ? JSON.stringify([b.blockiert, b.entwurf]) : satzVon(q, V); };
+  for (const [q, ...teile] of [
+    ["Leg bitte einen neuen Mitarbeiter an: Max Neuprobe, Beginn vierter Januar.", "Max Neuprobe", "04.01.2027"],
+    ["Mach eine neue Akte für Bernd Neuling", "Bernd Neuling"],
+    ["Trag für Enno am elften Januar die Erste-Hilfe-Schulung ein.", "Enno Sandmark", '"Erste Hilfe"', "11.01.2027"],
+    ["trag enno am 11.01. brandschutzschulung ein", "Enno Sandmark", "Brandschutzschulung", "11.01.2027"],
+    ["dario fängt erst am elften januar an", "Dario Beispiel", "Eintritt neu", "11.01.2027"],
+  ]) it(q, async () => { const k = await karte(q); expect(k.startsWith("[false")).toBe(true); for (const t of teile) expect(k).toContain(t); });
+  it("ohne Thema wird gefragt ; ohne Namen wird gefragt ; der offene Urlaub ist eine Frage", async () => { expect(await karte("Trag für Enno am 11.01. eine Schulung ein")).toContain("fehlt"); expect(satzVon("welche urlaub ich noch nicht geantwortet", V)).toBe("Welche Urlaubsanträge sind offen?"); expect(personalOrdre("dario fängt um 6 uhr am 11.01. an", { welt: WELT, kontext: V, jetzt: JETZT })).toBe(null); });
+});
