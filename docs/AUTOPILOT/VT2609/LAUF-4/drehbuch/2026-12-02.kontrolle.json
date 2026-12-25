@@ -8804,9 +8804,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnkostenRepository.liste, src/modules/statistik/lohnkosten.js:169)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnkostenRepository.liste, src/modules/statistik/lohnkosten.js:172)",
    "tor": "lohnkostenRepository.liste",
-   "torOrt": "src/modules/statistik/lohnkosten.js:169",
+   "torOrt": "src/modules/statistik/lohnkosten.js:172",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8838,9 +8838,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:525)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.dokumentSperre, src/modules/lohn/repository.js:522)",
    "tor": "lohnRepository.dokumentSperre",
-   "torOrt": "src/modules/lohn/repository.js:525",
+   "torOrt": "src/modules/lohn/repository.js:522",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8876,9 +8876,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:490)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigaben, src/modules/lohn/repository.js:487)",
    "tor": "lohnRepository.freigaben",
-   "torOrt": "src/modules/lohn/repository.js:490",
+   "torOrt": "src/modules/lohn/repository.js:487",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8910,9 +8910,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:499)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.freigabeSperre, src/modules/lohn/repository.js:496)",
    "tor": "lohnRepository.freigabeSperre",
-   "torOrt": "src/modules/lohn/repository.js:499",
+   "torOrt": "src/modules/lohn/repository.js:496",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8949,9 +8949,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:554)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.klaerungSperre, src/modules/lohn/repository.js:551)",
    "tor": "lohnRepository.klaerungSperre",
-   "torOrt": "src/modules/lohn/repository.js:554",
+   "torOrt": "src/modules/lohn/repository.js:551",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8988,9 +8988,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:857)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konditionen, src/modules/lohn/repository.js:869)",
    "tor": "lohnRepository.konditionen",
-   "torOrt": "src/modules/lohn/repository.js:857",
+   "torOrt": "src/modules/lohn/repository.js:869",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9022,9 +9022,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:487)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.konfig, src/modules/lohn/repository.js:484)",
    "tor": "lohnRepository.konfig",
-   "torOrt": "src/modules/lohn/repository.js:487",
+   "torOrt": "src/modules/lohn/repository.js:484",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9056,9 +9056,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:572)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnRepository.ohneSatzSperre, src/modules/lohn/repository.js:569)",
    "tor": "lohnRepository.ohneSatzSperre",
-   "torOrt": "src/modules/lohn/repository.js:572",
+   "torOrt": "src/modules/lohn/repository.js:569",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9095,9 +9095,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnSammelRepository.sammelPruefen, src/modules/lohn/sammelfreigabe.js:152)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lohnSammelRepository.sammelPruefen, src/modules/lohn/sammelfreigabe.js:158)",
    "tor": "lohnSammelRepository.sammelPruefen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:152",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:158",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9877,9 +9877,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.auflisten, src/modules/projektierung/repository.js:279)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.auflisten, src/modules/projektierung/repository.js:288)",
    "tor": "projektierungRepository.auflisten",
-   "torOrt": "src/modules/projektierung/repository.js:279",
+   "torOrt": "src/modules/projektierung/repository.js:288",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9911,9 +9911,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.laden, src/modules/projektierung/repository.js:287)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.laden, src/modules/projektierung/repository.js:296)",
    "tor": "projektierungRepository.laden",
-   "torOrt": "src/modules/projektierung/repository.js:287",
+   "torOrt": "src/modules/projektierung/repository.js:296",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9945,9 +9945,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.regelwerkLesen, src/modules/projektierung/repository.js:298)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projektierungRepository.regelwerkLesen, src/modules/projektierung/repository.js:307)",
    "tor": "projektierungRepository.regelwerkLesen",
-   "torOrt": "src/modules/projektierung/repository.js:298",
+   "torOrt": "src/modules/projektierung/repository.js:307",
    "lesung": true,
    "eingabe": {
     "lesung": []

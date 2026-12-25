@@ -1,6 +1,7 @@
 // S5, 25.12.2026 (Auftrag von COORD : die Messung von Z0 zeigte 13 % richtige Aufträge) — DIE TAFEL DER AUFTRÄGE UND EIN EINZIGER FÜLLER.
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
+import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
 import { txt, klein } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
@@ -143,7 +144,7 @@ const OFFENES_NEIN = /,\s*(?:ah\s+na|na|nein|noi|nee|ne|nö|quatsch|das\s+heißt
 const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+(?:bitte\s+|mal\s+)*(?:an\s+)?(?:de[mnr]\s+|die\s+)?\p{L}+[^,:]*(?:[,:]|\bdass\b|\bob\b)/iu;
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
 export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
-  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !q || q.length > 260 || q.startsWith("⇢") || FRAGT.test(q)) return null;
+  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !q || q.length > 260 || q.startsWith("⇢") || FRAGT.test(q) || frageMitten(q)) return null;
   // `vorher` : die Werte der Bitte davor im selben Satz. Was hier nicht noch einmal gesagt ist, kommt von dort (« … und nimm sie aus dem Plan »).
   const mit = (w) => (vorher ? { ...w, ...Object.fromEntries(["wer", "leute", "wann", "am", "tag", "ort", "geld", "wagen", "haus", "auftrag"].filter((n) => !w[n] && vorher[n]).map((n) => [n, vorher[n]])) } : w), davor = vorher && q.split(" ").length < 8 ? txt(vorher.satz) : "";
   const W1 = mit(dazu(werteImSatz(q, { welt, jetzt }))), W2 = mit(dazu(werteImSatz(q, { welt, jetzt, zurueck: true }))); if (FRAGT.test(W1.s) || OFFENES_NEIN.test(W1.s.replace(/^(?:ne|nein|noi)[,\s]+/iu, ""))) return null; const text = ERZAEHLT.test(W1.s);

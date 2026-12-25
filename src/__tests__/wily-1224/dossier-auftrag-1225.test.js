@@ -37,3 +37,11 @@ describe("« do » auf Schwäbisch ist da, nicht Donnerstag", () => {
     expect(tagKurz("bruno do frei")).toBe("bruno donnerstag frei");
   });
 });
+
+describe("eine Frage mit dem Fragewort in der Mitte wird kein Auftrag", () => {
+  it("Fragen ja, Aufträge und weitergegebene Fragen nein", async () => {
+    const { frageMitten } = await import("../../lib/assistent/frageMitten1225.js");
+    for (const s of ["bus 5 wann kommt der endlich ausser werkstatt", "bis wann muss ich haus übungsblick kündigen", "treffpunkt beispielhausen is das immer noch der parkplatz oder wurd das geändert"]) expect(frageMitten(s), s).toBe(true);
+    for (const s of ["Treffpunkt Beispielhausen ist jetzt der Parkplatz", "Frag Bruno Probst, wann er kommt", "Sag allen in Testdorf: wann ist Schluss, sagt der Teamleiter", "Kündige das Haus Übungsblick zum 31.03.2027", "Bus 5 kommt am Montag in die Werkstatt"]) expect(frageMitten(s), s).toBe(false);
+  });
+});
