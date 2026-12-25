@@ -51,3 +51,8 @@ describe("Ein Tipp statt ein Weg durch die Menüs (wie in der App, mit ma.js)", 
   it.each([["Ich muss tanken", "Ich brauche Tankgeld"], ["Batterie vom Transporter defekt", "Mein Anliegen: Batterie vom Transporter defekt"], ["Das Funkgerät ist kaputt", "Mein Anliegen: Das Funkgerät ist kaputt"]])("%s → %s", (a, b) => expect(satz(a)).toBe(b));
   it.each(["Ich bin verletzt", "Der Kollege ist verletzt", "Ich habe mich verletzt, Batterie defekt"])("zuerst 112 : %s", (q) => expect(satz(q)).toContain("112"));
 });
+describe("Beim Spielen im Telefon gefunden (203 Sätze hintereinander)", () => {
+  it.each([["krank ab morgen", "Ich bin krank ab morgen"], ["krank ab 28.12.", "Ich bin krank ab 28.12."], ["Geld für Diesel", "Ich brauche Tankgeld"], ["ab wieviel uhr am montag", "Wann fange ich am Montag an?"], ["wo krieg ich neue batterien fürs funkgerät", "Mein Anliegen: Wo krieg ich neue batterien fürs funkgerät"], ["kleinwagen 7 ist dreckig von wem", "Am Auto ist ein Schaden: Kleinwagen 7 ist dreckig von wem"], ["kann bruno mich morgen abholen", "Schreib der Disposition: Kann bruno mich morgen abholen"]])("%s → %s", (a, b) => expect(satz(a)).toBe(b));
+  it("Unfall mit dem Auto : zuerst 112, dann zwei Wege", () => expect(satz("Unfall mit dem Auto")).toContain("112"));
+  it("warum weniger Lohn : die ehrliche Antwort, auch mit « letzten Monat »", () => expect(satz("warum ist mein lohn weniger wie letzten monat")).toContain("Warum sich dein Lohn ändert"));
+});
