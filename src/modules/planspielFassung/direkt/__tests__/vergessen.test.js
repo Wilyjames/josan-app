@@ -25,6 +25,14 @@ describe('planspielFassung · direkt · was die App für die Sitzung behält', (
     for (const x of NEUTRAL) expect(await sitzungVergessen([x], l)).toEqual([])
   })
 })
+describe('eine geänderte Einstellung (REGLER-100 n° 2)', () => {
+  it('der Motor liest Fristen, Ziele und Stufen neu, und nur dann ; scheitert das, läuft er weiter', async () => {
+    let n = 0; const neu = async () => { n++ }, l = {}
+    for (const t of ['zwilling_frist', 'zwilling_profilziel_soll', 'zwilling_autonomie', 'zwilling_schutz_regler', 'netz_motor_stufen']) await sitzungVergessen([t], l, neu)
+    expect(n).toBe(5); await sitzungVergessen(['zwilling_fakten', 'app_state#state:ln'], l, neu); await sitzungVergessen(null, l, neu); expect(n).toBe(5)
+    expect(await sitzungVergessen(['zwilling_frist'], { a: () => {} }, async () => { throw new Error('Netz weg') })).toEqual(['a'])
+  })
+})
 describe('Lohnkosten je Monat vom Server', () => {
   it('alle Monate gehen zugleich hinaus; gleiche Werte, gleicher Fehler', async () => {
     let offen = 0, meist = 0; const rpc = async (_n, a) => { meist = Math.max(meist, ++offen); await new Promise((r) => setTimeout(r, 5)); offen--; return a.p_monat === '2026-09' ? { data: [] } : { data: [{ baustelle: 'Nord (erfunden)', summe_ct: Number(a.p_monat.slice(5)) }] } }

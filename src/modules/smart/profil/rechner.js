@@ -23,7 +23,8 @@ import { geplanteAusgabe } from "../../material/logic.js";
 import { kapazitaetsBilanz, unterkunftStatus } from "../../unterkunft/logic.js";
 import { saldenListe, anfrageZeitpunkt } from "../../kraftstoff/logic.js";
 import { arbeitsliste } from "../../durchfuehrung/logic.js";
-import { offeneVorschlaege } from "../../statistik/logic.js";
+import { offeneKosten } from "../../statistik/offeneKosten1225.js";
+import { fahrtenAm, anreiseAm } from "../../fahrgemeinschaft/fahrtenTag1225.js";
 import { planBedarfWoche } from "../../material/wochenRueckblick.js";
 import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
 import { plausibilitaet, plausiUmfeldAus } from "../../kraftstoff/plausibilitaet.js";
@@ -215,27 +216,20 @@ function bettenWechsel(k, f) {
 }
 
 // ---------- Fahrgemeinschaft ----------
-const fgLebt = (g) => g && (g.status === "Bestätigt" || g.status === "Problem");
-const abfahrtUm = (g) => txt(g.abfahrtZeit || g.abfahrtEmpfohlen || g.uhrzeit);
+const personen = (n) => `${n} ${n === 1 ? "Person" : "Personen"}`;
+/** Les trajets du jour, des deux registres (confirmés, et écrits à la main) : la règle de l'écran. */
+const fahrten = (k, f) => (Array.isArray(k.fahrgemeinschaften) && Array.isArray(k.handfahrten) ? fahrtenAm(k.fahrgemeinschaften, k.handfahrten, f.tag, f.heute) : null);
 function abfahrten(k, f) {
-  if (!Array.isArray(k.fahrgemeinschaften)) return null;
-  const l = k.fahrgemeinschaften.filter((g) => fgLebt(g) && g.datum === f.tag)
-    .sort((a, b) => abfahrtUm(a).localeCompare(abfahrtUm(b)));
-  return { zahl: l.length, ton: "info", punkte: l.map((g) => satz(abfahrtUm(g), g.baustelle, g.fahrer && `Fahrer ${g.fahrer.name}`, ((n) => `${n} ${n === 1 ? "Person" : "Personen"}`)(L(g.mitfahrer).length + (g.fahrer ? 1 : 0)))) };
+  const F = fahrten(k, f); if (!F) return null;
+  const l = F.sort((a, b) => txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
+  return { zahl: l.length, ton: "info", punkte: l.map((g) => satz(g.abfahrtZeit, g.baustelle || g.zielOrt, g.fahrerName && `Fahrer ${g.fahrerName}`, personen(L(g.mitfahrer).length + (g.fahrerName || g.fahrerId ? 1 : 0)))) };
 }
-/** Planifié ce jour-là, et dans aucune voiture inscrite. */
+/** Planifié ce jour-là, dans aucune voiture inscrite, et sans « Auto » au plan. */
 function ohnePlatz(k, f) {
-  const l = einsaetzeDatiert(k.weeks);
-  if (!l || !Array.isArray(k.fahrgemeinschaften)) return null;
-  const drin = new Set(k.fahrgemeinschaften.filter((g) => fgLebt(g) && g.datum === f.tag)
-    .flatMap((g) => [g.fahrer, ...L(g.mitfahrer)]).filter(Boolean).map((p) => namensSchluessel(p.name)));
-  const je = new Map();
-  for (const e of l) if (e.datumIso === f.tag && mitPerson(e) && !drin.has(namensSchluessel(e.name))) {
-    const b = txt(e.baustelle) || "Baustelle";
-    if (!je.has(b)) je.set(b, new Set());
-    je.get(b).add(txt(e.name));
-  }
-  return { zahl: [...je.values()].reduce((s, x) => s + x.size, 0), ton: je.size ? "gelb" : "ok",
+  const F = fahrten(k, f), A = F && anreiseAm(k.weeks, F, f.tag); if (!A) return null;
+  const je = new Map(), ohne = A.filter((e) => !e.fahrt);
+  for (const e of ohne) { const b = e.baustelle || "Baustelle"; je.set(b, (je.get(b) || new Set()).add(e.name)); }
+  return { zahl: new Set(ohne.map((e) => namensSchluessel(e.name))).size, ton: je.size ? "gelb" : "ok",
     punkte: [...je].map(([b, n]) => satz(b, [...n].slice(0, 3).join(", ") + (n.size > 3 ? ` +${n.size - 3}` : ""))) };
 }
 
@@ -344,7 +338,9 @@ function losKnapp(k) {
 function kostenOffen(k) {
   const s = k.statistik;
   if (!s || !Array.isArray(s.alleKosten)) return null;
-  return { zahl: offeneVorschlaege(s.alleKosten, s.zuordnungen), punkte: [], ton: offeneVorschlaege(s.alleKosten, s.zuordnungen) ? "gelb" : "ok" };
+  const eins = einsaetzeDatiert(k.weeks); if (!eins) return null;   // eine Unterkunft teilt sich auf die Baustellen der Schichten auf
+  const n = offeneKosten(s, eins.map((e) => ({ ...e, date: e.datumIso }))).length;
+  return { zahl: n, punkte: [], ton: n ? "gelb" : "ok" };
 }
 
 /** Soll contre Ist, Los par Los, le plus serré d'abord : la part qui reste, jamais un montant. Le calcul est celui de la tuile
