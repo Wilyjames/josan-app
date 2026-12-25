@@ -16,6 +16,7 @@ import { ausPlanAenderung, kopierteZellen } from "./ereignis.js"; import { beiGe
 const FolgenVorGeste = faul(() => import("./FolgenVorGeste.jsx"), { warte: (p) => p.mehr || null });
 const FolgenMaterial = faul(() => import("./FolgenMaterial.jsx"), { still: true });
 const FolgenKopie = faul(() => import("./FolgenKopie.jsx"), { still: true });
+const FolgenHaus = faul(() => import("./FolgenHaus.jsx"), { still: true });   // A4 25.12 : Fuhrpark, Kraftstoff, Material (folge.js)
 export default function FolgenTor(props) {
   if (!folgenVorGesteAn()) return null;
   return props.frage ? <Gefragt {...props} /> : <Offen {...props} />;
@@ -27,6 +28,7 @@ function Gefragt({ frage, ...rest }) {
 }
 function Offen(props) {
   if (props.geste === "material_ausgabe") return <FolgenMaterial {...props} />;   // pas un événement : l'état du stock suffit (material.js)
+  if (props.geste === "haus") return props.folge ? <FolgenHaus {...props} /> : null;
   return <FolgenVorGeste {...props} />;
 }
 

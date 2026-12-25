@@ -12,7 +12,7 @@
 //  Refuser mémorise le Vorschlag (ne réapparaît plus). Mobile-responsive.
 // ============================================================
 import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { tt } from "../../../i18n.js";
+import { folgeFuer } from "../../zwillingFolgen/folge.js"; import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -98,7 +98,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
     // « irréversible » : le radar reproposera. L'objet et le motif tapé sont
     // nommés dans la boîte — c'est ce que le refus emporte.
     if (status === "abgelehnt") {
-      if (!await frage({
+      if (!await frage({ folgen: folgeFuer("mat_vorschlag_nein", { artikelId: v.artikelId, baustelle: v.baustelle || "" }, "Ablehnen"),
         titel: tt("Vorschlag wirklich ablehnen?"),
         text: v.detail || v.titel,
         details: `${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Grund")}: ${clean(notiz) || "—"}\n\n`

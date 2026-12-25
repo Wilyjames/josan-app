@@ -63,7 +63,7 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
   LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, dossierAn() ? { ...wer, relais: relaisVon(ursache, q.dinge) } : wer, q.dinge, (x) => { worte = x && x.worte; return x; }).then((x) => mitAufgabe(x, l, ursache, q.dinge, wer));
     const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
-    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)) } } : f; } finally { LAEUFT.delete(k); }
+    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)).map((d) => (f.namen && f.namen.length && ["person", "absage", "niemand"].includes(l.ursache) ? { ...d, leute: f.namen } : d)) } } : f; } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {

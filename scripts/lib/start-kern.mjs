@@ -20,7 +20,7 @@ import path from "node:path";
 import { appGraph } from "./app-teile.mjs";
 import { maLeichtPlugin } from "./ma-leicht.mjs";
 import { START_DAZU, HUELLE_DAZU, BUERO_WURZELN, BUERO_SPAET, APP_MA, BLAETTER_BEIDE, LAUF_WURZELN, FRAGE_WURZEL } from "./chunk-plan.mjs";
-import { cssDateiAn, laderUmschreiben, LADER } from "./css-datei-1223.mjs";
+import { DEPOT_TUER_AN, depotText } from "./depot-tuer-1225.mjs"; import { cssDateiAn, laderUmschreiben, LADER } from "./css-datei-1223.mjs";
 
 /** En dessous (signes de source, dépendances neuves comprises), un module ne se coupe pas. */
 export const KRUMEN = 2500;
@@ -227,7 +227,7 @@ export function startKernPlugin({ wurzel = process.cwd(), an = START_KERN_AN() }
   const W = path.resolve(wurzel).split("\\").join("/"), L = maLeichtPlugin({ wurzel, an: true })[0], ctx = { warn() {}, error(e) { throw new Error(e); } }, css = cssDateiAn(); let fertig = null;
   const lies = (p) => {
     if (!/\.(jsx?|mjs)$/.test(p) || FREMD.test(p) || !p.startsWith("/src/")) return null;
-    let c = L.load(W + p); if (c == null) c = fs.readFileSync(W + p, "utf8");
+    let c = L.load(W + p); if (c == null && DEPOT_TUER_AN()) c = depotText(W, p); if (c == null) c = fs.readFileSync(W + p, "utf8");
     if (css && LADER.includes(p)) c = laderUmschreiben(c, p);
     const t = L.transform.call(ctx, c, W + p); return t ? t.code : c;
   };

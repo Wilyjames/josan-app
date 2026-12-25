@@ -44,6 +44,7 @@ export const RES_GRUENDE = Object.freeze({
   DIALOG: "Braucht den Dialog und die Repositories der offenen Ansicht: kein Schreibweg außerhalb",
   DEMO: "Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an",
   INHALT: "Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor",
+  LEERT_ALLES: "Leert alle Bewegungen und Rückgaben: nur von Hand, mit Grund und dem Wort ZURÜCKSETZEN",
 });
 const G = RES_GRUENDE;
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
@@ -61,6 +62,7 @@ const mitKorb = (art, loeschen) => ({ entwurf: (c) => ({ id: txt(c.id), rolle: r
     if (!satz || satz.geloeschtAm !== erg.geloeschtAm) throw new Error("Nicht mehr im Papierkorb: nichts zurückgenommen.");
     await fuhrparkPapierkorb.wiederherstellen({ id: e.id, art, grund: RUECK, akteur: wer(ctx), rolle: e.rolle }); } });
 /** JUMEAU-3 (24.12.2026) — le même au Material (material:papierkorb_1224) : l'article avec ses mouvements, ou le journal entier. */
+/** 25.12. (ZWILLING-SMART-3) : das Ende einer Übergabe rief diese Geste als Folge, ohne Angabe, auf Stufe 4 : 24 Stunden später wären ALLE Bewegungen weg gewesen. Der Schirm verlangt dafür den Grund und das Wort « ZURÜCKSETZEN » : nur von Hand. */
 const matKorb = (art, entwurf, loeschen) => ({ entwurf, deckelFuer: () => (materialKorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,
   ausfuehren: async (e, ctx) => { const alt = materialKorbAn() ? (await materialPapierkorb.papierkorb()).map((x) => x.id + x.geloeschtAm) : [], r = await loeschen(e, ctx);
     const satz = materialKorbAn() ? (await materialPapierkorb.papierkorb()).find((x) => x.art === art && !alt.includes(x.id + x.geloeschtAm) && (!e.id || x.id === e.id)) : null;
@@ -258,7 +260,7 @@ export const RES_REPRISE = Object.freeze({
   "rs.material.ablauf.rueckgabe_pruefung.defektErledigen": nur(G.VOR_ORT),
   "rs.material.ablauf.system.demoSaeen": nur(G.DEMO),
   "rs.material.ablauf.uebergabe_nachsorge.annahmeKorrigieren": nur(G.VOR_ORT),
-  "rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren": matKorb("journal", () => ({}), async (e, ctx) => { await materialRepository.bewegungenLeeren(wer(ctx), GRUND); return {}; }),
+  "rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren": nur(G.LEERT_ALLES),
   "rs.material.ablauf.verbrauch.verbrauchBuchen": nur(G.VOR_ORT),
   "rs.material.ablauf.verbrauch.verbrauchZuruecknehmen": mitMarke(nurId, null, "stornoTs", (e, ctx) => materialRepository.verbrauchZuruecknehmen(e.id, grundVon(ctx), wer(ctx), { rolle: alsRolle(e, ctx) }), (x) => materialRueckweg.verbrauchWiederGueltig(x)),
   "rs.material.ablauf.verbrauch.nichtErhaltenZuruecknehmen": mitMarke(nurId, null, "zurueckAm", (e, ctx) => materialRepository.nichtErhaltenZuruecknehmen(e.id, grundVon(ctx), wer(ctx)), (x) => materialRueckweg.nichtErhaltenWiederOffen(x)),

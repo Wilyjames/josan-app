@@ -39,7 +39,7 @@ describe("V6.plan.1 · ② ③ gestes, plafonds, couverture", () => {
     expect(PLAN_AUSLOESER.map((a) => a.id)).toEqual(["pl.anforderungen.anforderungStellen.anforderungErinnern"]);
     // V6.reprise plan.r1 : les pas à porte de module montent à ce que le code permet (r1 + r2 : 10 à 2, 23 à 3, 17 à 4) ; voir wirkung-plan-reprise.test.js
     const stufen = {}; for (const g of PLAN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
-    expect(stufen).toEqual({ 1: 225, 2: 10, 3: 2, 4: 38 });   // JUMEAU-2 24.12 : vingt pas ont leur retour (plan-komm-rueckweg-1224.test.js)
+    expect(stufen).toEqual({ 1: 226, 2: 10, 3: 2, 4: 37 });   // 25.12. : drei Folgen löschten allein (allein-1225.test.js)   // JUMEAU-2 24.12 : vingt pas ont leur retour (plan-komm-rueckweg-1224.test.js)
     expect(PLAN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.lnKlassisch.lnGeprueft"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setLnState
     expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.istZeitEntscheiden.istZeitBestaetigen"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setIst
