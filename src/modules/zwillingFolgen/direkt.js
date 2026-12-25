@@ -46,6 +46,6 @@ export async function direktTun({ id, weg, vorab = "", danach = null }, { tun = 
 /** « Rückgängig » : revenu → la ligne redevient ce qu'elle était ; sinon la raison reste écrite. */
 export async function direktZurueck(id, x, { zurueck = null } = {}) {
   merken(id, { art: "band", text: tt("Wird zurückgenommen …") });
-  try { const nein = await (zurueck || x.zurueck || (await import("./ersatzLoesen.js")).wegeZurueck)(x.erg); if (!nein.length && x.mit) { const g = await x.mit.zurueck(); if (g) nein.push(g); } await bandWeg(); merken(id, { art: "band", text: nein.length ? nein[0] : tt(x.knopf === "Ersatz zurücknehmen" ? "Ersatz zurückgenommen." : "Zurückgenommen."), weg: !nein.length }); }
+  try { const nein = await (zurueck || x.zurueck || (await import("./ersatzLoesen.js")).wegeZurueck)(x.erg); if (!nein.length && x.mit) { const g = await x.mit.zurueck(); if (g) nein.push(g); } await bandWeg(); merken(id, { art: "band", text: nein.length ? nein[0] : x.danach || tt(x.knopf === "Ersatz zurücknehmen" ? "Ersatz zurückgenommen." : "Zurückgenommen."), weg: !nein.length }); }
   catch (f) { merken(id, { ...x, text: `${x.text} ${(f && f.message) || f}` }); }
 }
