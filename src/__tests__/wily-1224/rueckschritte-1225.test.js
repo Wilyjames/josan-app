@@ -21,3 +21,9 @@ describe("der richtige Leser", () => {
   it("eine Frage ist kein Auftrag", () => { for (const s of ["stunden musterstadt sind wir da noch im soll", "nummer von der letzten rechnung die raus ist"]) { expect(istFreieFrage(s), s).toBe(true); expect(istAenderungsauftrag(s), s).toBe(false); } expect(istAenderungsauftrag("Setz die Soll-Stunden auf 1200")).toBe(true); });
   it("« nächste Woche krank » rechnet nicht diese Woche", () => { expect(andereWoche("enno Was wäre, wenn Enno nächste Woche krank ist?")).toBe(true); });
 });
+describe("das Wort der Person führt zur bekannten Frage (S1, 25.12.)", () => {
+  it.each([["Wie hoch ist die Bedarfsdeckung?", "chefin", "plan-f26"], ["Wie viele Warnungen gibt es?", "einsatzleiter", "plan-f31"], ["Was kann den Plan noch scheitern lassen?", "chefin", "plan-f31"], ["Welche Sofortmaßnahmen laufen?", "qm", "qm-f12"],
+    ["Wie viel ist abgerufen?", "projektmanager", "pro-f3"], ["Wie hoch ist der Grundlohn von Max Muster?", "lohn", "lohn-f30"], ["Wie heißt die E-Mail von Max Muster?", "master", "pers-f11"], ["Wer hat sich nicht verfügbar gemeldet?", "verwaltung", "plan-f8"],
+    ["Wie viele aktive Mitarbeiter hatten wir im Dezember?", "statistiker", "plan-f1"], ["Ist der Nachtzuschlag auf der Rechnung mit drauf?", "lnb", "koo-f7"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+  it("ein Auftrag bleibt ein Auftrag", () => { for (const s of ["Trag Max Muster für morgen als nicht verfügbar ein", "Schick Max Muster eine Mail"]) expect(istFreieFrage(s), s).toBe(false); });
+});

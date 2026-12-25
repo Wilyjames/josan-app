@@ -117,6 +117,7 @@ export const FUEHRT_NICHT = Object.freeze({
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
+  zuschlagrechnung: ["Ob ein Zuschlag auf einer Rechnung steht, lese ich nicht.", "Das zeigt die Rechnung selbst."],
   kontenrahmen: ["Der Kontenrahmen ist eine Einstellung für DATEV: SKR03 oder SKR04.", "Er steht in der Statistik bei den DATEV-Einstellungen. Ohne ihn erstellt die App keinen Buchungsstapel."],
   projektarchiv: ["Ein Projekt archivierst du auf seiner Seite im Bereich Projekte, mit dem Knopf „Archivieren“.", "Nichts wird gelöscht. „Archiv anzeigen“ holt es zurück."],
 });

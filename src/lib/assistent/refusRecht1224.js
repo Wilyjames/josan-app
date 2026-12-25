@@ -23,7 +23,7 @@ const FELD = [
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
   [/^(?:pers-f(?:5|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],
   [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere?|unterlagen)\b/],
-  [/^pers-f(?:1[5-8]|2\d|30|35)$/, /\b(vertrag\w*|wochenstunden|geburtstag\w*|steuerklasse|eintritt\w*|ausgetreten|angefangen|bei uns|neue? (?:mitarbeiter|leute)|probezeit|befristet\w*|personalnummer)\b/],
+  [/^pers-f(?:1[05-8]|2\d|30|35)$/, /\b(neu angefangen|vertrag\w*|wochenstunden|geburtstag\w*|steuerklasse|eintritt\w*|ausgetreten|angefangen|bei uns|neue? (?:mitarbeiter|leute)|probezeit|befristet\w*|personalnummer)\b/],
   [/^pers-f(?:17|38)$/, /\b(\w*jacken?|helme?|\w*schuhe|stiefel|psa|schutzkleidung|arbeitskleidung|handschuh\w*|\w*weste\w*|groessen?)\b/],
   [/^pers-f(?:1|2|4|12|31)$/, /\b(erste hilfe|ersthelfer|sipo|buep|bup|hbuep|sakra|sas|hib|bahnerder|planbar|einsetzbar|(?:kann|darf|hat) .*\b(?:machen|arbeiten|uebernehmen))\b/],
   [/^plan-f22$/, /\b(gekommen|erschienen|aufgetaucht|angetreten|gemeldet|vor ort|eingecheckt|eingestempelt)\b/],
