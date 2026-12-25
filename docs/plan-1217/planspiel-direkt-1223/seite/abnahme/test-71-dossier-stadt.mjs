@@ -1,6 +1,7 @@
 // Das Dossier in der Stadt (zwilling:dossier_1225 ; DOSSIER-SMART-1225.md): die neun Motoren in drei Gruppen, der Satz zum geöffneten Fall, „Jetzt | Danach“.
 //   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-71-dossier-stadt.mjs
 import { mitD3, probe } from './lib.mjs';
+if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen (die Musterseite kennt das Band der Motoren nicht)'); process.exit(2); }
 
 const ok = await probe('test-71-dossier-stadt', null, async T => {
   const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), wandel = () => js(() => { const e = document.getElementById('wandel'); return !e || e.hidden ? '' : e.querySelector('p').textContent; });
