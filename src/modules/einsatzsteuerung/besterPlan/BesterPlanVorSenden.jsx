@@ -6,6 +6,7 @@
 //   · « Ansehen » : les pas, ligne par ligne, ce qui manque encore, et un pas se décoche ;
 //   · « Übernehmen » : la feuille existante de l'app (elle relit, demande Ja, garde « Rückgängig ») ; puis « Plan senden » comme d'habitude ;
 //   · « So senden » : l'envoi d'hier, tel quel. La proposition ne bloque JAMAIS l'envoi : le bouton de la ligne reste là.
+//   · 25.12 (planung:bester_plan_woche_1225) : une semaine À VENIR ouverte dans le Wochenplan a sa carte aussi, calculée pour elle ;
 //   · rien de mieux : « Dein Plan ist der beste, der heute geht. » ; tout est couvert, pas lu, autre semaine : rien.
 //  Le calcul part après l'affichage (imLeerlauf) et son code n'est chargé qu'alors. Clé éteinte : ce composant ne rend rien et ne lit rien.
 // ============================================================
@@ -14,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
-import { besterPlanVorSendenAn } from "./schalter.js";
+import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
@@ -131,7 +132,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
 }
 
 /**
- * @param week        la semaine affichée (seule la semaine en cours a un meilleur plan : celle que le Zwilling calcule)
+ * @param week        la semaine affichée (la semaine en cours ; avec planung:bester_plan_woche_1225 aussi chaque semaine à venir)
  * @param darf        le profil envoie le plan (schreiben.plan) ; sinon rien
  * @param lage        T2 : la Lage de la ligne « Plan senden » (qui reçoit quoi). Quand la carte dit les suites de l'envoi, l'aperçu d'hier de la ligne se cache (EINE_BOX) : une seule boîte
  * @param onSoSenden  l'envoi de la ligne, tel quel ; null : personne n'attend son plan, le bouton se tait
@@ -140,22 +141,23 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
 export default function BesterPlanVorSenden({ week, darf, lage = null, onSoSenden = null, toast = () => {}, rechnen = null, uebergeben = null, jetzt = null }) {
   const an = besterPlanVorSendenAn() && !!darf && !!week;
   const [beimStart] = useState(() => Date.now()), nun = jetzt == null ? beimStart : jetzt;   // l'heure se lit une fois, au montage : le rendu reste pur
-  const dieseWoche = useMemo(() => { try { return an && String(montagVon(week)) === montagHeute(nun); } catch { return false; } }, [an, week, nun]);
-  const [erg, setErg] = useState(null), [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
+  const wochenMontag = useMemo(() => { try { const m = an ? String(montagVon(week)) : "", h = montagHeute(nun); return m && (m === h || (m > h && besterPlanWocheAn())) ? m : ""; } catch { return ""; } }, [an, week, nun]);
+  const dieseWoche = !!wochenMontag, kommend = dieseWoche && wochenMontag !== montagHeute(nun);
+  const [ergRoh, setErg] = useState(null), erg = ergRoh && ergRoh.fuer === wochenMontag ? ergRoh : null, [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
   useEffect(() => {
     if (!dieseWoche) return undefined;   // une autre semaine : rien ne se montre (plus bas), rien n'est à effacer
     const nr = ++lauf.current; let lebt = true;
     const los = async () => {
       try {
-        const f = rechnen || (await import("./rechnen.js")).besterPlanRechnen, r = await f(jetzt == null ? {} : { jetzt });
-        if (lebt && nr === lauf.current) { setErg(r || null); setAus(new Set()); }
+        const f = rechnen || (await import("./rechnen.js")).besterPlanRechnen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(kommend ? { montag: wochenMontag } : {}) });
+        if (lebt && nr === lauf.current) { setErg(r ? { ...r, fuer: wochenMontag } : null); setAus(new Set()); }
       } catch (e) { console.warn("[bester-plan] nicht gerechnet", e); if (lebt && nr === lauf.current) setErg(null); }
     };
     const halt = imLeerlauf(los, 2500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [dieseWoche, week, rechnen, jetzt]);
-  const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "" }) : null), [erg, week]);
-  const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun) }) : null; } catch { return null; } }, [dieseWoche, week, nun]);
+  }, [dieseWoche, kommend, wochenMontag, week, rechnen, jetzt]);
+  const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "", kommend }) : null), [erg, week, kommend]);
+  const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun), kommend }) : null; } catch { return null; } }, [dieseWoche, kommend, week, nun]);
   const senden = useMemo(() => { try { return dieseWoche && erg && lage && folgenVorGesteAn() ? sendenSicht(erg.V, planSendenImpakt({ lage })) : null; } catch { return null; } }, [dieseWoche, erg, lage]);
   if (!dieseWoche || (!sicht && !(ohne && erg) && !senden)) return null;   // la phrase « Funktion fehlt » vient avec le résultat du calcul, pas avant : la carte n'apparaît qu'une fois
   // la phrase « Funktion fehlt » vient avec le résultat du calcul, pas avant : la carte n'apparaît qu'une fois

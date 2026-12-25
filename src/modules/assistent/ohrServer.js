@@ -34,13 +34,14 @@ export function wavBase64(ton) {
 const standardAufruf = async (body, signal) => { const { supabase } = await import("../../supabase.js"); return supabase && supabase.functions ? supabase.functions.invoke(OHR_FUNKTION, { body, signal }) : { error: { status: 0 } }; };
 
 /** → der gehörte Text, "" (nichts gesagt) oder null (Server nicht da : das Gerät hört selbst). `namen` : { personen, orte }, nur was dieser Schirm zeigt ; Baustellen zuerst. */
+//  sprache « de » : dieses Ohr hört nur für Deutsch. Ohne die Angabe hielt Whisper Deutsch mit französischem Klang für Französisch und schrieb Französisch.
 export async function ohrHoeren({ ton, namen = null, aufruf = standardAufruf, frist = OHR_WARTET_MS }) {
   if (!ohrServerAn()) return null;
   if (!ton || !ton.length || ton.length > OHR_MAX_S * OHR_TAKT) return null;
   const ctl = new AbortController(); let uhr = null, r;
   const orte = (namen && (namen.baustellen || namen.orte)) || [], personen = (namen && namen.personen) || [];
   try {
-    r = await Promise.race([Promise.resolve().then(() => aufruf({ ton: wavBase64(ton), namen: [...orte, ...personen].slice(0, 200) }, ctl.signal)), new Promise((ok) => { uhr = setTimeout(() => { ctl.abort(); ok({ error: { status: 408 } }); }, frist); })]);
+    r = await Promise.race([Promise.resolve().then(() => aufruf({ ton: wavBase64(ton), namen: [...orte, ...personen].slice(0, 200), sprache: "de" }, ctl.signal)), new Promise((ok) => { uhr = setTimeout(() => { ctl.abort(); ok({ error: { status: 408 } }); }, frist); })]);
   } catch { r = { error: { status: 0 } }; } finally { clearTimeout(uhr); }
   if (r && !r.error && r.data && typeof r.data.text === "string") { inFolge = 0; return r.data.text.trim(); }
   const status = (r && r.error && (r.error.status || (r.error.context && r.error.context.status))) || 0;

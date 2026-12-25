@@ -3,7 +3,7 @@ import { faelleWelt, faelleLauf } from './_faelleWelt.js'
 import { teil, kastenPfad } from '../teile/faelle_a.js'
 import { besteKombination } from '../../../planspiel1215/host/plan1222/optimum/kombination.js'
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
-import { tageText, sonntagVon } from '../faelle/regeln.js'
+import { tageText, sonntagVon, offeneSchichten } from '../faelle/regeln.js'
 const je = (l) => Object.fromEntries(l.map((f) => [f.sorteId, f]))
 describe('faelle_a', () => {
   for (const heute of ['2026-12-23', '2027-02-10']) it(`findet jede Sorte in den Daten, Tag ${heute}`, async () => {
@@ -21,6 +21,11 @@ describe('faelle_a', () => {
     const f = je((await faelleLauf(faelleWelt('2026-12-23'))).FAELLE_A), jetzt = (x) => x.ablauf.schritte.filter((s) => s.stand === 'jetzt').map((s) => s.titel)
     expect(Object.fromEntries(['niemand', 'posten', 'abgesagt', 'zusage', 'tuev'].map((k) => [k, jetzt(f[k])]))).toEqual({ niemand: ['Suchen'], posten: ['Suchen'], abgesagt: ['Suchen'], zusage: ['Nachhalten'], tuev: ['TÜV terminieren'] })
     expect(f.abgesagt.ablauf).toMatchObject({ name: 'Absage: Ersatz und Folgen', von: 2 })
+  })
+  it('eine Schicht, die heute schon zu Ende ist, ist kein offener Posten mehr (JUMEAU-2, 25.12.)', () => {
+    const t = '2026-12-25', m = (u) => berlinMinuten(t, u), e = (id, von, bis) => ({ engagementId: `KW52|${id}`, baustelle: 'Nord', segment: { von, bis }, posten: [{ funktion: '100 SI', anzahl: 2 }] }), welt = { personal: { zuteilungen: [{ engagementId: 'KW52|a', rolle: '100 SI' }] }, engagements: [e('a', m('06:00'), m('14:00')), e('b', m('08:00'), m('18:00')), e('n', m('22:00'), m('22:00') + 480)] }
+    const l = (min) => { const o = offeneSchichten(welt, 'KW52', t, () => t, min); return [...o.posten, ...o.niemand].map((x) => x.id.slice(5)) }
+    expect(l()).toEqual(['a', 'b', 'n']); expect(l(m('13:59'))).toEqual(['a', 'b', 'n']); expect(l(m('14:00'))).toEqual(['b', 'n']); expect(l(m('23:00'))).toEqual(['n'])
   })
   it('kein Befund, kein Fall: eine Abwesenheit ist keine Absage', async () => { expect((await faelleLauf(faelleWelt('2026-12-23', { leer: true }))).FAELLE_A).toEqual([]) })
   // K8, 23.12. : absence confirmée, Schicht dans une heure → un Fall de plus ; les autres Fälle ne bougent pas. Une personne absente reste dans les zuteilungen, seule sa `sperren` le dit.
