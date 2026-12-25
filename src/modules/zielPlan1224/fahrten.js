@@ -16,14 +16,14 @@ export async function mitFahrten(a, stand, { drole = "", schreibRechte = null, r
   const [{ einsetzen }, { montagVon }, { wocheEntpacken }] = await Promise.all([import("./uebernehmenTuer.js"), import("./uebernehmen.js"), import("../v2/ziel/lesen/wocheEntpacken.js")]);
   const w = wocheEntpacken(L(stand && stand.weeks).find((x) => x && x.tag === a.args.weekTag)), montag = montagVon(w); if (!w || !montag) return a;
   //  une voiture à plusieurs demande deux personnes le même jour (règle de la maison)
-  const tage = a.args.tage.filter((d) => a.args.zeilen.filter((z) => z.perDay[d] && z.perDay[d].maId).length > 1).map((d) => isoTag(montag, d)); if (!tage.length) return a;
-  const sagen = (s) => ({ ...a, offen: [s, ...a.offen] });
+  const tage = a.args.tage.filter((d) => a.args.zeilen.filter((z) => z.perDay[d] && z.perDay[d].maId).length > 1).map((d) => isoTag(montag, d)); const bericht = (stand, text) => ({ ...a.nachJa, fahrten: { stand, text } }); if (!tage.length) return { ...a, nachJa: bericht("nichts", "Je Tag höchstens eine Person: kein gemeinsames Auto nötig") };
+  const sagen = (s) => ({ ...a, nachJa: bericht("offen", s), offen: [s, ...a.offen] });
   if (!(await darf(drole, schreibRechte).catch(() => false))) return sagen("Dein Profil darf keine Fahrten vorschlagen. Das macht die Fahrgemeinschaft.");
   const danach = JSON.parse(JSON.stringify(w)); einsetzen(danach, a.args);   // la semaine telle que le « Ja » la laissera
   let r; try { r = await (rechnen || (await haus()).vorschlaegeFuer)({ weekTag: a.args.weekTag, baustelle: a.args.baustelle, tage, weeks: [{ ...w, monday: w.monday || montag, blocks: danach.blocks }], stamm: (stand && stand.sd) || {}, betten: L(a.args.betten) }); } catch (e) { console.warn("[ziel] Fahrten", e); r = null; }
   if (!r) return sagen("Die Fahrten sind nicht gelesen: es wird keine vorgeschlagen.");
   if (!r.autos) return sagen(`Es lässt sich kein gemeinsames Auto vorschlagen${r.ohne.length ? `: ${r.ohne[0]}${r.ohne.length > 1 ? ` und ${r.ohne.length - 1} weitere` : ""}` : ""}.`);
-  return { ...a, args: { ...a.args, fahrten: { tage, profil: drole, schreibRechte } },
+  return { ...a, nachJa: bericht("macht", `${r.autos} ${r.autos === 1 ? "Vorschlag" : "Vorschläge"}, noch nicht bestätigt`), args: { ...a.args, fahrten: { tage, profil: drole, schreibRechte } },
     zeilen: [...a.zeilen, ["Fahrten", `${r.autos} ${r.autos === 1 ? "Vorschlag" : "Vorschläge"}, noch nicht bestätigt`]],
     offen: a.offen.map((s) => s.replace("Unterkunft, Fahrzeug und Fahrt trägst du danach ein.", "Unterkunft trägst du danach ein, die Fahrten bestätigst du in der Fahrgemeinschaft.").replace("Fahrzeug und Fahrt trägst du danach ein.", "Die Fahrten bestätigst du in der Fahrgemeinschaft.")) };
 }
