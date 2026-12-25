@@ -173,6 +173,7 @@ function nurTag(text, n, heute) {
   return wahl ? { roh: m[0].toLowerCase(), tag: t, monat: wahl.getMonth() + 1, jahr: wahl.getFullYear() } : null;
 }
 export function zeitLesen(text, jetzt) {
+  text = String(text == null ? "" : text).replace(/(^|[^\p{L}])hätte(n|st|t)?(?=$|[^\p{L}])/giu, "$1haben");   // MA-1 25.12 : « wie viele Betten hätten wir am Montag » fragt nach vorn, « hatten » nach hinten
   const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
   const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;

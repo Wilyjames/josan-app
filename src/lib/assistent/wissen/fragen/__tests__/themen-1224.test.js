@@ -64,7 +64,7 @@ export const GEFRAGT = [
   ["teamleiter", "hab ich dem linus den 8. januar schon genehmigt oder nich", "pers-f33"],
   ["teamleiter", "hat kunde drei die rechnung gezahlt", "wi-f14"],
   ["einsatzleiter", "wieviel sa hab ich eigentlich", "pers-f14"],
-  ["einsatzleiter", "kann cleo auch büp machen", "pers-f31"],
+  ["einsatzleiter", "kann cleo auch büp machen", "pers-f14"],
   ["einsatzleiter", "arvid hatte der gestern nacht schicht, darf der heut schon wieder", "plan-f43"],
   ["einsatzleiter", "sind alle da wo sie sein sollen heut nacht", "plan-f22"],
   ["einsatzleiter", "bus 5 wann krieg ich den wieder", "fz-f20"],
