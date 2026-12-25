@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:967"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:970"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:725"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:728"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:746"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:749"
    },
    "schritte": [
     {
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:91\",\"src/lib/assistent/wissen/vollHandeln.js:142\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:143\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -31792,6 +31792,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/klartextDrei1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33375,6 +33376,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/klartextDrei1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
