@@ -578,7 +578,7 @@ const SUPABASE_SPEICHER = {
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
  *  le vrai aller-retour, un appelant qui compare les deux magasins). */
-export const supabaseSpeicher = SUPABASE_SPEICHER; /* LIVE 25.12.2026 : les gestes sans ligne au Verlauf en reçoivent une, sous sa clé */ liveSpurAnlegen(supabase, { an: () => !!readFromKarteFn && (readFromKarteFn() || {})[LIVE_SPUR] === "an" }); import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") }); import("./modules/v2/anschluss/vertretungSicht1219.js").catch(() => null);   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
+export const supabaseSpeicher = SUPABASE_SPEICHER; /* LIVE 25.12.2026 : les gestes sans ligne au Verlauf en reçoivent une, sous sa clé */ liveSpurAnlegen(supabase, { an: () => !!readFromKarteFn && (readFromKarteFn() || {})[LIVE_SPUR] === "an", speicher: SUPABASE_SPEICHER }); import { appTorSetzen } from "./modules/v2/kern/appTor.js"; appTorSetzen({ supabase: () => supabase, v2Zufuhr: () => import("./lib/v2Zufuhr.js"), unterkunft: () => import("./modules/unterkunft/entscheidung.js") }); import("./modules/v2/anschluss/vertretungSicht1219.js").catch(() => null);   // A61 (QUELLEN) : la porte V2 sans chaîne vers la paie (kern/appTor.js) ; A61 (C) : la Zufuhr de QuellenBand, hors V2
 // La garde du n°99 : la place est prise, on n'y touche pas.
 if (!window.storage) window.storage = SUPABASE_SPEICHER;
 else if (window.storage !== SUPABASE_SPEICHER) {
