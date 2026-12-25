@@ -39,9 +39,9 @@ describe("PERF 03.11 · AppStil", () => {
     expect(appStilEinsetzen("a{}")).toBe(false);
   });
 
-  it("App.jsx : les sept <style>{css}</style> sont remplacés, sur leur ligne", () => {
+  it("App.jsx : les <style>{css}</style> sont remplacés, sur leur ligne", () => {
     expect(APP).not.toContain("<style>{css}</style>");
-    expect((APP.match(/<AppStil css=\{css\}\/>/g) || []).length).toBe(7);
+    expect((APP.match(/<AppStil css=\{css\}\/>/g) || []).length).toBe(6);   // 25.12 (ab7296c4055) : une seule image de démarrage, donc un appel de moins
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
   });
 });
