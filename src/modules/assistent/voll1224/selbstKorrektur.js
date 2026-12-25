@@ -44,3 +44,13 @@ function eine(q, welt) {
   }
   return null;
 }
+
+const WAGEN = "(?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter)\\s*\\d{1,3}(?!\\d)", WTAG = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\\p{L})", ARTIKEL = "(?:(?:mit|vom|von|am|des|dem|den|der|die|das)\\s+){0,2}";
+const WEG = [WAGEN, WTAG].map((w) => [new RegExp(`(?:^|[\\s,])(?:(?:an)?statt|anstelle|nicht(?:\\s+mehr)?)\\s+${ARTIKEL}${w}(?:\\s+ende)?`, "giu"), new RegExp(w, "iu")]);
+/** A4 25.12 : was die Person selbst verwirft, muss nicht auf der Karte stehen. « statt Kombi 3 den Bus 6 » : nur der Bus 6 ; « nicht Freitag, erst der 16. » : nur der 16., und der ist, am 25. gesagt, der des nächsten Monats.
+ *  Weg fällt nur, wofür im selben Satz etwas Gleiches (oder ein Datum) bleibt. */
+export function ohneVerworfenes(roh, heute = "") {
+  let s = txt(roh); for (const [re, art] of WEG) { const r = s.replace(re, " "); if (r !== s && (art.test(r) || /(?:^|\s)\d{1,2}\.(?!\d{3})/u.test(r))) s = r.replace(/\s{2,}/gu, " ").trim(); }
+  const [j, m, t] = txt(heute).split("-").map(Number); if (t && /weiter|verlänger|länger|ende|endet|fertig|läuft|dauert/iu.test(s)) s = s.replace(/(erst\s+(?:der|am)\s+|bis\s+(?:zum\s+)?)(\d{1,2})\.(?=\s*(?:$|[.,;!]))(?!\d)/giu, (g, v, n) => (Number(n) < t ? `${v}${String(n).padStart(2, "0")}.${String((m % 12) + 1).padStart(2, "0")}.${m === 12 ? j + 1 : j}` : g));
+  return s;
+}
