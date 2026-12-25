@@ -1,0 +1,13 @@
+// ZWILLING-SMART-2 (25.12.2026) · La ville demande le dossier et reçoit la même réponse que Wily. Monde inventé.
+import { describe, it, expect, vi } from "vitest";
+import { empfangNeu } from "../empfang.js";
+const D = [{ id: "schicht:1-2", name: "Süd" }], M = { antwort: "bereit", satz: "Ada ist frei.", je: {} }, dossier = { loesungen: [{ id: "person-beste-loesung", knopf: "Ada einsetzen", wirkung: "Morgen besetzt", beste: true }], frist: { am: "2099-01-05T05:00:00Z", warum: "danach hat die Schicht Süd schon begonnen" } };
+const ohr = async (frage, mehr = {}) => { const post = [], R = { dossierNeuLesen: vi.fn(async () => true), dossierRechnen: vi.fn(async (_d, { zeigen }) => { zeigen({ dossier, machbar: null }); zeigen({ dossier, machbar: M }); return { dossier, machbar: M }; }), ...(mehr.R || {}) };
+  await empfangNeu({ wer: () => ({ drole: "chefin" }), darf: () => true, dossier: () => true, rechnen: async () => R, ...mehr })({ art: "dossier-lesen", nr: "7", v: 1, ursache: "person", dinge: D, ...frage }, (m) => post.push(m)); return { post, R }; };
+describe("dossier-lesen", () => {
+  it("d'abord les solutions, puis la Machbarkeit ; la limite arrive en mots", async () => { const { post, R } = await ohr({}); expect(post.map((m) => [m.art, m.nr, m.da, m.fertig, !!m.machbar])).toEqual([["dossier-stand", "7", true, false, false], ["dossier-stand", "7", true, true, true]]); expect(post[1].frist).toBe("Nur bis 05.01. 06:00: danach hat die Schicht Süd schon begonnen."); expect(post[1].loesungen).toEqual(dossier.loesungen); expect(R.dossierNeuLesen).not.toHaveBeenCalled(); });
+  it("« Neu lesen » repart vers le serveur", async () => { const { R } = await ohr({ neu: true }); expect(R.dossierNeuLesen).toHaveBeenCalledTimes(1); });
+  it("clé éteinte ou cause inconnue : une réponse, rien de calculé", async () => { for (const [f, m] of [[{}, { dossier: () => false }], [{ ursache: "quatsch" }, {}], [{ dinge: [] }, {}]]) { const { post, R } = await ohr(f, m); expect(post).toMatchObject([{ art: "dossier-stand", da: false, fertig: true, machbar: null }]); expect(R.dossierRechnen).not.toHaveBeenCalled(); } });
+  it("le calcul tombe : c'est dit, jamais « Bereit »", async () => { const { post } = await ohr({}, { R: { dossierRechnen: async () => { throw new Error("x"); } } }); expect(post).toMatchObject([{ da: false, fertig: true, machbar: null, fehler: "Die Prüfung ist gerade nicht gelesen." }]); });
+  it("un profil sans la ville ne reçoit rien", async () => { const { post, R } = await ohr({}, { darf: () => false }); expect(post).toHaveLength(1); expect(post[0].art).toBe("loesung-stand"); expect(R.dossierRechnen).not.toHaveBeenCalled(); });
+});
