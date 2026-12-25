@@ -30,3 +30,19 @@ La ville joue une LISTE D'ÉVÉNEMENTS (FAKT, S.live.i, étapes de 2,8 s) : un �
 - **JUMEAU-3, SMART-3** : les moteurs rendent un plan changé que le film sait jouer (Probe), hors du fil de l'écran.
 - **LOTS-VILLE** : bâtit, mesure les images par seconde, pose. Ancienne scène gardée derrière une clé jusqu'à ce que la neuve soit prouvée.
 - Premier morceau à montrer : une journée, personnes et véhicules, en continu, curseur compris. Le reste s'ajoute ensuite.
+
+## Le direct : tout ce qui se passe dans l'app (ordre du Chef, 25.12., vers 15:30)
+« Je veux voir tout ce qui se passe en temps réel, en Echtzeit, dans l'application. Sur tous les profils, dans toute l'application, même au niveau des métadonnées. Je veux voir le upbuilding de ça dans le jumeau numérique. »
+
+Mesuré en production, 15:35 : 674 tables, 250 avec un déclencheur ; `event_log` (par mois) et `audit_kette` gardent déjà les actions ; en direct, seuls `app_state_signal` et `role_permissions` partent par Realtime, le reste se relit par minuterie. La ville reçoit donc tard, et seulement une partie.
+
+1. **Un seul courant** : chaque écriture de l'app, tous profils, tous modules, arrive dans la ville en moins de 2 secondes : quand, quel profil et quel compte, quel module, quel écran, quelle action, quel objet, avant → après, quelle suite cela lance (chaîne, tâche, message, ordre du Zwilling), durée, réussite ou refus.
+2. **Une seule source** : le journal qui existe (`event_log`, `audit_kette`), pas un deuxième. Ce qui n'y est pas encore écrit y entre : liste des modules et gestes sans trace, puis branchés.
+3. **On voit la construction** : l'action part de la personne (ou de son bureau dans la ville), va au module, et allume ce qu'elle change : la Schicht se pose, le lit se remplit, le LN avance, la note arrive au Lohn. Rien ne coupe le film.
+4. **Deux vues, le même courant** : la ville (le film) et la bande « Live » (une ligne par action, filtre par profil, module, personne ; toucher une ligne mène à l'endroit et à l'écran). Le curseur du temps rejoue le passé avec le même courant.
+5. **Les droits d'avant décident** qui voit quoi, comme partout : Administrator et Geschäftsführung voient tout ce qu'ils ont le droit de voir aujourd'hui, un métier voit le sien. Santé et paie gardent leurs gardes ; aucune clé, aucun mot de passe dans le courant.
+6. **Mesure** : temps entre l'action et l'image (but < 2 s, 95 sur 100), actions sans trace (but 0), charge du serveur avant et après.
+
+- **Z1** : le courant au serveur (complet, rapide, droits), et la liste des gestes sans trace.
+- **SMART-2** : la bande « Live », tous profils, 1440 et 390.
+- **JUMEAU-1** : le courant dans le film.

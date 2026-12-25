@@ -73,3 +73,6 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 ## 15:20 et 15:25 · Deux ordres
 - « C'est toi qui dois t'occuper de cet entraînement continu, jusqu'à arriver à 95 % » → **COORD conduit l'entraînement de Wily** ; MA-1 et Z0 fournissent phrases, étiquettes et examens.
 - « La cause est peut-être dans le concept. […] une animation comme une vidéo […] quand le curseur du temps passe, on voit en temps réel exactement ce qui est en train de se passer » → nouveau concept : ZEITFILM-1225.md.
+
+## 15:30 · « Voir tout ce qui se passe en temps réel dans l'application, tous les profils, même au niveau des métadonnées, dans le jumeau »
+- Concept et partage dans ZEITFILM-1225.md, « Le direct » : Z1 (courant au serveur), SMART-2 (bande Live), JUMEAU-1 (dans le film).
