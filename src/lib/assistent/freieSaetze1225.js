@@ -35,7 +35,7 @@ const ZEILEN = [
   ["lohn-f11", ["stundenzettel|stundennachweise?", "alle|vollstandig|komplett|fehlt|fehlen", "da|vorhanden|abgelegt|fehlt|fehlen"], PERSON, { nur: ["master", "chefin", "verwaltung"], frage: true }],
   ["pers-f32", [WER, "fehlt|gefehlt|ausgefallen", "ofter|oft|haufig|haufigsten"], "ln|unterschrift|leistungsnachweise?|auto"],
   ["pers-f30", ["adresse|adress|anschrift|wohnadresse", PERSON], "neue?|ander|andern|trag|geandert|baustelle|schick\\w*|sende?|raus|nemm|nimm|losch\\w*|jetzt|stimmt|unterkunft|haus", { dazu: "adresse", frage: true }],
-  ["plan-f23", [PERSON, "darf|kann|ist", "sicherungsaufsicht|aufsicht|sakra|sicherungsposten|bup"], `${TAG}|eingeteilt|geplant|wo|wann|telefon`, { frage: true }],
+  ["pers-f14", [PERSON, "darf|kann|ist", "sicherungsaufsicht|aufsicht|sakra|sicherungsposten|bup"], `${TAG}|eingeteilt|geplant|wo|wann|telefon`, { frage: true }],
   ["pers-f15", [PERSON, "angefangen|eingetreten|eingestellt|dazugekommen|eintritt|eintrittsdatum", "wann|seit|datum|eintritt|eintrittsdatum"], "schicht|heute|gestern"],
   ["pers-f9", ["wie ?viele?", "angestellt|beschaftigt|festangestellt"], "kunde|teilzeit|minijob"],
   ["pers-f38", [KLEID, "xs|s|m|l|xl|xxl|xxxl|3xl|4xl|3[6-9]|4\\d|5\\d|grosse", "da|dahaben|haben|gibt|lager|vorratig|noch"], `bekommt|gib|${PERSON}|ausgeben|brauche`, { frage: true }],

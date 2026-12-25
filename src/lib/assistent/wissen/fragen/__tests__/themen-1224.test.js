@@ -268,7 +268,7 @@ export const GEFRAGT = [
   ["ma", "wieviel plus stunden ich hab auf konto", "ma-f5"],
   ["ma", "neue jacke wann kommt, ich warte schon lang", "ma-f90"],
   ["ma", "treffpunkt is wo genau bitte karte", "ma-f2"],
-  ["ma", "Wie lange war ich dieses Jahr krank?", "ma-f90"],
+  ["ma", "Wie lange war ich dieses Jahr krank?", "ma-f42"],
   ["ma", "arzt g25 muss ich wieder? wann", "ma-f14"],
   ["ma", "Hat sich an meinem Plan heute etwas geändert?", "ma-f30"],
   ["ma", "pause wird abgezogen auch wenn ich keine mache oder wie", "ma-f90"],
