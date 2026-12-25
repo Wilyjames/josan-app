@@ -1,0 +1,56 @@
+// ============================================================
+//  WILY GIBT EINE AUFGABE WEITER, UND DIE SACHE GEHT MIT (V7, FONCTIONS-1, 25.12.2026 ; Schlüssel `zwilling:dossier_1225`, AUS : die Aufgabe von gestern).
+//  « Aufgabe an den Fuhrpark: TÜV für XX-UE 102 machen » : steht genau diese Sache offen in der Lage, trägt die Aufgabe sie (lib/zwilling/loesen/relais.js). Der Fuhrpark findet dort ihre Knöpfe, und wer sie gegeben hat, liest « Zurück vom Fuhrpark ».
+//  Woher : was Wily gerade gezeigt hat (`sacheMerken`), sonst die Liste, die die App schon hält. Keine eigene Lesung. Passt nichts eindeutig, bleibt es eine Aufgabe ohne Sache : geraten wird nichts.
+// ============================================================
+import { antwortBauen } from "./voll1224/rechnen.js";
+import { dossierAn } from "../../lib/zwilling/loesen/beweis-lauf.js";
+import { relaisFeld } from "../../lib/zwilling/loesen/relais.js";
+import { dienstVon, dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
+
+const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), flach = (v) => ` ${txt(v).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+const FRISCH_MS = 15 * 60000, MAX = 200; let GEZEIGT = null;
+/** Was Wily gerade zeigt, unter dem Titel, den die Aufgabe bekommt. */
+export function sacheMerken(titel, sachen, jetzt = Date.now()) { GEZEIGT = txt(titel) && L(sachen).length ? { titel: txt(titel), sachen: L(sachen).slice(0, MAX), ms: +jetzt } : null; }
+/** Wörter, die etwas sagen ; « Aufgabe », « bitte », « machen » sagen nichts. */
+const LEER = new Set("aufgabe bitte machen klären prüfen erledigen wegen einen eine einer eines diese dieser dieses noch nicht fehlt fehlen heute morgen woche person personen schicht schichten baustelle offen".split(" "));
+const worte = (v) => new Set(flach(v).split(" ").filter((w) => w.length > 2 && !LEER.has(w)));
+/** « stundensatz » und « stundensätze », « leistungsnachweis » und « nachweis » : ein Stamm von fünf Zeichen reicht, kurze Wörter (TÜV) nur ganz. */
+const gleich = (a, b) => a === b || (a.length > 4 && b.length > 4 && (a.startsWith(b.slice(0, Math.max(5, b.length - 3))) || b.startsWith(a.slice(0, Math.max(5, a.length - 3)))));
+const treffer = (a, b) => [...a].filter((x) => [...b].some((y) => gleich(x, y))).length;
+/** « XX-UE 102 · Kombi 3 (Übung) » → « XX-UE 102 », « Kombi 3 » : jeder Teil nennt die Sache. */
+const namenVon = (d) => [d.name, ...L(d.namen)].flatMap((n) => txt(n).split(/\s·\s|,\s|:\s/u)).map((n) => flach(n.replace(/\([^)]*\)/gu, " "))).filter((n) => n.trim().length > 3 && !LEER.has(n.trim()));
+
+/** PUR. zeilen : [{ ursache, dinge, text }] → [{ u, id, name, grund }] ; leer : nichts passt eindeutig. */
+export function sacheAus(titel, an, zeilen) {
+  const t = flach(titel), w = worte(titel), je = L(zeilen).map((z) => ({ u: z.ursache, text: worte(z.text), dinge: L(z.dinge).filter((d) => dienstVon(z.ursache, [d]) === an) })).filter((z) => z.dinge.length).map((z) => ({ ...z, genannt: z.dinge.filter((d) => namenVon(d).some((n) => t.includes(n))), n: treffer(w, z.text) }));
+  const raus = (z, l) => l.slice(0, MAX).map((d) => ({ u: z.u, id: d.id, name: txt(d.name), grund: txt(d.grund) }));
+  const genannt = je.filter((z) => z.genannt.length).sort((a, b) => b.n - a.n); if (genannt.length) return raus(genannt[0], genannt[0].genannt);   // eine Sache in zwei Zeilen : die Zeile, die mehr vom Satz sagt
+  const thema = je.filter((z) => z.n).sort((a, b) => b.n - a.n); return thema.length && (thema.length === 1 || thema[0].n > thema[1].n) ? raus(thema[0], thema[0].dinge) : [];
+}
+
+/** Die Zeilen der Lage dieses Profils, so wie Smart sie zeigt. */
+export async function lageZeilen(drole, jetzt = new Date()) {
+  const [{ lageListe }, { dingVon }, { memJetzt }] = await Promise.all([import("../smart/lageListe.js"), import("../../components/loesen/dingVon.js"), import("../../components/loesen/speicher.js")]), l = lageListe({ drole, jetzt: jetzt.getTime() }), mem = memJetzt(jetzt); if (!l || !l.gelesen) return [];
+  return L(l.eintraege).flatMap((e) => { let d = null; try { d = dingVon(e, mem); } catch { /* diese Zeile nennt ihre Sachen nicht */ } const dinge = d ? dingeRein(d.dinge) : []; return dinge.length ? [{ ursache: d.ursache, dinge: dinge.map((x) => ({ ...x, name: x.name || txt(e.wo) || txt(e.was), grund: x.grund || txt(e.was) })), text: [e.was, e.wo, e.warum].map(txt).join(" ") }] : []; });
+}
+/** → [{ u, id, name, grund }] ; Schalter aus, nichts gelesen oder nichts eindeutig : []. */
+export async function sacheFinden({ titel, an, drole, jetzt = new Date(), zeilen = lageZeilen }) {
+  if (!dossierAn() || !txt(titel) || !an) return []; if (GEZEIGT && GEZEIGT.titel === txt(titel) && +jetzt - GEZEIGT.ms < FRISCH_MS) return GEZEIGT.sachen;
+  try { return sacheAus(titel, an, await zeilen(drole, jetzt)); } catch (e) { console.warn("[wily] Sache", e && e.message); return []; }
+}
+/** Was die Karte zeigt. */
+export const sacheWort = (sachen) => { const n = [...new Set(L(sachen).map((s) => s.name).filter(Boolean))]; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
+/** Was die Tür in die Aufgabe schreibt. */
+export const sacheFeld = (sachen) => (L(sachen).length ? relaisFeld({ relais: L(sachen).map((s) => ({ ...s, zu: s.id })) }) : {});
+/** « Gib das an den Fuhrpark weiter », nachdem Wily eine Sache mit ihren Knöpfen gezeigt hat → der Titel der Aufgabe ; die Sache ist gemerkt. null : es steht keine Sache da. */
+export function dasWeiter(f) {
+  const l = f && f.loesen, dinge = l ? dingeRein(l.dinge) : []; if (!dossierAn() || !dinge.length) return null;
+  const d = dinge[0], titel = txt((f.dossier && f.dossier.titel) || (dinge.length === 1 ? [d.name, d.grund].map(txt).filter(Boolean).join(", ") : ((f.saetze || [])[0] || {}).text)).replace(/[.!?]+$/u, "").slice(0, 140); if (!titel) return null;
+  sacheMerken(titel, dinge.map((x) => ({ u: x.u || l.ursache, id: x.id, name: txt(x.name), grund: txt(x.grund) }))); return titel;
+}
+/** Eine Aufgabe ohne Termin hält nicht an : ein Druck gibt ihn. null : Schalter aus. */
+export function terminWahl(satz) {
+  if (!dossierAn()) return null; const s = txt(satz).replace(/[.!,;]+$/u, "");
+  return antwortBauen("Bis wann?", { mehr: ["Eine zugewiesene Aufgabe braucht einen Termin."], chips: ["morgen", "Freitag", "Montag"].map((t) => ({ text: `Bis ${t}`, frage: `${s}, bis ${t}` })) });
+}
