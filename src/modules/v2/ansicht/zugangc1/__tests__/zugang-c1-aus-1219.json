@@ -106,5 +106,23 @@
       "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
       "laenge": 35588
     }
+  },
+  "zug45-nicht-moeglich@f9eac5e9588": {
+    "lageVoll": {
+      "sha256": "9983360342e8c8aa9d6690039bdb0d2c4c23d0085ce5ed99a363741b674f4fd6",
+      "laenge": 24737
+    },
+    "lage": {
+      "sha256": "ea8cdb72afc50cacf8af7b0e03cd03615f2ef8c3a31a3a7886fc9da71438b0c9",
+      "laenge": 19285
+    },
+    "dossier": {
+      "sha256": "bc829ae58158f134fb7a8791d0f70788e28b9cdb8004e99de776566c9611fdae",
+      "laenge": 31874
+    },
+    "krise": {
+      "sha256": "47ec1319152b509f4433bf2014df9c9650bc56b73294d53f8903a4d61bd031ad",
+      "laenge": 35588
+    }
   }
 }

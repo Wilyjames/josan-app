@@ -18,15 +18,18 @@ import { ALLE, PROJEKTE } from "./_nurBildFaelle.js";
 // Le CATALOGUE est une donnée générée : un geste de plus inscrit à la dissection change les comptes, pas le rendu. LISTE FERMÉE des gestes inscrits
 // depuis la référence, retirés ici un par un (chacun doit exister, une fois) ; tout autre écart reste rouge.
 //  · projekte.vertragsdatenSpeichern (Konzept-Daten 1222, « Art des Auftrags und Vertragspriorität setzen », inscrit à D2 le 23.12.2026)
-const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden) => {
+//  · verwaltung.einsatzFreigabeZurueckziehen (« Einsatz-Freigabe-Entscheidung zurücknehmen », a un écran depuis Wily, 25.12.2026) : au catalogue 1216
+//    seulement ; un Ablauf que ce retrait vide n'existait pas : il part avec lui
+//  · verwaltung.einsatzFreigabeEntscheiden (« Einsatz-Freigabe erteilen oder ablehnen », le même Ablauf, un écran depuis le lot « Ersatz steht », 25.12.2026)
+const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden, seit) => {
   const m = await laden(), j = JSON.parse(JSON.stringify(m.default));
-  for (const g of ["projekte.vertragsdatenSpeichern"]) {
+  for (const g of seit) {
     const a = j.ablaeufe.filter((x) => x.schritte.some((s) => s.gesteId === g)); if (a.length !== 1) throw new Error(`${g} : ${a.length} Ablauf`);
-    a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g);
+    a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g); if (!a[0].schritte.length) j.ablaeufe = j.ablaeufe.filter((x) => x !== a[0]);
   }
   return { default: j };
 } }));
-vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden)); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden));
+vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern", "verwaltung.einsatzFreigabeEntscheiden", "verwaltung.einsatzFreigabeZurueckziehen"])); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden, ["projekte.vertragsdatenSpeichern"]));
 
 const REF = path.join(__dirname, "_nurBildRef.json");
 const SCHREIBEN = process.env.NUR_BILD_REF === "schreiben";

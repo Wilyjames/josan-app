@@ -19,6 +19,7 @@ function einWort(w) {
   if (/(?:mon|diens|donners|frei|sams|sonn|mit|vormit|nachmit|feier|wochen)t?ach(?:s)?$/u.test(x)) x = x.replace(/tach(s?)$/u, "tag$1");
   x = x.replace(/^(antr|vertr|betr|auftr)ach$/u, "$1ag").replace(/zich$/u, "zig").replace(/^wech$/u, "weg").replace(/ündicht$/u, "ündigt").replace(/ledicht$/u, "ledigt").replace(/überjang$/u, "übergang").replace(/^j(?=[lr])/u, "g");
   if (JE.test(x) || /^jesundh/u.test(x)) x = x.replace(/^((?:ab|an|aus|ein|um|zu|auf|vor|weg|frei|nach|zurück)?)je(?=\p{L}{2,})/u, "$1ge");
+  x = x.replace(/gejeb(e?n)$/u, "gegeben");
   if (/(?:geb|bestell|schreib|leg|setz|trag|hol|schick|mach|schmeiß|lösch|brauch|streich|liefer|räum|häng|sprech|nehm|ruf|prüf)n$/u.test(x)) x = x.replace(/n$/u, "en");
   if (/^(?:warnleucht|liegn)/u.test(x)) x = x.replace(/leuchtn$/u, "leuchten").replace(/^liegn$/u, "liegen");
   return x === k ? w : vorne(w, x);
@@ -27,5 +28,5 @@ function einWort(w) {
 export function hochdeutsch(satz, namen = []) {
   const s = String(satz || ""), fest = new Set((namen || []).flatMap((n) => String(n || "").toLowerCase().split(/[^\p{L}]+/u)).filter(Boolean));
   if (!(s.match(/\p{L}+/gu) || []).some((w) => !fest.has(w.toLowerCase()) && klar(w.toLowerCase()))) return s;
-  return s.replace(/\p{L}+/gu, (w) => (fest.has(w.toLowerCase()) ? w : einWort(w))).replace(/(^|\s)(schreib|sag|zeig|ruf|schieb|meld|kiek|schau|antworte?|ihm|ihr|mir) ma(?=\s)/giu, "$1$2 mal").replace(/\s+/gu, " ").trim();
+  return s.replace(/\p{L}+/gu, (w) => (fest.has(w.toLowerCase()) ? w : einWort(w))).replace(/(^|\s)(schreib|sag|zeig|ruf|schieb|meld|kiek|schau|antworte?|ihm|ihr|mir) ma(?=\s)/giu, "$1$2 mal").replace(/(^|[\s,])eine (?=(?:wart(?:e|et)?|moment)(?!\p{L}))/giu, "$1ne ").replace(/\s+/gu, " ").trim();
 }

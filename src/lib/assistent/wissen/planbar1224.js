@@ -30,7 +30,7 @@ export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum
 
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
 /** `drole` null : die App des Mitarbeiters (MA-3, 25.12.). Die freien Sätze sind die des Büros ; bei ihm wurde « Der Sakra ist nicht da » eine Frage und seine Karte verschwand. */
-export const nurFrage = (text, drole) => planbarFrageAn() && (istFrageSatz(text) || (drole !== null && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+export const nurFrage = (text, drole) => planbarFrageAn() && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

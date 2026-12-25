@@ -780,6 +780,11 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    // A1 (25.12, « Anderes Datum vorschlagen » : modules/abwesenheit/datumVorschlag.js) : le bureau lit la réponse et les jours acceptés, la personne répond sous sa demande
+    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\";", ""]),
+    Object.freeze(["function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){const antraege=useMemo(()=>listeMitVorschlag(antraegeRoh),[antraegeRoh]);/* A1 25.12 : nach dem Ja der Person zu anderen Tagen zählt der neue Zeitraum */", "function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){"]),
+    Object.freeze(["{vorschlagBueroWort(a)&&<div className=\"hint\" data-anker=\"antr.datum-vorschlag\">{vorschlagBueroWort(a)}</div>}", ""]),
+    Object.freeze(["zumChat={zumChat} name={name} maId={me&&me.id}/><AbwesenheitWaechter.Zurueckziehen", "zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen"]),
     // Z1 (25.12, une seule règle pour « Anträge warten » : lib/antraegeWarten1225.js) : Lage et Cockpit disent le même nombre que Wily et la ville
     Object.freeze(["const sonstigeC=useSonstigeAntraege().antraege,openA=[...wartendeAntraegeVon(antraegeSicht||antraege),...wartendeSonstigeVon(antraegeFuer(sonstigeC||[],drole))];   // Z1 25.12 : dieselbe Zahl wie Lage und Wily (lib/antraegeWarten1225.js), nicht nur « eingereicht »", "const openA=(antraegeSicht||antraege||[]).filter(a=>a.status===\"eingereicht\");"]),
     Object.freeze(["import { kannBearbeiten, antragOffen, antraegeFuer } from \"../modules/antraege/logic.js\"; import { wartendeAntraegeVon, wartendeSonstigeVon } from \"../lib/antraegeWarten1225.js\";", "import { kannBearbeiten, antragOffen } from \"../modules/antraege/logic.js\";"]),
@@ -1044,8 +1049,20 @@ export const STD_APP = Object.freeze([
   Object.freeze(["tion\")}</th><th className=\"r\">Std.</th><th className=\"r\">{tt(\"Se", "tion\")}</th><th className=\"r\">h</th><th className=\"r\">{tt(\"Se"]),
   Object.freeze(["bst €/Std. → Zie", "bst €/h → Zie"]),
 ]);
+// Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
+const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026) : Kosten & Erlöse zeigt je Schicht den vollen Lohn, wie die Statistik (vollerLohn1225.js)
+  [' import { mitVollemLohn } from "../modules/statistik/vollerLohn1225.js";', ""],
+  ["const G0=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ", "const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ"],
+  ["const G=useMemo(()=>mitVollemLohn(G0,data.stammdaten),[G0,data.stammdaten]);", ""],
+  ["summe:SE}:R0,geld:G0,weeks", "summe:SE}:R0,geld:G,weeks"],
+  ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
+]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // ZWILLING-SMART-1 (25.12.2026) : nach der Anmeldung bleibt kein Dossier eines anderen Profils im Tab (dossierPutzen1225.js)
+  ['import { dossierPutzen } from "../lib/zwilling/dossierPutzen1225.js"; ', ""],
+  ["void dossierPutzen(verlaufAkteur());", ""],
   // Z2 (25.12.2026) : ein neuer Stundensatz rechnet auch auf dem Gerät neu, an dem er eingetragen wurde (konditionen.js#aufKonditionen)
   ["import { konditionenAnwenden, aufKonditionen, lohnMotorNachziehen }", "import { konditionenAnwenden, lohnMotorNachziehen }"],
   ["const abKond=aufKonditionen(()=>setData(d=>d?{...d,stammdaten:{...d.stammdaten}}:d));", ""],
@@ -1093,6 +1110,12 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
   Object.freeze(["data-anker=\"kraftstoff.verlauf\" ", ""]),
   // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
+  // K7 (25.12.2026) : une seule lecture de state:ln à l'ouverture (src/lib/lnStartWert1225.js)
+  Object.freeze([" import { lnStartWertSetzen } from \"../lib/lnStartWert1225.js\";", ""]),
+  Object.freeze(["lnStartWertSetzen(queryClient,vLn,frischGelesen(\"state:ln\"));   // 25.12 : une seule lecture de state:ln à l'ouverture", ""]),
+  // 25.12 (perf:ma_erstes_bild_1225) : la bande du bas du Mitarbeiter attend que l'écran soit peint
+  Object.freeze(["import NachErstemBild from \"../lib/nachErstemBild1225.jsx\"; ", ""]),
+  Object.freeze(["<NachErstemBild>{()=>maBand(true)}</NachErstemBild>", "{maBand(true)}"]),
   Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\"),{still:true}); const ", ""]),
   Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,verf,setVerf,mutiereStammdaten,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
   Object.freeze([",ma:{weeks:data.weeks,stammdaten:data.stammdaten||null,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
@@ -1155,6 +1178,7 @@ const ZUG25_APP = Object.freeze([
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  Object.freeze(["`${r.faelle.length===1?\"1 Schicht steht\":`${r.faelle.length} Schichten stehen`} wieder auf „noch unsicher“: Jemand ist abwesend. Die Einsatzleitung weiß Bescheid.`,\"warn\"", "`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,\"err\""]),   // ZWILLING-SMART-2 (25.12, MA-TELEFON et COORD) : kein Rot, « Schichten » statt « Zuweisung(en) »
   Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
@@ -1166,6 +1190,7 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of EIN_EURO_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // Z2 25.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneZahlOeffnet(quelle);   // Z2 24.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneFadenApp(quelle);   // d'abord les plus récents : « Frag Wily » a déplacé des mots que d'autres paires citent
   if (pfad === "src/legacy/App.jsx") quelle = ohnePlattformApp(quelle);

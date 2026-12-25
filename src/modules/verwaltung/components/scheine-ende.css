@@ -1,14 +1,14 @@
 /* La ligne des Scheine (Z3, 24.12.2026 ; CSS-BUERO et MA-TELEFON). Une carte calme comme ses voisines ; sur le grand écran, les deux boutons à droite du texte. */
 .shell .content .sch-ende{display:grid;gap:.75rem;padding:1rem 1.125rem;background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:.75rem;box-shadow:none;color:var(--tinte)}
-.shell .content .sch-ende h3{margin:0;font-size:.9375rem;line-height:1.25rem;font-weight:600;letter-spacing:0;color:var(--tinte)}
-.shell .content .sch-ende p{margin:.25rem 0 0;font-size:.875rem;line-height:1.3125rem;color:var(--tx-muted)}
+.shell .content .sch-ende h3{margin:0;font-size:var(--fs-lg);line-height:1.25rem;font-weight:600;letter-spacing:0;color:var(--tinte)}
+.shell .content .sch-ende p{margin:.25rem 0 0;font-size:var(--fs-md);line-height:1.3125rem;color:var(--tx-muted)}
 .shell .content .sch-ende-akt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .shell .content .sch-ende-akt>button{flex:1 1 100%;width:auto;min-height:2.75rem;justify-content:center;font-weight:600}
-.shell .content .sch-ende-liste{font-size:.875rem;line-height:1.3125rem;color:var(--tx-muted)}
+.shell .content .sch-ende-liste{font-size:var(--fs-md);line-height:1.3125rem;color:var(--tx-muted)}
 .shell .content .sch-ende-liste summary{cursor:pointer;padding-block:.25rem}
 @media (min-width:56.25rem){
  .shell .content .sch-ende{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.5rem}
  .shell .content .sch-ende-liste{grid-column:1/-1}
- .shell .content .sch-ende-akt>button{flex:none;min-height:2.25rem;height:2.25rem;margin:0;padding:0 .875rem;border-radius:.5rem;font-size:.875rem;box-shadow:none}
+ .shell .content .sch-ende-akt>button{flex:none;min-height:2.25rem;height:2.25rem;margin:0;padding:0 .875rem;border-radius:.5rem;font-size:var(--fs-md);box-shadow:none}
  .shell .content .sch-ende-akt>.btn-prim{background:var(--tinte);color:var(--flaeche)}
 }

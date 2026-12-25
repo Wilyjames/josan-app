@@ -28,8 +28,19 @@ export function nameErgaenzen(worte, rufe = []) {
   for (const r of rufe) { if (r.art !== "{P}" || !/\s/.test(r.wert)) continue; const t = r.text.split(" "), nach = r.wert.split(/[\s-]+/).at(-1), vor = r.wert.split(/\s+/)[0];
     for (let n = t.length - 1; n >= 1; n--) { const ende = t.slice(-n).join(" "); if (grobKlang(ende) !== grobKlang(nach)) continue;
       const vorn = t.slice(0, t.length - n);
-      for (let i = 1; i + n <= w.length; i++) if (w.slice(i, i + n).join(" ") === ende && w[i - 1] !== vorn.at(-1) && klangAbstand(w[i - 1], vor) <= (w[i - 1].length > 4 ? 0.41 : 0.34) && !rufe.some((q) => q !== r && q.art === "{P}" && q.wert.endsWith(nach) && /\s/.test(q.wert) && klangAbstand(w[i - 1], q.wert.split(/\s+/)[0]) <= klangAbstand(w[i - 1], vor))) { w.splice(i - 1, 1, ...vorn); i += vorn.length + n - 1; } }
+      for (let i = 1; i + n <= w.length; i++) if (w.slice(i, i + n).join(" ") === ende && w[i - 1] !== vorn.at(-1) && klangAbstand(w[i - 1], vor) <= (w[i - 1].length > 4 ? 0.5 : 0.34) && !rufe.some((q) => q !== r && q.art === "{P}" && q.wert.endsWith(nach) && /\s/.test(q.wert) && klangAbstand(w[i - 1], q.wert.split(/\s+/)[0]) <= klangAbstand(w[i - 1], vor))) { w.splice(i - 1, 1, ...vorn); i += vorn.length + n - 1; } }
   }
+  return w;
+}
+
+/** « enno sand mag » → « enno sandmark » : zwei bis vier Wörter klingen zusammen fast wie der ganze Name EINER Person des Hauses. Nur Vorname mit Nachname (lang genug, dass es kein Zufall ist). */
+export function nameGanz(worte, rufe = []) {
+  const voll = rufe.filter((r) => r.art === "{P}" && /\s/.test(r.wert) && grobKlang(r.wert).length >= 8), da = [...new Set(voll.flatMap((r) => [r.text, r.wert.toLowerCase()]))].map((t) => t.split(/\s+/)), w = worte.slice();
+  const genau = (i) => Math.max(0, ...da.filter((t) => t.every((x, k) => w[i + k] === x)).map((t) => t.length));   // hier steht der Name schon
+  for (let i = 0; i < w.length; i++) { const schon = genau(i); if (schon) { i += schon - 1; continue; } let best = null;
+    for (let n = 2; n <= 5 && i + n <= w.length && !genau(i + n - 1); n++) { const f = w.slice(i, i + n);
+      for (const r of voll) { const ab = klangAbstand(f.join(""), r.wert); if (ab <= 0.2 && klangAbstand(f[0], r.wert.split(/\s+/)[0]) <= 0.5 && (!best || ab < best.ab)) best = { ab, n, r }; } }
+    if (best) { const t = best.r.text.split(" "); w.splice(i, best.n, ...t); i += t.length - 1; } }
   return w;
 }
 

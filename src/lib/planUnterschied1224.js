@@ -32,7 +32,7 @@ const puZAHL = (n) => typeof n === "number" && Number.isFinite(n);
 /** Der Weg eines Plans gegen einen anderen: zuerst der Betrag, sonst die Fahrzeit, sonst die Kilometer. Nur, was beide Pläne ganz kennen. */
 function puWEG(p, q, betraege) {
   const etwa = p.geschaetzt || q.geschaetzt ? "etwa " : "";
-  if (betraege && puZAHL(p.eur) && puZAHL(q.eur) && Math.round(p.eur) !== Math.round(q.eur)) { const d = Math.round(p.eur) - Math.round(q.eur); return `${etwa}${Math.abs(d).toLocaleString("de-DE")} € ${d < 0 ? "weniger" : "mehr"}`; }
+  if (betraege && puZAHL(p.eur) && puZAHL(q.eur) && Math.round(p.eur) !== Math.round(q.eur)) { const d = p.eur - q.eur; return `${etwa}${betraege(Math.abs(d))} ${d < 0 ? "weniger" : "mehr"}`; }
   if (puZAHL(p.wegMin) && puZAHL(q.wegMin) && Math.round(p.wegMin) !== Math.round(q.wegMin)) { const d = Math.round(p.wegMin) - Math.round(q.wegMin); return `${etwa}${puDAUER(Math.abs(d))} ${d < 0 ? "weniger" : "mehr"} Fahrt`; }
   if (puZAHL(p.km) && puZAHL(q.km) && Math.round(p.km) !== Math.round(q.km)) { const d = Math.round(p.km) - Math.round(q.km); return `${etwa}${Math.abs(d).toLocaleString("de-DE")} km ${d < 0 ? "weniger" : "mehr"} Fahrt`; }
   return "";
@@ -62,9 +62,9 @@ function puZEILE(p, q, wort, betraege) {
 }
 /**
  * Je Plan eine Zeile. Der erste sagt, was nur er hat (Name, Fahrzeug, kürzester Weg) ; die anderen sagen, was sie vom ersten unterscheidet.
- * `namen` : wie die Pläne auf dem Schirm heißen ; `betraege` : nur true, wenn diese Person Beträge sehen darf.
+ * `namen` : wie die Pläne auf dem Schirm heißen ; `betraege` : nur wenn diese Person Beträge sehen darf, dann die Schreibweise des Schirms (Zahl → Text mit €).
  */
-function planUnterschiede(plaene, { namen = null, betraege = false } = {}) {
+function planUnterschiede(plaene, { namen = null, betraege = null } = {}) {
   const l = puLISTE(plaene), wort = (i) => (namen && namen[i]) || `Plan ${"ABCDEF"[i] || i + 1}`;
   if (l.length < 2) return l.map(() => "");
   const andere = l.slice(1), nur = (f) => { const x = [...f(l[0])].filter(([id]) => andere.every((q) => !f(q).has(id))).map(([, n]) => n); return x.length ? puNAMEN(x) : ""; };
