@@ -25,6 +25,7 @@ const STARK = liste(`
  ghört ghert=gehört ; gseit gsoat gsogt=gesagt ; glesa gelesn=gelesen ; glada=geladen ; gessn=gegessen ; ghabt ghet=gehabt ; gwen gwesn gwesa=gewesen ; gschafft=gearbeitet ; gfalln=gefallen ; gnua gnug gnuag=genug ;
  kriagt kriegts kriejt kriagn kriaga=bekommt ; kriag=bekommen ; hochglada=hochgeladen ; rom=herum ; nauf nuff=hinauf ; aussi naus=hinaus ; ond un unn=und ; odr oda=oder ; abr aba=aber ;
  fia fier=für ; vo vun vonna=von ; mitm mim=mit dem ; aufm uffm offm=auf dem ; uff=auf ; vonner=von der ; koscht kost=kostet ; koschtet=kostet ; lauft=läuft ; ablaufet ablaufa=ablaufen ; liegat liegn=liegen ; fehlat fehlet fehln=fehlen ;
+ waga=Wagen ; johr johre=Jahr ; lappa=Lappen ; dieset=dieses ; dis dit det=das ; zwische zwischa=zwischen ; warn=waren ; sin=sind ; nochma=nochmal ;
  eijentlich ejentlich eigentli eigntlich oigentlich=eigentlich ; janz=ganz ; jut=gut ; jibt jibts gibts=gibt es ; jeld=Geld ; jenau=genau ; verdorri= ; gell gelle= ;
  derf derfst=darf ; jib jibb=gib ; muass miassn=muss ; ham=haben ; sach sachma=sag ; jenuch jenug genuch=genug ; ons=uns ; adress adresss=Adresse ; liecht liechn=liegt ; agfanga ogfanga ogfangt=angefangen ; abgebe abgebn=abgegeben ; reikomma reikumma einakemma=reingekommen ; kilometa=Kilometer ; feit=fehlt ; bstell bschtell=bestell ;
  isn=ist ; hatn hattn hotn=hat ; dor=der ; ooch och=auch ; alleene alloi alloa=allein ; gehtsn gehtsch gehts=geht es ; ufgabn uffgabn uffjabn aufgabn=Aufgaben ; offn=offen ; müssn mussn=müssen ; ebm=eben ; kee=kein ; keen keene=keine ; gugge guck gugg=schau ; audo audos=Auto ; uflisten uffschreiben=auflisten ; koofen=kaufen ; eena=einer ; unsan=unseren ; inner=in der ; hon=haben ; gefahrn=gefahren ; abgelaufnen=abgelaufenen ; zusamm=zusammen ;
@@ -43,8 +44,8 @@ delete SCHWACH.da; delete SCHWACH.wo; delete SCHWACH.a; if (SCHWACH.ma !== "mal"
 const VOR = "(ab|an|auf|aus|ein|her|hin|hoch|mit|nach|rein|raus|um|vor|weg|zu|zruck|zurück|runter|rum)?";
 const GE = new RegExp(`^${VOR}g((?:[bdfghjkmpqstvwz]|sch).{2,})$`, "i"), JE = new RegExp(`^${VOR}je(.{3,})$`, "i"), NIE_GE = /^(?:gmbh|gps|gbf|gbr|gvo|gwg|gps\w*)$/i, NIE_JE = /^(?:je|jed\w*|jetzt|jeman\w*|jewei\w*|jemals|jena|jens|jenni\w*|jeans|jersey)$/i;
 /** Laute, die sich verschieben (MA-1, 25.12.) : gilt nur, wenn dabei ein Wort herauskommt, das hier jemand kennt. « aufjabe » → « aufgabe », « vajessen » → « vergessen », « bsetzt » → « besetzt », « agstellt » → « angestellt ». */
-const LAUTE = [[/scht/g, "st"], [/onga?$/, "ungen"], [/^zr[uü]ck/, "zurück"], [/j/g, "g"], [/^va(?=[bdfgjklmnstz])/, "ver"], [/ch$/, "g"], [/^b(?=[dfgkmnstwz])/, "be"], [/^a(?=g)/, "an"], [/^(ab|an|auf|aus|ein|mit|vor|zu)g(?=[^aeiou])/, "$1ge"], [/^g(?=[bdfhjkmpqstvwz])/, "ge"], [/a$/, "er"], [/a$/, "en"], [/e$/, "en"]];
-const ALLTAG = new Set("vergessen gestern ganze ganzen ganzes gegen gegeben gesagt gesund reagiert abgelegt abgegeben aufgegeben gegangen gelegen gesehen gemeldet krankgeschrieben besetzt bestellt angestellt eingestellt aufgabe aufgaben genommen genehmigt umgezogen gut gross gerade garantiert morgen fertig wenig zwanzig richtig wichtig ruhig fahren fragen sagen eintragen angetragen jemand geschrieben aufgeschrieben angerufen gekriegt".split(" "));
+const LAUTE = [[/sch(?=[td])/g, "s"], [/^(.*)sd(?=e)/, "$1st"], [/tsch$/, "tig"], [/onga?$/, "ungen"], [/^zr[uü]ck/, "zurück"], [/j/g, "g"], [/^va(?=[bdfgjklmnstz])/, "ver"], [/ch$/, "g"], [/^b(?=[dfgkmnstwz])/, "be"], [/^a(?=g)/, "an"], [/^(ab|an|auf|aus|ein|mit|vor|zu)g(?=[^aeiou])/, "$1ge"], [/^g(?=[bdfhjkmpqstvwz])/, "ge"], [/a$/, "er"], [/a$/, "en"], [/e$/, "en"]];
+const ALLTAG = new Set("lappen wagen kasten kleinwagen kastenwagen zwischen fertig zeiten meisten kosten jahren karten hallen schaden laden garten boden ofen vergessen gestern ganze ganzen ganzes gegen gegeben gesagt gesund reagiert abgelegt abgegeben aufgegeben gegangen gelegen gesehen gemeldet krankgeschrieben besetzt bestellt angestellt eingestellt aufgabe aufgaben genommen genehmigt umgezogen gut gross gerade garantiert morgen fertig wenig zwanzig richtig wichtig ruhig fahren fragen sagen eintragen angetragen jemand geschrieben aufgeschrieben angerufen gekriegt".split(" "));
 const lautWort = (k) => { let l = [k]; for (const [re, neu] of LAUTE) l = [...new Set(l.flatMap((w) => [w, w.replace(re, neu)]))]; return l.slice(1).map((w) => [w, flach(w)]).filter(([, f]) => ALLTAG.has(f) || wortBekannt(f)).sort((a, b) => Math.abs(a[0].length - k.length) - Math.abs(b[0].length - k.length)).map(([w]) => w)[0] || null; };
 const ende = (w) => w.replace(/a$/, "en").replace(/([bdfghkmprstwzl])n$/, "$1en");
 function wort(w) {
@@ -57,7 +58,7 @@ function wort(w) {
   const f = flach(k); if (wortBekannt(f)) return null;
   if (/[bdfghkmprstwzl]n$/.test(k) && k.length >= 5 && wortBekannt(flach(ende(k)))) return ende(k);   // « arbeitn », « schichtn »
   if (/[^aeiou]a$/.test(k) && k.length >= 5 && wortBekannt(flach(ende(k)))) return ende(k);   // « bestella », « stunda »
-  return k.length >= 5 && !ALLTAG.has(f) && /j|scht|onga?$|^zr[uü]ck|^va|^b[dfgkmnstwz]|^ag|^(?:ab|an|auf|aus|ein|mit|vor|zu)g[lnrw]|[^aeiou]a$/.test(k) && !NIE_JE.test(k) ? lautWort(k) : null;
+  return k.length >= 5 && !ALLTAG.has(f) && /j|sch[td]|tsch$|onga?$|^zr[uü]ck|^va|^b[dfgkmnstwz]|^ag|^(?:ab|an|auf|aus|ein|mit|vor|zu)g[lnrw]|[^aeiou]a$/.test(k) && !NIE_JE.test(k) ? lautWort(k) : null;
 }
 /** Der Satz in Schriftdeutsch. Ohne Mundart kommt er unverändert zurück. */
 export function mundart(text, woerter = null) {

@@ -69,7 +69,7 @@
   .shell .stk .sec-h [data-anker=statistiker-rentab-export]>.btn.btn,.shell .stk .sec-h [data-anker=statistiker-rentab-export]>label.st-sortl{width:100%;margin:0;min-width:0}.stk [data-anker=statistiker-rentab-export]>.st-sortl,.stk [data-anker=statistiker-rentab-export]>.btn:nth-of-type(n+4){grid-column:1/-1}
   .stk [data-testid=renta-je-kunde] .st-sortl{width:100%}
   /* Verlauf : vier Spalten passen, ohne seitlich zu schieben */
-  .shell .wis table.wis-tabelle{font-size:.75rem}.shell .wis table.wis-tabelle :is(th,td){padding:var(--sp-2) .25rem;white-space:normal}.shell .wis table.wis-tabelle :is(th,td):last-child{padding-right:.5rem}.shell .wis table.wis-tabelle th{letter-spacing:0;font-size:10px;vertical-align:bottom}.shell .wis table.wis-tabelle td.num{white-space:nowrap}
+  .shell .wis table.wis-tabelle{font-size:var(--fs-xs)}.shell .wis table.wis-tabelle :is(th,td){padding:var(--sp-2) .25rem;white-space:normal}.shell .wis table.wis-tabelle :is(th,td):last-child{padding-right:.5rem}.shell .wis table.wis-tabelle th{letter-spacing:0;font-size:10px;vertical-align:bottom}.shell .wis table.wis-tabelle td.num{white-space:nowrap}
   /* die Namen gehören zur Karte darüber */
   .shell .fk-tel:has(+ .kfz-fehlt){margin-bottom:0;border-bottom:0;border-radius:.75rem .75rem 0 0}
   .shell .fk-tel + .kfz-fehlt{padding:0 var(--sp-3) var(--sp-2);background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:0 0 .75rem .75rem}
@@ -152,7 +152,7 @@
 .shell .ki-teile{padding:0 14px var(--sp-3)}
 .shell .zvh .zahl-auf{padding-block:0;margin-block:0}
 .shell .zvh>.zt{align-self:start}
-.shell .zt{scroll-margin-block:8rem 5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400;font-size:.875rem}
+.shell .zt{scroll-margin-block:8rem 5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400;font-size:var(--fs-md)}
 .shell .zt header{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
 .shell .zt header b{min-width:0;overflow-wrap:anywhere}
 .shell .zt p{margin:var(--sp-1) 0 var(--sp-2);color:var(--tx-muted);line-height:1.45}
@@ -165,7 +165,7 @@
 .shell .zt-wort small{display:block;font-size:var(--fs-xs);color:var(--tx-muted)}
 .shell .zt-geld{font-variant-numeric:tabular-nums;white-space:nowrap}
 .shell .zt-pfeil{color:var(--tx-muted)}
-.shell .ohne-satz{margin:0 0 var(--sp-3);max-width:46rem;padding:var(--sp-2) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-size:.875rem}
+.shell .ohne-satz{margin:0 0 var(--sp-3);max-width:46rem;padding:var(--sp-2) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-size:var(--fs-md)}
 .shell .ohne-satz-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);min-height:var(--tap)}
 .shell .ohne-satz-kopf>p{margin:0;min-width:0;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;text-wrap:balance}
 .shell .ohne-satz-kopf>.btn,.shell .ohne-satz-kopf>.loes{flex:none;margin:0}

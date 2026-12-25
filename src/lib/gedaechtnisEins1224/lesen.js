@@ -6,6 +6,7 @@
 //    · un « weniger davon » de Wily se remet à zéro (josan_rueckmeldung_zuruecksetzen, pour soi seulement).
 //  Clé éteinte : aucune lecture, `null`.
 // ============================================================
+import { stadtLesung, stadtOffen } from "./stadtTor.js";
 import { einGedaechtnisAn, gedaechtnisEins } from "./eins.js";
 
 export const FRISCH_MS = 60000;
@@ -16,12 +17,14 @@ const PORTEN = {
   lehren: () => import("../erfahrung/repository.js").then((m) => m.lehrenRepository.liste()),
   /** La ville, par la lecture de Wily (mêmes Teile, même filtre) ; qui n'ouvre pas la ville n'est pas demandé. */
   async stadt(profil, drole) {
-    const O = await import("../../modules/planspielFassung/josan/oeffnen.js");
-    if (!O.stadtZeigen(drole)) return undefined;
-    STADT = STADT || (await import("../../modules/planspielFassung/josan/lesung.js")).lesungNeu();
+    if (!stadtOffen(drole)) return undefined;
+    STADT = STADT || await stadtLesung(drole);
     return STADT.holen(profil);
   },
   wily: (profil) => import("../../modules/assistent/lernenRepository.js").then((m) => m.lernenLesen(profil)),
+  /** V9 : l'ordre des solutions appris de cette personne ; clé zwilling:dossier_1225 éteinte : pas demandé. */
+  async knoepfe(drole) { const [G, W] = await KNOEPFE(); return G.gelerntesLesen({ ...W.werJetzt(), drole }); },
+  async knoepfeWeg(id, drole) { const [G, W] = await KNOEPFE(); return G.gelerntesWeg(id, { ...W.werJetzt(), drole }); },
   /** Lot 6, prévu → réel : la trace des plans pris par « Ja » (Verlauf), comparée aux semaines relues. Aucune table. */
   async plan() {
     const [I, V, G, R] = await Promise.all([import("../../modules/zielPlan1224/planIst.js"), import("../verlaufTabelle.js"), import("../verlaufGanzAus.js"), import("../../data/repositories/planung.js")]);
@@ -37,6 +40,7 @@ const PORTEN = {
   wilyZurueck: (a) => import("../../modules/assistent/lernenRepository.js").then((m) => m.lernenZuruecksetzen(a)),
 };
 let STADT = null;
+const KNOEPFE = () => Promise.all([import("../zwilling/loesen/gelernt-speicher.js"), import("../zwilling/loesen/ausfuehren.js")]);
 
 /** undefined reste undefined (pas demandé) ; un échec vaut null (pas lu). */
 const lies = (f) => Promise.resolve().then(f).then((v) => v, () => null);
@@ -52,8 +56,8 @@ export function gedaechtnisLeserNeu(porten = PORTEN, { an = einGedaechtnisAn } =
       if (letzte && letzte.w === w && P.jetzt() - letzte.um < FRISCH_MS) return letzte.g;
       if (laeuft && laeuft.w === w) return laeuft.p;
       const p = (async () => {
-        const [lehren, stadt, wily, plan, darf] = await Promise.all([lies(P.lehren), lies(() => P.stadt(profil, drole || profil)), lies(() => P.wily(profil)), lies(() => P.plan(profil)), lies(() => P.darfKorrigieren(drole || profil))]);
-        const g = { ...gedaechtnisEins({ lehren, plan, wily, ged: stadt === undefined ? undefined : stadt ? stadt.ged || null : null, entschieden: stadt === undefined ? undefined : stadt ? stadt.entschieden || null : null, D1: stadt ? stadt.D1 : null }, { darfKorrigieren: darf === true }), gelesenUm: P.jetzt() };
+        const [lehren, stadt, wily, plan, darf, knoepfe] = await Promise.all([lies(P.lehren), lies(() => P.stadt(profil, drole || profil)), lies(() => P.wily(profil)), lies(() => P.plan(profil)), lies(() => P.darfKorrigieren(drole || profil)), lies(() => P.knoepfe(drole || profil))]);
+        const g = { ...gedaechtnisEins({ lehren, plan, wily, knoepfe, ged: stadt === undefined ? undefined : stadt ? stadt.ged || null : null, entschieden: stadt === undefined ? undefined : stadt ? stadt.entschieden || null : null, D1: stadt ? stadt.D1 : null }, { darfKorrigieren: darf === true }), gelesenUm: P.jetzt() };
         if (schluessel(profil) === w) letzte = { w, um: g.gelesenUm, g };
         return g;
       })();
@@ -70,6 +74,10 @@ export function gedaechtnisLeserNeu(porten = PORTEN, { an = einGedaechtnisAn } =
           const r = await (k.art === "lehre_schliessen" ? P.lehreSchliessen : P.lehreOeffnen)({ id: k.id, grund: g });
           if (!r || r.refus) return { ok: false, text: (r && r.refus && r.refus.text) || "Nicht geändert." };
           letzte = null; return { ok: true, text: k.art === "lehre_schliessen" ? "Lehre geschlossen." : "Lehre wieder geöffnet." };
+        }
+        if (k.art === "knoepfe_vergessen") {
+          if (!(await P.knoepfeWeg(k.id, profil))) return { ok: false, text: "Nicht geändert." };
+          letzte = null; return { ok: true, text: "Vergessen. Die Lösungen stehen wieder wie am Anfang." };
         }
         if (k.art === "wily_zuruecksetzen") {
           const r = await P.wilyZurueck({ profil, familie: k.familie });

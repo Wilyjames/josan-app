@@ -2238,7 +2238,7 @@
     "ln.anfrageErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/anfrageRepository.js:183 torWache('ln', je anfordern: 'ln_anforderung') → src/lib/roles.js:1213 (master, chefin, lnb, teamleiter)",
+   "droit": "src/modules/ln/anfrageRepository.js:185 torWache('ln', je anfordern: 'ln_anforderung') → src/lib/roles.js:1213 (master, chefin, lnb, teamleiter)",
    "peutAussi": [
     "teamleiter",
     "master",
@@ -2327,7 +2327,7 @@
    "declencheur": "automatique après dépôt du LN",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/anfrageRepository.js:183 torWache('ln', je erledigen: 'ln_anforderung') → src/lib/roles.js:1213",
+   "droit": "src/modules/ln/anfrageRepository.js:185 torWache('ln', je erledigen: 'ln_anforderung') → src/lib/roles.js:1213",
    "peutAussi": [
     "teamleiter",
     "master",
@@ -2860,7 +2860,7 @@
   },
   {
    "was": "torWache('ln', je ln_anforderung) sur anfordern/erledigen",
-   "beleg": "src/modules/ln/anfrageRepository.js:183"
+   "beleg": "src/modules/ln/anfrageRepository.js:185"
   },
   {
    "was": "torWache('erloes_zuordnung') sur l'Erlös je Schicht",

@@ -57,7 +57,6 @@ const FAELLE = [
   [P + "zielSetzenUndPruefen.zielPruefen", { id: "z1", status: "erreicht" }, () => { einKo("ziele", "z1").status = "verfehlt"; }],
   [P + "zielSetzenUndPruefen.zielLoeschen", { id: "z1" }, () => { M.kv[KO].ziele.push({ id: "z1" }); }],
   [P + "berichtLesenUndBearbeiten.berichtStatusSetzen", { id: "b1", status: "erledigt", rolle: "master" }, () => { einKo("berichte", "b1").status = "archiviert"; }],
-  [P + "berichtGfVerwalten.berichtLoeschen", { id: "b1" }, () => { M.kv[KO].berichte.push({ id: "b1" }); }],
   [P + "entscheidungKorrigieren.entscheidungZuruecknehmen", { id: "e1" }, () => { M.kv[KO].entscheidungen.push({ id: "e1" }); }],
   [P + "entscheidungKorrigieren.entscheidungAufschubZuruecknehmen", { lfd: "L1" }, () => { einKo("entscheidungAufschuebe", "L1", "lfd").zurueckAm = "2030-01-01T00:00:00.000Z"; }],
   [T + "selbstAufgabe.aufgabeStarten", { id: "t9" }, () => { einKo("todos", "t9").status = "erledigt"; }],

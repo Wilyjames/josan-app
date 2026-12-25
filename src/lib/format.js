@@ -163,6 +163,10 @@ export function euroSatz(betrag,alt=betrag){let an=false;try{an=schalterAnN91(N9
 // 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
 // avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
 // pour les écrans Lohn qui l'importent, une seule fabrique.
+/** Le montant tel que la personne l'a DIT ou écrit (« 50 », « 12,50 ») : pour une phrase que Wily relit comme un ordre, ou un mot qu'il lui rend. Aucun calcul, aucun arrondi ; un montant compté par l'app passe par euro(). */
+export const euroGesagt=(wort,mitZeichen=false)=>`${wort} ${mitZeichen?"€":"Euro"}`;
+/** Le prix d'un litre : trois décimales au plus, comme à la pompe (euro() l'arrondirait au cent). */
+export const euroJeLiter=(n)=>`${(Math.round(n*1000)/1000).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:3})} €`;
 export const euroTausend=(n)=>euro(n);
 // ============================================================
 //  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.

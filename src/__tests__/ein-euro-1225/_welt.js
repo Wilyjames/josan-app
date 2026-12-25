@@ -1,0 +1,31 @@
+// 25.12.2026 (COORD, 06:28 : « compare chaque montant dit à deux endroits ») — eine erfundene Firma, sechs Wochen von September bis Dezember : Nacht, Sonntag, Verpflegungsgeld, kurze Schicht,
+// Kraftstoff bezahlt, geschätzt, nach Beleg, zurückgezahlt und ohne Baustelle, zwei Häuser (eines halb leer), Leasing, Panne, Bußgeld, Miete über zwei Monate, vier Rechnungen (eine fremd, eine offen).
+import { MEM, setDemo, sSet } from "../../lib/storage.js"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { queryClient } from "../../data/queryClient.js"; import { setVerlaufAkteur } from "../../lib/verlauf.js";
+import { emptyBlock, packWeek } from "../../lib/woche.js"; import { normFin } from "../../lib/geld.js"; import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
+
+export const HEUTE = "2026-12-28", MONATE = ["2026-09", "2026-10", "2026-11", "2026-12"];
+const P = ["Probe Eins", "Probe Zwei", "Probe Drei", "Probe Vier"], ids = ["a", "b", "c", "d"];
+const woche = (mo, plan) => ({ tag: `W${mo}`, monday: new Date(`${mo}T00:00:00`).toISOString(), blocks: plan.map(([bau, anr, kunde, zeit, tage, leute]) => { const b = emptyBlock(); b.titles[0] = bau; tage.forEach((d) => { b.days[d] = { ...b.days[d], uhrzeit: zeit, anr, kunde }; }); b.pers = leute.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => ({ funktion: tage.includes(d) ? "100 SI" : "", gemeldet: tage.includes(d) ? n : "", abgerechnet: "", auto: n === P[0] ? "x" : "" })) })); return b; }) });
+
+/** Legt die Firma in den Speicher der Bank. → { wochen, werte, sd } */
+export async function firmaAnlegen() {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  const K = { "statistik:kosten_voll_1224": "an" }; schalterLeserSetzen(() => K); setDemo(true); setVerlaufAkteur({ name: "x", rolle: "Geschäftsführung" }); queryClient.clear();
+  const wochen = [["2026-09-28", 0], ["2026-10-12", 1], ["2026-10-26", 2], ["2026-11-09", 0], ["2026-11-30", 1], ["2026-12-14", 2]].map(([mo, v]) => woche(mo, [["Bau A", "4711", "Kunde Eins", "21:00-07:00", [0, 1, 2, 3, 6], [P[0], P[1]]], ["Bau B", "4712", "Kunde Zwei", "07:00-16:30", v ? [0, 1, 2, 3, 4] : [2, 3, 4, 5], [P[2]]], ...(v === 2 ? [["Bau C", "", "", "06:00-10:00", [0, 1], [P[3]]]] : [])]));
+  const loehne = Object.fromEntries(ids.map((i, n) => [i, { std: 17.31 + n * 1.37 }])), sd = { mitarbeiter: ids.map((id, i) => ({ id, name: P[i], vertrag: "vollzeit_168", eintritt: "2024-01-01" })) };
+  const werte = Object.fromEntries(LOHN_SERVER_QUELLEN.map((k) => [k, null])); Object.assign(werte, { "app:stammdaten": { ...sd, loehne }, "state:lohnsaetze": { loehne }, "state:lohnkonfig": { nurBestaetigt: false } });
+  for (const [k, v] of Object.entries(werte)) if (v != null) await sSet(k, v);
+  MEM["plan:index"] = wochen.map((w) => w.tag); for (const w of wochen) MEM[`plan:week:${w.tag}`] = packWeek(w);
+  MEM["state:fuhrpark"] = { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 1", name: "Bus" }], ereignisse: [{ id: "e1", typ: "bussgeld", fahrzeugId: "f1", datum: "2026-10-13", kosten: 35 }, { id: "e2", typ: "panne", fahrzeugId: "f1", datum: "2026-12-02", kosten: 108 }], kfzKosten: [{ id: "k1", fahrzeugId: "f1", art: "leasing", betrag: 101, datum: "2026-10-02" }], versicherungen: [], zuordnungen: [{ fahrzeugId: "f1", mitarbeiterId: "a", von: "2026-09-01", bis: null }] };
+  MEM["state:material"] = { inventar: [], bewegungen: [], rueckgaben: [], miete: [{ id: "mi-1", bezeichnung: "Minibagger", menge: 3, baustelle: "Bau A", beginn: "2026-10-26", rueckgabeGeplant: "2026-11-04", rueckgabeIst: "2026-11-04", preisArt: "tag", preis: 45, nebenkosten: [], status: "zurueckgegeben", archiv: null }] };
+  MEM["state:verwaltung"] = { schulungen: [{ id: "sch-1", thema: "SIPO", kosten: 80, datum: "2026-10-08" }], kostenPositionen: [{ id: "vw-1", kategorie: "verwaltung", bezeichnung: "Büromiete", betrag: 70, datum: "2026-10-05" }, { id: "vw-2", kategorie: "psa_kleidung", bezeichnung: "Westen", betrag: 25, datum: "2026-11-07" }] };
+  const anf = (id, maId, bau, tag, st, frei, x = {}) => ({ id, name: P[ids.indexOf(maId)], maId, status: st, betragVorschlag: frei, betragGeschaetzt: frei, betragFreigegeben: st === "angenommen" ? frei : null, createdAt: `${tag}T08:00:00Z`, schichtInfo: { baustelle: bau, datum: tag }, ...x });
+  MEM["state:fuelreq"] = { transaktionen: [{ id: "t1", anfrageId: "a1", betrag: 50 }], belege: [{ id: "bl1", transaktionId: "t1", status: "geprueft", belegBetrag: 47.5, geprueftAm: "2026-10-20T08:00:00Z" }], rueckzahlungen: [{ id: "r1", anfrageId: "a2", status: "erledigt", betrag: 11.37, createdAt: "2026-11-13T08:00:00Z", erledigtAm: "2026-12-03T08:00:00Z" }], anfragen: [anf("a1", "a", "Bau A", "2026-10-12", "angenommen", 50), anf("a2", "c", "Bau B", "2026-11-12", "angenommen", 41.37), anf("a3", "c", "Bau B", "2026-12-15", "eingereicht", 33), anf("a4", "d", "", "2026-12-16", "angenommen", 22.22)] };
+  MEM["state:fuelwk"] = { [wochen[3].tag]: { eur: 64.2, l: 35 } };
+  MEM["state:unterkunft"] = { unterkuenfte: [{ id: "h1", name: "Haus", plaetze: 2, kostenMonat: 300, vertragsBeginn: "2026-10-01", vertragsEnde: "2026-12-31", belegungen: [{ id: "b1", maId: "a", name: P[0], von: "2026-10-01", bis: "2026-12-31" }] }, { id: "h2", name: "Haus 2", plaetze: 1, kostenMonat: 200, baustelle: "Bau B", vertragsBeginn: "2026-11-01", vertragsEnde: "2026-11-30", belegungen: [] }] };
+  MEM["state:statistik"] = { zuordnungen: {}, eigeneKosten: [{ id: "ek-1", kategorie: "frei", kategorieFrei: "Gerüst", betrag: 15, datum: "2026-10-09", baustelle: "Bau A", verteilungsregel: "direkt" }] };
+  MEM["state:finanzen"] = { ...normFin(null), ausgaben: [{ id: "au1", datum: "2026-11-20", typ: "Sonstiges", betrag: 44, notiz: "x" }] };
+  const re = (nr, tag, anr, netto, ein, kunde) => ({ nr, datum: tag, anr, auftragsNr: anr, kunde, netto, brutto: netto * 1.19, eingNetto: ein, eingBrutto: ein * 1.19, offen: Math.round((netto - ein) * 119) / 100, status: ein >= netto ? "bezahlt" : "offen" });
+  MEM["state:rechnreg"] = { stand: "", rows: [re("R1", "2026-10-30", "4711", 9000, 9000, "Kunde Eins"), re("R2", "2026-11-30", "4711", 5000, 1000, "Kunde Eins"), re("R3", "2026-12-20", "4712", 7000, 0, "Kunde Zwei"), re("R4", "2026-12-21", "9999", 800, 800, "Fremd")] };
+  queryClient.clear(); return { wochen, werte, sd };
+}

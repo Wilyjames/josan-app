@@ -10,6 +10,7 @@
 //  Réf absente ou illisible → null → le banc dit « NON PROUVÉ » (jamais un vert).
 // ============================================================
 import { execFileSync } from "node:child_process";
+import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
 
 export const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
 export const PROD_QUELLE = "origin/reprise/plan-1217";
@@ -116,7 +117,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({

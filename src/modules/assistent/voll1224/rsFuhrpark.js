@@ -1,7 +1,7 @@
 // JOSAN HANDELN 15 (A4, 24.12.2026, N3) — Fuhrpark : reprendre un véhicule, noter une panne, remettre un véhicule en service. Appelé par handelnRessourcen.js ; les portes sont celles des écrans.
 import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
 import { txt, nein, maVon, rufNeu, RUECKNAHME, datumZahlen, tagLesen } from "../handelnBueroHilfe.js";
-import { holen, frisch, schreiben, recht, GEAENDERT, oeffnen } from "./rsLesen.js";
+import { personenImSatz } from "../handelnEmpfaenger.js"; import { holen, frisch, schreiben, recht, GEAENDERT, oeffnen } from "./rsLesen.js";
 
 export const FZ_TUER = Object.freeze({ WEG: "fahrzeugWegnehmen", PANNE: "panneEintragen", GANZ: "fahrzeugWiederDa", SPERREN: "fahrzeugSperren" });
 const repo = async () => (await import("../../fuhrpark/repository.js")).fuhrparkRepository; const logik = () => import("../../fuhrpark/logic.js");
@@ -9,6 +9,11 @@ const nameVon = (o, id) => txt((maVon(o.welt).find((m) => txt(m.id) === txt(id))
 /** Qui a le véhicule aujourd'hui : l'attribution datée, sinon la fiche. Une période fermée aujourd'hui par un retrait ne compte plus. */
 export function halter(L, q, f, heute) { const z = L.mitarbeiterFuerFahrzeugAm((q.zuordnungen || []).filter((x) => x && !(x.bis && x.beendetAm)), f.id, heute); return z && txt(z.mitarbeiterId) ? { maId: txt(z.mitarbeiterId), z } : txt(f.mitarbeiterId) ? { maId: txt(f.mitarbeiterId), z: null } : null; }
 export function autoIm(satz, l) { const f = fahrzeugeImSatz(satz, l); return f.length === 1 ? { f: f[0] } : { halt: f.length ? `Mehrere Fahrzeuge passen: ${f.slice(0, 5).map(fahrzeugWort).join(" · ")}. Nenn bitte das Kennzeichen.` : "Welches Fahrzeug? Nenn bitte das Kennzeichen oder den Namen aus der Fahrzeugliste." }; }
+/** S2 25.12 : « Sperr den Wagen von Elif » : steht kein Fahrzeug im Satz, ist es das, das diese eine Person heute hat. Wily liest es selbst nach. */
+export async function autoVon(o, q) {
+  const alle = (q.fahrzeuge || []).filter((x) => x && !x.deletedAt), a = autoIm(o.satz, alle); if (!a.halt || fahrzeugeImSatz(o.satz, alle).length) return a; const P = personenImSatz(txt(o.satz).split(/:\s/u)[0], maVon(o.welt)); if (P.mehrdeutig.length || P.personen.length !== 1) return a;
+  const L = await logik(), heute = berlinTag(o.jetzt), [p] = P.personen, l = alle.filter((f) => (halter(L, q, f, heute) || {}).maId === txt(p.maId)); return l.length === 1 ? { f: l[0] } : { halt: l.length ? `${p.name} hat heute mehrere Fahrzeuge: ${l.map(fahrzeugWort).join(" · ")}. Nenn bitte das Kennzeichen.` : `${p.name} hat heute kein Fahrzeug. Nenn bitte das Kennzeichen.` };
+}
 function kopfVon(L, o, q, f, heute) { const h = halter(L, q, f, heute); return [["Fahrzeug", fahrzeugWort(f)], ["Status", L.statusInfo(f.status).label], ["Fährt heute", h ? nameVon(o, h.maId) : "niemand"]]; }
 export const offenePannen = (q, id) => (q.ereignisse || []).filter((e) => e && !e.deletedAt && e.typ === "panne" && e.fahrzeugId === id && e.panneStatus !== "erledigt" && e.status !== "erledigt");
 const zu = (s) => ["werkstatt", "stillgelegt"].includes(s);
@@ -25,7 +30,7 @@ export async function wegnehmenLesen(o, { person }) {
 }
 
 export async function kaputtLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a; const [L, { fahrzeugFrei }] = await Promise.all([logik(), import("../../fuhrpark/planBedarf.js")]); const heute = berlinTag(o.jetzt); const text = txt(o.satz).replace(/[.!]+$/u, "");
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a; const [L, { fahrzeugFrei }] = await Promise.all([logik(), import("../../fuhrpark/planBedarf.js")]); const heute = berlinTag(o.jetzt); const text = txt(o.satz).replace(/[.!]+$/u, "");
   const frei = q.fahrzeuge.filter((x) => x && !x.deletedAt && x.id !== f.id && !zu(x.status) && !L.fahrzeugNutzungssperre(x, new Date(`${heute}T12:00:00`)) && fahrzeugFrei({ fahrzeug: x, zuordnungen: q.zuordnungen, von: heute, bis: heute }));
   const da = offenePannen(q, f.id); const zeilen = [...kopfVon(L, o, q, f, heute), ["Panne", text], ["Heute frei", frei.length ? frei.slice(0, 5).map(fahrzeugWort).join(" · ") : "kein anderes Fahrzeug"]];
   if (da.some((e) => txt(e.beschreibung) === text)) return { halt: "Diese Panne ist schon eingetragen.", zeilen };
@@ -33,7 +38,7 @@ export async function kaputtLesen(o) {
 }
 
 export async function ganzLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a; const [L, G] = await Promise.all([logik(), import("../../fuhrpark/reparaturFreigabe.js")]); const heute = berlinTag(o.jetzt), da = offenePannen(q, f.id);
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a; const [L, G] = await Promise.all([logik(), import("../../fuhrpark/reparaturFreigabe.js")]); const heute = berlinTag(o.jetzt), da = offenePannen(q, f.id);
   const zeilen = [...kopfVon(L, o, q, f, heute), ["Offene Pannen", da.length ? String(da.length) : "keine"]]; if (!da.length && !zu(f.status)) return { halt: "Dieses Fahrzeug ist in der App schon verfügbar. Es ist nichts zu ändern.", zeilen };
   const sperre = da.map((e) => G.reparaturFreigabeFehler(e, { panneStatus: "erledigt", rolle: o.kontext.drole })).find(Boolean); if (sperre) return { zeilen, offen: [`${sperre}. Danach macht Wily den Rest.`], schritt: oeffnen("fzereignis", "Die Panne öffnen; dort wird die Reparatur freigegeben") };
   const tuev = L.fahrzeugNutzungssperre({ ...f, status: "verfuegbar" }, new Date(`${heute}T12:00:00`));
@@ -43,7 +48,7 @@ export async function ganzLesen(o) {
 
 /** « Sperr den Bus 6 », « … bis Freitag », « … Bremse schleift » : das Fahrzeug steht dann auf Werkstatt oder stillgelegt, und niemand kann es bekommen. */
 export async function sperrenLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge.filter((x) => x && !x.deletedAt)); if (a.halt) return a; const { f } = a, L = await logik(), heute = berlinTag(o.jetzt), zeilen = kopfVon(L, o, q, f, heute), h = halter(L, q, f, heute);
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a, L = await logik(), heute = berlinTag(o.jetzt), zeilen = kopfVon(L, o, q, f, heute), h = halter(L, q, f, heute);
   if (zu(f.status)) return { halt: `Dieses Fahrzeug ist schon gesperrt (${L.statusInfo(f.status).label}).`, zeilen, fertig: true }; const status = /still\s?ge?leg|abgemeldet|außer\s+betrieb/iu.test(o.satz) ? "stillgelegt" : "werkstatt", b = /\bbis\s+(?:einschließlich\s+)?(?:zum\s+)?(\S+)/iu.exec(datumZahlen(o.satz)), bis = b ? tagLesen(b[1].replace(/[,!]+$/u, ""), o.jetzt) : null;
   return { zeilen: [...zeilen, ["Neuer Status", L.statusInfo(status).label], ...(bis ? [["Gesperrt bis", anzeigeTag(bis)], ["Wieder frei ab", anzeigeTag(berlinTagPlus(bis, 1))]] : [])], offen: ["Niemand kann es dann übernehmen.", ...(h ? [`${nameVon(o, h.maId)} hat es heute und braucht ein anderes.`] : []), bis ? `Von selbst geht es nicht wieder auf. Sag am ${anzeigeTag(bis)}: ${fahrzeugWort(f)} ist wieder da.` : `Zum Freigeben sag: ${fahrzeugWort(f)} ist wieder da.`],
     schritt: { porte: FZ_TUER.SPERREN, args: { fahrzeugId: f.id, alt: f.status || "verfuegbar", neu: status, ...recht(o) }, text: `${fahrzeugWort(f)} sperren` } };

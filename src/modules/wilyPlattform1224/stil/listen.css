@@ -169,6 +169,7 @@
 .wpl:not(#_) .jah .zn-liste{margin-top:1.125rem}
 .wpl:not(#_) .jah .zn-zeile{grid-template-columns:minmax(0,1fr);justify-items:start;gap:.125rem;padding:.3125rem 0 var(--jo-2)}
 .wpl:not(#_) .jah .zn-zeile>.zn-zeile-text{width:100%;min-height:var(--tap,2.75rem)}
+.wpl:not(#_) .jah .zn-zeile>.loes{justify-items:start}
 .wpl:not(#_) .jah .zn-entscheidet{max-width:none;text-align:start}
 .wpl:not(#_) .jah .zn-zeile>.loes.loes{grid-area:auto/1/auto/-1;justify-self:stretch;width:100%;max-width:none}
 .wpl:not(#_) .jah .zn-zeile>.loes>.loes-haupt{display:flex;width:100%}

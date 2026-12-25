@@ -22,7 +22,7 @@ import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt, istEntschieden, entscheidungsRec } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js"; import { lnOffenSatz } from "../lnZahlen1223.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx"; import LnLage from "./LnLage.jsx"; import { lnLageAn } from "../lnLage1223.js";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN
+import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { lnSachen } from "../zwillingLn1225.js";   // M13 (04.12) format LN
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
 const tagWort = (e) => `${e && e.d != null && DAYS_S[e.d] ? tt(DAYS_S[e.d]) : ""} ${e && e.dd instanceof Date ? dateLabel(e.dd) : ""}`.trim();
@@ -73,6 +73,7 @@ function FehlZeile({ tage, karte, titel, stand }) {
         <button key={t.key} type="button" className={"wchip" + (t.key === offen ? " on" : "")} aria-pressed={t.key === offen}
           data-key={t.key} onClick={() => setOffen(t.key === offen ? "" : t.key)}>{tagText(t)}</button>))}
       {e ? karte(e) : null}
+      {stand === "fehlt" ? <ZwillingHier ursache="ln" dinge={lnSachen(tage)} satz="Ohne Leistungsnachweis kann für diese Tage keine Rechnung raus." titel="Leistungsnachweis fehlt" ort={tage[0].title || ""} /> : null}
     </div>);
 }
 

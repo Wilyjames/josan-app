@@ -212,7 +212,9 @@ export function datumText(iso, sprache, mitWochentag = false) {
  *             quelleText, grenze}], gesten:[{…, text}] }` où `art` vaut
  *             `refus`, `praezisierung` ou `antwort`.
  */
-export function formulieren(ergebnis, sprache = "de") {
+/** MA-1 25.12 : die zweite Frage des Satzes steht als Knopf unter der ersten Antwort (zweiFragen1225.js). */
+export function formulieren(ergebnis, sprache = "de") { const r = formulierenEine(ergebnis, sprache); return ergebnis && ergebnis.zweite && r && r.art !== "praezisierung" ? { ...r, vorschlaege: [...(r.vorschlaege || []), { text: ergebnis.zweite, frage: ergebnis.zweite }] } : r; }
+function formulierenEine(ergebnis, sprache = "de") {
   const lang = SPRACHEN.includes(sprache) ? sprache : "de";
   const t = (s) => ttFor(lang, s);
   const saetze = [];

@@ -5,7 +5,8 @@
 // ============================================================
 import { ansichtenVon } from "../roles.js";
 import { dienstVon } from "./loesen/vertrag.js";
-import { dossierRein } from "./dossier1225.js";
+import { verlaufAkteur } from "../akteurKarte.js";
+import { dossierRein, empreinte } from "./dossier1225.js";
 
 export const DOSSIER_FACH = "josan-dossier-1225";
 /** Le service d'une chose → l'écran que le profil doit avoir. Un trou au planning est au planning, quel que soit celui qui décide. */
@@ -13,6 +14,10 @@ const SICHT = Object.freeze({ lohn: ["lohnmonat"], verwaltung: ["dokumente"], ei
 const ART_SICHT = Object.freeze({ niemand: ["plan"], abwesend: ["abwesenheiten"] });
 export function dossierDarf(d, wer) { const s = (d && (ART_SICHT[d.art] || SICHT[dienstVon(d.art, d.dinge)])) || null; if (!s || !wer || !wer.drole) return false; try { const m = ansichtenVon(wer.drole) || []; return s.some((v) => m.includes(v)); } catch { return false; } }
 
+/** Wer das Dossier hält : ihre Nummer, sonst ein kurzes Kennzeichen ihres Kontos (nie die Adresse selbst) ; nichts bekannt : null. */
+const personVon = (wer) => { if (wer && wer.id) return String(wer.id); let mail = wer && wer.email; if (!mail) try { mail = (verlaufAkteur() || {}).email; } catch { mail = ""; } return mail ? `k:${empreinte(String(mail).trim().toLowerCase())}` : null; };
+/** Ein anderes Profil (seine Knöpfe und Sachen sind andere), oder beide Personen bekannt und verschieden. */
+const fremd = (r, wer) => { const b = personVon(wer); return (r.drole || null) !== (wer.drole || null) || !!r.id && !!b && r.id !== b; };
 const hoerer = new Set(); let hier = null;
 const fach = () => { try { return globalThis.sessionStorage || null; } catch { return null; } };   // fermé par le navigateur : la mémoire suffit
 const melden = () => { for (const f of [...hoerer]) try { f(); } catch (e) { console.warn("[dossier]", e && e.message); } };
@@ -20,13 +25,13 @@ function roh() { const s = fach(); if (!s) return hier; try { const t = s.getIte
 
 /** Garder ce dossier (null : l'oublier). → le dossier gardé, ou null s'il n'est pas entier ou pas pour ce profil. */
 export function dossierMerken(dossier, wer) {
-  const d = dossier && dossierRein(dossier), gut = d && dossierDarf(d, wer) ? d : null, s = fach(); hier = gut ? { drole: wer.drole, id: wer.id || null, d: gut } : null;
+  const d = dossier && dossierRein(dossier), gut = d && dossierDarf(d, wer) ? d : null, s = fach(); hier = gut ? { drole: wer.drole, id: personVon(wer), d: gut } : null;
   try { if (s) { if (hier) s.setItem(DOSSIER_FACH, JSON.stringify(hier)); else s.removeItem(DOSSIER_FACH); } } catch { if (hier) hier.nurHier = true; try { s.removeItem(DOSSIER_FACH); } catch { /* rien à effacer */ } }   // plein : cette page le garde, la ville n'a pas un ancien
   melden(); return gut;
 }
-/** Le dossier en main pour cette session. Même personne avec un autre profil : seulement si ce profil a le droit. Autre personne, ou pas le droit : il est effacé. */
+/** Le dossier en main pour cette session. Autre profil, autre personne, ou plus le droit : il est effacé. */
 export function dossierLesen(wer) {
-  const r = roh(), d = r && dossierRein(r.d); if (!d) return null; if (!wer || !wer.drole) return null; if (dossierDarf(d, wer) && (r.id || null) === (wer.id || null)) return d;
+  const r = roh(), d = r && dossierRein(r.d); if (!d) return null; if (!wer || !wer.drole) return null; if (dossierDarf(d, wer) && !fremd(r, wer)) return d;
   dossierMerken(null, wer); return null;
 }
 /** Prévenu à chaque changement, ici ou dans l'autre page du même onglet (la ville). → arrêter */
