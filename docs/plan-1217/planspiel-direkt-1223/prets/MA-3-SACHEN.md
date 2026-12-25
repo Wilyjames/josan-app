@@ -472,3 +472,6 @@ Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustell
 - Accidents en fr, en, tr, pl, ro et sans réseau : 51bb32f6293 (À poser). Pas joué : application ouverte à froid sans réseau ; voix étrangère sur un vrai téléphone.
 
 **25.12., 07:55** ① fausses alarmes 112 : rendu, 60ce2878bcd. ② gestes en cinq langues : mesuré (110 phrases, environ 45 mal lues), en réparation dans maStimme/handelnSprachen.
+
+**25.12., 10:10** L'allemand seul (ordre du Chef) : ② cinq langues retiré, gardé de côté au sha b8d65a728f3. Rendu 0d645da81c1 : allemand parlé des chantiers, Mitarbeiter (maBau1225.js) et Teamleiter (teamBau1225.js), retour des heures réparé.
+Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l'app) ; « Trag 8 Stunden ein und zeig die Summe » et autres deuxièmes demandes (garde de Z0) ; « wer hat noch nicht angemeldet von meine Leute » (pas le droit) ; Teamleiter : le Bautagebuch ne s'écrit pas encore par une phrase.
