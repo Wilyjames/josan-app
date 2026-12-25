@@ -827,7 +827,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
-      "bestaetigung/AblehnungKorrigieren",
+      "bestaetigung/AblehnungKorrigieren", "bestaetigung/ErinnertStand", // 25.12 : ohne Druck auf « Alle erinnern » nichts ; peint nourri dans bestaetigung/__tests__/erinnert-stand-1225
       "antraege/StatusOffen", // MA-1 (23.12) D20 : rien tant qu'aucun « Vor Ort » / « Feierabend » n'est refusé sur ce téléphone ; peint nourri dans ma1-arbeit-1223/ma1-feierabend-netz-1223
       // 10.11.2026 · KOMM-12 ⑨ (Proprietaire : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
       // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.
