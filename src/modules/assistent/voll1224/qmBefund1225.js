@@ -1,0 +1,32 @@
+// EINEN BEFUND ANLEGEN (Z3, 25.12.2026) : « Leg einen Befund für Hanau an: Zu viele Fahrten, Fuhrpark, bis 15.01.2027, Nachweis: Fahrtenbuch ». Clé `josan:zwilling_eins_1223`, appelé par projekt.js (QM_VOR).
+// Comme le formulaire de « Rentabilität » : titre, Eigentümer, Frist, preuve ; « vorher » est le Gewinn du mois, lu par le calcul de l'écran, jamais une valeur dite. Pas mesuré se dit pas mesuré, jamais 0.
+import { txt, klein, nein, RUECKNAHME, abteilungIm, tagLesen, TAGWORT, datumZahlen } from "../handelnBueroHilfe.js"; import { DROLE_LABEL, ansichtenVon } from "../../../lib/roles.js"; import { euro } from "../../../lib/format.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { teilen, ohneEnde, enthaelt, monatDit, monatWort, lies, kurz } from "./projektHilfe.js";
+
+const L = (x) => (Array.isArray(x) ? x : []), BESITZER = ["verwaltung", "lohn", "kraftstoff", "material", "fuhrpark", "einsatzleiter", "teamleiter", "lnb", "statistiker"];   // la liste du formulaire (Wirtschaft.jsx)
+const BSP = "Zum Beispiel: Leg einen Befund für Hanau an: Zu viele Fahrten, Fuhrpark, bis 15.01.2027, Nachweis: Fahrtenbuch", BIS = new RegExp(`(?:bis|fällig)\\s+(?:zum\\s+|am\\s+)?(${TAGWORT})(?=$|[\\s,;.])`, "iu"), NACHWEIS = /[,;]?\s*nachweis\s*:?\s+(.+)$/iu;
+/** Wer die Beträge der Baustellen sieht : dieselbe Regel wie bei den Fragen (fragen-quellen/wirtschaft.js). */
+async function siehtGeld(drole) { const { betraegeSicht } = await import("../../planspiel1215/host/wirtschaftGeld1222.js"), menue = ansichtenVon(drole) || []; return betraegeSicht(drole).darf || (menue.includes("rentab") && menue.includes("statkosten")); }
+export const BEFUND_LESEN = Object.freeze({
+  bfMonat: async (monat, drole) => { const [{ zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../statistik/zeitraumLesen1224.js"), import("../../../lib/roles.js")]), r = await zeitraeumeLesen({ zeiten: [{ key: "m", art: "monat", anker: `${monat}-01` }], jePerson: siehtLohnJePerson(drole) }); return r && r.m ? r.m : null; },
+  bfOffen: async () => { const s = await lies("state:statistik_befunde", {}); return s && L(s.befunde); },
+});
+async function befundLesen(o) {
+  if (!(await siehtGeld(o.kontext.drole))) return { halt: "Die Beträge der Baustellen gehören nicht zu deinem Bereich." }; const { kopf, text: roh } = teilen(o.satz), text = datumZahlen(roh), monat = monatDit(kopf, o.jetzt) || berlinTag(o.jetzt).slice(0, 7);
+  const [m, da] = await Promise.all([o.lesen.bfMonat(monat, o.kontext.drole), o.lesen.bfOffen()]); if (!m) return { halt: "Die Zahlen der Baustellen sind nicht gelesen. Es wird nichts angelegt." }; if (!da) return { halt: "Die Befunde sind nicht gelesen. Es wird nichts angelegt." };
+  const reihen = L(m.zeilen).filter((x) => txt(x.baustelle)), ganz = reihen.filter((x) => enthaelt(kopf, x.baustelle) || (txt(x.anr) && enthaelt(kopf, x.anr))), t = ganz.length ? ganz : reihen.filter((x) => { const w = txt(x.baustelle).split(/\s+/u)[0]; return w.length >= 4 && enthaelt(kopf, w); });
+  if (t.length !== 1) return { halt: `${t.length ? "Mehrere Baustellen passen." : `Welche Baustelle? Sie muss ${monatWort(monat)} in der Rentabilität stehen.`} ${BSP}`, zeilen: [[t.length ? "Passt" : "Baustellen", kurz((t.length ? t : reihen).map((x) => txt(x.baustelle)), 6) || "keine"]] };
+  const n = NACHWEIS.exec(text), nachweis = n ? ohneEnde(n[1]) : "", ohneN = n ? text.slice(0, n.index) : text, b = BIS.exec(ohneN), frist = b ? tagLesen(b[1], o.jetzt) : null, teile = (b ? ohneN.replace(b[0], " ") : ohneN).split(/[,;]\s*/u).map(txt).filter(Boolean);
+  const i = teile.findLastIndex((x) => x.split(/\s+/u).length <= 3 && abteilungIm(x)), wer = i >= 0 ? abteilungIm(teile[i]) : null, titel = ohneEnde(teile.filter((_, j) => j !== i).join(", ")), z = t[0], vorher = z.gewinn == null ? null : z.gewinn;
+  const zeilen = [["Baustelle", txt(z.baustelle)], ["Monat", monatWort(monat)], ["Ergebnis vorher", vorher == null ? "nicht gemessen" : euro(vorher)], ["Befund", titel || "fehlt"], ["Bekommt", wer ? DROLE_LABEL[wer] || wer : "fehlt"], ["Bis", frist ? anzeigeTag(frist) : "fehlt"], ["Nachweis", nachweis || "fehlt"]];
+  if (wer && !BESITZER.includes(wer)) return { halt: `Ein Befund geht an eine Abteilung, die ihn lösen kann. ${BSP}`, zeilen }; if (!titel || !wer || !frist || !nachweis) return { halt: `Wily braucht den Befund, die Abteilung, die Frist und woran man sieht, dass es behoben ist. ${BSP}`, zeilen }; if (frist < berlinTag(o.jetzt)) return { halt: "Dieser Tag ist schon vorbei.", zeilen };
+  if (da.some((x) => x && x.status === "offen" && klein(x.baustelle) === klein(z.baustelle) && klein(x.titel) === klein(titel) && x.besitzerRolle === wer)) return { halt: "Dieser Befund ist schon offen.", zeilen };
+  return { zeilen, ...(vorher == null ? { offen: ["Das Ergebnis dieses Monats ist nicht vollständig gemessen. Ohne diese Zahl lässt sich später nicht zeigen, was die Korrektur gebracht hat."] } : {}), schritt: { porte: "befundAnlegen", args: { baustelle: txt(z.baustelle), titel, besitzerRolle: wer, frist, nachweis, monat, vorherWert: vorher }, text: "Den Befund anlegen" } };
+}
+const FRAGE = /\?$|^(?:wer|was|wie|wo|wann|welche\w*|warum|gibt|ist|sind|hat|haben|zeig\w*)\b/iu, RE = /^(?:bitte\s+)?(?:leg|erstell|erfass|trag|mach)\p{L}*\s+(?:einen\s+|ein\s+)?(?:neuen\s+)?befund(?!\p{L})/iu;
+export const BEFUND_GESTEN = Object.freeze([{ id: "befund-neu", titel: "Befund anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["defizit"], recht: ["kosten"], re: { test: (s) => !FRAGE.test(txt(s)) && RE.test(s) }, lesen: befundLesen }]);
+const B = async () => (await import("../../statistik/befunde.js")).befundRepository, sicher = (f) => async (a = {}) => { try { return await f(a); } catch (e) { return nein("nein", txt(e && e.message) || "Die App hat das nicht angenommen."); } };
+export const befundTueren = () => ({
+  befundAnlegen: sicher(async ({ von, ...a }) => { const r = await B(), vor = new Set(L(await r.liste()).map((x) => x.id)), b = await r.befundAnlegen({ ...a, ausVergleich: false, belege: [], betrag: null }, von); return { ok: true, id: b.id, neu: !vor.has(b.id) }; }),
+  befundAnlegenWeg: sicher(async ({ ergebnis, von }) => { if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Befund war schon da."); await (await B()).befundZuruecknehmen({ id: ergebnis.id, grund: RUECKNAHME, akteur: von }); return { ok: true }; }),
+});
