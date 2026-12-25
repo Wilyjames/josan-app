@@ -96,7 +96,7 @@ function ZielWahl({ k, hand = {}, setZiel, heute, adresse = null }) {
 const STAND_WORT = { macht: "wird gemacht", teil: "zum Teil", offen: "bleibt offen", nichts: "nichts zu tun", fertig: "gemacht" };
 function NachJa({ schritte, titel }) {
   return <div className="zp-nachja" data-nach-ja=""><p className="zp-nachja-titel">{tt(titel)}</p>
-    <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
+    <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(s.wort || STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
 }
 /** « Was fehlt in den nächsten 7 Tagen » : un bouton par chantier ; un appui, et les trois plans se calculent pour ces places-là. */
 const OFFEN_OBEN = 6;
@@ -235,7 +235,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
       <div className="v2e-karte" aria-busy={!r || !r.fertig}>
         <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
         {getan && getan.status === "eingetragen" ? null : offenWahlTeil}
-        <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
+        <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{[k.woche.text.split(" (")[1].replace(")", ""), k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", "), k.schicht.text].filter(Boolean).join(" · ")}</span> : null}</div>
         <div className="zp-mitte" ref={mitte} style={hoch && !getan && (!r || (r.gelesen && !r.fertig)) ? { minHeight: hoch } : undefined}>
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">
