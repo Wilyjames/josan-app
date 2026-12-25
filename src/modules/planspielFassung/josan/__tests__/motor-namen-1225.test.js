@@ -22,6 +22,11 @@ describe("la phrase", () => {
     for (const [s, nr] of [["Öffne die Ansicht Ziel", 0], ["Öffne Machbar im Zwilling", 1], ["Öffne den Motor Folgen", 2], ["Zeig mir den besten Plan im Zwilling", 3], ["Öffne Belastung in der Stadt", 4], ["Öffne die Ansicht Was kommt", 5], ["Öffne Kosten im Zwilling", 6], ["Öffne Gelernt im Zwilling", 7], ["Öffne den Autopiloten", 8]]) expect(motorFrage(s), s).toMatchObject({ nr, art: "auf" });
     for (const s of ["Öffne die Kosten", "Zeig mir den besten Plan", "Was kommt?", "Was ist das Ziel?", "Was sind die Folgen?", "Öffne das Ziel", "Was brennt?"]) expect(motorFrage(s), s).toBeNull();
   });
+  it("les mots courts de la barre (25.12.) : avec « öffne », « zeig », « Ansicht » ou « im Zwilling » ; sinon un mot de tous les jours", () => {
+    for (const [w, nr] of [["Woche", 0], ["Prüfung", 1], ["Wirkung", 2], ["Bestplan", 3], ["Reserve", 4], ["Fristen", 5], ["Mehrkosten", 6], ["Erfahrung", 7], ["Autopilot", 8]]) for (const s of [`Öffne ${w}`, `Öffne die Ansicht ${w}`, `Zeig mir ${w} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
+    expect(motorFrage("Zeig mir die Fristen")).toEqual({ nr: 5, art: "auf" });
+    for (const s of ["Zeig mir die Woche", "Welche Fristen laufen?", "Wann ist die Prüfung?", "Reserve", "Wer hat Erfahrung?", "Zeig mir die Woche 52", "Öffne die Prüfung von Bus 5"]) expect(motorFrage(s), s).toBeNull();
+  });
   it("Mehrkosten d'un projet : une question d'argent, jamais la vue", () => {
     for (const s of ["Wie hoch sind die Mehrkosten von Projekt Übung?", "Zeig mir die Mehrkosten von Projekt Übung", "Öffne die Mehrkosten von Baustelle Übung", "Mehrkosten Projekt Übung", "Was sind die Mehrkosten?", "Zeig mir die Mehrkosten", "Mehrkosten", "Mehrkosten eintragen"]) expect(motorFrage(s), s).toBeNull();
   });
