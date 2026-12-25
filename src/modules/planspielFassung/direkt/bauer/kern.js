@@ -7,7 +7,7 @@
 import { kernWelt, scheinZeiten } from '../kern/welt.js'
 import { kernSchalter } from '../kern/schalter.js'
 import { kernFaelle, faelleKurz, faelleDanach, ohneSchichten } from '../kern/faelle.js'
-import { filmFakten, filmGesten, filmMeldungen, filmVorgaenge, kleinName } from '../kern/film.js'
+import { filmFakten, filmGesten, filmMeldungen, filmTeam, filmVorgaenge, kleinName } from '../kern/film.js'
 import { magasin } from '../schluessel.js'
 import { maStatus, teamLesen } from '../maStatus.js'
 
@@ -72,6 +72,12 @@ async function vorgaengeBauen(K, st, zeit, stand, o, einsaetze) {
       minutenVon: o.minutenVon, nameVon: (a, s) => FO.schrittName(a, s) || FO.ablaufName(a) })
   } catch (e) { console.error('[planspiel-fassung] Film, Vorgänge', e); return { vorgaenge: [], nichtGelesen: ['Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
 }
+/** Team im Zwilling : ist der Schalter aus, wird nichts gefragt und nichts gesagt. */
+async function teamBauen(K, zeit, o) {
+  if (!(await import('../../team/schalter.js')).teamStadtAn()) return { vorgaenge: [], nichtGelesen: [] }
+  const r = await teamLesen(K, 'zwilling_team_zeichen_lesen')
+  return filmTeam(r.error ? null : r.data, { person: o.person, minutenVon: o.minutenVon, von: zeit.berlinMinuten(o.tage[0], '00:00'), bis: zeit.berlinMinuten(zeit.plusTage(o.tage[1], 1), '00:00'), jetzt: K.jetzt / 60000 })
+}
 const GESTEN_NAMEN = ['Schutzkleidung', 'Gruppe der Disposition', 'Nachrichten an alle']
 async function filmBauen(K, st, zeit, stand) {
   try {
@@ -84,8 +90,8 @@ async function filmBauen(K, st, zeit, stand) {
       minuten: zeit.berlinMinuten, plusTage: zeit.plusTage, tage: [zeit.plusTage(K.montag, -1), zeit.plusTage(K.montag, 13)],
       einsaetze: (w) => L(W.weekEinsaetze(w)).map((e) => ({ e, datum: D.berlinTag(D.dayDate(w.monday, e.tag)) })),
       minutenVon: (t) => (t == null || t === '' ? null : (typeof t === 'number' ? t : Date.parse(t)) / 60000), gehoert: (z, e) => A.istGehoertZu(z, e) }
-    const F1 = filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, o), [V1, G1, meldungen] = await Promise.all([vorgaengeBauen(K, st, zeit, stand, o, o.einsaetze), gestenBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Gesten', e); return { gesten: [], nichtGelesen: GESTEN_NAMEN } }), meldungenBauen(K, st, stand, o).catch((e) => { console.error('[planspiel-fassung] Film, Meldungen', e); return null })])
-    return { ...F1, meldungen, vorgaenge: V1.vorgaenge, gesten: G1.gesten, nichtGelesen: [...F1.nichtGelesen, ...(meldungen ? [] : ['Meldungen vor Ort']), ...V1.nichtGelesen, ...G1.nichtGelesen] }
+    const F1 = filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, o), [V1, G1, meldungen, T1] = await Promise.all([vorgaengeBauen(K, st, zeit, stand, o, o.einsaetze), gestenBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Gesten', e); return { gesten: [], nichtGelesen: GESTEN_NAMEN } }), meldungenBauen(K, st, stand, o).catch((e) => { console.error('[planspiel-fassung] Film, Meldungen', e); return null }), teamBauen(K, zeit, o).catch((e) => { console.error('[planspiel-fassung] Film, Team', e); return filmTeam(null) })])
+    return { ...F1, meldungen, vorgaenge: [...V1.vorgaenge, ...T1.vorgaenge], gesten: G1.gesten, nichtGelesen: [...F1.nichtGelesen, ...(meldungen ? [] : ['Meldungen vor Ort']), ...V1.nichtGelesen, ...T1.nichtGelesen, ...G1.nichtGelesen] }
   } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], meldungen: null, vorgaenge: [], gesten: [], nichtGelesen: [...GESTEN_NAMEN, 'Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten', 'Meldungen vor Ort', 'Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
 }
 
