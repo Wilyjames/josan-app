@@ -35,10 +35,14 @@ unterwegs|wetter morgen testdorf
 pro-f13|sperrzeiten testdorf
 unterwegs|route nach testdorf
 g:nk-wirksam|wirksamkeit der maßnahme testdorf ok
-g:lektion|lektion: baken früher bestellen
+unterwegs|lektion: baken früher bestellen
 g:aufgabe|material für testdorf: 5 baken 2 lampen
 g:aufgabe|baken von testdorf zurück ins lager
 g:uk_buchen|unterkunft für 3 in testdorf ab montag
 g:bericht|bericht der woche schicken
 g:urlaub_entscheiden|urlaub von linus geht nicht, zu wenig leute
 g:lnbereit|ln für testdorf fertig machen
+g:lektion|Schreib eine Lektion für Testdorf BÜ: Baken früher bestellen
+g:team|Gib dem Team in Testdorf BÜ Bescheid: Bitte Helme bestellen
+g:ziel|Setz das Wochenziel: Baken bestellen
+nachricht-senden|Schick Linus eine Nachricht: Bitte 5 Helme bestellen
