@@ -19,6 +19,7 @@ import { materialPruefen } from "../../../../v2/ressourcen/material.js";
 import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
 import { gesamtPruefen } from "../../../../v2/szenario/gesamt.js";
 import { ueberlappt, istSegment, stundenText, tagVon, berlinTeile, isoWoche, ohne, tageZwischen } from "../../../../v2/kern/zeit.js";
+import { zuNah } from "../../../../v2/kern/ruhe1225.js";
 import { besteK, verbinden, V, NULL_V, vergleich } from "./suche.js";
 import { stoerungLesen, stoerungAnwenden, optionAnwenden, faelltAus, liste, txt, gleich, netto, verlustBei, verlassen } from "./weltStoerung.js";
 import { KRITERIEN } from "./_vertrag.js";
@@ -102,7 +103,7 @@ function gleichzeitigVon(ruhe) {
     return out.filter((g) => g.length > 1);
   };
 }
-const stoeren = (a, b, ruhe) => ueberlappt(a, b) || (a.von <= b.von ? b.von - a.bis : a.von - b.bis) < ruhe;
+const stoeren = zuNah;
 
 export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const regeln = { ...REGELN, ...(opt.regeln || {}) };

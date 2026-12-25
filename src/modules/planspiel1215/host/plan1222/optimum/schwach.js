@@ -40,7 +40,7 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
     ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, von: abF(id), bis }] } })),
     ...liste(welt.betten && welt.betten.unterkuenfte).filter((u) => u && liste(u.belegungen).some((b) => b && team.has(txt(b.maId)))).map((u) => u.id).sort(cmp).map((id) => ({ art: "haus", id, stoerung: { ohneHaeuser: [id] } })),
   ];
-  const punkte = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
+  const punkte = [], jeOrt = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
   const von = Math.min(max, proben.length);
   for (const x of proben.slice(0, max)) {
     const K = besteKombination(welt, x.stoerung, { ...P, umfang: "betroffen", anzahl: 1 });
@@ -50,27 +50,29 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
     const neu = K.betroffen.filter((b) => da.has(b.engagementId) && !schonOffen.has(b.engagementId));
     if (neu.length) {
       const o = K.optionen[0], wahl = new Map(o ? o.wahl.map((w) => [w.engagementId, w]) : []);
-      let verloren = 0, bedingt = 0; const weg = [];
+      let verloren = 0, bedingt = 0; const weg = [], jeBau = new Map();
       for (const b of neu) {
         const w = wahl.get(b.engagementId), ok = w && w.zustand !== "nicht_moeglich";
         const v = ok ? verlustBei(w.segment, w.beginn - w.segment.von) * (b.minuten / netto(b.segment)) : x.art === "haus" ? 0 : b.minuten;
-        verloren += v; if (v) weg.push(b);
+        verloren += v; if (v) { weg.push(b); const ort = txt(b.baustelle); if (ort) jeBau.set(ort, (jeBau.get(ort) || 0) + v); }
         if ((ok && w.zustand !== "bereit") || (!ok && x.art === "haus")) bedingt += b.minuten - v;   // une maison perdue : un lit à chercher, pas une Schicht perdue
       }
       const minutenBetroffen = neu.reduce((n, b) => n + b.minuten, 0), knapp = !verloren && bedingt === minutenBetroffen;
       if (verloren || knapp) {
         const g = (verloren ? weg : neu).map((b) => K.offen.find((y) => y.engagementId === b.engagementId)).filter(Boolean).flatMap((y) => y.gruende.map((z) => z.text));
         const n = verloren ? weg.length : neu.length, xs = verloren ? weg : neu;
-        punkte.push({ art: x.art, id: x.id, schichten: n, minutenBetroffen, minutenVerloren: verloren, minutenBedingt: bedingt, einzelpunkt: verloren > 0, knapp,
+        jeOrt.push(jeBau); punkte.push({ art: x.art, id: x.id, schichten: n, minutenBetroffen, minutenVerloren: verloren, minutenBedingt: bedingt, einzelpunkt: verloren > 0, knapp,
           baustellen: [...new Set(xs.map((b) => txt(b.baustelle)).filter(Boolean))].sort(cmp), engagementIds: xs.map((b) => b.engagementId), funktionen: [...new Set(xs.flatMap((b) => b.offen.map((y) => y.funktion)))].sort(cmp),
           grund: g[0] || null, text: `${WORT[x.art]}, ${verloren ? `gehen ${stundenText(verloren)} in ${n} ${n === 1 ? "Schicht" : "Schichten"} verloren` : `${n === 1 ? "ist 1 Schicht" : `sind ${n} Schichten`} nur mit offener Bestätigung zu halten`}.` });
       }
     }
     yield { fertig, von };
   }
+  // chaque chantier : ses heures à lui (la pire panne), pas la perte entière d'une personne qui manque aussi ailleurs
+  const ortVon = new Map(punkte.map((p, i) => [p, jeOrt[i]]));
   punkte.sort((a, b) => b.minutenVerloren - a.minutenVerloren || b.minutenBedingt - a.minutenBedingt || cmp(a.art, b.art) || cmp(a.id, b.id));
   const je = new Map();
-  for (const p of punkte) if (p.einzelpunkt) for (const b of p.baustellen) { const y = je.get(b) || { baustelle: b, punkte: 0, minuten: 0 }; y.punkte += 1; y.minuten = Math.max(y.minuten, p.minutenVerloren); je.set(b, y); }
+  for (const p of punkte) if (p.einzelpunkt) for (const b of p.baustellen) { const y = je.get(b) || { baustelle: b, punkte: 0, minuten: 0 }; y.punkte += 1; y.minuten = Math.max(y.minuten, ortVon.get(p).get(b) || 0); je.set(b, y); }
   const einzel = punkte.filter((p) => p.einzelpunkt).length;
   return { schreibt: false, geprueft: fertig, vollstaendig, nichtGelesen: [...nichtGelesen].sort(), punkte, baustellen: [...je.values()].sort((a, b) => b.minuten - a.minuten || cmp(a.baustelle, b.baustelle)),
     satz: !fertig ? "Niemand ist in diesem Zeitraum eingeteilt: nichts zu prüfen." : einzel ? `${einzel} von ${fertig} geprüften Ausfällen kosten Stunden, auch mit dem besten Ersatz.` : `Keiner der ${fertig} geprüften Ausfälle kostet Stunden: für jeden gibt es eine Lösung.` };

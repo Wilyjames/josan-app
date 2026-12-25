@@ -38,6 +38,7 @@
 //   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText } from "../kern/zeit.js"; import { ZUSTAENDE } from "../kern/vertrag.js"; import { verdikt, datenFehlen } from "../kern/verdikt.js";
+import { geteilterTag } from "../kern/ruhe1225.js";
 import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
 import { suchenSchnell } from "./suchenSchnell.js";   // C2-PERF (16.4) : même parcours, coût par nœud réduit — seulement `schnell` (clé concept:v2_perf_1219)
 
@@ -111,7 +112,7 @@ const vergleiche = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 /** Deux segments demandent-ils la même personne ? Chevauchement, ou repos plus court que la règle. */
 function konflikt(a, b, ruhe) {
   if (ueberlappt(a, b)) return GRUND.ANDERWEITIG_EINGEPLANT;
-  if (abstand(a, b) < ruhe) return GRUND.RUHE;
+  if (abstand(a, b) < ruhe && !geteilterTag(a, b)) return GRUND.RUHE;   // une journée coupée n'est pas un repos manqué
   return null;
 }
 

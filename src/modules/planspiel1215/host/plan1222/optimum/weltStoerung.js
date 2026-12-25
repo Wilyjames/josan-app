@@ -3,7 +3,7 @@
 //  Le monde reçu n'est jamais modifié. Contrat : _vertrag.js.
 // ============================================================
 import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
-import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js";
+import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js"; import { zuNah } from "../../../../v2/kern/ruhe1225.js";
 
 export const liste = (x) => (Array.isArray(x) ? x : []);
 export const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -93,7 +93,7 @@ export function stoerungAnwenden(welt, stoerung) {
 const ruheVon = (w) => { const r = Number(w && w.personal && w.personal.regeln && w.personal.regeln.ruheMinuten); return Number.isFinite(r) && r >= 0 ? r : 660; };
 /** Cette place du plan est-elle quittée par l'option ? (la personne prend ailleurs une place qui la touche, repos compris) */
 export const verlassen = (z, wahl, ruhe) => !!z && istSegment(z.segment) && [...wahl.values()].some((x) => x.engagementId !== z.engagementId
-  && x.segment.von < z.segment.bis + ruhe && z.segment.von < x.segment.bis + ruhe && x.besetzung.some((b) => b.neu && b.personId === z.ressourceId));
+  && zuNah(x.segment, z.segment, ruhe) && x.besetzung.some((b) => b.neu && b.personId === z.ressourceId));
 
 /** Une option jouée sur la copie : → un nouveau monde, prêt pour gesamtPruefen. Rien n'est écrit. */
 export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "unbekannt" } = {}) {
