@@ -988,7 +988,7 @@ const _rueckRepositoryRoh = {
    *  recréé — et une entrée déjà repassée pendeln ne redéclenche pas (seul le
    *  vert bascule). N'écrit RIEN sans conflit neuf (pas de boucle de rendu).
    *    istAbwesend(name, maId, isoTag) → raison | falsy · maId(name) → id */
-  /* Z4 25.12. (ordre du Chef : le plan ne change jamais tout seul), clé planung:nur_einsatzleitung_1225 : sans `nur` (l'écran qui s'ouvre), rien ne s'écrit ; lib/vernetzung/wirkung/abwesendMitJa1225.js en fait un ordre, son Ja passe `nur`. `nurLesen` : les conflits, sans écrire. */ async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date(), nur = null, nurLesen = false }) {
+  async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date(), nur = null, nurLesen = false }) {   /* Z4 25.12. (ordre du Chef : le plan ne change jamais tout seul), clé planung:nur_einsatzleitung_1225 : sans `nur` (l'écran qui s'ouvre), rien ne s'écrit ; lib/vernetzung/wirkung/abwesendMitJa1225.js en fait un ordre, son Ja passe `nur`. `nurLesen` : les conflits, sans écrire. */
     if (!week || !week.tag || typeof istAbwesend !== "function")
       return { faelle: [], notifs: [], ...(nurLesen ? { konflikte: [] } : {}) };
     if (!nur && !nurLesen && nurVorschlagAn()) return { faelle: [], notifs: [] };

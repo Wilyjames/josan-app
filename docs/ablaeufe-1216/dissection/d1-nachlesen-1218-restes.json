@@ -441,6 +441,16 @@
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : A6 (25.12) : ab sechs Konflikten und mit der Regel « folgenVorGeste » wird aus der langen Liste eine Zeile je Person und Grund ; aufgeklappt stehen alle Tage. Darunter bleibt die alte Liste, gleiche Sätze (grundText). Nur Anzeige, kein Schreiben."
     ]
    ]
+  },
+  "src/modules/dispoteam/komm/KommTeam.jsx": {
+   "lignes": 1283,
+   "tranches": [
+    [
+     1271,
+     1283,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : HOTFIX 25.12 (Chef) : ein Foto oder Dokument geht jetzt auch in « Ganzes Team », « Alle Mitarbeiter » und jede Gruppe ; Nachricht und Datei in einem Aufruf (chat/teamAnhang1225.js), die Kennung hängt auch an der Datei, der Anhang steht in der Blase. Ohne Datei : der Weg von gestern."
+    ]
+   ]
   }
  }
 }

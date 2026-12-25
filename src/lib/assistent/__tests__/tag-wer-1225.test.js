@@ -1,0 +1,13 @@
+// S2 25.12.2026 : eine Frage nach einem Tag, mit Gerede drumherum, bekommt immer : wer, wo, wann (Z0, 80 Fragen der Leitung : 7 von 16 trafen).
+import { it, expect } from "vitest";
+import { tagWer, ohneGerede, tagAusgesprochen } from "../tagesFrage1225.js"; import { zweiFragen } from "../zweiFragen1225.js"; import { ortKlar } from "../../../modules/assistent/voll1224/werteKlar1225.js";
+const J = new Date("2026-12-25T18:00:00+01:00");
+it("der Tag wird gefunden, egal wie gesprochen wird", () => {
+  for (const [s, zeit] of [["wer muss übermorgen raus", "übermorgen"], ["was war letzten freitag alles los", "letzten freitag"], ["ist da morgen jemand auf der baustelle", "morgen"], ["müssen am samstag welche ran", "am samstag"], ["arbeiten wir am 6. januar", "am 06.01.2027"], ["sag mal wily wer arbeitet eigentlich am siebenundzwanzigsten", "am 27.12.2026"], ["also ich wollte wissen äh am ersten januar das ist ja feiertag haben wir da trotzdem jemand auf der baustelle oder ist da alles zu", "am 01.01.2027"]]) expect([s, (tagWer(s, J) || {}).zeit]).toEqual([s, zeit]);
+  expect(tagWer("ist am silvester nachts irgendwo schicht", J)).toMatchObject({ zeit: "am 31.12.2026", nacht: true });
+});
+it("eine andere Frage oder ein Auftrag bleibt, was er ist", () => { for (const s of ["wer kann am montag arbeiten", "wer hat am montag frei", "wer fährt morgen", "wer fehlt am montag", "plane Enno am montag ein", "was war gestern los", "ist Enno morgen auf der baustelle", "wer arbeitet nächste woche", "wann geht es morgen los"]) expect([s, tagWer(s, J)]).toEqual([s, null]); });
+it("Laute und Anrede fallen weg, der Satz bleibt", () => { expect(ohneGerede("äh sag mal wily wie viele leute haben wir")).toBe("wie viele leute haben wir"); expect(ohneGerede("Trag Enno Urlaub ein")).toBe("Trag Enno Urlaub ein"); expect(ohneGerede("ja")).toBe("ja"); });
+it("der ausgesprochene Tag wird ein Datum", () => { expect(tagAusgesprochen("ist am neunundzwanzigsten einer doppelt drin", J)).toBe("ist am 29.12.2026 einer doppelt drin"); expect(tagAusgesprochen("was machen wir am ersten", J)).toBe("was machen wir am ersten"); });
+it("« ist krank und hat noch keinen Schein » ist eine Frage", () => { expect(zweiFragen("wer ist zur zeit krank und hat noch keinen gelben schein gebracht")).toBeNull(); expect(zweiFragen("wer ist heute krank und welche rechnungen sind offen")).toHaveLength(2); });
+it("das Diktat trennt keine Baustelle mehr", () => { const w = { data: { weeks: [{ monday: "2026-12-21", tag: "W", blocks: [{ titles: Array(7).fill("Probeheim Strecke") }] }] } }; expect(ortKlar("die probe heim strecke wie viele stunden", w)).toMatch(/Probeheim Strecke|Probeheim strecke/u); });

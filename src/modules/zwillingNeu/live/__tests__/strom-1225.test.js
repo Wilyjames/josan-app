@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { buendeln, dazu, metadaten, ORT, passt, sicht, wahlen, zeileVon } from "../strom.js";
 import { DOMAENE_LABEL } from "../../../verlauf/bereiche.js"; import { ansichtenVon } from "../../../../lib/roles.js"; import { HAUS } from "../../../../components/loesen/ImZwilling.jsx";
 const T = vi.hoisted(() => ({ zeilen: [], fragen: [] })); vi.mock("../../../../lib/verlaufTabelle.js", async (o) => ({ ...(await o()), tabelleLesen: async (a) => { T.fragen.push(a); return { eintraege: T.zeilen, abgeschnitten: false }; } }));
-import { BEREICHE, EIGENE, enger, rechtVon, VERLAUF } from "../quelle.js"; import { klingel } from "../klingel.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";
+import { BEREICHE, EIGENE, enger, rechtVon, VERLAUF } from "../quelle.js"; import { klingel } from "../klingel.js"; import { setVerlaufAkteur } from "../../../../lib/verlauf.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";
 const e = (id, uhr, x = {}) => ({ id, ts: `2026-12-25T${uhr}:00.000Z`, domaene: "plan", aktion: "uhrzeit_geaendert", akteur: "Ada Beispiel", rolle: "einsatzleiter", ref: null, details: null, ...x }), z = (...a) => zeileVon(e(...a));
 describe("Live · der Strom", () => {
   it("eine Zeile sagt wann, wer, wo, was, vorher und nachher, und was sie auslöst ; ihre Metadaten fehlen nicht", () => {
@@ -37,6 +37,7 @@ describe("Live · der Strom", () => {
     const l = (await VERLAUF.lesen({ von: "x", profil: "verwaltung" })).eintraege, ids = l.map((x) => x.id); expect(ids).toEqual(expect.arrayContaining(["v", "g"])); expect(ids).not.toContain("s"); expect(ids.includes("l")).toBe(rechtVon("verwaltung").includes("lohn")); expect(l.find((x) => x.id === "g").nachher).not.toMatch(/3500/);
     const f = [e("f", "10:00", { domaene: "fuhrpark" }), e("a", "10:01", { domaene: "antraege", details: { typ: "krank" } }), e("ich", "10:02", { domaene: "lohn", akteur: "Ich Selbst" }), e("w", "10:03", { domaene: "lohn" }), e("k", "10:04", { domaene: "plan", nachher: "krank" })];
     expect(enger(f, ["fuhrpark", "antraege", "plan"], { ich: "Ich Selbst" }).map((x) => x.id)).toEqual(["f", "ich", "k"]); expect(enger(f, ["antraege"], { gesundheit: true }).map((x) => x.id)).toEqual(["a"]); expect(enger(f, []).length).toBe(0);
+    setVerlaufAkteur({ name: "Ich Selbst", rolle: "Fuhrpark", drole: "fuhrpark" }); T.zeilen = [e("ich", "10:00", { domaene: "lohn", akteur: "Ich Selbst" }), e("w", "10:01", { domaene: "lohn" })]; expect((await VERLAUF.lesen({ von: "x", profil: "fuhrpark" })).eintraege.map((x) => x.id)).toEqual(["ich"]); setVerlaufAkteur(null);
     T.fragen = []; expect((await VERLAUF.lesen({ von: "x", profil: null })).eintraege).toEqual([]); expect(T.fragen).toEqual([]);
   });
 });

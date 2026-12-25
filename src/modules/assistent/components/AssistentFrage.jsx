@@ -417,7 +417,7 @@ export default function AssistentFrage({
   useEffect(() => {
     if (!drBeginnt) return undefined; let lebt = true, uhr = 0; const los = (rest) => import("../wilyBeginnt1225.js").then((m) => m.beginnt(drBeginnt, { jetzt: jetzt || new Date() })).then((b) => { if (!lebt) return; if (b && b.warten) { if (rest.length) uhr = setTimeout(() => los(rest.slice(1)), rest[0]); return; }
       if (b && b.f) setFaden((l) => (l.some((x) => !x.briefing || x.beginnt) ? l : [{ id: "b0", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, beginnt: true }, ...l.filter((x) => x.oeffnung)])); }, () => {});
-    los([1500, 3000, 5000, 10000]); return () => { lebt = false; clearTimeout(uhr); };
+    los([1500, 3000, 5000, 10000, 20000, 40000]); return () => { lebt = false; clearTimeout(uhr); };
   }, [drBeginnt]);   // eslint-disable-line react-hooks/exhaustive-deps
   // S1 25.12 (josan:wily_denkt_weiter_1225) : was die Person gleich gefragt hätte (läuft ab, neu seit gestern, von selbst gelaufen), einmal, nach der Öffnung und solange niemand etwas gefragt hat.
   const drOeffnung = viel && !maModus && kontext && kontext.drole && sprache === "de" && fragen.an() && denktAn() && !faden.some((x) => !x.briefing || x.oeffnung) ? kontext.drole : null;

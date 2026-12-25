@@ -182,7 +182,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/soll.js:162",
+    "src/modules/planspiel1215/gesten/soll.js:161",
     "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
