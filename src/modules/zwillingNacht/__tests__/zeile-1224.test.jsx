@@ -55,7 +55,7 @@ describe("was die Zeile sagt", () => {
   it("nicht gelesen: keine Zeile", () => { expect(probeSicht({ gelesen: false })).toBe(null); expect(probeSicht(null)).toBe(null); });
   it("das Bild: zu eine Zeile mit „Ansehen“, offen die Liste", () => {
     const zu = renderToStaticMarkup(<ErsatzplaeneBild sicht={sicht()} um={Date.UTC(2026, 11, 22, 5, 12)} jetzt={Date.UTC(2026, 11, 22, 7, 0)} onAuf={() => {}} />);
-    expect(zu).toContain("Für morgen liegen 3 Ersatzpläne bereit."); expect(zu).toContain("Gerechnet heute um 06:12 Uhr."); expect(zu).toContain("Ansehen");
+    expect(zu).toContain("Für morgen liegen 3 Ersatzpläne bereit."); expect(zu).toContain("Gerechnet heute um 06:12 Uhr."); expect(zu).toContain(">Ersatzpläne ansehen<");
     expect(zu).not.toContain("<ul");
     const auf = renderToStaticMarkup(<ErsatzplaeneBild sicht={sicht()} auf onAuf={() => {}} />);
     expect(auf).toContain("Fällt aus: Person p3"); expect(auf).toContain("Schließen"); expect((auf.match(/<li /g) || []).length).toBe(4);
@@ -65,7 +65,7 @@ describe("was die Zeile sagt", () => {
     const merk = merkAus(probe(), Date.UTC(2026, 11, 21, 21, 40));
     const html = renderToStaticMarkup(<ErsatzplaeneBild sicht={null} merk={merk} jetzt={Date.UTC(2026, 11, 22, 5, 0)} />);
     expect(html).toContain("Für morgen liegen 3 Ersatzpläne bereit."); expect(html).toContain("Gerechnet gestern um 22:40 Uhr. Wird gerade neu gerechnet.");
-    expect(html).not.toContain("Ansehen");
+    expect(html).not.toContain("ansehen<");
   });
 });
 
