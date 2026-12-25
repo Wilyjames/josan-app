@@ -235,6 +235,9 @@ export const GEWOLLT = Object.freeze({
   ],
   // A3 lots 2 et 4 (7bbb85cc5de, 0e2e1334ea1) : motifs réservés, heure des check-ins
   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": [
+    // A6 25.12 : sous la question, ce que le Vorschuss fait à la paie ; la fonction entière
+    [["}", "/** 25.12.2026 (A6) : unter der Rückfrage steht, was der Vorschuss mit der Auszahlung macht ; nur wer den Betrag sieht. */", "function vorschussFolge(text, { status, a, wer, drole }) {", "  if (status !== \"genehmigt\" || a.typ !== \"vorschuss\" || !(+a.betrag > 0) || !vorschussBetragSichtbar(drole)) return text;", "  return <>{text}<FolgenLohnTor geste=\"auszahlung\" drole={drole} daten={{ maId: a.mitarbeiterId || \"\", name: wer, betrag: +a.betrag, monat: abzugFaelligkeit(new Date().toISOString()) || \"\" }} /></>;", "}"],
+      ["}"]],
     // une durée se dit en mots (« 45 Minuten »), plus « +45′ »
     [["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo, dauerWort,"],
       ["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,"]],

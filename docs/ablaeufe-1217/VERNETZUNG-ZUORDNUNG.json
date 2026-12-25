@@ -10438,7 +10438,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10450,7 +10450,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10462,7 +10462,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.1",
    "gruppe": "D4.chat.alleKanal"
@@ -10474,7 +10474,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.alleKanal"
@@ -10582,7 +10582,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10594,7 +10594,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10606,7 +10606,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10618,7 +10618,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10630,7 +10630,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10642,7 +10642,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10654,7 +10654,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10666,7 +10666,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10678,7 +10678,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10690,7 +10690,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10702,7 +10702,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10714,7 +10714,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.gruppeUnterweisung"
@@ -10726,7 +10726,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeBestaetigung"
@@ -10738,7 +10738,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeBestaetigung"
@@ -10750,7 +10750,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V6.komm.2",
    "gruppe": "D4.chat.gruppeBestaetigung"
@@ -10762,7 +10762,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "domaene": "komm",
    "lot": "V12",
    "gruppe": "D4.chat.gruppeBestaetigung"
@@ -35808,7 +35808,7 @@
   {
    "ablauf": "D4.chat.gruppeBestaetigung",
    "nr": 1,
-   "text": "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)",
+   "text": "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:218) ; QM/audit lisent les Nachweise (hors lot)",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "komm",
