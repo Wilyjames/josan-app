@@ -29,7 +29,7 @@ export const ORDRE_REFUS = Object.freeze({
   schon: R("schon", "Das steht schon so im Plan."),
 });
 export const istOrdre = (a) => !!a && clean(a.was) === "ordre";
-export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen" });
+export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen", MATERIAL: "material" });
 
 // ---- finden ------------------------------------------------------------------------------
 /** Woche und Tag eines Datums ; `null` : keine solche Woche im Plan. */
@@ -60,24 +60,26 @@ const leereZeile = () => ({ perDay: Array.from({ length: 7 }, () => ({ funktion:
 const zelle = (w, a) => { const p = (((w.blocks || [])[a.bi] || {}).pers || [])[a.pi]; return p && p.perDay ? p.perDay[a.d] : null; };
 const kern = (b) => JSON.stringify([(b.titles || []).map(clean), (b.days || []).map((D) => [clean(D && D.uhrzeit), clean(D && D.status)]), (b.pers || []).map((p) => (p.perDay || []).map((z) => [...NAMEN, "funktion"].map((k) => clean((z || {})[k]))))]);
 const traegtZelle = (c, a) => !!c && Object.entries(a.patch).every(([k, v]) => clean(c[k]) === clean(v));
+const MAT_FELDER = ["tag", "name", "menge", "artikelId", "einheit", "status"];   // eine Materialzeile einer Schicht (FONCTIONS-1, 25.12.)
 const PRUEFE = {
   tag: (w, a) => { const D = (((w.blocks || [])[a.bi] || {}).days || [])[a.d]; return !!D && clean(D[a.feld]) === clean(a.vor); },
   zelle: (w, a) => { const c = zelle(w, a); return !!c && a.davor.every(([k, , v]) => clean(c[k]) === clean(v)); },
   zeile: (w, a) => { const b = (w.blocks || [])[a.bi]; return !!b && (b.pers || []).length === a.pi; },
-  kasten: (w, a) => (w.blocks || []).length === a.bi,
+  kasten: (w, a) => (w.blocks || []).length === a.bi, mat: (w, a) => { const b = (w.blocks || [])[a.bi]; return !!b && (b.mat || []).length === a.mi; },
 };
 const TU = {
   tag: (w, a) => { w.blocks[a.bi].days[a.d][a.feld] = a.neu; }, zelle: (w, a) => { Object.assign(zelle(w, a), a.patch); },
-  zeile: (w, a) => { const b = w.blocks[a.bi]; b.pers = [...(b.pers || []), kopie(a.zeile)]; }, kasten: (w, a) => { w.blocks.push(kopie(a.kasten)); },
+  zeile: (w, a) => { const b = w.blocks[a.bi]; b.pers = [...(b.pers || []), kopie(a.zeile)]; }, kasten: (w, a) => { w.blocks.push(kopie(a.kasten)); }, mat: (w, a) => { const b = w.blocks[a.bi]; b.mat = [...(b.mat || []), kopie(a.zeile)]; },
 };
 const NOCH = {
   tag: (w, a) => PRUEFE.tag(w, { ...a, vor: a.neu }), zelle: (w, a) => traegtZelle(zelle(w, a), a),
   zeile: (w, a) => { const b = (w.blocks || [])[a.bi]; return !!b && (b.pers || []).length === a.pi + 1 && a.zeile.perDay.every((z, d) => ["funktion", ...NAMEN].every((k) => clean(z[k]) === clean(((b.pers[a.pi].perDay || [])[d] || {})[k]))); },
   kasten: (w, a) => (w.blocks || []).length === a.bi + 1 && kern(w.blocks[a.bi]) === a.kern,
+  mat: (w, a) => { const m = ((w.blocks || [])[a.bi] || {}).mat || [], z = m[a.mi]; return m.length === a.mi + 1 && MAT_FELDER.every((k) => clean(z[k]) === clean(a.zeile[k])); },
 };
 const HEIM = {
   tag: (w, a) => { w.blocks[a.bi].days[a.d][a.feld] = a.vor; }, zelle: (w, a) => { const c = zelle(w, a); for (const [k, da, v] of a.davor) { if (da) c[k] = v; else delete c[k]; } },
-  zeile: (w, a) => { w.blocks[a.bi].pers.pop(); }, kasten: (w) => { w.blocks.pop(); },
+  zeile: (w, a) => { w.blocks[a.bi].pers.pop(); }, kasten: (w) => { w.blocks.pop(); }, mat: (w, a) => { w.blocks[a.bi].mat.pop(); },
 };
 /** Eine Liste auf eine Woche (sie wird verändert). `false` : nicht alles passt, nichts ist geschehen. */
 function vor(w, l) { const probe = kopie({ blocks: w.blocks }); for (const a of l) { if (!PRUEFE[a.k](probe, a)) return false; TU[a.k](probe, a); } for (const a of l) TU[a.k](w, a); return true; }
@@ -187,9 +189,14 @@ function absagen({ T, a }) {
   }
   return { l, info, spuren };
 }
-const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen };
+/** Material in Schichten vormerken : `zeilen` = [{ bi, d, zeile }], der Bedarf eines Sicherungsplans (projektierung/bedarfLager.js#lagerMeldung). */
+function material({ T, a }) {
+  const l = [], je = new Map(), wo = []; for (const x of a.zeilen || []) { const b = (T.week.blocks || [])[x.bi]; if (!b || !clean((b.titles || [])[x.d]) || niemandVorOrt((((b.days || [])[x.d]) || {}).status)) return nein(ORDRE_REFUS.geaendert); const mi = je.get(x.bi) ?? (b.mat || []).length; je.set(x.bi, mi + 1); l.push({ k: "mat", bi: x.bi, mi, zeile: { ...x.zeile, tag: x.d } }); const w = wo.find((y) => y.bi === x.bi && y.d === x.d); if (w) w.n += 1; else wo.push({ bi: x.bi, d: x.d, n: 1, titel: clean(b.titles[x.d]) }); }
+  return l.length ? { l, info: [], spuren: wo.map((x) => spurZeile(x, { aktion: "schicht_geaendert", vorher: null, nachher: `${x.n} Artikel vorgemerkt`, feld: "material" })) } : nein(ORDRE_REFUS.schon);
+}
+const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen, [ART.MATERIAL]: material };
 /** Das Bild der Karte : steht später etwas anderes da, wird nichts geschrieben. */
-const bild = (l) => JSON.stringify(l.map((a) => (a.k === "tag" ? [a.k, a.bi, a.d, a.feld, clean(a.vor), a.neu] : a.k === "zelle" ? [a.k, a.bi, a.pi, a.d, a.patch, a.davor.map(([, , v]) => clean(v))] : a.k === "zeile" ? [a.k, a.bi, a.pi, a.zeile.perDay.map((z) => clean(z.funktion) + clean(z.gemeldet))] : [a.k, a.bi, a.kasten.titles, a.kasten.pers.length])));
+const bild = (l) => JSON.stringify(l.map((a) => (a.k === "tag" ? [a.k, a.bi, a.d, a.feld, clean(a.vor), a.neu] : a.k === "zelle" ? [a.k, a.bi, a.pi, a.d, a.patch, a.davor.map(([, , v]) => clean(v))] : a.k === "zeile" ? [a.k, a.bi, a.pi, a.zeile.perDay.map((z) => clean(z.funktion) + clean(z.gemeldet))] : a.k === "mat" ? [a.k, a.bi, a.mi, MAT_FELDER.map((k) => clean(a.zeile[k]))] : [a.k, a.bi, a.kasten.titles, a.kasten.pers.length])));
 
 /** Was geschrieben würde, rein : `{ ok, wi, weekTag, l, info, spuren, stand }` oder ein Grund. */
 export function ordreVorbereiten({ weeks, args, stammdaten, darf } = {}) {
@@ -240,7 +247,7 @@ async function bescheid(h, r, week, status, a) {
 /** Der Hinweg, gerufen von `planSchreiben`. */
 export async function ordreSchreiben(h, args) {
   tuerPruefen(h, args.von); const r = ordreVorbereiten({ weeks: h.weeks ? h.weeks() : [], args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf: h.darf }); if (!r.ok) wirf(r.refus);
-  if (args.stand && args.stand !== r.stand) wirf(ORDRE_REFUS.geaendert); await monate(h, r.tage.map((t) => t.iso)); const week = h.weeks()[r.wi], status = r.ordre === ART.POSTEN || r.ordre === ART.FUNKTION ? null : await bestaetigungen(h, week);
+  if (args.stand && args.stand !== r.stand) wirf(ORDRE_REFUS.geaendert); await monate(h, r.tage.map((t) => t.iso)); const week = h.weeks()[r.wi], status = r.ordre === ART.POSTEN || r.ordre === ART.FUNKTION || r.ordre === ART.MATERIAL ? null : await bestaetigungen(h, week);
   await schreibe(h, r.wi, r.weekTag, (w) => vor(w, r.l), (w) => heim(w, mitKern(r.l))); const ok = await spur(h, r, args.von, false, args.grund), n = await bescheid(h, r, week, status, args);
   if (r.ordre === ART.ABSAGEN) try { const { sonstigeAntraegeRepository } = await import("../../modules/antraege/repository.js"); for (const i of r.info) await sonstigeAntraegeRepository.schichtStorniert({ tag: r.weekTag, schichtRef: { weekTag: r.weekTag, block: i.bi, tag: i.d }, akteur: clean(args.von), grund: args.grund || null }); } catch { /* wie im Plan : die Anträge gleichen sich beim nächsten Öffnen ab */ }
   return { ok: true, art: "ordre", ordre: { ...r, l: mitKern(r.l), text: clean(args.text) }, spur: ok, glocke: n.length > 0, bescheid: n };

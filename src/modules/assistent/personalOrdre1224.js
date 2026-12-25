@@ -14,7 +14,9 @@ const zwei = (n) => String(n).padStart(2, "0");
 /** « 28. bis 30. », « am 14. », sans mois : le mois où ce jour est le plus près d'aujourd'hui, jamais plus de deux semaines en arrière. */
 export function tageMitMonat(s, jetzt) {
   const h = berlinTag(jetzt), [j, m] = h.split("-").map(Number), t0 = Date.parse(h), mit = (t) => { for (const k of [0, 1, 2]) { const d = new Date(Date.UTC(j, m - 1 + k, t)); if (d.getUTCDate() === t && (d - t0) / 864e5 >= -14) return `${zwei(t)}.${zwei(d.getUTCMonth() + 1)}.`; } return `${t}.`; };
-  return s.replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
+  // Der Monat steht nur beim letzten Tag (« vom 11. bis 15. Januar ») : er gilt für beide ; der erste nahm sonst den Monat von heute.
+  const beide = (x) => x.replace(/\b(ab|vom|von|am|den|seit)\s+(\d{1,2})\.?\s*(bis\s+zum|bis|und|-|–)\s*(\d{1,2})\.\s?(\d{1,2}(?=\.)|(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)\p{L}*)/giu, (g, v, a, w, b, mo) => { const i = /^\d/u.test(mo) ? +mo : ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"].indexOf(mo.slice(0, 3).toLowerCase()) + 1; return +a < 1 || +a > 31 || i < 1 || i > 12 ? g : `${v} ${zwei(a)}.${zwei(+a <= +b ? i : i === 1 ? 12 : i - 1)}. ${/^bis|^[-–]/iu.test(w) ? "bis" : w} ${b}.${/^\d/u.test(mo) ? mo : ` ${mo}`}`; });
+  return beide(s).replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
     .replace(/\b(ab|vom|am|den|seit|bis|zum)\s+(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))(?=[\s,;.!]|$)/giu, (_, v, a) => `${v} ${mit(+a)}`);
 }
 
