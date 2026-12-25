@@ -31,3 +31,21 @@ Fonctions : `dossierOeffnen`, `dossierWahl`, `dossierPruefen(fassungNeu)` → `g
 | Z4 | les dix essais de l'étude joués au banc (aller-retour, étape écartée, ville ancienne, source coupée, double motif, droits retirés, plan changé, double appui, Unterkunft/Fahrt interrompue, relecture après le jour), avec images |
 
 Chacun : petit lot, sha à COORD, pas d'attente des autres (tant que le contrat n'est pas là : écrire contre la forme ci-dessus).
+
+## AMÉLIORATIONS · le Chef, 01:56 : « le concept tu l'améliores »
+L'étude suit un dossier ouvert par la personne. Nous allons plus loin : le Zwilling prépare le dossier AVANT qu'on l'ouvre.
+
+| N° | Ce qui est neuf | Ce qu'on voit | Fenêtre |
+|---|---|---|---|
+| V1 | **Déjà résolu, il ne manque que l'appui.** Chaque dossier arrive avec la meilleure solution calculée et deux alternatives, chacune avec son effet réel | « Samstag besetzt · Fahrt und Bett dabei · 1 Person informiert » + bouton plein + 2 autres | SMART-2 (calcul), LOTS-VILLE (écran) |
+| V2 | **Toute la chaîne en un appui** : personne, trajet, lit, matériel, message. Un seul Rückgängig pour tout | « Einsetzen und alles mitregeln » | SMART-4 |
+| V3 | **Tous les mêmes d'un coup** : les dossiers de même cause se règlent ensemble, avec la liste de ceux qui restent et pourquoi | « 19 Tankbelege: alle erinnern » → « 17 erinnert, 2 ohne Konto » | JUMEAU-2 |
+| V4 | **Le chemin vers zéro** : les trois dossiers qui comptent le plus, dans l'ordre, puis le suivant s'ouvre seul | « Noch 3, dann ist die Woche fertig » | SMART-1 |
+| V5 | **Ce que coûte l'attente** : jusqu'à quand la solution reste possible, d'après les vraies données (repos, disponibilités, délais). Rien d'inventé : pas de donnée, pas de phrase | « Nur bis heute 18:00: danach reicht die Ruhezeit nicht » | SMART-2 |
+| V6 | **Avant / Après** dans la ville : la même ville, une touche, les lieux qui changent s'allument | « Jetzt | Danach » | JUMEAU-1 |
+| V7 | **Le dossier voyage entre services** et revient avec sa réponse, sans être perdu ni refait | « Liegt bei Kraftstoff seit 10:20 » → « Zurück: erledigt um 11:05, geprüft » | FONCTIONS-1 |
+| V8 | **Wily commence** : à l'ouverture il dit les dossiers prêts, on répond « ja », « die zweite », « später », sans IA | « Zwei Sachen sind fertig vorbereitet. Soll ich? » | S5, S2 |
+| V9 | **Il apprend de tes choix** : une solution souvent refusée descend, avec la raison visible et effaçable | « Du nimmst hier meist die zweite Lösung » | SMART-3 |
+| V10 | **La preuve arrive toute seule** : quand c'est relu, le dossier se ferme avec l'heure ; sinon il revient en haut | « Gelöst um 14:05 · geprüft » | SMART-3 |
+
+Ordre : le contrat (SMART-1), V1 et V2, puis V3, V4, V10, puis le reste. Jamais automatique : Lexoffice et tout ce qui sort vers un client.
