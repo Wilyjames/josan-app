@@ -96,6 +96,20 @@ describe("lenteur B-1 / B-1bis · préchargement des écrans faul", () => {
     await Promise.resolve();
     expect(ok).toEqual(["/3"]);
   });
+  it("25.12 : une seule demande à la fois, chaque réponse lue jusqu'au bout, une panne n'arrête pas la suite (sinon les liaisons restent prises et l'app ne se recharge plus)", async () => {
+    const b = sofort(), alt = globalThis.fetch, antworten = []; let offen = 0, meist = 0;
+    globalThis.fetch = async (u, o) => {
+      expect(o.priority).toBe("low"); if (u === "/2") throw new TypeError("Failed to fetch");
+      offen += 1; meist = Math.max(meist, offen); const r = new Response("x".repeat(1000)), lesen = r.arrayBuffer.bind(r);
+      r.arrayBuffer = async () => { const x = await lesen(); offen -= 1; return x; }; antworten.push([u, r]); return r;
+    };
+    try {
+      faulVorladen({ nach: b.nach, urls: ["/1", "/2", "/3", "/4"], nav: { onLine: true } }); b.fn();
+      for (let i = 0; i < 50 && antworten.length < 3; i++) await new Promise((r) => setTimeout(r, 5));
+      await new Promise((r) => setTimeout(r, 20));
+      expect(antworten.map((x) => x[0])).toEqual(["/1", "/3", "/4"]); expect(antworten.every((x) => x[1].bodyUsed)).toBe(true); expect(meist).toBe(1); expect(offen).toBe(0);
+    } finally { globalThis.fetch = alt; }
+  });
   it("faulUrls : le marqueur (dev) ne donne aucune URL ; un JSON de build donne la liste", () => {
     expect(faulUrls()).toEqual([]);
     expect(faulUrls(JSON.stringify(["/assets/a.js", 3, "x"]))).toEqual(["/assets/a.js"]);
