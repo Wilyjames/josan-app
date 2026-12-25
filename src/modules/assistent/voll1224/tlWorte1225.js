@@ -7,8 +7,10 @@ const FRAGWORT = "(?:ob|wer|wann|wie|wo|was|warum|welche\\p{L}*)", ALLE = "(?:(?
 const ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, zehn: 10 }, zahl = (w) => ZAHL[String(w).toLowerCase()] || Number(w);
 /** « dass wir morgen früher anfangen » : das Verb trennt sich, « wir fangen morgen früher an ». */
 const TRENNT = /^(?:ich|wir|er|sie|es)\s.*\s(?:an|ab|auf|aus|los|ein|mit|zurück)(?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+$/iu;
+/** « dass wir heute fertig werden » → « wir werden heute fertig » : das letzte Verb nach vorn, wenn der Satz einfach ist. */
+export function umgestellt(t) { const w = String(t).trim().split(/\s+/u), v = w.at(-1), n = w[0].match(/^(?:der|die|das|den|dem|ein|eine|unser|mein)\p{L}*$/iu) ? (/^\d+$/u.test(w[2]) && w.length > 4 ? 3 : 2) : 1; if (w.length < 3 || w.length > 14 || !/^(?:ist|sind|war|wird|werden|kommt|kommen|fehlt|fehlen|brauchen|hat|haben|muss|müssen|soll|sollen|kann|können|bleibt|bleiben|geht|gehen|ausfällt|beginnt|anfängt|gilt)$/iu.test(v) || /,/u.test(t)) return t; return [...w.slice(0, n), v, ...w.slice(n, -1)].join(" "); }
 export function tlWorte(z) {
-  const { s, hat, R, ort, ortRe, wer, WER, kunde, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TAG, jetzt, gebeten } = z; let m; const nimm = (x) => (m = R(x).exec(s)), ohne = (t, ...l) => l.reduce((a, x) => a.replace(R(x), " "), t).replace(/\s+/gu, " ").replace(/^[\s,.:]+|[\s,.:]+$/gu, "");
+  const { s, hat, R, ort, ortRe, wer, WER, kunde, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, gebeten } = z; let m; const nimm = (x) => (m = R(x).exec(s)), ohne = (t, ...l) => l.reduce((a, x) => a.replace(R(x), " "), t).replace(/\s+/gu, " ").replace(/^[\s,.:]+|[\s,.:]+$/gu, "");
   if (/^(?:wurde?n?|ist|sind|hat|haben|war)\s/iu.test(s)) return null; if (/^(?:frag|schreib\s+(?:der|dem|den|an|allen)|weise|gib\s+dem\s+team)\b[^:]{3,60}:\s/iu.test(s)) return null; const nein = hat("(?:^|\\s)(?:nicht|nich|net|ned|kein\\p{L}*|nie)(?![\\p{L}])"), vorTag = vor && vor <= heute ? vor : heute, N = "(\\d{1,2}|eine?n?|zwei|drei|vier|fünf|sechs|sieben|zehn)";
   const frei = !hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:zeig|öffne|such|find|liste|übersicht|wie\\s+viele?|storniere?|lösch)\\p{L}*\\b");
 
@@ -17,7 +19,7 @@ export function tlWorte(z) {
   if (nimm(`^(?:sag|schreib|schick|melde?|gib|informier\\p{L}*)\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*(?:an\\s+)?(?:der|dem|den|die|das|im|beim)\\s+(${ABT_ALLE})\\s*(?:bescheid|mal|bitte)?\\s*,?\\s+(?:dass\\s+)?(.{6,})$`) && !hat("\\baufgabe\\b") && !/^(?:eine|die|den|das)\s+\p{L}+$/iu.test(m[2])) { const a = abt(m[1]), dass = /\bdass\s/iu.test(s); return `Frag ${a}: ${dass ? gross(umgestellt(m[2])) : text(m[2])}`; }
 
   //  Übersetzen : ein Mensch und eine Sprache
-  if (wer && nimm(`^(?:sag|schreib|schick|teil)\\p{L}*\\s+(?:es\\s+)?(?:${WER}\\s+)+(?:bitte\\s+)?auf\\s+(\\p{L}+isch|deutsch)\\s*[,:]?\\s+(?:dass\\s+)?(.{4,})$`)) return `Schreib ${wer} auf ${gross(m[1].toLowerCase())}: ${gross(m[2].replace(/^(?:er|sie)\s+soll\s+/iu, "bitte "))}`;
+  if (wer && nimm(`^(?:sag|schreib|schick|teil)\\p{L}*\\s+(?:es\\s+)?(?:${WER}\\s+)+(?:bitte\\s+)?auf\\s+(\\p{L}+isch|deutsch)\\s*[,:]?\\s+(?:dass\\s+)?(.{4,})$`)) return `Schreib ${wer} auf ${gross(m[1].toLowerCase())}: ${gross(m[2].replace(/^(?:er|sie)\s+soll\s+/iu, "bitte ").replace(/^(?:er|sie)\s+(.+?)\s+(?:soll|muss)$/iu, "bitte $1"))}`;
   //  Das Team
   if (!hat("\\baufgabe\\b|\\bfahrern?\\b") && hat(SAGEN) && nimm(`(?:^|\\s)(?:an\\s+)?${ALLE}(?![\\p{L}])`)) { const wo = ort ? ` in ${ort}` : ""; let t = null;
     if (nimm(`${ALLE}(?:\\s+(?:in|auf|bei|von)\\s+${ort ? ortRe : "(?!)"})?\\s+(?:bitte\\s+|mal\\s+)*(?:${SAGEN})?\\s*,?\\s*(?:dass\\s+)(.{6,})$`)) t = gross(TRENNT.test(m[1]) ? ausNebensatz(`dass ${m[1]}`) : umgestellt(m[1]));
@@ -55,7 +57,4 @@ export function tlWorte(z) {
   if (!wer && hat("\\bleistungsnachweise?\\b") && hat("\\b(?:soll|sollen|muss|müssen)\\b") && hat("\\b(?:schick|einreich|abgeb|liefer|nachreich)\\p{L}*\\b") && hat("\\b(?:noch|endlich|fehlt|fehlen|nicht)\\b")) return "Mahne die fehlenden Leistungsnachweise an";
   if ((kunde || (ort && hat("\\b(?:kunde|auftraggeber)\\b"))) && hat("\\bvorbereite\\p{L}*\\b|\\bbereite\\b.*\\bvor$") && hat("\\b(?:kommt|besuch\\p{L}*|termin|treffen|trifft)\\b")) return `Bereite den Kundentermin für ${kunde || ort} vor`;
   return null;
-
-  /** « dass wir heute fertig werden » → « wir werden heute fertig » : das letzte Verb nach vorn, wenn der Satz einfach ist. */
-  function umgestellt(t) { const w = String(t).trim().split(/\s+/u), v = w.at(-1), n = w[0].match(/^(?:der|die|das|den|dem|ein|eine|unser|mein)\p{L}*$/iu) ? (/^\d+$/u.test(w[2]) && w.length > 4 ? 3 : 2) : 1; if (w.length < 3 || w.length > 14 || !/^(?:ist|sind|war|wird|werden|kommt|kommen|fehlt|fehlen|brauchen|hat|haben|muss|müssen|soll|sollen|kann|können|bleibt|bleiben|geht|gehen|ausfällt|beginnt|anfängt|gilt)$/iu.test(v) || /,/u.test(t)) return t; return [...w.slice(0, n), v, ...w.slice(n, -1)].join(" "); }
 }

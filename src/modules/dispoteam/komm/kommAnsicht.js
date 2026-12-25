@@ -198,7 +198,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const gp = (gruppe && gruppe.profil) || null;
   zeilen.push({ id: FIX.team, seite: "dispo", art: "grp", titel: (gp && gp.vomServer && gp.name) || "Ganzes Team", bild: gp ? gp.bild : null, farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
     tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
-    pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
+    pv: lg ? vorschau(lg) : (gruppe && (gruppe.bereit || gruppe.unklar) ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
   // HOTFIX 09.11 : « Eingänge von Mitarbeitern » n'est PLUS une ligne de chat — c'est un flux d'avis AUTOMATIQUES
   //  (« Eingang: Urlaubsantrag · weiter in Anträge ») ; chaque Eingang vit dans Anfragen / Postfach. Rien n'est effacé.
   void eingaenge; void abteilungName;

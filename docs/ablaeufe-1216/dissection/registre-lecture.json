@@ -3712,12 +3712,17 @@
    ]
   },
   "src/modules/projekte/lnVersand/lnVersandDaten.js": {
-   "lignes": 125,
+   "lignes": 128,
    "tranches": [
     [
      1,
      125,
      "Accès données : lnMailLaden (7 lectures), absenderAnlegen (.insert l.65), absenderAendern (.update l.68), einstellungenSpeichern (update l.76 puis insert l.79, repli 23505 sans jamais « Gespeichert » sur rien), lnMailAufruf (functions.invoke ln-mail l.94 : vorschau/senden/erneut/testmail, jamais d'exception), eingangErledigen (rpc l.106, droit sonder.ln_mail_senden supabase/migrations/20261203001200_ln_mail.sql:572), eingangDatei. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     126,
+     128,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : eine Zeile im Verlauf nach dem Anlegen und Ändern eines Absenders, ohne die Adresse ; erst nach der geprüften Antwort des Servers."
     ]
    ]
   },
@@ -4357,12 +4362,17 @@
    ]
   },
   "src/modules/projekte/vertragsdaten.js": {
-   "lignes": 102,
+   "lignes": 103,
    "tranches": [
     [
      1,
      102,
      "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu en entier le 24.12 : après l'écriture acceptée, pontEnde dit la fin de « Projekt aufsetzen » avec l'id du projet seulement (clé éteinte : rien)."
+    ],
+    [
+     103,
+     103,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : eine Zeile im Verlauf nach dem Speichern der Vertragsdaten, nur die Kennung des Projekts, kein Wert."
     ]
    ]
   },

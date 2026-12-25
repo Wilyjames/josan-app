@@ -45,6 +45,7 @@ export function netzAntwort() { seit = 0; }
 
 /** Le réseau est-il mort d'après la dernière requête, interrupteur EIN ? */
 export function netzTotJetzt(jetzt = Date.now()) {
+  if (startZu) return true;   // 25.12 : départ trop lent, l'app s'ouvre avec ses copies (lib/startFrist1225.js)
   if (!seit || jetzt - seit > NETZ_TOT_FRIST_MS) return false;
   try { return !!schalterLesen(NETZ_TOT_SCHALTER); } catch { return false; }
 }
@@ -67,3 +68,9 @@ export function istNetzRejet(e) {
 
 /** Banc : remise à zéro. */
 export function _netzTotFuerBank() { seit = 0; schalterLesen = () => false; }
+
+// 25.12.2026 · HOTFIX — pendant l'ouverture de l'app, passé le délai : les lectures vont aux copies (lib/startFrist1225.js).
+let startZu = false;
+export function startZuSetzen(w) { startZu = w === true; }
+/** Un interrupteur gardé sur l'appareil, lisible avant la carte. */
+export function netzSchalterAn(name) { try { return !!schalterLesen(name); } catch { return false; } }

@@ -633,7 +633,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "abwesend-mit-ja-zurueck",
+     "anker": "zn.getan",
      "ort": "Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig"
     }
    ],
@@ -665,10 +665,10 @@
    "text": "Einsatzleitung tente bestaetigungRueckweg.abwesenheitZurueckstellen sans motif : refus (la Zusage d'une personne absente, levée après un Ja, est remise telle qu'avant (state:conf2) ; son cas de planification se ferme)",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "abwesend-mit-ja-zurueck"
+    "anker": [
+     "zn.getan"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig » ; ancre non trouvée dans le code : « abwesend-mit-ja-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig »"
    }
   },
   {
@@ -709,7 +709,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "abwesend-mit-ja-zurueck",
+     "anker": "zn.getan",
      "ort": "Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig"
     },
     {
@@ -814,10 +814,10 @@
    "text": "Einsatzleitung : la Zusage d'une personne absente, levée après un Ja, est remise telle qu'avant (state:conf2) ; son cas de planification se ferme (bestaetigungRueckweg.abwesenheitZurueckstellen), passage du geste",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "abwesend-mit-ja-zurueck"
+    "anker": [
+     "zn.getan"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig » ; ancre non trouvée dans le code : « abwesend-mit-ja-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig »"
    },
    "nach": [
     "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRueckweg.abwesenheitZurueckstellen#kontrolle"
@@ -867,7 +867,7 @@
     {
      "profil": "statistiker",
      "schirm": "plan",
-     "anker": "abwesend-mit-ja-zurueck",
+     "anker": "zn.getan",
      "ort": "Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig"
     }
    ],
@@ -901,10 +901,10 @@
    "text": "Statistik (sans le droit) tente bestaetigungRueckweg.abwesenheitZurueckstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "abwesend-mit-ja-zurueck"
+    "anker": [
+     "zn.getan"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig » ; ancre non trouvée dans le code : « abwesend-mit-ja-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig »"
    },
    "nach": [
     "2026-11-28|einsatzleiter|passage|bestaetigungRueckweg.abwesenheitZurueckstellen#kontrolle"
@@ -962,13 +962,13 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "abwesend-mit-ja-zurueck",
+     "anker": "zn.getan",
      "ort": "Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig"
     },
     {
      "profil": "gf",
      "schirm": "plan",
-     "anker": "abwesend-mit-ja-zurueck",
+     "anker": "zn.getan",
      "ort": "Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig"
     }
    ],
@@ -1007,10 +1007,10 @@
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit bestaetigungRueckweg.abwesenheitZurueckstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
-    "ankerVorschlag": [
-     "abwesend-mit-ja-zurueck"
+    "anker": [
+     "zn.getan"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig » ; ancre non trouvée dans le code : « abwesend-mit-ja-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/zwillingNeu/mein/MeinZwillingNeu.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRueckweg.abwesenheitZurueckstellen : ansicht « plan », chemin « Mein Zwilling › Abwesend, aber bestätigt eingeplant › Rückgängig »"
    },
    "nach": [
     "2026-11-28|einsatzleiter|passage|bestaetigungRueckweg.abwesenheitZurueckstellen#kontrolle"
@@ -5117,9 +5117,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:265)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:269)",
    "tor": "dispoGruppeRepository.reagieren",
-   "torOrt": "src/modules/dispoteam/gruppe.js:265",
+   "torOrt": "src/modules/dispoteam/gruppe.js:269",
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
@@ -5180,7 +5180,7 @@
      "porte": "dispoGruppeRepository.reagieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dispoteam/gruppe.js:276",
+     "zeile": "src/modules/dispoteam/gruppe.js:280",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5264,9 +5264,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:265)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:269)",
    "tor": "dispoGruppeRepository.reagieren",
-   "torOrt": "src/modules/dispoteam/gruppe.js:265",
+   "torOrt": "src/modules/dispoteam/gruppe.js:269",
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
@@ -33940,9 +33940,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:265)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:269)",
    "tor": "dispoGruppeRepository.reagieren",
-   "torOrt": "src/modules/dispoteam/gruppe.js:265",
+   "torOrt": "src/modules/dispoteam/gruppe.js:269",
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",
@@ -57604,9 +57604,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:265)",
+   "herkunft": "src/diagnose/gate-sweep.json#dispoGruppeRepository.reagieren (src/modules/dispoteam/gruppe.js:269)",
    "tor": "dispoGruppeRepository.reagieren",
-   "torOrt": "src/modules/dispoteam/gruppe.js:265",
+   "torOrt": "src/modules/dispoteam/gruppe.js:269",
    "eingabe": {
     "ich": {
      "email": "marek.wolf@josan.app",

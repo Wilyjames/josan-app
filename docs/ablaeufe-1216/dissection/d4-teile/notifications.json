@@ -1596,7 +1596,7 @@
    "id": "notifications.absageGlockeZurueckziehen",
    "titre_de": "Absage-Glocke zurückziehen",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:83",
+    "src/modules/maTeamB1/DispoFaden.jsx:85",
     "src/modules/notifications/absageZurueck1124.js:53"
    ],
    "ecrit": [
@@ -1605,7 +1605,7 @@
      "cible": "glocke_zurueckziehen (zurueckziehenAlle)"
     }
    ],
-   "ecran": "DispoFaden src/modules/maTeamB1/DispoFaden.jsx:83",
+   "ecran": "DispoFaden src/modules/maTeamB1/DispoFaden.jsx:85",
    "declencheur": "auto (après réponse de la Dispo)",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
@@ -2388,9 +2388,9 @@
     {
      "geste": "notifications.absageGlockeZurueckziehen",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:83",
+     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:85",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/maTeamB1/DispoFaden.jsx:83",
+     "auto_beleg": "src/modules/maTeamB1/DispoFaden.jsx:85",
      "stufen": {
       "1": "signaler seulement",
       "2": "proposer",
@@ -2402,7 +2402,7 @@
       "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
       "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
       "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
-      "4": "src/modules/maTeamB1/DispoFaden.jsx:83",
+      "4": "src/modules/maTeamB1/DispoFaden.jsx:85",
       "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
      }
     }
