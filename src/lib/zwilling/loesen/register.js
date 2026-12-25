@@ -52,9 +52,11 @@ function zuteilungVon(l1, wer) {
 /** Wer entscheidet hier ? null : wie immer. `gibt` : die Einsatzleitung, sie bekommt die Aufgabe. Sonst : sie hat entschieden, darf es aber nicht selbst eintragen (Fahrzeug) ; der Dienst bekommt es zum Eintragen. */
 function plantHier(ursache, l0, l1, wer, leer = false) {
   if (!planungNurAn()) return null; const zut = zuteilungVon(l1, wer);
-  if (darfPlanen(wer.drole)) return zut && !alleLoesungen().some((l) => teiltZu(l) === zut.was && darf(l, wer) && passend(l, l1.filter((d) => d.u === l.ursache), wer).length) ? { gibt: false, satz: "Die Einsatzleitung hat entschieden. Bitte eintragen.", ...zut } : null;
+  if (darfPlanen(wer.drole)) return zut && !alleLoesungen().some((l) => teiltZu(l) === zut.was && darf(l, wer) && passend(l, l1.filter((d) => d.u === l.ursache), wer).length) ? { gibt: false, satz: "Im Auftrag der Einsatzleitung: bitte eintragen.", ...zut } : null;
   const z = zuVon(ursache, l1, wer); return z.some((x) => x.loesung.haupt) || (leer && z.length) ? { gibt: true, satz: vorschlagSatz(ursache, l0, wer), ...zut } : null;
 }
+/** Ist die Aufgabe hier der richtige Weg selbst, nicht ein Notbehelf ? (Die Einsatzleitung entscheidet, oder sie hat entschieden.) Dann trägt auch die Zeile diesen Knopf. */
+export const planAufgabe = (ursache, dinge, wer) => { const l0 = dingeRein(dinge); return !!l0.length && !!plantHier(ursache, l0, sachen(ursache, l0, wer), wer); };
 /**
  * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
  * @param zeile true : pour UNE ligne (einzeln ou nurEinzeln)

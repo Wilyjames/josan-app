@@ -11,7 +11,8 @@ export function titelVon(ursache, namen, n) { const l = [...new Set(L(namen))], 
 
 /** Eine Aufgabe über eine Zuteilung nennt, was frei ist : die erste Wahl der Tür, die auch der Knopf der Einsatzleitung fragt. Nur gelesen ; nichts frei oder ungelesen : ohne Vorschlag. */
 async function vorschlaege(wahl, namen, wer) {
-  const l = L(wahl).slice(0, 12); if (!l.length) return ""; const T = (await import("./tueren.js")).ALLE_TUEREN, zeilen = [];
+  const l = L(wahl).slice(0, 12); if (!l.length) return ""; const T = (await import("./tueren.js")).ALLE_TUEREN, zeilen = [], satz = `${l[0][1]}Saetze`;
+  if (T[satz] && l.every(([, q]) => q === l[0][1])) { try { return L(await T[satz]({ dinge: l.map(([id]) => id) }, wer)).join("\n"); } catch (e) { console.warn("[zwilling-loesen]", satz, e && e.message); } }
   for (const [id, q] of l) { try { const r = await T[q]({ dinge: [id], namen: namen[id] ? { [id]: namen[id] } : {} }, wer), w = L(Array.isArray(r) ? r : r && r.wahl)[0]; if (w && w[1]) zeilen.push(`Vorschlag${l.length > 1 && namen[id] ? ` für ${namen[id]}` : ""}: ${w[1]}.`); } catch (e) { console.warn("[zwilling-loesen]", q, e && e.message); } }
   return zeilen.join("\n");
 }

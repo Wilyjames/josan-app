@@ -1,6 +1,6 @@
 // FONCTIONS-1 (25.12.2026) · Ein Fahrzeug, ein Bett, eine Fahrt zuteilen darf nur die Einsatzleitung (und der Administrator). Der Dienst behält, was er ausführt und pflegt. Erfundene Welt.
 import { afterEach, describe, expect, it } from "vitest";
-import { alleLoesungen, darf, knoepfeFuer, loesungenFuer, vorschlagSatz } from "../register.js";
+import { alleLoesungen, darf, knoepfeFuer, loesungenFuer, planAufgabe, vorschlagSatz } from "../register.js";
 import { ausfuehren, tuerenSetzen } from "../ausfuehren.js";
 import { PLAN_TUEREN, planungNurSetzen, tuerArt, tuerOffen, teiltZu } from "../../planungNur1225.js";
 import { ALLE_TUEREN } from "../tueren.js";
@@ -27,12 +27,15 @@ describe("zuteilen darf nur die Einsatzleitung", () => {
   });
   it("Bett und Fahrt teilt die Einsatzleitung selbst zu ; ihr Entscheid über ein Fahrzeug geht an den Fuhrpark, nicht im Kreis", () => {
     planungNurSetzen(true); expect(teilt(...FAELLE[1].slice(0, 2), "einsatzleiter").length).toBeGreaterThan(0); expect(teilt(...FAELLE[2].slice(0, 2), "einsatzleiter").length).toBeGreaterThan(0);
-    const a = auf("fahrzeug", AUTO, "einsatzleiter").loesung; expect(a.knopf()).toBe("Aufgabe an den Fuhrpark"); expect(a.args([AUTO])).toMatchObject({ an: "fuhrpark", ursache: "zu_fahrzeug", heute: false, notiz: "Die Einsatzleitung hat entschieden. Bitte eintragen." });
+    const a = auf("fahrzeug", AUTO, "einsatzleiter").loesung; expect(a.knopf()).toBe("Aufgabe an den Fuhrpark"); expect(a.args([AUTO])).toMatchObject({ an: "fuhrpark", ursache: "zu_fahrzeug", heute: false, notiz: "Im Auftrag der Einsatzleitung: bitte eintragen." });
+  });
+  it("die Zeile der Liste trägt die Aufgabe nur, wo die Einsatzleitung entscheidet", () => {
+    const t = (d) => planAufgabe("fahrzeug", [AUTO], wer(d)); planungNurSetzen(true); expect(["fuhrpark", "chefin", "einsatzleiter", "master"].map(t)).toEqual([true, true, true, false]); expect(planAufgabe("fahrzeug", [{ id: "tuev:9", name: "XX-AB 123" }], wer("fuhrpark"))).toBe(false); planungNurSetzen(false); expect(t("fuhrpark")).toBe(false);
   });
   it("die Aufgabe trägt den Vorschlag ; der alte Knopf schreibt nichts mehr", async () => {
     planungNurSetzen(true); const a = auf("fahrzeug", AUTO, "fuhrpark").loesung.args([AUTO]); expect(a.wahl).toEqual([["fz-bedarf:7", "rsBedarfWahl"]]); expect(a.je).toEqual({ "fz-bedarf:7": "Ada Beispiel" });
-    const alt = ALLE_TUEREN.rsBedarfWahl, { koordinationRepository } = await import("../../../../modules/koordination/repository.js"), war = koordinationRepository.todoSpeichern; let t = null;
-    try { ALLE_TUEREN.rsBedarfWahl = async () => [["f1", "XX-AB 123 · Bus", ""]]; koordinationRepository.todoSpeichern = async (x) => { t = x; return { id: "t1" }; }; await AUFGABE.aufgabeGeben(a, wer("fuhrpark")); } finally { ALLE_TUEREN.rsBedarfWahl = alt; koordinationRepository.todoSpeichern = war; }
+    const alt = ALLE_TUEREN.rsBedarfWahl, altS = ALLE_TUEREN.rsBedarfWahlSaetze, { koordinationRepository } = await import("../../../../modules/koordination/repository.js"), war = koordinationRepository.todoSpeichern; let t = null;
+    const nimm = () => AUFGABE.aufgabeGeben(a, wer("fuhrpark")); try { ALLE_TUEREN.rsBedarfWahlSaetze = async ({ dinge }) => [`Für Ada Beispiel (${dinge.length}) ist kein passendes Fahrzeug frei.`]; koordinationRepository.todoSpeichern = async (x) => { t = x; return { id: "t1" }; }; await nimm(); expect(t.beschreibung).toBe("Für Ada Beispiel (1) ist kein passendes Fahrzeug frei.\nDas entscheidet: Einsatzleitung."); ALLE_TUEREN.rsBedarfWahlSaetze = async () => { throw new Error("ungelesen"); }; ALLE_TUEREN.rsBedarfWahl = async () => [["f1", "XX-AB 123 · Bus", ""]]; koordinationRepository.todoSpeichern = async (x) => { t = x; return { id: "t1" }; }; await AUFGABE.aufgabeGeben(a, wer("fuhrpark")); } finally { ALLE_TUEREN.rsBedarfWahl = alt; ALLE_TUEREN.rsBedarfWahlSaetze = altS; koordinationRepository.todoSpeichern = war; }
     expect(t).toMatchObject({ titel: "Fahrzeug zuteilen: Ada Beispiel", besitzerRolle: "einsatzleiter", deadline: "2026-12-23", beschreibung: "Vorschlag: XX-AB 123 · Bus.\nDas entscheidet: Einsatzleitung." });
     let da = 0; tuerenSetzen({ rsBedarfGeben: async ({ dinge }) => { da += 1; return { getan: dinge, nicht: [], text: "x" }; } }); const r = await ausfuehren({ ursache: "fahrzeug", loesung: "fahrzeug-bedarf-frei", dinge: [AUTO], wer: wer("fuhrpark") }); expect(r.ok).toBe(false); expect(da).toBe(0);
   });

@@ -61,6 +61,11 @@ export async function bedarfSchritte(t, W, HAUS, selbst = "", schon = []) {
   return schritte;
 }
 export async function bedarfWahl(t, W, HAUS) { const x = await bedarfFrei(t, W, HAUS); return x.grund || x.wahl.length !== 1 ? [] : alsWahl(x.wahl[0].l, x.q); }
+/** Für die Aufgabe an die Einsatzleitung, nur gelesen : je Person das Auto, das der Druck nähme, keines zweimal ; sonst der Grund in einem Satz. */
+export async function bedarfSaetze(ids, W, HAUS) {
+  const schon = [], aus = []; for (const t of ids) { const s = await bedarfSchritte(t, W, HAUS, "", schon); if (typeof s === "string") { aus.push(s); continue; } for (const x of s) { schon.push(x.args); aus.push(`Vorschlag: ${x.wer}.`); } }
+  return [...new Set(aus)];
+}
 /** "frei" : ein Druck geht ; "schein" : erst der Führerschein ; "" : nichts frei, oder schon erledigt. */
 export async function bedarfKann(t, W, HAUS) { const x = await bedarfFrei(t, W, HAUS); return x.schein ? "schein" : !x.grund && x.wahl.every((y) => y.l.length) ? "frei" : ""; }
 
