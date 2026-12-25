@@ -11,4 +11,8 @@ const ORDRES = [[P, "mach nen nachtrag", "g:nachtrag"], [P, "nachtrag schreiben"
 const kam = (d, s) => (lauf(s, d, welt(), 0, { app: true }).ziel || []);
 it("eine kurze Frage bekommt eine Antwort, keine Karte", () => { expect(FRAGEN.filter(([d, s]) => kam(d, s).some((z) => z.startsWith("g:"))).map(([, s]) => s)).toEqual([]); });
 it("ein kurzer Auftrag öffnet die richtige Karte", () => { expect(ORDRES.filter(([d, s, soll]) => !kam(d, s).includes(soll)).map(([d, s]) => [s, kam(d, s)])).toEqual([]); });
-it("wer nicht fahren kann, wird nicht zum Fahrer", () => { for (const s of ["Max kann morgen net ans steuer", "prüf ma nen anderen fahrer statt anna"]) expect([s, kam(F, s)]).not.toEqual([s, expect.arrayContaining(["g:fg_fahrer"])]); });
+it("wer nicht fahren kann, wird nicht zum Fahrer : Wily fragt, wer statt ihm fährt", async () => {
+  const { klartext } = await import("../../modules/assistent/voll1224/klartext1225.js"), z = { welt: welt(), kontext: { drole: F }, jetzt: new Date("2026-12-16T09:00:00Z"), faden: [] };
+  expect(klartext("Max kann morgen net ans steuer", z)).toBe("Setz einen anderen als Fahrer ein am 17.12.2026 statt Max Muster");
+  expect(klartext("prüf ma nen anderen fahrer statt anna", z)).toBe("Setz einen anderen als Fahrer ein statt Anna Musterfrau");
+});
