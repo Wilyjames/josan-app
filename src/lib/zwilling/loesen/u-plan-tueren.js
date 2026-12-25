@@ -136,7 +136,7 @@ async function ersatzListe(a, wer, H) {
 async function zusageWissen({ dinge: roh }, wer, H) {
   const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)])); zusageWissenSetzen(null);
   const r = await ohneZusage({ dinge, namen }, wer, H); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
-  zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, { erinnern: da(id), eintragen: offen(id), senden: !da(id) && r.ungesendet.has(id), ersatz: da(id) || r.ungesendet.has(id) }])));
+  zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, { leute: [...new Set((r.je.get(id) || []).map((x) => personKey(x.e)))], erinnern: da(id), eintragen: offen(id), senden: !da(id) && r.ungesendet.has(id), ersatz: da(id) || r.ungesendet.has(id) }])));
   const l = dinge.filter((id) => da(id) || r.ungesendet.has(id)); if (l.length <= 6 && darf("plan", wer)) await Promise.all(l.map((id) => ersatzListe({ dinge: [id], namen }, wer, H).catch(() => null))); return null;
 }
 async function ersatz(a, wer, H) {
@@ -218,5 +218,5 @@ async function zurueck({ ergebnisse, dinge }, wer, H) {
 }
 const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnernOderSenden, [T.ERINNERT_ZURUECK]: erinnertZurueck, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, planUhrzeitKann: uhrzeitKann, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
-export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (a, wer) => f(a || {}, wer || {}, H)]));
+export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (a, wer) => { const e = await f(a || {}, wer || {}, H); return e && L(e.getan).length && e.text && !/\.\s/u.test(e.text) ? { ...e, text: e.text.replace(/\.$/u, "") } : e; }]));
 export const TUEREN = Object.freeze(planLoesenTueren());
