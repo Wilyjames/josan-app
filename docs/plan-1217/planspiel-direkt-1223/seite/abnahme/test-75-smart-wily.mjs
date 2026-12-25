@@ -1,9 +1,9 @@
 // Smart und Wily in der Tafel (smart-tafel.js, josan-antwort.js), Vertrag mit S2: Wily weiß, wo gefragt wurde ; er antwortet mehrmals auf dieselbe Frage ; sein Vorschlag ist der eine volle Knopf ; die drei Fragen kommen aus der App. Alles erfunden.
-//   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-74-smart-wily.mjs
+//   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-75-smart-wily.mjs
 import { mitD3, probe } from './lib.mjs';
 if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen'); process.exit(2); }
 mitD3.ruhe = true; mitD3.dossier1225 = true;
-const ok = await probe('test-74-smart-wily', null, async T => {
+const ok = await probe('test-75-smart-wily', null, async T => {
   await T.p.reload(); await T.warte('window.FERTIG===1'); const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), K = { kanal: 'josan-planspiel', v: 1 };
   await js(() => { sessionStorage.setItem('josan-planspiel-josan-an', '1'); sessionStorage.removeItem('josan-smart-tafel-zu'); if (document.getElementById('fenster').open) zuF(); });
   await js(() => { S.ueb = S.ueb || 1; S.fall = S.fall; if (S.haus) act('raus'); act('modus:0'); });
