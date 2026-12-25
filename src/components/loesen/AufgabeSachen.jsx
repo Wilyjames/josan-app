@@ -23,5 +23,5 @@ function Einzeln({ sachen, fuer }) {   // `fuer` : wer die Aufgabe hat, bekommt 
 }
 export default function AufgabeSachen({ t }) {
   const [da] = useState(() => { const l = loestAn() && dossierAn() && OFFEN.includes(t.status || "offen") ? sachenVon(t) : []; return l.length ? { ursache: l[0].u, dinge: [{ id: `aufgabe:${t.id}`, name: t.titel }], einzelne: einzelneVon(l, werJetzt()) } : null; });   // einmal gelesen : nach dem Druck bleiben Ergebnis und « Rückgängig » stehen
-  return da ? <>{da.einzelne.length ? <Einzeln sachen={da.einzelne} fuer={t.besitzerRolle} /> : null}<Loesungen ursache={da.ursache} dinge={da.dinge} onErledigt={neu} /></> : null;
+  return da ? <>{da.einzelne.length ? <Einzeln sachen={da.einzelne} fuer={t.besitzerRolle} /> : null}{da.einzelne.length && !OFFEN.includes(t.status || "offen") ? null : <Loesungen ursache={da.ursache} dinge={da.dinge} onErledigt={neu} />}</> : null;
 }

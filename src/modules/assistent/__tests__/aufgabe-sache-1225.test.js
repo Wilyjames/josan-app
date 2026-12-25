@@ -39,7 +39,7 @@ describe("welche Sache der Satz meint", () => {
     expect(ids("Räder wechseln", "fuhrpark")).toEqual([]); expect(ids("Bitte klären", "fuhrpark")).toEqual([]); let n = 0; const zeilen = async () => { n += 1; return Z; }, dienst = async () => [];
     expect(await sacheFinden({ titel: "TÜV für XX-UE 102 machen", an: "fuhrpark", drole: "chefin", zeilen, dienst })).toHaveLength(1); dossierSetzen(false); expect(await sacheFinden({ titel: "TÜV für XX-UE 102 machen", an: "fuhrpark", drole: "chefin", zeilen, dienst })).toEqual([]); expect(n).toBe(1);
   });
-  it("die Karte nennt sie beim Namen", () => { expect(sacheWort([1, 2, 3, 4].map((n) => ({ name: `Bus ${n}` })))).toBe("Bus 1, Bus 2, Bus 3 und 1 weitere"); });
+  it("die Karte nennt sie beim Namen", () => { expect(sacheWort([1, 2, 3, 4].map((n) => ({ name: `Bus ${n}` })))).toBe("Bus 1, Bus 2, Bus 3 und 1 weitere"); expect(sacheWort([{ name: "Prüfung", grund: "3 Schichten haben keinen Stundensatz" }])).toBe("Prüfung: 3 Schichten haben keinen Stundensatz"); });
 });
 describe("was die Lage nicht nennt, nennt das Haus des Dienstes", () => {
   const O = [{ id: "bett:u1:Bett 1", name: "Haus Probe · Bett 1", zustand: "offen", grund: "Aufenthalt zu bestätigen" }, { id: "bett:u1:Bett 2", name: "Haus Probe · Bett 2", zustand: "ok", grund: "Frei" }], M = [{ id: "rueckgabe:r1", name: "Handlampe von Ada Muster", zustand: "offen", grund: "Noch nicht geprüft" }];

@@ -47,7 +47,7 @@ export async function sacheFinden({ titel, an, drole, jetzt = new Date(), zeilen
   return [];
 }
 /** Was die Karte zeigt. */
-export const sacheWort = (sachen) => { const n = [...new Set(L(sachen).filter((s) => !s.zu || s.zu === s.id).map((s) => s.name).filter(Boolean))]; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
+export const sacheWort = (sachen) => { const l = L(sachen).filter((s) => !s.zu || s.zu === s.id), n = [...new Set(l.map((s) => s.name).filter(Boolean))]; if (l.length === 1 && l[0].name && l[0].grund && !l[0].grund.includes(l[0].name) && !l[0].name.includes(l[0].grund)) return `${l[0].name}: ${l[0].grund}`; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
 /** Was die Tür in die Aufgabe schreibt. */
 export const sacheFeld = (sachen) => (L(sachen).length ? relaisFeld({ relais: L(sachen).map((s) => ({ ...s, zu: s.zu || s.id })) }) : {});
 /** « Gib das an den Fuhrpark weiter », nachdem Wily eine Sache mit ihren Knöpfen gezeigt hat → der Titel der Aufgabe ; die Sache ist gemerkt. null : es steht keine Sache da. */
