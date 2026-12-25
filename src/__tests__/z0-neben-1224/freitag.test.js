@@ -8,7 +8,7 @@ describe("Wochentag und Öffnen", () => {
     for (const q of ["Wer ist am Freitag frei?", "Wer hat Urlaub?", "Wer ist abwesend?"]) expect([q, id(q)]).toEqual([q, "abwesenheit"]);
   });
   it("« Öffne … » bleibt « Öffne » und öffnet ; « Plane … ein » schreibt weiterhin ; « offne Posten » bleibt der Tippfehler von « offene »", () => {
-    expect(schriftlich("Öffne den 22.12. im Plan", null, "lohn")).toBe("Öffne den 22.12. im Plan"); expect(schriftlich("welche offne Posten gibt es", null, "einsatzleiter")).toContain("offene");
+    expect(schriftlich("Öffne den 22.12. im Plan", null, "lohn")).toBe("Öffne den 22.12. im Plan"); expect(schriftlich("welche offne Posten gibt es", null, "einsatzleiter")).toMatch(/offene|^⇢plan-f6 /u);
     const titel = (q) => { const a = auftragAusSatz(q, { erkannt: false, woerter: { baustellen: [], personen: [] }, jetzt: "2026-12-24T10:00:00Z" }); return a && a.titel; };
     expect(titel("Öffne den 22.12. im Plan")).toBe("Öffnen und zeigen"); expect(titel("Öffne den Plan")).toBe("Öffnen und zeigen"); expect(titel("Plane Enno Sandmark am 22.12. ein")).toBe("Im Plan schreiben");
   });

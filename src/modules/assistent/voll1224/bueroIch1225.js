@@ -3,7 +3,7 @@
 //  Gemessen : « wieviel Tage Urlaub mir bleibt » zeigte die Abwesenheiten aller, « wieviel stunden ich habe diese monat » die Stunden aller, « ich heute wo muss fahren » die Aufgaben.
 //  Wer « ich », « mir » oder « mein » sagt, bekommt nur seine eigenen Daten. Gibt es zu seinem Konto keine Personalakte, sagt Wily das, statt die Zahlen der anderen zu zeigen.
 // ============================================================
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
 const WT = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", ZEIT = `(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?${WT}(?:\\s+(?:und|oder)\\s+(?:am\\s+)?${WT})?|(?:diese\\w*|nächste\\w*|letzte\\w*)\\s+(?:woche|monat)|am\\s+wochenende)`;
 const schoen = (z) => z.toLowerCase().replace(/^diese\w*\s+monat$/u, "diesen Monat").replace(/^nächste\w*\s+monat$/u, "nächsten Monat").replace(/^letzte\w*\s+monat$/u, "letzten Monat").replace(/^(diese|nächste|letzte)\w*\s+woche$/u, "$1 Woche").replace(/\p{L}*tag\b|mittwoch|wochenende/gu, gross).replace(/^(?=\p{Lu})/u, "am ");
 /** Dieselbe Bitte ohne Anrede und Füllwort ; « ick », « wie ville » wie gesprochen. */
@@ -15,6 +15,7 @@ export function bueroIch(roh, { drole = null, ich = null, bekannt = false } = {}
   const selbst = hat("(?:^|\\s)(?:ich|mir|mich|mein|meine|meinen|meiner|meinem|meins)(?![\\p{L}])"), kurzAnfang = drole === "teamleiter" && hat(`^(?:um\\s+)?(?:wie\\s+viel\\s+uhr|wann)\\s+(?:${ZEIT}\\s+)?(?:anfangen|anfang|beginnen|beginn|los|arbeit|arbeiten)(?:\\s+${ZEIT})?$`);
   if (!selbst && !kurzAnfang) return null;
   if (hat("\\b(?:team|leute|mitarbeiter|kolleg\\w*|kunden?|baustellen?|abteilung|alle|jeder|aufgaben?|termine?|anfragen|nachrichten|chat|passwort|profil|rolle|rechte)\\b") || hat("(?:^|\\s)(?:trag|setz|lösch|änder|plan|schick|schreib|sende|zeig\\s+mir\\s+(?:alle|die))\\p{L}*(?![\\p{L}])")) return null;
+  if (hat("\\bsoll[\\s/-]*(?:und\\s+)?ist\\b")) return null;   // A5 : « stunden soll ist probeheim, wo steh ick » : das Projekt, nicht die eigenen Stunden
   const z = (m = R(`(?:^|\\s)(${ZEIT})(?![\\p{L}])`).exec(t)) ? schoen(m[1]) : "", dort = drole === "verwaltung" ? "die Geschäftsführung" : "die Verwaltung";
   const keine = (frage) => ({ kopf: "Zu deinem Konto finde ich keine Personalakte. Deshalb zeige ich dir hier keine eigenen Stunden, Schichten oder Urlaubstage.", frage: `Soll ich ${dort} fragen?`, chips: [chip("Ja, fragen", `Frag ${dort}: ${frage}`)] });
   const eigen = (satz, frage = satz) => (bekannt ? satz : keine(frage));

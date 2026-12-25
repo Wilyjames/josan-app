@@ -12,7 +12,7 @@ export const teil = {
     'netz_motor_einstellungen', 'netz_motor_stufen', 'netz_motor_aktionen', 'netz_motor_vorgaenge', 'netz_steuerung_versionen', 'netz_eskalation_ketten', 'netz_signal_schwellen', 'netz_schutz_klassen', 'tagesbericht_ablaeufe'],
   async rechne(K) {
     const G = await import('../../../planspiel1215/host/plan1222/regler/index.js')
-    const RQ = await G.reglerLesen({ profil: K.profil, heute: K.heute, quellen: { ...K.Q, ...Object.fromEntries(FRISCH.map((n) => [n, null])) } })
+    const RQ = await G.reglerLesen({ betriebswerte: true, profil: K.profil, heute: K.heute, quellen: { ...K.Q, ...Object.fromEntries(FRISCH.map((n) => [n, null])) } })
     return { RQ, RKAT: G.reglerKatalog({ quellen: RQ, profil: K.profil }) }
   },
 }
