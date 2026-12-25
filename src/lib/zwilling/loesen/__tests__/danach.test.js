@@ -17,8 +17,8 @@ describe("danach", () => {
     const m = alleLoesungen().find((q) => q.id === "anders-aufgabe-dran"); expect(wortDanach(m, d, { wer })).toBe("An die Verwaltung übergeben"); expect(wortDanach(m, { ...d, dran: "Verwaltung und Fuhrpark" }, { wer })).toBe("An 2 Abteilungen übergeben");
   });
   it("der Druck gibt je Sache ihr Wort zurück ; die Tür darf genauer sein", async () => {
-    const porte = alleLoesungen().find((q) => q.id === "uebernahme-weg").porte; tuerenSetzen({ [porte]: async () => ({ getan: ["fahrzeug:1", "fahrzeug:2"], nicht: [], text: "ok", worte: { "fahrzeug:2": "genauer" } }) });
-    const r = await ausfuehren({ ursache: "uebernahme", loesung: "uebernahme-weg", dinge: ["fahrzeug:1", "fahrzeug:2", "fahrzeug:3"], wer: { ...wer, drole: "master" } }); tuerenSetzen(null);
-    expect(r.worte).toEqual({ "fahrzeug:1": "freigegeben", "fahrzeug:2": "genauer" });
+    const porte = alleLoesungen().find((q) => q.id === "zahlung-nachfassen").porte; tuerenSetzen({ [porte]: async () => ({ getan: ["rechnung:1", "rechnung:2"], nicht: [], text: "ok", worte: { "rechnung:2": "genauer" } }) });
+    const r = await ausfuehren({ ursache: "zahlung", loesung: "zahlung-nachfassen", dinge: ["rechnung:1", "rechnung:2", "rechnung:3"], wer: { ...wer, drole: "master" } }); tuerenSetzen(null);
+    expect(r.text).toBe("ok"); expect(r.worte).toEqual({ "rechnung:1": "An die Verwaltung übergeben", "rechnung:2": "genauer" });
   });
 });
