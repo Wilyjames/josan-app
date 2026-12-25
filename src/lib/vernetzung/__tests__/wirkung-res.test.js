@@ -36,13 +36,13 @@ describe("V6.res · ① la clé du domaine", () => {
 });
 
 describe("V6.res · ② ③ gestes, plafonds, couverture", () => {
-  it("162 gestes, 65 Abläufe ; plafonds 68×1, 26×2, 29×3, 39×4 (V6.reprise ; 24.12.2026 : treize gestes ont leur retour, 25.12.2026 : douze de plus, res-rueckweg-1-1224, -2-1224, -3-1225), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
+  it("162 gestes, 65 Abläufe ; plafonds 69×1, 26×2, 28×3, 39×4 (V6.reprise ; 24.12.2026 : treize gestes ont leur retour, 25.12.2026 : douze de plus, res-rueckweg-1-1224, -2-1224, -3-1225), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
     expect(G.length).toBe(162);
     expect(new Set(G.map((g) => g.id)).size).toBe(162);
     expect(new Set(G.map((g) => g.ablauf)).size).toBe(65);
     expect(A).toEqual([]);
     const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
-    expect(stufen).toEqual({ 1: 68, 2: 26, 3: 29, 4: 39 });   // V6.reprise : voir wirkung-res-reprise.test.js
+    expect(stufen).toEqual({ 1: 69, 2: 26, 3: 28, 4: 39 });   // 25.12. : drei Folgen löschten allein (allein-1225.test.js)   // V6.reprise : voir wirkung-res-reprise.test.js
     expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund || g.deckelFuerGrund)).toBe(true);   // deckelFuerGrund : les quatre suppressions du Fuhrpark, 3 sans la corbeille (fuhrpark:papierkorb_1224), 4 avec
     expect(gesteGrenzeText(G.find((g) => g.id === "rs.kraftstoff.ablauf.rueckforderung.lohnabzugVorschlagen"))).toBe("Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.res\./.test(String(e.lot || ""))).map((e) => e.ablauf));
