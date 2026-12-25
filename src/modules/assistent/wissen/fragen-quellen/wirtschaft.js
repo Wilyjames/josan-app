@@ -16,7 +16,7 @@ export const QUELLEN = {
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
     return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
   },
-  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f18), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
+  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const [{ geldZeit }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
