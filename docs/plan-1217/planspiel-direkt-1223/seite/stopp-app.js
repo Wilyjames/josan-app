@@ -36,7 +36,7 @@ const STOPPAPP = (() => {
     L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' });
   });
   const zustandT = b => (b.gestoppt ? 'gestoppt' + (zeit(b.seit) ? ' · seit ' + zeit(b.seit) : '') : 'läuft');
-  const lohn = '<div class="wahl stz"><div><b>Lohn</b><small>macht immer ein Mensch</small></div><small>kein Stopp nötig</small></div>';
+  const lohn = '<div class="wahl stz"><div><b>Lohn</b><small>Der Zwilling bereitet vor und fragt</small></div><small>kein eigener Stopp</small></div>';
   /* Der Block unter „Rechte“ */
   function block() {
     if (!da()) return ''; if (!fragt && Date.now() - um > FRISCH) setTimeout(lesen, 0);
