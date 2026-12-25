@@ -1,6 +1,6 @@
 // 25.12.2026 — FONCTIONS-2 : das Diktat im Tagesbericht läuft auf dem Gerät (tagesbericht:diktat_geraet_1225).
 import fs from "node:fs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { berichtSchreiben, grossSchreiben, satzzeichen } from "../../lib/stimme/gross.js";
 import { DIKTAT_GERAET_SCHALTER, diktatGeraet, geraetDiktieren } from "../../modules/tagesbericht/diktatGeraet.js";
@@ -23,6 +23,8 @@ describe("geschrieben wie in einem Bericht", () => {
   });
 });
 describe("der Weg", () => {
+  // « AN » holt den echten Motor mit import() aus AssistentFrage.jsx ; beim ersten Mal übersetzt vitest dafür den ganzen Assistenten (19 s allein gemessen, 20 s Frist : rot, sobald die Maschine Last hat). Hier vorher geladen ; geprüft wird dasselbe.
+  beforeAll(() => import("../../modules/assistent/components/AssistentFrage.jsx"), 180000);
   it("AN : immer auf dem Gerät, die Erkennung des Browsers wird nie gebaut", async () => {
     const { w, gebaut } = kann(); expect(diktatGeraet(w)).toBe(true); expect(await lokalBereitEinmal({ w })).toBe(true); expect(await diktatWeg({ w })).toBe("lokal");
     const g = await new Promise((ok) => lokalDiktieren({ w, team: true, onEnde: ok })); expect(g).toBe("fehler:not-allowed"); expect(gebaut()).toBe(0);

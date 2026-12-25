@@ -17,16 +17,16 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 ## Dans l'app Mitarbeiter
 
 Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un toucher sur un message reçu montre le bouton : chat de la Disposition, chats de Baustelle et privés, groupes. La question s'ouvre dans « Frag Wily » ; « Zurück » ramène au chat d'où elle vient.
-« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, et dans « Alle Mitarbeiter », elle peut demander à Wily pour elle seule ; rien n'est proposé pour le chat. Le Sakra-Kanal : pas de bouton.
+« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, dans « Alle Mitarbeiter » et dans le Sakra-Kanal, elle peut demander à Wily pour elle seule ; rien n'est proposé pour le chat.
 
 ## Ce qui ne part jamais tout seul
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
-Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter », un groupe créé à la main dont un membre n'est pas de la Disposition ; liste des membres pas encore lue : pareil), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
+Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter », le Sakra-Kanal, un groupe créé à la main dont un membre n'est pas de la Disposition ; liste des membres pas encore lue : pareil), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
 Dans le fil d'un Mitarbeiter, la réponse lui parle : « Du bist am Montag in … ». Si un collègue conduit, l'heure et le Treffpunkt sont proposés, « mit jemandem aus dem Team », sans son nom.
 Ce que Wily n'a pas pu lire ou comprendre n'est jamais proposé comme réponse.
 Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres messages, un son, un sondage ou un rendez-vous : pas d'entrée.
 
 ## Essais
 
-`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app).
+`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app), `scripts/wily-chat-1225/sakra.mjs` (Sakra-Kanal, bureau et app).
