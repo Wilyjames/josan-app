@@ -103,6 +103,7 @@ describe("les messages des Mitarbeiter et le Postfach, sur place", () => {
   });
   it("un thème que le profil ne lit pas, un message disparu, « weitere Nachrichten » : rien n'est touché, la raison est dite", async () => {
     await sSet("state:msgs", [msg("l1", "ma-1", "Übung Eins", { topic: "lohn" })]); const F = { ...WER, drole: "fuhrpark" }; expect((await tu("nachricht", "nachricht-lesen", [Z("l1", "Übung Eins"), Z("weg", "X")], "", F)).nicht).toEqual([["mitteilung:l1", "Dein Profil liest dieses Thema nicht."], ["mitteilung:weg", "Diese Nachricht gibt es nicht mehr."]]); expect((await lies())[0].rd).toBe(false);
+    await sSet("state:msgs", [msg("l:1", "ma-1", "Übung Eins", { topic: "lohn" }), msg("l2", "ma-2", "Übung Zwei")]); const alle = ["mitteilung:l_1", "mitteilung:l2", "mitteilung:weg", "dringend:x"]; expect(await TUEREN.nachrichtMeine({ dinge: alle }, F)).toEqual(alle.slice(1)); expect(await TUEREN.nachrichtMeine({ dinge: ["dringend:x"] }, F)).toBe(null);   // JUMEAU-3 25.12 : fremdes Thema, kein Knopf
     expect(worte("nachricht", [Z("rest", "")]).map((x) => x.id)).toEqual(["aufgabe-nachricht"]); expect(worte("nachricht", [{ id: "postfach:a_verwaltung_x", dran: "Verwaltung", grund: "Zuletzt hat der Mitarbeiter geschrieben, das Büro noch nicht" }])[0].id).toBe("nachricht-antworten");
   });
   it("Postfach : le fil de l'Abteilung est lu, puis on y répond ; Rückgängig retire la réponse", async () => {

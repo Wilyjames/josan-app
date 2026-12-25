@@ -16,6 +16,9 @@ const glocke = async () => (await import("../../../modules/notifications/reposit
 /** Les messages de state:msgs derrière ces lignes : [[ligne, message | null, raison]] */
 async function finden(zeilen, wer) { const alle = L(await sGet(KEY, [])), t = themenVon(wer.drole); return zeilen.map((d) => { const m = alle.find((x) => x && x.from === "ma" && wieHier(x.id) === d.id.slice(11)); return [d, m || null, !m ? FEHLT : t.includes(msgTopic(m)) ? null : RECHT]; }); }
 
+/** Liest nur : die Zeilen, deren Thema dieses Profil lesen darf. Eine nicht gefundene Nachricht bleibt : nur ein fremdes Thema nimmt den Knopf weg. */
+export async function mitteilungMeine(zeilen, wer) { return (await finden(zeilen, wer)).filter(([, , g]) => g !== RECHT).map(([d]) => d.id); }
+
 export const istMitteilung = (d) => /^mitteilung:(?!rest$)./.test(txt(d && d.id)), istPostfach = (d) => /^postfach:./.test(txt(d && d.id));
 
 /** → { getan, nicht, zurueck: [ids passés de « non lu » à « lu »] } */
