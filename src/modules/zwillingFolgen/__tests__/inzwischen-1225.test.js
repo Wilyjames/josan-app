@@ -14,17 +14,21 @@ describe("inzwischen", () => {
   it("la place est prise : qui, rien d'écrasé, plus de bouton qui ne peut rien", async () => {
     const st = setz(voll(), "Person p3", ""), a = await wege(st), nicht = [[D.id, "Die App findet dafür keinen eindeutigen Platz im Wochenplan."]], gelesen = []; expect(a.je[D.id].wege.length).toBeGreaterThan(0);
     const b = setz(st, "", "Petra Anders", "p99"), x = await inzwischen({ nicht, vor: a.je, rechnen: () => wege(b), lesen: async (w) => { gelesen.push(...w); } });
-    expect(gelesen).toEqual([SUED.split("|")[0]]); expect(x.nicht).toEqual([[D.id, "Inzwischen ist Petra Anders dort eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Alle Zeilen dieser Schicht sind jetzt besetzt."]]);
+    expect(gelesen).toEqual([SUED.split("|")[0]]); expect(x.nicht).toEqual([[D.id, "Inzwischen ist Petra Anders am Mi. 23.12. in Süd eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Alle Zeilen dieser Schicht sind jetzt besetzt."]]);
     ersatzWissenSetzen("", null); ersatzWissenSetzen("person", x.je); expect(wissenVon("person", D.id).da[SUED]).toContain("Petra Anders"); expect(knoepfeFuer("person", [D], EL).knoepfe.map((k) => k.id)).toEqual(["aufgabe-person"]);
   });
   it("une personne de la maison l'a prise : « Hier fehlt niemand mehr »", async () => {
     const st = setz(voll(), "Person p3", ""), a = await wege(st), wer = a.je[D.id].wege[0].g.schichten[0].personen[0], x = await inzwischen({ nicht: [[D.id, "x"]], vor: a.je, rechnen: () => wege(setz(st, "", wer.name, wer.id)), lesen: async () => {} });
-    expect(x.nicht[0][1]).toBe(`Inzwischen ist ${wer.name} dort eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Hier fehlt niemand mehr.`);
+    expect(x.nicht[0][1]).toBe(`Inzwischen ist ${wer.name} am Mi. 23.12. in Süd eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Dort fehlt niemand mehr.`);
   });
   it("quelqu'un est venu mais il manque encore quelqu'un : la solution suivante est nommée, et le bouton la porte", () => {
     const vor = { da: { a: ["Ada"] }, wege: [{ namen: ["Bea"] }] }; expect(inzwischenSatz(vor, { da: { a: ["ada ", "Bea"] }, wege: [{ namen: ["Cem"] }] })).toBe("Inzwischen ist Bea dort eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Cem ist frei, ein Druck genügt.");
     expect(inzwischenSatz(vor, { da: { a: ["Ada", "Bea", "Cem"] }, wege: [], grund: "Dafür ist gerade niemand frei." })).toBe("Inzwischen sind Bea und Cem dort eingeteilt. Es wurde nichts überschrieben. Neu gerechnet: Dafür ist gerade niemand frei.");
     expect(inzwischenSatz(vor, { da: {}, wege: [], grund: "Dieser Eintrag ist keine kommende Schicht im Plan." })).toMatch(/^Der Plan hat sich inzwischen geändert\./);
+  });
+  it("le lieu et le jour sont dits : la ligne peut avoir quitté l'écran", () => {
+    const vor = { da: { a: [], b: [] } }, wo = { a: ["Probe Nord", "2026-12-26"], b: ["Probe Nord", "2026-12-27"], c: ["Probe Süd", "2026-12-27"] }, s = (da, w = wo) => inzwischenSatz(vor, { da, wo: w, wege: [], grund: "Hier fehlt niemand mehr." }).split(". Es wurde")[0];
+    expect(s({ a: ["Ada"], b: [] })).toBe("Inzwischen ist Ada am Sa. 26.12. in Probe Nord eingeteilt"); expect(s({ a: ["Ada"], b: ["Ada"] })).toBe("Inzwischen ist Ada in Probe Nord eingeteilt"); expect(s({ a: ["Ada"], b: [], c: ["Ada"] })).toBe("Inzwischen ist Ada dort eingeteilt"); expect(s({ a: ["Ada"], b: [] }, {})).toBe("Inzwischen ist Ada dort eingeteilt");
   });
   it("rien n'a bougé, pas relu, panne : la raison d'origine reste", async () => {
     const vor = { [D.id]: { da: { [SUED]: ["Ada"] }, wege: [] } }, nicht = [[D.id, "Nachweis fehlt."]], lesen = async () => {};
