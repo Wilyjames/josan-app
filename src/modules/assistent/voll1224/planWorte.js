@@ -16,7 +16,7 @@ export const tagKurz = (satz) => String(satz ?? "").replace(KURZ_RE, (w) => TAG_
 /** Gesprochenes in die Form, die die Leser kennen. Namen bleiben, wie sie gesagt wurden. */
 export function glatt(satz) {
   let s = ` ${datumZahlen(txt(satz))} `; for (const [re, zu] of FEST) s = s.replace(re, zu);
-  s = s.replace(/\bheut\b/giu, "heute").replace(/\bmorgn\b/giu, "morgen").replace(/\bstd\b\.?/giu, "Stunde").replace(/\bnich\b/giu, "nicht").replace(/\bne\b/gu, "eine").replace(/\bnen\b/gu, "einen").replace(/\b(?:sonnabend)(?=\p{L}*)/giu, "Samstag")
+  s = s.replace(/\bheut\b/giu, "heute").replace(/\bmorgn\b/giu, "morgen").replace(/\bstd\b\.?/giu, "Stunde").replace(/\b(bis|ab)\s+(?:zum\s+)?mittag\b(?!\s+und)/giu, "$1 12 Uhr").replace(/\bnich\b/giu, "nicht").replace(/\bne\b/gu, "eine").replace(/\bnen\b/gu, "einen").replace(/\b(?:sonnabend)(?=\p{L}*)/giu, "Samstag")
     .replace(new RegExp(`\\b(${LANG.join("|")})(nacht|abend|morgen|früh|mittag|vormittag|nachmittag)s?\\b`, "giu"), "$1 $2").replace(new RegExp(`\\b(${LANG.join("|")})s\\b`, "giu"), "$1")
     .replace(/\bheute\s+(?:in\s+der\s+)?nacht\b/giu, "heute nacht").replace(/\bübers?\s+wochenende\b|\bam\s+wochenende\b/giu, "Samstag und Sonntag");
   const lang = (x) => { const w = LANG[KURZ[klein(x).replace(".", "")]]; return w[0].toUpperCase() + w.slice(1); };

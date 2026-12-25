@@ -216,3 +216,37 @@ it("der eigene Wunsch eines Mitarbeiters ist kein Auftrag für das Büro ; für 
   for (const s of ["brauch den 9. januar frei", "hätte gern mal zwei wochen frei"]) expect(freiFuerAndere(s), s).toBe(false);
   for (const s of ["bruno dienstag frei", "gib bruno am dienstag frei"]) expect(freiFuerAndere(s), s).toBe(true);
 });
+it("« Lasse statt Mila » plant nie beide ein ; eine Nachtschicht, die es dort nicht gibt, wird gefragt", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), U = (s) => { const r = unterwegs(s, { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }); return (r && r.satz) || s; };
+  expect(planOrdre("schick kira statt bruno am montag nach musterstadt", welt())).toBe(false); { const { planFrei } = await import("../../modules/assistent/voll1224/planFrei.js"), F = (s) => planFrei(s, { welt: welt(), jetzt: JETZT }); expect(F("schick kira statt bruno am montag nach musterstadt").satz).toBe("Ersetze Bruno Probst-Probe am 28.12.2026 durch Kira Vorlage"); expect(F("schick kira statt bruno am dienstag nach testdorf").frage).toContain("in Musterstadt Gbf, nicht in Testdorf BÜ"); expect(F("schick bruno statt erika die adresse")).toBe(null); }
+  const k = await lies(U("kira macht am dienstag die nachtschicht in testdorf")); expect(k.text).toContain("keine Nachtschicht, nur 06:00-14:00"); expect(k.schritte).toEqual([]); expect(k.chips.length).toBe(2); expect((await lies(k.chips[0])).zeilen.at(-1)[1]).toContain("22:00-06:00"); expect((await lies(k.chips[1])).zeilen.at(-1)[1]).toContain("06:00-14:00");
+});
+it("lieber, zusammen mit, langt, zu viele, daheim, alle früher, immer erst ab", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), U = (s) => { const r = unterwegs(s, { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }); return (r && r.satz) || s; };
+  expect(U("bruno will dienstag lieber nach testdorf")).toBe("Versetze Bruno Probst-Probe am 29.12.2026 nach Testdorf BÜ"); expect(U("kira montag mit bruno zusammen")).toBe("Setz Kira Vorlage am 28.12.2026 nach Musterstadt Gbf");
+  expect(U("setz überall wo montag noch leer is wen rein")).toBe("Fülle die offenen Posten am 28.12.2026");
+  expect((await lies("dienstag hab ich zu viele leute in musterstadt")).text).toContain("Wer soll raus?"); expect((await lies("in musterstadt langt am dienstag eine sakra")).text).toMatch(/SA/u);
+  expect((await lies("bruno bleibt dienstag daheim, sein auto is kaputt")).id).toBe("po_frei"); expect((await lies("am dienstag bitte alle eine stunde früher")).id).toBe("po_versatz"); expect((await lies("testdorf nächste woche immer erst ab 8")).id).toBe("po_zeit");
+});
+it("keine Sakra mehr legt keinen Posten an ; ablösen, tauschen, mehr, Feiertag, vorziehen, kannst du", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), U = (s) => { const r = unterwegs(s, { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }); return (r && r.satz) || s; };
+  const k = await lies("musterstadt braucht dienstag keine sakra mehr"); expect(k.id).toBe("po_reicht"); expect(k.schritte).toEqual([]);
+  expect(U("kira soll bruno am dienstag ablösen")).toBe("Ersetze Bruno Probst-Probe am 29.12.2026 durch Kira Vorlage"); expect(U("bruno und cleo sollen am montag die plätze wechseln")).toMatch(/^Tausche .+ und .+ am 28\.12\.2026$/u);
+  expect(U("probeheim heute nacht zwei mann mehr")).toBe("In Probeheim Strecke brauchen wir am 24.12.2026 noch 2 Personen für die Nachtschicht"); expect(U("freitag is feiertag, da arbeitet keiner in testdorf")).toMatch(/^Sag die Schicht in Testdorf BÜ am 25\.12\.2026 ab, feiertag/iu);
+  expect(U("zieh testdorf am dienstag eine stunde vor")).toBe("Mach die Schicht in Testdorf BÜ am 29.12.2026 eine stunde früher"); expect(U("lass am dienstag alles wie es is, nur bruno raus")).toBe("Nimm Bruno Probst-Probe am 29.12.2026 aus dem Plan");
+  expect((await lies(U("kannst du testdorf am dienstag auf 7 schieben"))).zeilen[1][1]).toContain("wird 07:00-15:00"); expect(planKurz("kannst du mir helfen", { welt: welt(), jetzt: JETZT })).toBe(null); expect((await lies("bruno macht montag nur bis mittag")).id).toBe("po_person_zeit");
+});
+it("alle Schichten absagen fragt nach der Baustelle ; bis Freitag, für ihn, hol und bring, zu wenig, lieber nicht", async () => {
+  const { kartenLuecke } = await import("../../modules/assistent/voll1224/kartenWache.js"), U = (s) => planKurz(s, { welt: welt(), jetzt: JETZT });
+  const k = await lies("sag alle schichten am freitag ab wegen feiertag"); expect(k.id).toBe("po_storno"); expect(k.text).toContain("Welche soll Wily absagen?"); expect(k.chips[0]).toMatch(/^Sag die Schicht in .+ am 25\.12\.2026 ab, feiertag$/iu); expect(k.schritte).toEqual([]);
+  expect(U("bruno fehlt mir dienstag in musterstadt, wen nehm ich")).toBe("Such einen Ersatz für Bruno Probst-Probe am 29.12.2026"); expect(U("der bruno hat am montag arzttermin, setz kira für ihn ein")).toBe("Ersetze Bruno Probst-Probe am 28.12.2026 durch Kira Vorlage");
+  expect(U("hol den bruno dienstag aus musterstadt und bring ihn nach testdorf")).toBe("Versetze Bruno Probst-Probe am 29.12.2026 nach Testdorf BÜ"); expect(U("dienstag musterstadt eine sakra zu wenig")).toBe("In Musterstadt Gbf brauchen wir am 29.12.2026 noch 1 SA");
+  expect(U("am dienstag soll in testdorf um 7 uhr angefangen werden")).toBe("Setz den Beginn der Schicht in Testdorf BÜ am 29.12.2026 auf 7 Uhr"); expect((await lies("bruno lieber nicht am montag")).id).toBe("po_kann_nicht"); expect(U("kira darf am dienstag mal nach testdorf")).toBe("Setz Kira Vorlage am 29.12.2026 nach Testdorf BÜ");
+  const w = welt(), b = bueroBefehl("kira dienstag bis freitag nach testdorf", { welt: w, kontext: kontext(), jetzt: JETZT }), r = await bueroLesen(b, { welt: w, kontext: kontext(), jetzt: JETZT }); expect(r.blockiert).toBeFalsy(); expect(kartenLuecke(["kira dienstag bis freitag nach testdorf"], r, { welt: w, jetzt: JETZT })).toBe(null);
+});
+it("alle Schichten absagen ist nie eine Nachricht an alle ; Lücken, frei für ihn, brauch ihn, aus der Sakra einen Helfer", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); expect(unterwegs("sag alle schichten am freitag ab wegen feiertag", { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT })).toBe(null);
+  const U = (s) => planKurz(s, { welt: welt(), jetzt: JETZT }); expect(U("mach am montag die lücken zu")).toBe("Fülle die offenen Posten am 28.12.2026"); expect(U("bruno hat dienstag geburtstag, gib ihm frei")).toBe("Gib Bruno Probst-Probe am 29.12.2026 frei");
+  expect(U("ich brauch den bruno dringend am dienstag in testdorf")).toBe("Versetze Bruno Probst-Probe am 29.12.2026 nach Testdorf BÜ"); expect(U("mach aus der sakra in musterstadt am dienstag einen helfer")).toMatch(/^Ändere die Funktion von .+ am 29\.12\.2026 auf 200 HELFER$/u);
+  expect(U("schieb die ganze mannschaft von musterstadt dienstag nach testdorf")).toMatch(/^Versetze .+ und .+ am 29\.12\.2026 nach Testdorf BÜ$/u); expect(planOrdre("kira und bruno zusammen nach testdorf am dienstag", welt())).toBe(true);
+});

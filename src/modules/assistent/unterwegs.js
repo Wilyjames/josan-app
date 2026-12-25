@@ -13,7 +13,7 @@ import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
 import { kurzAuftrag } from "./kurzAuftrag1225.js"; import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
-import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js"; import { planOrdre, planKurz } from "./voll1224/planOrdres.js"; import { tagKlar, tagKurz, funktionen } from "./voll1224/planWorte.js";
+import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js"; import { planOrdre, planKurz, sagtAlleAb } from "./voll1224/planOrdres.js"; import { tagKlar, tagKurz, funktionen } from "./voll1224/planWorte.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein, meinst } from "../../lib/assistent/maStimme1224.js";
 import { unterwegsMa } from "./unterwegsMa.js"; import { maFrage } from "./voll1224/maFrage1225.js"; import { maVorrang, maKurz, maMeldung, maErzaehlt, maErledigt, maSache } from "./voll1224/vorrang.js"; import { unfallGemeldet, notfallJetzt, beinaheUnfall } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
@@ -261,7 +261,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
 /** « di », « mi », « do » sind auch fremde Worte (« Yes, do it ») : sie zählen nur in einem deutschen Satz, der eine Person, eine Baustelle oder eine Funktion nennt. */
 const hausTag = (q, welt) => { const k = tagKurz(q); if (k === q || /\bdo\s+(?:it|you|not|this|that|the|we|they)\b|[łśćźżąęńğışțșăâ]|(?<!\p{L})(?:w|na|za|jutro|dziś|bugün|yarın|azi|mâine)(?!\p{L})/iu.test(q)) return q; const orte = orteIm(welt), P = personenImSatz(k, maVon(welt)); if (satzAufDeutsch(q, { namen: maVon(welt).map((m) => m && m.name), orte })) return q; return P.personen.length || P.mehrdeutig.length || orteImSatz(k, welt).length || funktionen(k).length ? k : q; };
 export function unterwegs(roh, o = {}, folge = false) {
-  const q = !folge && o.kontext && o.kontext.drole ? hausTag(tagKlar(roh), o.welt) : roh, r = unterwegsLesen(q, o, folge); if (q === roh || !kontoHandelnAn()) return r;   // A1 25.12 : « mitwoch », « dinstag » : der Satz mit dem richtigen Tag, gezeigt wird der getippte
+  const q = !folge && o.kontext && o.kontext.drole ? hausTag(tagKlar(roh), o.welt) : roh, r = q && !folge && o.kontext && o.kontext.drole && kontoHandelnAn() && sagtAlleAb(q, o.welt) ? null : unterwegsLesen(q, o, folge); if (q === roh || !kontoHandelnAn()) return r;   // A1 25.12 : « mitwoch », « dinstag » : der Satz mit dem richtigen Tag, gezeigt wird der getippte
   return r ? (r.satz ? { ...r, zeigt: roh } : r) : { satz: q, zeigt: roh };
 }
 function unterwegsLesen(roh, o = {}, folge = false) {
