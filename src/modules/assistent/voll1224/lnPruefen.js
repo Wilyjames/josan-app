@@ -32,7 +32,7 @@ async function jaLesen(o) {
   const bsp = "Zum Beispiel: Nimm den Leistungsnachweis von Hanau vom 22.12. an", E = await eintraege(o, ["eingereicht"]); if (E.halt) return E; const w = waehle(o, E.l, bsp); if (w.halt) return (await alsDokument(o, "dokJaLesen")) || w; const n = w.r.length;
   return { zeilen: w.zeilen, offen: ["Der Tag gilt danach als nachgewiesen und kann abgerechnet werden. An den Kunden geht nichts."], schritt: { porte: LNP_TUER.JA, args: { posten: posten(w.r), profil: o.kontext.drole, schreibRechte: o.kontext.schreibRechte || null }, text: n === 1 ? "Den Leistungsnachweis annehmen" : `${n} Leistungsnachweise annehmen` } };
 }
-const GRUENDE = [["unterschrift_fehlt", /unterschrift|unterschrieb/iu], ["unleserlich", /unleserlich|unscharf|nicht\s+(?:zu\s+)?lesen|lesbar|verschwommen/iu], ["falsches_datum", /falsche[sn]?\s+(?:datum|tag)/iu], ["falsche_baustelle", /falsche[rn]?\s+baustelle/iu], ["falsches_formular", /falsche[sn]?\s+(?:formular|vordruck|blatt)/iu], ["unvollstaendig", /fehl|unvollständig|pause|zeiten|stunden/iu]];
+const GRUENDE = [["unterschrift_fehlt", /unterschrift|unterschrieb/iu], ["unleserlich", /unleserlich|unscharf|nicht\s+(?:zu\s+)?lesen|lesbar|verschwommen/iu], ["falsches_datum", /falsche[sn]?\s+(?:datum|tag)/iu], ["falsche_baustelle", /falsche[rn]?\s+baustelle/iu], ["falsches_formular", /falsche[sn]?\s+(?:formular|vordruck|blatt)/iu], ["sonstiges", /(?:falsch|verkehrt|zu\s+viel)\p{L}*\s.*(?:stunden|zeit|uhr)|(?:stunden|zeit\p{L}*|uhrzeit)\s.*(?:falsch|stimm|verkehrt)/iu], ["unvollstaendig", /fehl|unvollständig|pause|zeiten|stunden/iu]];
 async function neinLesen(o) {
   const bsp = "Zum Beispiel: Gib den Leistungsnachweis von Hanau vom 22.12. zurück: Unterschrift fehlt", E = await eintraege(o, ["eingereicht", "akzeptiert"]); if (E.halt) return E; const neu = waehle(o, E.l.filter((e) => e.lnStatus === "eingereicht"), bsp, false), w = neu.r || /^Mehrere/u.test(neu.halt) ? neu : waehle(o, E.l, bsp, false); if (w.halt) return (await alsDokument(o, "dokNeinLesen")) || w; const grund = grundIm(o.satz) || (/\b(?:da|dort)?\s*fehl\w*\s+.+$/iu.exec(o.satz) || [])[0] || "";
   if (w.r.length > 1) return { halt: `Bitte einen nach dem anderen, jeder mit seinem Grund. ${bsp}`, zeilen: w.zeilen }; if (!grund) return grundWahl("Was stimmt daran nicht? Wer ihn geschickt hat, bekommt den Grund.", w.zeilen, bsp, GRUND.LN); const e = w.r[0], id = (GRUENDE.find(([, re]) => re.test(grund)) || ["sonstiges"])[0];
@@ -40,12 +40,12 @@ async function neinLesen(o) {
 }
 
 /** Le Postfach de la semaine, calculé comme son écran (postfachLage.js#postfachRechnen). */
-async function postfach(o) {
+export async function postfach(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [st, dok, ps, zeiger, { postfachRechnen }, P] = await Promise.all([o.lesen.lnStand(), o.lesen.pjDokumente(), o.lesen.lnPostfach(), o.lesen.lnZeiger(), import("../../ln/postfachLage.js"), import("../../ln/postfach.js")]); if (!st || !dok || !ps) return { halt: NICHT };
   return { weeks, ps, P, zeiger, r: postfachRechnen({ dokumente: dok, lnState: st, weeks, stand: ps, zeiger }) };
 }
 async function ausnahmeLesen(o) {
-  const bsp = "Zum Beispiel: Für Hanau am 22.12. kommt kein Leistungsnachweis: Kunde hat abgesagt", X = await postfach(o); if (X.halt) return X; const s = kopfVon(o.satz), z = zeitIm(s, o.jetzt), grund = grundIm(o.satz); const schon = new Set((X.ps.ausnahmen || []).map((a) => a.sid));
+  const bsp = "Zum Beispiel: Für Hanau am 22.12. kommt kein Leistungsnachweis: Kunde hat abgesagt", X = await postfach(o); if (X.halt) return X; const s = kopfVon(o.satz), z = zeitIm(s, o.jetzt), grund = grundIm(o.satz); const schon = new Set((X.ps.ausnahmen || []).filter((a) => a && !a.zurueckgenommenAm).map((a) => a.sid));
   const l = (X.r.schichten || []).filter((x) => !x.storniert && teil(s, x.baustelle) && (!z || z.tage.includes(x.datum))), offen = l.filter((x) => !schon.has(x.sid)), zeilen = offen.slice(0, 7).map((x) => [x.baustelle, anzeigeTag(x.datum)]);
   if (!z || !l.length) return { halt: `${!z ? "Für welchen Tag oder welche Woche?" : "Dort steht an diesem Tag nichts im Plan."} ${bsp}`, zeilen }; if (!offen.length) return { halt: "Das ist schon so eingetragen." }; if (!grund) return grundWahl("Warum kommt keiner?", zeilen, bsp, GRUND.KEINER);
   return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Für diese Tage wird kein Leistungsnachweis mehr erwartet. Abgerechnet werden sie damit nicht."], schritt: { porte: LNP_TUER.AUSNAHME, args: { sids: offen.map((x) => x.sid), grund }, text: offen.length === 1 ? "Als Ausnahme eintragen" : `${offen.length} Tage als Ausnahme eintragen` } };

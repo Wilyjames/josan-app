@@ -21,7 +21,7 @@ const SPERRE = {
   "lohnabrechnung-da": /\b(?:erstattung\S*|tank\S*|beleg\S*)\b/iu,
   pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,
   kundentermin: /\berinner\S*\b/iu,
-  "nk-schliessen": /\bdoppelt\S*\b/iu,
+  "nk-schliessen": /\bdoppelt\S*\b|^(?:bitte\s+)?mach\S*\s.*\bbericht\b/iu,
   fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
 };
 /** ZWILLING-SMART-1 25.12 : Wilys eigene Sätze mit festem Kopf. Was hinter dem Doppelpunkt steht, ist Text : « Setz das Wochenziel: alle Tankkarten da » ist keine Tankkarte. */

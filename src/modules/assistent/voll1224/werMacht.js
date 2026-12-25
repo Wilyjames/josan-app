@@ -22,6 +22,12 @@ export function weitergeben(g, { satz, kontext, jetzt }) {
   const l = werMacht(g, kontext && kontext.drole); if (!l.length) return null; const nennt = l.map((d) => NENNT[d]), wer = nennt.length > 1 ? `${nennt.slice(0, -1).join(", ")} oder ${nennt.at(-1)}` : nennt[0]; const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = ohneEndpunkt(satz).replace(/:\s/gu, ", ");
   return antwortBauen("Das gehört nicht zu deinem Bereich", { mehr: [`Das macht ${wer}. Soll ich es weitergeben?`], chips: l.map((d) => ({ text: `An ${NENNT[d].replace(/^der /u, "den ")}`, frage: NUR_FRAGEN.includes(kontext && kontext.drole) ? fragSatz(d, auftrag) : `Weise ${AN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}` })) });
 }
+/** MA-3 25.12 : die Karte sagt selbst, wer es macht (« Das macht: Verwaltung oder Lohnbuchhaltung. », « Nur die Lohnbuchhaltung, … geben eine Ist-Zeit frei. »). Dann ein Knopf je Abteilung, höchstens drei, statt einer Sackgasse. */
+export function weiterKnoepfe(halt, { satz, kontext, jetzt }) {
+  const t = String(halt || ""), m = /\bDas mach(?:t|en):?\s+([^.]{4,90})\./u.exec(t) || /^Nur\s+([^.]{4,140}?)\s+(?:geben|ändern|machen|tragen|stellen|schreiben|legen|entscheiden)\b/u.exec(t), ich = kontext && kontext.drole; if (!m || !ich || !satz) return [];
+  const l = Object.keys(AN).filter((d) => d !== ich && d !== "master" && m[1].includes(NENNT[d].replace(/^(?:die|der|das) /u, ""))).sort((a, b) => m[1].indexOf(NENNT[a].slice(4)) - m[1].indexOf(NENNT[b].slice(4))).slice(0, 3); const auftrag = ohneEndpunkt(satz).replace(/:\s/gu, ", "), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2));
+  return l.map((d) => ({ text: `An ${NENNT[d].replace(/^der /u, "den ")}`, frage: NUR_FRAGEN.includes(ich) ? fragSatz(d, auftrag) : `Weise ${AN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}` }));
+}
 /** Das Profil liest im Verlauf nur die eigenen Einträge : « ist noch keiner erfasst » wäre falsch. Es sagt das und reicht den Auftrag an, wer alles sieht (S5 25.12). */
 export function siehtNurEigenes(an, { satz, jetzt }) {
   const auftrag = ohneEndpunkt(satz).replace(/:\s/gu, ", ");

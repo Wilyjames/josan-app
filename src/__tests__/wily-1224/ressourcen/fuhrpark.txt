@@ -1,0 +1,609 @@
+@Bußgeld eintragen|Bußgeld [0-9].*
+Bußgeld für Kombi 3, 30 Euro, zu schnell gefahren
+Trag ein Bußgeld von 25 Euro für den Kombi 4 ein
+Knöllchen für Kombi 3: 15 Euro falsch geparkt
+da is n strafzettel gekommen fürn kombi 4, 20 euro parken
+Strafzettel Bus 6 40 Euro eintragen
+Der Kombi 3 ist geblitzt worden, 60 Euro
+Blitzerfoto vom Kombi 3 ist da, 48 Euro, trag das ein
+Busgeld Kombi 4 30 Euro
+Für Bus 5 kam Post vom Ordnungsamt, 55 Euro Bußgeld
+Knolle fürn Bus 6, 25 €
+Erfass bitte ein Verwarngeld über 10 Euro für Kleinwagen 7
+bußgeldbescheid kombi 3 118,50 euro abstand
+Trag ein Bußgeld ein
+Bußgeld Kombi 4 eintragen
+XX-UE 102 hat ein Bußgeld über 35 Euro bekommen
+notier ne knolle 20 euro kastenwagen 1
+Joris hat mit dem Kombi 4 ein Ticket fürs Falschparken bekommen, 20 Euro
+Neues Bußgeld: Kombi 3, 20.12.2026, 30 Euro
+mit dem bus 6 zu schnell gefahren 70 euro strafe eintragen
+Buch 45 Euro Bußgeld auf den Kleinwagen 8
+@Notiz am Fahrzeug
+Notiz am Kombi 3: Reifen quietschen
+Schreib beim Kombi 4 dazu: zweiter Schlüssel liegt im Büro
+Merk dir beim Bus 6: Radio geht nicht
+notier am bus 5 dass der ersatzschlüssel fehlt
+Notiz für Kleinwagen 7: nur Super tanken
+Kombi 3 Notiz: Kindersitz im Kofferraum
+häng an den kastenwagen 1 ne notiz: hintertür klemmt
+Vermerk am Bus 6: Fahrtenbuch im Handschuhfach
+Bemerkung zu Kombi 4: Klimaanlage schwach
+schreib ma beim achter dazu, der is nur für die stadt
+Leg am XX-UE 102 eine Notiz an: Warnweste fehlt
+Notiz am Fahrzeug
+Mach ne Notiz an den Bus 5: Kunde will ihn weiß
+Zum Kombi 3 bitte aufschreiben: Tankdeckel hakt
+notitz kombi 4 öl nachgefüllt
+Ergänze beim Kleinwagen 8 die Notiz Parkplatz hinten links
+Hinterleg beim Bus 6, dass die Anhängerkupplung abnehmbar ist
+schreib an den kombi 3 dran: riecht nach rauch
+Notiz Bus 6 Heckklappe schließt schwer
+Anmerkung am Kastenwagen 2: Regal ist ausgebaut
+@Doppelte Schadensmeldung löschen
+Lösch die doppelte Schadensmeldung am Bus 5
+Am Bus 5 steht der Schaden zweimal, einen raus
+Schadensmeldung Bus 5 ist doppelt, lösch eine
+der schaden vom bus 5 is doppelt drin, einmal weg
+Entfern die doppelte Meldung beim Bus 5
+Bus 5 doppelter Schaden löschen
+da hat einer den schaden am bus 5 zwei mal gemeldet, schmeiß einen raus
+Streich den doppelten Schaden am Bus 5
+Die Panne vom Bus 5 ist doppelt eingetragen, nimm eine weg
+doppelte panne bus 5 entfernen
+Lösch die zweite Meldung am Bus 5, die ist doppelt
+Der Schaden ist doppelt, lösch einen
+beim bus 5 stehts zweimal, mach eins weg
+Doppelten Eintrag am Bus 5 löschen
+Nimm die doppelte Schadensmeldung raus
+Kombi 4: Schaden doppelt, einen löschen
+Eine von den zwei gleichen Meldungen am Bus 5 kann weg
+Bereinige die doppelten Schäden am Bus 5
+lösche dopelte schadensmeldung bus 5
+XX-UE 104 Schaden zweimal drin, einen davon löschen
+@Fahrzeuge tauschen|Fahrzeuge? tauschen|Zwei Aufträge
+Tausche die Fahrzeuge von Ida Fantasius und Enno Sandmark
+Ida und Enno sollen die Autos tauschen
+tausch ma die autos von ida und enno
+Ida bekommt das Auto von Enno und umgekehrt
+Tausch Kombi 3 gegen Kastenwagen 1
+Gib Joris statt dem Kombi 4 den Kleinwagen 8
+Joris kriegt den Kleinwagen 8 statt Kombi 4
+Wechsel bei Joris den Kombi 4 gegen den Kleinwagen 8
+der joris soll statt dem vierer den achter kriegen
+Fahrzeugtausch Ida und Enno
+Tausch die Wagen von Joris Fernbach und Enno Sandmark
+Joris Fernbach anderes Auto geben: Kleinwagen 8
+nimm joris den kombi 4 weg und gib ihm den kleinwagen 8
+Kombi 4 raus, Kleinwagen 8 rein für Joris
+Autos tauschen
+Joris braucht statt Kombi 4 den Bus 6
+tauche die fahrzeuge von ida und enno
+Enno fährt ab morgen den Wagen von Joris und Joris den von Enno
+Setz den Joris vom Kombi 4 auf den Kleinwagen 8 um
+Bei Enno das Auto tauschen gegen Kleinwagen 8
+@Fahrzeug ab einem Tag|Fahrzeug zuweisen|Freies Fahrzeug zuteilen|Fahrzeug zuteilen
+Gib Sverre Morgental den Kleinwagen 7
+Sverre bekommt den Kleinwagen 8
+Weis dem Dario den Bus 6 zu
+der sverre kriegt ab montag den achter
+Teil Dario den Bus 6 zu
+Bus 6 an Dario Beispiel geben
+Kleinwagen 8 für Sverre ab 28.12.2026
+Dario soll den Bus 6 fahren
+gib em sverre an kleinwagn 8
+Sverre braucht ein Auto, gib ihm den Kleinwagen 8
+Ordne den Bus 6 Dario zu
+Gib Dario ein freies Auto
+Dario braucht ab morgen einen Wagen
+Trag Dario als Fahrer vom Bus 6 ein
+Fahrzeug zuweisen: Sverre, Kleinwagen 8
+Vergib den Bus 6 an Dario bis 31.12.2026
+Sverre nimmt ab morgen den Kleinwagen 8
+gib dario den bus6
+Kleinwagen 8 geht an Sverre Morgental
+Fahrzeug zuweisen
+@Anderes Fahrzeug für die Fahrt|Fahrzeug für die Fahrt.*
+Gib der Fahrt nach Probeheim ein anderes Fahrzeug
+Die Fahrt nach Probeheim braucht ein anderes Auto
+anderes auto für die fahrt nach probeheim
+Für die Fahrt nach Probeheim den Bus 6 nehmen
+Nimm für die Fahrt nach Probeheim den Bus 6
+Fahrt nach Probeheim mit dem Bus 6 statt Bus 5
+Tausch das Auto bei der Fahrt nach Probeheim
+Der Bus 5 kann nicht nach Probeheim, nimm ein anderes Auto
+fahrt probeheim anderer wagen
+Setz bei der Fahrt nach Probeheim ein anderes Fahrzeug ein
+Die Fahrt nach Probeheim soll mit einem anderen Wagen fahren
+Such ein anderes Auto für die Fahrt nach Probeheim
+Ersatzfahrzeug für die Fahrt nach Probeheim
+für probeheim brauchn mia an andan wagn
+Wechsel das Fahrzeug der Fahrt nach Probeheim
+Die Probeheim-Fahrt kriegt den Bus 6
+Fahrzeug der Fahrt nach Probeheim ändern
+gib der fart nach probeheim ein anderes auto
+Für die Fahrt am Montag nach Probeheim ein anderes Fahrzeug
+Der Fahrt ein anderes Fahrzeug geben
+@Reparatur vorlegen
+Leg die Reparatur von Bus 5 für 800 Euro zur Freigabe vor
+Reparatur Bus 5, 800 Euro, bitte freigeben lassen
+Der Bus 5 kostet 800 Euro Reparatur, leg das der Chefin vor
+leg da chefin die reparatur vom bus 5 vor, 800 euro
+Hol die Freigabe für die Reparatur am Bus 5, 800 Euro
+Reparaturkosten Bus 5 800 Euro zur Freigabe
+Bus 5 Reparatur 800 € vorlegen
+Kostenvoranschlag Bus 5: 800 Euro, zur Freigabe geben
+Die Werkstatt will 800 Euro für den Bus 5, frag ob das ok ist
+Schick die Reparatur vom Bus 5 mit 800 Euro zur Genehmigung
+reparatur vom bus 5 freigeben lassen, kost 800
+Leg die Reparatur vor
+Leg die Reparatur vom Bus 5 vor
+Bitte um Freigabe: Reparatur Bus 5, 650 Euro
+Angebot der Werkstatt für Bus 5 liegt bei 800 Euro, bitte vorlegen
+XX-UE 104 Reparatur 800 Euro vorlegen
+reparatur bus5 800 euro freigabe holen
+Lass dir die 800 Euro für den Bus 5 genehmigen
+Reparatur über 1.200 Euro am Bus 5 zur Freigabe vorlegen
+Vorlage Reparatur Bus 5 800 Euro
+@In die Werkstatt geben|Werkstatt-Termin anlegen
+Bring den Kombi 4 in die Werkstatt
+Kombi 4 muss in die Werkstatt
+Der Kombi 4 ist ab heute in der Werkstatt
+kombi 4 werkstatt
+Stell den Kombi 4 auf Werkstatt
+Gib den Kombi 4 in die Werkstatt
+schick den kombi 4 in die werkstatt
+Der Vierer geht in die Werkstatt
+Setz Kombi 4 auf Werkstatt
+Kombi 4 steht in der Werkstatt
+der kombi 4 muas in d werkstatt
+Bus 6 ist jetzt in der Werkstatt
+Meld den Kombi 4 in der Werkstatt an
+Kombi 4 zur Werkstatt bringen
+XX-UE 103 in die Werkstatt
+Hab den Kombi 4 in die Werkstatt gebracht
+Kombi 4 ab morgen in der Werkstatt
+In die Werkstatt mit dem Kombi 4
+in die werkstat kombi 4
+Bring das Auto in die Werkstatt
+@TÜV eintragen|Neuer TÜV
+Der neue TÜV von Kastenwagen 2 gilt bis 18.12.2028
+Kombi 3 hat neuen TÜV bis 12.2028
+TÜV für Kombi 3 neu, gültig bis 20.12.2028
+kastenwagen 2 tüv neu bis dezember 2028
+Kastenwagen 2 ist durch den TÜV, bis 12/2028
+der kastenwagen 2 hat tüv kriegt bis 12.28
+Trag beim Kombi 4 TÜV bis 30.11.2028 ein
+TÜV Kombi 3 bis 15.12.2028
+TÜV bestanden: Kombi 3, nächster 12/2028
+Neuer TÜV Bus 6 31.12.2028
+Kombi 3 hat heute TÜV bekommen
+Verlänger den TÜV vom Kombi 3 bis Dezember 2028
+hu vom kombi 3 is durch, bis 12.2028
+Die Hauptuntersuchung vom Kombi 3 gilt bis 31.12.2028
+kombi 3 tuev neu 12.2028
+Setz den TÜV von Bus 6 auf den 01.12.2028
+Plakette Kombi 3 neu bis 12.2028
+Trag den neuen TÜV ein
+XX-UE 101 TÜV bis 18.12.2028
+Kastenwagen 2: TÜV neu, 2 Jahre
+@Unterschrift anfordern
+Fordere die Unterschrift von Joris Fernbach für die Übernahme an
+Joris hat die Übernahme noch nicht unterschrieben, fordere das an
+Unterschrift von Joris für den Kombi 4 anfordern
+hol dir vom joris die unterschrift fürs auto
+Joris soll das Übergabeprotokoll unterschreiben
+Schick Joris die Unterschrift für die Übernahme
+Erinner Joris an die Unterschrift fürs Fahrzeug
+Unterschrift Übernahme Joris fehlt, anfordern
+Bitte Joris um die Unterschrift für die Fahrzeugübernahme
+joris unterschrift auto fehlt noch
+Lass Joris die Übergabe vom Kombi 4 unterschreiben
+Fordere die fehlenden Unterschriften für die Fahrzeuge an
+Von Joris brauche ich noch die Unterschrift zur Übergabe
+unterschrift anfordern joris fernbach übernahme
+Mahn die Unterschrift von Joris für die Übernahme an
+Fordere die Unterschrift für die Übernahme an
+der joris muss no fürs auto unterschreiba
+Joris Fernbach: Unterschrift für Übernahme fehlt
+Hol die Unterschrift von Joris für den Wagen ein
+fordre die unterschrifft vom joris für die übernahme an
+@Führerschein anfordern
+Fordere den Führerschein von Joris Fernbach an
+Joris soll seinen Führerschein schicken
+Ich brauche den Führerschein von Joris
+führerschein joris fehlt, anfordern
+Schein von Joris anfordern, zum Fahren
+Lass dir von Joris den Führerschein zeigen
+Joris muss den Führerschein hochladen
+Frag Joris nach dem Führerschein
+hol da mal vom joris den lappen
+Bitte Joris um ein Foto vom Führerschein
+Erinner Joris an den Führerschein
+Führerschein von Joris Fernbach bitte einfordern
+der joris soll sein führerschein zeiga
+Führerscheinkopie Joris anfordern
+Fordere bei Joris die Kopie vom Führerschein an
+Von Joris fehlt der Führerschein
+fürerschein von joris anfordern
+Fordere die fehlenden Führerscheine an
+Führerschein anfordern
+Mahn den Führerschein von Joris an
+@Neues Fahrzeug|Fahrzeug anlegen
+Leg ein neues Fahrzeug an: Kastenwagen, XX-UE 108
+Leg ein neues Fahrzeug an: Bus 9, XX-UE 109
+Neues Auto: Kombi 9, Kennzeichen XX-UE 110
+wir ham n neuen bus, XX-UE 111, leg den an
+Neuer Kombi XX-UE 112 in den Fuhrpark aufnehmen
+Erfasse ein Fahrzeug: Transporter 9, XX-UE 113
+Nimm den Bus 10 mit Kennzeichen XX-UE 114 in die Fahrzeugliste auf
+Wir haben ein neues Auto gekauft, Kennzeichen XX-UE 115
+füg n neues auto hinzu: kleinwagen 9 XX-UE 116
+Neues Fahrzeug anlegen
+Leg den neuen Transporter an, XX-UE 117
+Bus 9 neu anlegen, Kennzeichen XX-UE 118
+Trag ein neues Fahrzeug ein, Kombi 10, XX-UE 119, TÜV bis 12.2028
+Lege Fahrzeug an, VW Crafter, XX-UE 120
+neues farzeug kombi 11 XX-UE 121
+Kleinwagen 9, XX-UE 122, kommt neu dazu
+Neuzugang im Fuhrpark: Bus 11, XX-UE 123
+mia ham an neia wagn, XX-UE 124, leg o
+Ein weiteres Auto anlegen: Ford Transit, XX-UE 125
+Mach ein neues Fahrzeug auf: Kombi 12, XX-UE 126
+@Kennzeichen ändern
+Änder das Kennzeichen von Kleinwagen 8 auf XX-UE 208
+Kleinwagen 8 hat jetzt das Kennzeichen XX-UE 208
+Das Kennzeichen vom Kleinwagen 8 ist falsch, richtig ist XX-UE 208
+kennzeichen kleinwagen 8 XX-UE 208
+Neues Kennzeichen für Kombi 4: XX-UE 203
+der kombi 4 hat n neues nummernschild, XX-UE 203
+Nummernschild vom Kombi 4 ändern auf XX-UE 203
+Korrigier das Kennzeichen: Kombi 4 ist XX-UE 203
+Setz beim Bus 6 das Kennzeichen auf XX-UE 205
+Bus 6 wurde umgemeldet, neues Kennzeichen XX-UE 205
+Das Kennzeichen vom Bus 6 stimmt nicht, es heißt XX-UE 205
+kenzeichen bus 6 ändern XX-UE 205
+XX-UE 107 heißt jetzt XX-UE 207
+Ändere das Kennzeichen von XX-UE 107 in XX-UE 207
+Kennzeichen ändern Kleinwagen 8
+'s kennzeichn vom bus 6 is jetz XX-UE 205
+Kombi 4, anderes Kennzeichen: XX-UE 203
+Trag beim Kombi 4 das Kennzeichen XX-UE 203 ein
+Kennzeichen vom Bus 6 hinten 205 statt 105
+Ummeldung Kombi 4 auf XX-UE 203
+@Schaden eintragen
+Trag einen Schaden an Kombi 4 ein: Kratzer an der Tür
+Kombi 4 hat einen Kratzer an der Tür
+Am Kombi 4 ist der linke Spiegel ab
+kombi 4 delle hinten rechts
+Neuer Schaden: Bus 6, Scheibe hat einen Steinschlag
+Steinschlag beim Bus 6
+bus 6 beule an der schiebetür, schreib auf
+Joris hat den Kombi 4 an der Stoßstange angekratzt
+Schaden Kombi 4 Blinker kaputt
+Erfass einen Schaden am Kleinwagen 8, Felge verkratzt
+beim kombi 4 is das rücklicht gebrochen
+Rücklicht vom Bus 6 defekt, eintragen
+Kleinwagen 8: Schramme an der Beifahrertür
+da kombi 4 hod an kratza
+Schaden melden Kombi 4
+Trag einen Schaden ein
+Kombi 4 Stoßstange eingedrückt beim Ausparken
+Am Bus 6 klemmt die Schiebetür, bitte als Schaden aufnehmen
+schadn am kombi 4 spigel links
+Der Kleinwagen 8 hat hinten eine Beule
+@Wartung eintragen
+Trag bei Kombi 3 einen Ölwechsel am 22.12.2026 ein
+Kombi 3 hat heute einen Ölwechsel bekommen
+ölwechsel kombi 3 gemacht
+Bei Bus 6 sind die Winterreifen drauf
+Winterreifen Bus 6 montiert, eintragen
+Inspektion Kombi 3 war gestern
+Kombi 4 neue Batterie bekommen
+beim kombi 3 san de winterreifn drauf
+Wartung Kombi 3: Bremsen neu
+Bremsen am Kombi 3 gewechselt am 20.12.2026
+Trag die Inspektion vom Bus 6 am 21.12.2026 ein
+Bus 6 Ölwechsel erledigt
+Reifenwechsel am Kleinwagen 7 heute gemacht
+Notier den Ölwechsel vom Kombi 3
+Kombi 3 war zur Inspektion
+Wartung eintragen
+öhlwechsel kombi 3 war heute
+Verbandskasten im Bus 6 erneuert
+Beim Kombi 4 wurden die Bremsbeläge getauscht
+Service Kombi 3 gemacht am 22.12.2026
+@Werkstatt-Termin absagen
+Sag den Werkstatt-Termin für Bus 5 ab
+Werkstatttermin Bus 5 absagen
+Der Termin vom Bus 5 in der Werkstatt fällt aus
+storniere den werkstatttermin vom bus 5
+Lösch den Werkstatt-Termin vom Bus 5
+bus 5 termin werkstatt streichen
+Den Werkstatt-Termin für den Bus 5 brauchen wir nicht mehr
+Nimm den Termin vom Bus 5 raus
+Werkstatt Bus 5 absagen
+Sag die Werkstatt für Bus 5 ab
+der termin vom fünfer in der werkstatt fällt flach
+Termin Bus 5 stornieren
+Der Bus 5 geht doch nicht in die Werkstatt, Termin weg
+Werkstatttermin absagen
+sag an werkstatttermin vom bus 5 ab
+Cancel den Werkstatttermin für Bus 5
+XX-UE 104 Werkstatttermin absagen
+Entfern den Werkstatttermin von Bus 5
+werkstat termin bus 5 absagen
+Bus 5: Werkstatt-Termin fällt aus
+@Werkstatt-Termin verschieben|Für dieses Fahrzeug steht ab heute kein Termin
+Verschieb den Werkstatt-Termin von Kombi 4 auf den 14.01.2027
+Werkstatttermin Bus 5 auf den 14.01.2027 verschieben
+Der Bus 5 geht erst am 14.01.2027 in die Werkstatt
+bus 5 werkstatt lieber am 14.1.
+Verleg den Termin vom Bus 5 auf Donnerstag, 14.01.2027
+Termin Bus 5 eine Woche später
+schieb den werkstatttermin vom bus 5 um ne woche
+Werkstatt Bus 5 neuer Termin 14.01.2027
+Mach den Werkstatttermin vom Bus 5 am 14.01.2027 statt am alten Tag
+Der Werkstatttermin vom Bus 5 ist jetzt am 14.01.2027
+Ändere den Werkstatttermin von Bus 5 auf 14.01.2027
+Zieh den Werkstatttermin vom Bus 5 auf den 07.01.2027 vor
+Werkstatttermin verschieben
+Verschieb den Termin vom Bus 5
+verschib werkstatttermin bus 5 auf 14.01.2027
+da bus 5 werkstatttermin auf 14. jänner verschiebn
+XX-UE 104 Werkstatt auf den 14.01.2027 verschieben
+Bus 5 kann am Termin nicht, nimm den 14.01.2027 für die Werkstatt
+Setz den Werkstatttermin für Bus 5 auf den 14.01.2027
+Leg den Bus 5 Termin um auf den 14.01.2027
+@Werkstatt-Termin anlegen|Werkstatt-Termin.*
+Lege einen Werkstatt-Termin für Kombi 4 am 12.01.2027 an
+Kombi 4 am 12.01.2027 in die Werkstatt
+Werkstatttermin Kombi 4 12.01.2027
+Mach einen Termin in der Werkstatt für den Kombi 4 am 12.01.2027
+Trag für Kombi 4 einen Werkstatttermin am 12. Januar ein
+kombi 4 hat am 12.1. werkstatt
+Der Kombi 4 muss am 12.01.2027 zur Inspektion
+Plan den Ölwechsel für Kombi 4 am 12.01.2027
+TÜV-Termin für Kastenwagen 2 am 11.01.2027
+Kastenwagen 2 hat am 11.01.2027 TÜV
+Werkstatttermin für Kombi 4 nächsten Dienstag
+mach am kombi 4 an werkstatttermin am 12.01.2027
+Bus 6 am Montag zum Reifenwechsel
+Werkstatttermin anlegen
+Termin für Kombi 4 in der Werkstatt
+Neuer Werkstatttermin: Bus 6, 13.01.2027, Bremsen
+werkstattermin kombi 4 12.01.2027 anlegen
+Melde den Kombi 4 für den 12.01.2027 in der Werkstatt an
+Inspektion für Bus 6 am 13.01.2027 eintragen
+Am 12.01.2027 geht der Kombi 4 in die Werkstatt
+@Fahrzeug-Anfrage
+Lehn die Fahrzeug-Anfrage von Piet Entwurf ab: gerade ist keins frei
+Piet bekommt kein Auto, Anfrage ablehnen: keins frei
+Fahrzeuganfrage von Piet ablehnen
+Genehmige die Fahrzeuganfrage von Piet
+Gib die Fahrzeuganfrage von Piet frei
+die autoanfrage vom piet passt, freigeben
+Die Anfrage von Piet nach einem Auto ablehnen, weil alle unterwegs sind
+Piet darf ein Auto haben, Anfrage ok
+Anfrage Fahrzeug Piet Entwurf erledigen
+Sag Piet beim Auto ab: keins frei
+Lehne Piets Autoanfrage ab, gerade nichts da
+em piet sei autoanfrage ablehna
+fahrzeug anfrage piet nein, keins da
+Entscheide die Fahrzeuganfrage von Piet
+Nimm die Fahrzeuganfrage von Piet an
+Piet Entwurf: Fahrzeuganfrage genehmigt
+Die Fahrzeuganfrage ablehnen
+Fahrzeug-Anfrage von Piet bewilligen
+farzeuganfrage von piet ablehnen kein auto frei
+Piet will ein Auto, das geht nicht, ablehnen: kein Wagen frei
+@Führerschein eintragen
+Trag den Führerschein von Falk Demowski ein, Nummer B072RRE2I55, Klasse B, gültig bis 01.06.2030
+Führerschein Falk: Nummer B072RRE2I55, Klasse B, bis 01.06.2030
+Falk hat einen Führerschein, Klasse B, gültig bis 01.06.2030
+Neuer Führerschein von Falk, Klasse B und BE, bis 01.06.2030
+Der Führerschein von Falk gilt bis 01.06.2030
+führerschein falk demowski klasse b bis 01.06.2030 eintragen
+Erfasse den Führerschein von Falk, Nummer B072RRE2I55
+Speicher den Führerschein von Falk, Klasse B, 01.06.2030
+Falk hat jetzt Klasse C1, bis 01.06.2030, trag das ein
+Trag bei Falk Führerscheinklasse B ein
+Führerschein von Falk eintragen
+führerschein eintragen
+Verlänger den Führerschein von Falk bis 01.06.2030
+Falks Führerschein läuft bis 01.06.2030, eintragen
+trag an führerschein vom falk ei, klasse b, bis 01.06.2030
+Klasse B bei Falk Demowski, gültig bis 01.06.2030, Führerschein
+fürerschein falk nummer B072RRE2I55 klasse b gültig bis 01.06.2030
+Den Schein von Falk eintragen: Führerschein Klasse B, bis 01.06.2030
+Nimm den Führerschein von Falk auf, Klasse B
+Führerscheindaten Falk: B072RRE2I55, B, 01.06.2030
+@Versicherung eintragen|XX-UE [0-9]+, [^,]+, Versicherung.*
+Trag die Versicherung für Kombi 3 ein: Musterversicherung, Nummer V-100, bis 31.12.2027
+Kombi 3 ist bei der Musterversicherung, Nummer V-100, bis 31.12.2027
+Versicherung Kombi 3: Musterversicherung V-100 bis 31.12.2027
+Neue Versicherung für Bus 6, Musterversicherung, V-200, bis 31.12.2027
+versicherung bus 6 musterversicherung nr v-200 bis 31.12.2027 eintragen
+Der Bus 6 ist versichert bis 31.12.2027 bei der Musterversicherung, Nummer V-200
+Erfass die KFZ-Versicherung von Kombi 3, Musterversicherung, V-100, bis 31.12.2027
+Speicher die Police V-100 für Kombi 3, Musterversicherung, bis 31.12.2027
+Versicherungsnummer vom Kombi 3 ist V-100
+Trag bei Kombi 3 die Versicherung ein
+Versicherung eintragen
+Kombi 3 Versicherung 840 Euro im Jahr, Musterversicherung, V-100, bis 31.12.2027
+Die Versicherung vom Kombi 3 läuft bis 31.12.2027
+Versicherungsvertrag für Kombi 3 anlegen: Musterversicherung, V-100, bis 31.12.2027
+da kombi 3 is bei da musterversicherung, v-100, bis 31.12.2027
+Vollkasko für Bus 6 bei Musterversicherung, V-200, bis 31.12.2027
+versicherrung kombi 3 musterversicherung v-100 31.12.2027
+Hinterleg die Versicherung vom Bus 6: Musterversicherung, V-200, 31.12.2027
+Bus 6 neu versichert, Musterversicherung, V-200, bis Ende 2027
+Haftpflicht Kombi 3 Musterversicherung V-100 bis 31.12.2027 eintragen
+@Fahrzeugkosten eintragen|XX-UE [0-9]+, [^?]+Wofür.*
+Trag für Kombi 3 Kosten von 18 Euro für die Wäsche ein
+Kombi 3 Autowäsche 18 Euro
+18 Euro Waschen für Kombi 3
+Buch 240 Euro Reifen auf den Bus 6
+Reifen für Bus 6 haben 240 Euro gekostet
+kombi 3 waschanlage 12 euro
+Werkstattrechnung Bus 5 420 Euro
+Rechnung von der Werkstatt für den Bus 5: 420 Euro
+Kosten Bus 6 Parkgebühr 9 Euro
+Kfz-Steuer Kombi 3 180 Euro eintragen
+Ölwechsel Kombi 3 hat 95 Euro gekostet
+trag 60 euro für wischerblätter beim kombi 4 ein
+für n kombi 3 ham ma 18 euro fürs waschn zahlt
+Kosten eintragen Kombi 3
+Fahrzeugkosten eintragen
+Leasingrate Bus 6 399 Euro
+TÜV-Gebühr Kastenwagen 2 145 Euro
+Der TÜV vom Kastenwagen 2 hat 145 Euro gekostet
+kosten kombi 3 18 euro wesche
+Reparatur am Bus 5 hat 420 Euro gekostet, trag es ein
+@Fahrzeug wegnehmen
+Nimm Joris Fernbach das Fahrzeug weg
+Joris gibt den Kombi 4 zurück
+Joris braucht den Kombi 4 nicht mehr
+nimm dem joris das auto weg
+Kombi 4 von Joris zurücknehmen
+Zieh das Auto von Joris ein
+Der Kombi 4 ist wieder frei, Joris hat ihn abgegeben
+Joris fährt den Kombi 4 nicht mehr
+Joris soll das Auto abgeben
+Beende die Zuordnung von Joris zum Kombi 4
+Entzieh Joris das Fahrzeug
+Joris hat das Auto zurückgebracht
+em joris sei auto wegnehma
+Mach den Kombi 4 frei
+Fahrzeug wegnehmen
+Kombi 4 Joris Rückgabe
+Löse den Joris vom Kombi 4
+Joris hat kein Auto mehr
+nim joris das fahrzeug weg
+Trag Joris aus dem Kombi 4 aus
+@Panne eintragen|Panne.*
+Trag eine Panne für Kombi 4 ein: springt nicht an
+Kombi 4 springt nicht an
+Der Kombi 4 ist liegen geblieben
+kombi 4 liegt aufm seitenstreifen, motor aus
+Panne Bus 6: Reifen geplatzt
+Bus 6 hat einen Platten
+Motorkontrollleuchte beim Kombi 4 an
+da kombi 4 springt ned o
+Beim Bus 6 geht der Anlasser nicht
+Kombi 4 qualmt
+Batterie leer beim Kombi 4
+Meld eine Panne am Bus 6: Kühler undicht
+Kombi 4 fährt nicht mehr
+Bus 6 steht mit Motorschaden
+Panne eintragen
+Kombi 4 hat ne Panne
+panne kombi 4 spring nicht an
+Kupplung vom Bus 6 ist hin
+Der Bus 6 verliert Öl
+Joris steht mit dem Kombi 4 auf der A9, Reifen platt
+@Fahrzeug sperren
+Sperr Kleinwagen 8: Bremse defekt
+Kleinwagen 8 sperren, Bremse defekt
+Den Kleinwagen 8 darf keiner mehr fahren, Bremse kaputt
+sperr ma den achter, die bremse is hin
+Kleinwagen 8 ist gesperrt wegen Bremse
+Nimm den Kleinwagen 8 aus dem Verkehr, Bremse defekt
+Setz den Bus 6 auf gesperrt: kein TÜV
+Bus 6 außer Betrieb, Lenkung defekt
+Leg den Kleinwagen 8 still: Bremsen
+kleinwagen 8 sperrn bremse
+Fahrverbot für Kleinwagen 8, Bremse defekt
+Bus 6 nicht mehr benutzen, Lenkung kaputt
+Mach den Kleinwagen 8 dicht, Bremse defekt
+Fahrzeug sperren
+Sperr den Bus 6
+sper kleinwagen 8 bremse defekt
+XX-UE 107 sperren: Bremse defekt
+an achta sperrn, bremsn hi
+Der Bus 6 bleibt stehen bis die Lenkung gemacht ist
+Bus 6 vorläufig sperren, Unfall
+@Fahrzeug wieder verfügbar
+Bus 5 ist wieder verfügbar
+Bus 5 ist wieder da
+Der Bus 5 ist repariert
+bus 5 läuft wieder
+Bus 5 aus der Werkstatt zurück
+Der Bus 5 ist fertig in der Werkstatt
+Gib den Bus 5 wieder frei
+Entsperr den Bus 5
+bus 5 is wieda ganz
+Setz den Bus 5 auf verfügbar
+Der Bus 5 kann wieder fahren
+Bus 5 Reparatur erledigt
+Stell den Bus 5 wieder auf einsatzbereit
+Bus 5 wieder einsatzbereit
+da fünfer is wieder ganz
+Bus 5 freigeben, Schaden behoben
+Heb die Sperre vom Bus 5 auf
+XX-UE 104 wieder verfügbar
+bus 5 wider verfügbar
+Fahrzeug wieder verfügbar
+@Protokoll anfordern
+Fordere das Protokoll von Joris Fernbach an
+Von Joris fehlt das Übergabeprotokoll
+Joris soll das Fahrzeugprotokoll machen
+protokoll vom joris anfordern
+Erinner Joris an das Protokoll vom Auto
+Hol das Übergabeprotokoll von Joris ein
+Joris muss noch das Protokoll für Kombi 4 ausfüllen
+Schick Joris eine Erinnerung fürs Übergabeprotokoll
+Übergabeprotokoll Joris anfordern
+der joris hat kei protokoll gmacht, forder des an
+Protokoll für Kombi 4 anfordern
+Fordere die fehlenden Protokolle an
+Mahn das Protokoll bei Joris an
+Bitte Joris um das Übergabeprotokoll
+Protokoll anfordern
+Joris Fernbach: Protokoll fehlt, bitte anfordern
+protokol von joris anfordern
+Ich brauche das Übernahmeprotokoll von Joris
+Lass Joris das Protokoll nachreichen
+Fahrzeugprotokoll von Joris Fernbach nachfordern
+@Meldung an die Versicherung.*
+Bereite die Meldung an die Versicherung für Bus 5 vor
+Meld den Schaden vom Bus 5 der Versicherung
+Versicherung über den Schaden am Bus 5 informieren
+schreib der versicherung wegen dem bus 5
+Bus 5 Schaden der Versicherung melden
+Schadenmeldung an die Versicherung für Bus 5
+Der Schaden am Bus 5 muss zur Versicherung
+Mach die Versicherungsmeldung für den Bus 5 fertig
+versicherungsmeldung bus 5
+Setz ein Schreiben an die Versicherung auf, Bus 5
+Kombi 4 Unfall der Versicherung melden
+Die Versicherung braucht die Meldung vom Bus 5
+meld des vom bus 5 da versicherung
+Schadensanzeige für Bus 5 vorbereiten
+Meldung an die Versicherung vorbereiten
+Versicherungsfall Bus 5 melden
+Gib den Schaden Bus 5 an die Versicherung weiter
+XX-UE 104 bei der Versicherung melden
+versicherung schaden bus 5 meldn
+Unfallmeldung an die Versicherung, Bus 5
+@Führerschein geprüft.*
+Die Führerscheinkontrolle von Enno Sandmark ist heute gemacht
+Ich habe den Führerschein von Enno geprüft
+Führerschein Enno kontrolliert
+ennos führerschein hab i gsehn, passt
+Hab mir den Führerschein von Enno angeschaut, ist gültig
+Führerscheinprüfung Enno erledigt
+Enno Führerschein geprüft am 24.12.2026
+Trag ein, dass der Führerschein von Enno geprüft ist
+Kontrolle Führerschein Enno Sandmark ok
+Haken an den Führerschein von Enno
+Führerscheinkontrolle Enno heute
+Bei Enno den Führerschein als geprüft eintragen
+führerschein enno gecheckt
+Enno hat seinen Führerschein gezeigt
+Setz die Führerscheinkontrolle von Enno auf heute
+Führerscheinkontrolle eintragen
+Führerschein von Enno ist kontrolliert und in Ordnung
+fürerschein enno geprüft
+Halbjährliche Führerscheinkontrolle bei Enno gemacht
+Enno Sandmark Führerschein Sichtkontrolle erledigt

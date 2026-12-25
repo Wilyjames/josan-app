@@ -22,6 +22,8 @@ export const GELD_WIDERRUF = Object.freeze({
   vorschussEintragen: { porte: "vorschussEintragenZurueck", text: "Den neuen Vorschuss wieder löschen" },
   vorschussLoeschen: { porte: "vorschussLoeschenZurueck", text: "Den Vorschuss wieder eintragen" },
   vorschussVomLohn: { porte: "vorschussVomLohnZurueck", text: "Den Abzug zurücknehmen" },
+  lohnBezahltEintragen: { porte: "lohnBezahltEintragenZurueck", text: "Den Eintrag „bezahlt“ wieder wegnehmen" },
+  lohnBezahltWeg: { porte: "lohnBezahltWegZurueck", text: "Die Zahlung wieder eintragen" },
   rechtSetzen: { porte: "rechtZurueck", text: "Das Recht wieder wie vorher setzen" },
   importNamenZuordnen: { porte: "importNamenZurueck", text: "Die alten Namen wieder in den Plan setzen" },
   azkReglerSetzen: { porte: "azkReglerZurueck", text: "Die alte Einstellung wieder nehmen" },
