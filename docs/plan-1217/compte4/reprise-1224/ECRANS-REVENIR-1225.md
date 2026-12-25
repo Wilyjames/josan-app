@@ -1,0 +1,29 @@
+# ORDRE DU CHEF, 25.12.2026 ~09:15 · URGENT, passe avant tout le reste
+
+Ses mots : « bcp decran ont ete mssquer ou casser par le css ds plusieursmodule..mm ds material..trop d ecran ont ete casser et masquer..mm ds le module ln kraftoß..c est le cas ds tte les modules..ces ecran la doivent urgemment revenir...javais demander un audit de fonction sans ecran ainsi que leur correction »
+
+## Pourquoi les relevés d'avant n'ont rien vu
+Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `css:neu_unten_1221`, `css:v2_quellen_unten_1221`, `css:v2_lage_…_1221` étaient DÉJÀ allumés ce jour-là. La référence était donc peut-être déjà abîmée. Et les relevés comptent des textes et des boutons, pas ce que l'œil voit.
+
+## À faire, chacun ses modules
+1. **Référence = la production d'AVANT le premier habillage** (le dernier état avant le 19.12., clés de ce jour-là ; `etude-v2/PROD-STAND-1218.md`), pas le 22.12.
+2. Monter les deux, mêmes données inventées, CHAQUE onglet et sous-onglet, 1440 et 390, tous les replis fermés comme à l'ouverture. **Regarder les images à l'œil**, côte à côte.
+3. Relever aussi par mesure : élément avec du texte mais `display:none`, `visibility:hidden`, hauteur 0, coupé par `overflow`, couvert par un autre, hors de la page, replié alors qu'il était ouvert, repoussé en bas de page alors qu'il était en haut.
+4. Tout ce qui a disparu, est cassé, coupé ou replié sans un ordre écrit du Chef : **le remettre à l'écran, à sa place d'avant**. Un habillage qui casse perd : on corrige la règle, ou on dit la clé à éteindre.
+5. Rendre ici (tableau dessous) : module · onglet · ce qui manquait · la cause exacte (fichier:ligne ou clé, date, sur quel ordre) · corrigé par · image avant et après. Un petit sha par module, tout de suite, sans attendre les autres.
+
+| Fenêtre | Modules |
+|---|---|
+| A4 | Material (tous les onglets, QR compris) · Fuhrpark · Unterkunft · Fahrgemeinschaft |
+| FONCTIONS-2 | Kraftstoff (tous les onglets) · Dokumente · Verwaltung · Kunden · Einstellungen |
+| LOTS-RESTES | Leistungsnachweise (tous les onglets, Postfach, Versand) |
+| FONCTIONS-1 | Lage · Wochenplan · Koordination · Durchführung · Projekte · Projektierung · Team |
+| CSS-BUERO | Lohn · Abwesenheiten · Urlaub · Anträge · Personal · Stunden |
+| Z2 | Finanzen · Kosten · Wirtschaft · Rentabilität · Statistik · Cockpit |
+| Z1 | Stammdaten · QM · Audit · Tagesberichte · Arbeitsunfall |
+| MA-TELEFON | toute l'app du Mitarbeiter et du Sakra |
+| Z3 | l'outil du point 3 dans `alle-schirme.mjs`, pour qu'aucune pose ne puisse plus cacher un écran sans que l'essai soit rouge |
+
+## Rendus
+| Module | Onglet | Ce qui manquait | Cause, depuis quand, sur quel ordre | Corrigé par | Images |
+|---|---|---|---|---|---|
