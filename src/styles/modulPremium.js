@@ -42,18 +42,6 @@ export const MODUL_PREMIUM_CSS = `
 .mat-mod>.mod-kopf{order:-4}
 .mat-mod>.mod-bereiche{order:-3}
 .mat-mod>.plan-toolbar{order:-2;margin:0}
-.mat-mod[data-mat-seg="woche"]>.plan-toolbar [data-gruppe]:not([data-gruppe="planung"]),
-.mat-mod[data-mat-seg="ar"]>.plan-toolbar [data-gruppe]:not([data-gruppe="planung"]),
-.mat-mod[data-mat-seg="bestand"]>.plan-toolbar [data-gruppe]:not([data-gruppe="lager"]),
-.mat-mod[data-mat-seg="abgleich"]>.plan-toolbar [data-gruppe]:not([data-gruppe="lager"]),
-.mat-mod[data-mat-seg="verbrauch"]>.plan-toolbar [data-gruppe]:not([data-gruppe="analyse"]),
-.mat-mod[data-mat-seg="lage"]>.plan-toolbar [data-gruppe]:not([data-gruppe="analyse"]),
-.mat-mod[data-mat-seg="verfolgung"]>.plan-toolbar [data-gruppe]:not([data-gruppe="verfolgung"]),
-.mat-mod[data-mat-seg="verlauf"]>.plan-toolbar [data-gruppe]:not([data-gruppe="verfolgung"]),
-.mat-mod[data-mat-seg="miete"]>.plan-toolbar [data-gruppe]:not([data-gruppe="miete"]){display:none}
-.mat-verf[data-qr-zentrale][data-qr-gruppe="ueberblick"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="ueberblick"]),
-.mat-verf[data-qr-zentrale][data-qr-gruppe="pruefen"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="pruefen"]),
-.mat-verf[data-qr-zentrale][data-qr-gruppe="archiv"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
 .mat-mod>.plan-toolbar,.mat-verf[data-qr-zentrale]>.plan-toolbar{padding:0 2px;border-bottom:1px solid color-mix(in srgb,var(--tinte) 8%,transparent);gap:8px 14px;align-items:flex-end}
 .mat-mod .seg2.mat-reiter,.mat-verf[data-qr-zentrale]>.plan-toolbar .seg2{background:transparent;padding:0;gap:4px;border-radius:0}
 .mat-mod .seg2.mat-reiter>button,.mat-verf[data-qr-zentrale]>.plan-toolbar .seg2>button{background:transparent;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
@@ -124,10 +112,6 @@ export const MODUL_PREMIUM_CSS = `
 .uk-bereich[data-uk-zentrale]{display:flex;flex-direction:column;gap:14px}
 .uk-bereich[data-uk-zentrale]>.mod-kopf{order:-2}
 .uk-bereich[data-uk-zentrale]>.mod-bereiche{order:-1}
-.uk-bereich[data-uk-gruppe="entscheiden"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="entscheiden"]),
-.uk-bereich[data-uk-gruppe="bestand"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="bestand"]),
-.uk-bereich[data-uk-gruppe="baustellen"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="baustellen"]),
-.uk-bereich[data-uk-gruppe="vertraege"]>[data-reiter="uk"]>button[data-gruppe]:not([data-gruppe="vertraege"]){display:none}
 .uk-bereich[data-uk-zentrale]>[data-reiter="uk"]{background:transparent;padding:0;gap:4px;border-radius:0;margin-bottom:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
 .uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 .uk-bereich[data-uk-zentrale]>[data-reiter="uk"]>button:hover{color:var(--tinte)}
@@ -140,10 +124,6 @@ export const MODUL_PREMIUM_CSS = `
 .fg-bereich[data-fg-zentrale]>.mod-kopf{order:-2}
 .fg-bereich[data-fg-zentrale]>.mod-bereiche{order:-1}
 .fg-bereich[data-fg-zentrale]>*{margin-top:0;margin-bottom:0}
-.fg-bereich[data-fg-gruppe="planen"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="planen"]),
-.fg-bereich[data-fg-gruppe="fahrten"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="fahrten"]),
-.fg-bereich[data-fg-gruppe="probleme"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="probleme"]),
-.fg-bereich[data-fg-gruppe="statistik"]>[data-reiter="fg"]>button[data-gruppe]:not([data-gruppe="statistik"]){display:none}
 .fg-bereich[data-fg-zentrale]>[data-reiter="fg"]{background:transparent;padding:0;gap:4px;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
 .fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 .fg-bereich[data-fg-zentrale]>[data-reiter="fg"]>button>.linien-icon{flex:none;color:var(--tx-gold)}
