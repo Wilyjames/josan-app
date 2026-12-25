@@ -581,3 +581,19 @@ Le meilleur : Mitarbeiter, 12 justes sur 18 (14 bien servis), après le travail 
 Trois cartes à réparer, présentes avec et sans lui : « i brauch für samstag en neunsitzer » propose un Urlaub (Fuhrpark) ; « joris und bruno tauschen zimmer » n'écrit qu'une tâche ; « ich krank bis montag » n'inscrit que le lundi (a5-krank-bis-1225 le répare sans doute, pas rejoué).
 **Ce que ces chiffres disent** : à chaque vague les phrases réparées passent, et les suivantes tombent au même endroit (34 %, 33 %, 28 % sur trois tirages différents). Ajouter des phrases aux règles ne fait pas monter ce chiffre. Causes qui reviennent dans plusieurs profils : la correction en route (« ab Montag, ne halt, ab Dienstag »), « ich / mein » lu comme tout le monde, la deuxième demande perdue, « an alle » sans destinataire, l'ordre qui reçoit une réponse de question. L'essai avec l'IA (01:04 cette nuit, 60 questions au plus) dira ce qu'elle rattrape.
 Phrases ratées par fenêtre : `wily-fehler/A-COTE-176.md`. Il reste 424 phrases neuves.
+
+
+### 12:13 · 187 autres phrases que personne n'a vues (12 par profil, 7 pour Mitarbeiter), sans IA
+Tête mesurée : b28fe922323 (c4/z0-allgemein-1225 : zug50, S1, S2, S5, MA-3 790f993e6f2, lecteur ef6d89eb4fb, et l'entrée de Z0 : souabe, palatin, « komma » dicté, correction en route).
+
+| | justes | « Meinst du » avec la bonne réponse | refus juste | « rien fait » | pas compris | à côté |
+|---|---|---|---|---|---|---|
+| lecteur éteint | 60 (32 %) | 13 | 1 | 31 | 21 | 61 |
+| lecteur allumé | 64 (34 %) | 14 | 5 | 25 | 17 | 62 |
+
+Bien servis : 74 puis 83 sur 187 (40 % puis 44 %) ; à l'examen d'avant, 67 puis 70 sur 176 (38 % puis 40 %). Les tirages sont petits : l'écart de 28 à 32 % peut venir du hasard.
+Ce qui a vraiment changé : Einsatzleitung 0 sur 10 puis **8 sur 12**, Fuhrpark 1 sur 10 puis **7 sur 12**. C'est l'effet de la traduction du palatin et du souabe à l'entrée, elle vaut pour toutes les phrases, pas pour une liste.
+Lecteur allumé : 5 justes gagnées, 1 perdue (« Wer nemmt de Dario mit, un wann holt der en ab »), aucune carte dangereuse de plus, aucun bouton contraire (13 boutons : 1 exact, 6 à moitié, 6 à côté).
+Cinq cartes à réparer d'abord, les mêmes avec et sans lui : GEFAHR dans `wily-fehler/A-COTE-187.md`, en tête de chaque fenêtre.
+**Pour le Chef, franchement** : 95 sur 100 ne viendra pas par des règles écrites à la main. Sur quatre tirages neufs, Wily reste entre 28 et 34 %. Il reste l'IA comme lecteur des phrases inconnues ; elle n'est pas mesurée, son quota était vide ce matin. Essai cette nuit à 01:04.
+Il reste 237 phrases neuves.
