@@ -6,7 +6,7 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo, sSet } = await import("../../../storage.js"), { packWeek } = await import("../../../woche.js"), { setVerlaufAkteur } = await import("../../../verlauf.js");
-const { ausfuehren, zuruecknehmen, wahlLesen, wissenLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, nachweisWissenSetzen, verwDing, verwWissenSetzen } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
+const { ausfuehren, zuruecknehmen, wahlLesen, wissenLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing, verwWissenSetzen } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
 const { notificationsRepository } = await import("../../../../modules/notifications/repository.js");
 
 const NAMEN = ["Falk Demowski", "Bruno Probst-Probe", "Alba Testmann", "Piet Entwurf", "Joris Fernbach"], MA = NAMEN.map((name, i) => ({ id: `pa-ma-0${i + 1}`, name, vertrag: "vollzeit_168" })), id = (n) => MA.find((m) => m.name.startsWith(n)).id;
@@ -56,7 +56,7 @@ describe("Nachweise", () => {
   });
   it("der Knopf liest vorher : nur wer wirklich eine Nachricht bekommt, zählt ; fehlt eine Person, steht keine Personenzahl da", async () => {
     const D = [{ id: "dokument:d1" }, { id: "dokument:d3" }, { id: "mitarbeiter:pa-ma-03" }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("3 Nachweise anfordern");
-    expect(await wissenLesen({ ursache: "nachweis", dinge: D, wer: V })).toBe(true); expect(knoepfeFuer("nachweis", D, V).knoepfe[0]).toMatchObject({ knopf: "2 Personen den neuen Nachweis anfordern", n: 2 }); expect(glocken).toHaveLength(0); nachweisWissenSetzen(Object.fromEntries(D.map((d) => [d.id, null])));
+    expect(await wissenLesen({ ursache: "nachweis", dinge: D, wer: V })).toBe(true); expect(knoepfeFuer("nachweis", D, V).knoepfe[0]).toMatchObject({ knopf: "2 Personen den neuen Nachweis anfordern", n: 2 }); expect(glocken).toHaveLength(0); verwWissenSetzen(null);
   });
   it("Frist kommt erst : der Vorbote führt zur Meldung dahinter ; ein Vorbote ohne Papier bekommt diesen Knopf nicht", async () => {
     const Z = { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung" }, T = verwLoesenTueren({ ...VERW_HAUS, quellen: async () => new Map([["vorwarnung:a1", "kompass:nachweis_laeuft_ab:dokument:person-pa-ma-03:dt-eh"]]) });

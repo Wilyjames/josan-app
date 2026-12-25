@@ -31,6 +31,12 @@ const NACH_TUER = Object.freeze({
 const NACH_KNOPF = Object.freeze({
   "zahlung-nachfassen": uebergeben("verwaltung"), "defizit-pruefen": uebergeben("statistiker"), "defizit-nachtrag": uebergeben("projektmanager"), "defizit-rechnung": uebergeben("lnb"), "zuordnung-annehmen": "zugeordnet", "zuordnung-alle": "auf alle verteilt",
   "lohn-abzug-ja": "bestätigt", "lohn-abzug-nein": "abgelehnt", "lohn-vorschuss-ja": "genehmigt", "lohn-vorschuss-nein": "abgelehnt", "fahrzeug-unterschrift": "erinnert", "beleg-nachricht": "Nachricht gesendet",
+  "zahlung-schreiben": uebergeben("verwaltung"), "rechnung-nachweise": "Nachweise angefordert", "vertrag-nachtrag": uebergeben("projektmanager"), "ln-annehmen": "angenommen", "konto-mail-fehlt": "E-Mail eingetragen", "schulung-termin": "Termin eingetragen",
+  "nk-massnahme": "Maßnahme festgelegt", "nk-massnahme-eigene": "Maßnahme festgelegt", "nk-stellungnahme": "angefordert", "nk-schliessen": "abgeschlossen", "nk-frist": "verlängert", "unfall-angaben": "angefordert", "unfall-fertig": "abgeschlossen",
+  "fahrzeug-reparatur-geben": "zur Freigabe gegeben", "fahrzeug-reparatur-bitten": "Freigabe erbeten", "fahrzeug-reparatur-freigeben": "Reparatur freigegeben",
+  "bett-buchen": "Unterkunft gebucht", "bett-nicht-noetig": "fährt täglich", "aufenthalt-ja": "wohnt noch dort", "aufenthalt-auszug": "ausgezogen", "fahrt-planen": "Fahrt geplant", "fahrt-fahrer": "Fahrt eingetragen", "adresse-baustelle": "Adresse eingetragen", "adresse-person": "Adresse eingetragen",
+  "zusage-fahrt-erinnern": "erinnert", "zusage-fahrt-eintragen": "fährt mit", "fahrzeug-fahrt-auto": "Auto getauscht", "fahrzeug-vorschlag-weg": "verworfen", "fahrzeug-problem-geklaert": "geklärt", "fahrzeug-bedarf-geben": "Fahrzeug gegeben", "termin-bedarf-geben": "Fahrzeug gegeben",
+  "todo-erledigt": "erledigt", "todo-nachweis": "erledigt", "todo-erinnern": "erinnert", "todo-frist": "neue Frist", "todo-weitergeben": (_d, { eingabe }) => (DIENST[eingabe] ? uebergeben(eingabe) : "weitergegeben"),
 });
 /** Le mot d'un bouton pour une chose ; "" : personne ne l'a écrit (dit par le test danach.test.js, jamais remplacé par « erledigt »). */
 export function wortDanach(l, ding, { eingabe = "", wer = null } = {}) {
