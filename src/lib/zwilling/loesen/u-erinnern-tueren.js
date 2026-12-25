@@ -67,4 +67,6 @@ async function lnErinnernZurueck({ neu, ...args }, wer) {
   const r = await erinnernZurueck(args, wer); if (!r.getan.length) return r;
   const { lnAnfrageRepository } = await import("../../../modules/ln/anfrageRepository.js"); for (const key of L(neu)) await lnAnfrageRepository.erledigen({ key, grund: "Im Zwilling zurückgenommen" }); return r;
 }
-export const TUEREN = { belegErinnern, lnErinnern, lnWissen, lnErinnernZurueck, erinnernZurueck };
+/** Vor dem Druck (rechnung-nachweise) : bei welchen Sachen wird wirklich jemand gefragt ; nicht gelesen : null. */
+async function lnErinnernKann({ dinge }, wer) { const r = await lnFehlt(ids(dinge), wer); return r ? r.los.map((x) => x.id) : null; }
+export const TUEREN = { belegErinnern, lnErinnern, lnErinnernKann, lnWissen, lnErinnernZurueck, erinnernZurueck };
