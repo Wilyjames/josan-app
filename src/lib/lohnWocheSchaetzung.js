@@ -8,19 +8,19 @@
 //  Pas de clé neuve : un comportement (l'ÜZ par jour) = une clé, celle de la paie.
 // ============================================================
 import { lohnVoll, statusWirkung, mitUezTagesVorlauf } from "./lohn.js";
-import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";
+import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js"; import { mitNamenAusStamm } from "./namenAusPlan1225.js";
 
 /** L'estimation « Lohn ≈ » d'une semaine : Σ lohnVoll(…, { schaetzung: true }).total.
  *  `datumVon(x)` = le jour de l'Einsatz, `istVon(x)` = son relevé Ist (ou undefined). */
 export function wochenLohnSchaetzung(sd, einsaetze, datumVon, istVon) {
-  const liste = einsaetze || [];
+  const roh = einsaetze || [], liste = mitNamenAusStamm(roh, sd);   // Z2, 25.12.2026 : ein im Plan anders geschriebener Name zählt auch hier mit ; Tag und Ist werden am Einsatz des Plans gefragt.
   if (!lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))
-    return liste.reduce((s, x) => s + lohnVoll(sd, { ...x, wirk: statusWirkung(x.status) }, datumVon(x), istVon(x), { schaetzung: true }).total, 0);
-  const datiert = liste.map((x) => ({ ...x, date: datumVon(x) }));
+    return liste.reduce((s, x, i) => s + lohnVoll(sd, { ...x, wirk: statusWirkung(x.status) }, datumVon(roh[i]), istVon(roh[i]), { schaetzung: true }).total, 0);
+  const datiert = liste.map((x, i) => ({ ...x, date: datumVon(roh[i]) }));
   const vorlauf = mitUezTagesVorlauf(datiert);
   return liste.reduce((s, x, i) => {
     const v = vorlauf[i] && vorlauf[i].uezVorlaufMin;
     const e = v != null ? { ...x, wirk: statusWirkung(x.status), uezVorlaufMin: v } : { ...x, wirk: statusWirkung(x.status) };
-    return s + lohnVoll(sd, e, datumVon(x), istVon(x), { schaetzung: true }).total;
+    return s + lohnVoll(sd, e, datumVon(roh[i]), istVon(roh[i]), { schaetzung: true }).total;
   }, 0);
 }

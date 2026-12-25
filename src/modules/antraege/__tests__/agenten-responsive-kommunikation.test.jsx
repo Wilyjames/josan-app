@@ -240,7 +240,7 @@ describe("les ancres des sondes a9-r04 / r09 / r10 / r18 sont intactes", () => {
     expect(src).toMatch(/className="kf-lt-akt no-print"/);
     expect(src).toContain('onClick={() => wrap("abgelehnt")}');
     expect(src, "un refus exige son motif (n°221)")
-      .toContain('disabled={!dateiGeprueft || !clean(notiz)}');
+      .toContain('disabled={!dateiGeprueft || !(clean(notiz) || ohneGrundOk(a.typ))}');   // A1 25.12 (COORD) : Vorschuss sans motif, Tausch jamais
   });
 
   it("a9-r04 · « ✕ Ablehnen » reste désactivé tant que le Grund est vide, et il dit pourquoi", () => {

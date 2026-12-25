@@ -136,7 +136,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 223,
+   "lignes": 224,
    "tranches": [
     [
      1,
@@ -157,6 +157,11 @@
      222,
      223,
      "Changement depuis le registre, relu le 25.12 (diff entier) : une Freigabe reprise par « Rückgängig » laisse la paie prête ; une reprise avec un vrai motif reste à trancher ; pur."
+    ],
+    [
+     224,
+     224,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : « ohne Stundensatz » compte des personnes, avec leurs Schichten, comme la Statistik ; un nom du plan sans fiche est dit à part (« nicht im Personal ») : il s'attribue, il ne reçoit pas de taux ; pur."
     ]
    ]
   },

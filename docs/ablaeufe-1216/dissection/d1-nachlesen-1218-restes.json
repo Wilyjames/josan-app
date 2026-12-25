@@ -351,6 +351,16 @@
      "Neuf, lu en entier le 2026-12-25 : « Zu tun » : chaque Schicht ouverte d'un jour déplié, une fois, comme chose du Zwilling ; un jour ouvert à la main reste montré quand son dernier point est réglé, avec « Rückgängig » ; sans Funktion : pas dedans ; pur."
     ]
    ]
+  },
+  "src/modules/ma-design/letzterPlan.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     51,
+     51,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : la dernière semaine gardée sur l'appareil porte aussi le propre nom de la personne, pour que la tête du premier écran la salue ; lié au compte (konto), rien d'une autre personne."
+    ]
+   ]
   }
  }
 }

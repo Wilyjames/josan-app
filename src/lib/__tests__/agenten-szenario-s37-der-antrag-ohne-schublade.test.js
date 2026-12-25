@@ -30,6 +30,7 @@
 //  tenir seule — que le type existe partout où le circuit le lit, et nulle
 //  part où il ne doit PAS entrer.
 // ============================================================
+import { ohneGrundOk } from "../../modules/antraege/ohneGrund.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung } from "../../modules/abwesenheit/logic.js";
@@ -89,7 +90,8 @@ describe("S37 · le type qui manquait", () => {
     // tant qu'il est vide. C'est la cellule « Anträge (refus) » du scénario.
     const ablehnen = APP.match(/const antragAblehnen=async\(a\)=>\{[\s\S]*?\n {2}\};/);
     expect(ablehnen, "la porte du refus").toBeTruthy();
-    expect(ablehnen[0], "le motif est obligatoire").toMatch(/pflicht:true/);
+    expect(ablehnen[0], "le motif est obligatoire").toMatch(/pflicht:!ohneGrundOk\(a\.typ\)/);   // A1 25.12 (COORD) : Urlaub et Krank sans motif ; « sonstige » le demande toujours
+    expect(ohneGrundOk("sonstige")).toBe(false);
     // Et AUCUN bouton d'écran ne court-circuite ce dialogue en appelant
     // directement le statut refusé.
     expect(APP).not.toMatch(/setStatus\([^)]*"abgelehnt"\s*\)/);

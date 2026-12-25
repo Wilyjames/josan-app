@@ -5,7 +5,7 @@ import { clean, euro } from "./format.js";
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, ZUSCHLAG_DEF, maByName, vmaRegelAm, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaJeTagSammler } from "./vmaJeTag1225.js"; import { beitragsfreiVon } from "./beitragsfrei1225.js";
 import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
-import { doppelzeilenVon } from "../modules/lohn/doppelzeile.js"; import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
+import { mitNamenAusStamm } from "./namenAusPlan1225.js"; import { doppelzeilenVon } from "../modules/lohn/doppelzeile.js"; import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
 import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js"; import { fuelVerbrauch, fuelZielMitTreffpunkt, FLOTTE_FUELWK_SCHALTER } from "./fuelwkTreffpunkt.js"; import { schalterAn as fuelwkSchalterAn } from "./schalterKarte.js";   // KS-12 · F-01/F-02 (AUS flotte:fuelwk_treffpunkt) ; lecteur pur T40 B, pas backendFlag
@@ -281,7 +281,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   const O=opts||{};
   const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
   const reg=(O.rechnreg&&O.rechnreg.rows)||[];
-  let all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);yield;
+  let all=mitNamenAusStamm((O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data),sd).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);yield;
   let valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
