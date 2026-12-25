@@ -16,3 +16,14 @@ export function wilyFadenAn() {
 }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function wilyFadenSetzen(an) { forciert = an == null ? null : !!an; }
+
+// « tu dois également inclure Wily dans Team côté Dispo … pour tous les profils Dispo » (Chef, 25.12.2026). CLÉ NEUVE, ÉTEINTE : team:wily_buero_1225.
+//   AUS : Team du bureau d'hier. AN : la ligne « Frag Wily » en tête des Chats, le chat, et ses liens vers le Digitaler Zwilling.   Fiche : docs/schalter/team-wily-buero-1225.md
+export const WILY_BUERO_SCHALTER = "team:wily_buero_1225";
+let forciertBuero = null;
+export function wilyBueroAn() {
+  if (forciertBuero !== null) return forciertBuero;
+  try { return schalterAn(WILY_BUERO_SCHALTER) === true; } catch { return false; }
+}
+/** Banc seulement : true / false force la clé, null rend la main à la carte. */
+export function wilyBueroSetzen(an) { forciertBuero = an == null ? null : !!an; }

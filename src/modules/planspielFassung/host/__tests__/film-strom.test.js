@@ -31,5 +31,6 @@ describe("filmStrom", () => {
   it("paie, demandes et santé restent fermées : ni nom, ni sorte ; la machine se tait", () => {
     for (const x of [{ domaene: "zeitbefund", aktion: "lohn_freigegeben" }, { domaene: "antraege", aktion: "krankmeldung_eingereicht" }]) { const t = JSON.stringify(gesteVon(zeile("a", 0, { ...x, details: { mitarbeiter: "Person B" }, vorher: "1 200", grund: "krank" }))); expect(t).toContain("Vorgang"); for (const w of ["Person A", "Person B", "krank", "1 200"]) expect(t).not.toContain(w); }
     expect(gesteVon(zeile("a", 0, { details: { person: true } })).person).toBe("Person A");
+    expect(gesteVon(zeile("s", 0, { domaene: "einsatzsteuerung", aktion: "ma_status_gemeldet", ref: "21.12-27.12.26:0:2:x", nachher: "Feierabend" }))).toMatchObject({ was: "Feierabend gemeldet", nach: "baustelle", nachher: "" });
   });
 });
