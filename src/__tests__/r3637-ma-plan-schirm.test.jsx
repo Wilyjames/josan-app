@@ -48,7 +48,7 @@ describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Wily-Zei
   it("MaPlan bekommt die kompakte LN-Zeile ; die Wily-Zeile steht seit r363.8 am Seitenende, nicht mehr unter der Schichtkarte", () => {
     expect(MA).toMatch(/<MaPlan lnZeile=\{<MaGrosseWarnung[^>]*kompakt/);
     expect(MA).not.toContain("josanZeile={");
-    expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
+    expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende"><NachErstemBild>{()=>maBand(true)}</NachErstemBild></div>}</div>');   // 25.12. (perf:ma_erstes_bild_1225) : dieselbe Zeile am Seitenende, sie wartet nur auf das erste Bild
   });
   it("in MaPlan : Wochenwahl < Schichtkarte < LN-Zeile < Wily-Zeile < Tage", () => {
     const i = (s) => MAPLAN.indexOf(s);
