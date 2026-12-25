@@ -27,7 +27,7 @@ const VERLAUFK = (() => {
     if (g.k === 'ein') {
       const raus = l.filter(q => /entfernt/.test(q.a)), rein = l.filter(q => q.a === 'schicht_zugewiesen'), R0 = eins(raus.map(ma)), E0 = eins(rein.map(ma)), r = R0.length, e = E0.length, n = eins(l.map(q => tagL(q) + '|' + q.d)).length, S0 = eins(l.map(tagL)).length > 1 || n > 1 ? 'den Schichten' : 'der Schicht';
       if (r && !e) return [`${P(r, R0[0])} aus ${S0} in ${bn} genommen`, [T, r > 1 ? nam(R0) : ''].filter(Boolean).join(' · ')]; if (e && !r) return [`${P(e, E0[0])} für ${bn} eingeteilt`, [T, e > 1 ? nam(E0) : ''].filter(Boolean).join(' · ')];
-      if (r && e) return [`Team in ${bn} geändert: ${zahl(r, 'Person', 'Personen')} heraus, ${e} neu`, [T, 'heraus: ' + nam(R0), 'neu: ' + nam(E0)].filter(Boolean).join(' · ')]; return [`Einteilung in ${bn} geändert`, T];
+      if (r && e) return [`Team in ${bn} geändert: ${zahl(r, 'Person', 'Personen')} heraus, ${e} neu`, [T, 'heraus: ' + nam(R0), 'neu: ' + nam(E0)].filter(Boolean).join(' · ')]; return [bn ? `Einteilung in ${bn} geändert` : 'Einteilung geändert', T];
     }
     if (g.k === 'kor') return KORREKTUR.satz(l, bn, T);
     if (g.k === 'plan') { const n = (/auf (\d+) Tage?/.exec(l[l.length - 1].l) || [])[1]; return [`Plan für ${bn} geändert${n ? `, gilt für ${zahl(+n, 'Tag', 'Tage')}` : ''}`, kw ? 'KW ' + kw : '']; }

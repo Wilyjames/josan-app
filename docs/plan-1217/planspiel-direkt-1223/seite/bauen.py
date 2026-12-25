@@ -21,7 +21,7 @@ const BAU={da:false,l:[],weg:new Set()},spaet=f=>(...a)=>{if(BAU.da)return f(...
 const setTimeout=(f,ms,...a)=>{const id=window.setTimeout(()=>{if(BAU.da)return f(...a);BAU.l.push([id,()=>f(...a)])},ms);return id},clearTimeout=id=>{if(!BAU.da)BAU.weg.add(id);window.clearTimeout(id)},setInterval=(f,ms,...a)=>window.setInterval(()=>{if(BAU.da)f(...a)},ms);
 const requestAnimationFrame=f=>window.requestAnimationFrame(spaet(f)),[MutationObserver,ResizeObserver,IntersectionObserver]=['MutationObserver','ResizeObserver','IntersectionObserver'].map(n=>window[n]&&class extends window[n]{constructor(f,o){super(spaet(f),o)}});"""
 LUFT='\nawait atme();\n'
-FERTIG="BAU.da=true;for(const[id,f]of BAU.l.splice(0))if(!BAU.weg.has(id))window.setTimeout(f,0);BAU.weg.clear();"
+FERTIG="BAU.da=true;for(const[id,f]of BAU.l.splice(0))if(!id||!BAU.weg.has(id))window.setTimeout(f,0);BAU.weg.clear();"
 CSS=''.join(r(f[len(D):]) for f in sorted(glob.glob(D+'stil-*.css')) if not f.endswith('stil-neu.css'))
 ZUS={os.path.basename(f)[7:-5]:json.loads(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(D+'echt/bau/zusatz-*.json'))}
 if 'vorab' in ZUS:

@@ -1,7 +1,7 @@
 /* Der Mensch: ein Gelenkkörper. haltung(…) gibt die Gelenke in Metern (voraus, rechts, hoch) ; gezeichnet wird von hinten nach vorn, in jede Richtung.
    Gehen: 60 von 100 Teilen eines Schrittes steht der Fuß am Boden und bleibt dort stehen, das Knie folgt aus Hüfte und Fuß (zwei Knochen), die Arme gehen gegen die Beine. */
-{
-  const L = LEBEN, { klemm, sanft, misch, zufall, ton } = L, PI2 = Math.PI * 2;
+LEBENTEIL(L => {
+  const { klemm, sanft, misch, zufall, ton } = L, PI2 = Math.PI * 2;
   const OS = .43, US = .43, OA = .29, UA = .27, SCHRITT = 1.34;   /* Oberschenkel, Unterschenkel, Oberarm, Unterarm, ein Doppelschritt */
   /* Gelenk zwischen a und b: Knie nach vorn (d = 1), Ellenbogen nach hinten (d = -1) */
   const gelenk = (a, b, l1, l2, d, r = 0) => { const v = b[0] - a[0], z = b[2] - a[2], q = b[1] - a[1], l = Math.max(.05, Math.min(l1 + l2 - .004, Math.hypot(v, z, q))), k = (l1 * l1 - l2 * l2 + l * l) / (2 * l), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)), n = Math.hypot(v, z) || 1; return [a[0] + v / l * k - z / n * h * d, a[1] + q / l * k + r * h, a[2] + z / l * k + v / n * h * d]; };
@@ -107,4 +107,4 @@
     if (J.bett) { mit('bett', [-3, 0, -3], () => { L.quader(c, R, Li, -1, 1.02, -.44, .44, .12, .4, '#6f665a'); L.quader(c, R, Li, -.98, 1, -.42, .42, .4, .47, '#e4e2dc'); L.quader(c, R, Li, -.95, -.62, -.3, .3, .47, .54, '#f3f1ec'); }); mit('bett', [3, 0, 3], h => L.quader(c, R, Li, -.42, 1, -.41, .41, .47, .66 * h, '#7d8ea3', .06)); }
     T.sort((a, b) => a[0] - b[0]); for (const q of T) q[1]();
   };
-}
+});

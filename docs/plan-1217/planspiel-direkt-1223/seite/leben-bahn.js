@@ -1,7 +1,7 @@
 /* LEBEN.bahn: aus den Punkten einer Straße (Wege.route(a, b).pts) wird eine Fahrt oder ein Gang mit Gewicht:
    anfahren, vor der Kurve langsamer, runde Kurven, am Ziel bremsen, Fahrzeuge auf der rechten Spur. LEBEN.bei(bahn, q): q = Anteil der ZEIT zwischen Abfahrt und Ankunft. */
-{
-  const L = LEBEN, { klemm, sanft, misch } = L;
+LEBENTEIL(L => {
+  const { klemm, sanft, misch } = L;
   /* v = höchstes Tempo, a = anfahren, b = bremsen (Karteneinheiten am Boden, Sekunden), kurve = Radius, quer = Abstand zur Mitte nach rechts, achse = halber Achsabstand (daraus kommt die Blickrichtung: ein Fahrzeug dreht um seine Achsen, nicht um seine Mitte) */
   const ART = { wagen: { v: 74, a: 36, b: 48, kurve: 24, quer: 5.5, achse: 12, quer2: 34 }, bus: { v: 66, a: 29, b: 40, kurve: 27, quer: 5.5, achse: 17.5, quer2: 28 }, bagger: { v: 18, a: 14, b: 18, kurve: 12, quer: 8, achse: 7, quer2: 30 }, mensch: { v: 13.6, a: 22, b: 26, kurve: 7, quer: 10, achse: 2.4, quer2: 60 } };
   L.bahnArt = art => ART[art] || ART.mensch;
@@ -38,4 +38,4 @@
      dauer = Sekunden im Film zwischen Abfahrt und Ankunft, film = Filmsekunden je echter Sekunde, sz = Größe der Figur. */
   L.meter = (b, strecke, dauer, film = 1, sz = 1) => { const m = L.MASS[b.art] * Math.max(.5, Math.round(sz * 2) / 2), v = b.ges / m / Math.max(1e-6, dauer / film), [u, o] = b.art === 'mensch' ? [1, 1.75] : [3, 15]; return strecke / m * klemm(v, u, o) / Math.max(1e-9, v); };
   L.MASS = { mensch: 10, helm: 10, wagen: 7.5, bus: 7.5, bagger: 7.5, gleis: 7.5, mast: 7.5 };   /* Karteneinheiten je Meter: ein Haus der Stadt ist 15 hoch, ein Mensch 16, ein Fahrzeug 39 lang */
-}
+});

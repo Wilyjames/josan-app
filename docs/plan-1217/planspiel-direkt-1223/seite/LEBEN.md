@@ -1,56 +1,47 @@
-# LEBEN : ce qui bouge dans la ville
+# LEBEN : ce qui bouge dans la ville (MAQUETTE, 25.12.2026, clé `zwilling:zeitfilm_1225`)
 
-Fonctions pures : mêmes entrées, même image. Ni horloge, ni mémoire, ni `Math.random`. Le curseur va dans les deux sens.
-Dessin sur UN canvas transparent au-dessus de la carte (une forme SVG par membre ferait environ 1 500 nœuds à repeindre à chaque image).
+Règle du Chef : une animation représente un événement réel de l'app. Aucune figure sans ligne de l'app : ni passant, ni pelleteuse, ni bus, ni grue.
 
-| Fichier | Contenu |
-|---|---|
-| `leben-grund.js` | projection 2:1, couleurs, soleil de Berlin : `LEBEN.licht(ms)` → `{ nacht, warm, sx, sy, ss }` |
-| `leben-bahn.js` | `LEBEN.bahn(points, art)` et `LEBEN.bei(bahn, q)` → `{ x, y, blick, tempo, schub, bremst, lenk, strecke }` |
-| `leben-mensch.js` | corps articulé, postures `geht · steht · sitzt · arbeitet`, outils `schaufel · schrauber · fahne · tablet` |
-| `leben-fahrzeug.js` | `wagen`, `bus`, `bagger`, `gleis`, `mast` |
-| `leben-fern.js` | de loin : silhouettes gardées, posées au lieu d'être redessinées |
-| `leben-bild.js` | `LEBEN.bild(ctx, { x, y, k, dichte }, licht, liste, largeur, hauteur, LEBEN.haeuser(O))`, `LEBEN.treffer(liste, x, y)`, `LEBEN.groesse(k, art)` |
-| `leben-probe.js` | la minute inventée des vidéos, hors de la page |
+## Fichiers
+`leben-grund` (lumière, sol) · `leben-haus` (3503 maisons lues dans l'image, places libres, chemin par les routes et les ponts) · `leben-bahn` (démarrer, tourner, freiner) · `leben-mensch`, `leben-fahrzeug`, `leben-fern` (dessins) · `leben-bild` (une image, les maisons devant cachent) · `leben-geste` (21 gestes) · `leben-rechner` (pistes, minute → image, pur) · `leben-film` (Worker, caméra, doigt, lumière de la carte). `leben-probe` : charge d'essai, jamais dans la page.
 
-## Une chose de la liste
-`{ art, x, y, blick, meter, tempo, schub, bremst, lenk, zeit, haltung, vorher, misch, werkzeug, tuer, licht, deck, sz, keim, farbe }`
-- `q` = part du TEMPS entre départ et arrivée (0…1) ; `bei` répartit accélération, virages et freinage.
-- `meter` = ce qui fait tourner roues et jambes : `LEBEN.meter(bahn, strecke, dauer, film, sz)`. Allure proche du réel : pied fixe au sol. Film très lent ou très rapide : pas naturel, le pied glisse alors un peu, et le pas change de phase quand la vitesse du film change.
-- `zeit` = secondes pour respirer, creuser, boire. En film accéléré : secondes de film ÷ vitesse du film.
-- `vorher` + `misch` 0…1 = passage d'une posture à l'autre (0,5 à 0,8 s). Entrée et sortie : `deck` 0…1.
-- `keim` = nombre fixe par personne ou véhicule (peau, cheveux, rythme).
-- `ruhig: true` = mouvement réduit.
-- `mast` éclaire le sol et ceux qui sont dessous.
-- Le canvas appartient aux figures seules : devant une tour, la fonction efface sa silhouette pour que la carte réapparaisse.
+## Comment
+- Le dessin tourne dans son propre Worker (OffscreenCanvas). La page envoie une fois les pistes, puis l'ancre de l'horloge (comparée avec `performance.timeOrigin`) et la caméra. Page bloquée 1,2 s : l'image continue. Navigateur sans OffscreenCanvas : les figures de film-szene.js restent.
+- Deux surfaces : l'une colle à la carte, l'autre se prépare au nouvel endroit, puis elles s'échangent.
+- Appareil lent : le trait devient moins fin (2 → 1,5 → 1), pas le mouvement.
+- Gemeldet = plein, anneau continu. Laut Plan = plus clair, anneau en tirets. Schicht passée ou commencée sans message : personne n'est dessiné, la Baustelle dit « 3 noch nicht gemeldet ». Chez soi, au lit, absent : dans la maison, pas de figure.
+- Pas de véhicule connu pour une Fahrt : la personne est montrée seule en chemin, aucun véhicule n'est inventé.
 
-- `x, y, k` en pixels du canvas ; `dichte` = pixels du canvas par pixel d'écran, **2 au plus** (à 3, le canvas coûte deux fois plus).
+## Pour JUMEAU-1 : un geste en direct
+`LEBENFILM.melden([{ id, art, zeit, ort | wer, quelle: { art, id, zeit }, text }])` : joue tout de suite, reste dans le film quand on recule. Sans `quelle`, rien n'est joué. Les gestes de l'app (journal et `kern.film.gesten`) arrivent par `FILMSZ.verlauf` ; `LEBEN.wasFuer(aktion)` dit quel dessin joue une action du journal. `LEBENFILM.melden()` sans liste : relire les pistes.
+`LEBENFILM.sicht()` : ce qui est à l'écran, avec la source de chaque chose. `LEBENFILM.rechner()` : le même calcul dans la page.
 
-## Raccord avec le film (`leben-film.js`, clé `zwilling:zeitfilm_1225`)
-Lit `FILM` et `FILMSZ`, dessine sur `#leben`, cache `#film`. Retirer la ligne de `reihenfolge.txt` rend les figures de `film-szene.js`.
-- `faehrt` avec un véhicule connu : la personne est dedans. Sans véhicule connu : un véhicule gris sans ligne.
-- `schlaeft` : la figure s'efface, elle est dans la maison ; son étiquette reste. La posture `liegt` existe.
-- Lieu qui change sans trajet connu : fondu, aucun trajet inventé.
-- Baustelle au travail : un mât de lumière. C'est un décor, pas une donnée.
-- Si les images dépassent 21 ms en moyenne, la finesse baisse (2, 1,5, 1).
+## Geste × animation × source
+| Geste de l'app | `art` | Ce qu'on voit | Source aujourd'hui |
+|---|---|---|---|
+| Check-in | `checkin` | flèche dans la porte | piste personne : « vor Ort » ou Anwesenheit signalés (`kern.film.meldungen`), sinon `ist`. Arrivé et pas encore fini = au travail, gemeldet |
+| Check-out | `checkout` | flèche hors de la porte | piste personne |
+| Fahrt startet | `fahrt_start` | la voiture part + trajet sur la route | piste véhicule ou personne, laut Plan |
+| Fahrt kommt an | `fahrt_an` | la voiture arrive, drapeau | piste véhicule ou personne, laut Plan |
+| Fahrzeug in die Werkstatt | `werkstatt` | clé qui tourne | piste véhicule, si le début est connu |
+| Bett gebucht / frei | `bett_gebucht` / `bett_frei` | couverture posée / retirée | journal, à l'heure de la réservation (la piste ne connaît que le jour) |
+| Material ausgegeben / zurück | `material_aus` / `material_zurueck` | caisse qui sort / rentre | piste matériel (réservations) |
+| LN geschickt / angenommen | `ln_geschickt` / `ln_angenommen` | feuille qui part / coche | `kern.film.vorgaenge` art ln |
+| Nachricht | `nachricht` | bulle, trois points | `vorgaenge` art nachricht |
+| Aufgabe gegeben / erledigt | `aufgabe` / `aufgabe_erledigt` | case, plus / coche | `vorgaenge` art aufgabe |
+| Auftrag des Zwillings | `auftrag` | deux anneaux d'or se rejoignent | `vorgaenge` art auftrag |
+| Krankmeldung / bestätigt | `krank` / `krank_bestaetigt` | personne, croix / coche | Anträge de l'app (`krankmeldung_eingereicht`, `_genehmigt`), heure du dépôt et de la décision ; jamais le motif |
+| Ersatz eingesetzt | `ersatz` | l'un s'efface, l'autre arrive, or | journal `schicht_getauscht`, `tausch_umgesetzt` |
+| Schaden gemeldet | `schaden` | triangle qui tremble | journal `schaden_gemeldet`, `material_schaden`, `panne_gemeldet`, `problem_gemeldet`, `material_verlust` |
+| Tankbeleg | `tanken` | la pompe se remplit | journal `tankbeleg_eingereicht`, `_teil_eingereicht`, `_direkt_angelegt`, `beleg_ergaenzt` |
+| Antrag gestellt / genehmigt / abgelehnt | `antrag` / `antrag_genehmigt` / `antrag_abgelehnt` | feuille, ? / coche / croix | Anträge de l'app, sinon le journal |
 
 ## Preuve
-`node abnahme/test-90-leben.mjs`
+`abnahme/test-90-leben.mjs` (dessins purs) et `abnahme/test-91-leben-film.mjs` (page directe) : chaque figure et chaque geste contre sa ligne, chaque Fahrt a sa figure, aucun véhicule sur une maison ou dans le fleuve, même image en avant et en arrière, message joué en moins de 2 s, page bloquée 1,2 s, 50 images par seconde.
+`abnahme/daten-film.json` : une lecture de l'app entière, monde inventé (offene Check-ins, 3 Krankmeldungen, Ersatz, Schaden, Tankbeleg, Antrag). `stand` : gemeldet = plein, geplant = plus clair, nicht_gemeldet = personne pas dessinée, la Baustelle le dit.
+Pas vérifié : un vrai téléphone.
 
-Mesuré le 25.12.2026, 76 choses en route et la Baustelle, Chromium sans carte graphique, nuit :
-
-| Vue | dessinées | images/s | plus longue |
-|---|---|---|---|
-| 1440, large, densité 1 et 2 | 78 | 60 | 17 ms |
-| 390, large, densité 2 | 62 | 60 | 17 ms |
-| 390, large, densité 2, CPU ×4 | 62 | 53 | 33 ms |
-| 390, de près, densité 2, CPU ×4 | 21 | 29 | 50 ms |
-| 390, de près, densité 1, CPU ×4 | 21 | 58 | 33 ms |
-
-De près au téléphone ralenti, le calcul prend 7 ms ; le reste est la peinture, faite ici par le processeur. Sur un vrai téléphone : pas mesuré. Si les images ralentissent, baisser `dichte` à 1,5 puis 1.
-
-## Limites
-- Les petites maisons sont peintes dans l'image de fond : un véhicule passe devant leur toit. Seules les tours cachent.
-- Aucun pont n'est peint là où `Wege` traverse le fleuve.
-- Deux véhicules sur la même voie au même moment se chevauchent : à écarter dans la piste.
-- `stadt-tag.webp` = la carte éclaircie par calcul, à poser sous la carte de nuit et à fondre avec `opacity = licht.nacht`.
+## Le film n'attend pas la page
+- Deux calculs en arrière-plan : l'un joue le film, l'autre prépare les petites images des figures (`L.vorlage`). Relire une image fraîche fait attendre le navigateur jusqu'à ce que la page soit libre : celui qui joue ne le fait donc jamais, il dessine la figure directement tant que l'image n'est pas arrivée.
+- Les mots des gestes et la lumière des phares sont chargés au départ (`L.schriften`, `L.warm`) pour la même raison.
+- « Noch nicht gemeldet » est écrit par le groupe (`film-gruppen.js`), pas par le dessin. Le dessin est sous les noms de la ville ; un panneau placé sous un geste s'efface le temps du geste.
