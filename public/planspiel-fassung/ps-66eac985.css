@@ -3424,7 +3424,7 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 @media(max-width:700px) and (max-height:520px){#rahmen #zband.direkt .zb2z .dst{display:none}#rahmen #zband .zb1:not(.zb2z) .zchip>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Das Dossier in der Tafel (LOTS-VILLE, 25.12.2026). Knöpfe zum Lösen: stil-zz9-zz-loesen.css. Unter 760 px: dossier-telefon (JUMEAU-3). */
 #dossier{display:grid;gap:var(--a5,20px);padding:var(--a4,16px) var(--rand,24px) var(--a5,20px)}
-#dossier :is(h2,h3,p,ul,ol){margin:0}#dossier :is(ul,ol){padding:0;list-style:none}
+#seite #dossier :is(h2,h3,p){margin:0}#dossier :is(ul,ol){margin:0}#dossier :is(ul,ol){padding:0;list-style:none}
 #dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
 .do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
 .do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}
@@ -3557,6 +3557,11 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 .loes .loes-mehr:is(:hover,:focus-visible){color:var(--txt,#eef4f9)}.loes .loes-mehr:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:var(--r1,8px)}
 .loes .loes-mehr .ico{width:16px;height:16px;rotate:90deg;transition:rotate .18s}.loes .loes-mehr[aria-expanded=true] .ico{rotate:-90deg}
 @media(max-width:740px){.loes .loes-mehr{min-height:44px}}@media(prefers-reduced-motion:reduce){.loes .loes-mehr .ico{transition:none}}
+/* Der Beweis unter dem Ergebnis: relu, warten, offen, nicht gelesen */
+.loes.fertig .loes-bw{margin-top:6px}.loes-bw b{display:block;font-size:12.5px;line-height:18px;color:var(--txt,#eef4f9)}.loes-bw[data-stand=geprueft] b{color:var(--mint,#61ebc5)}.loes-bw:is([data-stand=offen],[data-stand=ungelesen]) b{color:var(--gelb,#ffce73)}.loes-bw span{display:block}
+/* CSS-BUERO, 25.12.2026: auf der Karte kein Strich vor dem Satz, kein zweiter Ruf nach dem Druck ; am Fall ruft die Folge nicht mehr dreizeilig in Farbe, der Punkt trägt sie */
+#seite .dk .dkwas{padding-left:0;border-left:0}#seite .dk .loes:has(.fertig)~.dkeins{display:none}
+#seite .t-kopf .folgeS{display:flex;gap:var(--a2,8px);font-size:14px;line-height:21px;font-weight:400;color:var(--txt,#eef4f9)}#seite .t-kopf .folgeS::before{content:"";flex:none;width:8px;height:8px;margin-top:6.5px;border-radius:50%;background:var(--t)}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
@@ -3700,6 +3705,37 @@ html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
 /* drei und mehr Wege: zwei nebeneinander, gleich breit und gleich hoch; bleibt einer allein, füllt er seine Reihe */
 .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px);max-width:none;padding:6px 10px;font-size:13px;line-height:18px}
 #seite .loes-haus .loes:not(.fertig) .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px)}
+}
+/* Das Dossier am Telefon (JUMEAU-3, 25.12.2026). Gegenstück: dossier-telefon.js ; ohne zwilling:dossier_1225 gibt es #dosTel nicht.
+   Eine Zeile oben im Blatt: Ort, darunter Tag und Ansicht, rechts Wily. Sie nimmt den Platz der Suche, die in Wily steht. */
+#dosTel[hidden],.dosf{display:none}
+@media(max-width:760px){
+/* Ist das Blatt groß, liegt „Änderungen ansehen“ nicht mehr auf der Karte, sondern auf dem Namen des Ortes */
+#rahmen[data-blatt=gross] #zband.direkt .dwas{display:none!important}
+#dosTel:not([hidden]){display:flex;position:sticky;top:20px;z-index:8;align-items:center;gap:var(--a2);padding:0 var(--rand,16px) var(--a2);background:var(--p1);box-shadow:0 1px var(--haar)}
+html:not(.ruhe) #dosTel:not([hidden]){top:24px}
+html.ruhe #rahmen.dostel #ruheSuche{display:none}
+#dosTel .dtO{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:var(--a1);padding:0;border:0;background:none;color:var(--txt);text-align:left;justify-content:flex-start}
+#dosTel .dtO>.ico{width:20px;height:20px;flex:none;color:var(--txt2)}
+#dosTel .dtO>span{min-width:0;display:block}
+:is(#dosTel .dtO,.dosf) b{display:block;font-size:16px;line-height:21px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#dosTel .dtO,.dosf) small{display:flex;flex-wrap:wrap;gap:0 var(--a2);font-size:13px;line-height:18px;font-weight:450;color:var(--txt2)}
+:is(#dosTel .dtO,.dosf) small i{font-style:normal;font-weight:600}
+#dosTel .dtW{flex:none;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;border:0;border-radius:var(--r2);background:var(--p2);color:var(--txt);font-size:15px;font-weight:600}
+#dosTel .dtW .ico{width:18px;height:18px;color:var(--mint)}
+/* In jedem Fenster darüber: dieselben Wörter, kleiner, unter dem Titel */
+#fenster#fenster.dtF{min-height:min(var(--dtH,0px),calc(100dvh - 60px))}
+#fenster .fkopf{flex-wrap:wrap}
+#fenster .fkopf>h2{flex:1}
+#fenster .dosf{display:flex;flex:1 0 100%;order:9;align-items:baseline;gap:0 var(--a2);flex-wrap:wrap;min-width:0;padding-right:10px}
+#fenster .dosf b{font-size:14px;line-height:20px;max-width:100%}
+#fenster .dtWily .josan-feld{margin:var(--a4) 0 var(--a2)}
+#fenster .dtWily #josanSagt:empty{display:none}
+#fenster .dtWily .paar{margin-top:var(--a4)}
+/* „Der Zwilling fragt dich“ gilt für alle Fälle: im Dossier nach dem Fall, damit sein voller Knopf ohne Rollen zu sehen ist */
+#rahmen.dostel #tafelR>.t-antw{order:6}
+/* Die Zeile oben sagt Ort, Tag und Ansicht schon */
+#rahmen.dostel #dossier>.do-kopf{display:none}
 }
 /* Mit der Stadt sprechen (T1, stadt-sprechen.js): Die Stadt handelt, Josans Antwort rückt an den Rand, damit man die Stadt sieht. Farben, Abstände und Rundungen des Hauses. */
 #fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
