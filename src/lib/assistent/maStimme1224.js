@@ -202,8 +202,9 @@ const BIS_WANN = /\b(?:bis|till?|until|do|pana|jusqu\S*|kadar)\b/iu;
 export function maStimme(roh, wie = {}) { const s = eineStimme(roh, wie); if (!/^Ich bin (?:morgen )?krank$/u.test(s || "") || !BIS_WANN.test(flach(roh))) return s; const v = verstehen(roh); return /^Ich bin krank (?:bis|von)\b/u.test(v || "") ? v : s; }
 /** L'app dit « je connais », mais la phrase est cassée ou parle de deux choses (arbeiten oder frei, plus stunden) : ma lecture passe, sinon rien ne change. */
 function trotzdem(roh) {
-  const b = bestes(roh); if (!b || b.l !== "de") return null; const zwei = b.da.has("FREI") && b.da.has("ARBEIT"), ueber = b.da.has("UEBER") && !/uberstunde/u.test(flach(roh));
-  if (!brichtDeutsch(roh) && !zwei && !ueber) return null; const v = verstehen(roh); return v && v !== NICHTS && !MELDUNG.test(v) && flach(v) !== flach(roh) ? v : null;
+  const n = flach(roh); if (/^was muss ich (?:heute |jetzt )?noch (?:machen|tun|erledigen)\b/u.test(n)) return "Was ist für mich offen?"; const s0 = verstehen(roh); if (/Krankenschein\b/u.test(s0 || "") && s0 !== roh) return s0;
+  const b = bestes(roh); if (!b || b.l !== "de") return null; const zwei = b.da.has("FREI") && b.da.has("ARBEIT"), ueber = b.da.has("UEBER") && (!/uberstunde/u.test(n) || /konto/u.test(n));
+  const team = b.da.has("MITWEM") && /\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/u.test(n), tage = /\b(?:heute und morgen|morgen und ubermorgen)\b/u.test(flach(roh)) && (b.da.has("FREI") || b.da.has("ARBEIT")), v = verstehen(roh), urlaub = /^Ich möchte Urlaub vom /u.test(v || "") && !/\bvom\b/u.test(flach(roh)); if (!brichtDeutsch(roh) && !zwei && !ueber && !team && !tage && !urlaub) return null; return v && v !== NICHTS && (urlaub || !MELDUNG.test(v)) && flach(v) !== flach(roh) ? v : null;
 }
 function eineStimme(roh, { kennt = () => false, befehl = kennt } = {}) {
   const ganz = GANZ.get(flach(roh).replace(JETZT, "").trim()); if (ganz && !/\?\s*$/u.test(String(roh))) return ganz;
