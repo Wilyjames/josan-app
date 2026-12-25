@@ -449,7 +449,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
+      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && (/^(?:unterwegs|vorort|feierabend)$/u.test(vSt) ? "offen" : vSt) !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit. S2 25.12 : « vor Ort » tapé au téléphone est un trajet, l'écran le montre « offen » : ce n'est pas la décision d'un autre
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }

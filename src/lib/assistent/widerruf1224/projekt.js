@@ -82,6 +82,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   dateiStandWeg1225: { porte: "dateiStandWeg1225Zurueck", text: "Den Bearbeitungsstand wieder eintragen" },
   bueroKonditionSetzen1225: { porte: "bueroKonditionSetzen1225Zurueck", text: "Die Büro-Kondition wieder wie vorher setzen" },
   bueroKonditionWeg1225: { porte: "bueroKonditionWeg1225Zurueck", text: "Die Büro-Kondition wieder eintragen" },
+  wacheAbsagen1225: { porte: "wacheAbsagen1225Zurueck", text: "Die Erinnerung wieder stellen" },
   vorschlagKorrigieren1225: { porte: "vorschlagKorrigieren1225Zurueck", text: "Den Vorschlag wieder wie vorher eintragen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });

@@ -35,6 +35,11 @@ describe("REV-ZB-19 · Präsenz", () => {
       .rejects.toThrow(PRAESENZ_INZWISCHEN);
     expect((await praesenz()).st).toBe("abwesend");
   });
+  it("« vor Ort » vom Telefon ist keine Entscheidung eines anderen : das Büro trägt « anwesend » ein (S2, 25.12.)", async () => {
+    await zeitbefundRepository.qualifizieren({ ...BASIS, status: "anwesend", grund: "", akteur: "A (erfunden)" }); const A = MEM["state:anwesen"], k = Object.keys(A)[0]; A[k] = { st: "vorort", ts: "2026-11-09T06:00:00.000Z", name: BASIS.person.name };
+    await zeitbefundRepository.qualifizieren({ ...BASIS, status: "anwesend", grund: "", akteur: "B (erfunden)", erwartet: "offen" });
+    expect((await praesenz()).st).toBe("anwesend");
+  });
   it("« Alle anwesend » porte « offen » comme état vu", () => {
     const z = { sid: "s", tag: "2026-11-09", person: { name: "X (erfunden)" }, ort: ORT, praesenz: { status: "offen" }, durchfuehrung: { status: "offen" } };
     expect(kastenAnwesendAuftrag({ zeilen: [z] }, { heute: "2026-11-11" }).auftraege[0].erwartet).toBe("offen");

@@ -22,10 +22,10 @@ beforeEach(() => {
   MEM["state:fahrgemeinschaften"] = { fahrgemeinschaften: [{ id: "g1", datum: "2026-12-25", baustelle: "Hanau", status: "Problem", fahrzeugId: "f3", plaetze: 8, fahrer: { maId: "m2", name: "Erika Beispiel" }, mitfahrer: [{ maId: "m1", name: "Max Muster" }] }] }; MEM["state:fahrgemeinschaft_probleme"] = { probleme: [{ id: "q1", fgId: "g1", typ: "fahrzeug_problem", text: "Werkstatt", status: "offen", ts: "2026-12-23T08:00:00Z" }] };
 }); afterEach(() => vi.useRealTimers());
 
-it("« Gib … ein freies Auto » : une personne, puis toutes ; sans besoin au plan Wily le dit", async () => {
+it("« Gib … ein freies Auto » : une personne, puis toutes ; sans besoin au plan, dès aujourd’hui, et la carte le dit", async () => {
   const r = await gut("Gib Stefan Probe ein freies Auto"); expect(perioden()).toMatchObject([{ mitarbeiterId: "m3", von: expect.stringContaining("2026-12-25"), bis: expect.stringContaining("2026-12-25") }]); await r.weg(); expect(perioden()).toEqual([]);
   const alle = await gut("Teile allen ohne Auto ein freies Fahrzeug zu"); expect(perioden().map((z) => z.mitarbeiterId)).toEqual(["m3", "m4"]); expect(alle.b.entwurf.zeilen.slice(0, 2).map((z, i) => z[1].includes(auto(perioden()[i].fahrzeugId).kennzeichen))).toEqual([true, true]); await alle.weg();   // la carte a dit exactement ces voitures expect(perioden()).toEqual([]);
-  expect(grund(await karte("Gib Erika Beispiel ein freies Auto", "fuhrpark"))).toContain("fehlt Erika Beispiel kein Fahrzeug");
+  expect(grund(await karte("Gib Erika Beispiel ein freies Auto", "fuhrpark"))).toContain("deshalb gilt es ab heute");
 });
 it("la Fahrgemeinschaft dont la voiture tombe : une autre, libre ce jour-là, et retour", async () => {
   const r = await gut("Setz für die Fahrt nach Hanau ein anderes Auto ein", "fahrgemeinschaft"); expect(fahrt().status).toBe("Bestätigt"); expect(["f2", "f4"]).toContain(fahrt().fahrzeugId); await r.weg(); expect(fahrt()).toMatchObject({ status: "Problem", fahrzeugId: "f3", plaetze: 8 });
