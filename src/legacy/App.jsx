@@ -634,7 +634,7 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));const KraftstoffEinstieg=faul(()=>import("../modules/maB3/KraftstoffEinstieg.jsx"));
-const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden, useModulBandWahl } from "../modules/gemeinsam/enteteModell.js"; import { pjBereichKopf, pjSchirmTeil } from "../modules/projekte/pjKopf.js";   /* M11 int15 #2 (accord M3) */ import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { useKsAuswertungPosen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
+const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));const GeldwertVorschlag=faul(()=>import("../modules/standardwerte/GeldwertVorschlag.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden, useModulBandWahl } from "../modules/gemeinsam/enteteModell.js"; import { pjBereichKopf, pjSchirmTeil } from "../modules/projekte/pjKopf.js";   /* M11 int15 #2 (accord M3) */ import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { useKsAuswertungPosen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx")); const MaTeamKanaele=faul(()=>import("../modules/chat/maKanaele/MaTeamKanaele.jsx")); const MaGruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then(m=>({default:m.GruppenNachweise}))); import { BrettAlsKanal } from "../modules/anschlaege/brettKanal.js";   // ma-v22-k5 J1 (jeton fyqo) : Team MA — Gruppen, Sakra-Kanal, Brett als Kanal, Nachweise
 // Wortlaut 526 ③ : les LN zugeordnet au pied de chaque Kasten du Wochenplan.
@@ -12409,7 +12409,7 @@ function Missing({items}){return items.length?<ByDay items={items} render={(x,i)
   :<div className="okrow">{I.check}<span>{tt("Alles vollständig.")}</span></div>;}
 
 // ---------- Kraftstoff: automatische Distanz ----------
-function FuelSec({week,sd,drole,setStammdaten,anfragen}){
+function FuelSec({week,sd,drole,setStammdaten,mutiereStammdaten,anfragen,toast}){
   const E=useMemo(()=>weekEinsaetze(week),[week]);
   const autos=useMemo(()=>E.filter(e=>e.auto&&e.wirk.fuel),[E]);
   // Wortlaut 17.07 (a) : die Tabelle ist DYNAMISCH — jede GENEHMIGTE Anfrage
@@ -12462,7 +12462,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
   const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
   return(<SecZu n="04" t="AUTO · KRAFTSTOFF" falte={false}
-    sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${ft3()?(+sd.verbrauch||8):sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
+    sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${String(ft3()?(+sd.verbrauch||8):sd.verbrauch).replace(".",",")} l/100 (Bus ${String(+sd.verbrauchBus||12).replace(".",",")} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
     {canParam&&<div className="fuel-params no-print">
       <label className="lbl">{tt("Verbrauch l/100 km")}<ZahlFeld className="inp" punktIstDezimal min="0" value={sd.verbrauch}
@@ -12471,7 +12471,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
         onChange={e=>setStammdaten({...sd,verbrauchBus:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>{/* 04.11.2026 · lot perf-transverse : Verbrauch et €/l à la virgule ET au point (« 1.789 » €/l = 1,789) — type=number lisait « 7,5 » 75 */}
-    </div>}
+    </div>}{canParam&&<GeldwertVorschlag toast={toast} onWert={(f,w)=>mutiereStammdaten&&mutiereStammdaten(x=>({...x,[f]:w})).catch(()=>{})}/>}
     {zeilen.length?<><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Tag")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Start")}</th><th>{tt("Ziel")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th></tr></thead>
       <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?e.id:"a_"+(a?a.id:i);
@@ -15119,7 +15119,7 @@ const wochenMonatsTitel=(rec)=>{
   return tt("Ganze Woche")+" · "
     +ms.map(x=>`${monthLabel(x.mk)}: ${x.tage} ${tt("Tage")} · ${euro(x.eur)}`).join(" · ");
 };
-function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen,onBeleg}){
+function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,mutiereStammdaten,anfragen,onBeleg}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
@@ -15257,7 +15257,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
-      <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
+      <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} mutiereStammdaten={mutiereStammdaten} anfragen={anfragen} toast={toast}/>
       <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={berlinTag(week.monday)} onBeleg={onBeleg}/></div>:<Empty>{tt(keineWocheText())}</Empty>)}
     {seg==="verlauf"&&<>
     {(()=>{const pg=fuelPrognoseEhrlich(fuelPrognose(data,fuelwk,week&&week.tag));if(!pg)return null;
