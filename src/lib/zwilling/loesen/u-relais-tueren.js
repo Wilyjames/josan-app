@@ -7,7 +7,7 @@ const L = (l) => (Array.isArray(l) ? l : []), alle = async () => (await import("
 export const relaisTueren = (tueren = alle, H = RELAIS_HAUS) => ({
   /** Nach der Lösung : { geloest: [{ u, id }], davor: ZURUECK der Lösung } → { zurueck, hinweis } | null. Zu geht nur eine Aufgabe, deren Sachen alle gelöst sind : meine, oder eine, die ich gegeben habe. */
   async relaisSchliessen({ geloest, davor }, wer) {
-    const da = new Set(L(geloest).map((x) => `${x.u}|${x.id}`)), offen = L(await H.todos(wer)).filter((t) => t && OFFEN.includes(t.status || "offen") && [t.besitzerRolle, t.zugewiesenVon].includes(wer.drole)).map((t) => { const l = sachenVon(t); return { t, n: l.length, fertig: l.filter((x) => da.has(`${x.u}|${x.id}`)).length }; }).filter((x) => x.fertig);
+    const da = new Set(L(geloest).map((x) => `${x.u}|${x.id}`)), offen = L(await H.todos(wer)).filter((t) => t && OFFEN.includes(t.status || "offen") && [t.besitzerRolle, t.zugewiesenVon].includes(wer.drole)).map((t) => { const s = sachenVon(t), e = s.filter((x) => !x.meldung), l = e.length ? e : s; return { t, n: l.length, fertig: l.filter((x) => da.has(`${x.u}|${x.id}`)).length }; }).filter((x) => x.fertig);
     const ganz = offen.filter((x) => x.fertig === x.n), halb = offen.filter((x) => x.fertig < x.n); if (!offen.length) return null;
     const r = ganz.length ? await (await tueren())[VORGANG_TUER.ERLEDIGT]({ dinge: ganz.map((x) => `aufgabe:${x.t.id}`) }, wer) : null, zu = L(r && r.getan).length;
     return { getan: L(r && r.getan), nicht: L(r && r.nicht), zurueck: zu && davor && r.zurueck ? { porte: "relaisZurueck", args: { loesung: davor, aufgabe: r.zurueck } } : davor || null,

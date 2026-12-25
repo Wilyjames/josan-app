@@ -5,7 +5,7 @@
 // ============================================================
 import { antwortBauen } from "./voll1224/rechnen.js";
 import { dossierAn } from "../../lib/zwilling/loesen/beweis-lauf.js";
-import { relaisFeld } from "../../lib/zwilling/loesen/relais.js";
+import { relaisFeld, relaisVon } from "../../lib/zwilling/loesen/relais.js";
 import { dienstVon, dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), flach = (v) => ` ${txt(v).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
@@ -35,16 +35,21 @@ export async function lageZeilen(drole, jetzt = new Date()) {
   const [{ lageListe }, { dingVon }, { memJetzt }] = await Promise.all([import("../smart/lageListe.js"), import("../../components/loesen/dingVon.js"), import("../../components/loesen/speicher.js")]), l = lageListe({ drole, jetzt: jetzt.getTime() }), mem = memJetzt(jetzt); if (!l || !l.gelesen) return [];
   return L(l.eintraege).flatMap((e) => { let d = null; try { d = dingVon(e, mem); } catch { /* diese Zeile nennt ihre Sachen nicht */ } const dinge = d ? dingeRein(d.dinge) : []; return dinge.length ? [{ ursache: d.ursache, dinge: dinge.map((x) => ({ ...x, name: x.name || txt(e.wo) || txt(e.was), grund: x.grund || txt(e.was) })), text: [e.was, e.wo, e.warum].map(txt).join(" ") }] : []; });
 }
+/** Eine Meldung (« Offene Zusagen: 2 », « Eine Abweichung ist noch nicht bewertet ») hat beim Dienst keine Knöpfe, die Sache dahinter schon : beide stehen in der Aufgabe, so wie bei einem Druck in der Stadt oder in Smart (relais.js#relaisVon). */
+async function gemeint(l, an, jetzt) {
+  const [{ sachen }, { meldungLesen }] = await Promise.all([import("../../lib/zwilling/loesen/register.js"), import("../../lib/zwilling/loesen/meldung.js")]), wer = { drole: an, jetzt }, aus = [];
+  for (const u of new Set(l.map((x) => x.u))) { const d = dingeRein(l.filter((x) => x.u === u)); await meldungLesen(u, d, { jetzt, wer }); aus.push(...relaisVon(u, sachen(u, d, wer))); } return aus.length ? aus.slice(0, MAX) : l;
+}
 /** → [{ u, id, name, grund }] ; Schalter aus, nichts gelesen oder nichts eindeutig : []. */
 export async function sacheFinden({ titel, an, drole, jetzt = new Date(), zeilen = lageZeilen, dienst = async (d, j) => (await import("./diensteSachen1225.js")).diensteZeilen(d, j) }) {
-  if (!dossierAn() || !txt(titel) || !an) return []; if (GEZEIGT && GEZEIGT.titel === txt(titel) && +jetzt - GEZEIGT.ms < FRISCH_MS) return GEZEIGT.sachen;
-  for (const lies of [() => zeilen(drole, jetzt), () => dienst(an, jetzt)]) try { const l = sacheAus(titel, an, await lies()); if (l.length) return l; } catch (e) { console.warn("[wily] Sache", e && e.message); }   // zuerst die Lage, die schon da ist ; sonst das Haus des Dienstes
+  if (!dossierAn() || !txt(titel) || !an) return []; if (GEZEIGT && GEZEIGT.titel === txt(titel) && +jetzt - GEZEIGT.ms < FRISCH_MS) return gemeint(GEZEIGT.sachen, an, jetzt).catch(() => GEZEIGT.sachen);
+  for (const lies of [() => zeilen(drole, jetzt), () => dienst(an, jetzt)]) try { const l = sacheAus(titel, an, await lies()); if (l.length) return await gemeint(l, an, jetzt).catch(() => l); } catch (e) { console.warn("[wily] Sache", e && e.message); }   // zuerst die Lage, die schon da ist ; sonst das Haus des Dienstes
   return [];
 }
 /** Was die Karte zeigt. */
-export const sacheWort = (sachen) => { const n = [...new Set(L(sachen).map((s) => s.name).filter(Boolean))]; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
+export const sacheWort = (sachen) => { const n = [...new Set(L(sachen).filter((s) => !s.zu || s.zu === s.id).map((s) => s.name).filter(Boolean))]; return n.length > 3 ? `${n.slice(0, 3).join(", ")} und ${n.length - 3} weitere` : n.join(", "); };
 /** Was die Tür in die Aufgabe schreibt. */
-export const sacheFeld = (sachen) => (L(sachen).length ? relaisFeld({ relais: L(sachen).map((s) => ({ ...s, zu: s.id })) }) : {});
+export const sacheFeld = (sachen) => (L(sachen).length ? relaisFeld({ relais: L(sachen).map((s) => ({ ...s, zu: s.zu || s.id })) }) : {});
 /** « Gib das an den Fuhrpark weiter », nachdem Wily eine Sache mit ihren Knöpfen gezeigt hat → der Titel der Aufgabe ; die Sache ist gemerkt. null : es steht keine Sache da. */
 export function dasWeiter(f) {
   const l = f && f.loesen, dinge = l ? dingeRein(l.dinge) : []; if (!dossierAn() || !dinge.length) return null;

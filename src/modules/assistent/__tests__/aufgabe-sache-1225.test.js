@@ -7,7 +7,7 @@ import { sachenVon } from "../../../lib/zwilling/loesen/relais.js";
 import { koordinationRepository } from "../../koordination/repository.js";
 import { FERTIGE_AUFGABE } from "../handelnBueroHilfe.js";
 import { lohnZeilen, zeilenAus } from "../diensteSachen1225.js";
-import { dasWeiter, sacheAus, sacheFinden, sacheWort, terminWahl } from "../aufgabeSache1225.js";
+import { dasWeiter, sacheAus, sacheFeld, sacheFinden, sacheWort, terminWahl } from "../aufgabeSache1225.js";
 import { unterwegs } from "../unterwegs.js";
 import { schickDas } from "../voll1224/schickDas.js";
 
@@ -52,6 +52,10 @@ describe("was die Lage nicht nennt, nennt das Haus des Dienstes", () => {
   });
   it("« Rückgabe prüfen » findet die Rückgabe, « Aufenthalt klären » das Bett, auch wenn ihr Name es nicht sagt", () => {
     expect(sacheAus("Rückgabe prüfen", "material", zeilenAus(M, "material"))).toHaveLength(1); expect(zeilenAus([{ id: "bett:u1:Bett 1", name: "Haus Probe · Bett 1", zustand: "blockiert", grund: "Ob Ada Muster noch hier wohnt, ist seit 23.12.2026 zu bestätigen." }], "unterkunft")).toMatchObject([{ ursache: "aufenthalt" }]);
+  });
+  it("eine Meldung geht mit ihrer Sache mit ; die Karte nennt sie einmal", async () => {
+    const l = await sacheFinden({ titel: "Abweichung bewerten", an: "qm", drole: "chefin", zeilen: async () => [{ ursache: "abweichung", text: "Eine Abweichung ist noch nicht bewertet", dinge: [{ id: "kompass:nk_bewertung_offen:nk-1", name: "Absperrung (Übung)" }] }], dienst: async () => [] });
+    expect(l.map((x) => x.id)).toEqual(["abweichung:nk-1", "kompass:nk_bewertung_offen:nk-1"]); expect(sacheWort(l)).toBe("Absperrung (Übung)"); expect(sachenVon(sacheFeld(l)).map((x) => !!x.meldung)).toEqual([false, true]);
   });
   it("die Lage zuerst ; findet sie nichts, das Haus ; ein Haus, das nicht gelesen ist, hält die Aufgabe nicht an", async () => {
     const g = (dienst) => sacheFinden({ titel: "Rückgabe von Ada Muster annehmen", an: "material", drole: "chefin", zeilen: async () => Z, dienst }); expect(await g(async () => zeilenAus(M, "material"))).toMatchObject([{ u: "pruefen", id: "rueckgabe:r1" }]);

@@ -30,7 +30,7 @@ async function qm() {
   return L(l).filter((n) => n.status !== "geschlossen").map((n) => { const d = { id: `abweichung:${txt(n.id)}`, name: ["Abweichung", txt(n.titel) || txt(n.baustelle)].filter(Boolean).join(" – "), grund: NK[txt(n.status)] || "Noch nicht geschlossen" }; return { ursache: "abweichung", dinge: [d], text: `${d.name} ${txt(n.id)} Nichtkonformität ${d.grund} ${txt(n.baustelle)}` }; });
 }
 /** Welche Worte einen Schritt meinen, neben dem Grund, den er selbst nennt. */
-const SCHRITT = Object.freeze({ pruefung: "Prüfung", abzuege: "Abzüge", vorschuss: "Vorschuss", abschluss: "Monatsabschluss abschließen", datev: "DATEV Export Personalnummer", auszahlung: "Auszahlung überwiesen" });
+const SCHRITT = Object.freeze({ pruefung: "Prüfung", abzuege: "Abzüge", vorschuss: "Vorschuss", abschluss: "Monatsabschluss abschließen", datev: "DATEV Export Personalnummer" });   // die Auszahlung bestätigt der Administrator, nicht der Lohn
 /** PUR. Die Schritte der Kette (modules/lohn/kette1223/kette.js), die noch nicht fertig sind, mit dem Grund, den der Schirm zeigt. */
 export const lohnZeilen = (schritte) => L(schritte).filter((s) => SCHRITT[s.id] && !["fertig", "laeuft", "nicht_gelesen"].includes(s.stand)).flatMap((s) => { const d = { id: `lohnschritt:${s.id}`, name: txt(s.name), grund: L([].concat(s.grund)).map(txt).filter(Boolean).join(" · ") }, ursache = ursacheVon(d, "lohn"); return ursache ? [{ ursache, dinge: [d], text: `${SCHRITT[s.id]} ${d.grund}` }] : []; });
 async function lohn() {
