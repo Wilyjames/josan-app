@@ -5746,7 +5746,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5758,7 +5758,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5770,7 +5770,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5782,7 +5782,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5794,7 +5794,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5806,7 +5806,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5818,7 +5818,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5830,7 +5830,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5842,7 +5842,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5854,7 +5854,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5866,7 +5866,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5878,7 +5878,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5890,7 +5890,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5902,7 +5902,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5914,7 +5914,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:713",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:723",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -22058,7 +22058,7 @@
    "fall": "nie_gelesen",
    "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen / netzSteuerung",
    "brancher": "Keine einzige Lohntür des Loses liest eine Autonomiestufe (grep über alle 40 Dateien: kein stufe/autopilot/autonomie). Anschluss: vor freigeben/sammelFreigeben die Stufe des Ablaufs DL.lohn.freigabe lesen; Standard = 1 (heute).",
-   "beleg": "src/modules/lohn/repository.js:583",
+   "beleg": "src/modules/lohn/repository.js:580",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -22100,7 +22100,7 @@
    "fall": "nie_gelesen",
    "regler": "Schalter lohn:sammelruecknahme (Bank-Override schalter)",
    "brancher": "Kein Autonomieregler, sondern Feature-Schalter; als Ablauf-Regler könnte er ‚Sammel-Rücknahme erlaubt‘ (Stufe 3) ausdrücken.",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:259",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:276",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -29346,7 +29346,7 @@
    "quelle": "D2",
    "id": "D2.ln1.14",
    "was": "torWache('ln', je ln_anforderung) sur anfordern/erledigen",
-   "beleg": "src/modules/ln/anfrageRepository.js:183",
+   "beleg": "src/modules/ln/anfrageRepository.js:185",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -30006,7 +30006,7 @@
    "quelle": "D2",
    "id": "D2.projektierung2.80",
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
-   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:506",
+   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:516",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -32934,8 +32934,8 @@
   {
    "quelle": "DL",
    "id": "DL.S-monat-zu",
-   "was": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:589), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), So…",
-   "beleg": "src/modules/lohn/repository.js:478",
+   "was": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:586), Rücknahme (src/modules/lohn/repository.js:659), VMA (src/modules/lohn/repository.js:771), Kondition (src/modules/lohn/repository.js:893), So…",
+   "beleg": "src/modules/lohn/repository.js:475",
    "art": "stufe",
    "standard": 0,
    "paie": true,
@@ -32945,8 +32945,8 @@
   {
    "quelle": "DL",
    "id": "DL.S-freigabe-sperren",
-   "was": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:603) und ohne-Satz-Sperre (src/modules/lohn/repository.js:609) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sam…",
-   "beleg": "src/modules/lohn/repository.js:597",
+   "was": "Dokument- (src/modules/lohn/repository.js:593), Klärungs- (src/modules/lohn/repository.js:600) und ohne-Satz-Sperre (src/modules/lohn/repository.js:606) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sam…",
+   "beleg": "src/modules/lohn/repository.js:594",
    "art": "stufe",
    "standard": 0,
    "paie": true,
@@ -39768,7 +39768,7 @@
   {
    "ablauf": "DL.lohn.konditionenPflegen",
    "nr": 1,
-   "text": "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:806) eine Glocke bei Änderung senden.",
+   "text": "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:818) eine Glocke bei Änderung senden.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",
@@ -39778,7 +39778,7 @@
   {
    "ablauf": "DL.lohn.konditionenPflegen",
    "nr": 2,
-   "text": "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:806 senden.",
+   "text": "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:818 senden.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",
@@ -41347,6 +41347,7 @@
     "src/lib/assistent/themenSatz1224.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/assistent/voll1224/rsMaterialMehr.js",
@@ -41650,6 +41651,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",

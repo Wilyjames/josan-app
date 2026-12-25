@@ -19,6 +19,8 @@ describe("planspielFassung · direkt · die Stadt öffnet sich in zwei Schritten
   it("der erste Schritt nimmt nur, was die drei Blöcke brauchen; ohne einen der drei gibt es ihn nicht", async () => {
     const { teile } = await alleTeile(), e = kurz(ersteTeile(teile)); expect(e).toEqual(expect.arrayContaining(["quellen", "appstand", "bau", "einzel", "haeuser", "kern", "rest"])); expect(e.length).toBeLessThan(16);
     for (const n of ["szenen", "profilstand", "kosten", "wirtschaft", "faelle"]) expect(e).not.toContain(n);
+    // die Knöpfe der Fenster kommen mit der Stadt, nicht erst nach allen Teilen; beim Wiederöffnen gelten noch die Nummern der alten Stadt
+    expect(e).toContain("loesen"); expect(kurz(ersteTeile(teile, WIEDER))).not.toContain("loesen");
     expect(ersteTeile(teile.filter((t) => t.name !== "kern"))).toEqual([]);
     // was fehlt, heißt „wird gelesen“, jedes Wort einmal, nie ein Name aus dem Programm
     const o = nochOffen(teile, ersteTeile(teile)); expect(o.map((x) => x.was)).toEqual(expect.arrayContaining(["Finanzen und Projekte", "Fälle"])); expect(new Set(o.map((x) => x.was)).size).toBe(o.length); expect(o.every((x) => x.grund === WIRD && !/^[A-Z_]+$|_/.test(x.was))).toBe(true);

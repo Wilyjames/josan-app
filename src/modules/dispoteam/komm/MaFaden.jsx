@@ -17,13 +17,13 @@ import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
-import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
+import { useChatDiktat } from "../../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../../chat/diktat/ChatDiktat.jsx"; import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
 
 export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
   const erlaubt = erlaubteThemen(themen);
   const [topic, setTopic] = useState(erlaubt[0] || "allgemein");
   const [text, setText] = useState("");
-  const box = useRef(null); const ta = useRef(null); const quitt = useRef(null);
+  const box = useRef(null); const ta = useRef(null); const dikt = useChatDiktat({ setText, feld: () => ta.current, faden: ma.id }); const quitt = useRef(null);
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // la réponse en cours ; la bulle touchée (téléphone)
   const faden = useMemo(() => maFaden(msgs, ma.id, themen), [msgs, ma.id, themen]);
   // ouvrir le fil le lit (comme MsgsView) — jamais en Nur-Ansicht
@@ -81,9 +81,9 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
               {erlaubt.map((t) => <option key={t} value={t}>{tt(TOPICS[t] || t)}</option>)}</JosanWahl></label>
           </div>
           <div className="cbar" id="replyBar" hidden={!zitat} data-anker="team.ma.zitat.band">{zitat && <><span className="thumb"><Ic n="reply" /></span><span className="km-fuell km-min0"><b className="km-halbfett">{tt("Antwort an")} {zitat.name}</b> <small>{zitat.text}</small></span><button type="button" className="ib" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}><Ic n="x" /></button></>}</div>
-          <div className="crow" id="crow">
+          <ChatDiktatZeile d={dikt} text={text} /><div className="crow" id="crow">
             <div className="field"><textarea id="text" ref={ta} rows={1} placeholder={tt("Nachricht an") + " " + ma.name} aria-label={tt("Nachricht")} value={text}
-              onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} data-anker="team.ma.text" /></div>
+              onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} data-anker="team.ma.text" /></div><ChatDiktatKnopf d={dikt} klasse="ib" />
             <button type="submit" className="ib go" id="go" aria-label={tt("Senden")} disabled={!clean(text)} title={!clean(text) ? tt("Erst eine Nachricht eingeben") : ""} data-anker="team.ma.senden"><Ic n="send" /></button>
           </div>
         </form>

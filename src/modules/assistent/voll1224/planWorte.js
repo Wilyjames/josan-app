@@ -12,7 +12,10 @@ const TAG_FALSCH = [["Montag", /\bmon(?:tach|ntag|dag|tg)(?![\p{L}])/giu], ["Die
 /** « testdorf mi 7-15 uhr », « bruno di mi frei » : der kurze Tag allein. « sa » und « so » bleiben, das sind auch andere Worte. */
 const TAG_KURZ = { mo: "montag", di: "dienstag", mi: "mittwoch", do: "donnerstag", fr: "freitag" }, KURZ_RE = /(^|[^\p{L}\p{N}.-])(mo|di|mi|do|fr)(?![\p{L}\p{N}.]|\s+(?:w|lf|bed|hfe|hbü)(?!\p{L}))/giu;
 export const tagKlar = (satz) => TAG_FALSCH.reduce((t, [w, re]) => t.replace(re, (m) => (/^\p{Lu}/u.test(m) ? w : w.toLowerCase())), String(satz ?? ""));
-export const tagKurz = (satz) => String(satz ?? "").replace(KURZ_RE, (_, v, w) => v + TAG_KURZ[w.toLowerCase()]);
+/** Wer Schwäbisch spricht (« goht net, do fehlet scho zwoi »), sagt mit « do » da, nicht Donnerstag. « am do », « do 7 uhr » bleiben der Tag. */
+const SCHWAEBISCH = /(?:^|[^\p{L}])(?:isch|goht|fehlet|hent|hend|hot|zwoi|koi|koin\p{L}*|ebbes|nemme|kommet|schaffet|dr)(?![\p{L}])/iu, DO_DA = /(^|[^\p{L}])((?:am|bis|ab|für|von|den|mi|und|jeden)\s+)?do(?![\p{L}\p{N}.]|\s+\d)/gu;
+const doDa = (s) => (SCHWAEBISCH.test(s) ? s.replace(DO_DA, (m, v, p) => (p ? m : v + "da")) : s);
+export const tagKurz = (satz) => doDa(String(satz ?? "")).replace(KURZ_RE, (_, v, w) => v + TAG_KURZ[w.toLowerCase()]);
 /** Gesprochenes in die Form, die die Leser kennen. Namen bleiben, wie sie gesagt wurden. */
 export function glatt(satz) {
   let s = ` ${datumZahlen(txt(satz))} `; for (const [re, zu] of FEST) s = s.replace(re, zu);

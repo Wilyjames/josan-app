@@ -3,7 +3,7 @@
 //  Reservieren : die Materialzeilen der Schicht, durch die Plan-Tür (planOrdre1224.js : vom Server bestätigt, genau zurücknehmbar). Ausgeben : die Tür der Material-Verfolgung. Bestellen : eine Aufgabe, nie eine Bestellung.
 // ============================================================
 import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { weekEinsaetze } from "../../woche.js";
-import { hausJetzt } from "./haus.js"; import { PB_TUER as T, PLANBEDARF, planbedarfWissenSetzen } from "./u-planbedarf.js"; import { relaisFeld } from "./relais.js"; import { nichts, uhr } from "./vertrag.js";
+import { hausJetzt } from "./haus.js"; import { PB_TUER as T, PLANBEDARF, planbedarfWissenSetzen } from "./u-planbedarf.js"; import { SCHON_BESTELLT, bestelltLesen } from "./bestellt.js"; import { nichts, uhr } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v ?? "").trim(), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", zahl = (n) => String(n).replace(".", ","), artikel = (n) => (n === 1 ? "1 Artikel" : `${n} Artikel`);
 const UNGELESEN = "Der Plan ist gerade nicht gelesen. Es wurde nichts geändert.", OHNE_LAGER = "Das Lager ist gerade nicht gelesen. Es wurde nichts geändert.", WEG = "Dieser Sicherungsplan braucht nichts mehr.", RUECK = "Im Zwilling zurückgenommen";
@@ -25,6 +25,8 @@ async function lage(dinge, wer, H) {
   return { je, weeks, tueren, lager, heute };
 }
 const ausLager = (b) => b.abgleich.zeilen.filter((z) => z.artikel && !z.einheitKonflikt && z.ausLager > 0), neu = (z) => z.lage === "nicht_zugeordnet" && z.bedarf > 0, fehlende = (b) => b.abgleich.zeilen.filter((z) => z.fehlt > 0 || neu(z));   // neu : das Lager führt den Artikel gar nicht
+/** Die Zeilen der Bestellung, ohne das, was schon bei den Aufgaben des Materials steht (bestellt.js). */
+const bestellZeilen = (b, schon) => { const tag = b.schichten.map((s) => txt(s.datum)).filter(Boolean).sort()[0]; return { tag, zeilen: fehlende(b).map((z) => `${zahl(neu(z) ? z.bedarf : z.fehlt)} × ${z.artikel ? z.artikel.name : z.bezeichnung}${neu(z) ? " (führt das Lager noch nicht)" : ""} für ${b.orte.join(", ")}${tag ? `, bis ${anzeigeTag(tag)}` : ""}`).filter((z) => !schon(z)) }; };
 const ende = (getan, nicht, text, wer, mehr = {}) => ({ getan, nicht, text: getan.length ? `${text}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zu tun.", zurueck: null, ...(getan.length ? mehr : {}) });
 
 async function vormerken({ dinge }, wer, H) {
@@ -58,15 +60,15 @@ async function ausgeben({ dinge }, wer, H) {
   return ende(getan, nicht, `${artikel(namen.length)} aus dem Lager gegeben`, wer, { namen, hinweis: hinweise.join(" "), zurueck: schritte.length === namen.length && schritte.length ? { porte: "rsZurueck", args: { schritte } } : null });
 }
 async function bestellen({ dinge }, wer, H) {
-  const W = await lage(dinge, wer, H); if (!W) return nichts(dinge, UNGELESEN); if (!W.lager) return nichts(dinge, OHNE_LAGER); const getan = [], nicht = [], zeilen = [], tage = [];
-  for (const [id, x] of W.je) { const l = x.grund ? [] : fehlende(x.b); if (!l.length) { nicht.push([id, x.grund || "Im Lager liegt genug. Es fehlt nichts."]); continue; } const tag = x.b.schichten.map((s) => txt(s.datum)).filter(Boolean).sort()[0]; getan.push(id); if (tag) tage.push(tag); for (const z of l) zeilen.push(`${zahl(neu(z) ? z.bedarf : z.fehlt)} × ${z.artikel ? z.artikel.name : z.bezeichnung}${neu(z) ? " (führt das Lager noch nicht)" : ""} für ${x.b.orte.join(", ")}${tag ? `, bis ${anzeigeTag(tag)}` : ""}`); }
+  const W = await lage(dinge, wer, H); if (!W) return nichts(dinge, UNGELESEN); if (!W.lager) return nichts(dinge, OHNE_LAGER); const getan = [], nicht = [], zeilen = [], tage = [], schon = await bestelltLesen(H.koordination);
+  for (const [id, x] of W.je) { if (x.grund || !fehlende(x.b).length) { nicht.push([id, x.grund || "Im Lager liegt genug. Es fehlt nichts."]); continue; } const b = bestellZeilen(x.b, schon); if (!b.zeilen.length) { nicht.push([id, SCHON_BESTELLT]); continue; } getan.push(id); if (b.tag) tage.push(b.tag); zeilen.push(...b.zeilen); }
   if (!getan.length) return ende(getan, nicht, "", wer); const selbst = wer.drole === "material", morgen = berlinTagPlus(W.heute, 1), erster = tage.sort()[0];
-  const t = await (await H.koordination()).todoSpeichern({ titel: zeilen.length === 1 ? `Bestellen: ${zeilen[0]}` : `Bestellen: ${zeilen.length} Artikel aus dem Sicherungsplan`, beschreibung: zeilen.length === 1 ? "" : zeilen.join("\n"), besitzerRolle: "material", deadline: erster && erster < morgen ? W.heute : morgen, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
+  const t = await (await H.koordination()).todoSpeichern({ titel: zeilen.length === 1 ? `Bestellen: ${zeilen[0]}` : `Bestellen: ${zeilen.length} Artikel aus dem Sicherungsplan`, beschreibung: zeilen.length === 1 ? "" : zeilen.join("\n"), besitzerRolle: "material", deadline: erster && erster < morgen ? W.heute : morgen, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole });   // ohne relaisFeld : die Bestellung ist eine eigene Arbeit. Sonst schließt das Reservieren sie mit, und niemand bestellt, was fehlt (A4)
   return ende(getan, nicht, `Bestellung für ${artikel(zeilen.length)} ${selbst ? "in deinen Aufgaben" : "beim Material vorgemerkt"}`, wer, { namen: zeilen.slice(0, 12), zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge: getan } } : null });
 }
 async function wissen({ dinge }, wer, H) {
-  const W = await lage(L(dinge).map((d) => txt(d && d.id ? d.id : d)).filter((id) => PLANBEDARF.test(id)), wer, H); if (!W || !W.lager) return null;
-  planbedarfWissenSetzen(Object.fromEntries([...W.je].map(([id, x]) => [id, x.grund ? { offen: 0, lager: 0, fehlt: 0 } : { offen: x.b.offen.length, lager: ausLager(x.b).length, fehlt: fehlende(x.b).length }]))); return null;
+  const W = await lage(L(dinge).map((d) => txt(d && d.id ? d.id : d)).filter((id) => PLANBEDARF.test(id)), wer, H); if (!W || !W.lager) return null; const schon = await bestelltLesen(H.koordination);
+  planbedarfWissenSetzen(Object.fromEntries([...W.je].map(([id, x]) => [id, x.grund ? { offen: 0, lager: 0, fehlt: 0 } : { offen: x.b.offen.length, lager: ausLager(x.b).length, fehlt: bestellZeilen(x.b, schon).zeilen.length }]))); return null;
 }
 async function zurueck({ ergebnisse, dinge }, wer, H) {
   const f = planHaus(H).tueren.planZuruecknehmen; if (typeof f !== "function") return nichts(dinge, UNGELESEN); let n = 0;
