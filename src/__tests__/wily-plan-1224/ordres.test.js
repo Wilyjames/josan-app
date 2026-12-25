@@ -266,3 +266,9 @@ it("eine abgesagte Schicht findet doch statt : zurück auf geplant, die Absage w
   expect(weeks[1].blocks[3].days[1].status).toBe("Storniert"); expect(post.map((n) => n.typ)).toEqual(["baustelle_storniert", "baustelle_storniert"]);
   weeks[1].blocks[0].pers[1].perDay[1] = { ...weeks[1].blocks[0].pers[1].perDay[1], gemeldet: "Gesa Muster", maId: "m7", abgerechnet: "Gesa Muster", abMaId: "m7" }; const b = await lies("Testdorf am Dienstag findet doch statt"); expect(`${b.text} ${b.blockiert}`).toContain("Gesa Muster arbeitet am 29.12.2026 inzwischen woanders"); expect(b.schritte).toEqual([]);
 });
+
+it("einen offenen Posten wegnehmen : nur ohne Namen, hin und zurück ; ist keiner offen, bleibt jeder im Plan", async () => {
+  expect((await lies("Nimm in Testdorf am Dienstag einen SI Posten raus")).text).toContain("kein solcher Posten offen"); weeks[1].blocks[3].pers.push({ perDay: Array.from({ length: 7 }, (_, d) => (d === 1 ? { funktion: "100 SI", gemeldet: "", abgerechnet: "" } : {})) });
+  for (const q of ["Nimm in Testdorf am Dienstag einen SI Posten raus", "Streich den offenen SI-Posten in Testdorf am Dienstag", "Der offene Posten in Testdorf am Dienstag fällt weg"]) await hin(q, (k) => { expect(k.id, q).toBe("po_posten_weg"); expect(k.zeilen.at(-1)).toEqual(["Di 29.12.2026", "06:00-14:00, offener Posten 100 SI"]); expect(Z(1, 3, 2, 1).funktion).toBe(""); expect(Z(1, 3, 1, 1).gemeldet).toBe("Gesa Muster"); expect(post).toEqual([]); });
+  expect((await lies("Streich zwei offene Posten in Testdorf am Dienstag")).text).toContain("nur 1 Posten offen");
+});

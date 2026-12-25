@@ -42,11 +42,11 @@ export function dossierKurz(q, kontext, o = {}) {
 }
 
 // ---- 2. « Später » : la chose revient demain matin --------------------------------------------------------------
-const SPAETER = /^(?:bitte\s+)?(?:später\s*[:,]?\s+(.+?)|vertag\S*\s+(.+?)(?:\s+auf\s+(?:später|morgen))?|(?:das|die\s+sache)\s+(.+?)\s+(?:mache?\s+ich\s+)?später)[.!]*$/iu;
+const SPAETER = /^(?:bitte\s+)?(?:später\s*[:,]?\s+(.+?)|vertag\S*\s+(.+?)(?:\s+auf\s+(?:später|morgen))?|(?:das|die\s+sache)\s+(.+?)\s+(?:mache?\s+ich\s+)?später|(?:leg|verschieb|schieb)\S*\s+die\s+sache\s+(.+?)\s+auf\s+(?:später|morgen))[.!]*$/iu;
 async function spaeterLesen(o) {
   const m = SPAETER.exec(o.satz), drole = o.kontext && o.kontext.drole; const l = lageJetzt(drole, o.lage ? { liste: o.lage } : {});
   if (!l) return { halt: "Die Lage ist gerade nicht gelesen. Es wird nichts verschoben." }; if (!l.length) return { halt: "In deiner Lage steht gerade nichts." };
-  const bsp = (w) => `Später: ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(m[1] || m[2] || m[3] || "", l);
+  const bsp = (w) => `Später: ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(txt(m[1] || m[2] || m[3] || m[4]).replace(/^(?:die\s+)?sache\s+/iu, "").replace(/[„“”"»«]/gu, ""), l);
   if (!r.eintrag) return { halt: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp(""))}` : `Welche Sache soll warten? ${auswahl(r.mehrere, bsp(r.rest))}` };
   const e = r.eintrag, f = (e.spaeter || []).filter((x) => x && txt(x.id)); if (!f.length) return { halt: "Diese Sache lässt sich nicht verschieben.", zeilen: [["Sache", zeile(e)]] };
   return { zeilen: [["Sache", zeile(e)], ["Kommt wieder", "morgen früh, oder sofort, wenn sich etwas ändert"]], offen: ["Die Sache bleibt offen. Sie verschwindet nur bis morgen aus deiner Lage."],

@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { mitSeuils } from "./reglerSeuils.js"; import { mitKorb } from "./papierkorb1224.js";   // M40-T6AB (04.12) lot T6a-bis
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
-import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js"; import { pontFrueh, pontRoh } from "../../lib/vernetzung/pontHoerer.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT, schadenHandfahrtAn, schadenMonatZuWarnungAn } from "./schadenMelden.js";   // T02 (12.11)
 import { aktuellerMaSchreibenAn, aktuellerMaFeld } from "./aktuellerMaSchalter.js";   // 42 FZ-13 (T44)
@@ -1861,7 +1861,7 @@ export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRep
 //  `zuordnung_nach_protokoll_offen`, et le Fuhrpark reçoit la cloche : quelqu'un
 //  avec le droit doit finir le geste. Rien ne se tait.
 // ============================================================
-const _protokollNurPiece = fuhrparkRepository.protokollAnlegen;
+const _protokollNurPiece = pontRoh(fuhrparkRepository.protokollAnlegen);
 
 async function protokollZuordnungFolgen(neu, p) {
   const plan = protokollZuordnungsPlan(neu);
@@ -1925,6 +1925,7 @@ fuhrparkRepository.protokollAnlegen = async function protokollAnlegen(p) {
   const zuordnung = neu.zeitpunkt && (await protokollIstHistorisch(neu)) ? null : await protokollZuordnungFolgen(neu, p);
   return { ...neu, zuordnung };
 };
+pontFrueh(fuhrparkRepository);   // K7 25.12 : la file du pont des Abläufe entend la méthode large, pas la pièce seule
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du

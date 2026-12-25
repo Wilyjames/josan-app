@@ -20,7 +20,7 @@ export { MEHRLEISTUNG_QK };
 import {
   MEHRLEISTUNG_KEY, MEHRLEISTUNG_QK, NACHWEIS_BEREICH, nachtragTerrainAn, mehrleistungBauen, mehrleistungGlocke, bestaetigtGlocke,
   nachweisVereinen, nachweisAenderungFehler,
-} from "./nachtragTerrain.js";
+} from "./nachtragTerrain.js"; import { pontFrueh } from "../../lib/vernetzung/pontHoerer.js";
 
 export const TERRAIN_AUS = "Mehrleistung & Nachweis vom Einsatz sind noch nicht freigeschaltet";
 
@@ -151,3 +151,4 @@ export const nachtragTerrainRepository = {
     return n;
   },
 };
+pontFrueh(nachtragTerrainRepository);   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)
