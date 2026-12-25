@@ -12,5 +12,5 @@ export function psaBetragNachtrag(S, alt, betrag) {
   const kosten = pos ? { ...pos, betrag } : { id: kostenId, kategorie: "psa_kleidung", kategorieFrei: null, bezeichnung: `PSA-Bestellung: ${alt.artikelName || "PSA"}${alt.menge ? " ×" + alt.menge : ""}`, betrag, datum: alt.datum || isoDay(new Date()),
     baustelle: null, mitarbeiterId: null, fahrzeugId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", quelle: "psa_bestellung", quelleId: alt.id, createdAt: new Date().toISOString() };
   return { neu, tag: pos ? pos.datum : null, spur: { aktion: "psa_bestellung_geaendert", ref: alt.id, vorher: String(vorher), nachher: String(betrag), details: { artikelName: alt.artikelName, betrag, kostenId, geliefert: true } },
-    stand: { ...S, psaBestellungen: S.psaBestellungen.map((x) => (x.id === alt.id ? neu : x)), kostenPositionen: pos ? S.kostenPositionen.map((k) => (k.id === pos.id ? kosten : k)) : [...S.kostenPositionen, kosten] } };
+    psaBestellungen: S.psaBestellungen.map((x) => (x.id === alt.id ? neu : x)), kostenPositionen: pos ? S.kostenPositionen.map((k) => (k.id === pos.id ? kosten : k)) : [...S.kostenPositionen, kosten] };
 }
