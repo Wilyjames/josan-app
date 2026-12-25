@@ -27,10 +27,11 @@ export const ohneKlammer = (t) => txt(t).replace(/(\d+)( (?:[^\s\d()]+ )?[^\s\d(
 /** Ein Schlüssel der Datenbank steht nie auf dem Bildschirm (« Kollision: state:… »). */
 const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)]*\))?(?::\s*\S+)?\s*$/iu.test(s) || /\bstate:[a-z]/iu.test(s) ? "Jemand hat das gerade gleichzeitig geändert. Bitte noch einmal versuchen." : s; };
 const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
-function ergebnisRein(r, dinge) {
+export function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
+  if (r && r.angesehen === true && !getan.length && !nicht.length) return { ok: false, angesehen: true, getan, nicht, text: "", namen: [], hinweis: "", zurueck: null };   // nur angesehen : nichts ist getan, nichts ist schiefgegangen, die Knöpfe bleiben stehen (JUMEAU-3, 25.12.)
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}), ...(r && r.weiter && txt(r.weiter.ursache) && dingeRein(r.weiter.dinge).length ? { weiter: { ursache: txt(r.weiter.ursache), dinge: dingeRein(r.weiter.dinge) } } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 /** Gelöst : die neue Messung geht in Sekunden an den gemeinsamen Zustand, sonst steht die gelöste Sache noch eine Minute im Band und in der Liste. */
@@ -54,6 +55,10 @@ async function mitAufgabe(r, l, ursache, dinge, wer) {
 export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
   try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
 }
+/** Die Knöpfe stehen da : was ihre Türen « <porte>Vorab » lesen können, wird schon geholt. Schreibt nichts, wirft nie. */
+export async function vorabZeigen({ ursache, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return; const t = await tueren(); await Promise.all(loesungenFuer(ursache, dinge, wer).filter(({ loesung: l }) => typeof t[`${l.porte}Vorab`] === "function").map(({ loesung: l, dinge: d }) => t[`${l.porte}Vorab`]({ dinge: ids(d) }, wer))); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
+}
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
@@ -63,7 +68,7 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
   LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, dossierAn() ? { ...wer, relais: relaisVon(ursache, q.dinge) } : wer, q.dinge, (x) => { worte = x && x.worte; return x; }).then((x) => mitAufgabe(x, l, ursache, q.dinge, wer));
     const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
-    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)) } } : f; } finally { LAEUFT.delete(k); }
+    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)).map((d) => (f.namen && f.namen.length && ["person", "absage", "niemand"].includes(l.ursache) ? { ...d, leute: f.namen } : d)) } } : f; } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {

@@ -15,7 +15,7 @@
 
 ## Ce qu'elle ne fait pas
 - L'appareil ne garde pas la semaine en mémoire : elle est recalculée à chaque ouverture de la Lage.
-- La nuit sur le serveur (quand aucun appareil n'est ouvert) : pas fait.
+- La nuit sur le serveur : faite le 25.12 (migration 20261224017700, avec `zwilling:nacht_server_1224`). La clé est alors aussi lue par la base.
 
 **Empfehlung: an**, après un regard sur l'écran réel.
 

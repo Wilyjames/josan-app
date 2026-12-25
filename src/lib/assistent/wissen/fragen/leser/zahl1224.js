@@ -74,7 +74,7 @@ function woraus(x) {
   merken(x, W, g.s, g.zeit);
   const wert = g.s === "marge" ? (t.wert == null ? "noch nicht bekannt" : `${zahl(t.wert, 1)} %`) : euro(t.wert);
   const wie = { marge: " Das ist der Gewinn geteilt durch den Erlös.", gewinn: " Das ist der Erlös minus alle Kosten.", umlage: ` Das ist der Anteil an ${euro((t.satz || {}).ganz)}, die auf alle Baustellen verteilt sind.` }[(t.satz || {}).art] || "";
-  return satz(`${name}, ${SATZ_WORT[g.s]} ${zeitWort(g.zeit)}: ${wert}.${wie}${t.teile.length ? "" : " Dahinter steht kein einzelner Eintrag."}`, t.teile.map((p) => zeile(p, W.k, g.zeit)), { max: 15, ziel: zielZahl(W.k, g.s, g.zeit), grenze: grenzen(W, g.s) || null });
+  return satz(`${name}, ${SATZ_WORT[g.s]} ${zeitWort(g.zeit)}: ${wert}.${wie}${liste(t.dazu).map((d) => ` Dazu kommen ${euro(d.betrag)}, ${d.wo === "umlage" ? "die auf alle Baustellen verteilt sind" : "die zu keiner Baustelle gehören"}.`).join("")}${t.teile.length ? "" : " Dahinter steht kein einzelner Eintrag."}`, t.teile.map((p) => zeile(p, W.k, g.zeit)), { max: 15, ziel: zielZahl(W.k, g.s, g.zeit), grenze: grenzen(W, g.s) || null });
 }
 
 /** Die Rechnungen an den Kunden ; steht gerade eine Kostenart offen, ihre Belege. */

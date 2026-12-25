@@ -63,3 +63,11 @@ Le parcours dans l'app montée (24.12., `scripts/planspiel-direkt-1223/ziel-ja-1
 - « Rückgängig » après « Plan senden » suit la règle du Wochenplan : la demande de confirmation tombe, l'avis « nicht mehr eingeplant » va à qui avait confirmé, et la page dit combien de personnes l'apprennent ou non. Confirmations illisibles : rien n'est repris.
 - L'annonce du lit couvre toute la semaine de Berlin, dimanche compris.
 - « Rückgängig » ne fait plus sonner « Unterkunft-Bedarf offen » au bureau pour un chantier déjà reparti : sous la clé, le gardien de l'Unterkunft attend quatre secondes de calme avant de parler. Un vrai besoin sonne donc quatre secondes plus tard ; clé éteinte, rien ne change.
+
+Un service qui tombe pendant le « Ja » (25.12., `wartet1225.js`, sonde `scripts/planspiel-direkt-1223/ziel-503-1225.mjs`) : l'écriture des lits ou des trajets attend alors sur l'appareil et part toute seule. Avant, la page disait quand même « Reserviert ». Maintenant la ligne dit « Noch nicht gesendet: … », regarde la file, relit le serveur quand elle est vide, puis dit « Reserviert » ou « Nicht auf dem Server angekommen ». « Rückgängig » dit aussi ce qui n'est pas encore reparti. Une place de voiture encore en attente ne demande plus de l'inscrire soi-même (ce serait deux fois).
+
+Un lit ou un trajet refusé pendant le « Ja » (25.12.) : la page nomme l'étape et offre deux boutons, « Noch einmal versuchen » et « Ohne Unterkunft eintragen » (ou « Ohne Fahrten eintragen »). Rien n'est inscrit à moitié sans que ce soit dit.
+
+Le but en une phrase (25.12.) : sans semaine dite, si celle-ci n'a plus rien à planifier, la page et Wily prennent la suivante et le disent (« Annahme: KW 53 …, denn in dieser Woche ist es dafür schon zu spät »). Une semaine pas encore en mémoire : Wily la lit lui-même, comme la page.
+
+L'Anfahrt en argent (25.12.) : sous les kilomètres, « etwa 595 € Sprit hin und zurück, wenn jeder selbst fährt », avec la règle du Kraftstoff (`betragVorschlag`), Verbrauch et Preis des Stammdaten. Seulement avec le droit de voir les montants, sinon le montant n'est pas dans le résultat. Verbrauch ou Preis absent : nommé. La durée du trajet n'est enregistrée nulle part : la page le dit, rien n'est estimé.

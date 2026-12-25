@@ -119,30 +119,43 @@ async function einwand(x, status) {
 /** « 1 geplante Schicht(en) », « 2 Urlaubstag(e) » : in der Stadt steht Einzahl oder Mehrzahl. */
 const klarZahl = (s) => s.replace(/\b(\d+) (geplante )?(\p{L}+)\((en|e)\)/gu, (_, z, g, w, e) => `${z} ${g || ""}${w}${z === "1" ? "" : e}`);
 const WORT = { genehmigt: ["Antrag genehmigt", "Anträge genehmigt"], abgelehnt: ["Antrag abgelehnt", "Anträge abgelehnt"], rueckfrage: ["Frage gesendet", "Fragen gesendet"] };
-async function entscheiden({ dinge, wahl = null, eingabe = "" }, wer, H, status) {
-  if (!["abwesenheit", "antraege"].some((b) => darf(b, wer))) return nichts(dinge, KEIN_RECHT); const grund = txt(eingabe); if (status !== "genehmigt" && !grund) return nichts(dinge, status === "abgelehnt" ? "Bitte den Grund schreiben. Er geht an die Person." : "Bitte die Frage schreiben."); if (wahl != null && !txt(wahl)) return nichts(dinge, "Bitte den Antrag wählen.");
+async function entscheiden({ dinge, wahl = null, eingabe = "", vorschlag = null }, wer, H, status) {
+  if (!["abwesenheit", "antraege"].some((b) => darf(b, wer))) return nichts(dinge, KEIN_RECHT); let grund = txt(eingabe); if (status === "rueckfrage" && !grund && !vorschlag) return nichts(dinge, "Bitte die Frage schreiben."); if (wahl != null && !txt(wahl)) return nichts(dinge, "Bitte den Antrag wählen.");
   const ziele = wahl != null ? [[dinge[0], txt(wahl)]] : dinge.map((d) => [d, d]), S = await antraegeVon(ziele.map(([, z]) => z), wer, H), T = await H.tueren(), getan = [], nicht = [], namen = [], rueck = [], worte = [];
   for (const [id, z] of ziele) {
     const x = S.finde(z); if (x.grund) { nicht.push([id, x.grund]); continue; } const a = x.a, name = txt(a.name); if (!S.Q.antragWartetAufEntscheidung(a.status) || (status === "rueckfrage" && a.status === "rueckfrage")) { nicht.push([id, a.status === "rueckfrage" ? "Hier wartet schon eine Frage auf Antwort." : "Das ist schon entschieden."]); continue; }
+    if (status === "abgelehnt" && !txt(eingabe)) { const { ohneGrundOk, KEIN_GRUND } = await import("../../../modules/antraege/ohneGrund.js"); if (!ohneGrundOk(a.typ)) { nicht.push([id, "Hier braucht es einen Grund. Er geht an die Person."]); continue; } grund = a.typ === "vorschuss" ? KEIN_GRUND : ""; }   // der Vorschuss-Speicher nimmt keine leere Ablehnung an
+    if (vorschlag) { const f = await vorschlagNein(a, vorschlag, S.A, wer); if (f.nein) { nicht.push([id, f.nein]); continue; } grund = f.frage; }
     try {
-      const nein = await einwand(x, status); if (nein) { nicht.push([id, nein]); continue; } const v = txt(a.von).slice(0, 10) || berlinTag(wer.jetzt);
-      const ruf = x.eigen ? { porte: "sonstigenAntragEntscheiden", zurueck: "sonstigenAntragZurueck", args: { id: a.id, status, grund, erwartet: a.status, profil: wer.drole, name } } : { porte: "abwesenheitEntscheiden", zurueck: "abwesenheitEntscheidenZurueck", args: { status, grund, profil: wer.drole, faelle: [{ id: a.id, erwartet: a.status, name, ab: v, bis: txt(a.bis).slice(0, 10) || v }] } };
+      const nein = await einwand(x, vorschlag ? "rueckfrage" : status); if (nein) { nicht.push([id, nein]); continue; } const v = txt(a.von).slice(0, 10) || berlinTag(wer.jetzt);
+      const ruf = x.eigen ? { porte: "sonstigenAntragEntscheiden", zurueck: "sonstigenAntragZurueck", args: { id: a.id, status, grund, erwartet: a.status, profil: wer.drole, name } } : { porte: "abwesenheitEntscheiden", zurueck: "abwesenheitEntscheidenZurueck", args: { status, grund, ...(vorschlag ? { vorschlag } : {}), profil: wer.drole, faelle: [{ id: a.id, erwartet: a.status, name, ab: v, bis: txt(a.bis).slice(0, 10) || v }] } };
       const r = await T[ruf.porte](ruf.args); if (!r || !r.ok) { nicht.push([id, txt(r && r.text) || "Nicht geändert."]); continue; } getan.push(id); namen.push(name); if (status === "genehmigt" && !x.eigen && r.hinweis) worte.push(klarZahl(txt(r.hinweis))); rueck.push({ ding: id, porte: ruf.zurueck, args: { ...ruf.args, ergebnis: r } });
     } catch (e) { nicht.push([id, wort(e)]); }
   }
-  return fertig(getan, nicht, `${viele(getan.length, ...WORT[status])}, ${uhr(wer.jetzt)}${worte.length ? `. ${worte.slice(0, 2).join(" · ")}` : ""}`, { namen, zurueck: rueck.length ? { porte: "vwAntragZurueck", args: { rueck } } : null });
+  return fertig(getan, nicht, `${vorschlag ? "Neue Tage vorgeschlagen" : viele(getan.length, ...WORT[status])}, ${uhr(wer.jetzt)}${worte.length ? `. ${worte.slice(0, 2).join(" · ")}` : ""}`, { namen, zurueck: rueck.length ? { porte: "vwAntragZurueck", args: { rueck } } : null });
 }
+/** Andere Tage für einen Urlaub : was dagegen spricht, sonst die Frage an die Person. */
+async function vorschlagNein(a, v, liste, wer) {
+  const [{ vorschlagFehler, vorschlagFrage }, { abwesenheitUeberschneidung }] = await Promise.all([import("../../../modules/abwesenheit/datumVorschlag.js"), import("../../../modules/abwesenheit/logic.js")]);
+  const nein = vorschlagFehler(a, v, berlinTag(wer.jetzt)) || (abwesenheitUeberschneidung(liste, { typ: a.typ, name: a.name, maId: a.maId, von: v.von, bis: v.bis }, { ignoriereId: a.id }) ? "An diesen Tagen hat die Person schon einen anderen Urlaub oder Antrag." : ""); return { nein, frage: nein ? "" : vorschlagFrage(v.von, v.bis) };
+}
+const andereTage = ({ dinge, von, bis }, wer, H) => entscheiden({ dinge: L(dinge).slice(0, 1), vorschlag: { von: txt(von), bis: txt(bis) || txt(von) } }, wer, H, "rueckfrage");
 async function antragZurueck({ rueck }, wer, H) {
   const T = await H.tueren(), getan = [], nicht = []; for (const r of L(rueck)) { try { const x = await T[r.porte](r.args); if (x && x.ok) getan.push(r.ding); else nicht.push([r.ding, txt(x && x.text) || "Nicht geändert."]); } catch (e) { nicht.push([r.ding, wort(e)]); } }
   return fertig(getan, nicht, `${viele(getan.length, "Entscheidung", "Entscheidungen")} zurückgenommen, ${uhr(wer.jetzt)}`);
 }
+const DOKUMENT = "Mit Dokument, zuerst ansehen";
 /** Die offenen Anträge, die dieses Profil entscheiden darf : zum Wählen ; die Meldung « Schichttausch offen » zeigt nur Tausch. */
 /** `frei` : nur, was sich wirklich genehmigen lässt ; ein Tausch wartet zuerst auf das Ja des Kollegen (JUMEAU-2 25.12). */
 async function offene({ dinge }, wer, H, frei = false) {
   const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js");
   const S = await antraegeVon([], wer, H, { alle: true }), nurTausch = L(dinge).some((d) => /tausch/iu.test(txt(d))), nurAbw = L(dinge).some((d) => /abwesenheit/iu.test(txt(d))), aus = [];
-  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && !(frei && tauschKollegeFehler(a, "genehmigt")) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? "Mit Dokument, zuerst ansehen" : "", txt(a.von)]); };
+  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && !(frei && tauschKollegeFehler(a, "genehmigt")) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? DOKUMENT : a.rueckfrageAntwort && a.datumVorschlag ? txt(a.rueckfrageAntwort) : "", txt(a.von)]); };
   if (!nurTausch) nimm(S.A, "abwesenheit", (t) => !nurAbw || t === "urlaub" || t === "krank"); if (!nurAbw) nimm(S.B, "antrag", (t) => !nurTausch || t === "tausch"); return aus.sort((a, b) => a[3].localeCompare(b[3])).map(([w, t, g]) => (g ? [w, t, g] : [w, t]));
+}
+/** Lässt sich hier überhaupt ein Antrag wählen ? Sonst geht der Knopf weg, statt eine leere Auswahl zu zeigen. Ungelesen : null, alles bleibt. */
+async function wahlKann({ dinge }, wer, H, frei) {
+  const S = await antraegeVon([], wer, H, { alle: true }); if (!Array.isArray(S.A) || !Array.isArray(S.B)) return null; const gut = []; for (const id of L(dinge)) if ((await offene({ dinge: [id] }, wer, H, frei)).some((z) => !frei || z[2] !== DOKUMENT)) gut.push(id); return gut;
 }
 async function ersatzAufgabe({ dinge }, wer, H) {
   const l = await H.abwesenheiten().catch(() => null); if (!Array.isArray(l)) return nichts(dinge, UNGELESEN); const heute = berlinTag(wer.jetzt), getan = [], nicht = [], zeilen = [], namen = [];
@@ -155,7 +168,7 @@ async function ersatzAufgabe({ dinge }, wer, H) {
 /** Liest nur, bevor gedrückt wird : Namen für den Knopf, und welche Schritte sicher nein sagen (u-verwaltung.js#verwWissenSetzen). Ungelesen : alles bleibt, wie es ist. */
 async function wissen({ dinge }, wer, H) {
   const alle = L(dinge).map((d) => (typeof d === "object" && d ? txt(d.id) : txt(d))), an = alle.filter((i) => /^(?:abwesenheit|antrag)$/u.test((verwDing(i) || {}).art)), nw = alle.filter((i) => !an.includes(i) && (verwDing(i) || /^vorwarnung:/u.test(i))), je = {};
-  if (an.length) { const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js"), S = await antraegeVon(an, wer, H); for (const i of an) { const x = S.finde(i); if (x.grund === UNGELESEN) continue; je[i] = { zu: x.grund === ANDERE ? ["genehmigen", "ablehnen", "fragen"] : [...(x.a && x.a.status === "rueckfrage" ? ["fragen"] : []), ...(x.a && tauschKollegeFehler(x.a, "genehmigt") ? ["genehmigen"] : [])] }; } }
+  if (an.length) { const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js"), S = await antraegeVon(an, wer, H); for (const i of an) { const x = S.finde(i); if (x.grund === UNGELESEN) continue; je[i] = { zu: x.grund === ANDERE ? ["genehmigen", "ablehnen", "fragen", "tage"] : [...(x.a && x.a.status === "rueckfrage" ? ["fragen", "tage"] : x.a && x.a.typ !== "urlaub" ? ["tage"] : []), ...(x.a && tauschKollegeFehler(x.a, "genehmigt") ? ["genehmigen"] : [])] }; } }
   if (nw.length && darf("verwaltung", wer)) { const S = await stueckeVon(nw, wer, H); if (S) for (const i of nw) { const x = S.aus.get(i); if (!x || x.grund === UNGELESEN) continue; if (x.grund) { je[i] = { zu: ["anfordern"] }; continue; } const m = x.d ? await H.medizin(S.typen.get(x.d.typId), wer.drole) : { darf: true }; je[i] = { namen: [...new Set(x.l.map((s) => txt(s.ma.name)))], zu: x.d ? [...(txt(x.d.pruefung && x.d.pruefung.status) === "geprueft" || !m.darf ? ["pruefen"] : []), ...(m.darf ? [] : ["datum"])] : [] }; } }
   verwWissenSetzen(je); return { gelesen: Object.keys(je).length };
 }
@@ -163,7 +176,7 @@ async function wissen({ dinge }, wer, H) {
 export const verwLoesenTueren = (H = VERW_HAUS) => ({
   [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
   [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftKann: async ({ dinge }, w) => { const S = await stueckeVon(dinge, w, H); return S && dinge.filter((id) => { const x = S.aus.get(id); return !x.grund && txt(x.d && x.d.pruefung && x.d.pruefung.status) !== "geprueft"; }); }, vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
-  [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
-  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.FREI]: (a, w) => offene(a, w, H, true), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
+  [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), [VERW_TUER.TAGE]: (a, w) => andereTage(a, w, H), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
+  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.FREI]: (a, w) => offene(a, w, H, true), vwWahlJaKann: (a, w) => wahlKann(a, w, H, true), vwWahlNeinKann: (a, w) => wahlKann(a, w, H, false), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
 });
 export const TUEREN = verwLoesenTueren();

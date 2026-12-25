@@ -5,7 +5,7 @@
 //  portes de l'écran (abwesenheit/ohneSchirm1224.js), et le compte rendu nomme ce qui n'est pas passé. Sans le droit : aucun fait n'est lu, la
 //  demande part au service qui décide. Le motif d'une absence ne se dit jamais d'une autre personne.
 // ============================================================
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
+import { ohneGrundOk } from "../../antraege/ohneGrund.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { personenImSatz } from "../handelnEmpfaenger.js"; import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand, ohneEndpunkt } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
 import { ausfallMotiveAn } from "../../lohn/ausfallMotiv1224.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
@@ -92,8 +92,8 @@ export async function entscheidenLesen(o) {
     for (const a of l) (((x) => x && x.inKraft)(abwesenheitUeberschneidung([...roh, ...bleibt.map((b) => ({ ...b, id: `${b.id}#`, status: "genehmigt" }))], a, { ignoriereId: a.id })) ? doppelt : bleibt).push(a);
     if (doppelt.length) offenText.push(`Diese Tage sind schon eingetragen, bitte selbst klären: ${kurz(doppelt.map(zeig))}`); l = bleibt; if (!l.length) return { halt: offenText.pop(), offen: offenText };
   }
-  const zeilen = [...nur, ["Grund", grund]].filter(([, g]) => g);
-  if (status !== "genehmigt" && !grund) return { zeilen: [[l.length === 1 ? "Antrag" : `Anträge (${l.length})`, kurz(l.map(zeig), 12)]], halt: `Zum ${status === "abgelehnt" ? "Ablehnen" : status === "storniert" ? "Stornieren" : "Öffnen"} fehlt der Grund. Zum Beispiel: ${BEISPIEL[status](txt(l[0].name), einWort === "Urlaub" ? "den Urlaub" : einWort === "Krankmeldung" ? "die Krankmeldung" : "den Antrag")}` };
+  const ohneGrund = status === "abgelehnt" && !grund && l.every((a) => ohneGrundOk(a.typ)), zeilen = [...nur, ["Grund", ohneGrund ? "keiner angegeben" : grund]].filter(([, g]) => g);
+  if (status !== "genehmigt" && !grund && !ohneGrund) return { zeilen: [[l.length === 1 ? "Antrag" : `Anträge (${l.length})`, kurz(l.map(zeig), 12)]], halt: `Zum ${status === "abgelehnt" ? "Ablehnen" : status === "storniert" ? "Stornieren" : "Öffnen"} fehlt der Grund. Zum Beispiel: ${BEISPIEL[status](txt(l[0].name), einWort === "Urlaub" ? "den Urlaub" : einWort === "Krankmeldung" ? "die Krankmeldung" : "den Antrag")}` };
   const zu = []; for (const a of l) if ((status === "genehmigt") !== (a.status === "genehmigt")) { const z = await k.monatsFrage({ von: a.von, bis: a.bis, drole, grund }); if (z) zu.push([a, z]); }
   if (zu.length) { const [a, z] = zu[0]; l = l.filter((x) => !zu.some(([y]) => y === x)); const t = `${kurz(zu.map(([x]) => zeig(x)))}: ${z.text}${z.mitGrund ? ". Mit einem Grund geht es, zum Beispiel: … wegen Nachtrag" : ""}`; if (!l.length) return { halt: t, zeilen: [["Zeitraum", spanne(tage(a))]] }; offenText.push(t); }
   const konto = status === "genehmigt" ? await kontoZeilen(l, await kontoVorschau(o, roh)) : null, schicht = (a) => schichten(o, a.name, tage(a).von, tage(a).bis);
@@ -162,7 +162,7 @@ async function jeFall(faelle, { von, bis, wort }, tun) {
 }
 const rand = (faelle) => ({ von: faelle.map((f) => f.ab).sort()[0], bis: faelle.map((f) => f.bis).sort().at(-1) });
 export const abwesenheitTueren = () => ({
-  [ABWESEND_TUER.ENTSCHEIDEN]: async ({ faelle = [], status, grund = "", profil } = {}) => { const k = await kern(); return jeFall(faelle, { ...rand(faelle), wort: GETAN[status] }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status, grund, erwartet: f.erwartet, drole: profil, data })); },
+  [ABWESEND_TUER.ENTSCHEIDEN]: async ({ faelle = [], status, grund = "", profil, vorschlag = null } = {}) => { const k = await kern(); return jeFall(faelle, { ...rand(faelle), wort: GETAN[status] }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status, grund, vorschlag, erwartet: f.erwartet, drole: profil, data })); },
   abwesenheitEntscheidenZurueck: async ({ faelle = [], profil, ergebnis } = {}) => {
     const getan = ((ergebnis && ergebnis.getan) || []).filter((g) => g.vorher && g.vorher !== g.nachher); if (!getan.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const k = await kern(), je = new Map(faelle.map((f) => [f.id, f]));
     return jeFall(getan.map((g) => ({ ...je.get(g.id), ...g })), { ...rand(getan.map((g) => je.get(g.id))), wort: "Zurückgenommen" }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status: f.vorher, grund: RUECKNAHME, erwartet: f.nachher, drole: profil, data }));

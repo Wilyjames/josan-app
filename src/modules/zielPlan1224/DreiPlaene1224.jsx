@@ -8,7 +8,7 @@
 //  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
 //  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
 // ============================================================
-import { dossierWahl } from "../../lib/zwilling/dossier1225.js"; import { beweisNach, beweisWeg, dossierMarke, vomDossierGeloest, zielAusDossier } from "./dossierZiel.js"; import { schritteVor, schritteNach, offenDazu } from "./nachJa.js";
+import { dossierWahl } from "../../lib/zwilling/dossier1225.js"; import { beweisNach, beweisWeg, dossierMarke, vomDossierGeloest, zielAusDossier } from "./dossierZiel.js"; import { schritteVor, schritteNach, offenDazu, wartetZeile, auftragOhne, OHNE } from "./nachJa.js"; import { nachsehen, wartetSatz } from "./wartet1225.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
@@ -38,7 +38,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
         <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
-        <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{tt(p.anfahrt ? p.anfahrt.text : "nicht gelesen")}</dd></div>
+        <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{tt(p.anfahrt ? p.anfahrt.text : "nicht gelesen")}{!p.betraegeVerborgen && p.anfahrt && p.anfahrt.sprit ? <small data-sprit="">{tt(p.anfahrt.sprit.text)}</small> : null}</dd></div>
         {p.betraegeVerborgen ? null : <div data-kosten=""><dt>{tt("Kosten")}</dt><dd>{tt(p.kosten || "nicht gemessen")}</dd></div>}
       </dl>
       <details data-plan-tage="">
@@ -149,7 +149,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
   const [vorS, setVor] = useState({ frage: null, b: null, bild: "", a: null });
   const [getan, setGetan] = useState(null);
   const [laeuft, setLaeuftBild] = useState(false), schreibt = useRef(false), setLaeuft = (x) => { schreibt.current = x; setLaeuftBild(x); };   // `schreibt` : vu tout de suite, un deuxième appui avant le rendu ne repart pas
-  const [fehler, setFehler] = useState(""), [neuGerechnet, setNeuGerechnet] = useState(false);
+  const [fehler, setFehler0] = useState(""), [fehlt, setFehlt] = useState(null), setFehler = (t, schritt = null) => { setFehler0(t); setFehlt(schritt); }, [neuGerechnet, setNeuGerechnet] = useState(false);
   //  la semaine du but pas encore en mémoire : la page la fait relire elle-même, une fois par semaine demandée
   const [lade, setLade] = useState({ montag: null, text: "", stand: "" }), [versuch, setVersuch] = useState(0), gefragt = useRef(null);
   const fehltMontag = r && r.gelesen === false && r.fehlt ? r.fehlt[0] : null;
@@ -174,8 +174,9 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
     setVorbereitet(true); let x; try { x = await bettenVon(a, stand); } catch { x = { ...a, offen: ["Die Unterkünfte sind nicht gelesen: kein Bett wird reserviert.", ...a.offen] }; }
     setVorbereitet(false); merken(x);
   };
-  const ja = async () => {
-    if (!vor || !vor.ok || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
+  const VOR = vor;
+  const ja = async (ohne = null) => {
+    if (!VOR || !VOR.ok || laeuft || schreibt.current) return; const vor = ohne ? auftragOhne(VOR, ohne) : VOR; if (ohne) setVor((v) => ({ ...v, a: vor })); setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
     setLaeuft(false);
     //  le plan a changé depuis le calcul : rien n'est écrit ; la semaine se relit et les trois plans se refont d'eux-mêmes
@@ -183,11 +184,18 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
       setLaeuft(true); const g = await Promise.resolve().then(() => onNeuLesen(r.ziel.woche.montag)).catch(() => null); setLaeuft(false);
       if (g && g.ok) { setVor({ frage: null, b: null, bild: "", a: null }); setGew({ frage: null, b: null, bild: "" }); setNeuGerechnet(true); return; }
     }
-    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
+    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert.", x && x.schritt && !x.teil && OHNE[x.schritt] ? x.schritt : null); return; }
     const am = new Date().toISOString(); let imDossier = null;
     if (dossier && dossierHand) { const w = stand.weeks.find((y) => y && txt(y.tag) === vor.args.weekTag); if (dossierHand.aendern(dossier.id, (d) => beweisNach(d, w, x, am))) imDossier = { id: dossier.id, am }; }
-    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x, schritte: schritteNach(schritteVor(vor), x), imDossier });
+    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x, hinweisDazu: txt(txt(x.hinweis).replace(wartetSatz(x.wartet), "")), schritteVorher: schritteVor(vor), schritte: schritteNach(schritteVor(vor), x), imDossier });
   };
+  //  un service n'a pas répondu : l'écriture attend sur l'appareil. On regarde jusqu'à ce qu'elle soit partie, puis la ligne dit ce que le serveur a.
+  const wartend = !!(getan && getan.status === "eingetragen" && !laeuft && Object.values(getan.ergebnis.wartet || {}).includes("wartet"));
+  useEffect(() => {
+    if (!wartend) return undefined; let lebt = true, uhr = null; const e0 = getan.ergebnis;
+    const schauen = async () => { const e = await nachsehen(e0).catch(() => null); if (!lebt) return; if (e) setGetan((g) => (g && g.ergebnis === e0 ? { ...g, ergebnis: e, schritte: schritteNach(g.schritteVorher, e) } : g)); else uhr = setTimeout(schauen, 3000); };
+    uhr = setTimeout(schauen, 3000); return () => { lebt = false; clearTimeout(uhr); };
+  }, [wartend, getan]);
   const zurueck = async () => {
     if (!getan || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.ZURUECK]({ weekTag: getan.args.weekTag, baustelle: getan.args.baustelle, ergebnis: getan.ergebnis, von: wer }); } catch { x = { ok: false, refus: { text: "Es wurde nichts zurückgenommen." } }; }
@@ -232,9 +240,9 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">
             <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt(getan.ergebnis.neu == null ? "hat die Posten wieder offen." : "steht nicht mehr im Wochenplan.")}`}</p>
-            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.filter(([a]) => !getan.schritte || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.filter(([a]) => !getan.schritte || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a} data-getan-zeile={a}><dt>{tt(a)}</dt><dd>{(wartetZeile(getan.ergebnis, { Unterkunft: "unterkunft", Fahrten: "fahrten" }[a], b) || { text: b }).text}</dd></div>)}</dl> : null}
             {getan.status === "eingetragen" && getan.schritte ? <NachJa schritte={getan.schritte} titel="Was gemacht ist" /> : null}
-            {getan.status === "eingetragen" && getan.ergebnis.hinweis && !(getan.schritte && /^Team informieren:/.test(getan.ergebnis.hinweis)) ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
+            {getan.status === "eingetragen" && getan.hinweisDazu && !(getan.schritte && /^Team informieren:/.test(getan.hinweisDazu)) ? <p className="v2e-leise">{tt(getan.hinweisDazu)}</p> : null}
             {getan.status === "zurueck" && getan.hinweis ? <p className="v2e-leise" data-zurueck-hinweis="">{tt(getan.hinweis)}</p> : null}
             {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
             <div className="zp-fuss">
@@ -270,7 +278,8 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
                   {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
                   <div className="zp-fuss"><p>{vor.ok ? tt(schritteVor(vor) ? "Ein Druck genügt. Ein „Rückgängig“ nimmt alles zusammen zurück, und das Team bekommt Bescheid." : "Es wird erst mit deinem Ja eingetragen.") : ""}</p>
                     <span className="zp-knoepfe"><button type="button" className="v2e-knopf" data-nein="" disabled={laeuft} onClick={() => { setVor({ frage: null, b: null, bild: "", a: null }); setFehler(""); }}>{tt("Abbrechen")}</button>
-                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={ja}>{laeuft ? tt("Wird eingetragen …") : tt(schritteVor(vor) ? "Einsetzen und alles mitregeln" : "Ja, eintragen")}</button> : null}</span></div>
+                      {vor.ok && fehlt ? <button type="button" className="v2e-knopf" data-ohne={fehlt} disabled={laeuft} onClick={() => ja(fehlt)}>{tt(OHNE[fehlt].knopf)}</button> : null}
+                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={() => ja()}>{laeuft ? tt("Wird eingetragen …") : tt(fehlt ? "Noch einmal versuchen" : schritteVor(vor) ? "Einsetzen und alles mitregeln" : "Ja, eintragen")}</button> : null}</span></div>
                 </div>
               ) : gewaehlt ? (
                 <div className="zp-fuss" data-gewaehlt-fuss="">

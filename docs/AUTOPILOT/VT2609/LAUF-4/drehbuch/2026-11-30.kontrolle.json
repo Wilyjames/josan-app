@@ -6450,9 +6450,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:682)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:694)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:682",
+   "torOrt": "src/modules/lohn/repository.js:694",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -6504,7 +6504,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6512,7 +6512,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:686",
+     "zeile": "src/modules/lohn/repository.js:698",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6522,7 +6522,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:706",
+     "zeile": "src/modules/lohn/repository.js:718",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_konfig_geaendert",
@@ -6592,9 +6592,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:682)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:694)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:682",
+   "torOrt": "src/modules/lohn/repository.js:694",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -6634,7 +6634,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -6684,9 +6684,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:682)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:694)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:682",
+   "torOrt": "src/modules/lohn/repository.js:694",
    "eingabe": {
     "patch": {
      "rundung": "cent"
@@ -6783,9 +6783,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1011)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1023)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:1011",
+   "torOrt": "src/modules/lohn/repository.js:1023",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -6834,7 +6834,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6842,7 +6842,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1020",
+     "zeile": "src/modules/lohn/repository.js:1032",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
@@ -6852,7 +6852,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:363",
+     "zeile": "src/modules/lohn/repository.js:362",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6924,9 +6924,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1011)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1023)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:1011",
+   "torOrt": "src/modules/lohn/repository.js:1023",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -6956,7 +6956,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7007,9 +7007,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1011)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1023)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/lohn/repository.js:1011",
+   "torOrt": "src/modules/lohn/repository.js:1023",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -7079,9 +7079,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:747)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:759)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:747",
+   "torOrt": "src/modules/lohn/repository.js:759",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -7148,7 +7148,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7156,7 +7156,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:756",
+     "zeile": "src/modules/lohn/repository.js:768",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7166,7 +7166,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:790",
+     "zeile": "src/modules/lohn/repository.js:802",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vma_regel_geaendert",
@@ -7176,7 +7176,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:363",
+     "zeile": "src/modules/lohn/repository.js:362",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -7233,9 +7233,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:747)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:759)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:747",
+   "torOrt": "src/modules/lohn/repository.js:759",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -7275,7 +7275,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1050",
+     "zeile": "src/modules/lohn/repository.js:1063",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7319,9 +7319,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:747)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:759)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:747",
+   "torOrt": "src/modules/lohn/repository.js:759",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -7372,7 +7372,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:786",
+     "zeile": "src/modules/lohn/repository.js:798",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -8652,7 +8652,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -8742,7 +8742,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -8845,7 +8845,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -9362,7 +9362,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -9520,7 +9520,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -9607,7 +9607,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -9715,7 +9715,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -17226,7 +17226,7 @@
      "porte": "abwesenheitAenderungTor.aenderungBeantragen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17370,7 +17370,7 @@
      "porte": "abwesenheitAenderungTor.aenderungBeantragen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -18690,7 +18690,7 @@
      "porte": "abwesenheitAenderungTor.aenderungEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18813,7 +18813,7 @@
      "porte": "abwesenheitAenderungTor.aenderungEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -18950,9 +18950,315 @@
    ]
   },
   {
-   "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.markUngelesen#kontrolle",
+   "id": "2026-11-30|mitarbeiter|passage|abwesenheitAenderungTor.datumAntworten#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T19:23",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m15"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_neu"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "zustand": "aucune ligne de ce geste"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "NOTIFICATION",
+    "MISSING REASON",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:490",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diese Frage ist nicht mehr offen.",
+      "quelle": "src/modules/abwesenheit/repository.js:491"
+     },
+     "gelesen": "une seule réponse, une seule ligne urlaub_datum_beantwortet et une seule cloche par profil du bureau"
+    },
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:488",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, la porte relit la ligne : la proposition n'est plus ouverte, elle refuse sans écrire",
+     "quelle": "src/modules/abwesenheit/repository.js:491"
+    },
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:497",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:verwaltung"
+     ]
+    },
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : oui ou non suffit, aucun motif n'est demandé"
+    },
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "AUDIT",
+     "stand": "ohne",
+     "grund": "P3",
+     "bedeutung": "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
+     "ergebnis": "ok",
+     "erwartung": "P3 : la porte trace par aenderungSpur.datumBeantwortet (repository.js:495) ; à lire dans le Verlauf de l'Antrag"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|GOOD ACTOR",
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|DOUBLE CLICK",
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|IDEMPOTENCE",
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|NOTIFICATION",
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|MISSING REASON",
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|AUDIT",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "mitarbeiter : la réponse du Mitarbeiter aux jours proposés par le bureau pour son Urlaub (state:antraege) : sa ligne revient en « eingereicht » avec rueckfrageAntwort ; le bureau décide toujours (abwesenheitAenderungTor.datumAntworten), passage du geste",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   }
+  },
+  {
+   "id": "2026-11-30|statistiker|falscher-akteur|abwesenheitAenderungTor.datumAntworten#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T19:23",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "abwesenheit"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|WRONG ACTOR",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Statistik (sans le droit) tente abwesenheitAenderungTor.datumAntworten : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   },
+   "nach": [
+    "2026-11-30|mitarbeiter|passage|abwesenheitAenderungTor.datumAntworten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-11-30|mitarbeiter|ohne-s3|abwesenheitAenderungTor.datumAntworten#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T19:24",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m15"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": false
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Frage ist nicht mehr offen.",
+    "quelle": "src/modules/abwesenheit/repository.js:491"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "ohne",
+     "grund": "S3",
+     "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
+     "ergebnis": "refus",
+     "motif": "Diese Frage ist nicht mehr offen.",
+     "quelle": "src/modules/abwesenheit/repository.js:491",
+     "erwartung": "S3 : l'écriture passe par l'écrivain de lignes, une ligne à la fois ; le second onglet, sérialisé derrière, relit la ligne déjà répondue et est refusé"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|STALE VERSION/CAS",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "STALE VERSION/CAS (S3) de abwesenheitAenderungTor.datumAntworten : S3 : l'écriture passe par l'écrivain de lignes, une ligne à la fois ; le second onglet, sérialisé derrière, relit la ligne déjà répondue et est refusé",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   },
+   "nach": [
+    "2026-11-30|mitarbeiter|passage|abwesenheitAenderungTor.datumAntworten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.markUngelesen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T19:24",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -19030,7 +19336,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:23",
+   "uhr": "2026-11-30T19:25",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -19165,7 +19471,7 @@
   {
    "id": "2026-11-30|mitarbeiter|falscher-akteur|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:24",
+   "uhr": "2026-11-30T19:25",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m02"
@@ -19257,7 +19563,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-s3|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:24",
+   "uhr": "2026-11-30T19:26",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -19335,7 +19641,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|abwesenheit|verwaltung#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:25",
+   "uhr": "2026-11-30T19:26",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19385,7 +19691,7 @@
   {
    "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:25",
+   "uhr": "2026-11-30T19:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19431,7 +19737,7 @@
      "porte": "abwesenheitAenderungTor.aenderungBeantragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -19470,7 +19776,7 @@
   {
    "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:26",
+   "uhr": "2026-11-30T19:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19516,7 +19822,7 @@
      "porte": "abwesenheitAenderungTor.aenderungEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:485",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -19553,9 +19859,91 @@
    }
   },
   {
+   "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.datumAntworten#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T19:28",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/abwesenheit/repository.js:503",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "verwaltung",
+     "bereich": "abwesenheit"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|LIVE RIGHT REMOVED",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Verwaltung, droit retiré dans la même session, tente abwesenheitAenderungTor.datumAntworten : refus",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   },
+   "nach": [
+    "2026-11-30|master|rechte-entzug|abwesenheit|verwaltung#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abwesenheit"
+    }
+   }
+  },
+  {
    "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:26",
+   "uhr": "2026-11-30T19:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19638,7 +20026,7 @@
   {
    "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.erfassen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:27",
+   "uhr": "2026-11-30T19:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19717,7 +20105,7 @@
   {
    "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:27",
+   "uhr": "2026-11-30T19:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -19787,7 +20175,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|abwesenheit|verwaltung#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:28",
+   "uhr": "2026-11-30T19:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19836,6 +20224,7 @@
    "nach": [
     "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
     "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+    "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.datumAntworten#kontrolle",
     "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.ausDurchfuehrungErledigen#kontrolle",
     "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.erfassen#kontrolle",
     "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.zurueckziehen#kontrolle"
@@ -19844,7 +20233,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:28",
+   "uhr": "2026-11-30T19:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -19894,7 +20283,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:29",
+   "uhr": "2026-11-30T19:31",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19982,7 +20371,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:29",
+   "uhr": "2026-11-30T19:31",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20070,7 +20459,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:30",
+   "uhr": "2026-11-30T19:32",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20148,7 +20537,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragStellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:30",
+   "uhr": "2026-11-30T19:32",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20241,7 +20630,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:31",
+   "uhr": "2026-11-30T19:33",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20321,7 +20710,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:31",
+   "uhr": "2026-11-30T19:33",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20408,7 +20797,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:32",
+   "uhr": "2026-11-30T19:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20492,7 +20881,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:32",
+   "uhr": "2026-11-30T19:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20572,7 +20961,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:33",
+   "uhr": "2026-11-30T19:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20658,7 +21047,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:33",
+   "uhr": "2026-11-30T19:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20738,7 +21127,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:34",
+   "uhr": "2026-11-30T19:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20817,7 +21206,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschUmsetzungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:34",
+   "uhr": "2026-11-30T19:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20899,7 +21288,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:35",
+   "uhr": "2026-11-30T19:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -20979,7 +21368,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:35",
+   "uhr": "2026-11-30T19:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -21068,7 +21457,7 @@
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:36",
+   "uhr": "2026-11-30T19:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -21162,7 +21551,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|antraege|einsatzleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:36",
+   "uhr": "2026-11-30T19:38",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21229,7 +21618,7 @@
   {
    "id": "2026-11-30|gf|recht-entzogen|vorhersageRepository.festhalten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:37",
+   "uhr": "2026-11-30T19:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21314,7 +21703,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:37",
+   "uhr": "2026-11-30T19:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -21364,7 +21753,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:38",
+   "uhr": "2026-11-30T19:40",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21475,7 +21864,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:38",
+   "uhr": "2026-11-30T19:40",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21560,7 +21949,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:39",
+   "uhr": "2026-11-30T19:41",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21648,7 +22037,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:39",
+   "uhr": "2026-11-30T19:41",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21744,7 +22133,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:40",
+   "uhr": "2026-11-30T19:42",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21858,7 +22247,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:40",
+   "uhr": "2026-11-30T19:42",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -21943,7 +22332,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:41",
+   "uhr": "2026-11-30T19:43",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22029,7 +22418,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:41",
+   "uhr": "2026-11-30T19:43",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22117,7 +22506,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:42",
+   "uhr": "2026-11-30T19:44",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22206,7 +22595,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:42",
+   "uhr": "2026-11-30T19:44",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22284,7 +22673,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:43",
+   "uhr": "2026-11-30T19:45",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22366,7 +22755,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:43",
+   "uhr": "2026-11-30T19:45",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22443,7 +22832,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:44",
+   "uhr": "2026-11-30T19:46",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22532,7 +22921,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:44",
+   "uhr": "2026-11-30T19:46",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22618,7 +23007,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:45",
+   "uhr": "2026-11-30T19:47",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22702,7 +23091,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:45",
+   "uhr": "2026-11-30T19:47",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22799,7 +23188,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.aussteigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:46",
+   "uhr": "2026-11-30T19:48",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22886,7 +23275,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.einsteigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:46",
+   "uhr": "2026-11-30T19:48",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -22976,7 +23365,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:47",
+   "uhr": "2026-11-30T19:49",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23054,7 +23443,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:47",
+   "uhr": "2026-11-30T19:49",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23131,7 +23520,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:48",
+   "uhr": "2026-11-30T19:50",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23210,7 +23599,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:48",
+   "uhr": "2026-11-30T19:50",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23289,7 +23678,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.geklaert#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:49",
+   "uhr": "2026-11-30T19:51",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23375,7 +23764,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.melden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:49",
+   "uhr": "2026-11-30T19:51",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23462,7 +23851,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:50",
+   "uhr": "2026-11-30T19:52",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23530,7 +23919,7 @@
     "anker": [
      "fg-problem-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.wiederOeffnen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Probleme › ↺ wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:107 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.wiederOeffnen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Probleme › ↺ wieder öffnen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-problem-wieder-oeffnen"
@@ -23547,7 +23936,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgRegelnRepository.setzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:50",
+   "uhr": "2026-11-30T19:52",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23641,7 +24030,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.entfernen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:51",
+   "uhr": "2026-11-30T19:53",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23714,7 +24103,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.speichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:51",
+   "uhr": "2026-11-30T19:53",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -23827,7 +24216,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:52",
+   "uhr": "2026-11-30T19:54",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23907,7 +24296,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:52",
+   "uhr": "2026-11-30T19:54",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23957,7 +24346,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:53",
+   "uhr": "2026-11-30T19:55",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24043,7 +24432,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:53",
+   "uhr": "2026-11-30T19:55",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24128,7 +24517,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkPapierkorb.wiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:54",
+   "uhr": "2026-11-30T19:56",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24212,7 +24601,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:54",
+   "uhr": "2026-11-30T19:56",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24297,7 +24686,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.ereignisLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:55",
+   "uhr": "2026-11-30T19:57",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24381,7 +24770,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.ereignisSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:55",
+   "uhr": "2026-11-30T19:57",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24469,7 +24858,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:56",
+   "uhr": "2026-11-30T19:58",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24554,7 +24943,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:56",
+   "uhr": "2026-11-30T19:58",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24641,7 +25030,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:57",
+   "uhr": "2026-11-30T19:59",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24730,7 +25119,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:57",
+   "uhr": "2026-11-30T19:59",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24815,7 +25204,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fuehrerscheinSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:58",
+   "uhr": "2026-11-30T20:00",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24903,7 +25292,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:58",
+   "uhr": "2026-11-30T20:00",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -24987,7 +25376,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:59",
+   "uhr": "2026-11-30T20:01",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25075,7 +25464,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T19:59",
+   "uhr": "2026-11-30T20:01",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25160,7 +25549,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.panneMelden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:00",
+   "uhr": "2026-11-30T20:02",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25248,7 +25637,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:00",
+   "uhr": "2026-11-30T20:02",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25336,7 +25725,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.protokollAnlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:01",
+   "uhr": "2026-11-30T20:03",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25434,7 +25823,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.protokollWiderrufen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:01",
+   "uhr": "2026-11-30T20:03",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25521,7 +25910,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.speichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:02",
+   "uhr": "2026-11-30T20:04",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25613,7 +26002,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.versicherungLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:02",
+   "uhr": "2026-11-30T20:04",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25697,7 +26086,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.versicherungSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:03",
+   "uhr": "2026-11-30T20:05",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25788,7 +26177,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:03",
+   "uhr": "2026-11-30T20:05",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25875,7 +26264,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:04",
+   "uhr": "2026-11-30T20:06",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25959,7 +26348,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:04",
+   "uhr": "2026-11-30T20:06",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -26043,7 +26432,7 @@
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:05",
+   "uhr": "2026-11-30T20:07",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -26131,7 +26520,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|fuhrpark|fuhrpark#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:05",
+   "uhr": "2026-11-30T20:07",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26208,7 +26597,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:06",
+   "uhr": "2026-11-30T20:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26258,7 +26647,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:06",
+   "uhr": "2026-11-30T20:08",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26328,7 +26717,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:07",
+   "uhr": "2026-11-30T20:09",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26411,7 +26800,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:07",
+   "uhr": "2026-11-30T20:09",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26495,7 +26884,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:08",
+   "uhr": "2026-11-30T20:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26596,7 +26985,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:08",
+   "uhr": "2026-11-30T20:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26666,7 +27055,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:09",
+   "uhr": "2026-11-30T20:11",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26736,15 +27125,15 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:09",
+   "uhr": "2026-11-30T20:11",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:176)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:179)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:176",
+   "torOrt": "src/modules/statistik/lohnkosten.js:179",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {
@@ -26781,7 +27170,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:205",
+     "zeile": "src/modules/statistik/lohnkosten.js:208",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -26817,7 +27206,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:10",
+   "uhr": "2026-11-30T20:12",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26903,7 +27292,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:10",
+   "uhr": "2026-11-30T20:12",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -26996,7 +27385,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:11",
+   "uhr": "2026-11-30T20:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27082,7 +27471,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:11",
+   "uhr": "2026-11-30T20:13",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27169,7 +27558,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:12",
+   "uhr": "2026-11-30T20:14",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27256,7 +27645,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:12",
+   "uhr": "2026-11-30T20:14",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27337,7 +27726,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:13",
+   "uhr": "2026-11-30T20:15",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27420,7 +27809,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:13",
+   "uhr": "2026-11-30T20:15",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27515,7 +27904,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:14",
+   "uhr": "2026-11-30T20:16",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27605,7 +27994,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:14",
+   "uhr": "2026-11-30T20:16",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27690,7 +28079,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.setzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:15",
+   "uhr": "2026-11-30T20:17",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27777,7 +28166,7 @@
   {
    "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:15",
+   "uhr": "2026-11-30T20:17",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -27861,7 +28250,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|kosten|statistiker#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:16",
+   "uhr": "2026-11-30T20:18",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27932,7 +28321,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:16",
+   "uhr": "2026-11-30T20:18",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27982,7 +28371,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:17",
+   "uhr": "2026-11-30T20:19",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28068,7 +28457,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|klaerungRepository.fragen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:17",
+   "uhr": "2026-11-30T20:19",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28159,7 +28548,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|ln.sakraAnschreiben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:18",
+   "uhr": "2026-11-30T20:20",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28240,7 +28629,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:18",
+   "uhr": "2026-11-30T20:20",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28324,7 +28713,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:19",
+   "uhr": "2026-11-30T20:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28407,7 +28796,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:19",
+   "uhr": "2026-11-30T20:21",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28501,7 +28890,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:20",
+   "uhr": "2026-11-30T20:22",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28602,7 +28991,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.akzeptieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:20",
+   "uhr": "2026-11-30T20:22",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28691,7 +29080,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.alsErhalten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:21",
+   "uhr": "2026-11-30T20:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28778,7 +29167,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:21",
+   "uhr": "2026-11-30T20:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28871,7 +29260,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxNeuZuordnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:22",
+   "uhr": "2026-11-30T20:24",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28976,7 +29365,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxZuordnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:22",
+   "uhr": "2026-11-30T20:24",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29066,7 +29455,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:23",
+   "uhr": "2026-11-30T20:25",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29167,7 +29556,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:23",
+   "uhr": "2026-11-30T20:25",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29268,7 +29657,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:24",
+   "uhr": "2026-11-30T20:26",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29365,7 +29754,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegDateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:24",
+   "uhr": "2026-11-30T20:26",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29449,7 +29838,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:25",
+   "uhr": "2026-11-30T20:27",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29533,7 +29922,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:25",
+   "uhr": "2026-11-30T20:27",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29618,7 +30007,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:26",
+   "uhr": "2026-11-30T20:28",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29753,7 +30142,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnRepository.einreichen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:26",
+   "uhr": "2026-11-30T20:28",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29848,7 +30237,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnRepository.entfernen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:27",
+   "uhr": "2026-11-30T20:29",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29933,7 +30322,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:27",
+   "uhr": "2026-11-30T20:29",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -30004,7 +30393,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -30021,7 +30410,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:28",
+   "uhr": "2026-11-30T20:30",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -30094,7 +30483,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -30112,7 +30501,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.vorschlagWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:28",
+   "uhr": "2026-11-30T20:30",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -30180,7 +30569,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -30197,7 +30586,7 @@
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.zuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:29",
+   "uhr": "2026-11-30T20:31",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -30285,7 +30674,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|ln|lnb#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:29",
+   "uhr": "2026-11-30T20:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30362,7 +30751,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|lohn_abzuege|lohn#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:30",
+   "uhr": "2026-11-30T20:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30412,7 +30801,7 @@
   {
    "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:30",
+   "uhr": "2026-11-30T20:32",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30497,7 +30886,7 @@
   {
    "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugBestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:31",
+   "uhr": "2026-11-30T20:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30581,7 +30970,7 @@
   {
    "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:31",
+   "uhr": "2026-11-30T20:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -30668,7 +31057,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|lohn_abzuege|lohn#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:32",
+   "uhr": "2026-11-30T20:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30723,7 +31112,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|material|material#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:32",
+   "uhr": "2026-11-30T20:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30773,7 +31162,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:33",
+   "uhr": "2026-11-30T20:35",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -30856,7 +31245,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:33",
+   "uhr": "2026-11-30T20:35",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -30939,7 +31328,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialAbzugTuer.vorschlagen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:34",
+   "uhr": "2026-11-30T20:36",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31018,7 +31407,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:34",
+   "uhr": "2026-11-30T20:36",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31093,7 +31482,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.annahmeKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:35",
+   "uhr": "2026-11-30T20:37",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31164,7 +31553,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1582 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
@@ -31181,7 +31570,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:35",
+   "uhr": "2026-11-30T20:37",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31249,7 +31638,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -31268,7 +31657,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:36",
+   "uhr": "2026-11-30T20:38",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31343,7 +31732,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -31364,7 +31753,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:36",
+   "uhr": "2026-11-30T20:38",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31449,7 +31838,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:37",
+   "uhr": "2026-11-30T20:39",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31536,7 +31925,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:37",
+   "uhr": "2026-11-30T20:39",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31624,7 +32013,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:38",
+   "uhr": "2026-11-30T20:40",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31709,7 +32098,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.fehlschlagVerbuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:38",
+   "uhr": "2026-11-30T20:40",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31794,7 +32183,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarFeld#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:39",
+   "uhr": "2026-11-30T20:41",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31873,7 +32262,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:39",
+   "uhr": "2026-11-30T20:41",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -31959,7 +32348,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:40",
+   "uhr": "2026-11-30T20:42",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32050,7 +32439,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenMelden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:40",
+   "uhr": "2026-11-30T20:42",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32140,7 +32529,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:41",
+   "uhr": "2026-11-30T20:43",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32211,7 +32600,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:41",
+   "uhr": "2026-11-30T20:43",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32279,7 +32668,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -32296,7 +32685,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:42",
+   "uhr": "2026-11-30T20:44",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32368,7 +32757,7 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
@@ -32382,7 +32771,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:42",
+   "uhr": "2026-11-30T20:44",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32474,7 +32863,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:43",
+   "uhr": "2026-11-30T20:45",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32543,7 +32932,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1178 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -32561,7 +32950,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:43",
+   "uhr": "2026-11-30T20:45",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32647,7 +33036,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:44",
+   "uhr": "2026-11-30T20:46",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32735,7 +33124,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:44",
+   "uhr": "2026-11-30T20:46",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32810,7 +33199,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -32827,7 +33216,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:45",
+   "uhr": "2026-11-30T20:47",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -32914,7 +33303,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:45",
+   "uhr": "2026-11-30T20:47",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33007,7 +33396,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchsartSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:46",
+   "uhr": "2026-11-30T20:48",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33089,7 +33478,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:46",
+   "uhr": "2026-11-30T20:48",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33170,7 +33559,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:47",
+   "uhr": "2026-11-30T20:49",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33245,7 +33634,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -33263,7 +33652,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustFeststellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:47",
+   "uhr": "2026-11-30T20:49",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33335,7 +33724,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -33352,7 +33741,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustNachtraeglichStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:48",
+   "uhr": "2026-11-30T20:50",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33420,7 +33809,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -33437,7 +33826,7 @@
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:48",
+   "uhr": "2026-11-30T20:50",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -33530,7 +33919,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|material|material#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:49",
+   "uhr": "2026-11-30T20:51",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -33614,7 +34003,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|sakra|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:49",
+   "uhr": "2026-11-30T20:51",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -33664,7 +34053,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:50",
+   "uhr": "2026-11-30T20:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -33747,7 +34136,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:50",
+   "uhr": "2026-11-30T20:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -33833,7 +34222,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:51",
+   "uhr": "2026-11-30T20:53",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -33924,7 +34313,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|kanalRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:51",
+   "uhr": "2026-11-30T20:53",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -34004,7 +34393,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|sakra|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:52",
+   "uhr": "2026-11-30T20:54",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34060,7 +34449,7 @@
   {
    "id": "2026-11-30|master|rechte-entzug|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:52",
+   "uhr": "2026-11-30T20:54",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34110,7 +34499,7 @@
   {
    "id": "2026-11-30|teamleiter|recht-entzogen|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:53",
+   "uhr": "2026-11-30T20:55",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -34197,7 +34586,7 @@
   {
    "id": "2026-11-30|master|rechte-rueckgabe|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:53",
+   "uhr": "2026-11-30T20:55",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34250,7 +34639,7 @@
   {
    "id": "2026-11-30|lohn|ohne-grund|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:54",
+   "uhr": "2026-11-30T20:56",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34328,7 +34717,7 @@
   {
    "id": "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:54",
+   "uhr": "2026-11-30T20:56",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34532,7 +34921,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:55",
+   "uhr": "2026-11-30T20:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34622,7 +35011,7 @@
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:55",
+   "uhr": "2026-11-30T20:57",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34723,7 +35112,7 @@
   {
    "id": "2026-11-30|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschUmsetzungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:56",
+   "uhr": "2026-11-30T20:58",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -34786,7 +35175,7 @@
   {
    "id": "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:56",
+   "uhr": "2026-11-30T20:58",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -34956,7 +35345,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.tauschUmsetzungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:57",
+   "uhr": "2026-11-30T20:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35040,7 +35429,7 @@
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:57",
+   "uhr": "2026-11-30T20:59",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35134,7 +35523,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:58",
+   "uhr": "2026-11-30T21:00",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -35226,7 +35615,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:58",
+   "uhr": "2026-11-30T21:00",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35339,7 +35728,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:59",
+   "uhr": "2026-11-30T21:01",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35458,7 +35847,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T20:59",
+   "uhr": "2026-11-30T21:01",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -35533,7 +35922,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:00",
+   "uhr": "2026-11-30T21:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35620,7 +36009,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:00",
+   "uhr": "2026-11-30T21:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35718,7 +36107,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:01",
+   "uhr": "2026-11-30T21:03",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -35793,7 +36182,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:01",
+   "uhr": "2026-11-30T21:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -35880,7 +36269,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:02",
+   "uhr": "2026-11-30T21:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -35974,7 +36363,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-grund|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:02",
+   "uhr": "2026-11-30T21:04",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -36048,7 +36437,7 @@
   {
    "id": "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:03",
+   "uhr": "2026-11-30T21:05",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -36207,7 +36596,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|falscher-akteur|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:03",
+   "uhr": "2026-11-30T21:05",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -36293,7 +36682,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:04",
+   "uhr": "2026-11-30T21:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36386,7 +36775,7 @@
   {
    "id": "2026-11-30|lohn|ohne-g5|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:04",
+   "uhr": "2026-11-30T21:06",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -36450,7 +36839,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:05",
+   "uhr": "2026-11-30T21:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36537,7 +36926,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:05",
+   "uhr": "2026-11-30T21:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36635,7 +37024,7 @@
   {
    "id": "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:06",
+   "uhr": "2026-11-30T21:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -36712,7 +37101,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:06",
+   "uhr": "2026-11-30T21:08",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -36801,7 +37190,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:07",
+   "uhr": "2026-11-30T21:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36901,7 +37290,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:07",
+   "uhr": "2026-11-30T21:09",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -36976,7 +37365,7 @@
   {
    "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:08",
+   "uhr": "2026-11-30T21:10",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -37131,7 +37520,7 @@
   {
    "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:08",
+   "uhr": "2026-11-30T21:10",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -37218,7 +37607,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:09",
+   "uhr": "2026-11-30T21:11",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37312,7 +37701,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-grund|kanalRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:09",
+   "uhr": "2026-11-30T21:11",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -37382,7 +37771,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kanalRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:10",
+   "uhr": "2026-11-30T21:12",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37464,7 +37853,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kanalRepository.zuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:10",
+   "uhr": "2026-11-30T21:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37553,7 +37942,7 @@
   {
    "id": "2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:11",
+   "uhr": "2026-11-30T21:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -37637,7 +38026,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:11",
+   "uhr": "2026-11-30T21:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37733,7 +38122,7 @@
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:12",
+   "uhr": "2026-11-30T21:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -37836,7 +38225,7 @@
   {
    "id": "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:12",
+   "uhr": "2026-11-30T21:14",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -37905,7 +38294,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:13",
+   "uhr": "2026-11-30T21:15",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -37993,7 +38382,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.ablehnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:13",
+   "uhr": "2026-11-30T21:15",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38091,7 +38480,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:14",
+   "uhr": "2026-11-30T21:16",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38156,7 +38545,7 @@
   {
    "id": "2026-11-30|material|passage|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:14",
+   "uhr": "2026-11-30T21:16",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38323,7 +38712,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:15",
+   "uhr": "2026-11-30T21:17",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -38400,7 +38789,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialAbzugTuer.zurueckziehen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:15",
+   "uhr": "2026-11-30T21:17",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38492,7 +38881,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:16",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38558,7 +38947,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -38571,7 +38960,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:16",
+   "uhr": "2026-11-30T21:18",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -38639,7 +39028,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -38660,7 +39049,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -38742,7 +39131,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -38755,7 +39144,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:17",
+   "uhr": "2026-11-30T21:19",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -38833,7 +39222,7 @@
   {
    "id": "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39003,7 +39392,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:18",
+   "uhr": "2026-11-30T21:20",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -39091,7 +39480,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39185,7 +39574,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:19",
+   "uhr": "2026-11-30T21:21",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39246,13 +39635,13 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    }
   },
   {
    "id": "2026-11-30|material|passage|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -39400,7 +39789,7 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    },
    "nach": [
     "2026-11-30|material|ohne-grund|materialRepository.rueckgabeAblehnungZurueck#kontrolle"
@@ -39414,7 +39803,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:20",
+   "uhr": "2026-11-30T21:22",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -39486,7 +39875,7 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    },
    "nach": [
     "2026-11-30|material|passage|materialRepository.rueckgabeAblehnungZurueck#kontrolle"
@@ -39502,7 +39891,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -39591,7 +39980,7 @@
     "anker": [
      "material-rueckgabe-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1206 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
    },
    "nach": [
     "2026-11-30|material|passage|materialRepository.rueckgabeAblehnungZurueck#kontrolle"
@@ -39600,7 +39989,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:21",
+   "uhr": "2026-11-30T21:23",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39668,7 +40057,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39822,7 +40211,7 @@
   {
    "id": "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:22",
+   "uhr": "2026-11-30T21:24",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -39902,7 +40291,7 @@
   {
    "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -39997,7 +40386,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:23",
+   "uhr": "2026-11-30T21:25",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40059,7 +40448,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40216,7 +40605,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:24",
+   "uhr": "2026-11-30T21:26",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40288,7 +40677,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40360,7 +40749,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:25",
+   "uhr": "2026-11-30T21:27",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40422,7 +40811,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40580,7 +40969,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:26",
+   "uhr": "2026-11-30T21:28",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -40652,7 +41041,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -40724,7 +41113,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:27",
+   "uhr": "2026-11-30T21:29",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40786,7 +41175,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -40943,7 +41332,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:28",
+   "uhr": "2026-11-30T21:30",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41015,7 +41404,7 @@
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41087,7 +41476,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:29",
+   "uhr": "2026-11-30T21:31",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41167,7 +41556,7 @@
   {
    "id": "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -41339,7 +41728,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:30",
+   "uhr": "2026-11-30T21:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41431,7 +41820,7 @@
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41537,7 +41926,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:31",
+   "uhr": "2026-11-30T21:33",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41615,7 +42004,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -41806,7 +42195,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:32",
+   "uhr": "2026-11-30T21:34",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -41894,7 +42283,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -41993,7 +42382,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:33",
+   "uhr": "2026-11-30T21:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42071,7 +42460,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42250,7 +42639,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:34",
+   "uhr": "2026-11-30T21:36",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42338,7 +42727,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:37",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42433,7 +42822,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:35",
+   "uhr": "2026-11-30T21:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42511,7 +42900,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:36",
+   "uhr": "2026-11-30T21:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42674,7 +43063,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:36",
+   "uhr": "2026-11-30T21:38",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42764,7 +43153,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:37",
+   "uhr": "2026-11-30T21:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42861,7 +43250,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-grund|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:37",
+   "uhr": "2026-11-30T21:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42936,7 +43325,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:38",
+   "uhr": "2026-11-30T21:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43106,7 +43495,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:38",
+   "uhr": "2026-11-30T21:40",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43193,7 +43582,7 @@
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:39",
+   "uhr": "2026-11-30T21:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43287,7 +43676,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-grund|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:39",
+   "uhr": "2026-11-30T21:41",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -43364,7 +43753,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:40",
+   "uhr": "2026-11-30T21:42",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43453,7 +43842,7 @@
   {
    "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:40",
+   "uhr": "2026-11-30T21:42",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -43530,7 +43919,7 @@
   {
    "id": "2026-11-30|gf|ohne-grund|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:41",
+   "uhr": "2026-11-30T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43606,7 +43995,7 @@
   {
    "id": "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:41",
+   "uhr": "2026-11-30T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43768,7 +44157,7 @@
   {
    "id": "2026-11-30|lohn|falscher-akteur|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:42",
+   "uhr": "2026-11-30T21:44",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -43856,7 +44245,7 @@
   {
    "id": "2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:42",
+   "uhr": "2026-11-30T21:44",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -43951,7 +44340,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:43",
+   "uhr": "2026-11-30T21:45",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -44026,7 +44415,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:43",
+   "uhr": "2026-11-30T21:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44113,7 +44502,7 @@
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:44",
+   "uhr": "2026-11-30T21:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44211,7 +44600,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:44",
+   "uhr": "2026-11-30T21:46",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44271,7 +44660,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44280,7 +44669,7 @@
   {
    "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:45",
+   "uhr": "2026-11-30T21:47",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -44412,7 +44801,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44425,7 +44814,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:45",
+   "uhr": "2026-11-30T21:47",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44496,7 +44885,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44515,7 +44904,7 @@
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:46",
+   "uhr": "2026-11-30T21:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44603,7 +44992,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -44615,7 +45004,7 @@
   {
    "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:46",
+   "uhr": "2026-11-30T21:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -44718,7 +45107,7 @@
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:47",
+   "uhr": "2026-11-30T21:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44828,7 +45217,7 @@
   {
    "id": "2026-11-30|material|ohne-grund|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:47",
+   "uhr": "2026-11-30T21:49",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -44908,7 +45297,7 @@
   {
    "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:48",
+   "uhr": "2026-11-30T21:50",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -44998,7 +45387,7 @@
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:48",
+   "uhr": "2026-11-30T21:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45094,7 +45483,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:49",
+   "uhr": "2026-11-30T21:51",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45172,7 +45561,7 @@
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:49",
+   "uhr": "2026-11-30T21:51",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45334,7 +45723,7 @@
   {
    "id": "2026-11-30|mitarbeiter|falscher-akteur|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:50",
+   "uhr": "2026-11-30T21:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m02"
@@ -45426,7 +45815,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-s3|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:50",
+   "uhr": "2026-11-30T21:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -45504,7 +45893,7 @@
   {
    "id": "2026-11-30|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:51",
+   "uhr": "2026-11-30T21:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -45588,7 +45977,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:51",
+   "uhr": "2026-11-30T21:53",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -45679,7 +46068,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:52",
+   "uhr": "2026-11-30T21:54",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -45755,7 +46144,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:52",
+   "uhr": "2026-11-30T21:54",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -45830,7 +46219,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:53",
+   "uhr": "2026-11-30T21:55",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -45913,7 +46302,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:53",
+   "uhr": "2026-11-30T21:55",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46002,7 +46391,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.ausgabeKlassieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:54",
+   "uhr": "2026-11-30T21:56",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46087,7 +46476,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:54",
+   "uhr": "2026-11-30T21:56",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46175,7 +46564,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:55",
+   "uhr": "2026-11-30T21:57",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46256,7 +46645,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:55",
+   "uhr": "2026-11-30T21:57",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -46341,15 +46730,15 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.konfigSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:56",
+   "uhr": "2026-11-30T21:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:682)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:694)",
    "tor": "lohnRepository.konfigSetzen",
-   "torOrt": "src/modules/lohn/repository.js:682",
+   "torOrt": "src/modules/lohn/repository.js:694",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -46426,15 +46815,15 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.nachweisErzeugt#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:56",
+   "uhr": "2026-11-30T21:58",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1011)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:1023)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:1011",
+   "torOrt": "src/modules/lohn/repository.js:1023",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -46502,15 +46891,15 @@
   {
    "id": "2026-11-30|lohn|ohne-r2|lohnRepository.vmaRegelSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:57",
+   "uhr": "2026-11-30T21:59",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:747)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:759)",
    "tor": "lohnRepository.vmaRegelSetzen",
-   "torOrt": "src/modules/lohn/repository.js:747",
+   "torOrt": "src/modules/lohn/repository.js:759",
    "eingabe": {
     "regel": {
      "modus": "auszahlung",
@@ -46591,7 +46980,7 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.inventarFeld#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:57",
+   "uhr": "2026-11-30T21:59",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -46670,7 +47059,7 @@
   {
    "id": "2026-11-30|material|ohne-r2|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:58",
+   "uhr": "2026-11-30T22:00",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -46771,7 +47160,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markGelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:58",
+   "uhr": "2026-11-30T22:00",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -46853,7 +47242,7 @@
   {
    "id": "2026-11-30|fuhrpark|ohne-r2|notificationsRepository.raeumeAuf#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:59",
+   "uhr": "2026-11-30T22:01",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -46924,7 +47313,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-r2|statistikRepository.zuordnungSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T21:59",
+   "uhr": "2026-11-30T22:01",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -47012,7 +47401,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:00",
+   "uhr": "2026-11-30T22:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47100,7 +47489,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:00",
+   "uhr": "2026-11-30T22:02",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47187,7 +47576,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:01",
+   "uhr": "2026-11-30T22:03",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47256,7 +47645,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r0|unterkunftVertragRepository.stornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:01",
+   "uhr": "2026-11-30T22:03",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47328,7 +47717,7 @@
   {
    "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:02",
+   "uhr": "2026-11-30T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47423,7 +47812,7 @@
   {
    "id": "2026-11-30|gf|ohne-r2|vorhersageRepository.festhalten#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:02",
+   "uhr": "2026-11-30T22:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -47506,7 +47895,7 @@
   {
    "id": "2026-11-30|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.fahrerWechseln#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:03",
+   "uhr": "2026-11-30T22:05",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -47590,7 +47979,7 @@
   {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:03",
+   "uhr": "2026-11-30T22:05",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -47671,7 +48060,7 @@
   {
    "id": "2026-11-30|gf|ohne-r0|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:04",
+   "uhr": "2026-11-30T22:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -47753,7 +48142,7 @@
   {
    "id": "2026-11-30|verwaltung|ohne-r2|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:04",
+   "uhr": "2026-11-30T22:06",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -47843,9 +48232,86 @@
    }
   },
   {
+   "id": "2026-11-30|mitarbeiter|ohne-r2|abwesenheitAenderungTor.datumAntworten#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T22:07",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m15"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : la réponse ne se reprend pas par une porte ; le bureau peut proposer de nouveau"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|RÜCKWEG",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de abwesenheitAenderungTor.datumAntworten : R2 : la réponse ne se reprend pas par une porte ; le bureau peut proposer de nouveau",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   },
+   "nach": [
+    "2026-11-30|mitarbeiter|passage|abwesenheitAenderungTor.datumAntworten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "abwesenheitAenderungTor.datumAntworten"
+    }
+   }
+  },
+  {
    "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:05",
+   "uhr": "2026-11-30T22:07",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -47903,7 +48369,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:532 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:535 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -47920,7 +48386,7 @@
   {
    "id": "2026-11-30|mitarbeiter|ohne-r2|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:05",
+   "uhr": "2026-11-30T22:08",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -48003,7 +48469,7 @@
   {
    "id": "2026-11-30|lohn|rueckweg|fuhrparkAbzugRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:06",
+   "uhr": "2026-11-30T22:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -48071,7 +48537,7 @@
   {
    "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:06",
+   "uhr": "2026-11-30T22:09",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -48134,7 +48600,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1108 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -48146,7 +48612,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:07",
+   "uhr": "2026-11-30T22:09",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -48215,7 +48681,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:07",
+   "uhr": "2026-11-30T22:10",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

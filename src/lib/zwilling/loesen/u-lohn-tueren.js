@@ -33,6 +33,8 @@ export const LOHN_HAUS = Object.freeze({
   async freigaben() { return (await import("../../../modules/assistent/voll1224/geldLohnA5.js")).lohn5Tueren(); },
   async abrechnen(p) { return (await import("../../../modules/lohn/stunden1224/setzen.js")).gruppeAbrechnen(p); },
   async zeitbefund() { return (await import("../../../modules/zeitbefund/repository.js")).zeitbefundRepository; },
+  /** Die Person dieser Lohn-Zeile, wenn sie heute im Personal steht ; sonst null. */
+  async person(sd, A) { const st = (await import("../../../modules/lohn/lohnGruppeMaId.js")).lohnStammZeile(sd, A); return st && st.ma && st.ma.id && !st.ausgeschieden ? st.ma : null; },
   async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 export async function lohnLesen(H, wer) { let M; try { M = await H.monat(wer.drole); } catch (e) { console.warn("[loesen-lohn]", wort(e).slice(0, 160)); return null; } return M && M.D && M.D.darf !== false && M.kette ? M : null; }
@@ -77,6 +79,12 @@ const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDat
 
 // ---------- der nächste Schritt ----------
 const BEI = { abwesenheit: ["verwaltung", "die Verwaltung"], stunden: ["einsatzleiter", "die Einsatzleitung"] };
+const hin = (geste, monat) => (geste ? { ...geste, monat } : null);
+/** Wem in diesem Lohn-Monat der Stundensatz fehlt, die meisten Schichten zuerst ; das Ding ist das der Statistik (u-lohn-schritte.js#satzDing) : ein Knopf je Person. */
+async function ohneSatz(H, D) {
+  const da = [], fremd = []; for (const A of L(D.res && D.res.rows).filter((x) => +x.ohneSatz > 0).sort((a, b) => b.ohneSatz - a.ohneSatz || txt(a.name).localeCompare(txt(b.name), "de"))) { const m = await H.person(D.sd, A); if (m) da.push({ id: `lohnschritt:satz:${m.id}:${D.monat}-01`, name: txt(m.name || A.name), grund: "Stundensatz fehlt" }); else fremd.push(txt(A.name)); }
+  return { da, fremd };
+}
 async function schritt({ dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer); if (!M) return nichts(dinge, UNGELESEN);
   const gewaehlt = L(dinge).map(lohnDing).find((x) => x.art === "schritt"), K = M.kette, akt = K.aktuell && typeof K.aktuell === "object" ? K.aktuell.id : K.aktuell, s = L(K.schritte).find((x) => x.id === (gewaehlt ? gewaehlt.schluessel : akt)), mt = monatWort(M.D.monat);
@@ -88,7 +96,8 @@ async function schritt({ dinge }, wer, H) {
     if (best.length) return gefragt(dinge, await anfragen(H, "bestaetigung", best), "der Bestätigung");
   }
   const an = BEI[s.id]; if (an) return aufgabeGeben(H, wer, dinge, { an: an[0], dienst: an[1], titel: `Lohn-Monat ${mt}: ${s.id === "abwesenheit" ? "Anträge auf Urlaub, Krankheit und Abwesenheit entscheiden" : "offene Stunden und Leistungsnachweise entscheiden"}` });
-  return { getan: [], nicht: [], text: `Als Nächstes: ${s.name}. ${L(s.grund)[0] || ""}`.trim(), zurueck: null, oeffnen: s.geste || null };
+  if (s.id === "pruefung") { const { da: l, fremd } = await ohneSatz(H, M.D), n = l.length + fremd.length; if (n) return { getan: [], nicht: [], text: `${viele(n, "Person hat", "Personen haben")} im Lohn-Monat ${mt} keinen Stundensatz (Stand ${uhr()}).${l.length ? " Trag ihn hier ein." : ""}${fremd.length ? ` Nicht im Personal: ${kurz(fremd, 3)}.` : ""}`, zurueck: null, weiter: { ursache: "lohn", dinge: l }, oeffnen: hin(s.geste, M.D.monat) }; }
+  return { getan: [], nicht: [], text: `Als Nächstes: ${s.name}. ${L(s.grund)[0] || ""}`.trim(), zurueck: null, oeffnen: hin(s.geste, M.D.monat) };
 }
 
 /** Wo « Nächsten Schritt erledigen » nur einen Satz sagen würde : der Monat wartet auf Stundensätze (eigener Knopf « lohn-satz-monat ») oder ist fertig. null : nicht gelesen, der Knopf bleibt. */
@@ -98,9 +107,9 @@ async function schrittKann({ dinge }, wer, H) {
 }
 
 // ---------- Freigabe ----------
-/** Beim Druck auf « freigeben » fragt die Stadt zuerst, ob das Netz trägt (warten1225.js) : in derselben Zeit liest der Lohn schon den Monat (nur lesen). Er gilt für diesen einen Druck, höchstens zehn Sekunden ; sonst wird neu gelesen. */
+/** Beim Druck auf « freigeben » fragt die Stadt zuerst, ob das Netz trägt (warten1225.js) : in derselben Zeit liest der Lohn schon den Monat (nur lesen). Er gilt für diesen einen Druck, höchstens zehn Sekunden ; sonst wird neu gelesen. Auch wenn die Stadt den Knopf zeigt, wird schon einmal gelesen (COORD, 25.12.) : der erste Druck findet alles warm. */
 let VORAB = null;
-async function freigebenVorab(_a, wer, H) { if (!darf(wer)) return; const v = VORAB = { H, drole: wer.drole, am: Date.now(), M: lohnLesen(H, wer) }; await v.M; }
+async function freigebenVorab(_a, wer, H) { if (!darf(wer)) return; if (VORAB && VORAB.H === H && VORAB.drole === wer.drole && Date.now() - VORAB.am < 5000) return void await VORAB.M; const v = VORAB = { H, drole: wer.drole, am: Date.now(), M: lohnLesen(H, wer) }; await v.M; }
 const vorabOderJetzt = async (H, wer) => {
   const v = VORAB; VORAB = null; const M = v && v.H === H && v.drole === wer.drole && Date.now() - v.am < 10000 ? await v.M : null;
   return M && L(M.kette.schritte).some((x) => x.id === "freigabe" && x.stand !== "nicht_gelesen") ? M : lohnLesen(H, wer);

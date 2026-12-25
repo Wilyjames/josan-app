@@ -13,7 +13,7 @@ const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|frag|richte)\p
 /** Wem etwas gesagt werden soll, wenn der Text fehlt : « sag dene Leit Bescheid », « sag dit dem fahrer ooch », « sag auch meine Leute ». */
 const NUR_WEM = /^(?:bitte\s+)?(?:sag|gib|schreib|informier|teil)\p{L}*\s+(?:(?:das|dit|det|es|des|auch|ooch|bitte|mal)\s+)*(.+?)(?:\s+(?:auch|ooch|bescheid|mit|das|dit|bitte))*$/iu;
 /** « …, trag das ein », « korrigier bitte », « druck se aus », « zeig ma schnell » : gehört zum Satz davor, keine zweite Bitte. */
-const RUECK = /^(?:bitte\s+)?(?:\p{L}+)(?:\s+(?:sie|mir|mal|ma|mer|uns|doch|das|dit|dat|des|dis|es|se|die|ihn|den|schnell|bitte|auf|ein|ei|so|an|vor|aus|fertig|richtig|gleich|rein|nein|raus|ab|zu|sofort|jetzt|danke|nach|um|entsprechend|noch|dann|eben|fix|nu|hin|weiter|anfang|daran))*$/iu, HAENGT = /^(?:bitte\s+)?(?:\p{L}+)\s+(?:ihn|sie|es|den|die|das)\s+(?:an\s+)?(?:de[mnr]\s+)?\p{L}+[^,]*$/iu;
+const RUECK = /^(?:bitte\s+)?(?:\p{L}+)(?:\s+(?:sie|mir|mal|ma|mer|uns|doch|das|dit|dat|des|dis|es|se|die|ihn|den|schnell|bitte|auf|ein|ei|so|an|vor|aus|fertig|richtig|gleich|rein|nein|nei|nai|eini|nauf|naus|raus|ab|zu|sofort|jetzt|danke|nach|um|entsprechend|noch|dann|eben|fix|nu|hin|weiter|anfang|daran))*$/iu, HAENGT = /^(?:bitte\s+)?(?:\p{L}+)\s+(?:ihn|sie|es|den|die|das)\s+(?:an\s+)?(?:de[mnr]\s+)?\p{L}+[^,]*$/iu;
 const DING_LINKS = /\b(?:mangel|vertrag|beleg|aufgabe|liste|rechnung|bericht|fotos?|dokument|nachweis|maßnahme|plan|datei|angebot|schein|ln)\b/iu, NIE = /(?:^|\s)(?:nicht|nich|ned|net|nie|kein\p{L}*)(?!\p{L})/iu;
 const NUR_FRAG = /^(?:bitte\s+)?frag/iu;
 const LEUTE = /\b(?:denen|dene|anderen|andern|leuten?|leit|team|kolonne|mannschaft|allen|ihnen|jungs|kollegen)\b/iu;
@@ -44,7 +44,8 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
 }
 /** S1 25.12 : « … gibts da Reklamationen und wie viele », « wann war die letzte Kontrolle und wie ist sie ausgegangen » : eine Frage mit ihrem Nachsatz. Allein versteht den niemand ; der Leser beantwortet beides zusammen. */
 const NACHSATZ = /(?:^|\s)(?:sie|er|es|ihn|ihm|ihr|davon|dafür|dazu|darin|dabei|daran)(?!\p{L})|(?:^|\s)(?:der|die|das)\s+(?:am|im|je|pro|noch|schon|denn|da)(?!\p{L})|^(?:is|ist|sind|war|waren|hat|haben|passt|stimmt)\s+(?:der|die|das|dat|des|se)(?!\p{L})(?!\s+(?!all|im|am|schon)\p{L}{4,})/iu, FRAGT_LINKS = /(?:^|[\s,])(?:gibts|gabs|gibt|hat|wurden?|wat|was|wer|wo|wann|wie|warum|welche[rsnm]?)(?!\p{L})/iu;
-const nachsatz = (links, rechts) => FRAGT_LINKS.test(links) && !KOPF_TUN.test(links) && (rechts.split(" ").length < 4 || NACHSATZ.test(rechts));
+const REST_SATZ = /^was\s+(?:\p{L}+\s+){0,2}(?:übrig\s*bleibt|rauskommt|herauskommt|hängen\s*bleibt|kostet)[.!]*$/iu;
+const nachsatz = (links, rechts) => REST_SATZ.test(rechts) || FRAGT_LINKS.test(links) && !KOPF_TUN.test(links) && (rechts.split(" ").length < 4 || NACHSATZ.test(rechts));
 /** « sollstunden … auf 1200 und schreib dazu … » : die Bemerkung gehört zum Auftrag davor. « pack Enno und Cleo … » : zwei Namen, ein Auftrag. */
 const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)?(?:dazu|dabei|drunter|daneben)(?!\p{L})/iu;
 const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genannte(x, leute).length === 1; const l = links.split(" "), r = rechts.split(" "); return (kennt(l.at(-1)) || kennt(l.slice(-2).join(" "))) && (kennt(r[0]) || kennt(r.slice(0, 2).join(" ").replace(/[,.;]$/u, ""))); };

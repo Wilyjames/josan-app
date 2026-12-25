@@ -213,7 +213,7 @@ export const WIRTSCHAFT = {
       const ganz = wasGefragt(x) ? (l.length ? runden(l.reduce((s, k) => s + k.erloes.betrag, 0)) : 0) : G.erloes;
       if (ganz == null) return nichtGelesen("Umsatz", "Der Rechnungsausgang konnte gerade nicht gelesen werden. Das ist keine Null.", RENTAB);
       const jahre = x.q.wirtschaftBild.jahre.join(", "), kopf = `${wasGefragt(x) || "Alle Baustellen"}${jahre ? `, ${jahre} zusammen` : ""}: ${ganz ? `${euro(ganz)} Umsatz` : "noch kein Umsatz"}.`;
-      const grenze = "Für einen einzelnen Monat rechne ich den Umsatz nicht. Sieh dafür in den Rechnungsausgang.";
+      const grenze = "Nenne eine Woche oder einen Monat, dann rechne ich nur diese Zeit.";
       return satz(x.f.zeit.genannt ? `Umsatz nur für diesen Zeitraum: nicht berechnet. ${kopf}` : kopf, l.length < 2 && wasGefragt(x) ? [] : l.map((k) => ({ text: `${k.titel}: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB })), { ziel: RENTAB, grenze });
     },
   },

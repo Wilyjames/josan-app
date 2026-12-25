@@ -1,6 +1,6 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
 // `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
-import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { useRueckStelle } from "../../../lib/zwilling/rueckStelle1225.js";
 import { loesenGruppe, loesenVon } from "./loesen1225.js";
 import { tt } from "../../../i18n.js";
 import { useEffect, useId, useRef, useState } from "react";
@@ -13,13 +13,13 @@ import { sucheVon, zeigen } from "./zeigen.js";
 import { genauer } from "./zielOrt.js";
 import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
-import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { ortWort } from "./gruppe.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { bildVon } from "./bild.js";
 import "./stil.css"; import JosanTat from "../../smart/components/JosanTat.jsx";
 
 // une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
 export const hin = (oeffnen, ding, mote) => { const x = genauer(ding), von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
-export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
+export const Zn = ({ children, ...p }) => { useRueckStelle(); return <section className="zn" {...p}>{children}</section>; };
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
@@ -73,7 +73,7 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
  *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. `wieGestern` : la ligne garde son bouton et sa taille (Start) ; les solutions sont dans la feuille. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen, wieGestern = false }) {
   const loesen = wieGestern ? null : loesenVon([e]);
-  const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = [e.wer, e.wo !== e.wer && e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : ""].filter(Boolean).join(" · "), titel = tt(kurzTitel(e));
+  const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = [e.wer, e.wo !== e.wer && ortWort(e.wo) && !kurzTitel(e).includes(ortWort(e.wo)) ? ortWort(e.wo) : ""].filter(Boolean).join(" · "), titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
       <i className="zn-symbol" aria-hidden="true"><LinienIcon name={bildVon(e)} size={18} /></i>

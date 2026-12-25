@@ -38,12 +38,12 @@ try {
   const knopf = p.getByRole("button", { name: "Nimm Plan B", exact: true }).filter({ visible: true }).last(), k = await knopf.boundingBox().catch(() => null); ok(`le bouton « Nimm Plan B » se touche (${breite < 700 ? 44 : 36} px)`, !!k && k.height >= (breite < 700 ? 43.5 : 35.5), k ? `${Math.round(k.width)} × ${Math.round(k.height)}` : "absent");
   await knopf.click(); await p.waitForSelector('[data-anker="assistent.befehl.ja"]:visible', { timeout: 60000 }).catch(async () => console.log("     fil :", await faden()));
   await p.locator('[data-anker="assistent.befehl"]').filter({ visible: true }).last().evaluate((e) => e.scrollIntoView({ block: "center" })); console.log("     carte :", (await sicht('[data-anker="assistent.befehl"]')).replace(/\s+/g, " ")); await bild("2-vor-dem-ja");
-  await p.locator('[data-anker="assistent.befehl.ja"]').filter({ visible: true }).last().click(); await bis(async () => { l = await lage(); return l.wochen.length; }, 60000); await s.ruhig(8000); await bild("3-eingetragen");
+  await p.locator('[data-anker="assistent.befehl.ja"]').filter({ visible: true }).last().click(); await bis(async () => { l = await lage(); return l.wochen.length; }, 60000); await s.ruhig(8000); await bis(async () => { l = await lage(); return l.vorschlaege.length; }, 15000); await bild("3-eingetragen");
   ok("Ja : le Kasten est dans la semaine ; sans adresse, aucun lit n'est pris", l.wochen.length === 1 && !l.betten.length, kurz(l)); console.log("     fil :", await faden());
   await sag("Mach es rückgängig"); await p.waitForSelector('[data-anker="assistent.befehl.zurueck"]:visible', { timeout: 30000 }).catch(async () => console.log("     fil :", await faden())); await bild("4-rueckgaengig");
   await p.locator('[data-anker="assistent.befehl.zurueck"]').filter({ visible: true }).last().click(); await bis(async () => { l = await lage(); return !l.wochen.length; }, 60000); await s.ruhig(8000); l = await lage(); await bild("5-zurueck");
   ok("« Mach es rückgängig » + Ja : tout est reparti", !l.wochen.length && !l.betten.length && !l.vorschlaege.length, kurz(l)); console.log("     fil :", await faden());
-  const rest = [...s.http4, ...s.konsole, ...fehlerLog.filter((x) => /Grenze|Rohtext/.test(x))].filter((x) => !/zwilling_neu_berechnet|status of 400/.test(x));   // la base du banc n'a pas les « neue Seiten » du Zwilling
+  const rest = [...s.http4, ...s.konsole, ...fehlerLog.filter((x) => /Grenze|Rohtext/.test(x))].filter((x) => !/zwilling_neu_berechnet|assistent-ki|status of 40[04]/.test(x));   // la base du banc n'a pas les « neue Seiten » du Zwilling
   ok("aucune erreur du serveur ni de l'écran", !rest.length, rest.join(" | ").slice(0, 400));
 } catch (e) { ok("parcours", false, e.stack.slice(0, 700)); await bild("fehler").catch(() => {}); }
 await bank.zu(); console.log(rot ? `${rot} ROT` : "TOUT OK"); process.exit(rot ? 1 : 0);

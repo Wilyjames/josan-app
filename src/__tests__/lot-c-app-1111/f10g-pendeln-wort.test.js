@@ -4,9 +4,8 @@ import { zeile, ausfuehren } from "./_app.js";
 
 describe("LOT C · F10g — le toast de l'Abwesenheits-Abgleich", () => {
   it("dit « noch unsicher », jamais « pendeln »", () => {
-    const m = /toast\((`[^`]*bestätigte Zuweisung\(en\)[^`]*`),"err"\)/.exec(zeile("bestätigte Zuweisung(en) wegen Abwesenheit"));
-    const t = ausfuehren(`return ${m[1]};`, { r: { faelle: [1, 2] } });
-    expect(t).toBe("2 bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.");
+    const z = zeile("wieder auf „noch unsicher“"), m = /toast\((.*),"warn"\);\}\)/.exec(z), sagen = (n) => ausfuehren(`return ${m[1]};`, { r: { faelle: Array(n).fill(1) } }), t = sagen(2);   // 25.12. : keine Panne, also nicht rot
+    expect(t).toBe("2 Schichten stehen wieder auf „noch unsicher“: Jemand ist abwesend. Die Einsatzleitung weiß Bescheid."); expect(sagen(1)).toMatch(/^1 Schicht steht wieder/);
     expect(t).not.toMatch(/pendeln/);
   });
 });

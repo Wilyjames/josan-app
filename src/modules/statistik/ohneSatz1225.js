@@ -18,8 +18,9 @@ export function ohneSatzDinge({ geld, sd, drole, periode, anker }) {
   }
   const l = [...je].map(([k, x]) => {
     const st = lohnStamm(sd, x.name), ma = st && st.ma, m = x.tag.slice(0, 7);
-    return ma && !st.ausgeschieden ? { id: `lohnschritt:satz:${ma.id}:${m}-01`, name: ma.name || x.name, grund: "Stundensatz fehlt", hinweis: `seit ${MONATE[+m.slice(5) - 1]} ${m.slice(0, 4)}`, n: x.n }
-      : { id: `lohnschritt:satzperson:${k}`, name: x.name, grund: "Stundensatz fehlt", hinweis: ma ? "nicht mehr im Personal" : namenGrundWort(namenGrund(sd, x.name, x.maId)), n: x.n };
+    const g = ma ? null : namenGrund(sd, x.name, x.maId), seit = `seit ${MONATE[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+    return ma ? { id: `lohnschritt:satz:${ma.id}:${m}-01`, name: ma.name || x.name, grund: "Stundensatz fehlt", hinweis: st.ausgeschieden ? `nicht mehr im Personal, ${seit}` : seit, n: x.n }
+      : { id: `lohnschritt:satzperson:${k}`, name: x.name, grund: g.grund === "schreibweise" ? "Name anders geschrieben" : g.grund === "firma" ? "Firma" : "Name nicht im Personal", hinweis: namenGrundWort(g), n: x.n };
   });
   return l.length ? l.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "de")).map(({ n: _n, ...d }) => d) : null;
 }

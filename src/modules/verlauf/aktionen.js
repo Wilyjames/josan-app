@@ -72,7 +72,7 @@ export const AKTION_LABEL = {
   // 31.10.2026 · FEHLER 71 (b) — `abwesenheitTor.zurueckziehen` : le Mitarbeiter
   // reprend sa propre demande ouverte (schalter, Standard AUS). Code PROPRE,
   // pour ne pas renommer les traces `antrag_storniert` de la Disposition.
-  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen", urlaub_aenderung_beantragt: "Urlaubsänderung beantragt", urlaub_aenderung_angenommen: "Urlaubsänderung angenommen", urlaub_aenderung_abgelehnt: "Urlaubsänderung abgelehnt",   // T06 (12.11)
+  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen", urlaub_aenderung_beantragt: "Urlaubsänderung beantragt", urlaub_datum_beantwortet: "Antwort zu neuen Urlaubstagen", urlaub_aenderung_angenommen: "Urlaubsänderung angenommen", urlaub_aenderung_abgelehnt: "Urlaubsänderung abgelehnt",   // T06 (12.11)
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
@@ -1072,7 +1072,7 @@ export const AKTION_LABEL = {
   pausenregel_standard: "Pausenregel zurückgesetzt",
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
-  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
+  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert", plan_name_zugeordnet: "Name im Plan zugeordnet",
   vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert", liste_eingelesen: "Liste „Fehlende Daten“ übernommen", liste_wert_geaendert: "Wert aus der Liste „Fehlende Daten“ übernommen", liste_zurueckgenommen: "Liste „Fehlende Daten“ zurückgenommen", baustelle_liste_eingetragen: "Adresse der Baustelle aus der Liste übernommen",

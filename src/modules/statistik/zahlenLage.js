@@ -56,6 +56,9 @@ export function eingangLage({ zeilen = [], zeitraum = "", eingegangen = 0, heute
     ruhig: zeilen.length ? "Jeder begonnene Wocheneinsatz ist bezahlt." : "" };
 }
 
+/** 25.12.2026 (Z2, ein Euro, eine Zahl) : warum das Inventar weniger nennt als « Kosten » in der Rentabilität. `summe` : res.summe derselben Zeit. */
+export const inventarDazu = (summe, gesamt, geld, t = (s) => s) => { if (!summe) return ""; const rest = Math.round((+summe.kosten || 0) * 100) - Math.round((+summe.lohn || 0) * 100) - Math.round((+gesamt || 0) * 100);
+  return rest > 0 ? `${t("Der Lohn und der geschätzte Kraftstoff stehen in der Rentabilität")} (${geld(rest / 100)} ${t("geschätzt")}).` : t("Der Lohn steht in der Rentabilität."); };
 /** Zwei Sätze für die Kosten-Zuordnung ; die Listen stehen schon darunter und werden nicht ein zweites Mal gezeigt. */
 export const inventarSatz = (inventar, zeitraum) => { const pos = inventar.reduce((x, z) => x + (+z.anzahl || 0), 0);
   return `${zeitraum ? zeitraum + ": " : ""}${zahl(pos, "Kostenposten", "Kostenposten")} in ${inventar.filter((z) => z.anzahl > 0).length} von ${inventar.length} Kostenarten, zusammen ${euro(R2(inventar.reduce((x, z) => x + (+z.summe || 0), 0)))}.`; };

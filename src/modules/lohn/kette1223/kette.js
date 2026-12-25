@@ -134,10 +134,11 @@ const JE = {
   pruefung(D) {
     const P = D.pruefung, b = D.blocker; if (!P || !b) return { offen: null };
     const punkte = P.punkte.filter((p) => ["lohnpruefung", "klaerung"].includes(p.id) && p.offen > 0);
-    const kl = punkte.find((p) => p.id === "klaerung");
+    const kl = punkte.find((p) => p.id === "klaerung"), ohne = ((D.res && liste(D.res.rows)) || []).filter((A) => +A.ohneSatz > 0), da = ohne.filter((A) => A.maId), fremd = ohne.length - da.length, sNamen = new Set(ohne.map((A) => A.name));   // Z2 25.12 : gezählt werden Personen, wie in der Statistik ; ein Name ohne Person bekommt keinen Satz, er wird zugeordnet
+    const satz = !b.ohneSatz ? [] : !ohne.length ? [mz(b.ohneSatz, "Schicht hat keinen Stundensatz", "Schichten haben keinen Stundensatz")] : [...(da.length ? [`${mz(da.length, "Person", "Personen")} ohne Stundensatz (${mz(da.reduce((n, A) => n + +A.ohneSatz, 0), "Schicht", "Schichten")})`] : []), ...(fremd ? [mz(fremd, "Name im Plan steht nicht im Personal", "Namen im Plan stehen nicht im Personal")] : [])];
     return { offen: punkte.reduce((n, p) => n + p.offen, 0),
-      grund: [...(b.ohneSatz ? [mz(b.ohneSatz, "Schicht hat keinen Stundensatz", "Schichten haben keinen Stundensatz")] : []), ...(b.anomalienHoch ? [mz(b.anomalienHoch, "schwere Auffälligkeit", "schwere Auffälligkeiten")] : []), ...(kl ? [punktText(kl)] : [])],
-      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { maId: f.maId || null, name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
+      grund: [...satz, ...(b.anomalienHoch ? [mz(b.anomalienHoch, "schwere Auffälligkeit", "schwere Auffälligkeiten")] : []), ...(kl ? [punktText(kl)] : [])],
+      personen: [...(b.namen || []).map((n) => person(D, { name: n, text: sNamen.has(n) ? (da.some((A) => A.name === n) ? "ohne Stundensatz" : "nicht im Personal") : "Auffällig" })), ...(liste(D.klaerungen) || []).map((f) => person(D, { maId: f.maId || null, name: f.name || "Ganzer Monat", text: txt(f.status) || "In Klärung" }))],
       geste: !b.gesamt && kl ? LOHN("klaerung", "Klärungen öffnen") : LOHN("monat", "Auffälligkeiten prüfen", "lohn-pruefassistent") };
   },
   freigabe(D, { monat, vorher }) {
