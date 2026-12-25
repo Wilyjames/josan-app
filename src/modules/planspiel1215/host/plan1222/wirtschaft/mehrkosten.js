@@ -32,6 +32,13 @@ function laeufe(tage) {
   return n;
 }
 
+/** Combien de fois on vient : deux Schichten du même chantier qui se touchent (14:00, 14:00), c'est une seule venue. (25.12.2026, épreuve des moteurs : elle payait deux trajets.) */
+function ankuenfte(einsaetze) {
+  const l = [...einsaetze].sort((a, b) => a.von - b.von); let n = 0, ende = -Infinity;
+  for (const x of l) { if (x.von > ende) n += 1; ende = Math.max(ende, x.bis); }
+  return n;
+}
+
 /** Le lit d'une personne pour un engagement : [{ iso, art: "nachgewiesen"|"kapazitaet"|"fehlt", haus }] ; null = non jugé. */
 function naechteVon(g, eid, rid) {
   const v = g.betten && liste(g.betten.verdikte).find((x) => x.engagementId === eid); if (!v || !Array.isArray(v.naechte)) return null;
@@ -55,7 +62,7 @@ export function optionKosten(b, r, preise, annahme = {}) {
   for (const [eid, x] of r.roh.je) for (const rid of new Set(liste(x.ersatz))) {
     const e = sicht.get(eid); if (!e) continue;
     const fiktiv = String(rid).startsWith(FIKTIV), k = `${rid}§${e.baustelle}`, z = je.get(k) || { rid, ort: e.baustelle, fiktiv, einsaetze: [] };
-    z.einsaetze.push({ eid, tag: berlinTeile(x.segment.von).tag, minuten: dauerVon(b, x.segment), naechte: naechteVon(g, eid, rid) }); je.set(k, z);
+    z.einsaetze.push({ eid, von: x.segment.von, bis: x.segment.bis, tag: berlinTeile(x.segment.von).tag, minuten: dauerVon(b, x.segment), naechte: naechteVon(g, eid, rid) }); je.set(k, z);
   }
   const verstaerkung = new Map();
   for (const z of je.values()) {
@@ -64,7 +71,7 @@ export function optionKosten(b, r, preise, annahme = {}) {
     const wer = nameVon(b, z.rid), vor = `${wer} → ${z.ort}`, N = z.einsaetze.flatMap((x) => liste(x.naechte)), da = new Map(N.map((n) => [n.iso, n]));
     const daWohnt = da.size > 0 && [...da.values()].every((n) => n.art === "nachgewiesen");
     if (daWohnt) { dazu({ id: `fahrt:${z.rid}:${z.ort}`, art: "frei", was: vor, betrag: 0, formel: "wohnt schon vor Ort", quelle: "Belegung der Unterkunft" }); continue; }
-    const bekannt = P.km ? P.km(z.rid, z.ort) : null, km = bekannt ? bekannt.km : A.km, S = z.einsaetze.length;
+    const bekannt = P.km ? P.km(z.rid, z.ort) : null, km = bekannt ? bekannt.km : A.km, S = ankuenfte(z.einsaetze);
     // pas de maison au chantier : le seuil des réglages dit si une nuit est nécessaire ; sans distance, on ne le sait pas
     const weit = !da.size && km != null && P.regeln && km >= Number(P.regeln.kandidatAbKm);
     const suchen = weit ? [...new Set(z.einsaetze.map((x) => x.tag))] : [...da.values()].filter((n) => n.art === "fehlt").map((n) => n.iso);

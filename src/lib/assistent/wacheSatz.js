@@ -1,6 +1,6 @@
 // JOSAN HANDELN 5 (S2-HANDELN, 23.12.2026) — « Erinnere mich morgen um 8 an den TÜV » et « Sag mir, wenn der LN Hanau da ist » : la phrase lue,
 // rien d'autre. Pur. Une heure passée n'est pas acceptée, une condition que le serveur ne sait pas observer se dit (`fehlt`).
-import { zeitAus } from "./grammatik.js"; import { mitGrenze } from "../wortGrenze.js";
+import { uhrInZiffern } from "./uhrGesagt1225.js"; import { zeitAus } from "./grammatik.js"; import { mitGrenze } from "../wortGrenze.js";
 import { berlinInstant, berlinTag, berlinTagPlus } from "../dates.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -63,7 +63,7 @@ function faktAusSatz(was, satz) {
  *  @param o.baustellen les noms du plan (un nom que l'app ne connaît pas ne se surveille pas)
  */
 export function wacheAusSatz(roh, { baustellen = [], jetzt = new Date() } = {}) {
-  const satz = txt(roh);
+  const satz = MICH.test(txt(roh)) ? uhrInZiffern(txt(roh)) : txt(roh);
   if (MICH.test(satz)) {
     const z = zeitpunkt(satz, jetzt);
     const rest = txt(satz.replace(MICH, "").replace(IN, " ").replace(UHR, " ").replace(ZEITWORTE, " ").replace(/[.!]+$/u, ""));

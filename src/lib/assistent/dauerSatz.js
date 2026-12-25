@@ -5,7 +5,7 @@
 //  Ce n'est un ordre permanent que si la phrase COMMENCE par le rythme, ou si elle porte jour ET heure et que le reste est un ordre
 //  (« Bereite jeden Freitag um 15 Uhr die LN vor »). « Wer arbeitet jeden Freitag? » et « Plane Adel jeden Freitag … » n'en sont pas.
 // ============================================================
-import { lesen } from "./grammatik.js";
+import { uhrInZiffern } from "./uhrGesagt1225.js"; import { lesen } from "./grammatik.js";
 import { uhrzeitLesen } from "./dauerauftraege.js"; import { mitGrenze } from "../wortGrenze.js";
 
 const TAGE = [
@@ -41,7 +41,7 @@ const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const AN_MICH = /^\s*(?:bitte\s+)?(?:sag|sage|zeig|zeige|schick|schicke|nenn|nenne|melde|gib)\s+mir\b/iu;
 /** @returns `null` (pas un ordre permanent), ou `{ satz, rhythmus, fehlt }` — `fehlt` : « uhrzeit », « ein_tag », « auftrag ». */
 export function dauerAusSatz(text) {
-  const t = String(text || "").trim();
+  const t = uhrInZiffern(String(text || "").trim());
   if (!t) return null;
   const funde = [];
   TAGE.forEach((w, i) => {
