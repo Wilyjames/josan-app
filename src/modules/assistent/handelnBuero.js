@@ -14,14 +14,14 @@ import { STUFE } from "../../lib/assistent/auftraege.js";
 import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
 import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
 import { satzAufDeutsch, maSatzAufDeutsch } from "../../lib/assistent/handelnSprachen.js"; import { FAHRZEUG_GEBEN, fahrzeugGeben, werIstNeu } from "./handelnRessourcen.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
-import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
+import { isoDay, dayDate, berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAGE_GESTEN, lageTueren } from "./voll1224/lageGesten.js"; import { NACHT_GESTEN, nachtTueren } from "./voll1224/zwillingNacht.js"; import { weitergeben, fragenStatt, PLAN_GESTE } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { gibtNicht } from "./voll1224/drei1225.js"; import { VORNE1225_GESTEN, PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
-import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
+import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { reglerFrage } from "./voll1224/regler1225.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
 import { PERSONAL_GESTEN, PERSONAL_VOR, personalTueren } from "./voll1224/personal.js"; import { GRUPPEN1225_GESTEN } from "./voll1224/gruppen1225.js";
 import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere, werFreiFrage } from "./voll1224/planOrdres.js";
 
@@ -97,8 +97,8 @@ const ERINNERE_ABT = /^(?:bitte\s+)?erinner\S*\s+(?:bitte\s+)?(?:(?:der|die|das|
 async function unterschriftLesen(o) {
   const wochen = wochenLesen(o.satz, o.welt, o.jetzt); if (!wochen) return { halt: "Diese Woche ist im Plan nicht geladen." };
   const [ln, { lnBaustellenboxen, verantwortlicheDerBox }] = await Promise.all([o.lesen.ln(), import("../ln/management.js")]); if (!ln) return { halt: "Die Leistungsnachweise sind nicht gelesen. Es wird nichts gesendet." };
-  const k = klein(o.satz), leute = new Map(), orte = new Set(), alle = new Set();
-  for (const w of wochen) for (const b of lnBaustellenboxen(w, ln, sdVon(o.welt), null)) { if (!b.needsLn || !txt(b.title)) continue; alle.add(b.title); if (!k.includes(klein(b.title))) continue; orte.add(b.title);
+  const k = klein(o.satz), gemeint = new Set(orteImSatz(o.satz, o.welt).map(klein)), leute = new Map(), orte = new Set(), alle = new Set();   // « Musterstadt » meint « Musterstadt Gbf » (S2 25.12)
+  for (const w of wochen) for (const b of lnBaustellenboxen(w, ln, sdVon(o.welt), null)) { if (!b.needsLn || !txt(b.title)) continue; alle.add(b.title); if (!k.includes(klein(b.title)) && !gemeint.has(klein(b.title))) continue; orte.add(b.title);
     for (const p of verantwortlicheDerBox(w, b.bi, sdVon(o.welt)).personen) leute.set(txt(p.id) || klein(p.name), { maId: p.id, name: p.name, text: `Bitte hol für ${b.title} die Unterschrift des Kunden auf dem Leistungsnachweis ein.` }); }
   const zeilen = [["Woche", wochenWort(wochen)], ...(orte.size ? [["Baustelle", [...orte].join(", ")]] : [])];
   if (!orte.size) return { halt: alle.size ? `Für welche Baustelle? Zum Beispiel: Fordere die Unterschrift des Kunden für ${[...alle][0]} an` : "In diesen Wochen braucht keine Baustelle einen Leistungsnachweis.", zeilen: alle.size ? [...zeilen, ["Baustellen", [...alle].slice(0, 8).join(" · ")]] : zeilen };
@@ -151,10 +151,13 @@ async function fragenLesen(o) {
   return { zeilen: [["An", DROLE_LABEL[an]], ["Frage", satz]], schritt: { porte: BUERO_TUER.FRAGEN, args: { an, frage: satz, profil: o.kontext.drole }, text: `Die Frage an ${DROLE_LABEL[an]} senden; die Antwort kommt zu dir zurück` } };
 }
 
-async function fahrzeugLesen(o) {
+/** « …, weil seins in der Werkstatt ist » : der Grund, den der Schirm « Zuordnung » verlangt, wenn das Auto vergeben ist (S2 25.12). */
+const FZ_GRUND = /(?:,|\s)\s*(?:weil|denn|grund:?)\s+(\S.{2,})$/iu;
+export async function fahrzeugLesen(roh) {
+  const gm = FZ_GRUND.exec(roh.satz), grund = gm ? txt(gm[1]).replace(/[.!]+$/u, "") : "", o = gm ? { ...roh, satz: roh.satz.slice(0, gm.index) } : roh;
   const q = o.welt && o.welt.wissen ? o.welt.wissen.r_fuhrpark : null; if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
-  const f = fahrzeugeImSatz(o.satz, q.fahrzeuge); const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); const wann = periodeLesen(o.satz, o.jetzt);
-  const zeilen = [...(personen.length === 1 ? [["Person", personen[0].name]] : []), ...(f.length === 1 ? [["Fahrzeug", fahrzeugWort(f[0])]] : []), ...(wann ? [["Zeitraum", wann.von === wann.bis ? anzeigeTag(wann.von) : `${anzeigeTag(wann.von)} bis ${anzeigeTag(wann.bis)}`]] : [])];
+  const f = fahrzeugeImSatz(o.satz, q.fahrzeuge); const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); const tagOderZeit = periodeLesen(o.satz, o.jetzt), wann = tagOderZeit && tagOderZeit.von === tagOderZeit.bis && /(?:^|\s)ab\s+(?:dem\s+)?(?:\d|heute|morgen|übermorgen|\p{L}+tag|mittwoch)/iu.test(o.satz) ? { von: tagOderZeit.von, bis: null } : tagOderZeit;   // « ab Montag » : bis auf Weiteres, nicht nur dieser Tag
+  const zeilen = [...(personen.length === 1 ? [["Person", personen[0].name]] : []), ...(f.length === 1 ? [["Fahrzeug", fahrzeugWort(f[0])]] : []), ...(wann ? [["Zeitraum", !wann.bis ? `ab ${anzeigeTag(wann.von)}, bis auf Weiteres` : wann.von === wann.bis ? anzeigeTag(wann.von) : `${anzeigeTag(wann.von)} bis ${anzeigeTag(wann.bis)}`]] : [])];
   if (mehrdeutig.length) return { halt: homonym(mehrdeutig), zeilen };
   if (f.length > 1) return { halt: `Mehrere Fahrzeuge passen: ${f.slice(0, 5).map(fahrzeugWort).join(" · ")}. Nenn bitte das Kennzeichen.`, zeilen };
   if (personen.length !== 1 || !personen[0].maId || f.length !== 1 || !wann) {   // seulement ce qui manque, avec une phrase qui reprend ce qui est déjà dit
@@ -163,10 +166,10 @@ async function fahrzeugLesen(o) {
   }
   const { zuordnungPeriodeFehler, fuehrerscheinSperrTextFuerZeitraum, fahrzeugNutzungssperre, fahrzeugWarnung } = await import("../fuhrpark/logic.js");
   // Les mêmes règles que la porte, dites avant le oui ; la porte les rejoue sur l'état du moment.
-  const nein = fuehrerscheinSperrTextFuerZeitraum((q.fuehrerscheine || {})[personen[0].maId], personen[0].name, wann.von, wann.bis) || fahrzeugNutzungssperre(f[0], new Date(wann.von)) || fahrzeugNutzungssperre(f[0], new Date(wann.bis)) || zuordnungPeriodeFehler({ mitarbeiterId: personen[0].maId, von: wann.von, bis: wann.bis, fahrzeugId: f[0].id, zuordnungen: q.zuordnungen });
-  if (nein) return { halt: nein, zeilen };
+  const nein = fuehrerscheinSperrTextFuerZeitraum((q.fuehrerscheine || {})[personen[0].maId], personen[0].name, wann.von, wann.bis) || fahrzeugNutzungssperre(f[0], new Date(wann.von)) || fahrzeugNutzungssperre(f[0], new Date(wann.bis || wann.von)) || zuordnungPeriodeFehler({ mitarbeiterId: personen[0].maId, von: wann.von, bis: wann.bis, fahrzeugId: f[0].id, grund, zuordnungen: q.zuordnungen });
+  if (nein) return { halt: /Grund angeben$/u.test(nein) ? `${nein.replace(/\s*[—–;,]?\s*(?:dort zuerst freigeben oder\s+)?Grund angeben$/u, "")}. Mit einem Grund trage ich es trotzdem ein. Häng ihn an, zum Beispiel: …, weil sein Auto in der Werkstatt ist` : nein, zeilen }; if (grund) zeilen.push(["Grund", grund]);
   const warnung = fahrzeugWarnung(f[0]);   // Werkstatt, stillgelegt : la phrase de l'écran « Zuordnung », mot pour mot (un avertissement, pas un refus)
-  return { zeilen, offen: warnung ? [warnung] : [], schritt: { porte: BUERO_TUER.FAHRZEUG, args: { fahrzeugId: f[0].id, mitarbeiterId: personen[0].maId, mitarbeiterName: personen[0].name, zeitVon: wann.von, bis: wann.bis, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `${personen[0].name} für diesen Zeitraum als Fahrer eintragen` } };
+  return { zeilen, offen: warnung ? [warnung] : [], schritt: { porte: BUERO_TUER.FAHRZEUG, args: { fahrzeugId: f[0].id, mitarbeiterId: personen[0].maId, mitarbeiterName: personen[0].name, zeitVon: wann.von, bis: wann.bis, ...(grund ? { grund } : {}), ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `${personen[0].name} für diesen Zeitraum als Fahrer eintragen` } };
 }
 
 async function rueckgabeLesen(o) {
@@ -186,7 +189,7 @@ async function rueckgabeLesen(o) {
 async function besatzungLesen(o) {
   const q = o.welt && o.welt.wissen ? o.welt.wissen.r_fahrgemeinschaften : null; if (!Array.isArray(q)) return { halt: "Die Fahrgemeinschaften sind nicht gelesen. Es wird nichts gesendet." };
   const d = /^(.*?),?\s+(dass\s+.+)$/iu.exec(o.satz), i = o.satz.search(/:\s/u);   // A5 24.12 : « Schreib den Mitfahrern, dass es morgen um fünf losgeht » : le texte est dit, il part tel quel
-  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/\b(?:(?:heute|morgen|übermorgen)(?!\p{L})|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
+  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/(?:\b|\B(?=[äöüÄÖÜ]))(?:(?:heute|morgen|übermorgen)(?!\p{L})|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const leute = (f) => [f.fahrer, ...(f.mitfahrer || [])].filter((x) => x && txt(x.name)); const tag = (f) => txt(f.datum).slice(0, 10);
   const l = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) >= heute && (!p || (tag(f) >= p.von && tag(f) <= p.bis)) && (personen.length ? personen.every((x) => leute(f).some((y) => klein(y.name) === klein(x.name))) : txt(f.baustelle) && klein(kopf).includes(klein(f.baustelle)))).sort((a, b) => tag(a).localeCompare(tag(b)));
@@ -220,7 +223,7 @@ const planWas = (s) => (ersatzFragen(s) || gibtNicht(s) || /\b(?:kopier|duplizie
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
 /** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
-export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || ((!!planWas(txt(roh)) || werFreiFrage(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
+export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && (korbFrage(roh) || reglerFrage(roh) || ((!!planWas(txt(roh)) || werFreiFrage(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext))); } catch { return false; } };
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
@@ -231,19 +234,21 @@ const GESTEN = Object.freeze([
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: mitQuelle("r_kraftstoff", belegLesen) },
   { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },
   { id: "ln", titel: "Leistungsnachweise anmahnen", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere\b(?!.*unterschrift).*(?:\bfehlend|\boffen|\balle\b)|mahne\b).*(?:\bleistungsnachweis|\blns?\b)/iu, lesen: lnLesen },
-  { id: "abteilung-erinnern", titel: "Abteilung erinnern", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: ERINNERE_ABT, passt: (s) => { const m = ERINNERE_ABT.exec(s); return !!m && !!abteilungIm(m[1]); }, lesen: (o) => { const m = ERINNERE_ABT.exec(o.satz); return aufgabeLesen({ ...o, satz: `${m[1]}: Erinnerung: ${txt(m[2]).replace(/[.!]+$/u, "")}` }); } },
+  { id: "abteilung-erinnern", titel: "Abteilung erinnern", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: ERINNERE_ABT, passt: (s) => { const m = ERINNERE_ABT.exec(s); return !!m && !!abteilungIm(m[1]); }, lesen: (o) => { const m = ERINNERE_ABT.exec(o.satz); return aufgabeLesen({ ...o, satz: `${m[1]}: Erinnerung: ${txt(m[2]).replace(/[.!]+$/u, "")}${/\bbis\s+\S/iu.test(m[2]) ? "" : `, bis ${anzeigeTag(berlinTagPlus(berlinTag(o.jetzt), 3))}`}` }); } },
   { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, passt: (s) => !/^(?:bitte\s+)?gib\S*\b[^:]*\bzurück\b|^(?:bitte\s+)?\S+\s+(?:mir|für\s+mich)\s+(?:bitte\s+)?(?:eine?\s+)?(?:neue\s+)?aufgabe\b|\baufgabe\s+zum\s+befund\b[^:]*$|\baus\s+dem\s+befund\b/iu.test(s), lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
   { id: "frist-das", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: FRIST_DAS, passt: () => !!dasBekannt(), lesen: (o) => { const m = FRIST_DAS.exec(o.satz), t = dasBekannt(); return m && t ? fristLesen({ ...o, satz: `Verschieb die Aufgabe ${t} auf ${m[1]}` }) : { halt: "Welche Aufgabe meinst du? Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." }; } },   // Z0 24.12 (COORD) : « das » = die eine Aufgabe, die das Gespräch gerade genannt hat ; sonst greift diese Zeile nicht
   { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: mitQuelle("r_fuhrpark", fahrzeugLesen) },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: mitQuelle("r_material", rueckgabeLesen) },
-  { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*|schreib\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: mitQuelle("r_fahrgemeinschaften", besatzungLesen) },
+  { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*|schreib\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, passt: (s) => !/\bzwischen(?:stopp|halt)\b/iu.test(s), lesen: mitQuelle("r_fahrgemeinschaften", besatzungLesen) },
   ...TEAM_GESTEN, ...SELBST_GESTEN, ...LAGE_GESTEN, ...NACHT_GESTEN,   // Wily über sich selbst : Verlauf, Favoriten, Daueraufträge, KI, Wörterbuch (voll1224/selbst.js)
     // « Sag allen in … Bescheid: … », « Schick dem Team die Adresse » (voll1224/teamBescheid.js)
   ...QM_VOR, ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
 ]);
 
+/** Alle Aufträge des Büros und wer sie darf, für die Tabelle Auftrag × Profil (scripts/wily-tafel-1225). */
+export const gestenListe = (rollen) => [...new Map(GESTEN.map((g) => [g.id, g])).values()].map((g) => ({ id: g.id, titel: g.titel, darf: rollen.filter((drole) => { const menue = ansichtenVon(drole) || [], schirme = g.ansichten || null; return !((schirme && !schirme.some((a) => menue.includes(a))) || (g.recht && !darf(g.recht, { drole })) || (g.wer && !g.wer(drole))); }) }));
 /** « Kopiere Montag, den 28.12. … » : le Plan s'ouvre sur la semaine du premier jour dit, pas sur la semaine en cours. */
 function wocheDesTags(satz, welt, jetzt) {
   const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
@@ -392,13 +397,15 @@ export function mitBueroTueren(tueren) {
       const { josanRelaisZurueckziehen } = await import("../smart/relaisRepository.js");
       return (await josanRelaisZurueckziehen(ergebnis && ergebnis.id)) ? { ok: true } : nein("beantwortet", "Diese Frage ist schon beantwortet oder zurückgenommen.");
     },
-    [BUERO_TUER.FAHRZEUG]: async ({ fahrzeugId, mitarbeiterId, mitarbeiterName, zeitVon, bis, profil, schreibRechte, ruf } = {}) => {
-      await (await fuhr()).zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von: zeitVon, bis, akteur: profil, rolle: profil, schreibRechte, clientRequestId: ruf });
-      return { ok: true, ruf };
+    [BUERO_TUER.FAHRZEUG]: async ({ fahrzeugId, mitarbeiterId, mitarbeiterName, zeitVon, bis, grund, profil, schreibRechte, ruf } = {}) => {
+      const repo = await fuhr(), liste = async () => ((await repo.uebersicht()) || {}).zuordnungen || [], vor = new Map((await liste()).filter((z) => z && z.fahrzeugId === fahrzeugId).map((z) => [z.id, z]));
+      await repo.zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von: zeitVon, bis, ...(grund ? { grund } : {}), akteur: profil, rolle: profil, schreibRechte, clientRequestId: ruf });
+      const beendet = (await liste()).filter((z) => z && vor.has(z.id) && (vor.get(z.id).bis || null) !== (z.bis || null)).map((z) => ({ id: z.id, bis: vor.get(z.id).bis || "", jetzt: z.bis || "" }));   // wessen Zeitraum dafür endete : « Rückgängig » gibt ihn zurück
+      return { ok: true, ruf, beendet };
     },
     fahrzeugPeriodeWeg: async ({ profil, schreibRechte, ergebnis } = {}) => {
       const repo = await fuhr(); const d = await repo.uebersicht(); const z = ((d && d.zuordnungen) || []).find((x) => x && x.clientRequestId && x.clientRequestId === (ergebnis && ergebnis.ruf));
-      if (!z) return nein("weg", "Dieser Eintrag ist nicht mehr da."); await repo.zuordnungPeriodeLoeschen({ id: z.id, rolle: profil, schreibRechte, grund: RUECKNAHME }); return { ok: true };
+      if (!z) return nein("weg", "Dieser Eintrag ist nicht mehr da."); await repo.zuordnungPeriodeLoeschen({ id: z.id, rolle: profil, schreibRechte, grund: RUECKNAHME }); for (const b of (ergebnis && ergebnis.beendet) || []) await repo.zuordnungPeriodeBearbeiten({ id: b.id, bis: b.bis, rolle: profil, schreibRechte }); return { ok: true };
     },
     // 24.12 (ordre du Chef : « un seul Ja suffit dans Josan ») : `ja` → la phrase part avec le Ja déjà donné ; le Planungsassistent lance le geste par les portes
     // de l'écran (dupAusfuehren, copyWeek, setP, kastenAngelegt) et rend ce qu'il est devenu. Sans retour (panneau fermé, clé éteinte) : le plan est ouvert, comme hier.

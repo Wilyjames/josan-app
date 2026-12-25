@@ -222,7 +222,7 @@ async function werFreiLesen(o) {
 }
 
 // ---- 8. in die Runde fragen --------------------------------------------------------------------
-const RUNDE = /^(?:bitte\s+)?(?:frag|hör|horch)\S*\s+(?:.*\b)?(?:rum|herum|alle|leute|jeden|runde|mitarbeiter|jungs|kollegen)\b.*\b(?:wer|ob)\b.*\b(?:arbeit\p{L}*|kann|könn\p{L}*|will|möchte|lust|zeit|einspring\p{L}*|übernehm\p{L}*|schicht)\b/iu;
+const RUNDE = /^(?:bitte\s+)?(?:frag|hör|horch)\S*\s+(?:.*\b)?(?:rum|herum|alle|leute|jeden|runde|mitarbeiter|jungs|kollegen)\b.*\b(?:wer|ob)\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:arbeit\p{L}*|kann|könn\p{L}*|will|möchte|lust|zeit|einspring\p{L}*|übernehm\p{L}*|schicht)\b/iu;
 const istRunde = (s) => (RUNDE.test(txt(s)) || ersatzFragen(txt(s))) && !/\bder\s+(?:abteilung|verwaltung)\b/iu.test(s);
 async function rundeLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const T = tage(o.satz, o.jetzt), fuer = leute(o.satz, o.welt).personen[0] || null, [ortS] = orte(o.satz, o.welt); if (!T || T.iso.length !== 1) return BRAUCHT_TAG(fuer ? `Frag alle, wer am Montag für ${fuer.name} einspringen kann` : "Frag alle, wer an Silvester nachts arbeiten will"); const [iso] = T.iso, t = wochenTag(weeks, iso);
@@ -315,7 +315,7 @@ const DAZU = /\bbrauch\S*\s.*\b(?:jemand\p{L}*|wen|verstärkung|noch\s+ein\p{L}*
 function istDazu(s, welt) { if (!nurPlan(s) || !DAZU.test(s)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), T = tage(k, new Date()), da = new Set([...P.personen.flatMap((p) => teile(p.name)), ...funktionen(k).flatMap((f) => teile(f.funktion))]); return P.personen.length === 1 && !P.mehrdeutig.length && !orte(k, welt).length && !!T && T.iso.length === 1 && funktionen(k).length < 2 && teile(k).every((w) => da.has(w) || FUELL.test(w) || DAZU_WORT.test(w) || /^(?:sicherungsposten|sipos?|si|sakras?|sa|büp)$/iu.test(w)); }
 async function dazuLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const { satz } = ohneGrund(o.satz), p = leute(satz, o.welt).personen[0], [iso] = tage(satz, o.jetzt).iso, F = funktionen(satz)[0], l = schichtenDer(weeks, p, iso), wo = [...new Set(l.map((x) => x.ort))]; if (!l.length) return frage(`${p.name} ist am ${lang(iso)}, nicht eingeplant`, ["Nenn bitte die Baustelle, die Verstärkung braucht"]);
-  const satzMit = (ort) => `In ${ort} brauchen wir am ${anzeigeTag(iso)} noch ${F ? `${F.anzahl} ${F.funktion.replace(/^\d+\s+/u, "")}` : "1 Person"}`; if (wo.length > 1) return frage(`${p.name} arbeitet an dem Tag in ${und(wo)}. Wo fehlt jemand?`, [], wo.map((x) => ({ text: x, frage: satzMit(x) }))); return postenLesen({ ...o, satz: satzMit(wo[0]) });
+  const satzMit = (ort) => `In ${ort} brauchen wir am ${anzeigeTag(iso)} noch ${F ? `${F.anzahl} ${F.funktion.replace(/^\d+\s+/u, "")}` : "1 Person"}`; if (wo.length > 1) return frage(`${p.name} arbeitet an dem Tag in ${und(wo)}. Wo fehlt jemand?`, [], wo.map((x) => ({ text: x, frage: satzMit(x) }))); const r = await postenLesen({ ...o, satz: satzMit(wo[0]) }); return r && Array.isArray(r.zeilen) ? { ...r, zeilen: [...r.zeilen, ["Verstärkung für", p.name]] } : r;
 }
 // « Hanno kann Dienstag doch nicht » : was dort steht, und die zwei Wege -------------------------------------
 const KANN_NICHT = /\b(?:lieber|bitte|doch)\s+nicht\b|\b(?:kann|schafft|packt|will|möchte|mag)\b.*\bnicht\b|^(?!.*\bkommt\b).*\bnicht$|\bverhindert$/iu;
