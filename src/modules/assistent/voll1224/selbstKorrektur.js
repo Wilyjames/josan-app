@@ -11,8 +11,9 @@ const TAG = `(?:${TAGWORT})`, UHR = "\\d{1,2}[:.][0-5]\\d(?:\\s*uhr)?|\\d{1,2}\\
 /** Die Arten, in der Reihenfolge der Prüfung : [Name, Muster rechts, Muster links]. */
 function arten(welt) {
   const namen = maVon(welt).flatMap((m) => { const n = txt(m && m.name); return n ? [n, n.split(/\s+/u)[0], n.split(/\s+/u).at(-1)] : []; }).filter((x) => x.length > 2), orte = orteIm(welt).flatMap((o) => [o, o.split(/[\s-]+/u)[0]]).filter((x) => x.length > 3), je = (l) => [...new Set(l)].sort((a, b) => b.length - a.length).map(muster).join("|");
-  return [["tag", TAG, TAG], ["uhr", UHR, `${UHR}|\\d{1,2}`], ["zahl", `(?:${ZAHL}|${WORT})`, `(?:${ZAHL}|${WORT})`], ["person", je(namen), je(namen)], ["ort", je(orte), je(orte)]].filter((a) => a[1]);
+  return [["tag", TAG, TAG], ["wievielter", ORDNUNG, ORDNUNG], ["uhr", UHR, `${UHR}|\\d{1,2}`], ["zahl", `(?:${ZAHL}|${WORT})`, `(?:${ZAHL}|${WORT})`], ["person", je(namen), je(namen)], ["ort", je(orte), je(orte)]].filter((a) => a[1]);
 }
+const ORDNUNG = "(?:(?:\\p{L}*(?:zigst|zehnt|elft|zwölft)|erst|zweit|dritt|viert|fünft|sechst|siebt|siebent|acht|neunt)(?:en|er|e))";   // « am zweiundzwanzigsten, ne halt, am neunundzwanzigsten »
 const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
 export function selbstKorrektur(roh, welt = null) {
   const q = txt(roh); if (!q || q.length > 400 || /\?\s*$/u.test(q)) return null; const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
