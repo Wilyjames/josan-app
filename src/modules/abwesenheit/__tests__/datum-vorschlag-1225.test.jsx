@@ -72,6 +72,11 @@ describe("Anderes Datum vorschlagen", () => {
     await druck("ja-andere-tage", "abwesenheit:u1", NEU); const b = bild(); for (const w of ["Neue Tage: vom 18.01.2027 bis 19.01.2027", "Ja, passt", "Nein, passt nicht"]) expect(b).toContain(w); expect(b).not.toContain("disabled"); expect(bild({ nurLesen: true }).match(/disabled/g)).toHaveLength(2);
     await antworten(true); expect(bild()).toContain("Du hast Ja gesagt. Das Büro entscheidet jetzt."); expect(bild()).not.toContain("Ja, passt"); await druck("ja-genehmigen", "abwesenheit:u1"); expect(bild()).not.toContain("ma-datum");
   });
+  it("die Glocke sagt der Person, dass eine Antwort fehlt ; die Stadt zeigt nach dem Ja die neuen Tage", async () => {
+    const { abwesenheitenAuszug } = await import("../../planspiel1215/host/innenW3Auszug1222.js"), { sorteVon } = await import("../../notifications/infoSorten1223.js"), { istOffen } = await import("../../notifications/logic.js");
+    await druck("ja-andere-tage", "abwesenheit:u1", NEU); const g = glocken.find((x) => x.an === "ma:ma-1"); expect(g).toMatchObject({ typ: "antrag_rueckfrage", prioritaet: "wichtig" }); expect(istOffen(g)).toBe(true); expect(sorteVon(g).tun).toBe("Rückfrage beantworten");
+    const stadt = () => abwesenheitenAuszug(MEM["state:antraege"]).find((a) => a.id === "u1"); expect(stadt().von).toBe("2027-01-11"); await antworten(true); expect(stadt()).toMatchObject(NEU);
+  });
   it("das Büro liest den Stand unter dem Antrag", async () => {
     await druck("ja-andere-tage", "abwesenheit:u1", NEU); expect(V.vorschlagBueroWort(zeile("u1"))).toBe("Neue Tage vorgeschlagen, vom 18.01.2027 bis 19.01.2027. Die Antwort fehlt noch."); await antworten(true);
     expect(V.vorschlagBueroWort((await abwesenheitTor.liste())[0])).toBe("Neue Tage: Die Person sagt Ja. Vorher vom 11.01.2027 bis 12.01.2027."); expect(V.listeMitVorschlag([zeile("u2")])[0]).toBe(zeile("u2"));
