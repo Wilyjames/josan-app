@@ -3,7 +3,7 @@
 //  location (prolonger, rendre, stornieren, Kaution, neuve), quantité ou remise corrigée. Appelé par handelnRessourcen.js ; chaque porte est celle de l'écran, son droit aussi.
 //  Un motif que l'écran exige se demande ici, avec un bouton. Rien n'est deviné : ce qui manque est nommé.
 // ============================================================
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { txt, klein, nein, maVon, orteIm, orteImSatz, tagLesen, datumZahlen, rufNeu, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js"; import { grundSatz, tagVorbei } from "./rsKraftBelege.js"; import { antwortBauen } from "./rechnen.js"; import { euro } from "./geldHilfe.js";
 
@@ -125,7 +125,8 @@ export async function mieteLesen(o) {
   if (art === "storno") { if (zurueck) return { halt: "Die Miete ist schon beendet. Sie lässt sich nicht mehr stornieren.", zeilen }; if (!g) return warum(o, "Warum wird die Miete storniert?", ["Wird nicht mehr gebraucht", "Falsch eingetragen"], zeilen); return { zeilen: [...zeilen, ["Grund", g]], offen: ["Dem Vermieter sagst du selbst Bescheid."], schritt: { porte: "mieteStornieren", args: { ...basis, grund: g }, text: `Die Miete stornieren: ${txt(m.bezeichnung)}` } }; }
   if (zurueck) return { halt: `Die Rückgabe ist schon seit ${anzeigeTag(zurueck)} bestätigt.`, zeilen };
   if (art === "zurueck") { const tag = tagVorbei(satz, o.jetzt) || heute, f = M.rueckgabeFehlerMiete(m, tag, heute); if (f) return { halt: `${f}.`, zeilen }; return { zeilen: [...zeilen, ["Zurück am", anzeigeTag(tag)]], offen: ["Ab dann zählen keine Mietkosten mehr."], schritt: { porte: "mieteBeenden", args: { ...basis, datum: tag }, text: `Die Rückgabe bestätigen: ${txt(m.bezeichnung)}` } }; }
-  const bis = bisTag(satz, o.jetzt) || bisTag(rein(o.satz), o.jetzt); if (!bis) return { halt: "Bis wann? Zum Beispiel: Verlängere die Miete bis zum 15. Januar", zeilen }; if (bis === m.rueckgabeGeplant) return { halt: `Die Rückgabe ist schon für ${anzeigeTag(bis)} geplant.`, zeilen }; if (bis < m.beginn) return { halt: "Das liegt vor dem Beginn der Miete.", zeilen };
+  const um = /\bum\s+(eine?|zwei|drei|vier|\d{1,3})\s+(tage?|wochen?)(?!\p{L})/iu.exec(rein(o.satz)), nUm = um ? (/^ein/iu.test(um[1]) ? 1 : { zwei: 2, drei: 3, vier: 4 }[klein(um[1])] || Number(um[1])) * (/^w/iu.test(um[2]) ? 7 : 1) * (/verkürz/iu.test(satz) ? -1 : 1) : 0;   // « um eine Woche » zählt ab der geplanten Rückgabe
+  const bis = nUm && m.rueckgabeGeplant ? berlinTagPlus(m.rueckgabeGeplant, nUm) : bisTag(satz, o.jetzt) || bisTag(rein(o.satz), o.jetzt); if (!bis) return { halt: "Bis wann? Zum Beispiel: Verlängere die Miete bis zum 15. Januar", zeilen }; if (bis === m.rueckgabeGeplant) return { halt: `Die Rückgabe ist schon für ${anzeigeTag(bis)} geplant.`, zeilen }; if (bis < m.beginn) return { halt: "Das liegt vor dem Beginn der Miete.", zeilen };
   return { zeilen: [...zeilen, ["Rückgabe neu", anzeigeTag(bis)]], offen: ["Dem Vermieter sagst du selbst Bescheid.", ...(/hol|abmeld|meld/iu.test(satz) ? ["Wenn es weg ist, sag: Das Mietgerät ist abgeholt. Erst dann zählen keine Kosten mehr."] : [])], schritt: { porte: "mieteBisSetzen", args: { ...basis, bis, vorher: m.rueckgabeGeplant }, text: `Die Rückgabe auf den ${anzeigeTag(bis)} setzen` } };
 }
 async function mieteNeu(o, M) {
