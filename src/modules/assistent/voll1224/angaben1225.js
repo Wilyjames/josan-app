@@ -1,7 +1,7 @@
 // WILY · KEINE ANGABE GEHT VERLOREN (MA-1, 25.12.2026) — was ein Tag mit seiner Woche meint, steht als Datum da, bevor eine Karte liest. PUR.
 //  « freitag nächste woche », « übernächste woche dienstag », « freitag in einer woche », « montag bis mittwoch nächster woche », « letzte woche montag », « kw 2 dienstag » : jede Karte las das bisher anders, oft als ganze Woche.
 //  Nur wo Tag und Woche zusammen gesagt sind. « nächsten Freitag », « nächste Woche » allein, « auf nächste Woche » (kopieren, verlegen) bleiben, wie sie sind.
-import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
+import { alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], KURZ = { mo: 0, di: 1, mi: 2, do: 3, fr: 4, sa: 5, so: 6 };
 const T = "(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?)", KU = "(?:mo|di|mi|do|fr|sa|so)", BIND = "(?:\\s*(?:,|und|\\+|bis(?:\\s+(?:zum\\s+|einschließlich\\s+)?)?|-|–)\\s*(?:am\\s+)?)", ENDE = "(?![\\p{L}\\d])";
@@ -75,7 +75,7 @@ export function angabenTreu(roh, neu, { leute = [] } = {}) {
   }
   if (/^Buche\s/u.test(n) && (m = new RegExp(`(?:^|\\s)(?:von|vom|aus)\\s+(?:de[rm]\\s+)?(${HAUS})\\s+(?:in|ins|nach|zu[rm]?)\\s+(?:(?:die|das|den|der)\\s+)?(${HAUS})`, "iu").exec(r))) { const alt = n.toLowerCase().indexOf(m[1].toLowerCase()); if (alt >= 0 && !n.toLowerCase().includes(m[2].toLowerCase())) return n.slice(0, alt) + m[2].split(/\s+/u).map(gross).join(" ") + n.slice(alt + m[1].length); }
   if (/^Verlängere\s+die\s+Unterkunft/u.test(n) && (m = /(?:^|\s)um\s+(eine?|zwei|drei|vier|fünf|sechs|sieben|\d{1,2})\s+(nächte?|tage?|wochen?)(?!\p{L})/iu.exec(r)) && /(?:aktuell|bisher|derzeit|momentan|jetzt|noch|geht|läuft)\s.*bis/iu.test(r)) return n.replace(TAGE_DE, (_, t, mo, j) => de(berlinTagPlus(`${j}-${mo}-${t}`, zahl(m[1]) * (/^woche/iu.test(m[2]) ? 7 : 1))));
-  if ((m = /^Lösch\s+die\s+Fahrt\s+von\s+(.+?)\s+(am\s+\S+)[.!]?$/u.exec(n)) && /(?:^|\s)(?:bei[m]?|aus)\s.*auto(?!\p{L})/iu.test(r)) { const k = r.toLowerCase(), l = leute.filter((p) => p !== m[1] && new RegExp(`(?:^|[^\\p{L}])${p.toLowerCase().split(/[\s-]/u)[0]}(?!\\p{L})`, "u").test(k)); if (l.length === 1) return `Nimm ${m[1]} ${m[2]} aus dem Auto von ${l[0]}`; }
+  if ((m = /^Lösch\s+die\s+Fahrt\s+von\s+(.+?)\s+(am\s+\S+)[.!]?$/u.exec(n)) && /(?:^|\s)(?:bei[m]?|aus)\s.*auto(?!\p{L})/iu.test(r)) { const k = r.toLowerCase(), l = leute.filter((p) => p !== m[1] && new RegExp(`(?:^|[^\\p{L}])${alsMuster(p.toLowerCase().split(/[\s-]/u)[0])}(?!\\p{L})`, "u").test(k)); if (l.length === 1) return `Nimm ${m[1]} ${m[2]} aus dem Auto von ${l[0]}`; }
   if (/^Leg\s+einen\s+Werkstatt-Termin\s+an\s[^:]*$/u.test(n)) { const x = r.replace(/\d{1,2}\.\d{1,2}\.(?:\d{4})?/gu, " # "), e = /(?:^|\s)um\s+(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?(?!\d)|(?:^|[\s,])(\d{1,2})[:.](\d{2})\s*uhr/iu.exec(x), was = /(ölwechsel|reifenwechsel|winterreifen|sommerreifen|bremsen?|inspektion|hauptuntersuchung|ölstand|batterie|auspuff|kupplung|klimaanlage|scheibe|getriebe|zahnriemen|licht)(?!\p{L})/iu.exec(r); let y = n.replace(/!$|([^\d])\.$/u, "$1"); if (e && !/\sum\s+\d/u.test(y)) y += ` um ${e[1] || e[3]}:${e[2] || e[4] || "00"} Uhr`; if (was && !y.toLowerCase().includes(was[1].toLowerCase())) y += `: ${gross(was[1])}`; return y; }
   return n;
 }
