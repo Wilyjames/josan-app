@@ -202,3 +202,8 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 184. 25.12. Boutons de « Heute » sans réseau, app fermée, rouverte, puis réseau : 11 Schichten, PSA, Fahrt, Zeiten, Material, Krankenschein, LN et Tankbeleg arrivent une fois chacun, à 360 et 390.
 185. 25.12. Ouverture sur un téléphone lent simulé (processeur ×4, 150 ms, 1,5 Mo/s) : la Schicht du jour à 1,3 s au lieu de 3,1 à 3,5 s (clé perf:ma_start_karte_1225) ; l'app entière reste à environ 3,5 s.
 186. 25.12. Première carte de Wily (app du Mitarbeiter) : elle choisissait ses mots selon la phrase de la personne, pas selon la clé ; mêmes mots clairs partout maintenant. ded488b2e9b26e04a65599dade15cb31e6fe3402
+187. 25.12. Schicht du jour dans la première image de l'app : 1,7 s au lieu de 3,6 s sur un téléphone lent simulé (clé perf:ma_erstes_bild_1225). 7e005b16dc7
+188. 25.12. Plan s'ouvre sur le jour d'aujourd'hui, pas sur lundi. 7e005b16dc7
+189. 25.12. Téléphone premium : badges au coin, « Bei dir », Lage et « Mein digitaler Zwilling » avec la chose à gauche et son bouton à droite ; 360, 390, 412, grande police, clair et sombre. c227e13ec9c
+190. 25.12. App du Mitarbeiter comparée au 02.11. et au 17.12. : « Anträge » de nouveau un onglet dans Team et une ligne du menu, « Deine Lage » ouverte dans Heute, « Meine Angaben » dans le Profil, noms d'avant dans la Zeiterfassung du Sakra. c227e13ec9c
+191. 25.12. PSA et Material-Übergabe faits hors réseau, app fermée, rouverte, puis réseau : les deux arrivent une seule fois en 4 s, 390.
