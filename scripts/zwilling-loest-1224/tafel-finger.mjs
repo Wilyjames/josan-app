@@ -10,10 +10,10 @@ for (const breite of arg("breite", "1440,390").split(",").map(Number)) {
   for (let i = 0; i < 90 && !(await js(() => !REST.wird && !!document.querySelector("#tafelR .smart [data-do^=smartZu]"))); i++) await warte(1000); await warte(4000);
   const W = "#tafelR .smart [data-do^=smartZu]", ort = () => f.cadre().locator(W).first().boundingBox(), zu = () => js(() => !!document.querySelector("#tafelR .smart.zu"));
   for (let m = 1; m <= 3; m++) {
-    const vor = await zu(), b = await ort(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await js(() => { window.__k = document.querySelector("#tafelR .smart"); tafelR(); });
+    const vor = await zu(), b = await ort(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await js(() => { window.__k = document.querySelector("#tafelR .smart"); KURZ.neu(); });
     const steht = await js(() => window.__k.isConnected); await p.mouse.up(); await warte(400); const nach = await zu(), neu = await js(() => !window.__k.isConnected); ja(`${breite} ${m}: der Knopf bleibt unter dem Finger, der Druck zählt, danach ist die Tafel neu`, steht && nach !== vor && neu, JSON.stringify({ steht, vor, nach, neu }));
   }
   /* Finger bleibt liegen: nach 0,7 s zeichnet sie trotzdem */
-  const b = await ort(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await js(() => { window.__k = document.querySelector("#tafelR .smart"); tafelR(); }); await warte(1000); ja(`${breite}: ein liegender Finger hält sie nicht auf`, await js(() => !window.__k.isConnected)); await p.mouse.up(); await s.zu?.();
+  const b = await ort(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await js(() => { window.__k = document.querySelector("#tafelR .smart"); KURZ.neu(); }); await warte(1000); ja(`${breite}: ein liegender Finger hält sie nicht auf`, await js(() => !window.__k.isConnected)); await p.mouse.up(); await s.zu?.();
 }
 await bank.zu?.(); console.log(rot ? "ROT: " + rot : "GRÜN"); process.exit(rot ? 1 : 0);
