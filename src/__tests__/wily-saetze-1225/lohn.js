@@ -450,4 +450,10 @@ export default [
   ["teamleiter", "wer hot heit no koine stunda eidraga? schreib dene glei", "g:ist"],
   ["teamleiter", "heute bei allen in Bahnhof Muster sechs bis vierzehn uhr dreißig eintragen, halbe stunde pause", "g:aufgabe"],
   ["lohn", "Schreib Max, dass der Vorschuss da ist", "nachricht-senden"],
+  ["lohn", "Max' Vorschuss-Genehmigung zurück", "g:antrag_wieder_pruefen"],
+  ["lohn", "die genehmigung vom vorschuss vom max war falsch, zurück", "g:antrag_wieder_pruefen"],
+  ["lohn", "Nimm die Entscheidung zum Vorschuss von Max Muster zurück: Fehler", "g:antrag_wieder_pruefen"],
+  ["lohn", "den lohn von max nochmal aufmachen, dann raus damit", "g:lohn-freigabe-weg"],
+  ["lohn", "Oktoberlohn auf, muss was korrigieren", "g:lohn-monat-auf"],
+  ["lohn", "bürostunden max gestern nur bis 15 uhr, war früher weg", "g:bs_anders"],
 ];
