@@ -14,7 +14,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import Herkunft from "../../smart/components/Herkunft.jsx";
 import { mitTelefon } from "../telefonLink.jsx";
 import { zustaendigZeile } from "../zustaendig.js";
-import { alsText, angenommen, aufgezaehlt, betrag, geordnet, nurGeld, spaltenVon, titelVon, verteilen, zeilenVon } from "./zeilen.js";
+import { alsText, angenommen, aufgezaehlt, betrag, geordnet, nurGeld, rechtsVon, spaltenVon, titelVon, verteilen, zeilenVon } from "./zeilen.js";
 import "./ruhig.css";
 
 const PFAD = Object.freeze({
@@ -60,7 +60,7 @@ function Zeilen({ b, onTun, inZeile, G }) {
   return (
     <section className="jr-block" data-anker="assistent.block" data-block={b.id}>
       {titelVon(b) ? <h4 className="jr-titel">{tt(b.titel)}{b.zahl ? <span>{b.zahl}</span> : null}</h4> : null}
-      <ul className={"jr-liste" + (nurNamen ? " namen" : "") + (geld ? " geld" : "")} data-spalten={n} data-ende={alle.some((z) => !z.kurz && (z.pille || z.tun || inZeile.has(z.name))) ? "" : undefined}>
+      <ul className={"jr-liste" + (nurNamen ? " namen" : "") + (geld ? " geld" : rechtsVon(alle, n) ? " rechts" : "")} data-spalten={n} data-ende={alle.some((z) => !z.kurz && (z.pille || z.tun || inZeile.has(z.name))) ? "" : undefined}>
         {zeigt.map((z, i) => <Fragment key={i}>{z.gruppe && z.gruppe !== (zeigt[i - 1] || {}).gruppe ? <li className="jr-tag">{z.gruppe}</li> : null}<Zeile z={z} n={n} geld={geld} onTun={onTun} gesten={inZeile.get(z.name)} G={G} /></Fragment>)}
       </ul>
       {rest > 0 || offen ? <button type="button" className="jr-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>{offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}</button> : null}

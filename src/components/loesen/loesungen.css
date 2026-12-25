@@ -49,3 +49,11 @@
 /* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
 .loes[data-einzeln] .loes-wirkung { margin: 0; }
 .loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { border-color: transparent; background: none; }
+/* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
+.loes.fertig .loes-stand { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
+.loes.fertig .loes-stand[data-beweis="geprueft"] { font-weight: 600; color: var(--st-ok); }
+.loes.fertig > .loes-schritte { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+.loes-schritte > li { display: inline-flex; align-items: center; gap: 6px; }
+.loes-schritte > li::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinte) 40%, transparent); }
+.loes-schritte > li[data-da="ja"] { color: var(--tinte); }
+.loes-schritte > li[data-da="ja"]::before { border-color: var(--st-ok); background: var(--st-ok); }

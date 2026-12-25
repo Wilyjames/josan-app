@@ -69,3 +69,8 @@ export function alsText(g) {
   if (g.hinweise.length) l.push("", ...g.hinweise.map((s) => txt(s.text))); if (g.rueckfrage) l.push("", txt(g.rueckfrage.text));
   return l.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+
+/** Endet jede Zeile kurz (eine Uhrzeit, ein Datum, eine Zahl) ? Dann steht die letzte Spalte am rechten Rand, untereinander. */
+export function rechtsVon(alle, n) {
+  const l = alle.filter((z) => z.name && !z.kurz); return l.length > 1 && l.every((z) => { const t = n > 1 ? z.teile[z.teile.length - 1] : z.teile.join(z.trenner); return !t || (t.length <= 24 && /\d/u.test(t)); });
+}

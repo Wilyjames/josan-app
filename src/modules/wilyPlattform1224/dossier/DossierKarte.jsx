@@ -41,7 +41,7 @@ export default function DossierKarte({ onDa = null, onZu = null, haus = HAUS }) 
   const d = useDossier(haus), [hier, setHier] = useState(false), da = !!d; useEffect(() => { if (onDa) onDa(da); return () => { if (onDa) onDa(false); }; }, [da, onDa]);
   if (!d) return null;
   const wahl = (w) => { setHier(false); haus.merken(dossierWahl(d, w), haus.wer()); }, loesen = dossierLoesen(d), beweis = beweisZeile(d), gedrueckt = schonGedrueckt(d), frist = beweis ? "" : fristSatz(d.frist), liegt = liegtSatz(d);
-  const nach = (r) => { setHier(!r.zurueckgenommen); if (r.getan.length && !r.zurueckgenommen) haus.merken(dossierNachDruck(d, r), haus.wer()); else if (r.zurueckgenommen) haus.merken({ ...d, beweis: d.beweis.filter((b) => !r.getan.includes(b.ding)) }, haus.wer()); };
+  const nach = (r) => { setHier(!r.zurueckgenommen); const ohne = (ids) => haus.merken({ ...d, beweis: d.beweis.filter((b) => !ids.includes(b.ding)) }, haus.wer()); if (r.wiederOffen) ohne((r.nicht || []).map(([id]) => id)); else if (r.getan.length && !r.zurueckgenommen) haus.merken(dossierNachDruck(d, r), haus.wer()); else if (r.zurueckgenommen) ohne(r.getan); };
   const knopfDa = loesen && (!gedrueckt || hier);   // gerade hier gedrückt : Loesungen zeigt sein Ergebnis und « Rückgängig » ; anderswo oder früher gedrückt : nur der Beweis
   return (
     <section className="wpl-lade-karte wpl-dos" aria-label={d.titel} data-anker="wily.lade.dossier" data-modus={d.modus}>
