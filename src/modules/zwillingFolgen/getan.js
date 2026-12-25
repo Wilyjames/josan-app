@@ -6,4 +6,8 @@ export const getanVon = (id) => GETAN.get(id);
 /** Toutes les réponses d'une sorte, la plus neuve d'abord. → [[id, x]] */
 export const getanArt = (art) => [...GETAN].filter(([, x]) => x.art === art).reverse();
 export const beiGetan = (f) => { HOERER.add(f); return () => { HOERER.delete(f); }; };
+/** La ligne d'où l'appui est parti est encore à l'écran : elle porte la réponse elle-même, le bandeau (GetanBand.jsx) se tait. → la fonction qui la rend. */
+const HIER = new Map(), zaehl = (id, n) => { HIER.set(id, (HIER.get(id) || 0) + n); for (const f of HOERER) f(); };
+export const beanspruchen = (id) => { zaehl(id, 1); return () => zaehl(id, -1); };
+export const fuerBand = () => getanArt("band").filter(([id]) => !(HIER.get(id) > 0));
 export const _getanVergessen = () => { GETAN.clear(); };

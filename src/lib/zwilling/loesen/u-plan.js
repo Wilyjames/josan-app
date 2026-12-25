@@ -33,7 +33,7 @@ const offene = (dinge) => { const l = L(dinge).map((d) => (WISSEN.get(kennung(d)
 /** « 6 Personen » : wenn die Seite sagt, wer dahintersteht ; sonst zählen die Schichten. */
 const leute = (dinge) => personenZahl(dinge) || (L(dinge).length && L(dinge).every((d) => (planDing(d) || {}).maId) ? L(dinge).length : 0);
 
-const ZUSAGE = { ursache: "zusage", wissen: PLAN_LOESEN.WISSEN }, PLAN = { ursache: "plan", recht: ["plan"], passt: beides }, ZEIT = { ursache: "uhrzeit", recht: ["plan"], passt: schicht }, SAKRA = { ursache: "sakra", recht: ["plan"], passt: schicht };
+const ZUSAGE = { ursache: "zusage", wissen: PLAN_LOESEN.WISSEN }, PLAN = { ursache: "plan", recht: ["plan"], passt: beides }, ZEIT = { ursache: "uhrzeit", recht: ["plan"], passt: (d) => schicht(d) || /^baustelle:./u.test(kennung(d)) }, SAKRA = { ursache: "sakra", recht: ["plan"], passt: schicht };
 
 export const LOESUNGEN = Object.freeze([
   // --- Zusage fehlt

@@ -10,8 +10,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
-import { FolgenZeile, rechteJetzt, geldVon } from "./FolgenVorGeste.jsx";
-import { merken } from "./getan.js"; import { loestAllesAn } from "./schalter.js";
+import { FolgenZeile, rechteJetzt, geldVon, wegWort, Getan } from "./FolgenVorGeste.jsx";
+import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun } from "./direkt.js";
 import { ohneAbwesenheitSchritt, tagDerSchicht, nachGeste, gesteStelle } from "./kette.js";
 import { tageKurz } from "../../lib/tageKurz1224.js"; import { zweiOrteKommend, zweiOrteGruppen, zweiOrteTage } from "../../lib/planung/zweiOrte1224.js"; import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 
@@ -40,12 +40,15 @@ export default function FolgenKopie({ stand, zellen, rechnen = null, rechte = nu
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]), [auf, setAuf] = useState(false);
   const { e, plan } = useNachher(stand, async (geld) => (rechnen || (await import("./rechnen.js")).kopieRechnen)({ woche: String(stand.tag), alt: stand.altWoche, neu: stand.neuWoche, zellen }, { geld }), R);
   const g = useMemo(() => { try { return plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null; } catch { return null; } }, [e, plan]);
+  const g1 = useMemo(() => (g ? ohneAbwesenheitSchritt(g) : null), [g]), id = `kopie:${stand.id || stand.tag}`, weg = useWeg(e, g1, R.nehmen && !uebergeben), getan = useGetan(id);
+  if (getan) return <Getan id={id} x={getan} geste="tag_kopiert" />;
   if (!e || e.sicht.art !== "folgen") return null;
   const nehmen = async () => {
+    if (weg) { await direktTun({ id, weg }); return; }
     try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Kopierter Tag")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
     catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile sicht={e.sicht} plan={plan} geste="tag_kopiert" auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} />;
+  return <FolgenZeile sicht={e.sicht} plan={plan} geste="tag_kopiert" auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} {...wegWort(weg)} />;
 }
 
 /** « Übernehmen » d'un Tausch : l'échange n'est pas au plan, la place porte encore la personne qui veut la rendre. La solution y entre donc À SA PLACE (`faelltAus`), sans passer par le collègue
@@ -77,12 +80,15 @@ function EinKonflikt({ g, week, rechnen, rechte, uebergeben, toast }) {
   const { e, plan } = useNachher(k, async (geld) => (rechnen || (await import("./rechnen.js")).zweiOrteRechnen)(g, { geld }), R);
   const z = useMemo(() => { try { return e && plan ? zweiOrteGeste(e, plan, g, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan, g]);
   const fall = `${g.name}, ${zweiOrteTage(g, tt)}: ${g.a.baustelle} ${g.a.zeit} ${tt("und")} ${g.b.baustelle} ${g.b.zeit}`;
+  const weg = useWeg(e, z ? z.g : null, R.nehmen && !uebergeben), id = `zwei:${g.id}`, getan = useGetan(id);
+  if (getan) return <Getan id={id} x={getan} geste="zwei_orte" />;
   if (!e) return e === undefined ? <FolgenZeile sicht={{ art: "rechnet" }} geste="zwei_orte" /> : null;
   const nehmen = async () => {
+    if (weg) { await direktTun({ id, weg }); return; }
     try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)(z.g))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
     catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile sicht={e.sicht} plan={plan} zwei={z ? z.saetze : null} geste="zwei_orte" fall={fall} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && z ? nehmen : null} />;
+  return <FolgenZeile sicht={e.sicht} plan={plan} zwei={z ? [...z.saetze, ...(weg ? weg.folgen.map((x) => `${x}.`) : [])] : null} geste="zwei_orte" fall={fall} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && z ? nehmen : null} {...wegWort(weg, { ohneFolgen: true })} />;
 }
 /** La solution touche une DEUXIÈME Schicht : le collègue peut prendre la place, mais il en perd une autre (repos trop court …), et c'est elle que la solution remplit. Il faut donc les deux : l'échange, puis
  *  l'Ersatz dans la Schicht du collègue. → { g, saetze: [les deux changements, en clair] } | null (un seul changement, ou une Schicht que le collègue ne tient pas : ça se lit, sans bouton). */
@@ -125,10 +131,7 @@ export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = nul
   const g = useMemo(() => { try { return e && plan ? tauschGeste(e, plan, a, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zwei = useMemo(() => { try { return e && plan && !g ? tauschBeide(e, plan, a, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan, g]);   // eslint-disable-line react-hooks/exhaustive-deps
   // « Der Zwilling löst » : le chemin (lit, voiture) est prêt avant l'appui, et il est dit ; sans lui, la feuille d'hier
-  const direkt = loestAllesAn() && !uebergeben && R.nehmen, [weg, setWeg] = useState(null), dran = g || (zwei && zwei.g), laeuft = useRef(false);
-  useEffect(() => { if (!direkt || !dran) return undefined; let lebt = true; setWeg(null);
-    import("./tauschLoesen.js").then((T) => T.tauschWeg(e, dran, zwei ? platzVon(a, e) : null)).then((w) => { if (lebt) setWeg(w); }, (x) => { console.warn("[tausch] Weg nicht gerechnet", x); });
-    return () => { lebt = false; }; }, [dran]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const weg = useWeg(e, g || (zwei && zwei.g) || null, R.nehmen && !uebergeben, zwei ? platzVon(a, e) : null), direkt = !!weg, laeuft = useRef(false);
   const jetztTun = async (getauscht) => { merken(a.id, { art: "tausch", text: tt("Der Ersatz wird eingesetzt …") });
     try { merken(a.id, await (await import("./tauschLoesen.js")).tauschTun({ antrag: a, weg, getauscht })); } catch (x) { merken(a.id, { art: "tausch", text: `${getauscht ? `${tt("Der Tausch steht im Plan, der Ersatz nicht")}: ` : ""}${(x && x.message) || x}` }); } return true; };
   if (e === undefined) return <FolgenZeile sicht={{ art: "rechnet" }} geste="tausch" mehr={mehr} />;
@@ -142,7 +145,7 @@ export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = nul
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben, PL = await import("../../data/repositories/planung.js"), ort = window.location.pathname; let gesehen = 0;
       st.knopf.click();
-      const r = await nachGeste({ takt: 1200, bleibt: () => window.location.pathname === ort, dann: () => (direkt && weg ? jetztTun(zwei.saetze[0]) : f(zwei.g)), istDa: async () => {
+      const r = await nachGeste({ takt: 1200, bleibt: () => window.location.pathname === ort, dann: () => (weg ? jetztTun(zwei.saetze[0]) : f(zwei.g)), istDa: async () => {
         if (tauschSteht([await PL.planungRepository.readWeek(ref.weekTag, { basis: false })], ref, e.ziel.name)) return true;   // relu là où l'app l'écrit
         // l'Autopilot inscrit l'échange accordé tout seul ; sans lui, « Tausch jetzt im Plan eintragen » attend sur la carte : appuyé une fois, après quelques passages
         const k = [...document.querySelectorAll('[data-geste="antrag-tausch-eintragen"]')].find((x) => x.dataset.id === String(a.id) && !x.disabled);
@@ -152,13 +155,13 @@ export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = nul
       if (r.art === "offen" && !r.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  if (zwei) return <FolgenZeile sicht={e.sicht} plan={plan} zwei={[...zwei.saetze, ...(direkt && weg ? weg.folgen.map((x) => `${x}.`) : [])]} geste="tausch" fall="Wenn genehmigt" hinweis={hinweis} auf={auf} onAuf={() => setAuf(!auf)} nehmenText="Genehmigen und Ersatz übernehmen" onNehmen={R.nehmen ? beide : null} />;
+  if (zwei) return <FolgenZeile sicht={e.sicht} plan={plan} zwei={[...zwei.saetze, ...(weg ? weg.folgen.map((x) => `${x}.`) : [])]} geste="tausch" fall="Wenn genehmigt" hinweis={hinweis} auf={auf} onAuf={() => setAuf(!auf)} nehmenText="Genehmigen und Ersatz übernehmen" onNehmen={R.nehmen ? beide : null} />;
   const nehmen = async () => {
-    if (direkt && weg) { if (laeuft.current) return; laeuft.current = true; try { await jetztTun(""); } finally { laeuft.current = false; } return; }
+    if (weg) { if (laeuft.current) return; laeuft.current = true; try { await jetztTun(""); } finally { laeuft.current = false; } return; }
     try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)(g))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
     catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  const mitWeg = plan && R.nehmen && g ? { ...plan, klaeren: [...plan.klaeren, ...(direkt && weg ? weg.folgen.map((text) => ({ text })) : []), { text: `${direkt && weg ? "Der Knopf" : "„Übernehmen“"} trägt den Ersatz direkt für ${a.name} ein. Der Antrag bleibt offen: danach steht hier „Antrag ablehnen, Ersatz ist gefunden“.` }] } : plan;
+  const mitWeg = plan && R.nehmen && g ? { ...plan, klaeren: [...plan.klaeren, ...(weg ? weg.folgen.map((text) => ({ text })) : []), { text: `${weg ? "Der Knopf" : "„Übernehmen“"} trägt den Ersatz direkt für ${a.name} ein. Der Antrag bleibt offen: danach steht hier „Antrag ablehnen, Ersatz ist gefunden“.` }] } : plan;
   // une seule voix : dès que cette ligne parle, l'aperçu d'hier se retire (il reste quand rien n'est lu)
-  return <FolgenZeile sicht={e.sicht} plan={mitWeg} geste="tausch" fall={e.gesperrt ? "" : "Wenn genehmigt"} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} {...(direkt && weg ? { nehmenText: `${weg.namen.length === 1 ? weg.namen[0] : `${weg.namen.length} ${tt("Personen")}`} ${tt("einsetzen")}` } : {})} />;
+  return <FolgenZeile sicht={e.sicht} plan={mitWeg} geste="tausch" fall={e.gesperrt ? "" : "Wenn genehmigt"} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} {...wegWort(weg, { ohneFolgen: true })} />;
 }

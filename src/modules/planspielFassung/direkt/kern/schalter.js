@@ -2,7 +2,7 @@
 // allumée dans l'app (lit, matériel, places comptés deux fois …) serait éteinte dans la page, et les deux donneraient un autre plan pour la même semaine.
 // Le Bauer « kern » en transporte les valeurs dans Z_kern.welt.schalter ; lesen-seite.js les pose. Le banc kern-seite.test.js relit les fichiers bâtis : une clé oubliée = rouge.
 export const KERN_SCHALTER = Object.freeze([
-  'fix:klartext_1223',
+  'fix:klartext_1223', 'ma:klare_worte_1225',
   'concept:v2_befund_l2_1218', 'concept:v2_ereignisse_r10_1218', 'concept:v2_identitaet_1222', 'concept:v2_perf_1219', 'concept:v2_personal_1216', 'concept:v2_wochen_ordnung_1219',
   'css:v2_titel_normal_1222', 'css:v2_titel_normal_ma_1222', 'css:v2_ueberschriften_1222',
   'fix:bestand_ungelesen_1219', 'fix:dates_berlin_cache_1220', 'fix:datum_jjjj_1222', 'fix:n91_euro_texte_1220', 'fix:profilziel_wirkt_1223', 'fix:v2_bett_doppelabzug_1222', 'fix:v2_fahrzeug_kette_1223', 'fix:v2_fahrzeug_plaetze_1222', 'fix:v2_fermeture_1219',
@@ -13,7 +13,6 @@ export const KERN_SCHALTER = Object.freeze([
   'unterkunft:miete_anteilig', 'verwaltung:av02_bestandsschutz_erneuerung', 'verwaltung:pruefung_nach_aenderung',
   'perf:start_lesen_1223', 'perf:start_nach_laden', 'perf:profil_merken_5min', 'perf:akte_nur_mit_recht',
   'fix:fahrzeug_ohne_tuev_datum_1224',   // Zug 39: ein Fahrzeug ohne TÜV-Datum wird nicht vorgeschlagen; ohne den Schalter hier schlüge die Stadt es weiter vor
-  'ma:klare_worte_1225',   // MA-TELEFON : les mêmes mots dans la ville et dans l'app
 ])
 // Une règle qui vaut toujours dans la page, même quand l'app ne l'a pas encore allumée : un véhicule sert un engagement par instant.
 export const KERN_IMMER = Object.freeze({ 'fix:v2_fahrzeug_kette_1223': 'an' })
