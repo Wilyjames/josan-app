@@ -54,7 +54,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
   return (<>
     {vorbereitet.length > 0 && <section className="sec" data-anker="ln-projekte-vorbereitet">
       <div className="sec-h"><span className="sec-n">LN</span><span className="sec-t">{tt("VORBEREITETE LEISTUNGSNACHWEISE DER PROJEKTE")} ({vorbereitet.length})</span></div>
-      <div className="sec-b"><div className="kf-liste">
+      <div className="sec-b ganz-buero"><div className="kf-liste ganz-buero">
         {vorbereitet.map((d) => (
           <div key={d.id} className="kf-item" data-anker="ln-projekt-vorbereitet" data-dokument={d.id}>
             <div className="kf-item-h"><b className="kf-item-t">{d.baustelle}</b>{d.kunde && <span className="kf-chip grau">{d.kunde}</span>}
@@ -75,7 +75,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
     <section className="sec" data-anker="ln-pflicht-liste">
       <div className="sec-h"><span className="sec-n">!</span>
         <span className="sec-t">{tt("PFLICHTANGABEN NACHTRAGEN")} ({gelesen ? gesamt : "…"})</span></div>
-      <div className="sec-b">
+      <div className="sec-b ganz-buero">
         <div className="hint">{tt("Dokumente, die „zu ergänzen“ sind, weil eine Pflichtangabe fehlt. Jede Zeile nennt, was fehlt und wo es geschlossen wird. Nummern (Leistungsnachweis-Nr., Projekt-Nr., SAP) sind Hinweise und halten nichts auf.")}</div>
         {!gelesen && <div className="hint" data-anker="ln-pflicht-liste-laedt">{tt("Die Dokumente werden gelesen …")}</div>}
         {gelesen && !gesamt && <div className="hint" data-anker="ln-pflicht-liste-leer">{tt("Keine offene Pflichtangabe.")}</div>}
@@ -109,7 +109,7 @@ export default function PflichtListe({ dokumente = undefined, onZuStammdaten = u
             <div style={LEISE}>{tt("Ein bestätigter LNW-Typ gilt für alle Leistungsnachweise dieses Kunden: sie folgen beim nächsten Durchgang des Wochenplans.")}</div>
           </div>
         )}
-        <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
+        <div className="kf-liste ganz-buero" style={{ marginTop: "var(--sp-2)" }}>
           {L.gruppen.map((g) => (
             <div key={g.kasten} className="kf-item" data-anker="ln-pflicht-kasten" data-kasten={g.kasten}>
               <div className="kf-item-h"><b className="kf-item-t">{g.kasten}</b>{g.kunde && <span className="kf-chip grau">{g.kunde}</span>}
