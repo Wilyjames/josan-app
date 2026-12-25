@@ -19,7 +19,7 @@ const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName
 const fahrten = (x, tag) => { const fg = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag); return [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag && !fg.some((g) => dieselbe(f, g))), ...fg]; };
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 /** Was an dieser Fahrt nicht stimmt, mit derselben Regel wie die Karte im Schirm (fgAktualitaet) : der Plan des Tages und das Fahrzeug. Ohne gelesenen Plan kein Wort dazu. */
-function probleme(x, f) {
+export function probleme(x, f) {
   const g = f.fgId && x.q.fahrtListe.gemeinschaften.find((e) => e && e.id === f.fgId), plan = g ? planEintraegeAm(x.weeks, g.datum) : null; if (!g || !plan || !plan.length || g.datum < x.heute) return [];
   return einmal(fgAktualitaet(g, { eintraege: plan, fahrzeuge: x.q.fuhrpark ? liste(x.q.fuhrpark.fahrzeuge) : [], sperreFn: fahrzeugNutzungssperre }).map((p) => txt(p.text).split(" — ")[0]));
 }

@@ -1,6 +1,6 @@
 // WILY · DIE ANTWORT ZUERST (A5, 25.12.2026) : sechzig Fragen im Büro, gegen den Schirm gelesen. Was falsch oder umständlich war, steht hier. Erfundene Welt (welt.js).
 import { beforeAll, afterAll, describe, it, expect } from "vitest";
-import { frageStellen } from "../../../faktenraum.js"; import { formulieren } from "../../../formulierung.js"; import { eigeneFrage } from "../../../freieSaetze1225.js"; import { fragenTuerLaden } from "../tuer.js"; import { _readFromFuerBank } from "../../../../../data/backendFlag.js"; import { welt } from "./welt.js";
+import { frageStellen } from "../../../faktenraum.js"; import { formulieren } from "../../../formulierung.js"; import { eigeneFrage } from "../../../freieSaetze1225.js"; import { fragenTuerLaden } from "../tuer.js"; import { _readFromFuerBank } from "../../../../../data/backendFlag.js"; import { welt } from "./welt.js"; import { hausEinsetzen } from "../../../gesprochenHausFahrt1224.js"; import { istAenderungsauftrag } from "../../../auftragOffen1224.js"; import { hausFahrtOrdre } from "../../../../../modules/assistent/hausFahrtOrdre1224.js";
 beforeAll(async () => { _readFromFuerBank({ "josan:zwilling_eins_1223": "an", "josan:wissen_voll_1213": "an", "josan:wochentag_1121": "an" }); await fragenTuerLaden(); }); afterAll(() => _readFromFuerBank(null));
 const frag = (q, drole) => frageStellen(eigeneFrage(q, null, drole) || q, { drole, person: { name: "Muster Büro" } }, welt()), kopf = (q, d) => frag(q, d).antwort.kopf;
 describe("Antworten im Büro", () => {
@@ -14,4 +14,17 @@ describe("Antworten im Büro", () => {
     const f = folge("wer ist morgen frei"); expect(f[0]).toBe("frei"); expect(f).toContain("eingeplant"); const a = folge("Wer arbeitet morgen und wer nicht?"); if (a.length) expect(a[0]).toBe("eingeplant");
   });
   it("ein Haus ohne Schlüssel wird beim Namen genannt", () => expect(kopf("Wer hat den Schlüssel von Haus Muster?", "unterkunft")).toBe("Für Haus Muster ist kein Schlüssel eingetragen."));
+  it("« welches haus » meint nie das eine Haus, das so heißt ; « im haus » schon", () => {
+    const H = ["Haus Übungsblick", "Pension Probe"]; expect(hausEinsetzen("welches haus läuft bald aus", H)).toBe("welches haus läuft bald aus"); expect(hausEinsetzen("wer ist im haus", H)).toBe("wer ist im Haus Übungsblick");
+  });
+  it("« fährt … heute », « schläft … » sind Fragen, « fahr … » nicht", () => { for (const q of ["fährt max muster morgen", "schläft ben heute im haus", "arbeitet ben morgen"]) expect(istAenderungsauftrag(q), q).toBe(false); });
+  it("« in Ordnung » heißt mehr als bestätigt", () => {
+    expect(kopf("welche fahrt ist nicht in ordnung", "fahrgemeinschaft")).toBe("In den nächsten 7 Tagen: 1 von 1 Fahrt hat ein Problem."); expect(kopf("haben alle die fahrten bestätigt", "fahrgemeinschaft")).toContain("Ja, die Fahrt ist bestätigt");
+  });
+  it("Jahr, Monat und Sprit : die Zeit der Frage zählt", () => {
+    expect(kopf("was kosten alle häuser im jahr", "unterkunft")).toBe("Im Jahr kostet die Unterkunft 12.000,00 €, bei der Miete von heute."); expect(kopf("wie teuer war der sprit im dezember", "kraftstoff")).toBe("Dezember 2026: Getankt für 75,00 €, 3 Mal."); expect(kopf("was fehlt für dezember", "lohn")).toContain("halten den Abschluss auf");
+  });
+  it("wer eine Fahrt absagt, sagt sie nur für die genannte Person ab", () => {
+    const o = (q) => hausFahrtOrdre(q, { welt: welt(), kontext: { drole: "fahrgemeinschaft" } }); expect(o("fahrt max muster morgen absagen")).toBe("Lösch die Fahrt von Max Muster morgen"); expect(o("die fahrt fällt morgen aus")).toBe("Lösch die Fahrt morgen");
+  });
 });

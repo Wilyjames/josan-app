@@ -46,6 +46,7 @@ export const HAUS_ZEILEN = [
   ["fz-f9", [AUTO, "wie weit|wie ?viele? kilometer|kilometer", "gefahren|tankung|getankt"], "nachtragen|trag|eintragen", { nur: ["kraftstoff", "fuhrpark"], frage: true }],
   ["fuel-f5", ["kilometerstand|kilometer|km stand", "fehlt|fehlen|ohne|kein\\w*", `tankungen|${BELEG}|tankanfragen`], `${P}|bei welchen belegen`, { nur: NUR_KF, frage: true, rest: "#ohnekm" }],
   ["fuel-f20", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", MONAT], `${P}|${AUTO}|${ORT}|wer|jahr|ausgegeben`, { nur: NUR_KF, frage: true, rest: "vergleich" }],
+  ["fuel-f20", ["wie teuer|wie hoch", "sprit|kraftstoff|tanken|tankkosten|diesel", `war|waren|gekostet|${MONAT}`, MONAT], `${P}|${AUTO}|${ORT}|liter|tankstelle`, { nur: KF, frage: true, vorn: "wie viel haben wir getankt" }],
   ["fuel-f20", [`monat|${MONAT}`, "teurer|billiger|hoher|weniger", "als", "raus|kostet|kommt|war|ist"], `${P}|${AUTO}|${ORT}|wer|jahr`, { nur: NUR_KF, frage: true, vorn: "Sprit", rest: "vergleich" }],
   ["wi-f3", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", "jahr|monat|letztes|voriges|letzten"], `${P}|${AUTO}|${ORT}|wer`, { nur: ["chefin", "master"], frage: true }],
   // ---- Lohn ----
@@ -54,6 +55,7 @@ export const HAUS_ZEILEN = [
   ["plan-f9", ["wer|welche mitarbeiter|welche leute", "nachtschicht|nachts", TAG], "stunden", { nur: NUR_LO, frage: true }],
   ["pers-f19", ["krankheitstage|krankentage|krankheitstagen", `${MONAT}|quartal`], `${P}|wie ?viele?|wieviele?`, { nur: NUR_LO, frage: true }],
   ["lohn-f11", ["fehlt|fehlen", "\\w*abrechnung\\w*", "stundennachweise?|stundenzettel"], P, { nur: NUR_LO, frage: true }],
+  ["lohn-f2", ["was fehlt|was ist noch offen|was fehlt noch", MONAT], `${P}|beleg\\w*|datev|urlaub`, { nur: NUR_LO, frage: true }],
   ["lohn-f2", ["fehlt|fehlen|offen", "\\w*abrechnung|\\w*lohnlauf|monatsabschluss"], `${P}|welche\\w*|tank\\w*|beleg\\w*|stundennachweise?|stundenzettel|spesen|wem|wer`, { nur: NUR_LO, frage: true }],
   ["lohn-f16", ["abrechnungen|lohnabrechnungen|lohne", "entwurf|nicht freigegeben|unfertig|noch offen"], P, { nur: NUR_LO, frage: true }],
   ["lohn-f16", [P, "geld|lohn|gehalt|abrechnung", "freigegeben", "wurde|ist|hat|ob"], "schick|gib|nimm|zahl|vorschuss", { nur: NUR_LO, frage: true }],

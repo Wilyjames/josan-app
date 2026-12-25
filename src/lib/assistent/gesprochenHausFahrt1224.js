@@ -12,7 +12,7 @@ const HAUS = /\b(?:haus|hauser|hausern|pension|pensionen|hotels?|wohnung|wohnung
 /** « die Pension » → « die Pension Probe » : nur wenn genau ein Haus so heißt, und nur wenn sein Name nicht schon dasteht. */
 export function hausEinsetzen(satz, haeuser = []) {
   const N = (haeuser || []).map(String).filter(Boolean), t = ` ${flachSatz(satz)} `; if (!N.length || N.some((n) => t.includes(` ${flachSatz(n)} `))) return satz;
-  for (const a of ART) { const l = N.filter((n) => flachSatz(n).split(" ").includes(a)); if (l.length !== 1) continue; const neu = satz.replace(new RegExp(`(^|[^\\p{L}-])(${a})(?![\\p{L}-])`, "iu"), (_, v) => `${v}${l[0]}`); if (neu !== satz) return neu; }
+  for (const a of ART) { const l = N.filter((n) => flachSatz(n).split(" ").includes(a)); if (l.length !== 1) continue; const neu = satz.replace(new RegExp(`(^|[^\\p{L}-])(${a})(?![\\p{L}-])`, "iu"), (g, v, _w, i) => (/(?:^|\s)(?:welche[srnm]?|jede[srnm]?|kein|ein|alle|ganze[srnm]?|andere[srnm]?|neue[srnm]?|freie[srnm]?|was für (?:ein|eine))$/iu.test(satz.slice(0, i)) ? g : `${v}${l[0]}`)); if (neu !== satz) return neu; }
   return satz;
 }
 const r = (id, re, x = {}) => ({ id, re, ...x });
