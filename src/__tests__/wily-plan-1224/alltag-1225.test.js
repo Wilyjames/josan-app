@@ -1,0 +1,36 @@
+// A1 · 25.12.2026 — ce que Z0 a noté faux chez l'Einsatzleitung (wily-fehler/A-COTE-161 et 282, partie A1) : la phrase du bureau devient celle que le plan lit.
+// Aujourd'hui : jeudi 24.12.2026. Noms et lieux inventés.
+import { it, expect, vi } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { SD, FN, wochen, JETZT, kontext } from "./_welt.js";
+const KARTE = { "josan:zwilling_eins_1223": "an" };
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+const { teileOrdre } = await import("../../modules/assistent/korrektur1224.js"), { unterwegs } = await import("../../modules/assistent/unterwegs.js"), { planAlltag } = await import("../../modules/assistent/voll1224/planAlltag1225.js"), { planOrdre } = await import("../../modules/assistent/voll1224/planOrdres.js");
+const welt = () => ({ data: { weeks: wochen(), stammdaten: SD }, antraege: [], ctxFuer: () => ({ tuerKontext: { stammdaten: SD, maFunktionen: FN } }) });
+const sag = (q) => { schalterLeserSetzen(() => KARTE); const u = unterwegs(q, { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }); return u ? u.satz || null : null; };
+it.each([
+  ["hab keinen für oda am dienstag, hilf mir", "Such einen Ersatz für Oda Skizze am 29.12.2026"],
+  ["cleo ist donnerstag nicht dabei", "Nimm Cleo Musterfeld am 31.12.2026 aus dem Plan"],
+  ["bruno steht freitag nicht zur verfügung", "Bruno Probst-Probe kann am 25.12.2026 nicht"],
+  ["bruno kommt mittwoch, hat er mir am telefon gesagt", "Trag die Zusage von Bruno Probst-Probe am 30.12.2026 ein"],
+  ["der kunde zahlt in testdorf am mittwoch nur noch einen si", "In Testdorf BÜ reicht am 30.12.2026 1 SI"],
+  ["der kunde will für modellingen am dienstag einen sas", "In Modellingen Hbf brauchen wir am 29.12.2026 noch 1 SAS"],
+  ["auftraggeber will mittwoch niemanden in modellingen", "Sag die Schicht in Modellingen Hbf am 30.12.2026 ab, der Kunde braucht niemanden"],
+  ["modellingen dienstag ist gestorben", "Sag die Schicht in Modellingen Hbf am 29.12.2026 ab"],
+  ["arvid vertritt elif am dienstag", "Ersetze Elif Übungsberg am 29.12.2026 durch Arvid Brachfeld"],
+  ["nimm lieber kira als gesa am dienstag in testdorf", "Ersetze Gesa Muster am 29.12.2026 durch Kira Vorlage"],
+  ["falk hat verschlafen, schick den kira heute", "Ersetze Falk Fiktiv am 24.12.2026 durch Kira Vorlage"],
+  ["cleo fällt am montag weg, brauchen keinen ersatz", "Nimm Cleo Musterfeld am 28.12.2026 aus dem Plan"],
+  ["hör dich um wer am 1. januar arbeiten würde", "Frag alle, wer am 01.01.2027 arbeiten kann"],
+  ["hab ich nächste woche wen doppelt", "Wer hat nächste Woche zwei Schichten am selben Tag?"],
+  ["die schicht in modellingen vom dienstag auf freitag schieben", "Verschieb Modellingen Hbf vom 29.12.2026 auf den 01.01.2027"],
+  ["alba di und mi raus dafür kira", "Ersetze Alba Testmann am 29.12.2026 durch Kira Vorlage. Dann Ersetze Alba Testmann am 30.12.2026 durch Kira Vorlage"],
+  ["sag testdorf am freitag ab und schick die leute nach modellingen", "Versetze Joris Fernbach und Gesa Muster am 25.12.2026 nach Modellingen Hbf. Dann Sag die Schicht in Testdorf BÜ am 25.12.2026 ab"],
+  ["Hab ich fer Modellinge am Mittwoch genuch Leit odder net", "Welche Posten sind am 30.12.2026 in Modellingen Hbf offen?"],
+  ["Wieviel Stunne hot die Cleo die Woch schun uffm Buckel", "Wie viele Stunden hat Cleo Musterfeld diese Woche gearbeitet?"],
+  ["Frog die Cleo ob se am Sunndach kann", "Schick Cleo Musterfeld eine Nachricht: Kannst du am Sonntag?"],
+  ["Fahrgemeinschaft, de Enno nemmt ab Mondach de Linus un die Cleo mit", "Leg eine Fahrt am 28.12.2026 nach Musterstadt Gbf an, Fahrer Enno Sandmark, Mitfahrer Linus Tannreich und Cleo Musterfeld"],
+])("%s", (q, satz) => { expect(sag(q)).toBe(satz); });
+it("jeder Plan-Satz daraus ist einer, den der Plan liest", () => { schalterLeserSetzen(() => KARTE); for (const q of ["bruno steht freitag nicht zur verfügung", "der kunde zahlt in testdorf am mittwoch nur noch einen si", "auftraggeber will mittwoch niemanden in modellingen", "nimm lieber kira als gesa am dienstag in testdorf", "hör dich um wer am 1. januar arbeiten würde"]) expect(planOrdre(sag(q), welt()), q).toBe(true); });
+it("zwei Aufträge, die der Plan zusammen liest, werden vorher nicht geteilt", () => { vi.useFakeTimers({ now: JETZT, toFake: ["Date"] }); try { expect(teileOrdre("sag testdorf am freitag ab und schick die leute nach modellingen", () => true, welt())).toBe(null); expect(teileOrdre("sag testdorf am freitag ab und schick bruno die adresse", () => true, welt())).toHaveLength(2); } finally { vi.useRealTimers(); } });
+it("ein Wort zu viel, und der Satz bleibt : ein Toter, eine Rechnung, eine Nachricht, eine Frage", () => {
+  for (const q of ["in modellingen ist am dienstag jemand gestorben", "bruno ist am dienstag gestorben", "bruno dienstag ist gestorben", "der kunde will für testdorf am mittwoch nur noch eine rechnung", "bruno hat verschlafen, schick ihm eine nachricht", "falk hat verschlafen, schick den kira die adresse heute", "wer vertritt elif am dienstag", "cleo ist donnerstag nicht dabei, wenn der zug ausfällt", "der kunde will bruno am dienstag in testdorf sprechen", "bruno kommt mittwoch nicht, hat er gesagt", "arvid vertritt elif", "modellingen ist gestorben"]) expect(planAlltag(q, { welt: welt(), jetzt: JETZT }), q).toBe(null);
+});
