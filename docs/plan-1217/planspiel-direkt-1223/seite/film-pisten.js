@@ -23,8 +23,10 @@ const PISTEN = (() => {
   const L = x => (Array.isArray(x) ? x : []), TAG = 1440, KURZ = 240, klein = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim().toLowerCase();
   /* Berliner Zeit ↔ Minuten, mit Sommerzeit ; je Tag einmal gerechnet */
   const F = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }), VER = new Map(), TV = new Map();
-  const versatz = m => { const q = Object.fromEntries(F.formatToParts(m * 6e4).map(p => [p.type, p.value])); return Math.round(Date.UTC(+q.year, q.month - 1, +q.day, +q.hour, +q.minute) / 6e4 - m); };
-  const plus = (tag, n) => { const [y, m, d] = tag.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+  const versatzR = m => { const q = Object.fromEntries(F.formatToParts(m * 6e4).map(p => [p.type, p.value])); return Math.round(Date.UTC(+q.year, q.month - 1, +q.day, +q.hour, +q.minute) / 6e4 - m); };
+  /* Der Versatz ändert sich nur zur vollen Stunde: je Stunde einmal gefragt (vorher bei jeder Minute: ein Viertel der ganzen Rechnung) */
+  const VH = new Map(), versatz = m => { const k = Math.floor(m / 60); let v = VH.get(k); if (v === undefined) VH.set(k, v = versatzR(k * 60)); return v; };
+  const PV = new Map(), plus = (tag, n) => { const k = tag + n; let v = PV.get(k); if (v === undefined) { const [y, m, d] = tag.split('-').map(Number); PV.set(k, v = new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)); } return v; };
   const um = (tag, h) => { const k = tag + h; if (!VER.has(k)) { const [y, m, d] = tag.split('-').map(Number), u = Date.UTC(y, m - 1, d, h) / 6e4; let t = u - versatz(u); t = u - versatz(t); VER.set(k, t); } return VER.get(k); };
   const tagVon = m => { const k = Math.floor(m); if (!TV.has(k)) TV.set(k, new Date((k + versatz(k)) * 6e4).toISOString().slice(0, 10)); return TV.get(k); };
   const montag = tag => { const [y, m, d] = tag.split('-').map(Number), w = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; return plus(tag, -w); };
@@ -35,7 +37,7 @@ const PISTEN = (() => {
   /* die Teile von [a, b), die in keinem dieser Zeiträume liegen */
   const ohne = (a, b, l) => { const aus = []; let t = a; for (const [x, y] of l) { if (y <= t || x >= b) continue; if (x > t) aus.push([t, x]); t = Math.max(t, y); } if (t < b) aus.push([t, b]); return aus; };
   /* Eine Spur, die nur hinten wächst: nichts Leeres, kein Loch, gleiche Nachbarn werden ein Stück */
-  function band(von) { const s = []; let t = von; const zu = (bis, x) => { if (!(bis > t)) return; const v = s[s.length - 1], g = q => JSON.stringify([q.zustand, q.ort, q.weg, q.stand, q.quelle, q.mit, q.bei, q.text]); const n = { de: t, bis, ...x }; for (const k of ['mit', 'bei', 'text']) if (n[k] == null || n[k] === '') delete n[k]; if (v && g(v) === g(n)) v.bis = bis; else s.push(n); t = bis; }; return { s, zu, get t() { return t; } }; }
+  function band(von) { const s = []; let t = von; const zu = (bis, x) => { if (!(bis > t)) return; const v = s[s.length - 1], g = q => JSON.stringify([q.zustand, q.ort, q.weg, q.stand, q.quelle, q.mit, q.bei, q.text]); const n = { de: t, bis, ...x }; for (const k of ['mit', 'bei', 'text']) if (n[k] == null || n[k] === '') delete n[k]; if (v && v.zustand === n.zustand && v.stand === n.stand && (v.ort || '') === (n.ort || '') && (v.text || '') === (n.text || '') && g(v) === g(n)) v.bis = bis; else s.push(n); t = bis; }; return { s, zu, get t() { return t; } }; }
 
   const Q = (art, id, zeit) => ({ art, id: String(id), zeit: Number.isFinite(zeit) ? zeit : null });
 
@@ -67,7 +69,8 @@ const PISTEN = (() => {
     const jetzt = Number.isFinite(ein.jetzt) ? ein.jetzt : kern.jetzt, D = lesen({ ...ein, naechste, fakten: ein.fakten || kern.film }), mo = montag(kern.heute), VON0 = um(mo, 0), BIS0 = um(plus(mo, naechste ? 14 : 7), 0), VON = um(plus(mo, -2), 0), BIS = um(plus(mo, naechste ? 15 : 8), 0),   /* gerechnet wird über den Rand hinaus: der Rückweg von Sonntagnacht gehört in den Montag ; am Ende wird abgeschnitten */
       bn = b => ((L((ein.stadt || {}).bs)[b]) || {}).n || 'Baustelle', aus = [], je = new Map();
     /* wo jemand die Nacht nach diesem Tag verbringt */
-    const heim = (i, tag) => { const b = D.betten.find(x => x.p === i && x.von <= tag && (!x.bis || tag < x.bis)); return b ? { ort: 'prof.unterkunft', haus: b.haus, bett: b, tag } : { ort: 'ma.' + i, haus: '', bett: null, tag }; };
+    const HV = new Map(), heimR = (i, tag) => { const b = D.betten.find(x => x.p === i && x.von <= tag && (!x.bis || tag < x.bis)); return b ? { ort: 'prof.unterkunft', haus: b.haus, bett: b, tag } : { ort: 'ma.' + i, haus: '', bett: null, tag }; };
+    const heim = (i, tag) => { const k = i + '|' + tag; let v = HV.get(k); if (!v) HV.set(k, v = heimR(i, tag)); return v; };
     const werk = k => D.fz.get(k) && D.fz.get(k).werk, meins = (i, t) => { for (const [k, l] of D.halter) if (!werk(k) && l.some(x => x.p === i && x.von <= t && t < x.bis)) return k; return -1; };
     const fahrtVon = (i, s) => D.fk.fahrten.find(f => f.b === s.b && f.tag === tagVon(s.planVon) && (f.fahrer === i || L(f.mit).includes(i))) || null;
     const strecke = (i, b, h) => (b < 0 ? null : h.bett ? (h.bett.b === b && h.bett.km != null ? { km: h.bett.km, art: 'haus' } : null) : D.entf(i, b));
