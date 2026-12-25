@@ -19,7 +19,7 @@ export function alleLoesungen() {
 export const loesungenSetzen = (l) => { ALLE = l; };
 
 export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
-const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer); } catch { return false; } }) : dinge);
+const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer, dinge); } catch { return false; } }) : dinge);
 
 /**
  * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
