@@ -227,3 +227,10 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - **Améliorer** : ajouter des phrases dans `saetze.tsv`, puis `node scripts/wily-trainiert-1225/ueben.mjs`. Jamais une phrase d'examen.
 - La contre-vérification est dans `src/modules/assistent/trainiert1225.js#gegenprobe` ; les noms, jours et montants viennent toujours de la phrase dite, jamais du modèle.
 - Pas fait : environ 100 ordres rares n'ont pas de phrase propre (le lecteur les reconnaît, mais ne les propose pas) ; vrai téléphone, vraie voix, vraie base.
+
+## 25.12. 06:49 · deuxième vague du lecteur entraîné
+- Fait : 1907b355c79 sur `c4/wily-trainiert-1225`, dans « À poser », clé éteinte.
+- Sur les mêmes 1460 phrases, toujours hors apprentissage : en premier **76 %** (69 avant), dans les trois premières **90 %** (85). Sûr à 80 % ou plus : 46 % des phrases, dont 6 % fausses.
+- Règles et lecteur ensemble, 1109 phrases du bureau, par calcul : 53 % justes tout de suite, 32 % « Meinst du … ? » avec la bonne réponse, 7 % « Meinst du … ? » sans elle, **8 % à côté** (39 % avec les règles seules, 15 % à la première vague).
+- Limite : j'ai choisi les classes à renforcer d'après les fautes sur ces 1460 phrases ; aucune phrase n'a été copiée, mais le chiffre est un peu trop beau. Celui de Z0 compte.
+- Vu, pas à moi : « bei Linus am Mittwoch bitte Arvid statt ihm » est lu à l'envers par les règles du plan (Arvid sort, Linus entre). Rien ne part sans « Ja ». Dit à S2.
