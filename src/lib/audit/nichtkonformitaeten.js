@@ -1294,3 +1294,29 @@ nichtkonformitaetenRepository.ergebnisFesthalten = seriellesRepository(NK_KEY, {
   wache: torWache("nichtkonformitaet", { je: { ergebnisFesthalten: "nichtkonformitaet_massnahme" } }),
   verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
 }).ergebnisFesthalten;
+
+// ------------------------------------------------------------
+//  24.12.2026 (Z3) — DIE FRIST EINER OFFENEN MASSNAHME VERSCHIEBEN. Bisher ging das nur mit Zurückziehen und Neuanlegen.
+//  Jede frühere Frist bleibt an der Maßnahme stehen (`fristen`), mit Tag und Name ; der Verlauf hält beide. Dasselbe Recht wie « Erledigt melden ».
+// ------------------------------------------------------------
+async function fristSetzen({ id, massnahmeId, frist = "", grund = "", von = null, drole = null, jetzt = null } = {}) {
+  const mid = txt(massnahmeId), neu = txt(frist);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(neu)) return nkRefus("ohne_frist");
+  return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
+    const m = liste(n.massnahmen).find((x) => x && x.id === mid);
+    if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+    if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
+    if (m.gemeldetAm) return { refus: nkRefus("schon_gemeldet").refus };
+    if (txt(m.frist) === neu) return { unveraendert: true, art: "massnahme_frist" };
+    return {
+      neu: { ...n, massnahmen: liste(n.massnahmen).map((x) => (x.id === mid ? { ...x, frist: neu, fristen: [...liste(x.fristen), { frist: x.frist, bis: am, von: person, grund: txt(grund) || null }] } : x)) },
+      spur: { aktion: "nichtkonformitaet_massnahme_frist", vorher: txt(m.frist) || null, nachher: neu, ...(txt(grund) ? { grund: txt(grund) } : {}), details: { massnahme: mid } },
+      art: "massnahme_frist", rolleDesAktes: rolle, zusatz: { fristVorher: txt(m.frist) },
+    };
+  });
+}
+nichtkonformitaetenRepository.fristSetzen = seriellesRepository(NK_KEY, { fristSetzen }, {
+  wache: torWache("nichtkonformitaet", { je: { fristSetzen: "nichtkonformitaet_massnahme" } }),
+  verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
+}).fristSetzen;

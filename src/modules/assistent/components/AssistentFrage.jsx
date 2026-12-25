@@ -67,6 +67,7 @@ import {
 import AuftraegeListe from "./AuftraegeListe.jsx";
 import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import { loestAn } from "../../../components/loesen/schalter.js";
 import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
@@ -249,6 +250,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   relais = null, onRelais = null, gehZu = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
+  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag"));   // le registre a déjà ce rappel : pas un deuxième bouton pour le même geste
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   return (
     <article className={"ja-antwort ja-art-" + f.art + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === "loesung") ? " ja-hat-loesung" : "")} data-anker={anker}>
@@ -300,7 +302,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+      {!g.rueckfrage && f.loesen && loestAn() ? <div className="ja-rueck" data-anker="assistent.loesen"><Loesungen ursache={f.loesen.ursache} dinge={f.loesen.dinge} druecken={eintrag.loesenJa || undefined} /></div> : !g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
         <div className="ja-rueck" data-anker="assistent.verfeinern">
           {f.nachfrage || f.ohneWort ? null : <p className="ja-quelle">{tt(f.vorschlagTitel || "Verfeinern")}</p>}
           <div className="ja-chips">
@@ -338,9 +340,9 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {f.gesten && f.gesten.length ? (
+      {gesten.length ? (
         <div className="ja-gesten" data-anker="assistent.gesten">
-          {f.gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
+          {gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
             <button key={`${x.id}-${i}`} type="button" className="ja-btn"
               data-anker={"assistent.geste-" + x.id}
               disabled={laeuft || !!x.refus}
@@ -550,7 +552,7 @@ export default function AssistentFrage({
     fadenSetzen(ersetzt, { denkt: false, text: kiSatz.frage, kiSatz: kiSatz.satz, e: { erkannt: true, frage: null, verstanden: [] }, f, zeit }); merken(kiSatz.frage, f, zeit); return true;
   };
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
-    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.genau) { if (!genauOeffnen(u.genau, tueren && tueren.gehZu)) return false; setText(""); return true; } if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
+    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.loesen) { setText(""); fadenSetzen(u.loesen.id, { loesenJa: u.loesen.f.loesen.haupt.id }); return true; } if (u.genau) { if (!genauOeffnen(u.genau, tueren && tueren.gehZu)) return false; setText(""); return true; } if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
     if (u.zurueck) { setText(""); mitwachsen(ende.current, 8000); befehlZurueck(u.zurueck); return true; }   // « Mach das rückgängig » puis « Ja » : le retour part
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
     if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)

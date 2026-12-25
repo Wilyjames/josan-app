@@ -3,9 +3,9 @@
 // L'app montée, base inventée. Pour chaque profil du bureau : chaque Gebäude, chaque fenêtre de cause, chaque cas (« Das brennt »), la carte d'une chose par cause.
 // Un bouton AGIT s'il exécute dans la ville (loesung-tun, une porte de geste) ; il FÜHRT s'il ouvre l'écran de l'app ; sinon il ne fait que MONTRER ou fermer.
 import fs from "node:fs"; import path from "node:path";
-import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { weltFaelle } from "../planspiel-abnahme-1222/welt-faelle.mjs"; import { SEITE_VON } from "../../src/modules/planspielFassung/direkt/ich.js";
+import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { weltUrsachen } from "./welt-ursachen.mjs"; import { SEITE_VON } from "../../src/modules/planspielFassung/direkt/ich.js";
 const [, , karte, dist, aus, nur] = process.argv, K = '[data-geste="planspiel-reiter-planspiel"]'; fs.mkdirSync(aus, { recursive: true });
-const bank = await bankStarten({ karte, dist, bauen: false, welt: weltFaelle({}), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224"] });
+const bank = await bankStarten({ karte, dist, bauen: false, welt: weltUrsachen(), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224"] });
 const profile = nur ? nur.split(",") : Object.keys(SEITE_VON);
 /** Dans la ville : ouvre chaque fenêtre et rend ses boutons. */
 const LAUF = async ({ h, schon }) => {

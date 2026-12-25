@@ -2,7 +2,7 @@
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
 import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js"; import { faelleHeute } from "../../../../../modules/kraftstoff/teilRueckforderung1224.js"; import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from "../../../../../modules/kraftstoff/nichtDurchgefuehrt1224.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
+import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
@@ -40,14 +40,14 @@ export const KRAFTSTOFF = {
           [...zahlen.map(zeile("genehmigt, nicht ausgezahlt")), ...offen.map(zeile("noch nicht entschieden"))], { ziel: FUEL, max: 20, grenze: "Beträge nenne ich hier nicht." });
       }
       return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
-        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
+        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL, ...ding(txt(a.id) && `anfrage:${txt(a.id)}`, `${wer(x, a)}, ${wofuer(a)}`, { id: a.maId, name: wer(x, a) }) })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
     },
   },
   "fuel-f2": {
     titel: "Fehlende Tankbelege", quelle: "Kraftstoff (Auszahlungen ohne Beleg)", braucht: ["kraftstoff"],
     leser(x) {
       const { l, wo } = auswahl(x), f = l.filter((a) => belegFehlt(a, x.jetzt)).sort((a, b) => tag(a).localeCompare(tag(b)));
-      return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg fehlt", "Tankbelege fehlen")}.` : `${wo}Es fehlt kein Tankbeleg.`, f.map((a) => ({ text: `${[wer(x, a), wofuer(a)].filter(Boolean).join(": ")}${seit(x, a)}`, ziel: FUEL })), { ziel: FUEL });
+      return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg fehlt", "Tankbelege fehlen")}.` : `${wo}Es fehlt kein Tankbeleg.`, f.map((a) => ({ text: `${[wer(x, a), wofuer(a)].filter(Boolean).join(": ")}${seit(x, a)}`, ziel: FUEL, ...ding(txt(a.id) && `anfrage:${txt(a.id)}`, `${wer(x, a)}, ${wofuer(a)}`, { id: a.maId, name: wer(x, a) }) })), { ziel: FUEL });
     },
   },
   "fuel-f3": {

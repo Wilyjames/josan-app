@@ -1,0 +1,28 @@
+/* 25.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : les dernières pastilles et cases au bureau
+   dans Material, Fahrgemeinschaft et Unterkunft. Même grammaire que Kraftstoff, Koordination et Controlling. */
+@media screen and (min-width: 641px) {
+  .shell .content :is(.mat-mod, .fg-bereich, .uk-bereich) :is(.wchip, .kf-chip) { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none !important; box-shadow: none; font-size: 12.5px; line-height: 18px; font-weight: 500; text-align: start; justify-content: flex-start; }
+  .shell .content :is(.mat-mod, .fg-bereich, .uk-bereich) .uk-fakten { gap: 8px 24px; align-items: center; }
+  .shell .content :is(.mat-mod, .fg-bereich, .uk-bereich) .uk-fakten > span { padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 21px; }
+  .shell .content :is(.mat-mod, .fg-bereich, .uk-bereich) .uk-fakten b { font-weight: 600; }
+
+  /* les chiffres : un trait entre deux */
+  .shell .content .mat-mod .kf-lt-betraege { gap: 16px 0; box-shadow: none; }
+  .shell .content .mat-mod .kf-lt-betraege > .kf-lt-b { background: none; }
+  .shell .content .mat-mod .kf-lt-betraege .lbl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .mat-mod .kf-lt-betraege .kf-lt-b > b { font-size: 22px; line-height: 28px; font-weight: 650; font-style: normal !important; }
+  .shell .content :is(.fg-bereich, .uk-bereich) .kpis { gap: 16px 0; padding: 16px 0; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
+  .shell .content :is(.fg-bereich, .uk-bereich) .kpis > .kpi.kpi { min-height: 0; padding: 0 18px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content :is(.fg-bereich, .uk-bereich) .kpis > .kpi.kpi:first-child { border-inline-start: 0; }
+  .shell .content :is(.fg-bereich, .uk-bereich) .kpis .kpi :is(.lbl, .kl) { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+
+  /* filtres de la QR-Verfolgung */
+  .shell .content .mat-mod .chip-pick { min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+
+  /* Administrator-Werkzeuge : un titre et un trait, pas un cadre rouge */
+  .shell .content .mat-mod .mat-admin-danger { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-bottom: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+
+  /* Probleme de la Fahrgemeinschaft : un trait entre deux cas */
+  .shell .content .fg-bereich .sec-b > .drow { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: 14px; line-height: 21px; }
+  .shell .content .fg-bereich .drow .drow-sub { font-size: 12.5px; line-height: 18px; }
+}

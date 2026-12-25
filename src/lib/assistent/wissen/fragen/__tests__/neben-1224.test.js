@@ -34,7 +34,7 @@ describe("Wily antwortet auf die Frage, nicht daneben", () => {
     ["projektmanager", "Welche Projekte sind fertig?", "nb-f17", "Noch kein Projekt ist zu Ende."],
     ["chefin", "Was hat sich seit gestern geändert?", "dok-f3", "Seit 15.12.2026"],
     ["fuhrpark", "Wer hat einen abgelaufenen Führerschein?", "fz-f4", "1 Person hat einen abgelaufenen Führerschein."],
-    ["statistiker", "Wie viele Nachtschichten hatten wir diesen Monat?", "plan-f9", "6 Nächte im Plan, von 2 Personen."],
+    ["statistiker", "Wie viele Nachtschichten hatten wir diesen Monat?", "plan-f40", "6 Nachtschichten, 45 Stunden."],
     ["chefin", "Wie viele Schichten haben wir im Dezember für Muster AG?", "plan-f13", "Dezember 2026 für Muster AG"],
     ["ma", "Kann ich früher gehen?", "ma-f90", "entscheidet die Einsatzleitung"],
     ["ma", "Wurde meine Schicht abgesagt?", "ma-f30", "Nein, deine nächste Schicht steht im Plan"],

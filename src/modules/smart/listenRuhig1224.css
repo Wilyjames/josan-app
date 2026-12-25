@@ -95,8 +95,7 @@
   .shell .content .zne-fall .zne-titel { font-size: 14px; line-height: 21px; font-weight: 600; }
   .shell .content .zne-fall .zne-was { overflow: visible; white-space: normal; }
 
-  /* « il y a encore des lignes plus bas » : une ombre légère, pas un trait gris */
-  .shell .content [data-lb-mehr][data-lb-mehr]::after { box-shadow: 0 0 10px 4px color-mix(in oklab, var(--tinte) 9%, transparent); }
+  /* le bas d'une liste : listenBox1224.js, sans ombre (25.12.) */
 
   /* Zahlen-Cockpit : six montants font deux lignes de trois ; le jeton du Kraftstoff est un mot */
   .shell .content .koo-betraege > .kf-lt-b > .kf-chip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }

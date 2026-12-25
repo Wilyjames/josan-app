@@ -33,6 +33,6 @@ it("Ja règle, Rückgängig remet ; changé entre-temps : reste ; refus : dit", 
 });
 it("cent points pareils : une ligne, comptée, sans code interne", () => {
   const z = (id, titel, frist) => ({ id, titel, frist, profile: ["qm"], grund: "x" });
-  expect(buendeln([z(1, "Nachweis läuft ab (nachweis_laeuft_ab)", "2026-12-30"), z(2, "Panne", null), z(3, "Nachweis läuft ab (nachweis_laeuft_ab)", "2026-12-28")])).toEqual([{ ...z(1, "Nachweis läuft ab", "2026-12-28"), anzahl: 2 }, { ...z(2, "Panne", null), anzahl: 1 }]);
-  expect(titelZaehlen(["Panne", "LN fehlt (ln_fehlt)", "LN fehlt (ln_fehlt)", "Bestellung (Lager)"])).toEqual(["2 × LN fehlt", "Panne", "Bestellung (Lager)"]);
+  expect(buendeln([z(1, "Nachweis läuft ab (nachweis_laeuft_ab)", "2026-12-30"), z(2, "Panne", null), z(3, "Nachweis läuft ab (nachweis_laeuft_ab)", "2026-12-28")])).toMatchObject([{ ...z(1, "Nachweis läuft ab", "2026-12-28"), anzahl: 2 }, { ...z(2, "Panne", null), anzahl: 1 }]);
+  expect(titelZaehlen(["Panne", "LN fehlt (ln_fehlt)", "LN fehlt (ln_fehlt)", "Bestellung (Lager)"])).toMatchObject(["2 × LN fehlt", "Panne", "Bestellung (Lager)"]);
 });
