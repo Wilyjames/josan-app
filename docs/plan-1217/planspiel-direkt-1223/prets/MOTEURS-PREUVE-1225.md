@@ -162,16 +162,16 @@ Grande semaine d’exemple : 133 Schichten, 106 personnes. Téléphone : process
 
 | Moteur | Bureau avant | Bureau après | déjà ouvert | Téléphone avant | Téléphone après | déjà ouvert |
 |---|---|---|---|---|---|---|
-| Ziel | 84 | 72 | 90 | 154 | 311 | 177 |
-| Machbarkeit | 656 | 310 | 58 | 472 | 223 | 179 |
-| Wirkung | 223 | 169 | 117 | 297 | 302 | 181 |
-| Empfehlung | 276 | 121 | 62 | 251 | 266 | 207 |
-| Absicherung | 2262 | 949 | 69 | 2046 | 628 | 126 |
-| Fristen | 104 | 103 | 44 | 179 | 238 | 111 |
-| Mehrkosten | 288 | 79 | 41 | 269 | 306 | 176 |
-| Erfahrung | 101 | 91 | 43 | 287 | 266 | 176 |
-| Autopilot | 143 | 114 | 60 | 274 | 245 | 153 |
+| Ziel | 84 | 66 | 65 | 154 | 322 | 155 |
+| Machbarkeit | 656 | 195 | 55 | 472 | 226 | 150 |
+| Wirkung | 223 | 129 | 83 | 297 | 301 | 208 |
+| Empfehlung | 276 | 143 | 57 | 251 | 338 | 190 |
+| Absicherung | 2262 | 480 | 86 | 2046 | 677 | 140 |
+| Fristen | 104 | 95 | 44 | 179 | 201 | 120 |
+| Mehrkosten | 288 | 88 | 38 | 269 | 370 | 164 |
+| Erfahrung | 101 | 122 | 43 | 287 | 294 | 193 |
+| Autopilot | 143 | 114 | 73 | 274 | 344 | 187 |
 
-But : 200 ms au bureau, 500 ms au téléphone. Au bureau, Machbarkeit et Absicherung dépassent encore si on clique dans la première seconde après l’ouverture. Au téléphone, seule Absicherung dépasse. Absicherung est à SMART-3.
+But : 200 ms au bureau, 500 ms au téléphone. Seule Absicherung dépasse encore, si on clique juste après l’ouverture. Elle est à SMART-3. Machbarkeit est juste au but : de 170 à 235 ms selon la mesure.
 
-Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à l’octet près sur toutes les questions de la grande semaine (avant les réparations de calcul ci-dessus). Une vue qui attend sa première réponse la montre tout de suite ; avant, elle pouvait attendre 0,4 seconde de plus.
+Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à l’octet près sur toutes les questions de la grande semaine (avant les réparations de calcul ci-dessus). La réponse qu’attend la vue ouverte est calculée avant les autres. Une vue qui attend sa première réponse la montre tout de suite ; avant, elle pouvait attendre 0,4 seconde de plus.

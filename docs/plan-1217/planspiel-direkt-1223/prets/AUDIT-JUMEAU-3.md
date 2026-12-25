@@ -133,7 +133,7 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 123 | Machbarkeit, Ziel, Empfehlung contre un calcul à part : 41 cas à l'écran aux deux largeurs, 70 000 semaines au hasard ; neuf fautes réparées | | | **fait** |
 | 124 | Wirkung : 24 cas à l'écran, 30 000 événements au hasard ; cinq fautes réparées (Schicht en cours, voiture partagée, voiture trop petite, voiture d'un absent) | | | **fait** |
 | 125 | Fristen : 31 cas à l'écran ; un Schein échu disait « läuft heute ab », une assurance finie attendait le jour du TÜV | | | **fait** |
-| 126 | Le moteur calcule quatre fois plus vite, même réponse ; au bureau Machbarkeit au premier clic : 0,3 s au lieu de 0,66 s, but 0,2 s | | | **fait**, but pas encore atteint |
+| 126 | Le moteur calcule quatre fois plus vite, même réponse ; au bureau Machbarkeit au premier clic : 0,2 s au lieu de 0,66 s, but 0,2 s | | | **fait** |
 | 127 | CSS-BUERO : « Rückgängig » avec son écart, heures « 07:00–15:00 Uhr » sur la carte des heures | | | **fait** |
 | 128 | Les huit moteurs : une question, une réponse, au plus un bouton plein ; le reste sous « Mehr », rien supprimé | | | **fait** |
 
