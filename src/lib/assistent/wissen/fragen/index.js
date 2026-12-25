@@ -16,8 +16,8 @@ import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, istAuftrag, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
-import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
-import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { schreibRollen } from "../../../roles.js"; import { chipFuellen } from "../../chipSatz1225.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
+import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
 
@@ -111,7 +111,16 @@ const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: 
 const STAT_STATT = /^(?:wi-f(?:1|2|3|5|6|7|8|9|12|13|15|18|31|32|33|35)|plan-f(?:1|3|9|11|12|13|18|21|23|25|26|40)|frei-f\d+|pro-f(?:3|7|11)|lohn-f(?:4|8|9|14)|fuel-f(?:4|6)|fz-f5|unt-f(?:4|10)|mat-f15|sm-f\d+|dok-f\d+|koo-f7)$/;
 /** Die Themen von S1 über dieselben Zahlen : sie lesen Rechnungen und Plan, nicht den Schirm der Statistik ; ist jedes Wort verstanden, gilt der Schirm. */
 const THEMA_ZAHL = /^wi-f3[123]$/;   // plan-f40 (Stunden und Schichten) bleibt bei S1, außer die Frage braucht den Schirm (stark)
-function statistikStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, kontext) {
+/** « 01.07. bis 30.09.2026 » : ganze Monate heißen für die Statistik « von Juli bis September 2026 » ; andere Tage kann sie nicht zählen, dann gilt der Leser des Plans. null : keine Spanne, "" : nicht ganze Monate. */
+const MONATSWORT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+export function ganzeMonate(text, heute) {
+  const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?\s*(?:bis(?: zum)?|–|-)\s*(\d{1,2})\.(\d{1,2})\.(\d{4})?/u.exec(String(text)); if (!m) return null;
+  const j2 = +(m[6] || m[3] || heute.slice(0, 4)), j1 = +(m[3] || (+m[2] > +m[5] ? j2 - 1 : j2)), ende = new Date(Date.UTC(j2, +m[5], 0)).getUTCDate(), iso = `${j2}-${String(m[5]).padStart(2, "0")}-${String(m[4]).padStart(2, "0")}`;
+  if (+m[1] !== 1 || !(+m[4] === ende || iso === heute) || j1 !== j2) return ""; const a = MONATSWORT[+m[2] - 1], b = MONATSWORT[+m[5] - 1]; if (!a || !b) return "";
+  return String(text).replace(/(?:\b(?:vom|von|zwischen|im|in der Zeit vom)\s+)?\d{1,2}\.\d{1,2}\.(?:\d{4})?\s*(?:bis(?: zum)?|–|-)\s*\d{1,2}\.\d{1,2}\.(?:\d{4})?/u, a === b ? `im ${a} ${j2}` : +m[2] === 1 && iso === heute ? `im Jahr ${j2}` : `von ${a} bis ${b} ${j2}`);
+}
+function statistikStatt(f, text0, roh, { namen, woerter, jetzt, alt = null }, kontext) {
+  const monate = ganzeMonate(text0, berlinTag(jetzt)); if (monate === "" && f && darfFrage(f.id, kontext)) return null; const text = monate || text0; if (f && f.person && f.id === "plan-f40" && darfFrage(f.id, kontext) && !/(?:pro|je|nach) monat|monatlich|tabelle|vergleich|prozent/i.test(text)) return null;   // S1 25.12 : die Tage, die der Satz nennt, und eine Person bleiben beim Leser des Plans
   const weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text))) return null;   // der Satz des Katalogs selbst
   if (f && !STAT_STATT.test(f.id) && darfFrage(f.id, kontext)) return null; if (!darfFrage("wi-f35", kontext)) return null;
   const nackt = String(text).replace(/^⇢\S+\s*/, "").replace(/[〔〕]/g, " "), g = erkennen(`⇢wi-f35 ${nackt}`, { namen, woerter, jetzt, saetze: SAETZE }); if (!g) return null; g.roh = roh; g.personen = woerter.personen;
@@ -126,6 +135,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const alt = vorher || welt.fragenVorher; if (f && !stat && !ma && alt && f.id === alt.id && !/^\s*(?:und|oder|auch)\b/iu.test(text) && !erkennen(text, { namen, woerter, jetzt, ma, saetze: SAETZE }) && bueroZiel(text, woerter, kontext.drole)) f = null;   // « nummer von joris » nach einer Urlaubsfrage : eine neue Frage, nicht die Fortsetzung
   if (!f && !ma && !freiFinden(text, namen)) { const z = bueroZiel(text, woerter, kontext.drole); if (z) { text = z; f = erkennen(z, { namen, woerter, jetzt, ma, saetze: SAETZE }); } }   // MA-1 24.12 : niemand kennt den Satz ; dann nach Ideen (woerterbuch1224.js#BUERO_WORTE)
   const Lx = f && LESER[f.id]; if (Lx && Lx.ohnePerson) { f.person = null; f.unbekannt = null; if (f.offen && f.offen.feld === "person") f.offen = null; } if (Lx && Lx.mehrere && f.offen && f.offen.feld === "person") { f.mehrere = f.offen.namen; f.offen = null; }   // S1 24.12 : diese Leser filtern mehrere Personen selbst, oder gar keine
+  if (Lx && Lx.mehrereOrte && f && f.offen && f.offen.feld === "baustelle") f.offen = null;
   const statt = stat || (Lx && Lx.ohnePerson) ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
   const hausName = !ma && statt && !(Lx && Lx.nenntSelbst) ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt && !(Lx && Lx.eigenePerson)) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
@@ -181,6 +191,8 @@ function fuerJeden(f, kontext, welt, jetzt) {
 }
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
+/** Darf dieses Profil die Frage stellen, und sonst : wer (gebiet1225.js). */
+export const werDarf = (id, kontext) => { const plan = id === "plan", kann = (p) => (plan ? schreibRollen("plan", null).includes(p) : darfFrage(id, { drole: p })), nur = BUERO_PROFILE.filter(kann); return { darf: plan ? kann(kontext && kontext.drole) : darfFrage(id, kontext), nur, text: sehenKann(nur, kontext && kontext.drole, id) }; };
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const L = LESER[f.id], k = KATALOG.get(f.id);
@@ -194,6 +206,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
   for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
+    if (L.gernWenn && L.gernWenn[n] && !darfFrage(L.gernWenn[n], kontext)) { q[n] = null; continue; }   // eine Quelle nur für den, der ihren eigenen Leser fragen darf
     if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
     if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
@@ -239,7 +252,9 @@ export function freiStellen(text, kontext = null, welt = null, { roh = text } = 
 export function fragenVorschlaege(text, kontext, welt = null) {
   const drole = (kontext && kontext.drole) || null, w = welt ? woerterVon(welt) : null, nah = istAuftrag(text) || auftragAmEnde(text) ? [] : themenNah(text, { woerter: w, ma: !drole, drole }), ganz = (d, l) => { const k = teile(d); return liste(l).find((n) => k.every((x) => teile(n).some((y) => y === x || y === x.replace(/s$/, "")))) || null; };
   const vor = [...new Set(nah.map((n) => { const N = { ...n.namen }; if (w) for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser]]) if (N[k]) N[k] = ganz(N[k], l) || N[k]; if (N.F) N.F = N.F.replace(/^./, (c) => c.toUpperCase()); if (N.J) N.J = N.J.replace(/(^|\s)(\p{L})/gu, (a, b, c) => b + c.toUpperCase()); return themaSatz(n.schluessel, N) || (KATALOG.get(n.id) || {}).satz || null; }).filter(Boolean))].slice(0, 2);
-  if (vor.length === 2) return vor.map((t) => ({ art: "frage", text: t, ersetzen: t }));
+  const N = {}; if (w) { const W = teile(text); for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser], ["F", w.fahrzeuge], ["J", w.projekte], ["M", w.artikel]]) { const x = liste(l).length ? nameFinden(W, l) : null; if (x && x.wert) N[k] = x.wert; } }   // COORD, Punkt 3 : der Tag, die Person und der Ort, die schon gesagt sind, stehen im Vorschlag
+  const mach = (l) => [...new Set(l.map((t) => chipFuellen(t, text, N)))].map((t) => ({ art: "frage", text: t, ersetzen: t }));
+  if (vor.length === 2) return mach(vor);
   const ids = naechste(text, { ma: !(kontext && kontext.drole), max: 6 }).filter((id) => darfFrage(id, kontext)).slice(0, 3);
-  const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? alle.map((t) => ({ art: "frage", text: t, ersetzen: t })) : null;
+  const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? mach(alle) : null;
 }
