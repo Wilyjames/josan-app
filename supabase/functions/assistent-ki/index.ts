@@ -133,17 +133,17 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-12-24.5";
+const FUNKTION_VERSION = "assistent-ki 2026-12-25.1";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 // S5 24.12.2026 : trois modèles mesurés sur 100 phrases ratées. Gemma 4 26B : 1,3 s, presque jamais à côté, trois fois moins cher que Llama 3.3 70B.
 const STANDARD_MODELL = "@cf/google/gemma-4-26b-a4b-it";
 // Le banc des modèles : sur la base de TEST seulement, l'appel peut nommer un des trois (scripts/ki-1224/messen.mjs). Ailleurs, le champ est ignoré.
 const TEST_BASIS = "sbiwnyrmfroabvnbjslj";
-const MODELLE_TEST = [STANDARD_MODELL, "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/zai-org/glm-4.7-flash"];
+const MODELLE_TEST = [STANDARD_MODELL];   // 25.12.2026 : die anderen kosteten das Dreifache und leerten das Kontingent der Produktion
 export function modellWahl(gewuenscht: unknown, url: string, gesetzt = ""): string {
   const m = String(gewuenscht ?? "");
-  return url.includes(TEST_BASIS) && MODELLE_TEST.includes(m) ? m : gesetzt || STANDARD_MODELL;
+  return url.includes(TEST_BASIS) ? (MODELLE_TEST.includes(m) ? m : STANDARD_MODELL) : gesetzt || STANDARD_MODELL;
 }
 /** Le banc de la consigne : sur la base de TEST seulement, l'appel peut en essayer une autre. Ailleurs, le champ est ignoré. */
 export const anweisungWahl = (gewuenscht: unknown, url: string, fest: string): string =>
@@ -161,6 +161,38 @@ export async function zweiter(rufen: () => Promise<Response>, ms: number, signal
 }
 // ---- /modell
 
+// ---- kontingent — 25.12.2026 (COORD) : TEST und Produktion teilen 10 000 Neuronen am Tag (Neubeginn 0 Uhr UTC). Am 24.12. verbrauchten die Proben alles,
+//  und Wilys KI schwieg in der Produktion. TEST : höchstens TEST_ANFRAGEN_TAG Anfragen am Tag, gezählt in der Base (edge_drossel) ; ohne Zähler keine Anfrage.
+export const TEST_ANFRAGEN_TAG = 200;   // × etwa 6 Neuronen, höchstens 1 500 am Tag
+const TEST_KONTO = "00000000-0000-4000-8000-000000000025";
+const tagUtc = () => new Date().toISOString().slice(0, 10);
+export async function testFrei(admin: any, url: string): Promise<boolean> {
+  if (!url.includes(TEST_BASIS)) return true;
+  const ab = `${tagUtc()}T00:00:00Z`;
+  try {
+    const { count, error } = await admin.from("edge_drossel").select("am", { count: "exact", head: true }).eq("konto", TEST_KONTO).eq("bereich", "assistent_ki").gte("am", ab);
+    if (error || typeof count !== "number" || count >= TEST_ANFRAGEN_TAG) return false;
+    const { error: nicht } = await admin.from("edge_drossel").insert({ konto: TEST_KONTO, bereich: "assistent_ki" });
+    if (count === 0) await admin.from("edge_drossel").delete().eq("konto", TEST_KONTO).lt("am", ab);
+    return !nicht;
+  } catch { return false; }
+}
+/** Cloudflare sagt « Tageskontingent verbraucht » mit dem Code 4006 ; ein anderes 429 ist nur ein Andrang. */
+export const kontingentLeer = (text: string): boolean => /\b4006\b|daily free allocation|neurons/i.test(text);
+const LEER_PAUSE_MS = 900_000; let leerBis = 0;   // eine Viertelstunde, dann ein neuer Versuch ; ein Nein kostet nichts
+/** Der Administrator erfährt es einmal am Tag, in seinem Zwilling (Glocke) ; schlägt das fehl, antworten die Regeln trotzdem. */
+async function leerMelden(admin: any): Promise<void> {
+  const ref = `00000000-0000-4000-8000-0000${tagUtc().replaceAll("-", "")}`;
+  try {
+    const { data: da, error } = await admin.from("notifications").select("id").eq("typ", "ki_kontingent").eq("ref_id", ref).limit(1);
+    if (error || da?.length) return;
+    const { data: wer } = await admin.from("profiles").select("id").eq("role", "disposition").eq("drole", "master").eq("aktiv", true);
+    for (const p of wer || []) await admin.rpc("benachrichtige_profil", { p_empfaenger: p.id, p_typ: "ki_kontingent", p_prioritaet: "info", p_titel: "Wilys KI hat ihr Tageskontingent verbraucht", p_text: "Wily antwortet weiter, nach seinen festen Regeln. Morgen ist die KI wieder da. Du musst nichts tun.", p_ref_tabelle: null, p_ref_id: ref });
+  } catch { /* die Regeln antworten */ }
+}
+const LEER = () => json({ error: "KI-Tageskontingent verbraucht", grund: "tageskontingent" }, 429);
+// ---- /kontingent
+
 // Le premier objet JSON de la réponse : les modèles ouverts entourent parfois
 // le JSON de texte ou d'une clôture ```json. Illisible : null (→ « unklar »).
 function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unknown; sinn?: string; sicher?: unknown; text?: string } | null {
@@ -170,21 +202,15 @@ function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unkno
   try { const o = JSON.parse(inhalt.slice(a, b + 1)); return o && typeof o === "object" ? o : null; } catch { return null; }
 }
 
-const SYSTEM = [
-  "Du bist das Ohr von Wily, dem Assistenten einer Bahn-Sicherungsfirma (Dienstplan, Baustellen, Fahrzeuge, Unterkunft, Material, Lohn, Rechnungen, Leistungsnachweise).",
-  "Der Nutzer schreibt oder spricht Umgangssprache, Dialekt, mit Tippfehlern, in Stichworten oder in einer anderen Sprache. Du verstehst, was er will, und sagst es Wily in gutem Deutsch. Du beantwortest nichts und erfindest nichts.",
-  "Unten stehen Beispielsätze: Das kann Wily.",
-  "1) Meint ein Beispielsatz dieselbe Sache, gib ihn zurück: {\"art\":\"umschreibung\",\"satz\":\"…\",\"sicher\":0-100}. Übernimm seinen Wortlaut und setze Person, Baustelle, Kunde, Tag, Uhrzeit, Menge, Betrag, Funktion und Nachrichtentext aus der Frage ein.",
-  "Eine etwas breitere Frage ist in Ordnung, wenn die Antwort darin steht (gefragt: Geburtstage im Januar; Beispielsatz: Wer hat bald Geburtstag?).",
-  "2) Passen zwei Beispielsätze gleich gut und meinen sie Verschiedenes: {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]}. Nur wenn beide wirklich gemeint sein können.",
-  "3) Verstehst du den Nutzer, aber kein Beispielsatz meint dieselbe Sache: {\"art\":\"fehlt\",\"sinn\":\"…\"}, sinn = ein kurzer klarer deutscher Satz mit allem, was er will. Nimm NIE einen Beispielsatz, der nur ein Wort gemeinsam hat.",
-  "4) Unsinn, Witz, privat oder unverständlich: {\"art\":\"unklar\"}.",
-  "Regeln: Frage bleibt Frage, Auftrag bleibt Auftrag. Wer etwas ändern, melden, eintragen oder schicken will, bekommt keine Frage zurück; wer nur fragt, bekommt keinen Auftrag.",
-  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde), ⟦G1⟧ (Betrag) übernimmst du unverändert aus der Frage; erfinde keine und tausche sie nicht.",
-  "Tag, Woche, Monat, Uhrzeit und Zahlen kommen nur aus der Frage, nie aus dem Beispielsatz. Nennt die Frage keinen Tag, nennst du keinen. heute, morgen, übermorgen und Wochentage lässt du stehen.",
-  "Eine Nachricht (schreib, sag, erinnere, frag … dass) ist: Schreib ⟦P1⟧, dass …",
-  "Es heißt: SA, Sakra = Sicherungsaufsicht; SI, SiPo = Sicherungsposten; BÜP = Bahnübergangsposten; BE, BAE = Bahnerder; SAS = Schaltantragsteller; LN = Leistungsnachweis; KW = Kalenderwoche; LV = Leistungsverzeichnis; G25 = Untersuchung für Fahrer.",
-  "Antworte NUR mit einem JSON-Objekt, ohne weiteren Text.",
+const SYSTEM = [   // 25.12.2026 : halb so lang, jedes Wort kostet Neuronen des Tages
+  "Du bist das Ohr von Wily, dem Assistenten einer Bahn-Sicherungsfirma. Der Nutzer schreibt Umgangssprache, Tippfehler, Stichworte oder eine andere Sprache. Du sagst in gutem Deutsch, was er will. Du beantwortest und erfindest nichts.",
+  "Die Beispielsätze sind das, was Wily kann. Antworte NUR mit einem JSON:",
+  "1) Ein Beispielsatz meint dieselbe Sache (auch etwas breiter): {\"art\":\"umschreibung\",\"satz\":\"…\",\"sicher\":0-100}, sein Wortlaut mit Person, Ort, Tag, Zeit, Menge, Betrag und Text aus der Frage.",
+  "2) Zwei passen gleich gut und meinen Verschiedenes: {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]}.",
+  "3) Verstanden, aber kein Beispielsatz meint dieselbe Sache: {\"art\":\"fehlt\",\"sinn\":\"kurzer klarer Satz mit allem, was er will\"}. NIE ein Beispielsatz, der nur ein Wort gemeinsam hat.",
+  "4) Unsinn, Witz, privat: {\"art\":\"unklar\"}.",
+  "Frage bleibt Frage, Auftrag bleibt Auftrag. ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde), ⟦G1⟧ (Betrag) unverändert übernehmen. Tage und Zahlen nur aus der Frage; heute, morgen und Wochentage stehen lassen.",
+  "Nachricht: Schreib ⟦P1⟧, dass … SA, Sakra = Sicherungsaufsicht; SI, SiPo = Sicherungsposten; LN = Leistungsnachweis; LV = Leistungsverzeichnis; G25 = Untersuchung für Fahrer.",
 ].join(" ");
 
 // ---- uebersetzen — 24.12.2026 (ordre du Chef, kom-a3) : le SECOND métier, mêmes portes, même noircissement.
@@ -278,6 +304,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     // tenait la fonction ouverte sans limite. Et un délai dépassé se disait
     // 500 « KI-Fehler » : c'est un 504, que l'appareil lit comme « sans l'IA ».
     const modell = modellWahl(body?.modell, Deno.env.get("SUPABASE_URL") || "", Deno.env.get("KI_MODELL") || "");
+    if (Date.now() < leerBis) return LEER();   // eben noch leer : kein Weg nach draussen
+    const url = Deno.env.get("SUPABASE_URL") || "";
+    if (!(await testFrei(admin, url))) return LEER();
     const ctl = new AbortController();
     const zeit = setTimeout(() => ctl.abort(), KI_ZEIT_MS);
     let r: Response;
@@ -297,10 +326,11 @@ const behandeln = async (req: Request): Promise<Response> => {
       // F3 (24.12.2026) : EINE Wiederholung bei Netzfehler oder 502/503/504, in derselben Frist (die Frage schreibt nichts)
       let r1: Response | null = null;
       // S5 (24.12.2026) : 4 Antworten von 100 kamen nie. Nach 3 s fragt eine zweite Anfrage dasselbe ; die erste gute Antwort zählt.
-      try { r1 = await zweiter(frage1, ZWEITE_NACH_MS, ctl.signal); } catch (e) { if (ctl.signal.aborted) throw e; }
+      try { r1 = url.includes(TEST_BASIS) ? await frage1() : await zweiter(frage1, ZWEITE_NACH_MS, ctl.signal); } catch (e) { if (ctl.signal.aborted) throw e; }
       if (!r1 || [502, 503, 504].includes(r1.status)) { try { await r1?.body?.cancel(); } catch { /* leer */ } r1 = await frage1(); }
       r = r1;
       if (r.ok) daten = await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; });
+      else if (r.status === 429 && kontingentLeer(await r.text().catch(() => ""))) { leerBis = Date.now() + LEER_PAUSE_MS; await leerMelden(admin); return LEER(); }
       else { try { await r.body?.cancel(); } catch { /* leer */ } }
     } catch (e) {
       if (ctl.signal.aborted) return json({ error: "KI antwortet nicht rechtzeitig" }, 504);

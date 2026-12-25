@@ -4,11 +4,11 @@ import { fgAlsFahrten, freiePlaetze, fgStatistik, fgImZeitraum, planEintraegeAm,
 import { fahrtNachPlanaenderungListe } from "../../../../../modules/fahrgemeinschaft/menue.js";
 import { SITZE_STANDARD } from "../../../../../modules/fahrgemeinschaft/sitze.js";
 import { weekEinsaetze, niemandVorOrt } from "../../../../woche.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage, einTag } from "../werkzeug.js";
 
 const FG = { view: "fahrgemeinschaft" };
 /** Sans jour dit : demain, comme la question du catalogue. */
-const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
+const tagDer = (x) => (einTag(x) || plusTage(x.heute, 1));
 const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spanne";
 const tageDer = (x) => { if (!x.f.zeit.genannt && /#voll/.test(x.f.text)) return Array.from({ length: 7 }, (_, i) => plusTage(x.heute, i)); if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den nächsten 7 Tagen" : mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
@@ -20,7 +20,7 @@ const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfah
 /** « Wie viele Leute sitzen im Auto von X? » : der Fahrer zählt mit ; X kann auch Mitfahrer sein. */
 export function leuteImAuto(x) {
   if (!x.f.person) return { gemessen: true, rueckfrage: true, kopf: "In wessen Auto?", zeilen: [] };
-  const tage = mehrere(x) ? tageDer(x) : [x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute], F = (t) => fahrten(x, t).filter((f) => istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))); let l = tage.flatMap(F), wann = mehrere(x) ? zeitraum(x.f).wort : tagWort(tage[0]);
+  const tage = mehrere(x) ? tageDer(x) : [einTag(x) || x.heute], F = (t) => fahrten(x, t).filter((f) => istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))); let l = tage.flatMap(F), wann = mehrere(x) ? zeitraum(x.f).wort : tagWort(tage[0]);
   if (!l.length && !x.f.zeit.genannt) for (let i = 1; i <= 14 && !l.length; i += 1) { const t = plusTage(x.heute, i); l = F(t); if (l.length) wann = tagWort(t); }
   if (!l.length) return satz(`${wann}: Es ist keine Fahrt eingetragen für ${x.f.person}.`, [], { ziel: FG });
   const n = (f) => liste(f.mitfahrer).length + (txt(f.fahrerName) ? 1 : 0), zeile = (f) => ({ text: `${mehrere(x) ? `${tagWort(f.datum)}: ` : ""}${zahlWort(n(f), "Person", "Personen")} nach ${txt(f.baustelle) || txt(f.zielOrt)}, Fahrer: ${txt(f.fahrerName) || "offen"}${autoVon(x, f)}`, ziel: FG });

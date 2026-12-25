@@ -59,10 +59,10 @@ export const LOESUNGEN = [
     knopf: (n) => (n === 1 ? "Zugang sperren" : `${n} Zugänge sperren`), wirkung: () => "Mit diesem Zugang kann sich niemand mehr anmelden. Gelöscht wird nichts.", args: (dinge) => ({ dinge: ids(dinge) }) },
 
   // --- Niemand zuständig
-  { id: "niemand-passend", ursache: "niemand", recht: null, haupt: true, einzeln: true, porte: "bueroZustaendig",
+  { id: "niemand-passend", kurz: "Teamleitung", ursache: "niemand", recht: null, haupt: true, einzeln: true, porte: "bueroZustaendig",
     knopf: (n, l) => { const p = eine(l, abteilungVon); return p ? `${kurz(p)} zuständig machen` : `${viele(n, "Sache", "Sachen")} den Abteilungen geben`; },
     wirkung: (n, l) => { const p = eine(l, abteilungVon); return p ? `${g1(DIENST[p])} bekommt ${n === 1 ? "die Sache" : `diese ${viele(n, "Sache", "Sachen")}`} als Aufgabe, mit Frist morgen.` : "Jede Sache geht als Aufgabe an die Abteilung, zu der sie gehört, mit Frist morgen."; }, args: (dinge) => nehmen(dinge, abteilungVon) },
-  { id: "niemand-zweite", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig",
+  { id: "niemand-zweite", kurz: "Einsatzleitung", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig",
     knopf: (n, l) => `${kurz(eine(l, zweite) || "teamleiter")} zuständig machen`, wirkung: (n, l) => `${g1(DIENST[eine(l, zweite) || "teamleiter"])} bekommt ${n === 1 ? "die Sache" : `diese ${viele(n, "Sache", "Sachen")}`} als Aufgabe, mit Frist morgen.`, args: (dinge) => { const p = eine(dinge, zweite) || "teamleiter"; return nehmen(dinge, () => p); } },
   { id: "niemand-wahl", ursache: "niemand", recht: null, haupt: false, einzeln: true, porte: "bueroZustaendig", eingabe: { id: "an", art: "wahl", wort: "Zuständig", quelle: "bueroAbteilungen" },
     knopf: () => "Andere wählen", wirkung: () => "Du wählst, wer es bekommt. Es kommt als Aufgabe, mit Frist morgen.", args: (dinge, { eingabe } = {}) => nehmen(dinge, () => wert(eingabe, "an")) },

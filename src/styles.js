@@ -1835,7 +1835,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:21.5rem;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}
  .side.open{transform:translateX(0)!important}
  /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
     106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur

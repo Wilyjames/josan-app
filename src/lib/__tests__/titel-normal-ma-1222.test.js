@@ -80,6 +80,12 @@ describe("③ les hôtes contre h90", () => {
   //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
+    // Zug 38 bis 43 : « Was Wily gelernt hat » (josan:wily_lernt_1224) und printEinsatzplan, das sein Modul liest
+    "src/legacy/App.jsx": [
+      ["const WilyLerntSchirm=faul(()=>import(\"../modules/assistent/lernt1224/WilyLerntSchirm.jsx\")); ", "", 1],
+      ["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&schalterAn(\"josan:wily_lernt_1224\")===true&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", "", 1],
+      ["export { printEinsatzplan }; ", "", 1],
+    ],
     "src/modules/ma-profil/ProfilMaquette.jsx": [
       // A4 (263dfa23bef, 23.12) : « Fahrzeug gesperrt » et sa raison sur la carte du trajet, même règle que le bureau
       [" import { wagenDerFahrt } from \"../fahrgemeinschaft/wagenDerFahrt1223.js\";", "", 1],

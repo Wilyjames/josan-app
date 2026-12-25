@@ -23,7 +23,7 @@ import { kapitelFuer } from "../../../../tutorial/kapitel/index.js";
 import { HEUTE_UND_MORGEN } from "../erkennen.js";
 import { funktionIm } from "./einsatz.js";
 import { istNachtEinsatz } from "./planung.js";
-import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen, ohnePlan } from "../werkzeug.js";
+import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen, ohnePlan, einTag } from "../werkzeug.js";
 
 /** « Treffpunkt: Treffpunkt Bahnhof » : das Wort steht schon davor. */
 const treffpunktTeile = (tp) => { const t = teileRoh(tp); return t.text ? { ...t, text: treffpunktOhneWort(t.text) } : t; };
@@ -234,7 +234,7 @@ export const MITARBEITER = {
     titel: "Was mir noch fehlt", quelle: "Mein Plan, meine Fahrt, mein Fahrzeug, meine Unterkunft, meine Dokumente", braucht: ["plan"], gern: ["maFahrten", "maFahrzeug", "maUnterkunft"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, HEUTE); if (zu) return zu;
-      const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1), z = { von: tag, bis: tag };
+      const tag = einTag(x) || plusTage(x.heute, 1), z = { von: tag, bis: tag };
       if (!wochenIn(x, z).length) return ohnePlan(x, this.titel, z, PLAN);
       const alle = amTag(x, z), e = alle[0]; if (!e) return satz(`${wann(x, tag)} hast du keine Schicht. Dafür fehlt nichts.`, [], { ziel: PLAN });
       let sm; try { sm = schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }); } catch { sm = null; }
@@ -330,7 +330,7 @@ export const MITARBEITER = {
       if (r.wartet) zeilen.push({ text: `${stunden(r.wartet)} zählen erst nach der Prüfung`, ziel: STUNDEN });
       if (r.geplant) zeilen.push({ text: `${stunden(r.geplant)} sind noch geplant`, ziel: STUNDEN });
       if (r.ohneIst) zeilen.push({ text: `Bei ${zahlWort(r.ohneIst, "Schicht", "Schichten")} fehlt deine echte Zeit, dort zählt die geplante`, ziel: STUNDEN });
-      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(x.f.roh || x.f.text))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
+      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(`${x.f.roh || ""} ${x.f.text || ""}`))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
       return satz(`${z.wort}: Du hast ${stunden(r.netto)}.`, zeilen, { ziel: STUNDEN, grenze: "Netto-Stunden wie auf deinem Blatt « Stunden ». Einen Betrag nenne ich nicht." });
     },
   },
@@ -355,7 +355,7 @@ export const MITARBEITER = {
     titel: "Meine Unterkunft", quelle: "Meine Unterkunft", braucht: ["maUnterkunft"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
-      const U = x.q.maUnterkunft, tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, passt = (h) => !x.f.baustelle || !txt(h.unterkunft.baustelle) || txt(h.unterkunft.baustelle).toLowerCase() === x.f.baustelle.toLowerCase();
+      const U = x.q.maUnterkunft, tag = einTag(x) || x.heute, passt = (h) => !x.f.baustelle || !txt(h.unterkunft.baustelle) || txt(h.unterkunft.baustelle).toLowerCase() === x.f.baustelle.toLowerCase();
       const da = ukAm(x, U, tag), kommt = kommendeAufenthalte(U, { maId: maId(x), name: nurIchAn() ? "" : name(x) }, x.jetzt).filter(passt), h = da && passt(da) ? da : null;
       const bis = (b) => `${datum(b.von)} bis ${b.bis ? datum(b.bis) : "offen"}`, zeilen = (y) => [txt(y.unterkunft.adresse) && `Adresse: ${txt(y.unterkunft.adresse)}`, `Zeitraum: ${bis(y.belegung)}`, txt(y.unterkunft.baustelle) && `Baustelle: ${txt(y.unterkunft.baustelle)}`, txt(y.unterkunft.kontakt) && `Kontakt: ${txt(y.unterkunft.kontakt)}`].filter(Boolean).map((text) => ({ text, ziel: PROFIL }));
       const danach = kommt.filter((y) => y !== h).map((y) => ({ text: `Später: ${txt(y.unterkunft.name)}, ${bis(y.belegung)}`, ziel: PROFIL }));

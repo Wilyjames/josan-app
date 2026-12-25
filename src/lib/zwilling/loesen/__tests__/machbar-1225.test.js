@@ -1,7 +1,7 @@
 // JUMEAU-2 (25.12.2026) · Un bouton qui ne peut rien faire quitte l'écran : la porte `kann` dit où l'appui aboutirait ; une liste vide aussi. Ce qui n'est pas lu reste.
 import { afterEach, describe, it, expect } from "vitest";
 import { alleLoesungen, knoepfeFuer, loesungenSetzen } from "../register.js";
-import { machbarLesen, tuerenSetzen } from "../ausfuehren.js";
+import { machbarLesen, ohneKlammer, tuerenSetzen } from "../ausfuehren.js";
 import { empfangNeu } from "../../../../modules/planspielFassung/loesen/empfang.js";
 import { KANAL } from "../vertrag.js";
 const echt = alleLoesungen(); afterEach(() => { loesungenSetzen(echt); tuerenSetzen(null); });
@@ -20,4 +20,5 @@ describe("Der Zwilling löst · was hier nichts ausrichtet", () => {
     await E({ kanal: KANAL, v: 1, art: "loesung-lesen", nr: 1, ursache: "uhrzeit", dinge: D }, (m) => l.push(m)); expect(l.map((m) => m.art)).toEqual(["loesung-knoepfe", "loesung-knoepfe", "loesung-schon"]); expect(l[1].knoepfe.some((k) => k.id === "uhrzeit-a")).toBe(false); expect(l[1].knoepfe[0]).toMatchObject({ id: "uhrzeit-b", haupt: true });
   });
   it("jede Tür, die eine Lösung nennt, gibt es", async () => { const T = Object.assign({}, ...(await Promise.all(Object.values(import.meta.glob("../u-*-tueren.js")).map((f) => f()))).map((m) => m.TUEREN)), n = echt.filter((x) => x.kann); expect(n.length).toBeGreaterThanOrEqual(3); expect(n.filter((x) => typeof T[x.kann] !== "function").map((x) => x.id)).toEqual([]); });
+  it("die Zahl wählt die Form : kein « (e) » auf dem Schirm", () => { expect(ohneKlammer("1 geplante Schicht(en) betroffen · 2 Urlaubstag(e) gezählt")).toBe("1 geplante Schicht betroffen · 2 Urlaubstage gezählt"); expect(ohneKlammer("Bett (frei)")).toBe("Bett (frei)"); });
 });

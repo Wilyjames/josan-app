@@ -51,7 +51,7 @@ async function lnFehlt(dinge, wer) {
   }
   return { los, nicht };
 }
-async function lnWissen({ dinge }, wer) { const r = await lnFehlt(ids(dinge), wer); if (r) lnWissenSetzen({ ...Object.fromEntries(r.nicht.map(([id, grund]) => [id, { grund }])), ...Object.fromEntries(r.los.map((x) => [x.id, { an: x.wen.map((p) => [p.id, p.name]) }])) }); }
+async function lnWissen({ dinge }, wer) { const r = await lnFehlt(ids(dinge), wer); if (r) lnWissenSetzen({ ...Object.fromEntries(r.nicht.map(([id, grund]) => [id, /nicht gelesen/.test(grund) ? null : { grund }])), ...Object.fromEntries(r.los.map((x) => [x.id, { an: x.wen.map((p) => [p.id, p.name]) }])) }); }
 async function lnErinnern({ dinge }, wer) {
   const r0 = await lnFehlt(dinge, wer); if (!r0) return nichts(dinge, UNGELESEN); const { los, nicht } = r0, heute = berlinTag(wer.jetzt), { lnAnfrageRepository } = await import("../../../modules/ln/anfrageRepository.js");
   const anfrage = new Map(), vorher = new Set(L(await lnAnfrageRepository.list()).filter((a) => a.status === "offen").map((a) => a.key)), neu = [];
