@@ -179,8 +179,8 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
 
   // 1. le plan lu, sur la semaine du but (un jour de marge de chaque côté : le repos se juge contre la veille et le lendemain)
   const von = plusTage(wo.montag, -1), ende = plusTage(bis, 1);
-  const mittel = mittelImHorizont(stand, von, ende, { an: mittelAn }), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von, bis: ende, mitRichter: false, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
+  const lesen = (m) => { const v = echtMitAllem(stand, echteQuellen(stand), m); return realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von, bis: ende, mitRichter: false, echt: v.echt, mittelQuellen: v.mittelQuellen }); };
+  let rz = lesen(null);   // d'abord le plan seul : le but et sa semaine n'ont pas besoin des véhicules ni des lits (~1,5 s), et une semaine déjà passée ne les calcule jamais
   const annahmen = z.gerutscht ? [{ feld: "woche", text: `Annahme: ${wocheText}, denn in dieser Woche ist es dafür schon zu spät.` }] : [];
 
   // 2. le but : heures, jours, équipe — ce qui n'est pas dit vient du plan lu, et se nomme
@@ -229,6 +229,8 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   else if (satzDa) { kopf.schonDa = { satz: z.zusaetzlich === true ? `${satzDa.split(",")[0].replace(/\. Noch.*$/, "")}. Das neue Team kommt dazu.` : satzDa, zusaetzlich: z.zusaetzlich === true }; }
   if ([...jeTag.values()].every((l) => !l.length)) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: `Hier fehlt niemand: an ${tageIdx.length === 1 ? "diesem Tag" : "allen gewählten Tagen"} sind schon genug Personen eingeteilt.` });
   kopf.gesucht = Object.fromEntries([...jeTag].map(([d, l]) => [d, l]));
+
+  const mittel = mittelImHorizont(stand, von, ende, { an: mittelAn }); if (mittel) rz = lesen(mittel);
 
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)
   const neu = kopf.tage.filter(({ index }) => jeTag.get(index).length).map(({ tag, index }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: jeTag.get(index).map((p) => ({ ...p, pflicht: true })), fest: false }));
