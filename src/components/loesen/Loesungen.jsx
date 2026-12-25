@@ -13,7 +13,7 @@ import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehm
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
-import DatumFeld from "../DatumFeld.jsx";
+import DatumFeld from "../DatumFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
 import Beweis from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
@@ -34,7 +34,7 @@ function Feld({ f, wert, setzen, wahl }) {
   return (
     <label>{tt(f.wort)}
       {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <input type="time" {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
-        : f.art === "wahl" ? <select {...p} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</select>
+        : f.art === "wahl" ? <JosanWahl {...p} className="inp" aria-label={tt(f.wort)} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</JosanWahl>
           : <textarea rows={2} {...p} />}
     </label>
   );

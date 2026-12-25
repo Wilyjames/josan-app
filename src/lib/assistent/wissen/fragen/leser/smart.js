@@ -7,7 +7,7 @@ import { dauerauftraegeLage } from "../../../dauerauftraege.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { MITARBEITER } from "./mitarbeiter.js";
 import { PERSONEN } from "./personen.js"; import { FUHRPARK } from "./fuhrpark.js"; import { PLANUNG } from "./planung.js"; import { LN } from "./ln.js"; import { QUALITAET } from "./qualitaet.js";
-import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokumente.js";
+import { KRAFTSTOFF } from "./kraftstoff.js"; import { KOORDINATION } from "./koordination.js"; import { ZWILLING } from "./zwilling.js"; import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokumente.js";
 import { nkSichtbarFuer, nkStatus, NK_STATUS_WORT } from "../../../../audit/nichtkonformitaeten.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
 import { pruefungLauf, faelleAusPlan } from "../../../../../modules/unterkunft/pruefung.js"; import { regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js"; import { FALL_FEHLT, fallLuecken } from "../../../../../modules/unterkunft/fehlt.js";
@@ -170,6 +170,14 @@ export const SMART = {
     leser(x) {
       const T = [["pers-f1", PERSONEN, "Nachweise", ["verwaltung"]], ["fz-f3", FUHRPARK, "TÜV", ["fuhrpark"]], ["fz-f4", FUHRPARK, "Führerscheine", ["fuhrpark"]]].map(([id, L, name, q]) => ({ name, ...teil(x, id, L, q) }));
       return zusammen("Das läuft ab, soweit dein Profil es sieht:", T, "Frag einen Teil einzeln für die ganze Liste, zum Beispiel: „Welche Nachweise laufen ab?“");
+    },
+  },
+  "sm-f17": {   // Z0 25.12 : « Was muss ich freigeben? » nannte nur einen Topf. Hier alle zusammen, jeder mit seinem Leser und seinem Recht ; wo nichts wartet, steht es in einer Zeile
+    titel: "Was auf deine Freigabe wartet", quelle: "Anträge, Leistungsnachweise, Tankanfragen, Vorschüsse, Entscheidungen und Zwilling", ansicht: "assistent", mitZwilling: true,
+    gern: ["antraege", "sonstige", "plan", "lnMagazin", "kraftstoff", "file", "gfWartet", "zwAuftraege", "smartAuftraege", "stammdaten"], gernNur: { gfWartet: ["teamleiter", "chefin", "master", "qm"] }, gernWenn: { antraege: "pers-f6", sonstige: "pers-f6", lnMagazin: "ln-f7", kraftstoff: "fuel-f1", file: "koo-f4", zwAuftraege: "zw-f1", smartAuftraege: "zw-f1" },
+    leser(x) {
+      const mit = (text) => ({ ...x, f: { ...x.f, text, roh: text } }), T = [["pers-f6", PERSONEN, "Anträge", ["antraege", "sonstige"], "welche anträge sind offen"], ["ln-f7", LN, "Leistungsnachweise", ["plan", "lnMagazin"], "welche leistungsnachweise muss ich prüfen"], ["fuel-f1", KRAFTSTOFF, "Tankanfragen", ["kraftstoff"], "welche tankanfragen sind offen"], ["koo-f4", KOORDINATION, "Entscheidungen", ["file"], "was wartet auf mich"], ["zw-f1", ZWILLING, "Zwilling", ["zwAuftraege"], "was wartet auf mein ja"]].map(([id, L, name, q, text]) => ({ name, ...teil(mit(text), id, L, q) }));
+      const mich = T.filter((t) => !t.recht); return zusammen("Das wartet auf eine Freigabe, soweit dein Profil es sieht:", mich.length ? mich : T, "Frag einen Teil einzeln für die ganze Liste, zum Beispiel: „Welche Anträge sind offen?“");
     },
   },
   "sm-f13": {   // « Was ist nicht zugeordnet? » (Z0, V5) : Kosten, Scans und Dateien ohne Baustelle, jeder Teil mit seinem Leser und seinem Recht

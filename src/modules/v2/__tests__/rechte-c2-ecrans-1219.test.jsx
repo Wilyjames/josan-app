@@ -100,6 +100,7 @@ describe("② chaque écran présent dans l'arbre, rendu sous les 16 profils", (
       if (!MODULE[schluessel]) { expect(fs.existsSync(path.join(WURZEL, e.datei))).toBe(false); return; }
       const K = (await MODULE[schluessel]())[e.export];
       expect(K, e.export).toBeTypeOf("function");
+      schalterLeserSetzen(() => ALLES_AN);   // 25.12.2026 : l'écran peut charger backendFlag.js (ZielPlanHost), qui pose son propre lecteur de clés après beforeEach
       for (const p of PROFILE) {
         alsProfil(p);
         const x = r(h(K, { ...(e.props || {}), ...(e.ich ? { ich: { drole: p } } : {}) }));
