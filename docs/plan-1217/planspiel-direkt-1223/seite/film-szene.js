@@ -7,7 +7,7 @@ const FILMSZ = (() => {
   if (!FILM.an) return { an: false };
   const TAG = 1440, VOR = 1 * TAG, NACH = 2 * TAG, BLENDE = 3, F = new Map(), html = document.documentElement; let W0 = 0, W1 = 0, reihe = [], blatt = null;
   /* ---- Orte: Wer am selben Ort ist, steht nebeneinander, immer an derselben Stelle ---- */
-  const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FILM.alle) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + p.art, m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
+  const FIG = () => FILM.alle.filter(p => p.art !== 'baustelle'); const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + p.art, m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
     for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
   const punkt = (ort, id) => { const o = O[ort] || O[id]; if (!o) return null; const d = PLATZ.get(ort + '|' + id) || [0, 0]; return [o.x + d[0], o.y + d[1]]; };
   const WEGE = new Map(); function strecke(w, id) { const k = w.von + '>' + w.nach + '|' + id; if (WEGE.has(k)) return WEGE.get(k); const a = punkt(w.von, id), b = punkt(w.nach, id); let r = null; if (a && b) { const R0 = Wege.route(O[w.von] || O[id], O[w.nach] || O[id]); r = Wege.linie([a, ...R0.pts.slice(1, -1), b]); } WEGE.set(k, r); return r; }
@@ -20,7 +20,7 @@ const FILMSZ = (() => {
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const [x, y, d] = Wege.bei(r, fahrt(Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))))); return { x, y, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
   /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
-  const sicht = (p, s) => (p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : s.zustand === 'abwesend' ? .35 : p.art === 'person' && s.zustand === 'frei' ? .62 : 1);
+  const sicht = (p, s) => (p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : TON[s.zustand] && (p.art === 'person' || s.zustand !== 'frei') ? TON[s.zustand] : 1), TON = { abwesend: .35, schlaeft: .42, unbekannt: .5, werkstatt: .5, frei: .66 };
   /* ---- Die Bilder einer Piste im Zeitfenster ---- */
   function bilder(p) {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
@@ -41,7 +41,7 @@ const FILMSZ = (() => {
   const FARBE = { arbeitet: C.mint, faehrt: C.gelb, geht: C.gelb, abwesend: '#8a99a5' };
   function hinstellen() {
     if (!blatt) { blatt = document.createElement('div'); blatt.id = 'film'; blatt.setAttribute('aria-hidden', 'true'); $('welt2').prepend(blatt); }
-    for (const p of FILM.alle) { if (F.has(p.id) || !O[p.id]) continue; const el = document.createElement('div'); el.className = 'ff ff-' + p.art; el.dataset.id = p.id; el.innerHTML = `<div class="ff2"><svg viewBox="-50 -64 100 90" width="100" height="90"><g>${Figur(p.art === 'fahrzeug' ? 'wagen' : 'mensch', p.art === 'fahrzeug' ? C.blau : '#9db4c6')}</g></svg></div>`; blatt.append(el); F.set(p.id, { p, el, in: el.firstChild, k: '' }); }
+    for (const p of FIG()) { if (F.has(p.id) || !O[p.id]) continue; const el = document.createElement('div'); el.className = 'ff ff-' + p.art; el.dataset.id = p.id; el.innerHTML = `<div class="ff2"><svg viewBox="-50 -64 100 90" width="100" height="90"><g>${Figur(p.art === 'fahrzeug' ? 'wagen' : 'mensch', p.art === 'fahrzeug' ? C.blau : '#9db4c6')}</g></svg></div>`; blatt.append(el); F.set(p.id, { p, el, in: el.firstChild, k: '' }); }
   }
   /* Haltung und Farbe: nur, wenn sich der Zustand ändert */
   function haltung(t) { F.forEach(f => { const s = FILM.stueck(f.p, t); if (!s) return; const d = s.weg ? (lage1(f.p, t) || {}).d || 1 : f.d || 1, k = s.zustand + '|' + d; if (k === f.k) return; f.k = k; f.d = d; f.in.dataset.z = s.zustand; f.in.style.setProperty('--bl', f.p.art === 'fahrzeug' ? d : 1); if (f.p.art === 'person') { const r = f.in.querySelector('rect'); if (r) r.style.fill = FARBE[s.zustand] || '#9db4c6'; } }); }
@@ -57,11 +57,11 @@ const FILMSZ = (() => {
   document.addEventListener('visibilitychange', () => { vorher = 0; });
   /* ---- Tippen und Zeigen: die Figur dort, wo sie gerade ist ---- */
   { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { bd = d; b = { ...O[f.p.id], x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
-  { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text + (u.o.film.ohneFahrt ? '. ' + KOSTEN.fzWort() : ''); } }; }
+  { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
   function bauen() {
     const K = ZUSATZ.kern; if (!K || !K.welt) return;
-    FILM.pisten(FILMPISTEN.bauen({ kerne: [K, K.naechste && K.naechste.kern], ma: MA, bs: BS, fz: DATEN.fz, heute: K.heute, reise: (p, b, km) => (km != null ? KOSTEN.fahrMin(km) : KOSTEN.reise(p, b).min) })); if (!FILM.alle.length) return;
+    FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER() })); if (!FILM.alle.length) return;
     WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
@@ -82,7 +82,7 @@ const FILMZ = (() => {
     const r = el.querySelector('input'); r.addEventListener('input', e => { e.stopPropagation(); zieht = 1; FILM.setzen(M0 + +r.value, { lauf: false }); }); const los = () => { if (!zieht) return; zieht = 0; if (weiter) FILM.los(); }; r.addEventListener('pointerdown', () => { weiter = FILM.lauf; }); r.addEventListener('change', los); }
   let M0 = 0, weiter = true;
   /* Was gerade passiert, in einem Satz. Eine Fahrt ohne bekannte Dauer wird gesagt, nicht gezeigt. */
-  function satz(t) { let a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; if (s.zustand === 'arbeitet') { a++; if (s.ohneFahrt) o++; } else if (s.weg) f++; } const l = [a ? `${a} ${a === 1 ? 'arbeitet' : 'arbeiten'}` : '', f ? `${f} unterwegs` : '']; return (l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz') + (o ? ` · bei ${o} ${KOSTEN.fzWort().replace('Fahrzeit', 'die Fahrzeit')}` : ''); }
+  function satz(t) { let a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; if (s.zustand === 'arbeitet') a++; else if (s.weg) f++; else if (s.zustand === 'unbekannt') o++; } const l = [a ? `${a} ${a === 1 ? 'arbeitet' : 'arbeiten'}` : '', f ? `${f} unterwegs` : '', o ? `bei ${o} fehlt der Ort` : '']; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
   function zeigen(t, ganz) {
     const da = hier(); $('zeit').classList.toggle('film', !!da); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
     M0 = t < M0 || t >= M0 + 1440 || !M0 ? mitternacht(t) : M0; const u = KERN.berlinTeile(Math.floor(t)).uhr, sek = FILM.tempo === 1 && FILM.lauf ? ':' + String(Math.floor((t % 1) * 60)).padStart(2, '0') : '', r = el.querySelector('input'); if (!zieht) r.value = t - M0; r.style.setProperty('--p', ((t - M0) / 14.4) + '%');

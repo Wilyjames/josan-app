@@ -104,7 +104,6 @@ faden.js
 einst-vorn.js
 einst-themen.js
 teile/c6-legende.js
-film-probe-pisten.js
 film-uhr.js
 film-szene.js
 teile/d1-fenster.js
