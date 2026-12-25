@@ -19,4 +19,4 @@
 
 **Droits** : la page ne montre que ce que la lecture du profil contient déjà.
 
-**Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/film-schalter-1225.test.js` ; page : `abnahme/test-77-zeitfilm.mjs`, `test-78-fuenf-stunden.mjs`, `pruefen-film.mjs`.
+**Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/film-schalter-1225.test.js` ; page : `abnahme/test-77-zeitfilm.mjs`, `abnahme/test-78-fuenf-stunden.mjs`, `pruefen-film.mjs`. **Mesure** : `scripts/zwilling-loest-1224/film.mjs --an zwilling:zeitfilm_1225 --streng ja`.
