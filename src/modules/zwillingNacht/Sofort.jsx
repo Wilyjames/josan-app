@@ -32,11 +32,11 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes h4{margin:0;padding:10px 0 2px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700}
 .zes-klaeren{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .zes-tun{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:36px;margin:0;padding:0 14px;border-radius:8px;font-size:.875rem;justify-content:center;white-space:nowrap}
+.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:36px;margin:0;padding:0 14px;border-radius:8px;font-size:var(--fs-md);justify-content:center;white-space:nowrap}
 .zes-oder{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--linie-weich)}
 .zes-oder>span{flex:1 1 100%;font-size:var(--fs-sm);color:var(--tx-muted)}
-.zes-oder button{flex:1 1 auto;min-height:36px;margin:0;padding:0 14px;border-radius:8px;font-size:.875rem;justify-content:center;overflow-wrap:anywhere}
-.zes-an{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linie-weich);font-size:.875rem;line-height:1.5;color:var(--tinte);overflow-wrap:anywhere}
+.zes-oder button{flex:1 1 auto;min-height:36px;margin:0;padding:0 14px;border-radius:8px;font-size:var(--fs-md);justify-content:center;overflow-wrap:anywhere}
+.zes-an{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-md);line-height:1.5;color:var(--tinte);overflow-wrap:anywhere}
 body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 @media (max-width:620px){.zes{left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.zes-tun button,.zes-oder button{min-height:44px}}`;

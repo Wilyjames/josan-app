@@ -1,4 +1,5 @@
 // ZWILLING-SMART-4, 24.12.2026 : une ligne par plan, SA différence — la même fonction pour le bureau et pour la ville. Monde inventé.
+import { euro } from "../format.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import vm from "node:vm";
@@ -27,10 +28,10 @@ describe("la différence de chaque plan", () => {
   });
   it("les euros seulement à qui a le droit ; un inconnu ne se compare pas", () => {
     const a = plan([S(1, [1])], { eur: 100, km: 80 }), b = plan([S(1, [2])], { eur: 88, km: 60 });
-    expect(planUnterschiede([a, b], { betraege: true })[1]).toBe("Anders als Plan A: Person 2 statt Person 1, 12 € weniger.");
+    expect(planUnterschiede([a, b], { betraege: euro })[1]).toBe("Anders als Plan A: Person 2 statt Person 1, 12,00 € weniger.");
     const ohne = planUnterschiede([a, b]); expect(ohne.join(" ")).not.toMatch(/€/); expect(ohne[1]).toMatch(/20 km weniger Fahrt/);
-    expect(planUnterschiede([a, { ...b, eur: null, km: null }], { betraege: true })[1]).toBe("Anders als Plan A: Person 2 statt Person 1.");
-    expect(planUnterschiede([a, { ...b, geschaetzt: true }], { betraege: true })[1]).toMatch(/etwa 12 € weniger/);
+    expect(planUnterschiede([a, { ...b, eur: null, km: null }], { betraege: euro })[1]).toBe("Anders als Plan A: Person 2 statt Person 1.");
+    expect(planUnterschiede([a, { ...b, geschaetzt: true }], { betraege: euro })[1]).toMatch(/etwa 12,00 € weniger/);
   });
   it("beaucoup de noms : le premier et le nombre ; deux lignes ne sont jamais identiques", () => {
     const a = plan([S(1, [1, 2, 3])]), b = plan([S(1, [4, 5, 6])]), c = plan([S(1, [4, 5, 7])]);
