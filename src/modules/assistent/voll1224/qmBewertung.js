@@ -34,7 +34,7 @@ function ortAmTag(o, kopf, alle) {
 async function neuLesenGeste(o) {
   const bsp = "Zum Beispiel: Erfasse einen Vorfall in Hanau: Warnweste nicht getragen, Max Muster"; const { kopf, text } = teilen(o.satz); const w = person(o, `${kopf} ${text}`); if (w.halt) return w; if (!(await o.lesen.bwNotation())) return { halt: UNGELESEN };
   const ort = ortGenannt(kopf, o.welt) || ortAmTag(o, kopf, w.alle), namen = w.alle.map((x) => x.name); let was = text; for (const n of namen) was = was.replace(new RegExp(`(?:,\\s*|\\s+(?:und|von|bei|durch)\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), ""); was = ohneEnde(was);
-  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
+  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; const am = tageIm(kopf, o.jetzt); if (am.length === 1) { zeilen.push(["Tag", anzeigeTag(am[0])]); if (was) was = `${was}, am ${anzeigeTag(am[0])}`; }   /* 25.12. : der Vorfall hat kein eigenes Feld für den Tag, er steht im Text */ if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
   return { zeilen, offen: [namen.length ? `${namen.length === 1 ? `${namen[0]} wird` : "Alle Genannten werden"} um eine Stellungnahme gebeten. Die Bewertung ändert sich dadurch nicht.` : "Niemand wird gefragt, solange niemand genannt ist."], schritt: schritt(BW_TUER.NEU, { baustelle: ort, betreff: was, verursacher: w.alle.map((x) => x.maId), ruf: rufNeu() }, "Den Vorfall eintragen") };
 }
 async function erledigtLesen(o) {
