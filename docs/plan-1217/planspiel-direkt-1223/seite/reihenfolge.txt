@@ -153,4 +153,5 @@ drehen.js
 rundgang.js
 wahlknopf.js
 datumfeld.js
+bild-fein.js
 ende.js
