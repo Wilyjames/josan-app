@@ -175,3 +175,10 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Cause trouvée : une vieille couche disait « je connais » et ma lecture n'était pas essayée.
 - Réparé aussi : « trag ein Mangel ein » et « wen anders der fährt », deux mauvaises cartes du train 41b.
 - En cours : les dates (c4/ma-zeit-1224). « seit Montag », « von Montag bis Mittwoch », « bis Ende Januar », « vor zwei Wochen », « über die Feiertage » : un seul endroit pour toutes les questions.
+
+## 25.12. 02:20 · les dates
+- Fait : 2fc4b0fb092 sur `c4/ma-zeit-1224`, dans « À poser ». S1 avait écrit la même lecture des dates : je garde la sienne (`zeitSpanne1224.js`), la mienne (`zeitStueck1225.js`) ne remplit que ce qui manque. Une seule entrée : `zeitLesen`.
+- Vu dans l'app montée (banc, données inventées) : 32 phrases, les dates du bureau justes 7 sur 7.
+- Encore imparfait au téléphone : « frei morgen und übermorgen » (Wily demande), « bis achtzehn uhr gearbeitet » (il redemande), « mes équipements sont arrivés » (refus au lieu d'un message).
+- Pas essayé : vrai téléphone, vraie voix, vraie base.
+- Ensuite : les 97 phrases ratées de Z0 (`wily-fehler/passage2-train43/MA-1.md`).
