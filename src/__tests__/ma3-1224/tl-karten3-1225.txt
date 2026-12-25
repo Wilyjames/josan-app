@@ -1,4 +1,4 @@
-g:team|kannst du den jungs in probeheim stecken dass morgen erst um 8 losgeht
+nachricht-senden|kannst du den jungs in probeheim stecken dass morgen erst um 8 losgeht
 g:team|mannschaft musterstadt: bitte alle psa komplett mitbringen
 nachricht-senden|enno soll mich mal anrufen
 nachricht-senden|schreib joris er soll den schlüssel vom container mitbringen

@@ -35,9 +35,13 @@ function heuteOderWoche(roh, satz, jetzt) {
   const steht = [in7, da].find((d) => satz.includes(d)); if (!steht) return null; const mit = (d) => satz.split(steht).join(d);
   return { kopf: "Bis wann genau?", mehr: ["Heute ist selbst dieser Wochentag."], frage: "Heute oder in einer Woche?", chips: [{ text: `Heute, ${da.slice(0, 6)}`, frage: mit(da) }, { text: `In einer Woche, ${in7.slice(0, 6)}`, frage: mit(in7) }] };
 }
-/** « sag den Leuten, dass sie Helme mitbringen sollen » : an sie selbst heißt das « Bitte Helme mitbringen ». */
-const anSie = (r) => (typeof r === "string" ? r.replace(/^(Gib dem Team(?: in .+?)? Bescheid: )Sie (?:sollen|müssen) (?:bitte )?(.{4,})$/u, "$1Bitte $2") : r);
-export function tlAuftrag(roh, o = {}) { const r = anSie(tlGelesen(roh, o)), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
+/** « sag den Leuten, dass sie Helme mitbringen sollen » : an sie selbst heißt das « Bitte Helme mitbringen ». Fängt der Text mit einem Tag an, geht er an das Team dieses Tages. */
+function anSie(r, jetzt) {
+  const m = typeof r === "string" ? /^Gib dem Team in (.+?)(?: (heute|morgen|übermorgen))? Bescheid: (.+)$/u.exec(r) : null; if (!m) return r;
+  const text = m[3].replace(/^Sie (?:sollen|müssen) (?:bitte )?(.{4,})$/u, "Bitte $1"), wort = m[2] || (/^(heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?![\p{L}\s]*\bfrüh?schicht)(?=\s)/iu.exec(text) || [])[1], tag = wort ? tagIso(wort, jetzt, false) : null;
+  return tag ? `Schick dem Team von ${m[1]} am ${anzeigeTag(tag)} eine Nachricht: ${text}` : `Gib dem Team in ${m[1]} Bescheid: ${text}`;
+}
+export function tlAuftrag(roh, o = {}) { const r = anSie(tlGelesen(roh, o), o.jetzt || new Date()), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
 function tlGelesen(roh, o = {}) {
   const r0 = lesenTl(roh, o), fr = typeof r0 === "string" ? /^(Frag [^:]{4,40}: )(Wann|Wo|Wie|Was|Warum|Wer) (.+)\?$/u.exec(r0) : null, r = fr ? `${fr[1]}${fr[2]} ${frageAus(fr[2], fr[3])}?` : r0, orte = o.orte || [], t = typeof r === "string" && orte.length > 1 ? /^Gib dem Team Bescheid: (.+)$/u.exec(r) : null; if (!t) return r;
   return { kopf: `Verstanden, Bescheid an das Team: ${t[1]}`, frage: "Welche Baustelle ist es?", chips: orte.slice(0, 3).map((x) => ({ text: x, frage: `Schick dem Team von ${x} am ${anzeigeTag(tagIso((R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(t[1]) || [])[1] || "heute", o.jetzt || new Date(), false))} eine Nachricht: ${t[1].replace(/[.!]+$/u, "")}.` })) };   // ohne Baustelle weiß die Karte nicht, wer das Team ist
