@@ -125,7 +125,7 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
   return klein(s) === klein(q) ? null : s;
 }
 /** Der Satz als klarer Auftrag, oder `null`. S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist ; sonst helfen auch VORNE und MEHR (klartextMehr1225.js). */
-export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...VIER, ...R] : [...VORNE, ...DREI, ...R, ...MEHR], roh, z);
+export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...VIER, ...R] : [...VORNE, ...DREI, ...VIER, ...R, ...MEHR], roh, z);
 /** Dieselben Regeln für einen Satz, den ein Geste schon nähme : nur die, die ein falsch gelesenes Wort richtigstellen (klartextDrei1225.js, drittes Feld). */
 export const klartextVor = (roh, z) => lauf(DREI_VOR, roh, z);
 const DREI_VOR = DREI.filter((r) => r[2]);
