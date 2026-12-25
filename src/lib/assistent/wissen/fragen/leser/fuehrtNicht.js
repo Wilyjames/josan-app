@@ -175,6 +175,11 @@ export const FUEHRT_NICHT = Object.freeze({
   plakette: ["Maut, Vignette und Plaketten führt die App nicht.", "TÜV und Termine in der Werkstatt sage ich dir."],
   garantie: ["Kaufdatum, Garantie und Seriennummer führt die App nicht.", "Bestand, Ausgaben und Schäden sage ich dir."],
   haustier: ["Ob Haustiere oder Rauchen in einer Unterkunft erlaubt sind, führt die App nicht.", "Das steht im Mietvertrag."],
+  funk: ["Funkkanal und Rufgruppe einer Baustelle führt die App nicht.", "Das steht in der Betra und im Sicherungsplan."],
+  rettungsplan: ["Einen Rettungsplan führt die App nicht als eigenes Feld.", "Liegt er als Datei bei der Baustelle, steht er in ihrem Postfach. Im Notfall gilt: 112 anrufen."],
+  nebenjob: ["Nebentätigkeiten führt die App nicht als eigenes Feld.", "Liegt ein Schreiben in der Akte, steht es bei den Dokumenten der Person."],
+  betriebsferien: ["Betriebsferien führt die App nicht als eigenen Eintrag.", "Urlaub der einzelnen Personen und Tage ohne Schicht sage ich dir."],
+  umsatzsteuer: ["Was ans Finanzamt geht, rechnet die App nicht.", "Das macht das Steuerbüro. Umsatz und Kosten sage ich dir."],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
