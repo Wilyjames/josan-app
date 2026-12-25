@@ -273,9 +273,9 @@ Aucun de ces fichiers n'est un écran.
 | lib/pflichten/index | porte d'entrée du registre ; les écrans importent ses fichiers directement |
 | lib/huelle | dit si l'app tourne dans une enveloppe iOS ; pas encore d'enveloppe |
 | lib/assistent/wissen/fragen/katalogListe1224, lib/assistent/ohrSaetze1224 | listes pour les modèles de S5 et de l'oreille (essais et entraînement) |
-| lib/aufbewahrung | durées de conservation, **sans écran** : jamais branché |
-| lib/planMitteilung | « Plan senden » remplace le message d'avant non lu au lieu d'empiler ; préparé le 06.11., annulé par le coordinateur le même mois (2af9051c6c6) |
-| lib/stimme/lauteLager | la voix de Wily sans réseau, **jamais branché** : hors réseau, c'est la voix du téléphone qui parle |
+| lib/aufbewahrung | **branché le 25.12.** (4e88849f065, clé `stammdaten:aufbewahrung_1225`, éteinte) : Stammdaten, tout en bas, une ligne fermée ; 16 sortes de pièces, aucune durée fixée : c'est au Chef de les donner ; rien ne s'efface |
+| lib/planMitteilung | **branché le 25.12.** (c7d40b3aa70, clé `planung:plan_ersetzt_ungelesen_1225`, éteinte). Annulé le 06.11. parce que l'ancien message devait aller dans un magasin neuf, refusé à la Disposition ; il reste maintenant dans le nouveau message : la raison ne tient plus. Joué dans l'app : deux envois, 23 messages avant, 15 après, l'ancien texte se relit |
+| lib/stimme/lauteLager | **branché le 25.12.** (de2efa482e5, clé `josan:wily_ohne_netz_1225`, éteinte). Ce n'est pas une autre voix : c'est le programme des sons gardé sur l'appareil. Joué dans l'app, réseau coupé : éteinte, Wily se tait et le téléphone parle ; allumée, Wily parle, 0 appel. Clarté mesurée : Wily 12 mots faux sur 151, ancienne voix d'Android 5 sur 151 ; les voix d'aujourd'hui de Google et d'Apple n'ont pas pu être mesurées. À écouter : `captures/fonctions-2/sans-reseau-wily.mp3` et `sans-reseau-android-pico.mp3` |
 
 ### planspiel1215 (20) et planspielFassung (6), JUMEAU-2, 25.12.
 | Fichier | Verdict |
