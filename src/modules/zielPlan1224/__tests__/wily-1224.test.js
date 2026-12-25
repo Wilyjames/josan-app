@@ -101,3 +101,5 @@ describe("les deux gestes", () => {
     expect((await NIMM.lesen(O("Nimm Plan B", { jetzt: new Date(JETZT.getTime() + ZP_GEDAECHTNIS_MS + 1000) }))).halt).toMatch(/keine Pläne/);
   });
 });
+
+it("« 12 zusätzliche Leute » : en plus de ceux qui sont là", () => { expect(zielAusSatz("Baustelle Nord, 12 zusätzliche Leute, KW 2")).toMatchObject({ baustelle: "Nord", anzahl: 12, kw: 2, zusaetzlich: true }); expect(zielAusSatz("Baustelle Nord, 12 Leute, KW 2").zusaetzlich).toBeUndefined(); });
