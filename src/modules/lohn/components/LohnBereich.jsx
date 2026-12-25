@@ -801,6 +801,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); toast && (frei && frei.wartet ? toast(tt(FREIGABE_IN_SCHLANGE_TEXT), "warn") : toast(tt("Lohn freigegeben")));
     } catch (e) { setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
+  const nichtFrei = () => resA.rows.filter((A) => !istFreiFuerExport(A.name, A)).map((A) => ({ name: A.name, maId: maIdVon(A.name, A) }));
   const freiZahl = () => ({ frei: resA.rows.filter((A) => istFreiFuerExport(A.name, A)).length, alle: resA.rows.length });   // 25.12 (A6) : was die Rückfrage über den Monat sagt
   const freigabeZurueck = async (name, A = null) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
@@ -899,7 +900,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const ja = await frage({
         titel: tt("DATEV-Export"),
         text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
-        details: folgenVorGesteAn() ? <FolgenLohnTor geste="datev" daten={{ monat: mk, alle: resA.rows.length, ohne: resA.rows.filter((A) => !istFreiFuerExport(A.name, A)).map((A) => ({ name: A.name, maId: maIdVon(A.name, A) })) }} /> : `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
+        details: folgenVorGesteAn() ? <FolgenLohnTor geste="datev" daten={{ monat: mk, alle: resA.rows.length, ohne: nichtFrei() }} /> : `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
         okLabel: tt("Datei jetzt erstellen"), gefahr: false,
       });
       if (!ja) return;
@@ -1327,7 +1328,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
       <LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />{/* M3.w11d · lohn:gruppe_maid_1122 : AN seulement, ce qui n'est à personne ; AUS : rien */}<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AusfallVma rows={resA.rows} monat={mk} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} onZiel={onZiel} /><AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
-        : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung} standFrisch={standFrisch} frageLive={<BetragLive frisch={monatFrisch} satz={() => betragAnders(resA.rows)} />}
+        : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung} standFrisch={standFrisch} frageLive={<><BetragLive frisch={monatFrisch} satz={() => betragAnders(resA.rows)} />{folgenVorGesteAn() && <FolgenLohnTor geste="abschluss" daten={{ monat: mk, alle: resA.rows.length, ohne: nichtFrei() }} />}</>}
           lohnRes={resA} abzugSperre={abzugSperre} planTor={planTor} planHinweis={planFrueher ? planFrueherText(kwFrueher) : ""} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>

@@ -836,6 +836,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                 ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
                 : tt("J-30 · J-7")}
             </div>
+            {form.id && <FolgenBueroTor geste="typ" daten={{ typId: form.id, nachher: { ...((vw.dokumentTypen || []).find((t) => t.id === form.id) || {}), ...form } }} />}
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
@@ -1408,6 +1409,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   <AnfordernKnopf vw={vw} toast={toast} maId={maId} typId={d.typId}
                     typName={d.typName} dokumentId={d.id} akteur={akteur} />
                 </span>
+                {!wacheFehler && pr !== "geprueft" && <FolgenBueroTor nurWenn geste="dokument" daten={{ was: "geprueft", maId, dokument: { id: d.id, typId: d.typId } }} />}
               </div>); })()}
             {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}{d.pruefung && d.pruefung.notizMaskiert && <div className="kf-item-g">🔒 {tt(MEDIZIN_NOTIZ_MASKE_HINWEIS)}</div>}   {/* VW-04 · K09.15b (AN personal:medizin_dokument_maske) */}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}

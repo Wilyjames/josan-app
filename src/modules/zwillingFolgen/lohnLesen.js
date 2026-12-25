@@ -5,7 +5,7 @@ export async function lohnStand(profil, monat = null) {
   const k = `${profil}|${monat || ""}`; if (gemerkt && gemerkt.k === k && Date.now() - gemerkt.am < HALTEN) return gemerkt.p;
   const p = (async () => {
     const [{ lohnKetteLesen }, { istFreigegeben }, { lohnZeileFreigabeId }] = await Promise.all([import("../lohn/kette1223/lesen.js"), import("../lohn/repository.js"), import("../lohn/lohnGruppeMaId.js")]), D = await lohnKetteLesen({ profil, monat }); if (!D || D.darf === false || !D.jePerson || D.planFehlt) return null;
-    return { ...D, istFrei: (A) => !!D.freigaben && istFreigegeben(D.freigaben, D.monat, lohnZeileFreigabeId(D.sd, A.name, A), A) };
+    return { ...D, heute: berlinTag(new Date()), istFrei: (A) => !!D.freigaben && istFreigegeben(D.freigaben, D.monat, lohnZeileFreigabeId(D.sd, A.name, A), A) };
   })();
   gemerkt = { k, am: Date.now(), p }; p.then((x) => { if (!x) gemerkt = null; }, () => { gemerkt = null; }); return p;
 }

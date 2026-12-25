@@ -64,6 +64,14 @@ describe("Lohn", () => {
     expect(LO.auszahlungSicht(D, { maId: "M1", betrag: 1000 }).neu).toBe(undefined);
     expect(LO.auszahlungSicht(D, { maId: "M2", betrag: 100 }).satz).toContain("schon frei");
   });
+  it("un mois pas fini : « bisher », jamais un total qu'on n'a pas ; un mois à venir : pas de faux manque", () => {
+    expect(LO.auszahlungSicht({ ...D, heute: "2026-12-10" }, { maId: "M1", betrag: 100 }).satz).toMatch(/bisher 800,00 € .* 700,00 €/u);
+    const n = LO.auszahlungSicht({ ...D, heute: "2026-11-30" }, { maId: "M1", betrag: 5000 }); expect(n.art).toBe("ruhig"); expect(n.satz).toContain("noch nicht verdient");
+    expect(LO.auszahlungSicht({ ...D, heute: "2026-11-30" }, { maId: "GIBTS-NICHT", name: "Ohne Zeile", betrag: 50 }).satz).toContain("noch nicht verdient"); // vor dem Monat hat niemand eine Zeile : kein « keinen Lohn »
+  });
+  it("fermer le mois : qui n'est pas libéré est nommé ; tout libéré : dit", () => {
+    const s = LO.abschlussSicht({ ohne: [{ name: "Ben Muster", maId: "M1" }], alle: 9, monat: "2026-12" }); expect(s.was).toContain("noch nicht frei: Ben Muster"); expect(s.loesen.dinge).toHaveLength(1); expect(LO.abschlussSicht({ ohne: [], alle: 9, monat: "2026-12" }).satz).toContain("Alle 9 Löhne");
+  });
   it("sans « Beträge je Person », ou pas lu : aucun montant", async () => {
     expect(LO.auszahlungSicht({ ...D, jePerson: false }, { maId: "M1", betrag: 100 })).toBe(null);
     expect(await lohnGerechnet("auszahlung", { maId: "M1", betrag: 1 }, "qm", { lohnStand: async () => null })).toBe(null);

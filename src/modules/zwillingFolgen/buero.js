@@ -51,7 +51,7 @@ export function dokumentSicht(S, { was, dokument = {}, maId = "", heute }) {
     return sicht({ zahl: viele(l.length, "Schicht", "Schichten"), was: V.zu.length ? `${l.length === 1 ? "ist" : "sind"} für ${name} dann gesperrt, zuerst ${ohnePunkt(erst)}` : `von ${name} ${l.length === 1 ? "läuft" : "laufen"} dann ohne gültigen Nachweis, zuerst ${ohnePunkt(erst)}. Die Sperre dafür ist aus, die Planung bleibt`,
       loesung: { da: true, satz: "Beste Lösung: den neuen Nachweis gleich anfordern." }, teile: teile(l), loesen: stueck(id, typId, name) });
   }
-  if (V.auf.length) return ruhig(`Damit ${V.auf.length === 1 ? "ist" : "sind"} ${viele(V.auf.length, "Schicht", "Schichten")} von ${name} wieder erlaubt, zuerst ${ohnePunkt(zeile(V.auf[0]))}.`);
+  if (V.auf.length) return { wirkt: true, ...ruhig(`Damit ${V.auf.length === 1 ? "ist" : "sind"} ${viele(V.auf.length, "Schicht", "Schichten")} von ${name} wieder erlaubt, zuerst ${ohnePunkt(zeile(V.auf[0]))}.`) };
   if (!schichten.length) return ruhig(`${name} hat ab heute keine geplante Schicht. Im Plan ändert sich nichts.`);
   return ruhig(schichten.every((e) => offen(S, id, e)) ? `Die Planung bleibt: ${name} darf ${schichten.length === 1 ? "die geplante Schicht" : `alle ${schichten.length} geplanten Schichten`} weiter machen.` : `Für ${schichten.length === 1 ? "die geplante Schicht" : `die ${schichten.length} geplanten Schichten`} von ${name} ändert sich nichts.`);
 }
