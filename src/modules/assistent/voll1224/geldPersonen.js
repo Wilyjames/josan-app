@@ -48,7 +48,7 @@ async function aufnahmeLesen(o) {
   if (maVon(o.welt).some((m) => klein(m && m.name) === klein(name))) return { halt: `${name} steht schon bei den Personen. Es wird nichts angelegt.`, zeilen };
   const frueher = Object.values(sdVon(o.welt).austritte || {}).some((a) => a && klein(a.name) === klein(name)); const fehlt = [["tel", "Telefon"], ["email", "E-Mail"], ["geburtstag", "Geburtstag"], ["eintritt", "Eintritt"], ["start", "Startpunkt"]].filter(([k]) => !neu[k]).map(([, w]) => w);
   return { zeilen, offen: [...(frueher ? ["Eine Person mit diesem Namen war schon einmal hier. Wily legt trotzdem eine neue an."] : []), ...(fehlt.length ? [`Noch nicht genannt: ${kurz(fehlt)}. Das trägst du später in der Zeile ein.`] : []), "Wily verschickt keine Einladung, trägt keinen Stundensatz ein und plant die Person nicht ein."],
-    schritt: { porte: PERSON_TUER.AUFNAHME, args: { id: uid(), felder: neu, ...wer(o) }, text: `${name} bei den Personen anlegen` } };
+    schritt: { porte: PERSON_TUER.AUFNAHME, args: { id: uid(), neueKennung: true, felder: neu, ...wer(o) }, text: `${name} bei den Personen anlegen` } };
 }
 
 export const PERSONEN_GESTEN = Object.freeze([{ id: "aufnahme", titel: "Neue Person aufnehmen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: RE, lesen: aufnahmeLesen }]);

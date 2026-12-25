@@ -1,7 +1,7 @@
 // WILY · KURZE AUFTRÄGE, WIE MAN SIE IM BÜRO SAGT (A5, 25.12.2026) — aufgerufen von unterwegs.js (clé `josan:zwilling_eins_1223`). PUR.
 // « joris is wieder gesund ab morgen », « enno zwei tage abfeiern 29 und 30 », « plan raus an alle für kw 53 » werden der Satz, den der Auftrag liest. Der Auftrag behält Karte, Recht und « Ja ».
 // Nichts wird dazuerfunden : fehlt ein Name oder ein Tag, bleibt der Satz, wie er ist. Eine Frage ist nie ein Auftrag.
-import { frageMitten } from "../../lib/assistent/frageMitten1225.js"; import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
+import { klarSatz, klarSchon } from "./voll1224/klarSatz1225.js"; import { frageMitten } from "../../lib/assistent/frageMitten1225.js"; import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { kurzHaus } from "./kurzHaus1225.js"; import { kurzTaeglich } from "./kurzTaeglich1225.js"; import { kurzBuero } from "./kurzBuero1225.js"; import { geglaettet } from "../../lib/assistent/freieSaetze1225.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
 const WORT = Object.freeze({ is: "ist", nich: "nicht", net: "nicht", ne: "eine", nem: "einem", nen: "einen", n: "einen", ma: "mal", heut: "heute", sin: "sind", dat: "das", bissl: "etwas" });
@@ -37,7 +37,7 @@ const REGELN = [
   (s) => { if (!/\b(?:wochen)?plan\b/iu.test(s) || !/\b(?:raus|rausschicken|rausgeben|verschicken|versenden|an\s+alle)\b/iu.test(s) || /\b(?:aus\s+dem|nicht)\b/iu.test(s) || /^(?:bitte\s+)?schick\S*\s+den\s+plan/iu.test(s)) return null; const k = /\bkw\s?(\d{1,2})\b/iu.exec(s), w = /\b(diese|nächste|kommende)\s+woche\b/iu.exec(s); return k || w ? `Schick den Plan für ${k ? `KW ${k[1]}` : `${w[1].toLowerCase()} Woche`} an alle` : null; },
   // wieder gesund ; länger krank
   (s, d) => { if (!d.p || !/\b(?:wieder\s+(?:gesund|fit|da|arbeitsfähig)|gesund\s*geschrieben)\b/iu.test(s) || (!/gesund|krank|arbeitsfähig/iu.test(s))) return null; const t = T(s, "(?:ab\\s+|am\\s+)?"); return `Beende die Krankmeldung von ${d.p}${t ? `, gesund ab ${wie(t)}` : ""}`; },
-  (s, d) => { if (!d.p || !/\bkrank|\battest\b|\bkrankenschein\b|\bkrankschreibung\b|\bau\b/iu.test(s) || !(/\bverl[äa]nger/iu.test(s) || /\b(?:bleibt|noch|weiter(?:hin)?|immer\s+noch|länger)\b.*\bbis\b/iu.test(s)) || /\burlaub\b/iu.test(s)) return null; const t = T(s, "bis\\s+(?:zum\\s+|einschließlich\\s+)?"); return t ? `Verlängere die Krankmeldung von ${d.p} bis ${wie(t)}` : null; },
+  (s, d) => { if (!d.p || !/\bkrank|\battest\b|\bkrankenschein\b|\bkrankschreibung\b|\bau\b/iu.test(s) || !(/\bverl[äa]nger/iu.test(s) || /\b(?:bleibt|noch|weiter(?:hin)?|immer\s+noch|länger)\b.*\bbis\b|\bbis\b.*\b(?:weiter(?:hin)?|immer\s+noch|länger)\b/iu.test(s)) || /\burlaub\b/iu.test(s)) return null; const t = T(s, "bis\\s+(?:zum\\s+|einschließlich\\s+)?"); return t ? `Verlängere die Krankmeldung von ${d.p} bis ${wie(t)}` : null; },
   // krank, in den Abteilungen, die personalOrdre nicht kennt
   (s, d) => (d.p && /\bkrank/iu.test(s) && !/\b(?:erinner|frag|schreib|schick|ersatz|fahrt|fahrer)/iu.test(s) ? personalOrdre(d.roh, { ...d.z, kontext: { ...d.z.kontext, drole: "verwaltung" } }) : null),
   // Urlaub doch nicht
@@ -58,6 +58,7 @@ const REGELN = [
   // sich selbst erinnern : « am 30. dass ich … », ohne Uhrzeit um 8 Uhr, die Karte zeigt sie
   (s) => { const m = new RegExp(`^(?:bitte\\s+)?erinner\\S*\\s+mich\\s+(?:mal\\s+)?(?:am\\s+)?(${TAG})(?:\\s+um\\s+(\\d{1,2}(?:[:.]\\d{2})?)(?:\\s*uhr)?)?\\s*,?\\s+(?:dass\\s+ich\\s+|an\\s+|daran,?\\s+dass\\s+ich\\s+)(.+)$`, "iu").exec(s); return m ? `Erinnere mich ${/^(?:heute|(?:über)?morgen)$/iu.test(m[1]) ? "" : "am "}${wie(m[1])} um ${m[2] ? uhr(m[2]) : "8"} Uhr: ${haupt(gross(m[3].replace(/\bmach$/iu, "machen").replace(/\bmuss$/iu, "").trim()))}` : null; },
   // eine Notiz zu einer Person
+  (s, d) => { const m = d.p && /^(.{12,}?),?\s+(?:schreib|notier|vermerk)\S*\s+(?:dir\s+|mir\s+)?(?:das|es)\s+(?:dazu|auf|rein|dahin)$/iu.exec(s); return m ? fuerMich(d, `Notiz zu ${d.p}: ${m[1]}`) : null; },   // « Alba kriegt keine Lampe mehr, bis die alte wieder da ist, schreib das dazu »
   (s, d) => { const m = d.p && /^(?:bitte\s+)?(?:notier|vermerk|schreib)\S*\s+(?:mal\s+)?(?:bei|zu|für)\s+.+?,?\s+dass\s+(.+)$/iu.exec(s); return m ? fuerMich(d, `Notiz zu ${d.p}: ${m[1]}`) : null; },
   // Mitfahren
   (s, d) => { if (d.personen.length !== 2 || !/\bfähr(?:t|st)\b.*\b(?:bei|beim|mit)\b.*\bmit\b/iu.test(s) || /\bnicht\b/iu.test(s)) return null; const t = T(s, "(?:ab\\s+|am\\s+)?"); return `Nimm ${d.personen[0]}${t ? ` ${/^(?:heute|morgen|übermorgen)$/iu.test(t) ? "" : "am "}${wie(t)}` : ""} in die Fahrgemeinschaft von ${d.personen[1]}`; },
@@ -126,6 +127,7 @@ function tageKlar(s, jetzt) {
 const mitTermin = (n, drole, jetzt) => { if (!n || !/^Weise .* eine Aufgabe zu:/u.test(n) || /, bis \S/u.test(n) || (EIGEN[drole] && n.startsWith(`Weise ${EIGEN[drole]} `))) return n; const i = berlinTagPlus(berlinTag(jetzt), 7); return `${n}, bis ${i.slice(8, 10)}.${i.slice(5, 7)}.${i.slice(0, 4)}`; };
 /** Der kurze Satz als ganzer Auftrag ; `null` : keiner von diesen, oder er steht schon so da. */
 export function kurzAuftrag(q, z = {}, { nurNeu = false } = {}) {
+  { const dr = z.kontext && z.kontext.drole, k = klarSatz(q, dr); if (k) return k; if (dr && dr !== "mitarbeiter" && klarSchon(ohnePunkt(q), dr)) return null; }   // S2 25.12 : die Tafel der klaren Sätze (voll1224/klarSatz1225.js)
   const roh = ohnePunkt(q), drole = z.kontext && z.kontext.drole; if (!drole || drole === "mitarbeiter" || !roh || roh.length > 260 || FRAGT.test(roh) || frageMitten(roh) || /^(?:schick|schreib|sag|weise?|leg|frag|erinner)\S*\b[^:]*:\s/iu.test(roh)) return null;
   const worte = woerterDerWelt(z.welt) || {}, l = maVon(z.welt), namen = new Set(l.flatMap((m) => klein(m && m.name).split(/[\s-]+/u))), s = tageKlar(geglaettet(roh.replace(/^(?:jetzt|gerade|achtung|info|wichtig|kurz)\b[^:]{0,30}:\s+/iu, "").replace(/^((?:bitte\s+)?(?:mach|leg|erstell|bild|stell)[^:]{2,50}?(?:truppe|fahrt|gruppe|fahrgemeinschaft|besatzung)[^:]{0,30}):\s+/iu, "$1, "), worte).replace(/[\p{L}']+/gu, (w) => (namen.has(klein(w)) || !Object.hasOwn(WORT, klein(w)) ? w : WORT[klein(w)])).replace(/\s+/gu, " "), z.jetzt || new Date());
   const neu = NEU(s, l.map((m) => klein(m && m.name))); if (neu) return klein(neu) === klein(roh) ? null : neu;

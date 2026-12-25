@@ -65,7 +65,8 @@ it("ohne Grund, ohne Recht, geschlossener Monat, Schlüssel aus : die Tür sagt 
 
 it("der Zwilling : 4 mit Papierkorb, 3 ohne ; Rückgängig bringt nur zurück, was dieser Schritt weggelegt hat", async () => {
   _bancGestenLeeren(); registrieren(); const vor = kern(await lies());
-  for (const [name, c] of [["rs.material.ablauf.katalog.inventarLoeschen", { id: "a1" }], ["rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren", {}]]) {
+  expect(gesteDeckel(gesteVon("rs.material.ablauf.uebergabe_nachsorge.chefin.bewegungenLeeren"), {})).toBe(1);   // seit 25.12. (ZWILLING-SMART-3) leert nur ein Mensch alle Bewegungen, nie der Zwilling
+  for (const [name, c] of [["rs.material.ablauf.katalog.inventarLoeschen", { id: "a1" }]]) {
     const g = gesteVon(name); an(false); expect(gesteDeckel(g, {})).toBe(3); an(true); expect(gesteDeckel(g, {})).toBe(4);
     const e = g.entwurf(c), erg = await g.ausfuehren(e, {}); expect(erg.korbId).toBeTruthy(); expect(kern(await lies()).b.length).toBeLessThan(2);
     await g.rueckgaengig(e, {}, erg); expect(kern(await lies()), name).toEqual(vor); await expect(g.rueckgaengig(e, {}, erg)).rejects.toThrow("nicht im Papierkorb");

@@ -8,7 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
-import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js";
+import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { dossierAuftrag } from "./dossierAuftrag1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
 import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
@@ -259,6 +259,7 @@ const gelesenMa = (q, o) => mitTag(unterwegsLesen(q, o, false), q), zweiMal = (r
 const mitTag = (r, q) => (r && r.satz ? tagBleibt(r, q) : r);
 /** Die Karte oder die Frage zum Unfall ist offen : « in den Finger geschnitten » ist dann die Antwort darauf, 112 stand schon da. */
 const unfallOffen = (faden) => { const x = (faden || []).at(-1); return !!x && ((x.befehl && x.stand === "offen" && /unfall/iu.test(`${txt(x.befehl.titel)} ${txt((x.befehl.auftrag || {}).id)}`)) || /unfall/iu.test(txt(((x.f || {}).weiter || {}).satz))); };
+const mitGrund = (r, roh) => { if (!r || !r.satz) return r; const satz = grundBleibt(txt(roh), r.satz); return satz === r.satz ? r : { ...r, satz }; };
 /** MA-3 25.12 : in der App des Mitarbeiters zuerst Mundart und zerteilte Wörter (voll1224/maMundart1225.js), dann jeder Leser. */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!folge && o.kontext && kontoHandelnAn() && !unfallOffen(o.faden)) { const n = notfallZuerst(roh, { drole: o.kontext.drole || null, jetzt: o.jetzt || new Date(), namen: o.kontext.drole ? maVon(o.welt).map((m) => txt(m && m.name)) : (((o.welt || {}).ma || {}).stamm || []).map((m) => txt(m && m.name)) }); if (n) return { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips, gesten: n.team ? [{ id: "chat", art: "navigation", ziel: { tab: "chat" }, text: "Team öffnen" }] : [], ...(n.sprache ? { sprache: n.sprache } : {}) }), klar: true }; }   // MA-3 25.12 : ein Verletzter vor jedem anderen Leser, auch mitten in einer Frage (notfall1225.js)
@@ -272,8 +273,8 @@ export function unterwegs(roh, o = {}, folge = false) {
     if (q !== txt(roh)) { const r = ausDerTafel(unterwegsLesen(q, o, false), q, o, false); return r ? (r.satz ? { ...r, zeigt: txt(roh) } : r) : { satz: q, zeigt: txt(roh) }; }
   }
   if (!o.kontext || !o.kontext.drole) { const r = ausDerMaTafel(unterwegsLesen(roh, o, folge), txt(roh), o, folge); return o.kontext ? mitTag(r, txt(roh)) : r; }
-  const q = !folge && o.kontext && o.kontext.drole ? hausTag(tagKlar(roh), o.welt) : roh, r = q && !folge && o.kontext && o.kontext.drole && kontoHandelnAn() && sagtAlleAb(q, o.welt) ? null : ausDerTafel(unterwegsLesen(q, o, folge), q, o, folge); if (q === roh || !kontoHandelnAn()) return r;   // A1 25.12 : « mitwoch », « dinstag » : der Satz mit dem richtigen Tag, gezeigt wird der getippte
-  return r ? (r.satz ? { ...r, zeigt: roh } : r) : { satz: q, zeigt: roh };
+  const q = !folge && o.kontext && o.kontext.drole ? hausTag(tagKlar(roh), o.welt) : roh, r = q && !folge && o.kontext && o.kontext.drole && kontoHandelnAn() && sagtAlleAb(q, o.welt) ? null : ausDerTafel(unterwegsLesen(q, o, folge), q, o, folge); if (q === roh || !kontoHandelnAn()) return mitGrund(r, roh);   // A1 25.12 : « mitwoch », « dinstag » : der Satz mit dem richtigen Tag, gezeigt wird der getippte
+  return r ? (r.satz ? { ...mitGrund(r, roh), zeigt: roh } : r) : { satz: q, zeigt: roh };
 }
 /** S5 25.12 (voll1224/auftragTafel1225.js) : kein anderer Leser hat aus diesem Auftrag eine Karte gemacht, oder dieselbe Karte ohne ihre Werte : die Tafel füllt sie. Was schon richtig ankommt, bleibt. */
 /** « Meinst du … oder … ? » : niemand hat den Satz gelesen, das ist nur geraten. */
@@ -297,6 +298,8 @@ function ausDerTafel(r, q, o, folge) {
 }
 function unterwegsLesen(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || q.startsWith("⇢") || SACHE_FRAGE.test(q)) return null;
+  if (z.kontext.drole && !folge && !z.schonKlar && !z.schonKurz) { const g = grundNach(q, { faden: z.faden || [], ordre: z.ordre }); if (g) return { satz: g, zeigt: q, klar: true }; }   // S2 25.12 : « kommt doch zur Arbeit » nach « Zum Stornieren fehlt der Grund »
+  if (z.kontext.drole && z.kontext.drole !== "mitarbeiter" && !folge && klarSchon(q.replace(/[.!]+$/u, ""), z.kontext.drole)) return null;   // S2 25.12 : diese Sätze liest ihre Karte schon genau so
   if (z.kontext.drole && !folge) { const h = hochdeutsch(q, [...maVon(z.welt).map((m) => m && m.name), ...orteIm(z.welt)]); if (h !== q) { const r = unterwegs(h, o); return !r ? { satz: h, zeigt: q } : r.satz ? { ...r, zeigt: q } : r; } }   // A6 25.12 : « bruno wieda jesund ab montach » im Hochdeutschen lesen (berlinisch1225.js)
   if (z.kontext.drole && !folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter)) { const n = nurAmSchirm(q, z); if (n) return { klar: true, f: F(n.kopf, { ...n, gesten: nurSichtbar(n.gesten || [], z.kontext) }) }; }
   if (!folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter) && !(z.kontext.drole && SCHREIB.test(q)) && (notfallJetzt(q) || (z.kontext.drole !== "qm" && beinaheUnfall(q)))) { const n = z.kontext.drole ? unfallGemeldet(q, { jetzt: z.jetzt }) : unterwegsMa(q, z); if (n) return n.f ? n : { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips }) }; }   // Z0 24.12 : un blessé passe avant tout ordre

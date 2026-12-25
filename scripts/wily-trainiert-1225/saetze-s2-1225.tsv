@@ -1,5 +1,5 @@
-# S2, 25.12.2026 : 480 Sätze aus sechs Bereichen (Kraftstoff, Fuhrpark, Material, LN-Management, Projekt, Statistik), gesagt wie im Büro. Alle Namen, Nummern und Beträge erfunden.
-# Spalten : Klasse, Herkunft (s2-Bereich), Satz, Felder als JSON { wer, wann, wo, wieviel, was } mit dem Wort, wie es im Satz steht. Ein Fünftel (120) liegt nur bei Z0 zum Messen.
+# S2, 25.12.2026 : 485 Sätze aus sechs Bereichen (Kraftstoff, Fuhrpark, Material, LN-Management, Projekt, Statistik), gesagt wie im Büro. Alle Namen, Nummern und Beträge erfunden.
+# Spalten : Klasse, Herkunft (s2-Bereich), Satz, Felder als JSON { wer, wann, wo, wieviel, was } mit dem Wort, wie es im Satz steht. Ein Fünftel liegt nur bei Z0 zum Messen.
 fuel-f1	s2-kraftstoff	wer wartet noch auf ein ja zum tanken	{}
 fuel-f1	s2-kraftstoff	wie viele spritanfragen hab ich denn noch vor mir	{}
 fuel-f1	s2-kraftstoff	hat heute schon jemand nach tankgeld gefragt	{"wann": ["heute"]}
@@ -125,41 +125,45 @@ g:fz_sperren	s2-fuhrpark	den bus 5 darf keiner mehr fahren bremsen kaputt	{"was"
 g:fz_sperren	s2-fuhrpark	sperr den kombi 3 bis dienstag	{"was": ["kombi 3"], "wann": ["bis dienstag"]}
 g:fz_ganz	s2-fuhrpark	bus 5 ist wieder heile	{"was": ["bus 5"]}
 g:fz_ganz	s2-fuhrpark	kasten 1 aus der reparatur zurück freigeben	{"was": ["kasten 1"]}
-g:fz_frei	s2-fuhrpark	nimm ida den kasten 1 weg sie hat urlaub	{"wer": ["ida"], "was": ["kasten 1"]}
-g:fz_tuev	s2-fuhrpark	mach für den bus 6 einen tüv termin am 14. januar	{"was": ["bus 6"], "wann": ["am 14. januar"]}
-g:fz_tuev	s2-fuhrpark	kombi 3 muss zur hu trag den 20.01. ein	{"was": ["kombi 3"], "wann": ["20.01."]}
+g:termin	s2-fuhrpark	kombi 3 muss zur hu trag den 20.01. ein	{"was": ["kombi 3"], "wann": ["20.01."]}
 g:fz_tuev_neu	s2-fuhrpark	bus 6 hat neuen tüv bis 01/2029	{"was": ["bus 6"], "wann": ["bis 01/2029"]}
 g:fz_tuev_neu	s2-fuhrpark	hu bestanden kasten 1 gilt bis dezember 2028	{"was": ["kasten 1"], "wann": ["bis dezember 2028"]}
+g:fz_termin_weg	s2-fuhrpark	werkstatttermin vom kombi 3 absagen	{"was": ["kombi 3"]}
 g:fz_termin_weg	s2-fuhrpark	der termin am 14. für den bus 6 fällt weg	{"wann": ["am 14."], "was": ["bus 6"]}
-g:fz_repfrei	s2-fuhrpark	reparatur bus 5 für 820 euro ist genehmigt	{"was": ["bus 5"], "wieviel": ["820 euro"]}
 g:fz_repfrei	s2-fuhrpark	die sollen den kasten 1 machen passt	{"was": ["kasten 1"]}
 g:fz_repvor	s2-fuhrpark	die 1400 euro für den kombi 3 muss der chef absegnen leg ihm das vor	{"wieviel": ["1400 euro"], "was": ["kombi 3"]}
 g:fz_kennzeichen	s2-fuhrpark	der bus 6 hat ein neues kennzeichen HU-PR 606	{"was": ["bus 6", "HU-PR 606"]}
 g:fz_neu	s2-fuhrpark	wir haben ein neues auto kombi 9 kennzeichen HU-PR 909	{"was": ["kombi 9", "HU-PR 909"]}
 g:fz_neu	s2-fuhrpark	leg den transporter 4 an fünf sitze diesel	{"was": ["transporter 4"]}
-g:fz_weg	s2-fuhrpark	den kleinwagen 7 haben wir verkauft raus damit	{"was": ["kleinwagen 7"]}
 g:fz_notiz	s2-fuhrpark	schreib beim bus 5 dazu dass der zweite schlüssel bei oda liegt	{"was": ["bus 5"], "wer": ["oda"]}
 g:fz_kosten	s2-fuhrpark	kombi 3 neue reifen 480 euro eintragen	{"was": ["kombi 3"], "wieviel": ["480 euro"]}
 g:fz_kosten	s2-fuhrpark	die wäsche vom bus 6 hat 19 euro gekostet	{"was": ["bus 6"], "wieviel": ["19 euro"]}
 g:fz_versicherung	s2-fuhrpark	versicherung vom kasten 1 geht bis ende 2027	{"was": ["kasten 1"], "wann": ["bis ende 2027"]}
-g:fz_doppelt	s2-fuhrpark	am montag hängt der bus 5 an zwei touren klär das	{"wann": ["am montag"], "was": ["bus 5"]}
+g:fz_unterschrift	s2-fuhrpark	joris soll die übernahme vom kombi 3 noch unterschreiben	{"wer": ["joris"], "was": ["kombi 3"]}
+g:fz_fahrt	s2-fuhrpark	für die tour nach testdorf morgen einen größeren wagen	{"wo": ["testdorf"], "wann": ["morgen"]}
 g:fm_anfrage	s2-fuhrpark	die autoanfrage von elif ist ok	{"wer": ["elif"]}
-g:fm_anfrage	s2-fuhrpark	piet wollte einen wagen gibts nicht ablehnen	{"wer": ["piet"]}
-g:fm_permis	s2-fuhrpark	führerscheinkontrolle ida heute gemacht	{"wer": ["ida"], "wann": ["heute"]}
+g:fm_permis	s2-fuhrpark	führerschein von enno hab ich gesehen passt	{"wer": ["enno"]}
 g:vs_meldung	s2-fuhrpark	den schaden am bus 5 der versicherung melden	{"was": ["bus 5"]}
 g:vs_meldung	s2-fuhrpark	mach die schadensmeldung für kasten 1 fertig	{"was": ["kasten 1"]}
-g:mm_defekt	s2-fuhrpark	der rückfahrpiepser vom bagger geht nicht mehr	{"was": ["bagger"]}
-ma_panne	s2-fuhrpark	reifen platt am bus 5 wir stehen auf der a3	{"was": ["bus 5"]}
 ma_auto	s2-fuhrpark	welches auto soll ich morgen nehmen	{"wann": ["morgen"]}
-fz-f1	s2-fuhrpark	was kann ich arvid übermorgen für ein auto geben	{"wer": ["arvid"], "wann": ["übermorgen"]}
+ma_uebergabe_ja	s2-fuhrpark	ich hab den kombi 3 übernommen alles ok	{"was": ["kombi 3"]}
+ma_uebergabe_nein	s2-fuhrpark	den wagen nehm ich so nicht da fehlt das warndreieck	{}
 fz-f3	s2-fuhrpark	hu läuft ab bei welchen wagen in den nächsten vier wochen	{"wann": ["in den nächsten vier wochen"]}
 fz-f14	s2-fuhrpark	wer muss ein bußgeld zahlen	{}
 g:fahrzeug	s2-fuhrpark	arvid braucht am donnerstag ein auto nimm den kleinwagen 7	{"wer": ["arvid"], "wann": ["am donnerstag"], "was": ["kleinwagen 7"]}
-g:fz_schaden	s2-fuhrpark	steinschlag in der scheibe kombi 3 von alba gemeldet	{"was": ["kombi 3"], "wer": ["alba"]}
-g:fz_frei	s2-fuhrpark	bus 6 ist wieder da sverre hat ihn abgestellt	{"was": ["bus 6"], "wer": ["sverre"]}
-g:fz_notiz	s2-fuhrpark	vermerk beim kombi 3 winterreifen sind drauf	{"was": ["kombi 3"]}
 fz-f1	s2-fuhrpark	womit kann joris morgen los hab ich noch was da	{"wer": ["joris"], "wann": ["morgen"]}
 fz-f6	s2-fuhrpark	welchen wagen hat linus grade	{"wer": ["linus"], "wann": ["grade"]}
+g:fz_tausch	s2-fuhrpark	alba soll am freitag statt mit dem kombi 3 mit dem kasten 1 fahren	{"wer": ["alba"], "wann": ["am freitag"], "was": ["kombi 3", "kasten 1"]}
+g:mt_defekt	s2-fuhrpark	der rückfahrpiepser vom bagger geht nicht mehr	{"was": ["bagger"]}
+g:fz_weg	s2-fuhrpark	bus 6 ist wieder da sverre braucht ihn nicht mehr	{"was": ["bus 6"], "wer": ["sverre"]}
+g:fz_weg	s2-fuhrpark	joris braucht den kombi 3 nicht mehr nimm ihn zurück	{"wer": ["joris"], "was": ["kombi 3"]}
+g:fz_frei	s2-fuhrpark	such für ida ein freies auto ab montag	{"wer": ["ida"], "wann": ["ab montag"]}
+g:fz_frei	s2-fuhrpark	gib arvid irgendeinen wagen der frei ist	{"wer": ["arvid"]}
+g:fz_frei	s2-fuhrpark	elif braucht am freitag was zum fahren nimm was da ist	{"wer": ["elif"], "wann": ["am freitag"]}
+g:fz_weg	s2-fuhrpark	joris gibt den kombi 3 ab	{"wer": ["joris"], "was": ["kombi 3"]}
+g:protokoll	s2-fuhrpark	sverre soll das übergabeprotokoll vom bus 6 noch ausfüllen	{"wer": ["sverre"], "was": ["bus 6"]}
+g:mm_defekt	s2-fuhrpark	der bagger ist wieder repariert	{"was": ["bagger"]}
+g:fz_tuev	s2-fuhrpark	tüv vom kombi 3 gilt jetzt bis märz 2029 eintragen	{"was": ["kombi 3"], "wann": ["bis märz 2029"]}
 mat-f1	s2-material	was muss heute aus dem lager raus	{"wann": ["heute"]}
 mat-f1	s2-material	welche ausgaben stehen heute an	{"wann": ["heute"]}
 mat-f2	s2-material	wer hat sein zeug noch nicht zurückgebracht	{}
@@ -207,39 +211,41 @@ g:psa_artikel_neu	s2-material	neuer artikel regenhose aufnehmen	{"was": ["regenh
 g:ausgabe_geben	s2-material	linus nimmt heute das warngerät und drei lampen mit	{"wer": ["linus"], "wann": ["heute"], "was": ["warngerät", "lampen"], "wieviel": ["drei"]}
 g:ausgabe_geben	s2-material	gib für testdorf zehn baken raus	{"wo": ["testdorf"], "wieviel": ["zehn"], "was": ["baken"]}
 g:ausgabe_geben	s2-material	zwei funkgeräte an sverre ausgeben	{"wieviel": ["zwei"], "was": ["funkgeräte"], "wer": ["sverre"]}
-g:rueckgabe	s2-material	linus hat das warngerät wieder gebracht	{"wer": ["linus"], "was": ["warngerät"]}
-g:rueckgabe	s2-material	alles von probeheim ist zurück im lager	{"wo": ["probeheim"]}
+g:mt_zurueck	s2-material	linus hat das warngerät wieder gebracht	{"wer": ["linus"], "was": ["warngerät"]}
+g:mt_zurueck	s2-material	alles von probeheim ist zurück im lager	{"wo": ["probeheim"]}
 g:mt_defekt	s2-material	das funkgerät 12 geht nicht mehr	{"was": ["funkgerät 12"]}
 g:mt_defekt	s2-material	drei handlampen sind hin buch die als defekt	{"wieviel": ["drei"], "was": ["handlampen"]}
 g:mm_verlust	s2-material	die kabeltrommel aus modellingen ist weg	{"was": ["kabeltrommel"], "wo": ["modellingen"]}
 g:mm_verlust	s2-material	piet hat sein funkgerät verloren	{"wer": ["piet"], "was": ["funkgerät"]}
-g:mm_korr	s2-material	bei arvid stehen fünf westen es waren aber nur zwei	{"wer": ["arvid"], "wieviel": ["fünf", "zwei"], "was": ["westen"]}
 g:mm_korr	s2-material	menge falsch bei der ausgabe testdorf mach 12 draus	{"wo": ["testdorf"], "wieviel": ["12"]}
 g:mm_lieferung	s2-material	die lieferung vom händler ist da 200 knicklichter	{"wieviel": ["200"], "was": ["knicklichter"]}
 g:mm_lieferung	s2-material	paket mit batterien ist angekommen	{"was": ["batterien"]}
 g:mm_transfer	s2-material	sechs baken von testdorf nach probeheim bringen	{"wieviel": ["sechs"], "was": ["baken"], "wo": ["testdorf", "probeheim"]}
-g:mm_miete	s2-material	bagger noch eine woche länger mieten	{"was": ["bagger"]}
+g:mm_transfer	s2-material	nimm die gitter aus übungstal mit nach musterstadt umbuchen	{"was": ["gitter"], "wo": ["übungstal", "musterstadt"]}
 g:mm_miete	s2-material	miete einen lichtmast für probeheim ab montag	{"was": ["lichtmast"], "wo": ["probeheim"], "wann": ["ab montag"]}
 g:mm_miete	s2-material	der kompressor geht am freitag zurück an den vermieter	{"was": ["kompressor"], "wann": ["am freitag"]}
 g:mm_weg	s2-material	testartikel löschen den gibts nicht	{"was": ["testartikel"]}
 g:mm_meldung	s2-material	dass die lampe weg ist stimmt nicht die liegt hier meldung ablehnen	{"was": ["lampe"]}
 g:mt_preis	s2-material	handlampe kostet jetzt 26,90	{"was": ["handlampe"], "wieviel": ["26,90"]}
 g:nichterhalten	s2-material	enno hat die handschuhe nie bekommen	{"wer": ["enno"], "was": ["handschuhe"]}
-g:rr_vorschlag	s2-material	der vorschlag batterien nachzukaufen ist gut mach das	{"was": ["batterien"]}
+g:nichterhalten	s2-material	die zehn baken sind in modellingen nicht angekommen	{"wieviel": ["zehn"], "was": ["baken"], "wo": ["modellingen"]}
 g:bedarf	s2-material	für testdorf brauchen wir montag vier lampen und acht baken	{"wo": ["testdorf"], "wann": ["montag"], "wieviel": ["vier", "acht"], "was": ["lampen", "baken"]}
 g:bedarf	s2-material	bedarf anlegen probeheim zwei funkgeräte	{"wo": ["probeheim"], "wieviel": ["zwei"], "was": ["funkgeräte"]}
 material-anfragen	s2-material	frag das lager ob die noch absperrband haben	{"was": ["absperrband"]}
 material-anfragen	s2-material	übungstal braucht dringend schilder sag dem material bescheid	{"wo": ["übungstal"], "was": ["schilder"]}
 ma_material	s2-material	ich brauch neue handschuhe	{"was": ["handschuhe"]}
-ma_material_zurueck	s2-material	ich bring morgen das funkgerät zurück	{"wann": ["morgen"], "was": ["funkgerät"]}
+ma_material_verlust	s2-material	hab meine stirnlampe verloren	{"was": ["stirnlampe"]}
 ma-f21	s2-material	was hab ich eigentlich noch alles vom lager	{}
 ma_psa	s2-material	hab die schuhe bekommen passt	{"was": ["schuhe"]}
 mat-f4	s2-material	wer hat die motorsäge mitgenommen	{"was": ["motorsäge"]}
 mat-f9	s2-material	sind noch knicklichter da	{"was": ["knicklichter"]}
 g:mt_bestellen	s2-material	absperrband ist alle bestell 20 rollen	{"was": ["absperrband"], "wieviel": ["20 rollen"]}
-g:rueckgabe	s2-material	joris hat alles abgegeben buch das zurück	{"wer": ["joris"]}
+g:ausgabe_geben	s2-material	elif holt morgen vier handlampen ab	{"wer": ["elif"], "wann": ["morgen"], "wieviel": ["vier"], "was": ["handlampen"]}
 g:mm_transfer	s2-material	zwei funkgeräte von modellingen rüber nach testdorf	{"wieviel": ["zwei"], "was": ["funkgeräte"], "wo": ["modellingen", "testdorf"]}
 mat-f9	s2-material	wie viel absperrband haben wir noch auf lager	{"was": ["absperrband"]}
+g:psa_ausgabe	s2-material	ida kriegt ein paar gehörschutz	{"wer": ["ida"], "wieviel": ["ein paar"], "was": ["gehörschutz"]}
+g:rueckgabe	s2-material	erinner alle die noch material haben	{}
+g:mm_defekt	s2-material	der lichtmast ist repariert kann wieder raus	{"was": ["lichtmast"]}
 ln-f1	s2-ln	welche lns fehlen noch diese woche	{"wann": ["diese woche"]}
 ln-f1	s2-ln	für welche schichten hab ich noch keinen nachweis	{}
 ln-f1	s2-ln	kw 51 sind da alle leistungsnachweise da	{"wann": ["51"]}
@@ -277,49 +283,49 @@ g:ln_nein	s2-ln	LN-330 ablehnen die stunden stimmen nicht	{"was": ["LN-330"]}
 g:ln_nein	s2-ln	den ln probeheim nehm ich nicht da fehlt die unterschrift	{"wo": ["probeheim"]}
 g:ln_nein	s2-ln	zurück damit LN-118 falsches datum	{"was": ["LN-118"]}
 g:ln_frei_weg	s2-ln	die freigabe von LN-217 zurücknehmen	{"was": ["LN-217"]}
-g:ln-zeit	s2-ln	bei LN-330 ende auf 15 uhr setzen	{"was": ["LN-330"], "wieviel": ["15 uhr"]}
-g:ln-zeit	s2-ln	ln probeheim beginn war 6:30 nicht 7	{"wo": ["probeheim"], "wieviel": ["6:30", "7"]}
-g:ln-zeit-um	s2-ln	LN-118 zeiten umdrehen	{"was": ["LN-118"]}
 g:ln-los	s2-ln	LN-217 hat mit testdorf nix zu tun lös das	{"was": ["LN-217"], "wo": ["testdorf"]}
 g:ln-los	s2-ln	nimm den nachweis von der baustelle probeheim runter	{"wo": ["probeheim"]}
-g:ln-um	s2-ln	LN-217 gehört nach modellingen	{"was": ["LN-217"], "wo": ["modellingen"]}
 g:ln-um	s2-ln	häng den ln von testdorf auf testdorf nord um	{"wo": ["testdorf", "testdorf nord"]}
+g:ln-prio	s2-ln	LN-330 zuerst der kunde wartet	{"was": ["LN-330"]}
 g:ln-prio	s2-ln	mach den nachweis probeheim dringend	{"wo": ["probeheim"]}
-g:ln-datei	s2-ln	lad die datei von LN-217 runter	{"was": ["LN-217"]}
-g:ln-datei	s2-ln	ich brauch das pdf vom ln modellingen	{"wo": ["modellingen"]}
 g:ln-erwartung	s2-ln	die schicht testdorf am montag hat stattgefunden da kommt noch ein nachweis	{"wo": ["testdorf"], "wann": ["am montag"]}
 g:ln-erwartung	s2-ln	übungstal gestern wurde gearbeitet bestätig das	{"wo": ["übungstal"], "wann": ["gestern"]}
+g:ln_ausnahme	s2-ln	musterstadt diese woche ohne nachweis	{"wo": ["musterstadt"], "wann": ["diese woche"]}
 g:ln_woche_zu	s2-ln	kw 50 ist fertig mach die woche zu	{"wann": ["kw 50"]}
 g:ln_woche_zu	s2-ln	lns letzte woche abschließen	{"wann": ["letzte woche"]}
 g:ln_woche_auf	s2-ln	mach kw 50 nochmal auf da kam noch was	{"wann": ["kw 50"]}
 g:ln_woche_auf	s2-ln	die woche 49 wieder öffnen	{"wann": ["49"]}
-g:lnbereit	s2-ln	leg für testdorf montag bis mittwoch die lns an	{"wo": ["testdorf"], "wann": ["montag bis mittwoch"]}
 g:lnbereit	s2-ln	füll den ln probeheim aus dem plan aus	{"wo": ["probeheim"]}
 g:scanzu	s2-ln	der scan gehört zu LN-330	{"was": ["LN-330"]}
 g:scanzu	s2-ln	ordne den zettel modellingen zu	{"wo": ["modellingen"]}
 g:dk_korrektur	s2-ln	LN-118 zur korrektur zurück an ida	{"was": ["LN-118"], "wer": ["ida"]}
-g:dk_korrektur	s2-ln	linus soll den nachweis nochmal machen die pause fehlt	{"wer": ["linus"]}
-g:dk_senden	s2-ln	schick LN-217 an den kunden	{"was": ["LN-217"]}
-g:dk_senden	s2-ln	die fertigen nachweise von testdorf rausschicken	{"wo": ["testdorf"]}
 g:dk_abgelehnt	s2-ln	der kunde hat LN-330 abgelehnt trag das ein	{"was": ["LN-330"]}
+g:dk_archiv	s2-ln	leg LN-217 ins archiv	{"was": ["LN-217"]}
 g:dk_archiv	s2-ln	erledigte nachweise oktober archivieren	{"wann": ["oktober"]}
 g:dk_fassung	s2-ln	mach eine neue fassung von LN-118	{"was": ["LN-118"]}
 g:unterschrift	s2-ln	hol die unterschrift vom kunden für LN-217	{"was": ["LN-217"]}
 g:unterschrift	s2-ln	probeheim muss noch unterschrieben werden schick den link raus	{"wo": ["probeheim"]}
-g:nachweise-monat	s2-ln	alle nachweise november für kunde zwei zusammenstellen	{"wann": ["november"]}
-g:nachweise-monat	s2-ln	monatspaket lns dezember	{"wann": ["dezember"]}
+g:nachweispaket	s2-ln	pack mir alle belege zu testdorf in ein paket	{"wo": ["testdorf"]}
 g:dokumonat	s2-ln	doku november für modellingen zusammenbauen	{"wann": ["november"], "wo": ["modellingen"]}
 g:aufgabe	s2-ln	gib ida die aufgabe die offenen lns bis freitag zu klären	{"wer": ["ida"], "wann": ["bis freitag"]}
-g:frist	s2-ln	die frist für LN-330 bis montag verlängern	{"was": ["LN-330"], "wann": ["bis montag"]}
-g:chat_aufgabe	s2-ln	mach aus der nachricht von linus wegen dem ln ne aufgabe	{"wer": ["linus"]}
-g:dokument	s2-ln	such mir den unterschriebenen zettel von testdorf	{"wo": ["testdorf"]}
+dok-f2	s2-ln	such mir den unterschriebenen zettel von testdorf	{"wo": ["testdorf"]}
+ln-f4	s2-ln	zeig mir den ln von probeheim vom 3.12.	{"wo": ["probeheim"], "wann": ["vom 3.12."]}
 frei-f1	s2-ln	für wen sind die lns von morgen	{"wann": ["morgen"]}
+ln-f1	s2-ln	hat übungstal gestern was abgegeben	{"wo": ["übungstal"], "wann": ["gestern"]}
+ln-f8	s2-ln	was ging heute an nachweisen raus	{"wann": ["heute"]}
 ln-f12	s2-ln	kann testdorf schon abgerechnet werden	{"wo": ["testdorf"]}
-ln-f10	s2-ln	hat arvid seinen nachweis geschickt	{"wer": ["arvid"]}
 ln-f1	s2-ln	nachweise letzte woche vollständig	{"wann": ["letzte woche"]}
 g:ln_ja	s2-ln	LN-118 genehmigt	{"was": ["LN-118"]}
 ln-f9	s2-ln	unterschrift vom bauleiter fehlt wo	{}
-ln-f7	s2-ln	ist noch was zum gegenprüfen da	{}
+g:ln	s2-ln	hak bei sverre nach wo der zettel von samstag ist	{"wer": ["sverre"], "wann": ["von samstag"]}
+g:ln-zeit	s2-ln	leistungszeitraum testdorf kw 51 übernehmen	{"wo": ["testdorf"], "wann": ["kw 51"]}
+g:ln-zeit-um	s2-ln	leistungszeitraum von testdorf auf probeheim umhängen	{"wo": ["testdorf", "probeheim"]}
+g:ln-datei	s2-ln	das bild am nachweis modellingen ist falsch raus damit	{"wo": ["modellingen"]}
+g:dk_senden	s2-ln	schick LN-217 an die sakra zum unterschreiben	{"was": ["LN-217"]}
+g:dk_senden	s2-ln	der nachweis testdorf muss zur aufsicht schick ihn hin	{"wo": ["testdorf"]}
+g:chat_aufgabe	s2-ln	die aufgabe aus dem chat mit linus ist erledigt abhaken	{"wer": ["linus"]}
+g:frist	s2-ln	schieb die aufgabe mit den lns auf montag	{"wann": ["montag"]}
+g:nachweise-monat	s2-ln	stundennachweise november vorbereiten	{"wann": ["november"]}
 pro-f1	s2-projekt	können wir im februar noch was zusagen	{"wann": ["im februar"]}
 pro-f2	s2-projekt	was fehlt uns noch für probeheim	{"wo": ["probeheim"]}
 pro-f3	s2-projekt	soll und ist bei testdorf	{"wo": ["testdorf"]}
@@ -369,37 +375,36 @@ g:nt_schritt	s2-projekt	nachtrag N-004 abgelehnt vom kunden	{"was": ["N-004"]}
 g:nt_angabe	s2-projekt	text von N-002 ändern in sonntagsarbeit	{"was": ["N-002"]}
 g:nt_bezahlt	s2-projekt	das geld für den nachtrag probeheim ist da	{"wo": ["probeheim"]}
 g:machbar	s2-projekt	prüf mal ob beispielhausen ab 12. januar geht	{"wo": ["beispielhausen"], "wann": ["ab 12. januar"]}
-g:besatzung	s2-projekt	stell mir ein team für probeheim nächste woche zusammen	{"wo": ["probeheim"], "wann": ["nächste woche"]}
-g:variante	s2-projekt	speicher die aufstellung für testdorf als variante	{"wo": ["testdorf"]}
 g:var_annehmen	s2-projekt	nimm die variante mit drei posten für testdorf	{"wieviel": ["drei"], "wo": ["testdorf"]}
 g:kunde_neu	s2-projekt	neuer kunde kunde vier ansprechpartner frau beispiel	{"was": ["kunde vier"], "wer": ["frau beispiel"]}
 g:kunde_neu	s2-projekt	leg kunde fünf an	{"was": ["kunde fünf"]}
-g:kundentermin	s2-projekt	termin mit kunde zwei am donnerstag um 10	{"wann": ["am donnerstag um 10"]}
-g:kundentermin	s2-projekt	wir treffen uns nächsten dienstag mit dem kunden in testdorf trag ein	{"wann": ["nächsten dienstag"], "wo": ["testdorf"]}
-g:bs_rein	s2-projekt	beispielhausen zu den baustellen dazu	{"wo": ["beispielhausen"]}
-g:bs_rein	s2-projekt	neue baustelle übungstal west eintragen	{"wo": ["übungstal west"]}
-g:bs_anders	s2-projekt	testdorf heißt jetzt testdorf nord	{"wo": ["testdorf", "testdorf nord"]}
-g:bs_anders	s2-projekt	der treffpunkt in probeheim ist jetzt der bahnhofsvorplatz	{"wo": ["probeheim"]}
 g:po_kopie	s2-projekt	testdorf nächste woche genauso wie diese	{"wo": ["testdorf"], "wann": ["nächste woche", "diese"]}
-g:einsatz_freigeben	s2-projekt	probeheim kann losgehen freigeben	{"wo": ["probeheim"]}
-g:bericht	s2-projekt	mach den bericht für testdorf diese woche	{"wo": ["testdorf"], "wann": ["diese woche"]}
 g:durchfuehrung	s2-projekt	probeheim gestern lief alles wie geplant eintragen	{"wo": ["probeheim"], "wann": ["gestern"]}
 g:kosten_neu	s2-projekt	260 euro für schilder auf testdorf buchen	{"wieviel": ["260 euro"], "wo": ["testdorf"]}
 g:kosten_neu	s2-projekt	parkgebühren 18 euro probeheim	{"wieviel": ["18 euro"], "wo": ["probeheim"]}
 g:kosten-zuordnen	s2-projekt	die rechnung vom schilderdienst gehört zu testdorf	{"wo": ["testdorf"]}
-g:ist	s2-projekt	ist stunden testdorf gestern 32	{"wo": ["testdorf"], "wann": ["gestern"], "wieviel": ["32"]}
 g:aufgabe	s2-projekt	ida soll bis mittwoch das angebot für übungstal fertig machen	{"wer": ["ida"], "wann": ["bis mittwoch"], "wo": ["übungstal"]}
-g:dokument_pflicht	s2-projekt	für probeheim brauchen wir die betra als pflichtdokument	{"wo": ["probeheim"]}
 wi-f1	s2-projekt	bleibt bei testdorf was hängen	{"wo": ["testdorf"]}
 wi-f20	s2-projekt	welches projekt macht minus	{}
+wi-f11	s2-projekt	was haben wir gemacht und noch nicht berechnet	{}
 plan-f47	s2-projekt	wie läufts in probeheim	{"wo": ["probeheim"]}
-plan-f15	s2-projekt	wer ist unser mann vor ort in testdorf	{"wo": ["testdorf"]}
 plan-f14	s2-projekt	wo genau ist übungstal	{"wo": ["übungstal"]}
-plan-f19	s2-projekt	welcher kunde steckt hinter modellingen	{"wo": ["modellingen"]}
 sm-f14	s2-projekt	was ging letztes mal in testdorf schief	{"wo": ["testdorf"]}
 dok-f1	s2-projekt	welche papiere fehlen noch für beispielhausen	{"wo": ["beispielhausen"]}
+frei-f2	s2-projekt	bei welchen baustellen steht kein treffpunkt drin	{}
 pro-f6	s2-projekt	bei welchem projekt müssen wir bald eine verlängerung holen	{}
 g:nachtrag	s2-projekt	schreib drei stunden wartezeit in modellingen als nachtrag	{"wieviel": ["drei stunden"], "wo": ["modellingen"]}
+g:plan-senden	s2-projekt	plan kw 1 an alle verschicken	{"wann": ["kw 1"]}
+g:besatzung	s2-projekt	sag der mannschaft in probeheim bescheid treffpunkt ist jetzt tor 3	{"wo": ["probeheim"]}
+g:besatzung	s2-projekt	schreib allen die morgen in testdorf sind dass es glatt ist	{"wann": ["morgen"], "wo": ["testdorf"]}
+g:kundentermin	s2-projekt	bereite den termin mit kunde zwei am donnerstag vor	{"wann": ["am donnerstag"]}
+g:bs_rein	s2-projekt	trag mir 8 stunden büro ein für heute	{"wieviel": ["8 stunden"], "wann": ["heute"]}
+g:bs_rein	s2-projekt	ida war gestern fünf stunden im büro eintragen	{"wer": ["ida"], "wann": ["gestern"], "wieviel": ["fünf stunden"]}
+g:bs_weg	s2-projekt	meine bürostunden von gestern löschen	{"wann": ["von gestern"]}
+g:bs_anders	s2-projekt	bürozeit am dienstag waren 6 stunden nicht 8	{"wann": ["am dienstag"], "wieviel": ["6 stunden", "8"]}
+g:bs_anders	s2-projekt	korrigier die bürostunden von ida am montag auf 7,5	{"wer": ["ida"], "wann": ["am montag"], "wieviel": ["7,5"]}
+g:bericht	s2-projekt	mein wochenbericht kw 51 fertig machen und raus	{"wann": ["kw 51"]}
+g:ist	s2-projekt	frag linus nach seinen ist zeiten von gestern	{"wer": ["linus"], "wann": ["von gestern"]}
 wi-f8	s2-statistik	was haben wir an umsatz	{}
 wi-f8	s2-statistik	umsatz november zeig mal	{"wann": ["november"]}
 wi-f31	s2-statistik	was haben wir dieses jahr schon eingenommen	{"wann": ["dieses jahr"]}
@@ -463,20 +468,20 @@ lohn-f26	s2-statistik	größter vorschuss dieses jahr	{"wann": ["dieses jahr"]}
 plan-f46	s2-statistik	wer kam diese woche zu spät	{"wann": ["diese woche"]}
 g:monatsbericht	s2-statistik	mach mir den bericht für november	{"wann": ["november"]}
 g:monatsbericht	s2-statistik	zahlen dezember als bericht zusammenstellen	{"wann": ["dezember"]}
-g:bericht	s2-statistik	wochenbericht kw 51	{"wann": ["kw 51"]}
-g:bericht	s2-statistik	fass mir letzte woche zusammen	{"wann": ["letzte woche"]}
 g:bericht_stand	s2-statistik	der bericht november ist fertig abhaken	{"wann": ["november"]}
 g:ziel	s2-statistik	ziel diese woche alle posten besetzt festhalten	{"wann": ["diese woche"]}
 g:ziel	s2-statistik	wir wollen im januar unter fünf ausfällen bleiben schreib das als ziel auf	{"wann": ["im januar"], "wieviel": ["fünf"]}
+g:ziel_stand	s2-statistik	das ziel mit den posten haben wir geschafft	{}
 g:re_bezahlt	s2-statistik	RE-41 ist bezahlt	{"was": ["RE-41"]}
-g:re_bezahlt	s2-statistik	kunde zwei hat 2400 euro überwiesen für RE-23	{"wieviel": ["2400 euro"], "was": ["RE-23"]}
 g:re-zeitraum	s2-statistik	bei RE-41 den leistungszeitraum vom dokument nehmen	{"was": ["RE-41"]}
+g:monat-abschluss	s2-statistik	mach november zu	{"wann": ["november"]}
 g:abschlusssim	s2-statistik	was wäre wenn wir november jetzt abschließen	{"wann": ["november"]}
 dauerauftrag-anlegen	s2-statistik	sag mir jeden ersten den umsatz vom vormonat	{"wann": ["jeden ersten"]}
-koo-f6	s2-statistik	wie weit sind wir mit den zielen	{}
-wi-f32	s2-statistik	welche einsätze lohnen sich nicht	{}
-wi-f10	s2-statistik	bei wem haben wir noch geld offen	{}
+wi-f9	s2-statistik	sag mir was wir im november ausgegeben haben	{"wann": ["im november"]}
+wi-f33	s2-statistik	wo verschwindet das ganze geld	{}
 plan-f13	s2-statistik	schichten gezählt letzten monat	{"wann": ["letzten monat"]}
 plan-f26	s2-statistik	wie viel prozent der plätze sind heute voll	{"wann": ["heute"]}
 plan-f30	s2-statistik	wer ist überlastet diesen monat	{"wann": ["diesen monat"]}
 lohn-f22	s2-statistik	welche leute hatten letzten sonntag dienst	{"wann": ["letzten sonntag"]}
+g:bericht	s2-statistik	wochenbericht kw 51 schicken	{"wann": ["kw 51"]}
+g:bericht	s2-statistik	schreib den wochenbericht für letzte woche	{"wann": ["letzte woche"]}

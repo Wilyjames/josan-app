@@ -12,7 +12,7 @@ export const GEAENDERT = Object.freeze({ art: "geaendert", stand: "offen", text:
 export const NICHT_NEU_GELESEN = Object.freeze({ code: "nicht_gelesen", text: "Vor dem Ausführen liest Wily alles noch einmal. Das hat gerade nicht geklappt: es ist nichts ausgeführt. Bitte sag gleich noch einmal Ja." });
 /** Les numéros tirés à chaque lecture (`ruf`, la clé d'une cloche) ne disent rien du contenu. */
 const ZUFALL = /(lauf|josan)-\d{10,}-[a-z0-9]+/g;
-const bild = (b) => JSON.stringify([((b && b.auftrag && b.auftrag.schritte) || []).map((s) => [s.porte, s.args, s.text]), b && b.blockiert ? 1 : 0]).replace(ZUFALL, "#");
+const bild = (b) => JSON.stringify([((b && b.auftrag && b.auftrag.schritte) || []).map((s) => [s.porte, s.args && s.args.neueKennung ? { ...s.args, id: "#" } : s.args, s.text]), b && b.blockiert ? 1 : 0]).replace(ZUFALL, "#");
 const UNGELESEN = /nicht (?:vollständig |ganz )?(?:gelesen|geladen|geprüft)/iu;
 
 /** `null` = rien n'a changé, l'ordre part. Sinon { befehl } (la carte neuve) ou { refus }. */
