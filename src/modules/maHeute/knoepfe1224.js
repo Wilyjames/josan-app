@@ -24,19 +24,19 @@ const LN = { tippe: ['[data-testid="mc-ln-nachweis"] [data-anker="mitarbeiter-ln
 
 /** Sujet → { wort, viele?, tun?, sprung? }. */
 export const KNOEPFE = Object.freeze({
-  bestaetigen: { wort: "Bestätigen", viele: "Alle bestätigen", tun: "bestaetigen" },
-  praesenz: { wort: "Alle sind da", tun: "team" },
-  psa: { wort: "PSA ist vollständig", tun: "psa" },
-  fg: { wort: "Ich komme", tun: "fahrt" },
-  ist: { wort: "Wie geplant gearbeitet", tun: "ist" },
-  uebergabe: { wort: "Annehmen", tun: "uebergabe" },
-  bescheinigung: { wort: "Foto senden", tun: "schein" },
-  tankbeleg: { wort: "Beleg fotografieren", sprung: TANK },
-  unterschreiben: { wort: "Unterschreiben", sprung: UNTERSCHRIFT },
+  bestaetigen: { wort: "Schicht bestätigen", viele: "Alle Schichten bestätigen", tun: "bestaetigen" },
+  praesenz: { wort: "Team als anwesend melden", tun: "team" },
+  psa: { wort: "Vollständige PSA bestätigen", tun: "psa" },
+  fg: { wort: "Fahrt bestätigen", tun: "fahrt" },
+  ist: { wort: "Geplante Zeiten bestätigen", tun: "ist" },
+  uebergabe: { wort: "Material annehmen", tun: "uebergabe" },
+  bescheinigung: { wort: "Krankenschein hochladen", tun: "schein", foto: true },
+  tankbeleg: { wort: "Tankbeleg fotografieren", sprung: TANK },
+  unterschreiben: { wort: "Dokument unterschreiben", sprung: UNTERSCHRIFT },
   ln: { wort: "Leistungsnachweis hochladen", sprung: LN, nachTuer: true },
   nachweise: { wort: "Dokument hochladen", sprung: NACHWEIS_ZIEL },
-  unterweisung: { wort: "Lesen und bestätigen" }, "team-unterweisung": { wort: "Lesen und bestätigen" },
-  verfuegbarkeit: { wort: "Eintragen" }, einweisung: { wort: "Ansehen" }, ersatz: { wort: "Antworten" }, rueckfrage: { wort: "Antworten" }, rueckzahlung: { wort: "Ansehen" },
+  unterweisung: { wort: "Unterweisung öffnen" }, "team-unterweisung": { wort: "Unterweisung öffnen" },
+  verfuegbarkeit: { wort: "Verfügbarkeit eintragen" }, einweisung: { wort: "Einweisung ansehen" }, ersatz: { wort: "Anfrage beantworten" }, rueckfrage: { wort: "Rückfrage beantworten" }, rueckzahlung: { wort: "Rückzahlung ansehen" },
 });
 
 /** « ist-<Schicht> », « faden-<sujet>-ein », « glied-… » : le sujet nu. */
@@ -46,13 +46,19 @@ export function themaVon(id) {
 /** L'identifiant de la Schicht que la ligne nomme (« psa-<id> », « ist-<id> », « praesenz-<id> »). */
 export const schichtVon = (id) => { const m = /^(?:psa|ist|praesenz)-(.+?)(?:-ein)?$/.exec(String(id || "")); return m ? m[1] : null; };
 
+/** Le choix de la photo, ouvert dans l'appui même (après une attente, le téléphone le refuse) ; [] si la personne ferme sans choisir. */
+export function fotoWaehlen() {
+  return new Promise((fertig) => { const el = document.createElement("input"); el.type = "file"; el.accept = "image/*,application/pdf"; el.style.display = "none"; const ende = (l) => { el.remove(); fertig(l); };
+    el.addEventListener("change", () => ende([...(el.files || [])]), { once: true }); el.addEventListener("cancel", () => ende([]), { once: true }); document.body.appendChild(el); el.click(); });
+}
+
 /** Le bouton d'une ligne de Heute, ou null (rien à toucher, vue empruntée, clé éteinte). */
 export function knopfFuer(z, { nurLesen = false, an = maKnoepfeAn() } = {}) {
   if (!an || nurLesen || !z || !z.id) return null; const thema = themaVon(z.id), k = KNOEPFE[thema];
-  if (!k) return z.tuer ? { thema, wort: z.knopf || "Öffnen", tuer: z.tuer } : null;
+  if (!k) return z.tuer ? { thema, wort: z.knopf || "Aufgabe öffnen", tuer: z.tuer } : null;
   if (thema === "ist" && /neu erfassen/.test(z.verb || "")) return z.tuer ? { thema, wort: "Zeiten neu eintragen", tuer: z.tuer } : null;   // refusée par le bureau : « wie geplant » serait refusé encore
   if (!k.tun && !k.sprung && !z.tuer) return null;
-  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? k.viele : k.wort, tun: k.tun || null, sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, schicht: schichtVon(z.id), bezug: z.bezug || null };
+  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? (z.anzahl > 1 ? k.viele.replace("Alle", `Alle ${z.anzahl}`) : k.viele) : k.wort, tun: k.tun || null, ...(k.foto ? { foto: true } : {}), sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, zahl: Number(z.anzahl || z.zahl) || 0, schicht: schichtVon(z.id), bezug: z.bezug || null };
 }
 
 /** La demande du bureau (Anforderung) et sa cloche → le même sujet que la ligne de Heute. */
@@ -60,7 +66,7 @@ const TYP = { schicht_bestaetigen: "bestaetigen", schicht_bestaetigung: "bestaet
   nachweis_ablauf: "nachweise", fz_fuehrerschein: "nachweise", dokument_unterschreiben: "unterschreiben", dokument_unterschrift: "unterschreiben", verfuegbarkeit_abfragen: "verfuegbarkeit" };
 export const themaVonTyp = (typ) => TYP[String(typ || "")] || null;
 export function knopfFuerTyp(typ, { tuer = null, nurLesen = false, an = maKnoepfeAn() } = {}) {
-  const thema = themaVonTyp(typ); if (!an || nurLesen) return null; if (!thema) return tuer ? { thema: null, wort: "Öffnen", tuer } : null; const k = KNOEPFE[thema];
+  const thema = themaVonTyp(typ); if (!an || nurLesen) return null; if (!thema) return tuer ? { thema: null, wort: "Aufgabe öffnen", tuer } : null; const k = KNOEPFE[thema];
   return k.tun || k.sprung || tuer ? { thema, wort: k.wort, tun: k.tun || null, sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer, schicht: null, bezug: null } : null;
 }
 
