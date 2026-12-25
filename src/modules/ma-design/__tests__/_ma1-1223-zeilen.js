@@ -113,6 +113,11 @@ export const MA1_REIHE_PAARE = Object.freeze([
 ]);
 /** MA-TELEFON 24.12 (ordre du Chef 23:08) : le bouton de chaque chose qui attend, zwilling:loest_alles_1224, AUS : la ligne d'hier. [aujourd'hui, avant], la ligne entière. */
 export const MA_KNOEPFE_PAARE = Object.freeze([
+  // MA-TELEFON 25.12 (zwilling:dossier_1225) : « Rückgängig » à côté de ce qui vient d'être fait ; défait avant les paires du 24.12
+  ["import { LoesZeile, RueckKnopf } from", "import { LoesZeile } from"],
+  ["onGetan={(text, zurueck = null) => setGetan(", "onGetan={(text) => setGetan("],
+  ["verb: z.verb, text, zurueck }])", "verb: z.verb, text }])"],
+  ["{x.zurueck ? <span className=\"mx-loes-g\">{tt(x.verb)}{/\\?$/.test(x.verb) ? \" \" : \": \"}{tt(x.text)}</span> : <>{tt(x.verb)}{/\\?$/.test(x.verb) ? \" \" : \": \"}{tt(x.text)}</>}{x.zurueck ? <RueckKnopf zurueck={x.zurueck} onZurueck={() => setGetan((l) => l.filter((y) => y.id !== x.id))} /> : null}</div>)}", "{tt(x.verb)}: {tt(x.text)}</div>)}"],
   ["import { useHeuteAufgaben } from \"../maHeute/aufgabenQuellen.js\"; import { knopfFuer, maKnoepfeAn } from \"../maHeute/knoepfe1224.js\"; import { LoesZeile } from \"../maHeute/components/LoesKnopf.jsx\"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from \"../../lib/zeitBerlinMa1218.js\";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien",
     "import { useHeuteAufgaben } from \"../maHeute/aufgabenQuellen.js\"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from \"../../lib/zeitBerlinMa1218.js\";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien"],
   ["export function AufgabenKarte({ liste = [], erledigt = 0, titel = \"Noch offen\", leerText = \"Alles erledigt\", bereit = true, quelle = null, knopf = null }) { const [getan, setGetan] = useState([]);   // 24.12 `knopf` (knoepfe1224.js) : le bouton qui règle la ligne ; T28 : `quelle`, les clés lues — tombée, « Nichts offen » devient l'état d'erreur (ui:fehlerzustand)",

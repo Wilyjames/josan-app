@@ -5,16 +5,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToString } from "react-dom/server";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import NachErstemBild, { _erstesBildZuruecksetzen } from "../../lib/nachErstemBild1225.jsx";
-import { ERSTES_BILD_SCHALTER } from "../../lib/erstesBildSchalter1225.js";
+import NachErstemBild, { _nachBildNeu } from "../../lib/nachErstemBild1225.jsx";
+import { BILD_ZUERST_SCHALTER } from "../../lib/bildZuerst1225.js";
 
 const q = vi.hoisted(() => ({ wert: {}, gezaehlt: 0 }));
 vi.mock("@tanstack/react-query", async (echt) => ({ ...(await echt()), useQuery: () => q.wert }));
 vi.mock("../../modules/ln/logic.js", async (echt) => ({ ...(await echt()), lnOffenFuerMa: () => { q.gezaehlt++; return ["x"]; } }));
 const { useMaLnOffen } = await import("../../modules/ln/hooks.js");
 
-const an = (v) => schalterLeserSetzen(() => (v ? { [ERSTES_BILD_SCHALTER]: "an" } : {})), lies = (p) => fs.readFileSync(path.resolve(p), "utf8");
-beforeEach(() => { _erstesBildZuruecksetzen(); q.gezaehlt = 0; });
+const an = (v) => schalterLeserSetzen(() => (v ? { [BILD_ZUERST_SCHALTER]: "an" } : {})), lies = (p) => fs.readFileSync(path.resolve(p), "utf8");
+beforeEach(() => { _nachBildNeu(); q.gezaehlt = 0; });
 afterEach(() => { schalterLeserSetzen(null); });
 
 describe("la bande du bas", () => {
