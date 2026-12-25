@@ -3,7 +3,7 @@
 //  sans sujet ni verbe devient la phrase entière que les gestes lisent déjà ; les mots de la personne restent. Pur : rien n'est lu, rien ne s'écrit.
 //  Une phrase pas reconnue rend `null` : le chemin d'hier. Phrases tirées de l'examen (WILY-EXAMEN-1224.md).
 // ============================================================
-import { txt, datumZahlen, EIN_TAG, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { kahl } from "./ma4.js"; import { ausNebensatz } from "../unterwegs.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js"; import { REGELN8, frageKurz } from "./ma8.js";
+import { txt, datumZahlen, EIN_TAG, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { kahl } from "./ma4.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js"; import { REGELN8, frageKurz } from "./ma8.js";
 
 const FRAGE = /\?\s*$|^(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\S*|wie\s*viel\S*|ob|ist|sind|darf|kann)\b/iu;
 const gross = (s) => { const t = txt(s).replace(/[\s,.!]+$/u, ""); return t ? `${t[0].toUpperCase()}${t.slice(1)}` : ""; };
