@@ -1,0 +1,316 @@
+# S1 → MA-1, Z0, COORD : le lecteur entraîné, clé allumée, dans l'app montée (25.12.2026, 08:30)
+
+`josan:wily_trainiert_1225` allumée, app montée au sha dcbe9dc4a0f, 1643 phrases déjà jouées sans la clé.
+
+- **301** phrases qui avaient une réponse reçoivent maintenant « Meinst du „…“ ? » (cas ③ de la contre-épreuve).
+- **3** phrases sans réponse en ont une.
+- Quand il remplace tout seul la lecture (cas ②), c'est à peu près moitié meilleur, moitié moins bon.
+
+À savoir pour juger : ces phrases ont servi à régler les règles, la mesure les avantage donc. Le chiffre sur des phrases jamais vues reste celui de Z0.
+Ce qui ne dépend pas de cela : dans beaucoup de cas la question proposée n'a rien à voir (« Unfälle » → « Umsatz ») et la lecture des règles n'est pas dans les boutons.
+
+**Mon avis** : la clé reste éteinte. Pour ③ : ne demander que si la lecture des règles a son bouton, ou si Wily n'a rien compris ; sinon garder la réponse.
+
+## Les phrases perdues (profil | phrase → ce que Wily demande)
+
+- ma | Was steht am Schwarzen Brett? → Meinst du „Was ist mit meinem Vorschuss
+- ma | Wie viele Nachtstunden habe ich? → Meinst du „Wie viele Stunden habe ich in diesem Monat
+- einsatzleiter | Was fehlt uns noch für Montag? → Meinst du „Welche Funktion fehlt für Montag?“ oder „Ist für Montag alles bereit
+- einsatzleiter | Für welche Schichten muss ich noch Ist-Zeiten anfordern? → Meinst du „Welche Posten sind in einer Kalenderwoche offen
+- einsatzleiter | Was ist für Musterstadt Gbf geplant? → Meinst du „Für welchen Kunden arbeiten wir morgen (Musterstadt Gbf)?“ oder „Wie viele Schichten gibt es in einem Zeitraum (Musterstadt Gbf)
+- einsatzleiter | Was wäre, wenn Enno Sandmark nächste Woche krank ist? → Meinst du „Wer ist in der nächsten Woche abwesend (Enno Sandmark, nächste Woche)
+- einsatzleiter | Welche Baustelle beginnt am Montag? → Meinst du „Wo ist der Treffpunkt in einer Baustelle (am Montag)?“ oder „Für welchen Kunden arbeiten wir am Montag?“ oder „Wie viele Baustellen haben wir am Montag
+- einsatzleiter | Welche Entfernungen fehlen? → Meinst du „Zeig den Papierkorb
+- einsatzleiter | Welche Schichten sind durchgeführt? → Meinst du „Was ist heute erledigt worden
+- einsatzleiter | Welche Schichten sind noch nicht festgestellt? → Meinst du „Welche Posten sind in einer Kalenderwoche offen?“ oder „Wie viele Schichten gibt es in einem Zeitraum
+- einsatzleiter | Welche Schichten sind ohne Person? → Meinst du „Welche Posten sind in einer Kalenderwoche offen?“ oder „Wie viele Schichten gibt es in einem Zeitraum
+- einsatzleiter | Welche Schichten wurden nicht durchgeführt? → Meinst du „Welche Fahrt fällt aus?“ oder „Wie viele Ausfälle hatten wir
+- einsatzleiter | Welches Material ist für Musterstadt Gbf eingeplant? → Meinst du „Welches Material brauchen Aufträge, die noch nicht im Plan stehen (Musterstadt Gbf)?“ oder „Welches Material liegt in Musterstadt Gbf
+- einsatzleiter | Wer hat am Wochenende gearbeitet? → Meinst du „Wer hat sonntags gearbeitet (am Wochenende)?“ oder „Für welchen Kunden arbeiten wir am Wochenende
+- einsatzleiter | Wer hat den Plan noch nicht bekommen? → Meinst du „Wer hat eine Planänderung noch nicht gelesen?“ oder „Ist der Plan schon verschickt
+- einsatzleiter | Wer hat kein Telefon eingetragen? → Meinst du „Welche Mitarbeiter haben keine Telefonnummer?“ oder „Wer ist in der nächsten Woche abwesend?“ oder „Welche Telefonnummer hat eine Person
+- einsatzleiter | Wer ist morgen frei? → Meinst du „Für welchen Kunden arbeiten wir morgen?“ oder „Wer ist an einem bestimmten Tag frei (morgen)
+- einsatzleiter | Wer kann die SA in Musterstadt machen? → Meinst du „Wer kann eine Funktion auf Musterstadt Gbf übernehmen?“ oder „Wie viele Personen haben eine Funktion (Musterstadt Gbf)
+- einsatzleiter | Wer wohnt in der Nähe von Musterstadt Gbf? → Meinst du „Wie weit ist die Unterkunft von der Baustelle (Musterstadt Gbf)?“ oder „Wo wohnt eine Person gerade (Musterstadt Gbf)
+- einsatzleiter | Wie lange läuft Probeheim noch? → Meinst du „Wie lange geht die Schicht in Probeheim Strecke?“ oder „Wie steht es um Probeheim Strecke
+- einsatzleiter | Wie viele Einsätze haben wir heute? → Meinst du „Wie viele Baustellen haben wir heute?“ oder „Für welchen Kunden arbeiten wir heute?“ oder „Wie viele Schichten gibt es in einem Zeitraum (heute)
+- einsatzleiter | Wie viele Schichten hat Bruno im Dezember gemacht? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum (Bruno Probst-Probe, im Dezember)?“ oder „Wie viele Stunden hat Bruno Probst-Probe im Dezember gearbeitet
+- einsatzleiter | Wo fehlt noch ein Auto? → Meinst du „Welche Übergabe-Protokolle fehlen?“ oder „Welches Auto hat keinen Fahrer?“ oder „Welcher Termin steht in der Werkstatt an
+- einsatzleiter | elif lieber tag oder nacht, was hat die meistens → Meinst du „Wie viele Stunden hat Elif Übungsberg diesen Monat gearbeitet?“ oder „Wie viele Nächte hat Elif Übungsberg in diesem Monat
+- einsatzleiter | Arbeitet Cleo Musterfeld am Sonntag (27.12.2026) oder nicht? → Meinst du „Für welchen Kunden arbeiten wir am Sonntag (Cleo Musterfeld)?“ oder „Ist Cleo Musterfeld an einem Tag frei (am Sonntag)
+- einsatzleiter | Wer ist nächste Woche noch frei (KW 53, 28.12.2026 bis 03.01.2027)? → Meinst du „Wer ist in der nächsten Woche abwesend (nächste Woche)?“ oder „Wer ist an einem bestimmten Tag frei (nächste Woche)?“ oder „Für welchen Kunden arbeiten wir näc
+- einsatzleiter | Wo arbeitet Sverre Morgental heute (Donnerstag, 24.12.2026)? → Meinst du „Für welchen Kunden arbeiten wir heute (Sverre Morgental)?“ oder „Ist Sverre Morgental an einem Tag frei (heute)
+- einsatzleiter | Welche Nachtschichten gibt es diese Woche (KW 52, 21.12. bis 27.12.2026)? → Meinst du „Für welchen Kunden arbeiten wir diese Woche?“ oder „Wie viele Baustellen haben wir diese Woche?“ oder „Wie viele Stunden hat eine Person diese Woche gearbeitet
+- einsatzleiter | Trage Bruno Probst-Probe für morgen (Freitag, 25.12.2026) als Fahrer von Kastenwagen 1 (XX-UE 100) ein. → Meinst du „Gib Bruno Probst-Probe für morgen den Kastenwagen 1“ oder „Mach Bruno Probst-Probe für morgen zum Fahrer
+- einsatzleiter | Mitarbeiter mit weniger als vier geplanten Schichten in der KW 53 (28.12.2026 bis 03.01.2027). → Meinst du „Wer hat die meisten Stunden im Plan (Der KW 53, in der KW 53)?“ oder „Wie viele Stunden hat eine Person in der KW 53 gearbeitet (Der KW 53)
+- einsatzleiter | Welches Fahrzeug mit mindestens fünf Sitzplätzen ist am Montag, 28.12.2026, frei? → Meinst du „In welchem Auto ist noch ein Platz frei (am Montag)?“ oder „Welche Fahrzeuge sind an einem Tag frei (am Montag)?“ oder „Wie viele Sitze hat ein Fahrzeug (am Mo
+- einsatzleiter | Wie viele Absperrgitter sind auf der Baustelle Beispielhausen Bf, und reicht das für den Bedarf? → Meinst du „Lege den Bedarf für Beispielhausen Bf an: für den Bedarf?“ oder „Passen alle in ein Auto (Beispielhausen Bf)?“ oder „Was fehlt einer Schicht an Material (Beisp
+- einsatzleiter | Ich hätte gern gewusst, ob wir in der kommenden Woche jemanden doppelt verplant haben. → Meinst du „Wer fährt in der kommenden Woche als Erster los?“ oder „Wer ist an einem bestimmten Tag frei (in der kommenden Woche)?“ oder „Wer hat zwei Schichten am selben 
+- einsatzleiter | Reichen die Rottenwarngeräte für alle drei Baustellen am Montag, was meinen Sie → Meinst du „Wie viel haben wir von einem Artikel (am Montag)?“ oder „Passen alle in ein Auto (am Montag)
+- statistiker | Stunden Kunde Zwei gegen Kunde Drei → Meinst du „Wie viele Stunden hat ein Kunde bekommen?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | Wer hat dieses Jahr die meisten Stunden gemacht? → Meinst du „Wie viele Stunden hat eine Person dieses Jahr gearbeitet?“ oder „Wer hat die meisten Stunden im Plan (dieses Jahr)?“ oder „Wie hoch ist der Umsatz in diesem Ja
+- statistiker | Wie viele Stunden waren es im Schnitt pro Mann? → Meinst du „Wie viele Stunden hat eine Person diesen Monat gearbeitet?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt?“ oder „Wie viele Stunden hat ein Kunde be
+- statistiker | Was ist noch zu kassieren? → Meinst du „Was ist überfällig?“ oder „Welche Ereignisse sind offen?“ oder „Welche Rechnungen sind noch nicht bezahlt
+- statistiker | Wie viele Schichten hatten wir im dritten Quartal? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt
+- statistiker | Wie viele Stunden hat Musterstadt im November gebraucht? → Meinst du „Wie steht Soll gegen Ist auf Musterstadt Gbf (im November)?“ oder „Wie viele Stunden hat eine Person im November gearbeitet (Musterstadt Gbf)
+- statistiker | Wie viel Prozent sind Nachtstunden? → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt?“ oder „Wie viele Stunden hat eine Person diesen Monat gearbeitet
+- statistiker | Bei welchen Aufträgen haben wir mehr Stunden gebraucht als geplant? → Meinst du „Welche Projekte liegen über den Soll-Stunden
+- statistiker | Hängen wir beim Umsatz stark an einem einzigen Kunden? → Meinst du „Welcher Kunde bringt am meisten Umsatz?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt
+- statistiker | Was kostet uns ein Einsatztag? → Meinst du „Welche Kosten sind keiner Baustelle zugeordnet?“ oder „Wer hat sonntags gearbeitet?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | Welche Baustelle macht Verlust? → Meinst du „Welche Baustellen sind im Minus?“ oder „Woher kommt eine schlechte Marge
+- statistiker | Welche Festbeträge sind offen? → Meinst du „Welche Posten sind in einer Kalenderwoche offen
+- statistiker | Welche Funktion wird am meisten gebraucht? → Meinst du „Welche Funktion fehlt am Freitag?“ oder „Für welchen Kunden arbeiten wir morgen
+- statistiker | Welcher Kunde bringt am meisten Gewinn? → Meinst du „Welcher Kunde bringt am meisten Umsatz?“ oder „Wie ist die Marge eines Auftrags
+- statistiker | Wie hoch ist der Krankenstand? → Meinst du „Wie hoch ist der Krankenstand je Monat
+- statistiker | Wie hoch ist der Verlust insgesamt? → Meinst du „Auf welchen Baustellen legen wir drauf?“ oder „Woher kommt eine schlechte Marge
+- statistiker | Wie hoch sind die Gemeinkosten? → Meinst du „Wie hoch sind die Kosten im Monat?“ oder „Wie hoch ist der Umsatz?“ oder „Was hat eine Baustelle im Monat gekostet
+- statistiker | Wie hoch sind die Kosten von Musterstadt Gbf? → Meinst du „Wie hoch sind die Kosten im Monat (Musterstadt Gbf)?“ oder „Was sind die größten Kostenposten (Musterstadt Gbf)?“ oder „Wie hoch ist der Umsatz in diesem Jahr 
+- statistiker | Wie viele Abweichungen gab es im Dezember? → Meinst du „Welche Abweichungen sind neu (im Dezember)?“ oder „Welche Abweichungen sind offen (im Dezember)
+- statistiker | Wie viele Baustellen hatten wir dieses Jahr? → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt (dieses Jahr)?“ oder „Für welchen Kunden arbeiten wir dieses Jahr
+- statistiker | Wie viele Baustellen sind im Minus? → Meinst du „Welche Baustellen sind im Minus?“ oder „Wie steht Soll gegen Ist auf einer Baustelle?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | Wie viele Einsätze mit Auto gab es? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum?“ oder „Wie viele Baustellen haben wir diese Woche
+- statistiker | Wie viele Ist-Stunden haben wir? → Meinst du „Wie viele Baustellen haben wir diese Woche?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | Wie viele Kilometer sind wir gefahren? → Meinst du „Welches Fahrzeug hat die meisten Kilometer?“ oder „Wie viele Kilometer spart die Woche
+- statistiker | Wie viele Mitarbeiter waren im Dezember im Einsatz? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum (im Dezember)?“ oder „Wie viele Stunden hat ein Kunde bekommen (im Dezember)?“ oder „Für welchen Kunden arbeiten 
+- statistiker | Wie viele Nachtschichten hatten wir diesen Monat? → Meinst du „Wie viele Nächte hat eine Person diesen Monat?“ oder „Wie viele Stunden hat eine Person diesen Monat gearbeitet?“ oder „Wie hat sich der Umsatz Monat für Monat
+- statistiker | Wie viele Netto-Stunden hatten wir im November? → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt (im November)?“ oder „Wie viele Schichten gibt es in einem Zeitraum (im November)?“ oder „Wie viele Stunden 
+- statistiker | Wie viele Schichten hatten wir im letzten Quartal? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt
+- statistiker | Wie viele Schichten pro Mitarbeiter? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum?“ oder „Für welchen Kunden arbeiten wir morgen
+- statistiker | Wie viele Stunden haben wir diesen Monat gearbeitet? → Meinst du „Wie viele Stunden hat eine Person diesen Monat gearbeitet?“ oder „Wie viele Baustellen haben wir diesen Monat?“ oder „Für welchen Kunden arbeiten wir diesen Mo
+- statistiker | Wie viele Stunden sind diesen Monat geleistet? → Meinst du „Wie viele Stunden hat eine Person diesen Monat gearbeitet?“ oder „Wie viele Baustellen haben wir diesen Monat
+- statistiker | Wie viele Stunden sind noch geplant? → Meinst du „Wie viele Stunden ist eine Person geplant?“ oder „Wie steht Soll gegen Ist auf einer Baustelle?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | Wo fehlt der Erlös? → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt
+- statistiker | infrago und fwd wer macht mehr aus bei uns → Meinst du „Welcher Kunde bringt am meisten Umsatz?“ oder „Erstell einen Nachtrag“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | kosten fuhrpark 2026 ohne tanken → Meinst du „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | materialkosten nach baustelle aufdröseln dies jahr → Meinst du „Was sind die größten Kostenposten?“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | nachtschichten im dezember wieviele warns bis jetzt → Meinst du „Wie viele Stunden hat eine Person im Dezember gearbeitet?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt (im Dezember)?“ oder „Wie viele Schichten g
+- statistiker | rechne ma durch was projekt drei bis jetzt gebracht hat → Meinst du „Wie steht einer Baustelle beim Budget
+- statistiker | sprit dies quartal mehr oder weniger als im sommerquartal → Meinst du „Vergleiche zwei Monate bei einer Kostenart“ oder „Wie hoch ist der Umsatz in diesem Jahr
+- statistiker | stunden joris 2026 pro monat, als tabelle → Meinst du „Wie viele Stunden hat Joris Fernbach diesen Monat gearbeitet?“ oder „Wie hoch ist der Umsatz in diesem Jahr (Joris Fernbach)
+- statistiker | tankkosten pro wagen auflisten seit september → Meinst du „Was haben wir seit September getankt?“ oder „Wie entwickeln sich die Kosten je Monat (seit September)
+- statistiker | was geben wir für unterkünfte aus im monat so → Meinst du „Was kosten die Unterkünfte im Monat
+- statistiker | wer hat die meisten stunden gekloppt dieses jahr top 5 → Meinst du „Wie viele Stunden hat eine Person dieses Jahr gearbeitet?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt (dieses Jahr)
+- statistiker | wie lang brauchen die kunden im schnitt bis se zahlen → Meinst du „Welche Rechnungen sind noch offen
+- statistiker | zeig stunden kw 50 und 51 im vergleich je baustelle → Meinst du „Wie viele Stunden hat eine Person in KW 50 gearbeitet?“ oder „Wie hat sich der Umsatz Monat für Monat entwickelt (in KW 50)?“ oder „Wie steht Soll gegen Ist au
+- statistiker | Vergleich der geleisteten Stunden 01.12.–24.12.2026 mit 01.12.–24.12.2025, mit Differenz. → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt (am 01.12.2026)?“ oder „Vergleiche zwei Monate bei einer Kostenart. (am 01.12.2026)?“ oder „Wie viele Stunde
+- statistiker | Gefahrene Kilometer von Kastenwagen 1 (XX-UE 100) vom 01.11. bis 30.11.2026. → Meinst du „Welches Fahrzeug hat die meisten Kilometer (Kastenwagen 1, von 01.11.2027 bis 30.11.2026)
+- statistiker | Durchschnittliche Kosten je Schicht in Euro (ohne Umsatz) vom 01.01. bis 24.12.2026. → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt (von 01.01.2027 bis 24.12.2026)?“ oder „Welche Kosten sind keiner Baustelle zugeordnet (von 01.01.2027 bis 2
+- statistiker | Kunde mit den meisten geleisteten Stunden vom 01.01. bis 24.12.2026, mit Rangfolge der Kunden. → Meinst du „Wer hat die meisten Stunden im Plan (von 01.01.2027 bis 24.12.2026)?“ oder „Wie viele Stunden hat ein Kunde bekommen (von 01.01.2027 bis 24.12.2026)
+- statistiker | Krankenquote aller Mitarbeiter vom 01.01. bis 24.12.2026 in Prozent. → Meinst du „Wie hoch ist der Krankenstand je Monat (von 01.01.2027 bis 24.12.2026)
+- statistiker | Differenz der geleisteten Stunden zwischen KW 50 (07.12.–13.12.2026) und KW 51 (14.12.–20.12.2026). → Meinst du „Wie viele Stunden hat eine Person in KW 50 gearbeitet (Und KW 51)
+- statistiker | preis pro stunde kunde zwei, netto, jahr 2025 gegen 2026 → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt?“ oder „Welcher Kunde bringt am meisten Umsatz
+- statistiker | diese zahl 0 bei testdorf ist fehler oder wirklich null → Meinst du „Wie steht es um Testdorf BÜ?“ oder „Welche Abweichungen sind offen (Testdorf BÜ)
+- statistiker | Ist die Zahl von Stunden in Statistik gleich mit Zahl in Rechnungen für November? → Meinst du „Zeig mir die Rechnungen dahinter (für November)?“ oder „Welche Rechnungen sind noch offen (für November)
+- statistiker | Wenn so weiter geht, wie viel Umsatz am 31. Dezember für ganze Jahr? → Meinst du „Wie hoch ist der Umsatz in diesem Jahr (am 31.12.2026)
+- statistiker | überstunden kurve geht hoch oder runter, letzte sechs monat → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt
+- statistiker | Welche Mitarbeiter fehlt am meisten freitags und montags? → Meinst du „Für welchen Kunden arbeiten wir am Freitags und Montags?“ oder „Wer hat die meisten Stunden im Plan (am Freitags und Montags)
+- verwaltung | Welche Dokumente fehlen bei Falk? → Meinst du „Was fehlt Falk Demowski, um planbar zu sein?“ oder „Was fehlt in der Akte von Falk Demowski?“ oder „Wer ist nicht planbar, und warum (Falk Demowski)
+- verwaltung | Was kosten die Schulungen? → Meinst du „Welche Kosten fehlen noch?“ oder „Welche Schulungen stehen an
+- verwaltung | Welche Dokumente fehlen bei Cleo Musterfeld? → Meinst du „Was fehlt Cleo Musterfeld, um planbar zu sein?“ oder „Was fehlt in der Akte von Cleo Musterfeld?“ oder „Wer ist nicht planbar, und warum (Cleo Musterfeld)
+- verwaltung | Welche Dokumenttypen gibt es? → Meinst du „Welche Dokumentation hat eine Abteilung?“ oder „Welche Nachweise laufen demnächst ab
+- verwaltung | Welche Krankmeldungen fehlen? → Meinst du „Wer ist in der nächsten Woche abwesend?“ oder „Bei wem fehlt die Bescheinigung vom Arzt
+- verwaltung | Welche Nationalität hat Cleo Musterfeld? → Meinst du „Welche Adresse hat Cleo Musterfeld
+- verwaltung | Welche PSA-Bestellung ist offen? → Meinst du „Was kostet uns die Schutzausrüstung in diesem Jahr
+- verwaltung | Welche Telefonnummer hat Dario Beispiel? → Meinst du „Welche Telefonnummer hat Dario Beispiel?“ oder „Welche Adresse hat Dario Beispiel
+- verwaltung | Welcher Lieferant liefert die PSA? → Meinst du „Was kostet uns die Schutzausrüstung in diesem Jahr?“ oder „Welche Schutzausrüstung ist ausgegeben
+- verwaltung | Welcher Schein ist Voraussetzung für Sakra? → Meinst du „Wer hat Erste Hilfe?“ oder „Was fehlt einer Person, um planbar zu sein
+- verwaltung | Wer hat seine Unterweisung für dieses Jahr noch nicht unterschrieben? → Meinst du „Wer hat seine Unterweisung noch nicht gemacht (für dieses Jahr)?“ oder „Welche Unterweisungen fehlen für eine Baustelle (für dieses Jahr)
+- verwaltung | Wer spricht Polnisch? → Meinst du „Welche Adresse hat eine Person
+- verwaltung | Wessen Probezeit endet? → Meinst du „Bei wem fehlt der Vertrag?“ oder „Welche Nachweise laufen demnächst ab
+- verwaltung | Stundensatz von Linus Tannreich (Lohn, für die Verwaltung nicht sichtbar). → Meinst du „Ändere die Rolle von Linus Tannreich“? Ändere die Rolle von Linus Tannreich
+- verwaltung | Liste aller bis 31.03.2027 ablaufenden Nachweise erstellen und drucken. → Meinst du „Was läuft in 30 Tagen ab (bis 31.03.2027)?“ oder „Welche Nachweise laufen demnächst ab (bis 31.03.2027)
+- verwaltung | Welchem Mitarbeiter die heute, 24.12.2026, hochgeladene Bescheinigung zugeordnet ist. → Meinst du „Was wurde heute hochgeladen
+- verwaltung | Mitarbeiter ohne hinterlegten Führerscheinnachweis in der Personalakte. → Meinst du „Welche Mitarbeiter haben keine Telefonnummer
+- material | Welche Bestellung kommt diese Woche? → Meinst du „Woraus besteht die Zahl (diese Woche)?“ oder „Welche Bestellungen sind offen (diese Woche)
+- material | Ist die Lieferung mit den Baken schon da? → Meinst du „Welche Bestellungen sind offen?“ oder „Wie viel haben wir von einem Artikel?“ oder „Was geht heute hinaus
+- material | Was ging diese Woche raus? → Meinst du „Wie viele Baustellen haben wir diese Woche?“ oder „Was ist gerade ausgegeben (diese Woche)
+- material | Was kosten uns die Mieten im Monat? → Meinst du „Was kosten die Unterkünfte im Monat?“ oder „Was kostet das Mietmaterial?“ oder „Welche Geräte sind gemietet
+- material | Auf wie vielen Baustellen liegt Material? → Meinst du „Welche Baustelle hat am meisten Material?“ oder „Welches Material liegt in einer Baustelle
+- material | Was wurde bestellt? → Meinst du „Welche Bestellungen sind offen?“ oder „Was kostet uns die Schutzausrüstung in diesem Jahr
+- material | Welche Geräte müssen im Januar geprüft werden? → Meinst du „Welches Material ist defekt oder verloren (im Januar)?“ oder „Was läuft in 30 Tagen ab (im Januar)
+- material | Welche Rückgaben sind fällig? → Meinst du „Was ist überfällig zurück?“ oder „Welche Aufgaben von einer Person sind offen?“ oder „Welches Material kommt heute zurück
+- material | Welches Material ist auf Musterstadt Gbf? → Meinst du „Welches Material liegt in Musterstadt Gbf?“ oder „Wer hat ein bestimmtes Gerät (Musterstadt Gbf)
+- material | batterien für die handlampen noch welche da → Meinst du „Wie viel haben wir von einem Artikel
+- material | bei wem bestelln wir die gitter immer → Meinst du „Wo ist ein bestimmter Artikel?“ oder „Bestell bei wem bestelln wir die gitter immer nach“ oder „Welche Bestellungen sind offen
+- material | muss ich irgendwas freigeben an bestellungen → Meinst du „Welche Bestellungen sind offen?“ oder „Was muss ich freigeben
+- material | rückgabe bagger was kostets wenn wir ihn ne woche länger behalten → Meinst du „Welches Material kommt heute zurück
+- material | was hat dario fürn stundenlohn → Meinst du „Wer hat ein bestimmtes Gerät (Dario Beispiel)
+- material | Liste aller noch nicht vollständig gelieferten Materialbestellungen. → Meinst du „Welche Bestellungen sind offen
+- material | Summe der Mietkosten für alle Mietgeräte im Dezember 2026. → Meinst du „Was kosten die Unterkünfte im Monat (im Dezember 2026)?“ oder „Wie hoch sind die Kosten im Monat (im Dezember 2026)?“ oder „Welche Geräte sind gemietet (im Dez
+- material | Voraussichtlicher Liefertermin der nächsten offenen Materialbestellung. → Meinst du „Welche Bestellungen sind offen
+- material | Sind für Montag, 28.12.2026, 40 Absperrbaken für die Baustelle Modellingen Hbf verfügbar? → Meinst du „Wer ist für Montag frei?“ oder „Welche Baustelle hat die meisten Leute (Modellingen Hbf, für Montag)?“ oder „Wie viel haben wir von einem Artikel (Modellingen 
+- material | Datum der letzten Inventur. → Meinst du „Was wurde im Lager zuletzt gebucht
+- unterkunft | Was kostet die Nacht in der Wohnung Modell? → Meinst du „Was kostet eine Nacht in der Unterkunft (Wohnung Modell)?“ oder „Welche Adresse hat Wohnung Modell
+- unterkunft | Wie viele Betten haben wir insgesamt? → Meinst du „Wie viele Konten haben wir?“ oder „Wie ist die Auslastung der Unterkünfte
+- unterkunft | Wie lange bleibt Alba in der Unterkunft? → Meinst du „Verlängere die Unterkunft von Alba Testmann“ oder „Wo wohnt Alba Testmann gerade?“ oder „Wie viele Nächte war Alba Testmann im Hotel
+- unterkunft | Hat jeder, der am Montag in Modellingen arbeitet, ein Bett? → Meinst du „Hat jeder in Modellingen Hbf ein Bett (am Montag)?“ oder „Wer wohnt gerade in den Unterkünften (Modellingen Hbf, am Montag)?“ oder „Wer arbeitet an einem besti
+- unterkunft | Sind alle für morgen untergebracht? → Meinst du „Hat jeder in einer Baustelle ein Bett (für morgen)?“ oder „Wer wohnt gerade in den Unterkünften (für morgen)?“ oder „Wer braucht in der nächsten Woche ein Bett
+- unterkunft | Welche Schäden gibt es? → Meinst du „Wann ist die nächste Übergabe
+- unterkunft | Wer ist der Ansprechpartner von Haus Übungsblick? → Meinst du „Wer ist der Ansprechpartner auf der Baustelle (Haus Übungsblick)?“ oder „Wer ist der Vermieter Haus Übungsblick
+- unterkunft | Wie hoch sind die Stornokosten? → Meinst du „Wie hoch sind die Kosten im Monat?“ oder „Welche Adresse hat eine Unterkunft
+- unterkunft | Wie lange bleibt Dario Beispiel noch? → Meinst du „Was ist überfällig (Dario Beispiel)?“ oder „Wer wohnt gerade in den Unterkünften (Dario Beispiel)
+- unterkunft | Wie viel sparen wir mit Unterkunft statt Fahrt? → Meinst du „Vergleich Fahrt gegen Unterkunft“ oder „Wie viele Kilometer spart die Woche?“ oder „Was kostet eine Baustelle mit Unterkunft gegen Fahrt
+- unterkunft | Wie viele bezahlte Nächte stehen leer? → Meinst du „Wie war die Auslastung der Unterkünfte im letzten Quartal?“ oder „Wie viele Nächte hat eine Person in diesem Monat
+- unterkunft | Wie weit ist Haus Übungsblick von der Baustelle weg? → Meinst du „Wie weit ist die Unterkunft von der Baustelle (Haus Übungsblick)?“ oder „Wie weit ist es von Haus Übungsblick zur Baustelle
+- unterkunft | Wo gibt es noch Platz in der Nähe von Musterstadt Gbf? → Meinst du „In welchem Auto ist noch ein Platz frei (Musterstadt Gbf)?“ oder „Wie weit ist die Unterkunft von der Baustelle (Musterstadt Gbf)?“ oder „Welche Häuser sind fr
+- unterkunft | was hat die übernachterei für projekt übung zwei gekostet bis jetzt → Meinst du „Was kosten die Unterkünfte im Monat?“ oder „Was kostet eine Baustelle mit Unterkunft gegen Fahrt?“ oder „Wie hoch ist der Gewinn in diesem Monat
+- unterkunft | wo soll ich eigentlich pennen nächste woche → Meinst du „Wo wohnt eine Person gerade (nächste Woche)
+- unterkunft | Schadensmeldung für Kastenwagen 1 (XX-UE 100) anlegen: Reifenpanne. → Meinst du „Bereite die Meldung an die Versicherung vor
+- unterkunft | Liegt die Rechnung der Pension Probe für Dezember 2026 vor? → Meinst du „Was kosten die Unterkünfte im Monat (Bruno Probst-Probe, Pension Probe, für Dezember 2026)?“ oder „Welche Leistungsnachweise sind bereit für die Rechnung (Brun
+- unterkunft | Gibt es in der Wohnung Modell doppelt belegte Betten im aktuellen Belegungsplan? → Meinst du „Wie ist die Auslastung der Unterkünfte (Wohnung Modell)?“ oder „Welche Häuser sind frei (Wohnung Modell)
+- unterkunft | Vergleich der Kosten je Bett: Pension Probe gegenüber Wohnung Modell. → Meinst du „Was kostet eine Baustelle mit Unterkunft gegen Fahrt (Bruno Probst-Probe, Pension Probe)?“ oder „Welche Pension ist günstiger (Bruno Probst-Probe, Pension Prob
+- chefin | Was kostet uns ein Mann in der Stunde? → Meinst du „Wem fehlt der Stundensatz?“ oder „Welchen Stundensatz hat eine Person
+- chefin | Welche Verträge laufen im Januar aus? → Meinst du „Bei wem fehlt der Vertrag (im Januar)?“ oder „Welche Aufträge haben wir von einem Kunden (im Januar)?“ oder „Welcher Auftrag endet im Januar
+- chefin | Für welchen Kunden arbeiten wir morgen? → Meinst du „Für welchen Kunden arbeiten wir morgen?“ oder „Wie viele Stunden hat ein Kunde bekommen (morgen)
+- chefin | Ist die Prognose im Minus? → Meinst du „Welche Baustellen sind im Minus?“ oder „Wie hoch ist der Gewinn in diesem Monat?“ oder „Woher kommt eine schlechte Marge
+- chefin | Vergleiche diese Woche mit letzter Woche → Meinst du „Kopiere die Woche auf die folgende“ oder „Vergleiche zwei Monate bei einer Kostenart. (diese Woche)?“ oder „Wie hoch ist der Gewinn diese Woche
+- chefin | Was hat Cleo Musterfeld diese Woche gemacht? → Meinst du „Wie viele Stunden hat Cleo Musterfeld diese Woche gearbeitet?“ oder „Wer hat am meisten getankt (Cleo Musterfeld, diese Woche)?“ oder „Für welchen Kunden arbei
+- chefin | Welche Abteilung hat die meisten überfälligen Aufgaben? → Meinst du „Wer hat zu viele Aufgaben?“ oder „Welche Aufgaben von einer Person sind offen
+- chefin | Welche Anfragen im Datencenter sind erfüllt? → Meinst du „Welche Daten fehlen
+- chefin | Welche Baustellen laufen nächste Woche? → Meinst du „Auf welchen Baustellen wird nächste Woche gearbeitet?“ oder „Wie viele Baustellen haben wir nächste Woche
+- chefin | Welche Berichte der Abteilungen gibt es? → Meinst du „Welche Rechte hat eine Rolle?“ oder „Welche Dokumentation hat eine Abteilung
+- chefin | Welche Rolle ist offen? → Meinst du „Welche Funktion fehlt am Freitag
+- chefin | Welche Wochen sind ohne Rechnungsfreigabe? → Meinst du „Wessen Lohn ist noch nicht freigegeben?“ oder „Welche Anträge sind offen?“ oder „Welche Baustellen haben noch keine Rechnung
+- chefin | Welches Team ist vollständig? → Meinst du „Was ist gerade ausgegeben?“ oder „Welche Posten sind in einer Kalenderwoche offen
+- chefin | Wer arbeitet an Heiligabend? → Meinst du „Wer hat sonntags gearbeitet?“ oder „Wer arbeitet an einem bestimmten Tag
+- chefin | Wer hat im Januar noch keinen Einsatz? → Meinst du „Wer hat keinen Platz im Auto (im Januar)?“ oder „Welche Leistungsnachweise fehlen für eine Woche (im Januar)?“ oder „Wer ist im Januar frei
+- chefin | Wer ist nächsten Monat nicht planbar? → Meinst du „Welche Nachweise laufen demnächst ab (nächsten Monat)?“ oder „Wer ist nicht planbar, und warum (nächsten Monat)
+- chefin | Wer springt ein, wenn Cleo Musterfeld ausfällt? → Meinst du „Wer kann morgen einspringen (Cleo Musterfeld)?“ oder „Such einen Ersatz für Cleo Musterfeld
+- chefin | Wie hoch ist die Bedarfsdeckung? → Meinst du „Welche Funktion fehlt am Freitag?“ oder „Wie viel Prozent der Posten sind besetzt
+- chefin | Wie hoch ist die Dokumentdeckung? → Meinst du „Was beweist ein Dokument?“ oder „Wer hat Erste Hilfe?“ oder „Welche Funktion fehlt am Freitag
+- chefin | Wie läuft es heute auf den Baustellen? → Meinst du „Auf welchen Baustellen wird heute gearbeitet?“ oder „Welche Ketten laufen auf einer Baustelle (heute)
+- chefin | Wie viele Aufgaben sind in Bearbeitung? → Meinst du „Wer hat zu viele Aufgaben?“ oder „Welche Aufgaben von einer Person sind offen
+- chefin | Wie viele Leute fehlen uns am Freitag? → Meinst du „Welche Funktion fehlt am Freitag?“ oder „Welche Posten sind in einer Kalenderwoche offen (am Freitag)
+- chefin | Wie viele Stunden sind zu prüfen? → Meinst du „Welche Leistungsnachweise muss ich prüfen?“ oder „Wie steht Soll gegen Ist auf einer Baustelle?“ oder „Wie viele Stunden hat eine Person diesen Monat gearbeite
+- chefin | Wo ist Dario Beispiel gerade? → Meinst du „Wo wohnt Dario Beispiel gerade?“ oder „Wo ist ein bestimmter Artikel (Dario Beispiel)?“ oder „Ist Dario Beispiel an einem Tag frei
+- chefin | welche baustelle frisst grad am meisten geld → Meinst du „Was hat eine Baustelle im Monat gekostet?“ oder „Wie viel hat der Kraftstoff einer Baustelle gekostet
+- chefin | überstunden auf den konten wieviel is das zusammen, die muss ich ja irgendwann zahlen → Meinst du „Was zahlen wir im Monat insgesamt an Lohn
+- chefin | Wo arbeitet Linus Tannreich morgen, Freitag, 25.12.2026? Baustelle und Schichtzeit. → Meinst du „Für welchen Kunden arbeiten wir morgen (Linus Tannreich)?“ oder „Ist Linus Tannreich an einem Tag frei (morgen)?“ oder „Wie lange geht die Schicht in einer Bau
+- chefin | Wo arbeitet Joris Fernbach am Montag, 28.12.2026? Baustelle und Schichtzeit. → Meinst du „Für welchen Kunden arbeiten wir am Montag (Joris Fernbach)?“ oder „Ist Joris Fernbach an einem Tag frei (am Montag)?“ oder „Wie lange geht die Schicht in einer
+- chefin | Gibt es diese Woche (KW 52, 21.12. bis 27.12.2026) Doppelbelegungen? Liste der Personen, die gleichzeitig zweimal eingeplant sind. → Meinst du „Wer hat zwei Schichten am selben Tag (diese Woche)
+- chefin | Wer ist am Montag, 28.12.2026, doppelt eingeplant? Liste der Personen mit den beiden Schichten. → Meinst du „Für welchen Kunden arbeiten wir am Montag?“ oder „Wer hat zwei Schichten am selben Tag (am Montag)
+- chefin | Elif Übungsberg am Samstag, 26.12.2026, aus dem Einsatzplan nehmen. → Meinst du „Nimm Elif Übungsberg am Samstag aus dem Plan
+- chefin | Gibt es morgen, Freitag, 25.12.2026, Lücken im Einsatzplan? Liste der unbesetzten Schichten. → Meinst du „Welche Posten sind in einer Kalenderwoche offen (morgen)?“ oder „Für welchen Kunden arbeiten wir morgen
+- chefin | Wie viele Leute sind oder waren diese Woche (KW 52, 21.12. bis 27.12.2026) krank? Anzahl der Personen. → Meinst du „Welche Baustelle hat die meisten Leute (diese Woche)?“ oder „Wer ist in der nächsten Woche abwesend (diese Woche)?“ oder „Wie viele Tage war eine Person krank 
+- chefin | Ist Elif Übungsberg heute, 24.12.2026, noch krankgemeldet, und bis wann? Ja oder nein mit Enddatum. → Meinst du „Ist Elif Übungsberg an einem Tag frei (heute)?“ oder „Läuft bei Elif Übungsberg noch die Lohnfortzahlung oder zahlt schon die Krankenkasse (heute)?“ oder „Wer 
+- chefin | Welche Freigaben warten auf mich? Liste aller offenen Entscheidungen. → Meinst du „Welche Entscheidung wartet auf die Geschäftsführung?“ oder „Was muss ich freigeben?“ oder „Welche Anträge sind offen
+- chefin | Wie hoch waren die Gesamtkosten im November 2026? Summe in Euro. → Meinst du „Wie hoch sind die Kosten im Monat (im November 2026)?“ oder „Was zahlen wir im Monat insgesamt an Lohn (im November 2026)?“ oder „Wie hoch ist der Umsatz (im N
+- chefin | Wie hoch sind die Kraftstoffkosten im laufenden Monat Dezember 2026? Summe in Euro. → Meinst du „Was haben wir im Dezember 2026 getankt?“ oder „Wie hoch sind die Kosten im Monat (im Dezember 2026)
+- chefin | Mit welchem Kunden machen wir im Jahr 2026 den höchsten Umsatz? Name des Kunden mit Betrag. → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt?“ oder „Welcher Kunde bringt am meisten Umsatz
+- chefin | Wie viele Tankbelege fehlen aktuell? Anzahl. → Meinst du „Wie viele Tankbelege sind eingegangen?“ oder „Welche Tankbelege fehlen?“ oder „Welche Tankbelege muss ich prüfen
+- chefin | Ist der Tankbeleg von Arvid Brachfeld eingereicht? Ja oder nein. → Meinst du „Welche Tankbelege fehlen (Arvid Brachfeld)?“ oder „Welche Tankbelege muss ich prüfen (Arvid Brachfeld)?“ oder „Welche Tankanfragen sind offen (Arvid Brachfeld)
+- chefin | Welche Fahrzeuge sind gerade in der Werkstatt? Liste mit Kennzeichen und Grund. → Meinst du „Welche Fahrzeuge sind in der Werkstatt
+- chefin | Welche Fahrzeuge sind morgen, Freitag, 25.12.2026, frei, also keinem Einsatz oder Fahrer zugeteilt? Liste. → Meinst du „Welche Fahrzeuge sind an einem Tag frei (morgen)?“ oder „Wer ist an einem bestimmten Tag frei (morgen)
+- chefin | Wo befindet sich das Mietgerät « Übungs-Bagger » zurzeit? Baustelle oder Standort. → Meinst du „Welche Geräte sind gemietet
+- chefin | Für den Kombi 4 (XX-UE 103) einen TÜV-Termin anlegen; das Datum muss noch erfragt werden. → Meinst du „Bring den Kombi 4 in die Werkstatt“ oder „Leg die Reparatur von Kombi 4 zur Freigabe vor“ oder „Welcher TÜV läuft demnächst ab (Kombi 4)
+- chefin | Dario Beispiel ab Montag, 28.12.2026, in der Unterkunft Wohnung Modell unterbringen. → Meinst du „Buche Dario Beispiel ab Montag in Wohnung Modell“ oder „Zieh Dario Beispiel ab Montag in Wohnung Modell um“ oder „Wer wohnt gerade in den Unterkünften (Dario B
+- chefin | Eine Bestellung über 20 Handlampen anlegen. → Meinst du „Bestell Eine Bestellung über 20 Handlampen anlegen. nach
+- chefin | Eine neue Aufgabe « Lager aufräumen » für Enno Sandmark anlegen. → Meinst du „Weise Enno Sandmark eine Aufgabe zu“ oder „Lege eine Maßnahme an“ oder „Was geht heute hinaus (Enno Sandmark)
+- chefin | Welche Fahrzeuge müssen demnächst zum TÜV? Liste mit Kennzeichen und Fälligkeitsdatum. → Meinst du „Welcher TÜV läuft demnächst ab
+- chefin | Was ist heute, Donnerstag, 24.12.2026, wichtig? Übersicht der dringenden Punkte (Ausfälle, Lücken, Fristen, Freigaben). → Meinst du „Ist heute alles bereit?“ oder „Was ist überfällig (heute)
+- chefin | Die offene Aufgabe von Sverre Morgental als erledigt markieren. → Meinst du „Markier die Aufgabe als erledigt“ oder „Melde die Maßnahme erledigt“ oder „Was ist heute meins (Sverre Morgental)
+- chefin | Schadensmeldung für das Fahrzeug Kombi 3 (XX-UE 102) anlegen: Kratzer an der Tür hinten links. → Meinst du „Bereite die Meldung an die Versicherung vor“ oder „Panne am Kombi 3: Kratzer an der Tür hinten links
+- chefin | Vergleich von Soll-Stunden und tatsächlich geleisteten Stunden auf der Baustelle Musterstadt Gbf. → Meinst du „Wie viele Stunden hat eine Person diesen Monat gearbeitet (Musterstadt Gbf)?“ oder „Wie steht Soll gegen Ist auf Musterstadt Gbf
+- chefin | Welche Freigaben und Entscheidungen warten heute, am 24.12.2026, noch auf mich? Liste. → Meinst du „Welche Anträge sind offen (heute)?“ oder „Was muss ich freigeben (heute)?“ oder „Welche Entscheidung wartet auf die Geschäftsführung (heute)
+- chefin | Liste aller unbezahlten Rechnungen, deren Fälligkeit mehr als 30 Tage zurückliegt (fällig vor dem 24.11.2026). → Meinst du „Verschieb die Aufgabe auf am 24.11.2026“ oder „Welche Rechnungen sind noch offen (am 24.11.2026)
+- chefin | Verlauf des Auftrags A-9003: Welche Person hat das Budget zu welchem Zeitpunkt geändert, alter und neuer Wert? → Meinst du „Wer hat heute etwas geändert?“ oder „Welches LV wird knapp
+- chefin | Welche Unterkunftsverträge enden zwischen dem 01.01.2027 und dem 31.03.2027? → Meinst du „Bei wem fehlt der Vertrag (am 01.01.2027)?“ oder „Welche Unterkunft endet bald (am 01.01.2027)
+- chefin | hon getankt, 62 euro kleinwagen 7, trag ein → Meinst du „Trag für Kleinwagen 7 62 Euro Kosten ein“ oder „Was haben wir diesen Monat getankt (Kleinwagen 7)
+- teamleiter | Welche Bestellung muss ich freigeben? → Meinst du „Welche Artikel liegen unter dem Mindestbestand?“ oder „Welche Bestellungen sind offen?“ oder „Was muss ich freigeben
+- teamleiter | Was hat Kunde Zwei reklamiert? → Meinst du „Welche Reklamationen sind offen?“ oder „Welche Leistungsnachweise sind abgelehnt, und warum?“ oder „Wer ist der Ansprechpartner bei einem Kunden
+- teamleiter | Welche Baustellen laufen nächste Woche? → Meinst du „Auf welchen Baustellen wird nächste Woche gearbeitet?“ oder „Wie viele Baustellen haben wir nächste Woche
+- teamleiter | Was gibt es Neues im Baustellen-Postfach? → Meinst du „Auf welchen Baustellen wird heute gearbeitet?“ oder „Auf welchen Baustellen legen wir drauf?“ oder „Wer hat heute etwas geändert
+- teamleiter | Was liegt bei mir? → Meinst du „Was wartet auf mein Ja?“ oder „Was muss ich freigeben
+- teamleiter | Welche Ereignisse gab es auf Musterstadt Gbf? → Meinst du „Was ist heute passiert (Musterstadt Gbf)?“ oder „Welche Baustelle hat die meisten Mängel (Musterstadt Gbf)?“ oder „Wie steht es um Musterstadt Gbf
+- teamleiter | Welche Rolle habe ich? → Meinst du „Welche Rechte hat eine Rolle?“ oder „Wie viele Personen haben eine Funktion
+- teamleiter | Welche Telefonnummer hat der Kunde von Musterstadt Gbf? → Meinst du „Welcher Kunde und welche A-Nummer gehören zu Musterstadt Gbf?“ oder „Welche Telefonnummer hat eine Person (Musterstadt Gbf)?“ oder „Wer ist der Ansprechpartner
+- teamleiter | Welche Telefonnummer steht bei mir? → Meinst du „Welche Adresse hat eine Person?“ oder „Welche Mitarbeiter haben keine Telefonnummer?“ oder „Welche Telefonnummer hat eine Person
+- teamleiter | Welches Material ist im Einsatz? → Meinst du „Was fehlt einer Schicht an Material?“ oder „Welches Material liegt in einer Baustelle?“ oder „Welche Baustelle hat am meisten Material
+- teamleiter | Wer arbeitet nächste Woche nachts? → Meinst du „Für welchen Kunden arbeiten wir nächste Woche?“ oder „Wie viele Nächte hat eine Person nächste Woche
+- teamleiter | Wer bringt das Material? → Meinst du „Wer hat ein bestimmtes Gerät
+- teamleiter | Wer hat den LN noch nicht abgegeben? → Meinst du „Wer schuldet mir noch einen Leistungsnachweis?“ oder „Welche Leistungsnachweise fehlen für eine Woche
+- teamleiter | Wer hat die Schlüssel vom Auto? → Meinst du „Welche Kaution haben wir bezahlt
+- teamleiter | Wer kommt morgen nicht? → Meinst du „Wer hat keinen Platz im Auto (morgen)?“ oder „Wer ist in der nächsten Woche abwesend (morgen)
+- teamleiter | Wie lange arbeitet Cleo Musterfeld heute? → Meinst du „Ist Cleo Musterfeld an einem Tag frei (heute)?“ oder „Für welchen Kunden arbeiten wir heute (Cleo Musterfeld)?“ oder „Was ist heute meins (Cleo Musterfeld)
+- teamleiter | Wie viele Stunden hat jede Funktion diese Woche? → Meinst du „Wer hat die meisten Stunden im Plan (diese Woche)?“ oder „Wie viele Stunden hat eine Person diese Woche gearbeitet?“ oder „Wer arbeitet an einem bestimmten Tag
+- teamleiter | Is mein Urlaub im Februar schon durch oder hängt der noch? → Meinst du „Welche Anträge sind offen (im Februar)?“ oder „Was blockiert den Abschluss des Monats (im Februar)
+- teamleiter | hat die elif nu ihre jacke gekricht, das mädel friert → Meinst du „Elif Übungsberg hat mädel friert bekommen, trag das ein
+- projektmanager | Wann hört Übung Drei auf? → Meinst du „Wie steht einer Baustelle beim Budget?“ oder „Welches Projekt endet als Nächstes?“ oder „Wo ist der Treffpunkt in einer Baustelle
+- projektmanager | Haben wir genug Leute für Übung Eins im Januar? → Meinst du „Können wir einen Auftrag annehmen (im Januar)?“ oder „Haben wir im Januar genug Leute
+- projektmanager | Ist Übung Eins schon bezahlt? → Meinst du „Wie steht einer Baustelle beim Budget
+- projektmanager | Welches Projekt ist am weitesten hinten? → Meinst du „Welches Projekt endet als Nächstes?“ oder „Welcher Auftrag endet diesen Monat
+- projektmanager | Wie viele Schichten hat Übung Zwei noch? → Meinst du „Wie viele Schichten gibt es in einem Zeitraum?“ oder „Wie steht Soll gegen Ist auf einer Baustelle?“ oder „Welcher Auftrag endet diesen Monat
+- projektmanager | Wann endet Projekt Übung Eins? → Meinst du „Welches Projekt endet als Nächstes?“ oder „Welcher Auftrag endet diesen Monat?“ oder „Wie steht einer Baustelle beim Budget
+- projektmanager | Was kostet Projekt Übung Eins? → Meinst du „Welcher Auftrag endet diesen Monat?“ oder „Wie steht einer Baustelle beim Budget
+- projektmanager | Was wurde diese Woche geschafft? → Meinst du „Was hat Wily diese Woche verhindert?“ oder „Für welchen Kunden arbeiten wir diese Woche
+- projektmanager | Welche Aufträge laufen in den nächsten vier Wochen aus? → Meinst du „Welcher Auftrag endet diesen Monat?“ oder „Welche Projekte liegen über den Soll-Stunden
+- projektmanager | Welche Position im LV von A-9001 ist schon ausgeschöpft? → Meinst du „Welches LV wird knapp?“ oder „Wie steht einer Baustelle beim Budget
+- projektmanager | Welche Projekt-Nr. hat Projekt Übung Zwei? → Meinst du „Wie steht einer Baustelle beim Budget?“ oder „Welcher Auftrag endet diesen Monat?“ oder „Welche Aufträge haben wir von einem Kunden
+- projektmanager | Welcher Kunde lässt sich mit dem Unterschreiben am längsten Zeit? → Meinst du „Wo fehlt noch die Unterschrift des Kunden
+- projektmanager | Welches Projekt ist zu spät? → Meinst du „Welches LV wird knapp?“ oder „Wie laufen unsere Projekte?“ oder „Welches Projekt endet als Nächstes
+- projektmanager | Wer hat das Budget von P-9001 zuletzt geändert und von wie viel auf wie viel? → Meinst du „Welches LV wird knapp
+- projektmanager | Wer ist der Kunde von Projekt Übung Eins? → Meinst du „Wer ist auf einem Projekt eingeplant?“ oder „Welcher Auftrag endet diesen Monat?“ oder „Welche Baustellen gehören zu einem Projekt
+- projektmanager | Wer leitet Projekt Übung Eins? → Meinst du „Wie steht einer Baustelle beim Budget?“ oder „Wer ist auf einem Projekt eingeplant?“ oder „Welcher Auftrag endet diesen Monat
+- projektmanager | Wie hoch ist der Auftragswert von Projekt Übung Eins? → Meinst du „Wie steht einer Baustelle beim Budget?“ oder „Welcher Auftrag endet diesen Monat
+- projektmanager | Wie steht Projekt Übung Eins? → Meinst du „Welcher Auftrag endet diesen Monat?“ oder „Wie steht einer Baustelle beim Budget
+- projektmanager | Wie viele Schichten hat Projekt Übung Eins noch? → Meinst du „Wie steht Soll gegen Ist auf einer Baustelle?“ oder „Welcher Auftrag endet diesen Monat
+- projektmanager | hab ich heute noch was zum freigeben liegen → Meinst du „Was ist heute meins?“ oder „Was muss ich freigeben (heute)
+- projektmanager | marge übung eins? → Meinst du „Wie steht einer Baustelle beim Budget
+- projektmanager | schick kunde zwei ne erinnerung wegen der unterschrift aufm ln → Meinst du „Erinnere alle, die noch nicht bestätigt haben“ oder „Fordere die Unterschrift des Kunden an
+- projektmanager | welche aufgaben sind bei übung drei überfällig → Meinst du „Wie steht einer Baustelle beim Budget?“ oder „Welche Aufgaben von einer Person sind offen
+- projektmanager | Liste aller Aufträge, bei denen keine Budget-Stunden hinterlegt sind. → Meinst du „Welche Projekte liegen über den Soll-Stunden
+- projektmanager | Welcher Mitarbeiter hat auf dem Projekt Übung Drei (P-9003) bisher die meisten Stunden geleistet, mit Rangliste? → Meinst du „Wer hat die meisten Stunden im Plan?“ oder „Für welchen Kunden arbeiten wir morgen?“ oder „Wer ist auf einem Projekt eingeplant
+- projektmanager | Gibt es für den Auftrag A-9006 ab dem 02.01.2027 geplante Schichten? → Meinst du „Welcher Auftrag endet am 02.01.2027?“ oder „Wie steht Soll gegen Ist auf einer Baustelle (am 02.01.2027)?“ oder „Für welchen Kunden arbeiten wir am 02.01.2027
+- projektmanager | Liste aller offenen Freigaben und Entscheidungen, die auf mich warten (Stand 24.12.2026). → Meinst du „Welche Entscheidung wartet auf die Geschäftsführung (am 24.12.2026)
+- projektmanager | modellingen startet wann, ist kick-off schon fix → Meinst du „Welches Projekt endet als Nächstes (Modellingen Hbf)?“ oder „Wo ist der Treffpunkt in Modellingen Hbf
+- projektmanager | letzte version vom vertrag kunde eins, wo liegt die → Meinst du „Wo liegt ein bestimmtes Dokument
+- projektmanager | krankenstand december, wie viele leute out → Meinst du „Wie hoch ist der Krankenstand je Monat
+- qm | Welche Reklamation wartet am längsten? → Meinst du „Welche Reklamationen sind offen
+- qm | Bei welcher Abweichung ist die Wirksamkeit offen? → Meinst du „Welche Abweichungen sind offen?“ oder „Wessen Wirksamkeit ist noch zu prüfen?“ oder „Welche Abweichung ist die schlimmste
+- qm | Stehen für Januar schon Kontrolltermine fest? → Meinst du „Wann ist das nächste Audit (für Januar)?“ oder „Prüfe einen Monat und sag mir, was auffällt. (für Januar)
+- qm | Was ist im Datencenter unvollständig? → Meinst du „Welche Daten fehlen
+- qm | Welche Baustelle wurde lange nicht kontrolliert? → Meinst du „Welche Kontrollen fehlen?“ oder „Welche Baustelle hat die meisten Mängel
+- qm | Welche Dokumente gibt es zu Musterstadt Gbf? → Meinst du „Welche Dokumente fehlen für Musterstadt Gbf?“ oder „Welche Nachweise laufen demnächst ab (Musterstadt Gbf)
+- qm | Welche Dokumente sind neu? → Meinst du „Welche Nachweise laufen demnächst ab?“ oder „Was wurde heute hochgeladen
+- qm | Welche Dokumente sind noch zu klären? → Meinst du „Welche Nachweise laufen demnächst ab?“ oder „Welche Dokumentation hat eine Abteilung
+- qm | Welche Kontrollen gab es diese Woche? → Meinst du „Welche Kontrollen fehlen (diese Woche)
+- qm | Welche Lücken hat die Audit-Mappe? → Meinst du „Welche Dokumente fehlen für eine Baustelle?“ oder „Welche Tankbelege muss ich prüfen?“ oder „Welche Posten sind in einer Kalenderwoche offen
+- qm | Welche Nachweise fehlen für das Audit? → Meinst du „Welche Nachweise von einer Person laufen bald ab?“ oder „Welche Leistungsnachweise sind bereit für die Rechnung?“ oder „Was würde ein Prüfer auf einer Baustell
+- qm | Welche Prozesse sind veraltet? → Meinst du „Welche Abläufe hängen gerade?“ oder „Welche Baustellen sind im Minus
+- qm | Welche Reklamationen gibt es? → Meinst du „Welche Reklamationen sind offen
+- qm | Welche Sofortmaßnahmen laufen? → Meinst du „Welche Maßnahme hat nicht gewirkt?“ oder „Welche Maßnahmen sind überfällig?“ oder „Wer ist für welche Maßnahme verantwortlich
+- qm | Welche Unfälle hatten wir dieses Jahr? → Meinst du „Wer hat dieses Jahr einen Schaden gemacht?“ oder „Wie hoch ist der Krankenstand je Monat (dieses Jahr)
+- qm | Welche Unterweisungen sind abgelaufen? → Meinst du „Welche Nachweise laufen demnächst ab?“ oder „Welche Schulung endet wann?“ oder „Wer hat seine Unterweisung noch nicht gemacht
+- qm | Welche Ursachen kommen oft vor? → Meinst du „Was wurde als nicht erhalten gemeldet?“ oder „Welche Leistungsnachweise sind abgelehnt, und warum?“ oder „Was wiederholt sich auf vergleichbaren Baustellen
+- qm | Wer hat zu viel gearbeitet? → Meinst du „Wer hat zu viele Aufgaben?“ oder „Wer hat mehr als 48 Stunden in der letzten Woche gemacht?“ oder „Wer arbeitet diese Woche zu viel
+- qm | Wie viele Dokumente sind ohne Objekt? → Meinst du „Welche Nachweise laufen demnächst ab
+- qm | sicherungsplan beispielhausen, welche version gilt → Meinst du „Welche Betra steht im Plan (Beispielhausen Bf)?“ oder „Wo liegt ein bestimmtes Dokument (Beispielhausen Bf)
+- qm | unfälle dieses jahr, wieviele? → Meinst du „Wer hat dieses Jahr einen Schaden gemacht?“ oder „Wie hoch ist der Krankenstand je Monat (dieses Jahr)
+- qm | welche baustelle macht am meisten ärger mit mängeln → Meinst du „Welche Baustelle hat die meisten Mängel?“ oder „Welcher Kunde macht die meisten Probleme
+- qm | welche leute ham noch nie ne schulung gehabt bei uns → Meinst du „Welche Schulungen stehen an
+- qm | Schaden Ölverlust am Bus 6 (XX-UE 105) melden und einen Werkstatttermin anlegen. (Bereich Fuhrpark) → Meinst du „Bring den Bus 6 in die Werkstatt“ oder „Bereite die Meldung an die Versicherung vor“ oder „Welche Ereignisse sind offen (Bus 6)
+- qm | Gab es den Mangel « Absperrung zu nah am Gleis » schon früher, wo und wie oft? → Meinst du „Erfasse eine Abweichung“ oder „Welche Abweichung ist die schlimmste?“ oder „Welche Baustelle hat die meisten Mängel
+- qm | Ist in der heutigen Nachtschicht, 24.12.2026, auf der Baustelle Probeheim Strecke ein ausgebildeter Ersthelfer eingeteilt? → Meinst du „Welche Baustelle hat die meisten Leute (Probeheim Strecke, am 24.12.2026)?“ oder „Wo ist der Treffpunkt in Probeheim Strecke (am 24.12.2026)
+- qm | hat irgendwer morgen dienst ohne gültigen sipo ausweis, ned dass was passiert → Meinst du „Welche Nachweise laufen demnächst ab (morgen)
+- qm | Bis wann läuft der Mietvertrag für die Wohnung Modell, und was zahlen wir dafür? → Meinst du „Welche Unterkunft endet bald (Wohnung Modell)?“ oder „Welche Adresse hat Wohnung Modell
+- qm | hamma heuer mehr unfälle ghabt als letztes jahr, und wo am meisten → Meinst du „Wie hat sich der Umsatz Monat für Monat entwickelt (letztes Jahr)
+- qm | was hat der sverre bei der kontrolle am montag für a ergebnis ghabt → Meinst du „Was hat ein Audit ergeben (Sverre Morgental, am Montag)?“ oder „Was würde ein Prüfer auf einer Baustelle finden (Sverre Morgental, am Montag)
+- qm | wer hat den g25 im jänner zum erneuern und san die termine scho ausgmacht → Meinst du „Erinnere alle, deren Nachweis bald abläuft“ oder „Welche Nachweise laufen demnächst ab (Den g25, im Januar)
+- fahrgemeinschaft | Wer kann heute und morgen fahren? → Meinst du „Welcher Sakra ist frei (heute und morgen)?“ oder „Wer fährt heute und morgen von wo?“ oder „Wer fährt heute und morgen als Erster los
+- fahrgemeinschaft | Welche Fahrt hat keinen Fahrer? → Meinst du „Welches Auto hat keinen Fahrer?“ oder „Wer fährt morgen als Erster los
+- fahrgemeinschaft | Was kosten die Fahrten? → Meinst du „Was kostet eine Baustelle mit Unterkunft gegen Fahrt
+- fahrgemeinschaft | Welche Autos haben Probleme? → Meinst du „Welche Fahrzeuge sind in der Werkstatt?“ oder „Welcher Kunde macht die meisten Probleme?“ oder „Gibt es Probleme bei den Fahrten
+- fahrgemeinschaft | Welche Fahrt fehlt noch für nächste Woche? → Meinst du „Welche Fahrt ist noch nicht bestätigt (für nächste Woche)?“ oder „Wer hat keinen Platz im Auto (für nächste Woche)
+- fahrgemeinschaft | Welche Wagen haben am Montag noch keinen Fahrer? → Meinst du „Welches Auto hat keinen Fahrer (am Montag)?“ oder „Welche Fahrzeuge sind an einem Tag frei (am Montag)
+- fahrgemeinschaft | Welches Auto fährt nach Musterstadt Gbf? → Meinst du „Wer fährt in dieser Woche welches Fahrzeug (Musterstadt Gbf)?“ oder „In welchem Auto ist noch ein Platz frei (Musterstadt Gbf)?“ oder „Wer fährt morgen von wo 
+- fahrgemeinschaft | Wer ist heute zu spät losgefahren? → Meinst du „Was ist überfällig (heute)
+- fahrgemeinschaft | Wie viele Fahrten hatten wir diese Woche? → Meinst du „Wie viele Autos fahren nach einer Baustelle diese Woche?“ oder „Wer fährt diese Woche von wo
+- fahrgemeinschaft | Wie weit ist es nach Musterstadt Gbf? → Meinst du „Wie weit ist es von eine Unterkunft zur Baustelle (Musterstadt Gbf)?“ oder „Wie steht es um Musterstadt Gbf
+- fahrgemeinschaft | alba und cleo passen die zusammen in eine fahrt am mittwoch, gleiche schicht? → Meinst du „Mit wem arbeitet Alba Testmann (am Mittwoch)?“ oder „Wer fährt am Mittwoch als Erster los (Alba Testmann)
+- fahrgemeinschaft | haben alle bescheid gesagt für morgen früh → Meinst du „Wer fährt für morgen früh als Erster los?“ oder „Welche Fahrt ist noch nicht bestätigt (für morgen früh)
+- fahrgemeinschaft | nimmt der fahrer nach musterstadt auch die absperrgitter mit oder is kein platz → Meinst du „In welchem Auto ist noch ein Platz frei (Musterstadt Gbf)?“ oder „Wer fährt morgen von wo (Musterstadt Gbf)
+- fahrgemeinschaft | sind irgendwo zu viele im auto → Meinst du „Sind in einem Auto zu viele?“ oder „In welchem Auto ist noch ein Platz frei
+- fahrgemeinschaft | Welche Mitfahrer haben ihre Fahrt für Freitag, 25.12.2026, früh abgesagt? → Meinst du „Welche Fahrt ist noch nicht bestätigt (für Freitag)?“ oder „Welche Fahrt fällt aus (für Freitag)
+- fahrgemeinschaft | Welcher Fahrer auf der Baustelle Probeheim Strecke hat heute Abend, 24.12.2026, auf der Rückfahrt einen freien Platz für Enno Sandmark? → Meinst du „Wer fährt heute Abend von wo (Enno Sandmark, Probeheim Strecke)?“ oder „In welchem Auto ist noch ein Platz frei (Enno Sandmark, Probeheim Strecke, heute Abend)
+- fahrgemeinschaft | Welche Fahrten zur Spätschicht am Dienstag, 29.12.2026, haben noch keinen Fahrer? → Meinst du „Welche Posten sind in einer Kalenderwoche offen (am Dienstag)?“ oder „Wer fährt am Dienstag als Erster los?“ oder „Wer hat keinen Platz im Auto (am Dienstag)
+- fahrgemeinschaft | Wie viele Kilometer ist Joris Fernbach im Dezember 2026 als Fahrer von Fahrgemeinschaften gefahren? → Meinst du „Wie viele Kilometer spart die Woche (Joris Fernbach, im Dezember 2026)?“ oder „Wer fährt am meisten (Joris Fernbach, im Dezember 2026)
