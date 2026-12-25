@@ -67,7 +67,7 @@ describe("tous les lecteurs prennent cette liste", () => {
     F._readFromFuerBank({ [KEY]: "an", "entscheidungen:rechnung_fehlt": "an" }); for (const d of ["einsatzleiter", "projektmanager", "fuhrpark", "lohn"]) expect(sag(d).rechnungFehlt, d).toBe(undefined);
     F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an" }); expect(sag("einsatzleiter").rechnungFehlt).toHaveLength(1);
   });
-  it("les Vorschläge des Aufgaben-Ecke", () => expect(lies("src/modules/todo/vorschlaege.js")).toMatch(/rechnungOffen: rechnungFehlt === null \? rechnungOffen : rechnungFehltFuerTodo\(rechnungFehlt\)/));
+  it("les Vorschläge des Aufgaben-Ecke", () => expect(lies("src/modules/todo/components/TodoEcke.jsx")).toMatch(/rechnungOffen: rechnungFehlt === null \? rechnungOffen : rechnungFehltFuerTodo\(rechnungFehlt\)/));
   it("… la liste publiée par la file, dans la forme des Vorschläge ; non lu = rien", () => {
     const Z = () => { const l = useRechnungFehlt(); return createElement("i", null, l === null ? "hier" : autoTodos({ rechnungOffen: rechnungFehltFuerTodo(l) }, new Date("2027-01-18T09:00:00Z")).map((t) => t.vorschlagKey + t.titel).join()); }, sag = () => renderToString(createElement(Z));
     rechnungFehltMerken([{ id: `${TAG}|0`, baustelle: "Übungsheim", tag: "2027-01-12" }]); expect(sag()).toContain("hier");

@@ -13,14 +13,14 @@
 //      messages bidirectionnel tout au long.
 // ============================================================
 import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import TagesberichtVorschlag from "../../zwillingRegler/verhalten/TagesberichtZwilling.jsx";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
 import { tt } from "../../../i18n.js"; import { Suspense } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
 import { frage } from "../../../lib/frage.js";
-import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { isoDay, dateLabel, dayDate } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useMeineTodos } from "../hooks.js"; import { vorschlaegeAus } from "../vorschlaege.js"; import { useRechnungFehlt } from "../../ln/rechnungFehltStand.js";
+import { useMeineTodos } from "../hooks.js"; import { rechnungFehltFuerTodo, useRechnungFehlt } from "../../ln/rechnungFehltStand.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
 // 04.09.2026 (16 h 35) — PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
@@ -43,6 +43,9 @@ import { uid } from "../../../lib/format.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
+import { belegFehlt } from "../../kraftstoff/logic.js";
+import { laeuftAbListe } from "../../verwaltung/logic.js"; import { ablaufSperrtFrage } from "../../verwaltung/ablaufSperrt1223.js";
+import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   TODO_PRIO, statusInfo, quelleInfo, prioInfo, istUeberfaellig,
@@ -50,9 +53,9 @@ import {
   // Les trois Bereiche du Wortlaut 18.07 : ce qui m'appartient, ma journée,
   // et mes engagements — trois questions, trois écrans.
   bereichZaehler, meinArbeitstag, offeneFristen,
-  todosKalender, monatVerschieben,
+  autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
   // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
-  deadlineTag, aufgabenZonen, organisationMoeglich, nurDiePerson,
+  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = faul(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx").catch(() => ({ default: () => null })), { still: true });   /* M3 dispo-verw-fix-1208 (audit2-f2) : faul() au lieu d'un lazy nu — même repli (module introuvable : rien), rien pendant le chargement */   // M3-AS point 2 : chargee a la demande, seulement sous la cle
@@ -306,16 +309,80 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Auto-Vorschläge live (mêmes anomalies que le cockpit Teamleiter) ----------
-function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt();   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
-  const lt = useLeitstand({ enabled: true });
-  const vw = useVerwaltung();
-  const ub = useUnbestaetigt(week, {});
-  // 25.12.2026 (ZWILLING-SMART-4) : le calcul vit dans ../vorschlaege.js, le même pour cet écran et pour Wily.
-  return useMemo(() => vorschlaegeAus({ anfragen: lt.anfragen, vw, week, lnState, mitarbeiter, zeilen: ub.zeilen, rechnungFehlt, drole, todos }),
+function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt(), lt = useLeitstand({ enabled: true }), vw = useVerwaltung(), ub = useUnbestaetigt(week, {});   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
+  return useMemo(() => vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos }), [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);   // eslint-disable-line react-hooks/exhaustive-deps -- les mêmes sources qu'hier : `lt`, `vw` et `ub` changent d'objet à chaque rendu
+}
+/** 25.12.2026 (ZWILLING-SMART-4) : le calcul seul, pur ; l'écran et Wily (../vorschlaege.js) lisent la même liste. */
+export function vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos, jetzt = new Date() }) {
+    const anfragen = lt.anfragen || [];
+    // n154 : chaque anomalie transporte la DATE DE SON EVENEMENT. Sans elle,
+    // `autoTodos` ne pouvait ancrer ses echeances que sur `now` — donc elles
+    // poursuivaient l observateur et rien ne devenait jamais en retard.
+    const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a))
+      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
+        datum: a.createdAt || a.datum || null }));
+    const sperrt = ablaufSperrtFrage(vw, mitarbeiter || [], jetzt); const dokAblauf = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || [])
+      .map((d) => ({ maName: d.maName, typ: d.typName, refId: d.id, tage: d.tage,
+        // n154 : la date de peremption etait DEJA la (`ablaufAm`), le
+        // producteur ne transmettait que le nombre de jours restants — donc
+        // l echeance se recalculait a chaque rendu au lieu d etre fixe.
+        ablauf: d.ablaufAm || null,
+        abgelaufen: d.status === "abgelaufen", ...(d.status === "abgelaufen" ? { sperrt: sperrt(d) } : {}) }));
+    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn && e.lnStand !== "kommt")   // S5 23.12 : pas d'Aufgabe pour une Schicht qui n'est pas finie
+      // n154 : `dd` est le JOUR DE LA SCHICHT, deja calcule par
+      // `lnManagementListe`. Il suffisait de le passer.
+      .map((e) => ({ baustelle: e.title, key: e.key, id: e.key, datum: e.dd || null }));
+    const cl = (x) => String(x || "").trim();
+    // Rechnung fehlt : Baustelle active dieser Woche ohne RE-Haken/Rechnungs-Nr.
+    const rechnungOffen = [];
+    if (week) (week.blocks || []).forEach((b, bi) => {
+      const titel = (b.titles || []).find(Boolean) || "";
+      const aktiv = (b.days || []).some((d) => cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr));
+      const hatRe = cl(b.rechnr) || (b.days || []).some((d) => String(d && d.re) === "X");
+      // n154 : la facture est due APRES les travaux — on ancre sur le
+      // DERNIER jour actif du chantier cette semaine.
+      let letzterTag = null;
+      (b.days || []).forEach((d, di) => {
+        if (cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr)) letzterTag = di;
+      });
+      if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel,
+        key: `${week.tag}|${bi}`,
+        datum: letzterTag == null ? null : dayDate(week.monday, letzterTag) });
+    });
+    // Anfrage Kraftstoff eingereicht (wartet auf Bearbeitung).
+    const anfrageOffen = anfragen.filter((a) => a.status === "eingereicht")
+      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name,
+        datum: a.createdAt || a.datum || null }));
+    // Anomalie de coût : Tankbeleg deutlich unter dem gesendeten Betrag.
+    const kostenAnomalie = anfragen.filter((a) => a.beleg && a.beleg.belegBetrag != null
+      && a.beleg.betragGesendet != null && (a.beleg.belegBetrag - a.beleg.betragGesendet) <= -20)
+      .map((a) => ({ id: a.beleg.id, titel: kostenAnomalieTitel(a),
+        datum: a.beleg.datum || a.beleg.createdAt || a.createdAt || null,
+        beschreibung: "Beleg deutlich unter dem gesendeten Betrag — prüfen." }));
+    // n154 : deplie les Schichten non confirmees en liste DATEE. Une seule
+    // proposition en sortira (voir autoTodos), mais ancree sur la plus
+    // proche des Schichten concernees.
+    const unbestDatiert = [];
+    for (const z of (ub.zeilen || [])) {
+      for (const e of [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])]) {
+        const d = e && e.monday != null && e.tag != null ? dayDate(e.monday, e.tag) : null;
+        unbestDatiert.push({ name: z.name, datum: d });
+      }
+    }
+    const drafts = autoTodos({
+      lnOffen, belegeFehlen, dokAblauf,
+      rechnungOffen: rechnungFehlt === null ? rechnungOffen : rechnungFehltFuerTodo(rechnungFehlt), anfrageOffen, kostenAnomalie,
+      // n154, le cas le plus lourd : c etait un NOMBRE (`ub.badge`), donc il
+      // n existait AUCUNE date a laquelle s ancrer. Or confirmer une Schicht
+      // n a de sens qu AVANT qu elle ait lieu. `ub.zeilen` porte deja les
+      // Einsatze eux-memes — il suffisait de les deplier.
+      schichtUnbestaetigt: unbestDatiert,
+    }, jetzt);
+    return neueVorschlaege(vorschlaegeFuer(vorratRuheVorschlaege(drafts), drole), todos || []);   // C4 : sans les 5 familles qui doublent la file
   // n154 : `ub.badge` a quitte cette liste avec son usage — la source est
-  // desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);
+// desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
+//
 }
 
 // ============================================================
