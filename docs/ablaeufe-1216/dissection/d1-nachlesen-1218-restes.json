@@ -331,6 +331,26 @@
      "Changement du même jour, relu (diff entier) : zurueckVon rend un retour seulement là où l'état d'avant revient exactement (Mitfahrt, Ist-Zeit, Krankenschein, PSA) ; une Schicht confirmée n'en a pas ; en vue empruntée : refus."
     ]
    ]
+  },
+  "src/modules/bestaetigung/zwillingBest1225.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : les Absagen encore à venir et les personnes sans Zusage deviennent des choses du Zwilling (schicht:<Montag>:<Kasten>-<Tag>, bestaetigung:<maId>) ; sans numéro de fiche : rien, un nom peut désigner deux personnes ; pur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zuTunZwilling1225.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 2026-12-25 : « Zu tun » : chaque Schicht ouverte d'un jour déplié, une fois, comme chose du Zwilling ; un jour ouvert à la main reste montré quand son dernier point est réglé, avec « Rückgängig » ; sans Funktion : pas dedans ; pur."
+    ]
+   ]
   }
  }
 }

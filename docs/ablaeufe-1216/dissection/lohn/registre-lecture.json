@@ -5458,7 +5458,7 @@
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 142,
+   "lignes": 146,
    "tranches": [
     [
      1,
@@ -5474,6 +5474,11 @@
      127,
      142,
      "Changement depuis le registre, relu le 25.12 (diff entier) : les semaines, les conditions et la Pfändung se lisent ensemble et sans la file de la paie ; les absences sortent de la carte ; Vorschuss « in Prüfung » compte comme demandé ; une Pfändung non lue : aucun résultat ; lecture seule."
+    ],
+    [
+     143,
+     146,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : les noms des semaines du dernier calcul restent sur l'appareil (josan:lohn:wochen_zuletzt, aucun nom de personne, aucun montant) : l'index et les semaines partent ensemble dès la première ouverture ; seul l'index du moment vaut."
     ]
    ]
   },

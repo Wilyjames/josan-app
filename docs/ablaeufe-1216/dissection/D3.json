@@ -57,10 +57,10 @@
    "ausloeser": "klick",
    "folgende": [
     "kraftstoff.annehmen — la cloche « Neue Kraftstoff-Anfrage » mène au Leitstand (src/modules/kraftstoff/repository.js:643)",
-    "kraftstoff.ablehnen — même file du Leitstand (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:544)",
+    "kraftstoff.ablehnen — même file du Leitstand (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:546)",
     "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren — la demande offen se corrige (src/modules/kraftstoff/hooks.js:77)",
     "kraftstoff.anfrageZurueckziehen — la demande offen se retire (maB3/TankNachtraeglich.jsx:138)",
-    "kraftstoff.nachfassen — le qm peut relancer une demande ouverte (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658)"
+    "kraftstoff.nachfassen — le qm peut relancer une demande ouverte (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; RPC : supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:70 (eigene_mitarbeiter_id, 42501 sans profil MA, l.51)",
@@ -464,7 +464,7 @@
    "ausloeser": "klick",
    "folgende": [
     "kraftstoff.belegPruefen — cloche « Tankbeleg eingereicht — bitte prüfen » (src/modules/kraftstoff/repository.js:816)",
-    "kraftstoff.belegAblehnen / kraftstoff.belegTeilAnnehmen — même carte de Prüfung (src/modules/kraftstoff/components/LeitstandBelege.jsx:80)",
+    "kraftstoff.belegAblehnen / kraftstoff.belegTeilAnnehmen — même carte de Prüfung (src/modules/kraftstoff/components/LeitstandBelege.jsx:81)",
     "kraftstoff.belegErgaenzen — « Beleg nachreichen » apparaît une fois le Beleg déposé (src/modules/kraftstoff/components/MeineAnfragen.jsx:597)",
     "kraftstoff.belegTeilHinzufuegen — Teilbelege (src/modules/kraftstoff/components/MeineAnfragen.jsx:555)",
     "kraftstoff.doppelbelegFreigeben — un refus doublon sonne au Leitstand (src/modules/kraftstoff/repository.js:3774)",
@@ -782,16 +782,16 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:599",
-    "komponente": "AnfrageKarte (ouvert par « Annehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:543, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:193 via src/modules/kraftstoff/hooks.js:219)",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:601",
+    "komponente": "AnfrageKarte (ouvert par « Annehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:545, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:194 via src/modules/kraftstoff/hooks.js:219)",
     "knopf_de": "Annehmen & senden"
    },
    "ausloeser": "klick",
    "folgende": [
     "kraftstoff.belegEinreichen — le MA voit « Tankbeleg fehlt » et l'upload (Beleg status fehlt, src/modules/kraftstoff/repository.js:1341)",
-    "kraftstoff.erinnern — relance du Beleg fehlt (src/modules/kraftstoff/components/LeitstandBelege.jsx:372)",
-    "kraftstoff.freigabeKorrigieren — sur la carte tranchée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452)",
-    "kraftstoff.rueckzahlungAnfordern — si la Schicht tombe (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164)"
+    "kraftstoff.erinnern — relance du Beleg fehlt (src/modules/kraftstoff/components/LeitstandBelege.jsx:374)",
+    "kraftstoff.freigabeKorrigieren — sur la carte tranchée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453)",
+    "kraftstoff.rueckzahlungAnfordern — si la Schicht tombe (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:195 (authorize kraftstoff.bearbeiten)",
@@ -866,13 +866,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:613",
-    "komponente": "AnfrageKarte (ouvert par « Ablehnen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:546, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:226 via src/modules/kraftstoff/hooks.js:220)",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:615",
+    "komponente": "AnfrageKarte (ouvert par « Ablehnen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:548, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:227 via src/modules/kraftstoff/hooks.js:220)",
     "knopf_de": "Ablehnen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.anfrageWiederOeffnen — « Entscheidung zurücknehmen » sur la carte refusée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449)"
+    "kraftstoff.anfrageWiederOeffnen — « Entscheidung zurücknehmen » sur la carte refusée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:332",
@@ -924,8 +924,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
-    "komponente": "AnfrageKarte (ouvert par « Entscheidung zurücknehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:239 via src/modules/kraftstoff/hooks.js:225)",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:469",
+    "komponente": "AnfrageKarte (ouvert par « Entscheidung zurücknehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:240 via src/modules/kraftstoff/hooks.js:225)",
     "knopf_de": "Wieder öffnen"
    },
    "ausloeser": "klick",
@@ -974,8 +974,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
-    "komponente": "AnfrageKarte (ouvert par « Freigegeben — Korrigieren » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:252 via src/modules/kraftstoff/hooks.js:226)",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:469",
+    "komponente": "AnfrageKarte (ouvert par « Freigegeben — Korrigieren » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:253 via src/modules/kraftstoff/hooks.js:226)",
     "knopf_de": "Speichern"
    },
    "ausloeser": "klick",
@@ -1022,8 +1022,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:372",
-    "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:283 via src/modules/kraftstoff/hooks.js:265)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:374",
+    "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:285 via src/modules/kraftstoff/hooks.js:265)",
     "knopf_de": "Erinnern"
    },
    "ausloeser": "klick",
@@ -1073,7 +1073,7 @@
    ],
    "ecran": {
     "datei": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
-    "komponente": "TransaktionsChat dans TransaktionsKarte (src/modules/kraftstoff/components/LeitstandBelege.jsx:425, relais src/modules/kraftstoff/hooks.js:266)",
+    "komponente": "TransaktionsChat dans TransaktionsKarte (src/modules/kraftstoff/components/LeitstandBelege.jsx:428, relais src/modules/kraftstoff/hooks.js:266)",
     "knopf_de": "Senden"
    },
    "ausloeser": "klick",
@@ -1124,7 +1124,7 @@
    ],
    "ecran": {
     "datei": "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx:25",
-    "komponente": "ChatZuruecknehmenKnopf → chatZuruecknehmenKlick (src/modules/kraftstoff/chatZuruecknehmenKlick.js:16), passé par src/modules/kraftstoff/components/LeitstandBelege.jsx:426",
+    "komponente": "ChatZuruecknehmenKnopf → chatZuruecknehmenKlick (src/modules/kraftstoff/chatZuruecknehmenKlick.js:16), passé par src/modules/kraftstoff/components/LeitstandBelege.jsx:429",
     "knopf_de": "Zurücknehmen"
    },
    "ausloeser": "klick",
@@ -1170,13 +1170,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:386",
-    "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:273 via src/modules/kraftstoff/hooks.js:280)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:389",
+    "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:275 via src/modules/kraftstoff/hooks.js:280)",
     "knopf_de": "Verlust erfassen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.belegverlustZuruecknehmen — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:345)",
+    "kraftstoff.belegverlustZuruecknehmen — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:347)",
     "kraftstoff.lohnabzugVorschlagen / kraftstoff.rueckzahlungAnfordern — la chasse au Beleg s'arrête, la dette reste à trancher"
    ],
    "profil": "kraftstoff",
@@ -1212,8 +1212,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:345",
-    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:351 via src/modules/kraftstoff/hooks.js:251)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:347",
+    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:353 via src/modules/kraftstoff/hooks.js:251)",
     "knopf_de": "Belegverlust zurücknehmen"
    },
    "ausloeser": "klick",
@@ -1475,14 +1475,14 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:213",
-    "komponente": "BelegPruefung (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:110 via src/modules/kraftstoff/hooks.js:243 ; boutons l.213 / 217 / 226)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:214",
+    "komponente": "BelegPruefung (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:111 via src/modules/kraftstoff/hooks.js:243 ; boutons l.213 / 217 / 226)",
     "knopf_de": "Eingabe übernommen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
-    "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
+    "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:418)",
+    "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:636)",
     "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:243)"
    ],
    "profil": "kraftstoff",
@@ -1542,8 +1542,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:64",
-    "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:87, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:79 via src/modules/kraftstoff/hooks.js:244)",
+    "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:66",
+    "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:89, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:81 via src/modules/kraftstoff/hooks.js:244)",
     "knopf_de": "Beleg ablehnen"
    },
    "ausloeser": "klick",
@@ -1610,8 +1610,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:67",
-    "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:89, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:82 via src/modules/kraftstoff/hooks.js:244)",
+    "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:69",
+    "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:91, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:84 via src/modules/kraftstoff/hooks.js:244)",
     "knopf_de": "Teilweise annehmen"
    },
    "ausloeser": "klick",
@@ -1826,7 +1826,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)"
+    "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:418)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1886,8 +1886,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:415",
-    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:420 via src/modules/kraftstoff/hooks.js:249)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:418",
+    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:423 via src/modules/kraftstoff/hooks.js:249)",
     "knopf_de": "Prüfung wieder öffnen"
    },
    "ausloeser": "klick",
@@ -2049,15 +2049,15 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164",
-    "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:129 via src/modules/kraftstoff/hooks.js:268)",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165",
+    "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:130 via src/modules/kraftstoff/hooks.js:268)",
     "knopf_de": "Rückzahlung anfordern"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.rueckzahlungErledigen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242/244)",
-    "kraftstoff.vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250)",
-    "kraftstoff.rueckzahlungAusnahmeGewaehren (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252)"
+    "kraftstoff.rueckzahlungErledigen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244/244)",
+    "kraftstoff.vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252)",
+    "kraftstoff.rueckzahlungAusnahmeGewaehren (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:254)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:2954)",
@@ -2109,13 +2109,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242",
-    "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:138 via src/modules/kraftstoff/hooks.js:269 ; second bouton l.244)",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:244",
+    "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:139 via src/modules/kraftstoff/hooks.js:269 ; second bouton l.244)",
     "knopf_de": "Zurückgezahlt"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.rueckzahlungWiederOeffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282)",
+    "kraftstoff.rueckzahlungWiederOeffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284)",
     "écran de paie (non lu) — la ligne lohnabzuege[] « mit Lohn » est lue par la paie (src/modules/kraftstoff/repository.js:3609)"
    ],
    "profil": "kraftstoff",
@@ -2160,7 +2160,7 @@
     "src/modules/kraftstoff/repository.js:3513",
     "src/modules/kraftstoff/repository.js:212"
    ],
-   "zweifel": "Appelé aussi en cascade d'écran après vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109, art « fehlendes Geld gebucht »).",
+   "zweifel": "Appelé aussi en cascade d'écran après vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:110, art « fehlendes Geld gebucht »).",
    "modul": "kraftstoff",
    "quelle": "kraftstoffRepository.rueckzahlungErledigen"
   },
@@ -2176,14 +2176,14 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250",
-    "komponente": "LeitstandRueckzahlungen · alsFehlend (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:99 via src/modules/kraftstoff/hooks.js:272)",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252",
+    "komponente": "LeitstandRueckzahlungen · alsFehlend (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:100 via src/modules/kraftstoff/hooks.js:272)",
     "knopf_de": "Nicht zurückgezahlt → fehlendes Geld"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.rueckzahlungErledigen — appelé juste après par l'écran (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109)",
-    "kraftstoff.bewegungStornieren — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:362)",
+    "kraftstoff.rueckzahlungErledigen — appelé juste après par l'écran (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:110)",
+    "kraftstoff.bewegungStornieren — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:364)",
     "kraftstoff.lohnabzugVorschlagen — la dette au compte"
    ],
    "profil": "kraftstoff",
@@ -2235,8 +2235,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:362",
-    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:368 via src/modules/kraftstoff/hooks.js:250)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:364",
+    "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:370 via src/modules/kraftstoff/hooks.js:250)",
     "knopf_de": "Buchung zurücknehmen"
    },
    "ausloeser": "klick",
@@ -2283,8 +2283,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282",
-    "komponente": "LeitstandRueckzahlungen · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:287 via src/modules/kraftstoff/hooks.js:252)",
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284",
+    "komponente": "LeitstandRueckzahlungen · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:289 via src/modules/kraftstoff/hooks.js:252)",
     "knopf_de": "Rückzahlung wieder öffnen"
    },
    "ausloeser": "klick",
@@ -2462,8 +2462,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:603",
-    "komponente": "LeitstandBelege · ligne de Saldo (case à cocher, appel src/modules/kraftstoff/components/LeitstandBelege.jsx:610 via src/modules/kraftstoff/hooks.js:264)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:606",
+    "komponente": "LeitstandBelege · ligne de Saldo (case à cocher, appel src/modules/kraftstoff/components/LeitstandBelege.jsx:613 via src/modules/kraftstoff/hooks.js:264)",
     "knopf_de": null
    },
    "ausloeser": "klick",
@@ -2513,8 +2513,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:633",
-    "komponente": "LeitstandBelege · ligne de Saldo (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:639 via src/modules/kraftstoff/hooks.js:283)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:636",
+    "komponente": "LeitstandBelege · ligne de Saldo (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:642 via src/modules/kraftstoff/hooks.js:283)",
     "knopf_de": "Vom Lohn abziehen"
    },
    "ausloeser": "klick",
@@ -2848,7 +2848,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.tankbelegWiederherstellen — le Papierkorb au Leitstand (src/modules/kraftstoff/components/LeitstandBelege.jsx:532)"
+    "kraftstoff.tankbelegWiederherstellen — le Papierkorb au Leitstand (src/modules/kraftstoff/components/LeitstandBelege.jsx:535)"
    ],
    "profil": "lnb",
    "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
@@ -2895,8 +2895,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:532",
-    "komponente": "LeitstandBelege · Papierkorb · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:538 via src/modules/kraftstoff/hooks.js:290)",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:535",
+    "komponente": "LeitstandBelege · Papierkorb · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:541 via src/modules/kraftstoff/hooks.js:290)",
     "knopf_de": "Tankbeleg wiederherstellen"
    },
    "ausloeser": "klick",
@@ -3661,25 +3661,25 @@
   {
    "id": "kraftstoff.nachfassen",
    "titel_de": "Nachfassen",
-   "definition": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:654",
+   "definition": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:656",
    "schreibt": [
     {
      "art": "geste",
      "ziel": "nachfassenRepository.nachfassen (module audit, domaine nachfassen)",
-     "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658"
+     "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660"
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:502",
-    "komponente": "AnfrageKarte (onNachfassen, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:504",
+    "komponente": "AnfrageKarte (onNachfassen, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:859)",
     "knopf_de": "Nachfassen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.annehmen / kraftstoff.ablehnen — relance du décideur (nachfassGlockeLaeuten src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660)"
+    "kraftstoff.annehmen / kraftstoff.ablehnen — relance du décideur (nachfassGlockeLaeuten src/modules/kraftstoff/components/LeitstandAnfragen.jsx:662)"
    ],
    "profil": "qm",
-   "recht": "src/lib/roles.js:1608 (nachfassen = master, chefin, qm) ; bouton seulement si darfNachfassen && !darfEntscheiden (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+   "recht": "src/lib/roles.js:1608 (nachfassen = master, chefin, qm) ; bouton seulement si darfNachfassen && !darfEntscheiden (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:859)",
    "peutAussi": [],
    "signale": [
     {
@@ -3688,7 +3688,7 @@
      "an": [
       "kraftstoff"
      ],
-     "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660"
+     "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:662"
     }
    ],
    "fundstellen": [],
@@ -3720,7 +3720,7 @@
    "ausloeser": "klick",
    "folgende": [
     "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15871)",
-    "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1778)",
+    "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1790)",
     "material.bewegungBuchen — l'article est sortable depuis la fiche (src/modules/material/components/MaterialAktionSheet.jsx:387)",
     "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15898)"
    ],
@@ -3776,13 +3776,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1769",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1781",
     "komponente": "QrNeuKnopf (MaterialVerfolgung)",
     "knopf_de": "Neuen QR-Code erzeugen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.qrEinzelKategorieSetzen — même onglet QR (src/modules/material/components/MaterialVerfolgung.jsx:1641)"
+    "material.qrEinzelKategorieSetzen — même onglet QR (src/modules/material/components/MaterialVerfolgung.jsx:1653)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:781",
@@ -3989,7 +3989,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1748",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1760",
     "komponente": "qrKategorieRuf (case à cocher, MaterialVerfolgung:1636)",
     "knopf_de": null
    },
@@ -4303,7 +4303,7 @@
     "src/modules/material/repository.js:1040",
     "src/modules/material/repository.js:144"
    ],
-   "zweifel": "Second appelant : src/modules/material/components/MaterialVerfolgung.jsx:1706 (onGebucht de l'AktionSheet ouvert par un Vorschlag, bereitsGebucht:true). Le corps ne juge pas le droit (seule la garde).",
+   "zweifel": "Second appelant : src/modules/material/components/MaterialVerfolgung.jsx:1718 (onGebucht de l'AktionSheet ouvert par un Vorschlag, bereitsGebucht:true). Le corps ne juge pas le droit (seule la garde).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2956 (corps src/modules/material/repository.js:1079)",
    "quelle": "materialRepository.vorschlagEntscheiden"
@@ -4342,9 +4342,9 @@
    "ausloeser": "klick",
    "folgende": [
     "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:343)",
-    "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1093, 1556)",
-    "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:227)",
-    "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1592)"
+    "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1103, 1556)",
+    "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:228)",
+    "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1604-1604)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) ; le corps src/modules/material/repository.js:923-1030 ne juge aucun droit (seule la garde)",
@@ -4403,7 +4403,7 @@
     "src/modules/material/components/MaterialAktionSheet.jsx:209",
     "src/modules/material/components/MaterialBaustellen.jsx:173"
    ],
-   "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:282, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:635-635, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue).",
+   "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:292, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:641-641, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2920 (corps src/modules/material/repository.js:923)",
    "quelle": "materialRepository.bewegungBuchen"
@@ -4471,7 +4471,7 @@
     "src/modules/material/repository.js:144",
     "src/modules/material/components/MaterialVerfolgung.jsx:301"
    ],
-   "zweifel": "Second appelant : Sammel-Rückgabe avec exception « transfer » (src/modules/material/components/MaterialVerfolgung.jsx:621, bouton « Zurückbuchen — mit den Ausnahmen » l.1014).",
+   "zweifel": "Second appelant : Sammel-Rückgabe avec exception « transfer » (src/modules/material/components/MaterialVerfolgung.jsx:627, bouton « Zurückbuchen — mit den Ausnahmen » l.1014).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2944 (corps src/modules/material/repository.js:1667)",
    "quelle": "materialRepository.transferBuchen"
@@ -4648,7 +4648,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2941, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
+    "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2941, src/modules/material/components/MaterialVerfolgung.jsx:1594-1596)",
     "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:714)",
     "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
    ],
@@ -4729,7 +4729,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeEntscheiden — le Lager « Freigeben » / « Ablehnung senden » (src/modules/material/components/MaterialVerfolgung.jsx:1180, 1190)",
+    "material.rueckgabeEntscheiden — le Lager « Freigeben » / « Ablehnung senden » (src/modules/material/components/MaterialVerfolgung.jsx:1191, 1190)",
     "material.rueckgabenNachsenden — si le réseau manque, la Rückgabe part plus tard (src/modules/material/repository.js:1908 ausstehendMerken)"
    ],
    "profil": "mitarbeiter",
@@ -4897,7 +4897,7 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:164-164)"
+    "material.verlustMaEntscheiden — le bureau « Übernehmen » / « Ablehnen » (src/modules/material/components/VerlustMelden.jsx:167-167)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (drole « mitarbeiter » n'est pas un profil : la garde se tait) + src/modules/material/repository.js:3656-3656 + supabase/migrations/20261112418530_material_ma_verlust_melden.sql:68",
@@ -4947,7 +4947,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:758",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:766",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Doch voll erhalten | Doch abgelehnt | Teilannahme"
    },
@@ -4992,7 +4992,7 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/repository.js:144"
    ],
-   "zweifel": "Teilannahme passe par src/modules/material/components/MaterialVerfolgung.jsx:744 ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1582,1580,1583.",
+   "zweifel": "Teilannahme passe par src/modules/material/components/MaterialVerfolgung.jsx:752 ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1594,1580,1583.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2978 (corps src/modules/material/repository.js:2320)",
    "quelle": "materialRepository.annahmeKorrigieren"
@@ -5014,13 +5014,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1465",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1477",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Nicht angekommen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.fehlschlagAufheben — « Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1502)"
+    "material.fehlschlagAufheben — « Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1514)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) ; le corps ne juge pas le droit",
@@ -5068,26 +5068,26 @@
   {
    "id": "material.fehlschlagAutomatisch",
    "titel_de": "Übergabe seit 14 Tagen nicht bestätigt",
-   "definition": "src/modules/material/components/MaterialVerfolgung.jsx:165",
+   "definition": "src/modules/material/components/MaterialVerfolgung.jsx:166",
    "schreibt": [
     {
      "art": "geste",
      "ziel": "material.fehlschlagVerbuchen",
-     "fundstelle": "src/modules/material/components/MaterialVerfolgung.jsx:179"
+     "fundstelle": "src/modules/material/components/MaterialVerfolgung.jsx:180"
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:179",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:180",
     "komponente": "MaterialVerfolgung (veille)",
     "knopf_de": null
    },
-   "ausloeser": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:170 (fehlgeschlageneKandidaten, 14 jours sans réponse)",
+   "ausloeser": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:171 (fehlgeschlageneKandidaten, 14 jours sans réponse)",
    "folgende": [
-    "material.fehlschlagVerbuchen — appelé avec « System (automatisch) » (src/modules/material/components/MaterialVerfolgung.jsx:179)",
+    "material.fehlschlagVerbuchen — appelé avec « System (automatisch) » (src/modules/material/components/MaterialVerfolgung.jsx:180)",
     "material.fehlschlagAufheben — un homme lève le Fehlschlag (src/modules/material/hooks.js:87-89)"
    ],
    "profil": "system",
-   "recht": "s'exécute dans la session du Dispo qui a l'écran ouvert ; sous fehlschlagWache (AUS) seulement si darfIchSchreiben (src/modules/material/components/MaterialVerfolgung.jsx:169) ; garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
+   "recht": "s'exécute dans la session du Dispo qui a l'écran ouvert ; sous fehlschlagWache (AUS) seulement si darfIchSchreiben (src/modules/material/components/MaterialVerfolgung.jsx:170) ; garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999)",
    "peutAussi": [],
    "signale": [
     {
@@ -5106,7 +5106,7 @@
     }
    ],
    "fundstellen": [
-    "src/modules/material/components/MaterialVerfolgung.jsx:190",
+    "src/modules/material/components/MaterialVerfolgung.jsx:191",
     "src/modules/material/repository.js:1499",
     "src/modules/material/repository.js:1503",
     "src/modules/material/repository.js:3249",
@@ -5116,7 +5116,7 @@
    ],
    "zweifel": "Pas d'horloge serveur : la veille ne tourne que si l'écran MaterialVerfolgung est monté.",
    "modul": "material",
-   "definition_note": "src/modules/material/components/MaterialVerfolgung.jsx:165 (useEffect de veille) → src/modules/material/repository.js:2952",
+   "definition_note": "src/modules/material/components/MaterialVerfolgung.jsx:166 (useEffect de veille) → src/modules/material/repository.js:2952",
    "quelle": null
   },
   {
@@ -5136,13 +5136,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1501",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1513",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Fehlschlag aufheben"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.uebergabeBestaetigen — l'Übergabe est de nouveau « unterwegs » (src/modules/material/components/MaterialVerfolgung.jsx:1501)"
+    "material.uebergabeBestaetigen — l'Übergabe est de nouveau « unterwegs » (src/modules/material/components/MaterialVerfolgung.jsx:1513)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:1545 + mois clos src/modules/material/repository.js:1553",
@@ -5195,13 +5195,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1561",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1573",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Storno"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.stornoAufheben — « Storno aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1578)"
+    "material.stornoAufheben — « Storno aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1590)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:1774 + mois clos src/modules/material/repository.js:1779",
@@ -5233,7 +5233,7 @@
     "src/modules/material/repository.js:3250",
     "src/modules/material/repository.js:143"
    ],
-   "zweifel": "Second bouton « Ganze Position stornieren » (src/modules/material/components/MaterialVerfolgung.jsx:1093 → boucle src/modules/material/components/MaterialVerfolgung.jsx:508).",
+   "zweifel": "Second bouton « Ganze Position stornieren » (src/modules/material/components/MaterialVerfolgung.jsx:1103 → boucle src/modules/material/components/MaterialVerfolgung.jsx:512).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2951 (corps src/modules/material/repository.js:1758)",
    "quelle": "materialRepository.ausgabeStornieren"
@@ -5255,7 +5255,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:768",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:776",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Storno aufheben"
    },
@@ -5315,7 +5315,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:729",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:737",
     "komponente": "MaterialVerfolgung (Journal)",
     "knopf_de": "Menge"
    },
@@ -5373,7 +5373,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:544",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:549",
     "komponente": "MaterialVerfolgung (journalLoeschen)",
     "knopf_de": "Ja, Verlaufszeile löschen"
    },
@@ -5400,7 +5400,7 @@
     "src/modules/material/repository.js:3249",
     "src/modules/material/repository.js:3250"
    ],
-   "zweifel": "Bouton 🗑 (src/modules/material/components/MaterialVerfolgung.jsx:1596), rendu si admin || darfStorno ; le corps ne juge pas le droit.",
+   "zweifel": "Bouton 🗑 (src/modules/material/components/MaterialVerfolgung.jsx:1608), rendu si admin || darfStorno ; le corps ne juge pas le droit.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2939 (corps src/modules/material/repository.js:1177)",
    "quelle": "materialRepository.bewegungLoeschen"
@@ -5422,14 +5422,14 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:566",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:571",
     "komponente": "MaterialVerfolgung (journalLeeren)",
     "knopf_de": "Material-Dashboard zurücksetzen"
    },
    "ausloeser": "klick",
    "folgende": [],
    "profil": "chefin",
-   "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1291, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + mois clos src/modules/material/repository.js:1223",
+   "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1303, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + mois clos src/modules/material/repository.js:1223",
    "peutAussi": [
     "master"
    ],
@@ -5468,13 +5468,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:664",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:671",
     "komponente": "MaterialVerfolgung (pruefen)",
     "knopf_de": "Freigeben"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.rueckgabeNeuEntscheiden — « Entscheidung ändern » (src/modules/material/components/MaterialVerfolgung.jsx:1232)",
+    "material.rueckgabeNeuEntscheiden — « Entscheidung ändern » (src/modules/material/components/MaterialVerfolgung.jsx:1244)",
     "material.defektErledigen — une pièce rentrée defekt se répare ou se jette (src/modules/material/repository.js:3177)"
    ],
    "profil": "material",
@@ -5516,7 +5516,7 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/repository.js:144"
    ],
-   "zweifel": "« Ablehnung senden » : src/modules/material/components/MaterialVerfolgung.jsx:1195. Semis démo src/modules/demo/maB3Palette.js:108,115.",
+   "zweifel": "« Ablehnung senden » : src/modules/material/components/MaterialVerfolgung.jsx:1207. Semis démo src/modules/demo/maB3Palette.js:108,115.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2989 (corps src/modules/material/repository.js:1928)",
    "quelle": "materialRepository.rueckgabeEntscheiden"
@@ -5538,7 +5538,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:687",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:695",
     "komponente": "MaterialVerfolgung (neuEntscheiden)",
     "knopf_de": "Entscheidung ändern"
    },
@@ -5644,7 +5644,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:810",
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx:819",
     "komponente": "MaterialVerfolgung (verlustMelden)",
     "knopf_de": "Verlust buchen"
    },
@@ -5682,7 +5682,7 @@
     "src/modules/material/repository.js:3250",
     "src/modules/material/repository.js:143"
    ],
-   "zweifel": "Boutons de ligne « Verlust » / « Schaden » (src/modules/material/components/MaterialVerfolgung.jsx:1592, 1589) puis boîte « Verlust buchen » / « Schaden buchen » (src/modules/material/components/MaterialVerfolgung.jsx:808).",
+   "zweifel": "Boutons de ligne « Verlust » / « Schaden » (src/modules/material/components/MaterialVerfolgung.jsx:1604, 1589) puis boîte « Verlust buchen » / « Schaden buchen » (src/modules/material/components/MaterialVerfolgung.jsx:817).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2981 (corps src/modules/material/repository.js:2568)",
    "quelle": "materialRepository.verlustBuchen"
@@ -5719,14 +5719,14 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:78",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:79",
     "komponente": "VerlustBlatt",
     "knopf_de": "Verlust buchen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:129)",
-    "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:154)"
+    "material.verlustNachtraeglichStornieren — « Stornieren » dans la liste de la feuille (src/modules/material/components/VerlustMelden.jsx:132)",
+    "material.verlustMaEntscheiden — quand la feuille vient d'une déclaration MA, onGebucht (src/modules/material/components/VerlustMelden.jsx:157)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:2673 + supabase/migrations/20261112418401_material_verlust_nachtraeglich.sql:67-68 (ni MA, ni sans app_state_schreibbar)",
@@ -5750,7 +5750,7 @@
      "an": [
       "dispo:verwaltung"
      ],
-     "fundstelle": "src/modules/material/components/VerlustMelden.jsx:84 → src/modules/material/verlustVerschuldet.js:40,57"
+     "fundstelle": "src/modules/material/components/VerlustMelden.jsx:85 → src/modules/material/verlustVerschuldet.js:40,57"
     },
     {
      "art": "verlauf",
@@ -5775,7 +5775,7 @@
     "src/modules/material/repository.js:143",
     "src/modules/material/verlustNachtraeglich.js:106"
    ],
-   "zweifel": "L'entrée AST indiquait « n'écrit rien » : faux, le corps délègue à kv.verlustBuchen ou à kv.verlustNachtraeglichBuchen (src/modules/material/repository.js:2679, src/modules/material/repository.js:2682). Bouton d'ouverture « Verlust melden » (src/modules/material/components/VerlustMelden.jsx:39), rendu sous l'interrupteur verlustNachtraeglichAn.",
+   "zweifel": "L'entrée AST indiquait « n'écrit rien » : faux, le corps délègue à kv.verlustBuchen ou à kv.verlustNachtraeglichBuchen (src/modules/material/repository.js:2679, src/modules/material/repository.js:2682). Bouton d'ouverture « Verlust melden » (src/modules/material/components/VerlustMelden.jsx:40), rendu sous l'interrupteur verlustNachtraeglichAn.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2983 (corps src/modules/material/repository.js:2672)",
    "quelle": "materialRepository.verlustFeststellen"
@@ -5797,7 +5797,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:97",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:99",
     "komponente": "VerlustBlatt (stornieren)",
     "knopf_de": "Stornieren"
    },
@@ -5845,7 +5845,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/VerlustMelden.jsx:149",
+    "datei": "src/modules/material/components/VerlustMelden.jsx:152",
     "komponente": "VerlustMaBuero",
     "knopf_de": "Ablehnen"
    },
@@ -5890,7 +5890,7 @@
     "src/modules/material/repository.js:3250",
     "src/modules/material/repository.js:143"
    ],
-   "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:164) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:154), donc en cascade.",
+   "zweifel": "« Übernehmen » (src/modules/material/components/VerlustMelden.jsx:167) ouvre d'abord VerlustBlatt ; la décision part après material.verlustFeststellen (src/modules/material/components/VerlustMelden.jsx:157), donc en cascade.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2981 (corps src/modules/material/repository.js:3692)",
    "quelle": "materialRepository.verlustMaEntscheiden"
@@ -6105,8 +6105,8 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.mieteRueckgabeBestaetigen — « Rückgabe bestätigen » (src/modules/material/components/MaterialMiete.jsx:196)",
-    "material.mieteArchivieren — « Stornieren » / « Archivieren » (src/modules/material/components/MaterialMiete.jsx:223)"
+    "material.mieteRueckgabeBestaetigen — « Rückgabe bestätigen » (src/modules/material/components/MaterialMiete.jsx:198)",
+    "material.mieteArchivieren — « Stornieren » / « Archivieren » (src/modules/material/components/MaterialMiete.jsx:225)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3439",
@@ -6131,7 +6131,7 @@
     "src/modules/material/schreibZeile.js:181",
     "src/modules/material/schreibZeile.js:185"
    ],
-   "zweifel": "Bouton « Speichern » : src/modules/material/components/MaterialMiete.jsx:304.",
+   "zweifel": "Bouton « Speichern » : src/modules/material/components/MaterialMiete.jsx:306.",
    "modul": "material",
    "quelle": "_mieteTor.mieteSpeichern"
   },
@@ -6163,9 +6163,9 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.mieteKautionSetzen — Kaution erstattet si cochée (src/modules/material/components/MaterialMiete.jsx:100-102)",
-    "material.mieteRueckgabeZuruecknehmen — « Rückgabe zurücknehmen » (src/modules/material/components/MaterialMiete.jsx:221)",
-    "material.mieteArchivieren — « Archivieren » (src/modules/material/components/MaterialMiete.jsx:223)"
+    "material.mieteKautionSetzen — Kaution erstattet si cochée (src/modules/material/components/MaterialMiete.jsx:101-103)",
+    "material.mieteRueckgabeZuruecknehmen — « Rückgabe zurücknehmen » (src/modules/material/components/MaterialMiete.jsx:223)",
+    "material.mieteArchivieren — « Archivieren » (src/modules/material/components/MaterialMiete.jsx:225)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3459, src/modules/material/repository.js:3475",
@@ -6215,7 +6215,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMiete.jsx:125",
+    "datei": "src/modules/material/components/MaterialMiete.jsx:126",
     "komponente": "MaterialMiete (zuruecknehmen)",
     "knopf_de": "Rückgabe zurücknehmen"
    },
@@ -6271,13 +6271,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMiete.jsx:129",
+    "datei": "src/modules/material/components/MaterialMiete.jsx:130",
     "komponente": "MaterialMiete (archivieren)",
     "knopf_de": "Stornieren | Archivieren"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.mieteWiederherstellen — « Wiederherstellen » dans l'Archiv (src/modules/material/components/MaterialMiete.jsx:375)"
+    "material.mieteWiederherstellen — « Wiederherstellen » dans l'Archiv (src/modules/material/components/MaterialMiete.jsx:377)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + mois clos src/modules/material/repository.js:3526",
@@ -6327,7 +6327,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMiete.jsx:133",
+    "datei": "src/modules/material/components/MaterialMiete.jsx:134",
     "komponente": "MaterialMiete (wiederherstellen)",
     "knopf_de": "Wiederherstellen"
    },
@@ -6383,13 +6383,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/material/components/MaterialMiete.jsx:116",
+    "datei": "src/modules/material/components/MaterialMiete.jsx:117",
     "komponente": "MaterialMiete (kautionErstatten)",
     "knopf_de": "Kaution erstattet"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.mieteKautionSetzen — « Kaution wieder offen » (src/modules/material/components/MaterialMiete.jsx:227 → l.122)"
+    "material.mieteKautionSetzen — « Kaution wieder offen » (src/modules/material/components/MaterialMiete.jsx:229 → l.122)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2998-2999) + src/modules/material/repository.js:3377 (mieteRecht → materialRechtFehler) + src/modules/material/repository.js:3579 (mieteGeldSicht, src/modules/material/miete.js)",
@@ -6414,7 +6414,7 @@
     "src/modules/material/schreibZeile.js:181",
     "src/modules/material/schreibZeile.js:185"
    ],
-   "zweifel": "Aussi appelé en cascade par « Rückgabe bestätigen » quand la case Kaution est cochée (src/modules/material/components/MaterialMiete.jsx:102). peutAussi exige en plus mieteGeldSicht (profil qui voit les euros).",
+   "zweifel": "Aussi appelé en cascade par « Rückgabe bestätigen » quand la case Kaution est cochée (src/modules/material/components/MaterialMiete.jsx:103). peutAussi exige en plus mieteGeldSicht (profil qui voit les euros).",
    "modul": "material",
    "quelle": "_kautionTor.mieteKautionSetzen"
   },
@@ -6893,7 +6893,7 @@
    },
    "ecrans_weitere": [
     {
-     "datei": "src/modules/unterkunft/ukBedarf.js:283",
+     "datei": "src/modules/unterkunft/ukBedarf.js:284",
      "komponente": "UnterkunftBedarf (sammelZuweisen, bouton l.126)",
      "knopf_de": "Zuweisen"
     },
@@ -10812,12 +10812,12 @@
     {
      "art": "datei",
      "ziel": "Unterschrift (saveFile)",
-     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108"
     },
     {
      "art": "datei",
      "ziel": "Unterschriften + Skizze (Josan-Formular)",
-     "fundstelle": "src/modules/fuhrpark/josanSheet.jsx:114"
+     "fundstelle": "src/modules/fuhrpark/josanSheet.jsx:115"
     },
     {
      "art": "kv",
@@ -10831,7 +10831,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:109",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:110",
     "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20486 ; QR)",
     "knopf_de": "Übernahme verbindlich unterschreiben / Rückgabe verbindlich unterschreiben"
    },
@@ -10881,10 +10881,10 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
-    "src/modules/fuhrpark/josanSheet.jsx:114",
-    "src/modules/fuhrpark/josanSheet.jsx:116",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
+    "src/modules/fuhrpark/josanSheet.jsx:115",
     "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57"
@@ -11247,7 +11247,7 @@
     {
      "art": "datei",
      "ziel": "Unterschrift (saveFile)",
-     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108"
     },
     {
      "art": "kv",
@@ -11301,10 +11301,10 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
-    "src/modules/fuhrpark/josanSheet.jsx:114",
-    "src/modules/fuhrpark/josanSheet.jsx:116",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
+    "src/modules/fuhrpark/josanSheet.jsx:115",
     "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57"
@@ -14293,7 +14293,7 @@
      "geste": "material.fehlschlagAutomatisch",
      "profil": "system",
      "ecran": "MaterialVerfolgung",
-     "frist": "14 Tage — src/modules/material/components/MaterialVerfolgung.jsx:170"
+     "frist": "14 Tage — src/modules/material/components/MaterialVerfolgung.jsx:171"
     }
    ],
    "weiter": [
@@ -15663,8 +15663,8 @@
   },
   {
    "fundstellen": [
-    "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:555",
-    "src/modules/kraftstoff/components/LeitstandBelege.jsx:470",
+    "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:557",
+    "src/modules/kraftstoff/components/LeitstandBelege.jsx:473",
     "src/modules/kraftstoff/components/MeineAnfragen.jsx:216"
    ],
    "raison": "Set.delete d'état React (filtres, cases cochées, Schichten servies) : préférence d'affichage.",
@@ -15679,14 +15679,14 @@
   },
   {
    "fundstellen": [
-    "src/modules/material/components/MaterialVerfolgung.jsx:190"
+    "src/modules/material/components/MaterialVerfolgung.jsx:191"
    ],
    "raison": "Set local fehlschlagGebucht.current.delete(b.id) : registre de la veille, l'id ressort pour être repris après un refus (aussi cité dans material.fehlschlagAutomatisch).",
    "teil": "material"
   },
   {
    "fundstellen": [
-    "src/modules/material/components/MaterialVerfolgung.jsx:1750"
+    "src/modules/material/components/MaterialVerfolgung.jsx:1762"
    ],
    "raison": "Map locale rufe.current.delete(schluessel) : verrou d'envoi de la case QR (qrKategorieRuf) ; aucune écriture.",
    "teil": "material"
