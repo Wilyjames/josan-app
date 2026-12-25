@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest"; import fs from "fs";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { marken, auftragSatz, tafel } from "../../lib/assistent/trainiert/marken1225.js"; import { worte } from "../../lib/assistent/trainiert/merkmale1225.js";
-const { gegenprobe, trainiertLesen, leserSetzen, sagbar } = await import("../../modules/assistent/trainiert1225.js");
+const { bleibtGanz, gegenprobe, trainiertLesen, leserSetzen, sagbar } = await import("../../modules/assistent/trainiert1225.js");
 const W = { personen: ["Dario Beispiel", "Piet Entwurf", "Max Muster"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-25T09:00:00");
 beforeAll(async () => { await leser.laden(); }); beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; leserSetzen(leser); });
 describe("Marken : nur, was gesagt wurde", () => {
@@ -30,6 +30,10 @@ describe("der Leser", () => {
   it("schnell und klein genug", () => { const t = performance.now(); for (let i = 0; i < 50; i++) leser.trainiert(`wer hat nächste woche urlaub ${i}`, { drole: "chefin", woerter: W }); expect((performance.now() - t) / 50).toBeLessThan(20); expect(fs.statSync(new URL("../../lib/assistent/trainiert/gewichte1225.js", import.meta.url)).size).toBeLessThan(2e6); });
 });
 describe("die Gegenprobe", () => {
+  it("eine Frage, die nur als Ganzes sicher ist, wird nicht geteilt ; zwei sichere Hälften schon", () => {
+    const o = { drole: "chefin", woerter: W }; expect(bleibtGanz("Wer nemmt de Dario mit, un wann holt der en ab", ["Wer nemmt de Dario mit", "Wann holt der en ab"], o)).toBe(true); expect(bleibtGanz("Wer hat morgen Urlaub und welche Rechnungen sind offen", ["Wer hat morgen Urlaub", "Welche Rechnungen sind offen"], o)).toBe(false);
+    expect(bleibtGanz("Meld Dario krank und schreib Piet", ["Meld Dario krank", "Schreib Piet"], o)).toBe(false); K["josan:wily_trainiert_1225"] = "aus"; expect(bleibtGanz("Wer nemmt de Dario mit, un wann holt der en ab", ["a", "b"], o)).toBe(false);
+  });
   const S = "der piet hat fieber und fällt bis freitag aus", mach = (heute, l, s = S, drole = "chefin") => { leserSetzen({ ...leser, klassen: () => l.map(([id, sicher]) => ({ id, sicher })), trainiert: () => l.map(([id, sicher]) => ({ id, sicher, satz: `Satz ${id}`, ruf: `⇢${id}`, art: "frage" })) }); return gegenprobe(s, { drole, jetzt, woerter: W, heute: () => heute, lies: () => "ja" }); };
   it("gleich gelesen : nichts ; sehr sicher anders : das Modell, die Regel als Knopf ; halb sicher : die Regel bleibt, das Modell als Knopf", () => {
     expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
