@@ -33,3 +33,6 @@ Clés récentes éteintes : 29 sur 2 109.
 | Coûts de paie août à décembre | **recalculés en production** | 11:00, cinq mois, 0 erreur |
 | Wily fait les ordres | Mitarbeiter 59/59, Teamleiter 60/60, bureau 350/409 | joué ou prouvé hors production ; part avec le 48 et le 49 |
 | Wily comprend sans IA | 28 à 30 % sur 176 phrases neuves | nouvelle méthode donnée à MA-1 |
+- 12:33 « Il n'y a plus le Vollbild modus dans le Zwilling » → cause trouvée, LOTS-VILLE le remet, 51.
+- 12:35 « Comment on utilise le moteur inversé ? » → expliqué : moteur « Woche » (Wochenziel) dans la ville.
+- 12:45 « le truc inversé est très mal fait… même pas un peu compréhensif. Comment tu peux appeler ça Woche ? » → JUMEAU-1 le refait maintenant : nom « Ziel », trois temps (question, étapes, un bouton) ; JUMEAU-3 passe les huit autres moteurs au même test.

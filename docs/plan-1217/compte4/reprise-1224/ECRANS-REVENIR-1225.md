@@ -216,3 +216,11 @@ Joué par des appuis dans l'app construite sur c4/zug50-stand-1132, données inv
 | Datencenter | Dokumente, Dossiers, Zu klären | les deux dates sont celles du « Nachweis-Paket » (un envoi à préparer), pas un filtre | les listes n'ont pas de période, comme le 17.12. |
 | QM | QM-Übersicht, Abweichungen, Audit-Probe | pas de période ; Audit-Mappe : deux dates de l'étape 1 | rien à suivre |
 | Dokumente, Urlaub, Anträge, Bestätigungen (Personal), Berichte, Koordination, Ziele, Wochen-Übersicht, Projekte, Notation, Verlauf, Cockpit | toutes | aucun choix de date, comme le 17.12. | rien à suivre ; la page n'affiche pas de semaine, il n'y a donc rien à y dire |
+
+## La semaine dans chaque onglet daté (A4, 25.12., be83b40b06f)
+Semaine en cours : rien n'est filtré. Autre semaine : l'onglet montre cette semaine et le dit ; « Alle Wochen zeigen » rend le reste. Sommes, soldes et alertes jamais filtrés.
+- Material : Echtzeit, Prüfung, Journal, Bericht, Rückgaben, Verlauf, Baustellen, Miete, Verbrauch. Sans date (une phrase le dit) : Bestand, Lage, Abgleich, Artikel, Vorschläge.
+- Fuhrpark (la semaine se choisit au-dessus de l'écran) : Auto ↔ Mitarbeiter, Übergabe-Protokolle, Ereignisse, Fahrten je Fahrzeug, Kfz-Kosten. Les autres écrans montrent l'état d'aujourd'hui, sans semaine.
+- Unterkunft : Entscheidung, Baustellen, Verträge & Zahlungen (la Buchhaltung prend le mois de la semaine). Woche et Bedarf gardent leur propre semaine.
+- Fahrgemeinschaft : « Tag » et semaine vont ensemble, dans les cinq onglets.
+Joué au banc : 1440 px en clair ; 390 px, quatre écrans, deux clairs et deux sombres. Pas joué : les autres profils.

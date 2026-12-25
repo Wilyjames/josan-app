@@ -266,3 +266,17 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - 485 phrases de S2, jamais apprises : 81 % en premier, 94 % dans les trois premières. Un accent souabe simulé coûte moins de 2 points : le dialecte n'est pas le gros problème.
 - 309 phrases jamais apprises jouées dans l'app, avant et après : 8 réponses changent, 3 en mieux, aucune carte fausse de plus.
 - Reste (pas compté) : des cartes que Wily ne sait pas remplir depuis la phrase (nuits de pension, échange de lits, chantier d'un ticket), « Das kann ich noch nicht » dit trop vaguement.
+
+## 25.12. 12:27 — d3e046681f1
+- Trois boutons au plus quand la lecture est probable mais pas sûre (demande de COORD).
+- Cartes signalées par Z0 : « haus übungsblick hat jetzt fünf betten » donne la carte Bettenzahl 4 → 5 ; « lieferung is da … » ne propose plus de refuser la commande ; « dario hört auf ende januar » ouvre toujours « Person entfernen » avec la date 31.01.2027 : cette carte vient des règles, pas du lecteur.
+- Les fonctions qui manquent sont chez SMART-4 et S2 (FONCTIONS-MANQUANTES-27-1225.md) : je n'y touche pas.
+
+## 25.12. 12:43 — 7b0330e034c
+- « Wer nemmt de Dario mit, un wann holt der en ab » (signalé par Z0) : voiture, heure et lieu sont dits. Une question sûre en entier n'est plus coupée.
+- Accents simulés sur 1460 phrases jamais apprises : souabe 77 % au lieu de 79 % ; **palatin 71,5 % au lieu de 79 %**. Un nouvel entraînement avec les parlers entiers est en route.
+
+## 25.12. 12:54 — essai contre l'accent palatin, pas posé
+- Entraînement avec cinq parlers entiers, jugé sur des phrases jamais apprises : palatin simulé 71,5 → 72,7 %, souabe 77,3 → 78,0 %, 1460 phrases 79,0 → 79,1 % ; mais S2 81,2 → 80,0 % et les 140 de Z0 68,6 → 67,9 % (trois premières 82,9 → 79,3 %).
+- Pas mieux partout : les poids livrés restent ceux de 7b0330e034c. Pour monter, il faut de vraies phrases palatines, écrites par quelqu'un d'autre que moi.
+- J'attends : le verdict de Z0 sur 7b0330e034c, et les cartes de SMART-4 et S2 à brancher comme sorties du lecteur.
