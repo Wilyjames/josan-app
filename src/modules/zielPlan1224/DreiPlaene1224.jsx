@@ -8,6 +8,7 @@
 //  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
 //  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
 // ============================================================
+import { schritteVor, schritteNach, offenDazu } from "./nachJa.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
@@ -90,7 +91,15 @@ function ZielWahl({ k, hand = {}, setZiel, heute, adresse = null }) {
   );
 }
 
-function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon, bettenVon }) {
+/** « Was passiert nach dem Ja? » : cinq lignes, avant ce qui va se faire, après ce qui s'est fait. */
+const STAND_WORT = { macht: "wird gemacht", teil: "zum Teil", offen: "bleibt offen", nichts: "nichts zu tun", fertig: "gemacht" };
+function NachJa({ schritte, titel }) {
+  return <div className="zp-nachja" data-nach-ja=""><p className="zp-nachja-titel">{tt(titel)}</p>
+    <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
+}
+const NACHJA_ZEILEN = new Set(["Im Plan", "Material", "Unterkunft", "Fahrten", "Team informieren"]);
+
+function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNeuLesen = null, tueren, wer, anfahrtVon, bettenVon }) {
   const lehren = useLehrenVorschlag(), [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
   const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -110,7 +119,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   const [vorS, setVor] = useState({ frage: null, b: null, bild: "", a: null });
   const [getan, setGetan] = useState(null);
   const [laeuft, setLaeuftBild] = useState(false), schreibt = useRef(false), setLaeuft = (x) => { schreibt.current = x; setLaeuftBild(x); };   // `schreibt` : vu tout de suite, un deuxième appui avant le rendu ne repart pas
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""), [neuGerechnet, setNeuGerechnet] = useState(false);
   //  la semaine du but pas encore en mémoire : la page la fait relire elle-même, une fois par semaine demandée
   const [lade, setLade] = useState({ montag: null, text: "", stand: "" }), [versuch, setVersuch] = useState(0), gefragt = useRef(null);
   const fehltMontag = r && r.gelesen === false && r.fehlt ? r.fehlt[0] : null;
@@ -128,7 +137,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   //  ce qui sera écrit, lits compris (betten.js) : lu au moment du clic, montré avant le oui
   const [vorbereitet, setVorbereitet] = useState(false);
   const vorbereiten = async () => {
-    setFehler(""); const a = auftragAus(gewaehlt, r, stand, { adresse: txt(ziel && ziel.adresse) });
+    setFehler(""); setNeuGerechnet(false); const a = auftragAus(gewaehlt, r, stand, { adresse: txt(ziel && ziel.adresse) });
     const merken = (x) => setVor({ frage, b: wahl, bild: gew.bild, a: x });
     if (!bettenVon || !a.ok) { merken(a); return; }
     setVorbereitet(true); let x; try { x = await bettenVon(a, stand); } catch { x = { ...a, offen: ["Die Unterkünfte sind nicht gelesen: kein Bett wird reserviert.", ...a.offen] }; }
@@ -138,8 +147,13 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
     if (!vor || !vor.ok || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
     setLaeuft(false);
+    //  le plan a changé depuis le calcul : rien n'est écrit ; la semaine se relit et les trois plans se refont d'eux-mêmes
+    if (x && x.ok === false && x.refus && x.refus.code === "geaendert" && onNeuLesen && schritteVor(vor)) {
+      setLaeuft(true); const g = await Promise.resolve().then(() => onNeuLesen(r.ziel.woche.montag)).catch(() => null); setLaeuft(false);
+      if (g && g.ok) { setVor({ frage: null, b: null, bild: "", a: null }); setGew({ frage: null, b: null, bild: "" }); setNeuGerechnet(true); return; }
+    }
     if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
-    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x });
+    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x, schritte: schritteNach(schritteVor(vor), x) });
   };
   const zurueck = async () => {
     if (!getan || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
@@ -176,12 +190,13 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">
             <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt(getan.ergebnis.neu == null ? "hat die Posten wieder offen." : "steht nicht mehr im Wochenplan.")}`}</p>
-            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
-            {getan.status === "eingetragen" && getan.ergebnis.hinweis ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
+            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.filter(([a]) => !getan.schritte || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+            {getan.status === "eingetragen" && getan.schritte ? <NachJa schritte={getan.schritte} titel="Was gemacht ist" /> : null}
+            {getan.status === "eingetragen" && getan.ergebnis.hinweis && !(getan.schritte && /^Team informieren:/.test(getan.ergebnis.hinweis)) ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
             {getan.status === "zurueck" && getan.hinweis ? <p className="v2e-leise" data-zurueck-hinweis="">{tt(getan.hinweis)}</p> : null}
             {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
             <div className="zp-fuss">
-              <p>{getan.status === "eingetragen" ? tt("Die Personen erfahren es erst mit „Plan senden“.") : tt("Der Wochenplan ist wieder wie vorher.")}</p>
+              <p>{getan.status === "eingetragen" && getan.schritte ? tt("„Rückgängig“ nimmt alles zusammen zurück, und das Team bekommt Bescheid.") : getan.status === "eingetragen" ? tt("Die Personen erfahren es erst mit „Plan senden“.") : tt("Der Wochenplan ist wieder wie vorher.")}</p>
               {getan.status === "eingetragen" ? <button type="button" className="v2e-knopf" data-zurueck="" disabled={laeuft} onClick={zurueck}>{laeuft ? tt("Wird zurückgenommen …") : tt("Rückgängig")}</button>
                 : <button type="button" className="v2e-knopf" data-neu-rechnen="" onClick={() => { setGetan(null); setFehler(""); }}>{tt("Neu rechnen")}</button>}
             </div>
@@ -193,6 +208,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
               {onWocheLaden && r.fehlt && ladeStand === "fehler" ? <button type="button" className="v2e-knopf" data-woche-laden="" onClick={() => { setLade({ montag: null, text: "", stand: "" }); setVersuch((n) => n + 1); }}>{tt("Noch einmal")}</button> : null}</div>
           ) : (
             <>
+              {neuGerechnet ? <p className="zp-neu" role="status" data-neu-gerechnet="">{tt("Der Plan hat sich inzwischen geändert. Es wurde nichts eingetragen. Diese Pläne sind neu gerechnet: Wähle bitte noch einmal.")}</p> : null}
               {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
               {k && k.gelernt && k.gelernt.length ? <div className="zp-gelernt" data-gelernt-zeilen="">{k.gelernt.map((g) => <p key={g.feld} data-gelernt-zeile={g.feld}>{tt(g.text)}</p>)}</div> : null}
               {plaene.length || !r.fertig ? (
@@ -204,12 +220,13 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
               {gewaehlt && vor ? (
                 <div className="zp-vor" data-vor="" role="group" aria-label={tt("Vor dem Eintragen")}>
                   <p><b>{vor.ok ? tt(vor.text) : tt(vor.halt)}</b></p>
-                  {vor.ok ? <dl className="zp-zeilen">{vor.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
-                  {vor.ok ? vor.offen.map((o) => <p key={o} className="v2e-leise" data-offen-hinweis="">{tt(o)}</p>) : null}
+                  {vor.ok ? <dl className="zp-zeilen">{vor.zeilen.filter(([a]) => !schritteVor(vor) || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+                  {schritteVor(vor) ? <NachJa schritte={schritteVor(vor)} titel="Was passiert nach dem Ja?" /> : null}
+                  {vor.ok ? (schritteVor(vor) ? offenDazu(vor) : vor.offen).map((o) => <p key={o} className="v2e-leise" data-offen-hinweis="">{tt(o)}</p>) : null}
                   {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
-                  <div className="zp-fuss"><p>{vor.ok ? tt("Es wird erst mit deinem Ja eingetragen.") : ""}</p>
+                  <div className="zp-fuss"><p>{vor.ok ? tt(schritteVor(vor) ? "Ein Druck genügt. Ein „Rückgängig“ nimmt alles zusammen zurück, und das Team bekommt Bescheid." : "Es wird erst mit deinem Ja eingetragen.") : ""}</p>
                     <span className="zp-knoepfe"><button type="button" className="v2e-knopf" data-nein="" disabled={laeuft} onClick={() => { setVor({ frage: null, b: null, bild: "", a: null }); setFehler(""); }}>{tt("Abbrechen")}</button>
-                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={ja}>{laeuft ? tt("Wird eingetragen …") : tt("Ja, eintragen")}</button> : null}</span></div>
+                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={ja}>{laeuft ? tt("Wird eingetragen …") : tt(schritteVor(vor) ? "Einsetzen und alles mitregeln" : "Ja, eintragen")}</button> : null}</span></div>
                 </div>
               ) : gewaehlt ? (
                 <div className="zp-fuss" data-gewaehlt-fuss="">
@@ -243,8 +260,9 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
  * @param bettenVon      (ordre, stand) → l'ordre avec les lits à réserver (betten.js `mitBetten`) ; absent : le plan seul, comme avant
  * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
+ * @param onNeuLesen     (montag) → relire la semaine quand le plan a changé entre le calcul et le oui ; absent : la phrase seule
  */
-export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
+export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, onNeuLesen = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
   if (!an()) return null;
-  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} onNeuLesen={onNeuLesen} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }

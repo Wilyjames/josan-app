@@ -15,10 +15,14 @@ export const spaeterFaelle = (vertagt) => { const n = Array.isArray(vertagt) ? f
 /** CSS-BUERO (24.12.2026) : sous la phrase simple, seulement ce qu'elle ne dit pas : « 79 Fälle ». */
 export const nurFaelle = (faelle) => `${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}`;
 /** Z0 (24.12.2026) — LA PHRASE SIMPLE au-dessus des nombres : les mêmes nombres que `zeilenFaelle` (des lignes, et celles qui pressent), dits en mots. `bestand` null : pas lu, rien. PUR. */
-export const einfachSatz = (bestand, { mitlesen = false } = {}) => {
+// 25.12.2026 : solange noch etwas lädt und bisher nichts der Person gehört, stand « Bei dir liegen 3 Sachen … Fang dort an », Sekunden später « Dir selbst ist nichts zugeteilt ».
+// `offen` : das weiss noch niemand, also sagt der Satz nur, was gelesen ist. `mitlesen` steht erst fest, wenn alles da ist (mitlesenStand).
+export const mitlesenStand = (karten, ganz) => { const fremd = Array.isArray(karten) && karten.length > 0 && karten.every((e) => e && e.meins === false); return { mitlesen: fremd && !!ganz, offen: fremd && !ganz }; };
+export const einfachSatz = (bestand, { mitlesen = false, offen = false } = {}) => {
   if (!bestand) return ""; const n = Number(bestand.offen) || 0, rot = Math.min(n, Number(bestand.rot) || 0);
   // JUMEAU-2 (24.12.2026) : rien n'est à cette personne, elle ne fait que voir : « Bei dir liegen 23 Sachen » et dessous « Dir selbst ist nichts zugeteilt » se contredisaient
   if (mitlesen && n) return `${tt("Dir selbst ist nichts zugeteilt.")} ${n === 1 ? tt("Du siehst 1 Sache mit, zuständig sind andere.") : `${tt("Du siehst")} ${n} ${tt("Sachen mit, zuständig sind andere.")}`}${rot ? ` ${rot === 1 ? tt("Eine davon ist dringend.") : `${rot} ${tt("davon sind dringend.")}`}` : ""}`;
+  if (offen && n) return `${n === 1 ? tt("Bisher gelesen: 1 Sache, zuständig sind andere.") : `${tt("Bisher gelesen")}: ${n} ${tt("Sachen, zuständig sind andere.")}`} ${tt("Der Rest wird noch geladen.")}`;
   if (!n) return bestand.weitere ? "" : tt("Bei dir liegt gerade nichts.");
   if (n === 1) return `${tt("Bei dir liegt 1 Sache.")} ${tt(rot ? "Sie ist dringend." : "Sie ist nicht dringend.")}`;
   return `${tt("Bei dir liegen")} ${n} ${tt("Sachen")}. ${rot === 0 ? tt("Keine davon ist dringend.") : rot === n ? tt("Alle sind dringend.") : rot === 1 ? tt("Eine davon ist dringend: Fang dort an.") : `${rot} ${tt("davon sind dringend: Fang dort an.")}`}`;

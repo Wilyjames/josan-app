@@ -125,7 +125,9 @@ export const REGISTRE = Object.freeze({
   // PLAN 1222 (22.12, h93), derrière planspiel:plan_konzept_1222 : le mot seul, aucune donnée inventée
   "src/modules/planspiel1215/host/plan1222/heute/stand.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "lit les signaux et les Abläufe du code ; docs/planspiel-1215/daten.json n'est cité que dans la note" },
   "src/modules/planspiel1215/host/plan1222/profile/module.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "la liste des 73 modules ; « Beispieldaten » décrit le module maTabbarB2" },
-  "src/lib/ki/beispiele1224.js": { klasse: "KEIN_FAKE", wachen: [], warum: "les phrases modèles données à l'IA pour tourner une question ; aucune donnée d'entreprise, noms remplacés par des jetons" },
+  // S5 (24.12) : « Beispiele » = des PHRASES types du catalogue (questions et ordres de Wily), avec des jetons ⟦P1⟧ ⟦B1⟧ ⟦K1⟧ ; lu en entier le 25.12 : ni personne, ni
+  // chantier, ni montant inventé, rien n'en est affiché comme une donnée. La garde : le contenu n'entre que comme modèle dans l'aufruf de l'IA (kiVertrag.js).
+  "src/lib/ki/beispiele1224.js": { klasse: "KEIN_FAKE", wachen: [W("src/lib/ki/kiVertrag.js", "beispiele: Array.isArray(beispiele) && beispiele.length ? beispiele : [...KI_BEISPIELE]")], warum: "phrases types pour l'IA, aucune donnée" },
   "src/modules/planspielFassung/direkt/ablaufNamen.js": { klasse: "KEIN_FAKE", wachen: [], warum: "la table des noms de bureau des Abläufe ; « Demo laden: Beispieldaten anlegen » est le nom d'un Ablauf, aucune donnée" },
 });
 

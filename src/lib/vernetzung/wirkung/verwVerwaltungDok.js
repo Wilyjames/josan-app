@@ -25,7 +25,7 @@ import { ficheAktiv } from "../../../modules/stammdaten/ficheLuecken.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 import { sGet } from "../../storage.js";
-import { berlinTag } from "../../dates.js";
+import { berlinTag, anzeigeTag } from "../../dates.js";
 import { verwaltungRueckweg } from "../../../modules/verwaltung/rueckweg1224.js"; import { wer } from "../wer.js"; import { packen, auspacken, geschrieben, nein } from "../../rueckweg.js";   // A1 24.12 : les retours
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -105,7 +105,7 @@ const TYP_LOESCHEN = { id: "vw.dokumentTypen.dokumentTypLoeschen", ablauf: A("do
   rueckgaengig: async (e) => { pruefen(await vw.dokumentTypWiederherstellen({ id: e.typ, grund: "Rückgängig: vom Zwilling gelöschter Dokumenttyp zurückgeholt", akteur: null, drole: drole() })); } };
 const TYP_PURGE = { id: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", ablauf: A("dokumentTypen"), schritt: "verwaltung.dokumentTypEndgueltigLoeschen", text: "Dokumenttyp nach 90 Tagen im Papierkorb endgültig löschen",
   entwurf: (c) => ({ typ: c.typ, seit: c.seit }),
-  ausfuehren: async (e) => { pruefen(await vw.dokumentTypEndgueltigLoeschen({ id: e.typ, grund: `Seit ${e.seit} im Papierkorb, ohne Dokument (Vorschlag des Zwillings)`, akteur: null, drole: drole() })); return { typ: e.typ }; } };
+  ausfuehren: async (e) => { pruefen(await vw.dokumentTypEndgueltigLoeschen({ id: e.typ, grund: `Seit ${anzeigeTag(e.seit)} im Papierkorb, ohne Dokument (Vorschlag des Zwillings)`, akteur: null, drole: drole() })); return { typ: e.typ }; } };
 
 export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
   // dokumentAblauf (5)

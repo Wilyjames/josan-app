@@ -21,8 +21,8 @@ Avant de laisser le serveur écrire : `anders` vide sur de vrais ordres.
 ## Mettre en place (COORD, projet de test d'abord)
 1. Migration 20261224016200. 2. `node scripts/zwilling-ersatz-buendel-1224.mjs --pruefen`, puis déployer `zwilling-ersatz` avec `--no-verify-jwt`. 3. Secret `zwilling_ersatz_secret` au Vault et `zwilling_ersatz_uhr.edge_url`. 4. Mesurer : `{"messen": true}`. 5. La clé.
 
-## Pas encore fait
-Le serveur n'inscrit rien. L'inscription sous « Wily (automatisch) », avec l'heure, le Verlauf et le Rückgängig, est le lot suivant.
+## La suite
+L'inscription sous « Wily (automatisch) » a sa propre clé : `zwilling:ersatz_server_schreibt_1225`.
 
 ## Standardwerte
 Aucune valeur à régler.

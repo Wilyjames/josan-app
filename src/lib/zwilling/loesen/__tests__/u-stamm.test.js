@@ -17,7 +17,7 @@ afterEach(() => { loesungenSetzen(null); tuerenSetzen(null); });
 describe("Adresse", () => {
   it("jede Lösung hält den Vertrag", () => { for (const l of LOESUNGEN) expect(loesungFehler(l), l.id).toEqual([]); });
   it("eine Baustelle: direkt eintragen ; mehrere: erst wählen ; jede Zeile direkt ; wer es nicht darf, fragt nach", () => {
-    expect(kn("adresse", [D("a", "X"), D("b", "X")], VERW)[0].knopf).toBe("Adresse von X eintragen"); const zwei = knoepfeFuer("adresse", [D("a", "X"), D("b", "Y")], VERW); expect(zwei.knoepfe[0].knopf).toBe("Eine von 2 Adressen eintragen"); expect(zwei.knoepfe[0].eingabe[0].wahl).toEqual([["X", "X"], ["Y", "Y"]]);
+    expect(kn("adresse", [D("a", "X"), D("b", "X")], VERW)[0].knopf).toBe("Adresse von X eintragen"); const zwei = knoepfeFuer("adresse", [D("a", "X"), D("b", "Y")], VERW); expect(zwei.knoepfe[0].knopf).toBe("Eine von 2 Adressen eintragen"); expect(zwei.knoepfe[0].eingabe[0].wahl).toEqual([["X", "X", "", "Adresse von X eintragen"], ["Y", "Y", "", "Adresse von Y eintragen"]]);
     expect(zwei.zeilen["bedarf:b:Y"][0]).toMatchObject({ knopf: "Adresse von Y eintragen", kurz: "Eintragen" }); expect(kn("adresse", [D("a", "X")], LOHN).map((k) => k.id)).toEqual(["adresse-fragen", "aufgabe-adresse"]);
   });
   it("eintragen schreibt Text und Felder, behält den Rest, nennt die Baustelle ; Rückgängig stellt genau den alten Text wieder her", async () => {
@@ -28,7 +28,7 @@ describe("Adresse", () => {
     const Z = haus(), e = { strasse: "", plz: "12345", ort: "Neu" }; let r = await druck("adresse-eintragen", [D("a", "Neu Gbf")], e); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.baustellenAdr["Neu Gbf"] || "").toBe("");
     r = await druck("adresse-eintragen", [D("a", "Neu Gbf")], e); Z.sd.baustellenAdr["Neu Gbf"] = "Anders 1, 11111 X"; const z = await zuruecknehmen(r.zurueck, r.getan, VERW); expect(z.ok).toBe(false); expect(Z.sd.baustellenAdr["Neu Gbf"]).toBe("Anders 1, 11111 X");
     expect((await druck("adresse-eintragen", [D("a", "Neu Gbf")], e)).text).toContain("inzwischen eine vollständige");
-    const w = await druck("adresse-wahl", [D("a", "P"), D("b", "Q")], { baustelle: "P", ...e }); expect(w.nicht).toEqual([["bedarf:b:Q", "Die Adresse einer anderen Baustelle fehlt noch."]]);
+    const w = await druck("adresse-wahl", [D("a", "P"), D("b", "Q")], { baustelle: "P", ...e }); expect(w.nicht).toEqual([["bedarf:b:Q", "Bei einer Person fehlt noch die Adresse einer anderen Baustelle."]]);
   });
   it("falsche Postleitzahl, stummer Server: es heißt nie « eingetragen »", async () => {
     const Z = haus(); expect((await druck("adresse-eintragen", [D("a", "X")], { plz: "12", ort: "O" })).text).toBe("Die Postleitzahl hat fünf Ziffern."); Z.stumm = true; const r = await druck("adresse-eintragen", [D("a", "X")], { plz: "12345", ort: "O" }); expect(r).toMatchObject({ ok: false, text: "Der Server hat die Adresse nicht angenommen.", zurueck: null });
