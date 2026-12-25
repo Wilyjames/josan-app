@@ -29,10 +29,19 @@ export function welt() {
 /** Les portes que l'app donne à Josan (App.jsx) : ici elles ne font rien. */
 const TUEREN = Object.fromEntries(["sende", "logEreignis", "gehZu", "empfaengerFuer", "unterkunftEntscheiden"].map((n) => [n, () => true]));
 const T = (f) => (f && f.saetze ? f.saetze.map((s) => s.text).join(" / ") : "");
+/** Was AssistentFrage.jsx dem Leser `unterwegs` mitgibt (A4, 25.12.) : ohne das liest die Auftragstafel hier nie, in der App schon. */
+const wieApp = (w, kontext, jetzt) => {
+  const W = { welt: w, kontext, jetzt }, d = (s) => satzDeutsch(s, w);
+  return {
+    ordre: (s) => !!(katalogOrdre(s) || bueroBefehl(s, W) || (!nurFrage(s) && empfaengerBefehl(auftragAusSatz(d(s), { erkannt: false, tueren: TUEREN, woerter: woerterDerWelt(w), jetzt: jetzt.toISOString() }), d(s), W))),
+    karte: (s) => ((bueroBefehl(s, W) || {}).buero || {}).id || null,
+    kennt: (s) => { const y = frageStellen(s, kontext, w); return !!y.erkannt && !y.refus && !y.praezisierung && ((y.frageStand && y.frageStand.id) || true); },
+  };
+};
 export function lauf(satz, drole, w = welt(), tiefe = 0) {
   const kontext = { drole, person: { name: "Muster Büro" } }, jetzt = new Date(`${JETZT}+01:00`), iso = jetzt.toISOString(), q = satz.trim(), qB = alsBefehl(q), qs = qB || q;
   const kat = katalogOrdre(qs), k = kat ? [`kat:${kat.id}`] : [];
-  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt }, tiefe > 0) : null;
+  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt, ...wieApp(w, kontext, jetzt) }, tiefe > 0) : null;
   if (uw && uw.satz) return lauf(uw.satz, drole, w, tiefe + 1);
   if (uw) return { ziel: ["unterwegs"], art: "unterwegs", text: T(uw.f) };
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, woerterDerWelt(w), drole), kontext); if (zwei && zwei.q) return { ziel: ["zwilling"], art: "zwilling", text: String(zwei.q) };
