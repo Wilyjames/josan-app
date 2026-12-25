@@ -856,7 +856,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -4633,13 +4633,6 @@
     "src/lib/zwilling/loesen/u-plan-tueren.js:25",
     "src/lib/zwilling/loesen/u-plan-tueren.js:27",
     "src/lib/zwilling/loesen/u-plan-tueren.js:43"
-   ]
-  },
-  {
-   "titel": "Photographie du jour des pronostics (q2rest/prognoseIstLaden.js)",
-   "grund": "RPC n3_prognose_ist_merken : une fois par jour, sans clic, le pronostic du jour est gardé pour le comparer plus tard au réel ; rien si une lecture manque ; aucun fait métier",
-   "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
