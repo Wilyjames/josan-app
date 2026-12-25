@@ -14,7 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { leuteDer } from "./abfrage1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { leuteDer } from "./abfrage1224.js"; import { projektDer } from "./dinge1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
 import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -91,10 +91,13 @@ export const ALLTAG = {
       const leer = !x.weeks.some((w) => w && w.monday && montagVon(w) <= z.bis && plusTage(montagVon(w), 6) >= z.von), l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), A = sieht ? abwesend(x, z) : { fest: [], offen: [] };
       const dann = sieht ? abwesend(x, { von: plusTage(z.bis, 1), bis: plusTage(z.bis, 60) }) : { fest: [], offen: [] }, spaeter = [...dann.fest.filter((a) => !A.fest.includes(a) && txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...dann.offen.filter((a) => txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später beantragt: ${spanne(a.von, a.bis)}`, ziel: PLAN }))];
       const zeilen = [...l.map((e) => ({ text: `${z.von === z.bis ? "" : `${tagWort(e.iso)}: `}${wo(e)}`, ziel: PLAN })), ...A.fest.map((a) => ({ text: `Abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...A.offen.map((a) => ({ text: `Abwesenheit beantragt, noch nicht entschieden: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...spaeter];
-      if (A.fest.length) return satz(`${wer} ist ${am} abwesend${l.length ? " und steht noch im Wochenplan" : ""}.`, zeilen, { ziel: PLAN, grenze });
+      if (A.fest.length) return satz(`${/^\s*(?:kann|könnte|koennte|darf)(?!\p{L})/iu.test(txt(x.f.roh)) ? "Nein, " : ""}${wer} ist ${am} abwesend${l.length ? " und steht noch im Wochenplan" : ""}.`, zeilen, { ziel: PLAN, grenze });
+      const kann = /^\s*(?:kann|könnte|koennte|darf|geht|hat\s.*\szeit)(?!\p{L})/iu.test(txt(x.f.roh)), heute = z.von === x.heute && z.bis === x.heute;
+      if (l.length && kann) return satz(`Nein, ${wer} ist ${am} schon eingeplant: ${l.slice(0, 2).map(wo).join(" und ")}.`, zeilen.slice(z.von === z.bis ? Math.min(l.length, 2) : 0), { ziel: PLAN, grenze });   // S2 25.12 : « Kann X am … arbeiten? » will ja oder nein
+      if (l.length === 1 && z.von === z.bis) return satz(`${wer} ist ${heute ? "heute" : am} in ${wo(l[0])}.`, zeilen.slice(1), { ziel: PLAN, grenze });   // « Wo ist X heute? » : der Ort zuerst
       if (l.length) return satz(`${wer} arbeitet ${am}.`, zeilen, { ziel: PLAN, grenze });
       if (leer) return satz(`${wer}: Für diese Zeit gibt es noch keinen Wochenplan.`, zeilen, { ziel: PLAN, grenze });
-      return satz(sieht ? `${wer} ist ${am} frei: keine Schicht, keine Abwesenheit.` : `${wer} hat ${am} keine Schicht im Plan.`, zeilen, { ziel: PLAN, grenze });
+      return satz(kann && sieht ? `Ja, ${wer} ist ${am} frei: keine Schicht, keine Abwesenheit.` : sieht ? `${wer} ist ${am} frei: keine Schicht, keine Abwesenheit.` : `${wer} hat ${am} keine Schicht im Plan.`, zeilen, { ziel: PLAN, grenze });
     },
   },
   "plan-f18": {
@@ -140,7 +143,7 @@ export const ALLTAG = {
       if (!x.f.person) return rueckfrage("Von welcher Person?");
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel: STAMM });
       if (/personalnummer/.test(x.f.text)) return satz(txt(m.personalnr) ? `${txt(m.name)}: Personalnummer ${txt(m.personalnr)}.` : `${txt(m.name)}: Es ist keine Personalnummer eingetragen.`, [], { ziel: STAMM });
-      if (/geburtstag/i.test(x.f.text)) { const g = datum(m.geburtstag); return satz(g ? `${txt(m.name)} hat am ${g.slice(0, 6)} Geburtstag.` : `${txt(m.name)}: Es ist kein Geburtstag eingetragen.`, [], { ziel: STAMM }); }
+      if (/geburtstag/i.test(x.f.text)) { const g = datum(m.geburtstag); return satz(g ? `${txt(m.name)} hat am ${g.slice(0, 6)} Geburtstag.` : `${txt(m.name)}: Es ist kein Geburtstag eingetragen.`, [], { ziel: STAMM, ...(!g && ["verwaltung", "chefin"].includes(x.drole) ? { grenze: `Sag zum Beispiel: Trag bei ${txt(m.name)} den Geburtstag 01.02.1990 ein.` } : {}) }); }
       if (/vertrag/i.test(x.f.text)) { const v = vertragVon(m), wort = txt(v && v.label) || txt(m.vertrag); return satz(wort ? `${txt(m.name)}: ${wort}.` : `${txt(m.name)}: Es ist kein Vertrag eingetragen.`, [], { ziel: STAMM, ...(/vertrag da/.test(x.f.text) ? { grenze: "Das ist die eingetragene Art des Vertrags. Ob ein Vertrag unterschrieben ist, führt die App nicht." } : {}) }); }
       const e = datum(m.eintritt); return satz(!e ? `${txt(m.name)}: Es ist kein Eintritt eingetragen.` : txt(m.eintritt).slice(0, 10) > x.heute ? `${txt(m.name)} fängt am ${e} bei uns an.` : `${txt(m.name)} ist seit ${e} bei uns.`, [], { ziel: STAMM });
     },
@@ -253,7 +256,7 @@ export const ALLTAG = {
     titel: "Projekt und Baustellen", quelle: "Projekte und Wochenplan (Projekt-Nr. und A-Nummer)", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe", "plan"],
     leser(x) {
       const alle = liste(x.q.projekteListe.projekte).filter((p) => !p.geloescht && !p.archiviert), name = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel", plan = schichtenIn(x, dreizehn(x));
-      const orte = (p) => einmal([...liste(p.baustellen), ...plan.filter((e) => gehoertZuProjekt(p, e)).map((e) => e.baustelle)]), genannt = imSatz(x, alle.map((p) => txt(p.titel)).filter(Boolean));
+      const orte = (p) => einmal([...liste(p.baustellen), ...plan.filter((e) => gehoertZuProjekt(p, e)).map((e) => e.baustelle)]), genannt = imSatz(x, alle.map((p) => txt(p.titel)).filter(Boolean)) || (x.f.baustelle || x.f.kunde ? "" : txt((projektDer(x) || {}).titel));
       if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
       if (genannt) { const p = alle.find((k) => txt(k.titel) === genannt), o = orte(p), kunde = txt(p.kunde), z = p.zeitraum && txt(p.zeitraum.von) ? [{ text: `Zeitraum: ${spanne(p.zeitraum.von, p.zeitraum.bis)}`, ziel: PRO }] : [];
         if (kunde) z.push({ text: `Kunde: ${kunde}`, ziel: PRO });

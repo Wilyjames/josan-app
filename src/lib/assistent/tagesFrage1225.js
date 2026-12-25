@@ -33,7 +33,7 @@ export function tagImSatz(satz, jetzt = new Date()) {
     if (!echt(jahr, mo, t)) continue;
     return { zeit: `am ${zwei(t)}.${zwei(mo)}.${jahr}`, rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
   }
-  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
+  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}\d]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
   return { zeit: z.toLowerCase(), rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
 }
 
@@ -43,9 +43,10 @@ const FUELL = "(?:denn|so|alles|da|dann|eigentlich|noch|schon|bei uns|bei josan|
 const KERN = [
   new RegExp(`^was\\s+(?:kommt|kommen|steht|stehen|liegt|ist|passiert|läuft|geht|haben wir|gibt es|gibt's|gibts|wartet|erwartet|erwarten)(?:\\s+(?:${FUELL}|uns|euch|mich|mir|auf mich zu|auf mich|zu mir|auf uns|auf euch|auf uns zu|auf euch zu|auf uns alle zu|zu uns|zu|an|los|ab|vor|bevor|geplant|dran|zu tun|vorhaben))*$`, "iu"),
   new RegExp(`^was(?:\\s+(?:${FUELL}|uns|auf uns|zu uns|wir|es|bei uns))*\\s+(?:zukommt|kommt|ansteht|losgeht|los ist|passiert|erwartet|wartet|geplant ist|vorhaben|vor haben|haben|gibt|zu tun ist|anliegt)$`, "iu"),
-  new RegExp(`^wie\\s+(?:sieht|schaut)(?:\\s+(?:${FUELL}|es|der tag|der|unser tag|die lage|der plan))*\\s+aus(?:\\s+${FUELL})*$`, "iu"),
+  new RegExp(`^wie\\s+(?:sieht|schaut)(?:['’]?s)?(?:\\s+(?:${FUELL}|es|bei uns|der tag|der|unser tag|die lage|der plan|unser plan|die woche|die planung))*\\s+aus(?:\\s+${FUELL})*$`, "iu"),
   /^wie\s+(?:der|es|der tag|die lage)?\s*(?:aussieht|ausschaut)$/iu,
   /^(?:wie\s+(?:ist|steht)\s+)?(?:die\s+)?(?:tageslage|lage)$/iu,
+  /^(?:wie\s+(?:ist|steht|läuft)\s+(?:es\s+|denn\s+)*(?:um\s+)?(?:der|den|unser(?:en)?)\s+plan(?:\s+für)?|ist\s+(?:für\s+)?alles\s+(?:geklärt|klar|fertig|vorbereitet|bereit|gut)|ist\s+(?:für\s+)?(?:schon\s+)?alles\s+\p{L}+|sind\s+wir\s+(?:für\s+)?(?:schon\s+)?(?:gut\s+)?(?:aufgestellt|vorbereitet|bereit|fertig)|was\s+(?:kann|könnte)\s+(?:da\s+)?(?:schiefgehen|schief\s+gehen|passieren)|(?:gib|gebe?)\s+(?:mir|uns)\s+(?:bitte\s+|mal\s+)*(?:einen?\s+)?(?:überblick|übersicht|zusammenfassung)(?:\s+(?:über|für|von|zu))?)$/iu,   // S2 25.12
   /^qu'?\s?(?:est|es)[\s-]ce\s+qu(?:i|e|'?on|'?il)\s+(?:nous\s+attend|vient(?:\s+(?:à|vers|chez)\s+nous)?|arrive|nous\s+arrive|se\s+passe|est\s+prévu|y\s+a|a|on\s+a)(?:\s+(?:chez|pour|à)\s+nous)?$/iu,
   /^what(?:'s|\s+is|\s+do\s+we\s+have)?\s*(?:coming\s+up|coming|planned|going\s+on|up|happening|on)?(?:\s+for\s+us)?$/iu,
 ];
@@ -67,8 +68,10 @@ function hauptsatz(r) {
   if (k >= w.length - 1) return w.join(" "); if (VERB.test(w[k]) && !KEIN_VERB.test(w[k]) && !/^(?:die|eine?[nrms]?|unsere?[nrms]?|meine?[nrms]?|seine?[nrms]?)$/iu.test(w[k])) return w.join(" ");   // schon ein Hauptsatz
   return [...w.slice(0, k), v, ...w.slice(k, -1)].join(" ");
 }
+/** S5 25.12 : wer nur « Wily » sagt, bittet noch nicht, und wer sich verbessert (« oder nein, warte »), gehört zuerst der Selbstkorrektur (voll1224/selbstKorrektur.js). */
+const KORRIGIERT = /(?:^|[\s,])(?:nein|nee|warte|quatsch|korrektur|vielmehr|ich\s+mein(?:e|te)?|mein\s+ich|besser\s+gesagt)(?![\p{L}])/iu;
 /** « Sag mir mal, wer morgen fährt » → « Wer fährt morgen? » ; sonst null. */
 export function ohneBitte(satz) {
-  const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
+  const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !/sag|erzähl|erklär|verrat|wei(?:ß|ss)t|wissen/iu.test(s.slice(0, s.length - r.length)) || KORRIGIERT.test(s) || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
   let h = hauptsatz(r); if (/^ob\s/iu.test(r)) { const w = h.split(" ").slice(1), v = w.at(-1); if (w.length < 2 || !VERB.test(v) || KEIN_VERB.test(v)) return null; h = [v, ...w.slice(0, -1)].join(" "); } return `${h[0].toLocaleUpperCase("de")}${h.slice(1)}?`;
 }

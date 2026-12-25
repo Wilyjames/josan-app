@@ -11,9 +11,9 @@ import { nachtMin } from "../../../../../modules/statistik/stundenZeit1224.js";
 import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { weekEinsaetze } from "../../../../woche.js";
-import { teile } from "../erkennen.js";
+import { teile } from "../erkennen.js"; import { flachWorte } from "../../../themaWahl1224.js";
 import { isoDay, dayDate } from "../../../../dates.js";
-import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne, euro } from "../werkzeug.js";
 
 const PROJEKTE_ZIEL = { view: "projekte" };
 /** La fiche de CE projet (projektZiel1223.js la prend). */
@@ -167,6 +167,8 @@ export const PROJEKTE = {
       const u = nachtragUebersicht(N, { heute: x.heute }), nach = new Map(N.map((n) => [n.id, n])), offen = N.filter((n) => ["erfasst", "pruefung", "eingereicht", "genehmigt"].includes(n.status));
       const name = (n) => `${txt(n.betreff) || txt(n.nr) || "Nachtrag"}${je.get(n.projektId) ? ` (${projektName(je.get(n.projektId))})` : ""}`, wo = wasGefragt(x) ? `${wasGefragt(x)}: ` : "";
       const alt = u.liegenGeblieben.map((l) => ({ id: l.id, text: `${name(nach.get(l.id))}: ${l.text}`, ziel: projektGenau(nach.get(l.id).projektId) })), rest = offen.filter((n) => !alt.some((a) => a.id === n.id)).map((n) => ({ text: `${name(n)}: ${NACHTRAG_STATUS_WORT[n.status] || n.status}`, ziel: projektGenau(n.projektId) }));
+      const T = ` ${flachWorte(x.f.text)} `, einer = N.filter((n) => [txt(n.nr), txt(n.betreff)].some((k) => flachWorte(k).length > 3 && T.includes(` ${flachWorte(k)} `)));   // S5 25.12 : « Nachtrag NT-3, wie viel Geld ? » : der eine, mit Betrag, Stand und Tag
+      if (einer.length === 1) { const n = einer[0], tag = datum(txt(n.ts || n.erstelltAm || n.createdAt).slice(0, 10)); return satz(`${[txt(n.nr), name(n)].filter((k, i, l) => l.indexOf(k) === i && k).join(", ")}: ${NACHTRAG_STATUS_WORT[n.status] || n.status}${Number(n.betrag) ? `, ${euro(Number(n.betrag))}` : ", ohne Betrag"}${tag ? `, erfasst am ${tag}` : ""}.`, alt.filter((k) => k.id === n.id).map(({ text, ziel }) => ({ text, ziel })), { ziel: projektGenau(n.projektId) }); }
       if (!offen.length) return satz(`${wo}Es ist kein Nachtrag offen.`, [], { ziel: PROJEKTE_ZIEL });
       return satz(alt.length ? `${wo}${zahlWort(alt.length, "Nachtrag ist", "Nachträge sind")} fällig, ${offen.length} sind insgesamt offen.` : `${wo}Kein Nachtrag ist fällig, ${zahlWort(offen.length, "ist", "sind")} in Arbeit.`, [...alt.map(({ text, ziel }) => ({ text, ziel })), ...rest],
         { ziel: PROJEKTE_ZIEL, grenze: "Fällig heißt: 14 Tage ohne Bewegung, oder 7 Tage nach dem Ja des Kunden ohne Rechnung." });

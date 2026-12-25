@@ -94,10 +94,12 @@ const gleich = (k, y) => y === k || (k.length >= 4 && (y === k.replace(/s$/, "")
 const kenntPerson = (l, name) => { const w = teile(name); return (l || []).some((x) => { const t = teile(x), da = w.filter((k) => t.some((y) => gleich(k, y))); return da.length >= 2 || (da.includes(w[0]) && (w.length === 1 || gleich(w[0], t[0]))); }); };
 /** Un lieu, un client, une voiture : tous ses mots. « Beispiel Ben » n'est pas la « Pension Beispiel ». */
 const kenntOrt = (woerter, name) => { const w = teile(name); return ["baustellen", "kunden", "fahrzeuge", "artikel", "haeuser"].some((k) => (woerter[k] || []).some((x) => { const t = teile(x); return w.every((q) => t.some((y) => gleich(q, y))); })); };
+/** S5 25.12 : « bei euch », « bei uns » ist die Firma, kein Mensch. */
+const KEIN_MENSCH = /^(?:euch|eich|eure?[mnrs]?|uns|eis|ihnen|dir|mir|hier)$/iu;
 /** Un Mitarbeiter demande pour quelqu'un d'autre : la phrase à dire, sinon null. `gefunden` : la personne reconnue par erkennen(). */
 export function fremdeFrage(text, selbst, gefunden, woerter = {}) {
   const t = String(text == null ? "" : text).replace(/\b(?:zeig|zeige|sag|sage|nenn|nenne|gib) mir\b/i, "zeig"); if (istAuftrag(text)) return null;
-  const ich = teile(selbst || ""), eigen = (n) => { const w = teile(n); return w.length > 0 && w.every((x) => ich.includes(x)); }, genannt = gefunden || nameImSatz(t, woerter.personen), name = genannt && !gefunden && kenntOrt(woerter, genannt) ? null : genannt;
+  const ich = teile(selbst || ""), eigen = (n) => { const w = teile(n); return w.length > 0 && w.every((x) => ich.includes(x)); }, genannt0 = gefunden || nameImSatz(t, woerter.personen), genannt = genannt0 && !gefunden && KEIN_MENSCH.test(genannt0) ? null : genannt0, name = genannt && !gefunden && kenntOrt(woerter, genannt) ? null : genannt;
   if (!(name && !eigen(name)) && !KOLLEGE.test(t)) return null;
   if (VON_MIR.test(t)) return null;
   return `${name && !eigen(name) ? `Zu ${name}` : "Zu anderen Personen"} kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.`;

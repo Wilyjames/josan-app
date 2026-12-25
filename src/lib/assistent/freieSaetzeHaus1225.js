@@ -46,7 +46,7 @@ export const HAUS_ZEILEN = [
   ["plan-f1", ["wer", "gearbeitet|geschafft|im einsatz", "heiligabend|silvester|weihnachten"], "nicht|zuschlag\\w*", { nur: LO, frage: true }],
   ["fuel-f3", ["abziehen|abzug|einbehalten|schuldet|schuldig", "tanken|tankgeld|sprit|diesel|tankbeleg\\w*|kraftstoff", P], "^ (?:bitte )?(?:zieh|nimm|trag|buch)\\w*", { nur: ["lohn", "kraftstoff", "chefin", "master"], frage: true }],
   ["lohn-f16", ["\\w*abrechnung|\\w*abrechnungen|lohne", "alle|jeder|allen|jeden", "raus|naus|draussen|verschickt|fertig|durch|offen|hangt|geschickt"], `${P}|schick|gib|bitte|nachweis\\w*|beleg\\w*`, { nur: NUR_LO, frage: true, vorn: "nicht freigegeben", rest: "#verschickt" }],
-  ["lohn-f6", ["minusstunden|fehlstunden|unterstunden"], `${P}|wer|konto|azk|zeitkonto|ausgleich\\w*|gleich\\w*`, { nur: NUR_LO, frage: true, vorn: "Ist unter Plan" }],
+  ["lohn-f6", ["minusstunden|fehlstunden|unterstunden"], `${P}|wer|konto|azk|zeitkonto|ausgleich\\w*|gleich\\w*|lass\\w*|stehen`, { nur: NUR_LO, frage: true, vorn: "Ist unter Plan" }],
   ["wi-f17", ["mietgerat|mietgerate|mietgeraten|mietmaterial|gemietete?n?|gerate", "kosten|kostet|gekostet|teuer", `${MONAT}|miet\\w*`], `${P}|bus|kombi|auto|wagen`, { nur: LO, frage: true, statt: [/\bmietgeräte?n?\b/iu, "Mietmaterial"] }],
   ["pro-f3", ["soll", "ist", "stunden|std|wo steh\\w*", ORT], `${P}|setz|ander\\w*|auf`, { nur: PM, frage: true, vorn: "Soll gegen Ist", rest: "#mitort" }],
   ["pro-f3", ["mehr|weniger", "stunden|std", "als|wie", "geplant|soll|kalkuliert|angeboten|vereinbart"], `${P}|setz|trag`, { nur: PM, frage: true, vorn: "Soll gegen Ist", rest: "#mitort" }],
