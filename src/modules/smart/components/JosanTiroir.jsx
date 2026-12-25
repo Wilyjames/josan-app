@@ -23,7 +23,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
-import { faul } from "../../../components/FaulerBildschirm.jsx"; import { leerlaufNach } from "../../../lib/leerlauf.js"; import { wilyPlattformAn } from "../../wilyPlattform1224/schalter.js"; import { stadtFensterMelden, stadtFrage, stadtFrageAbo, stadtFrageWeg } from "../../wilyPlattform1224/stadtFrage.js"; import { chatFensterMelden, chatFrage, chatFrageAbo, chatFrageWeg } from "../../wilyChat1225/post.js"; import { stadtStimmeAn } from "../../planspielFassung/stadtStimme/schalter.js";
+import { faul } from "../../../components/FaulerBildschirm.jsx"; import { teamStadtAn } from "../../planspielFassung/team/schalter.js"; import { leerlaufNach } from "../../../lib/leerlauf.js"; import { wilyPlattformAn } from "../../wilyPlattform1224/schalter.js"; import { stadtFensterMelden, stadtFrage, stadtFrageAbo, stadtFrageWeg } from "../../wilyPlattform1224/stadtFrage.js"; import { chatFensterMelden, chatFrage, chatFrageAbo, chatFrageWeg } from "../../wilyChat1225/post.js"; import { stadtStimmeAn } from "../../planspielFassung/stadtStimme/schalter.js";
 
 /**
  * @param {object}   p
@@ -107,7 +107,7 @@ function Neu({ offen: auf = false, onZu, ...rest }) {
   const zu = useCallback(() => { stadtFrageWeg(); chatFrageWeg(); onZu(); }, [onZu]), p = { ...rest, offen, onZu: zu, stadtFrage: stadt, chatFrage: chat }, feldDa = !!rest.children;
   useEffect(() => (feldDa ? chatFensterMelden() : undefined), [feldDa]);   // 25.12 (ZWILLING-SMART-4) : « Wily damit beauftragen » aus einem Chat
   useEffect(() => (stand === "da" ? stadtFensterMelden() : undefined), [stand]);
-  useEffect(() => leerlaufNach(() => { Lade.vorladen().then(() => { if (stadtStimmeAn()) setStand((x) => x || "da"); }, () => {}); }, { verzoegerung: 6000 }), []);
+  useEffect(() => leerlaufNach(() => { Lade.vorladen().then(() => { if (stadtStimmeAn() || teamStadtAn()) setStand((x) => x || "da"); }, () => {}); }, { verzoegerung: 6000 }), []);
   useEffect(() => {
     if (!offen || stand === "da") return undefined;
     let hier = true; Lade.vorladen().then(() => { if (hier) setStand("da"); }, () => { if (hier) setStand("weg"); }); return () => { hier = false; };
