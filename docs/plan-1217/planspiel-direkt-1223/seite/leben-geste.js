@@ -34,6 +34,8 @@ LEBENTEIL(L => {
     nachricht: { w: 'Nachricht', f: BLAU, m(c, q) { zug(c, 'M5 6.5h14v9H11l-3.6 3v-3H5z', teil(q, .02, .3), 52); c.fillStyle = HELL; [9, 12, 15].forEach((x, i) => { const u = teil(q, .28 + i * .09, .4 + i * .09); if (u > 0) { c.beginPath(); c.arc(x, 11 + 1.5 * (1 - u), 1 * u, 0, 7); c.fill(); } }); } },
     auftrag: { w: 'Auftrag des Zwillings', f: GOLD, m(c, q) { c.strokeStyle = GOLD; const u = teil(q, .05, .5); c.beginPath(); c.arc(misch(6, 9.8, u), 12, 4.6, 0, 6.29); c.stroke(); c.beginPath(); c.arc(misch(18, 14.2, u), 12, 4.6, 0, 6.29); c.stroke(); c.fillStyle = GOLD; c.globalAlpha *= teil(q, .5, .65); c.beginPath(); c.arc(12, 12, 1.3, 0, 7); c.fill(); } },
   };
+  /* Das erste Wort in einer Schrift fragt im Browser bei der Seite nach: darum alle Wörter einmal am Anfang */
+  L.schriften = c => { c.save(); c.globalAlpha = .004; for (const f of ['600 12px', '500 10.5px', '700 10px']) { c.font = f + ' Inter,"Segoe UI",system-ui,sans-serif'; for (const t of [...Object.values(G).map(g => g.w), 'laut Plan', '· 0123456789']) c.fillText(t, 20, 20); } c.restore(); };
   L.GESTEN = Object.fromEntries(Object.entries(G).map(([k, g]) => [k, g.w]));
   /* z: x, y auf der Karte (Fuß der Geste) ; q ; k = Schirmpunkte je Karteneinheit (ohne Gerätedichte) ; plan ; zahl = wie viele zugleich ; reihe = die wievielte an diesem Ort ; wort = Wort daneben zeigen */
   L.geste = (c, art, z) => {
