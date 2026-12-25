@@ -854,3 +854,7 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction, septième passage (25.12., 22:20)
 
 - 4a225b5ea9d (réuni avec le 56), 80 questions jamais vues, plus larges : **22 justes (28 %)**, 38 à côté, 20 rien. Cause principale : une chose que l'app n'a pas, et Wily parle d'autre chose. Liste : `wily-fehler/FRAGEN-LEITUNG-7-4a225b5ea9d.md`.
+
+## Questions de direction, huitième passage (25.12., 22:53)
+
+- a832c7fe343, 80 questions jamais vues et plus rares que les autres : **13 justes (16 %)**, 52 à côté. La liste a glissé vers des choses rares, elle ne se compare pas aux premières. Prochain passage : les questions de tous les jours. Liste : `wily-fehler/FRAGEN-LEITUNG-8-a832c7fe343.md`.
