@@ -3442,13 +3442,51 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 .do-mach{display:grid;gap:var(--a1,4px)}.do-mach .pkt{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--t);color:var(--t)}.do-mach .neben{margin-top:var(--a2,8px);justify-self:start}
 .do-loes,.do-grp{display:grid;gap:var(--a3,12px)}#seite .do-loes .loes{margin:0}
 #seite .do-loes .loes:not(.fertig) .loes-ja{flex:1 1 100%}#seite .do-loes .loes:not(.fertig) .loes-weg{flex:1 1 auto}
-.do-loes:not(.mehr) .loes-haupt>.loes-weg~.loes-weg~.loes-weg{display:none}.do-mehr{justify-self:start}.do-mehr[hidden]{display:none}
+.do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
+.do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
 .do-band{order:-1;display:flex;align-items:center;gap:var(--a2,8px);margin:var(--a3,12px) var(--rand,24px) 0;padding:8px 8px 8px 14px;border-radius:var(--r2,12px);background:#61ebc517}.do-band p{flex:1;min-width:0;margin:0;font-size:14px;line-height:20px}.do-band small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .do-band button:not(.rund){flex:none;min-height:40px;padding:0 12px;border:0;border-radius:var(--r1,8px);background:none;box-shadow:inset 0 0 0 1px #ffffff24;color:var(--txt,#eef4f9);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:740px){.do-band button:not(.rund){min-height:44px}.do-wahl{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.do-frise :is(li::before,i){transition:none}}
+/* JUMEAU-1 · 25.12.2026 · DOSSIER-SMART-1225.md (zwilling:dossier_1225): das Band in drei Gruppen, „Jetzt | Danach“, Bewegung nur nach einem Ereignis. Ohne den Schalter gibt es keine dieser Klassen. */
+/* 1 · Verstehen, Entscheiden, Kontrollieren: gleiche Höhe, gleicher Platz. Der Name der Gruppe klappt sie auf und zu. */
+html.dos #motoren .mvgr{display:flex;flex:0 0 auto;align-items:center;min-width:0}
+html.dos #motoren .mvgr+.mvgr{margin-left:2px;padding-left:2px;box-shadow:inset 1px 0 0 var(--haar)}
+html.dos #rahmen>#motoren .mvgk{gap:5px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--txt3);white-space:nowrap}
+html.dos #rahmen>#motoren .mvgk:is(:hover,:focus-visible,[aria-expanded=false]){color:var(--txt)}
+html.dos #motoren .mvgk:before{display:none}
+html.dos #motoren .mvgk>span{display:inline}
+html.dos #motoren .mvgk em{display:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
+html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
+html.dos #motoren .mvgr.zu>button:not(.mvgk){display:none}
+@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
+@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
+/* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */
+.mvfall{margin:var(--a3) 0 0;padding:var(--a3);border-radius:var(--r2);background:var(--p3);font-size:14px;line-height:20px;color:var(--txt)}
+.mvfall small{display:block;margin-bottom:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* 3 · Jetzt | Danach */
+#wandel{position:absolute;z-index:5;left:16px;top:20px;display:flex;align-items:center;gap:var(--a3);max-width:calc(100% - 112px);padding:4px;border-radius:var(--r2);background:var(--p2);box-shadow:var(--licht),0 10px 22px -12px #000a}
+#wandel[hidden]{display:none}
+#wandel>div{display:flex;flex:none;gap:2px}
+#wandel button{height:36px;padding:0 var(--a4);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font-size:14px;font-weight:560;cursor:pointer;transition:background .18s,color .18s}
+#wandel button:hover{color:var(--txt)}
+#wandel button[aria-pressed=true]{background:var(--p3);color:var(--txt)}
+#wandel p{margin:0;padding-right:var(--a3);font-size:12.5px;line-height:18px;color:var(--txt2)}
+#rahmen:has(#modi [data-do="modus:2"].an) #wandel{top:104px}
+#rahmen.voll #wandel{top:calc(var(--kopf) + 12px)}#rahmen.voll:has(#modi [data-do="modus:2"].an) #wandel{top:calc(var(--kopf) + 92px)}
+.drin #wandel{display:none}
+@media(max-width:950px){#rahmen #wandel{left:8px;right:8px;top:calc(var(--ob,0px) + 58px);width:max-content;max-width:calc(100% - 16px)}#wandel button{height:44px}}
+/* 4 · Nichts bewegt sich ohne Ereignis. Nach einer Wahl: zuerst der Ort (180 ms), dann die Wege, zuletzt das Ergebnis. Danach steht alles. */
+html.dos .zieht{animation-iteration-count:3}
+html.dos #boden.neu .wk{animation-delay:.18s}
+html.dos #boden.neu>g[transform]{animation:dosauf .18s ease-out both}
+@keyframes dosauf{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){html.dos #boden.neu>g[transform],html.dos .zieht{animation:none}#wandel button{transition:none}}
+html.dos .steht #boden.neu>g[transform]{animation:none}
+/* „Neue Daten sind da“ und „n Änderungen“ stehen unter der Taste, nie auf ihr */
+@media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
 /* „Jetzt lösen“ am Gebäude (LOTS-VILLE, 25.12.2026). Karte einer Sache, offener Fall und das Aussehen der Knöpfe: stil-zz9-zz-loesen.css. */
 .loes[hidden],.loes-haus:has(>.loes[hidden]){display:none}
 #seite .loes-haus{margin:var(--a5,20px) 0 0}#seite .loes-haus h3{margin:0 0 var(--a2,8px)}.loes-haus h3 small{font-weight:500;color:var(--txt2)}
@@ -3509,6 +3547,16 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 .loes-r .loes-p .loes-s{display:block;max-width:8.5rem;white-space:normal;text-align:right;text-wrap:balance}
 /* Ein Fenster mit „Jetzt lösen“ ist am Schreibtisch 760 px breit: drei Knöpfe stehen in einer Zeile (CSS-BUERO, 25.12.2026). Ist weniger Platz, bleibt es wie jedes Fenster. */
 @media(min-width:951px){#fenster:has(.loes[data-loes]:not([hidden])){width:760px}#fenster .loes-r .loes-p .loes-s{max-width:176px}}
+/* Was nach einem Druck auf viele übrig bleibt: wie viele, warum, ein Knopf für alle übrigen (V3, JUMEAU-2, 25.12.2026) */
+.loes-rest{display:grid;gap:var(--a1,4px);padding-top:var(--a3,12px);border-top:1px solid #ffffff14}
+:is(#fenster,#seite,.loes) .loes-rest>p{margin:0;font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}.loes-rest>p b{font-weight:600}
+.loes-rest .loes-w small{display:block;font-size:12.5px;line-height:18px;color:var(--txt3,#8ba0b1)}
+.loes-rest>.loes-haupt{margin-top:var(--a2,8px)}
+/* „Weitere Möglichkeiten (3)“: eine ruhige Zeile, die aufgeht */
+.loes .loes-mehr{display:inline-flex;align-items:center;gap:6px;flex:1 1 100%;min-height:40px;padding:0 2px;border:0;background:none;box-shadow:none;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}
+.loes .loes-mehr:is(:hover,:focus-visible){color:var(--txt,#eef4f9)}.loes .loes-mehr:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:var(--r1,8px)}
+.loes .loes-mehr .ico{width:16px;height:16px;rotate:90deg;transition:rotate .18s}.loes .loes-mehr[aria-expanded=true] .ico{rotate:-90deg}
+@media(max-width:740px){.loes .loes-mehr{min-height:44px}}@media(prefers-reduced-motion:reduce){.loes .loes-mehr .ico{transition:none}}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
