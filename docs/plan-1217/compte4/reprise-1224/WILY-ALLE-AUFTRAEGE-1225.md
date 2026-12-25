@@ -40,7 +40,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | A4 (départ) | 72 | 195 / 1440 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | A4 (25.12., 20:55) | 79 | 3029 / 3363 au laboratoire (90 %), avant la réunion avec le train 55 ; 1 841 façons gardées en essai, toutes justes | 38 + 22 à 1440, 30 + 12 à 390, 18 à 1440 sur l'état réuni ; droits essayés avec sept autres profils | 4 : Kaution, Fahrt-Vorschlag ablehnen, Fahrt-Problem wieder öffnen, Projekt aus dem Archiv | e6a2342abab0 (c4/a4-wily-auftraege-1225) |
 | A6 (départ) | 48 | 230 / 960 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
-| Lohn, Zeiterfassung, Vorschuss (A6, 25.12.) | 48 + 3 | 945 / 960 (S5) | environ 25 phrases à 390 et 1440, Ja et Rückgängig ; pas encore chaque Auftrag un par un, en cours | 3 : Lohn als bezahlt eintragen, Zahlung zurücknehmen, Sicherung holen ; en plus Vorschuss in Raten | ff6902d128dd (c4/a6-wily-1225) |
+| Lohn, Zeiterfassung, Vorschuss (A6, 25.12., soir) | 48 + 3 | 947 / 960 (S5) | les 48 un par un à 390 et 1440 (profil Lohn), puis 19 à la suite sur de vraies données ; Ja et Rückgängig | 3 : Lohn als bezahlt eintragen, Zahlung zurücknehmen, Sicherung holen ; en plus Vorschuss in Raten | ca9c96e37f95 (c4/a6-wily-1225) |
 | K7 (départ) | 84 | 220 / 1680 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | MA-3 (départ) | 60 | 435 / 1200 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | MA-3 (25.12., 18:10) | 28 (MA-3b) + Teamleiter | MA-3b 503 / 560 ; Teamleiter 390 / 390 écrites, 33 / 43 à l'aveugle | Prüfstand de Z0 : 88 phrases, environ 65 bonnes au premier passage, le reste réparé et à rejouer | questions avec boutons quand la Baustelle manque | 7e858f096918 (c4/ma3-teamleiter-1225) |
