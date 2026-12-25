@@ -47,6 +47,12 @@ describe("die Leser", () => {
     await expect(lageLesen("ja", [{ id: "antrag:a1" }], Q({ "state:antraege": new Error("weg") }))).rejects.toThrow(); await expect(lageLesen("pruefen", [{ id: "anfrage:1" }], Q({}))).rejects.toThrow(/nicht gelesen/);
     expect(leserFuer("pruefen", [{ id: "ln:2026-12-28:0-1" }])).toBe(null); expect(leserFuer("person", [{ id: "schicht:2026-12-28:0-1" }, { id: "ln:x" }])).toBe(null);
   });
+  it("Tankbeleg : die Überweisung liegt neben der Anfrage ; nach dem Erinnern fehlt der Beleg noch, erst mit Beleg ist es gelöst", async () => {
+    const S = (belege) => ({ "state:fuelreq": { anfragen: [{ id: "f1", status: "gesendet", schichtDatum: "2026-12-01" }], transaktionen: [{ id: "t1", anfrageId: "f1", betrag: 40, gesendetAm: "2026-12-01T08:00:00Z" }], belege } }), d = [{ id: "anfrage:f1" }];
+    let r = await lageLesen("beleg", d, Q(S([]))); expect(r.get("anfrage:f1")).toEqual({ offen: true, grund: "Der Tankbeleg fehlt noch." });
+    expect(beweisAus({ ids: ["anfrage:f1"], lagen: r, porte: "belegErinnern", am })).toMatchObject({ stand: "wartet", satz: "Der Tankbeleg fehlt noch." });
+    r = await lageLesen("beleg", d, Q(S([{ id: "b1", transaktionId: "t1", status: "eingereicht" }]))); expect(r.get("anfrage:f1").offen).toBe(false);
+  });
   it("eine Person fehlt : das Urteil des Motors auf dem frischen Plan ; « nicht gerechnet » ist kein Urteil ; der Plan fällt : wirft", async () => {
     const w = { tag: "28.12-03.01.27", monday: "2026-12-27T23:00:00.000Z", blocks: [] }, id = "schicht:2026-12-28:0-1", mit = (je, mehr = {}) => ({ ...Q({}), wochen: async () => [w], stand: async () => ({ weeks: [{ ...w, alt: true }], sd: { mitarbeiter: [] } }), motor: async () => ({ ...M, ersatzWege: async (_d, o) => { expect(o.standVon().weeks).toEqual([w]); return je && { je: { [id]: je } }; } }), ...mehr });
     const l = async (je, m) => (await lageLesen("person", [{ id }], mit(je, m))).get(id); expect(await l({ wege: [], grund: M.SCHON })).toMatchObject({ offen: false, eingetragen: true }); expect(await l({ wege: [{}] })).toMatchObject({ offen: true }); expect(await l({ wege: [], grund: M.KEIN_ERSATZ })).toMatchObject({ offen: true }); expect(await l({ wege: [], grund: M.UNGERECHNET })).toBe(null);

@@ -62,7 +62,9 @@ const ENTSCHIEDEN = new Set(["genehmigt", "freigegeben", "abgelehnt", "storniert
 const entschieden = (status, wartet, grund) => (wartet ? { offen: true, grund } : ENTSCHIEDEN.has(txt(status)) ? { offen: false, eingetragen: true } : null);
 /** Tankanfrage und Tankbeleg : `anfrage:<id>`, mit den Regeln des Schirms Kraftstoff. */
 async function anfrage(ursache, dinge, Q) {
-  const [S, K] = await Promise.all([Q.lies("state:fuelreq", null), import("../../../modules/kraftstoff/logic.js")]), l = S && L(S.anfragen); if (!l) throw FEHLT("Kraftstoff"); const aus = new Map();
+  const [S, K] = await Promise.all([Q.lies("state:fuelreq", null), import("../../../modules/kraftstoff/logic.js")]); if (!S || !Array.isArray(S.anfragen)) throw FEHLT("Kraftstoff"); const aus = new Map();
+  // Überweisung und Beleg liegen im Speicher neben der Anfrage : zusammengefügt wie im Schirm Kraftstoff. Ohne das fehlte nie ein Beleg, und nach einem Erinnern stünde « Gelöst » da.
+  const { norm, leitstandAus } = await import("../../../modules/kraftstoff/fuelreqRein.js"), l = L(leitstandAus(norm(S)).anfragen);
   for (const d of dinge) { const a = l.find((x) => `anfrage:${x.id}` === d.id); aus.set(d.id, !a ? null : ursache === "beleg" ? (K.belegFehlt(a, Q.jetzt()) ? { offen: true, grund: "Der Tankbeleg fehlt noch." } : { offen: false }) : entschieden(a.status, ["eingereicht", "rueckfrage"].includes(txt(a.status)), "Die Anfrage wartet noch auf eine Entscheidung.")); }
   return aus;
 }
