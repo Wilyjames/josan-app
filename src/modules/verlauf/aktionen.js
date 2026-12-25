@@ -899,7 +899,7 @@ export const AKTION_LABEL = {
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
   tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen", tankbeleg_teil_eingereicht: "Teilbeleg eingereicht", tankbeleg_teil_geprueft: "Teilbeleg geprüft", tankbeleg_teil_abgelehnt: "Teilbeleg abgelehnt",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
-  tausch_umgesetzt: "Tausch umgesetzt",
+  tausch_umgesetzt: "Tausch umgesetzt", tausch_zurueckgenommen: "Tausch zurückgenommen",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
   // 16.10.2026 · BUGS-947 / L12 (défaut 9 de L16, routé) — LE CODE QUI DIT
