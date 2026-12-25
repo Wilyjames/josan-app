@@ -355,7 +355,7 @@ const BUERO = [
   B("(?:welche|gibt es) (?:ln|leistungsnachweise)(?: sind| fehlen)?(?: schon)? (?:älter als|seit mehr als|über) (?:eine|einer|1) woche(?: offen)?", "Welche alten Leistungsnachweise fehlen"),
 ];
 /** « Kosten im November » : ohne Verb, und doch deutsch. */
-const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben)(?: |$)/;
+const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt|lohn|arbeits|personal)?(?:kosten|ausgaben|gewinn|umsatz)(?: |$)/;
 /** Kraftstoff (Belege) und Projektmanager (Prozessketten) haben zu diesen Sätzen ihre eigene Liste ; die Zeile vom Zwilling kommt darunter. */
 const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */

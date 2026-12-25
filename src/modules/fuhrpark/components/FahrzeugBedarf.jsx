@@ -34,7 +34,7 @@ function OrtZelle({ ort, r }) {
   if (!ort) return null;
   if (!r) return <span data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
   return (<span data-quelle={r.quelle}>
-    {ort.baustelle}{r.adresse ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
+    {ort.baustelle}{r.adresse && r.adresse !== ort.baustelle ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
     {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">{fzI("🗺")}{tt("Karte")}</a></> : null}
     {!r.adresse && r.grund ? <> <span className="hint" data-grund={r.grund}>{tt("Adresse nicht gefunden")}</span></> : null}
   </span>);

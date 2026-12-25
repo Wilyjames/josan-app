@@ -44,8 +44,16 @@ describe("die Leser", () => {
   it("Antrag, Tankanfrage, Tankbeleg : die Regel des Schirms ; unbekannt : kein Urteil ; gefallen : wirft", async () => {
     const A = [{ id: "a1", typ: "urlaub", status: "in_pruefung" }, { id: "a2", typ: "urlaub", status: "genehmigt" }, { id: "a3", typ: "urlaub", status: "etwas_neues" }]; let r = await lageLesen("ja", [{ id: "antrag:a1" }, { id: "antrag:a2" }, { id: "antrag:a3" }, { id: "antrag:a9" }], Q({ "state:antraege": A })); expect(r.get("antrag:a1").offen).toBe(true); expect(r.get("antrag:a2").offen).toBe(false); expect(r.get("antrag:a3")).toBe(null); expect(r.get("antrag:a9")).toBe(null);
     r = await lageLesen("pruefen", [{ id: "anfrage:1" }, { id: "anfrage:2" }], Q({ "state:fuelreq": { anfragen: [{ id: 1, status: "eingereicht" }, { id: 2, status: "freigegeben" }] } })); expect([...r.values()].map((x) => x.offen)).toEqual([true, false]);
+    const beleg = { anfragen: [1, 2].map((id) => ({ id: `t${id}`, status: "beleg_ausstehend", schichtDatum: "2026-12-20", betragFreigegeben: 40 })), transaktionen: [1, 2].map((id) => ({ id: `x${id}`, anfrageId: `t${id}`, betrag: 40, status: "gesendet" })), belege: [{ id: "b2", transaktionId: "x2", status: "eingereicht" }] };   // so liegt es im Speicher : nebeneinander
+    r = await lageLesen("beleg", [{ id: "anfrage:t1" }, { id: "anfrage:t2" }], Q({ "state:fuelreq": beleg })); expect([...r.values()].map((x) => x.offen)).toEqual([true, false]);
     await expect(lageLesen("ja", [{ id: "antrag:a1" }], Q({ "state:antraege": new Error("weg") }))).rejects.toThrow(); await expect(lageLesen("pruefen", [{ id: "anfrage:1" }], Q({}))).rejects.toThrow(/nicht gelesen/);
     expect(leserFuer("pruefen", [{ id: "ln:2026-12-28:0-1" }])).toBe(null); expect(leserFuer("person", [{ id: "schicht:2026-12-28:0-1" }, { id: "ln:x" }])).toBe(null);
+  });
+  it("Tankbeleg : die Überweisung liegt neben der Anfrage ; nach dem Erinnern fehlt der Beleg noch, erst mit Beleg ist es gelöst", async () => {
+    const S = (belege) => ({ "state:fuelreq": { anfragen: [{ id: "f1", status: "gesendet", schichtDatum: "2026-12-01" }], transaktionen: [{ id: "t1", anfrageId: "f1", betrag: 40, gesendetAm: "2026-12-01T08:00:00Z" }], belege } }), d = [{ id: "anfrage:f1" }];
+    let r = await lageLesen("beleg", d, Q(S([]))); expect(r.get("anfrage:f1")).toEqual({ offen: true, grund: "Der Tankbeleg fehlt noch." });
+    expect(beweisAus({ ids: ["anfrage:f1"], lagen: r, porte: "belegErinnern", am })).toMatchObject({ stand: "wartet", satz: "Der Tankbeleg fehlt noch." });
+    r = await lageLesen("beleg", d, Q(S([{ id: "b1", transaktionId: "t1", status: "eingereicht" }]))); expect(r.get("anfrage:f1").offen).toBe(false);
   });
   it("eine Person fehlt : das Urteil des Motors auf dem frischen Plan ; « nicht gerechnet » ist kein Urteil ; der Plan fällt : wirft", async () => {
     const w = { tag: "28.12-03.01.27", monday: "2026-12-27T23:00:00.000Z", blocks: [] }, id = "schicht:2026-12-28:0-1", mit = (je, mehr = {}) => ({ ...Q({}), wochen: async () => [w], stand: async () => ({ weeks: [{ ...w, alt: true }], sd: { mitarbeiter: [] } }), motor: async () => ({ ...M, ersatzWege: async (_d, o) => { expect(o.standVon().weeks).toEqual([w]); return je && { je: { [id]: je } }; } }), ...mehr });
