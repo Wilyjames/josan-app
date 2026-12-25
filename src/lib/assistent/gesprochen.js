@@ -5,6 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
 import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
@@ -105,6 +106,7 @@ const ALLTAG = [
   B(`wer hat${ZEITEN} (?:am meisten|die meisten|am wenigsten|die wenigsten)(?: stunden| schichten)?(?: gearbeitet| geleistet| geplant)?${ZEITEN}`, Z("plan-f18", "$1$2 gearbeitet")),
   B(`wer arbeitet${ZEITEN} am (?:meisten|wenigsten)${ZEITEN}`, Z("plan-f18", "$1$2")),
   B(`wer (?:hat|haben)${ZEITEN} (?:abgesagt|abgelehnt|nein gesagt)${ZEITEN}`, Z("plan-f4", "$1$2 abgesagt")),
+  B(`welche (?:schichten|plätze|stellen) (?:sind|bleiben|stehen)${ZEITEN}(?: noch)? (?:offen|frei|unbesetzt|leer|nicht besetzt)${ZEITEN}`, Z("plan-f6", "$1$2")),
   B(`wie viele ${LEUTE} (?:brauchen wir|fehlen uns|fehlen|suchen wir)${ZEITEN}(?: noch)?${ZEITEN}`, Z("plan-f6", "$1$2")),
   B("(?:haben|sind) wir genug (?:leute|personal|mitarbeiter)(?: für| im)?((?: (?:heute|morgen|übermorgen|diese woche|nächste woche|(?:im )?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)))?)", Z("plan-f6", "$1")),
   B(`wie viele stunden (?:haben wir|wurden|sind)${ZEITEN}(?: insgesamt)? (?:gearbeitet|geleistet|gemacht|gebraucht|verbraucht)(?: worden)?`, Z("plan-f11", "$1 stunden geleistet")),
@@ -362,14 +364,14 @@ export function schriftlich(text, woerter = null, drole = null) {
   if (drole === "lohn") { const l = lohnKurzFrage(text, woerter, drole); if (l) return l; }   // A5 25.12 : der Lohn, nach dem Thema des Satzes ; bei der Geschäftsführung erst nach den genauen Sätzen
   text = zeitWorte(drole ? ohneArtikel(text, woerter) : text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
   if (drole && /^ wie viele stunden (?:sind|haben|stehen)(?: wir)?(?: in)? dieser? woche (?:geplant|im plan) $/.test(f)) return `⇢plan-f11 ${roh}`;   // COORD2 : die Stunden der Woche kommen aus dem Wochenplan, nicht vom Zwilling
-  const r = nachRegeln(text, woerter, drole); const fremd = !!drole && !!(woerter && (woerter.personen || []).length) && (fremderName(r, woerter) || fremderMensch(r, woerter)) && !phraseLesen(roh, woerter).arten.has("J"), vor = frei && !fremd && themaZiel(roh, opt, VORRANG); if (/^⇢plan-f15 〔[^〕]* (?:AG|GmbH|KG|SE|OHG)〕/i.test(r)) return r;
+  const r0 = nachRegeln(text, woerter, drole), r = (drole && nameMitZeit(r0) && mitZeitstueck(roh, (q) => nachRegeln(q, woerter, drole))) || r0;   /* MA-1 25.12 : « sind über die Feiertage alle Schichten besetzt » : das Zeitstück ist kein Name */ const fremd = !!drole && !!(woerter && (woerter.personen || []).length) && (fremderName(r, woerter) || fremderMensch(r, woerter)) && !phraseLesen(roh, woerter).arten.has("J"), vor = frei && !fremd && themaZiel(roh, opt, VORRANG); if (/^⇢plan-f15 〔[^〕]* (?:AG|GmbH|KG|SE|OHG)〕/i.test(r)) return r;
   if (drole && /^⇢lohn-f14\b/.test(r) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return r.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // MA-1 24.12 : « was verdient Max die Stunde » : der Satz, nicht der Monat
-  if (FEST && !(vor && DING_VOR.test(vor) && !DING_GUT.test(r))) return r; if (vor && !regelBleibt(r, vor, f)) return vor;
+  if (FEST && !(vor && DING_VOR.test(vor) && !DING_GUT.test(r))) return r; if (vor && !regelBleibt(r, vor, f)) { const b = drole && !r.startsWith("⇢") ? bueroZiel(roh, woerter, drole, true) : null; return b && regelBleibt(b, vor, f) ? b : vor; }
   if (drole && !r.startsWith("⇢") && /^ wo (?:schlaft|pennt|ubernachtet) /.test(f) && !/ (?:letzte[sn]? mal|zuletzt|baustelle) /.test(f) && phraseLesen(roh, woerter).arten.has("P")) return `⇢unt-f3 ${roh}`;   // A5 25.12 : « wo schläft Max » meint sein Bett, nie seine Adresse
-  return r.startsWith("⇢") ? r : lohnKurzFrage(text, woerter, drole) || (frei && !fremd && themaZiel(roh, opt)) || (drole && bueroZiel(roh, woerter, drole, true)) || r;   // zuletzt die Ideen von MA-1 (bueroVerstehen1224.js)
+  return r.startsWith("⇢") ? r : (drole && mitZeitstueck(roh, (q) => nachRegeln(q, woerter, drole))) || lohnKurzFrage(text, woerter, drole) || (frei && !fremd && themaZiel(roh, opt)) || (drole && bueroZiel(roh, woerter, drole, true)) || r;   // zuletzt die Ideen von MA-1 (bueroVerstehen1224.js)
 }
 /** A5 25.12 : hier hat die Regel recht, das Thema überliest ein Wort (« letzte Unterkunft » wurde die jetzige, « wo pennt Ben » der Arbeitsort, « genug Plätze » der Fahrten die Betten). */
-const BLEIBT = [[/^⇢unt-f6\b/, / letzte[sn]? mal | letzte unterkunft | zuletzt /], [/^⇢unt-f3\b/, / (?:pennt|schlaft|schlafen|wohnt|ubernachtet) /, /^⇢(?:plan|nb|pers)-/], [/^⇢fg-f9\b/, / plat/, /^⇢unt-/], [/^⇢fg-f1\b/, / abgeholt /, /^⇢mat-/], [/^⇢fz-f6\b/, / (?:mit was|womit|was) fahrt /, /^⇢fg-/], [/^⇢mat-f4\b/, / (?:sachen|zeug|material|kleidung) /, /^⇢koo-/], [/^⇢mat-f6\b/, / (?:letztes mal|gebraucht|verbraucht) /, /^⇢mat-f9/], [/^⇢mat-f3\b/, / wo fehlt /, /^⇢mat-/], [/^⇢mat-f13\b/, / wird .*abgeholt /, /^⇢mat-/], [/^⇢pro-f1\b/, / (?:nehmen|annehmen|stemmen|gestemmt|schaffen) /, /^⇢pro-/]];
+const BLEIBT = [[/^⇢plan-f6\b/, / wo fehlt /, /^⇢plan-f8/], [/^⇢fz-f3\b/, / tuv /, /^⇢fz-f22/], [/^⇢unt-f6\b/, / letzte[sn]? mal | letzte unterkunft | zuletzt /], [/^⇢unt-f3\b/, / (?:pennt|schlaft|schlafen|wohnt|ubernachtet) /, /^⇢(?:plan|nb|pers)-/], [/^⇢fg-f9\b/, / plat/, /^⇢unt-/], [/^⇢fg-f1\b/, / abgeholt /, /^⇢mat-/], [/^⇢fz-f6\b/, / (?:mit was|womit|was) fahrt /, /^⇢fg-/], [/^⇢mat-f4\b/, / (?:sachen|zeug|material|kleidung) /, /^⇢koo-/], [/^⇢mat-f6\b/, / (?:letztes mal|gebraucht|verbraucht) /, /^⇢mat-f9/], [/^⇢mat-f3\b/, / wo fehlt /, /^⇢mat-/], [/^⇢mat-f13\b/, / wird .*abgeholt /, /^⇢mat-/], [/^⇢pro-f1\b/, / (?:nehmen|annehmen|stemmen|gestemmt|schaffen) /, /^⇢pro-/]];
 const regelBleibt = (r, vor, f) => BLEIBT.some(([regel, wort, statt]) => regel.test(r) && wort.test(f) && (!statt || statt.test(vor)));
 /** Ab diesem Wert geht das Thema vor den alten Regeln : zwei Ideen und jedes Wort erklärt. */
 const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist genauer als das Thema ; das Thema geht vor der losen Suche
