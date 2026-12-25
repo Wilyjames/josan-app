@@ -195,9 +195,12 @@ function kundenName(w) {
   if (t.length < 3 || /^(?:neue?[rn]?|anlegen|an)$/iu.test(t) || t.split(/\s+/u).length > 7) return ""; return t === t.toLowerCase() ? t.split(" ").map((x) => (x === "gmbh" ? "GmbH" : x === "ag" || x === "kg" ? x.toUpperCase() : gross(x))).join(" ") : t;
 }
 
+/** S2 25.12 : diese Aufträge stehen schon so da, wie ihre Karte sie liest (Zeitkonto, Bearbeitungsstand, DATEV-Datei, Stand des Nachweises, Dossier, Variante) ; die Tafel machte einen anderen daraus. */
+const SCHON_KLAR = /(?:zeit|stunden)konto(?!\p{L})|bearbeitungsstand|^(?:bitte\s+)?erstell\p{L}*\s+die\s+datev-datei|\sauf\s+(?:den\s+stand\s+)?in\s+korrektur(?!\p{L})|^(?:bitte\s+)?(?:verschieb|leg|schließ|übernimm)\p{L}*\s+das\s+dossier|^(?:bitte\s+)?(?:nimm|lehn)\p{L}*\s+die\s+variante/iu;
 /** Der Satz, den die Karte versteht ; null, wenn keiner dieser Aufträge gemeint ist oder der Satz schon so dasteht. */
 export function geldSatz(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, q = txt(roh); if (drole && ["chefin", "master", "lnb", "statistiker", "verwaltung", "lohn"].includes(drole) && q.length < 200 && STEUERFRAGE(q)) return { id: "re_steuer", f: { kopf: "Der Grund steht in der App nicht: Die Steuer setzt Lexoffice auf die Rechnung.", frage: "Häufig ist es dieser: Bei Bauleistungen an eine andere Baufirma zahlt der Kunde die Umsatzsteuer selbst (§ 13b UStG). Dann steht sie nicht auf der Rechnung. Ob das hier gilt, weiß die Buchhaltung.", chips: [{ text: "Rechnungen zeigen", frage: "Welche Rechnungen sind offen?" }] } };
+  if (SCHON_KLAR.test(q)) return null;
   if (!drole || drole === "mitarbeiter" || !q || q.length > 260 || q.startsWith("⇢") || (FRAGE.test(q) && !DOCH.test(q))) return null;
   if (!/(?:frag|frog|klär)\p{L}*[^:]*(?:leistungsnachweis|(?:^|\s)lns?(?=\s))/iu.test(q) && (/^(?:leg|gib|mach|weise?)\p{L}*\s.*aufgaben?\s.*:|^(?:schreib|sag|frag|schick)\p{L}*\s+(?!(?:den|einen?|eine|an|en|in\s+den)\s)[^:]{0,60}(?:nachricht|abteilung|leitung|buchhaltung|verwaltung|büro)[^:]{0,40}:/iu.test(q))) return null;
   const w = werte(q.replace(/^(?:kannst|könntest|würdest)\s+du\s+(?:bitte\s+)?/iu, ""), { welt, jetzt, kontext }); if (w.wer) return null;
