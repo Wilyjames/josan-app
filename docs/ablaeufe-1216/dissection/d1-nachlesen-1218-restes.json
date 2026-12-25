@@ -1,0 +1,326 @@
+{
+ "_titel": "LECTURE COMPLÉMENTAIRE DE D1 — LOTS-RESTES (25.12) : les fichiers nés ou grandis dans la nuit du 24 au 25.12, hors paie.",
+ "_regel": "Forme commune (d1-nachlesen.mjs). Un fichier déjà au registre : sa dernière tranche porte le changement relu (diff entier depuis la version inscrite).",
+ "fichiers": {
+  "src/modules/abwesenheit/aenderungSpur.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     13,
+     14,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : datumBeantwortet : une ligne de Verlauf de plus (urlaub_datum_beantwortet), la réponse de la personne aux jours proposés."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/MaDatumVorschlag.jsx": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Neuf, lu en entier le 25.12 : « Neue Tage » chez la personne : « Ja, passt » / « Nein, passt nicht » par abwesenheitAenderungTor.datumAntworten ; éteint en lecture seule ; l'échec est dit ; après la réponse, une phrase."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/datumVorschlag.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Neuf, lu en entier le 25.12 : les jours proposés pour un Urlaub : une Rückfrage qui porte datumVorschlag, la réponse remet « eingereicht » ; après un « Ja » le bureau juge les nouveaux jours et sa décision les écrit ; seulement Urlaub, jamais des jours passés ; pur."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ohneSchirm1224.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     138,
+     142,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : Gespräch et Sonstiges suivent la règle de l'écran (antragEntscheidetWirklich) ; inscrire une absence demande aussi le droit « antraege » que le serveur exige ; la proposition de jours passe à la porte ; le mois fermé ne se demande que pour krank et urlaub."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/regeln.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     56,
+     57,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : Kurzarbeit et Schlechtwetter comptent comme non payés par la firme ; ausfallMotiv rend leur nom, sinon null ; pur."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/repository.js": {
+   "lignes": 503,
+   "tranches": [
+    [
+     486,
+     503,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : datumAntworten : seulement sa propre ligne et une proposition ouverte, retour en « eingereicht », Verlauf et cloche à qui décide ; la liste et la décision voient les jours acceptés."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/wirkung.js": {
+   "lignes": 363,
+   "tranches": [
+    [
+     362,
+     363,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les phrases intermédiaires d'un congé accordé se taisent pendant « Genehmigen und Ersatz übernehmen » (leiseMerken) ; l'avertissement « Urlaubskonto neu angelegt » reste."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/PlanGeoeffnetZeile.jsx": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Neuf, lu en entier le 25.12 : un mot par personne à côté de « Plan gesendet » : la RPC ma_plan_geoeffnet_lesen est lue toutes les deux minutes ; clé éteinte ou lecture tombée : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/logic.js": {
+   "lignes": 585,
+   "tranches": [
+    [
+     582,
+     585,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : wochenBilanz ne compte plus « bestätigt » une personne malade ou en congé accordé, lu dans les Anträge ; elle reste dans le total ; une Schicht faite n'est pas touchée ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/planGeoeffnetWort1224.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 25.12 : « noch nicht geöffnet », « seit dem Senden nicht geöffnet » ou « zuletzt geöffnet » ; rien n'est affirmé sans lecture ni pour un envoi plus ancien que la donnée ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/repository.js": {
+   "lignes": 1186,
+   "tranches": [
+    [
+     1177,
+     1186,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : erinnerungZurueck : le rappel repris sort du compteur des rappels (seulement l'heure de ce geste) avec sa ligne de Verlauf ; bestaetigungTueren1224 donne les portes nues à rueckweg1224.js."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/rueckweg1224.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Neuf, lu en entier le 25.12 : les retours : reprendre une semaine, un retour WhatsApp ou un cas clos ; motif obligatoire, l'image d'avant se remet seulement si rien n'a changé depuis ; Verlauf à chaque fois ; les cloches « bitte bestätigen » s'éteignent ; même file et même droit que la Bestätigung."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zurueckGlocke.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     94,
+     100,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : offeneEinsaetze : les Schichten nommées encore au plan de cette personne, et sa fiche ; un homonyme ne désigne personne ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppeSpeicher.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     46,
+     48,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : gruppeKontext rend qui est le compte dans la Gruppe, tel que DispoTeamKopf l'a posé ; null avant ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/ausfallOrtSchreiben.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 25.12 : « War vor Ort? » : la réponse par personne est posée sur le jour du plan (markeSetzen), les autres restent ; ortVerlauf rend la ligne de Verlauf avant et après ; l'écriture est celle du plan, chez l'appelant."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     45,
+     45,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : besterPlanRechnen prend les semaines de la coque quand le dépôt commun n'a pas pu être relu ; standMitWoche fait lire le plan depuis « Start » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/AusfallVorOrt.jsx": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Neuf, lu en entier le 25.12 : sous le statut d'un Ausfall payé, une ligne par personne : Nein (pas de VMA) ou Ja avec de quand à quand ; « Niemand war vor Ort » pour tous ; éteint en lecture seule ; la réponse part par onAntwort."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx": {
+   "lignes": 227,
+   "tranches": [
+    [
+     225,
+     227,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : un nom de Baustelle changé sur plusieurs jours est une seule question (konflikteGruppieren), le choix vaut pour chaque champ du groupe ; au téléphone la carte vient sous les yeux."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
+   "lignes": 848,
+   "tranches": [
+    [
+     847,
+     848,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la même personne sur deux Baustellen à la même heure devient un point à régler (zweiOrtePunkte) avec ses suites (FolgenZweiOrte) ; clé éteinte : rien."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/repository.js": {
+   "lignes": 467,
+   "tranches": [
+    [
+     455,
+     467,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : antwortWiederherstellen : une réponse retirée d'un fil de cas redevient valable, motif obligatoire, Verlauf fall_antwort_wiederhergestellt ; refusée si elle n'est plus retirée ; même file et droit « plan »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wochePruefen.js": {
+   "lignes": 226,
+   "tranches": [
+    [
+     207,
+     226,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sous zwilling:dossier_1225 les lignes viennent de dossierMachbarkeit, la même fonction que Smart et la ville ; une source non lue est nommée (quellenFehlend) ; clé éteinte : le calcul d'hier ; pur."
+    ]
+   ]
+  },
+  "src/modules/koordination/abteilungTeile1225.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Neuf, lu en entier le 25.12 : ce qui compose chaque montant de « Kosten je Abteilung », avec les mêmes sources et le même temps ; un reste d'un centime a sa ligne ; Kraftstoff par jour et Baustelle, jamais un nom ; pur."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/KostenJeAbteilung.jsx": {
+   "lignes": 118,
+   "tranches": [
+    [
+     118,
+     118,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : chaque montant et le total s'ouvrent sur leurs parties (Zahl, ZahlTeileZeile) ; Kraftstoff est l'argent payé après le Beleg quand kostenVoll est allumé ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/koordination/kostenAbteilungVoll1224.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     21,
+     27,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : Kraftstoff, Unterkunft et Schulung passent par les mêmes collecteurs que la Statistik (récurrent compris) ; imZeitraum rend les positions de la période ; pur."
+    ]
+   ]
+  },
+  "src/modules/koordination/repository.js": {
+   "lignes": 2263,
+   "tranches": [
+    [
+     2258,
+     2263,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : mitRueckweg et zurueckstellen (corps dans rueckweg1224.js) ; une tâche bloquée sonne aussi chez qui l'a donnée, et la cloche se retire quand elle repart ; la cloche « gelöscht » va à un profil, plus à un nom."
+    ]
+   ]
+  },
+  "src/modules/koordination/rueckweg1224.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Neuf, lu en entier le 25.12 : la porte de retour des tâches, objectifs, rapports, décisions et reports : liste fermée de portes, motif obligatoire, refus si quelqu'un a changé la chose ; l'histoire gagne sa ligne, les cloches du geste s'éteignent."
+    ]
+   ]
+  },
+  "src/modules/ma-design/naechsteDa1224.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Neuf, lu en entier le 25.12 : la prochaine Schicht est celle d'un jour où la personne n'est pas absente ; sans absence ou rien de lu : ce que l'écran montrait ; pur."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/stunden/Stunden.jsx": {
+   "lignes": 425,
+   "tranches": [
+    [
+     424,
+     425,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sous lohn:abwesend_sofort_1224 les heures d'un jour d'absence ne comptent plus tout de suite, sauf mois fermé, saisie Ist ou travail fait ; « auf 8 Std. aufgefüllt » au lieu de « 8-h-Minimum » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maHeute/aufgabenQuellen.js": {
+   "lignes": 210,
+   "tranches": [
+    [
+     209,
+     210,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : nochDa : une relecture tombée garde ce qui avait été lu, « Heute » ne reste plus un squelette sans réseau."
+    ]
+   ]
+  },
+  "src/modules/maHeute/components/LoesKnopf.jsx": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Neuf, lu en entier le 25.12 : le bouton d'une chose qui attend et ce qu'il a fait à la même place ; un deuxième appui pendant l'envoi est avalé ; « wartet » n'est jamais montré comme fait ; la ligne ouvre toujours l'endroit."
+    ]
+   ]
+  },
+  "src/modules/maHeute/knoepfe1224.js": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     102,
+     "Neuf, lu en entier le 25.12 : sujet d'une ligne de « Heute » → mot du bouton et geste, saut ou porte ; éteint en vue empruntée ou clé éteinte ; springen touche l'élément exact et s'arrête au premier geste de la personne ; rien n'est écrit ici."
+    ]
+   ]
+  },
+  "src/modules/maHeute/knopfTun1224.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Neuf, lu en entier le 25.12 : l'appui : les gestes de Wily pour le Mitarbeiter (lire, juger, écrire, relire), semaine par semaine pour les Schichten ; sans réseau l'ordre attend sur le téléphone ; jamais une autre Schicht que celle de la ligne, jamais un message à la place du geste."
+    ]
+   ]
+  }
+ }
+}

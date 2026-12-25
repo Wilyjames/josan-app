@@ -7,6 +7,7 @@ const SCHRITTE = [
   ["scripts/ablaeufe-1216/zeilen-nachziehen.mjs", "--schreiben"],     // relevés des Abläufe : chaque ligne citée suit le code
   ["docs/ablaeufe-1216/dissection/lohn/zusammenfuehren.mjs"],        // les lots de la paie → DL
   ["docs/ablaeufe-1216/dissection/d5bis/zusammenfuehren.mjs"],       // les lots d'autonomie → D5
+  ["docs/ablaeufe-1216/dissection/d2-zusammenfuehren.mjs"],          // les lots D2 (projets, LN, Tagesbericht) → D2
   ["docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"],               // où les anciens ids vivent encore
   ["docs/ablaeufe-1217/katalog-bauen.mjs"],                          // les 705 Abläufe
   ["docs/ablaeufe-1217/vernetzung-bauen.mjs"],                       // leurs liens

@@ -137,17 +137,22 @@
    ]
   },
   "src/modules/projekte/components/KontrolleErfassung.jsx": {
-   "lignes": 241,
+   "lignes": 242,
    "tranches": [
     [
      1,
      241,
      "Saisie « In der App ausfüllen » du Kontrollbogen (R34) : brouillon par tab (kontrolleEntwurf/entwurfWache, sessionStorage), modusWaehlen enregistre aussitôt, speichern → onSpeichern de l'hôte (kontrolleErfassungSpeichern) ; toast « Nichtkonformitäten-Register nachgeführt » ou avertissement sans droit NK ; photos de Mängel via onFoto (saveFile de l'hôte). Bewertungen, Sicherungskräfte (vorschlag depuis le personnel), Bemerkungen, Mängel avec Frist/Verantwortlich. Bogen signé = verrouillé. Événement : Mangel avec Frist enregistré → NK ; aucun niveau lu. · Relu 24.12 : « Kontrolle jetzt machen » ouvre le Bogen vide sur « In der App ausfüllen » ; rien n'est écrit avant « Speichern »."
+    ],
+    [
+     242,
+     242,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sa propre feuille de style, l'aperçu de photo exporté, une phrase quand une photo ne s'affiche pas ; mêmes écritures qu'hier."
     ]
    ]
   },
   "src/modules/projekte/components/KontrolleVorbereiten.jsx": {
-   "lignes": 580,
+   "lignes": 583,
    "tranches": [
     [
      1,
@@ -158,6 +163,11 @@
      286,
      580,
      "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Section « jetzt » : le bouton « Kontrolle beginnen » appelle le geste vorbereiten existant ; droit et freigabe inchangés."
+    ],
+    [
+     581,
+     583,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sans Bogen, la demande BogenBitte remplace l'impasse ; aucune écriture propre."
     ]
    ]
   },
@@ -1213,6 +1223,16 @@
      1,
      11,
      "Neuf, lu en entier le 24.12.2026 : un projet est fini si la fin du Zeitraum est passée et qu'aucun LN n'est daté après elle. Pur, n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/BogenBitte.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 25.12 : sans Bogen, une demande part à l'Einsatzleitung (une cloche, un identifiant par demande) et se reprend par « Rückgängig »."
     ]
    ]
   }
