@@ -1,0 +1,54 @@
+// ============================================================
+//  WILY · WIE IM BÜRO UND AUF DER BAUSTELLE GEREDET WIRD (S1, 25.12.2026, nach 82 neuen Sätzen, davon 37 daneben). PUR, nur Daten.
+//  Gleiche Form wie freieSaetze1225.js, das sie nach seinen eigenen Zeilen liest. Jede Zeile nennt eine Sache in mehreren Worten, kein ganzer Satz steht hier.
+// ============================================================
+const TAG = "heute|morgen|ubermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|woche|kw|silvester|neujahr|heiligabend|am \\d{1,2}", P = "PERSON", ORT = "ORT", KU = "KUNDE", HAUS = "HAUS";
+const PLAN = ["einsatzleiter", "chefin", "master", "teamleiter"], CHEF = ["chefin", "master"], NACHWEIS = "ln|lns|nachweise?|leistungsnachweise?|zettel|stundenzettel", SPERRE = "krank\\w*|urlaub\\w*|lohn\\w*";
+const PROBLEM = "schief|probleme?|argern?|ungewohnliches|nicht rund|quer|hakt|klemmt";
+
+export const ALLTAG_ZEILEN = [
+  // ---- Baustelle und Plan ----
+  ["plan-f47", [ORT, "lauft|gibt es|gibts|ist|passt", PROBLEM], `letztes? mal|wiederholt|abweichung\\w*|${SPERRE}|fahrt\\w*`, { nur: PLAN, satz: null, statt: [/^.*$/u, (g) => `Wie steht es um ${g}`], vor: true }],
+  ["nb-f4", ["wer", "kennt|war schon|schon mal|schon einmal", ORT], `nie|noch nicht|nummer|telefon\\w*|heute|gestern|${P}`, { nur: PLAN, statt: [/^.*$/u, (g) => `Wer hat schon einmal gearbeitet: ${g}`], vor: true }],
+  ["nb-f4", ["wer|welche", "langsten|ewig|lange", "nicht mehr|nicht", ORT], "gearbeitet haben|krank", { nur: PLAN, vor: true }],
+  ["plan-f6", ["schicht|schichten|baustellen?|posten", "nicht voll|noch platz|luckenhaft|unvollstandig besetzt|zu wenig leute|fehlen leute|nicht besetzt|noch jemand"], `${P}|auto|fahrt\\w*|bett\\w*`, { nur: PLAN, vor: true }],
+  ["plan-f6", ["wie ?viele?|wieviele?", "sakra|sipo|bup|sas|hib|sicherungsaufsicht\\w*|sicherungsposten", "brauche?n?|benotige?n?|fehlen", TAG], P, { nur: PLAN, vor: true }],
+  ["plan-f9", ["nachts|nacht|nachte|nachtschicht|nachtschichten", "hintereinander|nacheinander|am stuck|in folge"], "hotel|unterkunft", { nur: [...PLAN, "lohn"], vor: true }],
+  ["nb-f4", ["wer|welche|leute|mitarbeiter", "noch nie|nie|noch nicht", ORT, "in|auf|bei|gearbeitet"], `${NACHWEIS}|vor ort|gemeldet|bestatigt|bett|platz|material|beleg|${P}|heute|morgen`, { nur: PLAN, statt: [/^.*$/u, (g) => `Wer hat noch nie dort gearbeitet: ${g}`], vor: true }],
+  ["plan-f43", [P, "pause|ruhe|ruhezeit|erholung", "genug|reicht|lang genug|ausreichend"], "abgezogen|abzug|mittag\\w*", { nur: PLAN, statt: [/\bpause\b/iu, "Ruhezeit"], vor: true }],
+  ["plan-f32", [P, "vertritt|vertreten|vertretung|springt ein|springt|einspringen|ersetzt|ersatz"], "abteilung|buro|genehmig\\w*|such|suche|trag|eingetragen", { nur: PLAN, vor: true }],
+  ["nb-f2", [ORT, "wann", "schluss|feierabend|zu ende|fertig"], "projekt|auftrag|vertrag|rechnung|nachweis\\w*", { nur: [...PLAN, "ma"], statt: [/^.*$/u, (g) => `Wie lange geht die Schicht: ${g}`], vor: true }],
+  ["plan-f22", ["meine leute|mein team|unsere leute|alle|mannschaft|truppe", "vollzahlig|komplett|angekommen|erschienen|vor ort"], `${NACHWEIS}|material|plan|mitteilung\\w*|nachricht\\w*|info\\w*|geld|post|lohn\\w*`, { nur: ["einsatzleiter", ...CHEF], satz: "⇢plan-f22 Wer hat sich heute vor Ort gemeldet?", vor: true }],
+  ["plan-f4", ["meine leute|mein team|unsere leute|mannschaft|truppe", "vollzahlig|komplett"], `${NACHWEIS}|material|plan`, { nur: ["teamleiter"], satz: "⇢plan-f28 Ist heute alles bereit?", vor: true }],
+  ["plan-f45", ["wo|wann", "treffen|treffpunkt|treff", TAG], "wirft|kunde", { nur: ["teamleiter"], vor: true }],
+  ["mat-f1", ["material|gerate?|werkzeug", "brauche?n?|braucht|benotigt|mitnehmen|mit", "baustelle|wir|morgen|montag"], `${P}|bestell\\w*|defekt|kaputt`, { nur: ["teamleiter"], vor: true }],
+  ["plan-f16", [P, "mit wem|zusammen mit wem|wer ist bei"], "fahrt|fahrt\\w*|wohnt|auto", { nur: PLAN, vor: true }],
+  ["plan-f12", [P, "wie lange?|wie viele stunden", "gearbeitet|geschafft|da|auf der baustelle", "gestern|vorgestern|heute|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag"], "krank|abwesend|fahrt\\w*|frei", { nur: [...PLAN, "lohn"], vor: true }],
+  ["lohn-f4", [P, "zeiten|ist zeiten|stunden|uhrzeiten", "eingetragen|gemeldet|eingegeben|abgegeben|erfasst"], "wer|geandert|trag", { nur: ["teamleiter", "einsatzleiter", "lohn", ...CHEF], statt: [/^.*$/u, (g) => `Welche Ist-Zeiten fehlen noch? ${g}`], vor: true }],
+  ["frei-f5", ["schichten", "wie ?viele?|wieviele?", "kommen noch|noch ubrig|stehen noch an|noch offen|kommen da noch"], `${TAG}|${P}|ohne|unbesetzt`, { nur: ["projektmanager", ...CHEF], statt: [/^.*?\b(?:in|bei|auf|für|im)\s+(?:projekt\s+)?(.+?)(?:\s+noch)?[?.!]*$/iu, "projekt $1 schichten"], vor: true }],
+  // ---- Leistungsnachweise ----
+  ["ln-f4", ["bei wem|wo", "hangt|liegt|steckt|klemmt|steht", NACHWEIS, ORT], P, { nur: ["lnb", ...CHEF], vor: true }],
+  ["ln-f12", ["welche|was|wo", "komplett|durch|vollstandig|abgeschlossen|alles da", NACHWEIS], `fehlt|fehlen|nicht|${P}`, { nur: ["lnb", ...CHEF], vor: true }],
+  ["ln-f1", ["wer|welche|wo", "nichts|nicht|noch keine?n?", "eingereicht|abgegeben|geschickt|geliefert|hochgeladen"], "beleg\\w*|krank\\w*|attest|antrag\\w*|foto\\w*|rechnung\\w*", { nur: ["lnb"], vor: true }],
+  ["wi-f11", ["a nummern?|auftrage?|baustellen?", "keine rechnung|ohne rechnung|noch keine rechnung|nicht berechnet"], P, { nur: ["lnb", ...CHEF, "statistiker"], satz: "⇢wi-f11 Welche Baustellen haben noch keine Rechnung?", vor: true }],
+  ["wi-f10", ["rechnung|rechnungen", "alter als|langer als|seit uber|seit mehr als", "tage\\w*|wochen?|monate?\\w*"], KU, { nur: ["lnb", ...CHEF, "statistiker"], satz: "⇢wi-f14 Welche Rechnung ist am längsten offen?", vor: true }],
+  // ---- Personen und Lohn ----
+  ["pers-f19", ["wer|welche", "meisten|haufigsten|oftesten", "fehltage?|kranktage?|krankheitstage?|gefehlt|krank"], "stunden", { nur: ["verwaltung", "lohn", ...CHEF], satz: null, vor: true }],
+  ["lohn-f2", ["wann|bis wann", "abrechnung|abschluss|lohnlauf|lohne", "mache|machen|fallig|dran|fertig|raus|los"], `${P}|rechnung an`, { nur: ["lohn"], statt: [/^.*$/u, (g) => `Was blockiert den Abschluss ${(/\b(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+20\d\d)?/iu.exec(g) || ["des Monats"])[0]}?`], vor: true }],
+  ["sys-f20", ["konten|konto|zugange?|benutzer", "keine|ohne|nicht", "personalakte|akte|mitarbeiter|person"], P, { nur: ["master"], statt: [/^.*$/u, () => "Welche Konten gehören zu keiner Person?"], vor: true }],
+  // ---- Fuhrpark und Fahrten ----
+  ["fz-f6", ["welche|wer|was", "autos?|fahrzeuge?|wagen|busse", "unterwegs|im einsatz|gebraucht|weg|vergeben", TAG], "werkstatt|frei", { nur: ["fuhrpark", "fahrgemeinschaft", ...CHEF, "einsatzleiter"], vor: true }],
+  ["fz-f10", ["service|wartung|inspektion|olwechsel|kundendienst", "wann|bald|fallig|nachste\\w*|welche\\w*|ansteht|steht an"], "gebucht|eintragen|trag", { nur: ["fuhrpark", ...CHEF], vor: true }],
+  ["fz-f4", [P, "darf|kann", "fahren", "bus|auto|wagen|transporter|sprinter|kombi"], "mitfahren|wer|morgen|heute|montag", { nur: ["fuhrpark", ...CHEF, "einsatzleiter", "fahrgemeinschaft"], statt: [/^.*$/u, (g) => `Hat er einen gültigen Führerschein? ${g.replace(/\b(?:den|einen|das|mit dem)?\s*(?:bus|auto|wagen|transporter|sprinter|kombi)\b(?!\s*\d)/iu, "")}`], vor: true }],
+  ["fg-f10", ["wann|wer", "erste|erster|als erster|fruhesten", "los|losfahren|abfahrt|aufbrechen|raus"], ORT, { nur: ["fahrgemeinschaft", "einsatzleiter", ...CHEF, "teamleiter"], vor: true }],
+  // ---- Unterkunft, Material, Kraftstoff ----
+  ["unt-f2", ["wo|haben wir|gibt es|welche\\w*", "leute|personen|mann|zwei|drei|vier", "unter|unterbringen|schlafplatz|schlafplatze|platz|betten?"], `${P}|auto|fahrt\\w*|wohnt|schlaft`, { nur: ["unterkunft", ...CHEF], statt: [/^.*$/u, (g) => `Welche Häuser sind frei? ${(/\b(?:heute|morgen|(?:diese|nächste)[nr]?\s+(?:woche|monat)|am\s+\S+)\b/iu.exec(g) || [""])[0]}`], vor: true }],
+  ["mat-f2", ["wer|was", "seit wochen|seit langem|ewig|schon lange|lange", "nicht zuruck\\w*|zuruckgegeben|zuruckgebracht|zuruck"], P, { nur: ["material", ...CHEF], satz: "⇢mat-f14 Welches Material ist am längsten draußen?", vor: true }],
+  ["fuel-f5", ["belege?|quittung\\w*|tankbelege?", "passt nicht|passen nicht|stimmt nicht|stimmen nicht|falsch|weicht ab|abweichung", "betrag|summe|geld|liter|preis"], P, { nur: ["kraftstoff", ...CHEF], satz: "⇢fuel-f5 Was ist beim Kraftstoff auffällig?", vor: true }],
+  // ---- Qualität, Projekte, Zahlen ----
+  ["qm-f1", ["was|welche", "seit \\w+", "nicht erledigt|unerledigt|nicht zu|noch offen|nicht geschlossen|nicht abgeschlossen"], `${P}|rechnung\\w*|nachweis\\w*`, { nur: ["qm"], satz: "⇢qm-f1 Welche Abweichungen sind offen, die ältesten zuerst?", vor: true }],
+  ["pro-f11", ["projekt|projekte|auftrag|auftrage", "sorgen|brenzlig|kritisch|gefahrdet|kippt|problem|probleme|schlecht"], P, { nur: ["projektmanager", ...CHEF], satz: "⇢pro-f11 Wie laufen unsere Projekte?", vor: true }],
+  ["wi-f6", ["welche baustelle|welche baustellen", "meisten stunden|am meisten stunden|meiste zeit|stunden am meisten", "\\w+"], `lohn|${P}`, { nur: ["statistiker", ...CHEF], satz: "⇢plan-f40 Wie viele Stunden je Baustelle", vor: true }],
+  // ---- Mitarbeiter ----
+  ["frei-f5", ["arbeit|auftrage", "genug|ausreichend", "jahr|januar|februar|marz|quartal|fruhjahr"], P, { nur: CHEF, satz: null, statt: [/^.*$/u, () => "Welche Projekte laufen im neuen Jahr?"], vor: true }],
+];

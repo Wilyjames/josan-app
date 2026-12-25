@@ -5,7 +5,7 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -54,7 +54,7 @@ const ZEILEN = [
   ["koo-f7", ["neue[n]? daten|daten von heute|zahlen von heute", "schon drin|da|drin|geladen|angekommen"], "krank\\w*|rechnung\\w*", { satz: "⇢koo-f7 datenstand", vor: true }],
   ["wi-f36", ["zahlungsdauer|zahldauer|zahlungsziel", "mittelwert|durchschnitt\\w*|schnitt|mittlere|wie lang|wie hoch"], "lohn|miete", { satz: "⇢wi-f36 Zahlungsdauer je Kunde", nur: ["chefin", "master", "statistiker"], vor: true }],
   ["plan-f1", ["mitarbeiter|leute|personen", "tatsachlich|wirklich|echt", "anwesend|da|gekommen|gearbeitet"], `${PERSON}|stunden`, { nur: ["statistiker", "chefin", "master"], statt: [/^.*$/u, (g) => `Wie viele Mitarbeiter haben ${(/\b(?:heute|gestern|vorgestern|(?:diese|letzte)[nr]?\s+(?:woche|monat)|(?:im|am)\s+\S+(?:\s+20\d\d)?)\b/iu.exec(g) || ["gestern"])[0]} gearbeitet?`], vor: true }],
-  ["lohn-f3", ["krankheit|krank|krankgeschrieben|arbeitsunfahig", "sechs wochen|6 wochen|42 tage\\w*|42 kalendertage\\w*", "uber|mehr als|langer"], PERSON, { satz: "⇢koo-f7 lohnfortzahlung", vor: true }],
+  ["lohn-f3", ["krankheit|krank|krankgeschrieben|arbeitsunfahig", "sechs wochen|6 wochen|42 tage\\w*|42 kalendertage\\w*", "uber|mehr als|langer"], PERSON, { satz: "⇢pers-f32 Wer ist länger als sechs Wochen krank?", nur: ["lohn", "chefin", "master", "verwaltung"], vor: true }],
   ["pro-f14", ["posten|positionen?", "lv|leistungsverzeichnis\\w*", "unbenutzt\\w*|ungenutzt\\w*|nicht benutzt|nicht verwendet|nie benutzt"], "", { satz: "⇢koo-f7 leistungsverzeichnis", vor: true }],
   ["ln-f12", ["abrechnen|abrechenbar|abrechnungsreif|rechnungsreif|fakturieren|abgerechnet werden", "was|welche|kann|konnen"], `wie|fahrt\\w*|spesen|tank\\w*|lohn|ln|leistungsnachweise?|${ORT}|${PERSON}`, { satz: "⇢ln-f12 Welche Wochen sind bereit für die Rechnung", nur: ["chefin", "master", "lnb"], vor: true }],
   ["ln-f9", ["unterschrift|unterschreiben|unterschrieben|signatur", "wart\\w*|fehlt|fehlen|ausstehend|aussteht|stehen aus", "auf wen|wessen|wer|von wem"], `${PERSON}|schnitt|vertrag`, { statt: [/^.*$/u, (g) => `Welche Leistungsnachweise warten auf die Unterschrift ${(/\bA-?\s?\d{3,5}\b/iu.exec(g) || [""])[0]}`.trim()], nur: ["lnb", "chefin", "master"], vor: true }],
@@ -84,7 +84,7 @@ const ZEILEN = [
   ["plan-f1", ["kommt|jemand|einer", "allein|alleine|mit raus", `${TAG}|silvester|neujahr|heiligabend`], "wohn|zimmer|auto"],
   ["plan-f1", ["wie ?viele?|wieviele?", "leute|mann|personen", TAG, "baustelle|baustellen|draussen"], `brauchen|fehlen|frei|${ORT}`],
   ["frei-f1", ["wann|uhrzeit", "angefangen|begonnen|anfang", "aufgehort|ende|schluss|feierabend|fertig"], `projekt|${PERSON}`, { frage: true }],
-  ["nb-f2", ["wann|um wie ?viel uhr", "los|losgehts|losgeht", `${TAG}`], "projekt|baustelle"],
+  ["nb-f2", ["wann|um wie ?viel uhr", "los|losgehts|losgeht", `${TAG}`], "projekt|baustelle|erste[rn]?"],
   ["plan-f10", [PERSON, "schicht|einsatz", "geandert|anders|verandert|verschoben", "wer|wann"], "", { frage: true }],
   ["plan-f31", ["brennt|brennts|brenzlig", `${TAG}|einsatz|plan|baustellen?`], "lampe|licht|feuer"],
   ["plan-f8", ["fahrern?", "urlaub|krank|abwesend"], "antrag|antrage|welcher|fehlt"],
@@ -226,6 +226,7 @@ const ZEILEN = [
   ["mat-f9", ["ersatz|ersatzgerat", GERAET], `${AUTO}|bestell`, { nur: ["material"], frage: true, vor: true, dazu: "#ersatz" }],
   ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "", { nur: TANKEN, vor: true, dazu: "#doppelt" }],
   ["fuel-f20", ["summe|zusammen|insgesamt|gesamt", "diesel|sprit|kraftstoff|benzin|getankt|tanken|tankkosten", AUTOWORT], "liter|verbrauch", { nur: TANKEN, vor: true }],
+  ...ALLTAG_ZEILEN,
 ].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
