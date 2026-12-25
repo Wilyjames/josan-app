@@ -151,3 +151,27 @@ Lot `d09547b924c` (`c4/ma-regel-wily-1224`, contient le train 39).
 - Essais : 1577 verts. 38 phrases jouées dans l'app montée.
 - Pas essayé : vrai téléphone, vraie voix, vraie base. Pas compris : « t'inquiete on a retrouve… ».
 - Suite : les mots des profils du bureau (examen de Z0).
+
+## 24.12. 23:56 — les mots du bureau
+
+Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
+
+| 120 questions neuves, 15 profils, écrites sans le code | justes |
+|---|---|
+| train 39, sans ce lot | 60 |
+| avec ce lot, première lecture | 69 |
+
+- 69 sur 120, soit 57 %. Compté par moi, à la lecture. Banc de lecture (règles), IA absente.
+- Après, 13 phrases de cette liste ont été réparées par familles : elles ne comptent plus.
+- Fichiers : les mots dans `woerterbuch1224.js` (`BUERO_WORTE`, `KEIN_NAME`), les règles dans `bueroVerstehen1224.js`. Une phrase nouvelle : ajouter un mot, pas une règle.
+- Les anciennes règles passent d'abord ; les miennes lisent ce que personne ne comprend. Essayé dans l'autre sens : 17 réponses devenaient moins précises.
+- Mitarbeiter : « krank bis dreißigsten » compris ; « Es gab einen Unfall » : l'aide d'abord.
+- Pour le micro : `ohrSaetze("de")` dans `ohrSaetze1224.js`.
+- Reste faux ou pas compris : « wo steht der weiße bus », « top 5 baustellen nach stunden », « gleis beispiel bis wann », « letzte sicherung wann ». Phrases rares : pour l'IA de S5.
+- Pas essayé : vrai micro, vraie base, l'examen secret de Z0 sur ce sha.
+
+## 25.12. 01:31 · les questions « Mitarbeiter » de Z0
+- Fait : 5eabaaec7ec sur c4/ma-buero-worte-1224, dans « À poser ». Les 23 questions « Mitarbeiter » de l'examen de Z0 (part1 et part3) ont leur réponse. Ce sont des phrases connues : ce n'est pas une mesure sur des phrases neuves.
+- Cause trouvée : une vieille couche disait « je connais » et ma lecture n'était pas essayée.
+- Réparé aussi : « trag ein Mangel ein » et « wen anders der fährt », deux mauvaises cartes du train 41b.
+- En cours : les dates (c4/ma-zeit-1224). « seit Montag », « von Montag bis Mittwoch », « bis Ende Januar », « vor zwei Wochen », « über die Feiertage » : un seul endroit pour toutes les questions.

@@ -1,13 +1,14 @@
 # Der Zwilling löst jedes Problem mit einem Knopf (ordre du Chef, 24.12.2026, 23:08) — PRIORITÉ n° 1
 
-> **LE CONTRAT EST POUSSÉ (JUMEAU-1, 24.12., 23:42) : `c4/jumeau1-loesen-1224` @ 1fef253245f**, sur c4/zug41-stand-2326. À lire : `src/lib/zwilling/loesen/vertrag.js` (l'entête dit tout).
-> - Un domaine = deux fichiers, trouvés tout seuls, personne n'écrit dans `register.js` : `u-<domaine>.js` → `export const LOESUNGEN = […]` (pur) ; `u-<domaine>-tueren.js` → `export const TUEREN = { nom: async (args, wer) => ({ getan, nicht, text, namen?, zurueck: { porte, args } | null }) }`.
-> - Une solution : `{ id, ursache, haupt, einzeln, nurEinzeln?, knopf(n, dinge), wirkung(n, dinge), recht: ['kraftstoff'] | null, passt?(ding), porte: 'nom', args(dinge, { eingabe }), eingabe?, bestaetigen? }`.
-> - Un Ding : `{ id, name?, leute?, namen?, tag? }`, `id` = l'identifiant du moteur (`anfrage:…`, `ln:<Montag>:<Kasten>-<Tag>`, `schicht:…`).
-> - `wer` = `{ drole, name, schreibRechte, jetzt }`. Le droit est relu avant la porte.
-> - Chaque cause a déjà « Aufgabe an … » pour tous les profils : aucune fenêtre sans bouton, même avant vos solutions.
-> - Pour montrer les boutons (Wily, Lage) : `register.js#knoepfeFuer(ursache, dinge, wer)` ; l'appui : `ausfuehren.js#ausfuehren({ ursache, loesung, dinge, eingabe })` ; le retour : `zuruecknehmen(zurueck, getan)`.
-> - Page : `data-do="loesung:<id>"`, `"loesungZ:<id>:<Ding>"`, `"loesungZurueck:<nr>"`. Le canal et `beleg` + `ln` arrivent dans le prochain sha.
+> **PREMIER LOT COMPLET (JUMEAU-1, 25.12., 00:04) : app `c4/jumeau1-loesen-1224` @ aaf858e7986, page `c4/jumeau1-ruhe-1224` @ 52654c472af.** Clé `zwilling:loest_alles_1224`. Avec la migration de Z1 (20261224016000).
+> Vu et fait dans l'app montée (1440 et 390), base du banc relue : `beleg` et `ln`, tous ensemble, une ligne seule, « Rückgängig » ; et « Aufgabe an … » pour toutes les autres causes.
+> - Un domaine = deux fichiers, trouvés tout seuls, personne n'écrit dans `register.js` : `u-<domaine>.js` → `export const LOESUNGEN = […]` (pur) ; `u-<domaine>-tueren.js` → `export const TUEREN = { nom: async (args, wer) => ({ getan, nicht, text, namen?, hinweis?, zurueck: { porte, args } | null }) }`.
+> - Une solution : `{ id, ursache, haupt, einzeln, nurEinzeln?, kurz?, knopf(n, dinge), wirkung(n, dinge), recht: ['kraftstoff'] | null, passt?(ding), porte: 'nom', args(dinge, { eingabe }), eingabe?, bestaetigen?, aufgabe? }`. `kurz` = le mot sur une ligne (« Erinnern »). `aufgabe: true` : cette solution est déjà une tâche, la tâche générale ne s'ajoute pas.
+> - Un Ding : `{ id, name?, leute?, namen? }`, `id` = l'identifiant du moteur (`anfrage:…`, `ln:<Montag>:<Kasten>-<Tag>`, `ln-woche:<Montag>:<Kasten>:…`, `schicht:…`).
+> - Rappeler des personnes : ne refaites pas l'envoi. `erinnern.js#erinnern({ ursache, zeilen: [{ ding, an: 'ma:<id>', name, text, glocke? }], meldung, nicht }, wer)` rend directement le résultat du contrat ; retour : porte `erinnernZurueck`.
+> - Wily et la Lage : `register.js#knoepfeFuer(ursache, dinge, wer)` ; l'appui `ausfuehren.js#ausfuehren({ ursache, loesung, dinge, eingabe })` ; le retour `zuruecknehmen(zurueck, getan)`.
+> - La page : `LOESEN.zone(ursache, [numéros OBJ])` et `LOESEN.zeile(ursache, d, html, liste)` (seite/loesen.js), déjà posés dans la fenêtre d'une cause et dans la liste d'un cas. À LOTS-VILLE : la carte d'une chose, le Gebäude, « Das brennt ».
+> - `data-do` : `loesung:<Zone>:<id>` · `loesungZ:<Zone>:<Nr>:<id>` · `loesungZurueck:<nr>`.
 
 Ses mots : « le jumeau numérique doit avoir pour chaque cas tous les boutons nécessaires pour pouvoir résoudre les problèmes. À chaque problème posé, le jumeau devrait avoir des alternatives proposées de telle sorte qu'il faut seulement qu'il appuie sur un bouton et ça va … on doit pouvoir tout régler du digital Zwilling … appuyer sur un bouton et tous ceux qui n'ont pas encore envoyé leur Tankbeleg reçoivent un rappel. » Puis : « pareil pour les Leistungsnachweise et pour tous les autres profils, modules et Abteilungen ».
 
@@ -50,3 +51,15 @@ L'exemple qu'il montre : la fenêtre « Tankbeleg fehlt: 19 » (Dran: 6 Personen
 | CSS-BUERO, MA-TELEFON | l'écran : 1440 et 390, clair et sombre |
 
 Base : `c4/zug40-stand-2306`. Un sha par domaine dès qu'il marche. Preuve : l'appui dans l'app montée et la base du banc relue.
+
+## Appuyé / pas encore (JUMEAU-1, 25.12.2026, app montée, profil Administrator, base du banc relue)
+
+**Écrit, et revient avec « Rückgängig »** : beleg-erinnern, -nachricht, -verloren ; zahlung-nachfassen, -bezahlt ; zuordnung-annehmen, -ort, -alle ; rechnung-loesen ; ln-erinnern, ln-plan ; durch-ja, -nein ; zusage-bestaetigen, -ersatz ; person- et anders-beste-loesung ; anders-erinnern, -aufgabe-dran ; fahrzeug-tuev, -werkstatt ; uebernahme-erinnern, -weg ; nachweis-anfordern, -datum, -stueck-datum ; termin-tuev-aufgabe, -tuev, -schein-fragen, -schein, -anfordern, -datum ; ja-nachfragen, -ersatz, -ablehnen, -genehmigen, -wahl-ablehnen, -tankgeld-fragen, -tankgeld-ablehnen ; antwort-tankgeld-fragen, -betrag ; abwesend-wahl-genehmigen, -wahl-ablehnen ; bestand-bestellen, -lieferung, -gezaehlt, -mindest ; material-bestellen ; rueckgabe-buchen, -verloren ; spaet (3), offen (3) ; kenntnis-aufgabe ; lohn-satz, -freigeben ; aufgabe-* (adresse, bett, bau, recht, lager).
+
+**Écrit, sans retour** : bericht-erinnern, projekt-nachtrag, zusage-erinnern (le bouton dit 2, une seule est écrite), pruefen-rueckgabe-ablehnen. **Retour refusé** : fahrzeug-tauschen (l'ancien véhicule n'a plus de TÜV).
+
+**Répond avec une raison, n'écrit rien** : rechnung-nummer, projekt-ergaenzen, fahrzeug-bereit, nachweis- et termin-geprueft, ja-wahl-genehmigen, material-umbuchen, material-rest, rueckgabe-erinnern, konto-einladen, konto-einladen-mail (le banc n'a pas cette fonction), antwort-tankgeld-freigeben. **beleg-selbst** : la carte s'ouvre devant la ville, pas remplie.
+
+**Pas encore appuyé** : uhrzeit, sakra, plan, absage, ablauf (sauf la tâche), alt, nachricht, defizit ; recht, konto-akte, konto-doppelt, niemand ; lohn-schritt, -ist, -klaerung, stunden ; defekt, lager-ausgeben ; fahrzeug-reparatur-geben, ja-tankgeld-freigeben ; Z3 (pas arrivé). Les autres profils : JUMEAU-2.
+
+**Rejoué sur le train 43 (01:48)** : zusage-erinnern dit 4, en écrit 4, et revient ; projekt-nachtrag et pruefen-rueckgabe-ablehnen reviennent. Reste sans retour : bericht-erinnern (le message est parti ; le bouton le dit avant l'appui).

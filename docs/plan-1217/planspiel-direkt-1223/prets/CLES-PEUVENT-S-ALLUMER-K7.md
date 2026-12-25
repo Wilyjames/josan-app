@@ -51,9 +51,27 @@ App montée sur le train 38 et mon lot, données inventées, 390 et 1440, clé a
 | Clé | Constat | Images |
 |---|---|---|
 | `material:papierkorb_1224` (allumée au train 37) | **Marche.** Un article supprimé part avec son mouvement, puis revient avec lui (lu dans la base du banc). « Material-Dashboard zurücksetzen » (Geschäftsführung) : 3 mouvements et 1 Rückgabe partent, puis reviennent | `material_papierkorb-frage`, `-artikel`, `-journal` |
-| `lohn:azk_abbau_monatsende_1224` (allumée au train 37) | **Le réglage marche** : « erst am Monatsende » se choisit, s'enregistre et se relit. Pas joué ici : l'effet sur la proposition d'un mois et l'edge `lohnkosten-rechnen` | `azk_abbau` |
+| `lohn:azk_abbau_monatsende_1224` (allumée au train 37) | **Le réglage marche** : « erst am Monatsende » se choisit, s'enregistre et se relit. L'effet sur un mois entier est joué (§ 1 sexies). Pas joué : l'edge `lohnkosten-rechnen` | `azk_abbau` |
 | `josan:stimme_haus_1224` | éteinte, FONCTIONS-2 la corrige encore pour le Mitarbeiter : pas jouée | |
 | `josan:wily_startseite_1224`, `josan:wily_plattform_1224`, `josan:wily_lernt_1224` | code absent de `c4/zug38-stand-2215` : rien à jouer encore | |
+
+## 1 quinquies. La ligne « n Sachen gelernt » à la première ouverture de la ville
+
+Lot : `c4/k7-stadt-gelernt-1224` @ 12030732f10 (base c4/zug39-stand-2258). Sans migration, App.jsx non touché, pas de nouvelle clé (`zwilling:ein_gedaechtnis_1224`). Joué avec la page de la ville de ff81f91e206, à 390 et 1440 : le nombre lu en retard exprès, la ligne manque 3 fois sur 3 sans le lot et elle est là 4 fois sur 4 avec. Tant que la page de la ville du train ne contient pas cette ligne, rien ne se voit. Images : `gedaechtnis-stadt-erste-oeffnung-on`.
+
+## 1 sexies. L'AZK-Abbau sur un mois entier (25.12., 00:25)
+
+Joué dans l'app montée, compte Lohn, une personne inventée : décembre 184 h (16 h au compte), janvier 88 h sur 168 h, 15 €/h. L'heure de l'app est avancée. Chiffres calculés à la main, tous retrouvés à l'écran.
+
+| Moment, réglage | Proposition | Compte | Brutto |
+|---|---|---|---|
+| 15.01., « erst am Monatsende » (1440 et 390) | aucune, « Der Monat läuft noch. Der Vorschlag kommt am Monatsende. » | 16 h → 16 h | 1.320 € (80 h) |
+| 31.01., 23:59, même réglage | aucune | 16 h → 16 h | 1.440 € (88 h) |
+| 01.02., 00:00, même réglage | 16 h, + 240 € | 16 h → 0 h | 1.680 € |
+| 15.01., « sofort », sans réglage, ou clé éteinte | 16 h, + 240 € | 16 h → 0 h | 1.560 € |
+| 10.02., « kein Vorschlag » | aucune, « wird von Hand gewählt » | 16 h → 16 h | 1.440 € |
+
+**La clé fait ce que dit sa fiche.** Sans réglage du Lohnmanager, elle ne change rien. Le choix à la main n'est pas joué à l'écran ; son calcul est tenu par l'essai. L'edge `lohnkosten-rechnen` n'est pas joué. Images : `azk_monat-15-januar`, `azk_monat-1-februar`.
 
 ## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
 

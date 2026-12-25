@@ -34,6 +34,13 @@
 | A6 | congés pris en trop : le dire, geste par personne |
 | K7 | listes en retard (k436, c15, smart-ki, abläufe) |
 
+## 25.12., 00:15 — état et base (COORD)
+- **Production : train 40** (23:58). **Train 41** (`zug41-1224`, 090c58e5476) : construction en cours, puis production ; dedans : noms + couleurs des bâtiments, contrat « lösen » de bout en bout, l'IA d'abord.
+- **Base neuve : `c4/zug42-stand-0010`** (= 41 + CSS-BUERO, SMART-1, K7, Z1). Ce que le 42 attend en premier : LOTS-VILLE, la page avec les boutons de JUMEAU-1 (52654c472af).
+- **Numéros de questions** : wi-f18 n'existe plus ; Kosten/Umsatz/Gewinn = wi-f34, « Woraus besteht die Zahl? » = wi-f21. Avant de donner un sha : `fragen/__tests__/alle.test.js` voit les doubles.
+- **Migrations posées test + production** : 015400, 015600, 015800, 016000, 016100. **Prochain libre : 20261224016300** (016200 = SMART-3).
+- `ja`/`antwort` : Tankanfragen (`anfrage:…`) = A4 ; Vorschläge de Fahrgemeinschaft (`vorschlag:…`) = A5.
+
 ## 23:55 — état et base (COORD)
 - **Production : train 39** (« Start », Kraftstoff, Pfändung/VMA, Vertretung Büro). **Train 40** : construction en cours (`zug40b-1224`) ; la première a échoué, un Worker en appelait un autre en cercle (corrigé, essai de garde `arbeiter-ohne-datenbank-1224`).
 - **Train 41 : base `c4/zug41b-stand-2345`** (remplace `zug41-stand-2326`). Contient le contrat « lösen » (1fef253245f), Z1 rappels, FONCTIONS-1 geld, S2, A1 plan, S5 « l'IA d'abord », SMART-1/2/3, JUMEAU-1/2/3, Z2, Z3, Z4, A4, FONCTIONS-2, Z0.
@@ -136,3 +143,19 @@
 - NEUE BASIS für alle : c4/zug39-stand-2258.
 - Migrationen gestellt (Test + Produktion) : 012000, 013400, 013500, 015200, 015300. Vergeben : 015400 Z4, 015500 Z1, 015600 Z4. Nächste freie : 20261224015700.
 - Zug 40 wartet auf : A5, LOTS-VILLE (c72d1308e66 + 374dc65e7fc + Simulation), MA-TELEFON, S5 (KI), MAQUETTE Los 5, Z4 krank_sofort, A1/A4 zwei Garden.
+
+## État 00:45 (25.12., COORD)
+- **En production** : 41 (00:30). **42 en route** (test puis production, tête 2e2edff47ee). **Base de tous les lots suivants : `c4/zug43-stand-0045` @ b8b57c800be** (42 + MAQUETTE 50ccb0da06e, SMART-2 50358c38559, CSS-BUERO 57b2635921a, JUMEAU-3 e92368f23fa, FONCTIONS-2 8650d0307b9, A4 e24b60ef70e, Z1 5ad65ed47c3, S1 66fbc8e4954, S2 74fb0b3fcdc).
+- **Migration 20261224016400** posée test + production. Numéros libres : 016300, 016500.
+- **Attendus pour le 43** : page de la ville avec boutons (LOTS-VILLE), noms neufs des neuf moteurs (JUMEAU-1), start-kern (LOTS-RESTES), localStorage plein (K7).
+- **Ordre du Chef 00:34, les mots** : vocabulaire professionnel ET explicatif partout. Moteurs : Wochenziel, Machbarkeit, Auswirkungen, Planempfehlung, Ausfallsicherheit, Fristenvorschau, Mehrkosten, Erfahrungswerte, Autopilot-Freigaben. Valable pour tout mot neuf que vous écrivez.
+- Tranché : l'écoute du navigateur reste le secours des vieux téléphones ; « wie oft krank » reste limité aux profils qui ont déjà ce droit ; plan_wochen_lesen : pas de réécriture.
+- zwilling-nacht mesurée au TEST : 200, 3 pannes, 156 personnes, lesen 806 ms, scheibe 150 ms.
+
+## 25.12., 01:40 · COORD
+- EN PRODUCTION : train 42d (01:19) : fichiers de l'app servis sans limite, connexion sans texte d'erreur, plus de trait gris, micro avec mémoire pleine. `assistent-ki` 2026-12-25.1 au test et en production. Migrations 016500, 016600, 016700 posées partout (01:21).
+- EN ROUTE : 42e = l'effet cockpit entoure la page, même ombre à gauche et à droite (le Chef : « laisse le cockpit mais répare »). Ne touchez pas à `.app-bg::after`.
+- TRAIN 43 : tête `c4/zug43-stand-0045`. Partez toujours de la tête neuve. Attendu : noms des moteurs (page), MAQUETTE (réponses de Wily), JUMEAU-1 (mots après l'appui).
+- WILY SANS IA : il répond au lieu de redemander (`antwortStattFrage1225.js`), seulement si le sujet est le même, jamais pour un ordre.
+- VOIX : la voix ne quitte pas l'appareil (décision 56). `josan:ohr_server_1225` reste éteinte sans le mot du Chef ; FONCTIONS-2 améliore l'écoute sur l'appareil.
+- Le Chef dort et a dit : « rien ne doit rester sans travail, tu tranches ». Une question : prenez la solution utile et dites-moi votre choix.

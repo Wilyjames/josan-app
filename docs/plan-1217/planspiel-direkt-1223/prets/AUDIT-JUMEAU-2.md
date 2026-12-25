@@ -140,3 +140,27 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | Rückgängig, domaines plan et komm (famille B) | 45 gestes s'arrêtaient à « nach Ja » faute de retour ; trois retours échouaient toujours ; « Rückmeldung validieren » disait « validiert » sans toucher la Schicht | une porte de retour par magasin, aller-retour prouvé par geste (34 essais app, 8 essais avec les vraies fonctions du serveur) ; fait au banc : Ja, « Heute getan », Rückgängig, relu dans la base. Restent après Ja, avec leur raison : commenter, rappeler, lancer une Umfrage (déjà chez les gens), « geprüft » (quatre yeux), décider un Nachtrag (argent) | 331a350a12a (20261224014900) | **fermé côté banc**, à poser |
 | Avant le Ja : « Welcher Eintrag gemeint ist, steht nicht im Auftrag » | un ordre qui ne porte qu'un numéro demandait un Ja à l'aveugle | le titre de l'Aufgabe, du Ziel, du Bericht, le début du message, le nom de la Gruppe, le genre de l'Anforderung ; pareil sous « Heute getan » | 331a350a12a | **fermé côté banc**, à poser |
 | Nachprüfung (Z0) : « Träger ohne Recht » ne se ferme plus seul | la migration 20261224011200 a changé le corps de `n3_traeger_ohne_recht` ; l'empreinte md5 gardée dans `zwilling_traeger_wahr` (20261224006100) ne va plus | signalé à COORD pour Z0 / Z1 : renouveler l'empreinte | — | **signalé** |
+
+| Wily : « heute allein gemacht » (COORD 22:06, 1) | « 6 von 6 Teilen eingeschaltet » | corrigé (d4cfef7a9e3) : 39 étapes, 31 seul, 8 après un Ja, par sorte, « Ansehen » ouvre « Heute passiert ». `bilder-JUMEAU-2/wily-1-heute.png` |
+| Wily : « heute Nacht allein » (2) | aucune réponse | corrigé : 69 étapes, 41 personnes, l'heure, « Stoppen » par sorte et pour tout ; joué : 3 ordres arrêtés, relus dans la base du banc. `wily-3-nacht.png` |
+| Steuerung « Heute passiert (30) » (3) | le serveur rend 30 lignes | corrigé : 39 partout, la liste entière. `wily-2-ansehen.png` |
+| Wily, questions d'argent du train 41 | deux questions sous wi-f18, « Welche Zahl meinst du? » | corrigé : wi-f34 ; les 37 essais rouges sont verts |
+
+## Nuit du 25.12. : chaque problème a un bouton, et le bouton marche
+
+| Point | Vu à l'écran | Fait | sha | État |
+|---|---|---|---|---|
+| Carte d'une chose (88 sur 88) et carte d'un cas (21 sur 21) | aucun bouton qui agit, seulement « ouvrir l'écran » | les mêmes boutons que dans la fenêtre de la cause, juste sous la phrase ; un seul bouton plein. Images `karten-loesen-vorher-nachher.png`, `karten-loesen-signale-nachher.png` | page d9fc6eb757c | **fermé** au banc, à mettre en ligne |
+| Champ rempli sur la carte alors que la même zone est dans une fenêtre fermée | la page lisait les champs de la fenêtre cachée | elle lit ceux qu'on voit | page f8debe4193e | **fermé** |
+| « Uhrzeit wie bei der letzten Schicht » sans Schicht d'avant | le bouton répondait non | il n'apparaît que là où il y a une heure à reprendre | app 44ec12a313d | **fermé** |
+| « Ersatz suchen » avec une liste vide | « nichts zur Auswahl » | le bouton disparaît, le chemin suivant prend sa place | app 44ec12a313d | **fermé** |
+| « 23 Personen zur App einladen » sans e-mail dans les Akten | 23 fois non | compte seulement les personnes qui ont une adresse | app 44ec12a313d | **fermé** |
+| « Ist geprüft » sur un Nachweis déjà contrôlé ; « Ausgeben, was da ist » avec un dépôt vide | le bouton répondait non | il n'apparaît plus | app 44ec12a313d, f718b29d54a | **fermé** |
+| « Den Fuhrpark bekommt eine Aufgabe », « Die Meldung … verlassen deine Liste » | deux fautes d'allemand | corrigées | app 44ec12a313d | **fermé** |
+| Pilot et Krise en rouge dans les essais | l'écran n'a rien perdu, l'essai attendait 400 ms fixes | l'essai attend la zone | c75d840168a | **fermé** |
+| Les 15 profils recomptés (app 0e6cb811317, page ee962523bc4) | 0 fenêtre sans bouton sur 5475, 0 cas sur 102 ; 278 cartes sur 1231 | les cartes sont corrigées dans la page d9fc6eb757c, à recompter | — | **ouvert** (recompte des cartes) |
+| Unterkunft, Aufenthalt, Fahrt, Adresse | seulement « Aufgabe an … » | sept vrais boutons, chacun relu dans la base ; `wohnen-fahrt-vorher-nachher.png`, `fahrer-waehlen-nachher.png` | app ea1dc0e6014 | **fermé** |
+| « Bestätigen » sur la Meldung d'un autre profil | « Diese Meldung gehört jemand anderem » | le bouton n'apparaît que sur ses propres Meldungen | app 33b2d399adb | **fermé** |
+| « Antrag genehmigen » sur un Tausch sans l'accord du collègue | toujours non | il n'est plus dans la liste ; « ablehnen » reste | app 33b2d399adb | **fermé** |
+| Fenêtre « Zeit » : « Ob sie eine Unterkunft brauchen, ist nicht eingetragen » | une question déjà tranchée y restait | même lecture que la maison Unterkunft | app ea1dc0e6014 | **fermé** |
+| Appuis chez les 14 autres profils | six profils finis, les autres en cours | — | — | **ouvert** |

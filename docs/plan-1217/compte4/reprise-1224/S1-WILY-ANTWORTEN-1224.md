@@ -19,3 +19,17 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 
 ## La carte des écrans
 `scripts/wily-karte-1224/ernte.mjs` relève chaque écran, onglet, colonne, champ et nombre (91 écrans et onglets de l'Administration, qui voit tout). `fragen.txt` : 289 questions, une par champ ou nombre, posées par le profil qui le voit. Premier passage (22:00) : environ la moitié des 289 est juste ; les autres reçoivent une vue générale, « Meintest du … » ou « kenne ich nicht ». La liste des trous est écrite, je les comble par domaine : Fuhrpark, Lohn, Durchführung, Datencenter, Aufgaben, Projekte, Stammdaten, Rentabilität.
+
+## Nuit du 24 au 25.12. : lire par thèmes (66fbc8e4954)
+- Une phrase neuve est lue par ses idées, pas par le mot le plus proche. Ordre : phrases exactes et règles de la Verwaltung (A6), thèmes (S1), idées (MA-1).
+- Deux séries de 100 et 112 phrases neuves, écrites par S1 et lues par S1 au banc de calcul : environ 80 puis 88 sur 100 justes avant réparation. S1 connaît le code : ce chiffre est plus haut que celui d'un vrai examen. Seul le passage de Z0 compte.
+- Refus à tort : un thème permis répond à la place quand il dit la même chose (coûts des logements → coûts par mois). Lohn et personnes : jamais de détour.
+- Faux chiffres : heures d'un projet avant son début, nuit de Probeheim, Kombi 4, commandes ouvertes, fin d'un logement : un essai chacun (`zahlen-1224.test.js`).
+- Défaut trouvé : un prénom de trois lettres n'était pas reconnu, la réponse valait alors pour tout le monde. Réparé.
+- Défaut trouvé : wi-f18 donné deux fois dans le train 41 (COORD l'a réparé aussi). Un essai l'empêche maintenant.
+- À savoir par le Chef : « X, wie oft krank dieses Jahr » donne le nombre de jours aux profils qui ont déjà le droit de le lire (Verwaltung, Geschäftsführung, Administrator, Lohn). Avant, Wily ne le disait pas.
+
+## Reste
+- Rejouer les 1339 phrases connues dans l'app montée sur ce sha.
+- Dernière augmentation de salaire avec sa date : pas encore lue.
+- Ordres dits comme des questions : S2.

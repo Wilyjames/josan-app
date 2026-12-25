@@ -120,3 +120,24 @@ select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnames
 
 -- Z1 · 20261224015700 : attendu « true »
 select exists (select 1 from public.signal_namen_1223() where typ = 'krank_tag_gearbeitet') as name_da;
+
+-- Z1 · 20261224016000 : attendu trois fois « true »
+select (select count(*) = 3 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('zwilling_erinnern_1224', 'zwilling_erinnert_lesen_1224', 'zwilling_erinnern_zurueck_1224')) as portes,
+  position('zwilling_erinnert_erledigt_1224' in pg_get_functiondef('public.glocke_zurueckziehen(text[])'::regprocedure)) > 0 as sortie_reglee,
+  not has_table_privilege('authenticated', 'public.zwilling_erinnert_1224', 'select') as table_fermee;
+
+-- Z1 · 20261224015800 : attendu « 12 », puis quatre fois « true » (les deux dernières : les voies rapides du Verlauf et du Vertretungsplan restent ouvertes)
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('/* Z1 20261224015800 ' in p.prosrc) > 0) as gardent_leur_plan,
+  position('20261224015800' in pg_get_functiondef('public.tagesbericht_zu_vertreten(uuid,date,date)'::regprocedure)) > 0 as vertretung,
+  position('20261224015800' in pg_get_functiondef('public.v2_erinnerungen_zurueckgezogen(date,date)'::regprocedure)) > 0 as cloches,
+  public.netz_traeger_tage_1223(current_date - 30, current_date, now() - interval '30 days') is not null as verlauf_rapide,
+  public.tagesbericht_traeger_tage_1224(current_date, current_date + 13) is not null as plan_rapide;
+
+-- Z1 · 20261224016400 : attendu « 6 », puis « true »
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016400' in p.prosrc) > 0) as einmal,
+  has_function_privilege('authenticated', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') and not has_function_privilege('anon', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') as rechte;
+
+-- Z1 · 20261224016500, 016600, 016700 : attendu « 2 », « true », « Ersatz jetzt entscheiden »
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016500' in p.prosrc) > 0) as faecher,
+  (select position('20261224016600' in p.prosrc) > 0 from pg_proc p where p.oid = 'public.signale_v2_vor_einfuegen()'::regprocedure) as berlin,
+  (select n.name from public.signal_namen_1223() n where n.typ = 'ersatz_eilt') as name;

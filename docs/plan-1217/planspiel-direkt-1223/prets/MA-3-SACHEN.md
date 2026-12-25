@@ -354,7 +354,7 @@ Défaut trouvé en plus : « sag den Mitfahrern, dass … » envoyait l'heure du
 
 ## Les boutons du Mitarbeiter dits à Wily (24.12., branche `c4/ma3-wily-knoepfe-1224`, a59b7276a8c)
 Compte : 62 boutons et gestes de l'app du Mitarbeiter. Une carte : 14 au départ, 22 après le premier morceau, **61 maintenant**. Le 62e, « Ich kann morgen nicht arbeiten », demande d'abord « Bist du krank? », comme avant.
-Dans ces 61, neuf ouvrent le bon endroit au lieu d'écrire : signer, photographier le Leistungsnachweis, déposer un document, changer la langue, le réveil, confirmer un Aushang ou une Aufgabe. C'est la main de la personne qu'il faut.
+Dans ces 61, dix ouvrent le bon endroit au lieu d'écrire : signer, photographier le Leistungsnachweis, déposer un document, changer la langue, le réveil, confirmer un Aushang ou une Aufgabe. C'est la main de la personne qu'il faut.
 
 | Ce qu'on dit | Ce qui part après le « Ja » |
 |---|---|
@@ -369,3 +369,87 @@ Dans ces 61, neuf ouvrent le bon endroit au lieu d'écrire : signer, photographi
 
 Joué au téléphone, 360 px, monde inventé : 16 phrases, 14 « Ja » qui écrivent juste dans la base du banc. Le banc a montré deux défauts, réparés : l'heure lue deux fois arrêtait le « Ja » d'un accident ou d'une panne ; une Rückgabe déjà partie était proposée une seconde fois. Tankgeld sur une Baustelle sans adresse exacte : Wily le dit et envoie à la feuille Tank.
 Essais : 5 464 verts ; cinq fichiers rouges parce que des fichiers docs manquent dans l'arbre de travail, pareils sans ce lot.
+
+## Suite : la tête 6588d11730d (24.12., 23:50, sur c4/zug40-stand-2306)
+La ligne de `unterwegs.js` réglée dans le train 40 est vérifiée avec les 62 boutons : chacun donne sa carte ou ouvre son endroit, sauf « Ich kann morgen nicht arbeiten », qui demande d'abord « Bist du krank? ».
+
+**Pourquoi certains boutons ouvrent l'écran au lieu d'écrire**
+
+| Bouton | Pourquoi |
+|---|---|
+| Leistungsnachweis | il faut la photo du papier signé, sur la bonne Schicht |
+| PSA unterschreiben, Unterweisung | il faut la signature du doigt |
+| Dokument einreichen | il faut le fichier et la date d'expiration |
+| Wecker | c'est le réveil du téléphone ; l'app donne seulement le fichier de l'agenda |
+| Aushang gelesen, Aufgabe erledigt, PSA vollständig | faits dans le lot suivant : ils s'écrivent maintenant |
+| Sprache | l'app n'existe qu'en allemand ; Wily le dit, au lieu d'envoyer au profil |
+
+**Sans réseau (téléphone, 360 px, clé `ma:zwei_geraete_1224` en plus)**
+
+| Dit sans réseau | Pendant la coupure | Au retour |
+|---|---|---|
+| Verfügbarkeit, Problem, Telefonnummer, Reklamation | rien n'est écrit, « Kein Netz » s'affiche | tout arrive en base |
+| Nachricht an Kollege, an das Team, Unfall, Unterkunft | pareil | tout arrive |
+| Krankenschein avec photo | la photo est choisie au « Ja » et gardée | la Krankmeldung part avec son fichier |
+| Panne, Material (la lecture manque) | la phrase devient un message à la Disposition | le message arrive |
+
+**Phrases neuves** : 238 écrites à la main (dialecte, allemand cassé, corrections en cours de phrase, ordre sans verbe, 3e personne, sécurité). 201 trouvent leur carte du premier coup ; les autres reçoivent surtout une question juste ou « Meinst du … oder … ? ». Une déclaration qu'aucun geste ne reconnaît devient une carte « Nachricht an das Büro », jamais une réponse fausse.
+Joué au téléphone sur cette tête : 6 phrases, 5 justes et écrites en base ; « i kann am samstag schaffe » lisait le plan, réparé au lot suivant.
+Essais : 5 473 verts, 7 rouges. Rejoués sans ce lot : audit-schirm (5 écrans), styles.js 21 440 lignes et trois listes « kraftstoff » de ma2-sprache sont rouges pareil sur le train 40 ; « I'm done with this company » est à MA-1 ; un essai du Glossar et trois fichiers vt-lns ne trouvent pas leurs docs dans l'arbre ; regles-ecran-app-1219 n'est pas jugé : il lisait l'historique git en ligne sans finir, je l'ai arrêté.
+
+## Les phrases du Mitarbeiter, trois séries neuves (25.12., tête 9727c462887, sur c4/zug42-stand-0010)
+Quatre fautes étaient déjà en ligne :
+
+| Dit | Avant | Maintenant |
+|---|---|---|
+| Ich bin seit dem 4. Januar krank | Krankmeldung pour l'année d'après | le jour dit, jusqu'à aujourd'hui |
+| Ich habe am 5.1. von 7 bis 15 Uhr gearbeitet (jour passé) | l'année d'après, ou la Schicht d'aujourd'hui | la Schicht de ce jour |
+| Ich kann am Montag nicht kommen | « du kommst heute nicht », et les deux boutons perdaient le lundi | lundi, aussi dans les deux boutons |
+| Sakra kommt eine Stunde später | « ich komme später » : la personne se déclarait en retard | un message au bureau |
+
+Règle générale ajoutée : qui **annonce** quelque chose reçoit une carte, plus un renseignement, plus « Dann melde ich nichts ». Une question reste une question.
+Nouveau à la voix : Aushang gelesen (avec retour), Checkliste et petite Aufgabe, « Meine PSA ist vollständig » (avec retour, fonction de MA-TELEFON).
+
+**Mesure avant réparation**, sur des phrases écrites sans regarder le code :
+
+| Série | Phrases | Bonne carte | Bonne question | Ratées |
+|---|---|---|---|---|
+| 25.12., la deuxième | 72 | 46 | 12 | 14 |
+| 25.12., la quatrième | 58 | 39 | 5 | 14 |
+
+Le but de 95 sur 100 n'est donc pas encore tenu sur des phrases jamais vues. Après réparation, ces phrases passent, mais elles sont maintenant connues : seule une série neuve ou l'examen de Z0 dit le vrai chiffre.
+
+Joué au téléphone, 360 px, vraie porte du serveur au banc : Aushang, Checkliste, PSA, Krankmeldung du 22.12. au 2.1., Verfügbarkeit, heures corrigées d'hier, message, Problem : huit écritures justes. « Ich kann am Montag nicht kommen » : bonne réponse.
+Essais : 5 590 verts, 13 rouges à la grande série ; deux étaient à moi, réparés depuis. Les autres sont rouges pareil sur le train 42 sans ce lot (dix), ou cherchent un fichier docs absent de l'arbre.
+**Le train 42 ne se construit pas** : 461 fichiers dans assets/, limite 460 dans public/sw.js. Signalé à COORD à 00:39 ; ce lot n'ajoute aucun fichier.
+
+## Mots clairs et phrases restantes (25.12., tête 7fd37efae955, sur c4/zug43-stand-0045)
+| Rappel du Mitarbeiter | Avant | Maintenant |
+|---|---|---|
+| Krankenschein | AU-Bescheinigung fehlt noch | Dein Krankenschein (AU) fehlt noch ; « Bitte schick ein Foto vom Krankenschein. » |
+| Schicht | Neue Schicht zugewiesen — bitte bestätigen | Neue Schicht für dich. Schau sie dir an und sag Ja oder Nein. |
+| Tanken | Tankbeleg fehlt — bitte einreichen | Dein Tankbeleg fehlt ; combien il a reçu, et quoi envoyer |
+| Material | Material-Rückgabe fällig | Bitte gib das Material zurück ; Bring es bitte ins Lager. |
+
+Une cinquantaine de titres ; ce qui n'est pas dans la table reste mot pour mot. Seul l'affichage du Mitarbeiter change (`src/modules/notifications/klareWorte1225.js`) : en base, rien ; au bureau, rien. **Reste** : l'avis qui s'affiche sur l'écran verrouillé du téléphone garde l'ancien texte, il est écrit par le serveur (push-dispatch).
+Wily : « lädt gerade nicht » au lieu de « ist gerade nicht gelesen », « Arbeitszeit (Ist-Zeit) », « Schutzausrüstung (PSA) ».
+
+Les 14 ratées par genre : nouvelle racontée sans ordre 5, chose prise pour une personne 3, jour sans mois 3, question courte 2, auto pris pour chantier 1. Réparées.
+Mesure avant réparation, séries neuves : 49 phrases → 34 justes ; 43 phrases → 35 justes ou bonne question.
+**Examen de Z0 sur le 43, sans IA : 27 justes sur 60.** C'est le vrai chiffre. Suite en cours, les deux cartes dangereuses d'abord (la question « mon Krankenschein est arrivé ? » et « voici la photo du médecin » ouvraient une nouvelle Krankmeldung).
+
+## Examen de Z0 sur le train 43 (25.12., tête f48ac52509a)
+Les 61 phrases ratées rejouées. Lues maintenant par le sujet, puis le jour, sans regarder l'ordre des mots (`voll1224/maFrage1225.js`).
+
+| Genre | Avant | Maintenant |
+|---|---|---|
+| Question ou photo du Krankenschein | nouvelle Krankmeldung pour aujourd'hui | « Ist mein Krankenschein angekommen? », ou envoi de la photo |
+| Krank, Schein kommt morgen | malade demain | malade aujourd'hui |
+| Dates et heures en lettres | pas lues | 08.02. bis 19.02., bis 18 Uhr, morgen um 4:30 |
+| Jour demandé | aujourd'hui | le jour dit ; pour des heures, le dernier de ces jours |
+| Autre Baustelle, G25, SiPo-Ausweis | la sienne, d'autres Nachweise | « steht nicht in deinem Plan / Profil », et qui le sait |
+| Kleinwagen 8 abîmé | carte sur sa propre voiture | message au bureau |
+
+Ce que l'app ne sait pas, et Wily le dit : le salaire d'un autre, l'argent de la firme, la pointure, où se garer, pourquoi le salaire a baissé, si les vêtements sont arrivés.
+Phrases à deux demandes (« heute keiner holt mich, ich fahr mit eigene auto, sag <Kollege> … ») : Wily dit « Das sind zwei Sachen. Womit soll ich anfangen? » avec deux boutons (93ce8fdbc99). Reste : le montant d'un Feiertagszuschlag n'est pas dit.
+Ces phrases sont maintenant connues : seul le prochain examen de Z0 dit le vrai chiffre.

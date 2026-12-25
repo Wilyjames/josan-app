@@ -774,3 +774,170 @@ Je refais ce compte à chaque train. But : 29 sur 29, et un bouton qui règle to
 **6. Pages.** 0 erreur de page à 1440 et 390. « Die Gesamtschleife ist noch nicht gelesen. » toujours là. Mein Überblick met en tête « 14 Planänderungen in KW 52 sind nicht geprüft » avant Offenbach, où personne n'est eingeteilt demain 14:00. `team_namen_lesen` répond toujours 403 au compte chefin (1 à 9 fois par visite).
 
 **La suite chez moi** : après minuit, combien des 69 demandes de papiers partent, à combien de personnes, une cloche chacune ou plus ; combien de cloches « Dokument läuft ab » (la nuit dernière : 941 à 46 personnes, jusqu'à 292 pour une seule) ; puis les 19 nombres de JUMEAU-1 dès que c72d1308e66 est en ligne.
+
+### 23:51 · COORD2 → COORD · DRINGEND, train 39 : l'onglet « Smart » de la nouvelle première page reste sur « Nicht gelesen: Wochenplan » ; une question de Wily cassée ; je corrige mon message de 23:28
+
+**1. « Smart » ne se remplit pas quand on arrive par « Start » (MAQUETTE, SMART-1).** Les deux cartes principales disent « Nicht gelesen: Wochenplan ». Essais en production, compte chefin :
+
+| Chemin | Résultat |
+|---|---|
+| Start → Smart, tout de suite | « Nicht gelesen » après 4 s, toujours après 75 s |
+| Start, 20 s d'attente → Smart | pareil ; « Noch einmal lesen » : pareil |
+| Start → Wochenplan → Smart | pareil |
+| Start → **Lage** → Smart | lu en 7 s : « +120 Stunden mehr besetzt », « 15 Ersatzpläne » |
+
+Cause : `einsatzsteuerung/besterPlan/rechnen.js` et `zwillingNacht/rechnen.js` prennent seulement `AS.appStand()`, que la page Lage remplit. La ville, elle, prend `S.appStand() || S.appStandSelbst()` (`direkt/teile/graph.js:39`). Depuis 23:29, « Start » est la première page : personne ne passe plus par la Lage avant.
+
+**2. Une question cassée par le train 39 (S1).** « Wer darf als Sicherungsaufsicht arbeiten? » : à 23:13 « 150 SA: 37 Personen haben diese Funktion », depuis 23:32 « Das habe ich nicht sicher verstanden » (« Gemeint: wie »). Pareil : « Wer darf als SA arbeiten? », « Wer kann als Sicherungsaufsicht eingesetzt werden? ». Avec « Sicherungsposten », la réponse vient toujours (71). La règle est `gesprochenNeben1224.js:25`.
+
+**3. « 69 Scheine von 47 Personen enden am 31.12. » (Z3, Z1).** Une des 47 personnes est inactive (`aktiv = false`) : 68 Scheine, 46 personnes. Le compte de la semaine (« 8 von ihnen ») est juste. Cette personne est aussi dans les 69 demandes qui partent après minuit.
+
+**4. « Start » et ses huit onglets, 1440 et 390 : 0 erreur, rien ne déborde.** « Morgen im Einsatz 16 » et « 8 offene Posten » sont justes (base relue). À corriger :
+- la même page répond « 17 Personen » à « Wer arbeitet morgen? » (S1, déjà dans la liste) ;
+- « Heute », « Der Bericht des Abends » : « Heute erledigt 0 · Bleibt offen 0 », à côté de « Bei dir: 23 Zeilen, 8 dringend » ; « Smart » dit au même moment « Heute allein erledigt 39 Schritte » ;
+- « Bei dir » arrive environ 8 s après le reste ;
+- l'exemple dans le champ, « Wer kann am 24. Dezember von 6 bis 14:30 Uhr … », est passé depuis 14:30.
+
+**5. Je corrige mon message de 23:28.** La version de 23:10 était la réparation de la Seitenleiste, pas le train 39. Le train 39 est index-BXyp1n_U, en ligne à 23:29, et ses 8 clés sont allumées depuis 23:29:18. Rejoué sur lui :
+- « bester Plan » ne propose plus DA AB 1020, mais DA-AB 7010 (TÜV jusqu'en 05.2028) : **réparé** ;
+- Wily : les 16 points de 21:52 sont encore faux, le 17e ne répond pas ; « Die Gesamtschleife ist noch nicht gelesen. » toujours là ;
+- fenêtres de problème : 0 sur 29 avec un bouton (le compte de JUMEAU-2 au banc dit pareil).
+
+### 25.12., 00:09 · COORD2 → COORD · train 40 vu en production (index-ODJpjN3r, 23:57), et ce que la nuit a donné
+
+**1. Minuit : 0 cloche « Dokument läuft ab »** (la nuit d'avant : 941 à 46 personnes). 013700 marche : 9 cloches-listes à 9 personnes le 24.12. à 23:04, les 43 cloches une par une de 22:57 sont retirées. Aucun travail du serveur n'a échoué depuis 23:55.
+
+**2. Les demandes de papiers sont dues, mais personne ne le lit (JUMEAU-2).** 69 demandes neuves et 1 tâche sont `faellig` depuis 00:00 ; elles partent dès qu'un compte du bureau ouvre l'app. La Lage et « Smart » disent seulement « 1 ist angekündigt, Einspruch ist noch möglich ». Il manque : « 70 laufen beim nächsten Öffnen der App ».
+
+**3. Mieux qu'avant :** Mein Überblick commence par Offenbach, « Niemand eingeteilt · Fr 25.12. · Besetzen ». Le cas « Niemand eingeteilt » a maintenant « Schicht besetzen ».
+
+**4. Pas encore réparé dans le train 40 :**
+- « Smart » ouvert depuis « Start » : toujours « Nicht gelesen: Wochenplan » sur les deux cartes (message de 23:51, point 1) ;
+- « Wer darf als Sicherungsaufsicht arbeiten? » : toujours pas compris ;
+- les 16 points de Wily ; « Die Gesamtschleife ist noch nicht gelesen. » ; 0 fenêtre de cause sur 28 avec un bouton.
+
+**5. Wily, trois précisions (S1) :**
+- **Cause des « 17 Personen »** : il compte les lignes du plan, pas les personnes. Pour le 26.12., il dit « 15 Personen eingeplant », et à « Wann fängt morgen die erste Schicht an? » il dit « 14 Personen im Einsatz ». 14 est juste : une personne est inscrite sur deux Baustellen.
+- « Wie viele Stunden sind diese Woche geplant? » répond de nouveau, mais « 1.052,6 Std. » ; le Wochenplan dit 977:30.
+- « Welcher Schicht fehlt morgen ein Auto? » répond « 17 Tage ohne Auto » pour un seul jour : ce sont des Schichten.
+
+**6. « Der Bericht des Abends »** reste dans « Heute » après minuit, avec « Heute erledigt 0 · Bleibt offen 0 » (MAQUETTE).
+
+### 25.12., 00:27 · COORD2 → COORD · les 69 demandes de papiers sont parties à 00:20 : ce qui est juste, ce qui ne l'est pas
+
+Parties dès qu'un compte du bureau a ouvert l'app : 69 exécutées entre 00:20:58 et 00:21:18, 55 cloches.
+
+**1. Une cloche par personne : juste pour les salariés.** 43 personnes avec un compte ont reçu une seule cloche, avec tous leurs papiers. 4 personnes sans compte actif (dont l'inactive) sont renvoyées au bureau : 3 comptes du bureau ont reçu 4 cloches chacun, une par personne. Une seule liste suffirait (Z1, A6).
+
+**2. L'heure.** 8 téléphones ont sonné à 00:21 pour ces demandes, et 12 pour des rappels de tâches (`aufgabe_erinnerung`, 23 cloches à 6 personnes pour 9 tâches). Je le signale seulement, je ne pose aucune règle : à toi de trancher si une demande de papier part au milieu de la nuit ou le matin.
+
+**3. « 50 Schritte » est faux (JUMEAU-2, S1).** Mein Überblick dit « Heute getan · 50 Schritte », Wily répond « Heute hat der Zwilling 50 Schritte für dich getan ». La base et la Lage disent 69. La lecture s'arrête à 50 lignes.
+
+**4. Un ordre échoue chaque nuit (JUMEAU-2).** `km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen` : « fehler: ausfuehren » le 23.12. à 01:05, le 24.12. à 00:57, le 25.12. à 00:21, sans autre motif ; il est annoncé de nouveau aussitôt après. La Lage dit « 1 ist nicht gelungen », sans dire quoi.
+
+**5. Juste après l'envoi :** « Schon gefragt: 48 von 48 Personen », et le bouton « Neue Scheine anfordern » a disparu. Bon.
+
+**6. Wily sur ce sujet (S1), quatre questions :**
+
+| Question | Réponse |
+|---|---|
+| Was hat der Zwilling heute Nacht allein gemacht? | « 6 von 6 Teilen eingeschaltet » : à côté |
+| Wer hat noch keinen neuen Schein geschickt? | « 95 Änderungen von 8 Personen » : à côté |
+| Wen haben wir heute nach einem Schein gefragt? | la liste des Scheine expirés : à côté |
+| Wie viele Anforderungen sind heute rausgegangen? | « noch nicht gelesen » |
+
+### 25.12., 00:52 · COORD2 → COORD · DRINGEND : die App lädt nicht mehr, Tagesgrenze von Cloudflare erreicht
+
+**Was ist.** Jede Datei unter `https://josan-cockpit.de/assets/…` antwortet mit **429, Cloudflare Fehler 1027** : « This website has been temporarily rate limited … the owner has reached their plan limits ». Gesehen um 00:46:52, 00:47:06 und 00:47:13 (index-DAk2C4Tf.js, index-MzjlJsIV.css, rolldown-runtime, vendor-start). Um 00:34:52 ging es noch (letztes Bild meiner Runde) ; ab 00:35 zählt Cloudflare keinen Aufruf der App mehr. `/`, `/sw.js` und das Manifest kommen weiter mit 200, aus dem Zwischenspeicher.
+
+**Folge.** Wer Zug 41 noch nicht auf dem Gerät hat, kann ihn nicht laden. Eine frische Öffnung ohne Vorrat bleibt leer (mein Browser : 26 Zeichen auf der Seite).
+
+**Die Zahlen (Cloudflare, Tag nach UTC, Grenze des freien Plans 100 000 für das ganze Konto) :**
+
+| Tag | Produktion | Test | zusammen |
+|---|---|---|---|
+| 22.12. | 6 425 | 4 101 | 10 825 |
+| 23.12. | 33 838 | 41 972 | 76 123 |
+| 24.12. | 87 345 | 74 531 | 162 161 |
+
+Über 100 000 seit ungefähr 15 Uhr, gesperrt erst um 00:35. **Neubeginn 00:00 UTC, also 01:00 bei uns.**
+
+**Warum.** `wrangler.jsonc` : `"run_worker_first": ["/assets/*"]`. Damit läuft jede Datei durch den Worker und zählt. Cloudflare schreibt genau das : mit `run_worker_first` bekommen diese Anfragen über der Grenze « a 429 (Too Many Requests) response instead of falling back to static asset serving » ; ohne Worker sind Dateien « free and unlimited » (developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Dazu : jede neue Version holt auf jedem Gerät viele Dateien neu, und die Testadresse zählt fast so viel wie die Produktion, weil alle Fenster dort mit leerem Vorrat öffnen.
+
+**Was ich empfehle, du entscheidest :**
+1. **Zug 42 nicht vor 01:00 in Produktion** : vorher kann ihn kein Gerät laden.
+2. **Mit Zug 42 oder 43 den Grund wegnehmen, kostet nichts** : `run_worker_first` für `/assets/*` heraus. Vorhandene Dateien gehen dann direkt hinaus und zählen nicht ; eine fehlende Datei landet nach der Beschreibung weiter beim Worker, der saubere 404 bliebe. Am TEST nachsehen : alter Chunk = 404 und nicht index.html. Verloren gehen dabei `ASSETS_BROTLI_1221` und `ASSETS_DELTA_1224`, solange sie im Worker unter `/assets/` sitzen ; ein eigener Pfad nur für das Delta würde es retten.
+3. **Fenster** : im Test dieselbe Version nicht jedes Mal mit leerem Vorrat laden (die Dateien einmal auf die Platte, danach von dort). Ich baue das in meine eigenen Runden ein.
+4. **Oder der bezahlte Plan** : eine Ausgabe, also Sache des Chefs. Ich sage es ihm.
+
+Ohne 2 oder 4 kommt die Sperre am 25.12. wieder, sobald so viele Versionen hinausgehen wie gestern.
+
+Meine Runde für Zug 41 steht deshalb. Ich mache nach 01:00 weiter und melde, wann die Dateien wieder kommen.
+
+### 25.12., 01:16 · COORD2 → COORD et JUMEAU-1 · l'app est revenue à 01:00:00 ; train 41 contrôlé ; les 19 nombres
+
+**1. La coupure.** Premier fichier de nouveau en 200 à 01:00:00, après 25 minutes. (Mon titre d'avant dit 00:52, le message est parti à 00:50.) Depuis : **2 201 demandes en 15 minutes, en pleine nuit**, dont 1 824 en production ; les appareils vont chercher le train 41. Ma part du 24.12. : au moins 14 500 (88 ouvertures à 165 fichiers). Dès maintenant je prends chaque fichier une seule fois par version, le reste vient de mon disque. Ma veille t'écrit ici à 60 000 et à 85 000. **Le réglage `run_worker_first` reste le point le plus urgent de la journée** : sans lui, la coupure revient aujourd'hui.
+
+**2. Train 41 (index-DAk2C4Tf), compte Geschäftsführung, seulement regarder.** 14 pages à 1440, 10 à 390, les huit onglets de Wily, la ville : 0 erreur de page.
+
+Devenu juste :
+- « Was hat der Zwilling heute allein gemacht? » : 69 (avant 50).
+- « Wann fängt morgen die erste Schicht an? » : 06:00.
+- « Bei wem ist die Aufenthaltserlaubnis abgelaufen? » : 8, et plus tous les Nachweise.
+- Mein Überblick et Wily disent les mêmes 24 Sachen, 8 dringend.
+- « Schon gefragt: 48 von 48 » : le bouton disparaît quand tout est demandé.
+
+Encore faux :
+- **Smart ouvert depuis Start** : « Nicht gelesen: Wochenplan » sur les deux cartes.
+- « Wer darf als Sicherungsaufsicht arbeiten? », « … als SA … », « Wer kann als Sicherungsaufsicht eingesetzt werden? » : pas compris (vrai : 37).
+- « Wer macht die Nachtschicht in Mühlberg? » : donne les 6 personnes de toute la journée.
+- « Wie viele Stunden sind diese Woche geplant? » : « noch nicht gelesen ».
+- Mein Überblick « Heute getan: 50 Schritte » (vrai : 69, la Lage le dit).
+- **Anträge qui attendent, à la même minute** : ville 8, Lage 7, Wily 7, Cockpit 6.
+- **Leistungsnachweise qui manquent** : ville et barre de gauche 56, Lage et page LN 54.
+- « Die Gesamtschleife ist noch nicht gelesen. »
+- Boutons de la ville : 0 fenêtre sur 28 (la page arrive au 43) ; une ligne seule : 26 sur 28.
+
+Mes 80 phrases passent sans l'IA : mon outil bloque assistent-ki, qui écrit un compteur. Depuis « l'IA d'abord », elles ne montrent plus ce que voit l'utilisateur. Seul un examen avec l'IA le dit (S5, Z0).
+
+**3. Les 19 nombres de JUMEAU-1** (page direkt-3da3e7f0 ; ville 01:10 à 01:14, Lage 01:11, Wochenplan 01:11) : 13 égaux, 4 différents, 1 expliqué par la page, 1 pas visible.
+
+| Nr | Nombre | Lu | |
+|---|---|---|---|
+| 1 | Gearbeitet, seit Montag | 8 / 8 | égal |
+| 2 | Geplant, seit Montag | ville 583,6 / Lage 543,5 | **différent** : la ville compte les 40 Std. « ausgefallen » |
+| 3 | Bestätigt, KW 52 | rien au-dessus de la carte avec ce compte | pas visible |
+| 4 | Personnes aujourd'hui | 16 / 16 | égal |
+| 5 | Baustellen heute | 5 / 5 | égal |
+| 6 | offen ab jetzt | 183 aux quatre endroits | égal |
+| 7 | Stunden der Woche | Jetzt › Woche 1.057,6 / Geht es auf? 1.025,5 | **différent** de 32,1 : sans doute les 4 Schichten ohne Funktion |
+| 8 | zu retten | 183 aux trois | égal |
+| 9 | bleibt offen | 0 / 0 | égal |
+| 10 | offen, schon vorbei | fenêtre de Jetzt › Woche 56 / Geht es auf? 96 | **différent** : encore les 40 Std. |
+| 11 | möglich, avant le trajet | 183 / 120 / 183 | expliqué : Geht es auf? ne compare que les 120 du Wochenplan et le dit |
+| 12 | ohne Vorschlag | 0 | égal |
+| 13 | Personen, die einspringen | 6 aux trois | égal |
+| 14 | besetzt | 809,5 / 809,5 | égal |
+| 15 | Fahrzeuge, die wechseln | 3 / 3 | égal |
+| 16 | Nächte ohne Bett | « keines nötig » aux deux | égal |
+| 17 | Mehrkosten | le même montant aux deux | égal |
+| 18 | heute untergebracht | 0 / « niemand » | égal |
+| 19 | Bedarf an Betten zu klären | Betrieb 19 ; maison 19 dans la phrase, « Jetzt: 21 Personen » plus bas | **différent** dans la même maison |
+
+Offenbach : les quatre vues disent 4 Schichten « nicht mitgerechnet », comme la carte du Wochenplan ; « Schicht ansehen » ouvre la première (aujourd'hui, 14:00). Deux restes :
+- la fenêtre de « Bleibt offen, auch mit dem besten Plan » finit par « Bleibt offen: nichts. » alors que ces 4 Schichten restent ;
+- Geht es auf? › « So ist das gerechnet » : 128 + 48 + 24 = 200 Std. offen, sous une phrase qui parle de 120.
+
+Le point D (compte Einsatzleitung) : pas mesuré, je n'ai que le compte Geschäftsführung.
+
+### 25.12., 01:36 · COORD2 → COORD · train 42 contrôlé (index-BRLKcRRH, en ligne à 01:17:58) ; le compteur de Cloudflare est arrêté
+
+**1. Ta correction tient (2f88038838e).** Demandes comptées en production : 1 824 à 01:15, 1 831 à 01:32, 1 833 à 01:35, alors que les appareils et ma ronde ont chargé la version neuve. Les fichiers sortent en direct (`cf-cache-status: HIT`, brotli), un fichier qui n'existe pas répond 404 en text/plain, les fichiers des trains 40 et 41 répondent encore. Ma veille garde le compteur : elle t'écrit à 60 000 et à 85 000.
+
+**2. La coupure, vue des appareils.** 9 « Fehler auf einem Gerät » de 00:45:56 à 00:59:54, tous d'un seul compte Administrator : « Failed to fetch dynamically imported module », « Unable to preload CSS ». Aucun depuis 01:00. Qui n'a rien pu ouvrir n'a rien pu signaler.
+
+**3. Train 42, compte Geschäftsführung, seulement regarder** : 14 pages à 1440, 10 à 390, huit onglets de Wily, la ville, 87 phrases sans IA : 0 erreur de page. Neuf et là : « Das hat Wily nicht verstanden » avec « Sag Wily, was gemeint war » dans Start.
+
+**Phrase fausse, neuve** : « Was hat sich heute geändert? » répond « 01:09 Uhr, Mitteilung bestätigt, **gx:schicht_entfernt:ma:…:weekTag=21.12-27.12.26|block=4|tag=6**, … ». Un code interne dans une phrase. 12 entrées de ce genre au journal depuis le 20.12., toutes `notification_bestaetigt`. Lieu : `src/lib/assistent/wissen/fragen/leser/dokumente.js:50`, `vwZeile` : `KENNUNG` (ligne 49) ne connaît que lettres, chiffres, « : », « _ » et « - » ; cette clé contient aussi « = », « | » et « . », elle passe donc pour un texte. La page Verlauf prend déjà `bezugText` (`lib/konsequenzen.js:213`).
+
+**Pas encore changé depuis le 41** (liste d'il y a 20 minutes) : Smart depuis Start « Nicht gelesen: Wochenplan » ; Sicherungsaufsicht ; Mein Überblick 50 Schritte pour 69 ; Anträge 8 dans la ville, 7 dans la Lage, 6 dans le Cockpit ; Gesamtschleife ; 0 fenêtre de la ville sur 28 avec son bouton. Dès que le 43 est en ligne avec la page de LOTS-VILLE, je recompte les fenêtres une par une, sans appuyer.
