@@ -1,10 +1,10 @@
--- 20261224017300 (25.12.2026) Z1 : UNE RÉPONSE IDENTIQUE NE VOYAGE PLUS.
+-- 20261224017400 (25.12.2026) Z1 : UNE RÉPONSE IDENTIQUE NE VOYAGE PLUS.
 --  AVANT : une page ouverte relit ses grands écrans toutes les une à cinq minutes ; « Mein Zwilling » (18 Ko compressés), la file des cas (7 Ko), la carte
 --  des réglages (21 Ko), les droits (10 Ko) repartaient entiers à chaque tour, sans que rien n'ait changé (banc : 2,2 Mo par heure et par poste).
 --  LE GESTE : nur_neues_lesen_1225(nom, arguments, empreinte connue) appelle LA MÊME lecture, avec les droits de l'appelant, puis compare l'empreinte de la réponse
 --  (l'heure de lecture « gelesen_am » mise de côté). Égale : { h, am } seulement. Sinon : { h, d } avec la réponse, au caractère.
 --  La liste des lectures est fermée ; un refus de la lecture reste le même refus (même code). Aucune donnée, aucune clé, aucun autre droit.
---  CÔTÉ APP : src/lib/nurNeues1225.js, clé read_from["lesen:nur_neues_1225"]. RETOUR : supabase/rollback/20261224017300_nur_neues_lesen_1225_inverse.sql
+--  CÔTÉ APP : src/lib/nurNeues1225.js, clé read_from["lesen:nur_neues_1225"]. RETOUR : supabase/rollback/20261224017400_nur_neues_lesen_1225_inverse.sql
 create or replace function public.nur_neues_lesen_1225(p_f text, p_a jsonb default '{}'::jsonb, p_h text default null)
 returns json language plpgsql set search_path to '' as $function$
 declare
@@ -13,7 +13,7 @@ declare
   h text;
   am text;
 begin
-  -- 20261224017300
+  -- 20261224017400
   p_a := coalesce(p_a, '{}'::jsonb);
   if p_f = 'zwilling_schirm_mein_lesen' and p_a = '{}'::jsonb then d := public.zwilling_schirm_mein_lesen()::text;
   elsif p_f = 'zwilling_fakten_lesen' and p_a = '{}'::jsonb then d := public.zwilling_fakten_lesen()::text;

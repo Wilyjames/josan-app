@@ -1,10 +1,10 @@
-// Z1, 25.12.2026 · 20261224017300 : la même lecture, les mêmes droits, le contenu seulement s'il a changé (arbre entier, données inventées).
+// Z1, 25.12.2026 · 20261224017400 : la même lecture, les mêmes droits, le contenu seulement s'il a changé (arbre entier, données inventées).
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { NUR_LESEND, OHNE_KV } from "../../lib/stillLesen1225.js";
 import { weltAufbauen, als } from "../m2-s-droits/_welt.js";
 
-const N = "20261224017300_nur_neues_lesen_1225", lies = (p) => fs.readFileSync(`supabase/${p}/${N}${p === "rollback" ? "_inverse" : ""}.sql`, "utf8");
+const N = "20261224017400_nur_neues_lesen_1225", lies = (p) => fs.readFileSync(`supabase/${p}/${N}${p === "rollback" ? "_inverse" : ""}.sql`, "utf8");
 let W; const q = async (s, p) => (await W.query(s, p)).rows, ruf = async (f, a = {}, h = null) => (await q("select public.nur_neues_lesen_1225($1, $2::jsonb, $3)::text t", [f, JSON.stringify(a), h]))[0].t;
 beforeAll(async () => { W = await weltAufbauen(); }, 600000); afterAll(async () => { if (W) await W.close(); });
 

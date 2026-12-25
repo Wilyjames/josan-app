@@ -1,6 +1,6 @@
 // ============================================================
 //  Z1 · 25.12.2026 — UNE RÉPONSE IDENTIQUE NE VOYAGE PLUS. Clé read_from["lesen:nur_neues_1225"] = "an" (AUS : chaque lecture part telle quelle).
-//  Les grandes lectures répétées d'une page ouverte passent par nur_neues_lesen_1225 (20261224017300) : le serveur fait LA MÊME lecture, avec les mêmes
+//  Les grandes lectures répétées d'une page ouverte passent par nur_neues_lesen_1225 (20261224017400) : le serveur fait LA MÊME lecture, avec les mêmes
 //  droits, et ne renvoie le contenu que si son empreinte a changé ; sinon la dernière réponse sert, avec l'heure de lecture du serveur (« gelesen_am »).
 //  L'écran n'est jamais moins frais : la question part à chaque fois. Le démarrage (RUHE_MS) garde ses propres chemins (paquet d'ouverture, partage).
 //  Porte absente (base pas encore à jour) : la lecture d'origine, et la porte n'est plus demandée. Un refus est rendu tel quel. Mémoire de l'onglet.

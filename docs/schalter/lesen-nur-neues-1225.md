@@ -1,6 +1,6 @@
 # lesen:nur_neues_1225 — le contenu ne voyage que s'il a changé (Z1, 25.12.2026)
 
-**Clé** : `read_from["lesen:nur_neues_1225"] = "an"` — **livrée AUS** (absente). Seul « an » exact allume. COORD l'allume, **après la migration 20261224017300**. Module : `src/lib/nurNeues1225.js`.
+**Clé** : `read_from["lesen:nur_neues_1225"] = "an"` — **livrée AUS** (absente). Seul « an » exact allume. COORD l'allume, **après la migration 20261224017400**. Module : `src/lib/nurNeues1225.js`.
 
 **Retour / Rückweg** : « aus » ou absente → la lecture d'origine repart. SQL : `update public.app_config set value = value - 'lesen:nur_neues_1225' where key = 'read_from';`
 
