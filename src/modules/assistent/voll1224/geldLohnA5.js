@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (A5, 24.12.2026) — les ordres du Lohn : libérer un Lohn (ou tous), reprendre une Freigabe, rouvrir un mois, accorder un Vorschuss, retenir un Vorschuss,
 // dire à une personne que sa Lohnabrechnung est là, faire le fichier DATEV. Chaque porte est celle de l'écran : elle juge le droit, le mois clos et les verrous ; rien ne part sans le « Ja ».
-import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
+import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon, darf } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js"; import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js"; import { KEIN_GRUND } from "../../antraege/ohneGrund.js";
@@ -114,13 +114,13 @@ async function wartenderVorschuss(o, satz, { muss, folge, wort }) {
   if (!kannBearbeiten(o.kontext.drole, "vorschuss")) return { halt: "Einen Vorschuss entscheidet die Lohnbuchhaltung oder die Geschäftsführung." }; const alle = await vorschuesse(o); if (!alle) return { halt: VOR_NICHT };
   const betrag = betragIm(satz); const l = seine(alle, p.person).filter((a) => antragWartetAufEntscheidung(a.status)); const zeilen = [["Person", p.person.name], ...(l.length ? [["Wartet auf Antwort", l.map((a) => euro(a.betrag)).join(", ")]] : [])];
   if (Number.isNaN(betrag)) return { zeilen, halt: "Bitte nur einen Betrag nennen." };
-  if (!l.length) return { zeilen, halt: `Von ${p.person.name} wartet kein Vorschuss-Antrag.${folge}` };
-  const t = betrag == null ? l : l.filter((a) => cent(a.betrag) === cent(betrag)); if (!t.length) return { zeilen, halt: `Beantragt ${l.length === 1 ? "ist" : "sind"} ${l.map((a) => euro(a.betrag)).join(" und ")}. ${wort} wird genau der beantragte Betrag.` };
+  if (!l.length) return { zeilen, halt: `Von ${p.person.name} wartet kein Vorschuss-Antrag.${folge}`, keiner: betrag != null };
+  const t = betrag == null ? l : l.filter((a) => cent(a.betrag) === cent(betrag)); if (!t.length) return { zeilen, halt: `Beantragt ${l.length === 1 ? "ist" : "sind"} ${l.map((a) => euro(a.betrag)).join(" und ")}. ${wort} wird genau der beantragte Betrag.${wort === "Genehmigt" && l.length === 1 ? ` Das geht: Genehmige den Vorschuss von ${p.person.name}` : ""}` };
   if (t.length > 1) return { zeilen, halt: "Es warten mehrere Anträge. Nenn bitte den Betrag dazu." };
   return { person: p.person, a: t[0], zeilen: [["Person", p.person.name], ["Betrag", euro(t[0].betrag)], ...(txt(t[0].grund) ? [["Grund", txt(t[0].grund)]] : [])] };
 }
 async function vorschussLesen(o) {
-  const w = await wartenderVorschuss(o, o.satz, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster", folge: " Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.", wort: "Genehmigt" }); if (w.halt) return w; const { a, person } = w;
+  const w = await wartenderVorschuss(o, o.satz, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster", folge: " Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.", wort: "Genehmigt" }); if (w.halt) return w.keiner && darf(["lohn"], o.kontext) ? (await import("./geldStundenA5.js")).vorNeuLesen(o) : w;   /* ohne Antrag, mit Betrag : gleich eintragen (A6 25.12) */ const { a, person } = w;
   return { zeilen: w.zeilen, offen: ["Wily überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
     schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: a.id, betrag: a.betrag, status: a.status, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} genehmigen` } };
 }
@@ -183,7 +183,7 @@ async function datevLage(D) {
   const halt = ungelesen(D); if (halt) return { halt }; const [L, { istFreigegeben, freigabeSchluessel }, { freigabeWartetStand }, { datevPnrPruefliste }, { datevPrueflingeZeilen }, { datevOhnePnrListe }, { lohnZeileFreigabeId }] = await Promise.all([import("../../lohn/logic.js"), import("../../lohn/repository.js"), import("../../lohn/freigabeWartet.js"), import("../../../lib/datevPersonalnr.js"), import("../../lohn/lohnBereichFiche.js"), import("../../lohn/datevOhnePnr.js"), import("../../lohn/lohnGruppeMaId.js")]);
   const wartet = new Set(freigabeWartetStand().split("\n")); const istFrei = (name, A = null) => { const id = lohnZeileFreigabeId(D.sd, name, A); return !wartet.has(freigabeSchluessel(D.monat, id)) && istFreigegeben(D.freigaben, D.monat, id, A); }; const auswahl = L.freigabeAuswahl(D.res, istFrei); const ab = (D.abschluss || {})[D.monat] || null;
   if (!auswahl.rows.length) return { halt: `Für ${monatText(D.monat)} ist noch kein Lohn freigegeben. Erst danach gibt es eine Datei. Sag zum Beispiel: Gib alle Löhne im ${monatText(D.monat)} frei` };
-  const ohne = datevPnrPruefliste(datevPrueflingeZeilen(D.sd, auswahl.rows), D.sd); if (ohne.length) return { halt: `Ohne gültige DATEV-Personalnummer: ${kurz(ohne.map((x) => txt(x && x.name) || txt(x)), 8)}. Die Nummer wird bei den Stundenlöhnen eingetragen.` };
+  const ohne = datevPnrPruefliste(datevPrueflingeZeilen(D.sd, auswahl.rows), D.sd); if (ohne.length) return { halt: `Ohne gültige DATEV-Personalnummer: ${kurz(ohne.map((x) => txt(x && x.name) || txt(x)), 8)}. Das geht: sag zum Beispiel: Trag bei ${txt(ohne[0] && ohne[0].name) || txt(ohne[0])} die Personalnummer 4711 ein` };
   const w = D.abweichung; const anders = !!w && ((w.damals != null && Math.abs(w.differenz) >= 1) || (w.auszahlungDifferenz != null && Math.abs(w.auszahlungDifferenz) >= 1)); const leer = datevOhnePnrListe(D.res, D.sd, { istFrei });
   return { auswahl, inhalt: () => L.csvDatev(D.res, D.sd, ab, { istFrei }), offen: [...(auswahl.ohneFreigabe.length ? [`Ohne Freigabe, nicht in der Datei (${auswahl.ohneFreigabe.length}): ${kurz(auswahl.ohneFreigabe, 8)}`] : []), ...(leer.length ? [`Ohne Personalnummer in der Datei: ${kurz(leer.map((x) => x.name), 8)}`] : []), ...(anders ? ["Der Monat hat sich seit dem Abschluss verändert. Die Datei zeigt den aktuellen Stand."] : [])],
     stempel: JSON.stringify([auswahl.rows.map((A) => [txt(A.maId || A.name), cent(A.brutto), cent(A.auszahlung)]), (ab && ab.status) || "offen"]) };

@@ -20,7 +20,7 @@ export function genannte(satz, leute) {
 const zahl = (s) => { const t = String(s).replace(/\.(?=\d{3}(?!\d))/gu, "").replace(",", "."); return Number.isFinite(Number(t)) ? Number(t) : null; };
 const EURO = /(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*(?:€|euros?(?!\p{L})|eur(?!\p{L}))/giu, KOMMA = /(?:^|[^\d.,:])(\d{1,5},\d{2})(?![\d,]|\s*(?:km|liter|l|m|kg|std|stunden|%)(?!\p{L}))/giu;
 const zahlen = (s) => new Set([...txt(s).matchAll(/\d+(?:[.,]\d+)*/gu)].map((m) => zahl(m[0])).filter((x) => x != null));
-export const betraege = (s) => { const l = [...txt(s).matchAll(EURO), ...txt(s).matchAll(KOMMA)].map((m) => ({ wort: txt(m[0]).replace(/^[^\d]+/u, ""), n: zahl(m[1]) })); return l.filter((x, i) => x.n != null && l.findIndex((y) => y.n === x.n) === i); };
+export const betraege = (satz) => { const s = txt(satz).replace(/(^|\s)(\d{1,3})\s*(?:euro|€)\s+(\d{2})(?!\d|\s*(?:stunden?|std|h|uhr|%)(?!\p{L})|[.,:])/giu, "$1$2,$3 Euro"), l = [...txt(s).matchAll(EURO), ...txt(s).matchAll(KOMMA)].map((m) => ({ wort: txt(m[0]).replace(/^[^\d]+/u, ""), n: zahl(m[1]) })); return l.filter((x, i) => x.n != null && l.findIndex((y) => y.n === x.n) === i); };
 
 /** Was die Karte sagt : Titel, Zeilen, Schritte. Ein Entwurf ohne Zeilen sagt nur seinen Titel. */
 export function kartenText(b) {

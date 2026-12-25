@@ -107,6 +107,7 @@ async function vmaLesen(o) {
   const alt = normVmaRegel(ls.vma), satz = betragIm(o.satz), h = stundenIm(o.satz), aus = /\b(?:aus|keine?|nicht\s+mehr)\b/iu.test(o.satz) && !satz, kopf = o.satz.replace(/\bab\s+\d+(?:,\d+)?\s*(?:stunden|std|h)\b/iu, " "), abM = /\bab\b/iu.test(kopf) ? monatFuer(o, kopf.slice(kopf.search(/\bab\b/iu)), { kuenftig: true }) : jetztMonat(o), sagt = (r) => (r.modus === "aus" ? "aus" : `${euro(r.satz)} am Tag ab ${zahlText(r.schwelle)} Stunden`);
   if (Number.isNaN(satz)) return { halt: "Bitte nur einen Betrag nennen." }; if (!satz && !h) return { zeilen: [["Bisher", sagt(alt)]], halt: aus ? "Ausschalten geht im Lohn unter Einstellungen." : "Wie viel am Tag, und ab wie vielen Stunden? Zum Beispiel: Stell die Verpflegung auf 14 € ab 8 Stunden ab Januar" };
   const g = await zu(o, abM); if (!g) return { halt: NICHT }; const neu = normVmaRegel({ ...alt, ...(satz ? { satz } : {}), ...(h ? { schwelle: h } : {}), gueltigAb: `${abM}-01` }), zeilen = [["Bisher", sagt(alt)], ["Neu", sagt(neu)], ["Gilt ab", MON(abM)]]; if (g.length) return { zeilen, halt: `${MON(g[0])} ist abgeschlossen. Bitte einen offenen Monat nennen.` };
+  if (sagt(neu) === sagt(alt) && alt.modus !== "aus") return { zeilen, halt: "Das ist schon so eingestellt.", fertig: true };
   return { zeilen, offen: ["Diese Regel gilt für alle Personen."], schritt: { porte: LOHNZ4_TUER.VMA, args: { regel: { satz: neu.satz, schwelle: neu.schwelle, gueltigAb: neu.gueltigAb }, bisher: ls.vma || null, ...wer(o) }, text: `Verpflegung ab ${MON(abM)}: ${sagt(neu)}` } };
 }
 

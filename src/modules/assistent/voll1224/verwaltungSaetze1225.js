@@ -23,7 +23,14 @@ export function krankMonate(q, { kontext = null, jetzt = new Date() } = {}) {
   const M = [...new Set([...s.toLowerCase().matchAll(new RegExp(`(?:^|[\\s,])(${MONAT.join("|")})(?![\\p{L}])`, "gu"))].map((m) => MONAT.indexOf(m[1])))]; if (M.length !== 2) return null; const jm = Number(heute.slice(5, 7)) - 1, J = Number(heute.slice(0, 4));
   return M.map((mo, i) => ({ satz: `Wie viele Krankheitstage gab es im ${gross(MONAT[mo])} ${mo > jm ? J - 1 : J}?`, zeigt: i ? `Krankheitstage im ${gross(MONAT[mo])}` : s }));
 }
+/** « wer hat kein g25 und wer hat kein führerschein » : zwei Fragen, zwei Antworten ; die eine, die Wily nicht beantwortet, verschluckt die andere nicht (Z0, A-COTE-176B). */
+export function zweiPapiere(q, { kontext = null } = {}) {
+  if (!kontext || !["verwaltung", "chefin", "master"].includes(kontext.drole)) return null; const m = /^(?:wer|bei\s+wem)\s+(?:hat|fehlt)\s+(?:k?einen?\s+|kein\s+|der\s+|die\s+|das\s+)?([\p{L}\d-]+(?:\s?\d{2})?)\s+(?:und|oder)\s+(?:(?:wer|bei\s+wem)\s+(?:hat|fehlt)\s+)?(?:keinen?|kein|der|die|das)\s+([\p{L}\d-]+(?:\s?\d{2})?)\s*[?.!]*$/iu.exec(txt(q)); if (!m || !/fehlt|kein/iu.test(m[0])) return null;
+  const eins = (w) => { const x = /^g\s?\d/iu.test(w) ? w.toUpperCase() : gross(w); return `Wem fehlt der Nachweis ${x}?`; }, P = re(`^(?:g\\s?\\d{2}|${PAPIER})$`); return P.test(m[1]) && P.test(m[2]) ? [m[1], m[2]].map((w, i) => ({ satz: eins(w), zeigt: i ? `Nachweis ${gross(w)}` : txt(q) })) : null;
+}
 const REGELN = [
+  // « alba umgezogen, jetzt probeweg 7 in musterstadt » : « jetzt » gehört nicht zur Straße
+  (s, d) => { const m = d.wer && /(?:umgezogen|zieht\s+um|neue\s+adresse|wohnt)/iu.test(s) ? /(?:^|[\s,:])(?:(?:jetzt|nun|ab\s+sofort|neu|nach|ist|adresse|wohnt)[\s,:]+)+(?:(?:in\s+der|in\s+die|im|am)\s+)?([\p{L}][\p{L}.\s-]*?\s\d{1,4}\s?[a-z]?)(?:\s*,\s*|\s+in\s+)((?:\d{5}\s+)?[\p{L}][\p{L}\s.-]*)$/iu.exec(s) : null; return m && !/unterkunft|zimmer|pension/iu.test(s) ? { satz: `Ändere die Adresse von ${d.wer} auf ${txt(m[1]).split(" ").map(gross).join(" ")}, ${txt(m[2]).split(" ").map(gross).join(" ")}` } : null; },
   // eine Akte, ein Papier : der Schirm, nie ein Anruf und nie der Wochenplan
   (s, d) => (d.wer && /\bakte\b/iu.test(s) && (/^(?:bitte\s+)?(?:öffne|zeig|geh)\S*\s/iu.test(s) || /^(?:bitte\s+)?ruf\S*\s.*\bauf(?![\p{L}])/iu.test(s)) && !/\bfehl/iu.test(s) ? { oeffne: { view: re(`\\b(?:${PAPIER}|dokumente?)`).test(s) ? "dokumente" : "stamm" } } : null),
   (s) => (/\btelefon-?(?:liste|nummern)\b/iu.test(s) && /^(?:bitte\s+)?(?:druck|schick|zeig|öffne|mach|gib|export)/iu.test(s) ? { kopf: "Eine Telefonliste als PDF macht die App nicht.", mehr: ["Die Nummern stehen bei den Mitarbeitern."], gesten: [STAMM()] } : null),
