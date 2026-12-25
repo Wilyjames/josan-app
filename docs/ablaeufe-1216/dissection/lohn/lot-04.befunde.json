@@ -262,7 +262,7 @@
       "chefin"
      ],
      "rechtZeile": "src/lib/roles.js:1142",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:555",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:556",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Information.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -295,7 +295,7 @@
       "chefin"
      ],
      "rechtZeile": "src/lib/roles.js:1142",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:585",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:586",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Information.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -730,15 +730,15 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
-    "beleg": "src/modules/lohn/konditionen.js:652"
+    "beleg": "src/modules/lohn/konditionen.js:658"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/konditionen.js:652 lohnMotorNachziehen (Realtime-Refresh)",
+    "heute": "src/modules/lohn/konditionen.js:658 lohnMotorNachziehen (Realtime-Refresh)",
     "fehlt_de": null
    },
    "signal": {
     "name": "Rückgabe true (Schirm rechnet neu), kein Fakt",
-    "beleg": "src/modules/lohn/konditionen.js:663"
+    "beleg": "src/modules/lohn/konditionen.js:669"
    },
    "schritte": [
     {
@@ -762,7 +762,7 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/lohn/konditionen.js:661",
+      "4": "src/modules/lohn/konditionen.js:667",
       "5": null
      },
      "regler": {
@@ -961,7 +961,7 @@
    "id": "lohn_konditionen_monat_zu",
    "art": "garde_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/konditionen.js:537",
+   "beleg": "src/modules/lohn/konditionen.js:543",
    "text_de": "konditionGeschlossenerMonat: eine datierte Version oder ihre Rücknahme, die einen geschlossenen Monat ändern würde, wird gemeldet/abgelehnt.",
    "als_regler_de": "Fester Riegel; ein Zwilling dürfte nur informieren."
   }
@@ -1001,7 +1001,7 @@
    "quelle": "D4",
    "eintrag": "stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben",
    "ablauf": "DL.lohn.konditionDatiertWirken",
-   "beleg": "src/modules/lohn/konditionen.js:652"
+   "beleg": "src/modules/lohn/konditionen.js:658"
   }
  ],
  "katalog_alt": [
