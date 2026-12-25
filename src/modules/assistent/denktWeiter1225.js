@@ -1,0 +1,92 @@
+// ============================================================
+//  WILY DENKT WEITER (S1, 25.12.2026 ; ordre du Chef de 16:01 : « Er soll auch Dinge machen, die man ihm nicht sagt ») — Schlüssel `josan:wily_denkt_weiter_1225`.
+//  Nach einer Karte, die gelaufen ist : was logisch als Nächstes kommt, schon vorbereitet. Bruno ist krank → Ersatz, Fahrt, Bett, Bescheinigung.
+//  Kein zweiter Motor : jeder nächste Schritt ist ein SATZ, den Wily schon kennt. Dieselbe Karte, dasselbe Recht, dieselbe Prüfung, dasselbe « Rückgängig ». Hier steht nur, was auf was folgt.
+//  Ein Schritt erscheint nur, wenn seine Karte jetzt wirklich geht (gelesen, nichts fehlt). Nichts läuft ohne Druck. PUR bis auf das Lesen der Karten (`lies`).
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { txt, maVon, orteIm } from "./handelnBueroHilfe.js"; import { schichtenDer, planWochen } from "./voll1224/planOrdres.js"; import { EIGEN } from "./kurzAuftrag1225.js";
+
+export const DENKT_SCHALTER = "josan:wily_denkt_weiter_1225";
+export const denktAn = () => { try { return schalterAn(DENKT_SCHALTER) === true; } catch { return false; } };
+const L = (x) => (Array.isArray(x) ? x : []), einmal = (l) => [...new Set(l.filter(Boolean))], MAX = 4, TAGE = 3;
+const ISO = /\b(20\d\d)-(\d\d)-(\d\d)\b/gu, DE = /\b(\d{2})\.(\d{2})\.(20\d\d)\b/gu, WAGEN = /\b\p{Lu}{1,3}-\p{Lu}{1,2} ?\d{1,4}\b|\b(?:Kombi|Kastenwagen|Kleinwagen|Transporter|Sprinter|Bus) \d{1,3}\b/u;
+
+/** Was die Karte meint : Personen, Baustellen, Tage, Fahrzeug. Aus den Zeilen der Karte und den Angaben ihrer Schritte, nie aus dem Satz allein. */
+export function sachenDerKarte(befehl, { welt = null, jetzt = new Date() } = {}) {
+  const b = befehl || {}, zeilen = L((b.entwurf || {}).zeilen).filter(Array.isArray), args = L((b.auftrag || {}).schritte).map((s) => (s && s.args) || {}), alles = `${zeilen.map((z) => z.join(" ")).join(" | ")} | ${JSON.stringify(args)}`, heute = berlinTag(jetzt);
+  const personen = maVon(welt).filter((m) => m && txt(m.name) && alles.includes(txt(m.name))), orte = einmal(orteIm(welt)).filter((o) => o.length > 3 && alles.includes(o));
+  const tage = einmal([...[...alles.matchAll(ISO)].map((m) => m[0]), ...[...alles.matchAll(DE)].map((m) => `${m[3]}-${m[2]}-${m[1]}`)]).sort(), von = tage.find((t) => t >= heute) || (tage.length && tage.at(-1) >= heute ? heute : null), bis = tage.length && tage.at(-1) >= heute ? tage.at(-1) : von;
+  return { id: txt((b.buero || {}).id) || txt((b.auftrag || {}).id), titel: txt(b.titel), personen, person: personen[0] || null, orte, ort: orte.length === 1 ? orte[0] : null, von: tage[0] && tage[0] >= heute ? tage[0] : von, bis, wagen: (WAGEN.exec(alles) || [])[0] || null, heute, zeilen };
+}
+/** Die Schichten einer Person in diesen Tagen : [{ iso, ort }]. */
+export function schichtenIn(person, von, bis, welt) {
+  const weeks = planWochen(((welt || {}).data || {}).weeks || []), aus = []; if (!person || !von) return aus;
+  for (let t = von, n = 0; t <= (bis || von) && n < 42; t = berlinTagPlus(t, 1), n += 1) { let l = []; try { l = schichtenDer(weeks, person, t); } catch { l = []; } for (const s of l) aus.push({ iso: t, ort: txt(s.ort) }); }
+  return aus;
+}
+
+const S = (text, satz, an = null, wenn = null) => ({ text, satz, an, wenn }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+/** Das Bett geht nur weg, wenn der Aufenthalt in diese Tage fällt und nicht lange danach weiterläuft : wer am Montag zurück ist, behält sein Bett. */
+function bettPasst(b, k) { const v = L(b.auftrag.schritte).map((x) => (x.args || {}).vorher).find((x) => x && x.von); if (!v) return true; const von = txt(v.von).slice(0, 10), bis = txt(v.bis).slice(0, 10); return von <= k.bis && (!bis || bis <= berlinTagPlus(k.bis, 3)); }
+/** Jemand fehlt : seine Schichten brauchen Ersatz, seine Fahrt einen Blick, sein Bett ist frei. */
+function fehlt(k, welt, { krank = false } = {}) {
+  if (!k.person || !k.von) return []; const n = txt(k.person.name), l = schichtenIn(k.person, k.von, k.bis, welt), tage = einmal(l.map((x) => x.iso)).slice(0, TAGE);
+  return [...tage.map((t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)}`, "einsatzleiter")), ...(tage.length ? [S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
+    S("Bett freigeben", `Storniere das Zimmer von ${n} ab ${am(k.von)}`, "unterkunft", (b) => bettPasst(b, k)), ...(krank ? [S(`${n} an die Bescheinigung erinnern`, `Erinnere ${n} an die Krankmeldung`, "verwaltung")] : [])];
+}
+/** Jemand kommt neu auf eine Schicht : Zusage, Bett, Fahrt. */
+function kommt(k) {
+  const n = k.person && txt(k.person.name); if (!n || !k.von) return [];
+  return [...(k.ort ? [S(`Platz im Auto für ${n}`, `Trag ${n} am ${am(k.von)} bei der Fahrt nach ${k.ort} ein`, "fahrgemeinschaft")] : []), S(`Fahrten am ${kurzTag(k.von)} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(k.von)}`, "fahrgemeinschaft")];
+}
+/** Ein Fahrzeug fällt aus : wer es hatte, braucht ein anderes. */
+function wagenWeg(k, { unfall = false } = {}) {
+  const n = k.person && txt(k.person.name), t = k.von || k.heute;
+  return [...(n ? [S(`Anderes Fahrzeug für ${n}`, `Gib ${n} ab ${am(t)} ein freies Fahrzeug`, "fuhrpark")] : []), ...(k.wagen ? [S("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${k.wagen} am ${am(berlinTagPlus(k.heute, 1))} um 8 Uhr an: Schaden ansehen`, "fuhrpark")] : []), ...(unfall && k.wagen ? [S("Meldung an die Versicherung", `Bereite die Meldung an die Versicherung für ${k.wagen} vor, Panne am ${am(k.heute)}: ${k.titel}`, "fuhrpark")] : [])];
+}
+const AUFGABE = (k, was, an) => `Weise ${EIGEN[an]} eine Aufgabe zu: ${was}, bis ${am(berlinTagPlus(k.heute, 2))}`;
+/** Der Leistungsnachweis ist da : jetzt die Rechnung. Rechnungen schreibt ihr in Lexoffice ; Wily legt die Arbeit dorthin, wo sie gemacht wird. */
+const lnDa = (k) => (k.ort ? [S(`Rechnung für ${k.ort} vorbereiten`, AUFGABE(k, `Rechnung für ${k.ort} vorbereiten`, "lnb"), "lnb"), S(`Fehlende Nachweise für ${k.ort} anmahnen`, `Mahne die fehlenden Leistungsnachweise für ${k.ort} an`, "lnb")] : []);
+function neu(k) { const n = k.person && txt(k.person.name); return n ? [S("Zur App einladen", `Lade ${n} zur App ein`, "verwaltung"), S("Unterweisungen zuweisen", `Weise ${n} die Pflichtunterweisungen zu`, "verwaltung")] : []; }
+function gehtGanz(k) { const n = k.person && txt(k.person.name); return n ? [S("Material zurückfordern", `Mahne die Rückgabe von ${n} an`, "material"), S("Fahrzeug zurücknehmen", `Nimm ${n} das Fahrzeug weg`, "fuhrpark"), S("Auszug eintragen", `${n} zieht am ${am(k.bis || k.heute)} aus`, "unterkunft"), S("Zugang sperren", `Sperr den Zugang von ${n}`, "verwaltung")] : []; }
+
+/** [Karten, (sachen, welt) => nächste Schritte]. Die erste passende Zeile gilt. */
+export const KETTEN = Object.freeze([
+  [["krank_eintragen", "krank_gesagt", "krank_lang"], (k, w) => fehlt(k, w, { krank: true })],
+  [["urlaub_entscheiden", "urlaub_vorbereiten", "urlaub_eintragen", "urlaub_kurz", "antrag_entscheiden", "schulung"], (k, w) => fehlt(k, w)],
+  [["pl_raus", "po_frei", "po_reicht", "po_kann_nicht", "pl_raus_woche"], (k, w) => (k.person && k.von ? [S(`Ersatz für ${txt(k.person.name)} am ${kurzTag(k.von)}`, `Such einen Ersatz für ${txt(k.person.name)} am ${am(k.von)}`, "einsatzleiter"), ...fehlt(k, w).filter((s) => !s.satz.startsWith("Such")), S(`Fahrten am ${kurzTag(k.von)} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(k.von)}`, "fahrgemeinschaft")] : [])],
+  [["po_ein", "po_ersatz", "pl_versetze", "po_person_tag", "ersatz"], (k) => kommt(k)],
+  [["fz_kaputt", "fz_schaden"], (k) => wagenWeg(k, { unfall: true })], [["fz_werkstatt", "fz_sperren", "termin", "fz_weg"], (k) => wagenWeg(k).filter((s) => s.text !== "Werkstatt-Termin")],
+  [["ln_ja", "ln_foto", "ln_erhalten"], (k) => lnDa(k)],
+  [["aufnahme"], (k) => neu(k)], [["person_entfernen"], (k) => gehtGanz(k)],
+  [["uk_buchen", "uk_umzug", "uk_bett"], (k) => (k.person ? [S("Adresse schicken", `Schick ${txt(k.person.name)} die Adresse der Unterkunft`, "unterkunft")] : [])],
+  [["fg_neu", "fg_autos", "fg_wagen", "fz_fahrt"], (k) => (k.ort && k.von ? [S("Abfahrt mitteilen", `Sag allen Fahrern am ${am(k.von)} die Abfahrt`, "fahrgemeinschaft")] : [])],
+  [["abweichung", "nk-mangel"], (k) => (k.ort ? [S("Maßnahme anlegen", AUFGABE(k, `Maßnahme zur Abweichung in ${k.ort} festlegen`, "qm"), "qm"), S("Auftraggeber informieren", `Bereite die Meldung an den Auftraggeber für ${k.ort} vor: Abweichung aufgenommen`, "qm")] : [])],
+  [["projektneu"], (k) => { const p = (k.zeilen.find((z) => /^(?:Projekt|Name)$/u.test(z[0])) || [])[1]; return p ? [S("Bedarf klären", AUFGABE(k, `Bedarf für ${txt(p)} klären`, "einsatzleiter"), "einsatzleiter")] : []; }],
+  [["projektab"], (k) => (k.ort ? [S("Material zurückholen", AUFGABE(k, `Material von ${k.ort} zurückholen`, "material"), "material"), S("Schlussrechnung vorbereiten", AUFGABE(k, `Schlussrechnung für ${k.ort} vorbereiten`, "lnb"), "lnb")] : [])],
+  [["mt_bestellen", "psa_bestellen"], (k) => [S("An die Lieferung erinnern", `Erinnere mich am ${am(berlinTagPlus(k.heute, 5))} um 8 Uhr an die Bestellung`)]],
+]);
+/** Was auf diese Karte folgen kann, noch ungeprüft. */
+export function naechste(befehl, { welt = null, jetzt = new Date() } = {}) {
+  const k = sachenDerKarte(befehl, { welt, jetzt }), z = KETTEN.find(([ids]) => ids.includes(k.id)); if (!z) return []; let l = []; try { l = z[1](k, welt); } catch { l = []; }
+  const schon = new Set(); return l.filter((s) => s && s.satz && !schon.has(s.satz) && schon.add(s.satz));
+}
+
+/** Geld nach draußen, Endgültiges : nie mit « Alles machen », nur mit dem eigenen Knopf. */
+const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
+/**
+ * Die Schritte, deren Karte jetzt geht. `lies(satz)` → die gelesene Karte ({ befehl }) oder null ; so liest dieselbe Stelle wie bei einem gesagten Satz.
+ * → [{ text, satz, befehl, wirkung, alle }] ; wer eine Sache nicht selbst darf, bekommt sie als Aufgabe für den, der es darf.
+ */
+export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lies, max = MAX } = {}) {
+  const l = naechste(befehl, { welt, jetzt }), aus = [], drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
+  const geht = (b) => !!b && !!b.auftrag && !b.blockiert && !b.antwort && L(b.auftrag.schritte).length > 0;
+  for (const s of l) {
+    if (aus.length >= max) break; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
+    if (!geht(b) && b && b.fremd && s.an && s.an !== drole && EIGEN[s.an]) { satz = AUFGABE(k, s.satz.replace(/:\s/gu, ", "), s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
+    if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
+    aus.push({ text, satz, befehl: b, wirkung, alle: !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
+  }
+  return aus;
+}

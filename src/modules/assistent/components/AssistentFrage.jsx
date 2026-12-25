@@ -38,7 +38,7 @@ import { heuteLage } from "../../../lib/assistent/heute.js"; import { leichterEi
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
-import AuftragKarte from "./AuftragKarte.jsx"; import { jaBehalten, JA_DA } from "../jaWarten1224.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 : icônes au trait au lieu de 🔊 🎤 ■ */
+import AuftragKarte from "./AuftragKarte.jsx"; import WilyWeiter from "./WilyWeiter.jsx"; import { denktAn, folgenLesen } from "../denktWeiter1225.js"; import { jaBehalten, JA_DA } from "../jaWarten1224.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 : icônes au trait au lieu de 🔊 🎤 ■ */
 import { frageLesbarEinsetzen } from "../frageLesbarStil.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../../lib/assistent/auftragKatalog.js"; import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx"; import { useAuftragPost } from "../auftragPost.js";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
@@ -416,9 +416,15 @@ export default function AssistentFrage({
   const drBeginnt = viel && !maModus && kontext && kontext.drole && dossierAn() && loestAn() && !faden.some((x) => !x.briefing || x.beginnt) ? kontext.drole : null;
   useEffect(() => {
     if (!drBeginnt) return undefined; let lebt = true, uhr = 0; const los = (rest) => import("../wilyBeginnt1225.js").then((m) => m.beginnt(drBeginnt, { jetzt: jetzt || new Date() })).then((b) => { if (!lebt) return; if (b && b.warten) { if (rest.length) uhr = setTimeout(() => los(rest.slice(1)), rest[0]); return; }
-      if (b && b.f) setFaden((l) => (l.some((x) => !x.briefing || x.beginnt) ? l : [{ id: "b0", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, beginnt: true }])); }, () => {});
+      if (b && b.f) setFaden((l) => (l.some((x) => !x.briefing || x.beginnt) ? l : [{ id: "b0", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, beginnt: true }, ...l.filter((x) => x.oeffnung)])); }, () => {});
     los([1500, 3000, 5000, 10000]); return () => { lebt = false; clearTimeout(uhr); };
   }, [drBeginnt]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // S1 25.12 (josan:wily_denkt_weiter_1225) : was die Person gleich gefragt hätte (läuft ab, neu seit gestern, von selbst gelaufen), einmal, nach der Öffnung und solange niemand etwas gefragt hat.
+  const drOeffnung = viel && !maModus && kontext && kontext.drole && sprache === "de" && fragen.an() && denktAn() && !faden.some((x) => !x.briefing || x.oeffnung) ? kontext.drole : null;
+  useEffect(() => {
+    if (!drOeffnung) return undefined; let lebt = true; const uhr = setTimeout(() => import("../oeffnung1225.js").then((m) => m.oeffnung({ kontext, welt: weltBasis, sprache })).then((b) => { if (lebt && b) setFaden((l) => (l.some((x) => !x.briefing || x.oeffnung) ? l : [...l, { id: "b1", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, oeffnung: true }])); }, () => {}), 2500);
+    return () => { lebt = false; clearTimeout(uhr); };
+  }, [drOeffnung]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [spricht, setSpricht] = useState(null);
@@ -629,12 +635,13 @@ export default function AssistentFrage({
     setLaeuft(true); jaRef.current = kontoHandelnAn(); if (fadenHalter) fadenSetzen(x.id, { laeuft: true });
     try { const frisch = kontoHandelnAn() ? await vorJaNeuLesen(x.befehl, { welt: weltJetzt(), kontext, tueren, jetzt: jetzt || new Date() }) : null; if (frisch) { fadenSetzen(x.id, frisch.befehl ? { befehl: frisch.befehl, lauf: null, stand: "offen" } : { lauf: { ok: false, refus: frisch.refus, bericht: [], rueckgaengig: [] }, stand: "offen" }); return; } const nein = await nehmen(x, true); const spaeter = nein && nein.code === "server_stumm" && !x.vorbereitung ? await jaBehalten({ id: x.entwurfId || x.laufId, auftrag: x.befehl.auftrag, frage: x.text }) : null; if (spaeter) { fadenSetzen(x.id, { lauf: spaeter, stand: "lauf" }); return; } if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn(), ausstand }); gemeldet(x, lauf); if (fragen.nachAuftrag) fragen.nachAuftrag();   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
-      fadenSetzen(x.id, { lauf, stand: "lauf" });
+      fadenSetzen(x.id, { lauf, stand: "lauf" }); if (lauf && lauf.ok && !x.weiterAlle && kontext && kontext.drole && denktAn()) { const w0 = weltJetzt(); folgenLesen(x.befehl, { welt: w0, kontext, jetzt: jetzt || new Date(), lies: karteLesen(w0).lies }).then((weiter) => { if (weiter.length) fadenSetzen(x.id, { weiter }); }, () => {}); }   // S1 25.12 (josan:wily_denkt_weiter_1225) : was als Nächstes kommt
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
     } finally { setLaeuft(false); jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); }
   };
+  const weiterMachen = async (x, liste) => { const neu = liste.map((w) => { zaehler.current += 1; return { id: `a${zaehler.current}`, text: w.text, befehl: w.befehl, stand: "offen", laufId: laufIdNeu(), zeit: (jetzt || new Date()).toISOString(), ...(liste.length > 1 ? { weiterAlle: true } : {}) }; }); setFaden((l) => [...l.map((y) => (y.id === x.id ? { ...y, weiter: (y.weiter || []).filter((w) => !liste.includes(w)) } : y)), ...neu]); mitwachsen(ende.current); for (const [i, z] of neu.entries()) if (liste[i].alle) await befehlJa(z); };   // Geld und Endgültiges : nur die Karte, ihr eigenes « Ja »
   const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
@@ -969,6 +976,7 @@ export default function AssistentFrage({
                 <AuftragKarte leicht={zeigen({ ...x, f: x.f || {} }).leicht === true} klar={!(kontext && kontext.drole) && maWorteAn()} befehl={mitRest(x.befehl, x.text)} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft || x.laeuft === true}
                   onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onWahl={(v) => stellen(v.frage, { bekannt: true, statt: x.id })} onZurueck={() => befehlZurueck(x)} gegen={gegenAuftrag(x)} onGegen={() => befehlGegen(x)} />
               ) : null}
+              {x.weiter && x.weiter.length && x.stand === "lauf" ? <WilyWeiter schritte={x.weiter} busy={laeuft} onMachen={(l) => weiterMachen(x, l)} /> : null}
               {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
                   citation des manuels quand il y en a une (`x.f`). Un ordre
                   sans citation reste exactement ce qu'il était. */}
