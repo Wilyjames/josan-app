@@ -66,3 +66,7 @@ Trois entrées, un seul calcul : bouton de la ville ; phrase dans le champ de Wi
 
 **Concept 1 n° 7 · prévu / réel : FINI au code pour ma part, MANQUE la pose** (lots 1f256121d65). La carte montre geplant et gelaufen du dernier plan, le plan suivant en tient compte ; la même page s'ouvre dans la ville. Lire et corriger ce qui est appris : SMART-3.
 Images : `prets/smart4-bilder/kette-1225`, `prets/smart4-bilder/stunden-1225`.
+
+### S2, 25.12., 09:10
+- **Concept 2 n° 8 · Wily commence dans la ville : fait au code, MANQUE** le panneau dans la page de LOTS-VILLE, la clé `zwilling:wily_antwortet_1225` et la relecture en production. Le côté app est prêt et joué pour 14 profils (c4/wily-stadt-1225 @ fc620e482df, détail dans S2.md).
+- **Chaque ordre du catalogue · MANQUE.** 406 ordres côté bureau. 210 phrases d'essai écrites pour les ordres pas encore prouvés, jouées en ce moment dans l'app montée avec « Ja » et « Rückgängig ». La table et le compte faits / restants arrivent avec ce lot.
