@@ -142,7 +142,7 @@
 .wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-sub{margin:1.25rem 0 .25rem;padding:0;border:0;color:var(--tx-muted);font-size:calc(var(--fs-md)*1.0385);font-weight:600;line-height:1.4;letter-spacing:-.005em;text-transform:none}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab>[data-anker="assistent.befehl.entwurf"]>.jab-sub{order:-3;margin:0 0 .5625rem;color:var(--akzent-tx)}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab dl{order:-1;display:block;margin:1.25rem 0 0;padding:0;border:0;border-radius:0;background:none}
-.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr)!important;align-items:baseline;gap:1rem;margin:0;padding:.75rem 0;border:0;border-top:1px solid var(--linie)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{display:grid;grid-template-columns:var(--jab-wort,8.5rem) minmax(0,1fr)!important;align-items:baseline;gap:1rem;margin:0;padding:.75rem 0;border:0;border-top:1px solid var(--linie)}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab dl :is(dt,dd){min-width:0;margin:0;padding:0;font-size:var(--fs-lg);line-height:1.45;overflow-wrap:break-word}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab dl dt{color:var(--tx-body);font-weight:400}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab dl dd{color:var(--tinte);font-weight:500;letter-spacing:-.012em}
@@ -186,12 +186,30 @@
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-pille{max-width:9rem}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-satz-tun{gap:.875rem;min-height:4.75rem}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-zeit{flex:1 1 auto}
-.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>section.jab{margin:1.375rem -.25rem .375rem;padding:1.375rem 1.25rem 1.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) .jab-haupt>p.ja-quelle{margin-inline-end:.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) .jab-haupt>p.ja-quelle::after{content:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>section.jab{margin:1rem -.25rem .25rem;padding:1rem 1.125rem}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab>.jab-t{font-size:calc(var(--fs-5xl)*.6667)}
-.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{display:block;padding:.6875rem 0}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl{--jab-wort:6.5rem;margin-top:.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{gap:.75rem;padding:.5rem 0}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab dl dt{font-size:calc(var(--fs-md)*1.0385)}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn{flex:1 1 0}
-.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn.ja-btn-stark{flex:1 1 100%;min-height:3rem;margin:0 0 .25rem}
+/* MA-TELEFON 25.12 : la carte tient sur l'écran avec son « Ja » ; « Nein » à côté, pas dessous */
+.wpl[data-wpl="gespraech"]:not(#_) section.jab [data-anker="assistent.befehl.pruefungen"]{padding-top:.5rem;line-height:1.4}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab [data-pruefung]::before{top:.5625rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-sub{margin:.75rem 0 0}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>[data-anker="assistent.befehl.entwurf"]>.jab-sub{margin:0 0 .25rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.jab-vorschau,.jab-bericht,.jab-fehlt)>li{padding:.375rem 0;line-height:1.4}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>.ja-gesten{flex-wrap:nowrap;gap:.5rem;margin-top:.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn:not(.ja-btn-stark){flex:1 1 0;margin:0;border:1px solid var(--linie-stark,var(--linie));color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn.ja-btn-stark{flex:2 1 0;min-height:var(--tap,2.75rem);margin:0;padding-inline:.75rem}
+/* « Oder meinst du » : une longue réponse le cachait sous l'écran ; il reste au-dessus du champ, puis reprend sa place à la fin de la réponse */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>.ja-rueck[data-anker="assistent.oder"]{position:sticky;bottom:calc(var(--ja-unten,0px) + 4.375rem);z-index:4;margin:.75rem 0 0;padding:.625rem 0 1.5rem;border:0;border-top:1px solid var(--linie);background:var(--grund)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>.ja-rueck[data-anker="assistent.oder"]>.ja-quelle{margin:0 0 .375rem}
+/* « Falsch verstanden? » : le champ et « Übernehmen » sur une ligne, sous le mot « Verstanden » */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst>.ja-vst-edit{display:flex;align-items:center;gap:.5rem;width:calc(100vw - 2.25rem);max-width:100%;padding:.5rem 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst-edit>.ja-vst-feld{flex:1 1 0;width:auto;min-width:0;max-width:none;height:var(--tap,2.75rem);margin:0;padding:0 .75rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;outline-offset:0;background:var(--flaeche);color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst-edit>.ja-chip{flex:none;min-height:var(--tap,2.75rem);margin:0;padding:0 .875rem;border:0;border-radius:.625rem;background:var(--akzent);box-shadow:none;color:var(--akzent-tinte);font-weight:600}
 .wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele{flex-wrap:nowrap;width:auto;max-height:none;margin:0 -1.125rem .625rem;padding:0 1.125rem;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele::-webkit-scrollbar{display:none}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip{max-width:none;white-space:nowrap}
