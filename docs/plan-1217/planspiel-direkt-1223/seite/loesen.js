@@ -38,7 +38,7 @@ const LOESEN = (() => {
   function innen(z) {
     if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
-    if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
+    if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin.replace('</div>', (z.knoepfe ? knoepfeT({ ...z, knoepfe: z.knoepfe.map(q => ({ ...q, haupt: false })) }) : '') + '</div>')}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
     const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? nichtT(f.nicht) : ''}${hin}`;
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
