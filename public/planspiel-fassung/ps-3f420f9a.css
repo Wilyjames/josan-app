@@ -3571,6 +3571,18 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 .loes-e:has([name=strasse])>label:has([name=plz]){grid-column:1}
 .loes-e:has([name=strasse])>label:has([name=ort]){grid-column:2/-1}
 @media(max-width:640px){.loes-e:has([name=strasse])>label:has(select),.loes-e>label:has(select)~label:has([name=strasse]){grid-column:1/-1}}
+/* nach dem Druck: eine Zeile je Artikel */
+.loes-m{display:block}
+@media(max-width:640px){
+/* « Adresse eingetragen, 02:45 » steht unter dem Text der Zeile, links ; die Zeile behält ihre ganze Breite, und kein halber grauer Grund */
+.loes-r:has(>.loes-p>.loes-s)>.zeile{flex-basis:100%}
+.loes-r:has(>.loes-p>.loes-s)>.loes-p{flex:1 1 100%;margin:0 0 var(--a2,8px) 42px}
+.loes-r .loes-p>.loes-s.loes-s{display:block;max-width:none;text-align:left}
+.loes-r>.zeile:is(:hover,:active){background:none}
+#fenster#fenster:has(.loes)>.paar:has(>button:nth-child(2):last-child){grid-template-columns:auto auto}
+#fenster#fenster:has(.loes)>.paar>button{padding-inline:12px;white-space:nowrap}
+.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr);align-items:start}.loes.fertig:has(.loes-m)>i{margin-top:6px}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:2;justify-self:start;margin-top:var(--a2,8px)}
+}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
