@@ -24,7 +24,7 @@ async function lage(dinge, wer, H) {
   for (const id of L(dinge)) { const m = PLANBEDARF.exec(id), eintrag = m && index.find((x) => x && txt(x.id) === m[1]), b = eintrag ? await H.rechnen({ eintrag, weeks, lager, heute }) : null; je.set(id, b ? { eintrag, b } : { grund: WEG }); }
   return { je, weeks, tueren, lager, heute };
 }
-const ausLager = (b) => b.abgleich.zeilen.filter((z) => z.artikel && !z.einheitKonflikt && z.ausLager > 0), fehlende = (b) => b.abgleich.zeilen.filter((z) => z.fehlt > 0);
+const ausLager = (b) => b.abgleich.zeilen.filter((z) => z.artikel && !z.einheitKonflikt && z.ausLager > 0), neu = (z) => z.lage === "nicht_zugeordnet" && z.bedarf > 0, fehlende = (b) => b.abgleich.zeilen.filter((z) => z.fehlt > 0 || neu(z));   // neu : das Lager führt den Artikel gar nicht
 const ende = (getan, nicht, text, wer, mehr = {}) => ({ getan, nicht, text: getan.length ? `${text}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zu tun.", zurueck: null, ...(getan.length ? mehr : {}) });
 
 async function vormerken({ dinge }, wer, H) {
@@ -59,7 +59,7 @@ async function ausgeben({ dinge }, wer, H) {
 }
 async function bestellen({ dinge }, wer, H) {
   const W = await lage(dinge, wer, H); if (!W) return nichts(dinge, UNGELESEN); if (!W.lager) return nichts(dinge, OHNE_LAGER); const getan = [], nicht = [], zeilen = [], tage = [];
-  for (const [id, x] of W.je) { const l = x.grund ? [] : fehlende(x.b); if (!l.length) { nicht.push([id, x.grund || "Im Lager liegt genug. Es fehlt nichts."]); continue; } const tag = x.b.schichten.map((s) => txt(s.datum)).filter(Boolean).sort()[0]; getan.push(id); if (tag) tage.push(tag); for (const z of l) zeilen.push(`${zahl(z.fehlt)} × ${z.artikel ? z.artikel.name : z.bezeichnung} für ${x.b.orte.join(", ")}${tag ? `, bis ${anzeigeTag(tag)}` : ""}`); }
+  for (const [id, x] of W.je) { const l = x.grund ? [] : fehlende(x.b); if (!l.length) { nicht.push([id, x.grund || "Im Lager liegt genug. Es fehlt nichts."]); continue; } const tag = x.b.schichten.map((s) => txt(s.datum)).filter(Boolean).sort()[0]; getan.push(id); if (tag) tage.push(tag); for (const z of l) zeilen.push(`${zahl(neu(z) ? z.bedarf : z.fehlt)} × ${z.artikel ? z.artikel.name : z.bezeichnung}${neu(z) ? " (führt das Lager noch nicht)" : ""} für ${x.b.orte.join(", ")}${tag ? `, bis ${anzeigeTag(tag)}` : ""}`); }
   if (!getan.length) return ende(getan, nicht, "", wer); const selbst = wer.drole === "material", morgen = berlinTagPlus(W.heute, 1), erster = tage.sort()[0];
   const t = await (await H.koordination()).todoSpeichern({ titel: zeilen.length === 1 ? `Bestellen: ${zeilen[0]}` : `Bestellen: ${zeilen.length} Artikel aus dem Sicherungsplan`, beschreibung: zeilen.length === 1 ? "" : zeilen.join("\n"), besitzerRolle: "material", deadline: erster && erster < morgen ? W.heute : morgen, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
   return ende(getan, nicht, `Bestellung für ${artikel(zeilen.length)} ${selbst ? "in deinen Aufgaben" : "beim Material vorgemerkt"}`, wer, { namen: zeilen.slice(0, 12), zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge: getan } } : null });
