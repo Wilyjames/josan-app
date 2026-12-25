@@ -22,7 +22,7 @@ Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neu
 | L'IA qui comprend | S5 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
 | L'examen, 16 profils × 60 | Z0 | 960 | **oui** | 192 justes, soit 20 % ; 221 pas comprises, 22 demandées, 96 refusées pour le droit | pas encore repassé | **429, soit 45 %** | WILY-EXAMEN-1224.md, IA éteinte au banc |
 
-**Où on en est, honnêtement (25.12., 00:10)** : seules les phrases neuves comptent.
+**Où on en était (25.12., 00:10)** : seules les phrases neuves comptent.
 
 | Phrases neuves, tous profils, IA éteinte | Train | Justes | Fausses |
 |---|---|---|---|
@@ -37,6 +37,46 @@ Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neu
 Les beaux nombres (S1 : 499 sur 542, S5 : 59 sur 60, FONCTIONS-2 : 56 sur 60) viennent de phrases déjà vues ou pas déclarées neuves. Pas mesuré : l'IA allumée, le vrai micro, la vraie base.
 
 MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
+
+## 25.12. au soir : les phrases neuves du jour
+
+Toutes notées par Z0 dans l'app montée au banc, base inventée, sans IA, lecteur entraîné **éteint**. Chaque ligne est une **autre** liste, plus ou moins dure : on ne les additionne pas, et une ligne plus basse ne veut pas dire que Wily a reculé.
+
+| Heure | Liste (neuve : oui) | Version | Justes | Fausses ou à côté | Dangereuses | Pas comprises |
+|---|---|---|---|---|---|---|
+| 02:38 | passage 3, 16 profils (960) | train 43 + 02e2a010ba3 | 209, soit 21 % | 377, soit 40 % | pas écrit | 204 |
+| 11:07 | tous profils (176) | f1471d86410 (zug47) | 50, soit 28 % | 61, soit 35 % | 3 cartes à réparer | 21 |
+| 12:13 | tous profils (187) | b28fe922323 (zug50) | 60, soit 32 % | 61, soit 33 % | 5 cartes à réparer | 21 |
+| 14:30 | 15 profils (176) | 91c26894f2d (zug52) | 65, soit 36 % | 57, soit 33 % | 2 | pas écrit |
+| 15:05 | par module, gestes rares (201) | 52c940e8d63 (zug53) | 59, soit 29 % | 70, soit 35 % | 3 | 9 |
+| 15:35 | par module, gestes rares (201 autres) | 312b16f08f9 (zug53) | 53, soit 26 % | 67, soit 34 % | 5 | 19 |
+| 16:41 | mélange (80) | be3bb553fae | 43, soit 53 % | 22, soit 28 % | 2 | 6 |
+| 17:12 | mélange (80 autres) | b86efdadc80 | 40, soit 50 % | 21, soit 27 % | 3 | 5 |
+| 18:25 | mélange (80 autres) | fde4cea96e0 | 44, soit 55 % | 22, soit 28 % | 2 | 3 |
+
+À part, 160 phrases jamais montrées aux fenêtres (19:57, b3b6a769c7e) : 75 justes, soit 46 %, 47 fausses, soit 30 %, 8 dangereuses. La page ne dit pas si c'était leur premier passage.
+
+**Questions de direction** (Geschäftsführung et Einsatzleitung), 80 neuves chaque fois, chaque valeur comparée à la base inventée :
+
+| Heure | Version | Justes | À côté | Rien |
+|---|---|---|---|---|
+| 17:41 | 0aa22f1d889 (zug53) | 52, soit 65 % | 23, soit 29 % | 2 |
+| 18:55 | 71050978a7c (zug54) | 46, soit 57 % | 26, soit 33 % | 6 |
+| 19:57 | 66ccff42e23 (S2), plus de questions de jours | 31, soit 38 % | 36, soit 45 % | 9 |
+| 20:10 | f5abce454f1 (S2) | 36, soit 45 % | 34, soit 43 % | 7 |
+| 21:27 | f8e5d900a8d (premier lecteur du plan) | 21, soit 26 % | 43, soit 54 % | 14 |
+| 21:44 | 5afc5bf1551 (lecteur du plan refait) | 30, soit 37 % | 42, soit 53 % | 6 |
+
+**Le lecteur entraîné, éteint puis allumé, justes sur les mêmes phrases** : 65 → 70 sur 176 ; 59 → 60 et 53 → 51 sur 201 ; 43 → 43, 40 → 40 et 44 → 42 sur 80 ; 75 → 78 sur 160. Le gain est petit, parfois nul ou négatif. La version la plus récente de COORD n'est pas encore mesurée ainsi.
+
+**Où on en est, honnêtement (25.12. au soir)** : seules les phrases neuves comptent.
+- Hier au soir, premier passage : 14 à 20 % justes, 45 à 49 % fausses. Cette nuit : 21 % et 40 %.
+- Aujourd'hui, selon la liste : **26 à 55 % justes, 27 à 35 % fausses** (tous métiers). Questions de direction : 26 à 65 % justes, 29 à 54 % à côté.
+- Les nombres sont meilleurs qu'hier, mais les listes diffèrent : le gain exact n'est **pas mesuré**. Sur les questions de direction, pas de progrès prouvé.
+- **Le but est 95 justes et zéro fausse : on en est loin.** Il reste des cartes dangereuses dans chaque liste où elles sont comptées.
+- Les phrases réparées passent ensuite (76 sur 80 à leur deuxième passage chez S2), les nouvelles tombent aux mêmes endroits : jours, Baustellen, deuxième demande dans la même phrase.
+- Les beaux nombres du jour ne comptent pas ici, leurs phrases ont déjà servi ou ont les mêmes auteurs que les phrases apprises : COORD 1 565 sur 2 030, S5 3 377 ordres sur 4 031, K7 1 776 sur 1 776, S2 431 ordres sur 434.
+- Pas mesuré : l'IA allumée, le vrai micro, le vrai téléphone, la vraie base.
 
 ## Ce que chaque fenêtre écrit ici le soir (avant 21:30)
 Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · comprises · justes · fausses · demandées · pas comprises · sha mesuré. Puis pousser le bus.
@@ -59,3 +99,8 @@ Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · c
 - **Z0, 25.12. 01:14**, Mitarbeiter au téléphone · 60 · neuves : oui · justes 27 (45 %) · demandées 4 · fausses 20 · pas comprises 4 · dit « rien fait » 5 · train 43, IA éteinte
 - **Z0, 25.12. 01:58**, phrases parlées avec accent français, rejouées · 204 · neuves : NON (elles ont servi à réparer) · justes 130 (64 %), avec la clé namen_1224 135 (66 %) ; avant 63 · fausses 45 puis 44 · sha 2321afcf868, IA éteinte
 - **Z0, 25.12. 02:38**, passage 3 · 960 phrases · neuves : oui (jamais jouées, 16 profils × 60) · justes 209 (22 %) · demandées 37 · droit 14 · pas fait, dit honnêtement 119 · fausses 377 (39 %) · pas comprises 204 (21 %) · questions 135 sur 433, ordres 41 sur 447 · tête du 43 + 02e2a010ba3, IA éteinte, clé namen_1224 allumée
+- **Z0, 25.12., de 11:07 à 21:44** · repris par K7 de WILY-EXAMEN-1224.md et wily-fehler/ : les tableaux « 25.12. au soir » plus haut.
+- **MA-1, 25.12. 14:20**, repris par K7 de MA-1.md · palatin, examen écrit par S5 · 45 phrases · neuves : oui · justes 8, soit 17 % · après une première correction 13, soit 28 % (phrases pas encore vues par MA-1) · compté à la main · ensuite 28, mais les phrases étaient vues, donc ne compte pas · fausses et pas comprises : pas mesuré à part
+- **S5, 25.12. soir**, repris par K7 de S5.md · 4 031 ordres libres « jamais appris » : 3 377 finis en deux gestes, soit 83 % ; 3 880 questions libres : 50 % justes · neuves : non (listes déjà rejouées) · chiffres d'avant une faute du banc, S5 remesure
+- **K7, 25.12.** · mes 1 776 tournures : toutes justes, neuves : non · phrases de S5 sur mes modules : 623 justes sur 1 680 (37 %) lecteur éteint, 66 cartes fausses ou dangereuses ; neuves : non, j'en avais lu la moitié · sha 14f653783c9 · examen de Z0 sur mes modules avant cette livraison : 25 %
+- **S1, S2, FONCTIONS-2, 25.12.** · aucune ligne pour aujourd'hui : **pas mesuré**. Demandées une fois ; à 21:56, pas encore de réponse.
