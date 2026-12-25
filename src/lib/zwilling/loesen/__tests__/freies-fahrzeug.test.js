@@ -100,7 +100,7 @@ describe("eine Panne : die Person bekommt ein anderes Auto, und ihre Fahrten geh
   const kaputt = () => { const q = F(); q.fahrzeuge.find((x) => x.id === "f7").status = "werkstatt"; MEM[FUHRPARK_KEY] = q; };
   it("ein Druck : Zuteilung und alle Fahrten ab heute ; ein Rückgängig : beides wie vorher", async () => {
     fahrten([R("a", FR), R("b", SA), R("alt", "2026-12-23"), R("fremd", FR, { fahrzeugId: "f6", fahrer: { maId: "m6", name: "Jan Vorlage" }, mitfahrer: [] })]);
-    const r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect(r.nicht).toEqual([]); expect([auto("f7"), auto("f5")]).toEqual([null, "m9"]); expect(["a", "b", "alt", "fremd"].map((x) => fg(x).fahrzeugId)).toEqual(["f5", "f5", "f7", "f6"]); expect(r.oeffnen).toBeUndefined();
+    const r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect(r.nicht).toEqual([]); await vi.waitFor(() => expect(POST.da.some((n) => n.titel === "Fahrgemeinschaft geändert" && /Fahrzeug TT-E 5/.test(n.text))).toBe(true)); expect(POST.da.some((n) => /Fahrzeug f\d/.test(n.text))).toBe(false); expect([auto("f7"), auto("f5")]).toEqual([null, "m9"]); expect(["a", "b", "alt", "fremd"].map((x) => fg(x).fahrzeugId)).toEqual(["f5", "f5", "f7", "f6"]); expect(r.oeffnen).toBeUndefined();
     expect((await r.weg()).ok).toBe(true); expect([auto("f7"), auto("f5")]).toEqual(["m9", null]); expect(["a", "b"].map((x) => [fg(x).fahrzeugId, fg(x).status])).toEqual([["f7", "Bestätigt"], ["f7", "Bestätigt"]]);
   });
   it("das alte steht in der Werkstatt : zurück heißt, das neue ist wieder frei ; keine Fahrt fährt je wieder mit dem defekten", async () => {
@@ -113,5 +113,12 @@ describe("eine Panne : die Person bekommt ein anderes Auto, und ihre Fahrten geh
   it("passt das neue an einem Tag nicht, fährt ein anderes ; passt keins, wird die Fahrt genannt, mit dem Weg dorthin", async () => {
     fahrten([R("a", FR), R("b", SA, { mitfahrer: mit(6), plaetze: 8 })]); let r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect([fg("a").fahrzeugId, fg("b").fahrzeugId]).toEqual(["f5", "f6"]); await r.weg();
     const q = F(); q.fahrzeuge = q.fahrzeuge.filter((x) => x.id !== "f6"); MEM[FUHRPARK_KEY] = q; r = await druck("fahrzeug-tauschen", [{ id: "fahrzeug:f7" }], "chefin", "f5"); expect(r.ok).toBe(true); expect([fg("a").fahrzeugId, fg("b").fahrzeugId]).toEqual(["f5", "f7"]); expect(r.hinweis).toBe("Noch mit dem alten Fahrzeug: Hanau Hbf, 26.12.2026."); expect(r.oeffnen).toEqual({ text: "Fahrgemeinschaft öffnen", view: "fahrgemeinschaft" });
+  });
+  it("ohne zu wählen : der erste Knopf gibt das passendste freie Auto ; ist das Auto gesund oder niemand damit unterwegs, steht er nicht da", async () => {
+    const { wissenLesen } = await import("../ausfuehren.js"), weiss = (dinge) => wissenLesen({ ursache: "fahrzeug", dinge, wer: wer("fuhrpark") }), D = [{ id: "fahrzeug:f7", grund: "Werkstatt" }, { id: "fahrzeug:f2", grund: "Werkstatt" }];
+    await weiss([{ id: "fahrzeug:f7" }]); expect((await knoepfe([{ id: "fahrzeug:f7" }], "fuhrpark")).knoepfe.map((x) => x.id)).not.toContain("fahrzeug-ersatz"); kaputt(); fahrten([R("a", FR), R("b", SA, { mitfahrer: mit(6), plaetze: 8 })]);
+    await weiss(D); const k = (await knoepfe(D, "fuhrpark")).knoepfe; expect(k[0]).toMatchObject({ id: "fahrzeug-ersatz", haupt: true, dinge: ["fahrzeug:f7"] });
+    const r = await druck("fahrzeug-ersatz", [{ id: "fahrzeug:f7", grund: "Werkstatt" }], "chefin"); expect(r.text).toMatch(/^Ersatzfahrzeug zugeteilt/); expect([auto("f6"), fg("a").fahrzeugId, fg("b").fahrzeugId]).toEqual(["m9", "f6", "f6"]); expect((await r.weg()).ok).toBe(true); expect([auto("f7"), auto("f6"), fg("a").fahrzeugId]).toEqual([null, null, null]);
+    expect((await TUEREN.rsErsatzGeben({ dinge: ["fahrzeug:f2"] }, wer("chefin"))).text).toBe("Dieses Fahrzeug hat gerade niemand.");
   });
 });

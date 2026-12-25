@@ -102,7 +102,9 @@ const bild = (fg) => [fg.fahrzeugId || "", fg.plaetze ?? "", fg.status].join("|"
 /** Bleibt nur das Auto als Grund, dann ist die Fahrt danach wieder bestätigt. */
 const wiederGut = (x) => !x.hand && x.fg.status === "Problem" && !x.fg.fahrerFehlt && x.alle.every((p) => p.typ === "fahrzeug_problem");
 const NOCH = (x) => (x.fg.status === "Problem" && !wiederGut(x) ? "An dieser Fahrt ist noch etwas anderes offen. Sie steht deshalb weiter auf „Problem“." : "");
-const schritt = (x, neu, wer) => ({ porte: "rsFahrtWagen", wer, hinweis: NOCH(x), args: { fgId: x.fg.id, hand: !!x.hand, bild: bild(x.fg), neu, alt: { fahrzeugId: x.fg.fahrzeugId || null, plaetze: x.fg.plaetze ?? null }, gut: wiederGut(x), probleme: x.alle.filter((p) => p.typ === "fahrzeug_problem").map((p) => p.id) } });
+/** Das Kennzeichen geht mit : die Nachricht an Fahrer und Mitfahrer nennt sonst das alte Auto oder gar keins (SMART-4, 25.12.). */
+const tafel = (x, id) => { const f = x.hand ? null : L(x.q.fahrzeuge).find((y) => y.id === id); return f && txt(f.kennzeichen) ? { kennzeichen: txt(f.kennzeichen) } : x.hand ? {} : { kennzeichen: null }; };
+const schritt = (x, neu, wer) => ({ porte: "rsFahrtWagen", wer, hinweis: NOCH(x), args: { fgId: x.fg.id, hand: !!x.hand, bild: bild(x.fg), neu: { ...neu, ...tafel(x, neu.fahrzeugId) }, alt: { fahrzeugId: x.fg.fahrzeugId || null, plaetze: x.fg.plaetze ?? null, ...(x.hand ? {} : { kennzeichen: x.fg.kennzeichen || null }) }, gut: wiederGut(x), probleme: x.alle.filter((p) => p.typ === "fahrzeug_problem").map((p) => p.id) } });
 export async function fahrtSchritt(t, HAUS, wer, selbst = "") {
   const x = await fahrt(t, HAUS, wer); if (x.grund) return x.grund; const l = await fahrtFrei(x), v = selbst ? l.find((y) => y.fahrzeugId === selbst) : l[0]; if (!v) return selbst ? "Dieses Fahrzeug ist nicht mehr frei." : `Für ${wo(x.fg)} ist kein Fahrzeug mit ${L(x.fg.mitfahrer).length + 1} Plätzen frei.`;
   const { sitzplaetze } = await import("../../../modules/fahrgemeinschaft/logic.js"); return schritt(x, { fahrzeugId: v.fahrzeugId, plaetze: sitzplaetze(L(x.q.fahrzeuge).find((f) => f.id === v.fahrzeugId)) }, `${wo(x.fg)}: ${kz(v)}`);
@@ -137,7 +139,13 @@ export async function fahrtenMit({ alt, neu, maId, sperrt }, HAUS, wer) {
     const x = await fahrt({ art, id: f.id }, HAUS, wer); if (x.grund) continue; const n = L(x.fg.mitfahrer).length, tag = txt(x.fg.datum).slice(0, 10), auto = (id) => L(x.q.fahrzeuge).find((y) => y.id === id), wagen = auto(neu);
     const passt = wagen && sitzplaetze(wagen) >= n && !fahrzeugNutzungssperre(wagen, new Date(`${tag}T12:00:00`)) && !F.some((y) => y.fahrzeugId === neu && y.datum === tag && y.id !== f.id && y.fahrer !== maId), nimm = passt ? neu : ((await fahrtFrei(x)).find((v) => v.fahrzeugId !== neu) || {}).fahrzeugId;
     if (!nimm) { offen.push(wo(x.fg)); continue; }
-    const s = schritt(x, { fahrzeugId: nimm, plaetze: sitzplaetze(auto(nimm)) }, `${wo(x.fg)}: ${kz(auto(nimm))}`); schritte.push({ ...s, dazu: wo(x.fg), ...(sperrt ? { args: { ...s.args, alt: { ...s.args.alt, fahrzeugId: null } } } : {}) });
+    const s = schritt(x, { fahrzeugId: nimm, plaetze: sitzplaetze(auto(nimm)) }, `${wo(x.fg)}: ${kz(auto(nimm))}`); schritte.push({ ...s, dazu: wo(x.fg), ...(sperrt ? { args: { ...s.args, alt: { ...s.args.alt, fahrzeugId: null, ...(art === "fg" ? { kennzeichen: null } : {}) } } } : {}) });
   }
   return { schritte, offen };
+}
+/** Das passendste freie Auto für eine Person, deren Auto `alt` nicht fahren darf : zuerst eins, das alle ihre eingetragenen Fahrten trägt, sonst eins für heute (die übrigen Fahrten findet `fahrtenMit`). → Kennung oder "". */
+export async function ersatzFuer({ q, alt, maId, heute }) {
+  const R = await FG(), F = await fahrten(), meine = [...L(await R.fahrgemeinschaftenRepository.liste()).filter((f) => LEBT.includes(f.status)), ...L(await R.fahrgemeinschaftRepository.liste()).filter((f) => !f.deletedAt && !f.storniert)].filter((f) => f.fahrzeugId === alt && txt(f.datum).slice(0, 10) >= heute);
+  const ganz = { von: heute, bis: meine.map((f) => txt(f.datum).slice(0, 10)).sort().at(-1) || heute, maId, plaetzeNoetig: Math.max(1, ...meine.map((f) => L(f.mitfahrer).length + 1)) }, ohneHalter = (l) => l.find((v) => !txt((L(q.fahrzeuge).find((x) => x.id === v.fahrzeugId) || {}).mitarbeiterId));
+  const v = ohneHalter(await frei({ q, F, b: ganz, ausser: [alt] })) || ohneHalter(await frei({ q, F, b: { von: heute, bis: heute, maId, plaetzeNoetig: 1 }, ausser: [alt] })); return v ? v.fahrzeugId : "";
 }
