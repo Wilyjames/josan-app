@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1974,
+ "anzahl": 1975,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -874,6 +874,7 @@
   "src/__tests__/mod-mab3-1111/p004-ma-material-browser.test.js",
   "src/__tests__/mod-unterkunft-1111/p029-uk-karte-format.test.js",
   "src/__tests__/mod-unterkunft-1111/uk-bedarf-soll-ohne-doppel-pglite.test.js",
+  "src/__tests__/motoren-1225/erfahrung-pglite.test.js",
   "src/__tests__/n1-reseau-1213/reseau-n1-alle-sinne-einmal-pglite.test.js",
   "src/__tests__/n1-reseau-1213/reseau-n1-antraege-23514-pglite.test.js",
   "src/__tests__/n1-reseau-1213/reseau-n1-client-fehler-meldung-pglite.test.js",
