@@ -1012,10 +1012,10 @@
    "id": "audit.nkErfassen",
    "titre_de": "Abweichung erfassen (Register)",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:252",
-    "src/modules/audit/components/NkRegister.jsx:275",
-    "src/modules/audit/components/NkRegister.jsx:882",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:250",
+    "src/modules/audit/components/NkRegister.jsx:273",
+    "src/modules/audit/components/NkRegister.jsx:878",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:526",
     "src/lib/audit/nichtkonformitaeten.js:598"
    ],
@@ -1111,9 +1111,9 @@
    "id": "audit.nkBewerten",
    "titre_de": "Abweichung bewerten",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:460",
-    "src/modules/audit/components/NkRegister.jsx:605",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:457",
+    "src/modules/audit/components/NkRegister.jsx:601",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:616",
     "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
@@ -1158,9 +1158,9 @@
    "id": "audit.nkSofortmassnahme",
    "titre_de": "Sofortmaßnahme festhalten",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:466",
-    "src/modules/audit/components/NkRegister.jsx:634",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:463",
+    "src/modules/audit/components/NkRegister.jsx:630",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:636",
     "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
@@ -1204,9 +1204,9 @@
    "id": "audit.nkUrsacheFesthalten",
    "titre_de": "Ursachen festhalten (5 Warum)",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:472",
-    "src/modules/audit/components/NkRegister.jsx:647",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:469",
+    "src/modules/audit/components/NkRegister.jsx:643",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:663",
     "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
@@ -1243,9 +1243,9 @@
    "id": "audit.nkMassnahmeHinzufuegen",
    "titre_de": "Maßnahme hinzufügen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:484",
-    "src/modules/audit/components/NkRegister.jsx:670",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:481",
+    "src/modules/audit/components/NkRegister.jsx:666",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:691",
     "src/lib/audit/nichtkonformitaeten.js:1094"
    ],
@@ -1284,9 +1284,9 @@
    "id": "audit.nkMassnahmeZurueckziehen",
    "titre_de": "Maßnahme zurückziehen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:420",
-    "src/modules/audit/components/NkRegister.jsx:765",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:417",
+    "src/modules/audit/components/NkRegister.jsx:761",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:765"
    ],
    "ecrit": [
@@ -1323,9 +1323,9 @@
    "id": "audit.nkKorrekturMelden",
    "titre_de": "Korrektur als erledigt melden",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:414",
-    "src/modules/audit/components/NkRegister.jsx:749",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:411",
+    "src/modules/audit/components/NkRegister.jsx:745",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:799"
    ],
    "ecrit": [
@@ -1362,9 +1362,9 @@
    "id": "audit.nkWirksamkeitPruefen",
    "titre_de": "Wirksamkeit prüfen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:501",
-    "src/modules/audit/components/NkRegister.jsx:778",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:498",
+    "src/modules/audit/components/NkRegister.jsx:774",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:849"
    ],
    "ecrit": [
@@ -1401,9 +1401,9 @@
    "id": "audit.nkErklaerungAnfordern",
    "titre_de": "Erklärung anfordern",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:478",
-    "src/modules/audit/components/NkRegister.jsx:714",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:475",
+    "src/modules/audit/components/NkRegister.jsx:710",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:903"
    ],
    "ecrit": [
@@ -1440,9 +1440,9 @@
    "id": "audit.nkErklaerungZurueckziehen",
    "titre_de": "Frage zurückziehen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:448",
-    "src/modules/audit/components/NkRegister.jsx:737",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:445",
+    "src/modules/audit/components/NkRegister.jsx:733",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:956"
    ],
    "ecrit": [
@@ -1515,9 +1515,9 @@
    "id": "audit.nkSchliessen",
    "titre_de": "Abweichung schließen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:519",
-    "src/modules/audit/components/NkRegister.jsx:808",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:516",
+    "src/modules/audit/components/NkRegister.jsx:804",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:1013"
    ],
    "ecrit": [
@@ -1558,9 +1558,9 @@
    "id": "audit.nkWiedereroeffnen",
    "titre_de": "Abweichung wieder öffnen",
    "appels": [
-    "src/modules/audit/components/NkRegister.jsx:523",
-    "src/modules/audit/components/NkRegister.jsx:833",
-    "src/modules/audit/components/NkRegister.jsx:200",
+    "src/modules/audit/components/NkRegister.jsx:520",
+    "src/modules/audit/components/NkRegister.jsx:829",
+    "src/modules/audit/components/NkRegister.jsx:198",
     "src/lib/audit/nichtkonformitaeten.js:1042"
    ],
    "ecrit": [
@@ -4278,7 +4278,7 @@
    "id": "tech.audit.nkInfoStil",
    "appels": [
     "src/modules/audit/components/nkInfoZielStil.js:32",
-    "src/modules/audit/components/NkRegister.jsx:141"
+    "src/modules/audit/components/NkRegister.jsx:139"
    ],
    "raison": "insertion d'une feuille de style dans <head> (zone tactile du ⓘ), affichage seulement"
   },
@@ -4355,7 +4355,7 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/audit/components/NkRegister.jsx:200",
+   "ort": "src/modules/audit/components/NkRegister.jsx:198",
    "raison": "appel indexé REGISTER[nom](…) — toutes les écritures du registre des écarts passent par cette ligne, invisible au grep (ni `.methode(` ni sSet)"
   },
   {
