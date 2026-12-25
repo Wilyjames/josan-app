@@ -37,13 +37,13 @@ export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
   if (wen) { const w = wen[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|melde?)\\S*\\s+(?:an\\s+|dem\\s+|der\\s+)?${w}(?:\\s+bescheid)?\\s*(?:[,:]\\s*(?:dass\\s+)?|\\s+dass\\s+)(.{3,})$`, "iu").exec(s))) return `Schick ${wen[1]} eine Nachricht: ${gross(anDich(m[1].trim()))}`;
     if ((m = new RegExp(`^${w}\\s+(?:kommt\\s+(.*?)\\s*(?:später|zu\\s+spät)|verspätet\\s+sich(.*))$`, "iu").exec(s)) && String(m[1] || m[2] || "").length < 40) return AN("der Einsatzleitung", `${wen[1]} kommt ${`${String(m[1] || m[2] || "").trim()} später`.trim()}`, jetzt); }
-  { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich, bekannt: !!ich && namen.includes(ich) }); if (b) return b; }
+  { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich, bekannt: !!ich && namen.includes(ich) }); if (b && String(b).toLowerCase() !== s.toLowerCase()) return b; }
   // Z0 25.12 : elf Sätze, auf die etwas anderes kam
   if (/\bwer\b.*\b(?:bei|mit)\s+mir\b.*\b(?:team|schicht|baustelle)\b/iu.test(s) && !/\b(?:morgen|gestern|\p{L}*tag|mittwoch)(?![\p{L}])/iu.test(s)) return "Wer ist heute in meinem Team?";
   if (/\bpause\b/iu.test(s) && /\bwie\s+lang\S*/iu.test(s) && !/\bnoch\b/iu.test(s)) return "Wie lang ist die Pause?";
   if ((m = /^(?:sipla|betra)\s+(?:für|von|in)\s+(.{3,40})$/iu.exec(s))) return `Hat ${gross(m[1])} eine Betra?`;
   if (/^(?:neue|letzte|gibt\s+es\s+(?:neue\s+)?)\s*änderung\S*\b.*\bbaustelle$/iu.test(s)) return "Was hat sich auf meiner Baustelle geändert?";
-  if ((m = /^(?:die\s+|das\s+|der\s+)?(lampe|handlampe|warnlampe|funkgerät|akku|bohrmaschine|leiter|horn)\s+(?:nr\.?\s*)?(\d{1,4})\s+(?:is\s+|ist\s+)?(?:defekt|kaputt|hin|geht\s+nicht)$/iu.exec(s))) return `${gross(m[1])} ${m[2]} ist kaputt`;
+  if ((m = /^(?:die\s+|das\s+|der\s+)?(lampe|handlampe|warnlampe|funkgerät|akku|bohrmaschine|leiter|horn)\s+(?:nr\.?\s*)?(\d{1,4})\s+(?:is\s+|ist\s+)?(?:defekt|kaputt|hin|geht\s+nicht)$/iu.exec(s))) return AN("der Materialwirtschaft", `${gross(m[1])} ${m[2]} ist kaputt`, jetzt);
   if ((m = /^(?:bitte\s+)?(?:schickt?|bringt?|liefert?)\s+uns\s+(?:bitte\s+)?(.+?)\s+(?:nach|zur|auf|in|zu)\s+(.{3,40})$/iu.exec(s))) return AN("der Materialwirtschaft", `Bitte schickt ${m[1]} nach ${m[2].replace(/^\p{Ll}/u, (c) => c.toUpperCase())}`, jetzt);
   if (wen && (m = /\b(?:krank|grank)\s*(?:ge|g)?(?:schrieben|schriem|meldet)?\s+(?:is(?:t)?\s+)?bis\s+(.{3,30})$/iu.exec(s))) return `${wen[1]} ist krank bis ${gross(m[1])}`;
   if (/^(?:wir|ich)\s+(?:brauchen?|benötigen?)\s+(?:\S+\s+){0,3}(?:handschuhe?|warnwesten?|helme?n?|sicherheitsschuhe|schutzbrillen?|gehörschutz|jacken?|hosen?|arbeitskleidung|psa)$/iu.test(s)) return AN("der Materialwirtschaft", s, jetzt);
