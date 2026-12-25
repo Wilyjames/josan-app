@@ -4,7 +4,7 @@
 //  V5 « Ce que coûte l'attente » : jusqu'à quand la solution reste possible. Trois faits seulement, lus dans l'app : la Schicht commence, la voiture part, le lit de cette nuit ne se réserve plus d'ici.
 //  Pas de donnée : null, et l'écran se tait. Aucune limite inventée.
 // ============================================================
-import { berlinInstant, berlinTag, berlinTageDiff, DAYS } from "../dates.js";
+import { berlinInstant, berlinTag, berlinTageDiff, berlinTagPlus, DAYS } from "../dates.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), und = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`), einmal = (l) => [...new Set(l)];
 /** Un moment de Berlin : le jour, et l'heure « 05:30 ». → ISO | "" */
@@ -27,8 +27,16 @@ export function effektVon(wege, { jetzt = new Date(), ziel = 0 } = {}) {
 
 /** La limite la plus proche encore devant nous. @param punkte [{ am: ISO, warum }] → { am, warum } | null */
 export function fristAus(punkte, jetzt = new Date()) { const t = new Date(jetzt).getTime(), l = L(punkte).filter((p) => p && p.am && p.warum && Date.parse(p.am) > t).sort((a, b) => Date.parse(a.am) - Date.parse(b.am)); return l.length ? { am: l[0].am, warum: l[0].warum } : null; }
+const NUR_TAG = /^\d{4}-\d\d-\d\d$/, ARBEIT = /^An dem Tag beginnt die Arbeit/u;
+/** Die Stadt schreibt immer eine Uhrzeit dazu. Aus einem bloßen Tag wird darum der wahre Zeitpunkt : der Beginn der frühesten Schicht dieses Tages, wenn die Machbarkeit ihn gelesen hat ; sonst Mitternacht in Berlin (bei Arbeit der Anfang des Tages, bei « bis dahin gilt … » sein Ende). */
+export function fristGenau(frist, machbar = null) {
+  if (!frist || !frist.am) return frist || null; const arbeit = ARBEIT.test(txt(frist.warum)), tag = NUR_TAG.test(txt(frist.am)) ? frist.am : arbeit ? berlinTag(new Date(frist.am)) : ""; if (!tag) return frist;
+  if (arbeit) { const l = Object.values((machbar && machbar.je) || {}).filter((x) => x.iso === tag).map((x) => ({ am: momentVon(tag, txt(x.uhrzeit).split(/[-–]/)[0]), ort: txt(x.ort) })).filter((x) => x.am).sort((a, b) => Date.parse(a.am) - Date.parse(b.am)); if (l.length) return { am: l[0].am, warum: `danach hat die Schicht${l[0].ort ? ` ${l[0].ort}` : ""} schon begonnen` }; }
+  const am = momentVon(arbeit ? tag : berlinTagPlus(tag, 1)); return am ? { ...frist, am } : frist;
+}
 /** « Nur bis heute 18:00: danach beginnt die Schicht. » ; plus de limite, ou elle est passée : "" */
 export function fristText(frist, jetzt = new Date()) {
+  if (frist && NUR_TAG.test(txt(frist.am))) return frist.warum && frist.am >= berlinTag(new Date(jetzt)) ? `Nur bis ${tagWort(frist.am, jetzt)}: ${frist.warum.replace(/\.$/, "")}.` : "";   // nur ein Tag : keine erfundene Uhrzeit (« 01:00 » war Mitternacht in London)
   if (!frist || !frist.am || !frist.warum || !(Date.parse(frist.am) > new Date(jetzt).getTime())) return ""; const d = new Date(frist.am), zeit = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
   const nacht = zeit === "00:00", tag = berlinTag(nacht ? new Date(d.getTime() - 60000) : d); return `Nur bis ${tagWort(tag, jetzt)} ${nacht ? "24:00" : zeit}: ${frist.warum.replace(/\.$/, "")}.`;
 }

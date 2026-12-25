@@ -15,7 +15,7 @@
 //      sont retirées de la file (takeRecords) — elles ne le réveillent jamais.
 // ============================================================
 import { hfTexteAn, istPaieView, texteNeu, menuWort, MENU_WORT } from "../../lib/hotfixTexte1214.js"; import { v2RevueMelden } from "../../lib/v2Revue1222.js";
-import { kannKlar, klaresWort, klaresZitat } from "../../lib/klareWorte1225.js";
+// Chef, 25.12.2026 : « Tout doit être remis comme c'était avant » — die Knöpfe und Reiter tragen wieder ihren alten Namen ; die Tabelle klareWorte1225.js kennt nur noch Wily (beide Namen).
 import "./hfTexte1214.css";
 
 const ATTR = "data-hf-texte-1214";
@@ -57,20 +57,10 @@ function vorherText(node) {
   return p && p.nodeType === 3 ? p.nodeValue || "" : "";
 }
 
-// 25.12 (Chef : des mots clairs) : seulement un bouton, un onglet, un titre ou une étiquette du CONTENU ; jamais une liste de choix, une case, une ligne de données.
-const WORT_ORT = "button,[role=tab],[role=button],summary,h1,h2,h3,h4,h5,.sec-t,.lbl,label", WORT_NIE = ".aufg-filter,.taa-filter,.jw,.zentrale,.mainbar,.side,.side-nav,.nav-faden,.mobbar,[role=listbox],[role=menu],.wochenblatt,[data-hf-roh]";
-function wortKlar(node, text) {
-  const el = node.parentElement, ort = el && el.closest(WORT_ORT);
-  if (!ort || !el.closest(".shell .content") || el.closest(NIE) || el.closest(WORT_NIE)) return text;
-  return klaresWort(aktuelleView, text);
-}
-
 /** Réécrit un nœud texte (jamais dans la paie). Exportée pour le banc. */
 export function knotenNeu(node) {
   if (!node || node.nodeType !== 3) return;
   const roh = node.nodeValue || "", vor = vorherText(node);
-  if (roh.includes("„") && !gesperrt(node.parentElement || document.body)) { const z = klaresZitat(aktuelleView, roh); if (z !== roh) { setzen(node, roh, z); return; } }   // un texte qui cite un bouton le cite par son mot d'aujourd'hui
-  if (kannKlar(roh)) { const k = wortKlar(node, roh); if (k !== roh) { setzen(node, roh, k); return; } }
   if (texteNeu(roh, vor) === roh && !MENU_ERSTE.has(roh.trim())) return;   // Z4 23.12 : rien à réécrire → ne pas chercher ses parents (163 ms à l'ouverture de Stammdaten, ×4) ; même résultat
   if (nieAnfassen(node)) return;
   const dv = node.parentElement.closest("[data-view]");

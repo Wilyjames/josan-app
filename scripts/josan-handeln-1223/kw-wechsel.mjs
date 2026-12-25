@@ -1,0 +1,14 @@
+// A4 (25.12.2026) — die Woche wechseln : Pfeile im Kopf und im Fenster « Material ausgeben & zurücknehmen » ; sagt, ob Zeitraum UND Inhalt sich ändern.
+//   BANK_TMP=<d> node scripts/josan-handeln-1223/kw-wechsel.mjs --karte <tsv> --quelle http://127.0.0.1:5199 --aus <d> [--breite 390]
+process.env.TZ = "Europe/Berlin"; const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), breite = Number(arg("breite", "1440")), bank = await bankStarten({ karte: arg("karte"), quelle: arg("quelle") });
+const s = await bank.sitzung({ drole: arg("drole", "chefin"), breite, planspiel: false, skala: 1 }), p = s.page;
+const text = () => p.evaluate(() => (document.querySelector("main") || document.body).innerText), kw = async () => ((await p.evaluate(() => document.body.innerText)).match(/KW \d+ · [\d.\- –]+/u) || ["?"])[0];
+const pfeile = () => p.evaluate(() => [...document.querySelectorAll("button")].filter((b) => /^[‹›◀▶<>]$/u.test(b.innerText.trim()) || /(vorige|nächste|vorherige|zurück|weiter).*woche|woche.*(zurück|vor|weiter)/iu.test(b.getAttribute("aria-label") || b.title || "")).map((b, i) => { b.dataset.kwp = i; const r = b.getBoundingClientRect(); return `${i}:${b.innerText.trim()}|${b.getAttribute("aria-label") || b.title}|${Math.round(r.top)}|${r.width > 1 ? "da" : "zu"}`; }));
+for (const weg of arg("wege", "/material").split(",")) {
+  await s.geh(weg); await s.ruhig(6000); const l = await pfeile(); console.log(weg, l.join(" ; "));
+  for (const z of l) { const [i, rest] = [z.split(":")[0], z]; if (!rest.endsWith("da")) continue; const v = await kw(), t = await text(); await p.locator(`[data-kwp="${i}"]`).click({ timeout: 4000 }).catch((e) => console.log("ROT", e.message.split("\n")[0])); await p.waitForTimeout(2500); const t2 = await text(); console.log("  ", z, "→", v, "⇒", await kw(), t === t2 ? "INHALT GLEICH" : "Inhalt neu"); await pfeile(); }
+}
+const auf = p.getByText(/Material ausgeben & zurücknehmen|Ausgabe · Rückgabe/u).first(); if (await auf.count()) { await auf.click(); await p.waitForTimeout(2500); const l = await pfeile(); console.log("Fenster", l.join(" ; "));
+  for (const z of l) { if (!z.endsWith("da")) continue; const i = z.split(":")[0], a = await p.evaluate(() => document.body.innerText); await p.locator(`[data-kwp="${i}"]`).click({ timeout: 4000 }).catch((e) => console.log("ROT", z, e.message.split("\n")[0])); await p.waitForTimeout(1500); const b = await p.evaluate(() => document.body.innerText); console.log("  ", z, a === b ? "GLEICH" : "neu", (b.match(/KW ?\d+[^\n]{0,30}/gu) || []).slice(0, 4).join(" / ")); } await p.screenshot({ path: `${arg("aus")}/kw-fenster-${breite}.png` }); }
+await s.zu(); await bank.zu(); process.exit(0);

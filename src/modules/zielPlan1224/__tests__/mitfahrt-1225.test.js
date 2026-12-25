@@ -42,4 +42,5 @@ it("voiture pleine, autre jour, autre lieu : personne n'y monte ; Fahrten pas lu
 it("une Fahrgemeinschaft ne se complète pas d'ici : le service l'apprend sur la carte", async () => {
   const a = await mitFahrten(auftrag(), welt([]), { ...O, eingetragen: async () => [fahrt(0, { fgId: "fg1" })] }); expect(a.args.fahrten).toBeUndefined(); expect(a.nachJa.fahrten.stand).toBe("offen"); expect(a.nachJa.fahrten.text).toContain("In der Fahrgemeinschaft eintragen: Testperson 001 in die Fahrt aufnehmen");
 });
+it("même voiture, mêmes jours : une phrase pour tous", () => { const z = (n, t) => ({ wort: `P${n} fährt bei X mit`, maId: `${n}`, tag: t }), woche = (n) => [0, 1, 2, 3, 4].map((t) => z(n, t)); expect(zusteigText([...woche(1), ...woche(2), ...woche(3)])).toBe("P1, P2 und P3 fahren bei X mit (Mo bis Fr)"); expect(zusteigText([z(1, 0), z(1, 2), z(2, 0)])).toBe("P1 fährt bei X mit (Mo, Mi), P2 fährt bei X mit (Mo)"); });
 it("plus de trois phrases : un nombre", () => { expect(zusteigText([1, 2, 3, 4].map((n) => ({ wort: `P${n} fährt bei X mit`, maId: `${n}`, tag: 0 })))).toBe("4 Personen fahren in eingetragenen Fahrten mit"); });
