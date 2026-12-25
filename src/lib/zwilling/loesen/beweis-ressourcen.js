@@ -5,6 +5,9 @@
 //    das Ding steht nicht mehr im Modell → weg, aber nur wenn die Quelle es wirklich kennt (sonst kein Urteil, nie « geprüft »)
 //  Ein Druck kann ein Problem in ein anderes verwandeln (nicht angekommen, Vertrag läuft aus und jemand wohnt noch dort) : FOLGE sagt es, dann ist es nicht gelöst.
 // ============================================================
+import { verlaufAkteur } from "../../akteurKarte.js";
+import { fuersBuero, hausHolen } from "./beweis-hausTor.js";
+
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim(), tag = (x) => txt(x).slice(0, 10);
 const FEHLT = (was) => new Error(`${was} nicht gelesen`), OFFEN = new Set(["blockiert", "offen"]);
 const mitId = (l, id) => L(l).some((x) => txt(x.id) === id), person = (g, id) => mitId(g.mitarbeiter, id);
@@ -26,7 +29,7 @@ export const ARTEN = Object.freeze({
 });
 /** « problem: » gibt es in zwei Häusern ; unter « fahrzeug » ist es das der Fahrt. « anfrage: » ist sonst eine Tankanfrage (beweis-leser.js). */
 export function artVon(ursache, id) { const m = /^([a-z]+):(.+)$/s.exec(txt(id)); if (!m) return null; const art = m[1] === "problem" && ["fahrzeug", "fahrt"].includes(ursache) ? "fahrtproblem" : m[1] === "bedarf" && !m[2].includes("|") ? "wohnbedarf" : m[1]; return Object.hasOwn(ARTEN, art) && (art !== "anfrage" || ursache === "fahrzeug") ? { art, id: m[2] } : null; }
-export const kennt = (ursache, dinge) => dinge.length > 0 && dinge.every((d) => artVon(ursache, d.id));
+export const kennt = (ursache, dinge) => fuersBuero((verlaufAkteur() || {}).drole) && dinge.length > 0 && dinge.every((d) => artVon(ursache, d.id));
 
 /** Was danach statt des alten Problems dasteht. → Grund ; "" : nichts Besonderes, das Modell urteilt ; false : wirklich erledigt */
 const FOLGE = {
@@ -38,8 +41,8 @@ const FOLGE = {
 
 /** Das Modell eines Hauses auf frischen Quellen. → { gelesen, objekte, heute, woche } ; für Bänke austauschbar (Q.haus). */
 export async function hausLesen(ort, Q) {
-  const [I, J, W, S, R, K, D, T, A] = await Promise.all([import("../../../modules/planspiel1215/host/innen.js"), import("../../../modules/planspiel1215/host/innenQuellenJe.js"), import("../../../modules/planspiel1215/host/innenW2Modell1222.js"), import("../../../modules/planspiel1215/host/serverSicht1223.js"), import("../../roles.js"), import("../../../modules/planspiel1215/lesen/innen/kw.js"), import("../../../modules/planspielFassung/direkt/schalterDirekt.js"), import("../../dates.js"), import("../../akteurKarte.js")]);
-  const profil = (A.verlaufAkteur() || {}).drole || null, stand = await Q.stand(), heute = T.berlinTag(Q.jetzt()); if (!profil || !stand || !Array.isArray(stand.weeks)) throw FEHLT("Plan");
+  const profil = (verlaufAkteur() || {}).drole || null, H = await hausHolen(profil); if (!H) throw FEHLT("Plan"); const [I, J, W, S, K, D] = H, [R, T] = await Promise.all([import("../../roles.js"), import("../../dates.js")]);
+  const stand = await Q.stand(), heute = T.berlinTag(Q.jetzt()); if (!stand || !Array.isArray(stand.weeks)) throw FEHLT("Plan");
   const basis = I.innenQuellen({ leitstand: { weeks: stand.weeks, projekte: stand.projekte } }, { stammdatenMitarbeiter: (stand.sd || {}).mitarbeiter, baustellenNamen: (stand.sd || {}).baustellen, an: D.direktAn }), rechte = S.leseAnsichten(R.ansichtenVon(profil) || [], basis), mod = await W.W2_MODELLE[ort]();
   const gelesen = W.mitSchichtende(await J.innenQuellenJe(ort, basis, { mod, rechte, profil, an: D.direktAn })), kw = K.kwGrenzen(K.kwVon(heute)), M = mod.modell({ gelesen, heute, rechte, profil }); if (!M || M.verweigert) throw FEHLT(ort);
   return { gelesen, objekte: L(M.objekte), heute, woche: kw };
