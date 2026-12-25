@@ -97,7 +97,8 @@ export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt =
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }
     if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
-    if (OEFFNET(b) || LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "öffnet den Plan mit den Besten" : wirkung, plan: PLAN(b), alle: !PLAN(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
+    const Z = (n) => txt((L(b.entwurf && b.entwurf.zeilen).find((z) => txt(z[0]) === n) || [])[1]), kern = Z("Ersatz") ? `${Z("Ersatz")}: ${Z("Schicht")}` : Z("Neu") && Z("Bisher") ? `${Z("Neu")} statt ${Z("Bisher")}` : wirkung;
+    if (OEFFNET(b) || LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "öffnet den Plan mit den Besten" : kern, plan: PLAN(b), alle: !PLAN(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
   }
   return aus;
 }

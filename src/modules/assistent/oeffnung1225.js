@@ -14,19 +14,19 @@ export const OEFFNUNG_FRAGEN = Object.freeze({
   lohn: [["Fehlende Stunden", "Wo fehlen noch Stunden?"], ["Vorschüsse", "Welche Vorschüsse sind offen?"]], qm: [["Überfällige Abweichungen", "Welche Abweichungen sind überfällig?"], AB, NEU], statistiker: [["Auslastung", "Wie ist die Auslastung diese Woche?"], ["Stunden im Vergleich", "Wie viele Stunden diese Woche im Vergleich zur letzten Woche?"]],
 });
 export const fragenFuerBeruf = (drole) => [...(OEFFNUNG_FRAGEN[drole] || [NEU]), SELBST];
-const L = (x) => (Array.isArray(x) ? x : []), LEER = /^(?:kein|nichts|niemand|null\b|0\b|es (?:gibt|ist|sind|wurde|hat sich) (?:kein|nichts)|(?:heute|seit gestern)[^.]*(?:kein|nichts))|nicht gelesen|nicht lesen|keine[nr]? zugriff|gehört nicht zu|in deinem bereich steht kein|\balle \d+[^.]*bestätigt|: (?:kein|nichts)/iu;
+const L = (x) => (Array.isArray(x) ? x : []), LEER = /^(?:kein|nichts|niemand|null\b|0\b|es (?:gibt|ist|sind|wurde|hat sich) (?:kein|nichts)|(?:heute|seit gestern)[^.]*(?:kein|nichts))|nicht gelesen|nicht lesen|keine[nr]? zugriff|gehört nicht zu|\bsteht (?:im verlauf )?kein|\balle (?:\d+|geplanten)[^.]*(?:bestätigt|besetzt|da|vollständig)|: niemand |: (?:kein|nichts)/iu;
 /** Die erste Zeile, die etwas sagt. Ein Kopf wie « Das läuft ab, soweit … : » ist keine Zeile. */
 export function kernzeile(f) {
   if (!f || f.art === "refus" || f.art === "praezisierung") return null; const l = L(f.saetze).map((s) => txt(s && s.text)).filter(Boolean); if (!l.length || LEER.test(l[0])) return null;
   const gut = l.filter((t) => !LEER.test(t) && !/:$/u.test(t) && !LEER.test(t.replace(/^[^:]{2,30}:\s*/u, ""))); return gut[0] || null;
 }
 /** → { f } | null. `stellen` und `vorrat` nur für die Bank. */
-export async function oeffnung({ kontext, welt, sprache = "de", vorrat = fragenVorrat(), stellen = frageStellen, sagen = formulieren, fragen = null } = {}) {
+export async function oeffnung({ kontext, welt, sprache = "de", vorrat = fragenVorrat(), stellen = frageStellen, sagen = formulieren, fragen = null, tag = null } = {}) {
   if (!kontext || !kontext.drole || sprache !== "de") return null; const zeilen = [], chips = [];
   for (const [kurz, q] of fragen || fragenFuerBeruf(kontext.drole)) {
     let e = null; const w = () => ({ ...(welt() || {}), fragen: vorrat.welt, nachgelesen: vorrat.nachgelesen });
     try { for (let i = 0; i < 4; i += 1) { const w0 = w(); e = stellen(q, kontext, w0); if (!e || !e.laedt || !e.laedt.length) break; await vorrat.holen(e.laedt, { drole: kontext.drole, kontoId: kontext.kontoId, person: kontext.person || null, kontext, weeks: (w0.data && w0.data.weeks) || null }, e.frageGelesen); } } catch { e = null; }
     if (!e || !e.erkannt || e.refus || (e.laedt && e.laedt.length)) continue; let z = null; try { z = kernzeile(sagen(e, sprache)); } catch { z = null; } if (!z || zeilen.includes(z)) continue; zeilen.push(z); chips.push({ text: kurz, frage: q });
   }
-  return zeilen.length ? { f: { sprache: "de", art: "antwort", kurz: true, saetze: [{ text: "Das ist neu oder wird bald wichtig.", kopf: true }, ...zeilen.map((text) => ({ text }))], gesten: [], vorschlaege: chips } } : null;
+  return zeilen.length ? { f: { sprache: "de", art: "antwort", kurz: true, saetze: [{ text: "Das ist neu oder wird bald wichtig.", kopf: true }, ...zeilen.map((text) => ({ text }))], gesten: [], vorschlaege: [...chips, ...(tag ? [{ text: "Der ganze Tag", frage: tag }] : [])] } } : null;
 }

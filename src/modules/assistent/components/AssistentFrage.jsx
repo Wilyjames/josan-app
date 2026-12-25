@@ -422,7 +422,7 @@ export default function AssistentFrage({
   // S1 25.12 (josan:wily_denkt_weiter_1225) : was die Person gleich gefragt hätte (läuft ab, neu seit gestern, von selbst gelaufen), einmal, nach der Öffnung und solange niemand etwas gefragt hat.
   const drOeffnung = viel && !maModus && kontext && kontext.drole && sprache === "de" && fragen.an() && denktAn() && !faden.some((x) => !x.briefing || x.oeffnung) ? kontext.drole : null;
   useEffect(() => {
-    if (!drOeffnung) return undefined; let lebt = true; const uhr = setTimeout(() => import("../oeffnung1225.js").then((m) => m.oeffnung({ kontext, welt: weltBasis, sprache })).then((b) => { if (lebt && b) setFaden((l) => (l.some((x) => !x.briefing || x.oeffnung) ? l : [...l, { id: "b1", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, oeffnung: true }])); }, () => {}), 2500);
+    if (!drOeffnung) return undefined; let lebt = true; const uhr = setTimeout(() => import("../oeffnung1225.js").then((m) => m.oeffnung({ kontext, welt: weltBasis, sprache, tag: (faden.find((x) => x.id === "a0") || {}).text || null })).then((b) => { if (lebt && b) setFaden((l) => (l.some((x) => !x.briefing || x.oeffnung) ? l : [...l.filter((x) => x.beginnt), { id: "b1", text: "", e: { erkannt: true, frage: null, verstanden: [] }, f: b.f, zeit: (jetzt || new Date()).toISOString(), briefing: true, oeffnung: true }])); }, () => {}), 2500);
     return () => { lebt = false; clearTimeout(uhr); };
   }, [drOeffnung]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [ergebnis, setErgebnis] = useState(null);
