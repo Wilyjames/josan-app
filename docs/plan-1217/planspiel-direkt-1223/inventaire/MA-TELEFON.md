@@ -198,3 +198,6 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 180. 25.12. Boutons de « Heute » : « Alle bestätigen » en un appel par semaine (12 Schichten : 3 s, « 7 von 12 » pendant l'attente) ; « Krankenschein » ouvre le choix de la photo dans l'appui. Les quatre boutons non essayés sont joués et relus au banc. 3000c4aa7cf7bcff3c0342d43b1403489d1f5700
 181. 25.12. Mots clairs de l'app (ma:klare_worte_1225, AUS) : 17 textes, fiche docs/schalter/ma-klare-worte-1225.md ; 360 et 390, aucun bouton coupé.
 182. 25.12. Ville au pouce, page ffdc4ef0dd6 dans l'app : 52 endroits, 417 boutons, 0 sous 44 px, 0 caché, 0 hors écran, à 360 et 390. Rappel puis Rückgängig joués. Feuille c4/stadt-telefon-loesen-1225 @ 2f75686bc4a.
+183. 25.12. Photo du Leistungsnachweis : allait au lundi, va maintenant au jour que la ligne nomme ; relue dans la base au banc. 51085966259a8ab0b953eb79556acebc1f87e522
+184. 25.12. Boutons de « Heute » sans réseau, app fermée, rouverte, puis réseau : 11 Schichten, PSA, Fahrt, Zeiten, Material, Krankenschein, LN et Tankbeleg arrivent une fois chacun, à 360 et 390.
+185. 25.12. Ouverture sur un téléphone lent simulé (processeur ×4, 150 ms, 1,5 Mo/s) : la Schicht du jour à 1,3 s au lieu de 3,1 à 3,5 s (clé perf:ma_start_karte_1225) ; l'app entière reste à environ 3,5 s.
