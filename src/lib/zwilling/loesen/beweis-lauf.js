@@ -2,14 +2,9 @@
 //  DER BEWEIS · DER LAUF (ZWILLING-SMART-3, 25.12.2026). Nach dem Druck liest er die Quelle nach, meldet den Stand und schaut noch eine Weile hin : kommt das Problem zurück, ist die Sache wieder offen.
 //  Kein Knopf, kein Haken, kein zweites « Ja » : die Person tut nichts. Im Hintergrund (Seite verdeckt) wird nicht gelesen. Höchstens LAEUFE zugleich ; nach dem letzten Blick ist Schluss.
 // ============================================================
-import { schalterAn } from "../../schalterKarte.js";
 import { geprueftMerken } from "./geprueft-speicher.js";
-import { beweisAus, bittetNur, DOSSIER_SCHALTER, ERST_MS, naechsteLesung, NOCHMAL_MS } from "./beweis.js";
-
-let forciert = null;
-export function dossierAn() { if (forciert !== null) return forciert; try { return schalterAn(DOSSIER_SCHALTER) === true; } catch { return false; } }
-/** Nur für Bänke : true / false erzwingt, null gibt die Karte zurück. */
-export function dossierSetzen(an) { forciert = an == null ? null : !!an; }
+import { beweisAus, bittetNur, ERST_MS, naechsteLesung, NOCHMAL_MS } from "./beweis.js";
+export { dossierAn, dossierSetzen } from "./dossier-an.js";
 
 const HOECHSTENS_MS = 25000, LAEUFE = 20, LAUF = new Set();
 const verdeckt = () => typeof document !== "undefined" && document.visibilityState === "hidden";

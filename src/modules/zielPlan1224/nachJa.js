@@ -33,6 +33,12 @@ export function schritteVor(a) {
   if (!a || !a.ok || !a.nachJa || !a.nachJa.team) return null;
   return SCHRITTE.map(([id, name]) => ({ id, name, ...(a.nachJa[id] || UNBEKANNT) }));
 }
+/** Une étape n'est pas passée et tout a été repris : le même ordre sans elle. Un appui, et l'étape reste nommée, à inscrire dans son service. */
+export const OHNE = Object.freeze({ unterkunft: { args: "betten", zeile: "Unterkunft", knopf: "Ohne Unterkunft eintragen" }, fahrten: { args: "fahrten", zeile: "Fahrten", knopf: "Ohne Fahrten eintragen" } });
+export function auftragOhne(a, schritt) {
+  const o = OHNE[schritt]; if (!a || !a.ok || !o) return a; const text = `Ging nicht mit: Das trägst du danach bei ${o.zeile} ein`, args = Object.fromEntries(Object.entries(a.args).filter(([k]) => k !== o.args));
+  return { ...a, args, zeilen: a.zeilen.filter(([z]) => z !== o.zeile), offen: [`${text}.`, ...a.offen], ...(a.nachJa ? { nachJa: { ...a.nachJa, [schritt]: { stand: "offen", text } } } : {}) };
+}
 /** Les phrases de la carte que les cinq lignes ne disent pas déjà. */
 export const offenDazu = (a) => { const schon = Object.values(a.nachJa || {}).map((x) => x.text).join(" "); return L(a.offen).filter((s) => !schon.includes(s) && !/^(?:Unterkunft|Fahrzeug|Fahrt|Die Fahrten)\b.*(?:trägst du danach ein|bestätigst du in der Fahrgemeinschaft)\.$/u.test(s)); };
 

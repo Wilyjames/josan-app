@@ -151,7 +151,7 @@ describe("⑤ kein Wily am Seitenanfang", () => {
     // MA : die Bande oben ({…maBand(false)}) ist weg, sie steht am Ende (josan-band-ende), eingeklappt.
     expect(app).not.toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
     expect(app).not.toMatch(/maBand\(false\)/);
-    expect(app).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
+    expect(app).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende"><NachErstemBild>{()=>maBand(true)}</NachErstemBild></div>}</div>');   // 25.12. (perf:ma_erstes_bild_1225) : dieselbe Zeile am Seitenende, sie wartet nur auf das erste Bild
   });
 });
 

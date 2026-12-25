@@ -66,9 +66,9 @@
    "id": "app.josanTuerHandeln",
    "titre_de": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:6171",
-    "src/legacy/App.jsx:6174",
-    "src/legacy/App.jsx:6176"
+    "src/legacy/App.jsx:6161",
+    "src/legacy/App.jsx:6164",
+    "src/legacy/App.jsx:6166"
    ],
    "ecrit": [
     {
@@ -96,13 +96,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/legacy/App.jsx:6171",
+     "ou": "src/legacy/App.jsx:6161",
      "quoi": "cloche au Mitarbeiter via la porte « sende » (mitArbzgTor)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/legacy/App.jsx:6174",
+     "ou": "src/legacy/App.jsx:6164",
      "quoi": "Glocke, nachdem Wily den Plan geschrieben hat",
      "devrait": false
     }
@@ -2778,7 +2778,7 @@
    "id": "app.josanVorschlagSpaeter",
    "appels": [
     "src/legacy/App.jsx:6140",
-    "src/legacy/App.jsx:6160"
+    "src/legacy/App.jsx:6173"
    ],
    "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)"
   },
