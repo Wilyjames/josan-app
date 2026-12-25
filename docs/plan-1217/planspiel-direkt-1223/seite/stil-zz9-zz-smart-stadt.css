@@ -13,3 +13,7 @@
 .smo-g button .pkt{flex:none;width:6px;height:6px;background:#FFCF70;box-shadow:none;animation:none}
 @media(max-width:950px){.smo-g button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#schilder.smartda .s{transition:none}}
+/* Name erst beim Zeigen: Zeichen und Farbe des Hauses bleiben */
+#rahmen #schilder .s.still:not(:hover):not(:focus-visible){min-width:0;padding:4px;background:none;border-color:transparent;box-shadow:none}
+#rahmen #schilder .s.still:not(:hover):not(:focus-visible) .n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #schilder .s.still:is(:hover,:focus-visible){z-index:9}
