@@ -217,3 +217,4 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 199. Reste vu, pas corrigé : bandeau du haut affiché et saisie ouverte, la tête du chat est poussée d'environ 40 px sous le bandeau.
 200. Corrigé (199) : avec le bandeau du haut, la tête du chat reste entière pendant la saisie, mesuré à 390, 412 et 1440. 9d8fb2e338a, une ligne de CSS sur d7b11380954.
 201. Train 56, part 2 : 2007 fichiers, réparés KommTeam (file d'attente et photo), gardes TeamFil, DispoFaden et colonne de Team. d2d66f49bdd. Mesure 412 : très lent 9,4 s, coupé 1,9 s.
+202. Train 56, les 131 fichiers écartés joués avec tous les essais de base de données (206) : 173 verts, 33 rouges déjà rouges avant le train (liste : reprise-1224/MA-TELEFON-ROUGES-ANCIENS-1225.md). Un seul rouge venait du train (signal-einmal), réparé. Scène Tank : 8,4 Go de mémoire au lieu de plus de 13,5. af3286e8da3.
