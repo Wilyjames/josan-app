@@ -41,6 +41,7 @@ teile/b13-voll.js
 kosten.js
 plan-unterschied.js
 anfahrt.js
+film-pisten.js
 stunden.js
 kommt.js
 gelernt.js
