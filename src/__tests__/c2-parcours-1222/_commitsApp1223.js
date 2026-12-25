@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "48d1ee773b226ced7cfc30e9256a59ad1c8d0065",   // Z2 (25.12.2026) : Woche und Monat wirken in jedem Reiter von Finanzen, die Cockpits sagen ihre Woche, liste fermée EIN_EURO_APP
   "dfa6a6f99c0ede748bffd781f57341d259e5630a",   // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen, drei Stellen, liste fermée EIN_EURO_APP
   "c17b73550bdfbc94e626b17399de787a8f0ca64d",   // Z2 (25.12.2026) : Kosten & Erlöse montre le Lohn entier par Schicht, comme la Statistik, quatre endroits, liste fermée ZUG25_APP
   "f548b62a3be19cbd4be432d76229c661fc1b11b0",   // lu le 25.12 (Z2) : JaWarten se charge sans bruit (still), une ligne, liste fermée ZUG25_APP
