@@ -15,3 +15,5 @@
 .teamapp #wily-faden .wtm-blatt{padding-bottom:.25rem}
 body:has(.teamapp #wily-faden) .jd-knopf{display:none}   /* on parle déjà à Wily : son rond ne couvre pas le champ, comme au téléphone du Mitarbeiter */
 #wily-faden .wtb-links[data-ort="antwort"]{padding:0 0 .25rem 2.5rem}
+/* Am Telefon legt .app neben die Chatspalte eine leere: Wilys Chat nimmt beide, sonst rückt er nach rechts. */
+@media (max-width:720px),(max-height:520px) and (max-width:1000px){html #komm-maquette.teamapp #app #chat:has(> .km-wily){grid-column:1 / 3}}
