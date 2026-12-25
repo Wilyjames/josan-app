@@ -157,7 +157,7 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
 describe("11.09 — le tiroir mobile (petit ecran) n'a pas ete abime par le correctif desktop", () => {
   it("le tiroir garde son position:fixed!important propre + son glissement (transform), inchange", () => {
     expect(styles).toMatch(/@media\(max-width:1020px\)\{/);
-    expect(styles).toMatch(/\.side\.no-print\{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;[^}]*transform:translateX\(-106%\)/);
+    expect(styles).toMatch(/\.side\.no-print\{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:(?:344px|21\.5rem);height:100dvh;[^}]*transform:translateX\(-106%\)/);
     expect(styles).toMatch(/\.side\.open\{transform:translateX\(0\)!important\}/);
   });
 

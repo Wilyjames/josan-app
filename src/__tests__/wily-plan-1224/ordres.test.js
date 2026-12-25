@@ -224,7 +224,7 @@ it("« Lasse statt Mila » plant nie beide ein ; eine Nachtschicht, die es dort 
 it("lieber, zusammen mit, langt, zu viele, daheim, alle früher, immer erst ab", async () => {
   const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), U = (s) => { const r = unterwegs(s, { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }); return (r && r.satz) || s; };
   expect(U("bruno will dienstag lieber nach testdorf")).toBe("Versetze Bruno Probst-Probe am 29.12.2026 nach Testdorf BÜ"); expect(U("kira montag mit bruno zusammen")).toBe("Setz Kira Vorlage am 28.12.2026 nach Musterstadt Gbf");
-  expect(U("setz überall wo montag noch leer is wen rein")).toBe("Fülle die offenen Posten am 28.12.2026");
+  expect(unterwegs("setz überall wo mo noch leer is wen rein", { welt: welt(), kontext: kontext(), faden: [], jetzt: JETZT }).satz).toContain("28.12.2026"); expect(U("setz überall wo montag noch leer is wen rein")).toBe("Fülle die offenen Posten am 28.12.2026");
   expect((await lies("dienstag hab ich zu viele leute in musterstadt")).text).toContain("Wer soll raus?"); expect((await lies("in musterstadt langt am dienstag eine sakra")).text).toMatch(/SA/u);
   expect((await lies("bruno bleibt dienstag daheim, sein auto is kaputt")).id).toBe("po_frei"); expect((await lies("am dienstag bitte alle eine stunde früher")).id).toBe("po_versatz"); expect((await lies("testdorf nächste woche immer erst ab 8")).id).toBe("po_zeit");
 });

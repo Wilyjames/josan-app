@@ -2,6 +2,7 @@
 //  DER ZWILLING LÖST · BÜRO, DIE TÜREN (JUMEAU-3, 24.12.2026) — jede führt zu einer Tür, die es schon gibt: Tagesbericht (Funktion übergeben), Rechte, Konten prüfen (Stammdaten), Koordination.
 //  Eine Tür handelt auf GENAU die gezeigten Dinge, liest vorher frisch und sagt für jedes, was nicht ging. Rechte: dieselben wie auf dem Schirm, der Server prüft noch einmal.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfMitarbeiterEinladen, darfRechteAendern, istAdmin, DROLE_LABEL } from "../../roles.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
 import { DIENST, nichts, uhr, viele } from "./vertrag.js";
@@ -35,7 +36,7 @@ export const BUERO_HAUS = Object.freeze({
 async function aufgabeGeben(H, { titel, beschreibung = "", an }, wer) {
   const selbst = an === wer.drole;
   if (!selbst && wer.drole === "qm") { const glocke = `zwilling-hinweis:buero:${an}:${wer.jetzt.getTime().toString(36)}`; await H.glocke({ an: `dispo:${an}`, id: glocke, typ: "info", prioritaet: "wichtig", titel, text: `Hinweis vom Qualitätsmanagement: ${titel}.${beschreibung ? `\n${beschreibung}` : ""}`, ziel: { view: "mein_zwilling" } }); return { glocke }; }   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu
-  return (await H.koordination()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole });
+  return (await H.koordination()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
 }
 const spaet = (l) => (l.some((t) => t && t.glockeFehler) ? ". Noch nicht benachrichtigt." : "");
 async function aufgabenZurueck({ aufgaben }, wer, H) {
