@@ -167,7 +167,7 @@ async function aufgabeGeben(H, wer, dinge, { an, dienst, titel }) {
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
   const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }), t = s.leseFehler ? null : L(s.todos).find((x) => x.id === id); if (s.leseFehler) return nichts(dinge, "Die Aufgaben sind nicht gelesen. Es wurde nichts geändert."); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet.");
-  await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
+  await repo.todoLoeschen(id, RUECK, { rolle: wer.drole, eigene: true }); return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
 }
 
 // ---------- andere Stunden als geplant ----------
