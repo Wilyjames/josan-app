@@ -1,4 +1,4 @@
-// ZWILLING-SMART-4, 25.12.2026 — WAS DIE LEUTE NOCH SAGEN, Teil 4 (vor klartextDrei1225.js, dieselbe Vorsicht : Person, Sache und Wert müssen dastehen) : die Sätze, deren Funktion bis heute fehlte (fehlt1225.js, bettTausch1225.js), und vier, die einen fertigen Auftrag nicht fanden. PUR.
+// ZWILLING-SMART-4, 25.12.2026 — WAS DIE LEUTE NOCH SAGEN, Teil 4 (vor klartextDrei1225.js, dieselbe Vorsicht : Person, Sache und Wert müssen dastehen) : die Sätze, deren Funktion bis heute fehlte (fehlt1225.js, foto1225.js), und vier, die einen fertigen Auftrag nicht fanden. PUR.
 const autos = (s) => [...s.matchAll(/\b((?:bus|kombi|kleinwagen|kastenwagen|transporter|sprinter|pritsche)\s+\d{1,2})(?!\d)/giu)].map((m) => m[1][0].toUpperCase() + m[1].slice(1)), gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), NEIN = /\b(?:nicht|kein\p{L}*|ob|wann|wer)\b/iu, STELLE = new Set(["kraftstoff", "chefin", "master"]);
 const putz = (s) => s.replace(/\s+/gu, " ").replace(/^[\s,.:;–-]+|[\s,.:;–-]+$/gu, "").trim();
 export const FUENF = [
@@ -26,8 +26,6 @@ export const FUENF = [
   [/\bwir\s+(?:hören|hörn|machen|brechen)\b.*\buhr\b/iu, (x) => { const u = /\b(\d{1,2})(?:[:.](\d{2}))?\s+uhr\b/iu.exec(x.s), g = /\b(regen|gewitter|sturm|schnee|eis|glätte|hitze|nebel)\b/iu.exec(x.s); return x.drole === "teamleiter" && u && !x.P.length && /\b(?:auf|schluss|feierabend|ab)\b/iu.test(x.s) ? `Frag die Einsatzleitung: Wir hören heute um ${u[1]}:${u[2] || "00"} Uhr auf${g ? `, wegen ${gross(g[1].toLowerCase())}` : ""}.${/\bander\p{L}*\s+(?:arbeit|einsatz|baustelle)\b/iu.test(x.s) ? " Gibt es heute andere Arbeit für mein Team?" : " Bitte im Plan vermerken."}` : null; }],
   // « schreib an linus: schlüssel ist bei nachbarin, klingel ganz unten »
   [/^(?:bitte\s+)?schreib\p{L}*\s+(?:an\s+|de[mr]\s+)?\p{L}[\p{L}\s-]{1,40}:\s/iu, (x) => { const m = /^[^:]+:\s+(.+)$/u.exec(x.roh || x.s); return x.P.length === 1 && x.kopfP === 1 && m ? `Schick ${x.P[0]} eine Nachricht: ${gross(putz(m[1]))}` : null; }],
-  // « joris und bruno tauschen zimmer, die schnarchen »
-  [/\btausch\p{L}*\b.*\b(?:zimmer|bett|betten)\b|\b(?:zimmer|bett|betten)\b.*\btausch\p{L}*\b/iu, (x) => (x.P.length === 2 && ["unterkunft", "chefin", "master"].includes(x.drole) && !NEIN.test(x.s) ? `Tausche die Betten von ${x.P[0]} und ${x.P[1]}${x.tag ? ` am ${x.tag}` : ""}` : null)],
   // « foto von zimmer, ich schick jetzt, leg bitte zu haus übungsblick »
   [/\bfotos?\b.*\b(?:zu|zum|zur|für|bei)\s+(?:haus|pension|hotel|wohnung|ferienhaus|gasthof)\s+\p{L}/iu, (x) => { const m = /\b(?:zu|zum|zur|für|bei)\s+((?:haus|pension|hotel|wohnung|ferienhaus|gasthof)\s+\p{L}[\p{L}\s-]*)$/iu.exec(x.roh || x.s); return m && !x.P.length && !NEIN.test(x.s) && !/\b(?:kaputt|defekt|schimmel|schaden|mangel|rechnung|vertrag|protokoll)\b/iu.test(x.s) ? `Leg ein Foto zu ${gross(putz(m[1]))}` : null; }],
   // « Kunde hat Papier unterschrieben, ich mach Foto, du tust zu Musterstadt »

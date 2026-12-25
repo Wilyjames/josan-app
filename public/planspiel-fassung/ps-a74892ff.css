@@ -3755,9 +3755,9 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 #seite .dk .loes:has(.loes-e)~.dkeins{display:none}
 /* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
 #seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben):hover{color:var(--txt)}
-@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:84px}}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:88px}}
 /* CSS-BUERO, 25.12.2026: „Ganze Stadt“ steht schon über dem Raum ; das Ergebnis hält denselben Abstand wie der volle Knopf davor */
 #seite #tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .mini[data-do=raus]{display:none}
 #seite .dk .loes[data-loes]:has(>.fertig){margin-top:8px}
@@ -4047,6 +4047,7 @@ input[type=date][hidden]{display:none!important}
 .dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
 .dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 @media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
+:is(.wknopf,.wliste [role=option])>span>small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
 /* ---- RUHE am Telefon (24.12.2026, Schalter zwilling:ruhe_1224): Stadt oben, ein Blatt mit drei Höhen, eine Suche ----
    Gilt nur mit html.ruhe (ruhe.js). Gegenstück: ruhe-telefon.js, blatt.js. Maße und Farben aus stil-zz0-grund.css. */
 #ruheSuche{display:none}

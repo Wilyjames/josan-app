@@ -4,7 +4,7 @@
 //  `teil` : "bedarf" (besoin semaine + suivante) ou "buchhaltung" (récap,
 //  prévision contre réel, export CSV).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { useWechsel } from "../../kraftstoff/kopfWoche1225.js";
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif · N4 (13.12, app-B BAS) : plus de type="month" natif (MonatFeld)
 import { heuteIso } from "../../../lib/dates.js"; import { useUkFehlt } from "../ungelesen.js"; import { leerSatz, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";   // S2 24.12 : nicht gelesen ist nicht 0
 import { csvDownload } from "../../../lib/export/datev.js";
@@ -18,7 +18,7 @@ export function WochenBedarfTafel({ weeks = [], unterkuenfte = [], mitarbeiter =
     [kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); usePlanUngelesen(); const fehlt = useUkFehlt()("haus");
   return (
     <div className="kf-card ukb-buchhaltung" data-anker="unterkunft.wochenbedarf">
-      <h3>{tt("Bedarf dieser und nächster Woche")}</h3>
+      <h3>{kw ? tt("Bedarf der gewählten und der nächsten Woche") : tt("Bedarf dieser und nächster Woche")}</h3>
       {wochen.map((w) => (
         <div key={w.kw} data-kw={w.kw} style={{ marginBottom: 10 }}>
           <b>{w.label}</b> · {w.summe.personen} {tt("Personen")} · {w.summe.naechte} {tt("Nächte")} · {w.summe.betten} {tt("Betten")}
@@ -33,9 +33,9 @@ export function WochenBedarfTafel({ weeks = [], unterkuenfte = [], mitarbeiter =
   );
 }
 
-export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [], zahlungen = [], weeks = [], mitarbeiter = [],
+export default function UnterkunftBuchhaltung({ kopf = null, unterkuenfte = [], vertraege = [], zahlungen = [], weeks = [], mitarbeiter = [],
   baustellenAdr = {}, regeln = null }) {
-  const [monat, setMonat] = useState(heuteIso().slice(0, 7));
+  const monatVon = () => (kopf && kopf.andere ? kopf.montag : heuteIso()).slice(0, 7), [monat, setMonat] = useState(monatVon); useWechsel(kopf ? kopf.key : "", () => setMonat(monatVon()));   // 25.12 : der Monat der gewählten Woche
   const [achse, setAchse] = useState("woche");
   const von = `${monat}-01`, bis = monatsEnde(monat);
   const r = useMemo(() => unterkunftNaechte({ von, bis, unterkuenfte, vertraege, zahlungen }), [von, bis, unterkuenfte, vertraege, zahlungen]);

@@ -2,10 +2,41 @@
 import { verlaufAkteur } from "../../../../lib/verlauf.js";
 
 export const QUELLEN = {
+  /** Z1 25.12 : die Tagesberichte des Teams, mit der Rechnung des Leitwerks (teamKennzahlen) ; nur die Leitung, der Server hält die Grenze. */
+  async tagesberichte(ctx, f) {
+    if (!ctx || !["chefin", "master"].includes(ctx.drole)) return null;
+    const [{ tagesberichtRepository, istFehler }, { teamKennzahlen }, { kontenNamenLesen }, { nameAusEmail }, { berlinTag }, { berichtZeit }] = await Promise.all([import("../../../tagesbericht/repository.js"), import("../../../tagesbericht/logic.js"), import("../../../tagesbericht/kontenNamen.js"),
+      import("../../../../lib/roles.js"), import("../../../../lib/dates.js"), import("../../../../lib/assistent/wissen/fragen/leser/leitwerk1225.js")]);
+    const z = berichtZeit(f), [team, namen] = await Promise.all([tagesberichtRepository.team({ von: z.von, bis: z.bis }), kontenNamenLesen()]);
+    if (!team || istFehler(team) || !Array.isArray(team.personen)) return null;
+    const k = teamKennzahlen(team, z.von, z.bis, berlinTag(new Date()));
+    return { gesamt: k.gesamt, personen: k.personen.map((p) => ({ name: (namen || {})[p.profil_id] || nameAusEmail(p.email || "") || "ohne Namen", offen: p.offen, offeneTage: p.offeneTage })) };
+  },
   async kooListe(ctx) {
     const { koordinationRepository } = await import("../../../koordination/repository.js"), a = verlaufAkteur() || {};
     const d = await koordinationRepository.uebersicht({ drole: ctx.drole || "", akteur: a.name || "" });
     return d && !d.leseFehler && Array.isArray(d.todos) && Array.isArray(d.ziele) ? { todos: d.todos, ziele: d.ziele } : null;
+  },
+  /** Z1 25.12 : der Vertretungsplan des Leitwerks, mit der Rechnung seines Schirms (planProjizieren) ; je Zelle der Name statt der Kennung. */
+  async vertretungsplan(ctx, f) {
+    if (!ctx || !["chefin", "master"].includes(ctx.drole)) return null;
+    const [{ vertretungRepository, tagesberichtRepository, istFehler }, { planProjizieren }, { kontenNamenLesen }, { nameAusEmail }, { berlinTag }, { vertretungZeit }] = await Promise.all([import("../../../tagesbericht/repository.js"), import("../../../tagesbericht/vertretungQuelle.js"), import("../../../tagesbericht/kontenNamen.js"),
+      import("../../../../lib/roles.js"), import("../../../../lib/dates.js"), import("../../../../lib/assistent/wissen/fragen/leser/leitwerk1225.js")]);
+    const z = vertretungZeit(f), heute = berlinTag(new Date()), [plan, namen, team] = await Promise.all([vertretungRepository.planLesen({ von: z.von, bis: z.bis }), kontenNamenLesen(), tagesberichtRepository.team({ von: heute, bis: heute })]);
+    const p = !plan || istFehler(plan) ? null : planProjizieren(plan, { heute }); if (!p) return null;
+    const mail = new Map((team && Array.isArray(team.personen) ? team.personen : []).map((m) => [m.profil_id, nameAusEmail(m.email || "")])), wer = (id) => (namen || {})[id] || mail.get(id) || "";
+    return { tage: p.tage, funktionen: p.funktionen.map((x) => ({ name: x.name, zellen: Object.fromEntries(Object.entries(x.zellen).map(([d, c]) => [d, { art: c.art, wer: c.traeger[0] ? wer(c.traeger[0].profil_id) : "" }])) })) };
+  },
+  /** Z1 25.12 : was in « Entscheidungen & Abläufe » steht : laufende Abläufe, wartende Weitergaben, heute von selbst erledigt. Dieselben Karten (netzCockpit.js, kommAutopilot.js). */
+  async netzAblaeufe(ctx) {
+    if (!ctx || !["chefin", "master"].includes(ctx.drole)) return null;
+    const [{ ablaufGesten, istFehler }, { laufKarte, problemKarten, autopilotSicht, automatikErledigt }, { automatikRepository }, { kommHeuteLesen }, { berlinTag }] = await Promise.all([import("../../../tagesbericht/ablaufRepository.js"), import("../../../tagesbericht/netzCockpit.js"), import("../../../tagesbericht/netzVorschlaege.js"),
+      import("../../../tagesbericht/kommAutopilot.js"), import("../../../../lib/dates.js")]);
+    const still = (p) => Promise.resolve().then(p).catch(() => null), [l, a, k] = await Promise.all([still(() => ablaufGesten.liste()), still(() => automatikRepository.heute()), still(() => kommHeuteLesen())]);
+    if (!l || istFehler(l) || !Array.isArray(l.ketten)) return null;
+    const auto = a && !istFehler(a) ? a : null, ap = auto && autopilotSicht(auto), komm = k && k.an === true ? k : null;
+    return { laufen: l.ketten.map(laufKarte).filter(Boolean), wartet: problemKarten({ laufend: l.ketten, heute: berlinTag(new Date()) }).filter((p) => p.art === "weitergeben").map((p) => p.satz), selbst: ap ? ap.automatisch : auto ? automatikErledigt(auto) : null,
+      komm: komm ? Number(komm.automatisch_heute) || 0 : null, kommWartet: komm && komm.wartet ? Number(komm.wartet.weitergaben) || 0 : 0 };
   },
   /** RECHT 8 (Chef, 24.12.2026, 18:44) — was auf die Geschäftsführung wartet : je Titel die Zahl, vom SERVER (zwilling_wartet_auf_gf_1224, Migration 20261224010600 : nie Lohn, nie Gesundheit, kein Inhalt).
    *  Gelesen für die vier Profile, die der Server erlaubt : dieselbe Zahl für alle. Lesung gefallen, Funktion nicht da, nicht erlaubt : null. */

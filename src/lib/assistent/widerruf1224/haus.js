@@ -6,7 +6,6 @@ export const HAUS_WIDERRUF = Object.freeze({
   unterkunftAufenthaltBestaetigen: { porte: "unterkunftAufenthaltBestaetigenZurueck", text: "Die Bestätigung zurücknehmen; die App fragt dann wieder nach" },
   unterkunftFoto1225: { porte: "unterkunftFoto1225Zurueck", text: "Das Foto wieder von der Unterkunft nehmen" },
   lnPapierFoto1225: { porte: "lnPapierFoto1225Zurueck", text: "Den abgelegten Leistungsnachweis ins Archiv legen" },
-  bettTausch1225: { porte: "bettTausch1225Zurueck", text: "Die Betten wieder zurücktauschen" },
   unterkunftAuszug: { porte: "unterkunftAuszugZurueck", text: "Den Auszug zurücknehmen" },
   unterkunftAnlegen: { porte: "unterkunftAnlegenZurueck", text: "Die neue Unterkunft wieder entfernen" },
   unterkunftVerlaengern: { porte: "unterkunftVerlaengernZurueck", text: "Den Aufenthalt wieder auf das alte Ende setzen" },

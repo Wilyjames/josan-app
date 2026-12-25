@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:143\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:144\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -23494,19 +23494,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
    },
    "schritte": [
     {
      "geste": "n3.prognoseIstMerken",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
     }
    ],
    "endSignal": {
     "was": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
    },
    "weiter": [],
    "suite_hors": [],
@@ -28412,8 +28412,8 @@
    "titel_de": "Unbeantwortete Übergabe nach 14 Tagen",
    "ereignis": {
     "art": "frist",
-    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:171 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:180",
-    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166",
+    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:172 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:181",
+    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28421,7 +28421,7 @@
      "geste": "material.fehlschlagAutomatisch",
      "profil": "system",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166"
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167"
     }
    ],
    "endSignal": {
@@ -28696,7 +28696,7 @@
    "titel_de": "Rückgabe prüfen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:671",
+    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:672",
     "beleg": "src/modules/material/repository.js:2989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28793,7 +28793,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:766",
+    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:767",
     "beleg": "src/modules/material/repository.js:2978",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28831,7 +28831,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager) (chefin)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:571",
+    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:572",
     "beleg": "src/modules/material/repository.js:2940",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

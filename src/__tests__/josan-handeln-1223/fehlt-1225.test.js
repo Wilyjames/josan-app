@@ -45,10 +45,8 @@ it("Fuhrpark : ab Montag ein anderes Auto, das alte wird am Tag davor frei ; zur
   expect(zeile(b, "Ab")).toBe(`${DE(naechsterMontag)}, ohne Ende`); expect(perioden()).toEqual([`f4|m1|${naechsterMontag}|`, `f7|m1|${T(-40)}|${davor}`].sort()); await weg(lauf); expect([perioden(), wer("f7"), wer("f4")]).toEqual(vor);
   const ohne = await karte("Gib Joris Fernbach ab Montag den Kombi 4", K("fuhrpark")); expect(ohne.blockiert).toBe(true); expect(grund(ohne)).toContain("Führerschein");
 });
-it("Unterkunft : zwei tauschen im selben Haus das Bett ; in zwei Häusern das Haus", async () => {
+it("Unterkunft : zwei tauschen das Zimmer (der Auftrag von A5), und zurück", async () => {
   const betten = () => haus(0).belegungen.filter((b) => !b.bis).map((b) => `${b.name}:${b.bett}`).sort(), vor = betten(), { lauf } = await gut("joris und bruno tauschen zimmer, die schnarchen", K("unterkunft")); expect(betten()).toEqual(["Bruno Probe:Bett 1", "Joris Fernbach:Bett 3"]); await weg(lauf); expect(betten()).toEqual(vor);
-  const b = await karte("Tausche die Betten von Joris Fernbach und Dario Beispiel am " + DE(T(2)), K("unterkunft")); expect(b.blockiert, grund(b)).toBe(false); expect(b.auftrag.schritte.map((s) => s.porte)).toEqual(["unterkunftAuszug", "unterkunftAuszug", "unterkunftBelegen", "unterkunftBelegen"]); expect(zeile(b, "Joris Fernbach")).toBe("Haus Übungsblick, neu Pension Probe");
-  const einer = await karte("Tausche die Betten von Joris Fernbach und Arvid Brachfeld", K("unterkunft")); expect(einer.blockiert).toBe(true); expect(grund(einer)).toContain("beide");
 });
 it("Kraftstoff : ein Projekt mit zwei Baustellen wird nicht geraten", async () => { const b = await karte("Buch den Beleg von Arvid Brachfeld vom 21.12.2026 auf Projekt Übung Eins", K("kraftstoff")); expect(b.blockiert).toBe(true); expect(grund(b)).toContain("welche?"); });
 it("Regen, aufhören und nach anderer Arbeit fragen : eine Frage, nicht zwei halbe", async () => { const { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js"), o = { welt: WELT, kontext: K("teamleiter"), jetzt: JETZT, ordre: () => true }; expect(zweiBitten("Regen zu viel, wir hören auf elf Uhr, schreib das und frag Büro ob andere Arbeit gibt", o)).toBe(null); expect(zweiBitten("schreib joris er kommt um 7 und trag bruno krank ein", o)).not.toBe(null); });

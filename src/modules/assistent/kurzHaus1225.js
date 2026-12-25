@@ -1,7 +1,7 @@
 // WILY · KURZE AUFTRÄGE FÜR UNTERKUNFT, FAHRT, KRAFTSTOFF UND LOHN (A5, 25.12.2026, nach den Sätzen von Z0) — Regeln für kurzAuftrag1225.js (clé `josan:zwilling_eins_1223`). PUR.
 // « mach vertrag wohnung modell länger bis ende märz », « cleo kommt nicht, bett weg machen », « mach ne neue truppe für mittwoch: sverre fährt, dario und cleo mit » : jede Regel gibt den Satz, den eine Karte schon liest, oder null.
 // Karte, Recht, Prüfung und « Ja » bleiben beim Auftrag. `d` : Satz und Personen ; `h` : die kleinen Helfer (Tag, Aufgabe für die eigene Abteilung).
-import { txt, klein } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js"; import { euroGesagt } from "../../lib/format.js";
+import { txt, klein } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js"; import { euroGesagt } from "../../lib/format.js"; import { REGELN_ZWEI } from "./kurzHausZwei1225.js";
 
 const MONATE = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], MON = MONATE.join("|");
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?![\\p{L}])`, "iu"), zwei = (n) => String(n).padStart(2, "0");
@@ -56,8 +56,6 @@ const REGELN = [
   // umziehen : in dem einen Haus aus, in dem anderen ein
   [UK, (s, d, h) => { if (!d.p || !(/\b(?:setz|bring|verleg|zieh|pack)\S*\s.*\b(?:um|rüber)$/iu.test(s) || (/^(?:falsch|nein|quatsch|stimmt\s+nicht)\b/iu.test(s) && /\bnicht\b/iu.test(s)))) return null; const da = (h.haeuser || []).filter((n) => klein(s).includes(klein(n))), nach = /\b(?:ins?|zum?r?)\s+(?:das\s+|die\s+|den\s+|der\s+)?([^,]+?)\s+(?:um|rüber)$/iu.exec(s), n = nach ? haus(nach[1], h) : da.at(-1); if (!n) return null; const t = h.T(s, "(?:ab|am|zum)\\s+") || "heute"; return `Zieh ${d.p}${am(t, h)} in ${/^haus/iu.test(n) ? "das" : "die"} ${n} um`; }],
   [UK, (s, d, h) => { const m = d.personen.length && !/\?|\bnicht\b/iu.test(s) && /^(?!wer|wann|wohin|wo\b)[\p{L}\s-]+?\s+zieh(?:t|en)\s+(?:((?:am|ab)\s+\S+|heute|morgen)\s+)?um$/iu.exec(s); return m ? `Zieh ${und(d.personen)}${m[1] ? am(h.T(s) || m[1], h) : ""} um` : null; }],
-  // zwei tauschen das Zimmer
-  [UK, (s, d, h) => (d.personen.length === 2 && /\btausch/iu.test(s) && W("zimmer|bett|betten|haus|unterkunft").test(s) ? `Tausche die Betten von ${und(d.personen)}` : null)],
   // eine Woche vorher Bescheid : je Haus gibt es das nicht, aber eine Aufgabe
   [UK, (s, d, h) => (/^(?:bitte\s+)?(?:sag|erinner|gib|melde?)\S*\s+(?:mir|mich)\b/iu.test(s) && /\bvorher\b/iu.test(s) && W("vertrag|verträge|mietvertrag|mietverträge").test(s) ? h.fuer(d, `Vor dem Ende jedes Mietvertrags ${(/\b(\p{L}+\s+(?:wochen?|tage?|monate?))\s+vorher\b/iu.exec(s) || [])[1] || "rechtzeitig"} vorher prüfen, ob wir verlängern`) : null)],
   // ---- Fahrgemeinschaft ----
@@ -91,4 +89,4 @@ const REGELN = [
   [LO, (s, d, h) => { const m = d.p && /\b(?:steuer-?\s?id|steueridentifikationsnummer|sv-?nummer|sozialversicherungsnummer|krankenkasse|iban|bankverbindung|steuerklasse)\b/iu.exec(s); return m && /\b(?:frag|hak|erinner|schreib)\S*\b/iu.test(s) && /\bfehl/iu.test(s) ? `Schick ${d.p} eine Nachricht: Für deine Abrechnung fehlt uns noch deine ${{ "steuer id": "Steuer-ID", "steuer-id": "Steuer-ID", steuerid: "Steuer-ID", iban: "IBAN" }[klein(m[0])] || h.gross(m[0])}. Gib sie bitte in der Verwaltung ab, nicht hier im Chat.` : null; }],
 ];
 /** Der Satz für die Karte, oder null. */
-export function kurzHaus(s, d, h) { for (const [wer, r] of REGELN) { if (wer && !wer.includes(d.drole)) continue; const n = r(s, d, h); if (n) return n; } return null; }
+export function kurzHaus(s, d, h) { for (const [wer, r] of [...REGELN_ZWEI, ...REGELN]) { if (wer && !wer.includes(d.drole)) continue; const n = r(s, d, h, haus); if (n) return n; } return null; }

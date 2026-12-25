@@ -115,6 +115,7 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  'import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect', 'import { abzugFaelligkeit,', 'details: <>{[', '].filter(Boolean).join("\\n")}{status === "genehmigt" && a.typ === "vorschuss"',   // f7505651d5e, 32e50189a2c (25.12.) : die Folge vor dem Vorschuss, ihr Import steht jetzt in derselben Zeile
   // A1 25.12 (COORD) : un Vorschuss se refuse sans motif, le Tausch non (antraege/ohneGrund.js)
   'import { euro, clean } from "../../../lib/format.js"; import { ohneGrundOk', ': !clean(notiz) ? tt("Der Mitarbeiter wird benachrichtigt.', 'try { await sa.antragBearbeiten({ id: a.id, status, notiz: status === "abgelehnt" && ohneGrundOk(a.typ)', '<button className="btn-ghost sm" disabled={!dateiGeprueft || !(clean(notiz) || ohneGrundOk(a.typ))}', ': (!(clean(notiz) || ohneGrundOk(a.typ)) ? tt("Eine Ablehnung braucht einen Grund',
   'import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { TauschGetanTor }', '{typ === "tausch" && <TauschGetanTor />}',   // 25.12 (zwilling:loest_alles_1224) : ce que « einsetzen » a fait, et son Rückgängig

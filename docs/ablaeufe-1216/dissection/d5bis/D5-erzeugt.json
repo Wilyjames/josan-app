@@ -856,7 +856,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
    ]
   },
   {
@@ -4505,7 +4505,7 @@
    "grund": "onglet à rouvrir, intention de simulation (préférence d'affichage)",
    "wo": [
     "src/modules/zwillingRegler/q6/simAbsicht.js:21",
-    "src/modules/zwillingRegler/q6/simAbsicht.js:32"
+    "src/modules/zwillingRegler/q6/simAbsicht.js:33"
    ]
   },
   {

@@ -469,7 +469,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const pushAktivieren = async () => {
     try {
       const r = await subscribeToPush();
-      if (r && r.ok) { setPushStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich.")); pushProbeSenden({ titel: "Josan", text: tt("Benachrichtigungen sind aktiv ✓") }).catch(() => {}); return; }   // Chef, 09.11. : la preuve tout de suite ; perdue au passage de TeamPushHinweis à ce bandeau (08.11., remise le 25.12.)
+      if (r && r.ok) { setPushStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich.")); pushProbeSenden({ titel: "Wily", text: tt("Benachrichtigungen sind aktiv ✓") }).catch(() => {}); return; }   // Chef, 09.11. : la preuve tout de suite ; perdue au passage de TeamPushHinweis à ce bandeau (08.11., remise le 25.12.)
       if (r && r.grund === "verweigert") setPushStatus("verweigert");
       if (toast) toast(tt(r && r.grund === "verweigert" ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."
         : "Aktivierung fehlgeschlagen — im Profil unter « Benachrichtigungen » erneut versuchen."), "warn");

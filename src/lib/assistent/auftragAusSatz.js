@@ -66,7 +66,6 @@ export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter =
   const lesart = klarerKopf(t, lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) }));
   const kat = katalogAuftrag(t, lesart, { tueren: tuerNamen(tueren), zusatz });   // c3/z1-josan-1219 : AUS → null, chemin d'hier
   const nurSeite = (a) => !!a && (a.id === "oeffnen" || a.titel === "Öffnen und zeigen") && t.split(/\s+/u).length >= 5 && !AUFMACHEN.test(t) && istAenderungsauftrag(t);   // S2 25.12 : « nimm den Kleinwagen 7 aus der Liste, verkauft » öffnete still den Wochenplan. Ein Auftrag endet nie als aufgeschlagene Seite
-  if (kat && nurSeite(kat.auftrag || kat)) return null;
   if (kat) return { auftrag: kat.auftrag, fehlt: kat.fehlt, titel: kat.titel, lesart: kat.lesart };
   if (!lesart || !lesart.verb) return null;
   const r = zuAuftrag(lesart, { tueren: tuerNamen(tueren), ...(zusatz ? { zusatz } : {}) });

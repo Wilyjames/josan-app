@@ -42,6 +42,16 @@ export function keineSchichtSatz(ding, weeks, jetzt, o) {
   const l = schichtenVon(ding, kommendeSchichten(weeks, jetzt, { laufende: true }), weeks, o).filter((s) => s.seit != null), s = l[0]; if (!s) return KEINE_SCHICHT;
   return s.aus != null && s.aus > s.seit && s.aus <= s.jetzt ? `Die Schicht ${s.bau} ist seit ${uhrM(s.aus)} vorbei.` : `Die Schicht ${s.bau} läuft schon seit ${uhrM(s.seit)}. Ein Ersatz dafür ist hier nicht gerechnet.`;
 }
+/** Die laufende Schicht hinter einem Ding, solange sie noch nicht vorbei ist ; sonst null. PUR. */
+export function laufendeSchicht(ding, weeks, jetzt, o) {
+  const s = schichtenVon(ding, kommendeSchichten(weeks, jetzt, { laufende: true }), weeks, o).find((x) => x.seit != null); return s && s.aus != null && (s.aus < s.seit || s.aus > s.jetzt + 1) ? s : null;
+}
+/** Eine KOPIE der Woche, in der diese Schichten nur noch aus ihrem Rest bestehen (ab der nächsten Minute) : so prüft der Motor Ruhezeit, Doppeltes und Funktion mit den Stunden, die ein Ersatz wirklich arbeiten würde. Der Plan bleibt, wie er ist. PUR. */
+export function wochenMitRest(weeks, l) {
+  const je = new Map(l.map((s) => [`${s.weekTag}|${s.block}|${s.tag}`, s])); return L(weeks).map((w) => (!l.some((s) => s.weekTag === txt(w && w.tag)) ? w : { ...w, blocks: L(w.blocks).map((b, bi) => (!b || !l.some((s) => s.weekTag === txt(w.tag) && s.block === bi) ? b : { ...b, days: L(b.days).map((D, d) => { const s = je.get(`${txt(w.tag)}|${bi}|${d}`); return s ? { ...D, uhrzeit: `${uhrM((s.jetzt + 1) % 1440)}-${uhrM(s.aus)}` } : D; }) })) }));
+}
+/** COORD, 25.12. 11:08 : eine laufende Schicht darf für ihren Rest einen Ersatz bekommen. Eingetragen wird er hier nicht : der Plan hat eine Uhrzeit je Schicht, keine je Person, und der Rest zählte doppelt, bis das Ende der ersten Person erfasst ist. Darum der Name und eine Aufgabe. */
+export const restSatz = (s, wege) => { const n = L(wege).slice(0, 2).map((w) => w.namen.join(" und ")).filter(Boolean); return `Die Schicht ${s.bau} läuft seit ${uhrM(s.seit)}${n.length ? `, Ersatz ab jetzt möglich bis ${uhrM(s.aus)}. Frei: ${n.join(" oder ")}. Die Anfahrt ist nicht berechnet.` : `. Bis ${uhrM(s.aus)} ist gerade niemand frei.`}`; };
 /** Ce que la chose montrée désigne dans le plan : une Schicht, les Schichten à venir d'une personne, d'une Baustelle, ou d'un jour (« 1 Posten ohne Person: Nord », avec sa date). */
 export function schichtenVon(ding, alle, weeks, { heute, person = null, antraege = null } = {}) {
   // « schicht:3-4 », « schicht:2026-12-21:3-4 », « ohne-sakra:… », « sakra:…:5-5-0 », « stoerungen:schirm:schicht:6-4 » ; « …:posten:<semaine>|6|5 » : la clé du plan elle-même
@@ -99,15 +109,22 @@ async function funktionLeser(stand, leute, standVon) {
   try { const N = await import("./nachweise1225.js"), d = standVon ? N.dokumenteVon(stand) : (await N.nachweiseLesen(stand)).dokumente; return Array.isArray(d && d.qualis) ? ohneFunktionLeser(leute, d) : null; } catch (e) { console.warn("[ersatz] Funktionen nicht gelesen", e && e.message); return null; }
 }
 const darfLesen = async (darf) => darf || await rechte().catch(() => () => true);   // illisible : la main juge encore, à l'appui
-async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere }) {
+async function wegeJetzt(dinge, o) {
+  const r = await wegeRechnen(dinge, o); if (!r) return r; const rest = r.laufend; delete r.laufend;
+  for (const [d, s] of rest || []) { const x = await wegeRechnen([{ ...d, id: `schicht:${berlinTagPlus(s.iso, -s.tag)}:${s.block}-${s.tag}` }], { ...o, rest: s }).catch((e) => { console.warn("[ersatz] Rest der Schicht nicht gerechnet", e && e.message); return null; }), y = x && Object.values(x.je)[0]; if (!y) continue;
+    if (y.wege.length || y.grund === KEIN_ERSATZ) r.je[d.id] = { wege: [], grund: restSatz(s, y.wege), rest: true }; else if (y.grund === SCHON) r.je[d.id] = { wege: [], grund: SCHON }; }
+  return r;
+}
+async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere, rest = null }) {
   const roh = await standLesen(standVon); if (!roh) return null; const heute = berlinTag(new Date(jetzt));
   const fern = dinge.flatMap((d) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(txt(d.id)); return m ? [{ datum: berlinTagPlus(m[1], Number(m[2])) }] : d.tag ? [{ datum: d.tag }] : []; }).filter((x) => x.datum >= heute);
-  const stand = standVon || !fern.length ? roh : await mitFernenWochen(roh, fern, { heute: new Date(jetzt) }); if (!stand) return null;
+  const stand0 = standVon || !fern.length ? roh : await mitFernenWochen(roh, fern, { heute: new Date(jetzt) }); if (!stand0) return null; const stand = rest ? { ...stand0, weeks: wochenMitRest(stand0.weeks, [rest]) } : stand0;
   const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = {}, von = new Map(), [kann, F] = await Promise.all([darfLesen(darf), standVon ? (fahrten ? fahrten() : null) : fahrtenLesen()]), tagVon = (id) => (alle.find((s) => s.id === id) || {}).iso || "";
   for (const d of dinge) { const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name); von.set(d.id, { person, l: schichtenVon(d, alle, stand.weeks, { heute, person, antraege: stand.antraege }).filter((s) => !d.zeit || (s.iso >= d.zeit[0] && s.iso <= d.zeit[1])) }); }
   const ohne = (d) => keineSchichtSatz(d, stand.weeks, jetzt, { heute, person: von.get(d.id).person, antraege: stand.antraege });
   const S = [...new Map([...von.values()].flatMap((x) => x.l).map((s) => [s.id, s])).values()];
-  if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: ohne(d) }; return { je }; }
+  const laufend = rest ? [] : dinge.filter((d) => !von.get(d.id).l.length).map((d) => [d, laufendeSchicht(d, stand.weeks, jetzt, { heute, person: von.get(d.id).person, antraege: stand.antraege })]).filter(([, s]) => s);
+  if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: ohne(d) }; return { je, laufend }; }
   const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set(), abwesend = await abwesendLeser(stand);
   // « Einsatz freigeben » : tant que la décision est ouverte, l'app tient la personne pour présente ; la ligne montre ce qui se passe SI elle est libérée (`zeit`)
   const frei = (s, p) => dinge.some((d) => { const x = d.zeit && von.get(d.id); return !!x && !!x.person && s.iso >= d.zeit[0] && s.iso <= d.zeit[1] && (p.maId ? txt(d.id).endsWith(`:${p.maId}`) : gleicherName(p.name, x.person)); });
@@ -144,7 +161,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await sauber({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
   for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
-  return { je, weeks: stand.weeks };
+  return { je, weeks: stand.weeks, laufend };
 }
 /** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */
 export async function freigabeWege(f, o = {}) {
