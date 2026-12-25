@@ -1,0 +1,1840 @@
+# A4, 25.12.2026 : Karte ⇥ Profil ⇥ Satz. Alle Namen, Orte und Beträge sind erfunden. Gesprochen, Mundart, kurzes Deutsch, Tippfehler, fehlende Angabe.
+auftrag_projekt	projektmanager	A-5521 unter P-8000
+auftrag_projekt	projektmanager	A-9004 gehört unter Projekt Übung Eins, häng das um
+auftrag_projekt	projektmanager	A-9007 sitzt beim falschen Vorhaben, schieb ihn nach P-9010.
+auftrag_projekt	projektmanager	Auftrag 9006 ist bei falsche Projekt, muss zu Übung Drei
+auftrag_projekt	projektmanager	Auftrag A-2222 bitte zu Projekt P-5555 tun
+auftrag_projekt	projektmanager	Bitte A-9001 dem P-9003 zuordnen
+auftrag_projekt	projektmanager	Der A-9005 jehört bei P-9001, nich da wo er is
+auftrag_projekt	projektmanager	Der A-9111 läuft in Wahrheit bei P-9033 mit, pack ihn dahin.
+auftrag_projekt	projektmanager	Der Auftrag 9005 steckt im falschen Projekt, richtig wäre Übung Zwei
+auftrag_projekt	projektmanager	Der Auftrag A-9007 hängt am falschen Projekt, er gehört zu P-9001.
+auftrag_projekt	projektmanager	Gehört der A-9015 nicht zu P-9008? Dann häng ihn um!
+auftrag_projekt	projektmanager	Hau den Auftrach A-9044 unter dat Projekt P-9021, ne.
+auftrag_projekt	projektmanager	Könntest du den Auftrag A-5005 freundlicherweise dem zugehörigen Vorhaben P-9100 zuschlagen
+auftrag_projekt	projektmanager	a-9911 ins projekt p-7002 einordnen
+auftrag_projekt	projektmanager	auftrag 4420 gehört zu p 3300
+auftrag_projekt	projektmanager	auftrag 9002 zu p-9004
+auftrag_projekt	projektmanager	auftrag 9006 falsches projekt richtig ist übung zwei bitte
+auftrag_projekt	projektmanager	beim Abrechnen fehlt sonst die Klammer, also leg A-8080 unter P-6060 ab
+auftrag_projekt	projektmanager	den A-3008 hauste ins Projekt Südring, wa
+auftrag_projekt	projektmanager	der Auftrag A-1203 ghört zom Projekt P-4400, häng en na
+auftrag_projekt_frage	projektmanager	Auftrag ins Projekt Gleis4
+auftrag_projekt_frage	projektmanager	Job dem Vorhaben zuweisen
+auftrag_projekt_frage	projektmanager	Projektzuordnung für FWD-Auftrag
+auftrag_projekt_frage	projektmanager	Verknüpf die Bestellung von Kunde Zwei mit dem Vorhaben Probeheim.
+auftrag_projekt_frage	projektmanager	Weil er sonst nirgends auftaucht, ordne den Auftrag dem Projekt Testdorf zu.
+auftrag_projekt_frage	projektmanager	diese Arbeit Hanau gehört Projekt Brücke, du verbinden
+auftrag_projekt_frage	projektmanager	ordne den auftrag modellingen dem projekt ostkreuz zu
+auftrag_projekt_frage	projektmanager	pack den neuen Job vom Kunde Zwei ins Projekt Nordstrecke
+baustelle_adresse	chefin	Adresse Modellingen ist jetzt Gleisweg 7, 12345 Modellingen
+baustelle_adresse	chefin	Adresse der Baustelle Beispielhausen korrigieren: Ringstraße 9, 12345 Beispielhausen
+baustelle_adresse	chefin	Baustelle Probeheim, neue Adresse: Musterallee 3, 12345 Probeheim
+baustelle_adresse	chefin	Baustelle Übungstal umgezogen, Adresse jetzt Tunnelstraße 11, 12345 Übungstal
+baustelle_adresse	chefin	Baustellenadresse Testdorf: Lagerweg 1, 12345 Testdorf
+baustelle_adresse	chefin	Die Adresse der Baustelle Testdorf ist Bahnhofstraße 1, 12345 Testdorf
+baustelle_adresse	chefin	Hanau, Adresse Probeweg 6, 12345 Hanau
+baustelle_adresse	chefin	Kannst du die Adresse von Testdorf auf Bahnhofstraße 3, 12345 Testdorf ändern?
+baustelle_adresse	chefin	Testdorf Adresse eintragen: Am Bahndamm 4, 12345 Testdorf
+baustelle_adresse	chefin	Trag für die Baustelle Hanau die Adresse Probeweg 5, 12345 Hanau ein
+baustelle_adresse	chefin	adrese baustelle testdorf bahnhofstraße 2, 12345 testdorf
+baustelle_adresse	chefin	bitte neue Adresse Baustelle Probeheim, Weg 5, 12345 Probeheim
+baustelle_adresse	chefin	d Adress vo dr Baustell Hanau isch Probeweg 7, 12345 Hanau
+baustelle_adresse	chefin	die Anschrift der Baustelle Beispielhausen lautet Ringstraße 8, 12345 Beispielhausen
+baustelle_adresse	chefin	die Baustelle in Übungstal liegt in der Tunnelstraße 9, 12345 Übungstal
+baustelle_adresse	chefin	die Zufahrt Hanau hat die Adresse Industriestraße 4, 12345 Hanau, trag das ein
+baustelle_adresse	chefin	für Modellingen fehlt die Adresse, trag Gleisweg 8, 12345 Modellingen ein
+baustelle_adresse	chefin	hinterleg für die Baustelle Probeheim die Adresse Musterallee 4, 12345 Probeheim
+baustelle_adresse	chefin	speicher als Adresse der Baustelle Musterstadt: Hauptstraße 5, 12345 Musterstadt
+baustelle_adresse	chefin	änder die Adresse von Musterstadt auf Hauptstraße 2, 12345 Musterstadt
+fahrtunterkunft	einsatzleiter	Auftrag mit Unterkunft statt Fahrt simulieren
+fahrtunterkunft	einsatzleiter	Bitte Fahrt und Unterkunft für einen Auftrag vergleichen
+fahrtunterkunft	einsatzleiter	Bitte einen Auftrag mit Unterkunft statt Fahrt simulieren
+fahrtunterkunft	einsatzleiter	Fahrt gegen Unterkunft für einen Auftrag vergleichen
+fahrtunterkunft	einsatzleiter	Fahrt teuer, zeigen wie wenn Zimmer nehmen
+fahrtunterkunft	einsatzleiter	Könntest du bitte gegenüberstellen, ob für den Einsatz in Musterstadt die Anfahrt oder ein Quartier wirtschaftlicher wäre
+fahrtunterkunft	einsatzleiter	Pendeln oder Hotel
+fahrtunterkunft	einsatzleiter	Pensionsvariante durchrechnen
+fahrtunterkunft	einsatzleiter	Quartier statt Autofahrt
+fahrtunterkunft	einsatzleiter	Simulier einen Auftrag mit Unterkunft statt Fahrt
+fahrtunterkunft	einsatzleiter	Spiel mal durch, ob Übernachten in Hanau günstiger wäre als jeden Tag hinzugurken
+fahrtunterkunft	einsatzleiter	die Jungs jammern über zwei Stunden Anfahrt nach Modellingen, kalkulier mal, ob eine Wohnung dort günstiger käme
+fahrtunterkunft	einsatzleiter	fahrt oder unterkunft vergleichn testdorf
+fahrtunterkunft	einsatzleiter	ich seh grad die Spritkosten für Beispielhausen, prüf mal die Variante mit Zimmern
+fahrtunterkunft	einsatzleiter	lohnt sich übernachtung in hanau rechne
+fahrtunterkunft	einsatzleiter	probier rechnen mit schlafen dort, nicht jeden tag auto
+fahrtunterkunft	einsatzleiter	rechn ma, ob penne vor Ort billiger is als Kutschieren
+fahrtunterkunft	einsatzleiter	rechn mol durch, ob Übernachta billiger isch wia fohra
+fahrtunterkunft	einsatzleiter	rechne mal fahrt gegen unterkunft für rabenstein
+fg_abfahrt	fahrgemeinschaft	Abfahrt morgen an alle Mitfahrer schicken
+fg_abfahrt	fahrgemeinschaft	Abfahrtsinfo für morgen verschicken
+fg_abfahrt	fahrgemeinschaft	Abfahrtszeit an Oda
+fg_abfahrt	fahrgemeinschaft	Alba soll wissen, wann sie abgeholt wird
+fg_abfahrt	fahrgemeinschaft	Fahrer brauchen die Abfahrt für Montag
+fg_abfahrt	fahrgemeinschaft	Kollege Max sagen wann Auto fährt morgen
+fg_abfahrt	fahrgemeinschaft	Sag Piet, wann und wo er morgen abgeholt wird
+fg_abfahrt	fahrgemeinschaft	Sag allen Fahrern, wann es morgen losgeht
+fg_abfahrt	fahrgemeinschaft	Teil den Mitfahrern nach Testdorf morgen die Abfahrt mit
+fg_abfahrt	fahrgemeinschaft	abfart morgen an die farer schicken
+fg_abfahrt	fahrgemeinschaft	benachrichtige alle Mitfahrer nach Probeheim wegen der Abfahrt
+fg_abfahrt	fahrgemeinschaft	gib den Fahrern die Abfahrtszeit durch
+fg_abfahrt	fahrgemeinschaft	informier die Fahrer über die Abfahrt am Montag
+fg_abfahrt	fahrgemeinschaft	kannst du den Mitfahrern die Abfahrt schicken?
+fg_abfahrt	fahrgemeinschaft	sag dem Arvid, wo der Treffpunkt ist und wann
+fg_abfahrt	fahrgemeinschaft	sag em Enno, wann er morga abgholt wird
+fg_abfahrt	fahrgemeinschaft	schick Linus die Abfahrt für morgen
+fg_abfahrt	fahrgemeinschaft	schick allen Fahrern die Treffpunkte für morgen
+fg_abfahrt	fahrgemeinschaft	schreib den Leuten nach Hanau, wann die Fahrt losgeht
+fg_abfahrt	fahrgemeinschaft	schreib der besatzung rabenstein die abfahrt für morgen
+fg_adresse	fahrgemeinschaft	Ida fragt nach dem Navi-Ziel für Übungstal, leite es weiter
+fg_adresse	fahrgemeinschaft	Lotse den Mann am Steuer von Bus 5 nach Modellingen, mit Straße und Hausnummer.
+fg_adresse	fahrgemeinschaft	Standort Baustelle schicken
+fg_adresse	fahrgemeinschaft	adrese an den fahrer bus 5
+fg_adresse	fahrgemeinschaft	adresse kunde eins baustelle an sverre
+fg_adresse	fahrgemeinschaft	alba fährt do sie braucht den ort
+fg_adresse	fahrgemeinschaft	baustellen anschirft an piet
+fg_adresse	fahrgemeinschaft	der Kollege am Steuer vom Kombi 3 braucht die Anschrift vom Einsatzort, schick sie ihm
+fg_adresse	fahrgemeinschaft	du schick Ida wo ist Arbeit morgen, für Navi
+fg_adresse	fahrgemeinschaft	fahrer mi braucht google pin
+fg_adresse	fahrgemeinschaft	fahrerin elif adresse arbeit
+fg_adresse	fahrgemeinschaft	ich seh grad, Max fährt zum ersten Mal nach Beispielhausen, schick ihm vorab wohin
+fg_adresse	fahrgemeinschaft	ida hat die adresse der baustelle nicht schick
+fg_adresse	fahrgemeinschaft	navi ziel baustelle an kombi 3
+fg_adresse	fahrgemeinschaft	nu schigg der Oda de Adresse von Modellingen
+fg_adresse	fahrgemeinschaft	piet braucht die anschrift von hanau schicks ihm
+fg_adresse	fahrgemeinschaft	piet findet rabenstein nicht, gib ihm die adresse
+fg_adresse	fahrgemeinschaft	scheck däm fahrer die adress vun dr baustell
+fg_adresse	fahrgemeinschaft	schick am Linus die Adress vo da Baustell
+fg_adresse	fahrgemeinschaft	schick max den pin von übungstal
+fg_angaben	fahrgemeinschaft	Die Jungs steigen jetzt an der Kirche zu, nicht mehr am Lager.
+fg_angaben	fahrgemeinschaft	Neuer Sammelpunkt für Bus 6: Tankstelle Testdorf.
+fg_angaben	fahrgemeinschaft	Ort treffen für Auto Linus ist Kirche
+fg_angaben	fahrgemeinschaft	Sammelstelle ändern, Joris
+fg_angaben	fahrgemeinschaft	Verschiebe die Abfahrt nach Musterstadt Gbf morgen auf 5:30 Uhr.
+fg_angaben	fahrgemeinschaft	Verschiebe die Abfahrt von Max Muster morgen auf 5:30 Uhr
+fg_angaben	fahrgemeinschaft	Wir sammeln uns morgen lieber beim Baumarkt statt am Depot, pass das an.
+fg_angaben	fahrgemeinschaft	abholort für ida jetzt haus muster
+fg_angaben	fahrgemeinschaft	beim sverre neuer einsteigepunkt: haus muster statt bahnhof
+fg_angaben	fahrgemeinschaft	die uhrzeit von der sa fahrt stimmt nicht mach 8
+fg_angaben	fahrgemeinschaft	die zeit vorziehen auf halb fünf
+fg_angaben	fahrgemeinschaft	fahrt mo abholen am bahnhof probeheim
+fg_angaben	fahrgemeinschaft	fr abfahrt 6 nicht 7
+fg_angaben	fahrgemeinschaft	morgen Abfahrt 6 Uhr
+fg_angaben	fahrgemeinschaft	morgen Abfahrt ändern 5 Uhr
+fg_angaben	fahrgemeinschaft	morgen treffen wir uns am Parkplatz Nord statt am Lager, trag das bei meiner Fahrt ein
+fg_angaben	fahrgemeinschaft	piet will am kiosk eingesammelt werden trag als treffpunkt ein
+fg_angaben	fahrgemeinschaft	sammelpunkt ändern parkplatz lager
+fg_angaben	fahrgemeinschaft	treffpunkt für smilla ist morgen der bahnhof
+fg_angaben	fahrgemeinschaft	trefpunkt ändern lager
+fg_aufloesen	fahrgemeinschaft	Die Fahrt nach Testdorf kannsch vergessa, tu se raus
+fg_aufloesen	fahrgemeinschaft	Die Kollegen reisen Montag einzeln an, der gemeinsame Transport entfällt
+fg_aufloesen	fahrgemeinschaft	Kannst du die Tour vom Bus 6 morgen auflösen?
+fg_aufloesen	fahrgemeinschaft	Lös die Fahrgemeinschaft von Max Muster morgen auf
+fg_aufloesen	fahrgemeinschaft	Lös die Fahrt nach Testdorf BÜ am 25.12.2026 auf
+fg_aufloesen	fahrgemeinschaft	Morgen gemeinsame Auto nicht mehr, alle selber, lösch Gruppe
+fg_aufloesen	fahrgemeinschaft	Tour morgen streichen
+fg_aufloesen	fahrgemeinschaft	Weil alle mit dem Zug kommen, fällt die Fahrt nach Beispielhausen weg, mach sie zu
+fg_aufloesen	fahrgemeinschaft	Würdest du bitte die für morgen geplante gemeinsame Anfahrt vollständig aufheben
+fg_aufloesen	fahrgemeinschaft	alle kommen allein, Fahrt Testdorf nicht mehr
+fg_aufloesen	fahrgemeinschaft	die Fahrt von, äh, Enno morgen auflösen
+fg_aufloesen	fahrgemeinschaft	die Fohrt vo moang fällt flach, lös se uff
+fg_aufloesen	fahrgemeinschaft	die Mitfahrrunde von Piet für Freitag gibt es nicht mehr
+fg_aufloesen	fahrgemeinschaft	die fahrt am freitag nach rabenstein fällt aus, löse auf
+fg_aufloesen	fahrgemeinschaft	du absagen Gruppe Auto Linus
+fg_aufloesen	fahrgemeinschaft	fahrgemeinschaft morgen auflösn
+fg_aufloesen	fahrgemeinschaft	fahrt am 27 canceln für alle
+fg_aufloesen	fahrgemeinschaft	ich seh grad, alle Mitfahrer von Arvid sind krank, die Runde kann weg
+fg_aufloesen	fahrgemeinschaft	keine gemeinsame Fahrt
+fg_aufloesen	fahrgemeinschaft	morgen fährt keiner gemeinsam nach Testdorf, streich die ganze Tour
+fg_autos	fahrgemeinschaft	Könntest du bitte die Anreise der Kollegen für den morgigen Einsatz in Fahrgemeinschaften organisieren
+fg_autos	fahrgemeinschaft	Leute auf Busse verteilen
+fg_autos	fahrgemeinschaft	Mach die Mitfahrerlisten für nächste Woche Dienstag
+fg_autos	fahrgemeinschaft	Morgen Gruppen machen für Auto wer mit wer
+fg_autos	fahrgemeinschaft	Sammelfahrten erstellen
+fg_autos	fahrgemeinschaft	Stell die Fahrgemeinschaft für morgen zusammen
+fg_autos	fahrgemeinschaft	autos zusammenstelen montag
+fg_autos	fahrgemeinschaft	bau mir die Mitfahrgruppen für Testdorf
+fg_autos	fahrgemeinschaft	bitte machen wer in welche Auto morgen
+fg_autos	fahrgemeinschaft	der Chef will nicht, dass jeder einzeln anreist, also pack die Truppe für Modellingen sinnvoll in Wagen
+fg_autos	fahrgemeinschaft	die vier aus Haus Muster sollen am Dienstag gemeinsam im selben wagen los, richte das ein
+fg_autos	fahrgemeinschaft	du planen zusammen fahren für Woche
+fg_autos	fahrgemeinschaft	fahrgemeinschaften für morgen erstelen
+fg_autos	fahrgemeinschaft	für morgen, nein, für Donnerstag die Autos einteilen
+fg_autos	fahrgemeinschaft	ich seh grad, für Sonntag ist noch keiner irgendwo eingeteilt zum Mitfahren, übernimm das
+fg_autos	fahrgemeinschaft	nu deile de Leude of de Audos auf
+fg_autos	fahrgemeinschaft	plane die Anreise nach Übungstal, möglichst wenig Fahrzeuge
+fg_autos	fahrgemeinschaft	teil die fahrten ein hanau
+fg_autos	fahrgemeinschaft	teil die leut vom haus übungsblick morgen in eine fahrgemeinschaft
+fg_autos	fahrgemeinschaft	teil die leute auf die autos auf für morgen
+fg_dazu	fahrgemeinschaft	Anna Musterfrau fährt morgen bei Max Muster mit
+fg_dazu	fahrgemeinschaft	Arvid hat kein Auto, häng ihn an Ennos Fahrt
+fg_dazu	fahrgemeinschaft	Dario bei Max mit
+fg_dazu	fahrgemeinschaft	Elif zusteigen lassen, Bus 6
+fg_dazu	fahrgemeinschaft	Setz Timo Beispiel morgen in das Auto von Max Muster
+fg_dazu	fahrgemeinschaft	Setz Timo Beispiel und Dario Beispiel morgen in das Auto von Max Muster
+fg_dazu	fahrgemeinschaft	Trag Elif als Mitfahrer bei Piet ein, Freitag
+fg_dazu	fahrgemeinschaft	alba fährt morgen nicht selbst sondern bei max mit
+fg_dazu	fahrgemeinschaft	die fahrt steht schon, nur alba fehlt noch drauf
+fg_dazu	fahrgemeinschaft	die neue kollegin elif mit bei cleo
+fg_dazu	fahrgemeinschaft	füg dario zur fahrt mi hinzu
+fg_dazu	fahrgemeinschaft	ich seh grad, Sverre steht in keinem Wagen, pack ihn zu Dario
+fg_dazu	fahrgemeinschaft	ich will fahren mit Linus, eintragen
+fg_dazu	fahrgemeinschaft	ida fehrt bei linus mit
+fg_dazu	fahrgemeinschaft	ida in bus 5 dazu
+fg_dazu	fahrgemeinschaft	linus fährt am dienstag auch mit
+fg_dazu	fahrgemeinschaft	nimm ma den joris noch mit rin in die karre
+fg_dazu	fahrgemeinschaft	oda mit bei dario mo
+fg_dazu	fahrgemeinschaft	oda morgen mit joris fahren bitte machen
+fg_dazu	fahrgemeinschaft	piet steigt in modellingen zu trag piet mit ein
+fg_fahrer	fahrgemeinschaft	Dr Arvid soll morga ans Steuer
+fg_fahrer	fahrgemeinschaft	Dreht die Rollen um: Oda lenkt, Enno ruht sich aus
+fg_fahrer	fahrgemeinschaft	Elif fährt, nicht Piet
+fg_fahrer	fahrgemeinschaft	Joris darf nicht fahren, lass Linus lenken
+fg_fahrer	fahrgemeinschaft	Könntest du bitte veranlassen, dass Frau Musterfeld morgen anstelle von Herrn Beispiel den Wagen führt
+fg_fahrer	fahrgemeinschaft	Lass Alba chauffieren, Piet ist zu müde
+fg_fahrer	fahrgemeinschaft	Mach Erika Beispiel morgen zum Fahrer
+fg_fahrer	fahrgemeinschaft	Max ans Steuer
+fg_fahrer	fahrgemeinschaft	Morgen soll Sverre ans Lenkrad
+fg_fahrer	fahrgemeinschaft	Setze Cleo Musterfeld als Fahrer ein
+fg_fahrer	fahrgemeinschaft	Sverre soll fahren, nein, lieber Dario
+fg_fahrer	fahrgemeinschaft	dat Oda fährt morjen, dä Arvid nich
+fg_fahrer	fahrgemeinschaft	fahrer tauschen: statt arvid fährt cleo die ganze woche
+fg_fahrer	fahrgemeinschaft	ich seh grad, Arvid ist als Fahrer drin, dabei sollte Enno ran
+fg_fahrer	fahrgemeinschaft	im Bus 5 übernimmt Oda das Lenkrad
+fg_fahrer	fahrgemeinschaft	joris fährt morgen statt linus
+fg_fahrer	fahrgemeinschaft	joris und piet tauschen, also piet fährt und joris sitzt daneben, ganze nächste woche
+fg_fahrer	fahrgemeinschaft	linus übernimmt das steuer
+fg_fahrer	fahrgemeinschaft	mach ma den dario zum fahrer am freitag, ida hockt daneben
+fg_fahrer	fahrgemeinschaft	morgen alba fahrer nicht ich
+fg_gefahren	fahrgemeinschaft	Alba Fahrt fertig, bitte eintragen
+fg_gefahren	fahrgemeinschaft	Enno ist mit den Jungs gut angekommen, trag die Strecke als erledigt ein.
+fg_gefahren	fahrgemeinschaft	Fahrt gemacht
+fg_gefahren	fahrgemeinschaft	Fahrt von Sverre passiert, alle da
+fg_gefahren	fahrgemeinschaft	Ida ist gestern wirklich gefahren, trag das nach
+fg_gefahren	fahrgemeinschaft	Kannst du die Tour von Ida als gefahren eintragen?
+fg_gefahren	fahrgemeinschaft	Linus gefahren, Dienstag
+fg_gefahren	fahrgemeinschaft	Odas Trip von heute früh ist über die Bühne, hak ihn ab.
+fg_gefahren	fahrgemeinschaft	Tour gestern erledigt
+fg_gefahren	fahrgemeinschaft	Weil sie ja stattgefunden hat, setz die gestrige Fahrt auf erledigt.
+fg_gefahren	fahrgemeinschaft	angekommen, abhaken
+fg_gefahren	fahrgemeinschaft	die Montagsfahrt von Joris lief, halt das fest
+fg_gefahren	fahrgemeinschaft	die Tour vom, äh, Mittwoch ist gefahren worden
+fg_gefahren	fahrgemeinschaft	die Tour von Piet heute früh hat stattgefunden, vermerk sie als erledigt
+fg_gefahren	fahrgemeinschaft	die fahrt von max gestern is gefahren
+fg_gefahren	fahrgemeinschaft	fahrt dario gestern gefahren
+fg_gefahren	fahrgemeinschaft	ich hab die Leute vorhin nach Übungstal gebracht, schreib das auf
+fg_gefahren	fahrgemeinschaft	ich habe gefahren gestern, du schreiben
+fg_gefahren	fahrgemeinschaft	ich seh grad, Cleos Fahrt von gestern steht noch als geplant da, die hat aber stattgefunden
+fg_gefahren	fahrgemeinschaft	nu, dor Enno is gefahrn gestern
+fg_mitnehmen	fahrgemeinschaft	Alba braucht morgen eine Mitfahrgelegenheit nach Hanau
+fg_mitnehmen	fahrgemeinschaft	Cleo muss morgen nach Modellingen und hat kein Auto, find jemanden
+fg_mitnehmen	fahrgemeinschaft	Ida muss Freitag nach Probeheim, irgendein Auto mit freiem Sitz, trag sie ein
+fg_mitnehmen	fahrgemeinschaft	Kollege Joris kein Auto, bitte suchen Platz
+fg_mitnehmen	fahrgemeinschaft	Oda kommt morgen nicht hin, wer nimmt sie mit, such bitte
+fg_mitnehmen	fahrgemeinschaft	Piet sucht noch einen Platz im Auto
+fg_mitnehmen	fahrgemeinschaft	Such Platz für Ida morgen
+fg_mitnehmen	fahrgemeinschaft	Such jemanden, der Piet morgen nach Testdorf mitnimmt
+fg_mitnehmen	fahrgemeinschaft	Sverre steht ohne Mitfahrt da, such ihm eine
+fg_mitnehmen	fahrgemeinschaft	Wer kann Linus am Montag mitnehmen? Such mal
+fg_mitnehmen	fahrgemeinschaft	bring den linus am mittwoch bei irgendwem unter richtung hanau
+fg_mitnehmen	fahrgemeinschaft	da Dario hod koa Auto, find eam a Mitfahrt
+fg_mitnehmen	fahrgemeinschaft	dr Arvid braucht am Mondach a Mitfahrglegenheit
+fg_mitnehmen	fahrgemeinschaft	find für Oda einen Platz im Auto am Dienstag
+fg_mitnehmen	fahrgemeinschaft	finde eine Mitfahrt für Ida nach Testdorf
+fg_mitnehmen	fahrgemeinschaft	für Elif fehlt noch eine Mitfahrt am Mittwoch
+fg_mitnehmen	fahrgemeinschaft	joris braucht morgen wen der ihn mitnimmt
+fg_mitnehmen	fahrgemeinschaft	kannst du für Linus einen Platz im Auto finden?
+fg_mitnehmen	fahrgemeinschaft	mitfahrgelegnheit für enno suchen
+fg_mitnehmen	fahrgemeinschaft	organisier für Max eine Fahrt nach Hanau am Montag
+fg_neu	fahrgemeinschaft	Alba sammelt am Freitag zwei Leute ein Richtung Probeheim, bau das auf.
+fg_neu	fahrgemeinschaft	Eine neue Fahrt nach Musterstadt bitte.
+fg_neu	fahrgemeinschaft	Fahrt für Dienstag, nein Donnerstag, nach Beispielhausen neu anlegen
+fg_neu	fahrgemeinschaft	Kannst du für morgen früh eine Fahrgemeinschaft nach Beispielhausen anlegen?
+fg_neu	fahrgemeinschaft	Könntest du bitte so liebenswürdig sein, eine neue Fahrgemeinschaft nach Probeheim einzurichten
+fg_neu	fahrgemeinschaft	Mach a Fahrgmoaschaft für Freitog noch Probeheim
+fg_neu	fahrgemeinschaft	Mach für Montag früh eine gemeinsame Anfahrt nach Übungstal
+fg_neu	fahrgemeinschaft	Mach mal ne Fahrgemeinschaft nach Dessdorf uff
+fg_neu	fahrgemeinschaft	Morgen neue Auto zusammen nach Testdorf, bitte schreiben.
+fg_neu	fahrgemeinschaft	Neue Fahrgemeinschaft Hanau
+fg_neu	fahrgemeinschaft	Sammelfahrt Dienstag einrichten
+fg_neu	fahrgemeinschaft	Wärst du so freundlich, für Freitag eine Fahrgemeinschaft nach Übungstal neu einzurichten?
+fg_neu	fahrgemeinschaft	alba und enno zusammen im kasten sa probeheim
+fg_neu	fahrgemeinschaft	fahrt anlegen 5 uhr ab hof
+fg_neu	fahrgemeinschaft	leg a foahrt o fia moing noch probeheim
+fg_neu	fahrgemeinschaft	linus holt cleo ab fr hanau trag als neue fahrt ein
+fg_neu	fahrgemeinschaft	mach a neie fahrt uf hanau, dr max fährt ond dr cleo hockt mit nei
+fg_neu	fahrgemeinschaft	neue mitfahrgelegenheit do musterstadt
+fg_neu	fahrgemeinschaft	neue mitfart nach modellingen mit kombi 3
+fg_neu	fahrgemeinschaft	neue tour kombi 3 sa
+fg_problem_ok	fahrgemeinschaft	Das Problem mit dem Auto von Piet ist gelöst
+fg_problem_ok	fahrgemeinschaft	Das Problem mit der Fahrt nach Testdorf ist geklärt
+fg_problem_ok	fahrgemeinschaft	Fahrt Hanau, Problem erledigt
+fg_problem_ok	fahrgemeinschaft	Fahrt nach Beispielhausen wieder ok, Problem weg
+fg_problem_ok	fahrgemeinschaft	Fahrtproblem von Oda erledigt
+fg_problem_ok	fahrgemeinschaft	Mitfahrproblem Hanau ist gelöst
+fg_problem_ok	fahrgemeinschaft	Problem Fahrt Max fertig, alles gut
+fg_problem_ok	fahrgemeinschaft	Problem an der Fahrt von Cleo: erledigt
+fg_problem_ok	fahrgemeinschaft	Problem bei der Fahrgemeinschaft Linus behoben
+fg_problem_ok	fahrgemeinschaft	Problem mit Fahrer Arvid geklärt
+fg_problem_ok	fahrgemeinschaft	Problem mit der Fahrt von Joris gelöst
+fg_problem_ok	fahrgemeinschaft	das Problem mit Darios Fahrt hat sich erledigt
+fg_problem_ok	fahrgemeinschaft	das Thema Mitfahrt Testdorf ist durch, Problem gelöst
+fg_problem_ok	fahrgemeinschaft	des Problem mit dr Fahrt von Enno isch gklärt
+fg_problem_ok	fahrgemeinschaft	die Panne von der Fahrt nach Modellingen ist erledigt
+fg_problem_ok	fahrgemeinschaft	es gibt kein Problem mehr mit der Fahrt nach Musterstadt
+fg_problem_ok	fahrgemeinschaft	fahrt problem testdorf geklert
+fg_problem_ok	fahrgemeinschaft	hak das Problem mit der Fahrt nach Probeheim ab
+fg_problem_ok	fahrgemeinschaft	kannst du das Fahrt-Problem in Übungstal als gelöst markieren?
+fg_problem_ok	fahrgemeinschaft	setz das Problem der Fahrt nach Hanau auf geklärt
+fg_pruefen	fahrgemeinschaft	Fahrten an Plan angleichen
+fg_pruefen	fahrgemeinschaft	Fahrten nach dem Ersatz prüfen
+fg_pruefen	fahrgemeinschaft	Guck ma, ob dat mit den Fahrten noch passt, nachdem einer getauscht wurde
+fg_pruefen	fahrgemeinschaft	Kannst du die Touren an den neuen Plan anpassen?
+fg_pruefen	fahrgemeinschaft	Oda krank, andere kommt, Fahrten anpassen
+fg_pruefen	fahrgemeinschaft	Pass die Fahrten dem Plan an
+fg_pruefen	fahrgemeinschaft	Piet ist ausgefallen und jemand springt ein, gleich die Touren an
+fg_pruefen	fahrgemeinschaft	Plan neu, bitte kontrollieren Autos richtig
+fg_pruefen	fahrgemeinschaft	Prüf die Fahrten nach dem Ersatz für Piet
+fg_pruefen	fahrgemeinschaft	Prüf die Fahrten nach einem Ersatz
+fg_pruefen	fahrgemeinschaft	Seit dem Tausch heute früh kann die Anreise nicht mehr stimmen, check das
+fg_pruefen	fahrgemeinschaft	Weil Sverre ausfällt, sieh dir die Mitfahrten noch mal an
+fg_pruefen	fahrgemeinschaft	check, ob nach Idas Krankmeldung noch alle eine Mitfahrgelegenheit haben
+fg_pruefen	fahrgemeinschaft	der Ersatzmann steht im Plan, aber in keinem Wagen wahrscheinlich, sieh nach
+fg_pruefen	fahrgemeinschaft	du gucken Fahrt wegen neue Kollege statt Linus
+fg_pruefen	fahrgemeinschaft	fahrten nach ersatz prüfn
+fg_pruefen	fahrgemeinschaft	gleich die fahrten von morgen mit dem plan ab
+fg_pruefen	fahrgemeinschaft	guck amol, ob die Fohrta no zom Plan passet
+fg_pruefen	fahrgemeinschaft	ich seh grad, im Dienstplan steht Sverre, in der Fahrt noch Dario, gleich das ab
+fg_pruefen	fahrgemeinschaft	kuck ma, ob dat mit den Fahrten nach dem Tausch noch hinhaut
+fg_spaet	fahrgemeinschaft	Bus 5 hängt an der Schranke fest, die Kollegen sollen wissen, dass wir später eintrudeln
+fg_spaet	fahrgemeinschaft	Kannst du Bescheid geben, dass wir später kommen?
+fg_spaet	fahrgemeinschaft	Weil Stau ist, sag den Wartenden, es dauert.
+fg_spaet	fahrgemeinschaft	Wir stecken auf der Autobahn fest, warn die Kollegen in Probeheim vor.
+fg_spaet	fahrgemeinschaft	abholung erst 6 uhr 30
+fg_spaet	fahrgemeinschaft	die in modellingen informieren wir sind verspätet
+fg_spaet	fahrgemeinschaft	die schranke war ewig zu, wir sind erst um acht da, gib das weiter
+fg_spaet	fahrgemeinschaft	gib Bscheid, dass i im Stau steh und spader kimm
+fg_spaet	fahrgemeinschaft	glatteis überall, sag den wartenden dass ich langsam mache und später komme
+fg_spaet	fahrgemeinschaft	ich häng hinterm traktor wird später
+fg_spaet	fahrgemeinschaft	ich komme spät, du sagen Kollegen Musterstadt
+fg_spaet	fahrgemeinschaft	ich spät, Auto Problem, sag Kollege warten
+fg_spaet	fahrgemeinschaft	mer kumme jet später, sach dat dene
+fg_spaet	fahrgemeinschaft	mia san no im stau, sog des de kollegn in probeheim
+fg_spaet	fahrgemeinschaft	moment der bus fällt nicht aus er kommt nur später
+fg_spaet	fahrgemeinschaft	nu, saach dor Truppe, mor gomm zwanzsch Minuten später
+fg_spaet	fahrgemeinschaft	reifen platt wir kommen später
+fg_spaet	fahrgemeinschaft	sach den Wartenden, dat ich mich verspäte, die A3 is dicht
+fg_spaet	fahrgemeinschaft	stau a3 komme später
+fg_spaet	fahrgemeinschaft	verspätung hanau melden
+fg_stopp	fahrgemeinschaft	Alle Mitfahrer sollen wissen, dass wir vorher noch an Haus Muster vorbeifahren
+fg_stopp	fahrgemeinschaft	Extra-Halt Bahnhof
+fg_stopp	fahrgemeinschaft	Kurzer Abstecher zur Pension Probe, sag's den Leuten im Kombi samt Straße
+fg_stopp	fahrgemeinschaft	Umweg Haus Muster, alle informieren
+fg_stopp	fahrgemeinschaft	Wir halten unterwegs bei der Wohnung Modell, informier alle
+fg_stopp	fahrgemeinschaft	Würdest du bitte sämtliche Fahrgäste über den zusätzlichen Halt an der Wohnung Modell in Kenntnis setzen
+fg_stopp	fahrgemeinschaft	adresse vom zwischenhalt an die fahrgemeinschaft
+fg_stopp	fahrgemeinschaft	erst zur pension dann baustelle
+fg_stopp	fahrgemeinschaft	fahrt nach hanau mit halt in testdorf melden
+fg_stopp	fahrgemeinschaft	halt tankstelle probeheim für alle
+fg_stopp	fahrgemeinschaft	mer halde noch am huus, sach dat denne em wage
+fg_stopp	fahrgemeinschaft	nicht direkt erst alba holen bescheid an alle
+fg_stopp	fahrgemeinschaft	piet steigt unterwegs zu sag den anderen wo
+fg_stopp	fahrgemeinschaft	rückweg stopp bei pension
+fg_stopp	fahrgemeinschaft	sag de Mitfohrer, mir haltet no am Haus Muster
+fg_stopp	fahrgemeinschaft	schreib der Mitfahrtruppe: kurzer Umweg über die Unterkunft in Probeheim
+fg_stopp	fahrgemeinschaft	stop haus muser mitteiln
+fg_stopp	fahrgemeinschaft	wir fahren über die bäckerei in modellingen sags
+fg_stopp	fahrgemeinschaft	wir holen ida ab infos ins auto
+fg_stopp	fahrgemeinschaft	wir machen einen Abstecher zur Wohnung Modell, informier die Insassen mit Anschrift
+fg_treffpunkt_alle	fahrgemeinschaft	Ab morgn treffma uns alle beim Wirt statt bei da Tankstell, ändert des
+fg_treffpunkt_alle	fahrgemeinschaft	Bahnhof raus, überall Rathaus
+fg_treffpunkt_alle	fahrgemeinschaft	Könntest du ab dem kommenden Monat den bisherigen Sammelpunkt in allen Fahrten durch den Marktplatz ersetzen
+fg_treffpunkt_alle	fahrgemeinschaft	Treffen tun wir uns ab Mittwoch am Friedhofsparkplatz, bitte bei allen Fahrten vom alten Ort umstellen
+fg_treffpunkt_alle	fahrgemeinschaft	Treffpunkt für alle ab einem Tag, nur dort, wo der alte steht
+fg_treffpunkt_alle	fahrgemeinschaft	Treffpunkt generell ändern
+fg_treffpunkt_alle	fahrgemeinschaft	ab Januar sammeln wir uns nicht mehr am Lager sondern an der Feuerwache, stell überall um
+fg_treffpunkt_alle	fahrgemeinschaft	ab mittwoch treffen sich alle für probeheim am parkplatz statt am bäcker
+fg_treffpunkt_alle	fahrgemeinschaft	ab moang treffet mir uns alle am Baumarkt, änder des ieberall
+fg_treffpunkt_alle	fahrgemeinschaft	ab nächste Woche alle anne Aral, nich mehr am Lager, mach dat für alle
+fg_treffpunkt_alle	fahrgemeinschaft	ab, äh, Mittwoch treffen sich alle am Baumarkt
+fg_treffpunkt_alle	fahrgemeinschaft	alle Fahrten, die noch den Bahnhof drin haben, sollen ab Montag den Rathausplatz bekommen
+fg_treffpunkt_alle	fahrgemeinschaft	alle Treffpunkte Lager ersetzen
+fg_treffpunkt_alle	fahrgemeinschaft	alle die bisher an dr tankstell einsteiget, ab montag am rathaus
+fg_treffpunkt_alle	fahrgemeinschaft	du wechseln Lager zu Parkplatz für alle Leute immer
+fg_treffpunkt_alle	fahrgemeinschaft	künftig generell an der Tanke treffen, überall wo vorher Penny stand
+fg_treffpunkt_alle	fahrgemeinschaft	neuer sammelpunkt ab januar für hanau ist der bahnhofsvorplatz, überall ändern wo noch die halle steht
+fg_treffpunkt_alle	fahrgemeinschaft	nicht mehr Bahnhof, ab jetzt Supermarkt, alle Autos
+fg_treffpunkt_alle	fahrgemeinschaft	nicht nur morgen, nein, ab morgen dauerhaft für sämtliche Fahrten: Tankstelle
+fg_treffpunkt_alle	fahrgemeinschaft	treffpunkt für alle ab 3.1 auf sporthalle
+fg_versatz	fahrgemeinschaft	Abfahrt bitte 45 Minuten später
+fg_versatz	fahrgemeinschaft	Abfahrt eine halbe Stunde früher, nach Baustelle
+fg_versatz	fahrgemeinschaft	Hanau: 30 Minuten früher
+fg_versatz	fahrgemeinschaft	Können wir die Abfahrt um 10 Minuten nach hinten schieben?
+fg_versatz	fahrgemeinschaft	Mir fahret a halbe Stund früher, trag des ei
+fg_versatz	fahrgemeinschaft	Start eine Stunde vorziehen
+fg_versatz	fahrgemeinschaft	Wäre es möglich, sämtliche Abfahrten zur Baustelle Musterstadt um dreißig Minuten vorzuziehen
+fg_versatz	fahrgemeinschaft	Zieh den Aufbruch zwanzig Minuten vor
+fg_versatz	fahrgemeinschaft	abfahrt hanau ne halbe stunde früher und sag allen bescheid
+fg_versatz	fahrgemeinschaft	abfahrt morgen halbe stunde früher, viertel nach fünf statt viertel vor sechs, wagen von arvid
+fg_versatz	fahrgemeinschaft	abfahrt nordhafen am mittwoch 15 minuten später
+fg_versatz	fahrgemeinschaft	abfahrt testdorf 30 min früher
+fg_versatz	fahrgemeinschaft	abfart morgen ein stunde eher
+fg_versatz	fahrgemeinschaft	die Abfahrt nach, äh, Probeheim eine Viertelstunde vorverlegen
+fg_versatz	fahrgemeinschaft	die Touren nach Probeheim starten künftig 15 Minuten später
+fg_versatz	fahrgemeinschaft	fahrten hanau um ne stunde nach hinten
+fg_versatz	fahrgemeinschaft	fir Probeheim fohret mr a halbe Stond frieher
+fg_versatz	fahrgemeinschaft	nach Testdorf machen wa ne Stunde eher los
+fg_versatz	fahrgemeinschaft	nach Übungstal um a Viertlstund später los, für olle
+fg_versatz	fahrgemeinschaft	rück die Losfahrzeiten für Musterstadt um zwanzig Minuten nach hinten
+fg_verspaetung	fahrgemeinschaft	10 Minuten später, Bescheid geben
+fg_verspaetung	fahrgemeinschaft	Der Bus verspätet sich um 15 Minuten, sag's denen in Testdorf!
+fg_verspaetung	fahrgemeinschaft	Ich komme spät 25 Minute, schreib Kollegen.
+fg_verspaetung	fahrgemeinschaft	Mir komma a halbe Stund später, sag's de Leit.
+fg_verspaetung	fahrgemeinschaft	Reifenpanne! Sag den Mitfahrern, dass sich alles um 40 Minuten schiebt.
+fg_verspaetung	fahrgemeinschaft	arvid steckt im stau, 30 minuten später, informier die wartenden
+fg_verspaetung	fahrgemeinschaft	bus 5 verspätet 15 min
+fg_verspaetung	fahrgemeinschaft	bus 6 verspetung halbe stunde
+fg_verspaetung	fahrgemeinschaft	bus kommt 30 min spätr sag bescheid
+fg_verspaetung	fahrgemeinschaft	dauert noch zehn minutn mit dem bus
+fg_verspaetung	fahrgemeinschaft	der bus kommt 20 min später sag das den leuten in hanau
+fg_verspaetung	fahrgemeinschaft	der bus trödelt, zwanzich minutn, sach dit die in hanau
+fg_verspaetung	fahrgemeinschaft	der kasten kommt ne halbe stunde später meld das
+fg_verspaetung	fahrgemeinschaft	fünf, nein, fünfzehn Minuten später, an alle im Wagen
+fg_verspaetung	fahrgemeinschaft	heimfahrt heut ne stunde später, sag das allen im bus vom joris
+fg_verspaetung	fahrgemeinschaft	melde 45 minuten verzug
+fg_verspaetung	fahrgemeinschaft	mir kommet a viertelstond später, saags de leit
+fg_verspaetung	fahrgemeinschaft	piet verschläft fahrt 10 min später
+fg_verspaetung	fahrgemeinschaft	sag de Leit, mir kommet a halbe Stond später
+fg_verspaetung	fahrgemeinschaft	verspetung 45 min an die in hanau
+fg_voll	fahrgemeinschaft	Alle Sitze im Bus 5 sind belegt, mach zu.
+fg_voll	fahrgemeinschaft	Auto ist voll (vorbereitet)
+fg_voll	fahrgemeinschaft	Bus 5 ausgebucht
+fg_voll	fahrgemeinschaft	Die Karre isch gsteckt voll, do kommt koiner me nei.
+fg_voll	fahrgemeinschaft	Idas Wagen ist komplett, bitte markieren
+fg_voll	fahrgemeinschaft	Kleinwagen 7 komplett besetzt
+fg_voll	fahrgemeinschaft	Könntest du bitte vermerken, dass im Fahrzeug von Herrn Morgental keine weiteren Mitfahrer unterkommen
+fg_voll	fahrgemeinschaft	bei Linus alle Stuhl besetzt, du schreiben voll
+fg_voll	fahrgemeinschaft	bei arvid kein sitz frei
+fg_voll	fahrgemeinschaft	beim Piet ist jeder Sitz belegt, keinen weiteren zuteilen
+fg_voll	fahrgemeinschaft	beim joris geht keiner mehr rein morgen
+fg_voll	fahrgemeinschaft	bus 6 is voll, kein mehr reinsetzen
+fg_voll	fahrgemeinschaft	der Kasten 1 ist bis unters Dach mit Material beladen, da geht kein Mitfahrer mehr rein
+fg_voll	fahrgemeinschaft	es wollen noch zwei zu Sverre, aber da sitzt schon auf jedem Platz einer, sperr den Wagen
+fg_voll	fahrgemeinschaft	ich seh grad, Alba hat neun Leute für neun Sitze, da ist Schluss
+fg_voll	fahrgemeinschaft	im Kombi 3 passt niemand mehr rein
+fg_voll	fahrgemeinschaft	keine Plätze mehr
+fg_voll	fahrgemeinschaft	kombi 3 voll keiner mehr
+fg_voll	fahrgemeinschaft	mach die fahrt von enno als voll
+fg_voll	fahrgemeinschaft	mein Wagen fertig, fünf Leute, nicht mehr
+fg_wagen	fahrgemeinschaft	Ersatzwagen für Joris
+fg_wagen	fahrgemeinschaft	Fahrzeug der Tour wechseln
+fg_wagen	fahrgemeinschaft	Gib em Piet statt dem Kaschte dr Kombi, gell
+fg_wagen	fahrgemeinschaft	Nehmt für die Runde nach Testdorf den Kleinwagen 7, zu dritt reicht der
+fg_wagen	fahrgemeinschaft	Weil die Heizung spinnt, will ich für die Tour ein anderes Auto
+fg_wagen	fahrgemeinschaft	anderes Auto: Bus 5
+fg_wagen	fahrgemeinschaft	arvid fahrt mit bus 6 statt 5
+fg_wagen	fahrgemeinschaft	auto tauchen morgen hanau
+fg_wagen	fahrgemeinschaft	auto tauschen in der fahrgemeinschaft von piet
+fg_wagen	fahrgemeinschaft	bus springt nich an nimm kombi
+fg_wagen	fahrgemeinschaft	die Tour mit dem, äh, Kombi 3 jetzt mit Bus 5
+fg_wagen	fahrgemeinschaft	dr Bus 6 isch hee, nemmet dr Kombi 3 fir d Fohrt
+fg_wagen	fahrgemeinschaft	heute fährt die gruppe mit dem ersatzwagen
+fg_wagen	fahrgemeinschaft	in der fuhre den wagen wechseln
+fg_wagen	fahrgemeinschaft	kasten inne fahrt stat kombi
+fg_wagen	fahrgemeinschaft	kleinwagen reicht für die fahrt tausch den bus raus
+fg_wagen	fahrgemeinschaft	nu, fahrn mor mit dor Gombi statt mit dn Bus
+fg_wagen	fahrgemeinschaft	sa fahrt: bus 6 raus kombi 3 rein
+fg_wagen	fahrgemeinschaft	tausch auto joris: kasten 1 statt bus 6
+fg_wagen	fahrgemeinschaft	tausch das auto für lindenau, der bus ist kaputt
+fg_weg	fahrgemeinschaft	Arvid morgen nicht in Auto mit, bitte weg
+fg_weg	fahrgemeinschaft	Arvid morgen nix mitfahren, bitte raus
+fg_weg	fahrgemeinschaft	Die Alba kommt morgen selber hin, die braucht keinen Platz im Auto
+fg_weg	fahrgemeinschaft	Enno wird nicht abgeholt am Freitag, mach das so
+fg_weg	fahrgemeinschaft	Ich seh, Cleo wohnt jetzt direkt neben der Baustelle, dann kann der Sitz bei Dario weg
+fg_weg	fahrgemeinschaft	Ida fährt selbst
+fg_weg	fahrgemeinschaft	Ida reist selber an, also aus der Mitfahrerliste tilgen
+fg_weg	fahrgemeinschaft	Joris raus aus Mitfahrgruppe
+fg_weg	fahrgemeinschaft	Linus hat grad geschrieben, dass seine Freundin ihn bringt, also brauchen wir ihn nicht einsammeln
+fg_weg	fahrgemeinschaft	Nimm Bruno am Montag aus der Fahrgemeinschaft nach Testdorf
+fg_weg	fahrgemeinschaft	Nimm Dario Beispiel morgen aus dem Auto von Ida Fantasius
+fg_weg	fahrgemeinschaft	Nimm Erika Beispiel morgen aus der Fahrgemeinschaft
+fg_weg	fahrgemeinschaft	Nimm Joris aus der Fahrgemeinschaft am Montag raus
+fg_weg	fahrgemeinschaft	Nimm Max morgen aus der Fahrgemeinschaft
+fg_weg	fahrgemeinschaft	Piet muss nicht mehr abgeholt werden Freitag
+fg_weg	fahrgemeinschaft	de Alba fohrt nimmer mit de andern, nimm sie weg
+fg_weg	fahrgemeinschaft	die Elif fährt morjen nich mit, streich se
+fg_weg	fahrgemeinschaft	die Ida, moment, ja, die soll morgen nicht mehr im Wagen von Piet stehen
+fg_weg	fahrgemeinschaft	enno braucht freitag keine mitfahrt mehr
+fg_weg	fahrgemeinschaft	enno fährt morgen selber, nimm ihn aus dem auto
+fg_woche	fahrgemeinschaft	Anfahrten ab Montag richten
+fg_woche	fahrgemeinschaft	Bereite die Fahrten für die Woche vor
+fg_woche	fahrgemeinschaft	Bevor Freitag Feierabend ist, müssen die Kutschen für kommende Woche stehen
+fg_woche	fahrgemeinschaft	Bitte die Fahrten der Woche vorbereiten
+fg_woche	fahrgemeinschaft	Die Mitfahrten für KW 2 müssen stehen, kümmer dich drum
+fg_woche	fahrgemeinschaft	Die Woche steht an, leg die Fahrgemeinschaften zurecht
+fg_woche	fahrgemeinschaft	Fahrgemeinschaften nächste Woche
+fg_woche	fahrgemeinschaft	Fahrten Woche machen, Montag bis Freitag, schnell
+fg_woche	fahrgemeinschaft	Ich seh, für die neue Woche ist noch gar keine Tour drin, bau die mal auf
+fg_woche	fahrgemeinschaft	Kannst du die Fahrten für nächste Woche vorbereiten?
+fg_woche	fahrgemeinschaft	Nächste Woche wer mit wem fahren, bitte vorbereiten
+fg_woche	fahrgemeinschaft	Richt amol die Fahrta für d nächschd Woch na
+fg_woche	fahrgemeinschaft	Setz die Touren für die kommenden Tage auf
+fg_woche	fahrgemeinschaft	Wochenfahrten planen
+fg_woche	fahrgemeinschaft	Wär gut, wenn die Anfahrten der kommenden Woche schon geplant wären
+fg_woche	fahrgemeinschaft	Wäre es möglich, die Anreisen der kommenden Woche im Voraus zusammenzustellen?
+fg_woche	fahrgemeinschaft	kannst du die anfarten für kw 3 vorbereiten
+fg_woche	fahrgemeinschaft	mach amol d Fahrta für die nächst Woch fertig
+fg_woche	fahrgemeinschaft	mach die fahrten für nächste woche ferig
+fg_woche	fahrgemeinschaft	mach doch bidde de Fahrdn für nächste Woche fertsch
+gr_fahrer	fahrgemeinschaft	Alle Fahrer Nachricht: Auto sauber bitte
+gr_fahrer	fahrgemeinschaft	An die Chauffeure: Kilometerstand eintragen nicht vergessen.
+gr_fahrer	fahrgemeinschaft	Die Wagen sollen sauber abgestellt werden, schick das als Nachricht an alle Fahrer.
+gr_fahrer	fahrgemeinschaft	Du schreiben alle wo fahren, Quittung bringen
+gr_fahrer	fahrgemeinschaft	Fahrern: Scheiben freikratzen
+gr_fahrer	fahrgemeinschaft	Gib an die Fahrer durch, dass Winterreifen Pflicht sind
+gr_fahrer	fahrgemeinschaft	Heute Nacht soll es glatt werden, warn bitte jeden, der einen Wagen von uns bewegt
+gr_fahrer	fahrgemeinschaft	Nachricht für Fahrer alle, morgen langsam fahren Eis
+gr_fahrer	fahrgemeinschaft	Nachricht für alle wo fahren: Schlüssel zurück in Büro.
+gr_fahrer	fahrgemeinschaft	Sach allen Fahrern, die solln die Karren volltanken.
+gr_fahrer	fahrgemeinschaft	Sag allen, die ein Auto haben, sie sollen den Ölstand prüfen
+gr_fahrer	fahrgemeinschaft	Schreib allen Fahrern, die solln die Karren vor Silvester sauber machen!
+gr_fahrer	fahrgemeinschaft	Schreib allen Fahrern: Bitte die Fahrzeuge vor Silvester sauber machen
+gr_fahrer	fahrgemeinschaft	Schreib der Fahrertruppe, sie sollen die Kilometer melden
+gr_fahrer	fahrgemeinschaft	allen mit Wagen schreiben
+gr_fahrer	fahrgemeinschaft	an alle fahrer: belege bis donnerstag abgeben
+gr_fahrer	fahrgemeinschaft	an die fahrer rauchen im bus verboten
+gr_fahrer	fahrgemeinschaft	sach ma allen Fahrern, die solln ihre Kisten aufräumen
+gr_fahrer	fahrgemeinschaft	schreib allen fahrern morgen ist glatteis
+gr_fahrer	fahrgemeinschaft	schreib allen farern bitte reifendruck prüfen
+kunde_neu	chefin	Die Firma Gleisfix will ab jetzt bei uns buchen, leg sie an
+kunde_neu	chefin	Die Stadtwerke Modellingen haben erstmals bestellt, erfass sie
+kunde_neu	chefin	Firma Probebau hinzufügen
+kunde_neu	chefin	Kunde Sechs erfassen
+kunde_neu	chefin	Kundenstamm: neuer Eintrag
+kunde_neu	chefin	Leg den Kunden Muster Bau GmbH an
+kunde_neu	chefin	Leg den Kunden „Kunde Vier“ an
+kunde_neu	chefin	Leg einen neuen Kunden an, er heißt Kunde Fünf
+kunde_neu	chefin	Mach mir einen Stammsatz für die Bahnbau Skizze GmbH
+kunde_neu	chefin	Neue Firma Kunde, du schreiben Name Kunde Neun
+kunde_neu	chefin	Trag die Muster Schienen AG als Kunden ein
+kunde_neu	chefin	Weil das Angebot raus muss, brauch ich den neuen Kunden Muster AG angelegt
+kunde_neu	chefin	Wir arbeiten jetzt auch für eine Firma Testbau, nimm die auf
+kunde_neu	chefin	Wir haben einen Auftraggeber dazubekommen, Tiefbau Probe, nimm den auf
+kunde_neu	chefin	füg die firma übungsbau als kunden hinzu
+kunde_neu	chefin	leg de Kunde Sieba a
+kunde_neu	chefin	leg den Kunden, äh, Testgleis GmbH an
+kunde_neu	chefin	leg den neuen kunden an, Kunde Vier heißt der, adresse kommt noch
+kunde_neu	chefin	neuer Kunde Kunde Zwölf, nein, Kunde Dreizehn, anlegen
+kunde_neu	chefin	neuer kunde gleisbau muster, leg den an
+kunde_regel	chefin	Abrechnungsregel Kunde Drei: wöchentlich
+kunde_regel	chefin	Kunde Drei auf halbmonatlich umstellen
+kunde_regel	chefin	Kunde Drei monatliche Abrechnung
+kunde_regel	chefin	Kunde Drei will nur noch einmal im Monat eine Abrechnung
+kunde_regel	chefin	Kunde Eins, Rhythmus monatlich
+kunde_regel	chefin	Kunde Zwei bitte wöchentlich machen
+kunde_regel	chefin	Kunde Zwei rechnet ab jetzt wöchentlich ab
+kunde_regel	chefin	Leistungsnachweise für Kunde Eins ab jetzt halbmonatlich
+kunde_regel	chefin	Rhythmus von Kunde Drei ändern auf monatlich
+kunde_regel	chefin	Setz den Kunden Eins auf monatlich
+kunde_regel	chefin	ab Januar wird Kunde Eins monatlich abgerechnet
+kunde_regel	chefin	bei Kunde Drei die Abrechnung auf monatlich setzen
+kunde_regel	chefin	der Kunde Eins soll monatlich laufen
+kunde_regel	chefin	dr Kunde Zwei wird jetz wöchentlich abgrechnet
+kunde_regel	chefin	für Kunde Eins gilt jetzt wöchentlich
+kunde_regel	chefin	kannst du Kunde Zwei auf monatlich stellen?
+kunde_regel	chefin	kunde eins auf monatlch setzen
+kunde_regel	chefin	schalte Kunde Zwei auf halbmonatlich
+kunde_regel	chefin	stell Kunde Zwei auf Muster FWD um
+kunde_regel	chefin	änder die Abrechnung von Kunde Eins auf wöchentlich
+kunde_sperre	chefin	Auftragssperre für Kunde Drei
+kunde_sperre	chefin	Kunde Drei nix mehr arbeiten, bitte sperren
+kunde_sperre	chefin	Kunde Drei wieder freigeben
+kunde_sperre	chefin	Kunde Drei zahlt nicht, sperr ihn
+kunde_sperre	chefin	Kunde Eins auf gesperrt setzen
+kunde_sperre	chefin	Kunde Zwei hat bezahlt, Sperre weg
+kunde_sperre	chefin	Kunde Zwei sperren
+kunde_sperre	chefin	Kunde Zwei wieder öffnen
+kunde_sperre	chefin	Kundensperre Kunde Zwei aufheben
+kunde_sperre	chefin	Sperr den Kunden Eins für neue Aufträge
+kunde_sperre	chefin	blockier Kunde Eins
+kunde_sperre	chefin	den Kunde Zwei sperrn ma
+kunde_sperre	chefin	entsperr Kunde Eins
+kunde_sperre	chefin	für Kunde Eins keine neuen Aufträge mehr
+kunde_sperre	chefin	heb die Sperre von Kunde Zwei auf
+kunde_sperre	chefin	kannst du Kunde Drei sperren?
+kunde_sperre	chefin	kunde eins spern
+kunde_sperre	chefin	mach den Kunden Drei zu, der zahlt nie
+kunde_sperre	chefin	nimm die Sperre bei Kunde Zwei raus
+kunde_sperre	chefin	sperr mr dr Kunde Eins
+kundentermin	projektmanager	Besprechung FWD Freitag
+kundentermin	projektmanager	Die FWD kommt Donnerstag vorbei, richte das her
+kundentermin	projektmanager	FWD kommt Donnerstag vorbei, leg mir alles parat.
+kundentermin	projektmanager	Gespräch Chef Kunde Eins, bitte vorbereiten
+kundentermin	projektmanager	Ich muss zum Bauherrn nach Testdorf, rüste mich aus.
+kundentermin	projektmanager	Ich treff morgen den Auftraggeber in Testdorf, stell mir alles zusammen
+kundentermin	projektmanager	In einer Stunde sitz ich dem Bauleiter von Kunde Eins gegenüber, ich brauch eine Übersicht über Stunden und offene Nachweise
+kundentermin	projektmanager	Kannst du das Treffen mit Kunde Eins vorbereiten?
+kundentermin	projektmanager	Kunde kommen Büro, alles Info zusammen
+kundentermin	projektmanager	Mach mich fit für das Treffen mit Gleisbau Muster
+kundentermin	projektmanager	Mach mir die Mappe fürs Meeting mit Gleisbau Muster.
+kundentermin	projektmanager	Morgen ich treffen Kunde, du Papiere machen
+kundentermin	projektmanager	Morgen reden mit Kunde, du machen fertig Papiere.
+kundentermin	projektmanager	Sammel für die Besprechung in Probeheim, was offen ist
+kundentermin	projektmanager	Treffen Kunde Zwei vorbereiten
+kundentermin	projektmanager	Unterlagen Kundengespräch Übungstal
+kundentermin	projektmanager	bereit mir das treffen mit fwd vor
+kundentermin	projektmanager	den Termin beim, äh, Kunden Gleisbau Muster vorbereiten
+kundentermin	projektmanager	kundentermin musterstadt vorbereiten
+kundentermin	projektmanager	mach die unterlagen für den termin mit kunde zwei
+lektion	projektmanager	Du neue Lehre machen: Tor immer zu
+lektion	projektmanager	Erkenntnis festhalten Modellingen
+lektion	projektmanager	Halt fest, was wir in Testdorf gelernt haben: Schlüssel vorher holen
+lektion	projektmanager	Heute standen wir eine Stunde vorm verschlossenen Tor, das sollte als Erfahrung für künftige Einsätze festgehalten werden
+lektion	projektmanager	Ich will festhalten, was in Übungstal schiefging, damit die Nächsten es wissen
+lektion	projektmanager	Leg eine Lektion zur Baustelle Hanau an
+lektion	projektmanager	Leg einen neuen Lernpunkt an: Wasser mitnehmen
+lektion	projektmanager	Lektion für eine Baustelle schreiben
+lektion	projektmanager	Schreib eine Lektion für eine Baustelle.
+lektion	projektmanager	Schreib eine Lektion zum Material für Hanau: Helme früher bestellen
+lektion	projektmanager	Schreib eine Lektion zum Material für Hanau: Max Muster kommt zu spät
+lektion	projektmanager	Schreibe eine Lektion für die Baustelle
+lektion	projektmanager	Wir haben in Musterstadt was gelernt, bitte als Lernpunkt aufschreiben
+lektion	projektmanager	fürs nächste Mal merken
+lektion	projektmanager	halt als lektion fest das wir zu spät waren
+lektion	projektmanager	leg eine Lektion an, nein, nicht öffnen, eine neue: Akkus laden
+lektion	projektmanager	neue lektion anlegen funk geht nicht
+lektion	projektmanager	schreib a Lektion: ohne Gummistiefel goht do nix
+lektion	projektmanager	schreib eine, äh, Lektion zur Anfahrt
+lektion	projektmanager	schreib ma auf, wat wir auffe Baustelle gelernt ham
+machbar	projektmanager	Anfrage Testdorf machbar?
+machbar	projektmanager	Bevor ich dem Kunden was verspreche, check ob Leute und Autos reichen
+machbar	projektmanager	Die Anfrage, äh, die aus Musterstadt, geht die bei uns überhaupt?
+machbar	projektmanager	Geht der Auftrag
+machbar	projektmanager	Guck mal ob wir die Anfrage für Probeheim stemmen können
+machbar	projektmanager	Kapazität für Auftrag checken
+machbar	projektmanager	Kriegen wir dat gewuppt, die Anfrage von Gleisbau Muster?
+machbar	projektmanager	Kriegen wir die Anfrage von FWD überhaupt gestemmt?
+machbar	projektmanager	Kunde Eins will zwölf Nächte im Mai, ist das drin?
+machbar	projektmanager	Kunde will 8 Mann, geht das bei uns, bitte prüfen
+machbar	projektmanager	Moment, bevor wir zusagen, erstmal schauen ob das zu schaffen ist
+machbar	projektmanager	Neuer Auftrag, wir haben genug Leute oder nicht, du schauen
+machbar	projektmanager	Prüf ma ob wa den Auftrag wuppen können, wa
+machbar	projektmanager	Prüfe die Machbarkeit eines Auftrags.
+machbar	projektmanager	Rechne durch ob wir die Nachtbaustelle im Januar überhaupt besetzen können
+machbar	projektmanager	Schaffen wir das
+machbar	projektmanager	Schaffen wir den Job von Kunde Eins überhaupt mit unseren Leuten?
+machbar	projektmanager	Weil die Anfrage groß ist, prüfe bitte, ob wir das leisten können.
+machbar	projektmanager	machbarkeit auftrag kunde zwei prüfn
+nachtrag	projektmanager	Bitte neu Nachtrag machen, extra Nacht, 350 Euro
+nachtrag	projektmanager	Der Bauherr hat auf der Baustelle Testdorf draufgesattelt, das müssen wir extra in Rechnung stellen, leg es an
+nachtrag	projektmanager	Erstell einen Nachtrag für Hanau: Zusatzschicht, 500 Euro
+nachtrag	projektmanager	Erstell einen Nachtrag für Musterstadt: Sperrpause verlängert
+nachtrag	projektmanager	Leg an Nochtrag a für Hanau, meh Leit
+nachtrag	projektmanager	Leg ma ne Mehrforderung an für Kunde Zwei, wa
+nachtrag	projektmanager	Lege den Nachtrag an
+nachtrag	projektmanager	Lege einen Nachtrag an für Muster-Projekt: 10 stunden mehr
+nachtrag	projektmanager	Mach an neia Nachtrag, Wochenendarbeit 600 Euro
+nachtrag	projektmanager	Mach einen neuen Posten für Zusatzkosten beim Projekt Modellingen
+nachtrag	projektmanager	Meld a Nachtrag o für Probeheim, vier Stund extra, weil da Bagger z'spät war
+nachtrag	projektmanager	Moment, nicht den alten ändern, einen neuen Nachtrag erstellen
+nachtrag	projektmanager	Nachtrag Sonderposten FWD
+nachtrag	projektmanager	Nachtrag Testdorf, 6 Std SAS
+nachtrag	projektmanager	Neuer Nachtrag Übungstal
+nachtrag	projektmanager	Wir müssen für Modellingen was nachreichen, acht Stunden mehr Posten wegen Gleissperrung.
+nachtrag	projektmanager	Wärst du so freundlich, für die zusätzlich erbrachten Leistungen einen Nachtrag zu erfassen?
+nachtrag	projektmanager	der zug kam nicht darum länger, bitte nachtrag machen übungstal fünf stunden
+nachtrag	projektmanager	leg nachtrag an für testdorf 250€
+nachtrag	projektmanager	nachtrag erfasen 2 posten mehr
+nt_angabe	projektmanager	Beim N-002 schreibsch 800 Euro statt 700
+nt_angabe	projektmanager	Beim Nachtrag N-004 stimmt die Summe nicht, mach 650 draus
+nt_angabe	projektmanager	Bitte in Nachtrag N-004 andere Betrag schreiben, 560
+nt_angabe	projektmanager	Dat N-001 muss auf 1100 geändert werden
+nt_angabe	projektmanager	Ich habe falsch geschrieben Grund bei Nachtrag, korrigieren
+nt_angabe	projektmanager	Im Nachtrag von FWD soll Zusatzposten statt Zusatzfahrzeug stehen
+nt_angabe	projektmanager	Kannst du beim Nachtrag N-005 den Text auf Zusatzposten umschreiben?
+nt_angabe	projektmanager	Kunde Eins hat runtergehandelt, pass N-009 auf 700 an
+nt_angabe	projektmanager	Mach bei dem Nochtrag N-003 dreihondert Euro nei
+nt_angabe	projektmanager	Moment, keinen neuen anlegen, nur beim vorhandenen N-001 die Summe ändern
+nt_angabe	projektmanager	N-003 Betrag ändern
+nt_angabe	projektmanager	N-006 jetzt 1.500 Euro
+nt_angabe	projektmanager	N-022 stimmt hinten nicht, mach 480 draus
+nt_angabe	projektmanager	Nachtrag Zahl falsch, richtig 220 Euro, du ändern
+nt_angabe	projektmanager	Setz den Betrag vom Nachtrag N-001 auf 1.200 Euro
+nt_angabe	projektmanager	Setz den Betrag vom Nachtrag N-001 auf 900 Euro
+nt_angabe	projektmanager	Weil die Summe falsch war, setz den Nachtrag N-018 auf 2000 Euro
+nt_angabe	projektmanager	Wir haben mit dem Kunden auf 700 runtergehandelt, pass den Nachtrag N-003 an
+nt_angabe	projektmanager	nachtrag n-005 summe korigieren
+nt_angabe	projektmanager	nachtrag nummer 12 preis falsch neu 650 bitte
+nt_bezahlt	projektmanager	Auf dem Konto ist das Geld zum Zusatzauftrag N-007 eingegangen
+nt_bezahlt	projektmanager	Auf dem Konto ist die Zahlung zu N-005 aufgetaucht
+nt_bezahlt	projektmanager	De ham den Nachtrag N-007 zoiht
+nt_bezahlt	projektmanager	Der Nachtrag, äh, N-006, nein 007, ist bezahlt
+nt_bezahlt	projektmanager	Des Geld fürn N-001 isch do
+nt_bezahlt	projektmanager	Die Buchhaltung meldet eben, dass Gleisbau Muster den Nachtrag N-003 ausgeglichen hat
+nt_bezahlt	projektmanager	Die Kohle für N-004 ist da
+nt_bezahlt	projektmanager	Die Kohle für N-008 is drauf
+nt_bezahlt	projektmanager	FWD hat endlich überwiesen für den Nachtrag
+nt_bezahlt	projektmanager	Geld da N-006
+nt_bezahlt	projektmanager	Gleisbau Muster hat die Mehrleistung N-003 ausgeglichen, buch das
+nt_bezahlt	projektmanager	Hak N-012 ab, der Kunde hat abgedrückt
+nt_bezahlt	projektmanager	Ich darf vermelden, dass die Begleichung des Nachtrags N-001 erfolgt ist, bitte vermerken
+nt_bezahlt	projektmanager	Ich seh grad, dass der Nachtrag von Kunde Zwei überwiesen wurde, vermerk das
+nt_bezahlt	projektmanager	Markier den Zusatzauftrag aus Probeheim als beglichen
+nt_bezahlt	projektmanager	N-002 ist schon bezahlt, du schreiben
+nt_bezahlt	projektmanager	Nachtrag beglichen
+nt_bezahlt	projektmanager	kunde zwei hat n-009 gezahlt
+nt_bezahlt	projektmanager	n-005 is bezalt
+nt_bezahlt	projektmanager	nachtrag sechs geld gekommen
+nt_schritt	projektmanager	Bevor das Jahr um ist sollte N-007 beim Auftraggeber liegen, reich ihn ein
+nt_schritt	projektmanager	Da N-008 is genehmigt worn, schiab n weiter
+nt_schritt	projektmanager	Den Nachtrag aus Testdorf könntest du mal einreichen!
+nt_schritt	projektmanager	Den Nachtrag bei P-9002 weisen wir zurück, das rechnet sich nicht
+nt_schritt	projektmanager	Der Bauleiter hat eben am Telefon zugesagt, den Nachtrag N-005 auf genehmigt stellen
+nt_schritt	projektmanager	Der Nachtrag N-002 wird nicht akzeptiert, zu niedrig angesetzt
+nt_schritt	projektmanager	Gib den Nachtrag N-001 zur Prüfung
+nt_schritt	projektmanager	Gib dr N-001 beim Kunde ab
+nt_schritt	projektmanager	Kunde Zwei hat die Nachforderung abgenickt, setz das so
+nt_schritt	projektmanager	Kunde sagt ja zu Nachtrag, du weiter machen
+nt_schritt	projektmanager	Lehn den Nachtrag N-001 ab, weil die Begründung fehlt
+nt_schritt	projektmanager	Nachtrag genehmigt
+nt_schritt	projektmanager	Nachtrag jetzt Rechnung schreiben, nächste Schritt
+nt_schritt	projektmanager	Nachtrag Übung Eins ablehnen
+nt_schritt	projektmanager	Rechne den Nachtrag N-001 ab
+nt_schritt	projektmanager	Rechne den Nachtrag N-001 mit Rechnung RE-2026-114 ab
+nt_schritt	projektmanager	Reich den Nachtrag N-001 beim Kunden ein
+nt_schritt	projektmanager	Schick N-004 jetzt an den Kunden raus
+nt_schritt	projektmanager	Schick den Nachtrag N-003 weiter, der kann zum Kunden
+nt_schritt	projektmanager	Weil Kunde Eins zugestimmt hat, setz den Nachtrag auf genehmigt.
+person_name	chefin	Alba Testmann heißt jetzt Alba Neumuster
+person_name	chefin	Cleo heißt ab jetzt Cleo Beispielfrau
+person_name	chefin	Der Nachname von Max ist nicht Muster sondern Mustermann
+person_name	chefin	Ida Übungsfeld heißt nun Ida Probemann
+person_name	chefin	Kollegin Oda neue Name Oda Übungsmann
+person_name	chefin	Linus heisst jetzt Linus Probe
+person_name	chefin	Mila schreibt sich Mila Erfundenn
+person_name	chefin	Nachname Ida jetzt Probemann
+person_name	chefin	Nachname von Elif ändern in Musterfrau
+person_name	chefin	Name ändern: Linus Tannreich in Linus Tannenreich
+person_name	chefin	Namensänderung Cleo Musterfeld zu Cleo Beispielfrau
+person_name	chefin	Oda Leerstein ist jetzt Oda Übungsmann, sie hat geheiratet
+person_name	chefin	Oda hat geheiratet und heißt jetzt Oda Übungsmann
+person_name	chefin	benenn Mila Erfunden um in Mila Neuname
+person_name	chefin	d Alba hoißt jetz Alba Neumuster
+person_name	chefin	der Name von Piet ist falsch geschrieben, richtig ist Piet Entwurff
+person_name	chefin	kannst du den Namen von Elif auf Elif Musterfrau ändern?
+person_name	chefin	korrigier den Namen von Enno in Enno Sandmarck
+person_name	chefin	neuer Nachname Alba: Neumuster
+person_name	chefin	änder den Nachnamen von Ida auf Probemann
+person_notfall	chefin	Elif Notfall Kontakt Bruder 0170 0000010
+person_notfall	chefin	Ida, Notfallkontakt, Schwester Anna, 0170 0000019
+person_notfall	chefin	Kannst du bei Alba den Notfallkontakt ändern auf 0170 0000014?
+person_notfall	chefin	Notfallkontakt Cleo neu: 0170 0000008
+person_notfall	chefin	Notfallkontakt für Sverre eintragen
+person_notfall	chefin	Notfallkontakt von Alba: Tom Testmann 0170 0000002
+person_notfall	chefin	Notfallnummer Max 0170 0000006
+person_notfall	chefin	Oda will ihren Vater als Notfallkontakt, 0170 0000017
+person_notfall	chefin	Trag bei Joris den Notfallkontakt Mutter 0170 0000021 ein
+person_notfall	chefin	Trag bei Piet den Notfallkontakt Rita Entwurf, 0170 0000001 ein
+person_notfall	chefin	bei Linus fehlt der Notfallkontakt, das ist Eva Tannreich 0170 0000003
+person_notfall	chefin	der Notfallkontakt von Linus hat eine neue Nummer, 0170 0000015
+person_notfall	chefin	dr Notfallkontakt vom Arvid isch sei Frau, 0170 0000009
+person_notfall	chefin	hinterleg für Joris als Notfallkontakt seine Mutter, 0170 0000011
+person_notfall	chefin	im Notfall bei Oda die Schwester anrufen, 0170 0000005
+person_notfall	chefin	neuer Notfallkontakt bei Dario: Lea Beispiel 0170 0000012
+person_notfall	chefin	notfalkontakt piet 0170 0000013
+person_notfall	chefin	speicher den Notfallkontakt von Max: 0170 0000018
+person_notfall	chefin	wenn bei Ida was ist, Mann anrufen, 0170 0000007
+person_notfall	chefin	änder den Notfallkontakt von Enno auf Uwe Sandmark, 0170 0000004
+person_pnr	chefin	Dario kriegt die Personalnummer 9009
+person_pnr	chefin	Max, Personalnummer 1023
+person_pnr	chefin	Oda Personalnummer eintragen
+person_pnr	chefin	Pers.-Nr. von Max: 1022
+person_pnr	chefin	Personalnr Cleo 7002
+person_pnr	chefin	Personalnummer 8008 für Elif eintragen
+person_pnr	chefin	Personalnummer Linus 3300
+person_pnr	chefin	Piet hat die Personalnummer 1234
+person_pnr	chefin	Sverre Personalnummer falsch, richtig ist 1616
+person_pnr	chefin	Trag bei Alba die Personalnummer 2201 ein
+person_pnr	chefin	bei Ida fehlt die Personalnummer, die ist 6101
+person_pnr	chefin	bitte Personalnummer Linus schreiben 3301
+person_pnr	chefin	d Personalnummer vom Arvid isch 1188
+person_pnr	chefin	die 4111 ist die Personalnummer von Enno
+person_pnr	chefin	die Personalnummer von Enno ist 4110
+person_pnr	chefin	kannst du bei Joris die Personalnummer 1414 eintragen?
+person_pnr	chefin	neue Personalnummer für Alba, 2202
+person_pnr	chefin	personalnumer sverre 1515
+person_pnr	chefin	setz die Personalnummer von Piet auf 1235
+person_pnr	chefin	änder die Personalnummer von Oda auf 5520
+pj_baustelle	projektmanager	Baustelle Hanau zum Projekt P-9001
+pj_baustelle	projektmanager	Baustelle Modellingen bitte in Projekt P-9002 machen
+pj_baustelle	projektmanager	Beispielhausen kommt zum Projekt P-9002
+pj_baustelle	projektmanager	Musterstadt ins Projekt P-9003
+pj_baustelle	projektmanager	P-9003 hat auch die Baustelle Übungstal
+pj_baustelle	projektmanager	Testdorf gehört zu P-9003
+pj_baustelle	projektmanager	Trag bei Projekt P-9002 die Baustelle Musterstadt ein
+pj_baustelle	projektmanager	baustele probeheim zu projekt p-9001
+pj_baustelle	projektmanager	bei P-9002 fehlt die Baustelle Hanau
+pj_baustelle	projektmanager	d Baustell Hanau ghört zum Projekt P-9001
+pj_baustelle	projektmanager	die Baustelle Hanau läuft unter P-9002
+pj_baustelle	projektmanager	füg Modellingen beim Projekt P-9003 hinzu
+pj_baustelle	projektmanager	häng die Baustelle Probeheim an P-9002
+pj_baustelle	projektmanager	kannst du Hanau dem Projekt P-9003 zuordnen?
+pj_baustelle	projektmanager	leg die Baustelle Übungstal zum Projekt P-9001
+pj_baustelle	projektmanager	nimm Testdorf in das Projekt P-9001 auf
+pj_baustelle	projektmanager	ordne Modellingen dem Projekt P-9001 zu
+pj_baustelle	projektmanager	pack Probeheim zum Projekt P-9003 dazu
+pj_baustelle	projektmanager	tua den Auftrog fia Übungstal zum Projekt Westbahn
+pj_baustelle	projektmanager	verknüpf die Baustelle Testdorf mit P-9002
+pj_feld	projektmanager	Baustelle Kunde Zwei Laufzeit anpassen auf 25.
+pj_feld	projektmanager	Beim Vorhaben Übung Zwei gehören 55000 als Deckel rein
+pj_feld	projektmanager	Bis 15. geht die Baustelle jetzt
+pj_feld	projektmanager	Der Kunde hat aufgestockt, pass das Budget von Projekt Modellingen auf 120000 an
+pj_feld	projektmanager	Der Kunde verlängert bis Freitag nächste Woche
+pj_feld	projektmanager	Die Arbeiten dauern länger, neues Ende 8. Juni
+pj_feld	projektmanager	Könnten Sie das Projektende von Kunde Zwei auf den 31. März hinausschieben
+pj_feld	projektmanager	Laufzeit hoch bis Jahresende
+pj_feld	projektmanager	Mach beim Projekt Hanau s Budget auf 60000
+pj_feld	projektmanager	Projekt Übung Drei bekommt jetzt 120000 Budget
+pj_feld	projektmanager	Setz das Budget auf 85.000 Euro
+pj_feld	projektmanager	Setz das Budget vom Projekt Hanau auf 85.000 Euro.
+pj_feld	projektmanager	Setz das Budget von Übung Drei auf 45000 Euro
+pj_feld	projektmanager	Setz das Budget von Übung Eins auf 80000 Euro
+pj_feld	projektmanager	Verlängere das Projekt übung eins bis 31.03.2027.
+pj_feld	projektmanager	budget p-9002 plus 15k, bitte updaten
+pj_feld	projektmanager	budget übung drei auf 95k setzen
+pj_feld	projektmanager	budget übung eins auf 90000 setzn
+pj_feld	projektmanager	budget übung zwei erhöhen auf 60 mille
+pj_feld	projektmanager	enddatum tunnel verschieben, 29. ne moment, 31. januar
+pj_notiz	projektmanager	Bitte Information speichern, Kunde kommt Dienstag zur Baustelle
+pj_notiz	projektmanager	Damit es die Nachtschicht weiß, hinterleg im Projekt: Container ist offen
+pj_notiz	projektmanager	Der Bauleiter hat mir grad erzählt, ab km 12 wird erst im Februar gestopft, halt das beim Projekt fest
+pj_notiz	projektmanager	Eine Notiz bitte: die Weiche ist fertig geschottert!
+pj_notiz	projektmanager	Gleis fünf fertig, du notieren für Projekt.
+pj_notiz	projektmanager	Halt fürs Vorhaben Übungstal fest: Weiche 4 ist gestopft.
+pj_notiz	projektmanager	Halt im Projekt fest dass die Weiche 7 getauscht ist
+pj_notiz	projektmanager	Im Projekt schreiben: Wasser auf Weg, aufpassen
+pj_notiz	projektmanager	Ins Projektlogbuch: Kran weg
+pj_notiz	projektmanager	Kannst du beim Projekt speichern, dass der Schotter da ist?
+pj_notiz	projektmanager	Kleine Info fürs Projekt Übungstal: Schienen sind geliefert
+pj_notiz	projektmanager	Könntest du bitte zum Vorhaben Musterstadt vermerken, dass die Vermessung abgeschlossen ist?
+pj_notiz	projektmanager	Merk beim Projekt Probeheim: Schlüssel liegt beim Pförtner
+pj_notiz	projektmanager	Moment, keine Maßnahme, einfach nur eine Notiz: Anwohner haben sich gemeldet
+pj_notiz	projektmanager	Notier beim Bau in Probeheim, dass der Kran erst Freitag kommt.
+pj_notiz	projektmanager	Projektvermerk Gleis 5 fertig
+pj_notiz	projektmanager	Schreib ins Projekt nei: Weiche isch eibaut
+pj_notiz	projektmanager	Schreib zu Modellingen dazu, der Polier kommt erst um acht
+pj_notiz	projektmanager	Vermerk zur Akte Testdorf: Schwellen liegen komplett.
+pj_notiz	projektmanager	Weil der Bauleiter es wissen will, schreib auf, dass Gleis 2 fertig ist.
+pj_soll	projektmanager	Det Stundenkontingent setzte uff 280, wa
+pj_soll	projektmanager	Für A-1002 sind nur noch 180 h vorgesehen
+pj_soll	projektmanager	Gib dem Projekt no 50 Stundn mehr
+pj_soll	projektmanager	Kannst du beim Projekt Hanau das Stundensoll auf 700 ändern?
+pj_soll	projektmanager	Kunde Eins hat nachbeauftragt, Vorgabe auf 900 h anheben.
+pj_soll	projektmanager	Kunde Zwei hat aufgestockt, bei A-9002 sind es jetzt 600 Sollstunden statt 550.
+pj_soll	projektmanager	Kürz die veranschlagte Arbeitszeit bei Modellingen um fünfzig.
+pj_soll	projektmanager	Muster-Projekt liegt im Soll: 82,5 von 160 h, 77,5 h sind noch frei.
+pj_soll	projektmanager	Pack beim Vorhaben Probeheim 80 Std. aufs Budget drauf.
+pj_soll	projektmanager	Plus 80 h Musterstadt
+pj_soll	projektmanager	Projekt Testdorf mehr Stunden planen, plus sechzig.
+pj_soll	projektmanager	Setz bei dem Auftrag Testdorf s'Soll uff zwoihondert Stonda
+pj_soll	projektmanager	Soll A-9007 auf 300
+pj_soll	projektmanager	Soll Stunde zu viel, machen weniger, 200
+pj_soll	projektmanager	Soll auf 350 Stunden
+pj_soll	projektmanager	Weil das länger dauert, erhöhe die Sollstunden im Projekt Musterstadt um 120.
+pj_soll	projektmanager	Wärst du so freundlich, das Stundensoll des Projekts Beispielhausen auf 440 anzupassen?
+pj_soll	projektmanager	mach bei der übung zwei mal hundert stunden mehr rein
+pj_soll	projektmanager	soll stunden A-9006 auf 420, vorher war 400, kunde hat gesagt
+pj_soll	projektmanager	sollstunden bei nordhafen auf 1200
+po_laufzeit	projektmanager	Baustelle Beispielhausen Ende 05.03.
+po_laufzeit	projektmanager	Baustelle Modellingen weiter bis Anfang Juni
+po_laufzeit	projektmanager	Baustelle Probeheim nicht fertig, Ende später, 20.02. schreiben.
+po_laufzeit	projektmanager	Beispielhausen wird erst im Herbst fertig, Ende 30.9.
+po_laufzeit	projektmanager	Bitte Plan verlängern Musterstadt bis 5 Februar
+po_laufzeit	projektmanager	D Baustell in Testdorf goht länger, mach bis 9. Februar.
+po_laufzeit	projektmanager	Der Auftrag in Testdorf wurde aufgestockt bis 31.8.
+po_laufzeit	projektmanager	Die Baustelle Musterstadt bis, äh, 14., nein 24. April verlängern
+po_laufzeit	projektmanager	Die Schweißarbeiten ziehen sich, Modellingen bis Do nächste Woche
+po_laufzeit	projektmanager	Die in Probeheim sind erst Mittwoch fertig statt Montag, Laufzeit anpassen
+po_laufzeit	projektmanager	Hanau Projektlaufzeit neu bis 7.5.
+po_laufzeit	projektmanager	Hanau Schluss erst im April
+po_laufzeit	projektmanager	Hanau bis 12.2. verlängern
+po_laufzeit	projektmanager	Kannste Musterstadt bis zum 2. verlängern
+po_laufzeit	projektmanager	Laufzeit Testdorf ändern 30.4.
+po_laufzeit	projektmanager	Modellingen bis 22.
+po_laufzeit	projektmanager	Probeheim noch nicht fertig, bis 27. weiter
+po_laufzeit	projektmanager	Weil der Kunde nicht fertig wird, verlängere die Baustelle Hanau bis 30.01.
+po_laufzeit	projektmanager	baustelle probeheim bis 28.2 verlängern
+po_laufzeit	projektmanager	neues enddatum übungstal 14.5
+po_laufzeit_frage	projektmanager	Baustelle Testdorf länger, noch eine Monat
+po_laufzeit_frage	projektmanager	Baustelle noch bis Sommer, bitte anpassen
+po_laufzeit_frage	projektmanager	Baustellenende nach hinten korrigieren, Gleisbau Muster 13.
+po_laufzeit_frage	projektmanager	D Baustell in Hanau goht no bis Ostra
+po_laufzeit_frage	projektmanager	Die Baustell in Modellinge dauert bis Aschermittwoch
+po_laufzeit_frage	projektmanager	Die Baustelle Modellingen geht zwei Wochen länger
+po_laufzeit_frage	projektmanager	Et jeht noch bis Karneval in Testdorf
+po_laufzeit_frage	projektmanager	FWD will die Baustelle bis Advent laufen lassen
+po_laufzeit_frage	projektmanager	Hanau um eine Woche verlängert
+po_laufzeit_frage	projektmanager	Hänge bei Probeheim noch zwei Wochen dran.
+po_laufzeit_frage	projektmanager	Kunde Eins Baustelle plus eine Woche Laufzeit
+po_laufzeit_frage	projektmanager	Kunde Eins verlängern 2 Wochen
+po_laufzeit_frage	projektmanager	Musterstadt Bauzeit verlängern um 3 Wochen
+po_laufzeit_frage	projektmanager	Musterstadt noch eine Woche dranhängen
+po_laufzeit_frage	projektmanager	Probeheim Projekt verlängern
+po_laufzeit_frage	projektmanager	Probeheim geht zwei Wochen länger als gedacht
+po_laufzeit_frage	projektmanager	Verlängere Beispielhausen
+po_laufzeit_frage	projektmanager	Weil früher gestopft wurde, sind wir in Übungstal schon Mitte Januar raus, pass den Zeitraum an
+po_laufzeit_frage	projektmanager	testdorf 2 wochen länger
+po_laufzeit_frage	projektmanager	Übungstal drei Tage länger
+projektab	projektmanager	A-9005 abschließen
+projektab	projektmanager	Auftrag A-9002 ist erledigt, mach den zu
+projektab	projektmanager	Baustelle abgeschlossen
+projektab	projektmanager	Der letzte Zaun ist abgebaut und abgerechnet, das Projekt Übungstal kann also beendet werden
+projektab	projektmanager	Det Projekt is fertich, schließ ab, wa
+projektab	projektmanager	Die Baustell in Probeheim kannsch zumacha.
+projektab	projektmanager	Du schließen Projekt, keine Arbeit mehr dort
+projektab	projektmanager	Hanau fertig, Projekt zu
+projektab	projektmanager	Kannst du bitte die Baustelle Hanau abschließen?
+projektab	projektmanager	Kannst du die Baustelle in Musterstadt abschließen?
+projektab	projektmanager	Mach bei Modellingen den Sack zu, Stichtag Monatsende.
+projektab	projektmanager	Schließ die Baustelle Gleis Beispiel ab
+projektab	projektmanager	Schließ die Baustelle Hanau am 01.02.2030 ab
+projektab	projektmanager	Schließ die Baustelle Übungstal Tunnel ab
+projektab	projektmanager	Schließ, äh, die Baustelle Hanau, nein Testdorf, ab
+projektab	projektmanager	Setz das Projekt Hanau auf abgeschlossen
+projektab	projektmanager	Wärst du so freundlich, das Vorhaben Beispielhausen als beendet zu kennzeichnen?
+projektab	projektmanager	baustelle testdorf is fertig schliessen
+projektab	projektmanager	mach übung eins zu
+projektab	projektmanager	projekt probeheim abschlisen
+projektneu	projektmanager	Aus der Bestellung von Kunde Eins soll jetzt ein Projekt werden
+projektneu	projektmanager	Bitte Baustelle neu erstellen für Gleisbau Muster
+projektneu	projektmanager	Erstell ein neues Projekt: Fulda Nord, Kunde Probe Gleis AG, Nummer P-77, Budget 5.000 Euro
+projektneu	projektmanager	Erstell ein neues Projekt: Fulda Nord, Kunde Probe Gleis, Nummer P-77
+projektneu	projektmanager	Erstell ein neues Projekt: Nordtor, Kunde Muster Bau GmbH
+projektneu	projektmanager	Eröffne Modellingen als neues Projekt
+projektneu	projektmanager	FWD hat beauftragt, leg das Vorhaben an
+projektneu	projektmanager	Kunde Zwei hat zugesagt, stell das Ding Übungstal ins System.
+projektneu	projektmanager	Lege die Baustelle Hanau aus dem Auftrag an
+projektneu	projektmanager	Legen Sie mir doch eine neue Baustelle an, Probestadt Süd, für den Kunde Zwei, wenn Sie so nett sind
+projektneu	projektmanager	Mach a neie Baustell aus dem Auftrag
+projektneu	projektmanager	Neue Projekt für Kunde machen, Name Beispielhausen Nord.
+projektneu	projektmanager	Pack den Auftrag ma als Projekt rein
+projektneu	projektmanager	Projekt anlegen Kunde Zwei
+projektneu	projektmanager	Projekt Übung Sechs eröffnen, Kunde Eins, los geht's im März
+projektneu	projektmanager	baustelle anlegen, heißt nordtor, für muster bau gmbh
+projektneu	projektmanager	bitte Hanau Ost als baustelle erfassen und an den auftrag A-9010 hängen
+projektneu	projektmanager	leg eine neue baustelle an für FWD aus auftrag A-9007
+projektneu	projektmanager	neue baustelle Testdorf Süd unter A-9008 anlegen
+projektneu	projektmanager	neue baustelle hanau anlegn
+uk_adresse	unterkunft	Arvid wo schlafen, schicken
+uk_adresse	unterkunft	Damit Piet nicht sucht, schick ihm die Anschrift vom Haus Muster
+uk_adresse	unterkunft	Elif Adresse Schlafen schicken bitte
+uk_adresse	unterkunft	Linus weiß nicht wo er oder sie pennen soll, schick die Anschrift
+uk_adresse	unterkunft	Schick Piet den Standort der Pension
+uk_adresse	unterkunft	Sverre braucht Adresse Haus, bitte senden
+uk_adresse	unterkunft	adresse unterkunft an piet schickn
+uk_adresse	unterkunft	arvid bekommt wohnung modell schreib ihm wo das ist
+uk_adresse	unterkunft	arvid wissen lassen wo er übernachtet und ab wann
+uk_adresse	unterkunft	der fahrer von linus braucht die adresse vom haus
+uk_adresse	unterkunft	du sag Enno Hotel Adresse und Uhrzeit kommen
+uk_adresse	unterkunft	elif zimmeradresse und checkin zeit
+uk_adresse	unterkunft	linus braucht die anschrift vom zimmer
+uk_adresse	unterkunft	max heute schlafen wo nachricht
+uk_adresse	unterkunft	oda muss wissen wo sie schläft
+uk_adresse	unterkunft	quartier infos an alba
+uk_adresse	unterkunft	schick da elif de adress vo da pension
+uk_adresse	unterkunft	schick dem sverre die pension als karte
+uk_adresse	unterkunft	schick em Sverre die Adress vo dr Pension
+uk_adresse	unterkunft	schick enno wo das bett steht
+uk_auszug	unterkunft	Arvid geht zurück nach Hause, Unterkunft Ende
+uk_auszug	unterkunft	Der Arvid zieht am Samschdig aus em Zimmer, trag des ei
+uk_auszug	unterkunft	Joris Quartier beenden
+uk_auszug	unterkunft	Trag den Auszug von Elif zum Monatsende ein
+uk_auszug	unterkunft	alba räumt das zimmer do
+uk_auszug	unterkunft	auszug enno mo
+uk_auszug	unterkunft	auszug ohne neues zimmer linus
+uk_auszug	unterkunft	belegung sverre beenden zum 15.
+uk_auszug	unterkunft	cleo hat heute früh den schlüssel abgegeben und alles mitgenommen, trag den auszug ein
+uk_auszug	unterkunft	cleo morgen weg aus pension, schluss machen
+uk_auszug	unterkunft	der linus haut ab aus haus muster, trag den auszug ein
+uk_auszug	unterkunft	der mietvertrag für max seine bude endet trag auszug
+uk_auszug	unterkunft	dr Sverre ziagt am Freitig aus
+uk_auszug	unterkunft	dr cleo zieht am freitag aus, schreibs nei
+uk_auszug	unterkunft	joris wohnt ab januar nicht mehr da
+uk_auszug	unterkunft	linus ist aus der pension raus
+uk_auszug	unterkunft	linus letzte nacht ist do
+uk_auszug	unterkunft	max unterkunft beenden
+uk_auszug	unterkunft	piet bett abgeben di
+uk_auszug	unterkunft	piet raus aus haus muster zum 31.
+uk_bett	unterkunft	Alba soll nicht mehr in der Stube mit Piet pennen
+uk_bett	unterkunft	Arvid anderes Zimmer geben, altes kaputt
+uk_bett	unterkunft	Dario hält das Sägen vom Nachbarn nicht aus, quartier ihn um
+uk_bett	unterkunft	Der Piet will ein eigenes Zimmer, leg ihn ins Einzelzimmer
+uk_bett	unterkunft	Dr Arvid braucht a anders Bett, leg den om
+uk_bett	unterkunft	Enno ins Zimmer 4 umlegen
+uk_bett	unterkunft	Ida anderes Zimmer bitte, du ändern
+uk_bett	unterkunft	Joris umlegen, Bett 3
+uk_bett	unterkunft	Oda Bett wechseln
+uk_bett	unterkunft	Oda kommt nachts immer spät und weckt alle, leg Oda in ein eigenes Zimmer
+uk_bett	unterkunft	Schieb Cleo rüber in das Einzelzimmer
+uk_bett	unterkunft	Verleg Joris in ein anderes Zimmer
+uk_bett	unterkunft	cleo anderes zimmer bitte schlafen schlecht
+uk_bett	unterkunft	cleo in zimmer 5 verlegen
+uk_bett	unterkunft	d Elif möcht net mehr zu zwoit, gib ihr a Oinzelzimmer
+uk_bett	unterkunft	da dario kimmt in a ander zimma
+uk_bett	unterkunft	enno anderes bett geben
+uk_bett	unterkunft	joris kommt ins einzelzimmer im selben haus
+uk_bett	unterkunft	moment, nicht ausziehen, nur das Zimmer wechseln für Max
+uk_bett	unterkunft	pack den Linus in det andre Bett
+uk_bett_tausch	unterkunft	Alba Elif Zimmertausch
+uk_bett_tausch	unterkunft	Arvid und Enno tauschen die Betten
+uk_bett_tausch	unterkunft	Bettentausch Oda und Ida
+uk_bett_tausch	unterkunft	Cleo und Oda tauschen Zimmer ab morgen
+uk_bett_tausch	unterkunft	Enno Joris Bettentausch
+uk_bett_tausch	unterkunft	Joris und Linus sollen Zimmer tauschen
+uk_bett_tausch	unterkunft	Linus mit Max Zimmer tauschen
+uk_bett_tausch	unterkunft	Linus und Piet sollen die Zimmer tauschen, fang mit Linus an
+uk_bett_tausch	unterkunft	Oda will mit Ida das Zimmer tauschen
+uk_bett_tausch	unterkunft	Piet und Enno Zimmer tauschen bitte
+uk_bett_tausch	unterkunft	Tausch die Zimmer von Linus und Piet
+uk_bett_tausch	unterkunft	Zimmertausch Max und Dario
+uk_bett_tausch	unterkunft	da Max und da Dario tauschn de Betten
+uk_bett_tausch	unterkunft	der Joris geht in das Zimmer vom Arvid und umgekehrt
+uk_bett_tausch	unterkunft	dr Piet ond dr Sverre tauschet Stuba
+uk_bett_tausch	unterkunft	kannst du die Betten von Alba und Cleo tauschen?
+uk_bett_tausch	unterkunft	linus und bruno tauschen zimmer
+uk_bett_tausch	unterkunft	tausch mal Bett Linus mit Bett Arvid
+uk_bett_tausch	unterkunft	tauscht die Betten von Sverre und Piet
+uk_bett_tausch	unterkunft	zimmer tauschen alba elif
+uk_betten	unterkunft	Bettenzahl Wohnung Modell ändern
+uk_betten	unterkunft	Die Wohnung hat nur drei Betten, nicht vier, änder das!
+uk_betten	unterkunft	Ein Bett in der Pension ist raus, pass die Anzahl an
+uk_betten	unterkunft	Haus Muster 6 Betten
+uk_betten	unterkunft	Im Haus Muster steht ein Bett mehr, jetzt sieben
+uk_betten	unterkunft	In der Pension Probe ist ein Schlafplatz hinüber, zähl einen weniger.
+uk_betten	unterkunft	Kannst du die Bettenzahl auf sechs setzen?
+uk_betten	unterkunft	Korrigier die Kapazität der Wohnung Modell auf vier Schlafplätze
+uk_betten	unterkunft	Unterm Dach kann keiner mehr pennen, korrigier die Kapazität nach unten.
+uk_betten	unterkunft	Weil ein Lattenrost kaputt ist, nimm in Haus Muster ein Bett raus.
+uk_betten	unterkunft	Wir haben in Haus Muster ein Stockbett aufgestellt, zähl zwei dazu
+uk_betten	unterkunft	Wohnung Modell Bettenzahl auf 3
+uk_betten	unterkunft	ein Bett kaputt weg, Zahl kleiner machen
+uk_betten	unterkunft	em Haus Muster send jetz vier Better, ändr des
+uk_betten	unterkunft	haus muster betten auf 4
+uk_betten	unterkunft	in Haus Muster steht jetzt ein zusätzlicher Schlafplatz, sind also fünf
+uk_betten	unterkunft	in da Pension steht a Bett mehr, mach fünfe draus
+uk_betten	unterkunft	moment, nicht umbuchen, nur die Zahl der Betten auf drei stellen
+uk_betten	unterkunft	neues Bett in Pension, bitte Anzahl plus eins
+uk_betten	unterkunft	nimm ein bett raus im haus muster, das is durchgebrochen
+uk_bewohner	unterkunft	Bewohner an Müll erinnern
+uk_bewohner	unterkunft	Bitte schreiben allen in Haus Übungsblick: Müll raus bis Sonntag!
+uk_bewohner	unterkunft	Die Mieter in Haus Muster sollen die Fenster schließen, schreib denen
+uk_bewohner	unterkunft	Gib den Jungs in der Pension Probe durch: Heizung nicht voll aufdrehen!
+uk_bewohner	unterkunft	Info an alle Bewohner der Wohnung Modell: Wasser ist morgen abgestellt
+uk_bewohner	unterkunft	Morgen kommt der Schornsteinfeger ins Haus Muster, gib den Bewohnern Bescheid
+uk_bewohner	unterkunft	Nachricht an Pension Probe Bewohner
+uk_bewohner	unterkunft	Rundruf an die Einquartierten in Testdorf: ab 22 Uhr Ruhe.
+uk_bewohner	unterkunft	Sag den Leuten in der Pension Probe, die Küche sauber zu lassen
+uk_bewohner	unterkunft	Sag denne im Haus, se solle ihr Müll nausbringa.
+uk_bewohner	unterkunft	Schick an die Leute im Haus Muster: Kühlschrank ausmisten.
+uk_bewohner	unterkunft	Schreib den Leuten im Haus Muster: Heizung runterdrehen beim Lüften
+uk_bewohner	unterkunft	Wohnung Modell informieren, Heizungsableser
+uk_bewohner	unterkunft	alle im Haus: Ruhezeit
+uk_bewohner	unterkunft	bitte Nachricht an Bewohner Pension, nicht rauchen Zimmer
+uk_bewohner	unterkunft	info an wonung modell schlüsel abgeben
+uk_bewohner	unterkunft	moment, nicht ans Team, nur an die Leute die im Haus Muster schlafen
+uk_bewohner	unterkunft	sach den Leuten in de Wohnung, Treppe putzen
+uk_bewohner	unterkunft	sag de Leit in dr Wohnung Modell, se sollet abspüla
+uk_bewohner	unterkunft	sag de in da Pension, sie solln an Müll rausstelln
+uk_buchen	unterkunft	Arvid eingezogen
+uk_buchen	unterkunft	Buche ein Hotel für Beispiel Ben
+uk_buchen	unterkunft	Buche eine Unterkunft für Anna Musterfrau
+uk_buchen	unterkunft	Buche eine Unterkunft für Berta Muster
+uk_buchen	unterkunft	Erika Beispiel, noch zu bestätigen: Bett noch buchen
+uk_buchen	unterkunft	Ida ist drin, Wohnung
+uk_buchen	unterkunft	Joris wohnt ab heute im Haus Muster, Einzug erfassen
+uk_buchen	unterkunft	Kannst du für Arvid ein Bett in der Pension Probe reservieren?
+uk_buchen	unterkunft	Linus ab heute im Haus Muster
+uk_buchen	unterkunft	arvid einzug wohnung modell ab 4.1.
+uk_buchen	unterkunft	bitte buchen max modellingen eine nacht
+uk_buchen	unterkunft	bitte piet in haus übungsblick, ab montag, fünf nächte
+uk_buchen	unterkunft	buch em sverre a zimmer en musterstadt
+uk_buchen	unterkunft	einzug von oda eintragen
+uk_buchen	unterkunft	fünf Plätze nächste Woche irgendwo sichern
+uk_buchen	unterkunft	ida will in hanau schlafen buch was
+uk_buchen	unterkunft	nicht umziehen, ein ganz neues zimmer für alba buchen
+uk_buchen	unterkunft	noch ein zimmer extra in wohnung modell buchen
+uk_buchen	unterkunft	pension für alba klarmachen
+uk_buchen	unterkunft	reservier am Dario a Bett in da Pension
+uk_einzug	unterkunft	Alba kommt erst Mittwoch ins Haus Muster
+uk_einzug	unterkunft	Einzug Linus auf Freitag verschieben
+uk_einzug	unterkunft	Einzugstermin von Alba ändern
+uk_einzug	unterkunft	Enno reist doch erst am 2. Januar an
+uk_einzug	unterkunft	Ida nicht Montag, Dienstag einziehen
+uk_einzug	unterkunft	Joris kam erst Donnerstag ins Haus, so eintragen
+uk_einzug	unterkunft	Linus kommt später in die Unterkunft, erst Donnerstag
+uk_einzug	unterkunft	Piet zieht erst am Montag ein
+uk_einzug	unterkunft	Sverre Anreise ändern auf 4.1.
+uk_einzug	unterkunft	Verschieb den Einzug von Piet auf den 5.1.
+uk_einzug	unterkunft	cleo einzug erst kw 2
+uk_einzug	unterkunft	da Dario kimmt erst am Mittwoch in d Pension
+uk_einzug	unterkunft	die Anreise von Joris verschiebt sich auf den 7.1.
+uk_einzug	unterkunft	dr Arvid ziagt erst am Mondach ei
+uk_einzug	unterkunft	elif kommt erst am dienstag statt montag ins haus
+uk_einzug	unterkunft	enno übernachtet erst ab mi pension
+uk_einzug	unterkunft	kannst du den Einzug von Max auf Dienstag schieben?
+uk_einzug	unterkunft	leg den Einzug von Enno zwei Tage nach hinten
+uk_einzug	unterkunft	linus kommt erst mi in pension
+uk_einzug	unterkunft	max einzug eine woche später
+uk_klaerung	unterkunft	Entwarnung in der Pension, Rechnungsstreit ist am Laufen, Piet pennt weiter dort
+uk_klaerung	unterkunft	Ich möchte berichten, dass ich die Mietangelegenheit vor Ort geklärt habe und die Zahlung veranlasst wird.
+uk_klaerung	unterkunft	Ich war beim Vermieter, der wartet noch auf die Kohle, ist aber friedlich, schreib das auf
+uk_klaerung	unterkunft	Telefoniert: Überweisung hing bei der Bank, keiner muss raus
+uk_klaerung	unterkunft	Zahlung Wohnung in Klärung, bitte schreiben
+uk_klaerung	unterkunft	alba miete geklärt
+uk_klaerung	unterkunft	bin hinjefahrn, alles jeklärt, kohle wird noch überwiesen
+uk_klaerung	unterkunft	doppelt abgebucht wird mit pension geklärt ida wohnt da
+uk_klaerung	unterkunft	gefahren, Problem geklärt, Zahlung in Klärung, wohnt noch da
+uk_klaerung	unterkunft	gefaren problem gelöst zahlung offen
+uk_klaerung	unterkunft	hab mit dem vermieter gesprochen zahlung läuft
+uk_klaerung	unterkunft	ich war dord, mit dr miede das gläärd sich, dr cleo bleibt
+uk_klaerung	unterkunft	ich wor beim vermieter, dat met de knete es en arbeit
+uk_klaerung	unterkunft	miete haus muster in klärung bleibt drin
+uk_klaerung	unterkunft	mietzahlugn geklärt pension
+uk_klaerung	unterkunft	moment, nicht kündigen, die Zahlung ist nur in Klärung
+uk_klaerung	unterkunft	vermieter beruhigt ida bleibt
+uk_klaerung	unterkunft	war da wejen die Miete, wird jeklärt, bleibt wohnen
+uk_klaerung	unterkunft	wegen der mahnung vom vermieter bin ich hingefahren, wir haben uns geeinigt
+uk_klaerung	unterkunft	zahlung noch nicht durch nein doch geklärt, wohnt weiter
+uk_miete	unterkunft	An die Vermieterin von der Pension Probe ist der Betrag für November raus
+uk_miete	unterkunft	D Miete fürs Haus Muster isch zahlt
+uk_miete	unterkunft	De Miete für d Wohnung is zoit
+uk_miete	unterkunft	Der Hauswirt von Wohnung Modell hat seine Kohle
+uk_miete	unterkunft	Der Vermieter hat schon zweimal gemahnt, seit heute ist das Geld fürs Haus Muster überwiesen, vermerk es
+uk_miete	unterkunft	Die Meet för dat Huus es bezahlt
+uk_miete	unterkunft	Die Miete für die Wohnung Modell ist bezahlt
+uk_miete	unterkunft	Für die Bude in Testdorf hab ich heute das Geld angewiesen
+uk_miete	unterkunft	Für die Wohnung Modell ist das Geld raus, abhaken
+uk_miete	unterkunft	Haus Muster Überweisung raus
+uk_miete	unterkunft	Haus Muster: Kaltmiete ist abgebucht, hak das ab
+uk_miete	unterkunft	Ich hab die Miete fürs Haus Muster überwiesen, trag das ein
+uk_miete	unterkunft	Ich schon Geld geben für Haus, eintragen
+uk_miete	unterkunft	Kein offener Betrag mehr fürs Haus, als gezahlt führen
+uk_miete	unterkunft	Miete Pension Probe bezahlt
+uk_miete	unterkunft	Miete Pension, nee, Wohnung Modell ist beglichen
+uk_miete	unterkunft	Miete Wohnung bezahlt, bitte schreiben
+uk_miete	unterkunft	Monatsmiete abgehakt
+uk_miete	unterkunft	Vermieter vom Haus Muster hat sein Geld
+uk_miete	unterkunft	Wohnung Modell beglichen
+uk_miete_neu	unterkunft	D'Miete vo dr Wohnung isch jetz 1020, änder des.
+uk_miete_neu	unterkunft	Der Vermieter hat erhöht, die Pension Probe will jetzt 35 pro Nacht
+uk_miete_neu	unterkunft	Der Vermieter von Wohnung Modell schlägt drauf, ab März 980 Euro, pflege das ein.
+uk_miete_neu	unterkunft	Die Kaltmiete sinkt auf 700 im Monat, korrigier den Wert.
+uk_miete_neu	unterkunft	Die Nebenkosten sind eingerechnet und die Miete steigt, setz sie auf 1120
+uk_miete_neu	unterkunft	Haus Muster kostet ab März 1600 im Monat
+uk_miete_neu	unterkunft	Haus Muster wird teurer, neuer Monatsbetrag 1575.
+uk_miete_neu	unterkunft	Ich hab grad den Brief vom Vermieter, ab Juli sind es 1650 für Haus Muster
+uk_miete_neu	unterkunft	Kannst du die Miete ab Februar auf 1200 ändern?
+uk_miete_neu	unterkunft	Miete neu 1300 für Haus, du ändern
+uk_miete_neu	unterkunft	Pension Preis anders jetzt 30 Euro
+uk_miete_neu	unterkunft	Pension Probe kostet uns monatlich künftig 2100 statt 1900.
+uk_miete_neu	unterkunft	Trag für die Wohnung Modell den neuen Monatsbetrag 980 ein
+uk_miete_neu	unterkunft	Wohnung Modell teurer, 1100
+uk_miete_neu	unterkunft	de Miet för dat Huus es jetz 1400
+uk_miete_neu	unterkunft	de Miete vo da Wohnung is jetz 950, schreib des um
+uk_miete_neu	unterkunft	die Miete für de Wohnung is jetz 1050, mach det
+uk_miete_neu	unterkunft	die miete haus muster is ab januar 1450 und nich mehr 1300, änder das mal
+uk_miete_neu	unterkunft	miete haus muster 1480 ab januar
+uk_miete_neu	unterkunft	pension kostet jez 32 die nacht
+uk_neu	unterkunft	Die Monteurwohnung in Modellingen muss erst angelegt werden
+uk_neu	unterkunft	Füg ein neues Objekt zum Übernachten in Übungstal hinzu
+uk_neu	unterkunft	Ich hab heute mit einem neuen Vermieter in Musterstadt abgeschlossen, leg das Haus an
+uk_neu	unterkunft	Mir hend a neue Pension, Haus Buche, leg die o.
+uk_neu	unterkunft	Monteurzimmer bei Familie Entwurf als Objekt eintragen.
+uk_neu	unterkunft	Monteurzimmer hinzufügen, 3 Betten
+uk_neu	unterkunft	Neue Unterkunft anlegen: Ferienwohnung Test, 4 Betten, 30 Euro
+uk_neu	unterkunft	Nimm die Ferienwohnung am Markt mit sechs Schlafplätzen auf.
+uk_neu	unterkunft	Trag Haus Probeblick mit vier Betten im System ein, gibts noch nicht
+uk_neu	unterkunft	dun dat neue Huus en Hanau anläje
+uk_neu	unterkunft	leg Pension Beispiel an, acht Plätze
+uk_neu	unterkunft	leg haus tanne an, 4 betten, ab 1. februar
+uk_neu	unterkunft	neu Hotel Probeheim hinzufügen Adresse Weg 5
+uk_neu	unterkunft	neue haus: Gästehaus Muster, 6 bett, 28 euro
+uk_neu	unterkunft	neue unterkunft anlegn haus muster zwei
+uk_neu	unterkunft	neues Haus zum Schlafen, du eintragen in System
+uk_neu	unterkunft	nimm das Monteurzimmer in Testdorf neu auf
+uk_neu	unterkunft	pension testdorf neu erfasen
+uk_neu	unterkunft	trog de neue Pension in Modellingen ei
+uk_neu	unterkunft	wir haben ein neues Quartier, nimm Gasthof Testblick auf
+uk_noch_da	unterkunft	Alba bleibt noch Zimmer 1, ja
+uk_noch_da	unterkunft	Bestätige, dass Elif noch im Zimmer wohnt
+uk_noch_da	unterkunft	Cleo noch da
+uk_noch_da	unterkunft	Ich kann dir gern bestätigen, dass Max sich nach wie vor in der Unterkunft aufhält
+uk_noch_da	unterkunft	Ich war dort, Alba schläft immer noch in Zimmer 2
+uk_noch_da	unterkunft	Ida ist noch hier in Wohnung, nicht weg
+uk_noch_da	unterkunft	Ida ist weiterhin im Haus Muster, bestätig das
+uk_noch_da	unterkunft	Joris ist noch drin
+uk_noch_da	unterkunft	Linus hat nicht ausgecheckt, ich kann dir sagen: der bleibt weiter im Haus Muster
+uk_noch_da	unterkunft	Linus noch schlafen in Haus, du bestätigen
+uk_noch_da	unterkunft	Piet hat seine Sachen noch da liegen und pennt weiter dort
+uk_noch_da	unterkunft	Schläft der Joris eigentlich noch in der Pension Probe? Sag mir Bescheid und halt's fest
+uk_noch_da	unterkunft	Weil er verlängert hat, ist Piet noch dort, bitte bestätigen
+uk_noch_da	unterkunft	cleo noch drin bestätign
+uk_noch_da	unterkunft	da Max is no in da Pension
+uk_noch_da	unterkunft	die Elif wohnt noch da, haste jesehn
+uk_noch_da	unterkunft	dr Sverre wohnt no do, bschtätig des
+uk_noch_da	unterkunft	enno wont noch da
+uk_noch_da	unterkunft	linus ist noch da in haus muster
+uk_noch_da	unterkunft	max wohnt noch in der pension probe
+uk_notiz	unterkunft	Bei der Pension soll stehen, dass der Wirt montags zu hat
+uk_notiz	unterkunft	Bitte bei Pension Notiz, Chefin nur Vormittag da
+uk_notiz	unterkunft	Damit der Nächste Bescheid weiß: in der Wohnung Modell fehlt ein Bett, notier das
+uk_notiz	unterkunft	Eine Notiz zum Haus Muster: Müll kommt mittwochs
+uk_notiz	unterkunft	Ergänz bei der Pension, dass Frühstück erst ab sieben geht
+uk_notiz	unterkunft	Fürs Haus Muster festhalten, dass die Therme spinnt
+uk_notiz	unterkunft	Haus Notiz schreiben: Heizung kaputt
+uk_notiz	unterkunft	Häng ans Haus Muster einen Hinweis, der Parkplatz ist hinten
+uk_notiz	unterkunft	Kannst du bei der Unterkunft notieren, dass der Briefkasten klemmt?
+uk_notiz	unterkunft	Mach ne Notiz anne Pension: Parken nur mitm Zettel
+uk_notiz	unterkunft	Merk dir bei der Pension: Frühstück erst ab halb sieben
+uk_notiz	unterkunft	Pension Probe Vermerk Schlüsselbox
+uk_notiz	unterkunft	Schreib mol zur Pension: Schlüssel unterm Blumetopf
+uk_notiz	unterkunft	Schreib zom Haus Muster: dr Schlüssel liegt onterm Blumatopf
+uk_notiz	unterkunft	Schreib zur Wohnung Modell: WLAN-Code liegt in der Schublade
+uk_notiz	unterkunft	Schriev bi de Wahnung: Döör klemmt
+uk_notiz	unterkunft	Unterkunft Bemerkung: keine Haustiere
+uk_notiz	unterkunft	Vermerk bei der Pension Probe, dass man ab zehn klingeln muss
+uk_notiz	unterkunft	Wohnung Modell, Hinweis Müllabfuhr
+uk_notiz	unterkunft	notier bei haus muster: hintertür klemmt
+uk_problem	unterkunft	Die Heizung in der pension probe ist kaputt
+uk_problem	unterkunft	Die Jungs in der Wohnung Modell haben seit gestern keinen Strom, leg das an
+uk_problem	unterkunft	Fürs Haus Muster merken: WLAN geht nicht
+uk_problem	unterkunft	In der Unterkunft ist die Heizung kaputt
+uk_problem	unterkunft	In der Wohnung Modell ist die Waschmaschine hinüber
+uk_problem	unterkunft	Kühlschrank defekt melden
+uk_problem	unterkunft	Linus hat eben angerufen, im Haus Muster ist der Strom weg, trag die Störung ein
+uk_problem	unterkunft	Q8 Heizung im Zimmer kalt
+uk_problem	unterkunft	Schimmel Zimmer 2
+uk_problem	unterkunft	Schimmel im Bad bei Pension Probe, muss jemand wissen
+uk_problem	unterkunft	Weil das Zimmer Bettwanzen hat, muss ein Problem gemeldet werden
+uk_problem	unterkunft	dusche kaputt pension probe zimmer 2, du schreibst auf
+uk_problem	unterkunft	fenster wonung modell defekt
+uk_problem	unterkunft	heizung kaput haus muster
+uk_problem	unterkunft	im Haus Muster kommt kein warmes Wasser, nimm das auf
+uk_problem	unterkunft	in Wohnung Wasser läuft auf Boden, Problem schreiben
+uk_problem	unterkunft	in de Bude is der Boiler hin, meld det
+uk_problem	unterkunft	moment, ist nicht erledigt, der Abfluss ist immer noch zu, erfass das
+uk_problem	unterkunft	piet sagt die dusche in pension probe ist kaputt
+uk_problem_ok	unterkunft	Der Handwerker war da, die Dusche ist repariert
+uk_problem_ok	unterkunft	Der Klempner war da, das Wasser läuft wieder warm, mach den Vorgang zu
+uk_problem_ok	unterkunft	Der Vermieter hat das Schloss ausgetauscht, du kannst die Meldung schließen
+uk_problem_ok	unterkunft	Die Dusche geht wieder, Meldung abhaken
+uk_problem_ok	unterkunft	Fenster heile, abhaken
+uk_problem_ok	unterkunft	Handwerker fertig, alles gut in Wohnung
+uk_problem_ok	unterkunft	Heizung geht wieder
+uk_problem_ok	unterkunft	Ida sagt seit heute Morgen ist wieder Strom da, also Problem als gelöst markieren
+uk_problem_ok	unterkunft	In Haus Muster kühlt der Kühlschrank wieder, Haken dran
+uk_problem_ok	unterkunft	Klo repariert, erledigt
+uk_problem_ok	unterkunft	Licht repariert in Pension, du schließen
+uk_problem_ok	unterkunft	Schimmel ist weg in Wohnung Modell, nimm den Punkt raus
+uk_problem_ok	unterkunft	Setz die Störung mit dem Herd auf erledigt
+uk_problem_ok	unterkunft	Wasser wieder warm, Problem weg
+uk_problem_ok	unterkunft	d Dusch goht wieder, kasch abhaka
+uk_problem_ok	unterkunft	der Handwerker war da, WLAN Problem erledigt
+uk_problem_ok	unterkunft	der Herd jeht wieder, mach ab den Fall
+uk_problem_ok	unterkunft	die heizung in haus muster läuft wieder
+uk_problem_ok	unterkunft	klo problem weg haken dran
+uk_problem_ok	unterkunft	licht in pension wieder gut problem weg
+uk_pruefen	unterkunft	Bevor wir die Übersicht abschließen, müssen die offenen Fragezeichen bei den Quartieren geklärt werden
+uk_pruefen	unterkunft	Bitte die nicht beurteilbaren Fälle prüfen
+uk_pruefen	unterkunft	Bitte prüfen Fälle wo keine Daten.
+uk_pruefen	unterkunft	Da sind Fälle, die man nicht beurteilen kann, fordere die fehlenden Angaben an!
+uk_pruefen	unterkunft	Daten nachfordern Unterkünfte
+uk_pruefen	unterkunft	Die Einträge die keiner bewerten kann, bitte Angaben nachfordern
+uk_pruefen	unterkunft	Die Unterkunftssachen mit den Fragezeichen mal unter die Lupe nehmen und Lücken stopfen.
+uk_pruefen	unterkunft	Ich seh bei drei Unterkünften kann man gar nichts beurteilen, forder die fehlenden Infos an
+uk_pruefen	unterkunft	Kannst du die nicht beurteilbaren Fälle prüfen?
+uk_pruefen	unterkunft	Kümmer dich um die unklaren Fälle und forder das Fehlende an
+uk_pruefen	unterkunft	Lücken klären, nicht bewertbar
+uk_pruefen	unterkunft	Nicht beurteilbare Fälle prüfen
+uk_pruefen	unterkunft	Prüf die Fälle, die nicht beurteilbar sind
+uk_pruefen	unterkunft	Weil Daten fehlen, sind einige unklare Fälle zu prüfen.
+uk_pruefen	unterkunft	Wärst du so freundlich, bei den nicht beurteilbaren Fällen die noch ausstehenden Informationen einzuholen
+uk_pruefen	unterkunft	bei manchen Quartieren fehlen Infos, frag die nach
+uk_pruefen	unterkunft	fehlende angabn anfordern
+uk_pruefen	unterkunft	frog die fehlende Sacha bei de Unterkünft nach
+uk_pruefen	unterkunft	hol die fehlenden angaben zu haus kastanie
+uk_pruefen	unterkunft	nein nicht schätzen, frag die fehlenden Angaben an
+uk_schluessel	unterkunft	Alba hat Schlüssel bekommen gestern
+uk_schluessel	unterkunft	Arvid hat Schlüssel Pension
+uk_schluessel	unterkunft	D Elif hot da Schlüssel vom haus muster kriegt.
+uk_schluessel	unterkunft	Der Vermieter hat mir grad bestätigt, dass Oda den Schlüssel mitgenommen hat, trag das ein
+uk_schluessel	unterkunft	Die Schlüsselübergabe an Piet ist erfolgt
+uk_schluessel	unterkunft	Erika Beispiel hat den Schlüssel der pension probe zurückgegeben
+uk_schluessel	unterkunft	Hab Oda den Haustürschlüssel der Pension Probe in die Hand gedrückt.
+uk_schluessel	unterkunft	Ich hab Alba den Schlüssel in die Hand gedrückt, Haus Muster
+uk_schluessel	unterkunft	Ida hat den Haustürschlüssel für die Pension abgeholt, vermerk das
+uk_schluessel	unterkunft	Könntest du bitte festhalten, dass Elif der Haustürschlüssel ausgehändigt wurde
+uk_schluessel	unterkunft	Linus nehmen Schlüssel Haus, du schreiben
+uk_schluessel	unterkunft	Max Muster hat den Schlüssel der pension probe bekommen
+uk_schluessel	unterkunft	Max Muster hat den Schlüssel vom haus muster bekommen
+uk_schluessel	unterkunft	Schlüssel haus muster an Cleo.
+uk_schluessel	unterkunft	Schlüsselausgabe Oda eintragen
+uk_schluessel	unterkunft	Trag ein, dass Elif den Schlüssel von der Wohnung Modell hat
+uk_schluessel	unterkunft	Trag ein, dass Erika den Schlüssel von der pension probe bekommen hat.
+uk_schluessel	unterkunft	de Elif hat den Schlüssel jekriecht
+uk_schluessel	unterkunft	enno hat schlüsel von haus muster
+uk_schluessel	unterkunft	notier dass Elif den Schlüssel von der Wohnung Modell bekommen hat
+uk_storno	unterkunft	Arvid Zimmer absagen
+uk_storno	unterkunft	Cancel das Bett für Piet
+uk_storno	unterkunft	Dem Piet sei Zimmer kannsch stornira, der kommt ned
+uk_storno	unterkunft	Der Einsatz fällt aus, mach Albas Buchung rückgängig
+uk_storno	unterkunft	Die Alba reist gar nicht an, streich ihre Reservierung
+uk_storno	unterkunft	Kannst du die Reservierung für Ida absagen?
+uk_storno	unterkunft	Kunde Eins hat den Auftrag abgeblasen, also die Unterkunft für Arvid stornieren
+uk_storno	unterkunft	Linus kommt doch nicht, sag das Zimmer ab
+uk_storno	unterkunft	Storniere das Zimmer von Elif
+uk_storno	unterkunft	Storniere den Aufenthalt von Joris
+uk_storno	unterkunft	Storniere die Unterkunft von Erika Beispiel
+uk_storno	unterkunft	Storniere die Unterkunft von Max Muster
+uk_storno	unterkunft	Weil Arvid krank ist und nicht reist, muss die Buchung raus
+uk_storno	unterkunft	Wärst du so nett, die für Max vorgenommene Zimmerreservierung wieder abzubestellen
+uk_storno	unterkunft	arvid braucht das zimmer doch nicht, stornier
+uk_storno	unterkunft	cleo kommt nicht, bett weg machen
+uk_storno	unterkunft	das Zimmer für Piet brauchen wir nicht mehr, absagen
+uk_storno	unterkunft	die Buchung von de Elif kannste knicken
+uk_storno	unterkunft	dun dä Dario sing Zimmer affsare
+uk_storno	unterkunft	moment, Sverre ist noch gar nicht eingezogen, Buchung einfach streichen
+uk_umzug	unterkunft	Arvid beschwert sich über den Lärm, der soll in die Wohnung Modell wechseln
+uk_umzug	unterkunft	Arvid umquartieren
+uk_umzug	unterkunft	Bett von Alba jetzt woanders: Wohnung Modell statt Pension
+uk_umzug	unterkunft	Dario wechselt von Haus Muster in die Wohnung Modell
+uk_umzug	unterkunft	Dr Linus trick en en ander Huus
+uk_umzug	unterkunft	Dr Linus zieht um vom Haus in d Pension
+uk_umzug	unterkunft	Joris zieht von der Pension ins Haus, bitte umbuchen
+uk_umzug	unterkunft	Piet schläft künftig in der Wohnung Modell statt in der Pension
+uk_umzug	unterkunft	Sverre ins Haus Muster verlegen
+uk_umzug	unterkunft	Sverre schläft ab Montag nicht mehr in Wohnung Modell, sondern in der Pension
+uk_umzug	unterkunft	Zieh Cleo vom Haus Muster in die Wohnung Modell um
+uk_umzug	unterkunft	dr cleo zieht um ins haus muster
+uk_umzug	unterkunft	elif soll zu uns ins haus
+uk_umzug	unterkunft	enno umsiedeln
+uk_umzug	unterkunft	joris neues quartier ab fr altes weg
+uk_umzug	unterkunft	joris soll am montag in haus muster umziehen
+uk_umzug	unterkunft	joris umzug pensoin probe
+uk_umzug	unterkunft	linus ins haus nein in die wohnung modell verlegen
+uk_umzug	unterkunft	oda verlegen in wohnung
+uk_umzug	unterkunft	piet verlegen näher an die baustelle ins haus
+uk_verlaengern	unterkunft	Alba braucht das Zimmer bis Mitte Februar
+uk_verlaengern	unterkunft	Cleo länger bis Freitag
+uk_verlaengern	unterkunft	Der Arvid bleibt no bis Mittwoch im Haus, mach s länger
+uk_verlaengern	unterkunft	Häng bei Ida noch drei Nächte dran
+uk_verlaengern	unterkunft	Ida braucht Bett noch eine Woche mehr
+uk_verlaengern	unterkunft	Joris Aufenthalt ausdehnen
+uk_verlaengern	unterkunft	Könntest du bitte den Übernachtungszeitraum von Max bis Monatsende ausweiten
+uk_verlaengern	unterkunft	Linus bleiben länger Zimmer, bis Montag
+uk_verlaengern	unterkunft	Schieb das Ende von Piets Belegung auf Ende März
+uk_verlaengern	unterkunft	Verlängere Unterkunft von Max Muster bis Ende Januar
+uk_verlaengern	unterkunft	Verlängere den Aufenthalt von Linus bis Freitag
+uk_verlaengern	unterkunft	Verlängere die Unterkunft von Dario bis 31.12.
+uk_verlaengern	unterkunft	Verlängere die Unterkunft von Max Muster bis Ende Januar
+uk_verlaengern	unterkunft	Verlängere seine Unterkunft bis Ende Januar
+uk_verlaengern	unterkunft	Weil er länger bleibt, die Unterkunft von Joris bis 15.02. strecken
+uk_verlaengern	unterkunft	da Max bleibt bis Ostern, häng des dro
+uk_verlaengern	unterkunft	de Elif bleibt noch ne Woche, mach länger
+uk_verlaengern	unterkunft	dr Sverre bleibt no a Woch, verlängr des
+uk_verlaengern	unterkunft	dä Dario bliev noch zwei Daach länger
+uk_verlaengern	unterkunft	elif noch fünf tag mehr wohnung bitte
+uk_vertrag_bis	unterkunft	Der Vertrag für die Wohnung Modell läuft aus, häng sechs Monate dran
+uk_vertrag_bis	unterkunft	Die Laufzeit für die Bude in Testdorf geht jetzt bis 30.6., trag das ein
+uk_vertrag_bis	unterkunft	Dürfte ich darum bitten, das Mietverhältnis für die Wohnung Modell fortzuschreiben
+uk_vertrag_bis	unterkunft	Kannst du den Vertrag der Pension länger laufen lassen, bis September?
+uk_vertrag_bis	unterkunft	Mietvertrag Haus Muster verlängern
+uk_vertrag_bis	unterkunft	Mietvertrag Wohnung länger bis Sommer
+uk_vertrag_bis	unterkunft	Mit dem Vermieter ist vereinbart, dass wir länger mieten
+uk_vertrag_bis	unterkunft	Mit der Pension Probe haben wir bis Ostern nachgelegt
+uk_vertrag_bis	unterkunft	Verlängere den Mietvertrag für Haus Muster bis Juli
+uk_vertrag_bis	unterkunft	Verlängere den Vertrag von pension probe
+uk_vertrag_bis	unterkunft	Verlängere die Miete der Unterkunft in Hanau bis 15.01.
+uk_vertrag_bis	unterkunft	Vertrag Wohnung bleiben länger, du ändern
+uk_vertrag_bis	unterkunft	Weil die Baustelle länger dauert, muss die Wohnung länger angemietet werden
+uk_vertrag_bis	unterkunft	Wir behalten die Wohnung Modell ein halbes Jahr mehr
+uk_vertrag_bis	unterkunft	de Wohnung mietn ma a Joahr länger, trag des ei
+uk_vertrag_bis	unterkunft	den Vertrach für die Wohnung verlängerste bis Sommer
+uk_vertrag_bis	unterkunft	dr Mietvertrag vom Haus Muster verlängersch
+uk_vertrag_bis	unterkunft	mach vertrag wohnung modell länger bis ende märz
+uk_vertrag_bis	unterkunft	mir nehmet des Gästehaus weiter bis Ende Johr, änder da Vertrag
+uk_vertrag_bis	unterkunft	pension probe vertrag mehr lang bis august
+uk_vertrag_ende	unterkunft	Beende das Mietverhältnis fürs Quartier in Testdorf zum Quartalsende
+uk_vertrag_ende	unterkunft	Das Projekt in Übungstal ist vorbei und das Haus steht leer, kündige den Mietvertrag
+uk_vertrag_ende	unterkunft	Der Vermieter will 200 Euro mehr, da machen wir nicht mit, Vertrag beenden
+uk_vertrag_ende	unterkunft	Die Wohnung Modell brauchen wir nicht mehr, lass den Mietvertrag auslaufen
+uk_vertrag_ende	unterkunft	Haus Muster Vertrag beenden Ende April
+uk_vertrag_ende	unterkunft	Haus Muster geben wir Ende März auf, mach den Ausstieg klar.
+uk_vertrag_ende	unterkunft	Haus Muster kündigen
+uk_vertrag_ende	unterkunft	Haus wir nicht mehr wollen, du machen Kündigung.
+uk_vertrag_ende	unterkunft	Kündige die Pension Probe zum 31.1.
+uk_vertrag_ende	unterkunft	Mietvertrag Wohnung beenden
+uk_vertrag_ende	unterkunft	Pension abstoßen zum Mai
+uk_vertrag_ende	unterkunft	Weil keiner mehr dort schläft, beende den Vertrag für die Wohnung.
+uk_vertrag_ende	unterkunft	Wohnung nicht mehr mieten, du kündigen
+uk_vertrag_ende	unterkunft	des Gästehaus kündiga mr zom Sommer
+uk_vertrag_ende	unterkunft	dr Mietvertrag vom Haus Muster kündigsch
+uk_vertrag_ende	unterkunft	dä Vertrach för die Pension kündije mer
+uk_vertrag_ende	unterkunft	kündigen bitte pension probe, zu ende januar, nein, februar
+uk_vertrag_ende	unterkunft	pension kündign zu teuer
+uk_vertrag_ende	unterkunft	pension probe kündigen zum 31.1. wird zu teuer
+uk_vertrag_ende	unterkunft	pension probe kündigen, brauchen mä nit mehr
+var_annehmen	projektmanager	Alternative Probeheim übernehmen
+var_annehmen	projektmanager	Der Gegenvorschlag zur Besetzung in Übungstal passt, gib grünes Licht
+var_annehmen	projektmanager	Die Variante B bei Beispielhausen, die nehmen wir
+var_annehmen	projektmanager	Die vorgeschlagene Aufstellung für Musterstadt soll gelten
+var_annehmen	projektmanager	Entscheide dich für die durchgespielte Lösung in Modellingen
+var_annehmen	projektmanager	Nimm die Variante für Hanau an
+var_annehmen	projektmanager	Plan B Modellingen ja
+var_annehmen	projektmanager	Plan B für Probeheim gefällt mir, setz den um
+var_annehmen	projektmanager	Plan zweite für Hanau wir machen, bitte bestätigen
+var_annehmen	projektmanager	Variante Testdorf annehmen
+var_annehmen	projektmanager	Variante Übungstal gut, du annehmen
+var_annehmen	projektmanager	Wir machen es so wie im zweiten Entwurf für Testdorf
+var_annehmen	projektmanager	Wärst du so nett, die für Modellingen ausgearbeitete Alternative als verbindlich anzunehmen
+var_annehmen	projektmanager	alternative übungstal übernemen
+var_annehmen	projektmanager	de Variantn für Testdorf nehma ma
+var_annehmen	projektmanager	den Alternativplan für Testdorf nehmen wir, setz ihn um
+var_annehmen	projektmanager	die Variant für Musterstadt nemmsch a
+var_annehmen	projektmanager	die Variante für Modellingen nehmen wa
+var_annehmen	projektmanager	diese Möglichkeit für Testdorf nehmen
+var_annehmen	projektmanager	dä Plan B för Probeheim nemme mer
+variante	projektmanager	Bevor ich weiter rumprobiere, leg den jetzigen Stand für Probeheim als Variante ab
+variante	projektmanager	Bitte speichere diese Variante
+variante	projektmanager	Heb diesen Plan für Testdorf als Alternative auf: zwei Posten, falls Regen
+variante	projektmanager	Kannst du das als Szenario für Hanau speichern, weil wir noch warten?
+variante	projektmanager	Könntest du bitte diese Planungsalternative für Musterstadt zur späteren Prüfung aufbewahren
+variante	projektmanager	Leg die Besetzung mit zwei Posten für Probeheim als Entwurf ab
+variante	projektmanager	Leg die Überlegung mit nur einer Aufsicht in Probeheim zur Seite, vielleicht brauchen wir die
+variante	projektmanager	Merk dir den Entwurf für Beispielhausen, bevor ich weiterprobiere!
+variante	projektmanager	Merk dir diese Aufstellung für Modellingen zum Vergleichen
+variante	projektmanager	Plan mit 3 Mann aufheben, du speichern
+variante	projektmanager	Speicher das durchgespielte Szenario Übungstal: ohne SAS, nur zur Probe
+variante	projektmanager	Speichere die Variante für Hanau: 1 SA, weil Test
+variante	projektmanager	Szenario Probeheim merken
+variante	projektmanager	Variante Modellingen sichern weil vielleicht später
+variante	projektmanager	Variante speichern Testdorf
+variante	projektmanager	dun die Variant för Musterstadt avspeichere
+variante	projektmanager	entwurf testdorf abspeicher
+variante	projektmanager	halt den Alternativplan für Testdorf fest, noch nicht umsetzen
+variante	projektmanager	moment, nicht annehmen, erst nur als Variante behalten
+variante	projektmanager	speicher det ma als Variante für Testdorf
+uk_adresse	unterkunft	sag am cleo wo er schloft ond wann er komme ko
+uk_adresse	unterkunft	der sverre steht am bahnhof und weiß nicht wohin zum schlafen, schick ihm die pension
+uk_adresse	unterkunft	weil cleo erst spät ankommt, schreib cleo wo die wohnung ist und wo der schlüssel liegt
+fg_neu	fahrgemeinschaft	morgen neue Fahrt Hanau, Dario fahren, Piet mit
+fg_dazu	fahrgemeinschaft	nicht neue fahrt, nur den linus in die bestehende rein
+fg_stopp	fahrgemeinschaft	erst Arvid abholen dann fahren, schreiben Mitfahrer
+fg_stopp	fahrgemeinschaft	weil elif ihr werkzeug vergessen hat machen wir einen halt bei wohnung modell, informier die mitfahrer
+uk_klaerung	unterkunft	die wirtin wollte elif rauswerfen, ich war da, die überweisung wird nachgeholt und elif bleibt
+fg_wagen	fahrgemeinschaft	das eingeplante auto fällt aus nehmt den kleinwagen für die fahrt
+fg_dazu	fahrgemeinschaft	bei Joris ist noch Platz, der Linus steigt mit ein
+fg_fahrer	fahrgemeinschaft	Arvid hat getrunken, jemand anders muss ran, nimm Enno
+fg_gefahren	fahrgemeinschaft	ich bin die Tour jefahren, mach nen Haken
+fg_pruefen	fahrgemeinschaft	nicht neu einteilen, nein, erst nur prüfen, ob die Fahrten zum Plan passen
+fg_stopp	fahrgemeinschaft	auf dem Weg wird Ida am Haus Muster aufgesammelt, gib allen im Wagen Bescheid
+fg_stopp	fahrgemeinschaft	ich seh grad, auf der Strecke liegt Ennos Bude, wir sammeln ihn ein, informier den Wagen
+fg_stopp	fahrgemeinschaft	wir halten noch, äh, am Baumarkt, sag's den Leuten im Auto
+fg_treffpunkt_alle	fahrgemeinschaft	der alte Parkplatz ist ab dem 7. dicht, ersetz ihn in sämtlichen Touren durch den Baumarkt
+fg_wagen	fahrgemeinschaft	weil sechs Leute mitwollen, reicht Albas Pkw nicht, nimm für die Fahrt den großen Bus
+fg_wagen	fahrgemeinschaft	nicht den Fahrer tauschen, nein, das Auto: Cleo nimmt den Kasten
+gr_fahrer	fahrgemeinschaft	Informier die Leute mit Dienstwagen, dass der Hof Montag gesperrt ist
+uk_adresse	unterkunft	Oda reist erst abends an, schick rechtzeitig die Anschrift der Wohnung Modell
+uk_buchen	unterkunft	nein nicht verlängern, eine neue Buchung für Max in Wohnung Modell
+uk_miete_neu	unterkunft	Miete Haus Muster 1550
+uk_noch_da	unterkunft	moment, kein Auszug, Sverre wohnt weiterhin in der Pension Probe
+uk_problem_ok	unterkunft	Das Warmwasser kommt wieder, streich die Meldung
+uk_schluessel	unterkunft	moment, nicht den Einzug, nur dass Max den Schlüssel bekommen hat
+uk_storno	unterkunft	Oda fährt nun doch jeden Abend heim und war noch nie dort, sag die Buchung ab
+uk_vertrag_bis	unterkunft	wir behalten Haus Muster ein weiteres Jahr, mach das fest
+uk_vertrag_bis	unterkunft	nein nicht Darios Aufenthalt, den Mietvertrag vom Haus Muster verlängern
+uk_buchen	unterkunft	Die Pension hat gerade angerufen, Arvid ist angereist und hat das Zimmer genommen
+uk_notiz	unterkunft	Schreib zur Wohnung dazua, dass d Klingl kaputt is
+uk_notiz	unterkunft	Schreib bei dr Wohnung dazu: Briefgasten glemmt
+fg_neu	fahrgemeinschaft	Enno, Oda und Max müssen alle nach Übungstal, pack die in ein Auto und leg die Fahrt an
+fg_pruefen	fahrgemeinschaft	Bitte die Fahrten nach einem Ersatz prüfen
+fg_woche	fahrgemeinschaft	Fahrten der Woche vorbereiten
+fg_pruefen	fahrgemeinschaft	Bitte die Fahrten nach einem Ersatz prüfen
+fg_pruefen	fahrgemeinschaft	Prüfe die Fahrten von Beispiel Ben nach einem Ersatz
+fg_aufloesen	fahrgemeinschaft	fahrt nach Testdorf morgn fällt aus, sag's alle ab
+fg_woche	fahrgemeinschaft	bereite die fahrten für nächste woche vor
+fg_dazu	fahrgemeinschaft	Nimm den Sverre in meine Fahrgemeinschaft auf
+uk_vertrag_bis	unterkunft	Verlängere den Vertrag vom Haus Muster bis Juni
+uk_adresse	unterkunft	schreib dr Alba wo se schloft ond wie se neikommt
+fg_autos	fahrgemeinschaft	oda, piet und enno wohnen beinand, pack die montag zamm in ein auto
+fg_wagen	fahrgemeinschaft	Fahrt morgen andere Wagen, nicht sechs, nimm fünf
+uk_noch_da	unterkunft	Oda hockt immer noch in der Wohnung Modell, trag das so ein
+fg_stopp	fahrgemeinschaft	Alle in Auto Nachricht wir stoppen bei Pension, Adresse dazu
+uk_adresse	unterkunft	Oda reist spät an, sie braucht die Hausnummer und wie sie reinkommt
+uk_buchen	unterkunft	Trag ein: Cleo ist in die Wohnung Modell eingezogen
+uk_umzug	unterkunft	Ida will weg aus dem Haus Muster, buch sie in die Pension Probe
+fg_dazu	fahrgemeinschaft	Da bei Linus noch ein Platz ist, setz Arvid morgen mit rein
+uk_auszug	unterkunft	Linus packt morgen seine Sachen in der Wohnung Modell, Ende der Belegung
+uk_problem	unterkunft	Die Heizung in der Wohnung ist ausgefallen, trag das bitte als Störung ein
+fg_versatz	fahrgemeinschaft	Weil auf der Autobahn gesperrt ist, müssen wir eine Stunde früher los, ändere die Abfahrt
+uk_vertrag_bis	unterkunft	Haus Muster brauchen wir bis Ende März, häng hinten was dran
+fg_gefahren	fahrgemeinschaft	Bus 5 war am Montag unterwegs wie geplant, mach's dicht.
+uk_betten	unterkunft	Haus Muster hat jetzt eine zusätzliche Matratze, mach aus vier fünf.
+uk_betten	unterkunft	In dr Pension stoht jetz a Bett meh, trag's nei.
+uk_vertrag_ende	unterkunft	Die Wohnung kündige mer zum erschte Mai, mach des.
+fg_angaben	fahrgemeinschaft	Können wir uns statt am Bahnhof bei Haus Muster treffen? Trag's um.
+fg_angaben	fahrgemeinschaft	Treffpunkt isch jetzt beim Bäcker, net am Lager, mach des nom.
+nt_schritt	projektmanager	FWD hat N-006 abgelehnt, trag den Stand ein
+pj_feld	projektmanager	Moment, nicht die einzelne Schicht, die ganze Baustelle geht länger, bis 1. Juni
+projektab	projektmanager	D Baustell in Hanau isch fertig, mach se zua
+kundentermin	projektmanager	Bereite den Kundentermin für Hanau vor
+lektion	projektmanager	Bitte eine Lektion für die Baustelle schreiben
+fahrtunterkunft	einsatzleiter	Vergleich Fahrt gegen Unterkunft für den Auftrag
+lektion	projektmanager	Bitte eine Lektion für die Baustelle schreiben
+projektneu	projektmanager	Lege die Baustelle Gleis Beispiel aus dem Auftrag an
+machbar	projektmanager	Prüfe die Machbarkeit des Auftrags
+projektab	projektmanager	Schließ die Baustelle Hanau ab
+projektneu	projektmanager	Lege die Baustelle aus dem Auftrag an.
+kundentermin	projektmanager	Bereite den Kundentermin für Hanau vor
+projektneu	projektmanager	neues projekt gleisbau muster start montag
+nachtrag	projektmanager	In Probeheim kam eine Nachtschicht dazu, die nicht bestellt war, halt das als Mehrleistung fest
+kundentermin	projektmanager	Für die Besprechung in Probeheim brauch ich eine Vorbereitung, mach mal!
+machbar	projektmanager	Kannst du die Machbarkeit für den Auftrag prüfen?
+uk_daten	unterkunft	Haus Muster hat jetzt eine neue Adresse: Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	ändere die Adresse von Haus Muster auf Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	Adresse Pension Probe falsch, richtig ist Bahnhofstraße 4, 12345 Testdorf
+uk_daten	unterkunft	haus muster neue adresse gleisweg 7, 12345 testdorf
+uk_daten	unterkunft	neue telefonnummer pension probe 0170 0000004
+uk_daten	unterkunft	Pension Probe, Telefon ist jetzt 0170 0000004
+uk_daten	unterkunft	Kontakt vom Haus Muster ändern auf 0170 0000004
+uk_daten	unterkunft	E-Mail von der Pension Probe ist jetzt haus@beispiel.test
+uk_daten	unterkunft	trag bei haus muster die telefonnummer 0170 0000004 ein
+uk_daten	unterkunft	Der neue Eigentümer vom Haus Muster heißt Rolf Beispielmann
+uk_daten	unterkunft	eigentümer pension probe ist jetzt Rolf Beispielmann
+uk_daten	unterkunft	Die Wohnung Modell gehört jetzt zur Baustelle Hanau
+uk_daten	unterkunft	Haus Muster Baustelle auf Testdorf ändern
+uk_daten	unterkunft	Haus Muster heißt jetzt Haus Sonnenhang
+uk_daten	unterkunft	benenn Haus Muster um in Haus Sonnenhang
+uk_daten	unterkunft	d Adress vom Haus Muster isch jetzt Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	haus muster anschrift ändern: Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	Kannst du beim Haus Muster die Adresse auf Gleisweg 7, 12345 Testdorf ändern?
+uk_daten	unterkunft	Ansprechpartner Pension Probe jetzt 0170 0000004
+pj_daten	projektmanager	Projekt P-9001 heißt jetzt Hanau Nord
+pj_daten	projektmanager	benenn das Projekt P-9001 um in Hanau Nord
+pj_daten	projektmanager	Projektname von P-9001 auf Hanau Nord ändern
+pj_daten	projektmanager	P-9001 Name jetzt Hanau Nord
+pj_daten	projektmanager	der Name vom Projekt P-9001 ist falsch, richtig ist Hanau Nord
+pj_daten	projektmanager	änder den Titel von Projekt P-9002 auf Hanau Süd
+pj_daten	projektmanager	Auftragssumme P-9001 auf 120.000 Euro
+pj_daten	projektmanager	auftragssumme von projekt P-9001 ist jetzt 98000 euro
+pj_daten	projektmanager	Setz die Auftragssumme beim Projekt Übung Eins auf 85.000 Euro
+pj_daten	projektmanager	SAP-Nummer von P-9001 ist 4711008
+pj_daten	projektmanager	trag bei P-9001 die SAP-Nummer 4711008 ein
+pj_daten	projektmanager	sap nr P-9002 4711009
+pj_daten	projektmanager	Share-ID P-9001 auf 55012 setzen
+pj_daten	projektmanager	die Projektnummer von Projekt Übung Drei ist jetzt P-9100
+pj_daten	projektmanager	änder die Projektnummer P-9003 auf P-9100
+pj_daten	projektmanager	Projekt-Nr. P-9003 stimmt nicht, sondern P-9100
+pj_daten	projektmanager	s Projekt P-9001 heißt ab jetzt Hanau Nord
+pj_daten	projektmanager	Kannst du das Projekt P-9001 in Hanau Nord umbenennen?
+pj_daten	projektmanager	projekt umbenennen P-9002 neuer name Hanau Süd
+pj_daten	projektmanager	Auftragswert P-9003 jetzt 45.500 Euro
+fg_problem	fahrgemeinschaft	melde ein Problem mit der Fahrt nach Testdorf: keiner hat den Schlüssel
+fg_problem	fahrgemeinschaft	Problem Fahrt Hanau, Fahrer hat keinen Führerschein dabei
+fg_problem	fahrgemeinschaft	es gibt Stress mit der Tour nach Testdorf, die Leute streiten sich
+fg_problem	fahrgemeinschaft	Fahrt Musterstadt Problem melden: Treffpunkt ist gesperrt
+fg_problem	fahrgemeinschaft	Ärger mit der Fahrt von Enno: er hält nicht am Treffpunkt
+fg_problem	fahrgemeinschaft	notier ein Problem bei der Tour Testdorf: Anhänger fehlt
+fg_problem	fahrgemeinschaft	Kannst du ein Problem melden für die Fahrt nach Testdorf: Kindersitz fehlt?
+fg_adresse	fahrgemeinschaft	fwd baustelle adresse an den der fährt
+fg_adresse	fahrgemeinschaft	linus anschrift übungstal nicht die unterkunft
+uk_adresse	unterkunft	linus findet die pension nicht schick nochmal
+fg_spaet	fahrgemeinschaft	mir gomm ä bissl schbäder, sags dene
+fg_spaet	fahrgemeinschaft	stehe im stua melde das
+fg_verspaetung	fahrgemeinschaft	bahnübergang zu 10 min drauf
+fg_spaet	fahrgemeinschaft	fahrt nach übungstal verzögert sich
+fg_spaet	fahrgemeinschaft	wir kriegen das um sieben nicht hin eher halb acht sags
+fg_spaet	fahrgemeinschaft	stau melden nicht treffpunkt ändern
+fg_spaet	fahrgemeinschaft	oda wartet schon sag ihr wir brauchen noch
+fg_neu	fahrgemeinschaft	für do braucht es eine fahrt
+fg_dazu	fahrgemeinschaft	dä piet fiert beim arvid met
+fg_dazu	fahrgemeinschaft	einer mehr im kasten: joris
+uk_buchen	unterkunft	neue unterkunft für die hanau woche
+uk_auszug	unterkunft	keine nächte mehr für cleo
+uk_umzug	unterkunft	cleo und dario vertragen sich nicht, setz cleo in eine andere wohnung
+uk_umzug	unterkunft	äh piet zieht nicht aus sondern um
+uk_umzug	unterkunft	dario raus aus 2 rein in 5
+uk_umzug	unterkunft	arvid zieht innerhalb hanau um
+uk_klaerung	unterkunft	rechnung unterkunft offen wird geklärt
+uk_klaerung	unterkunft	war Pension, Problem Geld fertig, Oda noch wohnen
+uk_klaerung	unterkunft	war da schloss nicht getauscht geld kommt
+uk_klaerung	unterkunft	der ärger ums geld in der wohnung modell ist vom tisch
+fg_wagen	fahrgemeinschaft	dr bus will nich, nähmd ä andren für die fohrt
+fg_wagen	fahrgemeinschaft	wagne der fahrt di ändern
+fg_wagen	fahrgemeinschaft	wagenwechsel fahrt probeheim
+fg_wagen	fahrgemeinschaft	ändere das auto für die modellingen tour
+fg_angaben	fahrgemeinschaft	bei linus fahrt startzeit ändern
+fg_angaben	fahrgemeinschaft	losfahrzeit anpassen
+fg_adresse	fahrgemeinschaft	gib Piet durch, wo genau er in Testdorf hin muss
+fg_aufloesen	fahrgemeinschaft	de Mitfohrgschicht vom Joris konnst aflösn
+fg_aufloesen	fahrgemeinschaft	die Tour am Freitach blasen wir ab, alle selber kommen
+fg_aufloesen	fahrgemeinschaft	nu, de Fahrd nach Modellingen fälld aus, löschn
+fg_aufloesen	fahrgemeinschaft	tour oda fällt aus alle bescheid
+fg_autos	fahrgemeinschaft	deil ei, wer wo midfoahd am Montog
+fg_spaet	fahrgemeinschaft	Verzögerung melden, Probeheim
+fg_spaet	fahrgemeinschaft	ich seh grad, vor elf werden wir nicht da sein, informier die anderen
+fg_verspaetung	fahrgemeinschaft	wir sind, äh, zwanzig Minuten hinterher, sag's weiter
+fg_spaet	fahrgemeinschaft	Könntest du die wartenden Kollegen bitte darüber informieren, dass sich unser Eintreffen leider etwas hinauszögert
+fg_voll	fahrgemeinschaft	bei mir isch älles belegt, do goht nix meh
+fg_voll	fahrgemeinschaft	noch ein Platz, nein, doch nicht, bei Cleo ist alles besetzt
+fg_wagen	fahrgemeinschaft	der Kleinwagen 7 ist zu eng, gib der Tour einen Bus
+fg_wagen	fahrgemeinschaft	dä Bus 5 hat nen Platten, nimm für die Tour dä 6er
+fg_wagen	fahrgemeinschaft	wagen wechseln bei enno morgen
+fg_wagen	fahrgemeinschaft	ich seh grad, der TÜV vom Kasten 1 ist abgelaufen, setz bei Sverre ein anderes Fahrzeug in die Tour
+fg_woche	fahrgemeinschaft	Mach mal den Plan, wer nächste Woche bei wem mitfährt
+fg_woche	fahrgemeinschaft	Stell zusammen, wer wen die Woche über abholt
+fg_woche	fahrgemeinschaft	mach mol de Foahrten för de Week kloor
+gr_fahrer	fahrgemeinschaft	Fahrer-Info Parkverbot
+uk_adresse	unterkunft	schick der Elif ma, wo die pennt
+uk_adresse	unterkunft	moment, nicht buchen, ist schon gebucht, nur die Adresse an Sverre
+uk_auszug	unterkunft	da Max is ab morgn ausm Zimmer, trag des ei
+uk_auszug	unterkunft	dä Dario trick am Friedaach us
+uk_bett	unterkunft	arvid bet wechsel ab montag
+uk_bett	unterkunft	äh Sverre in Bett 2, nein in Bett 3
+uk_klaerung	unterkunft	war beim Vermieter, de Zahlung wird grad klärt
+uk_klaerung	unterkunft	ich war bei Vermieter, Geld Problem wird gemacht
+uk_miete_neu	unterkunft	Wir zahlen für Haus Muster ab Februar 100 Euro mehr
+uk_miete_neu	unterkunft	Die Kosten fürs Quartier sind auf 1200 gesunken, pass das an
+uk_miete_neu	unterkunft	neuer Mietpreis Pension
+uk_miete_neu	unterkunft	Mieterhöhung eintragen ab April
+uk_miete_neu	unterkunft	moment, nicht kündigen, nur den Mietbetrag der Wohnung ändern
+uk_miete_neu	unterkunft	Könntest du bitte die monatliche Miete für das Haus Muster auf den neuen Betrag aktualisieren
+uk_problem	unterkunft	Heizung Haus Muster tot
+uk_problem	unterkunft	Waschmaschine nicht arbeiten Haus Muster
+uk_problem	unterkunft	kuhlschrank in pension geht nich
+uk_problem_ok	unterkunft	Waschmaschine ist gerichtet, Fall zu
+uk_pruefen	unterkunft	hol de Ongabn ei, wo wos fehlt
+uk_pruefen	unterkunft	froch dat noh, wat bei dä Quartiere fehlt
+uk_pruefen	unterkunft	Information nicht komplett, bitte anfordern
+uk_pruefen	unterkunft	äh die Fälle wo, moment, wo was fehlt, die prüfen
+uk_storno	unterkunft	sag am Max sei Buchung ob
+uk_storno	unterkunft	Reservierung für Alba kaputt machen, kommt nicht
+uk_verlaengern	unterkunft	Arvid plus zwei Nächte
+uk_vertrag_bis	unterkunft	Miete Vertrag Haus noch ein Jahr, bitte machen
+uk_vertrag_ende	unterkunft	Sag dem Vermieter der Pension Probe, ab April mieten wir nicht mehr
+uk_vertrag_ende	unterkunft	äh die Pension, nein die Wohnung Modell kündigen
+uk_umzug	unterkunft	Joris raus aus Pension, rein Wohnung
+uk_umzug	unterkunft	oda wechselt die unterkunf
+uk_notiz	unterkunft	Für Wohnung aufschreiben Code Tür
+uk_notiz	unterkunft	Äh, schreib mal zur Pension, dass, äh, die Hintertür offen ist
+uk_notiz	unterkunft	Zum Kunden, nee, zur Unterkunft Haus Muster: Bettwäsche selber mitbringen
+fg_neu	fahrgemeinschaft	Stell einen neuen Transport zusammen, Bus 6 nach Probeheim
+uk_buchen	unterkunft	Bereite die Unterkunft in Bahnhof Muster vor
+uk_buchen	unterkunft	such was für elif und arvid vom 11. bis 22. januar bei lindenau
+uk_storno	unterkunft	buchung pension probe vom 11. januar absagen, baustelle fällt aus
+uk_problem	unterkunft	warmwasser weg in haus muster seit gestern
+fg_spaet	fahrgemeinschaft	rückfahrt verzögert sich, 17 uhr ab hanau, sags de leit im kombi vom Piet
+fg_aufloesen	fahrgemeinschaft	Die Sammelkutsche nach Übungstal am Dienstag wird nix, jeder kommt selber, streich sie
+uk_buchen	unterkunft	Der Joris braucht ab Montag in Testdorf ein Dach überm Kopf, organisier was
+uk_buchen	unterkunft	Für die zwei in Übungstal müssen wir drei Nächte klarmachen
+uk_buchen	unterkunft	Linus schläft sonst im Auto, besorg ihm was in Probeheim
+uk_storno	unterkunft	Sag der Pension ab, Linus braucht das Bett nicht mehr
+fg_autos	fahrgemeinschaft	Organisier die Anreise nach Übungstal, wer bei wem einsteigt
+uk_adresse	unterkunft	Ida weiß nicht, wo sie heute nacht pennt, sim ihr die Straße
+fg_woche	fahrgemeinschaft	Mach die Mitnahmen für KW 8 schon mal klar
+uk_klaerung	unterkunft	War vor Ort, mit dem Wirt geredet, das Geld kommt noch, die Jungs bleiben drin
+uk_problem	unterkunft	Piet sagt, sein Fenster geht nicht mehr zu und es zieht wie Hechtsuppe
+uk_problem	unterkunft	In dr Pension isch s Klo hee, schreib des uff
+uk_problem	unterkunft	haus probe kuhlschrank nicht geht, bitte melden
+uk_verlaengern	unterkunft	Oda muss bis zum 18. dort pennen, buch länger
+uk_verlaengern	unterkunft	Die Baustelle zieht sich, Enno soll drei Tage später raus als gedacht
+uk_problem_ok	unterkunft	D Waschmaschin goht wieder, kasch abhake
+fg_adresse	fahrgemeinschaft	Funk dem Kutscher vom Kasten 1 durch, wo er in Testdorf hinmuss.
+fg_adresse	fahrgemeinschaft	Der vom Kombi 3 weiß nicht, wo er hin soll, gib ihm die Koordinaten von Probeheim.
+fg_adresse	fahrgemeinschaft	Piet soll das Ziel in Übungstal aufs Display kriegen.
+fg_gefahren	fahrgemeinschaft	Die Kutschiererei nach Testdorf vom Dienstag hat geklappt, vermerk das.
+fg_verspaetung	fahrgemeinschaft	Kombi 3 trudelt erst eine Viertelstunde nach Plan ein, gib das weiter.
+gr_fahrer	fahrgemeinschaft	Weil wieder Zettel fehlen: schreib den Fahrern, sie sollen Belege abgeben!
+uk_miete_neu	unterkunft	Weil der Vermieter erhöht hat, setz die Miete für Haus Muster neu.
+uk_miete_neu	unterkunft	Die Wohnung kostet jetzt 850, warum steht da noch 800? Ändere es!
+uk_pruefen	unterkunft	Kümmer dich um die grauen Einträge ohne Bewertung, schau, was da fehlt.
+uk_pruefen	unterkunft	Guck der die Fälle o, wo ma nix beurteile ko.
+uk_vertrag_ende	unterkunft	Die Bude lohnt nicht mehr, raus aus dem Mietverhältnis zum 28.2.
+fg_angaben	fahrgemeinschaft	Losrollen erst um Viertel nach sechs, korrigier das bei der Mitnahme.
+fg_neu	fahrgemeinschaft	Drei Mann in einen Kombi, Ziel Testdorf, übermorgen: leg das an.
+uk_einzug	unterkunft	oda schläft erst ab do dort
+uk_einzug	unterkunft	max zimmer erst ab 28.12. belegen
+uk_einzug	unterkunft	sverre haus muster check-in erst mi
+uk_einzug	unterkunft	joris kommt morgen ins quartier
+uk_einzug	unterkunft	dario heute noch nicht, morgen einzug
+pj_feld	projektmanager	FWD braucht uns bis Monatsende
+pj_feld	projektmanager	Verlängerung FWD bis 17.
+pj_feld	projektmanager	Baustelle Chef sagt noch ein Monat, bis 28.
+po_laufzeit	projektmanager	Schraub die Baustelle Hanau auf Ende Januar hoch
+po_laufzeit_frage	projektmanager	Die Baustelle am Bahnhof noch vier Wochen
+pj_feld	projektmanager	FWD Vertrag läuft bis Oktober, trag ein
+po_laufzeit_frage	projektmanager	Kunde Zwei braucht noch zehn Tage
+po_laufzeit_frage	projektmanager	Testdorf zwei Monate drauf
+pj_feld	projektmanager	FWD bis 2027 Juni
+pj_feld	projektmanager	Die Baustelle soll nicht am 31. enden sondern am 14.2.
+po_laufzeit_frage	projektmanager	Hanau dauert noch
+po_laufzeit	projektmanager	Laufzeitende Probeheim korrigieren 9.9.
+pj_feld	projektmanager	FWD neues Bauende 28.2.
+po_laufzeit	projektmanager	Probeheim Ende neu 13.4., die Baustelle zieht sich
+fahrtunterkunft	einsatzleiter	rechne mal, ob Übernachten beim Auftrag in Übungstal billiger wäre als täglich pendeln
+fahrtunterkunft	einsatzleiter	Vergleich Anreise gegen Übernachtung
+fahrtunterkunft	einsatzleiter	schau amoi, ob a Pension in Übungstal gscheider war ois s Pendln
+fahrtunterkunft	einsatzleiter	nu, vergleich ma Hodel und Fahrn für Probeheim
+fahrtunterkunft	einsatzleiter	bitte rechnen Hotel oder jeden Tag fahren, was billig
+fahrtunterkunft	einsatzleiter	nicht buchen, nein, erst mal nur ausrechnen, ob Unterkunft sich rentiert
+machbar	projektmanager	Schau amoi ob ma des mit unsere Leit hinkriagn
+machbar	projektmanager	Kannst du kontrollieren ob möglich ist diese Arbeit
+nt_angabe	projektmanager	Den Nachtrag N-004, den Betrag, 830, nein 860 Euro
+po_laufzeit	projektmanager	Das Ende vom Projekt Übungstal rutscht auf den 30. Juni
+pj_notiz	projektmanager	Schreib ma dazu, dat der Bagger morgen kommt
+pj_notiz	projektmanager	vermerk oberleitung is aus
+pj_notiz	projektmanager	Schreib auf, äh, Gleis 6, nein 7, ist geschottert
+po_laufzeit	projektmanager	In Modellingen sind wir schon am 15. fertig, kürz den Plan
+po_laufzeit_frage	projektmanager	Baustellenende vorziehen Probeheim
+po_laufzeit_frage	projektmanager	Plus drei Wochen Testdorf
+po_laufzeit	projektmanager	Probeheim machen wa früher dicht, schon am 20., wa
+po_laufzeit	projektmanager	Der Kunde sagt die Schwellen kommen spät, deshalb läuft Hanau bis zum 19. März
+projektneu	projektmanager	Damit wir Schichten planen können, braucht es erst das Projekt zum neuen Auftrag aus Modellingen
+variante	projektmanager	Entwurf ablegen, 2 SIPO
+projektab	projektmanager	bei 9001 passiert nix mehr, auf abgeschlossen setzen
+projektneu	projektmanager	setz mal übung sieben auf, kunde zwei, 120 tausend
+lektion	projektmanager	Schreib auf, was wir beim nächsten Mal in Modellingen besser machen
+lektion	projektmanager	Das aus Probeheim soll uns nicht nochmal passieren, pack's ins Wissensbuch
+fahrtunterkunft	einsatzleiter	Rechne das Projekt Testdorf mit Pension statt Anreise
+fahrtunterkunft	einsatzleiter	Mach mir die Variante, bei der alle täglich von daheim kommen und keiner dort pennt
+fahrtunterkunft	einsatzleiter	Simuliere den Auftrag Übungstal mit Pendeln
+fahrtunterkunft	einsatzleiter	Wenn wir beim Auftrag auf Fahrt statt Unterkunft gehen, wie sähe das aus, rechne es durch
+var_annehmen	projektmanager	Weil sie billiger ist, soll die Variante für Testdorf angenommen werden
+var_annehmen	projektmanager	Des andere Modell fürs Hanau, des nehma mer
+var_annehmen	projektmanager	zweite plan probeheim ist gut, ja nehmen
+pj_feld	projektmanager	Das Ende von Übung Eins rutscht auf den 30. Juni, pflege das
+variante	projektmanager	Sichere mir diese Version vom Aufbau Übungstal, ist noch nicht endgültig
+nachtrag	projektmanager	Für Modellingen wollen wir 800 Euro obendrauf vom Kunden, schreib das auf
+machbar	projektmanager	Rechne durch, ob wir den dicken Brocken in Testdorf wuppen.
+machbar	projektmanager	Check mal, ob wir bei dem neuen Ding Ja sagen dürfen, Leute und Karren.
+machbar	projektmanager	Pack mer den Auftrag überhaupt? Guck noch.
+pj_notiz	projektmanager	Schreib nei, dr Feldweg isch wieder frei.
+projektab	projektmanager	Klapp die Akte Probeheim zu, da kommt nix mehr.
+projektab	projektmanager	Beispielhausen ist beendet, warum läuft das noch? Abschließen!
+auftrag_projekt	projektmanager	Kopple A-9020 an P-9001.
+po_laufzeit	projektmanager	Die in Übungstal sind erst Mitte März fertig, schieb den Schlusstag nach hinten.
+projektneu	projektmanager	Neue Bausache Modellingen, bitte aufsetzen.
+projektneu	projektmanager	Weil der Auftrag jetzt da ist, lege dazu das Projekt an.
+fg_mitnehmen	fahrgemeinschaft	Mitfahrgelegenheit für Max gesucht, Freitag Probeheim
+uk_kaution	unterkunft	Kaution für Haus Muster bezahlt, 500 Euro
+uk_kaution	unterkunft	die Kaution von der Pension Probe ist überwiesen, 800 Euro
+uk_kaution	unterkunft	Kaution Wohnung Modell 1.200 Euro hinterlegt
+uk_kaution	unterkunft	trag bitte ein dass die Kaution fürs Haus Muster gezahlt ist
+uk_kaution	unterkunft	kaution pension probe zurück
+uk_kaution	unterkunft	Wir haben die Kaution vom Haus Muster zurückbekommen, 500 Euro
+uk_kaution	unterkunft	der Vermieter hat die Kaution der Wohnung Modell erstattet
+uk_kaution	unterkunft	Vermieter behält 200 Euro Kaution ein wegen Schaden an der Tür, Haus Muster
+uk_kaution	unterkunft	Kaution Haus Muster einbehalten 150 Euro weil der Boden kaputt ist
+uk_kaution	unterkunft	d Kaution vom Haus Muster isch zahlt, 500 Euro
+uk_kaution	unterkunft	mir hent d Kaution vo dr Pension Probe zrück
+uk_kaution	unterkunft	de Kaution för Haus Muster is betahlt
+uk_kaution	unterkunft	Kautzion haus muster 500 gezahlt
+uk_kaution	unterkunft	Kaution gezahlt
+uk_kaution	unterkunft	Kaution ist wieder da von Haus Muster
+uk_kaution	unterkunft	Buche die Kaution vom Haus Muster als gezahlt: 500 Euro
+uk_kaution	unterkunft	äh die Kaution, also Haus Muster, 600 nein 500 Euro sind gezahlt
+uk_kaution	unterkunft	Chef Kaution Haus Muster habe ich gegeben 500 Euro
+uk_kaution	unterkunft	Könntest du bitte vermerken, dass die Kaution für die Wohnung Modell in Höhe von 900 Euro überwiesen wurde
+uk_kaution	unterkunft	die 500 Euro Kaution vom Haus Muster sind zurück
+uk_kaution	unterkunft	Kaution nicht zurück, 300 Euro einbehalten, Haus Muster
+fg_vorschlag_nein	fahrgemeinschaft	Lehne den Fahrt-Vorschlag nach Testdorf ab
+fg_vorschlag_nein	fahrgemeinschaft	den Vorschlag für Hanau morgen ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	Vorschlag mit Linus nein, der Umweg ist zu groß
+fg_vorschlag_nein	fahrgemeinschaft	die vorgeschlagene Fahrt von Linus will ich nicht
+fg_vorschlag_nein	fahrgemeinschaft	lehn den vorschlag ab weil der umweg zu groß ist
+fg_vorschlag_nein	fahrgemeinschaft	vorschlag testdorf weg
+fg_vorschlag_nein	fahrgemeinschaft	Verwirf den Vorschlag für Montag
+fg_vorschlag_nein	fahrgemeinschaft	du Vorschlag Linus nicht machen
+fg_vorschlag_nein	fahrgemeinschaft	der Vorschlag passt nicht, ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	den vorschlag vom Linus lehnst ab
+fg_vorschlag_nein	fahrgemeinschaft	dä Vorschlag nach Testdorf wolle mer net
+fg_vorschlag_nein	fahrgemeinschaft	Bitte lehnen Sie die für Dienstag vorgeschlagene Fahrt nach Hanau ab
+fg_vorschlag_nein	fahrgemeinschaft	Fahrtvorschlag Testdorf ablehnen: der Fahrer kann nicht
+fg_vorschlag_nein	fahrgemeinschaft	streich den Vorschlag für Übungstal
+fg_vorschlag_nein	fahrgemeinschaft	Nein zum Vorschlag Hanau, Grund: die Uhrzeit passt nicht
+fg_vorschlag_nein	fahrgemeinschaft	vorschlag ablehnen
+fg_vorschlag_nein	fahrgemeinschaft	den Vorschlag, äh, den für Testdorf, nicht nehmen
+fg_vorschlag_nein	fahrgemeinschaft	lehne vorschlag linus testdorf ab umweg
+fg_vorschlag_nein	fahrgemeinschaft	i will den Vorschlag net
+fg_problem_auf	fahrgemeinschaft	Öffne das Problem mit der Fahrt nach Testdorf wieder
+fg_problem_auf	fahrgemeinschaft	das Problem mit der Fahrt von Linus ist wieder da
+fg_problem_auf	fahrgemeinschaft	Problem Fahrt Hanau wieder öffnen
+fg_problem_auf	fahrgemeinschaft	mach das Problem nochmal auf
+fg_problem_auf	fahrgemeinschaft	das Problem ist doch nicht gelöst
+fg_problem_auf	fahrgemeinschaft	Problem mit dem Bus doch nicht geklärt
+fg_problem_auf	fahrgemeinschaft	problem wieder auf
+fg_problem_auf	fahrgemeinschaft	's Problem mit dr Fahrt isch wieder da
+fg_problem_auf	fahrgemeinschaft	dat Problem met der Fahrt is widder da
+fg_problem_auf	fahrgemeinschaft	du machen Problem wieder auf
+fg_problem_auf	fahrgemeinschaft	Das Thema mit der Fahrt nach Übungstal bitte wieder aufmachen
+fg_problem_auf	fahrgemeinschaft	der Ärger mit der Fahrt von Alba ist wieder da
+pj_archiv	projektmanager	Hol das Projekt Übung Eins aus dem Archiv
+pj_archiv	projektmanager	Projekt Übung Eins wieder öffnen
+pj_archiv	projektmanager	P-9001 wieder aufmachen
+pj_archiv	projektmanager	reaktiviere das Projekt P-9001
+pj_archiv	projektmanager	Baustelle Hanau wieder öffnen
+pj_archiv	projektmanager	das Projekt P-9002 bitte aus dem Archiv zurückholen
+pj_archiv	projektmanager	übung eins aus archiv zurück
+pj_archiv	projektmanager	Projekt aus dem Archiv holen
+pj_archiv	projektmanager	Hanau geht weiter, hol das Projekt aus dem Archiv
+pj_archiv	projektmanager	mach des Projekt Übung Eins wieder auf
+pj_archiv	projektmanager	dat Projekt Übung Eins widder opmaache
+pj_archiv	projektmanager	Projekt P-9001 wieder aktivieren
+pj_archiv	projektmanager	du öffnen Projekt P-9001 wieder
+pj_archiv	projektmanager	Würden Sie das Projekt Übung Zwei bitte wieder eröffnen
+pj_archiv	projektmanager	Das Projekt P-9001 ist versehentlich im Archiv gelandet, hol es wieder raus
+pj_archiv	projektmanager	öffne P-9003 wieder
+pj_archiv	projektmanager	Projekt P-9003 war doch nicht fertig, bitte wieder öffnen
+pj_archiv	projektmanager	Hol die Baustelle Testdorf wieder aus dem Archiv
+pj_archiv	projektmanager	P-9002 raus aus dem Archiv
+fg_vorschlag_nein	fahrgemeinschaft	Vorschlag vom Bus nach Hanau bitte ablehnen, Umweg zu groß
+pj_archiv	projektmanager	archivierung vom projekt P-9001 zurücknehmen
+pj_archiv	projektmanager	Projekt Übung Eins soll wieder laufen, hol es aus dem Archiv
+uk_daten	unterkunft	Mail Haus Muster: haus@beispiel.test, bitte ändern
+uk_daten	unterkunft	Pension Probe hat eine neue Handynummer, 0170 0000004
+fg_problem_auf	fahrgemeinschaft	Problem mit der Fahrt von Joris war doch nicht erledigt
+fg_problem_auf	fahrgemeinschaft	Fahrt Testdorf, das Problem besteht wieder
+fg_problem_auf	fahrgemeinschaft	Bitte das Problem mit der Fahrt nach Hanau erneut öffnen
+fg_problem_auf	fahrgemeinschaft	mach das problem mit der fahrt von linus wieder auf
+fg_problem_auf	fahrgemeinschaft	fahrt hanau problem ist wieder offen
+fg_problem_auf	fahrgemeinschaft	zu früh abgehakt, das Problem mit der Fahrt nach Testdorf wieder öffnen
+fg_problem_auf	fahrgemeinschaft	das problem mit dem kombi 2 ist nicht gelöst, wieder auf
+fg_problem	fahrgemeinschaft	Problem mit der Fahrt nach Testdorf: der Fahrer meldet sich nicht
+fg_problem	fahrgemeinschaft	melde ein Problem bei der Fahrt nach Hanau, Treffpunkt ist gesperrt
+fg_problem	fahrgemeinschaft	Fahrt von Linus hat ein Problem: keiner hat den Schlüssel
+fg_problem	fahrgemeinschaft	problem fahrt übungstal: zu wenig plätze
+fg_problem	fahrgemeinschaft	Es gibt Ärger mit der Fahrt nach Hanau: Mitfahrer war nicht am Treffpunkt
+fg_problem	fahrgemeinschaft	schreib auf, dass es bei der Fahrt nach Testdorf ein Problem gibt: Straße gesperrt
+fg_problem	fahrgemeinschaft	dat jitt e Problem met der Fahrt noh Testdorf: keiner do
+fg_problem	fahrgemeinschaft	du melden Problem Fahrt Hanau, Fahrer nicht da
+fg_problem	fahrgemeinschaft	Bitte erfassen Sie ein Problem zur Fahrt nach Testdorf: Treffpunkt falsch
+fg_problem	fahrgemeinschaft	probelm bei der fahrt nach hanau: schlüssel weg
+fg_problem	fahrgemeinschaft	bei der Fahrt von Alba gab es ein Problem: Streit wegen der Abfahrt
+fg_problem	fahrgemeinschaft	Fahrtproblem Hanau: niemand am Bahnhof
+fg_problem	fahrgemeinschaft	Problem melden für die Fahrt nach Testdorf
+auftrag_projekt_frage	projektmanager	häng den Auftrag Hanau an das Projekt Probeheim
+auftrag_projekt_frage	projektmanager	der Auftrag gehört zum Projekt Testdorf
+auftrag_projekt_frage	projektmanager	Auftrag einem Projekt zuordnen
+auftrag_projekt_frage	projektmanager	Ordne den Auftrag Testdorf dem Projekt Nordstrecke zu
+auftrag_projekt_frage	projektmanager	auftrag kunde zwei zum projekt brücke
+auftrag_projekt_frage	projektmanager	Verbinde den Auftrag Hanau mit dem Projekt Ostkreuz
+auftrag_projekt_frage	projektmanager	tu den auftrag ins projekt nordstrecke
+auftrag_projekt_frage	projektmanager	Auftrag und Projekt verknüpfen
+auftrag_projekt_frage	projektmanager	den Auftrag von Kunde Eins bitte unter das Projekt Probeheim hängen
+auftrag_projekt_frage	projektmanager	ordn den auftrag von kunde zwei dem projekt testdorf zu
+auftrag_projekt_frage	projektmanager	Der Auftrag Modellingen soll zum Projekt Brücke gehören
+fg_fahrer	fahrgemeinschaft	Linus kann morgen nicht ans Steuer
+fg_fahrer	fahrgemeinschaft	prüf ma nen anderen fahrer statt linus
+fg_fahrer	fahrgemeinschaft	Arvid darf nicht mehr fahren
+fg_fahrer	fahrgemeinschaft	Joris darf nicht fahren, lass Linus lenken
+fg_fahrer	fahrgemeinschaft	cleo kann morgen ned lenken

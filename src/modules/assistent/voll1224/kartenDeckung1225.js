@@ -8,8 +8,8 @@ import { txt, klein, datumZahlen, tagLesen, TAGWORT, orteImSatz, maVon } from ".
 import { abteilungFuer } from "../auftragWeiter1225.js"; import { EIGEN } from "../kurzAuftrag1225.js"; import { schriftdeutsch } from "./klartextWorte.js";
 
 const ZIFFER = { eins: 1, ein: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sex: 6, sieben: 7, "sie ben": 7, acht: 8, neun: 9, zehn: 10 };
-const FZ = /(?:^|[^\p{L}])((?:kasten|klein)\s?wagen|kombi|bus|transporter|sprinter|caddy|vito|crafter|lkw)\s*(?:nr\.?\s*|nummer\s+)?(\d{1,3}|sie\s?ben|eins|zwei|zwo|drei|vier|fünf|funf|sechs|sex|acht|neun|zehn)(?![\p{L}\d])/giu;
-const autos = (s) => [...new Set([...txt(s).matchAll(FZ)].map((m) => { const z = klein(m[2]).replace(/\s+/gu, " "); return `${klein(m[1]).replace(/\s+/gu, "")} ${ZIFFER[z] || ZIFFER[z.replace("sieben", "sie ben")] || (Number(z) || z)}`; }))];
+const FZ = /(?:^|[^\p{L}])((?:kasten|klein)\s?wagen|kasten|kombi|bus|transporter|sprinter|caddy|vito|crafter|lkw)\s*(?:nr\.?\s*|nummer\s+)?(\d{1,3}|sie\s?ben|eins|zwei|zwo|drei|vier|fünf|funf|sechs|sex|acht|neun|zehn)(?![\p{L}\d])/giu;
+const autos = (s) => [...new Set([...txt(s).matchAll(FZ)].map((m) => { const z = klein(m[2]).replace(/\s+/gu, " "); return `${klein(m[1]).replace(/\s+/gu, "").replace(/^kasten$/u, "kastenwagen")} ${ZIFFER[z] || ZIFFER[z.replace("sieben", "sie ben")] || (Number(z) || z)}`; }))];
 const schoen = (a) => a.replace(/^\p{L}/u, (c) => c.toUpperCase());
 
 /** Les lignes qui répètent la phrase telle quelle ne prouvent pas que la carte l'a comprise. */
