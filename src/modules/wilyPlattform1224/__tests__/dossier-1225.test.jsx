@@ -32,4 +32,7 @@ describe("die Karte", () => {
   });
   it("nur, was im Dossier steht", () => { expect(liegtSatz(D())).toBe(""); expect(liegtSatz(D({ liegtBei: { dienst: "kraftstoff", seit: am } }))).toBe("Liegt bei: Kraftstoff, seit 14:05"); expect(dingZeile({ id: "a" }).rest).toBe(""); expect(wirkungenVon(D())).toEqual({ "beleg-erinnern": "Beide bekommen eine Nachricht." }); });
 });
+it("ein Schlüssel der Datenbank steht nie da ; Zeilen ohne Wort werden gezählt, nicht als leere Kästchen gezeigt", () => {
+  const h = bild(D({ dinge: [{ id: "x:1", name: "p-rolle-beispiel" }, { id: "x:2" }] })); expect(h).not.toContain("p-rolle"); expect(h).not.toContain("checkbox"); expect(h).toContain("2 Sachen"); expect(dingZeile({ id: "a", name: "Probst-Probe" }).name).toBe("Probst-Probe");
+});
 it("Schalter aus : LadeInhalt lädt die Karte nicht", () => { const q = readFileSync("src/modules/wilyPlattform1224/LadeInhalt.jsx", "utf8"); expect(q).toContain("dossierAn() ? <DossierKarte"); expect(q).not.toMatch(/^import .*DossierKarte/m); });
