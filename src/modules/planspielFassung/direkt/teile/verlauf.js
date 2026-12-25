@@ -118,9 +118,11 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
     const kor = lohn ? null : korrekturAus(z, { tag: e.tag || null, am: berlinZeit(t).datum }); if (kor) e.korrektur = kor
     zeilen.push(e)
   }
+  // les lignes qui vivent dans une autre : la ville les connaît, elle ne les joue pas une deuxième fois
   const aus = echteEreignisse(zeilen, { jahr, heute, nameVon: (id) => MA.get(String(id)) || null, idVon, zusage, ersetzt: (k, t) => (neuW.get(k) || '') > t })
   for (const e of aus) { const dt = berlinZeit(e.t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil) }
-  return { von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }
+  const da = new Set(aus.map((e) => e.id)), mit = [...zeilen.filter((e) => e.id && !da.has(e.id)).map((e) => [e.id, e.t]), ...[...doppelt].filter((z) => z.id).map((z) => [String(z.id), new Date(z.ts).toISOString()])]
+  return { ...(mit.length ? { mit } : {}), von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }
 }
 
 /** L'état d'aujourd'hui : cette personne a-t-elle confirmé cette Schicht ? Le même juge que toute l'app (lib/woche.js) ; null : elle n'y est plus, ou rien n'est lu. */
