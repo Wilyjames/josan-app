@@ -31,7 +31,7 @@ Fini = visible dans la ville ouverte DIRECTEMENT et dans l'app, un appui règle,
 | Chaque ordre du catalogue a sa carte et s'exécute vraiment : table ordre × profil × effet relu ; zéro « das kann ich nicht » pour ce que l'app sait faire | S2, S5 |
 | Compréhension : lecteur entraîné allumé, mesuré sur des phrases jamais vues ; chiffre donné à chaque lot, on continue tant qu'il monte | MA-1, S1, Z0 |
 | Réponses justes, courtes, avec le bouton, contre l'écran du module | A5, Z1 |
-| App du Mitarbeiter et Teamleiter, toutes les langues | MA-3, S5 |
+| App du Mitarbeiter et Teamleiter, en allemand (mot du Chef, 25.12. 08:51 : l’app est en allemand) | MA-3, S5 |
 
 Chacun remplit ici sa ligne : FINI + preuve (sha, essai, image), ou MANQUE + quoi. COORD relit à chaque tour.
 
