@@ -52,7 +52,7 @@ function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i
 /** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
 function ortZusammen(s, orte) {
   const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
-  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) for (let i = 3; i <= o.length - 3; i++) { const re = new RegExp(`(^|[^\\p{L}])${o.slice(0, i)}\\s+${o.slice(i)}(?!\\p{L})`, "iu"); if (re.test(neu)) { neu = neu.replace(re, (_, v) => `${v}${o}`); break; } }
+  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) neu = neu.replace(new RegExp(`(^|[^\\p{L}])(${[...o].join("\\s?")})(?!\\p{L})`, "iu"), (m, v, w) => { const t = w.split(/\s+/u); return t.length > 1 && t.length < 4 && t.every((x) => x.length > 2) ? `${v}${o}` : m; });   // auch in drei Teilen : « bei spiel hausen »
   return neu;
 }
 export function ortKlar(s0, welt) {
@@ -87,6 +87,7 @@ export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true }
   s = s.replace(/(kasten|klein)\s+wagen(?=\s+\d)/giu, (_, a) => `${a[0].toUpperCase()}${a.slice(1).toLowerCase()}wagen`).replace(WAGEN_ZAHL, (m, v, a, l, n) => { if (BRIEF.test(q)) return m; const t = ART.find(([re]) => re.test(a)), z = ZAHL[n.toLowerCase()] || n, name = t ? t[1] : a; const neu = `${v}${name[0].toUpperCase()}${name.slice(1).toLowerCase()} ${z}`; return klein(neu) === klein(m) ? m : neu; });
   if (!/\?\s*$|^(?:wer|wie|was|wann|wo|welche\p{L}*|zeig\p{L}*|hat|haben|ist|war)(?!\p{L})/iu.test(q)) s = s.replace(LETZTER, (m, v, w) => { let iso = berlinTagPlus(heute, -1); const d = (WT.indexOf(klein(w)) + 1) % 7; while (new Date(`${iso}T12:00:00Z`).getUTCDay() !== d) iso = berlinTagPlus(iso, -1); return `${v}am ${de(iso)}`; });
   if (HAT_TAG.test(s)) s = s.replace(/(^|[^\p{L}\d])di(?=\s+(?:fahrt\p{L}*|schichten?|listen?|wohnung|rechnung\p{L}*|karten?|baustelle|leute?|stunden|krankmeldung|aufgabe|nachricht|unterkunft|pension|abrechnung)(?!\p{L}))/giu, "$1die").replace(DO_DA, (m, v) => `${v}da`);
+  s = s.replace(/(^|[^\p{L}])((?:am|den|der|vom)\s+)?(ersten?|zweiten?|[12]\.)\s+weihnachts(?:feier)?tag(?!\p{L})/giu, (_, v, a, n) => `${v}${a || ""}${de(naechst(/^(?:e|1)/iu.test(n) ? 25 : 26, 12, heute))}`);   // Z0 25.12 : « am zweiten Weihnachtstag » wurde der 2. Januar
   s = s.replace(/(^|[^\p{L}])(?:heilige\s+)?drei\s?könige?(?:stag)?(?!\p{L})/giu, (_, v) => `${v}${de(naechst(6, 1, heute))}`);
   if (/(?:^|\s)(?:ln|\p{L}*nachweis\p{L}*|zettel)(?!\p{L})/iu.test(s) && /(?:^|\s)(?:war|waren|hatten|fiel)(?!\p{L})/iu.test(s) && !/\d{1,2}\.\d{1,2}\./u.test(s)) s = s.replace(new RegExp(`(^|\\s)(?:am\\s+)?(${WT.join("|")})(?!\\p{L})`, "iu"), (m, v, w) => { let iso = berlinTagPlus(heute, -1); const d = (WT.indexOf(klein(w)) + 1) % 7; while (new Date(`${iso}T12:00:00Z`).getUTCDay() !== d) iso = berlinTagPlus(iso, -1); return `${v}am ${de(iso)}`; });   // « am Montag brauchen wir keinen Nachweis, das war nur Begehung »
   if (welt) s = ortKlar(s, welt);
