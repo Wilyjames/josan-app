@@ -10,13 +10,13 @@ const L = (x) => (Array.isArray(x) ? x : []);
 const zahl = (n) => Math.round(n).toLocaleString("de-DE");
 
 const klein = (x) => String(x ?? "").trim().toLowerCase();
-/** La distance mesurée passe d'abord ; sans elle (pas de route, ou une simple estimation), les km déjà déclarés par cette personne pour ce chantier. `km` : [[personId, Baustelle, km]]. */
+/** Les km déjà déclarés par cette personne pour ce chantier passent d'abord, puis la matrice : le même ordre que la ville (planspielFassung/direkt/bauer/bew.js). `km` : [[personId, Baustelle, km]]. */
 export function mitErfahrung(entf, km, baustelle) {
   const da = new Map(L(km).filter((z) => klein(z[1]) === klein(baustelle) && Number(z[2]) > 0).map((z) => [String(z[0]), Number(z[2])]));
-  return (id) => { const e = entf(id); return (e && e.km != null && !e.geschaetzt) || !da.has(String(id)) ? e : { km: Math.round(da.get(String(id))), gelernt: true }; };
+  return (id) => (da.has(String(id)) ? { km: Math.round(da.get(String(id))), gelernt: true } : entf(id));
 }
-/** La règle du temps de trajet de la maison (fahrzeit.js, 50 km/h) : une estimation, et la ligne le dit. */
-export const fahrzeitText = (km) => { const m = fahrMinuten(km), h = Math.floor(m / 60), r = m % 60; return `etwa ${[h ? `${h}\u00a0Std.` : "", r || !h ? `${r}\u00a0Min.` : ""].filter(Boolean).join(" ")} Fahrt (geschätzt)`; };
+/** La règle du temps de trajet de la maison (fahrzeit.js, 50 km/h) : une estimation, arrondie à cinq minutes, et la ligne le dit. */
+export const fahrzeitText = (km) => { const m = Math.max(5, Math.round(fahrMinuten(km) / 5) * 5), h = Math.floor(m / 60), r = m % 60; return `etwa ${[h ? `${h}\u00a0Std.` : "", r || !h ? `${r}\u00a0Min.` : ""].filter(Boolean).join(" ")} Fahrt (geschätzt)`; };
 
 /** @returns { gelesen, km, weiteste, einsaetze, ohne, text } — km : aller simple, sur tous les Einsätze du plan. */
 export function anfahrtDesPlans(tage, entf) {
@@ -35,7 +35,7 @@ export function anfahrtDesPlans(tage, entf) {
   if (!je.size) return { gelesen: true, km: null, weiteste: null, einsaetze: 0, ohne: 0, text: "keine eigene Person im Plan" };
   if (!mit) return { gelesen: true, km: null, weiteste: null, einsaetze, ohne: ohneP.length, grund, text: String(grund).replace(/\.$/, "") };
   return { gelesen: true, km, weiteste, einsaetze, ohne: ohneP.length, grund, ...(gelernt ? { gelernt } : {}),
-    text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km, ${fahrzeitText(weiteste)}${gelernt ? ` · ${gelernt} aus früheren Fahrten` : ""}${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
+    text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km, ${fahrzeitText(weiteste)}${gelernt ? ` · ${gelernt} ${gelernt === 1 ? "Strecke" : "Strecken"} aus früheren Fahrten` : ""}${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
 }
 
 /**

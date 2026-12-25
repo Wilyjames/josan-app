@@ -1,7 +1,7 @@
 // ============================================================
 //  ZIEL → PLAN · DIE ANFAHRT LESEN (ZWILLING-SMART-4, 25.12.2026) — une seule lecture pour la page et pour Wily (avant : Wily ne la lisait pas).
-//  Mesuré d'abord : la matrice, par LA lecture du Wochenplan (planenSmart/planung/saetze.js#entfernung). Là où elle n'a pas la route, ou seulement une
-//  estimation : les km que la personne a vraiment déclarés pour ce chantier, dans une Tankanfrage GENEHMIGTE (médiane, kostenWelt.js#kmAusAnfragen).
+//  D'abord les km que la personne a déclarés pour ce chantier, dans une Tankanfrage GENEHMIGTE (médiane, kostenWelt.js#kmAusAnfragen) ; sinon la matrice,
+//  par LA lecture du Wochenplan (planenSmart/planung/saetze.js#entfernung). Le même ordre que la ville.
 //  Les Tankanfragen ne sont lues que pour un profil qui les voit déjà (planspielFassung/direkt/ich.js#ichVon.tank) ; sinon, ou si la lecture tombe : la matrice seule.
 // ============================================================
 import { adresseVon, mitErfahrung } from "./anfahrt.js";
