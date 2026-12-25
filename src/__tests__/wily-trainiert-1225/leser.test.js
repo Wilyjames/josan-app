@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest"; import fs from "fs";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { marken, auftragSatz, tafel } from "../../lib/assistent/trainiert/marken1225.js"; import { worte } from "../../lib/assistent/trainiert/merkmale1225.js";
-const { bleibtGanz, gegenprobe, trainiertLesen, leserSetzen, sagbar } = await import("../../modules/assistent/trainiert1225.js");
+const { bleibtGanz, gegenprobe, trainiertLesen, leserSetzen, sagbar, liestNeu } = await import("../../modules/assistent/trainiert1225.js");
 const W = { personen: ["Dario Beispiel", "Piet Entwurf", "Max Muster"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-25T09:00:00");
 beforeAll(async () => { await leser.laden(); }); beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; leserSetzen(leser); });
 describe("Marken : nur, was gesagt wurde", () => {
@@ -51,4 +51,12 @@ describe("die Gegenprobe", () => {
     const lies = () => "ja", mit = (l) => leserSetzen({ ...leser, trainiert: () => l }); mit([{ id: "plan-a4", art: "auftrag", sicher: 0.95, satz: "Fülle die offenen Posten" }]); expect(trainiertLesen("mach nei", { drole: "chefin", jetzt, woerter: W, lies })).toBeNull(); expect(trainiertLesen("posten auffüllen", { drole: "chefin", jetzt, woerter: W, lies })).toEqual({ satz: "Fülle die offenen Posten" });
     mit([{ id: "ma-f19", art: "frage", sicher: 0.95, satz: "Wann ist mein nächster freier Tag?", verliert: true }]); expect(trainiertLesen("silvester frei?", { drole: null, jetzt, woerter: W, lies })).toEqual({ auswahl: ["Wann ist mein nächster freier Tag?"] });
   });
+});
+describe("eine neue Bitte unter einer offenen Karte", () => {
+  it("füllt sie nicht und verneint sie nicht ; ein nackter Wert schon", () => {
+    expect(liestNeu("bin fertig für heute", { offen: "ma_vorschuss" })).toBe(true); expect(liestNeu("ich fahre morgen nicht mit", { offen: "ma_vorschuss" })).toBe(true); expect(liestNeu("ich fahre morgen nicht mit", { offen: "ma_fahrt_nein" })).toBe(false);
+    for (const s of ["200 Euro", "am Montag", "nein, lieber am Dienstag", "weil ich krank bin", "⇢g:ma_ist heute sieben bis drei"]) expect(liestNeu(s, { offen: "ma_vorschuss" }), s).toBe(false);
+    K["josan:wily_trainiert_1225"] = "aus"; expect(liestNeu("bin fertig für heute", { offen: "ma_vorschuss" })).toBe(false);
+  });
+  it("die Nummer der Karte steht nie am Schirm, auch wenn der saubere Satz fehlt", () => { expect(sagbar("⇢g:kg_fordern rückzahlung piet anfordern")).toBe("rückzahlung piet anfordern"); });
 });

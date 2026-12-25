@@ -83,6 +83,11 @@ export function bleibtGanz(q, teile, { drole = null, woerter = null } = {}) {
   if (!drole || !trainiertAn() || !leser || typeof leser.klassen !== "function") return false; const k = (s) => leser.klassen(s, { drole, woerter })[0] || { id: "nix", sicher: 0 };
   try { const g = k(q); return g.sicher >= 0.75 && /-f\d+$/u.test(g.id) && !teile.every((s) => { const t = k(s); return t.sicher >= Math.min(0.8, g.sicher) && t.id !== "nix"; }); } catch { return false; }
 }
+/** Eine neue Bitte, während eine Karte offen ist (« bin fertig für heute » unter der Karte Vorschuss) ? Nur sicher gelesen, mindestens drei Wörter, und nicht dieselbe Karte. */
+export function liestNeu(q, { drole = null, woerter = null, offen = null } = {}) {
+  const t = String(q || "").trim(); if (!trainiertAn() || !leser || typeof leser.klassen !== "function" || t.startsWith("⇢") || t.split(/\s+/u).length < 3 || /^(?:ja|nein|nee|nö|doch|sondern|und|oder|auch|lieber|besser|statt|weil|am|um|ab|bis|für|vom|von)(?![\p{L}])/iu.test(t)) return false;
+  try { const [a, b] = leser.klassen(t, { drole, woerter }); return !!a && a.id !== "nix" && a.sicher >= 0.7 && a.sicher - (b ? b.sicher : 0) >= 0.4 && !(offen && (leser.gleich(a.id, `g:${offen}`) || leser.gleich(a.id, offen))); } catch { return false; }
+}
 /** Wily hat den Satz schon geputzt (Mundart, « nein, Mittwoch ») : gelesen wird der geputzte, solange es derselbe Satz ist ; hat eine Regel ihn umgeschrieben, der gesagte. */
 export function geputztLesen(neu, roh) { const a = inhalt(schriftdeutsch(roh, new Date())), b = new Set(inhalt(neu)); return !roh || (a.length && a.filter((w) => b.has(w)).length / a.length >= 0.6) ? neu : roh; }
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
