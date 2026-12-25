@@ -3,6 +3,7 @@
 //   · ville → Josan : le cas ouvert quand la personne a touché « Frage an Josan » (josan-frage porte `fall`) ;
 //   · Josan → ville : ce que la ville doit ouvrir. anschluss.js l'envoie quand la page est là.
 // ============================================================
+import { dossierAn, dossierRein, DOSSIER_FRIST_MS } from "./dossierPost.js"
 export const FALL_FRIST_MS = 10 * 60000, ZIEL_FRIST_MS = 90000, ZIEL_ART = 'josan-ziel', ZIEL_DA = 'josan-ziel-da'
 const T = (x, n) => (typeof x === 'string' && x.trim() && x.length <= n ? x.trim() : null)
 let fall = null, ziel = null
@@ -18,6 +19,7 @@ export function fallZeigen(jetzt = Date.now()) { const f = fallNehmen(jetzt); if
 /** Ce que la ville sait ouvrir : { fall, zeig? } | { ausfall: { wie, name } } | { haus, raum? } | { modus: 'simulation' } (le bouton « Simulation » de « Start », 24.12. ; une page plus ancienne l'accuse et reste sur « Jetzt »). Autre chose : null. */
 export function zielRein(z) {
   if (!z || typeof z !== 'object') return null
+  if (z.dossier) { const d = dossierAn() ? dossierRein(z.dossier) : null; return d ? { dossier: d } : null }   // le même dossier que Smart et Wily (dossierPost.js)
   const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id, ...(z.zeig === true ? { zeig: true } : {}) }   // zeig (stadtSprechen, T1) : la ville montre aussi la chaîne de ce qui en dépend
   if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
   if (z.modus === 'simulation') return { modus: 'simulation' }
@@ -25,7 +27,10 @@ export function zielRein(z) {
   return typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null
 }
 export function zielLegen(z, jetzt = Date.now()) { const r = zielRein(z); ziel = r ? { z: r, seit: jetzt } : null; return !!r }
-export function zielSehen(jetzt = Date.now()) { if (ziel && jetzt - ziel.seit > ZIEL_FRIST_MS) ziel = null; return ziel ? ziel.z : null }
+export function zielSehen(jetzt = Date.now()) {
+  if (ziel && ziel.z.dossier) return jetzt - ziel.seit > DOSSIER_FRIST_MS ? { ...ziel.z, spaet: true } : ziel.z   // un dossier ne se perd jamais en silence : trop vieux, la ville le propose au lieu de l'ouvrir
+  if (ziel && jetzt - ziel.seit > ZIEL_FRIST_MS) ziel = null; return ziel ? ziel.z : null
+}
 export function zielErledigt() { ziel = null }
 
 // « MACH DAS » DANS LA VILLE (T1, 24.12.2026, clé josan:loesung_knopf_1224) : Wily y a proposé un ordre (« Ja, … ») ; le oui tapé dans sa fenêtre pose tout de suite la carte

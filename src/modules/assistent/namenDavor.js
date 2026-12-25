@@ -25,9 +25,16 @@ export function namenDerWelt(welt, drole) {
 const WELCHE = { person: "Welche Person", baustelle: "Welche Baustelle", kunde: "Welchen Kunden", fahrzeug: "Welches Fahrzeug", haus: "Welche Unterkunft" };
 /** Eine Antwort zum Antippen : wer oder was ist gemeint ? Nichts wird gewählt. */
 const frageNach = (kopf, zeilen) => ({ e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf, zeilen } } });
+/** Zwei Lesarten eines gesprochenen Satzes : eine Frage, zwei Knöpfe, sonst nichts auf dem Schirm. Die Wörter groß, die auf dem Knopf sonst falsch aussähen. */
+const GROSS = /(?<![\p{L}])(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|woche|monat|baustellen?|schicht(?:en)?|nachtschicht|frühschicht|plan|wochenplan|fahrzeuge?|bus|einsatz|urlaub|stunden|überstunden|rechnung(?:en)?|umsatz|kosten|aufgaben?|anträge|urlaubsanträge|berichte|tagesberichte|leistungsnachweise|leute|mitarbeiter|team|unterkunft|unterkünfte|führerschein|tüv|lohn|geld|feierabend|treffpunkt|nachrichten|material|lager|konflikte|probleme|pause|hotel|uhr|euro)(?![\p{L}])/gu;
+const schoen = (t) => { const s = txt(t).replace(GROSS, (w) => (w === "tüv" ? "TÜV" : w[0].toUpperCase() + w.slice(1))); return /^(wer|wo|was|wie|wann|welche|hat|ist|habe|sind|mit|gibt)/i.test(s) && !/[?.!]$/.test(s) ? `${s}?` : s; };
+const lesarten = (l, gehoert) => { const kopf = "Ich bin nicht sicher. Meinst du …?", v = l.map((n, i) => ({ art: "frage", text: i && gehoert ? `Nein, wie gehört: „${n}“` : n, ersetzen: n }));
+  return { ...frageNach(kopf, v), f: { sprache: "de", art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "meinst_du", werte: null, text: kopf, kopf: true }], vorschlaege: v } }; };
 export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
   //  Gesprochen, und zwei Namen des Hauses klingen gleich (« Meier », « Mayer ») : das Ohr kann sie nicht trennen (lib/stimme/hausSprache.js).
   if (gleich && Array.isArray(gleich.namen) && gleich.namen.length > 1 && txt(q).includes(gleich.von)) return frageNach(`„${gleich.von}“: Wen oder was meinst du?`, gleich.namen.map((n) => ({ text: n, ersetzen: txt(q).replace(gleich.von, () => n) })));
+  //  Der Satz ist nur wahrscheinlich (josan:stimme_akzent_1225, lib/stimme/hausSatz.js) : beide Lesarten zum Antippen, nichts wird gewählt.
+  if (gleich && Array.isArray(gleich.meinst) && gleich.meinst.length === 2) return lesarten(gleich.meinst.map(schoen), gleich.gehoert);
   if (!namenAn() || !txt(q) || !(kontext && kontext.drole)) return null;   // l'app du Mitarbeiter ne lit aucun nom : toujours la personne de la session
   let r; try { r = namenRichten(q, namenDerWelt(welt, kontext.drole)); } catch { return null; }
   const m = r.mehrere;

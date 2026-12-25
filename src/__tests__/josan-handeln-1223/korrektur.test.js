@@ -20,6 +20,10 @@ describe("la correction d'un ordre qui attend son « Ja »", () => {
     ["Weise der Verwaltung eine Aufgabe zu: Schlüssel prüfen, bis Montag", "nein, bis Dienstag", "Weise der Verwaltung eine Aufgabe zu: Schlüssel prüfen, bis Dienstag"],
     ["Aufgabe an Max Muster bis Freitag: Lager", "nein, Montag", "Aufgabe an Max Muster bis Montag: Lager"],
   ])("%s · %s", (alt, q, soll) => { expect(k(alt, q)).toBe(soll); });
+  it("un blessé, la fin du travail ou une phrase sur Wily n'est jamais le motif d'une carte ; une vraie raison le reste", () => {
+    const T = "Ich möchte die Schicht am Montag mit Timo Beispiel tauschen", W = "Warum möchtest du tauschen? …"; for (const q of ["hab strom schlag gekriegt", "Kollege ist gestürzt", "du verstehst mich nicht", "feierabend"]) expect(k(T, q, W)).toBe(null);
+    for (const q of ["hatte gestern einen Unfall", "mein Kind ist krank"]) expect(k(T, q, W)).toContain(`, weil ${q}`); expect(k("Melde eine Abweichung in Hanau", "Kollege ist gestürzt", "Was ist passiert? …")).toBe("Melde eine Abweichung in Hanau: Kollege ist gestürzt");
+  });
   it("la réponse à la question de la carte complète l'ordre", () => {
     expect(k("Ich brauche einen Vorschuss", "200 Euro", "Wie viel brauchst du? Zum Beispiel …")).toBe("Ich brauche einen Vorschuss 200 Euro"); expect(k("Ich möchte die Schicht am Montag tauschen", "Timo Beispiel", "Mit wem möchtest du tauschen? …")).toBe("Ich möchte die Schicht am Montag tauschen mit Timo Beispiel");
     expect(k("Ich möchte die Schicht am Montag mit Timo Beispiel tauschen", "ich habe einen Arzttermin", "Warum möchtest du tauschen? …")).toBe("Ich möchte die Schicht am Montag mit Timo Beispiel tauschen, weil ich habe einen Arzttermin"); expect(k("Melde eine Abweichung in Hanau", "Die Absperrung fehlt", "Was ist passiert? …")).toBe("Melde eine Abweichung in Hanau: Die Absperrung fehlt");

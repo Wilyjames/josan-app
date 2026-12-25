@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const an = vi.hoisted(() => ({ wert: true }));
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => an.wert }));
 const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); const { emptyBlock } = await import("../../lib/woche.js");
+// Dieses Haus prüft die erste Schicht allein. Seit Zug 44 lädt ein Import auch voll1224/ma.js, dessen Karten davor lesen ; sie haben ihre eigenen Prüfungen (ma-stimme-1224).
+(await import("../../modules/assistent/voll1224/vorrang.js")).vorrangSetzen(null, null, null, null);
 
 const JETZT = new Date("2026-12-24T05:00:00Z"), ICH = { person: { name: "Linus Probe", maId: "m1" }, drole: null };   // Donnerstag
 const zelle = (name, id) => ({ gemeldet: name, maId: id, funktion: "150 SA", abgerechnet: "", abMaId: "" });
@@ -41,13 +43,13 @@ const SAGT = {
 // Ce que Josan sait déjà : la phrase passe sans être touchée.
 const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
   "Wo schlafe ich heute?", "Welche Papiere fehlen mir?", "Was fehlt für meine Schicht?", "Wann ist meine nächste Schicht?", "Urlaub beantragen", "Was kommt diese Woche?", "Muss ich am 25.12. arbeiten?", "wer holt mich ab", "um wie viel uhr ist abfahrt",
-  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "Wie viele Überstunden habe ich?", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Wann habe ich wieder frei?",
+  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Wann habe ich wieder frei?",
   "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
   "Mit wem arbeite ich heute?", "Wen kann ich anrufen?", "Wann kommt mein Geld?", "Muss ich am Wochenende arbeiten?", "Muss ich morgen arbeiten?"];
 
 describe("Wily dans l'app du Mitarbeiter", () => {
   for (const [soll, liste] of Object.entries(SAGT)) it(soll, () => { expect(liste.map((q) => [q, kopf(q)])).toEqual(liste.map((q) => [q, soll])); });
-  it("ce que Wily sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); });
+  it("ce que Wily sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); expect(u("wie viel überstunden hab ich").satz).toBe("Wie viele Überstunden habe ich?"); });
   it("le bouton ouvre SA Schicht du jour ; sans Schicht, le chemin par Team", () => {
     expect(u("Wir stehen im Stau").f.gesten[0]).toMatchObject({ text: "Schicht öffnen", ziel: { tab: "plan", weekTag: "21.12-27.12.26", tag: 3 } }); expect(ganz("Wir stehen im Stau")).toContain("Öffne deine Schicht");
     expect(tasten("Wir stehen im Stau", { welt: {} })).toEqual(["Team öffnen"]); expect(ganz("Ich komme morgen eine Stunde später")).toContain("Geh auf Team"); expect(tasten("Ich muss tanken")).toEqual(["Tank öffnen"]);
@@ -63,9 +65,9 @@ describe("Wily dans l'app du Mitarbeiter", () => {
   });
   it("Z0 : un blessé passe avant tout ordre, un Beinahe-Unfall n'est pas « nichts offen »", () => {
     const o = { person: { name: "Linus Probe", maId: "m1" }, drole: null }, w = (q) => unterwegs(q, { welt: WELT, kontext: o, faden: [], jetzt: JETZT, ordre: () => true, kennt: () => true }), t = (q) => { const r = w(q); return r && r.f ? r.f.saetze.map((s) => s.text).join(" ") : ""; };
-    for (const q of ["kollege gefallen hier, bein tut weh, sag schnell chef", "Ein Kollege ist hingefallen und blutet", "Jemand ist zusammengebrochen", "Sein Arm ist gebrochen, sag dem Chef Bescheid"]) expect(t(q), q).toContain("sofort 112 anrufen"); expect(JSON.stringify(w("kollege gefallen, bein tut weh").f)).toContain("Unfall melden");
+    for (const q of ["kollege gefallen hier, bein tut weh, sag schnell chef", "Ein Kollege ist hingefallen und blutet", "Jemand ist zusammengebrochen", "Der Kollege ist verletzt", "ein Mann ist schwer verletzt", "Sein Arm ist gebrochen, sag dem Chef Bescheid"]) expect(t(q), q).toContain("sofort 112 anrufen"); expect(JSON.stringify(w("kollege gefallen, bein tut weh").f)).toContain("Unfall melden");
     for (const q of ["zug hat gefahren, kein warnung gekommen, schreib das auf", "Der Zug kam ohne Vorwarnung", "Fast ein Unfall eben am Gleis"]) { expect(t(q), q).toContain("Geht sofort aus dem Gleis"); expect(t(q), q).toContain("Eingetragen ist noch nichts."); }
-    for (const q of ["Mir gefällt der Plan", "Die Schicht ist mir ausgefallen", "Kannst du mir einen Gefallen tun", "Ich bin krank, Rücken tut weh", "Mein Zug hat Verspätung", "Ohne Warnweste komme ich nicht", "Der Preis ist gefallen"]) expect(t(q), q).not.toMatch(/112/u);
+    for (const q of ["Mir gefällt der Plan", "Die Schicht ist mir ausgefallen", "Kannst du mir einen Gefallen tun", "Ich bin krank, Rücken tut weh", "Mein Zug hat Verspätung", "Ohne Warnweste komme ich nicht", "Der Preis ist gefallen", "Niemand ist verletzt", "Er hat die Ruhezeit verletzt"]) expect(t(q), q).not.toMatch(/112/u);
   });
   it("clé AUS, ou compte sans nom : l'écran d'hier", () => { expect(u("Bin fertig", { k: { drole: null } })).toBeNull(); an.wert = false; expect(u("Bin fertig")).toBeNull(); });
 });
