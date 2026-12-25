@@ -33,6 +33,8 @@ async function karte(extra) {
 }
 // 382e91921ca (A4, 24.12) : un cadre autour des deux boutons garde « An Lexoffice senden » visible ; textes et montants de la feuille inchangés. Le cadre se retire, le reste est comparé à l'octet.
 const ohneFuss = (html) => html.replace(/<div class="glv-fuss" data-anker="kraftstoff\.lexoffice-vorschau-fuss">([\s\S]*?)<\/div>/, "$1");
+// ea223d146b1 (24.12) : le champ Lieferant dit « Name der Person » et pourquoi (Lexoffice range le virement tout seul) ; textes nommés, remis à ceux de la base
+const ohneNamePerson = (html) => html.replace("Name der Person in Lexoffice", "Lieferant (Tankstelle) in Lexoffice").replace('<span class="glv-klein">So ordnet Lexoffice die Überweisung an diese Person automatisch zu.</span>', "");
 const vorher = (html) => [...html.matchAll(/vorher: ([^<]*)</g)].map((m) => m[1]);
 const stundenWert = (j) => JSON.parse(j).zahlen.find((z) => z.key === "stunden").wert;
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/ /g, " ").replace(/\s+/g, " ");
@@ -58,7 +60,7 @@ describe("hotfix:zahlen_1215 ① AUS = la base 2de138471b (reprise/k8c-1215, san
   for (const w of AUS) {
     it(`clé ${JSON.stringify(w)} → chaque scène = son md5 de la base`, async () => {
       await karte(w === undefined ? {} : { [SCHALTER]: w });
-      const a = await S.alle(); a.lage_seite = ohneLageKlar(ohneKetteCss(a.lage_seite), LAGE_KLAR.paare); for (const n of Object.keys(S.FAELLE)) a[`blatt_${n}`] = ohneFuss(a[`blatt_${n}`]);   // la règle CSS et LAGE KLAR du 23.12, nommées
+      const a = await S.alle(); a.lage_seite = ohneLageKlar(ohneKetteCss(a.lage_seite), LAGE_KLAR.paare); for (const n of Object.keys(S.FAELLE)) a[`blatt_${n}`] = ohneNamePerson(ohneFuss(a[`blatt_${n}`]));   // la règle CSS et LAGE KLAR du 23.12, nommées
       for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(v), laenge: v.length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
     }, 120000);
   }
