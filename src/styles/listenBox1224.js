@@ -19,7 +19,7 @@ const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-li
 export const LISTEN_TELEFON = [".v2t-karten", ".v2l-gruppe", ".v2l-offen", ".v2w", ".zls-aus", '[data-anker="mein-zwilling.signale"] ul'];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). La dernière ligne s'efface dans la couleur de la carte, la même règle partout ;
  *  lib/boxMehr.js pose « data-lb-mehr » tant qu'il reste des lignes, et l'enlève au bout. */
-export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN, ...LISTEN_TELEFON];
+export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".taa-zeilen", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN, ...LISTEN_TELEFON];
 const SCHATTEN = 'content:"";display:block;position:sticky;bottom:var(--lb-unten,0px);left:0;z-index:3;flex:none;grid-column:1/-1;width:100%;height:0;margin:0;padding:0;border:0;pointer-events:none;box-shadow:0 0 .5rem .375rem var(--lb-schatten)';
 /* « Fahrten je Fahrzeug » : chaque véhicule garde sa propre boîte. Une boîte de plus autour ne montrait qu'un véhicule à la fois, et défilait dans une autre qui défile. */
 export const LISTEN_BOX_1224_CSS = `
@@ -74,6 +74,11 @@ ${BLATT_FUSS_1224_CSS}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}}
 /* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */
 @media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}
+/* 25.12. (Chef : « trop d'écrans masqués ») : « Alle Aufgaben » enfermait TOUTES les Abteilungen dans une boîte ; au téléphone on n'y voyait qu'une tâche sur 23. Les groupes sont entiers, comme le 17.12. ;
+   seule une Abteilung de plus de huit tâches défile dans sa propre boîte */
+.shell .content .taa-gruppen.kf-liste{max-height:none;overflow-y:visible}
+@media screen and (max-width:620px){.shell .content .taa-zeilen:has(>:nth-child(9)){${BOX}}
+ .shell .content .taa-zeilen:has(>:nth-child(9))>*{flex-shrink:0}}
 /* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
    Au téléphone seulement ; au bureau, la page du 22.12. */
 @media screen and (max-width:620px){.shell .content [data-anker="kraftstoff.belege-phase"] .kf-liste.ganz${LANG}{${BOX}}}

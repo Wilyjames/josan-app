@@ -49,7 +49,7 @@ const SORT_LABEL = {
 };
 
 export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r) => r, zaehler = null }) {
-  const setz = (p) => setF({ ...f, ...p }); const [filterAuf, setFilterAuf] = useState(false);
+  const setz = (p) => setF({ ...f, ...p }); const [filterAuf, setFilterAuf] = useState(true);
   return (
     <div className="koo-wrap no-print" data-tel-filter="" data-zu={filterAuf ? undefined : ""} data-testid="bericht-filter"><FilterKnopf auf={filterAuf} setAuf={setFilterAuf} gesetzt={[f.status, f.abteilung].filter(Boolean).length} anker="koordination.berichte-filter" />
       {/* Le COMPTE d'abord : « 3 neu · 2 in Bearbeitung » dit en un coup d'œil
