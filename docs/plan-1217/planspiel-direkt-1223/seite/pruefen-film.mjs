@@ -9,7 +9,8 @@ schicht(1, DI, '22:00', MI, '06:00', 1); schicht(1, DO, '22:00', FR, '06:00', 1)
 const kern = { heute: MI, jetzt: M(MI, '12:00'), wk: 'w', p: [0, 1, 2, 3, 4, 5], f: [10, 11, 12], km: [['p000', 0, 60], ['p001', 1, 30], ['p003', 0, 60], ['p003', 1, 30]], welt: { engagements: E,
   personal: { ressourcen: [0, 1, 2, 3, 4, 5].map(i => ({ id: 'p00' + i, eigenschaften: { sperren: i === 4 ? [{ von: M(MI, '00:00'), bis: M(DO, '00:00') }] : [] } })), zuteilungen: Z },
   fahrzeug: { fahrzeuge: ['A', 'B', 'C'].map((n, i) => ({ id: 'f0' + i, eigenschaften: { kennzeichen: 'XX ' + n, status: i === 1 ? 'werkstatt' : 'verfuegbar' } })), belegt: [{ ressourceId: 'f00', personId: 'p000', rolle: 'zuordnung', segment: { von: 0, bis: 9e12 } }] },
-  betten: { unterkuenfte: [{ name: 'Haus', baustelle: 'Süd', entfernungKm: 3, belegungen: [{ maId: 'p002', von: DI, bis: '' }] }] } } };
+  betten: { unterkuenfte: [{ id: 'h', betten: ['Bett 1', 'Bett 2'], name: 'Haus', baustelle: 'Süd', entfernungKm: 3, belegungen: [{ maId: 'p002', von: DI, bis: '', bett: 'Bett 1' }] }] },
+  material: { artikel: [{ id: 'g', name: 'Gitter', jeBaustelle: { Nord: 8 }, rueckkehr: [{ ab: M(SA, '00:00'), von: 'Nord' }] }], reservierungen: [{ artikelId: 'g', menge: 4, baustelle: 'Süd', segment: { von: M(DO, '00:00'), bis: M(FR, '00:00') } }] } } };
 const ein = { kern, naechste: null, kmh: 60, puffer: 15, stadt: { ma: ['Anna', 'Ben', 'Cem', 'Dana', 'Emil', 'Fee'].map(n => ({ n })), bs: ['Nord', 'Süd', 'Ost'].map(n => ({ n })), fz: [{ i: 10, k: 0 }, { i: 11, k: 1 }, { i: 12, k: 2 }] },
   fakten: { fahrten: [{ b: 0, beginn: M(MO, '07:00'), ab: M(MO, '05:30'), fz: null, fahrer: 0, mit: [4] }], ist: [{ p: 0, b: 0, von: M(DI, '07:10'), bis: M(DI, '15:30'), pausen: [[M(DI, '12:00'), M(DI, '12:30')]] }] } };
 /* Die Wahrheit, von Hand: je Sache Tag, ab wann, was. Nichts davon kommt aus film-pisten.js. */
@@ -26,6 +27,9 @@ const nacht = 'schlaeft', W = {
   'ma.5': [[MO, '00:00', nacht], ...[MO, DI, MI, DO, FR].flatMap(t => [[t, '06:00', 'frei', 'ma.5'], [t, '23:00', nacht, 'ma.5']]), [SA, '06:00', 'unbekannt', 'ma.5'] /* keine Entfernung nach Ost */, [SA, '09:00', 'arbeitet', 'bs.2'], [SA, '12:00', 'unbekannt', 'bs.2'], [SA, '23:00', nacht, 'ma.5'], [SO, '06:00', 'frei', 'ma.5'], [SO, '23:00', nacht]],
   'fz.0': [[MO, '00:00', 'steht', 'ma.0'], [MO, '05:30', 'faehrt', 'ma.0>bs.0'], [MO, '06:30', 'steht', 'bs.0'], [MO, '15:00', 'faehrt', 'bs.0>ma.0'], [MO, '16:00', 'steht', 'ma.0'], [DI, '05:55', 'faehrt', 'ma.0>bs.0'], [DI, '06:55', 'steht', 'bs.0'], [DI, '15:30', 'faehrt', 'bs.0>ma.0'], [DI, '16:30', 'steht', 'ma.0'], ...[MI, DO, FR].flatMap(t => [[t, '05:45', 'faehrt', 'ma.0>bs.0'], [t, '06:45', 'steht', 'bs.0'], [t, '15:00', 'faehrt', 'bs.0>ma.0'], [t, '16:00', 'steht', 'ma.0']])],
   'fz.1': [[MO, '00:00', 'werkstatt', 'fz.1']], 'fz.2': [[MO, '00:00', 'steht', 'fz.2']],
+  'fg:2026-12-28:0:0': [[MO, '00:00', 'frei'], [MO, '05:30', 'faehrt', 'ma.0>bs.0'], [MO, '06:30', 'frei'], [MO, '15:00', 'faehrt', 'bs.0>ma.0'], [MO, '16:00', 'frei']],
+  'lit:h:0': [[MO, '00:00', 'frei'], [DI, '12:00', 'steht'], [DI, '23:00', nacht], ...[MI, DO, FR, SA, SO].flatMap(t => [[t, '06:00', 'steht'], [t, '23:00', nacht]])], 'lit:h:1': [[MO, '00:00', 'frei']],
+  'mat:g:0': [[MO, '00:00', 'unbekannt'], [MI, '12:00', 'steht', 'bs.0'], [SA, '00:00', 'frei', 'prof.material']], 'mat:g:1': [[MO, '00:00', 'frei', 'prof.material'], [DO, '00:00', 'steht', 'bs.1'], [FR, '00:00', 'frei', 'prof.material']],
   'bs.2': [[MO, '00:00', 'frei'], [SA, '09:00', 'arbeitet'], [SA, '12:00', 'frei'], [SO, '09:00', 'unbekannt'], [SO, '12:00', 'frei']],
 };
 const pisten = P.bauen(ein), je = new Map(pisten.map(p => [p.id, p])), wahr = (id, t) => W[id].filter(x => M(x[0], x[1]) <= t).at(-1), ortT = s => s.ort || s.weg.von + '>' + s.weg.nach;
