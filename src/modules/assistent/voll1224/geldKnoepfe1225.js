@@ -57,7 +57,7 @@ const FUELL = /^(?:die|der|das|den|dem|von|vom|für|auf|in|zu|zur|kosten|positio
 function welche(kopf, l, name, o, bsp, betrag = null) {
   const worte = klein(kopf).split(/[^\p{L}\d]+/u).filter((w) => w.length > 2 && !FUELL.test(w) && !/^\d+$/u.test(w)), p = l.map((x) => ({ x, n: worte.filter((w) => klein(name(x)).includes(w)).length })), max = Math.max(0, ...p.map((x) => x.n)), wann = zeitDit(kopf, o.jetzt);
   const r = (max ? p.filter((x) => x.n === max).map((x) => x.x) : betrag != null ? l : []).filter((x) => (betrag == null || Number(x.betrag) === betrag) && (!wann || wann.falsch || (txt(x.datum).slice(0, 10) >= wann.ab && txt(x.datum).slice(0, 10) <= wann.bis))), zeile = (x) => [name(x), euro(x.betrag), txt(x.datum) ? anzeigeTag(txt(x.datum).slice(0, 10)) : "", txt(x.zielBaustelle || x.baustelle)].filter(Boolean).join(", ");
-  if (!r.length) return { halt: `Welche Kosten? ${bsp}`, zeilen: l.slice(0, 5).map((x, i) => [`${i + 1}`, zeile(x)]) }; const w = eins(r, kopf, zeile, `Mehrere passen. Nenn bitte den Betrag oder den Tag. ${bsp}`); return w.halt ? w : { x: w.x, zeile: zeile(w.x) };
+  if (!r.length) return { halt: `Welche Kosten? ${bsp}`, zeilen: l.length ? [["Zur Auswahl", [...new Set(l.map((x) => txt(name(x)).replace(/\s*[[(·].*$/u, "").replace(/\s+·\s+/gu, " ")).filter((n) => n.length > 2))].slice(0, 6).join(" · ")]] : [["Kosten", "keine eingetragen"]] }; const w = eins(r, kopf, zeile, `Mehrere passen. Nenn bitte den Betrag oder den Tag. ${bsp}`); return w.halt ? w : { x: w.x, zeile: zeile(w.x) };
 }
 async function kostenEineLesen(o) {
   const st = await (o.lesen.kosten ? o.lesen.kosten() : kosten()), data = o.welt && o.welt.data; if (!st || !data || !Array.isArray(data.weeks)) return { halt: KOSTEN_NICHT };

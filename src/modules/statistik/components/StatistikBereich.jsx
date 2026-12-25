@@ -1225,10 +1225,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
       return { saetze, p: buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey }) };
   }
 
-  // Z2 25.12 : Wily hat eine Datei bestellt. Sie entsteht mit dem Knopf dieses Schirms, sobald die Zahlen eineinhalb Sekunden ruhig stehen.
-  useEffect(() => { if (!exportSteht()) return undefined; const t = setTimeout(() => { const f = { pdf, excel, csv, datev: datevBuchungen }[exportNehmen()]; if (f) f(); }, 1500); return () => clearTimeout(t); });
-
-  const analyse = (r) => {
+  useEffect(() => { if (!exportSteht()) return undefined; const t = setTimeout(() => { const f = { pdf, excel, csv, datev: datevBuchungen }[exportNehmen()]; if (f) f(); }, 1500); return () => clearTimeout(t); });   /* Z2 25.12 : Wily hat eine Datei bestellt ; sie entsteht mit dem Knopf dieses Schirms, sobald die Zahlen ruhig stehen */ const analyse = (r) => {
     try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
     goto && goto("defizit");
   };

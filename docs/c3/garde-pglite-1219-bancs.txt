@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1338, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1345, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -619,6 +619,7 @@ src/__tests__/a56-1219/vertretung-bis-pglite.test.js
 src/__tests__/alle-tueren-1225/frist-erinnern-pglite.test.js
 src/__tests__/alle-tueren-1225/hinweis-deckel-pglite.test.js
 src/__tests__/alle-tueren-1225/nur-neues-pglite.test.js
+src/__tests__/alle-tueren-1225/nur-vorschlag-haelt-pglite.test.js
 src/__tests__/alle-tueren-1225/vorwarnung-takt-pglite.test.js
 src/__tests__/app-audit-ln/ln-ma-eingang-glocke-intern-pglite.test.js
 src/__tests__/app-audit-ln/ln-ma-eingang-glocke-pglite.test.js
@@ -720,6 +721,7 @@ src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js
 src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
 src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js
 src/__tests__/c2-blockaden-1223/tempo-pglite.test.js
+src/__tests__/c2-blockaden-1223/ueberholt-pglite.test.js
 src/__tests__/c2-blockaden-1223/zuordnung-pglite.test.js
 src/__tests__/c2-conf2-version-1223/conf2-version-schnell-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
@@ -1224,6 +1226,11 @@ src/__tests__/parcours-092-1111/bankwelt-wochen-sommerzeit.test.js
 src/__tests__/perf-0311/dokumente-schreiben-perf-pglite.test.js
 src/__tests__/perf-0311/kv-zeilen-form-perf-pglite.test.js
 src/__tests__/perf-0311/perf-lese-form-cache-pglite.test.js
+src/__tests__/planung-nur-einsatzleitung-1225/abwesend-mit-ja-pglite.test.js
+src/__tests__/planung-nur-einsatzleitung-1225/angekuendigt-pglite.test.js
+src/__tests__/planung-nur-einsatzleitung-1225/auto-gewollt-pglite.test.js
+src/__tests__/planung-nur-einsatzleitung-1225/ja-beim-fach-pglite.test.js
+src/__tests__/planung-nur-einsatzleitung-1225/pglite.test.js
 src/__tests__/preuves-1111/p024-material-blatt-escape.test.js
 src/__tests__/preuves-1111/p024-material-schicht-bilanz.test.js
 src/__tests__/preuves-1111/p024-material-zwei-fenster.test.js
