@@ -3,13 +3,13 @@
 //  « enno raus morgen » n'a ni « ? » ni mot de question : c'est un ordre. Chaque règle le redit dans la forme que Wily lit déjà ; la carte, les droits et le « Ja » restent les siens.
 //  Rien n'est ajouté : un jour, un montant ou un nom qui manque reste manquant, et la carte le demande.
 // ============================================================
-import { pseudonymisieren, zuruecksetzen } from "../ki/pseudonym.js";
+import { pseudonymisieren, zuruecksetzen } from "../ki/pseudonym.js"; import { isoWeek } from "../dates.js";
 
 const FRAGE = /\?|^(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|wann|warum|wieso|welche\w*|ist|sind|war|hat|haben|kann|darf|soll|muss|gibt|zeig\w*|sag mir|nenn\w*|liste|öffne\w*|such\w*|ich|wir|mein\w*)\b/iu, NEIN = /\b(?:nicht|kein\w*|ohne|noch|schon|bereits|warum|wieso|wann|wer|ob)\b/iu;
 const P = "⟦P\\d+⟧", B = "⟦B\\d+⟧", MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const TAG = `(?:(?:am|ab|für|vom|bis|im)\\s+)?(?:heute|morgen|übermorgen|(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\s?(?:\\d{1,2}\\.?(?:\\d{2,4})?|(?:${MONAT})))`;
 const WOCHE = "(?:(?:für|in|der|die|diese|nächste|kommende)\\s+)*(?:woche|kw\\s?\\d{1,2})", WANN = `(?:${TAG}|${WOCHE})`;
-const AUTO = "(?:(?:bus|kombi|kleinwagen|kastenwagen|transporter|sprinter|caddy|vito)\\s?\\d{0,3}|[a-zäöü]{1,3}-[a-z]{1,2}\\s?\\d{1,4})";
+const AUTO = "(?:(?:bus|kombi|kleinwagen|kastenwagen|transporter|sprinter|caddy|vito)(?:\\s?\\d{1,3}|\\s(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))?|[a-zäöü]{1,3}-[a-z]{1,2}\\s?\\d{1,4})";
 const Rx = (s) => new RegExp(`^${s}$`, "iu"), am = (t) => (/^(?:heute|morgen|übermorgen|am|ab|für|vom|bis|im)\b/iu.test(t) ? t : `am ${t}`), ohneVor = (t) => t.replace(/^(?:am|ab|für|vom|bis|im)\s+/iu, "");
 const ENDE = { januar: 31, februar: 28, märz: 31, april: 30, mai: 31, juni: 30, juli: 31, august: 31, september: 30, oktober: 31, november: 30, dezember: 31 }, MONATE = Object.keys(ENDE);
 /** « bis märz » : le dernier jour du prochain mois de ce nom. */
@@ -19,9 +19,17 @@ const monatsEnde = (m, jetzt) => { const i = MONATE.indexOf(m.toLowerCase()), d 
 const REGELN = [
   // le plan
   [[`(?:schick\\w*|send\\w*)\\s+(?:den\\s+)?(?:dienst|wochen)?plan(?:\\s+(?<t>${WANN}))?(?:\\s+(?:raus|an\\s+alle|allen))?`, `(?:dienst|wochen)?plan\\s+(?:(?<t>${WANN})\\s+)?(?:raus|rausschicken|(?:ver)?schicken|(?:ver)?senden)(?:\\s+an\\s+alle)?(?:\\s+(?<t2>${WANN}))?`], (g) => !g.t ? "Schick den Plan an alle" : `Schick den Plan für ${/morgen|heute|tag|\d/iu.test(g.t || "") && !/kw/iu.test(g.t) ? ohneVor(g.t) : /nächste|kommende/iu.test(g.t || "") ? "nächste Woche" : /kw/iu.test(g.t || "") ? `die ${/kw\s?\d+/iu.exec(g.t)[0].toUpperCase()}` : "diese Woche"}.`],
-  [[`(?<p>${P})\\s+(?:(?<t>${TAG})\\s+)?(?:raus|rausnehmen|raus\\s+aus\\s+(?:dem\\s+)?plan|streichen)(?:\\s+(?<t2>${TAG}))?`], (g) => `Nimm ${g.p} ${g.t ? `${am(g.t)} ` : ""}aus dem Plan.`],
+  [[`(?<p>${P})\\s+(?:(?<t>${TAG})\\s+)?(?:raus|weg|rausnehmen|raus\\s+aus\\s+(?:dem\\s+)?plan|streichen)(?:\\s+(?:von\\s+)?(?<t2>${TAG})(?:s?schicht|\\s+schicht)?)?`], (g) => `Nimm ${g.p} ${g.t ? `${am(g.t)} ` : ""}aus dem Plan.`],
   [[`(?<p>${P})\\s+(?<t>${TAG})\\s+(?:(?:nach|in|auf)\\s+)?(?<b>${B})(?:\\s+(?:ein)?planen|\\s+einteilen)?`, `(?<p>${P})\\s+(?:nach|in|auf|einteilen|einplanen)?\\s*(?<b>${B})\\s+(?<t>${TAG})(?:\\s+(?:ein)?planen|\\s+einteilen)?`], (g) => `Plane ${g.p} ${am(g.t)} in ${g.b}.`],
   [[`(?:schicht\\s+)?(?:(?:in|auf)\\s+)?(?<b>${B})\\s+(?<t>${TAG})\\s+(?:absagen|streichen|fällt\\s+aus)`, `schicht\\s+(?:absagen|streichen)\\s+(?:(?:in|auf)\\s+)?(?<b>${B})\\s+(?<t>${TAG})`, `schicht\\s+(?<t>${TAG})\\s+(?:(?:in|auf)\\s+)?(?<b>${B})\\s+(?:absagen|streichen)`], (g) => `Sag die Schicht in ${g.b} ${am(g.t)} ab.`],
+  [[`(?:(?:den\\s+)?plan\\s+(?:von\\s+)?)?(?:diese[r]?\\s+)?woche\\s+kopier\\w*\\s+(?:für|auf|in)\\s+(?:die\\s+)?nächste(?:\\s+woche)?`, `kopier\\w*\\s+(?:den\\s+)?(?:plan|woche)\\s+(?:für|auf|in)\\s+(?:die\\s+)?nächste(?:\\s+woche)?`], (g, z) => { const d = new Date(z.jetzt), n = new Date(d); n.setDate(n.getDate() + 7); return `Kopiere die KW ${isoWeek(d)} auf die KW ${isoWeek(n)}.`; }],
+  [[`neue\\s+(?<x>nacht)?schicht\\s+(?:(?:in|auf|für)\\s+)?(?<b>${B})\\s+(?<t>${TAG})(?:\\s+(?<n>.+))?`], (g) => `Lege für ${g.b} ${am(g.t)} eine ${g.x ? "Nachtschicht" : "Schicht"} an${g.n ? `, ${g.n}` : ""}`],
+  // écrire
+  [[`frag\\w*\\s+(?<p>${P})\\s+wegen\\s+(?:de[mnrs]\\s+)?(?<x>.+)`], (g) => (/^tank\s?belege?$/iu.test(g.x) ? `Schick ${g.p} eine Nachricht: Bitte reich deinen Tankbeleg ein.` : `Schick ${g.p} eine Nachricht: Bitte melde dich bei mir wegen ${g.x}.`)],
+  [[`(?:schick\\w*|schreib\\w*|mach\\w*)\\s+(?:eine\\s+)?mahnung\\s+(?:an|für)\\s+(?<x>.+)`, `mahnung\\s+(?:an|für)\\s+(?<x>.+?)(?:\\s+schicken)?`], (g) => `Mach eine Mahnung für ${g.x}`],
+  [[`(?:neue\\s+)?aufgabe\\s+(?:für|an)\\s+(?<p>${P})\\s+(?<x>.+)`], (g) => `Lege eine Aufgabe für ${g.p} an: ${g.x[0].toUpperCase()}${g.x.slice(1)}`],
+  // le lit
+  [[`(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?<t>ab\\s+${TAG})\\s+(?:in|im)\\s+(?<x>.+)`, `(?<p>${P})\\s+(?:schläft|schlafen|schlaf|wohnt|pennt|zieht)\\s+(?:in|im)\\s+(?<x>.+?)\\s+(?<t>ab\\s+${TAG})`], (g) => `Buch ein Bett für ${g.p} ${g.t} in ${g.x}`],
   // rappeler
   [["erinner\\w*\\s+(?:alle\\s+)?(?:an\\s+)?(?:die\\s+)?bestätigung(?:en)?", "bestätigung(?:en)?\\s+(?:alle\\s+)?erinnern"], () => "Erinnere alle, die noch nicht bestätigt haben."],
   [["erinner\\w*\\s+(?:alle\\s+)?(?:an\\s+)?(?:die\\s+|den\\s+)?(?:führerscheine?|nachweise?|scheine?|papiere)", "(?:führerscheine?|nachweise?|scheine?|papiere)\\s+(?:alle\\s+)?erinnern"], () => "Erinnere alle, deren Nachweis bald abläuft."],
@@ -35,10 +43,11 @@ const REGELN = [
   [[`(?:alle\\s+)?l[oö]hne?\\s+(?:(?:im|für|vom)\\s+)?(?:(?<m>${MONAT})\\s+)?freigeben(?:\\s+(?<m2>${MONAT}))?`], (g) => (g.m ? `Gib alle Löhne im ${g.m} frei` : null)],
   [[`(?:lohn)?abrechnung(?:en)?\\s+(?:an\\s+)?(?:(?<p>${P})\\s+)?(?:ver)?schicken(?:\\s+(?:an\\s+)?(?:alle[n]?|(?<p2>${P})))?`, `schick\\w*\\s+(?:alle[n]?\\s+)?(?<p>${P})?\\s*(?:lohn)?abrechnung(?:en)?(?:\\s+(?:an\\s+)?alle[n]?)?`, "(?:lohn)?abrechnung(?:en)?\\s+an\\s+alle\\s+(?:ver)?schicken"], (g) => (g.p || g.p2 ? `Schick ${g.p || g.p2} seine Lohnabrechnung.` : "Schick allen ihre Lohnabrechnung")],
   // véhicules et trajets
-  [[`(?<a>${AUTO})\\s+(?:in\\s+(?:die\\s+)?|zur\\s+)werkstatt(?:\\s+(?<t>${TAG}))?`, `werkstatt\\s+(?<a>${AUTO})\\s+(?<t>${TAG})`, `(?<a>${AUTO})\\s+werkstatt\\s+(?<t>${TAG})`], (g) => `Lege einen Werkstatt-Termin für ${g.a} an${g.t ? ` ${am(g.t)}` : ""}`],
+  [[`(?<a>${AUTO})\\s+(?:muss\\s+|soll\\s+)?(?:in\\s+(?:die\\s+)?|zur\\s+)werkstatt(?:\\s+(?<t>${TAG}))?`, `werkstatt\\s+(?<a>${AUTO})\\s+(?<t>${TAG})`, `(?<a>${AUTO})\\s+werkstatt\\s+(?<t>${TAG})`], (g) => `Lege einen Werkstatt-Termin für ${g.a} an${g.t ? ` ${am(g.t)}` : ""}`],
   [[`(?:schlüssel\\s+)?(?<a>${AUTO})\\s+(?:von\\s+)?(?<p>${P})\\s+(?:zurück|wegnehmen|abnehmen)`, `(?<p>${P})\\s+(?<a>${AUTO})\\s+(?:zurück|wegnehmen|abnehmen)`], (g) => `Nimm ${g.a} von ${g.p} zurück.`],
   [[`(?<p>${P})\\s+(?:fährt|mitfahren|fahren)\\s+(?:(?<t>${TAG})\\s+)?(?:mit|bei)\\s+(?<p2>${P})(?:\\s+(?<t2>${TAG}))?`, `(?<p>${P})\\s+(?:zu|ins\\s+auto\\s+von|bei)\\s+(?<p2>${P})\\s+(?:ins\\s+auto\\s+)?(?<t>${TAG})`], (g) => `Setz ${g.p} ${g.t ? `${am(g.t)} ` : ""}in das Auto von ${g.p2}.`],
   [[`abfahrt\\s+(?<t>${TAG})\\s+(?:(?:auf|um)\\s+)?(?<n>\\d{1,2}[:.]\\d{2}|\\d{1,2}(?=\\s+uhr))(?:\\s+uhr)?\\s+(?:nach\\s+)?(?<b>${B})`, `abfahrt\\s+(?:nach\\s+)?(?<b>${B})\\s+(?<t>${TAG})\\s+(?:(?:auf|um)\\s+)?(?<n>\\d{1,2}[:.]\\d{2}|\\d{1,2}(?=\\s+uhr))(?:\\s+uhr)?`], (g) => `Verschiebe die Abfahrt nach ${g.b} ${am(g.t)} auf ${g.n.replace(".", ":")} Uhr.`],
+  [[`(?<p>${P})\\s+(?:fährt|nimmt|bekommt|kriegt)\\s+(?:den\\s+)?(?<a>${AUTO})\\s+(?<t>${TAG})`, `(?<p>${P})\\s+(?:fährt|nimmt|bekommt|kriegt)\\s+(?<t>${TAG})\\s+(?:den\\s+)?(?<a>${AUTO})`], (g) => `Gib ${g.p} ${am(g.t)} den ${g.a}.`],
   // le matériel
   [[`(?<n>\\d{1,3})\\s+(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:für|an)\\s+(?<p>${P})(?:\\s+ausgeben)?`, `(?<p>${P})\\s+(?<n>\\d{1,3})\\s+(?<x>\\p{L}[\\p{L}-]{2,})(?:\\s+(?:aus)?geben)?`], (g) => (/^(?:uhr|stunden?|std|tage?|euro|nächte|liter|km)$/iu.test(g.x) ? null : `Bereite die Ausgabe vor: ${g.n} ${g.x[0].toUpperCase()}${g.x.slice(1)} für ${g.p}`)],
   [[`rückgabe\\s+(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:von\\s+)?(?<p>${P})`, `(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:von\\s+)?(?<p>${P})\\s+(?:zurück|zurückgegeben)`], (g) => `Hol ${g.x[0].toUpperCase()}${g.x.slice(1)} von ${g.p} zurück`],
@@ -56,6 +65,8 @@ export function ordreKurz(roh, { woerter = null, drole = null, jetzt = new Date(
   const q = String(roh || "").replace(/\s+/g, " ").replace(/^(?:(?:hey\s+)?wily|bitte|mal|also|so)[,\s]+/iu, "").replace(/[\s.!]+$/u, "").replace(/\s+(?:bitte|mal)$/iu, "").trim();
   if (!q || q.split(" ").length > 9 || q.includes(":") && !/\d:\d\d/u.test(q)) return null;
   if (!drole) { for (const [re, bau] of MA) { const m = re.exec(q); if (m) return bau(m); } return null; }
+  const alle = !/^(?:teamleiter|einsatzleiter)$/u.test(drole) && /^(?:sag|schreib|schick)\w*\s+(?:an\s+)?alle[n]?(?:\s+(?:leuten?|mitarbeitern?|kollegen))?\s+(?!(?:in|im|auf|am|bei|von|vom|aus|die|der|den|das|ihre?n?|bescheid|eine?|abrechnung\w*|nachricht|plan|lohn\w*|dass)\b)(\S+\s+.+)$/iu.exec(q);
+  if (alle && !/\?/u.test(q)) return `Schick allen eine Nachricht: ${alle[1][0].toUpperCase()}${alle[1].slice(1)}`;   // « sag alle morgen keine arbeit » : à toute la maison ; chez qui mène une équipe, l'équipe
   if (FRAGE.test(q) || NEIN.test(q)) return null;
   const { text, karte } = pseudonymisieren(q, woerter);
   // le prénom seul devient le nom entier quand une seule personne le porte
