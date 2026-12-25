@@ -37,6 +37,17 @@
   [data-wpl-lade] .wpl-lade-karte > :is(.loes, .loes-ganz) + .wpl-lade-taten { margin-inline-start: 0; }
 }
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
+/* 25.12.2026 · der Beweis (Beweis.jsx) : ein Satz und die Schritte, ruhig ; voll = gelesen und da, leer = fehlt noch */
+.loes-beweis { display: grid; gap: 6px; }
+.loes-beweis .loes-w { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+.loes-beweis .loes-w b { font-weight: 600; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.loes-beweis .loes-w button.loes-weg { min-height: 36px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--tinte) 18%, transparent); border-radius: 8px; background: none; color: var(--tinte); font: inherit; font-weight: 600; cursor: pointer; }
+.loes-beweis ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+.loes-beweis li { display: inline-flex; align-items: center; gap: 6px; }
+.loes-beweis li::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinte) 40%, transparent); }
+.loes-beweis li[data-da="ja"] { color: var(--tinte); }
+.loes-beweis li[data-da="ja"]::before { border-color: var(--st-ok); background: var(--st-ok); }
+@media screen and (max-width: 640px) { .loes-beweis .loes-w button.loes-weg { min-height: 44px; } }
 /* 25.12.2026 · EIN DOSSIER (DossierStand.jsx, zwilling:dossier_1225) : bis wann, und ob es geht. Ein Punkt trägt die Farbe, die Wörter bleiben ruhig. */
 .loes.loes, [data-anker="assistent.loesen"] { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .loes.loes:not(.fertig) { grid-template-columns: minmax(0, 1fr); }

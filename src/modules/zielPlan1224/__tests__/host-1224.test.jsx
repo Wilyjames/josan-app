@@ -21,6 +21,10 @@ describe("le raccord", () => {
     const el = h("div", null, "x");
     expect(mitInverseEcht(el)).toBe(el);
   });
+  it("clé du dossier : sur le serveur la carte s'affiche sans l'attendre ; sans `mitDossier`, il n'est pas demandé", () => {
+    schalterLeserSetzen(() => ({ [DREI_PLAENE_SCHALTER]: "an", "zwilling:dossier_1225": "an" })); akteurLeserSetzen(() => ({ drole: "chefin", name: "Testleitung" }));
+    for (const mitDossier of [true, false]) expect(r(h(ZielPlanHost, { stand: STAND, heute: W.von, mitDossier }))).toContain('data-anker="v2.ziel.drei_plaene"');
+  });
   it("clé allumée : la carte s'affiche tout de suite, le calcul vient après (rien ne fige le premier rendu)", () => {
     schalterLeserSetzen(() => ({ [DREI_PLAENE_SCHALTER]: "an" })); akteurLeserSetzen(() => ({ drole: "chefin", name: "Testleitung" }));
     const html = r(h(ZielPlanHost, { stand: STAND, heute: W.von }));

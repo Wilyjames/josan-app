@@ -463,11 +463,11 @@
         "am": "2026-10-11",
         "verdict": "corrige",
         "preuve": [
-          "src/lib/export/brand.js:46 : export function rgb(hex) {",
-          "src/lib/export/brand.js:48 : // Une couleur illisible ne doit JAMAIS produire NaN : le générateur PDF",
-          "src/lib/export/brand.js:50 : if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0];"
+          "src/lib/export/brandText.js:44 : export function rgb(hex) {",
+          "src/lib/export/brandText.js:46 : // Une couleur illisible ne doit JAMAIS produire NaN : le générateur PDF",
+          "src/lib/export/brandText.js:48 : if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0];"
         ],
-        "explication": "rgb() de brand.js n'analyse plus que six chiffres hexadécimaux exacts et rend [0, 0, 0] pour toute autre valeur (vide, null, trop court, hors hex), donc jamais de NaN transmis à jsPDF. Les deux générateurs de PDF (export et dokument) passent tous par cette fonction, et le dépôt n'a pas d'autre convertisseur hex vers rgb pour le PDF.",
+        "explication": "rgb() de brandText.js n'analyse plus que six chiffres hexadécimaux exacts et rend [0, 0, 0] pour toute autre valeur (vide, null, trop court, hors hex), donc jamais de NaN transmis à jsPDF. Les deux générateurs de PDF (export et dokument) passent tous par cette fonction, et le dépôt n'a pas d'autre convertisseur hex vers rgb pour le PDF.",
         "banc": "src/__tests__/szenario.15-grenzfaelle.test.js:277",
         "note": "Le repli est noir : une couleur illisible se voit au lieu de casser le PDF. Lu, non joué."
       },
@@ -22027,17 +22027,17 @@
       "profil": "lohn",
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
       "code": [
-        "src/lib/export/brand.js:147",
-        "src/lib/export/brand.js:141",
+        "src/lib/export/brandText.js:145",
+        "src/lib/export/brandText.js:139",
         "src/legacy/App.jsx:16009"
       ],
       "symbole": [
         {
-          "datei": "src/lib/export/brand.js",
+          "datei": "src/lib/export/brandText.js",
           "symbol": "lohnDateiname"
         },
         {
-          "datei": "src/lib/export/brand.js",
+          "datei": "src/lib/export/brandText.js",
           "symbol": "LOHN_PORTEN"
         },
         {
