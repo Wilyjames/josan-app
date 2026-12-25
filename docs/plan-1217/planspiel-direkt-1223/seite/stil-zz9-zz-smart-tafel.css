@@ -54,3 +54,5 @@
 .smart>.loes.fertig{margin:var(--a3) 0}
 /* Was getan ist, zuerst ; der Beweis leise darunter, ein Satz */
 .smart .loes.fertig{align-items:start}.smart .loes.fertig>i{margin-top:6px}.smart .loes.fertig .loes-bw{margin-top:2px}.smart .loes-bw>b{font-weight:400;color:var(--txt2)}.smart .loes-bw>span{display:none}.smart .loes.fertig .loes-mehr{min-height:32px;padding:0}
+/* In einem Haus steht das Feld still unter den Fragen: unten liegen dort schon die Wege des Hauses */
+#rahmen #tafelR>.smart.hier .sm-feld{position:static;box-shadow:inset 0 0 0 1px #ffffff24}
