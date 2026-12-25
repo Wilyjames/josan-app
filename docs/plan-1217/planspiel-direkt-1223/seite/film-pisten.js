@@ -10,7 +10,7 @@
    PISTEN.bauen({ kern, naechste, fakten, stadt, kmh, puffer, jetzt, verlauf }) → [Spur], nach id geordnet
      stadt   : { ma: MA, bs: BS, fz: DATEN.fz mit n, haus } : nur für Namen und Plätze (ma.N, bs.N, fz.K)
      jetzt   : Minute von jetzt, sonst kern.jetzt. Was davor nicht gemeldet ist, ist nicht gemeldet ; was danach kommt, ist geplant. Alle paar Minuten neu bauen.
-     verlauf : PISTEN.ausVerlauf({ FAKT, EVT, RE, HORT }) : jede Geste der App (event_log) als Bewegung zu ihrer Minute ; fehlt es, sind diese Bewegungen einfach nicht da
+     verlauf : PISTEN.ausVerlauf({ FAKT, EVT, RE, HORT, MA, gesten: ZUSATZ.kern.film.gesten }) : jede Geste der App (event_log) als Bewegung zu ihrer Minute ; fehlt es, sind diese Bewegungen einfach nicht da
      fakten  : was die App festgehalten hat (kern.film), alles darf fehlen
        fahrten   [{ tag, b, beginn, ab, fzi | fz, fahrer, mit: [N], durch?, quelle }]   ab = Abfahrt laut Fahrgemeinschaft ; durch = als durchgeführt gemeldet ; fzi = Platz des Fahrzeugs im Fuhrpark (OBJ), fz = K
        ist       [{ p, b, von, bis, pausen?: [[von, bis]], quelle }]           geprüfte Arbeitszeit
@@ -201,22 +201,23 @@ const PISTEN = (() => {
       const art = GATTUNG(e.art), k = `${art}:${e.von}:${e.nach}`, w = wege.get(k) || wege.set(k, { art, l: [] }).get(k), g = w.l.find(x => x.min === t && x.a === e.art); if (g) { g.n++; continue; } w.l.push({ min: t, t: e.zeit, a: e.art, n: 1, e });
     }
     for (const [k, w] of [...wege].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
-      const bahn = []; for (const x of w.l.sort((x, y) => x.t - y.t || (x.a < y.a ? -1 : 1))) { let q = bahn.find(b => b.t <= x.t); if (!q) bahn.push(q = band(VON)); const e = x.e, o = { stand: 'gemeldet', quelle: Q('Verlauf', e.id || `${e.art}|${e.zeit}`, e.zeit), text: x.n > 1 ? `${e.text || w.art} · und ${x.n - 1} gleiche` : e.text || '' }; q.zu(x.t, { zustand: 'nicht_da', ort: e.von, stand: 'gemeldet', quelle: Q('Verlauf', k, null), text: 'keine Geste' }); q.zu(x.t + 1, e.von === e.nach ? { zustand: 'geschrieben', ort: e.nach, ...o } : { zustand: 'unterwegs', weg: { von: e.von, nach: e.nach }, ...o }); }
+      const bahn = []; for (const x of w.l.sort((x, y) => x.t - y.t || (x.a < y.a ? -1 : 1))) { let q = bahn.find(b => b.t <= x.t); if (!q) bahn.push(q = band(VON)); const e = x.e, o = { stand: 'gemeldet', quelle: e.quelle || Q('Verlauf', e.id || `${e.art}|${e.zeit}`, e.zeit), text: x.n > 1 ? `${e.text || w.art} · und ${x.n - 1} gleiche` : e.text || '' }; q.zu(x.t, { zustand: 'nicht_da', ort: e.von, stand: 'gemeldet', quelle: Q('Verlauf', k, null), text: 'keine Geste' }); q.zu(x.t + 1, e.von === e.nach ? { zustand: 'geschrieben', ort: e.nach, ...o } : { zustand: 'unterwegs', weg: { von: e.von, nach: e.nach }, ...o }); }
       bahn.forEach((q, n) => { q.zu(BIS, { zustand: 'nicht_da', ort: w.l[0].e.von, stand: 'gemeldet', quelle: Q('Verlauf', k, null), text: 'keine Geste' }); aus.push({ id: `geste:${k}:${n}`, art: w.art, name: NAMEN[w.art], s: q.s }); });
     }
     for (const p of aus) p.s = p.s.filter(x => x.bis > VON0 && x.de < BIS0).map(({ _f, fg, ...x }) => ({ ...x, de: Math.max(x.de, VON0), bis: Math.min(x.bis, BIS0) }));
     return aus.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
   /* Was für eine Geste: Antrag, Ausgabe oder Rückgabe, Tankbeleg, Schaden, Buchung ; alles andere heißt Geste */
-  const ARTEN = [['schaden', /schaden|panne|defekt|verlust|problem_|beschaedigt/], ['tankbeleg', /tankbeleg|doppelbeleg|^beleg_|belegverlust/], ['ausgabe', /ausgabe|ausgegeben|rueckgabe|transfer|^bewegung|schluessel_|material_nicht_erhalten/], ['buchung', /belegung|^belegt$|^gebucht$|^freigegeben$|aufenthalt|unterkunft_/], ['antrag', /antrag|anfrage|urlaub|tausch_|au_nachgereicht|nachmeldung/]];
-  const NAMEN = { schaden: 'Schaden', tankbeleg: 'Tankbeleg', ausgabe: 'Ausgabe oder Rückgabe', buchung: 'Buchung', antrag: 'Antrag', geste: 'Geste' }, GM = new Map(), GATTUNG = a => { if (!GM.has(a)) GM.set(a, (ARTEN.find(([, re]) => re.test(a)) || ['geste'])[0]); return GM.get(a); };
+  const ARTEN = [['schaden', /schaden|panne|defekt|verlust|problem_|beschaedigt/], ['tankbeleg', /tankbeleg|doppelbeleg|^beleg_|belegverlust/], ['ausgabe', /ausgabe|psa_|ausgegeben|rueckgabe|transfer|^bewegung|schluessel_|material_nicht_erhalten/], ['buchung', /belegung|^belegt$|^gebucht$|^freigegeben$|aufenthalt|unterkunft_/], ['nachricht', /geschrieben$/], ['antrag', /antrag|anfrage|urlaub|tausch_|au_nachgereicht|nachmeldung/]];
+  const NAMEN = { nachricht: 'Nachricht', schaden: 'Schaden', tankbeleg: 'Tankbeleg', ausgabe: 'Ausgabe oder Rückgabe', buchung: 'Buchung', antrag: 'Antrag', geste: 'Geste' }, GM = new Map(), GATTUNG = a => { if (!GM.has(a)) GM.set(a, (ARTEN.find(([, re]) => re.test(a)) || ['geste'])[0]); return GM.get(a); };
   /* Gesten, die als Leistungsnachweis, Aufgabe, Nachricht oder Auftrag schon eine eigene Spur haben */
-  const SCHON = [[/^ln_|^leistungsnachweis/, 'ln'], [/^aufgabe_/, 'aufgabe'], [/^nachricht_|^chat_/, 'nachricht'], [/^zwilling_|^auftrag_/, 'auftrag']];
+  const SCHON = [[/^ln_|^leistungsnachweis/, 'ln'], [/^aufgabe_/, 'aufgabe'], [/^nachricht_|^chat_|^dispo_chat/, 'nachricht'], [/^zwilling_|^auftrag_/, 'auftrag']];
   /* der Verlauf, wie echt.js ihn hält, für bauen({ verlauf }) : nur diese und die letzte Woche ; wer eine Person ist, geht von ihrem eigenen Platz los */
-  function ausVerlauf({ FAKT, EVT, RE, HORT, MA }) {
-    const [f0 = 0, ...ids] = L(RE && RE.fi), KEN = new Map(ids.map((id, n) => [L(RE.e)[f0 + n], id])) /* EVT lässt Zeilen aus, die Zeile selbst bleibt dieselbe */, N = new Map(L(MA).map((m, i) => [klein(m.n), i])), aus = []; if (!RE || !Number.isFinite(RE.t0)) return aus;
+  function ausVerlauf({ FAKT, EVT, RE, HORT, MA, gesten }) {
+    const mehr = L(gesten).map(g => ({ ...g, von: platz(g.von), nach: platz(g.nach) })); function platz(h) { return /^(ma|bs|prof)\./.test(h) ? h : HORT(h); }   /* was das Journal nicht hält: Schutzkleidung, Gruppe, an alle */
+    const [f0 = 0, ...ids] = L(RE && RE.fi), KEN = new Map(ids.map((id, n) => [L(RE.e)[f0 + n], id])) /* EVT lässt Zeilen aus, die Zeile selbst bleibt dieselbe */, N = new Map(L(MA).map((m, i) => [klein(m.n), i])), aus = []; if (!RE || !Number.isFinite(RE.t0)) return mehr;
     for (let i = L(FAKT).length - 1; i >= 0; i--) { const f = FAKT[i]; if (f.leer) continue; const zeit = (RE.t0 + EVT[i][0] * 1000) / 6e4; if (aus.length && zeit < aus[0].zeit - 15 * TAG) break; const wer = N.get(klein(f.wer)); aus.push({ id: KEN.get(EVT[i]) || '', zeit, art: f.a, text: f.l, von: wer != null ? 'ma.' + wer : f.von === 'baustelle' && f.b >= 0 ? 'bs.' + f.b : HORT(f.von), nach: f.nach === 'baustelle' && f.b >= 0 ? 'bs.' + f.b : HORT(f.nach) }); }
-    return aus.reverse();
+    return [...aus.reverse(), ...mehr];
   }
   const STAND = new Set(['gemeldet', 'geplant', 'nicht_gemeldet', 'fehlt']), bewegt = s => !!s.weg || s.zustand === 'arbeitet' || s.zustand === 'geschrieben';
   /* Der Beweis: wie viele Bewegungen, je Art und Stand, und welche keine Quelle hat (muss leer sein) */
