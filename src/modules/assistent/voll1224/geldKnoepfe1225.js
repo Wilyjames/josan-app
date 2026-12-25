@@ -10,13 +10,13 @@ const versuch = async (f) => { try { return await f(); } catch (e) { return nein
 
 // ---- Rechnungen ----------------------------------------------------------------------------------------------------
 /** Die Kästen aller geladenen Wochen mit ihrer Rechnung oder ihrem Vorschlag, wie im Abgleich. */
-async function abgleich(o) {
+export async function abgleich(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [R, M] = await Promise.all([o.lesen.pjRechnungen(), import("../../ln/rechnung.js")]); if (!R) return { halt: RE_NICHT };
   const reg = { rows: R.reg }; return { R, M, rows: M.ausgangNummern(reg), l: weeks.flatMap((w) => M.rechnungAbgleich(w, reg, R.zuordnung).eintraege.map((e) => ({ ...e, rechnr: txt(e.rechnr) || (e.bestaetigt && !(e.zrec || {}).abgelehnt ? txt(e.zrec.nr) : ""), week: w, ab: isoDay(dayDate(w.monday, Math.min(...L(e.tage), 6))), ende: isoDay(dayDate(w.monday, Math.max(...L(e.tage), 0))) }))) };
 }
 const kastenZeile = (e) => `${e.title}, ${e.ab === e.ende ? anzeigeTag(e.ab) : `${anzeigeTag(e.ab)} bis ${anzeigeTag(e.ende)}`}`, posten = (e) => ({ key: e.key, title: e.title, bi: e.bi, tage: L(e.tage) }), nrIm = (s, l) => l.filter((n) => txt(n) && enthaelt(s, n)).sort((a, b) => b.length - a.length)[0] || "";
 /** Mehrere Wochen passen : gefragt wird die Woche, und die Karte legt sie als Knöpfe hin (fehltKnopf1225.js). */
-const kwIn = (e) => `KW ${isoWeek(new Date(`${e.ab}T12:00:00Z`))}`, welcheWoche = (l, kopf, bsp, zeilen = []) => { const w = eins(l, kopf, kastenZeile, `Mehrere passen. ${bsp}`); if (!w.halt) return w; const orte = [...new Set(l.map((e) => e.title))], wochen = [...new Set(l.map(kwIn))]; if (orte.length < 2 && wochen.length < 2) return { ...w, zeilen: [...zeilen, ...L(w.zeilen)] }; return orte.length > 1 ? { halt: `Für welche Baustelle? ${bsp}`, zeilen: [...zeilen, ["Möglich", orte.slice(0, 6).join(" · ")]] } : { halt: `In welcher Woche? ${bsp}`, zeilen: [...zeilen, ["Baustelle", orte[0]], ["Wochen", wochen.slice(0, 6).join(" · ")]] }; };
+const kwIn = (e) => `KW ${isoWeek(new Date(`${e.ab}T12:00:00Z`))}`, welcheWoche = (l0, kopf, bsp, zeilen = []) => { const l = [...l0].sort((a, b) => b.ab.localeCompare(a.ab)), w = eins(l, kopf, kastenZeile, `Mehrere passen. ${bsp}`); if (!w.halt) return w; const orte = [...new Set(l.map((e) => e.title))], wochen = [...new Set(l.map(kwIn))]; if (orte.length < 2 && wochen.length < 2) return { ...w, zeilen: [...zeilen, ...L(w.zeilen)] }; return orte.length > 1 ? { halt: `Für welche Baustelle? ${bsp}`, zeilen: [...zeilen, ["Möglich", orte.slice(0, 6).join(" · ")]] } : { halt: `In welcher Woche? ${bsp}`, zeilen: [...zeilen, ["Baustelle", orte[0]], ["Wochen", wochen.slice(0, 6).join(" · ")]] }; };
 /** Die Kästen, die der Satz meint : Baustelle oder A-Nummer, dazu die Woche oder die Tage. */
 function kaesten(kopf, l, o, bsp) {
   const wann = zeitDit(kopf, o.jetzt); if (wann && wann.falsch) return { halt: `Diesen Zeitraum verstehe ich nicht. ${bsp}` }; const orte = l.filter((e) => nennt(kopf, e.title) || L(e.anrs).some((a) => txt(a) && enthaelt(kopf, a)));
