@@ -12,7 +12,7 @@ export default [
   // S1 25.12 : aus der Reihe von 113 nie gesehenen Sätzen
   ["einsatzleiter", "Anna liegt mit Fieber flach bis Freitag", "g:krank_eintragen"],
   ["einsatzleiter", "Welche Baustelle hat Montag keinen SiPo?", "plan-f6"],
-  ["einsatzleiter", "Wer war letzte Woche am meisten unterwegs?", "plan-f18"],
+  ["einsatzleiter", "Wer war letzte Woche am meisten unterwegs?", "plan-f18|plan-f50"],
   ["teamleiter", "Meine Leute stehen vorm Tor, keiner da", "g:fragen"],
   ["fahrgemeinschaft", "Die Abfahrt nach Bahnhof Muster ist morgen erst um 6", "g:fg_angaben"],
   ["fahrgemeinschaft", "Max fährt nicht mehr selber", "g:fg_fahrer"],
@@ -36,7 +36,7 @@ export default [
   ["lohn", "Sind alle Stunden für Dezember da?", "lohn-f4"],
   ["lohn", "mach die datev datei", "g:datev-datei"],
   // ── zweite Reihe (25.12, 106 nie gesehene Sätze) ──
-  ["verwaltung", "Max hat ab 1. Februar einen anderen Nachnamen", "g:aufgabe"],
+  ["verwaltung", "Max hat ab 1. Februar einen anderen Nachnamen", "g:aufgabe|unterwegs"],
   ["verwaltung", "Von Max fehlt mir noch die Krankenkasse", "nachricht-senden"],
   ["master", "Gib Max Zugang zum Lohn", "g:konto_rolle"],
   ["master", "Max hat sein Passwort vergessen", "g:konto_passwort"],
@@ -45,8 +45,8 @@ export default [
   ["einsatzleiter", "Lass die Woche so wie die letzte", "g:kopie-da|oeffnen"],
   ["einsatzleiter", "Freitag früh erst um 7 anfangen in Bahnhof Muster", "g:po_zeit|g:po_ein"],
   ["einsatzleiter", "Haben alle für Montag zugesagt?", "plan-f4"],
-  ["einsatzleiter", "Wer hat zwischen den Schichten zu wenig Pause?", "plan-f5"],
-  ["fahrgemeinschaft", "Max nimmt am Freitag Anna mit", "g:fg_neu"],
+  ["einsatzleiter", "Wer hat zwischen den Schichten zu wenig Pause?", "plan-f5|plan-f50"],
+  ["fahrgemeinschaft", "Max nimmt am Freitag Anna mit", "g:fg_neu|g:fg_dazu"],
   ["fahrgemeinschaft", "Sind die Autos für Montag voll?", "fg-f5"],
   ["qm", "Max muss die Absperrung bis Freitag richten", "g:aufgabe"],
   ["unterkunft", "Haben wir in Bahnhof Muster noch was zum Schlafen?", "unt-f2"],

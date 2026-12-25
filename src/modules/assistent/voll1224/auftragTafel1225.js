@@ -98,7 +98,7 @@ export const TAFEL = Object.freeze([
   ["mt_zurueck", T.HOL, W("\\p{L}{4,}"), { wenn: (w, d) => w.ding && d === "material" && !w.wagen }, "Hol {n} {ding} von {wer} zurück"],
   ["ausgabe_geben", T.GIB, W("\\p{L}{4,}"), { nie: W("bedarf|nicht|kein\\p{L}*|frei|wagen|auto|euro|vorschuss|aufgabe|stunden|minuten|bescheid|nachricht|leute|mann|schichten|lieferschein\\p{L}*|liste|pdf|rechnung"), wenn: (w, d) => w.ding && d === "material" && !w.wagen && !w.min }, "Gib {n} {ding} an {wer} aus", "Gib {n} {ding} an {ort} aus"],
   // Projekte und Kunden
-  ["pj_soll", T.ANDERS, W("soll(?:-?\\s?stunden)?"), { wenn: (w) => w.zahl && /\bsoll-?\s?stunden\b|\bsoll\b.*\bauf\b/u.test(w.k) }, "Setz die Soll-Stunden vom Auftrag {auftrag} auf {zahl}", "Setz die Soll-Stunden vom Projekt {projekt} auf {zahl}"],
+  ["pj_soll", T.ANDERS, W("soll(?:-?\\s?stunden)?"), { wenn: (w) => w.zahl && /\bsoll-?\s?stunden\b|\bsoll\b.*\bauf\b/u.test(w.k) && !/\b(?:lassen|teil)\b/u.test(w.k) }, "Setz die Soll-Stunden vom Auftrag {auftrag} auf {zahl}", "Setz die Soll-Stunden vom Projekt {projekt} auf {zahl}"],
   ["pj_feld", T.ANDERS, W("budget"), {}, "Setz das Budget vom Projekt {projekt} auf {geld}"],
   ["kunde_neu", T.NEU, W("(?:neue[rnms]?\\s+)?kunden?"), { wenn: (w) => w.neuKunde && /\bneue?[nrsm]?\s+kund|^(?:bitte\s+)?leg\p{L}*\s+(?:bitte\s+)?(?:den|einen)\s+kunden/u.test(w.k) && !/\bprojekt|\bbaustelle|\bmail|\badresse|\bnummer|\bregel|\breklamation|\bangebot|\brechnung|\btermin|\baufgabe|\bauftrag|\bgutschrift|\bmahnung|\bdoppelt/u.test(w.k) }, "Leg den Kunden „{neuKunde}“ an"],
   ["projektneu", T.NEU, W("neue[sn]?\\s+(?:projekt|baustelle)|(?:projekt|baustelle)\\s+(?:neu\\s+)?anlegen"), { wenn: (w) => w.neuProjekt }, "Erstell ein neues Projekt: {neuProjekt}[, Kunde {kunde}]"],

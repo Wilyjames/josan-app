@@ -25,7 +25,7 @@ describe("② die Werte stimmen", () => {
     ["qm", "QM-Freigabe Baustellen-Check zurückziehen: Fehler drin", "Zieh die QM-Freigabe für die Vorlage Baustellen-Check zurück: Fehler drin"],
     ["qm", "Zurückziehen: Maßnahme Zaun prüfen, falsche Baustelle", "Zieh die Maßnahme Zaun prüfen zurück: falsche Baustelle"],
     ["qm", "den Mangel in Testdorf kannste zumachen, das ham se hingekriecht", "Schließ die Abweichung in Testdorf BÜ"],
-    ["verwaltung", "alba umgezogen, jetzt probeweg 7 in musterstadt", "Änder die Adresse von Alba Testmann auf Probeweg 7, Musterstadt"],
+    ["verwaltung", "alba umgezogen, jetzt probeweg 7 in musterstadt", "Ändere die Adresse von Alba Testmann auf Probeweg 7, Musterstadt"],
     ["verwaltung", "neuer mann ab 1. februar, heißt falko dornbusch, bahnhelfer", "Bereite die Aufnahme von Falko Dornbusch vor: Eintritt 01.02.2027"],
     ["einsatzleiter", "Bei LN verspätet minus 4 Punkte statt minus 2", "Setz bei der Notenregel LN verspätet auf -4 Punkte"],
     ["chefin", "Der Auditor hat in Musterstadt bemängelt, dass Lampen fehlen, trag das als Befund ein", "Leg einen Befund für Musterstadt Gbf an: Lampen fehlen"],

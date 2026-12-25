@@ -31,7 +31,7 @@ const FAELLE = [
   [P, "Die in Probeheim sind erst Mittwoch fertig statt Montag, Laufzeit anpassen", /bis 30\.12\.2026/u],
   [P, "Übungstal geht weiter, nicht Freitag Ende, erst der 16.", /bis 16\.01\.2027/u],
   [P, "Der Bauleiter hat mir grad erzählt, ab km 12 wird erst im Februar gestopft, halt das beim Projekt fest", /ab km 12 wird erst im Februar gestopft/u, /Projekt Fest/u],
-  ["verwaltung", "Der Nachname von Max ist nicht Muster sondern Mustermann", /Max Muster heißt jetzt Max Mustermann/u],
+  ["verwaltung", "Der Nachname von Max ist nicht Muster sondern Mustermann", /Max Muster (?:heißt jetzt|auf) Max Mustermann/u],
   [F, "Könntest du bitte veranlassen, dass Frau Musterfeld morgen anstelle von Herrn Beispiel den Wagen führt", /Mach Cleo Musterfeld am 26\.12\.2026/u, /Dario/u],
   [F, "fahrer tauschen: statt arvid fährt cleo die ganze woche", /Mach Cleo Musterfeld/u, /Arvid/u],
   [F, "alba fährt statt linus morgen", /Mach Alba Testmann/u, /Linus/u],

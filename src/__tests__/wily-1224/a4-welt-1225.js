@@ -7,7 +7,7 @@ export const welt = { wissen: { r_unterkuenfte: U, r_projekte: PJ }, file: { unt
 /** Der ganze Weg eines Satzes wie im Schirm : lesen, umschreiben (bis dreimal), Karte. */
 export function karteVon(satz, drole, { bueroBefehl, unterwegs }) {
   const kontext = { drole, person: { name: "Eva Probe" } }, B = (s) => bueroBefehl(s, { welt, kontext, jetzt: JETZT }); let s = satz;
-  for (let i = 0; i < 3; i += 1) { const u = unterwegs(s, { welt, kontext, faden: [], ordre: (x) => !!B(x), karte: (x) => { const b = B(x); return b && b.buero ? b.buero.id : null; }, kennt: () => false, jetzt: JETZT }, i > 0); if (!u) break; if (!u.satz || u.satz.startsWith("⇢")) return "Antwort"; s = u.satz; }
+  for (let i = 0; i < 3; i += 1) { const u = unterwegs(s, { welt, kontext, faden: [], ordre: (x) => !!B(x), karte: (x) => { const b = B(x); return b && b.buero ? b.buero.id : null; }, kennt: () => false, jetzt: JETZT }, i > 0); if (!u) break; { const g = /^⇢g:([\w-]+)\s/u.exec(u.satz || ""); if (g) return g[1]; } if (!u.satz || u.satz.startsWith("⇢")) return "Antwort"; s = u.satz; }
   const b = B(s); return b && b.buero ? b.buero.id : "nichts";
 }
 /** Derselbe Weg, aber der gelesene Satz : was auf der Karte steht. */
