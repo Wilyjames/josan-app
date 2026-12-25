@@ -1,0 +1,7 @@
+/* Wily hört und spricht (stimme.js, zwilling:stadt_stimme_1225) */
+.josan-feld .wmik,#fenster .josan-feld .wmik{flex:none;width:44px;min-width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wmik .ico,.wlaut .ico{width:20px;height:20px;margin:0;stroke-linecap:round}
+#rahmen .wmik.hoert,#fenster .wmik.hoert,#fenster .rfeld .rmik.hoert,.wmik.hoert,html.ruhe #ruheSuche .rmik.hoert,html.ruhe #fenster .rfeld .rmik.hoert{background:var(--mint);color:#06141d;animation:whoert 1.4s ease-in-out infinite}
+@keyframes whoert{50%{opacity:.62}}@media (prefers-reduced-motion:reduce){.wmik.hoert,.rmik.hoert{animation:none!important}}
+#fenster .sprich .wlaut,#smartAntwort .sprich .wlaut{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wwahl{margin:8px 0}

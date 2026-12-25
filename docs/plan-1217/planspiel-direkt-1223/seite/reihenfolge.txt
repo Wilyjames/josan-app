@@ -143,6 +143,7 @@ von-der-app.js
 auffaellig.js
 bisherige.js
 kurz.js
+stimme.js
 ruhe-telefon.js
 blatt.js
 dossier-telefon.js

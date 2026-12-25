@@ -6,7 +6,7 @@ const RUHET = (() => {
   const Q = matchMedia('(max-width:950px)'), an = () => RUHE.an && Q.matches, rein = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   if (!RUHE.an) return { an };
   ART.mikro = 'M12 3A3 3 0 0 1 15 6V11A3 3 0 0 1 9 11V6A3 3 0 0 1 12 3ZM5 11A7 7 0 0 0 19 11M12 18V21'; ART.mehr = 'M5 12H5.01M12 12H12.01M19 12H19.01';
-  const HOERT = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const HOERT = STIMME.an ? STIMME.hoert : window.SpeechRecognition || window.webkitSpeechRecognition;   /* zwilling:stadt_stimme_1225 (stimme.js): gehört wird auf dem Gerät, nie beim Browser */
   /* ---------- Eine Suche: Orte, Fälle, Personen, Befehle und Josan ---------- */
   const B = document.createElement('div'); B.id = 'ruheSuche'; B.setAttribute('role', 'search');
   B.innerHTML = `<button type="button" class="rsuch" data-do="suche">${ico('search')}<span>Suchen oder Wily fragen</span></button>${HOERT ? `<button type="button" class="rmik" data-do="ruheMikro" aria-label="Sprechen">${ico('mikro')}</button>` : ''}`;
@@ -23,9 +23,10 @@ const RUHET = (() => {
   function fertig(t) {
     const f = $('suche'); if (!f || !t) return; f.value = t; const z = /^(?:zeige?|öffne)\s+(?:mir\s+)?(?:den|die|das|dem|der)?\s*(.+?)[.!?]*$/i.exec(t);
     if (z) { f.value = z[1]; suchen(z[1]); const e = [...document.querySelectorAll('#treffer button')].find(b => !b.matches('.rfrag')); if (e) return e.click(); f.value = t; }
-    suchen(f.value); if (FRAGE.test(t)) act('ruheFrage');
+    suchen(f.value); if (FRAGE.test(t) || (STIMME.an && !document.querySelector('#treffer button:not(.rfrag)'))) act('ruheFrage');   /* gesprochen und kein Ort heißt so: Es war ein Satz für Wily */
   }
   function hoeren() {
+    if (STIMME.hoert) { if (!$('suche') || !$('fenster').open) oeffneSuche(); return STIMME.hoere({ suche: true, feld: () => $('suche'), sagt, fertig }); }
     if (R) return stille(); if (!$('suche') || !$('fenster').open) oeffneSuche();   /* gerade geschlossen, steht das alte Feld noch unsichtbar da */
     const r = R = new HOERT(); r.lang = 'de-DE'; r.interimResults = true; r.continuous = false; let text = ''; sagt('Ich höre zu …');
     r.onresult = e => { text = [...e.results].map(x => x[0].transcript).join(' ').trim(); const f = $('suche'); if (f) f.value = text; };
