@@ -693,8 +693,8 @@ export default function AssistentFrage({
     //  On la pose donc ici, par l'IDENTITE : chaque lecture n'eteint que SON
     //  entree, et un gestionnaire perime laisse l'etat du suivant intact.
     const nurMeines = () => setSpricht((p) => (p === eintrag.id ? null : p));
-    const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
-      { sprache,
+    const fremd = eintrag.f && eintrag.f.sprache !== "de" && eintrag.f.sprache, ok = vorlesen(fremd ? eintrag.f.saetze[0].text : sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
+      { sprache: fremd || sprache,
         //  Le motif, lui, se montre meme s'il arrive en retard : c'est un fait
         //  observe. Seul l'indicateur « qui parle » est garde par l'identite.
         onFehler: (grund) => { setStimmFehler(grund); nurMeines(); },
@@ -768,8 +768,8 @@ export default function AssistentFrage({
   const letzte = faden[faden.length - 1], darfFragen = !!letzte && !!letzte.f && letzte.f.art === "refus" && ((relaisFuer(letzte) || {}).an || []).length > 0;
   useEffect(() => {
     const s = sprichDann.current, x = s && s.id ? faden.find((y) => y.id === s.id) : faden[faden.length - 1]; if (!s || !x || (!s.id && (zaehler.current <= s.vor || x.id !== `a${zaehler.current}` || !fertigGelesen(x, WARTET)))) return;
-    const wort = s.id ? ergebnisGesagt(x) : kurzGesagt(zeigen(x), { fragt: darfFragen }); if (!wort) return; sprichDann.current = null; if (vorlesenVerfuegbar() !== true) return;
-    const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fuersOhr(wort, "de"), { sprache: "de", onFehler: aus, onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); }, onLaden: (mb) => setStimmeLaden((y) => y || { mb, anteil: null }), onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)
+    const fremd = x.f && x.f.sprache && x.f.sprache !== "de" ? x.f.sprache : null, wort = fremd ? x.f.saetze[0].text : s.id ? ergebnisGesagt(x) : kurzGesagt(zeigen(x), { fragt: darfFragen }); if (!wort) return; sprichDann.current = null; if (vorlesenVerfuegbar() !== true) return;
+    const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fremd ? wort : fuersOhr(wort, "de"), { sprache: fremd || "de", onFehler: aus, onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); }, onLaden: (mb) => setStimmeLaden((y) => y || { mb, anteil: null }), onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)
   }, [faden, darfFragen]);
 
   const ausfuehren = async (eintrag, g) => { if (g && g.art === "tun") { if (typeof g.tun === "function") await g.tun(); return; } if (g && g.art === "zwilling") { const r = zwillingOeffnen(g, kontext); if (!r.ok) setErgebnis(r); return; } if (g && g.art === "auftrag") { if (laeuft) return; const r = gesteVoll(g, { tueren, kontext, welt: weltJetzt() }); if (r.refus) setErgebnis({ ok: false, art: "auftrag", refus: r.refus }); else stellen(r.satz, { befehlStatt: r.befehl }); return; }   // Z1 josan:voll_handeln_1213 : un geste « auftrag » ne fait RIEN — il pose l'Auftrag dans le fil, qui attend « Ja » (n'existe que sous la clé)

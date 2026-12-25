@@ -95,6 +95,6 @@ describe("ce qui a changé entre-temps", () => {
   });
   it("prévu et réel : un plan réparti sur deux Kästen se relit en entier", async () => {
     const m = mit([{ funktion: "100 SI" }, { funktion: "150 SA" }, { funktion: "300 SAS", wer: "Testperson 999" }]), R = rechne(m.stand, 3, { zusaetzlich: true }), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche); await nimm(h, a);
-    const l = planIstAus([{ id: "v1", ts: "2026-11-28T08:00:00Z", ...h.lager.verlauf[0] }], new Map([[a.args.weekTag, h.lager.woche]]), { heute: "2026-12-10" }); expect(l[0].text).toContain("15 von 15 geplanten Einsätzen blieben wie geplant");
+    const l = planIstAus([{ id: "v1", ts: "2026-11-28T08:00:00Z", ...h.lager.verlauf[0] }], new Map([[a.args.weekTag, h.lager.woche]]), { heute: "2026-12-10" }); expect(l[0].beleg).toContain("15 von 15 geplanten Einsätzen blieben wie geplant");
   });
 });
