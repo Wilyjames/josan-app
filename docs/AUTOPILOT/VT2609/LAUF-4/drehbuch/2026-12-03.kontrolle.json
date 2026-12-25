@@ -11117,9 +11117,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1805)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1826)",
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
-   "torOrt": "src/modules/antraege/repository.js:1805",
+   "torOrt": "src/modules/antraege/repository.js:1826",
    "eingabe": {
     "akteur": "Einsatzleitung",
     "basis": {
@@ -11181,9 +11181,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1802)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1823)",
    "tor": "sonstigeAntraegeRepository.schichtStorniert",
-   "torOrt": "src/modules/antraege/repository.js:1802",
+   "torOrt": "src/modules/antraege/repository.js:1823",
    "eingabe": {
     "tag": "<tag de la semaine 30.11>",
     "schichtKey": null,
@@ -11246,9 +11246,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1793)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1814)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1793",
+   "torOrt": "src/modules/antraege/repository.js:1814",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -16300,9 +16300,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2971)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2989)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2971",
+   "torOrt": "src/modules/material/repository.js:2989",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}",
     "status": "akzeptiert",
@@ -16371,9 +16371,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2950)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2967)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2950",
+   "torOrt": "src/modules/material/repository.js:2967",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre déjà décidée akzeptiert}",
     "status": "abgelehnt",
@@ -16403,7 +16403,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2081",
+     "zeile": "src/modules/material/repository.js:2098",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16441,9 +16441,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2909)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2926)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2909",
+   "torOrt": "src/modules/material/repository.js:2926",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -16516,9 +16516,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustFeststellen (src/modules/material/repository.js:2965)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustFeststellen (src/modules/material/repository.js:2983)",
    "tor": "materialRepository.verlustFeststellen",
-   "torOrt": "src/modules/material/repository.js:2965",
+   "torOrt": "src/modules/material/repository.js:2983",
    "eingabe": {
     "artikelId": "vt2609-art-signal",
     "baustelle": "VT2609-B03 Karlsruhe",
@@ -16549,7 +16549,7 @@
      "porte": "materialRepository.verlustFeststellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2681",
+     "zeile": "src/modules/material/repository.js:2698",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -19747,9 +19747,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1781)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1802)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1781",
+   "torOrt": "src/modules/antraege/repository.js:1802",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -19817,9 +19817,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1786)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1807)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1786",
+   "torOrt": "src/modules/antraege/repository.js:1807",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -23113,9 +23113,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2934)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2951)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2934",
+   "torOrt": "src/modules/material/repository.js:2951",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Materialwirtschaft",
@@ -23186,9 +23186,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2923)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2940)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2923",
+   "torOrt": "src/modules/material/repository.js:2940",
    "eingabe": {
     "grund": "LAUF 4, essai : journal remis à zéro après la clôture de novembre",
     "wer": "Materialwirtschaft"
@@ -23253,9 +23253,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2922)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2939)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2922",
+   "torOrt": "src/modules/material/repository.js:2939",
    "eingabe": {
     "id": "{id d'une Bewegung de novembre}",
     "grund": "LAUF 4, essai : mouvement supprimé après la clôture de novembre",
@@ -23321,9 +23321,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2959)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2977)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2959",
+   "torOrt": "src/modules/material/repository.js:2977",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "menge": 4,
@@ -23353,7 +23353,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2191",
+     "zeile": "src/modules/material/repository.js:2208",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -23391,9 +23391,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2937)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2954)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2937",
+   "torOrt": "src/modules/material/repository.js:2954",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Materialwirtschaft",
@@ -23460,9 +23460,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2902)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2919)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2902",
+   "torOrt": "src/modules/material/repository.js:2919",
    "eingabe": {
     "id": "{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}",
     "grund": "LAUF 4, essai : article supprimé après la clôture de novembre",
@@ -23519,6 +23519,73 @@
    ]
   },
   {
+   "id": "2026-12-03|material|monat-zu|materialRepository.rueckgabeAblehnungZurueck#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T20:28",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeAblehnungZurueck (src/modules/material/repository.js:2968)",
+   "tor": "materialRepository.rueckgabeAblehnungZurueck",
+   "torOrt": "src/modules/material/repository.js:2968",
+   "eingabe": {
+    "id": "{id d'une Rückgabe refusée en novembre}",
+    "pruefTs": "{pruefTs de ce refus}",
+    "wer": "Materialwirtschaft",
+    "grund": "LAUF 4, essai : refus repris",
+    "rolle": "material",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+    "quelle": "src/modules/material/repository.js:247"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung",
+     "anker": "material-rueckgabe-ablehnen",
+     "ort": "Zwilling › Rückgängig après « Ablehnen »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "materialRepository.rueckgabeAblehnungZurueck",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:2038",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "refus",
+     "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+     "quelle": "src/modules/material/repository.js:247"
+    }
+   ],
+   "deckt": [
+    "kontrolle:materialRepository.rueckgabeAblehnungZurueck|CLOSED MONTH",
+    "tor:materialRepository.rueckgabeAblehnungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Materialwirtschaft écrit materialRepository.rueckgabeAblehnungZurueck daté de novembre après la clôture : refus",
+   "rezept": {
+    "schirm": "matverfolgung",
+    "anker": [
+     "material-rueckgabe-ablehnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1194 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeAblehnungZurueck : ansicht « matverfolgung », chemin « Zwilling › Rückgängig après « Ablehnen » »"
+   }
+  },
+  {
    "id": "2026-12-03|material|monat-zu|materialRepository.verbrauchZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T20:28",
@@ -23527,9 +23594,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2910)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2927)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2910",
+   "torOrt": "src/modules/material/repository.js:2927",
    "eingabe": {
     "id": "{id d'un Verbrauch confirmé en novembre (Schicht du 27.11)}",
     "grund": "LAUF 4, essai : Verbrauch de novembre retiré après la clôture",
@@ -23584,15 +23651,15 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.verlustNachtraeglichStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:28",
+   "uhr": "2026-12-03T20:29",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustNachtraeglichStornieren (src/modules/material/repository.js:2966)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustNachtraeglichStornieren (src/modules/material/repository.js:2984)",
    "tor": "materialRepository.verlustNachtraeglichStornieren",
-   "torOrt": "src/modules/material/repository.js:2966",
+   "torOrt": "src/modules/material/repository.js:2984",
    "eingabe": {
     "id": "{id du Verlust nachträglich de Materialwirtschaft du 26.11 : 1 × Signalleuchte, VT2609-B03 Karlsruhe}",
     "wer": "Materialwirtschaft",
@@ -23621,7 +23688,7 @@
      "porte": "materialRepository.verlustNachtraeglichStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2716",
+     "zeile": "src/modules/material/repository.js:2733",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -23721,7 +23788,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.bewertungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:29",
+   "uhr": "2026-12-03T20:30",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -23829,7 +23896,7 @@
   {
    "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:30",
+   "uhr": "2026-12-03T20:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -23943,7 +24010,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:31",
+   "uhr": "2026-12-03T20:32",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24051,7 +24118,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:32",
+   "uhr": "2026-12-03T20:33",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24188,7 +24255,7 @@
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:33",
+   "uhr": "2026-12-03T20:34",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24337,7 +24404,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:34",
+   "uhr": "2026-12-03T20:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24478,7 +24545,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:35",
+   "uhr": "2026-12-03T20:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24614,7 +24681,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:36",
+   "uhr": "2026-12-03T20:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24754,7 +24821,7 @@
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:37",
+   "uhr": "2026-12-03T20:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24891,7 +24958,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:38",
+   "uhr": "2026-12-03T20:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25027,7 +25094,7 @@
   {
    "id": "2026-12-03|master|ohne-m3|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:39",
+   "uhr": "2026-12-03T20:40",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -25147,7 +25214,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:40",
+   "uhr": "2026-12-03T20:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25282,7 +25349,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:41",
+   "uhr": "2026-12-03T20:42",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25419,7 +25486,7 @@
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:42",
+   "uhr": "2026-12-03T20:43",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25567,7 +25634,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:43",
+   "uhr": "2026-12-03T20:44",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -25720,7 +25787,7 @@
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:44",
+   "uhr": "2026-12-03T20:45",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -25858,7 +25925,7 @@
   {
    "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkPapierkorb.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:45",
+   "uhr": "2026-12-03T20:46",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25992,7 +26059,7 @@
   {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:46",
+   "uhr": "2026-12-03T20:47",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -26128,7 +26195,7 @@
   {
    "id": "2026-12-03|lohn|monat-zu|bueroRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:47",
+   "uhr": "2026-12-03T20:48",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -26263,15 +26330,15 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:48",
+   "uhr": "2026-12-03T20:49",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2961)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2979)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2961",
+   "torOrt": "src/modules/material/repository.js:2979",
    "eingabe": {
     "id": "{id d'une Ausgabe de novembre stornée en novembre}",
     "grund": "LAUF 4, essai : Storno de novembre levé après la clôture",
@@ -26300,7 +26367,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2477",
+     "zeile": "src/modules/material/repository.js:2494",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -26400,7 +26467,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:49",
+   "uhr": "2026-12-03T20:50",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26542,7 +26609,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:50",
+   "uhr": "2026-12-03T20:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26678,7 +26745,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:51",
+   "uhr": "2026-12-03T20:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26752,9 +26819,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2960)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2978)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2960",
+   "torOrt": "src/modules/material/repository.js:2978",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe de novembre répondue en novembre}",
     "annahme": "abgelehnt",
@@ -26784,7 +26851,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2314",
+     "zeile": "src/modules/material/repository.js:2331",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -26816,7 +26883,7 @@
   {
    "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:52",
+   "uhr": "2026-12-03T20:53",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27064,7 +27131,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:53",
+   "uhr": "2026-12-03T20:54",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -27256,7 +27323,7 @@
   {
    "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:54",
+   "uhr": "2026-12-03T20:55",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -27510,7 +27577,7 @@
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:55",
+   "uhr": "2026-12-03T20:56",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -27762,7 +27829,7 @@
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:56",
+   "uhr": "2026-12-03T20:57",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -28031,7 +28098,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|pfaendungRepository.eintragZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:57",
+   "uhr": "2026-12-03T20:58",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -28211,7 +28278,7 @@
   {
    "id": "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:58",
+   "uhr": "2026-12-03T20:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -28388,7 +28455,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|pfaendungRepository.aendern#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T20:59",
+   "uhr": "2026-12-03T21:00",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -28533,7 +28600,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|pfaendungRepository.monatFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:00",
+   "uhr": "2026-12-03T21:01",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -28681,7 +28748,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T21:01",
+   "uhr": "2026-12-03T21:02",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
