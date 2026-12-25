@@ -1,5 +1,6 @@
 // S1-FRAGEN · erfundene Welt WIRTSCHAFT : das Bild kommt aus wirtschaftBild (die echte Rechnung) über erfundene Jahreszeilen ; Kostenpositionen in der Form der Statistik.
 import { wirtschaftBild } from "../../../../../modules/planspiel1215/host/wirtschaftModell1222.js";
+import { betrieb } from "./welt-betrieb-1225.js";
 
 const zeile = (baustelle, anr, kosten, erloes, art, mehr = {}) => ({ baustelle, anr, kunde: "Muster AG", anzahl: 10, kosten, erloes, eingegangen: erloes, margeBasis: "rechnung", arbeitFehlt: false,
   _ct: { kosten: kosten * 100, erloes: erloes * 100, kraftstoff: 0, material: 0, unterkunft: 0, kfz: 0, pauschal: 0, sonstigeRest: 0, ...art }, ...mehr });
@@ -31,6 +32,7 @@ export const quellen = () => {
 statistikZeit: { zeiten: zeiten() }, statistikZahlen: zahlen(),
 mietmaterial: [{ id: "x1", bezeichnung: "Bagger", menge: 2, beginn: "2026-12-07", preisArt: "tag", preis: 10, nebenkosten: [{ art: "lieferung", betrag: 50 }] }, { id: "x2", bezeichnung: "Zaun", menge: 3, beginn: "2026-11-20", rueckgabeIst: "2026-11-30", preisArt: "pauschal", preis: 300, nebenkosten: [] }, { id: "x3", bezeichnung: "Lampe", menge: 1, beginn: "2026-12-01", preisArt: "tag" }],
     // FONCTIONS-1 24.12 : zwei erfundene Zeilen der Rentabilität
+    betriebZahlen: new Proxy({}, { get: (_, k) => (betrieb.krank[k] ? { ...betrieb.krank[k], ...betrieb.nurWagen[k] } : undefined) }),
     zahlDetail: { periode: "jahr", fuer: (periode, anker) => ({ periode, anker, weeks: [], alleKosten: [], geld: { all: [], forderungen: [] }, res: { pauschal: {}, zeilen: [{ baustelle: "Bahnhof Muster", erloes: 100, kosten: 150, material: 150, gewinn: -50, marge: -50, herkunft: [] }], summe: { erloes: 100, kosten: 150, material: 150, gewinn: -50, marge: -50, seaue: [] } } }) },
     kostenFehlen: [{ key: "material", name: "Material", view: "material", stand: "fehlt", da: 2, eintraege: [{ art: "preis", id: "a", name: "Warnweste", einheit: "Stück", raus: 0 }], teile: ["1 Artikel ohne Preis"], text: "1 Artikel ohne Preis" }, { key: "psa", name: "PSA", view: "psakleidung", stand: "leer", da: 0, eintraege: [], teile: [], text: "noch nichts eingetragen" }],
     wirtschaftKosten: {

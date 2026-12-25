@@ -31,7 +31,7 @@ const knopfVon = (s) => typeof document === "undefined" ? null : [...document.qu
 const zurueck = (el) => { if (el) try { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch { /* kein Bildlauf */ } };
 
 /** Die Teile der offenen Zahl. `z` : die Zeile ; `fest` : bleibt unter dieser Zeile (je Kunde) ; `rechne(auf, darf)` : eigene Teile statt der Rentabilität ; `wahl(name)` : diese Baustelle zeigen. `q` : was zahlTeile braucht ; `drole`, `goto` : die des Schirms. */
-export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "", rechne = null, wahl = null }) {
+export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "", rechne = null, wahl = null, nachher = null }) {
   const [alle, setAlle] = useState(false), ort = useRef(null), offen = !!(za && za.auf && za.auf.z === z);
   useEffect(() => { if (offen) zeigen(ort.current); }, [offen]);
   if (!offen) return null;
@@ -39,7 +39,7 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
   const x = rechne ? rechne(za.auf, darf) : zahlTeile({ ...q, k: jetzt, s, darf, tagWort: (t) => anzeigeTag(berlinTag(new Date(t))) }); if (!x) return null;
   const hin = (z) => zumEintrag(goto, z);
   const ln = s === "erloes" && !x.teile.length && darf("ln") ? lnZielVon({ geld: q.geld, weeks: q.weeks, baustelle: jetzt, heute: berlinTag(new Date()) }) : null;
-  const loecher = q && q.res && loestAn() ? loecherVon(za.auf, q, berlinTag(new Date())) : null;   // ZahlLoch bleibt stehen, auch wenn das Loch nach dem Druck weg ist : dort steht « Rückgängig »
+  const loecher = x.loecher && loestAn() ? x.loecher : q && q.res && loestAn() ? loecherVon(za.auf, q, berlinTag(new Date())) : null;   // ZahlLoch bleibt stehen, auch wenn das Loch nach dem Druck weg ist : dort steht « Rückgängig »
   const zeigt = alle ? x.teile : x.teile.slice(0, ZUERST), wert = s === "marge" ? prozent(x.wert) : (x.form || geld2)(x.wert), zeile = x.zeilenForm || x.form || geld2;   // Z2 24.12 : Stunden und Anzahlen (einsatzTeile1224.js)
   return (
     <div ref={ort} className="zt no-print" data-anker="statistik.zahl-teile" role="region" aria-label={tt("Woraus diese Zahl besteht")}>
@@ -50,8 +50,8 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
       {x.satz && x.satz.art === "geteilt" ? <p>{tt("Kosten geteilt")}: {geld2(x.satz.ganz)} ÷ {String(x.satz.zahl).replace(".", ",")} ({tt(x.satz.wort)}).</p> : null}
       {x.satz && x.satz.art === "median" ? <p>{tt("Der mittlere Wert dieser Baustellen.")}</p> : null}
       {x.satz && x.satz.art === "abweichung" ? <p>{tt("Diese Baustelle minus Median.")}</p> : null}
-      {!x.teile.length ? <p>{tt(s === "erloes" ? "Dieser Baustelle ist noch keine Rechnung zugeordnet." : "Hier ist nichts eingetragen.")}{ln ? <> <button type="button" className="btn sm" onClick={() => goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></> : null}</p> : null}
-      {loecher ? <Suspense fallback={null}><ZahlLoch loecher={loecher} /></Suspense> : null}
+      {!x.teile.length ? <p>{tt(s === "erloes" ? "Dieser Baustelle ist noch keine Rechnung zugeordnet." : x.nichts || "Hier ist nichts eingetragen.")}{ln ? <> <button type="button" className="btn sm" onClick={() => goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></> : null}</p> : null}
+      {loecher ? <Suspense fallback={null}><ZahlLoch loecher={loecher} nachher={nachher} /></Suspense> : null}
       <ul>{zeigt.map((t, i) => {
         const tag = t.tag ? anzeigeTag(t.tag) : "", klein = [t.wort ? tag : "", nebenText(t.neben), t.fahrzeug ? fahrzeugHerkunftText(t.fahrzeug) : ""].filter(Boolean).join(" · "), tat = t.sprung ? () => za.um(t.sprung.k, t.sprung.s, t.sprung.oben ? "oben" : fest ? z : t.sprung.k) : t.wahl && wahl ? () => { za.zu(); wahl(t.wahl); } : t.ziel ? () => hin(t.ziel) : null;
         const inhalt = <><span className="zt-wort"><span>{t.name ? t.wort : t.wort ? tt(t.wort) : tag}{t.nr ? ` ${t.nr}` : ""}</span>{klein ? <small>{klein}</small> : null}</span><span className="zt-geld">{zeile(t.betrag)}</span><span className="zt-pfeil" aria-hidden="true">{tat ? "›" : ""}</span></>;
