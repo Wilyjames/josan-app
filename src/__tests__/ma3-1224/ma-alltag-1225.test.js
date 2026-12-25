@@ -43,6 +43,18 @@ it.each([
   ["will mehr schichten", "g:ma_anliegen"],
   ["sag dem chef danke", "g:ma_nachricht"],
   ["ausweis verloren", "g:ma_anliegen"],
+  ["schicht dauert länger bis 18 uhr", "g:ma_nachricht"],
+  ["heute nur bis 12 gearbeitet", "g:ma_ist"],
+  ["schicht ausgefallen heute", "g:ma_nachricht"],
+  ["wegen regen abgebrochen", "g:ma_nachricht"],
+  ["spesen 24 euro parkticket", "g:ma_anliegen"],
+  ["kann ich das auto übers wochenende behalten", "g:ma_nachricht"],
+  ["ich gebe den bus an enno", "g:ma_nachricht"],
+  ["bleibe eine nacht länger", "g:ma_nachricht"],
+  ["ab wann urlaub möglich", "g:ma_anliegen"],
+  ["mir geht es nicht gut gehe heim", "unterwegs"],
+  ["vertrag kopie bitte", "g:ma_anliegen"],
+  ["kündigung", "unterwegs"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maBitten("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maBitten("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maBitten("hab getankt 60 liter 98 euro")).toBe(null); });
