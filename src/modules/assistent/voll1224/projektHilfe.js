@@ -50,7 +50,8 @@ export function einProjekt(satz, projekte, bsp) {
   return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 
-export const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
+/** Gerechnet, nicht gesucht : ein Tag, der keiner ist, ließ die Schleife nie enden (S1 25.12). */
+export const montag = (iso) => { const t = new Date(`${iso}T12:00:00Z`).getUTCDay(); return Number.isFinite(t) ? berlinTagPlus(iso, -((t + 6) % 7)) : iso; };
 export const kwVonTag = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
 /** Le lundi de la semaine dite (KW, letzte, diese, nächste) ; la KW la plus proche d'aujourd'hui ; `null` : aucune semaine dite. */
 export function wocheDit(satz, jetzt) {

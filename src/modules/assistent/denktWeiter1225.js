@@ -43,7 +43,7 @@ function kommt(k) {
 /** Ein Fahrzeug fällt aus : wer es hatte, braucht ein anderes. */
 function wagenWeg(k, { unfall = false } = {}) {
   const n = k.person && txt(k.person.name), t = k.von || k.heute;
-  return [...(n ? [S(`Anderes Fahrzeug für ${n}`, `Gib ${n} ab ${am(t)} ein freies Fahrzeug`, "fuhrpark")] : []), ...(k.wagen ? [S("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${k.wagen} am ${am(berlinTagPlus(k.heute, 1))} um 8 Uhr an: Schaden ansehen`, "fuhrpark")] : []), ...(unfall && k.wagen ? [S("Meldung an die Versicherung", `Bereite die Meldung an die Versicherung für ${k.wagen} vor, Panne am ${am(k.heute)}: ${k.titel}`, "fuhrpark")] : [])];
+  return [...(n ? [S(`Anderes Fahrzeug für ${n}`, t <= berlinTagPlus(k.heute, 1) ? `Gib ${n} ein freies Fahrzeug` : `Gib ${n} ab ${am(t)} ein anderes Fahrzeug`, "fuhrpark")] : []), ...(k.wagen ? [S("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${k.wagen} am ${am(berlinTagPlus(k.heute, 1))} um 8 Uhr an: Schaden ansehen`, "fuhrpark")] : []), ...(unfall && k.wagen ? [S("Meldung an die Versicherung", `Bereite die Meldung an die Versicherung für ${k.wagen} vor, Panne am ${am(k.heute)}: ${k.titel}`, "fuhrpark")] : [])];
 }
 const AUFGABE = (k, was, an) => `Weise ${EIGEN[an]} eine Aufgabe zu: ${was}, bis ${am(berlinTagPlus(k.heute, 2))}`;
 /** Der Leistungsnachweis ist da : jetzt die Rechnung. Rechnungen schreibt ihr in Lexoffice ; Wily legt die Arbeit dorthin, wo sie gemacht wird. */
@@ -79,12 +79,15 @@ const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
  * Die Schritte, deren Karte jetzt geht. `lies(satz)` → die gelesene Karte ({ befehl }) oder null ; so liest dieselbe Stelle wie bei einem gesagten Satz.
  * → [{ text, satz, befehl, wirkung, alle }] ; wer eine Sache nicht selbst darf, bekommt sie als Aufgabe für den, der es darf.
  */
-export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lies, max = MAX } = {}) {
+export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lies, waehlen = null, max = MAX } = {}) {
   const l = naechste(befehl, { welt, jetzt }), aus = [], drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
   const geht = (b) => !!b && !!b.auftrag && !b.blockiert && !b.antwort && L(b.auftrag.schritte).length > 0;
   for (const s of l) {
     if (aus.length >= max) break; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
     if (!geht(b) && b && b.fremd && s.an && s.an !== drole && EIGEN[s.an]) { satz = AUFGABE(k, s.satz.replace(/:\s/gu, ", "), s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
+    if (!geht(b) && waehlen && b && b.blockiert && !b.fremd && !b.antwort) {   // nur noch eine Wahl offen (« Welches Fahrzeug? ») : der Knopf öffnet die Karte mit ihrer Auswahl
+      let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
+    }
     if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
     aus.push({ text, satz, befehl: b, wirkung, alle: !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
   }
