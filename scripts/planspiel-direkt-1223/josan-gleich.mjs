@@ -7,6 +7,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright'), WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), OEFF = path.join(WURZEL, 'public'), DAT = process.argv[2], ZIEL = path.join(WURZEL, 'src/modules/planspielFassung/josan/__tests__')
 const D = Object.fromEntries(['d1', 'd2', 'd3'].map((k) => [k, JSON.parse(fs.readFileSync(path.join(DAT, k + '.json'), 'utf8'))]))
+delete D.d3.vorab   // die Seite soll selbst rechnen: Die Vorberechnung im Muster stammt vom Kern, mit dem es gebaut wurde
 const ART = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.json': 'application/json' }
 const HUELLE = '<!DOCTYPE html><html lang="de"><meta charset="utf-8"><style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%;display:block}</style><script>window.POST=[];addEventListener("message",e=>POST.push(e.data))</script><iframe id="r" src="/planspiel-fassung/direkt.html"></iframe></html>'
 const srv = http.createServer((q, a) => { const u = new URL(q.url, 'http://x').pathname, f = path.join(OEFF, u); if (u === '/') { a.writeHead(200, { 'content-type': ART['.html'] }); return a.end(HUELLE) } if (f.startsWith(OEFF) && fs.existsSync(f) && fs.statSync(f).isFile()) { a.writeHead(200, { 'content-type': ART[path.extname(f)] || 'application/octet-stream' }); return a.end(fs.readFileSync(f)) } a.writeHead(404); a.end() })
@@ -31,7 +32,8 @@ try {
 } finally { await b.close(); srv.close() }
 if (process.argv.includes('--schreiben')) {
   const ohneBetrag = (t) => t.replace(/-?\d[\d.]*(?:,\d+)? €/g, '1,00 €'), d1 = D.d1, d2 = D.d2, k = D.d3.kern
-  const klein = { D1: { h: d1.h, def: d1.def, bahn: d1.bahn, ma: d1.ma.map((m) => ({ n: m.n })), bs: d1.bs.map((m) => ({ n: m.n })), o: d1.o.map((o) => ({ a: o.a, n: o.n, k: o.k, f: o.f, w: o.a === 'schicht' ? (o.w || []).slice(0, 1) : [] })) }, D2: { sh: d2.sh, f: d2.f, pr: { l: { uk: { z: d2.pr.l.uk.z } } } }, kern: { ...k, tarif: {}, vertrag: {} }, ged: { p: Object.fromEntries(Object.entries(D.d3.ged.p).map(([i, e]) => [i, { n: e.n, zu: e.zu, g8: e.g8, dw: e.dw, bs: e.bs }])) } }
+  const GL = new Map(); d1.o.forEach((o, i) => { const q = JSON.stringify(o); if (!GL.has(q)) GL.set(q, i) })   // welche Einträge ungekürzt wortgleich sind, bleibt erkennbar
+  const klein = { D1: { h: d1.h, def: d1.def, bahn: d1.bahn, ma: d1.ma.map((m) => ({ n: m.n })), bs: d1.bs.map((m) => ({ n: m.n })), o: d1.o.map((o) => ({ gl: GL.get(JSON.stringify(o)), a: o.a, n: o.n, k: o.k, f: o.f, w: o.a === 'schicht' ? (o.w || []).slice(0, 1) : [] })) }, D2: { sh: d2.sh, f: d2.f, pr: { l: { uk: { z: d2.pr.l.uk.z } } } }, kern: { ...k, tarif: {}, vertrag: {} }, ged: { p: Object.fromEntries(Object.entries(D.d3.ged.p).map(([i, e]) => [i, { n: e.n, zu: e.zu, g8: e.g8, dw: e.dw, bs: e.bs }])) } }
   fs.writeFileSync(path.join(ZIEL, 'stadt.b64'), zlib.deflateRawSync(ohneBetrag(JSON.stringify(klein)), { level: 9 }).toString('base64')); const { texte, ...rest } = aus
   fs.writeFileSync(path.join(ZIEL, 'stadt-bildschirm.json'), ohneBetrag(JSON.stringify({ was: 'Vom Bildschirm der Stadt gelesen (scripts/planspiel-direkt-1223/josan-gleich.mjs), Daten anonym.', ...rest, woche: Object.values(texte).join(' ') })))
 } else console.log(JSON.stringify(aus, null, 1))
