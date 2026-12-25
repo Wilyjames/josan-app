@@ -116,4 +116,23 @@ export function filmVorgaenge(q, o) {
   }
   return { vorgaenge: aus.sort((a, b) => (a.id < b.id ? -1 : 1)), nichtGelesen }
 }
+/**
+ * Les gestes que le journal ne garde pas : remise de PSA et sa signature, message de la Dispo-Gruppe, message à toute l'équipe → [{ id, zeit, art, von, nach, text, quelle }]. Jamais le texte d'un message.
+ * `von` / `nach` : 'ma.N', 'prof.<drole>' ou une maison de la ville par son nom.
+ * @param q { psa, gruppe, team } ; null : pas lisible
+ */
+export function filmGesten(q, o) {
+  const aus = [], nichtGelesen = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }, buero = (d) => (HAUS.test(txt(d)) ? 'prof.' + txt(d) : 'verwaltung')
+  const dazu = (art, qa, id, t, von, nach, text) => { if (t != null && t >= o.von && t < o.bis && t <= o.jetzt) aus.push({ id: `${art}:${id}`, zeit: t, art, von, nach, text, quelle: { art: qa, id: String(id), zeit: t } }) }
+  if (!Array.isArray(q.psa)) nichtGelesen.push('Schutzkleidung')
+  for (const a of L(q.psa)) { const p = a ? o.person(a.mitarbeiter_id, '') : -1; if (p < 0) continue; const was = `${kurz(a.artikel_name) || 'Schutzkleidung'}, ${Number(a.menge) || 0} Stück`
+    dazu('psa_ausgabe', 'PSA-Ausgabe', a.id, zeit(a.created_at ?? a.ausgegeben_am), 'material', 'ma.' + p, `Schutzkleidung ausgegeben: ${was}`)
+    dazu('psa_ausgabe_unterschrieben', 'PSA-Ausgabe', a.id, zeit(a.unterschrieben_am), 'ma.' + p, 'material', `Ausgabe unterschrieben: ${was}`)
+    dazu('psa_ausgabe_storniert', 'PSA-Ausgabe', a.id, zeit(a.storniert_am), 'material', 'material', `Ausgabe storniert: ${was}`) }
+  const G = q.gruppe, wer = new Map(L(G && G.mitglieder).map((m) => [m && m.id, m && m.drole])); if (!G || !Array.isArray(G.nachrichten)) nichtGelesen.push('Gruppe der Disposition')
+  for (const n of L(G && G.nachrichten)) if (n && n.id != null) dazu('gruppe_geschrieben', 'Dispo-Gruppe', n.id, zeit(n.ts), buero(wer.get(n.von)), 'kommunikation', 'Nachricht in der Gruppe der Disposition')
+  if (!q.team || !Array.isArray(q.team.nachrichten)) nichtGelesen.push('Nachrichten an alle')
+  for (const n of L(q.team && q.team.nachrichten)) if (n && n.id != null) dazu('team_geschrieben', 'Nachricht an alle', n.id, zeit(n.ts), n.seite === 'dispo' ? buero(n.drole) : 'mitarbeiter', 'kommunikation', n.dringend ? 'Dringende Nachricht an alle' : 'Nachricht an alle')
+  return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen }
+}
 export const kleinName = klein
