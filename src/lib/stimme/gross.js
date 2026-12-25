@@ -38,6 +38,11 @@ export function grossSchreiben(text, nomen) {
   });
 }
 /** Was der Motor im Bericht regelmäßig verwechselt und der Satz selbst verrät : « 6 man » → « 6 Mann » ; « die Lieferung kann 2 Stunden zu spät » → « kam » (ohne Tunwort dahinter) ; « im Lager vielen Schrauben » → « fehlen ». */
-export const berichtRichten = (text) => String(text || "").replace(/(^|\s)(\d+) man(?=\s|$|[.,])/gi, "$1$2 Mann").replace(/\bkann((?: \S+){0,4}? zu spät)(?! (?:kommen|sein|werden|losfahren|anfangen))/g, "kam$1").replace(/\btüv v\b/gi, "tüv").replace(/((?:^|\s)(?:lager|büro|hier|es|uns|noch|baustelle|unterkunft)) vielen(?! dank)(?=\s)/gi, "$1 fehlen");
+export const berichtRichten = (text) => String(text || "").replace(/(^|\s)(\d+) man(?=\s|$|[.,])/gi, "$1$2 Mann").replace(/\bkann((?: \S+){0,4}? zu spät)(?! (?:kommen|sein|werden|losfahren|anfangen))/g, "kam$1").replace(/\btüv v\b/gi, "tüv").replace(/((?:^|\s)(?:lager|büro|hier|es|uns|noch|baustelle|unterkunft)) vielen(?! dank)(?=\s)/gi, "$1 fehlen").replace(/\bwieviel(e?)\b/g, "wie viel$1").replace(/\berwartet (?=auf (?:mich|dich|uns|euch|ihn|sie|den|die|das|dem|einen|eine|einem|einer)\b)/g, "er wartet ");
+/** « die zu fahrt » → « die Zufahrt » : hinter einem Artikel steht kein « zu », « an », « aus » vor einem Hauptwort ; zusammen ist es ein Wort der Liste. */
+export const zusammenZiehen = (text, nomen) => (nomen && nomen.size ? String(text || "").replace(/(^|\s)(der|die|das|den|dem|des|eine?|einen|einem|einer|keine?|unsere?|eure?)( )(zu|ab|an|auf|aus|ein|um|vor|über|unter|nach|bei|mit) (\p{L}+)/giu, (x, l, art, _, p, w) => (nomen.has((p + w).toLowerCase()) ? `${l}${art} ${p}${w}` : x)) : String(text || ""));
+/** Schimpfwörter, die der Motor statt eines undeutlichen Wortes schreibt : in einem Bericht oder Chat steht dafür « … », und die Person sieht es. */
+const DERB = /^(fick\p{L}*|gefickt\p{L}*|schei(ß|ss)\p{L}*|arsch\p{L}*|fotze\p{L}*|nutte\p{L}*|hure\p{L}*|schlampe\p{L}*|wichs\p{L}*|pimmel|schwanz|titten|nazi\p{L}*|hitler|sex|porno\p{L}*|vergewaltig\p{L}*)$/iu;
+export const derb = (wort) => DERB.test(String(wort || ""));
 /** Ein Stück Bericht, fertig geschrieben. */
-export const berichtSchreiben = (text, nomen) => grossSchreiben(satzzeichen(berichtRichten(text)), nomen);
+export const berichtSchreiben = (text, nomen) => grossSchreiben(satzzeichen(zusammenZiehen(berichtRichten(text), nomen)), nomen);

@@ -23,7 +23,7 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
+import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js"; import { stundenZeile } from "./planStunden1225.js";
 import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
@@ -163,7 +163,7 @@ export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPl
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null } = {}) {
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null, erfahrung = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const roh = ziel || {}, dos = roh.kaesten ? kastenZiel([...stand.weeks].map(wocheEntpacken).filter(Boolean).find((w) => montagVon(w) === roh.montag), roh, { heute, uhrJetzt }) : null, z = dos ? { ...roh, ...dos.ziel } : roh, baustelle = txt(z.baustelle) || "Neue Baustelle";
@@ -189,15 +189,19 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const uhr = /^\d{2}:\d{2}$/;
   // T6 : ce que le chantier a vraiment demandé la dernière fois corrige les hypothèses (jamais ce que la personne a dit elle-même)
   const zeitGesagt = uhr.test(txt(z.von)) && uhr.test(txt(z.bis)), tageGesagt = liste(z.tage).length > 0, teamGesagt = liste(z.posten).length > 0;
-  const gelesen0 = hypothesenLernen(lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
+  //  le dernier plan pris par « Ja » pour ce chantier (planErfahrung1225.js) : sa semaine compte aussi quand l'écran ne l'a pas chargée ; pas encore tout abgerechnet : ni Team ni jours n'en sont tirés
+  const e = lernen ? erfahrung : null, g0 = lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, g1 = e && e.gebraucht && (!g0 || e.montag >= g0.montag) ? e.gebraucht : g0;
+  const g = g1 && e && e.offen && g1.montag === e.montag ? { ...g1, personen: null, tage: [] } : g1;
+  const gelesen0 = hypothesenLernen(g, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
     plan: { personen: muster ? muster.posten.reduce((n, p) => n + p.anzahl, 0) : null, tage: [0, 1, 2, 3, 4], von: muster ? muster.von : null, bis: muster ? muster.bis : null } });
   // A1 (erfahrung:lehre_wirkt_1224) : une leçon écrite pour ce Kunde passe avant ce qui a tourné, jamais avant ce que la personne vient de dire ; sans `lehren` : rien
   const L = lehren && lehren.length ? hypothesenMitLehre(gelesen0, lehreAmOrt(lehren, [...stand.weeks].map(wocheEntpacken).filter(Boolean).sort((a, b) => txt(montagVon(b)).localeCompare(txt(montagVon(a)))), baustelle, { tage: tageGesagt ? liste(z.tage) : null }),
     { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, zeit: zeitGesagt } }) : gelesen0;
+  const zuletzt = e && (!g1 || e.montag >= g1.montag) ? stundenZeile(e, L.gelernt) : null, gelerntAlle = zuletzt ? [zuletzt, ...L.gelernt] : L.gelernt;
   const lern = (feld) => L.gelernt.find((x) => x.feld === feld && x.gilt);
   const sVon = zeitGesagt ? txt(z.von) : lern("zeit") ? L.von : uhr.test(txt(z.von)) ? txt(z.von) : muster ? muster.von : null, sBis = zeitGesagt ? txt(z.bis) : lern("zeit") ? L.bis : uhr.test(txt(z.bis)) ? txt(z.bis) : muster ? muster.bis : null;
   if (!sVon || !sBis) return yield ende1({ gelesen: true, schreibt: false, kopie: true, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: "Keine Schichtzeit: im geladenen Plan steht keine Schicht, sag die Uhrzeit dazu." });
-  for (const x of L.gelernt) annahmen.push({ feld: x.feld + (x.gilt ? "_gelernt" : "_gesagt"), text: x.text, gelernt: true });
+  for (const x of gelerntAlle) annahmen.push({ feld: x.feld + (x.gilt ? "_gelernt" : "_gesagt"), text: x.text, gelernt: true });
   if (!lern("zeit") && (!uhr.test(txt(z.von)) || !uhr.test(txt(z.bis)))) annahmen.push({ feld: "zeit", text: `Annahme: ${sVon}–${sBis} Uhr, ${eigene.length ? "wie die häufigste Schicht dieser Baustelle" : "wie die häufigste Schicht im Plan"}.` });
   const wt = liste(z.tage).map((d) => Math.trunc(d)).filter((d) => d >= 0 && d <= 6);
   const tageAlle = wt.length ? [...new Set(wt)].sort((a, b) => a - b) : lern("tage") ? L.tage : [0, 1, 2, 3, 4];
@@ -212,7 +216,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const team = gegeben.length ? gegeben : teamVerteilen(z.anzahl != null ? z.anzahl : lern("team") ? L.personen : muster ? muster.posten.reduce((s, p) => s + p.anzahl, 0) : 0, muster ? muster.posten : []);
   if (!gegeben.length && team.length) annahmen.push({ feld: "team", text: `Annahme: ${team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}, verteilt wie das häufigste Team ${eigene.length ? "dieser Baustelle" : "im Plan"}.` });
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
-    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: L.gelernt };
+    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: gelerntAlle };
   if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
   if (!team.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Kein Posten gewählt: sag, wie viele Personen gebraucht werden." });
 

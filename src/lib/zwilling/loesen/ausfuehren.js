@@ -27,10 +27,10 @@ export const ohneKlammer = (t) => txt(t).replace(/(\d+)( (?:[^\s\d()]+ )?[^\s\d(
 /** Ein Schlüssel der Datenbank steht nie auf dem Bildschirm (« Kollision: state:… »). */
 const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)]*\))?(?::\s*\S+)?\s*$/iu.test(s) || /\bstate:[a-z]/iu.test(s) ? "Jemand hat das gerade gleichzeitig geändert. Bitte noch einmal versuchen." : s; };
 const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
-function ergebnisRein(r, dinge) {
+export function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}), ...(r && r.weiter && txt(r.weiter.ursache) && dingeRein(r.weiter.dinge).length ? { weiter: { ursache: txt(r.weiter.ursache), dinge: dingeRein(r.weiter.dinge) } } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 /** Gelöst : die neue Messung geht in Sekunden an den gemeinsamen Zustand, sonst steht die gelöste Sache noch eine Minute im Band und in der Liste. */
@@ -49,6 +49,10 @@ const keinWeg = (id, wer) => { const l = alleLoesungen().find((x) => x.id === id
 async function mitAufgabe(r, l, ursache, dinge, wer) {
   if (!r.getan.length || r.rest || !dossierAn() || !loestWirklich(l.porte, l.id)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
   try { const x = await f({ geloest: relaisVon(ursache, dinge.filter((d) => da.has(d.id))), davor: r.zurueck }, wer); return x ? { ...r, zurueck: x.zurueck, hinweis: [r.hinweis, x.hinweis].filter(Boolean).join(" ") } : r; } catch (e) { console.warn("[zwilling-loesen] Relais", e && e.message); return r; }
+}
+/** Während die Stadt fragt, ob das Netz trägt : die Türen holen, und was die Tür « <porte>Vorab » schon lesen kann (Z4, 25.12.2026). Schreibt nichts, urteilt nichts, wirft nie. */
+export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
 }
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {

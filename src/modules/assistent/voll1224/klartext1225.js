@@ -129,7 +129,7 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
 export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...VIER, ...R] : [...VORNE, ...DREI, ...VIER, ...R, ...MEHR], roh, z);
 /** Dieselben Regeln für einen Satz, den ein Geste schon nähme : nur die, die ein falsch gelesenes Wort richtigstellen (klartextDrei1225.js, drittes Feld). */
 export const klartextVor = (roh, z) => lauf(DREI_VOR, roh, z);
-const DREI_VOR = DREI.filter((r) => r[2]);
+const DREI_VOR = [...DREI, ...VIER].filter((r) => r[2]);
 function lauf(regeln, roh, { welt = null, jetzt = new Date(), kontext = null } = {}) {
   const q = txt(roh); if (!q || q.length > 260 || FRAGT.test(q) || !(kontext && kontext.drole) || /["„“]/u.test(q)) return null; const s0 = schriftdeutsch(q, jetzt).replace(/[.!]+$/u, "").replace(/(\d+)(\s+\p{L}+)?\s*,?\s+(?:oder|nee?|besser|lieber)\s+(?:mach|nimm|lieber|besser)\s+(\d+)/iu, "$3$2"), s = selbstKorrektur(s0, welt) || s0, heute = berlinTag(jetzt); if (FRAGT.test(s)) return null;
   let P = genannte(s, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0]); const viele = genannte(s, maVon(welt)).some((l) => l.length > 1); if (viele) return null; if (!P.length) { const n = maVon(welt).map((m) => txt(m && m.name)).filter(Boolean), l = n.filter((v) => { const z = v.split(/\s+/u).at(-1); return z.length > 4 && new RegExp(`(?:^|[^\\p{L}-])${z.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}-])`, "u").test(q) || (z.length > 6 && !/^(?:beispiel|entwurf|testmann|muster\p{L}*)$/iu.test(z) && new RegExp(`(?:^|\\s)(?:de[nmr]|die|herrn?|frau)\\s+${z}(?![\\p{L}-])`, "iu").test(q)); }); if (l.length === 1) P = l; } const O = orteImSatz(s, welt);

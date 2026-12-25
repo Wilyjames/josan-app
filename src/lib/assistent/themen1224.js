@@ -570,4 +570,13 @@ export const THEMEN = [
   ["wi-f30", "", "schuldet|schulden|zahlen geld|uns dicksten|hochsten|grossten|zuerst|meisten"],
   ["koo-f7", "", "pause* nachtschicht*|eingetragen|wie_lange|schicht", "pause"],
   ["ln-f1", "", "monatsabschluss|monat|dezember|november|januar baustelle* komplett|vollstandig|fertig +schon !@auto"],
+  // S1 25.12 : was noch keine Antwort hatte
+  ["wi-f4", "", "gemeinkosten*|overhead* !anteil !satz", "gemeinkosten"],
+  ["koo-f7", "", "profil ich|mein|meinem|bin angemeldet|eingeloggt|unterwegs", "meinerolle"],
+  ["koo-f7", "B", "foto|fotos|bilder|baustellenfoto*|baufoto* baustelle*|baustellenfoto*|baufoto*|gibt|zeig|wo !profil* !*profil* !@auto !@schaden !beleg*", "baufotos"],
+  ["koo-f7", "B", "pause* lang|lange|viel|minuten|dauert|dauer !zusammen", "pausenlaenge"],
+  ["koo-f7", "", "kontenrahmen|skr03|skr04|skr", "kontenrahmen", "lohn,statistiker,chefin,master,verwaltung"],
+  ["koo-f7", "", "mindestlohn* aufstocken|aufstockung*|aufgestockt", "aufstockung"],
+  ["koo-f7", "J", "projekt*|auftrag* archivier*|archiv", "projektarchiv", "projektmanager,chefin,master,lnb"],
+  ["koo-f7", "", "welche|welches|was rolle|profil ich|angemeldet !hat !von", "meinerolle"],
 ];

@@ -250,3 +250,12 @@ it("alle Schichten absagen ist nie eine Nachricht an alle ; Lücken, frei für i
   expect(U("ich brauch den bruno dringend am dienstag in testdorf")).toBe("Versetze Bruno Probst-Probe am 29.12.2026 nach Testdorf BÜ"); expect(U("mach aus der sakra in musterstadt am dienstag einen helfer")).toMatch(/^Ändere die Funktion von .+ am 29\.12\.2026 auf 200 HELFER$/u);
   expect(U("schieb die ganze mannschaft von musterstadt dienstag nach testdorf")).toMatch(/^Versetze .+ und .+ am 29\.12\.2026 nach Testdorf BÜ$/u); expect(planOrdre("kira und bruno zusammen nach testdorf am dienstag", welt())).toBe(true);
 });
+it("Schichten kürzer oder länger (S2) : Wily rechnet aus dem Plan, eine Karte für die ganze Woche, alles zurück", async () => {
+  const u = (b, d) => weeks[1].blocks[b].days[d].uhrzeit, orig = weeks[1].blocks[0].days.map((x) => x.uhrzeit);
+  await hin("Kürze die Schichten in Musterstadt nächste Woche um eine Stunde", (k) => { expect(k.id).toBe("po_versatz"); expect(k.zeilen[1][1]).toBe("07:00-15:00 wird 07:00-14:00"); expect(u(0, 0)).toBe("07:00-14:00"); expect(weeks[1].blocks[0].days.filter((x) => x.uhrzeit === "07:00-14:00").length).toBeGreaterThan(3); }); expect(weeks[1].blocks[0].days.map((x) => x.uhrzeit)).toEqual(orig);
+  await hin("Verlänger die Schicht in Testdorf am Dienstag um eine halbe Stunde", () => expect(u(3, 1)).toBe("06:00-14:30"));
+  await hin("Mach die Schicht in Testdorf am Dienstag 2 Stunden später", () => expect(u(3, 1)).toBe("08:00-16:00")); await hin("Mach die Schicht in Testdorf am Dienstag 30 Minuten früher", () => expect(u(3, 1)).toBe("05:30-13:30"));
+  const m = await lies("Mach die Schicht in Probeheim am Dienstag 3 Stunden später"); expect([m.text, m.schritte.length]).toEqual([expect.stringMatching(/der nächste Tag, um 01:00 Uhr/u), 0]);
+  expect((await lies("Kürze die Schicht in Testdorf am Dienstag um 9 Stunden")).text).toMatch(/So viel kürzer geht nicht/u); expect((await lies("Kürze die Schichten in Musterstadt um eine Stunde")).text).toMatch(/./u);
+  for (const s of ["Kürze die Pause in Testdorf am Dienstag um 10 Minuten", "Wie lange geht die Schicht in Testdorf am Dienstag?"]) expect((await lies(s)).id, s).not.toBe("po_versatz");
+});

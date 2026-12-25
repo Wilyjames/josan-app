@@ -7,7 +7,7 @@ import { imFeldMarkieren, stueckeVon } from "../diktatPruefen.js";
 const SATZ = { fontSize: "var(--fs-md)", lineHeight: 2, whiteSpace: "pre-line" };
 const UNSICHER = { display: "inline", margin: 0, padding: "var(--sp-1) 0", border: 0, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer", textDecoration: "underline wavy", textUnderlineOffset: 4 };
 
-export default function DiktatPruefen({ text, unsicher, feldId, zu }) {
+export default function DiktatPruefen({ text = "", unsicher = [], feldId, zu }) {
   const l = stueckeVon(text, unsicher); if (!l.some((x) => x.frag)) return null;
   return (
     <div className="tb-diktat-frage" role="group" aria-label={tt("Unterstrichene Wörter bitte prüfen")} data-anker="tagesbericht.diktat.pruefen">

@@ -53,6 +53,14 @@ describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
     const x = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV" })]), { jetzt: JETZT, loesen }).schritte[0], f = nachDruck([], x, { getan: ["1", "2"], nicht: [] }); expect(f).toEqual([x]); expect(nachDruck(f, x, { getan: ["1", "2"] })).toEqual([x]);
     expect(nachDruck([], x, { getan: ["1"], nicht: [["2", "nein"]] })).toEqual([]); expect(nachDruck(f, x, { getan: ["1"], zurueckgenommen: true })).toEqual([]); expect(nachDruck(f, x, { getan: [], wiederOffen: true })).toEqual([]);
   });
+  it("ohne Tag oder erst später : nicht in der Zahl der Woche, aber mit Knopf da (Lohn : Tankbelege) ; fremd oder von anderen entschieden : nie", () => {
+    const w = wocheFertig(liste([e("a", { tag: "", schwere: "info", was: "Tankbeleg" }), e("b", { tag: "", schwere: "info", was: "Tankbeleg" }), e("d", { tag: "2027-01-30", regel: "lose" }), e("k", { tag: "2027-01-30", was: "Später" }), e("g", { tag: "", meins: false }), e("h", { tag: "", entscheidet: "Chefin" })]), { jetzt: JETZT, loesen });
+    expect([w.schritte.length, w.sachen, w.danach.map((x) => x.eintraege.length), w.spaeter.zahl]).toEqual([0, 0, [2, 1], 2]);
+  });
+  it("Lohn : Stunden, die nicht zum Plan passen, sind sein Schritt (die Liste hat dafür nur eine Zahl) ; was andere tragen und er regeln kann, steht als Hilfe da, nie eine bloße Aufgabe", () => {
+    const l = (n) => ({ ...liste([e("a", { meins: false }), e("b", { meins: false, regel: "lose" })]), zahlen: { lohnStunden: n } }), lo = (x) => ({ ...loesen(x), eigen: x[0].id !== "b" }), f = (n, profil) => wocheFertig(l(n), { jetzt: JETZT, loesen: lo, profil });
+    expect([f(3, "lohn").schritte.length, f(3, "lohn").danach.map((x) => x.id), f(3, "lohn").helfen.map((x) => x.eintrag.id)]).toEqual([0, ["lohn-stunden"], ["a"]]); expect(f(0, "lohn").danach).toEqual([]); expect(f(3, "chefin").danach).toEqual([]);
+  });
   it("was « fertig » nicht zählt, wird genannt : später, ohne Tag, dringend bei anderen", () => {
     const w = wocheFertig(liste([e("a", { tag: "2026-12-30" }), e("b", { tag: "2026-12-29" }), e("c", { tag: "", schwere: "info" }), e("d", { meins: false, schwere: "rot" }), e("f", { meins: false }), e("g", { entscheidet: "Chefin", dringend: true })]), { jetzt: JETZT, loesen });
     expect(w.schritte).toEqual([]); expect(w).toMatchObject({ ganz: true, spaeter: { was: "Sache b", tag: "2026-12-29", zahl: 2 }, ohneTag: 1, andere: 2 }); expect(wocheFertig(liste([]), { jetzt: JETZT, loesen })).toMatchObject({ ganz: true, spaeter: null, ohneTag: 0, andere: 0 });
@@ -75,8 +83,9 @@ const bank = { tueren: { werJetzt: wer, ausfuehren: async (x) => ({ ok: true, ge
 const root = createRoot(document.getElementById("wurzel")); window.__weg = [];
 window.__geprueft = (u, id) => { const k = schluessel(u, [{ id }], wer()); erledigtLegen(k, { ...erledigtLesen(k), beweis: { stand: "geprueft", satz: "Gelöst um 07:00 · geprüft", schritte: [], offen: [] } }); };
 window.__roh = (x) => root.render(h(Weg, { key: Math.random(), bank, sonst: h("p", null, "SONST"), ctx: { tt: (y) => y, tueren: { gehZu: () => true } }, woche: wocheFertig({ gelesen: true, laedt: [], nichtGelesen: [], gruppen: [], ...x }, { jetzt: Date.parse("2026-12-24T17:42:00Z"), loesen: () => null }) }));
-window.__liste = (ids, mehr = {}) => root.render(h(StrictMode, null, h(Weg, { bank, tuer: { an: () => true, wer, zeigen: () => true, bauen: async (x) => { window.__weg.push([x.zurueck.filter.schritt, x.zurueck.reiter, x.zurueck.scroll >= 0]); return null; }, oeffnen: () => true }, ctx: { tt: (x) => x, tueren: { gehZu: () => true } }, woche: wocheFertig({ gelesen: true, laedt: [], nichtGelesen: [], gruppen: [], eintraege: ids.map((i) => ({ id: "e" + i, regel: "r" + (i > 9 ? i - 10 : i), was: "Sache " + i, tag: "2026-12-26" })), ...mehr },
-  { jetzt: Date.parse("2026-12-24T17:42:00Z"), loesen: (l) => ({ ursache: U[(+l[0].id.slice(1) % 10) - 1], dinge: l.map((x) => ({ id: "ding:" + x.id })), eigen: true }) }) })));`;
+const anders = (w, ja) => (ja ? { ...w, schritte: w.schritte.map((x) => ({ ...x, id: "anders:" + x.id })) } : w);
+window.__liste = (ids, { neuerName = false, ...mehr } = {}) => root.render(h(StrictMode, null, h(Weg, { bank, tuer: { an: () => true, wer, zeigen: () => true, bauen: async (x) => { window.__weg.push([x.zurueck.filter.schritt, x.zurueck.reiter, x.zurueck.scroll >= 0]); return null; }, oeffnen: () => true }, ctx: { tt: (x) => x, tueren: { gehZu: () => true } }, woche: anders(wocheFertig({ gelesen: true, laedt: [], nichtGelesen: [], gruppen: [], eintraege: ids.map((i) => ({ id: "e" + i, regel: "r" + (i > 9 ? i - 10 : i), was: "Sache " + i, tag: "2026-12-26" })), ...mehr },
+  { jetzt: Date.parse("2026-12-24T17:42:00Z"), loesen: (l) => ({ ursache: U[(+l[0].id.slice(1) % 10) - 1], dinge: l.map((x) => ({ id: "ding:" + x.id })), eigen: true }) }), neuerName) })));`;
 let c, page; beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) { const skript = await buendeln(BUEHNE); page = await c.browser.newPage(); page.on("pageerror", (x) => console.warn("page:", x.message)); await page.route(/^(https?|wss?):\/\//, (r) => r.abort()); await page.setContent('<!doctype html><html lang="de"><body><div id="wurzel"></div></body></html>'); await page.addScriptTag({ content: skript }); } }, 240000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 describe("im Browser gedrückt", () => {
@@ -89,7 +98,13 @@ describe("im Browser gedrückt", () => {
   });
   it("etwas Neues derselben Sorte ist wieder ein Schritt ; am Ende steht, dass nichts mehr zu tun ist ; unvollständig gelesen : kein Versprechen", async () => {
     if (!c.browser) return; await zeig([2]); await druck("Knopf 2"); await page.getByText("Getan fahrzeug").waitFor(); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); await zeig([12]); expect(await titel()).toBe("Noch 1, dann ist deine Woche fertig"); expect(await offen()).toBe("Sache 12");
+    await page.evaluate(() => window.__liste([])); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); const lose = (m) => ({ eintraege: [{ id: "e4", regel: "r4", was: "Sache 4", tag: "", warumDu: "Zuständig ist Kraftstoff.", ...m }] });
+    await zeig([], lose({})); expect(await titel()).toBe("Deine nächsten Schritte"); expect(await offen()).toBe("Sache 4"); await zeig([], lose({ meins: false })); expect(await titel()).toBe("Hier kannst du helfen"); expect(await page.getByText("Zuständig ist Kraftstoff.").count()).toBe(1);
     await zeig([], {}); expect(await page.locator("#wurzel").innerText()).toContain("Getan"); await zeig([3], { nichtGelesen: ["Lohn"] }); expect(await titel()).toBe("Noch 1 Schritt für diese Woche"); expect(await page.getByText("Nicht gelesen: Lohn").count()).toBe(1);
+  });
+  it("dieselbe Sache kommt unter einem anderen Namen zurück : sie steht einmal da, nicht zweimal", async () => {
+    if (!c.browser) return; await zeig([4]); await page.waitForTimeout(60); await druck("Knopf 4"); await page.getByText("Getan ln").first().waitFor(); await zeig([4, 3], { neuerName: true }); expect(await page.getByText("Sache 4").count()).toBe(1); expect(await page.getByText("Getan ln").count()).toBe(1); expect(await page.getByText("1 noch nicht bestätigt").count()).toBe(1);
+    await page.locator('[data-stand="fertig"]').filter({ hasText: "Sache 4" }).getByRole("button", { name: "Rückgängig" }).click(); await page.waitForTimeout(80); expect(await page.locator('[data-stand="fertig"]').filter({ hasText: "Sache 4" }).count()).toBe(0); expect(await page.getByText("Sache 4").count()).toBe(1);
   });
   it("nichts zu tun : nie ein Titel allein ; was kommt, was bei anderen drängt ; noch nicht gelesen : der Satz der Seite", async () => {
     if (!c.browser) return; const text = async (x) => { await page.evaluate((y) => window.__roh(y), x); await page.waitForTimeout(60); return page.locator("#wurzel").innerText(); };

@@ -75,7 +75,7 @@ export const DREI1225_GESTEN = Object.freeze([
   g("fz_notiz", "Notiz am Fahrzeug", ["fzliste"], ["fuhrpark"], /^(?:bitte\s+)?(?:schreib|trag|setz|mach|notier)\p{L}*\s.*\bnotiz\b.*:\s/iu, notizLesen, (s) => /\b(?:kastenwagen|kleinwagen|kombi|bus|auto|wagen|fahrzeug|transporter|[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d)/iu.test(s.split(":")[0]) && !/\b(?:projekt|unterkunft|termin)\b/iu.test(s.split(":")[0])),
   g("fz_doppelt", "Doppelte Schadensmeldung löschen", ["fzliste", "fzwartung"], ["fuhrpark"], /\bdoppelt\p{L}*\s+(?:schaden\p{L}*|panne\p{L}*|meldung)/iu, doppeltLesen, (s) => /\b(?:lösch|entfern|nimm|weg)/iu.test(s)),
   g("fz_tausch_zwei", "Fahrzeuge tauschen", ["fzzuord", "fzliste"], ["fuhrpark"], /^(?:bitte\s+)?tausch\p{L}*\s+(?:die\s+)?(?:fahrzeuge?|autos?|wagen)\s+(?:von|zwischen)\s/iu, tauschLesen),
-  g("person_pnr", "Personalnummer eintragen", ["loehne", "stamm"], null, /\bpersonal-?(?:nummer|nr\.?)(?!\p{L})/iu, pnrLesen, (s) => /^(?:bitte\s+)?(?:setz|gib|trag|änder)\p{L}*\s/iu.test(s)),
+  { ...g("person_pnr", "Personalnummer eintragen", ["loehne", "stamm"], null, /\bpersonal-?(?:nummer|nr\.?)(?!\p{L})/iu, pnrLesen, (s) => /^(?:bitte\s+)?(?:setz|gib|trag|änder)\p{L}*\s/iu.test(s)), wer: (d) => ["lohn", "chefin", "master"].includes(d) },
   g("gibt_nicht", "So geht es hier", null, null, /./u, nichtLesen, (s) => GIBT_NICHT.some(([re]) => re.test(s))),
 ]);
 /** Sätze, die sonst der Planungsassistent nähme (« Kopier die Rolle … »). */

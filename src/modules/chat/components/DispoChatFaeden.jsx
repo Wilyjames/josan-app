@@ -70,7 +70,7 @@ import { wochenFaeden, darfDispoChatSchreiben,
   dispoKanal, vonNameAnzeige } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import ChatAnhang from "./ChatAnhang.jsx";
+import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import ChatAnhang from "./ChatAnhang.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { teamRufnamen } from "../teamRufnamen.js"; import { useNachrichtenOffen } from "../../mitteilungen/bereichSignal.js";   // AUD-D05-G2-006
@@ -281,7 +281,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   const michName = (me && me.name) || "";
   const konv = useKonversation(faden.id, michId, { michName });
   const rk = useReaktionen(faden.id, { aus: !faden.id, stand: konv.list.length, ichName: michName });   // étape 4
-  const [txt, setTxt] = useState("");
+  const [txt, setTxt] = useState(""); const diktFeld = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => diktFeld.current, faden: faden.id });
   const [busy, setBusy] = useState(false);
   const [hinweis, setHinweis] = useState(null);
   const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
@@ -449,11 +449,11 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
         {darf && (
           <div className="chat-input big">
             {hinweis && <div className="chat-note" role="alert">{wort(hinweis)}</div>}
-            <textarea className="inp chat-ta" rows={3}
+            <ChatDiktatZeile d={dikt} text={txt} /><textarea ref={diktFeld} className="inp chat-ta" rows={3}
               placeholder={faden.abteilungId ? tt("Antwort an den Mitarbeiter …") : tt("Nachricht an das Baustellen-Team …")}
               value={txt} onChange={(e) => setTxt(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
-            <div className="chat-send-row">
+            <div className="chat-send-row"><ChatDiktatKnopf d={dikt} klasse="btn-ghost sm" zu={busy} />
               <span className="grow" />
               <button data-anker="einsatzleiter-msgs-envoyer" className="btn-prim sendbtn" aria-label={tt("Senden")} title={tt("Senden")} disabled={busy || !txt.trim()} onClick={senden}>
                 {busy ? "…" : "➤"}</button>
