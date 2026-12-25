@@ -93,7 +93,7 @@ const JOSANHIER = (() => {
   const zeig = a => { Z = { ...Z, stand: 'da', a }; malenF(); };
   /** true: Die Stadt kümmert sich um die Frage. `weiter`: der Weg in den Assistenten, wenn hier keiner antworten kann. */
   function nimm(text, dazu, weiter) {
-    PLATZ = NAECHST; NAECHST = null; if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
+    PLATZ = NAECHST; NAECHST = null; if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null, nr };
     const e = eigene(t); if (e) { zeig(e); return true; }
     malenF(); uhr = setTimeout(() => ab(nr), GEDULD); const h = ort(); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu, ...(h ? { hier: h } : {}) }, location.origin); return true;
   }
@@ -126,5 +126,5 @@ const JOSANHIER = (() => {
   ACT.josanDu = n => { if (platzDa()) NAECHST = PLATZ; const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
   /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
-  return { zuerst: eigenZ, zoneF, hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, fragLesen, vorschlaege, get stand() { return Z; } };
+  return { zuerst: eigenZ, zoneF, hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (Z) return; Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); /* Die Stadt wurde getauscht, während Wily rechnete: dieselbe Nummer weiter, sonst findet seine Antwort nicht hierher */ if (z.nr > NR) NR = z.nr; if (z.stand === 'liest') { clearTimeout(uhr); uhr = setTimeout(() => ab(z.nr), RECHNET); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, fragLesen, vorschlaege, get stand() { return Z; } };
 })();
