@@ -7,7 +7,7 @@ import { ohneHaus } from "./u-geld.js";
 import { lohnDing, schichtDing } from "./u-lohn.js";
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase(), FEHLT = (was) => new Error(`${was} nicht gelesen`);
 const frisch = (Q, l) => Promise.all(l.map((k) => Q.lies(k, {}))), ids = (dinge) => dinge.map((d) => d.id);
-async function planFrisch() { const { planungRepository } = await import("../../../data/repositories/planung.js"); if (planungRepository.planAusGeraet && L([...planungRepository.planAusGeraet()]).length) throw FEHLT("Plan"); }
+async function planFrisch() { const { planAusGeraet } = await import("../../../data/repositories/planung.js"); if (L([...planAusGeraet()]).length) throw FEHLT("Plan"); }
 const ganz = async (Q, r, was) => { if (!r) throw FEHLT(was); await (Q.planFrisch || planFrisch)(); return r; };
 
 async function geld(ursache, dinge, Q) { await frisch(Q, ["state:rechnreg", "state:rechnungzuordnung", "state:ln"]); return ganz(Q, await (await import("./u-geld-tueren.js")).geldLage(ursache, ids(dinge), Q.geldHaus), "Rechnungen"); }

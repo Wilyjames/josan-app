@@ -1101,6 +1101,14 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026, Chef : « changer les dates ») : Woche und Monat wirken in jedem Reiter von Finanzen ; die Cockpits sagen, welche Woche sie zeigen (statistik/kopfZeit1225.js)
+  ["import FinanzenZeit from \"../modules/statistik/components/FinanzenZeit.jsx\"; import { kopfFinanzen } from \"../modules/statistik/kopfZeit1225.js\"; import KopfWocheFilter from \"../modules/kraftstoff/components/KopfWocheFilter.jsx\"; import KopfWocheSatz from \"../modules/kraftstoff/components/KopfWocheSatz.jsx\"; ", ""],
+  ["const kopfF=kopfFinanzen({mode,selM,montag:zrK.montag,titel:label,gehoert:(a)=>ausP.some(x=>x.id===a.id)});", ""],
+  ["<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>", ""],
+  ["mk===(mode===\"monat\"?selM:zrK.montag.slice(0,7))?\"lm-row\"", "mk===selM?\"lm-row\""],
+  ["<KopfWocheFilter kopf={kopfF} liste={F.ausgaben}>{(sicht)=>sicht.slice().sort(", "F.ausgaben.slice().sort("],
+  ["          </div>))}</KopfWocheFilter>\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}", "          </div>))\n        :<Empty>{tt(\"Noch keine Ausgaben erfasst.\")}"],
+  ["{view===\"cockpit\"&&<KopfWocheSatz week={week} satz=\"Die Tagesübersicht zeigt immer den heutigen Tag, nicht {kw}.\"/>}{view===\"gfcockpit\"&&<KopfWocheSatz week={week} satz=\"Schichten, Bestätigungen und Leistungsnachweise zeigen {kw}.\" zurueck={()=>{const i=weekIndexForDate(data,new Date());if(i>=0)setWi(i);}}/>}", ""],
   // Zug 49 (d118abb4281) : die Woche im Kopf gilt auch im Kraftstoff
   ["<KraftstoffLeitstand kopfWoche={props.week} wer={wer}", "<KraftstoffLeitstand wer={wer}"],
   // Z2 (25.12.2026, Chef : Werte aus dem Verlauf) : unter den Feldern « Verbrauch » steht der Vorschlag aus den Tankbelegen (standardwerte/GeldwertVorschlag.jsx)

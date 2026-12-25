@@ -7,7 +7,7 @@
 // ============================================================
 import { folgeFuer, folgeTun, folgeWennSchwer } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
 import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import HausFotos1225 from "./HausFotos1225.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -503,7 +503,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
                 {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}
                 {u.notiz && <span>📝 {u.notiz}</span>}
-              </div><VerbundenKnopf objekt={{ art: "haus", id: u.id }} />
+              </div>{(u.dateien || []).length > 0 && <HausFotos1225 dateien={u.dateien} />}<VerbundenKnopf objekt={{ art: "haus", id: u.id }} />
 
               {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
               {(u.belegungen || []).length > 0 &&
