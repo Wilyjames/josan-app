@@ -22,6 +22,7 @@
 .wpl[data-wpl] .wpl-weg-zeile>.linien-icon{flex:none;width:1.125rem;height:1.125rem;color:var(--akzent-tx)}
 .wpl[data-wpl] .wpl-weg-zeile:focus-visible{outline:none}
 .wpl[data-wpl] .wpl-weg-zeile:focus-visible::after{outline:.125rem solid var(--fokus);outline-offset:-.125rem;border-radius:.5rem}
+.wpl[data-wpl] .wpl-weg-satz{margin:0 .25rem .75rem;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
 .wpl[data-wpl] .wpl-weg-rest{margin:.75rem .25rem 0;color:var(--tx-muted);font-size:var(--wpl-fs-text);line-height:1.5}
 @media (hover:hover){.wpl[data-wpl] .wpl-weg-schritt[data-stand="zu"]:hover strong{color:var(--akzent-tx)}}
 @media (max-width:40rem){

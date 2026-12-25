@@ -252,7 +252,7 @@ export const GEFRAGT = [
   ["qm", "Wie hat sich die Zahl der Mängel gegenüber dem letzten Jahr entwickelt?", "qm-f20"],
   ["qm", "welche leute ham noch nie ne schulung gehabt bei uns", "pers-f36"],
   ["qm", "Stehen für Januar schon Kontrolltermine fest?", "koo-f7"],
-  ["qm", "beinahunfall wurde da was gemeldet die woche", "qm-f10"],
+  ["qm", "beinahunfall wurde da was gemeldet die woche", "qm-f14"],
   ["qm", "hat wer länger als 10 stunden gearbeitet im dezember", "plan-f40"],
   ["qm", "Was hat der Kunde InfraGo dieses Jahr bei uns beanstandet?", "pro-f22"],
   ["qm", "bruno hat der helm und s3 schuhe gekriegt mit unterschrift", "pers-f17"],

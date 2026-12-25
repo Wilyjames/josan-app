@@ -3,7 +3,7 @@ import { dossierLesen } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierAn } from "../planspielFassung/direkt/dossierSchalter.js";
 import { flaecheVon, hoeheSetzen } from "../zwillingNeu/mein/rollen.js";
-import { ausDerStadt, erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
+import { ausDerStadt, erledigtLesen, gedrucktVon, schluessel, wiederId } from "../../components/loesen/erledigt.js";
 import { HIER, nachDruck, schrittKey } from "./daten/smartDossier.js";
 
 const FRIST = 6000, RUHE = 700, GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
@@ -20,6 +20,16 @@ export function inDerStadtGetan(d = mitgebracht()) { const id = d && d.zurueck.f
 /** Weg und wieder da (die Stadt, eine andere Seite) : was heute hier geregelt wurde, steht noch mit seinem Ergebnis da, die letzten BLEIBT. */
 export const getanMerken = (l) => { gemerkt = l; };
 export function schonGetan(d) { const stadt = inDerStadtGetan(d), da = new Set(stadt.map(schrittKey)); return [...gemerkt.filter((x) => !da.has(schrittKey(x)) && erledigtLesen(ortVon(x)) && !wiederOffen(x)), ...stadt].slice(-BLEIBT); }
+
+/** Die Stadt zeigt dieselben Schritte (stadtListe1225.js) : was an einer dieser Sachen heute gedrückt wurde, ist hier wie dort getan. Eine Stelle zählt einmal ; wieder offen : nicht. → die getanen Schritte */
+export function getanNachziehen(schritte) {
+  const da = new Set(gemerkt.map(schrittKey)), alle = gedrucktVon(werJetzt()), neu = [];
+  for (const y of schritte) if (y.loesen) for (const g of alle) {
+    if (wiederId(g.ursache, "") !== wiederId(y.loesen.ursache, "")) continue; const ids = new Set(g.ids), dinge = y.loesen.dinge.filter((d) => ids.has(d.id)); if (!dinge.length || dinge.length !== ids.size) continue;
+    const x = { id: y.id, titel: teilName(y.loesen, dinge) || y.titel, ort: y.ort, loesen: { ...y.loesen, ursache: g.ursache, dinge } }; if (da.has(schrittKey(x)) || !erledigtLesen(ortVon(x)) || wiederOffen(x) || !nachDruck([], x, g.stand).length) continue; da.add(schrittKey(x)); neu.push(x);
+  }
+  if (neu.length) getanMerken([...gemerkt, ...neu]); return gemerkt.filter((x) => erledigtLesen(ortVon(x)) && !wiederOffen(x));
+}
 
 const smart = () => (typeof document === "undefined" ? null : document.querySelector('[data-anker="wily.smart"]'));
 export const hoeheVon = (el = smart()) => { const f = flaecheVon(el); return f ? Math.max(0, Math.round(f.scrollTop)) : 0; };

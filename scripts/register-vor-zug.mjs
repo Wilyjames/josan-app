@@ -20,6 +20,7 @@ const SCHRITTE = [
   ["scripts/v10/lauf4/recalage-par-motif.mjs", "--ecrire"],          // LAUF 4 : un refus cité se retrouve par son texte
   ["scripts/v10/lauf4/kontrollen.mjs"],                              // LAUF 4 : les jours des contrôles
   ["scripts/v10/lauf4/liens.mjs"],
+  ["scripts/v10/lauf4/liens.mjs", "--plan"],
   ["scripts/v10/lauf4/leser-anker-poser.mjs"],
   ["scripts/c2-gate-sweep/inventar-outils.mjs", "--schreiben"],
   ["scripts/v10/loi/wortlaut-abdeckung.mjs"],

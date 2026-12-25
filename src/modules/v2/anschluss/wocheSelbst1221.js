@@ -108,6 +108,17 @@ export async function wocheSelbstNachholen(fams, opt = {}) {
   const lief = laeuft; if (lief && (await lief)) return true;
   return appStand() ? false : wocheSelbstAnstossen({ ...opt, sofort: true });
 }
+/** ZWILLING-SMART-1 (25.12.2026) : `weeks` est le plan que la coque tient à jour par le temps réel ; le dépôt commun, lui, restait celui du premier calcul
+ *  (ou d'un Wochenplan refermé depuis), et Smart recalculait sur une semaine passée. Le dépôt n'est pas ce plan → il ne fait plus foi et tout est relu.
+ *  → true : le dépôt vaut maintenant (déjà le même, ou relu) ; false : pas relu, l'appelant garde `weeks`. Ne lève jamais. */
+export async function wocheNachziehen(weeks, opt = {}) {
+  try {
+    const s = appStand(); if (s && s.weeks === weeks) return true;
+    const lief = laeuft; if (lief) await lief;   // une lecture partie avant le changement ne compte pas
+    const da = appStand(); if (da) MEINE = da.weeks;
+    return (await wocheSelbstAnstossen({ ...opt, sofort: true })) === true;
+  } catch { return false; }
+}
 /** Z1 25.12 (COORD2, 23:51) : wer den Plan zum RECHNEN braucht (Smart : bester Plan, Ersatzpläne). « Start » ist die erste Seite, niemand war vorher auf der Lage :
  *  ohne Plan hieß es « Nicht gelesen: Wochenplan », auch nach Minuten. Fehlt er, wird er hier gelesen, auf dem Weg der Lage ; sonst kostet die Frage nichts. */
 export async function standMitWoche(stoss = wocheSelbstAnstossen) {

@@ -54,7 +54,10 @@ function ohneArbeit(z, summe) {
     arbeitFehlt: (+z.anzahl || 0) > 0 && !Number.isFinite(summe && summe[String(z.baustelle).trim()]), _ct: { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } };
 }
 
-/** → { jahre: [{ jahr, zeilen }], forderungen } ; null = une source des coûts n'est pas lue. Aucune année à venir. */
+/** Ce que l'entreprise paie sans chantier (Büro, absences, Gemeinkosten, non attribué) : le total de la Statistik moins ses lignes. 25.12.2026 : la ville l'oubliait dans « Kosten ». */
+const ohneBaustelleCt = (res) => Math.round((+((res && res.summe) || {}).kosten || 0) * 100) - ((res && res.zeilen) || []).reduce((a, z) => a + Math.round((+z.kosten || 0) * 100), 0);
+
+/** → { jahre: [{ jahr, zeilen, ohneBaustelle }], forderungen } ; null = une source des coûts n'est pas lue. Aucune année à venir. */
 export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = null, tueren = KOSTEN_TUEREN } = {}) {
   const T = tueren;
   const [sd, fin, ist, fuelwk, erloesSchicht, st, arbeit] = await Promise.all([oder(() => T.kv("app:stammdaten", null)), oder(() => T.kv("state:finanzen", {})), oder(() => T.kv("state:ist", {})),
@@ -68,5 +71,5 @@ export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = nu
   if (fehlend.length) agregate = (await oder(() => T.arbeitMonate(fehlend))) || agregate;
   const jeJahr = {}; for (const j of J) { const s = jahresSumme(agregate, j, M.get(j)); if (s) jeJahr[j] = s; }
   const R = firmenErgebnisse({ data, ist, st, quellen: null, lohnAgregate: jeJahr, geld, perioden: J.map((j) => ({ periode: "jahr", anker: new Date(+j, 6, 1, 12) })) });
-  return { jahre: R.map((r, i) => ({ jahr: J[i], zeilen: r.res.zeilen.map((z) => ohneArbeit(z, jeJahr[J[i]])) })), forderungen: geld.forderungen };
+  return { jahre: R.map((r, i) => ({ jahr: J[i], ohneBaustelle: ohneBaustelleCt(r.res) / 100, zeilen: r.res.zeilen.map((z) => ohneArbeit(z, jeJahr[J[i]])) })), forderungen: geld.forderungen };
 }

@@ -1,0 +1,14 @@
+/* 25.12.2026 — FONCTIONS-2 : das Diktat im Chat (Schalter chat:diktat_geraet_1225). AUS : nichts davon ist auf dem Schirm. Nur Jetons. */
+.chat-diktat-knopf>svg{width:var(--sp-5);height:var(--sp-5);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chat-diktat-knopf[aria-pressed="true"]{color:var(--akzent)}
+.chat-diktat-knopf[aria-pressed="true"]>svg{fill:currentColor}
+.chat-diktat-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);box-sizing:border-box;width:100%;min-width:0;padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);line-height:1.5;color:var(--tinte);background:var(--flaeche);overflow-wrap:anywhere}
+.chat-diktat-zeile[data-leer]{display:none}
+.chat-diktat-meldung{color:var(--tx-muted)}
+.chat-diktat-vorlaeufig{font-style:italic}
+.chat-diktat-satz{flex:1 1 100%;font-size:var(--fs-md);line-height:2;white-space:pre-line}
+.chat-diktat-zeile .chat-diktat-satz>button{display:inline;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:var(--sp-1) 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline wavy;text-underline-offset:.25em}
+.chat-diktat-zeile .chat-diktat-ok{min-height:var(--tap);padding:0 var(--sp-4);border:1px solid var(--linie);border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.chat-diktat-knopf{order:4;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--sp-7);padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.chat-diktat-knopf[aria-pressed="true"]{color:var(--akzent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.chat-diktat-knopf{order:5;flex:0 0 auto;width:var(--tap);height:var(--tap);min-width:var(--tap);margin:0;padding:0;background:none}

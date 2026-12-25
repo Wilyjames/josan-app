@@ -6,6 +6,7 @@
 //    · un « weniger davon » de Wily se remet à zéro (josan_rueckmeldung_zuruecksetzen, pour soi seulement).
 //  Clé éteinte : aucune lecture, `null`.
 // ============================================================
+import { stadtLesung, stadtOffen } from "./stadtTor.js";
 import { einGedaechtnisAn, gedaechtnisEins } from "./eins.js";
 
 export const FRISCH_MS = 60000;
@@ -16,9 +17,8 @@ const PORTEN = {
   lehren: () => import("../erfahrung/repository.js").then((m) => m.lehrenRepository.liste()),
   /** La ville, par la lecture de Wily (mêmes Teile, même filtre) ; qui n'ouvre pas la ville n'est pas demandé. */
   async stadt(profil, drole) {
-    const O = await import("../../modules/planspielFassung/josan/oeffnen.js");
-    if (!O.stadtZeigen(drole)) return undefined;
-    STADT = STADT || (await import("../../modules/planspielFassung/josan/lesung.js")).lesungNeu();
+    if (!stadtOffen(drole)) return undefined;
+    STADT = STADT || await stadtLesung(drole);
     return STADT.holen(profil);
   },
   wily: (profil) => import("../../modules/assistent/lernenRepository.js").then((m) => m.lernenLesen(profil)),
