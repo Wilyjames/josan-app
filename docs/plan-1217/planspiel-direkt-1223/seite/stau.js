@@ -136,6 +136,8 @@ const STAU = (() => {
   function von(d) {
     const o = OBJ[d]; if (!o || (o.z !== 'x' && o.z !== 'w') || o.si != null || o.prc) return null; if (MEM.has(d)) return MEM.get(d); let u;
     if (istMeldung(o)) u = o.z === 'x' ? 'spaet' : tageVon(o) > TAGE_ALT ? 'alt' : 'offen'; else { const t = `${o.g || ''} ¦ ${o.k || ''} ¦ ${o.n || ''}`; u = (REGEL.find(q => q[1](o, t)) || ['anders'])[0]; }
+    /* Eine Baustelle, deren Schichten alle vorbei sind, braucht niemanden mehr: Offen ist, was an den Schichten selbst offen ist (JUMEAU-2, 25.12.2026) */
+    if (o.a === 'bau' && /^(person|absage)$/.test(u)) { const s = L(o.l).filter(x => Number.isInteger(x) && x !== d && OBJ[x] && OBJ[x].a !== 'bau').map(von).filter(Boolean).map(q => q.u); if (s.length && !s.includes(u) && s.includes('durch')) u = 'durch'; }
     const q = { u, kl: U[u][3] || (o.z === 'x' ? 'steht' : 'wartet') }; MEM.set(d, q); return q;
   }
   /* ---------- Wie oft liegt eine Sache in einem Raum? Gezählt beim Aufbau, bevor sie dort nur noch einmal steht ---------- */

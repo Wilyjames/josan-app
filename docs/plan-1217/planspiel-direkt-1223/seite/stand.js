@@ -77,7 +77,9 @@ const R = (() => {
   };
 })();
 AN.hoerer.push(() => { if (!window.FERTIG) return; S.opt = 0; S.wert = 0; S.zi = 0; S.zh = null; S.zk = 0; S.schock = 0; fallGleich(); const r = rat(); if (r > 0) S.opt = r; malen({ alles: true }); });
-R.hoerer.push(() => { if (!window.FERTIG) return; fallGleich(); malen({ alles: true }); });
+{ /* Beim allerersten Öffnen kommt die Antwort des Rechners genau dann, wenn die Stadt fertig ist: Erst steht sie da, dann wird sie mit dem Ergebnis neu gezeichnet (25.12., langsames Telefon: 0,3 s früher zu sehen) */
+  const neu = () => { if (!window.FERTIG) return; if (typeof BUEHNE !== 'undefined' && BUEHNE && BUEHNE.erste && BUEHNE.erste(window)) return window.setTimeout(neu, 40); fallGleich(); malen({ alles: true }); };
+  R.hoerer.push(neu); }
 /* ---------- Das Band der Annahmen: steht in jeder Ansicht, sobald eine Annahme gilt ----------
    art : 'neu' = diese Ansicht ist mit den Annahmen neu gerechnet · 'ausgang' = zeigt den Ausgangsplan · 'echt' = zeigt, was wirklich ist */
 const AN_TEXT = { neu: 'Diese Ansicht ist mit deinen Annahmen neu gerechnet.', ausgang: 'Diese Ansicht zeigt noch den Wochenplan der App, ohne deine Annahmen.', echt: 'Diese Ansicht zeigt den echten Stand. Deine Annahmen ändern ihn nicht.' };
