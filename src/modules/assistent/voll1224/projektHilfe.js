@@ -50,7 +50,8 @@ export function einProjekt(satz, projekte, bsp) {
   return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 
-export const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
+/** Gerechnet, nicht gesucht : ein Tag, der keiner ist, ließ die Schleife nie enden (S1 25.12). */
+export const montag = (iso) => { const t = new Date(`${iso}T12:00:00Z`).getUTCDay(); return Number.isFinite(t) ? berlinTagPlus(iso, -((t + 6) % 7)) : iso; };
 export const kwVonTag = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
 /** Le lundi de la semaine dite (KW, letzte, diese, nächste) ; la KW la plus proche d'aujourd'hui ; `null` : aucune semaine dite. */
 export function wocheDit(satz, jetzt) {
@@ -89,9 +90,9 @@ export function zeitDit(satz, jetzt) {
 /** La Baustelle du plan chargé que la phrase nomme (nom ou A-Nummer) : `{ gruppe, name }`, ou `{ halt, zeilen }`. */
 export async function eineBaustelle(satz, weeks, bsp) {
   const { checklisteGrappen } = await import("../../../lib/checkliste.js"); const { OHNE_KUNDE } = await import("../../../lib/lnwPlanEingaben.js"); const alle = checklisteGrappen({ weeks }).map((g) => ({ g, name: txt(g.baustelle) || (g.namen || []).map(txt).filter(Boolean)[0] || "", kunde: txt(g.kunde) === OHNE_KUNDE ? "" : txt(g.kunde) }));
-  const treffer = alle.map((x) => { const nr = (x.g.anrs || []).map(txt).some((n) => n && enthaelt(satz, n)); const w = [x.name, ...(x.g.namen || [])].map(txt).filter((n) => n && enthaelt(satz, n)).sort((a, b) => b.length - a.length)[0]; return { ...x, rang: nr ? 1000 : w ? w.length + 1 : [x.name, ...(x.g.namen || [])].some((n) => nennt(satz, n)) ? 1 : 0 }; }).filter((x) => x.rang);
+  const treffer = alle.map((x) => { const nr = (x.g.anrs || []).map(txt).some((n) => n && enthaelt(satz, n)); const w = [x.name, ...(x.g.namen || [])].map(txt).filter((n) => n && enthaelt(satz, n)).sort((a, b) => b.length - a.length)[0]; return { ...x, gesagt: w || "", rang: nr ? 1000 : w ? w.length + 1 : [x.name, ...(x.g.namen || [])].some((n) => nennt(satz, n)) ? 1 : 0 }; }).filter((x) => x.rang);
   const best = Math.max(0, ...treffer.map((x) => x.rang)); let l = treffer.filter((x) => x.rang === best); if (l.length > 1) { const k = l.filter((x) => x.kunde && enthaelt(satz, x.kunde)); if (k.length === 1) l = k; }
-  if (l.length === 1) return { gruppe: l[0].g, name: l[0].name, kunde: l[0].kunde }; const zeig = (x) => [x.name, (x.g.anrs || []).map(txt).filter(Boolean).join(", "), x.kunde].filter(Boolean).join(", ");
+  if (l.length === 1) return { gruppe: l[0].g, name: l[0].gesagt || l[0].name, kunde: l[0].kunde }; const zeig = (x) => [x.name, (x.g.anrs || []).map(txt).filter(Boolean).join(", "), x.kunde].filter(Boolean).join(", ");
   return l.length ? { halt: `Mehrere Baustellen passen. Nenn bitte die A-Nummer. ${bsp}`, zeilen: [["Passt", kurz(l.map(zeig))]] } : { halt: `Wily braucht die Baustelle, so geschrieben wie im Plan. ${bsp}`, zeilen: [["Baustellen im Plan", kurz([...new Set(alle.map((x) => x.name).filter(Boolean))]) || "keine"]] };
 }
 const isoVon = (v) => (v instanceof Date ? isoDay(v) : txt(v).slice(0, 10)) || null;
