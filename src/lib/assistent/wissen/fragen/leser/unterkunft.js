@@ -5,7 +5,7 @@ import { faelleAusPlan, signalFuerFall, motivText, motivListe } from "../../../.
 import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js";
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, monatWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn, einTag } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, monatWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn, einTag, ding } from "../werkzeug.js";
 
 const UK = { view: "unterkunft" };
 const nacht = (n) => zahlWort(n, "Nacht", "Nächte");
@@ -45,7 +45,7 @@ export const UNTERKUNFT = {
       const offen = P.filter((p) => p.status === "offen"), unklar = P.filter((p) => p.status === "pruefen");
       if (!offen.length && unklar.length === P.length) return satz(`${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), { ziel: UK });
       return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${zahlWort(einmal(unklar.map((p) => p.name)).length, "Person", "Personen")} ist der Bedarf zu klären` : ""}.`,
-        [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK })),
+        [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK, ...ding(txt(p.maId) && txt(p.baustelle) && `bedarf:${txt(p.maId)}:${txt(p.baustelle)}`, `${p.name}, ${p.baustelle}`, { id: p.maId, name: p.name }) })),
           ...unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, nicht zu beurteilen, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK }))], { ziel: UK });
     },
   },

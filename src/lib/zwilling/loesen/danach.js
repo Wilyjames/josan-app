@@ -23,10 +23,13 @@ const NACH_TUER = Object.freeze({
   nwLnVorbereiten: "vorbereitet", nwDurchgefuehrt: "bestätigt", nwNichtStattgefunden: "nicht stattgefunden", nwProjektAnlegen: "angelegt", nwProjektZuordnen: "zugeordnet", nwProjektErgaenzen: "ergänzt", nwNachtrag: "Nachtrag erfasst", nwProjektWert: "eingetragen",
   rsBelegSelbst: "eingetragen", rsBelegVerloren: "als verloren eingetragen", rsBelegFreigeben: "freigegeben", rsBelegAblehnen: "abgelehnt", rsTankgeldFrei: "freigegeben", rsTankgeldNein: "abgelehnt", rsRueckgabeAnnehmen: "angenommen", rsRueckgabeAblehnen: "abgelehnt",
   rsTuev: "eingetragen", rsTuevAufgabe: () => uebergeben("fuhrpark"), rsSchein: "eingetragen", rsVersicherung: "eingetragen", rsFahrzeugBereit: "fahrbereit", rsFahrzeugTauschen: "getauscht", rsFahrzeugWerkstatt: "in der Werkstatt", rsFahrzeugWeg: "freigegeben",
-  vorgangErledigt: "als erledigt gemeldet", vorgangErinnern: "erinnert", vorgangFrist: "Frist geändert", vorgangGeben: (_, { eingabe }) => (DIENST[eingabe] ? uebergeben(eingabe) : "übergeben"), vorgangWeiter: "geht weiter", vorgangErsatz: "eingesetzt", vorgangGeklaert: "geklärt",
   rsBestellAufgabe: () => uebergeben("material"), rsLieferung: "eingebucht", rsGezaehlt: "gezählt", rsMindest: "geändert", rsPsaBestellt: "bestellt", rsPsaBestand: "gezählt", rsMeldungAusgeben: "ausgegeben", rsMeldungWeg: "angekommen", rsUmbuchen: "umgebucht", rsAusgeben: "ausgegeben",
   rsRueckgabeBuchen: "zurück im Lager", rsVerloren: "als verloren gebucht", rsMieteZurueck: "zurückgegeben", rsMieteBis: "verlängert", rsRepariert: "repariert", rsAusbuchen: "ausgebucht", rsVerlustUebernehmen: "Verlust gebucht", rsVerlustAblehnen: "abgelehnt",
   vwNachweisDatum: "eingetragen", vwNachweisGeprueft: "geprüft", vwAntragGenehmigen: "genehmigt", vwAntragAblehnen: "abgelehnt", vwErsatzAufgabe: () => uebergeben("einsatzleiter"),
+});
+/** Aufgaben und Planungsfälle (u-vorgang.js). */
+const VORGANG = Object.freeze({
+  vorgangErledigt: "erledigt gemeldet", vorgangErinnern: "erinnert", vorgangWeiter: "geht weiter", vorgangFrist: "neue Frist", vorgangErsatz: "eingesetzt", vorgangGeklaert: "geklärt", vorgangGeben: (_d, { eingabe }) => (DIENST[eingabe] ? uebergeben(eingabe) : "weitergegeben"),
 });
 /** Là où une porte fait deux gestes différents, le bouton décide. */
 const NACH_KNOPF = Object.freeze({
@@ -36,10 +39,12 @@ const NACH_KNOPF = Object.freeze({
   "nk-massnahme": "Maßnahme festgelegt", "nk-massnahme-eigene": "Maßnahme festgelegt", "nk-stellungnahme": "angefordert", "nk-schliessen": "abgeschlossen", "nk-frist": "Frist verlängert", "unfall-angaben": "angefordert", "unfall-fertig": "abgeschlossen", "schulung-termin": "Termin eingetragen",
   "bett-buchen": "Unterkunft gebucht", "bett-nicht-noetig": "Fährt täglich", "aufenthalt-ja": "Wohnt noch dort", "aufenthalt-auszug": "ausgezogen", "fahrt-planen": "Fahrt eingetragen", "fahrt-fahrer": "Fahrt eingetragen", "adresse-baustelle": "Adresse eingetragen", "adresse-person": "Adresse eingetragen", "adresse-start": "Adresse eingetragen", "adresse-eintragen": "Adresse eingetragen", "adresse-wahl": "Adresse eingetragen", "adresse-plan": "Adresse übernommen", "konto-mail-selbst": "In deinen Aufgaben",
   "fahrzeug-reparatur-geben": "Zur Freigabe vorgelegt", "fahrzeug-reparatur-bitten": uebergeben("chefin"), "fahrzeug-reparatur-freigeben": "freigegeben",
+  "zusage-fahrt-erinnern": "erinnert", "zusage-fahrt-eintragen": "fährt mit", "fahrzeug-fahrt-auto": "Auto getauscht", "fahrzeug-vorschlag-weg": "verworfen", "fahrzeug-problem-geklaert": "geklärt", "fahrzeug-bedarf-geben": "Fahrzeug gegeben", "termin-bedarf-geben": "Fahrzeug gegeben",
+  "todo-nachweis": "erledigt gemeldet",
 });
 /** Pour un bouton que personne n'a encore nommé ici : honnête, jamais « erledigt ». */
 export const OHNE_WORT = "Angestoßen";
 /** Le mot d'un bouton pour une chose. */
 export function wortDanach(l, ding, { eingabe = "", wer = null } = {}) {
-  const w = l.danach || NACH_KNOPF[l.id] || NACH_TUER[l.porte] || OHNE_WORT; try { return String(typeof w === "function" ? w(ding, { eingabe, loesung: l, wer }) : w).trim() || OHNE_WORT; } catch { return OHNE_WORT; }
+  const w = l.danach || NACH_KNOPF[l.id] || NACH_TUER[l.porte] || VORGANG[l.porte] || OHNE_WORT; try { return String(typeof w === "function" ? w(ding, { eingabe, loesung: l, wer }) : w).trim() || OHNE_WORT; } catch { return OHNE_WORT; }
 }

@@ -25,7 +25,7 @@ export const SPAET = ["PlanEdit", "LohnMonatView", "FinanzenView", "MaterialView
 export const WIRKEN = ["../hooks/einmalTor1224.js", "../modules/smart/zeilenTuer.js", "../lib/fixProfileSicht1216.js", "../modules/standardwerte/repository.js", "../lib/boxMehr.js",
   "../modules/stammdaten/baustellenAdressen.js", "../modules/smart/StartLage.jsx",
   "../lib/reiterOben.js", "../components/sichtbarDruck.js", "../modules/arbeitsunfall/repository.js",
-  "../lib/homonymRestMaId.js", "../modules/antraege/checkinStatus.js", "../modules/chat/eingangWarten.js"];
+  "../lib/homonymRestMaId.js", "../modules/antraege/checkinStatus.js", "../modules/chat/eingangWarten.js", "../modules/einsatzsteuerung/repository.js"];
 /** Les écrans sortis d'App.jsx dans leur propre fichier, qui y lisent encore des noms → le morceau avec lequel ils arrivent. */
 export const LESER = { "/src/modules/stammdaten/StammdatenSchirm.jsx": "spaet", "/src/modules/dateien/SpeicherView.jsx": "spaet", "/src/modules/mitteilungen/MsgsView.jsx": "spaet", "/src/modules/ma/MaPlan.jsx": "ma" };
 export const APP_DISPO = "/src/legacy/appDispo.gebaut.jsx", APP_MA = "/src/legacy/appMa.gebaut.jsx", APP_SPAET = "/src/legacy/appSpaet.gebaut.jsx";
