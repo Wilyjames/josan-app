@@ -40,7 +40,7 @@ export function nameGanz(worte, rufe = []) {
   for (let i = 0; i < w.length; i++) { const schon = genau(i); if (schon) { i += schon - 1; continue; } let best = null;
     for (let n = 2; n <= 5 && i + n <= w.length && !genau(i + n - 1); n++) { const f = w.slice(i, i + n);
       for (const r of voll) { const ab = klangAbstand(f.join(""), r.wert); if (ab <= 0.2 && klangAbstand(f[0], r.wert.split(/\s+/)[0]) <= 0.5 && (!best || ab < best.ab)) best = { ab, n, r }; } }
-    if (best) { const t = best.r.wert.toLowerCase().split(/\s+/); w.splice(i, best.n, ...t); i += t.length - 1; } }
+    if (best) { const t = best.r.text.split(" "); w.splice(i, best.n, ...t); i += t.length - 1; } }
   return w;
 }
 
