@@ -8,7 +8,7 @@
 //  Le serveur la ferme (20261213710000_zwilling_vorhersage_schliessen.sql) : écriture sonder.vollzugriff, lecture
 //  ansicht.diagnose ou sonder.vollzugriff, et une semaine figée n'y est jamais réécrite (trg_19v, 42501).
 //
-//  QUI ÉCRIT : le geste « Vorhersage festhalten » du panneau Diagnose (un clic, jamais automatique), pour les
+//  QUI ÉCRIT : le geste « Vorhersage festhalten » du panneau Diagnose (un clic), et depuis le 25.12. le Zwilling lui-même (leitstand/tagesLauf1225.js), pour les
 //  profils à plein accès (droit `sonder.vollzugriff`, standard Administration et Geschäftsführung — la Diagnose
 //  n'est ouverte qu'à eux). Un autre profil est refusé avec son motif, et le refus laisse sa trace.
 //  CE QU'ELLE NE FAIT PAS : elle ne réécrit jamais une semaine déjà figée (la première gagne), n'efface rien,

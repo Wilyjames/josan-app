@@ -56,6 +56,11 @@ describe("die Summe der Lohnkosten, vom Server gerechnet", () => {
     const okt = (await paket("2026-10")).perioden["2026-10"];
     expect(okt["#ohneBaustelle:kategorien"]).toBeGreaterThan(0); expect(okt["#ohneBaustelle:buero"]).toBe(5 * 2037);
   }, 120000);
+  it("ein Planname ohne gleiche Akte bricht die Rechnung nicht ab (25.12.2026 : ein leeres Modul im Paket, « is not a function »)", async () => {
+    const sd = structuredClone(werte["app:stammdaten"]); for (const m of sd.mitarbeiter) m.name = `${m.name} Zusatz`;
+    const r = await PAKET.rechnen({ monat: "2026-10", werte: { ...werte, "app:stammdaten": sd }, wochen, karte: {}, heute: HEUTE });
+    expect(r.einsaetze).toBeGreaterThan(0);
+  }, 120000);
   it("je Woche : dasselbe wie der Schirm", async () => {
     const r = await paket("2026-10"); let n = 0;
     for (const t of wochenDesMonats("2026-10")) { const [k] = Object.entries(r.perioden).filter(([x]) => /W/.test(x))[n++]; const s = await schirm("woche", t); expect(ohneNull(r.perioden[k]), k).toEqual(ohneNull(s)); }
