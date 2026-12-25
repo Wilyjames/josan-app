@@ -188,7 +188,7 @@ function auftragAntwort(x) {
   }
   if (art === "vertrag") {
     const enden = P.map((p) => txt(p.zeitraum && p.zeitraum.bis).slice(0, 10)).filter(Boolean).sort(), bis = enden[enden.length - 1];
-    return satz(`${name}: ${P.length === 1 ? "1 Projekt ist angelegt" : `${P.length} Projekte sind angelegt`}${bis ? (bis < x.heute ? `, das Ende war am ${datum(bis)}` : `, ${P.length > 1 ? "das letzte läuft" : "es läuft"} bis zum ${datum(bis)}`) : ", ohne eingetragenes Ende"}.`, P.map(zeile), { ziel: PRO, max: 20, grenze: VERTRAG });
+    return satz(`${name ? `${name}: ` : ""}${P.length === 1 ? "1 Projekt ist angelegt" : `${P.length} Projekte sind angelegt`}${bis ? (bis < x.heute ? `, das Ende war am ${datum(bis)}` : `, ${P.length > 1 ? "das letzte läuft" : "es läuft"} bis zum ${datum(bis)}`) : ", ohne eingetragenes Ende"}.`, P.map(zeile), { ziel: PRO, max: 20, grenze: VERTRAG });
   }
   return satz(`${name}: ${zahlWort(P.length, "Projekt ist", "Projekte sind")} angelegt.`, P.map(zeile), { ziel: PRO, max: 20 });
 }

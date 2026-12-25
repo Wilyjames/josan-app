@@ -3,7 +3,7 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
-import { kennt, ressourcen } from "./beweis-ressourcen.js";
+import { GELD_LESER } from "./beweis-geld.js"; import { kennt, ressourcen } from "./beweis-ressourcen.js";
 
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
@@ -17,9 +17,10 @@ export const QUELLE = {
     const [P, D, A] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../dates.js"), import("../../../modules/v2/anschluss/appStand.js")]), iso = (w) => D.isoDay(D.dayDate(w.monday, 0)), heute = D.berlinTag(new Date());
     const tags = montage ? L(await P.planungRepository.listWeeks()).filter((t) => { const m = D.montagVonWeekTag(t); return m && montage.includes(D.isoDay(m)); }) : L((A.appStand() || {}).weeks).filter((w) => w.monday && D.berlinTagPlus(iso(w), 6) >= heute).map((w) => w.tag);
     if (!tags.length || (montage && tags.length < montage.length)) throw FEHLT("Plan");
-    const l = await Promise.all(tags.map((t) => P.planungRepository.readWeek(t, { basis: false }))), geraet = new Set(P.planAusGeraet()); if (l.some((w) => !w) || tags.some((t) => geraet.has(t))) throw FEHLT("Plan"); return l;
+    const l = await Promise.all(tags.map((t) => P.planungRepository.readWeek(t, { basis: false }))), geraet = new Set(P.planAusGeraet()); if (l.some((w) => !w)) throw FEHLT("Plan"); if (tags.some((t) => geraet.has(t))) throw FEHLT("Plan vom Gerät, vom Server"); return l;
   },
-  async stand() { return (await import("../../../modules/v2/anschluss/appStand.js")).appStand(); },
+  /** Der Stand, den die App hält ; hat ihn auf dieser Seite noch niemand geladen, holt ihn der Motor selbst. */
+  async stand() { const x = (await import("../../../modules/v2/anschluss/appStand.js")).appStand(); return x && Array.isArray(x.weeks) ? x : (await import("../../../modules/zwillingFolgen/rechnen.js")).standLesen(); },
   motor: () => import("../../../modules/zwillingFolgen/ersatzLoesen.js"),
   jetzt: () => new Date(),
 };
@@ -44,9 +45,9 @@ const montageVon = (dinge, heute) => { const l = dinge.map((d) => ort(d.id, heut
 
 /** Eine Person fehlt (person, absage, niemand, doppelt) : derselbe Motor, der die Lücke gezeigt hat, auf dem frisch gelesenen Plan. */
 async function posten(ursache, dinge, Q) {
-  const heute = await montagJetzt(Q), [weeks, antraege, M, roh] = await Promise.all([Q.wochen(montageVon(dinge, heute)), Q.lies("state:antraege", []), Q.motor(), Q.stand()]); if (!roh || !Array.isArray(roh.weeks)) throw FEHLT("Plan");
+  const heute = await montagJetzt(Q), [weeks, antraege, M, roh] = await Promise.all([Q.wochen(montageVon(dinge, heute)), Q.lies("state:antraege", []), Q.motor(), Q.stand()]); if (!roh || !Array.isArray(roh.weeks)) throw FEHLT("Plan der App");
   const stufen = await schichtStufen(dinge, weeks, Q), neu = new Map(weeks.map((w) => [txt(w.tag), w])), stand = { ...roh, antraege: L(antraege), weeks: [...roh.weeks.filter((w) => !neu.has(txt(w && w.tag))), ...weeks].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) };
-  const r = await (ursache === "doppelt" ? M.doppeltWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt() }) : M.ersatzWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt(), anzahl: 1 })); if (!r) throw FEHLT("Plan");
+  const r = await (ursache === "doppelt" ? M.doppeltWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt() }) : M.ersatzWege(dinge, { standVon: () => stand, jetzt: +Q.jetzt(), anzahl: 1 })); if (!r) throw FEHLT("Plan im Motor");
   const aus = new Map();
   for (const d of dinge) {
     const x = r.je[d.id], s = stufen.get(d.id), wege = L(x && x.wege).length > 0, zu = !!x && !wege && [M.SCHON, M.NICHT_DOPPELT].includes(x.grund), da = wege || (!!x && x.grund === M.KEIN_ERSATZ);
@@ -75,6 +76,17 @@ async function antrag(_u, dinge, Q) {
   return aus;
 }
 
+/** Leistungsnachweis : `ln:<Montag>:<Kasten>-<Tag>`, `ln-woche:<Montag>:<Kasten>` ; der Kasten des Schirms LN-Management. `pruefen` : ob noch ein eingereichter auf die Prüfung wartet. */
+async function nachweisLn(ursache, dinge, Q) {
+  const heute = await montagJetzt(Q), ort = (id) => { const m = /^ln(?:-woche)?:(?:(\d{4}-\d\d-\d\d):)?(\d+)(?:-([0-6]))?(?::|$)/.exec(id); return { montag: m[1] || heute, bi: Number(m[2]), d: m[3] == null ? null : Number(m[3]) }; };
+  const [weeks, ln, sd, M, D] = await Promise.all([Q.wochen([...new Set(dinge.map((d) => ort(d.id).montag))]), Q.lies("state:ln", {}), Q.lies("app:stammdaten", null), import("../../../modules/ln/management.js"), import("../../dates.js")]); if (!sd) throw FEHLT("Stammdaten"); const aus = new Map();
+  for (const d of dinge) {
+    const o = ort(d.id), w = weeks.find((x) => D.isoDay(D.dayDate(x.monday, 0)) === o.montag); if (!w) { aus.set(d.id, null); continue; }
+    if (ursache === "ln") { const b = M.lnBaustellenboxen(w, ln, sd, null).find((x) => x.bi === o.bi); aus.set(d.id, !b || !b.zaehlt ? null : b.needsLn ? { offen: true, grund: "Der Leistungsnachweis fehlt noch." } : { offen: false, eingetragen: true }); continue; }
+    const l = M.lnManagementListe(w, ln, sd).filter((e) => e.bi === o.bi && (o.d == null || e.d === o.d) && e.rec); aus.set(d.id, !l.length ? null : l.some((e) => e.lnStatus === "eingereicht") ? { offen: true, grund: "Der Leistungsnachweis wartet noch auf die Prüfung." } : { offen: false, eingetragen: true });
+  }
+  return aus;
+}
 /** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
 async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
 
@@ -82,6 +94,7 @@ const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
+  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */

@@ -1153,7 +1153,7 @@ export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, 
     typ: "aufgabe_zugewiesen",
     prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",
     titel: "Neue Aufgabe zugewiesen",
-    text: `${titel || "Aufgabe"}${von ? " · von " + von : ""} — bitte eine Organisation vorschlagen und die Frist einhalten.${fristTxt}`,
+    text: `${titel || "Aufgabe"}${von ? " · von " + (DROLE_LABEL[von] || von) : ""} — bitte eine Organisation vorschlagen und die Frist einhalten.${fristTxt}`,
     ziel: { view: "todos" },
   };
 }
@@ -1335,7 +1335,7 @@ export function zielRueckmeldungNotif(gesetztVon, { zielId, titel, rolle = null,
     prioritaet: "wichtig",
     titel: "Rückmeldung zu einem Ziel",
     text: `Rückmeldung: Ziel „${was}“ erledigt`
-      + (wer ? ` (Abteilung ${wer})` : "")
+      + (wer ? ` (${DROLE_LABEL[wer] || wer})` : "")
       + " — bitte prüfen."
       + (wann ? ` ${zielPeriodeLabel(periode)} — ${wann}.` : "")
       + (n ? ` Notiz: ${n}` : ""),
@@ -1348,7 +1348,7 @@ export function zielRueckmeldungNotif(gesetztVon, { zielId, titel, rolle = null,
  * donnée est prévenu, et sait qu'il a une Prüfung à faire.
  */
 export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
-  rolle = null, deadline = null, notiz = null } = {}) {
+  rolle = null, deadline = null, notiz = null, blockiert = null } = {}) {   // `blockiert` : le motif d'une tâche arrêtée (V7, 25.12.) ; sa cloche a son propre numéro
   const an = clean(gesetztVon);
   const aid = clean(aufgabeId);
   if (!an || !aid) return null;
@@ -1357,13 +1357,13 @@ export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
   const frist = deadline ? ` Frist: ${anzeigeTag(String(deadline).slice(0, 10))}.` : "";
   const n = clean(notiz);
   return {
-    id: `aufgabe:${aid}:rueckmeldung`,
+    id: `aufgabe:${aid}:${blockiert ? "blockiert" : "rueckmeldung"}`,
     an: "dispo:" + an,
     typ: "aufgabe_rueckmeldung",
     prioritaet: "wichtig",
-    titel: "Rückmeldung zu einer Aufgabe",
-    text: `Rückmeldung: Aufgabe „${was}“ erledigt`
-      + (wer ? ` (Abteilung ${wer})` : "")
+    titel: blockiert ? "Eine Aufgabe geht nicht weiter" : "Rückmeldung zu einer Aufgabe",
+    text: blockiert ? `„${was}“ geht nicht weiter${wer ? ` (${DROLE_LABEL[wer] || wer})` : ""}. Grund: ${clean(blockiert)}` : `Rückmeldung: Aufgabe „${was}“ erledigt`
+      + (wer ? ` (${DROLE_LABEL[wer] || wer})` : "")
       + " — bitte prüfen." + frist
       + (n ? ` Notiz: ${n}` : ""),
     ziel: { view: aufgabePruefView(an) },

@@ -13,7 +13,7 @@ const darf = (bereich, wer) => { try { return darfSchreiben(bereich, wer && wer.
 const KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.";
 const nrVon = (id) => { const { art, schluessel } = dingTeile(id); return art === "kompass" ? schluessel.replace(/^[a-z_]+:/u, "") : schluessel; };
 const KEINE_MEHR = "Hier fehlt keine Rechnung mehr.", NUR_ZAHLUNG = "Diese Rechnung ist geschrieben, es fehlt die Zahlung.", OHNE_LN = "Noch nicht abrechenbar", FERTIG = { has: (g) => g === KEINE_MEHR || g === NUR_ZAHLUNG || g.startsWith(OHNE_LN) };
-const RUECK = "Im Zwilling zurückgenommen";
+const RUECK = "Im Zwilling zurückgenommen", NICHT_MEHR_OFFEN = "Diese Meldung ist nicht mehr offen.";
 /** Jedes Ding einzeln : ein Fehler hält die anderen nicht auf. */
 async function einzeln(dinge, tun) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
 
@@ -59,7 +59,7 @@ async function orteVon(dinge, H) {
   const [B, P, F] = await Promise.all([art("ergebnis", "bau", "baustelle") ? H.baustellen() : [], art("projekt", "rechnungfehlt") ? H.projekte() : [], fakt.length ? H.fakten(fakt) : []]);
   for (const [id, { art: a, schluessel: k }] of l) {
     if (a === "projekt" || a === "rechnungfehlt") { const p = L(P).find((x) => txt(x.id) === k); aus.set(id, p ? { name: txt(p.titel), orte: L(p.baustellen).map((b) => klein(typeof b === "object" ? b.name || b.baustelle : b)) } : { grund: "Dieses Projekt gibt es nicht mehr." }); continue; }
-    if (a === "kompass") { const f = L(F).find((x) => x.id === ohneHaus(id)), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
+    if (a === "kompass") { const f = L(F).find((x) => x.id === ohneHaus(id)), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: NICHT_MEHR_OFFEN } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
     const b = L(B).find((x) => txt(x.id) === k); aus.set(id, { orte: [klein(b ? b.name : k)] });
   }
   return aus;
@@ -221,3 +221,22 @@ const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnun
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
 export const TUEREN = geldTueren();
+
+// ---------- der Beweis (beweis-geld.js) : liest nur ----------
+/** Ist es weg ? Dieselbe Rechnung wie die Türen. → Map(id → LAGE | null) ; null : nicht gelesen. */
+export async function geldLage(ursache, dinge, H = GELD_HAUS) {
+  const R = await H.rechnungen(), ids = L(dinge), aus = new Map(), heute = H.heute(); if (!R || !R.dokumente) return null;   // ohne die Dokumente gilt ein Nachweis als nicht angenommen, und eine fehlende Rechnung verschwände
+  if (ursache === "zahlung") {
+    const [{ rechnungUeberfaelligListe, bezahltVon }, { bezahltNachNr, nrSchluessel }] = await Promise.all([import("../../../modules/ln/rechnungKreis1213.js"), import("../../../modules/ln/rechnungBezahlt.js")]), idx = bezahltNachNr(R.zuordnung), spaet = new Set(rechnungUeberfaelligListe(R.rechnreg, R.zuordnung, heute).map((x) => nrSchluessel(x.id)));
+    for (const id of ids) { const k = nrSchluessel(nrVon(id)), x = L(R.rechnreg.rows).find((y) => nrSchluessel(y.nr) === k), f = txt(x && x.faellig).slice(0, 10);
+      aus.set(id, idx.has(k) || (x && bezahltVon(x, idx)) ? { offen: false, eingetragen: true } : !x ? null : spaet.has(k) ? { offen: true, grund: `Rechnung ${txt(x.nr)} ist noch überfällig.` } : /^\d{4}-\d{2}-\d{2}$/u.test(f) && f < heute ? { offen: false } : { offen: true, grund: `Die Zahlung zu Rechnung ${txt(x.nr)} fehlt noch.` }); }
+    return aus;
+  }
+  const [je, wo] = await Promise.all([offeneWochen(R, heute), orteVon(ids, H)]);
+  for (const id of ids) {
+    const z = wo.get(id); if (z.grund || !L(z.orte).some(Boolean)) { aus.set(id, z.grund === NICHT_MEHR_OFFEN ? { offen: false } : null); continue; }
+    const l = wochenVon(z, je), kw = [...new Set(l.map((e) => isoWeek(new Date(`${e.von}T12:00:00`))))], n = l.length ? 0 : (await ohneNachweis(z, R, heute)).length;
+    aus.set(id, l.length ? { offen: true, grund: kw.length === 1 ? `Für KW ${kw[0]} fehlt die Rechnung noch.` : `Für ${kw.length} Wochen fehlt die Rechnung noch.` } : n ? { offen: true, grund: `Bei ${viele(n, "Woche", "Wochen")} fehlt noch der Leistungsnachweis.` } : { offen: false, eingetragen: true });
+  }
+  return aus;
+}

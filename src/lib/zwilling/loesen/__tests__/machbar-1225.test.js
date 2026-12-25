@@ -17,6 +17,10 @@ describe("Der Zwilling löst · was hier nichts ausrichtet", () => {
     const kein = await mach({ kann: async () => [], liste: async () => [["a", "A"]] }); expect(kein.oben).toEqual([["uhrzeit-b", 2, true], ["uhrzeit-c", 2, false]]);
   });
   it("eine leere Auswahl nimmt den Knopf weg", async () => { expect((await mach({ kann: async () => null, liste: async () => ({ wahl: [] }) })).oben.map((x) => x[0])).toEqual(["uhrzeit-a", "uhrzeit-c"]); expect((await mach({ kann: async () => null, liste: async () => [] }, D.slice(0, 1))).zeile["schicht:1-1"]).toEqual(["uhrzeit-a", "uhrzeit-c"]); });
+  it("steht der Knopf nur an seiner Zeile, zählt die Auswahl dieser Zeile, nicht die der anderen", async () => {
+    const nur = [{ ...B, id: "uhrzeit-n", nurEinzeln: true, eingabe: { art: "wahl", wort: "Antrag", quelle: "liste" } }, { ...B, id: "uhrzeit-c" }]; loesungenSetzen(nur); tuerenSetzen({ liste: async ({ dinge }) => (dinge[0] === "schicht:1-1" ? [] : [["a", "A"]]) });
+    const geht = await machbarLesen({ ursache: "uhrzeit", dinge: D, wer: W }), z = knoepfeFuer("uhrzeit", D, W, { geht }).zeilen, hat = (i) => z[i].map((x) => x.id).includes("uhrzeit-n"); expect([hat("schicht:1-1"), hat("schicht:2-2")]).toEqual([false, true]);
+  });
   it("nicht gelesen ist nicht nein : null, ein Fehler und eine fehlende Tür lassen alles stehen", async () => { for (const t of [{ kann: async () => null, liste: async () => { throw new Error("x"); } }, { kann: async () => { throw new Error("x"); } }, {}]) expect((await mach(t)).oben.map((x) => x[0])).toEqual(["uhrzeit-a", "uhrzeit-b", "uhrzeit-c"]); });
   it("die Post : erst alle Knöpfe, dann die, die etwas tun ; „schon“ bleibt zuletzt", async () => {
     loesungenSetzen(L); tuerenSetzen({ kann: async () => [], liste: async () => [["a", "A"]] }); const l = [], E = empfangNeu({ wer: () => W, darf: () => true, wissen: async () => false, erinnert: async () => ({ "schicht:1-1": { wort: "x" } }) });

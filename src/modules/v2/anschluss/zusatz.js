@@ -41,7 +41,7 @@ export async function zusatzLesen({ lesen, katalog = null, dossierSichtbar = () 
     unterkuenfte: uk && Array.isArray(uk.unterkuenfte) ? uk.unterkuenfte : null,
     katalog: kat,
     dokumentTypen: vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null,
-    maDokumente: vw && Array.isArray(vw.maDokumente) && sichtbar ? vw.maDokumente : null,
+    maDokumente: vw && Array.isArray(vw.maDokumente) && sichtbar ? vw.maDokumente : null, ...(vw && vw.maFunktionen && typeof vw.maFunktionen === "object" ? { maFunktionen: vw.maFunktionen } : {}),   // 25.12. (JUMEAU-1) : la Zuordnung de la Verwaltung, pour simkern/ohneFunktion1225.js
     schulungen: vw && Array.isArray(vw.schulungen) ? vw.schulungen : null,
     ...(fgEchtAn() ? { fgVorschlaege: fg && Array.isArray(fg.vorschlaege) ? { vorschlaege: fg.vorschlaege, staende: objekt(fg.staende) ? fg.staende : {}, stand: fg.stand ?? null } : null } : {}),   // I167c R58 : AUS → champ absent
     ...(fahrerEchtAn() && fp ? { fuehrerscheine: fuehrerscheineSicht(fp.fuehrerscheine, vw) } : {}),   // I160e R09 : la carte du Fuhrpark (permis au lieu, sinon l'ancienne fiche) ; AUS : rien

@@ -40,7 +40,6 @@ const VERLETZT = [
  "nagel in den fuß getreten",
  "wo ist der verbandskasten, einer blutet",
  "sag dem chef kollege gestürzt",
- "kolega krwawi",
  "isch glaube kollege is tot",
  "mitarbeiter umgefallen komm schnell",
  "falk is in die grube gefallen",

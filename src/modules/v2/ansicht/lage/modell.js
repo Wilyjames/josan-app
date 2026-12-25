@@ -65,7 +65,7 @@ export function entscheidung(v, { jetzt = null } = {}) {
   return {
     id: v.id, kurz: v.kurz || "", zustand: v.zustand, ort: String(v.baustelle || "—"), zeit: String(v.tag || ""), team: String(v.team || ""),
     rolle: Array.isArray(v.fehlend) && v.fehlend.length ? fehltText(v.fehlend) : "keine Rolle offen", rolleTitel: fehltTitel(v.fehlend || []),
-    frist, regel: v.regel || "", gruende: Array.isArray(v.gruende) ? v.gruende : [],
+    frist, regel: v.regel || "", gruende: (Array.isArray(v.gruende) ? v.gruende : []).map((x) => (x && typeof x === "object" ? String(x.text || "").trim() : x)).filter(Boolean),   // 25.12 : un motif arrive en phrase ou en { code, text } (widerspruchLage.js) ; l'écran n'écrit que des phrases
     quellen: Object.entries(v.quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
     zustaendig: v.zustaendig ? String(v.zustaendig) : "noch nicht benannt",
   };
