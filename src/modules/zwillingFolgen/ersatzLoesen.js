@@ -110,7 +110,7 @@ export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folge
  * @returns {{ je: { [ding.id]: { wege: [{ kennung, namen, folgen, rest, g }], grund? } } } | null}   null : le plan n'est pas lu
  */
 export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), absagen = null, anzahl = 3, darf = null, fahrten = null, mehrere = dossierAn() } = {}) {
-  const l = L(dinge), k = (mehrere ? "3" : "") + JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || "", ...(d.grund ? [d.grund] : [])]).sort()) /* `grund` : der Kasten nennt dort seine offenen Stellen, eine mehr ist eine neue Rechnung */, da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
+  const l = L(dinge), k = (mehrere ? "3" : "") + JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || "", ...(d.grund ? [d.grund] : []), ...(d.fehlt ? [`fehlt:${d.fehlt}`] : [])]).sort()) /* `grund` : der Kasten nennt dort seine offenen Stellen, eine mehr ist eine neue Rechnung */, da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
   const p = wegeJetzt(l, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere }); if (!standVon) { WISSEN.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) WISSEN.delete(k); }, () => WISSEN.delete(k)); } return p;
 }
 /** (code, iso) → (personne) → « ohne » | « sperre » | "" ; illisible : null, le moteur décide seul comme hier. */
@@ -120,7 +120,7 @@ async function funktionLeser(stand, leute, standVon) {
 const darfLesen = async (darf) => darf || await rechte().catch(() => () => true);   // illisible : la main juge encore, à l'appui
 const restRechnen = async (d, s, o) => {
   if (!s.nacht) return wegeRechnen([{ ...d, id: `schicht:${berlinTagPlus(s.iso, -s.tag)}:${s.block}-${s.tag}` }], { ...o, rest: (w) => wochenMitRest(w, [s]) });
-  const roh = await standLesen(o.standVon), weg = roh && ((await (o.absagen || absagenLesen)([s], roh.weeks))[s.id] || []), g = roh && restVonGestern(roh.weeks, s, weg); if (!g) return null;
+  const roh = await standLesen(o.standVon), weg = roh && ((await (o.absagen || absagenLesen)([s], roh.weeks))[s.id] || []), g = roh && restVonGestern(roh.weeks, s, d.fehlt ? [...weg, { name: d.fehlt }] : weg); if (!g) return null;
   return wegeRechnen([{ ...d, id: g.id, tag: berlinTagPlus(s.iso, 1) }], { ...o, rest: () => g.weeks, absagen: async () => ({}) });
 };
 async function wegeJetzt(dinge, o) {
@@ -141,7 +141,8 @@ async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahr
   if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: ohne(d) }; return { je, laufend }; }
   const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set(), abwesend = await abwesendLeser(stand);
   // « Einsatz freigeben » : tant que la décision est ouverte, l'app tient la personne pour présente ; la ligne montre ce qui se passe SI elle est libérée (`zeit`)
-  const frei = (s, p) => dinge.some((d) => { const x = d.zeit && von.get(d.id); return !!x && !!x.person && s.iso >= d.zeit[0] && s.iso <= d.zeit[1] && (p.maId ? txt(d.id).endsWith(`:${p.maId}`) : gleicherName(p.name, x.person)); });
+  // `fehlt` : der Schirm weiß schon, wer in dieser Schicht fehlt (Präsenz, Krankmeldung von heute), der Plan noch nicht
+  const frei = (s, p) => dinge.some((d) => d.fehlt && von.get(d.id).l.includes(s) && gleicherName(p.name, d.fehlt)) || dinge.some((d) => { const x = d.zeit && von.get(d.id); return !!x && !!x.person && s.iso >= d.zeit[0] && s.iso <= d.zeit[1] && (p.maId ? txt(d.id).endsWith(`:${p.maId}`) : gleicherName(p.name, x.person)); });
   for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && (frei(s, p) || await abwesend(s, p)); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
   // d'une personne, seules les Schichten où ELLE manque ; d'une Baustelle ou d'une Schicht, tout ce qui y manque
   for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
