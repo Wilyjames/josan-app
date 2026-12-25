@@ -1,6 +1,6 @@
 // S2, 25.12.2026 (Prüfung von Z0, 187 Sätze) — LOHN, VERWALTUNG, QM, GESCHÄFTSFÜHRUNG, STATISTIK, PROJEKTE, EINSATZLEITUNG : wo bisher die falsche Karte kam oder keine.
 // Die Werte liest werteImSatz1225.js ; hier steht nur, welcher Satz gemeint ist. Zeile : [ Profile, Muster, (w, r) => neuer Satz ] ; w = der nächste Tag, r = der letzte. Tür, Recht und « Ja » bleiben die der Karte.
-import { euro } from "../../../lib/format.js"; import { HAUS_TAFEL } from "./mundHaus1225.js"; import { REST_TAFEL } from "./mundRest1225.js"; import { gross } from "./werteImSatz1225.js"; import { zahlwort } from "./klartextWorte.js"; import { LAGER_TAFEL } from "./mundLager1225.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { txt, orteIm, sdVon } from "../handelnBueroHilfe.js";
+import { euro } from "../../../lib/format.js"; import { HAUS_TAFEL } from "./mundHaus1225.js"; import { REST_TAFEL } from "./mundRest1225.js"; import { gross } from "./werteImSatz1225.js"; import { zahlwort } from "./klartextWorte.js"; import { REGEL_TAFEL } from "./mundRegel1225.js"; import { LAGER_TAFEL } from "./mundLager1225.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { txt, orteIm, sdVon } from "../handelnBueroHilfe.js";
 
 const X = (s) => new RegExp(s, "iu"), L = ["lohn", "chefin", "master"], V = ["verwaltung", "chefin", "master"], C = ["chefin", "master"], Q = ["qm"], P = ["projektmanager", "chefin", "master"], E = ["einsatzleiter", "chefin", "master"], S = ["statistiker", "chefin", "master"], alle = null;
 /** « heute früh », « gestern Abend um 7 » : wann es war, gehört in die Abweichung. */
@@ -102,7 +102,7 @@ function kundeImSatz(s, welt) { const sd = sdVon(welt) || {}, k = ` ${s.toLowerC
 export function mundAmt(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, q = txt(roh); if (!drole || drole === "mitarbeiter" || !q || q.length > 260 || q.startsWith("⇢") || /^leg mir eine aufgabe an:\s/iu.test(q) || /^[^:]{2,60}(?:nachricht|schreib|frag)[^:]{0,60}:\s/iu.test(q)) return null;
   const w = werteImSatz(q, { welt, jetzt }), r = werteImSatz(q, { welt, jetzt, zurueck: true }), hier = { ...w, alleOrte: orteIm(welt), kunde: w.kunde || kundeImSatz(w.s, welt) };
-  for (const T of [HAUS_TAFEL, LAGER_TAFEL, REST_TAFEL, AMT_TAFEL]) for (const [profile, wenn, neu, art] of T) {
+  for (const T of [REGEL_TAFEL, HAUS_TAFEL, LAGER_TAFEL, REST_TAFEL, AMT_TAFEL]) for (const [profile, wenn, neu, art] of T) {
     if (profile && !profile.includes(drole)) continue; if (!(typeof wenn === "function" ? wenn(w.s, hier) : wenn.test(w.s))) continue;
     const s = typeof neu === "string" ? neu : neu(art === "zurueck" ? { ...r, alleOrte: hier.alleOrte } : hier, r, jetzt, drole); if (s && typeof s === "object") return s; const g = txt(s).replace(/\s+/gu, " "); if (!g) continue; return g.toLowerCase() === q.replace(/[?.!]+$/u, "").toLowerCase() ? null : g;
   }

@@ -14,7 +14,7 @@ export function tlBuehne(z) {
   //  Fotos : sie gehören ins Bautagebuch der Schicht
   if (!wer && hat("\\b(?:fotos?|bild(?:er)?)\\b") && !hat(LN) && !hat("\\b(?:zeig|such|find|wo|lösch|schick\\p{L}*\\s+mir)\\p{L}*\\b") && (hat("\\b(?:hoch|hochladen|ablegen|speicher\\p{L}*|lad\\p{L}*)\\b") || hat("^(?:die|das|hier|meine|unsere)?\\s*(?:\\p{L}+\\s+)?(?:fotos?|bild(?:er)?)\\b.*\\b(?:zu|für|hier)\\b"))) {
     const melden = kunde && hat("\\bkunden?\\b") && hat("\\bmeld\\p{L}*\\b"), was = (R("\\b(?:fotos?|bild(?:er)?)\\s+(?:vom|von\\s+der|von|vor)\\s+(.+?)\\s+(?:hochladen|ablegen|speichern|hoch|und)\\b").exec(s) || [])[1];
-    return { kopf: "Fotos der Baustelle gehören ins Bautagebuch deiner Schicht. Dort nimmst du sie auf oder wählst sie aus.", mehr: melden ? [`An ${kunde} schicke ich nichts selbst. Ich kann den Text für die Meldung vorbereiten.`] : [], frage: "Was möchtest du?", chips: [{ text: "Bautagebuch öffnen", frage: "Öffne das Bautagebuch" }, ...(melden ? [{ text: "Meldung vorbereiten", frage: `Bereite eine Meldung an den Auftraggeber vor: ${gross((was || "Schaden auf der Baustelle").trim())}` }] : [])] };
+    return { kopf: `${ort ? `Fotos zu ${ort}` : "Fotos der Baustelle"} gehören ins Bautagebuch deiner Schicht. Dort nimmst du sie auf oder wählst sie aus.`, mehr: melden ? [`An ${kunde} schicke ich nichts selbst. Ich kann den Text für die Meldung vorbereiten.`] : [], frage: "Was möchtest du?", chips: [{ text: "Bautagebuch öffnen", frage: "Öffne das Bautagebuch" }, ...(melden ? [{ text: "Meldung vorbereiten", frage: `Bereite eine Meldung an den Auftraggeber vor: ${gross((was || "Schaden auf der Baustelle").trim())}` }] : [])] };
   }
   //  Der Leistungsnachweis : zeigen, einreichen, berichtigen, als PDF
   if (hat(LN) && !wer) {
