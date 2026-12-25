@@ -6,12 +6,10 @@
 .smo{padding-top:var(--a3)}
 .smo h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--a2);margin:0 0 var(--a2);font-size:15px;line-height:22px}
 .smo h3 small{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3)}
-.smo-l{display:grid;gap:var(--a3)}
-.smo-g h4{margin:0 0 4px;font-size:12.5px;line-height:18px;font-weight:600;color:var(--txt3)}
-.smo-g{display:flex;flex-wrap:wrap;gap:6px}
-.smo-g h4{flex:0 0 100%}
-.smo-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 var(--a3);border:0;border-radius:var(--r1);background:var(--hauch);color:var(--txt);font-size:13px;font-weight:500;cursor:pointer}
+.smo-l{display:grid;gap:var(--a2)}
+.smo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a2)}
+.smo-g button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 6px;border:0;border-radius:10px;background:var(--hauch);color:var(--txt);font-size:14px;font-weight:500;cursor:pointer;transition:background .16s}
 .smo-g button:hover{background:var(--p3)}
-.smo-g button .pkt{flex:none;background:var(--t);color:var(--t)}
-@media(max-width:950px){.smo-g button{min-height:44px;font-size:14px}}
+.smo-g button .pkt{flex:none;width:6px;height:6px;background:#FFCF70;box-shadow:none;animation:none}
+@media(max-width:950px){.smo-g button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#schilder.smartda .s{transition:none}}
