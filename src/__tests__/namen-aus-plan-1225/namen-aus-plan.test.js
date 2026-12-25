@@ -48,7 +48,7 @@ describe("Lohn und Statistik", () => {
 
 describe("der geschätzte Lohn der Woche im Wochenplan", () => {
   it("zählt die anders geschriebene Person mit und fragt Tag und Ist am Einsatz des Plans", () => {
-    const sd = sdVon(), summe = (name) => { const l = allEinsaetze([woche([[name, 1]])]), gefragt = []; return { t: wochenLohnSchaetzung(sd, l, (x) => { gefragt.push(x.name); return new Date(2026, 8, 8); }, () => undefined), gefragt }; };
+    const sd = sdVon(), summe = (name) => { const l = allEinsaetze({ weeks: [woche([[name, 1]])] }), gefragt = []; return { t: wochenLohnSchaetzung(sd, l, (x) => { gefragt.push(x.name); return new Date(2026, 8, 8); }, () => undefined), gefragt }; };
     const recht = summe("Nora Erfunden"), anders = summe("Erfunden, Nora"); expect(recht.t).toBeGreaterThan(0); expect(anders.t).toBe(recht.t); expect(new Set(anders.gefragt)).toEqual(new Set(["Erfunden, Nora"])); expect(summe("Niemand Bekannt").t).toBe(0);
   });
 });
