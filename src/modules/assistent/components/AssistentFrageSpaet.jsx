@@ -82,8 +82,8 @@ export default function AssistentFrageSpaet(props) {
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
           disabled={!String(text).trim()} onClick={(ev) => merke(ev, "fragen")}>{tt("Fragen")}</button>
       </div>
-      <p className="ja-fuss">
-        {tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}
+      <p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>
+        {tt("Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.")}
       </p>
     </section>
   );

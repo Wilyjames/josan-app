@@ -33,6 +33,9 @@ export function mitGeste(e, profil, onAuftrag, opt) {
   return a ? { ...e, geste: a.wort, entscheidet: undefined, tun: () => { gezaehlt(profil, e); onAuftrag(a); }, auch: e.entscheidet ? undefined : [{ ...e }] } : e;
 }
 
+/** « Bei dir liegen 40 Sachen. » groß, « 15 davon sind dringend … » klein darunter : derselbe Satz, ganz. */
+const Kopf = ({ t }) => { const i = t.indexOf(". "); return i < 0 ? t : <>{t.slice(0, i + 1)} <small>{t.slice(i + 2)}</small></>; };
+
 /** Le rendu seul : `liste` = ce que rend useLageListe. */
 export function HeuteListeAnsicht({ liste, profil, oeffnen: hin, onAuftrag = null, schreibRechte = null, jetzt = undefined, children = null }) {
   const [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
@@ -44,7 +47,7 @@ export function HeuteListeAnsicht({ liste, profil, oeffnen: hin, onAuftrag = nul
   const oeffnen = (ziel, e) => { if (e && e.id && e.was) gezaehlt(profil, e); return hin(ziel, e); };
   return (
     <Zn data-anker="assistent.heute.liste">
-      <p className="zn-satz" data-anker="assistent.heute.stand" ref={ref}>{einfach || <><b>{tt("Bei dir")}:</b> {standSatz(l)}</>}</p>
+      <p className="zn-satz" data-anker="assistent.heute.stand" ref={ref}>{einfach ? <Kopf t={einfach} /> : <><b>{tt("Bei dir")}:</b> {standSatz(l)}</>}</p>
       {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
       {!gelesen ? null : l.eintraege.length
         ? <ZnListe eintraege={um(sicht)} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? karten.length : 0} satzZahl={einfach ? bestand.offen : null} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
