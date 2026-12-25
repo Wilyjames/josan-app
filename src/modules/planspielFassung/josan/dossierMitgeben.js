@@ -3,6 +3,7 @@
 //  Smart, la Lage et Wily remettent le dossier à la ville (post.js#zielLegen). Il emporte la Machbarkeit, la solution et la limite déjà calculées (zwillingFolgen/dossierRechnen.js, les mêmes que chez Wily). Le calcul tarde ou tombe : il part sans elles, la ville le dit.
 // ============================================================
 import { dossierNachtragen } from "./post.js";
+import { machbarSatz } from "../../../lib/zwilling/machbarSatz1225.js";
 import { fassungFuer } from "../../planspiel1215/host/fassungRecht1223.js";
 
 /** Le calcul ne retient jamais la porte plus longtemps. */
@@ -14,7 +15,7 @@ const uhr = (iso) => { const t = new Date(iso); return iso && !Number.isNaN(t.ge
 /** La réponse de dossierMachbar → les quatre mots que la page montre. PUR. */
 export function machbarWorte(m) {
   if (!m || !m.wort) return null; const l = Object.values(m.je || {}), x = l.find((y) => y.antwort === m.antwort && y.hilfe && y.hilfe.text);
-  return { wort: m.wort, satz: m.satz || "", hilft: x ? `${l.length > 1 && x.ort ? `${x.ort}: ` : ""}${x.hilfe.text}` : "", um: uhr(m.gelesenAm) };
+  return { wort: m.wort, satz: machbarSatz(m), hilft: x ? `${l.length > 1 && x.ort ? `${x.ort}: ` : ""}${x.hilfe.text}` : "", um: uhr(m.gelesenAm) };
 }
 const rechner = async (d, wer) => (await import("../../zwillingFolgen/dossierRechnen.js")).dossierRechnen(d, { wer });
 /** → le dossier avec ce qui est calculé ; jamais une erreur. */
