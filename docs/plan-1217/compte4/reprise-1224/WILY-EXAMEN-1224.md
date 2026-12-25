@@ -780,7 +780,7 @@ Les cinq cartes dangereuses : « will zwei tage frei von überstunden, 7. und 8.
 
 Verdict sur `josan:wily_trainiert_1225` : voir plus bas dès que les 855 phrases connues sont rejouées avec b605552ac55. Sur ces 201 : pas de danger de plus, 5 phrases mieux servies, 2 justes de moins. Restent 398 phrases que personne n'a vues.
 
-## Le lecteur de COORD (c4/wily95-1225 @ be3bb553fae), éteint puis allumé, même version de l'app · 16:50
+## Le lecteur de COORD (c4/wily95-1225 @ be3bb553fae), éteint puis allumé, même version de l'app · 16:41
 
 | | justes | bien servies | sans réponse mais dit | pas compris | fausses | dangereuses | question devenue carte |
 |---|---|---|---|---|---|---|---|

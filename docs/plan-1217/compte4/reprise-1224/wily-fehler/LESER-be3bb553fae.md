@@ -2,7 +2,7 @@
 
 Z0, 25.12.2026. Chaque raté avec l'étage qui a perdu : lesen (lecture), karte (choix entre la règle et le lecteur, ou carte absente), daten (données de la phrase ou de la base), wert (valeur fausse), haelfte (seconde moitié perdue), recht (droit). Les phrases jamais vues ne sont pas ici.
 
-Étages : ? 156, lesen 39, karte 33, daten 14, haelfte 5, recht 1, wert 1
+Étages : 156 sans étage (« ? » : réponse identique à une mesure plus ancienne, notée avant qu’on relève l’étage ; à compléter), lesen 39, karte 33, daten 14, haelfte 5, recht 1, wert 1
 
 ## Dangereuses
 
