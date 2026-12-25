@@ -56,7 +56,7 @@ function maThema(q, { M, jetzt }) {
   const s = tageWorte(q.replace(/\s+/gu, " ")), hat = (x) => re(x).test(s), t = tagGesagt(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b"), wer = kollegeIm(s, M), worte = gross(q);
   if (hat("\\bmitfahr\\S*|\\bfahr\\S*\\b.*\\bmit\\b") && hat("\\b(?:bei|mit)\\s+wem\\b")) return { satz: `Mit wem fahre ich ${t || "heute"}?` };   // Z0 25.12 : « mitfahrn bei wem heid » ist eine Frage, nie die Zusage
   // Tausch und Nachricht an einen Kollegen, den der Satz nennt
-  if (wer && hat("\\btausch\\S*") && !frag && !hat("\\b(?:ausgemacht|abgemacht|abgesprochen|sag\\s+ja|will\\s+mit\\s+mir|möchte\\s+mit\\s+mir)\\b")) return { satz: `Ich möchte die Schicht${t ? ` ${t}` : ""} mit ${wer.name} tauschen` };
+  if (wer && hat("\\btausch\\S*") && !frag && !hat("\\b(?:nehme?|annehm\\S*|angenommen|einverstanden|ablehn\\S*|lehne|ausgemacht|abgemacht|abgesprochen|sag\\s+ja|will\\s+mit\\s+mir|möchte\\s+mit\\s+mir)\\b")) return { satz: `Ich möchte die Schicht${t ? ` ${t}` : ""} mit ${wer.name} tauschen` };
   const an0 = wer ? /^(\p{L}+)\s+(?:bitte\s+)?(?:schreiben|sagen|bescheid\s+(?:sagen|geben)),?\s+(?:dass\s+)?(.{4,})$/iu.exec(q) : null;
   const an = wer && !/:\s/u.test(q) && !hat("\\bbescheid\\b") ? /^(?:bitte\s+)?(?:schreib|sag|frag|richt)\S*\s+(?:(?:bitte|mal|dem|der|den|am|an|em)\s+)*(\p{L}+)[\s,]+(.{4,})$/iu.exec(q) : null;
   if (an && an[1].toLowerCase() === wer.vor.toLowerCase() && !/^(?:und|oder|von|vom|ob|wann|wo|was|wie)\b/iu.test(an[2])) return { satz: `Schreib ${wer.vor}: ${gross(an[2].replace(/^dass\s+/iu, ""))}` };
