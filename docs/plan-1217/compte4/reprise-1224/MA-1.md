@@ -271,3 +271,7 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Trois boutons au plus quand la lecture est probable mais pas sûre (demande de COORD).
 - Cartes signalées par Z0 : « haus übungsblick hat jetzt fünf betten » donne la carte Bettenzahl 4 → 5 ; « lieferung is da … » ne propose plus de refuser la commande ; « dario hört auf ende januar » ouvre toujours « Person entfernen » avec la date 31.01.2027 : cette carte vient des règles, pas du lecteur.
 - Les fonctions qui manquent sont chez SMART-4 et S2 (FONCTIONS-MANQUANTES-27-1225.md) : je n'y touche pas.
+
+## 25.12. 12:43 — 7b0330e034c
+- « Wer nemmt de Dario mit, un wann holt der en ab » (signalé par Z0) : voiture, heure et lieu sont dits. Une question sûre en entier n'est plus coupée.
+- Accents simulés sur 1460 phrases jamais apprises : souabe 77 % au lieu de 79 % ; **palatin 71,5 % au lieu de 79 %**. Un nouvel entraînement avec les parlers entiers est en route.
