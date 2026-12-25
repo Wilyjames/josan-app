@@ -47,7 +47,7 @@ const mitfahrtNach = (m, vor) => { const ohne = L(m.ohne), rest = [...new Set(oh
 /** « füllt 8 offene Posten in X (Mo) » → « 8 offene Posten in X besetzt (Mo) » : après le oui, c'est fait. */
 export const eingetragenText = (t) => { const m = /^füllt (\d+) offenen? Posten in (.*?) (\([^()]*\))(?=;|$)/u.exec(t); return m ? `${m[1]} ${m[1] === "1" ? "offener" : "offene"} Posten in ${m[2]} besetzt ${m[3]}${t.slice(m[0].length)}` : `Eingetragen: ${t}`; };
 /** Un service dont l'écriture attend encore, ou n'est pas arrivée (wartet1225.js) : la ligne le dit au lieu de « Reserviert ». */
-export const wartetZeile = (e, dienst, text) => { const s = standVon(e, dienst); return !s ? null : s === "wartet" ? { stand: "teil", text: `Noch nicht gesendet: ${text.replace(/\.$/, "")}. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.` } : { stand: "offen", text: `Nicht auf dem Server angekommen: ${text.replace(/\.$/, "")}. Bitte dort nachsehen.` }; };
+export const wartetZeile = (e, dienst, text) => { const s = standVon(e, dienst); return !s ? null : s === "wartet" ? { stand: "teil", wort: "wartet", text: `Noch nicht gesendet: ${text.replace(/\.$/, "")}. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.` } : { stand: "offen", text: `Nicht auf dem Server angekommen: ${text.replace(/\.$/, "")}. Bitte dort nachsehen.` }; };
 /** Les mêmes lignes après le oui, d'après ce que les portes ont rendu. */
 export function schritteNach(vor, e = {}) {
   if (!vor) return null;
