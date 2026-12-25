@@ -111,6 +111,9 @@
 #seite .dk .loes:has(.loes-e)~.dkeins{display:none}
 /* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
 #seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .tun :is(.haupt,.neben):hover{color:var(--txt)}
 @media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:84px}}
+/* CSS-BUERO, 25.12.2026: „Ganze Stadt“ steht schon über dem Raum ; das Ergebnis hält denselben Abstand wie der volle Knopf davor */
+#seite #tafelR:has(.dk .loes:not([hidden]) :is(.loes-ja,.fertig)) .mini[data-do=raus]{display:none}
+#seite .dk .loes[data-loes]:has(>.fertig){margin-top:8px}

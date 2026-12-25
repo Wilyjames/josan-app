@@ -85,7 +85,8 @@ const LOESEN = (() => {
   function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; e.dataset.leer = leer(z); }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { const d = +e.dataset.loesz.split(':')[1], r = e.closest('.loes-r'); e.innerHTML = innenZ(z, d); if (r) r.hidden = istWeg(z, d); }); }
   /* Was gerade getan wurde und „Rückgängig“ stehen im Bild, auch am Telefon, wo sie sonst unter dem Rand liegen (MA-TELEFON, 25.12.2026) */
   const wohin = () => (matchMedia('(max-width:760px)').matches ? 'start' : 'nearest');   /* am Telefon steht die Antwort gleich unter der Suche, 12 Punkte Luft darüber (MA-TELEFON, 25.12.) */
-  const hinsehen = z => requestAnimationFrame(() => { const e = zeigt(z), f = e && e.querySelector('.loes.fertig'); if (f && Date.now() - ((z.fertig || {}).um || 0) < 15000) f.scrollIntoView({ block: wohin(), behavior: S.ruhig ? 'auto' : 'smooth' }); });
+  const hinsehen = z => requestAnimationFrame(() => { const e = zeigt(z), f = e && e.querySelector('.loes.fertig'); if (e && z.fertig && Date.now() - (z.fertig.um || 0) < 15000 && wohin() === 'start' && e.closest('#tafelR') && document.querySelector('#tafelR .dk')) return $('seite').scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' });   /* die Karte einer Sache bleibt oben stehen: ihr Name, darunter das Ergebnis (CSS-BUERO, MA-TELEFON, 25.12.) */
+    if (f && Date.now() - ((z.fertig || {}).um || 0) < 15000) f.scrollIntoView({ block: wohin(), behavior: S.ruhig ? 'auto' : 'smooth' }); });
   const leer = z => (z.knoepfe && !z.knoepfe.length && !z.fertig ? '1' : '');   /* die App hat geantwortet: dafür gibt es keinen Knopf */
   function zone(u, l, fall, roh) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall, roh), h = z ? innen(z) : ''; return z ? `<div class="loes" data-leer="${leer(z)}" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
   /* Nach dem Druck heißt dieselbe Sache oft anders („abgelehnt“ wird „Zusage fehlt“): Unter der neuen Ursache fände niemand mehr, was gerade getan ist. Das Ergebnis, sein Beweis und „Rückgängig“ bleiben im Dossier stehen, zwei Minuten wie überall (JUMEAU-1, 25.12.2026). ids: die Sachen, schonDa: Ursachen, deren Zone es selbst zeigt */
@@ -128,7 +129,8 @@ const LOESEN = (() => {
   const FRAGT = new Set(); setInterval(() => { if (document.hidden || !da()) return; for (const z of Z.values()) { const f = z.fertig; if (f && f.ok && f.zurueck && !z.laeuft && !FRAGT.has(f.nr) && zeigt(z)) { FRAGT.add(f.nr); setTimeout(() => FRAGT.delete(f.nr), 30000); senden('loesung-zurueck-geht', { von: f.nr }, { z, art: 'geht', von: f.nr }); } } }, 4000);
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art)) return;
-    if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von); if (z && !z.fertig.zurueckgenommen) {
+    if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von), mq = z ? null : MIT.find(q => q.fertig.nr === d.von); if (mq) mq.fertig = { ...mq.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } };   /* mitgebracht, noch nicht gezeichnet */
+      if (z && !z.fertig.zurueckgenommen) {
       if (d.stand === 'offen' && (z.fertig.beweis || {}).stand !== 'offen') { const o = new Map(L(d.offen)); z.dinge = z.dinge.map(x => (o.has(x.id) ? { ...x, grund: String(o.get(x.id)) } : x)); z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge.filter(x => o.has(x.id)), lernt: true }, { z, art: 'rest' }); }   /* das Problem heißt jetzt anders („nicht angekommen“): Die Knöpfe von vorher passen nicht mehr */
       z.fertig = { ...z.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } }; if (d.stand === 'geprueft') z.fertig.getan.forEach(id => WEG.set(z.u + '|' + id, Date.now())); malen(z); hinsehen(z); } return; }
     if (!RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
@@ -150,8 +152,10 @@ const LOESEN = (() => {
   });
   /* „Rückgängig“ kam von anderer Stelle (Tafel Smart, nach dem Neuladen): Hier steht das alte Ergebnis nicht weiter */
   const vergiss = nr => { MIT = MIT.filter(q => q.fertig.nr !== nr); for (const z of Z.values()) if (z.fertig && z.fertig.nr === nr) { L(z.fertig.getan).forEach(x => { delete z.schon[x]; WEG.delete(z.u + '|' + x); }); z.fertig = null; z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge, lernt: true }, { z, art: 'lesen' }); malen(z); } };
+  /* Kam die neue Lesung, während die App noch nachlas, ging deren Antwort an den alten Rahmen: Dieser hier fragt selbst, sonst stünde „Wird nachgelesen …“ für immer da (LOTS-VILLE, 25.12.2026) */
+  const fragNach = () => MIT.filter(q => (q.fertig.beweis || {}).stand === 'liest').forEach(q => parent.postMessage({ kanal: KANAL, v: 1, art: 'loesung-nachlesen', nr: 'n' + Date.now().toString(36) + (++NR), von: q.fertig.nr }, location.origin));
   /* Was in den letzten zwei Minuten hier getan wurde, für ein Fenster, das nach der neuen Lesung wieder aufgeht: [{ u, ids }] */
   const frisch = u => MIT.filter(q => q.fertig.ok && Date.now() - q.fertig.um < 120000 && (!u || q.u === u)).map(q => ({ u: q.u, ids: q.ids }));
-  return { vergiss, frisch, neu: malen, da, zone, zeile, bleibt, dinge, ruht, offen, raus, nummern, mitNummer, ander, weg, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { vergiss, frisch, neu: malen, da, zone, zeile, bleibt, dinge, ruht, offen, raus, nummern, mitNummer, ander, weg, nimm: l => { MIT = L(l).filter(x => x.fertig); fragNach(); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;
