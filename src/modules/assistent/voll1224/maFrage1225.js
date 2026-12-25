@@ -48,6 +48,9 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   const q = txt(roh); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist
   const M = welt && welt.ma, s = tageWorte(q.replace(/\b(?:äh+m?|ähm|hm+)\b/giu, " ").replace(/\s+/gu, " ")), t = tagGesagt(s), hat = (x) => re(x).test(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b");
 
+  // --- zwei Sachen in einem Satz : « ich fahr mit eigene auto, sag Sverre muss nicht warten » ; keine geht verloren, die Person wählt die erste
+  const zweite = /^(.{8,}?)[\s,.]+(?:und\s+)?(?:sag|schreib)\S*\s+(?:bitte\s+)?(?!Bitte|Bescheid|Büro|Chef|Dispo|Team|Alle|Allen|Mir|Uns|Ihm|Ihr)(\p{Lu}\p{Ll}{2,})[\s,]+(.{5,})$/u.exec(q);
+  if (zweite && !/^(?:sag|schreib|frag|ruf|kannst)\b/iu.test(q) && !/\bbescheid\b/iu.test(zweite[3])) return { f: { kopf: "Das sind zwei Sachen.", mehr: [], frage: "Womit soll ich anfangen?", chips: [{ text: `Nachricht an ${zweite[2]}`, frage: `Schreib ${zweite[2]}: ${gross(zweite[3])}` }, { text: `„${zweite[1].length > 40 ? `${zweite[1].slice(0, 38).trim()} …` : zweite[1]}“`, frage: gross(zweite[1]) }] } };
   // --- der Krankenschein : eine Frage und ein Foto sind nie eine neue Krankmeldung
   if (SCHEIN.test(s) || (hat("\\bfoto\\b|\\bbild\\b") && hat("\\b(?:arzt|doktor|krank)\\b"))) {
     if (hat("\\b(?:angekommen|da|erhalten|bekommen|gekriegt|eingegangen)\\b") && (hat("\\?\\s*$|\\b(?:ja|oder|bei\\s+euch|schon)\\b") || /^(?:ist|sind|hast|habt|hat)\b/iu.test(s)) && !hat("\\bnicht\\s+da\\b|\\bvom?\\s+arzt\\s+bekommen\\b|^ich\\s+habe\\b")) return { satz: "Ist mein Krankenschein angekommen?" };

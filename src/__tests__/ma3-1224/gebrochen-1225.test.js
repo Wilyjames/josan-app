@@ -22,3 +22,7 @@ it("die Wache vor dem « Ja » : derselbe Wochentag genügt in der App des Mitar
   const b = (id, tag) => ({ titel: "Ist-Zeiten melden", auftrag: { id: "x", schritte: [] }, buero: { id }, entwurf: { zeilen: [["Schicht", `${tag} · 07:00–15:00 · Musterstadt`]] } }), S = ["die stunden von dienstag"], o = { jetzt: JETZT };
   expect(kartenLuecke(S, b("ma_ist", "22.12.2026"), o)).toBeNull(); expect((kartenLuecke(S, b("ma_ist", "23.12.2026"), o) || {}).art).toBe("tag"); expect((kartenLuecke(S, b("plan", "22.12.2026"), o) || {}).art).toBe("tag");
 });
+it("zwei Sachen in einem Satz : beide stehen als Knopf da, und jeder Knopf führt zu seiner Karte", () => {
+  const f = maFrage("heute keiner holt mich, ich fahr mit eigene auto, sag Eva muss nicht warten", { welt: w, jetzt: JETZT }).f; expect(f.kopf).toBe("Das sind zwei Sachen."); expect(f.chips.map((c) => c.frage)).toEqual(["Schreib Eva: Muss nicht warten", "Heute keiner holt mich, ich fahr mit eigene auto"]);
+  w.ma.stamm = [{ id: "m1", name: "Max Muster" }, { id: "x2", name: "Eva Probe" }]; expect(f.chips.map((c) => lauf(c.frage, w).ziel)).toEqual(["g:ma_kollege", "g:ma_nachricht"]); for (const s of ["sag Eva ich komme später", "Ich komme später, sag dem Team Bescheid", "Schreib Eva: ich fahre selbst, sag Udo auch was"]) expect((maFrage(s, { welt: w, jetzt: JETZT }) || {}).f, s).toBeUndefined();
+});
