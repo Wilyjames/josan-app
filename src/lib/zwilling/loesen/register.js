@@ -64,5 +64,7 @@ export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null, g
   const l = dingeRein(dinge), je = {}, nach = (x) => folgeNach(x, gelernt, ursache, wer); if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true, geht }); je[d.id] = nach(z).map(knopfVon); }
   const oben = loesungenFuer(ursache, l, wer, { geht }), h = oben.find((x) => x.haupt), fremd = oben.some((x) => x.dinge.some((d) => d.u && d.u !== ursache && x.loesung.ursache !== ursache));
   // Meldungen mit verschiedenen Sachen in einem Fenster : oben der volle Knopf, seine Alternativen und der beste Weg der anderen, höchstens sechs ; alles andere steht auf seiner Zeile
-  return { knoepfe: (fremd && l.length > 1 ? oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN) : nach(oben)).map(knopfVon), zeilen: je };
+  const eng = () => { const e = oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN); if (e.length >= 3 || !dossierAn()) return e;
+    const mehr = [...e, ...oben.filter((x) => !e.includes(x) && !HART.test(x.loesung.id))].slice(0, 3); return [...mehr, ...weitereFuer(ursache, l, wer, mehr.length).filter((w) => !mehr.some((x) => x.loesung.id === w.id)).map((loesung) => ({ loesung, dinge: l }))]; };
+  return { knoepfe: (fremd && l.length > 1 ? eng() : nach(oben)).map(knopfVon), zeilen: je };
 }
