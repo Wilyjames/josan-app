@@ -22,7 +22,7 @@ import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAG
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
-import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js";
+import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js"; import { GRUPPEN1225_GESTEN } from "./voll1224/gruppen1225.js";
 import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere } from "./voll1224/planOrdres.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
@@ -225,7 +225,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
   ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
-  ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
+  ...GRUPPEN1225_GESTEN, ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: mitQuelle("r_kraftstoff", belegLesen) },
   { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },

@@ -1,5 +1,10 @@
 // JOSAN HANDELN 15 (A4, N3) — porte de l'aller → { porte du retour, phrase } : Fuhrpark, Kraftstoff, Material. Pur, lu par auftragLauf.js.
 export const RESSOURCEN_WIDERRUF = Object.freeze({
+  fahrzeugAnlegen1225: { porte: "fahrzeugAnlegen1225Zurueck", text: "Das neue Fahrzeug wieder entfernen" },
+  fahrzeugFeld1225: { porte: "fahrzeugFeld1225Zurueck", text: "Die alte Angabe wieder eintragen" },
+  tuevEintragen1225: { porte: "tuevEintragen1225Zurueck", text: "Den alten TÜV wieder eintragen" },
+  fahrzeugEreignis1225: { porte: "fahrzeugEreignis1225Zurueck", text: "Den Eintrag wieder entfernen" },
+  fahrzeugTerminWeg1225: { porte: "fahrzeugTerminWeg1225Zurueck", text: "Den Termin wieder eintragen" },
   fahrzeugWegnehmen: { porte: "fahrzeugWegnehmenZurueck", text: "Das Fahrzeug der Person wieder zuordnen" },
   panneEintragen: { porte: "panneEintragenZurueck", text: "Die Panne wieder entfernen" },
   terminVerschieben1224: { porte: "terminVerschieben1224Zurueck", text: "Den Termin wieder auf den alten Tag setzen" },

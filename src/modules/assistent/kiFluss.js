@@ -12,7 +12,7 @@
 //   ③ sinon, le refus d'avant, mot pour mot.
 //  L'IA ne répond jamais elle-même et n'écrit rien.
 // ============================================================
-import { ttFor } from "../../i18n.js";
+import { ttFor } from "../../i18n.js"; import { istAenderungsauftrag, NICHTS_GETAN } from "../../lib/assistent/auftragOffen1224.js"; import { alsAufgabe } from "../../lib/assistent/auftragWeiter1225.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { kiBereit } from "./ki.js"; import { pseudonymisieren } from "../../lib/ki/pseudonym.js";
@@ -109,6 +109,11 @@ export function befehlEintrag(eintrag, antwort) {
   return antwort ? { ...eintrag, f: antwort } : eintrag;
 }
 
+/** S2, 25.12.2026 : ein Auftrag, den niemand lesen konnte, endet nicht mit zwei fremden Fragen. Wily sagt, dass nichts geschehen ist, und legt ihn auf Wunsch als Aufgabe hin (auftragWeiter1225.js). */
+export function auftragLiegt(q, kontext, sprache) {
+  if (!(kontext && kontext.drole) || !istAenderungsauftrag(q)) return null; const w = alsAufgabe(q, kontext.drole), t = (x) => ttFor(sprache, x); if (!w) return null;
+  return { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "auftrag_offen", werte: null, text: t(NICHTS_GETAN), kopf: true }, { schluessel: "auftrag_frage", werte: null, text: t(w.frage), quelleText: "", grenze: false }], vorschlaege: [{ text: t(w.text), frage: w.satz }] };
+}
 /** « Pas compris » se dit de deux façons : rien trouvé, ou « Meintest du … ? » (frage_nah). Dans les deux cas l'IA est demandée d'abord (S5, 24.12.2026). */
 export const kiOffen = (e) => !!e && (!e.erkannt || e.frage === "wissen:frage_nah");
 /** Deux lectures possibles : Wily demande, deux boutons, rien n'est deviné. */
@@ -119,6 +124,7 @@ export function auswahlAntwort(saetze, sprache) {
 }
 /** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
 export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
+  const auf = auftragLiegt(q, kontext, sprache); if (auf) return auf;
   const { naechsteFragen, AUSWEG } = await import("../../lib/ki/beispiele1224.js"), l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext), t = (x) => ttFor(sprache, x);
   if (!l.length) return kontext && kontext.drole ? { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_unklar", werte: null, text: t("Das habe ich nicht verstanden."), kopf: true }, { schluessel: "ki_unklar2", werte: null, text: t("Sag es bitte mit anderen Worten, oder tippe auf eine Frage."), quelleText: "" }], vorschlaege: AUSWEG.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : null;
   return { ...auswahlAntwort(l, sprache), ausNaehe: true };
@@ -154,7 +160,7 @@ export async function kiNachdenken({ ki, q, w0, kontext = null, sprache, jetzt, 
   if (r && r.satz && r.auswahl) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
   if (r && r.auswahl && r.auswahl.length > 1) { const f = auswahlAntwort(r.auswahl, sprache); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:auswahl", verstanden: [] }, f } : x))); return; }
   if (r && r.auswahl && r.auswahl.length === 1) { const f = { ...auswahlAntwort(r.auswahl, sprache) }; setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:auswahl", verstanden: [] }, f } : x))); return; }
-  if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
+  if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = auftragLiegt(q, kontext, sprache) || fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
   if (r && r.unklar && hier && hier.fremd) { const f = await nachbarnZeigen({ q, w0, kontext, sprache }).catch(() => null); if (f) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:unklar", verstanden: [] }, f } : x))); return; } }
   if (hier) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; }   // l'IA n'a rien d'autre, ou elle ne répond pas : la lecture de Wily, comme sans réseau
   const fH = handbuchStatt();
