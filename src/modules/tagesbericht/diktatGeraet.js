@@ -17,12 +17,12 @@ export function diktatGeraet(w = fenster()) { try { return schalterAn(DIKTAT_GER
 
 /** Vertrag von lokalDiktieren (diktat.js), dazu `onZustand(« laedt » | « hoert » | « denkt » | « genauer » | « fehler », { anteil, mb })`.
  *  Eine Denkpause beendet das Diktat nicht ; « Diktat beenden » oder 4 s Stille tun es. */
-export function geraetDiktieren({ w = fenster(), onText, onEnde, onZustand, holen = motorHolen } = {}) {
-  let nomen = null, still = false, l = null, aus = false; nomenHolen(w).then((n) => { nomen = n; }, () => {});
+export function geraetDiktieren({ w = fenster(), onText, onEnde, onZustand, holen = motorHolen, sprache = "de", art = "bericht", namen = null } = {}) {
+  let nomen = null, still = false, l = null, aus = false; (sprache === "de" ? nomenHolen(w) : Promise.resolve(null)).then((n) => { nomen = n; }, () => {});
   if (onZustand) Promise.resolve().then(() => { if (!still && !l) onZustand("laedt", {}); });
   Promise.resolve().then(holen).then((hoerer) => { if (still) return; if (aus) { if (onEnde) onEnde("ende"); return; } l = hoerer({
-    w, frei: true, darf: true, onZustand, namen: () => namenHier(hoerer.namenDerWelt),
-    onText: (text, endgueltig, mehr) => { if (!still && typeof onText === "function") onText(berichtSchreiben(text, nomen), endgueltig === true, mehr); },
+    w, sprache, frei: art === "chat" ? "chat" : true, darf: true, onZustand, namen: () => (namen ? namen() : null) || namenHier(hoerer.namenDerWelt),
+    onText: (text, endgueltig, mehr) => { if (!still && typeof onText === "function") onText(sprache === "de" ? berichtSchreiben(text, nomen) : text, endgueltig === true, mehr); },
     onEnde: (grund) => { if (!still && typeof onEnde === "function") onEnde(grund); },
   }); }).catch(() => { if (!still && typeof onEnde === "function") onEnde("fehler:geraet"); });
   return { stop: () => { aus = true; if (l) l.stop(); }, verwerfen: () => { if (still) return; still = true; if (l) l.verwerfen(); if (typeof onEnde === "function") onEnde("verworfen"); } };
