@@ -6,6 +6,7 @@
 //  RIEN N'EST DEVINÉ : chaque mot doit être connu dans UNE langue (une idée ou un mot de remplissage). Un seul mot inconnu, un « ne … pas »,
 //  le nom d'un collègue : null, et la phrase suit le chemin d'hier. Un ordre ouvre seulement sa carte, qui attend le « Ja ».
 // ============================================================
+import { euroGesagt } from "../format.js";
 import { falten } from "./handelnSprachen.js"; import { MEHR } from "./maStimmeWorte1224.js"; import { TAG } from "./maStimmeTag1224.js"; import { verstehen, bestes, meinst, NICHTS } from "./maVerstehen1224.js";
 
 /** Idée → mots, écrits pliés (sans accent). « * » : la suite du mot est libre. Les groupes de mots passent avant les mots seuls. */
@@ -109,7 +110,7 @@ const HEUTE = (z) => !z || z === "heute", TAGNAH = (z) => HEUTE(z) || z === "mor
 const REGELN = [
   ["DANKE", "OK", (z) => (TAGNAH(z) ? "Danke" : null)],
   ["GEARB/ARBEIT", "BIS ARBEIT", (z, d, da, n) => ((HEUTE(z) || z === "gestern") && n.length === 2 && (da.has("GEARB") || z === "heute") ? `Ich habe ${z || "heute"} von ${n[0]} bis ${n[1]} gearbeitet` : null), 2],
-  ["VOR", "WILL KRIEG", (z, d, da, n) => (!z && n.length === 1 && da.has("WILL") ? `Ich brauche einen Vorschuss von ${n[0]} Euro` : null), 1],
+  ["VOR", "WILL KRIEG", (z, d, da, n) => (!z && n.length === 1 && da.has("WILL") ? `Ich brauche einen Vorschuss von ${euroGesagt(n[0])}` : null), 1],
   ["ORT", "BAU KOMM OK", (z) => (HEUTE(z) ? "Ich bin vor Ort" : null)], ["UNTERWEGS", "KOMM BAU ARBEIT FAHREN JA OK", (z) => (HEUTE(z) ? "Ich bin unterwegs" : null)],
   ["FERTIG", "ENDE ARBEIT SCHICHT BAU FAHREN", (z) => (HEUTE(z) ? "Ich mache Feierabend" : null)],
   ["PAUSE", "WANN BIS VIEL OFFEN", (z, d, da) => (TAGNAH(z) && da.size > 1 ? "Wann habe ich Pause?" : null)], ["WC", "WO BAU ZEIG FEHLT", (z) => (HEUTE(z) ? "Wo ist die Toilette?" : null)],
