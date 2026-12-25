@@ -780,6 +780,8 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    Object.freeze(['import { umbenennenAnmelden } from "../modules/stammdaten/umbenennenTuer.js"; ', ""]),
+    Object.freeze(["umbenennenAnmelden(mitarbeiterUmbenennen);", ""]),
     // A1 (25.12) : Urlaub et Krank se refusent sans motif (modules/antraege/ohneGrund.js)
     Object.freeze(["tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\")", "tt(\"Grund der Ablehnung (geht an den Antragsteller)\")"]),
     Object.freeze(["pflicht:!ohneGrundOk(a.typ),", "pflicht:true,"]),
