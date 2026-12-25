@@ -3,7 +3,7 @@
 //  « max is da », « wochenbericht: 40 meter fertig », « die aufgabe schaff ich erst freitag » → der klare Satz, den die Karte schon liest. Karte, Recht und « Ja » bleiben, wo sie sind.
 //  Gemessen an 117 eigenen Sätzen : 48 fanden ihre Karte. « schick den wochenbericht » bot « Plan senden » an, « mach die leistungsnachweise fertig » schloss die Woche ab.
 // ============================================================
-import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js"; import { tlMehr } from "./tlMehr1225.js"; import { tlAlltag, tlFrageKlar } from "./tlAlltag1225.js"; import { frageAus, tlKarten } from "./tlKarten1225.js";
+import { ausNebensatz } from "../ausNebensatz1225.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { tlBuehne } from "./tlBuehne1225.js"; import { tlWorte } from "./tlWorte1225.js"; import { tlMehr } from "./tlMehr1225.js"; import { satzAus, tlAlltag, tlFrageKlar } from "./tlAlltag1225.js"; import { frageAus, tlKarten } from "./tlKarten1225.js";
 const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 600) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), fest = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const WT = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], TAG = "(?:heute|gestern|vorgestern|morgen|übermorgen|(?:am\\s+|nächsten\\s+|letzten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?\\d{1,2}\\.(?:0?[1-9]|1[0-2])(?![\\d])(?:\\.(?:\\d{4})?)?(?!\\s*uhr))";
 const ZAHLWORT = { ein: 1, einen: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5 };
@@ -35,7 +35,9 @@ function heuteOderWoche(roh, satz, jetzt) {
   const steht = [in7, da].find((d) => satz.includes(d)); if (!steht) return null; const mit = (d) => satz.split(steht).join(d);
   return { kopf: "Bis wann genau?", mehr: ["Heute ist selbst dieser Wochentag."], frage: "Heute oder in einer Woche?", chips: [{ text: `Heute, ${da.slice(0, 6)}`, frage: mit(da) }, { text: `In einer Woche, ${in7.slice(0, 6)}`, frage: mit(in7) }] };
 }
-export function tlAuftrag(roh, o = {}) { const r = tlGelesen(roh, o), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
+/** « sag den Leuten, dass sie Helme mitbringen sollen » : an sie selbst heißt das « Bitte Helme mitbringen ». */
+const anSie = (r) => (typeof r === "string" ? r.replace(/^(Gib dem Team(?: in .+?)? Bescheid: )Sie (?:sollen|müssen) (?:bitte )?(.{4,})$/u, "$1Bitte $2") : r);
+export function tlAuftrag(roh, o = {}) { const r = anSie(tlGelesen(roh, o)), w = typeof r === "string" ? heuteOderWoche(roh, r, o.jetzt || new Date()) : null; return w || r; }
 function tlGelesen(roh, o = {}) {
   const r0 = lesenTl(roh, o), fr = typeof r0 === "string" ? /^(Frag [^:]{4,40}: )(Wann|Wo|Wie|Was|Warum|Wer) (.+)\?$/u.exec(r0) : null, r = fr ? `${fr[1]}${fr[2]} ${frageAus(fr[2], fr[3])}?` : r0, orte = o.orte || [], t = typeof r === "string" && orte.length > 1 ? /^Gib dem Team Bescheid: (.+)$/u.exec(r) : null; if (!t) return r;
   return { kopf: `Verstanden, Bescheid an das Team: ${t[1]}`, frage: "Welche Baustelle ist es?", chips: orte.slice(0, 3).map((x) => ({ text: x, frage: `Schick dem Team von ${x} am ${anzeigeTag(tagIso((R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(t[1]) || [])[1] || "heute", o.jetzt || new Date(), false))} eine Nachricht: ${t[1].replace(/[.!]+$/u, "")}.` })) };   // ohne Baustelle weiß die Karte nicht, wer das Team ist
@@ -51,7 +53,7 @@ function lesenTl(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] }
   const treffer = namen.filter((n) => n && R(`(?:^|[\\s,:])${fest(n)}(?![\\p{L}])`).test(ohneKunde)), teil = treffer.length ? treffer : namen.filter((n) => n && n.split(/\s+/u).some((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1 && R(`(?:^|[\\s,:])${fest(w)}(?![\\p{L}])`).test(ohneKunde)));
   const wer = teil.length === 1 ? teil[0] : "", WER = wer ? `(?:${[wer, ...wer.split(/\s+/u)].map(fest).join("|")})` : "(?!)", mehrere = teil.length > 1; if (mehrere) return null;
   const tag = (m = R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(s)) ? m[1] : "", vor = tagIso(tag, jetzt, true), nach = tagIso(tag, jetzt, false), heute = berlinTag(jetzt), D = (iso) => anzeigeTag(iso);
-  const text = (t) => { const x = String(t || "").trim().replace(/^[,:\s]+/u, ""); return gross(/^dass\s/iu.test(x) ? ausNebensatz(x) : x); };
+  const text = (t) => { const x = String(t || "").trim().replace(/^[,:\s]+/u, ""); const y = /^dass\s/iu.test(x) ? ausNebensatz(x) : x; return gross(/^dass\s/iu.test(x) && y.replace(/^dass\s+/iu, "").toLowerCase() === x.replace(/^dass\s+/iu, "").toLowerCase() ? satzAus(x) : y); };
 
   const ZK = { abt, ABT_ALLE, TAG, TEAM, s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross }, neu = tlKarten(ZK) || tlMehr(ZK) || tlAlltag(ZK); if (neu) return neu;   // MA-3 25.12 : Karten, die nur mit dem genauen Satz aufgingen
 

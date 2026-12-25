@@ -3,14 +3,18 @@
 //  Wer nicht da war, wann jemand ging, was fehlt, was kaputt ist, was der Kunde will : vorher ging das als roher Satz an die Einsatzleitung.
 //  → null · Text des klaren Satzes · { kopf, mehr, frage, chips } : eine Rückfrage
 // ============================================================
-import { umgestellt } from "./tlWorte1225.js";
+import { TRENNBAR } from "../ausNebensatz1225.js"; import { umgestellt } from "./tlWorte1225.js";
 /** « morgen erst um 8 losgeht » → « morgen geht erst um 8 los » ; « der bagger ausgefallen ist » → « der bagger ist ausgefallen ». */
-const satzAus = (t) => { const x = String(t).trim().replace(/^dass?\s+/iu, ""), g = /^(\S+)\s+(.+)\s+(los|an|aus|ab|weg|weiter)(geht|gehen|fängt|fangen|fällt|fallen|fährt|fahren)$/iu.exec(x); return g ? `${g[1]} ${g[4]} ${g[2]} ${g[3]}` : umgestellt(x); };
+const ZEITVORN = /^(heute|morgen|übermorgen|(?:am\s+|ab\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|ab\s+(?:heute|morgen|sofort))\s+(?:(.+)\s+)?(\p{L}+(?:t|en|ist|sind|muss|kann|soll))$/iu, HAUPT = /^(?:.*(?:arbeit|zeit|schicht|fahrt|leitung|garten|wagen|westen)|leute|gut|spät|nicht|jetzt|bereit|kaputt|gesperrt)$/iu;
+export const satzAus = (t) => {
+  const x = String(t).trim().replace(/^dass?\s+/iu, ""), z = /,/u.test(x) ? null : ZEITVORN.exec(x); if (!z || HAUPT.test(z[3])) return umgestellt(x);
+  const g = TRENNBAR.exec(z[3].toLowerCase()); return `${z[1]} ${g ? g[2] : z[3]}${z[2] ? ` ${z[2]}` : ""}${g ? ` ${g[1]}` : ""}`;
+};
 const N = "(\\d{1,2}|einen?|eine[nr]?|zwei|drei|vier|fünf|sechs|sieben|acht|zehn)", ZAHL = { zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, zehn: 10 }, zahl = (w) => (/^ein/iu.test(w) ? 1 : ZAHL[String(w).toLowerCase()] || Number(w)), leute = (n) => `${n} ${n === 1 ? "Person" : "Leute"}`;
 const MENSCH = "(?:leute|mann|männer|kollegen?|mitarbeiter|personen?|einer|jemand)", ZEUG = "(?:absperrgitter|gitter|baken?|warnleuchten?|leuchten?|handlampen?|lampen?|helme?|warnwesten?|westen?|rottenwarngeräte?|schilder|schild|pylonen?|akkus?|funkgeräte?|bohrmaschinen?|werkzeuge?|leitern?|kabel|seile?)";
 export function tlAlltag(z) {
   const { s, hat, R, ort, ortRe, wer, WER, tag, vor, nach, heute, D, text, gross, TAG, TEAM } = z; let m; const nimm = (x) => (m = R(x).exec(s)), nein = hat("(?:^|\\s)(?:nicht|nich|net|ned|kein\\p{L}*|nie)(?![\\p{L}])");
-  const ICH = "(?:(?:ich|wir)\\s+)?", amTag = vor && vor <= heute ? vor : heute, aufgabe = (abt, t, bis) => `Weise ${abt} eine Aufgabe zu: ${t}, bis ${D(bis || heute)}`, frage = hat("^(?:wer|wann|wo|wie|warum|was|welche\\p{L}*|wessen|ist|sind|hat|kann)\\s");
+  const amTag = vor && vor <= heute ? vor : heute, aufgabe = (abt, t, bis) => `Weise ${abt} eine Aufgabe zu: ${t}, bis ${D(bis || heute)}`, frage = hat("^(?:wer|wann|wo|wie|warum|was|welche\\p{L}*|wessen|ist|sind|hat|kann)\\s");
 
   //  Dem Team etwas weitersagen
   if (ort && nimm(`^(?:kannst\\s+du\\s+)?(?:den|dem|der)\\s+${TEAM}\\s+(?:in|auf|bei|von)\\s+${ortRe}\\s+(?:mal\\s+|bitte\\s+|kurz\\s+)*(?:stecken|ausrichten|durchgeben|weitergeben|mitteilen|verklickern)\\s*,?\\s*(?:dass?\\s+)?(.{6,})$`)) return `Gib dem Team in ${ort} Bescheid: ${gross(satzAus(m[1]))}`;
@@ -39,7 +43,7 @@ export function tlAlltag(z) {
   }
 
   //  Material und Ausweise gehen an die richtige Abteilung
-  if (!wer && !frage && !nein && hat(`\\b${ZEUG}\\b`) && hat("\\b(?:sind|ist)\\s+(?:kaputt|defekt|hin|gebrochen|beschädigt)\\b|\\b(?:geh\\p{L}*|komm\\p{L}*|soll\\p{L}*|könn\\p{L}*)\\s+(?:wieder\\s+)?zurück\\s+(?:ins|an\\s+das|zum)\\s+lager\\b")) return aufgabe("der Materialwirtschaft", gross(s));
+  if (!wer && !frage && !nein && (ort || hat(`(?:^|\\s)${N}\\s`)) && hat(`\\b${ZEUG}\\b`) && hat("\\b(?:sind|ist)\\s+(?:kaputt|defekt|hin|gebrochen|beschädigt)\\b|\\b(?:geh\\p{L}*|komm\\p{L}*|soll\\p{L}*|könn\\p{L}*)\\s+(?:wieder\\s+)?zurück\\s+(?:ins|an\\s+das|zum)\\s+lager\\b")) return aufgabe("der Materialwirtschaft", gross(s));
   if (wer && !frage && nimm(`^(?:${WER}\\s+)+hat\\s+(?:sein\\p{L}*|ihr\\p{L}*|den|die)\\s+(ausweis|firmenausweis|dienstausweis|baustellenausweis|schlüssel|tankkarte|handy|diensthandy)\\s+(verloren|verlegt|nicht\\s+mehr)$`)) return aufgabe(/tankkarte/iu.test(m[1]) ? "dem Fuhrpark" : "der Verwaltung", `${wer} hat ${/tankkarte/iu.test(m[1]) ? "die" : /handy/iu.test(m[1]) ? "das" : "den"} ${gross(m[1])} ${m[2]}, bitte klären`);
 
   //  Sicherheit : einer ohne Schutz ist eine Abweichung ; wer sie behebt, sagt der Ort
