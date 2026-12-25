@@ -1,7 +1,7 @@
 // Z2, 25.12.2026 (Chef : « Wily muss ALLE Aufträge können, mit allen ihren Sätzen ») — FINANZEN, RECHNUNGEN, STATISTIK, KUNDEN, LEISTUNGSNACHWEISE : wie die Leute es sagen.
 // Zuerst werden die Wörter geglättet (Tippfehler, Bairisch, Schwäbisch, Kurzformen), dann die Werte gelesen, dann entsteht der Satz, den die Karte versteht.
 // Ausgeführt wird hier nichts : die Karte zeigt, was sie vorhat, und wartet auf das Ja. Fehlt ein Wert, bleibt er weg, und die Karte fragt danach. PUR.
-import { euroGesagt } from "../../../lib/format.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { txt, klein, orteIm } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { kundenStammVon } from "../../../lib/kunden.js"; import { lnKlar, kurzSatz, ortKlar, FREMD } from "./mundLn1225.js"; import { datevLesen, planLesen } from "./geldRegler1225.js"; import { zeitraumArt } from "./lnSchalten1225.js"; import { flach } from "../../../lib/assistent/wissen/fragen/erkennen.js"; import { PROGNOSE, zweiMonate } from "../../../lib/assistent/wissen/fragen/geldZeit1224.js";
+import { befundSatz } from "./mundBefund1225.js"; import { restSatz, vorabSatz } from "./mundKnopf1225.js"; import { wirtSatz } from "./mundWirt1225.js"; import { euroGesagt } from "../../../lib/format.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { txt, klein, orteIm, maVon } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { kundenStammVon } from "../../../lib/kunden.js"; import { lnKlar, kurzSatz, ortKlar, FREMD } from "./mundLn1225.js"; import { datevLesen, planLesen } from "./geldRegler1225.js"; import { zeitraumArt } from "./lnSchalten1225.js"; import { flach } from "../../../lib/assistent/wissen/fragen/erkennen.js"; import { PROGNOSE, zweiMonate } from "../../../lib/assistent/wissen/fragen/geldZeit1224.js";
 
 const W = (s) => new RegExp(`(?:^|[^\\p{L}])(?:${s})(?!\\p{L})`, "iu"), BUERO = new Set(["verwaltung", "chefin", "master"]);
 /** Tippfehler, Dialekt und Kurzformen → ein Wort. */
@@ -229,6 +229,7 @@ function einAuftrag(roh, { welt = null, kontext = null, jetzt = new Date(), ordr
   if (SCHON_KLAR.test(q)) return null;
   // A4 25.12 : die Miete eines Hauses gehört der Unterkunft, und « Nachtrag falsch, richtig 220 Euro » ändert einen Nachtrag, es legt keinen neuen an
   if ((drole === "unterkunft" && /(?:^|[^\p{L}])(?:kalt|warm|monats)?miete/iu.test(q)) || (/nachtrag/iu.test(q) && !/\bN-?\d/iu.test(q) && /falsch|korrigier|änder|\sstatt\s/iu.test(q))) return null;
+  if (drole && drole !== "mitarbeiter" && q.length < 200 && /was\s+w[äa]r|durch(?:rechn|spiel)|rechne\p{L}*\s.*durch|szenario|statt|pdf|original|vorschau/iu.test(q)) { const v = vorabSatz(q, { drole, w: werte(q, { welt, jetzt, kontext }) }); if (v) return v; }
   if (!drole || drole === "mitarbeiter" || !q || q.length > 260 || q.startsWith("⇢") || (FRAGE.test(q) && !DOCH.test(q))) return null;
   if (/zeitkonto|bearbeitungsstand|^verschieb\p{L}*\s+das\s+dossier|^nimm\s+die\s+variante|^setz\s+(?:den|die)\s+(?:leistungsnachweis|ln)\p{L}*\s[^:]*\sauf\s+in\s+korrektur/iu.test(q)) return null;   // A6 25.12 : diese Karten lesen ihren Satz selbst
   if (!/(?:frag|frog|klär)\p{L}*[^:]*(?:leistungsnachweis|(?:^|\s)lns?(?=\s))/iu.test(q) && (/^(?:leg|gib|mach|weise?)\p{L}*\s.*aufgaben?\s.*:|^(?:schreib|sag|frag|schick)\p{L}*\s+(?!(?:den|einen?|eine|an|en|in\s+den)\s)[^:]{0,60}(?:nachricht|abteilung|leitung|buchhaltung|verwaltung|büro)[^:]{0,40}:/iu.test(q))) return null;
@@ -238,7 +239,7 @@ function einAuftrag(roh, { welt = null, kontext = null, jetzt = new Date(), ordr
     for (const [id, wenn, neu, darfNein] of TAFEL) { if (!wenn(w2) || (!darfNein && nein.test(w2.kopf))) continue; const s = neu(w2); if (s) return typeof s === "object" ? { id, f: s } : { id, satz: txt(s).replace(/\s+/gu, " ") }; }
     return null;
   };
-  let w = werte(q.replace(/^(?:kannst|könntest|würdest)\s+du\s+(?:bitte\s+)?/iu, ""), { welt, jetzt, kontext }); if (w.wer) return knapp(q);
+  let w = werte(q.replace(/^(?:kannst|könntest|würdest)\s+du\s+(?:bitte\s+)?/iu, ""), { welt, jetzt, kontext }); const wirt = wirtSatz(q, { drole, orte: w.orte || [] }); if (wirt) return wirt; const bef = befundSatz(q, { drole }); if (bef) return bef; const rest5 = restSatz(q, { drole, w, namen: maVon(welt).map((m) => txt(m && m.name)) }); if (rest5) return rest5; if (w.wer) return knapp(q);
   if (w.L && !w.ort) { const mitOrt = ortKlar(geglaettet(q), orteIm(welt)), n = werte(mitOrt, { welt, jetzt, kontext }); if (n.ort && !n.wer) w = n; }   // « LN Tunnel an Sakra » : der kurze Name der Baustelle zählt auch in der ersten Tafel
   // « Mahne … nicht an », « Sperr den Kunden nicht » : ein klares Nein. Dafür geht keine Karte auf.
   const lass = /^(?:bitte\s+)?(?:mahn|schick|send|sperr|nimm|gib|setz|lösch|schließ|öffne|leg|häng|ordne?|verteil|trag|buch|änder|stornier|genehmig|reich|rechne|fordere?|bereite?|erstell|mach)\p{L}*\s[^,:]*\s(noch\s+)?nicht(?:\s+(?:an|ab|auf|ein|zu|um|vor|zurück|aus|bezahlt|frei))?(?:\s+(?:an|auf|zu|für|von)\s[^,:]+)?[.!]*$/iu.exec(w.s);
