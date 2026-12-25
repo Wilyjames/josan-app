@@ -1,7 +1,8 @@
 // WILY · DIE AUFTRÄGE VON JEDEM TAG (A5, 25.12.2026) — Regeln für kurzAuftrag1225.js, vor kurzHaus1225.js und kurzBuero1225.js (clé `josan:zwilling_eins_1223`). PUR.
 // « morgen fährt alba statt joris », « verlänger alba bis 10. januar im haus … », « der ausweis von enno gilt jetzt bis … », « gib den lohn für dezember frei » : jede Regel gibt den Satz, den eine Karte schon liest, oder null.
 // Karte, Recht, Prüfung und « Ja » bleiben beim Auftrag. Gibt es keine Tür, wird es eine Aufgabe : nie eine fremde Karte.
-import { txt, klein, tagLesen, TAGWORT } from "./handelnBueroHilfe.js"; import { berlinTag, dayDate, isoDay } from "../../lib/dates.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { tagVorbei } from "./voll1224/geldStundenA5.js"; import { euroGesagt } from "../../lib/format.js";
+import { euroGesagt } from "../../lib/format.js";
+import { txt, klein, tagLesen, TAGWORT } from "./handelnBueroHilfe.js"; import { berlinTag, dayDate, isoDay } from "../../lib/dates.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { tagVorbei } from "./voll1224/geldStundenA5.js";
 
 const UK = ["unterkunft", "chefin", "master"], FG = ["fahrgemeinschaft", "einsatzleiter", "chefin", "master"], VW = ["verwaltung", "chefin", "master"], LO = ["lohn", "chefin", "master"], CH = ["chefin", "master"], MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const am = (t, h) => (t ? ` ${/^(?:heute|(?:über)?morgen|gestern)$/iu.test(t) ? "" : "am "}${h.wie(t)}` : ""), und = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l.at(-1)}`), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`, W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?![\\p{L}])`, "iu");

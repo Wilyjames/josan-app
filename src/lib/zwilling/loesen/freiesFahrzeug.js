@@ -13,12 +13,12 @@ const FG = () => import("../../../modules/fahrgemeinschaft/repository.js"), BEDA
 const zeitraum = (b) => (b.von === b.bis ? anzeigeTag(b.von) : `${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`);
 
 /** Welche Autos an welchem Tag schon in einer Fahrt stehen : [{ datum, fahrzeugId, fahrer, id }]. */
-async function fahrten() {
+export async function fahrten() {
   const R = await FG(), [neu, hand] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fahrgemeinschaftRepository.liste()]);
-  return [...L(neu).filter((f) => LEBT.includes(f.status)).map((f) => ({ id: f.id, datum: f.datum, fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrer && f.fahrer.maId) })), ...L(hand).filter((f) => !f.deletedAt && !f.storniert).map((f) => ({ id: f.id, datum: txt(f.datum).slice(0, 10), fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrerId) }))].filter((f) => f.fahrzeugId && f.fahrzeugId !== "privat");
+  return [...L(neu).filter((f) => LEBT.includes(f.status)).map((f) => ({ id: f.id, datum: f.datum, fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrer && f.fahrer.maId) })), ...L(hand).filter((f) => !f.deletedAt && !f.storniert).map((f) => ({ id: f.id, datum: txt(f.datum).slice(0, 10), fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrerId), hand: true }))].filter((f) => f.fahrzeugId && f.fahrzeugId !== "privat");
 }
 /** Freie Autos für { von, bis, maId, plaetzeNoetig }, das passendste zuerst. `ausser` : Kennungen, die nicht in Frage kommen ; `fahrtId` : die Fahrt, für die gesucht wird. */
-async function frei({ q, F, b, ausser = [], fahrtId = "" }) {
+export async function frei({ q, F, b, ausser = [], fahrtId = "" }) {
   const [{ fahrzeugVorschlaege }, { offenePannen }] = await Promise.all([BEDARF(), import("../../../modules/assistent/voll1224/rsFuhrpark.js")]);
   const weg = new Set([...ausser, ...F.filter((f) => f.id !== fahrtId && f.datum >= b.von && f.datum <= b.bis && !(b.maId && f.fahrer === b.maId)).map((f) => f.fahrzeugId)]);
   return fahrzeugVorschlaege({ bedarf: b, fahrzeuge: L(q.fahrzeuge).filter((f) => !f.deletedAt && !weg.has(f.id) && !offenePannen(q, f.id).length), zuordnungen: L(q.zuordnungen), protokolle: L(q.protokolle), max: 50 });

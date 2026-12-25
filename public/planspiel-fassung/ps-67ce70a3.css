@@ -3464,29 +3464,36 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 #seite #dossier .loes-w[hidden],.do-loes .do-leer{display:none}.do-loes:has([data-leer="1"]) .do-leer,.do-loes>.do-leer:first-child{display:block}
 .do-drei{align-self:start}
 /* JUMEAU-1 · 25.12.2026 · DOSSIER-SMART-1225.md (zwilling:dossier_1225): das Band in drei Gruppen, „Jetzt | Danach“, Bewegung nur nach einem Ereignis. Ohne den Schalter gibt es keine dieser Klassen. */
-/* 1 · Verstehen, Entscheiden, Kontrollieren: gleiche Höhe, gleicher Platz. Der Name der Gruppe klappt sie auf und zu. */
+/* 1 · Neun kurze Wörter in drei Dritteln, ein Abstand statt eines Wortes und statt einer Linie ; ein Punkt nur, wo jemand handeln muss (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md) */
 html.dos #motoren .mvgr{display:flex;flex:0 0 auto;align-items:center;min-width:0}
-html.dos #motoren .mvgr+.mvgr{margin-left:2px;padding-left:2px;box-shadow:inset 1px 0 0 var(--haar)}
-html.dos #rahmen>#motoren .mvgk{gap:5px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--txt3);white-space:nowrap}
-html.dos #rahmen>#motoren .mvgk:is(:hover,:focus-visible,[aria-expanded=false]){color:var(--txt)}
+html.dos #motoren .mvgr+.mvgr{margin-left:var(--a5)}
+html.dos #rahmen>#motoren .mvgr:not(.zu)>.mvgk{display:none}
+html.dos #rahmen>#motoren .mvgk{gap:6px;padding:0 10px;font-size:14px;font-weight:500;color:var(--txt);white-space:nowrap}
 html.dos #motoren .mvgk:before{display:none}
 html.dos #motoren .mvgk>span{display:inline}
-html.dos #motoren .mvgk em{display:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
-html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
+html.dos #motoren .mvgk em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
 html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
-@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
-@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
-/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) sind die Motoren Kacheln: Der Name der Gruppe hat dann seine eigene Zeile über ihnen, in derselben Höhe des Bandes (COORD, 25.12.2026: „Verstehen“ und „Entscheiden“ lagen auf den Kacheln) */
+html.dos #motoren .mvgr>button:before{display:none}
+html.dos #rahmen>#motoren .mvn{gap:6px}
+html.dos #rahmen>#motoren .mvn b{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+html.dos #rahmen>#motoren .mvn .pkt{order:1;width:6px;height:6px;box-shadow:none;animation:none}
+html.dos #rahmen>#motoren [data-motor]:not([data-z=ruft]) .mvn .pkt{display:none}
+html.dos #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
+html.dos #motoren button[aria-current]:after{left:10px;right:10px}
+html.dos #rahmen>#mvblase:not([hidden]){display:block;position:absolute;z-index:40;box-sizing:border-box;width:264px;height:auto;padding:var(--a4);border-radius:10px;background:var(--p2);box-shadow:0 18px 40px -16px #000c;color:var(--txt2);font-size:14px;line-height:20px;pointer-events:none}
+html.dos #mvblase p{margin:0}
+html.dos #mvblase .mvbw{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px}html.dos #mvblase .mvbw b{font-weight:500;color:var(--txt2)}html.dos #mvblase .mvbw .pkt{flex:none;width:6px;height:6px;background:var(--t);box-shadow:none;animation:none}
+html.dos #mvblase .mvbe{margin:var(--a2) 0 0;color:var(--txt)}html.dos #mvblase #mvbs{margin-top:var(--a2);color:var(--txt3)}
+html.dos #mvblase p.mvbn{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 10px}}
+@media(min-width:951px) and (max-width:1100px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 7px}html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}}
+@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + 10px)}}
+@media(max-width:950px){html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}html.dos #rahmen>#motoren{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) bleiben es Kacheln mit ihrer Zahl, in derselben Höhe des Bandes */
 @media(min-width:951px){
   html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr{position:relative;height:96px;padding-top:18px}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content;height:78px;padding:2px 10px 0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk):after{top:auto;bottom:0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:before{top:var(--a2);bottom:var(--a2)}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvt{-webkit-line-clamp:1}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr:not(.zu)>.mvgk{position:absolute;top:2px;left:4px;height:20px;min-height:0;flex-direction:row;align-items:center}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu{padding-top:0}
-  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
 }
 @media(min-width:1600px){html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){width:156px}}
 /* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */
@@ -3648,14 +3655,12 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 .smo{padding-top:var(--a3)}
 .smo h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--a2);margin:0 0 var(--a2);font-size:15px;line-height:22px}
 .smo h3 small{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3)}
-.smo-l{display:grid;gap:var(--a3)}
-.smo-g h4{margin:0 0 4px;font-size:12.5px;line-height:18px;font-weight:600;color:var(--txt3)}
-.smo-g{display:flex;flex-wrap:wrap;gap:6px}
-.smo-g h4{flex:0 0 100%}
-.smo-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 var(--a3);border:0;border-radius:var(--r1);background:var(--hauch);color:var(--txt);font-size:13px;font-weight:500;cursor:pointer}
+.smo-l{display:grid;gap:var(--a2)}
+.smo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a2)}
+.smo-g button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 6px;border:0;border-radius:10px;background:var(--hauch);color:var(--txt);font-size:14px;font-weight:500;cursor:pointer;transition:background .16s}
 .smo-g button:hover{background:var(--p3)}
-.smo-g button .pkt{flex:none;background:var(--t);color:var(--t)}
-@media(max-width:950px){.smo-g button{min-height:44px;font-size:14px}}
+.smo-g button .pkt{flex:none;width:6px;height:6px;background:#FFCF70;box-shadow:none;animation:none}
+@media(max-width:950px){.smo-g button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#schilder.smartda .s{transition:none}}
 /* Smart und Wily in der Stadt (LOTS-VILLE, 25.12.2026). smart-tafel.js. Knöpfe zum Lösen: stil-zz9-zz-loesen.css */
 #tafelR>.smart{display:flex;flex-direction:column;flex:none;gap:0;padding:var(--a4,16px) var(--a5,24px) var(--a5,24px)}
@@ -3879,5 +3884,12 @@ html.ruhe #rahmen.dostel #ruheSuche{display:none}
 #fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
 #fenster.josanrand::backdrop{background:transparent;animation:none}
 @media(max-width:950px){#fenster.josanrand{inset:auto 0 0;width:100%;max-width:none;max-height:46dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));transform-origin:50% 100%}}
+/* Wily hört und spricht (stimme.js, zwilling:stadt_stimme_1225) */
+.josan-feld .wmik,#fenster .josan-feld .wmik{flex:none;width:44px;min-width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wmik .ico,.wlaut .ico{width:20px;height:20px;margin:0;stroke-linecap:round}
+#rahmen .wmik.hoert,#fenster .wmik.hoert,#fenster .rfeld .rmik.hoert,.wmik.hoert,html.ruhe #ruheSuche .rmik.hoert,html.ruhe #fenster .rfeld .rmik.hoert{background:var(--mint);color:#06141d;animation:whoert 1.4s ease-in-out infinite}
+@keyframes whoert{50%{opacity:.62}}@media (prefers-reduced-motion:reduce){.wmik.hoert,.rmik.hoert{animation:none!important}}
+#fenster .sprich .wlaut,#smartAntwort .sprich .wlaut{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wwahl{margin:8px 0}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}

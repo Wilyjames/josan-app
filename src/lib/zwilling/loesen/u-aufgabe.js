@@ -19,7 +19,7 @@ const EIGEN = { unterkunft: ["haus", ["bett", "aufenthalt", "haus", "adresse", "
 const sacheVon = (ursache, dinge) => { const e = EIGEN[immerDienst(dinge)]; return e && !e[1].includes(ursache) ? e[0] : ursache; };
 /** « Aufgabe an die Lohnbuchhaltung » ; le service lui-même : null (il a ses propres boutons), sauf s'il n'y a que lui : la tâche se pose alors dans sa liste. */
 export function aufgabeFuer(ursache, dinge, wer) {
-  const sache = sacheVon(ursache, dinge), wort = AUFGABE_WORT[sache]; if (!wort || !dinge.length || (ursache === "todo" && dinge.every((d) => /^aufgabe:/u.test(d.id)))) return null;   // eine Aufgabe über eine Aufgabe hilft niemandem (JUMEAU-2 25.12)
+  const sache = sacheVon(ursache, dinge), wort = AUFGABE_WORT[sache]; if (!wort || !dinge.length || dinge.every((d) => d.fuer) || (ursache === "todo" && dinge.every((d) => /^aufgabe:/u.test(d.id)))) return null;   // eine Aufgabe über eine Aufgabe hilft niemandem (JUMEAU-2 25.12)
   const an = dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
   return Object.freeze({
     id: `aufgabe-${ursache}`, ursache, aufgabe: true, kurz: selbst ? "In meine Aufgaben" : hinweis ? "Hinweis" : "Aufgabe geben", haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",

@@ -1,6 +1,6 @@
 // T3, lot 4a · LE PARTAGE côté navigateur : la lecture rend la forme du souvenir, la phrase est refaite des comptes, l'écriture ne part que si le résultat diffère.
 import { describe, it, expect, afterEach } from "vitest";
-import { geteiltLesen, geteiltSchreiben, gleichGeteilt, heuteVon } from "../teilen.js";
+import { geteilteWoche, geteiltLesen, geteiltSchreiben, gleichGeteilt, heuteVon } from "../teilen.js";
 import { probeSatz } from "../probe.js";
 import { gemerktFuer } from "../sofort.js";
 import { kurz } from "../merken.js";
@@ -46,5 +46,18 @@ describe("lot 4a · la ligne avec le résultat d'un autre bureau", () => {
     expect(a).toContain("Für morgen liegen 4 Ersatzpläne bereit."); expect(a).toContain("Wird gerade neu gerechnet."); expect(a).not.toContain("ansehen<");
     const b = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: m, jetzt: JETZT, laeuft: false }));
     expect(b).toContain("Gerechnet heute um"); expect(b).not.toContain("Wird gerade neu gerechnet.");
+  });
+});
+
+describe("die Woche vom Server (20261224017700)", () => {
+  const tage = (n = 6) => Array.from({ length: n }, (_, i) => ({ tag: new Date(Date.parse("2026-12-26T12:00:00Z") + i * 864e5).toISOString().slice(0, 10), zahl: { bereit: 2, hand: 1, teil: 0, ohne: i ? 0 : 1, ruhig: 3 }, geprueft: { person: 6, fahrzeug: 1, haus: 0 } }));
+  it("sechs Tage da : der Satz des Rechners ; fehlt ein Tag, Schlüssel aus, Tür weg : null", async () => {
+    const lies = (r, a = an) => geteilteWoche(JETZT, { rpc: async (n, x) => { expect([n, x]).toEqual(["zwilling_nacht_woche_lesen", { p_heute: "2026-12-24" }]); if (r instanceof Error) throw r; return r; }, an: a });
+    const w = await lies({ an: true, tage: tage() }); expect(w.satz).toBe("In den 6 Tagen danach: 12 Ersatzpläne bereit, 6 Ausfälle von Hand zu regeln. Für 1 Ausfall gibt es noch keine volle Lösung."); expect(w.tage).toHaveLength(6);
+    for (const r of [{ an: true, tage: tage(5) }, { an: false }, null, new Error("PGRST202")]) expect(await lies(r)).toBe(null); expect(await lies({ an: true, tage: tage() }, () => false)).toBe(null);
+  });
+  it("auf dem Schirm : schon da, bevor dieses Gerät gerechnet hat", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server"), { ErsatzplaeneBild } = await import("../ErsatzplaeneZeile.jsx"), { createElement: h } = await import("react");
+    const x = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: { ...merk(), satz: "Für morgen liegen 4 Ersatzpläne bereit.", um: JETZT }, jetzt: JETZT, woche: { satz: "In den 6 Tagen danach: 12 Ersatzpläne bereit.", tage: [] } })); expect(x).toContain("In den 6 Tagen danach: 12 Ersatzpläne bereit.");
   });
 });
