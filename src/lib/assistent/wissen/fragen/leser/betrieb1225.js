@@ -34,7 +34,7 @@ const EINE = {
 
 export const BETRIEB_ZAHLEN = {
   "wi-f36": {
-    titel: "Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste", quelle: "Statistik: Monat & Statistik", ansicht: "monat", braucht: ["betriebZahlen"], nenntSelbst: true, darf: (d) => { const R = betriebRechte(d); return THEMEN.some((t) => R[t]); },
+    titel: "Betrieb in Zahlen", quelle: "Statistik: Monat & Statistik", ansicht: "monat", braucht: ["betriebZahlen"], nenntSelbst: true, darf: (d) => { const R = betriebRechte(d); return THEMEN.some((t) => R[t]); },
     leser(x) {
       const s = x.f.betrieb || betriebFrage(x.f); if (!s) return satz("Sag mir, was du wissen willst: Krankenstand, Unfälle, Kosten je Fahrzeug, Zahlungsdauer oder die Schichtliste.", [], { ziel: MONAT });
       const ziel = x.menu.includes(ZIEL[s.thema].view) ? ZIEL[s.thema] : ANDERS[s.thema] && x.menu.includes(ANDERS[s.thema]) ? { view: ANDERS[s.thema] } : MONAT, R = betriebRechte(x.drole), recht = (r) => r[s.thema] && (s.nur !== "arbeit" || r.arbeitsunfall) && (s.nur !== "fahrzeug" || r.fahrzeugunfall);
