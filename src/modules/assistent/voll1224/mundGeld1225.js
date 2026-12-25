@@ -164,4 +164,4 @@ export function geldSatz(roh, { welt = null, kontext = null, jetzt = new Date() 
   return null;
 }
 /** Ein ganzer eigener Auftrag, während eine Karte noch etwas fragt : er wird nicht an ihre Frage gehängt. */
-export const ganzerGeldSatz = (q, { welt = null } = {}) => { const s = txt(q); if (s.split(/\s+/u).length < 4 || !/rechnung|leistungsnachweis|(?:^|\s)lns?(?=\s)|nachtrag|kosten|kunde/iu.test(s)) return false; const g = geldSatz(s, { welt, kontext: { drole: "chefin" } }); return !!(g && g.satz); };
+export const ganzerGeldSatz = (q, { welt = null } = {}) => { const s = txt(q); if (s.split(/\s+/u).length < 4 || !/rechnung|leistungsnachweis|(?:^|\s)lns?(?=\s)|nachtrag|kosten|kunde/iu.test(s)) return false; const g = geldSatz(s, { welt, kontext: { drole: "chefin" } }); return !!(g && g.satz) && (!/kunde/iu.test(s) || /^kunde_/u.test(g.id) || /rechnung|leistungsnachweis|(?:^|\s)lns?(?=\s)|nachtrag/iu.test(s)); };
