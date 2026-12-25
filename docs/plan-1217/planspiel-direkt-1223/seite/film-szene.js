@@ -7,7 +7,7 @@ const FILMSZ = (() => {
   if (!FILM.an) return { an: false };
   const TAG = 1440, VOR = 1 * TAG, NACH = 2 * TAG, BLENDE = 3, F = new Map(), html = document.documentElement; let W0 = 0, W1 = 0, reihe = [], blatt = null;
   /* ---- Orte: Wer am selben Ort ist, steht nebeneinander, immer an derselben Stelle ---- */
-  const FIG = () => FILM.alle.filter(p => KL[p.art]), KL = { person: 'person', fahrzeug: 'fahrzeug', ln: 'blatt', nachricht: 'blatt', aufgabe: 'blatt', auftrag: 'blatt', bett: 'ding', material: 'ding' }; const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + KL[p.art], m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
+  const FIG = () => FILM.alle.filter(p => KL[p.art]), KL = { person: 'person', fahrzeug: 'fahrzeug', ln: 'blatt', nachricht: 'blatt', aufgabe: 'blatt', anforderung: 'blatt', auftrag: 'blatt', bett: 'ding', material: 'ding' }; const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + KL[p.art], m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
     for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { if (art === 'blatt') return PLATZ.set(o + '|' + id, [30 + (i % 5) * 14, -20 - Math.floor(i / 5) % 6 * 13]); if (art === 'ding') return PLATZ.set(o + '|' + id, [-46 - Math.floor(i / 5) % 4 * 15, 2 + (i % 5) * 9]); const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
   /* Zuhause liegt außerhalb der Stadt: Der Weg beginnt an einer der vier Straßen am Rand, immer derselben je Person. Gerechnet, nicht gemessen: Darum steht dort „laut Plan“. */
   const RAND = [[234, 559], [2366, 559], [702, 1079], [1898, 1079]].map(([x, y], i) => ({ x, y, id: 'rand.' + i })), ORT = k => (/^ma\./.test(k) ? RAND[+k.slice(3) % 4] : O[k]);
@@ -47,6 +47,7 @@ const FILMSZ = (() => {
     ln: '<path d="M-6 0V-16H3L6 -13V0Z" fill="#eef5f7" stroke="#0a1620"/><path d="M-3.5 -10.5H3.5M-3.5 -7.5H3.5M-3.5 -4.5H1" stroke="#5a7a8c" stroke-width="1.3"/>',
     nachricht: '<path d="M-8 -1V-13H8V-1Z" fill="#8fd3ff" stroke="#0a1620"/><path d="M-8 -13L0 -6L8 -13" fill="none" stroke="#0a1620" stroke-width="1.2"/>',
     aufgabe: '<rect x="-6.5" y="-14" width="13" height="13" rx="3" fill="#ffd27a" stroke="#0a1620"/><path d="M-3 -7.5L-.8 -5L3.4 -10" fill="none" stroke="#0a1620" stroke-width="1.8"/>',
+    anforderung: '<path d="M-7 0V-14H7V0Z" fill="#ffb3a1" stroke="#0a1620"/><path d="M0 -11V-5.6M0 -3V-2.8" stroke="#0a1620" stroke-width="2" stroke-linecap="round"/>',
     auftrag: '<path d="M0 -17L8 -8.5L0 0L-8 -8.5Z" fill="#6fe0b0" stroke="#0a1620"/><path d="M1 -13.5L-3 -8H0L-1 -3.5L3 -9H0Z" fill="#0a1620"/>',
     bett: '<path d="M-9 0V-9M-9 -3H9V0M9 -3V-6H-3" fill="none" stroke="#d9b8f5" stroke-width="2"/><rect x="-7.5" y="-7.5" width="4" height="3" rx="1" fill="#fff"/>',
     material: '<path d="M-7 -2V-10L0 -13L7 -10V-2L0 1Z" fill="#c98f4e" stroke="#0a1620"/><path d="M-7 -10L0 -7L7 -10M0 -7V1" fill="none" stroke="#0a1620"/>',
@@ -112,6 +113,8 @@ const FILMZ = (() => {
     if (typeof takt === 'function') { const alt = zeitleiste; zeitleiste = () => { alt(); if (FILM.alle.length) { zeigen(FILM.t(), 1); if (hier()) $('zeit').hidden = false; } }; }
     ACT.filmLos = () => (FILM.lauf ? FILM.halt() : FILM.los()); ACT.filmJetzt = () => FILM.live();
     ACT.filmTempo = () => { const i = TEMPI.findIndex(q => q[0] === FILM.tempo); FILM.setzen(FILM.t(), { tempo: TEMPI[(i + 1) % TEMPI.length][0], lauf: true }); };
+    /* Der Chat, den dieses Profil öffnen darf, geht in der App auf (JUMEAU-2, team/ziel.js) ; ohne Faden gibt es den Knopf nicht */
+    ACT.filmFaden = (n, v, w, s) => { const id = String(s).slice(10); if (id && window.parent !== window) parent.postMessage({ kanal: 'josan-planspiel', v: 1, art: 'team-oeffnen', nr: 't' + Date.now().toString(36), ziel: { art: 'faden', id } }, location.origin); };
     ACT.filmGeste = () => { const g = FILMG.letzte(FILM.t()); if (g) FILMG.karte(g); }; ACT.filmKarteZu = () => FILMG.karte(null); ACT.filmTag = n => FILM.setzen(FILM.t() + n * 1440, { lauf: FILM.lauf });
   });
   return { zeigen, satz };
