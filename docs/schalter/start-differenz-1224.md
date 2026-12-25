@@ -115,6 +115,15 @@ cents octets, et le téléphone du Mitarbeiter tirait 1,7 Mo pour une seule peti
 Le téléphone ouvre gzip lui-même ; brotli demandait le Worker. Entre deux constructions du 25.12., 80 gros fichiers changés : 18,95 Mo entiers
 (brotli 4, ce que Cloudflare envoie), 5,73 Mo en différences gzip, 5,01 Mo si c'était brotli 11.
 
+Vrai Chromium, 4G lente (1,5 Mbit/s, 150 ms, processeur ×4), Chefin 360, une version en ligne puis la suivante (fichiers servis comme Cloudflare, brotli 4) :
+
+| | sans différence | avec | /delta/ répond 429 |
+|---|---|---|---|
+| l'app est là | 15,9 s | **3,6 s** | 15,7 s |
+| reçu avant l'app | 2,77 Mo | 0,38 Mo | 2,72 Mo |
+| reçu en tout | 16,66 Mo | 5,46 Mo | 16,66 Mo |
+| appels du Worker | 0 | 0 | 0 |
+
 ## Éteindre
 `"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la publication ne prépare rien, la liste est vide, chaque appareil prend le fichier entier. Aucune migration, aucune donnée, aucun droit.
 
