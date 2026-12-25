@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { ausNebensatz } from "./unterwegs.js";
+import { ausNebensatz } from "./ausNebensatz1225.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";

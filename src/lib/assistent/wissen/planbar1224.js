@@ -5,6 +5,7 @@
 //   b) « Wer ist nicht planbar? » donnait tous les papiers expirés et disait « deshalb nicht planbar ». Ici : seulement ce qui bloque, avec la règle du radar (verwaltung/logic.js#nichtPlanbar).
 //  Pièce médicale : son nom pour qui a `dokumente.medizinisch.select` ; pour les autres « Pflichtnachweis », sans date.
 // ============================================================
+import { istFreieFrage } from "../freieSaetze1225.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { gleicherName } from "../../format.js";
 import { funktionsLabel, funktionsCode } from "../../funktionen.js";
@@ -28,7 +29,7 @@ export const istFrageSatz = (text) => { const t = klar(text); return FRAGEWORT.t
 export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum\b.*\bgesperrt\b/.test(klar(text)) && !/\b(plane|einplanen|trage|setze)\b/.test(klar(text));
 
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
-export const nurFrage = (text) => planbarFrageAn() && (istFrageSatz(text) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+export const nurFrage = (text) => planbarFrageAn() && (istFrageSatz(text) || istFreieFrage(text) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

@@ -5,7 +5,7 @@ import { weekEinsaetze } from "../../../../woche.js";
 import { isoDay, dayDate } from "../../../../dates.js";
 import { tagGeplant } from "../../../../tagMarken.js";
 import { istStorniert } from "../../../../istStorniert.js";
-import { projektName, lebend, wasGefragt, projektPasst, sollIst, sollSatz } from "./projekte.js";
+import { projektDer } from "./dinge1224.js"; import { projektName, lebend, wasGefragt, projektPasst, sollIst, sollSatz } from "./projekte.js";
 
 const PRO = { view: "projekte" }, PLAN = { view: "plan" };
 const am = (p, feld) => txt(p.zeitraum && p.zeitraum[feld]).slice(0, 10);
@@ -33,8 +33,13 @@ export const MEHR_PROJEKTE = {
   "pro-f12": {
     titel: "Leute auf dem Projekt", quelle: "Wochenplan und Projekte (Projekt-Nr. und A-Nummer)", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe", "plan"],
     leser(x) {
-      const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle; if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
+      const alle = lebend(x.q.projekteListe.projekte), genannt = projektDer(x), P = genannt ? [genannt] : wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle; if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
       if (!P.length) return satz(`${wasGefragt(x)} gehört zu keinem Projekt.`, [], { ziel: PRO });
+      if (/ (?:meisten|meiste|rangliste|top) /.test(` ${txt(x.f.roh).toLowerCase()} `) && /stunden|gearbeitet/i.test(txt(x.f.roh))) {   // Z0 25.12 : wer auf dem Projekt am meisten gearbeitet hat, bis heute
+        const zr = x.f.zeit.genannt ? zeitraum(x.f) : { von: "2000-01-01", bis: x.heute, wort: "Bis heute" }, m = new Map(); for (const e of schichtenIn(x, zr)) if (txt(e.name) && e.iso <= x.heute && P.some((p) => gehoertZuProjekt(p, e))) m.set(txt(e.name), (m.get(txt(e.name)) || 0) + (+e.net > 0 ? +e.net / 60 : 0));
+        const r = [...m].map(([name, n]) => ({ name, n: Math.round(n * 10) / 10 })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)), wo = P.length === 1 ? projektName(P[0]) : "Alle Projekte", std = (n) => `${String(n).replace(".", ",")} Stunden`;
+        return satz(r.length ? `${wo}, ${zr.wort}: Am meisten ${r.filter((e) => e.n === r[0].n).map((e) => e.name).join(", ")} mit ${r.filter((e) => e.n === r[0].n).length > 1 ? "je " : ""}${std(r[0].n)}.` : `${wo}, ${zr.wort}: Niemand hat dort gearbeitet.`, r.map((e) => ({ text: `${e.name}: ${std(e.n)}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Aus dem Wochenplan, ohne Pausen." });
+      }
       const z = zeitraum(x.f), S = schichtenIn(x, z).filter((e) => txt(e.name)), leute = (p) => { const m = new Map(); for (const e of S) if (gehoertZuProjekt(p, e)) m.set(e.name, (m.get(e.name) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
       if (P.length === 1) { const l = leute(P[0]); return satz(`${projektName(P[0])}, ${z.wort}: ${l.length ? `${zahlWort(l.length, "Person ist", "Personen sind")} eingeplant` : "Niemand ist eingeplant"}.`, l.map(([n, k]) => ({ text: `${n}: ${zahlWort(k, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 20 }); }
       const l = P.map((p) => ({ p, l: leute(p) })).sort((a, b) => b.l.length - a.l.length);
