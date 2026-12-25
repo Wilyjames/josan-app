@@ -13,6 +13,8 @@ import { belegFehlt } from "../../modules/kraftstoff/logic.js";
 import { dossierGelesen } from "../../modules/verwaltung/dossierGelesen.js";
 import { nichtPlanbar } from "../../modules/verwaltung/logic.js";
 import { nurBeantwortet } from "../../modules/verwaltung/medizinUrteil.js";
+import { schichtKette } from "../../modules/zwillingZustand/objektSchluessel1213.js";
+import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 import { zusagenStand } from "./zusagenStand.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim(), klein = (x) => s(x).toLowerCase();
@@ -48,10 +50,15 @@ const TOTAL = {
   },
 };
 
-/** Der Speicher dieses Augenblicks : { weeks, montagHeute, montag(week), total(regel) }. */
+/** Die Schicht im Plan, deren Kennwert ein Fakt nennt (zwillingRegler/conceptReste/stundenBezug.js#ausfallSchicht : dieselbe Suche). */
+function mitKennwert(weeks, wert) {
+  for (const w of L(weeks)) for (const [bi, b] of L(w && w.blocks).entries()) for (let d = 0; d < 7; d++) if (kurzHash(schichtKette(w.tag, bi, d)) === wert) { const t = dayDate(w.monday, d); return t ? { w, b, bi, d, tag: isoDay(t) } : null; }
+  return null;
+}
+/** Der Speicher dieses Augenblicks : { weeks, heute, montagHeute, montag(week), mitKennwert(wert), total(regel) }. */
 export function memJetzt(jetzt = new Date()) {
   let data = null; try { const h = hausJetzt(), w = h && (typeof h.welt === "function" ? h.welt() : h.welt); data = (w && w.data) || null; } catch { /* der Plan ist nicht da */ }
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null, heute = berlinTag(jetzt), montagHeute = berlinTagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)), je = new Map();
   const woche = L(weeks).find((w) => montagIso(w) === montagHeute) || null;
-  return { weeks, montagHeute, montag: montagIso, total(regel) { if (!je.has(regel)) { let r = null; try { r = TOTAL[regel] ? TOTAL[regel]({ woche, data }) : null; } catch (e) { console.warn("[zwilling-loesen]", regel, e && e.message); } je.set(regel, r); } return je.get(regel); } };
+  return { weeks, heute, montagHeute, montag: montagIso, mitKennwert: (wert) => mitKennwert(weeks, wert), total(regel) { if (!je.has(regel)) { let r = null; try { r = TOTAL[regel] ? TOTAL[regel]({ woche, data }) : null; } catch (e) { console.warn("[zwilling-loesen]", regel, e && e.message); } je.set(regel, r); } return je.get(regel); } };
 }

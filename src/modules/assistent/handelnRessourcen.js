@@ -13,7 +13,7 @@ import { preisLesen, kostenLesen, policeLesen, koTueren, KOSTEN_WORT, POLICE_WOR
 import { KORB_GESTEN, korbOrdre, korbTueren } from "./voll1224/korb1224.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js";
 import { kraftExtraGesten, kraftExtraTueren } from "./voll1224/rsKraftExtra.js"; import { materialMehrGesten, materialMehrTueren } from "./voll1224/rsMaterialMehr.js"; import { fuhrparkMehrGesten, fuhrparkMehrTueren } from "./voll1224/rsFuhrparkMehr.js";   // A4 24.12
 import { BELEG_GESTEN, belegTueren } from "./voll1224/rsKraftBelege.js"; import { BELEG_SETZEN } from "./voll1224/geldKraft.js"; import { KRAFTGELD_GESTEN, kraftgeldTueren } from "./voll1224/rsKraftGeld.js";   // A4 24.12
-import { restGesten, restTueren } from "./voll1224/rsRest1225.js";   // A4 25.12
+import { restGesten, restTueren } from "./voll1224/rsRest1225.js"; import { zwillingGesten, zwillingTueren, zwillingWagen } from "./voll1224/rsFuhrparkZwilling.js";   // A4 25.12
 import { personenImSatz } from "./handelnEmpfaenger.js";
 import { txt, klein, homonym, maVon } from "./handelnBueroHilfe.js";
 
@@ -34,7 +34,7 @@ const NEUER = /\b(?:dem|den|der)\s+(?:neuen|neue)\b/iu;
 export const werIstNeu = (satz) => (NEUER.test(satz) ? "Wily weiß nicht, wen du mit „dem Neuen“ meinst. Sag bitte den Namen." : null);
 /** « Gib Max den Kleinwagen 8 », « Gib ihm den Schlüssel » : une remise de véhicule, jamais une nouvelle. */
 export const FAHRZEUG_GEBEN = ab(`(?:weise|gib|teile)\\b.*(?:(?:^|[^\\p{L}])${WAGEN}(?![\\p{L}])|schlüssel)`);
-export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !KEINE_GABE.test(s) && (!/schlüssel/iu.test(s) || (sieht(kontext, "fzzuord") && !/wohnung|zimmer|unterkunft|haus|lager/iu.test(s)));
+export const fahrzeugGeben = (s, welt, kontext) => EINFACH(s) && !zwillingWagen(s) && !KEINE_GABE.test(s) && (!/schlüssel/iu.test(s) || (sieht(kontext, "fzzuord") && !/wohnung|zimmer|unterkunft|haus|lager/iu.test(s)));
 
 // ---- lire ce qui est dit -----------------------------------------------------------
 function werIm(o) { const neu = werIstNeu(o.satz); const { personen, mehrdeutig } = personenImSatz(o.satz.replace(/:\s/u, " "), maVon(o.welt)); return mehrdeutig.length ? { halt: homonym(mehrdeutig) } : personen.length > 1 ? { halt: "Bitte nur eine Person nennen." } : { person: personen[0] || null, neu: personen[0] ? null : neu }; }
@@ -63,12 +63,12 @@ export { KORB_GESTEN };
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
 export const RESSOURCEN_LESEN = RS_LESEN;
-export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...restTueren() });
+export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...restTueren(), ...zwillingTueren() });
 
 const ZEIGEN = { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }, FZ = { auftrag: "fahrzeug-zuweisen", recht: ["fuhrpark"] }, KF = { ansichten: ["fuel"], recht: ["kraftstoff"] }, MT = { auftrag: "aufgabe-zuweisen", recht: ["material"] };
 const KEIN_BEFEHL = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|weise)(?!\p{L})/iu, EINTRAGEN = /^(?:bitte\s+)?(?:trag\p{L}*|setz\p{L}*|buch\p{L}*|erfass\p{L}*|notier\p{L}*|gib)(?!\p{L})/iu;
 export const GESTEN_RESSOURCEN = Object.freeze([
-  ...restGesten(HILFE, KF, MT), ...kraftExtraGesten(KF), BELEG_SETZEN, ...BELEG_GESTEN, ...KRAFTGELD_GESTEN,   // A4 24.12 : les décisions du Kraftstoff, comme on les dit (rsKraftBelege.js, rsKraftGeld.js)
+  ...zwillingGesten(HILFE, FZ), ...restGesten(HILFE, KF, MT), ...kraftExtraGesten(KF), BELEG_SETZEN, ...BELEG_GESTEN, ...KRAFTGELD_GESTEN,   // A4 24.12 : les décisions du Kraftstoff, comme on les dit (rsKraftBelege.js, rsKraftGeld.js)
   ...materialMehrGesten(HILFE, MT, hatDing), ...fuhrparkMehrGesten(HILFE, FZ),   // A4 24.12 : le reste des boutons du Material et du Fuhrpark (rsMaterialMehr.js, rsFuhrparkMehr.js)
   { id: "mt_preis", titel: "Preis eintragen", ...MT, ansichten: ["material"], re: /\bpreise?\b|\bkostet\b/iu, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (artikelIm(s, w).length > 0 || (/\bpreis\s+(?:von|vom|für|bei|der|des)\b/iu.test(s) && DING.test(s))) && !hatWagen(s, w), lesen: (o) => preisLesen(o, HILFE) },
   { id: "fz_versicherung", titel: "Versicherung eintragen", ...FZ, ansichten: ["fzversicherung"], re: POLICE_WORT, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (/^(?:bitte\s+)?versicherung/iu.test(s) || EINTRAGEN.test(s)) && hatWagen(s, w), lesen: policeLesen },

@@ -22,6 +22,14 @@ export const QUELLEN = {
     const [{ geldZeit, zeitenVon }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
     const zeiten = await zeitraeumeLesen({ zeiten: zeitenVon(g), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
   },
+  /** Z2 24.12 : was der Satz an Zahlen der Statistik braucht (wi-f35) ; Geld mit dem Recht der Beträge, Stunden mit « Monat & Statistik ». */
+  async statistikZahlen(ctx, f) {
+    const drole = ctx && ctx.drole, [{ statFrage, statZeiten, brauchtGeld, brauchtStunden }, { siehtLohnJePerson, ansichtenVon }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/statFrage1224.js"), import("../../../../lib/roles.js")]), spec = f.stat || statFrage(f); if (!spec) return null;
+    const heute = f.zeit.heute, zeiten = statZeiten(spec, heute), menue = ansichtenVon(drole) || [], geldJa = brauchtGeld(spec), stdJa = brauchtStunden(spec), s = geldJa ? await geldSicht(drole) : { darf: true };
+    if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" }; if (stdJa && !menue.includes("monat")) return { verborgen: true, hinweis: "" };
+    const [geld, stunden] = await Promise.all([geldJa ? import("../../../statistik/zeitraumLesen1224.js").then((m) => m.zeitraeumeLesen({ zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
+    return geld && stunden ? { geld, stunden } : null;
+  },
   /** Z0 24.12 (Recht 9) : die Mieten mit den Preisen, die der Server DIESEM Konto gibt (mietpreise1224.js) ; ohne Kaution, ohne Vermieter, ohne Mietschein. */
   async mietmaterial() {
     const [{ sGetStand }, { mitMietpreisen }] = await Promise.all([import("../../../../lib/storage.js"), import("../../../statistik/mietpreise1224.js")]);

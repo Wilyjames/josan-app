@@ -1,0 +1,123 @@
+// ============================================================
+//  25.12.2026 · DIE RUHIGE ANTWORT VON WILY. Clé josan:antwort_ruhig_1225 (AUS : `Antwort` d'AssistentFrage, inchangé).
+//  Une réponse est UN bloc : le « W », la phrase, les lignes (une par chose), puis UNE rangée : ce qu'on peut faire, puis de petites icônes
+//  (vorlesen, kopieren, Quelle, 👍 👎) et l'heure. « Verstanden · Gemeint … », la source et la provenance sont derrière l'icône « Quelle ».
+//  Mêmes données, mêmes gestes, mêmes ancres que la réponse d'hier : seul l'ordre et l'habit changent (ruhig.css). Ce composant n'écrit rien.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { BLOCK_SICHTBAR, gliedern } from "../../../lib/assistent/lesart.js";
+import { URTEIL } from "../../../lib/assistent/rueckmeldung.js";
+import Loesungen from "../../../components/loesen/Loesungen.jsx";
+import { loestAn } from "../../../components/loesen/schalter.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import Herkunft from "../../smart/components/Herkunft.jsx";
+import { mitTelefon } from "../telefonLink.jsx";
+import { zustaendigZeile } from "../zustaendig.js";
+import { alsText, angenommen, geordnet, spaltenVon, titelVon, zeilenVon } from "./zeilen.js";
+import "./ruhig.css";
+
+const PFAD = Object.freeze({
+  kopie: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM16 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3",
+  gut: "M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.3a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7",
+  schlecht: "M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3zM17 13l-4 8a2.5 2.5 0 0 1-2.5-2.5V15H5.2a2 2 0 0 1-2-2.3l1.2-7a2 2 0 0 1 2-1.7H17",
+});
+const Strich = ({ d }) => <svg className="linien-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>;
+
+function Icon({ name, titel, an = false, anker, onClick, kinder, ...rest }) {
+  return <button type="button" className={"jr-ic" + (an ? " an" : "")} data-anker={anker} title={titel} aria-label={titel} onClick={onClick} {...rest}>{kinder || <LinienIcon name={name} size={18} strich={1.7} />}</button>;
+}
+
+/** Eine Zeile je Ding ; die Spalten gelten für den ganzen Block. */
+function Zeilen({ b, onTun }) {
+  const [offen, setOffen] = useState(false), alle = zeilenVon(b), grenze = b.liste.length && !b.karten.length ? BLOCK_SICHTBAR * 2 : BLOCK_SICHTBAR;
+  const nurNamen = alle.length > 1 && alle.every((z) => z.name && !z.teile.length && !z.pille), n = spaltenVon(alle), zeigt = offen || alle.length <= grenze + 1 ? alle : alle.slice(0, grenze), rest = alle.length - zeigt.length;
+  return (
+    <section className="jr-block" data-anker="assistent.block" data-block={b.id}>
+      {titelVon(b) ? <h4 className="jr-titel">{tt(b.titel)}{b.zahl ? <span>{b.zahl}</span> : null}</h4> : null}
+      <ul className={"jr-liste" + (nurNamen ? " namen" : "")} data-spalten={n}>
+        {zeigt.map((z, i) => (
+          <li key={i} className={"jr-zeile" + (z.name ? "" : " satz") + (z.wort ? " wort" : "") + (z.pille || z.tun ? " mit" : "")} data-anker="assistent.satz">
+            {z.name ? <b className="jr-name">{z.name}</b> : null}
+            {z.teile.length ? <span className="jr-teile">{(n > 1 ? z.teile : [z.teile.join(z.trenner)]).map((t, j) => <span key={j} className="jr-teil">{mitTelefon(t)}</span>)}</span> : null}
+            {z.pille || (z.tun && onTun) ? <span className="jr-ende">{z.pille ? <span className="jr-pille">{z.pille}</span> : null}{z.tun && onTun ? <button type="button" className="jr-klein" data-anker="assistent.zeile-tun" onClick={() => onTun(z.tun)}>{tt(z.tun.text)}</button> : null}</span> : null}
+          </li>
+        ))}
+      </ul>
+      {rest > 0 || offen ? <button type="button" className="jr-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>{offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}</button> : null}
+    </section>
+  );
+}
+
+async function inAblage(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+}
+
+/**
+ * @param {object}   p.eintrag    der Eintrag des Gesprächs
+ * @param {string}   p.zeit       die Uhrzeit, schon lesbar
+ * @param {*}        p.verstanden die Leiste « Verstanden » (hinter « Quelle »)
+ * @param {*}        p.extra      ein Knopf des Wirts, der in dieselbe Reihe gehört
+ * @param {function} p.onAendern  (satz) : der angenommene Satz kommt ins Feld
+ * @param {object}   p.urteil     { wert, geben } oder null (dann keine Daumen)
+ */
+export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, relais = null, onRelais = null, gehZu = null, verstanden = null, extra = null, onAendern = null, urteil = null, kennzahl = null }) {
+  const [quelle, setQuelle] = useState(false), [kopiert, setKopiert] = useState(null), uhr = useRef(0);
+  useEffect(() => () => clearTimeout(uhr.current), []);
+  const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
+  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag")), vorschlaege = loest ? [] : f.vorschlaege || [];
+  const quellen = [...new Set([g.kopf && g.kopf.quelleText, ...g.bloecke.flatMap((b) => b.quellen)].filter(Boolean))], ansicht = f.herkunft && f.herkunft.ansicht && typeof gehZu === "function" ? f.herkunft.ansicht : null;
+  const hatVerstanden = !!(verstanden && eintrag.e && Array.isArray(eintrag.e.verstanden) && eintrag.e.verstanden.length), hatQuelle = !!(quellen.length || f.herkunft || hatVerstanden);
+  const kopieren = async () => { const ok = await inAblage(alsText(g)); setKopiert(ok); clearTimeout(uhr.current); uhr.current = setTimeout(() => setKopiert(null), 2200); };
+  const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
+  const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
+  const leseWort = tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen");
+  return (
+    <article className="jr" data-anker={anker} data-art={f.art}>
+      <span className="jr-w" aria-hidden="true">{tt("W")}</span>
+      <div className="jr-in">
+        {annahme ? <p className="jr-annahme" data-anker="assistent.annahme">{tt("Ich habe")} „{annahme}“ {tt("verstanden.")}{onAendern ? <> <button type="button" onClick={() => onAendern(annahme)}>{tt("Ändern")}</button></> : null}</p> : null}
+        {g.kopf ? <p className="jr-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{mitTelefon(g.kopf.text)}</p> : null}
+        {geordnet(g.bloecke).map((b) => <Zeilen key={b.id} b={b} onTun={zeileTun} />)}
+        {g.hinweise.length ? <div className="jr-hinweise" data-anker="assistent.hinweise">{g.hinweise.map((s, i) => <p key={i} data-anker="assistent.grenze">{s.text}</p>)}</div> : null}
+        {g.rueckfrage ? <p className={g.kopf ? "jr-frage" : "jr-kopf"} data-anker="assistent.rueckfrage">{g.rueckfrage.text}</p> : null}
+        {relais ? (
+          <div className="jr-relais" data-anker="assistent.relais">
+            <p>{tt(relais.text)}</p>
+            {relais.zustaendig ? <p data-anker={relais.zustaendig.niemand ? "assistent.niemand-zustaendig" : "assistent.zustaendig-person"}>{zustaendigZeile(relais.zustaendig, tt)}</p> : null}
+            {relais.an.length ? <p data-anker="assistent.relais-an">{tt("Zuständig")}: {relais.anLabel.join(", ")}</p> : null}
+          </div>
+        ) : null}
+        {wartet ? null : <div className="jr-tun" data-anker="assistent.gesten">
+          {loest ? <div className="jr-loest" data-anker="assistent.loesen"><Loesungen ursache={f.loesen.ursache} dinge={f.loesen.dinge} druecken={eintrag.loesenJa || undefined} /></div> : null}
+          {vorschlaege.map((v, i) => <button key={`v${i}`} type="button" className={"jr-knopf" + (f.nachfrage && !i ? " ja" : "")} data-anker="assistent.vorschlag" onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>)}
+          {relais && relais.an.length && typeof onRelais === "function" ? <button type="button" className="jr-knopf ja" data-anker="assistent.relais-ja" disabled={laeuft || !!eintrag.relaisGesendet} title={eintrag.relaisGesendet ? tt("Die Anfrage ist schon gesendet.") : ""} onClick={() => onRelais(eintrag, relais)}>{tt("Ja, fragen")}</button> : null}
+          {gesten.map((x, i) => (x.art === "link"
+            ? <a key={`${x.id}-${i}`} className="jr-knopf" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a>
+            : <button key={`${x.id}-${i}`} type="button" className="jr-knopf" data-anker={"assistent.geste-" + x.id} disabled={laeuft || !!x.refus} title={x.refus ? tt(x.refus.text) : (x.titelDossier || "")} onClick={() => onGeste(eintrag, x)}>{x.text}{x.titelDossier ? ` · ${x.titelDossier}` : ""}</button>))}
+          {extra}
+          <div className="jr-icons">
+            {kannLesen ? <Icon anker="assistent.vorlesen" titel={leseWort} an={spricht} aria-pressed={spricht} name={spricht ? "stopp" : "lautsprecher"} onClick={onLesen} /> : null}
+            <Icon anker="assistent.kopieren" titel={tt(kopiert === true ? "Kopiert" : kopiert === false ? "Kopieren geht auf diesem Gerät nicht." : "Antwort kopieren")} an={kopiert === true} onClick={kopieren} kinder={kopiert === true ? <LinienIcon name="check" size={18} strich={2} /> : <Strich d={PFAD.kopie} />} />
+            {hatQuelle ? <Icon anker="assistent.quelle-knopf" titel={tt("Warum? Quelle und Rechnung")} an={quelle} aria-expanded={quelle} name="info" onClick={() => setQuelle(!quelle)} /> : null}
+            {urteil ? <>
+              <Icon anker="assistent.rueckmeldung.hilfreich" titel={tt("Hilfreich")} an={urteil.wert === URTEIL.HILFREICH} aria-pressed={urteil.wert === URTEIL.HILFREICH} disabled={laeuft} onClick={() => urteil.geben(URTEIL.HILFREICH)} kinder={<Strich d={PFAD.gut} />} />
+              <Icon anker="assistent.rueckmeldung.nicht" titel={tt("Nicht hilfreich")} an={urteil.wert === URTEIL.NICHT} aria-pressed={urteil.wert === URTEIL.NICHT} disabled={laeuft} onClick={() => urteil.geben(URTEIL.NICHT)} kinder={<Strich d={PFAD.schlecht} />} />
+            </> : null}
+            {zeit ? <time className="jr-zeit">{zeit}</time> : null}
+            <span className="jr-leise" role="status">{kopiert === true ? tt("Kopiert") : kopiert === false ? tt("Kopieren geht auf diesem Gerät nicht.") : ""}</span>
+          </div>
+        </div>}
+        {quelle && hatQuelle ? (
+          <div className="jr-warum" data-anker="assistent.woher">
+            {quellen.length && !f.herkunft ? <p data-anker="assistent.quelle">{tt("Quelle")}: {quellen.join(" · ")}</p> : null}
+            {verstanden}
+            {f.herkunft ? <Herkunft herkunft={f.herkunft} titel="Woher kommt diese Antwort?" gleichOffen /> : null}
+            {kennzahl && kennzahl.anteilHilfreich != null ? <p data-anker="assistent.kennzahl">{kennzahl.anteilHilfreich}% {tt("hilfreich")}. {tt("Diese Zahl zählt dieses Gerät.")}</p> : null}
+            {ansicht ? <button type="button" className="jr-klein" data-anker="assistent.woher-quelle" onClick={() => gehZu({ view: ansicht })}>{tt("Zur Quelle")}</button> : null}
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}

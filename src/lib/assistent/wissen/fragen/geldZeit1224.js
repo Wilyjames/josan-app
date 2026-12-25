@@ -20,9 +20,9 @@ export const zeitenVon = (g) => (g.kurve ? g.kurve : [g.neu, g.alt].filter(Boole
 /** → { was: « gewinn », « kosten » oder « umsatz », je: nach Baustellen gefragt, neu, alt } ; `alt` nur, wenn verglichen wird. */
 export function geldZeit(f) {
   const t = text(f), z = f.zeit, warum = WARUM.test(t), vergleich = (WENIGER.test(t) || MEHR.test(t)) && GEGEN.test(t) || /\bvergleich/.test(t);
-  const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
+  const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|umgesetzt|reingeholt|eingebracht|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein|\bk(?:am|amen|ommt)\b.*\brein\b/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
   if (KURVE.test(t) && !z.monate.length && !["woche", "monat", "tag"].includes(z.genannt)) { const l = monate(z); return { was: ARBEIT.test(t) ? "arbeit" : was, je: false, warum: false, verlust: false, kurve: l, neu: l[l.length - 1] }; }
-  if (ARBEIT.test(t)) { const mk = z.genannt === "monat" ? z.monat : dieser(f); return { was: "arbeit", je: false, warum: false, verlust: false, neu: z.genannt === "woche" ? woche(z.woche.montag) : monat(mk) }; }
+  if (ARBEIT.test(t) && !vergleich && !warum && z.monate.length < 2) { const mk = z.genannt === "monat" ? z.monat : dieser(f); return { was: "arbeit", je: false, warum: false, verlust: false, neu: z.genannt === "woche" ? woche(z.woche.montag) : monat(mk) }; }
   const verlust = /\b(verlust\w*|miese\w*)\b/.test(t) && !/\bgewinn/.test(t);
   const je = /\b(welche[rsnm]? baustellen?|wo|quels? chantiers?|which sites?|hangi santiye|ktora budowa|care santier)\b/.test(t) && !warum;
   const wochen = z.genannt === "woche" || (!z.genannt && WOCHE.test(t) && !z.monate.length), eins = wochen ? woche : monat, zurueck = wochen ? (x) => berlinTagPlus(x, -7) : davor;
@@ -42,7 +42,7 @@ export function geldUmleiten(f) {
   if (!f || f.kunde || f.auftrag || f.person || f.fahrzeug || f.artikel || f.haus || f.offen || f.unbekannt) return false;
   const t = text(f), z = f.zeit, zeit = z.genannt === "woche" || z.genannt === "monat" || (!z.genannt && WOCHE.test(t)), vergleich = WENIGER.test(t) || MEHR.test(t);
   if (/\b(am|die|der|den) (hochst\w*|niedrigst\w*|meist\w*|wenigst\w*)\b/.test(t)) return false;
-  if (f.id === "wi-f31") return zeit && !f.baustelle && /\b(umsatz\w*|erlos\w*|gewinn\w*|verdien\w*)\b/.test(t) && !/\b(jahr\w*|vorjahr\w*|quartal\w*)\b/.test(t);   // S1 24.12 : der Umsatz eines Monats steht in der Statistik
+  if (f.id === "wi-f31") return zeit && !f.baustelle && /\b(umsatz\w*|erlos\w*|gewinn\w*|verdien\w*|umgesetzt|kam|kommt|rein)\b/.test(t) && !/\b(jahr\w*|vorjahr\w*|quartal\w*)\b/.test(t);   // S1 24.12 : der Umsatz eines Monats steht in der Statistik
   if (JAHR.has(f.id)) return zeit || (!f.baustelle && ((vergleich && (GEGEN.test(t) || WARUM.test(t))) || MACHEN.test(t)));
   return f.id === "wi-f9" && zeit && !f.baustelle && (z.genannt === "woche" || !z.genannt || /\b(uns|firma|alles|insgesamt)\b/.test(t)) && !/\b(ohne lohn\w*|fahrt|reise|grosst\w*|am meisten)\b/.test(t);
 }
