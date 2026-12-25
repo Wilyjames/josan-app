@@ -13,7 +13,7 @@ import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoe
 import { ANTWORT, ANTWORT_WORT, dossierMachbarkeit, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { absagenLesen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
-import { standLesen, mitFernenWochen } from "./rechnen.js";
+import { standLesen, mitFernenWochen, sucheFuer } from "./rechnen.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim();
 
@@ -47,9 +47,10 @@ export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.no
   const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = new Map(l.map((x) => { const m = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(x.id), person = m && txt((leute.find((y) => txt(y.id) === m[1]) || {}).name); return [x.id, schichtenVon(x, alle, stand.weeks, { heute, person })]; }));
   const S = [...new Map([...je.values()].flat().map((s) => [s.id, s])).values()]; if (!S.length) return null;
   const [weg, N] = await Promise.all([(async () => (absagen || absagenLesen)(S, stand.weeks))().catch(() => null), nachweise(stand).catch(() => ({ dokumente: dokumenteVon(stand), urteilen: async (f) => f(), offen: () => false }))]);   // sans les Zusagen, « besetzt » serait une promesse
+  const mittel = await mittelLesen(stand, S, jetzt).catch((e) => { console.warn("[dossier] Fahrzeug, Bett, Material nicht gerechnet", e && e.message); return Object.fromEntries(S.map((s) => [s.id, { gruende: [], quellen: ["Fahrzeug und Unterkunft"] }])); });
   // les personnes du bouton plein, s'il est déjà calculé (dossierLoesungen avant)
   const wahl = new Map(); for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) })));
-  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mitHilfe });
+  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
   let r = await N.urteilen(() => rechnen(N.dokumente)); if (N.offen()) r = rechnen({ ...N.dokumente, maDokumente: null });   // le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt » par défaut
   if (!weg) for (const x of Object.values(r.je)) if (x.antwort === ANTWORT.BEREIT || x.antwort === ANTWORT.BEDINGUNG) Object.assign(x, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, satz: "Nicht gelesen: Zusagen.", quellen: ["Zusagen"] });
   const fertig = weg ? r : { ...r, ...neuZaehlen(r.je) };
@@ -65,6 +66,14 @@ export async function dossierRechnen(dossier, { zeigen = null, wer = werJetzt(),
   const m = await dossierMachbar(d, { jetzt: jetzt().getTime(), ...o }); d = { ...d, gelesenAm: jetzt().toISOString() }; sagen(m); return { dossier: d, machbar: m };
 }
 const neuZaehlen = (je) => { const l = Object.values(je), z = (a) => l.filter((x) => x.antwort === a).length, a = schlimmste(l.map((x) => x.antwort)); return { antwort: a, wort: ANTWORT_WORT[a], zahlen: { gesperrt: z("gesperrt"), ungeprueft: z("ungeprueft"), bedingung: 0, bereit: 0 }, satz: "Nicht gelesen: Zusagen.", neuLesen: true }; };
+const BEREICH = new Set(["fahrzeug", "unterkunft", "material"]), FACH = Object.freeze({ "state:fuhrpark": "Fuhrpark", "state:unterkunft": "Unterkunft", "state:material": "Material", "state:antraege": "Abwesenheiten", "state:verf": "Verfügbarkeit" });
+/** Véhicule, lit, matériel de ces Schichten, jugés par le moteur de la ville, avec sa meilleure solution. Une source tombée (le serveur ne répond pas : l'app montre alors la copie de l'appareil), ou jamais lue, est nommée : le moteur, lui, se tait. */
+async function mittelLesen(stand, S, jetzt) {
+  const [{ r }, F] = await Promise.all([sucheFuer(stand, { ids: S.map((s) => s.id), anzahl: 1, bis: S.reduce((a, s) => (s.iso > a ? s.iso : a), "") }, jetzt), import("../../lib/leseFehler.js")]); if (!r || r.gelesen !== true) throw new Error("nicht gerechnet");
+  const weg = Object.entries(FACH).filter(([k]) => { try { return !!F.leseFehlerFuer(k); } catch { return false; } }).map(([, w]) => w).concat(Object.entries({ Fuhrpark: stand.fuhrpark, Unterkunft: stand.unterkuenfte, Material: stand.material }).filter(([, v]) => !v).map(([w]) => w)).filter((w, i, l) => l.indexOf(w) === i), danach = new Map(L((L(r.optionen)[0] || {}).woche).map((x) => [x.schichtId, L(x.gruende)]));
+  return Object.fromEntries(L(r.woche).filter((x) => S.some((s) => s.id === x.schichtId)).map((x) => [x.schichtId, { gruende: L(x.gruende).filter((g) => BEREICH.has(g.bedingung)).map((g) => ({ grund: g.bedingung, text: g.text, loesbar: danach.has(x.schichtId) && !danach.get(x.schichtId).some((y) => y.bedingung === g.bedingung) })),
+    quellen: weg }]));
+}
 /** Les Nachweise comme le Wochenplan les juge : le dossier de la Verwaltung, avec ses fonctions ; ce que ce profil ne voit pas (médical), le serveur le juge par oui ou non (medizinVorab : demander, attendre, rejouer). */
 async function nachweiseLesen(stand) {
   const [st, M] = await Promise.all([import("../../lib/storage.js"), import("../verwaltung/medizinUrteil.js")]), vw = await st.sGet("state:verwaltung", null), da = vw && typeof vw === "object" && !Array.isArray(vw) ? vw : null;

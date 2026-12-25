@@ -54,12 +54,13 @@ const drinNach = (r, code, x, fremd) => { const n = (L(r && r.zeilen).find((z) =
  * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }], wahl?: [{ name, maId }] }] : `wahl` = qui vient avec la solution montrée à côté : c'est elle qu'on juge d'abord, le dossier ne nomme pas deux personnes différentes ; id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore)
  * @param {Array|null} q.weeks, {object|null} q.sd, q.verf, {Array|null} q.antraege, {object|null} q.dokumente   comme pour machbarkeit() ; null = pas lu
  * @param {string|Date} q.jetzt  l'heure de la lecture
+ * @param {object} [q.mittel]  { [id]: { gruende: [{ grund: 'fahrzeug'|'unterkunft'|'material', text, loesbar }], quellen: [mot] } } : véhicule, lit et matériel, jugés par le moteur de la ville (simkern/lage.js) ; `loesbar` = sa meilleure solution le règle aussi. Absent : pas jugé ici
  * @param {boolean} [q.mitHilfe] false : sans chercher le plus petit changement (longues listes)
  * @returns {{ antwort, wort, zahlen: { bereit, bedingung, gesperrt, ungeprueft }, satz, gelesenAm, neuLesen, je: { [id]: ZEILE } }}
  *   posten : par fonction, ce que « Diese Woche prüfen » montre [{ code, label, benoetigt, offen, fehlt, antwort, frei, zuBestaetigen, konflikt: [{ baustelle, iso, uhrzeit, label }] }]
  *   ZEILE = { antwort, wort, ort, iso, uhrzeit, satz, offen, namen: [qui peut venir], bedingungen: [{ text, dienst|null, wer, name, maId }], gruende: [{ grund, anzahl, text }], hilfe: { art, text, name, … }|null, quellen: [mot], gelesenAm }
  */
-export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, verf = null, antraege = null, dokumente = null, jetzt = null, mitHilfe = true } = {}) {
+export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, verf = null, antraege = null, dokumente = null, jetzt = null, mittel = null, mitHilfe = true } = {}) {
   const gelesenAm = jetzt ? txt(jetzt instanceof Date ? jetzt.toISOString() : jetzt) : null, je = {}, leute = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.filter(Boolean) : null, POSTEN = [], S = new Map(L(schichten).filter((s) => s && s.id).map((s) => [s.id, s]));
   const fertig = (s, antwort, satz, mehr = {}) => { je[s.id] = { antwort, wort: ANTWORT_WORT[antwort], ort: s.p ? s.p.ort : "", iso: s.p ? s.p.iso : "", uhrzeit: s.p ? s.p.uhrzeit : "", satz, offen: 0, namen: [], bedingungen: [], gruende: [], hilfe: null, quellen: [], gelesenAm, ...mehr }; };
   const nichtGelesen = (q) => `Nicht gelesen: ${und(q)}`;
@@ -128,8 +129,21 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
 
   for (const s of S.values()) if (s.posten && je[s.id]) je[s.id].posten = s.posten.map((x) => ({ code: x.code, label: x.label, benoetigt: x.anzahl, offen: x.offen, fehlt: x.fehlt, antwort: x.fehlt > 0 ? ANTWORT.GESPERRT : je[s.id].antwort === ANTWORT.UNGEPRUEFT ? ANTWORT.UNGEPRUEFT : x.kommt.some((c) => !c.sicher) ? ANTWORT.BEDINGUNG : ANTWORT.BEREIT,
     frei: L(x.n.mobilisierbar).filter((name) => x.fremd({ name }) !== "sperre").length, zuBestaetigen: L(x.n.unsicher).filter((u) => !x.fremd(u)).length, konflikt: x.konflikt }));
+  if (mittel) for (const [id, x] of Object.entries(je)) if (mittel[id]) mitMitteln(x, mittel[id]);
   const l = Object.values(je), zahlen = Object.fromEntries(RANG.map((a) => [a, l.filter((x) => x.antwort === a).length])), antwort = schlimmste(l.map((x) => x.antwort));
   return { antwort, wort: ANTWORT_WORT[antwort], zahlen, satz: l.length < 2 ? (l[0] || {}).satz || "Keine Schicht zu prüfen." : ["bereit", "bedingung", "gesperrt", "ungeprueft"].filter((a) => zahlen[a]).map((a) => `${zahlen[a]} ${{ bereit: "bereit", bedingung: "mit Bedingung", gesperrt: "gesperrt", ungeprueft: "nicht geprüft" }[a]}`).join(" · "), gelesenAm, neuLesen: zahlen.ungeprueft > 0, je };
+}
+
+// ---------- véhicule, lit, matériel ----------
+const MITTEL = { fahrzeug: ["Fahrzeug zuteilen", "fuhrpark", "Ein freies Fahrzeug mit Fahrer finden."], unterkunft: ["Bett buchen", "unterkunft", "Ein freies Bett finden."], material: ["Material bereitstellen", "material", "Das fehlende Material beschaffen."] };
+/** Un deuxième motif s'ajoute à la même Schicht : elle reste UNE Schicht, avec ses deux motifs. */
+function mitMitteln(x, m) {
+  const setzen = (antwort, satz) => Object.assign(x, { antwort, wort: ANTWORT_WORT[antwort], satz }), rot = L(m.gruende).filter((g) => !g.loesbar), gelb = L(m.gruende).filter((g) => g.loesbar && MITTEL[g.grund]), satz = (t) => `${txt(t).replace(/\.$/, "")}.`;
+  if (rot.length) { x.gruende = [...x.gruende, ...rot.map((g) => ({ grund: g.grund, anzahl: 1, text: g.text }))]; if (!x.hilfe && MITTEL[rot[0].grund]) { const [, dienst, text] = MITTEL[rot[0].grund]; x.hilfe = { art: rot[0].grund, text, name: "", maId: "", dienst, wer: DIENST[dienst] }; } return setzen(ANTWORT.GESPERRT, x.antwort === ANTWORT.GESPERRT ? `${x.satz} ${rot.map((g) => satz(g.text)).join(" ")}` : rot.map((g) => satz(g.text)).join(" ")); }
+  if (x.antwort === ANTWORT.GESPERRT) { if (gelb.length) x.satz = `${x.satz} ${gelb.map((g) => satz(g.text)).join(" ")}`; return x; }
+  const fehlen = einmal([...x.quellen, ...L(m.quellen)]); if (L(m.quellen).length) { x.quellen = fehlen; return setzen(ANTWORT.UNGEPRUEFT, `Nicht gelesen: ${und(fehlen)}.`); }
+  if (gelb.length && x.antwort !== ANTWORT.UNGEPRUEFT) { x.bedingungen = [...x.bedingungen, ...gelb.map((g) => ({ text: MITTEL[g.grund][0], dienst: MITTEL[g.grund][1], wer: DIENST[MITTEL[g.grund][1]], name: "", maId: "" }))]; return setzen(ANTWORT.BEDINGUNG, `${und(x.bedingungen.map((b) => b.text))}.`); }
+  return x;
 }
 
 // ---------- le plus petit changement ----------

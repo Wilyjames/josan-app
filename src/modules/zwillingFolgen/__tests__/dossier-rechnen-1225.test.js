@@ -55,6 +55,14 @@ describe("la Machbarkeit sur le plan de l'app", () => {
   });
   it("le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt »", async () => { const st = leer(voll(), 1, "Person p3"), r = await dossierMachbar(d(D), o(st, { nachweise: async () => ({ dokumente: { maDokumente: [], dokumentTypen: [], schulungen: [], qualis: st.qualis }, urteilen: async (f) => f(), offen: () => true }) })); expect(r.je[SUED]).toMatchObject({ antwort: "ungeprueft", quellen: ["Mitarbeiter-Dokumente"] }); });
   it("abgelehnt : sa place est ouverte, et elle n'est pas proposée", async () => { const r = await dossierMachbar(d(D), o(voll(), { absagen: async (S) => Object.fromEntries(S.map((s) => [s.id, [{ name: "Person p3", maId: "p3" }]])) })); expect(r.je[SUED].offen).toBe(1); expect(r.je[SUED].namen).not.toContain("Person p3"); });
+  it("deux motifs, une Schicht : la personne et le véhicule ; elle compte une fois, les deux se lisent", async () => {
+    const F = voll().fuhrpark, aus = { ...F, fahrzeuge: F.fahrzeuge.map((f) => ({ ...f, status: "werkstatt" })) }, st = leer(voll({ fuhrpark: aus }), 1, "Person p4"); for (const p of ["p2", "p4", "p6", "p7"]) st.verf[p] = { ...st.verf[p], [MI]: "nein" };
+    const r = await dossierMachbar(d(D), o(st)); expect(r.zahlen.gesperrt).toBe(1); expect(r.je[SUED].satz).toMatch(/^Es fehlt 1 × 150 SA.*nicht verfügbar.* Fahrzeug oder Fahrer fehlt\.$/); expect(r.je[SUED].gruende.map((g) => g.grund)).toEqual(expect.arrayContaining(["nicht_verfuegbar", "fahrzeug"])); expect(r.je[SUED].hilfe).toBeTruthy();
+  });
+  it("le véhicule de l'équipe est en panne, un autre est libre : « Mit Bedingung », et c'est le Fuhrpark qui la lève", async () => {
+    const F = voll().fuhrpark, r = await dossierMachbar(d(D), o(voll({ fuhrpark: { ...F, fahrzeuge: F.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: "werkstatt" } : f)) } }))); expect(r.je[SUED]).toMatchObject({ antwort: "bedingung", bedingungen: [{ text: "Fahrzeug zuteilen", dienst: "fuhrpark" }] });
+  });
+  it("le Fuhrpark pas lu : « Nicht geprüft », la source nommée ; jamais « Bereit »", async () => { const r = await dossierMachbar(d(D, E), o(voll({ fuhrpark: null }))); expect(r.zahlen).toMatchObject({ bereit: 0, ungeprueft: 2 }); expect(r.je[SUED].satz).toBe("Nicht gelesen: Fuhrpark."); expect(r.neuLesen).toBe(true); });
   it("les Zusagen pas lues, ou le plan : « Nicht geprüft », jamais « Bereit » ; un Beleg n'a pas de Machbarkeit", async () => {
     expect(await dossierMachbar(d(D), o(voll(), { absagen: async () => { throw new Error("x"); } }))).toMatchObject({ antwort: "ungeprueft", satz: "Nicht gelesen: Zusagen.", neuLesen: true }); expect(await dossierMachbar(d(D), { standVon: () => null, jetzt: JETZT })).toMatchObject({ antwort: "ungeprueft" });
     expect(await dossierMachbar(dossierOeffnen({ art: "beleg", dinge: [{ id: "anfrage:1" }] }), o(voll()))).toBe(null);
