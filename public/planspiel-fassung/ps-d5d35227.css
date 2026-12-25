@@ -3252,6 +3252,7 @@ html.ruhe #rahmen:not([data-modus="1"]):not([data-modus="live"]) #meldung{displa
 html.ruhe #werkzeug{left:auto;right:var(--a4);top:var(--a4);flex-direction:column;align-items:stretch;gap:2px;padding:var(--a1);width:auto}
 html.ruhe #werkzeug .wt{width:36px;padding:0;justify-content:center;font-size:0;gap:0}
 html.ruhe #werkzeug>*{margin:0}
+html.ruhe #werkzeug>.wt{order:-1}   /* „Vollbild“ steht zuoberst (Chef, 25.12.) */
 html.ruhe #werkzeug>[data-do="suche"],html.ruhe #werkzeug>[data-do="glocke"]{display:none}
 html.ruhe #werkzeug>i{display:none}
 /* Die Einladung « Neu hier? » steht links neben der stehenden Gruppe, nicht darauf */
@@ -3336,6 +3337,10 @@ html.ruhe #ebenen #ebAn{display:none}
 html.ruhe .ruhe-farbe{position:relative;cursor:pointer}html.ruhe .ruhe-farbe::before{content:"";position:absolute;inset:-16px -10px -16px -22px}html.ruhe .ruhe-farbe:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 /* « Stand 14:03 Uhr » steht schon im Kopf der Seite ; ein Grund, den niemand eingetragen hat, ist auf der ersten Seite kein Satz wert (im Fall steht er) */
 html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!important}
+/* Vollbild am Schreibtisch (25.12.) : die neun Fragen in einer Zeile wie sonst, das Suchfeld daneben und nicht darauf */
+@media(min-width:951px){html.ruhe #rahmen.voll{--mvh:41px}
+html.ruhe #rahmen.voll>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none;padding-right:calc(clamp(220px,21vw,320px) + var(--a4)*2)}}
+@media(min-width:951px) and (max-width:1560px){html.ruhe #rahmen.voll>#motoren{padding-right:calc(36px + var(--a4)*2)}}
 /* Rundgang (rundgang.js): dunkel ringsum, eine Karte mit einem Satz, eine Einladung */
 #rgLicht{position:fixed;inset:0;z-index:60;pointer-events:none}
 #rgLicht svg{display:block}#rgLicht path{fill:#040a119e}#rgLicht.mild path{fill:#040a1166}
@@ -4063,7 +4068,10 @@ html.ruhe #rahmen>#motoren .mvn b{font-size:13px}
 html.ruhe #rahmen #meldung,html.ruhe #rahmen.voll.tafel #meldung,html.ruhe #rahmen #folgK,html.ruhe #rgEin{display:none!important}
 html.ruhe #rahmen[data-modus="0"] #werte{display:none}
 html.ruhe #rahmen[data-modus="0"]:not(.rzeit) #zeit{display:none}
-html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen],[data-do=voll]){display:none}
+html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen]){display:none}   /* Suche: das Feld im Blatt ; Ebenen: „Mehr“ */
+/* „Vollbild“ steht immer oben rechts auf der Karte (Chef, 25.12.) */
+html.ruhe #rahmen #werkzeug .wt{order:-1;color:var(--txt)}
+html.ruhe #rahmen.voll:not(.tafel) #werkzeug [data-do=suche]{display:inline-flex;margin-top:var(--a2)}   /* das Blatt mit dem Suchfeld ist zu */
 html.ruhe #rahmen #werkzeug,html.ruhe #rahmen.voll #werkzeug{flex-direction:column;right:var(--a2)}
 html.ruhe #rahmen[data-modus="0"] #werkzeug,html.ruhe #rahmen.voll[data-modus="0"] #werkzeug{top:calc(var(--ob,0px) + var(--a2))}
 html.ruhe #rahmen #werkzeug button{background:#0b1724cc;border:1px solid var(--haar)}
