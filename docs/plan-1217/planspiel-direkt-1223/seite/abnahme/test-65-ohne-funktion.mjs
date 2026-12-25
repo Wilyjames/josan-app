@@ -1,5 +1,5 @@
 // Schichten ohne Person und ohne Funktion: Der Rechenkern kann sie nicht besetzen und zählte sie mit 0 Std. Die Stadt nennt sie jetzt überall mit den Worten des Wochenplans und sagt nie „nichts offen“, solange es sie gibt.
-//   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-65-ohne-funktion.mjs      Die Schichten hier sind erfunden und stehen nur im Speicher dieser Probe.
+//   (mit daten-verlauf.json läuft auch das Fenster „Bleibt offen“)  PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-65-ohne-funktion.mjs      Die Schichten hier sind erfunden und stehen nur im Speicher dieser Probe.
 import { probe } from './lib.mjs';
 const gut = await probe('test-65-ohne-funktion', process.argv[2], async T => {
   const w = ms => T.p.waitForTimeout(ms), blatt = async i => { await T.js(i => { act('modus:2'); act('sim:' + i); }, i); await w(700); return T.js(() => document.querySelector('#tafelR').innerText.replace(/\s+/g, ' ')); };
@@ -20,8 +20,9 @@ const gut = await probe('test-65-ohne-funktion', process.argv[2], async T => {
   const M = await T.js(() => [...document.querySelectorAll('[data-do="sim:1"],[data-do="sim:2"],[data-do="sim:3"]')].map(e => e.innerText.replace(/\s+/g, ' ')).filter(t => /hält|nötig|besetzt|Funktion|offen/.test(t))); T.pruefe('auch die Kacheln der Motoren sagen es', !M.some(t => /Dein Ziel hält|Kein Plan ist nötig|jede Schicht ist besetzt/.test(t)), M.join(' | '));
   /* Das Fenster „Bleibt offen“: Solange solche Schichten warten, steht dort nie nur „nichts“ (COORD2, 25.12.2026) */
   const luecke = i => T.js(async i => { const alt = STUNDEN.rechne; STUNDEN.rechne = (...a) => ({ ...alt(...a), off: 0, mach: 0, wartet: 0, nWartet: 0, l: [] }); act('uebK:luecke:' + i); await new Promise(r => setTimeout(r, 500)); const e = document.querySelector('.fenster,dialog,[role=dialog]'), t = (e || document.body).innerText.replace(/\s+/g, ' '); act('zu'); STUNDEN.rechne = alt; return t; }, i);
-  if (await T.js(() => !!(ZUSATZ.kennzahlen || {}).luecke || /Bleibt offen|Offen bis Sonntag/.test((document.querySelector('#ueb-w') || {}).innerText || ''))) {
-    const a = await luecke(0), b = await luecke(1); T.pruefe('das Fenster zeigt zuerst die Schichten ohne Funktion', /Leerstadt Rbf/.test(a) && !/: nichts\./.test(a), a.slice(0, 420)); T.pruefe('und daneben, dass sie noch warten', b.includes(`Sonst bleibt nichts offen. ${n} Schichten ohne Funktion warten noch.`), b.slice(0, 420)); }
+  const a = await luecke(0);
+  if (/Bleibt offen|Offen bis Sonntag/.test(a)) {
+    const b = await luecke(1); T.pruefe('das Fenster zeigt zuerst die Schichten ohne Funktion', /Leerstadt Rbf/.test(a) && !/: nichts\./.test(a), a.slice(0, 420)); T.pruefe('und daneben, dass sie noch warten', b.includes(`Sonst bleibt nichts offen. ${n} Schichten ohne Funktion warten noch.`), b.slice(0, 420)); }
   await T.js(() => window.__zurueck());
 });
 process.exit(gut ? 0 : 1);
