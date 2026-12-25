@@ -132,7 +132,7 @@ const DATEI = /\b(?:\p{L}*abrechnung(?:en)?|lohnzettel|adressen?|code|pdf|excel|
 const TUWORT = /\b(?:ist|is|sind|war|hat|haben|habe|kommt|kommen|bin|bist|soll\w*|muss\w*|kann\w*|darf\w*|wird|werden|fehlt|fehlen|liegt|geht|gibt|braucht?|brauchen|bitte|steht|passt|stimmt|gilt|fährt|bringt?|schickt?|\p{L}{3,}(?:bringen|holen|schicken|geben|machen|füllen|laden|rufen|melden|reichen))\b/iu;
 const nurSache = (t) => DATEI.test(t) && !TUWORT.test(t) && /^(?:(?:bitte|mal|noch|nochmal)\s+)*(?:sein|ihr|die|das|den|dem|der|als|alle|ein|unser|dein|\p{L}*abrechnung|adresse|lohnzettel)/iu.test(t);
 function brief(an, wem, rest) {
-  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem });
+  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem }).replace(/^(?:es|wir|ich)\s.*\s(?:losgeht|losfahren|losfahre|anfängt|ausfällt)$/iu, (t) => ausNebensatz(`dass ${t}`));
   if (nurSache(text)) return { f: F("Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet.", { frage: `Was soll ich ${wem.replace(/^dem /u, "dem ")} schreiben?`, weiter: `Schick ${an} eine Nachricht: ` }) };
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
@@ -278,10 +278,12 @@ export function unterwegs(roh, o = {}, folge = false) {
     if (t) return typeof t === "string" ? { satz: t, zeigt: txt(roh) } : { f: F(t.kopf, { mehr: t.mehr }) };
     if (q !== txt(roh)) { const r = ausDerTafel(unterwegsLesen(q, o, false), q, o, false); return r ? (r.satz ? { ...r, zeigt: txt(roh) } : r) : { satz: q, zeigt: txt(roh) }; }
   }
-  if (!o.kontext || !o.kontext.drole) { const r = ausDerMaTafel(unterwegsLesen(roh, o, folge), txt(roh), o, folge); return o.kontext ? mitTag(r, txt(roh)) : r; }
+  if (!o.kontext || !o.kontext.drole) { const r = einKopf(ausDerMaTafel(unterwegsLesen(roh, o, folge), txt(roh), o, folge), txt(roh)); return o.kontext ? mitTag(r, txt(roh)) : r; }
   const q = !folge && o.kontext && o.kontext.drole ? hausTag(tagKlar(roh), o.welt) : roh, r = q && !folge && o.kontext && o.kontext.drole && kontoHandelnAn() && sagtAlleAb(q, o.welt) ? null : ausDerTafel(unterwegsLesen(q, o, folge), q, o, folge); if (q === roh || !kontoHandelnAn()) return r;   // A1 25.12 : « mitwoch », « dinstag » : der Satz mit dem richtigen Tag, gezeigt wird der getippte
   return r ? (r.satz ? { ...r, zeigt: roh } : r) : { satz: q, zeigt: roh };
 }
+/** « Problem auf der Baustelle: Problem auf der Baustelle: … » : ein Leser hat den Kopf vor einen fertigen Auftrag gesetzt ; einmal genügt. */
+const einKopf = (r, roh) => { if (!r || !r.satz) return r; const satz = r.satz.replace(/^((?:Problem auf der Baustelle|Mein Anliegen|Schreib der Disposition): )\1+/u, "$1"); return satz === r.satz ? r : satz === roh ? null : { ...r, satz }; };
 /** S5 25.12 (voll1224/auftragTafel1225.js) : kein anderer Leser hat aus diesem Auftrag eine Karte gemacht, oder dieselbe Karte ohne ihre Werte : die Tafel füllt sie. Was schon richtig ankommt, bleibt. */
 /** « Meinst du … oder … ? » : niemand hat den Satz gelesen, das ist nur geraten. */
 const rateFrage = (r) => !!(r && r.f && /^Meinst du „/u.test(txt(((r.f.saetze || [])[0] || {}).text)));
@@ -289,17 +291,19 @@ const rateFrage = (r) => !!(r && r.f && /^Meinst du „/u.test(txt(((r.f.saetze 
 const weich = (r) => rateFrage(r) || !!(r && r.f && !r.klar && r.f.art === "antwort");
 /** Dasselbe für die Mitarbeiter. Der Unfall bleibt zuerst ; wer « Schreib dem Büro » sagt, schreibt dem Büro ; was ein genauerer Leser schon als Karte kennt, bleibt. */
 const MA_ALLGEMEIN = /^(?:ma_nachricht|ma_anliegen|ma-buero|ma_leute|ma_ruhe|ma_selbst)$/u, AN_BUERO = /\b(?:büro|dispo\p{L}*|disposition|einsatzleitung|verwaltung|chef\p{L}*|lohnabteilung)(?!\p{L})/iu;
+/** « Frag mal die Lohnabteilung, warum … » ist ein Auftrag, keine Frage an Wily. */
+const FRAG_LOHN = /^(?:bitte\s+)?frag\p{L}*\s.*lohn(?:abteilung|buchhaltung|büro)/iu;
 function ausDerMaTafel(r, q, o, folge) {
-  if (folge || !o.kontext || !o.welt || !o.welt.ma || o.schonKlar || !kontoHandelnAn() || (r && !weich(r) && (!r.satz || r.satz.startsWith("⇢") || /\bunfall\b/iu.test(r.satz) || r.ja || r.nein || r.statt)) || notfallStufe(q) || notfallJetzt(q) || beinaheUnfall(q) || unfallGemeldet(q) || /:\s*$/u.test(txt((((o.faden || []).at(-1) || {}).f || {}).weiter))) return r;
-  const t = tafelSatz(q, o); if (!t || gleichGesagt(t.satz, q) || (r && gleichGesagt(t.satz, r.satz)) || !(o.ordre && o.ordre(t.satz))) return r; if (weich(r)) return { satz: t.satz, zeigt: q };
-  const ziel = r ? r.satz : q, karte = o.karte || (() => null); if (o.ordre(ziel)) { const id = karte(ziel); if (id !== t.id && !(id === "ma_tausch" && /^ma_tausch_/u.test(t.id)) && (!id || !MA_ALLGEMEIN.test(id) || (AN_BUERO.test(q) && t.id !== "ma_frage"))) return r; if (id === t.id && !verliert(t.satz, ziel)) return r; }
+  if (folge || !o.kontext || !o.welt || !o.welt.ma || o.schonKlar || !kontoHandelnAn() || (r && !weich(r) && !(r.f && FRAG_LOHN.test(q)) && (!r.satz || r.satz.startsWith("⇢") || /\bunfall\b/iu.test(r.satz) || r.ja || r.nein || r.statt)) || notfallStufe(q) || notfallJetzt(q) || beinaheUnfall(q) || unfallGemeldet(q) || /:\s*$/u.test(txt((((o.faden || []).at(-1) || {}).f || {}).weiter))) return r;
+  const t = tafelSatz(q, o); if (!t || gleichGesagt(t.satz, q) || (r && gleichGesagt(t.satz, r.satz)) || !(o.ordre && o.ordre(t.satz))) return r; if (weich(r) || (r && r.f && t.id === "ma_frage")) return { satz: t.satz, zeigt: q }; if (r && r.f && t.id === "ma_zeit_falsch" && /\b(?:doppelt|falsch|zu\s+(?:viel|wenig))\b/iu.test(q)) return { satz: t.satz, zeigt: q };
+  const ziel = r ? r.satz : q, karte = o.karte || (() => null); if (o.ordre(ziel)) { const id = karte(ziel); if (id !== t.id && !(t.id === "ma_zeit_falsch" && id === "ma_ist" && /\bsteht\s+aber\b/iu.test(q)) && !(id === "ma_tausch" && /^ma_tausch_/u.test(t.id)) && (!id || !MA_ALLGEMEIN.test(id) || (AN_BUERO.test(q) && t.id !== "ma_frage"))) return r; if (id === t.id && !verliert(t.satz, ziel)) return r; }
   return { satz: t.satz, zeigt: q };
 }
 function ausDerTafel(r, q, o, folge) {
   if (folge || o.schonKlar || o.schonKurz || !kontoHandelnAn() || (r && (r.klar && r.f || r.ja || r.nein || r.relais || r.geste || r.oeffne || r.zurueck || r.statt || r.anzeige)) || /:\s*$/u.test(txt((((o.faden || []).at(-1) || {}).f || {}).weiter))) return r;
   const t = tafelSatz(q, o); if (t && /^(?:team|feierabend)$/u.test(t.id)) { const b = r && r.f && !rateFrage(r) ? null : unterwegsLesen(t.satz, o, false); return b && (b.f || b.satz) ? (b.satz ? { ...b, zeigt: txt(q) } : b) : r; }   // welches Team : die Baustellen stehen als Knöpfe da
-  if (!t || (r && r.f && !rateFrage(r) && t.id === "nachricht") || gleichGesagt(t.satz, q) || (r && r.satz && gleichGesagt(t.satz, r.satz))) return r; const ziel = r ? r.satz || "" : q, karte = o.karte || (() => null); if (t.id !== "erinnern" && !(o.ordre && o.ordre(t.satz))) return r;
-  if (ziel && !ziel.startsWith("⇢") && o.ordre && o.ordre(ziel)) { const id = karte(ziel); if (!id || !t.id.split("|").includes(id) || verliert(ziel, t.satz)) return r; }
+  if (!t || (r && r.f && !rateFrage(r) && t.id === "nachricht") || gleichGesagt(t.satz, q) || (r && r.satz && gleichGesagt(t.satz, r.satz))) return r; const ziel = r ? r.satz || "" : q, karte = o.karte || (() => null); if (!/^(?:erinnern|fragen)$/u.test(t.id) && !(o.ordre && o.ordre(t.satz))) return r;
+  if (ziel && !ziel.startsWith("⇢") && o.ordre && o.ordre(ziel)) { const id = karte(ziel); if ((!id && t.id === "fragen") || (t.id === "aufgabe" && t.w && t.w.sollText && /^Plane\s/u.test(ziel))) return { satz: t.satz, zeigt: txt(q), klar: true }; if (!id || !t.id.split("|").includes(id) || verliert(ziel, t.satz)) return r; }
   return { satz: t.satz, zeigt: txt(q), klar: true };
 }
 function unterwegsLesen(roh, o = {}, folge = false) {

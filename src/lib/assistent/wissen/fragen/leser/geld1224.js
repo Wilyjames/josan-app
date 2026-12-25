@@ -5,7 +5,7 @@ import { satz, zahlWort, txt, liste, lebt, datum, plusTage, inZeit, nameVon, akt
 import { zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, jeName, tagAus } from "./abfrage1224.js";
 import { darfLohnGeld } from "./lohnGeld.js";
 import { verborgen } from "./wirtschaft.js";
-import { autoDer, projektDer } from "./dinge1224.js";
+import { autoDer, autosDer, projektDer } from "./dinge1224.js";
 import { fzName } from "./fuhrpark.js";
 import { flachWorte } from "../../../themaWahl1224.js";
 
@@ -44,6 +44,16 @@ export function rechnungen(x) {
 const FUEL = { view: "fuel" }, tagT = (a) => { const t = txt(anfrageZeitpunkt(a)); return /T12:00:00$/.test(t) ? t.slice(0, 10) : tagAus(t); }, betrag = (a) => { const b = a.beleg && (a.beleg.belegBetrag ?? a.beleg.ocrBetrag); return b != null ? +b || 0 : istGenehmigt(a.status) || a.transaktion ? +betragDerAnfrage(a) || 0 : 0; };
 function tanken(x) {
   const t = ` ${wortlaut(x)} `, A = liste(x.q.kraftstoff.anfragen).filter(lebt), F = { q: { ...x.q, fuhrpark: x.q.fuhrpark || { fahrzeuge: [] } } }, v = x.q.fuhrpark ? autoDer({ ...x, ...F }) : null, wer = leuteDer(x), n = (a) => txt(a.name) || nameVon(x, a.maId), autoWort = (a) => { const f = liste((x.q.fuhrpark || {}).fahrzeuge).find((k) => k.id === a.fahrzeugId); return f ? fzName(f) : ""; }, zeile = (a, dazu = "") => ({ text: `${datum(tagT(a))}: ${n(a)}${autoWort(a) ? `, ${autoWort(a)}` : ""}${betrag(a) ? `, ${euro(betrag(a))}` : ""}${dazu ? `, ${dazu}` : ""}`, ziel: FUEL });
+  const V = x.q.fuhrpark ? autosDer({ ...x, ...F }) : [], doppelt = /#doppelt/.test(txt(x.f.text));
+  if (doppelt) {   // « zweimal voll getankt an einem Tag » : dasselbe Auto, sonst dieselbe Person
+    const Z = x.f.zeit.genannt && x.f.zeit.genannt !== "tag" ? zeitDer(x, "alles") : null, l = A.filter((a) => (istGenehmigt(a.status) || a.transaktion || a.beleg || a.status === "eingereicht") && (!V.length || V.some((k) => k.id === a.fahrzeugId)) && (!wer.length || wer.some((m) => gleicherName(n(a), m.name))) && (!Z || inZeit(tagT(a), Z))), je = new Map(); for (const a of l) { const k = `${tagT(a)}|${a.fahrzeugId || n(a)}`; je.set(k, [...(je.get(k) || []), a]); }
+    const D = [...je.values()].filter((g) => g.length > 1).sort((a, b) => tagT(b[0]).localeCompare(tagT(a[0]))), ueber = V.length ? `${V.map(fzName).join(" und ")}: ` : wer.length ? `${txt(wer[0].name)}: ` : "";
+    return satz(D.length ? `${ueber}Ja, am ${datum(tagT(D[0][0]))} ${D[0].length === 2 ? "zweimal" : `${D[0].length}-mal`} getankt${rund(D[0].reduce((s, a) => s + betrag(a), 0)) ? `, zusammen ${euro(rund(D[0].reduce((s, a) => s + betrag(a), 0)))}` : ""}${D.length > 1 ? `. Es gibt ${D.length} solche Tage` : ""}.` : `${ueber}Nein, an keinem Tag ist zweimal getankt.`, D.length ? D.flat().map((a) => zeile(a)) : l.sort((a, b) => tagT(b).localeCompare(tagT(a))).slice(0, 5).map((a) => zeile(a)), { ziel: FUEL, max: 20, grenze: "Gezählt sind Tankanfragen je Tag und Fahrzeug. Wie voll der Tank war, führt die App nicht." });
+  }
+  if (V.length > 1) {   // zwei Fahrzeuge in einem Satz : jedes für sich und die Summe
+    const z = zeitDer(x, "monat"), r = V.map((k) => ({ k, l: A.filter((a) => a.fahrzeugId === k.id && (istGenehmigt(a.status) || a.transaktion || a.beleg) && inZeit(tagT(a), z)) })).map((e) => ({ ...e, s: rund(e.l.reduce((s, a) => s + betrag(a), 0)) }));
+    return satz(`${z.wort ? `${z.wort}: ` : ""}${V.map(fzName).join(" und ")} zusammen ${euro(rund(r.reduce((s, e) => s + e.s, 0)))}.`, r.map((e) => ({ text: `${fzName(e.k)}: ${e.l.length ? `${euro(e.s)}, ${e.l.length} Mal` : "nicht getankt"}`, ziel: FUEL })), { ziel: FUEL, grenze: "Gezählt sind genehmigte Tankanfragen; liegt ein Beleg vor, zählt der Betrag vom Beleg. Diesel und Benzin trennt die App nicht." });
+  }
   const S = A.filter((a) => (!wer.length || wer.some((m) => gleicherName(n(a), m.name))) && (!v || a.fahrzeugId === v.id) && (!x.f.baustelle || txt(a.schichtInfo && a.schichtInfo.baustelle).toLowerCase() === x.f.baustelle.toLowerCase())), wo = [wer.length ? txt(wer[0].name) : "", v ? fzName(v) : "", x.f.baustelle || ""].filter(Boolean).join(", "), mitBeleg = (l) => l.filter((a) => a.beleg && a.beleg.status !== "fehlt"), g = "Gezählt sind genehmigte Tankanfragen; liegt ein Beleg vor, zählt der Betrag vom Beleg.", ende = { ziel: FUEL, max: 20, grenze: g }, kopf = wo ? `${wo}: ` : "", neu = (a, b) => tagT(b).localeCompare(tagT(a));
   const FELD = [[/kilometerstand|kmstand|km stand/, "Der Kilometerstand", (a) => a.beleg.kmStand != null && txt(a.beleg.kmStand)], [/foto|lesbar|bild/, "Das Foto", (a) => a.beleg.dateiId || liste(a.beleg.dateien).length]].find(([re]) => re.test(t));
   if (FELD) { const B = S.filter((a) => a.beleg), l = B.filter((a) => !FELD[2](a)); return satz(l.length ? `${kopf}${FELD[1]} fehlt bei ${zahlWort(l.length, "Beleg", "Belegen")} von ${B.length}.` : `${kopf}${FELD[1]} ist bei allen ${B.length} Belegen da.`, l.sort(neu).map((a) => zeile(a, a.beleg.status === "fehlt" ? "Beleg fehlt ganz" : "")), { ...ende, grenze: "Ob ein Foto gut lesbar ist, siehst du beim Öffnen des Belegs." }); }

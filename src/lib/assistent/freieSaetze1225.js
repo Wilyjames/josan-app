@@ -13,6 +13,7 @@ const SCHEIN = "krankmeldung|krankmeldungen|krankenschein|krankschreibung|gelbe[
 /** « Er hat sie abgegeben » ist eine Nachricht, « hat er sie abgegeben » eine Frage. */
 const FRAGT = "^ (?:und |aber |also |hey |servus )?(?:hat|ist|sind|haben|wurde|kam|war)\\b|\\?|\\boder (?:nicht|noch nicht|wieder nicht|doch nicht)\\b|\\bob\\b";
 const MONATSWORT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember";
+const GERAET = "\\w*(?:lampen?|leuchten?|gitter|baken?|warngerate?|funkgerate?|signalhorn|signalhorner)", TANKEN = ["kraftstoff", "chefin", "master"], AUTOWORT = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter) (?:\\d+|eins|zwei|drei|vier|funf|sechs|sieben|acht|neun|zehn|elf|zwolf)";
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
@@ -216,6 +217,15 @@ const ZEILEN = [
   ["unt-f2", [HAUS, "betten?|zimmer|platze?", "leere?|freie?n?|unbelegte?|ubrig"], "trag|buch", { frage: true }],
   ["unt-f3", [PERSON, "zimmer|bett|unterkunft|haus|wohnung", "raus|ausgezogen|abgereist|weg", FRAGT], "trag|schick", { frage: true }],
   ["mat-f25", ["bestellung|bestellt|bestellte", "gekommen|angekommen|geliefert|eingetroffen|da", FRAGT], "stiefel fur", { frage: true }],
+  // S5 25.12 (Z0, A-COTE-161) : das Lager und die Tankbelege, wie man sie am Telefon sagt
+  ["mat-f25", ["warten|wartet|offen|ausstehend\\w*", "bestellungen|bestellung"], `kleidung|rechnung\\w*|${PERSON}`, { nur: ["material"], vor: true }],
+  ["mat-f25", ["^ (?:sind|ist|wurden|haben wir)\\b", GERAET, "bestellt|nachbestellt|unterwegs"], PERSON, { nur: ["material"], frage: true, vor: true }],
+  ["mat-f4", ["wer", "hat|haben", GERAET], `kaputt|defekt|verloren|bestellt|gemeldet|gebucht|letzte|zuletzt|${PERSON}`, { nur: ["material"] }],
+  ["mat-f9", ["gibt es|haben wir|ist noch|sind noch|hat es", "batterien?|akkus?|ersatzakkus?"], `auto|wagen|bestellt|${PERSON}`, { nur: ["material"] }],
+  ["mat-f9", ["brauch|brauche|brauchen|benotige", GERAET, "sind (?:die|sie|so viele|welche) (?:noch )?da|haben wir (?:die|so viele|genug|noch)|ist das da|reicht das|reichen die"], "", { nur: ["material"], frage: true, vor: true, dazu: "#menge" }],
+  ["mat-f9", ["ersatz|ersatzgerat", GERAET], `${AUTO}|bestell`, { nur: ["material"], frage: true, vor: true, dazu: "#ersatz" }],
+  ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "", { nur: TANKEN, vor: true, dazu: "#doppelt" }],
+  ["fuel-f20", ["summe|zusammen|insgesamt|gesamt", "diesel|sprit|kraftstoff|benzin|getankt|tanken|tankkosten", AUTOWORT], "liter|verbrauch", { nur: TANKEN, vor: true }],
 ].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
