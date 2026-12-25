@@ -12257,7 +12257,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -20638,7 +20638,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -20770,7 +20770,7 @@
     "anker": [
      "lohn-pfaendungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/PfaendungTeil.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche pfaendungRepository.lohnartSetzen : ansicht « lohn », chemin « Lohn › Weitere Lohnabzüge › Pfändungen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/PfaendungTeil.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche pfaendungRepository.lohnartSetzen : ansicht « lohn », chemin « Lohn › Weitere Lohnabzüge › Pfändungen »"
    }
   },
   {
@@ -20839,7 +20839,7 @@
     "anker": [
      "lohn-pfaendungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/PfaendungTeil.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche pfaendungRepository.monatFesthalten : ansicht « lohn », chemin « aucun bouton : effet de l'Abschluss »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/PfaendungTeil.jsx:106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche pfaendungRepository.monatFesthalten : ansicht « lohn », chemin « aucun bouton : effet de l'Abschluss »"
    }
   },
   {
@@ -31448,7 +31448,7 @@
     "anker": [
      "lohn.sammelruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck"

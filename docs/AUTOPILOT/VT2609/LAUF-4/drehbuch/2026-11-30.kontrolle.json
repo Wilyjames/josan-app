@@ -6096,7 +6096,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -6248,7 +6248,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6329,7 +6329,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6434,7 +6434,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6577,7 +6577,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -6659,7 +6659,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -6765,7 +6765,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -20354,7 +20354,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -34708,7 +34708,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -34904,7 +34904,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -34992,7 +34992,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -35100,7 +35100,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -38285,7 +38285,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -38365,7 +38365,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -38470,7 +38470,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -46789,7 +46789,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -48527,7 +48527,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",

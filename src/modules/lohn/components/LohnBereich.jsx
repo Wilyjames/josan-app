@@ -1999,7 +1999,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // Schreibpfad est retiré ; les taux se changent sous « Stundenlöhne »
   // (vue `loehne`), avec « gültig ab » (KonditionenGueltigAb). Ici : lecture.
   const regelnRoh = (sd.zuschlaege && sd.zuschlaege.regeln) || [], regeln = (entwurf && entwurf.regeln) || regelnRoh; const regelSchutz = useZuschlagMonatSchutz({ sd, setStammdaten, toast });   // 24.12 : une règle ne change pas un mois clos
-  const fixK = schalterAn(FIX_GROS1); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
+  const fixK = schalterAn(FIX_GROS1) || folgenVorGesteAn(); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
   // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
   // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
   // désactiver, supprimer ou réordonner ne déplace plus personne.
@@ -2343,7 +2343,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                           //  est PAYÉ — des euros, pas un affichage.
                           const vorher = absenzBezahlt(sd, { vertrag: v.id }, z.id)
                             ? "bezahlt" : "unbezahlt";
-                          if (fixK || folgenAn) { const an = e.target.checked; geprueftSchreiben(setAbsenzRegel(v.id, z.id, an), (f) => ((f.absenzRegeln || {})[v.id] || {})[z.id] === an, { toast, was: tt("Absenzen"), ok: () => journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name }, vorher, an ? "bezahlt" : "unbezahlt") }); return; }   // gros-1 n°7
+                          if (fixK) { const an = e.target.checked; geprueftSchreiben(setAbsenzRegel(v.id, z.id, an), (f) => ((f.absenzRegeln || {})[v.id] || {})[z.id] === an, { toast, was: tt("Absenzen"), ok: () => journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name }, vorher, an ? "bezahlt" : "unbezahlt") }); return; }   // gros-1 n°7
                           setAbsenzRegel(v.id, z.id, e.target.checked);
                           journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name },
                             vorher, e.target.checked ? "bezahlt" : "unbezahlt");
@@ -2352,7 +2352,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   <td className="no-print">{abweichend &&
                     <button className="linkbtn" onClick={() => {
                       // S164-5, même geste : la règle d'abord, le témoin ensuite.
-                      if (fixK || folgenAn) { geprueftSchreiben(absenzStandard(v.id), (f) => !(f.absenzRegeln || {})[v.id], { toast, was: tt("Standard"), ok: () => journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard") }); return; }   // gros-1 n°7
+                      if (fixK) { geprueftSchreiben(absenzStandard(v.id), (f) => !(f.absenzRegeln || {})[v.id], { toast, was: tt("Standard"), ok: () => journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard") }); return; }   // gros-1 n°7
                       absenzStandard(v.id);
                       journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard");
                     }}>{tt("Standard")}</button>}</td>
@@ -2500,7 +2500,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
                 <td data-lbl={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
-                  if (fixK || folgenAn) { const an = e.target.checked; geprueftSchreiben(setRegel(i, { aktiv: an }), (f) => !!regelVon(f, r, i).aktiv === an, { toast, was: tt("Aktiv"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" }, r.aktiv ? "an" : "aus", an ? "an" : "aus") }); return; }   // gros-1 n°7
+                  if (fixK) { const an = e.target.checked; geprueftSchreiben(setRegel(i, { aktiv: an }), (f) => !!regelVon(f, r, i).aktiv === an, { toast, was: tt("Aktiv"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" }, r.aktiv ? "an" : "aus", an ? "an" : "aus") }); return; }   // gros-1 n°7
                   journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" },
                     r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
                   setRegel(i, { aktiv: e.target.checked });
@@ -2558,7 +2558,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   aria-label={tt("gültig ab")}
                   title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
                   onChange={(e) => {
-                    if (fixK || folgenAn) { const w = e.target.value; const vorher = gueltigAbVon(r); geprueftSchreiben(setRegel(i, { gueltigAb: w }), (f) => (regelVon(f, r, i).gueltigAb || "") === (w || ""), { toast, was: tt("gültig ab"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" }, vorher, w) }); return; }   // gros-1 n°7
+                    if (fixK) { const w = e.target.value; const vorher = gueltigAbVon(r); geprueftSchreiben(setRegel(i, { gueltigAb: w }), (f) => (regelVon(f, r, i).gueltigAb || "") === (w || ""), { toast, was: tt("gültig ab"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" }, vorher, w) }); return; }   // gros-1 n°7
                     journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" },
                       gueltigAbVon(r), e.target.value);
                     setRegel(i, { gueltigAb: e.target.value });
@@ -2644,7 +2644,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {
-                  if (fixK || folgenAn) { const arr = pausen.filter((_, j) => j !== i); geprueftSchreiben(delPause(i), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—") }); return; }   // gros-1 n°7
+                  if (fixK) { const arr = pausen.filter((_, j) => j !== i); geprueftSchreiben(delPause(i), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—") }); return; }   // gros-1 n°7
                   journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—");
                   delPause(i);
                 }}>✕</button></td>
@@ -2652,7 +2652,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             ))}</tbody></table></div>
           {entwurf && entwurf.pausen && <RegelEntwurf regel={{ pausenregel: entwurf.pausen }} drole={drole} laeuft={entwurfLaeuft} onSpeichern={pausenSpeichern} onVerwerfen={() => setEntwurf((x) => (x && x.regeln ? { regeln: x.regeln } : null))} />}
           <button className="btn" onClick={() => {
-            if (fixK || folgenAn) { const arr = [...pausen, { h: 0, min: 0 }]; geprueftSchreiben(addPause(), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min") }); return; }   // gros-1 n°7
+            if (fixK) { const arr = [...pausen, { h: 0, min: 0 }]; geprueftSchreiben(addPause(), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min") }); return; }   // gros-1 n°7
             journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");
             addPause();
           }}>{tt("+ Stufe hinzufügen")}</button>
