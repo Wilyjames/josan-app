@@ -4,6 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -87,7 +88,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     // ce temps aucune autre porte ne doit s ouvrir sur la meme Rueckzahlung.
     nimm(r.id);
     try {
-      const q = await frage({
+      const q = await frage({ folgen: folgeFuer("kf_fehlt", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag }),
         titel: tt("Als fehlendes Geld festhalten?"),
         text: `${r.maName || r.maId} · ${euro(r.betrag)}`,
         details: tt("Der Betrag wird als offene Schuld auf dem Kraftstoff-Konto des Mitarbeiters geführt und beim nächsten Lohn abgezogen. Der Mitarbeiter wird benachrichtigt."),
@@ -160,7 +161,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
                   <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
-                <div className="kf-lt-akt no-print">
+                {darfRevidieren && <FolgenTor geste="haus" folge={folgeFuer("kf_zurueck", { a: { id: f.anfrage.id, maId: f.anfrage.maId, name: f.anfrage.name }, betrag: f.betrag })} />}<div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
                     onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}{!(f.teil && f.teil.weitere) && <AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} fahrten={f.teil ? f.teil.fahrten : null} />}
                 </div>
@@ -238,6 +239,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip grau">{r.grund || "—"}</span>
                   <span className="kf-chip grau">📅 {dateLabel(new Date(r.createdAt))}</span>
                 </div>
+                <FolgenTor geste="haus" folge={folgeFuer("kf_rueck", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag })} />
                 <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" data-anker="kraftstoff-rueckzahlung-erledigen" data-wert="zurueckgezahlt" data-id={r.id} disabled={!!busy}
                     onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
