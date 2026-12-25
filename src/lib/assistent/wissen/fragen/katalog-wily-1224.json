@@ -151,6 +151,7 @@
 {"id":"ma-f29","art":"frage","titel":"Meine PSA zur Schicht","saetze":["Welche PSA brauche ich?"],"felder":[],"profile":["mitarbeiter"],"quelle":"Mein Wochenplan und die PSA-Liste deiner Funktion"},
 {"id":"ma-f30","art":"frage","titel":"Änderungen an meinem Plan","saetze":["Hat sich mein Plan geändert?","Wurde meine Schicht abgesagt?"],"felder":["zeit"],"profile":["mitarbeiter"],"quelle":"Mein Wochenplan und meine Antworten"},
 {"id":"ma-f42","art":"frage","titel":"Meine Krankmeldungen","saetze":["Wie viele Tage war ich krank?"],"felder":["zeit"],"profile":["mitarbeiter"],"quelle":"Meine Anträge"},
+{"id":"ma-f43","art":"frage","titel":"Mein Feiertagszuschlag","saetze":["Wie viel Feiertagszuschlag bekomme ich?"],"felder":["zeit"],"profile":["mitarbeiter"],"quelle":"Meine Schichten an Feiertagen"},
 {"id":"ma-f90","art":"frage","titel":"Das führt die App nicht","saetze":["Bis wann muss ich den Krankenschein abgeben?","Wie viel Zuschlag bekomme ich in der Nacht?","Wird die Pause abgezogen?","Gibt es eine neue Nachricht vom Büro?","Wann kommt meine Jacke?"],"felder":["fahrzeug","person"],"profile":["mitarbeiter"],"quelle":"Felder der App"},
 {"id":"ma-f91","art":"frage","titel":"Daueraufträge","saetze":["Welche Daueraufträge laufen?"],"felder":[],"profile":["mitarbeiter"],"quelle":"Daueraufträge von Wily"},
 {"id":"ma-f92","art":"frage","titel":"Gedächtnis von Wily","saetze":["Was habe ich zuletzt gefragt?"],"felder":[],"profile":["mitarbeiter"],"quelle":"Verlauf, Favoriten und Erinnerungen von Wily"},
