@@ -14,12 +14,17 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 3. La carte est celle de Wily : mêmes portes, mêmes droits, le même « Ja ».
 4. Après le « Ja », ou après une réponse : « In den Chat schreiben? ». Le texte se change ; il part par l'envoi ordinaire de ce chat, sous le nom de la personne, après un deuxième « Ja ».
 
+## Dans l'app Mitarbeiter
+
+Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un toucher sur un message reçu montre le bouton : chat de la Disposition, chats de Baustelle et privés, groupes. La question s'ouvre dans « Frag Wily » ; « Zurück » ramène au chat d'où elle vient.
+« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, elle peut demander à Wily ; rien n'est proposé pour le chat. « Alle Mitarbeiter » et le Sakra-Kanal : pas de bouton.
+
 ## Ce qui ne part jamais tout seul
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
-Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter »), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
+Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter », un groupe créé à la main dont un membre n'est pas de la Disposition ; liste des membres pas encore lue : pareil), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
 Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres messages, un son, un sondage ou un rendez-vous : pas d'entrée.
 
 ## Essais
 
-`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs`.
+`src/__tests__/wily-chat-1225/` ; dans l’app construite : `scripts/wily-chat-1225/spielen.mjs` (bureau et téléphone), `scripts/wily-chat-1225/telefon.mjs` (app Mitarbeiter), `scripts/wily-chat-1225/gruppe.mjs` (groupes créés à la main, bureau et app).

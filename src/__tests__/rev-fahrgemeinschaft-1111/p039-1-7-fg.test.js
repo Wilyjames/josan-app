@@ -18,7 +18,7 @@ describe("P039-1 — pas de pastille 🗑 sur une question non destructrice", ()
     ["FgProbleme.jsx", ["Wie wurde es gelöst? (bleibt im Verlauf)", "Warum ist der Fall wieder offen? (Pflicht)"]],
   ])("%s", (f, titel) => {
     const src = lies(f);
-    for (const t of titel) expect(src).toContain(`frage({ gefahr: false, titel: tt("${t}")`);
+    for (const t of titel) expect(src.replace(/frage\(\{ folgen: folge, /g, "frage({ ")).toContain(`frage({ gefahr: false, titel: tt("${t}")`);
   });
   it("Fahrt wiederherstellen", () => {
     expect(lies("FahrgemeinschaftBereich.jsx")).toMatch(/frage\(\{ gefahr: false,\n\s+titel: tt\("Fahrt wiederherstellen — warum\?"\)/);

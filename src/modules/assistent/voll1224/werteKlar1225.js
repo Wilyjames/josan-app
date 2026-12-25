@@ -5,7 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
+import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const zwei = (n) => String(n).padStart(2, "0"), de = (iso) => iso.split("-").reverse().join("."), letzter = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
@@ -39,7 +39,7 @@ const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"
 const HAT_TAG = new RegExp(`(?:^|[^\\p{L}])(?:${WT.join("|")}|\\d{1,2}\\.\\d{1,2})(?!\\p{L})`, "iu"), DO_DA = new RegExp(`((?:${WT.join("|")})(?:\\s+\\p{L}+)?\\s*,?\\s+)do(?=\\s*,|\\s+(?!und|bis|fr|mi|frei|krank|früh|nacht|abend|uhr)\\p{L})`, "giu");
 /** « zwee Hunnis » sind 200 Euro, « neunzig Öcken » 90 Euro, « nen Fuffi » 50 Euro. */
 const GELD = /(^|[^\p{L}\d])(?:(\d{1,5}|\p{L}{3,20})\s+)?(hunnis?|hunnies|fuffis?|zwannis?|öcken|ocken|mücken|piepen|tacken|kröten|euronen|taler)(?!\p{L})/giu, GELD_WERT = { hunn: 100, fuff: 50, zwan: 20 };
-const geldKlar = (s) => s.replace(GELD, (m, v, n, w) => { const mal = GELD_WERT[klein(w).slice(0, 4)] || 1, art = /^(?:einen?|nen|ne|den|die|noch|um|von|mit)$/iu.test(n || ""), z = !n || art ? (mal > 1 ? 1 : null) : /^\d+$/u.test(n) ? Number(n) : zahlwort(n); return z == null ? m : `${v}${n && art && !/^(?:einen?|nen|ne)$/iu.test(n) ? `${n} ` : ""}${z * mal} Euro`; });
+const geldKlar = (s) => s.replace(GELD, (m, v, n, w) => { const mal = GELD_WERT[klein(w).slice(0, 4)] || 1, art = /^(?:einen?|nen|ne|den|die|noch|um|von|mit)$/iu.test(n || ""), z = !n || art ? (mal > 1 ? 1 : null) : /^\d+$/u.test(n) ? Number(n) : zahlwort(n); return z == null ? m : `${v}${n && art && !/^(?:einen?|nen|ne)$/iu.test(n) ? `${n} ` : ""}${euroGesagt(z * mal)}`; });
 /** « in der ersten Februarwoche », « die zweite Woche im März » : Montag bis Freitag, am Monatsanfang ab dem Ersten. */
 const WOCHE_NR = { erste: 1, ersten: 1, zweite: 2, zweiten: 2, dritte: 3, dritten: 3 }, ERSTE_WOCHE = /(^|\s)(?:(?:in\s+)?(?:der|die)\s+)?(?:(erste|zweite|dritte)n?\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)woche|(erste|zweite|dritte)n?\s+woche\s+(?:im|vom)\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))(?!\p{L})/giu;
 /** Vor dem Text einer Nachricht oder Notiz ; ein Zitat bleibt. */

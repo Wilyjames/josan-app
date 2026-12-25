@@ -39,7 +39,7 @@ export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], 
     return { ...eins(l, `${name}: Zu diesem Dienst gehört gerade kein anderes Konto.`), ...(l.length ? {} : { statt: GANZ }), titel: name };
   }
   if (z.art === "baustelle") return eins(L(faeden).filter((f) => f && klein(f.baustelle) === klein(z.name || z.id)).map((f) => ({ faden: "bs:" + f.id, name: [f.baustelle, f.zeitraumLabel].filter(Boolean).join(", ") })), `${titel}: Diese Woche ist hier niemand eingeteilt, darum gibt es keinen Chat.`);
-  const ursache = z.id.split(":")[0], dienste = z.dienste.length ? z.dienste : [...new Set([Object.hasOwn(URSACHEN, ursache) ? URSACHEN[ursache] : "", drole].filter(Boolean))];   // die Stadt nennt nur Ursache und Ding ; wer es führt, steht im Vertrag der Lösungen
+  const ursache = z.id.split(":")[0], dienste = [...new Set([Object.hasOwn(URSACHEN, ursache) ? URSACHEN[ursache] : "", ...z.dienste, drole].filter(Boolean))];   // wer es führt (Vertrag der Lösungen), in wessen Haus es liegt (die Stadt), und wer gerade fragt
   if (!z.id || !dienste.length) return { satz: "Zu diesem Problem fehlt der Dienst. Es wurde nichts angelegt.", titel };
   return { problem: { schluessel: z.id, name: titel, dienste }, titel };
 }
