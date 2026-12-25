@@ -7,7 +7,7 @@ const POST = vi.hoisted(() => ({ da: [] })); vi.mock("../../../../modules/notifi
 schalterLeserSetzen(() => KARTE);
 const { LOESUNGEN, ressourcenWissenSetzen } = await import("../u-ressourcen.js"), { TUEREN } = await import("../u-ressourcen-tueren.js"), { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen, tuerenSetzen, machbarLesen } = await import("../ausfuehren.js");
 const { FUHRPARK_KEY } = await import("../../../../modules/fuhrpark/repository.js"), { FAHRG_KEY, FAHRGN_KEY, FAHRG_PROBLEM_KEY } = await import("../../../../modules/fahrgemeinschaft/repository.js"), { STAMMDATEN_KEY } = await import("../../../lohnsaetze.js");
-const JETZT = new Date("2026-12-24T09:00:00Z"), DO = "2026-12-24", FR = "2026-12-25", SA = "2026-12-26", st = (k) => { const x = MEM[k]; return typeof x === "string" ? JSON.parse(x) : x; };
+const JETZT = new Date("2026-12-24T09:00:00Z"), DO = "2026-12-24", FR = "2026-12-25", st = (k) => { const x = MEM[k]; return typeof x === "string" ? JSON.parse(x) : x; };
 const F = () => st(FUHRPARK_KEY), fg = (id) => st(FAHRGN_KEY).fahrgemeinschaften.find((x) => x.id === id), pb = (id) => st(FAHRG_PROBLEM_KEY).probleme.find((x) => x.id === id), neu = () => F().zuordnungen.filter((z) => z.clientRequestId);
 const wer = (drole) => ({ drole, name: "Kim Büro", id: "k1", schreibRechte: null, jetzt: new Date() });
 const druck = async (loesung, dinge, drole, eingabe) => { const r = await ausfuehren({ ursache: "fahrzeug", loesung, dinge, eingabe, wer: wer(drole) }); return { ...r, weg: () => zuruecknehmen(r.zurueck, r.getan, wer(drole)) }; };
@@ -63,13 +63,21 @@ describe("Fahrzeug-Problem einer Fahrgemeinschaft", () => {
     const g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].mitfahrer = "abcdef".split("").map((x) => ({ maId: `x${x}`, name: `Gast ${x}` })); g.fahrgemeinschaften[1].plaetze = 8; MEM[FAHRGN_KEY] = g; const p = st(FAHRG_PROBLEM_KEY); p.probleme[1].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = p;
     const r = await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft"); expect(fg("g2")).toMatchObject({ fahrzeugId: "f6", plaetze: 8, status: "Problem" }); expect(r.hinweis).toContain("noch etwas anderes offen"); expect([pb("q1").status, pb("q2").status]).toEqual(["geklaert", "offen"]); await r.weg(); expect(fg("g2").fahrzeugId).toBe("f2");
   });
+  it("auch ohne gemeldetes Problem : die Fahrt selbst, und eine von Hand eingetragene, deren TÜV vorher endet", async () => {
+    MEM[FAHRG_KEY] = { fahrten: [{ id: "h1", datum: FR, baustelle: "Testdorf BÜ", fahrerId: "m2", fahrerName: "Piet Entwurf", fahrzeugId: "f3", plaetze: 4, mitfahrer: [{ maId: "m7", name: "Lia Muster" }] }] }; const h = () => st(FAHRG_KEY).fahrten[0], d = { id: "fahrt:h1", name: "Fahrt nach Testdorf BÜ · TT-C 3", grund: "TÜV endet am 24.12.2026, vor der Fahrt." };
+    expect((await knoepfe([d], "fahrgemeinschaft")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-fahrt-wahl", "aufgabe-fahrzeug"]); let r = await druck("fahrzeug-fahrt-wagen", [d], "fahrgemeinschaft"); expect(r.text).toBe("1 Fahrt hat ein anderes Fahrzeug, 10:00"); expect(["f1", "f6"]).toContain(h().fahrzeugId); expect(await r.weg()).toMatchObject({ ok: true }); expect(h()).toMatchObject({ fahrzeugId: "f3", plaetze: 4 });
+    r = await druck("fahrzeug-fahrt-wahl", ["fg:g1"], "fahrgemeinschaft", "f6"); expect(fg("g1")).toMatchObject({ fahrzeugId: "f6", status: "Bestätigt" }); await r.weg(); expect(fg("g1")).toMatchObject({ fahrzeugId: "f5", plaetze: 4, status: "Bestätigt" });
+  });
   it("« Fahrzeug fährt wieder » nur, wenn es das darf ; eine vergangene oder geänderte Fahrt bleibt stehen", async () => {
     expect((await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft")).text).toContain("TT-B 2 kann an diesem Tag nicht fahren"); const f = F(); f.fahrzeuge[1].status = "verfuegbar"; MEM[FUHRPARK_KEY] = f;
     const r = await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft"); expect([fg("g2").status, fg("g2").fahrzeugId, pb("q1").status]).toEqual(["Bestätigt", "f2", "geklaert"]);
     const g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].fahrzeugId = "f1"; MEM[FAHRGN_KEY] = g; expect(await r.weg()).toMatchObject({ ok: false, text: expect.stringContaining("inzwischen geändert") }); expect(fg("g2").fahrzeugId).toBe("f1");
-    const q = st(FAHRG_PROBLEM_KEY); q.probleme[0].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = q; g.fahrgemeinschaften[1].datum = "2026-12-22"; MEM[FAHRGN_KEY] = g; expect((await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft")).text).toBe("Diese Fahrt ist schon vorbei."); expect(SA > FR).toBe(true);
+    const q = st(FAHRG_PROBLEM_KEY); q.probleme[0].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = q; g.fahrgemeinschaften[1].datum = "2026-12-22"; MEM[FAHRGN_KEY] = g; expect((await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft")).text).toBe("Diese Fahrt ist schon vorbei.");
+    q.probleme[0].fgId = null; MEM[FAHRG_PROBLEM_KEY] = q; expect((await knoepfe([P], "fahrgemeinschaft")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-fahrt-geklaert", "aufgabe-fahrzeug"]); const z = await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft"); expect(pb("q1").status).toBe("geklaert"); await z.weg(); expect(pb("q1").status).toBe("offen");
   });
 });
+
+it("ein Fahrzeug in der Werkstatt ohne Fahrer : fahrbereit melden, kein Tausch", async () => { expect((await knoepfe([{ id: "fahrzeug:f2", grund: "Das Fahrzeug steht für Fahrten nicht bereit" }], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-bereit", "aufgabe-fahrzeug"]); });
 
 describe("Eine Person braucht ein Fahrzeug", () => {
   const W = (id, wer1) => ({ id: `anfrage:${id}`, name: `${wer1} braucht ein Fahrzeug` }), in1 = async (u, d, drole) => knoepfeFuer(u, [d], wer(drole), { geht: await machbarLesen({ ursache: u, dinge: [d], wer: wer(drole) }) }).knoepfe.map((x) => x.id);

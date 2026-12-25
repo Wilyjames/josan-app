@@ -83,43 +83,54 @@ export async function wunschSchritt(id, HAUS, wer, { fahrzeug = "", bis = "" } =
 export async function wunschJa({ id, antwort, ...a }, HAUS) { await periodeSetzen(a, HAUS); try { await (await HAUS.fuhr()).fahrzeugAnfrageErledigen({ id, antwort, entscheidung: "bewilligt", ...re(a) }); } catch (e) { await periodeWeg(a, HAUS); throw e; } return { ok: true }; }
 
 // ---------- Fahrzeug-Problem einer Fahrgemeinschaft ----------
-/** → { grund } oder { p, fg, q, F, alle } : das offene Problem, seine Fahrt, der Fuhrpark. */
-async function fahrt(id, HAUS, wer) {
-  const R = await FG(), [probleme, fgs] = await Promise.all([R.fgProblemRepository.liste(), R.fahrgemeinschaftenRepository.liste()]), p = L(probleme).find((x) => x.id === id);
+/** → { grund } oder { fg, q, alle, hand? } : die Fahrt, ihre offenen Probleme, der Fuhrpark. Ein Ding ist das gemeldete Problem (`problem:`), die Fahrgemeinschaft (`fg:`) oder eine von Hand eingetragene Fahrt (`fahrt:`). */
+async function fahrt({ art, id }, HAUS, wer) {
+  const R = await FG(); if (art === "fahrt") { const f = L(await R.fahrgemeinschaftRepository.liste()).find((x) => x.id === id && !x.deletedAt); if (!f) return { grund: "Diese Fahrt gibt es nicht mehr." }; const datum = txt(f.datum).slice(0, 10); return datum < berlinTag(wer.jetzt) ? { grund: "Diese Fahrt ist schon vorbei." } : { hand: true, alle: [], fg: { ...f, datum, fahrer: { maId: f.fahrerId, name: f.fahrerName } }, q: await HAUS.lesen("rsFuhrpark") }; }
+  if (art === "fg") { const [l, pr] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fgProblemRepository.liste()]), fg = L(l).find((x) => x.id === id); return !fg ? { grund: "Diese Fahrt gibt es nicht mehr." } : txt(fg.datum) < berlinTag(wer.jetzt) ? { grund: "Diese Fahrt ist schon vorbei." } : !LEBT.includes(fg.status) ? { grund: `Diese Fahrt steht auf „${fg.status}“.` } : { fg, alle: L(pr).filter((x) => x.fgId === fg.id && x.status === "offen"), q: await HAUS.lesen("rsFuhrpark") }; }
+  const [probleme, fgs] = await Promise.all([R.fgProblemRepository.liste(), R.fahrgemeinschaftenRepository.liste()]), p = L(probleme).find((x) => x.id === id);
   if (!p || p.typ !== "fahrzeug_problem") return { grund: "Dieses Fahrzeug-Problem gibt es nicht mehr." }; if (p.status !== "offen") return { grund: "Dieses Problem ist schon geklärt." }; const fg = L(fgs).find((x) => x.id === p.fgId); if (!fg) return { grund: "Zu diesem Problem steht keine Fahrt mehr." };
   if (txt(fg.datum) < berlinTag(wer.jetzt)) return { grund: "Diese Fahrt ist schon vorbei." }; if (!LEBT.includes(fg.status)) return { grund: `Diese Fahrt steht auf „${fg.status}“.` };
   return { p, fg, alle: L(probleme).filter((x) => x.fgId === fg.id && x.status === "offen"), q: await HAUS.lesen("rsFuhrpark") };
 }
 /** Wily : die Fahrten, deren Auto ausfällt ; jede einmal. */
-export async function offeneFahrten(HAUS, wer) { const R = await FG(), m = new Map(); for (const p of L(await R.fgProblemRepository.liste())) if (p.typ === "fahrzeug_problem" && p.status === "offen" && !m.has(p.fgId)) { const x = await fahrt(p.id, HAUS, wer); if (!x.grund) m.set(p.fgId, x); } return [...m.values()]; }
+export async function offeneFahrten(HAUS, wer) { const R = await FG(), m = new Map(); for (const p of L(await R.fgProblemRepository.liste())) if (p.typ === "fahrzeug_problem" && p.status === "offen" && !m.has(p.fgId)) { const x = await fahrt({ art: "problem", id: p.id }, HAUS, wer); if (!x.grund) m.set(p.fgId, x); } return [...m.values()]; }
 async function fahrtFrei(x) {
   const { sitzplaetze } = await import("../../../modules/fahrgemeinschaft/logic.js"), n = L(x.fg.mitfahrer).length, b = { von: x.fg.datum, bis: x.fg.datum, maId: txt(x.fg.fahrer && x.fg.fahrer.maId), plaetzeNoetig: Math.max(1, n) };
   return (await frei({ q: x.q, F: await fahrten(), b, ausser: [x.fg.fahrzeugId], fahrtId: x.fg.id })).filter((v) => sitzplaetze(L(x.q.fahrzeuge).find((f) => f.id === v.fahrzeugId)) >= n);
 }
 const bild = (fg) => [fg.fahrzeugId || "", fg.plaetze ?? "", fg.status].join("|"), wo = (fg) => `${fg.baustelle}, ${anzeigeTag(fg.datum)}`;
 /** Bleibt nur das Auto als Grund, dann ist die Fahrt danach wieder bestätigt. */
-const wiederGut = (x) => x.fg.status === "Problem" && !x.fg.fahrerFehlt && x.alle.every((p) => p.typ === "fahrzeug_problem");
+const wiederGut = (x) => !x.hand && x.fg.status === "Problem" && !x.fg.fahrerFehlt && x.alle.every((p) => p.typ === "fahrzeug_problem");
 const NOCH = (x) => (x.fg.status === "Problem" && !wiederGut(x) ? "An dieser Fahrt ist noch etwas anderes offen. Sie steht deshalb weiter auf „Problem“." : "");
-const schritt = (x, neu, wer) => ({ porte: "rsFahrtWagen", wer, hinweis: NOCH(x), args: { fgId: x.fg.id, bild: bild(x.fg), neu, alt: neu ? { fahrzeugId: x.fg.fahrzeugId || null, plaetze: x.fg.plaetze ?? null } : null, gut: wiederGut(x), probleme: x.alle.filter((p) => p.typ === "fahrzeug_problem").map((p) => p.id) } });
-export async function fahrtSchritt(id, HAUS, wer, selbst = "") {
-  const x = await fahrt(id, HAUS, wer); if (x.grund) return x.grund; const l = await fahrtFrei(x), v = selbst ? l.find((y) => y.fahrzeugId === selbst) : l[0]; if (!v) return selbst ? "Dieses Fahrzeug ist nicht mehr frei." : `Für ${wo(x.fg)} ist kein Fahrzeug mit ${L(x.fg.mitfahrer).length + 1} Plätzen frei.`;
+const schritt = (x, neu, wer) => ({ porte: "rsFahrtWagen", wer, hinweis: NOCH(x), args: { fgId: x.fg.id, hand: !!x.hand, bild: bild(x.fg), neu, alt: neu ? { fahrzeugId: x.fg.fahrzeugId || null, plaetze: x.fg.plaetze ?? null } : null, gut: wiederGut(x), probleme: x.alle.filter((p) => p.typ === "fahrzeug_problem").map((p) => p.id) } });
+export async function fahrtSchritt(t, HAUS, wer, selbst = "") {
+  const x = await fahrt(t, HAUS, wer); if (x.grund) return x.grund; const l = await fahrtFrei(x), v = selbst ? l.find((y) => y.fahrzeugId === selbst) : l[0]; if (!v) return selbst ? "Dieses Fahrzeug ist nicht mehr frei." : `Für ${wo(x.fg)} ist kein Fahrzeug mit ${L(x.fg.mitfahrer).length + 1} Plätzen frei.`;
   const { sitzplaetze } = await import("../../../modules/fahrgemeinschaft/logic.js"); return schritt(x, { fahrzeugId: v.fahrzeugId, plaetze: sitzplaetze(L(x.q.fahrzeuge).find((f) => f.id === v.fahrzeugId)) }, `${wo(x.fg)}: ${kz(v)}`);
 }
-export async function fahrtWahl(id, HAUS, wer) { const x = await fahrt(id, HAUS, wer); return x.grund ? [] : alsWahl(await fahrtFrei(x), x.q); }
+export async function fahrtWahl(t, HAUS, wer) { const x = await fahrt(t, HAUS, wer); return x.grund ? [] : alsWahl(await fahrtFrei(x), x.q); }
 /** Das alte Auto fährt wieder : nur wenn der Fuhrpark das auch so sieht. */
-export async function fahrtGeklaert(id, HAUS, wer) {
-  const x = await fahrt(id, HAUS, wer); if (x.grund) return x.grund; const { wagenDerFahrt } = await import("../../../modules/fahrgemeinschaft/wagenDerFahrt1223.js"), w = wagenDerFahrt({ bestand: x.q, fg: x.fg, datum: x.fg.datum });
+export async function fahrtGeklaert(t, HAUS, wer) {
+  const x = await fahrt(t, HAUS, wer);
+  if (x.grund) { const R = await FG(), p = L(await R.fgProblemRepository.liste()).find((y) => y.id === t.id), fg = p && L(await R.fahrgemeinschaftenRepository.liste()).find((y) => y.id === p.fgId); return p && p.typ === "fahrzeug_problem" && p.status === "offen" && (!fg || txt(fg.datum) < berlinTag(wer.jetzt) || !LEBT.includes(fg.status)) ? { porte: "rsProblemZu", args: { id: p.id } } : x.grund; }   // ohne Fahrt, oder die Fahrt ist vorbei : es gibt nur noch das Problem zu schließen
+  const { wagenDerFahrt } = await import("../../../modules/fahrgemeinschaft/wagenDerFahrt1223.js"), w = wagenDerFahrt({ bestand: x.q, fg: x.fg, datum: x.fg.datum });
   return w && (w.ungelesen || w.grund) ? `${txt(w.kennzeichen) || "Das Fahrzeug"} kann an diesem Tag nicht fahren: ${w.kurz || "nicht gelesen"}.` : schritt(x, null, wo(x.fg));
 }
-export async function fahrtSetzen({ fgId, bild: stand, neu, alt, gut, probleme, von }) {
+export async function problemZu({ id, von }) { await (await FG()).fgProblemRepository.geklaert(id, von, "Im Zwilling geklärt"); return { ok: true }; }
+export async function problemAuf({ id, von }) { await (await FG()).fgProblemRepository.wiederOeffnen(id, RUECK, von); return { ok: true }; }
+const fahrzeugeJetzt = async () => L((await (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht()).fahrzeuge);
+/** Die von Hand eingetragene Fahrt hat ihr eigenes Register ; ein Stand oder Problem gehört nicht dazu. */
+async function handSetzen(id, stand, neu, { von, ...a }) { const R = (await FG()).fahrgemeinschaftRepository, f = L(await R.liste()).find((x) => x.id === id); if (!f || bild(f) !== stand) throw new Error(ANDERS); const n = await R.aendern(id, { ...neu, ...re(a) }, von); return { ok: true, bild: bild(n && n.id ? n : L(await R.liste()).find((x) => x.id === id)) }; }
+export async function fahrtSetzen({ fgId, hand, bild: stand, neu, alt, gut, probleme, von, ...a }) {
+  if (hand) return handSetzen(fgId, stand, { ...neu, fahrzeuge: await fahrzeugeJetzt() }, { von, ...a });
   const R = await FG(), fg = L(await R.fahrgemeinschaftenRepository.liste()).find((x) => x.id === fgId); if (!fg || bild(fg) !== stand) throw new Error(ANDERS); let nach = fg;
   const warum = neu ? "Anderes Fahrzeug eingesetzt" : "Das Fahrzeug fährt wieder";
-  if (neu) nach = await R.fahrgemeinschaftenRepository.aendern(fgId, { ...neu, fahrzeuge: L((await (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht()).fahrzeuge) }, von);
+  if (neu) nach = await R.fahrgemeinschaftenRepository.aendern(fgId, { ...neu, fahrzeuge: await fahrzeugeJetzt() }, von);
   try { if (gut) nach = await R.fahrgemeinschaftenRepository.statusSetzen(fgId, "Bestätigt", von, warum); } catch (e) { if (neu) await R.fahrgemeinschaftenRepository.aendern(fgId, alt, von); throw e; }   // nie halb : entweder Auto und Stand, oder nichts
   for (const id of probleme) await R.fgProblemRepository.geklaert(id, von, warum);
   return { ok: true, bild: bild(nach) };
 }
-export async function fahrtZurueck({ fgId, alt, gut, probleme, ergebnis, von }) {
+export async function fahrtZurueck({ fgId, hand, alt, gut, probleme, ergebnis, von, ...a }) {
+  if (hand) return handSetzen(fgId, ergebnis && ergebnis.bild, alt, { von, ...a });
   const R = await FG(), fg = L(await R.fahrgemeinschaftenRepository.liste()).find((x) => x.id === fgId); if (!fg || bild(fg) !== (ergebnis && ergebnis.bild)) throw new Error(ANDERS);
   if (gut) await R.fahrgemeinschaftenRepository.statusSetzen(fgId, "Problem", von, RUECK); if (alt) await R.fahrgemeinschaftenRepository.aendern(fgId, alt, von); for (const id of probleme) await R.fgProblemRepository.wiederOeffnen(id, RUECK, von); return { ok: true };
 }
