@@ -210,3 +210,6 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 192. 25.12. Leistungsnachweise et Material au téléphone : un seul style de carte, noms entiers, boutons pleins à 44 px ; 390, 360, clair, sombre. 154f9c89d92
 193. 25.12. Kraftstoff et Wochenplan au téléphone : même style ; la barre rouge « incomplet » du plan reste ; 390, 360, clair, sombre. 3c80641805f
 194. 25.12. Anträge, Lohn, Personal et Finanzen au téléphone : même style de carte ; les 40 autres écrans du bureau vus à 360 ; Datencenter : les filtres ne se touchent plus ; Durchführung : bouton doré remis. 86177c4c4d8
+195. 25.12. Bande « Live » au téléphone : rayons de la maison, « Öffnen » en haut de sa ligne, détail en deux colonnes ; 390, 360, clair, sombre. bbbeef0b5bd
+196. 25.12. Wily au téléphone : la carte tient à l'écran avec « Ja » et « Nein » côte à côte, « Oder meinst du » reste au-dessus du champ, champ de correction sur une ligne. bbbeef0b5bd
+197. 25.12. « Falsch verstanden? » et sa carte au téléphone : deux onglets sur une ligne, bouton d'or, même carte que « Ja » (jugé sur 2fa16974fea). c448bf5bb90
