@@ -87,7 +87,7 @@ describe("① le jour de la Schicht au Prüfassistent est le jour de BERLIN", ()
     const res = berechneLohnMonat({ einsaetze, sd, konfig: { nurBestaetigt: true }, ist: IST, monat: "2026-10", statusMap: k, befund: befundKarte({ ist: IST }) });
     expect(res.abgelehntMitIst.map((x) => x.datum)).toEqual(["2026-10-12"]);
     const an = lohnAnomalien(lohnZeilenAus({ res, statusMap: k, sd }), null, "2026-10-31").filter((a) => a.typ === "abgelehnt_mit_istzeit");
-    expect(an.map((a) => a.text)).toEqual(["2026-10-12: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden"]);
+    expect(an.map((a) => a.text)).toEqual(["12.10.2026: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden"]);
   });
 });
 

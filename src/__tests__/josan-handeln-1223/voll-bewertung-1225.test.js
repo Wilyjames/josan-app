@@ -33,6 +33,10 @@ it("Schuldfrage : ohne Begründung kein Verschulden ; der Abzug kommt und geht m
   const { b, l } = await tu("Max Muster hat den Vorfall in Hanau verschuldet: Weste lag im Auto", "bw-schuld", E); expect(b.auftrag.schritte.length).toBeGreaterThan(0); expect((await stand()).bewertungEreignisse).toMatchObject([{ mitarbeiterId: "m1", quelle: "stellungnahme", delta: -5 }]);
   expect((await zurueck(l, E)).ok).toBe(true); expect((await stand()).bewertungEreignisse).toEqual([]); await tu("Max Muster trägt keine Schuld am Vorfall in Hanau", "bw-schuld", E); expect((await stand()).stellungnahmen[0].schuldfrage.m1.status).toBe("kein_verschulden"); await fehlt("Max Muster trägt keine Schuld am Vorfall in Hanau", "bw-schuld", "schon entschieden", E);
 });
+it("die Antwort aus dem Gespräch : steht im Vorfall ; haben alle geantwortet, ist er erledigt", async () => {
+  await tu("Erfasse einen Vorfall in Hanau: Helm fehlte, Max Muster", "bw-neu", E); await fehlt("Trag die Antwort von Max Muster zum Vorfall in Hanau ein", "bw-antwort", "Was hat", E);
+  await tu("Trag die Antwort von Max Muster zum Vorfall in Hanau ein: Helm lag im Auto", "bw-antwort", E); expect((await stand()).stellungnahmen[0]).toMatchObject({ status: "erledigt", antworten: { m1: { text: "Helm lag im Auto", erfasstVon: "Ella Leitung" } } });
+});
 it("Vorschlag und Punkt : angenommen nur mit Begründung ; ein Punkt kommt und geht", async () => {
   await no.faktVorschlagen({ mitarbeiterId: "m1", quelle: "puenktlichkeit", refId: "c1", notiz: "18 Minuten zu spät" }).catch(() => null); const v = (await stand()).notenVorschlaege || [];
   if (v.length) { await fehlt("Nimm den Notenvorschlag für Max Muster an", "bw-vorschlag", "Warum", E); await tu("Nimm den Notenvorschlag für Max Muster an: kam ohne Anruf", "bw-vorschlag", E); expect((await stand()).notenVorschlaege[0].status).toBe("angenommen"); }

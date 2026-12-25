@@ -413,7 +413,7 @@
     "dossier du Steuerberater"
    ],
    "code": [
-    "src/lib/export/brand.js:147",
+    "src/lib/export/brandText.js:145",
     "src/modules/abschluss/logic.js:460"
    ],
    "quand": "chaque soir au banc ; à l'écran aux jalons 30.11, 05.12, 09.12, 16.12 et après la clôture de décembre le 06.01.2027",
