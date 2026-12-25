@@ -7640,7 +7640,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     };
     rueckRepository.abwesenheitAbgleichen({week,istAbwesend,maId})
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
-        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,"err");})
+        toast(`${r.faelle.length===1?"1 Schicht steht":`${r.faelle.length} Schichten stehen`} wieder auf „noch unsicher“: Jemand ist abwesend. Die Einsatzleitung weiß Bescheid.`,"warn");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
   },[week&&week.tag,best.laedt,abs,verf,nurLesen,automatik]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
