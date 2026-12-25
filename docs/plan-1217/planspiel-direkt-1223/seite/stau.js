@@ -24,7 +24,7 @@ const STAU = (() => {
     nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.', 'wartet'],   // Chef, 23.12., 14:00: Ein alter oder fehlender Nachweis hält allein niemanden auf. Steht deswegen eine Schicht ohne Person da, zählt die Schicht für sich.
     fahrzeug: ['Versicherung, TÜV oder Werkstatt', 'fehlt bei einem Fahrzeug Versicherung, TÜV oder ein Eintrag', 'Das neue Datum eintragen oder ein anderes Fahrzeug nehmen.'],
     uebernahme: ['Übernahme nicht unterschrieben', 'ist die Übernahme eines Fahrzeugs nicht unterschrieben', 'Das Übernahme-Protokoll aufnehmen.'],
-    ablauf: ['Ablauf ist über der Frist', 'ist ein Ablauf über der Frist', 'Den Schritt erledigen und in der App abschließen.'],
+    ablauf: ['Aufgabe oder Ablauf ist offen', 'ist eine Aufgabe oder ein Ablauf offen', 'Den Schritt erledigen und in der App abschließen.'],
     antwort: ['Antwort fehlt, der Beginn war schon', 'fehlt die Antwort, und der Beginn war schon', 'Jetzt entscheiden: annehmen oder ablehnen.'],
     ja: ['Wartet auf ein Ja', 'fehlt ein Ja', 'Ansehen und entscheiden: Ja oder Nein.'],
     zusage: ['Zusage fehlt', 'fehlt eine Zusage', 'Bei der Person nachfragen.'],
@@ -70,6 +70,7 @@ const STAU = (() => {
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
     ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
+    ['ablauf', o => /^Aufgabe:/.test(o.n || '')],   // eine Aufgabe ist eine Aufgabe, was auch in ihrem Titel steht: vorher hieß jede „Leistungsnachweis fehlt“ (A1, 25.12.)
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
     ['abweichung', (o, t) => /^Abweichung( –|$)/.test(o.n || '') || /(^|¦ )Nichtkonformität/.test(t)],
     ['defizit', (o, t) => /Defizit (vermutet|bestätigt)/.test(t)],   // vor „rechnung“: Das Minus hat eigene Wege (FONCTIONS-1, 25.12.)
@@ -173,7 +174,7 @@ const STAU = (() => {
   /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
   const NACHU = { lohn: 'Schritt|Schritte', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', zahlung: 'Rechnung|Rechnungen', rechnung: 'Abrechnung|Abrechnungen' },
     NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
-  const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
+  const dingW = d => { const o = OBJ[d], q = von(d); return (/^Aufgabe:/.test(o.n || '') && 'Aufgabe|Aufgaben') || (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
   /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */
   function wovon(l) { const m = new Map(); l.forEach(d => { const w = dingW(d); m.set(w, (m.get(w) || 0) + 1); }); const t = [...m].sort((a, b) => b[1] - a[1]), w = (x, n) => x.split('|')[n === 1 ? 0 : 1]; return t.length === 1 ? { ein: w(t[0][0], t[0][1]), teile: '' } : { ein: '', teile: t.map(([x, n]) => `${tsd(n)} ${w(x, n)}`).join(', ') }; }
   /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
