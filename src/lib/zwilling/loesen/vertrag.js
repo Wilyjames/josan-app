@@ -38,6 +38,7 @@
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
 //  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], hinweis?, zurueck: { porte, args } | null, oeffnen?: { text, view, lohnSeg?, anker?, monat? } }
+//    neu     facultatif true : rien n'est (tout) écrit parce que le plan avait changé ; la porte a relu et recalculé, les boutons se refont avec la solution suivante (ZWILLING-SMART-4, 25.12)
 //    worte   facultatif { [ding.id]: mot } : quand la même porte fait des gestes différents ; sinon le mot du bouton (danach.js)
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //

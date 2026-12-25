@@ -25,6 +25,7 @@ const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
 export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen") } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
+  const GEZEIGT = new Map();   // ursache → les choses dont la page montre les boutons
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
     const nr = txt(d.nr), m = (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr, ...x }), nein = (text) => m("loesung-stand", { ok: false, getan: [], nicht: [], text, namen: [], zurueck: false });
@@ -37,6 +38,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
+      GEZEIGT.set(ursache, dinge);
       let geht = null; const zeigen = () => m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w, { geht }) }); zeigen();
       const [schon] = await Promise.all([erinnert(ursache, ids(dinge)), wissen({ ursache, dinge, wer: w }).then((neu) => { if (neu) zeigen(); }, () => {}), machbar({ ursache, dinge, wer: w }).then((g) => { if (g) { geht = g; zeigen(); } }, () => {})]);   // la page ferme la question à « loesung-schon » : il part en dernier
       return Object.keys(schon).length ? m("loesung-schon", { ursache, schon }) : undefined;
@@ -44,6 +46,8 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
+    // le plan avait changé, rien n'est écrit : les boutons refaits d'abord (« Ida einsetzen » au lieu de « Hanno einsetzen »), la phrase ensuite (vertrag.js : neu)
+    if (r.neu) { const g = GEZEIGT.get(ursache), da = new Set(ids(g || [])), alle = dinge.every((x) => da.has(x.id)) ? g : dinge, k = knoepfeFuer(ursache, alle, w); m("loesung-knoepfe", { ursache, ...k, zeilen: { ...Object.fromEntries(ids(alle).map((x) => [x, []])), ...k.zeilen } }); }
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
     m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
     if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
