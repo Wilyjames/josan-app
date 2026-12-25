@@ -81,7 +81,7 @@ const JOSANHIER = (() => {
   function malenF() {
     const a = Z.a, frage = `<p class="jofr">${rein(Z.frage)}</p>`;
     if (Z.stand === 'liest') return zeigF(`<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
-    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button data-do="josanDu:${i}">${ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
+    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button${k.haupt && i === (a.fragen || []).findIndex(q => q.haupt) ? ' class="joh"' : ''} data-do="josanDu:${i}">${k.haupt ? '' : ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
     zeigF(`<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${platzDa() ? '' : feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>In der App mit Wily weiterfragen</span>${ico('next')}</button></div></div>`);
     if (!platzDa()) $('fenster').scrollTop = 0;
   }
@@ -90,13 +90,26 @@ const JOSANHIER = (() => {
   function nimm(text, dazu, weiter) {
     PLATZ = NAECHST; NAECHST = null; if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
     const e = eigene(t); if (e) { zeig(e); return true; }
-    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu }, location.origin); return true;
+    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); const h = ort(); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu, ...(h ? { hier: h } : {}) }, location.origin); return true;
   }
+  /* Wo die Frage gestellt wurde (S2, josanStadt/vertrag.js): Haus und Raum, der offene Fall, oder die Fälle der Tafel. So weiß Wily, worum es geht, ohne dass es jemand dazuschreibt */
+  function ort() {
+    const o = {}, h = S.haus && HAUS[S.haus], r = h && S.raum != null && h.r[S.raum]; if (h) { o.haus = S.haus; o.name = String(h.n); if (r && r[0]) o.raum = String(r[0]); }
+    const D = typeof DOSSIER !== 'undefined' && DOSSIER.jetzt(); if (D) { o.dossier = D; const t = [...new Set((D.dinge || []).filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag))]; if (t.length === 1) o.tag = t[0]; }
+    else if (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.da()) { const f = SMARTTAFEL.faelle().slice(0, 3); if (f.length) o.faelle = f; }
+    return Object.keys(o).length ? o : null;
+  }
+  /* Drei Fragen, die hier gerade passen: die App schlägt sie vor (josan-hier-fragen). Antwortet sie nicht, gelten die der Seite */
+  let FRA = { k: '', l: [] }, FRAK = '', fuhr = 0; const wo = () => JSON.stringify(ort());
+  const vorschlaege = () => (FRA.l.length && FRA.k === wo() ? FRA.l : null);
+  const fragLesen = () => { clearTimeout(fuhr); fuhr = setTimeout(() => { if (!da() || !window.FERTIG) return; const k = wo(); if (k === FRAK) return; FRAK = k; const h = ort(); parent.postMessage({ art: 'josan-hier-fragen-lesen', ...(h ? { hier: h } : {}) }, location.origin); }, 400); };
+  addEventListener('message', e => { const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-fragen' || !Array.isArray(d.fragen)) return; FRA = { k: FRAK, l: d.fragen.map(q => (typeof q === 'string' ? { text: q, frage: q } : q && q.text ? { text: String(q.text), frage: String(q.frage || q.text) } : null)).filter(Boolean).slice(0, 3) }; dispatchEvent(new Event('josan-fragen')); });
   const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
   addEventListener('message', e => {
     const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== STAND || d.nr !== NR || !Z) return;
     if (!auf()) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
-    clearTimeout(uhr); if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
+    clearTimeout(uhr); const steht = Z.stand === 'da' && !(Z.a && Z.a.wartet); if (steht && !(d.stand === 'antwort' && d.antwort && d.antwort.titel)) return;   /* Eine Antwort darf in mehreren Schritten kommen (S2: vorgeschlagen, eingetragen, zurückgenommen) ; was schon dasteht, nimmt keine leere Meldung weg */
+    if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
     if (d.stand === 'antwort' && d.antwort && d.antwort.titel) zeig(d.antwort); else ab(d.nr);
   });
   /* Die Frage, auf deren Antwort jemand gerade wartet (nur solange das Fenster offen ist), und dieselbe Frage nach dem Tausch */
@@ -107,5 +120,5 @@ const JOSANHIER = (() => {
   ACT.josanDu = n => { if (platzDa()) NAECHST = PLATZ; const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
   /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
-  return { hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
+  return { hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, fragLesen, vorschlaege, get stand() { return Z; } };
 })();
