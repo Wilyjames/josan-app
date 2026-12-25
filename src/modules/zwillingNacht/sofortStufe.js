@@ -7,9 +7,12 @@
 //  Lot 6c (COORD, 20:15) : le délai suit le début de la Schicht (24 h, sinon fini 2 h avant, 1 h au moins). Trop court : aucun ordre (`eilt`), la
 //  carte « Übernehmen » reste et l'Einsatzleitung reçoit UNE cloche par Schicht (ersatzEiltMelden, id fixe : la rappeler ne sonne pas deux fois).
 //  Niveau effectif = le niveau réglé, rabattu par ce que le geste permet : le même compte que stufeHandeln et que le serveur.
+//  25.12.2026, ORDRE DU CHEF (13:18) : « Tout ce qui touche la planification […] jamais automatiquement. » Clé planung:nur_einsatzleitung_1225 allumée : aucun ordre n'est posé d'ici,
+//  aucune annonce, aucun délai. Ce qui presse se montre toujours (niveau 3 suffit) et attend l'Einsatzleitung.
 // ============================================================
 import { ERSATZ_GESTE_ID, ERSATZ_STUFE_SCHALTER } from "../../lib/vernetzung/wirkung/planErsatz1224.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { darfEinsetzen } from "./eiltTun.js"; import { planungNurAn } from "../../lib/zwilling/planungNur1225.js";
 import { einspruchStundenFuer, schichtBeginn, schichtWoUndWann, wannWort } from "./frist.js"; import { schonAn } from "./schalter.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v).trim());
@@ -44,6 +47,7 @@ export async function ersatzAnkuendigen(plan, { an = ersatzStufeAn, teile = teil
     const g = T.gesteVon(ERSATZ_GESTE_ID);
     if (!g || !g.ausfuehren || !g.rueckgaengig) return nichts("ohne_ausfuehrer");
     const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()), stufe = Math.max(0, Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g), 4));
+    if (planungNurAn()) { const eilt = stufe < 3 ? [] : l.filter((x) => einspruchStundenFuer(x.ctx.beginn, jetzt) == null); return { ...nichts("vorschlag", stufe), eilt }; }
     if (stufe < 4) return nichts("stufe", stufe);
     const angekuendigt = [], knapp = l.filter((x) => einspruchStundenFuer(x.ctx.beginn, jetzt) == null);
     // trop tard pour un nouvel ordre ; un ordre déjà annoncé (à temps) court toujours
@@ -59,13 +63,13 @@ export async function ersatzAnkuendigen(plan, { an = ersatzStufeAn, teile = teil
   } catch (e) { console.warn("[nacht-probe] Stufe nicht gelesen", e); return nichts("fehler"); }
 }
 
-/** La Lage : ce qui eilt parmi les pannes déjà là, seulement si le niveau réglé est 4. Chaque ligne avec la personne et la phrase. */
+/** La Lage : ce qui eilt parmi les pannes déjà là, seulement si le niveau réglé est 4 (planification en proposition : 3). Chaque ligne avec la personne et la phrase. */
 export async function eiltLesen(schon, { jetzt = Date.now(), teile = teileEcht } = {}) {
   const E = await import("./eilt.js"), roh = E.eiltAus(schon, { jetzt }); if (!roh.length) return [];
   const T = await teile(); await T.laden(); const g = T.gesteVon(ERSATZ_GESTE_ID); if (!g || !g.ausfuehren) return [];
-  const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()); if (Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g)) < 4) return [];
-  const o = await T.offene(), { namenAus } = await import("../einsatzsteuerung/besterPlan/sicht.js"), name = namenAus(schon.stand);
-  return E.eiltAus(schon, { jetzt, offen: L(o).map((a) => a && a.schluessel) }).map((x) => ({ ...x, wer: name(x.panne.id) || "Eine Person", satz: eiltSatz(x.eilt, jetzt), ersatz: ersatzZeilen(x.eilt, schon.stand && schon.stand.weeks, name), ersatzName: einName(x.eilt, name), andere: L(x.andere).map((o) => ({ eilt: o.eilt, ersatzName: einName(o.eilt, name), ersatz: ersatzZeilen(o.eilt, schon.stand && schon.stand.weeks, name) })).filter((o) => o.ersatzName) }));
+  const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()); if (Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g)) < (planungNurAn() ? 3 : 4)) return [];
+  const o = planungNurAn() ? [] : await T.offene(), { namenAus } = await import("../einsatzsteuerung/besterPlan/sicht.js"), name = namenAus(schon.stand);
+  return E.eiltAus(schon, { jetzt, offen: L(o).map((a) => a && a.schluessel) }).map((x) => ({ ...x, wer: name(x.panne.id) || "Eine Person", satz: eiltSatz(x.eilt, jetzt, { nurLesen: !darfEinsetzen() }), ersatz: ersatzZeilen(x.eilt, schon.stand && schon.stand.weeks, name), ersatzName: einName(x.eilt, name), andere: L(x.andere).map((o) => ({ eilt: o.eilt, ersatzName: einName(o.eilt, name), ersatz: ersatzZeilen(o.eilt, schon.stand && schon.stand.weeks, name) })).filter((o) => o.ersatzName) }));
 }
 /** Le remplaçant, s'il n'y en a qu'un : le bouton le nomme. */
 export const einName = (eilt, name) => { const n = [...new Set(L(eilt).map((x) => txt(name(x.ctx.ersatzMaId))))]; return n.length === 1 ? n[0] : ""; };
@@ -91,10 +95,11 @@ export function ankuendigungSatz(angekuendigt, jetzt = Date.now()) {
   return `Angekündigt: Wily setzt ${n === 1 ? "den Ersatz" : `die ${n} Ersatzleute`} ${wann} ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.`;
 }
 /** La phrase quand il est trop tard pour agir seul. `eilt` : la liste de ersatzAnkuendigen. */
-export function eiltSatz(eilt, jetzt = Date.now()) {
+export function eiltSatz(eilt, jetzt = Date.now(), { nurLesen = false } = {}) {
   const l = L(eilt); if (!l.length) return "";
   const b = l.map((x) => x.ctx).filter((c) => Number.isFinite(c.beginn)).sort((x, y) => x.beginn - y.beginn)[0];
   const wann = !b ? "" : b.beginn <= jetzt && b.mitUhr ? `Die Schicht hat ${wannWort(b.beginn, jetzt)} begonnen. ` : `Die Schicht beginnt ${wannWort(b.beginn, jetzt, { mitUhr: b.mitUhr })}. `;
+  if (planungNurAn()) return nurLesen ? wann.trim() : `${wann}Bitte jetzt entscheiden.`;
   return `${wann}Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.`;
 }
 /** Une cloche par Schicht à l'Einsatzleitung, sans nom. Même id : la même Schicht ne sonne pas deux fois. → les cloches envoyées. */

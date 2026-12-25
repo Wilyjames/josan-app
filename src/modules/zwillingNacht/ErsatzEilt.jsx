@@ -7,7 +7,7 @@ import { useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { eiltStand, eiltAbonnieren, eiltGetan, eiltGetanAbonnieren, eiltGetanMelden } from "./eilt.js";
-import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
+import { darfEinsetzen, eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js"; import { ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js";
 
 const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 0;padding:12px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .zee>svg{flex:none;color:var(--zn-rot)}
@@ -22,7 +22,7 @@ const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;ma
 @media (max-width:620px){.zee{padding:12px 14px}.zee .zee-tun{flex:1 1 100%}.zee .zee-oder{margin-left:0}.zee button{flex:1 1 100%;min-height:44px;justify-content:center;white-space:normal}.zee .zee-oder>span{flex:1 1 100%}.zee .zee-oder button{flex:1 1 auto;padding:0 12px}}`;
 
 /** `lauf` : { [key]: { stand: "laeuft" | "getan" | "zurueck", x, erg, fehler } } — ce que la personne vient de faire sur cette carte. */
-export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, onSenden = null, lauf = {}, runde = 0 }) {
+export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, onSenden = null, lauf = {}, runde = 0, nurLesen = false }) {
   const alle = Object.values(lauf), fertig = alle.filter((l) => l.stand === "getan"), weg = new Set(fertig.map((l) => l.x.key)), da = new Set(liste.map((x) => x.key));
   const offen = [...liste.filter((x) => !weg.has(x.key)), ...alle.filter((l) => l.stand === "zurueck" && (l.runde || 0) === runde && !da.has(l.x.key)).map((l) => l.x)];   // repris : la Schicht est de nouveau ouverte, la carte revient tout de suite ; un geste fait ailleurs depuis (la feuille) : seule la liste relue compte
   if (!offen.length && !fertig.length) return null;
@@ -38,7 +38,7 @@ export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, 
     </section>))}{offen.map((x) => { const l = lauf[x.key] || {}, laeuft = l.stand === "laeuft"; return (
     <section key={x.key} className="zee no-print" data-anker="lage.ersatz-eilt" aria-label={tt("Ersatz jetzt entscheiden")}>
       <LinienIcon name="schild" size={20} />
-      <p role="status"><b>{tt("Ersatz jetzt entscheiden")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}{tt(x.satz)}{l.stand === "zurueck" ? <span className="zee-wer">{tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</span> : null}{l.fehler ? <span className="zee-fehl" role="alert">{tt(l.fehler)}</span> : null}</p>
+      <p role="status"><b>{tt("Ersatz jetzt entscheiden")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}{tt(x.satz)}{l.stand === "zurueck" ? <span className="zee-wer">{tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</span> : null}{nurLesen ? <span className="zee-wer" data-entscheidet="">{tt(ENTSCHEIDET)}</span> : null}{l.fehler ? <span className="zee-fehl" role="alert">{tt(l.fehler)}</span> : null}</p>
       <div className="zee-tun">
         {onTun && (x.ersatz || []).length ? <button type="button" className="btn-prim" data-geste="ersatz-eilt-einsetzen" disabled={laeuft} onClick={() => onTun(x)}>{laeuft ? tt("Wird eingesetzt") : `${x.ersatzName || tt("Ersatz")} ${tt("einsetzen")}`}</button> : null}
         <button type="button" className={onTun && (x.ersatz || []).length ? "btn-ghost" : "btn-prim"} data-geste="ersatz-eilt-uebernehmen" onClick={() => onPlan(x.panne)}>{tt("Ersatzplan ansehen")}</button>
@@ -55,8 +55,8 @@ export default function ErsatzEilt() {
     setze(x, { stand: "laeuft", fehler: "", statt }); const r = await eiltEinsetzen({ ...x, ...statt });
     setze(x, { stand: r.erg.length ? "getan" : "", erg: r.erg, fehler: r.fehler }); if (r.erg.length) eiltGetanMelden();
   };
-  const runde = useSyncExternalStore(eiltGetanAbonnieren, eiltGetan, eiltGetan);
+  const darf = darfEinsetzen(), runde = useSyncExternalStore(eiltGetanAbonnieren, eiltGetan, eiltGetan);
   const zurueck = async ({ key }) => { const { x, erg } = lauf[key], r = await eiltZuruecknehmen(erg); eiltGetanMelden(); setze(x, r.rest.length ? { erg: r.rest, fehler: r.fehler } : { stand: "zurueck", erg: [], fehler: "", statt: null, runde: eiltGetan() }); };
   const senden = () => { import("../planspielFassung/direkt/gesten/anschluss.js").then((m) => m.gesteOeffnen({ pfad: "/plan" }, window, () => null)).catch((e) => console.warn("[ersatz] Wochenplan nicht geöffnet", e)); };
-  return <ErsatzEiltBild liste={liste} onPlan={auf} onTun={tun} onZurueck={zurueck} onSenden={senden} lauf={lauf} runde={runde} />;
+  return <ErsatzEiltBild liste={liste} onPlan={auf} nurLesen={!darf} onTun={darf ? tun : null} onZurueck={zurueck} onSenden={senden} lauf={lauf} runde={runde} />;
 }
