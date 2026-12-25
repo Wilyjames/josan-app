@@ -33,7 +33,7 @@ import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbs
 import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.js";
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
 import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
-import { dispoGruppeRepository, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
+import { dispoGruppeRepository, gruppeInhalt, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
 import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag as berlinTagKurz, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
@@ -55,6 +55,7 @@ import { useAnschlaege } from "../../anschlaege/hooks.js";
 import { AnforderungenPanel, MitteilungenPanel, PostfachPanel, AntraegePanel, AufgabenPanel, EinstellungenPanel, ProfilPanel, ArchivZeile } from "./KommRubriken.jsx"; import MarkierenEintrag from "./MarkierenEintrag.jsx"; import BlasenMenue from "./BlasenMenue.jsx"; import { langDruck } from "./langDruck.js";
 import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus, antraegeSichtbar, ANTR_SCHALTER, antraegeNurEigene, antraegeEigene } from "./kommRubriken.js"; import { ALLE_SEHEN_SCHALTER, antraegeHeuteSichtbar, antraegeFuerAlle, postAbteilungEigene, postNurAnsichtGrund } from "./alleSehen.js"; import { schalterAn as karteAn } from "../../../lib/schalterKarte.js";   /* 17.11 komm:alle_sehen (AUS) — lue par le lecteur pur : la même carte que backendFlag y pose */
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
+import { ortVon, anhangSenden, anhangFehlerText, useTeamAnhaenge, ohneDateiname, textFuerDatei } from "../../chat/teamAnhang1225.js"; import TeamAnhang from "../../chat/components/TeamAnhang.jsx";   // 25.12 HOTFIX : photo et document dans un groupe
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js"; import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";   // Termin du Zielgespräch (k97p R5, clé tagesbericht:zielgespraech_termin ; AUS : rien lu)
 import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
@@ -281,7 +282,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
           ? <button type="button" className="sender km-sender-link" style={{ "--nc": m.nc }} onClick={profilZu} title={tt("Profil öffnen")} data-anker="team.sender.profil">{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</button>
           : <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>)}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
-        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat" data-weg={m.roh.zitat.weg ? "ja" : undefined}><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.weg ? tt(m.roh.zitat.text) : m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
+        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat" data-weg={m.roh.zitat.weg ? "ja" : undefined}><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.weg ? tt(m.roh.zitat.text) : m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.anhang && !m.zurueckgezogen && <TeamAnhang ort={m.anhang.ort} id={m.id} a={m.anhang} toast={toast} />}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
         {m.verweis && !m.text && <VerweisKnopf v={m.verweis} quellen={quellen} />}
         {ty === "task" && !mein
@@ -754,9 +755,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     return () => { weg = true; };
   }, [bearbSchluessel, bearbZahl, bearbNeu]);   // eslint-disable-line react-hooks/exhaustive-deps -- bearbQuelle et gId sont dans la clé
   const bK = bearbKarte.quelle === bearbSchluessel ? bearbKarte.karte : {};
+  const anhOrt = ortVon({ team: cur === FIX.team, alle: cur === FIX.alle, gruppe: gId || "" });
+  const anhKarte = useTeamAnhaenge(anhOrt, bearbZahl);
   const ansichtE = eintraege.map((e) => {
     if (e.tag) return e;
-    const m0 = e.m._d || e.m, lt = bearbQuelle ? nachrichtBearbeiten.lokalerText(bearbQuelle, m0.id) : null;
+    const mA = e.m._d || e.m, anh = anhOrt && mA.id ? anhKarte[mA.id] : null, m0 = anh ? { ...mA, anhang: { ...anh, ort: anhOrt }, text: ohneDateiname(mA.text, anh) } : mA, lt = bearbQuelle ? nachrichtBearbeiten.lokalerText(bearbQuelle, m0.id) : null;
     const m = { ...m0, ...(lt != null ? { text: lt } : {}), bearbeitet: !!(m0.id && bK[m0.id]),
       bearbeitbar: !!bearbQuelle && bearbeitbar(lt != null && m0.roh ? { ...m0.roh, text: lt } : m0.roh, { mein: !!e.mein, jetzt }) };
     return { ...e, m: lt != null && m.roh ? { ...m, roh: { ...m.roh, text: lt } } : m };
@@ -828,6 +831,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   const gruppeId = useRef({ id: null, schluessel: null });
   const alleId = useRef({ id: null, schluessel: null }); const gSendeId = useRef({ id: null, schluessel: null }); const dmSendeId = useRef({ id: null, schluessel: null });   // audit2 F1 : un envoi rejoué après une réponse perdue garde SON id (groupe team, fil 1:1), comme Ganzes Team et Alle
+  const dateiZeichen = (f) => [f.name, f.size, f.lastModified];
+  const anhangMit = (ort, id, inhalt, f, alsText) => anhangSenden(ort, id, inhalt, f, alsText).catch((e) => { const w = anhangFehlerText(e); if (w) throw new Error(w); throw e; });
   const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null, zeit = "", fuerMich = false }) => {
     const art = TY[typ].art;
     if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
@@ -837,21 +842,29 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (cur === FIX.team) {
       const eingabe = { text: art === "empfehlung" ? rest.join("\n").trim() : text, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat: zitat || null, dringend: !!dringend };
       return mit(async () => {
-        await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
+        if (datei) { const mitText = { ...eingabe, text: eingabe.text || (art === "empfehlung" ? "" : textFuerDatei(datei)) }, id = stabileId(gruppeId.current, [eingabe, dateiZeichen(datei)], neueId); await anhangMit("dispo", id, gruppeInhalt(mitText), datei, () => dispoGruppeRepository.senden(meinIch, id, mitText)); }
+        else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
         gruppeId.current.id = null; gruppeAnkuendigen(); await gruppeLaden();
       }, "Nicht gesendet");
     }
     if (cur === FIX.alle) {
-      const t = alleKanalText(text);
+      const t = alleKanalText(text || (datei ? textFuerDatei(datei) : ""));
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
-      const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
+      const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
       const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
+      if (datei) return mit(async () => { await anhangMit("alle", aId, { ...alleInhalt(t, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, datei, () => alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId })); if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); }, "Die Nachricht konnte nicht gesendet werden.");
       return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
     }
     if (gId) {
-      const t = gruppenText(text);
+      const t = gruppenText(text || (datei ? textFuerDatei(datei) : ""));
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
+      if (datei) return mit(async () => {
+        const g0 = gOffen && gOffen.id === gId ? gOffen : null, id = stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend, dateiZeichen(datei)], neueGruppenNachrichtId);
+        const b = !!best && darfBestaetigungVerlangen(g0), z = zitat && zitat.id ? zitat.id : null, d = gruppeDringendOk(g0) && !!dringend;
+        await anhangMit("gruppe:" + gId, id, { text: t, ...(z ? { zitat: z } : {}), ...(b ? { bestaetigung: true } : {}), ...(d ? { dringend: true } : {}) }, datei, () => gruppenServer.senden(gId, id, t, b, z, d));
+        gSendeId.current.id = null; await gOeffnen(gId); await gLaden();
+      }, "Nicht gesendet");
       return mit(async () => { await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null, gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) && !!dringend); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;

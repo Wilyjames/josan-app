@@ -1,0 +1,82 @@
+# Drei neue Aufträge (geldMehr1225.js) und die Sätze, die Z0 in Durchgang 1 falsch bekam, mit ihren Nachbarn.
+== kosten_laufend | chefin | Trag
+trag mal ne miete ein fürs büro zwölfhundert im monat ab januar
+Büromiete 250 Euro im Monat
+wir zahlen ab februar 80 euro im monat für software
+leasing drucker 45 euro monatlich eintragen
+Trag eine Versicherung ein, 1.200 Euro im Jahr
+trag die reinigung ein, 90 euro pro monat
+de Büromiete is 300 Euro im Monat, trag des ein
+Internet kostet 40 Euro im Monat, bitte eintragen
+Steuerberater 200 Euro pro Monat ab März 2027
+mach mir a monatliche pauschale fürs büro, 250 euro
+neue lagermiete 400 Euro monatlich
+leg die Büromiete an, 500 Euro jeden Monat
+Telefon 60 Euro monatlich
+wir ham jetzt ein abo für 20 euro im monat
+strom fürs büro 110 euro im monat eintragen
+Versicherung 300 Euro im Quartal
+büromite 250 euro im monat
+Buchhaltung 150 Euro im Monat ab 01.02.2027
+trag de Lagermiete ein, 350 euro jeden monat
+Büromiete im Monat eintragen
+== kosten_laufend_weg | chefin | Entfern
+Entfern die Pauschale Büromiete
+die büromiete gibts nicht mehr
+lösch die monatlichen Kosten Software
+Das Leasing Drucker ist gekündigt, nimm es raus
+Büromiete ist gekündigt
+streich die laufenden Kosten Internet
+Abo gekündigt, bitte raus
+die Lagermiete fällt ab jetzt weg
+nimm die Büromiete raus, wir zahlen das nicht mehr
+lösch das software abo, haben wir gekündigt
+Leasing läuft aus, bitte entfernen
+Entfern die Büromiete: falsch eingetragen
+mach die Büromiete weg
+die monatlichen Kosten Reinigung bitte löschen
+Lagermiete doppelt eingetragen, eine weg
+büromiete raus
+de Lagermiete is kündigt, weg damit
+Laufende Kosten Versicherung löschen
+entferne die Pauschale
+Das Abo brauchen wir nicht mehr, lösch es
+== stat_export | statistiker | Statistik
+Den Jahresbericht 2026 bitte als PDF exportieren.
+Exportiere die Statistik von Dezember als Excel
+statistik als pdf
+mach mir die rentabilität als excel
+gib mir die zahlen von november als pdf
+ich brauch die auswertung in excel
+Statistik November runterladen
+druck mir die statistik für dezember
+Erstell den DATEV Buchungsstapel für November
+mach die datev datei für den steuerberater
+statistik als csv bitte
+schick mir die statistik für letzten monat als pdf
+kannst du mir die Statistik als Excel geben
+Rentabilität KW 50 als Excel
+hol ma d Statistik als PDF
+de auswertung vom oktober als exel datei
+die Zahlen für 2025 als PDF
+Statistik ausdrucken
+Export Statistik letztes Jahr
+buchungsstapel vom november exportieren
+== kosten_neu | verwaltung | Trag
+hab hier 89,90 bar bezahlt für druckerpapier und toner, heute, kasse
+12,50 Euro bar ausgegeben für Kaffee
+Barausgabe 30 Euro für Briefmarken
+hab 45 euro ausgelegt für schrauben
+== nt_schritt | chefin | N-002
+N-002 bitte zur prüfung geben || Gib den Nachtrag N-002 zur Prüfung
+nachtrag n-002 in die prüfung || zur Prüfung
+gib nachtrag n-002 zur prüfung || zur Prüfung
+nachtrag n-002 nochmal prüfen || zur Prüfung
+== lnmail_adresse | chefin | ln@probe.example;Kunde Eins
+bei kunde eins kommt noch die mail ln@probe.example dazu || dazu
+die ln von kunde eins ab jetzt auch an ln@probe.example || dazu
+trag ln@probe.example zusätzlich bei kunde eins ein || dazu
+füg bei kunde eins die adresse ln@probe.example hinzu || dazu
+ln@probe.example bei kunde eins rausnehmen || Entfern
+nimm ln@probe.example bei kunde eins raus || Entfern
+lösch die mail ln@probe.example bei kunde eins || Entfern
