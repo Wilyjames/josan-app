@@ -37,7 +37,8 @@ export function verteilen(personen, haeuser) {
  */
 export async function mitBetten(a, stand, { drole = "", schreibRechte = null, quellen = hausQuellen, darf = hausDarf, ruf = null } = {}) {
   if (!a || !a.ok) return a;
-  const mitOffen = (...s) => ({ ...a, offen: [...s.filter(Boolean), ...a.offen] });
+  const bericht = (stand, ...s) => ({ ...a.nachJa, unterkunft: { stand, text: s.filter(Boolean).join(" ") } });   // la ligne « Unterkunft » de « Was passiert nach dem Ja? » (nachJa.js)
+  const mitOffen = (...s) => ({ ...a, nachJa: s.some(Boolean) ? bericht("offen", ...s) : bericht("nichts", "Niemand braucht ein Bett"), offen: [...s.filter(Boolean), ...a.offen] });
   let q = null; try { q = await quellen(); } catch { q = null; }
   if (!q || !Array.isArray(q.unterkuenfte)) return mitOffen("Die Unterkünfte sind nicht gelesen: kein Bett wird reserviert.");
   const [{ ukBedarf, haeuserInDerNaehe }, { kastenAus }, { wocheEntpacken }, { bild }, L2, { kwVon }] = await Promise.all([import("../unterkunft/ukBedarf.js"), import("./uebernehmenTuer.js"), import("../v2/ziel/lesen/wocheEntpacken.js"),
@@ -57,13 +58,15 @@ export async function mitBetten(a, stand, { drole = "", schreibRechte = null, qu
   const betten = aus.map(({ haus, leute, zeit }, i) => ({ unterkunftId: haus.id, haus: haus.name, leute, zeit, bett: "", ruf: `${marke}-${i}`, still: true, bild: bild(q.unterkuenfte, haus.id, leute, zeit, L2), profil: drole, schreibRechte }));
   const satzRest = rest.length ? `Für ${wort(rest.length, "Person", "Personen")} ist in der Nähe kein freies Bett eingetragen.` : "";
   const ohneBett = (s) => (betten.length ? s.replace("Unterkunft, Fahrzeug und Fahrt", "Fahrzeug und Fahrt") : s);
+  const satzBetten = aus.map((x) => `${x.haus.name} (${wort(x.leute.length, "Person", "Personen")}, ${datum(x.zeit.von)} bis ${datum(x.zeit.bis)})`).join(", "), rests = [satzRest, satzPruefen, satzGleich].filter(Boolean);
   return { ...a, args: betten.length ? { ...a.args, betten } : a.args,
-    zeilen: betten.length ? [...a.zeilen, ["Unterkunft", aus.map((x) => `${x.haus.name} (${wort(x.leute.length, "Person", "Personen")}, ${datum(x.zeit.von)} bis ${datum(x.zeit.bis)})`).join(", ")]] : a.zeilen,
+    nachJa: bericht(!betten.length ? "offen" : rests.length ? "teil" : "macht", betten.length && rests.length ? `${satzBetten}.` : satzBetten, ...rests),
+    zeilen: betten.length ? [...a.zeilen, ["Unterkunft", satzBetten]] : a.zeilen,
     offen: [satzRest, satzPruefen, satzGleich, ...a.offen.map(ohneBett)].filter(Boolean) };
 }
 
-/** Tout ce que la carte prépare avant le oui, dans l'ordre où la porte l'écrira : les lits, puis les trajets (un lit change le départ). */
-export const vorbereiten = async (a, stand, o = {}) => (await import("./fahrten.js")).mitFahrten(await mitBetten(a, stand, o), stand, o);
+/** Tout ce que la carte prépare avant le oui, dans l'ordre où la porte l'écrira : les lits, puis les trajets (un lit change le départ), puis le message au Team (nachJa.js). */
+export const vorbereiten = async (a, stand, o = {}) => { const [{ mitFahrten }, { mitSenden }] = await Promise.all([import("./fahrten.js"), import("./nachJa.js")]); return mitSenden(await mitFahrten(await mitBetten(a, stand, o), stand, o), stand, o); };
 
 /** Les portes de la maison, chargées au premier oui. */
 export const hausBetten = async () => { const [{ ukTueren, UK_LESEN, bild }, L2] = await Promise.all([import("../assistent/voll1224/haus-unterkunft.js"), import("../unterkunft/logic.js")]);

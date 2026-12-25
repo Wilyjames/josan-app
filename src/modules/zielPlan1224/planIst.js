@@ -6,9 +6,9 @@
 //  Une semaine pas lue est dite ; un jour pas encore passé ne compte pas.
 // ============================================================
 import { isoWoche, plusTage } from "../v2/kern/index.js";
-import { montagVon } from "./uebernehmen.js";
+import { montagVon } from "./uebernehmen.js"; import { normOrt } from "../../lib/schichtNorm.js";
 
-export const PLAN_IST_AKTIONEN = Object.freeze(["schichten_angelegt", "schicht_geloescht"]);
+export const PLAN_IST_AKTIONEN = Object.freeze(["schichten_angelegt", "schicht_geloescht", "posten_besetzt", "posten_wieder_frei"]);
 export const PLAN_IST_WOCHEN = 8;
 const txt = (v) => (v == null ? "" : String(v)).trim(), L = (x) => (Array.isArray(x) ? x : []);
 const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -18,16 +18,17 @@ const tagDe = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(txt(iso)); retu
 export function zielPlaeneAus(eintraege) {
   if (!Array.isArray(eintraege)) return null;
   const meine = eintraege.filter((e) => e && obj(e.details).ueber === "zwilling");
-  const weg = meine.filter((e) => e.aktion === "schicht_geloescht" && obj(e.details).rueckgaengig);
-  return meine.filter((e) => e.aktion === "schichten_angelegt" && txt(obj(e.details).zielPlan))
+  const weg = meine.filter((e) => (e.aktion === "schicht_geloescht" || e.aktion === "posten_wieder_frei") && obj(e.details).rueckgaengig);
+  return meine.filter((e) => (e.aktion === "schichten_angelegt" || e.aktion === "posten_besetzt") && txt(obj(e.details).zielPlan))
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)))
-    .map((e) => { const d = obj(e.details); return { id: String(e.id ?? `${d.woche}|${d.block}|${e.ts}`), ts: e.ts, woche: txt(d.woche), block: d.block, baustelle: txt(e.nachher), plan: txt(d.zielPlan), tage: L(d.tage), geplant: d.geplant ? obj(d.geplant) : null,
+    .map((e) => { const d = obj(e.details); return { id: String(e.id ?? `${d.woche}|${d.block}|${e.ts}`), ts: e.ts, woche: txt(d.woche), block: d.block, kaesten: L(d.kaesten), baustelle: txt(e.nachher), plan: txt(d.zielPlan), tage: L(d.tage), geplant: d.geplant ? obj(d.geplant) : null,
       zurueck: weg.some((r) => txt(obj(r.details).woche) === txt(d.woche) && obj(r.details).block === d.block && String(r.ts) > String(e.ts)) }; });
 }
 
-/** Le Kasten du plan dans la semaine d'aujourd'hui : à sa place, sinon le dernier qui porte le même chantier. */
+/** Le Kasten du plan dans la semaine d'aujourd'hui : à sa place, sinon le dernier qui porte le même chantier. Un plan réparti sur plusieurs Kästen (places ouvertes remplies) : leurs lignes réunies. */
 function kastenVon(woche, p) {
-  const b = L(woche && woche.blocks), traegt = (x) => !!x && L(x.titles).some((t) => txt(t) === p.baustelle);
+  const b = L(woche && woche.blocks), traegt = (x) => !!x && L(x.titles).some((t) => normOrt(t) === normOrt(p.baustelle));
+  if (p.kaesten.length > 1) { const l = p.kaesten.map((i) => b[i]).filter(traegt); if (l.length) return { pers: l.flatMap((x) => L(x.pers)) }; }
   if (traegt(b[p.block])) return b[p.block];
   return [...b].reverse().find(traegt) || null;
 }

@@ -46,3 +46,6 @@
   [data-wpl-lade] .wpl-lade-karte > :is(.loes, .loes-ganz) + .wpl-lade-taten { margin-inline-start: 0; }
 }
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
+/* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
+.loes[data-einzeln] .loes-wirkung { margin: 0; }
+.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { border-color: transparent; background: none; }

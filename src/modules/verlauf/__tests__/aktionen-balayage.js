@@ -216,7 +216,9 @@ export function aktionenBalayen(wurzel) {
     // règle générale sur « tout `spur: {` de la maison » absoudrait une famille
     // entière et rendrait muette la prochaine porte oubliée ; un nom qui saute
     // aux yeux oblige à se demander, chaque fois, pourquoi ce fichier-là.
-    if (/(?:^|\/)(?:lib\/verlauf|lib\/funktionen|modules\/verlauf\/baustellenName|lib\/audit\/nichtkonformitaeten)\.js$/.test(rel(f))) {
+    // 25.12.2026 · ZWILLING-SMART-4 : `zielPlan1224/uebernehmenTuer.js` remet son entrée à une porte injectée (`verlauf({ … })`, qui appelle
+    // `logEreignis({ domaene, ...e })`) : le littéral est dans l'objet de l'appelant. Même remède, nommé en dur.
+    if (/(?:^|\/)(?:lib\/verlauf|lib\/funktionen|modules\/zielPlan1224\/uebernehmenTuer|modules\/verlauf\/baustellenName|lib\/audit\/nichtkonformitaeten)\.js$/.test(rel(f))) {
       for (const m of src.match(/aktion\s*:\s*["'][^"']+["']/g) || []) ernten(m, f);
       // 01.10.2026 : la forme ci-dessus exige le littéral COLLÉ derrière
       // `aktion:`, donc elle manque un TERNAIRE (`aktion: w ? "…" : "…"`), et

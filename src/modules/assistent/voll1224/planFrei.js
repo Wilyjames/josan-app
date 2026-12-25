@@ -41,19 +41,22 @@ function schonDort(name, tag, ort, f, u, welt) {
   const alle = ((welt.data || {}).weeks || []).flatMap((w) => (w && w.blocks) || []), dort = alle.flatMap((b) => (b.titles || []).map((x, i) => (klein(x) === klein(ort) ? uhrzeitIm(txt(((b.days || [])[i] || {}).uhrzeit).replace(/[–—]/gu, "-")) : null))).filter(Boolean)[0], h = u || dort, z = alle.flatMap((b) => b.pers || []).flatMap((p) => (p && p.perDay) || []).find((c) => c && klein(c.gemeldet) === klein(name) && txt(c.funktion)), k = f || (z ? txt(z.funktion).replace(/^\d+\s*/u, "") : "");
   return { frage: `In ${ort} ist am ${de(tag)} noch keine Schicht.${h && k ? " Soll ich sie zuerst planen? Danach setze ich " + name + " ein." : " Sag mir zuerst, von wann bis wann dort gearbeitet wird und mit wem, zum Beispiel: Plane " + ort + " am " + de(tag) + " von 7 bis 15 Uhr mit einer SA"}`, wahl: h && k ? [["Schicht planen", `Plane ${ort} am ${de(tag)} von ${h.von} bis ${h.bis} Uhr mit ${/^(?:SA|SAS)$/u.test(k) ? "einer" : "einem"} ${k}`]] : null };
 }
+const zeileDer = (x, name) => x.pers.find((z) => klein(z.gemeldet) === klein(name));
 /** « nimm Enno Montag raus und pack Bruno dafür rein » : zwei Schritte, der Platz muss erst frei sein. */
 function stattdessen(s, namen, welt, jetzt) {
   if (!/\b(?:raus|weg|runter)\b.*\b(?:rein|dafür|stattdessen|hin|ein)\b|\bersetz\S*\b.*\bdurch\b|\bstatt\b/iu.test(s)) return null; const tag = tageIm(s, jetzt); if (tag.length !== 1) return null;
-  const ord = namen.map((n) => [n, s.toLowerCase().search(new RegExp(`(?:^|[^\\p{L}])${klein(n).split(" ")[0]}`, "u"))]).sort((x, y) => x[1] - y[1]).map((x) => x[0]), [weg, neu] = /\bstatt\b/iu.test(s) ? [ord[1], ord[0]] : ord, da = amTag(welt, tag[0]).map((x) => ({ ...x, z: x.pers.find((z) => klein(z.gemeldet) === klein(weg)) })).find((x) => x.z);
-  if (da && !amTag(welt, tag[0]).some((x) => x.pers.some((z) => klein(z.gemeldet) === klein(neu)))) return { satz: `Ersetze ${weg} am ${de(tag[0])} durch ${neu}` };   // A1 : ein Auftrag, ein Ja
+  const ord = namen.map((n) => [n, s.toLowerCase().search(new RegExp(`(?:^|[^\\p{L}])${klein(n).split(" ")[0]}`, "u"))]).sort((x, y) => x[1] - y[1]).map((x) => x[0]), [weg, neu] = /\bstatt\b/iu.test(s) ? [ord[1], ord[0]] : ord, da = amTag(welt, tag[0]).map((x) => ({ ...x, z: zeileDer(x, weg) })).find((x) => x.z);
+  if (da && !amTag(welt, tag[0]).some((x) => zeileDer(x, neu))) return { satz: `Ersetze ${weg} am ${de(tag[0])} durch ${neu}` };   // A1 : ein Auftrag, ein Ja
   if (!da) return { frage: `${weg} steht am ${de(tag[0])} nicht im Plan. Es gibt nichts zu tauschen.` }; return { frage: `Das sind zwei Schritte: erst den Platz in ${da.ort} frei machen, dann ${neu} dorthin setzen.`, wahl: [[`${weg} herausnehmen`, `Nimm ${weg} am ${de(tag[0])} aus dem Plan`], [`${neu} einsetzen`, `Plane ${neu} am ${de(tag[0])} in ${da.ort}${txt(da.z.funktion) ? ` als ${txt(da.z.funktion)}` : ""} ein`]] };
 }
+/** « von Dienstag auf Donnerstag », « Dienstag statt Montag » : eine Schicht wechselt den Tag, das liest planOrdres.js (A1). */
+const ZWEI_TAGE = new RegExp(`\\bvo[nm]\\s+${TAG}\\s+(?:auf|nach|zu)\\s+(?:den\\s+)?${TAG}(?=$|[\\s,.!])|\\b(?:an)?statt\\s+(?:am\\s+|den\\s+)?${TAG}(?=$|[\\s,.!])`, "iu");
 const gleich = (neu, q) => (klein(neu) === klein(q.replace(/[.!]+$/u, "")) ? null : { satz: neu });
 /** Ce que la phrase veut du plan : `null` (autre chose), { satz } (à relire comme un ordre), ou { frage, wahl } quand il manque la Baustelle. */
 /** Wer nicht fahren kann, fehlt am Steuer, nicht in der Schicht : das liest die Fahrgemeinschaft. */
 const LENKT = /\b(?:(?:am|ans|hinterm)\s+steuer|(?:der|wer|jemand)\s+fährt|\p{L}*fahrer)\b/iu;
 export function planFrei(roh, { welt = null, jetzt = new Date() } = {}) {
-  const q = txt(roh); if (!q || q.length > 220 || NICHTS.test(q)) return null; const s = voll(datumZahlen(q)).replace(NACHSATZ, "").trim(); if (FREMD.test(s)) return null;
+  const q = txt(roh); if (!q || q.length > 220 || NICHTS.test(q)) return null; const s = voll(datumZahlen(q)).replace(NACHSATZ, "").trim(); if (FREMD.test(s) || ZWEI_TAGE.test(s)) return null;
   const P = genannte(s, maVon(welt)); if (P.length === 2 && P.every((x) => x.length === 1)) return stattdessen(s, P.map((x) => x[0]), welt, jetzt); if (P.length !== 1 || P[0].length !== 1) return null; const name = P[0][0], tage = tageIm(s, jetzt); if (FAELLT_AUS.test(q)) return !LENKT.test(q) && ERSATZ.test(q) && tage.length <= 1 ? gleich(`Such einen Ersatz für ${name} am ${de(tage[0] || berlinTag(jetzt))}`, q) : null; const orte = orteImSatz(s, welt), f = funktionIm(s);
   if (RAUS.test(s)) { if (orte.length) return null; if (!tage.length || tage.length > 4) return null; return gleich(tage.map((t) => `Nimm ${name} am ${de(t)} aus dem Plan`).join(". Dann "), q); }
   if (!REIN.test(s) && !(f && orte.length)) return null; if (!tage.length && !orte.length) return null; if (!tage.length) return f && orte.length === 1 ? { frage: `An welchem Tag soll ${name} in ${orte[0]} arbeiten?` } : null; if (tage.length > 4) return { frage: "Mehr als vier Tage auf einmal plane ich nicht. Welche vier zuerst?" };

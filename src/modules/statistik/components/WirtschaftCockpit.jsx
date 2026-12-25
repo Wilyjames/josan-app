@@ -416,11 +416,11 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
-                  <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
-                    <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(zeileWieRentab(r).kosten)}<Ohne von={r} />{r.verwaltung > 0 ? <small className="muted" data-anker="wirtschaft.cockpit.verwaltung" style={{ display: "block" }}>+ {euro(r.verwaltung)} {tt("Verwaltung")}</small> : null}</td>
-                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (zeileWieRentab(r).gewinn < 0 ? "st-rot" : "")}>{euro(zeileWieRentab(r).gewinn)}<Ohne von={r} />{r.verwaltung > 0 ? <small className={"muted" + (r.gewinn < 0 ? " st-rot" : "")} style={{ display: "block" }}>{tt("nach Verwaltung")} {euro(r.gewinn)}</small> : null}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(zeileWieRentab(r).marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}{r.marge != null ? <Ohne von={r} /> : null}</td>
+                  <td className="r tnum" data-lbl={tt("Erlöse")}>{tuer(r, "erloes", euro(r.erloes))}{r.erloesOffen > 0 &&
+                    <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{tuer(r, "zuKassieren", euro(r.erloesOffen))}</span>}</td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{tuer(r, "kosten", euro(zeileWieRentab(r).kosten))}<Ohne von={r} />{r.verwaltung > 0 ? <small className="muted" data-anker="wirtschaft.cockpit.verwaltung" style={{ display: "block" }}>+ {euro(r.verwaltung)} {tt("Verwaltung")}</small> : null}</td>
+                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (zeileWieRentab(r).gewinn < 0 ? "st-rot" : "")}>{tuer(r, "gewinn", euro(zeileWieRentab(r).gewinn))}<Ohne von={r} />{r.verwaltung > 0 ? <small className={"muted" + (r.gewinn < 0 ? " st-rot" : "")} style={{ display: "block" }}>{tt("nach Verwaltung")} {euro(r.gewinn)}</small> : null}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{r.marge == null ? prozent(zeileWieRentab(r).marge) : tuer(r, "marge", prozent(zeileWieRentab(r).marge))}{r.zuKassieren > 0 ? <small className="muted"> · {tuer(r, "zuKassieren", euro(r.zuKassieren))} {tt("zu kassieren")}</small> : null}{r.marge != null ? <Ohne von={r} /> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose bis Projektende")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? <>{euro(r.prognose.ergebnis)}<Ohne von={r} />{r.prognoseBasis ? <small className="muted" data-verlauf-ehrlich="basis" style={{ display: "block" }}>{tt(r.prognoseBasis.text)}</small> : null}</> : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
                   <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
@@ -514,6 +514,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
 // ============================================================
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
+const POSTEN_SPALTE = Object.freeze({ pauschal: "pauschalUmlage", sonstige: "sonstigeRest" }), tuer = (r, s, inhalt) => <ZahlTuer an={zahlOeffnetAn()} tat={(e) => { e.stopPropagation(); zahlZeigen(r.baustelle, s); }}>{inhalt}</ZahlTuer>;   // Z2 25.12. : öffnet dieselbe Zahl in der Rentabilität darunter
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
   unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null, lesung = null }) {   // mod-statistik 9b : `lesung` — l'état de la lecture des décisions
   // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
@@ -543,11 +544,11 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   const direkteKosten = R2(row.kosten - (row.pauschalUmlage || 0) - (row.verwaltung || 0));
   const kennzahlen = [
     { mitKosten: true, l: tt("Deckungsbeitrag"), w: euro(R2(row.erloes - direkteKosten)) },
-    { mitKosten: true, l: tt("Kosten je Schicht"), w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
-    { mitKosten: true, l: tt("Kosten je Einsatztag"), w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
-    { l: tt("Erlös je Schicht"), w: row.anzahl > 0 ? euro(R2(row.erloes / row.anzahl)) : "—" },
-    { mitKosten: true, l: tt("Kosten je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.kosten / stunden)) : "—" },
-    { l: tt("Erlös je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.erloes / stunden)) : "—" },
+    { mitKosten: true, l: tt("Kosten je Schicht"), s: "kosten", w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
+    { mitKosten: true, l: tt("Kosten je Einsatztag"), s: "kosten", w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
+    { l: tt("Erlös je Schicht"), s: "erloes", w: row.anzahl > 0 ? euro(R2(row.erloes / row.anzahl)) : "—" },
+    { mitKosten: true, l: tt("Kosten je Mitarbeiterstunde"), s: "kosten", w: stunden > 0 ? euro(R2(row.kosten / stunden)) : "—" },
+    { l: tt("Erlös je Mitarbeiterstunde"), s: "erloes", w: stunden > 0 ? euro(R2(row.erloes / stunden)) : "—" },
   ];
   // §N — la structure des coûts : Ist par poste, médiane comparable en Soll.
   const struktur = useMemo(() => {
@@ -673,7 +674,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           <span className="sec-t">{tt("KOSTENSTRUKTUR & ERLÖSE")} — {row.baustelle}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
-            {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b>{k.mitKosten && row.ohne ? <small className="muted"> ({ohneText(row, tt)})</small> : null}</span>)}
+            {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.s && k.w !== "—" ? tuer(row, k.s, k.w) : k.w}</b>{k.mitKosten && row.ohne ? <small className="muted"> ({ohneText(row, tt)})</small> : null}</span>)}
           </div>
           {struktur.length > 0 &&
             <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
@@ -692,7 +693,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                       {p.key === "lohn" && unbestaetigt > 0 &&
                         <span className="fns" title={tt("Schichten nicht bestätigt — Lohn vorläufig")}> · {tt("vorläufig")}</span>}
                     </td>
-                    <td className="r tnum" data-lbl={tt("Ist")}><SpalteOderLuecke von={row} spalte={p.key}>{euro(p.wert)}</SpalteOderLuecke></td>
+                    <td className="r tnum" data-lbl={tt("Ist")}><SpalteOderLuecke von={row} spalte={p.key}>{p.wert ? tuer(row, POSTEN_SPALTE[p.key] || p.key, euro(p.wert)) : euro(p.wert)}</SpalteOderLuecke></td>
                     <td className="r tnum" data-lbl={tt("Vergleich (Median)")}>{p.median > 0 ? euro(p.median) : "—"}</td>
                     <td data-lbl={tt("Abweichung")} className={"r tnum " + (p.ueberMedian > 0 ? "st-rot" : "")}>
                       {p.median > 0 && !fehltSpalte(row, p.key) ? (p.ueberMedian > 0 ? "+" : "") + euro(p.ueberMedian) : "—"}</td>
@@ -706,7 +707,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             </div>}
           {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec le facturé ni avec l'ouvert (E1). */}
           <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }} data-anker="wirtschaft-cockpit.erloes-stufen">
-            <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
+            <span>✅ {tt("Erlöse eingegangen")}: <b>{row.eingegangen ? tuer(row, "eingegangen", betragWort(stufen.eingegangen)) : betragWort(stufen.eingegangen)}</b></span>
             <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
             <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
             {row.prognose && <span>🔮 {tt("Prognose bis Projektende")}: <b>{euro(row.prognose.ergebnis)}</b>{row.ohne ? ` (${ohneText(row, tt)})` : ""} <span className="fns">({tt("geschätzt")}{row.prognoseBasis ? `, ${tt(row.prognoseBasis.text)}` : ""})</span></span>}{!row.prognose && row.prognoseVerlauf ? <span data-verlauf-ehrlich="zu_wenig">🔮 {tt("Prognose bis Projektende")}: {tt(row.prognoseVerlauf.text)}</span> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}

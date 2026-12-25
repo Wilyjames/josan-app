@@ -1,7 +1,7 @@
 // ============================================================
 //  ZIEL → PLAN · zielPlan1224/uebernehmen.js (ZWILLING-SMART-4, 24.12.2026) — T4 lot 3 : LE PLAN CHOISI ENTRE DANS LE WOCHENPLAN.
-//  Un seul « Ja » : UN Kasten pour le chantier (une ligne, une Schicht par jour du but), l'équipe du plan dedans, par UNE écriture de
-//  la semaine. Un seul « Rückgängig » : ce Kasten repart, s'il est resté tel que posé. Clé zwilling:ziel_drei_plaene_1224.
+//  Un seul « Ja » : les places ouvertes du chantier sont remplies, et UN Kasten naît pour ce qui manque (platz.js), par UNE écriture de
+//  la semaine. Un seul « Rückgängig » : les places se libèrent et le Kasten repart, s'ils sont restés tels que posés. Clé zwilling:ziel_drei_plaene_1224.
 //  Le modèle est la porte de Wily « Schicht anlegen » (assistent/voll1224/haus-plan.js) : la semaine est RELUE AU SERVEUR dans la file
 //  d'écriture (`writeWeekZusammengefuehrt`, `ausServer`) ; si elle n'est plus celle que le calcul a vue, rien ne s'écrit ; mois clos : rien.
 //  Le Kasten a la forme de l'écran (`lib/woche.js emptyBlock`, comme planenSmart/planung/saetze.js `kastenMehrereTage`).
@@ -15,10 +15,11 @@ import { adresseVon } from "./anfahrt.js";
 import { normFunktion } from "../../lib/funktionen.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
 import { montagVon } from "./montag.js";
+import { platzVerteilen, platzText } from "./platz.js";
 export { montagVon };
 
 export const ZP_TUER = Object.freeze({ NEHMEN: "zielPlanUebernehmen", ZURUECK: "zielPlanUebernehmenZurueck" });
-export const ZP_WIDERRUF = Object.freeze({ [ZP_TUER.NEHMEN]: { porte: ZP_TUER.ZURUECK, text: "Die neue Baustelle mit ihrem Team wieder aus dem Plan nehmen" } });
+export const ZP_WIDERRUF = Object.freeze({ [ZP_TUER.NEHMEN]: { porte: ZP_TUER.ZURUECK, text: "Das eingetragene Team wieder aus dem Plan nehmen" } });
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert.";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -29,7 +30,7 @@ const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 export function wocheBild(woche) {
   const w = wocheEntpacken(woche);
   if (!w) return "";
-  return JSON.stringify(w.blocks.map((b) => [liste(b && b.titles).map(txt), liste(b && b.days).map((d) => [txt(d && d.uhrzeit), txt(d && d.status)]),
+  return JSON.stringify(w.blocks.map((b) => [...(b && b.soll ? [b.soll] : []), liste(b && b.titles).map(txt), liste(b && b.days).map((d) => [txt(d && d.uhrzeit), txt(d && d.status)]),
     liste(b && b.pers).map((p) => liste(p && p.perDay).map((z) => [txt(z && z.funktion), txt(z && z.gemeldet), txt(z && z.abgerechnet), txt(z && z.maId)].join("|")))]));
 }
 /** Tout ce qu'une personne peut avoir changé dans le Kasten posé (le retour ne l'enlève que s'il est resté tel quel). */
@@ -82,14 +83,19 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
   const tagText = tage.map((t) => `${TAGE[index.get(t.tag)]} ${t.datum.slice(0, 6)}`).join(", ");
   // le matériel : seulement si ce chantier a déjà tourné — ce qu'il a porté alors, écrit dans le même Kasten (même écriture, même Rückgängig)
   const mat = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), material = mat ? mat.artikel : [], addr = adresseVon(stand.weeks, k.baustelle, adresse);
+  const ruf = { baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })) }, platz = platzVerteilen(wocheEntpacken(woche), ruf), wohin = platzText(platz, k.baustelle), neuerKasten = platz.rest.tage.length > 0;
+  if (!platz.fuellen.length && !neuerKasten) return { ok: false, halt: "Dieser Plan bringt keine Person dazu: seine offenen Posten stehen schon im Wochenplan." };
   return { ok: true,
-    args: { weekTag: txt(woche.tag), baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })), ...(material.length ? { material } : {}), ...(addr ? { adresse: addr } : {}), gesehen: wocheBild(woche), plan: plan.buchstabe },
+    args: { weekTag: txt(woche.tag), ...ruf, ...(material.length && neuerKasten ? { material } : {}), ...(addr ? { adresse: addr } : {}), gesehen: wocheBild(woche), plan: plan.buchstabe },
     zeilen: [["Baustelle", k.baustelle], ["Woche", `KW ${k.woche.kw}`], ["Tage", tagText], ["Uhrzeit", `${k.schicht.von}–${k.schicht.bis} Uhr`], ["Plan", `${plan.buchstabe} · ${plan.titel}`],
       ["Team", `${personen.size} ${personen.size === 1 ? "Person" : "Personen"}, ${zeilen.length} ${zeilen.length === 1 ? "Posten" : "Posten"} je Schicht`],
-      ...(mat ? [["Material", `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie zuletzt (KW ${mat.kw})`]] : [])],
+      ["Im Plan", wohin.zeile],
+      ...(mat && neuerKasten ? [["Material", `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie zuletzt (KW ${mat.kw})${platz.fuellen.length ? ", nur im neuen Eintrag" : ""}`]] : [])],
     offen: [...(extern ? [`${extern} ${extern === 1 ? "Posten bleibt" : "Posten bleiben"} offen: dafür ist externe Verstärkung nötig.`] : []),
       ...(plan.nachweisOffen ? [`${plan.nachweisOffen} ${plan.nachweisOffen === 1 ? "Nachweis ist" : "Nachweise sind"} noch zu bestätigen.`] : []),
+      ...(wohin.hinweis ? [wohin.hinweis] : []), ...(mat && !neuerKasten ? ["Zum bestehenden Eintrag kommt kein Material dazu."] : []),
       "Die Personen erfahren es erst mit „Plan senden“. Unterkunft, Fahrzeug und Fahrt trägst du danach ein."],
+    nachJa: { plan: { stand: "macht", text: wohin.zeile }, material: !mat ? { stand: "offen", text: "Für diese Baustelle ist noch kein Material bekannt" } : !neuerKasten ? { stand: "nichts", text: "Bleibt, wie es im bestehenden Eintrag steht" } : { stand: "macht", text: `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie in KW ${mat.kw}${platz.fuellen.length ? ", nur im neuen Eintrag" : ""}` } },
     text: `${k.baustelle} in KW ${k.woche.kw} mit dem Team von Plan ${plan.buchstabe} in den Wochenplan eintragen` };
 }
 

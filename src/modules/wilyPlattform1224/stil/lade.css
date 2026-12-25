@@ -152,3 +152,18 @@
 [data-wpl-lade]:is(html[data-tastatur] *) .wpl-lade-tafel{top:calc(var(--sicht-oben,0px) + .5rem);bottom:calc(var(--tastatur,0px) + .5rem);height:auto;max-height:none}
 @media (max-width:38.75rem){[data-wpl-lade]:is(html[data-tastatur] *) .wpl-lade-tafel{bottom:var(--tastatur,0px)}}
 @media (prefers-reduced-motion:reduce){[data-wpl-lade] .wpl-lade-tafel{animation:none}}
+
+/* « Offener Fall » (dossier/DossierKarte.jsx) : la même carte ; ses choses cochées, la suite en une phrase, un bouton, puis la preuve en une ligne */
+[data-wpl-lade] .wpl-dos-dinge{margin:.75rem 0 0;padding:0;list-style:none;border-top:1px solid var(--linie)}
+[data-wpl-lade] .wpl-dos-dinge>li{border-bottom:1px solid var(--linie)}
+[data-wpl-lade] .wpl-dos-dinge label{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .625rem;min-height:2.5rem;margin:0;padding:.5rem 0;box-sizing:border-box;color:var(--tx-body);font-size:var(--fs-lg);font-weight:400;line-height:1.4;cursor:pointer}
+[data-wpl-lade] .wpl-dos-dinge input{flex:none;width:1.125rem;height:1.125rem;min-height:0;margin:0;accent-color:var(--akzent);transform:translateY(.1875rem)}
+[data-wpl-lade] .wpl-dos-dinge b{flex:1 1 8rem;min-width:0;color:var(--tinte);font-weight:600}
+[data-wpl-lade] .wpl-dos-dinge span{font-variant-numeric:tabular-nums}
+[data-wpl-lade] .wpl-dos-still{margin:.625rem 0 0;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
+[data-wpl-lade] .wpl-dos-beweis{display:flex;align-items:center;gap:.625rem;margin:.875rem 0 0;color:var(--tinte);font-size:var(--fs-lg);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+[data-wpl-lade] .wpl-dos-beweis>i{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--tx-muted)}
+[data-wpl-lade] .wpl-dos-beweis[data-ton="ok"]>i{background:var(--st-ok)}
+[data-wpl-lade] .wpl-dos-beweis[data-ton="unbekannt"]>i{background:var(--st-gefahr)}
+[data-wpl-lade] .wpl-dos .loes-wirkung{margin:0 0 .25rem;color:var(--tinte);font-size:var(--fs-lg);font-weight:500;line-height:1.45}
+@media (pointer:coarse),(max-width:40rem){[data-wpl-lade] .wpl-dos-dinge label{min-height:2.75rem}}
