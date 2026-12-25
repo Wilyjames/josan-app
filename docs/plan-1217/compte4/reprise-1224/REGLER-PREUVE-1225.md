@@ -1,4 +1,4 @@
-# Le Régleur : la preuve, réglage par réglage (Z3, 25.12.2026, 16:53)
+# Le Régleur : la preuve, réglage par réglage (Z3, 25.12.2026, 17:43)
 
 Ordre du Chef : « tous les moteurs doivent être précis, optimisés, corrigés, calibrés. Le régleur également. »
 
@@ -89,60 +89,125 @@ Contrôle sur les 1 105 réglages du catalogue : chacun a un nom et une phrase, 
 
 ## Calibré sur la vraie donnée : proposé contre réglé
 
-La lecture de production est demandée à COORD (z3-outils/zeiten-zaehlen-1225.sql). Le tableau se remplit dès qu'elle est là. Rien n'est inventé en attendant.
+Lu en production par COORD, en compteurs, 90 jours (sous 5 cas, le bus ne reçoit pas le nombre ; l'app, elle, compte dès le premier). Stand 2026-12-25 16:22 UTC.
+
+| Délai | Réglé | Proposé | Cas | Raison |
+|---|---:|---:|---:|---|
+| Störung: Geld | 5 werktage | **10** | 11 | 11 von 18 Meldungen „Geld“ waren in weniger als 10 Werktagen erledigt, mit 5 Werktagen nur 6. Länger als das Doppelte des Standards wird eine Frist nicht. |
+
+Mesurés, aucune autre valeur proposée (« Passt » : la valeur est juste ; « Hier fehlt etwas anderes als Zeit » : changer le délai ne servirait à rien) :
+
+| Délai | Réglé | Cas | Raison |
+|---|---:|---:|---|
+| Wann die Schichten bestätigt sein sollen | 2 tage | 388 | Nur 22 von 388 Zusagen waren einen Tag vor dem Montag da. Hier hilft früheres Senden, keine andere Frist. |
+| Wann der Leistungsnachweis raus sein soll | 4 werktage | 35 | Passt: 30 von 35 Leistungsnachweisen waren in weniger als 4 Werktagen nach dem Ende der Woche da. |
+| Zeit, einen Rücklauf zu prüfen | 2 werktage | 10 | Auch nach 30 Werktagen waren erst 7 von 20 Leistungsnachweisen geprüft. Hier fehlt etwas anderes als Zeit. |
+| Zeit, einen Tankbeleg zu prüfen | 96 stunden | 88 | Bleibt: 61 von 96 Tankbelegen waren in weniger als 96 Stunden geprüft. Länger als das Doppelte des Standards wird eine Frist nicht. |
+| Erste Erinnerung an die Mitarbeiter | 1 tage | 74 | Bleibt: 314 von 388 Zusagen fehlen noch. Später erinnern hilft hier nicht. |
+| Zweite Erinnerung an die Mitarbeiter | 3 tage | 74 | Bleibt: 314 von 388 Zusagen fehlen noch. Später erinnern hilft hier nicht. |
+| Einsatzplan: erste Erinnerung | 1 tage | 74 | Bleibt: 314 von 388 Zusagen fehlen noch. Später erinnern hilft hier nicht. |
+| Einsatzplan: zweite Erinnerung | 3 tage | 74 | Bleibt: 314 von 388 Zusagen fehlen noch. Später erinnern hilft hier nicht. |
+| Nachweis: Warnung vor Ablauf | 30 tage | 6 | Bleibt: Erst 6 gemessene Fälle. Das ist zu wenig, um später zu warnen. |
+| Ab wann eine Zahl alt ist | 24 stunden | 98 | 19 von 20 Messungen sind bis zu 164,1 Stunden alt. Hier fehlen neue Messungen, keine andere Grenze. |
+| Leistungsnachweis: fällig nach der Schicht | 10 tage | 35 | Passt: 32 von 35 Leistungsnachweisen waren in weniger als 10 Tagen nach der Schicht da. |
+| Störung: Absage | 2 stunden | 77 | Auch nach 336 Stunden waren erst 12 von 77 Meldungen „Absage“ erledigt. Hier fehlt etwas anderes als Zeit. |
+| Störung: eine Person wartet | 1 werktage | 349 | Auch nach 30 Werktagen waren erst 233 von 363 Meldungen „Eine Person wartet“ erledigt. Hier fehlt etwas anderes als Zeit. |
+| Störung: Leistungsnachweis | 3 werktage | 4 | Auch nach 30 Werktagen waren erst 0 von 34 Meldungen „Leistungsnachweis“ erledigt. Hier fehlt etwas anderes als Zeit. |
+| Störung: Angabe fehlt | 7 tage | 299 | Erst nach 60 Tagen waren genug Meldungen „Angabe fehlt“ erledigt. Hier fehlt etwas anderes als Zeit. |
+| Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Son | 0 faelle | 12 | Passt: Zuletzt war nichts zu spät. |
+| Jeder Tankbeleg binnen 48 Std. geprüft | 0 faelle | 12 | Passt: Zuletzt war 1 Fall zu spät, die 0 ist in Reichweite. |
+| LN der Woche spätestens 3 Werktage danach versendet | 21 faelle | 12 | Passt: Zuletzt waren 42 Fälle offen. |
+| Kein Konto ohne Personalakte, keine Dublette | 0 faelle | 12 | Passt: Zuletzt waren 8 Fälle offen, die 0 ist in Reichweite. |
+| Material vor jeder Schicht bereit | 0 faelle | 12 | Passt: Zuletzt war nichts offen. |
+| Jede Nichtkonformität binnen 5 Werktagen bewertet | 0 faelle | 12 | Passt: Zuletzt war nichts zu spät. |
+| Kein Ablaufschritt verspätet ohne Aktion | 0 faelle | 12 | Passt: Zuletzt waren 2 Fälle offen, die 0 ist in Reichweite. |
+
+Pas encore mesurables : la valeur est le standard, l'écran le dit :
+
+| Délai | Réglé | Pourquoi |
+|---|---:|---|
+| Wann eine offene Schicht dringend wird | 72 stunden | Weniger als 5 Fälle in 90 Tagen. |
+| Zeit für eine Entscheidung | 2 werktage | Weniger als 5 Fälle in 90 Tagen. |
+| Zeit für eine blockierte Aufgabe | 2 tage | Weniger als 5 Fälle in 90 Tagen. |
+| Zeit, eine Abwesenheit einzuordnen | 1 tage | Weniger als 5 Fälle in 90 Tagen. |
+| Zeit für einen Vorschuss | 2 werktage | Weniger als 5 Fälle in 90 Tagen. |
+| Zeit, einen Mangel zu bewerten | 5 werktage | Weniger als 5 Fälle in 90 Tagen. |
+| Erste Erinnerung an einen Schritt | 1 werktage | Folgt den Fristen der Ablauf-Schritte, die oben eigene Vorschläge haben. |
+| Schritt an die Vertretung geben | 2 werktage | Folgt den Fristen der Ablauf-Schritte, die oben eigene Vorschläge haben. |
+| Schritt an die Leitung geben | 3 werktage | Folgt den Fristen der Ablauf-Schritte, die oben eigene Vorschläge haben. |
+| Schritt an die Geschäftsführung geben | 5 werktage | Folgt den Fristen der Ablauf-Schritte, die oben eigene Vorschläge haben. |
+| Aufgabe ohne Antwort weitergeben | 24 stunden | Weniger als 5 Fälle in 90 Tagen. |
+| TÜV: erste Warnung | 60 tage | Nur ein früher Hinweis. Entscheidend ist die zweite Vorwarnung. |
+| TÜV: zweite Warnung | 30 tage | Noch keiner der 7 Fälle ist erledigt, es gibt noch keine Dauer. |
+| TÜV: letzte Warnung | 7 tage | Nur der letzte Hinweis. Entscheidend ist die zweite Vorwarnung. |
+| Führerschein: erste Warnung | 60 tage | Nur ein früher Hinweis. Entscheidend ist die zweite Vorwarnung. |
+| Führerschein: zweite Warnung | 30 tage | Weniger als 5 Fälle in 90 Tagen. |
+| Führerschein: letzte Warnung | 7 tage | Nur der letzte Hinweis. Entscheidend ist die zweite Vorwarnung. |
+| Beim Nachtrag nachfassen | 14 tage | Weniger als 5 Fälle in 90 Tagen. |
+| Nachrichten ohne Antwort | 7 tage | Dafür gibt es noch keine Messung. |
+| Störung: hindert eine Schicht | 1 tage | Hat eine feste Uhrzeit. |
+| Störung: Tagesbericht | 1 tage | Hat eine feste Uhrzeit. |
+| 0 unbesetzte Schichten | 0 faelle | Bleibt bei 0. Eine Schicht ohne Person fällt aus. |
+| Jede geplante Person mit bestätigter Fahrt, keine Gruppe ohne Fahrer | 0 faelle | Weniger als 5 Fälle zugleich, oder nur auf dem Schirm gezählt. |
+| 0 geplante Fahrzeuge mit abgelaufenem TÜV | 0 faelle | Bleibt bei 0. Ein Fahrzeug ohne TÜV darf nicht fahren. |
+| Monatsabschluss zum geplanten Datum | 0 faelle | Bleibt bei 0. Der Lohn muss jeden Monat pünktlich stimmen. |
+| Verbrauch jeder LV-Hülle ≤ Baufortschritt | 0 faelle | Weniger als 5 Fälle zugleich, oder nur auf dem Schirm gezählt. |
+| Wirtschaftlichkeit jeder aktiven Baustelle aktuell | 0 faelle | Weniger als 5 Fälle zugleich, oder nur auf dem Schirm gezählt. |
+| Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld | 0 faelle | Weniger als 5 Fälle zugleich, oder nur auf dem Schirm gezählt. |
+| Kein Nachweis läuft vor einer geplanten Schicht ab | 0 faelle | Bleibt bei 0. Ohne gültigen Nachweis darf niemand arbeiten. |
 
 ## Délais, un par un
 
 | Réglage | Agit | Avant → après, chez celui qui s'en sert | Standard | Calibré | Réparé |
 |---|---|---|---|---|---|
-| Wann eine offene Schicht dringend wird | oui | 25 → 28 | 72 heures | mesure demandée à COORD |  |
-| Zeit für eine Entscheidung | oui | 2 → 3 | 2 jours ouvrés | mesure demandée à COORD |  |
-| Zeit für eine blockierte Aufgabe | oui | 2 → 3 | 2 jours | mesure demandée à COORD |  |
-| Wann die Schichten bestätigt sein sollen | oui | {"plan_bestaetigt":2,"ln_3t":4} → {"plan_bestaetigt":3,"ln_3t":4} | 2 jours | mesure demandée à COORD |  |
-| Zeit, eine Abwesenheit einzuordnen | oui | 1 → 2 | 1 jours | mesure demandée à COORD |  |
-| Zeit für einen Vorschuss | oui | 2 → 3 | 2 jours ouvrés | mesure demandée à COORD |  |
-| Wann der Leistungsnachweis raus sein soll | oui | {"plan_bestaetigt":2,"ln_3t":4} → {"plan_bestaetigt":2,"ln_3t":5} | 3 jours ouvrés | mesure demandée à COORD |  |
-| Zeit, einen Rücklauf zu prüfen | oui | 2 → 3 | 2 jours ouvrés | mesure demandée à COORD |  |
-| Zeit, einen Tankbeleg zu prüfen | oui | 16 → 17 | 48 heures | mesure demandée à COORD |  |
-| Zeit, einen Mangel zu bewerten | oui | 7 → 8 | 5 jours ouvrés | mesure demandée à COORD |  |
-| Erste Erinnerung an einen Schritt | oui | [9,true] → [2,true] | 1 jours ouvrés | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Schritt an die Vertretung geben | oui | [9,true] → [3,true] | 2 jours ouvrés | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Schritt an die Leitung geben | oui | [9,true] → [4,true] | 3 jours ouvrés | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Schritt an die Geschäftsführung geben | oui | [9,true] → [6,true] | 5 jours ouvrés | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Aufgabe ohne Antwort weitergeben | oui | [true,9] → [true,30] | 24 heures | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Erste Erinnerung an die Mitarbeiter | oui | [true,9] → [true,2] | 1 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Zweite Erinnerung an die Mitarbeiter | oui | [true,9] → [true,4] | 3 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Einsatzplan: erste Erinnerung | oui | [true,9] → [true,2] | 1 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Einsatzplan: zweite Erinnerung | oui | [true,9] → [true,4] | 3 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| TÜV: erste Warnung | oui | [[60,30,7],30] → [[61,30,7],30] | 60 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| TÜV: zweite Warnung | oui | [[60,30,7],30] → [[60,31,7],31] | 30 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| TÜV: letzte Warnung | oui | [[60,30,7],30] → [[60,30,8],30] | 7 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Führerschein: erste Warnung | oui | [[60,30,7],30] → [[61,30,7],30] | 60 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Führerschein: zweite Warnung | oui | [[60,30,7],30] → [[60,31,7],31] | 30 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Führerschein: letzte Warnung | oui | [[60,30,7],30] → [[60,30,8],30] | 7 jours | mesure demandée à COORD | 022200 : le serveur ne la lisait pas |
-| Nachweis: Warnung vor Ablauf | oui | {"tage":30,"von":"2026-12-23","bis → {"tage":31,"von":"2026-12-23","bis | 30 jours | mesure demandée à COORD |  |
-| Beim Nachtrag nachfassen | oui | 14 → 15 | 14 jours | mesure demandée à COORD |  |
-| Ab wann eine Zahl alt ist | oui | 25 → 31 | 24 heures | mesure demandée à COORD |  |
-| Nachrichten ohne Antwort | oui | 7 → 8 | 7 jours | mesure demandée à COORD |  |
-| Leistungsnachweis: fällig nach der Schicht | oui | 10 → 11 | 7 jours | mesure demandée à COORD |  |
-| Störung: Absage | oui | innerhalb von 2 Stunden → innerhalb von 8 Stunden | 2 heures | mesure demandée à COORD |  |
-| Störung: hindert eine Schicht | oui | am Vortag bis 16:00 Uhr → 2 Tage vorher bis 16:00 Uhr | 1 jours | mesure demandée à COORD |  |
-| Störung: eine Person wartet | oui | innerhalb von 1 Arbeitstag → innerhalb von 2 Arbeitstagen | 1 jours ouvrés | mesure demandée à COORD |  |
-| Störung: Tagesbericht | oui | am nächsten Tag bis 10:00 Uhr → nach 2 Tagen bis 10:00 Uhr | 1 jours | mesure demandée à COORD |  |
-| Störung: Leistungsnachweis | oui | 3 Arbeitstage nach dem Einsatz → 4 Arbeitstage nach dem Einsatz | 3 jours ouvrés | mesure demandée à COORD |  |
-| Störung: Angabe fehlt | oui | innerhalb von 7 Tagen → innerhalb von 8 Tagen | 7 jours | mesure demandée à COORD |  |
-| Störung: Geld | oui | innerhalb von 5 Arbeitstagen → innerhalb von 6 Arbeitstagen | 5 jours ouvrés | mesure demandée à COORD |  |
-| Wie weit voraus geprüft wird | oui | 28 → 29 | 28 jours | mesure demandée à COORD |  |
-| Zeit zum Widersprechen | oui | "24.0000000000000000" → "30.0000000000000000" | 24 Stunden | mesure demandée à COORD |  |
-| Höchstens so viele Handgriffe auf einmal | oui | [true,25] → [true,31] | 25 Handgriffe | mesure demandée à COORD |  |
-| Höchstens so viele Meldungen auf einmal | oui | [true,10] → [true,16] | 10 Meldungen | mesure demandée à COORD |  |
+| Wann eine offene Schicht dringend wird | oui | 25 → 28 | 72 heures | standard, pas encore mesuré |  |
+| Zeit für eine Entscheidung | oui | 2 → 3 | 2 jours ouvrés | standard, pas encore mesuré |  |
+| Zeit für eine blockierte Aufgabe | oui | 2 → 3 | 2 jours | standard, pas encore mesuré |  |
+| Wann die Schichten bestätigt sein sollen | oui | {"plan_bestaetigt":2,"ln_3t":4} → {"plan_bestaetigt":3,"ln_3t":4} | 2 jours | mesuré, 388 cas |  |
+| Zeit, eine Abwesenheit einzuordnen | oui | 1 → 2 | 1 jours | standard, pas encore mesuré |  |
+| Zeit für einen Vorschuss | oui | 2 → 3 | 2 jours ouvrés | standard, pas encore mesuré |  |
+| Wann der Leistungsnachweis raus sein soll | oui | {"plan_bestaetigt":2,"ln_3t":4} → {"plan_bestaetigt":2,"ln_3t":5} | 3 jours ouvrés | mesuré, 35 cas |  |
+| Zeit, einen Rücklauf zu prüfen | oui | 2 → 3 | 2 jours ouvrés | mesuré, 10 cas |  |
+| Zeit, einen Tankbeleg zu prüfen | oui | 16 → 17 | 48 heures | mesuré, 88 cas |  |
+| Zeit, einen Mangel zu bewerten | oui | 7 → 8 | 5 jours ouvrés | standard, pas encore mesuré |  |
+| Erste Erinnerung an einen Schritt | oui | [9,true] → [2,true] | 1 jours ouvrés | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Schritt an die Vertretung geben | oui | [9,true] → [3,true] | 2 jours ouvrés | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Schritt an die Leitung geben | oui | [9,true] → [4,true] | 3 jours ouvrés | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Schritt an die Geschäftsführung geben | oui | [9,true] → [6,true] | 5 jours ouvrés | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Aufgabe ohne Antwort weitergeben | oui | [true,9] → [true,30] | 24 heures | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Erste Erinnerung an die Mitarbeiter | oui | [true,9] → [true,2] | 1 jours | mesuré, 74 cas | 022200 : le serveur ne la lisait pas |
+| Zweite Erinnerung an die Mitarbeiter | oui | [true,9] → [true,4] | 3 jours | mesuré, 74 cas | 022200 : le serveur ne la lisait pas |
+| Einsatzplan: erste Erinnerung | oui | [true,9] → [true,2] | 1 jours | mesuré, 74 cas | 022200 : le serveur ne la lisait pas |
+| Einsatzplan: zweite Erinnerung | oui | [true,9] → [true,4] | 3 jours | mesuré, 74 cas | 022200 : le serveur ne la lisait pas |
+| TÜV: erste Warnung | oui | [[60,30,7],30] → [[61,30,7],30] | 60 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| TÜV: zweite Warnung | oui | [[60,30,7],30] → [[60,31,7],31] | 30 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| TÜV: letzte Warnung | oui | [[60,30,7],30] → [[60,30,8],30] | 7 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Führerschein: erste Warnung | oui | [[60,30,7],30] → [[61,30,7],30] | 60 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Führerschein: zweite Warnung | oui | [[60,30,7],30] → [[60,31,7],31] | 30 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Führerschein: letzte Warnung | oui | [[60,30,7],30] → [[60,30,8],30] | 7 jours | standard, pas encore mesuré | 022200 : le serveur ne la lisait pas |
+| Nachweis: Warnung vor Ablauf | oui | {"tage":30,"von":"2026-12-23","bis → {"tage":31,"von":"2026-12-23","bis | 30 jours | mesuré, 6 cas |  |
+| Beim Nachtrag nachfassen | oui | 14 → 15 | 14 jours | standard, pas encore mesuré |  |
+| Ab wann eine Zahl alt ist | oui | 25 → 31 | 24 heures | mesuré, 98 cas |  |
+| Nachrichten ohne Antwort | oui | 7 → 8 | 7 jours | standard, pas encore mesuré |  |
+| Leistungsnachweis: fällig nach der Schicht | oui | 10 → 11 | 7 jours | mesuré, 35 cas |  |
+| Störung: Absage | oui | innerhalb von 2 Stunden → innerhalb von 8 Stunden | 2 heures | mesuré, 77 cas |  |
+| Störung: hindert eine Schicht | oui | am Vortag bis 16:00 Uhr → 2 Tage vorher bis 16:00 Uhr | 1 jours | standard, pas encore mesuré |  |
+| Störung: eine Person wartet | oui | innerhalb von 1 Arbeitstag → innerhalb von 2 Arbeitstagen | 1 jours ouvrés | mesuré, 349 cas |  |
+| Störung: Tagesbericht | oui | am nächsten Tag bis 10:00 Uhr → nach 2 Tagen bis 10:00 Uhr | 1 jours | standard, pas encore mesuré |  |
+| Störung: Leistungsnachweis | oui | 3 Arbeitstage nach dem Einsatz → 4 Arbeitstage nach dem Einsatz | 3 jours ouvrés | mesuré, 4 cas |  |
+| Störung: Angabe fehlt | oui | innerhalb von 7 Tagen → innerhalb von 8 Tagen | 7 jours | mesuré, 299 cas |  |
+| Störung: Geld | oui | innerhalb von 5 Arbeitstagen → innerhalb von 6 Arbeitstagen | 5 jours ouvrés | mesuré, 11 cas |  |
+| Wie weit voraus geprüft wird | oui | 28 → 29 | 28 jours | standard, pas encore mesuré |  |
+| Zeit zum Widersprechen | oui | "24.0000000000000000" → "30.0000000000000000" | 24 Stunden | standard, pas encore mesuré |  |
+| Höchstens so viele Handgriffe auf einmal | oui | [true,25] → [true,31] | 25 Handgriffe | standard, pas encore mesuré |  |
+| Höchstens so viele Meldungen auf einmal | oui | [true,10] → [true,16] | 10 Meldungen | standard, pas encore mesuré |  |
 | Nachweis: Warnung vor Ablauf: darf der Zwilling das selbst anpassen? | oui | null → {"id":"32071d350b","vorher":null," | nein, nur du | mesuré par le niveau 5 lui-même |  |
 | Beim Nachtrag nachfassen: darf der Zwilling das selbst anpassen? | oui | null → {"id":"816767e15f","vorher":null," | nein, nur du | mesuré par le niveau 5 lui-même |  |
 | Aufgabe ohne Antwort weitergeben: darf der Zwilling das selbst anpassen? | oui | null → {"id":"d7cfba763f","vorher":24,"na | nein, nur du | mesuré par le niveau 5 lui-même |  |
-| Zeit für die Bestätigung nach dem Versand | oui | [24,"24"] → [25,"25"] | 24 (1 à 168) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Vor der Abfahrt: Erinnerung | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":97,"prioritaerAb":48, | 96 (1 à 336) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Vor der Abfahrt: dringende Erinnerung | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":49, | 48 (1 à 336) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Vor der Abfahrt: Einsatzleitung alarmieren | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":48, | 24 (1 à 336) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Vor der Abfahrt: Ersatz vorschlagen | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":48, | 8 (1 à 336) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Von der Erinnerung zur Weitergabe | oui | 12 → 13 | 12 (1 à 168) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
-| Leistungsnachweis: Weitergabe nach Ablehnungen | oui | [2,true,"2"] → [3,true,"3"] | 2 (2 à 10) | mesure demandée à COORD | 022200 : cinq minutes avant, tout de suite maintenant |
+| Zeit für die Bestätigung nach dem Versand | oui | [24,"24"] → [25,"25"] | 24 (1 à 168) | mesuré, 388 cas | 022200 : cinq minutes avant, tout de suite maintenant |
+| Vor der Abfahrt: Erinnerung | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":97,"prioritaerAb":48, | 96 (1 à 336) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
+| Vor der Abfahrt: dringende Erinnerung | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":49, | 48 (1 à 336) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
+| Vor der Abfahrt: Einsatzleitung alarmieren | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":48, | 24 (1 à 336) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
+| Vor der Abfahrt: Ersatz vorschlagen | oui | {"einfachAb":96,"prioritaerAb":48, → {"einfachAb":96,"prioritaerAb":48, | 8 (1 à 336) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
+| Von der Erinnerung zur Weitergabe | oui | 12 → 13 | 12 (1 à 168) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
+| Leistungsnachweis: Weitergabe nach Ablehnungen | oui | [2,true,"2"] → [3,true,"3"] | 2 (2 à 10) | standard, pas encore mesuré | 022200 : cinq minutes avant, tout de suite maintenant |
