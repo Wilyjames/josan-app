@@ -6,7 +6,7 @@
 //  Woran eine Probe das Dossier erkennt : an seiner Form im sessionStorage (dinge + schritteAus + modus), nie an einem Namen im Code ; an den Worten des Auftrags auf dem Schirm.
 // ============================================================
 import fs from "node:fs"; import path from "node:path";
-import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { weltFaelle, LEER } from "../planspiel-abnahme-1222/welt-faelle.mjs";
+import { bankStarten, KONTEN } from "../planspiel-abnahme-1222/bank.mjs"; import { weltFaelle, LEER } from "../planspiel-abnahme-1222/welt-faelle.mjs";
 const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; }, liste = (x) => String(x || "").split(",").filter(Boolean).map(Number);
 const DIST = arg("dist"), KARTE = arg("karte"), AUS = path.resolve(arg("aus", "/tmp/dossier-zehn")), ALT = arg("alt"), BREITEN = liste(arg("breite", "1440,390")), NUR = liste(arg("nur"));
 const AN = ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:loest_alles_1224", "josan:wily_plattform_1224", "zwilling:ziel_drei_plaene_1224", "planung:bester_plan_vor_senden_1224", "zwilling:nacht_probe_1224", "zwilling:dossier_1225"];
@@ -114,8 +114,13 @@ const PROBEN = [
   } },
   { nr: 10, titel: "Nachgelesen am Tag danach", wer: "SMART-3", async lauf({ bank, s, p, pr, bild, neu }) {
     const F = await fallFenster(s); pr(!!(F && F.zeile), "die offene Baustelle hat ihren Knopf", F && (F.text || JSON.stringify(F.orte))); if (!F || !F.zeile) return; await einsetzen(s, F); const wer = namen(await besetzt(bank.db)); pr(wer.length > 0, "besetzt, in der Basis gelesen", wer.join(", ")); await bild("geloest"); await s.zu();
-    const uhr = new Date(Date.now() + 864e5); let x = await neu({ uhr }); await smart(x); let t = await schirm(x.page); await x.bild(path.join(AUS, "10-tag-danach.png")); pr(new RegExp(`(${LEER}[^]{0,240}${GELOEST})|(${GELOEST}[^]{0,240}${LEER})`, "iu").test(t), "am Tag danach steht « geprüft » mit der Uhrzeit"); await x.zu();
-    await planAendern(bank, null, (b) => { for (const z of b.p) for (const q of z) q[1] = ""; }); x = await neu({ uhr }); await smart(x); t = await schirm(x.page); await x.bild(path.join(AUS, "10-wieder-offen.png")); pr(new RegExp(`(wieder offen|wieder da|zurück)[^.]{0,160}${LEER}|${LEER}[^.]{0,160}(wieder offen|wieder da|zurück)`, "iu").test(t), "die Person fällt weg : der Fall ist wieder offen");
+    // die Antwort hat ihren Platz in « Mein digitaler Zwilling » (SMART-3) ; Wily › Smart wird mitgelesen
+    const uhr = new Date(`${new Date(Date.now() + 864e5).toISOString().slice(0, 10)}T04:30:00Z`), zwei = async (n) => { let x = await neu({ uhr }); await x.geh("/mein_zwilling"); await x.ruhig(20000, 2500); await x.page.waitForTimeout(6000); const z = await schirm(x.page), gel = eng(await x.page.evaluate(() => [...document.querySelectorAll('[data-anker="zn.geloest"], [data-beweis]')].map((e) => { return e.innerText; }).join(" | "))); await x.bild(path.join(AUS, `10-${n}.png`)); await smart(x); const w = await schirm(x.page); await x.zu(); return { z, w, gel }; };
+    const geloest = new RegExp(`(${LEER}[^]{0,240}${GELOEST})|(${GELOEST}[^]{0,240}${LEER})`, "iu"), offen = new RegExp(`(wieder offen|wieder da)[^]{0,160}${LEER}|${LEER}[^]{0,160}(wieder offen|wieder da)`, "iu");
+    let r = await zwei("tag-danach"); pr(geloest.test(r.z), "am Tag danach steht « geprüft » mit der Uhrzeit", `${r.gel.slice(0, 300)} · in Wily : ${geloest.test(r.w) ? "auch" : "nicht"}`);
+    // die Person fällt weg durch die echte Tür des Plans : sonst blieben die Schicht-Zeilen des Servers beim alten Namen
+    await planAendern(bank, null, (b) => { for (const z of b.p) for (const q of z) { if (q[1]) q.splice(1, q.length - 1, ...q.slice(1).map((v) => (typeof v === "string" ? "" : Array.isArray(v) ? [] : v && typeof v === "object" ? {} : v))); } }); { const w = await woche(bank.db), als = (k) => bank.db.query("select set_config('request.jwt.claims', $1, false)", [k ? JSON.stringify({ sub: k.id, role: "authenticated" }) : ""]); await als(KONTEN.find((x) => x.drole === "master")); await bank.db.exec("set role authenticated"); try { const a = (await bank.db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [w.key.slice(10), JSON.stringify(w.wert)])).rows[0].r; if (!a || !a.ok) console.log("[zehn] Plan nicht geschrieben", JSON.stringify(a).slice(0, 200)); } finally { await bank.db.exec("reset role"); await als(null); } }
+    pr(namen(await besetzt(bank.db)).length === 0, "in der Basis steht niemand mehr"); r = await zwei("wieder-offen"); pr(offen.test(r.z), "die Person fällt weg : der Fall ist wieder offen", `${r.gel.slice(0, 300)} · in Wily : ${offen.test(r.w) ? "auch" : "nicht"}`);
   } },
 ];
 
