@@ -262,3 +262,6 @@ export function gegenAuftrag(x) {
     gesendet: g ? { ok: !!g.ok, offen: laufOffen(g), grund: g.ok ? null : (weg && weg.refus && weg.refus.text) || (g.refus && g.refus.text) || null } : null,
   };
 }
+
+/** « Sag mir jeden Tag um 7 Uhr: Wer fehlt heute? » : ein Dauerauftrag, auch mit Fragezeichen. Nur mit Uhrzeit, Doppelpunkt und Rhythmus. */
+export const dauerFrage = (x) => { const q = txt(x), d = /\d\s*(?:uhr)?\s*:\s+\S/iu.test(q) && dauerKontoAn() ? dauerAusSatz(q) : null; return !!(d && d.rhythmus); };

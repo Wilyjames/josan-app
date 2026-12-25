@@ -33,7 +33,7 @@ const REGELN = [
   (s, x) => (x.haus && /\bhat\s+(?:das\s+)?(?:schon|bereits)\s+(?:jemand|wer|einer)\s+gemeldet\b/iu.test(s) ? `Welche Probleme sind in ${x.haus} gemeldet?` : null),
   (s, x) => (x.P.length === 1 && /\b(?:noch\s+da|noch\s+drin)\s*,?\s*oder\s+(?:schon\s+)?(?:weg|ausgezogen|raus)\b/iu.test(s) && /\b(?:zimmer|haus|pension|wohnung|unterkunft)\b/iu.test(s) ? `Wo wohnt ${x.P[0]}?` : null),
   // « Kleinwagen 7 Verbrauch hoch, normal ist wie viel »
-  (s, x) => (x.w && /\bverbrauch\b/iu.test(s) && /\b(?:normal\p{L}*|üblich\p{L}*)\b.*\bwie\s?viel\b|\bwie\s?viel\b.*\b(?:normal\p{L}*|üblich\p{L}*)\b|\bzu\s+hoch\b.*\?/iu.test(s) ? `Wie hoch ist der Verbrauch von ${x.w}?` : null),
+  (s, x) => (x.w && /\bverbrauch\b/iu.test(s) && /(?:\b|\B(?=[äöüÄÖÜ]))(?:normal\p{L}*|üblich\p{L}*)\b.*\bwie\s?viel\b|\bwie\s?viel\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:normal\p{L}*|üblich\p{L}*)\b|\bzu\s+hoch\b.*\?/iu.test(s) ? `Wie hoch ist der Verbrauch von ${x.w}?` : null),
   // « welches Auto haben wir nächste Woche »
   (s, x) => { const m = /\bwelche[sn]?\s+(?:auto|fahrzeug|wagen)\s+(?:haben|hat|kriegen|bekommen|fahren)?\s*(?:wir|mein\s+team|mir)?\s*(nächste\s+woche|morgen|heute|diese\s+woche)\s*(?:haben|kriegen|bekommen|fahren)?\s*\??$/iu.exec(s); return m && x.drole === "teamleiter" && !x.P.length ? `Welches Auto hat mein Team ${m[1].toLowerCase()}?` : null; },
 ];

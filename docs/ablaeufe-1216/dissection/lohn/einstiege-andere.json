@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2863) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",

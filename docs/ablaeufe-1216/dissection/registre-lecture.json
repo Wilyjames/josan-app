@@ -2437,7 +2437,7 @@
     [
      152,
      168,
-     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : le refus repart si c'est encore LE nôtre (pruefTs), le Nachweis reprend ce qu'il portait ; miroir, Verlauf, cloches du refus retirées, la personne prévenue. Un nouveau dépôt ou un autre jugement l'arrête."
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : ne reprend que NOTRE refus (rec.pruefTs === am, état encore « abgelehnt », état d'avant connu et différent) ; remet st, motif, note, compteur, pruefTs d'avant ; écrit la copie serveur si dualSchreiben, journal ln_ablehnung_zurueckgenommen avec motif obligatoire, enlève les cloches du refus sauf ln-eingereicht, ferme l'entrée du refus, cloche au collaborateur dans sa langue (un envoi raté est seulement noté en console)"
     ]
    ]
   },
@@ -2498,6 +2498,16 @@
      1,
      19,
      "OF-1 : crochet qui lit les projets (projekteRepository.liste l.16, lecture) seulement si ln:projekt_buero_1203 est AN ; sinon null. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/useLnDokumente1225.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-25 : lecture seule des têtes de documents (dokumenteListeAbfrage, même clé de cache) pour que menu, cockpits et Aufgaben ne comptent plus manquant un Nachweis rempli dans l'app ; seulement pour les profils dont le menu LN lit déjà ces têtes ; null quand non lu ou en erreur : la liste compte alors comme sans elles"
     ]
    ]
   },

@@ -18,6 +18,7 @@ it("korrigieren und löschen verlangen den Grund ; beides geht zurück", async (
   const w = await karte("Lösch die Bürostunden von Max Muster am 22.12.: doppelt"); expect(id(w)).toBe("bs_weg"); const x = await ja(w); expect(da()).toEqual([]); await los(x); expect(da()).toHaveLength(1);
 });
 it("Büro-Monat : schließen und öffnen ; Fragen bleiben Fragen", async () => {
+  expect(grund(await karte("Schließ den Büro-Monat November ab"))).toContain("keine Büro-Stunden"); await ja(await karte("Trag 8 Bürostunden für Max Muster am 24.11. ein"));
   const z = await karte("Schließ den Büro-Monat November ab"); expect(id(z)).toBe("bs_monat_zu"); const l = await ja(z); expect(MEM["state:bueroabschluss"]["2026-11"].status).toBe("geschlossen"); expect(grund(await karte("Schließ den Büro-Monat November ab"))).toContain("schon geschlossen"); const o = await karte("Öffne den Büro-Monat November wieder: Stunden fehlen"); expect(id(o)).toBe("bs_monat_auf"); const m = await ja(o); await los(m); await los(l); expect(MEM["state:bueroabschluss"]["2026-11"].status).toBe("offen");
   expect(grund(await karte("Schließ den Büro-Monat Dezember ab"))).toContain("läuft noch"); for (const s of ["Wie viele Bürostunden hat Max Muster?", "Wer war gestern im Büro?", "Zeig die Bürostunden von Max Muster"]) expect(String(id(await karte(s))), s).not.toMatch(/^bs_/u);
 });

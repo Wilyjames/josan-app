@@ -884,7 +884,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:475 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -963,7 +963,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:475 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -1065,7 +1065,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:475 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -1219,7 +1219,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -1303,7 +1303,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -1405,7 +1405,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -15138,9 +15138,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id d'une ligne Büro de m01 datée du 27.11>",
     "stunden": 3.5,
@@ -15169,7 +15169,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:419",
+     "zeile": "src/modules/lohn/buero.js:417",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist geschlossen.",
@@ -15277,9 +15277,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
@@ -15350,9 +15350,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Geschäftsführung"
@@ -15416,9 +15416,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Lohnbuchhaltung",
@@ -15445,7 +15445,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:717",
+     "zeile": "src/modules/lohn/buero.js:715",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
@@ -15483,9 +15483,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id d'une ligne Büro de m01 datée du 27.11>",
     "akteur": "Geschäftsführung"
@@ -15511,7 +15511,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:494",
+     "zeile": "src/modules/lohn/buero.js:492",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist geschlossen.",
@@ -17280,7 +17280,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -17421,7 +17421,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -17497,7 +17497,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -17568,7 +17568,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -22456,9 +22456,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Lohnbuchhaltung",
@@ -22524,9 +22524,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 datée du 27.11>",
     "akteur": "Lohnbuchhaltung",
@@ -22592,9 +22592,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai : réouverture de novembre avant sa clôture",
@@ -22622,7 +22622,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:843",
+     "zeile": "src/modules/lohn/buero.js:841",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
@@ -22660,9 +22660,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id d'une ligne Büro validée de m01 datée du 27.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -24338,7 +24338,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -24480,7 +24480,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -24556,7 +24556,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -26362,9 +26362,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 datée du 27.11, jetée avant la clôture>",
     "akteur": "Lohnbuchhaltung",
@@ -26619,7 +26619,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -27651,7 +27651,7 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:445 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -28512,7 +28512,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"

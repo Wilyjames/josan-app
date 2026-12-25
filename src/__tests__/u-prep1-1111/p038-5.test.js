@@ -7,7 +7,11 @@ const text = APP.slice(i, i + 4).join("\n");
 const stueck = klammerAb(text, text.indexOf("{Object.entries(agg.perB)")).slice(1, -1);
 async function zeilen(perB) {
   const el = await jsxAusfuehren(stueck, { agg: { perB }, tt: (s) => s, fmtH: (m) => `${m}m` });
-  return el.map((z) => texte(elemente(z, (x) => x.typ === "span" && x.props.className === "mono")[0]));
+  // Depuis 9baefc13d63 (« chaque nombre ouvre ses parts »), chaque ligne est suivie de ses parts <ZahlTeile> : une par ligne, jamais une autre chose.
+  const reihen = el.filter((z) => z?.props?.className === "drow");
+  const teile = el.filter((z) => z?.props?.className !== "drow");
+  expect(teile.map((z) => z.props.k)).toEqual(reihen.map((z) => "bst:" + elemente(z, (x) => x.props?.className === "grow b").map((x) => texte(x))[0]));
+  return reihen.map((z) => texte(elemente(z, (x) => x.typ === "span" && x.props.className === "mono")[0]));
 }
 describe("A.u-prep1 · P038-5 — pluriel des Einsätze dans TOP BAUSTELLEN", () => {
   it("un seul Einsatz : singulier", async () => {

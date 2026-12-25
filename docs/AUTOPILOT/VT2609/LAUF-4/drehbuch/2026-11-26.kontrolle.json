@@ -20753,7 +20753,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:1516",
+     "zeile": "src/modules/lohn/buero.js:1514",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -20791,9 +20791,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "stunden": 3.5,
@@ -20830,7 +20830,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:395",
+     "zeile": "src/modules/lohn/buero.js:393",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -20871,9 +20871,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "stunden": 3.5,
@@ -20938,7 +20938,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -20946,7 +20946,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:411",
+     "zeile": "src/modules/lohn/buero.js:409",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -20956,7 +20956,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:397",
+     "zeile": "src/modules/lohn/buero.js:395",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec les mêmes valeurs, la porte réécrit la ligne (korrigiert.warStunden prend 3,5), ajoute une seconde ligne buero_bearbeitet et une seconde cloche ; rien ne détecte la répétition",
@@ -20966,7 +20966,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:440",
+     "zeile": "src/modules/lohn/buero.js:438",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_bearbeitet",
@@ -20976,7 +20976,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:448",
+     "zeile": "src/modules/lohn/buero.js:446",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -21023,9 +21023,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "stunden": 3.5,
@@ -21062,7 +21062,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -21113,9 +21113,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "notiz": "second onglet : note complétée",
@@ -21163,7 +21163,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:439",
+     "zeile": "src/modules/lohn/buero.js:437",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21274,7 +21274,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21292,7 +21292,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:310",
+     "zeile": "src/modules/lohn/buero.js:308",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même clef d'envoi, ou, sans clef, avec un contenu entièrement identique dans la fenêtre d'une minute, la porte REND la ligne déjà écrite : aucune seconde ligne, aucune seconde trace (garde D-IDEM du 14.10, buero.js:310 pour le contenu)",
@@ -21302,7 +21302,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:313",
+     "zeile": "src/modules/lohn/buero.js:311",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_erfasst",
@@ -21396,7 +21396,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -21497,7 +21497,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:312",
+     "zeile": "src/modules/lohn/buero.js:310",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21543,9 +21543,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
@@ -21611,7 +21611,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21629,7 +21629,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:655",
+     "zeile": "src/modules/lohn/buero.js:653",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même patch, la porte fusionne les mêmes valeurs (von et ts rafraîchis) et ajoute une seconde ligne de Verlauf ; la clé reste unique",
@@ -21639,7 +21639,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:656",
+     "zeile": "src/modules/lohn/buero.js:654",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_kondition",
@@ -21700,9 +21700,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
@@ -21743,7 +21743,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -21793,9 +21793,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m05",
     "patch": {
@@ -21845,7 +21845,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:655",
+     "zeile": "src/modules/lohn/buero.js:653",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -21891,9 +21891,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Geschäftsführung",
@@ -21966,7 +21966,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21974,7 +21974,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:535",
+     "zeile": "src/modules/lohn/buero.js:533",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -21984,7 +21984,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:537",
+     "zeile": "src/modules/lohn/buero.js:535",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même mois, les lignes déjà validées sont sautées (e.geprueft) : n vaut 0, ni écriture, ni ligne de Verlauf, ni cloche",
@@ -21994,7 +21994,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:542",
+     "zeile": "src/modules/lohn/buero.js:540",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geprueft",
@@ -22004,7 +22004,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:552",
+     "zeile": "src/modules/lohn/buero.js:550",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -22058,9 +22058,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Qualitätsmanagement",
@@ -22094,7 +22094,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -22144,9 +22144,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Lohnbuchhaltung",
@@ -22191,7 +22191,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:541",
+     "zeile": "src/modules/lohn/buero.js:539",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -22237,9 +22237,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-10",
     "akteur": "Lohnbuchhaltung",
@@ -22305,7 +22305,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22313,7 +22313,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:717",
+     "zeile": "src/modules/lohn/buero.js:715",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22328,7 +22328,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:777",
+     "zeile": "src/modules/lohn/buero.js:775",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le mois déjà clos, la porte relit l'état et refuse : la photo figée n'est pas écrasée, aucune seconde ligne de Verlauf, aucun second avis",
@@ -22338,7 +22338,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:780",
+     "zeile": "src/modules/lohn/buero.js:778",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geschlossen",
@@ -22348,7 +22348,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:809",
+     "zeile": "src/modules/lohn/buero.js:807",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -22402,9 +22402,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-10",
     "akteur": "Qualitätsmanagement",
@@ -22439,7 +22439,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -22489,9 +22489,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-10",
     "akteur": "Geschäftsführung",
@@ -22539,7 +22539,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:777",
+     "zeile": "src/modules/lohn/buero.js:775",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
@@ -22587,9 +22587,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "akteur": "Geschäftsführung",
@@ -22652,7 +22652,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22660,7 +22660,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:492",
+     "zeile": "src/modules/lohn/buero.js:490",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22670,7 +22670,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:473",
+     "zeile": "src/modules/lohn/buero.js:471",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà validée, la porte reconstruit le haken (ts neuf), ajoute une seconde ligne de Verlauf ; la cloche garde son id déterministe et ne s'empile pas",
@@ -22680,7 +22680,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:499",
+     "zeile": "src/modules/lohn/buero.js:497",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_geprueft",
@@ -22690,7 +22690,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:511",
+     "zeile": "src/modules/lohn/buero.js:509",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -22746,9 +22746,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "akteur": "Qualitätsmanagement",
@@ -22782,7 +22782,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -22833,9 +22833,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id de la ligne Büro de m03 du 26.11, rendue par eintragen>",
     "akteur": "Lohnbuchhaltung",
@@ -22880,7 +22880,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:498",
+     "zeile": "src/modules/lohn/buero.js:496",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -32971,7 +32971,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -33119,7 +33119,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -33207,7 +33207,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -33316,7 +33316,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -41703,9 +41703,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "stunden": 3.5,
@@ -41742,7 +41742,7 @@
      "porte": "bueroRepository.bearbeiten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -41831,7 +41831,7 @@
      "porte": "bueroRepository.eintragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -41879,9 +41879,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Lohnbuchhaltung",
@@ -41917,7 +41917,7 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -41965,9 +41965,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
@@ -42008,7 +42008,7 @@
      "porte": "bueroRepository.konditionSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42056,9 +42056,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 du 26.11, rendue par eintragen>",
     "akteur": "Lohnbuchhaltung",
@@ -42094,7 +42094,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42143,9 +42143,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture du Büro-Monat d'octobre, refermé le soir même",
@@ -42181,7 +42181,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42229,9 +42229,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Lohnbuchhaltung",
@@ -42265,7 +42265,7 @@
      "porte": "bueroRepository.monatPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42313,9 +42313,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:710",
+   "torOrt": "src/modules/lohn/buero.js:708",
    "eingabe": {
     "monat": "2026-10",
     "akteur": "Lohnbuchhaltung",
@@ -42350,7 +42350,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42398,9 +42398,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "akteur": "Lohnbuchhaltung",
@@ -42434,7 +42434,7 @@
      "porte": "bueroRepository.pruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42483,9 +42483,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
@@ -42521,7 +42521,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -42570,9 +42570,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id de la ligne Büro de m05 du 26.11, jetée par loeschen>",
     "akteur": "Lohnbuchhaltung",
@@ -42607,7 +42607,7 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -53865,9 +53865,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Lohnbuchhaltung",
@@ -53885,7 +53885,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:688"
+    "quelle": "src/modules/lohn/buero.js:686"
    },
    "lesen": [
     {
@@ -53903,11 +53903,11 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:688",
+     "zeile": "src/modules/lohn/buero.js:686",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:688"
+     "quelle": "src/modules/lohn/buero.js:686"
     }
    ],
    "deckt": [
@@ -53941,9 +53941,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Lohnbuchhaltung",
@@ -54004,7 +54004,7 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -54012,14 +54012,14 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:695",
+     "zeile": "src/modules/lohn/buero.js:693",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine Kondition vorhanden",
-      "quelle": "src/modules/lohn/buero.js:693"
+      "quelle": "src/modules/lohn/buero.js:691"
      },
      "gelesen": "une seule ligne buero_kondition_entfernt ; la clé de m03 a disparu une seule fois, le second appel ne trouve plus rien"
     },
@@ -54027,7 +54027,7 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:695",
+     "zeile": "src/modules/lohn/buero.js:693",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur l'homme dont la clé est déjà retirée, la porte relit la liste, ne trouve aucune condition et refuse : aucune seconde ligne de Verlauf",
@@ -54037,7 +54037,7 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:697",
+     "zeile": "src/modules/lohn/buero.js:695",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_kondition_entfernt",
@@ -54106,9 +54106,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Qualitätsmanagement",
@@ -54144,7 +54144,7 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -54194,9 +54194,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:686",
+   "torOrt": "src/modules/lohn/buero.js:684",
    "eingabe": {
     "maId": "m03",
     "akteur": "Geschäftsführung",
@@ -54209,7 +54209,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Kondition vorhanden",
-    "quelle": "src/modules/lohn/buero.js:693",
+    "quelle": "src/modules/lohn/buero.js:691",
     "werte": [
      {
       "was": "collision du magasin",
@@ -54245,11 +54245,11 @@
      "porte": "bueroRepository.konditionEntfernen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:696",
+     "zeile": "src/modules/lohn/buero.js:694",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine Kondition vorhanden",
-     "quelle": "src/modules/lohn/buero.js:693",
+     "quelle": "src/modules/lohn/buero.js:691",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -54293,9 +54293,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 du 26.11, rendue par eintragen>",
     "akteur": "Lohnbuchhaltung",
@@ -54313,7 +54313,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:338"
+    "quelle": "src/modules/lohn/buero.js:336"
    },
    "lesen": [
     {
@@ -54331,11 +54331,11 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:338",
+     "zeile": "src/modules/lohn/buero.js:336",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:338"
+     "quelle": "src/modules/lohn/buero.js:336"
     }
    ],
    "deckt": [
@@ -54372,9 +54372,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 du 26.11, rendue par eintragen>",
     "akteur": "Lohnbuchhaltung",
@@ -54435,7 +54435,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -54443,7 +54443,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:327",
+     "zeile": "src/modules/lohn/buero.js:325",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -54453,7 +54453,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:325",
+     "zeile": "src/modules/lohn/buero.js:323",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne déjà à la corbeille, la porte rend false avant tout contrôle : aucune seconde ligne de Verlauf, le motif du premier appel reste",
@@ -54463,7 +54463,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:343",
+     "zeile": "src/modules/lohn/buero.js:341",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_geloescht",
@@ -54543,9 +54543,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 du 26.11, rendue par eintragen>",
     "akteur": "Qualitätsmanagement",
@@ -54581,7 +54581,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -54632,9 +54632,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:323)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.loeschen (src/modules/lohn/buero.js:321)",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:323",
+   "torOrt": "src/modules/lohn/buero.js:321",
    "eingabe": {
     "id": "<id d'une ligne Büro de m05 du 26.11, rendue par eintragen>",
     "akteur": "Geschäftsführung",
@@ -54681,7 +54681,7 @@
      "porte": "bueroRepository.loeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:342",
+     "zeile": "src/modules/lohn/buero.js:340",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -54728,9 +54728,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-10",
     "grund": "",
@@ -54766,7 +54766,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:844",
+     "zeile": "src/modules/lohn/buero.js:842",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -54804,9 +54804,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture du Büro-Monat d'octobre, refermé le soir même",
@@ -54873,7 +54873,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -54881,7 +54881,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:843",
+     "zeile": "src/modules/lohn/buero.js:841",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -54896,7 +54896,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:853",
+     "zeile": "src/modules/lohn/buero.js:851",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le mois déjà rouvert, la porte relit l'état et refuse : aucune seconde ligne de Verlauf, aucun second avis",
@@ -54906,7 +54906,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:854",
+     "zeile": "src/modules/lohn/buero.js:852",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geoeffnet",
@@ -54916,7 +54916,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:866",
+     "zeile": "src/modules/lohn/buero.js:864",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -54988,9 +54988,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture du Büro-Monat d'octobre, refermé le soir même",
@@ -55026,7 +55026,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -55076,9 +55076,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:836",
+   "torOrt": "src/modules/lohn/buero.js:834",
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
@@ -55127,7 +55127,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:853",
+     "zeile": "src/modules/lohn/buero.js:851",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
@@ -55175,9 +55175,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "",
@@ -55195,7 +55195,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:590"
+    "quelle": "src/modules/lohn/buero.js:588"
    },
    "lesen": [
     {
@@ -55213,11 +55213,11 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:590",
+     "zeile": "src/modules/lohn/buero.js:588",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:590"
+     "quelle": "src/modules/lohn/buero.js:588"
     }
    ],
    "deckt": [
@@ -55254,9 +55254,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
@@ -55321,7 +55321,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -55329,14 +55329,14 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:597",
+     "zeile": "src/modules/lohn/buero.js:595",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Eintrag ist nicht geprüft",
-      "quelle": "src/modules/lohn/buero.js:597"
+      "quelle": "src/modules/lohn/buero.js:595"
      },
      "gelesen": "une seule reprise (un seul gepruefetZurueck, une seule ligne buero_pruefung_aufgehoben) et une seule cloche chez m01"
     },
@@ -55344,7 +55344,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:595",
+     "zeile": "src/modules/lohn/buero.js:593",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne dont le haken est déjà retiré, la porte relit la ligne et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -55354,7 +55354,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:604",
+     "zeile": "src/modules/lohn/buero.js:602",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_pruefung_aufgehoben",
@@ -55364,7 +55364,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:611",
+     "zeile": "src/modules/lohn/buero.js:609",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -55426,9 +55426,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
@@ -55464,7 +55464,7 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -55515,9 +55515,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:586)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:584)",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:586",
+   "torOrt": "src/modules/lohn/buero.js:584",
    "eingabe": {
     "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : second onglet, même ligne",
@@ -55530,7 +55530,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Eintrag ist nicht geprüft",
-    "quelle": "src/modules/lohn/buero.js:597",
+    "quelle": "src/modules/lohn/buero.js:595",
     "werte": [
      {
       "was": "collision du magasin",
@@ -55566,11 +55566,11 @@
      "porte": "bueroRepository.pruefungAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:603",
+     "zeile": "src/modules/lohn/buero.js:601",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Eintrag ist nicht geprüft",
-     "quelle": "src/modules/lohn/buero.js:597",
+     "quelle": "src/modules/lohn/buero.js:595",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -63448,7 +63448,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -63610,7 +63610,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -63696,7 +63696,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -63798,7 +63798,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -68109,9 +68109,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id de la ligne Büro de m05 du 26.11, jetée par loeschen>",
     "akteur": "Lohnbuchhaltung",
@@ -68172,7 +68172,7 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -68180,14 +68180,14 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:359",
+     "zeile": "src/modules/lohn/buero.js:357",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Eintrag ist nicht im Papierkorb",
-      "quelle": "src/modules/lohn/buero.js:359"
+      "quelle": "src/modules/lohn/buero.js:357"
      },
      "gelesen": "une seule ligne reprise et une seule ligne buero_wiederhergestellt au Verlauf"
     },
@@ -68195,7 +68195,7 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:357",
+     "zeile": "src/modules/lohn/buero.js:355",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà revenue, la porte relit la ligne, voit qu'elle n'est plus à la corbeille et refuse : aucune seconde ligne de Verlauf",
@@ -68205,7 +68205,7 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:364",
+     "zeile": "src/modules/lohn/buero.js:362",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_wiederhergestellt",
@@ -68284,9 +68284,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id de la ligne Büro de m05 du 26.11, jetée par loeschen>",
     "akteur": "Qualitätsmanagement",
@@ -68321,7 +68321,7 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:904",
+     "zeile": "src/modules/lohn/buero.js:902",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
@@ -68371,9 +68371,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:353)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.wiederherstellen (src/modules/lohn/buero.js:351)",
    "tor": "bueroRepository.wiederherstellen",
-   "torOrt": "src/modules/lohn/buero.js:353",
+   "torOrt": "src/modules/lohn/buero.js:351",
    "eingabe": {
     "id": "<id de la ligne Büro de m05 du 26.11, jetée par loeschen>",
     "akteur": "Geschäftsführung",
@@ -68385,7 +68385,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Eintrag ist nicht im Papierkorb",
-    "quelle": "src/modules/lohn/buero.js:359",
+    "quelle": "src/modules/lohn/buero.js:357",
     "werte": [
      {
       "was": "collision du magasin",
@@ -68421,11 +68421,11 @@
      "porte": "bueroRepository.wiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:363",
+     "zeile": "src/modules/lohn/buero.js:361",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Eintrag ist nicht im Papierkorb",
-     "quelle": "src/modules/lohn/buero.js:359",
+     "quelle": "src/modules/lohn/buero.js:357",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -68697,7 +68697,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -68856,7 +68856,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -68943,7 +68943,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -69049,7 +69049,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -73971,9 +73971,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:390)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.bearbeiten (src/modules/lohn/buero.js:388)",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:390",
+   "torOrt": "src/modules/lohn/buero.js:388",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "stunden": 3.5,
@@ -74061,9 +74061,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:521)",
    "tor": "bueroRepository.monatPruefen",
-   "torOrt": "src/modules/lohn/buero.js:523",
+   "torOrt": "src/modules/lohn/buero.js:521",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Geschäftsführung",
@@ -74147,9 +74147,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:465)",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:467",
+   "torOrt": "src/modules/lohn/buero.js:465",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
     "akteur": "Geschäftsführung",
@@ -77385,9 +77385,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionSetzen (src/modules/lohn/buero.js:646)",
    "tor": "bueroRepository.konditionSetzen",
-   "torOrt": "src/modules/lohn/buero.js:648",
+   "torOrt": "src/modules/lohn/buero.js:646",
    "eingabe": {
     "maId": "m03",
     "patch": {
