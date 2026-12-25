@@ -17,6 +17,7 @@ import { BEGRIFFE, MUSTER } from "./begriffe.js";
 
 export const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 export const teile = (t) => flach(t).split(/[^a-z0-9]+/).filter(Boolean);
+const NUR_ZEIT_UND_ALLE = /^(?:(?:am|im|in|für|fuer|der|die|das|den|dem|unser|unsere|diese[rsnm]?|nächste[rsnm]?|kommende[rsnm]?|noch|schon|denn|auch|wirklich|heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche|monat|alle[sn]?|jede[rsn]?|überall|soweit)(?:\s+|$))+$/iu;
 const mittag = (iso) => { const [j, m, d] = iso.split("-").map(Number); return new Date(j, m - 1, d, 12); };
 
 // ------------------------------------------------------------ les idées
@@ -292,6 +293,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   if (dinge.length === 1) { f.artikel = dinge[0]; f.verstanden.push({ feld: "artikel", wert: dinge[0], text: genannt[1].trim() }); }
   if (nummer.length === 1) { f.fahrzeug = nummer[0]; f.verstanden.push({ feld: "fahrzeug", wert: nummer[0], text: genannt[1].trim() }); }
   if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
+  if (f.unbekannt && NUR_ZEIT_UND_ALLE.test(f.unbekannt)) f.unbekannt = null;   // « Ist am Dienstag alles besetzt? » : « am Dienstag alles » ist kein Name
   // « für Muster AG » : eine Firma, die in den Stammdaten nicht steht. Sie wird genannt, nie die Antwort für alle gegeben (S1, 24.12.).
   if (!f.kunde && !f.unbekannt && (woerter.kunden || []).length) { const firma = FIRMA.exec(String(text).replace(/[〔〕]/g, " ")); if (firma && !(f.baustelle && firma[1].includes(f.baustelle))) f.unbekannt = firma[1]; }
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
