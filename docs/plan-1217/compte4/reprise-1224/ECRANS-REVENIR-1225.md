@@ -122,4 +122,4 @@ Z1, laissé et à savoir : Stammdaten au téléphone replie chaque section sur u
 
 **Onglets de FONCTIONS-1 : 02.11. → 17.12. → aujourd'hui.** Koordination, Alle Aufgaben, Ziele, Überwachung, Berichte, Meine Aufgaben : là les trois fois. Wochenplan, Wochen-Übersicht, Wochenbilanz, Cockpit (« Tagesübersicht ») : là les trois fois. Durchführung : là les trois fois. Projekte : une page le 02.11., cinq onglets le 17.12. et aujourd'hui. Projektierung : n'existait pas le 02.11. Aucun écran de ces modules n'a perdu son onglet. Le choix de semaine de l'entête se montre sur les mêmes pages les trois fois.
 Gardé exprès : au téléphone, une longue liste défile dans sa boîte (ordre du Chef, 24.12.).
-Pas regardé à l'œil au téléphone : Projektierung ouverte sur un dossier, Team.
+Regardé aussi : Lage de la Einsatzleitung, du Teamleiter et de la Geschäftsführung (1440) ; Lage, Team et la saisie « Von Hand erfassen » de la Projektierung (390) : rien ne manque. Pas regardé : une Projektierung déjà enregistrée (le monde inventé n’en a pas).
