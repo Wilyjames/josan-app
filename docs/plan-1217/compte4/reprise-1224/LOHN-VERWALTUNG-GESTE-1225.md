@@ -57,7 +57,11 @@ Rejouées dans l'app (banc, sans IA, profil Verwaltung, 1440) sur c4/a6-wily-122
 
 ## Ce qui manque
 1. La pose, la clé et la relecture en production.
-2. La ville ouverte directement, stand 56, 390 et 1440. Lohn : le même cas (« 10 Personen ohne Stundensatz ») et la même solution (« Stundensatz eintragen ») y sont ; le bouton n'a pas été appuyé dans la ville. Verwaltung : les Nachweise y sont avec leur solution (vu à 1440). PSA sous le minimum et Kosten sans chantier : pas vus à l'ouverture, ni dans le bâtiment Verwaltung (1440). À faire.
+2. La ville ouverte directement. Corrigé le 26.12. : PSA et Kosten y sont déjà, avec leur bouton ; je n'avais regardé que le bâtiment Verwaltung. Joué sur le code du 57 (ee99bffd06b) avec ma branche :
+   - Lohn : le même cas et la même solution. Bouton pas appuyé dans la ville.
+   - PSA, bâtiment Materialwirtschaft : « Bestellung eintragen », écrit 1 commande, « Rückgängig » l'enlève (chefin ; retour lu à 390 seulement).
+   - Kosten, bâtiment Statistiker : « Alle 11 Vorschläge annehmen » écrit 11 décisions, « Rückgängig » les enlève (chefin, 1440). Pas atteint à 390. La Verwaltung a « Aufgabe an die Statistik » (vu, pas appuyé).
+   - À faire côté page (LOTS-VILLE) : montrer PSA aussi dans le bâtiment Verwaltung ; les nombres du Statistiker comptent les cartes (« 4 », « 6 », « 5 Kostenposten ») et non les 11 Kosten.
 3. Les gestes notés EXISTE : à appuyer. Stundensatz à 390 : fait.
 4. Autres profils : Geschäftsführung jouée à 1440 seulement, Administrator à 390 seulement. Pas atteints chez eux : clôture du Büro (cas ouverts), Schulungen. Les lignes vues sont les mêmes que pour Lohn et Verwaltung.
 5. La pièce `ZwillingHier` est posée aussi dans Lohn (Stundensatz qui manque), PSA (stock sous le minimum) et Kosten (dépense sans chantier). Branche `c4/a6-hier-1225`, `bbd0056b39f`, sur le stand 56. Joué dans l'app sur ce stand, à 390 et 1440, chaque fois avec « Rückgängig » : Lohn (lohn, chefin, master), PSA (verwaltung, chefin, master), Kosten (verwaltung : Aufgabe an die Statistik ; chefin et master : Vorschlag annehmen). Schulungen : rien posé, l'écran n'a pas d'avertissement sans solution.
