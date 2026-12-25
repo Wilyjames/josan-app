@@ -36,6 +36,10 @@ describe("die Woche geht mit in die Stadt", () => {
 const e = (id, mehr = {}) => ({ id, regel: "tuev", was: `Sache ${id}`, wer: "Testdorf BÜ", schwere: "orange", tag: "2026-12-26", meins: true, ...mehr }), loesen = (l) => ({ ursache: "fahrzeug", dinge: l.map((x) => ({ id: `fahrzeug:${x.id}` })), eigen: l[0].regel !== "lose", erste: l[0].regel === "posten" && l.length === 1 ? `einsetzen-${l[0].id}` : `alle-${l[0].regel}` });
 const liste = (eintraege, mehr = {}) => ({ gelesen: true, eintraege, laedt: [], nichtGelesen: [], gruppen: [{ regel: "tuev", thema: "TÜV läuft ab" }], ...mehr });
 describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
+  it("der berechnete Fall ohne Namen, Ort und Knopf wiederholt die Meldungen : kein zweiter Schritt ; nennt er etwas, oder steht er allein, bleibt er", () => {
+    const fall = (mehr) => ({ ...e("stunden-ohne-lv"), art: "fall", wer: null, ...mehr }), knopf = (l) => (l.some((x) => x.art === "fall") ? null : loesen(l)), wie = (l) => wocheFertig(liste(l), { jetzt: JETZT, loesen: knopf }).schritte.map((x) => x.eintrag.id);
+    expect([wie([e("a"), fall()]), wie([e("a"), fall({ wo: "Testdorf BÜ" })]), wie([fall()])]).toEqual([["a"], ["a", "stunden-ohne-lv"], ["stunden-ohne-lv"]]);
+  });
   it("die Zeile nennt niemanden, der Knopf kennt die Person : sie steht da ; ohne Namen bleibt es leer", () => {
     const x = { ...e("a"), wer: null }, mit = (namen) => wocheFertig(liste([x]), { jetzt: JETZT, loesen: () => ({ ursache: "nachweis", dinge: namen.map((n, i) => ({ id: `kompass:ma_nicht_planbar:${i}`, name: "Nachweis", ...(n ? { namen: [n] } : {}) })), eigen: true, erste: "x" }) }).schritte[0].ort;
     expect([mit(["Ida Beispiel"]), mit(["Ida Beispiel", "Linus Muster", "Alba Testmann", "Bruno Probe"]), mit([""])]).toEqual(["Ida Beispiel", "Ida Beispiel, Linus Muster, Alba Testmann +1", ""]);
@@ -65,6 +69,19 @@ describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
   it("Lohn : Stunden, die nicht zum Plan passen, sind sein Schritt (die Liste hat dafür nur eine Zahl) ; was andere tragen und er regeln kann, steht als Hilfe da, nie eine bloße Aufgabe", () => {
     const l = (n) => ({ ...liste([e("a", { meins: false }), e("b", { meins: false, regel: "lose" })]), zahlen: { lohnStunden: n } }), lo = (x) => ({ ...loesen(x), eigen: x[0].id !== "b" }), f = (n, profil) => wocheFertig(l(n), { jetzt: JETZT, loesen: lo, profil });
     expect([f(3, "lohn").schritte.length, f(3, "lohn").danach.map((x) => x.id), f(3, "lohn").helfen.map((x) => x.eintrag.id)]).toEqual([0, ["lohn-stunden"], ["a"]]); expect(f(0, "lohn").danach).toEqual([]); expect(f(3, "chefin").danach).toEqual([]);
+  });
+  it("Lohn : der Monat steht mit den Worten der Tafel da, nur was an ihm ist und ein echter Knopf löst ; nach dem Zahltag zählt er in der Woche ; lädt oder ungelesen wird gesagt", () => {
+    const st = (id, mehr = {}) => ({ id, name: "Prüfung", stand: "offen", beiMir: true, grund: ["165 Schichten haben keinen Stundensatz"], ...mehr }), kette = (...l) => ({ kette: { name: "Lohn-Monat 11.2026", schritte: l } }), lo = (l) => ({ ursache: l[0].sache.ursache, dinge: l[0].sache.dinge, eigen: l[0].ids[0] !== "lohnschritt:abrechnung", erste: "x" });
+    const w = (lohn, zahlen) => wocheFertig({ ...liste([]), ...(zahlen ? { zahlen } : {}) }, { jetzt: JETZT, loesen: lo, profil: "lohn", lohn }), a = w(kette(st("pruefung"), st("freigabe", { beiMir: false }), st("abrechnung")));
+    expect(a.schritte).toEqual([]); expect(a.danach.map((x) => [x.id, x.titel, x.ort])).toEqual([["lohnschritt:pruefung", "Prüfung: 165 Schichten haben keinen Stundensatz", "Lohn-Monat 11.2026"]]); expect(a.danach[0].loesen.dinge).toEqual([{ id: "lohnschritt:pruefung", name: "Prüfung", grund: "165 Schichten haben keinen Stundensatz" }]);
+    expect(w(kette(st("pruefung", { stand: "haengt" }))).schritte.map((x) => x.id)).toEqual(["lohnschritt:pruefung"]); expect(w({ kette: null, laedt: true })).toMatchObject({ laedt: true, zaehlt: false }); expect(w({ kette: null, laedt: false, fehlt: true })).toMatchObject({ ganz: false, fehlt: ["Lohn-Monat"] }); expect(w({ kette: null, laedt: false, fehlt: false }).ganz).toBe(true);
+    const x = a.danach[0]; expect(nachDruck([], x, { getan: ["lohnschritt:pruefung"], rest: true })).toEqual([]); expect(nachDruck([], x, { getan: ["lohnschritt:pruefung"] })).toEqual([x]);
+  });
+  it("sein eigenes Haus : was die Liste nicht nennt, steht auch da ; ein Tag dieser Woche zählt, ohne Tag kommt es danach ; nichts doppelt ; lädt oder ungelesen wird gesagt", () => {
+    const z = (ursache, id, name, grund = "Eine Mitfahrt ist nicht eingetragen.") => ({ ursache, dinge: [{ id, name, grund }] }), lo = (l) => (l[0].sache ? { ...l[0].sache, eigen: l[0].sache.ursache !== "lose", erste: "x" } : loesen(l)), w = (haus, l = []) => wocheFertig(liste(l), { jetzt: JETZT, loesen: lo, profil: "fuhrpark", haus: { name: "Fuhrpark", ...haus } });
+    const a = w({ zeilen: [z("fahrt", "ohnefahrt:2026-12-25:Testdorf BÜ", "Testdorf BÜ: 1 Person ohne eingetragene Fahrt"), z("uebernahme", "fahrzeug:f1", "XX-UE 100"), z("lose", "fahrzeug:f2", "XX-UE 200"), z("fahrzeug", "fahrzeug:a", "steht schon in der Liste"), z("fahrt", "ohnefahrt:2027-01-08:Nord", "Nord")] }, [e("a")]);
+    expect(a.schritte.map((x) => x.id)).toEqual(["eintrag:a", "haus:ohnefahrt:2026-12-25:Testdorf BÜ"]); expect(a.danach.map((x) => x.titel)).toEqual(["XX-UE 100", "Nord"]); expect(a.schritte[1].ort).toBe("Eine Mitfahrt ist nicht eingetragen");
+    expect(w({ zeilen: null, laedt: true })).toMatchObject({ laedt: true, zaehlt: false }); expect(w({ zeilen: null, laedt: false, fehlt: true })).toMatchObject({ ganz: false, fehlt: ["Fuhrpark"] }); expect(w({ zeilen: [], laedt: false, fehlt: false }).ganz).toBe(true);
   });
   it("was « fertig » nicht zählt, wird genannt : später, ohne Tag, dringend bei anderen", () => {
     const w = wocheFertig(liste([e("a", { tag: "2026-12-30" }), e("b", { tag: "2026-12-29" }), e("c", { tag: "", schwere: "info" }), e("d", { meins: false, schwere: "rot" }), e("f", { meins: false }), e("g", { entscheidet: "Chefin", dringend: true })]), { jetzt: JETZT, loesen });

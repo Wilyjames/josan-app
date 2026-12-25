@@ -25,6 +25,9 @@ import { fristKettenMerken } from "../../ketten/fristKettenJetzt.js";
 import { erneuerungVorschlaege } from "../../ketten/erneuerung.js";
 import { messungLeihen } from "../../../modules/zwillingZustand/zustand.js";
 import { emptyBlock } from "../../woche.js";
+import { _dokuVergessen } from "../wirkung/projektDoku1225.js";
+import { _bancDokuClientSetzen } from "../../../modules/projekte/projektDokuRepository.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 const NAME = "Anna Probe", woche = () => { const b = emptyBlock(), row = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }; b.titles = Array(7).fill(""); for (const d of [0, 4]) { b.titles[d] = "Bahnhof Muster"; b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Kunde Muster", anr: "A-77" }; row.perDay[d] = { funktion: "100 SI", gemeldet: NAME, abgerechnet: "", auto: "" }; } b.pers.push(row); return { tag: "KW 2", monday: new Date(2027, 0, 11).toISOString(), blocks: [b] }; };
 const fund = async (id) => ausloeserAlle().find((a) => a.id === id).finden(new Map());
@@ -38,8 +41,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
 describe("die Türen, die im Register fehlten", () => {
-  it("147 Abläufe : zwölf mit Tür, 135 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
-    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(12); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
+  it("147 Abläufe : dreizehn mit Tür, 134 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
+    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(13); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
     for (const a of ids) { expect(ABLAUF_DOMAENE[a], a).toBeTruthy(); expect(gestenAlle().filter((g) => g.ablauf === a), a).toHaveLength(1); } for (const z of ALLE_TUEREN_WARUM) expect(z[3].length, z[0]).toBeGreaterThan(15);
     const an = gestenAlle().length; _bancGestenLeeren(); _bancLaufLeeren(); wirkungKarteSetzen((k) => k !== ALLE_TUEREN_SCHALTER); for (const d of Object.values(DOMAENE)) d.registrieren(); expect(an - gestenAlle().length).toBe(147); expect(gestenAlle().some((g) => ids.includes(g.ablauf))).toBe(false);
   });
@@ -65,6 +68,16 @@ describe("die Türen, die im Register fehlten", () => {
     const id = "pj.projekte.ablauf.projektAbschluss.projektArchivieren"; M.kv["state:projekte"] = [{ id: "p1", titel: "Alt", anrs: ["A-1"], zeitraum: { von: "2026-10-01", bis: "2026-12-01" } }, { id: "p2", titel: "Läuft", anrs: ["A-2"], zeitraum: { von: "2026-10-01", bis: "2027-12-01" } }];
     const { f, g, e, r } = await tun(id), p = () => M.kv["state:projekte"][0]; expect(f.map((x) => x.ctx.id)).toEqual(["p1"]); expect(p()).toMatchObject({ archiviert: true, archiviertVon: "Chef Test" }); await g.rueckgaengig(e, ctx, r); expect(p().archiviert).toBe(false);
     M.kv["state:rechnreg"] = { rows: [{ nr: "R-1", anr: "A-1", offen: 900, status: "offen" }] }; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/wieder etwas offen/u); expect(p().archiviert).toBe(false);
+  });
+  it("die Dokumentation der abgeschlossenen Woche : ein Entwurf je Baustelle mit Arbeit, nach Ja ; liegt ein Blatt da oder fällt eine Lesung, wird nichts geschrieben", async () => {
+    const id = "pj.projekte.ablauf.projektDoku.projektDokuSpeichern", blatt = [], ruf = []; _dokuVergessen(); _readFromFuerBank({ "projekte:dokumentation_1214": "an" });
+    _bancDokuClientSetzen({ rpc: async (fn, a) => { ruf.push(fn); if (fn === "projekt_doku_lesen") return { data: structuredClone(blatt), error: null }; blatt.push({ id: "b" + blatt.length, baustelle: a.p_baustelle, kw: a.p_kw, zustand: "gespeichert", inhalt: a.p_inhalt }); return { data: blatt.at(-1), error: null }; } });
+    try {
+      vi.setSystemTime(new Date("2027-01-18T07:00:00Z")); M.kv["state:projekte"] = [{ id: "p1", titel: "Bahnhof Muster", anrs: ["A-77"] }, { id: "p2", titel: "Woanders", pnr: "P-99", anrs: ["A-99"] }];
+      const { f, g, e, r } = await tun(id); expect(f.map((x) => x.ctx)).toEqual([{ id: "p1", kw: "2027-W02" }]); expect(gesteDeckel(g)).toBe(3); expect(r).toEqual({ anzahl: 1 }); expect(blatt).toHaveLength(1); expect(blatt[0].inhalt.summe.schichten).toBe(2);
+      await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/nichts geschrieben/u); _dokuVergessen(); _alleTuerenVergessen(); expect(await fund(id)).toEqual([]); expect(ruf.filter((x) => x === "projekt_doku_speichern")).toHaveLength(1);
+      blatt.length = 0; _dokuVergessen(); M.gefallen = "state:ln"; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/nicht gelesen/u); expect(blatt).toHaveLength(0);
+    } finally { _bancDokuClientSetzen(null); _readFromFuerBank(null); }
   });
   it("eine Baustelle ohne Projekt wird ein Projekt, höchstens nach Ja, und geht zurück", async () => {
     const id = "pj.projekte.ablauf.projektAufsetzen.projektAnlegen", { f, g, e, r } = await tun(id), l = () => M.kv["state:projekte"]; expect(f.map((x) => x.ctx.ding)).toEqual(["ohne-projekt:Bahnhof Muster"]); expect(gesteDeckel(g)).toBe(3); expect(l()).toHaveLength(1); expect(l()[0]).toMatchObject({ kunde: "Kunde Muster" }); await g.rueckgaengig(e, ctx, r); expect(l()).toHaveLength(0);
