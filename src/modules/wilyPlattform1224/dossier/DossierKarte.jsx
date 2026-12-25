@@ -25,7 +25,7 @@ function useDossier(haus) {
 /** Mehrere Sachen : jede lässt sich ab- und wieder anwählen. Eine : nur ihre Angaben. */
 function Dinge({ d, onWahl }) {
   const [alle, setAlle] = useState(false), l = d.dinge.map(dingZeile), zeigt = alle || l.length <= ZEIGT + 1 ? l : l.slice(0, ZEIGT);
-  if (l.length === 1) { const [z] = l, links = [z.name !== d.titel ? z.name : "", z.tag].filter(Boolean).join(" · "); return links || z.rest ? <ul className="wpl-lade-fakten"><li><b>{links || d.ort}</b>{z.rest ? <span>{z.rest}</span> : null}</li></ul> : null; }
+  if (l.length === 1) { const [z] = l, links = [z.name !== d.titel && z.name !== d.ort ? z.name : "", z.tag].filter(Boolean).join(" · "); return links || z.rest ? <ul className="wpl-lade-fakten"><li>{links ? <b>{links}</b> : null}{z.rest ? <span>{z.rest}</span> : null}</li></ul> : null; }
   return (
     <>
       <ul className="wpl-dos-dinge">
