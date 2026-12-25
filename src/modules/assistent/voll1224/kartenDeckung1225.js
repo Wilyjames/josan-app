@@ -84,6 +84,7 @@ export function besser(s, welt, jetzt = new Date(), drole = null) {
  */
 export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = null, leute = [], genannte = () => [], roh = null } = {}) {
   const worte = (saetze || []).map((x) => txt(x).replace(TACH, "$1tag")).filter(Boolean), s = worte.join(" . "), selbst = worte.at(-1) || ""; if (!s || !b || !b.auftrag) return null;
+  if (/^fg_/u.test(txt(b.buero && b.buero.id)) && (b.pruefungen || []).some((p) => p && p.art === "halt")) return null;   // A5 25.12 : diese Karte tut nichts und sagt selbst, was fehlt (« an dem Tag steht keine Fahrt »)
   const a = b.auftrag, titel = txt(b.titel || a.titel), Z = zeilenVon(b), ma = !(kontext && kontext.drole);
   const nein = (art, text, dazu = [], o = {}) => ({ art, text, wege: wege(selbst, { kontext, jetzt, dazu, ...o }) });
   if (/^oeffnen/u.test(txt(a.id)) && !Z.length) return b.buero || b.gruppe || OEFFNET.test(s) ? null : nein("leer", "Ich hätte nur einen Bereich geöffnet. Das hast du nicht verlangt.", besser(s, welt, jetzt, kontext && kontext.drole));
@@ -98,7 +99,7 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
     return nein("frage", "Das klingt wie eine Frage. Die Karte hätte aber etwas eingetragen.", dazu);
   }
   const tat = [titel, wert(b, /^was$/iu)].filter(Boolean).join(", "); for (const [t, braucht] of DAZU) if (t.test(tat) && !braucht.test(s)) return nein("verb", `Gelesen habe ich „${wert(b, /^was$/iu) || titel}“, das hast du nicht gesagt.`, besser(s, welt, jetzt, kontext && kontext.drole));
-  if (WEG.test(s) && !relais && !WEG_KARTE.test(`${fest} ${wert(b, /^was$/iu)}`)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
+  if (WEG.test(s) && !relais && !(/\bdoppelt/iu.test(K) && !/\blösch|\bstorn|\bschmei/iu.test(s)) && !WEG_KARTE.test(`${fest} ${wert(b, /^was$/iu)}`)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
   if (ZU.test(s) && !relais && AUFMACHEN.test(titel) && !ZU_KARTE.test(`${titel} ${(a.schritte || []).map((x) => x && x.text).join(" ")}`)) return nein("verb", `Du willst etwas schließen, „${titel}“ würde etwas Neues eintragen.`, /mangel|abweichung/iu.test(s) ? [{ text: "Offene Abweichungen zeigen", frage: "Welche Abweichungen sind offen?" }] : []);
   if (SPERR.test(s) && !relais && !SPERR_KARTE.test(K)) return nein("verb", `Du sagst „sperren“, gelesen habe ich „${titel}“.`);
 
