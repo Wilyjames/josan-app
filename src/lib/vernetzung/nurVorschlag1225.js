@@ -4,9 +4,9 @@
 //  Sans lui, l'app demandait encore le niveau 4 du Bereich, le serveur refusait, et la proposition ne se montrait nulle part.
 //  Les deux listes sont celles des migrations, mot pour mot (banc : __tests__/nur-vorschlag-1225.test.js). PUR.
 // ============================================================
-import { schalterAn } from "../schalterKarte.js";
+import { schalterAn } from "../schalterKarte.js"; import { PLANUNG_NUR } from "../planungNurEl1225.js";
 
-export const NUR_EINSATZLEITUNG_SCHALTER = "planung:nur_einsatzleitung_1225";
+export const NUR_EINSATZLEITUNG_SCHALTER = PLANUNG_NUR;
 export const nurVorschlagAn = (lies = schalterAn) => { try { return lies(NUR_EINSATZLEITUNG_SCHALTER) === true; } catch { return false; } };
 /** Planification : le Ja vient du métier ou de l'Einsatzleitung (20261224020800). */
 export const PLANUNG = Object.freeze([
