@@ -495,3 +495,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **25.12., 22:00** 9e lot rendu : 004968fdeddb, remplace 7794e5be884f. Listes : tlVier1225.js, maBitten1225.js, essais tl-karten5-1225.txt et ma-alltag-1225.test.js. Avant de créer un fichier : regarder si le nom existe déjà.
 
 **25.12., 22:30** Tête finale du lot : ece10d1fa50b (remplace 004968fdeddb). Reste : 38 phrases de MA-3b, presque toutes envoyées à la Disposition au lieu de leur carte ; le Teamleiter à l'aveugle, environ 1 sur 3 encore à côté ; « zimmer mit wem » montre l'Unterkunft, pas le nom.
+
+**26.12., 00:35** e3763a0ebc73 : les deux points de SMART-1 réparés (k436, questions sans point d'interrogation), « Ja, fragen » pour les Verträge. SMART-1 prépare la règle commune « Freitag » dit un vendredi, sur le modèle de heuteOderWoche.
