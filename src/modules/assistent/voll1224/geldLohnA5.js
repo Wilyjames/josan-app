@@ -147,6 +147,8 @@ async function abzugWegLesen(o) {
   return { zeilen: [...zeilen, ["Dein Grund", grund]], offen: ["Der Vorschuss ist danach wieder offen und kann neu abgezogen werden.", ...(l.length > 1 ? ["Zurückgenommen wird der neueste Abzug."] : [])],
     schritt: { porte: LOHN5_TUER.ABZUG_WEG, args: { id: a.id, stelle, abzug: z, grund, ...wer(o) }, text: `Den Abzug von ${euro(z.betrag)} bei ${p.person.name} zurücknehmen` } };
 }
+/** « in 3 Raten » : wie viele Raten, sonst 0. */
+const ratenIm = (satz) => { const n = Number((/\bin\s+(\d{1,2})\s+(?:gleichen\s+)?raten\b/iu.exec(satz) || [])[1] || 0); return n >= 2 && n <= 24 ? n : 0; };
 const faelligVon = async (a) => txt(a.abzugFaellig || (await import("../../antraege/logic.js")).abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt)).slice(0, 7);
 async function abzugLesen(o) {
   const satz = ohneGrund(o.satz); const p = eine(satz, o, { muss: "Von wem? Zum Beispiel: Zieh den Vorschuss von Max Muster vom Lohn ab" }); if (p.halt) return p; const alle = await vorschuesse(o); if (!alle) return { halt: VOR_NICHT };
@@ -155,12 +157,12 @@ async function abzugLesen(o) {
   if (!l.length) return { zeilen, halt: `${p.person.name} hat keinen genehmigten Vorschuss, der noch offen ist. Kraftstoff und Schäden zieht die Lohnbuchhaltung unter „Lohnabzüge“ ab.` };
   const genau = l.length > 1 && betrag != null ? l.filter((x) => cent(x.s.rest) === cent(betrag)) : l;   // plusieurs Vorschüsse ouverts : le montant dit lequel
   if (genau.length !== 1) return { zeilen: [...zeilen, ["Offen", l.map((x) => euro(x.s.rest)).join(", ")]], halt: `Es sind mehrere Vorschüsse offen. Das geht: nenn den offenen Betrag dazu, zum Beispiel: Zieh ${p.person.name} ${euro(l[0].s.rest)} ab` };
-  const { a, s } = genau[0]; const nimm = betrag == null ? s.rest : betrag; const monat = await faelligVon(a); zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
-  if (nimm > s.rest) return { zeilen, halt: `Es sind nur noch ${euro(s.rest)} offen. Das geht: Zieh ${p.person.name} ${euro(s.rest)} ab` }; const grund = grundIm(o.satz); const teil = cent(nimm) !== cent(s.rest);
+  const { a, s } = genau[0], raten = betrag == null ? ratenIm(satz) : 0; const nimm = raten ? Math.ceil(cent(s.rest) / raten) / 100 : betrag == null ? s.rest : betrag; const monat = await faelligVon(a); zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
+  if (nimm > s.rest) return { zeilen, halt: `Es sind nur noch ${euro(s.rest)} offen. Das geht: Zieh ${p.person.name} ${euro(s.rest)} ab` }; const grund = grundIm(o.satz) || (raten ? `in ${raten} Raten vereinbart` : ""); const teil = cent(nimm) !== cent(s.rest); if (raten) zeilen.push(["Rate", `1 von ${raten}`]);
   if (teil && !grund) return { zeilen, halt: `Das ist nur ein Teil. Dafür braucht es einen Grund. Zum Beispiel: Zieh ${p.person.name} ${euro(nimm)} ab: in Raten vereinbart` };
   const frei = await (o.lesen.grenze ? o.lesen.grenze() : grenzeIm(monat, p.person.name, p.person.maId, alle, o.kontext.drole)); if (frei === undefined) return { zeilen, halt: NICHT };
   if (frei != null && cent(frei) < cent(nimm)) return { zeilen: [...zeilen, ["Im Lohn noch frei", euro(frei)]], halt: frei > 0 ? `So viel gibt der Lohn dieses Monats nicht her. Das geht: Zieh ${p.person.name} ${euro(frei)} ab: der Rest folgt im nächsten Monat` : "Im Lohn dieses Monats ist nichts mehr frei. Der Abzug geht im nächsten Lohn-Monat." };
-  return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [...(teil ? [`Offen bleiben danach ${euro((cent(s.rest) - cent(nimm)) / 100)}.`] : []), "Ist der Lohn dieses Monats schon freigegeben, zählt der Abzug im nächsten Monat.", `${p.person.name} bekommt eine Nachricht.`],
+  return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [...(raten ? [`Jetzt geht nur die erste Rate ab. Die nächste ziehst du im nächsten Lohn-Monat ab, sag dann: Zieh ${p.person.name} ${euro(Math.min(nimm, s.rest - nimm))} ab: in ${raten} Raten vereinbart`] : []), ...(teil ? [`Offen bleiben danach ${euro((cent(s.rest) - cent(nimm)) / 100)}.`] : []), "Ist der Lohn dieses Monats schon freigegeben, zählt der Abzug im nächsten Monat.", `${p.person.name} bekommt eine Nachricht.`],
     schritt: { porte: LOHN5_TUER.ABZUG, args: { id: a.id, maId: p.person.maId, name: p.person.name, betrag: nimm, rest: s.rest, monat, grund: teil ? grund : "", ...wer(o) }, text: `${euro(nimm)} Vorschuss vom Lohn von ${p.person.name} abziehen` } };
 }
 
