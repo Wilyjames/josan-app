@@ -42,6 +42,18 @@ export const A5_KOMM = Object.freeze([
   Object.freeze(['const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || !!maIdAus(fokusKonvId) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l\'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ ', '']),
   Object.freeze(['if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgs', 'if (anfrAuf && msgs']),
 ]);
+// 25.12 (MAQUETTE, clé team:wily_buero_1225, éteinte : rien) : « Frag Wily » dans Team ; et Team au téléphone reste sur l'écran ouvert depuis un fil. Prouvé par wilyTeam1224/__tests__/wily-buero-1225. LISTE FERMÉE.
+export const WILY_KOMM = Object.freeze([
+  Object.freeze([" import { WILY_ID, WilyPlatz, WilyZeile, useWilyDa, wilyPasst } from \"../../wilyTeam1224/buero/WilyZeile.jsx\";   /* 25.12 : « Frag Wily » dans Team (clé team:wily_buero_1225 ; AUS : rien) */", ""]),
+  Object.freeze([" const wilyDa = useWilyDa(), wilyAuf = wilyDa && cur === WILY_ID;", ""]),
+  Object.freeze([" if (id === WILY_ID) { setRechts(\"\"); setPostFaden(null); setCur(WILY_ID); setAnsicht(\"thread\"); if (panel !== \"chats\") setPanel(\"chats\"); return; }", ""]),
+  Object.freeze(["Date.now(), ort = window.location.pathname; try", "Date.now(); try"]),
+  Object.freeze(["teamFaden === marke && window.location.pathname === ort)", "teamFaden === marke)"]),
+  Object.freeze(["   /* 25.12 : un autre écran s'est ouvert depuis le fil (la ville) en gardant la marque : on y reste */", ""]),
+  Object.freeze(["const wilyZu = useCallback(() => { setCur(\"\"); setAnsicht(\"list\"); }, []); ", ""]),
+  Object.freeze(["{wilyDa && filter === \"alle\" && wilyPasst(q) && <WilyZeile offen={wilyAuf && !mobil} onOeffnen={() => oeffnen(WILY_ID)} />}", ""]),
+  Object.freeze(["{wilyAuf && panel !== \"anfr\" && !(panel === \"post\" && postFaden) ? <WilyPlatz onZurueck={wilyZu} /> : panel === \"anfr\"", "{panel === \"anfr\""]),
+]);
 // Z5 (24.12, clé fix:team_chats_zahl_1224, éteinte : comme avant) : à côté de « Chats » le nombre des chats seulement, un point pour le reste ;
 //  prouvé par dispoteam/__tests__/chats-zahl-1224.test.js. LISTE FERMÉE.
 export const Z5_KOPFZAHL = Object.freeze([
@@ -122,7 +134,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
