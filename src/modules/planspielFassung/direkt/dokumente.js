@@ -104,7 +104,7 @@ const FREI = { verborgen: (h) => `${h.n} weitere: für dein Profil nicht sichtba
 const WARTET = { verborgen: (h) => `${h.n} weitere: für dein Profil nicht sichtbar`, schicht: (h) => `Schicht am ${h.name}`, fahrzeug: (h) => `${h.name} darf nicht fahren`, person: (h) => `${h.name} ist nicht einplanbar${h.fuer ? ' als ' + h.fuer : ''}`, anfrage: (h) => `${h.name} ist noch offen`, stunden: (h) => `${h.name} sind noch nicht belegt` }
 export const wartetSatz = (h) => WARTET[h.art](h)
 export const freiSatz = (h) => FREI[h.art](h)
-export const dokumentSatz = (d) => `${WORT[d.sorte]}${d.sorte === 'nachweis' && d.name !== 'Nachweis' ? ` „${d.name}“` : ''}${d.wer ? (d.sorte === 'leistungsnachweis' ? ` für ${d.wer}` : ` von ${d.wer}`) : ''} ${d.lage === 'gut' ? GUT[d.sorte] : d.sorte === 'tankbeleg' && d.lage === 'abgelehnt' ? 'ist abgelehnt, ein neuer fehlt noch' : WAS[d.lage]}.`
+export const dokumentSatz = (d) => d.sorte === 'leistungsnachweis' && d.lage === 'abgelehnt' ? `Zurückgegeben${d.wer ? `: ${d.wer}` : ''}. Der neue Nachweis fehlt noch.` : `${WORT[d.sorte]}${d.sorte === 'nachweis' && d.name !== 'Nachweis' ? ` „${d.name}“` : ''}${d.wer ? (d.sorte === 'leistungsnachweis' ? ` für ${d.wer}` : ` von ${d.wer}`) : ''} ${d.lage === 'gut' ? GUT[d.sorte] : d.sorte === 'tankbeleg' && d.lage === 'abgelehnt' ? 'ist abgelehnt, ein neuer fehlt noch' : WAS[d.lage]}.`
 
 /** Après un Leistungsnachweis accepté : où en est la Rechnung de cette Schicht (LNGELD, Teil `lnGeld` de K2). Réglée, inutile ou non lue : rien à dire. */
 export function rechnungSatz(h, geld) {
