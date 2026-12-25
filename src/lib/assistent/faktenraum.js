@@ -934,6 +934,8 @@ function kannArbeiten(p, welt, liste, frei, fund) {
  *  `frei` : les Mitarbeiter de la liste qui ne le sont pas, ou `null` si la
  *  liste n'est pas lue ; `abwesend` : les absences qui couvrent le jour, ou
  *  `null` si les Anträge ne sont pas lus. */
+/** « Wer ist Montag frei? » : die Freien stehen vorn, die Eingeplanten danach (A5, 25.12.2026). */
+const NACH_FREI = /(?:^|[^\p{L}])(?:frei|verfügbar|übrig)(?![\p{L}])/iu;
 export function tagesAntwort(p, welt, drole = "") {
   const grund = grundLesbar(drole);
   const weeks = wochenVon(welt);
@@ -1354,7 +1356,7 @@ function frageLesen(text, kontext = null, welt = null) {
     // « Wer am 02.10. » sans verbe : la question est « qui peut travailler »
     // (Wortlaut 320 et 327) ; avec « arbeitet », « frei », « fehlt », la journée.
     return { ...kopf, parameter: tp.werte,
-      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt, kontext && kontext.drole) };
+      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : NACH_FREI.test(text) ? { ...tp.werte, vorn: "frei" } : tp.werte, welt, kontext && kontext.drole) };
   }
   const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
   if (p.fehlend.length) {
@@ -1383,7 +1385,7 @@ function frageLesen(text, kontext = null, welt = null) {
 function tagesFrageStellen({ id, datum }, text, kontext, welt) {
   const refus = darfPlanLesen(kontext); if (refus) return { frage: FRAGE.TAGESLAGE, refus };
   const wk = id === "plan-f3" ? werKannParameter(text, welt) : null; if (wk && !wk.fehlend.length) return null;
-  const p = { datum, jahrQuelle: "relativ", ...(wk ? { funktion: wk.werte.funktion, blick: "kann" } : {}) };
+  const p = { datum, jahrQuelle: "relativ", ...(id === "plan-f2" ? { vorn: "frei" } : {}), ...(wk ? { funktion: wk.werte.funktion, blick: "kann" } : {}) };
   return { frage: FRAGE.TAGESLAGE, parameter: p, antwort: tagesAntwort(p, welt) };
 }
 

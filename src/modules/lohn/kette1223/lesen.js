@@ -24,15 +24,19 @@ const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "stat
 /** Comme lohnRepository.konditionen, sans sa file (Z4, 25.12.2026) : là, une simple lecture du mois faisait attendre la Freigabe qu'on vient de toucher ; et lue DANS cette file (sammelfreigabe.js, `laden`), elle s'attendrait elle-même. */
 async function konditionenLesen() { const [l, { konditionenAnwenden }] = await Promise.all([sGet("state:lohnkonditionen", null), import("../konditionen.js")]), liste = Array.isArray(l) ? l : []; try { konditionenAnwenden(liste); } catch { /* hors app */ } return liste; }
 
-let TAGS_ZULETZT = [];   // nur die Namen der Wochen vom letzten Lauf : sie sagen, was schon mit dem Index zusammen gelesen werden kann, nie, was gilt
+const TAGS_MERK = "josan:lohn:wochen_zuletzt";
+/** Nur die Namen der Wochen vom letzten Lauf (auch vom letzten Besuch auf diesem Gerät) : sie sagen, was schon mit dem Index zusammen gelesen werden kann, nie, was gilt. */
+let TAGS_ZULETZT = null;
+const tagsZuletzt = () => { if (!TAGS_ZULETZT) { try { const l = JSON.parse(localStorage.getItem(TAGS_MERK) || "[]"); TAGS_ZULETZT = Array.isArray(l) ? l.filter((t) => typeof t === "string") : []; } catch { TAGS_ZULETZT = []; } } return TAGS_ZULETZT; };
+const tagsMerken = (tags) => { if (tags.join() === tagsZuletzt().join()) return; TAGS_ZULETZT = [...tags]; try { localStorage.setItem(TAGS_MERK, JSON.stringify(tags)); } catch { /* nur ein Gang mehr beim nächsten Mal */ } };
 /** Alle Wochen des Plans, frisch gelesen. Kennt die Kette ihre Namen vom letzten Lauf, gehen Index und Wochen zusammen hinaus ; es gilt der Index von jetzt : was fehlt, wird nachgelesen, was er nicht mehr nennt, fällt weg. */
 export async function wochenFrisch(quelle = null) {
   const { planungRepository, wochenLesen } = quelle || (await import("../../../data/repositories/planung.js")), jeWoche = new Map();
   const lies = async (tags) => { for (let i = 0; i < tags.length; i += 60) { const teil = tags.slice(i, i + 60), w = (await wochenLesen(teil)) || []; teil.forEach((t, j) => jeWoche.set(t, w[j])); } };
-  const vorab = TAGS_ZULETZT.length ? lies(TAGS_ZULETZT).catch(() => jeWoche.clear()) : null;
+  const bekannt = tagsZuletzt(), vorab = bekannt.length ? lies(bekannt).catch(() => jeWoche.clear()) : null;
   const tags = (await planungRepository.listWeeks()) || []; await vorab;
   await lies(tags.filter((t) => !jeWoche.has(t)));
-  TAGS_ZULETZT = [...tags]; return tags.map((t) => jeWoche.get(t)).filter(Boolean);
+  tagsMerken(tags); return tags.map((t) => jeWoche.get(t)).filter(Boolean);
 }
 
 /** Les semaines et les Stammdaten avec les Sätze — ou celles que l'app tient déjà (`welt`). */

@@ -186,6 +186,12 @@ describe("⑤ la mémoire de la session", () => {
     s.vergessen(); expect(s.stand().teile).toMatchObject({ plan: { stand: "laedt", wert: null, um: null }, ruhig: { stand: "da" } }); expect(nochGueltig(s.stand().teile, { plan: "p2", jetzt: uhr })).toEqual({});   // prise : ailleurs, plus aucun nombre
     await s.nochmal(["plan"]); expect(p.n).toBe(4); expect(s.stand().teile.plan.stand).toBe("da");
   });
+  it("le calcul part du plan de maintenant : le dépôt est remis à jour une fois par passage ; pas relu : le plan de la coque passe à la main", async () => {
+    uhr = 0; const w = [], halt = { holen: async ({ weeks }) => { w.push(weeks); return {}; } }, zieh = [], p2 = ["p2"]; let da = true;
+    const s = smartStandNeu({ teile: [teil("a", halt), teil("plan", { vomPlan: true, ...halt }), teil("nacht", { vomPlan: true, ...halt })], lebende: [], uhr: jetzt, nachziehen: async (p) => { zieh.push(p); return da ? null : p; } });
+    await s.holen(O({ plan: p2 })); expect(zieh).toEqual([p2]); expect(w).toEqual([null, null, null]);
+    da = false; uhr = FRISCH_MS; await s.holen(O({ plan: p2 })); expect(zieh).toHaveLength(2); expect(w.slice(3)).toEqual([null, p2, p2]);
+  });
   it("une Frist passe : relu tout de suite, même frais ; avant, non ; ailleurs, plus aucun nombre", async () => {
     uhr = 0; const t = { id: "bericht", an: () => true, n: 0, async holen() { t.n += 1; return { nr: t.n, bis: t.n === 1 ? 1000 : null }; } }, s = smartStandNeu({ teile: [t], lebende: [], uhr: jetzt }); await s.holen(O());
     expect(naechsteFrist(s.stand().teile)).toBe(1000); expect([naechsteFrist({}), naechsteFrist(null), naechsteFrist({ a: { wert: null }, b: { wert: { bis: 5 } }, c: { wert: { bis: 3 } } })]).toEqual([null, null, 3]);

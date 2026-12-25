@@ -38,6 +38,11 @@ const BEDINGUNG = {
   [ZUORDNUNG_UNKLAR]: (n) => ({ text: `Im Plan klären, welche Person mit ${n} gemeint ist`, dienst: "einsatzleiter" }),
 };
 
+/** Eingeteilt ist noch nicht zugesagt (`wartet`, 25.12.) : der Platz ist besetzt, « Bereit » wäre ein Versprechen für jemanden, der noch nicht geantwortet hat. Ab drei Personen eine Zahl. */
+function zusageFehlt(s, kommt) {
+  const l = L(s.wartet).filter((p) => s.p.da.some((h) => gleicherName(h.name, p.name)) && !L(s.weg).some((w) => gleicherName(w.name, p.name)) && !kommt.some((c) => gleicherName(c.name, p.name)));
+  return l.length > 2 ? [{ text: `${l.length} Personen müssen noch zusagen`, dienst: null, wer: `${l.length} Personen`, name: "", maId: "" }] : l.map((p) => ({ ...BEDINGUNG[UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT](p.name), wer: p.name, name: p.name, maId: txt(p.maId) }));
+}
 /** Les places posées dans une Schicht du plan. `weg` : qui n'y est plus ; quelqu'un d'inconnu des Stammdaten (une autre firme) tient sa place, le juge ne le connaît pas. */
 function plaetzeVon(week, block, tag, leute, weg) {
   const b = L(week && week.blocks)[block]; if (!b) return null;
@@ -58,7 +63,7 @@ export function ohneFunktionLeser(leute, dokumente) {
 
 /**
  * @param {object} q
- * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }], wahl?: [{ name, maId }] }] : `wahl` = qui vient avec la solution montrée à côté : c'est elle qu'on juge d'abord, le dossier ne nomme pas deux personnes différentes ; id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore)
+ * @param {Array} q.schichten   [{ id, weekTag, block, tag, weg?: [{ name, maId }], wahl?: [{ name, maId }] }] : `wahl` = qui vient avec la solution montrée à côté : c'est elle qu'on juge d'abord, le dossier ne nomme pas deux personnes différentes ; id = « <semaine>|<Kasten>|<jour> » ; `weg` : qui a refusé ou n'y est plus (le plan le porte encore) ; `wartet` : qui n'a pas encore répondu
  * @param {Array|null} q.weeks, {object|null} q.sd, q.verf, {Array|null} q.antraege, {object|null} q.dokumente   comme pour machbarkeit() ; null = pas lu
  * @param {string|Date} q.jetzt  l'heure de la lecture
  * @param {object} [q.mittel]  { [id]: { gruende: [{ grund: 'fahrzeug'|'unterkunft'|'material', text, loesbar }], quellen: [mot] } } : véhicule, lit et matériel, jugés par le moteur de la ville (simkern/lage.js) ; `loesbar` = sa meilleure solution le règle aussi. Absent : pas jugé ici
@@ -126,7 +131,7 @@ export function dossierMachbarkeit({ schichten = [], weeks = null, sd = null, ve
     const verfFehlt = kommt.some((c) => c.grund === UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN), stumm = L(s.posten[0] && s.r.zeilen.find((z) => z.art === "funktion").vorbehalt).map((q) => QUELLEN[q] || q), fehlen = [...stumm, ...(verfFehlt ? [QUELLEN.verf] : [])];
     if (fehlen.length) { fertig(s, ANTWORT.UNGEPRUEFT, `${nichtGelesen(fehlen)}.`, { offen, namen, quellen: fehlen }); continue; }
     if (offen && !splitUhrzeit(s.p.uhrzeit)[0]) { fertig(s, ANTWORT.UNGEPRUEFT, "Uhrzeit fehlt. Ohne sie lässt sich die Ruhezeit nicht prüfen.", { offen, namen }); continue; }
-    const bedingungen = kommt.filter((c) => !c.sicher).map((c) => { const b = (BEDINGUNG[c.grund] || BEDINGUNG[UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT])(c.name); return { ...b, wer: b.dienst ? DIENST[b.dienst] : c.name, name: c.name, maId: txt(c.k || c.maId) }; });
+    const bedingungen = kommt.filter((c) => !c.sicher).map((c) => { const b = (BEDINGUNG[c.grund] || BEDINGUNG[UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT])(c.name); return { ...b, wer: b.dienst ? DIENST[b.dienst] : c.name, name: c.name, maId: txt(c.k || c.maId) }; }).concat(zusageFehlt(s, kommt));
     if (bedingungen.length) fertig(s, ANTWORT.BEDINGUNG, `${und(bedingungen.map((b) => b.text))}.`, { offen, namen, bedingungen });
     else fertig(s, ANTWORT.BEREIT, offen ? `${und(namen)} ${namen.length > 1 ? "sind" : "ist"} frei.` : "Alle Plätze sind besetzt.", { offen, namen });
   }

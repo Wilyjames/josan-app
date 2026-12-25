@@ -1,0 +1,11 @@
+// 25.12.2026 · ZWILLING-SMART-2 — die Zeilen der Bestätigungen als Sachen des Zwillings (lib/zwilling/loesen/vertrag.js). PUR, liest nur, was der Schirm schon hält.
+import { dayDate, isoDay } from "../../lib/dates.js";
+
+/** Die abgelehnten Schichten, die noch kommen : [{ e, st }] → « schicht:<Montag>:<Kasten>-<Tag> ». Vorbei oder ohne Platz im Plan : nicht dabei. */
+export function absageSachen(week, abgelehnte, vergangen = () => false) {
+  if (!week || !week.monday) return []; const m = new Map();
+  for (const x of Array.isArray(abgelehnte) ? abgelehnte : []) { const e = x && x.e; if (!e || !Number.isInteger(e.block) || !Number.isInteger(e.tag) || vergangen(e)) continue; const id = `schicht:${isoDay(dayDate(week.monday, 0))}:${e.block}-${e.tag}`; if (!m.has(id)) m.set(id, { id, ...(e.baustelle ? { name: String(e.baustelle) } : {}), tag: isoDay(dayDate(week.monday, e.tag)) }); }
+  return [...m.values()];
+}
+/** Eine Person ohne Zusage. Ohne Nummer im Stammblatt : nichts, ein Name allein kann zwei Personen meinen. */
+export const zusageSachen = (z) => (z && z.maId ? [{ id: `bestaetigung:${z.maId}`, name: String(z.name || ""), leute: [String(z.maId)], namen: [String(z.name || "")] }] : []);

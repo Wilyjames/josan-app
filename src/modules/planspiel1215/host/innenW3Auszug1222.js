@@ -5,7 +5,7 @@
 //  JAMAIS repris : montant ou note d'une demande, motif d'une absence, texte d'une Nachricht, adresse e-mail d'un compte, personne d'un
 //  accident ou visée par une Abweichung, un coût de la paie (ni son nom).
 // ============================================================
-import { PAIE_ANTRAG } from "./innenAntraegeLesen1220.js";
+import { PAIE_ANTRAG } from "./innenAntraegeLesen1220.js"; import { listeMitVorschlag } from "../../abwesenheit/datumVorschlag.js";   // A1 25.12 : nach dem Ja der Person die neuen Tage
 
 export const txt = (v) => (v == null ? "" : String(v).trim());
 export const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -71,7 +71,7 @@ export function tauschBedingungenAus(antrag, daten, { pruefen, nachweiseOk }) {
 /** state:antraege → les absences : personne, période, état ; jamais le type ni la raison. */
 export function abwesenheitenAuszug(roh, idVonName = () => null) {
   if (!Array.isArray(roh)) return null;
-  return liste(roh).filter((a) => txt(a.id) && !a.geloescht && !a.deletedAt && a.storniert !== true).map((a) => ({
+  return liste(listeMitVorschlag(roh)).filter((a) => txt(a.id) && !a.geloescht && !a.deletedAt && a.storniert !== true).map((a) => ({
     id: txt(a.id), mitarbeiterId: txt(a.maId) || txt(a.mitarbeiterId) || idVonName(a.name) || null, name: txt(a.name) || null, status: txt(a.status), von: tag(a.von), bis: tag(a.bis), createdAt: tag(a.erstellt) || tag(a.createdAt) }));
 }
 

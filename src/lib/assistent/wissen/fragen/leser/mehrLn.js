@@ -65,7 +65,8 @@ export const MEHR_LN = {
       const fertig = G.filter((g) => !g.offen), halb = G.filter((g) => g.offen), zeile = (g) => ({ text: `${g.ort}, Woche ab ${datum(g.von)}: ${zahlWort(g.gut, "Tag", "Tage")} angenommen${g.offen ? `, ${zahlWort(g.offen, "Tag ist", "Tage sind")} noch offen` : ""}`, ziel: LNZ });
       const kopf = x.f.baustelle ? (fertig.length ? `Ja, für ${x.f.baustelle} ist ${zahlWort(fertig.length, "Woche", "Wochen")} bereit für die Rechnung.` : halb.length ? `Noch nicht ganz: Für ${x.f.baustelle} fehlen noch angenommene Leistungsnachweise.` : `Nein, für ${x.f.baustelle} wartet kein angenommener Leistungsnachweis auf eine Rechnung.`)
         : fertig.length ? `${wo}: ${zahlWort(fertig.length, "Woche einer Baustelle ist", "Wochen von Baustellen sind")} bereit für die Rechnung, alle Leistungsnachweise sind angenommen.` : halb.length ? `${wo}: Keine Woche ist ganz bereit, bei ${halb.length} fehlen noch angenommene Leistungsnachweise.` : `${wo}: Kein angenommener Leistungsnachweis wartet auf eine Rechnung.`;
-      return satz(kopf, [...fertig, ...halb].map(zeile), { ziel: LNZ, max: 20, grenze: "Bereit heißt: angenommen, und die Rechnung ist für den Tag noch nicht abgehakt. Schreiben tut sie ein Mensch." });
+      const jeOrt = fertig.length > 12 ? [...je(fertig, (g) => g.ort)].map(([ort, s]) => ({ text: `${ort}: ${zahlWort(s.length, "Woche", "Wochen")}, zuletzt die ab ${datum(s.map((g) => g.von).sort().at(-1))}`, ziel: LNZ })) : null;   // eine lange Liste sagt weniger als eine Zeile je Baustelle
+      return satz(kopf, jeOrt ? [...jeOrt, ...halb.slice(-6).map(zeile)] : [...fertig, ...halb].map(zeile), { ziel: LNZ, max: 20, grenze: "Bereit heißt: angenommen, und die Rechnung ist für den Tag noch nicht abgehakt. Schreiben tut sie ein Mensch." });
     },
   },
   "ln-f13": {

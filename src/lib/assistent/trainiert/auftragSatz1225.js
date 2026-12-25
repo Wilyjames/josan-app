@@ -1,6 +1,6 @@
 // ============================================================
 //  WILY · DER TRAINIERTE LESER : JE AUFTRAG EIN SAUBERER SATZ (MA-1, 25.12.2026). Das Modell nennt nur die Klasse ; hier steht der Satz, den Wily schon lesen kann.
-//  {p} Person, {q} zweite Person, {o} Baustelle, {k} Kunde, {h} Haus, {f} Fahrzeug, {z} Zeit, {n} Zahl mit Einheit, {c} Funktion, {i} eine nackte Zahl, {t} der Rest nach dem Doppelpunkt : alles nur aus dem gesagten Satz.
+//  {p} Person, {q} zweite Person, {r} wer herausgeht, {e} wer hineinkommt, {o} Baustelle, {k} Kunde, {h} Haus, {f} Fahrzeug, {z} Zeit, {n} Zahl mit Einheit, {c} Funktion, {i} eine nackte Zahl, {t} der Rest nach dem Doppelpunkt : alles nur aus dem gesagten Satz.
 //  [ … ] fällt weg, wenn eine Marke darin fehlt. Fehlt eine Marke außerhalb der Klammern, gibt es keinen Satz (dann zählt die nächste Lesart). « titel | satz ».
 // ============================================================
 export const AUFTRAG_SATZ = `
@@ -154,8 +154,8 @@ g:plan-senden: Plan senden | Bereite eine Nachricht mit dem Plan vor
 g:po_dazu: Posten im Plan anlegen | Leg {z} in {o} eine neue Schicht an || {p} braucht {z} noch einen Helfer
 g:po_ein: Einplanen | Plane {p} [{z} ]in {o} ein || Plane {p} [{z} ]ein
 g:po_funktion: Funktion in der Schicht ändern | Ändere die Funktion von {p}[ {z}] auf {c}
-g:po_kann_nicht: Ersatz einplanen | {p} kann {z} nicht, such einen Ersatz || Such einen Ersatz für {p}
-g:po_ersatz: Ersatz suchen | Such einen Ersatz für {p}[ {z}]
+g:po_kann_nicht: Ersatz einplanen | Ersetze {r} {z} durch {e} || Ersetze {r} durch {e} || Such einen Ersatz für {p}[ {z}]
+g:po_ersatz: Ersatz suchen | Ersetze {r} {z} durch {e} || Ersetze {r} durch {e} || Such einen Ersatz für {p}[ {z}]
 g:po_laufzeit: Baustelle verlängern | Verlängere die Baustelle {o} bis {x}
 g:po_person_tag: Schicht einer Person verlegen | Verschieb {p} von {y} auf {x}
 g:po_zeit: Uhrzeit der Schicht ändern | {p} arbeitet {z} nur bis {v} || Setz {p} [{z} ]auf {u} bis {v}|| {p} fängt {z} erst um {u} an
@@ -216,8 +216,12 @@ g:wochenstunden: Wochenstunden ändern | Setz die Wochenstunden von {p} auf {i}
 g:zeiten-freigeben: Ist-Zeiten freigeben | Gib die Stunden von {p} frei || Gib die Ist-Zeiten[ {z}] frei
 g:ist-frei: Ist-Zeiten freigeben | Gib die Stunden von {p} frei || Gib die Ist-Zeiten[ {z}] frei
 g:ziel: Wochenziel setzen | Setz das Wochenziel[: {t}]
+g:po_zusage: Zusage eintragen | {p} hat für {x} zugesagt
+plan-a4: Offene Posten füllen | Fülle die offenen Posten der {w} || Fülle die offenen Posten
+g:uk_miete: Miete als bezahlt eintragen | Die Miete vom {h} ist bezahlt
+g:ist-nach-plan: Ist-Zeiten wie im Plan | Trag die Stunden von {p} am {x} wie im Plan ein
 nachricht-senden: Nachricht senden | Schreib {p}: {t}
-ohne:Ersatz suchen: Ersatz suchen | Such einen Ersatz für {p}[ {z}]
+ohne:Ersatz suchen: Ersatz suchen | Ersetze {r} {z} durch {e} || Ersetze {r} durch {e} || Such einen Ersatz für {p}[ {z}]
 ohne:Nach der Verfügbarkeit fragen: Nach der Verfügbarkeit fragen | Frag {p}, ob er {z} arbeiten kann
 leute-anfragen: Mehr Leute anfragen | Uns fehlen Leute[ {z}]
 team-melden: Team melden | Das Team ist vollzählig

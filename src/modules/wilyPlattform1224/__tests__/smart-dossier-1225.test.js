@@ -19,12 +19,12 @@ describe("die Woche geht mit in die Stadt", () => {
     expect(d.dinge[0].funktion).toBe("HELFER"); expect(d).toMatchObject({ art: "person", ort: "Beispielhausen Bf", modus: "jetzt", zurueck: { view: "assistent", reiter: "smart", filter: { auf: true }, scroll: 420 } }); expect(d.loesungen[0]).toMatchObject({ beste: true, knopf: "Ja, übernehmen" });
   });
   it("abgewählt hier : zurück ist es noch abgewählt ; abgewählt in der Stadt : hier auch", () => {
-    const k = karte(), aus = new Set(zeileVon(k, 5)), d = planDossier(k, { aus }); expect(aus.size).toBe(1); expect(dossierLoesen(d).dinge.map((x) => x.id)).toEqual([FR]); expect(planZurueck(d, k)).toEqual({ auf: false, scroll: 0, aus, geaendert: false });
+    const k = karte(), aus = new Set(zeileVon(k, 5)), d = planDossier(k, { aus }); expect(aus.size).toBe(1); expect(dossierLoesen(d).dinge.map((x) => x.id)).toEqual([FR]); expect(planZurueck(d, k)).toEqual({ auf: false, scroll: 0, aus, neu: false, geaendert: false });
     const s = dossierWahl(planDossier(k), { ding: { [FR]: false } }); expect([...planZurueck(s, k).aus].sort()).toEqual(zeileVon(k, 4).sort());
   });
   it("neu gelesen und gleich : gilt weiter ; ein anderer Plan : nichts wird still übernommen", () => {
     const k = karte(), d = planDossier(k, { aus: new Set(zeileVon(k, 5)) }); expect(planZurueck(d, karte()).aus.size).toBe(1);
-    const neu = karte(option({ schritte: [hilf(4, "Fr 25.12."), hilf(5, "Sa 26.12.", "m7")] })), z = planZurueck(d, neu); expect([z.aus.size, z.geaendert]).toEqual([0, true]); expect(planZurueck(planDossier(k), neu).geaendert).toBe(false);
+    const neu = karte(option({ schritte: [hilf(4, "Fr 25.12."), hilf(5, "Sa 26.12.", "m7")] })), z = planZurueck(d, neu); expect([z.aus.size, z.neu, z.geaendert]).toEqual([0, true, true]); expect(planZurueck(planDossier(k), neu)).toMatchObject({ neu: true, geaendert: false }); expect(planZurueck(d, { art: "bester", sicht: null })).toMatchObject({ neu: true }); expect([planZurueck(d, { art: "laedt" }), planZurueck(d, { art: "nicht" })]).toEqual([null, null]);
   });
   it("Probe : in der Simulation kann das Dossier nichts schreiben ; nichts Besseres, eine unlesbare Schicht, ein fremdes Dossier : keins", () => {
     expect(dossierLoesen(planDossier(karte(), { modus: "simulation" }))).toBe(null); expect(planDossier(null)).toBe(null); expect(planDossier({ art: "bester", sicht: null })).toBe(null); expect(planDossier(karte(option({ schritte: [{ schichtId: "sans-place", personId: "m7", text: "Von Hand", zuBestaetigen: [] }] })))).toBe(null);
@@ -35,6 +35,10 @@ describe("die Woche geht mit in die Stadt", () => {
 const e = (id, mehr = {}) => ({ id, regel: "tuev", was: `Sache ${id}`, wer: "Testdorf BÜ", schwere: "orange", tag: "2026-12-26", meins: true, ...mehr }), loesen = (l) => ({ ursache: "fahrzeug", dinge: l.map((x) => ({ id: `fahrzeug:${x.id}` })), eigen: l[0].regel !== "lose", erste: l[0].regel === "posten" && l.length === 1 ? `einsetzen-${l[0].id}` : `alle-${l[0].regel}` });
 const liste = (eintraege, mehr = {}) => ({ gelesen: true, eintraege, laedt: [], nichtGelesen: [], gruppen: [{ regel: "tuev", thema: "TÜV läuft ab" }], ...mehr });
 describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
+  it("die Zeile nennt niemanden, der Knopf kennt die Person : sie steht da ; ohne Namen bleibt es leer", () => {
+    const x = { ...e("a"), wer: null }, mit = (namen) => wocheFertig(liste([x]), { jetzt: JETZT, loesen: () => ({ ursache: "nachweis", dinge: namen.map((n, i) => ({ id: `kompass:ma_nicht_planbar:${i}`, name: "Nachweis", ...(n ? { namen: [n] } : {}) })), eigen: true, erste: "x" }) }).schritte[0].ort;
+    expect([mit(["Ida Beispiel"]), mit(["Ida Beispiel", "Linus Muster", "Alba Testmann", "Bruno Probe"]), mit([""])]).toEqual(["Ida Beispiel", "Ida Beispiel, Linus Muster, Alba Testmann +1", ""]);
+  });
   it("der Sonntag in Berlin", () => { expect([sonntagVon(JETZT), sonntagVon(Date.parse("2026-12-27T22:30:00Z")), sonntagVon(Date.parse("2026-12-27T23:30:00Z"))]).toEqual(["2026-12-27", "2026-12-27", "2027-01-03"]); });
   it("dieselbe Sorte ist EIN Schritt ; Reihenfolge der Lage ; nächste Woche, fremd oder von anderen entschieden zählt nicht", () => {
     const w = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV", wer: "Beispielhausen Bf" }), e("c", { regel: "lose" }), e("d", { tag: "2026-12-30" }), e("f", { tag: "2026-12-30", dringend: true, regel: "lose" }), e("g", { meins: false }), e("h", { entscheidet: "Chefin" }), e("i", { tag: "", schwere: "info" })]), { jetzt: JETZT, loesen });
