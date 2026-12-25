@@ -8,11 +8,13 @@
 //   ④ l'app a relu un plan elle-même et l'a trouvé changé (« josan:plan-gelesen », zwillingFolgen/inzwischen.js) : ces clés sonnent tout de suite, même si la base n'a rien dit.
 //   ⑤ une personne vient d'enregistrer un réglage depuis la ville (« josan:einstellung-gespeichert », regeln/EinstellenEmpfang.jsx) : les tables des réglages sonnent tout de suite.
 //      Sans cela : 30 s pour une Frist, 5 min pour l'autonomie ou un objectif de profil, dont la base n'annonce rien (JUMEAU-1, 25.12.2026).
+//   ⑥ un réglage a changé sur un AUTRE appareil (signal « zwilling_einstellung », leitstand/einstellungSofort1225.js, clé zwilling:einstellung_sofort_1225) : les mêmes tables sonnent (JUMEAU-2).
 //  Le canal coupé : tout, chaque minute ; son retour, ou celui du réseau : tout, une fois. Un message perdu pendant une coupure n'est jamais rejoué.
 // ============================================================
 import { trifft } from '../direkt/lauf.js'
 import { namenAus } from '../direkt/ressourcen.js'
 import { kanalZustand } from '../../../lib/kanalstatus.js'
+import { einstellungAbonnieren } from '../../zwillingRegler/leitstand/einstellungSofort1225.js'
 
 /** Une rafale : relue après RUHE_MS de calme, au plus tard FENSTER_MS après son début. NETZ_MS : l'heure, et tout si le canal est coupé.
  *  VOLL_MS : tout, même sans sonnette (l'autopilote de la page se suspend quand une lecture a plus de 60 minutes). */
@@ -43,7 +45,7 @@ const FENSTER = () => (typeof window === 'undefined' ? null : window), DOK = () 
  * @param o.kanal      () => { status } | null : l'état du canal de l'app
  * @returns { stop, sofort, zustand, stumm }
  */
-export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null, zwilling = null, kanal = () => kanalZustand(KANAL), fenster = FENSTER(), dok = DOK(), jetzt = () => Date.now(), planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null, zwilling = null, einstellung = einstellungAbonnieren, kanal = () => kanalZustand(KANAL), fenster = FENSTER(), dok = DOK(), jetzt = () => Date.now(), planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   const teil = tabellenAufteilen(tabellen, !!zwilling), offen = new Set(), weg = [], hatUhr = tabellen.includes(UHR), anfang = jetzt()
   let lebt = true, seit = 0, stummAm = anfang, vollAm = anfang, timer = null, netzTimer = null, kanalTimer = null, zTimer = null, zAm = -ZWILLING_MS, kanalDa = true, jeDa = false, Z = null
   const online = () => { const n = fenster && fenster.navigator; return !n || typeof n.onLine !== 'boolean' ? true : n.onLine }
@@ -69,7 +71,8 @@ export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null,
   const hoer = (z, typ, f) => { if (!z || !z.addEventListener) return; z.addEventListener(typ, f); weg.push(() => z.removeEventListener(typ, f)) }
   hoer(fenster, 'online', () => { klingel(ALLES, 0); melden() }); hoer(fenster, 'offline', melden)
   hoer(fenster, 'josan:plan-gelesen', (e) => { for (const k of (e && e.detail && e.detail.keys) || []) for (const n of namenAus({ key: String(k) })) if (teil.schluessel.some((x) => trifft(x, n))) klingel(n, 0) })
-  hoer(fenster, EINGESTELLT, () => { for (const t of [...teil.zwilling, ...teil.stumm]) if (istEinstellung(t)) klingel(t, 0) })
+  const eingestellt = () => { for (const t of [...teil.zwilling, ...teil.stumm]) if (istEinstellung(t)) klingel(t, 0) }
+  hoer(fenster, EINGESTELLT, eingestellt); if (einstellung) weg.push(einstellung(eingestellt))
   hoer(dok, 'visibilitychange', () => { if (sichtbar() && offen.size) { if (timer !== null) abbrechen(timer); timer = planen(leeren, 0) } })
   netzTimer = planen(netz, NETZ_MS); pruefen()
 
