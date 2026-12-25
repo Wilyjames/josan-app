@@ -3,6 +3,9 @@
    Maße und Farben : public/fonts/josan-1.css (--jo-). `:not(#_)` : Vorrang ohne !important. */
 .shell .content .lgn { gap: var(--jo-3); }
 
+/* eine Breite : Gruß, Liste und Karten fluchten auch auf dem großen Schirm */
+.shell .content .lgn:not(#_):not(#_) .lage.start-seite { max-width: none; margin-inline: 0; padding-inline: 0; }
+
 /* die Karte : weiß, ohne Rahmen, eine Rundung, ein sehr leiser Schatten */
 .shell .content .lgn:not(#_):not(#_) :is(.sch-ende, .zpl-karte, .zpl-held, .v2e-karte.v2e-neu, .v2l-raster > .v2e-karte, .v2l > .v2e-karte, .v2l-volet, .zp-karte, .sx-karte, .sx-mehr, .zep, .zab, .zq1b, .zq1s, .zq7, .zcp-seite, .tb-wbl-ruhe, .tb-mzf-block, .gu, .q3o, .lgn-falte, .lgn-reihen, .lgn-dims, .hf-karte) { border: 0; border-radius: var(--jo-r-karte); background: var(--jo-flaeche); box-shadow: var(--jo-schatten); }
 /* eine Karte in der Karte ist keine Karte */
