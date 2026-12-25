@@ -1890,7 +1890,7 @@
     "src/modules/chat/alleProfil.js:27",
     "src/modules/chat/alleProfil.js:48",
     "src/modules/chat/alleProfil.js:51",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1270"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1278"
    ],
    "ecrit": [
     {
@@ -1902,7 +1902,7 @@
      "cible": "demo:alleprofil (démo seulement)"
     }
    ],
-   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1270)",
+   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1278)",
    "declencheur": "clic",
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1754 (sonder.betriebsregeln, BETRIEBSREGELN_ROLLEN master/chefin/teamleiter) ; serveur alle_kanal_profil_setzen (src/modules/chat/alleProfil.js:3-4) ; garde nurLesen alleProfil.js:42"
@@ -3353,7 +3353,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Réglage du nom/photo du groupe Alle",
-    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1270"
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1278"
    },
    "erkennung": {
     "heute": null,

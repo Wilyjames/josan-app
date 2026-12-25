@@ -53,7 +53,7 @@
 import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement, ELEMENT_SID_PRAEFIX } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean, gleicherName } from "../format.js";
+import { clean, gleicherName } from "../format.js"; const nkTitel = (n) => clean(n && n.titel) || "Abweichung ohne Titel";   // Z3 25.12. : alte Dossiers ohne Titel ; die Glocke las « undefined · Korrektur »
 import { berlinTag, anzeigeTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
 import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); }; import { uploadsVerbundenAn, istNkFoto } from "../../modules/zwillingZustand/uploadsVerbunden1214.js"; /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (photo de Meldung) */   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
@@ -577,7 +577,7 @@ const _nkRoh = {
       });
       await melde({
         id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "info",
-        titel: "Meldung ergänzt", text: `${zwilling.titel}${text ? " · " + text : ""}`,
+        titel: "Meldung ergänzt", text: `${nkTitel(zwilling)}${text ? " · " + text : ""}`,
         ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: zwilling.id },
       }, rolle);
       return { art: "ergaenzt", nichtkonformitaet: { ...neu, status: nkStatus(neu) } };
@@ -598,13 +598,13 @@ const _nkRoh = {
     await sSet(NK_KEY, [...alt, n]);
     await spure({
       aktion: "nichtkonformitaet_erfasst", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
-      ref: n.id, vorher: null, nachher: `${NK_HERKUNFT[h]} · ${n.titel}`,
+      ref: n.id, vorher: null, nachher: `${NK_HERKUNFT[h]} · ${nkTitel(n)}`,
       details: { herkunft: h, ziel: n.ziel },
     });
     await melde({
       id: `nk:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
       titel: "Nichtkonformität erfasst",
-      text: `${n.titel} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
+      text: `${nkTitel(n)} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
       ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
     }, rolle, nkEigeneGlocke() ? [NK_QM_NEU.rolle] : []); if (nkEigeneGlocke() && rolle !== NK_QM_NEU.rolle) { try { await notificationsRepository.sende(nkQmNeuMeldung(n, NK_HERKUNFT[h])); } catch (e) { console.warn("[nichtkonformitaet] QM-Glocke", e); } }   // QCM E4.b : die eigene Regel des QM
     return { art: "erfasst", nichtkonformitaet: { ...n, status: nkStatus(n) } };
@@ -650,7 +650,7 @@ const _nkRoh = {
       meldung: {
         id: `nk-sofort:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
         titel: "Sofortmaßnahme eingetragen",
-        text: `${n.titel} · ${txt(text)}`,
+        text: `${nkTitel(n)} · ${txt(text)}`,
         ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
       },
     }));
@@ -680,7 +680,7 @@ const _nkRoh = {
       meldung: {
         id: `nk-ursache:${n.id}`, typ: "nichtkonformitaet", prioritaet: "info",
         titel: "Ursache festgehalten",
-        text: `${n.titel} · ${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
+        text: `${nkTitel(n)} · ${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
         ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
       },
     }));
@@ -732,7 +732,7 @@ const _nkRoh = {
         meldung: {
           id: `nk-massnahme:${n.id}:${m.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
           titel: "Maßnahme eingetragen",
-          text: `${n.titel} · ${a === "korrektur" ? "Korrektur" : "Vorbeugung"}`
+          text: `${nkTitel(n)} · ${a === "korrektur" ? "Korrektur" : "Vorbeugung"}`
             + ` · ${m.verantwortlich} · ${String(m.frist || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")}`,   // P027-2 (11.11.2026) : la Frist se lit « 04.11.2026 » dans l'avis ; la date rangée reste ISO
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
@@ -836,7 +836,7 @@ const _nkRoh = {
         meldung: {
           id: `nk-korrektur:${n.id}:${mid}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
           titel: "Wirksamkeit prüfen",
-          text: `${n.titel} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
+          text: `${nkTitel(n)} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
@@ -890,7 +890,7 @@ const _nkRoh = {
           id: `nk-wirksam:${n.id}:${am}`, typ: "nichtkonformitaet",
           prioritaet: w ? "info" : "wichtig",
           titel: w ? "Wirksamkeit bestätigt" : "Maßnahme nicht wirksam",
-          text: `${n.titel}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
+          text: `${nkTitel(n)}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
@@ -1001,7 +1001,7 @@ const _nkRoh = {
         meldung: {
           id: `nk-erklaerung-antwort:${txt(erklaerungId)}`, typ: "nichtkonformitaet", prioritaet: "info",
           titel: "Erklärung eingegangen",
-          text: `${n.titel} · ${txt(antwort)}`,
+          text: `${nkTitel(n)} · ${txt(antwort)}`,
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
