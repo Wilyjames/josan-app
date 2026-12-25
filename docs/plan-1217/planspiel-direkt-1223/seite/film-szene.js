@@ -1,0 +1,103 @@
+/* ---------- Zeitfilm, die Szene (JUMEAU-1, 25.12.2026 ; ZEITFILM-1225.md ; Schalter zwilling:zeitfilm_1225) ----------
+   Jede Figur steht EINMAL im Blatt und trägt EINE Bewegung über mehrere Tage: ihre Piste als Reihe von Orten (Web-Animation). Alle hängen an derselben Uhr des Browsers.
+   Darum bewegt der Browser sie selbst, auch wenn die Seite gerade rechnet, ein Haus zeichnet oder eine neue Lesung aufbaut: Nichts unterbricht den Film.
+   Der Regler setzt nur die Uhr. Gleiche Zeit → gleiches Bild, vorwärts und rückwärts.
+   Fahrt ohne bekannte Dauer: keine erfundene Strecke. Die Figur blendet am einen Ort aus und am anderen ein. */
+const FILMSZ = (() => {
+  if (!FILM.an) return { an: false };
+  const TAG = 1440, VOR = 1 * TAG, NACH = 2 * TAG, BLENDE = 3, F = new Map(), html = document.documentElement; let W0 = 0, W1 = 0, reihe = [], blatt = null;
+  /* ---- Orte: Wer am selben Ort ist, steht nebeneinander, immer an derselben Stelle ---- */
+  const FIG = () => FILM.alle.filter(p => p.art !== 'baustelle'); const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + p.art, m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
+    for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
+  const punkt = (ort, id) => { const o = O[ort] || O[id]; if (!o) return null; const d = PLATZ.get(ort + '|' + id) || [0, 0]; return [o.x + d[0], o.y + d[1]]; };
+  const WEGE = new Map(); function strecke(w, id) { const k = w.von + '>' + w.nach + '|' + id; if (WEGE.has(k)) return WEGE.get(k); const a = punkt(w.von, id), b = punkt(w.nach, id); let r = null; if (a && b) { const R0 = Wege.route(O[w.von] || O[id], O[w.nach] || O[id]); r = Wege.linie([a, ...R0.pts.slice(1, -1), b]); } WEGE.set(k, r); return r; }
+  /* Anfahren und Bremsen: q = Teil der Zeit → Teil der Strecke, stetig und in beide Richtungen gleich */
+  const RA = .12, fahrt = q => { const v = 1 / (1 - RA); return q < RA ? v * q * q / (2 * RA) : q > 1 - RA ? 1 - v * (1 - q) * (1 - q) / (2 * RA) : v * (q - RA / 2); };
+  const wann = s => { let a = 0, b = 1; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (fahrt(m) < s) a = m; else b = m; } return (a + b) / 2; };
+  /* Die Punkte einer Strecke für die Bewegung: jede Ecke, dazu genug Zwischenpunkte für Anfahren und Bremsen. Einmal je Strecke gerechnet. */
+  const proben = r => { const Q = new Set([0, 1]); for (let k = 1; k < 8; k++) Q.add(k / 8); [.03, .06, .09, .91, .94, .97].forEach(q => Q.add(q)); r.len.slice(1, -1).forEach(v => Q.add(wann(v / r.ges))); return [...Q].sort((x, y) => x - y).map(q => [q, ...Wege.bei(r, fahrt(q)).slice(0, 2)]); };
+  /** Wo ist das Ding zur Minute t? → { x, y, o (Deckkraft), d (Blick), s (Stück) } : dieselbe Rechnung, aus der die Bewegung entsteht */
+  function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const q = Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))), l = r.proben || (r.proben = proben(r)); let k = 1; while (k < l.length - 1 && l[k][0] < q) k++; const [q0, x0, y0] = l[k - 1], [q1, x1, y1] = l[k], u = (q - q0) / ((q1 - q0) || 1), d = Wege.bei(r, fahrt(q))[2]; return { x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, d, o: sicht(p, s), s }; }
+    const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
+  /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
+  const sicht = (p, s) => (p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : TON[s.zustand] && (p.art === 'person' || s.zustand !== 'frei') ? TON[s.zustand] : 1), TON = { abwesend: .35, schlaeft: .42, unbekannt: .5, werkstatt: .5, frei: .66 };
+  /* ---- Die Bilder einer Piste im Zeitfenster ---- */
+  function bilder(p) {
+    const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
+    S.forEach((s, i) => {
+      const a = Math.max(W0, s.de), b = Math.min(W1, s.bis), o = sicht(p, s);
+      if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return; const D = s.bis - s.de; for (const [q, x, y] of r.proben || (r.proben = proben(r))) { const t = s.de + q * D; if (t < a || t > b) continue; tun(t, x, y, o); } if (a > s.de) { const z = lage1(p, a); l.splice(l.findIndex(k => k.offset > 0) < 0 ? l.length : l.findIndex(k => k.offset > 0), 0, { offset: 0, transform: `translate(${z.x.toFixed(2)}px,${z.y.toFixed(2)}px)`, opacity: o }); } if (b < s.bis) { const z = lage1(p, b - 1e-6); tun(b, z.x, z.y, o); } }
+      else { const q = punkt(s.ort, p.id); if (!q) return; const sprung = vor && !vor.weg && vor.ort !== s.ort, nx = S[i + 1], geht = nx && !nx.weg && nx.ort !== s.ort, m = Math.min(BLENDE, (b - a) / 3); if (sprung) tun(a, q[0], q[1], 0); tun(sprung ? a + m : a, q[0], q[1], o); tun(geht ? b - m : b, q[0], q[1], o); if (geht) tun(b, q[0], q[1], 0); }
+      vor = s;
+    });
+    if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
+  }
+  /* ---- Eine Bewegung an die Uhr hängen: alle rechnen vom selben Anker, darum laufen sie auf das Bild genau zusammen ---- */
+  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
+  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
+  /* Ein weiter Sprung: Jede Figur steht sofort richtig, ihre Bewegung wird danach Bild für Bild wieder angehängt. Bis dahin führt der Takt sie. */
+  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
+  function fenster(t) { W0 = Math.floor(t / TAG) * TAG - VOR; W1 = W0 + VOR + TAG + NACH; }
+  function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
+  /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
+  const FARBE = { arbeitet: C.mint, faehrt: C.gelb, geht: C.gelb, abwesend: '#8a99a5' };
+  function hinstellen() {
+    if (!blatt) { blatt = document.createElement('div'); blatt.id = 'film'; blatt.setAttribute('aria-hidden', 'true'); $('welt2').prepend(blatt); }
+    for (const p of FIG()) { if (F.has(p.id) || !O[p.id]) continue; const el = document.createElement('div'); el.className = 'ff ff-' + p.art; el.dataset.id = p.id; el.innerHTML = `<div class="ff2"><svg viewBox="-50 -64 100 90" width="100" height="90"><g>${Figur(p.art === 'fahrzeug' ? 'wagen' : 'mensch', p.art === 'fahrzeug' ? C.blau : '#9db4c6')}</g></svg></div>`; blatt.append(el); F.set(p.id, { p, el, in: el.firstChild, k: '' }); }
+  }
+  /* Haltung und Farbe: nur, wenn sich der Zustand ändert */
+  function haltung(t) { F.forEach(f => { const s = FILM.stueck(f.p, t); if (!s) return; const d = s.weg ? (lage1(f.p, t) || {}).d || 1 : f.d || 1, k = s.zustand + '|' + d; if (k === f.k) return; f.k = k; f.d = d; f.in.dataset.z = s.zustand; f.in.style.setProperty('--bl', f.p.art === 'fahrzeug' ? d : 1); if (f.p.art === 'person') { const r = f.in.querySelector('rect'); if (r) r.style.fill = FARBE[s.zustand] || '#9db4c6'; } }); }
+  const groesse = () => blatt && blatt.style.setProperty('--fs', Math.min(1.15, Math.max(.42, .34 / S.scale)).toFixed(3));
+  /* ---- Der Takt: Uhr und Regler. Läuft immer weiter, solange die Seite zu sehen ist ---- */
+  let R = 0, letzt = 0, bilderN = 0, lang = 0, vorher = 0; function takt1(n) {
+    R = requestAnimationFrame(takt1); if (vorher) lang = Math.max(lang, n - vorher); vorher = n; bilderN++;
+    if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
+    if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
+    if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); }
+  }
+  FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); });
+  document.addEventListener('visibilitychange', () => { vorher = 0; });
+  /* ---- Tippen und Zeigen: die Figur dort, wo sie gerade ist ---- */
+  { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { bd = d; b = { ...O[f.p.id], x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
+  { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
+  { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
+  function bauen() {
+    const K = ZUSATZ.kern; if (!K || !K.welt) return;
+    FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER() })); if (!FILM.alle.length) return;
+    WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); if (!R) R = requestAnimationFrame(takt1);
+  }
+  /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
+  const nameVon = p => p.art + '|' + (p.name || (O[p.id] || {}).name);
+  Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o }; },
+    set(v) { if (!v || !F.size) return; if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
+  BEW.push(bauen);
+  return { an: true, F, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
+})();
+window.FILMSZ = FILMSZ;
+/* ---------- Der Zeitregler: ein Tag von 0 bis 24 Uhr, stufenlos ---------- */
+const FILMZ = (() => {
+  if (!FILM.an) return { zeigen() {} };
+  const TEMPI = [[1, 'Echtzeit'], [60, '1 Min/s'], [600, '10 Min/s'], [1800, '30 Min/s']], WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']; let el = null, tag = '', zieht = 0, war = '';
+  const mitternacht = t => { const k = KERN.berlinTeile(Math.floor(t)), m = +k.uhr.slice(0, 2) * 60 + +k.uhr.slice(3, 5); return Math.floor(t) - m; };
+  const hier = () => FILM.alle.length && S.modus === 0 && !S.live && !S.tour && !S.bezug;
+  function bauen() { const z = $('zeit'); el = document.createElement('div'); el.id = 'filmz'; el.innerHTML = `<button type="button" class="fz-los" data-do="filmLos"></button><div class="fz-uhr"><small></small><b></b></div><div class="fz-mitte"><p class="fz-satz"><span></span> · laut Plan</p><div class="fz-gleis"><i class="fz-jetzt" title="Jetzt"></i><input type="range" min="0" max="1440" step="0.1" aria-label="Uhrzeit im Film"></div><div class="fz-marken">${[0, 6, 12, 18, 24].map(h => `<span style="left:${h / .24}%">${h}</span>`).join('')}</div></div><button type="button" class="fz-tag" data-do="filmTag:-1" aria-label="Ein Tag zurück">${ico('prev')}</button><button type="button" class="fz-tag" data-do="filmTag:1" aria-label="Ein Tag weiter">${ico('next')}</button><button type="button" class="fz-tempo" data-do="filmTempo"></button><button type="button" class="fz-live" data-do="filmJetzt">Jetzt</button>`; z.append(el);
+    const r = el.querySelector('input'); r.addEventListener('input', e => { e.stopPropagation(); zieht = 1; FILM.setzen(M0 + +r.value, { lauf: false }); }); const los = () => { if (!zieht) return; zieht = 0; if (weiter) FILM.los(); }; r.addEventListener('pointerdown', () => { weiter = FILM.lauf; }); r.addEventListener('change', los); }
+  let M0 = 0, weiter = true;
+  /* Was gerade passiert, in einem Satz. Eine Fahrt ohne bekannte Dauer wird gesagt, nicht gezeigt. */
+  function satz(t) { let a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; if (s.zustand === 'arbeitet') a++; else if (s.weg) f++; else if (s.zustand === 'unbekannt') o++; } const l = [a ? `${a} ${a === 1 ? 'arbeitet' : 'arbeiten'}` : '', f ? `${f} unterwegs` : '', o ? `bei ${o} fehlt der Ort` : '']; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
+  function zeigen(t, ganz) {
+    const da = hier(); $('zeit').classList.toggle('film', !!da); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
+    M0 = t < M0 || t >= M0 + 1440 || !M0 ? mitternacht(t) : M0; const u = KERN.berlinTeile(Math.floor(t)).uhr, sek = FILM.tempo === 1 && FILM.lauf ? ':' + String(Math.floor((t % 1) * 60)).padStart(2, '0') : '', r = el.querySelector('input'); if (!zieht) r.value = t - M0; r.style.setProperty('--p', ((t - M0) / 14.4) + '%');
+    const d = new Date((M0 + 720) * 60000), k = [u, sek, FILM.tempo, FILM.lauf, FILM.folgt].join(); if (k === war && !ganz) return; war = k;
+    el.querySelector('.fz-uhr small').textContent = `${WT[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.`; el.querySelector('.fz-uhr b').textContent = u + sek; el.querySelector('.fz-satz span').textContent = satz(t);
+    const b = el.querySelector('.fz-los'), bk = FILM.lauf || zieht ? 'pause' : 'play'; if (b.dataset.k !== bk) { b.dataset.k = bk; b.innerHTML = ico(bk); b.setAttribute('aria-label', bk === 'pause' ? 'Pause' : 'Abspielen'); } el.querySelector('.fz-tempo').textContent = (TEMPI.find(q => q[0] === FILM.tempo) || TEMPI[0])[1]; el.querySelector('.fz-live').classList.toggle('an', FILM.folgt);
+    const j = (FILM.jetzt() - M0) / 14.4, jz = el.querySelector('.fz-jetzt'); jz.hidden = j < 0 || j > 100; jz.style.left = j + '%';
+  }
+  BEW.push(() => {
+    if (typeof takt === 'function') { const alt = zeitleiste; zeitleiste = () => { alt(); if (FILM.alle.length) { zeigen(FILM.t(), 1); if (hier()) $('zeit').hidden = false; } }; }
+    ACT.filmLos = () => (FILM.lauf ? FILM.halt() : FILM.los()); ACT.filmJetzt = () => FILM.live();
+    ACT.filmTempo = () => { const i = TEMPI.findIndex(q => q[0] === FILM.tempo); FILM.setzen(FILM.t(), { tempo: TEMPI[(i + 1) % TEMPI.length][0], lauf: true }); };
+    ACT.filmTag = n => FILM.setzen(FILM.t() + n * 1440, { lauf: FILM.lauf });
+  });
+  return { zeigen, satz };
+})();
