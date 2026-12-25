@@ -23,7 +23,7 @@ const DOST = (() => {
     return {
       ort: wort('ort') || (h && (h.ort || h.titel)) || (vorn ? vorn[1] : orte.length === 1 ? orte[0] : orte.length ? `${orte.length} Orte` : ti),
       tag: wort('tag') || (T.length ? vonBis(T) : bis ? `bis ${tagT(bis)}` : tagT(TAGH)),
-      modus: MODI[S.modus][0], farbe: MODI[S.modus][2], haus: S.haus && HAUS[S.haus] ? HAUS[S.haus].n : '',
+      wo: $('dossier') && !wort('ort') && !(h && h.ort) ? 'Hier' : '', modus: MODI[S.modus][0], farbe: MODI[S.modus][2], haus: S.haus && HAUS[S.haus] ? HAUS[S.haus].n : '',
     };
   }
   /* ---------- Die Zeile oben im Blatt ---------- */
@@ -61,14 +61,23 @@ const DOST = (() => {
   let FR = []; const amTisch = ACT.dosWily;   /* am Schreibtisch gehört die Geste dossier.js */
   ACT.dosWily = (...x) => {
     if (!an()) return amTisch && amTisch(...x);
-    const w = was(), f = FALLE(S.fall), schicht = !!f && (f.f.ob || []).some(d => OBJ[d] && OBJ[d].a === 'schicht'); FR = [`Was fehlt für ${w.ort}?`, ...(schicht ? ['Wer kann einspringen?'] : []), 'Was brennt gerade?'];
+    const w = was(), D = imDossier(), f = FALLE(S.fall), schicht = (D ? D.map(q => q.nr) : f ? f.f.ob || [] : []).some(d => OBJ[d] && OBJ[d].a === 'schicht'); FR = [w.wo ? 'Was fehlt hier noch?' : `Was fehlt für ${w.ort}?`, ...(schicht ? ['Wer kann einspringen?'] : []), 'Was brennt gerade?'];
     fenster('Wily', `<div class="dtWily"><div class="pl">${FR.map((t, i) => `<button data-do="dosFrage:${i}">${sym('chat', C.mint)}<span>${rein(t)}</span>${ico('next')}</button>`).join('')}</div>${feld()}<div class="pl">${hoert && typeof ACT.ruheMikro === 'function' ? `<button data-do="ruheMikro">${sym('mikro', C.mint)}<span>Sprechen</span>${ico('next')}</button>` : ''}<button data-do="suche">${sym('search', C.mint)}<span>Ort, Person oder Fall suchen</span>${ico('next')}</button></div></div>`);
   };
   ACT.dosFrage = n => { if (FR[n]) JOSAN.schicken(FR[n]); };
   /* „Was fehlt für …?“ antwortet der Fall selbst: die Bedingungen, die in dieser Lesung nicht erfüllt sind */
+  /* Im Dossier antwortet das Dossier: jede gewählte Sache und was an ihr offen ist, dazu die Machbarkeit, wie sie in der Tafel steht. Nie der Fall, der vorher in der Stadt offen war */
+  const imDossier = () => { const D = $('dossier') && typeof DOSSIER !== 'undefined' && DOSSIER.jetzt(); return D && Array.isArray(D.dinge) ? D.dinge.filter(x => x.gewaehlt !== false).map(x => ({ x, nr: DOSSIER.nrVon(x.id) })) : null; };
+  function fehltImDossier(w, da) {
+    const l = [], gab = new Set(); for (const { x, nr } of da) { const u = nr >= 0 && OBJ[nr] && STAU.von(nr); const b = u && [OBJ[nr].n + (x.tag ? `, ${tagT(x.tag)}` : ''), STAU.U[u.u][0]]; if (!b || gab.has(b.join('|'))) continue; gab.add(b.join('|')); l.push(b); }   /* dieselbe Zeile steht einmal da */
+    const fort = da.filter(q => q.nr < 0).length, m = $('dossier').querySelector('.do-mach'), mw = m && m.querySelector('b'), mt = m && m.querySelector('.kleinp');
+    return { titel: l.length ? `${w.wo} ${l.length === 1 ? 'ist noch ein Punkt offen' : `sind noch ${l.length} Punkte offen`}.` : `${w.wo} steht in dieser Lesung nichts Offenes.`,
+      html: `<div class="jol">${l.map(b => `<p><b>${b[0]}</b><small>${b[1]}</small></p>`).join('')}${mw ? `<p><b>Machbarkeit: ${rein(mw.textContent)}</b>${mt ? `<small>${rein(mt.textContent)}</small>` : ''}</p>` : ''}</div>` + (fort ? `<p class="kleinp">${fort === 1 ? 'Eine Sache steht' : `${fort} Sachen stehen`} nicht bei den offenen Sachen der Stadt.</p>` : ''), quelle: 'das offene Dossier dieser Stadt' };
+  }
   function fehltHier(n) {
-    if (!offen() || !FALLE(S.fall)) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
+    const da = offen() && imDossier(); if (!offen() || (!da && !FALLE(S.fall))) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
     if (rest && !/^(fur |bei |in |an )?(diesen|diesem|den|dem|dieses|das)? ?(fall|dossier|ort|baustelle)?$/.test(rest) && !rest.includes(o)) return null;
+    if (da) return fehltImDossier({ ...w, wo: w.wo || `Für ${w.ort}` }, da);
     const ti = String(KLAR.titel(f)).replace(/^[^:]{2,60}:\s*/, ''), eins = [[ti.charAt(0).toUpperCase() + ti.slice(1), KLAR.satz(f)]];   /* zuerst der Fall selbst, dann, was daran noch nicht steht */
     const l = [...eins, ...(f.f.bed || []).filter(b => /^[xwf]$/.test(b[2]))], ng = (f.f.bed || []).filter(b => /nicht gelesen/.test(b[1]));
     return { titel: `Für ${w.ort} ${l.length === 1 ? 'ist noch ein Punkt offen' : `sind noch ${l.length} Punkte offen`}.`,
