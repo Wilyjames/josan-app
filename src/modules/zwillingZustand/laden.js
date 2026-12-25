@@ -8,6 +8,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft, meldungNachholen, zustandStand } from "./zustand.js"; import { aufLeseWiederDa, leseBremseAn } from "../../data/leseBremse.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
+import { einstellungAbonnieren, einstellungHoeren } from "../zwillingRegler/leitstand/einstellungSofort1225.js";
 import { vorbereitenPlanen } from "../planspielFassung/vorbereiten/anstoss.js";
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
@@ -119,8 +120,9 @@ export function useZwillingZustand() {
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);
     const echt = zwillingEchtzeit(lies, { an: zustandAn });   // HF1 ligne 11 : le signal du serveur → relecture aussitôt (les minuteries restent le filet)
+    const einst = einstellungHoeren(), einstAb = einstellungAbonnieren(lies);   // REGLER-100 (25.12.) : une valeur réglée, ici ou ailleurs : la file est relue avec elle (zwilling:einstellung_sofort_1225)
     Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
-    return () => { aus = true; clearInterval(t); horcht(); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
+    return () => { aus = true; clearInterval(t); horcht(); echt(); einst(); einstAb(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   useEffect(() => vorbereitenPlanen(), []);   // Z1 24.12 : le premier Öffnen prêt d'avance (planspiel:vorbereiten_1224 ; AUS : rien)
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);

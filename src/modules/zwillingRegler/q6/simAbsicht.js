@@ -26,6 +26,7 @@ export function simAbsichtDa() { try { return !!sessionStorage.getItem(KEY); } c
 
 /** À l'ouverture du Regler : l'onglet noté (une fois), sous la clé ; sinon {}. */
 export function simAbsichtNehmen() {
+  try { if (sessionStorage.getItem(KEY) === "einstellungen") { sessionStorage.removeItem(KEY); return { tabStart: "einstellungen" }; } } catch { return {}; }   // REGLER-100 n° 4 : « Alle Einstellungen des Zwillings » (Stammdaten)
   if (!q6An() && !ablaeufeNeuAn()) return {};
   try {
     const t = sessionStorage.getItem(KEY);

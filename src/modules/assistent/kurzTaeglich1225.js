@@ -125,6 +125,6 @@ const REGELN = [
 export function kurzTaeglich(s, d, h) { for (const [wer, r] of REGELN) { if (wer && !wer.includes(d.drole)) continue; const n = r(s, d, h); if (n) return mitFrist(n, d); } return null; }
 /** Nennt eine Aufgabe einen Tag, bekommt sie eine Frist : den Tag, wenn er noch kommt, sonst eine Woche. Der Tag in der Aufgabe steht mit Jahr da. */
 function mitFrist(n, d) {
-  if (!/^Weise .* eine Aufgabe zu:/u.test(n) || /, bis \S+$/u.test(n)) return n; const h = berlinTag(d.z.jetzt || new Date()), w = new RegExp(`\\b(?:am\\s+)(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?|${TAGWORT})`, "iu").exec(n) || /\b(heute|morgen|übermorgen)\b/iu.exec(n); if (!w) return n;
+  if (!/^Weise .* eine Aufgabe zu:/u.test(n) || /, bis \S+$/u.test(n)) return n; const h = berlinTag(d.z.jetzt || new Date()), w = new RegExp(`\\b(?:am\\s+)(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?|${TAGWORT})`, "iu").exec(n) || /(?:\b|\B(?=[äöüÄÖÜ]))(heute|morgen|übermorgen)\b/iu.exec(n); if (!w) return n;
   const vorbei = /\b(?:fehlt|nachtragen|war|hat)\b/iu.test(n), iso = vorbei ? tagVorbei(w[1], d.z.jetzt || new Date()) : tagLesen(w[1], d.z.jetzt || new Date()); if (!iso) return n; const woche = new Date(`${h}T12:00:00Z`); woche.setUTCDate(woche.getUTCDate() + 7); return `${n.replace(w[1], kurzTag(iso))}, bis ${kurzTag(iso >= h ? iso : woche.toISOString().slice(0, 10))}`;
 }

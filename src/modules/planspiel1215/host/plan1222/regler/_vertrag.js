@@ -24,7 +24,7 @@
 //  Regler = {
 //    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.bedingung.<key>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
 //                  "vertretung.<profil>" · "traeger.<profil>" · "verteilung.<katalogId>" · "selbst.global" · "selbst.bereich.<b>" ·
-//                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "netz.<feld>"
+//                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "schwelle.zahl.<stufe3|stufe4|stufe5>_faelle" · "netz.<feld>"
 //    art           une clé de ARTEN ; gruppe : une clé de GRUPPEN (les quatre choix du concept V2 §10.6)
 //    name, satz    allemand simple : le nom, et une phrase « à quoi ça sert »
 //    form          "zahl" | "wahl" | "stufe" | "personen" (plusieurs ids) | "profile" (plusieurs) | "spanne" ({ min, max })

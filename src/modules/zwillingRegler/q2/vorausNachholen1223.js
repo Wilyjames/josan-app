@@ -21,7 +21,7 @@ export const planFehlte = (r) => !!(r && r.abdeckung && r.abdeckung.stand === "n
 /** Faut-il (re)faire la prévision ? Le dossier est là, et le dernier résultat manque, attendait les Nachweise, ou attendait le plan qui est revenu. */
 export const nachholenNoetig = (letzter, bereit, planDa = false) => !!bereit && (!letzter || nochOffen(letzter.r) || (planDa && planFehlte(letzter.r)));
 
-async function fabrikenLaden() {
+export async function fabrikenLaden() {
   const [{ bedarfsprognose }, { ablaufVorschau }, { vorausblickRechnen }] = await Promise.all([
     import("../../../lib/bedarfsprognose.js"), import("../../../lib/vorschauAblauf.js"), import("../etape6/components/Vorausblick.jsx")]);
   return { rechnen: vorausblickRechnen, f: { prognose: bedarfsprognose, vorschau: ablaufVorschau } };
@@ -52,4 +52,13 @@ export function useVorausNachholen(q, an = true) {
     const t = setTimeout(() => { if (planDa) planVersucht.current = true; nachholen(() => ref.current, { lebt: () => lebt }).catch((e) => console.warn("[prognose] nachholen", e)); }, l ? 0 : 1200);   // jamais avant le premier dessin de l'écran
     return () => { lebt = false; clearTimeout(t); };
   }, [bereit, planDa, stand, q && q.sd, q && q.antraege, q && q.qualis, q && q.verf, q && q.vw && q.vw.maDokumente]);   // eslint-disable-line react-hooks/exhaustive-deps -- R24 : une source tombée puis revenue refait la prévision
+  useEffect(() => tagesLaufTakt(() => ref.current), []);   // FONCTIONS-1 25.12 : le travail du jour de la Leitung, quel que soit l'écran
+}
+
+/** FONCTIONS-1 25.12 — semaine close, prévision et photographie du jour : elles ne partaient que si la Lage ou la Diagnose était ouverte (tagesLauf1225.js juge s'il reste quelque chose). */
+export const TAGES_START_MS = 25000, TAGES_TAKT_MS = 10 * 60 * 1000;
+export function tagesLaufTakt(lesen, { laden = () => import("../leitstand/tagesLauf1225.js"), sichtbar = () => typeof document === "undefined" || document.visibilityState !== "hidden" } = {}) {
+  const los = () => { if (sichtbar()) laden().then((m) => m.tagesLauf(lesen)).catch((e) => console.warn("[zwilling] Tageslauf", e)); };
+  const t = setTimeout(los, TAGES_START_MS), i = setInterval(los, TAGES_TAKT_MS);
+  return () => { clearTimeout(t); clearInterval(i); };
 }

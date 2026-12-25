@@ -13,7 +13,7 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useWechsel } from "../kopfWoche1225.js"; import { useEffect, useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { restAn, abweichungRahmen, abweichungGrund, alarmKw, NICHT_GEMESSEN } from "../../../lib/hotfixRest1215.js";   /* REPRISE 15.12 hotfix:rest_1215 : l'Abweichung dit sa base, sa KW et son unité ; sans Schätzung complète « nicht gemessen » (AUS : hier) */
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -124,10 +124,11 @@ function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
 // ------------------------------------------------------------
 //  LE VOLET DU LEITSTAND : une table par semaine.
 // ------------------------------------------------------------
-export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preisEurL = null,
+export default function VerbrauchWoche({ kopf = null, lt, weeks = [], mitarbeiter = [], preisEurL = null,
   onEinstellungenOeffnen = null }) {
   const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
   const [wahl, setWahl] = useState(() => {
+    if (kopf && kopf.andere && sortiert.some((w) => w.tag === kopf.tag)) return kopf.tag;
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
     return j ? j.tag : null;
   });
@@ -143,6 +144,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
     if (j) setWahl(j.tag);
   }
+  useWechsel(kopf ? kopf.tag : null, (t) => { if (sortiert.some((w) => w.tag === t)) setWahl(t); });
   const week = sortiert.find((w) => w.tag === wahl) || null;
   const liste = useMemo(() => (week ? [week] : []), [week]);
   const { wochen, laedt, fehler, regeln } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,

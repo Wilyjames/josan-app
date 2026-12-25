@@ -134,11 +134,11 @@ describe("③ le Regler", () => {
     await lade({ [RG]: "an" });
     const A = await import("../../etape7/ReglerSeite.jsx");
     const aus = r(h(A.ReglerPanel, { start, seite: true, porten: { lesen: async () => start } }));
-    expect(aus.match(/role="tab"/g)).toHaveLength(5);
+    expect(aus.match(/role="tab"/g)).toHaveLength(6);   // REGLER-100 n° 4 (Chef, 25.12.2026) : « Einstellungen » en plus, sur la page
     await lade({ [RG]: "an", [LS]: "an", [FR]: "an" });
     const B = await import("../../etape7/ReglerSeite.jsx");
     const an = r(h(B.ReglerPanel, { start, seite: true, porten: { lesen: async () => start } }));
-    expect(an.match(/role="tab"/g)).toHaveLength(8);
+    expect(an.match(/role="tab"/g)).toHaveLength(9);
     for (const t of ["glieder", "fristen", "vergleich"]) expect(an).toContain(`data-tab="${t}"`);
     const f = r(h(B.ReglerPanel, { start, seite: true, tabStart: "fristen", porten: { lesen: async () => start } }));
     expect(f).toContain('data-anker="zwilling.regler.fristen"');

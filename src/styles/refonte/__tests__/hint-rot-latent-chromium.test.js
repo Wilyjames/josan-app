@@ -172,8 +172,8 @@ const RACINES = [
     starts: ["file:src/modules/dateien/SpeicherView.jsx"], funde: [], zahlFeld: [] },
   { name: ".rf-log.rf-log-uk", regel: "logistik.js:59", jeton: "rf-log-uk", montages: ["src/modules/unterkunft/components/UnterkunftBereich.jsx:290"],
     starts: ["file:src/modules/unterkunft/components/UnterkunftBereich.jsx"], funde: [ZF],
-    zahlFeld: [`${UH}:129`, `${UH}:133`, `${UH}:830`, `${UV}:412`, `${UV}:414`, `${UV}:416`, `${UV}:456`] },
-  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:291"],
+    zahlFeld: [`${UH}:130`, `${UH}:134`, `${UH}:834`, `${UV}:413`, `${UV}:415`, `${UV}:417`, `${UV}:457`] },
+  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:292"],
     starts: ["file:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"], funde: [ZF], zahlFeld: [`${FG}:196`, `${FG}:199`] },
   { name: ".rf-personal-root", regel: "personal.js:24", jeton: "rf-personal-root",
     montages: [`${VB}:1561`, `${VB}:3101`, `${VB}:3102`, `${VB}:3103`, `${VB}:3104`, `${VB}:3108`, `${VB}:3110`],   // :3101 = .rf-personal-urlaub (UrlaubTab), PAIE : exclu
@@ -189,20 +189,20 @@ const zf = (wo) => ({ zf: wo });
 const lab = (cls, text, wo) => n("label", cls, [text, zf(wo)]);
 const note = (t) => n("div", "hint", [t], { m: "note" });
 const UK = n("div", "kf-lt stk uk-bereich rf-log rf-log-uk", [                         // UnterkunftBereich.jsx:290
-  n("section", "sec", [kopf("UNTERKÜNFTE"), n("div", "sec-b", [                         // UnterkunftHaeuser.jsx:420, :423 (monté :342)
-    note("Adresse, Baustelle, Entfernung (Probe)."),                                     // :424
-    n("div", "uk-karte", [n("div", "uk-kopf", [n("b", "uk-name", ["Haus Probe"])]),       // :452
-      n("div", "fgrid no-print", [lab("", "km", `${UH}:129@757`), lab("", "€/Monat", `${UH}:133@757`)]),   // :756, UkFelder :757 → :128-:133
-      n("div", "fgrid no-print", [lab("", "Betrag €", `${UH}:830`)])]),                  // :802, :829-:830
-    n("div", "uk-karte no-print", [n("div", "uk-kopf", [n("b", "uk-name", ["+ Neue Unterkunft"])]),   // :851
-      n("div", "fgrid", [lab("", "km", `${UH}:129@854`), lab("", "€/Monat", `${UH}:133@854`)])])])]),  // :853, UkFelder :854
-  n("section", "sec", [kopf("VERTRÄGE"), n("div", "sec-b", [                            // UnterkunftVertraege.jsx:265, :268 (monté UnterkunftBereich.jsx:354)
-    n("div", "uk-karte no-print", [n("div", "uk-kopf", [n("b", "uk-name", ["+ Neuer Vertrag"])]),     // :396
-      n("div", "fgrid", [lab("", "Miete €/Monat", `${UV}:412`), lab("", "Nebenkosten €", `${UV}:414`), lab("", "Kaution €", `${UV}:416`)])])])]),   // :398, :411-:416
-  n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // :433, :436, :437
-    n("div", "fgrid no-print", [lab("", "Warnung unterbelegt unter (0–1)", `${UV}:456`)])])]),         // :448, :455-:456
+  n("section", "sec", [kopf("UNTERKÜNFTE"), n("div", "sec-b", [                         // UnterkunftHaeuser.jsx:422, :425 (monté :342)
+    note("Adresse, Baustelle, Entfernung (Probe)."),                                     // :426
+    n("div", "uk-karte", [n("div", "uk-kopf", [n("b", "uk-name", ["Haus Probe"])]),       // :454
+      n("div", "fgrid no-print", [lab("", "km", `${UH}:130@761`), lab("", "€/Monat", `${UH}:134@761`)]),   // :760, UkFelder :761 → :129-:134
+      n("div", "fgrid no-print", [lab("", "Betrag €", `${UH}:834`)])]),                  // :806, :833-:834
+    n("div", "uk-karte no-print", [n("div", "uk-kopf", [n("b", "uk-name", ["+ Neue Unterkunft"])]),   // :855
+      n("div", "fgrid", [lab("", "km", `${UH}:130@858`), lab("", "€/Monat", `${UH}:134@858`)])])])]),  // :857, UkFelder :858
+  n("section", "sec", [kopf("VERTRÄGE"), n("div", "sec-b", [                            // UnterkunftVertraege.jsx:266, :269 (monté UnterkunftBereich.jsx:354)
+    n("div", "uk-karte no-print", [n("div", "uk-kopf", [n("b", "uk-name", ["+ Neuer Vertrag"])]),     // :397
+      n("div", "fgrid", [lab("", "Miete €/Monat", `${UV}:413`), lab("", "Nebenkosten €", `${UV}:415`), lab("", "Kaution €", `${UV}:417`)])])])]),   // :399, :412-:417
+  n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // :434, :437, :438
+    n("div", "fgrid no-print", [lab("", "Warnung unterbelegt unter (0–1)", `${UV}:457`)])])]),         // :449, :456-:457
 ]);
-const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:291 (FgStatistik :338)
+const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:292 (FgStatistik :339)
   n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // FgStatistik.jsx:163, :166, :167
     n("div", "fgrid no-print", [lab("", "Verbrauch (L/100 km)", `${FG}:196`), lab("", "Kraftstoffpreis (€/L)", `${FG}:199`)])])]),   // :185, :195-:199
 ]);
@@ -430,19 +430,19 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
     const L = (rel, z, s) => expect(zeile(rel, z), `${rel}:${z}`).toContain(s);
     const UB = "src/modules/unterkunft/components/UnterkunftBereich.jsx";
     L(UB, 290, '<div className="kf-lt stk uk-bereich rf-log rf-log-uk"'); L(UB, 342, "<UnterkunftHaeuser "); L(UB, 354, "<UnterkunftVertraege ");
-    L(UH, 112, "export function UkFelder("); L(UH, 128, '<label>{tt("km")}'); L(UH, 129, '<ZahlFeld className="inp" value={werte.entfernungKm}');
-    L(UH, 132, '<label>{tt("€/Monat")}'); L(UH, 133, '<ZahlFeld className="inp" value={werte.kostenMonat}');
-    L(UH, 420, '<section className="sec" data-anker="unterkunft.haeuser">'); L(UH, 423, '<div className="sec-b">'); L(UH, 424, '<div className="hint">');
-    L(UH, 452, 'className="uk-karte" data-anker="unterkunft.haeuser.karte"'); L(UH, 756, '<div className="fgrid no-print"'); L(UH, 757, "<UkFelder ");
-    L(UH, 802, '<div className="fgrid no-print"'); L(UH, 829, '<label>{tt("Betrag €")}'); L(UH, 830, '<ZahlFeld className="inp" geld value={zahlung.betrag}');
-    L(UH, 851, '<div className="uk-karte no-print" data-anker="unterkunft.haeuser.neu"'); L(UH, 853, '<div className="fgrid"'); L(UH, 854, "<UkFelder ");
-    L(UV, 265, '<section className="sec">'); L(UV, 268, '<div className="sec-b">'); L(UV, 396, '<div className="uk-karte no-print"'); L(UV, 398, '<div className="fgrid"');
-    L(UV, 411, '<label>{tt("Miete €/Monat")}'); L(UV, 412, '<ZahlFeld className="inp" geld value={form.betrag}'); L(UV, 413, '<label>{tt("Nebenkosten €")}');
-    L(UV, 414, '<ZahlFeld className="inp" geld value={form.nebenkosten}'); L(UV, 415, '<label>{tt("Kaution €")}'); L(UV, 416, '<ZahlFeld className="inp" geld value={form.kaution}');
-    L(UV, 433, '<section className="sec">'); L(UV, 436, '<div className="sec-b">'); L(UV, 437, '<div className="hint">'); L(UV, 448, '<div className="fgrid no-print"');
-    L(UV, 455, "<label>{tt(\"Warnung unterbelegt unter (0–1)\")}"); L(UV, 456, '<ZahlFeld className="inp" min="0.05" max="1"');
+    L(UH, 113, "export function UkFelder("); L(UH, 129, '<label>{tt("km")}'); L(UH, 130, '<ZahlFeld className="inp" value={werte.entfernungKm}');
+    L(UH, 133, '<label>{tt("€/Monat")}'); L(UH, 134, '<ZahlFeld className="inp" value={werte.kostenMonat}');
+    L(UH, 422, '<section className="sec" data-anker="unterkunft.haeuser">'); L(UH, 425, '<div className="sec-b">'); L(UH, 426, '<div className="hint">');
+    L(UH, 454, 'className="uk-karte" data-anker="unterkunft.haeuser.karte"'); L(UH, 760, '<div className="fgrid no-print"'); L(UH, 761, "<UkFelder ");
+    L(UH, 806, '<div className="fgrid no-print"'); L(UH, 833, '<label>{tt("Betrag €")}'); L(UH, 834, '<ZahlFeld className="inp" geld value={zahlung.betrag}');
+    L(UH, 855, '<div className="uk-karte no-print" data-anker="unterkunft.haeuser.neu"'); L(UH, 857, '<div className="fgrid"'); L(UH, 858, "<UkFelder ");
+    L(UV, 266, '<section className="sec">'); L(UV, 269, '<div className="sec-b">'); L(UV, 397, '<div className="uk-karte no-print"'); L(UV, 399, '<div className="fgrid"');
+    L(UV, 412, '<label>{tt("Miete €/Monat")}'); L(UV, 413, '<ZahlFeld className="inp" geld value={form.betrag}'); L(UV, 414, '<label>{tt("Nebenkosten €")}');
+    L(UV, 415, '<ZahlFeld className="inp" geld value={form.nebenkosten}'); L(UV, 416, '<label>{tt("Kaution €")}'); L(UV, 417, '<ZahlFeld className="inp" geld value={form.kaution}');
+    L(UV, 434, '<section className="sec">'); L(UV, 437, '<div className="sec-b">'); L(UV, 438, '<div className="hint">'); L(UV, 449, '<div className="fgrid no-print"');
+    L(UV, 456, "<label>{tt(\"Warnung unterbelegt unter (0–1)\")}"); L(UV, 457, '<ZahlFeld className="inp" min="0.05" max="1"');
     const FB = "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx";
-    L(FB, 291, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 338, "<FgStatistik ");
+    L(FB, 292, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 339, "<FgStatistik ");
     L(FG, 163, '<section className="sec">'); L(FG, 166, '<div className="sec-b">'); L(FG, 167, '<div className="hint">'); L(FG, 185, '<div className="fgrid no-print"');
     L(FG, 195, '<label>{tt("Verbrauch (L/100 km)")}'); L(FG, 196, '<ZahlFeld className="inp" nachkomma={1}'); L(FG, 198, '<label>{tt("Kraftstoffpreis (€/L)")}'); L(FG, 199, '<ZahlFeld className="inp" nachkomma={3}');
     L(VB, 1561, '<section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">'); L(VB, 1571, '<div className="sec-b">'); L(VB, 1732, '<div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Während der Schulung');

@@ -19,7 +19,7 @@ export function themaGenannt(satz, titel) {
 /** Der Titel ist ein Wort des Hauses (« Abrechnung in Zahlen »), niemand sagt ihn. Diese Wörter nennen das Thema wirklich (Z0, 25.12. : « was verdient Linus » hieß « nicht verstanden », statt zu sagen, wer es weiß). */
 const FELD = [
   [/^lohn-/, /\b(\w*verdien\w*|lohn\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
-  [/^(?:fz|fg)-/, /\b(tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b|\bnimmt\b.*\bmit\b/],
+  [/^(?:fz-|fg-|frei-f6$)/, /\b(fahrt\w*|tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b|\bnimmt\b.*\bmit\b/],
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
   [/^(?:pers-f(?:5|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],
   [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere?|unterlagen)\b/],
@@ -29,13 +29,14 @@ const FELD = [
   [/^plan-f22$/, /\b(gekommen|erschienen|aufgetaucht|angetreten|gemeldet|vor ort|eingecheckt|eingestempelt)\b/],
   [/^unt-/, /\b(schlaf\w*|schlaeft|penn\w*|bett|betten|zimmer|wohn\w*|pension|haus|hotel|unterkunft|unterkuenfte|quartier|miete|vermieter|schluessel)\b/],
   [/^mat-/, /\b(lager\w*|bestand|material\w*|handlampe\w*|warnleuchte\w*|absperr\w*|gitter|baken|geraet\w*|mindestbestand|inventur|ausgegeben|\w*bestell\w*|artikel|warnleucht\w*|\w*bagger|lichtmast)\b/],
-  [/^ln-/, /\b(lns?|leistungsnachweis\w*|unterschr\w*|unterzeichn\w*)\b/],
+  [/^(?:ln-|frei-f3$)/, /\b(lns?|leistungsnachweis\w*|unterschr\w*|unterzeichn\w*)\b/],
   [/^wi-/, /\b(umsatz\w*|gewinn\w*|marge\w*|rechnung\w*|bezahlt|gezahlt|mahnung\w*|minus|plus|erloes\w*|deckungsbeitrag|haengen geblieben)\b/],
-  [/^pro-/, /\b(projekt\w*|budget\w*|nachtrag\w*|nachtraege|soll|lv|a ?\d{3,5}|p ?\d{3,5})\b/],
+  [/^(?:pro-|frei-f5$)/, /\b(projekt\w*|budget\w*|nachtrag\w*|nachtraege|soll|lv|a ?\d{3,5}|p ?\d{3,5})\b/],
   [/^(?:plan-f(?:4|13|27))$/, /\b(schicht\w*|einsatz|einsaetze|abgesagt|bestaetigt)\b/],
+  [/^koo-f6$/, /\b(ziele?n?|wochenziele?)\b/], [/^lohn-f6$/, /\b(weniger|unter plan|zu wenig|als geplant)\b/],
   [/^sys-/, /\b(doppelt\w*|rechte?|rolle|konto|konten|angemeldet|eingeloggt|system\w*)\b/],
   [/^(?:dok-f3|plan-f10|koo-f7)$/, /\b(geaendert|geloescht|aenderung\w*|verlauf|wer hat)\b/],
-  [/^qm-/, /\b(abweichung\w*|massnahme\w*|unfa\w*|audit\w*|maengel|mangel|pruefung\w*|kontrolle\w*|reklamation\w*)\b/],
+  [/^(?:qm-|frei-f4$)/, /\b(abweichung\w*|massnahme\w*|unfa\w*|audit\w*|maengel|mangel|pruefung\w*|kontrolle\w*|reklamation\w*)\b/],
 ];
 export const feldGenannt = (satz, id) => { const w = flach(satz), f = FELD.filter(([re]) => re.test(id || "")); return f.some(([, wort]) => wort.test(w)); };
 /** Eine Frage ohne Nummer (« wissen:material_… ») : ihr Gebiet, für die Wörter oben. */

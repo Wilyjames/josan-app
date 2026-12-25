@@ -120,7 +120,7 @@ export const TUEREN = {
   },
   async meldungAufgabeZurueck({ aufgaben, dinge }, wer) {
     const repo = await koordination(), u = await repo.uebersicht({ drole: wer.drole }); if (!u || u.leseFehler) return { getan: [], nicht: dinge.map((d) => [d, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
-    const { aufgabeZugewiesenId } = await import("../../../modules/notifications/aufgabeZugewiesenId.js"), weg = []; let blieb = 0; for (const id of L(aufgaben)) { const t = L(u.todos).find((x) => x.id === id); if (!t) continue; if (!["offen", "zugewiesen"].includes(t.status)) blieb++; else { await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); weg.push(aufgabeZugewiesenId(id, t.besitzerRolle)); } }
+    const { aufgabeZugewiesenId } = await import("../../../modules/notifications/aufgabeZugewiesenId.js"), weg = []; let blieb = 0; for (const id of L(aufgaben)) { const t = L(u.todos).find((x) => x.id === id); if (!t) continue; if (!["offen", "zugewiesen"].includes(t.status)) blieb++; else { await repo.todoLoeschen(id, RUECK, { rolle: wer.drole, eigene: true }); weg.push(aufgabeZugewiesenId(id, t.besitzerRolle)); } }
     if (weg.length) await (await glocke()).zurueckziehenAlle(weg.filter(Boolean));   // « Neue Aufgabe zugewiesen » ne rouvre pas une Aufgabe disparue
     const g = `${wieviel(blieb, "Aufgabe wird", "Aufgaben werden")} schon bearbeitet. Sprich bitte mit der Abteilung.`; return blieb ? { getan: [], nicht: dinge.map((d) => [d, g]), text: g, zurueck: null } : { getan: dinge, nicht: [], text: zeit("Aufgabe zurückgenommen", wer), zurueck: null };
   },

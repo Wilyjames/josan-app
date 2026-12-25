@@ -46,6 +46,7 @@ export function uebungsPorten(P, lesen) {
     angewendet: async () => UEBUNG_REFUS,
     fristSetzen: async () => UEBUNG_REFUS,
     sollSetzen: async () => UEBUNG_REFUS,
+    profilzielSetzen: async () => UEBUNG_REFUS,
     autonomieSetzen: async () => UEBUNG_REFUS,
   };
 }

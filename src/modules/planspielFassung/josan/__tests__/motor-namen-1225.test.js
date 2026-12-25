@@ -29,7 +29,7 @@ describe("la phrase", () => {
     for (const s of ["Zeig mir die Woche", "Welche Fristen laufen?", "Wann ist die Prüfung?", "Reserve", "Wer hat Erfahrung?", "Was ist die Woche?", "Empfehlung", "Fristen", "Zeig mir die Woche 52", "Öffne die Prüfung von Bus 5"]) expect(motorFrage(s), s).toBeNull();
   });
   it("Mehrkosten d'un projet : une question d'argent, jamais la vue", () => {
-    for (const s of ["Wie hoch sind die Mehrkosten von Projekt Übung?", "Zeig mir die Mehrkosten von Projekt Übung", "Öffne die Mehrkosten von Baustelle Übung", "Mehrkosten Projekt Übung", "Was sind die Mehrkosten?", "Zeig mir die Mehrkosten", "Mehrkosten", "Mehrkosten eintragen"]) expect(motorFrage(s), s).toBeNull();
+    for (const s of ["Wie hoch sind die Mehrkosten von Projekt Übung?", "Zeig mir die Mehrkosten von Projekt Übung", "Öffne die Mehrkosten von Baustelle Übung", "Mehrkosten Projekt Übung", "Was sind die Mehrkosten?", "Mehrkosten", "Mehrkosten eintragen"]) expect(motorFrage(s), s).toBeNull();
   });
 });
 
@@ -51,3 +51,14 @@ describe("la réponse", () => {
     expect((await stadtAntwort({ text: "Was heißt Planempfehlung?" }, null, null)).zeig).toBeUndefined();
   });
 });
+describe('die neun Namen mit « zeig mir », « öffne », « was sagt » (COORD, 25.12.)', () => {
+  const NAMEN = ['Machbarkeit', 'Wirkung', 'Empfehlung', 'Absicherung', 'Fristen', 'Mehrkosten', 'Erfahrung', 'Autopilot'], art = (n) => (n === 'Autopilot' ? ['den', 'der'] : ['die', 'die'])
+  it.each(NAMEN)('%s', (n) => {
+    const [wen, wer] = art(n), nr = MOTOREN.findIndex((m) => m.name === n)
+    for (const q of [`Zeig mir ${wen} ${n}`, `Öffne ${wen} ${n}`, `Wo finde ich ${wen} ${n}?`]) expect(motorFrage(q), q).toEqual({ nr, art: 'auf' })
+    for (const q of [`Was sagt ${wer} ${n}?`, `Was sagen ${wer} ${n}?`, `Was heißt ${n}?`]) expect(motorFrage(q), q).toEqual({ nr, art: 'was' })
+  })
+  it('die Woche bleibt der Plan, ein Projekt und eine Person bleiben bei ihrem Leser', () => {
+    expect(motorFrage('Öffne die Woche')).toEqual({ nr: 0, art: 'auf' }); for (const q of ['Zeig mir die Woche', 'Was sagt die Woche?', 'Zeig mir die Mehrkosten von Projekt Übung', 'Was sagt die Erfahrung von Max Muster?', 'Zeig mir die Fristen von Max Muster']) expect(motorFrage(q), q).toBe(null)
+  })
+})

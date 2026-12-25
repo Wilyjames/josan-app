@@ -1,6 +1,6 @@
 // A1 · 25.12.2026 — Le bureau a proposé d'autres jours pour l'Urlaub : la personne répond ici, par un bouton (datumVorschlag.js).
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { abwesenheitAenderungTor, zeilenSchreiber } from "../repository.js";
 import { vorschlagOffen, vorschlagStand, zeitraumWort } from "../datumVorschlag.js";
 
@@ -13,7 +13,7 @@ export default function MaDatumVorschlag({ antrag, name = "", maId = null, nurLe
   const antworten = async (ja) => {
     setLaeuft(true); setFehler("");
     try { const r = await abwesenheitAenderungTor.datumAntworten({ id: antrag.id, wer: name || antrag.name, ja, maId, schreibe: zeilenSchreiber(antrag.id) }); if (r.ok) setGesagt(ja ? "ja" : "nein"); else setFehler(r.text); }
-    catch (e) { setFehler((e && e.message) || "Nicht gespeichert. Bitte noch einmal."); }
+    catch (e) { setFehler(fehlerKlartext(e) || "Nicht gespeichert. Bitte noch einmal."); }
     setLaeuft(false);
   };
   const zu = laeuft || nurLesen, titel = nurLesen ? tt("In der Ansicht nur lesen") : undefined;

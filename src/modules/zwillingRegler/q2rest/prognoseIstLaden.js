@@ -20,7 +20,7 @@ async function echtesRpc(name, args) {
 
 const gemerkt = new Set();
 const MERK_SCHLUESSEL = "n3pi:gemerkt";
-function schonGemerkt(tag) {
+export function schonGemerkt(tag) {
   if (gemerkt.has(tag)) return true;
   try { return globalThis.localStorage && globalThis.localStorage.getItem(MERK_SCHLUESSEL) === tag; } catch { return false; }
 }
@@ -33,6 +33,20 @@ export function _merkerLeeren() { gemerkt.clear(); try { if (globalThis.localSto
 
 export const berlinTag = (jetzt) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(jetzt); } catch { return ""; } };
 
+/** La photographie du jour, une fois par jour. null : déjà faite, ou une source manque ; sinon le nombre de lignes neuves. */
+export async function prognoseFotoMerken({ q = null, d = null, heute, rpc = echtesRpc } = {}) {
+  if (!heute || !d || d.fehler || schonGemerkt(heute) || nichtAllesGeladen()) return null;   // A4 24.12 : la photographie du jour ne se refait pas ; une lecture tombée → elle attend
+  merkeTag(heute);
+  let abw = d.abwesenheit || null, gespeichert = 0;
+  if (!abw) { try { abw = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute }); } catch { abw = null; } }
+  const s = schnappschuss({ abdeckung: d.abdeckung, abwesenheit: abw, heute });
+  for (const art of PI_ARTEN) {
+    if (!s[art].length) continue;
+    try { const r = await rpc("n3_prognose_ist_merken", { p_art: art, p_zeilen: s[art] }); gespeichert += Number(r && r.neu) || 0; } catch { /* au mieux */ }
+  }
+  return gespeichert;
+}
+
 /**
  * @param q        les sources de l'hôte (celles que le Vorausblick vient d'utiliser)
  * @param f        les fabriques du Vorausblick ({ prognose })
@@ -41,19 +55,7 @@ export const berlinTag = (jetzt) => { try { return new Intl.DateTimeFormat("en-C
  */
 export async function prognoseIstNachziehen({ q = null, f = null, d = null, jetzt = new Date(), rpc = echtesRpc, an = prognoseIstAn } = {}) {
   if (!an()) return null;
-  const heute = berlinTag(jetzt);
-  let gespeichert = null;
-  if (heute && d && !d.fehler && !schonGemerkt(heute) && !nichtAllesGeladen()) {   // A4 24.12 : la photographie du jour ne se refait pas ; une lecture tombée → elle attend
-    merkeTag(heute);
-    let abw = d.abwesenheit || null;
-    if (!abw) { try { abw = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute }); } catch { abw = null; } }
-    const s = schnappschuss({ abdeckung: d.abdeckung, abwesenheit: abw, heute });
-    gespeichert = 0;
-    for (const art of PI_ARTEN) {
-      if (!s[art].length) continue;
-      try { const r = await rpc("n3_prognose_ist_merken", { p_art: art, p_zeilen: s[art] }); gespeichert += Number(r && r.neu) || 0; } catch { /* au mieux */ }
-    }
-  }
+  const heute = berlinTag(jetzt), gespeichert = await prognoseFotoMerken({ q, d, heute, rpc });
   let gelesen;
   try { gelesen = await rpc("n3_prognose_ist_lesen", { p_wochen: PI_WOCHEN }); } catch { return { fehler: true }; }
   if (!gelesen || !Array.isArray(gelesen.zeilen)) return { fehler: true };

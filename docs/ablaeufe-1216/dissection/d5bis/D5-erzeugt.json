@@ -158,7 +158,7 @@
    "wo": [
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:270",
-    "src/modules/zwillingRegler/etape7/stand.js:68",
+    "src/modules/zwillingRegler/etape7/stand.js:69",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:76"
    ]
   },
@@ -261,7 +261,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:431",
-    "src/modules/zwillingRegler/etape7/stand.js:73",
+    "src/modules/zwillingRegler/etape7/stand.js:81",
     "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
    ]
   },
@@ -329,9 +329,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67",
-    "src/modules/zwillingRegler/stufe5/stand.js:42",
-    "src/modules/zwillingRegler/stufe5/stand.js:51",
-    "src/modules/zwillingRegler/stufe5/stand.js:52"
+    "src/modules/zwillingRegler/stufe5/stand.js:43",
+    "src/modules/zwillingRegler/stufe5/stand.js:52",
+    "src/modules/zwillingRegler/stufe5/stand.js:53"
    ]
   },
   {
@@ -355,7 +355,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:75",
-    "src/modules/zwillingRegler/stufe5/stand.js:57"
+    "src/modules/zwillingRegler/stufe5/stand.js:58"
    ]
   },
   {
@@ -392,7 +392,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
-    "src/modules/zwillingRegler/etape7/stand.js:79",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -424,7 +424,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
-    "src/modules/zwillingRegler/etape7/stand.js:79",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:53",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -455,7 +455,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:262",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
-    "src/modules/zwillingRegler/etape7/stand.js:84",
+    "src/modules/zwillingRegler/etape7/stand.js:92",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
@@ -485,7 +485,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:90",
+    "src/modules/zwillingRegler/etape7/stand.js:98",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
@@ -540,7 +540,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:94",
+    "src/modules/zwillingRegler/etape7/stand.js:102",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:69",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:71",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:72",
@@ -580,7 +580,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-    "src/modules/zwillingRegler/etape7/stand.js:96",
+    "src/modules/zwillingRegler/etape7/stand.js:104",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:207",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209"
    ]
@@ -856,7 +856,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -1133,8 +1133,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:29",
-    "src/modules/zwillingZustand/laden.js:31"
+    "src/modules/zwillingZustand/laden.js:30",
+    "src/modules/zwillingZustand/laden.js:32"
    ]
   },
   {
@@ -1171,7 +1171,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:85"
+    "src/modules/zwillingZustand/laden.js:86"
    ]
   },
   {
@@ -1243,7 +1243,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:93"
+    "src/modules/zwillingZustand/laden.js:94"
    ]
   },
   {
@@ -1268,7 +1268,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:104"
+    "src/modules/zwillingZustand/laden.js:105"
    ]
   },
   {
@@ -3164,7 +3164,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:143",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:147",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3172,10 +3172,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:79",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:86",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:83",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:93",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:94"
    ]
   },
   {
@@ -4505,7 +4505,7 @@
    "grund": "onglet à rouvrir, intention de simulation (préférence d'affichage)",
    "wo": [
     "src/modules/zwillingRegler/q6/simAbsicht.js:21",
-    "src/modules/zwillingRegler/q6/simAbsicht.js:32"
+    "src/modules/zwillingRegler/q6/simAbsicht.js:33"
    ]
   },
   {
@@ -4570,7 +4570,7 @@
    "titel": "Ab wie vielen Fällen? (SchwellenZahlen.jsx)",
    "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
    "wo": [
-    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
+    "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:65"
    ]
   },
   {
@@ -4608,7 +4608,7 @@
    "grund": "la ligne de Verlauf du rappel, et le retour : les demandes de Leistungsnachweis posées par ce rappel se ferment (lnAnfrageRepository.erledigen)",
    "wo": [
     "src/lib/zwilling/loesen/u-erinnern-tueren.js:12",
-    "src/lib/zwilling/loesen/u-erinnern-tueren.js:87"
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:88"
    ]
   },
   {
@@ -4633,6 +4633,13 @@
     "src/lib/zwilling/loesen/u-plan-tueren.js:25",
     "src/lib/zwilling/loesen/u-plan-tueren.js:27",
     "src/lib/zwilling/loesen/u-plan-tueren.js:43"
+   ]
+  },
+  {
+   "titel": "Soll eines Profil-Ziels setzen (etape7/stand.js)",
+   "grund": "RPC zwilling_profilziel_soll_setzen, puis l'ancien et le nouveau Soll au Verlauf (zwilling_profilziel) ; seulement depuis « Eine Seite », sous les droits de la Leitung jugés par le serveur ; encore sans Ablauf au catalogue",
+   "wo": [
+    "src/modules/zwillingRegler/etape7/stand.js:76"
    ]
   },
   {

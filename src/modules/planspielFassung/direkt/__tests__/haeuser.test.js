@@ -27,6 +27,12 @@ describe('planspielFassung · direkt · haeuser', () => {
     const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
     const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
   })
+  it('ein Ablauf heißt im Raum wie im Katalog, nie wie im Code (Z3, 25.12.)', () => {
+    const w = welt(), roh = 'Zusatzschritt lektion_beachten aus einer Lehre mit Aktion (Schalter smart.erfahrung_verbunden)'
+    w.BAU['profil/master'].m.inhalte = [{ id: 'ablauf:D5.x', art: 'ablauf', name: roh, stufe: 's0' }, { id: 'ablauf:dran:D5.netz.motorTick:3', art: 'ablauf', name: 'Weitergeben', stufe: 's0' }, { id: 'signal:y', art: 'signal', name: 'Weitergeben', stufe: 's0' }]
+    const { D1 } = haeuserForm(w), [ab, si] = D1.h.administrator.r[0].i.map((l) => l.map((i) => D1.n[i]))
+    expect(ab).toEqual(['Zusätzlicher Schritt aus einer Lehre', 'Schritt an die nächste Funktion weitergeben']); expect(si).toEqual(['Weitergeben'])
+  })
   it('weitere Räume (PLUS) kommen hinter die eigenen, mit ihren Sachen; ohne PLUS bleibt das Haus gleich', () => {
     const w = welt(), ohne = haeuserForm(w).D1, o = { id: 'geldweg:p1', art: 'projekt', name: 'Übungsprojekt', stufe: 'geldweg', zustand: 'offen', fuenf: { geplant: 'x' }, links: ['baustelle:Bau 1'] }
     const { D1 } = haeuserForm({ ...w, PLUS: { finanzen: { stufen: [{ id: 'geldweg', name: 'Weg des Geldes', moebel: 'tresor', text: 'T', leer: 'L' }], objekte: [o] } } }), n = HAUS_LISTE.finanzen.r.length

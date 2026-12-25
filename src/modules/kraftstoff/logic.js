@@ -554,10 +554,10 @@ export function verbrauchFuer(typ, fahrzeug, cfg = {}) {
 }
 
 /** Vorschlag € = km × (1 + Weg-Toleranz/100) × verbrauch/100 × preis — arrondi AU CENTIME (comme round(…,2) SQL). Sans 4ᵉ argument : la formule d'hier (0 %). La RÈGLE vit au repository (`verbrauchRegeln().wegToleranzProzent`, wegToleranz.js), jamais en dur ici. */
-export function betragVorschlag(km, verbrauchL100, preisEurL, wegToleranzProzent = 0) {
-  if (km == null || !(verbrauchL100 > 0) || !(preisEurL > 0)) return null;
-  return rund2(km * (1 + (+wegToleranzProzent > 0 ? +wegToleranzProzent : 0) / 100) * verbrauchL100 / 100 * preisEurL);
-}
+//  25.12.2026 : la formule vit dans betragVorschlag.js, sans aucune chaîne vers le plan ni la paie (les écrans du Zwilling la prennent là) ;
+//  ce fichier la rend telle quelle à tous ceux qui l'importent d'ici.
+import { betragVorschlag } from "./betragVorschlag.js";
+export { betragVorschlag };
 
 /** Mehr-km d'un détour : (start→umweg) + (umweg→ziel) − trajet direct, jamais négatif. */
 export function umwegMehrKm(kmStartUmweg, kmUmwegZiel, kmDirekt) {

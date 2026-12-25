@@ -1,6 +1,7 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
 import { buendeln, mitFahrern, mitSchicht } from './buendeln.js'
+import { ablaufName } from '../ablaufNamen.js'
 import { genau, s, zc } from './worte.js'
 import { NAME as INFO_NAME } from '../../../../lib/planAuskunft1223.js'
 import { absageSicht, baustellenRot, roteSchichten } from './absage.js'
@@ -30,6 +31,8 @@ const ohneRaum = (m) => {
   return l.length ? `Blockiert, aber in keinem Raum: ${zeig.join(', ')}${l.length > 5 ? ` und ${l.length - 5} weitere` : ''}.` : ''
 }
 const NUMMER = new Set(['auftrag', 'sap', 'projekt'])
+/** „ablauf:D5.netz.motorTick“, „ablauf:dran:D5.netz.motorTick:3“ → die Kennung des Ablaufs. */
+const kennung = (x) => { const m = /^ablauf:(?:(?:dran|kommt):(.*):\d+|(.*))$/.exec(String((x && x.id) || '')); return m ? m[1] ?? m[2] : null }
 const eindeutig = (l) => [...new Set(l)]
 
 /**
@@ -89,7 +92,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
       const d = [...zeilen].sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) for (const id of o.auch || [o.id]) merke(id, h, ri, i); return i })
       if (zeilen.length < R.zahl.length) R.satz += ` Gleiche Ursache steht zusammen: ${zeilen.length} ${zeilen.length === 1 ? 'Zeile' : 'Zeilen'}.`
       for (const o of R.dazu) merke(o.id, h, ri, nimm(o, h))   // zählt nicht mit, bleibt aber über seine Verbindungen und seine Handgriffe erreichbar
-      const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))
+      const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(a === 'ablauf' || a === 'geste' ? ablaufName(x.name, kennung(x)) : x.name)))   // derselbe Name wie im Katalog der Abläufe : sonst findet die Seite den Ablauf nicht und zeigt den Namen aus dem Code
       return { n: s(q.name), t: [s(q.text), R.satz].filter(Boolean).join(' '), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }
     })
   }

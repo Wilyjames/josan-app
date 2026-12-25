@@ -158,7 +158,7 @@ export default function SollLvMatrix({ lv, projekt, katalog = {}, planIst, ist, 
           aria-label={`${c} · ${tt("Preis €/Std.")}`} defaultValue={preisIn[c] ?? ""} placeholder={preisPh} {...feld(c, "p", "preise")} /></label>
         <label className="pj-sl-zelle" data-zeile="ist"><span className="pj-sl-mlbl">{tt("Ist (Std.)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
           className={"inp cell w-menge" + (ueber ? " ueber" : "") + (fremd ? " fremd" : "") + (gesetzt(korr) ? " korr" : "")}
-          aria-label={`${c} · ${tt("Ist (Std.)")}`} defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]) : ""}
+          aria-label={`${c} · ${tt("Ist (Std.)")}`} defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]).replace(/ Std\.$/, "") : ""}
           title={gesetzt(korr) ? tt("von Hand korrigiert — leeren = zurück zum Plan") : fremd ? tt("Keine Position im LV — diese Stunden sind ein Nachtrag-Kandidat") : tt("Plan-Wert — tippen zum Korrigieren")} {...feld(c, "i", "istKorrektur")} /></label>
       </div>);
   };

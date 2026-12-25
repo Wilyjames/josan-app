@@ -5,7 +5,7 @@ const z = vi.hoisted(() => ({ modul: true, fuer: true }))
 vi.mock('../../../../lib/zwillingModul1224.js', async (echt) => ({ ...(await echt()), zwillingModulAn: () => z.modul }))
 vi.mock('../../../planspiel1215/host/fassungRecht1223.js', () => ({ fassungFuer: () => z.fuer }))
 import { nachDerStadt, stadtOffen, SCHRITT_MS } from '../vorrang.js'
-import { stadtDateien, stadtVerlangt, dateienAus, _dateienVergessen } from '../stadtDateien.js'
+import { stadtDateien, stadtVerlangt, dateienAus, dateienVorDemTippen, _dateienVergessen } from '../stadtDateien.js'
 import { teilSetzen, STADT, UEBERBLICK } from '../../../../lib/zwillingModul1224.js'
 
 beforeEach(() => { z.modul = true; z.fuer = true; _dateienVergessen(); teilSetzen(UEBERBLICK) }); afterEach(() => { teilSetzen(UEBERBLICK); vi.unstubAllGlobals() })
@@ -33,5 +33,9 @@ describe('die Dateien der Stadt', () => {
   it('erst beim Tippen auf die Stadt, nur für wen sie offen ist', () => {
     const holen = vi.fn(), ab = stadtVerlangt('chefin', { holen }); expect(holen).not.toHaveBeenCalled(); teilSetzen(STADT); expect(holen).toHaveBeenCalledTimes(1); ab(); teilSetzen(UEBERBLICK); teilSetzen(STADT); expect(holen).toHaveBeenCalledTimes(1)
     z.fuer = false; expect(stadtVerlangt('lohn', { holen })).toBe(undefined); z.fuer = true; z.modul = false; expect(stadtVerlangt('chefin', { holen })).toBe(undefined); expect(holen).toHaveBeenCalledTimes(1)
+  })
+  it('K7: vor dem Tippen, sobald die Lesung unterwegs ist ; zuerst der Code, dann die Bilder ; Datensparen oder keine Stadt: nichts', async () => {
+    const holen = vi.fn(async () => 3); expect(await dateienVorDemTippen('chefin', { holen, spart: () => false })).toBe(3); expect(await dateienVorDemTippen('chefin', { holen, spart: () => true })).toBe(0); z.fuer = false; expect(await dateienVorDemTippen('lohn', { holen, spart: () => false })).toBe(0); expect(holen).toHaveBeenCalledTimes(1); z.fuer = true
+    _dateienVergessen(); const h = hole(); await stadtDateien({ hole: h }); const u = h.mock.calls.map((c) => c[0]); expect(u.indexOf('/planspiel-fassung/ps-15b77403.css')).toBeLessThan(u.indexOf('/planspiel-fassung/stadt-69c4ca35.webp')); _dateienVergessen()
   })
 })

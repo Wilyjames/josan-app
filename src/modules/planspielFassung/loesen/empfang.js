@@ -94,10 +94,10 @@ export function empfangNeu({ lauf = new Map(), wer = werJetzt, tun = ausfuehren,
 }
 /** Écoute la page ; rend la fonction qui arrête. */
 export function loesenAnschliessen({ fenster = window, annehmen = empfangNeu({ lauf: RUECKWEGE }) } = {}) {
-  let sp = null, letzte = null; try { sp = fenster.sessionStorage; } catch { /* sans mémoire : la page garde ses boutons cachés */ }
+  let sp = null, letzte = null, vorn = null; try { sp = fenster.sessionStorage; } catch { /* sans mémoire : la page garde ses boutons cachés */ }
   const hoeren = (e) => {
-    const d = e.data; if (!d || d.kanal !== KANAL || !ARTEN.includes(d.art) || !vonDerSeite(e, fenster)) return; const an = e.source;
-    const sag = (m) => { try { an.postMessage(harmlos(m), fenster.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } };
+    const d = e.data; if (!d || d.kanal !== KANAL || !ARTEN.includes(d.art) || !vonDerSeite(e, fenster)) return; const an = e.source; vorn = an;
+    const sag = (m) => { for (const f of vorn && vorn !== an ? [an, vorn] : [an]) try { f.postMessage(harmlos(m), fenster.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } };   // la ville se recharge après un appui : ce qui arrive plus tard (la preuve) va aussi à celle qui est là maintenant
     letzte = sag; Promise.resolve(annehmen(d, sag)).catch((err) => { console.warn("[zwilling-loesen]", err && err.message); sag({ kanal: KANAL, v: VERSION, art: "loesung-stand", nr: txt(d.nr), ok: false, getan: [], nicht: [], text: "Das hat nicht geklappt. Bitte noch einmal versuchen.", namen: [], zurueck: false }); });
   };
   const da = (e) => { const x = e.detail; if (letzte && x && x.r && annehmen.gesendet) Promise.resolve(annehmen.gesendet(x.id, x.r, letzte, x.ort)).catch((err) => console.warn("[zwilling-loesen]", err && err.message)); };

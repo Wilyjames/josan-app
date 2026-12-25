@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, FristPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -42,8 +42,7 @@ import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
-import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js";
-import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
+import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
@@ -327,8 +326,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
       <div className="nk-d-kopf">
         <b className="nk-d-t">{n.titel}</b>
         <span className="nk-pille" data-anker="nk.status">{tt(STATUS_WORT[stand] || stand)}</span>
-      </div>
-      {geschlossen ? null : <HierWennNah ursache="abweichung" dinge={[{ id: `abweichung:${n.id}`, name: n.titel }]} titel={n.titel} ort={n.ziel && n.ziel.bezeichnung ? n.ziel.bezeichnung : ""} />}{/* JUMEAU-2 25.12 */}
+      </div> {geschlossen ? null : <HierWennNah ursache="abweichung" dinge={[{ id: `abweichung:${n.id}`, name: n.titel }]} titel={n.titel} ort={n.ziel && n.ziel.bezeichnung ? n.ziel.bezeichnung : ""} />}{/* JUMEAU-2 25.12 */}
 
       {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
       <div className="nk-d-meta" data-anker="nk.herkunft">
@@ -564,11 +562,11 @@ function Feld({ label, children, anker = null }) {
 //  manquait. Chaque appelant nomme donc son motif, et le motif n'apparaît que
 //  pour le refus de RÈGLE : l'attente d'un envoi en cours (`busy`) est
 //  passagère, et une attente n'est pas un refus.
-const NK_ERST_WIRKSAMKEIT = "Noch nicht zu schließen: Erst muss geprüft und bestätigt sein, dass die Maßnahme gewirkt hat. Eine Ausnahme ersetzt das nicht."; function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, grund = "", children }) {
+const NK_ERST_WIRKSAMKEIT = "Noch nicht zu schließen: Erst muss geprüft und bestätigt sein, dass die Maßnahme gewirkt hat. Eine Ausnahme ersetzt das nicht."; function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, grund = "", folge = null, children }) {
   return (
     <div className="nk-panel" data-anker={anker}>
       <b className="nk-panel-t">{tt(titel)}</b>
-      {children}
+      {children} {folge ? <FolgenTor geste="haus" folge={folgeFuer(folge[0], folge[1], senden)} onTun={(fo) => { if (busy || !kannSenden) return false; Promise.resolve(onSenden()).then((r) => { if (r) folgeTun(fo); }); return true; }} /> : null}{/* JUMEAU-2 25.12 : was der Schritt auslöst */}
       <div className="nk-panel-akt">
         <button type="button" className="nk-btn" onClick={onAbbrechen} disabled={busy}
           data-anker="nk.panel.abbrechen">{tt("Abbrechen")}</button>
@@ -597,7 +595,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "bewerten") {
     return (
-      <PanelRahmen anker="nk.panel.bewerten" titel="Bewerten" senden="Bewertung festhalten"
+      <PanelRahmen anker="nk.panel.bewerten" folge={["nk_bewerten", { n }]} titel="Bewerten" senden="Bewertung festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={!!schwere && wesentlich !== ""} grund="Schwere und Wesentlichkeit fehlen."
         onSenden={() => onPorte("bewerten", {
@@ -626,7 +624,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "sofort") {
     return (
-      <PanelRahmen anker="nk.panel.sofort" titel="Sofortmaßnahme" senden="Festhalten"
+      <PanelRahmen anker="nk.panel.sofort" folge={["nk_sofort", { n }]} titel="Sofortmaßnahme" senden="Festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
         grund="Das Feld ist noch leer."
         onSenden={() => onPorte("sofortmassnahme", { id, text: eins })}>
@@ -639,7 +637,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "ursache") {
     return (
-      <PanelRahmen anker="nk.panel.ursache" titel="Ursachenanalyse" senden="Ursachen festhalten"
+      <PanelRahmen anker="nk.panel.ursache" folge={["nk_ursache", { n }]} titel="Ursachenanalyse" senden="Ursachen festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={warum.some((w) => w.trim())}
         grund="Keine Ursache genannt."
         onSenden={() => onPorte("ursacheFesthalten", {
@@ -661,7 +659,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "massnahme") { const perId = fixGros3An() && (mitarbeiter || []).length > 0, vId = perId ? verantwortlichNachId(mitarbeiter, verantwortlich) : null;   // gros-3 n°6 : sous la clé, l'option porte l'ID (deux homonymes restent deux personnes)
     return (
-      <PanelRahmen anker="nk.panel.massnahme" titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
+      <PanelRahmen anker="nk.panel.massnahme" folge={["nk_massnahme", { n }]} titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={!!eins.trim() && (perId ? !!vId : !!verantwortlich.trim()) && !!frist}
         grund="Maßnahme, Verantwortlicher oder Frist fehlt."
@@ -705,7 +703,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
     //  qui est unique, et le nom reste ce qu on LIT.
     const wahl = (mitarbeiter || []).find((m) => m && m.id === verantwortlich) || null;
     return (
-      <PanelRahmen anker="nk.panel.erklaerung" titel="Erklärung anfordern" senden="Frage senden"
+      <PanelRahmen anker="nk.panel.erklaerung" folge={["nk_erklaerung", { n }]} titel="Erklärung anfordern" senden="Frage senden"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={!!wahl && !!eins.trim()}
         grund="Person oder Frage fehlt."
@@ -728,7 +726,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "erklaerung-zurueck") {
     return (
-      <PanelRahmen anker="nk.panel.erklaerung-zurueck" titel="Frage zurückziehen" senden="Zurückziehen"
+      <PanelRahmen anker="nk.panel.erklaerung-zurueck" folge={["nk_erklaerung_zurueck", { n }]} titel="Frage zurückziehen" senden="Zurückziehen"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={!!eins.trim()}
         grund="Ohne Grund: warum wird die Frage zurückgezogen?"
@@ -742,7 +740,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "korrektur") {
     return (
-      <PanelRahmen anker="nk.panel.korrektur" titel="Erledigt melden" senden="Als erledigt melden"
+      <PanelRahmen anker="nk.panel.korrektur" folge={["nk_erledigt", { n, massnahmeId }]} titel="Erledigt melden" senden="Als erledigt melden"
         busy={busy} onAbbrechen={onAbbrechen}
         onSenden={() => onPorte("korrekturMelden", { id, massnahmeId, text: eins })}>
         <p className="nk-panel-hinweis">
@@ -757,7 +755,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "ergebnis") return <ErgebnisPanel n={n} massnahmeId={massnahmeId} busy={busy} onAbbrechen={onAbbrechen} onPorte={onPorte} Rahmen={PanelRahmen} Feld={Feld} />; if (geste === "frist") return <FristPanel n={n} massnahmeId={massnahmeId} busy={busy} onAbbrechen={onAbbrechen} onPorte={onPorte} Rahmen={PanelRahmen} Feld={Feld} />; if (geste === "zuruecknehmen") {
     return (
-      <PanelRahmen anker="nk.panel.zuruecknehmen" titel="Maßnahme zurückziehen" senden="Zurückziehen"
+      <PanelRahmen anker="nk.panel.zuruecknehmen" folge={["nk_zurueck", { n, massnahmeId }]} titel="Maßnahme zurückziehen" senden="Zurückziehen"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
         grund="Das Feld ist noch leer."
         onSenden={() => onPorte("massnahmeZurueckziehen", { id, massnahmeId, grund: eins })}>
@@ -770,7 +768,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "wirksamkeit") {
     return (
-      <PanelRahmen anker="nk.panel.wirksamkeit" titel="Wirksamkeit prüfen" senden="Prüfung festhalten"
+      <PanelRahmen anker="nk.panel.wirksamkeit" folge={["nk_wirksam", { n, wirksam }]} titel="Wirksamkeit prüfen" senden="Prüfung festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={wirksam !== "" && !!nachweis.trim()}
         grund="Urteil oder Nachweis fehlt."
         onSenden={() => onPorte("wirksamkeitPruefen", {
@@ -799,7 +797,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
     // clôture sans elles exige une Ausnahme motivée (la porte `schliessen` la refuse sinon).
     const offen = nkSchritteVorAbschluss(n); const wirkt = !!(n.wirksamkeit && n.wirksamkeit.wirksam === true) && !nkFehlendeSchritte(n).includes("wirksamkeit");   // A2 1223 : la porte refuse toujours sans Wirksamkeit bestätigte ; l'écran le dit avant, il ne demande plus une Ausnahme pour rien
     return (
-      <PanelRahmen anker="nk.panel.schliessen" titel="Dossier schließen" senden="Schließen"
+      <PanelRahmen anker="nk.panel.schliessen" folge={["nk_schliessen", { n }]} titel="Dossier schließen" senden="Schließen"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={wirkt && (!offen.length || !!begruendung.trim())}
         grund={wirkt ? "Begründung der Ausnahme fehlt." : NK_ERST_WIRKSAMKEIT}
@@ -825,7 +823,7 @@ export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrec
 
   if (geste === "wiedereroeffnen") {
     return (
-      <PanelRahmen anker="nk.panel.wiedereroeffnen" titel="Wieder öffnen" senden="Wieder öffnen"
+      <PanelRahmen anker="nk.panel.wiedereroeffnen" folge={["nk_wieder", { n }]} titel="Wieder öffnen" senden="Wieder öffnen"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
         grund="Das Feld ist noch leer."
         onSenden={() => onPorte("wiedereroeffnen", { id, grund: eins })}>

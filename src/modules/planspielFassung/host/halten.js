@@ -20,11 +20,11 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
   let M = null   // le moteur gardé, ou en service
   const weg = (m = M) => { if (!m || m.tot) return; m.tot = true; m.ziel = null; for (const f of [...m.mit]) f(null); if (m.uhr !== null) abbrechen(m.uhr); m.uhr = null; if (m.H) m.H.stop(); m.A.stop(); if (M === m) M = null }
   const neu = (schluessel, antrieb) => {
-    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), erst: null, ausfall: null, dran: null, liest: false, anteil: null, mit: new Set() }
+    const m = { schluessel, ziel: null, A: null, H: null, hoert: null, tot: false, uhr: null, gestartet: false, offen: new Set(), still: false, erst: null, ausfall: null, dran: null, liest: false, anteil: null, mit: new Set() }
     const merken = {
       gib: ([p]) => { if (p.erst) m.erst = p; else { m.erst = null; m.ausfall = null } },
       gibAusfall: ([x]) => { m.ausfall = x },
-      gibDran: ([x]) => { m.dran = m.ziel ? null : x },   // montrée une seule fois : retenue seulement si personne ne regardait
+      gibDran: ([x]) => { m.dran = m.ziel && !m.still ? null : x },   // montrée une seule fois : retenue seulement si personne ne regardait
       arbeitet: ([an]) => { m.liest = an },
       fortschritt: (a) => { m.anteil = a },
     }
@@ -49,14 +49,15 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
         if (!m.liest && m.offen.size) { const t = m.offen.has(ALLES) ? new Set([ALLES]) : new Set(m.offen); m.offen.clear(); Promise.resolve(m.A.wecken(t)).catch(() => fertig(null)) }
       })
     },
-    /** → { antrieb, horcher } pour une bühne. schluessel : compte et profil ; null : rien n'est gardé. */
-    nehmen({ schluessel, antrieb, horcher }) {
-      let m = null, dran = false, warm = false
+    /** → { antrieb, horcher } pour une bühne. schluessel : compte et profil ; null : rien n'est gardé.
+     *  still : personne ne regarde, on lit d'avance (vorlesen.js, vorbereiten/stadt.js). K7 25.12 : qui ouvre pendant que ce moteur démarre encore le REPREND ; avant, il était arrêté et tout se lisait une deuxième fois. */
+    nehmen({ schluessel, antrieb, horcher, still = false }) {
+      let m = null, meins = null, dran = false, warm = false
       return {
         antrieb(ziel) {
-          if (M && (M.ziel || !schluessel || M.schluessel !== schluessel)) weg()
+          if (M && ((M.ziel && !M.still) || !schluessel || M.schluessel !== schluessel)) weg()
           warm = !!M; if (M) { if (M.uhr !== null) abbrechen(M.uhr); M.uhr = null } else M = neu(schluessel, antrieb)
-          m = M; m.ziel = ziel; dran = true; const mein = () => dran && m.ziel === ziel
+          m = M; m.ziel = meins = ziel; m.still = still; dran = true; const mein = () => dran && m.ziel === ziel
           return {
             /** Ce qui s'est lu avant, ou sans personne : redit à la bühne neuve. true : le moteur était là. */
             weiter() {
@@ -71,14 +72,14 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
             },
             tabellen: () => m.A.tabellen(), stand: () => m.A.stand(),
             stop() {
-              if (!mein()) return; dran = false; m.ziel = null; m.hoert = null
+              if (!mein()) return; dran = false; m.ziel = null; m.still = false; m.hoert = null
               if (!schluessel || !(m.A.kannWarten && m.A.kannWarten())) return weg(m)
               m.uhr = planen(() => { m.uhr = null; weg(m) }, ms)
             },
           }
         },
         horcher({ tabellen, wecken, zustand }) {
-          if (!dran || m.tot) return { zustand: () => null, stop() {} }
+          if (!dran || m.tot || m.ziel !== meins) return { zustand: () => null, stop() {} }
           const ich = m.hoert = { wecken, zustand }
           if (!m.H) m.H = horcher({ tabellen, wecken: (s) => { if (m.hoert) m.hoert.wecken(s); else for (const t of s) m.offen.add(t) }, zustand: (z) => { if (m.hoert) m.hoert.zustand(z) } }); else { zustand(m.H.zustand()); if (m.offen.size) wecken(new Set()) }   // sonné entre le retour et l'écoute
           return { zustand: () => m.H.zustand(), stop() { if (m.hoert === ich) m.hoert = null } }

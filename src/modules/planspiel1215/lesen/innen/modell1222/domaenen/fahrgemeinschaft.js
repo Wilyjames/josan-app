@@ -153,7 +153,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       if (vorbei && st === "Bestätigt") nimm("offen", "Die Fahrt ist vorbei, ob sie stattfand, ist nicht eingetragen.");
       if (warten.length && !da) nimm("offen", `Die Zusage fehlt noch von ${namen(warten)}.`, warten.length === 1 ? wer(warten[0], "Mitfahrer") : "Mitfahrer");
     } else if (st === "Abgelehnt") { zustand = "ohne"; grund = "Der Vorschlag wurde abgelehnt."; }
-    if (!grund) grund = f.durchgefuehrt ? "Die Fahrt hat stattgefunden." : st === "Beendet" ? "Die Fahrgemeinschaft ist beendet." : art === "fahrt" ? "Fahrer und Plätze passen." : "Bestätigt, Fahrer und Plätze passen.";
+    if (!grund) grund = f.durchgefuehrt ? "Die Fahrt hat stattgefunden." : st === "Beendet" ? (vorbei || !tag ? "Die Fahrgemeinschaft ist beendet." : "Die Fahrgemeinschaft wurde aufgelöst, sie fährt nicht.") : art === "fahrt" ? "Fahrer und Plätze passen." : "Bestätigt, Fahrer und Plätze passen.";
 
     const nichtSo = fahrerWeg || scheinWeg || autoZugleich || autoZu || autoWeg || zuVielSitze || doppelt.length;   // une fahrt qui ne peut pas rouler ne se confirme pas
     const gesten = art === "vorschlag" ? geste(!f.simulation && !zuviel && !nichtSo && fahrer ? G.bestaetigen : null, G.ablehnen)
@@ -162,7 +162,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
           : st === "Problem" || st === "Änderung erforderlich" ? geste(G.fahrer, G.aktivieren, G.aendern)
             : st === "Abgelehnt" ? geste(G.ablehnungAufheben) : st === "Beendet" ? geste(G.aktivieren) : [];
     // la pièce : l'étape où en est le trajet ; bloqué, il y reste, devant sa porte
-    const raum = f.durchgefuehrt || st === "Beendet" || vorbei ? "gefahren" : st === "Vorschlag" || st === "Abgelehnt" ? "vorschlag"
+    const raum = f.durchgefuehrt || vorbei ? "gefahren" : st === "Beendet" ? "anpassen" : st === "Vorschlag" || st === "Abgelehnt" ? "vorschlag"
       : st === "Problem" || st === "Änderung erforderlich" ? "anpassen" : warten.length && !da ? "zusage" : "abfahrt";
     const h = S ? stundenSumme(leuteVon(f).flatMap((p) => schichtenVon(S, p.maId, (x) => x === t) || [])) : null;
     if (S && h == null) ohneStunden = true;

@@ -42,6 +42,10 @@ it("Dokument : Stand setzen und wegnehmen, neues Dokument anfordern", async () =
   await gut("Setz das Dokument vertrag.pdf auf in Bearbeitung", k); lauf = await gut("Entferne den Bearbeitungsstand vom Dokument vertrag.pdf: falsch angeklickt", k); expect(S()).toEqual([]); await weg(lauf); expect(S().map((x) => x.status)).toEqual(["in_bearbeitung"]);
   await gut("Fordere von Max Muster den neuen Vertrag an, er läuft ab", k); const { notificationsRepository } = await import("../../modules/notifications/repository.js"); expect((await notificationsRepository.meldungenVomTyp(["unterlage_angefordert"])).map((x) => [x.an, x.id])).toEqual([["ma:m1", expect.stringContaining("unterlage-angefordert:")]]);
 });
+it("Büro-Kondition eintragen und zurück, mit und ohne eine frühere", async () => {
+  const k = K("lohn"); MEM["state:buerokonfig"] = {}; const a = await gut("Setz die Büro-Kondition von Max Muster auf 2.400 Euro Fixgehalt", k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2400 }); await weg(a, k); expect(MEM["state:buerokonfig"].m1).toBeUndefined();
+  MEM["state:buerokonfig"] = { m1: { modus: "fix", fixgehalt: 2500, stundenMonat: 160, von: "x", ts: "2026-01-01" } }; const b = await gut("Setz die Büro-Kondition von Max Muster auf 120 Stunden im Monat", k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "stunden", stundenMonat: 120 }); await weg(b, k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2500, stundenMonat: 160 });
+});
 it("Büro-Kondition wegnehmen und zurück", async () => {
   const k = K("lohn"); MEM["state:buerokonfig"] = { m1: { modus: "fix", fixgehalt: 2500, stundenMonat: 160, von: "x", ts: "2026-01-01" } }; const lauf = await gut("Nimm die Büro-Kondition von Max Muster weg: arbeitet nicht mehr im Büro", k); expect(MEM["state:buerokonfig"].m1).toBeUndefined(); await weg(lauf, k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2500, stundenMonat: 160 });
 });

@@ -34,7 +34,7 @@ describe("① Eingang de « Zu prüfen » = la semaine seule", () => {
 
 describe("② chargement : aucune pastille", () => {
   it("la vue annonce `zahlen` null tant que zaehlerLaedt", () => {
-    expect(lmv()).toContain("const zb = mgmt.zaehlerLaedt ? null : { pruefen: strukturZahlen.pruefen, fehlend: strukturZahlen.fehlend, abrechnung: strukturZahlen.abrechnung };");
+    expect(lmv()).toContain("const zb = mgmt.zaehlerLaedt ? null : { pruefen: strukturZahlen.pruefen, ausgabe: strukturZahlen.ausgabe, fehlend: strukturZahlen.fehlend, abrechnung: strukturZahlen.abrechnung };");
     expect(lmv()).toContain("...(strukturAn && strukturZahlenBand ? { zahlen: strukturZahlenBand } : {})");
   });
 });

@@ -17,6 +17,7 @@ import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRege
 import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
+import { ZAHL_TEXT, grenzenVon, zahlText } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";
 import { reglerDeckel } from "../../../lesen/pupitre.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { TIEFE_SATZ } from "../../../../planspielFassung/regeln/tiefe.js";
 
@@ -276,15 +277,28 @@ function schwelleRegler(k) {
   });
 }
 
+/** Ab wie vielen Fällen der Zwilling mehr allein darf : die drei Zahlen des Administrators, dieselben Wörter und Grenzen wie in „Selbstständigkeit“. Schalter AUS : keine Zeile. */
+function schwellenZahlRegler(k) {
+  if (k.q.schwellenAn !== true) return [];
+  const zahlen = k.q.schwellen && Array.isArray(k.q.schwellen.zahlen) ? k.q.schwellen.zahlen : null;
+  return Object.entries(ZAHL_TEXT).map(([key, t]) => {
+    const z = zahlen && zahlen.find((x) => x && x.schluessel === key), [min, max] = grenzenVon(key, zahlen), text = (n) => zahlText(key, n);
+    return bauen({ id: `schwelle.zahl.${key}`, art: "schwelle", name: t.name, satz: `Ab wie vielen Fällen darf der Zwilling mehr allein? Gezählt werden ${t.was}.`, form: "zahl", rang: 46,
+      grenzen: { min, max, schritt: 1, einheit: "faelle", einheitText: t.viele, optionen: null }, darf: darfVon(k, "schwellenDarf"),
+      heute: !z ? nicht("Ab wie vielen Fällen") : gelesen(z.wert, text(z.wert), z.wert === z.standard ? her("standard") : her("leitung"), z.geaendert_am || null),
+      empfohlen: z && z.wert !== z.standard ? { wert: z.standard, text: text(z.standard), warum: "Das ist der Standard der App." } : null, wirktAuf: ["regler"], orte: ["regler"] });
+  });
+}
+
 const QUELLEN = { soll: "Ziele der Stunden", regler: "Fristen und Vertretungen", selbst: "Selbstständigkeit", autonomie: "Selbstständigkeit der Aufgaben", katalog: "Verteilung", modelle: "Abläufe", netzVerlauf: "Einstellungen des Netzes",
-  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
+  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", schwellen: "Ab wie vielen Fällen", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
 
 /** Le catalogue. `ohne` les 1535 lignes : elles viennent par reglerNach / reglerFuer("kat.…") / reglerSuchen. */
 export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {}) {
   const k = { q: quellen || {}, profil, rechte: rechte || reglerRechte(quellen || {}, profil) };
-  const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
+  const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, schwellenZahlRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
   const nach = new Map(); for (const r of regler) if (!nach.has(r.id)) nach.set(r.id, r);
-  const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
+  const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null && (n !== "schwellen" || k.q.schwellenAn === true)).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
   Object.defineProperty(katalog, "_", { value: { k, nach } });
   return katalog;
 }

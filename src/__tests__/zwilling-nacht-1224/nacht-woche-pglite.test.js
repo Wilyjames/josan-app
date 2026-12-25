@@ -44,6 +44,9 @@ beforeAll(async () => {
 afterAll(async () => { schalterLeserSetzen(null); _werkzeugeLeeren(); if (db) await db.close(); });
 beforeEach(async () => { await q("delete from public.zwilling_nacht_lauf"); await q("delete from public.zwilling_nacht_probe"); await karte({ [AN]: "an", [WOCHE]: "an", "zwilling:nacht_probe_1224": "an", "zwilling:nacht_teilen_1224": "an" }); });
 
+/** Jeder Schlüssel an (außer der Herkunft der Daten) ; merkt sich, wonach gefragt wurde. */
+const allesAn = (k, gefragt) => new Proxy({ ...k }, { get: (o, n) => { if (typeof n !== "string") return o[n]; gefragt.add(n); return n in o || /^(kvs?:|planung$|then$|toJSON$)/.test(n) ? o[n] : "an"; } });
+
 describe("die Nacht am Server : morgen und die Woche", () => {
   it("ein ganzer Durchgang ohne ein offenes Gerät : sieben Tage, gleich wie der Rechner der App ; zwei Profile lesen es, ohne Wochenplan niemand ; der Plan bleibt, wie er war", async () => {
     const vorher = await plan(), T = Date.now(), k = await karteLesen(), EIN = eingangBauen(await standLesen({ db: quelle, karte: k, heute }), T), ms = [], fragen = { n: 0, ms: 0 }, echt = db.query.bind(db);
@@ -60,6 +63,10 @@ describe("die Nacht am Server : morgen und die Woche", () => {
   it("Schlüssel der Woche aus : nur morgen, wie bisher ; ohne den Schlüssel der Nacht : nichts", async () => {
     await karte({ [WOCHE]: "aus" }); for (let i = 0; i < 30; i++) if ((await nachtLauf(teile())).grund) break; expect(await tage()).toEqual([{ tag: plus(1), stand: "fertig" }]); expect(await geteilteWoche(Date.now(), { rpc: als(await konto("einsatzleiter")), an: () => true })).toBe(null); expect(await ticken()).toBe("fertig");
     await karte({ [AN]: "aus" }); expect(await ticken()).toBe("aus"); expect(await eins("select public.zwilling_nacht_nehmen()")).toEqual({ grund: "aus" });
+  }, 120000);
+  it("REGLER-100 : mit allen Schlüsseln an fragt die Nacht nie nach einer Frist ; eine geänderte Frist macht das Ergebnis also nicht alt", async () => {
+    await karte({ [WOCHE]: "aus" }); const gefragt = new Set(); for (let i = 0; i < 30; i++) if ((await nachtLauf(teile({ karteLesen: async () => allesAn(await karteLesen(), gefragt) }))).grund) break;
+    expect(await tage()).toEqual([{ tag: plus(1), stand: "fertig" }]); expect(gefragt.size).toBeGreaterThan(20); expect([...gefragt].filter((k) => /fristen|q1_konzept/.test(k))).toEqual([]);   // rot = eine Rechnung liest jetzt Fristen : dann muss der Server sie laden (fristenSetzen), sonst gilt dort still der Standard
   }, 120000);
   it("gestern für übermorgen gerechnet : heute noch einmal ; und bis dahin nicht als heute ausgegeben", async () => {
     await q("insert into public.zwilling_nacht_lauf (tag, stand, begonnen_am) values ($1, 'fertig', now() - interval '1 day'), ($2, 'fertig', now() - interval '1 day')", [plus(1), plus(2)]); await q("insert into public.zwilling_nacht_probe (tag, merk) select $1::date + n, jsonb_build_object('heute', $2::text, 'zahl', '{}'::jsonb) from generate_series(2, 7) n", [heute, plus(-1)]);
