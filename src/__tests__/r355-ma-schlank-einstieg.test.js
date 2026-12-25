@@ -23,7 +23,7 @@ const heuteZeile = (app) => app.split("\n").find((z) => z.includes(HEUTE_ANKER))
 describe("R3.5.5 · schlanker MA-Einstieg", () => {
   it("① importiert nur react, i18n, FaulerBildschirm, tokens und maSchale (ohne Importe) ; App nur dynamisch", () => {
     const importe = [...quelle.matchAll(/^import\s[^;]*?from\s+"([^"]+)"/gm)].map((m) => m[1]);
-    expect(importe.sort()).toEqual(["../components/FaulerBildschirm.jsx", "../i18n.js", "../styles/tokens.js", "./maSchale.js", "react"]);
+    expect(importe.sort()).toEqual(["../components/FaulerBildschirm.jsx", "../components/LadeWache.jsx", "../components/StartBild.jsx", "./maSchale.js", "react"]);
     expect(/^import\s/m.test(fs.readFileSync(path.join(SRC, "ma/maSchale.js"), "utf8"))).toBe(false);
     expect(/^import[^;]*legacy\/App\.jsx/m.test(quelle)).toBe(false);
     expect(/import\("\.\.\/legacy\/App\.jsx"\)/.test(quelle)).toBe(true);

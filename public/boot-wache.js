@@ -3,9 +3,9 @@
 //  Der statische Boot-Schirm (#boot0, index.html) drehte OHNE ENDE, wenn das
 //  Hauptbündel nie ankam oder beim Auswerten scheiterte (Chunk 404 nach dem
 //  Deploy, alter Service-Worker mit veralteter Seite, Server stumm) : React
-//  ersetzt #boot0 erst, wenn main.jsx läuft. Nach 12 s ohne App sagt der
-//  Schirm jetzt, was los ist, und bietet „Neu laden“ — das fragt den Worker nach
-//  seiner neuen Fassung und lädt frisch vom Server (Regel unten, 11.11.). Eigene Datei : die CSP erlaubt kein Inline-Skript.
+//  ersetzt #boot0 erst, wenn main.jsx läuft. Nach 12 s ohne App fragt der
+//  Schirm den Worker nach seiner neuen Fassung und lädt frisch vom Server
+//  (Regel unten, 11.11.) ; der Knopf „Erneut versuchen“ nur ohne Netz (25.12.). Eigene Datei : die CSP erlaubt kein Inline-Skript.
 // ============================================================
 (function () {
   var FRIST = 12000;
@@ -73,22 +73,41 @@
     try { lager.setItem("josan-chunk-neuladung", String(Date.now())); } catch { return false; }   // sans marque écrite, pas de rechargement : jamais de boucle
     return true;
   }
-  setTimeout(function () {
-    var b = document.getElementById("boot0");
-    if (!b || !b.isConnected || b.querySelector("[data-anker='boot.wache']")) return;
-    if (autoErlaubt()) neuLaden();
-    var box = document.createElement("div");
-    box.setAttribute("role", "status");
+  // 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen ». Un réseau lent ne montre rien.
+  // Réseau vraiment coupé (hors ligne depuis 4 s, ou le serveur ne répond pas du tout après 12 s), ou une minute d'attente :
+  // un seul bouton calme en bas, le logo ne bouge pas. Même règle que src/lib/netzWeg1225.js.
+  var OFFLINE_RUHE = 4000, ENDE = 60000, box = null;
+  function steht() { var b = document.getElementById("boot0"); return b && b.isConnected && !b.querySelector("[data-anker='boot.wache']:not([data-nochmal])") ? b : null; }
+  function knopf(an) {
+    var b = steht();
+    if (!an || !b) { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; return; }
+    if (box) return;
+    box = document.createElement("div");
     box.setAttribute("data-anker", "boot.wache");
-    box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px");
-    // 25.12.2026 (Chef) : kein Fehlertext auf dem Weg zur Anmeldung. Der Schirm bleibt ruhig, versucht es selbst weiter und zeigt nur den Knopf.
-    if (typeof setInterval === "function") setInterval(function () { if (box.isConnected && autoErlaubt()) neuLaden(); }, 20000);
+    box.setAttribute("data-nochmal", "");
+    box.setAttribute("style", "position:fixed;left:0;right:0;bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px));text-align:center;padding:0 24px");
     var k = document.createElement("button");
     k.type = "button";
-    k.textContent = "Neu laden";
-    k.setAttribute("style", "padding:11px 22px;min-height:44px;border:1px solid rgba(212,188,133,.5);border-radius:12px;background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;font-weight:800;cursor:pointer;font-family:inherit");
+    k.textContent = "Erneut versuchen";
+    k.setAttribute("style", "min-height:44px;padding:0 22px;border:1px solid rgba(212,188,133,.45);border-radius:12px;background:transparent;color:#EFE6CE;font:600 15px/1.2 var(--jf,system-ui,sans-serif);cursor:pointer");
     k.addEventListener("click", neuLaden);
     box.appendChild(k);
-    (b.querySelector(".b0c") || b).appendChild(box);
-  }, FRIST);
+    b.appendChild(box);
+  }
+  var t0 = Date.now(), weg = null, antwort = null, naechste = FRIST, fragt = false, versucht = 0;
+  function fragen() {
+    if (typeof fetch !== "function") return;
+    fragt = true;
+    var fertig = function (a) { if (!fragt) return; fragt = false; antwort = a; naechste = Date.now() - t0 + 10000; };
+    setTimeout(function () { fertig(false); }, 8000);
+    fetch("/version.json?netz=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function () { fertig(true); }, function () { fertig(false); });
+  }
+  var uhr = setInterval(function () {
+    if (!steht()) { knopf(false); clearInterval(uhr); return; }
+    var seit = Date.now() - t0, offline = navigator.onLine === false;
+    if (offline) { if (weg === null) weg = Date.now(); } else { if (weg !== null) antwort = null; weg = null; }
+    if (seit >= FRIST && Date.now() - versucht >= 20000) { versucht = Date.now(); if (autoErlaubt()) neuLaden(); }
+    if (!offline && !fragt && seit >= naechste) fragen();
+    knopf(offline ? Date.now() - weg >= OFFLINE_RUHE : antwort === false || seit >= ENDE);
+  }, 500);
 })();

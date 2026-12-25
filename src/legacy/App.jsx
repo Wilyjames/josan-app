@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; import StartLetzterPlan from "../components/StartLetzterPlan.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import LadeWache from "../components/LadeWache.jsx"; import StartBild from "../components/StartBild.jsx";   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Proprietaire) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js"; import { lnStartWertSetzen } from "../lib/lnStartWert1225.js";
 import { useQuery } from "@tanstack/react-query";
@@ -3031,13 +3031,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       gastgeberPruefen={async(pw)=>(await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
       onAbmelden={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);setKundenSperre(null);}}}
       onVerlassen={()=>setKundenSperre(null)}/></div>;
-  const bootBild=()=><div className="boot"><AppStil css={css}/>
-    <div className="boot-c">
-      <LinienLogo farbe="gold" breite={200} className="boot-logo"/>
-      <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
-      <div className="boot-bar"><span/></div>
-      <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>
-    </div></div>;if(!loaded)return bootBild();
+  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.
+     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.
+     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */
+
+
+
+if(!loaded)return bootBild();
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
   const demoBanner=demoGlobal?<div style={{position:"fixed",top:0,left:0,right:0,zIndex:9999,
@@ -3133,16 +3133,16 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       </div></div>);
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
-  if(account&&!session&&screen!=="profilwahl")if(account.role==="disposition"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */
-    return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
-      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot
-          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit
-          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le
-          plancher. Le MOT ne change pas ; il prend la surface de la maison
-          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se
-          reconnaisse d'un ecran a l'autre. */}
-      <div className="laedt">{tt("Lädt …")}
-        <span className="laedt-balken" aria-hidden="true"><span/></span></div></div>);
+  if(account&&!session&&screen!=="profilwahl")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist
+
+
+
+
+
+
+
+
+
 
   return(<div className={"app-bg"+(demoOn?" demoact":"")}><AppStil css={css}/>{demoBanner}
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente

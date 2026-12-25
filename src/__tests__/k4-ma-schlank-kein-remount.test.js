@@ -71,7 +71,6 @@ describe("K4 · ma_schlank : AuthGate wechselt den Einstieg nicht unter einer la
 
   it("⑥ die Schale übergibt selbst an die App", () => {
     const m = lies("src/ma/MaSchlank.jsx");
-    expect(m).toMatch(/ladeApp\(\)\.then\(\(\) => \{ if \(!aus\) setVoll\(true\); \}/);
-    expect(m).toMatch(/if \(voll\) return <App \{\.\.\.props\} \/>;/);
+    expect(m).toMatch(/: null\}<App \{\.\.\.props\} \/><\/>;/);   // 25.12.2026 : dieselbe Stelle vom ersten Bild an, nie neu montiert
   });
 });

@@ -33,7 +33,7 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht:is([data-wege]) .wpl-nacht-weg{gap:var(--jo-2);padding-block:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:5.75rem minmax(0,1fr);gap:0 var(--jo-2);align-items:baseline;padding:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not(:last-child)::before,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not([data-gut])>i{display:none}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg small{grid-column:1;grid-row:1;color:#93a4b8;font-size:var(--jo-12);line-height:var(--jo-zeile);white-space:nowrap}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg small{grid-column:1;grid-row:1;color:#93a4b8;font-size:var(--jo-12);line-height:var(--jo-zeile);white-space:normal}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg b{grid-column:2;grid-row:1;color:#f4f6f9;font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg span{grid-column:2;color:#b9c6d5;font-size:var(--jo-14);line-height:var(--jo-zeile)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut]>i{position:static;grid-column:2;grid-row:1;justify-self:end;align-self:center;width:1.125rem;height:1.125rem;background:none;color:#7fe0c4;box-shadow:none}
@@ -140,6 +140,6 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>div>:is(.loes.loes,.loes-ganz){margin:var(--jo-1) 0 0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt{gap:0 var(--jo-3)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-ja{min-height:48px;padding-inline:.75rem;white-space:nowrap}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-weg{flex:0 1 auto;min-height:44px;padding:0;border:0;background:none;color:var(--jo-leise);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>.loes-leise{justify-content:flex-start;gap:0 var(--jo-3);margin:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-weg:first-child{flex:1 1 100%;min-height:48px;border:1px solid var(--jo-kontur);color:var(--jo-tinte);font-weight:var(--jo-fest)}
 }
