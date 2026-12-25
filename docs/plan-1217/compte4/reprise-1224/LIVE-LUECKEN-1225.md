@@ -289,8 +289,20 @@ Trois écritures directes dans une table ont aussi leur ligne : envoi d'un LN, d
 
 Photo de profil posée ou enlevée, mot de passe changé (dit seulement qu'il l'est), pièce jointe du Tagesbericht, « Erinnern » repris, réaction à un message : une ligne après la réussite. `material_verlust_nachtraeglich` écrivait déjà la sienne.
 
+## 4b. Ce que le serveur fait seul (Z1, c47f04c6b84, migration 20261224021100)
+
+| Geste | Avant | Après |
+|---|---|---|
+| Rapprochement des absences, Stufe 4, passage des fenêtres, rappels, rangement du Zwilling, propositions de rangement | écrits au journal, mais sans la marque du Verlauf | une ligne, mêmes mots que dans l'app |
+| Hinweise envoyés par le serveur | rien | `server_hinweise` : une ligne par passage, nombre par sorte |
+| Ordres du Zwilling créés ou changés d'état par le serveur | rien | `server_auftraege` : nombre par état |
+| Papierkorb vidé après le délai, sauvegarde | rien | `server_papierkorb`, `server_sicherung` |
+| Führerschein, nom changé dans les Anträge, absence saisie au bureau, compte fermé après départ, effacements après délai | sous une autre marque | une ligne d'accompagnement, sans numéro ni motif |
+| Sicherheitsrisiko signalé | sous une autre marque | sous « system » : seulement qui lit tout le voit |
+
+Sans ligne, exprès : horloges et surveillances du serveur qui n'ont rien changé.
+
 ## 5. Encore ouvert
 
-- `befaehigung_fuehrerschein_setzen` écrit au journal du serveur sous une autre clé, que le Verlauf ne montre pas (signalé à Z1).
 - Pas vérifié : `kosten_zuordnung_zuruecksetzen`, `netz_qe_saisie_1202`.
 - Domaine `dispoteam` : ses lignes ne sont visibles que des profils qui voient tout, et de leur auteur.
