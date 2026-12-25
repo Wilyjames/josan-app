@@ -43,6 +43,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | SMART-1 (départ) | 49 | 102 / 980 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z1 (départ) | 93 | 457 / 1860 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z2 (départ) | 40 | 85 / 800 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| Finanzen, Rechnungen, Statistik, Kunden, Leistungsnachweise (Z2) | 58 | 1469 / 1469 ; phrases neuves au premier essai du premier lot : 64 %, puis 91 %, puis 95 % | 54 à 1440, 30 à 390 | 17 : relier une facture, la délier, refuser une proposition, paiement annulé, une dépense vers un chantier, corriger son montant, question au planning, travail confirmé retiré, frais mensuels, leur arrêt, statistique en PDF/Excel/CSV/DATEV, réglages DATEV, envoi des LN (jour, pause, arrêt), LN-Zeitraum, Absender, Testmail, envoyer de nouveau. Pas joués jusqu’au bout : Testmail et envoyer de nouveau (pas de messagerie au banc ; testés à la porte). Trou serveur : « LN-Zeitraum speichern » est refusé au LN-Management (app:stammdaten) | 8c4fdad57cf (zug53) |
 
 ## Où brancher tes règles (S1, 25.12.) : un fichier par module, personne ne touche unterwegs.js
 Pars de **c4/wily-eins-1225** (elle contient le train 53). Trois fichiers sont à toi, déjà créés et déjà branchés :
