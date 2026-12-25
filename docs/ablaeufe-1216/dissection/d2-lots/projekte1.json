@@ -4057,9 +4057,9 @@
   {
    "id": "projekte.lnVersandAbsenderAnlegen",
    "titre_de": "Absender-Adresse für den LN-Versand hinzufügen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:78",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:78"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181"
@@ -4145,9 +4145,9 @@
   {
    "id": "projekte.lnVersandAbsenderAendern",
    "titre_de": "Absender abwesend / aktiv setzen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:84",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:84"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
@@ -4225,10 +4225,10 @@
   {
    "id": "projekte.lnVersandEinstellungenSpeichern",
    "titre_de": "Empfänger, Standardnachricht, Zeitplan, Zuständig/Vertretung speichern",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:92",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:92"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:92",
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:95"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:185",
@@ -4319,9 +4319,9 @@
   {
    "id": "projekte.lnVersandSenden",
    "titre_de": "LN per E-Mail versenden (Termin, jetzt, erneut, verpassten Termin nachholen)",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:110",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:110"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
@@ -4408,9 +4408,9 @@
   {
    "id": "projekte.lnVersandTestmail",
    "titre_de": "Testmail für eine Absender-Adresse senden",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:110",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:110"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
@@ -4487,9 +4487,9 @@
   {
    "id": "projekte.lnVersandRuecklaufErledigen",
    "titre_de": "Rücklauf (unterschriebener LN) bestätigen oder verwerfen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:119",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:122",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:119"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:122"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
@@ -4534,7 +4534,7 @@
    "ereignis": {
     "art": "db",
     "was": "e-mail de retour reçue (ln_mail_eingang status vorschlag avec dok_id, ou zuordnen)",
-    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:68 (lecture) — eingang classé par l'edge",
+    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:69 (lecture) — eingang classé par l'edge",
     "brancher": ""
    },
    "signal_aus": "badge LN « vollständig » ; PDF signé au document",
@@ -4672,7 +4672,7 @@
   },
   {
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:72"
    ],
    "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier"
   }

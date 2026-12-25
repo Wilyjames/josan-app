@@ -5,6 +5,8 @@ let frage = null, nr = 0, da = 0; const hoerer = new Set(), ruf = () => { for (c
 export const stadtFrage = () => frage;
 export const stadtFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
 /** Das Fenster ist geladen und kann aufgehen ; rend le geste qui dit qu'il ne l'est plus. */
-export function stadtFensterMelden() { let hier = true; da += 1; return () => { if (!hier) return; hier = false; da -= 1; if (!da && frage) { frage = null; ruf(); } }; }
+export function stadtFensterMelden() { let hier = true; da += 1; ruf(); return () => { if (!hier) return; hier = false; da -= 1; if (!da && frage) { frage = null; } ruf(); }; }
+/** Kann das Fenster gerade aufgehen ? (zwilling:team_1225 zeigt « Auftrag an Wily » nur dann) */
+export const stadtFensterDa = () => da > 0;
 export function stadtFrageStellen(text, gesprochen = false) { const t = String(text || "").trim(); if (!da || !t) return false; frage = { text: t, gesprochen: gesprochen === true, t: (nr += 1) }; ruf(); return true; }
 export function stadtFrageWeg() { if (!frage) return; frage = null; ruf(); }

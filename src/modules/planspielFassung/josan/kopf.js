@@ -52,6 +52,7 @@ export function motorSagt(text, kontext, oeffne = stadtOeffnen) {
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext, zuletzt = null) {
+  if (/rechnung/i.test(String(text || '')) && /überfällig|offen|verzug/i.test(String(text || '')) && /\s(?:mehr|länger|über|seit)\s+(?:als\s+|wie\s+)?\S+\s+tage/i.test(String(text || ''))) return null   // S2 25.12 (Z0) : eine Zahl von Tagen rechnet der Leser der Rechnungen, das Thema ließ sie weg
   const warum = warumSache(text, kontext, zuletzt); if (warum) return { q: { art: 'warum', frage: warum }, fall: null }
   if (/^⇢(?:(?:frei|sm)-|fuel-f20 |\S+ #)/.test(String(text || ''))) { const fall = darf(kontext) ? fallZeigen() : null; return fall ? { q: null, fall } : null }   // S1 24.12 : la question libre a son lecteur, sans attendre la ville (5 s)
   if (besterPlanVorSendenAn() && planer(kontext) && /\b(beste[rnm]?|bessere[rnm]?) (wochen)?plan\b/.test(flach(text))) return { q: { art: 'besterPlan', roh: String(text) }, fall: null }
