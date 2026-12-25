@@ -49,6 +49,7 @@ export function mundart(roh, { namen = [] } = {}) {
     if (g === "mir" && !T.slice(0, i).some((x) => /^(?:kannst|konnt|kann|konntest|wer|gib|sag|schick|zeig|hilf)/u.test(flach(x.w))) && /(?:en|rn|hn|^ham|^hom|^san|^sin)$/u.test(f(i + 1)) && !/^(?:den|einen|gestern|morgen|dann)$/u.test(f(i + 1)) && dialekt) return setz("wir");
     if (g === "moin") return setz(i ? "morgen" : ""); if (k === "o" && i === T.length - 1 && T.some((x) => /^fang/iu.test(x.w))) return setz("an");
     if (g === "fahrn") return setz("fahren");
+    if (g === "hammer" && (/^(?:der|den|ein|einen|mein|meinen|nen|dem|vorschlag|kein|keinen|neuen|\d+)$/u.test(f(i - 1)) || /^(?:weg|kaputt|fehlt|verloren|ist|is|gebrochen|stiel|vergessen)?$/u.test(f(i + 1)))) return t;
     if (Object.hasOwn(FEST, k)) return setz(FEST[k]);
     if (dialekt && Object.hasOwn(WENN, k)) {
       if (k === "da") return setz(/^(?:frag|frog|sag|schreib|gib)$/u.test(f(i - 1)) ? "den" : "da"); if (k === "ma" && /^(?:zoag|zaag|zeig|gib)$/u.test(f(i - 1))) return setz("mir"); if (k === "de" && /^(?:nach|zu)$/u.test(f(i - 1))) return setz("der"); if (k === "en" && !/^(?:der|dr|dem|da)$/u.test(f(i + 1))) return setz("ein"); return setz(WENN[k]);

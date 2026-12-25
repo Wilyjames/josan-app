@@ -3,7 +3,7 @@
 //  Gemessen an einer eigenen Liste in Alltagsdeutsch : « team ist komplett » zeigte offene Posten, « gleis is frei » den Urlaub, « wer hat bagger schein » eine Miete, « wieviel stunden hab ich » die Stunden aller.
 //  Was am Gleis los ist, geht als Aufgabe an die Stelle, die es wissen muss ; die Karte zeigt es vor dem « Ja ». Seine eigenen Fragen tragen seinen Namen. teamleiter1225.js ruft das zuerst.
 // ============================================================
-import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
+import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { plausch } from "./maBau1225.js";
 const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
 const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const WANN = `(?:${TAG}|(?:nächste|diese|letzte)\\s+woche|(?:diesen|letzten|nächsten)\\s+monat)`;
@@ -12,6 +12,7 @@ const WANN = `(?:${TAG}|(?:nächste|diese|letzte)\\s+woche|(?:diesen|letzten|nä
 export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt = false } = {}) {
   const t = s.replace(/\?$/u, "").replace(/(^|\s)is(?=\s)/giu, "$1ist").trim(), hat = (x) => R(x).test(t), an = (wer, was) => `Weise ${wer} eine Aufgabe zu: ${gross(was)}, bis ${anzeigeTag(berlinTag(jetzt))}`; let m; if (!t || t.length > 200 || /:\s/u.test(t)) return null;
   const frage = /\?\s*$/u.test(s), tag = ((m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t)) ? m[1].toLowerCase().replace(/^(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/u, "am ").replace(/\p{L}+tag$|mittwoch$/u, gross) : "");
+  { const p = plausch(t); if (p) return p; }
   //  die Leute
   if (hat("^wie\\s*viele?\\s+(?:mann|leute|personen|männer)\\s+(?:hab\\w*|sind|ham|kommen|bekomm\\w*)\\b") && !hat("\\b(?:betrieb|firma|insgesamt|krank)\\b")) return `Wer ist ${tag || "heute"} in meinem Team?`;
   if (hat("^(?:wir\\s+sind\\s+|sind\\s+|die\\s+|das\\s+|mein\\s+)?(?:team|mannschaft|truppe|leute|kolonne|alle|alles)\\s+(?:ist\\s+|sind\\s+|is\\s+)?(?:heute\\s+|jetzt\\s+)?(?:komplett|vollzählig|vollständig|da|vor\\s+ort|angekommen)$") && !frage) return { kopf: "Verstanden, dein Team ist da.", frage: "Soll ich es der Einsatzleitung melden?", chips: [chip("Ja, melden", an("der Einsatzleitung", "Mein Team ist vollständig da")), chip("Wer ist eingeteilt?", "Wer ist heute in meinem Team?")] };
@@ -47,6 +48,9 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt
     if (hat("^wann\\s+(?:krieg\\w*|bekomm\\w*|kommt|gibts?|gibt\\s+es)\\b.*\\b(?:geld|lohn|gehalt)$")) return { kopf: "Deine Lohnabrechnung steht in deiner Mitarbeiter-App, im Profil.", frage: "Soll ich die Verwaltung fragen?", chips: [chip("Ja, fragen", "Frag die Verwaltung: Wann kommt mein Lohn?")] };
     if (hat("^ich\\s+komme?\\s+(?:(?:heute|morgen)\\s+)?(?:(?:\\d+|eine\\w*|zwei|halbe|ne)\\s+(?:halbe\\s+)?(?:minuten|min|stunden?)\\s+)?(?:zu\\s+spät|später)$")) return an("der Einsatzleitung", t);
   }
+  if (hat("^wo\\s+(?:ist|kann\\s+(?:ich|man)|können\\s+wir)\\s+(?:der\\s+|ein\\s+)?(?:parkplatz|parken)$")) return { kopf: "Wo ihr parken könnt, steht nicht im Plan.", frage: "Soll ich die Einsatzleitung fragen?", chips: [chip("Ja, fragen", an("der Einsatzleitung", "Wo können wir parken?"))] };
+  if (hat("^was\\s+(?:sollen|müssen|machen)\\s+wir\\b") && tag) return `Welche Schichten sind ${tag}?`;
+  if (hat("^(?:telefonnummer|nummer|telefon)\\s+(?:vom\\s+|von\\s+dem\\s+)?(?:kunden?|bauleiter|auftraggeber)$") || hat("^wer\\s+ist\\s+(?:der\\s+|hier\\s+)*bauleiter$")) return "Wer ist der Ansprechpartner auf der Baustelle?";
   if (hat("^wo\\s+(?:sind|san)\\s+wir\\b") && hat("\\b(?:nächste|diese)\\s+woche\\b")) return `Welche Schichten sind ${/nächste/iu.test(t) ? "nächste" : "diese"} Woche?`;
   if (!frage && !hat("^(?:wer|wie|wo|wann|was|warum|welche\\w*|ist|is|sind|hat|kann|gibt|zeig\\w*|öffne|such\\w*|liste)(?![\\p{L}])")) { const l = lage(t, hat, an, { wen, tag }); if (l) return l; }
   if (hat("^wer\\s+kann\\s+(?:noch\\s+)?(?:kommen|einspringen|aushelfen)$")) return `Ich brauche noch einen Mann ${tag || "heute"}`;
@@ -63,7 +67,18 @@ function lage(t, hat, an, { wen, tag }) {
   if (hat("^(?:(?:ich|wir)\\s+)?(?:steh\\w*\\s+)?(?:im\\s+)?stau\\b")) return "Wir stehen im Stau";
   if ((m = R("^(?:bitte\\s+)?(?:allen|alle|meinem\\s+team|dem\\s+team|(?:der\\s+)?gruppe)\\s+schreiben[\\s,:]+(.{3,})$").exec(t))) return `Sag allen, dass ${m[1]}`;
   if ((m = R("^(?:(?:ich|wir)\\s+)?brauch\\w*\\s+(?:noch\\s+)?(?:einen\\s+)?(150er|100er|200er|sakra|sipo|bediener)(?:\\s+für)?(?:\\s+" + TAG + ")?$").exec(t))) return an(E, `Wir brauchen ${tag || "heute"} noch einen ${({ "150er": "Sakra (150 SA)", "100er": "Sipo (100 SI)", "200er": "Helfer (200)" })[m[1].toLowerCase()] || gross(m[1].toLowerCase())}`);
+  if (hat("\\b(?:sakra|sipo|sicherungsposten|sicherungsaufsicht)\\b.*\\b(?:eingeschlafen|schläft|betrunken|weg|abgehauen)\\b") || hat("^ohne\\s+(?:sakra|sipo|bagger|material|strom)\\b.*\\bnicht\\b")) return an(E, t);
+  if (hat("^(?:das\\s+)?signal\\w*\\s+(?:geht\\s+nicht|ist\\s+aus|ist\\s+kaputt|kaputt)$")) return an(Q, t);
+  if (hat("^(?:wir\\s+)?brauch\\w*\\s+(?:noch\\s+)?(?:eine?\\s+)?(?:zweite|weitere|andere|schicht|kolonne)\\b") || hat("^(?:wir\\s+)?schaffen\\b.*\\bnicht\\b") || hat("^(?:die\\s+|das\\s+)?arbeit\\s+ist\\s+(?:mehr|viel|zu\\s+viel)\\b") || hat("^(?:die\\s+)?schicht\\s+(?:verlängern|kürzen)\\b") || hat("^wir\\s+(?:arbeiten\\s+(?:heute\\s+)?(?:durch|länger)|fangen\\s+(?:heute\\s+|morgen\\s+)?früher\\s+an|machen\\s+(?:heute\\s+)?(?:länger|früher\\s+schluss))$") || hat("^(?:baustelle\\s+abnehmen|(?:die\\s+)?abnahme\\b.*|regiebericht|regiearbeit\\w*|(?:extra|zusätzliche)\\s+arbeit\\b.*)$")) return an(E, t);
+  if ((m = R("^(?:der\\s+)?(?:neuer\\s+)?treffpunkt\\s+(?:ist\\s+)?(?:jetzt\\s+|heute\\s+|morgen\\s+)*(?:geändert|verlegt|(.{3,60}))$").exec(t)) && !hat("^(?:der\\s+)?treffpunkt\\s+" + TAG + "$")) return m[1] && !hat("geändert|verlegt") ? { kopf: "Verstanden, der Treffpunkt ist neu.", frage: "Wem soll ich es schreiben?", chips: [chip("Meinem Team", `Sag allen, dass der Treffpunkt jetzt ${m[1]} ist`), chip("Einsatzleitung", an(E, `Der Treffpunkt ist jetzt ${m[1]}`))] } : an(E, "Der Treffpunkt ist geändert");
+  if (hat("^(?:foto|fotos|bild|bilder)\\b.*\\b(?:hochladen|schicken|senden|heute|baustelle|bautagebuch)$")) return { kopf: "Fotos der Baustelle gehören ins Bautagebuch deiner Schicht.", frage: "Was möchtest du?", chips: [chip("Bautagebuch öffnen", "Öffne das Bautagebuch")] };
+  if (hat("^(?:den\\s+)?schlüssel\\s+(?:vom|für\\s+den|von\\s+dem)\\s+" + FAHRZEUG + "$")) return an(F, `Wo ist der ${gross(t.replace(/^den\s+/iu, ""))}?`);
+  if (hat("\\b(?:hotel|pension|unterkunft|wohnung|zimmer)\\b.*\\b(?:dreckig|schmutzig|kaputt|kalt|laut|zu|abgeschlossen|keine\\s+reservierung)$")) return an(E, t);
   if (wen) {
+    if (hat("\\bdoch\\s+nicht\\s+krank\\b") || hat("\\bnicht\\s+mehr\\s+krank\\b")) return `Beende die Krankmeldung von ${wen}`;
+    if (hat("\\b(?:kommt\\s+doch|ist\\s+doch\\s+da|wieder\\s+da)$")) return an(E, `${wen} ${hat("wieder") ? "ist wieder da" : "kommt doch"}`);
+    if (hat("\\b(?:kind|frau|mann|mutter|vater|tochter|sohn|baby)\\b.*\\b(?:krank|gestorben|im\\s+krankenhaus)\\b") || hat("\\bhat\\s+kein\\w*\\s+(?:auto|mitfahrgelegenheit|fahrer|führerschein|zimmer|bett)\\b")) return an(E, t);
+    if (hat("\\b(?:braucht|will|möchte|fragt)\\b.*\\b(?:vorschuss|geld|lohn|gehalt|lohnzettel|bescheinigung)\\b")) return an("der Verwaltung", t);
     if (hat("\\b(?:besoffen|betrunken|bekifft|ohne\\s+helm|ohne\\s+weste|ohne\\s+psa|kein\\w*\\s+(?:helm|weste|schuhe|psa|ausweis)|vergessen|macht\\s+(?:nichts|nix|was\\s+(?:er|sie)\\s+will)|geht\\s+früher|muss\\s+(?:um|früher|weg|heim|nach\\s+hause)|geht\\s+nicht\\s+(?:ans\\s+telefon|ran)|will\\s+tauschen|tauschen)\\b")) return an(E, t);
     if (hat("^(?:ich\\s+)?erreich\\w*\\s+.*\\bnicht$")) return an(E, `Ich erreiche ${wen} nicht`);
     if (hat("\\b(?:war|ist)\\s+(?:gestern|vorgestern|am\\s+\\p{L}+)\\s+nicht\\s+(?:da|gekommen)$")) return an(E, `${t}, bitte die Stunden prüfen`);
