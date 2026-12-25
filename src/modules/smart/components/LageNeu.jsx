@@ -12,7 +12,7 @@ import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
@@ -169,7 +169,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
-  const stand = standSatz(l, { zeilen }); const einfach = zwillingEinsAn() && da && !zeilen && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mitlesenStand(karten, !(l.laedt && l.laedt.length))) : "";   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
+  const stand = standSatz(l, { zeilen }), mit = mitlesenStand(karten, !(l && l.laedt && l.laedt.length)); const einfach = zwillingEinsAn() && da && !zeilen && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mit) : "", fremd = mit.mitlesen || mit.offen;   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
@@ -191,7 +191,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       </Block>
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
-      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}>{alt("rest")}</LageBestand.Provider> : null}</div> : null}
+      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}>{alt("rest")}</LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">

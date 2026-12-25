@@ -612,7 +612,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Ablaufende Frist eines Nachweises, TUEV, Fuehrerscheins oder Materials mit betroffenen Schichten (erneuerungVorschlaege in lib/ketten/erneuerung.js, nicht in diesem Lot)",
-    "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68"
+    "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71"
    },
    "erkennung": {
     "heute": "lage.fristKetten (berechnet ausserhalb dieses Lots), angezeigt in ErneuerungVorschlaege.jsx:28",
@@ -631,8 +631,8 @@
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "profil": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
-     "schirm": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
+     "schirm": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "stufen": {
       "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
       "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
@@ -641,8 +641,8 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
-      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
       "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
       "4": null,
       "5": null
@@ -650,7 +650,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80"
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -850,7 +850,7 @@
    "id": "S5.planspiel.sollGlied6",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/gesten/soll.js:20",
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:38",
    "text_de": "Bahnhof 6 (Freigabe, nahe Lohn) und Bahnhof 1 (Vertrag) werden nicht eingestellt; Probe ueberspringt 6 (Zeile 61).",
    "als_regler_de": "Ziel Bahnhof 6 nur im Lohnbereich, Standard gesperrt."
   },
@@ -858,7 +858,7 @@
    "id": "S5.planspiel.grau",
    "art": "mensch_entscheidet",
    "deckel": 2,
-   "beleg": "src/modules/planspiel1215/gesten/index.js:50",
+   "beleg": "src/modules/planspiel1215/gesten/index.js:58",
    "text_de": "Lohn, Machbarkeit (Mensch entscheidet) und Lexoffice (nie automatisch) sind grau, ohne Adapter (Zeilen 50-59, 72-73).",
    "als_regler_de": "Obergrenze je Bereich (Machbarkeit, Geld/Lexoffice) mit Standard 2 = Vorschlag; Lohn 0."
   },
@@ -866,7 +866,7 @@
    "id": "S5.planspiel.lohnRe",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:58",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:59",
    "text_de": "LOHN_RE (lohn|paie|vorschuss|soll.glied.6) macht jede Einstellung grau, auch in gestenBruecke.js:40 und Optionen (steuerung.js:50).",
    "als_regler_de": "Keiner: bleibt fest (Entscheid 15.12)."
   },
@@ -874,7 +874,7 @@
    "id": "S5.planspiel.lohnSchritte",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/lesen/ablaeufe.js:110",
+   "beleg": "src/modules/planspiel1215/lesen/ablaeufe.js:114",
    "text_de": "Lohn-Schritte der Ablaeufe sind geschuetzt, nur sichtbar ('Bleibt bei dir', Zeilen 262, 273-282).",
    "als_regler_de": "Keiner."
   },
@@ -882,7 +882,7 @@
    "id": "S5.signale.geschuetzt",
    "art": "signal_geschuetzt",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:315",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:324",
    "text_de": "Vier geschuetzte Signale (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen) gehen nur an Profile, die den Zielschirm oeffnen (auch geschichten.js:80, 391).",
    "als_regler_de": "Empfaengerkreis je geschuetztem Signal, Standard Zielschirm."
   },
@@ -898,7 +898,7 @@
    "id": "S5.ketten.eigenesJa",
    "art": "eigenes_ja",
    "deckel": 3,
-   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:285",
+   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:286",
    "text_de": "Jeder Kettenschritt behaelt sein eigenes Ja, solange die GF ueber Sammel-Freigabe nicht entschieden hat (wortlaut.js:183, Start nur mit sichtbaren Schritten Zeile 304).",
    "als_regler_de": "Sammel-Freigabe als Regler (Standard: eigenes Ja je Schritt = Stufe 3 max)."
   },
@@ -906,7 +906,7 @@
    "id": "S5.geschichten.lohnStart",
    "art": "garde_3",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:485",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:490",
    "text_de": "Ein Ablauf mit Lohn-Erstschritt startet nie von selbst, nur mit Ja; geschuetzte Draehte: Mensch startet (Zeile 273-274).",
    "als_regler_de": "Obergrenze Start bei Schutz, Standard 3 (Lohn 2)."
   },
@@ -914,7 +914,7 @@
    "id": "S5.arbeitsunfall.direkt",
    "art": "alarm_direkt",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:466",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:471",
    "text_de": "Arbeitsunfall geht ohne Stufen direkt an die GF und startet keinen Ablauf (Zeile 477).",
    "als_regler_de": "Keiner: Pflichtalarm."
   }

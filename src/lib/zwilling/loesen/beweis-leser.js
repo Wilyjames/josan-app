@@ -3,6 +3,8 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
+import { kennt, ressourcen } from "./beweis-ressourcen.js";
+
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
 
@@ -63,7 +65,7 @@ const entschieden = (status, wartet, grund) => (wartet ? { offen: true, grund } 
 /** Tankanfrage und Tankbeleg : `anfrage:<id>`, mit den Regeln des Schirms Kraftstoff. */
 async function anfrage(ursache, dinge, Q) {
   const [S, K, R] = await Promise.all([Q.lies("state:fuelreq", null), import("../../../modules/kraftstoff/logic.js"), import("../../../modules/kraftstoff/fuelreqRein.js")]); if (!S || !Array.isArray(S.anfragen)) throw FEHLT("Kraftstoff"); const l = L(R.leitstandAus(R.norm(S)).anfragen), aus = new Map();   // Zahlung und Beleg liegen neben der Anfrage : ohne sie hieße jeder Beleg « da »
-  for (const d of dinge) { const a = l.find((x) => `anfrage:${x.id}` === d.id); aus.set(d.id, !a ? null : ursache === "beleg" ? (K.belegFehlt(a, Q.jetzt()) ? { offen: true, grund: "Der Tankbeleg fehlt noch." } : { offen: false }) : entschieden(a.status, ["eingereicht", "rueckfrage"].includes(txt(a.status)), "Die Anfrage wartet noch auf eine Entscheidung.")); }
+  for (const d of dinge) { const a = l.find((x) => `anfrage:${x.id}` === d.id); aus.set(d.id, !a ? null : ursache === "beleg" ? (K.belegFehlt(a, Q.jetzt()) ? { offen: true, grund: "Der Tankbeleg fehlt noch." } : { offen: false }) : K.istGenehmigt(txt(a.status)) ? { offen: false, eingetragen: true } : entschieden(a.status, ["eingereicht", "rueckfrage"].includes(txt(a.status)), "Die Anfrage wartet noch auf eine Entscheidung.")); }
   return aus;
 }
 /** Urlaub, Krankmeldung, Tausch : `antrag:<id>` und `abwesenheit:<id>`. */
@@ -84,31 +86,18 @@ async function nachweisLn(ursache, dinge, Q) {
   }
   return aus;
 }
-/** TÜV und Führerschein : die Ampel des Schirms Fuhrpark. */
-async function fristen(_u, dinge, Q) {
-  const [S, F] = await Promise.all([Q.lies("state:fuhrpark", null), import("../../../modules/fuhrpark/logic.js")]); if (!S || !Array.isArray(S.fahrzeuge)) throw FEHLT("Fuhrpark"); const aus = new Map();
-  for (const d of dinge) {
-    const [, art, id] = /^(fahrzeug|schein):(.+)$/.exec(d.id);
-    if (art === "fahrzeug") { const f = S.fahrzeuge.find((x) => x && txt(x.id) === id && !x.deletedAt), t = f && F.tuevInfo(f.tuevBis, Q.jetzt()); aus.set(d.id, !t ? null : t.stufe === "ok" ? { offen: false, eingetragen: true } : { offen: true, grund: t.stufe === "abgelaufen" ? "Der TÜV ist noch abgelaufen." : "Der TÜV läuft bald ab, ein neues Datum fehlt noch." }); continue; }
-    const s = (S.fuehrerscheine || {})[id]; if (!s) { aus.set(d.id, null); continue; } aus.set(d.id, F.fuehrerscheinStatus(s, Q.jetzt()).status === "gueltig" ? { offen: false, eingetragen: true } : { offen: true, grund: "Ein gültiger Führerschein fehlt noch." });
-  }
-  return aus;
-}
-/** Mindestbestand : `artikel:<id>`, die Liste des Schirms Material. */
-async function bestand(_u, dinge, Q) {
-  const [S, M] = await Promise.all([Q.lies("state:material", null), import("../../../modules/material/logic.js")]); if (!S || !Array.isArray(S.inventar) || !Array.isArray(S.bewegungen)) throw FEHLT("Material"); const l = M.lagerInventar(S.inventar, null, { bewegungen: S.bewegungen, verbrauch: S.verbrauch || null }), aus = new Map();
-  for (const d of dinge) { const a = l.find((x) => `artikel:${x.id}` === d.id); aus.set(d.id, !a || (a.mindest == null && a.mindestStandard == null) ? null : a.unterMindest ? { offen: true, grund: "Der Bestand liegt noch unter der Mindestmenge." } : { offen: false, eingetragen: true }); }
-  return aus;
-}
+/** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
+async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
 
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
-  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], [["bestand"], nur(/^artikel:/), bestand],
-  [["fahrzeug", "termin"], (l) => l.length > 0 && l.every((d) => /^schein:/.test(d.id) || (/^fahrzeug:/.test(d.id) && /TÜV/u.test(`${txt(d.grund)} ${txt(d.name)}`))), fristen],
+  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn],
+  [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
+/** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */
 /** Der Leser für diese Sachen ; null : hierfür gibt es noch keinen. */
-export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
+export function leserFuer(ursache, dinge) { if (kennt(ursache, dinge)) return ressourcen; const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
 /** → Map(id → LAGE | null) ; wirft, wenn eine Quelle nicht gelesen ist. */
 export const lageLesen = (ursache, dinge, Q = QUELLE) => leserFuer(ursache, dinge)(ursache, dinge, Q);

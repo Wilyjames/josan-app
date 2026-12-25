@@ -1096,7 +1096,7 @@
    "id": "S.datencenter.auLohn",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:131",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:132",
    "text_de": "Dokumente der Kategorien au und lohn erscheinen nie im Datencenter-Panel.",
    "als_regler_de": "Fest (Deckel 0) — kein Regler."
   },
@@ -1104,7 +1104,7 @@
    "id": "S.datencenter.medizinisch",
    "art": "gesundheit_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:171",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:172",
    "text_de": "Medizinische Dokumenttypen werden keiner Anfrage zugeordnet.",
    "als_regler_de": "Fest (Deckel 0)."
   },
@@ -1112,7 +1112,7 @@
    "id": "S.glocke.kritisch",
    "art": "garde_empfaenger",
    "deckel": null,
-   "beleg": "src/modules/zwillingRegler/ueberall.js:87",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:112",
    "text_de": "Kritische Glocke verliert beim Umleiten nie einen Empfänger (nur ergänzen).",
    "als_regler_de": "Rückbau-Regler (zwilling:alt_rueckbau_1213) gilt nicht für kritisch — als feste Ausnahme lassen."
   },
@@ -1128,7 +1128,7 @@
    "id": "S.vorschuss.keinBetrag",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:232",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:241",
    "text_de": "Vorschuss: nur das entscheidende Profil, nie Betrag oder Rechnung.",
    "als_regler_de": "Fest Stufe 1 (Information)."
   },
@@ -1136,7 +1136,7 @@
    "id": "S.selbst.lohnStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:136",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
    "text_de": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
    "als_regler_de": "Als gesperrte Zeile 'Lohn — Stufe 1' im Regler zeigen; Server muss erzwingen (hier nicht belegt)."
   },
@@ -1152,7 +1152,7 @@
    "id": "S.ln.nurErsteAnforderung",
    "art": "garde_nicht_umkehrbar",
    "deckel": 2,
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:108",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:115",
    "text_de": "LN-Mahnung (zweite Anforderung) läuft nie allein, weil der Mahnungszähler nicht zurückgeht.",
    "als_regler_de": "Mahnung als Vorschlag (Stufe 2) mit eigenem Regler, Standard heute = nie allein."
   },
@@ -1176,7 +1176,7 @@
    "id": "S.unfall.keineVerletzungsdaten",
    "art": "gesundheit_0",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:390",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:391",
    "text_de": "Aus dem Unfall-Eintrag wird nur die Baustelle gelesen, keine Person, keine Verletzung.",
    "als_regler_de": "Fest."
   }

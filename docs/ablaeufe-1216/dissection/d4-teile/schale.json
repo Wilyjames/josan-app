@@ -1457,7 +1457,7 @@
    "id": "phasec.lnwKorrekturAnfordern",
    "titre_de": "Korrektur eines LNW anfordern",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:747",
+    "src/modules/phasec/PhaseCSchirme.jsx:748",
     "src/modules/phasec/PhaseCSchirme.jsx:748",
     "src/modules/phasec/PhaseCSchirme.jsx:913"
    ],
@@ -1938,7 +1938,7 @@
       "daten": "globalDemoStatus (src/modules/demo/global.js:650), lecture sûre des 9 magasins mixtes (src/modules/demo/werksResetSicher.js:47)",
       "schwelle": "décision explicite de mise en service (passage recette → exploitation) ; jamais sans motif",
       "sichtbar": "Verlauf system/werksreset + cloche dispo:chefin",
-      "zurueck": "src/lib/backup.js:1045 (restauration du backup:werksreset:latest, Master)"
+      "zurueck": "src/lib/backup.js:1046 (restauration du backup:werksreset:latest, Master)"
      },
      "stufen": {
       "1": "signaler que la maison contient des données de test",
@@ -2891,7 +2891,7 @@
   },
   {
    "appels": [
-    "src/modules/schale/startWahl.js:115",
+    "src/modules/schale/startWahl.js:118",
     "src/legacy/App.jsx:17775"
    ],
    "raison": "fonction pure ; l'écriture state:dispoprofiles (choix Start auf dem Plan) est faite par KontoView dans App.jsx, hors lot (périmètre D1)"

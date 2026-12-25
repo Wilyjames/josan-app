@@ -1,6 +1,9 @@
 // S2, 25.12.2026 (Prüfung von Z0 : 22 Aufträge bekamen eine Karte von einer anderen Art, einmal das Gegenteil) — WAS EIN GESTE NICHT NEHMEN DARF.
 // Ein Geste greift nach EINEM Wort (« Urlaub », « Adresse », « Reservierung ») ; nennt der Satz daneben eine Sache, die ihm nicht gehört, lässt er ihn liegen. Lieber « nicht gemacht » als eine falsche Karte. PUR.
 const SPERRE = {
+  lnbereit: /\bbemerkung\b/iu,
+  einsatz_freigeben: /\b(?:sicherungsplan|leistungsnachweis|ln|rechnung|bestellung|dokument)\p{L}*/iu,
+  verwaltung_zurueckholen: /\bfreigabe\b/iu,
   urlaub_eintragen: /\b(?:maßnahme|aufgabe|beleg|projekt|audit)\b.*\b(?:weiter|an|übergib|übernimmt)\b/iu,
   person_feld: /\b(?:mahnung|kunden?|rechnung|artikel|fahrzeug|baustelle|unterkunft|vermieter)\b|\bbei\s+(?:fwd|infrago|fsg|db)\b/iu,
   termin: /\b(?:liste|übersicht|pdf|excel|ausdrucken|sag\S*\s.*\bab|absagen|storn\S*|streich\S*|lösch\S*)\b|\btüv\b.*\b(?:gültig|bis)\b/iu,

@@ -204,13 +204,9 @@ const _roh = {
     if (!wartet) try {   // 24.12 : wartet die Karte, warten die Glocken mit (freigabeWartet.js)
       // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
       // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.
-      for (const { k, vorher } of recs) {
-        if (vorher !== ZURUECKGENOMMEN) continue;
-        try {
-          await notificationsRepository.zurueckziehen(`lohn-freigabe-zurueck:${k}`);
-          await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
-        } catch { /* retirer une cloche ne défait pas la Freigabe */ }
-      }
+      // In EINEM Ruf (Z4, 25.12.2026) : je Person zwei einzelne Rufe hielten die Antwort auf (5 Personen, langsames Netz : 17 s nach dem Schreiben).
+      const alte = recs.filter((x) => x.vorher === ZURUECKGENOMMEN).flatMap(({ k }) => [`lohn-freigabe-zurueck:${k}`, `lohn-freigabe:${k}`]);
+      if (alte.length) await notificationsRepository.zurueckziehenAlle(alte).catch(() => { /* retirer une cloche ne défait pas la Freigabe */ });
       await notificationsRepository.sendeAlle(glocken.map((g) => g.n));
     } catch (e) { console.warn("[lohn-sammelfreigabe]", e); }
     try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }

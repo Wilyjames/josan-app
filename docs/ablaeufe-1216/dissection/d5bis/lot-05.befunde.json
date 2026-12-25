@@ -10,7 +10,7 @@
         "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
       },
       "erkennung": {
-        "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-322",
+        "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-402",
         "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
       },
       "signal": {
@@ -353,7 +353,7 @@
         "beleg": "src/modules/zwillingRegler/laden.js:115"
       },
       "erkennung": {
-        "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-73",
+        "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
         "fehlt_de": null
       },
       "signal": {
@@ -640,7 +640,7 @@
       "id": "lohn_freigabe_impakt",
       "art": "lohn_0",
       "deckel": 0,
-      "beleg": "src/modules/zwillingRegler/etape5/impakt.js:217",
+      "beleg": "src/modules/zwillingRegler/etape5/impakt.js:229",
       "text_de": "Impakt-Vorschau 'Einsatz freigeben' gebaut, aber wegen Lohn-Invarianzwache nicht eingehängt",
       "als_regler_de": "Regler 'Impakt auf Abwesenheit' Standard 0; Einhängen nur mit D-LOHN"
     },
@@ -656,7 +656,7 @@
       "id": "autonomie_grenze",
       "art": "garde_grenze",
       "deckel": 4,
-      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:457",
+      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:462",
       "text_de": "Stufe > Grenze der Zeile gesperrt, Stufe >2 nur mit Verlauf, Stufe 5 nur mit stufe5Frei; Hinweis 'Lohn bleibt bei 1' (Server 23514)",
       "als_regler_de": "Grenze je Zeile ist schon Regler (Leitung), Standard heute"
     },
