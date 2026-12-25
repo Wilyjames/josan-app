@@ -15,6 +15,8 @@ export const AUFGABE_WORT = Object.freeze({
   zu_fahrzeug: "Fahrzeug zuteilen", zu_bett: "Bett zuteilen", zu_fahrt: "Fahrt einteilen",   // was zugeteilt wird (planungNur1225.js) : die Einsatzleitung entscheidet
   ln_liegt: "Leistungsnachweis prüfen", ln_abgelehnt: "Leistungsnachweis korrigieren lassen", ln_unterschrift: "Unterschrift für den Leistungsnachweis einholen",   // je Stand (lnStand.js), keine eigene Ursache
 });
+/** Ab wann es gebraucht wird : der Tag der Sache, sonst der erste Tag in der Nummer des Bedarfs. */
+const tagVon = (d) => d.tag || (/:(\d{4}-\d\d-\d\d)_\d{4}-\d\d-\d\d$/u.exec(d.id) || [])[1] || "";
 const jeName = (l) => Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name]));
 export const wortFuer = (ursache) => AUFGABE_WORT[ursache] || "Ansehen und erledigen";
 /** Liegt eine Sache der Unterkunft oder des Materials unter einer fremden Ursache, sagt die Aufgabe trotzdem, worum es geht : nie « Leistungsnachweis anfordern » für ein Bett. */
@@ -24,7 +26,7 @@ const LN_DING = /^(?:ln|ln-woche|schicht):/u, sacheVon = (ursache, dinge) => { i
 /** `plant` ({ gibt, satz, was, wahl }, register.js#plantHier) : hier entscheidet die Einsatzleitung ; sie bekommt die Aufgabe, der Vorschlag steht darin. `gibt` false : sie hat entschieden, der Dienst trägt ein. */
 export function aufgabeFuer(ursache, dinge, wer, plant = null) {
   const sache = plant && plant.was ? `zu_${plant.was}` : sacheVon(ursache, dinge), wort = AUFGABE_WORT[sache]; if (!wort || !dinge.length || dinge.every((d) => d.fuer) || (ursache === "todo" && dinge.every((d) => /^aufgabe:/u.test(d.id)))) return null;   // eine Aufgabe über eine Aufgabe hilft niemandem (JUMEAU-2 25.12)
-  const an = plant && plant.gibt ? "einsatzleiter" : dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, vorschlag = plant ? plant.satz : "", tag = plant && plant.was ? dinge.map((d) => d.tag || "").filter(Boolean).sort()[0] || "" : vorschlag ? vorschlagTag(ursache, dinge) : "", heute = !!ersatzRest(ursache, dinge) || (!!tag && tag <= berlinTag(wer.jetzt || new Date())), hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
+  const an = plant && plant.gibt ? "einsatzleiter" : dienstVon(ursache, dinge), selbst = !!wer && wer.drole === an, vorschlag = plant ? plant.satz : "", tag = plant && plant.was ? dinge.map(tagVon).filter(Boolean).sort()[0] || "" : vorschlag ? vorschlagTag(ursache, dinge) : "", heute = !!ersatzRest(ursache, dinge) || (!!tag && tag <= berlinTag(wer.jetzt || new Date())), hinweis = !selbst && !!wer && wer.drole === "qm";   // das Qualitätsmanagement schlägt vor, es weist keine Aufgabe zu (koordination, GF-03)
   return Object.freeze({
     id: `aufgabe-${ursache}`, ursache, aufgabe: true, kurz: selbst ? "In meine Aufgaben" : hinweis ? "Hinweis" : "Aufgabe geben", haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",
     knopf: () => (selbst ? "In meine Aufgaben" : hinweis ? `Hinweis an ${DIENST[an]}` : `Aufgabe an ${DIENST[an]}`),

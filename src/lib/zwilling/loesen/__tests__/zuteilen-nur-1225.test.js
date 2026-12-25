@@ -32,6 +32,9 @@ describe("zuteilen darf nur die Einsatzleitung", () => {
   it("die Zeile der Liste trägt die Aufgabe nur, wo die Einsatzleitung entscheidet", () => {
     const t = (d) => planAufgabe("fahrzeug", [AUTO], wer(d)); planungNurSetzen(true); expect(["fuhrpark", "chefin", "einsatzleiter", "master"].map(t)).toEqual([true, true, true, false]); expect(planAufgabe("fahrzeug", [{ id: "tuev:9", name: "XX-AB 123" }], wer("fuhrpark"))).toBe(false); planungNurSetzen(false); expect(t("fuhrpark")).toBe(false);
   });
+  it("fehlt das Fahrzeug schon heute, gilt die Aufgabe heute, auch wenn die Zeile keinen Tag nennt", () => {
+    planungNurSetzen(true); const h = (von) => auf("fahrzeug", { id: `fz-bedarf:2026-12-21:p-7:${von}_2026-12-27`, name: "Süd" }, "fuhrpark").loesung.args([]).heute; expect([h("2026-12-22"), h("2026-12-23")]).toEqual([true, false]);
+  });
   it("die Aufgabe trägt den Vorschlag ; der alte Knopf schreibt nichts mehr", async () => {
     planungNurSetzen(true); const a = auf("fahrzeug", AUTO, "fuhrpark").loesung.args([AUTO]); expect(a.wahl).toEqual([["fz-bedarf:7", "rsBedarfWahl"]]); expect(a.je).toEqual({ "fz-bedarf:7": "Ada Beispiel" });
     const alt = ALLE_TUEREN.rsBedarfWahl, altS = ALLE_TUEREN.rsBedarfWahlSaetze, { koordinationRepository } = await import("../../../../modules/koordination/repository.js"), war = koordinationRepository.todoSpeichern; let t = null;
