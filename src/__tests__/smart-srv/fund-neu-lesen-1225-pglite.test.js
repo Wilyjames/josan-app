@@ -11,10 +11,16 @@ const stand = async (id) => (await q("select status, stufe, grund, ergebnis from
 const halt = async (wer, id, grund) => (await als(W, wer, () => W.query("select public.zwilling_auftrag_hebung_halt($1, $2) r", [id, grund]))).rows[0].r;
 const vorEinemTag = (id) => q("update public.zwilling_auftraege set ergebnis = jsonb_build_object('fakt_fehlt_seit', now() - interval '25 hours') where id = $1", [id]);
 beforeAll(async () => { W = await weltAufbauen(); await q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [JSON.stringify({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "zwilling:regler_1213": "an", "zwilling:ein_zustand_1213": "an", "fix:nur_hauptprofil_1213": "an" })]); }, 1_800_000);
+const DANACH = "20261224018100_zwilling_fund_neu_konflikt_1225", liste = async () => (await q("select public.zwilling_fund_neu_gesten() l"))[0].l;
 afterAll(async () => { if (W) await W.close(); });
 
 describe(N, () => {
   it("die Liste des Servers ist die der App", async () => { expect((await q("select public.zwilling_fund_neu_gesten() l"))[0].l).toEqual(Object.keys(FUND_NEU_LESEN)); });
+  it("20261224018100 : der zweite Schritt gilt ; seine Inverse lässt den ersten stehen ; noch einmal hin", async () => {
+    const F = "pl.bestaetigung.abwesenheitKonflikt.planungsfallErledigen", a = await auftrag("k1", F); await halt("chefin", a, "fakt_weg"); expect((await stand(a)).ergebnis.fakt_fehlt_seit).toBeTruthy();
+    for (let i = 0; i < 2; i++) await W.exec(fs.readFileSync(`supabase/rollback/${DANACH}_inverse.sql`, "utf8")); expect(await liste()).toEqual([LN]); expect(await code(halt("chefin", a, "fakt_weg"))).toBe("22023");
+    for (let i = 0; i < 2; i++) await W.exec(fs.readFileSync(`supabase/migrations/${DANACH}.sql`, "utf8")); expect(await liste()).toEqual([LN, F]);
+  });
   it("Grund weg : erst notiert, nach 24 Stunden mit Begründung zurückgezogen", async () => {
     const a = await auftrag("n1", LN); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "faellig", ergebnis: { fakt_fehlt_seit: expect.any(String) } });
     await vorEinemTag(a); await halt("chefin", a, "fakt_weg"); expect(await stand(a)).toMatchObject({ status: "verworfen", grund: expect.stringMatching(/^Automatisch zurückgezogen/) });

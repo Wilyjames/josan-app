@@ -5,22 +5,26 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 22 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 23 |
 | Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 43 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
-| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 16 |
+| Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
-| Keine Tür : warum | 343 |
-| Noch ohne Eintrag im Register der Türen | 147 |
+| Keine Tür : warum | 344 |
+| Der Zwilling könnte es, es fehlt noch etwas | 17 |
+| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 38 |
+| Nur ein Mensch kann es, ohne Tür im Register | 92 |
+| Noch nicht angesehen | 0 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (22)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (23)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
 | D1.app.ersatzKette | Ersatz über die Ersatzkette einplanen | ein gemeldeter Ausfall |
 | D1.app.lnEskalation | Status einer Aufgabe setzen | das Ende eines anderen Ablaufs |
+| D1.bestaetigung.abwesenheitKonflikt | Planungsfall erledigen | ein Fund |
 | D1.koordination.organisationAkzeptieren | Organisation akzeptieren | das Ende eines anderen Ablaufs |
 | D2.ln.anfordern | Leistungsnachweis beim Sakra anfordern | ein Fund |
 | D4.arbeitsunfall.verbandbuch | Abweichung zum Arbeitsunfall eröffnen (Ursache klären) | ein Fund |
@@ -112,11 +116,10 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | material.ablauf.baustellen_qr | QR-Code der Baustelle erzeugen | Folgt auf material.ablauf.katalog ; die Angabe bringt : wer die Baustelle wählt |
 | material.ablauf.verlust | Verlust durch Mitarbeiter entscheiden | Folgt auf material.ablauf.austritt, material.ablauf.ma_rueckgabe, material.ablauf.uebergabe_nachsorge ; die Angabe bringt : wer über den Verlust entscheidet |
 
-## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (16)
+## Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst (14)
 
 | Ablauf | Was | Warum |
 |---|---|---|
-| D1.bestaetigung.abwesenheitKonflikt | Planungsfall erledigen | FEHLT : Auslöser « der Konflikt ist weg » |
 | D1.bestaetigung.wocheZuruecknehmen | Wochenbestätigung zurücknehmen | Nimmt eine Bestätigung zurück : nur, wenn ein Mensch es will |
 | D1.dispoteam.alleMitarbeiter | Im Kanal „Alle“ schreiben, Im Kanal „Alle“ gratulieren, Im Kanal „Alle“ reagieren, Im Kanal „Alle“ als erledigt markieren | Eine Nachricht schreibt ein Mensch |
 | D1.dispoteam.aufgabeErledigen | Aufgabe direkt erledigen | Ob eine Aufgabe getan ist, sagt, wer sie getan hat |
@@ -129,9 +132,8 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.phasec.lnBuero | Zustand des Dokuments setzen | Freigabe eines Leistungsnachweises : ein Mensch |
 | D4.stammdaten.planungNachVertrag | Regelung „Planung nach Vertrag“ setzen | Eine Regel des Hauses : der Chef |
 | D4.statistik.befund | Aufgabe mit dem Befund verknüpfen, Befund abschließen | Ob ein Befund stimmt und abgeschlossen ist, sagt ein Mensch |
-| D4.statistik.leistungszeitraum | Leistungszeitraum übernehmen, Leistungszeitraum setzen | FEHLT : Auslöser « Zeitraum auf der Rechnung gelesen » |
 | D4.todo.aufgabePruefen | Aufgabe prüfen | Die Arbeit eines anderen prüft ein Mensch |
-| D4.todo.vorschlagUebernehmen | Vorschlag als Aufgabe übernehmen, Aufgabe starten, Aufgabe als erledigt melden | FEHLT : Auslöser « neuer Fund » ; heute legt der Mensch die Aufgabe an |
+| D4.todo.vorschlagUebernehmen | Vorschlag als Aufgabe übernehmen, Aufgabe starten, Aufgabe als erledigt melden | Jeder dieser Funde steht schon als Sache mit seinen Knöpfen im Zwilling : eine Aufgabe dazu wäre dieselbe Sache zweimal |
 
 ## Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte (69)
 
@@ -258,7 +260,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - D5.zwilling.planSignaleServer : Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)
 - D5.zwilling.psaBestellung : PSA unter Mindestbestand -> Materialbestellung
 
-## Keine Tür : warum (343)
+## Keine Tür : warum (344)
 
 - **Handlung des Mitarbeiters selbst: höchstens Stufe 1** (76) : D1.abwesenheit.auNachreichen, D1.abwesenheit.gespraechBestaetigen, D1.abwesenheit.maAntragZurueckziehen, D1.abwesenheit.maUrlaubAenderung, D1.app.maAntragSonstige, D1.app.maDispoChat, D1.app.maErsteinrichtung, D1.app.maFahrgemeinschaft, D1.app.maFahrzeug, D1.app.maKrank, D1.app.maMaterialNichtErhalten, D1.app.maNachweise, D1.app.maProfilPflegen, D1.app.maSchichtAntwort, D1.app.maUnterkunftProblem, D1.app.maUrlaub, D1.app.maVerfuegbarkeit, D1.app.maZeitMeldung, D1.befehle.tankAnfrage, D1.bestaetigung.maAntwortet, D1.durchfuehrung.sakraMeldung, D1.ma-einreichen.antragEinreichen, D1.ma-profil.fahrgemeinschaft, D1.ma-profil.fahrzeug, D1.ma-profil.meineDaten, D1.ma-profil.nachweise, D1.ma-profil.unterkunft, D1.ma.istZeit, D1.ma.leistungsnachweis, D1.ma.schichtTag, D1.ma.wocheBestaetigen, D1.maB3.materialUebergabe, D1.maB3.tankAnfrage, D1.maB3.tankBeleg, D1.maB3.tankNotfall, D1.maDesign2.kannNicht, D1.maDesign2.planAntworten, D1.maDesign2.zeitMeldung, D1.maHeute.autopilotEinspruch, D1.maHeute.fahrgemeinschaft, D1.maHeute.schichtDurchfuehren, D1.maTeamB1.dispoFaden, D1.maTeamB1.fuerDich, D1.maTeamB1.pushProbeSenden, D1.maTeamB1.teamChat, D1.maTeamB2.gruppe, D1.maTeamB2.sakraKanal, D1.maTeamB2.schwarzesBrett, D2.anschlaege.lesebestaetigung, D2.bautagebuch.eintrag, D2.ln.einreichung, D4.anforderungen.fuerDichBeantworten, D4.antraege.checkin, D4.antraege.tauschBeantragen, D4.antraege.tauschKollegeZusage, D4.chat.alleKanal, D4.chat.gruppeBestaetigung, D4.chat.maEingang, D4.chat.maImFaden, D4.chat.maKorrigiert, D4.chat.maTeamHeute, D4.notifications.glockeMaQuittieren, D4.notifications.meldungAnDispo, D4.notifications.pushEinrichten, D4.notifications.quittungKorrigieren, D4.notifications.schichtAvisEntscheiden, D4.zeitbefund.sakraMeldung, D4.zeitMeldung.nachmelden, fahrgemeinschaft.ablauf.maAntwort, fuhrpark.ablauf.maFahrzeug, kraftstoff.ablauf.maAnfrage, kraftstoff.ablauf.maBeleg, material.ablauf.ma_rueckgabe, material.ablauf.ma_selbstbedienung, material.ablauf.ma_uebernahme, unterkunft.ablauf.problemMa
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (27) : D4.verwaltung.einsatzFreigabe, D4.zeitbefund.istFreigabe, D4.zeitbefund.lohnAbrechnung, D4.zeitbefund.stundenOhnePerson, DL.abwesenheit.auNachreichen, DL.dateien.lohnExportAblegen, DL.lohn.azkEinstellungenPflegen, DL.lohn.baustelleLoeschenLohnmonatSperre, DL.lohn.bueroDatevExport, DL.lohn.bueroPersonalPflegen, DL.lohn.datevPnrPflegen, DL.lohn.einsatzbereichUmstellen, DL.lohn.feiertageListePflegen, DL.lohn.konditionenPflegen, DL.lohn.monatsgrundlagenKorrigieren, DL.lohn.sonderfaelleUmhaengen, DL.lohn.stundenAbrechnen, DL.lohn.uezUmwandeln, DL.lohn.urlaubKuerzungEntscheiden, DL.lohn.vertragVerlaufNachtragen, DL.lohnsaetze.tabellenAbgleichen, DL.netz.lohnSchrittZuteilen, DL.netz.monatsabschlussLohn, DL.netz.vorschuss, DL.statistik.lohnkostenBeimAbschluss, DL.tagesbericht.lohnSignalZuteilen, DL.verwaltung.mitarbeiterUmbenennenLohnspur
@@ -309,6 +311,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Den Nachweis der Wirksamkeit bringt nur ein Mensch: ein Vorschlag: höchstens Stufe 2** (1) : D4.audit.nkWirksamkeitQm
 - **Den richtigen Wert einer Richtigstellung kennt nur ein Mensch: höchstens Stufe 1** (1) : D4.verlauf.richtigstellen
 - **Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben): höchstens Stufe 1** (1) : D4.antraege.tauschEntscheiden
+- **Den Zeitraum speichert nur der Bildschirm der Rentabilität: er verteilt den Erlös der Rechnung auf die Baustellen: höchstens Stufe 1** (1) : D4.statistik.leistungszeitraum
 - **Der Stand folgt schon der Quelle (ein angenommener LN kommt „bearbeitet“): höchstens Stufe 1 ; Die Liste aller Dateien wird hier nicht gelesen: höchstens Stufe 1** (1) : D4.dateien.datencenterStatus
 - **Der Stand folgt schon der Quelle (startStatus): höchstens Stufe 1 ; Ob eine Quelle wieder offen ist, wird nicht festgehalten: höchstens Stufe 1** (1) : D4.datencenter.dokumentBearbeitung
 - **Der Vorschlag entsteht in der Ansicht (FgVorschlaege): der Zwilling legt ihn vor: höchstens Stufe 2** (1) : D1.befehle.fahrgemeinschaft
@@ -395,152 +398,100 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.einstellungSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohn.monatAbschluss
 
-## Noch ohne Eintrag im Register der Türen (147)
+## Der Zwilling könnte es, es fehlt noch etwas (17)
 
-- D2.dokumentation.schwellen : Schwellen der Dokumentation festlegen
-- D2.ln.korrekturGrundListe : Korrektur-Gründe als Auswahlliste einstellen
-- D2.notation.barem : Bewertungsschema einstellen
-- D2.notation.durchfuehrungMalus : Nicht durchgeführte Schicht senkt die Note (Kaskade)
-- D2.notation.objektivePunkte : Objektive Notenpunkte von Hand buchen und zurücknehmen
-- D2.notation.puenktlichkeitVorschlag : Check-in erzeugt Pünktlichkeits-Notenvorschlag
-- D2.notation.stellungnahmeBeantworten : Mitarbeiter beantwortet die Stellungnahme
-- D2.tagesbericht.ablaufEinrichten : Ablauf anlegen und starten
-- D2.tagesbericht.ablaufSchritt : Ablauf-Schritt erledigen und weitergeben
-- D2.tagesbericht.auftragAbteilung : Abteilung eines Auftrags festlegen
-- D2.tagesbericht.auftragAnnehmen : Auftrag quittieren oder in die eigenen Aufgaben übernehmen
-- D2.tagesbericht.auftragGeben : Auftrag an eine Person senden
-- D2.tagesbericht.datenschutzSelbst : Eigene Einträge schwärzen (Verlauf, Stufen)
-- D2.tagesbericht.dialogAntworten : Auf eine Rückmeldung antworten oder Stellung nehmen
-- D2.tagesbericht.dialogGF : Rückmeldung der Geschäftsführung und Punkte schließen
-- D2.tagesbericht.erinnerungNachziehen : Fehlenden Tagesbericht von Hand anmahnen (QM)
-- D2.tagesbericht.fristenPflegen : Fristen pflegen (auch aus Lernen-Vorschlägen)
-- D2.tagesbericht.fristErledigen : Frist erledigen
-- D2.tagesbericht.hinweisBestaetigen : Hinweis bestätigen
-- D2.tagesbericht.hinweisPflegen : Hinweis-Angaben ändern (Leitung)
-- D2.tagesbericht.netzLernen : Das Netz lernt: Vorschläge aus der Messung als Entwurf öffnen
-- D2.tagesbericht.netzPauseFragt : Automatik pausieren und fortsetzen (Netz fragt vorher)
-- D2.tagesbericht.netzSchrittErledigen : Netz-Schritt als erledigt melden
-- D2.tagesbericht.netzSteuern : Netz steuern: Steuerung, Reglage, Schritte, Schutz, Signale einstellen
-- D2.tagesbericht.netzStufenEinstellen : Stufen des Netzes einstellen: Schritt steuern, Alles auf Stufe 3 außer Lohn und Geld
-- D2.tagesbericht.netzVorschlagEntscheiden : Netz-Vorschlag annehmen oder verwerfen
-- D2.tagesbericht.signalWegEinstellen : Signalweg einstellen: Kanal, Schwellen in Tagen, Wartezeit
-- D2.tagesbericht.stammPflegen : Funktionen, Aufgaben, Zuordnungen und Signale pflegen
-- D2.tagesbericht.tagesberichtSchreiben : Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF)
-- D2.tagesbericht.uebergabe : Übergabe-Notiz schreiben, quittieren, Rückgabe schreiben
-- D2.tagesbericht.uebergabeAbwesenheit : Übergabe bei Abwesenheit: Notiz schreiben
-- D2.tagesbericht.uebergabeUebernehmen : Vertretung: Übergabe lesen, bestätigen, Rückgabe schreiben
-- D2.tagesbericht.verteilungAlt : Verteilung übernehmen (alte Karte, ohne Aufrufer)
-- D2.tagesbericht.vertretungAbsagen : Vertretung absagen
-- D2.tagesbericht.vertretungRangPflegen : Rang der Vertretung / geteilte Funktion setzen
-- D2.tagesbericht.vertretungRegeln : Abwesenheit eintragen und Vertretung sicherstellen (Leitung)
-- D2.tagesbericht.weitergabe : Aufgabe für einen Tag weitergeben, entscheiden oder zurückziehen
-- D2.tagesbericht.zieleFuehren : Funktionsziele anlegen, fortschreiben und abschließen
-- D2.tagesbericht.zielgespraech : Zielgespräch planen, Termin vorschlagen, Protokoll abschließen
-- D2.tagesbericht.zielgespraechPerson : Zielgespräch: vorbereiten, freigeben, Protokoll bestätigen
-- D2.tagesbericht.zielStandMelden : Zielstand melden
-- D4.antraege.vorschussStellen : Vorschuss beantragen
-- D4.dateien.baustelleArchiv : Dokumente einer gelöschten Baustelle archivieren
-- D4.rueckgaengig.schichtAvis : Schicht-Löschung zurücknehmen: Hinweise nachziehen
-- D4.todo.fristErinnerung : Fristerinnerung an den Träger
-- D4.zeitbefund.blick : Abweichende Abrechnung als gesehen markieren
-- D4.zeitbefund.nachtrag : Nachtrag nach Monatsabschluss
-- D4.zeitMeldung.reklamieren : Stunden reklamieren
-- D5.antraege.tauschPruefen : Tausch- und Vorschussantrag vor der Entscheidung prüfen
-- D5.autopilotPlanung.tauschImPlanEintragen : Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein
-- D5.band.bandHandeln : Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)
-- D5.bestaetigung.erinnerungUndRisiko : Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt
-- D5.bilanz.nachtragNoetig : Projekt verbraucht Stunden schneller als der Auftrag erlaubt -> 'Nachtrag noetig' anzeigen
-- D5.chat.problemGemeldet : Mitarbeiter meldet Problem im Chat -> Fall problem_gemeldet an seiner Schicht
-- D5.datencenter.anfrageErledigen : Eingegangenes Dokument schließt die offene Dokument-Anfrage
-- D5.diagnose.clientFehlerMelden : Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden
-- D5.diagnose.meldungenOhneEmpfaengerZurueckziehen : Selbstpruefung findet Glocken ohne Empfaenger; Administrator zieht sie nach Rueckfrage zurueck
-- D5.diagnose.vorhersageFesthalten : Wochenvorhersage festhalten und später gegen Ist legen
-- D5.durchfuehrung.gesammeltFeststellen : Plan gegen Ist: übereinstimmende Schichten gesammelt feststellen
-- D5.erfahrung.lehreFesthalten : Lehre festhalten, schliessen, wieder oeffnen
-- D5.fahrgemeinschaft.neuZusammensetzen : Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen
-- D5.fuhrpark.fahrzeugVorschlagUebernehmen : Schaden/TÜV/Führerschein vor der Fahrt: freies Fahrzeug vorschlagen und zuordnen
-- D5.geld.lexofficeFreigabe : Gepruefte Tankbelege zur Lexoffice-Freigabe vorschlagen
-- D5.geld.tankbelegZuordnungArchiv : Tankbeleg-Zuordnung und Wochenarchiv automatisch (Client fuehrt aus, Server reserviert)
-- D5.ketten.auditProbe : Audit-Probe vorbereiten (vier Aufgaben)
-- D5.ketten.aufnahme : Aufnahme einer neuen Person (fuenf Aufgaben)
-- D5.ketten.baustellenende : Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)
-- D5.ketten.erneuerungFuehrerschein : Fuehrerschein erneuern
-- D5.ketten.erneuerungMaterial : Materialrueckgabe ueberfaellig
-- D5.ketten.erneuerungNachweis : Nachweis erneuern
-- D5.ketten.erneuerungTuev : TUEV erneuern
-- D5.ketten.ersatzAbgelehnt : Ersatz hat abgelehnt - naechster Ersatz
-- D5.ketten.ersatzSchichten : Ersatz fuer betroffene Schichten
-- D5.ketten.ersatzVorbereiten : Ersatz vorbereiten (Abwesenheit, sechs Schritte)
-- D5.ketten.neuerAuftrag : Neue Baustelle aus Auftrag (sechs Aufgaben)
-- D5.koordination.anfrageAlsAufgabe : Offene Mitarbeiter-Anfrage wird Aufgabe an ihrer Schicht
-- D5.leitstand.ausnahmeOption : Ausnahme nach Stunden: Optionen vorschlagen, Wahl der Leitung als Autonomie-Verlauf melden
-- D5.leitstand.engpassRegelschleife : Regelkreis schliesst die Luecke: Engpass-Glied unter Soll -> Hebel vorschlagen -> nachmessen -> naechster Hebel
-- D5.leitstand.vorwarnungMelden : Vorwarnung vor einer Fristabweichung (heute/morgen)
-- D5.leitstand.wocheSichernUndLernen : Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor
-- D5.ln.ruecklaufSignal : Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung
-- D5.messung.stundenAbgleich : Plan oder Faktenliste aendert sich -> Stunden je Fakt automatisch an den Server melden
-- D5.notation.faktVorschlag : Erfasster Fakt (abgelaufener Nachweis, fehlender Tankbeleg) -> Notenpunkt vorschlagen -> in Notation entscheiden
-- D5.notify.glockeZustellen : Glocke an Empfänger routen, speichern und als Push zustellen
-- D5.psa.ausgabeUnterschrift : PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro
-- D5.q1.kontoFehlt : Eingeplante Person ohne App-Konto -> Fall konto_fehlt fuer den Administrator
-- D5.q2.abwesenheitErsatz : Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen
-- D5.q2.aushangRisiko : Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen
-- D5.regler.stufe5Schwellen : Stufe 5: Zwilling passt eigene Schwellen innerhalb der Grenzen an
-- D5.regler.szenarioUebernehmen : Szenario durchspielen, als Entwurf speichern, nach Ja der Leitung übernehmen
-- D5.system.sicherungTaeglich : Taegliche schlanke Sicherung mit Rotation
-- D5.tagesbericht.naturAlleBestaetigen : Gebündelte Netz-Entscheidungen 'Alle bestätigen' (Entscheidungen & Abläufe)
-- D5.tagesbericht.vorbelegen : Tagesbericht mit dem Gemessenen des Tages vorbelegen
-- D5.terrain.anforderungSchliessen : Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)
-- D5.verhalten.abwesenheitErsatz : Abwesenheit macht Schichten frei: Ersatz vorschlagen mit Wirkung
-- D5.verhalten.arbeitsunfallAnGf : Arbeitsunfall gemeldet: Geschäftsführung sieht Tag und Baustelle
-- D5.verlauf.archivKopieTaeglich : Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand
-- D5.verlauf.rueckweg : Löschung oder Entscheidung im Verlauf rückgängig machen
-- D5.verwaltung.anforderungErfuellt : Dokument gespeichert -> offene Anforderung (Glocke) automatisch schliessen und im Verlauf verknuepfen
-- D5.vorausblick.nachweisVorEinsatz : Nachweis laeuft vor geplantem Einsatz ab -> Vorausblick und Band-Prognose
-- D5.zustand.aufnahme : Mitarbeiter-Akte angelegt → Ereignis aufnahme
-- D5.zustand.ausfallSchichtOffen : Genehmigte Abwesenheit trifft bestätigte Schicht → Ausfall-Fakt an die Einsatzleitung
-- D5.zustand.baustellenende : Baustelle archiviert → Ereignis baustellenende
-- D5.zustand.lnAbgelehnt : LN abgelehnt → Ereignis ln_abgelehnt
-- D5.zustand.lnPlanUpload : LN aus dem Mitarbeiter-Plan hochgeladen → Glocke ln_eingereicht und Anforderung schliessen
-- D5.zustand.nachweisAblauf : Nachweis läuft ab → Ereignis nachweis_ablauf
-- D5.zustand.neuerAuftrag : Projekt angelegt → Ereignis neuer_auftrag
-- D5.zustand.sinneFaktenMelden : Sinne und Kompass melden gemessene Fakten in die gemeinsame Warteschlange
-- D5.zwilling.machbarkeitPruefen : Machbarkeit eines Auftrags pruefen (Simulation)
-- D5.zwillingMa.kettenbruchErkennen : Kettenbrüche eines Mitarbeiters erkennen (Konto, Homonym, Schritt ohne Empfänger, Monat zu, LN ohne Dokument, >14 Tage)
-- D5.zwillingRegler.ablaufKontrolle : Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung
-- D5.zwillingRegler.ausfallVertretungRegeln : Was wäre wenn „Funktion fällt aus“: Entscheidung festhalten und zum Reiter Vertretung
-- D5.zwillingRegler.ereignisStartAnzeige : Vom Ereignis gestartet: Ereignis legt Ablauf-Vorschlag an, Netz startet je nach Stufe oder wartet auf Ja
-- D5.zwillingRegler.fgSzenarioUebernehmen : Fahrgemeinschaft-Szenario A–D als Vorschläge übernehmen
-- D5.zwillingRegler.katalogVerteilungSofort : Katalogzeile oder Vertretung geändert — alle Arbeitsplätze verteilen sofort neu
-- D5.zwillingRegler.monatsSollLernen : Monatsschleife: Prognose gegen Ist, korrigierte Schwelle, Vorschlag neues Gesamt-Soll
-- D5.zwillingRegler.planGesendetNachziehen : Plan gesendet: Module neu lesen, Mitgezogen-Karte und LV-Glocke an den Projektmanager
-- D5.zwillingRegler.prognoseFotoMerken : Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen
-- D5.zwillingRegler.schwellenLernen : Schwellen lernen: Frist- und Soll-Vorschläge aus dem gemessenen Verlauf
-- D5.zwillingRegler.stoerungMelden : Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande
-- D5.zwillingRegler.szenarioImPlanUebernehmen : Szenario Personal-/Baustellen-Ausfall durchspielen, als Entwurf speichern, nach Rückfrage im Wochenplan anwenden
-- D5.zwillingRegler.vertretungVorschlag : Profil ohne Vertretung — der Zwilling schlägt die Vertretung vor
-- projekte.ablauf.akteAnlegen : Akte für die Baustelle anlegen (AKTE-Nummer)
-- projekte.ablauf.akteWaehlen : Akte wählen, wenn mehrere Akten berührt sind
-- projekte.ablauf.checkliste : Baustellen-Checkliste abzeichnen
-- projekte.ablauf.kontrolleErfassen : Kontrolle erfassen: Mängel → Nichtkonformitäten, Audit-Probe
-- projekte.ablauf.kontrolleVorbereiten : Kontrollbogen vorbereiten und dem Plan nachführen
-- projekte.ablauf.lnVersand : LN per E-Mail an den Auftraggeber senden und Rücklauf zuordnen
-- projekte.ablauf.lnVersandEinrichten : LN-Versand einrichten (Absender, Empfänger, Nachricht, Zeitplan)
-- projekte.ablauf.lvLoseFuehren : LV und Lose führen: Import, LN/Abrufe, Tracker-Parameter, Budget-Alarm
-- projekte.ablauf.lvVerbrauchAlarm : LV-Verbrauch überwachen: Glocke bei Rest ≤ Schwelle (geleistet + LN + offene RE)
-- projekte.ablauf.machbarkeitAnnehmen : Auftrag unter Bedingungen annehmen (Variante wählen)
-- projekte.ablauf.mehrleistungBestaetigen : Mehrleistung auf dem Nachtrag bestätigen
-- projekte.ablauf.mehrleistungMelden : Mehrleistung auf der Baustelle melden
-- projekte.ablauf.mehrleistungTerrain : Mehrleistung auf der Baustelle melden und bestätigen
-- projekte.ablauf.nachtragAbrechnen : Genehmigten Nachtrag abrechnen und Zahlung erfassen
-- projekte.ablauf.nachtragEntscheiden : Kundenentscheid zum Nachtrag eintragen (genehmigt / abgelehnt)
-- projekte.ablauf.nachtragEntscheidungGF : Geschäftsführung entscheidet den Nachtrag (genehmigt / abgelehnt)
-- projekte.ablauf.nachtragNachweisTerrain : LN / Nachweis zum Nachtrag beifügen (LN-Management)
-- projekte.ablauf.projektAbschluss : Projekt archivieren oder löschen
-- projekte.ablauf.projektAnlegenMachbarkeit : Projekt anlegen, Preise setzen, Machbarkeit als Variante festhalten
-- projekte.ablauf.projektAufsetzen : Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit
-- projekte.ablauf.projektDoku : Projekt-Dokumentation erzeugen
-- projekte.ablauf.projektDokuUnterschrift : Projekt-Dokumentation unterschreiben (Baustellenkoordination)
-- projekte.ablauf.projektLoeschen : Projekt löschen (Papierkorb, Nachträge archivieren)
-- projekte.ablauf.projektModusSetzen : Leitung: Nachtrag-Modell und LN-Modus des Projekts einstellen
-- projekte.ablauf.qmFreigabe : QM-Freigabe der Kontrollbogen-Vorlage erteilen / zurückziehen
+- **Eine überfällige Frist erinnert niemanden : dafür gibt es noch keine Tür** (1) : D2.tagesbericht.fristErledigen (Frist erledigen)
+- **Der Zeitpunkt wird gerechnet, eine eigene Tür zum Erinnern an diesem Zeitpunkt fehlt** (1) : D5.bestaetigung.erinnerungUndRisiko (Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt)
+- **Nur bei offenem Bildschirm : es fehlt der Takt am Server** (2) : D5.diagnose.vorhersageFesthalten (Wochenvorhersage festhalten und später gegen Ist legen), D5.zwillingRegler.prognoseFotoMerken (Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen)
+- **Der Fund ist da, die Tür « neu zusammensetzen » allein fehlt ; der Knopf steht im Zwilling** (1) : D5.fahrgemeinschaft.neuZusammensetzen (Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen)
+- **Der Fund und der Vorschlag sind da, die Tür allein fehlt ; der Knopf steht im Zwilling** (1) : D5.fuhrpark.fahrzeugVorschlagUebernehmen (Schaden/TÜV/Führerschein vor der Fahrt: freies Fahrzeug vorschlagen und zuordnen)
+- **Der Vorschlag erscheint, der Start der Kette allein fehlt** (3) : D5.ketten.erneuerungFuehrerschein (Fuehrerschein erneuern), D5.ketten.erneuerungMaterial (Materialrueckgabe ueberfaellig), D5.ketten.erneuerungTuev (TUEV erneuern)
+- **Der Vorschlag erscheint, der Start der Kette allein fehlt ; das Dokument wird schon allein angefordert** (1) : D5.ketten.erneuerungNachweis (Nachweis erneuern)
+- **Nach einer Absage startet die nächste Person noch nicht allein** (1) : D5.ketten.ersatzAbgelehnt (Ersatz hat abgelehnt - naechster Ersatz)
+- **Nur bei offenem Leitstand : es fehlt der Takt am Server** (2) : D5.leitstand.vorwarnungMelden (Vorwarnung vor einer Fristabweichung (heute/morgen)), D5.leitstand.wocheSichernUndLernen (Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor)
+- **Das Risiko wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.q2.aushangRisiko (Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen)
+- **Der Verzug wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.zwillingRegler.ablaufKontrolle (Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung)
+- **Der fehlende Nachweis zum Nachtrag wird noch nicht allein angefordert** (1) : projekte.ablauf.nachtragNachweisTerrain (LN / Nachweis zum Nachtrag beifügen (LN-Management))
+- **Am Ende der Woche könnte die Dokumentation allein entstehen : es fehlen Takt und Tür** (1) : projekte.ablauf.projektDoku (Projekt-Dokumentation erzeugen)
+
+## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (38)
+
+- **Der Server erinnert schon täglich ; der Knopf ist nur zusätzlich** (1) : D2.tagesbericht.erinnerungNachziehen
+- **Folgt der Löschung der Baustelle** (1) : D4.dateien.baustelleArchiv
+- **Der Server und die offene App erinnern den Träger** (1) : D4.todo.fristErinnerung
+- **Wird beim Öffnen des Antrags gerechnet** (1) : D5.antraege.tauschPruefen
+- **Nach der Genehmigung, wenn die Stufe der Planung es sagt** (1) : D5.autopilotPlanung.tauschImPlanEintragen
+- **Die offene App handelt nach der Stufe des Reglers** (1) : D5.band.bandHandeln
+- **Aus der Nachricht wird von selbst ein Fall** (1) : D5.chat.problemGemeldet
+- **Ein neues Dokument schließt die Anfrage** (1) : D5.datencenter.anfrageErledigen
+- **Jeder Fehler geht von selbst ans Journal** (1) : D5.diagnose.clientFehlerMelden
+- **Folgt dem Geld-Autopiloten, der aus bleibt** (1) : D5.geld.tankbelegZuordnungArchiv
+- **Den Ersatz plant der Zwilling über die Ersatzkette, wenn seine Stufe es sagt** (2) : D5.ketten.ersatzSchichten, D5.ketten.ersatzVorbereiten
+- **Die Glocke kommt vom Server ; bestätigen muss ein Mensch** (1) : D5.ln.ruecklaufSignal
+- **Die offene App misst von selbst** (1) : D5.messung.stundenAbgleich
+- **Jede Glocke wird vom Server zugestellt** (1) : D5.notify.glockeZustellen
+- **Der Server erinnert nach sieben Tagen** (1) : D5.psa.ausgabeUnterschrift
+- **Die Rangliste wird von selbst gerechnet** (1) : D5.q2.abwesenheitErsatz
+- **Innerhalb der Grenzen, die die Leitung gesetzt hat** (1) : D5.regler.stufe5Schwellen
+- **Jede Nacht am Server** (2) : D5.system.sicherungTaeglich, D5.verlauf.archivKopieTaeglich
+- **Der Vorschlag steht schon da ; abgeben tut die Person** (1) : D5.tagesbericht.vorbelegen
+- **Der Server kündigt an, wartet 24 Stunden und zieht zurück** (1) : D5.terrain.anforderungSchliessen
+- **Der Vorschlag entsteht von selbst** (1) : D5.verhalten.abwesenheitErsatz
+- **Erscheint von selbst bei der Geschäftsführung** (1) : D5.verhalten.arbeitsunfallAnGf
+- **Ein gespeichertes Dokument schließt die Anforderung** (1) : D5.verwaltung.anforderungErfuellt
+- **Erscheint von selbst ; das Dokument wird schon allein angefordert** (1) : D5.vorausblick.nachweisVorEinsatz
+- **Das Ereignis entsteht von selbst** (5) : D5.zustand.aufnahme, D5.zustand.baustellenende, D5.zustand.lnAbgelehnt, D5.zustand.nachweisAblauf, D5.zustand.neuerAuftrag
+- **Der Fund entsteht von selbst** (1) : D5.zustand.ausfallSchichtOffen
+- **Der hochgeladene Nachweis schließt die Anforderung** (1) : D5.zustand.lnPlanUpload
+- **Die offene App meldet von selbst** (1) : D5.zustand.sinneFaktenMelden
+- **Wird von selbst gezeigt** (1) : D5.zwillingMa.kettenbruchErkennen
+- **Das Netz startet je nach Stufe oder wartet auf das Ja** (1) : D5.zwillingRegler.ereignisStartAnzeige
+- **Alle Arbeitsplätze lesen von selbst neu** (1) : D5.zwillingRegler.katalogVerteilungSofort
+- **Folgt dem Senden des Plans** (1) : D5.zwillingRegler.planGesendetNachziehen
+
+## Nur ein Mensch kann es, ohne Tür im Register (92)
+
+- **Beginnt mit der Eingabe eines Menschen : es gibt nichts zu finden** (46) : D2.dokumentation.schwellen, D2.ln.korrekturGrundListe, D2.notation.barem, D2.notation.durchfuehrungMalus, D2.notation.objektivePunkte, D2.notation.puenktlichkeitVorschlag, D2.tagesbericht.ablaufEinrichten, D2.tagesbericht.auftragAbteilung, D2.tagesbericht.auftragGeben, D2.tagesbericht.datenschutzSelbst, D2.tagesbericht.fristenPflegen, D2.tagesbericht.hinweisBestaetigen, D2.tagesbericht.hinweisPflegen, D2.tagesbericht.netzLernen, D2.tagesbericht.netzPauseFragt, D2.tagesbericht.netzSteuern, D2.tagesbericht.netzStufenEinstellen, D2.tagesbericht.netzVorschlagEntscheiden, D2.tagesbericht.signalWegEinstellen, D2.tagesbericht.stammPflegen, D2.tagesbericht.uebergabeAbwesenheit, D2.tagesbericht.verteilungAlt, D2.tagesbericht.vertretungRangPflegen, D2.tagesbericht.weitergabe, D2.tagesbericht.zielStandMelden, D4.antraege.vorschussStellen, D4.rueckgaengig.schichtAvis, D4.zeitbefund.nachtrag, D4.zeitMeldung.reklamieren, projekte.ablauf.akteAnlegen, projekte.ablauf.checkliste, projekte.ablauf.kontrolleVorbereiten, projekte.ablauf.lnVersandEinrichten, projekte.ablauf.lvLoseFuehren, projekte.ablauf.lvVerbrauchAlarm, projekte.ablauf.machbarkeitAnnehmen, projekte.ablauf.mehrleistungBestaetigen, projekte.ablauf.mehrleistungMelden, projekte.ablauf.mehrleistungTerrain, projekte.ablauf.nachtragEntscheiden, projekte.ablauf.projektAnlegenMachbarkeit, projekte.ablauf.projektAufsetzen, projekte.ablauf.projektDokuUnterschrift, projekte.ablauf.projektLoeschen, projekte.ablauf.projektModusSetzen, projekte.ablauf.qmFreigabe
+- **Seine Stellungnahme schreibt der Mitarbeiter** (1) : D2.notation.stellungnahmeBeantworten
+- **Ob ein Schritt getan ist, sagt, wer ihn getan hat** (2) : D2.tagesbericht.ablaufSchritt, D2.tagesbericht.netzSchrittErledigen
+- **Quittieren heißt : die Person hat es gelesen** (1) : D2.tagesbericht.auftragAnnehmen
+- **Eine Antwort schreibt die Person** (1) : D2.tagesbericht.dialogAntworten
+- **Die Rückmeldung schreibt die Geschäftsführung** (1) : D2.tagesbericht.dialogGF
+- **Den Tagesbericht schreibt die Person ; er wird schon vorbelegt** (1) : D2.tagesbericht.tagesberichtSchreiben
+- **Die Übergabe schreibt, wer die Funktion hat ; die Glocken gehen schon von selbst** (1) : D2.tagesbericht.uebergabe
+- **Die Vertretung bestätigt, dass sie gelesen hat** (1) : D2.tagesbericht.uebergabeUebernehmen
+- **Absagen kann nur die Vertretung selbst** (1) : D2.tagesbericht.vertretungAbsagen
+- **Wer vertritt, entscheidet die Leitung** (3) : D2.tagesbericht.vertretungRegeln, D5.zwillingRegler.ausfallVertretungRegeln, D5.zwillingRegler.vertretungVorschlag
+- **Ziele setzt die Leitung** (1) : D2.tagesbericht.zieleFuehren
+- **Ein Gespräch führen zwei Menschen** (2) : D2.tagesbericht.zielgespraech, D2.tagesbericht.zielgespraechPerson
+- **« Gesehen » heißt : die Person hat es gesehen** (1) : D4.zeitbefund.blick
+- **Einen Nachtrag mit Betrag schreibt ein Mensch ; der Hinweis erscheint von selbst** (1) : D5.bilanz.nachtragNoetig
+- **Glocken zieht der Administrator nach Rückfrage zurück** (1) : D5.diagnose.meldungenOhneEmpfaengerZurueckziehen
+- **Dass gearbeitet wurde, stellt ein Mensch fest (davon hängt der Lohn ab)** (1) : D5.durchfuehrung.gesammeltFeststellen
+- **Eine Lehre schreibt, wer sie erlebt hat** (1) : D5.erfahrung.lehreFesthalten
+- **Lexoffice geht nie allein : ein Mensch gibt frei** (1) : D5.geld.lexofficeFreigabe
+- **Eine Probe beginnt ein Mensch** (1) : D5.ketten.auditProbe
+- **Eine neue Person nimmt ein Mensch auf** (1) : D5.ketten.aufnahme
+- **Das Ende einer Baustelle sagt ein Mensch** (1) : D5.ketten.baustellenende
+- **Ob ein Auftrag angenommen wird, entscheidet ein Mensch** (1) : D5.ketten.neuerAuftrag
+- **Ob eine Anfrage eine Aufgabe wird, wählt, wer sie liest** (1) : D5.koordination.anfrageAlsAufgabe
+- **Die Wahl der Leitung** (1) : D5.leitstand.ausnahmeOption
+- **Welcher Hebel gezogen wird, wählt die Leitung ; gemessen wird von selbst** (1) : D5.leitstand.engpassRegelschleife
+- **Eine Note schlägt ein Mensch vor** (1) : D5.notation.faktVorschlag
+- **Ein Konto legt der Administrator an ; der Fall entsteht von selbst** (1) : D5.q1.kontoFehlt
+- **Ein Szenario übernimmt die Leitung** (3) : D5.regler.szenarioUebernehmen, D5.zwillingRegler.fgSzenarioUebernehmen, D5.zwillingRegler.szenarioImPlanUebernehmen
+- **Das Ja der Leitung** (1) : D5.tagesbericht.naturAlleBestaetigen
+- **Zurücknehmen will ein Mensch** (1) : D5.verlauf.rueckweg
+- **Welcher Auftrag geprüft wird, wählt ein Mensch** (1) : D5.zwilling.machbarkeitPruefen
+- **Ein neues Soll setzt die Leitung** (1) : D5.zwillingRegler.monatsSollLernen
+- **Eine neue Schwelle setzt die Leitung** (1) : D5.zwillingRegler.schwellenLernen
+- **Eine Störung meldet, wer sie sieht** (1) : D5.zwillingRegler.stoerungMelden
+- **Bei mehreren Akten wählt ein Mensch** (1) : projekte.ablauf.akteWaehlen
+- **Was auf der Baustelle zu sehen ist, trägt ein, wer dort war** (1) : projekte.ablauf.kontrolleErfassen
+- **Geht an den Auftraggeber : nie allein** (1) : projekte.ablauf.lnVersand
+- **Nachtrag und Geld : nur von Hand** (1) : projekte.ablauf.nachtragAbrechnen
+- **Den Nachtrag entscheidet die Geschäftsführung** (1) : projekte.ablauf.nachtragEntscheidungGF
+- **Das Ende eines Projekts sagt ein Mensch** (1) : projekte.ablauf.projektAbschluss
+
+## Noch nicht angesehen (0)
+

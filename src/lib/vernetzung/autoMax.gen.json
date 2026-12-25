@@ -2019,7 +2019,7 @@
   },
   "D4.statistik.leistungszeitraum": {
    "domaene": "geld",
-   "deckel": 4,
+   "deckel": 1,
    "gesten": 3,
    "paie": false
   },
