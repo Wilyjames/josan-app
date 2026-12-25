@@ -474,6 +474,10 @@ function sdInSicht(sd, gruppen, datum) {
 let ANGEWANDT = null;
 /** La liste vivante posée au moteur : `null` (rien lu), `[]` ou les versions. */
 export const konditionenAngewandt = () => ANGEWANDT;
+/** 25.12.2026 — wer rechnet, hört, wenn sich die Liste auf DIESEM Gerät ändert : bis dahin rechnete nach einem neuen Stundensatz nur ein anderes Gerät neu, hier blieben Statistik und Lohn bis zum Neuladen auf dem alten Stand. */
+const HOERER = new Set();
+export const aufKonditionen = (fn) => { HOERER.add(fn); return () => HOERER.delete(fn); };
+const melden = () => { for (const fn of [...HOERER]) try { fn(); } catch { /* ein Hörer hält den Lohn nicht auf */ } };
 
 /** POSE LA LISTE AU MOTEUR DE LA PAIE et rend son befund.
  *  Sans version vivante, aucune fonction n'est posée : le moteur lit alors
@@ -484,6 +488,7 @@ export const konditionenAngewandt = () => ANGEWANDT;
 export function konditionenAnwenden(liste) {
   const b = konditionenBefund(liste);
   const lebend = b.liste == null ? null : b.liste.filter((k) => !k.zurueckgenommen);
+  if (HOERER.size && JSON.stringify(lebend || []) !== JSON.stringify(ANGEWANDT || [])) queueMicrotask(melden);
   ANGEWANDT = lebend;
   if (!lebend || !lebend.length) { setLohnSdAm(null); return b; }
   const speicher = new WeakMap();

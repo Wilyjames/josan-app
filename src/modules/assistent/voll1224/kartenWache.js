@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js";
+import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -53,8 +53,10 @@ const gleicherWochentag = (t, b, k) => /^ma_/u.test(txt(b.buero && b.buero.id)) 
  *  @param saetze  was die Person gesagt hat (der Satz, und davor ihre eigenen Worte, wenn Wily ihn umgeschrieben hat)
  *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
  */
-export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
-  if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm || /^(?:oeffnen|zeigen)|:vorbereitet$/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).map((x) => selbstKorrektur(x, welt) || x).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
+export function kartenLuecke(saetze, b, o = {}) { if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm) return null; saetze = (saetze || []).map((x) => (x ? txt(x).replace(TACH, "$1tag") : x)); const roh = saetze.filter(Boolean).at(-1); saetze = saetze.map((x) => (x ? selbstKorrektur(x, o.welt || null) || x : x)); const neu = () => deckung(saetze, b, { ...o, roh, leute: leuteDort(o.welt), genannte }); const url = /^urlaub-beantragen/u.test(txt(b.auftrag.id)); if (url && !besser(saetze.filter(Boolean).at(-1), o.welt, o.jetzt).some((x) => /vom \d/u.test(x.frage))) return neu(); return (url && neu()) || alteLuecke(saetze, b, o) || neu(); }   // Z0 25.12 : dazu alles andere, was der Satz nennt (kartenDeckung1225.js)
+const leuteDort = (welt) => (welt && welt.ma && Array.isArray(welt.ma.stamm) ? welt.ma.stamm : maVon(welt));
+function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
+  if (/^(?:oeffnen|zeigen)|:vorbereitet$/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
  
   if (/\b(?:dem|der)\s+fahrer(?:in)?\b/iu.test(s) && !/\bder\s+fahrer\s+(?:und|oder)/iu.test(s) && (b.auftrag.schritte || []).filter((x) => x && x.args && /^ma:/u.test(txt(x.args.an))).length > 1) return { art: "empfaenger", text: "Du meinst eine Person, ich habe mehrere gefunden." };
   if (NACHRICHT(b)) {
@@ -66,7 +68,7 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
   for (const n of genannte(s, maVon(welt))) if (!n.some((x) => kk.includes(klein(x)) || kk.includes(klein(x).split(/\s+/)[0]))) return { art: "person", text: `Was mit ${n[0].split(/\s+/).length && n.length === 1 ? n[0] : n[0].split(/\s+/)[0]} passieren soll, habe ich nicht verstanden.` };
   if (/^Wache/u.test(txt(b.titel)) && !/\b(?:wenn|sobald|falls|solange|wache|achte|pass\S*\s+auf|when|if)\b/iu.test(s)) return { art: "verb", text: "Ich hätte mir nur etwas vorgemerkt, gemeldet wäre damit nichts." };
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
-  const T = tmIn(k), D = tage(s, jetzt), heute = berlinTag(jetzt);
+  const T = tmIn(`${k} ${k.split(/ · |: /u).map(datumZahlen).join(" · ")}`), D = tage(s, jetzt), heute = berlinTag(jetzt);
   for (const t of D) {
     const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w))) && !(t.iso && gleicherWochentag(t, b, k))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
@@ -81,6 +83,6 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
 }
 /** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */
 export function gewacht(saetze, b, o = {}) {
-  let l; try { l = kartenLuecke(saetze, b, o); } catch { l = null; } if (!l) return b;
-  return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, "Sag es mir bitte noch einmal: wer, was und wann."] }) };
+  let l = null; try { l = kartenLuecke(saetze, b, o); } catch { l = null; } if (!l) return b; let W = []; try { const S = (saetze || []).filter(Boolean); W = l.wege || wege(S.at(-1), { ...o, dazu: besser(S.at(-1), o.welt, o.jetzt, o.kontext && o.kontext.drole) }); } catch { W = []; }
+  return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, W.length ? "Was soll ich tun?" : "Sag es mir bitte noch einmal: wer, was und wann."], chips: W }) };
 }

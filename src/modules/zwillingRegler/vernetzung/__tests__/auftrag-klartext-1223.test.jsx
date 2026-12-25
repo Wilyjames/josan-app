@@ -53,6 +53,17 @@ describe("JUMEAU-2 24.12 : un ordre qui ne porte qu'un id dit sur quoi porte le 
     const a = { geste: "pl.koordination.aufgabePflegen.aufgabeLoeschen", entwurf: { id: "weg-9" }, ergebnis: { wieder: JSON.stringify({ weg: { id: "weg-9", titel: "Alte Liste" } }) } }, k = await klartextLaden([a], P());
     expect(getanKlartext(a, k)).toBe("Alte Liste"); expect(getanKlartext({ ...a, ergebnis: { wieder: "0b7c" } }, k)).toBe(""); expect(getanKlartext({ ...a, entwurf: { id: "t1" } }, k)).toBe("Aufgabe: Unterlagen prüfen");
   });
+  it("Material, Fahrzeug, Unterkunft : l'ordre dit quel Eintrag, sans montant ni id (JUMEAU-3, 25.12.)", async () => {
+    const p = { ...P(), material: async () => ({ inventar: [{ id: "a1", name: "Bake" }], verbrauch: [{ id: "v1", artikelId: "a1", name: "Bake", menge: 2, einheit: "Stk", ts: "2026-12-24T08:00:00Z", schicht: { baustelle: "Testdorf" } }], verlusteNachtraeglich: [{ id: "w1", artikelId: "a1", menge: 3, baustelle: "Testdorf", ts: "2026-12-23T08:00:00Z" }] }),
+      fuhrpark: async () => ({ fahrzeuge: [{ id: "f1", kennzeichen: "BA-NC 1" }], fahrzeugAnfragen: [{ id: "q1", maName: "Mira Muster", grund: "Bus" }], protokolle: [{ id: "p1", art: "uebernahme", fahrzeugId: "f1", ts: "2026-12-24T08:00:00Z" }], kfzKosten: [{ id: "k1", art: "kfz_steuer", fahrzeugId: "f1", betrag: 99 }] }),
+      unterkunft: async () => ({ haus: { unterkuenfte: [{ id: "u1", name: "Pension Probe" }] }, probleme: { probleme: [{ id: "x1", unterkunftId: "u1", text: "Heizung kalt" }] }, zuordnungen: null }) };
+    expect(await sag("rs.material.ablauf.verbrauch.verbrauchZuruecknehmen", { id: "v1", rolle: "material" }, p)).toBe("Verbrauch: 2 × Bake, Testdorf, 24.12.2026");
+    expect(await sag("rs.material.ablauf.verlust.verlustNachtraeglichStornieren", { id: "w1" }, p)).toBe("Verlust: 3 × Bake, Testdorf, 23.12.2026");
+    expect(await sag("rs.fuhrpark.ablauf.anfrage.fahrzeugAnfrageErledigen", { id: "q1", antwort: "Ja" }, p)).toBe("Anfrage: Mira Muster, Bus · Antwort: Ja");
+    expect(await sag("rs.fuhrpark.ablauf.flotte.protokollWiderrufen", { id: "p1" }, p)).toBe("Protokoll: Übernahme, BA-NC 1, 24.12.2026");
+    const kosten = await sag("rs.fuhrpark.ablauf.einstellungen.kfzKostenLoeschen", { id: "k1" }, p); expect(kosten).toBe("Kosten: Kfz-Steuer, BA-NC 1");
+    expect(await sag("rs.unterkunft.ablauf.problemBuero.problemUebernehmen", { id: "x1" }, p)).toBe("Problem: Heizung kalt, Pension Probe");
+  });
   it("introuvable ou illisible : la phrase, jamais l'id", async () => {
     for (const [g, e] of [["pl.koordination.aufgabePflegen.aufgabeLoeschen", { id: "weg-9" }], ["pl.anforderungen.anforderungStellen.anforderungZurueckziehen", { id: "a1" }], ["km.dispoteam.teamGruppe.teamGruppeVerlassen", { gruppe: "g9" }]]) expect(await sag(g, e)).toBe("Welcher Eintrag gemeint ist, steht nicht im Auftrag");
   });
