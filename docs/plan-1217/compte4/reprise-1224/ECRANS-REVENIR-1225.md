@@ -301,3 +301,25 @@ Banc de l'app construite, données inventées, Rentabilität « Jahr » ; à cha
 | Arbeitgeberanteile | — | pas joué : le taux légal 2026 est toujours là, le mot n'apparaît pas | — |
 
 Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image captures/fonctions-2/kosten-fehlen-avant-apres.jpg.
+
+### Z3, 25.12. : les trois questions de COORD (12:47)
+**1. « Team-Feed » et « Privat »** : retirés le 07.11. (cb076a43c16), quand la page Team a remplacé le Showroom ; le Chef a ensuite fait de Team le seul lieu des messages (08.11., 23:52, App.jsx lignes 4624 et 6270). Rien n'est perdu : « Team-Feed » est la conversation « Ganzes Team », « Privat » ce sont les conversations avec une personne, les deux sont dans la liste à gauche, un clic. Les anciens messages du Showroom sont sous « Archiviert », « Archiv Showroom », lecture seule, deux clics. **Pas remis** : les remettre ferait deux boîtes pour les mêmes messages.
+**2. Leistungsnachweise** : le rangement est un mot du Chef, 03.11. (f40af65adfb) : « optimise et réorganise tout le module … que le LN-Manager se retrouve facilement … n'oublie aucune fonctionnalité ». Les quatorze onglets existent tous, et la production du 17.12. avait déjà ce rangement. **Pas touché.**
+**3. Les douze règles gardées** :
+
+| Ce qui est caché | Où on le voit à la place | Mot du Chef |
+|---|---|---|
+| Stammdaten, téléphone : le corps de chaque section | un appui sur le titre, ou « Alle öffnen » | oui, 24.12. (huit écrans au plus) |
+| « Heute auf den Baustellen », bureau (Lage, Zahlen-Cockpit) | les mêmes Schichten, mêmes identifiants, dans la liste de la Lage, sur la même page | non ; carte faite pour le téléphone, jamais au bureau, ni le 17.12. |
+| La même, bureau (Wochenplan) | la liste de la Lage et le jour dans le Wochenplan | non ; même raison |
+| Mein digitaler Zwilling, téléphone : le bouton des lignes 2 et suivantes | un appui sur la ligne fait la même chose | non ; rien de perdu |
+| Team : « Im Digitalen Zwilling zeigen » | le Zwilling dans le menu ; le même bouton sur les autres pages | non ; il poussait l'en-tête du chat hors de l'écran |
+| Mitarbeiter, Heute : l'ancienne carte « Frage an Wily » | le bouton rond de Wily, en bas | non ; déjà cachée le 17.12. (13.11.) |
+| Mitarbeiter, Heute : l'ancienne citation et l'ancienne porte « Abweichung » | la carte de la Schicht sur la même page | non ; déjà cachée le 17.12. MA-TELEFON vérifie |
+| Berichte, Alle Aufgaben, bureau : le bouton « Filter » | les filtres sont ouverts à côté | non ; rien de perdu |
+| Zwilling-Steuerung : le tableau de comparaison (téléphone) ou ses cartes (bureau) | l'autre forme, au même endroit | non ; deux formes d'une chose |
+| Zwilling-Steuerung, Pilot, téléphone : l'en-tête du tableau | chaque ligne dit son nom à côté de sa valeur | non ; même chose |
+| Einstellungen, bureau : le choix du thème | la liste des thèmes, à gauche | non ; même chose |
+| Projekte : Register et Katalog quand « Projekte » est ouvert | leurs propres onglets, un clic | non ; déjà ainsi le 17.12. |
+
+Aucune des douze n'est à la fois sans mot du Chef et sans autre endroit : rien à remettre ici.
