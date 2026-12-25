@@ -90,8 +90,8 @@ async function abzuegeZurueck({ dinge, ids }, wer, H) {
 
 // ---------- Vorschuss ----------
 async function vorschuss({ dinge, wahl, grund }, wer, H) {
-  const g = await lage(H, wer, "vorschuss"); if (g.halt) return nichts(dinge, g.halt); if (!g.D.jePerson) return nichts(dinge, BETRAG); const ja = wahl === "ja"; if (!ja && !txt(grund)) return nichts(dinge, "Bitte einen Grund eingeben."); const { tueren } = await H.lohn5(), l = L(g.D.vorschussBeantragt).filter((x) => txt(x.createdAt || x.datum).slice(0, 7) <= g.D.monat), name = (x) => txt(x.name) || "Ohne Namen";
-  const r = await einzeln(l, name, async (a) => { const x = await tueren[ja ? "vorschussGenehmigen" : "vorschussAblehnen"]({ id: a.id, betrag: a.betrag, status: a.status, ...(ja ? {} : { grund: txt(grund) }), ...wer3(wer) }); if (!x || !x.ok) throw new Error(nein(x)); return { id: a.id, r: x }; });
+  const g = await lage(H, wer, "vorschuss"); if (g.halt) return nichts(dinge, g.halt); if (!g.D.jePerson) return nichts(dinge, BETRAG); const ja = wahl === "ja"; const { tueren } = await H.lohn5(), l = L(g.D.vorschussBeantragt).filter((x) => txt(x.createdAt || x.datum).slice(0, 7) <= g.D.monat), name = (x) => txt(x.name) || "Ohne Namen";
+  const r = await einzeln(l, name, async (a) => { const x = await tueren[ja ? "vorschussGenehmigen" : "vorschussAblehnen"]({ id: a.id, betrag: a.betrag, status: a.status, ...(ja ? {} : { grund: txt(grund) || "Kein Grund angegeben." }), ...wer3(wer) }); if (!x || !x.ok) throw new Error(nein(x)); return { id: a.id, r: x }; });
   return ergebnis(dinge, r, (n) => `${viele(n, "Vorschuss", "Vorschüsse")} ${ja ? "genehmigt" : "abgelehnt"}`, name, { porte: "lohnVorschussZurueck", args: { dinge: L(dinge), tuer: ja ? "vorschussGenehmigenZurueck" : "vorschussAblehnenZurueck", l: r.gut.map(([, x]) => x) } });
 }
 async function vorschussAb({ dinge }, wer, H) {

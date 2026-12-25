@@ -1,0 +1,42 @@
+// MA-1 25.12.2026 (josan:wily_trainiert_1225) : der trainierte Leser und die Gegenprobe. Alle Namen erfunden. Die Trefferquote misst scripts/wily-trainiert-1225/pruefen.mjs, nicht dieser Test.
+import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest"; import fs from "fs";
+const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
+import * as leser from "../../lib/assistent/trainiert/leser1225.js"; import { marken, auftragSatz, tafel } from "../../lib/assistent/trainiert/marken1225.js"; import { worte } from "../../lib/assistent/trainiert/merkmale1225.js";
+const { gegenprobe, leserSetzen, sagbar } = await import("../../modules/assistent/trainiert1225.js");
+const W = { personen: ["Dario Beispiel", "Piet Entwurf", "Max Muster"], baustellen: ["Modellingen Hbf", "Testdorf BÜ"], kunden: [] }, jetzt = new Date("2026-12-25T09:00:00");
+beforeAll(async () => { await leser.laden(); }); beforeEach(() => { K["josan:wily_trainiert_1225"] = "an"; leserSetzen(leser); });
+describe("Marken : nur, was gesagt wurde", () => {
+  it("Person, Ort, Zeit, Uhr, Geld", () => {
+    expect(marken("der piet soll am montag nach modellingen", W)).toMatchObject({ p: "Piet Entwurf", o: "Modellingen Hbf", z: "am Montag" });
+    expect(marken("piet dienstag von 7 bis 15:30", W)).toMatchObject({ u: "7:00 Uhr", v: "15:30 Uhr" }); expect(marken("dario will 200 euro", W).n).toBe("200 Euro");
+    expect(marken("verschieb piet von montag auf mittwoch", W)).toMatchObject({ y: "Montag", x: "Mittwoch" }); expect(marken("wer ist da", W).p).toBeUndefined();
+  });
+  it("fehlt etwas Nötiges, gibt es keinen Satz ; die Klammer fällt einfach weg", () => {
+    expect(auftragSatz("g:vorschuss-ja", marken("gib ihm vorschuss", W))).toBeNull(); expect(auftragSatz("g:vorschuss-ja", marken("dario braucht 200 euro vorschuss", W))).toBe("Zahl Dario Beispiel einen Vorschuss von 200 Euro");
+    expect(auftragSatz("g:lohn-freigeben", {})).toBe("Gib alle Löhne frei"); for (const [id, x] of tafel()) for (const s of x.saetze) expect(`${id} ${s.replace(/\{[pqreokhfznuvwmxytci]\}/g, "").replace(/[[\]]/g, "")}`).not.toMatch(/[{}]/);
+  });
+  it("das Modell sieht keinen Namen", () => { expect(worte("Dario Beispiel fehlt am Montag in Testdorf", W)).toEqual(["qp", "fehlt", "am", "qt", "in", "qo"]); });
+});
+describe("wer geht, wer kommt", () => {
+  for (const [s, r] of [["dario raus piet rein am montag", "Dario Beispiel"], ["schick piet statt dario nach testdorf", "Dario Beispiel"], ["piet springt für dario ein", "Dario Beispiel"], ["dario kann dienstag nicht, nimm piet", "Dario Beispiel"], ["piet soll dario am mittwoch ablösen", "Dario Beispiel"], ["ersetz mir den piet durch dario", "Piet Entwurf"], ["dario ist krank, dafür piet", "Dario Beispiel"]]) it(s, () => { expect(marken(s, W).r).toBe(r); });
+});
+describe("der Leser", () => {
+  const eins = (s, drole = "chefin") => leser.trainiert(s, { drole, jetzt, woerter: W })[0];
+  it("liest, was keine Regel kennt, und gibt die Nummer mit dem gesagten Satz", () => {
+    expect(eins("wie viel urlaub hat der piet eigentlich noch übrig")).toMatchObject({ art: "frage", ruf: expect.stringMatching(/^⇢pers-f(?:5|34) /) }); expect(eins("dario liegt flach, krank bis freitag")).toMatchObject({ id: "g:krank_eintragen", art: "auftrag" });
+  });
+  it("die App des Mitarbeiters bekommt nur ihre eigenen Lesarten", () => { for (const s of ["bin krank kann nicht kommen", "brauch 200 euro vorschuss", "wo muss ich morgen hin"]) for (const x of leser.trainiert(s, { drole: null, woerter: W })) expect(x.id).toMatch(/^(?:ma[-_]|wetter)/); });
+  it("Plauderei ist nichts", () => { expect(leser.trainiert("erzähl mir mal einen witz", { drole: "chefin", woerter: W })).toEqual([]); });
+  it("schnell und klein genug", () => { const t = performance.now(); for (let i = 0; i < 50; i++) leser.trainiert(`wer hat nächste woche urlaub ${i}`, { drole: "chefin", woerter: W }); expect((performance.now() - t) / 50).toBeLessThan(20); expect(fs.statSync(new URL("../../lib/assistent/trainiert/gewichte1225.js", import.meta.url)).size).toBeLessThan(2e6); });
+});
+describe("die Gegenprobe", () => {
+  const S = "der piet hat fieber und fällt bis freitag aus", mach = (heute, l, s = S, drole = "chefin") => { leserSetzen({ ...leser, klassen: () => l.map(([id, sicher]) => ({ id, sicher })), trainiert: () => l.map(([id, sicher]) => ({ id, sicher, satz: `Satz ${id}`, ruf: `⇢${id}`, art: "frage" })) }); return gegenprobe(s, { drole, jetzt, woerter: W, heute: () => heute, lies: () => "ja" }); };
+  it("gleich gelesen : nichts ; sehr sicher anders : das Modell ; halb sicher : beide als Knopf", () => {
+    expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
+    expect(mach("plan-f1", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2], ["plan-f1", 0.05]])).toEqual({ auswahl: ["⇢g:krank_eintragen", "⇢plan-f8", "⇢plan-f1"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2]])).toEqual({ auswahl: ["⇢g:krank_eintragen", "⇢plan-f8"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.25], ["plan-f8", 0.2]])).toBeNull(); expect(mach("unterwegs", [["g:krank_eintragen", 0.6], ["plan-f8", 0.2]])).toBeNull();
+  });
+  it("nie bei einem Notfall, nie ohne Schlüssel, nie beim Mitarbeiter, nie wenn Wily nichts las", () => {
+    const l = [["pers-f1", 0.99]]; expect(mach("ma_unfall", l, "der piet ist gestürzt und blutet")).toBeNull(); expect(mach("plan-f1", l, S, null)).toBeNull(); expect(mach(null, l)).toBeNull(); K["josan:wily_trainiert_1225"] = "aus"; expect(mach("plan-f1", l)).toBeNull();
+  });
+  it("der Mensch sieht den sauberen Satz, nie die Nummer", () => { leserSetzen(leser); const r = gegenprobe("wie viel urlaub hat der piet eigentlich noch übrig", { drole: "chefin", jetzt, woerter: W, heute: () => "plan-f1", lies: () => "ja" }); for (const s of r.auswahl || [r.satz]) expect(sagbar(s)).not.toMatch(/⇢/); });
+});

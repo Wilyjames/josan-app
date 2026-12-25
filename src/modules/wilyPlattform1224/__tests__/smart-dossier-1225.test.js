@@ -19,12 +19,12 @@ describe("die Woche geht mit in die Stadt", () => {
     expect(d.dinge[0].funktion).toBe("HELFER"); expect(d).toMatchObject({ art: "person", ort: "Beispielhausen Bf", modus: "jetzt", zurueck: { view: "assistent", reiter: "smart", filter: { auf: true }, scroll: 420 } }); expect(d.loesungen[0]).toMatchObject({ beste: true, knopf: "Ja, übernehmen" });
   });
   it("abgewählt hier : zurück ist es noch abgewählt ; abgewählt in der Stadt : hier auch", () => {
-    const k = karte(), aus = new Set(zeileVon(k, 5)), d = planDossier(k, { aus }); expect(aus.size).toBe(1); expect(dossierLoesen(d).dinge.map((x) => x.id)).toEqual([FR]); expect(planZurueck(d, k)).toEqual({ auf: false, scroll: 0, aus, geaendert: false });
+    const k = karte(), aus = new Set(zeileVon(k, 5)), d = planDossier(k, { aus }); expect(aus.size).toBe(1); expect(dossierLoesen(d).dinge.map((x) => x.id)).toEqual([FR]); expect(planZurueck(d, k)).toEqual({ auf: false, scroll: 0, aus, neu: false, geaendert: false });
     const s = dossierWahl(planDossier(k), { ding: { [FR]: false } }); expect([...planZurueck(s, k).aus].sort()).toEqual(zeileVon(k, 4).sort());
   });
   it("neu gelesen und gleich : gilt weiter ; ein anderer Plan : nichts wird still übernommen", () => {
     const k = karte(), d = planDossier(k, { aus: new Set(zeileVon(k, 5)) }); expect(planZurueck(d, karte()).aus.size).toBe(1);
-    const neu = karte(option({ schritte: [hilf(4, "Fr 25.12."), hilf(5, "Sa 26.12.", "m7")] })), z = planZurueck(d, neu); expect([z.aus.size, z.geaendert]).toEqual([0, true]); expect(planZurueck(planDossier(k), neu).geaendert).toBe(false);
+    const neu = karte(option({ schritte: [hilf(4, "Fr 25.12."), hilf(5, "Sa 26.12.", "m7")] })), z = planZurueck(d, neu); expect([z.aus.size, z.neu, z.geaendert]).toEqual([0, true, true]); expect(planZurueck(planDossier(k), neu)).toMatchObject({ neu: true, geaendert: false }); expect(planZurueck(d, { art: "bester", sicht: null })).toMatchObject({ neu: true }); expect([planZurueck(d, { art: "laedt" }), planZurueck(d, { art: "nicht" })]).toEqual([null, null]);
   });
   it("Probe : in der Simulation kann das Dossier nichts schreiben ; nichts Besseres, eine unlesbare Schicht, ein fremdes Dossier : keins", () => {
     expect(dossierLoesen(planDossier(karte(), { modus: "simulation" }))).toBe(null); expect(planDossier(null)).toBe(null); expect(planDossier({ art: "bester", sicht: null })).toBe(null); expect(planDossier(karte(option({ schritte: [{ schichtId: "sans-place", personId: "m7", text: "Von Hand", zuBestaetigen: [] }] })))).toBe(null);
@@ -52,6 +52,14 @@ describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
   it("nach dem Druck : ganz getan ist fertig ; halb getan, zurückgenommen oder von der Quelle « wieder offen » ist es nicht", () => {
     const x = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV" })]), { jetzt: JETZT, loesen }).schritte[0], f = nachDruck([], x, { getan: ["1", "2"], nicht: [] }); expect(f).toEqual([x]); expect(nachDruck(f, x, { getan: ["1", "2"] })).toEqual([x]);
     expect(nachDruck([], x, { getan: ["1"], nicht: [["2", "nein"]] })).toEqual([]); expect(nachDruck(f, x, { getan: ["1"], zurueckgenommen: true })).toEqual([]); expect(nachDruck(f, x, { getan: [], wiederOffen: true })).toEqual([]);
+  });
+  it("ohne Tag oder erst später : nicht in der Zahl der Woche, aber mit Knopf da (Lohn : Tankbelege) ; fremd oder von anderen entschieden : nie", () => {
+    const w = wocheFertig(liste([e("a", { tag: "", schwere: "info", was: "Tankbeleg" }), e("b", { tag: "", schwere: "info", was: "Tankbeleg" }), e("d", { tag: "2027-01-30", regel: "lose" }), e("k", { tag: "2027-01-30", was: "Später" }), e("g", { tag: "", meins: false }), e("h", { tag: "", entscheidet: "Chefin" })]), { jetzt: JETZT, loesen });
+    expect([w.schritte.length, w.sachen, w.danach.map((x) => x.eintraege.length), w.spaeter.zahl]).toEqual([0, 0, [2, 1], 2]);
+  });
+  it("Lohn : Stunden, die nicht zum Plan passen, sind sein Schritt (die Liste hat dafür nur eine Zahl) ; was andere tragen und er regeln kann, steht als Hilfe da, nie eine bloße Aufgabe", () => {
+    const l = (n) => ({ ...liste([e("a", { meins: false }), e("b", { meins: false, regel: "lose" })]), zahlen: { lohnStunden: n } }), lo = (x) => ({ ...loesen(x), eigen: x[0].id !== "b" }), f = (n, profil) => wocheFertig(l(n), { jetzt: JETZT, loesen: lo, profil });
+    expect([f(3, "lohn").schritte.length, f(3, "lohn").danach.map((x) => x.id), f(3, "lohn").helfen.map((x) => x.eintrag.id)]).toEqual([0, ["lohn-stunden"], ["a"]]); expect(f(0, "lohn").danach).toEqual([]); expect(f(3, "chefin").danach).toEqual([]);
   });
   it("was « fertig » nicht zählt, wird genannt : später, ohne Tag, dringend bei anderen", () => {
     const w = wocheFertig(liste([e("a", { tag: "2026-12-30" }), e("b", { tag: "2026-12-29" }), e("c", { tag: "", schwere: "info" }), e("d", { meins: false, schwere: "rot" }), e("f", { meins: false }), e("g", { entscheidet: "Chefin", dringend: true })]), { jetzt: JETZT, loesen });
@@ -90,6 +98,8 @@ describe("im Browser gedrückt", () => {
   });
   it("etwas Neues derselben Sorte ist wieder ein Schritt ; am Ende steht, dass nichts mehr zu tun ist ; unvollständig gelesen : kein Versprechen", async () => {
     if (!c.browser) return; await zeig([2]); await druck("Knopf 2"); await page.getByText("Getan fahrzeug").waitFor(); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); await zeig([12]); expect(await titel()).toBe("Noch 1, dann ist deine Woche fertig"); expect(await offen()).toBe("Sache 12");
+    await page.evaluate(() => window.__liste([])); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); const lose = (m) => ({ eintraege: [{ id: "e4", regel: "r4", was: "Sache 4", tag: "", warumDu: "Zuständig ist Kraftstoff.", ...m }] });
+    await zeig([], lose({})); expect(await titel()).toBe("Deine nächsten Schritte"); expect(await offen()).toBe("Sache 4"); await zeig([], lose({ meins: false })); expect(await titel()).toBe("Hier kannst du helfen"); expect(await page.getByText("Zuständig ist Kraftstoff.").count()).toBe(1);
     await zeig([], {}); expect(await page.locator("#wurzel").innerText()).toContain("Getan"); await zeig([3], { nichtGelesen: ["Lohn"] }); expect(await titel()).toBe("Noch 1 Schritt für diese Woche"); expect(await page.getByText("Nicht gelesen: Lohn").count()).toBe(1);
   });
   it("dieselbe Sache kommt unter einem anderen Namen zurück : sie steht einmal da, nicht zweimal", async () => {

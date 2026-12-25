@@ -4330,6 +4330,12 @@
     {
      "ablauf": "d4_verwaltung_einsatz_freigabe",
      "nr": 1,
+     "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
+     "profil": "einsatzleiter"
+    },
+    {
+     "ablauf": "d4_verwaltung_einsatz_freigabe",
+     "nr": 2,
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "profil": "einsatzleiter"
     }
