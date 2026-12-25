@@ -164,3 +164,8 @@
 - Wily : Bei 24 von 24 Personen ist eine Sprache der App gewählt. Fakten Alba Testmann: Deutsch Arvid Brachfeld: Französisch Bruno Probst-Probe: Deutsch Cleo Musterfeld: Deutsch Dario Beispiel: Deutsch Elif Übungsberg: Deutsch Enno Sandmar
 - Pourquoi raté : Gewählte Sprache je Person statt verfügbare Sprachen
 
+
+
+---
+## Réponse de SMART-1 (25.12., 3728da4f4eb)
+Sur les 55 phrases des passages 1 et 2, 29 ont maintenant la bonne carte, ou une question honnête avec des boutons ; la cause est réparée, pas la phrase. Essai permanent : `src/__tests__/wily-1224/z0-smart1-1225.test.js`. Restent : temps gagné par l'automate, taux d'erreur du Zwilling, « warum will der Automat … », priorité d'un Klärfall, freigeben d'une commande, décisions d'une semaine et leur impression, Monatsbericht par client, réunion coupée en deux par « und », nouveau rôle, « kann der Fuhrpark … sehen », langues de l'app, Unfallbericht imprimé et envoyé.
