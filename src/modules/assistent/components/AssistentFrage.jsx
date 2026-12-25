@@ -34,7 +34,7 @@ import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { gesteVoll, mitVollTueren, szenarioNachrechnen } from "../vollHandelnTueren.js"; import { useFragen } from "../wissen/useFragen.js"; import { mitAuftragGesten, vollBefehl, auftragVorWissen } from "../../../lib/assistent/wissen/vollHandeln.js"; /* Z1 josan:voll_handeln_1213 (AUS : chaque appel rend son entrée) */ import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, kiOffen, nachbarnZeigen, kiZuerst, fehltAntwort, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
-import { heuteLage } from "../../../lib/assistent/heute.js"; import { leichterEintrag, leichtErbt } from "../../../lib/assistent/leicht1224.js"; import { briefKopf, mitWorten, lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js"; import { useWirt } from "../wirt1224.js";   // audit 11.11.2026
+import { heuteLage } from "../../../lib/assistent/heute.js"; import { leichterEintrag, leichtErbt } from "../../../lib/assistent/leicht1224.js"; import { maWorteAn } from "../../../lib/maWorte1225.js"; import { briefKopf, mitWorten, lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js"; import { useWirt } from "../wirt1224.js";   // audit 11.11.2026
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
@@ -938,7 +938,7 @@ export default function AssistentFrage({
                 </div>
               ) : null}
               {x.befehl ? (
-                <AuftragKarte leicht={zeigen({ ...x, f: x.f || {} }).leicht === true} befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft || x.laeuft === true}
+                <AuftragKarte leicht={zeigen({ ...x, f: x.f || {} }).leicht === true} klar={!(kontext && kontext.drole) && maWorteAn()} befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft || x.laeuft === true}
                   onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} gegen={gegenAuftrag(x)} onGegen={() => befehlGegen(x)} />
               ) : null}
               {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la

@@ -505,7 +505,7 @@
    "appels": [
     "src/modules/ln/rechnungInsPlan.js:134",
     "src/modules/ln/rechnungInsPlan.js:120",
-    "src/modules/ln/rechnungRepository.js:228",
+    "src/modules/ln/rechnungRepository.js:229",
     "src/modules/ln/rechnungRepository.js:229",
     "src/modules/ln/rechnungRepository.js:71"
    ],
@@ -659,18 +659,18 @@
    "ereignis": {
     "art": "signal",
     "was": "refus d'écriture du plan (writeWeekZusammengefuehrt ne porte pas la Nr.) pendant rechnungZuordnenMitPlan",
-    "erkannt": "src/modules/ln/rechnungInsPlan.js:123-38 (contrôle du retour) et :51 (catch)",
+    "erkannt": "src/modules/ln/rechnungInsPlan.js:123-123 (contrôle du retour) et :51 (catch)",
     "brancher": ""
    },
    "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:417) + erreur affichée",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/rechnungInsPlan.js:138-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
+    "beleg": "src/modules/ln/rechnungInsPlan.js:138-138 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
    },
    "stufen": {
     "1": {
      "tut": "Retour automatique à l'état d'avant et message d'erreur",
-     "pfad": "src/modules/ln/rechnungInsPlan.js:138-56"
+     "pfad": "src/modules/ln/rechnungInsPlan.js:138-138"
     },
     "ref": "keiner",
     "regler": "aucun (garde-fou de cohérence, toujours actif)"
@@ -1178,7 +1178,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:751-751 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:330 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -1262,7 +1262,7 @@
    "signal_aus": "cloche ln_unterschrift_angefordert aux destinataires (src/modules/ln/zurUnterschrift.js:72)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/zurUnterschrift.js:71-80 (appelé sans geste propre après chaque libération, LnPostfach.jsx:676)"
+    "beleg": "src/modules/ln/zurUnterschrift.js:71-81 (appelé sans geste propre après chaque libération, LnPostfach.jsx:676)"
    },
    "stufen": {
     "1": {
@@ -2035,7 +2035,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:106 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:126 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
@@ -2098,7 +2098,7 @@
   "src/modules/ln/postfachLage.js:33 et src/modules/ln/zeitbefundLn1214.js:16 importent src/lib/woche.js (fichier interdit, non ouvert)."
  ],
  "bugs": [
-  "src/modules/ln/rechnungInsPlan.js:142-56 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
+  "src/modules/ln/rechnungInsPlan.js:142-142 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
  ],
  "regler_ohne_wirkung": [
   {
@@ -2159,8 +2159,8 @@
  "stufen_befunde": [
   "La clôture documentaire d'une KW est déclarée « AUCUN AUTOMATISME … un humain ferme, un humain rouvre » (src/modules/ln/postfachRepository.js:13-14) et kwNachpruefung « ne ROUVRE rien » (src/modules/ln/postfachRadar.js:250-251) : aucun niveau du bereich « leistung » n'est lu dans ces portes ; les niveaux 2–4 y sont Regler ohne Wirkung (nicht gelesen).",
   "Le domaine ln A un exécuteur réel, au niveau ZEILE et non au bereich « leistung » : l'action de bande « Unterschrift anfordern » (catalogue ebf8ef5cfe) part seule quand sa ligne est ≥ 3 (src/modules/zwillingRegler/verhalten/bandHandeln.js:43, 132-135 → src/modules/zwillingRegler/verhalten/bandHandlungLn.js:60), de même « LN anfordern » (ba5bb34441, bandHandlungLn.js:94-107 → mgmt.lnAnfordern) ; conditions : clé zwilling:band_handeln_1213 AN, écran LN ouvert, hors Übung. La référence (« Regler ohne Wirkung » aux niveaux 2–4) est donc à corriger pour ces deux pas : 3 et 4 = exécution seule avec Rückgängig.",
-  "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:138-56).",
-  "La cloche « zur Unterschrift » suit toujours la libération, sans niveau (src/modules/ln/zurUnterschrift.js:71-80)."
+  "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:138-138).",
+  "La cloche « zur Unterschrift » suit toujours la libération, sans niveau (src/modules/ln/zurUnterschrift.js:71-81)."
  ],
  "gestes_hors_extracteur": []
 }
