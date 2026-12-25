@@ -25,8 +25,9 @@ const wort = (o, h) => NAMEN[h + '|' + vorsilbe(o)] || NAMEN[vorsilbe(o)] || 'Ei
 const reihe = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`)
 /** « 6 Schichten und 9 Personen » : jede Sorte mit ihrer Zahl, die Reihenfolge des Raums. */
 export function zaehlt(l, h) {
-  const je = new Map(); for (const o of l) { const w = wort(o, h); je.set(w, (je.get(w) || 0) + 1) }
-  return reihe([...je].map(([w, n]) => `${n} ${w.split('|')[n === 1 ? 0 : 1]}`))
+  const je = new Map(); for (const o of l) { const w = wort(o, h), e = je.get(w) || { n: 0, wer: new Set() }; e.n++; e.wer.add(zu(o).find((x) => /^mitarbeiter:/.test(x)) || s(o.name).toLowerCase() || o.id); je.set(w, e) }
+  // dieselbe Person auf zwei Baustellen ist eine Person mit zwei Fällen : « 21 Fälle bei 19 Personen », dieselbe 19 wie im Satz des Hauses
+  return reihe([...je].map(([w, { n, wer }]) => (w === 'Person|Personen' && wer.size < n ? `${n} Fälle bei ${wer.size} ${wer.size === 1 ? 'Person' : 'Personen'}` : `${n} ${w.split('|')[n === 1 ? 0 : 1]}`)))
 }
 /** Eine Fahrt, die nicht losfahren darf, ist nicht « bereit zur Abfahrt ». */
 const RAUM = { fahrgemeinschaft: (o) => (o.stufe === 'abfahrt' && o.zustand === 'blockiert' ? 'anpassen' : o.stufe) }
