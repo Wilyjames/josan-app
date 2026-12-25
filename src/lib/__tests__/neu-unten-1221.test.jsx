@@ -49,6 +49,11 @@ const ORIGIN = ["zentrale.planung", "plan", "best-stand", "dispoteam.leiste", "d
   "qmcockpit.tor", "stammdaten.arbzg_regelung", "mein-zwilling", "start.aufgaben", "lage.kopf"];
 describe("③ la feuille", () => {
   const css = neuUntenCss();
+  it("Zwilling-Steuerung (25.12) : dans chaque onglet l'écran d'origine d'abord, les blocs V2 après ; « Zwei Szenarien nebeneinander » hors de « Alle Modelle »", () => {
+    expect(css).toContain('.content .zrg-koerper>:is(.v2e,.v2hz,[data-anker^="v2."]){order:1}');
+    const z = readFileSync(join(WURZEL, "src/modules/zwillingRegler/etape7/ReglerSeite.jsx"), "utf8"), oben = z.indexOf("{neuUntenAn() && ok && tab === \"vergleich\""), drin = z.indexOf("{!neuUntenAn() && ok && tab === \"vergleich\"");
+    expect(oben).toBeGreaterThan(0); expect(z.indexOf("{vergleichRuhe(")).toBeGreaterThan(oben); expect(drin).toBeGreaterThan(z.indexOf("{vergleichRuhe("));
+  });
   it("déclarations : order ou colonne flex seulement", () => {
     for (const m of css.matchAll(/\{([^{}]*)\}/g)) expect(m[1]).toMatch(/^(order:-?\d+|display:flex;flex-direction:column)$/);
   });

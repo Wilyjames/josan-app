@@ -421,6 +421,16 @@
      "Neuf, lu en entier le 2026-12-25 : « Meine Angaben » revient dans « Meine Daten » : nom, ce qui manque, absences validées, jours déclarés, par le calcul d'avant (meineAngaben) ; ni note ni rang ; lecture seule."
     ]
    ]
+  },
+  "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx": {
+   "lignes": 50,
+   "tranches": [
+    [
+     42,
+     50,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : A6 (25.12) : ab sechs Konflikten und mit der Regel « folgenVorGeste » wird aus der langen Liste eine Zeile je Person und Grund ; aufgeklappt stehen alle Tage. Darunter bleibt die alte Liste, gleiche Sätze (grundText). Nur Anzeige, kein Schreiben."
+    ]
+   ]
   }
  }
 }
