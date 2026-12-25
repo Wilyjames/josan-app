@@ -111,6 +111,6 @@
 #seite .dk .loes:has(.loes-e)~.dkeins{display:none}
 /* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
 #seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
-#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben):hover{color:var(--txt)}
-@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:84px}}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(:is(.dk,.loesk) .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:88px}}

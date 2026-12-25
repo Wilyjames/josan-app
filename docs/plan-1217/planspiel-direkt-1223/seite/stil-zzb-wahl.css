@@ -22,3 +22,4 @@ input[type=date][hidden]{display:none!important}
 .dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
 .dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 @media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
+:is(.wknopf,.wliste [role=option])>span>small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
