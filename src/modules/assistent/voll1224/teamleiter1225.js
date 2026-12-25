@@ -2,7 +2,7 @@
 //  DER TEAMLEITER AM GLEIS (MA-3, 25.12.2026). PUR : seine kurzen Sätze → der Satz, den Wily für dieses Profil schon als Karte kann. Gesendet wird erst nach dem « Ja ».
 //  Gemessen in der App : « ich bin krank » zeigte ihm die Liste der Kranken, « absperrung ist umgefallen » den Bestand im Lager, « funkgerät kaputt » eine Gegenfrage.
 // ============================================================
-import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
+import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { teamBau } from "./teamBau1225.js";
 const gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), kahl = (q) => String(q || "").trim().replace(/[\s.!]+$/u, "");
 const FRAGE = /\?\s*$|^(?:wer|wie|wo|wann|was|warum|welche\S*|ist|sind|hat|gibt)(?![\p{L}])/iu;
 /** Eine Aufgabe braucht einen Termin : was am Gleis los ist, gilt heute (wie beim Unfall) ; die Karte zeigt ihn vor dem « Ja ». */
@@ -30,13 +30,14 @@ export function krankSatz(q, drole) {
 export const BRIEF = /^(?:bitte\s+)?(?:schreib|sag|melde?|schick)\S*\s+(?:bitte\s+)?(?:der|dem|an\s+die|an\s+den|ans)\s+(einsatzleitung|disposition|dispo|büro|verwaltung|fuhrpark|materialwirtschaft|lager|qualitätsmanagement|qm)\b(?:\s+bescheid)?[\s,:]+(?:dass\s+)?(.+)$/iu;
 const STELLE = [[/verwaltung/iu, "der Verwaltung"], [/fuhrpark/iu, "dem Fuhrpark"], [/material|lager/iu, "der Materialwirtschaft"], [/qualität|qm/iu, "dem Qualitätsmanagement"], [/./u, "der Einsatzleitung"]];
 /** → null · Text des neuen Satzes · { kopf, mehr } eine Antwort. */
-export function teamleiterSatz(q, jetzt = new Date(), namen = []) {
+export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
   const s = kahl(q); let m; if (!s || s.length > 300) return null;
   // « schreib Ben, dass er morgen um 6 da sein soll », « Ben kommt später », « wir brauchen neue Handschuhe » : keine Karte, oder « gehört nicht zu deinem Bereich » (25.12.)
   const wen = namen.length && namen.filter((n) => n && n.length > 2).flatMap((n) => [[n, n], ...n.split(/\s+/u).filter((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1).map((w) => [w, n])]).sort((a, b) => b[0].length - a[0].length).find(([w]) => s.toLowerCase().includes(w.toLowerCase()));
   if (wen) { const w = wen[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|melde?)\\S*\\s+(?:an\\s+|dem\\s+|der\\s+)?${w}(?:\\s+bescheid)?\\s*(?:[,:]\\s*(?:dass\\s+)?|\\s+dass\\s+)(.{3,})$`, "iu").exec(s))) return `Schick ${wen[1]} eine Nachricht: ${gross(anDich(m[1].trim()))}`;
     if ((m = new RegExp(`^${w}\\s+(?:kommt\\s+(.*?)\\s*(?:später|zu\\s+spät)|verspätet\\s+sich(.*))$`, "iu").exec(s)) && String(m[1] || m[2] || "").length < 40) return AN("der Einsatzleitung", `${wen[1]} kommt ${`${String(m[1] || m[2] || "").trim()} später`.trim()}`, jetzt); }
+  { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich }); if (b) return b; }
   // Z0 25.12 : elf Sätze, auf die etwas anderes kam
   if (/\bwer\b.*\b(?:bei|mit)\s+mir\b.*\b(?:team|schicht|baustelle)\b/iu.test(s) && !/\b(?:morgen|gestern|\p{L}*tag|mittwoch)(?![\p{L}])/iu.test(s)) return "Wer ist heute in meinem Team?";
   if (/\bpause\b/iu.test(s) && /\bwie\s+lang\S*/iu.test(s) && !/\bnoch\b/iu.test(s)) return "Wie lang ist die Pause?";

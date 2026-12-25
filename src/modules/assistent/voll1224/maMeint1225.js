@@ -3,17 +3,18 @@
 //  « wieviel stund ich gemacht letzte woche » bekam « Gut. Dann melde ich nichts », « hob i des tankgeld scho kriagt » öffnete eine neue Anfrage.
 //  Jede Regel ist eine Art zu fragen, nicht ein Satz. Der Tag, der Ort und der Name gehen mit. Heraus kommt der Satz, den Karte oder Antwort schon kennt, oder eine Rückfrage mit Knöpfen.
 // ============================================================
+import { bauSatz } from "./maBau1225.js";   // kurz gesagt auf der Baustelle, zuerst
 const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const ZAHL = { null: 0, eins: 1, ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, einundzwanzig: 21, zweiundzwanzig: 22, dreiundzwanzig: 23 };
 const Z = `(?:\\d{1,2}|${Object.keys(ZAHL).join("|")})`, zahl = (x) => (/^\d+$/u.test(x) ? Number(x) : ZAHL[x.toLowerCase()]);
-const R = (t) => new RegExp(t, "iu"), tagIn = (s) => { const m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(s); return m ? m[1].replace(/^(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/iu, "am ").replace(/\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/iu, (x) => x[0].toUpperCase() + x.slice(1).toLowerCase()) : ""; };
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, tagIn = (s) => { const m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(s); return m ? m[1].replace(/^(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/iu, "am ").replace(/\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/iu, (x) => x[0].toUpperCase() + x.slice(1).toLowerCase()) : ""; };
 const gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
 const UHR = R(`^(?:(${TAG})\\s+)?(?:von\\s+)?(${Z})(?:\\s*(?::(\\d{2})|uhr(?:\\s+(dreißig|fünfzehn|fünfundvierzig|30|15|45))?))?\\s+(?:bis|-)\\s+(${Z})(?:\\s*(?::(\\d{2})|uhr(?:\\s+(dreißig|fünfzehn|fünfundvierzig|30|15|45))?))?(?:\\s+(?:gearbeitet|geschafft|gemacht))?$`);
 const MIN = { dreißig: "30", fünfzehn: "15", fünfundvierzig: "45" }, uhr = (h, a, b) => `${String(h).padStart(2, "0")}:${a || MIN[(b || "").toLowerCase()] || b || "00"}`;
 
 /** → null · { satz } · { kopf, frage, chips } */
 export function maMeint(roh) {
-  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200 || /:\s/u.test(t)) return null;
+  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200) return null; { const b = bauSatz(t, s); if (b) return b; } if (/:\s/u.test(t)) return null;
   const hat = (x) => R(x).test(t), satz = (x) => ({ satz: x }), tag = tagIn(t);
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:" + TAG + "\\s+)?(?:ganz\\s+)?(?:meine\\s+|die\\s+)?(?:stunden|zeiten)\\s+(?:von\\s+)?(?:" + TAG + "\\s+)?(?:nicht\\s+eingetragen|vergessen)\\b") || hat("^(?:ich\\s+)?hab\\w*\\s+(?:ganz\\s+)?vergessen,?\\s+(?:meine\\s+)?(?:stunden|zeiten)\\b") || hat("^(?:stunden|zeiten)\\s+vergessen$")) return tag && !/morgen/iu.test(tag) ? satz(`Melde meine Ist-Zeiten ${tag.startsWith("am ") ? tag : `für ${tag}`}`) : { kopf: "Verstanden, deine Stunden fehlen noch.", frage: "Für welchen Tag?", chips: [{ text: "Für heute", frage: "Melde meine Ist-Zeiten für heute" }, { text: "Für gestern", frage: "Melde meine Ist-Zeiten für gestern" }] };
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:hier\\s+)?(?:noch\\s+)?(?:ein\\w*|den|mein\\w*)\\s+(?:tankbeleg|tankquittung)$")) return satz("Lade meinen Tankbeleg hoch");
