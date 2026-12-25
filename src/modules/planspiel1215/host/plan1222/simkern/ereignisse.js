@@ -151,9 +151,10 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
           const kuerzen = (q) => (vorher.has(`${q.von}-${q.bis}`) ? q : weiter.reduce((y, x) => (y.von <= x.segment.von && x.segment.von < y.bis ? { ...y, von: Math.min(y.bis, x.segment.bis) } : y), q));
           w = { ...w, personal: { ...w.personal, ressourcen: w.personal.ressourcen.map((r) => (String(r.id) !== pid ? r : { ...r, eigenschaften: { ...r.eigenschaften, sperren: liste(r.eigenschaften && r.eigenschaften.sperren).map(kuerzen).filter((q) => q.von < q.bis) } })) } };
         }
-        // hors de ses Schichten aussi : elle n'est candidate pour rien
-        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
-        if (frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
+        // hors de ses Schichten aussi : elle n'est candidate pour rien ; ni après, ni AVANT (25.12. : absente un jour où elle travaille de nuit, elle restait proposée pour le matin)
+        let ab = Math.max(tagSegment(e.von).von, ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis));
+        // `gelesen` : cette absence est déjà dans le monde (sperren, jugée au DÉBUT de la Schicht) ; la poser une 2e fois sur les heures lui interdirait la nuit de la veille
+        if (!e.gelesen) for (const x of [...mein.map((y) => y.segment).sort((a, b) => a.von - b.von), { von: tagSegment(bis).bis, bis: Infinity }]) { if (ab < x.von) stoerung.ohnePersonen.push({ id: pid, von: ab, bis: x.von }); ab = Math.max(ab, x.bis); }
         sag(e, e.art === EREIGNIS.unfall ? `Eine Person fällt nach einem Arbeitsunfall aus, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`
           : `${e.art === EREIGNIS.krank ? "Eine Person ist krank" : "Eine Person ist nicht einsetzbar"}, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`, e.art === EREIGNIS.unfall || mein.length > 0, mein.length ? null : "Sie ist in dieser Zeit nicht eingeteilt.");
         break;

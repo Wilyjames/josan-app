@@ -1,0 +1,13 @@
+/* « Wily damit beauftragen » (ZWILLING-SMART-4, 25.12.2026) : woher der Satz kommt, und die Rückfrage. Ruhig, eine Linie, eine volle Taste. */
+.wch-her { margin: 0; padding: var(--sp-3) var(--sp-4); border-bottom: var(--bd); display: flex; flex-direction: column; gap: var(--sp-1); color: var(--tx-body); font-size: var(--fs-sm); min-width: 0; }
+.wch-her b { font-weight: 600; }
+.wch-her span { overflow-wrap: anywhere; color: var(--tx-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wch-her small { color: var(--tx-muted); }
+.wch-rueck { margin: 0; padding: var(--sp-3) var(--sp-4); border-top: var(--bd); display: flex; flex-direction: column; gap: var(--sp-3); color: var(--tx-body); }
+.wch-rueck p { margin: 0; }
+.wch-still { color: var(--tx-muted); font-size: var(--fs-sm); }
+.wch-rueck label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-2); align-items: baseline; }
+.wch-rueck label span { color: var(--tx-muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wch-rueck label textarea { grid-column: 1 / -1; width: 100%; line-height: 1.45; resize: vertical; }
+.wch-akt { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.wch-akt button { min-height: 44px; width: auto; flex: 0 0 auto; }

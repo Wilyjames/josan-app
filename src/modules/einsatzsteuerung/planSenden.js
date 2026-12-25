@@ -29,7 +29,7 @@ import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT }
 import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; import { planNichtGespeichert } from "./planSendenGespeichert.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
 import { uid, namensSchluessel, gleicherName } from "../../lib/format.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";
 import { maByName } from "../../lib/lohn.js";
-import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
+import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js"; import { planErsetzen, planMarke } from "../../lib/planErsetzt1225.js";
 import { weekEinsaetze, geplanteSchicht, bestaetigungsTorLesen } from "../../lib/woche.js";
 import { personInhalt, kopieVon, hatKopieInWoche, inhaltGleich, kopieStempeln, tagAusKopie, zeileAusKopie } from "../../lib/planKopie.js";
 import { wKey, wochenStatus } from "../bestaetigung/logic.js";
@@ -902,9 +902,9 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
     for (const { fiche: f, eins: ihre } of jePerson(n, m, einsaetze, stammdaten)) add.push({ id: uid(), maId: f.id, name: n, from: "dispo", topic: "allgemein",   // MA-2 24.12 : gleicher Name, zwei Personen : je eine Mitteilung
       //  Le plan part dans la langue de la FICHE, comme la relance du board.
       text: planNachricht(n, week, ihre, wi, hinweise, stammdaten, { sprache: f.sprache || "", wochen }),
-      ts: now, rd: true, rm: false }); });
+      ts: now, rd: true, rm: false, ...planMarke(week) }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
-  const r = await rueckmeldung(setMsgs((p) => msgsOhneGleicheWiederholung(p, add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
+  const r = await rueckmeldung(setMsgs((p) => planErsetzen(msgsOhneGleicheWiederholung(p, add), add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
   let waOk = true;
   if (!maeAn) setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); Object.assign(ws, waMaIdEintraege(week, einsaetze, add, add.map((a) => wKey(week.tag, a.name)), now)); return ws; });   //  D5 : AUS → l'écriture du 38   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
   else {

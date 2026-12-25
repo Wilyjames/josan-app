@@ -51,7 +51,7 @@ export const ALLE_TUEREN_WARUM = Object.freeze([
   ["D4.zeitbefund.blick", "zeitbefund.korrekturGesehen", "Abweichende Abrechnung als gesehen markieren", "Gesehen hat es nur, wer es gesehen hat"],
   ["D4.zeitbefund.nachtrag", "zeitbefund.abrechnungNachtragen", "Nachtrag nach Monatsabschluss", "Ein abgeschlossener Monat wird nur von einem Menschen mit Grund geändert"],
   ["D5.antraege.tauschPruefen", "antraege.antrBefund", "Tausch- und Vorschussantrag vor der Entscheidung prüfen", ZEIGT],
-  ["D5.autopilotPlanung.tauschImPlanEintragen", "planung.tauschUmsetzen", "Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein", "Läuft schon von selbst: der genehmigte Tausch wird sofort eingetragen"],
+  ["D5.autopilotPlanung.tauschImPlanEintragen", "planung.tauschUmsetzen", "Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein", "Den genehmigten Tausch trägt die Einsatzleitung im Plan ein: Der Plan ändert sich nie von selbst"],
   ["D5.band.bandHandeln", "band.handeln", "Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)", "Läuft schon von selbst nach seiner eigenen Stufe, wenn der Bildschirm offen ist"],
   ["D5.bestaetigung.erinnerungUndRisiko", "bestaetigung.erinnerungsPlan", "Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt", "Läuft schon von selbst: der Server erinnert am Tag nach dem Senden und zwei Tage später; der Bildschirm zeigt nur das Risiko"],
   ["D5.bilanz.nachtragNoetig", "leitstand.bilanzAnzeigen", "Projekt verbraucht Stunden schneller als der Auftrag erlaubt, dann „Nachtrag noetig“ anzeigen", "Zeigt nur an; der Nachtrag dazu steht bei « Nachtrag beantragen »"],

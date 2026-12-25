@@ -21,7 +21,7 @@ export const GRUND_MAX = 300;
 export const PULT_FEHLER = Object.freeze({
   "42501": "Nur die Geschäftsführung stellt das ein.",
   "22023": "Der Grund ist zu lang (höchstens 300 Zeichen).",
-  "0A000": "Lohn bleibt beim Menschen.",
+  "0A000": "Die Abläufe im Lohn sind in der App noch nicht verbunden. Bis dahin macht sie ein Mensch.",
   "55000": "Ketten-Regler ist aus: einzelne Abläufe lassen sich gerade nicht einstellen.",
 });
 

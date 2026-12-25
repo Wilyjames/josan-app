@@ -5,7 +5,7 @@
 //   · dossierMachbar : la Machbarkeit à quatre réponses des choses choisies, sur le plan relu.
 //  Une lecture qui rate n'efface rien : les boutons du registre restent, la Machbarkeit dit « Nicht geprüft ».
 // ============================================================
-import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
+import { gleicherName } from "../../lib/format.js"; import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer } from "../../lib/zwilling/loesen/register.js";
 import { offenGesamt, wegeHinter } from "../../lib/zwilling/loesen/u-ersatz.js";
 import { dossierGewaehlt, dossierLoesen, dossierRein } from "../../lib/zwilling/dossier1225.js";
@@ -13,6 +13,7 @@ import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoe
 import { ANTWORT, ANTWORT_WORT, BEREICH_VON, dossierMachbarkeit, nurBereich, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { absagenLesen, ersatzVergessen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
+import { mitVorher } from "./machbarVorher1225.js";
 import { dokumenteVon, nachweiseLesen } from "./nachweise1225.js";
 import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./rechnen.js";
 
@@ -54,14 +55,16 @@ export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.no
   const wartet = {}, [weg, N] = await Promise.all([(async () => (absagen || absagenLesen)(S, stand.weeks, { wartet }))().catch(() => null), nachweise(stand).catch(() => ({ dokumente: dokumenteVon(stand), urteilen: async (f) => f(), offen: () => false }))]);   // sans les Zusagen, « besetzt » serait une promesse
   const mittel = await mittelLesen(stand, S, jetzt).catch((e) => { console.warn("[dossier] Fahrzeug, Bett, Material nicht gerechnet", e && e.message); return Object.fromEntries(S.map((s) => [s.id, { gruende: [], quellen: ["Fahrzeug und Unterkunft"] }])); });
   // les personnes du bouton plein, s'il est déjà calculé (dossierLoesungen avant)
-  const wahl = new Map(); for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) })));
-  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wartet: L(wartet[s.id]), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
+  const wahl = new Map(), geht = []; for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) { geht.push(...L(w.g && w.g.ohneNachweis)); for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) }))); }   // `geht` : wer der neuen Person Platz macht, muss dort nicht mehr zusagen
+  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wartet: L(wartet[s.id]).filter((p) => !geht.some((x) => x.id === s.id && gleicherName(x.name, p.name))), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
   const jeDing = (q) => Object.fromEntries([...je].map(([id, s]) => [id, s.filter((x) => q.je[x.id])]).filter(([, s]) => s.length).map(([id, s]) => { const a = schlimmste(s.map((x) => q.je[x.id].antwort)); return [id, { antwort: a, wort: ANTWORT_WORT[a], schichten: s.map((x) => x.id) }]; }));
   if (BEREICH_VON[d.art]) { const q = nurBereich(rechnen(N.dokumente), d.art, mittel); return q && { ...q, dinge: jeDing(q) }; }   // un lit, un véhicule, du matériel : ni les personnes, ni ce qui manque d'autre à cette Schicht
   let r = await N.urteilen(() => rechnen(N.dokumente)); if (N.offen()) r = rechnen({ ...N.dokumente, maDokumente: null });   // le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt » par défaut
   if (!weg) for (const x of Object.values(r.je)) if (x.antwort === ANTWORT.BEREIT || x.antwort === ANTWORT.BEDINGUNG) Object.assign(x, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, satz: "Nicht gelesen: Zusagen.", quellen: ["Zusagen"] });
   const fertig = weg ? r : { ...r, ...neuZaehlen(r.je) };
-  return { ...fertig, dinge: jeDing(fertig) };
+  // une réponse qui n'est plus celle d'avant le dit (machbarVorher1225.js) ; avec ou sans la personne du bouton plein, ce sont deux questions
+  const s1 = Object.fromEntries(S.map((s) => [s.id, { schicht: `schicht:${berlinTagPlus(s.iso, -s.tag)}:${s.block}-${s.tag}`, ort: s.bau, weekTag: s.weekTag, mit: !!wahl.get(s.id) }])), mitVor = standVon ? fertig : mitVorher(fertig, s1, new Date(jetzt));
+  return { ...mitVor, dinge: jeDing(mitVor) };
 }
 /**
  * Tout d'un coup, dans le bon ordre : les boutons, puis la solution calculée, puis la Machbarkeit de CETTE solution. Pour un écran : une seule porte.

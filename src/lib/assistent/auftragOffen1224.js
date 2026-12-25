@@ -1,6 +1,7 @@
 // JOSAN · EIN AUFTRAG, DEN WILY NOCH NICHT KANN (Z0, 24.12.2026 ; Prüfung mit 960 neuen Sätzen, WILY-EXAMEN-1224.md).
 // Gemessen : 115 Aufträge bekamen eine Auskunft (« Setz Projekt X auf abgeschlossen » → « Projekt X läuft bis … »), ohne dass jemand sagte, dass nichts geschehen ist.
 // Hier : der Satz ist ein Auftrag, keine Karte hat ihn genommen → Wily sagt zuerst, dass nichts geändert ist, und zeigt darunter, was er gefunden hat. PUR, liest nur Wörter.
+import { katalogFrage } from "./katalogWort1225.js";
 import { istFreieFrage } from "./freieSaetze1225.js";
 import { DATEI } from "./listeDatei1224.js"; import { alsAufgabe, passtDazu } from "./auftragWeiter1225.js";
 const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
@@ -42,12 +43,16 @@ const FRAGE_VORN = /^[^?]{12,}\?\s*(?:\p{L}+\s*){1,3}[.!]*$/u;
 /** Die Mundart der häufigsten Befehlswörter, für die Regeln hier (der Satz der Person bleibt, wie er ist). */
 const mund = (t) => MUND.reduce((x, [re, s]) => x.replace(re, s), t);
 
+/** S5 25.12 : « der Kunde ruft gleich an, sag mir schnell, wen wir morgen da haben », « gib mir bitte durch, wie viele … », « nimmt der Enno morgen jemand mit » : Fragen, auch ohne Zeichen. */
+const SAG_FRAGE = /(?:^|[,.;!-]\s*|\s(?:und|dann|also|bitte|mal)\s+)(?:(?:bitte|mal|doch|dann|also) )*(?:sage?|erzaehle?|verrate?|gib|nenne?|zeige?|schaue?|guck|erklaere?)(?: (?:mir|uns|ma|mal|doch|bitte|kurz|schnell|vorher|einfach|noch|eben|gleich|durch|jetzt|nach|bescheid|genau))*,? (?:wer|wen|wem|wessen|was|welche[rsnm]?|wieviele?|wie|wo|wohin|woher|wann|warum|wieso|weshalb|womit|worauf|woran|ob|in welche[rnm]|auf welche[rnm]|bei wem|mit wem|fuer wen|von wem|bis wann|seit wann|ab wann|an welche[rnm])(?![\p{L}])(.*)$/u;
+const DRITTE = /^(?:nimmt|kriegt|bekommt|steht|gilt|liegt|haengt|sitzt|wartet|schuldet|stimmt|zahlt|verdient|haelt|steckt|gehoert|bringt|holt|geht|macht|hett|hot|hod|isch) (?:der|die|das|dr|dor|da|de|dem|denn|unser\p{L}*|jemand|einer|er|sie|es|wir|man|irgend\p{L}+|noch jemand) /u;
 /** Ein Befehl mit seinem Verb (das Maß von gestern) : dafür reicht kein « soll » und kein Betrag. */
 export const istKlarerBefehl = (satz) => istAenderungsauftrag(satz, true);
 /** Ist das ein Auftrag, etwas zu ändern oder zu verschicken ? */
 export function istAenderungsauftrag(satz, streng = false) {
   if (/^\s*⇢/u.test(String(satz || ""))) return false;   // A5 25.12 : ein Satz mit seiner Frage davor (« ⇢fuel-f7 … ») ist als Frage gelesen
   const t0 = flach(satz).replace(/\s*\([^()]*\)[.\s]*$/, "").replace(VOR, "").replace(/\bach was\b/g, " "); if (!t0 || t0.length > 400) return false;
+  { const f = SAG_FRAGE.exec(t0); if (f && !HINTEN.test(f[1])) return false; if (DRITTE.test(t0) && !HINTEN.test(t0)) return false; }
   if (KANNST.test(t0)) return true;
   if (FRAGT.test(t0)) { if (!/\?\s*$/.test(t0) && HINTEN.test(t0)) return true; if (!/^bei (?!wem|was|welch)|^kommt zurueck |^soll bei /.test(t0)) return false; }   // « Alba kommt nicht, such mir wen und setz den gleich rein »
   else { if (LIEST.test(t0)) return HINTEN.test(t0); if (TUT.test(t0) || HINTEN.test(t0) || NEU.test(t0) || (ENDE.test(t0) && !MODAL.test(t0)) || (GRUND.test(t0) && !MODAL.test(t0))) return true; }
@@ -67,7 +72,7 @@ const text = (z) => String((z && z.text) || z || "").trim();
 const willBlatt = (satz) => /\b(?:als|für|in)\s+(?:eine?r?\s+)?(?:pdf|excel|csv|xlsx)(?!\p{L})/iu.test(satz) && !/^(?:wie(?!\s*viel)|wo|kann|können|warum)\b/iu.test(text(satz));
 export function auftragEhrlich(satz, e, kontext) {
   if (e && e.antwort && kontext && kontext.drole && !istAenderungsauftrag(satz) && willBlatt(satz)) { const a = e.antwort; return e.laedt || a.rueckfrage || a.recht || !text(a.kopf) || a.gemessen === false ? e : { ...e, alsDatei: true }; }   // Z3 25.12 : auch die Frage bekommt den Knopf « Als PDF speichern »
-  if (!e || !(kontext && kontext.drole) || !istAenderungsauftrag(satz)) return e;
+  if (!e || !(kontext && kontext.drole) || !istAenderungsauftrag(satz) || (e.antwort && katalogFrage(satz, kontext.drole))) return e;   // S5 25.12 : « Prüfe einen Monat und sag mir, was auffällt. » steht als Frage im Katalog
   if (e.frage === "ln_vorbereiten" && /vorbereit|bereite|erstell|mach|stell|leg|generier/.test(flach(satz))) return e;   // das tut Wily wirklich : die Dossiers der Woche
   const a = e.antwort, weiter = alsAufgabe(satz, kontext.drole);
   if (a) {

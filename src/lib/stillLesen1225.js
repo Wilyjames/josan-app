@@ -22,14 +22,14 @@ export const STILL_MS = 20 * 60 * 1000, ZEUGNIS_MS = 90 * 1000, VERSTECKT_MS = 1
 /** Les portes de lecture dont la réponse ne dépend que de lignes d'app_state : versions comparées au serveur, ou lignes tirées de la clé. */
 const TUEREN = new Set(["kv_zeilen_lesen", "kv_zeilen_neu_lesen", "kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_viele_lesen"]);   // kv_tabellen_lesen : le serveur lui-même tient la version d'app_state pour l'état des tables (sa porte versionnée répond « unveraendert » là-dessus)
 /** Des écritures fréquentes qui n'écrivent pas app_state (lues dans la base, 25.12.) : elles ne vident rien. */
-export const OHNE_KV = Object.freeze(["zwilling_fakten_melden", "verlauf_anhaengen", "glocke_senden", "zwilling_auftrag_anlegen", "zwilling_mein_zwilling_spiegeln", "zwilling_ausfall_melden", "client_fehler_melden", "zwilling_neu_berechnet_ablegen", "kv_tabellen_lesen_versioniert", "planspiel_buendel_lesen_1223"]);
+export const OHNE_KV = Object.freeze(["zwilling_fakten_melden", "verlauf_anhaengen", "glocke_senden", "zwilling_auftrag_anlegen", "zwilling_mein_zwilling_spiegeln", "zwilling_ausfall_melden", "client_fehler_melden", "zwilling_neu_berechnet_ablegen", "kv_tabellen_lesen_versioniert", "planspiel_buendel_lesen_1223", "josan_band_zaehlen", "zwilling_tueren_anfang", "zwilling_auftraege_gesehen", "planspiel_fassung_ablegen"]);
 /** Des lectures dont le nom ne suit pas la règle de la maison (« …_lesen ») : STABLE dans la base, elles ne peuvent rien écrire (le banc le vérifie). */
 export const NUR_LESEND = Object.freeze(`
   adressen_gemerkt_1224 app_state_datei_meta app_state_datei_meta_kopf app_state_ist_lohn app_state_praefix_schluessel app_state_schreibbar
   arbeitsunfaelle_eigene arbzg_ausnahmen_tage_bs audit_probe_lage autopilot_planung_heute autopilot_terrain_1214_heute bautagebuch_liste
   bestaetigung_erinnerungen_woche c15_tuer_zu client_fehler_meldungen client_fehler_uebersicht dispo_gruppe_lesen_schlank
   dok_ablauf_gesagt_lesen_1224 dokumente_ketten_der_ids dokumente_koepfe_stand_seit dokumente_kopf_stand_fiche dokumente_ma_koepfe_seit
-  dokumente_vorversionen_plan_text dokumente_vorversionen_vorschau dokumente_wahlkoepfe_seit fuhrpark_abzug_entscheid_status fuhrpark_fs_voll
+  dokumente_vorversionen_plan_text dokumente_vorversionen_vorschau dokumente_wahlkoepfe_seit fuhrpark_abzug_entscheid_status fuhrpark_abzuege_bestaetigt material_abzuege_bestaetigt material_lohnabzug_liste vernetzung_naechste_frist fuhrpark_fs_voll
   funktions_code geld_autopilot_heute gespraech_termin_ma_konten gespraech_termine_lesen_2 hat_recht josan_band_messung josan_dauer_lage
   josan_relais_lage komm_autopilot_1214_heute konzept_auftrag_je_projekt lexoffice_schluessel_status lies_zeile_an ln_ma_digital_an
   ln_mail_absender_heute_1223 lohn_freigegeben_frage lohnkosten_je_baustelle ma_chat_status_meiner n3_engpass_traeger n3_traeger_ohne_recht

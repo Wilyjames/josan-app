@@ -10,7 +10,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { bildVon, zurueckAus, sagbar, RUECK_TEXT } from "../../lib/rueckBild1224.js";
-import { schichtenGlockenErledigen } from "../notifications/repository.js";
+import { schichtenGlockenErledigen } from "../notifications/repository.js"; import { glockenErledigt } from "../notifications/erledigtSieben1223.js";
 import { CONF2_KEY, RUECK_KEY, FAELLE_KEY, bestaetigungTueren1224 } from "./repository.js";
 import { wKeySuchen } from "./homonymSchluessel.js";
 
@@ -61,6 +61,21 @@ const roh = {
     await spure({ aktion: "whatsapp_rueckmeldung_zurueckgestellt", akteur: wer, vorher: "zurueckgenommen", nachher: "validiert", grund: clean(grund), ref: { tag: neu.tag, name: neu.name, rueckId: id } });
     if (woche) await glockenStill(neu.tag, neu.name, woche.schichten); frisch();
     return neu;
+  },
+  /** Z4 25.12. : la Zusage d'une personne absente, levée après un Ja (abwesenheitAbgleichen avec `nur`), et sa réponse d'avant ; ni le nom ni le motif de l'absence n'y sont : le retour retrouve l'entrée par la semaine, la Schicht et l'heure écrite. null : le conflit n'existe plus, rien n'est écrit. */
+  async abwesenheitAufheben(args) {
+    const r = await bestaetigungTueren1224.rueck.abwesenheitAbgleichen(args), f = arr(r && r.faelle)[0], v = arr(r && r.vorher)[0];
+    return f && v ? { fallId: f.id, tag: args.week.tag, schichtKey: v.schichtKey, alt: v.alt, ts: v.ts } : null;
+  },
+  async abwesenheitZurueckstellen({ fallId, tag, schichtKey, alt, ts, wer = null, grund } = {}) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const [conf2, faelle] = await Promise.all([sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]), k = Object.keys(conf2).find((x) => { const e = x.startsWith(`${tag}_`) && conf2[x] && conf2[x].schichten && conf2[x].schichten[schichtKey]; return e && e.ts === ts; }), w = k && conf2[k], jetzt = w && w.schichten && w.schichten[schichtKey], fall = arr(faelle).find((x) => x && x.id === fallId) || null;
+    if (!jetzt || !alt || jetzt.ts !== ts) throw sagbar(RUECK_TEXT.geaendert);   // eine inzwischen gekommene Antwort wird nie überschrieben
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...w, ts: new Date().toISOString(), schichten: { ...w.schichten, [schichtKey]: alt } } });
+    if (fall && fall.status !== "entschieden") await bestaetigungTueren1224.rueck.fallErledigt(fallId, wer);
+    if (fall) glockenErledigt([`abwesenheit-konflikt:${fall.tag}:${fall.schichtKey}`, `abwesenheit-konflikt-ma:${fall.tag}:${fall.schichtKey}`]);
+    await spure({ aktion: "abwesenheit_abgleich_zurueckgenommen", akteur: wer, vorher: "aufgehoben", nachher: "bestaetigt", grund: clean(grund), ref: { ...(fall ? { tag: fall.tag, name: fall.name } : {}), fallId } });
+    frisch(); return alt;
   },
   async fallErledigt(id, wer) {
     const von = (l) => arr(l).find((x) => x && x.id === id) || null, vor = von(await sGet(FAELLE_KEY, []));

@@ -15,7 +15,7 @@ import { antwort, nichtGemessen, quelleVon, zahlWort, ABSICHT } from "./vertrag.
 import { schalterAn } from "../../schalterKarte.js";   // I150e (19.12) : fix:assistent_ma_abwesend_1219, AUS = les réponses d'avant
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { weekEinsaetze, weekIndexForDate, problemSchichten, blockDays, nextShifts, geplanteSchicht } from "../../woche.js";
-import { dayDate, isoDay } from "../../dates.js";
+import { dayDate, isoDay, isoWeek } from "../../dates.js";
 import { SPUREN, spurVon } from "../../schichtSpuren.js";
 import { quelleLesen, entscheidungenFuer } from "../../entscheidungen.js";
 import { offenePosten } from "../../../modules/einsatzsteuerung/wochePruefen.js";
@@ -76,6 +76,10 @@ function wocheWahl(p, welt) {
   let basis = jetztVon(welt); let iso = null; let tag = null;
   if (z.iso) { basis = ausIso(z.iso) || basis; iso = z.iso; }
   else if (z.naechsteWoche) basis = new Date(basis.getTime() + 7 * 864e5);
+  else if (z.kw != null && Number.isInteger(Number(z.kw))) {   // A5 25.12 : « wochenplan kw 53 » zeigte die laufende Woche ; es gilt die genannte, die nächstliegende, sonst « noch kein Wochenplan »
+    const heute = basis.getTime(), l = weeks.map((w, i) => ({ i, d: w && w.monday ? dayDate(w.monday, 3) : null })).filter((x) => x.d && isoWeek(x.d) === Number(z.kw)).sort((a, b) => Math.abs(a.d.getTime() - heute) - Math.abs(b.d.getTime() - heute));
+    return { weeks, week: l.length ? weeks[l[0].i] : null, tag: l.length && Number.isInteger(z.wochentag) ? z.wochentag : null, spur: spurVon(z.spur) };
+  }
   const wi = weekIndexForDate({ weeks }, basis);
   const week = wi >= 0 ? weeks[wi] : null;
   if (week && iso) tag = tagIndex(week, iso);

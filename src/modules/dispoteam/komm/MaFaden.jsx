@@ -14,7 +14,8 @@ import { anrufHref } from "../../../lib/kontakt.js";
 import { mitteilungNotif } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { Ic } from "./kommTeile.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import PlanVorher from "../../mitteilungen/components/PlanVorher.jsx";
+import { chatFrageStellen, kannWily } from "../../wilyChat1225/post.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";   // team:wily_aus_chat_1225
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
 import { useChatDiktat } from "../../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../../chat/diktat/ChatDiktat.jsx"; import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
@@ -33,8 +34,9 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
   // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé
   // (« Ein anderes Gerät war schneller »), le texte reste dans le champ, prêt à renvoyer ; pas de cloche pour un message refusé.
   const [sendet, setSendet] = useState(false);
-  const senden = async () => {
-    const t = clean(text); if (!t || !kann || sendet) return;
+  const feld = { wort: text, topic, zitat };
+  const senden = async (wily = null) => {   // `wily` { wort, topic, zitat } : das Ergebnis aus « Wily damit beauftragen » (team:wily_aus_chat_1225), derselbe Weg ; das Feld bleibt, wie es ist
+    const { wort, topic, zitat } = wily || feld, t = clean(wort); if (!t || !kann || sendet) return;
     const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat });
     setSendet(true);
     let ok;
@@ -42,8 +44,10 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
     if (ok === false) return;
     const n = mitteilungNotif(ma.id, { msgId: m.id, text: t, von, thema: TOPICS[topic] || "" });
     if (n) Promise.resolve().then(() => notificationsRepository.sendeAlle([n])).catch((e) => console.warn("[team] mitteilung", e));   // best-effort, comme MsgsView : un message écrit ne se dé-écrit pas
+    if (wily) return true;
     setText(""); setZitat(null);
   };
+  const wily = (m, i) => { setGewaehlt(null); chatFrageStellen({ text: m.text, von: ma.name, am: m.ts || null, vorher: faden.slice(Math.max(0, i - 12), i).filter((x) => x.text).map((x) => ({ text: x.text, von: x.from === "dispo" ? x.von || "" : ma.name, am: x.ts || null })), chat: ma.name, mitarbeiter: ma.name, senden: erlaubt.includes(msgTopic(m)) ? (t) => senden({ wort: t, topic: msgTopic(m), zitat: msgZitat(m, ma.name) }) : null }); };
   const antworten = (m) => { const z = msgZitat(m, ma.name); if (!z) return; setZitat(z); setGewaehlt(null); if (erlaubt.includes(msgTopic(m))) setTopic(msgTopic(m)); if (ta.current) ta.current.focus(); };
   const tel = ma.tel ? anrufHref(ma.tel) : "";
   const grund = nurLesen ? tt("In der Ansicht nur lesen") : !erlaubt.length ? tt("Dein Profil schreibt Mitarbeitern zu keinem Thema") : "";
@@ -66,10 +70,11 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
               <div className="bub" onClick={kann ? () => setGewaehlt((x) => (x === m.id ? null : m.id)) : undefined}>
                 {z && <button type="button" className="km-zitat" onClick={(e) => { e.stopPropagation(); zuZitat(box.current, z.id); }} data-anker="team.ma.zitat"><b>{z.name}</b><span>{z.text}</span></button>}
                 {(first || msgTopic(m) !== msgTopic(faden[i - 1])) && <div className="label km-ma-thema">{tt(TOPICS[msgTopic(m)] || "Allgemein")}{mein && m.von ? " · " + m.von : ""}</div>}
-                <span className="txt">{m.text}</span>
+                <span className="txt">{m.text}</span><PlanVorher m={m} />
                 <span className="meta">{uhr(m.ts)}</span>
                 {kann && msgZitat(m, ma.name) && <button type="button" className="km-antw" aria-label={tt("Antworten")} title={tt("Antworten")} data-zeigen={gewaehlt === m.id ? "ja" : undefined}
                   onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="team.ma.antworten"><Ic n="reply" /><span>{tt("Antworten")}</span></button>}
+                {kann && kannWily(m, mein) && <button type="button" className="km-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); wily(m, i); }} data-anker="team.wily-beauftragen"><JosanMarke /><span>{tt("Wily damit beauftragen")}</span></button>}
               </div>
             </div>);
         })}

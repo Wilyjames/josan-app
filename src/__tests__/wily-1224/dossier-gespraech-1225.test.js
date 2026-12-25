@@ -19,6 +19,10 @@ it("aus der Liste der Lage, und « später » gilt für heute", async () => {
   expect(texte((await beginnt("master", o)).f)).toMatch(/^Eine Sache ist fertig vorbereitet\./u); expect(await beginnt("master", { ...o, liste: { gelesen: false } })).toEqual({ warten: true }); expect(await beginnt("master", { ...o, loesen: () => null })).toEqual({ warten: true }); expect(await beginnt("mitarbeiter", o)).toBe(null); expect(await beginnt("master", { ...o, lesen: { ...o.lesen, machbar: async () => () => false } })).toEqual({ warten: true });   // der Knopf, der nichts ausrichten könnte, ist nicht « fertig »
   heuteNichtMehr("master", { jetzt, speicher }); expect(await beginnt("master", o)).toBe(null); expect(await beginnt("master", { ...o, jetzt: new Date("2026-12-25T09:00:00+01:00") })).not.toBe(null);
 });
+it("Einsatzleitung : erst lesen, dann urteilen, auch über die Zeilen der anderen (Z4 25.12 : V8 blieb leer)", async () => {
+  const gelesen = [], e = (id, meins) => ({ id, ids: [id], regel: "beleg_fehlt", was: `Sache ${id}`, warum: "", tag: "2026-12-24", rang: 1, art: "fakt", meins }), liste = { gelesen: true, eintraege: [e("a", true), e("b", false)], vorn: [] };
+  await beginnt("einsatzleiter", { jetzt, speicher: { getItem: () => null, setItem() {} }, wer: { ...wer, drole: "einsatzleiter" }, liste, loesen: (l) => ({ ursache: "zusage", dinge: [{ id: l[0].id, art: "zusage" }], eigen: true }), lesen: { wissen: async (x) => { gelesen.push(x.dinge[0].id); }, machbar: async () => null } }); expect(gelesen.sort()).toEqual(["a", "b"]);
+});
 it("der Anfang ist kurz : jede Sache einmal, ohne Kürzel aus den Daten (Chef, 25.12.)", () => {
   expect(sauber("Kein Bett gebucht · TEST")).toBe("Kein Bett gebucht"); expect(sauber("Posten offen · BS 12 · Funktion 150 SA · Testdorf BÜ")).toBe("Posten offen · Testdorf BÜ"); expect(sauber("Beleg fehlt · Beleg fehlt")).toBe("Beleg fehlt"); expect(sauber("Funktion fehlt · Testdorf BÜ")).toBe("Funktion fehlt · Testdorf BÜ"); expect(sauber("BSW Lager · Testdorf BÜ")).toBe("BSW Lager · Testdorf BÜ");
 });

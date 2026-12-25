@@ -142,12 +142,17 @@
    ]
   },
   "src/modules/projekte/nachtragTerrainRepository.js": {
-   "lignes": 153,
+   "lignes": 154,
    "tranches": [
     [
      1,
      153,
      "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     154,
+     154,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : le dépôt redevient un objet nu et pontFrueh est appelé après lui : l'inventaire des portes relit ses méthodes ; mêmes écritures, même file du pont"
     ]
    ]
   },
@@ -272,7 +277,7 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 994,
+   "lignes": 996,
    "tranches": [
     [
      1,
@@ -298,6 +303,11 @@
      967,
      994,
      "Changement depuis le registre, relu le 25.12 (diff entier) : nachtragBild1224 et nachtragZurueckstellen : la décision d'un Nachtrag se reprend à l'image d'avant, motif obligatoire, droit nachtrag_entscheiden, Verlauf, cloches retirées."
+    ],
+    [
+     995,
+     996,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : aktenRepository : même retournement que nachtragTerrain (objet nu, pontFrueh après) ; anlegen : un Kunde fermé aux nouveaux ordres refuse le Projekt avec sa raison (kundeSperreText) ; Stammdaten illisibles : comme avant, pas de refus"
     ]
    ]
   },
@@ -2470,10 +2480,10 @@
    "titre_de": "Art des Auftrags und Vertragspriorität setzen",
    "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
    "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
+    "src/modules/projekte/vertragsdaten.js:98"
    ],
    "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
+    "src/modules/projekte/vertragsdaten.js:92"
    ],
    "ecrit": [
     {
@@ -3262,7 +3272,7 @@
     "projekte.checklistePunktAbzeichnen",
     "ln.lnwAkteAnlegen"
    ],
-   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-65) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch"
+   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-67) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch"
   },
   {
    "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (bereich « konformitaet »)",
@@ -3331,7 +3341,7 @@
  ],
  "stufen_befunde": [
   "Domaine projekte (lot projekte2) : 0 lecteur de niveau dans les 36 fichiers (aucun autopilotStufe / autopilotDarf / zwilling_autonomie) — confirme le befund_start de d2-stufen-referenz.json pour les portes (repository.js, nachtragTerrainRepository.js, qmFreigabe.js, projektDokuRepository.js).",
-  "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:216-222, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
+  "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:220-226, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte.",
   "Le seuil d'alarme par projet (projekt.tracker.alarm, sinon lvSchwelle — src/modules/projekte/trackerEinstellungen.js:43) est un vrai réglage qui agit : il commande les cloches lv-alarm et lv-verbrauch (lvVerbrauch1213.js:51, lvLose.js:186) et le job serveur (20261213200000:11). Il règle le QUAND du niveau 1, pas le niveau.",
   "Deux automatismes de niveau 1 tournent sans niveau : la cloche lv-verbrauch (navigateur LvWaechter.jsx:45 ou cron n3-lv-verbrauch 05:23) et l'événement jumeau neuer_auftrag à la création d'un projet (repository.js:365). Ils ne s'arrêtent pas sous un niveau « 0 » et ne montent pas au-delà de 1.",
   "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1787).",

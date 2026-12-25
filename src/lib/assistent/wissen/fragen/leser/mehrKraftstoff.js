@@ -17,6 +17,11 @@ export const MEHR_KRAFTSTOFF = {
   "fuel-f8": {
     titel: "Getankte Liter", quelle: "Kraftstoff (Liter aus Anfragen und Tankbelegen)", ansicht: "fuel", braucht: K,
     leser(x) {
+      if (/\bvergleich\b/i.test(txt(x.f.text))) {   // S2 25.12 : dieses Jahr bis heute gegen dieselben Tage im letzten Jahr ; Betrag vom Beleg, sonst der genehmigte
+        const j = +x.heute.slice(0, 4), rest = x.heute.slice(4) === "-02-29" ? "-02-28" : x.heute.slice(4), teil = (y) => { const l = alle(x).filter((a) => istGenehmigt(a.status) && inZeit(tag(a), { von: `${y}-01-01`, bis: `${y}${rest}` })), g = (a) => +(a.beleg && a.beleg.belegBetrag) || +a.betragFreigegeben || 0; return { n: l.length, euro: l.reduce((s, a) => s + g(a), 0), liter: l.reduce((s, a) => s + (literVon(a) || 0), 0) }; }, neu = teil(j), vor = teil(j - 1), d = neu.euro - vor.euro, zeile = (y, t) => ({ text: `${y} bis ${datum(`${y}${rest}`)}: ${euro(t.euro)}, ${zahl(t.liter, 1)} Liter, ${zahlWort(t.n, "Tankung", "Tankungen")}`, ziel: FUEL });
+        if (!vor.n) return satz(`${j}: Bis heute ${euro(neu.euro)} für Kraftstoff. Aus ${j - 1} ist keine Tankung in der App, ein Vergleich geht deshalb nicht.`, [zeile(j, neu)], { ziel: FUEL });
+        return satz(`${Math.abs(d) < 0.5 ? `Ihr liegt gleich wie ${j - 1}` : `Ihr liegt ${euro(Math.abs(d))} ${d > 0 ? "über" : "unter"} ${j - 1}`}${vor.euro > 0 && Math.abs(d) >= 0.5 ? `, das sind ${zahl(Math.abs(d) / vor.euro * 100, 0)} Prozent` : ""}.`, [zeile(j, neu), zeile(j - 1, vor)], { ziel: FUEL, grenze: "Verglichen sind dieselben Tage. Der Betrag kommt vom Beleg, sonst aus der genehmigten Anfrage." });
+      }
       const z = zeitraum(x.f, "monat"), l = alle(x).filter((a) => istGenehmigt(a.status) && inZeit(tag(a), z)), mit = l.map((a) => ({ a, n: literVon(a) })).filter((e) => e.n != null), ohne = l.length - mit.length, summe = mit.reduce((s, e) => s + e.n, 0); if (x.f.person) z.wort = `${x.f.person}, ${z.wort}`;
       if (!l.length) return satz(`${z.wort}: Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL });
       const fehlt = ohne ? `Bei ${zahlWort(ohne, "Anfrage", "Anfragen")} steht keine Menge.` : "";

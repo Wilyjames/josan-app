@@ -184,13 +184,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"), folgen: folgeFuer("fg_nein", { v }),
+    const folge = folgeFuer("fg_nein", { v }, tt("Ablehnen")), a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"), folgen: folge,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok) return;
     const grund = a.text;
     try {
       await fahrgemeinschaftAblehnen({ vorschlag: v, grund, akteur, drole });
-      toast && toast(tt("Abgelehnt — dokumentiert, neue Analyse möglich"));
+      toast && toast(tt("Abgelehnt — dokumentiert, neue Analyse möglich")); folgeTun(folge);
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
@@ -536,7 +536,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                               { fahrerId: (ma && ma.id) || null, fahrerName: n.text, fuehrerscheine },
                               grund, akteur);
                             toast && toast(tt("Fahrer gewechselt — alle Beteiligten sind informiert"));
-                          }, { folgen: folgeFuer("fg_fahrer", { f, neu: { maId: ma.id, name: ma.name } }) });
+                          }, { folgen: folgeFuer("fg_fahrer", { f, neu: { maId: ma.id, name: ma.name } }, tt("Fahrer wechseln")) });
                       }}>🔁 {tt("Fahrer wechseln")}</button>}
                   {/* ============================================================
                       17.09.2026, bloc BE — QUATRE BOUTONS D'ÉCRITURE SANS

@@ -5474,6 +5474,40 @@
    "text": "Le Master appelle la porte de lecture « bestaetigungRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|bestaetigungRueckweg.abwesenheitAufheben#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRueckweg.abwesenheitAufheben, src/modules/bestaetigung/rueckweg1224.js:66)",
+   "tor": "bestaetigungRueckweg.abwesenheitAufheben",
+   "torOrt": "src/modules/bestaetigung/rueckweg1224.js:66",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:bestaetigungRueckweg.abwesenheitAufheben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « bestaetigungRueckweg.abwesenheitAufheben » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|bestaetigungRueckweg.fallErledigt#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -5482,9 +5516,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRueckweg.fallErledigt, src/modules/bestaetigung/rueckweg1224.js:65)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRueckweg.fallErledigt, src/modules/bestaetigung/rueckweg1224.js:80)",
    "tor": "bestaetigungRueckweg.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/rueckweg1224.js:65",
+   "torOrt": "src/modules/bestaetigung/rueckweg1224.js:80",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7269,9 +7303,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fgProblemRepository.liste, src/modules/fahrgemeinschaft/repository.js:1583)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fgProblemRepository.liste, src/modules/fahrgemeinschaft/repository.js:1589)",
    "tor": "fgProblemRepository.liste",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1583",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1589",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -7303,9 +7337,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fgRegelnRepository.lesen, src/modules/fahrgemeinschaft/repository.js:1525)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#fgRegelnRepository.lesen, src/modules/fahrgemeinschaft/repository.js:1531)",
    "tor": "fgRegelnRepository.lesen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1525",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1531",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9775,9 +9809,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:617)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:619)",
    "tor": "projekteRepository.kataloge",
-   "torOrt": "src/modules/projekte/repository.js:617",
+   "torOrt": "src/modules/projekte/repository.js:619",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9809,9 +9843,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.liste, src/modules/projekte/repository.js:326)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.liste, src/modules/projekte/repository.js:327)",
    "tor": "projekteRepository.liste",
-   "torOrt": "src/modules/projekte/repository.js:326",
+   "torOrt": "src/modules/projekte/repository.js:327",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9843,9 +9877,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:632)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:634)",
    "tor": "projekteRepository.nachtraege",
-   "torOrt": "src/modules/projekte/repository.js:632",
+   "torOrt": "src/modules/projekte/repository.js:634",
    "lesung": true,
    "eingabe": {
     "lesung": []

@@ -1,0 +1,580 @@
+resturlaub_excel	mundart	Mach mer a Excel mit de restliche Urlaubstäg	-
+resturlaub_excel	mundart	Schick ma die Restdäg vom Urlaub als Excel rüber, gell	-
+resturlaub_excel	mundart	Hau ma den Resturlaub in ne Excel rein, wa	-
+resturlaub_excel	mundart	Donn mer dä Räßurlaub als Excel-Dingens	-
+resturlaub_excel	mundart	Ik brukk de överblewen Urlaubsdaag as Excel-Tabell, klor?	-
+resturlaub_excel	diktat	rest urlaub als ex cel bitte	-
+resturlaub_excel	diktat	ähm eine ex zell liste wer noch wie viel urlaub hat	-
+resturlaub_excel	diktat	resturlaubs tabelle exel aller mit arbeiter erstellen	-
+resturlaub_excel	diktat	gib mir den rest ur laub als exsel datei	-
+resturlaub_excel	ohnewort	Die Steuerberaterin will schwarz auf weiß in einer Tabelle sehen, wie viele Tage jeder noch offen hat	-
+resturlaub_excel	ohnewort	Ich muss fürs Jahresende rechnen, was an offenen Urlaubstagen rumliegt, am liebsten in Excel	-
+resturlaub_excel	ohnewort	Der Chef will die offenen Tage der ganzen Mannschaft sortieren können, bau ihm eine Tabelle	-
+resturlaub_excel	ohnewort	Zum Nachrechnen brauch ich pro Kopf, was noch nicht verbraucht ist, als xlsx	-
+resturlaub_excel	wenigdeutsch	Excel mit Urlaub was noch übrig, alle Leute	-
+resturlaub_excel	wenigdeutsch	Rest Urlaub Tabelle machen für ich	-
+resturlaub_excel	rede	Du, wir haben nachher Besprechung wegen der Urlaubsplanung, zieh mir doch vorher noch den Resturlaub aller Leute als Excel raus	-
+resturlaub_excel	rede	Guten Morgen Wily, bevor das Jahr rum ist will ich den Überblick, exportier bitte die verbleibenden Urlaubstage in eine Exceldatei	-
+resturlaub_excel	kurz	Resturlaubsliste als Excel	-
+resturlaub_excel	zwei	Gib mir den Resturlaub als Excel und schick die Datei an die Chefin	-
+resturlaub_excel	fehlt	Mach mir eine Excel davon, was die Leute noch an Tagen haben, für welches Jahr sag ich nicht	fragt=wann
+urlaub_entscheiden	mundart	Em Linus sein Urlaub genehmig i, mach den durch	wer=Linus Tannreich; text=genehmigen
+urlaub_entscheiden	mundart	D Alba kriagt den Urlaub ned, lehn ab	wer=Alba Testmann; text=ablehnen
+urlaub_entscheiden	mundart	Den Antrach vom Joris uff Urlaub kannste abnicken, wa	wer=Joris Fernbach; text=genehmigen
+urlaub_entscheiden	mundart	Dem Piet singe Urlaub es avjelehnt, zo vill fähle	wer=Piet Entwurf; text=ablehnen: zu viele fehlen
+urlaub_entscheiden	mundart	Cleo ehren Urlaub geiht kloor, seg ja	wer=Cleo Musterfeld; text=genehmigen
+urlaub_entscheiden	diktat	be stätige den ur laub von sver re	wer=Sverre Morgental; text=genehmigen
+urlaub_entscheiden	diktat	arvid urlaubs antrag ab lehnen zu viele weg	wer=Arvid Brachfeld; text=ablehnen: zu viele weg
+urlaub_entscheiden	diktat	ähm dem dario sein urlaub ja also genehmigt	wer=Dario Beispiel; text=genehmigen
+urlaub_entscheiden	diktat	elif den ur laub am dreißigsten zwölften be willigen	wer=Elif Übungsberg; wann=30.12.2026; text=genehmigen
+urlaub_entscheiden	ohnewort	Enno darf an den Tagen, die er haben wollte, wegbleiben, sag ihm offiziell ja	wer=Enno Sandmark; text=genehmigen
+urlaub_entscheiden	ohnewort	Bruno will Silvester weg, das können wir uns nicht leisten	wer=Bruno Probst-Probe; wann=31.12.2026; text=ablehnen
+urlaub_entscheiden	ohnewort	Was Linus da für Januar haben will, geht in Ordnung von meiner Seite	wer=Linus Tannreich; text=genehmigen
+urlaub_entscheiden	ohnewort	Die Alba hat angefragt wegen freien Tagen, leider nein, Kunde Eins braucht uns	wer=Alba Testmann; text=ablehnen: Kunde Eins braucht uns
+urlaub_entscheiden	wenigdeutsch	Joris Urlaub ja, ich sage okay	wer=Joris Fernbach; text=genehmigen
+urlaub_entscheiden	wenigdeutsch	Arvid Urlaub nein, viel Arbeit	wer=Arvid Brachfeld; text=ablehnen: viel Arbeit
+urlaub_entscheiden	rede	Du, ich hab mir den Kalender angeschaut und mit dem Teamleiter geredet, Sverres Urlaubsantrag kannst du so annehmen	wer=Sverre Morgental; text=genehmigen
+urlaub_entscheiden	rede	Hallo Wily, tut mir leid für Cleo, aber in der Woche sind schon drei Leute weg, ihr Urlaubsantrag wird abgelehnt	wer=Cleo Musterfeld; text=ablehnen: drei Leute weg
+urlaub_entscheiden	kurz	Pietsurlaub: genehmigt	wer=Piet Entwurf; text=genehmigen
+urlaub_entscheiden	zwei	Lehn Darios Urlaub ab und schreib ihm warum, nämlich Personalmangel	wer=Dario Beispiel; text=ablehnen: Personalmangel
+urlaub_entscheiden	fehlt	Den Urlaubsantrag kannst du genehmigen	fragt=wer; text=genehmigen
+urlaub_oeffnen	mundart	Mach em Linus sei Urlaubsentscheidung nomol uff, i hab mi vertan	wer=Linus Tannreich
+urlaub_oeffnen	mundart	D Alba ihrn Urlaub muaß i no amoi oschaun, nimm d Genehmigung zruck	wer=Alba Testmann
+urlaub_oeffnen	mundart	Den Joris sein Urlaub setzte wieder uff offen, det Datum stimmt nich	wer=Joris Fernbach; text=falsches Datum
+urlaub_oeffnen	mundart	Dä Piet singe Urlaub: die Avlehnung nemm ich zeröck	wer=Piet Entwurf
+urlaub_oeffnen	mundart	Maak den Bescheed över Cleo ehren Urlaub weer apen	wer=Cleo Musterfeld
+urlaub_oeffnen	diktat	öffne den ur laub von sver re wieder	wer=Sverre Morgental
+urlaub_oeffnen	diktat	ent scheidung zu arvid urlaub zurück nehmen war falsch	wer=Arvid Brachfeld
+urlaub_oeffnen	diktat	ähm der genehmigte urlaub vom dario der muss wieder auf offen	wer=Dario Beispiel
+urlaub_oeffnen	diktat	elif urlaub wie der auf machen falsches datum	wer=Elif Übungsberg; text=falsches Datum
+urlaub_oeffnen	ohnewort	Ich hab Enno zu früh Ja gesagt zu den freien Tagen, das will ich nochmal in der Schwebe haben	wer=Enno Sandmark
+urlaub_oeffnen	ohnewort	Bei Bruno war mein Nein voreilig, leg den Urlaubsantrag wieder auf den Stapel	wer=Bruno Probst-Probe
+urlaub_oeffnen	ohnewort	Die Zusage an Linus für seine Ferien gilt erst mal nicht, ich muss das neu überlegen	wer=Linus Tannreich
+urlaub_oeffnen	ohnewort	Alba hat ein anderes Datum gemeint, als ich durchgewunken habe, das Ganze muss zurück auf unentschieden	wer=Alba Testmann
+urlaub_oeffnen	wenigdeutsch	Joris Urlaub ich ja gedrückt falsch, wieder offen	wer=Joris Fernbach
+urlaub_oeffnen	wenigdeutsch	Arvid Urlaub Nein weg, noch mal prüfen	wer=Arvid Brachfeld
+urlaub_oeffnen	rede	Du, ich glaub ich hab beim Sverre auf den falschen Knopf gehauen, hol seinen Urlaub bitte aus genehmigt wieder auf offen zurück	wer=Sverre Morgental
+urlaub_oeffnen	rede	Servus, nachdem der Kunde abgesagt hat, will ich die Ablehnung von Cleos Urlaub rückgängig machen und neu entscheiden	wer=Cleo Musterfeld; text=Kunde hat abgesagt
+urlaub_oeffnen	kurz	Piet-Urlaub wieder öffnen	wer=Piet Entwurf
+urlaub_oeffnen	zwei	Öffne Darios Urlaubsentscheidung wieder und frag ihn nach dem richtigen Datum	wer=Dario Beispiel
+urlaub_oeffnen	fehlt	Die Urlaubsentscheidung von vorhin war falsch, mach sie wieder auf	fragt=wer
+urlaub_stornieren	mundart	Da Linus kimmt doch schaffa, streich sein Urlaub	wer=Linus Tannreich
+urlaub_stornieren	mundart	D Alba will ihrn Urlaub nimmer, schmeiß den Antrach weg	wer=Alba Testmann
+urlaub_stornieren	mundart	Cancel ma dem Joris sein Urlaub, der bleibt hier, wa	wer=Joris Fernbach
+urlaub_stornieren	mundart	Dä Sverre verzichtet op singe Urlaub, donn dä storniere	wer=Sverre Morgental
+urlaub_stornieren	mundart	Piet sien Urlaub fallt weg, he kümmt doch arbeiden	wer=Piet Entwurf; text=kommt doch zur Arbeit
+urlaub_stornieren	diktat	stor niere den ur laub von ar vid	wer=Arvid Brachfeld
+urlaub_stornieren	diktat	cleo ur laub strei chen kommt doch	wer=Cleo Musterfeld; text=kommt doch
+urlaub_stornieren	diktat	ähm der urlaubs antrag von dario der kann gecancelt werden	wer=Dario Beispiel
+urlaub_stornieren	diktat	elif urlaub an nullieren sie hat zurück ge zogen	wer=Elif Übungsberg; text=zurückgezogen
+urlaub_stornieren	ohnewort	Enno seine Reise fällt ins Wasser, er ist nun doch die ganze Zeit da	wer=Enno Sandmark
+urlaub_stornieren	ohnewort	Bruno will die beantragten freien Tage gar nicht mehr haben	wer=Bruno Probst-Probe
+urlaub_stornieren	ohnewort	Die Hochzeit, für die Linus frei wollte, ist abgeblasen, er tritt ganz normal an	wer=Linus Tannreich
+urlaub_stornieren	ohnewort	Alba hat es sich anders überlegt und hebt sich die Tage lieber für den Sommer auf	wer=Alba Testmann
+urlaub_stornieren	wenigdeutsch	Joris kein Urlaub mehr wollen, bitte löschen	wer=Joris Fernbach
+urlaub_stornieren	wenigdeutsch	Arvid Ferien kaputt, er kommt Arbeit	wer=Arvid Brachfeld
+urlaub_stornieren	rede	Du, Sverre hat mich gerade angerufen, sein Flug wurde gestrichen, du kannst also seinen Urlaub komplett stornieren, er arbeitet	wer=Sverre Morgental
+urlaub_stornieren	rede	Hallo, die Cleo hat mir geschrieben, dass sie den Urlaubsantrag zurückzieht, nimm den bitte aus dem System	wer=Cleo Musterfeld
+urlaub_stornieren	kurz	Urlaubsstorno Piet	wer=Piet Entwurf
+urlaub_stornieren	zwei	Storniere Darios Urlaub und plan ihn dafür in Testdorf ein	wer=Dario Beispiel
+urlaub_stornieren	fehlt	Der Urlaub soll storniert werden, er kommt doch zur Arbeit	fragt=wer
+krank_eintragen	mundart	Trag da Linus als krank ei, vom Mändig bis Mittwoch	wer=Linus Tannreich; wann=28.12.2026-30.12.2026
+krank_eintragen	mundart	Schreib d Alba krank für heit	wer=Alba Testmann; wann=24.12.2026
+krank_eintragen	mundart	Mach ne Krankmeldung für'n Joris, ab morjen bis Sonntach	wer=Joris Fernbach; wann=25.12.2026-27.12.2026
+krank_eintragen	mundart	Dä Sverre muss als krank drin stonn, Mondaach bes Friedaach	wer=Sverre Morgental; wann=28.12.2026-01.01.2027
+krank_eintragen	mundart	Piet krank inschrieven, vun vundaag bet Dingsdag	wer=Piet Entwurf; wann=24.12.2026-29.12.2026
+krank_eintragen	diktat	krank meldung arvid acht und zwanzigster bis ein und dreißigster	wer=Arvid Brachfeld; wann=28.12.2026-31.12.2026
+krank_eintragen	diktat	mel de cleo für morgen krank	wer=Cleo Musterfeld; wann=25.12.2026
+krank_eintragen	diktat	ähm trag den dario also den dario krank ein montag	wer=Dario Beispiel; wann=28.12.2026
+krank_eintragen	diktat	elif übungs berg krankheit ab heute bis zweiter januar	wer=Elif Übungsberg; wann=24.12.2026-02.01.2027
+krank_eintragen	ohnewort	Enno liegt mit Magen-Darm flach und hat ein Attest bis Mittwoch, das muss in die Akte	wer=Enno Sandmark; wann=24.12.2026-30.12.2026
+krank_eintragen	ohnewort	Vom Arzt kam der Schein für Bruno, gültig 28. bis 8. Januar	wer=Bruno Probst-Probe; wann=28.12.2026-08.01.2027
+krank_eintragen	ohnewort	Linus hat sich den Fuß gebrochen, der fällt bis Ende Januar aus, vermerk das bei ihm	wer=Linus Tannreich; wann=24.12.2026-31.01.2027
+krank_eintragen	ohnewort	Alba kuriert von Montag an eine Lungenentzündung aus, zwei Wochen mindestens	wer=Alba Testmann; wann=28.12.2026-10.01.2027
+krank_eintragen	wenigdeutsch	Joris krank Zettel Doktor, Montag bis Freitag, du schreiben	wer=Joris Fernbach; wann=28.12.2026-01.01.2027
+krank_eintragen	wenigdeutsch	Arvid Fieber, heute und morgen nicht Arbeit, eintragen krank	wer=Arvid Brachfeld; wann=24.12.2026-25.12.2026
+krank_eintragen	rede	Du, die Frau vom Sverre hat im Büro angerufen, er liegt mit Grippe im Bett, erfass bitte die Krankmeldung bis Donnerstag	wer=Sverre Morgental; wann=24.12.2026-31.12.2026
+krank_eintragen	rede	Hallo Wily, eben kam die Mail von Cleo mit der Bescheinigung, sie ist von Dienstag bis Donnerstag krankgeschrieben, bitte hinterlegen	wer=Cleo Musterfeld; wann=29.12.2026-31.12.2026
+krank_eintragen	kurz	Krankmeldung Piet Montag	wer=Piet Entwurf; wann=28.12.2026
+krank_eintragen	zwei	Trag Dario bis Mittwoch krank ein und such für Montag einen Ersatz	wer=Dario Beispiel; wann=24.12.2026-30.12.2026
+krank_eintragen	fehlt	Leg eine Krankmeldung für Elif an	wer=Elif Übungsberg; fragt=wann
+krank_gesagt	mundart	Da Enno is krank, heit kimmt der nimma	wer=Enno Sandmark; wann=24.12.2026
+krank_gesagt	mundart	Dr Linus hot d Scheißerei, der bleibt morga drhoim	wer=Linus Tannreich; wann=25.12.2026
+krank_gesagt	mundart	De Alba hat's Fieba erwischt, die is heut nich da, wa	wer=Alba Testmann; wann=24.12.2026
+krank_gesagt	mundart	Dä Joris es am kotze, dat wird hück nix	wer=Joris Fernbach; wann=24.12.2026
+krank_gesagt	mundart	Sverre liggt mit Grippe in't Bett, Mandag fallt he ut	wer=Sverre Morgental; wann=28.12.2026
+krank_gesagt	diktat	piet ist heute krank	wer=Piet Entwurf; wann=24.12.2026
+krank_gesagt	diktat	der ar vid hat sich krank ge meldet für morgen	wer=Arvid Brachfeld; wann=25.12.2026
+krank_gesagt	diktat	ähm cleo ne die ist krank seit heut früh	wer=Cleo Musterfeld; wann=24.12.2026
+krank_gesagt	diktat	dario mi gräne fällt montag krank heits bedingt aus	wer=Dario Beispiel; wann=28.12.2026
+krank_gesagt	ohnewort	Elif hat die ganze Nacht gebrochen und steht heute nicht auf	wer=Elif Übungsberg; wann=24.12.2026
+krank_gesagt	ohnewort	Enno sitzt beim Arzt mit neununddreißig Fieber, den Tag kannst du vergessen	wer=Enno Sandmark; wann=24.12.2026
+krank_gesagt	ohnewort	Bruno hat sich den Rücken verrissen und kommt morgen nicht aus dem Bett	wer=Bruno Probst-Probe; wann=25.12.2026
+krank_gesagt	ohnewort	Beim Linus ist der Corona-Test positiv, ab heute isser raus	wer=Linus Tannreich; wann=24.12.2026
+krank_gesagt	wenigdeutsch	Alba Bauch weh viel, heute nix kommen	wer=Alba Testmann; wann=24.12.2026
+krank_gesagt	wenigdeutsch	Joris heute krank, Kopf und Hals	wer=Joris Fernbach; wann=24.12.2026
+krank_gesagt	rede	Du, grad hat mich der Arvid aus dem Auto angerufen, ihm ist total übel und er ist umgekehrt, er ist für heute krank	wer=Arvid Brachfeld; wann=24.12.2026
+krank_gesagt	rede	Morgen Wily, schlechte Nachricht von der Baustelle, der Sverre hat sich krank abgemeldet und fehlt uns heute	wer=Sverre Morgental; wann=24.12.2026
+krank_gesagt	kurz	Cleo heute krank	wer=Cleo Musterfeld; wann=24.12.2026
+krank_gesagt	zwei	Piet ist heute krank, sag dem Teamleiter Bescheid	wer=Piet Entwurf; wann=24.12.2026
+krank_gesagt	fehlt	Einer von den Jungs hat sich heute krank gemeldet	wann=24.12.2026; fragt=wer
+urlaub_vorbereiten	mundart	Richt ma d Urlaubsgenehmigung vom Linus her, i unterschreib später	wer=Linus Tannreich
+urlaub_vorbereiten	mundart	Bereit amol der Alba ihr Urlaubsgenehmigung vor, gell	wer=Alba Testmann
+urlaub_vorbereiten	mundart	Mach ma die Jenehmigung für'n Joris seinen Urlaub fertig, noch nich raushauen	wer=Joris Fernbach
+urlaub_vorbereiten	mundart	Donn dä Sverre singe Urlaub för et Jenehmije parat lääje	wer=Sverre Morgental
+urlaub_vorbereiten	mundart	Maak de Genehmigung för Piet sien Urlaub al mol kloor	wer=Piet Entwurf
+urlaub_vorbereiten	diktat	bereite die ge nehmigung vom ur laub von ar vid vor	wer=Arvid Brachfeld
+urlaub_vorbereiten	diktat	cleo urlaubs genehmigung vor bereiten	wer=Cleo Musterfeld
+urlaub_vorbereiten	diktat	ähm für dario die genehmigung also urlaub schon mal auf setzen	wer=Dario Beispiel
+urlaub_vorbereiten	diktat	elif ur laub genehmigung ent wurf machen	wer=Elif Übungsberg
+urlaub_vorbereiten	ohnewort	Ennos Urlaub will ich heute Abend absegnen, leg mir alles so hin, dass ich nur noch drücken muss	wer=Enno Sandmark
+urlaub_vorbereiten	ohnewort	Bei Bruno seinen freien Tagen soll das Ja schon fertig dastehen, abschicken tu ich selber	wer=Bruno Probst-Probe
+urlaub_vorbereiten	ohnewort	Die Chefin schaut nachher über den Urlaub von Linus, stell ihr die Zusage schon bereit	wer=Linus Tannreich
+urlaub_vorbereiten	ohnewort	Alba wartet auf ihren Bescheid, setz den positiven schon mal auf, raus geht er erst nach Rücksprache	wer=Alba Testmann
+urlaub_vorbereiten	wenigdeutsch	Joris Urlaub Papier ja fertig machen, noch nicht schicken	wer=Joris Fernbach
+urlaub_vorbereiten	wenigdeutsch	Arvid Genehmigung vorher machen, ich später gucken	wer=Arvid Brachfeld
+urlaub_vorbereiten	rede	Du, ich komm erst gegen Abend ins Büro, bereite mir bitte bis dahin die Genehmigung für Sverres Urlaub vor, ich prüf sie dann	wer=Sverre Morgental
+urlaub_vorbereiten	rede	Hallo Wily, Cleo fragt dauernd nach, mach doch die Urlaubsgenehmigung schon startklar, damit ich sie nach dem Meeting bestätigen kann	wer=Cleo Musterfeld
+urlaub_vorbereiten	kurz	Pietgenehmigung Urlaub vorbereiten	wer=Piet Entwurf
+urlaub_vorbereiten	zwei	Bereite Darios Urlaubsgenehmigung vor und zeig mir, wer in der Zeit sonst noch fehlt	wer=Dario Beispiel
+urlaub_vorbereiten	fehlt	Bereite mal die Urlaubsgenehmigung vor	fragt=wer
+urlaub_kurz	mundart	Gib em Linus vom Mändig bis Mittwoch frei, Urlaub	wer=Linus Tannreich; wann=28.12.2026-30.12.2026
+urlaub_kurz	mundart	D Alba kriagt Urlaub vom 4. bis zum 8. Januar	wer=Alba Testmann; wann=04.01.2027-08.01.2027
+urlaub_kurz	mundart	Jib dem Joris an Silvester Urlaub, wa	wer=Joris Fernbach; wann=31.12.2026
+urlaub_kurz	mundart	Jevv dem Sverre vum 11. bes 13. Janewar Urlaub	wer=Sverre Morgental; wann=11.01.2027-13.01.2027
+urlaub_kurz	mundart	Giv Piet Dingsdag un Middeweek Urlaub	wer=Piet Entwurf; wann=29.12.2026-30.12.2026
+urlaub_kurz	diktat	gib ar vid urlaub vom acht zehnten bis zwanzigsten ersten	wer=Arvid Brachfeld; wann=18.01.2027-20.01.2027
+urlaub_kurz	diktat	cleo frei tag erster januar ur laub geben	wer=Cleo Musterfeld; wann=01.01.2027
+urlaub_kurz	diktat	ähm dario kriegt urlaub also montag und diens tag	wer=Dario Beispiel; wann=28.12.2026-29.12.2026
+urlaub_kurz	diktat	elif von ein und zwanzigsten bis fünf und zwanzigsten januar urlaub ge ben	wer=Elif Übungsberg; wann=21.01.2027-25.01.2027
+urlaub_kurz	ohnewort	Enno will Anfang Februar, erster bis fünfter, zu seinen Eltern, soll er haben	wer=Enno Sandmark; wann=01.02.2027-05.02.2027
+urlaub_kurz	ohnewort	Bruno kann am Montag daheim bleiben, auf seine Urlaubstage	wer=Bruno Probst-Probe; wann=28.12.2026
+urlaub_kurz	ohnewort	Linus zieht am 15. Januar um, den Tag bekommt er von seinem Urlaubskontingent	wer=Linus Tannreich; wann=15.01.2027
+urlaub_kurz	ohnewort	Alba fliegt vom 8. bis 19. Februar weg, ich hab ihr das schon zugesagt, buch es	wer=Alba Testmann; wann=08.02.2027-19.02.2027
+urlaub_kurz	wenigdeutsch	Joris Ferien geben, 4 Januar bis 15 Januar	wer=Joris Fernbach; wann=04.01.2027-15.01.2027
+urlaub_kurz	wenigdeutsch	Arvid frei Donnerstag, Urlaub geben	wer=Arvid Brachfeld; wann=31.12.2026
+urlaub_kurz	rede	Du, der Sverre hat mich eben gefragt wegen der Taufe, gib ihm bitte vom 22. bis 23. Januar Urlaub, das passt	wer=Sverre Morgental; wann=22.01.2027-23.01.2027
+urlaub_kurz	rede	Moin, die Cleo hat sich die Pause verdient nach dem Tunnel, gib ihr die komplette nächste Woche Urlaub	wer=Cleo Musterfeld; wann=28.12.2026-03.01.2027
+urlaub_kurz	kurz	Piet Urlaub 4.–6.1.	wer=Piet Entwurf; wann=04.01.2027-06.01.2027
+urlaub_kurz	zwei	Gib Dario am Montag Urlaub und such jemand für seine Schicht	wer=Dario Beispiel; wann=28.12.2026
+urlaub_kurz	fehlt	Gib Elif Urlaub	wer=Elif Übungsberg; fragt=wann
+urlaub_eintragen	mundart	Trag em Linus sein Urlaub ei, 11. bis 15. Januar	wer=Linus Tannreich; wann=11.01.2027-15.01.2027
+urlaub_eintragen	mundart	Schreib bei da Alba Urlaub nei von Mändig bis Silvester	wer=Alba Testmann; wann=28.12.2026-31.12.2026
+urlaub_eintragen	mundart	Hau dem Joris sein Urlaub in den Kalender, 18. bis 22. Januar, wa	wer=Joris Fernbach; wann=18.01.2027-22.01.2027
+urlaub_eintragen	mundart	Dä Sverre hät Urlaub vum 1. bes 5. Fäbrowar, schriev dat en	wer=Sverre Morgental; wann=01.02.2027-05.02.2027
+urlaub_eintragen	mundart	Draag in: Piet Urlaub vun'n 4. bet 8. Januar	wer=Piet Entwurf; wann=04.01.2027-08.01.2027
+urlaub_eintragen	diktat	urlaub ein tragen ar vid fünf und zwanzigster bis neun und zwanzigster januar	wer=Arvid Brachfeld; wann=25.01.2027-29.01.2027
+urlaub_eintragen	diktat	cleo hat ur laub am dreißigsten zwölften bitte er fassen	wer=Cleo Musterfeld; wann=30.12.2026
+urlaub_eintragen	diktat	ähm beim dario urlaub notieren fünfzehnten bis neunzehnten februar	wer=Dario Beispiel; wann=15.02.2027-19.02.2027
+urlaub_eintragen	diktat	elif ur laubs eintrag zwei ter januar	wer=Elif Übungsberg; wann=02.01.2027
+urlaub_eintragen	ohnewort	Enno ist vom 8. bis 12. März auf Mallorca, mit mir abgemacht, das fehlt noch im Kalender	wer=Enno Sandmark; wann=08.03.2027-12.03.2027
+urlaub_eintragen	ohnewort	Bruno hat mir den Zettel gegeben, Skiwoche vom 22. bis 26. Februar, pfleg das ein	wer=Bruno Probst-Probe; wann=22.02.2027-26.02.2027
+urlaub_eintragen	ohnewort	Linus feiert die ersten beiden Aprilwochentage, also 1. und 2. April, auf Urlaub, halt das fest	wer=Linus Tannreich; wann=01.04.2027-02.04.2027
+urlaub_eintragen	ohnewort	Die Alba hat nächsten Donnerstag auf Urlaubsschein frei, steht nirgends	wer=Alba Testmann; wann=31.12.2026
+urlaub_eintragen	wenigdeutsch	Joris Urlaub schreiben Kalender, 3 Mai bis 14 Mai	wer=Joris Fernbach; wann=03.05.2027-14.05.2027
+urlaub_eintragen	wenigdeutsch	Arvid Ferien Juli 5 bis 23, eintragen	wer=Arvid Brachfeld; wann=05.07.2027-23.07.2027
+urlaub_eintragen	rede	Du, beim Jahresgespräch hat Sverre seinen Sommerurlaub genannt, vom 2. bis 13. August, trag den doch gleich ein, bevor ich es vergess	wer=Sverre Morgental; wann=02.08.2027-13.08.2027
+urlaub_eintragen	rede	Hallo, die Cleo hat mir auf dem Papierantrag den 14. Mai angegeben, der ist besprochen, erfass das bitte als Urlaub	wer=Cleo Musterfeld; wann=14.05.2027
+urlaub_eintragen	kurz	Urlaubseintrag Piet 29.12.	wer=Piet Entwurf; wann=29.12.2026
+urlaub_eintragen	zwei	Trag Darios Urlaub vom 11. bis 13. Januar ein und schick mir danach sein Restkonto	wer=Dario Beispiel; wann=11.01.2027-13.01.2027
+urlaub_eintragen	fehlt	Elif hat Urlaub, trag den bitte ein	wer=Elif Übungsberg; fragt=wann
+antrag_entscheiden	mundart	Em Linus sein Tausch lehn i ab, viel z kurzfrischtig	wer=Linus Tannreich; text=Tausch ablehnen: zu kurzfristig
+antrag_entscheiden	mundart	D Alba kriagt ihrn Vorschuss, sog ja	wer=Alba Testmann; text=Vorschuss genehmigen
+antrag_entscheiden	mundart	Den Antrach vom Joris uff Überstundenauszahlung kannste durchwinken, wa	wer=Joris Fernbach; text=Überstundenauszahlung genehmigen
+antrag_entscheiden	mundart	Dem Sverre singe Aandraach op e Jobticket donn avlehne	wer=Sverre Morgental; text=Jobticket ablehnen
+antrag_entscheiden	mundart	Piet sien Andrag op nee Steveln geiht kloor	wer=Piet Entwurf; text=neue Stiefel genehmigen
+antrag_entscheiden	diktat	lehne den tausch von ar vid ab zu kurz fristig	wer=Arvid Brachfeld; text=Tausch ablehnen: zu kurzfristig
+antrag_entscheiden	diktat	vor schuss antrag cleo ge nehmigen	wer=Cleo Musterfeld; text=Vorschuss genehmigen
+antrag_entscheiden	diktat	ähm der antrag vom dario auf schicht tausch ja machen wir	wer=Dario Beispiel; text=Schichttausch genehmigen
+antrag_entscheiden	diktat	elif fort bildungs antrag ab lehnen	wer=Elif Übungsberg; text=Fortbildung ablehnen
+antrag_entscheiden	ohnewort	Enno darf mit dem Kollegen die Schichten wechseln wie gewünscht, mein Okay hat er	wer=Enno Sandmark; text=Tausch genehmigen
+antrag_entscheiden	ohnewort	Die dreihundert Euro im Voraus für Bruno gibts diesen Monat nicht	wer=Bruno Probst-Probe; betrag=300; text=Vorschuss ablehnen
+antrag_entscheiden	ohnewort	Was Linus da eingereicht hat wegen dem Führerschein-Zuschuss, zahlen wir	wer=Linus Tannreich; text=Zuschuss genehmigen
+antrag_entscheiden	ohnewort	Alba möchte ihre Überstunden ausbezahlt haben, von mir aus nein, abfeiern soll sie	wer=Alba Testmann; text=Überstundenauszahlung ablehnen
+antrag_entscheiden	wenigdeutsch	Joris Geld vorher wollen, ja gut	wer=Joris Fernbach; text=Vorschuss genehmigen
+antrag_entscheiden	wenigdeutsch	Arvid Tausch Antrag, ich sage nein	wer=Arvid Brachfeld; text=Tausch ablehnen
+antrag_entscheiden	rede	Du, ich hab mit beiden gesprochen und es passt für alle, also nimm den Tauschantrag von Sverre bitte an	wer=Sverre Morgental; text=Tausch genehmigen
+antrag_entscheiden	rede	Servus, die Buchhaltung meint, für diesen Monat ist es zu spät, lehn deshalb Cleos Vorschussantrag bitte ab	wer=Cleo Musterfeld; text=Vorschuss ablehnen: zu spät
+antrag_entscheiden	kurz	Pietvorschuss genehmigt	wer=Piet Entwurf; text=Vorschuss genehmigen
+antrag_entscheiden	zwei	Genehmige Darios Tausch und sag dem anderen Kollegen Bescheid	wer=Dario Beispiel; text=Tausch genehmigen
+antrag_entscheiden	fehlt	Den Vorschuss kannst du genehmigen	fragt=wer; text=Vorschuss genehmigen
+antrag_wieder_pruefen	mundart	Nimm em Linus d Genehmigung vom Vorschuss wieder weg	wer=Linus Tannreich; text=Vorschuss
+antrag_wieder_pruefen	mundart	D Alba ihrn Tausch muaß i nomoi prüfen, hol de Entscheidung zruck	wer=Alba Testmann; text=Tausch
+antrag_wieder_pruefen	mundart	Die Absaje für'n Joris seine Überstundenauszahlung nehm ick zurück, wa	wer=Joris Fernbach; text=Überstundenauszahlung
+antrag_wieder_pruefen	mundart	Dem Sverre singe Vorschuss es doch noch nit durch, maach dat widder offe	wer=Sverre Morgental; text=Vorschuss
+antrag_wieder_pruefen	mundart	Piet sien Tuschandrag, dat Jo dor neem ik weer trüch	wer=Piet Entwurf; text=Tausch
+antrag_wieder_pruefen	diktat	nimm die ge nehmigung vom vor schuss von ar vid zurück	wer=Arvid Brachfeld; text=Vorschuss
+antrag_wieder_pruefen	diktat	cleo tausch ab lehnung rück gängig machen	wer=Cleo Musterfeld; text=Tausch
+antrag_wieder_pruefen	diktat	ähm beim dario sein zuschuss die entscheidung wieder auf machen	wer=Dario Beispiel; text=Zuschuss
+antrag_wieder_pruefen	diktat	elif fort bildung antrag neu prüfen war schon ent schieden	wer=Elif Übungsberg; text=Fortbildung
+antrag_wieder_pruefen	ohnewort	Ich war bei Ennos Vorschuss zu großzügig, das Ja gilt so noch nicht, ich rechne nochmal	wer=Enno Sandmark; text=Vorschuss
+antrag_wieder_pruefen	ohnewort	Bei Bruno seinem Tausch hab ich Nein geklickt, bevor ich den Grund kannte, der gehört zurück auf den Tisch	wer=Bruno Probst-Probe; text=Tausch
+antrag_wieder_pruefen	ohnewort	Die bewilligte Überstundenauszahlung von Linus muss ich mir mit der Chefin nochmal ansehen	wer=Linus Tannreich; text=Überstundenauszahlung
+antrag_wieder_pruefen	ohnewort	Alba hat nachgereicht, was fehlte, also soll ihr abgelehnter Zuschuss wieder als offen dastehen	wer=Alba Testmann; text=Zuschuss
+antrag_wieder_pruefen	wenigdeutsch	Joris Vorschuss ja war Fehler, noch mal offen	wer=Joris Fernbach; text=Vorschuss
+antrag_wieder_pruefen	wenigdeutsch	Arvid Tausch Nein zurück, ich denken neu	wer=Arvid Brachfeld; text=Tausch
+antrag_wieder_pruefen	rede	Du, die Lohnabrechnung hat gemeckert, zieh bitte die Zusage zu Sverres Vorschuss erst mal wieder zurück, ich prüf das neu	wer=Sverre Morgental; text=Vorschuss
+antrag_wieder_pruefen	rede	Grüß dich, weil Cleo mir die Lage erklärt hat, will ich mein Nein zu ihrem Tauschantrag nochmal überdenken, setz ihn zurück	wer=Cleo Musterfeld; text=Tausch
+antrag_wieder_pruefen	kurz	Pietvorschuss wieder prüfen	wer=Piet Entwurf; text=Vorschuss
+antrag_wieder_pruefen	zwei	Nimm die Genehmigung von Darios Vorschuss zurück und schreib ihm, dass wir nochmal reden	wer=Dario Beispiel; text=Vorschuss
+antrag_wieder_pruefen	fehlt	Die Genehmigung vom Vorschuss muss zurückgenommen werden	fragt=wer; text=Vorschuss
+urlaubskonto	mundart	Da Linus hot ab jetzt 30 Tag Urlaub im Johr, änder des	wer=Linus Tannreich; menge=30
+urlaubskonto	mundart	Stell der Alba ihrn Urlaubsanspruch auf 28, gell	wer=Alba Testmann; menge=28
+urlaubskonto	mundart	Jib dem Joris uff sein Konto 26 Tage, det is der neue Anspruch	wer=Joris Fernbach; menge=26
+urlaubskonto	mundart	Dem Sverre sing Urlaubskonto kritt 32 Dääch	wer=Sverre Morgental; menge=32
+urlaubskonto	mundart	Piet sien Anspruch sett op negenuntwintig Daag	wer=Piet Entwurf; menge=29
+urlaubskonto	diktat	setz den urlaubs an spruch von ar vid auf acht und zwanzig	wer=Arvid Brachfeld; menge=28
+urlaubskonto	diktat	cleo urlaubs konto drei ßig tage ein stellen	wer=Cleo Musterfeld; menge=30
+urlaubskonto	diktat	ähm dario der hat jetzt sieben und zwanzig tage anspruch nicht vier und zwanzig	wer=Dario Beispiel; menge=27
+urlaubskonto	diktat	elif jahres ur laub auf fünf und zwanzig ändern	wer=Elif Übungsberg; menge=25
+urlaubskonto	ohnewort	Im neuen Vertrag von Enno stehen 31 Tage, im System noch die alte Zahl	wer=Enno Sandmark; menge=31
+urlaubskonto	ohnewort	Bruno ist jetzt zehn Jahre dabei, da stehen ihm 30 zu statt 28	wer=Bruno Probst-Probe; menge=30
+urlaubskonto	ohnewort	Linus arbeitet ab Januar nur noch vier Tage die Woche, sein Jahresanspruch sinkt auf 24	wer=Linus Tannreich; menge=24
+urlaubskonto	ohnewort	Bei Alba stimmt die Zahl der Urlaubstage nicht, richtig sind 29	wer=Alba Testmann; menge=29
+urlaubskonto	wenigdeutsch	Joris Urlaub Tage falsch, muss 28 sein	wer=Joris Fernbach; menge=28
+urlaubskonto	wenigdeutsch	Arvid Konto Urlaub machen 26 Tag	wer=Arvid Brachfeld; menge=26
+urlaubskonto	rede	Du, die Chefin hat dem Sverre beim Gespräch zwei Tage mehr versprochen, stell seinen Anspruch also bitte auf 30 Tage	wer=Sverre Morgental; menge=30
+urlaubskonto	rede	Hallo Wily, ich hab grad den Arbeitsvertrag von Cleo vor mir, da steht 27 Tage, korrigier bitte das Urlaubskonto	wer=Cleo Musterfeld; menge=27
+urlaubskonto	kurz	Piet Urlaubsanspruch 30	wer=Piet Entwurf; menge=30
+urlaubskonto	zwei	Setz Darios Anspruch auf 28 Tage und zeig mir dann seinen Rest	wer=Dario Beispiel; menge=28
+urlaubskonto	fehlt	Ändere den Urlaubsanspruch von Elif	wer=Elif Übungsberg; fragt=menge
+team	mundart	Sag alle in Musterstadt, mir treffa uns am Tor 3	ort=Musterstadt Gbf; text=Treffpunkt Tor 3
+team	mundart	Gib de Leit in Teschtdorf Bscheid, dass d Zufahrt gsperrt is	ort=Testdorf BÜ; text=Zufahrt gesperrt
+team	mundart	Sach den Jungs in Probeheim ma, die solln Warnwesten mitbringen, wa	ort=Probeheim Strecke; text=Warnwesten mitbringen
+team	mundart	Verzäll de Lück en Modellingen, dat et morje fröher losjeiht	ort=Modellingen Hbf; wann=25.12.2026; text=morgen früher los
+team	mundart	Segg de Lüüd in Övungstal, dat de Lamp fehlt un se een mitnehmen schüllt	ort=Übungstal Tunnel; text=Lampe mitnehmen
+team	diktat	sag allen in beispiel hausen be scheid zaun fehlt	ort=Beispielhausen Bf; text=Zaun fehlt
+team	diktat	nach richt an team muster stadt parken nur hinten	ort=Musterstadt Gbf; text=parken nur hinten
+team	diktat	ähm gib den leuten test dorf am montag durch dass also helm pflicht ist	ort=Testdorf BÜ; wann=28.12.2026; text=Helmpflicht
+team	diktat	probe heim mann schaft in for mieren bus fährt sechs uhr ab	ort=Probeheim Strecke; text=Bus fährt 6 Uhr ab
+team	ohnewort	Die in Übungstal müssen wissen, dass das Dixiklo erst am Dienstag kommt	ort=Übungstal Tunnel; text=Dixiklo kommt erst Dienstag
+team	ohnewort	Keiner in Modellingen weiß, dass der Haupteingang zu ist und man über den Güterhof muss	ort=Modellingen Hbf; text=Haupteingang zu, über den Güterhof
+team	ohnewort	Für Musterstadt am Mittwoch: die sollen alle ihren Ausweis dabeihaben, sonst lässt der Kunde sie nicht rein	ort=Musterstadt Gbf; wann=30.12.2026; text=Ausweis mitbringen
+team	ohnewort	Die Truppe in Beispielhausen rennt sonst zum falschen Container, der steht jetzt an Gleis 4	ort=Beispielhausen Bf; text=Container steht jetzt an Gleis 4
+team	wenigdeutsch	Alle Leute Testdorf sagen: Pause Container neu	ort=Testdorf BÜ; text=neuer Pausencontainer
+team	wenigdeutsch	Probeheim Team schreiben, morgen Regen Jacke mitbringen	ort=Probeheim Strecke; wann=25.12.2026; text=Regenjacke mitbringen
+team	rede	Du, der Bauleiter hat mir gerade gesteckt, dass in Übungstal ab Montag Gehörschutz Pflicht ist, gib das bitte an die ganze Mannschaft weiter	ort=Übungstal Tunnel; wann=28.12.2026; text=ab Montag Gehörschutzpflicht
+team	rede	Hallo Wily, ich schaff es nicht jeden anzurufen, schreib du dem Team in Modellingen, dass die Besprechung um sieben ausfällt	ort=Modellingen Hbf; text=Besprechung um 7 fällt aus
+team	kurz	Info Musterstadt: Tor 2	ort=Musterstadt Gbf; text=Tor 2
+team	zwei	Sag den Leuten in Beispielhausen, der Schlüssel liegt im Bauwagen, und reservier Kombi 4 für Dienstag	ort=Beispielhausen Bf; text=Schlüssel liegt im Bauwagen
+team	fehlt	Gib dem Team Bescheid, dass der Zaun fehlt	fragt=ort; text=Zaun fehlt
+pl_raus_woche	mundart	Nemm d Alba die ganz nächscht Woch aus em Plan	wer=Alba Testmann; wann=28.12.2026-03.01.2027
+pl_raus_woche	mundart	Da Linus soll in da KW 53 komplett raus, streich eam	wer=Linus Tannreich; wann=28.12.2026-03.01.2027
+pl_raus_woche	mundart	Schmeiß ma den Joris für die janze Woche ab Montach ausm Plan, wa	wer=Joris Fernbach; wann=28.12.2026-03.01.2027
+pl_raus_woche	mundart	Dä Sverre kanns de en de eschte Januarwoch ab dem veerte janz erusnemme	wer=Sverre Morgental; wann=04.01.2027-10.01.2027
+pl_raus_woche	mundart	Piet de hele Week, de tokamen, ut'n Plan	wer=Piet Entwurf; wann=28.12.2026-03.01.2027
+pl_raus_woche	diktat	nimm ar vid in ka we drei und fünfzig aus dem plan	wer=Arvid Brachfeld; wann=28.12.2026-03.01.2027
+pl_raus_woche	diktat	cleo die ganze woche raus nächste	wer=Cleo Musterfeld; wann=28.12.2026-03.01.2027
+pl_raus_woche	diktat	ähm dario kalender woche eins komplett aus planen	wer=Dario Beispiel; wann=04.01.2027-10.01.2027
+pl_raus_woche	diktat	elif ge samte woche zwei raus nehmen	wer=Elif Übungsberg; wann=11.01.2027-17.01.2027
+pl_raus_woche	ohnewort	Enno ist nächste Woche komplett auf Lehrgang, alle seine Einsätze müssen weg	wer=Enno Sandmark; wann=28.12.2026-03.01.2027
+pl_raus_woche	ohnewort	Bruno soll von Montag bis Sonntag gar nirgends mehr eingeteilt sein	wer=Bruno Probst-Probe; wann=28.12.2026-03.01.2027
+pl_raus_woche	ohnewort	In der KW 1 will ich den Linus auf keiner einzigen Baustelle sehen	wer=Linus Tannreich; wann=04.01.2027-10.01.2027
+pl_raus_woche	ohnewort	Alba hat die komplette 53. Woche Familienbesuch, räum ihre Zeile leer	wer=Alba Testmann; wann=28.12.2026-03.01.2027
+pl_raus_woche	wenigdeutsch	Joris nächste Woche alles weg Plan	wer=Joris Fernbach; wann=28.12.2026-03.01.2027
+pl_raus_woche	wenigdeutsch	Arvid ganze Woche 53 nicht arbeiten, löschen alle Tage	wer=Arvid Brachfeld; wann=28.12.2026-03.01.2027
+pl_raus_woche	rede	Du, der Sverre muss kommende Woche seine Mutter pflegen, nimm ihn bitte für die gesamte Woche aus allen Schichten raus	wer=Sverre Morgental; wann=28.12.2026-03.01.2027
+pl_raus_woche	rede	Hallo, nach dem Gespräch mit der Chefin soll Cleo in der zweiten Kalenderwoche gar nicht rausfahren, leer ihren Wochenplan	wer=Cleo Musterfeld; wann=11.01.2027-17.01.2027
+pl_raus_woche	kurz	Piet Wochenstreichung KW53	wer=Piet Entwurf; wann=28.12.2026-03.01.2027
+pl_raus_woche	zwei	Nimm Dario die ganze nächste Woche raus und frag Elif, ob sie übernimmt	wer=Dario Beispiel; wann=28.12.2026-03.01.2027
+pl_raus_woche	fehlt	Nimm Elif eine ganze Woche lang aus dem Plan	wer=Elif Übungsberg; fragt=wann
+pl_versetze	mundart	Tu da Linus am Mändig nach Modellinge nüber	wer=Linus Tannreich; wann=28.12.2026; ort=Modellingen Hbf
+pl_versetze	mundart	D Alba geht am Dienstag ned dahi, sondern auf Testdorf, setz s um	wer=Alba Testmann; wann=29.12.2026; ort=Testdorf BÜ
+pl_versetze	mundart	Verfrachte ma den Joris Mittwoch nach Probeheim, wa	wer=Joris Fernbach; wann=30.12.2026; ort=Probeheim Strecke
+pl_versetze	mundart	Dä Sverre schecks de Donnersdaach nom Übungstal erövver	wer=Sverre Morgental; wann=31.12.2026; ort=Übungstal Tunnel
+pl_versetze	mundart	Piet mutt morgen na Beispielhausen anstatt wo he nu steiht	wer=Piet Entwurf; wann=25.12.2026; ort=Beispielhausen Bf
+pl_versetze	diktat	ver setze ar vid am montag nach muster stadt	wer=Arvid Brachfeld; wann=28.12.2026; ort=Musterstadt Gbf
+pl_versetze	diktat	cleo diens tag um setzen auf modellingen	wer=Cleo Musterfeld; wann=29.12.2026; ort=Modellingen Hbf
+pl_versetze	diktat	ähm dario mittwoch nicht muster stadt sondern test dorf	wer=Dario Beispiel; wann=30.12.2026; ort=Testdorf BÜ
+pl_versetze	diktat	elif am ein und dreißigsten rüber nach probe heim	wer=Elif Übungsberg; wann=31.12.2026; ort=Probeheim Strecke
+pl_versetze	ohnewort	In Übungstal fehlt am Montag einer mit Tunnelerfahrung, Enno kann dafür von seiner Baustelle weg	wer=Enno Sandmark; wann=28.12.2026; ort=Übungstal Tunnel
+pl_versetze	ohnewort	Bruno wohnt ums Eck von Beispielhausen, da wär er Dienstag besser aufgehoben als wo er jetzt steht	wer=Bruno Probst-Probe; wann=29.12.2026; ort=Beispielhausen Bf
+pl_versetze	ohnewort	Der Linus soll am Mittwoch lieber am Bahnübergang Testdorf stehen	wer=Linus Tannreich; wann=30.12.2026; ort=Testdorf BÜ
+pl_versetze	ohnewort	Modellingen braucht Alba am Donnerstag dringender, zieh sie von der anderen Stelle ab dorthin	wer=Alba Testmann; wann=31.12.2026; ort=Modellingen Hbf
+pl_versetze	wenigdeutsch	Joris Montag andere Baustelle, Probeheim gehen	wer=Joris Fernbach; wann=28.12.2026; ort=Probeheim Strecke
+pl_versetze	wenigdeutsch	Arvid Dienstag nach Tunnel Übungstal schicken	wer=Arvid Brachfeld; wann=29.12.2026; ort=Übungstal Tunnel
+pl_versetze	rede	Du, der Bauleiter in Musterstadt hat ausdrücklich nach Sverre gefragt, schieb ihn am Mittwoch bitte von seiner jetzigen Baustelle dorthin	wer=Sverre Morgental; wann=30.12.2026; ort=Musterstadt Gbf
+pl_versetze	rede	Moin, weil die Cleo am Donnerstag kein Auto hat, setz sie lieber nach Beispielhausen, das erreicht sie mit dem Zug	wer=Cleo Musterfeld; wann=31.12.2026; ort=Beispielhausen Bf
+pl_versetze	kurz	Piet Montag → Modellingen	wer=Piet Entwurf; wann=28.12.2026; ort=Modellingen Hbf
+pl_versetze	zwei	Versetz Dario am Dienstag nach Probeheim und sag ihm, er soll Bus 6 nehmen	wer=Dario Beispiel; wann=29.12.2026; ort=Probeheim Strecke; wagen=Bus 6
+pl_versetze	fehlt	Elif soll am Mittwoch auf eine andere Baustelle versetzt werden	wer=Elif Übungsberg; wann=30.12.2026; fragt=ort
+pl_raus	mundart	Nemm da Linus am Mändig aus em Plan	wer=Linus Tannreich; wann=28.12.2026
+pl_raus	mundart	Streich d Alba am Dienstag, die brauch ma ned	wer=Alba Testmann; wann=29.12.2026
+pl_raus	mundart	Kick ma den Joris Mittwoch ausm Plan raus, wa	wer=Joris Fernbach; wann=30.12.2026
+pl_raus	mundart	Dä Sverre muss Donnersdaach us dem Plan erus	wer=Sverre Morgental; wann=31.12.2026
+pl_raus	mundart	Piet för morgen ut'n Plan rutnehmen	wer=Piet Entwurf; wann=25.12.2026
+pl_raus	diktat	nimm ar vid am neun und zwanzigsten aus dem plan	wer=Arvid Brachfeld; wann=29.12.2026
+pl_raus	diktat	cleo montag plan ein trag lö schen	wer=Cleo Musterfeld; wann=28.12.2026
+pl_raus	diktat	ähm den dario bitte mittwoch aus tragen aus der schicht	wer=Dario Beispiel; wann=30.12.2026
+pl_raus	diktat	elif zweiter januar raus	wer=Elif Übungsberg; wann=02.01.2027
+pl_raus	ohnewort	Enno hat am Donnerstag im Plan nichts zu suchen, der ist da beim TÜV	wer=Enno Sandmark; wann=31.12.2026
+pl_raus	ohnewort	Bruno soll am Montag nicht auf der Liste stehen	wer=Bruno Probst-Probe; wann=28.12.2026
+pl_raus	ohnewort	Am Dienstag ist Linus auf der Beerdigung, sein Name muss vom Plan verschwinden	wer=Linus Tannreich; wann=29.12.2026
+pl_raus	ohnewort	Die Alba hab ich Samstag doppelt gemoppelt eingeteilt, sie soll an dem Tag gar nicht ran	wer=Alba Testmann; wann=26.12.2026
+pl_raus	wenigdeutsch	Joris Mittwoch nicht kommen, Name weg Plan	wer=Joris Fernbach; wann=30.12.2026
+pl_raus	wenigdeutsch	Arvid Donnerstag aus Plan machen	wer=Arvid Brachfeld; wann=31.12.2026
+pl_raus	rede	Du, Sverre hat für Montag einen Behördentermin angemeldet, entfern ihn bitte für den Tag aus der Planung, Ersatz regel ich selber	wer=Sverre Morgental; wann=28.12.2026
+pl_raus	rede	Servus Wily, ich hab der Cleo versprochen, dass sie Dienstag daheim bleiben darf, also raus mit ihr aus dem Plan	wer=Cleo Musterfeld; wann=29.12.2026
+pl_raus	kurz	Piet Mittwoch ausplanen	wer=Piet Entwurf; wann=30.12.2026
+pl_raus	zwei	Nimm Dario am Donnerstag aus dem Plan und schick ihm eine kurze Info	wer=Dario Beispiel; wann=31.12.2026
+pl_raus	fehlt	Elif muss aus dem Plan raus	wer=Elif Übungsberg; fragt=wann
+pl_schicht	mundart	Leg für Teschtdorf am Mändig a Nachtschicht o, oin SI von zehne bis sechse	ort=Testdorf BÜ; wann=28.12.2026; menge=1; text=Nachtschicht SI 22:00-06:00
+pl_schicht	mundart	Mach z Probeheim am Dienstag a Frühschicht mit zwoa SI von fünfe bis oans	ort=Probeheim Strecke; wann=29.12.2026; menge=2; text=Frühschicht SI 05:00-13:00
+pl_schicht	mundart	Hau für Übungstal Mittwoch ne Nachtschicht rin, een SA, 23 bis 5	ort=Übungstal Tunnel; wann=30.12.2026; menge=1; text=Nachtschicht SA 23:00-05:00
+pl_schicht	mundart	En Modellingen Donnersdaach en Spätschesch vun 14 bes 22 Uhr, drei SI	ort=Modellingen Hbf; wann=31.12.2026; menge=3; text=Spätschicht SI 14:00-22:00
+pl_schicht	mundart	Beispielhausen morgen 'n Nachtschicht mit een BÜP, Klock 20 bet 4	ort=Beispielhausen Bf; wann=25.12.2026; menge=1; text=Nachtschicht BÜP 20:00-04:00
+pl_schicht	diktat	muster stadt montag nacht schicht ein si zwei und zwanzig bis sechs	ort=Musterstadt Gbf; wann=28.12.2026; menge=1; text=Nachtschicht SI 22:00-06:00
+pl_schicht	diktat	test dorf in ka we drei und fünfzig eine nacht schicht an legen	ort=Testdorf BÜ; wann=28.12.2026-03.01.2027; text=Nachtschicht
+pl_schicht	diktat	ähm probe heim mittwoch nachts einen sah von ein und zwanzig bis fünf	ort=Probeheim Strecke; wann=30.12.2026; menge=1; text=Nachtschicht SA 21:00-05:00
+pl_schicht	diktat	beispiel hausen diens tag ähm nacht dienst zwei si null bis acht uhr	ort=Beispielhausen Bf; wann=29.12.2026; menge=2; text=Nachtschicht SI 00:00-08:00
+pl_schicht	ohnewort	Die Gleise in Übungstal sind am Montag nur nachts frei, da muss zwischen 23 und 4 Uhr ein SI ran	ort=Übungstal Tunnel; wann=28.12.2026; menge=1; text=SI 23:00-04:00
+pl_schicht	ohnewort	Modellingen will am Samstag nach Mitternacht schweißen, bis sechs, mit zwei SI, der Plan hat dafür nichts	ort=Modellingen Hbf; wann=26.12.2026; menge=2; text=SI 00:00-06:00
+pl_schicht	ohnewort	Zusätzlich zum Tagdienst soll in Musterstadt Mittwochabend ab 20 Uhr bis früh um vier jemand mit SA stehen	ort=Musterstadt Gbf; wann=30.12.2026; menge=1; text=SA 20:00-04:00
+pl_schicht	ohnewort	Der Kunde Eins arbeitet am Sonntag in Testdorf von 22 bis 6 durch, ein BÜP muss dafür in den Plan	ort=Testdorf BÜ; wann=27.12.2026; menge=1; text=BÜP 22:00-06:00; kunde=Kunde Eins
+pl_schicht	wenigdeutsch	Probeheim Montag Nacht Arbeit neu, ein SI, 22 bis 6	ort=Probeheim Strecke; wann=28.12.2026; menge=1; text=Nachtschicht SI 22:00-06:00
+pl_schicht	wenigdeutsch	Übungstal Donnerstag Nachtschicht machen, zwei Mann SI	ort=Übungstal Tunnel; wann=31.12.2026; menge=2; text=Nachtschicht SI
+pl_schicht	rede	Du, die Oberleitung wird nachts abgeschaltet, leg deshalb in Beispielhausen am Mittwoch eine Nachtschicht mit einem SI von 1 bis 5 an	ort=Beispielhausen Bf; wann=30.12.2026; menge=1; text=Nachtschicht SI 01:00-05:00
+pl_schicht	rede	Hallo, der Disponent hat angerufen, in Modellingen gibt es Montag zusätzlich eine Spätschicht, plan dafür einen SAS von 16 bis 24 Uhr	ort=Modellingen Hbf; wann=28.12.2026; menge=1; text=Spätschicht SAS 16:00-24:00
+pl_schicht	kurz	Nachtschicht Musterstadt Dienstag	ort=Musterstadt Gbf; wann=29.12.2026; text=Nachtschicht
+pl_schicht	zwei	Leg in Testdorf am Donnerstag eine Nachtschicht mit einem SI an und frag Linus, ob er die nimmt	ort=Testdorf BÜ; wann=31.12.2026; menge=1; text=Nachtschicht SI
+pl_schicht	fehlt	Mach für Probeheim eine Nachtschicht mit einem SI von 22 bis 6	ort=Probeheim Strecke; menge=1; text=Nachtschicht SI 22:00-06:00; fragt=wann
+pl_letztes	mundart	Nimm des letschte, was i im Plan gmacht hab, wieder zruck	-
+pl_letztes	mundart	Mach den letzten Oitrag rückgängig, des war a Schmarrn	-
+pl_letztes	mundart	Det letzte im Plan wieder wech, wa	-
+pl_letztes	mundart	Dat letzte, wat mer em Plan jemaat han, donn zeröck	-
+pl_letztes	mundart	Dat toletzt Indragen in'n Plan weer rutnehmen	-
+pl_letztes	diktat	nimm den letzten ein trag aus dem plan zurück	-
+pl_letztes	diktat	letz te änderung im plan rück gängig	-
+pl_letztes	diktat	ähm das eben also das gerade ein getragene wieder raus	-
+pl_letztes	diktat	un do letzter plan schritt	-
+pl_letztes	ohnewort	Ups, da hab ich mich grad vertippt, der Plan soll aussehen wie vor einer Minute	-
+pl_letztes	ohnewort	Das eben war Quatsch, bitte so wie davor	-
+pl_letztes	ohnewort	Halt, falsche Baustelle erwischt beim letzten Mal, weg damit aus dem Plan	-
+pl_letztes	ohnewort	Was du gerade reingeschrieben hast, wollte ich gar nicht	-
+pl_letztes	wenigdeutsch	Letzte Plan falsch, zurück bitte	-
+pl_letztes	wenigdeutsch	Das neu gerade im Plan weg machen	-
+pl_letztes	rede	Du, ich war eben am Telefon abgelenkt und hab Mist eingegeben, nimm bitte meinen letzten Eintrag im Plan wieder zurück	-
+pl_letztes	rede	Ach Wily, vergiss was ich zuletzt wollte, der Kunde hat sich umentschieden, mach den letzten Planeintrag ungeschehen	-
+pl_letztes	kurz	Letzten Planeintrag zurück	-
+pl_letztes	zwei	Nimm den letzten Eintrag aus dem Plan zurück und zeig mir danach den Dienstag	-
+pl_letztes	fehlt	Mach einen Eintrag im Plan rückgängig, du weißt schon welchen	fragt=text
+planungsfall	mundart	Mach den Planungsfall Teschtdorf zua, der isch erledigt	ort=Testdorf BÜ
+planungsfall	mundart	Des Problem in Probeheim is glöst, hak den Fall ab	ort=Probeheim Strecke
+planungsfall	mundart	Den offnen Fall Übungstal kannste dichtmachen, wa	ort=Übungstal Tunnel
+planungsfall	mundart	Dä Planungsfall Modellingen es jeklärt, maach dä zo	ort=Modellingen Hbf
+planungsfall	mundart	Den Fall Beispielhausen kannst afsluten, is allens kloor	ort=Beispielhausen Bf
+planungsfall	diktat	schließ den planungs fall muster stadt ab	ort=Musterstadt Gbf
+planungsfall	diktat	planungs fall test dorf b ü erledigt setzen	ort=Testdorf BÜ
+planungsfall	diktat	ähm probe heim der offene fall in der planung zu	ort=Probeheim Strecke
+planungsfall	diktat	übungs tal planung fall ab haken	ort=Übungstal Tunnel
+planungsfall	ohnewort	Modellingen steht immer noch auf der Problemliste der Planung, dabei ist die Sache längst geregelt	ort=Modellingen Hbf
+planungsfall	ohnewort	Um Beispielhausen muss sich keiner mehr kümmern, die Lücke in der Disposition hat sich geklärt, runter von der offenen Liste	ort=Beispielhausen Bf
+planungsfall	ohnewort	Das Thema Musterstadt in der Planung ist durch, ich will das nicht mehr rot sehen	ort=Musterstadt Gbf
+planungsfall	ohnewort	Mit dem Kunden ist alles besprochen wegen Testdorf, der Eintrag bei den ungelösten Fällen kann weg	ort=Testdorf BÜ
+planungsfall	wenigdeutsch	Probeheim Problem Plan fertig, Fall zu machen	ort=Probeheim Strecke
+planungsfall	wenigdeutsch	Übungstal Fall gut jetzt, schließen	ort=Übungstal Tunnel
+planungsfall	rede	Du, ich hab heute früh mit dem Bauleiter alles ausgebügelt, den Planungsfall für Modellingen kannst du jetzt als gelöst abschließen	ort=Modellingen Hbf
+planungsfall	rede	Moin, nur damit die Liste sauber wird, bei Beispielhausen hat sich die Frage erledigt, mach den Fall bitte zu	ort=Beispielhausen Bf
+planungsfall	kurz	Fall Musterstadt erledigt	ort=Musterstadt Gbf
+planungsfall	zwei	Schließ den Planungsfall Testdorf ab und zeig mir die übrigen offenen	ort=Testdorf BÜ
+planungsfall	fehlt	Den Planungsfall kannst du abschließen	fragt=ort
+plan-senden	mundart	Schick da Plan für nächschte Woch raus	wann=28.12.2026-03.01.2027
+plan-senden	mundart	Hau dr Mannschaft de Plan für Mändig nüber	wann=28.12.2026
+plan-senden	mundart	Jib den Leuten ma den Wochenplan, den neuen, raus damit	wann=28.12.2026-03.01.2027
+plan-senden	mundart	Scheck dä Plan för de KW 1 erömm	wann=04.01.2027-10.01.2027
+plan-senden	mundart	Stüer den Plan för morgen an de Lüüd	wann=25.12.2026
+plan-senden	diktat	plan senden ka we drei und fünfzig	wann=28.12.2026-03.01.2027
+plan-senden	diktat	schick den plan von diens tag an alle	wann=29.12.2026
+plan-senden	diktat	ähm die nach richt mit dem plan also für nächste woche vor bereiten	wann=28.12.2026-03.01.2027
+plan-senden	diktat	ver schicke den dienst plan woche zwei	wann=11.01.2027-17.01.2027
+plan-senden	ohnewort	Die Jungs wissen noch nicht, wo sie nächste Woche hinmüssen, ändere das	wann=28.12.2026-03.01.2027
+plan-senden	ohnewort	Alles für Montag ist eingeteilt, jetzt sollen die Leute es auch aufs Handy kriegen	wann=28.12.2026
+plan-senden	ohnewort	Der Mittwoch steht, jeder soll seine Baustelle und Uhrzeit schwarz auf weiß haben	wann=30.12.2026
+plan-senden	ohnewort	Freitagnachmittag fragen sie mich sonst wieder alle, wann sie in KW 53 wo sein sollen	wann=28.12.2026-03.01.2027
+plan-senden	wenigdeutsch	Plan nächste Woche schicken alle Leute	wann=28.12.2026-03.01.2027
+plan-senden	wenigdeutsch	Montag Plan an Handy senden bitte	wann=28.12.2026
+plan-senden	rede	Du, ich bin mit der Einteilung für die kommende Woche endlich durch, schick den Plan jetzt bitte an die ganze Truppe raus	wann=28.12.2026-03.01.2027
+plan-senden	rede	Hallo Wily, bevor ich in den Feierabend gehe, soll noch der Donnerstagsplan an die Leute gehen, machst du das fertig	wann=31.12.2026
+plan-senden	kurz	Wochenplan verschicken KW53	wann=28.12.2026-03.01.2027
+plan-senden	zwei	Schick den Plan für nächste Woche raus und drucke ihn mir aus	wann=28.12.2026-03.01.2027
+plan-senden	fehlt	Schick den Leuten den Plan	fragt=wann
+erinnern	mundart	Erinner an Linus, dass er sein Einsatz no bestätiga muaß	wer=Linus Tannreich; text=Bestätigung
+erinnern	mundart	Stups d Alba o wega der Bestätigung für Mändig	wer=Alba Testmann; wann=28.12.2026; text=Bestätigung
+erinnern	mundart	Tritt dem Joris ma aufn Schlips, der hat noch nich bestätigt	wer=Joris Fernbach; text=Bestätigung
+erinnern	mundart	Donn dä Sverre draan erinnere, dat he för Dinnsdaach noch nit zojesaht oder avjesaht hät	wer=Sverre Morgental; wann=29.12.2026; text=Bestätigung
+erinnern	mundart	Piet hett noch nich op Bestätigen drückt, geev em en Schubs	wer=Piet Entwurf; text=Bestätigung
+erinnern	diktat	erinnere ar vid an die be stätigung am montag	wer=Arvid Brachfeld; wann=28.12.2026; text=Bestätigung
+erinnern	diktat	cleo er innern bestätigung fehlt	wer=Cleo Musterfeld; text=Bestätigung
+erinnern	diktat	ähm dario der hat mittwoch noch nicht bestätigt erinner den	wer=Dario Beispiel; wann=30.12.2026; text=Bestätigung
+erinnern	diktat	elif nach haken wegen be stätigung schicht donners tag	wer=Elif Übungsberg; wann=31.12.2026; text=Bestätigung
+erinnern	ohnewort	Von Enno fehlt für Montag immer noch der grüne Haken, schubs ihn mal	wer=Enno Sandmark; wann=28.12.2026; text=Bestätigung
+erinnern	ohnewort	Bruno hat den Einsatz am Samstag gesehen, aber nicht auf Ja getippt, das soll er nachholen	wer=Bruno Probst-Probe; wann=26.12.2026; text=Bestätigung
+erinnern	ohnewort	Ich weiß nicht, ob Linus am Dienstag wirklich kommt, er soll das endlich quittieren, mahn ihn	wer=Linus Tannreich; wann=29.12.2026; text=Bestätigung
+erinnern	ohnewort	Alba lässt ihren Dienst wieder unbestätigt liegen, klopf bei ihr an	wer=Alba Testmann; text=Bestätigung
+erinnern	wenigdeutsch	Joris nicht bestätigen noch, du sagen er soll	wer=Joris Fernbach; text=Bestätigung
+erinnern	wenigdeutsch	Arvid Haken fehlt Mittwoch, erinnern	wer=Arvid Brachfeld; wann=30.12.2026; text=Bestätigung
+erinnern	rede	Du, der Kunde will bis heute Mittag die Namen haben und Sverre hat noch nicht bestätigt, erinner ihn bitte daran	wer=Sverre Morgental; text=Bestätigung
+erinnern	rede	Hallo, die Cleo vergisst das gerne mal, schick ihr doch eine freundliche Erinnerung, dass sie den Einsatz am Montag bestätigt	wer=Cleo Musterfeld; wann=28.12.2026; text=Bestätigung
+erinnern	kurz	Bestätigungserinnerung an Piet	wer=Piet Entwurf; text=Bestätigung
+erinnern	zwei	Erinnere Dario an die Bestätigung und sag mir, wer sonst noch nicht geantwortet hat	wer=Dario Beispiel; text=Bestätigung
+erinnern	fehlt	Erinner mal daran, die Schicht zu bestätigen	fragt=wer; text=Bestätigung
+plan-a4	mundart	Füll die offne Poschte in der nächschte Woch auf	wann=28.12.2026-03.01.2027
+plan-a4	mundart	Stopf d Löcher im Plan für Mändig	wann=28.12.2026
+plan-a4	mundart	Mach ma die freien Stellen in KW 53 voll, wa	wann=28.12.2026-03.01.2027
+plan-a4	mundart	Besetz de leddije Poste vun de eschte Januarwoch ab dem veerte	wann=04.01.2027-10.01.2027
+plan-a4	mundart	Full de leddigen Posten för Dingsdag op	wann=29.12.2026
+plan-a4	diktat	fülle die offenen posten der ka we drei und fünfzig	wann=28.12.2026-03.01.2027
+plan-a4	diktat	alle un besetzten stellen mittwoch be setzen	wann=30.12.2026
+plan-a4	diktat	ähm plan auf füllen woche also woche zwei	wann=11.01.2027-17.01.2027
+plan-a4	diktat	offene posten donners tag automatisch zu teilen	wann=31.12.2026
+plan-a4	ohnewort	Nächste Woche ist der Plan noch voller roter Lücken, verteil die Leute da rein	wann=28.12.2026-03.01.2027
+plan-a4	ohnewort	In KW 1 stehen jede Menge Schichten ohne Namen, das soll nicht so bleiben	wann=04.01.2027-10.01.2027
+plan-a4	ohnewort	Am Samstag sind noch Plätze leer, pack da wen rein, egal wen, der kann	wann=26.12.2026
+plan-a4	ohnewort	Ich hab keine Lust jeden Posten in der 53. Woche einzeln zu klicken, mach du die Zuteilung	wann=28.12.2026-03.01.2027
+plan-a4	wenigdeutsch	Plan Montag leer Posten voll machen	wann=28.12.2026
+plan-a4	wenigdeutsch	Nächste Woche fehlt Namen, du füllen alle	wann=28.12.2026-03.01.2027
+plan-a4	rede	Du, die Bestellungen für die kommende Woche sind alle drin, jetzt besetz bitte sämtliche offenen Posten mit passenden Leuten	wann=28.12.2026-03.01.2027
+plan-a4	rede	Morgen Wily, ich sitz schon ewig über dem Plan für Dienstag, fülle mir doch die noch offenen Stellen auf	wann=29.12.2026
+plan-a4	kurz	Lücken KW53 füllen	wann=28.12.2026-03.01.2027
+plan-a4	zwei	Fülle die offenen Posten der nächsten Woche und schick dann den Plan raus	wann=28.12.2026-03.01.2027
+plan-a4	fehlt	Füll die offenen Posten auf	fragt=wann
+ohne:Ersatz suchen	mundart	Da Linus fällt am Mändig aus, i brauch an Ersatz, such oin	wer=Linus Tannreich; wann=28.12.2026
+ohne:Ersatz suchen	mundart	Schau nach, wer für d Alba am Dienstag eispringa kaa	wer=Alba Testmann; wann=29.12.2026
+ohne:Ersatz suchen	mundart	Kiek ma nach Ersatz für'n Joris am Mittwoch, wa	wer=Joris Fernbach; wann=30.12.2026
+ohne:Ersatz suchen	mundart	Sök mer ene Ersatzmann för dä Sverre am Donnersdaach	wer=Sverre Morgental; wann=31.12.2026
+ohne:Ersatz suchen	mundart	Wokeen kann morgen för Piet inspringen, söök mol	wer=Piet Entwurf; wann=25.12.2026
+ohne:Ersatz suchen	diktat	er satz für ar vid suchen montag	wer=Arvid Brachfeld; wann=28.12.2026
+ohne:Ersatz suchen	diktat	wer kann cleo am diens tag ver treten such wen	wer=Cleo Musterfeld; wann=29.12.2026
+ohne:Ersatz suchen	diktat	ähm ich brauch für den dario mittwoch eine ver tretung	wer=Dario Beispiel; wann=30.12.2026
+ohne:Ersatz suchen	diktat	elif am ein und dreißigsten aus gefallen ersatz mann finden	wer=Elif Übungsberg; wann=31.12.2026
+ohne:Ersatz suchen	ohnewort	Enno sein Auto ist verreckt, er schafft Montag nicht, wen hätten wir stattdessen	wer=Enno Sandmark; wann=28.12.2026
+ohne:Ersatz suchen	ohnewort	Brunos Posten am Samstag wackelt komplett, finde mir jemanden, der an seiner Stelle hingeht	wer=Bruno Probst-Probe; wann=26.12.2026
+ohne:Ersatz suchen	ohnewort	Linus hat am Dienstag doch Berufsschule, irgendwer muss seine Schicht übernehmen	wer=Linus Tannreich; wann=29.12.2026
+ohne:Ersatz suchen	ohnewort	Die Alba ist Mittwoch weg und die Stelle darf nicht unbesetzt bleiben	wer=Alba Testmann; wann=30.12.2026
+ohne:Ersatz suchen	wenigdeutsch	Joris weg, andere Mann suchen Donnerstag	wer=Joris Fernbach; wann=31.12.2026
+ohne:Ersatz suchen	wenigdeutsch	Arvid nicht da Montag, wer statt er	wer=Arvid Brachfeld; wann=28.12.2026
+ohne:Ersatz suchen	rede	Du, der Sverre hat sich gerade abgemeldet für Dienstag wegen seinem Kind, such mir bitte jemanden mit gleicher Funktion als Ersatz	wer=Sverre Morgental; wann=29.12.2026
+ohne:Ersatz suchen	rede	Hallo, wir haben ein Problem, Cleo kann am Mittwoch doch nicht kommen, schau mal schnell, wer für sie einspringen könnte	wer=Cleo Musterfeld; wann=30.12.2026
+ohne:Ersatz suchen	kurz	Ersatz für Piet Montag	wer=Piet Entwurf; wann=28.12.2026
+ohne:Ersatz suchen	zwei	Such Ersatz für Dario am Donnerstag und trag bei ihm Urlaub ein	wer=Dario Beispiel; wann=31.12.2026
+ohne:Ersatz suchen	fehlt	Ich brauch Ersatz für Elif	wer=Elif Übungsberg; fragt=wann
+ohne:Nach der Verfügbarkeit fragen	mundart	Frog amol da Linus, ob er am Mändig kaa	wer=Linus Tannreich; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	mundart	Frag d Alba, ob s am Dienstag Zeit hod	wer=Alba Testmann; wann=29.12.2026
+ohne:Nach der Verfügbarkeit fragen	mundart	Hau den Joris an, ob der Mittwoch kann, wa	wer=Joris Fernbach; wann=30.12.2026
+ohne:Nach der Verfügbarkeit fragen	mundart	Fraach ens dä Sverre, ov hä Donnersdaach Zick hät	wer=Sverre Morgental; wann=31.12.2026
+ohne:Nach der Verfügbarkeit fragen	mundart	Fraag Piet, wat he morgen kann	wer=Piet Entwurf; wann=25.12.2026
+ohne:Nach der Verfügbarkeit fragen	diktat	frag ar vid ob er am montag arbeiten kann	wer=Arvid Brachfeld; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	diktat	cleo an fragen ver fügbar diens tag	wer=Cleo Musterfeld; wann=29.12.2026
+ohne:Nach der Verfügbarkeit fragen	diktat	ähm schreib dem dario ob der am dreißigsten also kann	wer=Dario Beispiel; wann=30.12.2026
+ohne:Nach der Verfügbarkeit fragen	diktat	ver fügbarkeit elif ein und dreißigster ab fragen	wer=Elif Übungsberg; wann=31.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Ob Enno am Samstag zu haben ist, weiß ich nicht, klär das mit ihm	wer=Enno Sandmark; wann=26.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Ich würde Bruno gern am Montag einteilen, aber erst will ich von ihm hören, ob es geht	wer=Bruno Probst-Probe; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Beim Linus bin ich unsicher wegen Dienstag, hol dir von ihm ein Ja oder Nein	wer=Linus Tannreich; wann=29.12.2026
+ohne:Nach der Verfügbarkeit fragen	ohnewort	Alba hatte was von einem Arzttermin Mittwoch gemurmelt, finde raus, ob sie trotzdem rauskann	wer=Alba Testmann; wann=30.12.2026
+ohne:Nach der Verfügbarkeit fragen	wenigdeutsch	Joris fragen, Donnerstag arbeiten geht?	wer=Joris Fernbach; wann=31.12.2026
+ohne:Nach der Verfügbarkeit fragen	wenigdeutsch	Arvid Sonntag Zeit haben, du ihn fragen	wer=Arvid Brachfeld; wann=27.12.2026
+ohne:Nach der Verfügbarkeit fragen	rede	Du, für den Zusatzauftrag am Freitag dachte ich an Sverre, frag ihn bitte vorher, ob er an dem Tag überhaupt arbeiten kann	wer=Sverre Morgental; wann=01.01.2027
+ohne:Nach der Verfügbarkeit fragen	rede	Servus, bevor ich die Cleo einfach verplane, schick ihr lieber eine Anfrage, ob sie am Montag Zeit hat	wer=Cleo Musterfeld; wann=28.12.2026
+ohne:Nach der Verfügbarkeit fragen	kurz	Piet Dienstag anfragen	wer=Piet Entwurf; wann=29.12.2026
+ohne:Nach der Verfügbarkeit fragen	zwei	Frag Dario, ob er Mittwoch kann, und reservier schon mal Kombi 3	wer=Dario Beispiel; wann=30.12.2026; wagen=Kombi 3
+ohne:Nach der Verfügbarkeit fragen	fehlt	Frag Elif, ob sie arbeiten kann	wer=Elif Übungsberg; fragt=wann
+leute-anfragen	mundart	Uns fehla am Mändig Leit, frog no welche a	wann=28.12.2026
+leute-anfragen	mundart	Mia san z wenig am Dienstag, hol no a paar ran	wann=29.12.2026
+leute-anfragen	mundart	Mittwoch ham wa zu wenig Leute, haste noch welche anfunken, wa	wann=30.12.2026
+leute-anfragen	mundart	Mer han Donnersdaach ze winnig Lück, fraach noch wat aan	wann=31.12.2026
+leute-anfragen	mundart	Morgen langt dat nich mit de Lüüd, fraag noch welk	wann=25.12.2026
+leute-anfragen	diktat	uns fehlen leute am acht zehnten ersten	wann=18.01.2027
+leute-anfragen	diktat	mehr leute an fragen für sams tag	wann=26.12.2026
+leute-anfragen	diktat	ähm wir sind montag unter besetzt drei mann zu wenig	wann=28.12.2026; menge=3
+leute-anfragen	diktat	zwei leute mehr an fragen diens tag	wann=29.12.2026; menge=2
+leute-anfragen	ohnewort	Am Mittwoch krieg ich die Schichten mit den bisherigen Zusagen nicht voll, da muss Nachschub her	wann=30.12.2026
+leute-anfragen	ohnewort	Für die Großbaustelle am 2. Januar reicht unsere Mannschaft hinten und vorne nicht	wann=02.01.2027
+leute-anfragen	ohnewort	Kunde Zwei stockt Donnerstag auf, wir bräuchten vier zusätzliche Hände, klopf bei weiteren an	wann=31.12.2026; menge=4; kunde=Kunde Zwei
+leute-anfragen	ohnewort	Bisher haben für Sonntag nur zwei zugesagt, ich brauch fünf	wann=27.12.2026; menge=3
+leute-anfragen	wenigdeutsch	Montag Leute nicht genug, mehr fragen	wann=28.12.2026
+leute-anfragen	wenigdeutsch	Dienstag wir brauchen noch Männer, du rufen	wann=29.12.2026
+leute-anfragen	rede	Du, ich seh grad, dass uns für Mittwoch mindestens zwei Posten fehlen, frag bitte weitere Kollegen an, ob sie dazukommen können	wann=30.12.2026; menge=2
+leute-anfragen	rede	Hallo Wily, die Grippewelle haut uns die Planung zusammen, für Donnerstag brauchen wir dringend zusätzliche Leute, leg mal los	wann=31.12.2026
+leute-anfragen	kurz	Personalmangel Freitag, nachfragen	wann=01.01.2027
+leute-anfragen	zwei	Frag mehr Leute für Montag an und halt mich über die Antworten auf dem Laufenden	wann=28.12.2026
+leute-anfragen	fehlt	Uns fehlen noch Leute, frag welche an	fragt=wann
+team-melden	mundart	Mir san vollzählig, meld des	text=Team vollzählig
+team-melden	mundart	Alle do, koaner fehlt, gib's durch	text=Team vollzählig
+team-melden	mundart	Ha, mir sin all da, kannscht melde	text=Team vollzählig
+team-melden	mundart	De janze Truppe is anjetreten, sach Bescheid, wa	text=Team vollzählig
+team-melden	mundart	Mer sin kumplett, donn dat melde	text=Team vollzählig
+team-melden	diktat	das team ist voll zählig	text=Team vollzählig
+team-melden	diktat	mann schaft komplett mel den	text=Team vollzählig
+team-melden	diktat	ähm alle sind also alle sind angekommen team meldung	text=Team vollzählig
+team-melden	diktat	team meldet sich voll ständig an getreten	text=Team vollzählig
+team-melden	ohnewort	Der letzte ist gerade aus dem Auto gestiegen, jetzt sind wir alle beisammen	text=Team vollzählig
+team-melden	ohnewort	Durchgezählt und keiner fehlt, das Büro soll es wissen	text=Team vollzählig
+team-melden	ohnewort	Von meinen Leuten steht jeder mit Weste am Gleis, wir können anfangen	text=Team vollzählig
+team-melden	ohnewort	Entwarnung, die zwei Nachzügler sind da, nun passt die Zahl	text=Team vollzählig
+team-melden	wenigdeutsch	Alle Kollege da, sagen Büro	text=Team vollzählig
+team-melden	wenigdeutsch	Wir komplett hier, du melden	text=Team vollzählig
+team-melden	rede	Du, kurze Rückmeldung von der Baustelle in Testdorf, alle eingeteilten Leute sind erschienen, melde das Team bitte als vollzählig	ort=Testdorf BÜ; text=Team vollzählig
+team-melden	rede	Guten Morgen Wily, trotz Schnee haben es alle pünktlich nach Übungstal geschafft, gib ans Büro weiter, dass wir komplett sind	ort=Übungstal Tunnel; text=Team vollzählig
+team-melden	kurz	Alle da, melden	text=Team vollzählig
+team-melden	zwei	Melde das Team als vollzählig und sag, dass der Zaun noch fehlt	text=Team vollzählig
+team-melden	fehlt	Meine Mannschaft ist vollzählig, meld das für die Baustelle	text=Team vollzählig; fragt=ort
+plan-a2	mundart	Kopier da Mändig auf da Dienschdig	wann=28.12.2026->29.12.2026
+plan-a2	mundart	Mach am Mittwoch des gleiche wia am Dienstag, oans zu oans	wann=29.12.2026->30.12.2026
+plan-a2	mundart	Übernimm den Mittwoch für Donnerstach, wa	wann=30.12.2026->31.12.2026
+plan-a2	mundart	Dä Plan vum Mondaach deihs de noch ens op dä Meddwoch	wann=28.12.2026->30.12.2026
+plan-a2	mundart	Maak den Samstag so as hüüt	wann=24.12.2026->26.12.2026
+plan-a2	diktat	dupli ziere den acht und zwanzigsten auf den neun und zwanzigsten	wann=28.12.2026->29.12.2026
+plan-a2	diktat	tag kopieren diens tag nach donners tag	wann=29.12.2026->31.12.2026
+plan-a2	diktat	ähm den montag den bitte auch auf frei tag ko pieren	wann=28.12.2026->01.01.2027
+plan-a2	diktat	ko pie vom dreißigsten zum zweiten januar	wann=30.12.2026->02.01.2027
+plan-a2	ohnewort	Am Dienstag läuft exakt dasselbe wie Montag, gleiche Leute, gleiche Zeiten, tipp das nicht neu	wann=28.12.2026->29.12.2026
+plan-a2	ohnewort	Der Donnerstag soll ein Abziehbild vom Mittwoch werden	wann=30.12.2026->31.12.2026
+plan-a2	ohnewort	Ich will den Samstag nicht von Hand bauen, nimm einfach, was Donnerstag drinsteht	wann=31.12.2026->02.01.2027
+plan-a2	ohnewort	Bauleiter sagt, am Mittwoch alles wie am Montag	wann=28.12.2026->30.12.2026
+plan-a2	wenigdeutsch	Montag Plan gleich auch Dienstag machen	wann=28.12.2026->29.12.2026
+plan-a2	wenigdeutsch	Mittwoch so wie Dienstag, ein Tag kopieren	wann=29.12.2026->30.12.2026
+plan-a2	rede	Du, die Arbeiten in KW 53 ziehen sich, die Besetzung vom Montag passt auch für Donnerstag, kopier den ganzen Tag rüber	wann=28.12.2026->31.12.2026
+plan-a2	rede	Hallo, damit ich nicht alles doppelt eingeben muss, übertrag bitte den kompletten Dienstag mit allen Schichten auf den Freitag	wann=29.12.2026->01.01.2027
+plan-a2	kurz	Montag auf Mittwoch duplizieren	wann=28.12.2026->30.12.2026
+plan-a2	zwei	Kopier den Dienstag auf den Mittwoch und nimm danach Linus dort raus	wann=29.12.2026->30.12.2026
+plan-a2	fehlt	Kopier den Montag auf einen anderen Tag	wann=28.12.2026; fragt=wann
+plan-a10	mundart	Kopier die Woch auf die nächschte	wann=21.12.2026->28.12.2026
+plan-a10	mundart	Nächschte Woch mach mas gleich wia de, übernimm ois	wann=21.12.2026->28.12.2026
+plan-a10	mundart	Zieh ma die KW 53 rüber in die KW 1, wa	wann=28.12.2026->04.01.2027
+plan-a10	mundart	Donn mer dä Plan vun de KW 53 janz genau esu en de KW 1 erövver	wann=28.12.2026->04.01.2027
+plan-a10	mundart	Maak de tokamen Week jüst so as disse	wann=21.12.2026->28.12.2026
+plan-a10	diktat	ko piere die woche auf die fol gende	wann=21.12.2026->28.12.2026
+plan-a10	diktat	woche kopieren ka we zwei und fünfzig nach drei und fünfzig	wann=21.12.2026->28.12.2026
+plan-a10	diktat	ähm die ganze woche eins also auf woche zwei dupli zieren	wann=04.01.2027->11.01.2027
+plan-a10	diktat	wochen plan über tragen drei und fünfzig auf eins	wann=28.12.2026->04.01.2027
+plan-a10	ohnewort	Die nächsten sieben Tage sehen aus wie diese hier, ich tipp das nicht alles nochmal	wann=21.12.2026->28.12.2026
+plan-a10	ohnewort	In KW 1 ändert sich gegenüber KW 53 gar nichts, stell den Plan entsprechend hin	wann=28.12.2026->04.01.2027
+plan-a10	ohnewort	Alle Baustellen laufen nach Neujahr unverändert weiter, Montag bis Sonntag wie in der Woche davor	wann=28.12.2026->04.01.2027
+plan-a10	ohnewort	Die zweite Januarwoche soll das Spiegelbild der ersten vollen vom 4. werden	wann=04.01.2027->11.01.2027
+plan-a10	wenigdeutsch	Diese Woche gleich nächste Woche, kopieren	wann=21.12.2026->28.12.2026
+plan-a10	wenigdeutsch	Woche 53 alles auch Woche 1 machen	wann=28.12.2026->04.01.2027
+plan-a10	rede	Du, der Kunde hat bestätigt, dass nächste Woche alles bleibt wie gehabt, also übernimm bitte den gesamten Wochenplan eins nach vorne	wann=21.12.2026->28.12.2026
+plan-a10	rede	Moin Wily, ich will heute früher heim, kopier mir die komplette KW 53 auf die erste Woche im neuen Jahr	wann=28.12.2026->04.01.2027
+plan-a10	kurz	Wochenkopie auf KW53	wann=21.12.2026->28.12.2026
+plan-a10	zwei	Kopiere die Woche auf die folgende und fülle danach die offenen Posten	wann=21.12.2026->28.12.2026
+plan-a10	fehlt	Kopier mir eine Woche in den Plan	fragt=wann
+wetter	mundart	Wia wird s Wetter morga?	wann=25.12.2026
+wetter	mundart	Schneibts am Mändig in Teschtdorf?	wann=28.12.2026; ort=Testdorf BÜ
+wetter	mundart	Sach ma, pisst et Dienstach in Probeheim?	wann=29.12.2026; ort=Probeheim Strecke
+wetter	mundart	Wie weed dat Wedder Meddwoch en Modellingen?	wann=30.12.2026; ort=Modellingen Hbf
+wetter	mundart	Geiht dat Donnersdag veel Wind geven?	wann=31.12.2026
+wetter	diktat	wie wird das wetter morgen in muster stadt	wann=25.12.2026; ort=Musterstadt Gbf
+wetter	diktat	wetter bericht sams tag	wann=26.12.2026
+wetter	diktat	ähm regnet es also regnets montag beispiel hausen	wann=28.12.2026; ort=Beispielhausen Bf
+wetter	diktat	wie viel grad hats diens tag im übungs tal	wann=29.12.2026; ort=Übungstal Tunnel
+wetter	ohnewort	Müssen die Jungs morgen die Regenklamotten einpacken	wann=25.12.2026
+wetter	ohnewort	Ich überleg, ob wir Montag in Probeheim mit Glatteis rechnen müssen	wann=28.12.2026; ort=Probeheim Strecke
+wetter	ohnewort	Kann man Mittwoch in Testdorf draußen stehen, ohne zu erfrieren	wann=30.12.2026; ort=Testdorf BÜ
+wetter	ohnewort	Braucht es am Sonntag Sonnencreme oder eher Schneeschaufel	wann=27.12.2026
+wetter	wenigdeutsch	Morgen Regen oder nicht?	wann=25.12.2026
+wetter	wenigdeutsch	Montag kalt viel? Musterstadt	wann=28.12.2026; ort=Musterstadt Gbf
+wetter	rede	Du, bevor ich die Truppe nach Modellingen schicke, sag mir mal, was am Donnerstag dort an Sturm und Niederschlag zu erwarten ist	wann=31.12.2026; ort=Modellingen Hbf
+wetter	rede	Hallo Wily, ich plan gerade die Nachtschicht und wüsste gern, ob es heute Nacht in Übungstal friert	wann=24.12.2026; ort=Übungstal Tunnel
+wetter	kurz	Wetter Dienstag Testdorf	wann=29.12.2026; ort=Testdorf BÜ
+wetter	zwei	Wie ist das Wetter morgen, und pack sonst zwei Warnleuchten extra ein	wann=25.12.2026
+wetter	fehlt	Wie ist das Wetter auf der Baustelle?	fragt=ort

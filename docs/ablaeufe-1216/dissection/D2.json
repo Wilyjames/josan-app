@@ -10928,9 +10928,9 @@
   {
    "id": "projekte.lnVersandAbsenderAnlegen",
    "titre_de": "Absender-Adresse für den LN-Versand hinzufügen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:78",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:78"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181"
@@ -11017,9 +11017,9 @@
   {
    "id": "projekte.lnVersandAbsenderAendern",
    "titre_de": "Absender abwesend / aktiv setzen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:84",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:84"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
@@ -11098,10 +11098,10 @@
   {
    "id": "projekte.lnVersandEinstellungenSpeichern",
    "titre_de": "Empfänger, Standardnachricht, Zeitplan, Zuständig/Vertretung speichern",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:92",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:92"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:92",
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:95"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:185",
@@ -11193,9 +11193,9 @@
   {
    "id": "projekte.lnVersandSenden",
    "titre_de": "LN per E-Mail versenden (Termin, jetzt, erneut, verpassten Termin nachholen)",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:110",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:110"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
@@ -11283,9 +11283,9 @@
   {
    "id": "projekte.lnVersandTestmail",
    "titre_de": "Testmail für eine Absender-Adresse senden",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:110",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:110"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
@@ -11363,9 +11363,9 @@
   {
    "id": "projekte.lnVersandRuecklaufErledigen",
    "titre_de": "Rücklauf (unterschriebener LN) bestätigen oder verwerfen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:119",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:122",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:119"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:122"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
@@ -11410,7 +11410,7 @@
    "ereignis": {
     "art": "db",
     "was": "e-mail de retour reçue (ln_mail_eingang status vorschlag avec dok_id, ou zuordnen)",
-    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:68 (lecture) — eingang classé par l'edge",
+    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:69 (lecture) — eingang classé par l'edge",
     "brancher": ""
    },
    "signal_aus": "badge LN « vollständig » ; PDF signé au document",
@@ -12809,10 +12809,10 @@
    "titre_de": "Art des Auftrags und Vertragspriorität setzen",
    "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
    "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
+    "src/modules/projekte/vertragsdaten.js:98"
    ],
    "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
+    "src/modules/projekte/vertragsdaten.js:92"
    ],
    "ecrit": [
     {
@@ -26188,7 +26188,7 @@
   },
   {
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:72"
    ],
    "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier",
    "lot": "projekte1"
@@ -27342,7 +27342,7 @@
     "D2.ln.mahnen",
     "D2.ln.rechnung"
    ],
-   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:62) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository",
+   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:64) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository",
    "lot": "ln2"
   },
   {
@@ -27488,7 +27488,7 @@
     "projekte.checklistePunktAbzeichnen",
     "ln.lnwAkteAnlegen"
    ],
-   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-65) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch",
+   "brancher": "un lecteur autopilotStufe('projekte') (src/lib/autopilot/autopilot.js:46-67) dans les Wächter (LvWaechter, nachtragTerrain, nachtragStatus) qui choisit : 1 cloche, 2 brouillon Mein Zwilling, 3 carte Ja, 4 exécution avec Einspruch",
    "lot": "projekte2"
   },
   {
@@ -28531,7 +28531,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:216-222, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:220-226, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
   },
   {
    "lot": "projekte2",

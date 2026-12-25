@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
-import { schalterAn } from "../../../../schalterKarte.js";
+import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -79,12 +79,12 @@ export const FUEHRT_NICHT = Object.freeze({
   kontrolle: ["Eine Liste der Kontrollen führt die App nicht.", "Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   prozessstand: ["Wann ein Prozess veraltet ist, führt die App nicht.", "Die Unterlagen findest du im Bereich Qualität."],
   meilenstein: ["Baufortschritt und Meilensteine führt die App nicht als Zahl.", "Beginn, Ende, Stunden im Soll und im Plan sage ich dir. Frag mich: „Welche Projekte laufen gerade?“"],
-  automatik: ["Eine Liste dafür lese ich nicht.", "Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
+  automatik: ["Planung und Lohn sind von Haus aus nur auf Auftrag eingestellt: Sag mir, was du brauchst, und ich mache es.", "Eine Liste der übrigen Abläufe steht im Leitwerk. Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
   glocke: ["Eine Liste der verschickten Benachrichtigungen lese ich nicht.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pausenabzug: ["Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.", "Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."],
-  passwort: ["Tippe auf der Anmeldeseite auf „Passwort vergessen?“.", "Du bekommst einen Link per E-Mail und wählst dort ein neues Passwort. Für eine andere Person setzt es der Administrator zurück."],
+  passwortmein: ["Tippe auf der Anmeldeseite auf „Passwort vergessen?“.", "Du bekommst einen Link per E-Mail und wählst dort ein neues Passwort. Für eine andere Person setzt es der Administrator zurück."],
   steuernr: ["Die Steuernummer und die Sozialversicherungsnummer führt die App nicht.", "Beide stehen beim Steuerbüro."],
   steuernrma: ["Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.", "Frag die Lohnbuchhaltung."],
   attestfrist: ["Schick die Bescheinigung vom Arzt, sobald du sie hast.", "Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."],
@@ -122,6 +122,8 @@ export const FUEHRT_NICHT = Object.freeze({
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
+  berichtqm: ["Einen fertigen Prüfbericht je Monat führt die App nicht.", "Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"],
+  unterkunftfoto: ["Ein Foto lege ich auf die Karte der Unterkunft.", "Sag mir das Haus, zum Beispiel: „Leg ein Foto zu Haus Beispiel“. Das Bild wählst du nach deinem Ja aus."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
   wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
   kundezeiten: ["Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.", "Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."],
@@ -141,13 +143,21 @@ export const FUEHRT_NICHT = Object.freeze({
   letzteaenderung: ["Die letzte Änderung nehme ich hier nicht allgemein zurück.", "Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."],
   vertragsstunden: [`Ein Vollzeitvertrag hat ${stundenVon(/^vollzeit/)} Stunden im Monat.`, `Teilzeit hat ${stundenVon(/^teilzeit/)}, Werkstudent ${stundenVon(/^werkstudent/)}, Geringfügig ${stundenVon(/^geringf/)} Stunden im Monat. Steht bei einer Person etwas anderes, gilt das.`],
   kundenlogo: ["Ein Logo je Kunde führt die App nicht.", "Was zu einem Kunden eingetragen ist, sage ich dir. Frag mich: „Welche Kunden haben wir?“"],
+  ruhezeit: ["Zwischen zwei Schichten sollen mindestens 11 Stunden frei sein.", "Passt das bei dir nicht, melde es dem Büro."],
+  kuendigung: ["Deine Kündigungsfrist führt die App nicht.", "Sie steht in deinem Arbeitsvertrag. Das Büro sagt sie dir."],
+  verpflegungma: ["Wie hoch die Verpflegungspauschale ist, zeige ich hier nicht.", "Sie steht auf deiner Lohnabrechnung. Frag das Lohnbüro nach dem Betrag."],
+  fahrzeitma: ["Ob Fahrzeit bezahlt wird, führt die App nicht.", "Das regelt dein Vertrag. Frag das Lohnbüro."],
   papierunterschrift: ["Eine Unterschrift auf Papier vermerke ich hier nicht.", "Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."],
 });
+/** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
+const SAGT = [[/kundig/, "kuendigung"], [/ruhezeit|zwischen (?:zwei|2|den) schichten|\bruhen\b/, "ruhezeit"], [/weihnachtsgeld|einmalzahlung|bonus|pramie/, "einmalzahlung"], [/urlaubsgeld/, "urlaubsgeld"], [/verpfleg|spesen/, "verpflegungma"], [/fahr ?zeit|anfahrt/, "fahrzeitma"], [/attest|krankenschein|krankmeldung|arzt ?zettel|\barzt\b|bescheinigung/, "krankfrist"], [/\bpause|mittag/, "pauseabzug"], [/zuschlag|sonntag|sonntach|feiertag|nachtarbeit/, "zuschlagma"], [/mindestlohn/, "mindestlohn"], [/pfandung/, "pfaendung"], [/schwarzes? brett|aushang/, "brettma"]];
+const wortDer = (x) => { const t = flachWorte(txt(x.f.text).replace(/^⇢\S+\s+/u, "")); return x.f.id === "ma-f90" || /^⇢ma-f90/u.test(txt(x.f.text)) ? (SAGT.find(([re]) => re.test(t)) || [])[1] : null; };
 const antwort = (x) => {
-  const k = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const k0 = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], k = Object.hasOwn(FUEHRT_NICHT, k0 || "") && !/ .* /u.test(txt(x.f.text).replace(/^⇢\S+\s+/u, "")) ? k0 : k0 === "meinerolle" || k0 === "pausenlaenge" ? k0 : wortDer(x) || k0, e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
   if (k === "meinerolle") return satz(`Du bist als ${DROLE_LABEL[x.drole] || "Mitarbeiter"} angemeldet.`, [], { grenze: "Was dieses Profil sieht und ändert, steht in den Rechten. Ein anderes Profil gibt dir die Geschäftsführung oder der Administrator." });
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
+  if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {

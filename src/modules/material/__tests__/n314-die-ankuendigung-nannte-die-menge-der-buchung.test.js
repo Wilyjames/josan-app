@@ -272,7 +272,7 @@ describe("n°314 · KETTE — les portes bookent EXACTEMENT ce qui a été annon
     expect(VERFOLGUNG).toContain("rueck>0&&rueck<gesamt?");
     // …sans casser le n°148 : les DEUX boîtes nomment toujours leur article
     // par la même expression littérale que ce banc-là surveille.
-    expect((VERFOLGUNG.match(/text:`\$\{\(artById\.get\(b\.artikelId\)\|\|\{\}\)\.name\|\|b\.artikelId\}/g) || []))
+    expect((VERFOLGUNG.match(/text:`\$\{artikelNameOder\(artById\.get\(b\.artikelId\), b\.artikelId\)\}/g) || []))
       .toHaveLength(2);
     // ③ le Storno de POSITION n'a pas été touché — il annonçait déjà juste.
     expect(VERFOLGUNG).toContain("const offenJetzt = reich.menge;");
