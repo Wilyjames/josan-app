@@ -21,7 +21,7 @@ import {
   NICHT_GELESEN, leerWort, txt, liste, istObj, istFehler, darfInnen, verweigert, namenRegel, nurSelbst, bueroSicht,
   katalogAblaeufe, ablaeufeBauen, gestenBauen, signaleBauen, nachId, nachLink, isoTag, standBauen, nichtGelesenEintrag,
 } from "./_innen.js";
-import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
+import { baldTage } from "../../../../lib/warnFristen1225.js"; import { mitKw, tagVon, standTag } from "./_kw.js";   // la semaine (option kw, ordre COORD 22:52)
 
 export const DOMAENE = "fuhrpark";
 export const INNEN_FUHRPARK_SCHALTER = "planspiel:innen_fuhrpark_1218";
@@ -57,7 +57,7 @@ const SCHIRME = [
 const FZ_TEXT = Object.freeze({ verfuegbar: "verfügbar", unterwegs: "unterwegs", werkstatt: "in der Werkstatt", stillgelegt: "stillgelegt" });
 const PANNE_TEXT = Object.freeze({ gemeldet: "gemeldet", geschaetzt: "Kosten geschätzt", an_leitung: "bei der Leitung", erledigt: "erledigt" });
 const EREIGNIS_TEXT = Object.freeze({ panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV" });
-const BALD_TAGE = 30;
+const BALD_TAGE = 30;   // une Versicherung ; le TÜV suit la Frist (baldTage)
 const PAIE_ODER_PERSON = /lohn|gehalt|abzug|bu(ss|ß)geld|vorschuss|f(ue|ü)hrerschein|ausweis|personal/i;
 const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? v : txt(v) && Number.isFinite(Number(v)) ? Number(v) : NICHT_GELESEN);
 
@@ -70,7 +70,7 @@ function tuevZustand(tuevBis, heute) {
   if (!t) return NICHT_GELESEN;
   const d = tageBis(heute, t);
   if (d == null) return NICHT_GELESEN;
-  return d < 0 ? "abgelaufen" : d <= BALD_TAGE ? "läuft bald ab" : "gültig";
+  return d < 0 ? "abgelaufen" : d <= baldTage() ? "läuft bald ab" : "gültig";
 }
 
 function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, rechte = null, selbst = null } = {}) {

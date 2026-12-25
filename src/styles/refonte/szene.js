@@ -240,7 +240,8 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 }
 /* 25.12.2026 (ordre du Chef : « tout doit être remis comme avant ») : les mots clairs du 25.12. ont allongé les onglets ; au téléphone le troisième sortait de l'écran
    (Kraftstoff : « Tankanfragen »). Un nom long passe à la ligne DANS son onglet ; la rangée reste une rangée, et on voit autant d'onglets que le 17.12. */
-@media (max-width:640px){.shell .content :is(.seg2:not(.mat-reiter),.seg):has(>button:nth-child(4))>button{max-width:6.75rem;white-space:normal;line-height:1.2;text-align:left;padding-block:4px}}
+@media (max-width:640px){.shell .content :is(.seg2:not(.mat-reiter),.seg):has(>button:nth-child(4))>button{max-width:6.75rem;white-space:normal;line-height:1.2;text-align:left;padding-block:4px}
+ .shell .content :is(.seg2.kf-reiter,.sec-b>.seg):has(>button:nth-child(4))>button{max-width:none;white-space:nowrap}}
 /* 09.11.2026 hotfix Proprietaire : ① l'en-tête sombre du LN-Management s'efface ; ② au bureau, les barres d'onglets Leitstand | Auswertung et Ausgabe · Rückgabe | Anfragen (Kraftstoff, LN) prennent toute la largeur. */
 .shell .content .ln-mgmt>.ln-kopf{display:none}
 @media (min-width:1025px){.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter){display:flex;flex-wrap:nowrap;width:100%;max-width:none}.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter)>button{flex:1 1 0;justify-content:center} /* .seg2.seg2 : passe devant material.js « .seg2.wide{max-width:720px} » (racine .rf-kraft), sans !important */}

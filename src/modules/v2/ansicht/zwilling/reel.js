@@ -43,6 +43,10 @@ export const NICHT_GELADEN = "Nicht gelesen: der Wochenplan ist in dieser Sitzun
 /** Le plan est-il chargé ? */
 export const planGeladen = (stand) => !!(stand && Array.isArray(stand.weeks) && stand.weeks.length);
 
+/** La lecture entière de cette semaine, pour « Bestätigte Stunden » (StundenSeit1225.jsx) ; null : pas chargée. */
+export { segmentText };
+export const laufWoche = (stand, heute) => (planGeladen(stand) && istIsoTag(heute) ? laufHeute(stand, heute) : null);
+
 /** La lecture de la semaine qui CONTIENT aujourd'hui (pas celle affichée au Wochenplan). */
 function laufHeute(stand, heute) {
   return lauf({ ...stand, week: null }, { heute });
