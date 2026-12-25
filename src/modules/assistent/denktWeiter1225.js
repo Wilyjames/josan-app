@@ -26,17 +26,17 @@ export function schichtenIn(person, von, bis, welt) {
   return aus;
 }
 
-const S = (text, satz, an = null, wenn = null, sonst = null) => ({ text, satz, an, wenn, sonst }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const S = (text, satz, an = null, wenn = null, sonst = null, fuer = null) => ({ text, satz, an, wenn, sonst, fuer }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 /** « Schichten in dieser Zeit : 2: 28.12.2026, Musterstadt Gbf · … » : die Karte hat sie gezählt, bevor der Plan sie losließ. */
 const schichtTage = (k) => k.zeilen.filter((z) => /^Schicht/u.test(txt(z[0]))).flatMap((z) => [...txt(z[1]).matchAll(DE)].map((m) => `${m[3]}-${m[2]}-${m[1]}`));
 /** Das Bett geht nur weg, wenn der Aufenthalt in diese Tage fällt und nicht lange danach weiterläuft : wer am Montag zurück ist, behält sein Bett. */
 function bettPasst(b, k) { const v = L(b.auftrag.schritte).map((x) => (x.args || {}).vorher).find((x) => x && x.von); if (!v) return true; const von = txt(v.von).slice(0, 10), bis = txt(v.bis).slice(0, 10); return von <= k.bis && (bis ? bis <= berlinTagPlus(k.bis, 3) : k.bis >= berlinTagPlus(k.von, 6)); }
 /** Zuerst die Karte mit dem Namen des Besten (planOrdres.js#ersatzLesenKarte) ; steht die Person schon nicht mehr im Plan, sucht der Plan. */
-const ersatz = (n, t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)} und plan ihn ein`, "einsatzleiter", null, `Such einen Ersatz für ${n} am ${am(t)}`);
+const ersatz = (n, t, alle = [t]) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)} und plan ihn ein`, "einsatzleiter", null, `Such einen Ersatz für ${n} am ${am(t)}`, { text: `Ersatz für ${n}`, was: `Ersatz für ${n} finden, ${alle.map(am).join(" und ")}` });
 /** Jemand fehlt : seine Schichten brauchen Ersatz, seine Fahrt einen Blick, sein Bett ist frei. */
 function fehlt(k, welt, { krank = false } = {}) {
   if (!k.person || !k.von) return []; const n = txt(k.person.name), tage = einmal([...schichtTage(k), ...schichtenIn(k.person, k.von, k.bis, welt).map((x) => x.iso)]).filter((t) => t >= k.heute).sort().slice(0, TAGE);
-  return [...tage.map((t) => ersatz(n, t)), ...(tage.length ? [S(`${n} aus der Fahrt am ${kurzTag(tage[0])} nehmen`, `Nimm ${n} am ${am(tage[0])} aus der Fahrt`, "fahrgemeinschaft"), S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
+  return [...tage.map((t) => ersatz(n, t, tage)), ...(tage.length ? [S(`${n} aus der Fahrt am ${kurzTag(tage[0])} nehmen`, `Nimm ${n} am ${am(tage[0])} aus der Fahrt`, "fahrgemeinschaft"), S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
     S("Bett freigeben", `Storniere das Zimmer von ${n} ab ${am(k.von)}`, "unterkunft", (b) => bettPasst(b, k)), ...(krank ? [S(`${n} an die Bescheinigung erinnern`, `Erinnere ${n} an die Krankmeldung`, "verwaltung")] : [])];
 }
 /** Jemand kommt neu auf eine Schicht : Zusage, Bett, Fahrt. */
@@ -90,12 +90,12 @@ const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
  * → [{ text, satz, befehl, wirkung, alle }] ; wer eine Sache nicht selbst darf, bekommt sie als Aufgabe für den, der es darf.
  */
 export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lies, waehlen = null, max = MAX } = {}) {
-  if (NUR_GEFRAGT(befehl)) return []; const l = naechste(befehl, { welt, jetzt }), aus = [], drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
+  if (NUR_GEFRAGT(befehl)) return []; const l = naechste(befehl, { welt, jetzt }), aus = [], gegeben = new Set(), drole = kontext && kontext.drole, k = { heute: berlinTag(jetzt) }; if (!l.length || !drole) return [];
   const geht = (b) => !!b && !!b.auftrag && !b.blockiert && !b.antwort && L(b.auftrag.schritte).length > 0;
   for (const s of l) {
     if (aus.length >= max) break; const selbst = s.an === drole && /^Weise .+? eine Aufgabe zu: (.+)$/u.exec(s.satz); if (selbst) s.satz = `Leg mir eine Aufgabe an: ${selbst[1]}`; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
     if (!geht(b) && s.sonst && !(b && b.fremd)) { try { b = await lies(s.sonst); satz = s.sonst; } catch { b = null; } }
-    if (((!geht(b) && (!b || b.fremd || b.antwort || NICHT_DEINS.test(JSON.stringify(b.pruefungen || "")))) || NUR_GEFRAGT(b || {})) && s.an && s.an !== drole && EIGEN[s.an] && !ALLES_SELBST.test(drole) && !/^Weise /u.test(s.satz)) { const was = s.satz.replace(/:\s/gu, ", "); satz = NUR_FRAGEN.includes(drole) ? `Frag ${EIGEN[s.an].replace(/^der /u, "die ").replace(/^dem (?=Fuhr)/u, "den ").replace(/^dem /u, "das ")}: Könnt ihr das bitte übernehmen? ${was}` : AUFGABE(k, was, s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
+    if (((!geht(b) && (!b || b.fremd || b.antwort || NICHT_DEINS.test(JSON.stringify(b.pruefungen || "")))) || NUR_GEFRAGT(b || {})) && s.an && s.an !== drole && EIGEN[s.an] && !ALLES_SELBST.test(drole) && !/^Weise /u.test(s.satz)) { if (gegeben.has(s.an)) continue; gegeben.add(s.an); const was = s.fuer ? s.fuer.was : s.satz.replace(/:\s/gu, ", "); satz = NUR_FRAGEN.includes(drole) ? `Frag ${EIGEN[s.an].replace(/^der /u, "die ").replace(/^dem (?=Fuhr)/u, "den ").replace(/^dem /u, "das ")}: Könnt ihr das bitte übernehmen? ${was}` : AUFGABE(k, was, s.an); text = `${s.fuer ? s.fuer.text : s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
     if (!geht(b) && waehlen && b && b.blockiert && !b.fremd && !b.antwort) {   // nur noch eine Wahl offen (« Welches Fahrzeug? ») : der Knopf öffnet die Karte mit ihrer Auswahl
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }

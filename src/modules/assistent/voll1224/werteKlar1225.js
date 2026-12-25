@@ -77,7 +77,7 @@ export function ganzeWoerter(s, welt = null) {
   let t = s; for (const [z, re] of GETRENNT) t = t.replace(re, (m, v) => v + z);
   t = t.replace(FREI_TAG, (m, v, w) => `${v}${w}Freitag`).replace(ORDNUNG, (m, v, w, e, z, o) => `${v}${w}${o ? ORD[o] : (/^zw/u.test(z) ? 20 : 30) + EINS[e]}.`); return welt ? ortGanz(t, welt) : t;
 }
-const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+bei\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
+const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+(?:bei|beim)\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
 const ZAHLW = "(?:\\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)", ORDW = "(?:\\d{1,2}\\.?|(?:ers|zwei|drit|vier|fünf|sechs|sieb|ach|neun|zehn|elf|zwölf|(?:drei|vier|fünf|sech|sieb|acht|neun)zehn)ten)", DOCH = "(?:(?:äh|ähm|nein|nee|ne|quatsch|halt|sorry|ach|doch)[ ,]+)*(?:nein|nee|quatsch|sorry)[ ,]+(?:(?:äh|ähm|ich mein(?:e|te)?|doch)[ ,]+)*";
 const KORR_ART = new RegExp(`((?:kunden?|kombi|bus|kastenwagen|kleinwagen|kasten wagen|klein wagen|kw|kalenderwoche|projekt|haus))\\s+(${ZAHLW})[ ,]+${DOCH}\\1\\s+(${ZAHLW})(?![\\p{L}\\d])`, "giu"), KORR_ORD2 = new RegExp(`(am |zum |vom )${ORDW}[ ,]+(?:äh|ähm|hm|ach)[ ,]+(?:am |zum |vom )(${ORDW})(?= )`, "giu"), KORR_ORD = new RegExp(`(am |zum |vom |den |dem )${ORDW}[ ,]+${DOCH}(?:am |zum |vom |den |dem )?(${ORDW})(?= )`, "giu");
