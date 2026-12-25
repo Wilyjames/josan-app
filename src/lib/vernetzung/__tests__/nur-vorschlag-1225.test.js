@@ -41,10 +41,10 @@ describe("planung:nur_einsatzleitung_1225 in der App", () => {
     expect(await stufeHandeln({ geste: "t.plan", schluessel: "a" }, q, { anlegen })).toMatchObject({ lief: true, stufe: 3, effekt: "wartet_ja" }); expect(rufe).toEqual([3]);
     expect(await stufeHandeln({ geste: "t.ander", schluessel: "b" }, q, { anlegen })).toMatchObject({ lief: true, stufe: 3, effekt: "wartet_ja" }); expect(rufe).toEqual([3, 4, 3]);
   });
-  it("ein alter Auftrag der Stufe 4 läuft nicht mehr ; einer mit Ja läuft", async () => {
+  it("ein fälliger Auftrag der Stufe 4 läuft : es gibt ihn nur, wenn jemand automatisch eingestellt hat (der Server macht aus jedem anderen eine Frage, 20261224020700) ; einer mit Ja läuft", async () => {
     const porten = { erledigt: async ({ p_ok }) => ({ status: p_ok ? "ausgefuehrt" : "fehler" }), ausstand: () => [] };
-    expect(await auftragAusfuehren({ id: "1", status: "faellig", stufe: 4, geste: "t.plan", ablauf: PLAN }, {}, porten)).toMatchObject({ lief: false, grund: "nur_vorschlag" }); expect(getan).toBe(0);
-    expect((await auftragAusfuehren({ id: "2", status: "faellig", stufe: 3, geste: "t.plan", ablauf: PLAN }, {}, porten)).lief).toBe(true); expect(getan).toBe(1);
+    expect(await auftragAusfuehren({ id: "1", status: "faellig", stufe: 4, geste: "t.plan", ablauf: PLAN }, {}, porten)).toMatchObject({ lief: true }); expect(getan).toBe(1);
+    expect((await auftragAusfuehren({ id: "2", status: "faellig", stufe: 3, geste: "t.plan", ablauf: PLAN }, {}, porten)).lief).toBe(true); expect(getan).toBe(2);
   });
   it("die Einsatzleitung sagt Ja, auch wo sie nicht selbst schreibt : gespeichert, nicht ausgeführt ; anderswo bleibt « kein Recht »", async () => {
     darf = false; const ja = async ({ p_id }) => ({ id: p_id, status: "faellig", stufe: 3, geste: p_id, ablauf: p_id === "t.plan" ? PLAN : ANDER });
