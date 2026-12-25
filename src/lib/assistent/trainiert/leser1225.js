@@ -24,7 +24,7 @@ export function klassen(satz, { drole = null, woerter = null } = {}) {
   for (const x of l) { const y = aus.find((a) => GLEICH.some((g) => g.includes(a.id) && g.includes(x.id))); if (y) y.sicher += x.sicher; else aus.push({ ...x }); } return aus.sort((a, b) => b.sicher - a.sicher);
 }
 export const gleich = (a, b) => a === b || GLEICH.some((g) => g.includes(a) && g.includes(b));
-const frage = (x, m, roh, drole) => { if (!drole) return { satz: frageZeigen(M.satz[x.c], { z: m.z }).replace(/ \([^)]*\)\?$/u, "?") }; return { satz: frageZeigen(M.satz[x.c], m), ruf: `⇢${x.id} ${roh}${m.zKlar ? ` ${m.zKlar}` : ""}` }; };
+const frage = (x, m, roh, drole) => { if (!drole) return { satz: frageZeigen(M.satz[x.c], { z: m.z }).replace(/ \([^)]*\)\?$/u, "?") }; if (x.id === "frei-f7" && /telefon|handy|nummer/iu.test(roh)) return { satz: "Wer hat keine Telefonnummer?" }; return { satz: frageZeigen(M.satz[x.c], m), ruf: `⇢${x.id} ${roh}${m.zKlar ? ` ${m.zKlar}` : ""}` }; };
 /** @returns [{ satz, sicher, art, ruf?, id }], höchstens drei. `satz` liest der Mensch ; `ruf` (bei Fragen) liest Wily : die Klasse und der gesagte Satz, damit nichts verloren geht. */
 export function trainiert(satz, { drole = null, woerter = null, klar = null, dazu = null } = {}) {
   const roh = String(satz == null ? "" : satz).trim(); if (!M || roh.length < 3 || roh.length > 240) return []; const l = klassen(roh, { drole, woerter }); if (!l.length || l[0].id === "nix") return [];
