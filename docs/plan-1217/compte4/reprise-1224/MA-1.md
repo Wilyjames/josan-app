@@ -246,3 +246,7 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Calculé sur 1109 phrases du bureau : là où je suis sûr à 85 % et contredis les règles, j'ai raison 154 fois, les règles 5 fois.
 - À côté, ici seulement : un grand modèle libre sert de professeur (`scripts/wily-trainiert-1225/lehrer/`). Un plus grand s'entraîne en ce moment.
 - Les 160 phrases de Z0 qui servent d'examen n'ont pas été prises, malgré la demande de COORD : elles perdraient leur valeur. J'ai pris ses 760 d'entraînement, dont un quart mis de côté.
+
+## 25.12. 10:17 — b47e6cccab9
+- Les six cartes fausses et les cinq boutons contraires trouvés par Z0 sont fermés (`trainiertWache1225.js`, 26 essais).
+- Reste : « urlaub von elf januar bis fünfzehn » est bien lu, mais la garde des cartes (Z0) ne retrouve pas « 15 » dans « 15.01.2027 ».
