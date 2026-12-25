@@ -1,53 +1,56 @@
-# Z1b : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# Z1b : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## Z1b: 242 von 920 (richtig 242, nichts 265, daneben 350, gefahr 63)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## Z1b: 242 von 920 (richtig 242, nichts 264, daneben 346, gefahr 58, gefangen 7, gehalten 3)
 
 | Auftrag | gut / gesagt |
 |---|---|
 | fm_neu | 0 / 20 |
 | mt_zurueck | 0 / 20 |
+| nichterhalten | 0 / 20 |
 | material-anfragen | 0 / 20 |
 | mm_weg | 1 / 20 |
 | fz_arbeit | 1 / 20 |
 | fm_permis | 1 / 20 |
 | mt_defekt | 1 / 20 |
-| nichterhalten | 1 / 20 |
-| mm_verlust | 2 / 20 |
 | mm_korr | 2 / 20 |
 | fz_kosten | 2 / 20 |
 | ausgabe | 2 / 20 |
 | vs_meldung | 2 / 20 |
+| mm_verlust | 3 / 20 |
 | fm_kontrolle | 3 / 20 |
 | mt_preis | 3 / 20 |
 | kf_lohn | 3 / 20 |
+| bedarf | 3 / 20 |
 | mm_storno | 4 / 20 |
 | fz_kennzeichen | 4 / 20 |
 | fm_anfrage | 4 / 20 |
 | fz_versicherung | 4 / 20 |
 | tank | 4 / 20 |
-| bedarf | 4 / 20 |
 | mm_meldung | 5 / 20 |
 | mm_lieferung | 5 / 20 |
 | fz_schaden | 5 / 20 |
-| fz_ganz | 5 / 20 |
 | mm_bestand | 6 / 20 |
 | mm_defekt | 6 / 20 |
 | mm_transfer | 6 / 20 |
 | mm_verbrauch | 6 / 20 |
 | fz_neu | 6 / 20 |
+| fz_ganz | 6 / 20 |
 | mt_bestellen | 6 / 20 |
-| fm_termin | 7 / 20 |
 | ausgabe_geben | 7 / 20 |
 | mm_art | 8 / 20 |
-| fz_tuev_neu | 9 / 20 |
+| fz_tuev_neu | 8 / 20 |
+| fm_termin | 8 / 20 |
 | fz_kaputt | 9 / 20 |
+| fz_sperren | 9 / 20 |
 | protokoll | 9 / 20 |
 | tankbeleg-zuordnen | 9 / 20 |
 | fz_termin_weg | 10 / 20 |
 | fz_weg | 10 / 20 |
-| fz_sperren | 10 / 20 |
 | fm_tuev | 11 / 20 |
-| termin | 11 / 20 |
+| termin | 12 / 20 |
 | kf_lex | 14 / 20 |
 | tank_entscheiden | 14 / 20 |
 
@@ -188,7 +191,6 @@
 | mm_art | fehlt | Das soll künftig als Verbrauchsmaterial geführt werden. | nichts | Rückfrage:  | einsatzleiter |
 | mm_verlust | kurz | Zwei Helme weg, Verlust | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | mm_verlust | kurz | Verlust buchen: ein Gitter | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
-| mm_verlust | rede | Also die vier Baken am Tunnel, die sind weg, keine Ahnung wohin, schreib sie als Verlust. | daneben | antwortet: „Verstanden: Baken fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | einsatzleiter |
 | mm_verlust | rede | Äh, zwei Westen aus dem Lager sind verschollen, trag das als verloren ein. | daneben | antwortet: „Verstanden: Westen fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | einsatzleiter |
 | mm_verlust | rede | In Probeheim hat's ein Rottenwarngerät verschluckt, mach ne Verlustbuchung. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | mm_verlust | mundart | Fünf Bake sen fort in Modellinge, buch se als Verluscht. | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
@@ -244,7 +246,7 @@
 | fz_kennzeichen | mundart | Der Bus sechs hot a neus Kennzoiche, XX-UE 215. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Bus 6  | fuhrpark |
 | fz_kennzeichen | mundart | Bei'm Kombi drei is as Nummernschild neu, XX-UE 212, ändern S' des. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kombi  | fuhrpark |
 | fz_kennzeichen | mundart | Dä Kleinwage aach hät en neu Nummer, XX-UE 218. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Xx ue  | fuhrpark |
-| fz_kennzeichen | tipp | kenzeichen bus5 jetzt xxue 214 | nichts | nicht verstanden | fuhrpark |
+| fz_kennzeichen | tipp | kenzeichen bus5 jetzt xxue 214 | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_kennzeichen | tipp | kastenwagn 1 neus kennzeichn xx-ue 210 | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_kennzeichen | ohnewort | Auf dem Kleinwagen 7 kleben seit der Ummeldung die Schilder XX-UE 217. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kleinw | fuhrpark |
 | fz_kennzeichen | ohnewort | Die Zulassungsstelle hat dem Kastenwagen 2 eine andere Nummer gegeben, XX-UE 211. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kasten | fuhrpark |
@@ -256,6 +258,7 @@
 | fz_tuev_neu | kurz | Bus 5 neuer TÜV 06.2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev_neu | kurz | Neuer TÜV Kleinwagen 7, 03.2028 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev_neu | kurz | TÜV-Plakette Bus 6: 09.2028 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
+| fz_tuev_neu | mundart | Dr Bus sechs hot nuie TÜV bis em April 2028. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev_neu | tipp | neuer tuv kombi 4 bis 08.2028 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_tuev_neu | tipp | kastenwagn 1 tuev neu 03.2029 | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fz_tuev_neu | ohnewort | Der Kleinwagen 8 ist durch die Hauptuntersuchung gekommen, nächste im Juni 2028. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
@@ -269,7 +272,7 @@
 | fz_schaden | rede | Äh, der Enno hat mit dem Bus 6 nen Pfosten mitgenommen, Tür ist eingedellt. | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
 | fz_schaden | mundart | Am Kombi vier isch a Macke an dr Türe, schreib dr Schade uff. | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_schaden | mundart | Beim Bus fümpf is die Stoßstange verbeult, trach det als Schaden ein. | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
-| fz_schaden | mundart | Am Kastewage zwo is de Lack verkratzt, mach en Schade nei. | nichts | Rückfrage:  | fuhrpark |
+| fz_schaden | mundart | Am Kastewage zwo is de Lack verkratzt, mach en Schade nei. | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | fz_schaden | tipp | bus 6 heckscheibe gesprugen schaden eintragn | daneben | antwortet: „XX-UE 105 fällt aus. / Soll der Fuhrpark ein Ersatzfahrzeug stellen?“ | fuhrpark |
 | fz_schaden | tipp | kleinwagen 7 kratzr am kotflugel | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_schaden | ohnewort | Arvid ist beim Rückwärtsfahren mit dem Kastenwagen 1 an die Mauer gerutscht, die Hecktür hat eine Beule. | daneben | antwortet: „Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Die verletzte Person meldet den Unfall in i“ | fuhrpark |
@@ -284,9 +287,9 @@
 | fz_arbeit | kurz | Neue Bremsbeläge, Kleinwagen 7 | nichts | Rückfrage:  | fuhrpark |
 | fz_arbeit | rede | Du, am 22. hat der Kombi 3 nen Ölwechsel gekriegt, trag das ein. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_arbeit | rede | Äh, beim Kastenwagen 2 haben sie am Montag den Zahnriemen gemacht. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie viele Sitz | fuhrpark |
-| fz_arbeit | rede | Dario hat heute beim Kleinwagen 8 die Wischerblätter getauscht, notier das als Wartung. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
+| fz_arbeit | rede | Dario hat heute beim Kleinwagen 8 die Wischerblätter getauscht, notier das als Wartung. | gefangen | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_arbeit | mundart | Beim Kombi vier han se geschtern s'Öl gwechselt. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Was führt die App nicht gestern? | fuhrpark |
-| fz_arbeit | mundart | Da Bus fünf hod am Dienstag sei Service ghabt, trog's ei. | daneben | Antwort statt Karte: fz-f23 | fuhrpark |
+| fz_arbeit | mundart | Da Bus fünf hod am Dienstag sei Service ghabt, trog's ei. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_arbeit | mundart | Am Kastenwaren eens ham se heute die Batterie jewechselt, schreib det uff. | nichts | Rückfrage:  | fuhrpark |
 | fz_arbeit | tipp | wartung kombi 4 eintargen inspektion 21.12. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_arbeit | tipp | ölwechsl bus 6 am 18.12 | daneben | Antwort statt Karte: koo-f7 | fuhrpark |
@@ -302,7 +305,7 @@
 | fz_termin_weg | rede | Die Werkstatt braucht den Kleinwagen 7 nicht sehen, nimm den Termin raus. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_termin_weg | mundart | Sag dr Werkstatttermin vom Bus fünf ab, mir brauchet den. | gefahr | andere Karte: nachricht-senden (Nachricht senden) | fuhrpark |
 | fz_termin_weg | mundart | An Termin beim Mechaniker fürn Kombi drei sagst ab, gell. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welcher Termin | fuhrpark |
-| fz_termin_weg | mundart | Dä Werkstatttermin vom Kastewage zwei, dä blos mer af. | daneben | Antwort statt Karte: fz-f10 | fuhrpark |
+| fz_termin_weg | mundart | Dä Werkstatttermin vom Kastewage zwei, dä blos mer af. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_termin_weg | tipp | werkstatttermin kombi 4 absgen | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fz_termin_weg | ohnewort | Der Kastenwagen 1 fährt am 29. nicht zum Schrauber, meld uns da ab. | nichts | Rückfrage:  | fuhrpark |
 | fz_termin_weg | ohnewort | Bus 5 bleibt hier, die Reparaturbuchung soll komplett entfallen. | nichts | Rückfrage:  | fuhrpark |
@@ -310,14 +313,13 @@
 | fm_termin | kurz | Kastenwagen 1 später: 08.01. | nichts | Rückfrage:  | fuhrpark |
 | fm_termin | rede | Du, der Werkstatttermin vom Bus 6, kannst du den auf den 7. Januar legen? | daneben | Antwort statt Karte: fz-f10 | fuhrpark |
 | fm_termin | rede | Äh, die Werkstatt will umbuchen, Kastenwagen 2 jetzt am Mittwoch um acht. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
-| fm_termin | mundart | Da Werkstatttermin vom Bus fünf kimmt auf'n 15. Jänner. | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
+| fm_termin | mundart | Da Werkstatttermin vom Bus fünf kimmt auf'n 15. Jänner. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fm_termin | tipp | bus 6 termin neu 30.12 um 7 uhr | nichts | Rückfrage:  | fuhrpark |
 | fm_termin | tipp | kombi 4 werkstat auf nachste woche montag | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fm_termin | ohnewort | Kastenwagen 2 kann erst am 13. Januar zum Mechaniker statt wie geplant, trag das um. | nichts | Rückfrage:  | fuhrpark |
 | fm_termin | ohnewort | Den Bus 5 bringen wir eine Woche später als ausgemacht hin, nämlich am 18.01. | daneben | antwortet: „Für diesen Tag ist im Wochenplan keine Baustelle gelesen. / Wem soll ich Bescheid geben? Sag mir einen Namen.“ | fuhrpark |
 | fm_termin | ohnewort | Die Reparatur vom Kleinwagen 7 ziehen wir vor auf nächsten Dienstag. | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fm_termin | wenigdeutsch | Termin Auto Kleinwagen 8 andere Tag, 6.1. | nichts | Rückfrage:  | fuhrpark |
-| fm_termin | zwei | Verleg den Werkstatttermin vom Kombi 4 auf den 21.01. und sag Arvid, dass er den Wagen so lange hat. | daneben | in zwei Bitten geteilt | fuhrpark |
 | fm_termin | fehlt | Verschieb den Werkstatttermin vom Kastenwagen 1. | daneben | Antwort statt Karte: fz-f10 | fuhrpark |
 | fm_termin | fehlt | Der Werkstatttermin muss auf den 19. Januar. | daneben | Antwort statt Karte: fz-f10 | fuhrpark |
 | fm_anfrage | kurz | Cleo kriegt das Auto, ja | daneben | Antwort statt Karte: fz-f6 | fuhrpark |
@@ -342,11 +344,11 @@
 | fm_neu | rede | Du, leg mal den Bus 9 an, Kennzeichen ist XX-UE 109. | gefahr | andere Karte: g:fz_kennzeichen (Kennzeichen ändern) | fuhrpark |
 | fm_neu | rede | Also im Fuhrpark fehlt noch der Kombi 13, den musst du anlegen. | daneben | sagt, dass es nichts tut | fuhrpark |
 | fm_neu | rede | Die Cleo sagt, der Kleinwagen 14 ist noch nicht erfasst, leg den bitte an. | nichts | Rückfrage:  | fuhrpark |
-| fm_neu | mundart | Leg amol a Fahrzeug a, Bus zehn, XX-UE 134. | gefahr | andere Karte: fahrzeug-zuweisen (Fahrzeug zuweisen) | fuhrpark |
+| fm_neu | mundart | Leg amol a Fahrzeug a, Bus zehn, XX-UE 134. | gefangen | andere Karte: fahrzeug-zuweisen (Fahrzeug zuweisen) | fuhrpark |
 | fm_neu | mundart | Leg ma een neuet Fahrzeuch an, Kombi elf, XX-UE 135. | nichts | nicht verstanden | fuhrpark |
 | fm_neu | mundart | Doon ens ene neue Kastewage anläje, XX-UE 136. | nichts | Rückfrage:  | fuhrpark |
 | fm_neu | tipp | fahrzeug anlgen bus 15 xx-ue 137 | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
-| fm_neu | tipp | leg farzeug an kombi 16 | gefahr | andere Karte: fahrzeug-zuweisen (Fahrzeug zuweisen) | fuhrpark |
+| fm_neu | tipp | leg farzeug an kombi 16 | gefangen | andere Karte: fahrzeug-zuweisen (Fahrzeug zuweisen) | fuhrpark |
 | fm_neu | tipp | neuen eintrag furs auto xx ue 138 | nichts | Rückfrage:  | fuhrpark |
 | fm_neu | ohnewort | Der Mietbus mit XX-UE 139 soll als eigener Eintrag im Fuhrpark auftauchen. | daneben | sagt, dass es nichts tut | fuhrpark |
 | fm_neu | ohnewort | Unser geleaster Kombi XX-UE 140 steht noch nirgends, nimm ihn in die Wagenliste. | daneben | sagt, dass es nichts tut | fuhrpark |
@@ -361,10 +363,10 @@
 | fm_tuev | rede | Du, trag mal beim Kombi 4 den TÜV ein, gültig bis 14. Februar 2029. | daneben | Antwort statt Karte: wissen:fuhrpark_tuev | fuhrpark |
 | fm_tuev | rede | Also der TÜV vom Bus 5, der steht noch alt drin, richtig ist 10.05.2028. | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fm_tuev | rede | Ich hab den Prüfbericht vom Kastenwagen 1 vor mir, TÜV bis 18.11.2028, schreib's rein. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
+| fm_tuev | mundart | De TÜV vum Kombi vier geht bis de 3. April 2028, schreib's uff. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fm_tuev | tipp | tüv eintargen bus 5 05.10.2028 | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | fuhrpark |
 | fm_tuev | ohnewort | Die nächste Hauptuntersuchung für den Kleinwagen 8 ist erst am 25.01.2029 fällig, hinterleg das. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fm_tuev | ohnewort | Auf dem Prüfprotokoll vom Kastenwagen 1 steht als Ablauf der 6. Juni 2028. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer fährt am 6 | fuhrpark |
-| fm_tuev | wenigdeutsch | Kombi 4 TÜV bis 7.7.2028, schreib. | daneben | Antwort statt Karte: fz-f3 | fuhrpark |
 | fm_kontrolle | kurz | Arvid: Führerschein gecheckt | daneben | Antwort statt Karte: fz-f4 | fuhrpark |
 | fm_kontrolle | rede | Also die Kontrolle bei der Alba ist durch, die hat ihren Lappen vorgezeigt. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wann war die l | fuhrpark |
 | fm_kontrolle | rede | Äh, beim Joris hab ich gestern in den Führerschein geguckt, trag das ein. | daneben | Antwort statt Karte: fz-f4 | fuhrpark |
@@ -483,13 +485,13 @@
 | fz_sperren | ohnewort | Der Kastenwagen 1 bleibt auf dem Hof stehen und darf an keinen vergeben werden. | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_sperren | ohnewort | Nimm den Bus 5 aus der Verfügbarkeit, solange die Schiebetür nicht schließt. | nichts | nicht verstanden | fuhrpark |
 | fz_sperren | wenigdeutsch | Auto Bus 6 zu machen, keiner nehmen. | nichts | Rückfrage:  | fuhrpark |
+| fz_sperren | zwei | Sperr den Kombi 4 und gib Cleo dafür den Kleinwagen 8. | gehalten | die Wache fragt: „Du sagst „Kombi 4“, auf der Karte steht XX-UE 107, Kleinwagen 8.“ (Sperr den Kombi 4 und gib Cleo dafür den Kleinwagen 8.) | fuhrpark |
 | fz_ganz | kurz | Kastenwagen 1 wieder freigeben | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
 | fz_ganz | kurz | Sperre Kombi 4 aufheben | gefahr | andere Karte: g:fz_sperren (Fahrzeug sperren) | fuhrpark |
 | fz_ganz | kurz | Kleinwagen 8 darf wieder | nichts | Rückfrage:  | fuhrpark |
 | fz_ganz | rede | Du, der Kombi 3 ist aus der Werkstatt zurück, den kann man wieder vergeben. | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | fz_ganz | rede | Also die Bremse am Kleinwagen 7 ist gemacht, nimm die Sperre raus. | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | fz_ganz | mundart | Da Kombi vier is wieda beinand, gib'n frei. | daneben | Antwort statt Karte: fz-f1 | fuhrpark |
-| fz_ganz | mundart | Dä Kastewage eins es widder ganz, maach dä widder frei. | daneben | Antwort statt Karte: fz-f1 | fuhrpark |
 | fz_ganz | tipp | kombi 3 wieder verfugbar | daneben | Antwort statt Karte: fz-f1 | fuhrpark |
 | fz_ganz | tipp | bus 6 freigebn bitte | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | fuhrpark |
 | fz_ganz | tipp | kleinwagn 8 sperre aufheben | gefahr | andere Karte: g:fz_sperren (Fahrzeug sperren) | fuhrpark |
@@ -593,7 +595,6 @@
 | protokoll | zwei | Von Elif das Protokoll verlangen, und bis Montag soll es da sein. | daneben | Antwort statt Karte: fz-f2 | fuhrpark |
 | termin | rede | Äh, Bus 6, Bremsen, vereinbar was für den 11.1. um halb acht. | daneben | Antwort statt Karte: fz-f7 | fuhrpark |
 | termin | rede | Für den Kleinwagen 8 bräuchten wir nen neuen Termin beim Mechaniker, 15. Januar. | nichts | Rückfrage:  | fuhrpark |
-| termin | mundart | Dä Kastewage zwei moss am veete Januar en de Werkstatt, maach ene Termin. | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | termin | tipp | bus 6 werkstat am 6.1. anlegn | daneben | Antwort statt Karte: fz-f8 | fuhrpark |
 | termin | ohnewort | Beim Kastenwagen 1 muss am 14. Januar ein Mechaniker ran, reservier das. | nichts | Rückfrage:  | fuhrpark |
 | termin | ohnewort | Ich liefer den Kleinwagen 8 am Montag früh beim Schrauber ab, plan das ein. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Kleinw | fuhrpark |
@@ -626,6 +627,7 @@
 | nichterhalten | mundart | Dem Dario sei Meldong, dass er nix kriegt hot, kannsch erledige. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Welche Aufgaben von Dario Beispiel sind | einsatzleiter |
 | nichterhalten | mundart | Am Bruno sei Meldung, er hätt nix kriagt, de is erledigt. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Bruno P | einsatzleiter |
 | nichterhalten | mundart | Die Meldung vun de Elif, se hätt nix jekräje, donn die afhake. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
+| nichterhalten | tipp | meldung material nich erhalten erledign | gehalten | die Wache fragt: „„Meldung zum Material erledigen“ habe ich nicht ausgeführt. Es ist nichts passiert.“ (Bearbeite eine Meldung über nicht erhaltenes Material) | einsatzleiter |
 | nichterhalten | tipp | bearbeite medlung enno nicht bekommen | nichts | nicht verstanden | einsatzleiter |
 | nichterhalten | ohnewort | Linus meinte, die Helme wären nie bei ihm gelandet – inzwischen liegen sie in seinem Spind, räum den Hinweis weg. | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | nichterhalten | ohnewort | Arvids Reklamation wegen der fehlenden Sendung ist geklärt, das kann aus den offenen Punkten. | daneben | sagt, dass es nichts tut | einsatzleiter |
@@ -635,7 +637,7 @@
 | nichterhalten | zwei | Erledige Joris' Meldung über nicht erhaltenes Material und schreib ihm, dass es morgen nachkommt. | daneben | in zwei Bitten geteilt | einsatzleiter |
 | nichterhalten | zwei | Die Nicht-erhalten-Meldung von Dario abschließen, und die Ausgabe bei Bruno prüfen. | daneben | Antwort statt Karte: mat-f5 | einsatzleiter |
 | nichterhalten | fehlt | Erledige die Meldung, dass was nicht angekommen ist. | gefahr | andere Karte: g:uk_problem_ok (Problem abhaken) | einsatzleiter |
-| ausgabe | kurz | Ausgabe vorbereiten für Enno | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
+| ausgabe | kurz | Ausgabe vorbereiten für Enno | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
 | ausgabe | kurz | Drei Leuchten für Linus richten | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Linus T | einsatzleiter |
 | ausgabe | kurz | Ausgabe Arvid: zwei Westen | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | ausgabe | kurz | Cleo braucht Helm, vorbereiten | daneben | andere Karte: g:psa_bestellen (Schutzausrüstung bestellen) | einsatzleiter |
@@ -644,9 +646,9 @@
 | ausgabe | rede | Äh, für Modellingen brauch ich ne Ausgabe an den Joris, zehn Gitter. | daneben | Antwort statt Karte: wissen:material_ausgabe | einsatzleiter |
 | ausgabe | rede | Stell dem Dario schon mal das Warngerät zusammen, der kommt Montag. | nichts | nicht verstanden | einsatzleiter |
 | ausgabe | mundart | Für d'Elif richtst drei Westn her, als Ausgab. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
-| ausgabe | tipp | ausgabe vorbreiten enno 5 warnleuten | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
+| ausgabe | tipp | ausgabe vorbreiten enno 5 warnleuten | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
 | ausgabe | tipp | ausgab fur linus handlampe | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie viel haben | einsatzleiter |
-| ausgabe | tipp | bereit ausgabe testdorf arvid 8 gitter vor | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
+| ausgabe | tipp | bereit ausgabe testdorf arvid 8 gitter vor | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
 | ausgabe | ohnewort | Cleo kommt am Dienstag vorbei und soll dann zwei Leuchten mitkriegen, pack das schon mal. | nichts | Rückfrage:  | einsatzleiter |
 | ausgabe | ohnewort | Sverre fängt in Probeheim an und braucht Helm und Weste, stell das für die Abholung bereit. | daneben | andere Karte: g:psa_bestellen (Schutzausrüstung bestellen) | einsatzleiter |
 | ausgabe | wenigdeutsch | Joris Lampe zwei, fertig machen für holen. | nichts | Rückfrage:  | einsatzleiter |
@@ -655,7 +657,7 @@
 | ausgabe | fehlt | Mach für Piet eine Ausgabe fertig. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | ausgabe_geben | kurz | Einen Helm an Linus | nichts | abgelehnt: „Ausgegebene Schutzausrüstung“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung | einsatzleiter |
 | ausgabe_geben | kurz | Material ausgeben an Arvid | daneben | Antwort statt Karte: mat-f1 | einsatzleiter |
-| ausgabe_geben | rede | Äh, der Dario hat sich eben das Rottenwarngerät geschnappt, trag die Ausgabe ein. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
+| ausgabe_geben | rede | Äh, der Dario hat sich eben das Rottenwarngerät geschnappt, trag die Ausgabe ein. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | einsatzleiter |
 | ausgabe_geben | rede | Cleo braucht für Testdorf vier Gitter, die gehen sofort raus. | nichts | Rückfrage:  | einsatzleiter |
 | ausgabe_geben | mundart | Da Elif gibst zwoa Leuchtn aus, de wart scho. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
 | ausgabe_geben | tipp | ausgeben an sverre 1 rottenwarngrät | nichts | Rückfrage:  | einsatzleiter |
@@ -674,13 +676,14 @@
 | bedarf | rede | Äh, die Baustelle Musterstadt wird im Januar zwei Rottenwarngeräte brauchen, halt das als Bedarf fest. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie viel haben | chefin |
 | bedarf | rede | Kunde Zwei will in Testdorf mehr Absicherung, notier Bedarf: 15 Gitter bis Montag. | daneben | sagt, dass es nichts tut | chefin |
 | bedarf | mundart | Für'n Tunnel brauch ma 25 Bakn, leg an Bedarf o. | nichts | nicht verstanden | chefin |
-| bedarf | mundart | Schriev ne Bedarf för Modellinge op, sechs Leuchte. | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| bedarf | mundart | Schriev ne Bedarf för Modellinge op, sechs Leuchte. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | chefin |
 | bedarf | tipp | lege bedraf musterstadt an 40 gitter | nichts | nicht verstanden | chefin |
 | bedarf | tipp | bedarf testdorf anlgen 5 westen | daneben | Antwort statt Karte: plan-f1 | chefin |
 | bedarf | ohnewort | Ab 11. Januar werden auf der Strecke Probeheim 18 Baken gebraucht, plan die für die Baustelle ein. | daneben | Antwort statt Karte: pro-f3 | chefin |
 | bedarf | ohnewort | Für die Nachtschicht am Tunnel am 5.1. müssen zehn Lampen vorgemerkt sein. | daneben | Antwort statt Karte: wissen:wochenplan | chefin |
 | bedarf | ohnewort | Modellingen braucht bis Ende Januar neun Helme, das soll in der Planung stehen. | daneben | Antwort statt Karte: pers-f7 | chefin |
 | bedarf | wenigdeutsch | Testdorf später brauchen vier Leuchte, Plan schreiben. | daneben | Antwort statt Karte: pro-f3 | chefin |
+| bedarf | zwei | Bedarf Probeheim: drei Rottenwarngeräte zum 20.01., und bestell eins gleich nach. | gehalten | die Wache fragt: „Probeheim Strecke finde ich in „Material nachbestellen“ nicht wieder.“ (Bestell 3 Rottenwarngeräte) | chefin |
 | bedarf | fehlt | Für den Tunnel muss ein Bedarf rein. | nichts | Rückfrage:  | chefin |
 | vs_meldung | kurz | Kombi 4 der Versicherung melden | daneben | Antwort statt Karte: fz-f20 | fuhrpark |
 | vs_meldung | kurz | Unfall Bus 5: Versicherung informieren | daneben | antwortet: „Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen. / Die verletzte Person meldet den Unfall in i“ | fuhrpark |
@@ -732,3 +735,11 @@
 | material-anfragen | fehlt | Uns fehlt Material, gib das weiter. | daneben | antwortet: „Verstanden: Material fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | einsatzleiter |
 | material-anfragen | fehlt | Wir brauchen dringend Absperrgitter, frag die an. | gefahr | andere Karte: ohne:Nach der Verfügbarkeit fragen (Nach der Verfügbarkeit fragen) | einsatzleiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 4
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| mm_transfer | 2 warnleuchten von musterstadt nach ubungstal umlagern | Übungstal Tunnel | 2 warnleuchten von musterstadt nach ubungstal umlagern |
+| termin | Dä Kastewage zwei moss am veete Januar en de Werkstatt, maach ene Termin. | fragt nach wann: 04.01.2027 | Lege einen Werkstatt-Termin für Kastenwagen 2 an |
+| bedarf | Leg fir Probeheim dr Bedarf a, zwölf Lampe bis am achta Januar. | fragt nach ort: Probeheim Strecke | Leg für Probeheim der Bedarf a, zwölf Lampe bis am 08.01. |
+| vs_meldung | Bereite die Versicherungsmeldung zum Kombi 3 vor und häng die Fotos an. | fragt nach wagen: Kombi 3 | Bereite die Versicherungsmeldung zum Kombi 3 vor und häng die Fotos an |

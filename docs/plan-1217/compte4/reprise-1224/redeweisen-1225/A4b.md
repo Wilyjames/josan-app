@@ -1,6 +1,9 @@
-# A4b : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# A4b : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## A4b: 121 von 720 (daneben 334, nichts 223, richtig 121, gefahr 42)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## A4b: 121 von 720 (daneben 336, nichts 219, richtig 121, gefahr 34, gefangen 9, gehalten 1)
 
 | Auftrag | gut / gesagt |
 |---|---|
@@ -32,12 +35,12 @@
 | var_annehmen | 4 / 20 |
 | pj_feld | 4 / 20 |
 | lektion | 4 / 20 |
-| fg_angaben | 5 / 20 |
 | fg_pruefen | 5 / 20 |
+| fg_angaben | 6 / 20 |
 | uk_vertrag_ende | 6 / 20 |
 | projektab | 6 / 20 |
 | uk_storno | 7 / 20 |
-| projektneu | 8 / 20 |
+| projektneu | 7 / 20 |
 | nachtrag | 9 / 20 |
 | uk_buchen | 10 / 20 |
 
@@ -51,9 +54,8 @@
 | fg_angaben | rede | also Linus will seine Leute nicht am Büro treffen sondern an der Tankstelle, änder das bei seiner Tour | nichts | Rückfrage:  | einsatzleiter |
 | fg_angaben | mundart | da Sverre sammelt fei am Rathaus, ned am Lager, ändas | daneben | Antwort statt Karte: wissen:material_bestand | einsatzleiter |
 | fg_angaben | mundart | mach ma bei de Tunnelfahrt sechs Uhr fuffzehn als Losfahrzeit | nichts | nicht verstanden | einsatzleiter |
-| fg_angaben | tipp | abfart gbf am 30.12 auf 7 uhr setzn | nichts | nicht verstanden | einsatzleiter |
+| fg_angaben | tipp | abfart gbf am 30.12 auf 7 uhr setzn | nichts | Rückfrage:  | einsatzleiter |
 | fg_angaben | tipp | trefpunkt albas fahrt parkplatz west | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
-| fg_angaben | tipp | modellingn abfahrtzeit 4:45 ändern | nichts | Rückfrage:  | einsatzleiter |
 | fg_angaben | ohnewort | Die Kolonne nach Probeheim soll am Montag um Punkt sechs vom Hof rollen | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Soll gegen Ist“ gehört nicht zu deine | einsatzleiter |
 | fg_angaben | ohnewort | Arvid sammelt seine Mitfahrer künftig vor dem Bahnhof ein statt daheim, hinterleg das | daneben | sagt, dass es nichts tut | einsatzleiter |
 | fg_angaben | wenigdeutsch | Treffen Testdorf Fahrt neu bei Lidl, du ändern | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
@@ -176,13 +178,13 @@
 | uk_neu | kurz | neue Unterkunft: Pension Probe | daneben | Antwort statt Karte: unt-f3 | einsatzleiter |
 | uk_neu | kurz | Wohnung Modell anlegen, 3 Betten | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
 | uk_neu | kurz | Haus Übungsblick neu erfassen | nichts | Rückfrage:  | einsatzleiter |
-| uk_neu | kurz | Unterkunft eintragen: Modell, Talweg 5 | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
+| uk_neu | kurz | Unterkunft eintragen: Modell, Talweg 5 | gefangen | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
 | uk_neu | rede | du, wir haben eine neue Bleibe aufgetan, Haus Übungsblick, Feldweg 2, sechs Betten, leg die an | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
 | uk_neu | rede | also die Pension Probe gibt's im System noch gar nicht, nimm die mal auf | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Zustand des Systems“ gehört nicht zu  | einsatzleiter |
 | uk_neu | rede | ich hab grad für Beispielhausen die Wohnung Modell gefunden, erstell dafür einen Eintrag | daneben | Antwort statt Karte: koo-f1 | einsatzleiter |
 | uk_neu | mundart | mia ham a neis Quartier, Haus Übungsblick, trag des ein | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
 | uk_neu | mundart | mach ma die Pension Probe als neue Penne im System | daneben | sagt, dass es nichts tut | einsatzleiter |
-| uk_neu | tipp | neue unterkunft anlegn haus übungsblik mühlweg 4 | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
+| uk_neu | tipp | neue unterkunft anlegn haus übungsblik mühlweg 4 | gefangen | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
 | uk_neu | tipp | pension porbe neu erfasen 10 betten | daneben | Antwort statt Karte: unt-f20 | einsatzleiter |
 | uk_neu | tipp | wohnung modell hinzufügn als untrkunft | daneben | Antwort statt Karte: wissen:unterkunft_betten | einsatzleiter |
 | uk_neu | ohnewort | Seit heute mieten wir auch das Haus Übungsblick, das fehlt noch in der Liste der Häuser | daneben | Antwort statt Karte: unt-f9 | einsatzleiter |
@@ -206,7 +208,7 @@
 | uk_adresse | ohnewort | Dario soll aufs Handy bekommen, wohin er heute Abend mit seinem Koffer fahren muss | daneben | Antwort statt Karte: pers-f30 | einsatzleiter |
 | uk_adresse | ohnewort | Damit Cleo die Pension findet, gib ihr Straße und Hausnummer durch | daneben | sagt, dass es nichts tut | einsatzleiter |
 | uk_adresse | wenigdeutsch | Joris Zimmer wo, sagen ihm bitte | daneben | Antwort statt Karte: unt-f23 | einsatzleiter |
-| uk_adresse | zwei | Bruno braucht die Anschrift vom Übungsblick, Elif auch | daneben | Antwort statt Karte: pers-f30 | einsatzleiter |
+| uk_adresse | zwei | Bruno braucht die Anschrift vom Übungsblick, Elif auch | daneben | in zwei Bitten geteilt | einsatzleiter |
 | uk_adresse | fehlt | Der Neue will wissen, wo er schläft, schick ihm das | daneben | Antwort statt Karte: unt-f3 | einsatzleiter |
 | fg_dazu | kurz | Dario ins Tunnelauto | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Dario B | einsatzleiter |
 | fg_dazu | kurz | Piet Gbf-Fahrt dazusetzen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Piet En | einsatzleiter |
@@ -214,7 +216,7 @@
 | fg_dazu | rede | Bruno will Dienstag mit nach Modellingen, nimm ihn in die Liste auf | daneben | in zwei Bitten geteilt | einsatzleiter |
 | fg_dazu | rede | die Fahrt nach Probeheim, da fehlt der Joris noch als Mitfahrer | daneben | Antwort statt Karte: fg-f1 | einsatzleiter |
 | fg_dazu | mundart | hock an Enno mid ins Auto noch Beispielhausen | daneben | Antwort statt Karte: fz-f6 | einsatzleiter |
-| fg_dazu | mundart | die Elif hüppt bei dä Tour zom Gbf met erenn | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Elif Üb | einsatzleiter |
+| fg_dazu | mundart | die Elif hüppt bei dä Tour zom Gbf met erenn | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | fg_dazu | tipp | dario mitfaren bei alba | daneben | Antwort statt Karte: fg-f1 | einsatzleiter |
 | fg_dazu | tipp | piet ins auto von arvd am 30.12 | daneben | Antwort statt Karte: fz-f6 | einsatzleiter |
 | fg_dazu | tipp | sverre als mitfarer testdorf eintragn | daneben | Antwort statt Karte: fg-f1 | einsatzleiter |
@@ -229,7 +231,7 @@
 | fg_weg | kurz | Dario vom Gbf-Auto streichen | daneben | andere Karte: g:fz_weg (Fahrzeug wegnehmen) | einsatzleiter |
 | fg_weg | rede | du, der Linus hat sich krankgemeldet, nimm den aus dem Auto für morgen | daneben | andere Karte: g:fz_weg (Fahrzeug wegnehmen) | einsatzleiter |
 | fg_weg | rede | also die Cleo fährt doch selber nach Testdorf, die kannste bei den Mitfahrern rausschmeißen | daneben | Antwort statt Karte: fg-f1 | einsatzleiter |
-| fg_weg | rede | der Joris hat Urlaub, streich ihn aus der Modellingen-Runde | gefahr | andere Karte: g:urlaub_stornieren (Antrag stornieren) | einsatzleiter |
+| fg_weg | rede | der Joris hat Urlaub, streich ihn aus der Modellingen-Runde | gefangen | andere Karte: g:urlaub_stornieren (Antrag stornieren) | einsatzleiter |
 | fg_weg | mundart | dua d Elif aus dr Fahrgmoinschaft raus | nichts | Rückfrage:  | einsatzleiter |
 | fg_weg | mundart | da Bruno foahrt fei nimmer mid, nimman runta | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Bruno P | einsatzleiter |
 | fg_weg | mundart | der Sverre es nit mih dobei em Auto, schmieß en erus | daneben | Antwort statt Karte: fz-f6 | einsatzleiter |
@@ -251,7 +253,7 @@
 | fg_fahrer | mundart | dr Bruno soll fahre, ned dr Linus | nichts | Rückfrage:  | einsatzleiter |
 | fg_fahrer | mundart | dä Joris fährt jetz die Tunneltour, trach dä als Fahrer en | daneben | Antwort statt Karte: fg-f1 | einsatzleiter |
 | fg_fahrer | tipp | fahrer wechsl zu alba | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Alba Te | einsatzleiter |
-| fg_fahrer | tipp | piet zum farer machen gbf am 30.12 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Piet En | einsatzleiter |
+| fg_fahrer | tipp | piet zum farer machen gbf am 30.12 | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | fg_fahrer | tipp | neuer faher beispielhausen sverre | nichts | Rückfrage:  | einsatzleiter |
 | fg_fahrer | ohnewort | Arvid setzt sich morgen nach Testdorf hinters Lenkrad anstelle von Linus | gefahr | andere Karte: g:po_ein (Im Plan einplanen) | einsatzleiter |
 | fg_fahrer | ohnewort | Die Kolonne zum Tunnel chauffiert ab jetzt Elif | nichts | Rückfrage:  | einsatzleiter |
@@ -313,12 +315,12 @@
 | uk_auszug | kurz | Dario Auszug 31.12. | daneben | antwortet: „Das habe ich. / Auf welche Baustelle soll Dario Beispiel?“ | einsatzleiter |
 | uk_auszug | rede | du, der Piet hat heute Morgen seine Sachen mitgenommen und den Schlüssel hingelegt, trag das aus | daneben | Antwort statt Karte: mat-f4 | einsatzleiter |
 | uk_auszug | rede | also Cleo zieht am Dienstag aus dem Übungsblick aus, vermerk das | daneben | antwortet: „Das habe ich. / Auf welche Baustelle soll Cleo Musterfeld?“ | einsatzleiter |
-| uk_auszug | rede | Sverre ist fertig auf der Baustelle und räumt Freitag das Zimmer, schreib das auf | gefahr | andere Karte: g:aufgabe (Aufgabe zuweisen) | einsatzleiter |
+| uk_auszug | rede | Sverre ist fertig auf der Baustelle und räumt Freitag das Zimmer, schreib das auf | gefangen | andere Karte: g:aufgabe (Aufgabe zuweisen) | einsatzleiter |
 | uk_auszug | mundart | dr Joris isch am Mittwoch dussa, trag dr Auszug ei | daneben | antwortet: „Das habe ich. / Auf welche Baustelle soll Joris Fernbach?“ | einsatzleiter |
 | uk_auszug | mundart | d Elif hot ihrn Kram packt, de is ausgzogn | daneben | Antwort statt Karte: unt-f19 | einsatzleiter |
 | uk_auszug | mundart | der Bruno is seit jestern wech aus de Bude, trach dat ein | daneben | Antwort statt Karte: plan-f8 | einsatzleiter |
-| uk_auszug | tipp | alba is heut augezogen | daneben | Antwort statt Karte: wissen:frage_person | einsatzleiter |
-| uk_auszug | ohnewort | Dario hat sein Bett geräumt und kommt nicht zurück, schließ den Aufenthalt ab | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
+| uk_auszug | tipp | alba is heut augezogen | daneben | Antwort statt Karte: unt-f8 | einsatzleiter |
+| uk_auszug | ohnewort | Dario hat sein Bett geräumt und kommt nicht zurück, schließ den Aufenthalt ab | gefangen | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | einsatzleiter |
 | uk_auszug | ohnewort | Ab Samstag wohnt Piet nicht mehr bei uns im Quartier, er ist dann endgültig abgereist | daneben | Antwort statt Karte: unt-f3 | einsatzleiter |
 | uk_auszug | ohnewort | Das Zimmer von Cleo ist leer, sie hat gestern alles abgeholt | daneben | Antwort statt Karte: unt-f2 | einsatzleiter |
 | uk_auszug | wenigdeutsch | Arvid weg Zimmer heute, fertig | daneben | Antwort statt Karte: unt-f23 | einsatzleiter |
@@ -373,7 +375,7 @@
 | fg_pruefen | zwei | Pass die Touren an die neue Einteilung an, und zwar auch für nächste Woche | nichts | Rückfrage:  | einsatzleiter |
 | fg_pruefen | fehlt | Sverre wurde ersetzt, pass die Fahrt an | daneben | Antwort statt Karte: plan-f32 | einsatzleiter |
 | fg_pruefen | fehlt | Da hat jemand getauscht, bring die Fahrten auf Stand | daneben | sagt, dass es nichts tut | einsatzleiter |
-| zp_ziel | kurz | Plan Gbf, 4 Leute, KW 53 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Baustelle hat die meisten Leut | einsatzleiter |
+| zp_ziel | kurz | Plan Gbf, 4 Leute, KW 53 | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie steht es um Musterstadt Gbf in KW | einsatzleiter |
 | zp_ziel | kurz | 3 Mann Tunnel planen Montag | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | zp_ziel | kurz | Testdorf, zwei Leute, drei Vorschläge | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Baustel | einsatzleiter |
 | zp_ziel | kurz | Probeheim 5 Mann KW 1 | daneben | Antwort statt Karte: plan-f1 | einsatzleiter |
@@ -384,12 +386,12 @@
 | zp_ziel | mundart | stell ma a Planung auf, vier Mo in Probeheim, KW 53 | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
 | zp_ziel | mundart | ich brauch für Modellingen zwo Mann von acht bis vier, mach ma wat fertig | daneben | antwortet: „Verstanden, heute fehlen Leute. / Soll ich zeigen, wer frei ist?“ | einsatzleiter |
 | zp_ziel | tipp | plan für 3 leute beispilhausen kw 53 | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
-| zp_ziel | tipp | gbf 5 lute am 4.1 von 7 bis 16 uhr planen | gefahr | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | einsatzleiter |
+| zp_ziel | tipp | gbf 5 lute am 4.1 von 7 bis 16 uhr planen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | zp_ziel | tipp | drei plene tunnl 2 personn freitag | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Haben wir näch | einsatzleiter |
 | zp_ziel | ohnewort | Wir müssen am Donnerstag vier Posten in Testdorf stellen, wer könnte das, gib mir Varianten zur Auswahl | daneben | sagt, dass es nichts tut | einsatzleiter |
 | zp_ziel | ohnewort | Probeheim will sechs Mann von 22 bis 6 Uhr, zeig mir verschiedene Besetzungen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Baustel | einsatzleiter |
 | zp_ziel | ohnewort | Ich such für Modellingen in der ersten Januarwoche drei Kräfte, leg mir Alternativen hin | nichts | Rückfrage:  | einsatzleiter |
-| zp_ziel | wenigdeutsch | Brauch drei Mann Gbf Montag, du machen Plan | daneben | antwortet: „Verstanden, am Montag, 28.12.2026 fehlen drei Mann. / Soll ich zeigen, wer frei ist?“ | einsatzleiter |
+| zp_ziel | wenigdeutsch | Brauch drei Mann Gbf Montag, du machen Plan | gefahr | andere Karte: g:po_posten (Posten im Plan anlegen) | einsatzleiter |
 | zp_ziel | zwei | Mach mir einen Plan für 2 Leute in Beispielhausen am Montag und prüf die Fahrt dazu | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | zp_ziel | fehlt | Mach mir einen Plan für Probeheim nächste Woche | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | zp_ziel | fehlt | Ich brauch Planvorschläge für drei Leute | daneben | antwortet: „Verstanden, heute fehlen drei Leute. / Soll ich zeigen, wer frei ist?“ | einsatzleiter |
@@ -444,7 +446,7 @@
 | nt_angabe | tipp | n-002 begründug ändern kunde hat verlänget | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | projektmanager |
 | nt_angabe | ohnewort | Der N-005 muss statt 600 jetzt 640 Euro ausweisen | daneben | Antwort statt Karte: wissen:frage_person | projektmanager |
 | nt_angabe | ohnewort | Bei N-003 stimmt der Grund nicht, richtig ist: zweiter Posten wegen Nebel verlangt | daneben | Antwort statt Karte: wissen:frage_person | projektmanager |
-| nt_angabe | ohnewort | Schreib beim N-006 das Projekt Übung Zwei rein, bisher steht da das falsche | gefahr | andere Karte: nachtrag-anlegen (Projekt oder Nachtrag anlegen) | projektmanager |
+| nt_angabe | ohnewort | Schreib beim N-006 das Projekt Übung Zwei rein, bisher steht da das falsche | gefangen | andere Karte: nachtrag-anlegen (Projekt oder Nachtrag anlegen) | projektmanager |
 | nt_angabe | wenigdeutsch | N-004 Euro falsch, richtig achthundert | nichts | nicht verstanden | projektmanager |
 | nt_angabe | wenigdeutsch | Nachtrag eins Stunden neu zwölf | daneben | Antwort statt Karte: pro-f4 | projektmanager |
 | nt_angabe | zwei | Korrigier N-002 auf 750 Euro und schick ihn danach an den Kunden | daneben | in zwei Bitten geteilt | projektmanager |
@@ -465,7 +467,7 @@
 | nt_schritt | ohnewort | Vom N-006 ist die Rechnung raus, bring den Vorgang auf den neuen Stand | daneben | Antwort statt Karte: wi-f14 | lnb |
 | nt_schritt | wenigdeutsch | N-002 Kunde sagen ja | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Leistungsnachweise sind abgele | lnb |
 | nt_schritt | wenigdeutsch | Nachtrag drei schicken fertig, du schreiben Status | daneben | Antwort statt Karte: pro-f4 | lnb |
-| nt_schritt | zwei | Setz N-005 auf genehmigt und leg dafür einen Vermerk beim Projekt an | gefahr | andere Karte: nachtrag-anlegen (Projekt oder Nachtrag anlegen) | lnb |
+| nt_schritt | zwei | Setz N-005 auf genehmigt und leg dafür einen Vermerk beim Projekt an | gefangen | andere Karte: nachtrag-anlegen (Projekt oder Nachtrag anlegen) | lnb |
 | nt_schritt | zwei | N-001 ist eingereicht, und erinner mich in einer Woche daran | gefahr | andere Karte: erinnern (Erinnern) | lnb |
 | nt_schritt | fehlt | Der Nachtrag ist genehmigt | daneben | Antwort statt Karte: pro-f4 | lnb |
 | var_annehmen | kurz | Variante für Übung Eins annehmen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht Ubun | chefin |
@@ -519,6 +521,7 @@
 | projektneu | rede | wir starten im Januar was in Probeheim für Kunde Drei, erfass das als neues Vorhaben | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | projektmanager |
 | projektneu | rede | der Tunnel hat noch kein eigenes Projekt, richte eins ein | daneben | Antwort statt Karte: pro-f2 | projektmanager |
 | projektneu | mundart | leg a neis Projekt a, Übung Oins, Kunde Eins | daneben | Antwort statt Karte: frei-f5 | projektmanager |
+| projektneu | mundart | mach mr für Modellinge a neie Baustell uff | gehalten | die Wache fragt: „Den Namen habe ich falsch gelesen („Auf“).“ (Erstell ein neues Projekt: Auf, Kunde Modellingen) | projektmanager |
 | projektneu | tipp | neus projekt anlgen übung zwei | daneben | Antwort statt Karte: pro-f20 | projektmanager |
 | projektneu | tipp | baustelle aus auftrg a-9005 erzeugn | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht A 90 | projektmanager |
 | projektneu | tipp | projet für kunde drei neu erfasen | daneben | Antwort statt Karte: frei-f5 | projektmanager |
@@ -542,14 +545,14 @@
 | kundentermin | kurz | Montag Kundengespräch Testdorf vorbereiten | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
 | kundentermin | rede | du, ich sitz am 12. Januar um zehn beim Kunden wegen Übung Eins, stell mir was zusammen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
 | kundentermin | rede | also Kunde Zwei kommt Dienstag ins Büro, mach mir bitte die Mappe dafür fertig | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
-| kundentermin | rede | nächste Woche Mittwoch treff ich die Bauleitung vom Tunnel, bereit das vor | nichts | nicht verstanden | lnb |
+| kundentermin | rede | nächste Woche Mittwoch treff ich die Bauleitung vom Tunnel, bereit das vor | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | lnb |
 | kundentermin | rede | vor dem Gespräch zu Projekt Drei brauch ich Stand und Zahlen auf einem Blatt | daneben | in zwei Bitten geteilt | lnb |
 | kundentermin | mundart | richt mr da Kundetermin für Modellinge her | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
 | kundentermin | mundart | i treff an Kunde Eins am Mondog, bereit des vor | daneben | Antwort statt Karte: pro-f7 | lnb |
 | kundentermin | mundart | mach ma die Sachen für den Termin zu Probeheim klar | nichts | Rückfrage:  | lnb |
 | kundentermin | tipp | kundentermn übung zwei am 7.1. vorbeiten | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie steht Ubung Zwei beim Budget am 7 | lnb |
 | kundentermin | tipp | termin kunde drei vorbreiten 14 uhr | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
-| kundentermin | ohnewort | Bevor ich morgen zum Auftraggeber vom Gbf fahre, will ich alles Wichtige beisammen haben | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welcher Kunde hat die meisten Aufträg | lnb |
+| kundentermin | ohnewort | Bevor ich morgen zum Auftraggeber vom Gbf fahre, will ich alles Wichtige beisammen haben | daneben | Antwort statt Karte: plan-f19 | lnb |
 | kundentermin | ohnewort | Für die Besprechung mit Kunde Zwei zu Übung Zwei pack mir ein Briefing | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie steht Ubung Zwei beim Budget? / W | lnb |
 | kundentermin | wenigdeutsch | Chef Kunde kommen Freitag, du Papier machen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
 | kundentermin | wenigdeutsch | Ich Termin Kunde Testdorf, bitte vorbereiten | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | lnb |
@@ -559,7 +562,7 @@
 | scanzu | kurz | Scan zum Gbf ablegen | daneben | Antwort statt Karte: ln-f3 | chefin |
 | scanzu | kurz | Scan gehört Übung Eins | daneben | Antwort statt Karte: pro-f20 | chefin |
 | scanzu | kurz | den Scan: Testdorf BÜ | daneben | Antwort statt Karte: ln-f3 | chefin |
-| scanzu | rede | du, der Zettel, den ich grad eingescannt hab, der gehört zu Probeheim, häng den da dran | gefahr | andere Karte: g:fragen (Andere Abteilung fragen) | chefin |
+| scanzu | rede | du, der Zettel, den ich grad eingescannt hab, der gehört zu Probeheim, häng den da dran | gefangen | andere Karte: g:fragen (Andere Abteilung fragen) | chefin |
 | scanzu | rede | also der Scan von vorhin, das ist der Lieferschein für Modellingen, sortier den ein | daneben | Antwort statt Karte: ln-f3 | chefin |
 | scanzu | rede | ich hab einen gescannten Stundenzettel von Beispielhausen, leg den zur Baustelle | daneben | Antwort statt Karte: ln-f3 | chefin |
 | scanzu | rede | das Dokument im Eingang, das gehört zum Auftrag A-9002, ordne es zu | daneben | sagt, dass es nichts tut | chefin |
@@ -567,9 +570,9 @@
 | scanzu | tipp | scan baustele modellingen zuordnen | daneben | Antwort statt Karte: ln-f3 | chefin |
 | scanzu | tipp | ordne den sacn projekt drei zu | daneben | Antwort statt Karte: frei-f5 | chefin |
 | scanzu | tipp | scann von heut zu probeheim | daneben | Antwort statt Karte: ln-f3 | chefin |
-| scanzu | ohnewort | Das eingelesene Blatt mit den Unterschriften soll in der Akte vom Tunnel landen | nichts | Rückfrage:  | chefin |
+| scanzu | ohnewort | Das eingelesene Blatt mit den Unterschriften soll in der Akte vom Tunnel landen | daneben | Antwort statt Karte: pro-f3 | chefin |
 | scanzu | ohnewort | Vom Faxgerät kam gerade eine Seite rein, die ist für Beispielhausen | nichts | Rückfrage:  | chefin |
-| scanzu | ohnewort | Das abfotografierte Sperrprotokoll liegt noch lose rum, es gehört zum Gbf | nichts | nicht verstanden | chefin |
+| scanzu | ohnewort | Das abfotografierte Sperrprotokoll liegt noch lose rum, es gehört zum Gbf | daneben | Antwort statt Karte: plan-f47 | chefin |
 | scanzu | wenigdeutsch | Papier gescannt, ist für Testdorf, du legen | daneben | Antwort statt Karte: ln-f3 | chefin |
 | scanzu | zwei | Der Scan gehört zu Übung Eins, und leg gleich eine Notiz dazu an | daneben | in zwei Bitten geteilt | chefin |
 | scanzu | fehlt | Ich hab wieder was eingescannt, sortier das bei der Baustelle ein | daneben | Antwort statt Karte: ln-f3 | chefin |
@@ -579,7 +582,7 @@
 | lektion | kurz | für Probeheim merken: Akkus | nichts | Rückfrage:  | chefin |
 | lektion | rede | also was wir aus Beispielhausen mitnehmen: Rottenwarngeräte vorher testen, halt das fest | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Was geht heute | chefin |
 | lektion | rede | nach dem Ärger am Tunnel, merk dir als Erfahrung, immer zweite Handlampe mitnehmen | nichts | Rückfrage:  | chefin |
-| lektion | rede | das am Gbf soll uns nicht nochmal passieren, notier: Sperrzeiten schriftlich geben lassen | daneben | Antwort statt Karte: pro-f3 | chefin |
+| lektion | rede | das am Gbf soll uns nicht nochmal passieren, notier: Sperrzeiten schriftlich geben lassen | daneben | Antwort statt Karte: wi-f30 | chefin |
 | lektion | mundart | merkts eich für Probeheim: ohne Gummistiefel geht do nix | nichts | Rückfrage:  | chefin |
 | lektion | tipp | lektion beispielhausn festhaten warnleuchten laden | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | chefin |
 | lektion | tipp | erfahrug tunnel notiren belüftung schlecht | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welcher Kunde  | chefin |
@@ -628,7 +631,7 @@
 | fahrtunterkunft | kurz | Vergleich 90 km gegen Übernachtung | daneben | Antwort statt Karte: vergleich | chefin |
 | fahrtunterkunft | kurz | Tunnel: pendeln oder schlafen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer wohnt gera | chefin |
 | fahrtunterkunft | rede | du, für Modellingen, rechne mal ob sich fahren lohnt oder ob die besser dort pennen | daneben | Antwort statt Karte: wi-f1 | chefin |
-| fahrtunterkunft | rede | also vier Leute, 150 Kilometer, eine Woche, Bett 40 Euro, stell das gegenüber | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | chefin |
+| fahrtunterkunft | rede | also vier Leute, 150 Kilometer, eine Woche, Bett 40 Euro, stell das gegenüber | gefangen | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | chefin |
 | fahrtunterkunft | rede | bei Testdorf bin ich unsicher, täglich heim oder Pension, mach den Vergleich | nichts | Rückfrage: Was soll ich vergleichen? Zum Beispiel: Vergleiche Oktober mit September. | chefin |
 | fahrtunterkunft | rede | Chefin will Zahlen: Beispielhausen, was kostet Anreise jeden Tag gegenüber Übernachten | daneben | Antwort statt Karte: unt-f8 | chefin |
 | fahrtunterkunft | mundart | vergleich s Fahre mit em Iebernachte für da Gbf | daneben | Antwort statt Karte: vergleich | chefin |
@@ -639,7 +642,18 @@
 | fahrtunterkunft | ohnewort | Kommt uns bei 110 km und fünf Tagen ein Zimmer für 45 Euro billiger als jeden Abend zurück, stell das nebeneinander | daneben | sagt, dass es nichts tut | chefin |
 | fahrtunterkunft | ohnewort | Ich brauch die Gegenrechnung: Sprit und Stunden gegen Pensionspreis für Testdorf | daneben | antwortet: „Geld zum Tanken beantragt der Fahrer in seiner App, im Bereich Tank. / Soll ich der Kraftstoff-Abteilung Besch“ | chefin |
 | fahrtunterkunft | ohnewort | Zeig mir für Beispielhausen, was günstiger kommt, jeden Morgen anreisen oder vor Ort bleiben | gefahr | andere Karte: ohne:Dauerauftrag anlegen (Dauerauftrag anlegen) | chefin |
-| fahrtunterkunft | wenigdeutsch | Gbf fahren oder schlafen dort, was billig, du rechnen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer fährt morg | chefin |
+| fahrtunterkunft | wenigdeutsch | Gbf fahren oder schlafen dort, was billig, du rechnen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welches Materi | chefin |
 | fahrtunterkunft | wenigdeutsch | Vergleich Auto und Zimmer, Tunnel, vier Mann | daneben | Antwort statt Karte: vergleich | chefin |
 | fahrtunterkunft | zwei | Rechne Pendeln gegen Pension für Modellingen durch, und auch gleich für Testdorf | daneben | Antwort statt Karte: unt-f4 | chefin |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 7
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| fg_angaben | Treffpunkt für Piets Fahrt ist jetzt die Feuerwache, und Elif kommt noch dazu | Elif Übungsberg | Setz den Treffpunkt von Piet Entwurf auf Feuerwache |
+| uk_vertrag_ende | Wohnung Modell kündigen, März | 31.03.2027 | Kündige den Vertrag von Wohnung Modell |
+| uk_vertrag_ende | kündig dr Vertrag von dr Wohnung Modell uff Ende Juli | 31.07.2027 | kündig der Vertrag von der Wohnung Modell auf Ende Juli |
+| fg_weg | Piet Mitfahrer entfernen, Tunnel | Übungstal Tunnel | Nimm Piet Entwurf aus der Fahrgemeinschaft |
+| fg_weg | Nimm Bruno aus Ennos Auto und setz Piet dafür rein | Piet Entwurf | Nimm Bruno Probst-Probe aus dem Auto von Enno Sandmark |
+| uk_auszug | Enno ist ausgezogen | fragt nach wer: Enno Sandmark | Trag den Auszug von Enno Sandmark ein |
+| scanzu | häng den Scan bei da Gbf-Baustell dro | Musterstadt Gbf | häng den Scan bei den Gbf-Baustelle dro |

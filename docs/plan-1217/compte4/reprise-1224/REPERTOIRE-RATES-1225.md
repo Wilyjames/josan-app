@@ -77,12 +77,8 @@ Sätze: 1590, richtig: 1539, falsch: 51. Nicht aus dem Code lesbar: 96.
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| ma-f25 | Wo sind meine Leistungsnachweise? | antwortet: „Der Leistungsnachweis von heute lädt gerade nicht. / Das heißt nicht, dass er fehlt.“ | mitarbeiter | Katalog |
-| ma_gesund | Ich bin wieder gesund | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
 | ma_ist | Ich möchte meine Stunden am 15.12.2026 eintragen | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
 | ma_ist | Ich möchte meine Stunden eintragen | antwortet: „Deine Zeiten trägst du selbst ein. / Öffne deine Schicht und trag Beginn und Ende ein.“ | mitarbeiter | Sauberer Satz |
-| ma_tag_fehlt | In meinen Stunden fehlt der 19.12.2026 | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter | Sauberer Satz |
-| ma_psa_neu | Mein Anliegen: Ich brauche neue Schuhe | andere Karte: g:ma_anliegen (Anliegen senden) | mitarbeiter | Sauberer Satz |
 
 ## SMART-1 · Zwilling, Koordination, Berichte, Chat, Aufgaben, Einstellungen: 1
 
@@ -217,3 +213,6 @@ Sätze: 1590, richtig: 1539, falsch: 51. Nicht aus dem Code lesbar: 96.
 - assistent/wissen/fragen/leser/kostenFehlen1224.js: Trag für ${e.kennzeichen} die Reparatur${am} ein
 - assistent/wissen/fragen/leser/leitwerk1225.js: 40 Std. im Vertrag, geplant werden dürfen ${zahl(bsp, Number.isInteger(bsp) ? 0 : 1)} Std.
 - assistent/wissen/fragen/leser/zwilling.js: Stoppe „${g.thema}“ vom Zwilling heute Nacht
+
+
+Soir du 25.12. : ma_gesund, ma_psa_neu et ma_tag_fehlt étaient des fautes de l'essai (vu par MA-3) ; ma-f25 est réparé. Il reste 47 lignes au plus ; ma_ist est chez MA-3. Pas de nouveau passage complet.

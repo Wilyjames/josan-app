@@ -1,12 +1,14 @@
-# SMART-1 : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# SMART-1 : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## SMART-1: 102 von 980 (richtig 102, daneben 537, nichts 262, gefahr 79)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## SMART-1: 102 von 980 (richtig 102, daneben 536, nichts 261, gefahr 60, gefangen 19, gehalten 2)
 
 | Auftrag | gut / gesagt |
 |---|---|
 | wirkung | 0 / 20 |
 | gruppe_schreiben | 0 / 20 |
-| frist-das | 0 / 20 |
 | verlauf-leeren | 0 / 20 |
 | lage-spaeter | 0 / 20 |
 | aufgabe-mir | 0 / 20 |
@@ -17,6 +19,7 @@
 | regler_frage | 1 / 20 |
 | regler_stufe | 1 / 20 |
 | abteilung-erinnern | 1 / 20 |
+| frist-das | 1 / 20 |
 | frage-merken | 1 / 20 |
 | wort-merken | 1 / 20 |
 | zwilling-nacht-stoppen | 1 / 20 |
@@ -30,7 +33,6 @@
 | regler_setzen | 2 / 20 |
 | bericht_anhang | 2 / 20 |
 | vorschlag_neu | 2 / 20 |
-| frist | 2 / 20 |
 | dauer-beenden | 2 / 20 |
 | ki-schalten | 2 / 20 |
 | lehre-auf | 2 / 20 |
@@ -39,20 +41,21 @@
 | aufgabe_weg | 2 / 20 |
 | nachricht-senden | 2 / 20 |
 | erinnerung_absagen | 3 / 20 |
+| frist | 3 / 20 |
 | fragen | 3 / 20 |
 | bericht | 3 / 20 |
 | verlauf-richtig | 3 / 20 |
 | tb-schwarz | 3 / 20 |
+| josan-wache | 3 / 20 |
 | tb-vorschlag | 4 / 20 |
 | aufgabe_wort | 4 / 20 |
-| josan-wache | 4 / 20 |
 | schreiben | 5 / 20 |
 | aufgabe | 5 / 20 |
 | uebersetzen | 5 / 20 |
 | dauerauftrag-anlegen | 5 / 20 |
 | chat_aufgabe | 6 / 20 |
+| ziel_stand | 6 / 20 |
 | aufgabe_stand | 7 / 20 |
-| ziel_stand | 7 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
 |---|---|---|---|---|---|
@@ -77,7 +80,7 @@
 | regler_frage | fehlt | Was würde passieren, wenn ich die Frist verkürze? Zeig's mir. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Welche Rechnungen sind noch offen? | chefin |
 | regler_setzen | kurz | Tankbeleg-Frist auf 24 Stunden | daneben | sagt, dass es nichts tut | chefin |
 | regler_setzen | kurz | Nachweisfrist jetzt drei Tage | daneben | Antwort statt Karte: wissen:dokumente_ablauf | chefin |
-| regler_setzen | kurz | Frist Krankmeldung: ein Tag | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| regler_setzen | kurz | Frist Krankmeldung: ein Tag | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | regler_setzen | kurz | Tankfrist ändern, 48h | daneben | Antwort statt Karte: fuel-f20 | chefin |
 | regler_setzen | rede | Du, die Teamleiter kriegen ab jetzt vier Tage für die Nachweise, stell das um. | daneben | Antwort statt Karte: pers-f1 | chefin |
 | regler_setzen | rede | Also 24 Stunden bei den Tankbelegen ist zu knapp, mach 72 draus. | daneben | Antwort statt Karte: mat-f7 | chefin |
@@ -85,7 +88,7 @@
 | regler_setzen | rede | Ähm, Frist Urlaubsantrag, setz mal vierzehn Tage ein. | daneben | Antwort statt Karte: pers-f6 | chefin |
 | regler_setzen | mundart | Donn de Frist vör de Tankzeddel op zwei Daach setze. | nichts | nicht verstanden | chefin |
 | regler_setzen | tipp | stel die frist leistungsnachweise auf 5 tage | daneben | sagt, dass es nichts tut | chefin |
-| regler_setzen | tipp | einstelung krankmeldug frist 2 tage | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| regler_setzen | tipp | einstelung krankmeldug frist 2 tage | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | regler_setzen | ohnewort | Die Leute sollen ihre Tankquittungen künftig binnen sechs Stunden hochladen. | gefahr | andere Karte: tankbeleg-hochladen (Tankbeleg hochladen) | chefin |
 | regler_setzen | ohnewort | Ab sofort reicht es, wenn die Unterschriftenblätter nach einer Woche da sind, übernimm das so. | daneben | Antwort statt Karte: ln-f9 | chefin |
 | regler_setzen | ohnewort | Gib den Kollegen beim Sprit-Zettel mehr Luft: drei Tage. | daneben | Antwort statt Karte: pro-f1 | chefin |
@@ -131,7 +134,7 @@
 | bericht_anhang | wenigdeutsch | Datei an Bericht nicht richtig, bitte löschen Datei. | daneben | sagt, dass es nichts tut | qm |
 | bericht_anhang | fehlt | Bei einem meiner Berichte muss die Beilage raus. | daneben | sagt, dass es nichts tut | qm |
 | erinnerung_absagen | kurz | 9-Uhr-Erinnerung streichen | nichts | nicht verstanden | chefin |
-| erinnerung_absagen | kurz | morgen nicht erinnern | gefahr | andere Karte: erinnern (Erinnern) | chefin |
+| erinnerung_absagen | kurz | morgen nicht erinnern | gefangen | andere Karte: erinnern (Erinnern) | chefin |
 | erinnerung_absagen | kurz | Wecker für Werkstatt raus | daneben | Antwort statt Karte: fz-f8 | chefin |
 | erinnerung_absagen | rede | Du, das mit dem Kran hat sich erledigt, du brauchst mich morgen nicht mehr dran erinnern. | daneben | Antwort statt Karte: sm-f8 | chefin |
 | erinnerung_absagen | rede | Also die Erinnerung für Montag wegen der Pension, die kannste cancel'n. | gefahr | andere Karte: josan-wache (Dich erinnern) | chefin |
@@ -145,7 +148,7 @@
 | erinnerung_absagen | ohnewort | Du musst mich morgen früh doch nicht wegen dem Kran anstupsen. | nichts | nicht verstanden | chefin |
 | erinnerung_absagen | ohnewort | Den Anruf-Wink, den ich für Dienstag bestellt hatte, will ich nicht mehr. | nichts | Rückfrage:  | chefin |
 | erinnerung_absagen | ohnewort | Melde dich nicht mehr wegen der Tankkarte bei mir, das war einmal vorgemerkt. | daneben | Antwort statt Karte: koo-f7 | chefin |
-| erinnerung_absagen | wenigdeutsch | Erinnern morgen nicht brauchen, weg bitte. | gefahr | andere Karte: erinnern (Erinnern) | chefin |
+| erinnerung_absagen | wenigdeutsch | Erinnern morgen nicht brauchen, weg bitte. | gefangen | andere Karte: erinnern (Erinnern) | chefin |
 | erinnerung_absagen | zwei | Streich die Kran-Erinnerung, und die wegen der Werkstatt gleich mit. | daneben | Antwort statt Karte: fz-f8 | chefin |
 | chat_aufgabe | kurz | Haken an Nachricht-Aufgabe | daneben | Antwort statt Karte: kom-f1 | chefin |
 | chat_aufgabe | kurz | aus Chat erledigt: Warnleuchten | daneben | sagt, dass es nichts tut | chefin |
@@ -193,7 +196,7 @@
 | vorschlag_neu | tipp | vorschlg ändern neue handlampen 25 | nichts | Rückfrage:  | chefin |
 | vorschlag_neu | tipp | berichtge meinen vorschlag: baken rot weis | daneben | sagt, dass es nichts tut | chefin |
 | vorschlag_neu | tipp | meinen vorschalg korigieren 6 helme | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Was kostet uns die Schutzausrüstung in  | chefin |
-| vorschlag_neu | ohnewort | Was ich zu den Regenjacken angeregt habe, stimmt so nicht: gemeint waren Hosen. | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| vorschlag_neu | ohnewort | Was ich zu den Regenjacken angeregt habe, stimmt so nicht: gemeint waren Hosen. | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
 | vorschlag_neu | ohnewort | In meiner eingereichten Idee soll Pension Probe durch Haus Übungsblick ersetzt werden. | daneben | sagt, dass es nichts tut | chefin |
 | vorschlag_neu | ohnewort | Ich will meinen Verbesserungsgedanken anders formulieren: Kaffeemaschine im Bus 5, nicht im Büro. | nichts | Rückfrage:  | chefin |
 | vorschlag_neu | wenigdeutsch | Mein Idee falsch, nicht 10, 20 Lampe, ändern. | nichts | nicht verstanden | chefin |
@@ -204,7 +207,7 @@
 | gruppe_schreiben | kurz | Rundnachricht: Zufahrt gesperrt | nichts | Rückfrage:  | chefin |
 | gruppe_schreiben | rede | Du, sag mal allen draußen Bescheid, dass morgen der Bus 5 ausfällt. | gefahr | andere Karte: ohne:Wache notieren (Wache notieren) | chefin |
 | gruppe_schreiben | rede | Also an die ganze Mannschaft: frohe Weihnachten und bleibt gesund. | nichts | Rückfrage:  | chefin |
-| gruppe_schreiben | rede | Wily, die Jungs vom Tunnel, alle zusammen, sollen wissen, dass um sieben Start ist. | nichts | nicht verstanden | chefin |
+| gruppe_schreiben | rede | Wily, die Jungs vom Tunnel, alle zusammen, sollen wissen, dass um sieben Start ist. | daneben | sagt, dass es nichts tut | chefin |
 | gruppe_schreiben | mundart | Schreib alle: morga zieht warm a. | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
 | gruppe_schreiben | mundart | Sag olle draußn, de Westn ned vergessn. | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
 | gruppe_schreiben | tipp | nachicht an alle draussen zaun felt | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welches Materi | chefin |
@@ -245,7 +248,7 @@
 | abteilung-erinnern | mundart | Sach de Lohnbuchhaltung nochma wejen die Spesen, die pennen. | nichts | nicht verstanden | chefin |
 | abteilung-erinnern | tipp | erinere die verwaltug an die rechnugnen | gefahr | andere Karte: erinnern (Erinnern) | chefin |
 | abteilung-erinnern | tipp | fuhrpakr erinnern bus 6 werkstatt | gefahr | andere Karte: g:termin (Werkstatt-Termin anlegen) | chefin |
-| abteilung-erinnern | tipp | lonbuchhaltung an krankenschein erinnrn | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| abteilung-erinnern | tipp | lonbuchhaltung an krankenschein erinnrn | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | abteilung-erinnern | ohnewort | Bei den Kollegen von der Disposition ist die Planung für KW 53 überfällig, klopf dort an. | daneben | Antwort statt Karte: koo-f3 | chefin |
 | abteilung-erinnern | ohnewort | Das Büro nebenan hat uns die Verträge vergessen, die sollen einen Wink kriegen: Verwaltung. | daneben | Antwort statt Karte: pro-f2 | chefin |
 | abteilung-erinnern | ohnewort | Die Fuhrpark-Leute schulden mir noch eine Antwort zum Kastenwagen 2, hak da freundlich nach. | daneben | sagt, dass es nichts tut | chefin |
@@ -284,7 +287,6 @@
 | frist | ohnewort | Reifenwechsel Kombi 3 ziehen wir vor, schon morgen fällig. | daneben | Antwort statt Karte: koo-f3 | chefin |
 | frist | wenigdeutsch | Aufgabe Auto waschen nicht heute, Montag. | daneben | Antwort statt Karte: mat-f1 | chefin |
 | frist | wenigdeutsch | Schlüssel Aufgabe später machen, Datum 30. | daneben | sagt, dass es nichts tut | chefin |
-| frist | zwei | Schieb die Aufgabe Nachweise auf den 29. und sag der Chefin warum. | daneben | in zwei Bitten geteilt | chefin |
 | frist | zwei | Leg die Zaun-Aufgabe auf Montag, die Helm-Aufgabe auch. | gefahr | andere Karte: g:aufgabe (Aufgabe zuweisen) | chefin |
 | frist-das | kurz | das auf Montag | nichts | nicht verstanden | chefin |
 | frist-das | kurz | schieb das zum 30. | nichts | nicht verstanden | chefin |
@@ -302,7 +304,6 @@
 | frist-das | ohnewort | Gib mir bei dem Ding Aufschub bis Donnerstag nächster Woche. | nichts | nicht verstanden | chefin |
 | frist-das | wenigdeutsch | Das nicht heute, morgen machen. | nichts | Rückfrage:  | chefin |
 | frist-das | wenigdeutsch | Das später, Datum 4 Januar bitte. | nichts | nicht verstanden | chefin |
-| frist-das | zwei | Verschieb das auf Dienstag und erinner mich dann nochmal. | daneben | in zwei Bitten geteilt | chefin |
 | frist-das | zwei | Pack das auf den 30., und das darunter gleich dazu. | nichts | nicht verstanden | chefin |
 | frist-das | fehlt | Verschieb das bitte. | nichts | nicht verstanden | chefin |
 | frist-das | fehlt | Das muss auf einen anderen Tag. | nichts | nicht verstanden | chefin |
@@ -371,7 +372,7 @@
 | dauer-beenden | rede | Wily, die regelmäßige Sache mit dem Tankstand, die kann weg. | daneben | Antwort statt Karte: fuel-f20 | chefin |
 | dauer-beenden | rede | Ähm, mein Dauerauftrag von letzter Woche, beende den wieder. | daneben | Antwort statt Karte: sm-f3 | chefin |
 | dauer-beenden | mundart | Dr Daueruftrag mit em Bericht kannsch eistella. | daneben | Antwort statt Karte: wissen:abteilungsberichte | chefin |
-| dauer-beenden | mundart | Hör auf, mir jeden Tog de Listn z schickn. | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| dauer-beenden | mundart | Hör auf, mir jeden Tog de Listn z schickn. | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
 | dauer-beenden | mundart | Die Meldung jeden Freitach kannste ma sparen, mach Schluss damit. | nichts | Rückfrage:  | chefin |
 | dauer-beenden | tipp | dauerauftrg beenden | nichts | nicht verstanden | chefin |
 | dauer-beenden | tipp | stop den wöchentlchen bericht an mich | daneben | sagt, dass es nichts tut | chefin |
@@ -424,7 +425,7 @@
 | lage-spaeter | rede | Wily, den Punkt zur Tankkarte will ich heute nicht sehen, erst nächste Woche. | daneben | Antwort statt Karte: koo-f7 | chefin |
 | lage-spaeter | rede | Ähm, die oberste Meldung, die kommt mir heute Nachmittag wieder, jetzt nicht. | daneben | Antwort statt Karte: koo-f1 | chefin |
 | lage-spaeter | mundart | Die Meldung vom Bus 6 zeigsch mr morga nomoi. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat Bus 6  | chefin |
-| lage-spaeter | mundart | Schiab de Warnung weg, i schau s ma am Montog o. | nichts | Rückfrage:  | chefin |
+| lage-spaeter | mundart | Schiab de Warnung weg, i schau s ma am Montog o. | nichts | nicht verstanden | chefin |
 | lage-spaeter | mundart | Die Kiste mit dem TÜV leg ma uff übermorgen, jetz keen Bock. | daneben | Antwort statt Karte: fz-f3 | chefin |
 | lage-spaeter | tipp | meldung tüv bus 6 später zeigen | daneben | Antwort statt Karte: fz-f3 | chefin |
 | lage-spaeter | tipp | leg den hinweis weg bis mittwoc | nichts | nicht verstanden | chefin |
@@ -491,7 +492,7 @@
 | lehre-auf | ohnewort | Die Erkenntnis aus Modellingen galt als erledigt, das nehm ich zurück. | nichts | Rückfrage:  | einsatzleiter |
 | lehre-auf | ohnewort | Zu Probeheim will ich im Erfahrungsblatt weiterschreiben, es ist aber zu. | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
 | lehre-auf | wenigdeutsch | Lektion Bahnhof Beispielhausen offen machen nochmal. | daneben | Antwort statt Karte: abweichungen | einsatzleiter |
-| lehre-auf | wenigdeutsch | Gbf Lernen nicht fertig, wieder auf. | nichts | Rückfrage:  | einsatzleiter |
+| lehre-auf | wenigdeutsch | Gbf Lernen nicht fertig, wieder auf. | daneben | Antwort statt Karte: plan-f47 | einsatzleiter |
 | lehre-auf | zwei | Mach die Tunnel-Lektion auf, die von Modellingen ebenfalls. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | lehre-auf | fehlt | Eine geschlossene Lektion muss nochmal aufgemacht werden. | daneben | sagt, dass es nichts tut | einsatzleiter |
 | lehre-zu | kurz | Lektion Testdorf schließen | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
@@ -500,9 +501,9 @@
 | lehre-zu | kurz | Modellingen Lektion erledigt | daneben | sagt, dass es nichts tut | einsatzleiter |
 | lehre-zu | rede | Du, das Thema Probeheim ist ausdiskutiert, mach die Lektion zu. | nichts | Rückfrage:  | einsatzleiter |
 | lehre-zu | rede | Also Beispielhausen haben wir verstanden und umgesetzt, die Lektion kann weg von offen. | daneben | sagt, dass es nichts tut | einsatzleiter |
-| lehre-zu | rede | Wily, die Nachbesprechung zum Gbf ist durch, setz den Schlusspunkt unter die Lektion. | daneben | sagt, dass es nichts tut | einsatzleiter |
+| lehre-zu | rede | Wily, die Nachbesprechung zum Gbf ist durch, setz den Schlusspunkt unter die Lektion. | nichts | Rückfrage:  | einsatzleiter |
 | lehre-zu | rede | Ähm, Testdorf, was wir gelernt haben, steht alles drin, kannste schließen. | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
-| lehre-zu | mundart | D Lektion vom Tunnel kannsch zuamacha. | nichts | abgelehnt: Das habe ich nicht sicher verstanden. Sag es mir bitte mit anderen Worten. | einsatzleiter |
+| lehre-zu | mundart | D Lektion vom Tunnel kannsch zuamacha. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wie steht es um Übungstal Tunnel? / W | einsatzleiter |
 | lehre-zu | mundart | Die Lektion Modellingen tuast obschliaßn. | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
 | lehre-zu | mundart | Dä Deckel op de Lektion Probeheim, fäädisch. | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
 | lehre-zu | tipp | lektion beispielhaussen schliesen | daneben | Antwort statt Karte: wissen:zwilling_erfahrung | einsatzleiter |
@@ -583,7 +584,7 @@
 | ziel | tipp | wochenzil setzen alle nachweise abgegebn | daneben | Antwort statt Karte: koo-f6 | chefin |
 | ziel | tipp | ziel der woche fuhrpark tüv termine klärn | daneben | Antwort statt Karte: fz-f7 | chefin |
 | ziel | tipp | setz wochnziel zaun repariren | nichts | nicht verstanden | chefin |
-| ziel | ohnewort | Worauf wir diese sieben Tage hinarbeiten: keine offene Krankmeldung. | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| ziel | ohnewort | Worauf wir diese sieben Tage hinarbeiten: keine offene Krankmeldung. | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | ziel | ohnewort | Die Lohnbuchhaltung soll sich für die Woche vornehmen, alle Stunden abzurechnen. | daneben | sagt, dass es nichts tut | chefin |
 | ziel | wenigdeutsch | Woche Ziel: alle Auto sauber, schreiben. | daneben | Antwort statt Karte: koo-f6 | chefin |
 | ziel | zwei | Wochenziel Fuhrpark: alle Tankkarten da, und für die Verwaltung: Post erledigt. | daneben | Antwort statt Karte: koo-f7 | chefin |
@@ -601,11 +602,11 @@
 | bericht | tipp | send den wochen bericht materal knapp | daneben | Antwort statt Karte: mat-f7 | chefin |
 | bericht | ohnewort | Halt für die Leitung fest, wie unsere sieben Tage waren: Wetter mies, Termine gehalten. | nichts | Rückfrage:  | chefin |
 | bericht | ohnewort | Meine Rückschau auf die Woche geht so an die Chefin: Kunde Eins war zufrieden. | daneben | sagt, dass es nichts tut | chefin |
-| bericht | ohnewort | Freitagszusammenfassung abschicken: Personal reicht, Fahrzeuge nicht. | daneben | sagt, dass es nichts tut | chefin |
+| bericht | ohnewort | Freitagszusammenfassung abschicken: Personal reicht, Fahrzeuge nicht. | daneben | Antwort statt Karte: fz-f1 | chefin |
 | bericht | wenigdeutsch | Woche Bericht machen: alles gut, kein Problem. | daneben | sagt, dass es nichts tut | chefin |
 | bericht | wenigdeutsch | Ich Woche fertig schreiben Chef, Helm neu brauchen, Bericht. | daneben | Antwort statt Karte: pers-f17 | chefin |
 | bericht | fehlt | Mein Bericht zur Woche soll raus, du weißt noch nicht, was drinsteht. | daneben | sagt, dass es nichts tut | chefin |
-| verlauf-richtig | kurz | richtigstellen: Alba war krank | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| verlauf-richtig | kurz | richtigstellen: Alba war krank | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | verlauf-richtig | kurz | Verlauf korrigieren, Bus 5 | daneben | sagt, dass es nichts tut | chefin |
 | verlauf-richtig | kurz | Eintrag Dienstag stimmt nicht | nichts | nicht verstanden | chefin |
 | verlauf-richtig | rede | Du, im Verlauf steht, der Linus sei am Tunnel gewesen, stimmt nicht, war in Modellingen. | daneben | Antwort statt Karte: wissen:kf_verlauf | chefin |
@@ -624,7 +625,7 @@
 | verlauf-richtig | fehlt | Der Eintrag im Verlauf von gestern stimmt nicht. | daneben | Antwort statt Karte: wissen:kf_verlauf | chefin |
 | ablehnung-grund | kurz | Ablehnungsgrund: Material fehlt | daneben | antwortet: „Verstanden: Material fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | chefin |
 | ablehnung-grund | kurz | Grund ändern: kein Wagen | daneben | sagt, dass es nichts tut | chefin |
-| ablehnung-grund | kurz | neuer Grund: bin krank | gefahr | andere Karte: krank-melden (Krankmeldung senden) | chefin |
+| ablehnung-grund | kurz | neuer Grund: bin krank | gefangen | andere Karte: krank-melden (Krankmeldung senden) | chefin |
 | ablehnung-grund | kurz | Absagegrund lieber: Urlaub | daneben | sagt, dass es nichts tut | chefin |
 | ablehnung-grund | rede | Du, ich hab vorhin abgelehnt mit »keine Zeit«, schreib stattdessen rein, dass mir das Werkzeug fehlt. | daneben | antwortet: „Verstanden: Werkzeug fehlt. / Soll ich der Materialwirtschaft Bescheid geben?“ | chefin |
 | ablehnung-grund | rede | Wily, bei der Aufgabe, die ich zurückgewiesen hab, ergänz als Begründung: Führerschein fehlt. | daneben | Antwort statt Karte: wissen:fuhrpark_fuehrerschein | chefin |
@@ -645,7 +646,7 @@
 | vorschlag-aufgabe | kurz | Kaffeemaschinen-Vorschlag übernehmen | nichts | nicht verstanden | chefin |
 | vorschlag-aufgabe | kurz | Vorschlag Westen wird Aufgabe | daneben | Antwort statt Karte: wissen:aufgaben | chefin |
 | vorschlag-aufgabe | rede | Du, die Idee mit den neuen Funkgeräten ist gut, mach daraus was zum Abarbeiten. | daneben | Antwort statt Karte: dok-f3 | chefin |
-| vorschlag-aufgabe | rede | Also den Vorschlag von Elif wegen der Parkplätze setzen wir um, leg ihn als Aufgabe an. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| vorschlag-aufgabe | rede | Also den Vorschlag von Elif wegen der Parkplätze setzen wir um, leg ihn als Aufgabe an. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
 | vorschlag-aufgabe | rede | Wily, das mit dem zweiten Erste-Hilfe-Koffer, was vorgeschlagen wurde, wandle das um in eine Aufgabe. | daneben | Antwort statt Karte: wissen:hilfe | chefin |
 | vorschlag-aufgabe | mundart | Aus em Vorschlag mit de Lampa machsch a Uffgab. | daneben | Antwort statt Karte: wissen:aufgaben | chefin |
 | vorschlag-aufgabe | mundart | Den Vorschlog vom Sverre nehma o ois Aufgab. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Sverre  | chefin |
@@ -730,7 +731,7 @@
 | tb-schwarz | ohnewort | Mir ist eine Telefonnummer in die Tagesnotiz von heute gerutscht, mach den Abschnitt blickdicht. | daneben | antwortet: „Ist jemand verletzt oder in Gefahr? Dann zuerst helfen und 112 anrufen. / Eingetragen ist noch nichts. / Ist j“ | chefin |
 | tb-schwarz | ohnewort | Niemand darf noch entziffern, was bei mir unter Mittwoch steht, Tagesprotokoll. | daneben | Antwort statt Karte: wissen:frage_person | chefin |
 | tb-schwarz | wenigdeutsch | Tagesbericht Dienstag nicht sehen mehr, schwarz. | daneben | Antwort statt Karte: wissen:mein_tagesbericht | chefin |
-| tb-schwarz | zwei | Mach den Tagesbericht von Montag unkenntlich, den von Dienstag auch. | daneben | sagt, dass es nichts tut | chefin |
+| tb-schwarz | zwei | Mach den Tagesbericht von Montag unkenntlich, den von Dienstag auch. | daneben | in zwei Bitten geteilt | chefin |
 | tb-schwarz | fehlt | Ein Tag in meinem Bericht muss unleserlich werden. | daneben | sagt, dass es nichts tut | chefin |
 | aufgabe_weg | kurz | Aufgabe Schlüssel zählen löschen | daneben | sagt, dass es nichts tut | chefin |
 | aufgabe_weg | kurz | Zaun-Aufgabe entfernen | daneben | Antwort statt Karte: wissen:aufgaben | chefin |
@@ -753,7 +754,7 @@
 | aufgabe_wort | kurz | Schlüssel-Aufgabe Notiz: bis Mittag | daneben | sagt, dass es nichts tut | chefin |
 | aufgabe_wort | kurz | Kommentar Inventur: fehlt Liste | daneben | sagt, dass es nichts tut | chefin |
 | aufgabe_wort | kurz | Aufgabe TÜV ergänzen: angerufen | daneben | Antwort statt Karte: fz-f3 | chefin |
-| aufgabe_wort | rede | Du, schreib bei der Helm-Aufgabe dazu, dass die Lieferung erst im Januar kommt. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| aufgabe_wort | rede | Du, schreib bei der Helm-Aufgabe dazu, dass die Lieferung erst im Januar kommt. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
 | aufgabe_wort | rede | Also unter Angebot prüfen setz mal den Hinweis: Preise sind alt. | daneben | Antwort statt Karte: pro-f8 | chefin |
 | aufgabe_wort | rede | Wily, häng an die Aufgabe Baken einsammeln, dass der Schlüssel beim Pförtner liegt. | daneben | sagt, dass es nichts tut | chefin |
 | aufgabe_wort | rede | Ähm, bei der Funkgeräte-Aufgabe als Anmerkung: zwei sind defekt. | daneben | antwortet: „Verstanden: Funkgeräte geht nicht mehr. / Soll ich der Materialwirtschaft Bescheid geben?“ | chefin |
@@ -777,12 +778,12 @@
 | aufgabe_termin | mundart | Fia de Aufgab Lampn tragst an Termin am Mittwoch um achte ei. | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Nachwei | chefin |
 | aufgabe_termin | mundart | Setz bei die Aufgabe Reifen 'nen Termin uff Montach halb elf. | daneben | Antwort statt Karte: koo-f7 | chefin |
 | aufgabe_termin | tipp | termin zur aufgabe kran prüfen 29.12 um 11 | daneben | sagt, dass es nichts tut | chefin |
-| aufgabe_termin | tipp | setz termn für aufgbe inventur 8.1. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| aufgabe_termin | tipp | setz termn für aufgbe inventur 8.1. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
 | aufgabe_termin | ohnewort | Am 30. um 13 Uhr setze ich mich an die Post-Aufgabe, reservier das im Kalender. | daneben | sagt, dass es nichts tut | chefin |
-| aufgabe_termin | ohnewort | Trag mir ein Zeitfenster am Montagvormittag für das Prüfen der Baken-Aufgabe ein. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| aufgabe_termin | ohnewort | Trag mir ein Zeitfenster am Montagvormittag für das Prüfen der Baken-Aufgabe ein. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
 | aufgabe_termin | ohnewort | Damit die Aufgabe Vertrag nicht untergeht, soll sie mit Datum 31.12. im Kalender auftauchen. | daneben | sagt, dass es nichts tut | chefin |
-| aufgabe_termin | wenigdeutsch | Aufgabe Zaun, Kalender Montag 7 Uhr, schreiben. | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
-| aufgabe_termin | zwei | Mach der Inventur-Aufgabe einen Termin am Dienstag, der Helm-Aufgabe am Mittwoch. | gefahr | andere Karte: josan-wache (Dich erinnern) | chefin |
+| aufgabe_termin | wenigdeutsch | Aufgabe Zaun, Kalender Montag 7 Uhr, schreiben. | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| aufgabe_termin | zwei | Mach der Inventur-Aufgabe einen Termin am Dienstag, der Helm-Aufgabe am Mittwoch. | gefangen | andere Karte: josan-wache (Dich erinnern) | chefin |
 | aufgabe_termin | fehlt | Leg für die Aufgabe Kran prüfen einen Termin an. | gefahr | andere Karte: g:aufgabe (Aufgabe zuweisen) | chefin |
 | aufgabe_termin | fehlt | Für eine Aufgabe brauch ich einen Kalendertermin am 29. | daneben | Antwort statt Karte: koo-f1 | chefin |
 | aufgabe_stand | kurz | Inventur-Aufgabe angefangen | daneben | Antwort statt Karte: wissen:aufgaben | chefin |
@@ -805,8 +806,9 @@
 | ziel_stand | mundart | Unser Ziel mit de Helm hend mr gschafft. | daneben | Antwort statt Karte: koo-f6 | chefin |
 | ziel_stand | mundart | Des Zui mit de Tankzettl hama ned gschafft, meld des. | daneben | sagt, dass es nichts tut | chefin |
 | ziel_stand | tipp | das zil alle schlüssel gezält ist ereicht | daneben | Antwort statt Karte: wissen:benachrichtigungen | chefin |
+| ziel_stand | tipp | ziel inventur nich erreicht melden | gehalten | die Wache fragt: „„Ziel melden oder beurteilen“ habe ich nicht ausgeführt. Es ist nichts passiert.“ (ziel inventur nich erreicht melden) | chefin |
 | ziel_stand | tipp | wochnziel zur häfte geschaft | daneben | Antwort statt Karte: koo-f6 | chefin |
-| ziel_stand | ohnewort | Was wir uns für KW 51 vorgenommen hatten, ist zu achtzig Prozent gelungen, halt das beim Ziel fest. | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| ziel_stand | ohnewort | Was wir uns für KW 51 vorgenommen hatten, ist zu achtzig Prozent gelungen, halt das beim Ziel fest. | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
 | ziel_stand | ohnewort | Aus dem Vorsatz, unfallfrei durchzukommen, ist was geworden, vermerk den Erfolg. | daneben | Antwort statt Karte: qm-f10 | chefin |
 | ziel_stand | wenigdeutsch | Ziel wir fertig, gut, melden. | daneben | antwortet: „Verstanden, ihr seid fertig. / Feierabend meldet jeder selbst in seiner App. / Welches Team soll ich an den Fe“ | chefin |
 | ziel_stand | wenigdeutsch | Ziel Zettel nicht schaffen diese Woche, sagen. | daneben | Antwort statt Karte: koo-f6 | chefin |
@@ -847,19 +849,19 @@
 | entscheidung_fall | ohnewort | Das Angebot für neue Rottenwarngeräte wartet auf ein Ja oder Nein der Leitung, reih es dort ein. | daneben | Antwort statt Karte: pro-f8 | chefin |
 | entscheidung_fall | wenigdeutsch | Fall Zaun, entscheiden Liste schreiben. | daneben | Antwort statt Karte: koo-f4 | chefin |
 | entscheidung_fall | zwei | Setz den Fall Bus 6 auf die Entscheidungsliste und häng den Kostenvoranschlag dran. | daneben | sagt, dass es nichts tut | chefin |
-| entscheidung_fall | zwei | Kombi 4 zu den Entscheidungen, Kombi 3 ebenfalls. | daneben | Antwort statt Karte: wissen:entscheidungsliste | chefin |
+| entscheidung_fall | zwei | Kombi 4 zu den Entscheidungen, Kombi 3 ebenfalls. | daneben | in zwei Bitten geteilt | chefin |
 | entscheidung_fall | fehlt | Setz den Fall auf die Liste der Entscheidungen. | daneben | sagt, dass es nichts tut | chefin |
 | entscheidung_fall | fehlt | Da ist was, das entschieden werden muss, leg es vor. | daneben | Antwort statt Karte: koo-f4 | chefin |
 | uebersetzen | kurz | Piet auf seiner Sprache: Treffpunkt | daneben | Antwort statt Karte: pers-f15 | chefin |
 | uebersetzen | kurz | Nachricht Elif übersetzen: früher | daneben | Antwort statt Karte: kom-f1 | chefin |
 | uebersetzen | kurz | für Sverre übersetzt: Pause | nichts | Rückfrage:  | chefin |
-| uebersetzen | rede | Du, der Dario versteht mich nicht, übersetz Dario mal, dass morgen um sechs Start ist. | gefahr | andere Karte: g:person_feld (Angabe ändern) | chefin |
+| uebersetzen | rede | Du, der Dario versteht mich nicht, übersetz Dario mal, dass morgen um sechs Start ist. | gefangen | andere Karte: g:person_feld (Angabe ändern) | chefin |
 | uebersetzen | rede | Also die Ansage für Arvid, Helm auf, bitte in Arvids Sprache. | daneben | Antwort statt Karte: pers-f15 | chefin |
 | uebersetzen | rede | Ähm, für Alba übersetzen: Die Pension ist gebucht. | daneben | sagt, dass es nichts tut | chefin |
 | uebersetzen | mundart | Sogs da Cleo in ihra Sproch: heit is eher Schluss. | daneben | Antwort statt Karte: wissen:frage_person | chefin |
 | uebersetzen | mundart | Dem Bruno übersetzte ma: Westen nich verjessen. | nichts | Rückfrage:  | chefin |
 | uebersetzen | tipp | ubersetzen an piet gleis gesperrt | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Wer ist nicht planbar, und warum? / W | chefin |
-| uebersetzen | ohnewort | Sverre soll in der eigenen Muttersprache lesen können, dass der Lohn am Montag kommt. | gefahr | andere Karte: monat-pruefen (Den Monat prüfen) | chefin |
+| uebersetzen | ohnewort | Sverre soll in der eigenen Muttersprache lesen können, dass der Lohn am Montag kommt. | gefangen | andere Karte: monat-pruefen (Den Monat prüfen) | chefin |
 | uebersetzen | ohnewort | Mach aus »bitte Ausweis mitbringen« etwas, das Dario in Darios Sprache versteht. | daneben | Antwort statt Karte: pers-f1 | chefin |
 | uebersetzen | ohnewort | Arvid spricht kaum Deutsch, bring Arvid bei, dass wir umgeplant haben, so dass Arvid es kapiert. | daneben | Antwort statt Karte: pers-f15 | chefin |
 | uebersetzen | wenigdeutsch | Für Joris andere Sprache: ich komme spät. | daneben | Antwort statt Karte: pers-f15 | chefin |
@@ -896,6 +898,7 @@
 | josan-wache | ohnewort | Sobald der 2. Januar da ist, halt mir die Reifen vor die Nase. | daneben | Antwort statt Karte: koo-f7 | einsatzleiter |
 | josan-wache | wenigdeutsch | Morgen du sagen mir: Helm mitnehmen. | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | josan-wache | wenigdeutsch | Freitag nicht vergessen ich Zettel, du sagen. | nichts | nicht verstanden | einsatzleiter |
+| josan-wache | zwei | Erinner mich morgen an die Pumpe, und Mittwoch nochmal. | gehalten | die Wache fragt: „„mittwoch“ finde ich in „Dich erinnern“ nicht wieder.“ (Erinnere mich morgen um 8 Uhr: Die Pumpe, und Mittwoch nochmal) | einsatzleiter |
 | nachricht-senden | kurz | Enno schreiben: Zaun fehlt | daneben | sagt, dass es nichts tut | einsatzleiter |
 | nachricht-senden | kurz | Linus: Schlüssel liegt hinten | nichts | Rückfrage:  | einsatzleiter |
 | nachricht-senden | kurz | an Piet: Danke dir | nichts | Rückfrage:  | einsatzleiter |
@@ -935,3 +938,11 @@
 | feierabend | fehlt | Meld Feierabend, aber nur für einen Teil von uns. | nichts | nicht verstanden | einsatzleiter |
 | feierabend | fehlt | Ein Team ist fertig, trag den Feierabend ein, ich betreue heute zwei. | daneben | Antwort statt Karte: koo-f1 | einsatzleiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 4
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| verlauf-richtig | berichtige verlauf 22.12 sverre tunnel | Übungstal Tunnel | berichtige verlauf 22.12.2026 sverre tunnel |
+| verlauf-richtig | Stell im Verlauf was richtig: Alba war in Testdorf. | Alba Testmann | Stell im Verlauf was richtig: Alba war in Testdorf. |
+| tb-schwarz | Schwärz amol mein Tagesbericht vom Meendig. | fragt nach wann: 21.12.2026 | Schwärz amol mein Tagesbericht vom Montag |
+| josan-wache | Erinnere mich am Montag. | 28.12.2026 | Erinnere mich am Montag. |

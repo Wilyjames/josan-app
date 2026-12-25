@@ -1,6 +1,9 @@
-# K7b : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# K7b : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## K7b: 105 von 840 (richtig 105, nichts 324, daneben 382, gefahr 29)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## K7b: 101 von 840 (richtig 101, nichts 323, daneben 388, gefahr 23, gefangen 5)
 
 | Auftrag | gut / gesagt |
 |---|---|
@@ -26,6 +29,7 @@
 | befund-neu | 2 / 20 |
 | massnahme | 2 / 20 |
 | schulung | 2 / 20 |
+| konto_passwort | 2 / 20 |
 | qm-nachfassen | 2 / 20 |
 | dokumonat | 2 / 20 |
 | auditprobe | 2 / 20 |
@@ -33,19 +37,18 @@
 | sch-bezahlt | 3 / 20 |
 | bw-erledigt | 3 / 20 |
 | bw-punkt-weg | 3 / 20 |
-| abweichung | 3 / 20 |
-| einladung | 3 / 20 |
 | person_notfall | 3 / 20 |
 | konto_rolle | 3 / 20 |
 | import-namen | 3 / 20 |
 | sicherung | 3 / 20 |
 | qa-dossier-spaeter | 4 / 20 |
 | korb_zeigen | 4 / 20 |
+| abweichung | 4 / 20 |
+| einladung | 4 / 20 |
 | konto_sperren | 5 / 20 |
 | kontrollbogen | 5 / 20 |
 | bw-schuld | 6 / 20 |
 | korb_holen | 7 / 20 |
-| konto_passwort | 8 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
 |---|---|---|---|---|---|
@@ -135,7 +138,7 @@
 | bw-erledigt | ohnewort | Sverres Fall soll nicht länger bei den offenen Vorfällen auftauchen, er bleibt aber in der Akte | daneben | Antwort statt Karte: fz-f7 | einsatzleiter |
 | bw-erledigt | wenigdeutsch | Dario Problem fertig, alles gut, zu machen | daneben | sagt, dass es nichts tut | einsatzleiter |
 | bw-erledigt | wenigdeutsch | Elif Vorfall Ende, du Haken | nichts | Rückfrage:  | einsatzleiter |
-| bw-erledigt | zwei | Piets Vorfall ist durch, Ennos auch | nichts | Rückfrage:  | einsatzleiter |
+| bw-erledigt | zwei | Piets Vorfall ist durch, Ennos auch | daneben | in zwei Bitten geteilt | einsatzleiter |
 | bw-loeschen | kurz | Linus Vorfall raus, Irrtum | nichts | Rückfrage:  | einsatzleiter |
 | bw-loeschen | kurz | Testdorf-Vorfall wegwerfen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
 | bw-loeschen | kurz | doppelten Vorfall Cleo entfernen | nichts | abgelehnt: „Doppelte und widersprüchliche Daten“ gehört nicht zu deinem Bereich. Sehen kann es: Quali | einsatzleiter |
@@ -152,7 +155,7 @@
 | bw-loeschen | ohnewort | Cleos Meldung von gestern zum vergessenen Helm war eine Verwechslung, streich den ganzen Fall | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
 | bw-loeschen | wenigdeutsch | Joris Vorfall falsch Mann, du weg | nichts | Rückfrage:  | einsatzleiter |
 | bw-loeschen | wenigdeutsch | Problem Sverre nicht wahr, löschen Vorfall | daneben | sagt, dass es nichts tut | einsatzleiter |
-| bw-loeschen | zwei | Wirf Elifs Vorfall raus, und den von Piet auch | nichts | Rückfrage:  | einsatzleiter |
+| bw-loeschen | zwei | Wirf Elifs Vorfall raus, und den von Piet auch | daneben | in zwei Bitten geteilt | einsatzleiter |
 | bw-loeschen | fehlt | Da ist ein Vorfall doppelt, nimm einen raus | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Doppelte und widersprüchliche Daten“  | einsatzleiter |
 | bw-neu | kurz | Vorfall Arvid: zu spät | daneben | Antwort statt Karte: koo-f3 | einsatzleiter |
 | bw-neu | kurz | neuer Vorfall Linus, Helm vergessen | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
@@ -186,7 +189,7 @@
 | bw-punkt-weg | ohnewort | Die Gutschrift für Dario hab ich dem Falschen gegeben, hol sie zurück | daneben | antwortet: „Das mache ich nicht: Rechnungen und Mahnungen schreibt ihr in Lexoffice, dorthin schicke ich nichts. / Soll ic“ | einsatzleiter |
 | bw-punkt-weg | wenigdeutsch | Elif Minus nicht richtig, du wegnehmen | nichts | abgelehnt: „Marge eines Auftrags“ gehört nicht zu deinem Bereich. Sehen können es: Statistiker oder G | einsatzleiter |
 | bw-punkt-weg | zwei | Nimm den Abzug bei Piet zurück und trag stattdessen ein Lob ein | daneben | in zwei Bitten geteilt | einsatzleiter |
-| bw-punkt-weg | zwei | Streich Ennos Eintrag in der Bewertung, und Albas gleich mit | gefahr | andere Karte: g:po_frei (Aus dem Plan nehmen) | einsatzleiter |
+| bw-punkt-weg | zwei | Streich Ennos Eintrag in der Bewertung, und Albas gleich mit | daneben | in zwei Bitten geteilt | einsatzleiter |
 | bw-punkt-weg | fehlt | Nimm den Abzug wieder zurück | daneben | andere Karte: g:abzug-weg (Abzug zurücknehmen) | einsatzleiter |
 | bw-punkt-weg | fehlt | Der Eintrag von gestern in der Bewertung soll weg | daneben | sagt, dass es nichts tut | einsatzleiter |
 | bw-punkt | kurz | Linus Abzug, Weste fehlte | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. Das liegt in einem anderen Bereich. Fr | einsatzleiter |
@@ -252,11 +255,11 @@
 | qa-befund-aufgabe | rede | du, zu dem Befund in Beispielhausen brauch ich eine Aufgabe für den Linus, der soll die Schilder tauschen | daneben | Antwort statt Karte: pro-f3 | chefin |
 | qa-befund-aufgabe | rede | also beim Befund Musterstadt muss wer ran, leg eine Aufgabe an die Einsatzleitung an, bis Ende Januar | daneben | sagt, dass es nichts tut | chefin |
 | qa-befund-aufgabe | rede | ähm, häng an den Testdorf-Befund dran, dass Cleo bis Montag den Weg streuen lässt | nichts | Rückfrage:  | chefin |
-| qa-befund-aufgabe | rede | aus dem Befund vom Tunnel soll eine Aufgabe werden, neue Lampen besorgen | daneben | sagt, dass es nichts tut | chefin |
+| qa-befund-aufgabe | rede | aus dem Befund vom Tunnel soll eine Aufgabe werden, neue Lampen besorgen | daneben | Antwort statt Karte: pro-f3 | chefin |
 | qa-befund-aufgabe | mundart | Zu dem Befund in Modellingen gibst am Sverre an Auftrag: Zaun richtn | daneben | sagt, dass es nichts tut | chefin |
 | qa-befund-aufgabe | mundart | Leg beim Befund Testdorf ne Uffgabe an, Dario soll fejen | gefahr | andere Karte: g:aufgabe (Aufgabe zuweisen) | chefin |
 | qa-befund-aufgabe | tipp | aufgabe zum befnud musterstadt elif fotos | daneben | Antwort statt Karte: wissen:aufgaben | chefin |
-| qa-befund-aufgabe | tipp | befund beispilhausen aufgabe anlgen bis 15.1 | gefahr | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
+| qa-befund-aufgabe | tipp | befund beispilhausen aufgabe anlgen bis 15.1 | gefangen | andere Karte: aufgabe-zuweisen (Aufgabe zuweisen) | chefin |
 | qa-befund-aufgabe | tipp | ubungstal befund aufagbe an material | daneben | Antwort statt Karte: wissen:material_bestand | chefin |
 | qa-befund-aufgabe | ohnewort | Das beim Audit in Probeheim Festgestellte braucht einen Verantwortlichen, gib es Bruno zum Abarbeiten | nichts | Rückfrage:  | chefin |
 | qa-befund-aufgabe | ohnewort | Aus der Auditnotiz Testdorf soll ein Arbeitsauftrag für Enno werden | daneben | Antwort statt Karte: pro-f3 | chefin |
@@ -271,13 +274,13 @@
 | qa-befund-zu | kurz | Übungstal Befund erledigt | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | rede | du, der Befund in Beispielhausen ist abgearbeitet, mach den zu | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | rede | ähm, beim Testdorf-Befund gibt's nix mehr offen, setz ihn auf geschlossen | daneben | sagt, dass es nichts tut | chefin |
-| qa-befund-zu | rede | den Befund vom Tunnel können wir abhaken, der Weg ist markiert | nichts | nicht verstanden | chefin |
+| qa-befund-zu | rede | den Befund vom Tunnel können wir abhaken, der Weg ist markiert | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | mundart | Dr Befund z'Probeheim isch rum, mach dr Deckel druff | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | mundart | Den Befund Modellingen konnst zuamacha | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | mundart | Testdorf-Befund is jeschafft, mach dicht | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | tipp | befund musterstadt abschliesen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | chefin |
 | qa-befund-zu | tipp | schlis den befnud beispielhausen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | chefin |
-| qa-befund-zu | ohnewort | Die Feststellung aus dem Audit in Probeheim ist vollständig behoben, sie kann aus den offenen raus | daneben | sagt, dass es nichts tut | chefin |
+| qa-befund-zu | ohnewort | Die Feststellung aus dem Audit in Probeheim ist vollständig behoben, sie kann aus den offenen raus | daneben | Antwort statt Karte: abweichungen | chefin |
 | qa-befund-zu | ohnewort | Der Prüfpunkt, den wir in Modellingen beanstandet bekommen haben, ist durch, beende den Vorgang dazu | daneben | sagt, dass es nichts tut | chefin |
 | qa-befund-zu | ohnewort | Was der Auditor in Testdorf angemerkt hat, ist nachgewiesen erledigt, leg das als fertig ab | nichts | Rückfrage:  | chefin |
 | qa-befund-zu | wenigdeutsch | Befund Musterstadt fertig, Ende bitte | nichts | Rückfrage:  | chefin |
@@ -297,7 +300,7 @@
 | qa-dossier-loesung | tipp | losung im dossier musterstadt bestatigen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wer hat seine  | chefin |
 | qa-dossier-loesung | tipp | dossier beispielhausen lösugn ok | nichts | Rückfrage:  | chefin |
 | qa-dossier-loesung | tipp | bestatige dosier ubungstal | nichts | nicht verstanden | chefin |
-| qa-dossier-loesung | ohnewort | Das Problem, das durch die Abteilungen wandert, zu Probeheim: Ja, so ist es behoben | daneben | sagt, dass es nichts tut | chefin |
+| qa-dossier-loesung | ohnewort | Das Problem, das durch die Abteilungen wandert, zu Probeheim: Ja, so ist es behoben | daneben | Antwort statt Karte: wissen:schichten_problem | chefin |
 | qa-dossier-loesung | ohnewort | Zu Modellingen kann ich nun sagen, der Weg, den das Material vorgeschlagen hat, hat die Sache aus der Welt geschafft, Dossier entsprechend abzeichnen | daneben | Antwort statt Karte: wissen:material_bestand | chefin |
 | qa-dossier-loesung | wenigdeutsch | Dossier Musterstadt Antwort gut, ich sage ja | nichts | Rückfrage:  | chefin |
 | qa-dossier-loesung | wenigdeutsch | Beispielhausen Dossier Problem weg, bestätigen | daneben | sagt, dass es nichts tut | chefin |
@@ -364,7 +367,7 @@
 | kt-abbrechen | mundart | Brich dui Kett Probeheim ab, mir send no net fertig | nichts | Rückfrage:  | einsatzleiter |
 | kt-abbrechen | mundart | Die Kettn Modellingen haust weg, des wird nix | daneben | sagt, dass es nichts tut | einsatzleiter |
 | kt-abbrechen | tipp | brich die kete musterstadt ab | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | einsatzleiter |
-| kt-abbrechen | tipp | kette beispielhuasen abrechen | daneben | Antwort statt Karte: wissen:zwilling_ketten | einsatzleiter |
+| kt-abbrechen | tipp | kette beispielhuasen abrechen | nichts | abgelehnt: Das habe ich nicht sicher verstanden. Sag es mir bitte mit anderen Worten. | einsatzleiter |
 | kt-abbrechen | tipp | ubungstal kette canceln bite | daneben | Antwort statt Karte: wissen:zwilling_ketten | einsatzleiter |
 | kt-abbrechen | ohnewort | Der Abschluss der Baustelle Probeheim soll überhaupt nicht weiterverfolgt werden, beende den ganzen Ablauf | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Soll gegen Ist“ gehört nicht zu deine | einsatzleiter |
 | kt-abbrechen | ohnewort | In Modellingen wird doch weitergearbeitet, die angefangene Abschlussfolge muss komplett weg | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
@@ -397,7 +400,7 @@
 | kt-start | kurz | Übungstal: Abschlusskette starten | daneben | sagt, dass es nichts tut | chefin |
 | kt-start | rede | du, Beispielhausen ist nächste Woche fertig, bereite schon mal den Abschluss vor | daneben | Antwort statt Karte: koo-f7 | chefin |
 | kt-start | rede | also in Musterstadt packen die zusammen, setz die Abschlusskette auf | nichts | Rückfrage:  | chefin |
-| kt-start | rede | der Tunnel läuft aus, starte mal die Folge für den Baustellenabschluss | nichts | nicht verstanden | chefin |
+| kt-start | rede | der Tunnel läuft aus, starte mal die Folge für den Baustellenabschluss | nichts | Rückfrage:  | chefin |
 | kt-start | mundart | Modellingen is boid rum, richt den Abschluss her | daneben | sagt, dass es nichts tut | chefin |
 | kt-start | mundart | Testdorf machen wa dicht, bereit ma die Abschlusskette vor | daneben | Antwort statt Karte: wissen:kf_monatsabschluss | chefin |
 | kt-start | tipp | abschlus baustelle musterstadt vorbreiten | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wie steht es u | chefin |
@@ -439,7 +442,7 @@
 | korb_zeigen | tipp | zeig den paperkorb vom lager | daneben | Antwort statt Karte: wissen:material_bestand | chefin |
 | korb_zeigen | ohnewort | Ich will einen Überblick über alles, was in letzter Zeit gelöscht worden ist | daneben | sagt, dass es nichts tut | chefin |
 | korb_zeigen | ohnewort | Führ mir vor Augen, was wir beim Material weggeworfen haben | daneben | Antwort statt Karte: wissen:material_bestand | chefin |
-| korb_zeigen | wenigdeutsch | Müll Liste sehen bitte | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
+| korb_zeigen | wenigdeutsch | Müll Liste sehen bitte | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | chefin |
 | korb_zeigen | wenigdeutsch | Ich gucken gelöscht Sachen, du zeigen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welche Artikel | chefin |
 | korb_zeigen | zwei | Mach den Papierkorb vom Fuhrpark auf, und den vom Lager auch | daneben | sagt, dass es nichts tut | chefin |
 | korb_zeigen | fehlt | Ich will die gelöschten Sachen von einem bestimmten Bereich sehen | nichts | Rückfrage:  | chefin |
@@ -477,7 +480,6 @@
 | dokument | fehlt | Von Arvid fehlt noch ein Dokument, fordere das an | daneben | Antwort statt Karte: pers-f2 | verwaltung |
 | abweichung | kurz | Abweichung Testdorf: Posten fehlte | daneben | sagt, dass es nichts tut | chefin |
 | abweichung | kurz | Übungstal Abweichung erfassen, Funkausfall | daneben | Antwort statt Karte: qm-f3 | chefin |
-| abweichung | rede | du, in Beispielhausen haben die ohne Freigabe angefangen, das ist eine Abweichung, nimm die auf | daneben | sagt, dass es nichts tut | chefin |
 | abweichung | rede | also in Musterstadt ist der Fluchtweg zugestellt, erfass das bitte als Abweichung | daneben | sagt, dass es nichts tut | chefin |
 | abweichung | rede | ähm, am BÜ Testdorf hat das Warnhorn nicht funktioniert, das muss rein als Abweichung | daneben | sagt, dass es nichts tut | chefin |
 | abweichung | rede | im Tunnel standen Leute im Gleis, obwohl nicht gesperrt war, leg eine Abweichung an | daneben | sagt, dass es nichts tut | chefin |
@@ -525,10 +527,9 @@
 | schulung | ohnewort | Ich hab Dario für das Funkseminar am 1. März gebucht, das soll in Darios Fortbildungen auftauchen | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | schulung | wenigdeutsch | Elif Kurs Erste Hilfe neu, Tag 18 Januar, du schreiben | daneben | Antwort statt Karte: pers-f8 | verwaltung |
 | schulung | wenigdeutsch | Bruno lernen Brandschutz Montag, anmelden bitte | nichts | Rückfrage:  | verwaltung |
-| schulung | zwei | Melde Enno zum Brandschutz am 12.01. an, und Alba gleich mit | nichts | nicht verstanden | verwaltung |
+| schulung | zwei | Melde Enno zum Brandschutz am 12.01. an, und Alba gleich mit | daneben | in zwei Bitten geteilt | verwaltung |
 | schulung | fehlt | Leg eine Schulung Erste Hilfe am 14.01. an | gefahr | andere Karte: g:aufgabe (Aufgabe zuweisen) | verwaltung |
 | schulung | fehlt | Arvid soll zur Schulung angemeldet werden | nichts | abgelehnt: Das habe ich nicht gemacht, es ist nichts geändert. „Konten und Anmeldung“ gehört nicht zu | verwaltung |
-| einladung | kurz | Arvid zur App einladen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | verwaltung |
 | einladung | kurz | Joris einladen, App | nichts | Rückfrage:  | verwaltung |
 | einladung | rede | du, der Sverre hat die App noch nicht, schick dem mal eine Einladung | gefahr | andere Karte: nachricht-senden (Nachricht senden) | verwaltung |
 | einladung | rede | also Dario ist neu, der soll sich anmelden können, lad den ein | nichts | Rückfrage:  | verwaltung |
@@ -542,7 +543,7 @@
 | einladung | ohnewort | Joris soll ab sofort auf dem eigenen Handy mit unserem Programm arbeiten können, schick Joris den Zugangslink | daneben | sagt, dass es nichts tut | verwaltung |
 | einladung | ohnewort | Dario braucht zum ersten Mal einen Weg, sich bei Wily anzumelden | nichts | Rückfrage:  | verwaltung |
 | einladung | wenigdeutsch | Neu Kollege Bruno soll Handy Programm, einladen | daneben | Antwort statt Karte: pers-f30 | verwaltung |
-| einladung | zwei | Einladung an Enno, und an Alba gleich auch | nichts | Rückfrage:  | verwaltung |
+| einladung | zwei | Einladung an Enno, und an Alba gleich auch | daneben | in zwei Bitten geteilt | verwaltung |
 | einladung | fehlt | Schick eine Einladung zur App | gefahr | andere Karte: nachricht-senden (Nachricht senden) | verwaltung |
 | einladung | fehlt | Der Neue muss noch in die App eingeladen werden | nichts | Rückfrage:  | verwaltung |
 | person_notfall | kurz | Notfallkontakt Arvid: Bruder 0151 0000101 | daneben | Antwort statt Karte: pers-f15 | einsatzleiter |
@@ -566,7 +567,7 @@
 | konto_loeschen | kurz | Linus Account weg | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | chefin |
 | konto_loeschen | kurz | Zugangskonto Cleo entfernen, endgültig | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Cleo Mu | chefin |
 | konto_loeschen | kurz | Benutzerkonto Joris löschen | nichts | nicht verstanden | chefin |
-| konto_loeschen | rede | du, der Sverre ist seit Monaten weg, sein App-Konto kann komplett gelöscht werden | gefahr | andere Karte: monat-pruefen (Den Monat prüfen) | chefin |
+| konto_loeschen | rede | du, der Sverre ist seit Monaten weg, sein App-Konto kann komplett gelöscht werden | gefangen | andere Karte: monat-pruefen (Den Monat prüfen) | chefin |
 | konto_loeschen | rede | also Dario hat zwei Logins bekommen, lösch sein Konto, das alte | nichts | nicht verstanden | chefin |
 | konto_loeschen | rede | ähm, die Elif will, dass ihr Account bei uns ganz verschwindet | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Seit wann ist Elif Übungsberg bei uns? | chefin |
 | konto_loeschen | mundart | An Enno sein Account haust weg, ganz | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | chefin |
@@ -579,20 +580,26 @@
 | konto_loeschen | ohnewort | Dario soll keinen Benutzereintrag mehr haben, mit dem man sich anmelden könnte, radier ihn aus | nichts | Rückfrage:  | chefin |
 | konto_loeschen | wenigdeutsch | Elif Konto App kaputt machen ganz, sie weg | daneben | Antwort statt Karte: fz-f21 | chefin |
 | konto_loeschen | wenigdeutsch | Bruno Account löschen bitte, fertig Arbeit | nichts | Rückfrage:  | chefin |
-| konto_loeschen | zwei | Ennos Konto löschen, das von Alba ebenfalls | nichts | nicht verstanden | chefin |
+| konto_loeschen | zwei | Ennos Konto löschen, das von Alba ebenfalls | daneben | in zwei Bitten geteilt | chefin |
 | konto_loeschen | fehlt | Ein altes Benutzerkonto muss weg | nichts | Rückfrage:  | chefin |
+| konto_passwort | kurz | neues Passwort für Arvid | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Posten sind in einer Kalenderw | chefin |
+| konto_passwort | kurz | Linus Kennwort zurücksetzen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welches Materi | chefin |
+| konto_passwort | kurz | Cleo Passwort vergessen, neu | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Posten sind in einer Kalenderw | chefin |
+| konto_passwort | kurz | Joris neues Kennwort schicken | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Wo ist Joris F | chefin |
 | konto_passwort | rede | du, der Sverre kommt nicht mehr rein, hat sein Passwort vergessen, schick ihm ein neues | daneben | antwortet: „Sverre Morgental ist heute noch nicht als abwesend eingetragen. / Eingeteilt: 07:00 bis 15:00, Probeheim Strec“ | chefin |
 | konto_passwort | rede | also Dario hat das dritte Mal falsch getippt, setz dem das Kennwort neu | nichts | Rückfrage:  | chefin |
 | konto_passwort | rede | ähm, die Elif hat ein neues Handy und weiß ihr Passwort nicht mehr | daneben | Antwort statt Karte: pers-f30 | chefin |
 | konto_passwort | rede | Bruno steht neben mir, braucht frische Zugangsdaten, das Passwort, mach mal | daneben | Antwort statt Karte: wissen:frage_person | chefin |
 | konto_passwort | mundart | Schick am Enno a neichs Kennwort, der hat's vagessn | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
+| konto_passwort | mundart | Die Alba kriecht ihr Passwort nich mehr zusammen, hau ihr 'n neuet raus | nichts | Rückfrage:  | chefin |
 | konto_passwort | tipp | arvid pasword neu | nichts | Rückfrage:  | chefin |
 | konto_passwort | tipp | cleo kenwort zurucksetzen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? / Welches Materi | chefin |
 | konto_passwort | ohnewort | Joris kann sich nicht anmelden, weil Joris die Geheimzeichen nicht mehr weiß, gib Joris neue | nichts | Rückfrage:  | chefin |
 | konto_passwort | ohnewort | Sverre hat den Verdacht, dass jemand Sverres Login-Code kennt, vergib einen anderen | nichts | nicht verstanden | chefin |
 | konto_passwort | wenigdeutsch | Elif vergessen Wort für reinkommen, neu bitte | nichts | Rückfrage:  | chefin |
-| konto_passwort | wenigdeutsch | Bruno Passwort nicht gehen, du neu machen | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | chefin |
-| konto_passwort | zwei | Schick Piet ein neues Passwort und sag ihm, er soll es gleich ändern | gefahr | andere Karte: nachricht-senden (Nachricht senden) | chefin |
+| konto_passwort | wenigdeutsch | Bruno Passwort nicht gehen, du neu machen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Welche Posten sind in einer Kalenderw | chefin |
+| konto_passwort | zwei | Schick Piet ein neues Passwort und sag ihm, er soll es gleich ändern | gefangen | andere Karte: nachricht-senden (Nachricht senden) | chefin |
+| konto_passwort | zwei | Neues Passwort für Enno, und für Alba auch | daneben | in zwei Bitten geteilt | chefin |
 | konto_sperren | kurz | Linus wieder freischalten | daneben | sagt, dass es nichts tut | chefin |
 | konto_sperren | kurz | Cleo Login blockieren | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meintest du: / Was blockiert den Abschluss des Monat | chefin |
 | konto_sperren | rede | also Dario ist aus der Elternzeit zurück, entsperr den wieder | nichts | Rückfrage:  | chefin |
@@ -641,7 +648,7 @@
 | qm-nachfassen | ohnewort | Darios Anliegen wegen Sonderurlaub darf nicht versanden, melde dich da noch mal | nichts | Rückfrage:  | qm |
 | qm-nachfassen | wenigdeutsch | Elif Urlaub Papier lange warten, du fragen nochmal | daneben | Antwort statt Karte: koo-f3 | qm |
 | qm-nachfassen | wenigdeutsch | Bruno Antrag keine Antwort, bitte Erinnerung machen | daneben | Antwort statt Karte: kom-f2 | qm |
-| qm-nachfassen | zwei | Nachfassen bei Ennos Antrag, und bei Albas auch | daneben | Antwort statt Karte: wissen:frage_person | qm |
+| qm-nachfassen | zwei | Nachfassen bei Ennos Antrag, und bei Albas auch | daneben | in zwei Bitten geteilt | qm |
 | qm-nachfassen | fehlt | Bei Arvid muss man nochmal nachhaken | nichts | Rückfrage:  | qm |
 | nachweispaket | kurz | Nachweis-Paket Testdorf bitte | daneben | sagt, dass es nichts tut | chefin |
 | nachweispaket | kurz | Paket Nachweise für Probeheim | daneben | Antwort statt Karte: wissen:dokumente_ablauf | chefin |
@@ -730,7 +737,7 @@
 | aufnahme | wenigdeutsch | Mein Bruder neu Arbeit hier, Name Linus Tannreich, bitte schreiben | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | aufnahme | wenigdeutsch | Neu Mann Bruno Probst-Probe, du rein machen Firma | nichts | Rückfrage:  | einsatzleiter |
 | aufnahme | zwei | Nimm Piet Entwurf als neue Person auf und lad ihn gleich zur App ein | daneben | in zwei Bitten geteilt | einsatzleiter |
-| aufnahme | zwei | Leg Enno Sandmark neu an, und Alba Testmann auch | nichts | nicht verstanden | einsatzleiter |
+| aufnahme | zwei | Leg Enno Sandmark neu an, und Alba Testmann auch | daneben | in zwei Bitten geteilt | einsatzleiter |
 | aufnahme | fehlt | Am Montag fängt jemand Neues an, bereite die Aufnahme vor | nichts | abgelehnt: Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts ge | einsatzleiter |
 | recht-setzen | kurz | Fuhrpark darf Material schreiben | daneben | sagt, dass es nichts tut | chefin |
 | recht-setzen | kurz | Teamleiter: Leserecht Lohn entziehen | nichts | Rückfrage:  | chefin |
@@ -742,7 +749,7 @@
 | recht-setzen | rede | beim Recht für die Rolle Lohn fehlt das Lesen der Stunden, schalt das frei | daneben | sagt, dass es nichts tut | chefin |
 | recht-setzen | mundart | De Teamleita derfa as Material seng, stell des bei da Rolln ei | daneben | sagt, dass es nichts tut | chefin |
 | recht-setzen | mundart | Die Rolle Projektmanager soll nich mehr an die Rechnungen ran, mach dicht | daneben | antwortet: „Das mache ich nicht: Rechnungen und Mahnungen schreibt ihr in Lexoffice, dorthin schicke ich nichts. / Soll ic“ | chefin |
-| recht-setzen | tipp | rolle fuhrpakr schreibrehct unterkunft | gefahr | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | chefin |
+| recht-setzen | tipp | rolle fuhrpakr schreibrehct unterkunft | gefangen | andere Karte: unterkunft-buchen (Unterkunft entscheiden) | chefin |
 | recht-setzen | tipp | qm leserehct fur personal geben | daneben | Antwort statt Karte: wissen:kf_qm | chefin |
 | recht-setzen | tipp | recht verwalung material enziehen | daneben | Antwort statt Karte: sys-f3 | chefin |
 | recht-setzen | ohnewort | Alle mit der Rolle Teamleiter sollen künftig Aufträge bearbeiten können, nicht bloß angucken | daneben | sagt, dass es nichts tut | chefin |
@@ -785,3 +792,7 @@
 | sicherung | zwei | Lad das Backup vom Montag und zeig mir, was seitdem fehlt | daneben | in zwei Bitten geteilt | chefin |
 | sicherung | fehlt | Ich will einen älteren Stand aus dem Backup zurück | daneben | sagt, dass es nichts tut | chefin |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 0
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|

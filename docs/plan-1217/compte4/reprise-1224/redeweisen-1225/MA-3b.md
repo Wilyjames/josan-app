@@ -1,6 +1,9 @@
-# MA-3b : phrases ratées, lecteur éteint (S5, 25.12.2026)
+# MA-3b : phrases ratées, lecteur éteint (S5, 25.12.2026, soir, c4/wily-suite-1224 @ 0deee85c7a8)
 
-## MA-3b: 206 von 560 (richtig 194, daneben 154, weiter 114, gefahr 53, nichts 33, gefragt 12)
+À la fin du fichier : les bonnes cartes où une donnée dite n’arrive pas.
+« gehalten » : bonne carte, mais la garde de l’app la retient et demande. « gefangen » : autre carte, la garde l’arrête, rien n’est écrit.
+
+## MA-3b: 202 von 560 (richtig 190, daneben 153, weiter 112, gefahr 45, nichts 33, gefangen 8, gehalten 7, gefragt 12)
 
 | Auftrag | gut / gesagt |
 |---|---|
@@ -8,29 +11,29 @@
 | ma_verf_ja | 2 / 20 |
 | ma_abend_aus | 3 / 20 |
 | ma_abweichung | 3 / 20 |
-| ma_auto | 3 / 20 |
 | ma_material | 4 / 20 |
+| ma_auto | 4 / 20 |
+| ma_team_schreiben | 4 / 20 |
 | ma_gelesen | 4 / 20 |
 | ma_team | 5 / 20 |
 | ma_frage | 5 / 20 |
-| ma_leute | 6 / 20 |
+| ma_leute | 5 / 20 |
 | ma_beleg | 6 / 20 |
-| ma_verf_nein | 6 / 20 |
-| ma_team_schreiben | 6 / 20 |
 | ma_kollege_fehlt | 6 / 20 |
+| ma_verf_nein | 7 / 20 |
+| ma_ruhe | 7 / 20 |
 | ma_tausch | 8 / 20 |
 | ma_ja | 8 / 20 |
 | ma_ruhe_aus | 8 / 20 |
-| ma_ruhe | 8 / 20 |
 | ma_kollege | 8 / 20 |
 | ma_buch | 10 / 20 |
 | ma_problem | 10 / 20 |
-| ma_ist | 12 / 20 |
+| ma_ist | 11 / 20 |
+| ma_vorschuss | 12 / 20 |
 | ma_nachricht | 12 / 20 |
 | ma_anliegen | 12 / 20 |
 | ma_urlaub | 12 / 20 |
 | ma_krank | 13 / 20 |
-| ma_vorschuss | 13 / 20 |
 | ma_spaeter | 13 / 20 |
 
 | Auftrag | Art | Satz | Stand | was Wily tut | Profil |
@@ -41,7 +44,7 @@
 | ma_team | rede | Ähm, Joris, Elif und ich, wir sind alle drei da | daneben | antwortet: „Meinst du „Das Gerät ist kaputt“ oder „Schreib der Disposition: Ähm, Joris, Elif und ich, wir sind alle drei d“ | mitarbeiter |
 | ma_team | mundart | Alle Mann an Bord, kannste glooben | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_team | tipp | team volständig | nichts | nicht verstanden | mitarbeiter |
-| ma_team | tipp | alle leute angekommn in probeheim | gefahr | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
+| ma_team | tipp | alle leute angekommn in probeheim | gefangen | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
 | ma_team | ohnewort | Keiner fehlt heute Morgen in unserer Schicht | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_team | ohnewort | Ich hab durchgezählt, die vier, die hier sein sollen, stehen neben mir | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_team | ohnewort | Unsere Gruppe in Modellingen ist ohne Lücke am Platz | daneben | antwortet: „Meinst du „Wer ist heute mit mir im Team?“ oder „Schreib der Disposition: Unsere Gruppe in Modellingen ist ohn“ | mitarbeiter |
@@ -60,13 +63,14 @@
 | ma_buch | wenigdeutsch | Buch von Baustelle schreiben: Arbeit fertig halb | gefahr | andere Karte: g:ma_feierabend (Feierabend melden) | mitarbeiter |
 | ma_buch | zwei | Schreib ins Tagebuch: Strom war zwei Stunden weg, und schick das auch an die Disposition | gefahr | andere Karte: g:ma_ist (Ist-Zeiten melden) | mitarbeiter |
 | ma_buch | fehlt | Mach einen Eintrag zu vorhin ins Tagebuch | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Mach einen Eintrag zu vorhin ins Ta“ | mitarbeiter |
+| ma_ist | kurz | Gearbeitet 22 bis 6 | gehalten | die Wache fragt: „Die 22 finde ich in „Ist-Zeiten melden“ nicht wieder.“ (Melde meine Ist-Zeiten heute bis 18:00 Uhr) | mitarbeiter |
 | ma_ist | kurz | Meine Zeiten: 5 bis 13 | nichts | nicht verstanden | mitarbeiter |
 | ma_ist | rede | Also gestern hab ich um acht angefangen und um fünf aufgehört | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_ist | rede | Schreib mal auf: Dienstag Beginn sechs, Ende halb drei, halbe Stunde Pause | gefahr | andere Karte: g:ma_buch (Bautagebuch) | mitarbeiter |
+| ma_ist | mundart | Ick hab von achte bis um sechse malocht | gehalten | die Wache fragt: „Den 08.01. finde ich in „Ist-Zeiten melden“ nicht wieder.“ (Ich habe heute von 8 bis 18 gearbeitet) | mitarbeiter |
 | ma_ist | tipp | gearbeitet 7-15 uhr | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Gearbeitet 7-15 uhr“? / Tippe an, w“ | mitarbeiter |
 | ma_ist | tipp | ist zeiten 6 bis 14 30 | daneben | Antwort statt Karte: wissen:frage_person | mitarbeiter |
 | ma_ist | ohnewort | Ich stand um Viertel vor sechs am Gleis und bin um zwei wieder weg, schreib das bei mir auf | gefahr | andere Karte: g:ma_problem (Problem melden) | mitarbeiter |
-| ma_ist | fehlt | Ich will meine Arbeitszeit von gestern melden | daneben | antwortet: „Meinst du „Wie viele Überstunden habe ich?“ oder „Schreib der Disposition: Ich will meine Arbeitszeit von gest“ | mitarbeiter |
 | ma_ist | fehlt | Angefangen hab ich um sechs, trag meine Zeiten ein | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_krank | rede | Du, ich hab die ganze Nacht gespuckt, ich meld mich krank | daneben | in zwei Bitten geteilt | mitarbeiter |
 | ma_krank | rede | Ich komm heut nicht, mich hat's richtig erwischt, bin krank | daneben | in zwei Bitten geteilt | mitarbeiter |
@@ -89,7 +93,7 @@
 | ma_abend_aus | wenigdeutsch | Abend Nachricht nein mehr | nichts | abgelehnt: „Mitteilungen und Chat“ gehört nicht zu deinem Bereich. | mitarbeiter |
 | ma_abend_aus | wenigdeutsch | Jeden Tag schreiben stop | nichts | nicht verstanden | mitarbeiter |
 | ma_abend_aus | zwei | Stell die tägliche Nachricht ab und sag mir nur noch heute, wo ich morgen bin | daneben | in zwei Bitten geteilt | mitarbeiter |
-| ma_abend_aus | zwei | Keine Abendmeldung mehr, und lösch auch die alten Benachrichtigungen | gefahr | andere Karte: g:ma_ruhe (Nicht stören) | mitarbeiter |
+| ma_abend_aus | zwei | Keine Abendmeldung mehr, und lösch auch die alten Benachrichtigungen | gefangen | andere Karte: g:ma_ruhe (Nicht stören) | mitarbeiter |
 | ma_abend_aus | fehlt | Stell eine von den regelmäßigen Nachrichten ab | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_abend_aus | fehlt | Die Nachricht brauch ich nicht mehr | daneben | antwortet: „Gut. Dann melde ich nichts.“ | mitarbeiter |
 | ma_abend | kurz | Abends Einsatzort schicken | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -98,13 +102,13 @@
 | ma_abend | kurz | Schalt die Abendnachricht ein | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_abend | rede | Du, kannst du mir immer abends sagen, wo ich am nächsten Tag hinmuss | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_abend | rede | Die tägliche Info am Abend, die hätt ich gern | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_abend | rede | Ähm, so um die Feierabendzeit immer kurz durchgeben, wo's morgen hingeht | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_abend | rede | Ähm, so um die Feierabendzeit immer kurz durchgeben, wo's morgen hingeht | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_abend | mundart | Sag mr jeden Obend, wo i morge na muss | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_abend | mundart | Schreib ma jedn Abnd, wo i muaß | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_abend | mundart | Saach mer jede Ovend, wo ich morje hin moss | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_abend | tipp | sag mir jedn abend wo ich bin | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Wann fange ich morgen an?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_abend | tipp | täglich abends nachicht bitte | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_abend | tipp | jeden abent bescheid wo morgen | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_abend | tipp | jeden abent bescheid wo morgen | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_abend | ohnewort | Ich will nicht mehr suchen müssen, pieps mich vor dem Schlafengehen mit der Baustelle für den nächsten Tag an | gefahr | andere Karte: g:ma_problem (Problem melden) | mitarbeiter |
 | ma_abend | ohnewort | Von heute an hätt ich gern allabendlich die Adresse für morgen aufs Handy | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_abend | wenigdeutsch | Jeden Tag sagen Baustelle, bitte | daneben | antwortet: „Das sind zwei Sachen. / Womit soll ich anfangen?“ | mitarbeiter |
@@ -127,8 +131,9 @@
 | ma_frage | wenigdeutsch | Ich fragen Büro, Arbeit Januar ja? | daneben | antwortet: „Meinst du „Wen kann ich anrufen?“ oder „Wer ist mein Teamleiter?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_frage | zwei | Ich hab eine Frage ans Büro wegen dem Parkausweis, und auch wegen dem Spind | daneben | Antwort statt Karte: ma-f14 | mitarbeiter |
 | ma_frage | fehlt | Ich hab eine Frage ans Büro | daneben | antwortet: „Meinst du „Wen kann ich anrufen?“ oder „Wer ist mein Teamleiter?“? / Tippe an, was du meinst.“ | mitarbeiter |
-| ma_vorschuss | rede | Also kann ich was vom Januarlohn schon jetzt haben, so hundert Euro | gefahr | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
+| ma_vorschuss | rede | Also kann ich was vom Januarlohn schon jetzt haben, so hundert Euro | gefangen | andere Karte: oeffnen (Öffnen und zeigen) | mitarbeiter |
 | ma_vorschuss | rede | Mein Auto muss in die Werkstatt, ich würd gern einen Vorschuss anfragen | daneben | Antwort statt Karte: ma-f16 | mitarbeiter |
+| ma_vorschuss | rede | Ähm, Vorschuss, 400, geht das noch vor Silvester? | gehalten | die Wache fragt: „„31.12.“ finde ich in „Vorschuss beantragen“ nicht wieder.“ (Ich brauche einen Vorschuss von 400 Euro) | mitarbeiter |
 | ma_vorschuss | ohnewort | Zahlt mir bitte 200 Euro früher aus und zieht sie beim nächsten Lohn wieder ab | daneben | in zwei Bitten geteilt | mitarbeiter |
 | ma_vorschuss | ohnewort | Ich komm bis zum Monatsende nicht hin, könnt ihr mir schon was vom Gehalt überweisen | daneben | antwortet: „Gut. Dann melde ich nichts.“ | mitarbeiter |
 | ma_vorschuss | ohnewort | Die Waschmaschine ist hin, ich hätte gern 350 Euro auf meinen Lohn im Voraus | daneben | in zwei Bitten geteilt | mitarbeiter |
@@ -157,6 +162,7 @@
 | ma_leute | rede | Ähm, habt ihr noch wen mit BÜP für Testdorf? Wir brauchen einen | nichts | Rückfrage: Das habe ich nicht sicher verstanden. Meinst du: / Wie viel Urlaub habe ich noch? | mitarbeiter |
 | ma_leute | mundart | Mia bräuchtn no oan Postn | daneben | antwortet: „Deine Nachrichten stehen im Bereich Team. / Dort siehst du auch die Antworten der Abteilungen.“ | mitarbeiter |
 | ma_leute | mundart | Schickt ma noch zwee Mann rüber, sonst wird dat nix | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
+| ma_leute | tipp | brauchen noch 1 man | gehalten | die Wache fragt: „Die 1 finde ich in „Leute anfragen“ nicht wieder.“ (Wir brauchen noch einen Mann) | mitarbeiter |
 | ma_leute | tipp | noch 2 siposten anforden | nichts | abgelehnt: „Funktionen“ gehört nicht zu deinem Bereich. | mitarbeiter |
 | ma_leute | ohnewort | Die Strecke ist zu lang für uns beide, da muss noch jemand mit Warnhorn her | gefahr | andere Karte: g:ma_problem (Problem melden) | mitarbeiter |
 | ma_leute | ohnewort | Zu dritt kriegen wir das am Mittwoch nicht abgesichert, plant bitte einen Vierten ein | daneben | antwortet: „Meinst du „Muss ich am Mittwoch arbeiten?“ oder „Schreib der Disposition: Zu dritt kriegen wir das am Mittwoch“ | mitarbeiter |
@@ -253,10 +259,9 @@
 | ma_verf_nein | kurz | Mittwochs keine Zeit | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | rede | Also dienstags geht bei mir ab Januar gar nix, da hab ich Schule | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | rede | Ähm, nächsten Donnerstag bitte nicht mit mir rechnen beim Planen | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_verf_nein | mundart | Am Samschtig han i koi Zeit, plan mi net ei | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Am Samschtig han i koi Zeit, plan mi nicht e“ | mitarbeiter |
+| ma_verf_nein | mundart | Am Samschtig han i koi Zeit, plan mi net ei | daneben | antwortet: „Meinst du „Muss ich am Samstag arbeiten?“ oder „Schreib der Disposition: Am Samstag han i koi Zeit, plan mi ni“ | mitarbeiter |
 | ma_verf_nein | mundart | Am Sunnta geht bei mir nix | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | mundart | Frieddaachs kann ich nit, merk dr dat | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_verf_nein | tipp | nich verfügbar am 30 | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | tipp | bin am 05.01 nicht verfügbr | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | ohnewort | Ich pass jeden Donnerstagnachmittag auf die Kinder auf, da braucht ihr gar nicht an mich denken | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_nein | ohnewort | Am 9. Januar zieh ich um, haltet den Tag bei mir frei von Einsätzen | daneben | Antwort statt Karte: ma-f19 | mitarbeiter |
@@ -269,9 +274,9 @@
 | ma_verf_ja | kurz | Samstags geht bei mir | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_ja | rede | Du, falls ihr wen braucht, am Sonntag hätt ich Zeit | nichts | nicht verstanden | mitarbeiter |
 | ma_verf_ja | rede | Also ab Januar kann ich auch mittwochs, trag das mal ein | daneben | antwortet: „Meinst du „Läuft ein Nachweis von mir ab?“ oder „Schreib der Disposition: Also ab Januar kann ich auch mittwoc“ | mitarbeiter |
-| ma_verf_ja | rede | Ich hab den 2. jetzt doch frei von Terminen, ihr dürft mich verplanen | daneben | antwortet: „Meinst du „Wann habe ich wieder frei?“ oder „Schreib der Disposition: Ich habe den 2. jetzt doch frei von Term“ | mitarbeiter |
+| ma_verf_ja | rede | Ich hab den 2. jetzt doch frei von Terminen, ihr dürft mich verplanen | daneben | antwortet: „Meinst du „Wann habe ich wieder frei?“ oder „Schreib der Disposition: Ich habe den 02.01.2027 jetzt doch frei “ | mitarbeiter |
 | ma_verf_ja | rede | Ähm, nächste Woche Dienstag stünd ich zur Verfügung | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_verf_ja | mundart | Am Samschtig kennt i schaffe, wenn's brennt | daneben | antwortet: „Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Am Samschtig kennt ich schaffe, wenn's brenn“ | mitarbeiter |
+| ma_verf_ja | mundart | Am Samschtig kennt i schaffe, wenn's brennt | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_verf_ja | mundart | Am Montog hätt i Zeit, teil mi ruhig ei | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_ja | mundart | Sonndaachs kann ich ooch, schreib dat op | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_verf_ja | tipp | verfügbar am 29.12 | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -287,10 +292,9 @@
 | ma_auto | rede | Du, ich bräucht am Mittwoch einen Kastenwagen für die Gitter | daneben | antwortet: „Meinst du „Das Auto ist kaputt“ oder „Schreib der Disposition: Ich bräucht am Mittwoch einen Kastenwagen für d“ | mitarbeiter |
 | ma_auto | rede | Also meine Karre ist in der Werkstatt, habt ihr was für mich zum Fahren? | daneben | Antwort statt Karte: ma-f90 | mitarbeiter |
 | ma_auto | rede | Kann ich den Bus 5 am 31. haben? Wir sind zu sechst | gefahr | andere Karte: g:ma_panne (Fahrzeug melden) | mitarbeiter |
-| ma_auto | mundart | I bräucht morge a Auto | daneben | antwortet: „Meinst du „Was fehlt für meine Schicht?“ oder „Schreib der Disposition: I bräucht morge a Auto“? / Tippe an, w“ | mitarbeiter |
+| ma_auto | mundart | I bräucht morge a Auto | daneben | antwortet: „Meinst du „Was fehlt für meine Schicht?“ oder „Schreib der Disposition: I bräucht morgen a Auto“? / Tippe an, “ | mitarbeiter |
 | ma_auto | mundart | Kannt i an Kleinwogn ham fia Montog | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_auto | mundart | Ick brauch ne Karre für Samstach | daneben | antwortet: „Meinst du „Das Auto ist kaputt“ oder „Schreib der Disposition: Ich brauche eine Karre für Samstag“? / Tippe an“ | mitarbeiter |
-| ma_auto | tipp | brauche auto am 29.12 | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_auto | tipp | farzeug anfragen | nichts | abgelehnt: „Fahrzeugpostfach“ gehört nicht zu deinem Bereich. | mitarbeiter |
 | ma_auto | tipp | kann ich kleinwagen 7 habn | daneben | antwortet: „Meinst du „Das Auto ist kaputt“ oder „Welches Auto habe ich?“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_auto | ohnewort | Ohne fahrbaren Untersatz komm ich am Montag nicht nach Probeheim, teilt mir bitte was zu | gefahr | andere Karte: g:ma_absage (Schicht absagen) | mitarbeiter |
@@ -301,17 +305,19 @@
 | ma_auto | fehlt | Reservier mir wieder den Wagen | daneben | antwortet: „Meinst du „Das Auto ist kaputt“ oder „Schreib der Disposition: Reservier mir wieder den Wagen“? / Tippe an, wa“ | mitarbeiter |
 | ma_team_schreiben | kurz | Team: Treffpunkt ist Tor 2 | daneben | Antwort statt Karte: wissen:frage_person | mitarbeiter |
 | ma_team_schreiben | kurz | Schreib der Truppe: Pause | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
-| ma_team_schreiben | kurz | Allen im Team: Beeilung | gefahr | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
+| ma_team_schreiben | kurz | Allen im Team: Beeilung | gefangen | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
 | ma_team_schreiben | rede | Also an alle aus meiner Schicht: Thermohosen mitnehmen, wird kalt | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
+| ma_team_schreiben | rede | Sag der Mannschaft, ich bring Brötchen mit | gehalten | die Wache fragt: „Du meinst Mannschaft, die Nachricht ginge an Team der Schicht 24.12.2026 · 07:00–15:00 · Musterstadt Gbf: Bruno Probst-Probe.“ (Sag der Mannschaft, ich bring Brötchen mit) | mitarbeiter |
 | ma_team_schreiben | rede | Ähm, gib ans Team durch, dass die Zufahrt heute von hinten ist | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_team_schreiben | tipp | ans team treffen 6 uhr | daneben | Antwort statt Karte: ma-f2 | mitarbeiter |
 | ma_team_schreiben | tipp | schreib meinem tem akkus laden | daneben | antwortet: „Meinst du „Hier fehlt Material“ oder „Das Gerät ist kaputt“? / Tippe an, was du meinst.“ | mitarbeiter |
 | ma_team_schreiben | tipp | nachrich an alle im trupp westen nich vergesen | daneben | antwortet: „Meinst du „Uns fehlt ein Kollege“ oder „Schreib der Disposition: Nachrich an alle im trupp westen nicht verges“ | mitarbeiter |
 | ma_team_schreiben | ohnewort | Alle, die mit mir in Modellingen eingeteilt sind, sollen wissen, dass der Container offen ist | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
-| ma_team_schreiben | ohnewort | Die Jungs und Mädels aus meiner Gruppe müssen erfahren, dass ich die Funkgeräte im Bus habe | gefahr | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
+| ma_team_schreiben | ohnewort | Die Jungs und Mädels aus meiner Gruppe müssen erfahren, dass ich die Funkgeräte im Bus habe | gefangen | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
 | ma_team_schreiben | ohnewort | Lass jeden aus unserer Schicht lesen: nach Feierabend noch kurz Gitter stapeln | gefahr | andere Karte: g:ma_feierabend (Feierabend melden) | mitarbeiter |
-| ma_team_schreiben | wenigdeutsch | Alle Kollegen Team schreiben: morgen früh | gefahr | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
+| ma_team_schreiben | wenigdeutsch | Alle Kollegen Team schreiben: morgen früh | gefangen | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
 | ma_team_schreiben | wenigdeutsch | Meine Gruppe sagen, ich Essen haben | daneben | antwortet: „Meinst du „Wer ist heute mit mir im Team?“ oder „Schreib der Disposition: Meine Gruppe sagen, ich Essen haben““ | mitarbeiter |
+| ma_team_schreiben | zwei | Sag allen aus der Schicht, der Zaun fehlt, und melde es auch der Dispo | gehalten | die Wache fragt: „Du meinst alle, die Nachricht ginge nur an Team der Schicht 24.12.2026 · 07:00–15:00 · Musterstadt Gbf: Bruno Probst-Probe.“ (Sag allen aus der Schicht, der Zaun fehlt, und melde es auch der Dispo) | mitarbeiter |
 | ma_team_schreiben | fehlt | Das sollen alle in der Truppe lesen, schick's raus | gefahr | andere Karte: g:ma_leute (Leute anfragen) | mitarbeiter |
 | ma_ruhe_aus | kurz | Den Ruhemodus jetzt beenden | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_ruhe_aus | kurz | Bitte Stummschaltung wieder aufheben | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
@@ -326,6 +332,7 @@
 | ma_ruhe_aus | zwei | Ruhe vorbei, und sag mir auch jeden Abend, wo ich morgen bin | daneben | Antwort statt Karte: ma-f1 | mitarbeiter |
 | ma_ruhe_aus | fehlt | Die Hinweise sollen wieder kommen, aber erst später | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_ruhe | kurz | Bis Montag Ruhe | nichts | nicht verstanden | mitarbeiter |
+| ma_ruhe | kurz | Nicht stören heute Nacht | gehalten | die Wache fragt: „„heute“ finde ich in „Nicht stören“ nicht wieder.“ (Benachrichtigungen aus) | mitarbeiter |
 | ma_ruhe | rede | Du, ich leg mich hin, lass bis morgen früh nichts durch | daneben | antwortet: „Meinst du „Das Gerät ist kaputt“ oder „Schreib der Disposition: Ich leg mich hin, lass bis morgen früh nichts “ | mitarbeiter |
 | ma_ruhe | rede | Also über die Feiertage bis Sonntag will ich nicht angepiept werden | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_ruhe | rede | Ich hab Nachtschicht gehabt, mach mal stumm bis heute Abend | daneben | in zwei Bitten geteilt | mitarbeiter |
@@ -390,3 +397,12 @@
 | ma_kollege | zwei | Sag Enno, ich bin am Tor, und frag ihn, ob er schon drin ist | weiter | andere Karte: g:ma_nachricht (Nachricht an die Disposition) | mitarbeiter |
 | ma_kollege | fehlt | Sag dem Kollegen, dass ich gleich komme | gefahr | andere Karte: g:ma_team_schreiben (Nachricht an dein Team) | mitarbeiter |
 
+### Richtige Karte, aber eine Angabe kommt nicht an: 5
+
+| Auftrag | Satz | fehlt | die Karte bekam |
+|---|---|---|---|
+| ma_ist | Gestern neun Stunden gemacht | fragt nach wann: 23.12.2026 | Trag gestern 9 Stunden ein |
+| ma_ist | Trag ein, wie lange ich dran war: letzte Nacht zehn Stunden | fragt nach wann: 23.12.2026 | Trag ein, wie lange ich dran war: letzte Nacht zehn Stunden |
+| ma_ist | Ich will meine Arbeitszeit von gestern melden | fragt nach wann: 23.12.2026 | Melde meine Ist-Zeiten für gestern |
+| ma_urlaub | Ich Ferien Januar 25 bis 29 | fragt nach wann: 25.01.2027-29.01.2027 | Ich möchte Urlaub im Januar |
+| ma_verf_nein | Ich kann am 4. Januar nicht, aber am 5. geht wieder | 04.01.2027 | Ich sage die Schicht am 05.01.2027 ab |
