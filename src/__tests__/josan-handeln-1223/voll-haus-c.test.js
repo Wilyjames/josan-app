@@ -62,6 +62,7 @@ it("Treffpunkt für alle ab einem Tag, nur dort, wo der alte steht", async () =>
 });
 it("Auto tauschen und sperren, zurück", async () => {
   FAHRT(); const b = await gut("kombi 4 statt 6 für den max, der 6er springt nich an", FG, "fg_wagen"); expect(zeile(b, "Auto neu")).toContain("Kombi 4"); const l = await ja(b, FG); expect(l.ok, bericht(l)).toBe(true); expect((await g1()).fahrzeugId).toBe("f2"); expect((await zurueck(l)).ok).toBe(true); expect((await g1()).fahrzeugId).toBe("f1");
+  FAHRT(); const s = await karte(`Nimm am ${de(TAG)} den Kombi 4 statt Bus 6`, FG); expect(s.blockiert, grund(s)).toBe(false); expect(zeile(s, "Auto neu")).toContain("Kombi 4"); expect(zeile(s, "Auto bisher")).toContain("Bus 6");
   const v = await gut("bus 6 is voll, kein mehr reinsetzen", FG, "fg_voll"); const l2 = await ja(v, FG); expect(l2.ok, bericht(l2)).toBe(true); expect((await g1()).plaetze).toBe(1); expect((await zurueck(l2)).ok).toBe(true); expect((await g1()).plaetze).toBe(4);
 });
 it("Mitfahrgelegenheit suchen und gleich eintragen", async () => {

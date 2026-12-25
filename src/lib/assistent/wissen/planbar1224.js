@@ -31,7 +31,7 @@ export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
 /** `drole` null : die App des Mitarbeiters (MA-3, 25.12.). Die freien Sätze sind die des Büros ; bei ihm wurde « Der Sakra ist nicht da » eine Frage und seine Karte verschwand. */
 /** A5 25.12 : « Sag Alba: morgen ist frei » ist eine Nachricht. Was nach dem Doppelpunkt steht, ist ihr Text, keine Frage an Wily. */
-export const NACHRICHT = /^\s*(?:bitte\s+)?(?:sag|sage|schreib|schreibe|schick|schicke|informiere?|benachrichtige?|teile?|richte?)\s+(?!(?:mir|mich|uns)(?![\p{L}]))[^:?]{2,80}:\s*\S/iu;
+export const NACHRICHT = /^\s*(?:bitte\s+)?(?:sag|sage|schreib|schreibe|schick|schicke|informiere?|benachrichtige?|teile?|richte?|frage?)\s+(?!(?:mir|mich|uns)(?![\p{L}]))[^:?]{2,80}:\s*\S/iu;
 export const nurFrage = (text, drole) => planbarFrageAn() && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && !NACHRICHT.test(String(text)) && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();

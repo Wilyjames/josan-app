@@ -590,6 +590,7 @@
 {"schluessel":"bestellungwer","satz":null,"kopf":"Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.","statt":"Letzte Buchungen im Lager sage ich dir."},
 {"schluessel":"ausbezahlteueber","satz":null,"kopf":"Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.","statt":"Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."},
 {"schluessel":"naehe","satz":"Wer wohnt in der Nähe von Max Muster?","kopf":"Wer in der Nähe einer Person wohnt, sage ich nicht.","statt":"Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."},
+{"schluessel":"berichtqm","satz":null,"kopf":"Einen fertigen Prüfbericht je Monat führt die App nicht.","statt":"Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"},
 {"schluessel":"unterkunftfoto","satz":null,"kopf":"Ein Foto legt Wily nicht in der Unterkunft ab.","statt":"Fotos hängen dort an einem gemeldeten Problem: die Person fügt es in ihrer App bei der Meldung an, du siehst es in der Unterkunft unter „Probleme“."},
 {"schluessel":"baufotos","satz":null,"kopf":"Fotos einer Baustelle zeige ich hier nicht.","statt":"Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."},
 {"schluessel":"wartezeitunterschrift","satz":null,"kopf":"Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.","statt":"Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."},
