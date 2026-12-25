@@ -5,7 +5,7 @@
 // ============================================================
 import { ids } from "./vertrag.js"; import { lohnDing, sagt } from "./u-lohn.js";
 
-export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", BEZAHLT: "lohnBezahltBestaetigen" });
+export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", PNR: "lohnPnrEintragen", AUFFAELLIG: "lohnAuffaelligAnsehen", PNR_WAHL: "lohnOhnePnrWahl", BEZAHLT: "lohnBezahltBestaetigen" });
 const T = LOHN_SCHRITT_TUER, bei = (schritt, re = null) => (d) => { const x = lohnDing(d); return x.art === "schritt" && x.schluessel === schritt && (!re || sagt(d, re)); };
 const LOHN = { ursache: "lohn", recht: ["lohn"], haupt: false, einzeln: true }, args = (mehr = {}) => (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), ...mehr, ...(typeof eingabe === "string" ? { grund: eingabe } : eingabe) });
 
@@ -13,6 +13,8 @@ export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz", porte: T.SATZ, passt: bei("pruefung", /Stundensatz/u), kurz: "Stundensatz",
     knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
+  { ...LOHN, id: "lohn-auffaellig", porte: T.AUFFAELLIG, passt: bei("pruefung", /Auffälligkeit/u), kurz: "Ansehen",
+    knopf: () => "Schwere Auffälligkeiten ansehen", wirkung: () => "Nennt jede mit ihrem Grund und führt zu der Stelle, an der du sie klärst.", args: args() },
   { ...LOHN, id: "lohn-abzug-ja", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Bestätigen", bestaetigen: "Alle offenen Abzüge für diesen Lohn-Monat bestätigen? Sie gehen vom Lohn ab.",
     knopf: () => "Offene Abzüge bestätigen", wirkung: () => "Kraftstoff, Schäden und Material, die noch niemand entschieden hat, gehen vom Lohn der Person ab.", args: args({ wahl: "ja" }) },
   { ...LOHN, id: "lohn-abzug-nein", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Ablehnen", eingabe: { art: "text", wort: "Grund" },
@@ -27,6 +29,9 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Lohn-Monat abschließen", wirkung: () => "Schließt den Monat, wenn nichts mehr offen ist. Sonst steht hier, was noch fehlt.", args: args() },
   { ...LOHN, id: "lohn-datev", porte: T.DATEV, passt: bei("datev"), kurz: "Erstellen",
     knopf: () => "DATEV-Datei erstellen", wirkung: () => "Die Datei mit allen freigegebenen Löhnen kommt auf dieses Gerät. Sie geht an niemanden.", args: args() },
+  { ...LOHN, id: "lohn-pnr", porte: T.PNR, passt: bei("datev"), kurz: "Nummer",
+    knopf: () => "Personalnummer eintragen", wirkung: () => "Ohne DATEV-Personalnummer gibt es keine Datei. Jede Nummer gehört genau einer Person.",
+    eingabe: [{ id: "person", art: "wahl", wort: "Person ohne gültige Nummer", quelle: T.PNR_WAHL }, { id: "nummer", art: "zahl", wort: "DATEV-Personalnummer" }], args: args() },
   { ...LOHN, id: "lohn-bezahlt", recht: null, darf: (wer) => !!wer && wer.drole === "master", porte: T.BEZAHLT, passt: bei("auszahlung"), kurz: "Bezahlt", bestaetigen: "Sind diese Löhne wirklich überwiesen? Dann steht heute als Tag der Auszahlung da.",
     knopf: () => "Löhne als bezahlt eintragen", wirkung: () => "Die App überweist kein Geld. Sie hält fest, dass bezahlt ist, wann und von wem.", args: args() },
 ].map(Object.freeze));
