@@ -43,6 +43,11 @@ describe("Personalakte", () => {
     const helfer = { ...frei, voraussetzungFuerFunktionen: ["200"] };
     expect(typSicht(S({ dokumentTypen: [frei], maDokumente: [], einsaetze: ohneFn, maFunktionen: {} }), { typId: "T1", nachher: helfer, heute, funktion: "200" }).zahl).toBe("1 Person");
   });
+  it("déjà bloqué pour une autre raison : dit, et jamais « die Planung bleibt »", () => {
+    const zwei = { id: "T2", name: "Anderer", pflicht: true }, alt = { ...dok, id: "D2", typId: "T2", ablaufAm: "2026-12-01" };
+    const s = typSicht(S({ dokumentTypen: [{ ...typ, pflicht: false }, zwei], maDokumente: [alt] }), { typId: "T1", nachher: typ, heute });
+    expect(s.zahl).toBe("1 Person"); expect(s.was).toContain("schon aus einem anderen Grund gesperrt"); expect(s.was).not.toContain("Planung bleibt"); keineStriche(s);
+  });
   it("une fonction s'en va : « behalten » jusqu'après la dernière Schicht", () => {
     const s = funktionSicht(S(), { maId: "M1", vorher: ["BE"], nachher: [], heute });
     expect(s.behalten).toHaveLength(1); expect(s.loesung.satz).toContain("23.12"); expect(funktionSicht(S(), { maId: "M1", vorher: ["BE"], nachher: ["BE"], heute })).toBe(null); keineStriche(s);
