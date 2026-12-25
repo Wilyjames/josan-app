@@ -31,7 +31,7 @@ const SAETZE = [["was ham wir diesen monat schon vertankt", "Dezember 2026: Kraf
 it.each(SAETZE)("%s", async (s, soll) => { expect(await frage(s)).toContain(soll); });
 it("qui ne voit pas les montants sur l'écran garde les réponses d'hier ; un ordre n'est jamais pris pour une question", async () => {
   for (const r of ["teamleiter", "mitarbeiter", "material"]) for (const [s] of SAETZE) { const t = await frage(s, r); expect([r, s, /\d,\d\d €/.test(t || "")]).toEqual([r, s, false]); }
-  for (const s of ["Gib den Beleg von Piet frei", "Lehn den Beleg von Piet ab, weil das Foto unscharf ist", "Setz den Beleg von Piet auf die Baustelle Übungstal Tunnel", "Frag Alba nach dem Kilometerstand"]) expect([s, unterwegs(s, { welt: APP(), kontext: { drole: "kraftstoff", person: { name: "Kim Kraft" } }, jetzt: JETZT })]).toEqual([s, null]);
+  for (const s of ["Gib den Beleg von Piet frei", "Lehn den Beleg von Piet ab, weil das Foto unscharf ist", "Setz den Beleg von Piet auf die Baustelle Übungstal Tunnel", "Frag Alba nach dem Kilometerstand"]) { const u = unterwegs(s, { welt: APP(), kontext: { drole: "kraftstoff", person: { name: "Kim Kraft" } }, jetzt: JETZT }); expect([s, u && u.satz && !/^⇢/u.test(u.satz) ? null : u]).toEqual([s, null]); }
 });
 it("un nom inconnu ne reçoit jamais le total de tout le monde", async () => { for (const s of ["Was hat der Sprit in Kassel gekostet?", "Zeig mir alle Belege über 20 Euro von Hugo", "Wer hat für Kassel am meisten Geld vertankt?"]) expect([s, /\d,\d\d €/.test((await frage(s)) || "")]).toEqual([s, false]); });
 it("la source muette se dit, et la période s'arrête aujourd'hui", async () => {

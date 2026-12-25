@@ -130,7 +130,7 @@ export const GESTEN_MEHR = Object.freeze([
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, passt: (s) => !/€|\beuro\b|kosten/iu.test(s), lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:(?:erfass|meld|trag|leg)\S*\b.*\babweichung|nimm\s.*\babweichung.*\sauf(?!\p{L}))/iu, passt: (s) => !/ma(?:ß|ss)nahme/iu.test(s.split(":")[0]), lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\b(?:tank)?anfrage/iu, passt: (s, welt, k) => /tankanfrage/iu.test(s) || (!!k && k.drole === "kraftstoff" && /\bentscheidung\b/iu.test(s)), lesen: mitQuelle("r_kraftstoff", tankLesen) },
-  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
+  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?(?:bearbeite|schließ)(?!\p{L}).*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
 export const LESEN_MEHR = Object.freeze({
   fuhrpark: async () => { const { fuhrparkRepository } = await import("../fuhrpark/repository.js"); return fuhrparkRepository.uebersicht(); },

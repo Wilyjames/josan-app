@@ -61,7 +61,7 @@ export const QUELLEN = {
     const d = await materialRepository.uebersicht();
     return d && Array.isArray(d.inventar) ? { inventar: d.inventar, bewegungen: d.bewegungen || [],
       rueckgaben: d.rueckgaben || [], nichtErhalten: d.nichtErhalten || [],
-      miete: (Array.isArray(d.miete) ? d.miete : []).map((m) => ({ id: m.id, bezeichnung: m.bezeichnung, archiv: m.archiv || null })) } : null;   // A4 24.12 : le nom seul, pour reconnaître « Verlängere die Miete vom Bagger » ; les montants se lisent au moment du geste
+      miete: (Array.isArray(d.miete) ? d.miete : []).map((m) => ({ id: m.id, bezeichnung: m.bezeichnung, archiv: m.archiv || null, rueckgabeGeplant: m.rueckgabeGeplant || null })) } : null;   // A4 24.12 : le nom seul, pour reconnaître « Verlängere die Miete vom Bagger » ; les montants se lisent au moment du geste
   }),
   r_verwaltung: sicher(["dokumente", "stamm"], async () => {
     const { verwaltungRepository } = await import("../../verwaltung/repository.js");
