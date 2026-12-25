@@ -6,7 +6,7 @@
 export const DATEI_BLEIBT = [
   /^src\/AuthGate\.jsx$/, /^src\/styles(\.js$|\/)/, /(^|\/)stil[^/]*\.js$/, /[Ss]til\.js$/, /[Tt]elefon\.js$/,
   /^src\/lib\/dispo\/wocheErsetzenPlan\.js$/, /^src\/lib\/export\//, /^src\/lib\/smart\/quellenWorte\.js$/, /^src\/modules\/dokumentation\/logic\.js$/,
-  /BaustelleEigentum\.jsx$/, /^src\/modules\/einsatzsteuerung\/zusatz\.js$/, /TeamPushHinweis\.jsx$/, /MaPlan\.jsx$/, /teamPush\.js$/,
+  /BaustelleEigentum\.jsx$/, /^src\/modules\/einsatzsteuerung\/zusatz\.js$/, /TeamPushHinweis\.jsx$/, /dispoteam\/komm\/KommTeam\.jsx$/, /MaPlan\.jsx$/, /teamPush\.js$/,
   /^src\/modules\/notifications\/ereignisse\.js$/, /kommRubriken\.js$/, /StatistikBereich\.jsx$/, /josanFormular\.js$/,
 ];
 /** L'entreprise ou l'app, reconnue à ses mots voisins. `#` = la place de « Josan ». */
