@@ -46,6 +46,7 @@ const JOSAN = (() => {
   let SUCHT = null;
   function ziel(z) {
     clearInterval(SUCHT); zuF();
+    if (z.dossier && typeof DOSSIER !== 'undefined') return DOSSIER.auf(z.dossier, z.spaet);   /* ein Dossier aus Smart oder von Wily (dossier.js) */
     if (z.fall) return act('fallId:' + z.fall);
     /* « Simulation » auf der Startseite von Wily (24.12.2026): derselbe Weg wie der Finger auf « Simulation » */
     if (z.modus === 'simulation') { S.haus = ''; return S.modus === 2 ? malen({ alles: true, oben: true }) : modus(2); }

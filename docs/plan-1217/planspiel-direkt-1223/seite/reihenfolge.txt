@@ -83,6 +83,7 @@ menues.js
 bald.js
 teile/c5-tour.js
 loesen.js
+dossier.js
 drei-plaene.js
 teile/c7-zahlen.js
 teile/c8-lesung.js
@@ -141,6 +142,7 @@ bisherige.js
 kurz.js
 ruhe-telefon.js
 blatt.js
+dossier-telefon.js
 drehen.js
 rundgang.js
 wahlknopf.js

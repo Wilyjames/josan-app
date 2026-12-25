@@ -24,7 +24,8 @@ const STAU = (() => {
     nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.', 'wartet'],   // Chef, 23.12., 14:00: Ein alter oder fehlender Nachweis hält allein niemanden auf. Steht deswegen eine Schicht ohne Person da, zählt die Schicht für sich.
     fahrzeug: ['Versicherung, TÜV oder Werkstatt', 'fehlt bei einem Fahrzeug Versicherung, TÜV oder ein Eintrag', 'Das neue Datum eintragen oder ein anderes Fahrzeug nehmen.'],
     uebernahme: ['Übernahme nicht unterschrieben', 'ist die Übernahme eines Fahrzeugs nicht unterschrieben', 'Das Übernahme-Protokoll aufnehmen.'],
-    ablauf: ['Aufgabe oder Ablauf ist offen', 'ist eine Aufgabe oder ein Ablauf offen', 'Den Schritt erledigen und in der App abschließen.'],
+    ablauf: ['Ablauf steht bei einem Schritt', 'steht ein Ablauf bei einem Schritt', 'Den Schritt erledigen, dann geht der Ablauf weiter.'],   // auch gelb: der Schritt ist dran, die Frist läuft noch (JUMEAU-2, 25.12.)
+    todo: ['Aufgabe ist offen', 'ist eine Aufgabe offen', 'Erledigen, weitergeben oder die Frist ändern.'],
     antwort: ['Antwort fehlt, der Beginn war schon', 'fehlt die Antwort, und der Beginn war schon', 'Jetzt entscheiden: annehmen oder ablehnen.'],
     ja: ['Wartet auf ein Ja', 'fehlt ein Ja', 'Ansehen und entscheiden: Ja oder Nein.'],
     zusage: ['Zusage fehlt', 'fehlt eine Zusage', 'Bei der Person nachfragen.'],
@@ -70,7 +71,9 @@ const STAU = (() => {
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
     ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
-    ['ablauf', o => /^Aufgabe:/.test(o.n || '')],   // eine Aufgabe ist eine Aufgabe, was auch in ihrem Titel steht: vorher hieß jede „Leistungsnachweis fehlt“ (A1, 25.12.)
+    ['todo', o => /^Aufgabe: /.test(o.n || '')],   // eine Aufgabe ist auch ein Blatt ; vorher standen alle unter „Leistungsnachweis fehlt“ (JUMEAU-2, 25.12.)
+    ['doppelt', (o, t) => /doppelt eingeplant/.test(t)],
+    ['absage', o => /^Bestätigung von /.test(o.n || '') && /Ersatz fehlt/.test(o.g || '')], ['zusage', o => /^Bestätigung von /.test(o.n || '')],
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
     ['abweichung', (o, t) => /^Abweichung( –|$)/.test(o.n || '') || /(^|¦ )Nichtkonformität/.test(t)],
     ['defizit', (o, t) => /Defizit (vermutet|bestätigt)/.test(t)],   // vor „rechnung“: Das Minus hat eigene Wege (FONCTIONS-1, 25.12.)
@@ -84,6 +87,7 @@ const STAU = (() => {
     ['niemand', o => /^(signal|uhr)$/.test(o.a) && !o.v],
     ['ablauf', (o, t) => o.a === 'uhr' && (o.z === 'x' || /Frist abgelaufen/.test(t))],
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
+    ['ablauf', o => o.a === 'uhr'],   // vor den Wörtern: „Verlust feststellen“ ist ein Schritt, kein defektes Material
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
@@ -102,14 +106,14 @@ const STAU = (() => {
     ['sakra', (o, t) => /Sakra eingeteilt|Sakra: nicht/.test(t)],
     ['plan', (o, t) => /Planentwurf|noch nicht gesendet/.test(t)],
     ['durch', (o, t) => /Durchgeführt festgestellt|Durchführung nicht|Stand offen/.test(t)],
-    ['uhrzeit', (o, t) => /^Uhrzeit|das Ende fehlt/.test(t)],
+    ['uhrzeit', (o, t) => /^Uhrzeit|(^|: )Uhrzeit: fehlt|das Ende fehlt/.test(t)],
     ['zusage', (o, t) => /Zusage|Bestätigt: |nicht bestätigt|neu zu bestätigen|¦ (\S+ · )?noch offen/.test(t)],
     ['beleg', (o, t) => /[Bb]eleg/.test(t)],
     ['rechnung', (o, t) => /Rechnung/.test(t)],
     ['projekt', (o, t) => /Projekt|LV-Position|Auftrag/.test(t)],
     ['adresse', (o, t) => /[Aa]dresse|PLZ\/Ort/.test(t)],
     ['konto', (o, t) => /Kont(o|en)/.test(t)],
-    ['bestand', (o, t) => /Unter dem Mindestbestand|^Nur \d+ Stück frei im Lager|^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
+    ['bestand', (o, t) => /^Bestand niedrig/.test(o.n || '') || /Unter dem Mindestbestand|^Nur \d+ Stück frei im Lager|^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
     ['defekt', (o, t) => /defekt|noch nicht entschieden|Verlust/.test(t)],
     ['rueckgabe', (o, t) => /draußen|Die Rückgabe ist|Rückgabetag|Menge ist nicht mehr bei/.test(t)],
     ['material', (o, t) => /^Es fehl(en|t) \S|fehlt das Material|Material ist nicht bereitgestellt/.test(o.g || '')],
@@ -172,7 +176,7 @@ const STAU = (() => {
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
   /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
-  const NACHU = { lohn: 'Schritt|Schritte', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', zahlung: 'Rechnung|Rechnungen', rechnung: 'Abrechnung|Abrechnungen' },
+  const NACHU = { lohn: 'Schritt|Schritte', todo: 'Aufgabe|Aufgaben', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', zahlung: 'Rechnung|Rechnungen', rechnung: 'Abrechnung|Abrechnungen' },
     NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
   const dingW = d => { const o = OBJ[d], q = von(d); return (/^Aufgabe:/.test(o.n || '') && 'Aufgabe|Aufgaben') || (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
   /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */

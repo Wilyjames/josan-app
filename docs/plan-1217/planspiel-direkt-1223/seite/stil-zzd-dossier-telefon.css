@@ -1,0 +1,31 @@
+/* Das Dossier am Telefon (JUMEAU-3, 25.12.2026). Gegenstück: dossier-telefon.js ; ohne zwilling:dossier_1225 gibt es #dosTel nicht.
+   Eine Zeile oben im Blatt: Ort, darunter Tag und Ansicht, rechts Wily. Sie nimmt den Platz der Suche, die in Wily steht. */
+#dosTel[hidden],.dosf{display:none}
+@media(max-width:760px){
+/* Ist das Blatt groß, liegt „Änderungen ansehen“ nicht mehr auf der Karte, sondern auf dem Namen des Ortes */
+#rahmen[data-blatt=gross] #zband.direkt .dwas{display:none!important}
+#dosTel:not([hidden]){display:flex;position:sticky;top:20px;z-index:8;align-items:center;gap:var(--a2);padding:0 var(--rand,16px) var(--a2);background:var(--p1);box-shadow:0 1px var(--haar)}
+html:not(.ruhe) #dosTel:not([hidden]){top:24px}
+html.ruhe #rahmen.dostel #ruheSuche{display:none}
+#dosTel .dtO{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:var(--a1);padding:0;border:0;background:none;color:var(--txt);text-align:left;justify-content:flex-start}
+#dosTel .dtO>.ico{width:20px;height:20px;flex:none;color:var(--txt2)}
+#dosTel .dtO>span{min-width:0;display:block}
+:is(#dosTel .dtO,.dosf) b{display:block;font-size:16px;line-height:21px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#dosTel .dtO,.dosf) small{display:flex;flex-wrap:wrap;gap:0 var(--a2);font-size:13px;line-height:18px;font-weight:450;color:var(--txt2)}
+:is(#dosTel .dtO,.dosf) small i{font-style:normal;font-weight:600}
+#dosTel .dtW{flex:none;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;border:0;border-radius:var(--r2);background:var(--p2);color:var(--txt);font-size:15px;font-weight:600}
+#dosTel .dtW .ico{width:18px;height:18px;color:var(--mint)}
+/* In jedem Fenster darüber: dieselben Wörter, kleiner, unter dem Titel */
+#fenster#fenster.dtF{min-height:min(var(--dtH,0px),calc(100dvh - 60px))}
+#fenster .fkopf{flex-wrap:wrap}
+#fenster .fkopf>h2{flex:1}
+#fenster .dosf{display:flex;flex:1 0 100%;order:9;align-items:baseline;gap:0 var(--a2);flex-wrap:wrap;min-width:0;padding-right:10px}
+#fenster .dosf b{font-size:14px;line-height:20px;max-width:100%}
+#fenster .dtWily .josan-feld{margin:var(--a4) 0 var(--a2)}
+#fenster .dtWily #josanSagt:empty{display:none}
+#fenster .dtWily .paar{margin-top:var(--a4)}
+/* „Der Zwilling fragt dich“ gilt für alle Fälle: im Dossier nach dem Fall, damit sein voller Knopf ohne Rollen zu sehen ist */
+#rahmen.dostel #tafelR>.t-antw{order:6}
+/* Die Zeile oben sagt Ort, Tag und Ansicht schon */
+#rahmen.dostel #dossier>.do-kopf{display:none}
+}

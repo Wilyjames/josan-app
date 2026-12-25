@@ -1,0 +1,28 @@
+/* Das Dossier in der Tafel (LOTS-VILLE, 25.12.2026). Knöpfe zum Lösen: stil-zz9-zz-loesen.css. Unter 760 px: dossier-telefon (JUMEAU-3). */
+#dossier{display:grid;gap:var(--a5,20px);padding:var(--a4,16px) var(--rand,24px) var(--a5,20px)}
+#seite #dossier :is(h2,h3,p){margin:0}#dossier :is(ul,ol){margin:0}#dossier :is(ul,ol){padding:0;list-style:none}
+#dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
+.do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
+.do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}
+.do-probe{display:flex;align-items:center;gap:var(--a2,8px);padding:10px 12px;border-radius:var(--r1,8px);background:#b79cff1f;color:var(--txt,#eef4f9);font-size:14px;line-height:20px}
+.do-frise{display:grid;grid-template-columns:repeat(3,1fr);font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}
+.do-frise li{position:relative;padding-top:16px}.do-frise li::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#ffffff24;transition:background .18s}
+.do-frise i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#33485a;transition:background .18s}
+.do-frise .war::before{background:var(--mint,#61ebc5)}.do-frise :is(.war,.ist) i{background:var(--mint,#61ebc5)}.do-frise .ist{color:var(--txt,#eef4f9);font-weight:600}.do-frise li:last-child::before{right:auto;width:10px}
+.do-posten ul{margin-top:var(--a1,4px)!important}.do-posten li{display:flex;align-items:center;gap:var(--a3,12px);min-height:52px;border-bottom:1px solid #ffffff14}.do-posten li:last-child{border:0}
+.do-ding{display:block;flex:1;min-width:0;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}.do-ding strong{display:block;font-size:15px;line-height:20px;font-weight:600;overflow-wrap:anywhere}.do-ding small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}
+button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
+.do-wahl{flex:none;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:none;box-shadow:inset 0 0 0 1.5px #ffffff5c;color:transparent;cursor:pointer;position:relative}.do-wahl::after{content:"";position:absolute;inset:-10px}
+.do-wahl[aria-checked=true]{background:var(--mint,#61ebc5);box-shadow:none;color:#06251c}.do-wahl:disabled{visibility:hidden}.do-wahl .ico{width:16px;height:16px}
+:is(.do-wahl,.do-ding,.do-wily button,.do-band button):focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
+.do-mach{display:grid;gap:var(--a1,4px)}.do-mach .pkt{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--t);color:var(--t)}.do-mach .neben{margin-top:var(--a2,8px);justify-self:start}
+.do-loes,.do-grp{display:grid;gap:var(--a3,12px)}#seite .do-loes .loes{margin:0}
+#seite .do-loes .loes:not(.fertig) .loes-ja{flex:1 1 100%}#seite .do-loes .loes:not(.fertig) .loes-weg{flex:1 1 auto}
+.do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
+.do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
+.do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
+.do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
+.do-band{order:-1;display:flex;align-items:center;gap:var(--a2,8px);margin:var(--a3,12px) var(--rand,24px) 0;padding:8px 8px 8px 14px;border-radius:var(--r2,12px);background:#61ebc517}.do-band p{flex:1;min-width:0;margin:0;font-size:14px;line-height:20px}.do-band small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.do-band button:not(.rund){flex:none;min-height:40px;padding:0 12px;border:0;border-radius:var(--r1,8px);background:none;box-shadow:inset 0 0 0 1px #ffffff24;color:var(--txt,#eef4f9);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media(max-width:740px){.do-band button:not(.rund){min-height:44px}.do-wahl{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.do-frise :is(li::before,i){transition:none}}
