@@ -1,6 +1,6 @@
 /* Das Dossier in der Tafel (LOTS-VILLE, 25.12.2026). Knöpfe zum Lösen: stil-zz9-zz-loesen.css. Unter 760 px: dossier-telefon (JUMEAU-3). */
 #dossier{display:grid;gap:var(--a5,20px);padding:var(--a4,16px) var(--rand,24px) var(--a5,20px)}
-#dossier :is(h2,h3,p,ul,ol){margin:0}#dossier :is(ul,ol){padding:0;list-style:none}
+#seite #dossier :is(h2,h3,p){margin:0}#dossier :is(ul,ol){margin:0}#dossier :is(ul,ol){padding:0;list-style:none}
 #dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
 .do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
 .do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}

@@ -60,3 +60,8 @@
 .loes .loes-mehr:is(:hover,:focus-visible){color:var(--txt,#eef4f9)}.loes .loes-mehr:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:var(--r1,8px)}
 .loes .loes-mehr .ico{width:16px;height:16px;rotate:90deg;transition:rotate .18s}.loes .loes-mehr[aria-expanded=true] .ico{rotate:-90deg}
 @media(max-width:740px){.loes .loes-mehr{min-height:44px}}@media(prefers-reduced-motion:reduce){.loes .loes-mehr .ico{transition:none}}
+/* Der Beweis unter dem Ergebnis: relu, warten, offen, nicht gelesen */
+.loes.fertig .loes-bw{margin-top:6px}.loes-bw b{display:block;font-size:12.5px;line-height:18px;color:var(--txt,#eef4f9)}.loes-bw[data-stand=geprueft] b{color:var(--mint,#61ebc5)}.loes-bw:is([data-stand=offen],[data-stand=ungelesen]) b{color:var(--gelb,#ffce73)}.loes-bw span{display:block}
+/* CSS-BUERO, 25.12.2026: auf der Karte kein Strich vor dem Satz, kein zweiter Ruf nach dem Druck ; am Fall ruft die Folge nicht mehr dreizeilig in Farbe, der Punkt trägt sie */
+#seite .dk .dkwas{padding-left:0;border-left:0}#seite .dk .loes:has(.fertig)~.dkeins{display:none}
+#seite .t-kopf .folgeS{display:flex;gap:var(--a2,8px);font-size:14px;line-height:21px;font-weight:400;color:var(--txt,#eef4f9)}#seite .t-kopf .folgeS::before{content:"";flex:none;width:8px;height:8px;margin-top:6.5px;border-radius:50%;background:var(--t)}

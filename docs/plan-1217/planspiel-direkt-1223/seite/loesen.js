@@ -47,11 +47,14 @@ const LOESEN = (() => {
   /* Höchstens drei Knöpfe auf einmal: der volle und seine Nachbarn. Sind es mehr, bleibt einer daneben, der Rest liegt unter „Weitere Möglichkeiten“ (CSS-BUERO, 25.12.2026) */
   const knopfT = (z, q) => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`;
   const knoepfeT = z => { const l = z.knoepfe, vorn = l.length > 3 ? 2 : 3, r = l.slice(vorn); return l.slice(0, vorn).map(q => knopfT(z, q)).join('') + (r.length ? `<button class="loes-mehr" data-do="loesungMehr:${z.k}" aria-expanded="${!!z.mehr}">Weitere Möglichkeiten (${r.length})${ico('next')}</button>${z.mehr ? r.map(q => knopfT(z, q)).join('') : ''}` : ''); };
+  /* Der Beweis: Die App liest nach dem Druck selbst nach (ZWILLING-SMART-3, vertrag.js: loesung-beweis). Eine misslungene Lesung ist nie ein Erfolg ; ohne Nachricht steht hier nichts */
+  const beweisT = f => { const b = f.beweis; if (!b || !b.satz) return ''; const w = b.schritte.map(q => q && q.wort).filter(Boolean); return `<small class="loes-bw" data-stand="${rein(b.stand)}"><b>${rein(b.satz)}</b>${w.length ? `<span>${w.slice(0, 6).map(rein).join(' · ')}</span>` : ''}${b.stand === 'ungelesen' ? `<button class="loes-mehr" data-do="loesungNach:${f.nr}">Neu lesen</button>` : ''}</small>`; };
   function innen(z) {
     if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
     if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin.replace('</div>', (z.knoepfe ? knoepfeT({ ...z, knoepfe: z.knoepfe.map(q => ({ ...q, haupt: false })) }) : '') + '</div>')}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
-    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
+    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}${beweisT(f)}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
+    if (getan && f.beweis && f.beweis.stand === 'offen') return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');   /* nachgelesen und noch offen: die Knöpfe kommen zurück */
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
     if (!z.knoepfe) return ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
@@ -79,6 +82,7 @@ const LOESEN = (() => {
   ACT.loesung = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), b = z && L(z.knoepfe).find(q => q.id === t[2]); if (b) drueck(z, b, nurDie(z, b.dinge), b.id); };
   ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
   ACT.loesungMehr = (n, v, w, s) => { const z = Z.get(s.slice(12)); if (!z) return; z.mehr = !z.mehr; malen(z); const b = zeigt(z), k = b && b.querySelector('.loes-mehr'); if (k) k.focus(); };
+  ACT.loesungNach = (n, v, w, s) => { const nr = s.slice(12), z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z) return; z.fertig = { ...z.fertig, beweis: { ...z.fertig.beweis, stand: 'liest', satz: 'Wird nachgelesen …' } }; malen(z); parent.postMessage({ kanal: KANAL, v: 1, art: 'loesung-nachlesen', nr: 'n' + (++NR), von: nr }, location.origin); };
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
     const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = zeigt(q.z), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
@@ -87,7 +91,9 @@ const LOESEN = (() => {
   ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
   ACT.loesungZurueck = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z || z.laeuft) return; z.laeuft = 'zurueck'; malen(z); senden('loesung-zurueck', { von: nr }, { z, art: 'zurueck' }); };
   window.addEventListener('message', e => {
-    const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art) || !RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
+    const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art)) return;
+    if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von); if (z && !z.fertig.zurueckgenommen) { z.fertig = { ...z.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } }; malen(z); } return; }
+    if (!RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
     if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; if (!SCHRITT || SCHRITT.z !== z) malen(z); return; }   /* kommt zweimal, wenn die App erst rechnet: Was gerade getippt wird, bleibt */
     if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
     if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
