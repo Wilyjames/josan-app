@@ -6,10 +6,11 @@ LEBENTEIL(L => {
   /* Ein Bogen: kleine Flächen, je Haltung eine (eine große würde bei jeder neuen Zeichnung ganz kopiert) ; ist er voll, wird die am längsten nicht gebrauchte neu belegt. m0 = Punkte je Meter, für die gezeichnet ist */
   const bogen = (br, ho, fx, fy, N) => { let m0 = 0, w, h; const M = new Map(); return {
     fuer(m) { const s = Math.pow(1.25, Math.ceil(Math.log(m) / Math.log(1.25) - .02)); if (Math.abs(s - m0) > 1e-6) { m0 = s; w = Math.ceil(br * s) + 2; h = Math.ceil(ho * s) + 2; M.clear(); } },
-    lege(ziel, k, x, y, m, malen) { let e = M.get(k); if (e) { M.delete(k); M.set(k, e); } else { if (M.size >= N) { const alt = M.entries().next().value; M.delete(alt[0]); } e = L.blatt(w, h); const g = e.getContext('2d'); g.translate(1 + fx * br * m0, 1 + fy * ho * m0); malen(g, m0); M.set(k, e); }
+    lege(ziel, k, x, y, m, malen) { let e = M.get(k); if (e) { M.delete(k); M.set(k, e); } else if (L.wach && !L.wach()) { ziel.save(); ziel.translate(x, y); ziel.scale(m / m0, m / m0); malen(ziel, m0); ziel.restore(); return; } else { if (M.size >= N) { const alt = M.entries().next().value; M.delete(alt[0]); } e = L.blatt(w, h); const g = e.getContext('2d'); g.translate(1 + fx * br * m0, 1 + fy * ho * m0); malen(g, m0); M.set(k, e); }
       const f = m / m0; ziel.drawImage(e, x - (1 + fx * br * m0) * f, y - (1 + fy * ho * m0) * f, w * f, h * f); } }; };
   const MENSCHEN = bogen(1.9, 2.15, .5, .82, 1400), WAGEN = bogen(7.4, 6.2, .5, .62, 260);
   const grob = (licht, keim) => { const n = klemm(Math.floor(licht.nacht * 24 + zufall(keim, 9)) / 24), w = Math.round(licht.warm * 4) / 4, a = n > .95 ? 0 : Math.round(Math.atan2(licht.sy, licht.sx) / PI2 * 16) / 16 * PI2; return { nacht: n, warm: n > .95 ? 0 : w, sx: Math.cos(a) * 1.2, sy: Math.sin(a) * 1.2, ss: 0, k: n + '|' + (n > .95 ? 0 : w) + '|' + a.toFixed(2) }; };
+  /* L.wach (nur im eigenen Rechner): Ein eben gezeichnetes Blatt zu lesen, wartet im Browser auf die Seite. Rechnet sie gerade, wird darum ohne Blatt gezeichnet: gleiches Bild, ohne Warten */
   /* Reicht das Bild von weitem? q = Punkte je Meter auf dem Schirm (Gerätepunkte ÷ dichte) */
   L.fernGut = (z, q) => (z.art === 'mensch' || z.art === 'helm') ? q < 20 && (z.haltung === 'geht' || z.haltung === 'steht') && (!z.vorher || z.vorher === z.haltung || z.misch >= 1) : (z.art === 'wagen' || z.art === 'bus') && q < 12;
   /* k = Maß der Karte auf der Fläche (mit Gerätedichte) */
