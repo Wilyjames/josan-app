@@ -145,3 +145,30 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | Wily : « heute Nacht allein » (2) | aucune réponse | corrigé : 69 étapes, 41 personnes, l'heure, « Stoppen » par sorte et pour tout ; joué : 3 ordres arrêtés, relus dans la base du banc. `wily-3-nacht.png` |
 | Steuerung « Heute passiert (30) » (3) | le serveur rend 30 lignes | corrigé : 39 partout, la liste entière. `wily-2-ansehen.png` |
 | Wily, questions d'argent du train 41 | deux questions sous wi-f18, « Welche Zahl meinst du? » | corrigé : wi-f34 ; les 37 essais rouges sont verts |
+
+## Nuit du 25.12. : chaque problème a un bouton, et le bouton marche
+
+| Point | Vu à l'écran | Fait | sha | État |
+|---|---|---|---|---|
+| Carte d'une chose (88 sur 88) et carte d'un cas (21 sur 21) | aucun bouton qui agit, seulement « ouvrir l'écran » | les mêmes boutons que dans la fenêtre de la cause, juste sous la phrase ; un seul bouton plein. Images `karten-loesen-vorher-nachher.png`, `karten-loesen-signale-nachher.png` | page d9fc6eb757c | **fermé** au banc, à mettre en ligne |
+| Champ rempli sur la carte alors que la même zone est dans une fenêtre fermée | la page lisait les champs de la fenêtre cachée | elle lit ceux qu'on voit | page f8debe4193e | **fermé** |
+| « Uhrzeit wie bei der letzten Schicht » sans Schicht d'avant | le bouton répondait non | il n'apparaît que là où il y a une heure à reprendre | app 44ec12a313d | **fermé** |
+| « Ersatz suchen » avec une liste vide | « nichts zur Auswahl » | le bouton disparaît, le chemin suivant prend sa place | app 44ec12a313d | **fermé** |
+| « 23 Personen zur App einladen » sans e-mail dans les Akten | 23 fois non | compte seulement les personnes qui ont une adresse | app 44ec12a313d | **fermé** |
+| « Ist geprüft » sur un Nachweis déjà contrôlé ; « Ausgeben, was da ist » avec un dépôt vide | le bouton répondait non | il n'apparaît plus | app 44ec12a313d, f718b29d54a | **fermé** |
+| « Den Fuhrpark bekommt eine Aufgabe », « Die Meldung … verlassen deine Liste » | deux fautes d'allemand | corrigées | app 44ec12a313d | **fermé** |
+| Pilot et Krise en rouge dans les essais | l'écran n'a rien perdu, l'essai attendait 400 ms fixes | l'essai attend la zone | c75d840168a | **fermé** |
+| Les 15 profils recomptés (app 0e6cb811317, page ee962523bc4) | 0 fenêtre sans bouton sur 5475, 0 cas sur 102 ; 278 cartes sur 1231 | les cartes sont corrigées dans la page d9fc6eb757c, à recompter | — | **ouvert** (recompte des cartes) |
+| Unterkunft, Aufenthalt, Fahrt, Adresse | seulement « Aufgabe an … » | sept vrais boutons, chacun relu dans la base ; `wohnen-fahrt-vorher-nachher.png`, `fahrer-waehlen-nachher.png` | app ea1dc0e6014 | **fermé** |
+| « Bestätigen » sur la Meldung d'un autre profil | « Diese Meldung gehört jemand anderem » | le bouton n'apparaît que sur ses propres Meldungen | app 33b2d399adb | **fermé** |
+| « Antrag genehmigen » sur un Tausch sans l'accord du collègue | toujours non | il n'est plus dans la liste ; « ablehnen » reste | app 33b2d399adb | **fermé** |
+| Fenêtre « Zeit » : « Ob sie eine Unterkunft brauchen, ist nicht eingetragen » | une question déjà tranchée y restait | même lecture que la maison Unterkunft | app ea1dc0e6014 | **fermé** |
+| Appuis chez les 14 autres profils | six profils finis, les autres en cours | — | — | **ouvert** |
+| Les Aufgaben sous « Leistungsnachweis fehlt » | 15 lignes, seulement « Aufgabe an das LN-Management » | leur propre cause, quatre vrais boutons, joués et repris | app abe41340885, page 401c4141348 | **fermé** |
+| Fahrgemeinschaft : Zusage d'un passager, voiture sans TÜV, proposition dépassée, problème signalé, voiture manquante | seulement « Aufgabe an … » | cinq vrais boutons, joués dans la base. Sans retour : une voiture sans TÜV ne revient pas, et un Vorschlag tant que sa corbeille est éteinte | app abe41340885 | **fermé** |
+| « Plan senden » | « Dein Profil darf das nicht schreiben », alors que si | la réponse déjà lue n'est plus effacée par une autre lecture ; joué : « Plan an 1 Person gesendet » | app abe41340885 | **fermé** |
+| « Ist ausgezogen », « Startadresse eintragen », « Fahrt eintragen » | jamais joués au banc | les trois joués, écrits et repris | app abe41340885 | **fermé** |
+| « Uhrzeit: fehlt » sur une Baustelle | classé « Zusage fehlt » ; à sa vraie cause, écrit et repris depuis la Baustelle | — | app 8fde5db1de0, page bf4e8d51588 | **fermé** |
+| « Anderes Auto nehmen » après un échange de voiture repris | la voiture libre ne se proposait plus | le jour où elle est rendue ne compte plus comme occupé (même règle que « Fährt heute ») ; l'enchaînement échange puis reprise n'est pas rejoué | app 8fde5db1de0 | **corrigé, à rejouer** |
+| Une Aufgabe seule | sa carte dit « 5 Aufgaben sind überfällig · Dran: Fuhrpark » : c'est la phrase du groupe | — | — | **ouvert** |
+| V3 : après « alle erinnern », seulement « 6-mal: … » | on ne savait ni combien, ni qui, ni quoi faire | « Noch 6 offen », la raison, les noms, un bouton pour tous les autres | page bf4e8d51588 | **fermé** |

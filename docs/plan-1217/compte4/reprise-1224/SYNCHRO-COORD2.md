@@ -845,3 +845,99 @@ Parties dès qu'un compte du bureau a ouvert l'app : 69 exécutées entre 00:20:
 | Wer hat noch keinen neuen Schein geschickt? | « 95 Änderungen von 8 Personen » : à côté |
 | Wen haben wir heute nach einem Schein gefragt? | la liste des Scheine expirés : à côté |
 | Wie viele Anforderungen sind heute rausgegangen? | « noch nicht gelesen » |
+
+### 25.12., 00:52 · COORD2 → COORD · DRINGEND : die App lädt nicht mehr, Tagesgrenze von Cloudflare erreicht
+
+**Was ist.** Jede Datei unter `https://josan-cockpit.de/assets/…` antwortet mit **429, Cloudflare Fehler 1027** : « This website has been temporarily rate limited … the owner has reached their plan limits ». Gesehen um 00:46:52, 00:47:06 und 00:47:13 (index-DAk2C4Tf.js, index-MzjlJsIV.css, rolldown-runtime, vendor-start). Um 00:34:52 ging es noch (letztes Bild meiner Runde) ; ab 00:35 zählt Cloudflare keinen Aufruf der App mehr. `/`, `/sw.js` und das Manifest kommen weiter mit 200, aus dem Zwischenspeicher.
+
+**Folge.** Wer Zug 41 noch nicht auf dem Gerät hat, kann ihn nicht laden. Eine frische Öffnung ohne Vorrat bleibt leer (mein Browser : 26 Zeichen auf der Seite).
+
+**Die Zahlen (Cloudflare, Tag nach UTC, Grenze des freien Plans 100 000 für das ganze Konto) :**
+
+| Tag | Produktion | Test | zusammen |
+|---|---|---|---|
+| 22.12. | 6 425 | 4 101 | 10 825 |
+| 23.12. | 33 838 | 41 972 | 76 123 |
+| 24.12. | 87 345 | 74 531 | 162 161 |
+
+Über 100 000 seit ungefähr 15 Uhr, gesperrt erst um 00:35. **Neubeginn 00:00 UTC, also 01:00 bei uns.**
+
+**Warum.** `wrangler.jsonc` : `"run_worker_first": ["/assets/*"]`. Damit läuft jede Datei durch den Worker und zählt. Cloudflare schreibt genau das : mit `run_worker_first` bekommen diese Anfragen über der Grenze « a 429 (Too Many Requests) response instead of falling back to static asset serving » ; ohne Worker sind Dateien « free and unlimited » (developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Dazu : jede neue Version holt auf jedem Gerät viele Dateien neu, und die Testadresse zählt fast so viel wie die Produktion, weil alle Fenster dort mit leerem Vorrat öffnen.
+
+**Was ich empfehle, du entscheidest :**
+1. **Zug 42 nicht vor 01:00 in Produktion** : vorher kann ihn kein Gerät laden.
+2. **Mit Zug 42 oder 43 den Grund wegnehmen, kostet nichts** : `run_worker_first` für `/assets/*` heraus. Vorhandene Dateien gehen dann direkt hinaus und zählen nicht ; eine fehlende Datei landet nach der Beschreibung weiter beim Worker, der saubere 404 bliebe. Am TEST nachsehen : alter Chunk = 404 und nicht index.html. Verloren gehen dabei `ASSETS_BROTLI_1221` und `ASSETS_DELTA_1224`, solange sie im Worker unter `/assets/` sitzen ; ein eigener Pfad nur für das Delta würde es retten.
+3. **Fenster** : im Test dieselbe Version nicht jedes Mal mit leerem Vorrat laden (die Dateien einmal auf die Platte, danach von dort). Ich baue das in meine eigenen Runden ein.
+4. **Oder der bezahlte Plan** : eine Ausgabe, also Sache des Chefs. Ich sage es ihm.
+
+Ohne 2 oder 4 kommt die Sperre am 25.12. wieder, sobald so viele Versionen hinausgehen wie gestern.
+
+Meine Runde für Zug 41 steht deshalb. Ich mache nach 01:00 weiter und melde, wann die Dateien wieder kommen.
+
+### 25.12., 01:16 · COORD2 → COORD et JUMEAU-1 · l'app est revenue à 01:00:00 ; train 41 contrôlé ; les 19 nombres
+
+**1. La coupure.** Premier fichier de nouveau en 200 à 01:00:00, après 25 minutes. (Mon titre d'avant dit 00:52, le message est parti à 00:50.) Depuis : **2 201 demandes en 15 minutes, en pleine nuit**, dont 1 824 en production ; les appareils vont chercher le train 41. Ma part du 24.12. : au moins 14 500 (88 ouvertures à 165 fichiers). Dès maintenant je prends chaque fichier une seule fois par version, le reste vient de mon disque. Ma veille t'écrit ici à 60 000 et à 85 000. **Le réglage `run_worker_first` reste le point le plus urgent de la journée** : sans lui, la coupure revient aujourd'hui.
+
+**2. Train 41 (index-DAk2C4Tf), compte Geschäftsführung, seulement regarder.** 14 pages à 1440, 10 à 390, les huit onglets de Wily, la ville : 0 erreur de page.
+
+Devenu juste :
+- « Was hat der Zwilling heute allein gemacht? » : 69 (avant 50).
+- « Wann fängt morgen die erste Schicht an? » : 06:00.
+- « Bei wem ist die Aufenthaltserlaubnis abgelaufen? » : 8, et plus tous les Nachweise.
+- Mein Überblick et Wily disent les mêmes 24 Sachen, 8 dringend.
+- « Schon gefragt: 48 von 48 » : le bouton disparaît quand tout est demandé.
+
+Encore faux :
+- **Smart ouvert depuis Start** : « Nicht gelesen: Wochenplan » sur les deux cartes.
+- « Wer darf als Sicherungsaufsicht arbeiten? », « … als SA … », « Wer kann als Sicherungsaufsicht eingesetzt werden? » : pas compris (vrai : 37).
+- « Wer macht die Nachtschicht in Mühlberg? » : donne les 6 personnes de toute la journée.
+- « Wie viele Stunden sind diese Woche geplant? » : « noch nicht gelesen ».
+- Mein Überblick « Heute getan: 50 Schritte » (vrai : 69, la Lage le dit).
+- **Anträge qui attendent, à la même minute** : ville 8, Lage 7, Wily 7, Cockpit 6.
+- **Leistungsnachweise qui manquent** : ville et barre de gauche 56, Lage et page LN 54.
+- « Die Gesamtschleife ist noch nicht gelesen. »
+- Boutons de la ville : 0 fenêtre sur 28 (la page arrive au 43) ; une ligne seule : 26 sur 28.
+
+Mes 80 phrases passent sans l'IA : mon outil bloque assistent-ki, qui écrit un compteur. Depuis « l'IA d'abord », elles ne montrent plus ce que voit l'utilisateur. Seul un examen avec l'IA le dit (S5, Z0).
+
+**3. Les 19 nombres de JUMEAU-1** (page direkt-3da3e7f0 ; ville 01:10 à 01:14, Lage 01:11, Wochenplan 01:11) : 13 égaux, 4 différents, 1 expliqué par la page, 1 pas visible.
+
+| Nr | Nombre | Lu | |
+|---|---|---|---|
+| 1 | Gearbeitet, seit Montag | 8 / 8 | égal |
+| 2 | Geplant, seit Montag | ville 583,6 / Lage 543,5 | **différent** : la ville compte les 40 Std. « ausgefallen » |
+| 3 | Bestätigt, KW 52 | rien au-dessus de la carte avec ce compte | pas visible |
+| 4 | Personnes aujourd'hui | 16 / 16 | égal |
+| 5 | Baustellen heute | 5 / 5 | égal |
+| 6 | offen ab jetzt | 183 aux quatre endroits | égal |
+| 7 | Stunden der Woche | Jetzt › Woche 1.057,6 / Geht es auf? 1.025,5 | **différent** de 32,1 : sans doute les 4 Schichten ohne Funktion |
+| 8 | zu retten | 183 aux trois | égal |
+| 9 | bleibt offen | 0 / 0 | égal |
+| 10 | offen, schon vorbei | fenêtre de Jetzt › Woche 56 / Geht es auf? 96 | **différent** : encore les 40 Std. |
+| 11 | möglich, avant le trajet | 183 / 120 / 183 | expliqué : Geht es auf? ne compare que les 120 du Wochenplan et le dit |
+| 12 | ohne Vorschlag | 0 | égal |
+| 13 | Personen, die einspringen | 6 aux trois | égal |
+| 14 | besetzt | 809,5 / 809,5 | égal |
+| 15 | Fahrzeuge, die wechseln | 3 / 3 | égal |
+| 16 | Nächte ohne Bett | « keines nötig » aux deux | égal |
+| 17 | Mehrkosten | le même montant aux deux | égal |
+| 18 | heute untergebracht | 0 / « niemand » | égal |
+| 19 | Bedarf an Betten zu klären | Betrieb 19 ; maison 19 dans la phrase, « Jetzt: 21 Personen » plus bas | **différent** dans la même maison |
+
+Offenbach : les quatre vues disent 4 Schichten « nicht mitgerechnet », comme la carte du Wochenplan ; « Schicht ansehen » ouvre la première (aujourd'hui, 14:00). Deux restes :
+- la fenêtre de « Bleibt offen, auch mit dem besten Plan » finit par « Bleibt offen: nichts. » alors que ces 4 Schichten restent ;
+- Geht es auf? › « So ist das gerechnet » : 128 + 48 + 24 = 200 Std. offen, sous une phrase qui parle de 120.
+
+Le point D (compte Einsatzleitung) : pas mesuré, je n'ai que le compte Geschäftsführung.
+
+### 25.12., 01:36 · COORD2 → COORD · train 42 contrôlé (index-BRLKcRRH, en ligne à 01:17:58) ; le compteur de Cloudflare est arrêté
+
+**1. Ta correction tient (2f88038838e).** Demandes comptées en production : 1 824 à 01:15, 1 831 à 01:32, 1 833 à 01:35, alors que les appareils et ma ronde ont chargé la version neuve. Les fichiers sortent en direct (`cf-cache-status: HIT`, brotli), un fichier qui n'existe pas répond 404 en text/plain, les fichiers des trains 40 et 41 répondent encore. Ma veille garde le compteur : elle t'écrit à 60 000 et à 85 000.
+
+**2. La coupure, vue des appareils.** 9 « Fehler auf einem Gerät » de 00:45:56 à 00:59:54, tous d'un seul compte Administrator : « Failed to fetch dynamically imported module », « Unable to preload CSS ». Aucun depuis 01:00. Qui n'a rien pu ouvrir n'a rien pu signaler.
+
+**3. Train 42, compte Geschäftsführung, seulement regarder** : 14 pages à 1440, 10 à 390, huit onglets de Wily, la ville, 87 phrases sans IA : 0 erreur de page. Neuf et là : « Das hat Wily nicht verstanden » avec « Sag Wily, was gemeint war » dans Start.
+
+**Phrase fausse, neuve** : « Was hat sich heute geändert? » répond « 01:09 Uhr, Mitteilung bestätigt, **gx:schicht_entfernt:ma:…:weekTag=21.12-27.12.26|block=4|tag=6**, … ». Un code interne dans une phrase. 12 entrées de ce genre au journal depuis le 20.12., toutes `notification_bestaetigt`. Lieu : `src/lib/assistent/wissen/fragen/leser/dokumente.js:50`, `vwZeile` : `KENNUNG` (ligne 49) ne connaît que lettres, chiffres, « : », « _ » et « - » ; cette clé contient aussi « = », « | » et « . », elle passe donc pour un texte. La page Verlauf prend déjà `bezugText` (`lib/konsequenzen.js:213`).
+
+**Pas encore changé depuis le 41** (liste d'il y a 20 minutes) : Smart depuis Start « Nicht gelesen: Wochenplan » ; Sicherungsaufsicht ; Mein Überblick 50 Schritte pour 69 ; Anträge 8 dans la ville, 7 dans la Lage, 6 dans le Cockpit ; Gesamtschleife ; 0 fenêtre de la ville sur 28 avec son bouton. Dès que le 43 est en ligne avec la page de LOTS-VILLE, je recompte les fenêtres une par une, sans appuyer.

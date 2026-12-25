@@ -51,3 +51,15 @@ L'exemple qu'il montre : la fenêtre « Tankbeleg fehlt: 19 » (Dran: 6 Personen
 | CSS-BUERO, MA-TELEFON | l'écran : 1440 et 390, clair et sombre |
 
 Base : `c4/zug40-stand-2306`. Un sha par domaine dès qu'il marche. Preuve : l'appui dans l'app montée et la base du banc relue.
+
+## Appuyé / pas encore (JUMEAU-1, 25.12.2026, app montée, profil Administrator, base du banc relue)
+
+**Écrit, et revient avec « Rückgängig »** : beleg-erinnern, -nachricht, -verloren ; zahlung-nachfassen, -bezahlt ; zuordnung-annehmen, -ort, -alle ; rechnung-loesen ; ln-erinnern, ln-plan ; durch-ja, -nein ; zusage-bestaetigen, -ersatz ; person- et anders-beste-loesung ; anders-erinnern, -aufgabe-dran ; fahrzeug-tuev, -werkstatt ; uebernahme-erinnern, -weg ; nachweis-anfordern, -datum, -stueck-datum ; termin-tuev-aufgabe, -tuev, -schein-fragen, -schein, -anfordern, -datum ; ja-nachfragen, -ersatz, -ablehnen, -genehmigen, -wahl-ablehnen, -tankgeld-fragen, -tankgeld-ablehnen ; antwort-tankgeld-fragen, -betrag ; abwesend-wahl-genehmigen, -wahl-ablehnen ; bestand-bestellen, -lieferung, -gezaehlt, -mindest ; material-bestellen ; rueckgabe-buchen, -verloren ; spaet (3), offen (3) ; kenntnis-aufgabe ; lohn-satz, -freigeben ; aufgabe-* (adresse, bett, bau, recht, lager).
+
+**Écrit, sans retour** : bericht-erinnern, projekt-nachtrag, zusage-erinnern (le bouton dit 2, une seule est écrite), pruefen-rueckgabe-ablehnen. **Retour refusé** : fahrzeug-tauschen (l'ancien véhicule n'a plus de TÜV).
+
+**Répond avec une raison, n'écrit rien** : rechnung-nummer, projekt-ergaenzen, fahrzeug-bereit, nachweis- et termin-geprueft, ja-wahl-genehmigen, material-umbuchen, material-rest, rueckgabe-erinnern, konto-einladen, konto-einladen-mail (le banc n'a pas cette fonction), antwort-tankgeld-freigeben. **beleg-selbst** : la carte s'ouvre devant la ville, pas remplie.
+
+**Pas encore appuyé** : uhrzeit, sakra, plan, absage, ablauf (sauf la tâche), alt, nachricht, defizit ; recht, konto-akte, konto-doppelt, niemand ; lohn-schritt, -ist, -klaerung, stunden ; defekt, lager-ausgeben ; fahrzeug-reparatur-geben, ja-tankgeld-freigeben ; Z3 (pas arrivé). Les autres profils : JUMEAU-2.
+
+**Rejoué sur le train 43 (01:48)** : zusage-erinnern dit 4, en écrit 4, et revient ; projekt-nachtrag et pruefen-rueckgabe-ablehnen reviennent. Reste sans retour : bericht-erinnern (le message est parti ; le bouton le dit avant l'appui).

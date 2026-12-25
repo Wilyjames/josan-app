@@ -195,3 +195,6 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 177 | Lien « Nachweise » de Heute : l'ancre ma-nachweise n'existe plus | fait : « Meine Nachweise » du Profil |
 | 178 | Plan, Tank, Material, Profil : la chose qui attend a déjà son bouton (bestätigen, Beleg senden, Ins Lager zurückbringen, Datei) ; Stunden : la tuile « Ist-Zeit fehlt » ouvre le jour | rien à faire |
 | 179 | « Aufgabe erledigt », « Aushang gelesen » en un appui depuis Heute | ouvert : aujourd'hui le bouton mène au texte à lire |
+180. 25.12. Boutons de « Heute » : « Alle bestätigen » en un appel par semaine (12 Schichten : 3 s, « 7 von 12 » pendant l'attente) ; « Krankenschein » ouvre le choix de la photo dans l'appui. Les quatre boutons non essayés sont joués et relus au banc. 3000c4aa7cf7bcff3c0342d43b1403489d1f5700
+181. 25.12. Mots clairs de l'app (ma:klare_worte_1225, AUS) : 17 textes, fiche docs/schalter/ma-klare-worte-1225.md ; 360 et 390, aucun bouton coupé.
+182. 25.12. Ville au pouce, page ffdc4ef0dd6 dans l'app : 52 endroits, 417 boutons, 0 sous 44 px, 0 caché, 0 hors écran, à 360 et 390. Rappel puis Rückgängig joués. Feuille c4/stadt-telefon-loesen-1225 @ 2f75686bc4a.
