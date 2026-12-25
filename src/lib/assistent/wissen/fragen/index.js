@@ -157,7 +157,7 @@ const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
 /** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
-export const MIT_PERSON = new Set("lohn-f4 lohn-f23 lohn-f24 lohn-f25 lohn-f26 lohn-f27 pers-f30 pers-f31 pers-f32 pers-f33 pers-f34 pers-f35 pers-f36 pers-f37 plan-f40 plan-f43 sys-f20 dok-f20 koo-f20 nb-f3 nb-f5 pers-f2 sm-f10 frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 pers-f23 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6 unt-f19 fg-f10".split(" "));
+export const MIT_PERSON = new Set("plan-f23 lohn-f4 lohn-f23 lohn-f24 lohn-f25 lohn-f26 lohn-f27 pers-f30 pers-f31 pers-f32 pers-f33 pers-f34 pers-f35 pers-f36 pers-f37 plan-f40 plan-f43 sys-f20 dok-f20 koo-f20 nb-f3 nb-f5 pers-f2 sm-f10 frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 pers-f23 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6 unt-f19 fg-f10".split(" "));
 /** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
 function zurPerson(a, wer, nachPerson) {
   const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");
@@ -165,6 +165,20 @@ function zurPerson(a, wer, nachPerson) {
   return { ...a, kopf: nachPerson ? `${wer}: ${kopf}` : `Nur für ${wer} kann ich das nicht sagen. Für alle: ${kopf}` };
 }
 
+/** « Max Muster und Beispiel Ben » : wer mit « und » oder Komma direkt neben der gelesenen Person steht. Vorher zählte nur der eine, ohne ein Wort. */
+function undDazu(f) {
+  const s = ` ${flach(f.roh || f.text).replace(/[^\p{L}\d,]+/gu, " ").replace(/,/g, " , ").replace(/\s+/g, " ")} `, t = (n) => flach(n).split(/[^\p{L}\d]+/u).filter(Boolean), alle = liste(f.personen), wie = (n) => { const k = t(n), eigen = k.filter((w) => w.length >= 3 && !alle.some((m) => m !== n && t(m).includes(w))); return [k.join(" "), ...eigen]; };
+  const l = [f.person]; for (const n of alle) if (n !== f.person && l.length < 5 && l.some((m) => wie(m).some((a) => wie(n).some((b) => s.includes(` ${a} und ${b} `) || s.includes(` ${b} und ${a} `) || s.includes(` ${a} , ${b} `) || s.includes(` ${b} , ${a} `))))) l.push(n); return l;
+}
+/** Mehrere Personen, jede selbst genannt : jede bekommt ihre Antwort, statt « Wen meinst du? ». Ein Name, den zwei tragen, bleibt eine Rückfrage. */
+function fuerJeden(f, kontext, welt, jetzt) {
+  const l = f.offen && f.offen.feld === "person" ? f.offen.namen : f.person && !f.offen ? undDazu(f) : []; if (l.length < 2 || l.length > 4) return null; const wort = (n) => flach(n).split(/[\s-]+/).filter((w) => w.length >= 3), da = new Set(flach(f.roh || f.text).split(/[^\p{L}\d]+/u).flatMap((w) => [w, w.replace(/s$/, "")]));
+  if (!l.every((n) => wort(n).some((w) => da.has(w) && !l.some((m) => m !== n && wort(m).includes(w))))) return null;
+  const alle = l.map((n) => frageAntworten({ ...f, offen: null, person: n, allein: true }, kontext, welt, jetzt)), erst = alle[0]; if (alle.some((r) => !r || r.refus || !r.antwort)) return alle.find((r) => r && r.refus) || null; const laedt = alle.flatMap((r) => r.laedt || []);
+  if (laedt.length) return { ...alle.find((r) => (r.laedt || []).length), laedt: laedt.filter((x, i) => laedt.findIndex((y) => y.schluessel === x.schluessel) === i) }; if (alle.some((r) => r.antwort.rueckfrage || r.antwort.gemessen === false)) return null;
+  const zeilen = alle.flatMap((r, i) => [...(i ? [{ text: r.antwort.kopf, ...(r.antwort.ziel ? { ziel: r.antwort.ziel } : {}) }] : []), ...(r.antwort.zeilen || []).slice(0, 4)]), gleich = alle.every((r) => r.antwort.kopf === erst.antwort.kopf); if (gleich) return null;
+  const { jetzt: _j, nachfrage: _n, ...rest } = erst.antwort; return { ...erst, antwort: { ...rest, zeilen } };
+}
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
@@ -174,6 +188,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
     verstanden: f.person ? f.verstanden.map((v) => (v.feld === "person" && txt(v.text).toLowerCase() === txt(f.person).toLowerCase() ? { ...v, anzeige: f.person } : v)) : f.verstanden, frageStand: standVon(f) };   // Z0 24.12 : der Name, wie er in der App steht
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf || L.ansichtFrei || L.auchFrei ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
+  if ((f.offen || (f.person && f.personen && !f.allein)) && !(L.zuZweit && L.zuZweit.test(f.text))) { const v = fuerJeden(f, kontext, welt, jetzt); if (v) return v; }   // A5 25.12 : « elif und enno, wo sind die heut »
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   if (nurOffene(f, kontext && kontext.drole)) f.zahlOffen = true;
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
