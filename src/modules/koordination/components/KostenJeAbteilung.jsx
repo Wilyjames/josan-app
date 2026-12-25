@@ -32,7 +32,7 @@ import { materialRepository } from "../../material/repository.js";
 import { mieteGeldSicht, mieteHeute } from "../../material/miete.js";
 import {
   KOSTEN_PERIODEN, KOSTEN_PERIODE_WORT, kostenPeriode, kostenPeriodeSchritt, kostenJeAbteilung, kostenMaterialAn,
-} from "../kostenAbteilung.js"; import { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { abteilungTeile } from "../abteilungTeile1225.js";
+} from "../kostenAbteilung.js"; import { kostenVollAn } from "../kostenAbteilungVoll1224.js"; import { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { abteilungTeile } from "../abteilungTeile1225.js";
 
 const KEIN_RECHT = "nicht dein Bereich";
 const bereit = (q) => !!q && q.isSuccess && q.data !== undefined;
@@ -111,7 +111,7 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
         {fremd.length > 0 && <div className="hint" data-anker="kostenblick-abteilung.kein-recht">{tt("Gehört nicht zu deinem Profil, das weiß die jeweilige Abteilung")}: {fremd.map((x) => tt(x)).join(", ")}</div>}
         {offen.length > 0 && <div className="hint">{tt(laedt ? "Wird gelesen" : "Nicht gelesen")}: {offen.map((x) => tt(x)).join(", ")}{laedt ? null : <> <button type="button" className="btn-ghost sm" onClick={nochmal}>{tt("Nochmal lesen")}</button></>}</div>}
         {matAn && t.zeilen.some((z) => z.grund === "geld_verborgen") && <div className="hint" data-anker="kostenblick-abteilung.geld-verborgen">{tt("Material: Mietbeträge sind für dieses Profil verborgen.")}</div>}
-        <div className="hint">{tt("Kraftstoff zählt nur den gesendeten (freigegebenen) Betrag, nie den Vorschlag. Keine Lohnkosten, keine Beträge je Person.")}</div>
+        <div className="hint">{tt(kostenVollAn() ? "Kraftstoff ist das ausgezahlte Geld nach dem Beleg, ohne das zurückgezahlte. Keine Lohnkosten, keine Beträge je Person." : "Kraftstoff zählt nur den gesendeten (freigegebenen) Betrag, nie den Vorschlag. Keine Lohnkosten, keine Beträge je Person.")}</div>
       </div>
     </section>
   );
