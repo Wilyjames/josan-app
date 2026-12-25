@@ -1,6 +1,6 @@
 // LIVE (25.12.2026, ZWILLING-SMART-2) — un geste qui n'avait pas de ligne au Verlauf en reçoit une, après le oui du serveur, sans rien de privé. Monde inventé.
 import fs from "node:fs"; import { describe, expect, it } from "vitest";
-import { liveSpurAnlegen, serverJa, SPUREN, spurVon } from "../lib/liveSpur1225.js"; import { aktionLabel, aktionRepli } from "../modules/verlauf/aktionen.js"; import { BEREICHE } from "../modules/zwillingNeu/live/quelle.js";
+import { liveSpurAnlegen, liveSpurJournal, serverJa, SPUREN, spurVon } from "../lib/liveSpur1225.js"; import { aktionLabel, aktionRepli } from "../modules/verlauf/aktionen.js"; import { BEREICHE } from "../modules/zwillingNeu/live/quelle.js";
 const klient = (antwort) => { const l = []; return { l, rpc(name, args) { l.push([name, args]); return { then: (ja, nein) => Promise.resolve(antwort).then(ja, nein), abortSignal() { return this; } }; } }; };
 describe("la ligne des gestes muets", () => {
   it("clé allumée : une ligne après le oui, une seule même si la réponse est lue deux fois ; la réponse passe telle quelle", async () => {
@@ -15,6 +15,11 @@ describe("la ligne des gestes muets", () => {
   it("jamais un motif, un nom, un montant, une adresse ni un texte libre", () => {
     const privat = { p_grund: "Bandscheibe", p_text: "krank", p_name: "Ada Beispiel", p_frage: "Lohn 21?", p_optionen: ["krank"], p_antwort: { text: "geheim" }, p_inhalt: { text: "geheim" }, p_wert: 41, p_status: "krank", p_ort: "Beispiel", p_titel: "Ada Beispiel", p_betrag: 41.5, p_bezeichnung: "Tanken Ada", p_werte: { lohn: 21 }, p_notiz: { text: "krank", funktion_id: "f" }, p_rueckgabe: { text: "geheim" }, p_frist: { id: "x", text: "krank" }, p_ablauf: { id: "D1.x", titel: "t" }, p_konto: "ada@beispiel.example" };
     for (const p of Object.keys(SPUREN)) expect(JSON.stringify(spurVon(p, privat)), p).not.toMatch(/Bandscheibe|Ada|41|21|krank|geheim|beispiel/i);
+  });
+  it("le journal se charge après : la ligne attend, puis part une fois ; ce module n'importe rien de statique, ni le journal", async () => {
+    liveSpurJournal(null); const k = klient({ data: 1, error: null }), z = []; liveSpurAnlegen(k, { an: () => true }); await k.rpc("papierkorb_wiederherstellen", { p_id: 7 }); expect(z).toEqual([]);
+    liveSpurJournal((x) => { z.push(x.aktion); }); await Promise.resolve(); await k.rpc("papierkorb_wiederherstellen", { p_id: 8 }); await new Promise((r) => setTimeout(r)); expect(z).toEqual(["papierkorb_wiederhergestellt", "papierkorb_wiederhergestellt"]); liveSpurJournal(null);
+    const t = fs.readFileSync("src/lib/liveSpur1225.js", "utf8"); expect(t).not.toMatch(/^import /m); expect(t).not.toMatch(/import\("\.\/verlauf/); expect(fs.readFileSync("src/lib/verlauf.js", "utf8")).toContain("liveSpurJournal(logEreignis)");
   });
   it("un non dit sans erreur (« ok: false », « neu: false », « veraltet ») : aucune ligne ; le Tagesbericht enregistré en tapant : une fois en dix minutes", async () => {
     for (const d of [false, { ok: false }, { neu: false }, { veraltet: true }, { schon: true }, { pausiert: false }, { fortgesetzt: false }, { fehler: "x" }]) expect(serverJa(d), JSON.stringify(d)).toBe(false);

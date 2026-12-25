@@ -70,7 +70,10 @@ export function spurVon(porte, args) {
   if (!Object.hasOwn(SPUREN, porte)) return null; const [domaene, aktion, bezug, danach] = SPUREN[porte], a = args && typeof args === "object" ? args : {};
   let ref = null, nachher = null; try { ref = bezug(a); nachher = danach ? danach(a) : null; } catch { /* la ligne sans son détail */ } return { domaene, aktion, ...(ref ? { ref } : {}), ...(nachher ? { nachher } : {}) };
 }
-const schreibe = (z) => import("./verlauf.js").then((m) => m.logEreignis(z)).catch((e) => console.warn("[live-spur]", z.aktion, e && e.message));
+/** Le journal se présente ici quand l'app le charge (lib/verlauf.js) : ce module n'importe rien, sinon la page V2 traînerait toute l'app derrière supabase.js. D'ici là, les lignes attendent. */
+let journal = null; const warteschlange = [];
+const schreibe = (z) => { if (!journal) { if (warteschlange.length < 50) warteschlange.push(z); return; } Promise.resolve().then(() => journal(z)).catch((e) => console.warn("[live-spur]", z.aktion, e && e.message)); };
+export function liveSpurJournal(schreiben) { journal = schreiben; if (journal) for (const z of warteschlange.splice(0)) schreibe(z); }
 /** Pour une écriture directe dans une table : sa ligne, sous la même clé. */
 export const liveZeile = (z) => { import("./schalterKarte.js").then((m) => { if (m.schalterAn(LIVE_SPUR) === true) return schreibe(z); }).catch(() => { /* jamais contre le geste */ }); };
 /** Pose l'écoute sur le client de l'app, une fois. La requête, sa réponse et ses erreurs passent telles quelles. */
