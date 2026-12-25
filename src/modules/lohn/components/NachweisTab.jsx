@@ -5,8 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
-import { konfigImMonat } from "../bueroDatiert.js"; import { bueroNachweisEuro } from "../bueroNachweisEuro.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag, bueroKetteStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { konfigImMonat } from "../bueroDatiert.js"; import { bueroNachweisEuro } from "../bueroNachweisEuro.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag, bueroKetteStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -619,8 +618,7 @@ function AzkKorrekturPanel({ saldo = null, ma, monat, bereich, korrekturen, toas
           disabled={!!sperre} onClick={buchen}
           title={sperre ? tt(sperre) : ""}>
           {tt("Korrektur buchen")}</button>
-      </div>
-      {gueltig && <FolgenLohnTor geste="azk" daten={{ saldo, stunden }} onBesser={(s) => setStunden(s.neu.stunden)} />}
+      </div>{gueltig && <FolgenLohnTor geste="azk" daten={{ saldo, stunden }} onBesser={(s) => setStunden(s.neu.stunden)} />}
       {desMonats.length > 0 && <div className="table-scroll" style={{ marginTop: 8 }}>
         <table className="tbl"><thead><tr>
           <th>{tt("Datum")}</th><th className="r">{tt("Std.")}</th><th>{tt("Grund")}</th>

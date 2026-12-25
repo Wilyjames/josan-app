@@ -707,9 +707,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
     // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
     // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
     // compte, et il s'écrit comme le nomme la maison, en une seule forme.
-    // 25.12.2026 (A6) : ein Klick auf « Pflicht » sperrt oder öffnet geplante Schichten ; die Rückfrage sagt vorher, welche. Schlüssel aus : wie gestern.
-    if (folgenVorGesteAn()) { const wird = !pflichtFuerAlle(t), ja = await frage({ titel: `${t.name} — ${tt(wird ? "für alle Pflicht machen?" : "nicht mehr für alle Pflicht?")}`, details: <FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: { ...t, pflicht: wird } }} />, okLabel: tt(wird ? "Pflicht machen" : "Pflicht aufheben"), gefahr: false }); if (!ja) return; }
-    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
+    if (folgenVorGesteAn()) { const wird = !pflichtFuerAlle(t), ja = await frage({ titel: `${t.name} — ${tt(wird ? "für alle Pflicht machen?" : "nicht mehr für alle Pflicht?")}`, details: <FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: { ...t, pflicht: wird } }} />, okLabel: tt(wird ? "Pflicht machen" : "Pflicht aufheben"), gefahr: false }); if (!ja) return; } try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -835,8 +833,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
               {warnungTageParsen(form.warnungTage).length
                 ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
                 : tt("J-30 · J-7")}
-            </div>
-            {form.id && <FolgenBueroTor geste="typ" daten={{ typId: form.id, nachher: { ...((vw.dokumentTypen || []).find((t) => t.id === form.id) || {}), ...form } }} />}
+            </div>{form.id && <FolgenBueroTor geste="typ" daten={{ typId: form.id, nachher: { ...((vw.dokumentTypen || []).find((t) => t.id === form.id) || {}), ...form } }} />}
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
@@ -1163,8 +1160,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     // vrai, on lit donc `ok` et jamais la reponse comme un booleen.
     const antwortDok = await frage({ titel: tt("Dokument wirklich entfernen?"),
       text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
-        .filter(Boolean).join(" · "),
-      details: <FolgenBueroTor geste="dokument" daten={{ was: "weg", maId, dokument: { id, typId: d.typId } }} />,
+        .filter(Boolean).join(" · "), details: <FolgenBueroTor geste="dokument" daten={{ was: "weg", maId, dokument: { id, typId: d.typId } }} />,
       eingabe: { label: tt("Grund"), pflicht: true } });
     if (!antwortDok || !antwortDok.ok) return;
     // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
@@ -1236,8 +1232,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
           <label className="lbl" {...bezug("vw-1").lbl}>{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
-          <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
-          <FolgenBueroTor geste="funktion" daten={{ maId, vorher: fn, nachher: fnText.split(",").map((s) => clean(s)).filter(Boolean) }} onBesser={(s) => setFnText([...fnText.split(",").map((x) => clean(x)).filter(Boolean), ...fn.filter((f) => s.behalten.includes(funktionsCode(f) || f))].join(", "))} />
+          <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} /><FolgenBueroTor geste="funktion" daten={{ maId, vorher: fn, nachher: fnText.split(",").map((s) => clean(s)).filter(Boolean) }} onBesser={(s) => setFnText([...fnText.split(",").map((x) => clean(x)).filter(Boolean), ...fn.filter((f) => s.behalten.includes(funktionsCode(f) || f))].join(", "))} />
           <div className="kf-lt-akt">
             {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>
@@ -1343,8 +1338,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                 qu'on écrive. */}
             <label className="lbl">{tt("Notiz")}
               <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
-          </div>
-          {form.typId && form.ablaufAm && <FolgenBueroTor geste="dokument" daten={{ was: "neu", maId, dokument: { typId: form.typId, ablaufAm: form.ablaufAm } }} />}
+          </div>{form.typId && form.ablaufAm && <FolgenBueroTor geste="dokument" daten={{ was: "neu", maId, dokument: { typId: form.typId, ablaufAm: form.ablaufAm } }} />}
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
             {/* 05.09.2026, S21 — l'attribut `disabled` reste EXACTEMENT
                 `{dokBusy}` : le banc n°401/n°420
@@ -1408,8 +1402,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                       son porteur et il trace. */}
                   <AnfordernKnopf vw={vw} toast={toast} maId={maId} typId={d.typId}
                     typName={d.typName} dokumentId={d.id} akteur={akteur} />
-                </span>
-                {!wacheFehler && pr !== "geprueft" && <FolgenBueroTor nurWenn geste="dokument" daten={{ was: "geprueft", maId, dokument: { id: d.id, typId: d.typId } }} />}
+                </span>{!wacheFehler && pr !== "geprueft" && <FolgenBueroTor nurWenn geste="dokument" daten={{ was: "geprueft", maId, dokument: { id: d.id, typId: d.typId } }} />}
               </div>); })()}
             {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}{d.pruefung && d.pruefung.notizMaskiert && <div className="kf-item-g">🔒 {tt(MEDIZIN_NOTIZ_MASKE_HINWEIS)}</div>}   {/* VW-04 · K09.15b (AN personal:medizin_dokument_maske) */}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}
@@ -1637,8 +1630,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   Mitarbeiter : une Notiz de formation est une textarea. */}
               <label className="lbl">{tt("Notiz")}
                 <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
-            </div>
-            <FolgenBueroTor geste="schulung" daten={{ schulung: { id: form.id || "", mitarbeiterId: form.mitarbeiterId || "", von: form.von || form.datum || "", bis: form.bis || "" } }} onBesser={(s) => setForm({ ...form, von: s.neu.von, bis: s.neu.bis })} />
+            </div><FolgenBueroTor geste="schulung" daten={{ schulung: { id: form.id || "", mitarbeiterId: form.mitarbeiterId || "", von: form.von || form.datum || "", bis: form.bis || "" } }} onBesser={(s) => setForm({ ...form, von: s.neu.von, bis: s.neu.bis })} />
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>
@@ -2722,8 +2714,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       psaRufRef.current = null;
       if (ehrlichMelden(vorher, toast, "✓ " + tt("PSA-Artikel gespeichert"))) setArtForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
-  };
-  const psaVon = (id) => { const x = id && (artikel || []).find((y) => y.id === id); return x ? { name: x.name, bestand: x.bestand, mindest: x.mindest === "" ? null : x.mindest } : null; };   // 25.12 (A6) : was die Rückfrage über den Bestand sagt
+  }; const psaVon = (id) => { const x = id && (artikel || []).find((y) => y.id === id); return x ? { name: x.name, bestand: x.bestand, mindest: x.mindest === "" ? null : x.mindest } : null; };   // 25.12 (A6) : was die Rückfrage über den Bestand sagt
   const artLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · taille · stock restant).
     // 04.09.2026, ronde ABC : le motif est Pflicht et l'article part à la
