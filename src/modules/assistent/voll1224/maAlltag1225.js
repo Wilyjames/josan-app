@@ -67,7 +67,7 @@ export function maAlltag(roh) {
   //  spr10 : Mundart und gebrochenes Deutsch, was noch fehlte
   if (hat("^(?:ich\\s+)?(?:hann|hab\\w*|hob|han)\\s+(?:heute\\s+)?verschlo(?:fe|ffa|fen|ffe)$")) return satz(`${D}Ich habe verschlafen, ich komme später`);
   if ((m = R("^wie\\s+lange?\\s+muss\\s?i(?:ch)?\\s+(heute|morgen)$").exec(t))) return satz(`Wie lange muss ich ${m[1].toLowerCase()} arbeiten?`);
-  if ((m = R("^wann\\s+muss\\s+ich\\s+(heute|morgen|übermorgen)\\s+(?:da|dort)\\s+(?:sei|sein)$").exec(t))) return satz(`Wann fange ich ${m[1].toLowerCase()} an?`);
+  if ((m = R("^wann\\s+muss\\s+ich\\s+(heute|morgen|übermorgen)\\s+(?:da|dort)\\s+sei$").exec(t))) return satz(`Wann fange ich ${m[1].toLowerCase()} an?`);
   if ((m = R("^wo\\s+müss(?:ma|mer|mir|en\\s+wir)\\s+(?:hin\\s+)?(heute|morgen|übermorgen)(?:\\s+hin)?$").exec(t))) return satz(`Wo arbeite ich ${m[1].toLowerCase()}?`);
   if ((m = R("^(?:haben|ham|hamma|hom)\\s+(?:wir|mir|ma)\\s+(heute|morgen|übermorgen)\\s+frei$").exec(t))) return satz(`Muss ich ${m[1].toLowerCase()} arbeiten?`);
   if (hat("^(?:ich\\s+)?(?:nix|kein|keine|ohne)\\s+auto[\\s,]+(?:ich\\s+)?wie\\s+(?:ich\\s+)?(?:kommen|komme?|hin|fahren)\\b")) return { kopf: "Verstanden, du hast kein Auto.", frage: "Was hilft dir?", chips: [chip("Meine Mitfahrt", "Wer nimmt mich morgen mit?"), chip("Büro schreiben", `${D}Ich habe kein Auto. Wie komme ich zur Baustelle?`)] };
