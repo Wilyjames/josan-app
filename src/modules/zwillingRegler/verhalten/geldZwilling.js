@@ -222,7 +222,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : !progGewinn && zahlenUngewiss() ? "Prognose der nächsten 8 Wochen: noch nicht vollständig gelesen" : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
-    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
+    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach und ohne Kosten, die zu keiner Baustelle gehören. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
     zahlen: [
       { n: eur0(gemGewinn), text: mitOhne(`Gewinn ${stand}`), ton: gemGewinn < 0 ? "rot" : "info" },
       { n: eur0(progGewinn), text: mitOhne("Prognose 8 Wochen"), ton: progGewinn < 0 ? "rot" : "info" },

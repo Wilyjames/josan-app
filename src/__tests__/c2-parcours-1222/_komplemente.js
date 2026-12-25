@@ -1046,6 +1046,12 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Z2 (25.12.2026) : Kosten & Erlöse zeigt je Schicht den vollen Lohn, wie die Statistik (vollerLohn1225.js)
+  [' import { mitVollemLohn } from "../modules/statistik/vollerLohn1225.js";', ""],
+  ["const G0=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ", "const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ"],
+  ["const G=useMemo(()=>mitVollemLohn(G0,data.stammdaten),[G0,data.stammdaten]);", ""],
+  ["summe:SE}:R0,geld:G0,weeks", "summe:SE}:R0,geld:G,weeks"],
+  ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
   // Z2 (25.12.2026) : ein neuer Stundensatz rechnet auch auf dem Gerät neu, an dem er eingetragen wurde (konditionen.js#aufKonditionen)
   ["import { konditionenAnwenden, aufKonditionen, lohnMotorNachziehen }", "import { konditionenAnwenden, lohnMotorNachziehen }"],
   ["const abKond=aufKonditionen(()=>setData(d=>d?{...d,stammdaten:{...d.stammdaten}}:d));", ""],

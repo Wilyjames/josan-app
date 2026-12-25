@@ -63,7 +63,10 @@ function lohnTeile(z, { geld, weeks, periode, anker, darf, jePerson, agregatTs, 
     teile.push({ wort: kwWort(x.date), neben: { schichten: x.schichten, personen: n }, betrag: eur(ct(x.summe)), ziel: w && darf("plan") ? { view: "plan", opt: { genau: true, weekTag: w.tag, bi: x.bi } } : null });
   }
   if (klein.n) teile.push({ wort: "Kästen mit ein oder zwei Personen", betrag: eur(klein.c) });
-  return mitRest([...teile, ...ag], z.lohn, "Nicht einzeln belegt");
+  // 25.12.2026 : das Verpflegungsgeld ist im Lohn der Baustelle drin und stand hier als « Nicht einzeln belegt »
+  let vma = 0, n = 0; for (const e of (geld && geld.all) || []) { const v = +(((geld.lohnTeileBy || {})[e.id] || {}).vma) || 0; if (v && gleich(e.baustelle, z.baustelle) && inPeriode(e.date, periode, anker)) { vma += v; n += 1; } }
+  const essen = ct(vma) ? [{ wort: "Verpflegungsgeld", neben: { schichten: n }, betrag: eur(ct(vma)), ziel: darf("lohnauto") ? { view: "lohnauto", opt: { tab: "monat" } } : null }] : [];
+  return mitRest([...teile, ...essen, ...ag], z.lohn, "Nicht einzeln belegt");
 }
 
 function erloesTeile(z, { geld, weeks, periode, anker, darf }, s = "erloes") {   // `s` : eingegangen und zuKassieren sind die zwei Hälften des Erlöses
@@ -131,11 +134,20 @@ export function zahlTeile({ k, s, res, geld = null, weeks = [], alleKosten = [],
   if (s === "kosten") return { ...kopf, teile: mitRest(POSTEN.filter(([x]) => !(x === "lohn" && lohnUnbekannt)).map(([x, w]) => sp(w, x, ganz && x === "sonstige" ? sonstigeMitSeauen(z) : z[x] || 0)).filter((t) => ct(t.betrag)), z.kosten, "Nicht einzeln belegt") };
   if (s === "lohn" && lohnUnbekannt) return null;
   if (s === "ohneBaustelle") return ganz ? { ...kopf, ...ohneBaustelleTeile(z, q) } : null;
-  if (ganz) return { ...kopf, teile: mitRest((res.zeilen || []).filter((r) => ct(r[s])).map((r) => ({ wort: r.baustelle, name: true, betrag: r[s], sprung: { k: r.baustelle, s } })).sort((a, b) => Math.abs(b.betrag) - Math.abs(a.betrag)).concat(s === "sonstige" || s === "lohn" ? seaue.filter((x) => ct(x[s])).map((x) => ({ wort: x.baustelle, betrag: x[s], ...(OHNE_BAU.has(x.art) ? { sprung: { k, s: "ohneBaustelle" } } : { ziel: seauZiel(x.art, darf) }) })) : []), wert, "Nicht einzeln belegt") };
+  if (ganz) return { ...kopf, dazu: ausserhalbDerSpalte(s, res), teile: mitRest((res.zeilen || []).filter((r) => ct(r[s])).map((r) => ({ wort: r.baustelle, name: true, betrag: r[s], sprung: { k: r.baustelle, s } })).sort((a, b) => Math.abs(b.betrag) - Math.abs(a.betrag)).concat(s === "sonstige" || s === "lohn" ? seaue.filter((x) => ct(x[s])).map((x) => ({ wort: x.baustelle, betrag: x[s], ...(OHNE_BAU.has(x.art) ? { sprung: { k, s: "ohneBaustelle" } } : { ziel: seauZiel(x.art, darf) }) })) : []), wert, "Nicht einzeln belegt") };
   if (s === "erloes" || s === "eingegangen" || s === "zuKassieren") return { ...kopf, teile: erloesTeile(z, q, s) };
   if (s === "lohn") return { ...kopf, teile: lohnTeile(z, q) };
   if (s === "pauschalUmlage") return { ...kopf, satz: { art: "umlage", anteil: z.pauschalUmlage, ganz: (res.pauschal || {}).verteilt }, teile: umlageTeile(z, q) };
   return { ...kopf, teile: positionTeile(z, s, q) };
+}
+
+/** Kraftstoff, Material, Unterkunft und Kfz stehen nur mit dem in ihrer Spalte, was eine Baustelle trägt. Der Rest steht in der Umlage oder ohne Baustelle :
+ *  hier, wie viel, damit die Zahl der Abteilung und die der Statistik zusammenpassen. → [{ wo: "umlage" | "ohne", betrag, sprung }] */
+export function ausserhalbDerSpalte(s, res) {
+  if (!["kraftstoff", "material", "unterkunft", "kfz"].includes(s) || !res || !res.pauschal) return [];
+  const p = res.pauschal, items = (p.items || []).filter((i) => i && !/^leistungszeitraum/.test(String(i.schluessel))), su = (l) => l.filter((i) => i && i.posten === s).reduce((a, i) => a + ct(i.betrag), 0);
+  const umlage = su(items.filter((i) => i.schluessel !== "nicht_zugeordnet")) + (s === "kraftstoff" ? ct(p.carburant) : 0), ohne = su(items.filter((i) => i.schluessel === "nicht_zugeordnet")) + su(p.gemein || []);
+  return [umlage ? { wo: "umlage", betrag: eur(umlage), sprung: { k: SUMME, s: "pauschalUmlage" } } : null, ohne ? { wo: "ohne", betrag: eur(ohne), sprung: { k: SUMME, s: "ohneBaustelle" } } : null].filter(Boolean);
 }
 
 const teileVon = (summe) => ((summe && summe.teile) || []).filter((t) => t && t.wert != null);

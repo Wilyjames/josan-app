@@ -19,7 +19,7 @@ export function PauschalenNichtImGewinn({ betrag }) {
 
 /** Unter einer Tabelle, die den Lohn je Einsatz zeigt. `rest` = Lohn der gewählten Periode, der zu keinem Einsatz gehört ; unbekannt oder 0 : nur der Satz. */
 export function LohnJeEinsatz({ rest = 0, label = "", anker }) {
-  return <div className="hint" data-anker={anker}>{tt(LOHN_JE_EINSATZ)}{+rest > 0.005 ? ` ${label}: ${euro(rest)}` : ""}</div>;
+  return <div className="hint" data-anker={anker}>{tt(LOHN_JE_EINSATZ)}{+rest > 0.5 ? ` ${label}: ${euro(rest)}` : ""}</div>;
 }
 
 /** Eine Kostenquelle ist gefallen : welche, und dass Gewinn und Marge ohne sie stehen. */

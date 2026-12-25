@@ -2,7 +2,7 @@
 import { useMemo } from "react"; import { tt } from "../../i18n.js";
 import { mitLuecken, SPALTEN_WORT } from "./quellenGelesen1224.js"; import { useLuecken } from "./useLuecken1224.js";
 
-export const LOHN_JE_EINSATZ = "Lohn je Einsatz. Was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung), steht nur im Überblick beim Lohn.";
+export const LOHN_JE_EINSATZ = "Lohn je Einsatz, gezählt wie in der Statistik. Was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung), steht nur im Überblick beim Lohn.";
 
 /** Die Summe der Statistik für Kosten & Erlöse, mit dem, was ihr fehlt (`ohne`). Alle Kosten gefallen : keine Summe, also kein Gewinn. */
 export function useSummeEhrlich(res, fuelwk, st) {

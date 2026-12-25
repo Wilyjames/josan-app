@@ -147,12 +147,14 @@ export function wirtschaftBild(o = {}) {
   const je = (u) => baustellen.filter((k) => k.urteil && k.urteil.urteil === u).length;
   // le total : chaque Baustelle UNE fois (ses lignes, pas la somme des cartes)
   const kosten = zeilen.length && q.kostenGelesen ? summe(zeilen.map((z) => z.kosten)) : null;
+  // 25.12.2026 (Z2) : « Kosten » ist die Zahl der Statistik, mit dem, was keine Baustelle trägt ; es steht daneben
+  const ohneBaustelle = summe(liste(o.jahre).map((j) => +j.ohneBaustelle || 0)), kostenGanz = kosten == null ? null : eur(ct(kosten) + ct(ohneBaustelle));
   const erloes = zeilen.length && q.registerGelesen ? summe(zeilen.map((z) => z.erloes)) : null;
   const lvs = karten.filter((k) => k.vertrag && k.vertrag.lv != null);
   return { projekte: projekte ? sortiert(karten) : null, ohneProjekt: sortiert(ohne), baustellen: o.jahre ? baustellen : null, heute: q.heute, jahre: liste(o.jahre).map((j) => String(j.jahr)), wochenFehlen: q.wochenFehlen,
-    gesamt: { lv: lvs.length ? eur(lvs.reduce((s, k) => s + ct(k.vertrag.lv), 0)) : null, ohneLv: karten.length - lvs.length, kosten, kostenUnvollstaendig: zeilen.filter((z) => z.kosten == null).length,
+    gesamt: { lv: lvs.length ? eur(lvs.reduce((s, k) => s + ct(k.vertrag.lv), 0)) : null, ohneLv: karten.length - lvs.length, kosten: kostenGanz, ohneBaustelle, kostenUnvollstaendig: zeilen.filter((z) => z.kosten == null).length,
       kostenBekannt: zeilen.length ? summe(zeilen.map((z) => z.kostenBekannt)) : null, erloes, basis: zeilen.some((z) => z.basis === "fakturiert") ? "fakturiert" : "eingegangen",
-      ergebnis: kosten != null && erloes != null ? eur(ct(erloes) - ct(kosten)) : null, defizit: je("defizit_bestaetigt"), defizitNamen: sortiert(baustellen.filter((k) => k.urteil && k.urteil.urteil === "defizit_bestaetigt")).map((k) => k.titel), vermutet: je("defizit_vermutet"), unbekannt: je("unbekannt") },
+      ergebnis: kostenGanz != null && erloes != null ? eur(ct(erloes) - ct(kostenGanz)) : null, defizit: je("defizit_bestaetigt"), defizitNamen: sortiert(baustellen.filter((k) => k.urteil && k.urteil.urteil === "defizit_bestaetigt")).map((k) => k.titel), vermutet: je("defizit_vermutet"), unbekannt: je("unbekannt") },
     quellen: { Projekte: !!projekte, Nachträge: !!q.nachtraege, Kosten: q.kostenGelesen, Rechnungsausgang: q.registerGelesen, Wochenplan: !!q.weeks, Entscheidungen: !!q.entscheidungen } };
 }
 

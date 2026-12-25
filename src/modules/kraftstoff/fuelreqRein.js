@@ -47,7 +47,7 @@ export function leitstandAus(S) {
     return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) };
   });
   // DEFAUT n248 — §4.3 : le Verlauf de la perte voyage avec le modèle de lecture.
-  return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
+  return { anfragen, transaktionen: S.transaktionen, belege: S.belege.filter((b) => !b.geloescht), bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],   // 25.12.2026 : « Kosten je Abteilung » zählt wie die Statistik, mit den Belegen
     rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
     belegverluste: S.belegverluste || [],
     // 04.09.2026 — le Papierkorb voyage AVEC le modèle de lecture du gestionnaire.

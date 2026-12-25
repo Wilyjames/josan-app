@@ -140,7 +140,7 @@ export function Karte({ k, quellen, regeln, offen = false }) {
 function Gesamt({ g }) {
   return <div className="pwi-zahlen" data-wirt-gesamt>
     <Zahl wort="LV-Volumen" n={g.lv} grund="kein LV hinterlegt" klein={g.ohneLv ? `${mehrzahl(g.ohneLv, "Projekt", "Projekte")} ohne LV` : null} />
-    <Zahl wort="Kosten" n={g.kosten} grund={g.kostenUnvollstaendig ? "nicht vollständig" : NG} klein={g.kostenUnvollstaendig ? `bei ${mehrzahl(g.kostenUnvollstaendig, "Baustelle", "Baustellen")} fehlen Kosten, bekannt: ${euro(g.kostenBekannt)}` : null} />
+    <Zahl wort="Kosten" n={g.kosten} grund={g.kostenUnvollstaendig ? "nicht vollständig" : NG} klein={g.kostenUnvollstaendig ? `bei ${mehrzahl(g.kostenUnvollstaendig, "Baustelle", "Baustellen")} fehlen Kosten, bekannt: ${euro(g.kostenBekannt)}` : g.ohneBaustelle ? `davon ${euro(g.ohneBaustelle)} ohne Baustelle` : null} />
     <Zahl wort="Erlös" n={g.erloes} klein={g.erloes != null ? BASIS[g.basis] : null} />
     <Zahl wort="Ergebnis" n={g.ergebnis} grund="nicht berechenbar" />
     <div className="pwi-zahl"><span>Baustellen im Defizit</span><b>{g.defizit} bestätigt</b>{g.defizit ? <small data-wirt-defizit>{g.defizitNamen.slice(0, 5).join(", ")}{g.defizit > 5 ? ` und ${g.defizit - 5} weitere` : ""}</small> : null}<small>{g.vermutet} vermutet, {g.unbekannt} unbekannt</small></div>
