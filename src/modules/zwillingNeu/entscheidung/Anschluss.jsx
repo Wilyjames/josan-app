@@ -17,6 +17,7 @@ import { wochenTag } from "../../planspielFassung/direkt/faelle/regeln.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
+import { darfPlanen } from "../../../lib/zwilling/planungNur1225.js";
 import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
 import { ebenEntschieden, entscheidungen, entschieden, lueckenVon, nachricht } from "./modell.js";
 import { dossiersAus, zusammen } from "./dossiers.js";
@@ -52,7 +53,8 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa, eben = null }) {
     if (!p.handDa()) return "Die App trägt Wege hier noch nicht selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
     const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
-    return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
+    const f = () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
+    return r.wahl.schichten.length && !darfPlanen(profil) ? Object.assign(f, { wort: "Aufgabe an Einsatzleitung" }) : f;   // seule l'Einsatzleitung planifie : la feuille en fait l'Aufgabe (GesteBlatt)
   };
   const wo = () => (globalThis.location ? globalThis.location.pathname : null);
   // l'écran ouvert montre la chose du Fall (véhicule, Baustelle, personne) ; un Kasten du Wochenplan s'ouvre déjà de lui-même

@@ -61,7 +61,7 @@ async function pasBauen(aktion, i, p0) {
   const setzen = (stand, grund) => { pas.stand = stand; pas.grund = grund; return pas; };
   if (fehlt.length) { try { pas.satz = (h.satzOhne && h.satzOhne(w, p, fehlt)) || h.titel; } catch { pas.satz = h.titel; } pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
-  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
+  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, (p.darfNicht && p.darfNicht(bereich, p.wer().drole)) || `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
   if (p0.schonFertig && h.art === ART.planSenden) p.frisch = await planFrischJetzt(w.weekTag, p);
   const lage = await lesenSicher(h, w, p);
   satzSetzen(lage, lage && h.vorschau ? await h.vorschau(w, lage, p).catch(() => null) : null); pas.lage = lage;

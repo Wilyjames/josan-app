@@ -17,7 +17,7 @@ import FrageHost from "../../../components/FrageHost.jsx";
 import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE, wegFuerVerlauf } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
 import { einmalNeu } from "./einmal.js";
-import { merkeErgebnis, mitEinemJa, schritteFuer, zurueckVonDerSeite } from "./rueckweg.js";
+import { alsAuftrag, merkeErgebnis, mitEinemJa, schritteFuer, zurueckVonDerSeite } from "./rueckweg.js";
 import { darfPlanen, PLANT_NUR, darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
@@ -69,7 +69,9 @@ function Offen({ punkte, fehlt: alle, stand }) {
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
-export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
+/** La seule feuille, d'où que vienne le choix (ville, « Entscheidungen », Wochenplan, Wily) : qui ne planifie pas y trouve l'Aufgabe à l'Einsatzleitung à la place. */
+export function GesteBlatt({ wahl: gewaehlt, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
+  const wahl = useMemo(() => (darfPlanen() ? gewaehlt : alsAuftrag(gewaehlt)), [gewaehlt]);
   const porten = useMemo(() => (wahl.kurz ? mitEinemJa(gegeben || echtePorten()) : gegeben || echtePorten()), [gegeben, wahl.kurz]);
   const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
@@ -123,7 +125,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
 
 /** Le choix venait d'un autre écran de l'app : on y retourne, sauf si la personne est déjà partie ailleurs. */
 function heim(pfad, w = window) { try { if (!/^\/mein_zwilling(\/|$)/.test(w.location.pathname)) return; w.history.replaceState(w.history.state, "", pfad); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); } catch { /* la vue reste */ } }
-/** Un choix qui change le plan n'est ouvert que pour qui planifie ; une Aufgabe seule passe toujours. */
+/** Demandé par la page : elle montre déjà l'Aufgabe à la place, un envoi direct est donc refusé. Un choix qui change le plan n'est ouvert que pour qui planifie ; une Aufgabe seule passe toujours. */
 const nurWerPlant = (r) => (r && r.ok && (r.wahl.schichten.length || (r.wahl.nurSenden || []).length) && !darfPlanen() ? { ok: false, grund: PLANT_NUR, ...(r.zurueck ? { zurueck: r.zurueck } : null) } : r);
 /** Écoute la page ; une seule liste à la fois. */
 export default function GesteEmpfang({ porten = null }) {
@@ -144,7 +146,7 @@ export default function GesteEmpfang({ porten = null }) {
     let sp; try { sp = window.sessionStorage; } catch { sp = null; }
     const marke = markeFolgen(AN_MARKE, "simulieren");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
-    const r = sp && nurWerPlant(ablageNehmen(sp)); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
+    const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
     return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); if (x && x.zurueck) heim(x.zurueck); };
