@@ -103,3 +103,6 @@
 .loes-geloest li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 6px 0; font-size: var(--fs-md); }
 .loes-geloest li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .loes-geloest li span { color: var(--zn-leise, var(--muted)); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+/* 25.12.2026 · die knappe Form (Loesungen.jsx#einzelheiten, ImZwilling.jsx#knapp) : am Telefon das kurze Wort, am Schreibtisch das ganze */
+.loes-knapp { display: none; }
+@media screen and (max-width: 640px) { .loes-lang { display: none; } .loes-knapp { display: inline; } }

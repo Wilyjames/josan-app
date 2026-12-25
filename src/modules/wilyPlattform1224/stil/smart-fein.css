@@ -80,6 +80,10 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-wirkung+.loes-haupt{margin-top:var(--jo-1)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja{border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja:hover{background:var(--jo-tat-hover)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt .loes button.loes-einzelheiten{color:var(--jo-leise);font-size:inherit;font-weight:var(--jo-ruhig);line-height:inherit;text-decoration-color:var(--jo-kontur)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt .loes .loes-mehr{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:only-child:not([data-stand="fertig"]){grid-template-columns:minmax(0,1fr)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:only-child:not([data-stand="fertig"])>i{display:none}
 /* la carte d'encre porte déjà LE bouton plein de l'écran : ici le premier geste a un contour */
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-nacht-ja)~.wpl-abschnitt .loes button.loes-ja{border:1px solid var(--jo-kontur);background:none;color:var(--jo-tinte)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-nacht-ja)~.wpl-abschnitt .loes button.loes-ja:hover{background:var(--jo-hauch)}
@@ -124,4 +128,18 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor{padding:var(--jo-3)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-wort{grid-template-columns:minmax(0,1fr)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-knopf{grid-column:1;grid-row:auto;justify-self:stretch;margin-top:var(--jo-2)}
+/* une étape au téléphone : le numéro sur la ligne du titre, le reste sur toute la largeur ; une phrase, un bouton, les autres chemins sur une ligne discrète */
+.wpl[data-wpl="smart"]:not(#_):not(#_) :is(.wpl-abschnitt,.wpl-tore){margin-top:var(--jo-4)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt-kopf{margin-bottom:.75rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) :is(.wpl-weg,.wpl-blick.wpl-blick,.wpl-tor,.wpl-nacht){box-shadow:0 1px 2px rgb(20 30 50/.05)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg{padding-block:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt{grid-template-columns:minmax(0,1fr);padding:var(--jo-2) 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="auf"]{padding-block:var(--jo-2) .25rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:not(:only-child)>i{position:absolute;inset-block-start:var(--jo-2);inset-inline-start:0;font-size:var(--jo-14);height:calc(var(--jo-17)*var(--jo-zeile))}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:not(:only-child) strong{text-indent:1.375em}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>div>:is(.loes.loes,.loes-ganz){margin:var(--jo-1) 0 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt{gap:0 var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-ja{min-height:48px;padding-inline:.75rem;white-space:nowrap}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-weg{flex:0 1 auto;min-height:44px;padding:0;border:0;background:none;color:var(--jo-leise);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-weg:first-child{flex:1 1 100%;min-height:48px;border:1px solid var(--jo-kontur);color:var(--jo-tinte);font-weight:var(--jo-fest)}
 }
