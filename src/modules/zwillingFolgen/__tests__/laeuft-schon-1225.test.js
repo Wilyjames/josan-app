@@ -1,6 +1,6 @@
 // ZWILLING-SMART-2 (25.12.2026) · Die Schicht von heute hat schon begonnen : nie « Keine geplante Schicht betroffen ». Erfundene Welt.
 import { describe, expect, it } from "vitest";
-import { laeuftSatz, laeuftSchon } from "../laeuftSchon.js";
+import { laeuftSatz, laeuftSchon, tauschBegonnen } from "../laeuftSchon.js";
 const FR = "2026-12-25", leer = () => Array(7).fill({}), mann = (n, id) => { const perDay = leer(); perDay[4] = { gemeldet: n, maId: id, funktion: "HELFER" }; return { perDay }; };
 const W = (uhrzeit = "07:00-15:00", status = "") => { const days = leer(), titles = Array(7).fill(""); titles[4] = "Beispielhausen Bf"; days[4] = { uhrzeit, status }; return [{ tag: "21.12-27.12.26", monday: new Date("2026-12-21T00:00:00"), blocks: [{ titles, days, pers: [mann("Ada Beispiel", "a")] }] }]; };
 const E = [{ art: "ausfall", personId: "a", von: FR, bis: FR }], um = (h) => Date.parse(`${FR}T${h}:00+01:00`), M = [{ id: "a", name: "Ada Beispiel" }];
@@ -10,4 +10,9 @@ describe("laeuftSchon", () => {
   it("der Satz nennt Ort und Zeit ; nichts läuft : kein Satz", () => { expect(laeuftSatz(laeuftSchon(E, W(), M, um("07:12")))).toBe("Die Schicht von heute hat schon begonnen: Beispielhausen Bf, 07:00-15:00. Ein Ersatz dafür ist hier nicht gerechnet. Sonst ist keine geplante Schicht betroffen."); expect(laeuftSatz([])).toBe(""); });
   it("vorbei heißt vorbei, ohne Suche ; mit Suche für den Rest kein « nicht gerechnet »", () => { const v = laeuftSchon(E, W("05:00-07:00"), M, um("07:12")); expect(v[0]).toEqual({ bau: "Beispielhausen Bf", uhrzeit: "05:00-07:00", vorbei: true }); expect(laeuftSatz(v)).toBe("Die Schicht von heute ist vorbei: Beispielhausen Bf, 05:00-07:00. Sonst ist keine geplante Schicht betroffen."); expect(laeuftSatz(laeuftSchon(E, W(), M, um("07:12")), true)).toBe("Die Schicht von heute hat schon begonnen. Sonst ist keine geplante Schicht betroffen."); expect(laeuftSchon(E, W("07:00-03:00"), M, um("07:12"))[0].ding.fehlt).toBe("Ada Beispiel"); });
   it("eine Absage meint nur ihre Zelle : Freitag ja, Donnerstag nein", () => { const z = (tag) => [{ art: "ausfall", personId: "a", zelle: { woche: "21.12-27.12.26", tag } }]; expect(laeuftSchon(z(4), W(), M, um("07:12"))).toHaveLength(1); expect(laeuftSchon(z(3), W(), M, um("07:12"))).toEqual([]); });
+  it("Tausch : läuft, vorbei, die Nacht von gestern ; noch nicht begonnen oder ohne Uhrzeit : kein Satz", () => {
+    const t = (u, h, tag = 4) => { const w = W()[0]; w.blocks[0].days[tag] = { uhrzeit: u }; return tauschBegonnen(w, { block: 0, tag }, "Ben Beispiel", um(h)); }, E2 = " Mit der Genehmigung steht Ben Beispiel für die ganze Schicht im Plan.";
+    expect(t("07:00-15:00", "07:12")).toBe(`Diese Schicht hat um 07:00 schon begonnen.${E2}`); expect(t("07:00-15:00", "15:30")).toBe(`Diese Schicht ist schon vorbei.${E2}`); expect(t("22:00-06:00", "03:00", 3)).toBe(`Diese Schicht hat gestern um 22:00 schon begonnen.${E2}`); expect(t("22:00-06:00", "07:00", 3)).toMatch(/vorbei/);
+    expect(t("07:00-15:00", "06:50")).toBe(""); expect(t("", "07:12")).toBe(""); expect(t("07:00-15:00", "07:12", 5)).toBe(""); expect(tauschBegonnen(null, {}, "")).toBe("");
+  });
 });

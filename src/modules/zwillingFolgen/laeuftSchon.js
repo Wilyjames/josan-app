@@ -2,7 +2,7 @@
 //  25.12.2026 · ZWILLING-SMART-2 — « Keine geplante Schicht betroffen » stand um 07:12 bei einem Urlaub ab heute, obwohl die Person seit 07:00 eingeteilt war :
 //  der Motor rechnet nur kommende Schichten. Hat ihre Schicht von heute schon begonnen, wird genau das gesagt ; läuft sie noch, sucht der Zwilling für den Rest (`ding`, ersatzLoesen.js#restSatz).
 // ============================================================
-import { berlinTag, dayDate, isoDay } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName, parseHM } from "../../lib/format.js";
 import { effektiveZelle } from "../../lib/schichtKern.js";
 import { niemandVorOrt } from "../../lib/woche.js";
@@ -26,3 +26,10 @@ export function laeuftSchon(ereignisse, weeks, leute = [], jetzt = Date.now()) {
 export const laeuftWort = (l) => { const V = l.filter((x) => x.vorbei), J = l.filter((x) => !x.vorbei), satz = (k, eine, viele) => (!k.length ? "" : k.length === 1 ? `Die Schicht von heute ${eine}: ${k[0].bau}, ${k[0].uhrzeit}.` : `${k.length} Schichten von heute ${viele}: ${k.map((x) => x.bau).join(", ")}.`); return [satz(J, "hat schon begonnen", "haben schon begonnen"), satz(V, "ist vorbei", "sind vorbei")].filter(Boolean).join(" "); };
 /** Der Satz statt « Keine geplante Schicht betroffen », oder "" : nichts läuft. `rest` : der Zwilling sucht darunter für den Rest, also kein « nicht gerechnet », und Ort und Zeit stehen dort. */
 export const laeuftSatz = (l, rest = false) => (!l.length ? "" : `${rest && l.length === 1 ? "Die Schicht von heute hat schon begonnen." : laeuftWort(l)}${rest || l.every((x) => x.vorbei) ? "" : " Ein Ersatz dafür ist hier nicht gerechnet."} Sonst ist keine geplante Schicht betroffen.`);
+/** « Schichttausch » : die Schicht hat schon begonnen oder ist vorbei. Der Tausch gilt für die ganze Schicht, auch für die Stunden, die schon gearbeitet sind : das steht vor der Entscheidung da. Noch nicht begonnen, oder ohne Uhrzeit : "". PUR. */
+export function tauschBegonnen(woche, { block, tag } = {}, ziel = "", jetzt = Date.now()) {
+  const n = new Date(jetzt), heute = berlinTag(n), D = L((L(woche && woche.blocks)[block] || {}).days)[tag], iso = woche && woche.monday && D ? isoDay(dayDate(woche.monday, Number(tag))) : ""; if (!iso || iso > heute) return "";
+  const min = parseHM(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n)), [ab, bis] = txt(D.uhrzeit).split(/[-–]/).map((x) => parseHM(x.trim())), nacht = ab != null && bis != null && bis < ab; if (iso === heute && (ab == null || ab > min)) return "";
+  const vorbei = iso === heute ? bis != null && !nacht && bis <= min : !(nacht && berlinTagPlus(iso, 1) === heute && bis > min), um = txt(D.uhrzeit).split(/[-–]/)[0].trim();
+  return `${vorbei ? "Diese Schicht ist schon vorbei." : `Diese Schicht hat ${iso === heute ? "" : "gestern "}um ${um} schon begonnen.`} Mit der Genehmigung steht ${ziel || "der Kollege"} für die ganze Schicht im Plan.`;
+}
