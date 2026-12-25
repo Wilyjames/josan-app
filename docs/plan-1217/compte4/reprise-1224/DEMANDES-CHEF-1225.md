@@ -52,3 +52,9 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - Dix essais du dossier : 9/10 sur le train 49, le dixième vert avec cfab7fdaae2 (en production depuis). Pas encore rejoués ensemble sur le 52 ou le 53, ni avec la clé planning : demandé à Z4, avec une ligne par V1 à V10.
 - Wily, examen neuf de Z0 (14:30, 176 phrases, sans IA) : 37 % juste, 2 cartes dangereuses. But 95 %.
 - Train 53 retenu : grande série 14 269 verts, 12 rouges (S1 : Fuhrpark « ab Montag », rouge aussi dans le 52 en production ; A6 : verwaltung-kurz ; LOTS-RESTES : français visible, s5-lohnauto ; COORD : paquet lohn-server).
+
+## 14:55 et 14:56 · Deux corrections du Chef (elles priment sur 13:18 et 13:30 tels que nous les avions lus)
+- « Il doit pouvoir tout faire, du planning et du salaire, mais il faut qu'on le lui demande. Et il faut laisser aussi la possibilité de pouvoir les paramétrer dans tous les modes, même automatique. […] de façon standard, il ne doit rien faire automatiquement. »
+- « Pourquoi tu leur enlèves ces droits alors que c'est leur travail ? » → on n'enlève à personne les droits de son travail. `planung:hand_nur_einsatzleitung_1225` est abandonnée.
+- **Fait, test et production, 14:59** : 20261224020700 (3 = standard, 4 réglé exprès vaut, paie comprise) et 20261224020800 (le Ja revient aux métiers). Mesuré en production : 0 peut partir seul aujourd'hui ; Ja lit et véhicule : tous les comptes comme avant 13:35 ; réglable jusqu'à 4.
+- App : dans le 53 @ 3b294296794. Les essais de la règle retirée sont rouges : S1, SMART-2, JUMEAU-1, FONCTIONS-1 les récrivent. **Aucune fenêtre ne ferme plus un bouton à un métier au nom de la planification.**
