@@ -2,6 +2,11 @@
 
 Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 82d029fa6094225838b23991eb1d073e04b62db0. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
 
+## Onzième passage, 25.12., 19:47 et après (SMART-2 d3f10fca3c2 : train 54, SMART-4 12d84f4d162, lot de paie ; `vernetzung:wirkung_lohn_1217` allumée)
+
+**Dix essais sur dix verts, quatre passages complets : 1440 et 390, sous Geschäftsführung et sous Einsatzleitung.**
+**V2 et V10 verts aux deux largeurs** : « Person eingeteilt · geprüft. Fahrt und Bett fehlen noch. », un seul Rückgängig remet tout. Les autres V n'ont pas été rejoués sur ce sha. Plus aucun défaut ouvert de V1 à V10 au banc.
+
 ## Dixième passage, 25.12., 17:30 à 18:35 (53 à 0aa22f1d889 + c4/lohn-regler-beweis-1225, `vernetzung:wirkung_lohn_1217` allumée)
 
 **Dix essais sur dix verts à 1440 et 390, sous Geschäftsführung.** Einsatzleitung pas rejouée à ce passage.
