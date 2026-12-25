@@ -29,6 +29,8 @@ export async function besterPlanRechnen({ jetzt = Date.now() } = {}) {
   const [AS, EI, OZ, TL, KG, ZF, MO] = await Promise.all([import("../../v2/anschluss/appStand.js"), import("../../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../../planspiel1215/host/plan1222/optimum/zwillingModell.js"), import("../../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../../lib/v2Zufuhr.js"), import("../../planspielFassung/direkt/teile/motoren.js")]);
+  // 25.12.2026 (CSS-BUERO) : « Start » est la page d'accueil ; sans le Wochenplan ouvert, Smart disait « Nicht gelesen: Wochenplan ». On le fait lire par le chemin de la maison.
+  if (!AS.appStand()) { try { await (await import("../../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[bester-plan] Wochenplan nicht gelesen", e); } }
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[bester-plan] Zusatz nicht gelesen", e); }
   const stand = AS.appStand();
   if (!stand || !Array.isArray(stand.weeks)) return null;
