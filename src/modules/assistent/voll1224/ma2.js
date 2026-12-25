@@ -3,7 +3,7 @@
 //  compris), une demande libre au Teamleiter (Handschuhe, Arbeitskleidung). Toujours pour SOI. `lesen` n'écrit rien ; portes : ma2Tueren.js.
 //  Un Vorschuss et un message envoyés ne se reprennent pas : la carte le dit avant le « Ja ».
 // ============================================================
-import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../unterwegs.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
 const ohneProfil = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };

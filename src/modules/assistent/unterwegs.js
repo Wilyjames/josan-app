@@ -11,7 +11,7 @@
 import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
 import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
-import { kurzAuftrag } from "./kurzAuftrag1225.js"; import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
+import { ausNebensatz } from "./ausNebensatz1225.js"; export { ausNebensatz }; import { kurzAuftrag } from "./kurzAuftrag1225.js"; import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js"; import { planOrdre, planKurz } from "./voll1224/planOrdres.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein, meinst } from "../../lib/assistent/maStimme1224.js";
@@ -94,24 +94,6 @@ const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|st
 
 const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
 
-const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", soll: "sollst", darf: "darfst", "möchte": "möchtest", will: "willst", mag: "magst", "weiß": "weißt", hat: "hast" };
-/** Das Verb der dritten Person in der zweiten ; `""` : kein Verb der Einzahl (dann bleibt der Satz). */
-const duForm = (v) => { const k = klein(v); return DU_FORM[k] || (/(?:[sßzx]t)$/u.test(k) ? k : /\p{L}{2}t$/u.test(k) ? `${k.slice(0, -1)}st` : ""); };
-/** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
-export function ausNebensatz(s, { anPerson = false } = {}) {
-  const nach = /^(dass\s+[^,]+),\s+((?:weil|denn|wenn|damit|sonst|sobald|bevor|falls|obwohl)\s+.+)$/iu.exec(txt(s)); if (nach) return `${ausNebensatz(nach[1], { anPerson })}, ${nach[2]}`;   // le verbe de la première phrase, jamais celui de la raison qui suit
-  const direkt = anPerson && /^(?:dass\s+)?(er|sie)\s+(soll|sollte|muss|kann|darf)\s+(.+)$/iu.exec(txt(s));   // Z0, Prüfung 24.12. : « schreib dem Dario, er soll den Krankenschein schicken » → « Du sollst den Krankenschein schicken » : man schreibt Dario selbst
-  if (direkt) { const k = klein(direkt[2]), rest = direkt[3].replace(/^er$/iu.test(direkt[1]) ? /\bsein(e[nmrs]?)?\b(?=\s+\S)(?!\s*[,.]|$)/giu : /\bihr(e[nmrs]?)\b/giu, (_, e) => `dein${e || ""}`).replace(/\b(?:er|sie)\s+(soll|muss|kann|darf)\b/giu, (_, v) => `du ${duForm(v)}`); return `du ${duForm(k)} ${rest}`; }
-  const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)(?:\s+(.+?))?\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
-  if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]}${b[3] ? ` ${b[3]}` : ""}`;   // « dass ihre Stunden fehlen » → « deine Stunden fehlen »
-  const soll = anPerson ? /^(?:er|sie)\s+(soll|muss|kann|darf|möchte|braucht)\s+(.+)$/iu.exec(txt(s)) : null; if (soll) return `du ${duForm(soll[1])} ${soll[2]}`;   // « sag dem Linus er soll mich anrufen » → « Du sollst mich anrufen »
-  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
-  const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
-  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit » ; « … da sein soll » : ce « sein » est le verbe, il reste
-  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?|(?=\s+\S))\b/giu : /\bihr(e[nmrs]?)?\b/giu, (x, e, i, g) => (!e && /^sein$/iu.test(x) && i + x.length === g.length ? x : `dein${e || ""}`)); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
-  if (du) return `du ${du} ${dein(m[2])}`;
-  const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
-}
 const BESATZUNG = /^(?:bitte\s+)?\S+\s+(?:an\s+)?(?:die|der|den)\s+(?:besatzung|mitfahrern?|fahrgemeinschaft)(?![\p{L}])/iu;   // « Informiere die Besatzung von X » : die Karte nennt jedem seine Fahrt, da fehlt kein Text
 const SACHE = /^(?:die|den|das|der|seine?n?|ihre?n?|als)\s+(?!(?:\S+\s+)?(?:ist|sind|wird|werden|kommt|kommen|fällt|muss|kann|soll|hat|haben|war)\b)[^,.:!?]*[.!]*$/iu;
 const GIB_SACHE = /^(?:bitte\s+)?gib\b(?!.*\b(?:bescheid|nachricht|info)\b)/iu;
@@ -261,7 +243,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
   if (!folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter) && !(z.kontext.drole && SCHREIB.test(q)) && (notfallJetzt(q) || (z.kontext.drole !== "qm" && beinaheUnfall(q)))) { const n = z.kontext.drole ? unfallGemeldet(q, { jetzt: z.jetzt }) : unterwegsMa(q, z); if (n) return n.f ? n : { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips }) }; }   // Z0 24.12 : un blessé passe avant tout ordre
-  if (/^(?:unterkunft|fahrgemeinschaft)$/u.test(z.kontext.drole || "") && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const h = hausFahrtOrdre(q, z); if (h === q || (h && /^abfahrt\b/iu.test(h))) { const ka = folge ? null : kurzAuftrag(q, z); if (ka || h === q) return ka ? { satz: ka, zeigt: q } : null; } if (h && !folge) return { satz: h, zeigt: q }; }   // A5 24.12 : « kleinwagen 7 statt 8 für den arvid, der 8er springt nich an » ist ein Tausch, keine Panne
+  if (/^(?:unterkunft|fahrgemeinschaft)$/u.test(z.kontext.drole || "") && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const h = hausFahrtOrdre(q, z); if (h === q) { const ka = folge ? null : kurzAuftrag(q, z); return ka ? { satz: ka, zeigt: q } : null; } if (h && !folge) return { satz: h, zeigt: q }; }   // A5 24.12 : « kleinwagen 7 statt 8 für den arvid, der 8er springt nich an » ist ein Tausch, keine Panne
   if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const l = lohnOrdre(q, z); if (l) return l.antwort ? { f: F(l.antwort.kopf, { mehr: l.antwort.mehr, frage: l.antwort.frage, chips: l.antwort.chips }) } : { satz: l.satz, zeigt: q }; }   // A5 25.12 : « cleo ab januar 18,50 », « linus gestern 10 std nicht 8, ändern »
   if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const ka = kurzAuftrag(q, z); if (ka) return { satz: ka, zeigt: q }; }   // A5 25.12 : « joris is wieder gesund ab morgen », « plan raus an alle für kw 53 »
   if (z.kontext.drole && !folge && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const pf = personalOrdre(q, z) || siebenOrdre(q, z) ? null : planFrei(q, z); if (pf && pf.satz) return { satz: pf.satz, zeigt: q }; if (pf) { const da = pf.tag ? orteAm(z.welt, pf.tag) : [], l = (pf.wahl || []).filter(([o]) => !da.length || da.includes(o)); return l.length ? wahl(pf.frage, l.map(([o]) => o), (o) => l.find((x) => x[0] === o)[1]) : { f: F("Das habe ich.", { frage: pf.frage }) }; } }   // S2 24.12 : le plan, dit comme on parle (voll1224/planFrei.js)
