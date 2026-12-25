@@ -14,6 +14,8 @@ import { loesenVon } from "../zwillingNeu/kern/loesen1225.js";
 import { useGemeinsameListe } from "./daten/liste.js";
 import { wocheFertig } from "./daten/smartDossier.js";
 import { entscheidungKarte } from "./daten/smartKarten.js";
+import { useHausSchritte } from "./daten/smartHaus.js";
+import { useLohnSchritte } from "./daten/smartLohn.js";
 import { LEBENDE } from "./daten/smartStand.js";
 import { alleSchritte, dingeVon, LISTE_LESEN, stadtListe, wegSicht } from "./daten/stadtListe1225.js";
 import { getanNachziehen } from "./dossierWeg.js";
@@ -37,7 +39,7 @@ export function Liste({ sag }) {
   const profil = werJetzt().drole, ctx = useMemo(() => ({ kontext: { drole: profil } }), [profil]), [n, neu] = useReducer((x) => x + 1, 0), [minute, setMinute] = useState(() => Math.floor(Date.now() / 6e4));
   useEffect(() => { const t = setInterval(() => setMinute(Math.floor(Date.now() / 6e4)), 20000); return () => clearInterval(t); }, []);
   useEffect(() => erledigtAbonnieren(neu), []);   // un appui dans la ville, son Rückgängig, sa preuve
-  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
+  const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil, lohn, haus }), [liste, minute, entscheidungen, profil, lohn, haus]);
   const reihe = useMemo(() => { let t = null; return dossierReihe({ melden: () => { t ||= setTimeout(() => { t = null; neu(); }, SAMMELN_MS); } }); }, []); useEffect(() => () => reihe.halt(), [reihe]);
   useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), ergebnis, dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
   return null;

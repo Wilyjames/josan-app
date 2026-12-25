@@ -9,7 +9,7 @@
 //  Lecture : `useWochenPrognose`, `useWochenBuch` ; écriture : le magasin du
 //  module (porte de droit kraftstoff). Rien n'est bloqué ailleurs.
 // ============================================================
-import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
+import { useWechsel } from "../kopfWoche1225.js"; import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -155,12 +155,12 @@ export function SollIstWoche({ week, weeks, mitarbeiter, preisEurL, anfragen, bu
   );
 }
 
-export default function Wochenprognose({ lt, weeks = [], mitarbeiter = [], preisEurL = null, drole = null,
+export default function Wochenprognose({ kopf = null, lt, weeks = [], mitarbeiter = [], preisEurL = null, drole = null,
   schreibRechte = null, wer = null, werId = null, toast = null, heute = null }) {
   const rahmen = useMemo(() => wochenRahmen(weeks, heute || heuteIso()), [weeks, heute]);
   const buchQ = useWochenBuch();
   const { prognose, laedt, regeln, fehler } = useWochenPrognose({ week: rahmen.naechste, mitarbeiter, preisEurL });
-  const [vergangen, setVergangen] = useState(null);
+  const [vergangen, setVergangen] = useState(kopf ? kopf.tag : null); useWechsel(kopf ? kopf.tag : null, (t) => setVergangen(t));
   const vw = rahmen.vergangene.find((w) => w.tag === vergangen) || rahmen.vergangene[0] || null;
   const toleranzProzent = regeln ? regeln.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
   const rechte = { drole, schreibRechte, wer, werId, toast };

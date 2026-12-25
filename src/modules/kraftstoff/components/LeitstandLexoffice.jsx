@@ -7,7 +7,7 @@
 //  aucun appel neuf ; la lecture est la file partagée de lexofficeStatus.js. Feuille : kf-lexoffice-1212.css, bornée
 //  sous [data-kf-lx="1212"]. Fiche : docs/schalter/kraftstoff-lexoffice-tab-1212.md
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { istAdmin } from "../../../lib/roles.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
@@ -80,7 +80,7 @@ const LEER_FILTER = {
   bereits: "Kein Beleg wartet auf eine Entscheidung.", gesendet: "Noch nichts an Lexoffice gesendet.", abgelegt: "Nichts abgelegt.",
 };
 
-export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = null, toast = null, mitarbeiter = [], fokus = null, startKarte = null }) {   // startKarte : bancs (rendu serveur)
+export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = null, toast = null, mitarbeiter = [], fokus = null, startKarte = null, wochenFilter = null }) {   // startKarte : bancs (rendu serveur)
   const { karte: geladen, stand, setKarte } = useLexofficeKarte(!startKarte);
   const karte = startKarte || geladen;
   const [filter, setFilter] = useState("alle");
@@ -102,6 +102,8 @@ export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = n
   };
   const darf = darfFreigeben(drole, schreibRechte);
   const zeile = (e) => <Zeile key={e.key} e={e} fokus={fokusId != null && String(e.belegId) === fokusId} drole={drole} schreibRechte={schreibRechte} toast={toast} nachher={nachher} />;
+  // 25.12.2026 (Chef) : die Woche im Kopf ordnet die Zeilen nach dem Belegdatum ; die Kacheln zählen weiter alles, ein angesprungener Beleg bleibt in Sicht.
+  const nurWoche = (liste) => (wochenFilter && !fokusId ? wochenFilter.nur(liste, (e) => e.z.beleg_datum) : liste);
   const sichtbar = LX_FAECHER.filter((f) => (filter === "alle" ? daten.zahlen[f.id] > 0 : f.id === filter));
   return (
     <section className="kflx" data-kf-lx="1212" data-anker="kraftstoff.lexoffice-tab" ref={wurzel} aria-busy={daten.laedt || busy ? "true" : undefined}>
@@ -139,8 +141,9 @@ export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = n
         <span>{tt("Sobald ein Tankbeleg geprüft ist, erscheint er hier zur Freigabe.")}</span>
       </div>}
 
-      {!daten.laedt && daten.gesamt > 0 && sichtbar.map((f) => (daten.zahlen[f.id] > 0
-        ? <Fach key={f.id} f={f} eintraege={daten.faecher[f.id]} kinder={zeile} offen={f.id !== "abgelegt" || filter === "abgelegt"}
+      {!daten.laedt && daten.gesamt > 0 && !fokusId && <KopfWocheZeile filter={wochenFilter} n={LX_FAECHER.reduce((s, f) => s + nurWoche(daten.faecher[f.id]).length, 0)} von={daten.gesamt} />}
+      {!daten.laedt && daten.gesamt > 0 && sichtbar.filter((f) => !daten.zahlen[f.id] || nurWoche(daten.faecher[f.id]).length > 0).map((f) => (daten.zahlen[f.id] > 0
+        ? <Fach key={f.id} f={f} eintraege={nurWoche(daten.faecher[f.id])} kinder={zeile} offen={f.id !== "abgelegt" || filter === "abgelegt"}
           fokus={fokusId != null && daten.faecher[f.id].some((e) => String(e.belegId) === fokusId)} />
         : <div key={f.id} className="kflx-leer kflx-leer-klein" role="status" data-anker="kraftstoff.lexoffice-tab-leer-fach">
           <span className="kflx-leer-ic" aria-hidden="true"><LinienIcon name="check" size={18} /></span><span>{tt(LEER_FILTER[f.id])}</span></div>))}

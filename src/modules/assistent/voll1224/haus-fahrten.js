@@ -187,6 +187,12 @@ export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, 
   return { ziele: mit.map((x) => ({ tag: x.tag, weekTag, baustelle: x.baustelle, marke: marke(x), ids: x.r.vorschlaege.filter((v) => !nurFest || !v.simulation).map(idVon) })), autos: mit.reduce((n, x) => n + x.r.vorschlaege.length, 0), fest: mit.reduce((n, x) => n + x.r.vorschlaege.filter((v) => !v.simulation).length, 0), ohne: ohneAuto(alle) };
 }
 
+/** Die bestätigten Fahrten ab heute, die nicht mehr zum Plan passen und die sich ohne Frage anpassen lassen (neuer Fahrer, andere Mitfahrer, beenden) ; null : nicht gelesen. Für den Zwilling, der es allein tut (vernetzung/wirkung/alleTueren1225.js). */
+export async function anpassenFuer({ weeks, stamm, heute }) {
+  const W = await fahrtWelt(); if (!W) return null; const geladen = tageDer(weeks); const tage = [...new Set(W.fgs.filter((f) => f && ["Bestätigt", "Problem"].includes(f.status)).map(tagVon))].filter((t) => t >= heute && geladen.has(t));
+  return (await abgleich({ weeks, stamm, W, tage })).filter((a) => a.ziel || a.ende).map((a) => ({ id: a.f.id, tag: a.tag, weekTag: geladen.get(a.tag), vorher: bildFg(a.f), nachher: bildZiel(a) }));
+}
+
 export function fgTueren() {
   const fg = () => import("../../fahrgemeinschaft/repository.js"); const wochen = (l) => [...new Set(l.map((z) => z.weekTag))]; const NOCHMAL = "Es wird nichts geschrieben: bitte noch einmal fragen.";
   /** Le compte rendu d'une suite d'écritures : ce qui est sûr se défait (`teil`), ce qui n'a pas répondu se dit autrement que ce qui est refusé. */

@@ -8,6 +8,8 @@
 //  DÉCISION A 09.11 02:55Z : REPLIÉE par défaut (téléphone et bureau) — ouverte, elle ajoutait ~256 px et faisait passer la
 //  porte Heute 390 au rouge. En-tête « Deine Lage » + résumé d'une ligne ; ouverture au toucher, mémorisée par appareil
 //  (localStorage « ma.heute.lage » = « auf » ; illisible → repliée).
+//  25.12 (ordre du Chef : ce qui était ouvert le 02.11. est de nouveau ouvert, au téléphone aussi) : OUVERTE d'emblée ; repliée à la
+//  main, elle le reste sur cet appareil (« zu »).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../i18n.js";
@@ -33,8 +35,8 @@ function Horizont({ h }) {
 
 const SPEICHER = "ma.heute.lage";
 const KURZ = { heute: "Heute", woche: "7 Tage", monat: "30 Tage" };
-export function lageOffenGemerkt() { try { return globalThis.localStorage && globalThis.localStorage.getItem(SPEICHER) === "auf"; } catch { return false; } } // eslint-disable-line react-refresh/only-export-components
-function merke(auf) { try { if (globalThis.localStorage) { if (auf) globalThis.localStorage.setItem(SPEICHER, "auf"); else globalThis.localStorage.removeItem(SPEICHER); } } catch { /* rien */ } }
+export function lageOffenGemerkt() { try { return !globalThis.localStorage || globalThis.localStorage.getItem(SPEICHER) !== "zu"; } catch { return true; } } // eslint-disable-line react-refresh/only-export-components
+function merke(auf) { try { if (globalThis.localStorage) { if (auf) globalThis.localStorage.removeItem(SPEICHER); else globalThis.localStorage.setItem(SPEICHER, "zu"); } } catch { /* rien */ } }
 
 /** Le résumé d'une ligne de l'en-tête replié : « Heute: nichts offen · 7 Tage: 2 offen · 30 Tage: nicht gemessen ». */
 export function lageKurz(lage) { // eslint-disable-line react-refresh/only-export-components

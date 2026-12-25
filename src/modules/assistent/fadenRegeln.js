@@ -78,4 +78,4 @@ export function mitWorten(neu, alt, worte) {
 }
 
 /** « Schick Max Muster eine Nachricht: … » : l'ordre se lit dans ce qui précède le texte. Le texte peut parler d'une absence ou d'un Einsatz sans devenir un autre ordre. null : pas une telle phrase. */
-export const briefKopf = (satz) => { const m = /^(Schick .+? eine Nachricht): \S/u.exec(txt(satz)); return m && kontoHandelnAn() ? m[1] : null; };
+export const briefKopf = (satz) => { const m = /^(Schick .+? eine Nachricht): \S/u.exec(txt(satz)); return m && !/^Schick (?:den |der )?(?:Mitfahrern?|Besatzung)(?!\p{L})/iu.test(m[1]) && kontoHandelnAn() ? m[1] : null; };   // die Mitfahrer eines Autos sind nicht die eine Person (S5 25.12) : « Besatzung informieren »

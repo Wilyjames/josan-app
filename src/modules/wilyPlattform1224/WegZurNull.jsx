@@ -19,6 +19,8 @@ import { useGemeinsameListe } from "./daten/liste.js";
 import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { hoeheVon, mitgebracht, getanMerken, schonGetan, wiederOffen } from "./dossierWeg.js";
 import { profilVon, zeitVon } from "./daten/quellen.js";
+import { useHausSchritte } from "./daten/smartHaus.js";
+import { useLohnSchritte } from "./daten/smartLohn.js";
 import { HIER, nachDruck, schrittKey as key, wocheFertig } from "./daten/smartDossier.js";
 import { dingeVon, wegSicht } from "./daten/stadtListe1225.js";
 import "./stil/weg.css";
@@ -27,7 +29,7 @@ export const WEG_VORN = 3;
 const liest = ({ tt }) => <Abschnitt titel={tt("Deine nächsten Schritte")}><p className="wpl-ruhig" role="status" data-anker="wily.smart.liest">{tt("Deine Liste wird gelesen …")}</p></Abschnitt>;
 /** Un problème réglé reste à l'écran avec son résultat, même quand la liste ne le porte plus ; « Rückgängig » le remet à sa place. « Noch nicht bestätigt » : fait ici, mais la liste relue le porte encore. */
 export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null, sonst = null }) {
-  const liste = useGemeinsameListe(ctx), profil = profilVon(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
+  const liste = useGemeinsameListe(ctx), profil = profilVon(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil, lohn, haus }), [liste, minute, entscheidungen, profil, lohn, haus]);
   const vorbei = !!start && !!woche && woche.zaehlt && !woche.schritte.some((x) => x.id === start); useEffect(() => { if (vorbei && mitgebracht()) dossierMerken(null, werJetzt()); }, [vorbei]);   // der Fall, mit dem man in die Stadt ging, steht nicht mehr in der Liste : sein Dossier geht zu
   return woche ? <Weg ctx={ctx} woche={woche} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }

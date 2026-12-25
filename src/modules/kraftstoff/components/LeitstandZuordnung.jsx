@@ -19,7 +19,7 @@ import { euro } from "../../../lib/format.js";
 import { tankbelegeLeitstand } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C5, clé fuhrpark:audit_fix_1208)
-import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   // BA-05 F-01
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   // BA-05 F-01
 
 const STATUS_META = {
   manuell:  { farbe: "gruen",  ic: "🛠", label: "manuell zugeordnet" },
@@ -29,7 +29,7 @@ const STATUS_META = {
   offen:    { farbe: "rot",    ic: "○",  label: "ohne Zuordnung" },
 };
 
-export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, onZuordnen, onAufheben, toast }) {
+export default function LeitstandZuordnung({ wochenFilter = null, lt, kaesten = [], zuordnung = {}, onZuordnen, onAufheben, toast }) {
   const [pickFor, setPickFor] = useState(null);   // belegId ciblé par le panneau
   const [pickKey, setPickKey] = useState("");
   const [note, setNote] = useState("");
@@ -177,7 +177,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
   };
 
   const Section = (schluessel, ic, titel, hinweis) => {
-    const items = gruppen[schluessel] || [];
+    const items = wochenFilter ? wochenFilter.nur(gruppen[schluessel], (t) => t.datum) : gruppen[schluessel] || [];   // die Summen oben zählen weiter alle Belege
     if (!items.length) return null;
     return (
       <section className="sec">
@@ -215,6 +215,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       </div>
     )}
 
+    <KopfWocheZeile filter={wochenFilter} n={wochenFilter ? wochenFilter.nur(liste, (t) => t.datum).length : 0} von={liste.length} />
     {Section("offen", "○", "OHNE ZUORDNUNG — BITTE ZUORDNEN",
       "Schicht-Belege ohne erkannte Baustelle. Manuell einem Baustellenkasten zuordnen.")}
     {Section("auto", "🔗", "AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO)",

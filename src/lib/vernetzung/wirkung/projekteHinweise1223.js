@@ -52,13 +52,17 @@ export const HINWEIS_GESTEN = Object.freeze([
   nur(BEHINDERUNG_GESTE, "projekte.ablauf.nachtragKreislauf", "projekte.mehrleistungAlsNachtrag", "Behinderung: Nachtrag prüfen", ["behinderungId", "projektId", "projektNr", "tag", "art"], darfNachtrag, "Ob eine Behinderung ein Nachtrag wird, entscheidet nur ein Mensch"),
 ]);
 
-async function aushaengeOffen() {
+/** Die Aushänge und wer sie noch nicht bestätigt hat, frisch gelesen (auch für die Erinnerung nach dem Ja, alleTueren1225.js). */
+export async function aushangLeser() {
   const [store, lesungen, stamm, dispoProfile] = await Promise.all([gelesen("state:anschlaege", { items: [] }), gelesen("state:anschlag_lesungen", {}), gelesen(STAMMDATEN_KEY, null), gelesen("state:dispoprofiles", {})]);
   if (!stamm || !Array.isArray(stamm.mitarbeiter)) throw new Error("Stammdaten nicht gelesen");
   const quellen = { mitarbeiter: stamm.mitarbeiter, droles: ["master", ...DROLE_ORDER], istSakra: (m) => istSakra(m && m.funktion), dispoProfile, nurBesetzteRollen: schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER) === true };   // comme MsgsView → SchwarzesBrett
+  return alleAnschlaege(store).map((a) => ({ a, offen: offeneLeser(a, lesungen, quellen) }));
+}
+async function aushaengeOffen() {
   const heute = heuteIso(); const ab = berlinTagPlus(heute, -AUSHANG_BIS); const bis = berlinTagPlus(heute, -AUSHANG_AB);
-  return alleAnschlaege(store).map((a) => ({ a, stand: txt(inhaltStandVon(a) || a.ts) })).map((x) => ({ ...x, vom: x.stand ? berlinTag(x.stand) : "" }))
-    .filter(({ a, vom }) => txt(a.id) && vom && vom >= ab && vom <= bis && offeneLeser(a, lesungen, quellen).length > 0)
+  return (await aushangLeser()).map(({ a, offen }) => ({ a, offen, stand: txt(inhaltStandVon(a) || a.ts) })).map((x) => ({ ...x, vom: x.stand ? berlinTag(x.stand) : "" }))
+    .filter(({ a, vom, offen }) => txt(a.id) && vom && vom >= ab && vom <= bis && offen.length > 0)
     .map(({ a, stand, vom }) => ({ schluessel: `pj.aushangOffen:${txt(a.id)}:${stand}`, ctx: { aushangId: txt(a.id), vom, gueltigBis: txt(a.gueltigBis) } }));
 }
 

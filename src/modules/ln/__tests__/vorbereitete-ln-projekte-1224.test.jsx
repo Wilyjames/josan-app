@@ -15,10 +15,10 @@ const reihen = (h) => [...h.matchAll(/data-dossier="([^"]+)"/g)].map((m) => m[1]
 
 describe("Vorbereitete LN der Projekte", () => {
   it("un onglet de la première zone, avec son nombre ; l'entrée du module ne change pas", () => {
-    expect(zoneSegs("pruefen")).toEqual(["pruefen", "projekte"]); expect([zoneVonSeg("projekte"), segAn("projekte")]).toEqual(["pruefen", "projekte"]);
+    expect(zoneSegs("pruefen")).toEqual(["pruefen", "offen", "projekte"]); expect([zoneVonSeg("projekte"), segAn("projekte")]).toEqual(["pruefen", "projekte"]);
     const h = renderToStaticMarkup(<LnStrukturReiter seg="pruefen" setSeg={() => {}} badge={{ projekte: 4 }} />);
     expect(h).toContain('data-ln-seg="projekte"'); expect(h).toContain("Vorbereitete LN der Projekte"); expect(h).toContain(">4</span>");
-    expect(renderToStaticMarkup(<LnStrukturReiter seg="pruefen" setSeg={() => {}} da={(s) => s !== "projekte"} />)).toBe("");   // Postfach sans projets : l'écran d'hier
+    expect(renderToStaticMarkup(<LnStrukturReiter seg="pruefen" setSeg={() => {}} da={(s) => s !== "projekte"} />)).not.toContain("projekte");   // Postfach sans projets : l'onglet n'est pas là
     expect(renderToStaticMarkup(<LnStrukturSicht seg="projekte" projekte={() => <i>LISTE</i>} />)).toContain("<i>LISTE</i>");
   });
   it("le mot « Vorbereitet » reste, aussi quand rien ne manque", () => {
