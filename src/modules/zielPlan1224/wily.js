@@ -94,7 +94,7 @@ export function planKarte(p, anders = "") {
   const zeile = [anders || p.bevorzugt, `${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team`,
     `${p.personen} eigene ${p.personen === 1 ? "Person" : "Personen"}${p.externPosten ? `, ${p.externPosten} Posten extern` : ""}`,
     p.nachweisOffen ? `${p.nachweisOffen} ${p.nachweisOffen === 1 ? "Nachweis" : "Nachweise"} zu bestätigen` : "", ...luecken,
-    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
+    p.anfahrt && p.anfahrt.gelesen ? `Anfahrt: ${p.anfahrt.text}${!p.betraegeVerborgen && p.anfahrt.sprit ? `, ${p.anfahrt.sprit.text}` : ""}` : "", !p.betraegeVerborgen && p.kosten ? `Kosten: ${p.kosten}` : ""].filter(Boolean);
   return { text: punkt(planSatz(p)), block: "zwilling_drei_plaene", karte: { name: `Plan ${p.buchstabe} · ${p.titel}`, pastille: `${p.stunden} besetzt`, zeile: zeile.join("\n"), sprich: `Plan ${p.buchstabe}, ${p.titel}: ${p.stunden} besetzt, ${p.schichten} von ${p.schichtenGefragt} Schichten mit ganzem Team` } };
 }
 
