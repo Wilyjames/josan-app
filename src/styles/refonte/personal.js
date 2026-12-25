@@ -187,7 +187,7 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 /* 23.12 · CSS-BUERO. « Stunden ohne Person » en sombre : la carte lit --bg, que personne ne pose ; elle restait blanche sous un texte clair (1,21). */
 [data-anker="ze-ohne-person-dialog"]{--bg:var(--flaeche)}
 /* « Nachweise, die vor einer geplanten Schicht ablaufen » : dès la cinquième, la liste défile dans sa boîte (longues listes, ordre du Chef) */
-@media screen{.shell .content [data-anker="vorschau.verwaltung"]>.sec-b:has(.kf-item:nth-child(5)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen{.shell .content [data-anker="vorschau.verwaltung"]>.sec-b:has(.kf-item:nth-child(31)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 .psp-funktionen{flex-wrap:wrap;margin-top:var(--sp-2)}
 @media (max-width:40rem){
 /* l'écart des cartes vient de la colonne (gap) : il ne compte plus deux fois ; les boutons d'une carte de liste suivent la carte et ne se collent plus sur son texte */
