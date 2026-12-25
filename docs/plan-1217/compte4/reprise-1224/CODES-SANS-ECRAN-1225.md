@@ -7,7 +7,7 @@ Calculé sur le train 47 : 7 844 fichiers, 7 608 ouverts par l'app, **236 ouvert
 | Écran | Fenêtre | Fait |
 |---|---|---|
 | dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | |
-| tagesbericht/KommAutopilotKarte | Z1 | |
+| tagesbericht/KommAutopilotKarte | Z1 | branché : Leitwerk › Entscheidungen & Abläufe, sous « Das Netz arbeitet selbst » (2ed8dfa9190, image bilder-revenir-1225/z1-kommunikation-karte.jpg) |
 | v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | |
 | ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; pas encore vu en image (il faut une personne à deux Schichten) |
 | wilyPlattform1224/SmartKarte | S1 | |
@@ -246,3 +246,8 @@ src/styles/wochenplanPremium.js
 - Portes de module, sans contenu à eux : `lohn/index.js`, `statistik/index.js`. Les écrans prennent les fichiers directement.
 - Mesures et preuves, sans rien à montrer : `zwillingRegler/abdeckungSignaleGlocke.js`, `ankerEntscheid.js`, `verhalten/faehigkeiten.js` (scripts/zwilling).
 - Lohn, étalon des essais : `stundenzettelRegel.js` (la règle des feuilles, contre laquelle la paie est vérifiée), `nachweisGrundzeile.js`. Outils d'une seule fois : `lnAbgleichVergleich.js` (avant / après septembre et octobre), `vertragVerlaufNachtrag.js`. Pas de changement de paie sans le Chef.
+
+## Z1, 25.12. : les trois fichiers de audit et tagesbericht
+- `tagesbericht/kommAutopilot.js` : **branché** avec la carte « Kommunikation » (2ed8dfa9190).
+- `tagesbericht/verteilungDienst.js` : remplacé. Il servait la carte « Verteilung übernehmen », retirée exprès le 13.12. (73e24ccd275, clé zwilling:alt_rueckbau_1213) ; seul un essai l'ouvre encore.
+- `audit/index.js` : porte de module, sans contenu à lui. Les écrans du Audit sont ouverts directement.
