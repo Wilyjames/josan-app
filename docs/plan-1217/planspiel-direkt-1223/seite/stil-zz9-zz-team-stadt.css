@@ -13,3 +13,22 @@
 @media (prefers-reduced-motion:no-preference){#teamw .teamw-l{stroke-dasharray:100;animation:teamw .7s ease-out both}@keyframes teamw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}}
 /* Die Namen bleiben über dem Strich lesbar */
 #szene:has(#teamw) #welt2{z-index:1}#szene:has(#teamw) #schilder{z-index:2}
+/* Die kleine Karte am Gebäude, „Danach“ und das Schild am Brief (team-brief.js) */
+#filmk.briefk{z-index:20;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px}
+@media(max-width:950px){#filmk.briefk{width:calc(100% - 24px)}}
+#filmk.briefk h3{font-size:16px;line-height:22px;margin-bottom:10px}
+.bk-l{display:grid;max-height:min(262px,38vh);overflow-y:auto;overscroll-behavior:contain}   /* mehr als vier: Die halbe Zeile zeigt, dass es weitergeht ; der Knopf bleibt stehen */
+.bk-z{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--haar);background:none;color:inherit;font:inherit;text-align:start}
+button.bk-z{cursor:pointer}button.bk-z:hover b{text-decoration:underline}
+.bk-z>i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--mint,#61ebc5)}.bk-z>i.neu{background:#8fc4ff}
+.bk-z b{display:block;font-size:14.5px;line-height:20px;font-weight:600}.bk-z small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}
+#filmk .bk-h,#filmk .bk-h:hover{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:10px;background:var(--mint,#61ebc5);color:#06231b;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+#rahmen .smart>.briefe{padding:18px 0 10px;border:0;border-top:1px solid var(--haar)}#rahmen .smart>.briefe .uebh{margin:0 0 6px;font-size:15px;line-height:22px;font-weight:600;letter-spacing:0}
+#seite .briefz .st{color:var(--mint,#61ebc5);font-size:13.5px;white-space:nowrap}
+.bk-w{display:none;position:absolute;left:0;top:0;width:max-content;padding:8px 13px;border:1px solid var(--haar);border-radius:12px;background:#0b1c29f2;color:#fff;box-shadow:0 6px 22px #0009;transform:scale(var(--tk,1)) translate(26px,-34px);transform-origin:0 0}
+.bk-w b{display:block;font-size:14px;line-height:20px;font-weight:600}.bk-w small{font-size:12.5px;line-height:17px;color:#b9cbd8}
+.ffk[data-z=unterwegs]~.bk-w{display:block}
+/* Solange ein Brief unterwegs ist, liegt er mit seinem Schild über den Namen */
+html.film #szene:has(.ff[data-id^="team:"]>[data-z=unterwegs]) #welt2.filmt{z-index:4}
+.ff:is(.ff-nachricht,.ff-anforderung,.ff-aufgabe) .ffk[data-z=unterwegs]{transform:scale(calc(var(--fs,1)*2.7))}
+#filmk .bk-h:hover{filter:brightness(1.07)}#filmk :is(.bk-h,.bk-z):focus-visible{outline:2px solid #fff;outline-offset:2px}
