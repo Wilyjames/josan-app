@@ -213,3 +213,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224016700 | signal_name_ersatz_eilt_1225 (une ligne dans signal_namen_1223) | Z1, c4/z1-memoire-1225 |
 | 20261224016800 | zwilling_ersatz_schreibt_1225 (le serveur inscrit l'Ersatz, « Wily (automatisch) », clé éteinte ; après 016200) | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |
 | 20261224017300 | gedaechtnis_loesungen_1225 (la mémoire du compte reçoit la liste « loesungen » : quel bouton la personne prend d’habitude ; mêmes portes, mêmes droits) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |
+| 20261224017400 | nur_neues_lesen_1225 (une réponse identique ne voyage plus) | Z1, c4/z1-weniger-abrufe-1225 |
