@@ -1,9 +1,10 @@
 // S5 25.12.2026 — was auf einer Karte fehlt, steht als Knopf da : der ganze Satz mit dem Wert, vorher gelesen.
 import { describe, it, expect } from "vitest";
-import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten, istAngabe, angabeSatz, istWert, wertAufKarte } from "../../modules/assistent/fehltKnopf1225.js";
+import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten, istAngabe, istWert, wertAufKarte } from "../../modules/assistent/fehltKnopf1225.js";
 const jetzt = new Date("2026-12-25T10:00:00Z");
 const karte = (text, zeilen = [], titel = "T") => ({ titel, blockiert: true, auftrag: { schritte: [] }, entwurf: { zeilen }, pruefungen: [{ art: "halt", stand: "verweigert", text }] });
 const gut = (titel = "T") => ({ titel, blockiert: false, auftrag: { schritte: [{}] }, entwurf: { zeilen: [] }, pruefungen: [] });
+const angabeSatz = (q, b, satz, x) => wertAufKarte(b, satz, q, { ...x, angabe: true, kurz: false });   // eine Tür für beides
 describe("fehltKnopf1225", () => {
   it("liest, was fehlt", () => {
     for (const [t, a] of [["An welchem Tag? Zum Beispiel: x", "tag"], ["Von wann bis wann? Zum Beispiel: Beantrage Urlaub", "zeitraum"], ["Von wann bis wann hast du gearbeitet? Zum Beispiel: Melde", "uhrzeit"], ["Welche Rechnung? Sie muss", "liste"], ["Für wen? Zum Beispiel: Genehmige", "person"], ["Wie viel brauchst du?", "betrag"], ["Mit wem möchtest du tauschen?", "mitWem"], ["Welcher Tag ist falsch?", "tagVorbei"], ["Wily braucht den Zeitraum.", "zeitraum"], ["Auf welche Baustelle? Es fehlt der Name des Kastens.", "ort"], ["Dieser Tag kommt erst noch.", null]]) expect([t, fehlArt(t)]).toEqual([t, a]);

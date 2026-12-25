@@ -118,7 +118,7 @@ export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
 /** Der ganze Auftrag mit der Angabe darin, vorher gelesen wie getippt ; `null` : die Karte kommt damit nicht weiter, der Satz geht seinen eigenen Weg. */
-export async function angabeSatz(q, befehl, satz, { lies } = {}) {
+async function angabeSatz(q, befehl, satz, { lies } = {}) {
   const ende = (t) => (/\d\.\d{1,2}\.$/u.test(t) ? t : t.replace(/[\s.!]+$/u, "")), r = ende(txt(q)), s = txt(satz).replace(/[\s.!?]+$/u, ""), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, text = i > 0 ? s.slice(i + 1).trim() : "", halt = haltText(befehl), arten0 = [...new Set([fehlArt(halt), ...arten(kernVon(halt))].filter(Boolean))];
   const geld = /betrag|stundensatz|preis|kosten/iu.test(halt) && !/€|euro/iu.test(r) ? r.replace(/(^|[^\d.,])(\d{1,5}(?:[.,]\d{1,2})?)(?![\d.,]|\s*uhr)/u, (_, v, z) => `${v}${euroGesagt(z, true)}`) : r;
   const formen0 = (w) => [...(text ? [`${kopf}: ${text}, ${w}`, `${kopf} ${w}: ${text}`] : [`${kopf}: ${w.charAt(0).toUpperCase()}${w.slice(1)}`]), ...arten0.flatMap((a) => anPlatz(a, kopf, w).map((k) => (text ? `${k}: ${text}` : k))), ...(text ? [] : [`${kopf} ${w}`, `${kopf} für ${w}`])];
@@ -135,7 +135,8 @@ export async function angabeSatz(q, befehl, satz, { lies } = {}) {
 export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne)(?![\p{L}])/iu.test(s); };
 const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
-export async function wertAufKarte(befehl, satz, wert, { lies, welt = null } = {}) {
+export async function wertAufKarte(befehl, satz, wert, { lies, welt = null, angabe = false, kurz = true } = {}) {
+  if (angabe) { const neu = typeof lies === "function" ? await angabeSatz(wert, befehl, satz, { lies }).catch(() => null) : null; if (neu || !kurz) return neu; }   // A5 : auch « treffpunkt ist um sechs », nicht nur der nackte Wert
   if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
   if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert) || keineAdresse(befehl, wert)) return null;
   const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;

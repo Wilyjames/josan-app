@@ -47,6 +47,9 @@ describe("eine Frage geht zum richtigen Thema", () => {
     ["lohn", "wer hat an heiligabend gearbeitet", "plan-f1"], ["lohn", "was muss ich gesa noch vom tanken abziehen", "fuel-f3"], ["lohn", "isch d abrechnung november für alle naus oder hängt no oine", "lohn-f16"], ["lohn", "minusstunden dezember", "lohn-f6"], ["lohn", "was kosten uns die mietgeräte im dezember", "wi-f17"],
     ["projektmanager", "stunden soll ist probeheim, wo steh ick", "pro-f3"], ["projektmanager", "haben wir in modellingen mehr stunden gemacht als geplant", "pro-f3"], ["projektmanager", "wer ist unser mann vor ort in testdorf", "plan-f15"], ["projektmanager", "wer hat 'n sa schein und is sonnabend nich verplant", "plan-f29"], ["projektmanager", "kriegen wir sechs leute für übungstal zusammen", "plan-f29"], ["qm", "is die Warnleuchte die da ausgefallen is eischentlich ersetzt worn in Probeheim", "qm-f3"],
   ])("%s : %s → %s", (d, q, id) => expect(frage(q, d)).toBe(id));
+  it("was es schon gab, bleibt : wer Minusstunden hat, die Adresse eines Hauses, zwei Tage als Wort", () => {
+    expect(frage("Wer hat Minusstunden?", "lohn")).not.toBe("lohn-f6"); expect(frage("Welche Adresse hat Haus Übungsblick?", "unterkunft")).not.toBe("plan-f14"); expect(geglaettet("Urlaub am zweiten Januar, nee am vierten")).toMatch(/4\. Januar/u);
+  });
   it("ein Befehl mit denselben Wörtern bleibt ein Befehl", () => { for (const q of ["Tausch das Auto der Fahrt nach Übungstal Tunnel morgen gegen den Kombi 4", "Ändere die Adresse der Baustelle Musterstadt auf Bahnhofstraße 21"]) expect(frage(q, "fahrgemeinschaft"), q).toBe(null); });
   it("« ab vierte januar » ist ein Tag, kein Monat", () => { expect(geglaettet("platz ab vierte januar")).toBe("platz ab 4. januar"); expect(geglaettet("arbeiten wir an erste januar")).toBe("arbeiten wir am 1. januar"); expect(geglaettet("im vierten quartal")).toBe("im vierten quartal"); });
 });
