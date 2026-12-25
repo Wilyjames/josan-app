@@ -21,9 +21,9 @@
 //  Clés : « kv:kopf:<clé> » (la tête d'une clé app_state, storage.js sKopf),
 //  « rpc:<nom>:<corps>|<jeton> » (une porte de TEAM_LESER, src/supabase.js).
 // ============================================================
-import { versetztFetch } from "./versetzt1223.js"; import { schalterAn } from "../data/backendFlag.js";
+import { versetztFetch } from "./versetzt1223.js"; import { schalterAn, schalterAnGemerkt } from "../data/backendFlag.js";
 import { LESE_RPCS, VOLATILE_LESER } from "./leseAufrufe.js";
-import { aufSchreiben } from "./storage.js"; import { STILL_SCHALTER, VERSTECKT_MS, stillLesen, stillNachZeugnis, schluesselDer, istReleve } from "./stillLesen1225.js"; import { NUR_NEUES_SCHALTER, nurNeues } from "./nurNeues1225.js";
+import { aufSchreiben } from "./storage.js"; import { STILL_SCHALTER, VERSTECKT_MS, stillLesen, stillNachZeugnis, schluesselDer, istReleve } from "./stillLesen1225.js"; import { NUR_NEUES_SCHALTER, nurNeues } from "./nurNeues1225.js"; import { teileGeneration, teileLaden, teileMerken } from "./geraetTeile1224.js";
 
 export const FRISCHE_SCHALTER = "lesen:frische_15s";
 export const FRISCHE_MS = 15_000;
@@ -44,7 +44,7 @@ export function stillZeugnisNehmen(z) { imWorker = true; stillSeit = stillNachZe
 const stillAn = () => { try { return !!stillSeit && schalterAn(STILL_SCHALTER); } catch { return false; } };
 export const STILL = stillLesen({ an: stillAn, still: (k, ab) => { try { return !!stillSeit && stillSeit(k, ab) === true; } catch { return false; } } });
 
-export const NUR_NEUES = nurNeues({ an: () => { try { return schalterAn(NUR_NEUES_SCHALTER); } catch { return false; } } });   // Z1 25.12 (lesen:nur_neues_1225, AUS) : une réponse identique ne voyage plus
+export const NUR_NEUES = nurNeues({ an: () => { try { return schalterAnGemerkt(NUR_NEUES_SCHALTER); } catch { return false; } }, geraet: { laden: teileLaden, merken: teileMerken, generation: teileGeneration } });   // Z1 25.12 (lesen:nur_neues_1225, AUS) : une réponse identique ne voyage plus
 
 export function frischeAn() {
   try { return schalterAn(FRISCHE_SCHALTER); } catch { return false; }

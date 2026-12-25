@@ -193,7 +193,6 @@ const DYNAMISCHE_STELLEN = [
   //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
   "lib/dokument/zeitraumKette.js  key",
   // 23.12.2026 (A1, écran de démarrage) : `lesen(ablage, k)` ne reçoit que PLAN (« v2:planung:funkloch ») et FILE (« ausstand:schreiben ») du même fichier ; lit, n'écrit rien — lu, sain.
-  "lib/geraetHaelt1223.js  k",
   // 02.11.2026 (r363.8, 33d658691 — Treffpunkt als Karten-Link) : `kurzLinkPunkt`
   //  lit et pose `key = await cacheSchluessel("geolink:", u)`, toujours
   //  « geolink:<empreinte> » (le lien lui-même n'entre jamais dans le nom, n°443),

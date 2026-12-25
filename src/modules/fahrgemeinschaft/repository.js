@@ -649,7 +649,7 @@ async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohne
       ziel: { view: "fahrgemeinschaft" } });
   if (fg.fahrzeugId && fg.fahrzeugId !== "privat")
     await melde({ an: "dispo:fuhrpark", typ, prioritaet: "info", titel,
-      text: `${text} · Fahrzeug ${fg.kennzeichen || fg.fahrzeugId}`,
+      text: fg.kennzeichen ? text : `${text} · mit Dienstfahrzeug`,   // das Kennzeichen steht schon in `text` ; die interne Nummer sagt niemandem etwas (25.12.2026)
       ziel: { view: "fahrgemeinschaft" } });
 }
 

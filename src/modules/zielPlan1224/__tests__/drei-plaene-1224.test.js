@@ -32,6 +32,9 @@ describe("lire le but", () => {
     expect(tage({ heute: "2026-12-03", uhrJetzt: "21:00" })[0]).toEqual([4]);
     const [leer, , r] = tage({ heute: "2026-12-03", uhrJetzt: "05:00" }, { ...ZIEL, tage: [0, 1] });
     expect(leer).toEqual([]); expect(r.plaene).toEqual([]); expect(r.satz).toBe("Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche.");
+    //  aucune semaine dite et rien à planifier dans celle-ci : la suivante, dit tel quel (25.12.)
+    const f = dreiPlaene(STAND, { heute: "2026-11-27", uhrJetzt: "23:30", rolle: "chefin", ziel: { baustelle: "Baustelle X", anzahl: 3 } }); expect(f.ziel.woche.montag).toBe("2026-11-30"); expect(f.plaene.length).toBeGreaterThan(0); expect(f.ziel.annahmen[0].text).toMatch(/^Annahme: KW 49 .*denn in dieser Woche ist es dafür schon zu spät\.$/);
+    expect(dreiPlaene(STAND, { heute: "2026-11-26", uhrJetzt: "05:00", ziel: { baustelle: "Baustelle X", anzahl: 3, tage: [0] } }).ziel.woche.montag).toBe("2026-11-30");
     expect(dreiPlaene(STAND, { heute: "2026-12-05", ziel: { baustelle: "Baustelle X" } }).fehlt).toEqual(["2026-12-07"]);
   });
   it("la KW sans année est la prochaine : KW 2 dite le 24.12.2026 est celle du 11.01.2027", () => {

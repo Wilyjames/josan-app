@@ -40,6 +40,7 @@ describe("Der Zwilling löst · Lohn", () => {
     const T = lohnLoesenTueren(H), F = LOHN_LOESEN_TUER.FREI, d = { dinge: ["lohnschritt:freigabe"] };
     await T[`${F}Vorab`](d, EL); expect(n).toBe(0); await T[`${F}Vorab`](d, LO); expect([n, H.tat.length]).toEqual([1, 0]);
     expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(1); await T[F](d, LO); expect(n).toBe(2);
+    await T[`${F}Vorab`](d, LO); await T[`${F}Vorab`](d, LO); expect(n).toBe(3); await T[F](d, LO); expect(n).toBe(3); n = 2;   // der Knopf erscheint und wird gleich gedrückt : ein Lesen, nicht zwei
     tot = true; await T[`${F}Vorab`](d, LO); tot = false; expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(4);
   });
   it("nächster Schritt « Stunden » : je Person eine Anfrage mit ihren eigenen Schichten, und zurück", async () => {

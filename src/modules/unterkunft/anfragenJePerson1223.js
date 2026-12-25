@@ -15,7 +15,7 @@ export function anfragenJePerson(liste = []) {
   return [...je.values()].sort((a, b) => String(a.von || "9").localeCompare(String(b.von || "9")) || a.baustelle.localeCompare(b.baustelle, "de") || a.name.localeCompare(b.name, "de"));
 }
 
-const TEIL = { "Baustellen-Adresse": "die Adresse der Baustelle (Reiter „Baustellen & Adressen“)", "PLZ/Ort der Baustelle": "Postleitzahl oder Ort der Baustelle (Reiter „Baustellen & Adressen“)", Startadresse: "die Startadresse der Person (Personalstamm)" };
+const TEIL = { "Baustellen-Adresse": "die Adresse der Baustelle (Reiter „Baustellen & Adressen“)", "PLZ/Ort der Baustelle": "Postleitzahl oder Ort der Baustelle (Reiter „Baustellen & Adressen“)", Startadresse: "die Startadresse der Person (Personalstamm)", "PLZ/Ort der Startadresse": "Postleitzahl oder Ort der Startadresse (Personalstamm)" };
 /** Warum diese Person in der Liste steht, in einem Satz: die Regel ist `maBedarfStufe` (Nähe nach Postleitzahl), hier nur gesagt. */
 export function bedarfGrund(p) {
   if (!p) return "";

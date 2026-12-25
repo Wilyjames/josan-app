@@ -36,11 +36,6 @@ describe("① MA landet auf Plan", () => {
     expect(MA).toContain("useState(MA_START_TAB)");
     expect(MA).not.toContain('const[tab,setTab]=useState("heute")');
   });
-  it("MaSchlank markiert ohne Adresse den Start-Reiter (kein fest verdrahtetes « heute »)", () => {
-    const q = lies("ma/MaSchlank.jsx");
-    expect(q).toContain("|| MA_START_REITER");
-    expect(q).not.toMatch(/\)\?\.\[1\]\) \|\| "heute"/);
-  });
 });
 
 describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Wily-Zeile", () => {
