@@ -1366,7 +1366,7 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:808",
+    "src/modules/assistent/components/AssistentFrage.jsx:817",
     "src/modules/assistent/components/AssistentFrage.jsx:817",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"

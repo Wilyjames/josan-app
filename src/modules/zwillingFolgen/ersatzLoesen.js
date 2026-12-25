@@ -50,14 +50,14 @@ export function schichtenVon(ding, alle, weeks, { heute, person = null, antraege
   return ding.tag ? alle.filter((s) => s.iso === ding.tag) : [];
 }
 
-/** Qui a refusé ou écrit « Kann nicht » pour ces Schichten : le plan les porte encore, le moteur doit les savoir partis. → { [schichtId]: [{ name, maId }] } */
-export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs = undefined } = {}) {
+/** Qui a refusé ou écrit « Kann nicht » pour ces Schichten : le plan les porte encore, le moteur doit les savoir partis. → { [schichtId]: [{ name, maId }] } ; `wartet` (un objet vide) reçoit, de la même forme, qui n'a pas encore répondu. */
+export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs = undefined, wartet = null } = {}) {
   const [B, { wochenStatus }, { absagePruefer }] = await Promise.all([bestaetigung || import("../bestaetigung/repository.js").then((m) => m.bestaetigungRepository), import("../bestaetigung/logic.js"), import("../../lib/planung/absageImPlan1223.js")]);
   const M = msgs !== undefined ? msgs : await import("../assistent/handelnBueroHilfe.js").then((m) => m.stand("state:msgs", [])).catch(() => null), aus = {};
   for (const tag of new Set(schichten.map((s) => s.weekTag))) {
     const week = weeks.find((w) => txt(w.tag) === tag), d = await B.list(tag); if (!d) throw new Error("Die Bestätigungen sind gerade nicht gelesen.");
     const st = wochenStatus(week, d.conf || {}, d.conf2 || {}), kann = absagePruefer({ msgs: M, week, statusMap: st, immer: true });
-    for (const s of schichten.filter((x) => x.weekTag === tag)) for (const p of s.leute) { const e = st.get(`${tag}_${s.block}_${s.tag}_${p.pi}`); if ((e && e.st === "abgelehnt") || kann(p, s.block, s.tag, p.pi)) (aus[s.id] ||= []).push({ name: p.name, maId: p.maId }); }
+    for (const s of schichten.filter((x) => x.weekTag === tag)) for (const p of s.leute) { const e = st.get(`${tag}_${s.block}_${s.tag}_${p.pi}`); if ((e && e.st === "abgelehnt") || kann(p, s.block, s.tag, p.pi)) (aus[s.id] ||= []).push({ name: p.name, maId: p.maId }); else if (wartet && !(e && e.st === "bestaetigt")) (wartet[s.id] ||= []).push({ name: p.name, maId: p.maId }); }
   }
   return aus;
 }
