@@ -323,3 +323,12 @@ Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image ca
 | Projekte : Register et Katalog quand « Projekte » est ouvert | leurs propres onglets, un clic | non ; déjà ainsi le 17.12. |
 
 Aucune des douze n'est à la fois sans mot du Chef et sans autre endroit : rien à remettre ici.
+
+### Z3, 25.12., 14:52 : les 14 autres profils (17.12. contre le train 51, 1440 et 390)
+4 113 écrans et onglets ouverts sur la tête, 0 faute. Une liste par profil : `z3-inventar-1225/<profil>.txt` (noms inventés).
+- **Aucune règle CSS de plus** ne cache un titre, un bouton ou un onglet : les mêmes que chez l'Administrator.
+- **Presque tout ce qui est « weg » a changé de nom** : « Netto h » → « Netto Std. », « Erlös je Baustelle » → « Eingegangen je Baustelle », « App-Cache leeren & neu laden » → « App neu laden », « Ergebnis » → « Ergebnis mit Plan », les lignes « # fehlt » du plan disent maintenant « Material fehlt » ou « Person fehlt ».
+- **Une vraie perte, réparée** : QM, Entscheidungen : la recherche, les cinq filtres et les boutons de chaque carte n'étaient revenus le 24.12. que pour la direction et l'Administrator. Remis pour QM.
+- **Les droits, pas l'écran** : QM « Ziel anlegen » (23.12., le serveur refusait déjà), « Matrix füllen » pour qui ne planifie pas, Teamleiter « Lohn automatisch » (à confirmer par MA-3, qui tient Teamleiter, Lohn, Verwaltung et Kraftstoff).
+- **Voulu par le Chef** : Lage (23.12., 19:40 : la Lage connue en haut, le reste dans « Mehr zur Lage »), « Mein digitaler Zwilling » (la ville).
+**L'essai avant une pose** ne rougit plus que pour une perte neuve : `vergleich.mjs A B --bekannt scripts/vor-der-pose/bekannt-1712.json`. Essayé à l'envers : la recherche retirée chez l'Administrator sort seule en rouge.

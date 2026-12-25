@@ -1,0 +1,266 @@
+# teamleiter : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	teamleiter-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	teamleiter-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	teamleiter-1440	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	teamleiter-390	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	teamleiter-1440	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	teamleiter-390	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	teamleiter-1440	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	teamleiter-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	teamleiter-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	teamleiter-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	teamleiter-1440	assistent	Feld: Frage an Josan	
+weg	teamleiter-390	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	teamleiter-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	teamleiter-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	teamleiter-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	teamleiter-390	assistent	Feld: Frage an Josan	
+weg	teamleiter-1440	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	teamleiter-1440	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	teamleiter-1440	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	teamleiter-1440	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	teamleiter-1440	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	teamleiter-390	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	teamleiter-390	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	teamleiter-390	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	teamleiter-390	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	teamleiter-390	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	teamleiter-1440	datencenter	Reiter: Zu klären	
+weg	teamleiter-1440	datencenter	Knopf: Nur unerledigte	
+weg	teamleiter-1440	durchfuehrung	Knopf: # Beendet	
+weg	teamleiter-390	durchfuehrung	Knopf: # Beendet	
+weg	teamleiter-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+schnitt	teamleiter-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	teamleiter-1440	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	teamleiter-1440	finanzen	Spalte: Einnahmen	
+weg	teamleiter-1440	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	teamleiter-1440	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	teamleiter-1440	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	teamleiter-1440	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+weg	teamleiter-390	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	teamleiter-390	finanzen	Spalte: Einnahmen	
+weg	teamleiter-390	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	teamleiter-390	finanzen › Überblick	Knopf: nicht gemessen GEWINN Dezember #	
+weg	teamleiter-390	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	teamleiter-390	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+schnitt	teamleiter-390	fuel	Titel: Kraftstoff	
+schnitt	teamleiter-390	fuel › Belege & Konten #	Reiter: Postfach	
+schnitt	teamleiter-390	fuel › Belege & Konten #	Reiter: Ausgabe · Rückgabe	
+schnitt	teamleiter-390	fuel › Lexoffice	Reiter: Anfragen #	
+weg	teamleiter-1440	koord	Titel: ESKALATIONEN & RADAR ( # )	
+schnitt	teamleiter-390	koord	Titel: Koordination	
+weg	teamleiter-390	koord	Titel: ESKALATIONEN & RADAR ( # )	
+weg	teamleiter-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	teamleiter-1440	lage	Titel: Deine Schritte nach Profil	
+weg	teamleiter-1440	lage	Knopf: Abläufe zeigen	
+weg	teamleiter-1440	lage	Titel: Heute nichts für dich	
+weg	teamleiter-1440	lage	Knopf: Abwesenheit ungeklärt Abwesenheiten, die ungeklärt sind #	
+weg	teamleiter-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	teamleiter-1440	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	teamleiter-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	teamleiter-1440	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	teamleiter-1440	lage	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+weg	teamleiter-1440	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	teamleiter-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	teamleiter-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	teamleiter-390	lage	Titel: Hält die Organisation: Aufgaben, Ziele, Ablaufschritte.	
+weg	teamleiter-390	lage	Knopf: Jetzt öffnen	
+weg	teamleiter-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	teamleiter-390	lage	Titel: Deine Hebel	
+weg	teamleiter-390	lage	Knopf: Abschließen (geprüft) / Unzureichend	
+weg	teamleiter-390	lage	Knopf: Fakt: Delegieren / Übernehmen	
+weg	teamleiter-390	lage	Knopf: Organisation akzeptieren	
+weg	teamleiter-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	teamleiter-390	lage	Titel: Was bei dir liegt	
+weg	teamleiter-390	lage	Titel: Deine Schritte nach Profil	
+weg	teamleiter-390	lage	Knopf: Abläufe zeigen	
+weg	teamleiter-390	lage	Titel: Heute nichts für dich	
+weg	teamleiter-390	lage	Titel: Signale #	
+weg	teamleiter-390	lage	Titel: Vertretung	
+weg	teamleiter-390	lage	Titel: Heute zuerst	
+weg	teamleiter-390	lage	Knopf: Abwesenheit ungeklärt Abwesenheiten, die ungeklärt sind #	
+weg	teamleiter-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	teamleiter-390	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	teamleiter-390	lage	Titel: Deine Aufgaben	
+weg	teamleiter-390	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	teamleiter-390	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	teamleiter-390	lage	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+weg	teamleiter-390	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	teamleiter-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	teamleiter-390	lage	Titel: Alle Aufgaben #	
+weg	teamleiter-390	lage	Titel: Ablauf-Kontrolle	
+weg	teamleiter-390	lage	Titel: Vorausblick	
+weg	teamleiter-390	lage	Titel: Deckung je KW	
+weg	teamleiter-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	teamleiter-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	teamleiter-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	teamleiter-390	lage	Titel: Machbarkeit je KW	
+weg	teamleiter-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	teamleiter-390	lage	Titel: Prognose gegen Ist	
+weg	teamleiter-390	lage	Titel: Ketten	
+weg	teamleiter-390	lage	Knopf: Ketten öffnen	
+weg	teamleiter-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	teamleiter-390	lage	Knopf: Erneuerung als Kette vorbereiten	
+weg	teamleiter-390	lage	Knopf: Ersatz als Kette vorbereiten	
+weg	teamleiter-390	lage	Titel: Wartet auf dich	
+weg	teamleiter-390	lage	Titel: Compliance-Radar	
+weg	teamleiter-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	teamleiter-1440	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	teamleiter-1440	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	teamleiter-1440	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	teamleiter-390	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	teamleiter-390	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	teamleiter-390	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	teamleiter-1440	lohn	Knopf: Hochladen	
+weg	teamleiter-1440	lohn	Titel: Abgelegte Abrechnungen (#)	
+weg	teamleiter-390	lohn	Knopf: Hochladen	
+weg	teamleiter-390	lohn	Titel: Abgelegte Abrechnungen (#)	
+weg	teamleiter-1440	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	teamleiter-1440	lohnauto	Knopf: # Kein Stundensatz hinterlegt ›	
+weg	teamleiter-1440	lohnauto	Knopf: # Vertragsart fehlt — Abwesenheit unbezahlt ›	
+weg	teamleiter-1440	lohnauto	Knopf: DATEV	
+weg	teamleiter-1440	lohnauto	Knopf: Alle prüfbaren freigeben ( # )	
+weg	teamleiter-1440	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	teamleiter-1440	lohnauto	Knopf: Lohn freigeben	
+weg	teamleiter-1440	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	teamleiter-1440	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	teamleiter-1440	lohnauto	Knopf: Dario Beispiel # Schichten warten auf Konstat # × ohne Satz 	
+weg	teamleiter-1440	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	teamleiter-1440	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	teamleiter-1440	lohnauto	Knopf: Gesa Platzhalter # Schicht wartet auf Konstat # × ohne Satz 	
+weg	teamleiter-1440	lohnauto	Knopf: # offen	
+weg	teamleiter-1440	lohnauto	Titel: Was den Abschluss aufhält	
+weg	teamleiter-1440	lohnauto › Mitarbeiter-Verlauf	Knopf: PDF (Vorlage)	
+weg	teamleiter-1440	lohnauto › Nachweis	Knopf: Alle freigegebenen ( # )	
+weg	teamleiter-1440	lohnauto › Büro	Knopf: DATEV (Büro)	
+weg	teamleiter-1440	lohnauto › Büro	Knopf: Stundenlohn (Grundlohn)	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Stundenlohn — wird in „Büro-Personal“ gesetzt (mit Gültig ab	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Soll/Tag	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Soll/Woche	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Soll/Monat	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Zahlungskonditionen / Notiz	
+weg	teamleiter-1440	lohnauto › Büro	Reiter: Tag für Tag	
+weg	teamleiter-1440	lohnauto › Büro	Reiter: Monatskalender	
+weg	teamleiter-1440	lohnauto › Büro	Feld: oder Std.	
+weg	teamleiter-1440	lohnauto › Büro	Feld: Notiz	
+weg	teamleiter-1440	lohnauto › Büro › Monatskalender	Knopf: Unbezahlt	
+weg	teamleiter-1440	lohnauto › Büro › Monatskalender	Knopf: ½ halber Tag	
+weg	teamleiter-1440	lohnauto › Büro › Monatskalender	Knopf: Klicks zurücknehmen	
+weg	teamleiter-1440	lohnauto › Klärung	Knopf: Fall anlegen	
+weg	teamleiter-1440	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+schnitt	teamleiter-390	lohnauto	Titel: Lohn & Gehalt	
+weg	teamleiter-390	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	teamleiter-390	lohnauto	Knopf: # Kein Stundensatz hinterlegt ›	
+weg	teamleiter-390	lohnauto	Knopf: # Vertragsart fehlt — Abwesenheit unbezahlt ›	
+weg	teamleiter-390	lohnauto	Knopf: DATEV	
+schnitt	teamleiter-390	lohnauto	Knopf: Gesamt	lohnauto › Mitarbeiter-Verlauf
+weg	teamleiter-390	lohnauto	Knopf: Alle prüfbaren freigeben ( # )	
+weg	teamleiter-390	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Lohn freigeben	
+weg	teamleiter-390	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Dario Beispiel # Schichten warten auf Konstat # × ohne Satz 	
+weg	teamleiter-390	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Gesa Platzhalter # Schicht wartet auf Konstat # × ohne Satz 	
+weg	teamleiter-390	lohnauto	Knopf: Hanno Scheinbar # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Ida Fantasius # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: Jaro Erfunden # × ohne Satz # # # € – # € –	
+weg	teamleiter-390	lohnauto	Knopf: # offen	
+weg	teamleiter-390	lohnauto › Mitarbeiter-Verlauf	Knopf: PDF (Vorlage)	
+weg	teamleiter-390	lohnauto › Nachweis	Knopf: Alle freigegebenen ( # )	
+weg	teamleiter-390	lohnauto › Büro	Knopf: DATEV (Büro)	
+weg	teamleiter-390	lohnauto › Büro	Knopf: Stundenlohn (Grundlohn)	
+weg	teamleiter-390	lohnauto › Büro	Feld: Stundenlohn — wird in „Büro-Personal“ gesetzt (mit Gültig ab	
+weg	teamleiter-390	lohnauto › Büro	Feld: Soll/Tag	
+weg	teamleiter-390	lohnauto › Büro	Feld: Soll/Woche	
+weg	teamleiter-390	lohnauto › Büro	Feld: Soll/Monat	
+weg	teamleiter-390	lohnauto › Büro	Feld: Zahlungskonditionen / Notiz	
+weg	teamleiter-390	lohnauto › Büro	Reiter: Tag für Tag	
+weg	teamleiter-390	lohnauto › Büro	Reiter: Monatskalender	
+weg	teamleiter-390	lohnauto › Büro	Feld: oder Std.	
+weg	teamleiter-390	lohnauto › Büro	Feld: Notiz	
+schnitt	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: Urlaub	lohnauto › Konditionen
+schnitt	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: Krank	lohnauto › Konditionen
+weg	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: Unbezahlt	
+schnitt	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: Feiertag	lohnauto › Konditionen
+weg	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: ½ halber Tag	
+weg	teamleiter-390	lohnauto › Büro › Monatskalender	Knopf: Klicks zurücknehmen	
+weg	teamleiter-390	lohnauto › Klärung	Knopf: Fall anlegen	
+weg	teamleiter-390	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+weg	teamleiter-1440	lohnmonat	Knopf: DATEV-Export	
+weg	teamleiter-390	lohnmonat	Knopf: DATEV-Export	
+weg	teamleiter-1440	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+weg	teamleiter-390	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+schnitt	teamleiter-390	matverfolgung	Titel: Material	
+weg	teamleiter-390	matverfolgung	Titel: Josan denkt mit # ›	
+weg	teamleiter-1440	monat	Spalte: Ist h	
+weg	teamleiter-390	monat	Spalte: Ist h	
+weg	teamleiter-1440	plan	Feld: Frage an Josan	
+weg	teamleiter-1440	plan	Knopf: Matrix füllen	
+weg	teamleiter-1440	plan	Knopf: # Schichten unvollständig	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	teamleiter-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	teamleiter-1440	plan	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+schnitt	teamleiter-390	plan	Titel: Disposition	
+weg	teamleiter-390	plan	Titel: Frage an Josan ›	
+weg	teamleiter-390	plan	Knopf: # Schichten unvollständig	
+weg	teamleiter-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	teamleiter-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	teamleiter-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	teamleiter-390	plan	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+weg	teamleiter-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	teamleiter-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	teamleiter-1440	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	teamleiter-390	projekte	Titel: Projekte	
+weg	teamleiter-390	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	teamleiter-390	quartal	Titel: Disposition	
+weg	teamleiter-1440	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	teamleiter-1440	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	teamleiter-1440	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	teamleiter-1440	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+weg	teamleiter-1440	rentab	Spalte: Ergebnis	
+schnitt	teamleiter-390	rentab	Titel: Controlling	
+weg	teamleiter-390	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	teamleiter-390	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	teamleiter-390	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	teamleiter-390	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+schnitt	teamleiter-390	rentab	Spalte: Kunde	
+schnitt	teamleiter-390	rentab	Spalte: Erlös	
+schnitt	teamleiter-390	rentab	Spalte: Lohn	
+schnitt	teamleiter-390	rentab	Spalte: Baustellen	
+weg	teamleiter-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	teamleiter-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	teamleiter-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	teamleiter-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	teamleiter-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	teamleiter-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	teamleiter-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	teamleiter-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+weg	teamleiter-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+falte	teamleiter-390	stamm	Knopf: Speichern	
+weg	teamleiter-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	teamleiter-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	teamleiter-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+schnitt	teamleiter-390	todosall	Titel: Koordination	
+weg	teamleiter-1440	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	teamleiter-390	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	teamleiter-1440	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	teamleiter-1440	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	teamleiter-390	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	teamleiter-390	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	teamleiter-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	teamleiter-390	unterkunft	Titel: Unterkunft	
+weg	teamleiter-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	teamleiter-390	unterkunft › Übersicht	Knopf: Noch aktuell	
+weg	teamleiter-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	teamleiter-390	wa	Titel: Kommunikation	
+schnitt	teamleiter-390	ziele	Titel: Koordination	

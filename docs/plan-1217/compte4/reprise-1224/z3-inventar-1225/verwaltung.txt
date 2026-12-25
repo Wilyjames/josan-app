@@ -1,0 +1,103 @@
+# verwaltung : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	verwaltung-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	verwaltung-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	verwaltung-1440	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	verwaltung-390	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	verwaltung-1440	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	verwaltung-390	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	verwaltung-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	verwaltung-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	verwaltung-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	verwaltung-1440	assistent	Feld: Frage an Josan	
+weg	verwaltung-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	verwaltung-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	verwaltung-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	verwaltung-390	assistent	Feld: Frage an Josan	
+weg	verwaltung-1440	bilanz	Spalte: Netto h	
+weg	verwaltung-1440	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	verwaltung-1440	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	verwaltung-1440	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+schnitt	verwaltung-390	dokumente	Titel: Personal	
+weg	verwaltung-390	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	verwaltung-390	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	verwaltung-390	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+weg	verwaltung-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	verwaltung-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	verwaltung-1440	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	verwaltung-390	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	verwaltung-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	verwaltung-1440	lage	Titel: Deine Schritte nach Profil	
+weg	verwaltung-1440	lage	Knopf: Abläufe zeigen	
+weg	verwaltung-1440	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Nachweise, die	
+weg	verwaltung-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	verwaltung-1440	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	verwaltung-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	verwaltung-1440	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	verwaltung-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	verwaltung-1440	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+weg	verwaltung-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	verwaltung-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	verwaltung-390	lage	Titel: Deine Schritte nach Profil	
+weg	verwaltung-390	lage	Knopf: Abläufe zeigen	
+weg	verwaltung-390	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Nachweise, die	
+weg	verwaltung-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	verwaltung-390	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	verwaltung-390	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	verwaltung-390	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	verwaltung-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	verwaltung-390	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+weg	verwaltung-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	verwaltung-1440	monat	Spalte: Netto h	
+weg	verwaltung-1440	monat	Spalte: Ist h	
+weg	verwaltung-390	monat	Spalte: Netto h	
+weg	verwaltung-390	monat	Spalte: Ist h	
+weg	verwaltung-1440	plan	Feld: Frage an Josan	
+weg	verwaltung-1440	plan	Knopf: Matrix füllen	
+weg	verwaltung-1440	plan	Knopf: # Schichten unvollständig	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	verwaltung-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	verwaltung-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	verwaltung-390	plan	Titel: Disposition	
+weg	verwaltung-390	plan	Titel: Frage an Josan ›	
+weg	verwaltung-390	plan	Knopf: # Schichten unvollständig	
+weg	verwaltung-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	verwaltung-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	verwaltung-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	verwaltung-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	verwaltung-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	verwaltung-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	verwaltung-390	quartal	Titel: Disposition	
+schnitt	verwaltung-390	schulungen	Titel: Personal	
+weg	verwaltung-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	verwaltung-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	verwaltung-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	verwaltung-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	verwaltung-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	verwaltung-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	verwaltung-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	verwaltung-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+schnitt	verwaltung-390	showroom	Knopf: Probeheim Strecke #. – #.	
+css	verwaltung-1440	stamm	Knopf: Was wäre wenn?	? ¦ visibility ¦ 
+weg	verwaltung-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+falte	verwaltung-390	stamm	Knopf: Speichern	
+weg	verwaltung-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	verwaltung-390	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+weg	verwaltung-1440	tagesbericht	Knopf: Erledigt melden	
+weg	verwaltung-1440	tagesbericht	Knopf: Erledigt melden und an Einsatzleitung weitergeben	
+weg	verwaltung-390	tagesbericht	Knopf: Erledigt melden	
+weg	verwaltung-390	tagesbericht	Knopf: Erledigt melden und an Einsatzleitung weitergeben	
+weg	verwaltung-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	verwaltung-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	verwaltung-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	verwaltung-390	unterkunft	Titel: Unterkunft	
+weg	verwaltung-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	verwaltung-390	unterkunft › Unterkünfte	Knopf: auszieht heute	
+weg	verwaltung-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	

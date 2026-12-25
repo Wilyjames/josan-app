@@ -1,0 +1,231 @@
+# qm : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	qm-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	qm-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	qm-1440	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	qm-1440	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	qm-390	abwesenheiten	Titel: KRANK (BESTÄTIGT) ( # )	
+weg	qm-390	abwesenheiten	Titel: ABWESEND (OHNE GRUND) ( # )	
+weg	qm-1440	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	qm-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	qm-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	qm-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	qm-1440	assistent	Feld: Frage an Josan	
+weg	qm-390	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	qm-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	qm-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	qm-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	qm-390	assistent	Feld: Frage an Josan	
+schnitt	qm-390	berichte	Titel: Koordination	
+weg	qm-1440	bilanz	Spalte: Netto h	
+weg	qm-1440	bilanz	Knopf: Berechne …	
+weg	qm-390	bilanz	Knopf: Berechne …	
+weg	qm-1440	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	qm-1440	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	qm-1440	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	qm-1440	cockpit	Knopf: Dario Beispiel ist am Donnerstag abwesend (Abwesend) — aber 	
+weg	qm-1440	cockpit	Knopf: Dario Beispiel ist am Freitag abwesend (Abwesend) — aber ein	
+weg	qm-390	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	qm-390	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	qm-390	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	qm-390	cockpit	Knopf: Dario Beispiel ist am Donnerstag abwesend (Abwesend) — aber 	
+weg	qm-390	cockpit	Knopf: Dario Beispiel ist am Freitag abwesend (Abwesend) — aber ein	
+weg	qm-1440	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	qm-1440	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	qm-1440	dokumente	Knopf: Alba Testmann # — — —	
+weg	qm-1440	dokumente	Knopf: Arvid Brachfeld # # — —	
+weg	qm-1440	dokumente	Knopf: Bruno Probst-Probe # — — —	
+weg	qm-1440	dokumente	Knopf: Cleo Musterfeld # — — #	
+weg	qm-1440	dokumente	Knopf: Dario Beispiel # — — —	
+weg	qm-1440	dokumente	Knopf: Elif Übungsberg # — — —	
+weg	qm-1440	dokumente	Knopf: Enno Sandmark # # — —	
+weg	qm-1440	dokumente	Knopf: Gesa Platzhalter # — — —	
+weg	qm-1440	dokumente	Knopf: Hanno Scheinbar # — — —	
+weg	qm-1440	dokumente	Knopf: Ida Fantasius # # — —	
+schnitt	qm-390	dokumente	Titel: Personal	
+weg	qm-390	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	qm-390	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	qm-1440	durchfuehrung	Knopf: # Beendet	
+weg	qm-390	durchfuehrung	Knopf: # Beendet	
+weg	qm-1440	entscheidungen	Feld: Entscheidungen durchsuchen	
+weg	qm-390	entscheidungen	Feld: Entscheidungen durchsuchen	
+weg	qm-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+schnitt	qm-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	qm-1440	fuel	Knopf: Tankbeleg fehlt + # ›	
+schnitt	qm-390	fuel	Titel: Kraftstoff	
+weg	qm-390	fuel	Knopf: Tankbeleg fehlt + # ›	
+schnitt	qm-390	fuel › Belege & Konten #	Reiter: Postfach	
+schnitt	qm-390	fuel › Belege & Konten #	Reiter: Ausgabe · Rückgabe	
+schnitt	qm-390	fuel › Lexoffice	Reiter: Anfragen #	
+weg	qm-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	qm-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	qm-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	qm-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	qm-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	qm-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	qm-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	qm-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+schnitt	qm-390	fzliste	Titel: Fuhrpark	
+weg	qm-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	qm-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	qm-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	qm-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	qm-390	fzzuord	Titel: Fuhrpark	
+weg	qm-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	qm-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	qm-1440	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	qm-390	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	qm-1440	lage	Titel: Prüft, dass richtig gearbeitet wird und Abweichungen dauerha	
+weg	qm-1440	lage	Knopf: Jetzt öffnen	
+weg	qm-1440	lage	Titel: Meine Ziele # Abweichung	
+weg	qm-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	qm-1440	lage	Titel: Deine Hebel	
+weg	qm-1440	lage	Knopf: Nichtkonformität bewerten	
+weg	qm-1440	lage	Knopf: Wirksamkeit prüfen	
+weg	qm-1440	lage	Knopf: Abschließen (geprüft) / Unzureichend	
+weg	qm-1440	lage	Knopf: Kontrolle vervollständigen	
+weg	qm-1440	lage	Knopf: Einweisung Pflicht setzen	
+weg	qm-1440	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	qm-1440	lage	Titel: Was bei dir liegt	
+weg	qm-1440	lage	Titel: Deine Schritte nach Profil	
+weg	qm-1440	lage	Knopf: Abläufe zeigen	
+weg	qm-1440	lage	Titel: Heute keine eigenen Schritte oder Aufträge offen	
+weg	qm-1440	lage	Titel: Signale #	
+weg	qm-1440	lage	Titel: Vertretung	
+weg	qm-1440	lage	Titel: Heute zuerst	
+weg	qm-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Qualifikationen, die v	
+weg	qm-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	qm-1440	lage	Titel: Deine Aufgaben	
+weg	qm-1440	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	qm-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	qm-1440	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+weg	qm-1440	lage	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	qm-1440	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	qm-1440	lage	Titel: Alle Aufgaben #	
+weg	qm-1440	lage	Titel: Ablauf-Kontrolle	
+weg	qm-1440	lage	Titel: Vorausblick	
+weg	qm-1440	lage	Titel: Deckung je KW	
+weg	qm-1440	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	qm-1440	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	qm-1440	lage	Titel: Machbarkeit und Kraftstoff	
+weg	qm-1440	lage	Titel: Machbarkeit je KW	
+weg	qm-1440	lage	Titel: Kraftstoff-Prognose je KW	
+weg	qm-1440	lage	Titel: Prognose gegen Ist	
+weg	qm-1440	lage	Titel: Ketten	
+weg	qm-1440	lage	Knopf: Ketten öffnen	
+weg	qm-1440	lage	Titel: Fristen, die eine Kette brauchen	
+weg	qm-1440	lage	Titel: Wartet auf dich	
+weg	qm-1440	lage	Titel: Compliance-Radar	
+weg	qm-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	qm-390	lage	Titel: Prüft, dass richtig gearbeitet wird und Abweichungen dauerha	
+weg	qm-390	lage	Knopf: Jetzt öffnen	
+weg	qm-390	lage	Titel: Meine Ziele # Abweichung	
+weg	qm-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	qm-390	lage	Titel: Deine Hebel	
+weg	qm-390	lage	Knopf: Nichtkonformität bewerten	
+weg	qm-390	lage	Knopf: Wirksamkeit prüfen	
+weg	qm-390	lage	Knopf: Abschließen (geprüft) / Unzureichend	
+weg	qm-390	lage	Knopf: Kontrolle vervollständigen	
+weg	qm-390	lage	Knopf: Einweisung Pflicht setzen	
+weg	qm-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	qm-390	lage	Titel: Was bei dir liegt	
+weg	qm-390	lage	Titel: Deine Schritte nach Profil	
+weg	qm-390	lage	Knopf: Abläufe zeigen	
+weg	qm-390	lage	Titel: Heute keine eigenen Schritte oder Aufträge offen	
+weg	qm-390	lage	Titel: Signale #	
+weg	qm-390	lage	Titel: Vertretung	
+weg	qm-390	lage	Titel: Heute zuerst	
+weg	qm-390	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Qualifikationen, die v	
+weg	qm-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	qm-390	lage	Titel: Deine Aufgaben	
+weg	qm-390	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	qm-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	qm-390	lage	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+weg	qm-390	lage	Knopf: Rücklauf liegt vor — Prüfung durch den Manager steht aus Bei	
+weg	qm-390	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	qm-390	lage	Titel: Alle Aufgaben #	
+weg	qm-390	lage	Titel: Ablauf-Kontrolle	
+weg	qm-390	lage	Titel: Vorausblick	
+weg	qm-390	lage	Titel: Deckung je KW	
+weg	qm-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	qm-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	qm-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	qm-390	lage	Titel: Machbarkeit je KW	
+weg	qm-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	qm-390	lage	Titel: Prognose gegen Ist	
+weg	qm-390	lage	Titel: Ketten	
+weg	qm-390	lage	Knopf: Ketten öffnen	
+weg	qm-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	qm-390	lage	Titel: Wartet auf dich	
+weg	qm-390	lage	Titel: Compliance-Radar	
+weg	qm-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	qm-1440	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	qm-1440	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	qm-1440	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	qm-390	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	qm-390	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	qm-390	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	qm-1440	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+weg	qm-390	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+schnitt	qm-390	matverfolgung	Titel: Material	
+weg	qm-390	matverfolgung	Titel: Josan denkt mit # ›	
+weg	qm-1440	monat	Spalte: Netto h	
+weg	qm-1440	monat	Spalte: Ist h	
+weg	qm-390	monat	Spalte: Netto h	
+weg	qm-390	monat	Spalte: Ist h	
+weg	qm-1440	plan	Feld: Frage an Josan	
+weg	qm-1440	plan	Knopf: Matrix füllen	
+weg	qm-1440	plan	Knopf: # Schichten unvollständig	
+weg	qm-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	qm-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	qm-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	qm-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	qm-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	qm-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	qm-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	qm-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	qm-1440	plan	Knopf: Schicht unvollständig Musterstadt Gbf + # ›	
+schnitt	qm-390	plan	Titel: Disposition	
+weg	qm-390	plan	Titel: Frage an Josan ›	
+weg	qm-390	plan	Knopf: # Schichten unvollständig	
+weg	qm-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	qm-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	qm-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	qm-390	plan	Knopf: Schicht unvollständig Musterstadt Gbf + # ›	
+weg	qm-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	qm-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	qm-1440	projekte	Knopf: Stunden ohne LV-Position — Nachtrag prüfen Projekt Übung Ein	
+schnitt	qm-390	projekte	Titel: Projekte	
+weg	qm-390	projekte	Knopf: Stunden ohne LV-Position — Nachtrag prüfen Projekt Übung Ein	
+weg	qm-1440	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	qm-390	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+schnitt	qm-390	quartal	Titel: Disposition	
+schnitt	qm-390	schulungen	Titel: Personal	
+weg	qm-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	qm-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	qm-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	qm-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	qm-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	qm-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	qm-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	qm-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+schnitt	qm-390	showroom	Knopf: Probeheim Strecke #. – #.	
+weg	qm-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	qm-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	qm-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	qm-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	qm-1440	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+schnitt	qm-390	ueberwachung	Titel: Koordination	
+weg	qm-390	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	qm-1440	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	qm-390	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	qm-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	qm-390	unterkunft	Titel: Unterkunft	
+weg	qm-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	qm-390	unterkunft › Übersicht	Knopf: Noch aktuell	
+weg	qm-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	qm-390	wa	Titel: Kommunikation	
+weg	qm-1440	ziele	Knopf: ＋ Ziel anlegen	
+schnitt	qm-390	ziele	Titel: Koordination	
+weg	qm-390	ziele	Knopf: ＋ Ziel anlegen	

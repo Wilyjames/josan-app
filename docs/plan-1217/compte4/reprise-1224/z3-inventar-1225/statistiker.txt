@@ -1,0 +1,125 @@
+# statistiker : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	statistiker-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	statistiker-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	statistiker-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	statistiker-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	statistiker-1440	assistent	Feld: Frage an Josan	
+weg	statistiker-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	statistiker-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	statistiker-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	statistiker-390	assistent	Feld: Frage an Josan	
+weg	statistiker-1440	bilanz	Spalte: Netto h	
+weg	statistiker-1440	bilanz	Knopf: Berechne …	
+weg	statistiker-390	bilanz	Knopf: Berechne …	
+weg	statistiker-1440	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	statistiker-1440	finanzen	Spalte: Einnahmen	
+weg	statistiker-1440	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf ›	
+weg	statistiker-1440	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	statistiker-1440	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	statistiker-1440	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+weg	statistiker-390	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	statistiker-390	finanzen	Spalte: Einnahmen	
+weg	statistiker-390	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	statistiker-390	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	statistiker-390	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	statistiker-390	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+weg	statistiker-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	statistiker-1440	lage	Titel: Deine Schritte nach Profil	
+weg	statistiker-1440	lage	Knopf: Abläufe zeigen	
+weg	statistiker-1440	lage	Titel: Heute nichts für dich	
+weg	statistiker-1440	lage	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Offene Aufgabe	
+weg	statistiker-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	statistiker-1440	lage	Titel: Deine Aufgaben	
+weg	statistiker-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	statistiker-1440	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	statistiker-1440	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	statistiker-1440	lage	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen #	
+weg	statistiker-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	statistiker-390	lage	Titel: Misst die Wirtschaftlichkeit und bereitet die Zahlen der and	
+weg	statistiker-390	lage	Knopf: Jetzt öffnen	
+weg	statistiker-390	lage	Titel: Meine Ziele # Abweichung	
+weg	statistiker-390	lage	Knopf: Wirtschaftlichkeit geprüft	
+weg	statistiker-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	statistiker-390	lage	Titel: Deine Hebel	
+weg	statistiker-390	lage	Knopf: Befund abschließen	
+weg	statistiker-390	lage	Knopf: Pauschale setzen / entfernen	
+weg	statistiker-390	lage	Knopf: Rechnung bezahlt / offen markieren	
+weg	statistiker-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	statistiker-390	lage	Titel: Was bei dir liegt	
+weg	statistiker-390	lage	Titel: Deine Schritte nach Profil	
+weg	statistiker-390	lage	Knopf: Abläufe zeigen	
+weg	statistiker-390	lage	Titel: Heute nichts für dich	
+weg	statistiker-390	lage	Titel: Signale #	
+weg	statistiker-390	lage	Titel: Heute zuerst	
+weg	statistiker-390	lage	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Offene Aufgabe	
+weg	statistiker-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # bestätigt	
+weg	statistiker-390	lage	Titel: Deine Aufgaben	
+weg	statistiker-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	statistiker-390	lage	Knopf: Stunden ohne LV-Position — Nachtrag prüfen #	
+weg	statistiker-390	lage	Knopf: Frist heute: Rechnung fehlt #	
+weg	statistiker-390	lage	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen #	
+weg	statistiker-390	lage	Knopf: Fahrzeugbedarf der neuen Baustelle decken #	
+weg	statistiker-390	lage	Titel: Alle Aufgaben #	
+weg	statistiker-390	lage	Titel: Ablauf-Kontrolle	
+weg	statistiker-390	lage	Titel: Vorausblick	
+weg	statistiker-390	lage	Titel: Deckung je KW	
+weg	statistiker-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	statistiker-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	statistiker-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	statistiker-390	lage	Titel: Machbarkeit je KW	
+weg	statistiker-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	statistiker-390	lage	Titel: Prognose gegen Ist	
+weg	statistiker-390	lage	Titel: Ketten	
+weg	statistiker-390	lage	Knopf: Ketten öffnen	
+weg	statistiker-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	statistiker-390	lage	Titel: Wartet auf dich	
+weg	statistiker-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	statistiker-1440	monat	Spalte: Netto h	
+weg	statistiker-1440	monat	Spalte: Ist h	
+weg	statistiker-390	monat	Spalte: Netto h	
+weg	statistiker-390	monat	Spalte: Ist h	
+weg	statistiker-1440	plan	Feld: Frage an Josan	
+weg	statistiker-1440	plan	Knopf: Matrix füllen	
+weg	statistiker-1440	plan	Knopf: # Schichten unvollständig	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann SI	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt bis Di # SAS Arvid Brachfeld	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt bis Do # SAS Arvid Brachfeld	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter LN RE	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter SI offen	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt SA Sverre Morgental HELFER Hanno Scheinbar LN RE	
+weg	statistiker-1440	plan	Knopf: #-# # fehlt SA Ida Fantasius SI Jaro Erfunden LN RE	
+weg	statistiker-1440	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+schnitt	statistiker-390	plan	Titel: Disposition	
+weg	statistiker-390	plan	Titel: Frage an Josan ›	
+weg	statistiker-390	plan	Knopf: # Schichten unvollständig	
+weg	statistiker-390	plan	Knopf: #-# # fehlt SA Enno Sandmark SI Alba Testmann	
+weg	statistiker-390	plan	Knopf: #-# # fehlt SA Linus Tannreich SI Cleo Musterfeld	
+weg	statistiker-390	plan	Knopf: #-# # fehlt BÜP Joris Fernbach SI Gesa Platzhalter	
+weg	statistiker-390	plan	Knopf: Rechnung fehlt Musterstadt Gbf + # ›	
+weg	statistiker-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	statistiker-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	statistiker-1440	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	statistiker-390	projekte	Titel: Projekte	
+css	statistiker-390	projekte	Knopf: Was hier ansteht (#)	? ¦ visibility ¦ 
+css	statistiker-390	projekte	Knopf: Was wäre wenn?	? ¦ visibility ¦ 
+weg	statistiker-390	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	statistiker-390	quartal	Titel: Disposition	
+weg	statistiker-1440	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	statistiker-1440	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	statistiker-1440	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	statistiker-1440	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+weg	statistiker-1440	rentab	Spalte: Prognose	
+schnitt	statistiker-390	rentab	Titel: Controlling	
+weg	statistiker-390	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	statistiker-390	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	statistiker-390	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	statistiker-390	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+schnitt	statistiker-390	rentab	Spalte: Kunde	
+schnitt	statistiker-390	rentab	Spalte: Erlös	
+schnitt	statistiker-390	rentab	Spalte: Lohn	
+schnitt	statistiker-390	rentab	Spalte: Baustellen	
+weg	statistiker-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	statistiker-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	

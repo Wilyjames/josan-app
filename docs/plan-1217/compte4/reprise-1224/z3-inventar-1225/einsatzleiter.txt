@@ -1,0 +1,173 @@
+# einsatzleiter : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	einsatzleiter-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	einsatzleiter-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	einsatzleiter-1440	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	einsatzleiter-390	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	einsatzleiter-1440	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	einsatzleiter-390	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	einsatzleiter-1440	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	einsatzleiter-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	einsatzleiter-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	einsatzleiter-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	einsatzleiter-1440	assistent	Feld: Frage an Josan	
+weg	einsatzleiter-390	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	einsatzleiter-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	einsatzleiter-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	einsatzleiter-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	einsatzleiter-390	assistent	Feld: Frage an Josan	
+weg	einsatzleiter-1440	bilanz	Spalte: Netto h	
+weg	einsatzleiter-1440	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	einsatzleiter-1440	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	einsatzleiter-1440	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	einsatzleiter-1440	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	einsatzleiter-1440	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	einsatzleiter-390	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	einsatzleiter-390	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	einsatzleiter-390	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	einsatzleiter-390	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	einsatzleiter-390	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	einsatzleiter-1440	durchfuehrung	Knopf: # Beendet	
+weg	einsatzleiter-390	durchfuehrung	Knopf: # Beendet	
+weg	einsatzleiter-390	fahrgemeinschaft › Fahrten	Knopf: Alba Testmann	
+weg	einsatzleiter-390	fahrgemeinschaft › Fahrten	Knopf: Bruno Probst-Probe	
+schnitt	einsatzleiter-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	einsatzleiter-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	einsatzleiter-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	einsatzleiter-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	einsatzleiter-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	einsatzleiter-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	einsatzleiter-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+schnitt	einsatzleiter-390	fzliste	Titel: Fuhrpark	
+weg	einsatzleiter-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	einsatzleiter-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	einsatzleiter-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	einsatzleiter-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	einsatzleiter-390	fzzuord	Titel: Fuhrpark	
+weg	einsatzleiter-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	einsatzleiter-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	einsatzleiter-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	einsatzleiter-1440	lage	Titel: Deine Schritte nach Profil	
+weg	einsatzleiter-1440	lage	Knopf: Abläufe zeigen	
+weg	einsatzleiter-1440	lage	Knopf: Schicht nicht bestätigt Nicht bestätigte Schichten #	
+weg	einsatzleiter-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	einsatzleiter-1440	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	einsatzleiter-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	einsatzleiter-1440	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	einsatzleiter-1440	lage	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+weg	einsatzleiter-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	einsatzleiter-1440	lage	Knopf: Schicht nicht bestätigt #	
+weg	einsatzleiter-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	einsatzleiter-390	lage	Titel: Besetzt jede Schicht mit der richtigen Person am richtigen O	
+weg	einsatzleiter-390	lage	Knopf: Jetzt öffnen	
+weg	einsatzleiter-390	lage	Titel: Meine Ziele # Abweichungen	
+weg	einsatzleiter-390	lage	Titel: Danach nach freigegebenen Stunden	
+weg	einsatzleiter-390	lage	Titel: Deine Hebel	
+weg	einsatzleiter-390	lage	Knopf: Ersatz vorschlagen / Ersetzen	
+weg	einsatzleiter-390	lage	Knopf: Krankmeldung bestätigen / ablehnen	
+weg	einsatzleiter-390	lage	Knopf: Anwesenheit qualifizieren	
+weg	einsatzleiter-390	lage	Titel: Dein Gewicht in der Gesamtschleife	
+weg	einsatzleiter-390	lage	Titel: Was bei dir liegt	
+weg	einsatzleiter-390	lage	Titel: Deine Schritte nach Profil	
+weg	einsatzleiter-390	lage	Knopf: Abläufe zeigen	
+weg	einsatzleiter-390	lage	Titel: # Schritt bleibt bei dir	
+weg	einsatzleiter-390	lage	Titel: Signale #	
+weg	einsatzleiter-390	lage	Titel: Schritte, die eine Person entscheidet	
+weg	einsatzleiter-390	lage	Titel: Heute zuerst	
+weg	einsatzleiter-390	lage	Knopf: Schicht nicht bestätigt Nicht bestätigte Schichten #	
+weg	einsatzleiter-390	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	einsatzleiter-390	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	einsatzleiter-390	lage	Titel: Deine Aufgaben	
+weg	einsatzleiter-390	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	einsatzleiter-390	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	einsatzleiter-390	lage	Knopf: Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder 	
+weg	einsatzleiter-390	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	einsatzleiter-390	lage	Knopf: Schicht nicht bestätigt #	
+weg	einsatzleiter-390	lage	Titel: Alle Aufgaben #	
+weg	einsatzleiter-390	lage	Titel: Ablauf-Kontrolle	
+weg	einsatzleiter-390	lage	Titel: Vom Ereignis gestartet	
+weg	einsatzleiter-390	lage	Titel: Vorausblick	
+weg	einsatzleiter-390	lage	Titel: Deckung je KW	
+weg	einsatzleiter-390	lage	Titel: Abwesenheiten je KW	
+weg	einsatzleiter-390	lage	Titel: Nachweise, die vor einem Einsatz ablaufen #	
+weg	einsatzleiter-390	lage	Titel: LV-Budget bis Projektende	
+weg	einsatzleiter-390	lage	Titel: Ungewöhnlich im Wochenplan	
+weg	einsatzleiter-390	lage	Titel: Machbarkeit und Kraftstoff	
+weg	einsatzleiter-390	lage	Titel: Machbarkeit je KW	
+weg	einsatzleiter-390	lage	Titel: Kraftstoff-Prognose je KW	
+weg	einsatzleiter-390	lage	Titel: Prognose gegen Ist	
+weg	einsatzleiter-390	lage	Titel: Ketten	
+weg	einsatzleiter-390	lage	Knopf: Ketten öffnen	
+weg	einsatzleiter-390	lage	Titel: Fristen, die eine Kette brauchen	
+weg	einsatzleiter-390	lage	Knopf: Erneuerung als Kette vorbereiten	
+weg	einsatzleiter-390	lage	Knopf: Ersatz als Kette vorbereiten	
+weg	einsatzleiter-390	lage	Titel: Deine Ziele #	
+weg	einsatzleiter-390	lage	Knopf: Alle Ziele öffnen	
+weg	einsatzleiter-390	lage	Titel: Wartet auf dich	
+weg	einsatzleiter-390	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	einsatzleiter-1440	material	Knopf: Ausgabe · Rückgabe	
+weg	einsatzleiter-1440	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+weg	einsatzleiter-390	material	Knopf: Ausgabe · Rückgabe	
+weg	einsatzleiter-390	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+schnitt	einsatzleiter-390	matverfolgung	Titel: Material	
+weg	einsatzleiter-390	matverfolgung	Titel: Josan denkt mit # ›	
+weg	einsatzleiter-1440	monat	Spalte: Netto h	
+weg	einsatzleiter-1440	monat	Spalte: Ist h	
+weg	einsatzleiter-390	monat	Spalte: Netto h	
+weg	einsatzleiter-390	monat	Spalte: Ist h	
+weg	einsatzleiter-1440	plan	Feld: Frage an Josan	
+weg	einsatzleiter-1440	plan	Knopf: # × Pflichtnachweis	
+weg	einsatzleiter-1440	plan	Knopf: # Schichten unvollständig	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × bis Di # SAS	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × bis Do # SAS	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × SA Sverre Morgental HELFER	
+weg	einsatzleiter-1440	plan	Knopf: #-# # fehlt × SA Ida Fantasius SI	
+weg	einsatzleiter-1440	plan	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+schnitt	einsatzleiter-390	plan	Titel: Disposition	
+weg	einsatzleiter-390	plan	Titel: Frage an Josan ›	
+weg	einsatzleiter-390	plan	Knopf: # Schichten unvollständig	
+weg	einsatzleiter-390	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	einsatzleiter-390	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	einsatzleiter-390	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	einsatzleiter-390	plan	Knopf: Nachweis läuft vor einer geplanten Schicht ab Musterstadt Gb	
+weg	einsatzleiter-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	einsatzleiter-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+schnitt	einsatzleiter-390	quartal	Titel: Disposition	
+weg	einsatzleiter-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	einsatzleiter-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	einsatzleiter-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	einsatzleiter-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	einsatzleiter-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	einsatzleiter-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	einsatzleiter-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	einsatzleiter-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+weg	einsatzleiter-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+falte	einsatzleiter-390	stamm	Knopf: Speichern	
+weg	einsatzleiter-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	einsatzleiter-390	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+weg	einsatzleiter-1440	tagesbericht	Titel: Meine Ablauf-Schritte	
+weg	einsatzleiter-1440	tagesbericht	Knopf: Erledigt melden und an Lager und Fuhrpark weitergeben	
+weg	einsatzleiter-1440	tagesbericht	Knopf: Erledigt melden und an Verwaltung weitergeben	
+weg	einsatzleiter-1440	tagesbericht	Titel: Vom Profil erledigt	
+weg	einsatzleiter-390	tagesbericht	Titel: Meine Ablauf-Schritte	
+weg	einsatzleiter-390	tagesbericht	Knopf: Erledigt melden und an Lager und Fuhrpark weitergeben	
+weg	einsatzleiter-390	tagesbericht	Knopf: Erledigt melden und an Verwaltung weitergeben	
+weg	einsatzleiter-390	tagesbericht	Titel: Vom Profil erledigt	
+weg	einsatzleiter-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	einsatzleiter-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	einsatzleiter-1440	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	einsatzleiter-1440	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	einsatzleiter-1440	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	einsatzleiter-390	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	einsatzleiter-390	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	einsatzleiter-390	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	einsatzleiter-1440	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	einsatzleiter-390	unterkunft	Titel: Unterkunft	
+weg	einsatzleiter-390	unterkunft › Übersicht	Knopf: zusammenlegen? Pension Probe #/# · Haus Übungsblick: #/# — #	
+weg	einsatzleiter-390	unterkunft › Unterkünfte	Knopf: auszieht heute	
+weg	einsatzleiter-390	unterkunft › Bedarf	Titel: Bedarf dieser und nächster Woche	
+schnitt	einsatzleiter-390	wa	Titel: Kommunikation	

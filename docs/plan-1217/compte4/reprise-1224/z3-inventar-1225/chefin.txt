@@ -1,0 +1,303 @@
+# chefin : ce qui se voyait le 17.12. et ne se voit plus sous ce nom, sur cet écran (Z3, 25.12., 1440 et 390)
+# weg = ce mot n'est plus nulle part (souvent le nom a changé) · css / falte / schnitt = caché, replié, coupé. Sans : mein_zwilling (remplacé, ordre du Chef), les renvois « Zuerst » et « Bald fehlt etwas ».
+# Colonnes : sorte, profil et largeur, écran, chose, règle
+weg	chefin-1440	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	chefin-390	abweichungen	Knopf: Neue Abweichung — bewerten Absperrung unvollständig (Übung) 	
+weg	chefin-1440	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	chefin-390	abwesenheiten	Knopf: Abwesenheit ungeklärt + # ›	
+weg	chefin-1440	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	chefin-390	antr	Knopf: Schichttausch wartet auf Entscheidung # + # ›	
+weg	chefin-1440	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	chefin-1440	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	chefin-1440	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	chefin-1440	assistent	Knopf: Vergleiche Oktober mit September	
+weg	chefin-1440	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	chefin-1440	assistent	Feld: Frage an Josan	
+weg	chefin-390	assistent	Knopf: Wer kann am #. Oktober von # bis # Uhr in Musterstadt die SA	
+weg	chefin-390	assistent	Knopf: Bereite den LN der KW # für Musterbahn vor	
+weg	chefin-390	assistent	Knopf: Wer arbeitet am #. Oktober?	
+weg	chefin-390	assistent	Knopf: Vergleiche Oktober mit September	
+weg	chefin-390	assistent	Knopf: Was wäre wenn Adel Muster ausfällt?	
+weg	chefin-390	assistent	Feld: Frage an Josan	
+weg	chefin-1440	berichte	Knopf: Zu „Digitaler Zwilling“	
+weg	chefin-390	berichte	Knopf: Zu „Digitaler Zwilling“	
+weg	chefin-390	bilanz	Knopf: Berechne …	
+weg	chefin-1440	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	chefin-1440	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	chefin-1440	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	chefin-1440	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	chefin-1440	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	chefin-390	cockpit	Titel: # Std. fehlen in der Kette dieser Woche — Engpass: Nachgewie	
+weg	chefin-390	cockpit	Knopf: # Schichten Woche (zählend)	
+weg	chefin-390	cockpit	Knopf: # Netto-h Woche (zählend)	
+weg	chefin-390	cockpit	Knopf: Dario Beispiel ist am Donnerstag krankgemeldet — aber eingep	
+weg	chefin-390	cockpit	Knopf: Dario Beispiel ist am Freitag krankgemeldet — aber eingeplan	
+weg	chefin-1440	datencenter	Reiter: Zu klären	
+weg	chefin-1440	datencenter	Knopf: Nur unerledigte	
+weg	chefin-1440	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	chefin-1440	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	chefin-1440	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+schnitt	chefin-390	dokumente	Titel: Personal	
+weg	chefin-390	dokumente	Titel: LÄUFT DEMNÄCHST AB ( # )	
+weg	chefin-390	dokumente	Knopf: Erste Hilfe (Übung) abgelaufen · # Tage überfällig Cleo Must	
+weg	chefin-390	dokumente	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke + # 	
+weg	chefin-1440	durchfuehrung	Knopf: # Beendet	
+weg	chefin-390	durchfuehrung	Knopf: # Beendet	
+schnitt	chefin-390	fahrgemeinschaft › Nicht optimiert	Titel: Fahrgemeinschaften	
+weg	chefin-1440	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	chefin-1440	finanzen	Knopf: Jetzt berechnen	
+weg	chefin-1440	finanzen	Spalte: Einnahmen	
+weg	chefin-1440	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	chefin-1440	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	chefin-1440	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	chefin-1440	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+weg	chefin-390	finanzen	Titel: ERLÖS JE BAUSTELLE · DEZEMBER #	
+weg	chefin-390	finanzen	Knopf: Jetzt berechnen	
+weg	chefin-390	finanzen	Spalte: Einnahmen	
+weg	chefin-390	finanzen	Knopf: Rechnung überfällig — Zahlung nachfassen Musterstadt Gbf + #	
+weg	chefin-390	finanzen › Überblick	Knopf: -# € GEWINN Dezember #	
+weg	chefin-390	finanzen › Überblick	Titel: Einnahmen je Woche	
+weg	chefin-390	finanzen › Rentabilität	Spalte: Selbst €/h Ziel	
+schnitt	chefin-390	fuel	Titel: Kraftstoff	
+schnitt	chefin-390	fuel › Belege & Konten #	Reiter: Postfach	
+schnitt	chefin-390	fuel › Belege & Konten #	Reiter: Ausgabe · Rückgabe	
+schnitt	chefin-390	fuel › Rückzahlungen	Reiter: Anfragen #	
+weg	chefin-390	fuel › Lexoffice	Titel: LEXOFFICE — API-SCHLÜSSEL	
+weg	chefin-390	fuel › Lexoffice	Feld: Neuer API-Schlüssel	
+weg	chefin-1440	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	chefin-390	fzfahrten	Titel: FAHRTEN JE FAHRZEUG	
+weg	chefin-1440	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	chefin-1440	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	chefin-390	fzfuehrerschein	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	chefin-390	fzfuehrerschein	Knopf: Führerschein eines eingeplanten Fahrers ist nicht gültig Jor	
+weg	chefin-1440	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+weg	chefin-390	fzkosten	Titel: Kosten je Fahrzeug: # € gemessen, # € vorhergesagt	
+schnitt	chefin-390	fzliste	Titel: Fuhrpark	
+weg	chefin-1440	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	chefin-390	fzwartung	Knopf: TÜV eines Fahrzeugs läuft ab XX-UE # + # ›	
+weg	chefin-1440	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	chefin-1440	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+schnitt	chefin-390	fzzuord	Titel: Fuhrpark	
+weg	chefin-390	fzzuord	Titel: FÜHRERSCHEIN-DATENBANK ( # / # )	
+weg	chefin-390	fzzuord	Knopf: Fahrzeug benötigt Beispielhausen Bf + # ›	
+weg	chefin-1440	gfcockpit	Knopf: # Nachgewiesen nicht gemessen	
+weg	chefin-1440	gfcockpit	Knopf: # Bilanz nicht gemessen	
+weg	chefin-1440	gfcockpit	Knopf: Was die Arbeit blockiert # Stunden nichts blockiert · ab heu	
+weg	chefin-1440	gfcockpit	Knopf: Sonderfälle mit Handlungsbedarf # Fälle # mit Handlungsbedar	
+weg	chefin-1440	gfcockpit	Knopf: Ersatz einplanen	
+weg	chefin-1440	gfcockpit	Titel: Alle in Ordnung	
+weg	chefin-1440	gfcockpit	Knopf: Nichts zu öffnen	
+weg	chefin-1440	gfcockpit	Titel: Planspiel · Ausnahmen	
+weg	chefin-1440	gfcockpit	Titel: MORGEN-DIGEST ( # )	
+weg	chefin-1440	gfcockpit	Knopf: LN-Management # offen • Baustellen gesamt : # abgelehnt :	
+weg	chefin-390	gfcockpit	Knopf: # Nachgewiesen nicht gemessen	
+weg	chefin-390	gfcockpit	Knopf: # Bilanz nicht gemessen	
+weg	chefin-390	gfcockpit	Knopf: Was die Arbeit blockiert # Stunden nichts blockiert · ab heu	
+weg	chefin-390	gfcockpit	Knopf: Sonderfälle mit Handlungsbedarf # Fälle # mit Handlungsbedar	
+weg	chefin-390	gfcockpit	Knopf: Ersatz einplanen	
+weg	chefin-390	gfcockpit	Titel: Alle in Ordnung	
+weg	chefin-390	gfcockpit	Knopf: Nichts zu öffnen	
+weg	chefin-390	gfcockpit	Titel: Planspiel · Ausnahmen	
+weg	chefin-390	gfcockpit	Titel: MORGEN-DIGEST ( # )	
+weg	chefin-390	gfcockpit	Knopf: LN-Management # offen • Baustellen gesamt : # abgelehnt :	
+weg	chefin-1440	konto	Knopf: Reset	
+weg	chefin-1440	koord	Titel: ESKALATIONEN & RADAR ( # )	
+schnitt	chefin-390	koord	Titel: Koordination	
+weg	chefin-390	koord	Titel: ESKALATIONEN & RADAR ( # )	
+weg	chefin-1440	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	chefin-390	kosten	Titel: Kosten je Baustelle: # € gemessen, # € vorhergesagt	
+weg	chefin-1440	lage	Knopf: # Nachgewiesen nicht gemessen	
+weg	chefin-1440	lage	Knopf: # Bilanz nicht gemessen	
+weg	chefin-1440	lage	Knopf: Was die Arbeit blockiert # Stunden # offen · # Blockaden auf	
+weg	chefin-1440	lage	Knopf: Person tauschen	
+weg	chefin-1440	lage	Knopf: Nichts zu öffnen	
+weg	chefin-1440	lage	Titel: Planspiel · Ausnahmen	
+weg	chefin-1440	lage	Titel: Danach nach freigegebenen Stunden	
+weg	chefin-1440	lage	Titel: Deine Schritte nach Profil	
+weg	chefin-1440	lage	Knopf: Profile zeigen	
+weg	chefin-1440	lage	Titel: Heute nichts für dich	
+weg	chefin-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Offene Aufgaben: # Pro	
+weg	chefin-1440	lage	Knopf: # –# Beispielhausen Bf Kunde Eins # # unbestätigt	
+weg	chefin-1440	lage	Knopf: # –# Musterstadt Gbf Kunde Eins # bestätigt	
+weg	chefin-1440	lage	Knopf: Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke · # 	
+weg	chefin-1440	lage	Knopf: Frist heute: Pflicht nicht gedeckt vor dem Einsatz #	
+weg	chefin-1440	lage	Knopf: LN fehlt Beispielhausen Bf · # · +# #	
+weg	chefin-1440	lage	Knopf: Rechnung fehlt Musterstadt Gbf · # · +# #	
+weg	chefin-1440	lage	Knopf: Schicht nicht bestätigt #	
+weg	chefin-1440	lage	Titel: Mehr Vorschau, Dossiers, Josan	
+weg	chefin-1440	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	chefin-1440	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	chefin-1440	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	chefin-390	ln	Titel: Postfach · Eingang (noch nicht in der Liste oben) (#)	
+weg	chefin-390	ln	Titel: Womit anfangen? Hinweise zur Prüfung	
+weg	chefin-390	ln	Knopf: LN fehlt Beispielhausen Bf + # ›	
+weg	chefin-1440	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	chefin-1440	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	chefin-1440	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	chefin-1440	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	chefin-1440	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	chefin-1440	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	chefin-1440	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+schnitt	chefin-390	lohnauto	Titel: Lohn & Gehalt	
+weg	chefin-390	lohnauto	Titel: PRÜFASSISTENT · #-#	
+weg	chefin-390	lohnauto	Knopf: Alba Testmann # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Bruno Probst-Probe # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Cleo Musterfeld # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Elif Übungsberg # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Falk Demowski # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Hanno Scheinbar # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Ida Fantasius # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto	Knopf: Jaro Erfunden # × ohne Satz # # # € – # € –	
+weg	chefin-390	lohnauto › AZK-Einstellungen	Titel: Gilt im Monat #-#	
+weg	chefin-390	lohnmonat	Knopf: Monat lässt sich so nicht abschließen #-# + # ›	
+weg	chefin-1440	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+weg	chefin-390	material	Knopf: Bestand unter Mindestmenge — nachbestellen + # ›	
+schnitt	chefin-390	matverfolgung	Titel: Material	
+weg	chefin-390	matverfolgung	Titel: Josan denkt mit # ›	
+weg	chefin-1440	monat	Spalte: Ist h	
+weg	chefin-390	monat	Spalte: Ist h	
+weg	chefin-1440	plan	Feld: Frage an Josan	
+weg	chefin-1440	plan	Knopf: # Schichten unvollständig	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × bis Di # SAS	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × bis Do # SAS	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × SA Sverre Morgental HELFER	
+weg	chefin-1440	plan	Knopf: #-# # fehlt × SA Ida Fantasius SI	
+weg	chefin-1440	plan	Knopf: Schicht ohne Besetzung · # # + # ›	
+schnitt	chefin-390	plan	Titel: Disposition	
+weg	chefin-390	plan	Titel: Frage an Josan ›	
+weg	chefin-390	plan	Knopf: # Schichten unvollständig	
+weg	chefin-390	plan	Knopf: #-# # fehlt × SA Enno Sandmark SI	
+weg	chefin-390	plan	Knopf: #-# # fehlt × SA Linus Tannreich	
+weg	chefin-390	plan	Knopf: #-# # fehlt × BÜP Joris Fernbach SI	
+weg	chefin-390	plan	Knopf: Schicht ohne Besetzung · # # + # ›	
+weg	chefin-1440	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	chefin-390	postfach	Titel: # erwartete LN sind überfällig — jetzt nachfassen	
+weg	chefin-1440	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+schnitt	chefin-390	projekte	Titel: Projekte	
+weg	chefin-390	projekte	Knopf: LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung 	
+weg	chefin-1440	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	chefin-390	qmcockpit	Titel: Zuerst kontrollieren: Probeheim Strecke	
+schnitt	chefin-390	quartal	Titel: Disposition	
+weg	chefin-1440	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	chefin-1440	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	chefin-1440	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	chefin-1440	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+schnitt	chefin-390	rentab	Titel: Controlling	
+weg	chefin-390	rentab	Titel: WIRTSCHAFTS-ALARME ( # )	
+weg	chefin-390	rentab	Knopf: Musterstadt Gbf Musterstadt Gbf ist rot — und ohne offene En	
+weg	chefin-390	rentab	Knopf: Probeheim Strecke Probeheim Strecke ist rot — und ohne offen	
+weg	chefin-390	rentab	Knopf: Modellingen Hbf Modellingen Hbf ist rot — und ohne offene En	
+schnitt	chefin-390	rentab	Spalte: Kunde	
+schnitt	chefin-390	rentab	Spalte: Erlös	
+schnitt	chefin-390	rentab	Spalte: Lohn	
+schnitt	chefin-390	rentab	Spalte: Baustellen	
+schnitt	chefin-390	schulungen	Titel: Personal	
+weg	chefin-1440	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	chefin-1440	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	chefin-1440	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+weg	chefin-390	showroom	Knopf: ES Enno Sandmark # Plan gesehen, passt. #	
+weg	chefin-390	showroom	Knopf: AT Alba Testmann # Ich melde mich wegen morgen. #	
+weg	chefin-390	showroom	Knopf: GP Gesa Platzhalter # Wo ist der Treffpunkt? #	
+schnitt	chefin-390	showroom	Knopf: Musterstadt Gbf #. – #.	
+schnitt	chefin-390	showroom	Knopf: Beispielhausen Bf #. – #.	
+weg	chefin-1440	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	chefin-1440	speicher	Knopf: App-Cache leeren & neu laden	
+weg	chefin-390	speicher	Knopf: Alle empfangenen Uploads löschen	
+weg	chefin-390	speicher	Knopf: App-Cache leeren & neu laden	
+weg	chefin-1440	stamm	Feld: SAS/BAE	
+weg	chefin-1440	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	chefin-1440	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+falte	chefin-390	stamm	Knopf: Speichern	
+weg	chefin-390	stamm	Feld: SAS/BAE	
+weg	chefin-390	stamm	Feld: Warnkleidung EN ISO # Kl. # S#-Sicherheitsschuhe Ausweis / Q	
+weg	chefin-390	stamm	Knopf: Vertretung ohne Recht für den Ablauf-Schritt p-rolle-teamlei	
+weg	chefin-1440	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+weg	chefin-390	todos	Knopf: Posten für Testdorf finden offen Einsatzleitung Wichtig	
+schnitt	chefin-390	todosall	Titel: Koordination	
+weg	chefin-1440	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	chefin-390	ueberwachung	Titel: Zuerst kontrollieren: Probeheim Strecke	
+weg	chefin-1440	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	chefin-1440	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	chefin-1440	unbest	Knopf: Schicht nicht bestätigt + # ›	
+weg	chefin-390	unbest	Titel: # Schicht hält voraussichtlich nicht	
+weg	chefin-390	unbest	Titel: PLANUNGS-FÄLLE ( # )	
+weg	chefin-390	unbest	Knopf: Schicht nicht bestätigt + # ›	
+schnitt	chefin-390	wa	Titel: Kommunikation	
+schnitt	chefin-390	ziele	Titel: Koordination	
+weg	chefin-1440	zwilling_regler	Reiter: Planspiel	
+weg	chefin-1440	zwilling_regler	Knopf: # Nachgewiesen LN-Management noch nicht erfasst Soll # % — k	
+weg	chefin-1440	zwilling_regler › Glieder	Feld: Neues Gesamt-Soll in Prozent	
+weg	chefin-1440	zwilling_regler › Glieder	Knopf: Gesamt-Soll setzen	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: # Ich informiere	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: # Ich schlage vor	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: # Ich mache es nach deinem Ja	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: # Ich mache es selbst, du kannst widersprechen	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: # Ich passe auch meine Schwellen an	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: Ja, so einstellen	
+weg	chefin-1440	zwilling_regler › Selbstständigkeit	Knopf: – Ausgeschaltet	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Ablauf eines Nachweises: Erneuerung	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Austritt eines Mitarbeiters	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Krankmeldung oder Absage: Ersatz und Folge	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Leistungsnachweis: Anforderung bis Eingang	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Material- und PSA-Bestellung	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Neuer Auftrag: vom Angebot bis zum Baustel	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll in Prozent · Problem in der Unterkunft (Meldung eines M	
+weg	chefin-1440	zwilling_regler › Übersicht	Knopf: Stufen einstellen	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Keine Entscheidung länger als # Werktage offen (Urlau	
+weg	chefin-1440	zwilling_regler › Übersicht	Knopf: Zurück zum Startwert	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · LV-Hüllen im Takt des Baufortschritts verbraucht	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Alle Regelkreise grün oder mit laufender Aktion	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Person in Regel · Verwaltung	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Person eingewiesen · Qualitätsmanagement	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Fahrzeug und Fahrer · Fuhrpark	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Fahrt · Fahrgemeinschaft	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Unterkunft · Unterkunft	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Material · Materialwirtschaft	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · Kraftstoff · Kraftstoff	
+weg	chefin-1440	zwilling_regler › Übersicht	Feld: Soll · System · Administrator	
+weg	chefin-1440	zwilling_regler › Einstellen	Feld: Soll Bestätigt (%)	
+weg	chefin-1440	zwilling_regler › Einstellen	Knopf: Setzen	
+weg	chefin-1440	zwilling_regler › Einstellen	Feld: Soll Freigegeben (%)	
+weg	chefin-1440	zwilling_regler › Einstellen	Feld: Soll Nachgewiesen (%)	
+weg	chefin-1440	zwilling_regler › Einstellen	Feld: Soll Beauftragt (%)	
+weg	chefin-1440	zwilling_regler › Schwellen	Titel: Keine neue Schwelle nötig.	
+weg	chefin-390	zwilling_regler	Reiter: Planspiel	
+weg	chefin-390	zwilling_regler	Knopf: # Nachgewiesen LN-Management noch nicht erfasst Soll # % — k	
+weg	chefin-390	zwilling_regler › Glieder	Feld: Neues Gesamt-Soll in Prozent	
+weg	chefin-390	zwilling_regler › Glieder	Knopf: Gesamt-Soll setzen	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: # Ich informiere	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: # Ich schlage vor	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: # Ich mache es nach deinem Ja	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: # Ich mache es selbst, du kannst widersprechen	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: # Ich passe auch meine Schwellen an	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: Ja, so einstellen	
+weg	chefin-390	zwilling_regler › Selbstständigkeit	Knopf: – Ausgeschaltet	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Ablauf eines Nachweises: Erneuerung	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Austritt eines Mitarbeiters	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Krankmeldung oder Absage: Ersatz und Folge	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Leistungsnachweis: Anforderung bis Eingang	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Material- und PSA-Bestellung	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Neuer Auftrag: vom Angebot bis zum Baustel	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll in Prozent · Problem in der Unterkunft (Meldung eines M	
+weg	chefin-390	zwilling_regler › Übersicht	Knopf: Stufen einstellen	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Keine Entscheidung länger als # Werktage offen (Urlau	
+weg	chefin-390	zwilling_regler › Übersicht	Knopf: Zurück zum Startwert	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · LV-Hüllen im Takt des Baufortschritts verbraucht	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Alle Regelkreise grün oder mit laufender Aktion	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Person in Regel · Verwaltung	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Person eingewiesen · Qualitätsmanagement	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Fahrzeug und Fahrer · Fuhrpark	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Fahrt · Fahrgemeinschaft	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Unterkunft · Unterkunft	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Material · Materialwirtschaft	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · Kraftstoff · Kraftstoff	
+weg	chefin-390	zwilling_regler › Übersicht	Feld: Soll · System · Administrator	
+weg	chefin-390	zwilling_regler › Einstellen	Feld: Soll Bestätigt (%)	
+weg	chefin-390	zwilling_regler › Einstellen	Knopf: Setzen	
+weg	chefin-390	zwilling_regler › Einstellen	Feld: Soll Freigegeben (%)	
+weg	chefin-390	zwilling_regler › Einstellen	Feld: Soll Nachgewiesen (%)	
+weg	chefin-390	zwilling_regler › Einstellen	Feld: Soll Beauftragt (%)	
+weg	chefin-390	zwilling_regler › Schwellen	Titel: Keine neue Schwelle nötig.	
