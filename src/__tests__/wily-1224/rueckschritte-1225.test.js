@@ -51,3 +51,21 @@ it("das Jahr am Ende einer Zeitspanne gilt für beide Tage", () => {
   expect(geglaettet("Kosten vom 01.01. bis 24.12.2026")).toContain("01.01.2026 bis 24.12.2026"); expect(geglaettet("Kosten vom 20.12. bis 05.01.2027")).toContain("20.12.2026 bis 05.01.2027"); expect(geglaettet("vom 01.11. bis 30.11.")).toContain("01.11. bis 30.11.");
   expect(id("Wie viele Stunden sind noch geplant?", "statistiker")).toBe("wi-f35"); expect(id("Wie viele Stunden sind morgen noch geplant?", "statistiker")).toBeNull();
 });
+describe("Vergangenes, ein Kunde, der Eingang, eine Kostenart (S1, 25.12.)", () => {
+  it.each([["Wer war am Montag in Musterstadt Gbf vor Ort?", "chefin", "plan-f1"], ["Stunden für Kunde Eins im November", "projektmanager", "wi-f6"], ["Wie lange dauert es, bis InfraGo zahlt?", "chefin", "wi-f36"], ["Welche LN wurden heute eingereicht?", "lnb", "ln-f7"],
+    ["Wie hoch sind die Kosten der Verwaltung?", "chefin", "wi-f9"], ["Wie viele Rechnungen wurden storniert?", "chefin", "koo-f7"], ["Von wann sind die Zahlen?", "chefin", "koo-f7"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+  it("« war am Montag » liest den vergangenen Tag", () => { expect(freieFrage("Wer war am Montag in Musterstadt Gbf vor Ort?", W, "chefin", true)).toMatch(/hat am Montag .* gearbeitet$/u); expect(id("Wer war am Montag krank?", "chefin")).not.toBe("plan-f1"); });
+});
+describe("die 44 Sätze daneben (Z0, 25.12.) : das Thema steht im Tun", () => {
+  it.each([["Wer macht am Dienstag die Schicht in Musterstadt?", "einsatzleiter", "plan-f1"], ["Was läuft heute Nacht?", "einsatzleiter", "frei-f1"], ["Wer ist am Freitag nicht da?", "einsatzleiter", "plan-f8"], ["Zeig mir die Freien für Montag", "einsatzleiter", "plan-f2"],
+    ["Wer hat am Montag noch Kapazität?", "einsatzleiter", "plan-f2"], ["Welche Baustelle ist am Freitag unterbesetzt?", "einsatzleiter", "plan-f6"], ["Wo klemmt es gerade?", "chefin", "plan-f31"], ["Ist am Montag alles startklar?", "chefin", "plan-f28"], ["Was können wir abrechnen?", "chefin", "ln-f12"],
+    ["Von wem fehlt noch die Unterschrift bei A-9001?", "lnb", "ln-f9"], ["Wie lange braucht der Kunde im Schnitt zum Unterschreiben?", "lnb", "koo-f7"], ["Wer hat an den Rechten geschraubt?", "chefin", "sys-f8"], ["Wer ist unbefristet?", "verwaltung", "pers-f18"], ["Sind zwei im gleichen Auto eingeteilt?", "fuhrpark", "fg-f21"],
+    ["Hat der Kunde die Uhrzeiten bestätigt?", "einsatzleiter", "koo-f7"], ["Was hast du heute auf Ansage geändert?", "master", "sm-f8"], ["Wie viele Stunden hat Projekt Übung Eins im Dezember?", "lnb", "pro-f3"], ["Wo ist Max Muster nächste Woche eingeplant?", "verwaltung", "plan-f1"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+  it("andere Sätze mit denselben Wörtern bleiben bei ihrem Leser", () => {
+    expect(id("Wo brennt das Licht?", "chefin")).not.toBe("plan-f31"); expect(id("Wer hat freie Betten für Montag?", "unterkunft")).not.toBe("plan-f2"); expect(id("Wer hat sich am Montag nicht vor Ort gemeldet?", "einsatzleiter")).not.toBe("plan-f8"); expect(id("Wie rechne ich Spesen ab?", "chefin")).not.toBe("ln-f12");
+  });
+  it("Tage als Wort, eine Verbesserung danach, und das Fürwort beim Vergleich", () => {
+    expect(geglaettet("Trag mir am zweiten Januar Urlaub ein, nee am vierten")).toMatch(/4\. Januar/u); expect(geglaettet("am ersten Feiertag im Januar")).toContain("ersten Feiertag"); expect(geglaettet("Nimm Max am 28.12.2026 aus dem Plan, nein, am 29.12.2026")).not.toContain("28.12.");
+    expect(geglaettet("Aktualisiere die Zahlen von Musterstadt und vergleiche sie dann mit Testdorf.")).toBe("Vergleiche Musterstadt mit Testdorf."); expect(geglaettet("Wer wär am Freitag noch frei")).toContain("Wer ist am Freitag"); expect(geglaettet("Was hat des Jahr gekostet")).toContain("dieses Jahr");
+  });
+});

@@ -7,6 +7,7 @@ import { nachtragUebersicht, NACHTRAG_STATUS_WORT } from "../../../../../modules
 import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
 import { kettenSchritteWartend } from "../../../../ketten/ketteKompass.js";
 import { SCHRITT_WORT } from "../../../../../modules/ketten/wortlaut.js";
+import { nachtMin } from "../../../../../modules/statistik/stundenZeit1224.js";
 import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { weekEinsaetze } from "../../../../woche.js";
@@ -149,6 +150,10 @@ export const PROJEKTE = {
       const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle, grenze = "Gezählt sind die Stunden im Wochenplan bis heute. Geplante Stunden zählen nicht mit.";
       if (!P.length) return satz(wasGefragt(x) ? `${wasGefragt(x)} gehört zu keinem Projekt. Ohne Projekt gibt es kein Soll.` : "Es ist kein Projekt angelegt.", [], { ziel: PROJEKTE_ZIEL });
       const l = P.map((p) => ({ p, h: sollIst(x, p) })).sort((a, b) => (b.h.mehr || 0) - (a.h.mehr || 0) || (b.h.quote || 0) - (a.h.quote || 0));
+      if (l.length === 1 && x.f.zeit.genannt && ["monat", "woche", "tag"].includes(x.f.zeit.genannt)) {   // S1 25.12 (Z0) : « Stunden Projekt Übung Eins im Dezember, wie viel davon nachts » nannte alle Stunden seit Beginn
+        const p = l[0].p, z = zeitraum(x.f, "monat"), E = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && gehoertZuProjekt(p, e)), war = E.filter((e) => e.iso <= x.heute), dann = E.filter((e) => e.iso > x.heute), std = (xs, f = (e) => Number(e.net) || 0) => `${zahl(Math.round(xs.reduce((s, e) => s + f(e), 0) / 6) / 10, 1)} h`, nacht = /nacht/iu.test(txt(x.f.roh || x.f.text));
+        return satz(`${projektName(p)}, ${z.wort}: ${E.length ? `${std(war)} in ${zahlWort(war.length, "Schicht", "Schichten")}${nacht ? `, davon ${std(war, (e) => Math.min(nachtMin(e), Number(e.net) || 0))} in der Nacht` : ""}.${dann.length ? ` Geplant sind noch ${std(dann)}.` : ""}` : "Es ist keine Schicht im Plan."}`, /soll|plan|budget|verglei/iu.test(txt(x.f.roh || x.f.text)) ? [{ text: `Das ganze Projekt: ${sollSatz(p, l[0].h)}`, ziel: PROJEKTE_ZIEL }] : [], { ziel: PROJEKTE_ZIEL, grenze: `Aus dem Wochenplan, ohne Pausen.${nacht ? " Nacht heißt hier: zwischen 23 und 6 Uhr." : ""}` });
+      }
       if (l.length === 1) { const { p, h } = l[0]; return satz(sollSatz(p, h), [...(h.prognose != null && !(h.vorher > 0) ? [{ text: `Wenn es so weitergeht: ${zahl(h.prognose, 0)} h am Ende${h.prognoseUeber ? ", mehr als das Soll" : ""}`, ziel: PROJEKTE_ZIEL }] : []), ...(p.zeitraum && txt(p.zeitraum.von) ? [{ text: `Zeitraum: ${spanne(p.zeitraum.von, p.zeitraum.bis)}`, ziel: PROJEKTE_ZIEL }] : [])], { ziel: PROJEKTE_ZIEL, grenze }); }
       const ueber = l.filter((k) => k.h.ueber).length;
       return satz(`${wasGefragt(x) ? `${wasGefragt(x)}: ` : ""}${ueber ? `${ueber} von ${l.length} Projekten ${ueber === 1 ? "liegt" : "liegen"} über dem Soll.` : `Keines von ${l.length} Projekten liegt über dem Soll.`}`, l.map(({ p, h }) => ({ text: sollSatz(p, h), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze });
