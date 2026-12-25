@@ -71,6 +71,8 @@ function gleichfalls(q, welt) {
 }
 /** « schick mir plan für nächste woche » meint in der App der Leute den eigenen Plan (« Plan senden » ist eine Karte des Büros). */
 const PLAN_ZEIT = (s) => { const z = /((?:nächste|kommende|diese)\p{L}*)\s+woche|übermorgen|morgen|heute/iu.exec(s); return !z ? "Zeig mir meinen Plan diese Woche" : z[1] ? `Zeig mir meinen Plan ${z[1].toLowerCase()} Woche` : `Zeig mir meinen Plan für ${z[0].toLowerCase()}`; };
+/** Der zweite Teil sagt nur, was mit dem ersten geschehen soll (Z1 25.12) : « die Werkstatt will 900, schick das zur Freigabe », « schau, was frei ist, und gib das dem Joris », « Alba fährt nach … und nimmt acht Leuchten mit ». */
+const EIN_SCHRITT = /[,\s](?:schick|leg|reich|gib)\p{L}*\s+(?:das|die|den|es)\s+(?:\p{L}+\s+)?zur\s+(?:freigabe|genehmigung)\s*[.!]?$|noch\s+frei\s+ist\s*,?\s+(?:und\s+)?(?:dann\s+)?gib\s|(?:fährt|fahrt|geht)\s+(?:nach|zu[mr]?|in)\s[^,.]*\s+und\s+nimmt\s.*\smit\s*[.!]?$/iu;
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
   if (!(o.kontext && o.kontext.drole)) { const b = PLAN_BETT.exec(txt(roh).replace(/[\s.!?]+$/u, "")); if (b) return [{ satz: PLAN_ZEIT(b[1]), zeigt: b[1] }, { satz: "Wo schlafe ich?", zeigt: "Wo schlafe ich?" }]; }   // MA-3 25.12 (Z0) : das Bett wurde verschwiegen
@@ -80,7 +82,7 @@ export function zweiBitten(roh, o = {}) {
     if (b) { const x = gross(umgestellt(b[1])); return [{ satz: `Schreib der Disposition: ${x}`, zeigt: `Schreib der Disposition: ${x}` }, { satz: `Bautagebuch: ${x}`, zeigt: `Bautagebuch: ${x}` }]; }
     if (/^(?:du\s*,|ich\s+hab\p{L}*\s).*,\s*(?:(?:und\s+)?ich\s+meld\p{L}*\s+mich\s+krank|(?:setz|mach|stell)\p{L}*\s+(?:mal\s+)?(?:die\s+alle|stumm|das\s+alles|alles)(?!\p{L}).*)$/iu.test(t)) return null;
   }
-  if (istKatalogSatz(roh)) return null; if (eineBitte(roh, o.kontext && o.kontext.drole)) return null;
+  if (istKatalogSatz(roh) || (o.kontext && o.kontext.drole && EIN_SCHRITT.test(txt(roh)))) return null; if (eineBitte(roh, o.kontext && o.kontext.drole)) return null;
   if (o.kontext && (o.kontext.drole ? wendung(txt(roh), { drole: o.kontext.drole, namen: maVon(o.welt).map((m) => txt(m && m.name)) }) : maSinn(txt(roh), { ...maZeug(o), nurRegel: true }))) return null;   // MA-1 25.12 (S5) : « nimm Falk raus und setz Alba ein » ist ein Ersatz, eine Karte (voll1224/sinnTreu1225.js)
   if (!(o.kontext && o.kontext.drole) && /^(?:ich\s+)?(?:komm|schaff|kann)\p{L}*\s.*\s(?:nicht|nich|net|ned)\b.*,.*\bkrank$/iu.test(txt(roh).replace(/[\s.!]+$/u, "")) && !/\sund\s|[:?]/u.test(txt(roh))) return null;   // MA-3 25.12 (S5) : « ich komm heut nicht, … , bin krank » ist eine einzige Meldung
   if (!(o.kontext && o.kontext.drole) && /^wir\b.*\bzu\s+wenig\p{L}*\b.*,\s*(?:schick|brauch|bitte)/iu.test(txt(roh))) return null;   // MA-3 25.12 (Z0) : zu wenig Leute und « schickt noch zwei » ist eine einzige Bitte

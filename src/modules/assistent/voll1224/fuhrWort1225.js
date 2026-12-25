@@ -27,7 +27,7 @@ export function sachen(q, { welt, jetzt = new Date(), zurueck = false }) {
   const autos = funde.sort((a, b) => a.i - b.i); let mit = q1; for (const a of [...autos].reverse()) mit = `${mit.slice(0, a.i)}§${mit.slice(a.i + a.len)}`;   // zuerst die Fahrzeuge : « Kombi 3 bis 15.12. » ist kein Zeitraum, « der Achter » kein Tag
   const r = schriftdeutsch(mit, jetzt, zurueck); let nr = 0; const s = r.replace(/§/gu, () => (autos[nr++] || {}).wort || "");
   const kz = [...s.matchAll(KZ)].map((m) => m[1].toUpperCase()).filter((k) => !alle.some((f) => eng(f.kennzeichen) === eng(k)));
-  const l = personenImSatz(r.replace(/[§:]/gu, " "), maVon(welt)), personen = (l.personen || []).map((p) => p.name), t = schreibfehler(klein(r)), tage = [...s.matchAll(/(?:^|\D)((\d{2})\.(\d{2})\.(\d{4}))/gu)].map((m) => ({ de: m[1], iso: `${m[4]}-${m[3]}-${m[2]}` }));
+  const l = personenImSatz(r.replace(/[§:]/gu, " ").replace(/(\san)\s+(?:den|die)\s/giu, "$1 "), maVon(welt)), personen = (l.personen || []).map((p) => p.name), t = schreibfehler(klein(r)), tage = [...s.matchAll(/(?:^|\D)((\d{2})\.(\d{2})\.(\d{4}))/gu)].map((m) => ({ de: m[1], iso: `${m[4]}-${m[3]}-${m[2]}` }));
   if (!tage.length) { const w = /(?:^|\s)(übermorgen|morgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)(?!\p{L})/u.exec(t), iso = w ? tagLesen(w[1], jetzt) : null; if (iso) tage.push({ de: iso.split("-").reverse().join("."), iso }); }
   const e = /(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(?:€|euro)/iu.exec(r), uhr = (/(\d{1,2})[:.](\d{2})\s*uhr|\bum\s+(\d{1,2})(?:[:.](\d{2}))?/iu.exec(r) || []);
   return { roh: txt(q), s, r, t, autos, auto: autos[0] ? autos[0].wort : "", kz, personen, p: personen[0] || "", unklar: (l.mehrdeutig || []).length > 0, tage, tag: tage[0] || null, heute, euro: e ? e[1] : "", uhr: uhr[1] || uhr[3] ? `${(uhr[1] || uhr[3]).padStart(2, "0")}:${uhr[2] || uhr[4] || "00"}` : "", ort: (orteImSatz(s, welt) || [])[0] || "", alle, bei: (name) => alle.find((f) => (maVon(welt).find((m) => txt(m && m.name) === name) || {}).id && txt(f.mitarbeiterId) === txt(maVon(welt).find((m) => txt(m && m.name) === name).id)), halter: (f) => txt((maVon(welt).find((m) => m && txt(m.id) === txt(f && f.mitarbeiterId)) || {}).name) };
@@ -132,10 +132,10 @@ const REGELN = [
     if (!d.p) return !d.auto && /(?:auto|fahrzeug|wagen)\s+(?:zuweisen|zuteilen|vergeben)/u.test(d.t) ? "Weise ein Fahrzeug zu" : null; if (d.personen.length > 1 || (!geben && !(d.auto && d.t.length < 45 && d.tag))) return null; if (!d.auto && !(frei && W("gib|geben|braucht|bekommt|kriegt|zuweis\\p{L}*|weis|such\\p{L}*").test(d.t))) return null;
     const bis = /bis\s+(?:zum\s+)?(\d{2}\.\d{2}\.\d{4})/u.exec(d.t), ab = d.tage.find((x) => !bis || x.de !== bis[1]); return `Gib ${d.p}${ab ? ` ab ${ab.de}` : ""}${bis ? ` bis ${bis[1]}` : ""} ${d.auto ? `den ${d.auto}` : "ein freies Fahrzeug"}`; },
 ];
-const gestern = (iso) => new Date(Date.parse(`${iso}T12:00:00Z`) - 864e5).toISOString().slice(0, 10).split("-").reverse().join(".");
+export const gestern = (iso) => new Date(Date.parse(`${iso}T12:00:00Z`) - 864e5).toISOString().slice(0, 10).split("-").reverse().join(".");
 const MON = ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"];
 /** « bis 12/2028 », « bis dezember 2028 », « 2 Jahre » : der letzte Tag des Monats, wie auf der Plakette. */
-function tuevBis(d) {
+export function tuevBis(d) {
   if (d.tage.length) return d.tage.at(-1).de; const letzter = (m, j) => `${String(new Date(Date.UTC(j, m, 0)).getUTCDate()).padStart(2, "0")}.${String(m).padStart(2, "0")}.${j}`, a = /(?:^|\D)(0?[1-9]|1[0-2])\s*[./-]\s*(20)?(\d{2})(?!\d)/u.exec(d.r); if (a) return letzter(+a[1], 2000 + +a[3]);
   const b = new RegExp(`(${MON.join("|")})\\p{L}*\\s+(20\\d\\d)`, "iu").exec(d.r); if (b) return letzter(MON.indexOf(klein(b[1]).slice(0, 3)) + 1, +b[2]); const j = /(?:^|\s)(1|2|3|ein|zwei|drei)\s+jahre?/u.exec(d.t); return j ? letzter(+d.heute.slice(5, 7), +d.heute.slice(0, 4) + ({ ein: 1, zwei: 2, drei: 3 }[j[1]] || +j[1])) : "";
 }
