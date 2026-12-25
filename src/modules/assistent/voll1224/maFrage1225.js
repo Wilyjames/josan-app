@@ -84,10 +84,10 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\b(?:telefon\\S*|nummer|handy\\S*|anrufen)\\b") && hat("\\bfahrer\\S*\\b") && !hat("\\b(?:kaputt|verloren|neue)\\b") && !hat("^(?:schreib|sag)")) return { f: { kopf: "Die Nummer von deinem Fahrer steht nicht in deiner App.", mehr: ["Das Büro kann ihn anrufen."], frage: "Was möchtest du tun?", chips: [{ text: "Büro fragen", frage: `Schreib der Disposition: Ich brauche die Nummer von meinem Fahrer${t ? ` (${t})` : ""}` }, { text: "Wer holt mich ab?", frage: `Wer holt mich ${t ? `${t} ` : ""}ab?` }] } };
 
   // --- meine Schicht, mein Team, mein Weg : das Thema und der gesagte Tag
-  if (hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}?` };
+  if (!hat("\\b(?:gestern|vorgestern|letzte\\S*|vorige\\S*|gearbeitet|arbeitete|war|waren)\\b") && hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}?` };
   if (hat("\\bwer\\s+(?:kommt|holt|nimmt|fährt)\\b") && hat("\\b(?:mich|mir)\\b") && !hat("\\bmein\\s+auto\\b|\\bwerkstatt\\b")) return { satz: `Wer holt mich ${t ? `${t} ` : ""}ab?` };
   if (hat("\\b(?:was\\s+(?:mache|bin)\\s+ich|ich\\s+(?:mache|bin)\\s+was)\\b") && t && hat("\\b(?:sipo|sakra|sas|bahnübergang\\S*|helfer|sicherung\\S*)\\b")) return { satz: `Was arbeite ich ${t}?` };
-  if (hat("\\bnachtschicht\\S*") && hat("\\b(?:wann|anfang|nächste)\\b")) return { satz: "Wann ist meine nächste Nachtschicht?" };
+  if (hat("\\bnachtschicht\\S*") && hat("\\b(?:wann|anfang)\\b|(?:^|\\s)nächste\\s+nachtschicht") && !hat("\\bwoche\\b")) return { satz: "Wann ist meine nächste Nachtschicht?" };
   if (hat("(?:^|\\s)(?:nächste\\S*|diese)\\s+woche\\b") && hat("\\b(?:jeden\\s+tag|ganze|plan)\\b") && hat("\\b(?:wo|uhr\\S*|sag|zeig)\\b") && !hat("\\burlaub\\b")) return { satz: `Was arbeite ich ${t || "diese Woche"}?` };
   if (hat("\\btreffpunk\\S*") && hat("\\bwo\\b|\\bwelche\\S*")) return { satz: t ? `Wo ist ${t} der Treffpunkt?` : "Wo ist der Treffpunkt?" };
   if (hat("\\bwo\\b|\\bwelche\\S*") && hat("\\b(?:bett|schlafe?n?|wohne?n?|haus|zimmer|pension)\\b") && !hat("\\b(?:kaputt|schlüssel|toilette|adresse)\\b")) return { satz: `Wo schlafe ich ${t || "heute"}?` };
