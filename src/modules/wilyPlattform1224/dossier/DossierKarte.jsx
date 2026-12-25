@@ -11,7 +11,7 @@ import { dossierLoesen, dossierWahl } from "../../../lib/zwilling/dossier1225.js
 import { dossierAbonnieren, dossierLesen, dossierMerken } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierNachDruck, fristSatz } from "../../../lib/zwilling/problemDossier1225.js";
-import { MODUS_WORT, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, wirkungenVon } from "./sicht.js";
+import { MODUS_WORT, alleLesbar, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, wirkungenVon } from "./sicht.js";
 
 const ZEIGT = 5, HAUS = { lesen: dossierLesen, merken: dossierMerken, hoeren: dossierAbonnieren, wer: werJetzt };
 
@@ -26,6 +26,7 @@ function useDossier(haus) {
 function Dinge({ d, onWahl }) {
   const [alle, setAlle] = useState(false), l = d.dinge.map(dingZeile), zeigt = alle || l.length <= ZEIGT + 1 ? l : l.slice(0, ZEIGT);
   if (l.length === 1) { const [z] = l, links = [z.name !== d.titel && z.name !== d.ort ? z.name : "", z.tag].filter(Boolean).join(" · "); return links || z.rest ? <ul className="wpl-lade-fakten"><li>{links ? <b>{links}</b> : null}{z.rest ? <span>{z.rest}</span> : null}</li></ul> : null; }
+  if (!alleLesbar(l)) return <ul className="wpl-lade-fakten"><li><b>{l.length} {tt("Sachen")}</b></li></ul>;
   return (
     <>
       <ul className="wpl-dos-dinge">

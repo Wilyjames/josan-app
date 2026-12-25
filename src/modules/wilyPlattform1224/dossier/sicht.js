@@ -5,8 +5,12 @@ import { DIENST } from "../../../lib/zwilling/loesen/vertrag.js";
 
 const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d); };
 const gross = (t) => (t ? t[0].toUpperCase() + t.slice(1) : "");
+/** « p-rolle-teamleiter » : ein Schlüssel der Datenbank ist kein Name. */
+const nameRein = (t) => (/^[a-z0-9]+(?:[-_:][a-z0-9]+)+$/u.test(t || "") ? "" : t || "");
 /** « Fr 26.12. · 06:00–14:00 · Sipo » : nur, was da ist. */
-export const dingZeile = (d) => ({ id: d.id, an: d.gewaehlt, name: d.name || "", tag: d.tag ? anzeigeTag(d.tag) : "", rest: [d.von && d.bis ? `${d.von}–${d.bis}` : d.von || "", d.funktion || ""].filter(Boolean).join(" · ") });
+export const dingZeile = (d) => ({ id: d.id, an: d.gewaehlt, name: nameRein(d.name), tag: d.tag ? anzeigeTag(d.tag) : "", rest: [d.von && d.bis ? `${d.von}–${d.bis}` : d.von || "", d.funktion || ""].filter(Boolean).join(" · ") });
+/** Zum Ab- und Anwählen muss jede Zeile sagen, was sie ist. */
+export const alleLesbar = (zeilen) => zeilen.every((z) => z.name || z.tag || z.rest);
 export const MODUS_WORT = Object.freeze({ simulation: "Probe. Am Plan ändert sich nichts.", vorschau: "Vorschau. Am Plan ändert sich nichts.", verlauf: "So war es. Hier lässt sich nichts mehr ändern." });
 /** « Liegt bei Kraftstoff seit 10:20 » */
 export function liegtSatz(d) { const b = d.liegtBei; if (!b) return ""; const w = (DIENST[b.dienst] || "").replace(/^(?:die|den|das) /u, ""); return w ? `Liegt bei: ${w}, seit ${uhr(b.seit)}` : ""; }
