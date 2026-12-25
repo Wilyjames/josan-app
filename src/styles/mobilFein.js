@@ -94,6 +94,7 @@ export const MOBIL_FEIN_CSS = `
  .shell .content:not(#_):not(#_) :is(.zp-karte,.v2e-karte,.zpl-karte,.zpl-held,.tb-cp-tafel,.tb-cp-liste,.tb-person-karte,.tb-funktion,.tb-kachel-reihe,.zq1b,.zq1s,.lgn-block,.jd-band){border-width:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
  .shell .content:not(#_):not(#_) :is(.zq1b-zeile,.v2t-vk,.v2w,.zq1s){border-left-width:0}
  .shell .content:not(#_):not(#_) .v2l-zeile{box-shadow:none}
+ .shell .content:not(#_):not(#_) .v2z-zeile>.v2e-vd{padding:0;border:0;background:none;font-weight:var(--jo-fest)}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
  .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}

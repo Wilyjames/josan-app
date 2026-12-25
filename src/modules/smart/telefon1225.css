@@ -22,7 +22,7 @@
 /* ---------- die vier Zahlen : ruhige Karten, Rot trägt nur die Zahl ---------- */
 .lgn:not(#_):not(#_) .zpl-zahlen{gap:.75rem}
 .lgn:not(#_):not(#_) .zpl-zahl,.lgn:not(#_):not(#_) .zpl-zahl[data-ton=gefahr]{border:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
-.lgn:not(#_):not(#_) .zpl-zahl :is(span,small){color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.lgn:not(#_):not(#_) .zpl-zahl :is(span,small){color:var(--jo-leise);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
 .lgn:not(#_):not(#_) .zpl-zahl b{font-size:min(calc(var(--jo-28)*.9167),6.5cqi);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng);hyphens:manual}
 }
 /* große Schrift auf schmalem Glas : der Knopf nimmt die Zeile darunter, überall gleich (em : die Schrift, die die Person gewählt hat) */
