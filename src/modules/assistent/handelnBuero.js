@@ -259,7 +259,7 @@ const GESTEN = Object.freeze([
 export const gestenListe = (rollen) => [...new Map(GESTEN.map((g) => [g.id, g])).values()].map((g) => ({ id: g.id, titel: g.titel, darf: rollen.filter((drole) => { const menue = ansichtenVon(drole) || [], schirme = g.ansichten || null; return !((schirme && !schirme.some((a) => menue.includes(a))) || (g.recht && !darf(g.recht, { drole })) || (g.wer && !g.wer(drole))); }) }));
 /** « Kopiere Montag, den 28.12. … » : le Plan s'ouvre sur la semaine du premier jour dit, pas sur la semaine en cours. */
 function wocheDesTags(satz, welt, jetzt) {
-  const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
+  const m = /(?:^|\s)(\d{1,2}\.\d{1,2}\.\d{4})(?!\d)/u.exec(satz) || new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
   return (((welt && welt.data && welt.data.weeks) || []).find((w) => w && Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d))).includes(iso))) || null;
 }
 /** Le Planungsassistent lit des jours (« Montag bis Mittwoch »), pas des dates : les dates de la semaine qui s'ouvre deviennent leur jour ; une date d'une autre semaine reste telle quelle. */
