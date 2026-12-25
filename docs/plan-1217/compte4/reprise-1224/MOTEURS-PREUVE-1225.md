@@ -2,7 +2,7 @@
 
 Ordre du Chef : « Il faut optimiser tous les 9 moteurs, ultra performants, ultra précis, juste. » Chaque fenêtre ajoute sa partie ; tous les cas sont inventés.
 
-## ZWILLING-SMART-3 : Absicherung, Mehrkosten, Autopilot, Erfahrung · c4/zwilling-smart-3b-1224 à 42b537e5aee
+## ZWILLING-SMART-3 : Absicherung, Mehrkosten, Autopilot, Erfahrung · c4/zwilling-smart-3b-1224 à 5100330018e
 
 L'attendu est calculé dans l'essai, sans importer le moteur (`src/__tests__/motoren-1225/`, `TABELLE=1` rend ces lignes). « Montré » = la phrase ou le nombre que le moteur donne à la page ; l'app montée n'a pas été rejouée pour ces cas.
 
@@ -19,7 +19,20 @@ L'attendu est calculé dans l'essai, sans importer le moteur (`src/__tests__/mot
 
 Chaque « FAUX avant » a été rejoué sur l'ancien code : rouge ; sur le nouveau : vert.
 
-**Pas fait** : le nombre « Entscheidungen gespeichert » n'est vérifié que dans la page, pas compté dans la base ; lecture dans l'app montée et sur un vrai téléphone ; « Mehrkosten » ne retire pas le trajet que la personne aurait fait ailleurs ce jour-là (aucune règle n'existe).
+### Dans l'app montée, 1440 et 390 (`scripts/motoren-1225/schirm.mjs`, base inventée ; clic réel, première image peinte, cinq fois ; 390 avec CPU ×4)
+
+| Moteur | Cas | Attendu | Montré | Juste ou faux | Temps le plus long 1440 / 390 | Réparé par |
+|---|---|---|---|---|---|---|
+| Autopilot | 10 gestes : seul, après un Ja, choisi, raté, repris, 27 et 28 jours | 5 selbst, 3 nach einem Ja, 1 nicht gelungen, 1 zurückgenommen | pareil | juste | 83 / 401 ms | |
+| Mehrkosten | 4 trajets, une Baustelle qui n'est que dans le plan | 62,83 €, 374 km | pareil | FAUX avant : « 37,97 €, 2 Fahrten ohne Entfernung » ; maintenant juste | 64 / 338 ms | SMART-3 (`direkt/teile/kosten.js`) |
+| Absicherung | ce qui était déjà offen, dès maintenant | 15 Std. | pareil | FAUX avant : 240 Std. (heures passées et faites comprises) ; maintenant juste | 48 / 154 ms | SMART-3 (page, `seite/teile/b9-sim.js`) |
+| Absicherung | part couverte de la semaine | 345 von 457,5 = 75,4 % | pareil | FAUX avant : 41 % ; maintenant juste | | SMART-3 (même fichier) |
+| Erfahrung | réponses comptées dans la base | 1.513, dont 2 Absagen | pareil | juste | 84 / 311 ms | |
+
+Les cinq autres, temps seulement (1440 / 390) : Vom Ziel zum Plan 93 / 388, Machbarkeit 72 / 260, Auswirkungen 117 / 408, Planempfehlung 76 / 368, Fristenvorschau 77 / 308 ms. Limites : 200 et 500.
+La page réparée a été jouée dans une construction d'essai : la page en ligne doit être bâtie à neuf avec `b9-sim.js`.
+
+**Pas fait** : le nombre « Entscheidungen gespeichert » n'est vérifié que dans la page, pas compté dans la base ; tous les cas nommés un par un dans l'app montée (seulement ceux du tableau ci-dessus) ; un vrai téléphone (CPU ×4 imité) ; « Mehrkosten » ne retire pas le trajet que la personne aurait fait ailleurs ce jour-là (aucune règle n'existe).
 
 | Moteur | Cas | Attendu | Montré | Juste ou faux | Réparé par |
 |---|---|---|---|---|---|
