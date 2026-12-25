@@ -43,6 +43,7 @@ import {
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js";
+import HierWennNah from "../../../components/loesen/HierWennNah.jsx";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
@@ -327,6 +328,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         <b className="nk-d-t">{n.titel}</b>
         <span className="nk-pille" data-anker="nk.status">{tt(STATUS_WORT[stand] || stand)}</span>
       </div>
+      {geschlossen ? null : <HierWennNah ursache="abweichung" dinge={[{ id: `abweichung:${n.id}`, name: n.titel }]} titel={n.titel} ort={n.ziel && n.ziel.bezeichnung ? n.ziel.bezeichnung : ""} />}{/* JUMEAU-2 25.12 */}
 
       {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
       <div className="nk-d-meta" data-anker="nk.herkunft">

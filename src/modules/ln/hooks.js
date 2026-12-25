@@ -33,7 +33,7 @@ import {
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK, lnAnfrageGlockeNachUpload } from "./anfrageRepository.js"; import { anfordernWache, einmalJeSchluessel } from "./anfordernEinmal.js";
-import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
+import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js"; import { rechnungUeberfaelligListe } from "./rechnungKreis1213.js"; import { berlinTag } from "../../lib/dates.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "./erloesSchicht.js"; import { erloesSchichtRepository } from "./erloesSchichtRepository.js";
 import { sakraKanalMitglieder, istKanalRolle,
   // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
@@ -1350,7 +1350,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Rechnung
       rechnung: abgleich,
       // S66 : ce que la semaine affichée ne montre pas — les Vorschläge ailleurs.
-      rechnungFremdeWochen,
+      rechnungFremdeWochen, rechnungUeberfaellig: rechnungUeberfaelligListe(rechnreg, zuordnungQ.data || {}, berlinTag(new Date())),   // JUMEAU-2 25.12 : RechnungAbgleich nennt sie mit ihrer Lösung
       // R34 · R2 : « liegt schon auf … » DÈS le choix ①, pas après le geste.
       rechnungSchonAuf: (nr, titel) => schonZugeordnetAuf(data, rechnreg, nr, titel),
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,

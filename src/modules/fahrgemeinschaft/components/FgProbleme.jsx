@@ -7,7 +7,7 @@ import { useState } from "react"; import { tt } from "../../../i18n.js"; import 
 import { fgProblemRepository, FAHRG_PROBLEM_KEY } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";   // JUMEAU-2 25.12
 // 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
 import { darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // n°606 d3-23 : clé fahrgemeinschaft:geklaert_id_1123
 
@@ -16,6 +16,9 @@ const TYP_WORT = {
   passagier_offen: "Passagier ohne Lösung", adresse_pruefen: "Adresse prüfen",
   sonstiges: "Sonstiges",
 };
+
+/** Hier fehlt eine Fahrt : der Zwilling kann sie eintragen. */
+const FAHRT_TYP = ["fahrer_ausgefallen", "fahrzeug_problem", "passagier_offen"];
 
 export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur,
   drole = "einsatzleiter", schreibRechte = null }) {
@@ -71,7 +74,8 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
             <div key={p.id} className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
-                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}</span>
+                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}
+                {fg && fg.datum && fg.baustelle && FAHRT_TYP.includes(p.typ) ? <HierWennNah ursache="fahrt" dinge={[{ id: `ohnefahrt:${String(fg.datum).slice(0, 10)}:${fg.baustelle}`, name: fg.baustelle }]} titel={TYP_WORT[p.typ]} ort={fg.baustelle} /> : null}</span>
               {/* BUGS-947 S131-7 : « klären » n avait AUCUN controle de droit,
                   alors que « wieder öffnen » en avait un. Clarifier un cas est
                   une ecriture, et la porte `fgProblemRepository` la refuse deja

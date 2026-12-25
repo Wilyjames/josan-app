@@ -28,7 +28,7 @@ import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.js
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
+import { unterkunftZuordnen } from "../../../lib/befehle.metier.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";   // JUMEAU-2 25.12 : was sonst passiert und die Lösung, neben der Baustelle
 import {
   ukBedarf, neueAnfragen, haeuserInDerNaehe, BEDARF_STATUS, BEDARF_OFFEN,
   BEDARF_PERSON_SUCHFELDER, BEDARF_PERSON_PRUEFER, kartenLink, routenLink, naeheSuchLink,
@@ -281,6 +281,8 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
                   {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>📍 {tt("Adresse eintragen")}</button>}
                 </span>
               </div>}
+              {b && b.offen > 0 && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}
+                satz={`${zahlDe(b.offen)} ${tt(b.offen === 1 ? "Person hat" : "Personen haben")} ${tt("ab")} ${datumDe(b.von)} ${tt("dort noch kein Bett.")}`} />}
               <PersonenTabelle eintraege={g.eintraege} darf={darf} gewaehlt={gewaehlt} umschalten={umschalten} />
               {b && (b.offen + b.pruefen) > 0 && <HausVorschlaege g={g} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
                 gewaehlt={gewaehlt} darf={darf} zuweisen={zuweisen} laeuft={laeuft} />}
