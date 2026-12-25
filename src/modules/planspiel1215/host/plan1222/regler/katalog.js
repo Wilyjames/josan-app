@@ -18,6 +18,7 @@ import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziel
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 import { ZAHL_TEXT, grenzenVon, zahlText } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";
+import { FRIST_WORT } from "../../../../zwillingRegler/einstellungen1225/fristen1225.js"; import { BETRIEBSWERTE } from "../../../../../lib/betriebswerte1225.js";
 import { reglerDeckel } from "../../../lesen/pupitre.js";
 import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { TIEFE_SATZ } from "../../../../planspielFassung/regeln/tiefe.js";
 
@@ -290,15 +291,30 @@ function schwellenZahlRegler(k) {
   });
 }
 
+/** Die Fristen des Betriebs (app_config, 20261224019400) : dieselben Wörter und Grenzen wie in « Einstellungen » der App. Nur wenn die Stadt sie verlangt hat. */
+const REIHE_ABFAHRT = ["vorabfahrt_erinnerung_h", "vorabfahrt_dringend_h", "vorabfahrt_alarm_h", "vorabfahrt_ersatz_h"];   // jede mit weniger Stunden als die davor
+function betriebswertRegler(k) {
+  if (k.q.betriebswerteAn !== true) return [];
+  const l = k.q.betriebswerte && Array.isArray(k.q.betriebswerte.werte) ? k.q.betriebswerte.werte : null, wert = (key) => { const z = l && l.find((x) => x && x.schluessel === key), n = z && z.wert != null ? Number(z.wert) : NaN; return Number.isFinite(n) ? n : null; };
+  return Object.entries(FRIST_WORT).map(([key, [name, satz, haus, einheit]], i) => {
+    const d = BETRIEBSWERTE.find((x) => x.key === key), w = wert(key), p = REIHE_ABFAHRT.indexOf(key), davor = p > 0 ? wert(REIHE_ABFAHRT[p - 1]) : null, danach = p >= 0 && p < 3 ? wert(REIHE_ABFAHRT[p + 1]) : null, text = (n) => `${n} ${einheit}`;
+    return bauen({ id: `betriebswert.${key}`, art: "betriebswert", name, satz, haus, form: "zahl", rang: 24 + i / 10, darf: k.rechte.betriebswertRegeln === true ? { ja: true, warum: "" } : { ja: false, warum: "Dafür fehlt dir das Recht in der App." },   // das Recht hat der Server mit den Werten gesagt
+     
+      grenzen: { min: danach == null ? d.min : Math.max(d.min, danach + 1), max: davor == null ? d.max : Math.min(d.max, davor - 1), schritt: 1, einheit: einheit === "Stunden" ? "stunden" : "faelle", einheitText: einheit, optionen: null },
+      heute: w == null ? nicht("Fristen des Betriebs") : gelesen(w, text(w), w === d.standard ? her("standard") : her("leitung")),
+      empfohlen: w != null && w !== d.standard ? { wert: d.standard, text: text(d.standard), warum: "Das ist der Standard der App." } : null, wirktAuf: [], orte: [] });
+  });
+}
+
 const QUELLEN = { soll: "Ziele der Stunden", regler: "Fristen und Vertretungen", selbst: "Selbstständigkeit", autonomie: "Selbstständigkeit der Aufgaben", katalog: "Verteilung", modelle: "Abläufe", netzVerlauf: "Einstellungen des Netzes",
-  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", schwellen: "Ab wie vielen Fällen", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
+  traeger: "Zuständige Personen", profilziel: "Ziele der Profile", stufe5: "Schwellen des Zwillings", schwellen: "Ab wie vielen Fällen", betriebswerte: "Fristen des Betriebs", pult: "Selbstständigkeit der Abläufe", dossier: "Frühere Änderungen", leitstand: "Verlauf der Wochen" };
 
 /** Le catalogue. `ohne` les 1535 lignes : elles viennent par reglerNach / reglerFuer("kat.…") / reglerSuchen. */
 export function reglerKatalog({ quellen = {}, profil = null, rechte = null } = {}) {
   const k = { q: quellen || {}, profil, rechte: rechte || reglerRechte(quellen || {}, profil) };
-  const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, schwellenZahlRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
+  const regler = [sollRegler, bedingungRegler, leuteRegler, fristenRegler, selbstRegler, netzRegler, schwelleRegler, schwellenZahlRegler, betriebswertRegler, profilzielRegler, ablaufRegler].flatMap((f) => f(k));
   const nach = new Map(); for (const r of regler) if (!nach.has(r.id)) nach.set(r.id, r);
-  const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null && (n !== "schwellen" || k.q.schwellenAn === true)).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
+  const katalog = { regler: [...nach.values()], nichtGelesen: Object.entries(QUELLEN).filter(([n]) => k.q[n] == null && (n !== "schwellen" || k.q.schwellenAn === true) && (n !== "betriebswerte" || k.q.betriebswerteAn === true)).map(([quelle, text]) => ({ quelle, text: `${text}: ${TEXT.nichtGelesen}` })) };
   Object.defineProperty(katalog, "_", { value: { k, nach } });
   return katalog;
 }
