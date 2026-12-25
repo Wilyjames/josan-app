@@ -13,6 +13,27 @@ const gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), monat = (m
 export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" } = {}) {
   if (/:\s+\S/u.test(String(q || ""))) return null;
   const s = ohne(q), hat = (x) => new RegExp(`\\b(?:${x})\\b`).test(s), wt = tag || "heute", mon = new RegExp(`\\b${MONAT}\\b`).exec(s), wenig = s.split(" ").length <= 9, wunsch = hat("will|moechte|bitte schreib|schreib|sag"); let m;
+  // Zuerst, was nicht warten darf
+  if (/\b(?:strom ?schlag|stromstoss|eine gewischt gekriegt)\b/.test(s) && !hat("was tun wenn|schulung")) return "Es gab einen Unfall";
+  if (kollege && /\b(?:ist|is) (?:nicht|noch nicht|immer noch nicht) (?:da|hier|gekommen|aufgetaucht)\b/.test(s)) return `${kollege} ist nicht da`;
+  // Geld
+  if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
+  if (/\b(?:lohn|geld|gehalt) (?:schon )?(?:frueher|eher|vorher)\b/.test(s) && hat("kann|koennen|will|moechte|brauch\\w*")) return "Ich brauche einen Vorschuss";
+  if (/\bgetankt\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
+  // Unterkunft
+  if (/\b(?:zimmer|haus|wohnungs?) ?schluessel\b/.test(s) && hat("passt|geht|klemmt|abgebrochen|kaputt|funktioniert")) return `In der Unterkunft gibt es ein Problem: ${worte}`;
+  if ((/^(?:wer|mit wem)\b/.test(s) && /\b(?:wohn\w*|schlaef\w*|schlaf\w*|zimmer|unterkunft)\b/.test(s) && !kollege) || /\bzimmer raus\b|\bauszug\b|\bzimmer (?:abgeben|raeumen|verlassen)\b/.test(s)) return `Schreib der Disposition: ${worte}`;
+  // krank und früher gehen
+  if ((m = /^(?:kranke ich|ich kranke|krank) bis (.+)$/.exec(s)) && wenig) return `Ich bin krank bis ${tag ? tag.replace(/^am /u, "") : gross(m[1])}`;
+  if (/\bkann ich\b.*\b(?:gehen|los|weg|heim)\b/.test(s) && /\buhr\b|\bfrueher\b|\beher\b/.test(s) && s.split(" ").length > 6) return `Schreib der Disposition: ${worte}`;
+  if (kollege && /^kann \w+ mich\b.*\b(?:abholen|mitnehmen|fahren)\b/.test(s)) return `Schreib ${kollege}: Kannst du mich ${tag ? `${tag} ` : ""}${/mitnehmen/.test(s) ? "mitnehmen" : "abholen"}?`;
+  if (/\bschulung\b/.test(s) && /\b(?:kann|komme|schaffe)\b/.test(s) && /\bnicht\b/.test(s)) return `Schreib der Disposition: ${worte}`;
+  // Urlaub an Tagen einer Woche : das Büro liest beide Tage
+  if (/^(?:ich )?(?:will |moechte |brauche )?urlaub (?:naechste|diese|kommende) woche\b/.test(s) && /tag\b|mittwoch/.test(s) && !hat("ist|genehmigt|wer")) return `Mein Anliegen: ${worte}`;
+  if (/\b(?:plan|woche|schicht(?:en)?) (?:noch )?nicht bestaetigt\b/.test(s) && hat("mach|bitte|bestaetige")) return "Bestätige meine Woche";
+  // über Wily selbst
+  if (/^(?:du verstehst|verstehst) (?:mich|es|das) (?:nicht|nie|falsch)$|^(?:nein )?(?:das ist |ist )?falsch(?: verstanden)?$|^(?:das )?(?:meine|meinte) ich nicht$/.test(s)) return { sorry: true };
+  if (/^(?:kannst du |bitte )?(?:rede|sprich|sprech\w*|red|antworte) (?:mit mir )?(?:auf )?\w+(?:isch|ish)\b/.test(s)) return { sprache: true };
   // Arbeit : wo und wann
   if (/^wo muss ich (?:morgen|heute) hin$/.test(s)) return null;   // das liest der Fragenleser schon
   if (/^wo muss ich (?:morgen |heute |uebermorgen )?(?:frueh |in der frueh )?(?:hin|sein|hinkommen|arbeiten)$/.test(s) || /^wo (?:gehts|geht es|muessen wir|fahren wir) (?:morgen |heute )?(?:hin|los)$/.test(s)) return `Wo arbeite ich ${wt}?`;

@@ -25,9 +25,12 @@ function wochentag(f) { const m = /^(\p{L}{3,})(?:ag|ach|och)$/u.exec(f); if (!m
 /** Ein Satz einer anderen Sprache : « dat », « net », « a » sind dort eigene Wörter, « i'm » hat denselben Strich wie « hab' ». */
 const FREMD = /\b(?:i'm|i've|i'll|can't|don't|the|there'?s|my|if|for|who|what|where|when|with|about|gonna|today|tomorrow|est-ce|qu'on|j'ai|c'est|je|mon|ma\s+(?:fiche|paie|voiture)|les|des|une|pour|avec|ce|mi-au|mi-a|nu|sunt|pentru|este|unde|cand|jest|nie|mam|gdzie|kiedy|proszę|hoy|mi|puedo|donde|cuando|bir|için|nerede|yarın|bugün)\b/iu, DEUTSCH = /\b(?:ich|isch|nicht|ned|nix|der|die|das|und|mit|auf|bin|hab|mein|mei|heute|morgen|morgn|wann|wo|dem|den|im|vom|für)\b/iu;
 
+const istFremd = (s) => FREMD.test(s) && !DEUTSCH.test(s);
+export const istDeutsch = (s) => !FREMD.test(s) && (DEUTSCH.test(s) || /\b(?:mir|wer|wie|was|wieviel|ist|kann|muss|haben|welche\S*|bitte|nach|von|aus|kein\S*)\b|[äöüß]/iu.test(s));
+
 /** → der Satz in einfachem Hochdeutsch, oder derselbe Text. `namen` : Vornamen und Orte, die bleiben. */
 export function mundart(roh, { namen = [] } = {}) {
-  const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 300 || (FREMD.test(ganz) && !DEUTSCH.test(ganz))) return ganz;
+  const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 300 || istFremd(ganz)) return ganz;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(ganz), grenze = inhalt ? inhalt.index : ganz.length, rest = ganz.slice(grenze), bleibt = new Set(namen.flatMap((n) => flach(n).split(/\s+/u)));
   let T = ganz.slice(0, grenze).split(/\s+/u).filter(Boolean).map((x) => { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); return { vor: m[1], w: m[2], hin: m[3] }; }); if (!T.length) return ganz;
   const vorher = T.map((t) => t.vor + t.w + t.hin).join(" "), f = (i) => (T[i] ? flach(T[i].w) : "");
@@ -75,6 +78,7 @@ export function maTreu(m, q) {
   if (m === "Das Auto ist kaputt" && viel) return `Am Auto ist ein Schaden: ${gross}`;
   if (m === "Ich mache Feierabend" && (!FEIERABEND.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || ANDERES.test(s))) return null;
   if (/^(?:Das Gerät ist kaputt|Hier fehlt Material)$/u.test(m || "") && viel && /\b\d/u.test(s)) return `Schreib der Disposition: ${gross}`;
+  if (/^Ich habe (?:heute|gestern) von /u.test(m || "") && /\b(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|\p{L}+tag|mittwoch)\b|\d\s*(?:std|stunden)\b|\d\.\d/iu.test(s)) return `Schreib der Disposition: ${gross}`;   // « am 3 dezember 10 stunden, nicht 8 » ist nicht « heute von 3 bis 8 »
   if (m === "Ich komme später") return spaeterSatz(s) || m;
   return m;
 }

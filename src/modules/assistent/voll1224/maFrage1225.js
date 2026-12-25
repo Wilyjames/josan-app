@@ -61,6 +61,8 @@ function maThema(q, { M, jetzt }) {
   // kurze Wendungen der Baustelle
   const uz = new RegExp(`bis\\s+(?:um\\s+)?(halb\\s+)?(${ZW})(?::(\\d\\d))?\\s*uhr`, "iu").exec(s), std = uz ? zahlWert(uz[2]) : null, wen = maWendung(s, { tag: t || (hat("\\bgestern\\b") ? "gestern" : ""), uhr: std == null ? null : uz[1] ? `${std - 1}:30` : `${std}${uz[3] ? `:${uz[3]}` : ""}`, kollege: wer && wer.vor, worte });
   if (wen && wen.wo) return { f: { kopf: "Wo das Auto gerade steht, zeigt deine App nicht.", mehr: ["Der Treffpunkt und der Fahrer stehen in deiner Schicht."], frage: "Was möchtest du wissen?", chips: [{ text: "Welches Auto habe ich?", frage: "Welches Auto habe ich heute?" }, { text: "Wo ist der Treffpunkt?", frage: "Wo ist der Treffpunkt?" }] } };
+  if (wen && wen.sorry) return { f: { kopf: "Entschuldigung. Sag es bitte noch einmal, kurz und in einem Satz.", mehr: ["Zum Beispiel: Ich bin krank. Oder: Wo arbeite ich morgen?"], frage: "Oder soll das Büro dich anrufen?", chips: [{ text: "Büro soll mich anrufen", frage: "Schreib der Disposition: Bitte ruft mich an" }] } };
+  if (wen && wen.sprache) return { f: { kopf: "Du kannst mit mir in deiner Sprache reden. Ich antworte auf Deutsch.", mehr: ["Sag oder schreib deine Frage einfach so, wie du sprichst."] } };
   if (wen) return { satz: wen };
   // was anderen gehört
   if ((wer || hat("\\b(?:er|sie|kollege\\S*|andere\\S*)\\b")) && hat("\\b(?:verdien\\S*|stundenlohn|gehalt)\\b") && !/^(?:ich|mein)\b/iu.test(s)) return { f: { kopf: "Was andere verdienen, kann ich dir nicht sagen.", mehr: ["Das sieht nur die Lohnbuchhaltung. Deinen eigenen Lohn findest du in deiner Lohnabrechnung, im Profil."] } };
@@ -69,7 +71,7 @@ function maThema(q, { M, jetzt }) {
   // Geld vorher, mit dem Grund
   if (geld(s) && hat("\\b(?:vorher|voraus|vorab|vorschuss|abschlag)\\b") && !hat("\\b(?:abgezogen|zurück|warum|wann|genehmigt)\\b")) { const g = /,\s*(?:weil\s+|für\s+)?([^,]{4,})$/iu.exec(q); return { satz: `Ich brauche einen Vorschuss von ${geld(s)} Euro${g && !/lohn|vorher|voraus|bitte|euro/iu.test(g[1]) ? `: ${gross(g[1])}` : ""}` }; }
   // Auto : der genannte Wagen und was er hat
-  if ((wagenIm(s) || (s.split(/\s+/u).length > 5 && hat("\\b(?:auto|wagen|bus|kombi|transporter)\\b"))) && !frag && !/^(?:am\s+auto|problem|schreib)\b/iu.test(s) && hat("\\b(?:geräusch\\S*|quietsch\\S*|klapper\\S*|platten|platt|reifen|bremse\\S*|beule|kratzer|spiegel|scheibe|springt\\s+nicht|qualmt|raucht|stinkt|verliert|leuchtet|warnlampe|kupplung|motor|batterie)\\b") && !hat("\\b(?:gewechselt|repariert|neue\\s+reifen|sauber)\\b")) return { satz: `Am Auto ist ein Schaden: ${worte}` };
+  if ((wagenIm(s) || (s.split(/\s+/u).length > 5 && hat("\\b(?:auto|wagen|bus|kombi|transporter)\\b"))) && !frag && !/^(?:am\s+auto|problem|schreib)\b/iu.test(s) && hat("\\b(?:geräusch\\S*|quietsch\\S*|klapper\\S*|platten|platt|reifen|bremse\\S*|beule|kratzer|spiegel|scheibe|springt\\s+nicht|qualmt|raucht|stinkt|verliert|leuchtet|warnlampe|kupplung|motor|batterie|dreckig|schmutzig)\\b") && !hat("\\b(?:gewechselt|repariert|neue\\s+reifen|sauber)\\b")) return { satz: `Am Auto ist ein Schaden: ${worte}` };
   if (hat("\\btrag\\S*\\s+mich\\b.*\\bfahrer\\b|\\bplätze?\\s+frei\\b") && !frag) return { satz: `Schreib der Disposition: ${worte}` };
   if (hat("\\btankstelle\\S*") && (frag || hat("\\bnächste\\b"))) return { f: { kopf: "Tankstellen in der Nähe zeigt die App nicht.", mehr: ["Such im Handy in deiner Karten-App nach „Tankstelle“. Ob die Tankkarte dort geht, weiß der Fuhrpark."], ...BUERO(q) } };
   // Nummern
