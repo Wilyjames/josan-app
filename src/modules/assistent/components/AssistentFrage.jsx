@@ -637,6 +637,7 @@ export default function AssistentFrage({
   const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
+    if (planVerboten(x.befehl, kontext)) { fadenSetzen(x.id, { zurueck: { ok: false, refus: NUR_EL, bericht: [] } }); return; }   // Chef 25.12. : das Zurücknehmen einer Planung ist auch Planung
     setLaeuft(true);
     try {
       const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn(), ausstand });   // Z1 josan:voll_handeln_1213

@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 114 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 115 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\"; import { useWilyLernt } from \"../lernt1224/useWilyLernt.js\"; import { lerntSatz } from \"../lernt1224/speicher.js\"; import LerntFrage from \"../lernt1224/LerntFrage.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage, quellenEinmal } from \"../handelnBuero.js\"; import { fehltKnoepfe, istAngabe, istWert, wertAufKarte } from \"../fehltKnopf1225.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, dauerFrage, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -132,6 +132,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["jaRef.current = false; if (fadenHalter) fadenSetzen(x.id, { laeuft: false }); ",
     ""]),
   Object.freeze(["nehmen(x, false); ",
+    ""]),
+  Object.freeze(["    if (planVerboten(x.befehl, kontext)) { fadenSetzen(x.id, { zurueck: { ok: false, refus: NUR_EL, bericht: [] } }); return; }   // Chef 25.12. : das Zurücknehmen einer Planung ist auch Planung\n",
     ""]),
   Object.freeze(["BueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn(), ausstand });   // Z1 josan:voll_handeln_1213\n      if (fragen.nachAuftrag) fragen.nachAuftrag();",
     "VollTueren(tueren), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213\n     "]),

@@ -548,7 +548,7 @@
 {"schluessel":"kontrolle","satz":"Wann war die letzte Kontrolle?","kopf":"Eine Liste der Kontrollen führt die App nicht.","statt":"Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"},
 {"schluessel":"prozessstand","satz":null,"kopf":"Wann ein Prozess veraltet ist, führt die App nicht.","statt":"Die Unterlagen findest du im Bereich Qualität."},
 {"schluessel":"meilenstein","satz":null,"kopf":"Baufortschritt und Meilensteine führt die App nicht als Zahl.","statt":"Beginn, Ende, Stunden im Soll und im Plan sage ich dir. Frag mich: „Welche Projekte laufen gerade?“"},
-{"schluessel":"automatik","satz":null,"kopf":"Eine Liste dafür lese ich nicht.","statt":"Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"},
+{"schluessel":"automatik","satz":null,"kopf":"Planung und Lohn macht Wily nie von allein: Wily schlägt vor, ein Mensch entscheidet.","statt":"Eine Liste der übrigen Abläufe steht im Leitwerk. Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"},
 {"schluessel":"glocke","satz":null,"kopf":"Eine Liste der verschickten Benachrichtigungen lese ich nicht.","statt":"Wer eine Schicht noch nicht bestätigt hat, sage ich dir."},
 {"schluessel":"maillauf","satz":null,"kopf":"Eine Liste der verschickten E-Mails führt die App nicht.","statt":"Verschickte Leistungsnachweise sage ich dir."},
 {"schluessel":"vertragma","satz":null,"kopf":"Deinen Vertrag kann ich dir hier nicht zeigen.","statt":"Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."},

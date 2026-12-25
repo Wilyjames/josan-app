@@ -2,7 +2,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest"; import fs from "node:fs";
 let an = true; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => an && k === "planung:nur_einsatzleitung_1225" }));
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
-const N = await import("../../modules/assistent/voll1224/nurVorschlag1225.js"); const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js");
+const { tuerArt } = await import("../../lib/planungNurEl1225.js"); const N = await import("../../modules/assistent/voll1224/nurVorschlag1225.js"); const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js");
 const karte = (...p) => ({ auftrag: { id: "x", schritte: p.map((porte) => ({ porte, args: {}, text: porte })) }, entwurf: { zeilen: [["Wer", "Cleo Musterfeld"]] }, pruefungen: [] });
 const jetzt = new Date("2026-12-25T12:00:00Z"), els = (d) => ({ drole: d, person: { name: "Eva Probe" } });
 beforeEach(() => { an = true; });
@@ -26,5 +26,12 @@ describe("Planung und Lohn : immer ein Vorschlag", () => {
   });
   it("« Ja zu allen » lässt Planung und Lohn stehen und führt den Rest aus", () => { const l = [{ befehl: karte("sende") }, { befehl: karte("planSchreiben") }, { befehl: karte("vorschussEintragen") }], r = N.jaAufteilen(l); expect(r.los).toEqual([l[0]]); expect(r.warten).toEqual([l[1], l[2]]); expect(N.mitEinzeln(N.mitEinzeln(l[1].befehl)).pruefungen).toHaveLength(1); });
   it("Schlüssel aus : alles wie gestern", () => { an = false; const k = karte("planSchreiben"); expect(N.nurMitDruck(k)).toBe(false); expect(N.nurAlsVorschlag(k, { satz: "x", kontext: els("lohn"), jetzt })).toBe(k); expect(N.jaAufteilen([{ befehl: k }]).warten).toEqual([]); });
+  it("die Knöpfe des Zwillings : dieselbe Regel, und « Ja » nach einer Antwort drückt keinen Knopf, der plant", async () => {
+    const { darf, alleLoesungen } = await import("../../lib/zwilling/loesen/register.js"), wer = (d) => ({ drole: d, name: "Eva Probe", schreibRechte: null }), plan = alleLoesungen().filter((l) => tuerArt(l.porte) === "planung"); expect(plan.length).toBeGreaterThan(12);
+    for (const l of plan) for (const d of ["chefin", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "teamleiter"]) expect([l.id, d, darf(l, wer(d))]).toEqual([l.id, d, false]);
+    expect(darf(plan.find((l) => l.id === "plan-senden"), wer("einsatzleiter"))).toBe(true); expect(N.knopfWartet("plan-senden")).toBe(true); expect(N.knopfWartet("zusage-erinnern")).toBe(false);
+    an = false; expect(plan.some((l) => darf(l, wer("fuhrpark")))).toBe(true); expect(N.knopfWartet("plan-senden")).toBe(false);
+  });
+  it("zurücknehmen einer Planung : dasselbe Recht ; eine Karte, der noch etwas fehlt, sagt es auch", () => { const k = { buero: { id: "uk_buchen", satz: "Bring Cleo im Haus unter" }, auftrag: { schritte: [{ porte: "", args: {} }] }, blockiert: true, pruefungen: [] }; expect(N.planVerboten(k, els("unterkunft"))).toBe(true); expect(N.planVerboten(k, els("einsatzleiter"))).toBe(false); expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toMatch(/befehlZurueck = async[\s\S]{0,120}planVerboten/); });
   it("der Schirm : kein « Ja » im selben Satz, kein fremdes Profil", () => { const t = fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"); expect(t).toMatch(/if \(sofort && !b2\.blockiert && !nurMitDruck\(b2\)/); expect(t).toMatch(/if \(planVerboten\(x\.befehl, kontext\)\) \{[^\n]*return; \}/); expect(t).toMatch(/jaAufteilen\(u\.alle\)/); });
 });
