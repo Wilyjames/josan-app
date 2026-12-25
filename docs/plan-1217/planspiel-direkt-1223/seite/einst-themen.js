@@ -25,11 +25,13 @@ const EINTHEMA = (() => {
   /* Eine Zeile ohne Gebäude: erst die engen Themen, zuletzt Planung und Zwilling */
   const REIHE = [6, 7, 5, 4, 8, 9, 10, 2, 1, 3, 0, 11, 12], hausT = new Map(THEMA.flatMap((t, i) => t[2].map(h => [h, i]))), nachName = n => REIHE.find(i => THEMA[i][3].test(n));
   const themaR = r => (r[0] === 'soll.glied.7' ? 10 /* Stunden in der Bilanz: wie in der App (themen1225.js) */ : hausT.has(r[18]) ? hausT.get(r[18]) : nachName(r[3])), themaB = w => { const h = BETR.Z.gr[w[1]][2]; return hausT.has(h) ? hausT.get(h) : 12; }, themaK = k => (hausT.has(k[11]) ? hausT.get(k[11]) : nachName(k[1]));
-  const TEILE = [['Fristen', r => r[1] === 'frist' || r[1] === 'netz'], ['Ziele', r => r[1] === 'soll' || r[1] === 'profilziel'], ['Wer macht es', r => r[1] === 'vertretung' || r[1] === 'traeger'], ['Betriebswerte'], ['Wie viel der Zwilling allein macht', r => r[1] === 'selbst' || r[1] === 'ablauf' || r[1] === 'schwelle'], ['Aufgaben: wer bekommt sie']];
+  const TEILE = [['Fristen', r => r[1] === 'frist' || r[1] === 'netz'], ['Ziele', r => r[1] === 'soll' || r[1] === 'profilziel'], ['Wer macht es', r => r[1] === 'vertretung' || r[1] === 'traeger'], ['Betriebswerte', r => r[1] === 'betriebswert'], ['Wie viel der Zwilling allein macht', r => r[1] === 'selbst' || r[1] === 'ablauf' || r[1] === 'schwelle'], ['Aufgaben: wer bekommt sie']];
+  /* Drei Betriebswerte lassen sich jetzt einstellen: Dann steht nur die Zeile mit dem Knopf da (gelesen, sonst bleibt die alte) */
+  const ALT = { 'best.deadline': 'deadline_bestaetigung_h', 'best.intervall': 'erinnerung_stufen_intervall_h', 'best.lnAblehnungen': 'ln_eskalation_ablehnungen' }, FREI = new Set(R.filter(r => r[1] === 'betriebswert' && Z.zust[r[17]] !== 'messung').map(r => r[0].slice(13))), doppelt = w => FREI.has(ALT[w[0]]), nDoppelt = BETR.da ? BETR.Z.w.filter(doppelt).length : 0;
   let BAU = null; function bau() {
     if (BAU) return BAU; BAU = THEMA.map(() => TEILE.map(() => []));
     for (const r of R) BAU[themaR(r)][Math.max(0, TEILE.findIndex(t => t[1] && t[1](r)))].push({ a: 'r', x: r, t: r[3] + ' ' + r[7] });
-    if (BETR.da) BETR.Z.w.forEach((w, i) => BAU[themaB(w)][3].push({ a: 'b', x: w, i, t: w[2] + ' ' + w[3] }));
+    if (BETR.da) BETR.Z.w.forEach((w, i) => !doppelt(w) && BAU[themaB(w)][3].push({ a: 'b', x: w, i, t: w[2] + ' ' + w[3] }));
     K.forEach((k, i) => BAU[themaK(k)][5].push({ a: 'k', x: k, i, t: k[1] })); return BAU;
   }
   const alle = () => bau().flat(2), nT = i => bau()[i].reduce((a, l) => a + l.length, 0);
@@ -45,7 +47,7 @@ const EINTHEMA = (() => {
     [/^frist\.vorwarnung\.nachweis/, () => { const n = dinge(o => o.a === 'ausweis' && !/^Führerschein/.test(o.n)); return n ? `betrifft ${mz(n, 'Nachweis', 'Nachweise')}` : ''; }],
     [/^frist\.objektiv\.beleg|^kr\.tankbeleg/, () => { const n = dinge(o => o.a === 'beleg' && o.z !== 'ok' && o.z !== 's'); return n ? `betrifft ${mz(n, 'offenen Tankbeleg', 'offene Tankbelege')}` : ''; }],
     [/^frist\.vorwarnung\.abfahrt/, () => { const n = UNGELESEN.has('faelle') || UNGELESEN.has('sh') ? 0 : KLAR.woche().filter(q => !q.vorbei).reduce((a, q) => a + q.rot, 0); return n ? `betrifft ${mz(n, 'Schicht', 'Schichten')} in Gefahr` : ''; }],
-    [/^frist\.(objektiv\.plan_bestaetigt|relance\.bestaetigung|relance\.signal:(absage|vortag))|^soll\.glied\.[234]$|^best\.(deadline|intervall)|^zeit\.(pausen|ruhezeit|max_stunden)/, schichtW],
+    [/^frist\.(objektiv\.plan_bestaetigt|relance\.bestaetigung|relance\.signal:(absage|vortag))|^soll\.glied\.[234]$|^best\.(deadline|intervall)|^betriebswert\.(deadline_bestaetigung|vorabfahrt)|^zeit\.(pausen|ruhezeit|max_stunden)/, schichtW],
     [/^(vertretung|traeger)\./, (v, id) => { const p = PKEY[id.split('.')[1]], n = p && p !== 'lo' && !UNGELESEN.has('faelle') ? FALL.filter(f => f.p.split(' ').includes(p)).length : 0; return n ? `betrifft ${mz(n, 'offenen Fall', 'offene Fälle')}` : ''; }],
     [/^ablauf\./, (v, id) => { const q = ((Z.auf || {}).ablauf || []).find(x => x[0] === id.slice(7)); return q && q[1] ? `${mz(q[1], 'Auftrag wartet', 'Aufträge warten')}` : ''; }],
   ];
@@ -95,7 +97,7 @@ const EINTHEMA = (() => {
   }
   function tafel() {
     const z = EINST.zahlen(), leer = alle().filter(ZEIG.leer).length, hand = alle().filter(ZEIG.hand).length, np = Object.keys(EINST.P.w).length + Object.keys(EINST.P.ausf).length, T = E.thema >= 0 && !st.such.trim() && !E.zeig;
-    const kopfT = teil(`<button class="mini" data-do="${T || E.zeig ? 'eThema:-1' : 'eZu'}">${ico('back')}${T || E.zeig ? 'Alle Themen' : 'Zurück'}</button><h2>${T ? THEMA[E.thema][0] : 'Einstellungen'}</h2>${T ? '' : `<p>${n0(z.n + (BETR.da ? BETR.n : 0))} Werte in ${n0(alle().length)} Zeilen. Antippen zeigt, was ein Wert bewirkt.</p>`}${NURLESEN.einstellen() ? `<p class="kleinp">${NURLESEN.satz}</p>` : ''}${such('Einstellung suchen')}${T ? '' : `<div class="fkt" role="group" aria-label="Zeigen">${[['', 'Alle', 0], ['hand', 'Von der Leitung', hand], ['leer', 'In der App leer', leer], ['neu', 'Geändert', alle().filter(ZEIG.neu).length]].filter(q => !q[0] || q[2]).map(q => `<button class="${E.zeig === q[0] ? 'an' : ''}" data-do="eZeig:x:${q[0]}"><span>${q[1]}</span>${q[2] ? `<small>${n0(q[2])}</small>` : ''}</button>`).join('')}</div>`}`, 'eng');
+    const kopfT = teil(`<button class="mini" data-do="${T || E.zeig ? 'eThema:-1' : 'eZu'}">${ico('back')}${T || E.zeig ? 'Alle Themen' : 'Zurück'}</button><h2>${T ? THEMA[E.thema][0] : 'Einstellungen'}</h2>${T ? '' : `<p>${n0(z.n + (BETR.da ? BETR.n - nDoppelt : 0))} Werte in ${n0(alle().length)} Zeilen. Antippen zeigt, was ein Wert bewirkt.</p>`}${NURLESEN.einstellen() ? `<p class="kleinp">${NURLESEN.satz}</p>` : ''}${such('Einstellung suchen')}${T ? '' : `<div class="fkt" role="group" aria-label="Zeigen">${[['', 'Alle', 0], ['hand', 'Von der Leitung', hand], ['leer', 'In der App leer', leer], ['neu', 'Geändert', alle().filter(ZEIG.neu).length]].filter(q => !q[0] || q[2]).map(q => `<button class="${E.zeig === q[0] ? 'an' : ''}" data-do="eZeig:x:${q[0]}"><span>${q[1]}</span>${q[2] ? `<small>${n0(q[2])}</small>` : ''}</button>`).join('')}</div>`}`, 'eng');
     return `<div class="et">${kopfT}${st.such.trim() || E.zeig ? treffer() : T ? einThema() : themen()}</div>` + (np > 1 && EINST.darf() ? `<div class="tun">${kn('eJa', `${n0(np)} Änderungen übernehmen`, 'check')}${kn('eLeer', 'Alle zurücknehmen', 'undo', 'neben')}</div>` : '');
   }
   const hier = () => S.einst === '*' && !st.haus && st.tab === 0 && S.profil !== 'lo';
@@ -106,6 +108,6 @@ const EINTHEMA = (() => {
   ACT.eTeil = (n, v, w) => { E.auf = n + '.' + w; st.mehr = 40; tafelR(); };
   ACT.eZeig = (n, v, w) => { weg(); E.zeig = w || ''; E.thema = -1; st.mehr = 40; st.offen = ''; tafelR(); };
   { const alt = ACT.einstAlle; ACT.einstAlle = (...a) => { if (a[1] === undefined || a[1] === '') st.tab = 0; E.thema = -1; E.zeig = ''; E.auf = ''; return alt(...a); }; }
-  return { an: true, bau, THEMA, betrifft, hier, E };
+  return { an: true, bau, THEMA, nDoppelt, betrifft, hier, E };
 })();
 window.EINTHEMA = EINTHEMA;   // für die Probe (abnahme/test-75)
