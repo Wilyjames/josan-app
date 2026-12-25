@@ -50,7 +50,7 @@ export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assisten
     try { seite.postMessage(harmlos({ von: "josan-app", art: ZIEL_ART, ziel }), fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   const hoeren = (e) => {
-    if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn()) zielHoeren(e); return; }
+    if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn() || (zielSehen() || {}).dossier) zielHoeren(e); return; }   // un dossier part avec sa propre clé (zwilling:dossier_1225), sans attendre celle du « seul Josan »
     if (e.origin === fenster.location.origin && e.data && e.data.kanal === "josan-planspiel" && e.data.art === DOSSIER_ZURUECK) { const r = rahmen(); if (r && e.source === r && dossierAn()) import("../../../lib/zwilling/loesen/ausfuehren.js").then((m) => m.werJetzt(), () => null).then((w) => dossierHeim(e.data.dossier, fenster, w)); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;

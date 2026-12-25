@@ -31,6 +31,8 @@ export function zielSehen(jetzt = Date.now()) {
   if (ziel && ziel.z.dossier) return jetzt - ziel.seit > DOSSIER_FRIST_MS ? { ...ziel.z, spaet: true } : ziel.z   // un dossier ne se perd jamais en silence : trop vieux, la ville le propose au lieu de l'ouvrir
   if (ziel && jetzt - ziel.seit > ZIEL_FRIST_MS) ziel = null; return ziel ? ziel.z : null
 }
+/** La Machbarkeit et la limite, calculées pendant que la ville se charge : elles rejoignent CE dossier s'il n'est pas encore parti. */
+export function dossierNachtragen(id, mehr) { const d = ziel && ziel.z.dossier; if (!d || d.id !== id) return false; const neu = dossierRein({ ...d, ...mehr }); if (!neu) return false; ziel = { ...ziel, z: { ...ziel.z, dossier: neu } }; return true; }
 export function zielErledigt() { ziel = null }
 
 // « MACH DAS » DANS LA VILLE (T1, 24.12.2026, clé josan:loesung_knopf_1224) : Wily y a proposé un ordre (« Ja, … ») ; le oui tapé dans sa fenêtre pose tout de suite la carte
