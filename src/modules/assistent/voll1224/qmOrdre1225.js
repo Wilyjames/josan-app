@@ -101,9 +101,11 @@ const LESER = [
     return { kopf: "An einen gemeldeten Unfall nimmt die App keine Fotos mehr an.", mehr: ["Das Verbandbuch führt die Lohnbuchhaltung. Es ist noch nichts geändert."], frage: "Soll ich dort Bescheid geben?", chips: [{ text: "Lohnbuchhaltung Bescheid geben", frage: `Frag die Lohnbuchhaltung: Zum Unfall${p ? ` von ${p}` : ""} habe ich Fotos. Wohin soll ich sie geben?${offen ? " Bitte den Fall noch offen lassen." : ""}` }] };
   },
 ];
+/** Schon der Satz einer Geste, auch von einem Knopf : er wird nicht noch einmal gelesen. */
+const FERTIG = /^(?:leg mir eine aufgabe an|frag (?:die|den|das) \p{L}+|schick .{2,60} eine nachricht|erinnere mich .{2,40}):\s/iu;
 /** @returns null · { satz } · { f: { kopf, mehr, frage, chips } } */
 export function qmOrdre(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontext || kontext.drole !== "qm") return null; const q = txt(roh); if (!q || q.length > 300 || FRAGT.test(q)) return null; const s = klar(q).replace(/^(?:(?:bitte|also|so|jetzt|grüß\s+dich|servus|hallo)[,\s]+)+/iu, ""), d = { ort: ortIm(s, welt), welt, jetzt };
+  if (!kontext || kontext.drole !== "qm") return null; const q = txt(roh); if (!q || q.length > 300 || FRAGT.test(q) || FERTIG.test(q)) return null; const s = klar(q).replace(/^(?:(?:bitte|also|so|jetzt|grüß\s+dich|servus|hallo)[,\s]+)+/iu, ""), d = { ort: ortIm(s, welt), welt, jetzt };
   for (const l of LESER) { const r = l(s, d); if (r) return typeof r === "string" ? (klein(r) === klein(q) ? null : { satz: r }) : { f: r }; } return null;
 }
 const STOPP = /\b(?:sofort|gleich|jetzt)(?!\p{L}).*\b(?:stopp\p{L}*|anhalten|einstellen|unterbrechen)(?!\p{L})|\bstopp\p{L}*(?!\p{L}).*\b(?:sofort|baustelle|arbeit\p{L}*)(?!\p{L})/iu, GEFAHR = /\b(?:sicherung|absperrung|sperrung|gefahr|gefährlich|sipo|gleis|warnsignal|unsicher|lebensgefahr)(?!\p{L})/iu;
