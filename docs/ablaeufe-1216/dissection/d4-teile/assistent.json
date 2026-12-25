@@ -2287,8 +2287,8 @@
       "5": "Apprendre le rythme"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:114",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:134",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
@@ -2308,8 +2308,8 @@
       "5": "Sauter les échéances toujours refusées"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:104",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:107",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:873",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
@@ -2324,10 +2324,10 @@
    "ereignis": {
     "art": "frist",
     "quoi": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
-    "ou": "src/modules/assistent/components/HeuteReiter.jsx:97"
+    "ou": "src/modules/assistent/components/HeuteReiter.jsx:99"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/HeuteReiter.jsx:97 (heuteLage à l'ouverture de l'onglet)",
+    "heute": "src/modules/assistent/components/HeuteReiter.jsx:99 (heuteLage à l'ouverture de l'onglet)",
     "brancher": "Passer par le serveur (smart.dauerauftrag_server) : cron */15"
    },
    "signal_aus": [],

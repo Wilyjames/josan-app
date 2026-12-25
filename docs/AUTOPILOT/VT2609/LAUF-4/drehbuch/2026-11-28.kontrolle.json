@@ -53445,7 +53445,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht.",
-    "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:29"
+    "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:32"
    },
    "lesen": [
     {
@@ -53467,7 +53467,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht.",
-     "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:29"
+     "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:32"
     }
    ],
    "deckt": [
@@ -53770,7 +53770,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:42"
      },
      {
       "was": "état final",
@@ -53807,7 +53807,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:42"
      },
      "endzustand": "le séjour est retiré une seule fois : la porte est sérialisée sur state:unterkunft (seriellesRepository, l.54), la seconde, rejouée sur l'état frais, ne trouve plus la Belegung et rend null (l.34)"
     }
