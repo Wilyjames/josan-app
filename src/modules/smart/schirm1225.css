@@ -176,3 +176,9 @@
 /* Mein digitaler Zwilling : pas de barre rouge à gauche d'une ligne ; la date en rouge dit déjà l'urgence. */
 .zn .zn-zeile:not(#_)::before { display: none; }
 @media screen and (max-width: 640px) { .zn .zn-mehr .zn-zeile:not(#_) { padding-inline: 12px; } }
+@media screen and (max-width: 1020px) {
+  /* Téléphone et tablette : pas de barre de couleur à gauche ; le chiffre, le mot ou le point disent déjà l'urgence. */
+  .shell .content .zvh .zvh-zahl:not(#_), .shell .content .zvh .zvh-z:not(#_) { border-inline-start: 0; }
+  .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
+  .shell .content .qmu .qmu-f.qmu-f:not(#_) { border-inline-start: 0; padding-inline-start: 18px; background: none; }
+}
