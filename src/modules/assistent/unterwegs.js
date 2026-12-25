@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { laeuft as gespraechLaeuft } from "../../lib/stimme/gespraech1225.js";
 import { tagesFrage, ohneBitte, TAG_ROLLEN } from "../../lib/assistent/tagesFrage1225.js";
 import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { maSinn, bueroSinn } from "./voll1224/sinnTreu1225.js"; import { werteKlar, werteKommenMit, wagenStatt, fremderTag } from "./voll1224/werteKlar1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { dossierAuftrag } from "./dossierAuftrag1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
@@ -446,7 +447,7 @@ const KURZ = 180;
 /** Ce que Josan dit tout haut après une question DITE : l'essentiel, puis sa question. Le reste se lit à l'écran. */
 export function kurzGesagt(x, { fragt = false } = {}) { return dicht(kurz(x, fragt)); }
 /** Ce que Josan vient de dire finit par une question : le micro se rouvre tout seul, on répond sans toucher l'écran. */
-export const fragtZurueck = (wort) => /\?\s*$/u.test(txt(wort));
+export const fragtZurueck = (wort) => /\?\s*$/u.test(txt(wort)) || gespraechLaeuft();   // josan:gespraech_fluss_1225 : in einer Unterhaltung hört er nach jeder Antwort wieder zu
 /** Pour l'oreille : « 07:00-15:00 » se dit « bis », « 14:00 Uhr » ne dit pas deux fois « Uhr ». */
 const dicht = (t) => t.replace(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/gu, "$1 bis $2").replace(/(\d{1,2}:\d{2})\s+Uhr\b/gu, "$1");
 /** Après « ja » ou « nein » : ce qui s'est passé, d'après le serveur. */
