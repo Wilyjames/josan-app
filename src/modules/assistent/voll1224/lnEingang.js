@@ -42,13 +42,16 @@ async function erwartungLesen(o) {
 // ---- 2. ce qui passe d'abord ----------------------------------------------------------------------------------------
 const STUFE = [["hoch", /\b(?:hoch|hohe\w*|dringend\w*|wichtig\w*)\b/iu], ["niedrig", /\b(?:niedrig\w*|unwichtig\w*|gering\w*)\b/iu], ["normal", /\bnormal\w*\b/iu]];
 const sache = (a) => ({ baustelle: txt((a.dossier || a.erwartung || {}).baustelle), anr: txt((a.dossier || a.erwartung || {}).anr), nummer: txt((a.dossier || {}).nummer), datum: (a.erwartung || {}).datum });
-const sacheZeile = (a) => { const x = sache(a); return [x.baustelle || "ohne Baustelle", x.nummer, x.datum ? anzeigeTag(x.datum) : "", a.text].filter(Boolean).join(", "); };
+const sacheZeile = (a) => { const x = sache(a); return [x.baustelle || "ohne Baustelle", x.datum ? anzeigeTag(x.datum) : "", x.nummer, a.text].filter(Boolean).join(", "); };
 async function prioLesen(o) {
   const bsp = "Zum Beispiel: Setze die Priorität für den Leistungsnachweis Hanau auf hoch, weil der Kunde wartet"; const { kopf, grund } = grundIm(o.satz); const g = await eingang(o); if (g.halt) return g; if (!g.rechte.prioritaet.darf) return { halt: g.rechte.prioritaet.grund };
   const { postfachAufgaben } = await import("../../ln/postfachFile.js"); const a = postfachAufgaben({ lesung: g.r.lesung, deckungsStand: g.r.deck, prioritaeten: g.r.stand.prioritaeten }); if (!a.gelesen) return { halt: "Die offenen Leistungsnachweise sind nicht gelesen. Es wird nichts geändert." };
   if (!a.aufgaben.length) return { halt: "Im Eingang der Leistungsnachweise ist gerade nichts offen." }; const stufe = STUFE.filter(([, re]) => re.test(kopf)).map(([s]) => s); const wann = zeitDit(kopf, o.jetzt);
   let l = a.aufgaben.filter((x) => hatOrt(kopf, sache(x))); if (wann && !wann.falsch && l.some((x) => sache(x).datum)) l = l.filter((x) => { const d = sache(x).datum; return d && d >= wann.ab && d <= wann.bis; });
   if (!l.length) return { halt: `Wily braucht den Leistungsnachweis: die Baustelle oder die Nummer. ${bsp}`, zeilen: [["Offen", kurz([...new Set(a.aufgaben.map((x) => sache(x).baustelle || x.text))])]] };
+  if (l.length > 1 && stufe.length === 1 && !NUMMER.test(kopf)) { const rest = l.filter((x) => x.prioritaet.stufe !== stufe[0]); if (!rest.length) return { halt: `Die Priorität ist bei allen schon ${stufe[0]}.`, zeilen: l.slice(0, 6).map((x) => ["Leistungsnachweis", sacheZeile(x)]) }; l = rest; }
+  const orte = [...new Set(l.filter((x) => sache(x).datum).map((x) => `${sache(x).baustelle}, ${anzeigeTag(sache(x).datum)}`))];
+  if (l.length > 1 && !NUMMER.test(kopf) && orte.length === l.length) return { halt: "Mehrere passen. Welcher Leistungsnachweis ist gemeint?", zeilen: [["Zur Auswahl", orte.slice(0, 6).join(" · ")]] };
   const w = eins(l, kopf, sacheZeile, `Welcher Leistungsnachweis? Häng „Nummer 1“ an den Satz an. ${bsp}`); if (w.halt) return w; const x = w.x, vorher = x.prioritaet.stufe;
   const zeilen = [["Leistungsnachweis", sacheZeile(x)], ["Bisher", `${vorher}${x.prioritaet.quelle === "manager" ? `, gesetzt: ${x.prioritaet.grund}` : ""}`], ["Neu", stufe.length === 1 ? stufe[0] : "fehlt"]];
   if (stufe.length !== 1) return { halt: `Sag „hoch“, „normal“ oder „niedrig“. ${bsp}`, zeilen }; if (stufe[0] === vorher) return { halt: `Die Priorität ist schon ${vorher}.`, zeilen }; if (!grund) return grundWahl("Es fehlt der Grund.", zeilen, bsp, GRUND.PRIO);

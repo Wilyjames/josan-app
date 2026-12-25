@@ -59,3 +59,6 @@ describe("Live · die Klingel", () => {
   });
   it("aufhören : jeder Hörer ist weg, keine Uhr läuft weiter", () => { const w = welt(); w.P.eigene(); w.aus(); expect(w.uhr.size).toBe(0); expect(w.ab.sort()).toEqual(["app", "eigene", "thema"]); w.P.thema(); w.vor(9e5); expect(w.rufe).toEqual([]); });
 });
+it("ein Tag als Bezug steht deutsch da ; eine Nummer bleibt, wie sie ist", () => {
+  const z = (ref) => zeileVon({ id: "1", ts: "2026-12-25T18:48:25Z", domaene: "koordination", aktion: "tagesbericht_gespeichert", akteur: "Ada Beispiel", ref }).sache; expect([z("2026-12-25"), z("f-2026-12-25")]).toEqual(["25.12.2026", "f-2026-12-25"]);
+});

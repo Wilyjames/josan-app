@@ -4,7 +4,7 @@
 // Ses règles vivent ici : la feuille de l'app n'est pas encore là. La classe `boot` : les gardes qui attendent la fin du démarrage la connaissent déjà.
 import { useEffect } from "react";
 import LinienLogo from "./LinienLogo.jsx";
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { startLaeuft } from "../lib/startFrist1225.js";
 
 const CSS = `
 .startbild{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;font-family:var(--jf);box-sizing:border-box;
@@ -23,6 +23,7 @@ const CSS = `
 // `app` : l'app elle-même attend ses données (lib/startWache.js la distingue du code encore en route).
 export default function StartBild({ app = false }) {
   useEffect(() => { document.documentElement.setAttribute("data-startbild", ""); }, []);   // l'écran de l'app reprend l'image telle quelle : son fondu d'entrée l'éteindrait un instant (la règle est dans index.html : elle survit à cet écran)
+  useEffect(() => (app ? startLaeuft() : undefined), [app]);   // 25.12 : réseau très lent, l'app s'ouvre avec ses copies
   return (
     <div className="boot startbild" aria-busy="true" data-boot={app ? "app" : undefined}><style>{CSS}</style>
       <div className="startbild-c">

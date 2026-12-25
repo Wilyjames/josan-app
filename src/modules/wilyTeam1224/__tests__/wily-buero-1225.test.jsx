@@ -12,6 +12,8 @@ import AssistentFrage from "../../assistent/components/AssistentFrage.jsx";
 import { WILY_BUERO_SCHALTER, WILY_FADEN_SCHALTER, wilyBueroAn, wilyFadenAn } from "../schalter.js";
 import { BUERO_PROFILE, bueroFragen } from "../buero/fragen.js";
 import { gastMelden, platz, platzAbo, platzGeben, wilyDa } from "../buero/platz.js";
+import { endroitsFuer, HAUS, linksFuer, MOTOR_JE_PROFIL } from "../buero/metier.js";
+import { halterFuer } from "../buero/gespraech.js";
 import { zielDer } from "../buero/ziel.js";
 import { WilyZeile, wilyPasst } from "../buero/WilyZeile.jsx";
 import WilyFaden from "../WilyFaden.jsx";
@@ -71,4 +73,29 @@ it("le montage : une fois dans App.jsx, à côté du tiroir, seulement sur Team 
   expect(mal(app, '{view==="showroom"&&<WilyGast wily={wily}/>}')).toBe(1); expect(mal(app, "<WilyGast")).toBe(1);
   expect(quelle("../buero/WilyGast.jsx")).toContain("wilyBueroAn() ? <Gast"); expect(mal(team, "<WilyZeile ")).toBe(1); expect(mal(team, "<WilyPlatz ")).toBe(1);
   expect(quelle("../buero/WilyGast.jsx")).toMatch(/faul\(\(\) => import\("\.\/WilyBuero\.jsx"\)\)/);
+});
+
+describe("la table de travail, les liens et le fil gardé (CSS-BUERO)", () => {
+  const an = { mein: true, stadt: true }, antwort = (text, mehr = {}) => ({ id: "a1", text, f: { art: "antwort", ...mehr } });
+  it("chaque profil a trois vues du Zwilling, toutes différentes et toutes vraies ; sans la ville : seulement « Mein Zwilling » ; éteint : rien", () => {
+    expect(Object.keys(MOTOR_JE_PROFIL).sort()).toEqual([...BUERO_PROFILE].sort());
+    for (const d of BUERO_PROFILE) { const l = linksFuer(d, an); expect(l.map((x) => x.id).slice(0, 2), d).toEqual(["mein", "stadt"]); expect(new Set(l.map((x) => x.wort)).size, d).toBe(5); }
+    expect(linksFuer("lohn", { mein: true, stadt: false }).map((x) => x.id)).toEqual(["mein"]); expect(linksFuer("lohn", { mein: false, stadt: true })).toEqual([]);
+  });
+  it("sous une réponse : l'endroit dont elle parle ; une question en cours, un ordre, une réponse qui a déjà son bouton : rien", () => {
+    expect(endroitsFuer(antwort("Bei 1 Fahrzeug läuft der TÜV bald ab."), "fuhrpark", an).map((x) => x.id)).toEqual(["haus-fuhrpark", "motor-5"]);
+    for (const x of [null, { ...antwort("Fahrzeug"), denkt: true }, { ...antwort("Fahrzeug"), befehl: {} }, antwort("Fahrzeug", { gesten: [{ art: "zwilling" }] })]) expect(endroitsFuer(x, "fuhrpark", an)).toEqual([]);
+    expect(endroitsFuer(antwort("Fahrzeug"), "fuhrpark", { mein: true, stadt: false })).toEqual([]); for (const [id] of HAUS) expect(HAUS_LISTE[id], id).toBeTruthy();
+  });
+  it("le fil reste pour ce compte ; un autre compte commence à vide", () => {
+    const a = halterFuer("k1"); let n = 0; const ab = a.hoere(() => { n += 1; }); a.setze([{ id: "a1" }]); expect(halterFuer("k1").faden()).toEqual([{ id: "a1" }]); expect(n).toBe(1); ab(); expect(halterFuer("k2").faden()).toEqual([]);
+  });
+  it("Smart et les Aufträge sont les pièces de l'app, montées telles quelles : rien de copié, rien d'écrit ici", () => {
+    const w = quelle("../buero/Werkbank.jsx"); expect(w).toContain('import("../../wilyPlattform1224/SmartReiter.jsx")'); expect(w).toContain('import("../../wilyPlattform1224/AuftraegeReiter.jsx")'); expect(w).toContain("ctxBauen({"); expect(w).not.toMatch(/supabase|\.rpc\(|repository\.[a-z]+\(/i);
+  });
+  it("une question déjà répondue ne quitte plus l'accueil ; le fil qui revient s'ouvre sur la conversation, avec le chemin vers l'accueil", () => {
+    const buero = { unter: BERUF.lohn, fragen: bueroFragen("lohn"), stelle: { current: null }, stadt: null, stadtKnopf: () => null, leiste: () => h("i", { id: "leiste" }) }, wily = { Feld: AssistentFrage, sprache: "de", kontext: { drole: "lohn" }, welt: () => ({}), tueren: { gehZu() {} } };
+    const zu = r(h(WilyFaden, { wily, onZurueck() {}, buero })), auf = r(h(WilyFaden, { wily, onZurueck() {}, buero: { ...buero, weiter: true, bekannt: "a1" } }));
+    expect(zu).toContain('data-wtm="start"'); expect(zu).not.toContain('id="leiste"'); expect(auf).toContain('data-wtm="gespraech"'); expect(auf).toContain('id="leiste"');
+  });
 });

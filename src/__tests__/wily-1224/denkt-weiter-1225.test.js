@@ -38,7 +38,7 @@ it("nur noch eine Wahl offen : der Knopf öffnet die Karte mit ihrer Auswahl, ni
 it("nur weitergegeben : nichts folgt ; was ein anderer macht, wird eine Aufgabe, beim Qualitätsmanagement eine Frage ; die eigene Sache kommt in die eigenen Aufgaben", async () => {
   const krank = karte("krank_eintragen", [["Person", n], ["Zeitraum", "28.12.2026 bis 28.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Testdorf BÜ"]]), nurWeiter = async (s) => (/^(?:Weise|Frag|Leg)/u.test(s) ? geht(s) : null), f = (b, drole) => folgenLesen(b, { welt: w, jetzt, kontext: { drole }, lies: nurWeiter });
   expect(await f(karte("krank_eintragen", [["An", "Einsatzleitung"], ["Text", `Bitte prüfen: Trag eine Krankmeldung für ${n} ein, von 28.12.2026 bis 29.12.2026`]]), "fuhrpark")).toEqual([]);
-  expect((await f(krank, "verwaltung"))[0].satz).toMatch(/^Weise der Einsatzleitung eine Aufgabe zu: Such einen Ersatz/u); expect((await f(krank, "qm"))[0].satz).toMatch(/^Frag die Einsatzleitung: Könnt ihr/u); expect(await f(krank, "master")).toEqual([]);
+  expect((await f(krank, "verwaltung"))[0].satz).toBe(`Weise der Einsatzleitung eine Aufgabe zu: Ersatz für ${n} finden, 28.12.2026, bis 26.12.2026`); expect((await f(krank, "qm"))[0].satz).toMatch(/^Frag die Einsatzleitung: Könnt ihr/u); expect(await f(krank, "master")).toEqual([]);
   expect((await f(karte("abweichung", [["Baustelle", "Bahnhof Muster"]]), "qm")).map((x) => x.satz)[0]).toMatch(/^Leg mir eine Aufgabe an: Maßnahme/u);
 });
 // Beim Öffnen : was die Person gleich gefragt hätte.

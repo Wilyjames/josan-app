@@ -21,6 +21,13 @@ describe("la ligne des gestes muets", () => {
     liveSpurJournal((x) => { z.push(x.aktion); }); await Promise.resolve(); await k.rpc("papierkorb_wiederherstellen", { p_id: 8 }); await new Promise((r) => setTimeout(r)); expect(z).toEqual(["papierkorb_wiederhergestellt", "papierkorb_wiederhergestellt"]); liveSpurJournal(null);
     const t = fs.readFileSync("src/lib/liveSpur1225.js", "utf8"); expect(t).not.toMatch(/^import /m); expect(t).not.toMatch(/import\("\.\/verlauf/); expect(fs.readFileSync("src/lib/verlauf.js", "utf8")).toContain("liveSpurJournal(logEreignis)");
   });
+  it("mot de passe et photo : une ligne après la réussite, jamais le mot de passe ni l'image ; échec ou clé éteinte : rien", async () => {
+    const z = []; let an = true, nein = false; const k = { ...klient({}), auth: { updateUser: async () => ({ error: nein ? { message: "x" } : null }) } }, sp = {}; liveSpurAnlegen(k, { an: () => an, schreiben: (x) => z.push(x), speicher: sp });
+    sp.set = async () => { if (nein) throw new Error("netz"); return { version: 2 }; }; await Promise.resolve(); await Promise.resolve();   // supabase.js pose sa vraie porte après
+    await k.auth.updateUser({ password: "geheim-1" }); await k.auth.updateUser({ data: { x: 1 } }); await sp.set("foto:ma-1", '"data:image/geheim"'); await sp.set("foto:ma-2", "null"); await sp.set("state:msgs", "[]");
+    expect(z).toEqual([{ domaene: "system", aktion: "passwort_geaendert" }, { domaene: "verwaltung", aktion: "profilfoto_gespeichert", ref: "ma-1" }]); expect(JSON.stringify(z)).not.toContain("geheim");
+    nein = true; await k.auth.updateUser({ password: "y" }); await expect(sp.set("foto:ma-1", "null")).rejects.toThrow("netz"); nein = false; an = false; await k.auth.updateUser({ password: "y" }); expect(z).toHaveLength(2);
+  });
   it("un non dit sans erreur (« ok: false », « neu: false », « veraltet ») : aucune ligne ; le Tagesbericht enregistré en tapant : une fois en dix minutes", async () => {
     for (const d of [false, { ok: false }, { neu: false }, { veraltet: true }, { schon: true }, { pausiert: false }, { fortgesetzt: false }, { fehler: "x" }]) expect(serverJa(d), JSON.stringify(d)).toBe(false);
     for (const d of [true, null, undefined, 3, "id", [], { ok: true }, { neu: true }, { an: false }, { offen: false }]) expect(serverJa(d), JSON.stringify(d)).toBe(true);

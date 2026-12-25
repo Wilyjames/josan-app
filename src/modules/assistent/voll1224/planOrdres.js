@@ -47,6 +47,7 @@ function naheTage(weeks, ort, iso, jetzt, filter = {}) {
 const wocheTag = (w, d) => { try { const m = w && w.monday ? berlinTag(new Date(w.monday)) : null; return m ? berlinTagPlus(m, d) : null; } catch { return null; } };
 /** « Testdorf steht an diesem Tag nicht im Plan » : sagen, wann es dort läuft, und den Satz mit dem Tag anbieten. */
 function nichtDa(o, ort, iso, satz) {
+  if (!ort) return halt("Für welche Baustelle? Sag zum Beispiel: Verschieb die Schicht in Musterstadt am Montag um 2 Stunden nach hinten");
   const l = naheTage(wochen(o), ort, iso, o.jetzt); return frage(`Am ${lang(iso)}, steht ${ort} nicht im Plan`, [l.length ? `Dort läuft es am ${und(l.map(lang))}. Meinst du einen dieser Tage?` : `Dort ist ab heute nichts geplant. Es ist nichts passiert`], satz ? l.map((t) => ({ text: `${lang(t)}`, frage: satz(t) })) : []);
 }
 const BRAUCHT_TAG = (bsp) => halt(`An welchem Tag? Zum Beispiel: ${bsp}`);

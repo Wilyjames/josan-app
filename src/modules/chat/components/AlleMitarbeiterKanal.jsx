@@ -14,7 +14,7 @@ import { useTeamAnhaenge, ohneDateiname } from "../teamAnhang1225.js"; import Te
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
-import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
+import { alleZeigen } from "../letzterFaden1225.js"; import { useNachlesen } from "../../../lib/letzterStandHook1225.js"; import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, entwurfFuer, alleSeit, alleDeltaMischen } from "../alleKanal.js";
 import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
 import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
@@ -22,7 +22,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA (*gras*, liens courts, pli des longs)
 import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
 import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
-import { zuZitat } from "../msgZitat.js";
+import { zuZitat } from "../msgZitat.js"; import { lesbar } from "../../wilyChat1225/post.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
 import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
@@ -35,11 +35,12 @@ import { glueckwunschSelbstAn, vorschlag, andereVorschlaege, fokusAmEnde, vorsch
 const P_ALLE = "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z";
 const P_SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const P_ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
+const alleVoll = (server) => (server === teamServer ? alleZeigen() : server.alleLesen(null));   // 25.12 : ohne Antwort die Kopie des Geräts
 const Ik = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const wann = (v) => { const d = new Date(v); return Number.isNaN(+d) ? "" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
 
 export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => s, nurLesen = false, toast = null,
-  anfang = null, palette = false, onZurueck = null }) {
+  anfang = null, palette = false, onZurueck = null, onWily = null }) {
   const [antwort, setAntwort] = useState(anfang); const [gelesen, setGelesen] = useState(false);   // LOT M : la lecture a-t-elle répondu ? (état vide de la palette)
   const [txt, setTxt] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -67,7 +68,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
   const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
-  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]);
+  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return alleVoll(server).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]); useNachlesen((arten) => { if (arten.has("alle")) laden(); });
   // rev-chat K3 (11.11) : sans canal temps réel, le fil ouvert ne voyait jamais le message d'un collègue. Le tic lit
   // seulement le neuf (p_seit = dernier ts lu) ; le retour sur l'onglet relit tout (retraits, lus). Seule la dernière
   // lecture lancée s'applique ; une panne garde le fil.
@@ -81,7 +82,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue · rev-chat F20-H1 : la panne se trace et garde le fil
+    alleVoll(server).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue · rev-chat F20-H1 : la panne se trace et garde le fil
     return () => { aus = true; };
   }, [server, uebernehmen, zitateLaden, stehen]);
 
@@ -147,11 +148,11 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const blasen = useMemo(() => (!palette || !z.mitglied ? null : (
         nachrichten.length ? zitateEinmischen(nachrichten, karte).map((n, i, liste) => {
           const erste = i === 0 || liste[i - 1].wer !== n.wer || !!liste[i - 1].mein !== !!n.mein;
-          const zv = kannZitieren ? teamZitatVon(n) : null;
+          const zv = kannZitieren ? teamZitatVon(n) : null, wz = !!onWily && !nurLesen && lesbar(n, n.mein);   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : Wily fragen, nur für sich ; nichts wird für alle vorgeschlagen (senden : null)
           return (
             <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id} data-m={n.id}>
               {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
-              <div className="mx-bb" onClick={zv ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
+              <div className="mx-bb" onClick={zv || wz ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
                 {n.zitat && <button type="button" className="mx-zitat" data-weg={n.zitat.weg ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); zuZitat(box.current, n.zitat.id); }} data-anker="alle-zitat"><b>{n.zitat.name}</b><span>{n.zitat.weg ? tt(n.zitat.text) : n.zitat.text}</span></button>}
                 <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <>{anhaenge[n.id] && <TeamAnhang ort="alle" id={n.id} a={anhaenge[n.id]} toast={toast} />}<NachrichtText text={ohneDateiname(n.text, anhaenge[n.id])} tt={tt} /></>}</span>
                 <span className="mx-tm2">{wann(n.am || n.ts)}
@@ -160,12 +161,14 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
                 </span>
                 {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="alle-antworten"
                   onClick={(e) => { e.stopPropagation(); setZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ "}{tt("Antworten")}</button>}
+                {wz && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="ma-team.wily-beauftragen"
+                  onClick={(e) => { e.stopPropagation(); setGewaehlt(null); onWily({ text: n.text, von: n.wer || "", am: n.am || n.ts || null, vorher: [], chat: titel, senden: null }); }}>{tt("Wily damit beauftragen")}</button>}
               </div>
             </div>);
         }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>
           {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>
   // eslint-disable-next-line react-hooks/exhaustive-deps -- zurueckziehen ne lit que z.darfSchreiben, server et laden
-  )), [palette, z.mitglied, z.darfSchreiben, nachrichten, karte, kannZitieren, gewaehlt, tt, spr, server, laden]);
+  )), [palette, z.mitglied, z.darfSchreiben, nachrichten, karte, kannZitieren, gewaehlt, tt, spr, server, laden, onWily, titel]);
 
   // LOT M (11.11.2026) — défaut vu par la fenêtre vidéo : « Alle Mitarbeiter » ouvrait un écran VIDE. Sur la palette (Team du
   // Mitarbeiter, plein écran) le composant rendait `null` tant que team_alle_lesen n'avait pas répondu, et pour toujours si la

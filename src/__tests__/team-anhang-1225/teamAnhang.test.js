@@ -16,3 +16,17 @@ describe("photo dans un groupe : ce qui part au serveur", () => {
     expect([ortVon({ team: true }), ortVon({ alle: true }), ortVon({ gruppe: "u" }), ortVon()]).toEqual(["dispo", "alle", "gruppe:u", ""]);
   });
 });
+describe("Z3 25.12. : das Gespräch mit einem Mitarbeiter und der Sakra-Kanal", () => {
+  it("die Nachricht trägt nur den Verweis ; ohne Datei bleibt sie Zeichen für Zeichen wie vorher", async () => {
+    const { maNachricht } = await import("../../modules/dispoteam/komm/maFaeden.js"), jetzt = new Date("2026-12-25T18:00:00Z"), x = { ma: { id: "p1", name: "Enno" }, text: "Hallo", topic: "allgemein", von: "Büro", id: "m1", jetzt };
+    const anhang = { id: "aaaaaaaa-0000-4000-8000-000000000001", name: "a.jpg", mime: "image/jpeg", groesse: 3 };
+    expect(maNachricht({ ...x, anhang }).anhang).toBe(anhang); expect("anhang" in maNachricht(x)).toBe(false);
+  });
+  it("nur ein ganzer Verweis zählt ; der Kanal zeigt seine Dateien, die alten Verweise des LN bleiben draußen", async () => {
+    const { fadenAnhangVon, fadenOrt } = await import("../../modules/chat/teamAnhang1225.js"), { maSakraAnsicht } = await import("../../modules/maTeamB2/maSakraAnsicht.js");
+    const a = { id: "aaaaaaaa-0000-4000-8000-000000000001", name: "a.jpg", mime: "image/jpeg" };
+    expect([null, undefined, "x", {}, { ...a, id: "kurz" }, { ...a, name: "" }, { fileId: "f1", fname: "alt.pdf" }].map(fadenAnhangVon)).toEqual(Array(7).fill(null)); expect(fadenOrt("p1")).toBe("ma:p1");
+    const n = maSakraAnsicht({ messages: [{ id: "k1", text: "Plan", vonName: "LN", ts: "2026-12-25T10:00:00Z", dateien: [a, { fileId: "f1", fname: "alt.pdf" }] }, { id: "k2", text: "ohne", vonName: "LN", ts: "2026-12-25T10:01:00Z" }] }, { michId: "p1", michName: "Enno" }).nachrichten;
+    expect(n.map((m) => m.anhaenge)).toEqual([[a], []]);
+  });
+});

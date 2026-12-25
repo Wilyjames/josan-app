@@ -5,16 +5,16 @@
 //  du module, mêmes gardes : mois fermé, droits, Vier-Augen, motifs) ; rien n'est recalculé ici.
 //  Plafonds :
 //   · ce qui engage l'argent ou un envoi (Freigabe, Abzug, Vorschuss, Sonderfall, AZK, Kondition, Monat schließen/öffnen,
-//     Klärung fragen/entscheiden/freigeben/verwerfen, Büro-Stunden prüfen/löschen) : 3, « nur nach Ja » — jamais 4 sans Ja,
-//     même quand la porte a un Rückgängig ;
-//   · 25.12. (ordre du Chef : la paie se règle dans tous les modes) : les pas que le Zwilling prépare lui-même (mitMonat) et qui se défont vont jusqu'à 4,
-//     si quelqu'un a posé 4 exprès sur leur Ablauf ; le standard reste 3. Ce qui part hors de l'app (Lexoffice, DATEV) : jamais ;
+//     Klärung fragen/entscheiden/freigeben/verwerfen, Büro-Stunden löschen) : jusqu'à 4 quand la porte a un Rückgängig, si quelqu'un a posé 4 exprès ; sinon 3 ;
+//   · la seconde paire d'yeux (Büro-Stunden, Büro-Monat prüfen) : 3, une autre personne dit Ja ;
+//   · 25.12. (ordre du Chef : la paie se règle dans tous les modes) : les pas que le Zwilling prépare lui-même (mitMonat) s'annoncent dans le Lohn-Monat et se relisent
+//     avant d'écrire ; le standard reste 3. Ce qui part hors de l'app (Lexoffice, DATEV) : jamais ;
 //   · lecture et contrôle sans écriture (Sperren der Freigabe prüfen) : jusqu'à 4 (Rückgängig = rien à défaire).
 //  Les portes de la paie sont chargées À LA DEMANDE (import dynamique, seulement quand un ordre s'exécute) : la paie
 //  n'entre dans aucun morceau commun ; clé vernetzung:wirkung_lohn_1217 AUS → ce fichier n'est même pas enregistré.
 // ============================================================
 import { wer } from "../wer.js";
-import { darfAbschluss, mitMonat, monatFuerFreigabe, monatSchliessen, monatWiederAuf, rolleJetzt, sammelFreigeben, sammelZurueck } from "./paieMonat1223.js";
+import { darfAbschluss, mitMonat, monatFuerFreigabe, monatSchliessen, monatWiederAuf, rolleJetzt, sammelFreigeben, sammelZurueck, LOHN_TEXT } from "./paieMonat1223.js";
 const txt = (v) => (v == null ? "" : String(v).trim());
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
@@ -23,6 +23,7 @@ const zahl = (v) => { if (txt(v) === "") return null;   /* rien n'est pas zéro 
 
 export const LOHN_GRUENDE = Object.freeze({
   GELD: "Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja",
+  VIER: "Vier Augen: eine andere Person prüft und sagt Ja",
   LESEN: "Nur lesen und prüfen: nichts zurückzunehmen",
 });
 const G = LOHN_GRUENDE;
@@ -38,8 +39,8 @@ const kraftstoff = async () => (await import("../../../modules/kraftstoff/reposi
 const antraege = async () => (await import("../../../modules/antraege/repository.js")).sonstigeAntraegeRepository;
 const abschluss = async () => (await import("../../../modules/abschluss/repository.js")).abschlussRepository;
 
-/** Un pas qui engage l'argent : exécuteur (et Rückgängig s'il existe), plafond 3 — « nach Ja ». */
-const geld = (text, entwurf, ausfuehren, rueckgaengig = null) => ({ text, entwurf, ausfuehren, ...(rueckgaengig ? { rueckgaengig } : {}), deckel: 3, deckelGrund: G.GELD });
+/** Un pas qui engage l'argent : avec un Rückgängig réglable jusqu'à 4 (le standard reste 3), sans lui « nach Ja ». */
+const geld = (text, entwurf, ausfuehren, rueckgaengig = null) => ({ text, entwurf, ausfuehren, ...(rueckgaengig ? { rueckgaengig, deckel: 4, deckelGrund: LOHN_TEXT.allein } : { deckel: 3, deckelGrund: G.GELD }) });
 /** Un pas qui ne fait que lire et contrôler : jusqu'à 4. */
 const lesen = (text, entwurf, ausfuehren) => ({ text, entwurf, ausfuehren, rueckgaengig: async () => {}, deckel: 4, deckelGrund: G.LESEN });
 
@@ -49,6 +50,7 @@ const MONAT = (c) => ({ monat: txt(c.monat), ...(txt(c.stand) ? { stand: txt(c.s
 const FREIGABE = (c) => ({ monat: txt(c.monat), mitarbeiterId: txt(c.mitarbeiterId), name: txt(c.name) || null, drole: rolle(c) });
 /** Ce geste valide le travail d'un autre : une personne, dans sa session (ausfuehren.js). `vorJa` : refusé avant le serveur, l'ordre reste pour une seconde personne. */
 const vierAugen = (geste, vorJa = null) => ({ ...geste, vierAugen: true, ...(vorJa ? { vorJa } : {}) });
+const zweiter = (g, vorJa) => ({ ...vierAugen(g, vorJa), deckel: 3, deckelGrund: G.VIER });
 const eigeneStunden = async (e, ctx) => { const { bueroRepository, vierAugenFehler } = await import("../../../modules/lohn/buero.js"); const text = vierAugenFehler((await bueroRepository.liste()).find((x) => x && x.id === e.id), wer(ctx)); return text ? { ja: false, grund: "vier_augen", text } : { ja: true }; };
 const FREIGABE_ZURUECK = geld("Lohn-Freigabe zurücknehmen", (c) => ({ ...FREIGABE(c), grund: txt(c.grund) || GRUND }),
   async (e, ctx) => { await (await lohn()).freigabeZuruecknehmen({ monat: e.monat, mitarbeiterId: e.mitarbeiterId, grund: e.grund, akteur: wer(ctx), drole: rolleJetzt(e, ctx) }); return { monat: e.monat, mitarbeiterId: e.mitarbeiterId }; });
@@ -96,10 +98,10 @@ export const LOHN_REPRISE = Object.freeze({
   "lo.DL.lohn.klaerungRueckweg.klaerungFreigabeZuruecknehmen": geld("Freigabe des Klärungsfalls zurücknehmen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await klaerung()).freigabeZuruecknehmen(e.id, e.grund, wer(ctx), rolleJetzt(e, ctx)); return { id: e.id }; }),
   // ---------- Büro ----------
-  "lo.DL.lohn.bueroStundenPruefen.bueroPruefen": vierAugen(geld("Büro-Stunden prüfen (zweites Augenpaar nach Ja)", (c) => ({ id: txt(c.id), rolle: rolle(c) }),
+  "lo.DL.lohn.bueroStundenPruefen.bueroPruefen": zweiter(geld("Büro-Stunden prüfen (zweites Augenpaar nach Ja)", (c) => ({ id: txt(c.id), rolle: rolle(c) }),
     async (e, ctx) => { await (await buero()).pruefen(e.id, wer(ctx), rolleJetzt(e, ctx)); return { id: e.id }; },
     async (e, ctx) => { await (await buero()).pruefungAufheben(e.id, RUECK, wer(ctx), rolleJetzt(e, ctx)); }), eigeneStunden),
-  "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen": vierAugen(geld("Büro-Monat prüfen", (c) => ({ monat: txt(c.monat) }),
+  "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen": zweiter(geld("Büro-Monat prüfen", (c) => ({ monat: txt(c.monat) }),
     async (e, ctx) => { await (await buero()).monatPruefen(e.monat, wer(ctx)); return { monat: e.monat }; })),
   "lo.DL.lohn.bueroStundenPruefen.bueroPruefungAufheben": geld("Prüfung der Büro-Stunden aufheben", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await buero()).pruefungAufheben(e.id, e.grund, wer(ctx), rolleJetzt(e, ctx)); return { id: e.id }; }),

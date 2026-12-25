@@ -26,7 +26,7 @@ it.each([
   ["sag testdorf am freitag ab und schick die leute nach modellingen", "Versetze Joris Fernbach und Gesa Muster am 25.12.2026 nach Modellingen Hbf. Dann Sag die Schicht in Testdorf BÜ am 25.12.2026 ab"],
   ["Hab ich fer Modellinge am Mittwoch genuch Leit odder net", "Welche Posten sind am 30.12.2026 in Modellingen Hbf offen?"],
   ["Wieviel Stunne hot die Cleo die Woch schun uffm Buckel", "Wie viele Stunden hat Cleo Musterfeld diese Woche gearbeitet?"],
-  ["Frog die Cleo ob se am Sunndach kann", "Schick Cleo Musterfeld eine Nachricht: Kannst du am Sonntag?"],
+  ["Frog die Cleo ob se am Sunndach kann", "Frag Cleo Musterfeld nach der Verfügbarkeit am 27.12.2026"],
   ["Fahrgemeinschaft, de Enno nemmt ab Mondach de Linus un die Cleo mit", "Leg eine Fahrt am 28.12.2026 nach Musterstadt Gbf an, Fahrer Enno Sandmark, Mitfahrer Linus Tannreich und Cleo Musterfeld"],
 ])("%s", (q, satz) => { expect(sag(q)).toBe(satz); });
 it("jeder Plan-Satz daraus ist einer, den der Plan liest", () => { schalterLeserSetzen(() => KARTE); for (const q of ["bruno steht freitag nicht zur verfügung", "der kunde zahlt in testdorf am mittwoch nur noch einen si", "auftraggeber will mittwoch niemanden in modellingen", "nimm lieber kira als gesa am dienstag in testdorf", "hör dich um wer am 1. januar arbeiten würde"]) expect(planOrdre(sag(q), welt()), q).toBe(true); });

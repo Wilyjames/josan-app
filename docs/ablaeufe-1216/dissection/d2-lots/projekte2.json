@@ -432,12 +432,17 @@
    ]
   },
   "src/modules/projekte/vertragsdaten.js": {
-   "lignes": 102,
+   "lignes": 103,
    "tranches": [
     [
      1,
      102,
      "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu en entier le 24.12 : après l'écriture acceptée, pontEnde dit la fin de « Projekt aufsetzen » avec l'id du projet seulement (clé éteinte : rien)."
+    ],
+    [
+     103,
+     103,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : eine Zeile im Verlauf nach dem Speichern der Vertragsdaten, nur die Kennung des Projekts, kein Wert."
     ]
    ]
   },

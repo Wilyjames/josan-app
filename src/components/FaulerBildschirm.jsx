@@ -136,7 +136,7 @@ class Grenze extends React.Component {
     if (this.wecker) clearTimeout(this.wecker);
     if (typeof this.abmelden === "function") this.abmelden();
     if (typeof this.abbrechen === "function") this.abbrechen();
-  }
+  } componentDidUpdate(vor) { if (this.state.fehler && vor.ort !== this.props.ort) this.setState({ fehler: null }); }   // 25.12.2026 (Z3) : `ort` = la page montrée ; une autre page s'ouvre, le message de la page tombée s'en va
   render() {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
@@ -213,4 +213,4 @@ export function faul(lade, { still = false, warte = null } = {}) {   // audit2 F
   return F;
 }
 
-export default faul; import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ faul, h: React.createElement });   // A61 (QUELLEN) : déposé pour la V2 (kern/appFaul.js), qui n'importe plus ce fichier — ni react : le kern reste sans paquet (kern.test « kein Paket »)
+faul.Grenze = Grenze; export default faul; import { appTorSetzen } from "../modules/v2/kern/appTor.js"; appTorSetzen({ faul, h: React.createElement });   // A61 (QUELLEN) : déposé pour la V2 (kern/appFaul.js), qui n'importe plus ce fichier — ni react : le kern reste sans paquet (kern.test « kein Paket »)
