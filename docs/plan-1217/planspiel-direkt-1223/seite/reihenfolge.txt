@@ -48,6 +48,7 @@ teile/b13-voll.js
 kosten.js
 plan-unterschied.js
 anfahrt.js
+film-pisten.js
 stunden.js
 kommt.js
 gelernt.js
@@ -110,6 +111,8 @@ faden.js
 einst-vorn.js
 einst-themen.js
 teile/c6-legende.js
+film-uhr.js
+film-szene.js
 teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
