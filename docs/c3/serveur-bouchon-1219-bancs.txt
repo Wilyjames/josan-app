@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 256, B : 5, C : 79, D : 51 (dont assemblage natif : 48) ; http neutre : 3 ; P (serveur possible, lancement non suivi) : 45
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 256, B : 5, C : 79, D : 52 (dont assemblage natif : 49) ; http neutre : 3 ; P (serveur possible, lancement non suivi) : 45
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
 # LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
@@ -397,6 +397,7 @@ src/__tests__/rouges-chunk-1218/chunk-nach-pose-chromium.test.js
 src/__tests__/stimme-geraet-1224/geraet-browser.test.js
 src/__tests__/stimme-geraet-1224/laute-lager-browser.test.js
 src/__tests__/stimme-geraet-1224/sprecher-browser.test.js
+src/__tests__/stimme-geraet-1224/wily-ohne-netz-1225.test.js
 src/__tests__/zero-pr-1111/pr-tl-c-01-ist-feld-veraltet.test.js
 src/__tests__/zero-pr-1111/pr-tl-c-02-03-praesenz-zeit.test.js
 src/modules/gemeinsam/__tests__/josanwahl-ref-1203-chromium.test.js
@@ -498,6 +499,7 @@ src/__tests__/rouges-chunk-1218/chunk-nach-pose-chromium.test.js
 src/__tests__/stimme-geraet-1224/geraet-browser.test.js
 src/__tests__/stimme-geraet-1224/laute-lager-browser.test.js
 src/__tests__/stimme-geraet-1224/sprecher-browser.test.js
+src/__tests__/stimme-geraet-1224/wily-ohne-netz-1225.test.js
 src/modules/gemeinsam/__tests__/josanwahl-ref-1203-chromium.test.js
 src/modules/maB3/__tests__/b5-rueck-taste-1204-browser.test.js
 src/modules/maB3/__tests__/rev-mab3-1111-beleg-blur.test.js

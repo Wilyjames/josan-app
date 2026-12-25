@@ -1,0 +1,5 @@
+.aufb-satz{margin:0 0 var(--sp-3);max-width:72ch;color:var(--tx-body);font-size:var(--fs-sm)}
+.aufb-liste{list-style:none;margin:0 0 var(--sp-3);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:var(--sp-6)}
+.aufb-liste li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line-soft,#e6eaef);font-size:var(--fs-sm)}
+.aufb-liste i{font-style:normal}
+.aufb-liste em{font-style:normal;color:var(--tx-muted);white-space:nowrap}
