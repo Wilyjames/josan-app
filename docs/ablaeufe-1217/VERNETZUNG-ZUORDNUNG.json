@@ -5746,7 +5746,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5758,7 +5758,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5770,7 +5770,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5782,7 +5782,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5794,7 +5794,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5806,7 +5806,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5818,7 +5818,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5830,7 +5830,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5842,7 +5842,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5854,7 +5854,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5866,7 +5866,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5878,7 +5878,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5890,7 +5890,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5902,7 +5902,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -5914,7 +5914,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubAntragWirkung"
@@ -29346,7 +29346,7 @@
    "quelle": "D2",
    "id": "D2.ln1.14",
    "was": "torWache('ln', je ln_anforderung) sur anfordern/erledigen",
-   "beleg": "src/modules/ln/anfrageRepository.js:183",
+   "beleg": "src/modules/ln/anfrageRepository.js:185",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

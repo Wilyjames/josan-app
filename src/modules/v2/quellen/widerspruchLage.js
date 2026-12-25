@@ -70,6 +70,6 @@ export function verdikteOhneAbwesende(verdikte, widerspruch) {
     const wer = v && je.get(v.engagementId); if (!wer) return v;
     const da = Array.isArray(v.fehlend) ? v.fehlend : [];
     return { ...v, zustand: "nicht_moeglich", fehlend: da.length ? da : wer.map((s) => `1 × ${s.funktion || "Person"}`),
-      gruende: [...wer.map((s) => ({ code: "ABWESEND_IM_PLAN", text: `${s.name} ist abwesend: Die Schicht gilt nicht als besetzt` })), ...(Array.isArray(v.gruende) ? v.gruende : [])] };
+      gruende: [...wer.map((s) => `${s.name} ist abwesend: Die Schicht gilt nicht als besetzt`), ...(Array.isArray(v.gruende) ? v.gruende : [])] };
   });
 }
