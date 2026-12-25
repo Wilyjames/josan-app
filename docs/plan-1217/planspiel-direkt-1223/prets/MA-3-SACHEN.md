@@ -461,3 +461,11 @@ But non atteint. Ordre : les 12 cartes dangereuses (véhicule nommé remplacé p
 Les 37 phrases ratées de Z0 sont relues une par une : toutes ont maintenant la bonne carte ou une réponse honnête.
 Deux listes neuves écrites par moi (70 et 71 phrases), lues avant réparation : environ 50 justes sur 70 dans chacune. Réparées depuis. Le vrai chiffre reste celui d'un examen neuf ; 95 sur 100 n'est pas prouvé.
 Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustelle après Neujahr, heure de la Heimfahrt.
+
+
+## 25.12. — Teamleiter, « krank » au bureau, phrases d'apprentissage
+- Fait : c4/ma3-wily-lesen-1225 adab4c284b2 (À poser). Bureau : « krank », Urlaub sans jours et Material ouvraient un formulaire qui n'existe pas dans ce profil et disaient « durchgeführt » ; réparé pour tous les profils du bureau.
+- 656 phrases écrites (ordre de COORD) : 525 dans scripts/wily-lernsaetze-1225/saetze-ma3.json pour MA-1, 131 tirées au sort pour Z0 (bilder-ma3/pruefung-lernsaetze-ma3-1225.json).
+- Reste chez le Teamleiter : « wer hat morgen führerschein » non connu ; « funkgerät kaputt » propose Einsatzleitung ou Materialwirtschaft (il n'a pas le droit de l'écrire lui-même).
+- Sans réponse dans l'app : Weihnachtsgeld, Betriebsferien, heure du retour.
+- Accidents (oui de COORD) : fe06c35dd84, règle large notfall1225.js. Reste : « ich gehe blut spenden morgen » donne 112 de trop chez l'ouvrier.
