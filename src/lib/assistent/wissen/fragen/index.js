@@ -232,6 +232,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
   for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
+    if (!muss && L.gernNicht && L.gernNicht(n, f)) { q[n] = null; continue; }   // COORD 25.12 : was diese Fassung der Frage nicht braucht, hält die Antwort nicht auf
     if (L.gernWenn && L.gernWenn[n] && !darfFrage(L.gernWenn[n], kontext)) { q[n] = null; continue; }   // eine Quelle nur für den, der ihren eigenen Leser fragen darf
     if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);

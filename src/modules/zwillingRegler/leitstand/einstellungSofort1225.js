@@ -18,9 +18,15 @@ export function einstellungAbonnieren(f) { HOERER.add(f); return () => { HOERER.
 
 /** Les Fristen, les objectifs par profil (gardés cinq minutes, eineSeite/sollZiele.js), les niveaux des Abläufe et les plafonds, tenus en mémoire dès l'ouverture (vernetzung/leser.js) : un niveau baissé ailleurs vaut ici aussi, sans recharger.
  *  Niveaux non lus → null, comme au démarrage : lauf.js les redemande avant d'agir. */
+/** Z3, 25.12. (Chef : le régleur « précis ») : les délais de l'entreprise et les valeurs de secours, gardés cinq minutes, sont relus aussi (signal : migration 20261224022200). Lecture tombée : l'ancienne valeur vaut. */
+const betriebNeu = async () => {
+  const [{ betriebswerteMerken, BETRIEBSWERT_KEYS }, s] = await Promise.all([import("../../../lib/betriebswerte1225.js"), import("../../standardwerte/repository.js")]);
+  const app = async () => { const { supabase } = await import("../../../supabase.js"); const { data, error } = await supabase.from("app_config").select("key,value").in("key", BETRIEBSWERT_KEYS); if (!error && Array.isArray(data)) betriebswerteMerken(data); };
+  await Promise.all([app().catch(() => { /* l'ancienne valeur reste */ }), s.standardNeuLesen()]);
+};
 const wertLesen = async () => {
   const [f, z, l] = await Promise.all([import("./fristenWirken.js"), import("../eineSeite/sollZiele.js"), import("../../../lib/vernetzung/leser.js"), import("../../../lib/vernetzung/leserRpc.js")]);
-  z.profilSollNeu(); await Promise.all([f.fristenNeuLesen(), l.ketteAn() ? l.ablaufStufenLaden() : null, l.schutzReglerAn() ? l.schutzReglerLaden() : null]);
+  z.profilSollNeu(); await Promise.all([f.fristenNeuLesen(), betriebNeu(), l.ketteAn() ? l.ablaufStufenLaden() : null, l.schutzReglerAn() ? l.schutzReglerLaden() : null]);
 };
 /** Un écran ouvert relit sa source après un changement ; lecture tombée : ce qu'il montre reste. `lesen` rend { fehler } ou les données. → se désabonner */
 export function einstellungNachlesen(lesen, setzen) {

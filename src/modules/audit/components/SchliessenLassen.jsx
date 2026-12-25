@@ -16,5 +16,5 @@ export default function SchliessenLassen({ n, darf, children, gehen = null }) {
       if (!r || !r.erg || !r.erg.length) setGefragt(false);
     } catch (e) { console.warn("[qm] Geschäftsführung nicht gefragt", e); setGefragt(false); }
   };
-  return <button type="button" className="nk-btn nk-btn-stark" data-anker="nk.geste.schliessen-lassen" disabled={gefragt} onClick={los}>{tt("Geschäftsführung schließen lassen")}</button>;
+  return <button type="button" className="nk-btn nk-btn-stark" data-anker="nk.geste.schliessen-lassen" disabled={gefragt} title={gefragt ? tt("Die Geschäftsführung ist gefragt.") : ""} onClick={los}>{tt("Geschäftsführung schließen lassen")}</button>;
 }

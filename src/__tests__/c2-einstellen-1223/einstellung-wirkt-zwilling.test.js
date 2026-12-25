@@ -20,7 +20,9 @@ import { pultLesen, PULT_LESER } from "../../modules/planspiel1215/host/pupitre/
 
 const AN = ["fix:profilziel_wirkt_1223", "fix:stufe_loesen_1223", "fix:selbst_eigene_1219", "fix:selbst_stopp_deckel_1219", "zwilling:regler_1213", "fix:soll_bedingung_1222", "zwilling:regler_eine_seite_1213", "zwilling:fristen_portee_1213", "fix:v2_tafel_nachweis_1221", "zwilling:stundenkette_1213", "zwilling:leitstand_voll_1213", "zwilling:katalog_verteilung_1213", "zwilling:autopilot_1214",
   "zwilling:stufe5_1213", "zwilling:q1_konzept_1213", "zwilling:q6_konzept_1213", "zwilling:f2b_fristen_1213", "zwilling:fristen_wirken_1213", "fix:nur_hauptprofil_1213",
-  "zwilling:concept_reste_1213", "vernetzung:leser_1217", "vernetzung:kette_1217", "tagesbericht:modul", "tagesbericht:ablauf", "tagesbericht:netz", "netz:motor_1201", "netz:zwilling_verlauf_1201", "netz:steuerung_1201"];
+  "zwilling:concept_reste_1213", "vernetzung:leser_1217", "vernetzung:kette_1217", "tagesbericht:modul", "tagesbericht:ablauf", "tagesbericht:netz", "netz:motor_1201", "netz:zwilling_verlauf_1201", "netz:steuerung_1201",
+  // Z3, 25.12. : les clés allumées en production qui changent ce qui se règle
+  "fix:autonomie_ohne_deckel_1221", "planung:nur_einsatzleitung_1225", "vernetzung:frist_einheit_1217", "zwilling:signal_fristen_1223", "zwilling:einstellung_sofort_1225", "vernetzung:ausfuehrer_1217", "netz:stufen_1201", "netz:echt_anwenden_1202", "netz:echt_alles_1202", "netz:echtbetrieb_freigabe", "zwilling:signal_regler_1204", "vernetzung:wirkung_lohn_1217"];   // la dernière n'est PAS en production : sans elle, les Abläufe de la paie restent fermés
 let W, WER = "chefin";
 const J = (x) => JSON.stringify(x);
 const alsWert = (v) => (v && typeof v === "object" && !Array.isArray(v) ? J(v) : v);
@@ -50,7 +52,7 @@ const PULT = { ...nacheinander(PULT_LESER), karte: PULT_LESER.karte };
 const LESER = nacheinander({ ...REGLER_LESER, leitstand: async () => ({ historie: await S.rpc("zwilling_kette_woche_lesen", {}) }),
   pult: ({ profil }) => (profil === "chefin" ? pultLesen({ profil, leser: PULT }) : null) });
 const O = (profil = WER) => ({ profil, porten: { leser: LESER } });
-const katalog = async (profil = WER) => { const quellen = await reglerLesen({ profil, leser: LESER }); return { quellen, k: reglerKatalog({ quellen, profil }) }; };
+const katalog = async (profil = WER) => { const quellen = await reglerLesen({ profil, leser: LESER, betriebswerte: true }); return { quellen, k: reglerKatalog({ quellen, profil }) }; };
 
 beforeAll(async () => {
   if (!LANG) return;
@@ -59,6 +61,7 @@ beforeAll(async () => {
   for (const m of String(sql.rows[0] && sql.rows[0].prosrc).matchAll(/'([a-z0-9_]+:[a-z0-9_]+)'/g)) AN.push(m[1]);
   AN.forEach((k) => S.an.add(k));
   await W.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [J(karte())]);
+  await W.exec(fs.readFileSync("supabase/migrations/20261224022200_regler_sofort_und_spur_1225.sql", "utf8"));   // les Fristen du serveur se branchent quand la clé est allumée, comme en production
   const mo = String((await W.query("select (public.zwilling_montag_heute() - 7)::text m")).rows[0].m);
   for (const [g, h] of [[1, 100], [2, 98], [3, 95], [5, 90], [7, 88]]) await W.query("insert into public.zwilling_kette_woche (montag, glied, stunden) values ($1::date, $2, $3)", [mo, g, h]);
 }, 900000);
@@ -78,6 +81,12 @@ import { entscheidungRang } from "../../lib/entscheidungen.js";
 import { fuhrparkHorizontTage } from "../../lib/vorschau/fuhrpark.js";
 import { ablaufVorschau } from "../../lib/vorschauAblauf.js";
 import { modellParameter } from "../../modules/projekte/nachtragModell.js";
+import { einordnung, WEITERE, PLAN_KLASSE } from "../../modules/signale1216/signalStandard.js";
+import { ohneAntwortTage } from "../../lib/warnFristen1225.js";
+import { betriebswerteMerken, BETRIEBSWERT_KEYS } from "../../lib/betriebswerte1225.js";
+import { relanceRegelnMitStandard } from "../../modules/bestaetigung/versionierung.js";
+import { BESTAETIGUNG_FRIST_H } from "../../modules/bestaetigung/rueck.js";
+import { LN_ESKALATION_SCHWELLE } from "../../modules/ln/managementRepository.js";
 import { folgeAufgabeEntwurf } from "../../modules/tagesbericht/ablauf.js";
 import MODELLE from "../../modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json";
 
@@ -126,8 +135,9 @@ async function messen(r) {
     const feld = r.id.slice(5);
     if (feld === "einspruch_stunden") return in_(async () => {
       await W.query("select set_config('session_replication_role', 'replica', true)");
-      const id = await q1("select public.netz_motor_aktion_anlegen(p_schluessel => 'banc:einspruch', p_aktion => 'erinnern', p_vorgang => null, p_vorschlag => null, p_ablauf => null, p_nr => null, p_anlass => null, p_signal => null, p_palier => null, p_grund => 'banc', p_test => false)").catch((e) => `fehler: ${e.message}`);
-      if (!/^[0-9a-f-]{36}$/.test(String(id))) return ["Zeit bis zur Ausführung", J([w[feld], String(id)])];
+      await W.query("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('schritt', 'banc#1', 'erinnern', 2)");
+      const id = await q1("select public.netz_motor_aktion_anlegen(p_schluessel => 'banc:einspruch', p_aktion => 'erinnern', p_vorgang => null, p_vorschlag => null, p_ablauf => 'banc', p_nr => 1, p_anlass => 'banc', p_signal => null, p_palier => null, p_grund => 'banc', p_test => false)").catch((e) => `fehler: ${e.message}`);
+      if (!/^[0-9a-f-]{36}$/.test(String(id))) return ["", `KEIN LESER: ${id}`];
       return ["Zeit bis zur Ausführung", J(await q1("select extract(epoch from faellig_ab - erstellt_am) / 3600 from public.netz_motor_aktionen where id = $1", [id]))];
     });
     return ["Obergrenze im Durchgang des Netzes", J([k.includes(`'${feld}'`), w[feld]])];
@@ -159,10 +169,27 @@ async function messen(r) {
     if (e === "nachtrag") return ["Tage bis zum Nachfassen im Projekt", J(modellParameter({}).nachfassenTage)];
     if (e === "messung") return ["Ab wann eine Messung als veraltet gilt", J(Array.from({ length: 80 }, (_, i) => i).filter((h) => frische(vorStd(h), new Date(JETZT)).stufe === "frisch").length)];
     if (e === "bedingung_vorlauf") return ["Tage, die die Prüfung vorausschaut", J(bedingungVorlauf())];
+    if (e === "ohne_antwort") return ["Tage, die « Ohne Antwort » zurückschaut", J(ohneAntwortTage())];
+    if (e.startsWith("signal:")) return ["Frist der Meldung in der Liste", SIGNAL_TYP(e.split(":")[1], (await S.rpc("zwilling_fristen_wirksam", {})).fristen)];
     if (e === "ln_nachweis") return ["Tage bis der Leistungsnachweis fehlt", J((fristGefunden("relance", "ln_nachweis", {}) || { wert: 7 }).wert)];
+  }
+  if (r.art === "betriebswert") {
+    betriebswerteMerken((await W.query("select key, value from public.app_config where key = any ($1)", [BETRIEBSWERT_KEYS])).rows);
+    const key = b, server = { deadline_bestaetigung_h: "zuweisung", erinnerung_stufen_intervall_h: "erinnerung" }[key];
+    if (server === "erinnerung") return in_(async () => {
+      await W.query("select set_config('session_replication_role', 'replica', true)");
+      await W.query("insert into public.erinnerungen (typ, ref_tabelle, ref_id, naechste_am, stufe, eskalation_rolle) values ('dokument_ablauf', 'dokumente', gen_random_uuid(), now() - interval '1 hour', 1, 'einsatzplaner')");
+      await q1("select public.erinnerungen_verarbeiten()");
+      return ["Stunden, bis der Server weitergibt", J(Math.round(Number(await q1("select extract(epoch from naechste_am - now()) / 3600 from public.erinnerungen where typ = 'dokument_ablauf' order by naechste_am desc limit 1"))))];
+    });
+    if (server === "zuweisung") return ["Überfällig nach dem Versand, in der App und am Server", J([BESTAETIGUNG_FRIST_H, await q1("select public.betriebswert_jetzt('deadline_bestaetigung_h')")])];
+    if (key === "ln_eskalation_ablehnungen") return ["Ab wie vielen Ablehnungen die Leitung es erfährt", J([LN_ESKALATION_SCHWELLE, (await q1("select prosrc from pg_proc where proname = 'ln_pruefen'")).includes(key), await q1("select public.betriebswert_jetzt($1)", [key])])];
+    return ["Stufen vor der Abfahrt", J(relanceRegelnMitStandard())];
   }
   return ["", "KEIN LESER"];
 }
+/** La phrase de la cloche pour un type de cette classe : le premier type que l'app range là. */
+const SIGNAL_TYP = (klasse, l) => { for (const [typ, x] of Object.entries(WEITERE)) if (x.klasse === klasse) return einordnung(typ, null, l).wort; for (const [typ, k] of Object.entries(PLAN_KLASSE)) if (k === klasse) return einordnung(typ, { typ }, l).wort; return "KEIN LESER"; };
 function anders(r) {
   const h = r.heute.wert, g = r.grenzen;
   if (r.form === "zahl") {
@@ -191,7 +218,7 @@ it.runIf(process.env.AUS)("jede Einstellung: ändern, messen, zurück, messen", 
   // genug gemessener Verlauf (30 fehlerfreie Ausführungen), damit Stufe 3 bis 5 geprüft werden kann
   await W.query("insert into public.zwilling_autonomie_messung (katalog_id, ergebnis, am) select k.id, 'ausgefuehrt', now() - interval '2 days' from public.zwilling_katalog k cross join generate_series(1, 31)");
   for (const s of (await S.rpc("zwilling_stufe5_lesen", {})).zeilen.filter((x) => x.schwelle)) await S.rpc("zwilling_autonomie_setzen", { p_id: s.id, p_stufe: 4, p_grund: "Banc" });
-  await W.query("insert into public.zwilling_kette_woche (montag, glied, stunden) values ((public.zwilling_montag_heute() - 7), 4, 92) on conflict do nothing");
+  await W.query("insert into public.zwilling_kette_woche (montag, glied, stunden) values ((public.zwilling_montag_heute() - 7), 4, 92), ((public.zwilling_montag_heute() - 7), 6, 89) on conflict do nothing");
   await W.query("insert into public.zwilling_fakten (id, quelle, herkunft, titel) values ('kompass:banc_bed', 'kompass', 'banc', 'Banc')");
   let { k, quellen } = await katalog();
   { // das Gesamtziel lässt sich erst zurücknehmen, wenn es einmal gesetzt war: hier einmal wie die Leitung setzen
@@ -209,6 +236,7 @@ it.runIf(process.env.AUS)("jede Einstellung: ändern, messen, zurück, messen", 
       const [was, m0] = await messen(r);
       const a = await reglerUebernehmen(r, w, { ...O(), quellen });
       z.was = was; z.m0 = m0;
+      if (/KEIN LESER|^\[?false|,false\]/.test(String(m0))) { z.beweis = "kein Leser"; continue; }   // Z3 : une fonction qui ne lit pas le réglage n'est pas « gemessen »
       if (!a.ok) { z.beweis = "abgelehnt"; z.grund = a.text; z.code = a.code; continue; }
       z.m1 = (await messen(r))[1];
       const b = await reglerZurueck(a.beleg, { ...O(), quellen: a.quellen });

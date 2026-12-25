@@ -3,6 +3,7 @@
 import { txt, klein, nein, RUECKNAHME, tagLesen, datumZahlen } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { euro, zahlAusDe } from "../../../lib/format.js";
 import { kurz, ohneEnde, enthaelt, projektName, nummern, einProjekt, mitOrt, projektFinden, monatEnde, Halt, mitHalt } from "./projektHilfe.js";
+import { antwortBauen } from "./rechnen.js";
 
 export const AENDERN_TUER = Object.freeze({ FELD: "projektFeldAendern", SCHRITT: "nachtragSchritt", ANGABE: "nachtragAngabe", ZAHLUNG: "nachtragBezahlt", VARIANTE: "varianteAnnehmen" });
 const kopfZeilen = (p) => [["Projekt", projektName(p)], ...(nummern(p) ? [["Nummer", nummern(p)]] : [])];
@@ -29,7 +30,7 @@ export const feldIm = (s) => (/\bbudget\b/iu.test(s) ? "budget" : /\b(?:auftragg
 async function feldLesen(o) {
   const alle = await o.lesen.pjProjekte(); if (!alle) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts geändert." }; const r = einProjekt(o.satz, offenVon(alle), FELD_BSP); if (r.halt) return r;
   const p = r.projekt, feld = feldIm(o.satz), zeilen = mitOrt(kopfZeilen(p), o); if (!feld) return { halt: `Was soll sich ändern? ${FELD_BSP}`, zeilen };
-  let neu = null; if (feld === "budget") { neu = betragIm(o.satz, [r.genannt, p.pnr, ...(p.anrs || []), projektName(p)]); if (neu == null || !Number.isFinite(neu)) return { halt: `Auf welchen Betrag? ${FELD_BSP}`, zeilen }; }
+  let neu; if (feld === "budget") { neu = betragIm(o.satz, [r.genannt, p.pnr, ...(p.anrs || []), projektName(p)]); if (neu == null || !Number.isFinite(neu)) return { halt: `Auf welchen Betrag? ${FELD_BSP}`, zeilen }; }
   else if (feld === "kunde") { neu = ohneEnde((/\bauf\s+(?:den\s+kunden\s+)?(.+)$/iu.exec(o.satz) || [])[1] || ""); if (!neu) return { halt: "Welcher Kunde?", zeilen }; } else { neu = endeIm(o.satz, o.jetzt); if (!neu) return { halt: `Welcher Tag? ${FELD_BSP}`, zeilen }; }
   const alt = liesFeld(p, feld), z = { ...(p.zeitraum || {}), [feld]: neu }; if ((feld === "bis" || feld === "von") && txt(z.von) && txt(z.bis) && z.bis < z.von) return { halt: `Das Ende läge vor dem Beginn (${anzeigeTag(z.von)} bis ${anzeigeTag(z.bis)}).`, zeilen };
   if (String(alt) === String(neu)) return { halt: `Das steht schon so: ${NAME[feld]} ${WERT[feld](neu)}.`, zeilen };
@@ -39,11 +40,15 @@ async function feldLesen(o) {
 // ---- 2. der Nachtrag, von dem die Rede ist --------------------------------------------------------------------
 const STATUS = { erfasst: "erfasst", pruefung: "in Prüfung", eingereicht: "beim Kunden", genehmigt: "genehmigt", abgelehnt: "abgelehnt", abgerechnet: "abgerechnet", storniert: "storniert" };
 const ntZeile = (n) => [txt(n.nr), txt(n.betreff), euro(n.betrag || 0), STATUS[n.status] || n.status].filter(Boolean).join(", ");
+/** Der genannte Nachtrag steht woanders : sein Stand, und der nächste Schritt als Knopf. */
+const NAECHST = { erfasst: ["Zur Prüfung geben", (nr) => `Gib den Nachtrag ${nr} zur Prüfung`], abgelehnt: ["Noch mal prüfen", (nr) => `Gib den Nachtrag ${nr} zur Prüfung`], pruefung: ["Beim Kunden einreichen", (nr) => `Reich den Nachtrag ${nr} ein`], eingereicht: ["Genehmigen", (nr) => `Akzeptier den Nachtrag ${nr}`], genehmigt: ["Abrechnen", (nr) => `Rechne den Nachtrag ${nr} ab`] };
+const naechsterSchritt = (n, zeilen) => { const nr = txt(n.nr), x = NAECHST[n.status], halt = `Der Nachtrag ${nr} ist gerade: ${STATUS[n.status] || n.status}. ${x ? "Zuerst kommt dieser Schritt." : "Dieser Schritt geht hier nicht mehr."}`; return { halt, zeilen: [...zeilen, ["Nachtrag", ntZeile(n)]], ...(x ? { weiter: antwortBauen(halt, { mehr: [ntZeile(n)], chips: [{ text: x[0], frage: x[1](nr) }] }) } : {}) }; };
 async function nachtragWaehlen(o, passt, bsp) {
   const [alle, projekte] = await Promise.all([o.lesen.pjNachtraege(), o.lesen.pjProjekte()]); if (!alle || !projekte) return { halt: "Die Nachträge sind nicht gelesen. Es wird nichts geändert." };
   const gibt = alle.filter((n) => n && n.status !== "storniert"), nr = gibt.filter((n) => txt(n.nr) && enthaelt(o.satz, n.nr)), p = projektFinden(o.satz, offenVon(projekte)).projekt, rein = nr.length ? nr : p ? gibt.filter((n) => n.projektId === p.id) : gibt;
   const wort = rein.length > 1 ? rein.filter((n) => txt(n.betreff) && enthaelt(o.satz, n.betreff)) : [], l = (wort.length ? wort : rein), ja = l.filter(passt);
-  const zeilen = p ? mitOrt(kopfZeilen(p), o) : []; if (!l.length) return { halt: p ? "In diesem Projekt gibt es keinen Nachtrag." : "Es gibt keinen Nachtrag.", zeilen }; if (ja.length !== 1) return { halt: ja.length ? `Welcher Nachtrag? Nenn bitte die Nummer. ${bsp}` : "Kein Nachtrag steht gerade an der Stelle, an der das geht.", zeilen: [...zeilen, ["Nachträge", kurz((ja.length ? ja : l).map(ntZeile))]] };
+  const zeilen = p ? mitOrt(kopfZeilen(p), o) : []; if (!l.length) return { halt: p ? "In diesem Projekt gibt es keinen Nachtrag." : "Es gibt keinen Nachtrag.", zeilen }; const gesagt = (/(?:^|[^\p{L}\d])(N-?\s?\d+)(?!\d)/iu.exec(o.satz) || [])[1]; if (gesagt && !nr.length) return { halt: `Den Nachtrag ${gesagt.toUpperCase()} gibt es nicht.`, zeilen: [...zeilen, ["Nachträge", kurz(l.map(ntZeile))]] };
+  if (!ja.length && l.length === 1) return naechsterSchritt(l[0], zeilen); if (ja.length !== 1) return { halt: ja.length ? `Welcher Nachtrag? Nenn bitte die Nummer. ${bsp}` : "Kein Nachtrag steht gerade an der Stelle, an der das geht.", zeilen: [...zeilen, ["Nachträge", kurz((ja.length ? ja : l).map(ntZeile))]] };
   const n = ja[0], pr = projekte.find((x) => x && x.id === n.projektId); return { n, zeilen: [...(pr ? kopfZeilen(pr) : []), ["Nachtrag", `${txt(n.nr)} ${txt(n.betreff)}`.trim()], ["Betrag", euro(n.betrag || 0)], ["Stand", STATUS[n.status] || n.status]] };
 }
 const GRUND = /[,;.]?\s*\b(?:weil|wegen|grund:?|begründung:?|denn)\s+(.+)$/iu, NACH = /\b(?:ab|zurück)\s*,\s*(.+)$/iu;

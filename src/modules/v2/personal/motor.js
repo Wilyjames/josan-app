@@ -38,6 +38,7 @@
 //   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
 // ============================================================
 import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText } from "../kern/zeit.js"; import { ZUSTAENDE } from "../kern/vertrag.js"; import { verdikt, datenFehlen } from "../kern/verdikt.js";
+import { geteilterTag } from "./ruhe1225.js";
 import { durchsuchen } from "../ziel/loeser.js";   // Lot F2 : le parcours est le solveur commun (même que ziel/suche, resilienz/ersatz)
 import { suchenSchnell } from "./suchenSchnell.js";   // C2-PERF (16.4) : même parcours, coût par nœud réduit — seulement `schnell` (clé concept:v2_perf_1219)
 
@@ -104,14 +105,16 @@ const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUN
 
 const istArr = Array.isArray;
 const segs = (x) => (istArr(x) ? x.filter(segmentGueltig) : []);
-const enthaeltPunkt = (liste, t) => segs(liste).some((s) => s.von <= t && t < s.bis);
+const enthaeltPunkt = (liste, t) => { if (istArr(liste)) for (const s of liste) if (segmentGueltig(s) && s.von <= t && t < s.bis) return true; return false; };
+const trifft = (liste, seg) => { if (istArr(liste)) for (const s of liste) if (ueberlappt(s, seg)) return true; return false; };
 const name = (r) => (r && r.eigenschaften && r.eigenschaften.anzeige) || (r && r.id) || "?";
 const vergleiche = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Deux segments demandent-ils la même personne ? Chevauchement, ou repos plus court que la règle. */
 function konflikt(a, b, ruhe) {
+  if (a.bis + ruhe <= b.von || b.bis + ruhe <= a.von) return null;   // assez loin : presque toujours
   if (ueberlappt(a, b)) return GRUND.ANDERWEITIG_EINGEPLANT;
-  if (abstand(a, b) < ruhe) return GRUND.RUHE;
+  if (abstand(a, b) < ruhe && !geteilterTag(a, b)) return GRUND.RUHE;   // une journée coupée n'est pas un repos manqué
   return null;
 }
 
@@ -159,7 +162,7 @@ function normalisieren({ bedarfe, ressourcen, zuteilungen }) {
       for (let j = i + 1; j < l.length; j++) {
         const a = l[i], b = l[j];
         if (a.engagementId === b.engagementId) continue;   // même engagement : poste ET Doppelfunktion, jugé plus bas
-        if (!ueberlappt(a.segment, b.segment)) continue;
+        if (!(a.segment.von < b.segment.bis && b.segment.von < a.segment.bis)) continue;   // `zt` ne porte que des segments valides
         doppelBelegt.add(a); doppelBelegt.add(b);
         const ids = [a.engagementId, b.engagementId].sort();
         konflikte.push({ code: "DOPPELT_EINGEPLANT", ressourceId: rid, engagementIds: ids, segment: { von: Math.max(a.segment.von, b.segment.von), bis: Math.min(a.segment.bis, b.segment.bis) },
@@ -174,6 +177,11 @@ function normalisieren({ bedarfe, ressourcen, zuteilungen }) {
 //  ② LE JUGE D'UNE PERSONNE POUR UN POSTE (sans les autres postes de la demande).
 // ------------------------------------------------------------
 export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
+  const u = mitPlan(ohnePlan(person, slot), person, slot, beschaeftigt, ruhe);
+  return { ...u, nein: [...u.nein], vorbehalt: [...u.vorbehalt] };   // une copie : `planZaehlt` la corrige
+}
+/** Ce qui ne dépend que de la personne et de la place : titre, absence, Verfügbarkeit, Baustelle. → { nein, vorbehalt } */
+function ohnePlan(person, slot) {
   const e = person.eigenschaften || {};
   const seg = slot.segment;
   const nein = [];
@@ -183,14 +191,14 @@ export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   else {
     const q = e.funktionen[slot.funktion];
     if (!q) nein.push(GRUND.FUNKTION_FEHLT);
-    else if (segs(q.gesperrt).some((x) => ueberlappt(x, seg))) nein.push(GRUND.DOSSIER_GESPERRT);
+    else if (trifft(q.gesperrt, seg)) nein.push(GRUND.DOSSIER_GESPERRT);
     else if (abgedeckt(seg, segs(q.gueltig))) { /* gültig */ }
     else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) {
       // LOT 4g : titre périmé / absent que l'app ne bloque pas → admissible, avec la remarque qui dit pourquoi
-      vorbehalt.push(segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_ABGELAUFEN_OFFEN
-        : segs(q.fehlt).some((s) => ueberlappt(s, seg)) ? GRUND.NACHWEIS_FEHLT_OFFEN : GRUND.NACHWEIS_OFFEN);
+      vorbehalt.push(trifft(q.abgelaufen, seg) ? GRUND.NACHWEIS_ABGELAUFEN_OFFEN
+        : trifft(q.fehlt, seg) ? GRUND.NACHWEIS_FEHLT_OFFEN : GRUND.NACHWEIS_OFFEN);
     }
-    else if (segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) || segs(q.gueltig).some((s) => ueberlappt(s, seg))) nein.push(GRUND.SCHEIN_ABGELAUFEN);
+    else if (trifft(q.abgelaufen, seg) || trifft(q.gueltig, seg)) nein.push(GRUND.SCHEIN_ABGELAUFEN);
     else nein.push(GRUND.FUNKTION_FEHLT);
   }
   // Jours : jugés au début du segment (règle de la maison). Le motif n'est jamais lu.
@@ -200,15 +208,39 @@ export function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   const verf = segs(person.verfuegbar);
   if (verf.length && !abgedeckt(seg, verf)) nein.push(GRUND.AUSSERHALB_VERFUEGBARKEIT);
   if (istArr(e.baustellen) && slot.baustelle && !e.baustellen.includes(slot.baustelle)) nein.push(GRUND.BAUSTELLE_NICHT_ZUGELASSEN);
-  // Le reste du plan (hors demande) : chevauchement et repos.
+  return { nein, vorbehalt };
+}
+/** … et le reste du plan (hors demande) : chevauchement et repos. */
+function mitPlan(fest, person, slot, beschaeftigt, ruhe) {
+  let { nein, vorbehalt } = fest; const e = person.eigenschaften || {}, seg = slot.segment;
   for (const b of beschaeftigt || []) {
     const k = konflikt(seg, b.segment, ruhe);
-    if (k && !nein.includes(k)) nein.push(k);
+    if (k && !nein.includes(k)) nein = [...nein, k];
   }
-  if (e.fiktiv) vorbehalt.push(GRUND.VERSTAERKUNG_FIKTIV);
+  if (e.fiktiv) vorbehalt = [...vorbehalt, GRUND.VERSTAERKUNG_FIKTIV];
+  if (nein.length === 0 && vorbehalt.length === 0) return FREI;
   return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.every((g) => NUR_HINWEIS.has(g)), belegt: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
 }
 
+const FREI = Object.freeze({ ok: true, sicher: true, belegt: true, nein: Object.freeze([]), vorbehalt: Object.freeze([]) });
+/**
+ * 25.12. (preuve des moteurs) : d'un calcul à l'autre, les personnes et les Schichten restent les mêmes objets ; seul le plan change. Le jugement FIXE (ohnePlan)
+ * est donc gardé avec la personne. Il ne vaut que si ses listes sont encore les mêmes (référence et longueur) ; un nouvel objet repart de zéro. `schnell` seulement.
+ */
+const FEST = new WeakMap();
+const len = (x) => (istArr(x) ? x.length : -1);
+function festVon(person, slot, k) {
+  const e = person.eigenschaften || {}, q = e.funktionen ? e.funktionen[slot.funktion] : e.funktionen;
+  let m = FEST.get(person);
+  if (!m || m.e !== e || m.a !== e.sperren || m.al !== len(e.sperren) || m.b !== e.nein || m.bl !== len(e.nein) || m.c !== e.unsicher || m.cl !== len(e.unsicher) || m.v !== person.verfuegbar || m.vl !== len(person.verfuegbar) || m.d !== e.baustellen || m.dl !== len(e.baustellen)) {
+    m = { e, a: e.sperren, al: len(e.sperren), b: e.nein, bl: len(e.nein), c: e.unsicher, cl: len(e.unsicher), v: person.verfuegbar, vl: len(person.verfuegbar), d: e.baustellen, dl: len(e.baustellen), je: new Map() }; FEST.set(person, m);
+  }
+  const x = m.je.get(k);
+  if (x && x.q === q && (!q || (x.g === len(q.gueltig) && x.o === len(q.offen) && x.ab === len(q.abgelaufen) && x.sp === len(q.gesperrt) && x.f === len(q.fehlt)))) return x.w;
+  if (m.je.size > 4000) m.je.clear();
+  const w = ohnePlan(person, slot); m.je.set(k, { q, w, ...(q ? { g: len(q.gueltig), o: len(q.offen), ab: len(q.abgelaufen), sp: len(q.gesperrt), f: len(q.fehlt) } : {}) });
+  return w;
+}
 /**
  * F13 (compte 2, 19.12, clé concept:v2_perf_1219 seulement) — `kandidatPruefen` MIS EN MÉMOIRE.
  * Le juge ne lit du poste que sa fonction, son segment et — pour un seul motif — sa Baustelle ; de la personne, tout
@@ -348,16 +380,37 @@ export function personalPruefen({
 
   // Le juge, poste par poste ; chaque refus garde son motif.
   const urteil = new Map();   // slot.key → Map(rid → urteil)
-  const kandidaten = new Map();
-  const gemerkt = schnell === true ? urteilGedaechtnis(ruhe) : null;   // F13 (clé concept:v2_perf_1219) : même juge, une fois par personne × fonction × segment
-  for (const s of slots) {
-    const m = new Map();
-    for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
-    urteil.set(s.key, m);
+  const kandVon = (m) => {
     const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => p.id);
     const rang = (rid) => (m.get(rid).belegt ? 0 : m.get(rid).sicher ? 1 : 2);
     ok.sort((a, b) => rang(a) - rang(b) || vergleiche(a, b));
-    kandidaten.set(s.key, ok.map((rid) => ({ rid, sicher: m.get(rid).belegt })));   // la recherche préfère le titre valable ; ce qu'on dit de la personne vient de `urteil`, après elle
+    return ok.map((rid) => ({ rid, sicher: m.get(rid).belegt }));   // la recherche préfère le titre valable ; ce qu'on dit de la personne vient de `urteil`, après elle
+  };
+  // 25.12. (preuve des moteurs) : deux places de même fonction sur le même segment ont le MÊME jugement ; il est partagé, et une personne n'est jugée que si quelqu'un le demande
+  // (une place déjà tenue n'a pas besoin des 100 autres). `planZaehlt` corrige place par place : là, tout est jugé d'avance, comme avant.
+  const teilen = schnell === true && !(regeln && regeln.planZaehlt === true);
+  let kandidaten = new Map();
+  if (teilen) {
+    const geteilt = new Map(), kandJe = new Map(), mitBau = personenSortiert.some((p) => istArr((p.eigenschaften || {}).baustellen));
+    for (const s of slots) {
+      const kf = `${s.funktion}|${s.segment.von}|${s.segment.bis}|${s.baustelle}`, k = mitBau ? kf : `${s.funktion}|${s.segment.von}|${s.segment.bis}`;
+      let m = geteilt.get(k);
+      if (!m) {
+        const je = new Map();
+        m = { get: (rid) => { let u = je.get(rid); if (u === undefined) { const p = n.personen.get(rid); if (!p) return undefined; u = mitPlan(festVon(p, s, k), p, s, beschaeftigt.get(rid), ruhe); je.set(rid, u); } return u; } };
+        geteilt.set(k, m);
+      }
+      urteil.set(s.key, m);
+    }
+    kandidaten = { get: (key) => { const m = urteil.get(key); let l = kandJe.get(m); if (!l) { l = kandVon(m); kandJe.set(m, l); } return l; } };
+  } else {
+    const gemerkt = schnell === true ? urteilGedaechtnis(ruhe) : null;   // F13 (clé concept:v2_perf_1219) : même juge, une fois par personne × fonction × segment
+    for (const s of slots) {
+      const m = new Map();
+      for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
+      urteil.set(s.key, m);
+      kandidaten.set(s.key, kandVon(m));
+    }
   }
 
   // Le plan réel sur la demande : les postes déjà tenus restent tenus (protégés) — sauf si la personne n'est plus
@@ -481,15 +534,18 @@ export function personalPruefen({
         team: t.team, vollstaendig: voll,
         posten: t.slots.map((s) => {
           const bel = belegung.get(s.key);
-          return {
-            funktion: s.funktion, ressourceId: bel ? bel.rid : null, sicher: bel ? bel.sicher : false, fest: !!fest.get(s.key),
-            kandidaten: personenSortiert.map((p) => {
+          const einer = (p) => {
               const u = urteil.get(s.key).get(p.id);
               const anderswo = u.ok && !(bel && bel.rid === p.id) && engagementVon(p.id).some((z) => z.engagementId !== b.engagementId || z.rolle !== s.funktion);
               return { ressourceId: p.id, zulaessig: u.ok, sicher: u.sicher, gruende: anderswo ? [...u.vorbehalt, GRUND.IN_LOESUNG_ANDERSWO] : u.ok ? u.vorbehalt : u.nein,
                 text: (anderswo ? [...u.vorbehalt, GRUND.IN_LOESUNG_ANDERSWO] : u.ok ? u.vorbehalt : u.nein).map((g) => grundText(g, s.funktion, ruhe)).join("; ") };
-            }),
-          };
+            }, alleKandidaten = () => personenSortiert.map(einer);
+          const aus = { funktion: s.funktion, ressourceId: bel ? bel.rid : null, sicher: bel ? bel.sicher : false, fest: !!fest.get(s.key) };
+          if (schnell !== true) return { ...aus, kandidaten: alleKandidaten() };
+          // la liste de tous les candidats, avec leurs phrases, se bâtit à la première lecture : la plupart des calculs ne la lisent jamais
+          // `kandidat(id)` : un seul, sans bâtir la liste (hors de l'objet lisible : ni copié, ni comparé)
+          Object.defineProperty(aus, "kandidat", { enumerable: false, value: (rid) => { const p = n.personen.get(rid); return p ? einer(p) : undefined; } });
+          return Object.defineProperty(aus, "kandidaten", { enumerable: true, configurable: true, get() { const v = alleKandidaten(); Object.defineProperty(aus, "kandidaten", { value: v, enumerable: true, configurable: true, writable: true }); return v; } });
         }),
       });
     }

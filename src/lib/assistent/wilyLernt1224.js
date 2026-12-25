@@ -20,7 +20,8 @@ const klammer = (s) => `⟦${s}⟧`;
 export function musterVon(satz, woerter = null) {
   const p = pseudonymisieren(txt(satz), woerter), karte = { ...p.karte }; let t = p.text, n = 0; const roh = {};
   const neu = (art, wort) => { const k = klammer(`${art}${900 + n}`); n += 1; karte[k] = wort; return k; };
-  t = t.replace(ANREDE, (_, v, w) => v + neu("P", w)).replace(ZEIT, (_, v, w) => v + neu("Z", w)).replace(/(^|[\s(])(\d+(?:[.,:]\d+)*)(?=[\s,.!?)]|$)/gu, (_, v, w) => v + neu("N", w));
+  t = t.replace(ANREDE, (_, v, w) => v + neu("P", w)).replace(ZEIT, (_, v, w) => v + neu("Z", w)).replace(/(^|[\s(])(\d+(?:[.,:]\d+)*)(?=[\s,.!?)]|$)/gu, (_, v, w) => v + neu("N", w))
+    .replace(/(^|[\s("„])([^\s⟦⟧"„“]*[\d€][^\s⟦⟧"„“]*?)(?=[,.!?):;“"]*(?:\s|$))/gu, (_, v, w) => v + neu("N", w));   // 25.12. : « A-9001 », « 6h », « 50€ » : die Zahl klebt am Wort, der Server lehnte den Satz still ab
   const zahl = {}, name = {}; t = t.replace(/⟦([A-Z])(\d{1,3})⟧/gu, (j, art) => { if (!name[j]) { zahl[art] = (zahl[art] || 0) + 1; name[j] = klammer(`${art}${zahl[art]}`); roh[name[j]] = karte[j]; } return name[j]; });
   return { muster: t.replace(/[?!.\s]+$/u, ""), karte: roh };
 }

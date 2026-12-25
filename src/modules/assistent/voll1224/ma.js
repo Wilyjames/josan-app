@@ -78,6 +78,7 @@ const antragLesen = (typ) => async (o) => {
   let v = wannLesen(kopf, o.jetzt) || wannLesen(text, o.jetzt); const bis = BIS.exec(kopf) || BIS.exec(text); const seit = typ === "krank" ? krankSeit(kopf, o.jetzt) || krankSeit(text, o.jetzt) : null; if (typ === "krank" && !v) v = { von: heute, bis: heute }; if (typ === "krank" && v.bis < heute && /\bseit\b/iu.test(kopf)) v = { von: v.von, bis: heute }; if (typ === "urlaub" && bis && v && v.von === v.bis) { const b = tagLesen(bis[1], o.jetzt), e = EIN_TAG.exec(kopf.replace(bis[0], " ")), a = e ? tagLesen(e[1], o.jetzt) : null; if (b && !a) return { halt: `Ab welchem Tag? Zum Beispiel: Beantrage Urlaub vom ${anzeigeTag(berlinTagPlus(heute, 1))} bis ${anzeigeTag(b)}`, zeilen: [["Antrag", "Urlaub"], ["Zeitraum", `bis ${anzeigeTag(b)}, der Anfang fehlt`]] }; if (b && b >= a) v = { von: a, bis: b }; }   // A5 25.12 : « Urlaub bis Freitag » war ein einziger Tag
   if (typ === "krank" && bis && v.von === v.bis) { const b = tagLesen(bis[1], o.jetzt); const erster = EIN_TAG.exec(kopf.replace(bis[0], " ")); if (b) v = { von: erster ? v.von : heute, bis: b }; } if (seit) { const b = bis ? krankBis(bis[1], seit, o.jetzt) : null; v = { von: seit, bis: b && b >= seit ? b : heute }; }
   if (typ === "urlaub" && v && v.von === heute && v.bis === heute && !/\bheute\b|\d/iu.test(kopf) && /(?:tag|mittwoch|samstag|sonnabend)(?![\p{L}])/iu.test(kopf)) { const n = berlinTagPlus(heute, 7); v = { von: n, bis: n }; }   // « Freitag brauch ich frei », gesagt an einem Freitag : der nächste ; sonst sagt man « heute »
+  if (!v && typ === "urlaub") { const d = /(?:^|\s)(\d{1,2})\.(\d{1,2})\.?\s*(?:bis|-|–)\s*(?:zum\s+)?(\d{1,2})\.(\d{1,2})\.?(?!\d)/iu.exec(` ${kopf} ${text}`), j = heute.slice(0, 4), iso = (t, m) => `${j}-${m.padStart(2, "0")}-${t.padStart(2, "0")}`; if (d && iso(d[1], d[2]) <= iso(d[3], d[4]) && iso(d[3], d[4]) >= heute) v = { von: iso(d[1], d[2]), bis: iso(d[3], d[4]) }; }   // MA-3 25.12 (Z0) : ein Urlaub, der schon begonnen hat ; die Karte fragt, ob das stimmt
   if (!v) return { halt: "Von wann bis wann? Zum Beispiel: Beantrage Urlaub vom 04.01.2027 bis 08.01.2027", zeilen: [["Antrag", "Urlaub"], ["Zeitraum", "fehlt"]] };
   const grund = text && !EIN_TAG.test(text) ? text : ""; const zeilen = [["Antrag", typ === "krank" ? "Krankmeldung" : "Urlaub"], ["Zeitraum", zeitraum(v)], ...(grund ? [["Dazu", grund]] : [])];
   const L = await o.lesen.maAbwesenheit(); const falsch = L.abwesenheitDatumFehler({ typ, von: v.von, bis: v.bis }); if (falsch || v.bis < v.von) return { halt: "Diese Tage versteht Wily nicht. Bitte nenn beide Tage mit Datum.", zeilen };
@@ -138,7 +139,8 @@ export const MA_GESTEN = Object.freeze([
   ...MA6_HINTEN,
 ]);
 /** La phrase telle que les gestes la lisent : jours en chiffres, allemand court complété (ma7.js). */
-const lesbar = (satz) => { const s = tageGerade(gesprochenGerade(satz)); return kurzdeutsch(s) || s; };
+const BUCH_TEXT = /^(?:schreib\s+ins\s+)?bautagebuch\s*:\s*\S/iu;   // MA-3 25.12 (Z0) : was ins Bautagebuch soll, wurde wegen « gitter » eine Problemmeldung
+const lesbar = (satz) => { if (BUCH_TEXT.test(txt(satz))) return txt(satz); const s = tageGerade(gesprochenGerade(satz)); return kurzdeutsch(s) || s; };
 /** Un ordre dont les mots ne doivent pas être réécrits avant lecture (unterwegs.js) : les gestes de ma5, ma6 et l'allemand court. */
 const EIGEN = new Set([...MA4_GESTEN, ...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN, ...MA9_GESTEN].map((g) => g.id));
 /** MA-1 25.12 : « arbeite ich morgen » ohne Fragezeichen (das Mikrofon setzt keins) ist eine Frage, keine Nachricht an die Disposition. */
@@ -156,8 +158,8 @@ export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGera
 const SAG_IHM = /^(?:bitte\s+)?(?:sag|sage|schreib|schreibe)\s+(?:bitte\s+)?(?:(?:dem|der)\s+)?(?!mir\b|uns\b|dem\b|der\b|büro\b|chef\b)\p{L}+,?\s+(?:bitte\s+)?(?:er|sie|dass?)\s+\S/iu;
 vorrangSetzen(maVorrang, maKurz, (s) => (FRAGT_ICH.test(txt(s)) ? null : alsMeldung(s) || maUnbekannt(s)), (s) => (FRAGT_ICH.test(txt(s)) ? null : maAussage(s) || (SAG_IHM.test(txt(s)) ? `Schreib der Disposition: ${txt(s)}` : null)));
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
-export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
-  const satz = lesbar(roh), g = geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
+export function maBefehl(roh, { welt = null, id = null } = {}, { STUFE, VERLAUF }) {
+  const satz = lesbar(roh), g = id ? MA_GESTEN.find((x) => x.id === id) : geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
   return { titel: g.titel, fehlt: [], lesart: { roh }, buero: { id: g.id, satz, unklar: null, fremd: false, zu: welt && welt.ma && welt.ma.nurLesen ? NUR_LESEN : null }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
 }
