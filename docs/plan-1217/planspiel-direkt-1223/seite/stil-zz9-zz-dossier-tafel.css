@@ -4,6 +4,8 @@
 #dossier h3{font-size:13px;line-height:18px;font-weight:600;color:var(--txt2,#a9bccb)}#dossier h3 small{font-weight:400;margin-left:6px}
 .do-kopf .split{margin:0 -8px var(--a2,8px) 0}.do-kopf .mini{margin-left:-6px}.do-kopf h2{overflow-wrap:anywhere}
 .do-wo{display:flex;flex-wrap:wrap;gap:2px 0;font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-wo span+span::before{content:"·";margin:0 6px}
+/* Der Ort steht in seiner Zeile, Tag und Ansicht darunter: kein Punkt am Anfang einer Zeile */
+.do-wo .do-ort{flex:1 1 100%}.do-wo .do-ort+span::before{content:none}
 .do-probe{display:flex;align-items:center;gap:var(--a2,8px);padding:10px 12px;border-radius:var(--r1,8px);background:#b79cff1f;color:var(--txt,#eef4f9);font-size:14px;line-height:20px}
 .do-frise{display:grid;grid-template-columns:repeat(3,1fr);font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}
 .do-frise li{position:relative;padding-top:16px}.do-frise li::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#ffffff24;transition:background .18s}
@@ -20,6 +22,9 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 #seite .do-loes .loes:not(.fertig) .loes-ja{flex:1 1 100%}#seite .do-loes .loes:not(.fertig) .loes-weg{flex:1 1 auto}
 .do-lage{display:grid;gap:var(--a1,4px);font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}.do-lage b{color:var(--txt,#eef4f9);font-weight:600}.do-gut{display:flex;align-items:center;gap:var(--a2,8px)}.do-gut .ico{flex:none;color:var(--mint,#61ebc5)}
 .do-best{font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
+/* Was die App nachreicht, tritt an seinen Platz: ohne Antwort kein leerer Abstand */
+[data-re]{display:contents}.do-loes:has(.loes.fertig) .do-best{display:none}
+#seite #dossier .do-aus{margin-top:var(--a2,8px)}
 .do-leer{font-size:14px;line-height:20px;color:var(--txt2,#a9bccb)}
 .do-wily button{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r2,12px);background:#ffffff0a;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}.do-wily b{color:var(--txt,#eef4f9)}
 .do-band{order:-1;display:flex;align-items:center;gap:var(--a2,8px);margin:var(--a3,12px) var(--rand,24px) 0;padding:8px 8px 8px 14px;border-radius:var(--r2,12px);background:#61ebc517}.do-band p{flex:1;min-width:0;margin:0;font-size:14px;line-height:20px}.do-band small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -76,7 +76,7 @@ const RAUML = (() => {
   ACT.raumU = (n, v) => { const k = S.haus + '|' + S.raum + '|' + v; S.ru = S.ru === k ? '' : k; S.seite = 0; S.ding = ''; S.karte = -1; malen({ innen: false }); const b = document.querySelector('.rlage [data-do="raumU:' + v + '"]'); if (b) b.focus({ preventScroll: true }); };
   ACT.raumMehr = () => { S.rum = S.haus + '|' + S.raum; tafelR(); };
   /* Einen Raum gewählt: Seine Lage rückt in der Tafel nach oben. Am Telefon bleibt die Zeichnung stehen, dort sagt es die Zeile über den Räumen */
-  const zeig = () => { const s = $('seite'), a = s.querySelector('.raumz.an'); if (!a || s.scrollHeight <= s.clientHeight + 4 || !/auto|scroll/.test(getComputedStyle(s).overflowY)) return; s.scrollTo({ top: Math.max(0, s.scrollTop + a.getBoundingClientRect().top - s.getBoundingClientRect().top - 12) }); };
+  const zeig = () => { const s = $('seite'), a = s.querySelector('.raumz.an'); if (loesOben.matches && s.querySelector('.loes-haus')) { s.scrollTop = 0; return; }   /* am Telefon steht der Knopf dieses Raums oben */ if (!a || s.scrollHeight <= s.clientHeight + 4 || !/auto|scroll/.test(getComputedStyle(s).overflowY)) return; s.scrollTo({ top: Math.max(0, s.scrollTop + a.getBoundingClientRect().top - s.getBoundingClientRect().top - 12) }); };
   return { traeger, licht, leer, von, block, zeig, satz, kurz, plaetze, FOLGE };
 })();
 window.RAUML = RAUML;   // für die Probe (abnahme/test-28)
