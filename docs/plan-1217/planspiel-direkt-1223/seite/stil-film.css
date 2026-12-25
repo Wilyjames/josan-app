@@ -4,6 +4,10 @@
 .ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
 .ff2 svg{display:block;overflow:visible}
 .ff-fahrzeug .ff2{transform:scale(calc(var(--fs,1)*.8)) scaleX(var(--bl,1))}
+/* Blätter, Nachrichten, Aufgaben, Betten, Material: kleine Zeichen */
+.ff2.ffk{left:-10px;top:-20px;width:20px;height:20px;transform-origin:10px 20px;transform:scale(calc(var(--fs,1)*1.5))}
+/* Wer unterwegs ist, leuchtet kurz größer: Eine Nachricht braucht nur eine Minute */
+.ffk[data-z=unterwegs] svg{filter:drop-shadow(0 0 4px #fff)}
 /* Wer arbeitet, bewegt sich am Platz ; nur Verschiebung, das macht der Browser ohne die Seite */
 .ff-person .ff2[data-z=arbeitet] svg{animation:ffwerk 1.6s ease-in-out infinite alternate}
 .ff-person:nth-child(3n) .ff2[data-z=arbeitet] svg{animation-duration:1.9s;animation-delay:-.7s}.ff-person:nth-child(3n+1) .ff2[data-z=arbeitet] svg{animation-duration:2.3s;animation-delay:-1.2s}
@@ -32,3 +36,29 @@ html.film #leute use[href^="#p"],html.film #leute use[href^="#fz"]{display:none}
 .fz-jetzt{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--gelb,#f2c14e)}
 .fz-marken{position:relative;height:13px;font-size:11px;line-height:13px;color:var(--txt3)}.fz-marken span{position:absolute;transform:translateX(-50%)}.fz-marken span:first-child{transform:none}.fz-marken span:last-child{transform:translateX(-100%)}
 @media(max-width:950px){#zeit.film{display:flex!important;height:auto!important;min-height:64px;padding:8px!important}#zeit.film #filmz{gap:8px}#zeit.film #filmz{flex-wrap:wrap;row-gap:2px}.fz-mitte{display:contents}.fz-satz{order:-1;flex:0 0 100%}.fz-gleis{flex:1 1 60px;min-width:0}.fz-marken{display:none}.fz-uhr{width:auto;min-width:62px}.fz-uhr b{font-size:16px;line-height:20px}.fz-uhr small{max-width:62px;overflow:hidden;text-overflow:clip}#filmz .fz-tag{display:none}#filmz .fz-tempo{min-width:0;padding:0 8px;font-size:12px}#filmz .fz-live{padding:0 9px;font-size:12px}}
+/* Die Namen der Stadt liegen über den Figuren: Keine Figur deckt einen Namen zu */
+html.film #welt2.filmt{z-index:1}html.film #schilder{z-index:2}html.film #filmb{z-index:3}
+html.film #welt2.filmt~#kraene,html.film.filmt #kraene{display:none}html.film.filmt #leute{opacity:.35}
+#filmb{position:absolute;left:0;top:0;width:2600px;height:1700px;transform-origin:0 0;pointer-events:none}
+#filmb.flug{transition:transform .58s cubic-bezier(.3,0,.2,1)}
+.fgr{position:absolute;transform:scale(var(--fk,1));transform-origin:0 0;display:flex;align-items:center;gap:5px;min-height:28px;padding:2px 9px 2px 4px;border:1px solid color-mix(in srgb,var(--mint,#61ebc5) 60%,transparent);border-radius:14px;background:#071a28e6;color:#fff;font:inherit;text-align:start;white-space:nowrap;pointer-events:auto;cursor:pointer;transition:opacity .3s}
+.fgr svg{flex:none;width:20px;height:25px;overflow:visible}.fgr b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}.fgr span{display:grid;line-height:13px}.fgr i{font-style:normal;font-size:12px;font-weight:550}.fgr i:empty{display:none}.fgr small{font-size:11px;color:#b9cbd8}
+.fgr[data-st=plan]{border-style:dashed;border-color:#8fb2c8;background:#0a2233bf}.fgr[data-st=plan] svg{opacity:.7}
+.fgr[data-st=offen]{border-color:var(--gelb,#ffcf80)}.fgr[data-st=offen] small{color:var(--gelb,#ffcf80)}.fgr[data-st=offen] svg{opacity:.45}
+.fgr:not([data-gr$=person]) small{display:none}.fgr:not([data-gr$=person]){border-color:#4b6b80;padding-right:7px}
+.fgr.knapp span{display:none}.fgr.aus,.fgr.eng{opacity:0;pointer-events:none}
+.fg-schild{position:absolute;width:0;height:0;transform-origin:0 0;z-index:2}
+.fg-schild p{position:absolute;left:0;top:0;margin:0;transform:scale(var(--fk,1));transform-origin:0 0;display:flex;gap:7px;width:max-content;max-width:300px;padding:6px 11px;border-radius:12px;border:1px solid var(--t);background:#06151ff2;color:#fff;font-size:13px;line-height:17px;box-shadow:0 6px 22px #0009}
+.fg-schild b{color:var(--t);font-weight:650;font-variant-numeric:tabular-nums}
+.ff-geste .ff2 svg{filter:drop-shadow(0 0 7px #fff9)}
+/* Die Zeile unter dem Satz: was zuletzt wirklich geschah */
+.fz-geste{display:flex;gap:7px;align-items:baseline;width:100%;min-width:0}
+#filmz .fz-geste{justify-content:flex-start;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--txt);font-size:12.5px;line-height:17px;font-weight:500;text-align:start}#filmz .fz-geste:hover{background:none;text-decoration:underline}#filmz .fz-geste[hidden]{display:none}
+.fz-geste time{flex:none;color:var(--mint,#61ebc5);font-variant-numeric:tabular-nums}.fz-geste span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-striche{position:absolute;left:8px;right:8px;top:-1px;width:calc(100% - 16px);height:9px;pointer-events:none}.fz-striche path{stroke:var(--gelb,#ffcf80);stroke-width:2;vector-effect:non-scaling-stroke;fill:none;opacity:.8}
+#filmk{position:absolute;left:16px;bottom:118px;z-index:6;width:min(360px,calc(100% - 32px));max-height:min(420px,60%);overflow:auto;box-sizing:border-box;padding:14px 16px;border:1px solid var(--haar);border-radius:14px;background:var(--p1,#0b1c29);color:var(--txt);box-shadow:0 12px 40px #000a;cursor:default}
+#filmk h3{margin:0 36px 8px 0;font-size:15px;line-height:20px;font-weight:650}#filmk p{margin:0 0 4px;font-size:13px;line-height:18px;color:var(--txt2)}
+#filmk dl{margin:10px 0 0;display:grid;gap:3px;font-size:13px;line-height:18px}#filmk dl div{display:grid;grid-template-columns:64px 1fr;gap:8px}#filmk dt{color:var(--txt3)}#filmk dd{margin:0}
+#filmk .fk-zu{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;border:0;background:none;color:var(--txt2);cursor:pointer}#filmk .fk-zu .ico{width:18px;height:18px}
+#filmk .fk-auf{margin-top:12px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--mint,#61ebc5);color:#06231b;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media(max-width:950px){.fgr{min-height:24px;padding:1px 7px 1px 3px;gap:3px}.fgr svg{width:16px;height:20px}.fgr b{font-size:13px}.fgr span{display:none}.fg-schild p{max-width:230px;font-size:12.5px}#filmz .fz-geste{order:-1;flex:0 0 100%}#filmk{left:8px;right:8px;width:auto;bottom:96px}}
