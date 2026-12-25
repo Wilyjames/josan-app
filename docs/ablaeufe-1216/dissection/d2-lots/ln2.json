@@ -1558,7 +1558,7 @@
      "cible": "state:ln rec fileId raccroché depuis dateiPapierkorb"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:913",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:911",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -1786,7 +1786,7 @@
      "cible": "lnanfrage erledigt aus_datencenter (hooks.js:786, porte ln1)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1011",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1009",
    "bouton": "Datencenter-Auswahl « Zuordnen »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "ereignis": {
@@ -2306,7 +2306,7 @@
      "cible": "state:fuelreq beleg dateiId=null + dateiPapierkorb (file de state:fuelreq)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:931 et :1193",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:929 et :1193",
    "bouton": "🗑 + Grund (frage)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2371,7 +2371,7 @@
      "cible": "state:fuelreq beleg dateiId raccroché (zurueckHaengen)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:933 (tankbelegeImKorb)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:931 (tankbelegeImKorb)",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) (pas de je : domaine ln)",
    "ereignis": {
@@ -2443,7 +2443,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1076",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1074",
    "bouton": "« Zuordnen » (Kasten + Notiz)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « tankbeleg_zuordnung » → src/lib/roles.js:1304 (master, chefin, lnb, kraftstoff)",
    "ereignis": {
@@ -2515,7 +2515,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1079 (Zeitraum) et :1086 (A-Nummer)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1077 (Zeitraum) et :1086 (A-Nummer)",
    "bouton": "« Per Zeitraum zuordnen » / « Per A-Nummer »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2588,7 +2588,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1188 et :1245",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1186 et :1245",
    "bouton": "« Zuordnung aufheben » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -2664,7 +2664,7 @@
      "cible": "dispo:kraftstoff tankbeleg-frei:<belegId> (l.1142, sauf ohneGlocke)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1239",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1237",
    "bouton": "« Freigeben »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -2736,7 +2736,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1241",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1239",
    "bouton": "« Vorschlag verwerfen » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -4346,7 +4346,7 @@
  "stufen_befunde": [
   "La relance des Klärungen en retard existe côté serveur : job pg_cron l3-klaerung-fristen '47 * * * *' (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207) qui pose ln_klaerung_ueberfaellig et ln-klaerung-abschliessen (l.181) entre 7 h et 19 h, sous read_from ln:klaerung_frist_1130 (l.162) et waechter_uhr.aktiv (l.158) — corrige le trou « aucune Frist ne relance » de ln1 (D2.ln.klaerung) : ce n'est pas un niveau d'autonomie, c'est un interrupteur.",
   "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:310) : automatique, indépendant du curseur « leistung ».",
-  "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:127, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung ».",
+  "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:132, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung ».",
   "Confirmé : aucun lecteur du niveau « leistung » dans ce lot ni ailleurs (git grep autopilotDarf : seuls plan, res, geld, verw) ; tous les gestes LN restent au niveau 1 réel.",
   "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1157) — domaine geld, pas leistung.",
   "Le niveau 1 « cloche au profil lnb quand une LN attend » de la référence est réel : ln-eingereicht à dispo:lnb (src/modules/ln/repository.js:401), réponse de Klärung (src/modules/ln/klaerung.js:137) ; les refus sonnent ailleurs (Sakra l.579, Teamleiter l.592, einsatzleiter/projektmanager l.290 de managementRepository.js).",
