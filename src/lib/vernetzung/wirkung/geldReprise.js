@@ -2,7 +2,7 @@
 //  VERNETZUNG V6.reprise · geld (17.12.2026, B5) — LE PLAFOND D'UN PAS = CE QUE LE CODE PERMET (recadrage de la Chefin).
 //  Statistik et Smart : l'argent n'est plus une raison de plafond ; le niveau réglé du Regler garde sa valeur d'aujourd'hui.
 //  ≤ 4 (porte inverse) : Kostenmodell setzen ↔ zurücksetzen, Kosten zuordnen ↔ Zuordnung zurücksetzen, eigene Kosten
-//  löschen ↔ wiederherstellen, Leistungszeitraum setzen ↔ zurücksetzen, Wirtschafts-Regel (relue avant), Befund Aufgabe
+//  löschen ↔ wiederherstellen, Wirtschafts-Regel (relue avant), Befund Aufgabe
 //  verknüpfen ↔ trennen et abschließen ↔ wieder öffnen, Dossier aufschieben / entscheiden / Lösung bestätigen ↔ wieder öffnen.
 //  ≤ 3 : Zurücksetzen, Status, Wirkung, Befund zurücknehmen, Wörterbuch annehmen, Dossier wieder öffnen.
 //  2 : la porte prend un objet entier de la vue (Kosten, Datev, Entscheidung, Befund, Fakt).
@@ -27,6 +27,7 @@ export const GELD_GRUENDE = Object.freeze({
   REGLER: "Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr",
   FRAGE: "Die Frage ist an einen Menschen gestellt: seine Antwort gibt nur er",
   VOR_ORT: "Eine Audit-Probe ist ein Fakt vor Ort: nur wer sie genommen hat, legt sie ab",
+  BILDSCHIRM: "Den Zeitraum speichert nur der Bildschirm der Rentabilität: er verteilt den Erlös der Rechnung auf die Baustellen",
   ANSICHT: "Rechnet das offene Cockpit selbst (Momentaufnahme, Alarme): kein Schreibweg außerhalb",
 });
 const G = GELD_GRUENDE;
@@ -42,9 +43,6 @@ const ZUORDNEN = paar((c) => ({ kostenId: txt(c.kostenId), status: txt(c.status)
   async (e, ctx) => { await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [e.kostenId], akteur: wer(ctx), drole: e.drole, grund: RUECK }); });
 const ZURUECKSETZEN = drei((c) => ({ kostenIds: txt(c.kostenIds), drole: rolle(c) }),
   async (e, ctx) => { const ids = e.kostenIds.split(",").map((x) => x.trim()).filter(Boolean); if (!ids.length) throw new Error("Keine Kosten"); await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: ids, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { n: ids.length }; });
-const ZEITRAUM = paar((c) => ({ nr: txt(c.nr), von: txt(c.von), bis: txt(c.bis), drole: rolle(c) }),
-  async (e, ctx) => { await statistikRepository.rechnungZeitraumSetzen({ nr: e.nr, von: e.von, bis: e.bis, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { nr: e.nr }; },
-  async (e, ctx) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: wer(ctx), drole: e.drole, grund: RUECK }); });
 /** Dossiers und Wörterbuch werfen nicht, sie antworten `{ refus }` : ein Nein ist nie „erledigt" (A2, 23.12 ; wie lnReprise). */
 function pruefen(r) { if (r && r.refus) throw new Error(r.refus.text || r.refus.code || "refus"); return r; }
 const DOSSIER_ZURUECK = async (e, ctx) => { pruefen(await dossierRepository.wiederOeffnen({ id: e.id, grund: RUECK, wer: wer(ctx), rolle: e.rolle })); };
@@ -62,10 +60,8 @@ export const GELD_REPRISE = Object.freeze({
   "gd.statistik.eigeneKosten.eigeneKostenLoeschen": paar((c) => ({ id: txt(c.id), drole: rolle(c) }),
     async (e, ctx) => { await statistikRepository.eigeneKostenLoeschen(e.id, wer(ctx), { drole: e.drole, grund: grundVon(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await statistikRepository.eigeneKostenWiederherstellen({ id: e.id, akteur: wer(ctx), drole: e.drole, grund: RUECK }); }),
-  "gd.statistik.leistungszeitraum.rechnungZeitraumUebernehmen": ZEITRAUM,
-  "gd.statistik.leistungszeitraum.rechnungZeitraumSetzen": ZEITRAUM,
-  "gd.statistik.leistungszeitraum.rechnungZeitraumZuruecksetzen": drei((c) => ({ nr: txt(c.nr), drole: rolle(c) }),
-    async (e, ctx) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { nr: e.nr }; }),
+  // 25.12. : diese Tür prüft und schreibt nur den Verlauf ; den Zeitraum selbst (state:finanzen) schreibt der Bildschirm. Der Zwilling hätte « übernommen » gesagt, ohne dass sich etwas ändert.
+  ...Object.fromEntries(["Uebernehmen", "Setzen", "Zuruecksetzen"].map((k) => [`gd.statistik.leistungszeitraum.rechnungZeitraum${k}`, nur(G.BILDSCHIRM)])),
   "gd.statistik.datevEinstellungen.datevEinstellungenSetzen": nur(G.OBJEKT, 2),
   "gd.statistik.wirtschaftsAlarme.wirtschaftRegelnSetzen": paar((c) => ({ feld: txt(c.feld), wert: c.wert == null ? "" : String(c.wert) }),
     async (e, ctx) => {

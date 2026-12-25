@@ -41,7 +41,7 @@ async function aufgabeGeben(H, { titel, beschreibung = "", an }, wer) {
 const spaet = (l) => (l.some((t) => t && t.glockeFehler) ? ". Noch nicht benachrichtigt." : "");
 async function aufgabenZurueck({ aufgaben }, wer, H) {
   const alle = L(aufgaben), dinge = alle.flatMap((a) => L(a.dinge)); if (alle.every((a) => a.glocke)) { for (const a of alle) await H.glockeWeg(a.glocke); return fertig({ getan: dinge, nicht: [] }, "Zurückgenommen", wer); } const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }); if (!s || s.leseFehler) return nichts(dinge, UNGELESEN); const getan = [], nicht = [];
-  for (const a of alle) { const t = L(s.todos).find((x) => x.id === a.id), g = !t ? "Diese Aufgabe gibt es nicht mehr." : !["offen", "zugewiesen"].includes(t.status) ? "Diese Aufgabe wird schon bearbeitet." : ""; if (g) { nicht.push(...L(a.dinge).map((d) => [d, g])); continue; } try { await repo.todoLoeschen(a.id, RUECK, { rolle: wer.drole }); getan.push(...L(a.dinge)); } catch (e) { nicht.push(...L(a.dinge).map((d) => [d, grundVon(e)])); } }
+  for (const a of alle) { const t = L(s.todos).find((x) => x.id === a.id), g = !t ? "Diese Aufgabe gibt es nicht mehr." : !["offen", "zugewiesen"].includes(t.status) ? "Diese Aufgabe wird schon bearbeitet." : ""; if (g) { nicht.push(...L(a.dinge).map((d) => [d, g])); continue; } try { await repo.todoLoeschen(a.id, RUECK, { rolle: wer.drole, eigene: true }); getan.push(...L(a.dinge)); } catch (e) { nicht.push(...L(a.dinge).map((d) => [d, grundVon(e)])); } }
   return fertig({ getan, nicht }, "Zurückgenommen", wer);
 }
 

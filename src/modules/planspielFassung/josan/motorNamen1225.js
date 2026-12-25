@@ -19,25 +19,25 @@ export const MOTOREN = Object.freeze([
   { name: 'Empfehlung', kurz: ['Empfehlung'], der: 'Die', alt: ['Planempfehlung', 'der beste Plan', 'Bestplan', 'Best Plan'], frei: ['bester Plan', 'besten Plan', 'beste Plan'], satz: 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.' },
   { name: 'Absicherung', kurz: ['Absicherung', 'Reserve'], der: 'Die', alt: ['Ausfallsicherheit', 'was hält es aus', 'was hält der Plan aus'], frei: ['Belastung', 'Belastungstest'], satz: 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.' },
   { name: 'Fristen', kurz: ['Fristen'], der: 'Die', viele: true, alt: ['Fristenvorschau', 'Fristen Vorschau', 'Vorschau der Fristen'], frei: ['was kommt', 'Vorschau'], satz: 'Was in der nächsten Stunde, heute und in den nächsten 7, 30 und 90 Tagen fällig wird.' },
-  { name: 'Mehrkosten', der: 'Die', viele: true, alt: [], frei: ['Kosten', 'was kostet es'], eng: true, satz: 'Was die Empfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel. Die Kosten eines Projekts stehen bei den Projekten.' },
+  { name: 'Mehrkosten', zeig: true, der: 'Die', viele: true, alt: [], frei: ['Kosten', 'was kostet es'], eng: true, satz: 'Was die Empfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel. Die Kosten eines Projekts stehen bei den Projekten.' },
   { name: 'Erfahrung', kurz: ['Erfahrung'], der: 'Die', alt: ['Erfahrungswerte', 'Erfahrungs Werte'], frei: ['Gelernt', 'gelernte', 'Gelerntes'], satz: 'Was aus früheren Zusagen, Absagen und Entscheidungen in die Vorschläge einfließt.' },
   { name: 'Autopilot', der: 'Der', alt: ['Autopilot-Freigaben', 'Autopiloten', 'Freigaben des Autopiloten', 'Freigaben vom Autopiloten', 'Autopilot Freigabe'], frei: [], satz: 'Was der Zwilling selbst vorbereitet hat und auf dein Ja wartet.' },
 ].map((m, nr) => Object.freeze({ ...m, nr })))
 
 const ORT = '(?: (?:im|in den) (?:digitalen )?zwilling| (?:in|auf) der stadt)', MARKE = '(?:motor|ansicht|bereich|blick)'
 const OEFFNE = '(?:(?:bitte )?(?:offne|offnen|offnet|geh(?:e)?(?: mal)? (?:zu|zur|zum|auf|in)|spring(?:e)?(?: mal)? (?:zu|zur|zum|auf|in)|wechsel(?:e|n)?(?: mal)? (?:zu|zur|zum|auf|in)|bring(?:e)? mich (?:zu|zur|zum))(?: mir| mal| bitte)*)'
-const ZEIGE = '(?:(?:bitte )?(?:zeig(?:e|t)?(?: (?:mir|uns|mal|bitte))*|ich (?:will|mochte|moechte)(?: (?:mal|gern|gerne))?))'
-const WAS = '(?:(?:was|wofur|wozu) (?:heisst|bedeutet|bedeuten|heissen|ist|sind|zeigt|zeigen|macht|machen)(?: denn| eigentlich| bitte)*|erklar(?:e|t)?(?: (?:mir|uns|mal|bitte))*|was meinst du mit|was versteht man unter)'
-const HEISST = '(?:was (?:heisst|bedeutet|bedeuten|heissen)(?: denn| eigentlich| bitte)*|was meinst du mit|was versteht man unter)'
+const ZEIGE = '(?:wo (?:finde|sehe) ich(?: denn| hier| bitte)*|wo (?:ist|sind|steht|stehen)(?: denn| hier| bitte)*|(?:bitte )?(?:zeig(?:e|t)?(?: (?:mir|uns|mal|bitte))*|ich (?:will|mochte|moechte)(?: (?:mal|gern|gerne))?))'
+const WAS = '(?:(?:was|wofur|wozu) (?:heisst|bedeutet|bedeuten|heissen|ist|sind|zeigt|zeigen|macht|machen)(?: denn| eigentlich| bitte)*|was (?:sagt|sagen|meint|meinen)(?: denn| mir| uns| eigentlich| dazu)*|erklar(?:e|t)?(?: (?:mir|uns|mal|bitte))*|was meinst du mit|was versteht man unter)'
+const HEISST = '(?:was (?:heisst|bedeutet|bedeuten|heissen|sagt|sagen)(?: denn| eigentlich| bitte)*|was meinst du mit|was versteht man unter)'
 const ART = '(?: (?:der|die|das|den|dem|unser|unsere|mein|meine))?', ENDE = '(?: (?:bitte|ansehen|sehen|offnen|anzeigen|auf|an))*'
 const eines = (l) => `(?:${[...l].map(flach).sort((a, b) => b.length - a.length).join('|')})`
 const RX = MOTOREN.map((m) => {
   const knappe = m.kurz || [], klar = eines([m.name, ...m.alt].filter((x) => !knappe.includes(x))), alle = eines([m.name, ...m.alt, ...m.frei, ...knappe]), knapp = knappe.length ? `|${OEFFNE}${ART} ${eines(knappe)}|${ZEIGE}${knappe[0] === 'Woche' ? '' : ART} ${eines(knappe)}` : '', wort = `${ART}(?: ${MARKE})?${ART} `
   //  Mehrkosten, Auswirkungen (eng) : aussi des mots du métier. « Was sind die Mehrkosten? » demande un montant ; « Was heißt Mehrkosten? » le mot.
-  const satz = m.eng ? HEISST : WAS
+  const satz = m.eng ? HEISST : WAS, sagt = knappe.filter((x) => x !== 'Woche')   // « Was sagt die Absicherung? » : der kurze Name allein ; « Was sagt die Woche? » bleibt der Plan
   return {
-    auf: new RegExp(`^(?:${OEFFNE}${wort}${klar}|${ZEIGE}${wort}${m.eng ? `${klar}${ORT}` : klar}|(?:${OEFFNE}|${ZEIGE})${ART} ${MARKE}${ART} ${alle}|(?:${OEFFNE}|${ZEIGE})${ART} ${alle}${ORT}${knapp})${ORT}?${ENDE}$`),
-    was: new RegExp(`^(?:${satz}${wort}${klar}|${WAS}${ART} ${MARKE}${ART} ${alle}|${WAS}${ART} ${alle}${ORT})${ORT}?(?: gemeint| gut)?$`),
+    auf: new RegExp(`^(?:${OEFFNE}${wort}${klar}|${ZEIGE}${wort}${m.eng && !m.zeig ? `${klar}${ORT}` : klar}|(?:${OEFFNE}|${ZEIGE})${ART} ${MARKE}${ART} ${alle}|(?:${OEFFNE}|${ZEIGE})${ART} ${alle}${ORT}${knapp})${ORT}?${ENDE}$`),
+    was: new RegExp(`^(?:${satz}${wort}${klar}|${sagt.length ? `${HEISST}${ART} ${eines(sagt)}|` : ''}${WAS}${ART} ${MARKE}${ART} ${alle}|${WAS}${ART} ${alle}${ORT})${ORT}?(?: gemeint| gut)?$`),
     name: m.eng ? null : new RegExp(`^(?:${ART.replace('(?: ', '(?:').replace(/\)\?$/, ') )?')}${flach(knappe.includes(m.name) ? m.alt[0] : m.name)}${ORT}?$`),
   }
 })

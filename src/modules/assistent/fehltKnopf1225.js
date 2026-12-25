@@ -5,7 +5,7 @@
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
 import { euroGesagt } from "../../lib/format.js";
-import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
 const txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase();
@@ -23,6 +23,7 @@ const ART = [
   ["zeitraum", /\bvon wann bis wann\b|\bwelcher zeitraum\b|\bbraucht\b[^.]*\bden zeitraum\b|\bbraucht\b[^.]*\bdie tage\b/iu],
   ["betrag", /\bwie viel brauchst du\b|\bwelcher betrag\b/iu], ["monat", /\bwelcher monat\b|\bbraucht\b[^.]*\bden (?:ersten )?monat\b/iu],
   ["person", /\bfür wen\b|\bwer fehlt\b|\bwen soll\b|\bbraucht\b[^.]*\b(?:die|eine|genau eine) person(?:en)?\b|\bes fehlt ein name\b/iu],
+  ["woche", /\bwelche woche\b/iu],
   ["ort", /\b(?:auf|für) welche baustelle\b|\bbraucht\b[^.]*\bbaustelle\b/iu],
   ["grund", /\bwarum möchtest du tauschen\b|\bwas stimmt nicht\b/iu], ["liste", /\bwelche[rns]?\b[^?]*\?|\bbraucht\b/iu],
 ];
@@ -51,12 +52,13 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
   if (art === "tagVorbei") return [["Heute", heute], ["Gestern", berlinTagPlus(heute, -1)], ...[2, 3, 4].map((n) => { const t = berlinTagPlus(heute, -n); return [`${WOCHENTAG[wt(t)]}, ${anzeigeTag(t).replace(/\.\d{4}$/u, ".")}`, t]; })].map(([t, iso]) => [t, [ein(`am ${datum(iso)}`), satz.replace(/\bstunden\b/iu, (x) => `${x} vom ${datum(iso)}`)]]);
   if (art === "zeitraum") return wochenVon(satz, heute).map(([t, w]) => [t, [ein(w), satz.replace(new RegExp(`\\s+(?:im\\s+|in\\s+)?(?:${MONATE.join("|")})(?![\\p{L}])`, "iu"), "") + ` ${w}`]]);
   if (art === "betrag") return [100, 200, 300, 500].map((n) => [`${euroGesagt(n, true)}`, [ein(`von ${euroGesagt(n)}`), ein(`${euroGesagt(n)}`)]]);
+  if (art === "woche") return [0, -7, 7].map((n) => `KW ${isoWeek(new Date(`${berlinTagPlus(heute, n)}T12:00:00Z`))}`).map((x, i) => [`${["Diese Woche", "Letzte Woche", "Nächste Woche"][i]}, ${x}`, [ein(x), ein(`in ${x}`), ein(`für ${x}`)]]);
   if (art === "monat") { const l = [0, -1, 1].map((n) => { const d = new Date(Date.UTC(+heute.slice(0, 4), +heute.slice(5, 7) - 1 + n, 1)); return `${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }); return l.map((x) => [x, [ein(`für ${x}`), ein(`im ${x}`), ein(`ab ${x}`)]]); }
   if (art === "uhrzeit") {
     const s = zeilenVon(b).filter(([k]) => k === "Schicht").map(([, w]) => txt(w))[0] || "", d = /\b\d{2}\.\d{2}\.\d{4}\b/u.exec(s), u = /(\d{2}):(\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?/u.exec(s); if (!d || !u) return [];
     const Z = { acht: 8, neun: 9, zehn: 10, sechs: 6, sieben: 7, elf: 11, zwölf: 12 }, h = /(\d{1,2}|sechs|sieben|acht|neun|zehn|elf|zwölf)\s*(?:std|stunden?|h)(?![\p{L}])/iu.exec(satz), n = h ? Z[klein(h[1])] || +h[1] : 0;
-    const plus = (min) => { const g = (+u[1] * 60 + +u[2] + min) % 1440; return `${String(Math.floor(g / 60)).padStart(2, "0")}:${String(g % 60).padStart(2, "0")}`; }, von = `${u[1]}:${u[2]}`;
-    return [...new Set([...(n ? [plus(n * 60), plus(n * 60 + 30)] : []), ...(u[3] ? [u[3]] : n ? [] : [plus(480), plus(510), plus(600)])])].map((bis) => [`${von} bis ${bis}${bis === u[3] ? " (wie im Plan)" : ""}`, [`Melde meine Ist-Zeiten für ${d[0]}: ${von} bis ${bis}`]]);
+    const plus = (min) => { const g = (+u[1] * 60 + +u[2] + min) % 1440; return `${String(Math.floor(g / 60)).padStart(2, "0")}:${String(g % 60).padStart(2, "0")}`; }, von = `${u[1]}:${u[2]}`, spaeter = (min) => { const [h1, m1] = u[3].split(":").map(Number), g = (h1 * 60 + m1 + min) % 1440; return `${String(Math.floor(g / 60)).padStart(2, "0")}:${String(g % 60).padStart(2, "0")}`; };   // wie im Plan, eine halbe und eine ganze Stunde länger : ist die Planzeit schon gemeldet, bleibt eine Wahl
+    return [...new Set([...(n ? [plus(n * 60), plus(n * 60 + 30)] : []), ...(u[3] ? [u[3], ...(n ? [] : [spaeter(30), spaeter(60)])] : n ? [] : [plus(480), plus(510), plus(600)])])].map((bis) => [`${von} bis ${bis}${bis === u[3] ? " (wie im Plan)" : ""}`, [`Melde meine Ist-Zeiten für ${d[0]}: ${von} bis ${bis}`]]);
   }
   if (art === "person" || art === "mitWem") { const alle = namen(W.personen).length ? namen(W.personen) : kollegen(welt), da = [...new Set([...liste.filter((x) => !alle.length || alle.includes(x)), ...alle])]; return da.map((x) => [x, art === "mitWem" ? [ein(`mit ${x}`)] : [ein(x), ein(`für ${x}`), ein(`von ${x}`), `${x}: ${satz}`, `${x} fehlt heute`].slice(0, /fehlt|nicht da/iu.test(satz) ? 5 : 3)]); }
   if (art === "grund") return (/\bstunden\b/iu.test(satz) ? ["Zu wenig Stunden", "Das Ende stimmt nicht", "Die Pause stimmt nicht"] : ["Arzttermin", "Familie", "Termin beim Amt"]).map((x) => [x, [`${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${x}`]]);
@@ -79,6 +81,30 @@ export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = ne
     for (const i of [...saetze.keys()].sort((x, y) => (y === form) - (x === form))) { n += 1; let r; try { r = weiter(befehl, await lies(saetze[i]), art); } catch { r = 0; } if (r > gut) { gut = r; form = i; (r === 2 ? sicher : halb).push({ text, frage: saetze[i] }); } if (gut === 2) break; }
   }
   return (sicher.length ? sicher : halb.filter((x, i, a) => a.findIndex((y) => y.text === x.text) === i)).slice(0, MAX);
+}
+/** Sieht das wie ein Wert aus (« KW 52 », « Musterstadt », « am Freitag », « 300 Euro »), nicht wie eine Frage oder ein neuer Auftrag? */
+export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne)(?![\p{L}])/iu.test(s); };
+const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
+/** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
+export async function wertAufKarte(befehl, satz, wert, { lies, welt = null } = {}) {
+  if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
+  if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert)) return null;
+  const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
+  const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
+  const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "] : [...new Set([...FORM[art], ...FORM.liste])]; let halb = null;
+  for (const v of vor) { const s = (v === ": " ? `${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${voll}` : hinein(satz, `${v}${voll}`)); let r; try { const neu = await lies(s); r = weiter(befehl, neu, art); if (!r && neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && wissen(neu) > wissen(befehl)) r = 1; } catch { r = 0; } if (r === 2) return s; if (r === 1 && !halb) halb = s; }
+  return halb;
+}
+const TAGWERT = "(?:heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)", REIN = new RegExp(`^(?:(?:in |für |die )*(?:kw|kalenderwoche) ?\\d{1,2}|(?:am |ab |bis |für |erst )*${TAGWERT}|(?:um |ab )?\\d{1,2}(?::\\d{2}| uhr(?: \\d{2})?)|\\d+(?:[.,]\\d+)? ?(?:€|euro|stück))$`, "iu");
+/** Die Karte ist fertig und wartet auf das Ja ; die Person sagt noch « KW 52 » oder « am Dienstag » : das meint diese Karte, nie eine ältere Frage. Steht es schon darauf, kommt dieselbe Karte wieder. */
+async function wertAufFertige(befehl, satz, wert, { lies, welt }) {
+  const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), orte = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => klein(x && x.name !== undefined ? x.name : x)), ort = k.length > 3 && orte.filter((n) => n === k || n.startsWith(`${k} `)).length === 1; if (befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !(REIN.test(w) || ort)) return null;
+  const bild = (b) => klein(JSON.stringify(zeilenVon(b))), gut = (b) => !!b && !b.antwort && !b.blockiert && txt(b.titel) === txt(befehl.titel), nr = /kw|kalenderwoche/iu.test(w) ? Number(/\d{1,2}/.exec(w)[0]) : 0, lesen = async (s) => { try { return await lies(s); } catch { return null; } }; if (!nr && bild(befehl).includes(k)) return satz;
+  for (const v of /^(?:am|ab|in|für|bis|um|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(w) ? [""] : nr || ort ? ["in ", "für ", ""] : ["", "am "]) {
+    const s = hinein(satz, `${v}${w}`), neu = await lesen(s); if (!gut(neu)) continue; if (bild(neu) !== bild(befehl)) return s;
+    if (nr) { const andere = await lesen(hinein(satz, `${v}KW ${nr > 1 ? nr - 1 : nr + 1}`)); if (gut(andere) && bild(andere) !== bild(befehl)) return s; }   // die Karte liest die Woche und zeigt sie schon
+  }
+  return null;
 }
 /** Dieselbe Quelle für alle Proben nur einmal lesen. */
 export function einmalLesen(quellen) { const m = new Map(); return Object.fromEntries(Object.entries(quellen || {}).map(([k, f]) => [k, typeof f !== "function" ? f : (...a) => { const s = `${k}:${JSON.stringify(a)}`; if (!m.has(s)) m.set(s, f(...a)); return m.get(s); }])); }

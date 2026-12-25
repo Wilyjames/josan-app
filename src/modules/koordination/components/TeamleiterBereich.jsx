@@ -965,7 +965,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     return nurUeberfaellige(s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l, fUeber);
   }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche, fUeber]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
-  const [filterAuf, setFilterAuf] = useState(true); /* téléphone : ouverts comme avant (ordre du Chef, 25.12.), le bouton les plie */ const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
+  const [filterAuf, setFilterAuf] = useState(true); /* téléphone : filtres ouverts, comme le 17.12. (Chef, 25.12.) ; le bouton les plie */ const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
   const filterLeeren = () => {
     setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
     setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche(""); setFUeber(false);

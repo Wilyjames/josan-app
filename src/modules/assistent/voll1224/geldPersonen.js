@@ -48,7 +48,7 @@ async function aufnahmeLesen(o) {
   if (maVon(o.welt).some((m) => klein(m && m.name) === klein(name))) return { halt: `${name} steht schon bei den Personen. Es wird nichts angelegt.`, zeilen };
   const frueher = Object.values(sdVon(o.welt).austritte || {}).some((a) => a && klein(a.name) === klein(name)); const fehlt = [["tel", "Telefon"], ["email", "E-Mail"], ["geburtstag", "Geburtstag"], ["eintritt", "Eintritt"], ["start", "Startpunkt"]].filter(([k]) => !neu[k]).map(([, w]) => w);
   return { zeilen, offen: [...(frueher ? ["Eine Person mit diesem Namen war schon einmal hier. Wily legt trotzdem eine neue an."] : []), ...(fehlt.length ? [`Noch nicht genannt: ${kurz(fehlt)}. Das trägst du später in der Zeile ein.`] : []), "Wily verschickt keine Einladung, trägt keinen Stundensatz ein und plant die Person nicht ein."],
-    schritt: { porte: PERSON_TUER.AUFNAHME, args: { id: uid(), felder: neu, ...wer(o) }, text: `${name} bei den Personen anlegen` } };
+    schritt: { porte: PERSON_TUER.AUFNAHME, args: { id: uid(), neueId: true, felder: neu, ...wer(o) }, text: `${name} bei den Personen anlegen` } };
 }
 
 export const PERSONEN_GESTEN = Object.freeze([{ id: "aufnahme", titel: "Neue Person aufnehmen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: RE, lesen: aufnahmeLesen }]);
@@ -70,9 +70,9 @@ export const personenTueren = () => ({
     const marke = JSON.stringify(id); if (wochen.some((w) => JSON.stringify(w).includes(marke) || (w.blocks || []).some((b) => (b.pers || []).some((p) => (p.perDay || []).some((c) => c && klein(c.gemeldet) === klein(ergebnis.fiche.name)))))) return nein("benutzt", "Diese Person steht inzwischen im Plan. Bitte in den Stammdaten entfernen.");
     const akten = await stand("state:verwaltung", {}); if (!akten) return nein("nicht_gelesen", "Die Unterlagen sind nicht gelesen. Es wird nichts geändert."); if (JSON.stringify(akten).includes(marke)) return nein("benutzt", "Zu dieser Person gibt es inzwischen Unterlagen. Bitte in den Stammdaten entfernen.");
     const r = await sSeriell("app:stammdaten", async () => {
-      await gelesenOderHalt(); const frisch = normSd(await stammdatenLesen()); if (!stammGruppeDarf("mitarbeiter", profil, frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
+      const roh = await gelesenOderHalt(); const frisch = normSd(await stammdatenLesen()); if (!stammGruppeDarf("mitarbeiter", profil, frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
       const da = frisch.mitarbeiter.find((m) => m && m.id === id); if (!da) return nein("weg", "Diese Person ist nicht mehr da.");
-      const gleich = Object.keys({ ...da, ...ergebnis.fiche }).every((k) => JSON.stringify(da[k] ?? "") === JSON.stringify(ergebnis.fiche[k] ?? ""));
+      const zeile = (roh.mitarbeiter || []).find((m) => m && m.id === id) || da, leer = (v) => (v == null || v === false || (typeof v === "object" && !Object.keys(v).length) ? "" : v), gleich = Object.keys(zeile).every((k) => JSON.stringify(leer(zeile[k])) === JSON.stringify(leer(ergebnis.fiche[k])));   // S5 25.12 : die gespeicherte Zeile, nicht die beim Lesen ergänzte (normSd) ; ergänzt ist nicht geändert
       if (!gleich || (frisch.loehne && frisch.loehne[id] && Object.keys(frisch.loehne[id]).length)) return nein("geaendert", "Die Angaben zu dieser Person wurden inzwischen geändert. Es wird nichts gelöscht.");
       const ok = await stammdatenSchreiben({ ...frisch, mitarbeiter: frisch.mitarbeiter.filter((m) => m !== da) }, { schreiben: sSet, drole: profil }); return ok === false ? nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt.") : { ok: true };
     });

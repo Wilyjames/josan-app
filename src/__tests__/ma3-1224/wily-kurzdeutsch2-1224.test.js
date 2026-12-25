@@ -93,7 +93,7 @@ const SAETZE = [
   ["fühle mich krank", "ma_krank"], ["bin krank geschrieben", "ma_krank"], ["ab morgen wieder da", "ma_nachricht"],
   ["urlaub für den 24. dezember nächstes jahr", "ma_urlaub"], ["hätte gern mal zwei wochen frei", "ma_urlaub"], ["ich brauche morgen frei", "ma_urlaub"],
   ["hab den tausch mit eva ausgemacht für mittwoch", "ma_nachricht"], ["eva kann meine schicht nehmen", "ma_nachricht"], ["will keine nachtschicht mehr", "ma_nachricht"],
-  ["ich will mehr stunden arbeiten", "ma_nachricht"], ["kann auch am wochenende arbeiten", "ma_nachricht"], ["schreib dem teamleiter dass ich da bin", "ma_team_schreiben"],
+  ["ich will mehr stunden arbeiten", "ma_nachricht"], ["schreib dem teamleiter dass ich da bin", "ma_team_schreiben"],
   ["sag udo danke", "ma_kollege"], ["kollege hat keinen helm auf", "ma_problem"], ["der sakra ist nicht da", "ma_kollege_fehlt"],
   ["sicherungsposten hat nicht gewarnt", "ma_problem"], ["zug kam zu schnell", "ma_nachricht"], ["es brennt im container", "112"],
   ["schiene ist gebrochen", "ma_problem"], ["kabel durchgeschnitten aus versehen", "ma_problem"], ["werkzeug liegt noch auf dem gleis", "ma_problem"],

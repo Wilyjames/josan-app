@@ -180,5 +180,3 @@
 .shell .content .zvh .zvh-fn-b ~ .zvh-warum-zeile:not(#_) { margin-inline-start: 0; }
 /* QM-Übersicht : les trois cartes ont le même filet tout autour ; le numéro et le titre disent la phase. */
 .shell .content .qmu .qmu-phase:not(#_) { border-top: 1px solid var(--linie); }
-/* Wilys Seite : seine eigenen Reiter sagen das Dringende und führen in den Zwilling ; darunter steht es nicht noch einmal (ordre du Chef, 25.12.2026, 06:58 : dire une fois) */
-[data-wpl-auf]:not(#_) :is(.jd-band-ende, [data-geste="im-planspiel-zeigen"]) { display: none; }
