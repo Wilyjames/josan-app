@@ -1,7 +1,7 @@
 // V7 : das Dossier wandert zwischen den Diensten und kommt mit seiner Antwort zurück (relais.js, u-relais-tueren.js).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { dossierSetzen } from "../beweis-lauf.js";
-import { relaisFeld, relaisStand, relaisSatz, relaisVon, sachenVon, schonMit, loestWirklich, dossierMitRelais, relaisLesen, RELAIS_REF } from "../relais.js";
+import { relaisFeld, relaisStand, relaisSatz, relaisVon, sachenVon, schonMit, loestWirklich, LOEST, LOEST_KNOPF, dossierMitRelais, relaisLesen, RELAIS_REF } from "../relais.js";
 import { relaisTueren } from "../u-relais-tueren.js";
 import { meldungLesen, meldungVergessen } from "../meldung.js";
 import { alleLoesungen, knoepfeFuer } from "../register.js";
@@ -35,6 +35,10 @@ describe("V7 · der Faden", () => {
     expect(dossierMitRelais({ dinge: [{ id: "anfrage:a1" }] }, l).liegtBei).toEqual({ dienst: "kraftstoff", seit: "2026-12-25T09:20:00Z" }); expect(dossierMitRelais({ dinge: [{ id: "anfrage:a1" }] }, je).liegtBei).toBe(null);
   });
   it("jede Tür der Liste gibt es, bitten löst nicht", () => { const p = new Set([...Object.keys(ALLE_TUEREN)]); for (const n of ["rsBelegFreigeben", "vwAntragGenehmigen", "ukMietende", "wfBettBuchen", "ersatzEinsetzen", "nwNachtrag"]) { expect(loestWirklich(n), n).toBe(true); expect(p.has(n), n).toBe(true); } for (const n of ["belegErinnern", "aufgabeGeben", "vorgangErledigt", "mnFrist", "rsBelegFrage", "lohnNaechsterSchritt"]) expect(loestWirklich(n), n).toBe(false); });
+  it("keine Tür und kein Knopf der Liste ist verschrieben ; bei mehreren Schritten entscheidet der Knopf", () => {
+    expect([...LOEST].filter((n) => !(n in ALLE_TUEREN))).toEqual([]); const ids = new Set(alleLoesungen().map((l) => l.id)); expect([...LOEST_KNOPF].filter((n) => !ids.has(n))).toEqual([]);
+    expect(loestWirklich("qualitaetTun", "nk-massnahme")).toBe(true); expect(loestWirklich("qualitaetTun", "nk-stellungnahme")).toBe(false); expect(loestWirklich("wfWohntNoch", "aufenthalt-ja")).toBe(true); expect(loestWirklich("btProblemNehmen", "haus-uk-problem-nehmen")).toBe(false);
+  });
 });
 
 describe("V7 · beim Dienst", () => {

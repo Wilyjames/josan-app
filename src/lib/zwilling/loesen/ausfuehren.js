@@ -47,7 +47,7 @@ const mitWorten = (r, dinge, l, eingabe, wer, tuer) => ({ ...r, worte: Object.fr
 const keinWeg = (id, wer) => { const l = alleLoesungen().find((x) => x.id === id); return l && darf(l, wer) ? "Das hat sich inzwischen geändert, dieser Weg geht nicht mehr. Es wurde nichts geändert." : "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."; };
 /** V7 : die Sache ist gelöst, dann geht auch die Aufgabe zu, die nur darum gebeten hat (relais.js). Fällt das aus, bleibt die Lösung stehen. */
 async function mitAufgabe(r, l, ursache, dinge, wer) {
-  if (!r.getan.length || !dossierAn() || !loestWirklich(l.porte)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
+  if (!r.getan.length || !dossierAn() || !loestWirklich(l.porte, l.id)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
   try { const x = await f({ geloest: relaisVon(ursache, dinge.filter((d) => da.has(d.id))), davor: r.zurueck }, wer); return x ? { ...r, zurueck: x.zurueck, hinweis: [r.hinweis, x.hinweis].filter(Boolean).join(" ") } : r; } catch (e) { console.warn("[zwilling-loesen] Relais", e && e.message); return r; }
 }
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
