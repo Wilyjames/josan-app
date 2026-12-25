@@ -38505,8 +38505,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-fuhrpark-abzug-bestaetigen",
-     "ort": "Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden)"
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
    "kontrollen": [
@@ -38534,13 +38534,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung tente fuhrparkAbzugRepository.zuruecknehmen sans motif : refus (le retour d'une retenue Fuhrpark confirmée par le Lohn : la décision « bestaetigt » quitte state:lohnabzug_fuhrpark, la proposition est de nouveau ouverte)",
+   "text": "Lohnbuchhaltung tente fuhrparkAbzugRepository.zuruecknehmen sans motif : refus (la confirmation d'une retenue (Fuhrpark ou Material) est reprise par le Lohn tant que la paie du mois n'est pas libérée : la proposition redevient ouverte)",
    "rezept": {
     "schirm": "lohnauto",
-    "anker": [
-     "lohn-fuhrpark-abzug-bestaetigen"
+    "ankerVorschlag": [
+     "josan-frage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden) »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -38560,7 +38560,7 @@
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
-    "grund": "LAUF 4, essai : retenue confirmée par erreur",
+    "grund": "LAUF 4, essai : falscher Monat",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
     "schreibRechte": null
@@ -38582,8 +38582,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-fuhrpark-abzug-bestaetigen",
-     "ort": "Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden)"
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     },
     {
      "profil": "master",
@@ -38638,7 +38638,7 @@
       "motif": "Dieser Abzug ist nicht bestätigt",
       "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
      },
-     "gelesen": "un seul retour, une seule paire de cloches, une seule ligne fuhrpark_lohnabzug_zurueckgenommen : le second appel (file sérialisée) ne trouve plus la décision"
+     "gelesen": "une seule reprise ; le second appel ne trouve plus de décision bestaetigt et refuse"
     },
     {
      "porte": "fuhrparkAbzugRepository.zuruecknehmen",
@@ -38647,7 +38647,7 @@
      "zeile": "src/modules/lohn/fuhrparkAbzug.js:113",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "rejouée sur la retenue déjà reprise, la porte ne trouve plus de décision bestaetigt et refuse : aucun second avis",
+     "gelesen": "rejouée, aucune décision bestaetigt ne reste : la porte refuse sans écrire",
      "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
     },
     {
@@ -38679,15 +38679,7 @@
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
-     "erwartung": "R0 : la porte est elle-même le retour ; la proposition rouverte se confirme de nouveau par bestaetigen"
-    },
-    {
-     "porte": "fuhrparkAbzugRepository.bestaetigen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "gruen",
-     "zeile": "src/modules/lohn/fuhrparkAbzug.js:undefined",
-     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : fuhrparkAbzugRepository.zuruecknehmen défait l'écriture de fuhrparkAbzugRepository.bestaetigen",
-     "ergebnis": "ok"
+     "erwartung": "ohne R0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -38697,9 +38689,7 @@
     "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|AUDIT",
     "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|NOTIFICATION",
     "kontrolle:fuhrparkAbzugRepository.zuruecknehmen|RÜCKWEG",
-    "kontrolle:fuhrparkAbzugRepository.bestaetigen|RÜCKWEG",
-    "tor:fuhrparkAbzugRepository.zuruecknehmen",
-    "tor:fuhrparkAbzugRepository.bestaetigen"
+    "tor:fuhrparkAbzugRepository.zuruecknehmen"
    ],
    "banc": {
     "spielbar": true
@@ -38707,24 +38697,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung : le retour d'une retenue Fuhrpark confirmée par le Lohn : la décision « bestaetigt » quitte state:lohnabzug_fuhrpark, la proposition est de nouveau ouverte (fuhrparkAbzugRepository.zuruecknehmen), passage du geste",
+   "text": "Lohnbuchhaltung : la confirmation d'une retenue (Fuhrpark ou Material) est reprise par le Lohn tant que la paie du mois n'est pas libérée : la proposition redevient ouverte (fuhrparkAbzugRepository.zuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "anker": [
-     "lohn-fuhrpark-abzug-bestaetigen"
+    "ankerVorschlag": [
+     "josan-frage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden) »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
     "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "fuhrparkAbzugRepository.bestaetigen"
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
@@ -38740,7 +38725,7 @@
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
-    "grund": "LAUF 4, essai : retenue confirmée par erreur",
+    "grund": "LAUF 4, essai : falscher Monat",
     "bearbeiter": "Qualitätsmanagement",
     "rolle": "qm",
     "schreibRechte": null,
@@ -38763,8 +38748,8 @@
     {
      "profil": "qm",
      "schirm": "lohnauto",
-     "anker": "lohn-fuhrpark-abzug-bestaetigen",
-     "ort": "Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden)"
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
    "kontrollen": [
@@ -38797,10 +38782,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fuhrparkAbzugRepository.zuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "anker": [
-     "lohn-fuhrpark-abzug-bestaetigen"
+    "ankerVorschlag": [
+     "josan-frage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden) »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
@@ -38828,7 +38813,7 @@
    "torOrt": "src/modules/lohn/fuhrparkAbzug.js:109",
    "eingabe": {
     "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
-    "grund": "LAUF 4, essai : second onglet, même reprise",
+    "grund": "LAUF 4, essai : second onglet",
     "bearbeiter": "Geschäftsführung",
     "rolle": "chefin",
     "schreibRechte": null,
@@ -38849,7 +38834,7 @@
      },
      {
       "was": "état final",
-      "wert": "la proposition est ouverte une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la décision"
+      "wert": "la proposition est ouverte une seule fois, la seconde reprise est refusée"
      }
     ]
    },
@@ -38857,14 +38842,14 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-fuhrpark-abzug-bestaetigen",
-     "ort": "Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden)"
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     },
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "lohn-fuhrpark-abzug-bestaetigen",
-     "ort": "Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden)"
+     "anker": "josan-frage",
+     "ort": "Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht)"
     }
    ],
    "kontrollen": [
@@ -38886,7 +38871,7 @@
       "motif": "Kollision: state:lohnabzug_fuhrpark",
       "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:116"
      },
-     "endzustand": "la proposition est ouverte une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la décision"
+     "endzustand": "la proposition est ouverte une seule fois, la seconde reprise est refusée"
     }
    ],
    "deckt": [
@@ -38902,10 +38887,10 @@
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit fuhrparkAbzugRepository.zuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "anker": [
-     "lohn-fuhrpark-abzug-bestaetigen"
+    "ankerVorschlag": [
+     "josan-frage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Lohn-Monat › Abzüge › « Rückgängig » d'un ordre du Zwilling (lo.DL.lohn.fuhrparkAbzugEntscheiden) »"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.zuruecknehmen : ansicht « lohnauto », chemin « Wily › « Nimm den Abzug zurück » › Ja (Grund Pflicht) » ; ancre non trouvée dans le code : « josan-frage » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
@@ -48902,9 +48887,77 @@
    }
   },
   {
-   "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
+   "id": "2026-11-30|lohn|rueckweg|fuhrparkAbzugRepository.bestaetigen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T22:10",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkAbzugRepository.bestaetigen (src/modules/lohn/fuhrparkAbzug.js:82)",
+   "tor": "fuhrparkAbzugRepository.ablehnen",
+   "torOrt": "src/modules/lohn/fuhrparkAbzug.js:82",
+   "eingabe": {
+    "id": "<id de la proposition (fpa-…) posée par fuhrparkAbzugTuer.abzugVorschlagen sur l'Ereignis «vt2609-erg-lauf4-bg1»>",
+    "grund": "LAUF 4, essai : retenue confirmée par erreur",
+    "bearbeiter": "Lohnbuchhaltung",
+    "rolle": "lohn",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-fuhrpark-abzug-bestaetigen",
+     "ort": "Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? »)",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fuhrparkAbzugRepository.bestaetigen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/fuhrparkAbzug.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "fuhrparkAbzugRepository.ablehnen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fuhrparkAbzugRepository.bestaetigen|RÜCKWEG",
+    "tor:fuhrparkAbzugRepository.bestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Lohnbuchhaltung défait fuhrparkAbzugRepository.bestaetigen par fuhrparkAbzugRepository.ablehnen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "lohnauto",
+    "anker": [
+     "lohn-fuhrpark-abzug-bestaetigen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+   },
+   "nach": [
+    "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-30|material|rueckweg|materialRepository.transferBuchen#kontrolle",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T22:11",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -49048,7 +49101,7 @@
   {
    "id": "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T22:11",
+   "uhr": "2026-11-30T22:12",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

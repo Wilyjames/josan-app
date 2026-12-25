@@ -9,7 +9,7 @@
 //  Le même fichier sert les deux branches : la base retenue est celle dont le point de départ commun est le plus proche de HEAD.
 //  Réf absente ou illisible → null → le banc dit « NON PROUVÉ » (jamais un vert).
 // ============================================================
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process"; import { readFileSync } from "node:fs";
 import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
 
 export const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
@@ -52,6 +52,8 @@ export const Z5_KOPFZAHL = Object.freeze([
   Object.freeze([' andere={kopf.andere} andereRot={kopf.andereRot}', '']),
 ]);
 // S5 (24.12, sans clé) : la cloche « … kann einspringen » ouvre sa carte dans Anforderungen ; prouvé par anforderungen/__tests__/glocke-einspringen-karte-1224. LISTE FERMÉE.
+/** 25.12.2026 (Hotfix 237e2d23627) : Foto und Dokument in einer Gruppe. Zwanzig ganze Zeilen, dreizehn davon neu. LISTE FERMÉE, à l'octet. */
+export const ANHANG_1225 = Object.freeze(JSON.parse(readFileSync(new URL("./_anhang1225.json", import.meta.url), "utf8")).map((p) => Object.freeze(p)));
 export const S5_ANTWORT = Object.freeze([
   ['aria-label={tt("Wily öffnen")} title={tt("Wily öffnen")}', 'aria-label={tt("Josan öffnen")} title={tt("Josan öffnen")}'],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
   Object.freeze(['dtZielAnfrage, dtAusstehendNehmen', 'dtAusstehendNehmen']),
@@ -116,7 +118,7 @@ export const HOTE = Object.freeze({
   }),
   KommTeam: Object.freeze({
     datei: "src/modules/dispoteam/komm/KommTeam.jsx",
-    liste: Object.freeze([
+    liste: Object.freeze([ ...ANHANG_1225,
       [`${LIB} import { useLeseFehler } from "../../../lib/leseFehlerHook.js";${FIX}`, ""],
       [` const [kontenGefallen, setKontenGefallen] = useState(false); const profileGefallen = useLeseFehler(auditQuellen(["state:dispoprofiles"]));${FIX}`, ""],
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
