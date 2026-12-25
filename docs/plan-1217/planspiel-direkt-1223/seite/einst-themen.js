@@ -66,7 +66,7 @@ const EINTHEMA = (() => {
   }
   function detail(r, i, w, heute) {
     const T = EINST.teile(r, i), p = r[0] in EINST.P.w;
-    return `<div class="etd"><p>${esc(Z.sz[r[4]] || '')}</p>${T.steller}${p ? `${w && heute && w !== heute ? `<p class="etw">Vorher: ${heute}<br><b>Jetzt: ${w}</b></p>` : ''}${EINAPP.geht() ? EINAPP.knopf('alle') : ''}<div class="paar eng">${kn('eWeg:' + i, 'Rückgängig', 'undo', 'neben')}</div>` : ''}<details class="etm" data-dt="et${i}"><summary>Genauer${ico('next')}</summary>${T.rest}</details></div>`;
+    return `<div class="etd"><p>${esc(Z.sz[r[4]] || '')}</p>${T.steller}${p ? `${w && heute && w !== heute ? `<p class="etw">Vorher: ${heute}<br><b>Jetzt: ${w}</b></p>` : ''}${EINAPP.geht() ? EINAPP.knopf('alle') : ''}<div class="paar eng">${kn('eWeg:' + i, 'Rückgängig', 'undo', 'neben')}</div>` : r[19] && r[15] && EINST.darf() && !EINST.zuTief(r) ? `<div class="paar eng">${kn('eNorm:' + i, `Zurück zum Standard: ${esc(r[19][1])}`, 'undo', 'neben')}</div>` : ''}<details class="etm" data-dt="et${i}"><summary>Genauer${ico('next')}</summary>${T.rest}</details></div>`;
   }
   const zeileB = (w, i) => { const auf = BETR.st.offen === 'b' + i, u = [w[5] === 5 ? 'nur im Lohnbereich' : w[5] === 0 ? 'Standard' : w[4] && w[4] !== w[3] ? `Standard: ${esc(w[4])}` : w[5] === 2 ? 'dafür gibt es keinen Standard' : '', betrifft(w[0])].filter(Boolean).join(' · '); return kopfZ('bAuf:' + i, auf, esc(w[2]), esc(w[3]), u) + (auf ? BETR.detail(w, i) : '') + '</div>'; };
   const zeileK = (k, i) => { const auf = st.offen === 'k' + i; return kopfZ('eAuf:k' + i, auf, esc(k[1]), esc(EINST.KL[k[4] >= 4 ? 'allein' : k[4] === 3 ? 'ja' : k[4] === 2 ? 'vorschlag' : 'signal'][0]), `bekommt: ${esc(k[7].map(p => Z.prof[p]).join(', ') || 'niemand')}`) + (auf ? EINST.kdetail(k) : '') + '</div>'; };
@@ -74,7 +74,8 @@ const EINTHEMA = (() => {
   const zeile = q => (q.a === 'r' ? zeileR(q.x) : q.a === 'b' ? zeileB(q.x, q.i) : zeileK(q.x, q.i));
 
   /* ---------- Die drei Ansichten: Themen, ein Thema, Suche ---------- */
-  const E = { thema: -1, auf: '', zeig: '' }, VORN = 6;
+  /* liegt bei EINST.st: Neue Daten kommen in einem neuen Rahmen an und finden dieselbe Stelle wieder */
+  Object.assign(st, { thema: -1, auf: '', zeig: '' }); const E = st, VORN = 6;
   const such = wo => `<label class="etsuch">${ico('search')}<input type="search" data-esuch value="${esc(st.such)}" placeholder="Einstellung suchen" aria-label="${wo}" autocomplete="off"></label>`;
   const ZEIG = { hand: q => q.a === 'r' && Z.zust[q.x[17]] === 'hand', leer: q => (q.a === 'r' && Z.zust[q.x[17]] === 'fehlt') || (q.a === 'b' && q.x[5] === 2), neu: q => q.a === 'r' && q.x[0] in EINST.P.w };
   const liste = (l, max, mehr) => l.slice(0, max).map(zeile).join('') + (l.length > max ? `<button class="etmehr" data-do="${mehr}">${mehr === 'eMehr' ? `Weitere ${n0(Math.min(40, l.length - max))} von ${n0(l.length - max)} zeigen` : `Alle ${n0(l.length)} zeigen`}${ico('next')}</button>` : '');
@@ -101,6 +102,7 @@ const EINTHEMA = (() => {
   TAFEL.unshift([hier, tafel]);
   const weg = () => { const f = document.activeElement; if (f && f.matches && f.matches('[data-esuch]')) f.blur(); };   /* sonst bliebe am Telefon die Tastatur offen */
   ACT.eThema = n => { weg(); E.thema = +n; E.auf = ''; E.zeig = ''; st.such = ''; st.offen = ''; BETR.st.offen = ''; st.mehr = 40; tafelR(true); };
+  ACT.eNorm = n => { const r = R[n]; if (!r || !r[19] || !r[15] || !EINST.darf() || EINST.zuTief(r)) return; EINST.P.w[r[0]] = r[19][0]; EINST.neu(); };
   ACT.eTeil = (n, v, w) => { E.auf = n + '.' + w; st.mehr = 40; tafelR(); };
   ACT.eZeig = (n, v, w) => { weg(); E.zeig = w || ''; E.thema = -1; st.mehr = 40; st.offen = ''; tafelR(); };
   { const alt = ACT.einstAlle; ACT.einstAlle = (...a) => { if (a[1] === undefined || a[1] === '') st.tab = 0; E.thema = -1; E.zeig = ''; E.auf = ''; return alt(...a); }; }

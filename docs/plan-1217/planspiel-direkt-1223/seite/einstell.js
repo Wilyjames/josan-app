@@ -223,6 +223,6 @@ const EINST = (() => {
   /* für die anderen Tafeln */
   const jeHaus = h => R.filter(r => r[18] === h).length + 2 * K.filter(k => k[11] === h).length + (BW() ? BW().jeHaus(h) : 0);
   const stufeGlobal = () => glob(), stufeBereich = b => berSt(b), stufeDom = d => berSt(BER[d] || d), ausfuehrer = d => !(Z.pult.wirkung && Z.pult.wirkung[d] === false) || !!P.ausf[d];
-  return { da: true, nr: r => idx.get(r[0]), teile, kdetail, darf, form: f => { FORM = f; }, Z, st, P, putzen, wertText, tafel, zahlen, bild, bild0, stand, rid, wert, text, jeHaus, stufeGlobal, stufeBereich, stufeDom, ausfuehrer, KL, KLL, zuTief };
+  return { da: true, nr: r => idx.get(r[0]), teile, kdetail, darf, neu, form: f => { FORM = f; }, Z, st, P, putzen, wertText, tafel, zahlen, bild, bild0, stand, rid, wert, text, jeHaus, stufeGlobal, stufeBereich, stufeDom, ausfuehrer, KL, KLL, zuTief };
 })();
 let EINST_T = 0;
