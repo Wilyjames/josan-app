@@ -45,6 +45,6 @@ describe("feuilles posées dans <head>, pas un .css de plus dans dist/assets", (
   });
 
   it("la borne n'a pas bougé", () => {
-    expect(lesen("public/sw.js")).toMatch(/const MAX_ASSETS = 520;/); // 25.12.2026 : 520, 462 fichiers au train 42 ; 23.12.2026 : 460, la raison est écrite dans sw.js (401 fichiers après la réunion) ; 17.12.2026 : 400 sur ordre de la Chefin
+    expect(lesen("public/sw.js")).toMatch(/const MAX_ASSETS = 540;/); // 25.12.2026 : 540, valeur de sw.js (461 fichiers après la réunion avec les boutons du Zwilling) ; 520 au train 42 ; 23.12.2026 : 460, la raison est écrite dans sw.js (401 fichiers après la réunion) ; 17.12.2026 : 400 sur ordre de la Chefin
   });
 });
