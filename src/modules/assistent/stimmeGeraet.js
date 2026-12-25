@@ -38,6 +38,7 @@ import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
 import { OHR_MAX_S, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
+import { hausSatz } from "../../lib/stimme/hausSatz.js";
 import { befehl, hausListe, mitKomma, sichereStuecke, zusammen } from "../../lib/stimme/hausSprache.js";
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
@@ -181,9 +182,33 @@ export async function hausBereit(geraet, namen) {
   const worte = await geraet.vokabeln(); if (!worte) return null;
   hausMerk.liste = hausListe({ personen, orte }, (x) => worte.has(x)); hausMerk.schluessel = schluessel; return hausMerk.liste;
 }
+// ─── Deutsch mit fremdem Klang (Schalter `josan:stimme_akzent_1225`, Chef : « il entend pas bien les questions ») ──────────────────
+//  ① Zuerst ein STRENGES Hören, nur mit den Sätzen des Hauses ; es gilt nur, wenn ein ganzer Satz des Hauses herauskommt (lib/stimme/hausSatz.js).
+//  ② Leiser Ton wird fürs Nachhören angehoben. ③ Eine kurze Pause beendet den Satz nicht mehr. ④ Wer schon spricht, während das Modell zum ersten Mal lädt, verliert den Anfang nicht.
+export const AKZENT_SCHALTER = "josan:stimme_akzent_1225", PAUSE_MS = 900, PAUSE_OFFEN_MS = 2600;
+export const akzentAn = () => { try { return hausAn() && schalterAn(AKZENT_SCHALTER) === true; } catch { return false; } };
+/** Fehlt nach diesen Wörtern noch etwas (« wer arbeitet am … ») ? Dann sucht die Person ihr nächstes Wort. */
+export const offenesEnde = (text) => { const w = String(text || "").toLowerCase().trim().split(/\s+/).filter(Boolean); return w.length < 3 || /^(am|im|in|an|auf|um|von|vom|bis|zum|zur|zu|nach|für|mit|bei|ab|aus|der|die|das|den|dem|des|ein|eine|einen|einem|einer|mein|meine|meinen|und|oder|dass|ob|wer|wo|was|wie|wann|welche|welcher|viele|nächste|diese|letzte|äh|ähm|also|ist|hat)$/.test(w.at(-1)); };
+/** Leiser Ton auf ein Maß, das der Motor gut hört ; lauter Ton bleibt, wie er ist. */
+export function angehoben(ton) { let g = 0; for (const x of ton) { const a = Math.abs(x); if (a > g) g = a; } if (g >= 0.3 || g < 0.001) return ton; const f = Math.min(40, 0.6 / g), aus = new Float32Array(ton.length); for (let i = 0; i < ton.length; i++) aus[i] = ton[i] * f; return aus; }
+/** Ab welchem Stück spricht die Person noch gerade ? Nach der letzten Pause von 0,7 s ; `stuecke.length`, wenn sie schweigt. */
+export function abLetzterPause(stuecke, takt = ZWEIT_TAKT) {
+  const e = stuecke.map((d) => { let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / (d.length || 1)); }), hoch = Math.max(0, ...e); if (hoch < 0.006) return stuecke.length;
+  const leise = Math.max(0.004, hoch * 0.15); let still = 0, alles = 0;
+  for (let i = e.length - 1; i >= 0; i--) { const s = stuecke[i].length / takt; alles += s; if (e[i] < leise) { still += s; if (still >= 0.7) { let a = i; while (a < e.length && e[a] < leise) a++; return a >= e.length ? a : Math.max(0, a - 1); } } else still = 0; if (alles > 20) return i; }
+  return 0;
+}
+async function nurSaetze(geraet, saetze, ton) {
+  const zwei = [], h = geraet.hoerer({ saetze, onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
+  try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); } return zwei;
+}
 /** Noch einmal hören, mit der Liste. → { text, vertraut, gleich } oder null. */
 export async function hausHoeren({ geraet, liste, ton, woerter }) {
   if (!liste || !woerter.length) return null; const zwei = [];
+  if (akzentAn() && typeof liste.stelle === "function") {
+    ton = angehoben(ton); const streng = await nurSaetze(geraet, liste.saetze, ton), r = streng.length ? (liste.satz ||= hausSatz(liste))(streng, woerter) : null;
+    if (r) { const roh = r.worte.join(" "); return { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut: true, gleich: liste.gleich(roh) }; }
+  }
   const h = geraet.hoerer({ saetze: [...liste.saetze, ...sichereStuecke(woerter, liste)], onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
   if (!zwei.length) return null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
@@ -211,7 +236,7 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
   const server = ohrBereit(speicher, w); let nurServer = false, fernDran = server; const pause = pausenHoerer();   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
-  let haus = null; const woerter = [];   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
+  const akzent = akzentAn(); let haus = null, vorab = null; const woerter = [];   // `vorab` : das Nachhören, das schon in der Pause begonnen hat   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
 const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen)).then((l) => { haus = l; }, () => {}) : null);
   if (zweitAn()) Promise.resolve().then(() => zweit.stand()).then((s) => { zweitStand = s || null; if (s && s.kann && s.da) zweit.bereit().catch(() => {}); }, () => {});
   const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
@@ -260,7 +285,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         if (hoertZweit && !(r && r.vertraut)) { if (r) zustand("genauer", { text: erst }); nachhoeren(); return; }
         if (kannZweit && !zweitStand.da && !(r && r.vertraut)) zustand("zweit_fehlt", { mb: zweitStand.fehltMb || zweitStand.mb }); schluss2(erst); };
       const uhrHaus = w.setTimeout(() => weiter(null), HAUS_WARTET_MS + (aufnahmeLaenge / ZWEIT_TAKT) * 500);
-      hausHoeren({ geraet, liste: haus, ton, woerter }).then(weiter, () => weiter(null));
+      (vorab && vorab.n === woerter.length ? vorab.p : hausHoeren({ geraet, liste: haus, ton, woerter })).then(weiter, () => weiter(null));
       return;
     }
     if (liefern) { gesagt = true; if (onText) onText(textAufbereiten(gehoert), true); }
@@ -341,15 +366,20 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         gehoert = vorher ? `${vorher} ${t}` : String(t); const s1 = mehr && typeof mehr.sicher === "number" ? mehr.sicher : null;
         sicher = vorher && sicher != null && s1 != null ? Math.min(sicher, s1) : s1;
         const lang = tonS >= SCHNITT_S; tonS = 0;
-        if (lang && !verworfen) {   // von der Länge geschnitten, nicht von einer Pause : weiter zuhören
+        if ((lang || akzent) && !verworfen) {   // von der Länge geschnitten, nicht von einer Pause : weiter zuhören ; unter josan:stimme_akzent_1225 auch nach einer kurzen Pause
           vorher = gehoert; if (onText) onText(textAufbereiten(gehoert), false);
-          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, WEITER_MS);
+          if (akzent && !lang && haus && woerter.length) {   // schon in der Pause nachhören : spricht die Person weiter, zählt es nicht
+            const ton = new Float32Array(aufnahmeLaenge); let q = 0; for (const a of aufnahme) { ton.set(a, q); q += a.length; }
+            const p = hausHoeren({ geraet, liste: haus, ton, woerter: woerter.slice() }); p.catch(() => {}); vorab = { n: woerter.length, p };
+          }
+          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, lang ? WEITER_MS : offenesEnde(gehoert) ? PAUSE_OFFEN_MS : PAUSE_MS);
           return;
         }
         ende("ende");   // sagt den Satz ; zweifelt Vosk, hört am Rechner der zweite Hörer nach
       },
     });
-    if (frisch) { vorrat.length = 0; aufnahme.length = 0; aufnahmeLaenge = 0; tonS = 0; }
+    if (frisch && akzent && nimmtAuf) { const ab = abLetzterPause(aufnahme); vorrat.splice(0, ab); aufnahme.splice(0, ab); aufnahmeLaenge = aufnahme.reduce((n, d) => n + d.length, 0); tonS = aufnahmeLaenge / ZWEIT_TAKT; }
+    else if (frisch) { vorrat.length = 0; aufnahme.length = 0; aufnahmeLaenge = 0; tonS = 0; }
     if (!nimmtAuf) { if (!(await anschliessen())) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); }
     if (nimmtAuf) {   // die Liste entsteht nur beim ersten Mal (höchstens 5 s) ; der Ton wartet solange im Vorrat
       let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, 5000); })]); w.clearTimeout(uhr); }
