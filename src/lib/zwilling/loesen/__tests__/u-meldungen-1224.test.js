@@ -114,6 +114,10 @@ describe("les messages des Mitarbeiter et le Postfach, sur place", () => {
 });
 
 describe("de la ville à la porte, par le canal", () => {
+  it("eine fremde Meldung hat keinen Knopf « Bestätigen » (JUMEAU-2 25.12)", async () => {
+    const { ALLE_TUEREN } = await import("../tueren.js"); welt(false); await laeute("a", "a2");
+    expect(await ALLE_TUEREN.meldungMeine({ dinge: ["signal:a", "signal:fremd", "zeile:x"], auch: { "signal:a": ["signal:a", "signal:a2"] } }, WER)).toEqual(["signal:a"]); expect(await ALLE_TUEREN.meldungMeine({ dinge: ["signal:a"], auch: { "signal:a": ["signal:fremd"] } }, WER)).toEqual([]);
+  });
   it("la ligne réunie nomme ses copies ; la page dit la chose, l'app confirme toutes ses cloches et garde le retour", async () => {
     const { loesenForm } = await import("../../../../modules/planspielFassung/direkt/bauer/loesen.js"), { empfangNeu } = await import("../../../../modules/planspielFassung/loesen/empfang.js"); welt(false); await laeute("a", "a2", "b");
     const F = loesenForm({ o: [{ z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:a", auch: ["signal:a", "signal:a2"] } }], [{ o: { id: "signal:b", auch: ["signal:b"] } }]]); expect([F.i, F.a]).toEqual([{ 0: "signal:a", 1: "signal:b" }, { "signal:a": ["signal:a", "signal:a2"] }]);

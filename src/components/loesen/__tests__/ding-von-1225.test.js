@@ -47,6 +47,7 @@ describe("die Nummern der Zeile", () => {
     expect(dingVon({ ...e, id: "kette_schritt_wartet:abc#ersatz" })).toBe(null);
     expect(dingVon({ ...e, meins: null, dran: "material", was: "Frist heute: Material bestellen" }).dinge[0]).toMatchObject({ name: "Material bestellen", dran: "Materialwirtschaft" });
   });
+  it("eine überfällige oder blockierte Aufgabe ist genau diese Aufgabe", () => { for (const r of ["aufgabe_ueberfaellig", "aufgabe_blockiert"]) expect(dingVon(zeile(`${r}:pa-td-1`), MEM)).toMatchObject({ ursache: "ablauf", dinge: [{ id: "aufgabe:pa-td-1" }] }); });
   it("eine Regel ohne Lösung im Vertrag sagt es", () => { expect(dingLage(zeile("lv_alarm:lv-ursache:pa-pj-2:pa-los-2"), MEM).grund).toMatch(/keine Lösung/); expect(dingVon({ id: "pa-td-1", art: "aufgabe", regel: "aufgabe", ids: ["pa-td-1"] })).toBe(null); expect(dingVon(null)).toBe(null); });
 });
 

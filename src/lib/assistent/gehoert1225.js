@@ -1,0 +1,111 @@
+// ============================================================
+//  JOSAN · WAS DAS MIKROFON VERHÖRT HAT (Z0, 25.12.2026 ; ordre du Chef : « il ne comprend presque rien »). PUR, ohne Netz, ohne KI.
+//
+//  Wer mit Akzent spricht, bekommt vom Mikrofon andere Wörter : « wer ist eute kran », « uhr laub von alba genehmigen », « am morgen arbeite »,
+//  « welche rechnen sind hoffen ». Hier wird daraus der Satz, der gemeint war, EINMAL und VOR allen Lesern (Fragen, Aufträge, Telefon).
+//   · ein Wort, das es im Deutschen nicht gibt, und nur eine Lesart hat (« eute », « nischt ») ;
+//   · ein zerteiltes Wort der App (« tank belege », « leistung nach weis »), gleich im Klang, nicht nur ähnlich ;
+//   · ein richtiges Wort am falschen Platz (« nacht schickt », « ist hoffen », « am » als Fragewort) nur, wenn die Nachbarn es beweisen.
+//  Was nicht bewiesen ist, bleibt stehen. Der Text einer Nachricht (nach « : » oder in Anführungszeichen) wird nie geändert. Namen richtet namen1224.js.
+// ============================================================
+import { zahlWort } from "./namen1224.js";
+
+const platt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase();
+/** Wie es klingt : kein h, v wie f, z und s gleich, harte und weiche Endung gleich, ch und ck gleich. `weich` : « isch » für « ich ». */
+const klang = (s, weich = false) => platt(s).replace(/[^a-z0-9]/g, "").replace(/sch/g, weich ? "k" : "x").replace(/chs/g, "ks").replace(/ch|ck/g, "k").replace(/ph|v/g, "f").replace(/h/g, "").replace(/tz|z/g, "s").replace(/ie/g, "i").replace(/ai|ey|ay/g, "ei").replace(/dt/g, "t").replace(/(.)\1+/g, "$1").replace(/d$/, "t").replace(/b$/, "p").replace(/g$/, "k");
+
+/** Die zusammengesetzten Wörter der App. Nach « = » : wie sie auch gesagt werden (ohne s in der Mitte, falsche Endung). */
+const GANZ = `Urlaub|Urlaubs|Urlaubsantrag=urlaubantrag|Urlaubsanträge=urlaubantrage,urlaubsantrage|Urlaubstage=urlaubtage|Resturlaub|Krankmeldung|Krankmeldungen|Krankenschein|Krankschreibung|Abwesenheit
+Tankbeleg|Tankbelege=tankebelege,tankbelegen,tankebeleg|Tankgeld|Tankanfrage|Tankanfragen|Kraftstoff|Kilometerstand|Baustelle|Baustellen|Fahrzeug|Fahrzeuge|Fahrgemeinschaft|Werkstatt=werkstadt|Führerschein|Führerscheine|Kastenwagen|Kennzeichen
+Leistungsnachweis=leistungnachweis|Leistungsnachweise=leistungnachweise|Nachweis|Nachweise|Ausweis|Stundennachweis|Stundenzettel|Stundenlohn|Stundensatz|Überstunden=uberstunde|Lohnabrechnung|Lohnabrechnungen|Vorschuss|Umsatz=umsaz|Angebot|Zahlungseingang
+Absperrgitter|Absperrbake|Warnleuchte|Warnleuchten|Handlampe|Handlampen|Warnweste|Warnwesten|Warnjacke|Handschuhe|Sicherheitsschuhe|Mietgerät|Mietmaterial|Aufgabe|Aufgaben|Unterkunft|Unterkünfte|Unterschrift
+Nachtschicht=nachtschickt|Nachtschichten=nachtschickten|Frühschicht=fruhschickt|Spätschicht=spatschickt|Tagschicht=tagschickt|Doppelbelegung|Doppelbelegungen=doppelbelegen|Wochenplan|Einsatzplan|Wochenende|Feierabend|Treffpunkt|Arbeitszeit|Pausenzeit
+Bahnübergang|Bahnübergangsposten|Sicherungsaufsicht=sicherungaufsicht|Sicherungsposten=sicherungposten|Bauleiter|Bauleitung|Teamleiter|Einsatzleiter|Einsatzleitung|Verwaltung|Geschäftsführung|Weihnachten=weihnacht|Feiertag|Feiertage
+freigeben|freigegeben|genehmigen|ablehnen|aufräumen|eintragen|einplanen|austauschen|überfällig=uberfallik|unterschrieben|verschicken|anrufen|abgegeben|abgelaufen`.split(/[|\n]/);
+const WORT = new Map(); let LANG = 2;
+for (const z of GANZ) { const [w, auch] = z.trim().split("="); for (const a of [w, ...(auch ? auch.split(",") : [])]) for (const weich of [false, true]) if (!WORT.has(klang(a, weich))) WORT.set(klang(a, weich), w); }
+LANG = 4;
+
+/** Es gibt sie im Deutschen nicht, und sie haben nur eine Lesart. */
+const FEST = new Map(Object.entries({ eute: "heute", oite: "heute", eut: "heute", misch: "mich", disch: "dich", nischt: "nicht", nisch: "nicht", nischts: "nichts", welsche: "welche", welscher: "welcher", welsches: "welches", welschen: "welchen", at: "hat", abe: "habe", aben: "haben",
+  krang: "krank", kranck: "krank", tuf: "TÜV", tuff: "TÜV", tuev: "TÜV", tuv: "TÜV", sum: "zum", sur: "zur", surruck: "zurück", suruck: "zurück", undert: "hundert", swei: "zwei", swanzig: "zwanzig", swansig: "zwanzig", swolf: "zwölf", simmer: "Zimmer", zimer: "Zimmer", arbeid: "arbeitet",
+  felt: "fehlt", felen: "fehlen", fele: "fehlen", butsche: "Budget", budsche: "Budget", budschet: "Budget", rechnunge: "Rechnungen", urlaup: "Urlaub", schischt: "Schicht", schischten: "Schichten", nuch: "noch" }));
+/** « isch » ist im Süden « ist » (« wann isch der Termin ») : « ich » nur neben einem Verb, das zu « ich » gehört. */
+const VERB_ICH = /^(?:bin|hab|habe|abe|arbeite?|komme?|brauche?|will|rufe?|schlafe?|muss|mochte|soll|fahre?|gehe?|melde?|finde?|verstehe?|kriege?|bekomme?|wohne?|mache?|darf|kann)$/;
+const ENGLISCH = /^(?:the|my|what|where|when|who|do|does|you|i|meet|start|today|tomorrow|we)$/;
+/** Nach « wie viel » und « welche » steht die Mehrzahl. */
+const MEHRZAHL = { rechnung: "Rechnungen", antrag: "Anträge", urlaubsantrag: "Urlaubsanträge", mahnung: "Mahnungen", aufgabe: "Aufgaben", projekt: "Projekte", bett: "Betten", beleg: "Belege", tankbeleg: "Tankbelege", nachweis: "Nachweise", leistungsnachweis: "Leistungsnachweise", stunde: "Stunden", tag: "Tage", kunde: "Kunden", fahrzeug: "Fahrzeuge", warnleuchte: "Warnleuchten", schicht: "Schichten", nachtschicht: "Nachtschichten" };
+const TAG = /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)s?$/, WANN = /^(?:heute|morgen|ubermorgen|gestern|diese|dieser|nachste|letzte|kommende|woche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|fruh|noch)$/;
+const FRAGE = /^(?:wer|wen|wem|wessen|wo|wohin|woher|wann|was|wie|wieviel|warum|wieso|welche[rsnm]?|ist|sind|hat|haben|gibt|kann|darf)$/, ICH = /^(?:ich|wir|du|ihr|man)$/;
+/** Was jemand tut oder ist : davor steht ein Fragewort, wenn sonst niemand da ist. */
+const TUT = /^(?:arbeit(?:e|et|en)?|krank|frei|ist|is|hat|habe|fahr(?:e|t|en)?|fehl(?:t|e|en)?|komm(?:t|e|en)?|schlaf(?:t|e|en)?|wohn(?:t|e)?|mach(?:t|e)?|kann|noch|plant|geplant|eingeplant|muss|Urlaub)$/i;
+const NACH_AM = /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|abend|nachmittag|vormittag|mittag|anfang|ende|monatsende|ersten|zweiten|dritten|letzten|nachsten|meisten|besten|liebsten|bahnhof|gleis|telefon|lager|\d.*)$/;
+const ZAHL = { ein: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12 };
+const ZEHNER = { zwa: 20, dre: 30, vie: 40, fun: 50, sec: 60, sie: 70, ach: 80, neu: 90 };
+const MONAT = /^(?:januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember)$/;
+/** Ein Tag des Monats in Worten, 1 bis 31. */
+const tagZahl = (w) => { const z = zahlWort(w); return z !== null && z >= 1 && z <= 31 && !/^eine?$/.test(platt(w)) ? z : null; };
+
+/** → der Satz, wie er gemeint war (derselbe Text, wenn nichts bewiesen ist). `bezug` : das Gespräch hat schon eine Person, « er » bleibt dann « er ». */
+export function gehoertRichten(text, { bezug = false } = {}) {
+  const roh = String(text == null ? "" : text); if (!roh.trim() || roh.length > 300) return roh;
+  const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length, kopf = roh.slice(0, grenze), rest = roh.slice(grenze);
+  let T = kopf.split(/(\s+)/).filter((x) => x !== "").reduce((l, x) => { if (/^\s+$/.test(x)) { if (l.length) l[l.length - 1].nach = " "; } else { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); l.push({ vor: m[1], w: m[2], hin: m[3], nach: "", f: platt(m[2]) }); } return l; }, []);
+  if (!T.length) return roh; let neu = false;
+  const setz = (i, w) => { if (T[i] && T[i].w !== w) { T[i] = { ...T[i], w, f: platt(w), meins: true }; neu = true; } }, f = (i) => (T[i] ? T[i].f : "");
+
+  // 1 · Ein Wort, das es nicht gibt.
+  T.forEach((t, i) => { const w = FEST.get(t.f); if (!w || platt(w) === t.f) return; if (t.f === "sur" && !/^(?:arbeit|baustelle|schicht)/.test(f(i + 1))) return; if (t.f === "at" && T.some((x) => ENGLISCH.test(x.f))) return; setz(i, w); });
+  T.forEach((t, i) => { if (t.f === "isch" && T.length < 14 && (VERB_ICH.test(f(i + 1)) || (VERB_ICH.test(f(i - 1)) && !/^(?:arbeit|komm|kann)$/.test(f(i - 1))))) setz(i, "ich"); });
+  // 2 · Ein zerteiltes Wort der App, vom längsten zum kürzesten.
+  for (let n = Math.min(LANG, T.length); n >= 2; n--) for (let i = 0; i + n <= T.length; i++) {
+    const l = T.slice(i, i + n); if (l.slice(0, -1).some((t) => t.hin) || l.slice(1).some((t) => t.vor) || l.some((t) => !t.w || /^\p{Lu}{2,}$/u.test(t.w))) continue;
+    const s = l.map((t) => t.w).join(""), w = s.length > 5 ? WORT.get(klang(s)) || WORT.get(klang(s, true)) : null; if (!w || l.some((t) => WORT.get(klang(t.w)) === w)) continue;
+    T.splice(i, n, { vor: l[0].vor, w, hin: l[n - 1].hin, nach: l[n - 1].nach, f: platt(w), meins: true }); neu = true;
+  }
+  // 3 · « wie fiel », « wie och », und die Zahl nach dem Wagen (« Kastenwagen ein », « kleine wagen sieben »).
+  T.forEach((t, i) => {
+    if (t.f === "wie" && /^(?:fiel|fil|vil|fill|viehl|fiele)$/.test(f(i + 1))) setz(i + 1, "viel"); if (t.f === "wie" && /^(?:och|oh|ohch)$/.test(f(i + 1))) setz(i + 1, "hoch");
+    if (/^kleine?$/.test(t.f) && f(i + 1) === "wagen" && ZAHL[f(i + 2)]) { T.splice(i, 2, { ...T[i + 1], vor: t.vor, w: "Kleinwagen", f: "kleinwagen" }); neu = true; }
+  });
+  T.forEach((t, i) => { if (/^(?:kastenwagen|kleinwagen|kombi|bus)$/.test(t.f) && ZAHL[f(i + 1)] && !(f(i + 1) === "ein" && f(i + 2) && !WANN.test(f(i + 2)))) setz(i + 1, String(ZAHL[f(i + 1)])); if (t.f === "doppel" && /^(?:gebucht|geplant|eingeplant|belegt)$/.test(f(i + 1))) setz(i, "doppelt"); });
+  const eins = (i, n, w) => { T.splice(i, n, { ...T[i + n - 1], vor: T[i].vor, w, f: platt(w), meins: true }); neu = true; };
+  for (let i = 0; i + 2 < T.length; i++) if (ZAHL[f(i)] > 0 && ZAHL[f(i)] < 10 && f(i + 1) === "und" && /^(?:zwan|drei|vier|funf|sech|sieb|acht|neun)[zs]+ig$/.test(f(i + 2))) eins(i, 3, String(ZEHNER[f(i + 2).slice(0, 3)] + ZAHL[f(i)]));   // « swei und vierzig » → 42
+  for (let i = 0; i + 1 < T.length; i++) { const z = ZAHL[f(i)]; if (z > 0 && z < 10 && f(i + 1) === "hundert") eins(i, 2, String(z * 100)); else if (z > 2 && z < 10 && f(i + 1) === "zehn" && /^(?:euro|uhr)$/.test(f(i + 2))) eins(i, 2, String(10 + z)); else if (f(i) === "g" && /^(?:25|funfundzwanzig)$/.test(f(i + 1))) eins(i, 2, "G25"); }
+  // « von vier bis acht januar » → « vom 4. januar bis 8. januar » ; « bis neunzehn februar » → « bis 19. februar » ; « letzte monat » → « letzten Monat ».
+  T.forEach((t, i) => {
+    if (MONAT.test(t.f) && i && tagZahl(f(i - 1)) && !T[i - 1].hin && (i === 1 || /^(?:bis|vo[nm]|am|ab|seit|und|den|zum|fur)$/.test(f(i - 2)))) { const m = t.w, z = tagZahl(f(i - 1)); if (f(i - 2) === "bis" && /^vo[nm]$/.test(f(i - 4)) && tagZahl(f(i - 3))) { setz(i - 4, "vom"); setz(i - 3, `${tagZahl(f(i - 3))}. ${m}`); } else if (f(i - 2) === "von") setz(i - 2, "vom"); setz(i - 1, `${z}.`); }
+    if (t.f === "monat" && /^(?:diese|letzte|nachste|vorige)$/.test(f(i - 1))) setz(i - 1, `${T[i - 1].w}n`); if (t.f === "jahr" && /^(?:diese|letzte|nachste|voriges?)$/.test(f(i - 1)) && !/s$/.test(f(i - 1))) setz(i - 1, `${T[i - 1].w}s`);
+  });
+  // 4 · Ein richtiges Wort am falschen Platz : die Nachbarn beweisen es.
+  const hat = (re) => T.some((t) => re.test(t.f));
+  T.forEach((t, i) => {
+    const v = f(i - 1), d = f(i + 1);
+    if (/^schickt(?:en)?$/.test(t.f) && (/^(?:nacht|fruh|spat|tag|keine?|meine?|deine?|eine|neue|nachste|welche|die|der|von|an)$/.test(v) || TAG.test(v))) { const w = t.f === "schickt" ? "Schicht" : "Schichten"; if (/^(?:nacht|fruh|spat|tag)$/.test(v)) { setz(i - 1, `${v === "fruh" ? "Früh" : v === "spat" ? "Spät" : v === "tag" ? "Tag" : "Nacht"}${w.toLowerCase()}`); T[i].weg = true; neu = true; } else setz(i, w); }
+    if (t.f === "hoffen" && !hat(/^wir$/)) setz(i, "offen");
+    if (t.f === "kran" && !/^(?:der|den|dem|des|ein|einen|einem|eines|mit|beim|am|zum|fur|auto|mobiler?|welcher|grosser?|ohne|pro)$/.test(v) && !hat(/^(?:lager|miet\w*|bestell\w*|tonnen|liefer\w*)$/)) setz(i, "krank");
+    if (t.f === "unterschreibe" && v === "nicht") setz(i, "unterschrieben");
+    if (t.f === "bezahl" && !hat(ICH)) setz(i, "bezahlt");
+  });
+  T.forEach((t, i) => { if (t.f === "rechnen" && (/^(?:welche|die|offene[nr]?|alle|viele?)$/.test(f(i - 1)) || (/^(?:schreib|mach|erstell)e?$/.test(f(i - 1)) && f(i + 1) === "fur") || /^(?:schreiben|schicken)$/.test(f(i + 1)))) setz(i, /^(?:schreib|mach|erstell)e?$/.test(f(i - 1)) ? "Rechnung" : "Rechnungen"); });
+  T = T.filter((t) => !t.weg);
+  // 5 · Das Fragewort am Anfang : « am morgen arbeite », « wär arbeit am montag », « er ist frei am samstag », « wohl schläft dario ».
+  const frei1 = !T.slice(1).some((t) => FRAGE.test(t.f) && !/^(?:ist|sind|hat|haben|kann|darf|gibt)$/.test(t.f)) && !hat(ICH), rest1 = T.slice(1, 5).some((t) => TUT.test(t.f)), name = T.slice(1).some((t) => !t.meins && /^\p{Lu}/u.test(t.w) && !WORT.has(klang(t.w)) && !TAG.test(t.f) && !TUT.test(t.f));
+  if (T.length > 1 && frei1 && rest1 && !name) {
+    const a = f(0), b = f(1);
+    if (a === "am" && !NACH_AM.test(b)) setz(0, "wer"); else if (/^(?:war|wehr|ver|wea)$/.test(a) && (a !== "war" || /ä/i.test(T[0].w.normalize("NFC"))) && !/^(?:es|das|dann|schon)$/.test(b)) setz(0, "wer");
+    else if (a === "er" && !bezug && /^(?:ist|hat|arbeit(?:e|et)?|fahrt|kommt)$/.test(b) && !hat(/^(?:im|in|auf|bei|und)$/)) setz(0, "wer");
+  }
+  if (f(0) === "wohl" && /^(?:arbeit|ist|sind|schlaf|wohn|steh|bin|muss)/.test(f(1))) setz(0, "wo");
+  // 6 · Die Endung, die niemand gehört hat. Nur im kurzen Satz : im langen steht das Wort oft anders.
+  const w0 = f(0), viele = /^(?:welche|wieviele?)$/.test(w0) || (w0 === "wie" && /^viele?$/.test(f(1))) || hat(/^(?:belege|leute|nachweise|tankbelege|leistungsnachweise)$/);
+  if (T.length <= 9) T.forEach((t, i) => {
+    const v = f(i - 1), nah = /^(?:viele?|wieviele?|welche|alle|offene)$/.test(v);
+    if (nah && MEHRZAHL[t.f]) setz(i, MEHRZAHL[t.f]); if (t.f === "tag" && f(i + 1) === "urlaub") setz(i, "Tage"); if (/^tankbelege?$/.test(t.f) && /^(?:der|ein|einen|den)$/.test(v)) setz(i, "Tankbeleg");
+    if (/^fehle?$/.test(t.f) && !hat(ICH)) setz(i, viele ? "fehlen" : "fehlt");
+    if (!hat(ICH) && (t.f === "arbeite" || (t.f === "arbeit" && (/^(?:wer|wo|wann)$/.test(w0) || f(i + 1) === "wo") && !/^(?:die|der|keine|meine|viel|eine|zur|bei|fur|nach|unser)$/.test(v)))) setz(i, viele && w0 !== "wer" ? "arbeiten" : "arbeitet");
+    if (/^schlaf(?:e|t)?$/.test(t.f) && !/ä/i.test(t.w) && !hat(ICH) && !/^woll/.test(v)) setz(i, hat(/^leute$/) ? "schlafen" : "schläft");
+    if (w0 === "wer" && /^fahre?$/.test(t.f)) setz(i, "fährt"); if (viele && t.f === "laufe") setz(i, "laufen"); if (w0 === "welche" && i === 2 && t.f === "ist" && Object.values(MEHRZAHL).includes(T[1].w)) setz(i, "sind");
+  });
+  return neu ? T.map((t) => `${t.vor}${t.w}${t.hin}${t.nach}`).join("") + rest : roh;
+}

@@ -35,6 +35,8 @@ export const SERVER_JOBS = Object.freeze([
   "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
   // 24.12, Zug 25 : posés avec 20261224005600, 005700, 005900, 006100, 006300
   "server-heilung-lauf", "server-heilung-waechter", "zwilling-nachpruefung", "sicherung-waechter", "dok-glocken-geregelt", "zwilling-ausfall-abgleich", "zwilling-ereignis-ausgang", "glocken-rest-geregelt",
+  // 25.12 : posé avec 20261224015900
+  "zwilling-nacht",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 
