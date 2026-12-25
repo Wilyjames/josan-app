@@ -32,6 +32,8 @@ function meineSchicht(welt, person, iso) {
 }
 const schichtTaste = (s) => (s ? { id: "schicht", art: "navigation", ziel: s.ziel, text: "Schicht öffnen" } : null);
 
+/** S5 25.12 : « Wo sind meine Leistungsnachweise? » fragt nach allen (ma-f25), nicht nach dem von heute. */
+const LN_ALLE = /^(?!.*\bheute\b).*\bmeine\s+(?:leistungsnachweise|lns?)(?!\p{L})/iu;
 /** Le Leistungsnachweis de SA journée, tel que sa Mappe le tient ; la mappe pas lue se dit. */
 function lnHeute(welt) {
   const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute lädt gerade nicht.", { mehr: ["Das heißt nicht, dass er fehlt."] });
@@ -141,7 +143,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
     if (TEAMFRAGE.test(q) && !CHEF.test(q) && !/\bansprechpartner\b/iu.test(q)) return { satz: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" };
     if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };
     if (GELDFRAGE.test(q) && !/^wann kommt mein geld/iu.test(q)) return { satz: "Wann kommt mein Geld?" };
-    if (LN.test(q) && /^(?:wo|was|ist|muss)\b/iu.test(q) && !/\b(?:bedeutet|heißt|gestern|woche|monat)\b/iu.test(q)) return { f: lnHeute(welt) };
+    if (LN.test(q) && !LN_ALLE.test(q) && /^(?:wo|was|ist|muss)\b/iu.test(q) && !/\b(?:bedeutet|heißt|gestern|woche|monat)\b/iu.test(q)) return { f: lnHeute(welt) };
     const frei = FREIFRAGE.exec(q); if (frei && /\S/.test(frei[1] + frei[2])) return { satz: `Muss ich ${txt(`${frei[1]} ${frei[2]}`.replace(/[?!]|(^|[^\d])\./g, "$1")).replace(/\s+/g, " ")} arbeiten?` };
     return null;
   }
@@ -159,7 +161,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (LEUTE.test(q)) return { f: F("Leute teilt die Einsatzleitung ein.", { mehr: [`Sag ihr, wie viele fehlen. ${problem}`], gesten: melden }) };
   if (ICH.test(q) || /^(?:bin|kann|komme?|schaffe?|falle?)\b/iu.test(q)) if (KOMMT_NICHT.test(q) && TAGWORT.test(q)) { const w = /\b(?:am\s+)?((?:nächste[nr]?\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b/iu.exec(q), wt = w ? `am ${w[1].replace(/\p{L}+$/u, (x) => `${x[0].toUpperCase()}${x.slice(1).toLowerCase()}`)}` : !tage && tagGesagt(q) ? tagGesagt(q) : iso === heute ? "heute" : tage === 2 ? "übermorgen" : "morgen"; return { f: F(iso === heute || w ? `Verstanden, du kommst ${wt} nicht.` : "Verstanden, du kommst nicht.", { frage: "Bist du krank?", chips: [{ text: "Ja, krank melden", frage: wt === "heute" ? "Ich bin krank" : `Ich bin ab ${wt.replace(/^am /u, "")} krank` }, { text: "Nein, nicht krank", frage: wt === "heute" ? "Ich bin nicht krank und komme nicht" : `Ich bin nicht krank und komme ${wt} nicht` }], gesten: melden }) }; }   /* MA-3 24.12 : der gesagte Tag bleibt, auch in den zwei Knöpfen ; vorher galt immer heute */
   if (PAUSE.test(q)) return { f: F("Die Pause musst du nicht melden.", { mehr: ["Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“."], gesten: [zu("stunden", "Stunden öffnen")] }) };
-  if (KUNDE_SIGN.test(q) || (LN.test(q) && !/\bfehlt\s+mir\b|\b(?:gestern|vorgestern|woche|monat)\b|\bam\s+\p{L}*(?:\d|tag\b|mittwoch)/iu.test(q))) return { f: lnHeute(welt) };
+  if (KUNDE_SIGN.test(q) || (LN.test(q) && !LN_ALLE.test(q) && !/\bfehlt\s+mir\b|\b(?:gestern|vorgestern|woche|monat)\b|\bam\s+\p{L}*(?:\d|tag\b|mittwoch)/iu.test(q))) return { f: lnHeute(welt) };
   if (DING_FEHLT.test(q) && !/^Problem auf der Baustelle:|(?:^|\s)(?:sakra|sipo|posten|sicherungsaufsicht|aufsicht|polier|kollege|teamleiter)(?!\p{L})/iu.test(q)) {   /* ein Mensch ist kein Material */ const n = dingIm(q); if (n && !KEIN_DING.test(n)) return { f: F("Das meldest du der Materialwirtschaft.", { mehr: ["Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“.", "Hattest du es selbst ausgeliehen? Dann melde den Verlust im Bereich Material."], gesten: [TEAM, zu("material", "Material öffnen")] }) }; }
   return null;
 }

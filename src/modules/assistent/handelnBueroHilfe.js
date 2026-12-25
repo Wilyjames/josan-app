@@ -109,7 +109,7 @@ export function periodeLesen(satz, jetzt = new Date()) {
   const p = PERIODE.exec(satz); if (p) { const von = tagLesen(p[1], jetzt); let bis = tagLesen(p[2], jetzt); if (von && bis && bis < von && !/\d/.test(p[2])) bis = berlinTagPlus(bis, 7); return von && bis && bis >= von ? { von, bis } : null; }
   const heute = berlinTag(jetzt); const kw = kwIm(satz); const naechste = /\bnächste[rn]?\s+woche\b/iu.test(satz);
   if (kw != null || naechste || /\bdiese[rn]?\s+woche\b/iu.test(satz)) {
-    let mo = heute; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
+    let mo = heute; while (mo && new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
     if (naechste) mo = berlinTagPlus(mo, 7); if (kw != null) { let n = 0; while (isoWeek(new Date(`${mo}T12:00:00Z`)) !== kw && n < 53) { mo = berlinTagPlus(mo, 7); n += 1; } if (n >= 53) return null; }
     return { von: mo < heute ? heute : mo, bis: berlinTagPlus(mo, 6) };
   }

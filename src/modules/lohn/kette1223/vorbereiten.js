@@ -52,5 +52,6 @@ export function worauf(was, e, D, K) {
   if (was === "vorschuss") { const x = faelligeVorschuesse(D).find((y) => txt(y.v.id) === id); return x ? satz(D, x.v.name, x.rest, `Vorschuss · ${Monat}`) : ""; }
   if (was === "klaerung") { const x = (D.klaerungen || []).find((y) => txt(y.id) === id); return x ? satz(D, x.name || "Ganzer Monat", null, `${txt(x.entscheidung) || "geklärt"} · ${Monat}`) : ""; }
   if (was === "freigabe") return e.stand === freigabeStand(K) ? `${Monat}: ${bereiteVon(K).map((x) => (D.jePerson && x.auszahlung != null ? `${x.name} ${euro(x.auszahlung)}` : x.name)).join(", ")}` : "";
+  if (was === "abschluss") { if (K.geschlossen || !tut(K.schritte.find((s) => s.id === "abschluss"))) return ""; const s = (D.res && D.res.summe) || {}, n = ((D.res && D.res.rows) || []).length; return [`${Monat}: ${n} ${n === 1 ? "Person" : "Personen"}`, D.jePerson && s.brutto != null ? `${euro(s.brutto)} brutto` : "", "danach sind Stunden, Sätze und Zuschläge gesperrt"].filter(Boolean).join(" · "); }
   return "";
 }

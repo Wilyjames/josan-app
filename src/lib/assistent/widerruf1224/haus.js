@@ -25,6 +25,7 @@ export const HAUS_WIDERRUF = Object.freeze({
   fahrtWagenSetzen: { porte: "fahrtWagenSetzenZurueck", text: "Das frühere Auto wieder eintragen" },
   fahrtPlaetzeSetzen: { porte: "fahrtPlaetzeSetzenZurueck", text: "Die Plätze wieder so eintragen wie vorher" },
   fahrtGefahren: { porte: "fahrtGefahrenZurueck", text: "Die Fahrt wieder als nicht gefahren eintragen" },
+  fahrtProblemMelden: { porte: "fahrtProblemMeldenZurueck", text: "Das Problem als geklärt eintragen" },
   fahrtProblemGeklaert: { porte: "fahrtProblemWiederOffen", text: "Das Problem wieder öffnen" },
   mietzahlungKlaerung: { porte: "mietzahlungKlaerungZurueck", text: "Die Klärung der Zahlung wieder so eintragen wie vorher" },
   fahrtVonHandMitfahrer: { porte: "fahrtVonHandMitfahrerZurueck", text: "Das Auto wieder so besetzen wie vorher" },

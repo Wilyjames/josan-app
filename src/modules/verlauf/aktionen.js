@@ -1016,6 +1016,10 @@ export const AKTION_LABEL = {
   freigabe_korrigiert: "Freigabe korrigiert", freigabe_zurueckgenommen: "Freigabe zurückgenommen",
   lesung_zurueckgenommen: "Lesebestätigung zurückgenommen",
   ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",
+  ln_ablehnung_zurueckgenommen: "Ablehnung des Leistungsnachweises zurückgenommen",
+  abwesenheit_abgleich_zurueckgenommen: "Abgleich einer Abwesenheit zurückgenommen",
+  ausgangsdokument_vorbereitung_zurueckgenommen: "Vorbereitung eines Ausgangsdokuments zurückgenommen", ausgangsdokument_zuordnung_zurueckgenommen: "Zuordnung eines Ausgangsdokuments zurückgenommen",
+  lehre_bestaetigt: "Erfahrung bestätigt", lehre_bestaetigung_zurueck: "Bestätigung einer Erfahrung zurückgenommen",
   lohnabzug_storniert: "Lohnabzug storniert", lohnabzug_erstattet: "Zu viel abgezogen: zurückgezahlt",
   nachricht_bearbeitet: "Nachricht bearbeitet",
   // 11.09.2026 — l'épinglage au canal Sakra (ln/kanalRepository.js#pinnen) :

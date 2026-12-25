@@ -29,9 +29,11 @@ export function firmaSetzen() {
   const b = um(weltBuero()), m = um(weltMa()), f = b.wissen.r_fuhrpark; jetzt = new Date("2026-12-24T09:00:00+01:00"); PERSON = { name: LEUTE[0], maId: "m1" }; f.fahrzeuge = wagen; if (b.wissen.r_material && Array.isArray(b.wissen.r_material.artikel)) b.wissen.r_material.artikel.push(...["Absperrgitter", "Warnleuchte", "Rottenwarngerät", "Handlampe", "Absperrbake", "Helm", "Warnweste"].map((name, i) => ({ ...b.wissen.r_material.artikel[0], id: `x${i}`, name })));
   BUERO = { ...b, data: { ...b.data, weeks, stammdaten: { ...b.data.stammdaten, ...stamm } }, jetzt }; MAW = { ...m, data: BUERO.data, maWochen: weeks, jetzt, ma: { ...m.ma, weeks, name: LEUTE[0], maId: "m1", stamm: stamm.mitarbeiter, frei: () => true, fehlt: () => false } };
 }
+const lies2 = (s, d, t) => lies(s, d, t, true);   // die Antwort der Regeln bleibt, die Lesarten stehen als Knöpfe darunter
 export const weltJetzt = () => BUERO;
 export function lies(satz, drole, tiefe = 0, vomLeser = false) {
   const ma = drole === "mitarbeiter", w = ma ? MAW : BUERO, kontext = ma ? { drole: null, person: PERSON } : { drole, person: { name: "Muster Büro" } }, iso = jetzt.toISOString(), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w); if (ma && !tiefe) offenMerken("m1", [], true);
+  if (/^⇢g:/u.test(String(satz))) { const b = bueroBefehl(satz, W); if (b && b.buero) return { ziel: `g:${b.buero.id}`, art: "karte", text: b.titel || "", ...(b.buero.fremd ? { fremd: true } : {}) }; }
   const q = String(satz).trim(), qB = alsBefehl(q), qs = qB || q, zusatz = [...(antragArtenAn() ? ["antrag"] : []), ...(bueroAuftraegeAn() ? [BUERO_ZUSATZ] : [])];
   const emp = (s, erkannt) => vollBefehl(empfaengerBefehl(auftragAusSatz(satzDeutsch(s, w), { erkannt, tueren: TUEREN, woerter: wo, jetzt: iso }), satzDeutsch(s, w), W), { welt: w });
   const ordre = (s) => !!((!ma && katalogOrdre(s)) || bueroBefehl(s, W) || (!ma && !nurFrage(s) && emp(s, false))), karte = (s) => ((bueroBefehl(s, W) || {}).buero || {}).id || null;
@@ -40,10 +42,10 @@ export function lies(satz, drole, tiefe = 0, vomLeser = false) {
   if (ma) { const a = maFrageArt(q); if (a) return { ziel: `ma:${a}`, art: "antwort", text: "" }; }
   const kat = notfallStufe(q) || ma ? null : katalogOrdre(qs), uw = !kat && tiefe < 3 ? unterwegs(q, { ...W, faden: [], ordre, karte, kennt }, tiefe > 0) : null;
   if (trainiertAn() && !vomLeser && !tiefe && !notfallStufe(q) && !(uw && (uw.ja || uw.nein || uw.geste || uw.relais || uw.oeffne || uw.statt || uw.sofort || (uw.klar && !(uw.f && uw.f.art === "praezisierung")) || uw.genau || uw.zurueck || uw.loesen))) {
-    const heute = () => { if (kat) return kat.id; if (uw) return uw.satz ? null : "unterwegs"; const b = nurF(qs) ? null : bueroBefehl(qs, W); if (b && b.buero) return `g:${b.buero.id}`; if (!nurF(qs) && ordre(qs)) return "auftrag"; const y = frageStellen(q, kontext, w), id = (y.frageStand && y.frageStand.id) || y.frage || null; return kiOffen(y) ? null : namenlos(y) ? "recht:" : y.refus && y.refus.code === "kein_recht" ? `recht:${id || ""}` : id; };
-    const tuer = (s) => { const y = frageStellen(s, kontext, w); if (y.refus && y.refus.code === "kein_recht") return "recht"; return (!kiOffen(y) && !y.refus && !namenlos(y)) || ordre(s) || (ma && !!unterwegs(s, { ...W, faden: [], ordre })) ? "ja" : null; };
+    const heute = () => { if (kat) return kat.id; if (uw) { const i = uw.satz && karte(uw.satz); return uw.satz ? (i ? `g:${i}` : "satz") : "unterwegs"; } const b = nurF(qs) ? null : bueroBefehl(qs, W); if (b && b.buero) return `g:${b.buero.id}`; if (!nurF(qs) && ordre(qs)) return "auftrag"; const y = frageStellen(q, kontext, w), id = (y.frageStand && y.frageStand.id) || y.frage || null; return kiOffen(y) ? null : namenlos(y) ? "recht:" : y.refus && y.refus.code === "kein_recht" ? `recht:${id || ""}` : id; };
+    const tuer = (s) => { if (/^⇢g:/u.test(s)) return ordre(s) ? "ja" : null; const y = frageStellen(s, kontext, w); if (y.refus && y.refus.code === "kein_recht") return "recht"; return (!kiOffen(y) && !y.refus && !namenlos(y)) || ordre(s) || (ma && !!unterwegs(s, { ...W, faden: [], ordre })) ? "ja" : null; };
     const zeichen = (s0) => { let s = s0; for (let i = 0; i < 3; i++) { const u = unterwegs(s, { ...W, faden: [] }, i > 0); if (!u || !u.satz) break; s = u.satz; } const b = bueroBefehl(s, W); if (b) return `g:${b.titel || (b.buero && b.buero.id)}`; const y = frageStellen(s, kontext, w); return kiOffen(y) ? "offen" : (y.frageStand && y.frageStand.id) || y.frage || "offen"; };
-    const gp = gegenprobe(q, { drole: kontext.drole, zeichen: ma ? zeichen : null, jetzt, woerter: wo, lies: tuer, heute }); if (gp && gp.satz) return { ...lies(gp.satz, drole, 1, true), leser: gp.satz }; }
+    const gp = gegenprobe(q, { drole: kontext.drole, zeichen: ma ? zeichen : null, jetzt, woerter: wo, lies: tuer, heute }); if (gp && gp.satz) return { ...lies(gp.satz, drole, 1, true), leser: gp.satz }; if (gp && gp.oder) { const r = lies2(satz, drole, tiefe); return { ...r, knoepfe: [...(r.knoepfe || []), ...[].concat(gp.oder)], unter: true }; } }
   if (uw && uw.satz) return lies(uw.satz, drole, tiefe + 1, vomLeser); if (uw) return { ziel: uw.oeffne ? "schirm" : "unterwegs", art: "unterwegs", text: T(uw.f), knoepfe: ((uw.f && uw.f.vorschlaege) || []).map((c) => c.ersetzen || c.frage || c.text) };
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, wo, kontext.drole), kontext); if (zwei && zwei.q) return { ziel: "zwilling", art: "antwort", text: String(zwei.q) };
   const e = frageStellen(q, kontext, w), brief = briefKopf(qs), mitZ = (s, erkannt) => vollBefehl(empfaengerBefehl(auftragAusSatz(s, { erkannt, tueren: TUEREN, woerter: wo, jetzt: iso, ...(zusatz.length ? { zusatz } : {}) }), satzDeutsch(qs, w), W), { welt: w });
@@ -55,7 +57,7 @@ export function lies(satz, drole, tiefe = 0, vomLeser = false) {
 }
 /** Die Karte, wie sie auf dem Schirm steht : zu Ende gelesen und durch die Wache der App (`nachLesen`, AssistentFrage.jsx). → { b, wache : die Wache hat sie zurückgehalten und fragt, text } */
 export async function karteFertig(r, roh) {
-  if (!r || r.art !== "karte" || !r.b) return null; const o = { ...r.W, lesen: { rsPause: 0 } }; let b = r.b;
+  if (!r || r.art !== "karte" || !r.b) return null; const fuhr = async () => ((r.W.welt || {}).wissen || {}).r_fuhrpark || { fahrzeuge: [] }, o = { ...r.W, lesen: { rsPause: 0, rsFuhrpark: fuhr, fuhrpark: fuhr } }; let b = r.b;
   try { b = b.zusammen ? await zusammenLesen(b, { ...r.W, tueren: TUEREN }) : b.buero ? await bueroLesen(b, o) : b.gruppe ? await empfaengerLesen(b, { ...r.W, tueren: TUEREN }) : b; } catch { b = r.b; }
   const g = gewacht([r.q, null, String(roh).trim() !== r.q ? String(roh).trim() : null, null], b || r.b, r.W); return { b: g, wache: !!(g.antwort && !(b || {}).antwort), halt: ((g.pruefungen || []).find((p) => p && p.art === "halt") || {}).text || null, text: kartenText(g) };
 }
