@@ -43,3 +43,5 @@ html.ruhe #rahmen.dostel #ruheSuche{display:none}
 /* Zurück zur Liste genügt: „Ganze Stadt“ steht schon über dem Haus */
 #tafelR .mini[data-do=listeZurueck]+.mini[data-do=raus]{display:none}
 }
+/* Zwei Orte im Titel: zwei Zeilen statt „Beispielhausen Bf und Linde…“ (CSS-BUERO) */
+#dosTel .dtO b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance}

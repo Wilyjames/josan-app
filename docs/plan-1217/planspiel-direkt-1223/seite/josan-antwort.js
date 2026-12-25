@@ -102,7 +102,7 @@ const JOSANHIER = (() => {
   /* Drei Fragen, die hier gerade passen: die App schlägt sie vor (josan-hier-fragen). Antwortet sie nicht, gelten die der Seite */
   let FRA = { k: '', l: [] }, FRAK = '', fuhr = 0; const wo = () => JSON.stringify(ort());
   const vorschlaege = () => (FRA.l.length && FRA.k === wo() ? FRA.l : null);
-  const fragLesen = () => { clearTimeout(fuhr); fuhr = setTimeout(() => { if (!da() || !window.FERTIG) return; const k = wo(); if (k === FRAK) return; FRAK = k; const h = ort(); parent.postMessage({ art: 'josan-hier-fragen-lesen', ...(h ? { hier: h } : {}) }, location.origin); }, 400); };
+  const fragLesen = () => { if (fuhr) return; fuhr = setTimeout(() => { fuhr = 0; if (!da() || !window.FERTIG) return; const k = wo(); if (k === FRAK) return; FRAK = k; const h = ort(); parent.postMessage({ art: 'josan-hier-fragen-lesen', ...(h ? { hier: h } : {}) }, location.origin); }, 400); };
   addEventListener('message', e => { const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-fragen' || !Array.isArray(d.fragen)) return; FRA = { k: FRAK, l: d.fragen.map(q => (typeof q === 'string' ? { text: q, frage: q } : q && q.text ? { text: String(q.text), frage: String(q.frage || q.text) } : null)).filter(Boolean).slice(0, 3) }; dispatchEvent(new Event('josan-fragen')); });
   const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
   addEventListener('message', e => {
