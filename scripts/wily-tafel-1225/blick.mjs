@@ -1,0 +1,4 @@
+// S2 25.12.2026 — ein Blick in die erfundene Datenbank der Bank, ohne App : node scripts/wily-tafel-1225/blick.mjs "<SQL>" … (BANK_TMP wie beim Hören ; --welt auftraege|rest davor)
+const { weltHolen } = await import("../planspiel-abnahme-1222/bank.mjs"), a = process.argv.slice(2), w = a[0] === "--welt" ? a.splice(0, 2)[1] : null, db = await weltHolen();
+if (w) console.log(await (w === "rest" ? (await import("../planspiel-abnahme-1222/welt-rest-1225.mjs")).weltRest()(db) : (await import("../planspiel-abnahme-1222/welt-auftraege.mjs")).weltAuftraege()(db)));
+for (const q of a) { try { const r = (await db.query(q)).rows; console.log("##", q.slice(0, 90)); for (const z of r) console.log("  ", JSON.stringify(z).slice(0, 1200)); } catch (e) { console.log("##", q.slice(0, 90), "FEHLER", e.message); } } process.exit(0);

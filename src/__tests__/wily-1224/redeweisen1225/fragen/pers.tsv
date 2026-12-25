@@ -1,0 +1,350 @@
+pers-f6	kurz	welche Anträge offen	zahl=2; wer=Enno Sandmark
+pers-f6	rede	Bevor ich Feierabend mache, sag mir bitte noch, was ich alles noch genehmigen oder ablehnen muss	zahl=2; wer=Enno Sandmark
+pers-f6	rede	Der Chef will nachher wissen, ob bei Linus noch was auf eine Entscheidung wartet, weißt du das?	ja=nein
+pers-f6	anders	Wer wartet gerade noch auf ein Okay von uns?	wer=Enno Sandmark; nicht=Linus Tannreich
+pers-f6	anders	Liegt irgendwas Unentschiedenes wegen Schichttausch auf dem Tisch?	ja=ja; wer=Enno Sandmark
+pers-f6	mundart	Hän mr noch ebbes zom Genehmige rumliege?	ja=ja; zahl=2; wer=Enno Sandmark
+pers-f6	mundart	Wat is denn noch nich abjehakt von die Anträge?	zahl=2; wer=Enno Sandmark
+pers-f6	diktat	ist der vorschuss von linus noch offen	ja=nein
+pers-f6	diktat	hat enno was eingereicht wo noch keiner drauf geantwortet hat	ja=ja; zahl=2
+pers-f6	wenigdeutsch	Antrag noch warten, wer?	wer=Enno Sandmark
+pers-f33	kurz	offene Urlaubsanträge?	leer=ja
+pers-f33	rede	Ich sitz gerade an der Planung für Januar, muss ich vorher noch irgendeinen Urlaub durchwinken?	leer=ja
+pers-f33	rede	Linus hat mich im Flur angesprochen, ist der Urlaub vor Weihnachten eigentlich schon bewilligt?	ja=ja; tag=21.12.2026
+pers-f33	anders	Hat jemand freie Tage beantragt, über die noch nicht entschieden ist?	leer=ja
+pers-f33	anders	Wann will Linus weg und ist das schon durch?	tag=21.12.2026; ja=ja
+pers-f33	mundart	Liegt no a Urlaubszettel rum, wo koaner unterschriebn hod?	leer=ja
+pers-f33	mundart	Sind da noch Urlaubssachen, wo wir nich entschieden ham, wa?	leer=ja
+pers-f33	diktat	wartet noch ein urlaubs antrag auf genehmigung	leer=ja
+pers-f33	diktat	hat enno urlaub beantragt der noch offen ist	ja=nein
+pers-f33	wenigdeutsch	Urlaub Antrag neu, gibt es?	leer=ja
+pers-f5	kurz	wer hat Resturlaub	wer=Enno Sandmark; nicht=Linus Tannreich
+pers-f5	rede	Das Jahr ist ja fast rum, sag mir mal, wie viele Tage Enno noch nehmen kann	zahl=4
+pers-f5	rede	Linus fragt, ob nach den ganzen freien Tagen dieses Jahr überhaupt noch was übrig ist, kannst du nachsehen?	zahl=0
+pers-f5	anders	Wem stehen für 2026 noch freie Tage zu?	wer=Enno Sandmark; nicht=Linus Tannreich
+pers-f5	anders	Ist das Urlaubskonto von Linus schon leer?	ja=ja
+pers-f5	mundart	Wie viel Dääg hätt dr Enno noch jood?	zahl=4
+pers-f5	mundart	Hod da Linus no an Urlaub übrig oder is ois verbraucht?	zahl=0
+pers-f5	diktat	wie viel rest urlaub hat der enno noch	zahl=4
+pers-f5	diktat	wie viele tage anspruch hat linus dieses jahr und was ist davon noch da	zahl=24; zahl=0
+pers-f5	wenigdeutsch	Enno Urlaub noch wie viel Tag?	zahl=4
+pers-f34	kurz	Ennos genommene Urlaubstage	zahl=20
+pers-f34	rede	Für die Abrechnung bräuchte ich kurz, wie viel Urlaub Linus dieses Jahr schon verbraten hat	zahl=24
+pers-f34	rede	Ich hab gehört, Enno war oft weg, wie viele Tage waren das denn wirklich als Urlaub?	zahl=20
+pers-f34	anders	Wie viele freie Tage hat Linus 2026 schon gehabt?	zahl=24
+pers-f34	anders	Wer von Enno und Linus war länger in den Ferien?	wer=Linus Tannreich
+pers-f34	mundart	Wia vui Urlaubstog hod da Enno scho ghabt heier?	zahl=20
+pers-f34	mundart	Wat hat der Linus denn schon allet an Urlaub wechjenommen?	zahl=24
+pers-f34	diktat	wieviel urlaub hat enno schon genommen	zahl=20
+pers-f34	diktat	hat linus seine vierundzwanzig tage schon alle weg	ja=ja
+pers-f34	wenigdeutsch	Linus Urlaub schon gemacht, wie viel?	zahl=24
+pers-f19	kurz	Krankheitstage dieses Jahr	zahl=13
+pers-f19	rede	Die Chefin will wissen, wie viel wir im November durch Krankheit verloren haben, sag mal	zahl=3; wer=Enno Sandmark
+pers-f19	rede	Ich mach grad den Jahresrückblick, wie sah das eigentlich 2025 mit Krankmeldungen aus?	zahl=0
+pers-f19	anders	Wie oft ist uns im Dezember bisher jemand ausgefallen, weil er flachlag, in Tagen?	zahl=10
+pers-f19	anders	Wie viele Personen waren 2026 überhaupt mal krankgeschrieben?	zahl=2; wer=Linus Tannreich, Enno Sandmark
+pers-f19	mundart	Wie vill Dag woren die Lück em Oktober krank?	zahl=0
+pers-f19	mundart	Wia vui Krankheitstog san im letztn Quartal zammkumma?	zahl=13
+pers-f19	diktat	wie viele kranken tage hatten wir im dezember	zahl=10; wer=Linus Tannreich
+pers-f19	diktat	gab es im sommer quartal überhaupt krankheits tage	zahl=0
+pers-f19	wenigdeutsch	Wie viel Tag krank alle dieses Jahr?	zahl=13
+pers-f32	kurz	Linus krank wie lange	zahl=10
+pers-f32	rede	Wegen dem Gespräch nächste Woche müsste ich wissen, an wie vielen Tagen Enno 2026 krank war	zahl=3
+pers-f32	rede	Alba meinte, sie sei dieses Jahr nie ausgefallen, stimmt das laut unseren Zahlen?	ja=ja; zahl=0
+pers-f32	anders	Seit wann liegt Linus diesen Monat flach?	tag=07.12.2026
+pers-f32	anders	Wie viele Tage hat Enno im November wegen Krankheit gefehlt?	zahl=3; tag=02.11.2026
+pers-f32	mundart	Wie lang war dr Linus im Dezember krank gwä?	zahl=10
+pers-f32	mundart	Wann war denn der Enno im November krank jewesen, wa?	tag=02.11.2026; tag=04.11.2026
+pers-f32	diktat	wie viele tage war enno im oktober krank	zahl=0
+pers-f32	diktat	bis wann geht die krankheit von linus im dezember	tag=16.12.2026
+pers-f32	wenigdeutsch	Linus krank Tage wie viel?	zahl=10
+pers-f1	kurz	bald ablaufende Nachweise	wer=Enno Sandmark, Alba Testmann
+pers-f1	rede	Ich will vor den Feiertagen nichts verschlafen, welche Papiere verlieren in den nächsten Tagen ihre Gültigkeit?	wer=Enno Sandmark, Alba Testmann
+pers-f1	rede	Da war doch was mit Ennos Sipo-Schein, bis wann gilt der noch mal?	tag=20.12.2026
+pers-f1	anders	Bei wem müssen wir uns demnächst um eine Verlängerung kümmern?	wer=Enno Sandmark, Alba Testmann
+pers-f1	anders	Welche Scheine sind schon abgelaufen?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f1	mundart	Wem sei Zettl laufet bald aus?	wer=Enno Sandmark, Alba Testmann
+pers-f1	mundart	Wat looft denn bei de Alba demnächst ab, wa?	ding=Kettensägen-Schein; tag=28.12.2026
+pers-f1	diktat	welcher nachweis läuft als nächstes ab	wer=Enno Sandmark; ding=Sipo-Schein; tag=20.12.2026
+pers-f1	diktat	läuft im januar noch irgendein schein aus	leer=ja
+pers-f1	wenigdeutsch	Schein bald kaputt, wer?	wer=Enno Sandmark, Alba Testmann
+pers-f31	kurz	Albas ablaufende Nachweise	ding=Kettensägen-Schein; tag=28.12.2026
+pers-f31	rede	Enno steht morgen wieder am Gleis, sag mir sicherheitshalber, was von seinen Scheinen bald ausläuft	ding=Sipo-Schein; tag=20.12.2026
+pers-f31	rede	Ich hab Arvid gleich am Telefon, gibt es bei dem irgendein Zertifikat, das demnächst fällig ist?	leer=ja
+pers-f31	anders	Muss Enno noch vor Weihnachten etwas erneuern?	ja=ja; ding=Sipo-Schein; tag=20.12.2026
+pers-f31	anders	Wie lange darf Alba noch mit der Motorsäge ran, bevor das Papier verfällt?	tag=28.12.2026
+pers-f31	mundart	Wann isch em Enno sei Sipo-Schein hee?	tag=20.12.2026
+pers-f31	mundart	Hod de Alba wos, wos boid ausläuft?	ding=Kettensägen-Schein; tag=28.12.2026
+pers-f31	diktat	welche nachweise von linus sind schon abgelaufen	ding=Sipo-Schein; tag=01.12.2026
+pers-f31	diktat	wie lange ist der sipo schein von alba noch gültig	tag=01.12.2028
+pers-f31	wenigdeutsch	Enno Schein wann Ende?	tag=20.12.2026
+pers-f2	kurz	wer nicht planbar	wer=Linus Tannreich
+pers-f2	rede	Ich wollte gerade die nächste Schicht verteilen, wen darf ich da eigentlich nicht einsetzen und woran liegt das?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f2	rede	Linus taucht bei mir so komisch markiert auf, kannst du mir erklären, was da im Weg steht?	ding=Sipo-Schein
+pers-f2	anders	Bei wem ist wegen fehlender Papiere ein Einsatz eigentlich gesperrt?	wer=Linus Tannreich
+pers-f2	anders	Darf Linus so, wie es aussieht, als Sipo raus?	ja=nein; ding=Sipo-Schein
+pers-f2	mundart	Wen derf i ned einteiln und zwecks wos?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f2	mundart	Worum jeht der Linus nich einzuplanen, sach ma?	ding=Sipo-Schein
+pers-f2	diktat	kann ich alba nächste woche einplanen oder ist da was gesperrt	ja=ja
+pers-f2	diktat	bis wann kann ich enno wegen dem schein noch einplanen	tag=20.12.2026
+pers-f2	wenigdeutsch	Wer nicht arbeiten darf? Warum?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f3	kurz	was fehlt Linus	ding=Sipo-Schein
+pers-f3	rede	Ich würde Linus gern wieder sauber im Plan haben, was muss er dafür noch nachreichen?	ding=Sipo-Schein
+pers-f3	rede	Dario soll künftig öfter mit, liegt von dem überhaupt der Pflichtschein vor oder fehlt der noch?	ding=Sipo-Schein
+pers-f3	anders	Womit kriege ich Piet einsatzbereit, was ist da noch nicht hinterlegt?	ding=Sipo-Schein
+pers-f3	anders	Braucht Alba noch irgendeinen Pflichtnachweis, bevor sie eingeteilt werden kann?	ja=nein
+pers-f3	mundart	Wos brauchat da Linus no, damit er wieda eiteilt werdn ko?	ding=Sipo-Schein
+pers-f3	mundart	Fählt bi dr Alba no ebbes, dass se schaffe derf?	ja=nein
+pers-f3	diktat	was muss bruno noch bringen damit er planbar ist	ding=Sipo-Schein
+pers-f3	diktat	welches papier braucht man zwingend um eingeplant zu werden	ding=Sipo-Schein
+pers-f3	wenigdeutsch	Sverre Plan gehen, was fehlt?	ding=Sipo-Schein
+pers-f9	kurz	Anzahl Mitarbeiter	zahl=11
+pers-f9	rede	Für ein Angebot muss ich die Belegschaft angeben, wie viele Leute sind wir denn gerade?	zahl=11
+pers-f9	rede	Weil die Frage beim Steuerbüro aufkam, sag mir bitte, wie viele bei uns in Vollzeit sind	zahl=7
+pers-f9	anders	Wie groß ist unsere Truppe?	zahl=11
+pers-f9	anders	Wer arbeitet bei uns nur auf Minijobbasis?	wer=Dario Beispiel, Piet Entwurf
+pers-f9	mundart	Wie vill Lück simmer eijentlich?	zahl=11
+pers-f9	mundart	Wia vui Leit ham mia in Teilzeit?	zahl=2; wer=Alba Testmann, Bruno Probst-Probe
+pers-f9	diktat	wie viele minijobber haben wir	zahl=2
+pers-f9	diktat	zeig mir alle mitarbeiter die vollzeit arbeiten	zahl=7; nicht=Alba Testmann, Dario Beispiel
+pers-f9	wenigdeutsch	Wie viel Kollege Firma?	zahl=11
+pers-f14	kurz	wie viele Sakra	zahl=4
+pers-f14	rede	Der Kunde fragt nach Sicherungsposten, wie viele von unseren Leuten dürfen das denn als Sipo machen?	zahl=8
+pers-f14	rede	Nur damit ich nicht wieder falsch zähle, wer kann bei uns eigentlich BÜP?	wer=Cleo Musterfeld; zahl=1
+pers-f14	anders	Wer hat sowohl Sipo als auch Sakra drauf?	wer=Elif Übungsberg; nicht=Cleo Musterfeld
+pers-f14	anders	Zeig mir alle, die eine Sicherungsaufsicht übernehmen können, also Sakra	wer=Enno Sandmark, Arvid Brachfeld, Joris Fernbach, Elif Übungsberg
+pers-f14	mundart	Wie vill Sipos hammer dann?	zahl=8
+pers-f14	mundart	Wer vo eis cha alles Sakra mache?	wer=Enno Sandmark, Arvid Brachfeld, Joris Fernbach, Elif Übungsberg
+pers-f14	diktat	wie viele leute haben die funktion büp	zahl=1; wer=Cleo Musterfeld
+pers-f14	diktat	ist dario auch sakra oder nur sipo	ja=nein
+pers-f14	wenigdeutsch	Sipo wie viel Mensch?	zahl=8
+pers-f15	kurz	Darios Vertragsart	ding=Minijob
+pers-f15	rede	Ich schreib gerade eine Bescheinigung für Bruno, was steht bei dem als Vertrag drin?	ding=Teilzeit
+pers-f15	rede	Cleo wurde von einem Kunden angefragt, welche Funktionen hat Cleo denn eingetragen?	ding=BÜP, SIPO
+pers-f15	anders	Wann hat Joris bei uns angefangen?	fehlt=ja
+pers-f15	anders	Ist Elif mit voller Stundenzahl angestellt?	ja=ja
+pers-f15	mundart	Seit wann isch dr Arvid eigentlich bei eis?	fehlt=ja
+pers-f15	mundart	Wat für Funktionen hat die Elif denn, sach ma	ding=SIPO, SAKRA
+pers-f15	diktat	seit wann ist sverre in der firma	fehlt=ja
+pers-f15	diktat	arbeitet piet vollzeit oder was anderes	ding=Minijob
+pers-f15	wenigdeutsch	Alba welche Arbeit Vertrag?	ding=Teilzeit
+pers-f36	kurz	anstehende Schulungen	ding=Erste Hilfe
+pers-f36	rede	Ich plane die Woche und will niemanden doppelt verbuchen, sitzt gerade irgendwer in einem Kurs?	wer=Alba Testmann; ding=Erste Hilfe
+pers-f36	rede	Fürs neue Jahr wollte ich Termine blocken, ist für nächste Woche schon eine Weiterbildung eingetragen?	leer=ja
+pers-f36	anders	Wer drückt diese Woche noch die Schulbank?	wer=Alba Testmann
+pers-f36	anders	Hat Enno demnächst einen Lehrgang?	leer=ja
+pers-f36	mundart	Was für Kurs laufe grad bi eis?	ding=Erste Hilfe; wer=Alba Testmann
+pers-f36	mundart	Muaß da Linus boid auf a Schulung, is wos eitrogn?	leer=ja
+pers-f36	diktat	welche schulungen sind diese woche	ding=Erste Hilfe; wer=Alba Testmann
+pers-f36	diktat	steht im januar eine schulung an	leer=ja
+pers-f36	wenigdeutsch	Schule Arbeit wann, wer jetzt?	wer=Alba Testmann
+pers-f8	kurz	Erste Hilfe Ende	tag=18.12.2026
+pers-f8	rede	Alba fehlt mir gerade im Büro, bis wann geht denn der Kurs noch?	tag=18.12.2026
+pers-f8	rede	Ich muss das in den Kalender eintragen, an welchem Tag hat die Erste-Hilfe-Schulung eigentlich angefangen und wann ist Schluss?	tag=15.12.2026; tag=18.12.2026
+pers-f8	anders	Ab wann ist Alba nach dem Lehrgang wieder durch damit?	tag=18.12.2026
+pers-f8	anders	Bis wann galt die Gleisunterweisung von Linus?	tag=01.12.2026
+pers-f8	mundart	Wann isch dr Alba ihr Kurs fertig?	tag=18.12.2026
+pers-f8	mundart	Wann is dem Linus seine Unterweisung Gleis abjeloofen?	tag=01.12.2026
+pers-f8	diktat	welche schulung endet diesen freitag	ding=Erste Hilfe; wer=Alba Testmann
+pers-f8	diktat	endet die schulung von alba erst nächste woche	ja=nein; tag=18.12.2026
+pers-f8	wenigdeutsch	Kurs Alba wann fertig?	tag=18.12.2026
+pers-f37	kurz	wer ohne Unterweisung	wer=Linus Tannreich
+pers-f37	rede	Bevor heute Nacht wieder gearbeitet wird, sag mir, bei wem die Belehrung fürs Gleis nicht mehr aktuell ist	wer=Linus Tannreich
+pers-f37	rede	Linus behauptet, das sei alles erledigt, ist die Gleisunterweisung wirklich noch gültig?	ja=nein; tag=01.12.2026
+pers-f37	anders	Wer muss dringend nochmal durch die Sicherheitsbelehrung?	wer=Linus Tannreich
+pers-f37	anders	Wann wurde Linus zuletzt fürs Gleis eingewiesen?	tag=01.12.2025
+pers-f37	mundart	Wer hod sei Unterweisung no ned gmacht?	wer=Linus Tannreich
+pers-f37	mundart	Isch em Linus sei Unterweisung no guet?	ja=nein
+pers-f37	diktat	bei wem ist die unterweisung abgelaufen	wer=Linus Tannreich
+pers-f37	diktat	seit wann ist die unterweisung von linus nicht mehr gültig	tag=01.12.2026
+pers-f37	wenigdeutsch	Unterweisung nicht gemacht, wer?	wer=Linus Tannreich
+pers-f4	kurz	Unterweisungen Testdorf BÜ	wer=Linus Tannreich; ding=Unterweisung Gleis
+pers-f4	rede	Heute Nacht geht es am Testdorfer Bahnübergang weiter, fehlt da jemandem aus der Schicht noch eine Belehrung?	wer=Linus Tannreich; ding=Unterweisung Gleis
+pers-f4	rede	Der Kunde will es schriftlich, ist für Testdorf BÜ jeder Eingeteilte aktuell unterwiesen?	ja=nein; wer=Linus Tannreich
+pers-f4	anders	Was muss Linus noch auffrischen, bevor er wieder an den Bahnübergang darf?	ding=Unterweisung Gleis
+pers-f4	anders	Gibt es für den Übungstal Tunnel eine eigene Einweisung, die verlangt wird?	fehlt=ja
+pers-f4	mundart	Fehlt denne in Testdorf no e Unterweisung?	wer=Linus Tannreich
+pers-f4	mundart	Wat für ne Belehrung brauchste denn für Beispielhausen, weeßte dit?	fehlt=ja
+pers-f4	diktat	welche unterweisung fehlt linus für testdorf	ding=Unterweisung Gleis
+pers-f4	diktat	braucht man in modellingen eine spezielle unterweisung	fehlt=ja
+pers-f4	wenigdeutsch	Testdorf wer nicht Unterweisung?	wer=Linus Tannreich
+pers-f7	kurz	PSA-Kosten 2026	betrag=440
+pers-f7	rede	Für das Budget im nächsten Jahr brauche ich, was wir heuer für Schutzkleidung ausgegeben haben	betrag=440
+pers-f7	rede	Die Buchhaltung hat nachgehakt, was haben uns eigentlich die Helme in diesem Jahr gekostet?	betrag=100
+pers-f7	anders	Wie viel Geld ging 2026 für Westen und Helme drauf?	betrag=440
+pers-f7	anders	Was haben wir letztes Jahr für Sicherheitsklamotten bezahlt?	betrag=999
+pers-f7	mundart	Was hän mir des Johr für d Schutzsache zahlt?	betrag=440
+pers-f7	mundart	Wat ham die Warnwesten dieses Jahr jekostet?	betrag=340
+pers-f7	diktat	was kostet uns die schutz ausrüstung dieses jahr	betrag=440
+pers-f7	diktat	wie teuer war die helm bestellung im november	betrag=100
+pers-f7	wenigdeutsch	Helm Weste Geld dieses Jahr?	betrag=440
+pers-f17	kurz	ausgegebene Helme	wer=Enno Sandmark, Alba Testmann; zahl=2
+pers-f17	rede	Ich räum gerade das Lager auf, sag mir mal, was Enno alles von uns bekommen hat	ding=Warnweste, Helm
+pers-f17	rede	Falls bei der Kontrolle jemand fragt, hat Alba eigentlich einen Helm von uns erhalten und wann?	ja=ja; tag=05.11.2026
+pers-f17	anders	Wer hat eine Übergabe noch nicht quittiert?	wer=Enno Sandmark; ding=Helm
+pers-f17	anders	Wie viele Westen haben wir Enno in die Hand gedrückt?	zahl=2
+pers-f17	mundart	Wos hod de Alba von uns griagt?	ding=Helm
+pers-f17	mundart	Hätt dr Linus vun uns ne Helm jekräje?	ja=nein
+pers-f17	diktat	wann hat enno den helm bekommen	tag=10.12.2026
+pers-f17	diktat	sind die westen für enno schon bestätigt	ja=ja
+pers-f17	wenigdeutsch	Wer Helm bekommen?	wer=Enno Sandmark, Alba Testmann
+pers-f38	kurz	Helme im Lager	fehlt=ja
+pers-f38	rede	Morgen kommt vielleicht eine Aushilfe, haben wir überhaupt noch einen Helm übrig im Regal?	fehlt=ja
+pers-f38	rede	Ich will nichts unnötig nachbestellen, wie viele Schutzhelme liegen denn noch bei uns rum?	fehlt=ja
+pers-f38	anders	Kann ich Dario noch einen Kopfschutz aus dem Vorrat geben?	fehlt=ja
+pers-f38	anders	Ist der im November georderte Helm inzwischen eingetroffen?	ja=nein
+pers-f38	mundart	Wie vill Helme hammer noch do liije?	fehlt=ja
+pers-f38	mundart	Hamma no Warnwesten auf Lager oder san de aus?	fehlt=ja
+pers-f38	diktat	welche helme sind noch im bestand	fehlt=ja
+pers-f38	diktat	wie viele warn westen haben wir noch vorrätig	fehlt=ja
+pers-f38	wenigdeutsch	Helm noch da wie viel?	fehlt=ja
+pers-f12	kurz	wer hat Kettensägenschein	wer=Alba Testmann
+pers-f12	rede	Im Wald an der Strecke muss was weg, wer von uns darf denn mit der Säge ran?	wer=Alba Testmann
+pers-f12	rede	Der Auftraggeber will Namen sehen, bei wem ist der Sipo-Schein gerade noch gültig?	wer=Enno Sandmark, Alba Testmann; nicht=Linus Tannreich
+pers-f12	anders	Wer besucht zurzeit den Kurs für Ersthelfer?	wer=Alba Testmann
+pers-f12	anders	Wer kann nach dem 20. Dezember noch eine gültige Sicherungsposten-Bescheinigung vorzeigen?	wer=Alba Testmann; nicht=Enno Sandmark, Linus Tannreich
+pers-f12	mundart	Wer hod an gültign Sipo-Schein?	wer=Enno Sandmark, Alba Testmann; nicht=Linus Tannreich
+pers-f12	mundart	Hätt dr Arvid ne Kettesägeschein?	ja=nein
+pers-f12	diktat	hat jemand einen schweißer schein	leer=ja
+pers-f12	diktat	hat linus noch einen gültigen sipo schein	ja=nein
+pers-f12	wenigdeutsch	Säge Schein, wer haben?	wer=Alba Testmann
+pers-f35	kurz	Akte Linus Lücken	ding=Sipo-Schein
+pers-f35	rede	Ich geh gerade die Personalordner durch, was ist bei Linus nicht in Ordnung?	ding=Sipo-Schein
+pers-f35	rede	Bei der Prüfung nächste Woche will ich nicht blöd dastehen, fehlt in Darios Unterlagen der Sipo-Schein?	ja=ja
+pers-f35	anders	Was haben wir von Piet noch gar nicht abgeheftet, was Pflicht wäre?	ding=Sipo-Schein
+pers-f35	anders	Ist bei Alba der Pflichtnachweis vorhanden?	ja=ja
+pers-f35	mundart	Fehlt beim Enno sim Ordner es Föteli?	ja=nein
+pers-f35	mundart	Wat fehlt denn beim Joris in de Unterlagen, wat Pflicht is?	ding=Sipo-Schein
+pers-f35	diktat	fehlt in der akte von cleo ein pflicht nachweis	ja=ja; ding=Sipo-Schein
+pers-f35	diktat	ist bei alba ein foto in der akte	ja=nein
+pers-f35	wenigdeutsch	Elif Papier was fehlt?	ding=Sipo-Schein
+pers-f23	kurz	ohne Profilfoto	zahl=10; nicht=Enno Sandmark
+pers-f23	rede	Für die neue Teamübersicht brauche ich Bilder, wen muss ich da noch um eins bitten?	zahl=10; nicht=Enno Sandmark
+pers-f23	rede	Ich meine, Alba hätte nie eins hochgeladen, stimmt es, dass da noch kein Bild ist?	ja=ja
+pers-f23	anders	Wer hat schon ein Bild von sich in der App?	wer=Enno Sandmark
+pers-f23	anders	Bei wie vielen Leuten sieht man nur einen leeren Kreis statt Gesicht?	zahl=10
+pers-f23	mundart	Hod da Enno a Buidl drin?	ja=ja
+pers-f23	mundart	Wer hätt noch kei Foti dinne?	zahl=10; nicht=Enno Sandmark
+pers-f23	diktat	hat linus ein profil foto	ja=nein
+pers-f23	diktat	wie viele haben schon ein profilbild	zahl=1; wer=Enno Sandmark
+pers-f23	wenigdeutsch	Foto nicht da, wer?	zahl=10; nicht=Enno Sandmark
+pers-f13	kurz	wer macht Lohn	wer=Beispiel Lohn
+pers-f13	rede	Ich hab eine Frage zu meiner Abrechnung weitergereicht bekommen, an wen im Büro schicke ich die?	wer=Beispiel Lohn
+pers-f13	rede	Jemand will einen Einsatz verschieben, wer ist bei uns denn die Einsatzleitung?	wer=Muster Planerin
+pers-f13	anders	Wer kümmert sich um die Disposition?	wer=Muster Planerin
+pers-f13	anders	Welche Aufgabe hat Beispiel Lohn bei uns?	ding=Lohn
+pers-f13	mundart	Wer isch bi eis fürs Geld zueständig?	wer=Beispiel Lohn
+pers-f13	mundart	An wen mussick mir wenden wejen de Einsatzplanung?	wer=Muster Planerin
+pers-f13	diktat	wer ist einsatz leiter	wer=Muster Planerin
+pers-f13	diktat	wer im büro ist für die fahrzeuge zuständig	fehlt=ja
+pers-f13	wenigdeutsch	Chef Plan wer ist?	wer=Muster Planerin
+pers-f20	kurz	unbezahlt frei wer	leer=ja
+pers-f20	rede	Die Lohnabrechnung steht an, muss ich bei irgendwem Tage ohne Bezahlung abziehen?	leer=ja
+pers-f20	rede	Ich hab läuten hören, Piet wolle ohne Lohn pausieren, ist da was eingetragen?	leer=ja
+pers-f20	anders	Hat sich jemand freistellen lassen, ohne Geld zu bekommen?	leer=ja
+pers-f20	anders	Nimmt Linus nächste Woche etwa Tage ohne Gehalt?	ja=nein
+pers-f20	mundart	Hod wer frei ohne Zoin?	leer=ja
+pers-f20	mundart	Is eener diesen Monat ohne Kohle zuhause jeblieben, uff eigenen Wunsch?	leer=ja
+pers-f20	diktat	hat bruno unbezahlten urlaub	ja=nein
+pers-f20	diktat	wie viele unbezahlte tage gab es dieses jahr	zahl=0
+pers-f20	wenigdeutsch	Frei kein Geld, wer?	leer=ja
+pers-f22	kurz	fehlende Krankschreibungen	fehlt=ja
+pers-f22	rede	Linus ist ja schon länger krank gemeldet, ist denn das Attest vom Doktor angekommen?	fehlt=ja
+pers-f22	rede	Für die Lohnstelle muss ich wissen, von wem noch ein ärztlicher Zettel aussteht	fehlt=ja
+pers-f22	anders	Hat Enno für die Tage im November ein Attest abgegeben?	fehlt=ja
+pers-f22	anders	Wer schuldet uns noch die AU?	fehlt=ja
+pers-f22	mundart	Fehlt no vo irgendwem der Arztzettl?	fehlt=ja
+pers-f22	mundart	Hätt dr Linus sing Attest jescheck?	fehlt=ja
+pers-f22	diktat	bei wem fehlt die bescheinigung vom arzt	fehlt=ja
+pers-f22	diktat	liegt von enno für den zweiundzwanzigsten ein attest vor	fehlt=ja
+pers-f22	wenigdeutsch	Arzt Papier wer nicht geben?	fehlt=ja
+pers-f18	kurz	wer ohne Vertrag	leer=ja
+pers-f18	rede	Vor dem Jahreswechsel prüfe ich die Unterlagen, gibt es jemanden, bei dem gar kein Arbeitsvertrag hinterlegt ist?	leer=ja
+pers-f18	rede	Piet kam ja eher nebenbei dazu, hat der überhaupt einen Vertrag eingetragen?	ja=ja; ding=Minijob
+pers-f18	anders	Arbeitet irgendwer bei uns ohne festgehaltene Anstellungsart?	leer=ja
+pers-f18	anders	Ist bei Dario geklärt, wie er angestellt ist?	ja=ja; ding=Minijob
+pers-f18	mundart	Fehlt bei oam no da Vertrog?	leer=ja
+pers-f18	mundart	Hätt dr Bruno ne Vertrach drin?	ja=ja; ding=Teilzeit
+pers-f18	diktat	bei wem fehlt noch der vertrag	leer=ja
+pers-f18	diktat	hat cleo einen vertrag hinterlegt	ja=ja; ding=Vollzeit
+pers-f18	wenigdeutsch	Vertrag nicht haben, wer?	leer=ja
+pers-f11	kurz	Telefonnummer von Arvid	fehlt=ja
+pers-f11	rede	Der Kunde steht schon am Tor und wartet, gib mir schnell die Nummer von Enno	fehlt=ja
+pers-f11	rede	Ich erreiche Joris nicht über die App, hast du irgendwo eine Handynummer hinterlegt?	fehlt=ja
+pers-f11	anders	Wie kann ich Cleo gerade anrufen?	fehlt=ja
+pers-f11	anders	Unter welcher Rufnummer kriege ich Sverre?	fehlt=ja
+pers-f11	mundart	Wos is em Linus sei Nummer?	fehlt=ja
+pers-f11	mundart	Hesch mer d Natelnummer vom Dario?	fehlt=ja
+pers-f11	diktat	wie ist die handy nummer von elif	fehlt=ja
+pers-f11	diktat	gib mir mal die telefon nummer von bruno	fehlt=ja
+pers-f11	wenigdeutsch	Piet Telefon Nummer bitte?	fehlt=ja
+pers-f30	kurz	Adresse von Elif	fehlt=ja
+pers-f30	rede	Ich will Linus eine Genesungskarte schicken, wohin muss die denn?	fehlt=ja
+pers-f30	rede	Falls draußen mal was passiert, wen sollen wir bei Joris benachrichtigen?	fehlt=ja
+pers-f30	anders	Wo wohnt Arvid?	fehlt=ja
+pers-f30	anders	Welche Kontaktperson für den Ernstfall steht bei Alba drin?	fehlt=ja
+pers-f30	mundart	Wo wohnt denn dr Sverre?	fehlt=ja
+pers-f30	mundart	Wat is bei de Cleo als Notfallkontakt drin, sach ma	fehlt=ja
+pers-f30	diktat	welche anschrift hat dario	fehlt=ja
+pers-f30	diktat	notfall kontakt von enno zeigen	fehlt=ja
+pers-f30	wenigdeutsch	Bruno Haus wo?	fehlt=ja
+frei-f7	kurz	wer ohne Telefonnummer	fehlt=ja
+frei-f7	rede	Ich will eine Rundruf-Liste bauen, bei welchen Kollegen ist denn keine Nummer eingetragen?	fehlt=ja
+frei-f7	rede	Weil heute früh keiner drangegangen ist, sag mir, von wem wir gar keinen Telefonkontakt haben	fehlt=ja
+frei-f7	anders	Wen könnten wir im Notfall gar nicht anrufen?	fehlt=ja
+frei-f7	anders	Sind alle Leute mit einer Handynummer erfasst?	fehlt=ja
+frei-f7	mundart	Bi wem fehlt no d Nummere?	fehlt=ja
+frei-f7	mundart	Von wem hamma koa Telefonnummer ned?	fehlt=ja
+frei-f7	diktat	welche mitarbeiter haben keine telefon nummer	fehlt=ja
+frei-f7	diktat	fehlt bei piet die handynummer	fehlt=ja
+frei-f7	wenigdeutsch	Wer kein Telefon Nummer?	fehlt=ja
+pers-f16	kurz	nächste Geburtstage	fehlt=ja
+pers-f16	rede	Ich würde gern rechtzeitig Kuchen besorgen, wer wird denn als Nächstes ein Jahr älter?	fehlt=ja
+pers-f16	rede	Alba sagte neulich was von feiern, wann hat Alba eigentlich Geburtstag?	fehlt=ja
+pers-f16	anders	Wem sollten wir noch im Dezember gratulieren?	fehlt=ja
+pers-f16	anders	Wie alt wird Enno demnächst?	fehlt=ja
+pers-f16	mundart	Wer hod boid Geburtstog?	fehlt=ja
+pers-f16	mundart	Hätt eine diese Woch Jebootsdaach?	fehlt=ja
+pers-f16	diktat	wann hat linus geburtstag	fehlt=ja
+pers-f16	diktat	hat diesen monat jemand geburtstag	fehlt=ja
+pers-f16	wenigdeutsch	Geburtstag wer kommt?	fehlt=ja
+pers-f10	kurz	wer ist neu	fehlt=ja
+pers-f10	rede	Ich will die Begrüßungsmappen vorbereiten, ist in letzter Zeit jemand dazugekommen?	fehlt=ja
+pers-f10	rede	Draußen kennt angeblich keiner Dario, ist Dario erst seit kurzem dabei?	fehlt=ja
+pers-f10	anders	Wer hat zuletzt bei uns angefangen?	fehlt=ja
+pers-f10	anders	Wie viele Zugänge gab es 2026?	fehlt=ja
+pers-f10	mundart	Hamma wen Neien kriagt?	fehlt=ja
+pers-f10	mundart	Isch öpper frisch bi eis iigstiege?	fehlt=ja
+pers-f10	diktat	wer ist seit diesem monat neu dabei	fehlt=ja
+pers-f10	diktat	wurde seit november jemand neu eingestellt	fehlt=ja
+pers-f10	wenigdeutsch	Neu Kollege gibt es?	fehlt=ja
+pers-f21	kurz	wer ist ausgeschieden	fehlt=ja
+pers-f21	rede	Ich miste gerade die Verteiler aus, wer hat die Firma eigentlich verlassen?	fehlt=ja
+pers-f21	rede	Von Piet habe ich ewig nichts gesehen, ist Piet überhaupt noch bei uns oder schon weg?	fehlt=ja
+pers-f21	anders	Wer hat dieses Jahr gekündigt?	fehlt=ja
+pers-f21	anders	Wie viele Abgänge hatten wir 2026?	fehlt=ja
+pers-f21	mundart	Is wer furt ganga?	fehlt=ja
+pers-f21	mundart	Hätt eine bei uns opjehürt?	fehlt=ja
+pers-f21	diktat	zeig mir die ausgetretenen mitarbeiter	fehlt=ja
+pers-f21	diktat	wann ist der letzte bei uns ausgetreten	fehlt=ja
+pers-f21	wenigdeutsch	Wer weg von Firma?	fehlt=ja
+nb-f13	kurz	wer darf planen	-
+nb-f13	rede	Ich soll eine Vertretung einarbeiten, sag mir, welche Rolle man braucht, um am Wochenplan etwas ändern zu dürfen	-
+nb-f13	rede	Enno hat gefragt, ob man als normaler Mitarbeiter selbst Schichten eintragen kann, geht das?	-
+nb-f13	anders	Wem ist es erlaubt, Leute auf Baustellen zu setzen?	-
+nb-f13	anders	Kann jemand mit der Lohnrolle im Kalender der Baustellen herumschreiben?	-
+nb-f13	mundart	Wer derf denn eigentlich an de Plan ran?	-
+nb-f13	mundart	Welle Rolle cha Urlaub bewillige?	-
+nb-f13	diktat	welche rolle darf den plan schreiben	-
+nb-f13	diktat	darf der einsatzleiter auch lohn daten ändern	-
+nb-f13	wenigdeutsch	Plan ändern wer darf?	-
+nb-f14	kurz	fehlende Daten	ding=Übungstal Tunnel
+nb-f14	rede	Bevor ich den Wochenplan rausschicke, bei welcher Baustelle ist denn noch gar kein Treffpunkt eingetragen?	ding=Übungstal Tunnel
+nb-f14	rede	Mir meckert einer, die Angaben seien lückenhaft, was ist beim Tunnel im Übungstal nicht ausgefüllt?	ding=Treffpunkt
+nb-f14	anders	Wo ist diese Woche noch ein Posten ohne Namen?	ort=Musterstadt Gbf, Beispielhausen Bf; zahl=2
+nb-f14	anders	Ist für Testdorf BÜ hinterlegt, wo man sich trifft?	ja=ja; ort=Tor Nord
+nb-f14	mundart	Wo fehlt denn no dr Treffpunkt?	ding=Übungstal Tunnel
+nb-f14	mundart	Wat is am Freitag in Beispielhausen noch nich besetzt?	ding=SAKRA
+nb-f14	diktat	bei welchem einsatz steht diese woche kein treffpunkt drin	ding=Übungstal Tunnel
+nb-f14	diktat	fehlt für musterstadt morgen noch jemand	ja=ja; ding=SIPO
+nb-f14	wenigdeutsch	Treffpunkt wo nicht da?	ding=Übungstal Tunnel

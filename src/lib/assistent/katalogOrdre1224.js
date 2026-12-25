@@ -5,6 +5,7 @@
 //  comme une question (« Trag die fehlenden Stundensätze ein » → « Ist-Zeiten im Dezember: nichts offen »). Ici une phrase qui EST un ordre
 //  du catalogue, mot pour mot ou dite un peu autrement, se reconnaît d'abord. Une vraie question ne l'est jamais. Pur : rien n'est lu ni écrit.
 // ============================================================
+import { tagesFrage, ohneBitte } from "./tagesFrage1225.js";
 import { fragenAn } from "./wissen/fragen/schalter.js";
 import { normalisieren } from "./lesehilfe.js";
 import { SMART_KATALOG, ART } from "../smart/katalog.js";
@@ -29,7 +30,7 @@ const index = () => (_index = _index || SMART_KATALOG.filter((e) => e.art === AR
 
 /** L'ordre du catalogue que dit cette phrase : { id, satz, regel, genau }, sinon `null`. */
 export function katalogOrdre(text) {
-  if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t) || kolonneSatz(t)) return null;
+  if (!fragenAn()) return null; const t = txt(text); if (tagesFrage(t) || ohneBitte(t)) return null; if (!t || t.length > 200 || /\?\s*$/u.test(t) || kolonneSatz(t)) return null;
   const erstes = normalisieren(t).split(/[^a-z0-9]+/).filter(Boolean)[0]; if (!erstes || FRAGE.test(erstes)) return null;
   const auf = schirmWort(t) || knopfWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre

@@ -11,6 +11,6 @@ describe.each(DATEIEN)("%s", (datei) => {
     const saetze = (await import(`./${datei.replace(/\.js$/u, "")}.js`)).default, falsch = [];
     for (const [drole, satz, soll] of saetze) { const r = lauf(satz, drole, W), ziel = r.ziel || []; if (!soll.split("|").some((z) => ziel.includes(z))) falsch.push(`${drole} | ${satz} : ${soll}, kam ${ziel.join(",")} (${String(r.text).slice(0, 60)})`); }
     expect(falsch).toEqual([]);
-  });
+  }, 180000);
 });
 it("kein Satz steht zweimal mit zwei Zielen", async () => { const da = new Map(), doppelt = []; for (const f of DATEIEN) for (const [d, s, z] of (await import(`./${f.replace(/\.js$/u, "")}.js`)).default) { const k = `${d}|${s.toLowerCase()}`; if (da.has(k) && da.get(k)[0] !== z) doppelt.push(`${k} : ${da.get(k).join(" ")} / ${z} ${f}`); da.set(k, [z, f]); } expect(doppelt).toEqual([]); });

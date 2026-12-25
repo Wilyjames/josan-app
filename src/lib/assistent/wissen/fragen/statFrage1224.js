@@ -24,6 +24,7 @@ export function zeitenLesen(t, zeit) {
   const alle = (re, von) => { for (const m of t.matchAll(re)) { const p = von(m); if (p) dazu(m.index, p); } };
   const jahr = (/\b(20\d{2})\b/.exec(t) || [])[1], monateDa = zeit.monate || [], nameVon = (w) => monateDa.find((mk) => { const n = flach(MONATE[+mk.slice(5) - 1]); return w === n || (w.length >= 3 && n.startsWith(w.slice(0, 3)) && (n.startsWith(w) || w.startsWith(n))); });
   alle(/\bq ?([1-4])\b(?: ?(?:von |in )?(20\d{2}|\d{2}\b))?/g, (m) => quart(m[2] ? (+m[2] < 100 ? 2000 + +m[2] : +m[2]) : jahr ? +jahr : +m[1] > Q ? J - 1 : J, +m[1]));
+  alle(/\b([1-4]) ?(?:te[ns]?|e?s)? ?(?:quartal|vierteljahr)(?: (20\d{2}))?/g, (m) => quart(m[2] ? +m[2] : +m[1] > Q ? J - 1 : J, +m[1]));   // S2 25.12 : « im 4. Quartal 2026 » zählte das ganze Jahr
   alle(/\b(erste|zweite|dritte|vierte|letzte|vorige|vergangene|dies|diese|aktuelle|laufende)[nmrs]* (?:quartal|vierteljahr)(?: (20\d{2}))?/g, (m) => { const n = ["erste", "zweite", "dritte", "vierte"].indexOf(m[1]) + 1; return n ? quart(m[2] ? +m[2] : n > Q ? J - 1 : J, n) : /letzt|vorig|vergang/.test(m[1]) ? quart(J, Q - 1) : quart(J, Q); });
   alle(/\b(fruh|fruhling|fruhjahr|sommer|herbst|winter)s?quartal/g, (m) => { const q = JAHRESZEIT[m[1]]; return quart(q > Q ? J - 1 : J, q); });
   if (!out.length && /\b(?:im|das|pro) quartal\b|\bquartalsbericht/.test(t)) dazu(0, quart(J, Q));

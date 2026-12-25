@@ -9,14 +9,14 @@ import { ansichtOffen, rechtOderStandard } from '../../../../lib/rechteSpeicher.
 import { echteEreignisse, istEinteilung, tagWort } from '../klareSaetze.js'
 import { abgeleiteteSid } from '../../../../lib/schichtId.js'
 import { lohnfeld, nurTechnik, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
-export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
+export const NACH = { material: 'material', fuhrpark: 'fuhrpark', fahrgemeinschaft: 'fahrgemeinschaft', projekte: 'projektmanager', verwaltung: 'verwaltung', bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
 const DROLE = { administrator: 'master', ln_manager: 'lnb' }
 /* Lohn: dieselben Bereiche wie lesen/fil.js (dort nicht ausgeführt), dazu die hinterlegten Lohnkosten */
 const LOHN = new Set(['zeitbefund', 'geld', 'steuerfaelle', 'abschluss', 'monatsabschluss', 'bueroabschluss', 'lohnfreigabe', 'erloeszuordnung'])
-const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'lohnkosten_hinterlegt'
-const ERSATZ = { schicht_bestaetigt: 'Schicht bestätigt', schicht_abgelehnt: 'Schicht abgelehnt', schicht_pendeln: 'Schicht beantwortet: pendelt', plan_woche_ersetzt: 'Woche im Plan ersetzt', plan_material_zugeordnet: 'Material im Plan zugeordnet', vertrag_kontingent_freigabe: 'Stundenkontingent freigegeben', vertrag_kontingent_freigabe_zurueck: 'Freigabe des Stundenkontingents zurückgenommen', ausstand_automatisch_beiseitegelegt: 'Ausstehende Änderung beiseitegelegt' }
+export const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'lohnkosten_hinterlegt'
+const ERSATZ = { schaden_gemeldet: 'Schaden gemeldet', problem_gemeldet: 'Problem gemeldet', schicht_bestaetigt: 'Schicht bestätigt', schicht_abgelehnt: 'Schicht abgelehnt', schicht_pendeln: 'Schicht beantwortet: pendelt', plan_woche_ersetzt: 'Woche im Plan ersetzt', plan_material_zugeordnet: 'Material im Plan zugeordnet', vertrag_kontingent_freigabe: 'Stundenkontingent freigegeben', vertrag_kontingent_freigabe_zurueck: 'Freigabe des Stundenkontingents zurückgenommen', ausstand_automatisch_beiseitegelegt: 'Ausstehende Änderung beiseitegelegt' }
 const zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`
 const klein = (n) => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim()
 /** Les domaines où `ref` est le numéro d'UNE chose (dans plan, c'est la semaine ; dans stammdaten, une personne). */
@@ -65,7 +65,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
     nrZeile++
     if (!z.aktion || doppelt.has(z) || nurTechnik(z.aktion, z.details)) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
-    const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
+    const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { ...(z.id ? { id: String(z.id) } : {}), t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
     if (GLEIS[dom]) e.gleis = GLEIS[dom]
     if (lohn) Object.assign(e, { text: 'Lohnbereich: ein Vorgang, der Inhalt bleibt geschlossen', geschlossen: true, wer: null })
     else {
