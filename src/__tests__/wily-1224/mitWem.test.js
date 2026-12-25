@@ -1,0 +1,3 @@
+// S5 · 25.12.2026 (FONCTIONS-2) — « Mit wem arbeitete ich am Freitag » garde « mit wem », et le jour passé.
+import { it, expect } from "vitest"; import { schriftlich } from "../../lib/assistent/gesprochen.js";
+it.each([["Mit wem arbeitete ich am Freitag", /^⇢ma-f17 am letzten freitag/i], ["Mit wem hab ich gestern gearbeitet?", /^⇢ma-f17.*gestern/i], ["Mit wem habe ich am Dienstag zusammen gearbeitet?", /^⇢ma-f17 am letzten dienstag/i], ["Mit wem arbeite ich am Montag?", /^⇢ma-f17(?!.*letzten).*montag/i]])("« %s »", (q, soll) => expect(schriftlich(q, { personen: [], baustellen: [] }, null)).toMatch(soll));

@@ -311,6 +311,7 @@ export const AKTION_LABEL = {
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
+  baustellen_adresse_geaendert: "Baustellen-Adresse geändert", // 25.12.2026 JUMEAU-3 : eingetragen aus dem Digitalen Zwilling (loesen/u-stamm-tueren.js)
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
@@ -332,6 +333,7 @@ export const AKTION_LABEL = {
   bericht_geloescht: "Bericht gelöscht",
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
+  bestaetigung_erinnert_zurueck: "Erinnerung an die Bestätigung zurückgezogen",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
   bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", lohn_freigaben_umbenannt: "Lohnfreigaben auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten) ; R3.3 (27.10.2026) : zeitbefunde/lohn_sonderfaelle/lohn_freigaben (client et mitarbeiter_umbenennen)
   bewegung_geloescht: "Bewegung gelöscht",
@@ -440,6 +442,7 @@ export const AKTION_LABEL = {
   // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
   nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_massnahme_frist: "Frist der Maßnahme geändert",
   nichtkonformitaet_massnahme_ergebnis: "Ergebnis der Maßnahme eingetragen",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
