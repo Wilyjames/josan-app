@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — LES OUTILS COMMUNS DU GROUPE « projekt » : lire un magasin sans confondre « tombé » et « rien », trouver un projet, un Kunde, une semaine.
-import { txt, klein, stand, kwIm, nein, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, klein, orteImSatz, stand, kwIm, nein, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoDay, anzeigeTag } from "../../../lib/dates.js";
 
 export const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und ${l.length - n} weitere` : l.join(" · "));
@@ -42,6 +42,8 @@ export function projektFinden(satz, projekte) {
 }
 export const projektZeile = (p) => [projektName(p), nummern(p), txt(p.kunde)].filter(Boolean).join(", ");
 /** `{ projekt }`, ou `{ halt, zeilen }` avec ce qui existe et une phrase complète. */
+/** Wer die Baustelle nennt statt des Projekts, findet sie auf der Karte wieder (sonst hält die Wache die Karte auf, S5 25.12). */
+export const mitOrt = (z, o) => { const gesagt = orteImSatz(o.satz, o.welt)[0]; return gesagt && !z.some(([, w]) => txt(w).includes(gesagt)) ? [...z, ["Baustelle", gesagt]] : z; };
 export function einProjekt(satz, projekte, bsp) {
   const r = projektFinden(satz, projekte); if (r.projekt) return r;
   if (r.mehrere.length) return { halt: `Mehrere Projekte passen. Nenn bitte die Nummer. ${bsp}`, zeilen: [["Passt", kurz(r.mehrere.map(projektZeile))]] };
