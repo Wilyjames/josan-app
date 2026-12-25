@@ -3,7 +3,7 @@ import { it, expect, vi, beforeEach, afterEach, describe } from "vitest";
 import { MEM, setDemo } from "../../../storage.js"; import { schalterLeserSetzen } from "../../../schalterKarte.js";
 const KARTE = {}; vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
 const PLAN = vi.hoisted(() => ({ weeks: [] })); vi.mock("../../../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => PLAN.weeks.map((w) => w.tag) }, wochenLesen: async () => PLAN.weeks }));
-const POST = vi.hoisted(() => ({ da: [] })); vi.mock("../../../../modules/notifications/repository.js", async (o) => { const m = await o(); return { ...m, notificationsRepository: { ...m.notificationsRepository, sende: async (n) => { POST.da.push(n); return n; }, zurueckziehen: async (id) => { POST.da = POST.da.filter((n) => n.id !== id); } } }; });
+const POST = vi.hoisted(() => ({ da: [], stoss: 0 })); vi.mock("../../../../modules/notifications/repository.js", async (o) => { const m = await o(); return { ...m, notificationsRepository: { ...m.notificationsRepository, sende: async (n) => { POST.da.push(n); return n; }, zurueckziehen: async (id) => { if (POST.stoss > 0) { POST.stoss -= 1; throw new Error("Kollision: state:notifv2"); } POST.da = POST.da.filter((n) => n.id !== id); } } }; });
 schalterLeserSetzen(() => KARTE);
 const { LOESUNGEN, ressourcenWissenSetzen } = await import("../u-ressourcen.js"), { TUEREN } = await import("../u-ressourcen-tueren.js"), { loesungFehler, URSACHEN } = await import("../vertrag.js"), { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen, tuerenSetzen } = await import("../ausfuehren.js");
 const { MATERIAL_KEY } = await import("../../../../modules/material/repository.js"), { FUHRPARK_KEY } = await import("../../../../modules/fuhrpark/repository.js"), { artikelStand } = await import("../../../../modules/material/logic.js"), { VERWALTUNG_KEY } = await import("../../../../modules/verwaltung/repository.js"), { FUELREQ_KEY } = await import("../../../../modules/kraftstoff/repository.js");
@@ -63,6 +63,9 @@ describe("Fuhrpark", () => {
 });
 
 describe("Material", () => {
+  it("Rückgängig trifft auf jemand anderen, der gerade schreibt : noch einmal, keine Nachricht bleibt liegen", async () => {
+    const r = await druck("uebernahme", "uebernahme-erinnern", [{ id: "fahrzeug:f1" }], "fuhrpark"); expect(r.ok).toBe(true); const vor = POST.da.length; expect(vor).toBeGreaterThan(0); POST.stoss = 2; const z = await r.weg(); expect([z.ok, POST.da.length, POST.stoss]).toEqual([true, vor - 1, 0]);
+  });
   it("Bestand : Lieferung, neu gezählt, Mindestbestand, und die Aufgabe zum Nachbestellen", async () => {
     let r = await druck("bestand", "bestand-lieferung", ["artikel:g"], "material", "25"); expect(art("g").bestand).toBe(45); await r.weg(); expect(art("g").bestand).toBe(20); r = await druck("bestand", "bestand-gezaehlt", ["artikel:l"], "material", "10"); expect(stand("l").imLager).toBe(10); expect(art("l").bestand).toBe(19); await r.weg(); r = await druck("bestand", "bestand-mindest", ["artikel:g"], "material", "15"); expect(art("g").mindest).toBe(15);
     expect((await druck("bestand", "bestand-lieferung", ["artikel:g"], "material", "viele")).text).toBe("Bitte eine Zahl eintragen."); await r.weg(); r = await druck("bestand", "bestand-bestellen", ["artikel:g", "artikel:l"], "material"); expect(r).toMatchObject({ getan: ["artikel:g"], nicht: [["artikel:l", "Der Bestand reicht wieder."]], namen: ["10 × Absperrgitter (im Lager 20, mindestens 30)"] }); expect(await r.weg()).toMatchObject({ ok: true });

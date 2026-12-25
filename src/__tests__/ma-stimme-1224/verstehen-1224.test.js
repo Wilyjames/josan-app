@@ -37,3 +37,12 @@ it("« je connais » d'une vieille couche ne bloque plus ma lecture : arbeiten o
   for (const q of ["Habe ich morgen frei?", "Wie viele Überstunden habe ich?", "Wann fahren wir morgen los?"]) expect([q, maStimme(q, wie)]).toEqual([q, null]);
   expect(maStimme("morgen ich arbeit oder frei", { kennt: () => true, befehl: () => true })).toBe(null);
 });
+it("Z0 25.12 : ein Schein ist keine neue Krankmeldung, ein angekommenes Ding bin nicht ich, zwei Tage bleiben zwei", () => {
+  const wie = { kennt: () => true, befehl: () => false };
+  for (const q of ["hier ist das foto vom arzt", "voici la photo du médecin"]) expect([q, maStimme(q, wie)]).toEqual([q, "Hier ist mein Krankenschein"]);
+  for (const q of ["mon Krankenschein est arrivé ?", "mon arrêt de travail est arrivé"]) expect([q, maStimme(q, wie)]).toEqual([q, "Ist mein Krankenschein angekommen?"]);
+  for (const q of ["mes équipements sont arrivés", "die neuen schuhe sind angekommen", "j'ai quelques camions", "sag dem ben er soll das werkzeug mitbringen", "mein bus fährt nicht kann mich jemand aus dem team mitnehmen"]) expect([q, maStimme(q, { kennt: () => false })]).toEqual([q, null]);
+  expect(maStimme("ich bin krank hier ist das attest", wie)).toBe("Ich bin krank"); expect(maStimme("je suis arrivé", wie)).toBe("Ich bin vor Ort");
+  expect(maStimme("frei morgen und übermorgen", wie)).toBe("Habe ich morgen und übermorgen frei?"); expect(maStimme("urlaub acht februar bis neunzehn februar", wie)).toBe("Ich möchte Urlaub vom 8.2. bis 19.2."); expect(maStimme("mit wem arbeite ich dienstag", wie)).toBe("Wer ist am Dienstag mit mir im Team?");
+  expect(meinst("mes équipements sont arrivés")).toBe(null);
+});

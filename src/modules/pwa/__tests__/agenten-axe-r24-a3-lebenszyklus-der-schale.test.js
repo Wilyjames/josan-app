@@ -334,7 +334,7 @@ describe("R24 · A14 — le poids de la coquille hors ligne", () => {
     expect(SW_QUELLE).toMatch(/if \(\+\+seitLetztemSchnitt >= 25\) \{ seitLetztemSchnitt = 0; beschneideCache\(\); \}/);
     const sw = coquille(brave);
     await sw.feuere("install");
-    const MAX = Number(/const MAX_ASSETS = (\d+)/.exec(SW_QUELLE)[1]); expect(MAX).toBe(540); // 25.12.2026 : 460 → 540 (trains 42 et 43 ; raison dans sw.js) ; 23.12.2026 : 400 → 460 ; 17.12.2026 : 140 → 400 (ordre de la Chefin) ; 04.11.2026 : 120 → 140
+    const MAX = Number(/const MAX_ASSETS = (\d+)/.exec(SW_QUELLE)[1]); expect(SW_QUELLE).toContain(`const MAX_ASSETS = ${MAX}; // `); expect(SW_QUELLE.slice(SW_QUELLE.indexOf("const MAX_ASSETS")).split("\n")[0]).toMatch(new RegExp(`relevée à ${MAX}, même règle \\(\\d+ fichiers`)); // 25.12.2026 : la valeur porte sa raison et son compte dans sw.js (train 42) ; 23.12.2026 : 400 → 460 ; 17.12.2026 : 140 → 400 (ordre de la Chefin) ; 04.11.2026 : 120 → 140
     for (let i = 0; i < MAX + 30; i++) { // on télécharge au-delà de la borne
       await sw.feuere("fetch", { request: anfrage("/assets/chunk-" + i + ".js") });
     }

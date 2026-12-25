@@ -28,13 +28,13 @@ export const LOESUNGEN = Object.freeze([
   { ...AD, id: "adresse-plan", kurz: "Übernehmen", haupt: true, passt: gefunden, porte: "stammAdressePlan",
     knopf: (_n, l) => { const o = orte(l); return o.length === 1 ? "Adresse aus dem Plan übernehmen" : `${o.length} Adressen aus dem Plan übernehmen`; },
     wirkung: (_n, l) => `${orte(l).slice(0, 3).map((o) => `${o}: ${IM_PLAN.get(o)}`).join(" · ")}. So steht es in einer anderen Woche des Plans. Danach gilt die Adresse für die ganze App.`, args: (l) => ({ dinge: ids(l) }) },
-  { ...AD, id: "adresse-eintragen", kurz: "Eintragen", haupt: true, passt: (d, _wer, l) => BAU(d) && orte(l).length === 1, porte: "stammAdresse", eingabe: ADRESSE,
+  { ...AD, id: "adresse-eintragen", kann: "wfAdresseBaustelleKann", kurz: "Eintragen", haupt: true, passt: (d, _wer, l) => BAU(d) && orte(l).length === 1, porte: "stammAdresse", eingabe: ADRESSE,
     knopf: (_n, l) => `Adresse von ${orte(l)[0]} eintragen`, wirkung: () => "Die Adresse gilt danach für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff und Leistungsnachweis.", args: (l, { eingabe } = {}) => ({ dinge: ids(l), baustelle: orte(l)[0], ...felder(eingabe) }) },
-  { ...AD, id: "adresse-wahl", haupt: true, passt: (d, _wer, l) => BAU(d) && orte(l).length > 1, porte: "stammAdresse", eingabe: [{ id: "baustelle", art: "wahl", wort: "Baustelle", wahl: (l) => orte(l).map((o) => [o, o]) }, ...ADRESSE],
+  { ...AD, id: "adresse-wahl", kann: "wfAdresseBaustelleKann", haupt: true, passt: (d, _wer, l) => BAU(d) && orte(l).length > 1, porte: "stammAdresse", eingabe: [{ id: "baustelle", art: "wahl", wort: "Baustelle", wahl: (l) => orte(l).map((o) => [o, o]) }, ...ADRESSE],
     knopf: (_n, l) => `Eine von ${orte(l).length} Adressen eintragen`, wirkung: () => "Du wählst die Baustelle. Ihre Adresse gilt danach für die ganze App.", args: (l, { eingabe } = {}) => ({ dinge: ids(l), baustelle: txt(eingabe && eingabe.baustelle), ...felder(eingabe) }) },
   { id: "adresse-fragen", kurz: "Nachfragen", ursache: "adresse", recht: null, darf: (wer) => !["einsatzleiter", "qm"].includes(wer.drole), haupt: false, einzeln: true, passt: BAU, porte: "aufgabeGeben",
     knopf: () => "Einsatzleitung nach der Adresse fragen", wirkung: (_n, l) => `Die Einsatzleitung bekommt eine Aufgabe bis morgen, mit ${viele(orte(l).length, "Baustelle", "Baustellen")}.`, args: (l) => ({ dinge: ids(l), an: "einsatzleiter", ursache: "adresse", namen: orte(l) }) },
-  { id: "adresse-person", kurz: "Eintragen", ursache: "adresse", recht: ["verwaltung"], haupt: false, einzeln: true, passt: (d, _wer, l) => PERSON(d) && personen(l).length === 1, porte: "stammStartadresse", eingabe: ADRESSE,
+  { id: "adresse-person", kann: "wfAdressePersonKann", kurz: "Eintragen", ursache: "adresse", recht: ["verwaltung"], haupt: false, einzeln: true, passt: (d, _wer, l) => PERSON(d) && personen(l).length === 1, porte: "stammStartadresse", eingabe: ADRESSE,
     knopf: () => "Startadresse der Person eintragen", wirkung: () => "Die Adresse steht danach in der Personalakte. Die Strecken dieser Person werden neu gerechnet.", args: (l, { eingabe } = {}) => ({ dinge: ids(l), person: personen(l)[0], ...felder(eingabe) }) },
 
   // --- « Ausgabe aus dem Lager fehlt », aber der Artikel ist unter dem Mindestbestand : nachbestellen, wie unter « Bestand ist zu klein »
