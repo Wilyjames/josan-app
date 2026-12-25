@@ -58,10 +58,10 @@ export default function KostenJeAbteilung({ istErreichbar = () => false, goto = 
     ? [{ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: darfMat && geldMat }] : [] });
 
   const quellen = {
-    kraftstoff: darfKf && bereit(qKf) ? { anfragen: (qKf.data && qKf.data.anfragen) || [] } : undefined,
+    kraftstoff: darfKf && bereit(qKf) ? { anfragen: (qKf.data && qKf.data.anfragen) || [], voll: qKf.data || null } : undefined,
     unterkunft: darfUk && bereit(qU) && bereit(qV) && bereit(qZa)
-      ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [] } : undefined,
-    schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [] } : undefined,
+      ? { unterkuenfte: qU.data || [], vertraege: qV.data || [], zahlungen: qZa.data || [], voll: true } : undefined,
+    schulung: darfSchu && bereit(qVw) ? { kostenPositionen: (qVw.data && qVw.data.kostenPositionen) || [], voll: qVw.data || null } : undefined,
     fuhrpark: darfFp && bereit(qFp) ? { kfzKosten: (qFp.data && qFp.data.kfzKosten) || [], voll: qFp.data || null } : undefined,
     ...(matAn ? { material: darfMat && geldMat && bereit(qMat) ? { miete: (qMat.data && qMat.data.miete) || [], heute: mieteHeute(), voll: qMat.data || null } : undefined } : {}),
   };
