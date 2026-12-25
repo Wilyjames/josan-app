@@ -4,7 +4,6 @@
   /* rien à montrer : la phrase suffit, sans grande image ni en-tête d'un tableau sans ligne */
   .shell .content .empty > .empty-ic:not(:has(svg)) { display: none; }
   .shell .content .empty:has(+ .table-scroll), .shell .content .empty:has(> .empty-ic) { font-size: 14px; line-height: 21px; color: var(--tx-muted); }
-  .shell .content .empty + .table-scroll:has(thead):not(:has(tbody tr)) { display: none; }
 
   /* qui est en ligne : une bande, pas une affiche */
   .shell .content .dt-leiste.dt-leiste { gap: 8px; padding: 12px 16px; border-radius: 12px; box-shadow: none; }
