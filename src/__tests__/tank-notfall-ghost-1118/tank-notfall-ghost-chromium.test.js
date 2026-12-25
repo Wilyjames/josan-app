@@ -42,7 +42,9 @@ const kanaele = (c) => { const s = String(c); const m = s.match(/^color\(srgb ([
 
 describe("Tank MA · « Ohne Anfrage getankt? » : un bouton ghost dans le héros sombre, plus un bloc blanc", () => {
   it("le bouton de TankMa.jsx est intact : même classe, même data-a, même texte, même condition", () => {
-    expect(TANK).toContain('{t04 && <button className="mx-btn line mx-hcta" data-a="tkNotfall" onClick={() => setAnsicht("notfall")}>\n            {"Ohne Anfrage getankt?"}\n          </button>}');
+    expect(TANK).toContain('{t04 && <button className="mx-btn line mx-hcta" data-a="tkNotfall" onClick={() => setAnsicht("notfall")}>\n            {maWort("Ohne Anfrage getankt?", "Tanken ohne Anfrage melden")}\n          </button>}');
+    // 25.12 (ma:klare_worte_1225, AUS) : éteint, `maWort` rend le premier mot, celui d'hier ; allumé, le bouton dit ce qu'il fait
+    expect(lies("lib/maWorte1225.js")).toContain("export const maWort = (alt, neu) => (maWorteAn() ? neu : alt);");
     expect(TANK).toContain('<section className="mx-hero mx-tkh">');
     // la règle est scopée au héros du Tank, et ne parle qu'en jetons (la feuille B3 n'admet aucun px)
     const neu = B3.slice(B3.indexOf("/* 18.11.2026 · HOTFIX DESIGN (propriétaire"));
