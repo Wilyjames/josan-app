@@ -93,7 +93,6 @@ export const LN_MODUL_CSS = `
 .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button{background:transparent;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button:hover{color:var(--tinte)}
 .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button.on{background:transparent;color:var(--tinte);border-bottom-color:var(--akzent);box-shadow:none}
-.ln-mgmt[data-anker="ln"]>.plan-toolbar>.btn-dark{display:none}
 .ln-mgmt[data-anker="ln"]>.plan-toolbar>.conf-pill{margin-left:auto}
 .ln-mgmt[data-anker="ln"]>.plan-toolbar>.conf-pill{margin-bottom:6px}
 /* — « heute zuerst » : alertes en filet fin, plus de bannière criarde — */
