@@ -279,7 +279,7 @@ const kartenId = (z, s) => { const b = z.ordre(s); return b && b !== true ? (b.b
 /** K7 25.12 : die Wendungen aus Personal, Dokumenten, Schulung, QM und Audit (voll1224/auftragAmt1225.js) ; nur wenn der Satz wirklich eine Karte ist, und nie, wenn er seine richtige schon hat. */
 /** Der Leser der Büro-Module : eine Frage nur, wo sonst nichts käme ; eine Karte nie an die Stelle einer genauen Karte. */
 function amtNeu(q, z) {
-  const s = amtSatz(q, z); if (!s) return null; const m = mundAmt(q, z), war = kartenId(z, (m && (m.satz || (typeof m === "string" ? m : ""))) || q); if (typeof s !== "string") return !s.vor && (m || war) ? null : s;
+  const s = amtSatz(q, z); if (!s) return null; const m = mundAmt(q, z), war = kartenId(z, (m && (m.satz || (typeof m === "string" ? m : ""))) || q); if (typeof s !== "string") return !s.vor && (m || (war && war !== "wissen")) ? null : s;
   const neu = kartenId(z, s); if (!neu || neu === "wissen" || (war !== neu && !amtStatt(war, neu))) return null; return war === neu ? (m && (m.satz || typeof m === "string") ? null : imDialekt(q, z.welt) === txt(q) ? { satz: q } : { satz: s }) : { satz: s };
 }
 function ausMundAmt(q, z, o) {

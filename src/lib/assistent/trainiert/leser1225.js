@@ -26,7 +26,7 @@ export function klassen(satz, { drole = null, woerter = null } = {}) {
 export const gleich = (a, b) => a === b || GLEICH.some((g) => g.includes(a) && g.includes(b));
 const frage = (x, m, roh, drole) => { if (!drole) return { satz: frageZeigen(M.satz[x.c], { z: m.z }).replace(/ \([^)]*\)\?$/u, "?") }; if (x.id === "frei-f7" && /telefon|handy|nummer/iu.test(roh)) return { satz: "Wer hat keine Telefonnummer?" }; return { satz: frageZeigen(M.satz[x.c], m), ruf: `⇢${x.id} ${roh}${m.zKlar ? ` ${m.zKlar}` : ""}` }; };
 /** @returns [{ satz, sicher, art, ruf?, id }], höchstens drei. `satz` liest der Mensch ; `ruf` (bei Fragen) liest Wily : die Klasse und der gesagte Satz, damit nichts verloren geht. */
-export function trainiert(satz, { drole = null, woerter = null, klar = null, dazu = null } = {}) {
+export function trainiert(satz, { drole = null, woerter = null, klar = null, dazu = null, zu = null } = {}) {
   const roh = String(satz == null ? "" : satz).trim(); if (!M || roh.length < 3 || roh.length > 240) return []; const l = klassen(roh, { drole, woerter }); if (!l.length || l[0].id === "nix") return [];
   const m = marken(roh, woerter, klar), aus = [], c = dazu ? M.id.findIndex((i) => gleich(i, dazu)) : -1;
   // `dazu` (die Gegenprobe) : die Lesart der Regeln steht immer als dritte dabei
@@ -35,7 +35,7 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     if (x.id === "nix" || x.sicher < 0.04) continue;
     if (/^[a-z]+-f\d+$/u.test(x.id)) aus.push({ id: x.id, art: "frage", sicher: x.sicher, ...frage(x, m, roh, drole) });
     else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
-    else { const s = auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
+    else { const s = (zu && zu(x.id)) || auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
     if (aus.length === 3) break;
   }
   // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
