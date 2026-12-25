@@ -22,7 +22,7 @@ const FILMSZ = (() => {
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const q = Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))), l = r.proben || (r.proben = proben(r)); let k = 1; while (k < l.length - 1 && l[k][0] < q) k++; const [q0, x0, y0] = l[k - 1], [q1, x1, y1] = l[k], u = (q - q0) / ((q1 - q0) || 1), d = Wege.bei(r, fahrt(q))[2]; return { x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
   /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
-  const sicht = (p, s) => (!s.weg || (KL[p.art] === 'blatt' && NE) || (p.art === 'person' && (s.mit || []).some(m => FILM.piste(m))) ? 0 : s.stand === 'gemeldet' ? 1 : .8);   /* Was steht, zählt eine Gruppe mit (film-gruppen.js) ; Blätter bewegt der Eintrag im Verlauf (film-gesten.js) */
+  const sicht = (p, s) => (!s.weg || (KL[p.art] === 'blatt' && NE && !/^team:/.test(p.id)) || (p.art === 'person' && (s.mit || []).some(m => FILM.piste(m))) ? 0 : s.stand === 'gemeldet' ? 1 : .8);   /* Was steht, zählt eine Gruppe mit (film-gruppen.js) ; Blätter bewegt der Eintrag im Verlauf (film-gesten.js) ; eine Nachricht im Team steht nicht im Verlauf und fährt darum selbst (JUMEAU-2) */
   /* ---- Die Bilder einer Piste im Zeitfenster ---- */
   function bilder(p) {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
