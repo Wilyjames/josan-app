@@ -541,3 +541,7 @@ Fautes par classe : `wily-fehler/ma1-leser-1907b355.md`.
 ### Essai avec l'IA (accord de COORD, 60 questions au plus), 08:18 : pas de résultat
 30 des 160 phrases où les règles hésitent. 12 appels, 12 refus : le quota du jour était déjà vide. Aucune réponse de l'IA, donc aucun chiffre. À refaire après minuit UTC (01:00), avant les autres essais.
 
+### 09:05 · Garde devant les réponses (9aba4ac522d), les mêmes 573 phrases, clé du lecteur éteinte
+26 des 161 réponses à côté disent maintenant d'elles-mêmes ce qui manque. Trois cartes fausses sont devenues une question en retour. 240 des 246 réponses justes sont identiques, mot pour mot. Réglée sur 1 533 réponses déjà notées : 57 fausses signalées, 4 justes touchées. Pas renoté par des lecteurs : c'est une comparaison des textes.
+Reste : environ 128 réponses à côté, surtout le mauvais sujet et les ordres que personne ne sait encore faire ; elles sont chez leurs fenêtres (`A-COTE-161.md`).
+
