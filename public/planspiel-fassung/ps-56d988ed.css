@@ -411,6 +411,80 @@ body .paar .neben,body .paar .haupt{white-space:normal;line-height:1.2;overflow:
 /* Ein Feld mit Einheit: Die Einheit bleibt neben dem Feld, auch in einer schmalen Spalte (sonst rutscht „km“ allein in die nächste Zeile). Der Text davor darf umbrechen. */
 label.feld{flex-wrap:nowrap}
 label.feld input,label.feld>span{flex:none}
+/* Zeitfilm (film-szene.js, Schalter zwilling:zeitfilm_1225). Die Figuren liegen in Karten-Punkten in #welt2. */
+#film{position:absolute;inset:0;contain:layout style;pointer-events:none}
+.ff{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity}
+.ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
+.ff2 svg{display:block;overflow:visible}
+.ff-fahrzeug .ff2{transform:scale(calc(var(--fs,1)*.8)) scaleX(var(--bl,1))}
+/* Blätter, Nachrichten, Aufgaben, Betten, Material: kleine Zeichen */
+.ff2.ffk{left:-10px;top:-20px;width:20px;height:20px;transform-origin:10px 20px;transform:scale(calc(var(--fs,1)*1.5))}
+/* Wer unterwegs ist, leuchtet kurz größer: Eine Nachricht braucht nur eine Minute */
+.ffk[data-z=unterwegs] svg{filter:drop-shadow(0 0 4px #fff)}
+/* Wer arbeitet, bewegt sich am Platz ; nur Verschiebung, das macht der Browser ohne die Seite */
+.ff-person .ff2[data-z=arbeitet] svg{animation:ffwerk 1.6s ease-in-out infinite alternate}
+.ff-person:nth-child(3n) .ff2[data-z=arbeitet] svg{animation-duration:1.9s;animation-delay:-.7s}.ff-person:nth-child(3n+1) .ff2[data-z=arbeitet] svg{animation-duration:2.3s;animation-delay:-1.2s}
+@keyframes ffwerk{from{transform:translate(-3px,0) rotate(-2deg)}to{transform:translate(3px,-3px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.ff2 svg{animation:none!important}}
+html.film #leute use[href^="#p"],html.film #leute use[href^="#fz"]{display:none}
+#welt2.filmt #akteure{display:none}
+#filmz{display:none}
+#zeit.film>:not(#filmz){display:none!important}
+#zeit.film #filmz{display:flex;align-items:center;gap:var(--a3,12px);width:100%;min-width:0}
+#filmz button{flex:none;min-height:36px;border:1px solid var(--haar);border-radius:var(--r1,10px);background:var(--p2);color:var(--txt);font-size:13px;font-weight:500;padding:0 12px;cursor:pointer;white-space:nowrap}
+#filmz button:hover{background:var(--p3)}
+#filmz .fz-los{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+#filmz .fz-tag{width:32px;padding:0;display:grid;place-items:center}#filmz .ico{width:18px;height:18px}
+#filmz .fz-tempo{min-width:84px}
+#filmz .fz-live.an{border-color:transparent;background:color-mix(in srgb,var(--mint,#6fe0b0) 20%,transparent);color:var(--mint,#6fe0b0)}
+.fz-uhr{flex:none;width:118px}.fz-uhr small{display:block;font-size:12px;line-height:16px;color:var(--txt3);white-space:nowrap}.fz-uhr b{font-size:19px;line-height:24px;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+.fz-mitte{flex:1 1 auto;min-width:0;position:relative}
+.fz-satz{margin:0;font-size:12.5px;line-height:17px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-gleis{position:relative;height:20px}
+.fz-gleis input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:20px;margin:0;background:none;cursor:pointer;touch-action:none}
+.fz-gleis input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint,#6fe0b0) var(--p,0%),var(--p3) var(--p,0%))}
+.fz-gleis input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint,#6fe0b0) var(--p,0%),var(--p3) var(--p,0%))}
+.fz-gleis input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px #0008}
+.fz-gleis input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:#fff}
+.fz-jetzt{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:var(--gelb,#f2c14e)}
+.fz-marken{position:relative;height:13px;font-size:11px;line-height:13px;color:var(--txt3)}.fz-marken span{position:absolute;transform:translateX(-50%)}.fz-marken span:first-child{transform:none}.fz-marken span:last-child{transform:translateX(-100%)}
+@media(max-width:950px){#zeit.film{display:flex!important;height:auto!important;min-height:64px;padding:8px!important}#zeit.film #filmz{gap:8px}#zeit.film #filmz{flex-wrap:wrap;row-gap:2px}.fz-mitte{display:contents}.fz-satz{order:-1;flex:0 0 100%}.fz-gleis{flex:1 1 60px;min-width:0}.fz-marken{display:none}.fz-uhr{width:auto;min-width:62px}.fz-uhr b{font-size:16px;line-height:20px}.fz-uhr small{max-width:62px;overflow:hidden;text-overflow:clip}#filmz .fz-tag{display:none}#filmz .fz-tempo{min-width:0;padding:0 8px;font-size:12px}#filmz .fz-live{padding:0 9px;font-size:12px}}
+/* « Letzte 5 Stunden »: neben « Jetzt » ; ist gerade nichts los, tritt der Knopf hervor */
+#filmz .fz-fuenf.an{border-color:transparent;background:color-mix(in srgb,var(--gelb,#ffcf80) 22%,transparent);color:var(--gelb,#ffcf80)}
+#filmz .fz-fuenf.ruft{border-color:var(--gelb,#ffcf80)}
+.fz-marken .fz-m{transform:translateX(-50%)!important;font-variant-numeric:tabular-nums}
+@media(max-width:950px){#zeit.film #filmz{display:grid;grid-template-columns:auto auto minmax(40px,1fr) auto auto;gap:4px 8px;align-items:center}#filmz .fz-satz{grid-area:1/1/2/4;min-width:0}#filmz .fz-geste{grid-area:2/1/3/4;width:auto;align-self:start}#filmz .fz-fuenf{grid-area:1/4/3/6;min-height:44px;padding:0 10px;font-size:12.5px}#filmz .fz-los{grid-area:3/1}#filmz .fz-uhr{grid-area:3/2}#filmz .fz-gleis{grid-area:3/3}#filmz .fz-tempo{grid-area:3/4;min-height:44px}#filmz .fz-live{grid-area:3/5;min-height:44px}}
+/* Die Namen der Stadt liegen über den Figuren: Keine Figur deckt einen Namen zu */
+html.film #welt2.filmt{z-index:1}html.film #schilder{z-index:2}html.film #filmb{z-index:3}
+html.film #welt2.filmt~#kraene,html.film.filmt #kraene{display:none}html.film.filmt #leute{opacity:.35}
+#filmb{position:absolute;left:0;top:0;width:2600px;height:1700px;transform-origin:0 0;pointer-events:none}
+#filmb.flug{transition:transform .58s cubic-bezier(.3,0,.2,1)}
+.fgr{position:absolute;transform:scale(var(--fk,1));transform-origin:0 0;display:flex;align-items:center;gap:5px;min-height:28px;padding:2px 9px 2px 4px;border:1px solid color-mix(in srgb,var(--mint,#61ebc5) 60%,transparent);border-radius:14px;background:#071a28e6;color:#fff;font:inherit;text-align:start;white-space:nowrap;pointer-events:auto;cursor:pointer;transition:opacity .3s}
+.fgr svg{flex:none;width:20px;height:25px;overflow:visible}.fgr b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}.fgr span{display:grid;line-height:13px}.fgr i{font-style:normal;font-size:12px;font-weight:550}.fgr i:empty{display:none}.fgr small{font-size:11px;color:#b9cbd8}
+.fgr[data-st=plan]{border-style:dashed;border-color:#8fb2c8;background:#0a2233bf}.fgr[data-st=plan] svg{opacity:.7}
+.fgr[data-st=offen]{border-color:var(--gelb,#ffcf80)}.fgr[data-st=offen] small{color:var(--gelb,#ffcf80)}.fgr[data-st=offen] svg{opacity:.45}
+.fgr:not([data-gr$=person]) small{display:none}.fgr:not([data-gr$=person]){border-color:#4b6b80;padding-right:7px}
+.fgr.knapp span{display:none}.fgr.aus,.fgr.eng{opacity:0;pointer-events:none}
+.fg-schild{position:absolute;width:0;height:0;transform-origin:0 0;z-index:2}
+.fg-schild p{position:absolute;left:0;top:0;margin:0;transform:scale(var(--fk,1));transform-origin:0 0;display:flex;gap:7px;width:max-content;max-width:300px;padding:6px 11px;border-radius:12px;border:1px solid var(--t);background:#06151ff2;color:#fff;font-size:13px;line-height:17px;box-shadow:0 6px 22px #0009}
+.fg-schild b{color:var(--t);font-weight:650;font-variant-numeric:tabular-nums}
+.ff-geste .ff2 svg{filter:drop-shadow(0 0 7px #fff9)}
+/* Die Zeile unter dem Satz: was zuletzt wirklich geschah */
+.fz-geste{display:flex;gap:7px;align-items:baseline;width:100%;min-width:0}
+#filmz .fz-geste{justify-content:flex-start;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--txt);font-size:12.5px;line-height:17px;font-weight:500;text-align:start}#filmz .fz-geste:hover{background:none;text-decoration:underline}#filmz .fz-geste[hidden]{display:none}
+.fz-geste time{flex:none;color:var(--mint,#61ebc5);font-variant-numeric:tabular-nums}.fz-geste span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-striche{position:absolute;left:8px;right:8px;top:-1px;width:calc(100% - 16px);height:9px;pointer-events:none}.fz-striche path{stroke:var(--gelb,#ffcf80);stroke-width:2;vector-effect:non-scaling-stroke;fill:none;opacity:.8}
+#filmk{position:absolute;left:16px;bottom:118px;z-index:6;width:min(360px,calc(100% - 32px));max-height:min(420px,60%);overflow:auto;box-sizing:border-box;padding:14px 16px;border:1px solid var(--haar);border-radius:14px;background:var(--p1,#0b1c29);color:var(--txt);box-shadow:0 12px 40px #000a;cursor:default}
+#filmk h3{margin:0 36px 8px 0;font-size:15px;line-height:20px;font-weight:650}#filmk p{margin:0 0 4px;font-size:13px;line-height:18px;color:var(--txt2)}
+#filmk dl{margin:10px 0 0;display:grid;gap:3px;font-size:13px;line-height:18px}#filmk dl div{display:grid;grid-template-columns:64px 1fr;gap:8px}#filmk dt{color:var(--txt3)}#filmk dd{margin:0}
+#filmk .fk-zu{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;border:0;background:none;color:var(--txt2);cursor:pointer}#filmk .fk-zu .ico{width:18px;height:18px}
+#filmk .fk-auf{margin-top:12px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--mint,#61ebc5);color:#06231b;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media(max-width:950px){.fgr{min-height:24px;padding:1px 7px 1px 3px;gap:3px}.fgr svg{width:16px;height:20px}.fgr b{font-size:13px}.fgr span{display:none}.fg-schild p{max-width:230px;font-size:12.5px}#filmz .fz-geste{order:-1;flex:1 1 0;min-width:0}#filmk{left:8px;right:8px;width:auto;bottom:96px}}
+/* Ohne den Film: derselbe Knopf neben der alten Zeitleiste (fuenf-alt.js) */
+#fuenfAlt{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--haar);border-radius:var(--r1,10px);background:var(--p2);color:var(--txt);font:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}#fuenfAlt[hidden]{display:none}#fuenfAlt.an{color:var(--gelb,#ffcf80)}#fuenfAlt i{display:none;font-style:normal}
+/* Am Telefon ist die alte Leiste im Jetzt zu: Dann steht nur der Knopf da, rechts unten auf der Karte */
+@media(max-width:950px){#fuenfAlt{min-height:44px;padding:0 9px;font-size:12.5px}#fuenfAlt span{display:none}#fuenfAlt i{display:inline}#rahmen[data-modus="live"] #fuenfAlt{display:none}
+html.ruhe:not(.film) #rahmen#rahmen[data-modus="0"]:not(.rzeit) #zeit:not([hidden]){display:flex;left:auto;width:auto;height:auto;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #zeit>:not(#fuenfAlt){display:none}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt{padding:0 14px;background:var(--p1)}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt span{display:inline}html.ruhe:not(.film) #rahmen[data-modus="0"]:not(.rzeit) #fuenfAlt i{display:none}}
 /* ---------- Gedächtnis und Autopilot (F-GED) ---------- */
 .ged-nav{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}
 .ged-nav button{flex:1 1 auto;text-align:center;justify-content:center;min-height:36px}
@@ -659,6 +733,19 @@ label.feld input,label.feld>span{flex:none}
 .zerkl>div{border:1px solid var(--haar);border-radius:var(--r1);padding:10px 12px}
 #fenster .zerkl p{margin:6px 0 0}
 @media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}}
+/* Die Figuren des Zeitfilms auf einer Fläche (leben-film.js). Personen und Fahrzeuge aus film-szene.js bleiben im Blatt, sind aber nicht zu sehen ; Blätter, Nachrichten, Betten und Material zeigt film-szene.js. */
+/* Unter den Namen und Gruppen der Stadt: kein Wagen verdeckt ein Wort. Wo eine Geste spricht, tritt das Schild darunter kurz zurück */
+#leben{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+html.leben #filmb .fgr{transition:opacity .2s}html.leben #rahmen :is(#schilder button,.fgr).weicht:not(:hover):not(:focus-visible){opacity:0!important}
+html.leben .fg-schild.hatbild{display:none}
+#leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
+/* Die Geste spielt am Ort (leben-geste.js) ; das Schild von film-gesten.js sagt dazu, was es ist */
+html.leben .ff-geste.hatbild{visibility:hidden}
+/* Das Licht der Stunde: die Kurve steht in leben-film.js */
+html.leben #welt>img{filter:url(#stundenlicht)}
+/* Kräne waren Schmuck: Auf der Baustelle steht nur, was die App weiß */
+html.leben #kraene{display:none}
 /* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
    Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
 .mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -3573,7 +3660,12 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 /* „Neue Daten sind da“ und „n Änderungen“ stehen unter der Taste, nie auf ihr */
 @media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
 /* Am Telefon steht im Dossier nichts über der Taste: Sie rückt unter die Leiste und lässt die Schilder der Stadt frei (LOTS-VILLE, 25.12.2026) */
-@media(max-width:760px){#rahmen.dostel:not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
+@media(max-width:760px){html.ruhe #rahmen.dostel:not(.drin):not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
+/* Ohne „ruhe“ stehen in „Jetzt“ oben links die drei Zahlen und die Farben darunter: Die Taste steht dann unter ihnen, nie darauf (Z4, 25.12.2026) */
+@media(min-width:951px){html:not(.ruhe) #rahmen:not(.drin):not(.voll):has(#modi [data-do="modus:0"].an) #wandel{top:124px}html:not(.ruhe) #rahmen:not(.drin).voll:has(#modi [data-do="modus:0"].an) #wandel{top:calc(var(--kopf) + 116px)}html.dos:not(.ruhe) #rahmen:not(.voll):has(#modi [data-do="modus:0"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 184px)}}
+@media(max-width:950px){html:not(.ruhe) #rahmen:not(.drin):has(#modi [data-do="modus:0"].an) #wandel{top:calc(var(--ob,0px) + 104px)}}
+/* Am Telefon ist die Taste auch im Raum da, solange das Dossier offen ist: ein Tippen führt hinaus auf die Karte, das Dossier bleibt */
+@media(max-width:950px){#rahmen .drin #wandel:not([hidden]),#rahmen.drin #wandel:not([hidden]),.drin #wandel:not([hidden]){display:flex;left:8px;right:auto;transform:none;top:calc(var(--ob,0px) + 94px);padding:0}.drin #wandel p{display:none}#wandel{gap:var(--a2)}#rahmen #wandel button{padding:0 11px}#rahmen #wandel p{padding-right:var(--a2);font-size:12px;line-height:16px;text-wrap:balance}}
 /* JUMEAU-1 · 25.12.2026 · REGLER-100-1225.md Nr. 4: „Einstellungen“ nach Themen (einst-themen.js ; zwilling:dossier_1225). Name links, Wert rechts, darunter klein der Standard und was er betrifft. */
 html.dos #tafelR .et .teil.eng{padding-top:16px;border:0}
 html.dos #tafelR .et>.teil:first-child{padding-bottom:8px}
@@ -3648,6 +3740,9 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 #seite #tafelR:has(.loes:not([hidden])) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 /* Über dem festen Fuß der Tafel läuft der Text weich aus, statt mitten in der Zeile zu enden ; ganz unten bleibt Luft, damit nichts darunter liegt (CSS-BUERO, 25.12.2026) */
 @media(min-width:951px){html.ruhe #seite #tafelR .tun{margin-top:32px;border-top-color:transparent}html.ruhe #seite #tafelR .tun::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+/* Der gelöste Fall über dem nächsten: „Überblick“ steht schon am Fall darunter */
+#rahmen #tafelR .uebzur:has(+.loes-war){display:none}#rahmen #tafelR .loes-war>.kleinp{margin:0 0 var(--a2,8px)}
+#rahmen #tafelR .loes-war{scroll-margin-top:72px}@media(max-width:760px){#rahmen #tafelR .loes-war{scroll-margin-top:78px}}#rahmen #tafelR .loes-war.eng{padding-top:var(--a3,12px)}
 /* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
    Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
    Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.
@@ -3888,13 +3983,47 @@ html.dos #tafelR.modi .fkt button.an{font-weight:var(--jo-fest);box-shadow:none}
 html.dos #tafelR.modi .fkt .ico{display:none}
 html.dos #tafelR .teil.eng:has(>.fkt:last-child){padding-bottom:12px}
 @media(max-width:950px){
-html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -24px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
+html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -16px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
 html.dos #tafelR.modi .fkt::-webkit-scrollbar{display:none}
 html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){min-height:44px;font-size:var(--jo-14)}
 html.dos #tafelR.modi .fkt::after{content:"";flex:0 0 24px}
 }
 /* Der Kalender im Verlauf: eine ruhige Fläche statt Rahmen im Rahmen */
 html.dos #tafelR.modi .vtag{border-color:transparent;background:var(--jo-hauch);border-radius:var(--jo-r)}
+/* Team in der Stadt (JUMEAU-2, 25.12.2026) : team-stadt.js ; ein ruhiger Knopf neben dem, der löst */
+#seite .teamk,#fenster .teamk{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;width:auto;min-height:40px;margin:4px 16px 4px 0;padding:0}
+#seite .teamr{display:flex;flex-wrap:wrap;margin:0}
+@media (pointer:coarse){#seite .teamk,#fenster .teamk{min-height:44px}}
+/* Am Telefon steht die Karte des Films oben auf der Stadt: Unten läge sie unter dem Blatt, und ihre Knöpfe wären nicht zu treffen (LOTS-VILLE, 25.12.2026) */
+@media(max-width:950px){#filmk{top:calc(var(--ob,0px) + 12px);bottom:auto;left:12px;width:calc(100% - 24px);max-height:min(330px,46%)}}
+/* Der Strich zwischen deinem Haus und dem Ort des Gesprächs, solange der Chat offen ist */
+#welt2>#teamw{z-index:1;pointer-events:none}
+#teamw path{fill:none;stroke-linecap:round}
+#teamw .teamw-s{stroke:#04101a;stroke-opacity:.7}
+#teamw .teamw-l{stroke:#ffc861}
+#teamw circle{fill:#ffc861}
+@media (prefers-reduced-motion:no-preference){#teamw .teamw-l{stroke-dasharray:100;animation:teamw .7s ease-out both}@keyframes teamw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}}
+/* Die Namen bleiben über dem Strich lesbar */
+#szene:has(#teamw) #welt2{z-index:1}#szene:has(#teamw) #schilder{z-index:2}
+/* Die kleine Karte am Gebäude, „Danach“ und das Schild am Brief (team-brief.js) */
+#filmk.briefk{z-index:20;width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);padding:16px}
+@media(max-width:950px){#filmk.briefk{width:calc(100% - 24px)}}
+#filmk.briefk h3{font-size:16px;line-height:22px;margin-bottom:10px}
+.bk-l{display:grid;max-height:min(262px,38vh);overflow-y:auto;overscroll-behavior:contain}   /* mehr als vier: Die halbe Zeile zeigt, dass es weitergeht ; der Knopf bleibt stehen */
+.bk-z{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--haar);background:none;color:inherit;font:inherit;text-align:start}
+button.bk-z{cursor:pointer}button.bk-z:hover b{text-decoration:underline}
+.bk-z>i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--mint,#61ebc5)}.bk-z>i.neu{background:#8fc4ff}
+.bk-z b{display:block;font-size:14.5px;line-height:20px;font-weight:600}.bk-z small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}
+#filmk .bk-h,#filmk .bk-h:hover{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:10px;background:var(--mint,#61ebc5);color:#06231b;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+#rahmen .smart>.briefe{padding:18px 0 10px;border:0;border-top:1px solid var(--haar)}#rahmen .smart>.briefe .uebh{margin:0 0 6px;font-size:15px;line-height:22px;font-weight:600;letter-spacing:0}
+#seite .briefz .st{color:var(--mint,#61ebc5);font-size:13.5px;white-space:nowrap}
+.bk-w{display:none;position:absolute;left:0;top:0;width:max-content;padding:8px 13px;border:1px solid var(--haar);border-radius:12px;background:#0b1c29f2;color:#fff;box-shadow:0 6px 22px #0009;transform:scale(var(--tk,1)) translate(26px,-34px);transform-origin:0 0}
+.bk-w b{display:block;font-size:14px;line-height:20px;font-weight:600}.bk-w small{font-size:12.5px;line-height:17px;color:#b9cbd8}
+.ffk[data-z=unterwegs]~.bk-w{display:block}
+/* Solange ein Brief unterwegs ist, liegt er mit seinem Schild über den Namen */
+html.film #szene:has(.ff[data-id^="team:"]>[data-z=unterwegs]) #welt2.filmt{z-index:4}
+.ff:is(.ff-nachricht,.ff-anforderung,.ff-aufgabe) .ffk[data-z=unterwegs]{transform:scale(calc(var(--fs,1)*2.7))}
+#filmk .bk-h:hover{filter:brightness(1.07)}#filmk :is(.bk-h,.bk-z):focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
 html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}
@@ -3953,6 +4082,13 @@ html.dos #fenster#fenster>.zwege{position:sticky;bottom:calc(-1*max(16px,env(saf
 html.dos #fenster .zf .zz small{white-space:normal}
 html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /* was nicht passt, bricht um, es wird nie abgeschnitten */
 }
+/* ==== Die acht anderen Motoren (motoren-klar.js): dieselbe Form wie „Vom Ziel zum Plan“ (stil-zz9-zz-ziel.css). Nur, was dazukommt. ==== */
+#tafelR .zp.mk .mk-a{margin:10px 0 0;color:var(--txt);font-size:16.5px;line-height:24px;font-weight:500;overflow-wrap:anywhere}
+.mk .mvfall{margin:12px 0 0}
+.mk-s{margin-top:18px;padding:14px 16px 16px;border-radius:16px;background:var(--p2)}
+#tafelR .zp.mk .mk-n{margin:0 0 14px;display:grid;gap:3px;font-size:15.5px;line-height:21px;color:var(--txt)}.mk-n b{font-weight:600}.mk-n small{font-size:13px;line-height:18px;color:var(--txt3)}
+#tafelR .zp.mk .mk-s .loes{margin:0;padding:0;background:none;border:0}.mk-k{display:grid}
+@media(max-width:950px){#tafelR .zp.mk .mk-a{font-size:16px;line-height:23px}.mk-s{margin-top:14px;padding:12px 14px 14px}}
 /* ==== Vom Ziel zum Plan (ziel-plan.js): drei Bilder, eins nach dem anderen. Nur Maße und Farben des Hauses. ==== */
 .zp{padding:20px var(--rand) var(--a4);display:block}
 .zp-kopf{min-height:28px;display:flex;align-items:center;color:var(--txt3);font-size:12.5px;line-height:18px}

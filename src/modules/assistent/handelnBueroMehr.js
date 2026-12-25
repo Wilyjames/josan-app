@@ -83,7 +83,7 @@ async function terminLesen(o) {
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
   const fahrer = txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);
   return { zeilen: [...zeilen, ...(fahrer ? [["Fährt gerade", fahrer]] : [])], offen: ["Das Fahrzeug bleibt an diesem Tag einplanbar: der Termin sperrt es nicht."],
-    schritt: { porte: MEHR_TUER.TERMIN, args: { ereignis: e, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `Den Termin in die Akte von ${f.kennzeichen} eintragen` } };
+    schritt: { porte: MEHR_TUER.TERMIN, args: { ereignis: e, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `Den Termin in die Akte von ${txt(f.kennzeichen) || txt(f.name) || "Fahrzeug ohne Kennzeichen"} eintragen` } };
 }
 
 // ---- 4. le procès-verbal de remise qui manque --------------------------------------
@@ -92,7 +92,7 @@ async function protokollLesen(o) {
   const { fahrerPerProtokoll } = await import("../fuhrpark/logic.js"); const p = person(o); if (p.halt) return p; const nurF = fahrzeugIm(o, d.fahrzeuge);
   const l = d.fahrzeuge.filter((f) => f && !f.deletedAt && txt(f.mitarbeiterId) && txt((fahrerPerProtokoll(d.protokolle, f.id) || {}).maId) !== txt(f.mitarbeiterId) && (!nurF || f.id === nurF.id) && (!p.person || txt(f.mitarbeiterId) === p.person.maId));
   if (!l.length) return { halt: "Hier fehlt kein Übergabe-Protokoll." };
-  return nachrichten(l.map((f) => ({ maId: txt(f.mitarbeiterId), name: txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name) || "ohne Namen", text: `Bitte mach das Übergabe-Protokoll für das Fahrzeug ${f.kennzeichen}.` })), { ...o, erinnern: true, zeilen: [["Fahrzeuge ohne Protokoll", String(l.length)]], mitText: false });
+  return nachrichten(l.map((f) => ({ maId: txt(f.mitarbeiterId), name: txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name) || "ohne Namen", text: `Bitte mach das Übergabe-Protokoll für das Fahrzeug ${txt(f.kennzeichen) || txt(f.name) || "ohne Kennzeichen"}.` })), { ...o, erinnern: true, zeilen: [["Fahrzeuge ohne Protokoll", String(l.length)]], mitText: false });
 }
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------

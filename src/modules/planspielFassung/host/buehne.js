@@ -23,6 +23,7 @@ import { ruheAn } from '../direkt/ruheSchalter.js'
 import { dossierAn } from '../direkt/dossierSchalter.js'
 import { teamStadtAn } from '../team/schalter.js'
 import { filmStromNeu } from './filmStrom.js'
+import { filmZielHoeren, filmZielNehmen } from './filmZiel.js'
 import { filmAn } from '../direkt/filmSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
@@ -59,7 +60,10 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
   // JUMEAU-1 25.12 : chaque geste neuf du journal joue dans la ville (clé zwilling:zeitfilm_1225, lue à chaque tour)
-  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
+  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, schicken: (gesten, mehr) => filmPost({ gesten, ...mehr }) })
+  function filmPost(m) { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', ...m }), ursprung) }
+  // « In der Stadt ansehen » : la ville va à cette minute (host/filmZiel.js), dès qu'elle est à l'écran
+  const filmHin = () => { if (!da) return; const am = filmZielNehmen(); if (am !== null) filmPost({ hin: am }) }, filmZielAb = filmZielHoeren(filmHin)
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')
@@ -155,7 +159,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     nachricht(e) {
       const d = lebt ? vonSeite(e, { ursprung, fenster: rahmen && rahmen.contentWindow }) : null; if (!d) return
       if (d.art === 'bereit') { bereit = true; if (geduldT !== null) { abbrechen(geduldT); geduldT = null } for (const k of BLOECKE) delete hat[k]; puls(); senden(jetzt || misch || letzte) }
-      else if (d.art === 'gezeigt') { da = true; film.los(); if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen(); if (!d.fragt && !kannNicht) { kannNicht = true; A.wecken(new Set(OHNE_FRAGE)) } }   // une page d'avant ne sait pas demander : tout est lu pour elle, comme avant
+      else if (d.art === 'gezeigt') { da = true; film.los(); filmHin(); if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen(); if (!d.fragt && !kannNicht) { kannNicht = true; A.wecken(new Set(OHNE_FRAGE)) } }   // une page d'avant ne sait pas demander : tout est lu pour elle, comme avant
       else if (d.art === 'fehler') { console.error('[planspiel-fassung] ' + String(d.grund || '').slice(0, 200)); if (!da) setz({ phase: 'fehler', grund: 'start' }) }   // une page déjà montrée garde l'ancienne lecture et le dit elle-même
       else if (d.art === 'lesen') { const n = nameVon(d); if (n) A.wecken(new Set(n)); else A.wecken() }   // avec un vœu : seulement ce Teil (direkt/nachfrage.js)
       else if (d.art === 'zurueck') schliessen()
@@ -166,6 +170,6 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     nochmal,
     /** Le réseau revient : une page qui n'était pas venue, ou une ville restée sans fichiers, est redemandée tout de suite. */
     netzWieder() { if (lebt && bild.phase === 'fehler' && bild.grund !== 'daten') nochmal() },
-    stop() { lebt = false; film.stop(); frageZu(); wiederAb(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
+    stop() { lebt = false; film.stop(); filmZielAb(); frageZu(); wiederAb(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
   }
 }

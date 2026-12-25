@@ -21,3 +21,14 @@ describe("das Schwarze Brett in Team", () => {
     for (const e of ["button", "input", "textarea", "select", ".inp"]) expect(css).toContain(`.teamapp ${e}:where(:not(.anschlaege *))`);
   });
 });
+import { abwesenheitLage as lageOhneNamen } from "../../modules/verwaltung/personalLage.js";
+describe("Abwesenheiten : eine Krankmeldung ohne Namen", () => {
+  it("heißt « Ohne Namen », nie « undefined »", () => { const t = JSON.stringify(lageOhneNamen({ heute: "2026-12-25", au: [{ von: "2026-12-25", bis: "2026-12-27", tage: 0 }, { name: "Alba Testmann", von: "2026-12-25", bis: "2026-12-27", tage: 1 }] })); expect(t).toContain("Ohne Namen · 25.12."); expect(t).toContain("Alba Testmann · 25.12."); expect(t).not.toContain("undefined"); });
+});
+import { GESTEN_MEHR } from "../../modules/assistent/handelnBueroMehr.js";
+describe("Wily, Protokoll anfordern : ein Fahrzeug ohne Kennzeichen", () => {
+  it("wird mit Namen genannt, sonst « ohne Kennzeichen »", async () => { const ma = [{ id: "m1", name: "Enno Sandmark" }], lesen = GESTEN_MEHR.find((g) => g.id === "protokoll").lesen;
+    for (const [f, wort] of [[{ name: "Bus Nord" }, "das Fahrzeug Bus Nord."], [{}, "das Fahrzeug ohne Kennzeichen."], [{ kennzeichen: "TE-ST 1" }, "das Fahrzeug TE-ST 1."]]) {
+      const r = JSON.stringify(await lesen({ satz: "Fordere die fehlenden Protokolle an", frage: "Fordere die fehlenden Protokolle an", welt: { stammdaten: { mitarbeiter: ma }, data: { stammdaten: { mitarbeiter: ma } } }, kontext: { drole: "fuhrpark" }, lesen: { fuhrpark: async () => ({ fahrzeuge: [{ id: "f1", mitarbeiterId: "m1", ...f }], protokolle: [] }) } }));
+      expect(r).toContain(wort); expect(r).not.toContain("undefined"); } });
+});

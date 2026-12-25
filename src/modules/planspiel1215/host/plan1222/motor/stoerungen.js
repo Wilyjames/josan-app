@@ -90,7 +90,7 @@ function platzZustand(p, { da, voraus, laeuft, gelesen, quelle }) {
  * @param o      { jetzt, namen, profilNamen, innen, schichten, ansichten, dossiers (les Abläufe ouverts de l'app) } — innen : voir befunde.js
  */
 export function stoerungenModell(stand, { jetzt, namen = false, profilNamen = null, innen = null, schichten = null, ansichten = null, dossiers = null, laedt = false } = {}) {
-  const file = obj(stand) ? arr(stand.fakten) : null, heute = tagIso(jetzt), B = befundeAus(innen, { heute, schichten, laedt });
+  const file = obj(stand) ? arr(stand.fakten) : null, heute = tagIso(jetzt), B = befundeAus(innen, { heute, schichten, laedt, jetzt });
   const nichtGelesen = [...(file ? [] : [{ id: "fakten", text: "Störungen und Befunde" }])];
   if (!file && !B.liste.length) return { gelesen: false, laedt: B.laedt, gelesenAm: null, da: null, voraus: null, laeuft: null, plaetze: PLAETZE.map((p) => ({ ...p, da: null, voraus: null, laeuft: null, stunden: null, geschaetzt: false, fehlt: [], zustand: "ungelesen" })), ohnePlatz: null, unvollstaendig: null, satz: "Störungen: nicht gelesen.", nichtGelesen };
   const wer = (p) => (obj(profilNamen) && txt(profilNamen[p])) || null;

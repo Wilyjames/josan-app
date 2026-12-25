@@ -26,14 +26,15 @@ export function tageText(isos) {
  * Les Schichten de la semaine qui manquent de monde, à partir d'aujourd'hui.
  *  . « niemand » : aucune personne dans la Schicht ;
  *  . « posten » : des personnes, mais moins que ce que le plan demande pour une fonction.
+ * `min` : maintenant, dans la même mesure que `segment` ; une Schicht d'aujourd'hui déjà finie n'a plus besoin de personne (JUMEAU-2, 25.12.2026).
  * Sans demande écrite au plan et avec des personnes : rien n'est inventé, la Schicht ne sort pas.
  */
-export function offeneSchichten(welt, wk, heute, tagVon) {
+export function offeneSchichten(welt, wk, heute, tagVon, min = null) {
   const je = new Map(); for (const z of welt.personal.zuteilungen) { if (!je.has(z.engagementId)) je.set(z.engagementId, []); je.get(z.engagementId).push(z) }
   const niemand = [], posten = []
   for (const e of welt.engagements) {
     if (!String(e.engagementId).startsWith(wk + '|')) continue
-    const tag = tagVon(e.segment.von); if (tag < heute) continue
+    const tag = tagVon(e.segment.von); if (tag < heute || (min != null && e.segment.bis <= min)) continue
     const da = je.get(e.engagementId) || [], x = { id: e.engagementId, baustelle: e.baustelle, tag, von: e.segment.von, dauer: e.segment.bis - e.segment.von, da: da.length }
     if (!da.length) { niemand.push(x); continue }
     const fehlt = (e.posten || []).map((p) => ({ funktion: p.funktion, soll: p.anzahl, ist: da.filter((z) => z.rolle === p.funktion).length })).filter((p) => p.ist < p.soll)

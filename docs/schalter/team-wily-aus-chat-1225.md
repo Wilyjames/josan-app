@@ -23,6 +23,7 @@ Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un
 
 Rien n'est écrit dans un chat sans ce deuxième « Ja ». D'un ordre, le texte proposé dit seulement qu'il est fait et cite le message ; ce que la carte sait de plus reste chez la personne. Lohn, Gesundheit et Personalsachen : Wily ne propose jamais de les écrire.
 Là où un Mitarbeiter lit (son fil, « Alle Mitarbeiter », un groupe créé à la main dont un membre n'est pas de la Disposition ; liste des membres pas encore lue : pareil), ce qui nomme une autre personne est retiré du texte proposé ; s'il ne reste rien, Wily le dit et ne propose rien.
+Dans le fil d'un Mitarbeiter, la réponse lui parle : « Du bist am Montag in … ». Si un collègue conduit, l'heure et le Treffpunkt sont proposés, « mit jemandem aus dem Team », sans son nom.
 Ce que Wily n'a pas pu lire ou comprendre n'est jamais proposé comme réponse.
 Sans la fenêtre « Wily » (profil sans Wily), en Nur-Ansicht, sur ses propres messages, un son, un sondage ou un rendez-vous : pas d'entrée.
 
