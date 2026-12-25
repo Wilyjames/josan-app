@@ -109,7 +109,24 @@ export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = (
   const kann = !!besser && besser.zeilen.length > 0 && !!gesteAus(pr.ergebnis, besser, { ruf: "pruefen" }), betten = !kann && besser ? ohneBett(besser) : null;
   if (betten) return { zustand: p.zustand, vergleich, titel: `${wer || "Unterkunft"}: kein freies Bett`, pr, satz: `Gerade mit dem Stand dieser Minute gerechnet. ${bettSatz(betten.length)}`, weg: "", karte: null, betten, kannNehmen: false };
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
-    pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: kann };
+    pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: kann, ...(kann && p.andere && p.andere.length ? { andere: andereNamen(p, { name, fahrzeug }) } : {}) };
+}
+/** Le plan ne fait qu'inscrire UNE personne (un lit déjà libre et « Plan senden » ne s'inscrivent pas ici) → { nr: 0, art, name } : le bouton la nomme et l'inscrit. Un véhicule, deux personnes : null, la feuille « Übernehmen » de l'app garde la main. */
+export function direktWeg(p, { name = () => "" } = {}) {
+  if (!p || p.art !== "person" || !p.option || !L(p.option.aktionen).every((a) => a && ["plan.ersatz", "unterkunft.belegen", "plan.senden"].includes(a.art))) return null;
+  const n = [...new Set(L(p.option.aktionen).filter((a) => a.art === "plan.ersatz").map((a) => txt(name((a.werte || {}).ersatzMaId))))]; return n.length === 1 && n[0] ? { nr: 0, art: "person", name: n[0] } : null;
+}
+/** Les autres chemins (probe.js, andereWege), nommés : [{ nr, art, name }] ; plusieurs noms dans un même chemin : tous dits. Un nom inconnu : pas proposé. */
+export function andereNamen(p, { name = () => "", fahrzeug = () => "" } = {}) {
+  const person = p.art === "person";
+  return L(p.andere).map((o) => { const n = [...new Set(L(o.aktionen).filter((a) => a && a.werte && a.art === (person ? "plan.ersatz" : "fahrzeug.zuordnen")).map((a) => (person ? name(a.werte.ersatzMaId) : fahrzeug(a.werte.fahrzeugId))))];
+    return n.length && n.every((x) => txt(x)) ? { nr: o.nr, art: p.art, name: n.join(" und ") } : null; }).filter(Boolean);
+}
+/** Le même résultat, avec le chemin `nr` en tête : la feuille « Übernehmen » de l'app le lit comme le premier. */
+export function mitWeg(pr, nr, { fahrzeug = () => "", name = () => "", wochenTag = "" } = {}) {
+  const o = L(pr && pr.ergebnis && pr.ergebnis.optionen)[nr]; if (!o) return null;
+  const p2 = { ...pr, ergebnis: { ...pr.ergebnis, optionen: [o] } }, karte = besterPlanSicht(p2.ergebnis, { name, fahrzeug, wochenTag });
+  return karte && karte.art === "besser" ? { pr: p2, karte } : null;
 }
 
 /** Le message pour la feuille « Übernehmen » de l'app, ou null. */

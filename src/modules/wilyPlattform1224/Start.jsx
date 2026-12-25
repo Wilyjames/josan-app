@@ -32,7 +32,7 @@ function OrtListe({ ctx, ort }) {
         <Zn>
           <ol className="zn-liste">{ort.sachen.map(({ eintraege: l }) => (l.length > 1
             ? <ZnGruppe key={l[0].id} gruppe={ortGruppe(ort.liste, l)} eintraege={l} oeffnen={oeffnen} />
-            : <ZnEintrag key={l[0].id} eintrag={mit(l[0])} oeffnen={oeffnen} />))}</ol>
+            : <ZnEintrag wieGestern key={l[0].id} eintrag={mit(l[0])} oeffnen={oeffnen} />))}</ol>
           <ZnKnopf onClick={ort.schliessen}>{tt("Schließen")}</ZnKnopf>
         </Zn>
       </Abschnitt>

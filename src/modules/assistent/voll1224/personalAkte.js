@@ -81,7 +81,7 @@ async function entfernenLesen(o) {
 // ---- les portes ---------------------------------------------------------------
 const zahl = (v) => (v === "" || v == null ? "" : Number(v)), gleich = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
 /** La fiche fraîche, un seul changement, la porte de l'écran (`stammdatenSchreiben`) ; `aendern` rend la nouvelle fiche ou un refus. */
-async function stammAendern(profil, darf, aendern) {
+export async function stammAendern(profil, darf, aendern) {
   const [{ sSet, sSeriell }, { normSd }, { nachSchreibenNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
   const r = await sSeriell("app:stammdaten", async () => {
     const { wert: s } = await selbstLesen(() => stand("app:stammdaten")); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", PANNE); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");

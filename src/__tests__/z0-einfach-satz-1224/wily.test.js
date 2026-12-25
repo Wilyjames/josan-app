@@ -10,7 +10,7 @@ describe("die einfache Phrase bei Wily", () => {
   it("Schalter an : die Phrase mit den Zahlen der Lage, dann « von dir »", () => {
     schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
     const l = L([e(true, true), e(true), e(false), e(false)]); expect(kopf(l)).toBe(`${einfachSatz(bestandVon(l))} 2 davon sind von dir.`); expect(kopf(l)).toMatch(/^Bei dir liegen 4 Sachen\. /);
-    expect(kopf(L([e(true), e(true)]))).toMatch(/ Alle sind von dir\.$/); expect(kopf(L([e(false), e(false)]))).toMatch(/ Keine davon ist von dir, du siehst sie nur\.$/); expect(kopf(L([e(true), e(false)]))).toMatch(/ Eine davon ist von dir\.$/);
+    expect(kopf(L([e(true), e(true)]))).toMatch(/ Alle sind von dir\.$/); expect(kopf(L([e(false), e(false)]))).toMatch(/ Zuständig dafür sind andere im Betrieb\.$/); expect(kopf(L([e(true), e(false)]))).toMatch(/ Eine davon ist von dir\.$/);
   });
   it("nichts offen, nicht alles gelesen, Schalter aus : die Sätze von gestern", () => {
     schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));

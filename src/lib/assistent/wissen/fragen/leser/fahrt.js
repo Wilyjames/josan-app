@@ -4,11 +4,11 @@ import { fgAlsFahrten, freiePlaetze, fgStatistik, fgImZeitraum, planEintraegeAm,
 import { fahrtNachPlanaenderungListe } from "../../../../../modules/fahrgemeinschaft/menue.js";
 import { SITZE_STANDARD } from "../../../../../modules/fahrgemeinschaft/sitze.js";
 import { weekEinsaetze, niemandVorOrt } from "../../../../woche.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage, einTag } from "../werkzeug.js";
 
 const FG = { view: "fahrgemeinschaft" };
 /** Sans jour dit : demain, comme la question du catalogue. */
-const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
+const tagDer = (x) => (einTag(x) || plusTage(x.heute, 1));
 const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spanne";
 const tageDer = (x) => { if (!x.f.zeit.genannt && /#voll/.test(x.f.text)) return Array.from({ length: 7 }, (_, i) => plusTage(x.heute, i)); if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den nächsten 7 Tagen" : mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
@@ -20,7 +20,7 @@ const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfah
 /** « Wie viele Leute sitzen im Auto von X? » : der Fahrer zählt mit ; X kann auch Mitfahrer sein. */
 export function leuteImAuto(x) {
   if (!x.f.person) return { gemessen: true, rueckfrage: true, kopf: "In wessen Auto?", zeilen: [] };
-  const tage = mehrere(x) ? tageDer(x) : [x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute], F = (t) => fahrten(x, t).filter((f) => istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))); let l = tage.flatMap(F), wann = mehrere(x) ? zeitraum(x.f).wort : tagWort(tage[0]);
+  const tage = mehrere(x) ? tageDer(x) : [einTag(x) || x.heute], F = (t) => fahrten(x, t).filter((f) => istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))); let l = tage.flatMap(F), wann = mehrere(x) ? zeitraum(x.f).wort : tagWort(tage[0]);
   if (!l.length && !x.f.zeit.genannt) for (let i = 1; i <= 14 && !l.length; i += 1) { const t = plusTage(x.heute, i); l = F(t); if (l.length) wann = tagWort(t); }
   if (!l.length) return satz(`${wann}: Es ist keine Fahrt eingetragen für ${x.f.person}.`, [], { ziel: FG });
   const n = (f) => liste(f.mitfahrer).length + (txt(f.fahrerName) ? 1 : 0), zeile = (f) => ({ text: `${mehrere(x) ? `${tagWort(f.datum)}: ` : ""}${zahlWort(n(f), "Person", "Personen")} nach ${txt(f.baustelle) || txt(f.zielOrt)}, Fahrer: ${txt(f.fahrerName) || "offen"}${autoVon(x, f)}`, ziel: FG });
@@ -137,8 +137,13 @@ export const FAHRT = {
     },
   },
   "fg-f9": {   // Plätze wie im Fuhrpark gerechnet (SITZE_STANDARD), der Fahrer zählt dazu
-    titel: "Passen alle in ein Auto", quelle: "Wochenplan (eingeplante Personen je Baustelle)", ansicht: "fahrgemeinschaft", braucht: ["plan"],
+    titel: "Passen alle in ein Auto", quelle: "Wochenplan (eingeplante Personen je Baustelle)", ansicht: "fahrgemeinschaft", braucht: ["plan"], gern: ["fuhrpark"], gernNur: { fuhrpark: ["chefin", "master", "fuhrpark"] },
     leser(x) {
+      const W = x.f.zeit.genannt === "woche" ? zeitraum(x.f) : null; if (W) {   // « in KW 1 » : je Tag die nötigen Fahrzeuge, der engste Tag zählt
+        const T = []; for (let d = W.von; d <= W.bis; d = plusTage(d, 1)) { const m = new Map(); for (const e of planEintraegeAm(x.weeks, d) || []) if (!niemandVorOrt(e.status) && istOrt(x, e.baustelle)) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(txt(e.maId) || txt(e.name)); } if (m.size) T.push({ d, n: [...m.values()].reduce((s, p) => s + Math.ceil(p.size / (SITZE_STANDARD.auto + 1)), 0), orte: m.size }); }
+        if (!T.length) return satz(`${W.wort}: Es ist niemand eingeplant.`, [], { ziel: FG }); const viel = Math.max(...T.map((e) => e.n)), da = x.q.fuhrpark ? liste(x.q.fuhrpark.fahrzeuge).filter(lebt).length : 0;
+        return satz(`${W.wort}: An einem Tag braucht ihr höchstens ${zahlWort(viel, "Auto", "Autos")}.${da ? ` Eingetragen sind ${zahlWort(da, "Fahrzeug", "Fahrzeuge")}.` : ""}`, T.map((e) => ({ text: `${tagWort(e.d)}: ${zahlWort(e.n, "Auto", "Autos")} für ${zahlWort(e.orte, "Baustelle", "Baustellen")}`, ziel: FG })), { ziel: FG, grenze: `Gerechnet mit ${SITZE_STANDARD.auto + 1} Plätzen im Auto, der Fahrer zählt mit.` });
+      }
       const t = tagDer(x), je = new Map(), auto = SITZE_STANDARD.auto + 1, bus = SITZE_STANDARD.bus + 1; for (const e of planEintraegeAm(x.weeks, t) || []) if (!niemandVorOrt(e.status) && istOrt(x, e.baustelle)) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, new Set()); je.get(k).add(txt(e.maId) || txt(e.name)); }
       const r = [...je].map(([k, s]) => ({ k, n: s.size })).sort((a, b) => b.n - a.n || a.k.localeCompare(b.k)); if (!r.length) return satz(`${tagWort(t)}: Es ist niemand eingeplant.`, [], { ziel: FG });
       const wie = (n) => (n <= auto ? "passt in ein Auto" : n <= bus ? "braucht einen Bus oder zwei Autos" : `braucht mindestens ${Math.ceil(n / bus)} Busse`), gross = r.filter((e) => e.n > auto);

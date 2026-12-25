@@ -214,7 +214,14 @@ const DYNAMISCHE_STELLEN = [
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
   "lib/outboxIdb.js  hooks.key",
   "lib/outboxIdb.js  ziel",
+  // 25.12.2026 (K7) : les copies du miroir (« spiegel: », « spiegelstand: », et le billet « spiegelstand:idb: » qui nomme la copie en IndexedDB) — lu, sain.
+  "lib/platzAufGeraet1225.js  STAND + k",
+  "lib/platzAufGeraet1225.js  STAND + k.slice(P.length",
+  "lib/platzAufGeraet1225.js  STAND + kurz",
+  "lib/platzAufGeraet1225.js  k",
   "lib/sitzungsmagazin.js  k",
+  // 25.12.2026 (COORD) : la permission du micro, sous la clé que l'appelant nomme — lu, sain.
+  "lib/stimme/erlaubnis1225.js  key",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
   // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
@@ -347,6 +354,8 @@ const DYNAMISCHE_STELLEN = [
   //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
   "modules/tagesbericht/schrift.js  key",
   // 23.12.2026 (Z3) : la même ABLAGE de geste/vertrag.js (« josan-planspiel-geste », admise), déposée par la feuille d'une Entscheidung et prise une fois — lu, sain.
+  // 25.12.2026 (ZWILLING-SMART-4) : le petit drapeau « la ville sait montrer les trois plans », un nom écrit en clair dans schalter.js ; posé à l’ouverture de la page, retiré à la sortie — lu, sain.
+  "modules/zielPlan1224/stadt/empfang.js  MARKE",
   "modules/zwillingNeu/entscheidung/anschluss.js  ABLAGE",
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.

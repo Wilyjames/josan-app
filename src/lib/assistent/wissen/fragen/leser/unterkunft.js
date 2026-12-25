@@ -5,7 +5,7 @@ import { faelleAusPlan, signalFuerFall, motivText, motivListe } from "../../../.
 import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js";
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, monatWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, monatWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn, einTag } from "../werkzeug.js";
 
 const UK = { view: "unterkunft" };
 const nacht = (n) => zahlWort(n, "Nacht", "Nächte");
@@ -74,7 +74,7 @@ export const UNTERKUNFT = {
         const n = belegt.reduce((s, h) => s + h.n, 0), kap = belegt.reduce((s, h) => s + h.kap, 0);
         return satz(`${z.wort}: ${zahlWort(n, "Bett ist", "Betten sind")} belegt${kap ? ` von ${kap}` : ""}.`, belegt.map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
       }
-      return satz(frei.length ? `${z.wort}: ${zahlWort(summe, "Bett ist", "Betten sind")} frei, in ${zahlWort(frei.length, "Haus", "Häusern")}.` : `${z.wort}: Kein Haus hat ein freies Bett.`,
+      return satz(frei.length ? `${z.wort}: ${zahlWort(summe, "Bett ist", "Betten sind")} frei, in ${zahlWort(frei.length, "Haus", "Häusern")}.` : `${z.wort}: ${x.f.haus ? `In ${x.f.haus} ist kein Bett frei` : x.f.baustelle ? `Für ${x.f.baustelle} ist kein Bett frei` : "Kein Haus hat ein freies Bett"}.`,
         [...frei.map((h) => ({ text: `${h.u.name}${txt(h.u.baustelle) ? ` (${txt(h.u.baustelle)})` : ""}: ${h.frei} von ${h.kap} frei`, ziel: UK })), ...l.filter((h) => h.zu).map((h) => ({ text: `${h.u.name}: ${h.zu}`, ziel: UK }))],
         { ziel: UK, ...(/#einzel/.test(x.f.text) ? { grenze: "Ob ein Bett in einem Einzelzimmer steht, ist nicht eingetragen. Die App zählt Betten." } : ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
     },
@@ -83,7 +83,7 @@ export const UNTERKUNFT = {
     titel: "Wohnort", quelle: "Unterkünfte (Belegungen)", braucht: ["unterkunft", "stammdaten"],
     leser(x0) {
       const ich = /#ich\b/.test(x0.f.text) && x0.person && txt(x0.person.name), x = ich ? { ...x0, f: { ...x0.f, person: ich, zeit: x0.f.zeit.genannt === "woche" && x0.f.zeit.woche.montag > x0.heute ? { ...x0.f.zeit, genannt: "tag", tag: x0.f.zeit.woche.montag } : x0.f.zeit } } : x0;
-      const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, alle = haeuser(x);
+      const tag = einTag(x) || x.heute, alle = haeuser(x);
       if (!x.f.person && x.f.baustelle && x.weeks.length) {   // « Wo schlafen die Leute in Probeheim? » : wer dort an dem Tag eingeplant ist, und sein Haus
         const wer = einmal(schichtenIn(x, { von: tag, bis: tag }).filter((e) => istOrt(x, e.baustelle)).map((e) => e.name));
         if (!wer.length) return satz(`Am ${datum(tag)} ist auf ${x.f.baustelle} niemand eingeplant.`, [], { ziel: UK });
@@ -194,6 +194,7 @@ export const UNTERKUNFT = {
         const N = zahlungen.filter(lebt).filter((n) => passt(je.get(n.unterkunftId)) && txt(n.faelligAm).slice(0, 10) >= x.heute && zahlungDifferenz(n) > 0).sort((a, b) => txt(a.faelligAm).localeCompare(txt(b.faelligAm)));
         return satz(N.length ? `Die nächste Miete ist am ${datum(N[0].faelligAm)} fällig: ${txt(je.get(N[0].unterkunftId).name)}, ${euro(zahlungDifferenz(N[0]))}.` : "Ab heute ist keine Miete mit Datum eingetragen.", [...N.slice(1, 6).map((n) => ({ text: `${datum(n.faelligAm)}: ${txt(je.get(n.unterkunftId).name)}, ${euro(zahlungDifferenz(n))}`, ziel: UK })), ...(l.length ? [{ text: `Schon offen: ${zahlWort(l.length, "Miete", "Mieten")}, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}`, ziel: UK }] : [])], { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
       }
+      if (x.f.zeit.genannt === "monat") { const k = x.f.zeit.monat, m = l.filter((e) => e.monat === k), da = zahlungen.filter(lebt).filter((n) => passt(je.get(n.unterkunftId)) && txt(n.monat) === k); return satz(`${x.f.haus ? `${x.f.haus}, ` : ""}${monatWort(k)}: ${m.length ? `${zahlWort(m.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(m.reduce((s, e) => s + e.rest, 0))}` : da.some((n) => zahlungDifferenz(n) > 0) ? "Die Miete ist noch nicht bezahlt und noch nicht fällig" : da.length ? "Die Miete ist bezahlt" : k > mk ? "Es ist noch keine Miete eingetragen" : "Keine Miete ist offen"}.`, m.map((e) => ({ text: `${e.name}: ${euro(e.rest)}, ${e.wort}`, ziel: UK })), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." }); }   // S1 24.12 : der genannte Monat, nicht alle
       if (!l.length) return satz(`${x.f.haus ? `${x.f.haus}: ` : ""}Keine Miete ist offen.`, [], { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
       return satz(`${zahlWort(l.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}.`, l.map((e) => ({ text: `${e.name}, ${monatWort(e.monat) || "ohne Monat"}: ${euro(e.rest)}, ${e.wort}`, ziel: UK })), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
     },

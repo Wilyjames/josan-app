@@ -23,6 +23,7 @@ const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export function zeitVon(t) {
   let m = /\b(?:im |in dem )?(ersten|zweiten|dritten|vierten|1|2|3|4) quartal\b/.exec(t); if (m) return `im ${m[1]} Quartal`;
   m = new RegExp(`\\b(${MONAT})(?: (20\\d\\d))?\\b`).exec(t); if (m) return `im ${SCHOEN[m[1]] || gross(m[1])}${m[2] ? ` ${m[2]}` : ""}`;
+  if (/\bzwischen (?:den jahren|den feiertagen|weihnachten und (?:neujahr|silvester))\b/.test(t)) return "zwischen den Jahren";
   m = /\b(silvester|neujahr|weihnachten|heiligabend|heilig abend)\b/.exec(t); if (m) return `an ${gross(m[1].replace(" ", ""))}`; if (/\bzwischen den jahren\b/.test(t)) return "zwischen den Jahren";
   m = /\b(diese|nachste|letzte|kommende|vorige)n?r? (woche|monat|jahr)\b/.exec(t); if (m) { const n = { nachste: "nächste" }[m[1]] || m[1]; return m[2] === "monat" ? `${n}n Monat` : m[2] === "jahr" ? `${n}s Jahr` : `${n} Woche`; }
   m = /\b(heute|morgen|ubermorgen|gestern)\b/.exec(t); if (m) return m[1].replace("uber", "über"); m = /\bkw ?(\d{1,2})\b/.exec(t); return m ? `KW ${m[1]}` : "";
@@ -62,7 +63,7 @@ const REGELN = [
   (t, d) => (/\b(?:schulung(?:en)?|lehrgange?|kurse?)\b/.test(t) && /\b(?:steh\w* .*\ban|geplant|dran|wer muss|muss hin|anstehen\w*|kommen)\b/.test(t) && !AUFTRAG.test(t) ? Z("pers-f8", `termine ${d.zeit}`, d.p) : null),
   (t) => (/\b(?:jahres)?unterweisung\w*\b/.test(t) && /\bunterschr\w+|\bunterzeichn\w+/.test(t) && !AUFTRAG.test(t) ? Z("koo-f7", "unterweisungschrift") : null),
   (t) => (/\b(?:fest angestellt|festangestellt\w*|in festanstellung|unbefristet)\b/.test(t) && /\b(?:wie viele?|wer|welche|liste)\b/.test(t) ? Z("pers-f18", "arten") : null),
-  (t, d) => (!d.p && /\bzu viele?\b.*\b(?:weg|urlaub|frei|krank|nicht da)\b|\b(?:wie viele|wer)\b.*\b(?:silvester|weihnachten|neujahr|heiligabend)\b/.test(t) && d.zeit && !/\b(?:arbeite\w*|eingeplant|schicht)\b/.test(t) ? Z("plan-f8", d.zeit) : null),
+  (t, d) => (!d.p && /\bzu viele?\b.*\b(?:weg|urlaub|frei|krank|nicht da)\b|\b(?:wie viele|wer)\b.*\b(?:silvester|weihnachten|neujahr|heiligabend)\b/.test(t) && d.zeit && !/\b(?:arbeite\w*|eingeplant|schicht|dienst|einsatz)\b/.test(t) ? Z("plan-f8", d.zeit) : null),
   (t) => { const m = /^(?:wer|welche (?:leute|mitarbeiter|personen)|wie viele)\b.*\b(?:darf|durfen|kann|konnen|sind|ist|haben)\b.*\b(sicherungsaufsicht\w*|sakra\w*|sicherungsposten|sipo|hib|bup|sas|sa|si|helfer|bahnerder\w*|planer|bahnubergangsposten)\b/.exec(t); return m && !/\b\d{1,2} \d{1,2}\b|\b(?:heute|morgen|frei|woche|einspringen|ubernehmen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|schein|ausweis|abgelaufen|krank)\b/.test(t) ? Z("pers-f14", `kann ${m[1]}`) : null; },
 ];
 function Z(id, rest, person = "") { return `⇢${id} ${[rest, person ? `〔${person}〕` : ""].filter(Boolean).join(" ")}`.replace(/\s+/g, " ").trim(); }

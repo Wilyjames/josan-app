@@ -1,5 +1,5 @@
 // Z3 24.12.2026 — jeder Knopf des QM-Registers und der Schulungen lässt sich sagen : Karte, « Ja », Rückgängig. Vraies portes, monde inventé.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -11,7 +11,7 @@ const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/as
 const { nichtkonformitaetenRepository: nk } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { verwaltungRepository: vw } = await import("../../modules/verwaltung/repository.js");
 
-const JETZT = new Date(), T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10), de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(), T = (n) => berlinTagPlus(berlinTag(JETZT), n), de = (iso) => iso.split("-").reverse().join(".");
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }], WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA }, weeks: [{ tag: "KWx", monday: (() => { let d = new Date(); while (d.getUTCDay() !== 1) d = new Date(d.getTime() - 864e5); return d.toISOString().slice(0, 10); })(), blocks: ["Hanau", "Kassel"].map((t) => ({ titles: Array(7).fill(t), days: Array.from({ length: 7 }, () => ({ uhrzeit: "06:00-14:00" })), pers: [] })) }] } }, Q = { drole: "qm", person: { name: "Quin Prüfer" } }, C = { drole: "chefin", person: { name: "Cora Chef" } }, V = { drole: "verwaltung", person: { name: "Vera Akte" } };
 const karte = (satz, k = Q, welt = WELT) => { const b = bueroBefehl(satz, { welt, kontext: k, jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt, kontext: k, jetzt: JETZT, lesen: {} }) : Promise.resolve(b); };
 const Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} }), ja = (b, k = Q) => auftragAusfuehren(b.auftrag, { akteur: { name: k.person.name, rolle: k.drole }, tueren: Tu(), speicher: null, frage: "x" }), zurueck = (l, k = Q) => rueckgaengigAusfuehren(l, { tueren: Tu(), akteur: { name: k.person.name } });
@@ -65,4 +65,10 @@ it("wie man spricht : Mangel, behoben, wieder da ; dieselbe Karte", async () => 
   const ordre = (k) => (x) => !!bueroBefehl(x, { welt: WELT, kontext: k, jetzt: JETZT }); const { unterwegs } = await import("../../modules/assistent/unterwegs.js");   // der Schirm fragt zuerst unterwegs() : was das Register liest, schreibt er nicht um
   for (const [x, k] of [["Maßnahme Zaun aufbauen in Hanau erledigt", Q], ["In Hanau fehlt ein Schild, schreib das auf", C]]) expect(unterwegs(x, { welt: WELT, kontext: k, faden: [], ordre: ordre(k), kennt: () => false, jetzt: JETZT }), x).toBe(null);
   await neu("Kassel", "Helm fehlt"); const f = await karte("Frag Max Muster, warum der Zaun in Hanau gefehlt hat"); expect(zeilen(f).Abweichung).toContain("Hanau"); expect(f.blockiert).toBe(false);
+});
+it("Frist einer Maßnahme : um eine Woche, bis zu einem Tag, mit Rückgängig ; die alte Frist bleibt im Vorgang", async () => {
+  const a = await neu("Hanau", "Zaun fehlt"); await fehlt("Verlängere die Frist der Maßnahme in Hanau um eine Woche", "nk-frist", "keine Maßnahme"); await tu(`Lege eine Maßnahme zu Hanau an: Zaun aufbauen, Max Muster, bis ${de(T(9))}`, "massnahme"); const f = async () => (await eins(a.id)).massnahmen[0];
+  await fehlt("Verlängere die Frist der Maßnahme in Hanau", "nk-frist", "Bis wann"); const { b, l } = await tu("Verlängere die Frist der Maßnahme in Hanau um eine Woche: Material kommt später", "nk-frist"); expect(zeilen(b)["Neu bis"]).toBe(de(T(16))); expect(await f()).toMatchObject({ frist: T(16), fristen: [{ frist: T(9), grund: "Material kommt später" }] });
+  expect((await zurueck(l)).ok).toBe(true); expect((await f()).frist).toBe(T(9)); await tu(`Verschieb die Maßnahme in Hanau auf den ${de(T(20))}`, "nk-frist"); expect((await f()).frist).toBe(T(20)); await tu(`Setz die Frist der Maßnahme Zaun aufbauen in Hanau auf den ${de(T(12))}`, "nk-frist"); expect((await f()).frist).toBe(T(12));
+  await fehlt(`Verlängere die Frist der Maßnahme in Hanau bis ${de(T(-3))}`, "nk-frist", "vorbei"); await tu("Melde die Maßnahme in Hanau erledigt", "nk-erledigt"); await fehlt("Verlängere die Maßnahme in Hanau um zwei Wochen", "nk-frist", "keine Maßnahme");
 });
