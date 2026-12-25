@@ -8,6 +8,12 @@ nur-lesen.js
 figuren.js
 haus.js
 wege.js
+# alles, was sich bewegt: Menschen, Fahrzeuge, Licht (reine Rechnung, gezeichnet auf eine Fläche ; LEBEN.md)
+leben-grund.js
+leben-bahn.js
+leben-mensch.js
+leben-fahrzeug.js
+leben-bild.js
 titel-klar.js
 umlaute.js
 stau.js
