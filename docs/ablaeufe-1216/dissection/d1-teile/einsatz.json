@@ -2184,7 +2184,7 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/besterPlan/sicht.js:112"
+    "src/modules/einsatzsteuerung/besterPlan/sicht.js:113"
    ],
    "raison": "Map.delete (carte de travail des étapes du meilleur plan : un changement de véhicule d'une semaine à venir devient une tâche au Fuhrpark)"
   }
