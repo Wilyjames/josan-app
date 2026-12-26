@@ -1,15 +1,17 @@
 // « FRAG WILY » IM TEAM DES BÜROS · SA LIGNE, la première des Chats : une ligne comme les autres (classes de KommTeam), sa sphère à la place d'une photo.
 //  Elle n'entre dans aucun compteur et suit la recherche. La clé éteinte, ou un profil sans Wily : rien.
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { tt } from "../../../i18n.js";
 import { wilyBueroAn } from "../schalter.js";
 import { letzteAntwort } from "../vorschau.js";
-import { platzAbo, platzGeben, wilyDa } from "./platz.js";
+import { heimNehmen, platzAbo, platzGeben, wilyDa } from "./platz.js";
 import rund from "../bilder/wily-rund.webp";
 import "./zeile.css";
 
 export const WILY_ID = "wily";
 export const useWilyDa = () => useSyncExternalStore(platzAbo, wilyDa, () => false) && wilyBueroAn();
+/** Aus der Stadt zurück : Team steht wieder auf « Frag Wily ». */
+export const useWilyHeim = (da, oeffnen) => { useEffect(() => { if (da && heimNehmen()) oeffnen(WILY_ID); });  };
 const WORTE = "frag wily assistent cockpit digitaler zwilling";
 export const wilyPasst = (suche) => { const q = String(suche || "").trim().toLowerCase(); return !q || WORTE.includes(q); };
 
