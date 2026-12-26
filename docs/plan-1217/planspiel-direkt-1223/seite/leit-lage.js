@@ -50,7 +50,9 @@ const LEITL = (() => {
   const TON = { rot: C.rot, gelb: C.gelb, gut: C.mint, frage: C.gelb }; let ALTW = '';
   const satzT = () => { const q = satz(), zu = q.n || leitet() ? 'gefahr' : 'lsAlle'; return `<button class="wert ls-s${S.ueb ? '' : ' imfall'}" data-do="${zu}" data-ton="${q.ton}" title="Antippen zeigt, welche es sind"><b><i class="pkt" style="color:${TON[q.ton]}"></i>${q.kopf}</b><span>${q.folge.replace(/(, in \d[^,]*)$/, '<i class="ls-lang">$1</i><i class="ls-kurz">.</i>')}</span></button>`; };
   /* Am Schreibtisch bleiben die drei Zahlen der Tafel zu sehen, eine leise Zeile unter dem Satz (Entscheidung COORD, 26.12., 14:03) ; am Telefon stehen sie über „Alle“. Dieselbe Liste wie der Satz: UEBER.lage() */
-  const dreiT = () => { const A = ['mi', 'sa'].includes(S.profil) ? null : UEBER.lage(); return A && A.n ? `<div class="ls-drei">${[['ok', A.ok.length, 'sicher'], ['gelb', A.gelb.length, 'ohne Zusage'], ['rot', A.rot.length, 'in Gefahr']].map(([k, n, w]) => `<button data-do="uebL:${k}" data-z="${k}"><b>${n.toLocaleString('de-DE')}</b> ${w}</button>`).join('')}</div>` : ''; };
+  /* Woraus die Zahl „in Gefahr“ besteht: was die App als Fall oder rot im Plan führt, und dazu, wem laut Rechner noch ein Fahrzeug oder eine Person fehlt (KERN.eineLage). Vorher standen diese Schichten unter „sicher“ oder „ohne Zusage“ */
+  const woher = () => { const a = KLAR.gefahrApp(), da = new Set(a.map(s => s.d)), n = KLAR.gefahr().filter(s => !da.has(s.d)), t = [[/^Fahrzeug/, 'ein Fahrzeug'], [/^Person/, 'eine Person'], [/Funktion/, 'die Funktion']].map(([r, w]) => [n.filter(s => r.test(s.gr)).length, w]).filter(x => x[0]); return t.length ? ` ${zahl(a.length, 'Schicht nennen', 'Schichten nennen')} Plan und Fälle, dazu fehlt ${t.map(([k, w]) => `bei ${k} ${w}`).join(' und ')}.` : ''; };
+  const dreiT = () => { const A = ['mi', 'sa'].includes(S.profil) ? null : UEBER.lage(); return A && A.n ? `<div class="ls-drei">${[['ok', A.ok.length, 'sicher'], ['gelb', A.gelb.length, 'ohne Zusage'], ['rot', A.rot.length, 'in Gefahr']].map(([k, n, w]) => `<button data-do="uebL:${k}" data-z="${k}"${k === 'rot' && woher() ? ` title="${woher().trim()}"` : ''}><b>${n.toLocaleString('de-DE')}</b> ${w}</button>`).join('')}</div>` : ''; };
   const hier = () => an && S.modus === 0 && !S.live && !S.bezug && !baldAn() && S.profil !== 'lo';
   { const w0 = werte; werte = () => { const r = w0(); if (!hier()) return r; ALTW = $('werte').innerHTML; $('werte').innerHTML = geh(satzT() + dreiT()); zahlenPassen(); { const z = document.querySelector('#werte .ls-drei'); if (z) z.hidden = false; } unten(); return r; }; }
   /* „Jetzt | Danach“ steht unter dem Satz, nie darauf: Die Unterkante des Satzes misst sich selbst (Zeilenzahl, Schriftgröße, Breite) */
@@ -147,6 +149,6 @@ const LEITL = (() => {
   { const p0 = pJetzt; pJetzt = () => { const h = S.ueb ? null : an && S.modus === 0 && S.profil !== 'lo' && !ohneF() && hatFall() && schritt().art === 'jetzt' ? F() : null; return h ? fall(h) : p0(); }; }
   /* „Mehr“ in der ruhigen Stadt nennt die drei Zahlen der Leiste weiter */
   const zahlen = () => { if (!hier() || !ALTW) return null; const e = document.createElement('div'); e.innerHTML = ALTW; return e; };
-  return { an, satz, zahlen, liste, jetzt: () => liste().jetzt.map(x => x.f), sache, fall, zeigt, gewaehlt, wo, was };
+  return { an, woher, satz, zahlen, liste, jetzt: () => liste().jetzt.map(x => x.f), sache, fall, zeigt, gewaehlt, wo, was };
 })();
 window.LEITL = LEITL;
