@@ -213,7 +213,7 @@ export default {
       danach: [
         "Die gemeldete Verfügbarkeit sieht die Disposition direkt bei der Planung.",
         "Ein Nachweis mit Ablaufdatum löst 30 Tage vorher eine automatische Warnung bei der Verwaltung aus.",
-        "Ein abgelaufener Nachweis macht die Person nicht planbar.",
+        "Ein abgelaufener Nachweis sperrt nur, wenn die Sperre dafür eingeschaltet ist. Sonst ist er eine Erinnerung.",
       ],
       att: "Der Verfügbarkeitskalender ersetzt keinen Urlaubsantrag. Das ✕ ist eine Meldung; nur ein genehmigter Antrag setzt Urlaub.",
     },

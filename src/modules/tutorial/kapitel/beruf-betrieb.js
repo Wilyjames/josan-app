@@ -252,7 +252,7 @@ export function personalakteKapitel(profil) {
         satz: "Was in der Akte fehlt oder widersprüchlich ist, steht benannt da." },
     ],
     merke: [
-      "Ein abgelaufener Nachweis macht eine Person nicht planbar. Das ist kein Hinweis, das ist eine Sperre.",
+      "Ein abgelaufener Nachweis sperrt nur, wenn die Sperre dafür eingeschaltet ist. Sonst ist er eine Erinnerung.",
       "Ein Dokument wird nicht gelöscht, sondern entfernt und im Verlauf vermerkt.",
     ],
     fehler: ["Ein Dokument annehmen, dessen Ablauf schon vorbei ist."],

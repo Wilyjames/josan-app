@@ -41,8 +41,8 @@ export function hilfen(K, FW) {
     },
     rolleVon: (pid, eid) => { const z = zut.find((x) => x.ressourceId === pid && x.engagementId === eid); return z ? String(z.rolle) : null },
     schicht: (eid) => eng.get(eid) || null,
-    /** Hält eine Sperre diese Person in dieser Schicht auf ? true, false, null = nicht gelesen (dieselbe Antwort wie der Rechner: `gesperrt` je Funktion). */
-    gesperrt: (pid, eid) => { const e = eng.get(eid), q = L(WO.welt.personal && WO.welt.personal.ressourcen).find((x) => String(x.id) === String(pid)), f = e && q && ((q.eigenschaften || {}).funktionen || {})[H.rolleVon(pid, eid)]; return f ? L(f.gesperrt).some((s) => s.von < e.segment.bis && s.bis > e.segment.von) : null },
+    /** Hält eine Sperre diese Person in dieser Schicht auf ? true, false, null = nicht gelesen (dieselbe Antwort wie der Rechner: `gesperrt` je Funktion). Ein Ja gilt immer ; ein Nein nur, wenn Akte und medizinische Nachweise gelesen sind. */
+    gesperrt: (pid, eid) => { const e = eng.get(eid), q = L(WO.welt.personal && WO.welt.personal.ressourcen).find((x) => String(x.id) === String(pid)), f = e && q && ((q.eigenschaften || {}).funktionen || {})[H.rolleVon(pid, eid)]; if (!f) return null; if (L(f.gesperrt).some((s) => s.von < e.segment.bis && s.bis > e.segment.von)) return true; const akte = ((WO.welt.personal || {}).quellen || {})['Mitarbeiter-Dokumente']; return (akte && akte !== 'gelesen') || (WO.nichtGelesen || []).some((x) => /Medizinische Nachweise|Mitarbeiter-Dokumente/.test(String(x))) ? null : false },
     /** Heures de travail (Pause gesetzlich abgezogen, comme partout dans l'app) : pour une personne, ou pour toute l'équipe demandée. */
     std: (eids) => runde(L(eids).reduce((n, e) => { const x = eng.get(e); return n + (x ? arbzgArbeitsMinuten(x.segment.bis - x.segment.von) / 60 : 0) }, 0)),
     stdTeam: (eids) => runde(L(eids).reduce((n, e) => { const x = eng.get(e); return n + (x ? arbzgArbeitsMinuten(x.segment.bis - x.segment.von) / 60 * L(x.posten).reduce((m, p) => m + (Number(p.anzahl) || 0), 0) : 0) }, 0)),

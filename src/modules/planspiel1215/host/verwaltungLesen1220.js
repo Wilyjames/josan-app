@@ -50,7 +50,7 @@ export function verwaltungAuszug(roh, { maPlanbar = null, heute = new Date() } =
   const dokumente = liste(S.maDokumente).filter((d) => text(d.id) && !d.deletedAt && typen.some((t) => t.id === text(d.typId))).map((d) => ({
     id: text(d.id), mitarbeiterId: text(d.mitarbeiterId), typId: text(d.typId),
     status: istObj(d.pruefung) && PRUEF_STATUS.includes(d.pruefung.status) ? d.pruefung.status : null,
-    ausgestelltAm: d.ausgestelltAm || null, ablaufAm: d.ablaufAm || null, ...(zu.has(text(d.id)) ? { sperrt: true } : {}),
+    ausgestelltAm: d.ausgestelltAm || null, ablaufAm: d.ablaufAm || null, ...(maPlanbar ? { sperrt: zu.has(text(d.id)) } : {}),   // false = la porte a tourné et ne ferme pas (une Ausnahme, un autre papier valable) ; absent = pas calculé
   }));
   const schulungen = liste(S.schulungen).filter((s) => text(s.id) && !s.deletedAt).map((s) => ({
     id: text(s.id), mitarbeiterId: text(s.mitarbeiterId), datum: s.datum || s.von || null, ablaufAm: s.ablaufAm || null,
