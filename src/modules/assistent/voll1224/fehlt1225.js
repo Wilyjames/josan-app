@@ -24,7 +24,7 @@ export async function allesZurueckLesen(o) {
 }
 
 // ---- 2. ein Schaden ist behoben, mit oder ohne Kosten -------------------------------------------------------
-const TEIL = /\b(\p{L}*(?:spiegel|kratzer|beule|delle|scheibe|licht|blinker|scheinwerfer|bremse|reifen|tür|auspuff|batterie|stoßstange|schaden|kupplung|heizung|gurt))(?:e?n|s)?(?!\p{L})/iu, HEIL = /\b(?:repariert|gemacht|behoben|gerichtet|ersetzt|ausgetauscht|getauscht|erledigt|geflickt|wieder\s+(?:ganz|heil|in\s+ordnung))(?!\p{L})/iu, GELD = /\d\s*(?:€|euro)/iu;
+const TEIL = /\b(\p{L}*(?:spiegel|kratzer|beule|delle|macke|schramme|scheibe|licht|lampe|wischer|sitz|felge|lack|klimaanlage|blinker|scheinwerfer|bremse|reifen|tür|auspuff|batterie|stoßstange|schaden|kupplung|heizung|gurt))(?:e?n|s)?(?!\p{L})/iu, HEIL = /\b(?:repariert|gemacht|behoben|gerichtet|ersetzt|ausgetauscht|getauscht|erledigt|geflickt|wieder\s+(?:ganz|heil|in\s+ordnung))(?!\p{L})/iu, GELD = /\d\s*(?:€|euro)/iu;
 export async function behobenLesen(o) {
   const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a, was = txt((TEIL.exec(o.satz) || [])[1]), stamm = klein(was), alle = offenePannen(q, f.id), G = await import("../../fuhrpark/reparaturFreigabe.js");
   const treffer = alle.filter((e) => klein(e.beschreibung).includes(stamm)), l = treffer.length ? treffer : /schaden/iu.test(was) && alle.length === 1 ? alle : [], sperre = l.map((e) => G.reparaturFreigabeFehler(e, { panneStatus: "erledigt", rolle: o.kontext.drole })).find(Boolean), zeilen = [["Fahrzeug", fahrzeugWort(f)], ["Behoben", was]];

@@ -166,7 +166,7 @@ export const PERSONEN = {
         return satz(l.length ? `${wer}${wer ? (l.length === 1 ? "ist" : "sind") : ""} ${zahlWort(l.length, "Urlaubsantrag", "Urlaubsanträge")}${wer ? "" : l.length === 1 ? " ist" : " sind"} abgelehnt.`.trim().replace(/\s+/g, " ") : `${wer}${wer ? "ist kein" : "Kein"} Urlaubsantrag${wer ? "" : " ist"} abgelehnt.`, l.map((a) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: { view: "antr" } })), { ziel: { view: "antr" }, grenze: "Den Grund nenne ich hier nicht, er steht im Antrag." });
       }
       const neuKrank = krankEingang(x); if (neuKrank) return neuKrank;
-      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const nurUrlaub = /nur Urlaub/i.test(x.f.text) || (/\burlaubs?\s?antr[aä]e?g/i.test(txt(x.f.roh)) && !/krank|tausch|vorschuss|andere|\bund\b/i.test(txt(x.f.roh))), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && nachStichtag(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && nachStichtag(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));

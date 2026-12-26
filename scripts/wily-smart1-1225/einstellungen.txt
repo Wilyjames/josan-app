@@ -1,0 +1,224 @@
+# ZWILLING-SMART-1, 25.12.2026 : zwanzig Arten je Auftrag, Bereich Einstellungen. Alle Namen erfunden.
+## regler_frage chefin
+Was passiert, wenn ich die Frist für Tankbelege auf 24 Stunden stelle?
+Was wäre, wenn die Frist für Tankbelege 24 Stunden ist?
+Wie hoch ist die Frist für Tankbelege?
+Wie lang ist die Frist für Tankbelege?
+Wie ist die Frist für Tankbelege eingestellt?
+Auf was steht die Frist für Tankbelege?
+Worauf steht die Frist für Leistungsnachweise?
+Zeig mir die Einstellung Frist für Tankbelege
+Zeig mir die Frist für Tankbelege
+Welche Frist gilt für Tankbelege?
+Welche Frist haben wir für Leistungsnachweise?
+Frist Tankbelege?
+frist für tankbelege zeigen
+Was bewirkt die Frist für Tankbelege?
+Was macht der Regler Frist für Tankbelege?
+Wo kann ich die Frist für Tankbelege einstellen?
+Wie viel Zeit haben die Leute für Tankbelege?
+Kannst du mir die Frist für Tankbelege zeigen?
+wie lang isch die Frischt für Tankbeleg?
+wie lang is die Frist fer Tankbelege?
+wie hoch ist die Frits für Tankbelege?
+## regler_setzen chefin
+Stell die Frist für Leistungsnachweise auf 2 Tage
+Setz die Frist für Leistungsnachweise auf 2 Tage
+Änder die Frist für Leistungsnachweise auf 2 Tage
+Ändere die Frist für Leistungsnachweise auf zwei Tage
+Mach die Frist für Leistungsnachweise 2 Tage lang
+Erhöh die Frist für Leistungsnachweise auf 3 Tage
+Verkürz die Frist für Leistungsnachweise auf 2 Tage
+Verlänger die Frist für Leistungsnachweise auf 3 Tage
+Frist für Leistungsnachweise auf 2 Tage
+frist leistungsnachweise auf 2 tage stellen
+Die Frist für Leistungsnachweise soll 2 Tage sein
+Die Frist für Leistungsnachweise soll auf 2 Tage
+Ab jetzt gilt für Leistungsnachweise eine Frist von 2 Tagen
+Stell den Regler Frist für Leistungsnachweise auf 2 Tage
+Stell die Frist für Tankbelege auf 24 Stunden
+Setz die Frist für Tankbelege auf 24 Stunden
+Kannst du die Frist für Leistungsnachweise auf 2 Tage stellen?
+stell d Frischt für Leistungsnachweis auf 2 Tag
+stell die Frist fer Leistungsnachweise uff 2 Tag
+stel die Frist für Leistungsnachweise auf 2 Tage
+? Stell die Frist für Leistungsnachweise anders ein
+? Änder eine Einstellung
+## regler_stufe chefin
+Stell den Zwilling auf Stufe 3
+Setz den Zwilling auf Stufe 3
+Stell den Zwilling auf Stufe drei
+Zwilling auf Stufe 3
+zwilling stufe 3
+Schalt den Zwilling auf Stufe 3
+Mach den Zwilling auf Stufe 3
+Der Zwilling soll auf Stufe 3 arbeiten
+Stell den Autopilot auf Stufe 2
+Stell Wily auf Stufe 3
+Heb den Zwilling auf Stufe 3
+Senk den Zwilling auf Stufe 1
+Ändere die Stufe vom Zwilling auf 3
+Stufe 3 für den Zwilling
+Der Zwilling bekommt Stufe 3
+Stell die Selbstständigkeit vom Zwilling auf Stufe 2
+Kannst du den Zwilling auf Stufe 3 stellen?
+stell de Zwilling auf Stuf 3
+stell de Zwilling uff Stufe 3
+stell den Zwiling auf Stufe 3
+? Stell den Zwilling auf eine andere Stufe
+## regel-standard einsatzleiter
+Setz die Notenregeln auf Standard zurück: neue Absprache
+Stell die Notenregeln auf Standard: neue Absprache
+Setz alle Notenregeln auf Standard zurück: neue Absprache
+Setze die Notenregeln wieder auf Standard: neue Absprache
+Notenregeln auf Standard: neue Absprache
+notenregeln auf standard zurücksetzen: neue absprache
+Notenregeln zurücksetzen: neue Absprache
+Setz die Notenregeln zurück: neue Absprache
+Die Notenregeln sollen wieder auf Standard: neue Absprache
+Die Notenregeln wieder wie am Anfang: neue Absprache
+Mach die Notenregeln wieder normal: neue Absprache
+Stell die Standardwerte der Notenregeln wieder her: neue Absprache
+Nimm wieder die normalen Notenregeln: neue Absprache
+Ich will die Notenregeln auf Standard zurücksetzen: neue Absprache
+Bring die Notenregeln auf Standard: neue Absprache
+Kannst du die Notenregeln auf Standard zurücksetzen? Neue Absprache
+setz d Notaregla auf Standard zurück: neue Absprach
+setz die Noteregle uff Standard zurick: neie Absprach
+setz die Notenregln auf Standard zurück: neue Absprache
+Setz die Notenregeln auf Standard zurück, weil wir eine neue Absprache haben
+? Setz die Notenregeln auf Standard zurück
+## regel-note einsatzleiter
+Setz bei der Notenregel LN verspätet auf -4 Punkte
+Setz die Notenregel LN verspätet auf -4 Punkte
+Stell die Notenregel LN verspätet auf -4 Punkte
+Änder die Notenregel LN verspätet auf -4 Punkte
+Ändere die Notenregel LN verspätet auf minus 4 Punkte
+Notenregel LN verspätet auf -4 Punkte
+notenregel ln verspätet -4 punkte
+notenregel ln verspätet minus vier punkte
+Die Notenregel LN verspätet soll -4 Punkte haben
+Die Notenregel LN verspätet soll 4 Punkte abziehen
+Die Notenregel LN verspätet kostet jetzt 4 Punkte
+Gib bei der Notenregel LN verspätet 4 Punkte Abzug
+Mach die Notenregel LN verspätet auf -4 Punkte
+Bei der Notenregel LN verspätet -4 Punkte
+Ich will die Notenregel LN verspätet auf -4 Punkte setzen
+Kannst du die Notenregel LN verspätet auf -4 Punkte setzen?
+setz bei dr Notaregel LN verspätet auf -4 Punkt
+setz bei de Noteregel LN verspätet uff -4 Punkte
+setz bei der Notenregl LN verspätet auf -4 Punkte
+Senk die Notenregel LN verspätet auf -4 Punkte
+? Änder die Notenregel LN verspätet
+? Änder eine Notenregel
+## recht-setzen master
+Gib der Rolle Fuhrpark das Schreibrecht für Material
+Gib dem Fuhrpark das Schreibrecht für Material
+Gib dem Fuhrpark Schreibrecht für Material
+Der Fuhrpark soll Material bearbeiten dürfen
+Der Fuhrpark darf ab jetzt Material bearbeiten
+Erlaub dem Fuhrpark, Material zu bearbeiten
+Setz für die Rolle Fuhrpark das Recht Material auf Schreiben
+Schreibrecht Material für den Fuhrpark
+schreibrecht material fuhrpark geben
+Nimm der Rolle Fuhrpark das Schreibrecht für Material
+Nimm dem Fuhrpark das Schreibrecht für Material weg
+Entzieh dem Fuhrpark das Schreibrecht für Material
+Der Fuhrpark soll Material nicht mehr bearbeiten dürfen
+Der Fuhrpark darf Material nicht mehr bearbeiten
+Kein Schreibrecht für Material mehr für den Fuhrpark
+Kannst du dem Fuhrpark das Schreibrecht für Material geben?
+gib em Fuhrpark s Schreibrecht für Material
+geb em Fuhrpark des Schreibrecht fer Material
+gib der Rolle Fuhrpark das Schreibrech für Material
+Rolle Fuhrpark: Schreibrecht für Material geben
+? Gib dem Fuhrpark ein Recht
+? Änder die Rechte einer Rolle
+## sicherung master
+Spiel die Sicherung von gestern ein
+Spiele die Sicherung vom 23.12.2026 ein
+Stell die Sicherung von gestern wieder her
+Stelle die Sicherung vom 23.12.2026 wieder her
+Sicherung von gestern einspielen
+sicherung gestern einspielen
+Sicherung vom 23.12.2026 wiederherstellen
+Backup von gestern einspielen
+Spiel das Backup von gestern ein
+Stell den Stand von gestern wieder her
+Hol die Sicherung von gestern zurück
+Lad die Sicherung von gestern
+Geh auf die Sicherung von gestern zurück
+Setz alles auf die Sicherung von gestern zurück
+Ich will die Sicherung von gestern einspielen
+Kannst du die Sicherung von gestern einspielen?
+spiel d Sicherung vo geschtern ei
+spiel die Sicherung vun geschtern ein
+spiel die Sicherng von gestern ein
+Nimm die Sicherung von gestern
+? Spiel eine Sicherung ein
+## verlauf-leeren chefin
+Leere den Verlauf
+Leer den Verlauf
+Lösch den Verlauf
+Lösche den Verlauf
+Lösch meinen Verlauf
+Verlauf leeren
+verlauf löschen
+Lösch das Gespräch
+Lösch unser Gespräch
+Lösch den Chatverlauf mit dir
+Vergiss das Gespräch
+Vergiss, was wir geredet haben
+Mach den Verlauf leer
+Räum den Verlauf auf
+Verlauf bitte löschen
+Lösch alle meine Fragen
+Kannst du den Verlauf leeren?
+lösch de Verlauf
+leer de Verlauf aus
+lösch den Verlauff
+Alles löschen, was ich dich gefragt habe
+## korb_zeigen|kat:papierkorb unterkunft
+Zeig mir den Papierkorb der Unterkunft
+Zeig den Papierkorb
+Öffne den Papierkorb
+Was ist im Papierkorb?
+Was liegt im Papierkorb?
+Was wurde gelöscht?
+Zeig mir, was gelöscht wurde
+Zeig mir die gelöschten Einträge
+Was haben wir zuletzt gelöscht?
+papierkorb
+papierkorb zeigen
+Papierkorb öffnen
+Papierkorb anzeigen
+Ist etwas im Papierkorb?
+Wo ist der Papierkorb?
+Kannst du mir den Papierkorb zeigen?
+Welche Unterkünfte sind im Papierkorb?
+zoig mr de Papierkorb
+zeisch mer de Papierkorb
+zeig den Papirkorb
+Schau in den Papierkorb
+## korb_holen material
+Hol den Artikel Handlampe aus dem Papierkorb zurück
+Hol die Handlampe aus dem Papierkorb
+Hol die Handlampe aus dem Papierkorb zurück
+Hol die gelöschte Handlampe zurück
+Stell den Artikel Handlampe wieder her
+Stell die Handlampe aus dem Papierkorb wieder her
+Stell den gelöschten Artikel Handlampe wieder her
+Den Artikel Handlampe aus dem Papierkorb holen
+Artikel Handlampe wiederherstellen
+handlampe aus papierkorb zurück
+Handlampe wiederherstellen
+Nimm die Handlampe aus dem Papierkorb
+Ich brauche die Handlampe aus dem Papierkorb zurück
+Ich habe die Handlampe aus Versehen gelöscht, hol sie zurück
+Die Handlampe wurde aus Versehen gelöscht, stell sie wieder her
+Mach das Löschen vom Artikel Handlampe rückgängig
+Kannst du die Handlampe aus dem Papierkorb holen?
+hol d Handlampe aus em Papierkorb zrück
+hol die Handlamp aus em Papierkorb zurick
+hol die Handlampe aus dem Papirkorb zurück
+? Hol etwas aus dem Papierkorb zurück

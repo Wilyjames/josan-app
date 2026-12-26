@@ -1,5 +1,5 @@
 // MA-1 25.12.2026 : die Wache vor dem trainierten Leser (Befunde von Z0). Namen erfunden.
-import { describe, it, expect } from "vitest"; import { passt, istFrage, verliertFilter, zweiFragen } from "../../modules/assistent/trainiertWache1225.js"; import { marken } from "../../lib/assistent/trainiert/marken1225.js";
+import { describe, it, expect } from "vitest"; import { passt, istFrage, verliertFilter, zweiFragen, verlangt } from "../../modules/assistent/trainiertWache1225.js"; import { marken } from "../../lib/assistent/trainiert/marken1225.js";
 const A = (id, satz, roh, mehr = {}) => passt({ id, satz, art: "auftrag", ...mehr }, roh);
 describe("die Wache", () => {
   it("was eine Frage ist", () => {
@@ -32,4 +32,9 @@ describe("die Wache", () => {
     expect(F("ma-f19", "wann hab ich das nächste mal urlaub")).toBe("nein"); expect(F("ma-f19", "wann hab ich das nächste mal frei")).toBe("ja"); expect(F("ma-f1", "was steht heute an")).toBe("nein"); expect(F("sys-f7", "wer is allet admin bei uns")).toBe("nein"); expect(F("sys-f7", "wer sieht die löhne")).toBe("ja");
     expect(zweiFragen("umsatz november und was hat er gekostet")).toBe(true); expect(zweiFragen("und was hat er gekostet")).toBe(false);
   });
+});
+describe("was löscht, absagt, sperrt oder schließt, steht nur da, wenn der Satz es verlangt (Z0, 25.12)", () => {
+  const V = (titel, roh) => verlangt({ titel, art: "auftrag" }, roh);
+  it.each([["Person entfernen", "dario hört auf ende januar, mach austritt"], ["Monat wieder öffnen", "druck die fehlzeiten nach monat, ick muss damit in de besprechung"], ["Tankbeleg löschen", "lösch den ollen bericht vom september, is doppelt"], ["Urlaub stornieren", "storniere die freigabe von vorhin bitte ich habe mich vertippt"], ["Wieder gesund", "der piet, is der wieder jesund oder wat"], ["Wieder gesund", "cleo meldet sich ab für morgen"], ["Bearbeitungsstand entfernen", "nimm kunde drei ma raus aus der auswertung"], ["Sperr den Zugang von Alba", "schalt die alba frei für den plan"], ["Anwesenheit eintragen", "gesa ist nicht erschienen"], ["Konto löschen", "wolf ist raus und konto dicht machen"], ["Konto löschen", "konto vom wolf dicht machen"], ["Konto löschen", "mach das konto vom wolf neu"], ["Wieder gesund", "piet is krank bis freitag"], ["Antrag stornieren", "wie viel urlaub steht dem piet zu"], ["Tankbeleg löschen", "schick mir den tankbeleg vom kombi"], ["Büro-Monat öffnen", "lass den dezember neu durchlaufen"], ["Abweichung schließen", "der mangel in modellingen, wer kümmert sich"], ["Zugang sperren oder öffnen", "gib piet ein neues passwort"], ["Vorschuss ablehnen", "wie hoch ist der vorschuss von piet"]])("%s · %s", (t, s, ja = false) => expect(V(t, s)).toBe(ja));
+  it.each([["Monat wieder öffnen", "november zu, ich brauche offen für lohn"], ["Urlaub stornieren", "piet will den urlaub doch nicht"], ["Tankbeleg löschen", "der bon von arvid ist doppelt"], ["Konto löschen", "lösch das konto vom wolf"], ["Wieder gesund", "piet ist wieder gesund"], ["Schicht absagen", "testdorf fällt morgen aus"], ["Antrag stornieren", "piet braucht den urlaub doch nicht"], ["Abweichung schließen", "der mangel ist behoben"], ["Fahrzeug sperren", "bus 5 ist kaputt"], ["Vorschuss ablehnen", "nein, piet kriegt keinen vorschuss"], ["Nachricht senden", "sag piet bescheid"]])("%s bleibt : %s", (t, s) => expect(V(t, s)).toBe(true));
 });

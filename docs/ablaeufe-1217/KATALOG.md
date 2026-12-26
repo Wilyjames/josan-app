@@ -117,7 +117,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `auslagen` — 24 Datei(en)
+### `auslagen` — 25 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -126,6 +126,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/zwilling/katalogModelle-1204.gen.json`
 - `src/lib/zwilling/katalogModelle.gen.json`
 - `src/modules/assistent/voll1224/haus-plan.js`
+- `src/modules/assistent/voll1224/maBitten1225.js`
 - `src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js`
 - `src/modules/planspiel1215/host/plan1222/dinge/_form.js`
 - `src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js`
@@ -222,10 +223,11 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `inventur` — 15 Datei(en)
+### `inventur` — 19 Datei(en)
 
 - `src/lib/assistent/freieSaetze1225.js`
 - `src/lib/assistent/refusRecht1224.js`
+- `src/lib/assistent/regeln/fuhrpark.js`
 - `src/lib/assistent/regeln/rest.js`
 - `src/lib/assistent/satzbuch1225.js`
 - `src/lib/assistent/themen1224.js`
@@ -233,7 +235,10 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/lib/assistent/trainiert/gewichte1225.js`
 - `src/lib/assistent/wissen/fragen/katalog-wily-1224.json`
 - `src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js`
+- `src/modules/assistent/ausNebensatz1225.js`
 - `src/modules/assistent/kurzBuero1225.js`
+- `src/modules/assistent/voll1224/amtZu1225.js`
+- `src/modules/assistent/voll1224/freiMaterial1225.js`
 - `src/modules/assistent/voll1224/klartext1225.js`
 - `src/modules/assistent/voll1224/materialWort1225.js`
 - `src/modules/assistent/voll1224/projektAkte.js`
@@ -498,7 +503,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `strafzettel` — 63 Datei(en)
+### `strafzettel` — 64 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/assistent/gesprochenMehr.js`
@@ -516,6 +521,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/assistent/voll1224/antwortTraegt1225.js`
 - `src/modules/assistent/voll1224/auftragTafelMa1225.js`
 - `src/modules/assistent/voll1224/bussgeld1225.js`
+- `src/modules/assistent/voll1224/freiFuhr1225.js`
 - `src/modules/assistent/voll1224/fuhrWort1225.js`
 - `src/modules/assistent/voll1224/klartext1225.js`
 - `src/modules/assistent/voll1224/ma8.js`

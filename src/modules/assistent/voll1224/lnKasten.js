@@ -1,7 +1,7 @@
 // WILY UND DIE KARTEN DES LN-MANAGEMENTS (ZWILLING-SMART-4, 25.12.2026 ; ordre du Chef : tout bouton de l'app peut être dit). Clé `josan:zwilling_eins_1223`, appelé par projekt.js.
 // Six boutons sans phrase : Leistungszeitraum akzeptieren, manuell zuordnen, anderer Baustelle zuordnen ; Leistungsnachweis neu zuordnen, entkoppeln, Datei löschen.
 // Les listes et les conditions sont celles de l'écran (ln/management.js, BoxKarte.jsx, EintragKarte.jsx) ; la croix du plan suit la porte, comme dans hooks.js. Rien ne part au Kunde.
-import { txt, klein, nein, RUECKNAHME, sdVon, maVon, orteIm } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay } from "../../../lib/dates.js";
+import { grundWahl } from "./grundWahl1225.js"; import { txt, klein, nein, RUECKNAHME, sdVon, maVon, orteIm } from "../handelnBueroHilfe.js"; import { anzeigeTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { enthaelt, nennt, kurz, planWochen, PLAN_FEHLT, zeitDit } from "./projektHilfe.js"; import { eintraege, haken, recJetzt, spanne } from "./lnPruefen.js"; import { grundIm, eins } from "./lnEingang.js";
 
 export const KASTEN_TUER = Object.freeze({ ZEIT: "lnZeitraumUebernehmen", ZEIT_UM: "lnZeitraumUmhaengen", UM: "lnUmhaengen", LOS: "lnEntkoppeln", DATEI: "lnDateiLoeschen", WIEDER: "lnDateiWieder" });
@@ -58,13 +58,13 @@ async function umLesen(o) {
 }
 async function losLesen(o) {
   const bsp = "Zum Beispiel: Entkopple den Leistungsnachweis Hanau vom 15.12.: Baustelle abgesagt"; const { kopf, grund } = grundIm(o.satz); const w = await nachweis(o, kopf, ["akzeptiert"], (e) => e.rec.st === "geprueft", bsp, "Es gibt keinen angenommenen Leistungsnachweis, der sich entkoppeln lässt."); if (w.halt) return w; const e = w.x;
-  if (!grund) return { halt: `Es fehlt der Grund. ${bsp}`, zeilen: [["Leistungsnachweis", nwZeile(e)]] }; const { lnEinreicherName } = await import("../../ln/einreicher.js"), finde = (n) => maVon(o.welt).find((m) => m && klein(m.name) === klein(n)) || null, wer = txt(lnEinreicherName(e, (n) => !!finde(n))), m = finde(wer);
+  if (!grund) return grundWahl("Es fehlt der Grund.", [["Leistungsnachweis", nwZeile(e)]], bsp, ["Falsche Baustelle", "Baustelle abgesagt", "Falsch zugeordnet"]); const { lnEinreicherName } = await import("../../ln/einreicher.js"), finde = (n) => maVon(o.welt).find((m) => m && klein(m.name) === klein(n)) || null, wer = txt(lnEinreicherName(e, (n) => !!finde(n))), m = finde(wer);
   return { zeilen: [["Leistungsnachweis", nwZeile(e)], ["Grund", grund]], offen: ["Der Leistungsnachweis bleibt gültig und wartet auf eine neue Baustelle. Der Haken im Plan fällt weg.", ...(m ? [`${m.name} bekommt eine Mitteilung.`] : [])],
     schritt: { porte: KASTEN_TUER.LOS, args: { p: posten(e), grund, wer: wer || null, maId: m ? m.id : null, sprache: (m && m.sprache) || "de", profil: o.kontext.drole, schreibRechte: o.kontext.schreibRechte || null }, text: "Den Leistungsnachweis von der Baustelle lösen" } };
 }
 async function dateiLesen(o) {
   const bsp = "Zum Beispiel: Lösch die Datei am Leistungsnachweis Hanau vom 15.12.: falsches Foto"; const { kopf, grund } = grundIm(o.satz); const w = await nachweis(o, kopf, ["eingereicht", "akzeptiert", "abgelehnt"], (e) => !!e.rec.fileId, bsp, "An keinem Leistungsnachweis hängt eine Datei."); if (w.halt) return w; const e = w.x;
-  if (!grund) return { halt: `Es fehlt der Grund. ${bsp}`, zeilen: [["Leistungsnachweis", nwZeile(e)]] };
+  if (!grund) return grundWahl("Es fehlt der Grund.", [["Leistungsnachweis", nwZeile(e)]], bsp, ["Falsche Datei", "Unleserlich", "Doppelt hochgeladen"]);
   return { zeilen: [["Leistungsnachweis", nwZeile(e)], ["Grund", grund]], offen: ["Die Datei kommt in den Papierkorb und lässt sich zurückholen. Der Leistungsnachweis selbst bleibt."], schritt: { porte: KASTEN_TUER.DATEI, args: { p: posten(e), grund }, text: "Die Datei in den Papierkorb legen" } };
 }
 

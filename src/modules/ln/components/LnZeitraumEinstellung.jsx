@@ -13,7 +13,7 @@
 //  `stammdaten.lnZeitraeume` — le même stockage que les adresses de chantier.
 //  Sans porte ou sans droit d'écrire, le panneau se LIT et le dit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { lnZeitraumEigeneTuer, lnZeitraumJetzt, lnZeitraumUeberTuer } from "../../../lib/lnZeitraumTuer.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero
 import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; "Wird gespeichert …" et "Von liegt nach Bis" (audit/AuditParcours.jsx l.370 et l.366), "Nichts geändert" (unterkunft/UnterkunftHaeuser.jsx, dispoteam/komm/KommTeam.jsx)
 import {
@@ -43,7 +43,7 @@ export default function LnZeitraumEinstellung({
     if (!kannSpeichern) return;
     setLaeuft(true);
     try {
-      await mutiereStammdaten((sd) => mitLnZeitraum(sd, baustelle, entwurf, { am: new Date().toISOString(), wer: akteur || null }));
+      if (lnZeitraumEigeneTuer()) await lnZeitraumUeberTuer(baustelle, lnZeitraumJetzt(stammdaten, baustelle), entwurf); else await mutiereStammdaten((sd) => mitLnZeitraum(sd, baustelle, entwurf, { am: new Date().toISOString(), wer: akteur || null }));   // Z2 25.12 : das LN-Management hat seine eigene Tür
       setArt(null); setVon(null); setBis(null);
       if (toast) toast(tt("LN-Zeitraum der Baustelle gespeichert."));
     } catch (e) {

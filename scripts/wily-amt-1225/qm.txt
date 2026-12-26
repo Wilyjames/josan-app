@@ -1,0 +1,648 @@
+# K7, 25.12.2026 : QM und Audit.
+## abweichung|nk-mangel qm
+Erfasse eine Abweichung in Musterstadt: Fluchtweg zugestellt
+Trag einen Mangel ein: Kabel liegt offen in Musterstadt
+In Musterstadt ist der Fluchtweg zugestellt, nimm das als Mangel auf
+Neuer Mangel in Musterstadt: Absperrung fehlt
+Mangel Musterstadt: Absperrung fehlt
+Leg einen Mangel für Musterstadt an, die Absperrung fehlt
+In Musterstadt fehlt ein Schild, schreib das auf
+? en Mangel in Musterstadt, s Schild isch umgfalla
+Melde eine Abweichung in Musterstadt: Funkgerät defekt
+Ich habe in Musterstadt einen Mangel gesehen: Leiter kaputt
+Notier einen Mangel in Musterstadt: Beleuchtung aus
+Auf der Baustelle Musterstadt war die Absperrung offen, erfass das als Abweichung
+Abweichung Musterstadt: Warnweste nicht getragen
+Mangl in Musterstadt: Zaun offen
+bitte mangel aufnehmen musterstadt zaun ist offen
+Leg eine Abweichung an für Musterstadt: Erdungsstange fehlt
+Halte einen Mangel in Musterstadt fest: Weg nicht gestreut
+Bei der Kontrolle in Musterstadt lag ein Kabel offen, mach einen Mangel draus
+? Erfasse einen Mangel
+? Neue Abweichung in Musterstadt
+## nk-bewerten qm
+Bewerte die Abweichung in Probeheim als hoch und wesentlich
+Die Abweichung in Probeheim ist kritisch
+Stuf den Mangel in Probeheim als hoch ein
+Der Mangel in Probeheim ist nur gering
+Der Mangel in Probeheim ist schwerwiegend
+Setz die Schwere der Abweichung in Probeheim auf hoch
+Abweichung Probeheim: Risiko hoch
+Risiko beim Mangel in Probeheim ist mittel
+dr Mangel in Probeheim isch schlimm, setz hoch
+Bewertung Mangel Probeheim: gering, nicht wesentlich
+Mangel in Probeheim bewerten: hoch
+Stufe die Abweichung in Probeheim auf mittel herunter
+? Die Abweichung in Probeheim ist wesentlich
+Den Mangel in Probeheim als kritisch einstufen
+bewerte mangel probeheim hoch
+Abweichung in Probeheim als gering bewertn
+Der Mangel in Probeheim ist gravierend, bewerte ihn so
+Gib dem Mangel in Probeheim die Stufe hoch
+? Bewerte die Abweichung in Probeheim
+? Bewerte den Mangel
+## nk-sofort qm
+Halte zur Abweichung in Probeheim als Sofortmaßnahme fest: Absperrung ergänzt
+Wir haben in Probeheim sofort die Absperrung ergänzt
+Sofortmaßnahme Probeheim: Absperrung ergänzt
+Als Sofortmaßnahme haben wir in Probeheim neu abgesperrt
+Trag zum Mangel in Probeheim die Sofortmaßnahme ein: Absperrung ergänzt
+Sofort gemacht in Probeheim: Schild aufgestellt
+Zum Mangel in Probeheim: sofort Schild aufgestellt
+In Probeheim wurde sofort ein Posten hingestellt, trag das zum Mangel ein
+mir hen in Probeheim glei a Schild uffgstellt, trag's als Sofortmaßnahme ei
+Notier als Sofortmaßnahme in Probeheim: Zaun geschlossen
+Sofortmaßnahme beim Mangel Probeheim war: Zaun geschlossen
+Sofortmassnahme probeheim zaun geschlossen
+Schreib zur Abweichung in Probeheim, dass sofort der Zaun geschlossen wurde
+Als erste Maßnahme wurde in Probeheim der Zaun geschlossen, Sofortmaßnahme
+Erste Hilfe beim Mangel Probeheim: Zaun zu, trag es als Sofortmaßnahme ein
+Trag die Sofortmaßnahme Zaun geschlossen bei Probeheim ein
+Sofortmaßnahme in Probeheim erledigt: Zaun geschlossen
+Bei Probeheim als Sofortmaßnahme Zaun geschlossen eintragen
+? Trag eine Sofortmaßnahme zum Mangel in Probeheim ein
+? Halte eine Sofortmaßnahme fest
+## nk-ursache qm
+Halte zur Abweichung in Probeheim die Ursache fest: zu wenig Absperrgitter
+Die Ursache für den Mangel in Probeheim ist zu wenig Material
+Ursache Probeheim: zu wenig Absperrgitter
+Der Mangel in Probeheim kam, weil zu wenig Gitter da waren
+Grund für die Abweichung in Probeheim: keine Einweisung
+Trag bei der Abweichung in Probeheim als Ursache ein: keine Einweisung
+In Probeheim war die Ursache fehlendes Material
+Ursache vom Mangel in Probeheim: Zeitdruck
+d Ursach vom Mangel in Probeheim war Zeitdruck
+Schuld am Mangel in Probeheim war der Zeitdruck, trag das als Ursache ein
+Die Abweichung in Probeheim hat als Ursache: Zeitdruck
+Als Ursache für Probeheim eintragen: Zeitdruck
+Mangel Probeheim Ursache Zeitdruck
+Notier die Ursache zum Mangel Probeheim: Zeitdruck
+Der Grund für den Mangel in Probeheim ist Zeitdruck
+Warum es in Probeheim den Mangel gab: Zeitdruck. Trag das ein
+ursache abweichung probeheim zeitdruk
+Setz die Ursache der Abweichung in Probeheim auf Zeitdruck
+? Trag die Ursache vom Mangel in Probeheim ein
+? Halte die Ursache fest
+## massnahme qm
+Leg zur Abweichung in Probeheim eine Maßnahme an: Absperrung prüfen, Enno Sandmark, bis 30.12.2026
+Enno soll bis 30.12.2026 die Absperrung in Probeheim prüfen, Maßnahme zum Mangel
+Maßnahme zum Mangel in Probeheim: Absperrung prüfen, Enno, bis 30.12.2026
+Neue Maßnahme für Probeheim: Schild erneuern, Enno, bis 30.12.2026
+Leg eine Maßnahme an für Probeheim: Schild erneuern durch Enno bis 30.12.2026
+Zum Mangel in Probeheim muss Enno bis 30.12.2026 das Schild erneuern, leg die Maßnahme an
+Enno kümmert sich bis Mittwoch um den Mangel in Probeheim, leg eine Maßnahme an
+Trag eine Maßnahme zu Probeheim ein: Zaun flicken, Enno, 30.12.2026
+leg a Maßnahm a für Probeheim, dr Enno soll dr Zaun flicka bis 30.12.
+Maßnahme Probeheim Zaun flicken Enno 30.12.2026
+Wir brauchen eine Maßnahme zum Mangel in Probeheim: Zaun flicken, macht Enno bis 30.12.2026
+Für die Abweichung in Probeheim bekommt Enno die Maßnahme: Zaun flicken bis 30.12.2026
+Korrekturmaßnahme Probeheim: Zaun flicken, Enno, bis 30.12.2026
+Gib Enno eine Maßnahme zum Mangel Probeheim: Zaun flicken, bis 30.12.2026
+massnahme anlegen probeheim zaun flicken enno bis 30.12.2026
+Erstell eine Maßnahme für den Mangel in Probeheim: Zaun flicken, Enno Sandmark, bis Mittwoch
+Vorbeugende Maßnahme zu Probeheim: Einweisung wiederholen, Enno, bis 30.12.2026
+Mach aus dem Mangel in Probeheim eine Maßnahme für Enno: Zaun flicken bis 30.12.2026
+? Leg eine Maßnahme zum Mangel in Probeheim an
+? Neue Maßnahme anlegen
+## nk-ergebnis qm
+Melde das Ergebnis der Maßnahme Zaun flicken in Probeheim: besser
+Ergebnis der Maßnahme Zaun flicken: besser
+Die Maßnahme Zaun flicken hat geholfen
+Die Maßnahme Zaun flicken hat nichts gebracht
+Trag das Ergebnis der Maßnahme Zaun flicken ein: besser
+Die Maßnahme Zaun flicken hat gewirkt
+Maßnahme Zaun flicken: Ergebnis unverändert
+Nach der Maßnahme Zaun flicken ist es besser geworden
+d Maßnahm Zaun flicken hot nix brocht
+Die Maßnahme in Probeheim hat geholfen
+Zaun flicken in Probeheim hat geholfen, trag das Ergebnis ein
+Setz das Ergebnis der Maßnahme Zaun flicken auf besser
+Notier als Ergebnis der Maßnahme Zaun flicken: schlechter
+Ergebnis Maßnahme Probeheim besser
+ergebnis massnahme zaun flicken schlechter
+Halte das Ergebnis der Maßnahme Zaun flicken fest: unverändert
+Die Maßnahme Zaun flicken war ein Erfolg
+Maßnahme Zaun flicken hat keine Wirkung gehabt
+? Trag das Ergebnis der Maßnahme Zaun flicken ein
+? Ergebnis der Maßnahme eintragen
+## nk-m-zurueck qm
+Zieh die Maßnahme Zaun prüfen in Probeheim zurück: doppelt
+Nimm die Maßnahme Zaun prüfen zurück
+Die Maßnahme Zaun prüfen brauchen wir nicht mehr
+Maßnahme Zaun prüfen zurückziehen: doppelt angelegt
+Lösch die Maßnahme Zaun prüfen in Probeheim
+Streich die Maßnahme Zaun prüfen
+Die Maßnahme Zaun prüfen ist doppelt, nimm sie raus
+Zieh die Maßnahme von Probeheim zurück: war falsch
+d Maßnahm Zaun prüfen ka weg
+Maßnahme Zaun prüfen entfernen
+Storniere die Maßnahme Zaun prüfen
+Die Maßnahme Zaun prüfen hat sich erledigt, zieh sie zurück
+Maßnahme Zaun prüfen in Probeheim war ein Versehen, weg damit
+massnahme zaun prüfn zurückziehen
+Die Maßnahme Zaun prüfen entfällt
+Zurückziehen: Maßnahme Zaun prüfen, falsche Baustelle
+Hol die Maßnahme Zaun prüfen zurück, sie war falsch
+Maßnahme zum Mangel Probeheim zurücknehmen
+? Zieh eine Maßnahme zurück
+? Maßnahme zurückziehen
+## nk-f-zurueck qm
+Zieh die Frage an Arvid Brachfeld zur Abweichung in Probeheim zurück
+Nimm die Frage an Arvid zum Mangel in Probeheim zurück
+Arvid muss nicht mehr antworten zum Mangel in Probeheim
+Die Frage an Arvid zur Abweichung in Probeheim hat sich erledigt
+Frage an Arvid zurückziehen, Abweichung Probeheim
+Lösch die Frage an Arvid zur Abweichung in Probeheim
+Zieh die Bitte um Erklärung an Arvid zurück, Abweichung Probeheim
+Arvids Erklärung zum Mangel in Probeheim brauchen wir nicht mehr
+d Frog an da Arvid zom Mangel in Probeheim ka weg
+Frage zurückziehen: Arvid, Mangel Probeheim
+Storniere die Frage an Arvid zum Mangel Probeheim
+Die Erklärung von Arvid zum Mangel Probeheim ist nicht mehr nötig
+Zieh die Anfrage an Arvid zur Abweichung in Probeheim zurück: hat sich geklärt
+Nimm die Anforderung der Erklärung bei Arvid zurück, Probeheim
+frage an arvid zu mangel probeheim zurückzihen
+Entfern die Frage an Arvid bei der Abweichung in Probeheim
+Die Frage an Arvid beim Mangel in Probeheim war falsch, weg damit
+Mangel Probeheim: Frage an Arvid zurücknehmen
+? Zieh eine Frage zur Abweichung zurück
+? Frage zum Mangel in Probeheim zurückziehen
+## nk-frist qm
+Verlängere die Frist der Maßnahme Absperrung ergänzen in Probeheim bis 15.01.2027
+Die Maßnahme Absperrung ergänzen darf bis 15.01.2027 dauern
+Setz die Frist der Maßnahme Absperrung ergänzen auf 15.01.2027
+Verschieb die Maßnahme Absperrung ergänzen auf den 15.01.2027
+Maßnahme Absperrung ergänzen bis 15.01.2027 verlängern
+Neue Frist für die Maßnahme Absperrung ergänzen: 15.01.2027
+Die Maßnahme Absperrung ergänzen hat Zeit bis 15.01.2027
+Frist Maßnahme Probeheim 15.01.2027
+d Maßnahm Absperrung ergänzen brauch länger, bis 15. Januar
+Gib Enno mehr Zeit für die Maßnahme Absperrung ergänzen, bis 15.01.2027
+Enno braucht für die Maßnahme Absperrung ergänzen bis 15.01.2027
+Schieb die Frist der Maßnahme in Probeheim auf 15.01.2027
+Änder den Termin der Maßnahme Absperrung ergänzen auf 15.01.2027
+frist massnahme absperrung ergänzen 15.01.2027
+Die Frist bei der Maßnahme Absperrung ergänzen ist jetzt der 15.01.2027
+Maßnahme Absperrung ergänzen erst zum 15.01.2027
+Die Maßnahme Absperrung ergänzen schaffen wir erst bis 15.01.2027
+Maßnahme zum Mangel Probeheim: Frist auf 15.01.2027
+? Verlängere die Frist der Maßnahme Absperrung ergänzen
+? Änder die Frist einer Maßnahme
+## nk-fragen qm
+Fordere zur Abweichung in Probeheim eine Erklärung von Arvid Brachfeld an
+Frag Arvid Brachfeld zur Abweichung in Probeheim: Wer hat abgesperrt?
+Arvid soll erklären, was in Probeheim passiert ist, zum Mangel
+Bitte Arvid um eine Erklärung zum Mangel in Probeheim
+Ich brauche eine Stellungnahme von Arvid zum Mangel in Probeheim
+Stellungnahme von Arvid zur Abweichung in Probeheim anfordern
+Frag Arvid, wie es zum Mangel in Probeheim kam
+Arvid soll zum Mangel in Probeheim Stellung nehmen
+dr Arvid soll sage, wie's zu dem Mangel in Probeheim komma isch
+Erklärung von Arvid zur Abweichung in Probeheim einholen
+Hol dir von Arvid eine Erklärung zum Mangel in Probeheim
+Erklärung anfordern: Arvid, Mangel Probeheim
+Lass Arvid die Abweichung in Probeheim erklären
+Schreib Arvid wegen dem Mangel in Probeheim, er soll es erklären
+frag arvid zu mangel in probeheim: warum war der zaun offen
+Was sagt Arvid zum Mangel in Probeheim, frag ihn
+Fordere von Arvid eine Stellungnahme zur Abweichung in Probeheim
+Arvid zum Mangel in Probeheim befragen: Warum war der Zaun offen
+? Fordere eine Erklärung zum Mangel in Probeheim an
+? Fordere eine Erklärung von Arvid an
+## nk-wirksam qm
+Prüf die Wirksamkeit der Maßnahme in Probeheim: wirksam, Nachweis: Foto
+Die Maßnahme in Probeheim ist wirksam, Nachweis: Foto
+Wirksamkeit Maßnahme Probeheim: wirksam, Foto
+Die Maßnahme in Probeheim ist nicht wirksam
+Wirksamkeit in Probeheim geprüft: wirksam
+Trag die Wirksamkeit der Maßnahme in Probeheim ein: wirksam
+Bestätige die Wirksamkeit der Maßnahme in Probeheim, Nachweis: Foto
+Die Maßnahme Zaun flicken ist wirksam
+d Maßnahm in Probeheim isch wirksam, Foto isch da
+Maßnahme Zaun flicken auf wirksam setzen
+Wirksamkeitsprüfung Probeheim: wirksam
+Wirksamkeit der Maßnahme Zaun flicken: unwirksam
+Ich habe die Maßnahme in Probeheim geprüft, sie ist wirksam
+Setz die Maßnahme Zaun flicken auf nicht wirksam
+wirksamkeit massnahme probeheim wirksam foto
+Wirksamkeitskontrolle der Maßnahme in Probeheim eintragen: wirksam, Nachweis Foto
+Markier die Maßnahme in Probeheim als wirksam
+Die Wirksamkeit der Maßnahme Zaun flicken ist bestätigt
+? Prüf die Wirksamkeit der Maßnahme in Probeheim
+? Wirksamkeit prüfen
+## nk-erledigt qm
+Melde die Maßnahme Schild prüfen in Probeheim erledigt
+Die Maßnahme Schild prüfen ist erledigt
+Maßnahme Schild prüfen fertig
+Hak die Maßnahme Schild prüfen ab
+Die Maßnahme Schild prüfen ist gemacht
+Enno hat die Maßnahme Schild prüfen erledigt
+Setz die Maßnahme Schild prüfen auf erledigt
+Maßnahme Schild prüfen in Probeheim abschließen
+d Maßnahm Schild prüfen isch fertig
+Die Maßnahme in Probeheim ist erledigt
+Schließ die Maßnahme Schild prüfen
+Maßnahme Schild prüfen als erledigt melden
+Mit der Maßnahme Schild prüfen sind wir durch
+massnahme schild prüfen erledigt
+Markier die Maßnahme Schild prüfen als fertig
+Maßnahme zum Mangel Probeheim ist umgesetzt
+Die Maßnahme Schild prüfen wurde umgesetzt
+Erledigt: Maßnahme Schild prüfen
+? Melde eine Maßnahme erledigt
+? Maßnahme erledigt
+## nk-oeffnen qm
+Öffne die Abweichung in Musterstadt wieder: Schild ist wieder verdreht
+Der Mangel in Musterstadt ist wieder da
+Mach den Mangel in Musterstadt wieder auf
+Die Abweichung in Musterstadt ist wieder aufgetreten
+Der Mangel in Musterstadt ist doch nicht behoben
+Mangel Musterstadt wieder öffnen
+dr Mangel in Musterstadt isch wieder do
+Öffne den Mangel in Musterstadt noch einmal: Zaun wieder offen
+Abweichung Musterstadt nochmal aufmachen
+Der Mangel in Musterstadt war zu früh geschlossen, öffne ihn
+Setz den Mangel in Musterstadt wieder auf offen
+Die Abweichung in Musterstadt ist nicht erledigt, wieder öffnen
+In Musterstadt ist der Mangel erneut aufgetreten
+mangel musterstadt wider öffnen
+Den geschlossenen Mangel in Musterstadt wieder öffnen
+Nimm den Mangel in Musterstadt wieder auf
+Mangel in Musterstadt nochmal öffnen: Schild verdreht
+Der Mangel in Musterstadt besteht weiter, mach ihn wieder auf
+? Öffne eine Abweichung wieder
+? Mangel wieder öffnen
+## nk-schliessen qm
+Schließ die Abweichung in Probeheim: Absperrung steht
+Der Mangel in Probeheim ist behoben
+Der Mangel in Probeheim ist weg
+Mach den Mangel in Probeheim zu
+Abweichung Probeheim abschließen
+Mangel in Probeheim erledigt
+Die Abweichung in Probeheim ist erledigt
+Hak den Mangel in Probeheim ab
+dr Mangel in Probeheim isch behobe
+Mangel Probeheim kann zu
+Setz den Mangel in Probeheim auf behoben
+Schließe den Mangel in Probeheim: Zaun repariert
+Der Mangel in Probeheim wurde beseitigt
+mangel probeheim schliesen
+Mangel in Probeheim ist gelöst
+In Probeheim ist alles wieder in Ordnung, schließ den Mangel
+Beende die Abweichung in Probeheim
+Abweichung in Probeheim: behoben, bitte schließen
+? Schließ eine Abweichung
+? Mangel schließen
+## gr_massnahme qm
+Erinnere alle mit überfälligen Maßnahmen
+Erinnere alle, deren Maßnahme überfällig ist
+Mahn die überfälligen Maßnahmen an
+Schreib allen, die eine Maßnahme offen haben
+Alle mit offenen Maßnahmen erinnern
+Alle an ihre offenen Maßnahmen erinnern
+erinner alle mit offene Maßnahme
+Überfällige Maßnahmen anmahnen
+Schick allen eine Erinnerung, die eine Maßnahme nicht erledigt haben
+Wer eine überfällige Maßnahme hat, soll eine Erinnerung bekommen
+Erinnerung an alle mit überfälligen Maßnahmen schicken
+Sag allen Bescheid, deren Maßnahme zu spät ist
+Alle Verantwortlichen an ihre Maßnahmen erinnern
+Die Leute mit überfälligen Maßnahmen erinnern
+überfällige massnahmen erinern
+Bitte alle erinnern, die ihre Maßnahme noch nicht gemacht haben
+Offene Maßnahmen anmahnen
+Mahn alle wegen ihrer Maßnahmen
+## qa-freigabe qm
+Erteile die QM-Freigabe für die Vorlage Baustellen-Check
+Gib die Vorlage Baustellen-Check frei
+QM-Freigabe für Baustellen-Check erteilen
+Vorlage Baustellen-Check freigeben
+Die Vorlage Baustellen-Check ist freigegeben
+Die Vorlage Baustellen-Check ist in Ordnung, gib sie frei
+Baustellen-Check: QM-Freigabe
+QM gibt die Vorlage Baustellen-Check frei
+Vorlag Baustellen-Check isch okay, freigeba
+Genehmige die Vorlage Baustellen-Check
+Erteil für den Baustellen-Check die Freigabe
+Setz die Vorlage Baustellen-Check auf freigegeben
+vorlage baustellen-check freigebn
+Freigabe QM Baustellen-Check
+Ich gebe die Vorlage Baustellen-Check frei
+Bitte die QM-Freigabe für den Baustellen-Check geben
+Die QM-Freigabe für Baustellen-Check kann raus
+Baustellen-Check ist geprüft, QM-Freigabe erteilen
+? Erteile eine QM-Freigabe
+? Vorlage freigeben
+## qa-freigabe-weg qm
+Zieh die QM-Freigabe für Musterstadt Gbf zurück: Foto fehlt
+Nimm die QM-Freigabe für den Baustellen-Check zurück
+QM-Freigabe Baustellen-Check zurückziehen: Fehler drin
+Die Freigabe der Vorlage Baustellen-Check soll weg
+Sperr die Vorlage Baustellen-Check wieder
+Die Vorlage Baustellen-Check ist nicht mehr freigegeben
+Freigabe für Baustellen-Check entziehen
+Heb die QM-Freigabe für den Baustellen-Check auf
+d Freigab vom Baustellen-Check zrücknemma
+QM-Freigabe Baustellen-Check widerrufen
+Widerruf die QM-Freigabe vom Baustellen-Check
+Die Vorlage Baustellen-Check ist falsch, nimm die Freigabe zurück
+Lösch die QM-Freigabe für Baustellen-Check
+qm freigabe baustellen-check zurück
+Entzieh dem Baustellen-Check die QM-Freigabe
+Freigabe vom Baustellen-Check zurücknehmen: veraltet
+Zieh die Freigabe der Vorlage Baustellen-Check zurück
+Stopp die Freigabe vom Baustellen-Check
+? Zieh eine QM-Freigabe zurück
+? QM-Freigabe zurücknehmen
+## kontrollbogen qm
+Bereite einen Kontrollbogen für Musterstadt vor
+Mach mir den Kontrollbogen für Musterstadt
+Ich brauche einen Kontrollbogen für Musterstadt
+Kontrollbogen Musterstadt
+Kontrollbogen für Musterstadt erstellen
+Bereite die Baustellenkontrolle in Musterstadt vor
+Ich fahre morgen zur Kontrolle nach Musterstadt, mach den Bogen fertig
+Morgen kontrolliere ich Musterstadt, bereite den Kontrollbogen vor
+mach mol en Kontrollbogen für Musterstadt
+Kontrolle in Musterstadt vorbereiten
+Checkliste für die Kontrolle in Musterstadt
+Druck mir den Kontrollbogen Musterstadt
+Leg den Kontrollbogen für Musterstadt an
+kontrolbogen musterstadt erstelln
+Neuer Kontrollbogen für die Baustelle Musterstadt Gbf
+Prüfbogen für Musterstadt vorbereiten
+Stell den Kontrollbogen für Musterstadt zusammen
+Gib mir einen Kontrollbogen für Musterstadt am 28.12.2026
+? Bereite einen Kontrollbogen vor
+? Kontrollbogen
+## meldungag qm
+Bereite eine Meldung an den Auftraggeber für Musterstadt Gbf vor: Verzögerung um zwei Stunden
+Meldung an den Auftraggeber Musterstadt: Verzögerung um zwei Stunden
+Schreib dem Auftraggeber von Musterstadt, dass es sich um zwei Stunden verzögert
+Der Auftraggeber in Musterstadt muss wissen, dass wir zwei Stunden später fertig sind
+Informier den Auftraggeber für Musterstadt: Arbeiten eingestellt
+Sag dem Auftraggeber von Musterstadt Bescheid: Arbeiten eingestellt
+Melde dem Auftraggeber in Musterstadt einen Vorfall: Zaun beschädigt
+Auftraggeber Musterstadt informieren: Zaun beschädigt
+sag em Auftraggeber in Musterstadt, dass dr Zaun kaputt isch
+Setz eine Meldung an den Auftraggeber auf für Musterstadt: Zaun beschädigt
+Meldung Auftraggeber Musterstadt Zaun beschädigt
+Teile dem Auftraggeber von Musterstadt mit: Zaun beschädigt
+Mach eine Meldung an den Auftraggeber fertig, Musterstadt, Zaun beschädigt
+meldung an auftragebber musterstadt: zaun beschädigt
+Verzögerungsmeldung an den Auftraggeber für Musterstadt: zwei Stunden
+Dem Auftraggeber Musterstadt melden: zwei Stunden Verzögerung
+Bereite für den Auftraggeber in Musterstadt eine Meldung vor: Schaden am Zaun
+Behinderungsanzeige für Musterstadt an den Auftraggeber: Zufahrt gesperrt
+? Bereite eine Meldung an den Auftraggeber vor
+? Meldung an den Auftraggeber für Musterstadt
+## qm-nachfassen qm
+Fass beim Urlaubsantrag von Oda Skizze nach
+Hak beim Urlaubsantrag von Dario nach
+Nachfassen beim Urlaubsantrag von Dario
+? Fass bei der Maßnahme Zaun flicken nach
+? Hak bei der Maßnahme Zaun flicken nach
+? Frag nach, was mit der Maßnahme Zaun flicken ist
+? Hak nach beim Mangel in Probeheim
+? Fass beim Mangel in Probeheim nach
+? hak mol noch beim Mangel in Probeheim
+? Beim Mangel in Probeheim nachfassen
+? Nachfassen Mangel Probeheim
+? Bitte nachhaken beim Mangel in Probeheim
+? Erinnere an den offenen Mangel in Probeheim
+Beim Urlaubsantrag von Dario tut sich nichts, fass nach
+? Bei der Abweichung in Probeheim passiert nichts, hak nach
+? fass nach mangel probeheim
+? Geh dem Mangel in Probeheim nach
+? Mach Druck beim Mangel in Probeheim
+? Fass nach
+? Hak nach
+## auditprobe qm
+Mach eine Audit-Probe für Musterstadt
+Audit-Probe Musterstadt
+Prob das Audit für Musterstadt
+Simulier ein Audit für Musterstadt
+Sind wir in Musterstadt bereit für ein Audit, mach die Probe
+Mach ein Probe-Audit für Musterstadt
+Probeaudit Musterstadt starten
+Test mal das Audit in Musterstadt
+mach mol a Audit-Prob für Musterstadt
+Übungsaudit für Musterstadt
+Bereite das Audit für Musterstadt vor
+Spiel ein Audit für Musterstadt durch
+Prüf Musterstadt wie beim Audit
+audit probe musterstadt machn
+Audit-Check für Musterstadt
+Starte die Auditprobe für die Baustelle Musterstadt Gbf
+Probelauf Audit Musterstadt
+Ich will ein Audit für Musterstadt üben
+? Mach eine Audit-Probe
+? Audit-Probe
+## befund-neu chefin
+Leg einen Befund für Musterstadt an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Neuer Befund Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto
+Trag einen Audit-Befund ein für Musterstadt: Lampen fehlen, Material, bis 15.01.2027, Nachweis Foto
+Im Audit in Musterstadt fehlten Lampen, leg einen Befund an für Material bis 15.01.2027, Nachweis Foto
+Befund Musterstadt: Lampen fehlen, zuständig Material, Frist 15.01.2027, Nachweis Foto
+Befund anlegen Musterstadt: Lampen fehlen
+Erfasse einen Befund in Musterstadt: Weg nicht gestreut, Einsatzleitung, bis 15.01.2027, Nachweis: Foto
+Der Auditor hat in Musterstadt bemängelt, dass Lampen fehlen, trag das als Befund ein
+en Befund für Musterstadt: Lampe fehlet, Material soll des mache bis 15. Januar
+Auditbefund für Musterstadt: Unterweisung fehlt, Verwaltung, bis 15.01.2027
+Neuen Befund aufnehmen: Musterstadt, Lampen fehlen, Material, 15.01.2027
+befund musterstadt lampen fehln, material, bis 15.01.2027
+Halte einen Befund für Musterstadt fest: Lampen fehlen, Material, bis 15.01.2027
+Leg den Befund an: In Musterstadt fehlen Lampen, Material bis 15.01.2027
+Notier als Befund für Musterstadt: Lampen fehlen
+Erstell einen Befund zu Musterstadt: Lampen fehlen, Material kümmert sich bis 15.01.2027
+Nimm als Befund auf: Musterstadt, Fluchtweg versperrt, Einsatzleitung, bis 15.01.2027
+Schreib einen Befund für Musterstadt: Fluchtweg versperrt
+? Leg einen Befund an
+? Neuer Befund für Musterstadt
+## qa-befund-aufgabe chefin
+Leg zum Befund Weg nicht gestreut eine Aufgabe an: Streugut bestellen, Material, bis 10.01.2027
+Mach aus dem Befund Weg nicht gestreut eine Aufgabe für Material
+Aufgabe zum Befund Weg nicht gestreut: Streugut bestellen, bis 10.01.2027
+Zum Befund Weg nicht gestreut soll Material Streugut bestellen bis 10.01.2027
+Gib den Befund Weg nicht gestreut als Aufgabe an Material
+Befund Weg nicht gestreut: Aufgabe anlegen, Streugut bestellen
+Leg für den Befund Weg nicht gestreut eine Aufgabe an die Einsatzleitung an
+Aus dem Befund Weg nicht gestreut eine Aufgabe machen
+mach zum Befund Weg nicht gestreut a Aufgab für d Material
+Neue Aufgabe zum Befund Weg nicht gestreut
+Befund Weg nicht gestreut an Material als Aufgabe geben
+Weise den Befund Weg nicht gestreut der Einsatzleitung als Aufgabe zu
+Trag zum Befund Weg nicht gestreut die Aufgabe Streugut bestellen ein
+aufgabe zu befund weg nicht gestreut anlegn
+Erstell eine Aufgabe aus dem Befund Weg nicht gestreut
+Für den Befund Weg nicht gestreut brauchen wir eine Aufgabe: Streugut bestellen
+Material bekommt zum Befund Weg nicht gestreut die Aufgabe Streugut bestellen
+Mach zum Befund in Testdorf eine Aufgabe
+? Leg zu einem Befund eine Aufgabe an
+? Aufgabe zum Befund
+## qa-befund-zu chefin
+Schließ den Befund Weg nicht markiert ab: Markierung erneuert
+Der Befund Weg nicht markiert ist erledigt
+Befund Weg nicht markiert abschließen
+Mach den Befund Weg nicht markiert zu
+Der Befund Weg nicht markiert ist behoben
+Hak den Befund Weg nicht markiert ab
+Befund Weg nicht markiert erledigt
+Der Befund in Probeheim ist erledigt
+dr Befund Weg nicht markiert isch erledigt
+Setz den Befund Weg nicht markiert auf erledigt
+Der Befund Weg nicht markiert kann zu
+Befund Weg nicht markiert schließen: Foto da
+Den Befund Weg nicht markiert als behoben melden
+befund weg nicht markiert schliesen
+Der Befund Weg nicht markiert ist gelöst
+Beende den Befund Weg nicht markiert
+Mit dem Befund Weg nicht markiert sind wir fertig
+Erledigt: Befund Weg nicht markiert
+? Schließ einen Befund ab
+? Befund abschließen
+## bw-neu einsatzleiter
+Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Bruno Probst-Probe
+Vorfall in Musterstadt am 22.12.2026: Bruno hat Material vergessen
+Bruno hat am 22.12.2026 in Musterstadt Material vergessen, erfass den Vorfall
+Neuer Vorfall: Bruno, Musterstadt, 22.12.2026, Material vergessen
+Trag einen Vorfall ein: Bruno kam am 22.12.2026 in Musterstadt zu spät
+Leg einen Vorfall an für Bruno in Musterstadt, 22.12.2026, kam zu spät
+Bruno war am Dienstag in Musterstadt ohne Weste, schreib einen Vorfall
+Melde einen Vorfall in Musterstadt vom 22.12.2026: Funkgerät verloren, Bruno
+en Vorfall in Musterstadt am 22.12.2026, dr Bruno hot sei Weste vergessa
+Vorfall aufnehmen: Musterstadt 22.12.2026 Bruno ohne Helm
+Notier einen Vorfall mit Bruno in Musterstadt am 22.12.2026: ohne Helm
+Halte den Vorfall fest: Bruno ohne Helm in Musterstadt am 22.12.2026
+vorfal musterstadt 22.12.2026 bruno ohne helm
+Erstell einen Vorfall zu Bruno: ohne Helm am 22.12.2026 in Musterstadt
+Bruno Vorfall Musterstadt 22.12.2026: ohne Helm
+Es gab am 22.12.2026 in Musterstadt einen Vorfall mit Bruno: ohne Helm
+Schreib einen Vorfall auf, Bruno, Musterstadt, 22.12.2026, ohne Helm
+Mach einen Vorfall daraus: Bruno am 22.12.2026 in Musterstadt ohne Helm
+? Erfasse einen Vorfall
+? Neuer Vorfall in Musterstadt
+## bw-erledigt einsatzleiter
+Der Vorfall von Alba Testmann ist erledigt
+Schließ den Vorfall von Alba ab
+Vorfall Alba erledigt
+Hak den Vorfall von Alba ab
+Der Vorfall mit Alba ist geklärt
+Setz den Vorfall von Alba auf erledigt
+Mach den Vorfall von Alba zu
+Vorfall von Alba abschließen
+dr Vorfall von dr Alba isch erledigt
+Den Vorfall mit Alba schließen
+Der Vorfall Alba kann zu
+Vorfall Alba Testmann als erledigt markieren
+Beim Vorfall von Alba sind wir durch
+vorfall alba erledigen
+Der Vorfall von Alba hat sich erledigt
+Vorfall von Alba beenden
+Der Vorfall von Alba ist abgeschlossen
+Erledigt: Vorfall Alba
+? Ein Vorfall ist erledigt
+? Vorfall abschließen
+## bw-loeschen einsatzleiter
+Lösch den Vorfall von Cleo Musterfeld: falsch erfasst
+Der Vorfall von Cleo ist falsch, lösch ihn
+Nimm den Vorfall von Cleo raus
+Vorfall Cleo löschen
+Entfern den Vorfall von Cleo: doppelt
+Vorfall von Cleo ist doppelt, weg damit
+Streich den Vorfall von Cleo
+dr Vorfall von dr Cleo ka weg, war falsch
+Den Vorfall in Musterstadt löschen: doppelt
+Lösch den Vorfall in Musterstadt
+Vorfall mit Cleo entfernen
+Den Vorfall von Cleo gab es nicht, lösch ihn
+vorfall cleo lösche
+Storniere den Vorfall von Cleo
+Der Vorfall bei Cleo war ein Versehen, lösch ihn
+Leg den Vorfall von Cleo in den Papierkorb
+Cleos Vorfall löschen
+Bitte den Vorfall von Cleo löschen, falsche Person
+? Lösch einen Vorfall
+? Vorfall löschen
+## bw-punkt einsatzleiter
+Trag bei Alba Testmann in die Bewertung ein: Tankbeleg fehlt
+Alba bekommt einen Minuspunkt: Tankbeleg fehlt
+Bewertung von Alba: Tankbeleg fehlt eintragen
+Schreib Alba in die Bewertung: kam zu spät
+Alba kam zu spät, trag das in die Bewertung ein
+Gib Alba einen Pluspunkt: hat ausgeholfen
+Trag für Alba ein Lob in die Bewertung ein: hat ausgeholfen
+Zieh Alba Punkte ab: Tankbeleg fehlt
+dr Alba en Minuspunkt, isch z'spät komma
+Notier in der Bewertung von Alba: Tankbeleg fehlt
+Eintrag Bewertung Alba: LN verspätet
+Alba LN verspätet, Bewertung
+Abzug für Alba: Tankbeleg fehlt
+Setz bei Alba in der Bewertung einen Abzug: Tankbeleg fehlt
+bewertung alba eintrag tankbeleg fehlt
+Alba war super, trag ein Lob in ihre Bewertung ein
+In Albas Bewertung eintragen: LN verspätet
+Bewerte Alba schlechter: LN verspätet
+? Trag etwas in die Bewertung von Alba ein
+? Gib Alba einen Minuspunkt
+## bw-punkt-weg einsatzleiter
+Nimm den Abzug in der Bewertung von Cleo Musterfeld zurück: war falsch
+Der Minuspunkt von Cleo soll weg
+Lösch den Eintrag in der Bewertung von Cleo: war falsch
+Zieh den Abzug bei Cleo zurück
+Cleo hat zu Unrecht einen Minuspunkt, nimm ihn raus
+Abzug von Cleo zurücknehmen
+Streich den Minuspunkt bei Cleo
+Bewertung von Cleo: Abzug entfernen
+dr Minuspunkt von dr Cleo muss weg
+Eintrag in Cleos Bewertung löschen
+Nimm bei Cleo den Abzug wieder raus
+Der Abzug bei Cleo war falsch, nimm ihn zurück
+minuspunkt cleo löschn
+Storniere den Abzug von Cleo in der Bewertung
+Die Bewertung von Cleo stimmt nicht, nimm den Abzug raus
+Entfern den Verstoß von Cleo aus der Bewertung
+Heb den Abzug von Cleo auf: der Beleg kam doch
+Cleos Minuspunkt entfernen
+? Nimm einen Abzug zurück
+? Lösch den Eintrag aus der Bewertung
+## regel-note einsatzleiter
+Setz bei der Notenregel LN verspätet auf -4 Punkte
+Notenregel LN verspätet auf -4 Punkte
+Für LN verspätet gibt es ab jetzt 4 Punkte Abzug
+Änder die Notenregel LN verspätet auf minus 4
+LN verspätet soll 4 Punkte Abzug geben
+Die Regel LN verspätet kostet jetzt 4 Punkte
+Punkte für LN verspätet auf -4 setzen
+Notenregel LN verspätet: -4
+d Notenregel LN verspätet uff minus vier
+Stell den Abzug für LN verspätet auf 4 Punkte
+Bei LN verspätet minus 4 Punkte statt minus 2
+Notenregel Tankbeleg fehlt ändern auf -3 Punkte
+Bewertungsregel LN verspätet auf -4 Punkte
+notenregel ln verspätet -4
+Tankbeleg fehlt soll in der Bewertung 3 Punkte Abzug geben
+Erhöh den Abzug für LN verspätet auf 4 Punkte
+Senk den Abzug für Tankbeleg fehlt auf 1 Punkt
+In den Notenregeln LN verspätet auf -4 Punkte ändern
+? Änder die Notenregel LN verspätet
+? Änder eine Notenregel
+## regel-standard einsatzleiter
+Setz die Notenregeln auf Standard zurück: neue Absprache
+Notenregeln auf Standard
+Notenregeln zurücksetzen
+Stell die Notenregeln wieder auf Standard
+Alle Notenregeln zurück auf Standard
+Nimm wieder die Standard-Notenregeln
+Die Notenregeln sollen wieder wie am Anfang sein
+Bewertungsregeln auf Standard zurücksetzen
+d Notenregle wieder uff Standard
+Setz die Notenregeln zurück
+Notenregeln Standard wiederherstellen
+Die Standardregeln für die Noten wieder nehmen
+notenregeln zurük auf standard
+Mach die Änderungen an den Notenregeln rückgängig, zurück auf Standard
+Punkte in den Notenregeln auf Standard setzen
+Notenregeln auf Werkseinstellung
+Standard bei den Notenregeln
+Alle Bewertungsregeln wieder auf Standard

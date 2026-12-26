@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1975,
+ "anzahl": 1976,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -597,6 +597,7 @@
   "src/__tests__/lexoffice-streng-1208/lexoffice-streng-1208-pglite.test.js",
   "src/__tests__/lexoffice-tankbeleg-1201/lexoffice-tankbeleg-1201-pglite.test.js",
   "src/__tests__/ln-ordre-1112/umlauf-natur-pglite.test.js",
+  "src/__tests__/ln-zeitraum-tuer-1225/tuer-pglite.test.js",
   "src/__tests__/lot-a-planung/zwei-planer-pglite.test.js",
   "src/__tests__/lot-a/miete-zeilen-pglite.test.js",
   "src/__tests__/lot-b-1111/lb-client-pglite.test.js",
