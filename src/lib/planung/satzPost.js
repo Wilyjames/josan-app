@@ -1,3 +1,4 @@
+import { frageOffen } from "../frage.js";
 // ============================================================
 //  08.10.2026 · Wortlaut 455, lot F — « Il se commande aussi en parlant »
 //  (docs/KONZEPT-PLANUNGSASSISTENT-V2.md §9) : « Plane Hanau am Montag, 22 bis
@@ -63,5 +64,5 @@ export function satzAbholenMitJa() {
 const ergHoerer = new Set();
 export function planErgebnisHoeren(fn) { if (typeof fn !== "function") return () => {}; ergHoerer.add(fn); return () => { ergHoerer.delete(fn); }; }
 export function planErgebnisMelden(e) { for (const fn of [...ergHoerer]) { try { fn(e); } catch { /* un auditeur qui lève ne retient rien */ } } }
-/** Attend le retour du plan, au plus `ms` ; `null` : le plan n'a rien dit (panneau fermé, clé éteinte). */
-export function planErgebnisAbwarten(ms = 9000) { return new Promise((res) => { let ab = () => {}; const t = setTimeout(() => { ab(); res(null); }, ms); ab = planErgebnisHoeren((e) => { clearTimeout(t); ab(); res(e || null); }); }); }
+/** Attend le retour du plan, au plus `ms` (plus longtemps tant qu’une question de l’écran attend sa réponse, 25.12) ; `null` : le plan n'a rien dit (panneau fermé, clé éteinte). */
+export function planErgebnisAbwarten(ms = 9000) { return new Promise((res) => { let ab = () => {}, t = 0, mal = 0; const zuSpaet = () => { if (frageOffen() && mal < 12) { mal += 1; t = setTimeout(zuSpaet, Math.max(ms, 12000)); return; } ab(); res(null); }; t = setTimeout(zuSpaet, ms); ab = planErgebnisHoeren((e) => { clearTimeout(t); ab(); res(e || null); }); }); }
