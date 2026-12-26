@@ -242,6 +242,7 @@ wi-f5	Z2	Sind bei unseren Ausgaben Beträge dabei, die nicht normal aussehen?
 wi-f5	Z2	Welche Kostenpositionen wirken übertrieben hoch?
 fuel-f7	Z2	Welche Tankbons habe ich noch nicht kontrolliert?
 fuel-f6	Z2	Wer tankt bei uns am häufigsten?
+fz-f9	Z2	Welcher Bus hat dieses Jahr die längste Strecke gemacht?
 fuel-f8	Z2	Wie viel Liter sind im November durch die Zapfsäule gegangen?
 lohn-f1	Z2	Schau den November beim Lohn durch, fällt dir etwas auf?
 fuel-f2	Z2	Gibt es Tankungen ganz ohne Beleg?
@@ -295,6 +296,7 @@ wi-f13	Z2	Welcher Kunde bringt uns das meiste Geld?
 fuel-f3	Z2	Wer hat noch Restgeld vom Tanken?
 fuel-f20	Z2	Was haben wir alle zusammen im Dezember vertankt?
 fuel-f5	Z2	Hat jemand unnormal viel auf einmal getankt?
+wi-f33	Z2	Welche Art von Ausgaben ist bei uns die dickste?
 fuel-f1	Z2	Wer möchte jetzt gleich tanken und wartet auf Freigabe?
 fuel-f7	Z2	Tankbons kontrollieren, welche?
 fuel-f7	Z2	Ungeprüfte Spritbelege
@@ -346,6 +348,7 @@ fuel-f5	Z2	Welche von den Tankungen sehen verdächtig aus?
 lohn-f16	Z2	Welche Löhne muss ich noch freigeben?
 wi-f4	Z2	Welche Belege gehören zu keiner Baustelle?
 fuel-f9	Z2	Welche Tankanfragen habe ich nicht genehmigt?
+fuel-f8	Z2	Spritmenge alle Autos, Liter
 fuel-f8	Z2	Dieselmenge Dezember
 fuel-f8	Z2	Wie viel Liter rausgegangen?
 fuel-f8	Z2	Literzahl aller Tankungen
@@ -546,6 +549,7 @@ fuel-f10	Z2	Wie viele Bons vom Tanken gab es im Dezember?
 fuel-f5	Z2	Ist die Tankrechnung im Dezember verdächtig hoch?
 lohn-f19	Z2	Was zahlen wir im Dezember an Spesen?
 wi-f1	Z2	Auftrag Lindenau, Marge?
+wi-f1	Z2	Auftrag rentabel oder nicht?
 wi-f1	Z2	Was bleibt beim Auftrag hängen?
 wi-f1	Z2	Verdienst am Auftrag Altenfeld
 wi-f1	Z2	Gewinnspanne A-9011
@@ -896,6 +900,7 @@ frei-f6	Z2	Gibt es bei den Fahrten gerade Schwierigkeiten?
 fz-f7	Z2	Welche Vorfälle mit Fahrzeugen sind noch offen?
 wi-f8	Z2	Umsatz gesamt?
 wi-f8	Z2	Unser Erlös bisher
+wi-f8	Z2	Erlöse zusammengerechnet
 wi-f8	Z2	Umsatzzahl bitte
 wi-f8	Z2	Wie viel Geld kam rein?
 wi-f8	Z2	Gesamterlös der Firma
@@ -948,6 +953,7 @@ wi-f9	Z2	Ausgaben im Oktober
 wi-f9	Z2	Was ging im September raus?
 wi-f9	Z2	Monatskosten bitte
 wi-f9	Z2	Wie viel haben wir ausgegeben?
+wi-f9	Z2	Ausgabensumme vom Mai
 wi-f9	Z2	Alles zusammen im August, Kosten
 wi-f9	Z2	Unsere Ausgaben diesen Monat
 wi-f9	Z2	Aufwand im Juli
@@ -1086,11 +1092,13 @@ wi-f10	Z2	Welche verschickten Rechnungen hat noch niemand bezahlt?
 wi-f10	Z2	Bei welchen Rechnungen wartet die Firma noch auf Geld?
 ln-f12	Z2	Welche Leistungsnachweise sind reif für die Rechnung?
 ln-f1	Z2	Für welche Baustellen fehlt der Nachweis in KW 50?
+ln-f9	Z2	Auf welchem Nachweis fehlt der Name vom Kunden?
 wi-f16	Z2	Welche Kosten haben wir noch nicht eingetragen?
 wi-f4	Z2	Welche Kosten gehören zu keinem Einsatz?
 frei-f2	Z2	Welche Baustellen sind ohne Treffpunkt?
 ln-f13	Z2	Bei welchen Einsätzen fehlt die A-Nummer?
 dok-f1	Z2	Welche Dokumente fehlen noch zur Baustelle Lindenau?
+wi-f12	Z2	Ausgabenverlauf als Kurve
 wi-f12	Z2	Ausgaben von Monat zu Monat
 wi-f12	Z2	Trend bei den Kosten?
 wi-f12	Z2	Kostenkurve zeigen
@@ -1146,6 +1154,7 @@ wi-f13	Z2	Kundenrangliste nach Geld
 wi-f13	Z2	Wer bezahlt uns am meisten?
 wi-f13	Z2	Wichtigster Kunde nach Erlös
 wi-f13	Z2	Hauptkunde in Euro
+wi-f13	Z2	Unsere stärksten Kunden, Euro
 wi-f13	Z2	Wer bringt das dicke Geschäft?
 wi-f13	Z2	Kunde mit höchsten Einnahmen
 wi-f13	Z2	Umsatz nach Kunden sortiert
@@ -1181,6 +1190,7 @@ wi-f13	Z2	Große Kunde Nummer eins, wer ist?
 wi-f13	Z2	Welcher Kunde lässt'n am meisten Kohle bei uns?
 pro-f7	Z2	Welcher Kunde hat die meisten Aufträge bei uns?
 wi-f6	Z2	Wie viele Stunden haben wir für Tannhof geleistet?
+ln-f6	Z2	Welcher Kunde macht bei den Nachweisen am häufigsten Ärger und sagt Nein?
 wi-f10	Z2	Welcher Kunde hat noch nicht überwiesen?
 wi-f8	Z2	Wie viel Umsatz machen alle Kunden zusammen?
 wi-f1	Z2	Wie viel verdienen wir am Auftrag Testdorf?
@@ -1288,6 +1298,7 @@ mat-f15	Z2	Auf welcher Baustelle liegt das meiste Material?
 wi-f6	Z2	Wie viele Stunden waren es für Kunde Zwei?
 wi-f32	Z2	Auf welchen Baustellen buttern wir zu?
 wi-f11	Z2	Welche Baustelle ist noch nicht berechnet?
+wi-f16	Z2	Alle Ausgaben schon drin?
 wi-f16	Z2	Noch nicht erfasste Ausgaben
 wi-f16	Z2	Was müssen wir noch einbuchen?
 wi-f16	Z2	Lücken bei den Kosten
@@ -1481,6 +1492,7 @@ wi-f2	Z2	Warum ist Altenfeld in den roten Zahlen?
 wi-f1	Z2	Wie steht der Auftrag Weidenbrück mit der Marge da?
 wi-f15	Z2	Welche Baustelle war im November am teuersten?
 wi-f34	Z2	Hat die Firma im Dezember Gewinn oder Verlust gemacht?
+mat-f7	Z2	Bei welchen Artikeln ist der Vorrat zu klein geworden?
 lohn-f6	Z2	Wer hat weniger Stunden als geplant?
 wi-f11	Z2	Welche Baustellen haben wir noch nicht abgerechnet?
 wi-f10	Z2	Welche Kunden sind mit der Zahlung im Rückstand?
@@ -1586,6 +1598,7 @@ ln-f9	Z2	Bei welchen Nachweisen fehlt die Kundenunterschrift?
 wi-f1	Z2	Was verdienen wir am Auftrag für Bahnbau Norden?
 frei-f1	Z2	Arbeiten wir morgen für Musterwerk oder für wen?
 wi-f19	Z2	Zeig mir die einzelnen Rechnungen hinter dem Umsatz.
+wi-f31	Z2	Wie lief das Jahr umsatzmäßig, Summe?
 wi-f31	Z2	Umsatz seit Januar
 wi-f31	Z2	Erlöse 2026
 wi-f31	Z2	Einnahmen im laufenden Jahr
@@ -1876,10 +1889,12 @@ wi-f36	Z2	Wie viele Prozent Leute krank jeden Monat?
 wi-f36	Z2	Monat mit viele kranke Leute, welche war?
 wi-f36	Z2	In wos fia an Monat war da Krankenstand am schlimmstn?
 pers-f32	Z2	Wie viele Tage war Joris dieses Jahr krank?
+ma-f42	Z2	An wie vielen Tagen habe ich dieses Jahr wegen Krankheit gefehlt?
 pers-f22	Z2	Bei wem fehlt noch der Krankenschein?
 ma-f15	Z2	Ich bin krank und kann morgen nicht kommen.
 wi-f35	Z2	Wie hat sich der Umsatz je Monat verändert?
 wi-f12	Z2	Wie sehen unsere Kosten in jedem Monat aus?
 pers-f34	Z2	Wie viele Tage Urlaub hat Cleo schon genommen?
+pers-f9	Z2	Auf wie viele Mitarbeiter kommen wir insgesamt?
 lohn-f25	Z2	Zahlt bei Runa schon die Krankenkasse?
 ma-f90	Z2	Wie schnell muss ich den Krankenschein bringen?
