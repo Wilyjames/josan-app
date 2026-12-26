@@ -1,7 +1,7 @@
 // K7, 25.12.2026 (Wort des Chefs : Wily tut jeden Auftrag seines Verzeichnisses) — WAS GEMEINT IST, STEHT FEST ; HIER WIRD DARAUS DER GANZE SATZ. Personal, Verwaltung, Dokumente, Nachweise, Schulungen, QM, Audit.
 // Der trainierte Leser (lib/assistent/trainiert) nennt nur die Klasse (« g:person_pnr ») ; diese Tafel holt Person, Ort, Tag, Ding und Grund aus dem gesagten Satz und schreibt ihn so, wie die Karte ihn liest.
 // Fehlt etwas, bleibt es weg : die Karte fragt danach. Nichts wird erfunden. Gesundheit (G25, G26, Attest, Sehtest, Untersuchung) : null, das macht ein Mensch. PUR.
-import { ab } from "./wortAnfang1225.js"; import { txt, klein } from "../handelnBueroHilfe.js"; import { gross } from "./werteImSatz1225.js"; import { amtWerte, AMT_HILFE } from "./auftragAmt1225.js"; import { zahlwort } from "./klartextWorte.js";
+import { paketSatz } from "./gefahr1225.js"; import { ab } from "./wortAnfang1225.js"; import { txt, klein } from "../handelnBueroHilfe.js"; import { gross } from "./werteImSatz1225.js"; import { amtWerte, AMT_HILFE } from "./auftragAmt1225.js"; import { zahlwort } from "./klartextWorte.js";
 const { X, papier, teile, rolleIm, ohneEnde, fest, KURSE } = AMT_HILFE;
 
 const HEIL = ab(/(?:g\s?2[0-9]|attest\p{L}*|sehtest\p{L}*|\p{L}*tauglich\p{L}*|impf\p{L}*|\p{L}*untersuchung\p{L}*|krankmeldung\p{L}*|krankschreibung\p{L}*|diagnos\p{L}*)(?!\p{L})/iu);
@@ -64,7 +64,7 @@ const Z = {
   verwaltung_zurueckholen: (w) => { const s = schein(w), g = X("versehen\\p{L}*|draufgedrückt").test(w.t) ? "versehentlich gelöscht" : X("nicht\\s+doppelt|doch\\s+richtig").test(w.t) ? "war doch richtig" : ""; return s && w.wer ? `Hol den Nachweis ${s} von ${w.wer} aus dem Papierkorb${G(g)}` : null; },
   dokumenttyp_neu: (w) => { const s = w.t, m = /(?:dokument(?:en)?-?\s?(?:typ|art)|nachweis-?art|rubrik|kategorie|sorte|typ|art\s+papier)[\s:]+(?:für\s+)?(?:die\s+|den\s+|das\s+)?(\p{Lu}[\p{L}-]+(?:\s+\p{Lu}[\p{L}-]+)?)/u.exec(s) || /(?:für|eine|einen)\s+(?:die\s+|den\s+)?(\p{Lu}[\p{L}-]{4,}(?:\s+\p{Lu}[\p{L}-]+)?)/u.exec(s), n = m && !/^(?:Dokument\p{L}*|Rubrik|Kategorie|Sorte|Art|Typ)$/u.test(m[1]) ? m[1] : w.text || PAP.test(s) ? (m && m[1]) || w.text || PAP.exec(s)[1] : ohneEnde(s.replace(ab(/(?:neue?[rn]?|dokument(?:en)?-?\s?(?:typ|art)|anlegen|leg|an|den|ein(?:en)?|bitte|machen)(?!\p{L})/giu), " ")); return n ? `Leg den Dokumenttyp ${gross(ohneEnde(n))} an` : null; },
   dokument_pflicht: (w) => { const s = schein(w) || (ab(/(\p{L}*kunde)(?!\p{L})/iu).exec(w.t) || [])[1]; return s ? `Mach das Dokument ${gross(s)} zur Pflicht` : null; },
-  nachweispaket: (w) => `Erstell das Nachweis-Paket${w.ort ? ` für ${w.ort}` : ""}`,
+  nachweispaket: (w) => paketSatz(w.ort, w.t),
   dokumonat: (w) => { const r = amtRolle(w), m = monatWort(w); return `Erstell die Dokumentation${r ? ` ${/^(?:Einsatzleit|Chef|Verwaltung|Lohn|Geschäft)/u.test(r) ? "der" : "für"} ${/^Einsatzleiter/u.test(r) ? "Einsatzleitung" : r}` : ""}${m ? ` für ${m}` : ""}`; },
   schreiben: (w) => (w.wer ? `Bereite eine Arbeitsbescheinigung für ${w.wer} vor` : null),
   korb_zeigen: () => "Zeig den Papierkorb", "import-namen": () => "Ordne die unbekannten Namen zu",

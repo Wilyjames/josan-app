@@ -1,6 +1,6 @@
 // EINE ZEILE OBEN : « 68 Scheine von 46 Personen enden am 31.12. » (Z3, 24.12.2026) — Lage, Tagesübersicht und Mein Überblick, für Verwaltung, Einsatzleitung und Leitung.
 // Le calcul est dans scheineEnde1224.js. « Neue Scheine anfordern » : une cloche par personne avec tous ses Scheine (dokumenteAnfordern), et Rückgängig. Le droit est celui du bouton « Dokument anfordern ».
-import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso, anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
@@ -10,17 +10,21 @@ import { planEinsaetze } from "../../zwillingRegler/verhalten/PersonalZwilling.j
 import { useVerwaltung } from "../hooks.js";
 import { typenDerAnforderung, ANFORDERUNG_TYP } from "../anforderungSammeln.js";
 import { jePerson, scheineEnde } from "../scheineEnde1224.js";
-import { schreibWacheFehler } from "./schreibWache.js"; import { grussInhaltSetzen, grussOrt, grussOrtHoeren } from "../../../lib/smart/grussOrt1224.js"; import "./scheine-ende.css";
+import { schreibWacheFehler } from "./schreibWache.js"; import { grussInhaltSetzen, grussOrt, grussOrtHoeren } from "../../../lib/smart/grussOrt1224.js"; import { platzHoehe, platzMelden } from "../../../lib/platzHalten1226.js"; import "./scheine-ende.css";
 
 const EIN = { padding: "var(--sp-2) 0 0 var(--sp-3)" }, LISTE = { listStyle: "none", margin: "var(--sp-2) 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", columnGap: "var(--sp-5)" }, ZEILE = { display: "flex", justifyContent: "space-between", gap: "var(--sp-3)", padding: "var(--sp-1) 0", borderBottom: "var(--bd-soft)" };
 const KEY = ["notifications", "scheine-ende"], personen = (n) => `${n} ${n === 1 ? "Person" : "Personen"}`;
 
 export default function ScheineEnde({ weeks = [], mitarbeiter = [], drole = "", onListe = null }) {
   const vw = useVerwaltung(), darf = !schreibWacheFehler("verwaltung", "dokumentAnfordern"), [stand, setStand] = useState({ laeuft: false, getan: null, text: "" }), heute = heuteIso();
-  const glocken = useQuery({ queryKey: KEY, queryFn: () => notificationsRepository.meldungenVomTyp([ANFORDERUNG_TYP]), enabled: darf }).data || null;
+  const gl = useQuery({ queryKey: KEY, queryFn: () => notificationsRepository.meldungenVomTyp([ANFORDERUNG_TYP]), enabled: darf }), glocken = gl.data || null, offen = darf && gl.isPending;
   const s = useMemo(() => (vw.laedt || vw.lesefehler || vw.ohneWert || !mitarbeiter.length ? null : scheineEnde({ maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, mitarbeiter, schichten: planEinsaetze(weeks), glocken, heute, plus: berlinTagPlus })),
     [vw.laedt, vw.lesefehler, vw.ohneWert, vw.maDokumente, vw.dokumentTypen, mitarbeiter, weeks, glocken, heute]);
   const ort = useSyncExternalStore(grussOrtHoeren, grussOrt, grussOrt);   // Lage : die große Begrüßung bleibt zuerst, die Karte steht direkt darunter
+  const weg = !s && !vw.laedt && (vw.lesefehler || vw.ohneWert ? "kaputt" : mitarbeiter.length ? "keine" : "");   // der Platz, den PlatzHalter.jsx bis hierher frei hielt
+  useLayoutEffect(() => { if (s) platzMelden("scheine", "karte"); else if (weg) platzMelden("scheine", "nichts", weg === "keine" ? 0 : null); }, [!!s, weg]);
+  useEffect(() => { if (!s || offen) return undefined; const t = setTimeout(() => { const k = document.querySelector('[data-anker="scheine.ende"]'); if (k && !k.querySelector("details[open]")) platzMelden("scheine", "karte", k.offsetHeight || null); }, 800); return () => clearTimeout(t); }, [!!s, offen]);
+  const hoehe = useMemo(() => platzHoehe("scheine"), []), halten = offen && hoehe ? { boxSizing: "border-box", minHeight: hoehe } : null;   // der Knopf « anfordern » kommt mit den Glocken : bis dahin bleibt der Platz so hoch
   if (!s) return null;
   const neuLesen = () => queryClient.invalidateQueries({ queryKey: KEY });
   const anfordern = async () => {
@@ -36,7 +40,7 @@ export default function ScheineEnde({ weeks = [], mitarbeiter = [], drole = "", 
   };
   const dazu = [s.dazu, s.imPlan ? `${s.personen > 1 ? `${s.imPlan} ${tt("von ihnen")}` : personen(1)} ${tt(s.imPlan === 1 ? "steht in den nächsten 7 Tagen im Plan" : "stehen in den nächsten 7 Tagen im Plan")}.` : "", s.wartet ? `${s.wartet} ${tt(s.wartet === 1 ? "neuer Schein liegt vor und ist noch nicht geprüft" : "neue Scheine liegen vor und sind noch nicht geprüft")}.` : tt("Ein neuer Schein liegt noch nicht vor."), s.gefragt ? `${tt("Schon gefragt")}: ${s.gefragt} ${tt("von")} ${personen(s.personen)}.` : ""].filter(Boolean).join(" ");
   const karte = (
-    <section className="sch-ende" data-anker="scheine.ende" style={ort ? undefined : { marginBottom: "var(--sp-5)" }} aria-label={tt("Scheine, die bald enden")}>
+    <section className="sch-ende" data-anker="scheine.ende" style={{ ...(ort ? null : { marginBottom: "var(--sp-5)" }), ...halten }} aria-label={tt("Scheine, die bald enden")}>
       <div className="sch-ende-text"><h3>{s.satz}</h3><p>{dazu}</p></div>
       <div className="sch-ende-akt no-print">
         {darf && s.gelesen && s.offen.length > 0 && !stand.getan ? <button type="button" className="btn-prim" data-anker="scheine.anfordern" disabled={stand.laeuft} onClick={anfordern}>{tt(stand.laeuft ? "Wird gesendet …" : "Neue Scheine anfordern")}</button> : null}

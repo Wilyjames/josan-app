@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-26T08:41:16.604Z",
+ "erzeugtAm": "2026-12-26T08:48:54.565Z",
  "source": "8288 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
@@ -988,8 +988,8 @@
      "lecteur": 100
     },
     "2026-11-29": {
-     "akteur": 22,
-     "lecteur": 43
+     "akteur": 23,
+     "lecteur": 44
     },
     "2026-11-30": {
      "akteur": 33,
@@ -1336,8 +1336,8 @@
      "lecteur": 61
     },
     "2026-11-29": {
-     "akteur": 47,
-     "lecteur": 99
+     "akteur": 46,
+     "lecteur": 98
     },
     "2026-11-30": {
      "akteur": 64,

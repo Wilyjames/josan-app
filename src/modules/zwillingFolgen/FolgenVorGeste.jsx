@@ -11,7 +11,7 @@
 //  Même habit et mêmes mots que la carte avant « Plan senden » (einsatzsteuerung/besterPlan). Aucune couleur en dur, clair et sombre.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../i18n.js";
+import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
@@ -119,14 +119,14 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const blatt = auf && amTelefon();
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
-    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.personen ? null : sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}{dazu ? ` ${tt(dazu)}` : ""}</b> : tt(sicht.loesung.satz)}</span>
-    {sicht.loesung.personen ? <ul className="zfg-je" data-anker="zwilling.folgen.personen">{sicht.loesung.personen.map((p) => <li key={p.name}><b>{p.name}</b>: {tt(p.text)}</li>)}{sicht.loesung.satz ? <li>{tt(sicht.loesung.satz)}</li> : null}</ul> : null}
-    {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.personen ? null : sicht.loesung.da ? <b>{tt(alsVorschlag(sicht.loesung.satz))}{dazu ? ` ${tt(alsVorschlag(dazu))}` : ""}</b> : tt(sicht.loesung.satz)}</span>
+    {sicht.loesung.personen ? <ul className="zfg-je" data-anker="zwilling.folgen.personen">{sicht.loesung.personen.map((p) => <li key={p.name}><b>{p.name}</b>: {tt(alsVorschlag(p.text))}</li>)}{sicht.loesung.satz ? <li>{tt(alsVorschlag(sicht.loesung.satz))}</li> : null}</ul> : null}
+    {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(alsVorschlag(x))}</li>)}</ol> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
     {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
       <li key={z.id}><span className="zfg-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span><span>{z.ort}</span>
-        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span></li>))}</ul></>}
+        <span><span className="zfg-wer">{z.wer}</span> {z.tut.map((x) => tt(alsVorschlag(x))).join(" · ")}</span></li>))}</ul></>}
     {klaeren.length > 0 && <><h4>{tt("Noch zu klären")}</h4>{klaeren.map((k, i) => <p key={i}>{tt(k.text)}</p>)}</>}
     {sicht.teile.length > 0 && <><h4>{tt("Was das auslöst")}</h4><ul>{sicht.teile.map((t) => (
       <li key={t.key} data-bedingung={t.key}><span className="zfg-label">{tt(t.label)}</span><span>{tt(t.text)}</span></li>))}</ul></>}
@@ -139,7 +139,8 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </div> : null;
   return (<>
     <style>{CSS}</style>
-    <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} aria-label={tt("Was das auslöst")}>
+    <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} data-vorschlag={sicht.loesung.da ? "" : undefined} aria-label={tt("Was das auslöst")}>
+      {sicht.loesung.da ? <VorschlagMarke noch={NICHT_EINGETRAGEN} /> : null}
       <div className="zfg-kopf">
         {satz}
         {auf && !blatt ? null : tun}

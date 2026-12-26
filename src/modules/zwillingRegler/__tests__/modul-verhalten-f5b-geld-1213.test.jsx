@@ -205,7 +205,7 @@ describe("⑥ AUS = l'écran d'hier ; AN = le panneau ; montage sur des lignes e
     expect(mitClient(h(FuhrparkZwillingPanel, { an: true, view: "fzfahrten", fp, data: { weeks: [] }, heute: HEUTE }))).toBe("");   // le Leitstand pas encore lu : rien d'inventé
   });
   // 24.12.2026 : 543fa3d424b (Statistik-Gegenprobe) dit la répartition des Pauschalen par une fonction commune (pauschalZusatz) : cinq lignes deviennent trois, deux de moins. Tout autre écart reste rouge.
-  const WENIGER = Object.freeze({ "src/modules/statistik/components/StatistikBereich.jsx": -10 });   // -2 bis zug32 ; + 1 : 8f798c3edf1, « Welche Kosten fehlen? » (24.12) ; - 9 : die offenen Kosten zählt offeneKosten1225.js (Z1, 25.12.)
+  const WENIGER = Object.freeze({ "src/modules/statistik/components/StatistikBereich.jsx": -7 });   // + 3 : 350cb8d81f3, « Zur Quelle » de Wily ouvre le bon mois (zielWunsch, 26.12.) ; -2 bis zug32 ; + 1 : 8f798c3edf1, « Welche Kosten fehlen? » (24.12) ; - 9 : die offenen Kosten zählt offeneKosten1225.js (Z1, 25.12.)
   it("montage : sur des lignes existantes, nombre de lignes des hôtes = base", () => {
     aufBestehenderZeile("src/modules/statistik/components/StatistikBereich.jsx", "<GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} drole={drole} goto={goto} weeks={data.weeks} alleKosten={st.alleKosten} />");   // Z2 24.12 : statistik:zahl_oeffnet_1224
     aufBestehenderZeile("src/modules/statistik/components/StatistikBereich.jsx", 'import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";');

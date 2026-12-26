@@ -4,7 +4,7 @@
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
 import { fragtMitten } from "./fragtMitten1226.js";
-import { istFrageForm, normal } from "./planFrage1225.js";
+import { istFrageForm, normal } from "./planFrage1225.js"; import { PRAESENZ_WEGE } from "./praesenzWeg1226.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
 const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|läuft|ist .* (?:zu ende|aus|vorbei)))";
@@ -16,8 +16,13 @@ const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCa
 /** Ein Auftrag mit einer Frage darin (« such mal, wer einspringen kann »), eine Berichtigung (« nicht wer, sondern wo ») : nicht dieser Weg. */
 const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|anschreiben|informieren|benachrichtigen|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:fordere?|mahne?|bestell|buch|lösch|storniere?|genehmige?|verschieb|bestätige?|sperr|schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
 
+/** Andere Kontrollen (Führerschein, Auto, Zoll …) und die Frage nach den fehlenden : nicht hier. */
+const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
+  ["fz-f20", alles(w("kenn ?zeichen|nummern ?schild"), w("\\d{2,}|(?:ein)?hundert.*"), w("welche\\p{L}*|wer|was für")), /schicht|baustell|strafe|blitz/u],   // « das Kennzeichen mit der hundert eins hinten »
+  [(s) => `plan-f50 Wer arbeitet ${(/ (heute|morgen|übermorgen|am \p{L}+tag|am mittwoch)(?= )/u.exec(s) || ["", "heute"])[1]} ${(/ (um \S+(?: uhr)?(?: (?:früh|morgens|vormittags|mittags|nachmittags|abends|nachts))?)(?= )/u.exec(s) || ["", ""])[1]}`.trim(), alles(w("wo"), w("treffe?|find|finde|erwisch\\p{L}*"), w("wen|jemanden?|leute|einen von uns")), /treff ?punkt|kunde|ansprech|arzt/u],   // « wo treff ich um zwei wen an »
+  ...PRAESENZ_WEGE,   // K7 26.12 : was die Präsenz-Kontrolle zeigt, vor den Fragen, die nur ähnlich klingen
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
   ["koo-f7 #groessen", (s, o) => PERSON(s, o) && w("(?:schuh|jacken?|hosen?|kleider|konfektions|helm|handschuh)\\s?grö(?:ß|ss|s)en?").test(s), null],
   ["koo-f7 #probezeit", alles(w("probe ?zeit")), /eintragen|verlänger/u],
@@ -27,7 +32,7 @@ const WEGE = [
   ["koo-f7 #mahnung", alles(w("mahnung\\p{L}*|gemahnt|angemahnt"), w("schon|jemals|mal"), w("geschickt|verschickt|rausgeschickt|bekommen|gemahnt|angemahnt|schicken müssen")), /(?:^|\s)wem(?=\s)|lohn|abmahn/u],
   [(s, o) => (ORT(s, o) ? (w("projekt\\p{L}*").test(s) ? "koo-f7 #projektleiter" : "plan-f15 +#vonuns") : ""), alles(w("verantwortlich\\p{L}*|zuständig\\p{L}*"), w("von uns|bei uns|unser\\p{L}*"), w("wer")), /kunde|ansprech|mangel|maßnahme/u],
   // Berichte und Stunden
-  ["koo-f22", alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
+  [(s, o) => (o.drole === "einsatzleiter" || (["chefin", "master"].includes(o.drole) && ORT(s, o)) ? "dok-f9" : "koo-f22"), alles(w("tages ?berichte?|tagesbericht\\p{L}*"), w("fehl\\p{L}*|offen\\p{L}*|nicht|keinen?|aus ?steh\\p{L}*")), null],
   ["lohn-f4", alles(w("stunden|std|zeiten|ist ?zeiten|stundenzettel"), w("(?:noch )?(?:nicht|nich|ned|net|nix|keine?|alle|fehl\\p{L}*|jeder)"), w("ein ?getragen|ab ?gegeben|ein ?gereicht|gemeldet|erfasst|gestempelt|eintragen|abgeben|fehlen|fehlt")), /leistungsnach|kunde|rechnung|unterschr|überstund|satz|beleg|gegenüber|(?:^|\s)(?:ln|soll|meint|sagt|plan|ausgezahlt|konto)(?=\s)/u],
   // Krank, Urlaub : bis wann, wer
   [(s, o) => (PERSON(s, o) ? "plan-f8" : ""), alles(w(BISWANN), w("krank\\p{L}*|arbeitsunfähig|au")), /insgesamt|gewesen|(?:^|\s)(?:war|schon)(?=\s)|krankenkasse|lohn|geld|zahl|gefeiert|dieses jahr/u],
@@ -35,8 +40,9 @@ const WEGE = [
   [(s, o) => (PERSON(s, o) ? "unt-f3" : ""), alles(w("wohnt|wohnen|schläft|schlafen|pennt|untergebracht|übernachtet|unterkunft"), w("wo|welche[mnrs]?|wer")), /nachricht|adresse|anschrift|straße|(?:^|\s)letzte[ns]?(?=\s|$)|zuletzt|hatten|war|privat|zu ?hause|gemeldet|zusammen|baustelle|kost|euro|bett frei|schick|schreib|senden|wissen lassen|(?:^|\s)(?:sags|nah|sag ihm|sag ihr)(?=\s)|nähe|nachbar|mitnehmen|stammblatt|akte|(?:^|\s)post(?=\s)|(?:^|\s)mit (?:wer|wem|em|dem|der)?/u],
   [(s, o) => (PERSON(s, o) ? "" : HAUS_NAME.test(s) ? "unt-f20" : "unt-f7"), alles(w(HAUS), w(BISWANN), w("gemietet|mietvertrag|vertrag|haben|geht|läuft|endet|noch|reserviert|gebucht")), new RegExp(`${AUTO.source}|schläft|wohnt|fahr|bagger|gerät|weg(?= )|krank`, "u")],
   // Baustellen und Projekte, die zu Ende gehen
-  ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechnung|zettel|nachweis/u],
-  [(s, o) => (ORT(s, o) ? "" : w("baustellen?").test(s) ? "pro-f6 +#baustellen" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechnung|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
+  [(s, o) => (o && o.drole === "projektmanager" ? "nb-f17" : ""), alles(w("projekte?"), w("welche|wie viele|was"), w("fertig"), w("abrechnen|abrechnung|abzurechnen")), /zettel|nachweis|bericht/u],   // LOTS-RESTES 26.12 : « Bereit für die Rechnung » darf der Projektmanager nicht sehen ; er bekommt die Projekte, die zu Ende sind, statt einer Absage
+  ["nb-f17", alles(w("baustellen?|projekte?"), w("welche|wie viele|was"), w("abgeschlossen|fertig ?geworden|sind (?:schon |alle )?fertig|beendet")), /bald|bis |nächst|januar|februar|wird|werden|bericht|abrechn|abzurechn|zettel|nachweis/u],
+  [(s, o) => (ORT(s, o) ? "" : w("baustellen?").test(s) ? "pro-f6 +#baustellen" : "pro-f6"), alles(w("baustellen?|projekte?"), w("welche[rs]?|was|wie viele"), w("enden?|endet|fertig|auf ?hör\\p{L}*|hör\\p{L}* .*auf|läuft .*aus|laufen .*aus|aus ?laufen\\p{L}*|zu ende|abgeschlossen|vorbei")), /bericht|abrechn|abzurechn|zettel|nachweis|vorgang|ruder|stunden|unterschr|schicht|feierabend|heute|uhr|leistungsnach|budget|soll|übrig|mar(?:ge|sche?)|gewinn|am ende (?!januar|februar|dezember|des)/u],
   // Was kaputt ist
   ["mat-f8", alles(w("geräte?n?|material|werkzeuge?|lampen?|leuchten?"), w("kaputt\\p{L}*|defekte?\\p{L}*|alles hin|schon hin|beschädigt\\p{L}*|verloren")), new RegExp(`${AUTO.source}|vertrag|(?:^|\\s)(?:wen|lohn|zweite)(?=\\s)|(?:^|\\s)hab(?=\\s)`, "u")],
   // Wer nicht zahlt
@@ -74,9 +80,12 @@ const WEGE = [
   ["unt-f10", alles(w("was|wie viel|wie hoch"), w("betten|unterkünfte|häuser|wohnungen|miete\\p{L}*"), w("kost\\p{L}*|drauf|ausgegeben|ausgeben|zahlen"), w("monat\\p{L}*|insgesamt|zusammen|alle")), /gerät|bagger|maschine|auto|noch offen/u],
   [(s, o) => (ORT(s, o) ? "mat-f24" : ""), alles(w("was|welches|welche"), w("material|zeug|sachen|geräte|kram|(?:steht|liegt) .*(?:rum|herum|von uns)"), w("steht|liegt|haben|ist|sind|noch|rum")), /fehlt|brauch|bestell|bericht|plan|passiert|los|papier|unterlagen|auto/u],
   ["mat-f25", (s) => w("bestellt|bestelt|bestellung\\p{L}*").test(s) && w("schon|offen\\p{L}*|kommt|kommen|wann|welche|was|oder|noch|da").test(s), /essen|schuh|jacke|weste|psa|hose|bei uns|firma|kunde|(?:^|\s)(?:muss|müssen)(?=\s)|nach ?bestellt|(?:^|\s)(?:bus|nicht die)(?=\s)|bestell\p{L}* (?:bitte|mir|uns)/u],
-  ["mat-f23", alles(w("wer|was"), w("lager"), w("zuletzt|als letzte[rs]?|das letzte mal"), w("mitgenommen|genommen|geholt|entnommen|war|gebucht|raus")), /inventur/u],
+  [() => "mat-f23 Was wurde zuletzt aus dem Lager geholt?", alles(w("wer|was"), w("lager"), w("zuletzt|als letzte[rs]?|das letzte mal"), w("mitgenommen|genommen|geholt|entnommen|war|gebucht|raus")), /inventur/u],
   ["qm-f2", alles(w("mängel|mangel|abweichung\\p{L}*|maßnahmen?"), w("über (?:der|die) frist|überfällig\\p{L}*|frist (?:abgelaufen|vorbei|überschritten)|über ?zogen")), null],
   ["qm-f13", alles(w("audit\\p{L}*|prüfer|auditor"), w("bemängelt|beanstandet|ergeben|festgestellt|gefunden|rausgekommen|gesagt"), w("was|welche")), /würde|baustell/u],
+  [(s) => `qm-f20 #beinahe ${s.trim()}`, alles(w("beina ?h?e? ?unf[aä]ll\\p{L}*|beinahe? (?:\\p{L}+ ){0,2}(?:unfall|passiert|geschehen|schief ?gegangen)|fast (?:\\p{L}+ ){0,2}(?:unfall|passiert|schief ?gegangen)")), /auto|wagen|bus|kombi|fahrzeug/u],   // K7 26.12
+  [(s) => `qm-f20 #kontrolle ${s.trim()}`, alles(w("\\p{L}*kontroll\\p{L}*|begehung\\p{L}*|geprüft"), w("schlecht\\p{L}*|durchgefallen|durch ?gefallen|bemängelt|beanstandet"), w("baustellen?|wo|auf welche[rn]")), KEINE_QK],   // K7 26.12 : keine Note in der App, also die Abweichungen je Baustelle
+  [(s) => `qm-f15 #gemacht ${s.trim()}`, alles(w("\\p{L}*kontrollen?|begehungen"), w("wie viele?|wieviele?|anzahl|wie oft"), w("gemacht|durch ?geführt|gelaufen|durch ?gefallen|bestanden|hatten|gab|gabs|erledigt|geschafft|gearbeitet")), KEINE_QK],
   ["qm-f15", alles(w("wo|welche\\p{L}*|auf welche[rn]"), w("kein\\p{L}*|nicht|nie"), w("kontrolle|kontrolliert|kontrollen|qualitätskontrolle")), /fahr|auto|zoll|bahn|quittung|beleg|führerschein/u],
   [(s, o) => (ORT(s, o) ? "dok-f1" : ""), alles(w("papiere?|unterlagen|dokumente?"), w("fehl\\p{L}*")), /leistungsnach|(?:^|\s)ln(?=\s)|person|akte/u],
   ["pro-f8", alles(w("angebote?n?"), w("offen\\p{L}*|warten|antwort\\p{L}*|rückmeldung|entschieden|zugesagt")), /ausschreib|erstell|schreib/u],
@@ -100,7 +109,7 @@ const WEGE = [
   ["plan-f46", alles(w("wer"), w("zu spät|verspätet|unpünktlich|verspätung\\p{L}*"), w("war|waren|ist|kommt|kam|gekommen|hat|hatte")), /rechnung|zahl|abgegeben|eingereicht|aufgabe/u],
   [(s, o) => (ORT(s, o) ? "plan-f45" : ""), alles(w("treff ?punkt")), /ändern|änder|verleg|fahrt|abfahrt|fehl|park|und w/u],
   ["fg-f2", alles(w("wer|welche leute"), w("keine|ohne"), w("fahrt|mitfahrt|mitfahrgelegenheit|platz im auto|fahrer")), /gegen|schicht(?=\s)|kost/u],
-  ["wi-f31", (s, o) => o.drole !== "statistiker" /* S2 26.12 : er sieht die Beträge der Rechnungen nicht, wohl aber den Umsatz der Statistik */ && !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|kosten|gewinn|je monat|pro monat|monat für monat/u],
+  ["wi-f31", (s, o) => o.drole !== "statistiker" /* S2 26.12 : er sieht die Beträge der Rechnungen nicht, wohl aber den Umsatz der Statistik */ && !PERSON(s, o) && !ORT(s, o) && w("umsatz").test(s) && w("wie viel|wie hoch|was|wieviel").test(s) && w("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|dieses jahr|dies jahr|letztes jahr|heuer|diesen monat|letzten monat|quartal|\\d{4}").test(s), /kunde|hat uns|kost|vergleich|gegen|mehr|besser|baustell|projekt|prozent|anteil|löhne|lohn|kosten|gewinn|schnitt|durchschnitt\p{L}*|je monat|pro monat|monat für monat/u],
   ["wi-f32", alles(w("welche\\p{L}*|auf welchen|wo"), w("baustellen?"), w("verlust\\p{L}*|im minus|legen .*drauf|drauf ?legen|drauf ?zahlen|rote zahlen|unrentabel|lohnt sich nicht")), /stunden|personal/u],
   ["lohn-f31", (s, o) => PERSON(s, o) && w("stundenlohn|stundensatz|stundenlöhne").test(s) && w("welche[nr]?|wie hoch|was|wie viel").test(s), /fehlt|ohne|ändern|erhöh|kunde/u],
   // Vierter Teil : 108 Fragen aus zwölf Fächern

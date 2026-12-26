@@ -13,7 +13,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { nichtkonformitaetenRepository, NK_QK, nkQuellen, nkSichtbarFuer } from "./nichtkonformitaeten.js";
+import { nkListeGelesen } from "./nkGelesen1226.js"; import { NK_QK, nkQuellen, nkSichtbarFuer } from "./nichtkonformitaeten.js";
 import { verlaufAkteur } from "../verlauf.js";
 import { schreibRechteAktuell } from "../roles.js";
 
@@ -27,7 +27,7 @@ export function nkSichtbareQuellen(daten, { drole = "", person = null, schreibRe
 }
 
 export function useNkQuellen() {
-  const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const q = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const a = verlaufAkteur() || {};
   const drole = a.drole || "", person = a.name || null, rechte = schreibRechteAktuell();
   return useMemo(() => nkSichtbareQuellen(q.data, { drole, person, schreibRechte: rechte, jetzt: new Date().toISOString() }),

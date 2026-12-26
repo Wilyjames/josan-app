@@ -4,6 +4,8 @@ import { txt } from "../handelnBueroHilfe.js"; import { euro, monatText } from "
 
 const punkt = (s) => { const t = txt(s); return /[.!?]$/u.test(t) ? t : `${t}.`; };
 /** La forme des réponses courtes de Josan (unterwegs.js). */
+/** SMART-1 26.12 (MA-TELEFON) : ein Schreiben steht als ein Blatt da, das Datum oben ; was fehlt und dass nichts hinausging, steht darunter, getrennt. */
+export const blattBauen = (kopf, zeilen, hinweise = []) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: `${String(kopf).replace(/[.]+$/u, "")}.`, kopf: true }, { text: zeilen.filter(Boolean).join("\n\n"), block: "schreiben" }, ...hinweise.filter(Boolean).map((t) => ({ text: `${String(t).replace(/[.]+$/u, "")}.`, grenze: true }))], gesten: [] });
 export const antwortBauen = (kopf, { mehr = [], chips = [], gesten = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten, ...(chips.length ? { vorschlaege: chips } : {}) });
 
 async function machbarLesen(o) {

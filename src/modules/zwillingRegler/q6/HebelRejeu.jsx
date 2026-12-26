@@ -5,6 +5,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
+import { REJEU_MAX } from "../leitstand/simulator.js";   // 26.12.2026 : au-dessus, le serveur répond 400 — on le dit avant de demander
 
 const NF1 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const quote = (q) => (q == null ? "—" : `${NF1.format(q)} %`);
@@ -21,7 +22,8 @@ export function HebelRejeu({ p, porten = null }) {
   const [r, setR] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const n = Number(String(wert).replace(",", "."));
-  const gueltig = wert !== "" && Number.isFinite(n) && n >= 0;
+  const max = REJEU_MAX[p.element], zuGross = max != null && n > max;
+  const gueltig = wert !== "" && Number.isFinite(n) && n >= 0 && !zuGross;
   const spielen = async () => {
     setLaeuft(true);
     try { setR(await P.hebelRejeu(p.element, n, 28)); } finally { setLaeuft(false); }
@@ -30,8 +32,9 @@ export function HebelRejeu({ p, porten = null }) {
     <div className="zqh" data-anker="zwilling.regler.glieder.rejeu" data-element={p.element}>
       <span className="zqh-tun">
         <label className="zqe-feld"><input type="text" inputMode="decimal" value={wert} placeholder={String(p.hier)} aria-label={`${tt(p.text)} — ${tt("anderer Wert")}`} onChange={(e) => { setWert(e.target.value); setR(null); }} /><span aria-hidden="true">{tt(p.einheit === "stunden" ? "h" : p.einheit === "werktage" ? "WT" : "T")}</span></label>
-        <button type="button" className="zpl-knopf" data-geste="hebel-durchspielen" title={!gueltig ? tt("Bitte zuerst einen anderen Wert eingeben (0 oder mehr).") : undefined} disabled={!gueltig || laeuft} onClick={spielen}>{tt("Durchspielen")}</button>
+        <button type="button" className="zpl-knopf" data-geste="hebel-durchspielen" title={zuGross ? `${tt("Höchstens")} ${max}` : !gueltig ? tt("Bitte zuerst einen anderen Wert eingeben (0 oder mehr).") : undefined} disabled={!gueltig || laeuft} onClick={spielen}>{tt("Durchspielen")}</button>
       </span>
+      {zuGross ? <small role="status">{`${tt("Höchstens")} ${max}`}</small> : null}
       {r ? (r.fehler ? <small className="zqh-fehler" role="status">{tt(refusText(r))}</small>
         : r.gemessen === false ? <small role="status">{tt(GRUND[r.grund] || GRUND.keine_regel_in_der_file)}</small>
         : (

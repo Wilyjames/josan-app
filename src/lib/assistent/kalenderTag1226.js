@@ -1,0 +1,14 @@
+// S2 26.12.2026 (Z0 j4, j7) — « Auf welchen Wochentag fällt der Dreikönigstag », « Karfreitag nächstes Jahr, wann ist denn der » : ein Tag mit Namen bekommt sein Datum.
+// Hier nur der Name und das Jahr ; ob es im Haus ein Feiertag ist, sagt die Liste des Lohns (feiertagListe.js), ob Schichten stehen, der Plan (leser/fuehrtNicht.js). PUR.
+import { berlinTag, berlinTagPlus } from "../dates.js"; import { feiertagKalenderNamen } from "../feiertagListe.js";
+const fest = (md) => (j) => `${j}-${md}`, vonKarfreitag = (n) => (j) => { const k = Object.entries(feiertagKalenderNamen(j)).find(([, name]) => name === "Karfreitag"); return k ? berlinTagPlus(k[0], n) : null; };
+export const TAGE = Object.freeze([["Dreikönigstag", /drei ?könig\p{L}*|heiligen? drei könige/iu, fest("01-06")], ["Rosenmontag", /rosen ?montag/iu, vonKarfreitag(-46)], ["Karfreitag", /kar ?freitag/iu, vonKarfreitag(0)], ["Ostersonntag", /oster ?sonntag/iu, vonKarfreitag(2)], ["Ostermontag", /oster ?montag|(?:^|\s)ostern/iu, vonKarfreitag(3)],
+  ["Tag der Arbeit", /tag der arbeit|(?:erste[rn]?|1\.) mai/iu, fest("05-01")], ["Christi Himmelfahrt", /himmelfahrt|vatertag/iu, vonKarfreitag(41)], ["Pfingstmontag", /pfingst(?:montag|en)/iu, vonKarfreitag(52)], ["Fronleichnam", /fronleichnam/iu, vonKarfreitag(62)], ["Tag der Deutschen Einheit", /tag der deutschen einheit|einheits ?tag/iu, fest("10-03")],
+  ["Reformationstag", /reformationstag/iu, fest("10-31")], ["Allerheiligen", /allerheiligen/iu, fest("11-01")], ["Nikolaus", /nikolaus(?:tag)?/iu, fest("12-06")], ["Heiligabend", /heiliga?e?r? ?abend/iu, fest("12-24")], ["Silvester", /silvester|sylvester/iu, fest("12-31")]]);
+const FRAGT = /(?:^|\s)(?:wann\s+(?:ist|war|is|fällt|haben|liegt|kommt)|(?:welche[nrm]?|was\s+für\s+(?:ein|n))\s+(?:wochen ?)?(?:tag|datum)|wochentag|ein\s+feiertag|n\s+feiertag|feiertag\s+(?:bei\s+uns|hier)|wann\s+(?:denn|eigentlich)?\s*(?:ist|is|fällt))(?!\p{L})/iu, NICHT = /(?:^|\s)(?:wer|wem|wen|frei|urlaub|zuschlag|zuschläge|arbeite[nt]?|schicht\p{L}*|spät\p{L}*|früh\p{L}*|nacht\p{L}*|mach|trag|plan|setz|erinner\p{L}*)(?!\p{L})/iu;
+/** « ⇢koo-f7 #kalendertag Karfreitag 2027-03-26 », oder leer. Ohne Jahr : der nächste. */
+export function kalenderFrage(satz, jetzt = new Date()) {
+  const s = String(satz || "").trim(); if (!s || s.length > 200 || s.startsWith("⇢") || !FRAGT.test(s) || NICHT.test(s)) return ""; const l = TAGE.filter(([, re]) => re.test(s)); if (l.length !== 1) return "";
+  const heute = berlinTag(jetzt), jahr = +heute.slice(0, 4), gesagt = +(/(?:^|\D)(20\d\d)(?!\d)/u.exec(s) || [])[1] || (/nächste[ns]?\s+jahr/iu.test(s) ? jahr + 1 : /letzte[ns]?\s+jahr/iu.test(s) ? jahr - 1 : 0), [name, , wann] = l[0]; let d = wann(gesagt || jahr); if (!gesagt && d && d < heute) d = wann(jahr + 1);
+  return d ? `⇢koo-f7 #kalendertag ${name.replace(/ /gu, "_")} ${d}` : "";
+}

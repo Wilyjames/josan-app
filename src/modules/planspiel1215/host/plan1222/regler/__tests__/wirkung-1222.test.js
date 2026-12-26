@@ -36,6 +36,22 @@ describe("Fristen : le rejeu des quatre semaines", () => {
     ohneZahl(await w(r, 3, { rejeu: alles }));
     expect(alles).not.toHaveBeenCalled();
   });
+  it("26.12. : au-dessus de la limite du serveur, rien n'est demandé (400 en production) et la limite est dite", async () => {
+    const f = vi.fn(async (x) => rejeu(x)), g = vi.fn(async () => rejeu({ wert: 3 }));
+    for (const [el, max] of [["ln_3t", 20], ["plan_bestaetigt", 14], ["blockiert_2t", 14], ["beleg_48h", 240], ["vorschuss_2t", 20]]) {
+      const x = await w(`frist.objektiv.${el}`, max + 1, { fristWirkung: f, rejeu: g });
+      ohneZahl(x); expect(x.grund, el).toContain(`bis ${max} `);
+    }
+    ohneZahl(await w("frist.objektiv.ln_3t", -1, { fristWirkung: f, rejeu: g }));
+    expect(f).not.toHaveBeenCalled(); expect(g).not.toHaveBeenCalled();
+    expect((await w("frist.objektiv.ln_3t", 20, { fristWirkung: f })).berechenbar).toBe(true);
+  });
+  it("26.12. : « vorschuss_2t » n'existe pas dans zwilling_frist_wirkung : seul le rejeu est demandé, avec ses cas", async () => {
+    const f = vi.fn(async () => FEHLER), g = vi.fn(async () => ({ gemessen: true, heute: { anzahl: 6, spaet: 1 }, simuliert: { anzahl: 6, spaet: 3 } }));
+    const x = await w("frist.objektiv.vorschuss_2t", 1, { fristWirkung: f, rejeu: g });
+    expect(f).not.toHaveBeenCalled(); expect(g).toHaveBeenCalledWith("vorschuss_2t", 1);
+    expect(x.berechenbar).toBe(true); expect(x.stunden).toBeNull();
+  });
   it("sans les heures (repli) : les cas seulement, et c'est dit", async () => {
     const x = await w("frist.objektiv.ln_3t", 3, { rejeu: async () => ({ gemessen: true, heute: { anzahl: 20, spaet: 7 }, simuliert: { anzahl: 20, spaet: 9 } }) });
     expect(x.stunden).toBeNull();
