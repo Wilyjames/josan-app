@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { katalogGlockeAnbringen, _zieleVergessen } from "../../zwillingRegler/ueberall.js";
 import { vorabAnbringen, VORGEMERKT, WARTE_MS } from "../vorabDepot1226.js";
-import { merken, vorabMerken, vorabWeg, _vorabAppZu, VORAB_RUHE_MS, anzahl, abspielen, WS_MAX } from "../warteschlange.js";
+import { merken, vorabMerken, vorabWeg, _vorabAppZu, VORAB_RUHE_MS, anzahl, abspielen, vergessen, WS_MAX } from "../warteschlange.js";
 
 const G = (id, x = {}) => ({ id, an: "dispo:qm", titel: "T", ...x });
 const nie = () => new Promise(() => {});
@@ -29,6 +29,10 @@ describe("vorabDepot1226", () => {
   it("kommt sie während des Nachspielens an, steht sie nicht wieder auf", async () => {
     let los; bau(() => new Promise((ok) => { los = ok; })).sende(G("a")); await vi.advanceTimersByTimeAsync(10); merken("u1", [G("b")]);
     await abspielen({ uid: "u1", senden: async (l) => { weg.push(...l.map((n) => n.id)); los(); await vi.advanceTimersByTimeAsync(1); return {}; } }); expect(weg).toEqual(["b"]); expect(anzahl()).toBe(0);
+  });
+  it("drei Zeilen, ein Empfänger : das Nachspielen nimmt eine Zeile schon selbst heraus — der Rest gilt nicht als neu und läutet nicht noch einmal", async () => {
+    bau(nie).sendeAlle([G("p:chefin"), G("p:einsatzleiter"), G("p:master")]); await vi.advanceTimersByTimeAsync(VORAB_RUHE_MS + 10); _vorabAppZu(); let runden = 0;
+    const senden = async () => { runden++; vergessen(["p:einsatzleiter"]); return {}; }; await abspielen({ uid: "u1", senden }); await abspielen({ uid: "u1", senden }); expect(runden).toBe(1); expect(anzahl()).toBe(0);
   });
   it("Abweisung : der Aufrufer sieht sie, nichts wird wiederholt", async () => {
     await expect(bau(async () => { throw new Error("nein"); }).sende(G("a"))).rejects.toThrow("nein"); expect(anzahl()).toBe(0);

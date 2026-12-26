@@ -117,6 +117,11 @@ describe("netz:nicht_warten_1226", () => {
     const r = S.seriellesRepository(KEY, { async tun(x) { const l = await S.sGet(KEY, []); const t0 = Date.now(); await S.sGet("state:elkontrolle", {}); wann.push(Date.now() - t0); await S.sSet(KEY, [...l, x]); } });
     beobachten(r.tun({ id: "neu" })); await zeit(3900); expect(wann[0]).toBeLessThan(1000); expect(inDerFile()).toBe(true);
   });
+  it("④i eine Prüfung VOR dem Ablegen (Adressen der Tankanfrage) hält höchstens 2,5 s auf ; AUS : wie bisher ; eine Antwort zählt", async () => {
+    const e = beobachten(S.gesteHoechstens(new Promise(() => {}), "still").then((x) => { e2 = x; })); let e2 = null; await zeit(2600); expect(e.wert).toBe("gehalten"); expect(e2).toBe("still");
+    expect(await S.gesteHoechstens(Promise.resolve("da"), "still")).toBe("da");
+    karte = {}; const a = beobachten(S.gesteHoechstens(new Promise(() => {}), "still")); await zeit(40000); expect(a.wert).toBe("offen");
+  });
   it("⑤ ohne datierte Kopie auf dem Gerät : die Grenze von vorher", async () => {
     srv.lesenStumm = true; beobachten(repo.melden({ id: "neu" })); await zeit(10000); expect(inDerFile()).toBe(false);
   });

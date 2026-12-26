@@ -40,6 +40,8 @@
 - Un Schaden arrivé dont la réponse s'est perdue : la cloche du Fuhrpark et la ligne du Verlauf partent quand même au nouvel essai, une seule fois.
 - Une ligne du Verlauf ne retient plus la suite du geste au-delà de 3 s.
 - Wochenplan (aussi la colonne Material) : une case tapée dans un tunnel, app fermée, est gardée avec sa base et fusionnée à la réouverture.
+- Tankgeld anfragen : le contrôle des adresses tient le bouton 2,5 s au plus ; sans réponse, la demande part avec « Adresse ungeprüft » (comme pour une source en panne). Avant : 30 s figées, et l'app fermée pendant ce temps, la demande était perdue.
+- Problem melden : une seule cloche par personne, même si l'envoi est repris depuis l'appareil (avant : deux ou trois).
 
 ## Ce que la clé ne change pas
 

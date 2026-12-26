@@ -3848,3 +3848,9 @@ export function gesteFrist(ms,{kurzMs=GESTE_LESE_MS,stille=true}={}){   // `stil
   function aus(){if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}}
   return {p,aus};
 }
+/** `p`, ou `sonst` quand le réseau se tait (2,5 s) ou que la personne s'en va : pour une vérification d'AVANT le dépôt, qui n'est pas une condition. AUS : `p`.
+ *  Mesuré : « Tankgeld anfragen » vérifiait les adresses jusqu'à 30 s dans un tunnel ; l'app fermée, la demande n'était nulle part. */
+export async function gesteHoechstens(p,sonst){
+  if(!nichtWartenAn())return p;const f=gesteFrist(SCHREIB_FRIST_MS);Promise.resolve(p).catch(()=>{});
+  try{return await Promise.race([p,f.p.then(()=>sonst)]);}finally{f.aus();}
+}

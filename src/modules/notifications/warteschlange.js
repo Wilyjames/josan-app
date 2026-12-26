@@ -93,9 +93,11 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
     await spielen(lot);
   }
   // Was während des Nachspielens neu gemerkt wurde, bleibt erhalten.
-  const neu = lesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.liste) === JSON.stringify(e.liste)));
-  const nochDa = new Set(lesen().map((e) => e.vorab).filter(Boolean));   // eine vorgemerkte, die inzwischen angekommen ist, steht nicht wieder auf
-  schreiben([...bleibt.filter((e) => !e.vorab || nochDa.has(e.vorab)), ...neu].slice(-WS_MAX));
+  // Eine vorgemerkte erkennt man an ihrer Marke, nicht am Inhalt : ihr eigenes Senden nimmt schon Zeilen heraus (`vergessen`). Gemessen : « Problem » an drei Profile, EIN Empfänger,
+  // der Rest der Zeile galt als neu und läutete noch zweimal.
+  const neu = lesen().filter((e) => !alle.some((a) => (e.vorab ? a.vorab === e.vorab : a.uid === e.uid && a.am === e.am && JSON.stringify(a.liste) === JSON.stringify(e.liste))));
+  const jetztDa = new Map(lesen().filter((e) => e.vorab).map((e) => [e.vorab, e]));   // eine vorgemerkte, die inzwischen angekommen ist, steht nicht wieder auf
+  schreiben([...bleibt.map((e) => (e.vorab ? jetztDa.get(e.vorab) : e)).filter(Boolean), ...neu].slice(-WS_MAX));
   return aus;
 }
 
