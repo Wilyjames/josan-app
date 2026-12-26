@@ -24,11 +24,28 @@ export function lagerBauen({ welt, name, L, grund, worte }) {
     } catch { return { kann: false, grund: "browser", da: false, mb, fehltMb: mb }; }
   }
 
-  async function holen(c, s, signal) {
+  /** Le chargement discret (josan:stimme_bereit_1225) : lu par petits bouts, chacun attend `lauf.warten` ; une coupure reprend à l'octet où elle est tombée. */
+  async function leise(s, signal, lauf, teil) {
+    if (!lauf.eilig) await lauf.warten();
+    const r = await welt.fetch(adresse(s.datei), { cache: "no-store", signal, priority: "low", ...(teil.n ? { headers: { range: `bytes=${teil.n}-` } } : {}) });
+    if (r.status === 416) { teil.l = []; teil.n = 0; } if (!r.ok) throw fehler("server", `Antwort ${r.status}`);
+    if (teil.n && r.status !== 206) { teil.l = []; teil.n = 0; }   // le serveur recommence au début
+    if (!r.body || !r.body.getReader) { teil.l = [new Uint8Array(await r.arrayBuffer())]; } else {
+      const leser = r.body.getReader();
+      for (;;) {
+        const t = Date.now(), { done, value } = await leser.read(); if (done) break;
+        teil.l.push(value); teil.n += value.length; if (!lauf.eilig) { lauf.sanft.gelesen(value.length, Date.now() - t); await lauf.warten(); }
+      }
+    }
+    const b = await new Blob(teil.l).arrayBuffer(); teil.l = []; teil.n = 0; return b;
+  }
+
+  async function holen(c, s, signal, lauf) {
+    const teil = { l: [], n: 0 };
     for (let v = 1; ; v++) {
       try {
-        const r = await welt.fetch(adresse(s.datei), { cache: "no-store", signal }); if (!r.ok) throw fehler("server", `Antwort ${r.status}`);
-        const b = await r.arrayBuffer(); if (b.byteLength !== s.bytes || hex(await welt.crypto.subtle.digest("SHA-256", b)) !== s.sha) throw fehler("beschaedigt", worte.beschaedigt);
+        let b; if (lauf.sanft) b = await leise(s, signal, lauf, teil); else { const r = await welt.fetch(adresse(s.datei), { cache: "no-store", signal }); if (!r.ok) throw fehler("server", `Antwort ${r.status}`); b = await r.arrayBuffer(); }
+        if (b.byteLength !== s.bytes || hex(await welt.crypto.subtle.digest("SHA-256", b)) !== s.sha) throw fehler("beschaedigt", worte.beschaedigt);
         await c.put(adresse(s.datei), new welt.Response(b, { headers: { "content-type": "application/octet-stream" } })); return;
       } catch (e) {
         if (signal?.aborted || e?.name === "AbortError") throw fehler("abgebrochen", "Abgebrochen");
@@ -39,10 +56,11 @@ export function lagerBauen({ welt, name, L, grund, worte }) {
     }
   }
 
-  /** Charge ce qui manque, une seule fois à la fois. onFortschritt(0…1). */
-  function laden({ onFortschritt, signal } = {}) {
-    if (ladend) { if (onFortschritt) ladend.hoert.add(onFortschritt); return ladend.p; }
-    const hoert = new Set(onFortschritt ? [onFortschritt] : []);
+  /** Charge ce qui manque, une seule fois à la fois. onFortschritt(0…1). `sanft` : le rythme du chargement discret (bereitHalten1225.js) ; dès qu'une
+   *  autre demande arrive sans lui (la personne parle), le même chargement finit sans attendre, à deux. */
+  function laden({ onFortschritt, signal, sanft = null } = {}) {
+    if (ladend) { if (!sanft) ladend.lauf.eilen(); if (onFortschritt) ladend.hoert.add(onFortschritt); return ladend.p; }
+    const hoert = new Set(onFortschritt ? [onFortschritt] : []), lauf = { sanft, eilig: !sanft }; lauf.eilt = new Promise((ok) => { lauf.eilen = () => { lauf.eilig = true; ok(); }; }); lauf.warten = () => Promise.race([sanft.warten(), lauf.eilt]);
     const p = (async () => {
       const g = grund(); if (g) throw fehler(g, g === "speicher" ? worte.speicher : worte.browser);
       const c = await lager(); let fertig = 0; const melden = () => { for (const f of hoert) { try { f(fertig / gesamt); } catch { /* l'écran de l'appelant */ } } };
@@ -51,14 +69,15 @@ export function lagerBauen({ welt, name, L, grund, worte }) {
       if (offen.length) {
         const brauche = offen.reduce((n, s) => n + s.bytes, 0), e = await Promise.resolve(welt.navigator?.storage?.estimate?.()).catch(() => null);
         if (e?.quota && e.quota - (e.usage || 0) < brauche * 1.1) throw fehler("platz", "Auf diesem Gerät ist nicht genug Platz frei.");
-        const reihe = offen.slice(), eins = async () => { for (let s = reihe.shift(); s; s = reihe.shift()) { await holen(c, s, signal); fertig += s.bytes; melden(); } };
-        await Promise.all([eins(), eins()]);   // deux à la fois : les demandes de l'app gardent leur place
+        const reihe = offen.slice(), eins = async () => { for (let s = reihe.shift(); s; s = reihe.shift()) { await holen(c, s, signal, lauf); fertig += s.bytes; melden(); } };
+        if (!sanft) await Promise.all([eins(), eins()]);   // deux à la fois : les demandes de l'app gardent leur place
+        else { let zweite = null; lauf.eilt.then(() => { zweite = eins(); zweite.catch(() => {}); }); await eins(); if (zweite) await zweite; }   // discret : une à la fois
       }
       const gut = new Set(stuecke.map((s) => adresse(s.datei))); for (const k of await c.keys()) if (!gut.has(k.url)) await c.delete(k);   // l'ancienne version
-      try { await welt.navigator?.storage?.persist?.(); } catch { /* le navigateur décide */ }
+      try { if (!sanft || (await welt.navigator?.permissions?.query?.({ name: "persistent-storage" }))?.state === "granted") await welt.navigator?.storage?.persist?.(); } catch { /* le navigateur décide */ }
       return true;
     })();
-    ladend = { p, hoert }; const ende = () => { ladend = null; }; p.then(ende, ende); return p;
+    ladend = { p, hoert, lauf }; const ende = () => { ladend = null; }; p.then(ende, ende); return p;
   }
 
   /** La réponse gardée d'un morceau ; pas encore chargé : « fehlt ». */

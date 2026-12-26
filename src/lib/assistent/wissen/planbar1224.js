@@ -5,7 +5,7 @@
 //   b) « Wer ist nicht planbar? » donnait tous les papiers expirés et disait « deshalb nicht planbar ». Ici : seulement ce qui bloque, avec la règle du radar (verwaltung/logic.js#nichtPlanbar).
 //  Pièce médicale : son nom pour qui a `dokumente.medizinisch.select` ; pour les autres « Pflichtnachweis », sans date.
 // ============================================================
-import { istFreieFrage } from "../freieSaetze1225.js";
+import { istFreieFrage } from "../freieSaetze1225.js"; import { fragtNur } from "../antwortZuerst1225.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { gleicherName } from "../../format.js";
 import { funktionsLabel, funktionsCode } from "../../funktionen.js";
@@ -30,9 +30,12 @@ export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum
 
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
 /** `drole` null : die App des Mitarbeiters (MA-3, 25.12.). Die freien Sätze sind die des Büros ; bei ihm wurde « Der Sakra ist nicht da » eine Frage und seine Karte verschwand. */
+/** Z1 25.12 : « Schaden eintragen an Kombi 4: Blinker kaputt » ist die feste Form einer Karte (fuhrWortKarten1225.js), nie eine Frage. */
+const FESTE_FORM = /^(?:Panne eintragen für|Schaden eintragen an|Wartung eintragen bei) [^:]{3,60}: \S/u;
 /** A5 25.12 : « Sag Alba: morgen ist frei » ist eine Nachricht. Was nach dem Doppelpunkt steht, ist ihr Text, keine Frage an Wily. */
 export const NACHRICHT = /^\s*(?:bitte\s+)?(?:sag|sage|schreib|schreibe|schick|schicke|informiere?|benachrichtige?|teile?|richte?|frage?)\s+(?!(?:mir|mich|uns)(?![\p{L}]))[^:?]{2,80}:\s*\S/iu;
-export const nurFrage = (text, drole) => planbarFrageAn() && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && !NACHRICHT.test(String(text)) && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+/** « ⇢g:<Karte> … » nennt einen Auftrag, « ⇢<Frage> … » eine Frage (S5 25.12 : in der App ging keine Karte des Büros auf, die der trainierte Leser nannte). */
+export const nurFrage = (text, drole) => planbarFrageAn() && !FESTE_FORM.test(String(text)) && !/^\s*⇢g:/u.test(String(text)) && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && !NACHRICHT.test(String(text)) && (fragtNur(text) || istFreieFrage(text))) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

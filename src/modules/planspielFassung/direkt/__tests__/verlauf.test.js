@@ -14,6 +14,8 @@ beforeEach(() => { Object.assign(T, { liste: [], ab: false, aus: false }) })
 describe('planspielFassung · direkt · verlauf', () => {
   it('dieselbe Tankfahrt in derselben Minute : eine Zeile ; ist der Rest noch offen, bleibt das Teil', () => {
     const teilZ = E('kraftstoff', 'tankbeleg_teil_geprueft', { ref: 'b-1', ts: '2026-12-22T09:00:01.000Z' }), ganz = E('kraftstoff', 'tankbeleg_geprueft', { ref: 'b-1' }), arten = (l) => verlaufForm(l, welt, mod).ereignisse.map((e) => e.art)
+    // la ville sait que cette ligne vit dans l'autre : le direct ne la joue pas une deuxième fois (JUMEAU-1)
+    expect(verlaufForm([{ ...ganz, id: 'z1' }, { ...teilZ, id: 'z2' }], welt, mod).mit).toEqual([['z2', '2026-12-22T09:00:01.000Z']]); expect(verlaufForm([ganz], welt, mod).mit).toBe(undefined)
     expect(arten([ganz, teilZ])).toEqual(['kraftstoff.tankbeleg_geprueft']); expect(arten([teilZ])).toEqual(['kraftstoff.tankbeleg_teil_geprueft'])
     expect(arten([{ ...ganz, ref: 'b-2' }, teilZ])).toHaveLength(2); expect(arten([{ ...teilZ, ts: '2026-12-22T08:00:00.000Z' }, ganz])).toHaveLength(2)   // andere Fahrt, oder das erste Teil eine Stunde früher
   })
@@ -23,6 +25,10 @@ describe('planspielFassung · direkt · verlauf', () => {
     expect(eins('bestaetigung', 'schicht_abgelehnt', { ref: { zuweisungRef: WOCHE + ':0:2:0' } })).toMatchObject(w)
     expect(eins('plan', 'schicht_entfernt', { details: { schicht: WOCHE + '_0_2', funktion: 'Büp' } })).toMatchObject({ ...w, text: 'Eine Person aus der Schicht genommen: Musterstadt Gbf, Mi 23.12. (Bahnübergangsposten). Der Platz ist offen.' })
     expect(eins('plan', 'schicht_entfernt', { details: { woche: '14.12-20.12.26', block: 0, tag: 2 } }).objekt).toBeUndefined()   // andere Woche: kein Ding dieser Woche
+  })
+  it('« Feierabend » steht an der Baustelle der Schicht, mit der Person ; die Zeile kommt aus der App (liveSpur1225)', () => {
+    const e = eins('einsatzsteuerung', 'ma_status_gemeldet', { rolle: 'mitarbeiter', akteur: 'Erika Beispiel', ref: WOCHE + ':0:2:erika-beispiel', nachher: 'Feierabend' }); expect(e).toMatchObject({ baustelle: 'Musterstadt Gbf', tag: '2026-12-23', objekt: 'schicht:0-2', person: 'Erika Beispiel', nach: 'baustelle', gleis: 'g4' }); expect(e.text).toMatch(/^Feierabend gemeldet/)
+    expect(eins('einsatzsteuerung', 'ma_status_nachgemeldet', { ref: WOCHE + ':0:2:erika-beispiel', nachher: 'unterwegs' }).text).toMatch(/^Unterwegs gemeldet/)
   })
   it('Lohn bleibt zu: kein Name, kein Wer, kein Inhalt, auch bei Bereichen, die nur roh so heißen', () => {
     for (const [d, a] of [['zeitbefund', 'ist_gesetzt'], ['statistik', 'lohnkosten_hinterlegt'], ['geld', 'x'], ['lohnfreigabe', 'x']]) { const e = eins(d, a, { details: { maId: 'erika-beispiel', stunden: 9 } }); expect(e).toMatchObject({ geschlossen: true, wer: null, nach: 'lohn' }); expect(JSON.stringify(e)).not.toMatch(/Erika|Max|erika|9 Std/) }

@@ -10,3 +10,32 @@
 .wlt .wlt-da summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--tx-body); }
 .ja .ja-lernt { margin-top: var(--sp-3); scroll-margin-block: 5rem 7rem; display: flex; flex-direction: column; gap: var(--sp-2); }
 .ja .ja-lernt p { margin: 0; color: var(--tx-body); }
+/* Wily trainieren (ZWILLING-SMART-4, 25.12.2026) : die Tafel « Was hast du gemeint? » unter einer Antwort und im Schirm. Ruhig : eine Fläche, eine Linie je Ziel, eine volle Taste. */
+.ja .ja-falsch { align-self: flex-start; background: none; border: 0; padding: var(--sp-2) 0; min-height: 44px; color: var(--tx-muted); font: inherit; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--linie); cursor: pointer; }
+.ja .ja-falsch:hover { color: var(--tx-body); text-decoration-color: currentColor; }
+.wlt-tafel { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border: var(--bd); border-radius: var(--rd-lg, 14px); background: var(--bg-card); color: var(--tx-body); min-width: 0; }
+.wlt-tafel p { margin: 0; overflow-wrap: anywhere; }
+.wlt-tafel .wlt-leise { color: var(--tx-muted); font-size: var(--fs-sm); }
+.wlt-reiter { display: flex; gap: var(--sp-4); border-bottom: var(--bd); flex-wrap: wrap; }
+.wlt-reiter button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0; min-height: 44px; font: inherit; color: var(--tx-muted); cursor: pointer; }
+.wlt-reiter button[aria-selected="true"] { color: var(--tx-body); font-weight: 600; border-bottom-color: var(--gold, currentColor); }
+.wlt-ziele { display: flex; flex-direction: column; border-top: var(--bd); }
+.wlt-ziele .wlt-ziel { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); width: 100%; min-height: 48px; padding: var(--sp-2) 0; background: none; border: 0; border-bottom: var(--bd); text-align: left; font: inherit; color: var(--tx-body); cursor: pointer; }
+.wlt-ziele .wlt-ziel b { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.wlt-ziele .wlt-ziel span { flex: 0 0 auto; font-size: var(--fs-sm); color: var(--tx-muted); }
+.wlt-ziele .wlt-ziel:hover b, .wlt-ziele .wlt-ziel[aria-pressed="true"] b { text-decoration: underline; text-underline-offset: .2em; }
+.wlt-ziele .wlt-ziel[aria-pressed="true"] b { font-weight: 700; }
+.wlt-tafel .wlt-feld, .wlt .wlt-feld { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; font-size: var(--fs-sm); color: var(--tx-muted); }
+.wlt-tafel .wlt-feld .inp { width: 100%; min-height: 44px; }
+.wlt-tafel textarea.inp { resize: vertical; line-height: 1.5; }
+.wlt-tafel .wlt-probe { display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-3); border-top: var(--bd); }
+.wlt-tafel .wlt-akt { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.wlt-tafel .wlt-akt button, .wlt-tafel .wlt-dazu button { flex: 0 0 auto; width: auto; min-height: 44px; }
+.wlt-kreis { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5, 1.5rem); }
+.wlt-kreis legend { padding: 0; font-size: var(--fs-sm); color: var(--tx-muted); }
+.wlt-kreis label { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; }
+.wlt .wlt-stand { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6, 2.5rem); margin: var(--sp-3) 0 var(--sp-4); }
+.wlt .wlt-stand div { display: flex; flex-direction: column; min-width: 8rem; }
+.wlt .wlt-stand dt, .wlt .wlt-stand small { font-size: var(--fs-sm); color: var(--tx-muted); }
+.wlt .wlt-stand dd { margin: 0; font-size: var(--fs-4xl); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wlt .wlt-zwischen { margin: var(--sp-5, 1.5rem) 0 0; font-size: var(--fs-lg); }

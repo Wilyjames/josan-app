@@ -20,8 +20,8 @@
 //  `false` = le navigateur ne porte pas l'API, `true` = portée.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { wily } from "./stimmeWily.js";
-import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
+import { wily } from "./stimmeWily.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js";
+import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js"; import { artDerStimme, mannAufDemGeraet, nurMannAn, rundeMerken, rundenStimme } from "../../lib/stimme/nurMann1225.js"; import * as FLUSS from "../../lib/stimme/gespraech1225.js";
 
 export const STIMME_KEY = "josan:assistent:stimme";
 
@@ -281,7 +281,7 @@ export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w =
 /** Les raisons nommées d'un silence. Jamais un `false` nu. */
 export const STIMME_GRUND = Object.freeze({
   NICHT_UNTERSTUETZT: "nicht_unterstuetzt",
-  LEER: "leer",
+  LEER: "leer", KEIN_MANN: "kein_mann",
   KEINE_STIMME: "keine_stimme",
   FEHLER: "fehler",
 });
@@ -315,6 +315,7 @@ const FRAU = /\b(anna|petra|helena|hedda|katja|amala|seraphina|ingrid|leni|marle
 
 /** « mann », « frau » oder « unbekannt » — aus dem Namen der Stimme, mehr sagt der Browser nicht. */
 export function stimmeArt(v) {
+  if (nurMannAn()) return artDerStimme(v);
   const n = String((v && v.name) || "");
   if (FRAU.test(n)) return "frau";   // « female » zuerst : « male » steht darin, aber nicht als ganzes Wort
   return MANN.test(n) ? "mann" : "unbekannt";
@@ -348,7 +349,8 @@ export function stimmeFuer(sprache, w = fenster()) {
  *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
  *  elle est partie, ou si elle part dès que les voix du système arrivent.
  *  `onEnde` est appelé quand la lecture s'achève D'ELLE-MÊME (S092-8). */
-export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, onLaden = null, eigene = wily } = {}) {
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, onLaden = null, eigene = wily, nochmal = true } = {}) {
+  if (nurMannAn()) return vorlesenMann(text, { sprache, w, onFehler, onEnde, onStimme, eigene, nochmal });
   const sag = (grund) => {
     if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
     return false;
@@ -369,7 +371,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
           onFehler: () => { vorlesen(text, { sprache, w, onFehler, onEnde, onStimme, eigene: null }); },
         });
         if (ok) { if (onStimme) { try { onStimme({ art: "mann", name: "Thorsten", fern: false, eigen: true }); } catch { /* l'appelant ne casse pas la voix */ } } return true; }
-      } else if (netzFrei(w)) { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }   // im WLAN : von selbst
+      } else if (bereitAn()) { /* josan:stimme_bereit_1225 : sie kommt im Hintergrund ; bis dahin die Stimme des Geräts, ohne Knopf */ } else if (netzFrei(w)) { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }   // im WLAN : von selbst
       else if (onLaden) {   // sonst NIE, ohne es zu sagen : der Schirm bietet es an (« Wilys Stimme laden, 34 MB, einmal »)
         const bieten = () => { if (s.da() === false && s.kann()) { try { onLaden(s.mb()); } catch { /* l'appelant ne casse pas la voix */ } } };
         if (s.da() === null && w && typeof w.setTimeout === "function") w.setTimeout(bieten, 700); else bieten();
@@ -452,14 +454,50 @@ export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily
   if (String(sprache || "de").slice(0, 2) !== "de" || !schalterAn(WILY_STIMME_SCHALTER)) return false;
   try {
     const s = eigene(w); if (!s) return false; const d = s.da();
-    if (d === true) { s.bereit().then(() => s.nachholen && s.nachholen(netzFrei(w))).catch(() => {}); return true; }
-    if (d === false && s.kann() && netzFrei(w)) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
+    if (d === true) { s.bereit().then(() => s.nachholen && s.nachholen(!bereitAn() && netzFrei(w))).catch(() => {}); return true; }
+    if (d === false && s.kann() && netzFrei(w) && !bereitAn()) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
     if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
   } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }
   return false;
 }
 
-export function vorlesenStoppen(w = fenster()) {
+/** 25.12. · josan:nur_mann_1225 : nie eine Frauenstimme. Zuerst Wilys eigene Stimme, sonst eine Stimme DIESES Geräts, die sicher ein Mann ist,
+ *  sonst kein Ton : die Antwort steht da, Wilys Stimme kommt im Hintergrund. Und in einer Unterhaltung bleibt es dieselbe Stimme (lib/stimme/nurMann1225.js). */
+function vorlesenMann(text, { sprache, w, onFehler, onEnde, onStimme, eigene, nochmal }) {
+  const ruf = (f, x) => { if (f) { try { f(x); } catch { /* l'appelant ne casse pas la voix */ } } };
+  const t = String(text == null ? "" : text).trim(), frei = FLUSS.liest(() => vorlesenStoppen(w, true), () => ruf(onEnde));   // josan:gespraech_fluss_1225 : wer spricht, unterbricht Wily ; danach hört er wieder zu
+  const zu = (grund) => { frei(false); ruf(onFehler, grund); if (grund === STIMME_GRUND.KEIN_MANN) FLUSS.weiterOhneTon(() => ruf(onEnde)); return false; }, fertig = () => { frei(true); ruf(onEnde); };
+  if (!t) return zu(STIMME_GRUND.LEER);
+  if (wartet) wartet();
+  const war = rundenStimme(); let s = null;
+  if (sprache === "de" && eigene && war !== "geraet") { try { s = eigene(w); } catch { s = null; } }
+  if (s && s.da() === null && nochmal && typeof s.fragen === "function") {   // noch nicht nachgesehen, ob sie da liegt : erst nachsehen, nicht mit einer anderen anfangen
+    let weg = false; const ab = () => { weg = true; if (wartet === ab) wartet = null; }; wartet = ab;
+    const los = () => { if (weg) return; ab(); frei(false); vorlesenMann(text, { sprache, w, onFehler, onEnde, onStimme, eigene, nochmal: false }); }; s.fragen().then(los, los); return true;
+  }
+  if (s && s.da() === true) {
+    try { if (w && w.speechSynthesis) w.speechSynthesis.cancel(); } catch { /* nichts zu beenden */ }
+    if (s.sprich(t, { onStart: () => frei.tont(), onEnde: fertig, onFehler: () => { frei(false); ruf(onFehler, STIMME_GRUND.FEHLER); } })) { rundeMerken("wily"); ruf(onStimme, { art: "mann", name: "Thorsten", fern: false, eigen: true }); return true; }
+  } else if (s) { try { if (typeof s.kann !== "function" || s.kann()) Promise.resolve(s.holen({ sanft: true })).catch(() => {}); } catch { /* das Laden stört nie */ } }
+  if (war === "wily" || !vorlesenVerfuegbar(w)) return zu(STIMME_GRUND.KEIN_MANN);
+  const sprechen = () => {
+    const v = mannAufDemGeraet(bcp47(sprache), w); if (!v) return zu(STIMME_GRUND.KEIN_MANN);
+    try {
+      w.speechSynthesis.cancel(); const u = new w.SpeechSynthesisUtterance(t); u.lang = v.lang || bcp47(sprache); u.voice = v; u.onstart = () => frei.tont(); u.onend = fertig;
+      u.onerror = (e) => { const g = e && typeof e.error === "string" ? e.error : ""; if (g !== "interrupted" && g !== "canceled") zu(STIMME_GRUND.FEHLER); };
+      w.speechSynthesis.speak(u); rundeMerken("geraet"); ruf(onStimme, { art: "mann", name: String(v.name || ""), fern: false }); return true;
+    } catch { return zu(STIMME_GRUND.FEHLER); }
+  };
+  let liste; try { liste = w.speechSynthesis.getVoices() || []; } catch { liste = []; }
+  if (liste.length) return sprechen();
+  let weg = false; const ab = () => { weg = true; if (wartet === ab) wartet = null; }; wartet = ab;   // die Stimmen des Geräts kommen erst noch (Android)
+  const los = () => { if (weg) return; ab(); sprechen(); };
+  try { w.speechSynthesis.addEventListener("voiceschanged", los, { once: true }); } catch { /* die Frist reicht */ }
+  if (typeof w.setTimeout === "function") w.setTimeout(los, 1200); else los(); return true;
+}
+
+export function vorlesenStoppen(w = fenster(), unterbrochen = false) {
+  if (!unterbrochen) FLUSS.gestoppt();
   if (schalterAn(WILY_STIMME_SCHALTER)) { try { const s = wily(w); if (s) s.stoppen(); } catch { /* keine eigene Stimme */ } }
   if (wartet) wartet();
   if (!vorlesenVerfuegbar(w)) return false;
@@ -478,6 +516,7 @@ export function diktatGrund(grund, plattform = null) {
   const mobil = plattform === "android" || plattform === "ios";
   if (g === "ende" || g === "fehler:aborted") return null;
   if (g === "fehler:no-speech") return "diktat_nichts_gehoert";
+  if (g === "fehler:unklar") return "diktat_unklar";   // 25.12. : nichts, was ein Satz ist ; er sagt es, statt Unsinn zu fragen
   if (g === "nicht_verfuegbar") return "diktat_nicht_verfuegbar";
   if (g.startsWith("fehler:dienst")) return mobil ? "diktat_dienst_fehlt_mobil" : "diktat_dienst_fehlt";
   if (g === "fehler:not-allowed" || g === "fehler:service-not-allowed") {
@@ -496,6 +535,6 @@ export function diktatGrund(grund, plattform = null) {
  *  rapport dise exactement ce qui s'est passé ; `null` pour une fin normale. */
 export function diktatCode(grund) {
   const g = String(grund || "");
-  if (!g.startsWith("fehler:") || g === "fehler:aborted") return null;
+  if (!g.startsWith("fehler:") || g === "fehler:aborted" || g === "fehler:unklar") return null;
   return g.slice("fehler:".length) || null;
 }

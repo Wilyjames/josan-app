@@ -43,7 +43,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:26) ; la porte exige d'être passager (fahrgemeinschaft/repository.js:1252 fgIstDabei)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1262", "quoi": "empfang_bestaetigt", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1277", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1268", "quoi": "empfang_bestaetigt", "devrait": false}],
       "doutes": "Monté par MaPlan (repli MQ2.plan aus, slot fahrgemeinschaft) ; le Plan palette a sa propre copie (maDesign2.fgIchKomme)."
     },
     {
@@ -58,7 +58,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:31)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": "Motif obligatoire (frage pflicht). La Schicht n'est pas touchée, seulement la voiture."
     },
     {
@@ -73,7 +73,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:40)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1598", "quoi": "problem_gemeldet", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "problem_gemeldet", "devrait": false}],
       "doutes": ""
     },
     {
@@ -508,7 +508,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492 (nurLesen)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1277", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
       "doutes": "Copie de maHeute.fgIchKomme (même porte)."
     },
     {
@@ -523,7 +523,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {
@@ -538,7 +538,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1610", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {
@@ -576,7 +576,7 @@
       "titre_de": "Privat schreiben (Direkt-Chat öffnen)",
       "appels": ["src/modules/maTeamB1/TeamMaB1.jsx:136"],
       "ecrit": [{"art": "rpc", "cible": "direkt_konversation_oeffnen (konversationen)"}],
-      "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
+      "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:158",
       "bouton": "Privat schreiben",
       "declencheur": "clic",
       "suivants": ["maTeamB1.nachrichtSenden"],
@@ -589,24 +589,24 @@
     {
       "id": "maTeamB1.nachrichtSenden",
       "titre_de": "Nachricht im Team-Fil senden",
-      "appels": ["src/modules/maTeamB1/TeamFil.jsx:115", "src/modules/maTeamB1/TeamFil.jsx:120"],
+      "appels": ["src/modules/maTeamB1/TeamFil.jsx:116", "src/modules/maTeamB1/TeamFil.jsx:121"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Anhang)"}, {"art": "repository", "cible": "chatRepository.senden (useKonversation)"}],
-      "ecran": "Team · Fil ouvert (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:74",
+      "ecran": "Team · Fil ouvert (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:75",
       "bouton": "Senden",
       "declencheur": "clic",
       "suivants": [],
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + TeamFil.jsx:95 (nurLesen, archiviert)",
       "peutAussi": [],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/TeamFil.jsx:120", "quoi": "message dans le fil (Baustelle / Abteilung / Privat)", "devrait": false}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/TeamFil.jsx:121", "quoi": "message dans le fil (Baustelle / Abteilung / Privat)", "devrait": false}],
       "doutes": "Bouton icône (aria-label « Senden ») ; Entrée envoie aussi."
     },
     {
       "id": "maTeamB1.sprachnachrichtSenden",
       "titre_de": "Sprachnachricht senden",
-      "appels": ["src/modules/maTeamB1/teamSprache.js:30", "src/modules/maTeamB1/teamSprache.js:37", "src/modules/maTeamB1/TeamFil.jsx:93"],
+      "appels": ["src/modules/maTeamB1/teamSprache.js:30", "src/modules/maTeamB1/teamSprache.js:37", "src/modules/maTeamB1/TeamFil.jsx:94"],
       "ecrit": [{"art": "rpc", "cible": "ma_chat_sprache_ablegen (spracheRepository.ablegen)"}, {"art": "repository", "cible": "chatRepository.senden"}],
-      "ecran": "Team · Fil ouvert (TeamFil, SpracheAufnahme) — src/modules/maTeamB1/TeamFil.jsx:186",
+      "ecran": "Team · Fil ouvert (TeamFil, SpracheAufnahme) — src/modules/maTeamB1/TeamFil.jsx:192",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
@@ -619,9 +619,9 @@
     {
       "id": "maTeamB1.reaktionSetzen",
       "titre_de": "Reaktion auf Nachricht setzen",
-      "appels": ["src/modules/maTeamB1/TeamFil.jsx:80"],
+      "appels": ["src/modules/maTeamB1/TeamFil.jsx:81"],
       "ecrit": [{"art": "repository", "cible": "useReaktionen (chat/useReaktionen.js)"}],
-      "ecran": "Team · Fil ouvert (TeamFilNachricht · ReaktionenUnter) — src/modules/maTeamB1/TeamFil.jsx:69",
+      "ecran": "Team · Fil ouvert (TeamFilNachricht · ReaktionenUnter) — src/modules/maTeamB1/TeamFil.jsx:70",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
@@ -634,9 +634,9 @@
     {
       "id": "maTeamB1.dispoNachrichtSenden",
       "titre_de": "Nachricht an die Disposition senden",
-      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:60", "src/modules/maTeamB1/dispoFaden.js:73"],
+      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:61", "src/modules/maTeamB1/dispoFaden.js:73"],
       "ecrit": [{"art": "kv", "cible": "state:msgs (setMsgs, App.jsx:1965)"}],
-      "ecran": "Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:32",
+      "ecran": "Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:33",
       "bouton": "Senden",
       "declencheur": "clic",
       "suivants": ["maTeamB1.dispoNachrichtBearbeiten", "maTeamB1.dispoNachrichtLoeschen"],
@@ -649,9 +649,9 @@
     {
       "id": "maTeamB1.dispoNachrichtBearbeiten",
       "titre_de": "Eigene Nachricht an die Disposition bearbeiten",
-      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:71", "src/modules/maTeamB1/dispoFaden.js:56"],
+      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:73", "src/modules/maTeamB1/dispoFaden.js:56"],
       "ecrit": [{"art": "kv", "cible": "state:msgs"}],
-      "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:32",
+      "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:33",
       "bouton": "OK",
       "declencheur": "clic",
       "suivants": [],
@@ -664,16 +664,16 @@
     {
       "id": "maTeamB1.dispoNachrichtLoeschen",
       "titre_de": "Eigene Nachricht an die Disposition löschen",
-      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:79", "src/modules/maTeamB1/dispoFaden.js:56"],
+      "appels": ["src/modules/maTeamB1/DispoFaden.jsx:81", "src/modules/maTeamB1/dispoFaden.js:56"],
       "ecrit": [{"art": "kv", "cible": "state:msgs"}],
-      "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:32",
+      "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:33",
       "bouton": "🗑 Löschen",
       "declencheur": "clic",
       "suivants": [],
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + dispoFaden.js darfAendern (30 min)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/maTeamB1/DispoFaden.jsx:83", "quoi": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/maTeamB1/DispoFaden.jsx:85", "quoi": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)", "devrait": false}],
       "doutes": ""
     },
     {
@@ -756,7 +756,7 @@
       "titre_de": "Nachricht in Gruppe senden",
       "appels": ["src/modules/maTeamB2/useMaGruppe.js:228", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_senden / team_gruppe_zitat_senden"}],
-      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:83",
+      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:84",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
@@ -769,9 +769,9 @@
     {
       "id": "maTeamB2.gruppeVerlassen",
       "titre_de": "Gruppe verlassen",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:210", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:210", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:95"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_verlassen"}],
-      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:110",
+      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:111",
       "bouton": "Gruppe verlassen",
       "declencheur": "clic",
       "suivants": [],
@@ -784,22 +784,22 @@
     {
       "id": "maTeamB2.sakraKanalSenden",
       "titre_de": "Nachricht im Sakra-Kanal senden",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"],
       "ecrit": [{"art": "repository", "cible": "kanalRepository.senden (useSakraKanal, ln/hooks.js:1402)"}],
-      "ecran": "Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:20",
+      "ecran": "Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + MaTeamUnterSchirm.jsx:115 (nurLesen) ; canal réservé aux Sakra (istSakra)",
       "peutAussi": ["lnb"],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119", "quoi": "message au canal Sakra / LN-Management", "devrait": false}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121", "quoi": "message au canal Sakra / LN-Management", "devrait": false}],
       "doutes": "Monté aussi par KommTeam (buero drole) : le bureau écrit comme LN-Management."
     },
     {
       "id": "maTeamB2.aushangBestaetigen",
       "titre_de": "Aushang: Gelesen & verstanden",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:142"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.alsGelesen (Lesebestätigung)"}],
       "ecran": "Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
       "bouton": "Gelesen & verstanden",
@@ -814,7 +814,7 @@
     {
       "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
       "titre_de": "Lesebestätigung zurücknehmen",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.lesungZuruecknehmen"}],
       "ecran": "Team · Schwarzes Brett — src/modules/maTeamB2/TeamBrett.jsx:43",
       "bouton": "Bestätigung zurücknehmen",
@@ -899,10 +899,10 @@
     {"id": "maTeamB1.vollbildMerken", "appels": ["src/modules/maTeamB1/useTeamVollbild.js:18"], "raison": "préférence d'affichage (plein écran Team) en sessionStorage"},
     {"id": "maTeamB1.entwurfMerken", "appels": ["src/modules/maTeamB1/teamEntwurf.js:61"], "raison": "brouillon local par fil (sessionStorage)"},
     {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:92"], "raison": "invalidation de cache react-query"},
-    {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:101"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
-    {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:42"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
-    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:186"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
-    {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:112"], "raison": "quittance de lecture automatique du canal Sakra"},
+    {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:102"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
+    {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:43"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
+    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:49", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:186"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
+    {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:114"], "raison": "quittance de lecture automatique du canal Sakra"},
     {"id": "maTeamB1.pushEinschalten", "appels": ["src/modules/maTeamB1/teamPush.js:150", "src/modules/maDesign2/plan/Plan.jsx:302"], "raison": "abonnement push de l'appareil (préférence ; subscribeToPush / askNotif MaPlan.jsx:342) + notification de test"},
     {"id": "maDesign2.paletteVersen", "appels": ["src/modules/maDesign2/paletteVersen.js:88"], "raison": "démo DEV (monde palette) versé dans le magasin"},
     {"id": "maB3.seedPalette", "appels": ["src/modules/maB3/seedPalette.maB3.js:38"], "raison": "démo DEV (semis maB3Palette)"},
@@ -912,7 +912,7 @@
     {"appels": ["src/modules/maB3/TankBlattBeleg.jsx:169", "src/modules/maDesign2/stunden/kontoErklaerung.js:85", "src/modules/maHeute/checkin.js:19", "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28", "src/modules/maHeute/teamRest.js:39", "src/modules/maTeamB1/TeamFuerDich.jsx:46", "src/modules/maTeamB1/useTeamFuerDich.js:69"], "raison": "Set.delete / delete d'objet local (verrou, sélection, état d'écran)"},
     {"appels": ["src/modules/maDesign2/stunden/stundenNachFiche.js:30"], "raison": "Map.delete d'un forçage de banc"},
     {"appels": ["src/modules/maHeute/autopilotTerrain.js:49", "src/modules/maHeute/autopilotTerrain.js:75"], "raison": "RPC de lecture (autopilot_terrain_1214_heute, _meldung_gf_lesen)"},
-    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:121"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
+    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:35", "src/modules/maTeamB1/TeamMaB1.jsx:121"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
     {"appels": ["src/modules/maTeamB1/TeamFil.jsx:5", "src/modules/maTeamB1/teamLeser.js:4"], "raison": "commentaire"}
   ],
   "ecrans": [
@@ -925,7 +925,7 @@
     {"ecran": "Plan (palette)", "ou": "src/modules/maDesign2/plan/Plan.jsx:131", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Stunden (palette)", "ou": "src/modules/maDesign2/stunden/Stunden.jsx:154", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team (TeamMaB1 : Chats, Für dich, Gesendet, Fil, Disposition)", "ou": "src/modules/maTeamB1/TeamMaB1.jsx:67", "profils_vue": ["mitarbeiter"]},
-    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
+    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:157", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
     {"ecran": "Navigation MA (barre / menu)", "ou": "src/modules/maTabbar/MaNav.jsx:23", "profils_vue": ["mitarbeiter"]}
   ],
   "doutes": [

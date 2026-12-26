@@ -13,5 +13,13 @@ export function besterPlanVorSendenAn() {
   if (forciert !== null) return forciert;
   try { return schalterAn(BESTER_PLAN_VOR_SENDEN) === true; } catch { return false; }
 }
+/** 25.12.2026 (ZWILLING-SMART-2) : auch für jede KOMMENDE Woche, die im Wochenplan offen ist. Neuer Schlüssel, aus ; nur zusammen mit dem ersten. */
+export const BESTER_PLAN_WOCHE = "planung:bester_plan_woche_1225";
+let forciertWoche = null;
+export function besterPlanWocheAn() {
+  if (!besterPlanVorSendenAn()) return false; if (forciertWoche !== null) return forciertWoche;
+  try { return schalterAn(BESTER_PLAN_WOCHE) === true; } catch { return false; }
+}
+export function besterPlanWocheSetzen(an) { forciertWoche = an == null ? null : !!an; }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function besterPlanVorSendenSetzen(an) { forciert = an == null ? null : !!an; }

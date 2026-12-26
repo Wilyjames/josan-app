@@ -32,5 +32,6 @@ export function wirtSatz(roh, { drole, orte = [] } = {}) {
     rest = putz(rest.replace(/\s+,/gu, ",").replace(/,\s*das\s+/giu, ", ").replace(/,(?:\s*,)+/gu, ",")); return { id: "wirt_neu", satz: `Schlag eine Wirtschafts-Maßnahme vor${ort ? ` für ${ort}` : ""}${rest ? `: ${gross(rest)}` : ""}` };
   }
   const ziel = /auf\s+(?:in\s+)?umsetzung|(?:wird|werden)\s+(?:jetzt\s+|gerade\s+|nun\s+)?umgesetzt/iu.test(kopf) ? "auf In Umsetzung" : /umgesetzt|erledigt|fertig|abgeschlossen/iu.test(kopf) ? "auf Umgesetzt" : /umsetzung|umsetzen|umzusetzen|(?:^|\s)(?:läuft|start\p{L}*|gestartet)/iu.test(kopf) ? "auf In Umsetzung" : /prüf/iu.test(kopf) ? "auf In Prüfung" : /entschieden|beschlossen|genehmig/iu.test(kopf) ? "auf Entschieden" : /schritt\s+weiter|weiterführen|nächste\p{L}*\s+(?:schritt|stand|status)|(?:setz|bring|mach)\p{L}*\s.*\sweiter/iu.test(kopf) ? "weiter" : "";
+  if (/^(?:bitte\s+)?meld\p{L}*\s/iu.test(kopf) && !/wirtschaft|rentab|marge/iu.test(q)) return null;   // « Melde die Maßnahme in … erledigt » : die Maßnahme aus der Qualität
   return ziel && !/nicht(?!\p{L})/iu.test(kopf) ? { id: "wirt_stand", satz: `Setz die Wirtschafts-Maßnahme${wen} ${ziel}` } : null;
 }

@@ -7112,7 +7112,7 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:2373",
+     "zeile": "src/data/repositories/planung.js:2397",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même semaine, la porte relit le serveur, trouve la même chose et rend { gespeichert: false, unveraendert: true } : aucune écriture, aucune ligne de Verlauf, aucune cloche",
@@ -9879,9 +9879,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1438)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1444)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1438",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1444",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -9963,7 +9963,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9971,7 +9971,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1444",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1450",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9981,7 +9981,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1467",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1473",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué, le contrôle saute la pièce devenue Problem ; les avis ont des ids déterministes (fgProblemGlockenId) et se remplacent au lieu de s'empiler",
@@ -9991,7 +9991,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1494",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aktualitaet_geprueft",
@@ -10001,7 +10001,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1467",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1473",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10063,9 +10063,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1438)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1444)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1438",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1444",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -10090,7 +10090,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1463"
     }
    },
    "erwartet": {
@@ -10118,7 +10118,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -10165,9 +10165,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1438)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1444)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1438",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1444",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -10196,7 +10196,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1463"
      },
      {
       "was": "état final",
@@ -10226,14 +10226,14 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1457",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1463",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1463"
      },
      "endzustand": "la Fahrgemeinschaft B02 est en Problem une seule fois : le second onglet, rejoué sur l'état frais, trouve la pièce déjà en Problem et n'écrit rien"
     }
@@ -10382,7 +10382,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10548,7 +10548,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -10721,9 +10721,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1594)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1588",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1594",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -10790,7 +10790,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1665",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1671",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10798,7 +10798,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1594",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1600",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10808,7 +10808,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1605",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1611",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même texte sur le même cas encore offen, la porte rend le cas existant : aucune seconde entrée, aucune seconde ligne, aucun second avis (les avis ont l'id fg-problem:{id}:{drole})",
@@ -10818,7 +10818,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1598",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1604",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
@@ -10828,7 +10828,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1605",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1611",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10883,9 +10883,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1594)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1588",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1594",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -10921,7 +10921,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1665",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1671",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -10972,9 +10972,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1594)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1588",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1594",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26}",
     "typ": "sonstiges",
@@ -10991,7 +10991,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1597"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1603"
      },
      {
       "was": "état final",
@@ -11021,14 +11021,14 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1597",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1603",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1597"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1603"
      },
      "endzustand": "les deux cas sont offen dans state:fahrgemeinschaft_probleme : la seconde écriture relit la liste fraîche avant d'ajouter son cas, rien n'est perdu"
     }
@@ -47504,7 +47504,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47602,9 +47602,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:935)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:941)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:935",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:941",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
@@ -47696,7 +47696,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47704,14 +47704,14 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:941",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:947",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:941"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:947"
      },
      "gelesen": "un seul retrait de confirmation : une ligne bestaetigung_aufgehoben, une volée d'avis ; le second appel trouve la pièce déjà en « Änderung erforderlich » et la refuse"
     },
@@ -47719,7 +47719,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:938",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:944",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la pièce déjà retirée, la porte relit le statut et refuse : aucune seconde ligne, aucun second avis",
@@ -47729,7 +47729,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:947",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:953",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_aufgehoben",
@@ -47814,9 +47814,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1052)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1052",
    "eingabe": {
     "maId": "u310-a",
     "akteur": "Verwaltung"
@@ -47858,7 +47858,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1046",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1052",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47866,7 +47866,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1054",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1060",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -47876,7 +47876,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1081",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1087",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_entfallen",
@@ -47886,7 +47886,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1092",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1098",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -47957,9 +47957,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1390)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1396)",
    "tor": "fahrgemeinschaftenRepository.stornoKaskade",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1390",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
    "eingabe": {
     "datum": "2026-11-29",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -48029,7 +48029,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1390",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1396",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -48037,7 +48037,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1399",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1405",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -48047,7 +48047,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1425",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1431",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la pièce n'est plus Bestätigt ni Änderung erforderlich : aucun trajet touché, liste vide ; les avis ont l'id fg-storno:{drole}:{fgId} et se remplacent",
@@ -48057,7 +48057,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1415",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1421",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "storno_zu_pruefen",
@@ -48067,7 +48067,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1425",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1431",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -67133,9 +67133,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:965)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:971)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:965",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:971",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
@@ -67227,7 +67227,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -67235,14 +67235,14 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:971",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:977",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-      "quelle": "src/modules/fahrgemeinschaft/repository.js:971"
+      "quelle": "src/modules/fahrgemeinschaft/repository.js:977"
      },
      "gelesen": "une seule levée de refus : une ligne ablehnung_aufgehoben, une volée d'avis ; le second appel trouve la pièce déjà Bestätigt et la refuse"
     },
@@ -67250,7 +67250,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:968",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:974",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la pièce déjà Bestätigt, la porte relit le statut et refuse : aucune seconde ligne, aucun second avis",
@@ -67260,7 +67260,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:979",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:985",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ablehnung_aufgehoben",
@@ -76975,9 +76975,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1588)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1594)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1588",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1594",
    "eingabe": {
     "id": "{id du cas créé par melden}",
     "akteur": "Fahrgemeinschaft",

@@ -20,8 +20,9 @@ import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import { fadenAnhangVon, fadenOrt, ohneDateiname } from "../chat/teamAnhang1225.js"; import TeamAnhang from "../chat/components/TeamAnhang.jsx";   // Z3 25.12. : la photo ou le document que le bureau a envoyé
 import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js"; import { antwortThema, insAbteilungsFach } from "./antwortThema.js";   // 09.11 KOMM-12 : répondre à un message précis
-import { quittungAuto } from "../../lib/quittungAuto.js"; import "./team-kontrast-1111.css";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
+import { lesbar } from "../wilyChat1225/post.js"; import { quittungAuto } from "../../lib/quittungAuto.js"; import "./team-kontrast-1111.css";   // G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const tagVon = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toDateString(); };
@@ -29,7 +30,7 @@ const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) r
   return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
-export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null, glocke = null }) {
+export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null, glocke = null, onWily = null }) {
   const maId = me && me.id; const [txt, setTxt] = useTeamEntwurf(nurLesen || !maId ? null : "dispo:" + maId);   // t-mateam PR-ma-c-06
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
@@ -63,6 +64,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
       toast(themenSatz(offline() || wartetInSchlange("state:msgs") ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4 · Q8 (13.12) : en file = « Gespeichert … sobald wieder Netz », jamais « Gesendet »
     } });
   };
+  const mitWily = !!onWily, wily = (m, i) => { const thema = antwortThema(m, { themaAbteilung }); setGewaehlt(null); onWily({ text: m.text, von: tt("Disposition"), am: m.ts || null, vorher: faden.slice(Math.max(0, i - 12), i).map((x) => ({ text: x.text, von: x.from === "ma" ? name : "", am: x.ts || null })), chat: tt("Disposition"), senden: !thema ? null : async (t) => { const n = setMsgs && dispoNachricht({ me, name, topic: thema, text: t, zitat: msgZitat(m, name) }); return !!n && (await dispoSenden({ n, setMsgs, nachher: () => maNachrichtLaeuten(n) })) === true; } }); };   // team:wily_aus_chat_1225 : das Ergebnis geht als Antwort auf diese Nachricht, wie von Hand
   const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; const th = antwortThema(m, { themaAbteilung }); setZitat({ ...z, thema: msgTopic(m) }); setGewaehlt(null); if (th) setTopic(th); if (eingabe.current) eingabe.current.focus(); };   // L7 (C47) : AUS = la règle d'hier (antwortThema)
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
   const speichern = () => {
@@ -110,10 +112,11 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ok" onClick={speichern}>{tt("OK")}</button>
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
-              ) : <span className="mx-txt"><NachrichtText text={m.text} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
+              ) : <span className="mx-txt">{fadenAnhangVon(m.anhang) && <TeamAnhang ort={fadenOrt(maId)} id={m.anhang.id} a={m.anhang} toast={toast} />}<NachrichtText text={ohneDateiname(m.text, fadenAnhangVon(m.anhang))} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
               <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
               {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
                 onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
+              {onWily && !nurLesen && lesbar(m, m.from === "ma") && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); wily(m, i); }} data-anker="ma-team.wily-beauftragen">{tt("Wily damit beauftragen")}</button>}
               {!nurLesen && darfAendern(m, jetzt) && !(ed && ed.id === m.id) && (
                 <span className="mx-acts" data-anker="ma-team-b1.dispo-aendern">
                   <button type="button" className="mx-mini" data-a="w-dispo-ed" data-v={m.id} onClick={() => setEd({ id: m.id, text: m.text })}>{"✎ "}{tt("Bearbeiten")}</button>
@@ -124,7 +127,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
           </Fragment>
         )) : <div className="mx-sysm">{msgsGefallen ? tt("Nachrichten nicht gelesen.") : tt("Noch keine Nachrichten mit der Disposition.")}</div>),
         // eslint-disable-next-line react-hooks/exhaustive-deps -- faden vient de msgs et maId ; antworten, speichern et weg ne lisent que ces dépendances
-        [msgs, msgsGefallen, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr])}
+        [msgs, msgsGefallen, maId, ed, gewaehlt, jetzt, nurLesen, setMsgs, name, tt, toast, spr, mitWily])}
       </div>
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}
       {!nurLesen && abt && onAbteilung && insAbteilungsFach({ abt, zitat, zitatThema: zitat && zitat.thema, topic }) && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}

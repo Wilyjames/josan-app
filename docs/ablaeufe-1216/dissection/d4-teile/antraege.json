@@ -798,7 +798,7 @@
      "cible": "team_anforderung_stellen (tables team_anforderung, team_anforderung_empfaenger, team_anforderung_verlauf)"
     }
    ],
-   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1160)",
+   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1168)",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -807,7 +807,7 @@
     "anforderungen.anforderungZurueckziehen"
    ],
    "profil": "einsatzleiter",
-   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1160 (nurLesen passé, aucune garde darfSchreiben)",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1168 (nurLesen passé, aucune garde darfSchreiben)",
    "peutAussi": [
     "teamleiter",
     "chefin",

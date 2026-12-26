@@ -16,7 +16,10 @@ import { funktionName } from "./ereignisse.js";
 
 /** Les minutes de travail d'une place : sans la Pause, comme la chaîne de la semaine (8 Std. de Schicht = 7,5 Std.). */
 export const nettoMinuten = (segment) => arbzgArbeitsMinuten(segment.bis - segment.von);
-const ohneSuche = (domaene, x, f) => f(domaene === "personal" ? { ...x, grenzeKnoten: 0, schnell: true } : x);
+// zwei Schichten zur selben Zeit, ein freies Auto : es gehört der, die fahren kann, nicht der ohne Team oder deren eigenes Auto steht (25.12.2026, beweis-wirkung.mjs)
+const kannFahren = (F, b) => { const eigen = wagenVon({ fahrzeug: F }, b, new Set(liste(b.personIds))); return liste(b.personIds).length >= b.personen && liste(b.fahrer).some((f) => f && f.fuehrerschein !== "ungueltig") && !(eigen.length && eigen.every((id) => fahrzeugAus(F, id, b.segment))) ? 1 : 0; };
+const zuerstWerFaehrt = (x) => { const r = new Map(x.bedarfe.map((b) => [b, kannFahren(x, b)])); return { ...x, bedarfe: [...x.bedarfe].sort((a, b) => r.get(b) - r.get(a)) }; };
+const ohneSuche = (domaene, x, f) => f(domaene === "personal" ? { ...x, grenzeKnoten: 0, schnell: true } : domaene === "fahrzeug" ? zuerstWerFaehrt(x) : x);
 export const plaetzeVon = (e) => liste(e.posten).reduce((n, p) => n + Math.max(0, Math.trunc(Number(p && p.anzahl)) || 0), 0);
 const NACHWEIS_NEIN = new Set(["FUNKTION_FEHLT", "SCHEIN_ABGELAUFEN", "DOSSIER_GESPERRT"]);
 const NACHWEIS_OFFEN = new Set(["SCHEIN_NICHT_GELESEN", "NACHWEIS_OFFEN", "NACHWEIS_ABGELAUFEN_OFFEN", "NACHWEIS_FEHLT_OFFEN"]);
@@ -44,15 +47,15 @@ export function schichtenLesen(welt, { geplant = new Map() } = {}) {
     const leer = posten.filter((p) => !p.ressourceId);
     const gruende = [], glieder = [];
     const bed = { person_regel: "gut" };
-    const nachweis = (p, id) => ((p.kandidaten.find((k) => k.ressourceId === id) || {}).gruende || []);
+    const nachweis = (p, id) => (((p.kandidat ? p.kandidat(id) : p.kandidaten.find((k) => k.ressourceId === id)) || {}).gruende || []);
     if (posten.some((p) => p.ressourceId && nachweis(p, p.ressourceId).some((g) => NACHWEIS_OFFEN.has(g)))) bed.person_regel = "achtung";
     const da = new Set(posten.filter((p) => p.ressourceId).map((p) => `${p.ressourceId}|${p.funktion}`));
     const rest = (geplant.get(j.engagementId) || []).filter((z) => !da.has(`${z.ressourceId}|${z.rolle}`));
     const jeFn = new Map(); for (const p of leer) jeFn.set(p.funktion, [...(jeFn.get(p.funktion) || []), p]);
     for (const [f, l] of jeFn) {
       const n = l.length, frueher = rest.filter((z) => z.rolle === f).slice(0, n);
-      const ohneSchein = frueher.filter((z) => nachweis(l[0], z.ressourceId).some((g) => NACHWEIS_NEIN.has(g))).length;
-      if (ohneSchein) { glieder.push(GLIED_VON.person); bed.person_regel = "rot"; gruende.push({ code: "NACHWEIS_FEHLT", text: `${ohneSchein} × ${funktionName(f)}: Nachweis gilt nicht`, bedingung: "person_regel" }); }
+      const ohneWer = frueher.filter((z) => nachweis(l[0], z.ressourceId).some((g) => NACHWEIS_NEIN.has(g))).map((z) => z.ressourceId), ohneSchein = ohneWer.length;
+      if (ohneSchein) { glieder.push(GLIED_VON.person); bed.person_regel = "rot"; gruende.push({ code: "NACHWEIS_FEHLT", text: `${ohneSchein} × ${funktionName(f)}: Nachweis gilt nicht`, bedingung: "person_regel", personen: ohneWer }); }
       const verloren = frueher.length - ohneSchein, nie = n - frueher.length;
       if (verloren) { glieder.push(GLIED_VON.person); gruende.push({ code: "PERSON_FEHLT", text: `${verloren} × ${funktionName(f)} fällt aus`, bedingung: null }); }
       if (nie) { glieder.push(GLIED_VON.posten); gruende.push({ code: "POSTEN_OFFEN", text: `${nie} × ${funktionName(f)} nicht besetzt`, bedingung: null }); }
@@ -64,7 +67,7 @@ export function schichtenLesen(welt, { geplant = new Map() } = {}) {
     }
     // comme pour les personnes : le véhicule que l'équipe tient est hors service → la Schicht n'en a pas, même si un autre est libre (le prendre est une option)
     if (e.fahrzeug && welt.fahrzeug && Array.isArray(welt.fahrzeug.fahrzeuge) && !gruende.some((g) => g.bedingung === "fahrzeug")) {
-      const w = wagenVon(welt, e, new Set(posten.map((p) => p.ressourceId).filter(Boolean)));
+      const w = wagenVon(welt, e, new Set(posten.map((p) => p.ressourceId).filter(Boolean))).filter((id) => { const f = welt.fahrzeug.fahrzeuge.find((x) => x.id === id), n = f && f.eigenschaften && f.eigenschaften.sitze; return n == null || !(Number(n) < plaetzeVon(e)); });   // une auto trop petite ne portait déjà pas l'équipe
       if (w.length && w.every((id) => fahrzeugAus(welt.fahrzeug, id, e.segment))) { glieder.push(GLIED_VON.ressource); bed.fahrzeug = "rot"; gruende.push({ code: "FAHRZEUG_WEG", text: "Das Fahrzeug des Teams fällt aus", bedingung: "fahrzeug" }); }
     }
     const offen = glieder.length > 0;

@@ -1,0 +1,25 @@
+// « Wily damit beauftragen » im Fenster « Wily » (ZWILLING-SMART-4, 25.12.2026) : oben, aus welchem Chat der Satz kommt ; ist etwas da, die Frage « In den Chat schreiben? ». Nichts geht ohne ein Ja hinaus, der Text lässt sich ändern.
+import "./chatRueck.css";
+import { useState } from "react";
+import { tt } from "../../i18n.js";
+import { ergebnisText } from "./post.js";
+
+export function ChatHerkunft({ q, dazu = [] }) {
+  return <p className="wch-her" data-anker="wily-chat.herkunft"><b>{tt("Aus dem Chat")} „{q.chat}“</b><span>{q.von ? `${q.von}: ` : ""}„{q.text}“</span>{dazu.length ? <small>{tt("Aus dem Verlauf ergänzt")}: {dazu.join(", ")}</small> : null}</p>;
+}
+export default function ChatRueck({ q, letzte }) {
+  const e = ergebnisText(q, letzte), marke = e && e.text ? `${letzte.id}|${e.text}` : "", [zustand, setZustand] = useState({ marke: "", text: "", stand: "" }), z = zustand.marke === marke ? zustand : { marke, text: (e && e.text) || "", stand: "" };
+  if (!e) return null;
+  if (e.geheim) return <p className="wch-rueck wch-still" data-anker="wily-chat.geheim">{tt("Lohn, Gesundheit und Personalsachen schreibt Wily nicht in einen Chat.")}</p>;
+  if (e.fremd) return <p className="wch-rueck wch-still" data-anker="wily-chat.fremd">{tt("Die Antwort nennt andere Personen. In den Chat eines Mitarbeiters schreibt Wily sie nicht.")}</p>;
+  if (typeof q.senden !== "function" || z.stand === "nein") return null;
+  if (z.stand === "da") return <p className="wch-rueck wch-still" role="status" data-anker="wily-chat.gesendet">{tt("Steht im Chat")} „{q.chat}“.</p>;
+  const los = async () => { const t = z.text.trim(); if (!t || z.stand === "laeuft") return; setZustand({ ...z, stand: "laeuft" }); let ok = false; try { ok = (await q.senden(t)) === true; } catch (x) { console.warn("[wily-chat]", x && x.message); } setZustand({ ...z, stand: ok ? "da" : "fehler" }); };
+  return (
+    <section className="wch-rueck" data-anker="wily-chat.rueck" aria-label={tt("In den Chat schreiben?")}>
+      <label><b>{tt("In den Chat schreiben?")}</b><span>{q.chat}</span><textarea className="inp" rows={3} maxLength={900} value={z.text} disabled={z.stand === "laeuft"} data-anker="wily-chat.text" onChange={(x) => setZustand({ ...z, text: x.target.value, stand: "" })} /></label>
+      {z.stand === "fehler" ? <p role="alert">{tt("Das ging nicht hinaus. Dein Text steht noch da, versuch es noch einmal.")}</p> : null}
+      <div className="wch-akt"><button type="button" className="btn-prim" data-anker="wily-chat.ja" disabled={!z.text.trim() || z.stand === "laeuft"} title={z.stand === "laeuft" ? tt("Wird geschrieben …") : !z.text.trim() ? tt("Schreib zuerst den Text.") : ""} onClick={los}>{tt(z.stand === "laeuft" ? "Wird geschrieben …" : "Ja, in den Chat schreiben")}</button><button type="button" className="btn-ghost" data-anker="wily-chat.nein" onClick={() => setZustand({ ...z, stand: "nein" })}>{tt("Nein")}</button></div>
+    </section>
+  );
+}

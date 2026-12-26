@@ -7,7 +7,7 @@ import { nkSichtbarFuer, nkStatus } from "../../../../audit/nichtkonformitaeten.
 import { istBuero } from "../../../../einsatzbereich.js";
 import { hatRecht } from "../../../../rechte.js";
 import { darfLohnGeld, verpflegungAntwort } from "./lohnGeld.js";
-import { ding, satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen, leerImFeld } from "../werkzeug.js";
+import { ding, satz, zahlWort, zeitraum, inZeit, istPerson, istOrt, datum, tagVon, monatWort, txt, liste, lebt, zahl, aktive, spanne, einmal, nichtGelesen, leerImFeld, euro } from "../werkzeug.js";
 import { fzName, wagen } from "./fuhrpark.js";
 import { monatsKostenAntwort } from "./wirtschaft.js";
 import { meineNummern } from "./mitarbeiter.js"; import { wochenEinzeln } from "../../../../../modules/ln/rechnungWochen1223.js";
@@ -15,16 +15,18 @@ import { meineNummern } from "./mitarbeiter.js"; import { wochenEinzeln } from "
 const PSA = { view: "psakleidung" }, LNZ = { view: "ln" }, LOHNZ = { view: "lohn" }, ABW = { view: "abweichungen" }, MAT = { tab: "material" }, PROFIL = { tab: "profil" };
 const AUS_PSA = "In der App ist nicht eingeschaltet, dass die Ausgabe von Schutzausrüstung festgehalten wird.";
 const kmVon = (x, v) => { const p = letztesProtokoll(x.q.fuhrpark.protokolle, v.id), km = p && p.km != null && p.km !== "" ? Number(p.km) : NaN; return Number.isFinite(km) ? { v, km, am: tagVon(p.zeitpunkt || p.ts || p.createdAt) } : { v, km: null, am: "" }; };
+/** Ohne Protokoll : der Stand vom letzten Tankbeleg dieses Fahrzeugs (S2 25.12). */
+const kmBeleg = (x, v) => { const l = liste((x.q.kraftstoff || {}).anfragen).filter((a) => a && !a.deletedAt && txt(a.fahrzeugId) === txt(v.id)).map((a) => ({ km: +((a.beleg || {}).kmStand || a.kmStand || 0), am: tagVon((a.beleg || {}).createdAt || a.createdAt) })).filter((e) => e.km > 0).sort((a, b) => b.am.localeCompare(a.am)); return l.length ? { v, ...l[0], beleg: true } : null; };
 const eintrag = (e) => `${ereignisTypLabel(e.typ)} am ${datum(e.datum)}${txt(e.beschreibung) ? `: ${txt(e.beschreibung)}` : ""}`;
 
 export const REST = {
   "fz-f9": {
-    titel: "Kilometerstand", quelle: "Fuhrpark (letztes Übergabe-Protokoll je Fahrzeug)", braucht: ["fuhrpark"],
+    titel: "Kilometerstand", quelle: "Fuhrpark (letztes Übergabe-Protokoll je Fahrzeug)", braucht: ["fuhrpark"], gern: ["kraftstoff"],
     leser(x) {
-      const ziel = { view: "fzprotokoll" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt").map((v) => kmVon(x, v)), da = alle.filter((e) => e.km != null).sort((a, b) => (x.f.wenig ? a.km - b.km : b.km - a.km)), ohne = alle.length - da.length;
-      const zeile = (e) => `${zahl(e.km)} km${e.am ? `, Stand vom ${datum(e.am)}` : ""}`, stand = `Das ist der Stand aus dem letzten Übergabe-Protokoll, heute können es mehr sein.${x.f.zeit.genannt ? " Wie viele Kilometer in einem Zeitraum gefahren wurden, misst die App nicht." : ""}`;
+      const ziel = { view: "fzprotokoll" }, alle = wagen(x).filter((v) => x.f.fahrzeug || v.status !== "stillgelegt").map((v) => { const e = kmVon(x, v); return e.km == null ? kmBeleg(x, v) || e : e; }), da = alle.filter((e) => e.km != null).sort((a, b) => (x.f.wenig ? a.km - b.km : b.km - a.km)), ohne = alle.length - da.length;
+      const zeile = (e) => `${zahl(e.km)} km${e.am ? `, Stand vom ${datum(e.am)}` : ""}${e.beleg ? ", vom Tankbeleg" : ""}`, stand = `Das ist der Stand aus dem letzten ${da.length && da.every((e) => e.beleg) ? "Tankbeleg" : "Übergabe-Protokoll"}, heute können es mehr sein.${x.f.zeit.genannt ? " Wie viele Kilometer in einem Zeitraum gefahren wurden, misst die App nicht." : ""}`;
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
-      if (x.f.fahrzeug && alle.length === 1) return satz(da.length ? `${fzName(da[0].v)}: ${zeile(da[0])}.` : `${fzName(alle[0].v)}: Es ist kein Kilometerstand eingetragen.`, [], { ziel, grenze: da.length ? stand : "Der Kilometerstand kommt mit dem Übergabe-Protokoll." });
+      if (x.f.fahrzeug && alle.length === 1) return satz(da.length ? `${fzName(da[0].v)}: ${zeile(da[0])}.` : `${fzName(alle[0].v)}: Es ist kein Kilometerstand eingetragen.`, [], { ziel, grenze: da.length ? stand : "Der Kilometerstand kommt mit dem Übergabe-Protokoll oder dem Tankbeleg. Sag mir die Zahl, dann trage ich sie ein." });
       if (!da.length) return satz("Bei keinem Fahrzeug ist ein Kilometerstand eingetragen.", [], { ziel, grenze: "Der Kilometerstand kommt mit dem Übergabe-Protokoll." });
       return satz(`${x.f.wenig ? "Die wenigsten" : "Die meisten"} Kilometer hat ${fzName(da[0].v)}: ${zeile(da[0])}.`, da.slice(1).map((e) => ({ text: `${fzName(e.v)}: ${zeile(e)}`, ziel })), { ziel, max: 20, grenze: `${stand}${ohne ? ` Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein Kilometerstand eingetragen.` : ""}` });
     },
@@ -101,16 +103,16 @@ export const REST = {
     },
   },
   "wi-f9": { titel: "Kosten eines Monats", quelle: "Statistik (Kosten-Inventar): alle Kostenpositionen der Abteilungen", ansicht: "statkosten", braucht: ["wirtschaftKosten"], gern: ["plan"], leser: monatsKostenAntwort },
-  "wi-f10": {   // « offen » heißt in der ganzen App: noch nicht bezahlt (zahlen.js) ; Beträge nennt Josan hier nicht
+  "wi-f10": {   // « offen » heißt in der ganzen App: noch nicht bezahlt (zahlen.js) ; S2 25.12 : mit Betrag und Summe, wo die Quelle sie diesem Profil gibt
     titel: "Offene Rechnungen", quelle: "Rechnungsausgang", ansicht: ["finanzen", "ln"], braucht: ["rechnungen"], gern: ["projekteListe"],
     leser(x) {
       if (x.f.kunde) return rechnungen(x);   // Z0 25.12 : « Kunde Eins: Keine Rechnung ist offen » war falsch ; die Rechnung nennt oft nur die Baustelle, das Projekt nennt den Kunden
       const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, nurSpaet = /berf(ä|a)llig/.test(x.f.text || ""), passt = (r) => istOrt(x, r.baustelle) && (!x.f.kunde || r.kunde.toLowerCase() === x.f.kunde.toLowerCase());
       if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);
       const da = liste(x.q.rechnungen).filter(passt), spaet = da.filter((r) => r.stufe === "ueberfaellig").sort((a, b) => a.faellig.localeCompare(b.faellig)), wartet = da.filter((r) => r.stufe === "offen").sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), l = nurSpaet ? spaet : [...spaet, ...wartet], wo = x.f.kunde || x.f.baustelle ? `${x.f.kunde || x.f.baustelle}: ` : "";
-      const tage = (r) => Math.round((Date.parse(x.heute) - Date.parse(r.faellig)) / 864e5);
-      return satz(`${wo}${l.length ? `${zahlWort(l.length, "Rechnung ist", "Rechnungen sind")} ${nurSpaet ? "überfällig" : "noch nicht bezahlt"}${!nurSpaet && spaet.length ? `, ${spaet.length} davon überfällig` : ""}` : `Keine Rechnung ist ${nurSpaet ? "überfällig" : "offen"}`}.`,
-        l.map((r) => ({ text: `${r.name}${r.stufe === "ueberfaellig" ? `: überfällig seit ${zahlWort(tage(r), "Tag", "Tagen")}` : r.faellig ? `: fällig am ${datum(r.faellig)}` : ": ohne Fälligkeit"}${r.unklar ? ", offener Betrag fehlt" : ""}`, ziel, ...ding(r.stufe === "ueberfaellig" && txt(r.nr) && `rechnung:${txt(r.nr)}`, r.name) })), { ziel, max: 20, grenze: "Beträge stehen im Rechnungsausgang." });
+      const tage = (r) => Math.round((Date.parse(x.heute) - Date.parse(r.faellig)) / 864e5), mitGeld = l.filter((r) => r.netto != null), ohneGeld = l.length - mitGeld.length, rund2 = (n) => Math.round(n * 100) / 100;
+      return satz(`${wo}${l.length ? `${zahlWort(l.length, "Rechnung ist", "Rechnungen sind")} ${nurSpaet ? "überfällig" : "noch nicht bezahlt"}${!nurSpaet && spaet.length ? `, ${spaet.length} davon überfällig` : ""}${mitGeld.length ? `. Offen sind ${euro(rund2(mitGeld.reduce((s, r) => s + r.netto, 0)))} netto` : ""}` : `Keine Rechnung ist ${nurSpaet ? "überfällig" : "offen"}`}.`,
+        l.map((r) => ({ text: `${r.name}${r.netto != null ? `, ${euro(r.netto)}` : ""}${r.stufe === "ueberfaellig" ? `: überfällig seit ${zahlWort(tage(r), "Tag", "Tagen")}` : r.faellig ? `: fällig am ${datum(r.faellig)}` : ": ohne Fälligkeit"}${r.unklar ? ", offener Betrag fehlt" : ""}`, ziel, ...ding(r.stufe === "ueberfaellig" && txt(r.nr) && `rechnung:${txt(r.nr)}`, r.name) })), { ziel, max: 20, ...(l.length && ohneGeld ? { grenze: `Bei ${zahlWort(ohneGeld, "Rechnung ist", "Rechnungen ist")} kein Betrag eingetragen${mitGeld.length ? ", die Summe ist deshalb zu niedrig" : ""}.` } : {}) });
     },
   },
   "wi-f11": {   // zwei verschiedene Zahlen, zwei verschiedene Sätze: Baustellen ganz ohne Rechnung (Statistik) und einzelne Wochen ohne Rechnung (die Regel der Lage)

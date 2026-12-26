@@ -4,9 +4,9 @@
 //  Ein Knopf trägt den GANZEN Satz mit dem Wert darin. Jeder Satz wird vorher wie ein getippter gelesen (`lies`) : steht nur da, wenn die Karte damit
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
-import { euroGesagt } from "../../lib/format.js";
+import { weiterKnoepfe } from "./voll1224/werMacht.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { eigeneMeldung } from "./voll1224/aufgabeWahl1225.js"; import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../lib/dates.js";
-import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
+import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { BEGINN, EIGEN, FRAGT, korrigiert } from "./korrektur1224.js"; import { notfallStufe } from "./notfall1225.js"; import { ganzerGeldSatz } from "./voll1224/mundGeld1225.js"; import { ganzerLohnSatz } from "./voll1224/lohnSaetze1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { maVon } from "./handelnBueroHilfe.js"; import { fehltWort } from "../../lib/assistent/auftragAusSatz.js";
 
 const txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase();
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -91,8 +91,11 @@ function weiter(alt, neu, art, wert = "") {
   return /\?|\bWily braucht\b|\bZum Beispiel\b|\bEs fehlt\b/iu.test(h) && wert && zeilenVon(neu).some(([, w]) => klein(w).includes(klein(wert))) && wissen(neu) >= wissen(alt) ? 1 : 0;   // der Wert steht auf der Karte, gefragt ist nur noch der Rest
 }
 /** `lies(satz)` liest wie der Schirm. → [{ text, frage }], höchstens vier ; leer : die Karte bleibt, wie sie ist. */
-export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = new Date() } = {}) {
+export async function fehltKnoepfe(befehl, satz, { lies, welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!befehl || !(befehl.blockiert || ohneAuftrag(befehl)) || befehl.antwort || befehl.zusammen || (befehl.buero && befehl.buero.fremd) || (befehl.pruefungen || []).some((p) => p && p.fertig) || typeof lies !== "function") return [];
+  if (/ob sie für den Auftraggeber wesentlich ist/u.test(haltText(befehl))) { const z = Object.fromEntries(zeilenVon(befehl)), ort = txt(z.Abweichung).split(": ")[0], s = klein(z.Schwere), f = (x) => `Bewerte die Abweichung in ${ort} als ${x}`; if (ort && !/^fehlt$/iu.test(ort)) return (["gering", "mittel", "hoch"].includes(s) ? [`${s} und wesentlich`, `${s} und nicht wesentlich`] : ["gering und nicht wesentlich", "mittel und nicht wesentlich", "hoch und wesentlich"]).map((x) => ({ text: `${x[0].toUpperCase()}${x.slice(1)}`, frage: f(x) })); }   // MA-3 25.12 : der Knopf « Hoch » fragte dasselbe noch einmal
+  { const w = weiterKnoepfe(haltText(befehl), { satz: txt(satz), kontext, jetzt }); if (w.length) return w; }   // das Profil darf es nicht : an wen es geht, als Knopf
+  const schicht = /An diesem Tag hast du eine Schicht/u.test(haltText(befehl)) ? /(\d{1,2})\.(\d{1,2})\./u.exec(txt((zeilenVon(befehl).find(([k]) => k === "Schicht") || [])[1])) : null; if (schicht) return [{ text: "Diese Schicht absagen", frage: `Ich kann am ${schicht[1]}.${schicht[2]}. nicht kommen` }];   // MA-3 25.12 : die Karte fragt danach den Grund
   const steht = (re) => zeilenVon(befehl).some(([k, w]) => re.test(txt(k)) && !/^fehl(?:t|en)$|^nicht genannt$/iu.test(txt(w))), GEFUNDEN = { person: /^(?:Person|Personen|Bekommt)$/u, ort: /^(?:Baustelle|Auftrag|Projekt)$/u, fahrzeug: /^Fahrzeug$/u, kunde: /^Kunde$/u, zeitraum: /^Zeitraum$/u, tag: /^Tag$/u };
   for (const art of new Set([fehlArt(haltText(befehl)), ...arten(kernVon(haltText(befehl)))].filter(Boolean))) {
     if (/\bbraucht\b/iu.test(haltText(befehl)) && GEFUNDEN[art] && steht(GEFUNDEN[art])) continue;   // das steht schon auf der Karte : nach dem Nächsten fragen
@@ -111,12 +114,25 @@ const KLEINES = /^(?:ja|nein|nee|nö|ok(?:ay)?|gut|danke\S*|vielen\s+dank|hallo|
 export function wartetAufAngabe(x) { const b = x && x.befehl; return !!b && x.stand === "offen" && !b.zusammen && !b.antwort && !(b.buero && b.buero.fremd) && (!!b.blockiert || ohneAuftrag(b)) && !(b.pruefungen || []).some((p) => p && (p.fertig || p.laeuft)) && /\?|\bWily braucht\b|\bZum Beispiel\b|\b[Ee]s fehlt\b|\bNenn\b|\bEmpfänger unbekannt\b/u.test(haltText(b)); }
 /** « Wie heißt die neue Adresse? » : « falk und lasse tauschen die betten » ist keine. */
 const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:ß|ss)e|str\.|weg\b|platz|allee|gasse|ufer|bahnhof|hof\b|ring\b|damm\b/iu.test(s);
+/** App des Mitarbeiters : ein Satz, der seine eigene Karte hat, ist nie der Rest der Karte davor (« urlaub vom 11.1. bis 15.1. » nach einem Unfall). */
+export const neueBitteMa = (q, welt) => !!(welt && welt.ma) && !!maReich(q, { ...maZeug({ welt }), nurRegel: true });
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/(?:^|\s)ich\s+bestätige(?!\p{L})|^(?:ja|jo|ok|okay|passt)[\s,]+(?!(?:weil|wegen|denn|am|um|ab|bis|für|in|mit)(?!\p{L}))\S+(?:\s+\S+){2,}/iu.test(txt(q))) return false;   // MA-1 25.12 (S5) : « ja, den Montag nehme ich » wurde der Grund einer Absage
+  if (eigeneMeldung(q, x)) return false;   // A5 25.12 : « material fehlt » ist kein Grund für den Tausch
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || NEUE_FRAGE.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
+  if (/^Wie viel\b|\bBetrag\b.*\?/u.test(haltText(x.befehl)) && !/\d|zwei|drei|vier|fünf|hundert|tausend|weil|wegen|für/iu.test(s)) return false;   // MA-1 25.12 : « Wie viel brauchst du? » schluckte « ich brauche eine Kopie von meinem Vertrag »
+  if (/steht mit dir auf keiner Baustelle/u.test(haltText(x.befehl)) || neueBitteMa(s, welt)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   if (x.befehl && x.befehl.buero && ganzerGeldSatz(s, { welt })) return false;   // Z2 25.12 : « der LN … braucht eine Korrektur » hing an der Frage davor
+  if (x.befehl && x.befehl.buero && neuerAuftrag(s, x.befehl, welt)) return false;   // A6 25.12 : die Pfändung des einen stand als Grund auf der Karte der anderen
+  if (/^(?:Von wann|Ab wann|Ab welchem Tag|An welchem Tag|Welcher Tag|Für welchen Tag|Um wie viel Uhr)/iu.test(haltText(x.befehl)) && s.split(/\s+/u).length > 3 && !/\d|tag(?!\p{L}*buch)|woche|monat|morgen|heute|gestern|früh|abend|mittag|nacht|uhr|halb|viertel|bis|ab\s|ende|anfang|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|silvester|neujahr|weihnacht|ostern|(?:^|\s)(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)/iu.test(s)) return false;   // MA-3 25.12 (Z0) : « die bestellten akkus sind nie gekommen » ist kein Zeitraum für den Urlaub davor
   return !(ordre && ordre(s));
+}
+export const neuerAuftrag = (s, befehl, welt) => ganzerLohnSatz(s, { welt }) || fremderAuftrag(s, befehl, welt);
+/** Ein Satz mit einer anderen Person und einem Befehl darin gehört nicht auf diese Karte ; außer sie fragt gerade nach einer Person. */
+function fremderAuftrag(s, befehl, welt) {
+  if (s.split(/\s+/u).length < 6 || !/(?:^|[\s,])(?:trag|buch|gib|nimm|mach|schreib|zieh|lösch|änder|stell|setz|hol|schick|heb|lehn|korrigier|notier|genehmig|meld|bestell|such|frag|sag)e?(?!\p{L})/iu.test(s) || /\bwe[rnm]\b|person|mitarbeiter|fahrer/iu.test(haltText(befehl))) return false;
+  const auf = klein(zeilenVon(befehl).map((z) => z.join(" ")).join(" ")), l = personenImSatz(s, maVon(welt)).personen.map((p) => klein(p.name)); return l.length > 0 && l.every((n) => !auf.includes(n)) && /./u.test(auf);
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
 /** Der ganze Auftrag mit der Angabe darin, vorher gelesen wie getippt ; `null` : die Karte kommt damit nicht weiter, der Satz geht seinen eigenen Weg. */
@@ -141,7 +157,7 @@ export function anderePerson(befehl, wert, art, welt) {
   const worte = klein(wert).split(/[^\p{L}-]+/u); return ((woerterDerWelt(welt) || {}).personen || []).map((x) => klein(x && x.name !== undefined ? x.name : x).split(/\s+/u)).some((n) => n[0] && n[0].length > 2 && worte.includes(n[0]) && !da.includes(n[0]));
 }
 /** Sieht das wie ein Wert aus (« KW 52 », « Musterstadt », « am Freitag », « 300 Euro »), nicht wie eine Frage oder ein neuer Auftrag? */
-export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne|hat|hab|habe|haben|kann|darf|sind|gibts?|muss|soll|azk)(?![\p{L}])/iu.test(s) && !NEUE_FRAGE.test(s); };
+export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && !eigeneMeldung(s, null) && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne|hat|hab|habe|haben|kann|darf|sind|gibts?|muss|soll|azk)(?![\p{L}])/iu.test(s) && !NEUE_FRAGE.test(s); };
 const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
 export async function wertAufKarte(befehl, satz, wert, { lies, welt = null, angabe = false, kurz = true } = {}) {

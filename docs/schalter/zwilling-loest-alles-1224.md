@@ -39,3 +39,5 @@ Quand quelqu'un enregistre un Sicherungsplan, la Materialwirtschaft reçoit une 
 - Les jours suivent le Wochenplan à chaque enregistrement du plan, et tant que le plan est ouvert à l'écran.
 - Les plans déjà enregistrés avant ce lot ont leur tâche au prochain enregistrement.
 - Clé éteinte : rien n'est créé.
+
+**Nachweis gilt nicht (25.12.2026, décision de COORD)** : quand une personne prévue n'a plus de Nachweis valable pour cette Schicht, la nouvelle personne prend SA place. Le bouton le dit avant l'appui : « … ist dort nicht mehr eingeteilt: Nachweis gilt nicht ». Un seul « Rückgängig » remet les deux. Essai : `src/modules/zwillingFolgen/__tests__/nachweis-platz-1225.test.js`.

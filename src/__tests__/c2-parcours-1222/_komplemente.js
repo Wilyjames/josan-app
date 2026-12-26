@@ -213,7 +213,7 @@ export const MA3_APP = Object.freeze([
   Object.freeze(["heuteZeigenSetzen(()=>{const j=weekIndexForDate({weeks:(frisch.current&&frisch.current.weeks)||[]},today0());if(j>=0)setWi(j);});", ""]),
   Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return \"frage\";}   // MA-3 23.12 : eine nicht gelesene Woche wird nie leer angelegt", ""]),
   Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return;}", ""]),
-  Object.freeze(["<PlanUngelesenBand weeks={data.weeks}>", ""]),
+  Object.freeze(["<PlanUngelesenBand weeks={data.weeks} view={view} woche={week&&week.tag}>", ""]),   // 25.12 (netz:letzter_stand_1225) : le bandeau sait sur quel écran il est
   Object.freeze(["</PlanUngelesenBand>", ""]),
   Object.freeze(["if(!week&&planWochenFehlen([]))return <Empty>{tt(keineWocheText())}</Empty>;", ""]),
   Object.freeze(["n<Empty>{tt(keineWocheText()", "n<Empty>{tt(\"Keine Woche vorhanden.\""]),
@@ -896,6 +896,10 @@ export const K11_APP = Object.freeze([
 /** Version d'après h99 (23.12.2026), sans clé, retirées EN DERNIER, mot pour mot [aujourd'hui, avant] : d3837fb327b (chaque vue du bureau s'ouvre en haut),
  *  976d306c5db (« Krankmeldung bestätigt »), e230585b6f3 et 73214ff913d (la recherche reste en vue, « Ersatz suchen » : leurs imports, côte à côte depuis la réunion). */
 export const NEXT_APP = Object.freeze([
+  // Z3 (25.12) : une page qui tombe ne prend plus toute l'app ; Stundenlöhne, chercher avec une personne sans nom
+  Object.freeze(["<faul.Grenze ort={view}>{/* 25.12.2026 (Z3) : une page qui tombe ne prend plus toute l'app ; menu et entête restent, la page suivante s'ouvre */} ", ""]),
+  Object.freeze(["</faul.Grenze>\n    </main>", "\n    </main>"]),
+  Object.freeze(["sd.mitarbeiter.filter(m=>!q||String((m&&m.name)||\"\").toLowerCase().includes(q.toLowerCase()))", "sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))"]),
   // Projektierung (cac90e83c63) : la Bedarfsplanung reçoit « wocheFertig » (App.jsx:6018)
   Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),

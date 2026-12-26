@@ -9,7 +9,7 @@ import { FRAGEN } from "../josan/zahlen.js";
 import { formen } from "./vertrag.js";
 import { stadtSprechenAn } from "../stadtSprechen/schalter.js";
 import { lesenMit } from "../stadtSprechen/frage.js";
-import { motorNamenAn, motorFrage, motorAntwort } from "../josan/motorNamen1225.js";
+import { schirmVonSelbst } from "../../../lib/assistent/antwortZuerst1225.js"; import { motorNamenAn, motorFrage, motorAntwort } from "../josan/motorNamen1225.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), berlin = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const auf = async (t, entpacken) => { if (typeof t !== "string") return t || null; try { return JSON.parse(/^\s*\{/.test(t) ? t : await entpacken(t)); } catch { return null; } };
@@ -38,7 +38,7 @@ function reserve(q, b) {
 export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = Date.now } = {}) {
   const mo = motorNamenAn() ? motorFrage(text) : null; if (mo) { const z = formen(motorAntwort(mo), { quelle: { art: "motor" }, gelesen: (b && b.gelesen) || null }); if (z && mo.art === "auf") z.zeig = { motor: mo.nr }; return z; }   // « Öffne die Fristenvorschau » : la ville y va elle-même
   const echt0 = berlin(jetzt()), q = lesenMit(frageLesen, stadtSprechenAn, () => (b && b.kern && b.kern.heute) || echt0)(text); if (!q || q.art === "liegt" || q.art === "genehmigen" || q.nurOffen || !b || !b.D1) return null;
-  const echt = berlin(jetzt()), f = await (q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
+  const echt = berlin(jetzt()), f = await (q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(q.art === 'wenn' ? { satz: text, ...q } : q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
   const g = L(f.gesten).map((x) => x && x.ziel).find((z) => z && z.haus), haus = g ? g.haus : (q.id && FRAGEN[q.id] && FRAGEN[q.id].haus) || null;
   const quelle = q.art === "zahl" ? { art: "zahl", ...(haus ? { haus } : {}), ...(g && g.raum ? { raum: g.raum } : {}) } : { art: q.art };
   const dazu = reserve(q, b), z = formen(f, { quelle, gelesen: b.gelesen, alt: b.quelle === "letzte", dazu });
@@ -48,5 +48,6 @@ export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = D
   if (z && f.zeig && (typeof f.zeig.fall === "string" || typeof f.zeig.haus === "string")) z.zeig = f.zeig.fall ? { fall: f.zeig.fall } : { haus: f.zeig.haus };
   // « Was wäre, wenn … fehlt? » EST la demande de jouer : la ville pose la panne elle-même dans « Was wäre wenn? » (une simulation, rien n'est écrit). Clé éteinte : le bouton d'hier, rien de plus.
   const aus = q.art === "wenn" && stadtSprechenAn() ? L(z && z.knoepfe).map((k) => k.ziel && k.ziel.ausfall).find(Boolean) : null; if (aus) z.zeig = { ausfall: { wie: aus.wie, name: aus.name } };
+  if (z && z.zeig && !/(?:^|\s)zeig/iu.test(text) && !schirmVonSelbst(text)) delete z.zeig;   // Chef 25.12 : auf eine Frage geht die Stadt nirgends von selbst hin ; der Knopf steht unter der Antwort
   return z;
 }

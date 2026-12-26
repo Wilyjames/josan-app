@@ -8,7 +8,6 @@ import { tt } from "../../../../i18n.js";
 import { readFromKarte } from "../../../../lib/schalterKarte.js";
 import { arbzgArbeitsMinuten } from "../../../../lib/pauseRegel.js";
 import { ABL_TEXT, ablesungVergleich, std, zeitDe } from "../../zeit/ablesung1219/ablesungDiff.js";
-import { segmentText } from "./reel.js";
 import { berlinTeile } from "../../kern/index.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => String(x ?? "").trim(), FACH = "v2:zwilling_stunden_1225", ZEILEN = 5;
@@ -17,7 +16,7 @@ export function ablesungVon(l, am) {
   if (!l || !l.gelesen || !l.a || !Number.isInteger(am)) return null; const ja = l.a.bestaetigt || null;
   return { am, von: txt(l.von), planVersion: txt(((l.a.basis || {}).versionen || {}).weeks || ((l.a.basis || {}).versionen || {}).Wochenplan), schichten: L(l.a.eingabe.bedarfe).filter((b) => b.segment && (!l.woche || l.woche.has(b.engagementId))).map((b) => {
     const z = ja && ja[b.engagementId], leute = z ? z.soll : L(l.a.eingabe.zuteilungen).filter((x) => x.engagementId === b.engagementId && !x.zweitfunktion).length, h = arbzgArbeitsMinuten(b.segment.bis - b.segment.von) / 60, r = (n) => Math.round(n * h * 10) / 10;
-    return { id: b.engagementId, baustelle: txt(b.baustelle), tag: berlinTeile(b.segment.von).tag, zeit: segmentText(b.segment).replace(/^\S+\s+\S+\s+/u, ""), geplant: r(leute), bestaetigt: z ? r(z.ja) : ja ? 0 : null };
+    return { id: b.engagementId, baustelle: txt(b.baustelle), tag: berlinTeile(b.segment.von).tag, zeit: `${berlinTeile(b.segment.von).uhr}–${berlinTeile(b.segment.bis).uhr} Uhr`, geplant: r(leute), bestaetigt: z ? r(z.ja) : ja ? 0 : null };
   }) };
 }
 const lesen = (k) => { try { const x = JSON.parse(window.localStorage.getItem(k) || "null"); return x && Array.isArray(x.schichten) ? x : null; } catch { return null; } };
@@ -44,7 +43,7 @@ export function StundenSeit({ lauf, jetzt, profil = "", karte = null }) {
           </div>
         </>
       )}
-      {vorher ? <p className="v2e-leise" role="status">{tt("Verglichen wird jetzt mit dem Stand von eben.")} <button type="button" className="v2e-knopf" data-geste="stunden-zurueck" onClick={() => setzen(vorher, null)}>{tt("Rückgängig")}</button></p> : null}
+      {vorher ? <p className="v2e-leise" role="status" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}><span>{tt("Verglichen wird jetzt mit dem Stand von eben.")}</span><button type="button" className="v2e-knopf" data-geste="stunden-zurueck" onClick={() => setzen(vorher, null)}>{tt("Rückgängig")}</button></p> : null}
     </div>
   );
 }

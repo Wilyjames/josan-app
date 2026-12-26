@@ -3095,7 +3095,7 @@
   },
   "DL.lohn.azkKorrektur": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": true,
    "lohnPas": [
@@ -3149,7 +3149,7 @@
   },
   "DL.lohn.bueroMonatSchliessen": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": true,
    "lohnPas": [
@@ -3182,7 +3182,7 @@
   },
   "DL.lohn.bueroStundenErfassen": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": true,
    "lohnPas": [
@@ -3267,7 +3267,7 @@
   },
   "DL.lohn.fuhrparkAbzugEntscheiden": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": true,
    "lohnPas": [
@@ -3288,7 +3288,7 @@
   },
   "DL.lohn.klaerungFall": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 8,
    "paie": true,
    "lohnPas": [
@@ -3304,7 +3304,7 @@
   },
   "DL.lohn.klaerungRueckweg": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": true,
    "lohnPas": [
@@ -3359,7 +3359,7 @@
   },
   "DL.lohn.kraftstoffAbzugEntscheiden": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 6,
    "paie": true,
    "lohnPas": [
@@ -3426,7 +3426,7 @@
   },
   "DL.lohn.monatAbschluss": {
    "domaene": "lohn",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 6,
    "paie": true,
    "lohnPas": [
@@ -3491,7 +3491,7 @@
   },
   "DL.lohn.sammelFreigabe": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": true,
    "lohnPas": [
@@ -3520,7 +3520,7 @@
   },
   "DL.lohn.sonderfallSetzen": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": true,
    "lohnPas": [
@@ -3566,7 +3566,7 @@
   },
   "DL.lohn.vorschussAbziehen": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 5,
    "paie": true,
    "lohnPas": [
@@ -3579,7 +3579,7 @@
   },
   "DL.lohn.vorschussEntscheiden": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": true,
    "lohnPas": [

@@ -8,7 +8,7 @@
 import { rechnen } from "../simkern/index.js";
 import { optionLesen, optionTitel } from "../simkern/optionen.js";
 import { weltGemerkt, montagDes, scheinVon, mitWochen } from "../simkern/lesen.js";
-import { berlinMinuten, plusTage, tagVon, ueberlappt, stundenText } from "../../../../v2/kern/zeit.js";
+import { berlinMinuten, plusTage, tagVon, stundenText } from "../../../../v2/kern/zeit.js";
 import { funktionName } from "../simkern/ereignisse.js";
 import { heuteRot } from "./heute.js";
 import { besteKombination } from "./kombination.js";
@@ -28,13 +28,14 @@ export function wocheHolen(eingang, merk = null) {
 }
 
 /** Les personnes inscrites sur une Schicht à venir pendant leur propre absence lue : des Ausfälle déjà là.
+ *  La règle de la maison : le jour où la Schicht COMMENCE décide ; une nuit finie le premier matin du congé reste à la personne (25.12.2026, beweis-zufall.mjs).
  *  `bis` : la fin de la semaine. Le monde porte aussi le lundi d'après ; une absence ce jour-là ferait compter la semaine suivante en entier. */
 export function schonAusgefallen(welt, jetzt, bis = Infinity) {
   const r = new Map(liste(welt.personal && welt.personal.ressourcen).map((x) => [x.id, x])), aus = new Map();
   for (const z of liste(welt.personal && welt.personal.zuteilungen)) {
     if (!z.segment || z.segment.bis <= jetzt || z.segment.von >= bis) continue;
     const p = r.get(z.ressourceId);
-    if (p && liste(p.eigenschaften && p.eigenschaften.sperren).some((s) => ueberlappt(s, z.segment))) aus.set(`${z.ressourceId}|${tagVon(z.segment.von)}`, { art: "ausfall", personId: z.ressourceId, von: tagVon(z.segment.von), bis: tagVon(z.segment.von), schichtId: z.engagementId });
+    if (p && liste(p.eigenschaften && p.eigenschaften.sperren).some((s) => s.von <= z.segment.von && z.segment.von < s.bis)) aus.set(`${z.ressourceId}|${tagVon(z.segment.von)}`, { art: "ausfall", personId: z.ressourceId, von: tagVon(z.segment.von), bis: tagVon(z.segment.von), schichtId: z.engagementId, gelesen: true });
   }
   return [...aus.values()].map((e, i) => ({ ...e, id: `da${i + 1}` }));
 }
@@ -43,7 +44,20 @@ export function schonAusgefallen(welt, jetzt, bis = Infinity) {
 export function vorschlagen(eingang, { merk = null } = {}) {
   const w = wocheHolen(eingang, merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
-  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle", merk });
+  return mitUeberblick(rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle", merk }));
+}
+/**
+ * M.4 bis (25.12.2026) : dasselbe für eine KOMMENDE Woche. Gerechnet wird, als wäre es ihr Montag, 0 Uhr ; der Sonntag davor und der Montag danach zählen für die Ruhezeit,
+ * ihre offenen Schichten sucht dieser Lauf nicht (`nurBild`) : « Plan senden » sendet nur diese Woche. `montag` : JJJJ-MM-TT ; nicht nach heute → die laufende Woche, wie immer.
+ */
+export function vorschlagenFuer(eingang, montag, { merk = null } = {}) {
+  const E = eingang || {};
+  if (!montag || !E.heute || montag <= E.heute) return vorschlagen(eingang, { merk });
+  const F = { ...E, heute: montag, jetzt: berlinMinuten(montag, "00:00") }, w = wocheHolen(F, merk);
+  if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
+  return mitUeberblick(rechnen(F, schonAusgefallen(w.welt, w.jetzt, w.bis).filter((e) => e.von >= montag), { umfang: "alle", nurBild: true, merk }));
+}
+function mitUeberblick(r) {
   if (!r.gelesen) return r;
   const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison

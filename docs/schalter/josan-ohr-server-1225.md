@@ -4,21 +4,26 @@
 
 **Pourquoi** : le Chef, 25.12. : « il entend pas bien les questions ». « Wer arbeitet morgen? » est arrivé « Am morgen arbeite ». Le petit modèle de l'appareil ne suffit pas pour un accent.
 
-**À confirmer par le Chef avant d'allumer** : la voix sort alors de la maison (Cloudflare), avec les noms prononcés, et des noms de Baustellen et de personnes en aide. L'ordre du 24.12. et la décision 56 disent « rien ne sort ».
+**Confirmé par le Chef, 25.12. 18:41** : « La voix peut sortir de la maison je n ai rien interdit ». Seule la voix sort (avec ce qui y est prononcé) ; la liste des noms de l'écran n'est pas transmise. Allumée test et production le 25.12.
 
 | Avant | AN |
 |---|---|
-| l'appareil écoute seul | la voix (30 s au plus) va à notre serveur, puis à Cloudflare (`whisper-large-v3-turbo`) ; langue reconnue seule |
-| — | le texte reste 1,2 s dans le champ ; qui le touche l'arrête et le corrige |
-| — | sans réseau, après 3 s ou en cas d'erreur : l'appareil écoute comme avant |
-| première fois : 49 Mo à charger | rien à charger tant que le serveur répond |
-| la permission parle de l'appareil | elle dit où va la voix ; choix « Nur auf diesem Gerät » ; ceux qui avaient déjà permis sont redemandés |
+| l'appareil écoute seul | l'appareil réécoute d'abord avec les phrases et les noms de la maison ; sûr de lui, il répond tout de suite et la voix ne sort pas |
+| — | sinon la voix (30 s au plus) va à notre serveur, puis à Cloudflare (`whisper-large-v3-turbo`), avec la langue « allemand » |
+| — | les noms de personnes et de Baustellen sont corrigés **après**, sur l'appareil ; aucun nom n'est envoyé |
+| — | l'appareil et le serveur ne sont pas d'accord : « Meinst du …? » avec deux boutons, ou « Ich habe dich nicht gut verstanden. Bitte sag es noch einmal. » Jamais une phrase absurde comme question |
+| — | sans réseau, après 3 s ou en cas d'erreur : ce que l'appareil a compris, déjà prêt. Son modèle pas encore là : 6 s |
+| la permission : un long texte | deux phrases, un appui ; elle n'est plus redemandée, même quand la mémoire du navigateur est pleine |
 
-Rien n'est gardé. Le journal du serveur ne porte que secondes, neurones et statut. Environ 47 neurones par minute de voix ; 60 enregistrements par personne en 10 minutes. Arrêt côté serveur sans déployer : secret `OHR_AUS` = `an`.
+**Réseau faible.** Le son part sans les silences et en 4 bits par valeur (ADPCM), environ cinq fois plus léger. Mesuré au banc avec un réseau freiné et 0,9 s de calcul supposé, question de 2,4 s : 750 kbit/s 2,7 → 1,3 s ; 250 kbit/s 6,4 → 2,0 s ; 100 kbit/s 14,8 → 3,7 s. Une fonction pas encore reposée répond 400 : l'app renvoie alors l'ancien format.
 
-Pas prouvé : l'appel réel à Cloudflare, une vraie voix, un vrai téléphone.
+**Quota.** 46,6 neurones par minute de son, soit environ 2,5 par question. 10 000 par jour, partagés avec assistent-ki (environ 6 par appel) et le TEST. 38 personnes et 40 questions envoyées chacune : environ 3 800 ; il reste alors environ 6 200, moins au plus 1 200 pour le TEST, soit environ 800 appels d'assistent-ki. Quota vide : Cloudflare refuse (429), l'appareil écoute seul, l'app réessaie dix minutes plus tard. 60 enregistrements par personne en 10 minutes.
 
-Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/modules/assistent/ohrServer.js`, `src/modules/assistent/stimmeGeraet.js`, `src/modules/assistent/components/AssistentFrage.jsx`.
+Rien n'est gardé. Le journal du serveur ne porte que secondes, neurones et statut. Arrêt côté serveur sans déployer : secret `OHR_AUS` = `an`.
+
+Pas prouvé : l'appel réel à Cloudflare, une vraie voix dans l'app, un vrai téléphone, le quota réel du compte.
+
+Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/lib/stimme/fernSatz1225.js`, `src/modules/assistent/ohrServer.js`, `src/modules/assistent/stimmeGeraet.js`, `src/modules/assistent/components/AssistentFrage.jsx`.
 
 **Rückweg** : `update public.app_config set value = value - 'josan:ohr_server_1225' where key = 'read_from';`
 
@@ -27,4 +32,4 @@ Fichiers : `supabase/functions/wily-hoeren/index.ts`, `src/modules/assistent/ohr
 ## Valeurs par défaut
 Aucune valeur à régler.
 
-**Empfehlung: erst nach dem Wort des Chefs**
+**Empfehlung: an (Wort des Chefs, 25.12. 18:41)**

@@ -60,6 +60,7 @@ async function ablehnenLesen(o) {
   // Refuser, c'est dire à qui l'a donnée qu'on ne la fait pas : seulement une tâche reçue d'un autre service, encore en cours.
   const meine = todos.filter((t) => t && !istEndzustand(t) && t.besitzerRolle === ich && t.zugewiesenVon && t.zugewiesenVon !== ich && !["blockiert", "erledigt"].includes(t.status));
   const l = wort ? meine.filter((t) => klein(t.titel).includes(wort)) : []; const genau = l.filter((t) => klein(t.titel) === wort); const eins = genau.length === 1 ? genau : l;
+  if (!wort || wort === "eine") { const { aufgabeWahl } = await import("./voll1224/aufgabeWahl1225.js"), wahl = aufgabeWahl(meine.map((t) => t.titel), "ablehnen"); if (wahl) return { halt: bsp, zeilen: [], weiter: wahl }; }
   if (!wort) return { halt: bsp, zeilen: meine.length ? [["Deine offenen Aufgaben", kurz(meine.map((t) => txt(t.titel)))]] : [] };
   if (eins.length !== 1) return { halt: eins.length ? `Mehrere Aufgaben passen: ${kurz(eins.map((t) => txt(t.titel)))}. Bitte den ganzen Titel nennen.` : "Diese Aufgabe hat dir niemand gegeben, oder sie ist schon abgeschlossen." };
   const t = eins[0]; const von = DROLE_LABEL[t.zugewiesenVon] || t.zugewiesenVon; const zeilen = [["Aufgabe", txt(t.titel)], ["Gegeben von", von], ["Bis", t.deadline ? anzeigeTag(berlinTag(new Date(t.deadline))) : "ohne Frist"]];
@@ -82,7 +83,7 @@ async function terminLesen(o) {
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
   const fahrer = txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);
   return { zeilen: [...zeilen, ...(fahrer ? [["Fährt gerade", fahrer]] : [])], offen: ["Das Fahrzeug bleibt an diesem Tag einplanbar: der Termin sperrt es nicht."],
-    schritt: { porte: MEHR_TUER.TERMIN, args: { ereignis: e, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `Den Termin in die Akte von ${f.kennzeichen} eintragen` } };
+    schritt: { porte: MEHR_TUER.TERMIN, args: { ereignis: e, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `Den Termin in die Akte von ${txt(f.kennzeichen) || txt(f.name) || "Fahrzeug ohne Kennzeichen"} eintragen` } };
 }
 
 // ---- 4. le procès-verbal de remise qui manque --------------------------------------
@@ -91,7 +92,7 @@ async function protokollLesen(o) {
   const { fahrerPerProtokoll } = await import("../fuhrpark/logic.js"); const p = person(o); if (p.halt) return p; const nurF = fahrzeugIm(o, d.fahrzeuge);
   const l = d.fahrzeuge.filter((f) => f && !f.deletedAt && txt(f.mitarbeiterId) && txt((fahrerPerProtokoll(d.protokolle, f.id) || {}).maId) !== txt(f.mitarbeiterId) && (!nurF || f.id === nurF.id) && (!p.person || txt(f.mitarbeiterId) === p.person.maId));
   if (!l.length) return { halt: "Hier fehlt kein Übergabe-Protokoll." };
-  return nachrichten(l.map((f) => ({ maId: txt(f.mitarbeiterId), name: txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name) || "ohne Namen", text: `Bitte mach das Übergabe-Protokoll für das Fahrzeug ${f.kennzeichen}.` })), { ...o, erinnern: true, zeilen: [["Fahrzeuge ohne Protokoll", String(l.length)]], mitText: false });
+  return nachrichten(l.map((f) => ({ maId: txt(f.mitarbeiterId), name: txt((maVon(o.welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name) || "ohne Namen", text: `Bitte mach das Übergabe-Protokoll für das Fahrzeug ${txt(f.kennzeichen) || txt(f.name) || "ohne Kennzeichen"}.` })), { ...o, erinnern: true, zeilen: [["Fahrzeuge ohne Protokoll", String(l.length)]], mitText: false });
 }
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------
@@ -127,9 +128,9 @@ export const GESTEN_MEHR = Object.freeze([
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?|\p{L}*ausweis(?:e|es)?|\p{L}*bescheinigung(?:en)?|\p{L}*zeugnis(?:se|ses)?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && (typIm(s, v.dokumentTypen) || typenMitEnde(s, v.dokumentTypen).length))); }, lesen: mitQuelle("r_verwaltung", dokumentLesen) },   // Z0 24.12 : « Cleos Ausweis » ; ordre du Chef 16:19 : la source pas encore chargée se lit ici
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, passt: (s) => !/€|\beuro\b|kosten/iu.test(s), lesen: terminLesen },
-  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, passt: (s) => !/ma(?:ß|ss)nahme/iu.test(s.split(":")[0]), lesen: abweichungLesen },
+  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:(?:erfass|meld|trag|leg)\S*\b.*\babweichung|nimm\s.*\babweichung.*\sauf(?!\p{L}))/iu, passt: (s) => !/ma(?:ß|ss)nahme/iu.test(s.split(":")[0]), lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\b(?:tank)?anfrage/iu, passt: (s, welt, k) => /tankanfrage/iu.test(s) || (!!k && k.drole === "kraftstoff" && /\bentscheidung\b/iu.test(s)), lesen: mitQuelle("r_kraftstoff", tankLesen) },
-  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
+  { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?(?:bearbeite|schließ)(?!\p{L}).*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
 export const LESEN_MEHR = Object.freeze({
   fuhrpark: async () => { const { fuhrparkRepository } = await import("../fuhrpark/repository.js"); return fuhrparkRepository.uebersicht(); },

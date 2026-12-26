@@ -35,8 +35,7 @@ function bedingungProbe({ ziel, geste, wert }, quellen) {
   return { ok: true, geschrieben: false, glieder: [], satz: vor === nach ? "Probe · nichts wird gespeichert: das Ziel bleibt gleich." : `Probe · nichts wird gespeichert: erlaubt sind ${t(nach)} statt ${t(vor)}` };
 }
 
-const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Bahnhof 1 kommt aus dem Vertrag: hier wird es nicht eingestellt.",
-  "glied:6": "Bahnhof 6 liest nur den Status der Freigabe. Lohn bleibt außen: hier wird nichts eingestellt." });
+const GESPERRT = Object.freeze({ "glied:1": "Das Ziel von Bahnhof 1 kommt aus dem Vertrag: hier wird es nicht eingestellt." });   // Bahnhof 6 : réglable depuis l'ordre du Chef du 25.12. (la paie se paramètre aussi) ; le serveur l'acceptait déjà
 
 export const darf = (profil, rechte) => darfRegeln(profil, rechte, RECHT);
 

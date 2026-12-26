@@ -8,7 +8,7 @@ import { rueckfrage, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, p
 import { zeitDer, leuteDer, wortlaut, jeName, tage, tagAus } from "./abfrage1224.js";
 import { register, ungelesen } from "./qualitaet.js";
 import { istAenderung, verlaufZeile } from "./planung.js";
-import { DOKUMENTE } from "./dokumente.js";
+import { DOKUMENTE } from "./dokumente.js"; import { meldungen } from "./einsatz.js";
 import { fzName } from "./fuhrpark.js";
 import { flachWorte } from "../../../themaWahl1224.js";
 
@@ -103,7 +103,7 @@ const LAGE_LESER = {};
 /** Vom Verzeichnis der Leser gesetzt : dieser Leser fragt sie, er zählt nichts selbst. */
 export const lageLeser = (L) => { for (const [id] of LAGE) LAGE_LESER[id] = L[id]; };
 function verspaetet(x) {
-  const C = x.q.checkin, z = zeitDer(x, "woche"); if (!Array.isArray(C)) return nichtGelesen("Verspätungen", "Wann jemand vor Ort war, konnte ich nicht lesen."); const tag = (e) => { const m = /T(\d\d):(\d\d)/.exec(new Date(e).toLocaleString("sv-SE", { timeZone: "Europe/Berlin" }).replace(" ", "T")); return m ? +m[1] * 60 + +m[2] : null; }, E = schichtenIn(x, { von: z.von, bis: z.bis > x.heute ? x.heute : z.bis }), spat = E.map((e) => { const c = C.find((k) => k.vorOrt && k.ref.includes(txt(e.maId)) && k.ref.includes(e.iso)), p = /^(\d\d?):(\d\d)/.exec(txt(e.von)); return c && p ? { e, min: tag(c.vorOrt) - (+p[1] * 60 + +p[2]) } : null; }).filter((k) => k && k.min > 5);
+  const C = x.q.checkin, z = zeitDer(x, "woche"), M = meldungen(C); if (!Array.isArray(C)) return nichtGelesen("Verspätungen", "Wann jemand vor Ort war, konnte ich nicht lesen."); const tag = (e) => { const m = /T(\d\d):(\d\d)/.exec(new Date(e).toLocaleString("sv-SE", { timeZone: "Europe/Berlin" }).replace(" ", "T")); return m ? +m[1] * 60 + +m[2] : null; }, E = schichtenIn(x, { von: z.von, bis: z.bis > x.heute ? x.heute : z.bis }), spat = E.map((e) => { const c = M(e), p = /^(\d\d?):(\d\d)/.exec(txt(e.von)); return c && c.vorOrt && tagVon(c.vorOrt) === e.iso && p ? { e, min: tag(c.vorOrt) - (+p[1] * 60 + +p[2]) } : null; }).filter((k) => k && k.min > 5);
   return satz(spat.length ? `${z.wort}: ${zahlWort(einmal(spat.map((k) => k.e.name)).length, "Person war", "Personen waren")} zu spät vor Ort.` : `${z.wort}: Keine Verspätung ist zu sehen.`, spat.map((k) => ({ text: `${txt(k.e.name)}, ${tagWort(k.e.iso)}: ${k.min} Minuten`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: `Gezählt sind nur Personen, die in der App „Vor Ort“ gedrückt haben${C.length ? "" : ". In dieser Zeit hat das niemand getan"}.` });
 }
 function gelesen(x) { const wer = einmal(liste(x.q.maNachrichten).map((m) => m.wer)); return satz("Wer eine Nachricht vom Büro gelesen hat, zeigt die App beim Öffnen der Nachricht, nicht als Liste.", wer.length ? [{ text: `Vom Büro noch nicht gelesen sind Nachrichten von: ${wer.join(", ")}`, ziel: { view: "msgs" } }] : [], { ziel: { view: "msgs" }, grenze: "Ob ein Plan bestätigt ist, weiß ich. Frag mich: „Wer hat seine Schicht noch nicht bestätigt?“" }); }

@@ -18,11 +18,13 @@ src/modules/abwesenheit/components/GespraechTerminMaZeile.jsx
 src/modules/abwesenheit/components/MaAntragAktionen.jsx
 src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx
 src/modules/abwesenheit/components/MaAuNachreichen.jsx
+src/modules/abwesenheit/components/MaDatumVorschlag.jsx
 src/modules/abwesenheit/components/MaUrlaubAenderung.jsx
 src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx
 src/modules/abwesenheit/components/UrlaubAenderungen.jsx
 src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx
 src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx
+src/modules/abwesenheit/datumVorschlag.js
 src/modules/abwesenheit/deckung.js
 src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
@@ -58,13 +60,16 @@ src/modules/abwesenheit/zeitraumZusatz.js
 src/modules/abwesenheit/zurueckziehenMaId.js
 src/modules/bestaetigung/absenz.js
 src/modules/bestaetigung/abwesendNachMaId1224.js
+src/modules/bestaetigung/alleErinnern1225.js
 src/modules/bestaetigung/befehle.js
 src/modules/bestaetigung/boardStil.js
 src/modules/bestaetigung/components/AblehnungKorrigieren.jsx
 src/modules/bestaetigung/components/BestaetigungsStand.jsx
+src/modules/bestaetigung/components/ErinnertStand.jsx
 src/modules/bestaetigung/components/ErinnerungVermerk.jsx
 src/modules/bestaetigung/components/GanzeWocheLeiste.jsx
 src/modules/bestaetigung/components/KannNichtMarke1223.jsx
+src/modules/bestaetigung/components/PlanGeoeffnetZeile.jsx
 src/modules/bestaetigung/components/RueckzugHinweis.jsx
 src/modules/bestaetigung/components/SchichtBestaetigung.jsx
 src/modules/bestaetigung/components/UnbestaetigtBoard.jsx
@@ -88,6 +93,7 @@ src/modules/bestaetigung/logic.js
 src/modules/bestaetigung/maeClient.js
 src/modules/bestaetigung/monatSperre.js
 src/modules/bestaetigung/namenUmhaengen.js
+src/modules/bestaetigung/planGeoeffnetWort1224.js
 src/modules/bestaetigung/planTor.js
 src/modules/bestaetigung/planTorSchalter.js
 src/modules/bestaetigung/planungsfaelleAlle.js
@@ -95,6 +101,7 @@ src/modules/bestaetigung/positionen.js
 src/modules/bestaetigung/repository.js
 src/modules/bestaetigung/rueck.js
 src/modules/bestaetigung/rueckMaId.js
+src/modules/bestaetigung/rueckweg1224.js
 src/modules/bestaetigung/rueckzug.js
 src/modules/bestaetigung/sendeSchluessel.js
 src/modules/bestaetigung/sperreAlleSchichtenSchalter.js
@@ -105,6 +112,7 @@ src/modules/bestaetigung/wochenplanBestaetigen.js
 src/modules/bestaetigung/zellnameFiche.js
 src/modules/bestaetigung/zurueckGlocke.js
 src/modules/bestaetigung/zuruecknehmenRefus.js
+src/modules/bestaetigung/zwillingBest1225.js
 src/modules/dispoteam/audio/AudioAufnahme.jsx
 src/modules/dispoteam/audio/AudioBlase.jsx
 src/modules/dispoteam/audio/AudioIcon.jsx
@@ -164,6 +172,7 @@ src/modules/dispoteam/komm/kommMenue.js
 src/modules/dispoteam/komm/kommNachStunden.js
 src/modules/dispoteam/komm/kommRubriken.js
 src/modules/dispoteam/komm/kommTeile.jsx
+src/modules/dispoteam/komm/kommWarten1225.js
 src/modules/dispoteam/komm/langDruck.js
 src/modules/dispoteam/komm/maFaeden.js
 src/modules/dispoteam/komm/markiert.js
@@ -214,6 +223,7 @@ src/modules/einsatzsteuerung/absenzZeilen.js
 src/modules/einsatzsteuerung/adressVorschlag.js
 src/modules/einsatzsteuerung/assistentOben1220.jsx
 src/modules/einsatzsteuerung/auditFix1208.js
+src/modules/einsatzsteuerung/ausfallOrtSchreiben.js
 src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
 src/modules/einsatzsteuerung/baustelleKarte1223.js
@@ -227,6 +237,7 @@ src/modules/einsatzsteuerung/besterPlan/sicht.js
 src/modules/einsatzsteuerung/bogenEscape1223.js
 src/modules/einsatzsteuerung/components/AdressenErfassen.jsx
 src/modules/einsatzsteuerung/components/AssistentPanel.jsx
+src/modules/einsatzsteuerung/components/AusfallVorOrt.jsx
 src/modules/einsatzsteuerung/components/BaremEditor.jsx
 src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx
 src/modules/einsatzsteuerung/components/BaustelleKarte.jsx
@@ -296,10 +307,12 @@ src/modules/einsatzsteuerung/wmGriffSchalter.js
 src/modules/einsatzsteuerung/wocheKonflikt1215.jsx
 src/modules/einsatzsteuerung/wochePruefen.js
 src/modules/einsatzsteuerung/zuTunVorbei1223.js
+src/modules/einsatzsteuerung/zuTunZwilling1225.js
 src/modules/einsatzsteuerung/zusatz.js
 src/modules/einsatzsteuerung/zwillingAbschluss1223.js
 src/modules/einsatzsteuerung/zwillingBlase.js
 src/modules/einsatzsteuerung/zwillingWocheSchalter.js
+src/modules/koordination/abteilungTeile1225.js
 src/modules/koordination/components/BerichtChips.jsx
 src/modules/koordination/components/BerichtEingang.jsx
 src/modules/koordination/components/BerichtLeser.jsx
@@ -329,6 +342,7 @@ src/modules/koordination/gfSteuerungUnten.js
 src/modules/koordination/glockeVerdikt.js
 src/modules/koordination/hooks.js
 src/modules/koordination/index.js
+src/modules/koordination/kachelFuhrparkGanz1225.js
 src/modules/koordination/kachelKennzahlen.js
 src/modules/koordination/kennzahlWorte.js
 src/modules/koordination/kostenAbteilung.js
@@ -336,6 +350,7 @@ src/modules/koordination/kostenAbteilungVoll1224.js
 src/modules/koordination/logic.js
 src/modules/koordination/quelleLabel.js
 src/modules/koordination/repository.js
+src/modules/koordination/rueckweg1224.js
 src/modules/koordination/schirmRegeln.js
 src/modules/koordination/sichten.js
 src/modules/koordination/stammZiel.js
@@ -370,6 +385,7 @@ src/modules/ma-design/letzterPlan.js
 src/modules/ma-design/ma-stil.js
 src/modules/ma-design/maAppMarke.js
 src/modules/ma-design/mappeSchicht.js
+src/modules/ma-design/naechsteDa1224.js
 src/modules/ma-design/neuInTeamAnzeige.js
 src/modules/ma-design/neuInTeamDaten.js
 src/modules/ma-design/neuInTeamVorschau.js
@@ -393,6 +409,7 @@ src/modules/ma-einreichen/krankDatumDe.js
 src/modules/ma-einreichen/krankEmpfaenger.js
 src/modules/ma-einreichen/ma-c2-verdrahtung.js
 src/modules/ma-einreichen/mq.js
+src/modules/ma-profil/MeineAngaben.jsx
 src/modules/ma-profil/PanneSofort.jsx
 src/modules/ma-profil/ProfilMaquette.jsx
 src/modules/ma-profil/ProfilOhneAkte.jsx
@@ -503,6 +520,7 @@ src/modules/maHeute/components/HeuteFreiQuellen.jsx
 src/modules/maHeute/components/HeuteHeld.jsx
 src/modules/maHeute/components/HeuteKarten.jsx
 src/modules/maHeute/components/KopfZeile.jsx
+src/modules/maHeute/components/LoesKnopf.jsx
 src/modules/maHeute/components/MeinZwillingPlatz.jsx
 src/modules/maHeute/components/NeuInTeamQuellen.jsx
 src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx
@@ -510,6 +528,8 @@ src/modules/maHeute/components/TabBadges.jsx
 src/modules/maHeute/components/TeamRestZaehler.jsx
 src/modules/maHeute/fgAbgefahren.js
 src/modules/maHeute/homonymSchalter.js
+src/modules/maHeute/knoepfe1224.js
+src/modules/maHeute/knopfTun1224.js
 src/modules/maHeute/kopfNichtStoeren.js
 src/modules/maHeute/logic.js
 src/modules/maHeute/maKette.js

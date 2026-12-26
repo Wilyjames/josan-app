@@ -80,14 +80,14 @@ async function automatikLesen(o) {
 }
 /** Wie viel der Zwilling allein darf, stellt ein Mensch auf dem Schirm ein : Wily zeigt den Wert und führt hin. */
 async function stufeLesen(o) { if (AUTOMATIK.test(o.satz) || WIEDER.test(o.satz)) return automatikLesen(o); const L = await lage(o), b = Object.keys(BEREICH).find((k) => BEREICH[k].test(o.satz)), r = L.R.reglerNach(L.katalog, b ? `selbst.bereich.${b}` : "selbst.global"); if (!r || r.heute.nichtGelesen) return { antwort: antwortBauen("Diese Einstellung ist gerade nicht gelesen", { gesten: NAV(o) }) };
-  return { antwort: antwortBauen(`Jetzt gilt: ${r.heute.text}`, { mehr: [r.satz, "Wie viel der Zwilling allein macht, ändere ich nicht. Das stellst du selbst in den Einstellungen um", r.darf.ja ? "" : r.darf.warum], gesten: NAV(o) }) }; }
-const BEREICH = { planung: /\bplan/iu, terrain: /\bbaustelle/iu, leistung: /\bleistungsnachweis|\bln\b/iu, projekte: /\bprojekt/iu, geld: /\bgeld|\brechnung/iu, kommunikation: /\bnachricht|\bkommunikation/iu };
+  return { antwort: antwortBauen(`Jetzt gilt: ${r.heute.text}`, { mehr: [r.satz, "Umstellen kannst du es in den Einstellungen", r.darf.ja ? "" : r.darf.warum], gesten: NAV(o) }) }; }
+const BEREICH = { planung: /\bplan/iu, ressourcen: /\b(?:fuhrpark|fahrzeug|unterk[uü]nft|material|fahrgemeinschaft|ressource)/iu, terrain: /\bbaustelle/iu, leistung: /\bleistungsnachweis|\bln\b/iu, projekte: /\bprojekt/iu, geld: /\bgeld|\brechnung/iu, kommunikation: /\bnachricht|\bkommunikation/iu };
 /** « Was passiert, wenn ich die Frist für Tankbelege auf 24 Stunden stelle? » → l'ordre qui le fait, avec les mots de la personne. */
 const chip = (r, s, text) => { const m = /\b((?:frist|erinnerung|vorwarnung|warnung|zeit|gesamtziel|ziel)\p{L}*(?:\s+(?:für|bei|der|des|an|vor)\s+[\p{L}\s-]+?)?)\s+(?:auf|um|\d)/iu.exec(s); return { text: `Auf ${text} stellen`, frage: `Stell die ${m ? m[1] : `Frist für ${kurzname(r)}`} auf ${text}`.replace(/die ((?:gesamt)?ziel)/iu, "das $1") }; };
 export const REGLER1225_GESTEN = Object.freeze([
   { id: "regler_frage", titel: "Einstellung zeigen", auftrag: "aufgabe-zuweisen", ansichten: null, re: FRAGE, passt: reglerFrage, lesen: frageLesen },
   { id: "regler_setzen", titel: "Einstellung ändern", auftrag: "aufgabe-zuweisen", ansichten: null, re: TUN, passt: (s, welt) => reglerOrdre(s) && !maVon(welt).some((m) => m && enthaelt(s, m.name)), lesen: setzenLesen },
-  { id: "regler_stufe", titel: "Einstellung zeigen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /\S/u, passt: (s) => automatikSatz(s) || TUN.test(s) && /\b(?:zwilling|autopilot|wily|selbst(?:st)?ändigkeit)\p{L}*\b.*\b(?:stufe|niveau|level)\s*\d|\b(?:stufe|niveau|level)\s*\d\b.*\b(?:zwilling|autopilot)/iu.test(s) && !/[„“"»«]/u.test(s), lesen: stufeLesen },
+  { id: "regler_stufe", titel: "Einstellung zeigen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /\S/u, passt: (s) => automatikSatz(s) || (TUN.test(s) && /\b(?:zwilling|autopilot|wily|selbst(?:st)?ändigkeit)\p{L}*\b.*\b(?:stufe|niveau|level)\s*\d|\b(?:stufe|niveau|level)\s*\d\b.*\b(?:zwilling|autopilot)/iu.test(s) || (TUN.test(s) && !!themaVon(s) && /\b(?:stufe|niveau|level)\s*\d\b/iu.test(s))) && !/[„“"»«]/u.test(s), lesen: stufeLesen },
 ]);
 
 const frisch = async (profil, tag) => { const R = await K(), quellen = await R.reglerLesen({ profil, heute: tag }); return { R, quellen, katalog: R.reglerKatalog({ quellen, profil }) }; };

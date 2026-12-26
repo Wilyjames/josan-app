@@ -16,7 +16,7 @@ const ORT = {
   entscheidungen_gf: ['chefin', 'Chefbüro'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'],
   // stunden_gefahr : l'exemplaire réduit n'a pas les heures des Schichten, donc « nicht gelesen » ; l'égalité avec la ville est dans gefahr.test.js
   stunden_gefahr: null,
-  schichten_woche: '121 Schichten, 1.148,6 Std.', stunden_woche: '121 Schichten, 1.148,6 Std.', stunden_verloren: '3 · Bestätigt 188,7 153,5 35,2 0 41', stunden_bestaetigt: 'Bestätigt 710,6/ 1.148,6 Std.', stunden_durchgefuehrt: '15,5 von 188,7 Std. erreicht', stunden_nachgewiesen: null, engpass: 'erreicht, 35,2 Std. fehlen',
+  schichten_woche: '121 Schichten, 1.148,6 Std.', stunden_woche: '121 Schichten, 1.148,6 Std.', stunden_verloren: '3 · Bestätigt 188,7 153,5 35,2 0 41', stunden_bestaetigt: '710,6 von 1.148,6 Std.', stunden_durchgefuehrt: '15,5 von 188,7 Std. erreicht', stunden_nachgewiesen: null, engpass: 'erreicht, 35,2 Std. fehlen',
   nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
   projekte: ['projekte', 'Läuft diese Woche'], scheine_pruefen: ['verwaltung', 'Prüfbüro'],
   ohne_schicht: ['mitarbeiter', 'Wartet auf eine Schicht'],

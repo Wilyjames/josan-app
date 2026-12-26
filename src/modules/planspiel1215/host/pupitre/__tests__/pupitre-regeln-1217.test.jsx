@@ -145,7 +145,7 @@ describe("④ l'exécution", () => {
     expect(res.fehler).toEqual({ code: "0A000", art: "ablauf", id: "a2" });
     expect(res.gemacht).toEqual([{ art: "bereich", domaene: "plan", bereich: "planung", vorher: 2, nach: 4 }, { art: "ablauf", id: "a1", titel: "A", vorher: 1, nach: 3 }]);
     expect(schritte).toEqual(["1/4", "2/4"]);
-    expect(PULT_FEHLER["0A000"]).toBe("Lohn bleibt beim Menschen.");
+    expect(PULT_FEHLER["0A000"]).toMatch(/Lohn sind in der App noch nicht verbunden/);
   });
   it("Rückgängig : ordre inverse, valeurs d'avant ; Grund « Rückgängig: … » dans 3–300", async () => {
     const gemacht = [{ art: "bereich", domaene: "plan", bereich: "planung", vorher: 2, nach: 4 }, { art: "ablauf", id: "a1", titel: "A", vorher: 1, nach: 3 }, { art: "ablauf", id: "a9", titel: "Z", vorher: null, nach: 2 }];

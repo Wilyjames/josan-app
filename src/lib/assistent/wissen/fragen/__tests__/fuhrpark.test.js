@@ -9,7 +9,7 @@ const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.a
 
 describe("S1-FRAGEN · Fuhrpark", () => {
   it("fz-f1: frei an einem Tag", () => {
-    const t = text(frag("Welche Fahrzeuge sind Montag frei?")); expect(t).toContain("Montag, 21.12.2026: 1 Fahrzeug ist frei"); expect(t).toContain("Nicht frei: MU-ST 1 (Sprinter), bei Anna Musterfrau"); expect(t).toContain("MU-ST 3 (Vito), Werkstatt");
+    const t = text(frag("Welche Fahrzeuge sind Montag frei?")); expect(t).toContain("Montag, 21.12.2026: MU-ST 2 (Caddy) ist frei"); expect(t).toContain("MU-ST 1 (Sprinter): bei Anna Musterfrau"); expect(t).toContain("MU-ST 3 (Vito): Werkstatt");
     expect(kopf("Ist MU-ST 2 morgen frei?")).toContain("MU-ST 2 (Caddy) ist frei");
   });
   it("fz-f2: fehlende Protokolle", () => { expect(text(frag("Welche Übergabe-Protokolle fehlen?"))).toContain("MU-ST 4 (Combo): bei Beispiel Ben, ohne Protokoll"); });

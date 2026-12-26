@@ -72,6 +72,10 @@ export function wochenLesen(satz, welt, jetzt) {
   const l = [wocheFinden(welt, { kw: isoWeek(new Date(jetzt.getTime() - 7 * 864e5)) }, jetzt), wocheFinden(welt, {}, jetzt)].filter(Boolean);
   return l.length ? l : null;
 }
+/** Ein Wort aus den Daten, wie es in ein Muster darf : « Saarburg) » bricht sonst den ganzen Satz ab (Testumgebung, 25.12.2026). */
+export const alsMuster = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+/** Die Wörter eines Namens ohne Klammern und Zeichen am Rand : « Halle (Nord Saarburg) » → Halle, Nord, Saarburg. */
+export const namensWorte = (n, trenner = /\s+/u) => String(n).split(trenner).map((x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean);
 export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
 const erstesWort = (x) => klein(x).split(/[\s\-/]+/u)[0] || "";
 /** Z0 et S2, 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf », dès 4 lettres), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée, on demande. */
@@ -109,7 +113,7 @@ export function periodeLesen(satz, jetzt = new Date()) {
   const p = PERIODE.exec(satz); if (p) { const von = tagLesen(p[1], jetzt); let bis = tagLesen(p[2], jetzt); if (von && bis && bis < von && !/\d/.test(p[2])) bis = berlinTagPlus(bis, 7); return von && bis && bis >= von ? { von, bis } : null; }
   const heute = berlinTag(jetzt); const kw = kwIm(satz); const naechste = /\bnächste[rn]?\s+woche\b/iu.test(satz);
   if (kw != null || naechste || /\bdiese[rn]?\s+woche\b/iu.test(satz)) {
-    let mo = heute; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
+    let mo = heute; while (mo && new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
     if (naechste) mo = berlinTagPlus(mo, 7); if (kw != null) { let n = 0; while (isoWeek(new Date(`${mo}T12:00:00Z`)) !== kw && n < 53) { mo = berlinTagPlus(mo, 7); n += 1; } if (n >= 53) return null; }
     return { von: mo < heute ? heute : mo, bis: berlinTagPlus(mo, 6) };
   }

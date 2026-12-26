@@ -12,6 +12,8 @@ const BUEHNE = ([art, nie, name = null]) => { const sicht = (e) => e.getClientRe
     const w = wort(e), n = (w.replace(/\d+([.,:]\d+)*/g, "#").slice(0, 44) || e.dataset.anker || e.getAttribute("class") || "?").trim(); if (aus.has(n) || (name != null && n !== name) || NEIN.test(`${w} ${e.title} ${e.getAttribute("aria-label") || ""} ${e.dataset.anker || ""}`) || !sicht(e)) continue;
     if (name != null) { e.click(); return true; } aus.set(n, art === "knopf" && !!e.closest("header.mainbar, nav.nav-faden")); }
   return name != null ? false : [...aus].map(([n, oben]) => ({ name: n, oben })); };
+const SUCHE = (wahl) => { const l = [...(document.querySelector("main") || document.body).querySelectorAll('input[type="search"], input[type="text"], input:not([type])')].filter((e) => e.getClientRects().length && !e.disabled && !e.readOnly), nm = (e) => (e.getAttribute("aria-label") || e.placeholder || "").trim().slice(0, 40), such = l.filter((e) => e.type === "search" || /such|filter/i.test(nm(e)));
+  if (!wahl) return [...new Set(such.map(nm))]; const e = such.find((x) => nm(x) === wahl[0]); if (!e) return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(e, wahl[1]); e.dispatchEvent(new Event("input", { bubbles: true })); return true; };
 const FALTEN = () => { const l = [...(document.querySelector("main") || document.body).querySelectorAll("details:not([open])")].filter((d) => d.getClientRects().length).slice(0, 60); for (const d of l) d.open = true; return l.length; };   // d'abord regarder, puis ouvrir : l'un après l'autre, la page se remet en forme mille fois
 
 /** Un écran ouvert : ses onglets, ses parties, ses boutons. `zurueck()` remet l'écran comme au départ ; faux : il ne revient pas. */
@@ -35,6 +37,8 @@ export async function ortTief(g, name, zurueck, je = JE_ORT) {
       if (!(await druck()) && !((await falten()) && await druck()) && (frisch || zurueckgesetzt >= 6 || !(await zuruecksetzen()) || !(await druck()))) { g.aus.verpasst = (g.aus.verpasst || 0) + 1; continue; } frisch = false; await p.waitForTimeout(60); await fertig(); const z = await offen(), jetzt = await p.evaluate(() => location.pathname.split("/")[1]);
       const schlecht = await messen(`${wo} › « ${k} »${z != null ? " (Fenster)" : jetzt !== ort ? ` → ${jetzt}` : ""}`); if (z != null && z < 3 && !schlecht) merke(`${wo} › « ${k} »`, { art: "leeres Fenster", text: `${z} Zeichen` });
       const geschlossen = z == null || (await zu()); if (jetzt !== ort || !geschlossen || !(await g.da()) && g.aus.drole !== "mitarbeiter") { if (!geschlossen) await neu(); if (!(await wieder())) return false; } }
+    // les champs de recherche : une lettre, puis vide ; un filtre qui lit un nom absent ne tombe qu'à ce moment
+    for (const n of await p.evaluate(SUCHE, null).catch(() => [])) { if (gesehen.has("⌕" + n)) continue; gesehen.add("⌕" + n); g.sage(`${wo} › suche « ${n} »`); if (!(await p.evaluate(SUCHE, [n, "a"]).catch(() => false))) continue; await p.waitForTimeout(250); await fertig(); await messen(`${wo} › gesucht in « ${n} »`); await p.evaluate(SUCHE, [n, ""]).catch(() => {}); await p.waitForTimeout(120); if (!(await g.da()) && g.aus.drole !== "mitarbeiter" && !(await wieder())) return false; }
     return true; };
   const sammeln = async () => (await p.evaluate(BUEHNE, ["reiter", NIE])).map((r) => r.name); await falten(); const reiter = await sammeln();
   if (!(await teil(name, zurueck))) return; for (const r of await sammeln()) if (!reiter.includes(r)) reiter.push(r); if (reiter.length) await neu();

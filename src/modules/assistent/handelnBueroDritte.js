@@ -23,7 +23,7 @@ const eine = (satz, o) => { const { personen, mehrdeutig } = personenImSatz(satz
 const spanne = (v) => (v.von === v.bis ? anzeigeTag(v.von) : `${anzeigeTag(v.von)} bis ${anzeigeTag(v.bis)}`);
 const wissen = (o, q) => (o.welt && o.welt.wissen ? o.welt.wissen[q] : null) || null;
 const profil = (o) => ({ profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null });
-const montag = (iso) => { let mo = iso; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
+const montag = (iso) => { let mo = iso; while (mo && new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1); return mo; };
 const kwVon = (iso) => isoWeek(new Date(`${iso}T12:00:00Z`));
 /** Le lundi de la semaine dite ; sans semaine : celle d'aujourd'hui. Une KW déjà passée est la dernière qui portait ce numéro si `zurueck`. */
 function wocheVon(kopf, jetzt, zurueck = false) {
@@ -139,9 +139,14 @@ async function ausgabeLesen(roh) {
 }
 
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
+const AM_TAG = new RegExp(`(?:^|\\s)(?:am|ab|für)\\s+(?:den\\s+|dem\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu"), LEUTE = /(?:^|\s)(?:\d{1,2}|eine?n?|zwei|drei|vier|fünf|sechs)\s+(?:weitere\s+|mehr\s+)?(?:leute|mann|helfer\p{L}*|person(?:en)?|mitarbeiter\p{L}*|kollegen|sipos?|sakras?|sas?|büps?|be|bediener|posten|sicherungsposten|sicherungsaufsicht\p{L}*|bahnübergangsposten)(?![\p{L}])/iu;
 async function bedarfLesen(o) {
-  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
-  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, das Material und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
+  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf) || AM_TAG.exec(text) || AM_TAG.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "").replace(AM_TAG, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
+  const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, was fehlt (Material oder Leute) und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
+  if (LEUTE.test(was)) {   // MA-3 25.12 : « 2 SIPO » sind Menschen, kein Material ; die Aufgabe ging an die Materialwirtschaft
+    if (o.kontext.drole === "einsatzleiter") return { halt: `Leute planst du im Wochenplan ein. Zum Beispiel: Wer ist am ${anzeigeTag(bis)} noch frei?`, zeilen };
+    return { zeilen: [...zeilen.slice(0, 2), ["Am", anzeigeTag(bis)], ["Geht an", DROLE_LABEL.einsatzleiter || "Einsatzleitung"]], offen: ["Der Bedarf geht als Aufgabe an die Einsatzleitung. Sie plant die Leute ein."], schritt: { porte: "aufgabeAnlegen", args: { an: "einsatzleiter", titel: `Leute gebraucht in ${ort} am ${anzeigeTag(bis)}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an die Einsatzleitung geben" } };
+  }
   return { zeilen: [...zeilen, ["Geht an", DROLE_LABEL.material || "Material"]], offen: ["Der Bedarf geht als Aufgabe an das Material. Im Plan ändert sich nichts."], schritt: { porte: "aufgabeAnlegen", args: { an: "material", titel: `Bedarf für ${ort}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an das Material geben" } };
 }
 

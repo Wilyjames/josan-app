@@ -93,7 +93,7 @@ export function stoerungAnwenden(welt, stoerung) {
 const ruheVon = (w) => { const r = Number(w && w.personal && w.personal.regeln && w.personal.regeln.ruheMinuten); return Number.isFinite(r) && r >= 0 ? r : 660; };
 /** Cette place du plan est-elle quittée par l'option ? (la personne prend ailleurs une place qui la touche, repos compris) */
 export const verlassen = (z, wahl, ruhe) => !!z && istSegment(z.segment) && [...wahl.values()].some((x) => x.engagementId !== z.engagementId
-  && zuNah(x.segment, z.segment, ruhe) && x.besetzung.some((b) => b.neu && b.personId === z.ressourceId));
+  && x.besetzung.some((b) => b.neu && b.personId === z.ressourceId) && zuNah(x.segment, z.segment, ruhe));
 
 /** Une option jouée sur la copie : → un nouveau monde, prêt pour gesamtPruefen. Rien n'est écrit. */
 export function optionAnwenden(welt, stoerung, option, { fuehrerschein = () => "unbekannt" } = {}) {

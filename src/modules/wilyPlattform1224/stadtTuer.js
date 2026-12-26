@@ -17,6 +17,7 @@ export function stadtTuer(ctx, ziel = null) {
   try { if (ziel && (ziel.dossier ? stadtFuer : stadtZeigen)(drole) && stadtOeffnen(ziel)) return true; } catch { /* le but n'a pas pu être déposé : la ville s'ouvre sans lui */ }
   if (!gehZu) return false;
   const modul = zwillingModulAn();
+  if (!modul && ziel === null && stadtZeigen(drole) && stadtOeffnen(null)) return true;   // 25.12 : ohne die Zeile mit den drei Reitern öffnete `go` nur « Mein Überblick », nicht die Stadt
   if (modul) teilSetzen(STADT);
   const offen = gehZu({ view: "mein_zwilling" }) !== false;
   if (!offen && modul) teilSetzen(UEBERBLICK);

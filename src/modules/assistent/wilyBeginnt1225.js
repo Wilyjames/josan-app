@@ -10,10 +10,10 @@ export function heuteNichtMehr(drole, { jetzt = new Date(), speicher = geraeteSp
 export async function beginnt(drole, { jetzt = new Date(), speicher = geraeteSpeicher(), wer = werJetzt(), liste = null, loesen = loesenVon, lesen = { wissen: wissenLesen, machbar: machbarLesen } } = {}) {
   if (!drole || drole === "mitarbeiter" || (wer.drole && wer.drole !== drole)) return null; try { if (speicher.getItem(FACH(drole)) === berlinTag(jetzt)) return null; } catch { /* s. o. */ }
   const l = liste || lageListe({ drole, jetzt: jetzt.getTime(), speicher }); if (!l || !l.gelesen) return { warten: true };
-  const reihe = lageStart(l, jetzt.getTime()).flatMap((g) => g.ursachen), eigen = (u) => u.eintraege.every((e) => e.meins !== false), ganzOben = /^(?:master|chefin)$/u.test(drole), rang = (u) => (eigen(u) ? 0 : 2) + (u.vorn ? 0 : 1);   // zuerst, was bei der Person selbst liegt ; die Geschäftsführung darf auch das der anderen lösen
-  const zeilen = reihe.filter((u) => ganzOben || eigen(u)).sort((a, b) => rang(a) - rang(b)).slice(0, 20).map((u) => {
+  const reihe = lageStart(l, jetzt.getTime()).flatMap((g) => g.ursachen), eigen = (u) => u.eintraege.every((e) => e.meins !== false), rang = (u) => (eigen(u) ? 0 : 2) + (u.vorn ? 0 : 1);   // zuerst, was bei der Person selbst liegt ; dann, was ihre Rechte sonst noch lösen (loesungenFuer fragt das Recht)
+  const zeilen = reihe.slice().sort((a, b) => rang(a) - rang(b)).slice(0, 20).map((u) => {
     const x = loesen(u.eintraege, wer); if (!x || !x.eigen) return null; const ort = orteText(u.eintraege), t = kurzTitel(u.eintraege[0]); return { titel: ort && !t.includes(ort) ? `${t} · ${ort}` : t, ort, ursache: x.ursache, dinge: x.dinge };
-  }).filter((z) => z && fertige([z], wer).length);
+  }).filter(Boolean);   // erst lesen, dann urteilen : vor dem Lesen kennt keine Zusage ihren fertigen Knopf (Z4 25.12 : bei der Einsatzleitung blieb es leer)
   const da = [];
   for (const z of zeilen) { if (da.length >= 3) break; let geht = null; try { await lesen.wissen({ ursache: z.ursache, dinge: z.dinge, wer }); geht = await lesen.machbar({ ursache: z.ursache, dinge: z.dinge, wer }); } catch { continue; } const neu = fertige([...da.map((x) => x.z), { ...z, geht }], wer); if (neu.length > da.length) da.push({ z: { ...z, geht } }); }
   const f = wilyBeginnt(fertige(da.map((x) => x.z), wer)); if (!f) return { warten: true };

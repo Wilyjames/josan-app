@@ -148,12 +148,17 @@
    ]
   },
   "src/modules/dispoteam/gruppeSpeicher.js": {
-   "lignes": 48,
+   "lignes": 50,
    "tranches": [
     [
      46,
      48,
      "Changement depuis le registre, relu le 25.12 (diff entier) : gruppeKontext rend qui est le compte dans la Gruppe, tel que DispoTeamKopf l'a posé ; null avant ; aucune écriture."
+    ],
+    [
+     49,
+     50,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : gruppeUnklar unterscheidet « noch keine Antwort » von « kein Mitglied » ; schreibt nichts."
     ]
    ]
   },
@@ -439,6 +444,166 @@
      42,
      50,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : A6 (25.12) : ab sechs Konflikten und mit der Regel « folgenVorGeste » wird aus der langen Liste eine Zeile je Person und Grund ; aufgeklappt stehen alle Tage. Darunter bleibt die alte Liste, gleiche Sätze (grundText). Nur Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommTeam.jsx": {
+   "lignes": 1291,
+   "tranches": [
+    [
+     1271,
+     1283,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : HOTFIX 25.12 (Chef) : ein Foto oder Dokument geht jetzt auch in « Ganzes Team », « Alle Mitarbeiter » und jede Gruppe ; Nachricht und Datei in einem Aufruf (chat/teamAnhang1225.js), die Kennung hängt auch an der Datei, der Anhang steht in der Blase. Ohne Datei : der Weg von gestern."
+    ],
+    [
+     1284,
+     1291,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » an einer empfangenen Nachricht (team:wily_aus_chat_1225, sonst nichts) ; das Senden an EINEN Chat steht in anZiel, « Weiterleiten » und Wily gehen denselben Weg ; ein unbekannter Chat wird abgelehnt statt still übergangen. Kein neuer Schreibweg."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/MaFaden.jsx": {
+   "lignes": 105,
+   "tranches": [
+    [
+     94,
+     98,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » unter der Nachricht eines Mitarbeiters (team:wily_aus_chat_1225) ; das Ergebnis geht über dasselbe senden, das Feld bleibt unberührt ; nur wo das Thema dem Profil erlaubt ist."
+    ],
+    [
+     99,
+     105,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : Foto und Dokument im Faden eines Mitarbeiters ; zuerst wird die Datei abgelegt, abgelehnt geht nichts hinaus und die Eingabe bleibt ; Senden ist gesperrt, solange es läuft."
+    ]
+   ]
+  },
+  "src/modules/koordination/kachelFuhrparkGanz1225.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 2026-12-25 : Gelesen 25.12 : reine Rechnung in Cent, schreibt nichts. Mit gf:kachel_fuhrpark_ganz_1225 zieht das umgelegte Geld der Fahrzeuge von « Verwaltung » nach « Fuhrpark » ; Gewinn und Kosten der Firma bleiben. Ohne Schlüssel unverändert."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattPr.jsx": {
+   "lignes": 99,
+   "tranches": [
+    [
+     99,
+     99,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : Name und Menge des Artikels kommen aus materialName.js (kein Kennzeichen und keine leere Menge mehr auf dem Blatt) ; Entscheidung und Schreibweg unverändert."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppe.js": {
+   "lignes": 288,
+   "tranches": [
+    [
+     285,
+     288,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 (netz:letzter_stand_1225) : Fehler tragen Code und « Störung » ; Lesen über die Kopie des Geräts ; inhalt prüft, sendenRoh schickt den wartenden Inhalt mit derselben Kennung durch dispo_gruppe_senden (der Server prüft Mitglied und Art, zweimal dieselbe Kennung schreibt einmal)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/kommWarten1225.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 2026-12-25 : Gelesen 25.12 : zeigt, was auf dem Gerät wartet, als Blasen ; was der Server schon hat, steht nicht doppelt ; schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/maFaeden.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     95,
+     95,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : eine Nachricht kann { id, name, mime, groesse } eines Anhangs tragen ; die Bytes liegen in team_gruppen_anhaenge."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/DispoFaden.jsx": {
+   "lignes": 148,
+   "tranches": [
+    [
+     146,
+     148,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : zeigt den Anhang des Büros ; « Wily damit beauftragen » (team:wily_aus_chat_1225) antwortet über dispoSenden wie von Hand, nur wo das Thema erlaubt ist."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/TeamFil.jsx": {
+   "lignes": 199,
+   "tranches": [
+    [
+     194,
+     199,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » an der gewählten Nachricht ; das Ergebnis geht über konv.senden mit eigenem Sendeschlüssel."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/TeamMaB1.jsx": {
+   "lignes": 266,
+   "tranches": [
+    [
+     266,
+     266,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : öffnet Wily mit dem Satz aus dem Chat, Zurück führt in diesen Chat ; nie in der Nur-Ansicht, nur mit Schlüssel."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/MaTeamUnterSchirm.jsx": {
+   "lignes": 166,
+   "tranches": [
+    [
+     165,
+     166,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » in einer Gruppe ; das Ergebnis geht als Antwort über dasselbe senden, nur wo man schreiben darf."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/TeamGruppe.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     117,
+     117,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : der Knopf « Wily damit beauftragen » unter der gewählten Nachricht eines anderen ; keine eigene Schreibung."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/TeamSakra.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     57,
+     61,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : Fotos und Dokumente des Kanals werden gezeigt und angehängt, zuerst die Datei, dann die Nachricht."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/teamB2Icons.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     21,
+     21,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : das Zeichen « Klammer » für den Anhang im Sakra-Kanal kommt dazu, nur Anzeige."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/useMaGruppe.js": {
+   "lignes": 114,
+   "tranches": [
+    [
+     114,
+     114,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : kommt das Netz zurück, liest die Gruppe neu ; derselbe Weg wie nach dem Warten, nur Lesen."
     ]
    ]
   }
