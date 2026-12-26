@@ -1,7 +1,7 @@
 // WILY HANDELN (A5, 25.12.2026) — vier Aufträge des Lohns, die der Schirm schon kann : eine Ist-Zeit oder Pause korrigieren, die Ist-Zeiten einer Woche freigeben, einen Vorschuss eintragen, einen Vorschuss löschen.
 // Jede Tür ist die des Moduls (Zeiterfassung, Anträge) : sie prüft das Recht, den abgeschlossenen Monat und ob inzwischen jemand anderes etwas geändert hat. Nichts geschieht ohne « Ja ».
 import { jeder } from "./alleJe1226.js"; import { abzugTeil, monatPasst } from "./abzugMonat1226.js";
-import { txt, klein, nein, stand, kwIm, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { TAGWORT, tagLesen, txt, klein, nein, stand, kwIm, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, monatText, kurz, wer, tagWort } from "./geldHilfe.js";
 import { berlinTag, berlinTagPlus, isoDay, dayDate } from "../../../lib/dates.js";
 
@@ -11,6 +11,8 @@ const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"
 const uhr = (min) => `${pad(Math.floor((((min % 1440) + 1440) % 1440) / 60))}:${pad((((min % 1440) + 1440) % 1440) % 60)}`, minuten = (s) => { const m = /^(\d{1,2})(?::(\d{2}))?/.exec(txt(s)); return m ? +m[1] * 60 + +(m[2] || 0) : null; };
 const std = (min) => `${(Math.round((min / 60) * 100) / 100).toLocaleString("de-DE")} Std.`;
 
+/** « Gib Enno 100 Euro Vorschuss am 28.12.2026 » (S1 26.12) : der Tag stand nicht auf der Karte. Nur ein Tag nach heute. */
+const tagSpaeter = (satz, jetzt) => { const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=[\\s,.;!]|$)`, "iu").exec(satz.replace(/,?\s*\babzug\b.*$/iu, "")), iso = m ? tagLesen(m[1], jetzt) : null; return iso && iso > berlinTag(jetzt) ? iso : null; };
 /** Der gesagte Tag, und er liegt nie in der Zukunft : « gestern », « am 21. », « 21.12. », « Montag » (der letzte). `null` : keiner gesagt. */
 export function tagVorbei(satz, jetzt = new Date()) {
   const s = klein(satz), heute = berlinTag(jetzt); if (/\bvorgestern\b/u.test(s)) return berlinTagPlus(heute, -2); if (/\bgestern\b/u.test(s)) return berlinTagPlus(heute, -1); if (/\bheute\b/u.test(s)) return heute;
@@ -98,7 +100,7 @@ export async function vorNeuLesen(o) {
   const p = eine(o.satz, o, { muss: `Für wen? ${BV}` }); if (p.halt) return p; const b = betragVor(o.satz), zeilen = [["Person", p.person.name]]; if (Number.isNaN(b)) return { zeilen, halt: "Bitte nur einen Betrag nennen." }; if (!b) return { zeilen, halt: `Welcher Betrag? ${BV.replace("Max Muster", p.person.name)}` };
   if (b > 5000) return { zeilen, halt: "Das ist ein ungewöhnlich hoher Vorschuss. Bitte prüf den Betrag." }; const alle = await vorschuesse(o); if (!alle) return { zeilen, halt: VOR_NICHT };
   const l = seine(alle, p.person).filter(lebend), warten = l.filter((a) => ["beantragt", "kollege", "pruefung", "rueckfrage"].includes(a.status)); if (warten.length) return { zeilen: [...zeilen, ["Wartet auf Antwort", warten.map((a) => euro(a.betrag)).join(", ")]], halt: `Von ${p.person.name} wartet schon ein Antrag. Das geht: Genehmige den Vorschuss von ${p.person.name}` };
-  const bar = /\bbar\b/iu.test(o.satz), tag = tagVorbei(o.satz, o.jetzt) || berlinTag(o.jetzt), grund = `Vom Büro eingetragen${bar ? `, bar ausgezahlt am ${tagWort(tag)}` : ""}`, gleich = l.find((a) => cent(a.betrag) === cent(b) && a.status === "genehmigt");
+  const bar = /\bbar\b/iu.test(o.satz), tag = tagVorbei(o.satz, o.jetzt) || berlinTag(o.jetzt), spaeter = bar ? null : tagSpaeter(o.satz, o.jetzt), grund = `Vom Büro eingetragen${bar ? `, bar ausgezahlt am ${tagWort(tag)}` : spaeter ? `, auszahlen am ${tagWort(spaeter)}` : ""}`, gleich = l.find((a) => cent(a.betrag) === cent(b) && a.status === "genehmigt");
   const ab = abzugTeil(o.satz, o.jetzt), mp = ab && monatPasst(ab, (await import("../../antraege/logic.js")).abzugFaelligkeit(o.jetzt.toISOString()).slice(0, 7), "Abzug im"); if (mp && mp.halt) return { zeilen: [...zeilen, ["Betrag", euro(b)]], halt: mp.halt };   // S1 26.12 : « Abzug im Februar » (abzugMonat1226.js)
   return { zeilen: [...zeilen, ["Betrag", euro(b)], ...(mp ? [["Abzug vom Lohn", monatText(mp.monat)]] : []), ["Notiz", grund]], offen: [...(gleich ? [`Achtung: Ein Vorschuss über ${euro(b)} vom ${wannText(gleich)} steht schon drin.`] : []), "Wily überweist kein Geld. Der Betrag wird später vom Lohn abgezogen.", `${p.person.name} bekommt eine Nachricht.`],
     schritt: { porte: STUNDEN_TUER.VOR, args: { ruf: `wily-${rufNeu()}`, maId: p.person.maId, name: p.person.name, betrag: b, grund, ...(mp ? { abzugMonat: mp.monat } : {}), ...wer(o) }, text: `Einen Vorschuss von ${euro(b)} für ${p.person.name} eintragen und genehmigen${mp ? `, Abzug im Lohn ${monatText(mp.monat)}` : ""}` } };

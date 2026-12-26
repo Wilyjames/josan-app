@@ -100,6 +100,9 @@ export const LOHN_GELD = {
     titel: "Warum sich ein Betrag geändert hat", quelle: "Lohn-Monat (zwei Monate, mit Abzügen)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
     leser(x) {
       const { mk, vor, jetzt, davor } = x.q.lohnGeld, neu = monatWort(mk), alt = monatWort(vor);
+      if (/^ueberzahlt\b/.test(x.f.text)) {   // S1 26.12 : « Wem haben wir zu viel gezahlt? » : was die Abrechnung als Ausgleich des Vormonats wieder abzieht (lohn/lohnAusgleich.js)
+        const l = jetzt.zeilen.filter((z) => rund(z.ausgleich || 0) < 0).sort((p, r) => p.ausgleich - r.ausgleich); return satz(l.length ? `${neu}: Bei ${zahlWort(l.length, "Person", "Personen")} zieht der Lohn wieder ab, was im Vormonat zu viel gezahlt war, zusammen ${euro(-l.reduce((s, z) => s + z.ausgleich, 0))}.` : `${neu}: Der Lohn kennt niemanden, dem im Vormonat zu viel gezahlt wurde.`, l.map((z) => ({ text: `${txt(z.name)}: ${euro(-z.ausgleich)}`, ziel: MONAT })), { ziel: MONAT, max: 30, grenze: `Gezeigt wird der Ausgleich aus einem Monat, der nach der Auszahlung neu gerechnet wurde. ${BUERO}${frueher(x) ? ` ${frueher(x)}` : ""}` });
+      }
       if (laeuft(x, mk)) return satz(`${neu} läuft noch. Der Vergleich mit ${alt} geht erst am Monatsende.`, [], { ziel: MONAT });
       if (!davor) return { gemessen: false, kopf: `${alt}: nicht gelesen.`, zeilen: [], grenze: "Ohne den Monat davor kann ich nicht vergleichen.", ziel: MONAT };
       if (/^vergleich\b/.test(x.f.text) && !x.f.person) return vergleichAntwort(x);
