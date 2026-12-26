@@ -667,7 +667,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/statistik/components/StatistikBereich.jsx:371 | raison=lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep | lot=statistikA"
+  "text": "ort=src/modules/statistik/components/StatistikBereich.jsx:372 | raison=lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep | lot=statistikA"
  },
  {
   "quelle": "D4",

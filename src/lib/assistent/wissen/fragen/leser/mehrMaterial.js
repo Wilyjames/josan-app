@@ -37,7 +37,7 @@ export const MEHR_MATERIAL = {
       if (!l.length && (/(?:^|\s)(?:artikel|material|ding|sache|teil|gerät|stück|werkzeug)\p{L}{0,2}$/iu.test(wort) || /(?:^|\s)(?:haben|hat|wir|ist|sind|von|noch|es|gibt|wo|wie|was)(?:\s|$)/iu.test(wort) || wort.split(/\s+/u).length > 3)) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) { const nah = inv.filter((a) => { const w = wort.toLowerCase(); return name(a).toLowerCase().split(/[^\p{L}\d]+/u).some((t) => t.length > 3 && w.length > 3 && (t.startsWith(w.slice(0, 4)) || w.startsWith(t.slice(0, 5)))); });   // S2 25.12 : nur ähnliche Artikel anbieten, nie das ganze Lager
         return nah.length ? rueckfrage(`Einen Artikel „${wort}“ gibt es im Lager nicht. Meinst du einen davon?`, nah.map(name)) : satz(`Einen Artikel „${wort}“ gibt es im Lager nicht.`, [], { ziel: MAT, grenze: `Angelegt ${inv.length === 1 ? "ist 1 anderer Artikel" : `sind ${inv.length} andere Artikel`}. Zum Anlegen sag: Leg den Artikel ${wort} an.` }); }
-      if (/^preis/.test(x.f.text)) {
+      if (/^preis|\bkoste[tn]\b/iu.test(x.f.text)) {   // S1 26.12 : « Was kostet uns eine Warnbake? »
         if (!mieteGeldSicht(x.drole)) return { gemessen: false, recht: true, kopf: "Preise siehst du mit deinem Profil nicht.", zeilen: [], ziel: MAT };
         const mit = l.filter((a) => +a.preis > 0); return satz(mit.length === 1 ? `${name(mit[0])}: ${euro(+mit[0].preis)} je ${txt(mit[0].einheit) || "Stück"}.` : mit.length ? `${zahlWort(mit.length, "Artikel passt", "Artikel passen")} dazu.` : `${l.map(name).join(", ")}: Es ist kein Preis eingetragen.`, mit.length > 1 ? mit.map((a) => ({ text: `${name(a)}: ${euro(+a.preis)} je ${txt(a.einheit) || "Stück"}`, ziel: MAT })) : [], { ziel: MAT });
       }

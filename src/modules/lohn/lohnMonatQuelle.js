@@ -205,13 +205,17 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
 }
 
-/** JUMEAU-2 26.12.2026 — eine Feststellung der Durchführung ändert die Einsätze, nicht den Plan : ohne dieses Ohr rechnete der offene Lohn-Monat
- *  mit dem Stand von vorher weiter, auch nach der eigenen Feststellung. Zählt nur weiter, wenn sich der Inhalt geändert hat. */
+/** JUMEAU-2 26.12.2026 — eine Feststellung der Durchführung oder eine Zusage ändert die Einsätze, nicht den Plan : ohne dieses Ohr rechnete der
+ *  offene Lohn-Monat mit dem Stand von vorher weiter, auch nach dem eigenen Griff. Zählt nur weiter, wenn sich der Inhalt geändert hat. */
+const STAND_QUELLEN = ["durchfuehrung", "tor:conf", "tor:conf2"];
 export function useDurchfuehrungStand() {
   const [stand, setStand] = useState(0);
   useEffect(() => {
-    let da = true, alt = einsatzWeltWert("durchfuehrung"), wartet = false;
-    const ab = einsatzWeltAbonnieren(() => { if (wartet) return; wartet = true; Promise.resolve().then(() => { wartet = false; const neu = einsatzWeltWert("durchfuehrung"); if (!da || neu === alt) return; const gleich = gleicherInhalt(alt, neu); alt = neu; if (!gleich) setStand((n) => n + 1); }); });
+    let da = true, alt = STAND_QUELLEN.map(einsatzWeltWert), wartet = false;
+    const ab = einsatzWeltAbonnieren(() => {
+      if (wartet) return; wartet = true;
+      Promise.resolve().then(() => { wartet = false; const neu = STAND_QUELLEN.map(einsatzWeltWert); if (!da || neu.every((x, i) => x === alt[i])) return; const gleich = neu.every((x, i) => gleicherInhalt(alt[i], x)); alt = neu; if (!gleich) setStand((n) => n + 1); });
+    });
     return () => { da = false; ab(); };
   }, []);
   return stand;

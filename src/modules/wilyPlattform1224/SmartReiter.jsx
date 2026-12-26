@@ -99,7 +99,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, onHand, packenRef, dossier }) {
   // trois gestes au plus sur le fil ; le reste (tous les pas, ce qui est à éclaircir) tient en une ligne, à gauche avant la réponse ; elle ouvre la liste sous la carte
   const liste = karte.liste ? <button type="button" data-geste="wily-smart-liste" aria-expanded={auf} onClick={() => setAuf(!auf)}>{karte.liste}<Zeichen name="chevron" /></button> : null;
   return (
-    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={karte.schritte.map((s) => ({ ...s, wann: fest(s.wann), was: fest(s.was), wo: fest(s.wo) }))} klaeren={liste} laedt={karte.art === "laedt"} neben={neben}
+    <Vorschlag ueber={karte.ueber} um={karte.um} zahl={karte.zahl} einheit={karte.einheit} satz={karte.danach ? <>{fest(karte.satz)}<br />{fest(karte.danach)}</> : fest(karte.satz)} schritte={karte.schritte.map((s) => ({ ...s, wann: fest(s.wann), was: fest(s.was), wo: fest(s.wo) }))} klaeren={liste} laedt={karte.art === "laedt"} noch={besser ? tt("Im Plan ist noch nichts geändert.") : null} neben={neben}
       ja={darf && karte.uebernehmbar ? { label: tt("Ja, übernehmen"), onClick: nehmen, laeuft } : null}>
       {satz || (auf && besser) ? <>
         {satz ? <p role="status" data-anker="wily.smart.satz">{satz}</p> : null}

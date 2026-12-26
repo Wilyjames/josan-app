@@ -39,10 +39,10 @@ const karte = (v, s = stand) => planKarte({ V: v, stand: s, titelVon: (o) => o.t
 describe("① la carte de nuit", () => {
   it("mieux : le nombre du moteur, le même que la ligne de « Plan senden », et ce qui reste", () => {
     const k = karte(V()), sicht = besterPlanSicht(V(), { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) });
-    expect([k.art, k.zahl, k.einheit]).toEqual(["besser", "+22,5", "Stunden mehr besetzt"]); expect(sicht.zahl).toBe("+22,5 Std.");
-    expect([k.satz, k.danach]).toEqual(["1 Person springt ein, 1 Fahrzeug wechselt.", "Danach ist diese Woche keine Schicht mehr offen."]);   // deux phrases, deux lignes
-    const o = option({ minutenOffen: 450, stunden: { gerettet: "22,5 Std.", offen: "7,5 Std." } }); expect(karte(V(o)).danach).toBe("7,5 Std. bleiben offen.");
-    expect(karte(V({ ...o, titel: "" }))).toMatchObject({ satz: "7,5 Std. bleiben offen.", danach: "" });
+    expect([k.art, k.zahl, k.einheit]).toEqual(["besser", "+22,5", "Stunden mehr möglich"]); expect(sicht.zahl).toBe("+22,5 Std.");
+    expect([k.satz, k.danach]).toEqual(["1 Person könnte einspringen, 1 Fahrzeug würde wechseln.", "Danach ist diese Woche keine Schicht mehr offen."]);   // deux phrases, deux lignes
+    const o = option({ minutenOffen: 450, stunden: { gerettet: "22,5 Std.", offen: "7,5 Std." } }); expect(karte(V(o)).danach).toBe("7,5 Std. blieben offen.");
+    expect(karte(V({ ...o, titel: "" }))).toMatchObject({ satz: "7,5 Std. blieben offen.", danach: "" });
   });
   it("« Ja » n'est proposé que si l'app sait inscrire ce plan ; son message est celui de la feuille", () => {
     const k = karte(V()), r = wahlLesen(gesteAus(V(), k.sicht, { ruf: "essai-1" }));
@@ -64,8 +64,8 @@ describe("① la carte de nuit", () => {
 describe("② les nœuds du fil", () => {
   it("la même personne, trois jours de suite : un seul nœud ; puis le véhicule ; puis ce qui est vérifié", () => {
     const k = karte(V()); expect(k.schritte.map((s) => [s.wann, s.was, s.wo, s.gut])).toEqual([
-      ["Fr 25. bis So 27. Dez.", "Ida Beispiel springt ein", "Helfer · Beispielhausen Bf · 07–15 Uhr", false],
-      ["Fr 25. Dez.", "Linus Muster fährt XX-UE 101", "Beispielhausen Bf · 07–15 Uhr", false],
+      ["Fr 25. bis So 27. Dez.", "Ida Beispiel könnte einspringen", "Helfer · Beispielhausen Bf · 07–15 Uhr", false],
+      ["Fr 25. Dez.", "Linus Muster könnte XX-UE 101 fahren", "Beispielhausen Bf · 07–15 Uhr", false],
       ["Geprüft", "Nachweise, Ruhezeit, Fahrzeug, Bett", "", true]]);
   });
   it("ce qui n'est pas lu ou reste à confirmer n'est pas dit « Geprüft »", () => {
@@ -76,13 +76,13 @@ describe("② les nœuds du fil", () => {
   });
   it("un lit à chercher : jamais une deuxième fois à côté de « springt ein » ; seul, il est le geste", () => {
     const bett = { schichtId: kasten(4), personId: "m7", text: "Bett suchen für „Beispielhausen Bf“, Fr 25.12.2026, 07:00–15:00 Uhr", zuBestaetigen: ["noch kein Bett gefunden"] };
-    const k = karte(V(option({ schritte: [hilf(4, "Fr 25.12."), bett] }))); expect(k.schritte[0]).toMatchObject({ was: "Ida Beispiel springt ein", wo: "Helfer · Beispielhausen Bf · 07–15 Uhr" }); expect(k.liste).toBe("Noch zu klären: 1");
+    const k = karte(V(option({ schritte: [hilf(4, "Fr 25.12."), bett] }))); expect(k.schritte[0]).toMatchObject({ was: "Ida Beispiel könnte einspringen", wo: "Helfer · Beispielhausen Bf · 07–15 Uhr" }); expect(k.liste).toBe("Noch zu klären: 1");
     expect(karte(V(option({ schritte: [bett] }))).schritte[0]).toMatchObject({ was: "Ida Beispiel: Bett suchen", wo: "Beispielhausen Bf · 07–15 Uhr" });
   });
   it("beaucoup de gestes : trois sur le fil ; la ligne dit combien la liste en montre — aucun n'est perdu", () => {
     const viele = Array.from({ length: 6 }, (_, i) => ({ id: `z${i}`, nrs: [i], tag: "Fr 25.12.", zeit: "07–15 Uhr", ort: `Probedorf ${i}`, wer: `Person ${i}`, tut: ["springt ein als Helfer"] }));
     const w = planWeg(V(), { zeilen: viele, klaeren: [{ text: "a" }, { text: "b" }] }, { jetzt: JETZT }); expect(SCHRITTE_MAX).toBe(3);
-    expect(w.schritte.map((s) => s.was)).toEqual(["Person 0 springt ein", "Person 1 springt ein", "Person 2 springt ein", "Nachweise, Ruhezeit, Fahrzeug, Bett"]); expect(w.liste).toBe("Alle 6 Schritte · Noch zu klären: 2");
+    expect(w.schritte.map((s) => s.was)).toEqual(["Person 0 könnte einspringen", "Person 1 könnte einspringen", "Person 2 könnte einspringen", "Nachweise, Ruhezeit, Fahrzeug, Bett"]); expect(w.liste).toBe("Alle 6 Schritte · Noch zu klären: 2");
     expect(planWeg(V(), { zeilen: viele.slice(0, 3), klaeren: [] }, { jetzt: JETZT }).liste).toBe("");   // tout est sur le fil : pas de ligne
   });
   it("les jours, courts, dans l'ordre", () => {

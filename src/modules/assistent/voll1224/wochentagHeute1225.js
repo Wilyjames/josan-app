@@ -19,7 +19,7 @@ export function mitDatum(satz, w, datum) {
 export function tagFragen(satz, text, jetzt = new Date()) {
   const w = wochentagHeute(satz, jetzt), u = /(?:^|\s)(?:um|ab|gegen)\s+(\d{1,2})(?:[:.](\d{2}))?(?:\s*uhr)?(?![\d.])/iu.exec(String(satz || "")); if (u && w && `${u[1].padStart(2, "0")}:${u[2] || "00"}` <= new Date(jetzt).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })) return null;   // heute schon vorbei : es bleibt nur nächste Woche
   if (!w || ![w.heute, w.dann, w.heute.slice(0, 6), w.dann.slice(0, 6)].some((d) => String(text).includes(d))) return null;
-  return { ohneWort: true, ...antwortBauen(`Heute ist ${w.wort}. Welchen Tag meinst du?`, { mehr: ["Es ist noch nichts eingetragen."], chips: [{ text: `Heute, ${w.heute.slice(0, 6)}`, frage: mitDatum(satz, w, w.heute) }, { text: `In einer Woche, ${w.dann.slice(0, 6)}`, frage: mitDatum(satz, w, w.dann) }] }) };
+  return { ohneWort: true, ...antwortBauen(`Heute ist ${w.wort}. Welchen Tag meinst du?`, { chips: [{ text: `Heute, ${w.heute.slice(0, 6)}`, frage: mitDatum(satz, w, w.heute) }, { text: `Nächsten ${w.wort}, ${w.dann.slice(0, 6)}`, frage: mitDatum(satz, w, w.dann) }] }) };
 }
 /** Unter der Antwort für heute : der Knopf für dieselbe Frage in sieben Tagen. Dieselbe Antwort (dasselbe Objekt), wenn der Satz einen klaren Tag nennt. */
 export function mitNaechstem(satz, f, jetzt = new Date()) {
