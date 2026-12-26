@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:120",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:560"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:562"
    },
    "schritte": [
     {
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:346"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:347"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1021"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:1023"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:775"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:777"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:796"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:798"
    },
    "schritte": [
     {
@@ -32724,6 +32724,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
+    "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
@@ -33703,6 +33704,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/freiFuhr1225.js",
     "src/modules/assistent/voll1224/fuhrWort1225.js",
+    "src/modules/assistent/voll1224/gefahr1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
     "src/modules/assistent/voll1224/maBau1225.js",
