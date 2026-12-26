@@ -205,3 +205,17 @@ Images avant / après : `prets/buero-runde-1226/`
 - Wily : « Nein » seul est aligné avec le texte de la carte.
 - Wily : une seule question proposée se lit en entier (règle posée, pas vue à l'image : le banc n'a pas montré cette ligne).
 Images : `prets/wily-karten-1226/` (dans karten-390, la carte aux deux réponses est montée à la main avec les vraies classes). 411 essais verts.
+
+## Deuxième ronde, tous les onglets des sept profils — 26.12.2026
+**sha 2a14d3eda11** · branche `c4/buero-runde2b-1226`, posée sur `c4/zug63c-stand-0620` ; contient aussi 3a097dfcee5 (Frag Wily). Lage et taille seulement : aucun mot, bouton, onglet ou bloc changé.
+- Téléphone : toute liste de lecture d'au moins cinq lignes glisse, le nom reste à gauche. Les listes courtes, celles avec des champs et les Stammdaten restent en cartes.
+- Einsatzleitung : Ist-Zeiten sur une ligne à 1440 ; chiffres deux par deux ; Nachweis-Paket aligné ; WhatsApp « Tag zurücknehmen » sur une ligne ; l'encart « Dir wurde diese Aufgabe zugewiesen » n'est plus collé au bord.
+- Lohn : AZK-Einstellungen, Klärung, Zeiterfassung ; Lohn-Monat avec un seul fond par ligne ; drapeau à côté de la Baustelle.
+- Fuhrpark : Postfach et Ereignisse ne touchent plus le bord. Unterkunft : les neuf colonnes des Baustellen-Adressen tiennent à 1440, champs groupés au téléphone. Material : boutons des fiches QR sur un même bord, chiffres deux par deux. QM : Stammdaten, Wirtschaft, Baustellen-Pilotage.
+- « als durchgeführt feststellen » : vu en 390 et 1440, clair et sombre, propre.
+- Sakra-Kanal : l'écran est propre, clair et sombre. **Défaut du serveur trouvé** : si personne n'a encore écrit dans le canal (ligne state:sakrakanal absente), le serveur refuse le Sakra (42501) et l'app montre « Nur lesen ». Cause : sakra_kanal_zeile() crée la ligne avant de lever la garde. Avec la ligne présente, le message part. Dit à ZWILLING-SMART-4. Non vérifié : si la ligne existe en production.
+
+Contrôles : 1203 fichiers d'essais, 13494 essais verts, 4 rouges. L'un (tailles de police) est réparé ensuite et vérifié à part ; les 3 autres sont déjà rouges sur zug63c seul : cycles-scenes-1219 (2, cycle wilyChat1225/fuerMich ↔ satz) et app-rechnung-aufheben-nr (1, empreinte d'App.jsx). css-kritisch à jour.
+Pas repris en photo sur le dernier build : Unterkunft et Fuhrpark au téléphone (vus sur les builds d'avant), et la bande Smart après le changement de taille de police.
+Vu, pas touché : « Netto-h » dans App.jsx (lignes 6353 et 17532), le mot de la maison est « Std. ».
+Images avant / après : `prets/buero-runde2-1226/`
