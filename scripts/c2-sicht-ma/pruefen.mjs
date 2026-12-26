@@ -47,7 +47,7 @@ const NIE_DURCH = /(^|\/)(legacy\/App\.jsx|planspielFassung\/vorbereiten\/anstos
 // importeur de la même cible reste atteint). Le banc c2-sicht-ma-tete compte chacun et prouve qu'un Mitarbeiter n'y passe pas.
 export const HINTER_TUER = Object.freeze({
   // 24.12 (T3) : « Ersatzplan » après une absence ou une panne ; sofortTor.js ne charge la feuille qu'avec le droit sur le Wochenplan
-  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 1], ['import("./rechnen.js")', 1]],
+  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 2], ['import("./rechnen.js")', 1]],   // zweimal : zeigen, und ausfallVorbei (die Karte geht zu, team:wily_alles_1226) ; beide erst nach darf()
   // 25.12 : la maison quittée (hausSofortVor) passe par la même porte ; elle lit d'abord l'état du plan
   // 25.12 (SMART-2) : le dossier sous les boutons se calcule avec le plan entier ; dossierTor.js ne le charge jamais pour un Mitarbeiter
   "src/components/loesen/dossierTor.js": [['import("../../modules/zwillingFolgen/dossierRechnen.js")', 1]],

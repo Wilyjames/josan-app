@@ -66,7 +66,8 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
 
   it("② Monat & Statistik : on atterrit là où l'on atterrissait — jamais sur un mois vide", () => {
     const b = block(APP, "function MonatView(");
-    expect(b).toMatch(/useState\(\(\)\s*=>\s*monateMitDaten\.includes\(monatJetzt\)\s*\?\s*monatJetzt\s*:\s*\(monateMitDaten\[0\]/);
+    // 26.12 — un mois demandé par Wily (wilyMonat) passe d'abord, mais seulement s'il porte des données : jamais un mois vide.
+    expect(b).toMatch(/useState\(\(\)\s*=>\s*monateMitDaten\.includes\(wilyMonat\("monat"\)\)\s*\?\s*wilyMonat\("monat"\)\s*:\s*monateMitDaten\.includes\(monatJetzt\)\s*\?\s*monatJetzt\s*:\s*\(monateMitDaten\[0\]/);
   });
 
   it("③ Lohn-Monat : même règle, même horloge, au même seul endroit", () => {
