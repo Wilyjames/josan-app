@@ -1,6 +1,6 @@
 // Edge Function "lohnkosten-rechnen" (Z2, 24.12.2026) — die Summe der Lohnkosten je Baustelle für die Statistik, vom Server gerechnet.
 //  · rechner.gen.js : die Rechenfunktionen der App in einem Paket (scripts/lohn-server-buendel-1224.mjs ; nach jeder Änderung am Lohn neu bauen) ;
-//  · Migration 20261224009200 : die Uhr (alle 5 Minuten), das Lesen, das Ablegen. Bank : src/__tests__/z2-1224/lohnkosten-server-pglite.test.js.
+//  · Migration 20261224009200 : die Uhr (alle 5 Minuten), das Lesen, das Ablegen ; 20261226010500 : ein Monat nach dem anderen. Bank : src/__tests__/z2-1224/lohnkosten-server-pglite.test.js.
 // Nur der Dienstschlüssel (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>) wird bedient ; ohne ihn 401. Kein Aufruf aus dem Browser, kein CORS.
 // Deployen mit --no-verify-jwt, wie netz-vorschlaege. Env von der Plattform : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 // Die Antwort nennt nie einen Betrag, einen Namen oder eine Baustelle.
@@ -70,5 +70,7 @@ Deno.serve(async (req: Request) => {
   const r = await lauf({ monat: wert?.monat, rpc });
   // der rohe Text (Tabellen, Meldungen der Base) bleibt im Server-Protokoll und in lohnkosten_server_monate
   if (!r.ok) console.error("lohnkosten-rechnen:", r.fehler);
-  return Response.json(r.ok ? r : { ok: false, monat: r.monat, fehler: "Abbruch" }, { status: r.ok ? 200 : r.monat ? 500 : 400 });
+  // 26.12.2026 : fehlen Daten (kern.js DATEN_GRUENDE, feste Sätze), ist das eine Antwort (422, mit Grund) und keine Störung (500)
+  if (!r.ok) return Response.json({ ok: false, monat: r.monat, fehler: r.daten ? r.fehler : "Abbruch" }, { status: !r.monat ? 400 : r.daten ? 422 : 500 });
+  return Response.json(r);
 });

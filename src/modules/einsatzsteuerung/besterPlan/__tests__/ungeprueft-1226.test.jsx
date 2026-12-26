@@ -23,9 +23,9 @@ describe("planung:plan_ungeprueft_1226", () => {
   it("an, Dokumente nicht gelesen : an jeder Stelle genau einmal, mit und ohne besseren Plan", () => {
     planUngeprueftSetzen(true);
     for (const v of [V(FUHRPARK), V(FUHRPARK, null), V(FUHRPARK, option({ titel: "" }))]) for (const [wo, t] of Object.entries(alles(v))) expect(mal(t), wo).toBe(1);
-    expect(planKarte({ V: V(FUHRPARK, option({ titel: "" })), stand, titelVon: (o) => o.titel }).satz).toBe(`157,5 Std. bleiben offen. ${SATZ}`);   // ohne Titel steht die Zahl im ersten Satz, auch in der Schublade (lade.js)
+    expect(planKarte({ V: V(FUHRPARK, option({ titel: "" })), stand, titelVon: (o) => o.titel }).satz).toBe(`157,5 Std. blieben offen. ${SATZ}`);   // ohne Titel steht die Zahl im ersten Satz, auch in der Schublade (lade.js)
   });
   it("an, alles gelesen : kein Wort mehr als vorher", () => { planUngeprueftSetzen(false); const vorher = alles(V(LEITUNG)); planUngeprueftSetzen(true); expect(alles(V(LEITUNG))).toEqual(vorher); });
-  it("aus : wie vorher, auch ohne Dokumente", () => { planUngeprueftSetzen(false); for (const t of Object.values(alles(V(FUHRPARK)))) expect(mal(t)).toBe(0); expect(alles(V(FUHRPARK)).smart).toBe("1 Person springt ein. 157,5 Std. bleiben offen."); });
+  it("aus : wie vorher, auch ohne Dokumente", () => { planUngeprueftSetzen(false); for (const t of Object.values(alles(V(FUHRPARK)))) expect(mal(t)).toBe(0); expect(alles(V(FUHRPARK)).smart).toBe("1 Person könnte einspringen. 157,5 Std. blieben offen."); });
   it("nichts gelesen : die Karte sagt das, nicht diesen Satz", () => { planUngeprueftSetzen(true); expect(ohneNachweise(null)).toBe(""); expect(ohneNachweise({ gelesen: false, nichtGelesen: FUHRPARK })).toBe(""); });
 });

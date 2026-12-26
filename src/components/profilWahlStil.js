@@ -50,4 +50,7 @@ export const PW_STIL = `
   .pw-out{position:absolute;top:34px;right:30px;margin:0;min-height:44px}
 }
 @media(max-width:899px){.pw-out{min-height:48px}}
+/* 26.12.2026 · CSS-BUERO : was ein Profil darf, steht ganz da (vorher « … » nach zwei Zeilen) ; die Unterzeile berührt am Telefon den Rand nicht mehr */
+.pw-root .pw-tile .pw-desc{display:block;-webkit-line-clamp:none;overflow:visible;text-overflow:clip;hyphens:auto}
+@media(max-width:899px){.pw-root .pw-kopf .pw-sub{letter-spacing:.06em}}
 `;

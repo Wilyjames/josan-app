@@ -24,7 +24,10 @@ const { R, rec } = vi.hoisted(() => {
 });
 vi.mock("../../modules/datencenter/registerRepository.js", async (orig) => ({ ...(await orig()), registerRepository: rec("reg", {
   zeiger: async () => [{ id: "Z-1", bestaetigt: false, herkunft: "vorschlag", indizien: [{ art: "name" }, { art: "datum" }] }] }) }));
-vi.mock("../../modules/koordination/repository.js", async (orig) => ({ ...(await orig()), koordinationRepository: rec("koord") }));
+vi.mock("../../modules/koordination/repository.js", async (orig) => ({ ...(await orig()), koordinationRepository: rec("koord", {
+  // 24.12 (JUMEAU-2, koordRueck1224.js) : le geste passe par la porte de toujours À TRAVERS mitRueckweg, qui garde l'image d'avant ; l'enregistreur note la vraie porte
+  mitRueckweg: async ({ id, tuer, args }) => { R.rufe.push([`koord.${tuer}`, ...args]); return { ergebnis: { id }, bild: { id, organisationStatus: null } }; },
+  zurueckstellen: async (x) => { R.rufe.push(["koord.zurueckstellen", x]); return { id: x.id }; } }) }));
 vi.mock("../../modules/projekte/qmFreigabe.js", async (orig) => ({ ...(await orig()), qmFreigabeRepository: rec("qm") }));
 vi.mock("../../modules/kraftstoff/repository.js", async (orig) => ({ ...(await orig()), kraftstoffRepository: rec("kr") }));
 vi.mock("../../modules/statistik/repository.js", async (orig) => ({ ...(await orig()), statistikRepository: rec("st") }));
@@ -86,10 +89,10 @@ const rufe = (praefix) => R.rufe.filter((r) => r[0].startsWith(praefix));
 
 // domaine → [Ablauf qui finit (événement), Ablauf suivant, geste, objet de l'événement, porte, porte inverse, champ attendu]
 const FALL = {
-  plan: ["D1.koordination.organisationAkzeptieren", "D1.koordination.organisationVorschlagen", "pl.koordination.organisationVorschlagen.organisationVorschlagen", { id: "TODO-1", organisationDeadline: "2026-12-21" }, "koord.todoOrganisation", "koord.todoOrganisationZurueckziehen", { id: "TODO-1" }],
+  plan: ["D1.koordination.organisationAkzeptieren", "D1.koordination.organisationVorschlagen", "pl.koordination.organisationVorschlagen.organisationVorschlagen", { id: "TODO-1", organisationDeadline: "2026-12-21" }, "koord.todoOrganisation", "koord.zurueckstellen", { id: "TODO-1" }],
   terrain: ["D4.phasec.checklistePruefen", "D4.phasec.kontrolle", "te.phasec.kontrolle.qmFreigabeErteilen", { vorlage: "VORLAGE-1", version: "2" }, "qm.freigabeErteilen", "qm.freigabeZurueckziehen", { vorlage: "VORLAGE-1" }],
   res: ["kraftstoff.ablauf.papierkorb", "kraftstoff.ablauf.leitstandPruefung", "rs.kraftstoff.ablauf.leitstandPruefung.belegPruefen", { belegId: "BELEG-1", betragFinal: "42,5" }, "kr.belegPruefen", "kr.pruefungWiederOeffnen", { belegId: "BELEG-1" }],
-  komm: ["D4.todo.aufgabeZuweisen", "D4.todo.zugewieseneAufgabeBearbeiten", "km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen", { id: "TODO-2", organisationDeadline: "2026-12-22" }, "koord.todoOrganisation", "koord.todoOrganisationZurueckziehen", { id: "TODO-2" }],
+  komm: ["D4.todo.aufgabeZuweisen", "D4.todo.zugewieseneAufgabeBearbeiten", "km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen", { id: "TODO-2", organisationDeadline: "2026-12-22" }, "koord.todoOrganisation", "koord.zurueckstellen", { id: "TODO-2" }],
   geld: ["D4.statistik.eigeneKosten", "D4.statistik.kostenZuordnung", "gd.statistik.kostenZuordnung.kostenmodellSetzen", { kategorie: "miete", wirkung: "fix", monat: "2026-12" }, "st.kostenmodellSetzen", "st.kostenmodellZuruecksetzen", { kategorie: "miete" }],
   ln: ["D2.ln.selbstHochladen", "D2.ln.zeitraum", "ln.ln.zeitraum.boxAkzeptieren", { tag: "2026-12-14", bi: "0", von: "08:00", bis: "16:00", baustelle: "BS-1", lnId: "LN-1" }, "lnm.boxAkzeptieren", "lnm.boxZuordnungAufheben", { tag: "2026-12-14" }],
   projekte: ["D2.bautagebuch.eintrag", "D2.bautagebuch.freigabe", "pj.bautagebuch.freigabe.freigeben", { id: "EINTRAG-1", schluessel: "foto-1" }, "btb.freigeben", "btb.freigeben", null],
