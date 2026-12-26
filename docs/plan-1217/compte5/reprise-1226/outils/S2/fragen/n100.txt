@@ -1,0 +1,101 @@
+lohn::für wen muss ich diesen monat noch den lohn fertig machen
+lohn::bei wem fehlt mir noch der stundensatz
+lohn::wie viele nachtstunden hatte der enno im dezember
+lohn::hat der linus noch einen vorschuss offen
+lohn::wer kriegt diesen monat feiertagszuschlag
+lohn::wie viel müssen wir ende des monats insgesamt an löhnen überweisen
+lohn::welche stundenzettel sind noch nicht freigegeben
+lohn::wer war im dezember krank und wie lange
+lohn::sind die abrechnungen vom november schon alle raus
+lohn::wieviel urlaub hat die alba noch dieses jahr
+lohn::gibt es jemand mit pfändung
+lohn::wer hat denn mehr wie zweihundert stunden gemacht
+verwaltung::welche verträge laufen im januar aus
+verwaltung::bei wem fehlt die steuer id
+verwaltung::wem seine aufenthaltserlaubnis läuft bald ab
+verwaltung::wer hat im januar geburtstag
+verwaltung::wer hat zuletzt bei uns angefangen
+verwaltung::welche unterlagen fehlen beim sverre noch
+verwaltung::wie viele leute haben wir zurzeit in vollzeit
+verwaltung::hat die cleo ihren arbeitsvertrag schon unterschrieben
+verwaltung::wer ist noch in der probezeit
+verwaltung::wie ist die adresse von dario
+verwaltung::welche krankmeldungen sind heute reingekommen
+verwaltung::wer hat noch keine krankenkasse angegeben
+fuhrpark::welches auto muss als nächstes zum tüv
+fuhrpark::wer hat gerade den kombi drei
+fuhrpark::ist der bus fünf schon wieder fahrbereit
+fuhrpark::wie viele autos sind heute unterwegs
+fuhrpark::welche autos hat keiner
+fuhrpark::was hat uns der kastenwagen eins dieses jahr gekostet
+fuhrpark::gab es diese woche einen schaden an einem auto
+fuhrpark::wer darf überhaupt keinen bus fahren
+fuhrpark::wann war der kleinwagen sieben zuletzt in der werkstatt
+fuhrpark::wem sein führerschein wurde schon länger nicht kontrolliert
+fuhrpark::welche versicherung läuft bald aus
+fuhrpark::hat jemand ein auto angefragt
+kraftstoff::wie viel haben wir im dezember getankt
+kraftstoff::welche tankbelege muss ich noch prüfen
+kraftstoff::wer hat am meisten sprit verbraucht
+kraftstoff::sind belege doppelt drin
+kraftstoff::wieviel liter hat der kombi drei im november gebraucht
+kraftstoff::was kostet uns der sprit im schnitt pro woche
+kraftstoff::welches auto säuft am meisten
+kraftstoff::wer hat noch einen beleg offen
+kraftstoff::war das tanken im november teurer wie im dezember
+material::was ist im lager bald alle
+material::wer hat noch ein funkgerät von uns
+material::was müssen wir nachbestellen
+material::wie viele warnwesten haben wir noch
+material::welche geräte müssen bald geprüft werden
+material::was ist heute alles raus gegangen
+material::welche miete läuft diese woche aus
+material::hat jemand was verloren gemeldet
+material::was liegt in musterstadt an material rum
+material::ist das absperrband für testdorf schon ausgegeben
+qm::welche abweichungen sind noch offen
+qm::welche maßnahmen sind überfällig
+qm::wer hat keine gültige unterweisung
+qm::bei welcher baustelle fehlt noch die kontrolle
+qm::wie viele mängel hatten wir im dezember
+qm::was fehlt uns noch fürs audit
+qm::wessen erste hilfe schein läuft ab
+qm::welche mängel sind am schlimmsten
+qm::wer ist für die offenen maßnahmen zuständig
+qm::sind alle nachweise vom enno in ordnung
+statistiker::welcher kunde bringt uns am meisten
+statistiker::wie viele stunden haben wir im november gearbeitet
+statistiker::war der november besser wie der oktober
+statistiker::auf welcher baustelle haben wir am meisten stunden
+statistiker::wie hoch sind die lohnkosten im dezember
+statistiker::wie viele schichten waren im dezember nachts
+statistiker::welcher monat war am teuersten
+statistiker::wie viel verdienen wir an musterstadt
+statistiker::wie viele leute arbeiten im schnitt am tag
+projektmanager::welche projekte laufen gerade
+projektmanager::welches projekt ist im verzug
+projektmanager::wie viele stunden sind bei übung eins noch übrig
+projektmanager::welche nachträge sind noch offen
+projektmanager::wann fängt projekt übung drei an
+projektmanager::wer ist der ansprechpartner bei kunde zwei
+projektmanager::ist probeheim nächste woche voll besetzt
+projektmanager::welche projekte haben keinen auftrag hinterlegt
+projektmanager::was ist diese woche alles fällig
+lnb::welche leistungsnachweise fehlen noch
+lnb::hat musterstadt den nachweis von letzter woche unterschrieben
+lnb::welche nachweise kann ich heute verschicken
+lnb::wie viele nachweise sind im dezember abgelehnt worden
+lnb::wo fehlt noch eine unterschrift vom kunden
+lnb::welcher teamleiter hat noch nicht abgegeben
+unterkunft::wo ist heute noch ein bett frei
+unterkunft::wer zieht diese woche aus
+unterkunft::was kostet uns haus übungsblick im monat
+unterkunft::wer braucht nächste woche noch eine unterkunft
+unterkunft::ist in der pension probe was kaputt
+teamleiter::wer ist morgen in meiner schicht
+teamleiter::was habe ich heute noch zu erledigen
+teamleiter::hat sich heute jemand krank gemeldet
+teamleiter::wann ist meine nächste schicht
+teamleiter::ist mein leistungsnachweis schon durch
+fahrgemeinschaft::wer fährt morgen den linus
+fahrgemeinschaft::welches auto fährt morgen nach musterstadt

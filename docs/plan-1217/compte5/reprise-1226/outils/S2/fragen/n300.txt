@@ -1,0 +1,108 @@
+chefin::was ist heut das wichtigste
+chefin::wer hat den höchsten krankenstand
+chefin::wie viele rechnungen haben wir im dezember geschrieben
+chefin::wem gehört das projekt übung zwei
+chefin::was verdienen wir an musterstadt
+chefin::was kostet mich die testdorf baustelle am tag
+chefin::wie viele leute brauchen wir nächste woche
+chefin::wer hat gestern gefehlt
+chefin::ist die woche schon voll geplant
+chefin::hat der kunde eins schon gezahlt
+chefin::wie viele schichten haben wir dieses jahr gemacht
+chefin::was steht in den nächsten tagen an
+chefin::wo hakt es gerade
+chefin::wie lange reicht die arbeit noch
+chefin::wer ist mein bester mitarbeiter
+chefin::was hat uns der enno im november gekostet
+chefin::wo sparen wir am meisten
+master::wer ist gerade online
+master::wer darf rechnungen sehen
+master::welche profile gibt es
+master::wer hat zuletzt was geändert
+master::läuft alles
+master::wie viele nutzer haben wir
+master::welche rechte hat der einsatzleiter
+master::wer hat sich noch nie angemeldet
+einsatzleiter::wer kann morgen noch arbeiten
+einsatzleiter::wen hab ich für montag vergessen
+einsatzleiter::ist jemand doppelt eingeplant
+einsatzleiter::wer hat morgen noch nicht zugesagt
+einsatzleiter::hat der arvid genug pause zwischen den schichten
+einsatzleiter::wer macht am 23. nachtschicht
+einsatzleiter::wie viele sipos fehlen mir nächste woche
+einsatzleiter::wann war der dario das letzte mal in testdorf
+einsatzleiter::wer war schon mal in übungstal
+einsatzleiter::welche baustelle hat morgen keinen teamleiter
+einsatzleiter::wer hat am 24. frei
+einsatzleiter::wer wohnt am nächsten an musterstadt
+einsatzleiter::wann hört die schicht in modellingen auf
+einsatzleiter::wer hat sich heute krank gemeldet
+einsatzleiter::brauchen wir für montag noch ein auto
+einsatzleiter::wie viele tage am stück arbeitet der sverre schon
+teamleiter::wann fangen wir morgen an
+teamleiter::wer ist morgen in testdorf dabei
+teamleiter::hat der kunde schon unterschrieben
+teamleiter::wo ist der treffpunkt morgen
+teamleiter::hab ich heute jemand der erste hilfe kann
+teamleiter::wen ruf ich an wenn was passiert
+teamleiter::was muss ich heute noch machen
+verwaltung::wie viele urlaubstage hat der enno noch
+verwaltung::wann hat die elif geburtstag
+verwaltung::wer hat bald jubiläum
+verwaltung::wer braucht eine neue schulung
+verwaltung::hat jeder seine warnweste unterschrieben
+verwaltung::von wem fehlt noch die krankmeldung
+verwaltung::wie viele leute sind heute im urlaub
+verwaltung::welche verträge laufen aus
+verwaltung::wer ist seit wann krank
+lohn::wie viel nachtzuschlag kriegt der joris
+lohn::stimmt der lohn vom linus
+lohn::was hat sich seit letzten monat geändert
+lohn::wer hat am wochenende gearbeitet
+lohn::wie viele stunden hat der arvid im november
+lohn::wer bekommt diesen monat am meisten
+lohn::was fehlt noch für den abschluss
+lohn::hat der enno minusstunden
+fuhrpark::wann muss der kombi drei zum tüv
+fuhrpark::wer hat das meiste an schaden gemacht
+fuhrpark::welche protokolle fehlen noch
+fuhrpark::was kostet uns der kastenwagen eins im monat
+fuhrpark::ist der bus fünf versichert
+fuhrpark::wer hat den schlüssel vom kombi drei
+fuhrpark::wie viele leute passen in den bus fünf
+kraftstoff::wie viel sprit hat der kastenwagen eins verbraucht
+kraftstoff::was haben wir letzten monat getankt
+kraftstoff::ist der beleg vom linus da
+kraftstoff::welche anfragen hab ich abgelehnt
+material::wie viele absperrbaken haben wir noch
+material::was muss ich nachbestellen
+material::wer hat das gsm r
+material::was geht morgen raus
+material::was liegt am längsten draußen
+qm::wann ist das nächste audit
+qm::welche maßnahme ist über der zeit
+qm::wie viele mängel sind schon zu
+qm::was kommt immer wieder vor
+qm::wer hat die unterweisung nicht
+statistiker::wie viel gewinn haben wir dieses jahr
+statistiker::was war der stärkste monat
+statistiker::wie viele stunden hatten wir im november
+statistiker::welcher kunde bringt am meisten
+statistiker::vergleich mal november und oktober
+projektmanager::wie weit ist projekt übung eins
+projektmanager::wer ist der ansprechpartner bei übung zwei
+projektmanager::welche projekte laufen gerade
+projektmanager::hat übung eins schon alle unterlagen
+projektmanager::wie viele leute braucht übung drei
+lnb::wie viele nachweise haben wir im dezember
+lnb::wer schickt immer zu spät
+lnb::was hat der kunde abgelehnt
+lnb::welche nachweise können auf die rechnung
+unterkunft::wer zieht diese woche aus
+unterkunft::was kostet uns ein bett pro nacht
+unterkunft::hat jeder in musterstadt ein bett
+unterkunft::wem gehört die pension probe
+fahrgemeinschaft::wer fährt morgen wen
+fahrgemeinschaft::wie viele autos fahren morgen
+fahrgemeinschaft::fährt morgen jemand allein
+fahrgemeinschaft::wann ist morgen abfahrt
