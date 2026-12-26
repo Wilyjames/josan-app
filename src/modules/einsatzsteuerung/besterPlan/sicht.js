@@ -45,9 +45,6 @@ export function fahrzeugeAus(stand) {
   return (id) => m.get(txt(id)) || "";
 }
 
-/** Le pas d'une ligne, à l'écran : rien n'est encore inscrit (le Chef, 26.12). `tut` garde ses mots : le dossier du Smart en fait son empreinte (smartDossier.js#fassung). PUR. */
-export const tutWort = (t) => txt(t).replace(/^springt ein als (.+)$/, "könnte als $1 einspringen").replace(/^fährt (.+)$/, "könnte $1 fahren");
-
 /**
  * @param V       le résultat de `vorschlagen` (ou null : rien n'est lu)
  * @param titelVon (option) => son titre, comme dans la ville (direkt/teile/motoren.js#optionsTitel)

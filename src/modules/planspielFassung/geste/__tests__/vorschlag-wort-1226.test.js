@@ -18,11 +18,11 @@ describe('Vorschlag und Ja', () => {
     expect(wegFuerVerlauf(wahl)).toMatchObject({ titel: 'Ersatz: die Person springt ein', nur: 'die Person springt ein' })
   })
   it('Motor, Zwilling, Nacht und Ersatz: vor dem Ja könnte, danach dieselbe Kennung wie vorher', async () => {
-    const [{ wegTitel }, { tutWort }, { aufgabeAus }, { kennungVon }] = await Promise.all([import('../../../zwillingNeu/entscheidung/worte.js'), import('../../../einsatzsteuerung/besterPlan/sicht.js'), import('../../../zwillingFolgen/kette.js'), import('../einmal.js')])
+    const [{ wegTitel }, { aufgabeAus }, { kennungVon }] = await Promise.all([import('../../../zwillingNeu/entscheidung/worte.js'), import('../../../zwillingFolgen/kette.js'), import('../einmal.js')])
     const w = wegTitel('1 Person könnte einspringen, 1 Fahrzeug würde wechseln', [{ name: 'Ida Beispiel' }], [{ name: 'XX-UE 1' }])
     expect(w).toBe('Ida Beispiel könnte einspringen, XX-UE 1 käme dazu'); expect(alsGetan(w)).toBe('Ida Beispiel springt ein, XX-UE 1 kommt dazu')
     expect(kennungVon(alsGetan(w))).toBe(kennungVon('Ida Beispiel springt ein, XX-UE 1 kommt dazu'))
-    expect([tutWort('springt ein als Helfer'), tutWort('fährt XX-UE 1'), tutWort('Bett suchen')]).toEqual(['könnte als Helfer einspringen', 'könnte XX-UE 1 fahren', 'Bett suchen'])
+    expect([alsVorschlag('springt ein als Helfer'), alsVorschlag('fährt XX-UE 1'), alsVorschlag('Bett suchen')]).toEqual(['könnte als Helfer einspringen', 'könnte XX-UE 1 fahren', 'Bett suchen'])
     const a = (titel) => aufgabeAus({ sicht: { loesung: { da: true } }, plan: { titel, zeilen: [] }, schluessel: 'k' })
     expect(a('1 Person könnte einspringen').clientRequestId).toBe(a('1 Person springt ein').clientRequestId)
   })

@@ -159,7 +159,7 @@ describe("T2 · à l'écran (FolgenZeile) et la feuille « Übernehmen »", () =
     const alle = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts, onNehmen: nichts, onStadt: nichts }));
     expect(alle).toContain('data-anker="zwilling.folgen"');
     expect(alle).toContain(">15 Std.<");
-    expect(alle).toContain("Davon bleibt nichts offen.");
+    expect(alle).toContain("Davon bliebe nichts offen."); expect(alle).toContain(">Vorschlag</b>"); expect(alle).not.toContain("springt ein");
     for (const g of ["folgen-uebernehmen", "folgen-ansehen", "folgen-stadt"]) expect(alle).toContain(`data-geste="${g}"`);
     expect(alle).not.toContain("zwilling.folgen.auf");
     const nurLesen = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", onAuf: nichts }));

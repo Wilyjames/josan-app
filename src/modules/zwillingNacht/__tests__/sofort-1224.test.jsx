@@ -111,7 +111,7 @@ describe("„Übernehmen“: das Blatt der App, nichts geht vorher hinaus", () =
     const pr = planPruefenMitErgebnis({ stand, heute: DI }, { art: "person", id: "p1", tag: DI }), s = sofortSicht(pr, namen);
     const html = renderToStaticMarkup(<SofortBild sicht={s} onNehmen={() => {}} onSpaeter={() => {}} />);
     expect(html).toContain("Ersatzplan für Person p1"); expect((html.match(/btn-prim/g) || []).length).toBe(1);
-    expect(html).toContain("Später"); expect(html).toMatch(/könnte als .+ einspringen/);
+    expect(html).toContain("Später"); expect(html).toMatch(/könnte als [^<]+ einspringen/); expect(html).toContain(">Vorschlag</b>"); expect(html).not.toContain("springt ein");
     expect(renderToStaticMarkup(<SofortBild sicht={null} />)).toBe("");
   });
 });

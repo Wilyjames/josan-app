@@ -5,7 +5,7 @@
 //  Mêmes données, mêmes gestes, mêmes ancres que la réponse d'hier : seul l'ordre et l'habit changent (ruhig.css). Ce composant n'écrit rien.
 // ============================================================
 import { Fragment, useEffect, useRef, useState } from "react"; import { zielWuenschen } from "../../../lib/navigation/zielWunsch1226.js";
-import { tt } from "../../../i18n.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { tt } from "../../../i18n.js";
 import { BLOCK_SICHTBAR, gliedern } from "../../../lib/assistent/lesart.js";
 import { URTEIL } from "../../../lib/assistent/rueckmeldung.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx";
@@ -73,6 +73,10 @@ async function inAblage(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
+/** 26.12. (ordre du Chef) : une réponse qui propose un plan ou un Ersatz porte la même étiquette que la carte de Smart. Rien n'y est inscrit : le Ja vient après. */
+const SCHLAEGT_VOR = new Set(["zwilling_ersatz", "zwilling_wege", "zwilling_drei_plaene"]), VORSATZ = /^Vorschlag, (\p{L})/u;
+const istVorschlag = (f) => f.art === "antwort" && !f.fertig && (f.saetze || []).some((s) => SCHLAEGT_VOR.has(s.block) || (s.kopf && VORSATZ.test(s.text)));
+
 /**
  * @param {object}   p.eintrag    der Eintrag des Gesprächs
  * @param {string}   p.zeit       die Uhrzeit, schon lesbar
@@ -85,7 +89,7 @@ const DATEI_KNOPF = new Set(["als-excel", "als-pdf", "schichtliste"]);
 export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, relais = null, onRelais = null, gehZu = null, verstanden = null, extra = null, onAendern = null, urteil = null, kennzahl = null }) {
   const [quelle, setQuelle] = useState(false), [kopiert, setKopiert] = useState(null), uhr = useRef(0);
   useEffect(() => () => clearTimeout(uhr.current), []);
-  const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
+  const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), vor = istVorschlag(f), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
   const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag")), vorschlaege = loest && !f.fertig ? [] : f.vorschlaege || [];
   const quellen = [...new Set([g.kopf && g.kopf.quelleText, ...g.bloecke.flatMap((b) => b.quellen)].filter(Boolean))], ansicht = f.herkunft && f.herkunft.ansicht && typeof gehZu === "function" ? f.herkunft.ansicht : null;
   const hatVerstanden = !!(verstanden && eintrag.e && Array.isArray(eintrag.e.verstanden) && eintrag.e.verstanden.length), hatQuelle = !!(quellen.length || f.herkunft || hatVerstanden);
@@ -100,9 +104,10 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   return (
     <article className="jr" data-anker={anker} data-art={f.art}>
       <span className="jr-w" aria-hidden="true">{tt("W")}</span>
-      <div className="jr-in">
+      <div className="jr-in" data-vorschlag={vor ? "" : undefined}>
+        {vor ? <VorschlagMarke /> : null}
         {annahme ? <p className="jr-annahme" data-anker="assistent.annahme">{tt("Ich habe")} „{annahme}“ {tt("verstanden.")}{onAendern ? <> <button type="button" onClick={() => onAendern(annahme)}>{tt("Ändern")}</button></> : null}</p> : null}
-        {g.kopf ? <p className="jr-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{mitTelefon(g.kopf.text)}</p> : null}
+        {g.kopf ? <p className="jr-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{mitTelefon(vor ? g.kopf.text.replace(VORSATZ, (_, b) => b.toUpperCase()) : g.kopf.text)}</p> : null}
         {bloecke.map((b) => <Zeilen key={b.id} b={b} onTun={zeileTun} inZeile={inZeile} G={G} />)}
         {g.hinweise.length ? <div className="jr-hinweise" data-anker="assistent.hinweise">{g.hinweise.map((s, i) => <p key={i} data-anker="assistent.grenze">{s.text}</p>)}</div> : null}
         {g.rueckfrage ? <p className={g.kopf ? "jr-frage" : "jr-kopf"} data-anker="assistent.rueckfrage">{g.rueckfrage.text}</p> : null}

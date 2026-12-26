@@ -4,7 +4,7 @@
 //  le plan et demande le Ja. Rien à décider : ce composant ne rend rien.
 // ============================================================
 import { useState, useSyncExternalStore } from "react";
-import { tt } from "../../i18n.js";
+import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { eiltStand, eiltAbonnieren, eiltGetan, eiltGetanAbonnieren, eiltGetanMelden } from "./eilt.js";
 import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js"; import { alsGetan } from "../planspielFassung/vorschlagWort.js";
@@ -36,9 +36,10 @@ export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, 
         <button type="button" className="btn-ghost" data-geste="ersatz-eilt-zurueck" onClick={() => onZurueck(x)}>{tt("Rückgängig")}</button>
       </div>
     </section>))}{offen.map((x) => { const l = lauf[x.key] || {}, laeuft = l.stand === "laeuft"; return (
-    <section key={x.key} className="zee no-print" data-anker="lage.ersatz-eilt" aria-label={tt("Ersatz jetzt entscheiden")}>
+    <section key={x.key} className="zee no-print" data-anker="lage.ersatz-eilt" data-vorschlag={(x.ersatz || []).length ? "" : undefined} aria-label={tt("Ersatz jetzt entscheiden")}>
+      {(x.ersatz || []).length ? <VorschlagMarke noch={NICHT_EINGETRAGEN} /> : null}
       <LinienIcon name="schild" size={20} />
-      <p role="status"><b>{tt("Ersatz jetzt entscheiden")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}{tt(x.satz)}{l.stand === "zurueck" ? <span className="zee-wer">{tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</span> : null}{l.fehler ? <span className="zee-fehl" role="alert">{tt(l.fehler)}</span> : null}</p>
+      <p role="status"><b>{tt("Ersatz jetzt entscheiden")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(alsVorschlag(z))}</span>)}{tt(x.satz)}{l.stand === "zurueck" ? <span className="zee-wer">{tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</span> : null}{l.fehler ? <span className="zee-fehl" role="alert">{tt(l.fehler)}</span> : null}</p>
       <div className="zee-tun">
         {onTun && (x.ersatz || []).length ? <button type="button" className="btn-prim" data-geste="ersatz-eilt-einsetzen" disabled={laeuft} onClick={() => onTun(x)}>{laeuft ? tt("Wird eingesetzt") : `${x.ersatzName || tt("Ersatz")} ${tt("einsetzen")}`}</button> : null}
         <button type="button" className={onTun && (x.ersatz || []).length ? "btn-ghost" : "btn-prim"} data-geste="ersatz-eilt-uebernehmen" onClick={() => onPlan(x.panne)}>{tt("Ersatzplan ansehen")}</button>

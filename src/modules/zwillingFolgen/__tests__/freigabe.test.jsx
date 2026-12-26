@@ -9,7 +9,7 @@ const lauf = (o = {}) => { const folge = [], toast = vi.fn(), motor = { wegeTun:
 describe("Einsatz freigeben : die Zeile", () => {
   it("die Worte : Schichten, Tage, wer, was mitkommt", () => {
     const s = freigabeSicht({ wege: [WEG], weeks }, { frei: false, weeks }), t = html(<FolgenZeile sicht={s} fall="Wenn freigegeben" onNehmen={() => {}} nehmenText="Freigeben und Ada Probe einsetzen" />).replace(/<style>.*?<\/style>/s, "").replace(/<[^>]+>/g, "|");
-    expect(t.replace(/\|+/g, "|")).toBe("|Wenn freigegeben|2 Schichten|werden dann frei: 29.12. und 30.12. |Ada Probe|: 2 Nächte Haus Süd|Freigeben und Ada Probe einsetzen|");
+    expect(t.replace(/\|+/g, "|")).toBe("|Vorschlag|Es ist noch nichts eingetragen.|Wenn freigegeben|2 Schichten|werden dann frei: 29.12. und 30.12. |Ada Probe|: 2 Nächte Haus Süd|Freigeben und Ada Probe einsetzen|");
     expect(tageWort(["W|0|0", "W|0|1", "W|0|2", "W|0|3"], weeks)).toBe("28.12. bis 31.12."); expect(freigabeSicht({ wege: [], grund: "Hier fehlt niemand mehr." }, {})).toBe(null); expect(freigabeSicht({ wege: [], offen: true, grund: "Dafür ist gerade niemand frei." }, {}).satz).toBe("Dafür ist gerade niemand frei.");
   });
   it("eine Zeile je Person ; was niemandem gehört, steht darunter", () => {

@@ -11,12 +11,12 @@
 //  Le calcul part après l'affichage (imLeerlauf) et son code n'est chargé qu'alors. Clé éteinte : ce composant ne rend rien et ne lit rien.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
-import { besterPlanSicht, tutWort, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
 import { schichtenOhneFunktion } from "../../../lib/planung/wochenVorschlag.js";
 import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { sendenSicht } from "../../zwillingFolgen/sicht.js";
@@ -100,11 +100,12 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
   </div>;
   return (<>
     <style>{CSS}</style>
-    <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
+    <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" data-vorschlag="" aria-label={tt("Besserer Plan möglich")}>
+      <VorschlagMarke />
       <div className="bpvs-kopf">
         <div className="bpvs-satz" role="status">
-          <span className="bpvs-zahl">{sicht.zahl} besetzt</span>
-          <span className="bpvs-was">{tt("Besserer Plan möglich")}{sicht.titel ? <>: {tt(sicht.titel)}</> : null}</span>
+          <span className="bpvs-zahl">{sicht.zahl} {tt("mehr möglich")}</span>
+          <span className="bpvs-was">{tt("Besserer Plan möglich")}{sicht.titel ? <>: {tt(alsVorschlag(sicht.titel))}</> : null}</span>
         </div>
         {auf ? null : tun}
       </div>
@@ -118,7 +119,7 @@ export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, on
             <span className="bpvs-zeile">
               <span className="bpvs-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span>
               <span>{z.ort}</span>
-              <span><span className="bpvs-wer">{z.wer}</span> {z.tut.map((x) => tt(tutWort(x))).join(" · ")}</span>
+              <span><span className="bpvs-wer">{z.wer}</span> {z.tut.map((x) => tt(alsVorschlag(x))).join(" · ")}</span>
             </span>
           </label></li>))}</ul>
         {(sicht.klaeren || []).length > 0 && <><h4>{tt("Noch zu klären")}</h4>{sicht.klaeren.map((k, i) => (
