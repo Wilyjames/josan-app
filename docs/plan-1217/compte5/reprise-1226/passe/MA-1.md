@@ -234,3 +234,8 @@ Ordre transmis par COORD sans texte exact dans le fichier du Chef : remettre dan
 **Trouvé, pour MA-3** : « Bin eingeschlafen und hab den Faden verloren » demande si quelqu'un est en danger (112).
 **Pièges** : le premier git fetch du dépôt prend plus de cinq minutes ; un clone `--depth 1` de sa branche prend 90 secondes, mais `komplemente.mjs` y demande d'abord `git fetch --depth=1 origin c8df5beecde52e0155b71b0b6f275f20b99043f1`. Dans une expression avec `iu`, `\p{Lu}` prend aussi les minuscules.
 **Ensuite** : brancher la fonction dans AssistentFrage dès que COORD a les poids, puis la partie 5, points 3 à 7.
+
+### 16:30
+- Lot `c4/ma-1-halb-1226` : tête **c175ba5fe81**, vert, joué dans l'app, inscrit dans « À poser ».
+- Côté Team : `c4/ma-team-weiter-1226`, tête **064de7a84f0** (réuni avec d044f10c6f2 de SMART-3), clé `zwilling:vier_apps_1226` éteinte. Fichiers : `src/modules/dispoteam/komm/{weiterTeam.js,weiterTeamHaken.js,WeiterTeam.jsx,weiterTeam.css}`. Pas encore vu dans l'app. Manque : les messages dans le chat d'une Baustelle.
+- Un dossier réduit (sparse) doit contenir `docs/v2-1216/quellen` et `docs/schalter`, sinon les essais au navigateur sont rouges à tort.
