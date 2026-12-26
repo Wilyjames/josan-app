@@ -11,6 +11,7 @@ function Szene() {
   return <div className="shell"><div className="content"><div className="zn lgn"><LageKasten><section className="lage start-seite sx" data-anker="lage.rest" style={{ display: "flex", flexDirection: "column" }}>
     {da ? <section data-anker="lage.lang" style={{ display: "flex", flexDirection: "column" }}><h3>Lang</h3><Zeilen n={n} wort="lang" /></section> : null}
     <section data-anker="lage.kurz"><h3>Kurz</h3><Zeilen n={3} wort="kurz" /></section>
+    <section data-anker="lage.text"><h3>Text</h3><p style={{ height: 500 }}>Nur ein Satz.</p></section>
     <section data-anker="start.aufgaben"><h3>Deine Aufgaben</h3><Zeilen n={20} wort="aufgabe" /></section>
   </section></LageKasten></div></div></div>;
 }

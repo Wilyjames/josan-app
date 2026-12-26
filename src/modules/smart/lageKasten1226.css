@@ -2,13 +2,13 @@
 .lk-knopf{display:none}
 @media screen and (max-width:620px){
  .lgn .lage.sx.start-seite [data-kasten]{position:relative}
- .lgn .lage.sx.start-seite [data-kasten=zu]{max-height:12rem;overflow:hidden;border-radius:1rem}
+ .lgn .lage.sx.start-seite [data-kasten=zu]{max-height:var(--lk-hoch,12rem);overflow:hidden;border-radius:1rem}
  /* une colonne souple rétrécirait ses cartes au lieu de déborder : la hauteur entière doit rester mesurable */
  .lgn [data-kasten]>*{flex-shrink:0}
  .lgn [data-kasten]>.lk-knopf{display:flex;align-items:center;justify-content:center;gap:.25rem;box-sizing:border-box;width:100%;min-height:2.75rem;margin:0;padding:0 .75rem;border:0;color:var(--tx);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer}
  .lgn [data-kasten=auf]>.lk-knopf{background:none;flex:none}
- /* les dernières lignes s'effacent dans la couleur de la carte */
- .lgn [data-kasten=zu]>.lk-knopf{position:absolute;inset:auto 0 0;z-index:4;height:3.5rem;padding-top:.75rem;background:linear-gradient(transparent,var(--flaeche,var(--card)) 1rem)}
+ /* la coupe tombe entre deux lignes (schnittVon) ; le bouton couvre le reste dans la couleur de la carte */
+ .lgn [data-kasten=zu]>.lk-knopf{position:absolute;inset:auto 0 0;z-index:4;height:3rem;background:var(--flaeche,var(--card))}
  .lgn [data-kasten]>.lk-knopf small{font-size:var(--fs-sm);font-weight:500;color:var(--tx-muted)}
  .lgn [data-kasten]>.lk-knopf:focus-visible{outline:.125rem solid var(--gold-deep,currentColor);outline-offset:-.25rem;border-radius:1rem}
  /* l'air entre les blocs : le même partout ; les marges propres de quelques blocs s'y ajoutaient */
