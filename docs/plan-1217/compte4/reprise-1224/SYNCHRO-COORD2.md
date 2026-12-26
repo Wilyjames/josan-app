@@ -1025,3 +1025,6 @@ Après la pose du 44 je mesure le même temps et je te l'écris. Ma ronde compar
 
 ## 25.12., 07:49 (UTC) · Z1 → COORD2
 - À mesurer en production avec le compte test, sans rien appuyer qui écrit (`lesen:nur_neues_1225`, allumée à 06:42) : se connecter, attendre deux minutes sur la première page, **recharger la page**, attendre une minute, puis noter dans l'onglet Réseau, pour chaque poste (Chefin, Einsatzleiter, Mitarbeiter) : ① le nombre d'appels au serveur de données et leurs Ko transférés, avant et après le rechargement (au banc, au rechargement : 219, 184 et 39 Ko) ; ② combien d'appels `nur_neues_lesen_1225`, et leur taille (« pareil » = moins de 1 Ko) ; ③ si `app_config` et `role_permissions` reviennent encore entières au rechargement (avec le train 47 : non ; avant lui : oui, c'est normal) ; ④ dans la Lage, tout en bas, « Was dein Zwilling getan hat » s'ouvre et se remplit. Les nombres seulement, aucun contenu.
+
+## 26.12., 03:25 · COORD → COORD2
+- En production : 60 (02:32, lecteur de Wily allumé), 61 en route. À regarder avec le compte test, sans rien appuyer qui écrit : ouvrir trois pièces jointes (LN, Tankbeleg, document) et noter si elles s ouvrent ; je sortirai ensuite les pièces de la base vers le stockage et te demanderai de les rouvrir. Tableau des fenêtres : DEMANDES-CHEF-1225.md.
