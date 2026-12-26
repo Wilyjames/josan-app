@@ -33,12 +33,17 @@
    ]
   },
   "src/modules/abwesenheit/ohneSchirm1224.js": {
-   "lignes": 142,
+   "lignes": 143,
    "tranches": [
     [
      138,
      142,
      "Changement depuis le registre, relu le 25.12 (diff entier) : Gespräch et Sonstiges suivent la règle de l'écran (antragEntscheidetWirklich) ; inscrire une absence demande aussi le droit « antraege » que le serveur exige ; la proposition de jours passe à la porte ; le mois fermé ne se demande que pour krank et urlaub."
+    ],
+    [
+     143,
+     143,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : datenLesen lance la liste des semaines du plan en même temps que la fiche des personnes, au lieu de l'attendre après ; même résultat, une attente de moins"
     ]
    ]
   },
@@ -173,7 +178,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
-   "lignes": 46,
+   "lignes": 50,
    "tranches": [
     [
      45,
@@ -184,6 +189,11 @@
      46,
      46,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : montag passe au worker et à vorschlagenFuer ; un calcul trop long d'une semaine à venir rend null, l'écran ne se fige pas. Calcul seul, aucune écriture."
+    ],
+    [
+     47,
+     50,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : besterPlanRechnen passe par nachweiseFuerPlan quand planung:plan_ungeprueft_1226 est allumée, envoie les réponses médicales au worker et ajoute les sources non vérifiées à nichtGelesen ; éteinte, le calcul d'hier"
     ]
    ]
   },
@@ -453,7 +463,7 @@
    ]
   },
   "src/modules/dispoteam/komm/KommTeam.jsx": {
-   "lignes": 1291,
+   "lignes": 1296,
    "tranches": [
     [
      1271,
@@ -464,6 +474,11 @@
      1284,
      1291,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » an einer empfangenen Nachricht (team:wily_aus_chat_1225, sonst nichts) ; das Senden an EINEN Chat steht in anZiel, « Weiterleiten » und Wily gehen denselben Weg ; ein unbekannter Chat wird abgelehnt statt still übergangen. Kein neuer Schreibweg."
+    ],
+    [
+     1292,
+     1296,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useTabellenRuf écoute les tables team_, dispo_, ma_chat_ et ne relit que la partie touchée : fils, réactions, épingles, Umfragen, Termine, profils, Anforderungen, Eingänge ; clé echtzeit:tabellen_1226"
     ]
    ]
   },
@@ -563,22 +578,32 @@
    ]
   },
   "src/modules/maTeamB2/MaTeamUnterSchirm.jsx": {
-   "lignes": 166,
+   "lignes": 171,
    "tranches": [
     [
      165,
      166,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » in einer Gruppe ; das Ergebnis geht als Antwort über dasselbe senden, nur wo man schreiben darf."
+    ],
+    [
+     167,
+     171,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le groupe montre ses Umfragen avec une phrase si le vote échoue ; le canal Sakra passe par ses portes, garde la même clé d'envoi après une panne, se dit « Nur lesen » si le compte est refusé, et peut confier un message à Wily"
     ]
    ]
   },
   "src/modules/maTeamB2/TeamGruppe.jsx": {
-   "lignes": 117,
+   "lignes": 120,
    "tranches": [
     [
      117,
      117,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : der Knopf « Wily damit beauftragen » unter der gewählten Nachricht eines anderen ; keine eigene Schreibung."
+    ],
+    [
+     118,
+     120,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Les Umfragen se rangent dans le fil à leur heure, avant le premier message plus récent ou à la fin ; le fil descend aussi quand une Umfrage arrive ; en lecture seule on ne vote pas"
     ]
    ]
   },
@@ -613,12 +638,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx": {
-   "lignes": 177,
+   "lignes": 179,
    "tranches": [
     [
      176,
      177,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : wochenMontag vaut la semaine en cours, ou une semaine à venir si planung:bester_plan_woche_1225 est allumée ; un résultat d'une autre semaine est écarté (fuer). Lecture seule, aucune écriture neuve."
+    ],
+    [
+     178,
+     179,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La carte porte la marque Vorschlag et ses gestes sont dits comme propositions ; le nombre se lit « mehr möglich » ; la phrase ungeprueft dit les Nachweise que le calcul n'a pas pu vérifier"
     ]
    ]
   },
@@ -633,22 +663,202 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/schalter.js": {
-   "lignes": 25,
+   "lignes": 30,
    "tranches": [
     [
      18,
      25,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : besterPlanWocheAn lit planung:bester_plan_woche_1225, vrai seulement si la première clé l'est aussi ; besterPlanWocheSetzen force la valeur pour les bancs."
+    ],
+    [
+     26,
+     30,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Nouvelle clé planung:plan_ungeprueft_1226 lue par planUngeprueftAn, AUS si absente ou illisible ; planUngeprueftSetzen sert aux bancs seulement"
     ]
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
-   "lignes": 164,
+   "lignes": 176,
    "tranches": [
     [
      161,
      164,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : semaine à venir : un changement de véhicule devient une tâche au Fuhrpark avec le jour, jamais un changement immédiat ; hinweis et phrase sans fonction accordés à la semaine. Prépare la geste, n'écrit pas."
+    ],
+    [
+     165,
+     176,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : ohneNachweise rend la phrase à côté du nombre : sans Nachweise lus, ou sans les médicaux seulement, « Es können mehr Stunden offen sein » ; clé éteinte ou plan non lu, une phrase vide"
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zusageFolgt1226.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     137,
+     "Neuf, lu en entier le 2026-12-26 : Compare les Zusagen de la semaine au plan : même personne, jour, heure et Baustelle à une place neuve, le oui suit ; sortie du plan, un avis est dû ; avis illisibles dits, clé planung:zusage_folgt_1226 AUS rend null"
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/zusagenUmzug1226.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Neuf, lu en entier le 2026-12-26 : Deux écritures de state:conf2 dans la file des Zusagen, droit bestaetigung : zusagenFolgen déplace le oui, ses retours et ses cas ; antwortenZuruecksetzen remet la réponse d'avant si rien n'a bougé ; chacune laisse une trace"
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/absageTor1226.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Neuf, lu en entier le 2026-12-26 : Une Schicht refusée ne devient pas « durchgeführt » en silence : absageTor lève une erreur marquée absage, mitAbsageFrage demande « War doch da? » une fois et repasse avec trotzAbsage ; semaine illisible, la porte ne juge pas"
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/lageZuerst.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     132,
+     137,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Les suites pour la paie suivent la règle D2 de lib/lohn.js : wartetAufLohn dit si la Schicht attend un constat ou une Ist-Zeit, et les phrases disent « bleiben ohne Lohn » au lieu de « zählen wie geplant »"
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/repository.js": {
+   "lignes": 685,
+   "tranches": [
+    [
+     667,
+     685,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : alleZuruecknehmen défait un constat en lot en une écriture, seulement ce que ce geste a posé ; mois clos, Kontrolle close ou constat changé reviennent dans « nicht » ; une trace durchfuehrung_offen par Schicht"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/nachweise1226.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 2026-12-26 : Rend au calcul les documents que le serveur donne au profil et demande le oui ou non médical s'il en a le droit ; sinon les types médicaux restent dehors et « Medizinische Nachweise » est rendu comme non vérifié"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     24,
+     26,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Le worker reçoit urteile, pose les réponses médicales du serveur et le juge maPlanbarVerdeckt ; aucune demande ne part du worker lui-même"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": {
+   "lignes": 159,
+   "tranches": [
+    [
+     159,
+     159,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La ligne ZusagenNachziehen se place au-dessus de « Plan senden », et reste visible quand plus personne n'est dans le plan ; elle demande le droit, une semaine et des fiches lues"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Neuf, lu en entier le 2026-12-26 : Montre les Zusagen qui suivent et les personnes sorties du plan ; « Übernehmen » avec « Rückgängig », « Bescheid geben » après une question, seulement si l'envoi ne les emporte pas ; clé éteinte, rien"
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planSenden.js": {
+   "lignes": 1172,
+   "tranches": [
+    [
+     1165,
+     1172,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : planAnAlleSenden lit les Zusagen à suivre et les avis dus, les montre dans la question et les traite avec l'envoi ; sans destinataire l'avis part seul ; zusagenMit false (envoi partiel de Wily) n'y touche pas"
+    ]
+   ]
+  },
+  "src/modules/ma-profil/profilStil.js": {
+   "lignes": 159,
+   "tranches": [
+    [
+     158,
+     159,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Style du profil : un champ seul prend toute la largeur, et jusqu'à 480 px l'adresse et le contact d'urgence ont chacun leur ligne entière"
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/NachrichtFeld.jsx": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 2026-12-26 : Champ d'écriture qui grandit avec le texte jusqu'à 136 px puis défile ; Entrée envoie comme avant par onKeyDown ou par le formulaire, Majuscule et Entrée va à la ligne"
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/SpracheInhalt.jsx": {
+   "lignes": 12,
+   "tranches": [
+    [
+     12,
+     12,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Sous un message vocal encore audible, SpracheText propose de le lire en texte quand alsTextAn est vrai ; expiré ou clé éteinte, la bulle seule ; onWily reçoit le texte écrit"
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/SpracheText.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-26 : « Als Text lesen » demande une fois l'accord avant d'envoyer le son, montre le texte avec l'avertissement d'erreurs d'écoute, dit une panne, et peut confier le texte à Wily ; rien n'est gardé"
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/heldImmer.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     69,
+     72,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : sakraHeuteAuf rend la Baustelle où la personne porte le Leistungsnachweis aujourd'hui, ou null sans Einsatz ou plan manquant ; le canal Sakra ne dit plus « Heute kein Einsatz » comme un lieu"
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/gruppeUmfragen1226.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 2026-12-26 : Branche useUmfragen sur les portes du groupe ; rien n'est lu si la clé des tables est éteinte, en lecture seule ou en palette ; la création reste à la Disposition ; umfragenEinordnen place chaque sondage par heure"
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/maGruppeAnsicht.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     108,
+     108,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La vue du groupe porte aussi « an », les autres membres, pour que Wily dise à combien de personnes un message part avant le oui"
     ]
    ]
   }

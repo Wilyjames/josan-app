@@ -25,7 +25,7 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 242,
   "n_ablaeufe": 111,
-  "n_techniques": 54,
+  "n_techniques": 55,
   "n_lectures": 154,
   "decompte_profils": {
    "projektmanager": 37,
@@ -25431,6 +25431,15 @@
     "src/modules/ln/rueckweg1224.js:162"
    ],
    "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs.",
+   "lot": "ln1"
+  },
+  {
+   "id": "ln.tech.sakraTuer1226",
+   "appels": [
+    "src/modules/ln/sakraTuer1226.js:38",
+    "src/modules/ln/sakraTuer1226.js:47"
+   ],
+   "raison": "le message du canal Sakra envoyé depuis l'app Mitarbeiter par les portes du serveur (sakra_kanal_schreiben, sakra_kanal_gelesen), et sa ligne de Verlauf : le même geste que l'envoi du bureau",
    "lot": "ln1"
   },
   {
