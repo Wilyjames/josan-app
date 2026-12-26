@@ -34,10 +34,10 @@ export function teamKarte(sache, text, heute = "") {
 const frage = (kopf, satz, chips = []) => ({ f: antwortForm({ kopf, frage: satz, chips: chips.map((s) => ({ art: "frage", text: s, ersetzen: s })) }) });
 
 export function weiterSatz(satz, { faden = [], welt = null, drole = "", heute = berlinTag(new Date()) } = {}) {
-  const letzte = L(faden).filter((x) => x && !x.briefing && !x.denkt).slice(-1)[0] || null, dinge = dingeFuer(welt, drole), r = weiterGesagt(satz, { stand: letzte && letzte.e && letzte.e.frageStand, dinge }); if (!r) return null;
+  const da = L(faden).filter((x) => x && !x.briefing && !x.denkt), echt = da.filter((x) => !x.vaAuf).slice(-1)[0] || null, zuletzt = da.slice(-1)[0], letzte = zuletzt && zuletzt.vaSache ? zuletzt : echt, dinge = dingeFuer(welt, drole), r = weiterGesagt(satz, { stand: letzte && letzte.e && letzte.e.frageStand, dinge }); if (!r) return null;
   const app = APPS[r.app], sache = r.unklar === "das" ? sacheZu(letzte, dinge) : r.sache;
   if (r.tut === "schreiben") {
-    const text = textVon(letzte); if (!drole) return text ? { karte: `⇢g:ma_nachricht Schreib der Disposition: ${text}` } : null;   // in der App der Mitarbeiter geht die Nachricht an die Disposition, wie bisher
+    const text = textVon(echt); if (!drole) return text ? { karte: `⇢g:ma_nachricht Schreib der Disposition: ${text}` } : null;   // in der App der Mitarbeiter geht die Nachricht an die Disposition, wie bisher
     if (!text) return frage("Was soll ins Team?", "Sag mir den Text dazu, zum Beispiel: Sag allen in Musterstadt Bescheid: Treffpunkt sechs Uhr am Tor.");
     const karte = sache && teamKarte(sache, text, heute);   // ein vergangener Tag (der Montag einer Woche) : die Karte nimmt den nächsten Einsatz
     return karte ? { karte } : frage("An wen soll das gehen?", "Nenne mir die Person oder die Baustelle. Dann lege ich dir die Nachricht zum Prüfen hin.");

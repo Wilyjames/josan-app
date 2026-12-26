@@ -652,7 +652,7 @@ export default function AssistentFrage({
   const akteurJetzt = () => (kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null);
   /** MA-3 26.12 (zwilling:vier_apps_1226) : « zeig mir das im Zwilling » macht ihn dort auf ; « schreib das ins Team » legt die Karte hin, die auf « Ja » wartet. */
   const weiterTun = (vA, q, gesprochen) => { if (diktat.current && diktat.current.verwerfen) diktat.current.verwerfen(); if (vA.karte) return stellen(vA.karte, { tiefe: 1, zeigt: q, gesprochen, bekannt: true });
-    const dazu = (f) => { zaehler.current += 1; const x = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f, ...(vA.auf && vA.auf.sache ? { vaSache: vA.auf.sache } : {}), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (viel ? [...l, x] : [x])); setText(""); setReiter("gespraech"); merken(q, f, x.zeit); };
+    const dazu = (f) => { zaehler.current += 1; const x = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f, ...(vA.auf ? { vaAuf: true, vaSache: vA.auf.sache || null } : {}), zeit: (jetzt || new Date()).toISOString() }; setErgebnis(null); setFaden((l) => (viel ? [...l, x] : [x])); setText(""); setReiter("gespraech"); merken(q, f, x.zeit); };
     if (vA.f) { dazu(vA.f); return undefined; } setText(""); weiterAuf(vA.auf, tueren && tueren.gehZu).then(dazu); return undefined; };
   const fadenSetzen = (id, patch) => setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, ...patch } : x)));
   // Un ordre permanent présenté a reçu sa réponse (oui ou non) : le tour est
