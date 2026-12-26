@@ -64,7 +64,9 @@ const ZYKLEN_BEKANNT = {
   "src/legacy/App.jsx|src/modules/dateien/SpeicherView.jsx|src/modules/ma/MaPlan.jsx|src/modules/mitteilungen/MsgsView.jsx|src/modules/stammdaten/StammdatenSchirm.jsx": "compte 4 (App ↔ quatre écrans sortis d'App.jsx, qui lui reprennent des aides)",
   "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": "compte 4 (Wily, lecteurs des questions)",
   "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": "compte 4 (Wily, lecteurs des questions)",
-  "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": "compte 4 (Wily)",
+  // 26.12 (Zug 64) : l'anneau kartenWache ↔ planFrei s'est agrandi (la garde « rien ne se perd » relit la carte) ; une porte par fichier, toutes appelées à l'exécution, « laden » vide.
+  "src/modules/assistent/auftragWeiter1225.js|src/modules/assistent/kurzAuftrag1225.js|src/modules/assistent/voll1224/hausFrei1226.js|src/modules/assistent/voll1224/kartenDeckung1225.js|src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/nichtsVerloren1226.js|src/modules/assistent/voll1224/planFrei.js|src/modules/assistent/voll1224/werteImSatz1225.js": "compte 4 (Wily)",
+  "src/modules/assistent/voll1224/haus-a5b.js|src/modules/assistent/voll1224/haus-a5c.js": "compte 4 (Wily, phrases du logement)",
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": "compte 1 (projekte)",
   // 26.12 (Zug 63) : le chat reconnaît un ordre « für mich », et cette lecture reprend la première phrase ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré ci-dessous).
   "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": "compte 4 (Wily im Chat)",
@@ -127,7 +129,8 @@ const PORTES = {
   "src/legacy/App.jsx|src/modules/dateien/SpeicherView.jsx|src/modules/ma/MaPlan.jsx|src/modules/mitteilungen/MsgsView.jsx|src/modules/stammdaten/StammdatenSchirm.jsx": 1,
   "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": 2,   // 26.12 (Zug 63) : 2e porte, un autre écran entre par les lecteurs ; « laden » reste vide
   "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": 3,
-  "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": 2,
+  "src/modules/assistent/auftragWeiter1225.js|src/modules/assistent/kurzAuftrag1225.js|src/modules/assistent/voll1224/hausFrei1226.js|src/modules/assistent/voll1224/kartenDeckung1225.js|src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/nichtsVerloren1226.js|src/modules/assistent/voll1224/planFrei.js|src/modules/assistent/voll1224/werteImSatz1225.js": 8,
+  "src/modules/assistent/voll1224/haus-a5b.js|src/modules/assistent/voll1224/haus-a5c.js": 2,
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": 1,
   "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 23.12 (h98) : la lecture groupée du départ
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
