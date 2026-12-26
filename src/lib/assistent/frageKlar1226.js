@@ -9,6 +9,8 @@ const BEFEHL = /^(?:bitte\s+)?(?:trag|buch|setz|leg|gib(?!\s+mir\s+(?:mal\s+)?(?
 /** « … noch keinen Zettel abgegeben, hau den mal an » : hinter dem Komma steht der Auftrag, also ist es keine Frage. */
 const AUFTRAG_DANACH = /[,.;]\s*(?:(?:und|bitte|dann|also)\s+)*(?:hau|mahn|erinner|schreib|schick|sag|ruf|trag|setz|sperr|hak|mach|gib|leg)\p{L}*\s+(?:den|die|das|ihn|sie|ihm|ihr|ihnen|denen|dem|der)(?!\p{L})/iu;
 const REGELN = [
+  // was eine Stunde bringt
+  [(s, o) => W("(?:je|pro|an\\s+einer|in\\s+einer|eine|einer|die)\\s+(?:geleistete[rn]?\\s+|gearbeitete[rn]?\\s+)?(?:arbeits)?stunde").test(s) && W("umsatz|erlös\\p{L}*|einnahmen?|nehmen|bringt|bringen|verdienen|gewinn").test(s) && !vorname(s, o) && !W("stundensatz|lohn\\p{L}*|kosten|zuschl\\p{L}*|\\d+|ich|er|sie|mitarbeiter|leute").test(s), (s) => `⇢wi-f35 ${W("gewinn|verdien\\p{L}*").test(s) ? "Gewinn" : "Umsatz"} pro Stunde${/(?:je|pro|nach|welcher?)\s+(?:den\s+)?kunden?(?!\p{L})/iu.test(s) ? " je Kunde" : /(?:je|pro|nach|welche)\s+(?:den\s+)?baustellen?(?!\p{L})/iu.test(s) ? " je Baustelle" : (/(?:auf|bei|in|von)\s+(\p{Lu}[\p{L}\d-]*(?:\s+\p{Lu}[\p{L}\d-]*)*)\s*$/u.exec(s) || ["", ""])[0].replace(/^/u, (x) => (x ? "" : " ")).replace(/^\s+$/u, "")}${/schlecht|wenigsten/iu.test(s) ? " am wenigsten" : ""}${zeit(s) || (/dieses\s+jahr/iu.test(s) ? " dieses Jahr" : "")}`],
   // was unterm Strich bleibt : eine Woche, ein Monat, eine Baustelle
   [(s) => W("(?:nach\\s+abzug|unterm\\s+strich|übrig\\s?(?:ge)?blieben?|übrig|hängen(?:\\s?geblieben)?|hängenbleib\\p{L}*)").test(s) && W("bleibt|geblieben|blieb|übrig|kosten|strich|übriggeblieben").test(s) && !!zeit(s) && !W("urlaub\\p{L}*|material|stunden|tage|zimmer|betten|nachweis\\p{L}*").test(s) && !/(?:^|\s)(?:bei|baustelle|von)\s/iu.test(s), (s) => `Gewinn${zeit(s)}`],
   [(s) => /lohnt\s+sich|zahlen\s+wir\s.*\sdrauf|legen\s+wir\s.*\sdrauf|^(?:welche|wie\s+hoch\s+ist\s+(?:die|unsere))\s+marge/iu.test(s) && W("baustelle|bei|projekt").test(s) && !zeit(s), (s) => `⇢wi-f1 ${s}`],
@@ -51,6 +53,8 @@ const REGELN = [
 ];
 /** Genau eine Person steht im Satz, mit vollem Namen oder mit einem Vornamen, den es nur einmal gibt. */
 function eine(s, { namen = [] }) { const k = ` ${s.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `, l = namen.filter((n) => { const t = String(n || "").toLowerCase().split(/[^\p{L}\d]+/u).filter((x) => x.length > 2); return t.length && (k.includes(` ${t.join(" ")} `) || t.some((x) => k.includes(` ${x} `) && namen.filter((m) => String(m || "").toLowerCase().split(/[^\p{L}\d]+/u).includes(x)).length === 1)); }); return l.length === 1 ? l[0] : ""; }
+/** Ein Vorname oder ein ganzer Name steht im Satz ; ein Nachname allein kann auch in einer Baustelle stecken. */
+function vorname(s, { namen = [] }) { const k = ` ${s.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `; return namen.some((n) => { const v = String(n || "").toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean)[0]; return !!v && v.length > 2 && k.includes(` ${v} `); }); }
 /** o : { drole, namen }. */
 export function frageKlar(satz, o = {}) {
   const s = String(satz || "").replace(/\s+/gu, " ").trim(); if (!s || s.length > 200 || s.startsWith("⇢") || BEFEHL.test(s) || AUFTRAG_DANACH.test(s) || !o.drole || o.drole === "mitarbeiter") return satz;

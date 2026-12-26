@@ -22,3 +22,9 @@ it("die Fragen kommen bei ihrem Leser an", () => {
   expect(A("Wer schuldet mir noch Zettel?", "lnb").frageStand.id).toBe("ln-f1");
 });
 it("« 38 Euro 90, bitte » sind 38,90 Euro, auch vor einem Komma", () => { expect(betraege("38 Euro 90, dätsch des nei").map((x) => x.n)).toEqual([38.9]); expect(betraege("38 Euro 90 Stunden").map((x) => x.n)).toEqual([38]); });
+it("Umsatz je geleisteter Stunde : Firma, Baustelle, Kunde, Monat ; nie der Lohn einer Person", () => {
+  const k = (q, d) => { const a = A(q, d); return (a.antwort || a.refus || {}).kopf || (a.refus || {}).code; };
+  expect(k("Erlös je geleisteter Stunde im November")).toBe("November 2026: im Schnitt 115,00 € Umsatz je geleistete Stunde."); expect(k("Was bringt uns eine Arbeitsstunde auf Bahnhof Muster?")).toMatch(/^Bahnhof Muster, 2026 bis heute: im Schnitt 111,43 €/u);
+  expect(k("Umsatz pro Arbeitsstunde je Baustelle", "statistiker")).toBe("2026 bis heute: Am meisten Umsatz je Stunde bringt Bahnhof Muster mit 111,43 €."); expect(k("Welche Baustelle bringt am wenigsten Umsatz pro Stunde?", "statistiker")).toMatch(/^2026 bis heute: Am wenigsten Umsatz je Stunde bringt Gleis Beispiel/u); expect(k("erlös pro stunde nach kunden", "statistiker")).toMatch(/Umsatz je Stunde bringt/u);
+  expect(k("Umsatz pro Stunde", "lnb")).toBe("kein_recht"); expect(String(k("Was verdient Max Muster pro Stunde?"))).not.toMatch(/Gewinn/u); expect(JSON.stringify(A("Was kostet uns eine Stunde?"))).toMatch(/sage ich nicht/u);
+});
