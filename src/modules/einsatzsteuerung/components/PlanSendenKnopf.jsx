@@ -99,7 +99,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         <span className="wchip amber">⚠ {tt("Senderecht fehlt")} — {tt("Plan senden darf, wer die Einsatztabelle schreiben darf.")}</span>
       </div>
     </DispoFalte>);
-  const nachziehen = darf && week && !aktenFehlen ? <ZusagenNachziehen week={week} wi={wi} mitarbeiter={data && data.stammdaten && data.stammdaten.mitarbeiter} waState={waState} mitSenden={lage.zuSenden.length > 0} toast={toast} /> : null;   // JUMEAU-2 26.12. (planung:zusage_folgt_1226, AUS : nichts) : auch wenn niemand mehr im Plan steht
+  const nachziehen = darf && week && !aktenFehlen ? <ZusagenNachziehen week={week} wi={wi} mitarbeiter={data && data.stammdaten && data.stammdaten.mitarbeiter} anstoss={waState} mitSenden={lage.zuSenden.length > 0} toast={toast} /> : null;   // JUMEAU-2 26.12. (planung:zusage_folgt_1226, AUS : nichts) : auch wenn niemand mehr im Plan steht
   if (!darf || !week || !lage.alle.length) return nachziehen;
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre

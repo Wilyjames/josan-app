@@ -76,6 +76,20 @@ describe("Rollen-Inventar · ② Mutationsproben", () => {
     expect(s.find((x) => x.art === "konstante")).toMatchObject({ kategorie: "standardliste" });
     expect(s.find((x) => x.art === "verwendung")).toMatchObject({ kategorie: "tor", name: "L" });
   });
+  it("26.12 : derselbe Name in einer anderen Datei zählt nur, wenn er dort wirklich die Rollenliste ist", () => {
+    const echt = `export const GELD = ["master", "chefin"];\nexport const F = ["fuhrpark", "chefin"];\n`, treffer = (inhalt) => welt({ "src/m/echt.js": echt, "src/m/x.js": inhalt + "\n" }).filter((x) => x.art === "verwendung" && x.datei === "src/m/x.js").map((x) => x.name);
+    // zufällig gleich : Maße, Funktionen eines Plans, ein Argument mit eigenem Wert
+    expect(treffer(`const GELD = new Set(["umsatz", "kosten"]);\nexport const a = (m) => GELD.has(m);`)).toEqual([]);
+    expect(treffer(`export const a = (l) => { const F = l.filter((x) => x.als); return F.some((f) => f.statt); };`)).toEqual([]);
+    // wirklich die Rollen : eingeführt, umbenannt geholt, nachgeladen, selbst festgelegt (auch über mehrere Zeilen), abgeleitet, unbekannter Herkunft
+    expect(treffer(`import { GELD } from "./echt.js";\nexport const a = (d) => GELD.includes(d);`)).toEqual(["GELD"]);
+    expect(treffer(`import {\n  x,\n  GELD,\n} from "./echt.js";\nexport const a = (d) => GELD.includes(d);`)).toEqual(["GELD"]);
+    expect(treffer(`export async function a(d) { const { GELD } = await import("./echt.js"); return GELD.includes(d); }`)).toEqual(["GELD"]);
+    expect(treffer(`const GELD = new Set([\n  "statistiker",\n  "lohn",\n]);\nexport const a = (d) => GELD.has(d);`)).toEqual(["GELD"]);
+    expect(treffer(`import { GELD } from "./echt.js";\nconst F = [...GELD, x];\nexport const a = (d) => F.includes(d);`)).toEqual(["F"]);
+    expect(treffer(`export const a = (d, GELD) => GELD.includes(d);`)).toEqual(["GELD"]);
+    expect(treffer(`export const a = (l) => { const F = l.filter(Boolean); return F.some(b); };\nexport const c = () => { const F = ["lohn"]; return F.includes(d); };`)).toEqual(["F", "F"]);
+  });
   it("sql : Rollenname neben aktuelle_rollen / rolle ; Spalte von spalte_pruefen und Domäne nicht", () => {
     const fn = (src) => ({ fn: [{ sig: "probe()", src }], pol: [] });
     expect(sqlStellenAus(fn("if not ('administrator' = any (coalesce(public.aktuelle_rollen(), '{}'))) then raise exception 'nein'; end if;"))).toHaveLength(1);

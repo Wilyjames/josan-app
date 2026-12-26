@@ -12,7 +12,7 @@ export async function zimmerFotoLesen(o) {
 }
 export async function lnFotoLesen(o) {
   const orte = orteImSatz(o.satz, o.welt); if (orte.length !== 1) return { halt: "Von welcher Baustelle ist der Leistungsnachweis? Zum Beispiel: Leg den unterschriebenen Leistungsnachweis von Hanau ab" }; const P = await import("../../../lib/lnPapier.js"); const mo = wocheDit(o.satz, o.jetzt), so = mo ? berlinTagPlus(mo, 6) : null, weg = darf(["dokument_archivieren"], o.kontext);
-  return { zeilen: [["Baustelle", orte[0]], ["Woche", mo ? `KW ${kwVonTag(mo)}, ${anzeigeTag(mo)} bis ${anzeigeTag(so)}` : "trägst du im LN-Postfach ein"], [P.lnFotoPdfAn() ? "Foto" : "PDF", "nimmst du gleich auf oder wählst es aus"], ["Kommt an als", "Papier-Leistungsnachweis, zurück erhalten"]],
+  return { zeilen: [["Baustelle", orte[0]], ...((t) => (t ? [["Tag", t[0]]] : []))(/\d{2}\.\d{2}\.\d{4}/u.exec(txt(o.satz))), ["Woche", mo ? `KW ${kwVonTag(mo)}, ${anzeigeTag(mo)} bis ${anzeigeTag(so)}` : "trägst du im LN-Postfach ein"], [P.lnFotoPdfAn() ? "Foto" : "PDF", "nimmst du gleich auf oder wählst es aus"], ["Kommt an als", "Papier-Leistungsnachweis, zurück erhalten"]],
     offen: ["Wily liest die Unterschrift nicht. Annehmen tut ihn, wer die Leistungsnachweise prüft.", ...(weg ? [] : ["Zurücknehmen kann ihn danach nur, wer Leistungsnachweise archivieren darf."])], schritt: { porte: "lnPapierFoto1225", args: { baustelle: orte[0], zeitraum: mo ? { von: mo, bis: so } : null, ...(weg ? {} : { ohneZurueck: true }), ...recht(o) }, text: `Den unterschriebenen Leistungsnachweis zu ${orte[0]} ablegen` } };
 }
 export const FOTO_GESTEN = Object.freeze([

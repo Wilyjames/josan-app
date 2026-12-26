@@ -25,7 +25,7 @@
 //
 //  Calcul : verbindung.js, meldungen.js (bancs à leur nom).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
+import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { ladenNachDerLage } from "../../../lib/nachDerLage.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates.js";
@@ -189,7 +189,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
     return () => clearInterval(id);
   }, []);
   const nummern = useMemo(() => nummernImPlan(weeks), [weeks]);
-  const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), staleTime: EINE_MINUTE });
+  const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => ladenNachDerLage(() => lesen(nummern)), staleTime: EINE_MINUTE });
   const [tor] = useState(() => waechterTor());
   // Les destinataires suivent les droits d'écriture du Wochenplan : la sentinelle se rejoue quand ils changent.
   const adressen = meldungEmpfaenger(ALLE_PROFILE, projektierungDarf).join(",");

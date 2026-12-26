@@ -31,6 +31,7 @@ const BRAUCHT = [
   [/^g:plan-senden/u, /schick|send|verteil|bescheid|nachricht|mitteil|(?:^|\s)(?:raus|naus|an\s+all\p{L}*)(?![\p{L}])/iu],
   [/^(?:nachricht-senden|kom-|g:(?:team|besatzung|gruppe_schreiben)|ma_(?:nachricht|kollege|team_schreiben))/u, /schreib|schick|send|sag|bescheid|nachricht|info|richt|teil|meld|text|mitteil/iu],
   [/^g:uebersetzen/u, UEBERSETZT],
+  [/^g:ln$/u, /mahn|erinner|fehl|nachhak|anforder|forder|hinterher|einsammel|ausstehen/iu],   // Z0 26.12 : « gib die Nachweise rüber an die Rechnung » mahnt niemanden
   [/^(?:g:po_(?:kann_nicht|ersatz)|po_ersatz)/u, /ersatz|ersetz|statt|spring|vertret|ablös|anstelle|fäll\p{L}*\s.*aus|ausfall|ausgefallen|besetz|such|(?:raus|rein|weg)(?![\p{L}])|für\s+(?:ihn|sie|den|die)/iu],
   [/^g:(?:aufgabe|vorschlag-aufgabe)$/u, /aufgabe|to-?do|erledig|kümmer|zuweis|soll\s/iu],
   [/^ma_psa$/u, /(?:^|\s)(?:alles?|komplett\p{L}*|ganze?n?|psa|\p{L}*ausrüstung)(?![\p{L}])/iu],   // « Helm und Schuhe » ist nicht die ganze Ausrüstung

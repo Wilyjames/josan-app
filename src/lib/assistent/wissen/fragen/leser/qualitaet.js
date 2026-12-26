@@ -23,6 +23,16 @@ const rang = (k) => { const i = SCHWERE.indexOf(k.schwere); return i < 0 ? 1.5 :
 
 /** Z0 26.12 (COORD : Wily sagt, was der Schirm der Person zeigt, nicht mehr) : das QM liest das Verbandbuch nicht. Es sieht im Register die Abweichungen, die ein Arbeitsunfall eröffnet hat (arbeitsunfall/nkAuto.js) : Ort und Stand, keine Person, keine Verletzung. */
 const UNFALL_LESER = ["master", "chefin", "verwaltung", "lohn"];
+const VORJAHR = /(?:letzte[sn]?|vergangene[sn]?|vorige[sn]?)\s+jahr|vorjahr/iu;
+const jahreIn = (roh, heuer) => [...new Set((roh.match(/20\d\d/gu) || []).concat(VORJAHR.test(roh) ? [String(+heuer - 1)] : []))].sort().reverse();
+/** « Wie viele Arbeitsunfälle gab es 2025 » : das Jahr im Satz, sonst dieses. */
+const genanntesJahr = (roh, heuer) => { const J = jahreIn(roh, heuer); return J.length === 1 ? J[0] : heuer; };
+/** « mehr oder weniger wie 2025 », « im Vergleich zum letzten Jahr » : die zwei Jahre, oder null. */
+function gegenJahr(roh, heuer) {
+  if (!/mehr|weniger|vergl(?:ichen|eich)|gegenüber|gegen(?=\s)/iu.test(roh)) return null;
+  const J = jahreIn(roh, heuer); if (!J.length || (J.length === 1 && J[0] === heuer)) return null;
+  return J.length > 1 ? { jetzt: J[0], zuvor: J[1] } : { jetzt: heuer, zuvor: J[0] };
+}
 function unfallImRegister(x) {
   if (!register(x)) return nichtGelesen("Arbeitsunfälle"); const l = nkSichtbarFuer(liste(x.welt.abweichungen), { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).filter((k) => k && txt(k.herkunftRef).startsWith("arbeitsunfall:"));
   if (!l.length) return { gemessen: false, recht: true, nur: UNFALL_LESER, kopf: "In den Abweichungen steht kein Arbeitsunfall. Das Verbandbuch liest dein Profil nicht.", zeilen: [] };
@@ -114,11 +124,13 @@ export const QUALITAET = {
     titel: "Arbeitsunfälle", ansicht: ["medizinisch", "lohnauto"], quelle: "Verbandbuch (gemeldete Arbeitsunfälle)", darf: (d) => d === "qm" || darfVerbandbuch(d), ansichtFrei: ["qm"], brauchtFuer: { qm: [] }, quelleFuer: { qm: "Register der Abweichungen" }, braucht: ["unfaelle"],
     leser(x) {
       if (!darfVerbandbuch(x.drole)) return unfallImRegister(x);
-      const jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` }, l = x.q.unfaelle.filter((u) => inZeit(u.tag, z)), offen = l.filter((u) => u.offen).length, ohne = x.q.unfaelle.filter((u) => !u.tag).length;
+      const jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : ((j) => ({ von: `${j}-01-01`, bis: `${j}-12-31`, wort: `Im Jahr ${j}` }))(genanntesJahr(txt(x.f.roh), jahr)), l = x.q.unfaelle.filter((u) => inZeit(u.tag, z)), offen = l.filter((u) => u.offen).length, ohne = x.q.unfaelle.filter((u) => !u.tag).length;
       if (/unfallfrei|seit wann|wie lange|tage?n? seit|letzte[rn]? (?:arbeits)?unfall/iu.test(txt(x.f.roh))) {   // S1 25.12 : « unfallfrei seit wie viel Tagen »
         const t = x.q.unfaelle.map((u) => txt(u.tag).slice(0, 10)).filter((d) => d && d <= x.heute).sort().pop(), n = t ? Math.round((Date.parse(x.heute) - Date.parse(t)) / 864e5) : 0;
         return satz(t ? `Der letzte gemeldete Arbeitsunfall war am ${datum(t)}, ${n ? `vor ${zahlWort(n, "Tag", "Tagen")}` : "heute"}.` : "Es ist kein Arbeitsunfall gemeldet.", [], { grenze: `Gezählt sind die Meldungen in der App.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` });
       }
+      const gegen = gegenJahr(txt(x.f.roh), jahr);
+      if (gegen) { const im = (j) => x.q.unfaelle.filter((u) => txt(u.tag).slice(0, 4) === j).length, a = im(gegen.jetzt), b = im(gegen.zuvor), wort = (n) => (n ? zahlWort(n, "Arbeitsunfall", "Arbeitsunfälle") : "kein Arbeitsunfall"); return satz(`${a === b ? `Gleich viele wie ${gegen.zuvor}` : `${a > b ? "Mehr" : "Weniger"} als ${gegen.zuvor}`}: ${wort(a)} im Jahr ${gegen.jetzt}, ${wort(b)} im Jahr ${gegen.zuvor}.`, [], { grenze: `${gegen.jetzt === jahr ? `${jahr} ist noch nicht vorbei. ` : ""}Gezählt sind die Meldungen in der App.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` }); }
       return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Arbeitsunfall ist", "Arbeitsunfälle sind")} gemeldet${offen ? `, ${offen} noch nicht fertig bearbeitet` : ""}.` : `${z.wort}: Es ist kein Arbeitsunfall gemeldet.`, [],
         { grenze: `Namen und Einzelheiten nenne ich nicht. Sie stehen im Verbandbuch.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` });
     },

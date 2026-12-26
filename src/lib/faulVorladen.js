@@ -22,7 +22,7 @@
 //  et scripts/lenteur/sonde-coupure.mjs).
 // ============================================================
 import { leerlaufNach } from "./leerlauf.js";
-import { letzteRolleLesen } from "./letzteRolle.js";
+import { letzteRolleLesen } from "./letzteRolle.js"; import { ladenNachDerLage, lageKommt } from "./nachDerLage.js";
 import { startSchlankAn, SCHLANK_WARTE_MS } from "./startSchlank.jsx";   // VITESSE 3 (perf:start_schlank_1218)
 
 export const VERZOEGERUNG_MS = 8000;
@@ -75,16 +75,31 @@ const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
  *  D'où LANGSAM_MS : un fichier qui ne tient pas dans ce temps est lâché et la suite ne part plus (iPhone ne dit rien de son réseau, on ne peut que le mesurer). Le réseau
  *  dit « 2g » : pas de départ du tout. L'écran se charge alors à son ouverture, comme tout autre. */
 export const LANGSAM_MS = 4000;
-let reihe = Promise.resolve(), langsam = false;
+let reihe = null, langsam = false;
 const zweiG = () => { try { return !!navigator.connection && /2g$/.test(navigator.connection.effectiveType || ""); } catch { return false; } };
+/** 26.12.2026 (A5) : le réseau se mesure sur ce que la page a déjà reçu (octets, divisés par le temps où quelque chose était en route) ; null = trop peu pour le dire. Sous LANGSAM_KBIT, un grand
+ *  fichier (l'assistant, 2 Mo) ne tient pas dans LANGSAM_MS : il partait, était lâché, et ce qui était déjà en route bouchait la ligne devant l'appui suivant. */
+export const LANGSAM_KBIT = 4000;
+export function leitungKbit(liste = null) {
+  try {
+    const l = [...(liste || performance.getEntriesByType("resource"))].filter((e) => e.transferSize > 0 && e.encodedBodySize > 0).sort((a, b) => a.startTime - b.startTime);
+    let bytes = 0, zeit = 0, bis = 0;
+    for (const e of l) { bytes += e.encodedBodySize; if (e.responseEnd > bis) { zeit += e.responseEnd - Math.max(bis, e.startTime); bis = e.responseEnd; } }
+    return bytes > 200000 && zeit > 0 ? (bytes * 8) / zeit : null;
+  } catch { return null; }
+}
+let gemessen = false;
 const eineHolen = async (u) => {
+  if (!gemessen) { gemessen = true; const k = leitungKbit(); if (k !== null && k < LANGSAM_KBIT) langsam = true; }
   if (langsam || zweiG()) return null;
   try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ }
   const ab = new AbortController(), uhr = setTimeout(() => { langsam = true; ab.abort(); }, LANGSAM_MS);
   try { const r = await fetch(u, { credentials: "same-origin", priority: "low", signal: ab.signal }); await r.arrayBuffer(); } finally { clearTimeout(uhr); }
   return null;
 };
-const holenStandard = (u) => (reihe = reihe.then(() => eineHolen(u)).catch(() => null));
+/** 26.12.2026 (A5) : au bureau, pas avant les chiffres de la Lage : le premier fichier d'avance prenait la moitié de la ligne pendant ses lectures (400 kbit/s : 13 s de plus). */
+const anfang = () => (letzteRolleLesen() !== "mitarbeiter" && lageKommt() ? ladenNachDerLage(() => null) : Promise.resolve());
+const holenStandard = (u) => (reihe = (reihe || anfang()).then(() => eineHolen(u)).catch(() => null));
 
 let gestartet = false;
 
@@ -114,4 +129,4 @@ export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), 
   return () => { abbrechen(); if (beiNetz && fenster) fenster.removeEventListener("online", beiNetz); };
 }
 
-export function _faulVorladenVergessen() { gestartet = false; langsam = false; reihe = Promise.resolve(); }
+export function _faulVorladenVergessen() { gestartet = false; langsam = gemessen = false; reihe = null; }

@@ -3,8 +3,8 @@
  "basis": "3ae450df14",
  "zustaende": {
   "geladen": {
-   "md5": "88e729f4bdb2a4afd065be3431155004",
-   "laenge": 30600,
+   "md5": "64ac585f55f42dac785cf9c05f04db3a",
+   "laenge": 31725,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -15,8 +15,8 @@
    ]
   },
   "entwurf": {
-   "md5": "b8376f711a15e42035dc30f3783ad61e",
-   "laenge": 33240,
+   "md5": "7816a4c952bc19f22988b24db0aa2c80",
+   "laenge": 34365,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -29,8 +29,8 @@
    ]
   },
   "simuliert": {
-   "md5": "1f92b086bb66257c646a9327fd7f1460",
-   "laenge": 35970,
+   "md5": "44359646bd7b418bf8d1991350ab0828",
+   "laenge": 37095,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -43,8 +43,8 @@
    ]
   },
   "verworfen": {
-   "md5": "7738904fee3594b4699655eb74255a51",
-   "laenge": 33198,
+   "md5": "c8bf6e52d43ed4b88223940639875955",
+   "laenge": 34323,
    "rufe": [
     "netz_echt_status",
     "netz_leitung_lesen",
@@ -67,5 +67,8 @@
    "simuliert",
    "verworfen"
   ]
+ },
+ "nachtrag_1226": {
+  "grund": "26.12.2026 : md5 et laenge repris. Seule différence avec le code du 13.12 (5d196deced), comparée sur le DOM de <main> : la carte « Lernen » montre aussi « Baustelle vorbereiten · 3. Einsatz planen » (Frist et Eskalation, 4 cas), parce que le minimum de 5 cas est tombé le 24.12 (683a9f6233, ordre du Chef) ; +1125 caractères dans chacun des 4 états. Appels, écritures et erreurs inchangés."
  }
 }

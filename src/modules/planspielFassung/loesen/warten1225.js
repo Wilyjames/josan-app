@@ -53,7 +53,7 @@ async function senden(e) {
     if (!r.ok) setTimeout(() => { loesenWarten.verwerfen(e.id).catch(() => {}); }, 1500); if (!r.ok) throw keinJa(r.text); return { r };
   });
 }
-export const loesenWarten = warteliste({ vor: LOESEN_WARTET, verzug: 3000, karte: true, senden });
+export const loesenWarten = warteliste({ vor: LOESEN_WARTET, verzug: 3000, karte: true, senden, vorab: false });
 
 const gleich = (a, b) => a.loesung === b.loesung && a.dinge.some((x) => b.dinge.some((y) => y.id === x.id));
 const satz = (e) => ({ von: e.id, dinge: e.dinge.map((x) => x.id), ...(e.fehler ? { fehler: e.fehler } : { text: `Wartet auf das Netz, ${uhr(new Date(e.am))}` }) });

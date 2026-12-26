@@ -5,7 +5,7 @@ import fs from "node:fs";
 vi.mock("virtual:app-stil-url", () => ({ default: "/assets/app-stil-ganz.css" }));
 import { cssStartAn, cssStartPlugin, namenPruefer, startCode, startFeuille, verlangt, UMSCHREIBEN, WURZELN } from "../../../scripts/lib/css-start-1225.mjs";
 import { istVeralteterChunk } from "../../lib/chunkFehler.js";
-import * as L from "../../lib/appStilLaden1223.js";
+import * as N from "../../lib/nachDerLage.js"; import * as L from "../../lib/appStilLaden1223.js";
 const lies = (f) => fs.readFileSync(f, "utf8"), AN = { VITE_PERF_CSS_START_1225: "an", VITE_PERF_CSS_DATEI_1223: "an", VITE_PERF_MA_LEICHT_1223: "an" }, tick = () => new Promise((r) => setTimeout(r, 5));
 
 describe("la feuille de départ", () => {
@@ -59,7 +59,12 @@ describe("dans la page", () => {
   it("un groupe tardif demandé avant le premier dessin l'attend, puis la feuille", async () => {
     let da = false; L.appStilLaden(); const g = L.mitVollemStil(() => Promise.resolve(1), true).then(() => { da = true; }); await tick(); expect([da, voll()]).toEqual([false, null]); L.appStilAn(stil()); await tick(); expect(da).toBe(false); voll().melden("load"); await g; expect(da).toBe(true);
   });
-  it("personne ne la demande : elle vient quand même, 2,5 s après la première image", () => { vi.useFakeTimers(); L.appStilLaden(); L.appStilAn(stil()); vi.advanceTimersByTime(L.VOLL_NACH_MS - 1); expect(voll()).toBe(null); vi.advanceTimersByTime(1); expect(voll()).not.toBe(null); });
+  it("au bureau (26.12.2026) : après les chiffres de la Lage, pas avant ; un bandeau dont les règles sont au départ (START_STIL) ne l'attend ni ne la demande", async () => {
+    N._lageVergessen(); vi.useFakeTimers(); L.appStilLaden(); L.appStilAn(stil()); await vi.advanceTimersByTimeAsync(20000); expect(voll()).toBe(null);
+    const band = { START_STIL: true }; expect(await L.mitVollemStil(() => Promise.resolve(band))).toBe(band); expect(voll()).toBe(null);
+    N.lageZeigt(); await vi.advanceTimersByTimeAsync(5); expect(voll()).not.toBe(null); N._lageVergessen();
+  });
+  it("personne ne la demande : elle vient quand même, 2,5 s après la première image", () => { seite("/ma/plan"); vi.useFakeTimers(); L.appStilLaden(); L.appStilAn(stil()); vi.advanceTimersByTime(L.VOLL_NACH_MS - 1); expect(voll()).toBe(null); vi.advanceTimersByTime(1); expect(voll()).not.toBe(null); });
   it("elle tombe : l'écran échoue comme un morceau manquant, l'ancienne reste, et elle se redemande seule", async () => {
     vi.useFakeTimers(); L.appStilLaden(); L.appStilAn(stil()); const p = L.mitVollemStil(() => Promise.resolve(1)).catch((e) => e); await vi.advanceTimersByTimeAsync(1); voll().melden("error"); expect(istVeralteterChunk(await p)).toBe(true); expect(kopf()).toEqual([L.APP_STIL_ID + "=app-stil-start-a.css"]);
     await vi.advanceTimersByTimeAsync(L.WIEDER_MS); expect(voll()).not.toBe(null);

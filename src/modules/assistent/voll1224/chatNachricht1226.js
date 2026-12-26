@@ -1,5 +1,6 @@
 // ZWILLING-SMART-1, 26.12.2026 (ordre du Chef : un Auftrag pour chaque bouton) — VIER KNÖPFE IM TEAM : die eigene letzte Nachricht ändern, eine Datei in einen Chat senden, einen Chat anheften oder zu den Favoriten nehmen, eine Nachricht im Ganzen Team anheften.
 // Jede Tür ist die des Bildschirms (dispoteam/komm, chat/teamAnhang1225.js), mit derselben Frist, denselben Grenzen und demselben Recht. Wer was darf, entscheidet der Server ; die Karte sagt es vor dem « Ja ».
+import { GLEICH_WAHL } from "../handelnBueroHilfe.js";
 import { txt, klein, nein, maVon } from "../handelnBueroHilfe.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { gemeint, personen, gruppenFehler as versuch } from "./chatGruppen1225.js"; import { ich } from "./rest1225.js";
 const B = () => import("../../dispoteam/komm/nachrichtBearbeiten.js"), TEAM = async () => (await import("../../dispoteam/gruppe.js")), kopfText = (s) => { const m = /^(.*?):\s+(\S[\s\S]*)$/u.exec(txt(s)); return m ? { kopf: m[1], text: txt(m[2]) } : { kopf: txt(s), text: "" }; }, oben = (s) => txt(s).replace(/^\p{Ll}/u, (c) => c.toUpperCase()), knapp = (t) => { const s = txt(t).replace(/\s+/gu, " "); return s.length > 140 ? `${s.slice(0, 137)} …` : s; };
 const uhr = (ts) => new Date(ts).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), IM_TEAM = /(?:^|\s)(?:ganze[nms]?\s+team|dispo-?team|team(?:-?chat)?)(?!\p{L})/iu, AN_ALLE = /alle\s+mitarbeiter|an\s+alle(?!\p{L})/iu, GRUPPE = /(?:^|\s)(?:chat-?)?(?:\p{L}+-?)?gruppe(?!\p{L})/iu;
@@ -43,18 +44,25 @@ async function heftenLesen(o) {
   return { zeilen, offen: [an ? "Sie steht danach für das ganze Dispo-Team oben im Chat." : "Sie steht danach für niemanden mehr oben. Im Chat bleibt sie stehen."], schritt: { porte: "nachrichtHeften1226", args: { id: m.id, an }, text: an ? "Die Nachricht anheften" : "Die Nachricht lösen" } };
 }
 
-const NUMMER = new Map();
+const NUMMER = new Map();   // was erst nach dem Ja gewählt wird, steht danach mit seinem Namen da (AuftragKarte.jsx)
 async function dateiLesen(o) {
   const { kopf, text } = kopfText(o.satz), foto = !/dokument|datei|pdf|unterlage/iu.test(kopf), was = foto ? "Foto" : "Datei"; let ort, name; if (GRUPPE.test(kopf)) { const r = await gemeint(o, kopf); if (!r.g) return r; ort = `gruppe:${r.g.id}`; name = `Gruppe „${txt(r.g.name)}“`; } else { if (!(o.lesen.chatTeam ? await o.lesen.chatTeam() : null)) return UNGELESEN; ort = "dispo"; name = "Ganzes Team"; }
   const k = `${ort}|${text}|${foto}`; if (!NUMMER.has(k)) { const { neueGruppenNachrichtId } = await import("../../chat/gruppen.js"); NUMMER.set(k, neueGruppenNachrichtId()); }
-  return { zeilen: [["Chat", name], [was, "wählst du gleich aus"], ...(text ? [["Text dazu", oben(text)]] : [])], offen: ["Alle im Chat sehen es unter deinem Namen."], schritt: { porte: "chatDatei1226", args: { ort, name, nid: NUMMER.get(k), text: oben(text), foto, merke: k }, text: `${foto ? "Das Foto" : "Die Datei"} senden` } };
+  return { zeilen: [["Chat", name], [was, GLEICH_WAHL], ...(text ? [["Text dazu", oben(text)]] : [])], offen: ["Alle im Chat sehen es unter deinem Namen."], schritt: { porte: "chatDatei1226", args: { ort, name, nid: NUMMER.get(k), text: oben(text), foto, merke: k }, text: `${foto ? "Das Foto" : "Die Datei"} senden` } };
 }
 
+/** Ein Text in das Ganze Team : dieselbe Tür wie das Feld im Team, und derselbe Rückweg wie für ein Foto. */
+async function teamSchreibenLesen(o) {
+  const t = oben(txt(kopfText(o.satz).text).replace(/^(?:das\s+)?ganze\s+team$/iu, "")); if (!t) return { halt: "Was soll ich schreiben? Zum Beispiel: Schreib in das Ganze Team: Treffpunkt ist um 6 Uhr" }; const l = o.lesen.chatTeam ? await o.lesen.chatTeam() : null; if (!l) return UNGELESEN;
+  const k = `dispo|${t}|text`; if (!NUMMER.has(k)) { const { neueGruppenNachrichtId } = await import("../../chat/gruppen.js"); NUMMER.set(k, neueGruppenNachrichtId()); }
+  return { zeilen: [["Chat", "Ganzes Team"], ["Text", t]], offen: ["Alle im Dispo-Team lesen es unter deinem Namen."], schritt: { porte: "teamSchreiben1226", args: { ort: "dispo", nid: NUMMER.get(k), text: t, merke: k }, text: "In das Ganze Team schreiben" } };
+}
 const g = (id, titel, re, lesenG, passt = () => true) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["msgs"], recht: null, re, passt: (s) => !/\?\s*$/u.test(s) && passt(s), lesen: lesenG });
 export const CHATNACHRICHT_GESTEN = Object.freeze([
   g("nachricht_aendern", "Eigene Nachricht ändern", /^(?:bitte\s+)?(?:änder|korrigier|bearbeit|verbesser)\p{L}*\s+meine\s+(?:letzte\s+)?nachricht(?!\p{L})/iu, aendernLesen),
   g("nachricht_heften", "Nachricht im Team anheften", /^(?:bitte\s+)?(?:hefte?\s.*nachricht\s.*an[.!]*(?::\s.*)?$|hefte?\s.*nachricht\s.*an:\s|löse?\s.*nachricht\s.*(?:team|chat))/iu, heftenLesen),
   g("chat_merken", "Chat einordnen", /^(?:bitte\s+)?(?:(?:hefte?|löse?)\s+(?:den|die)\s+(?:chat|unterhaltung|gruppe|chat-?gruppe)(?!\p{L})|nimm\s.*(?:chat|unterhaltung|gruppe)\s.*favoriten)/iu, merkenLesen, (s) => !/nachricht/iu.test(s)),
+  g("team_schreiben", "In das Ganze Team schreiben", /^(?:bitte\s+)?schreib\p{L}*\s+in\s+das\s+ganze\s+team(?::\s|\s*$)/iu, teamSchreibenLesen),
   g("chat_datei", "In den Chat senden", /^(?:bitte\s+)?schick\s+(?:ein|eine|das|die)\s+(?:foto|bild|datei|dokument|pdf)\s+in\s+(?:die|das)\s+(?:gruppe|ganze\s+team|team)(?!\p{L})/iu, dateiLesen),
 ]);
 
@@ -74,8 +82,10 @@ export const chatNachrichtTueren = ({ holen = nehmen } = {}) => ({
   chatDatei1226: async ({ ort, name, nid, text, foto, merke } = {}) => {
     const l = await holen({ titel: `${foto ? "Foto" : "Datei"} für ${name}`, text: foto ? "Nimm ein Foto auf oder wähl eins aus. Alle im Chat sehen es." : "Wähl die Datei aus. Alle im Chat sehen sie.", okLabel: "Senden", accept: foto ? "image/*" : "image/*,application/pdf,.pdf,.docx,.xlsx" }); if (!l || !l[0]) return nein("nicht_bestaetigt", "Nichts gewählt. Es wurde nichts gesendet.");
     const A = await import("../../chat/teamAnhang1225.js"), t = text || A.textFuerDatei(l[0]), T = await TEAM(), wer = ort === "dispo" ? await ich() : null;
-    try { if (ort === "dispo") await A.anhangSenden(ort, nid, T.gruppeInhalt({ text: t }), l[0], () => T.dispoGruppeRepository.senden(wer, nid, { text: t })); else { const { gruppenServer } = await import("../../chat/gruppen.js"); await A.anhangSenden(ort, nid, { text: t }, l[0], () => gruppenServer.senden(ort.slice(7), nid, t, false)); } NUMMER.delete(merke); return { ok: true }; }
+    try { if (ort === "dispo") await A.anhangSenden(ort, nid, T.gruppeInhalt({ text: t }), l[0], () => T.dispoGruppeRepository.senden(wer, nid, { text: t })); else { const { gruppenServer } = await import("../../chat/gruppen.js"); await A.anhangSenden(ort, nid, { text: t }, l[0], () => gruppenServer.senden(ort.slice(7), nid, t, false)); } NUMMER.delete(merke); return { ok: true, zeilen: { [foto ? "Foto" : "Datei"]: txt(l[0].name) || "gesendet" } }; }
     catch (e) { return nein("nicht_moeglich", A.anhangFehlerText(e) || (e && e.code === "42501" ? "In diesen Chat darfst du nicht schreiben." : "Das ging gerade nicht. Es ist nichts gesendet.")); }
   },
+  teamSchreiben1226: async ({ nid, text, merke } = {}) => { const T = await TEAM(), wer = await ich(); if (!wer) return nein("nicht_moeglich", "Das ging gerade nicht. Es ist nichts gesendet."); try { await T.dispoGruppeRepository.senden(wer, nid, { text }); NUMMER.delete(merke); return { ok: true }; } catch (e) { return nein("nicht_moeglich", e && e.code === "42501" ? "In diesen Chat darfst du nicht schreiben." : "Das ging gerade nicht. Es ist nichts gesendet."); } },
   chatDatei1226Zurueck: versuch(async ({ ort, nid }, s) => { if (ort === "dispo") await (await TEAM()).dispoGruppeRepository.zurueckziehen(await ich(), nid); else await s.zurueckziehen(nid); return null; }),
+  teamSchreiben1226Zurueck: versuch(async ({ nid }) => { await (await TEAM()).dispoGruppeRepository.zurueckziehen(await ich(), nid); return null; }),
 });

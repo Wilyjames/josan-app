@@ -22,11 +22,13 @@ const SCHNITT = /\s*[,.;]?\s+(?:und|ond|un|unn|dann|danach|außerdem|anschließe
 /** Ab hier spricht der Text einer Nachricht : was danach kommt, gehört hinein. */
 const TEXT_DAVOR = /^(?:bitte\s+)?(?:schreib|schick|sag|teil|informier|frag|erinner|weis|richt)\p{L}*\s.*(?:\bsoll\p{L}*\b|\bdass?\b|\bmüssen\b|\bmuss\b|\bob\b|:)/iu, SAGTS_SCHON = /nicht (?:sicher )?verstanden|als Auftrag verstanden|nicht sicher|noch gefragt|kenne ich nicht/iu;
 
+/** « den 30. April » ist ein Tag, kein Satzende ; « schreib als Ende … rein » trägt ein, es schreibt niemandem (MA-1 26.12). */
+const TAG_PUNKT = /(\d{1,2})\.\s+((?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)\p{L}*)/giu, EINTRAG = /^(?:bitte\s+)?(?:schreib|trag|setz)\p{L}*\s+(?:als|für)\s.*\s(?:rein|ein|hin)$/iu;
 /** Der Teil, von dem die Antwort nichts sagt, oder null. `gesagt` : alles, was auf der Karte oder in der Antwort steht. */
 export function restGesagt(roh, gesagt) {
-  const q = txt(roh).replace(/[\s.!?]+$/u, ""), g = txt(gesagt); if (!q || !g || q.length > 300 || q.startsWith("⇢") || /["„“]|:\s/u.test(q) || SAGTS_SCHON.test(g)) return null;
+  const q = txt(roh).replace(/[\s.!?]+$/u, "").replace(TAG_PUNKT, "$1.$2"), g = txt(gesagt); if (!q || !g || q.length > 300 || q.startsWith("⇢") || /["„“]|:\s/u.test(q) || SAGTS_SCHON.test(g)) return null;
   for (const m of q.matchAll(SCHNITT)) {
-    const links = txt(q.slice(0, m.index)), rechts = txt(q.slice(m.index + m[0].length)).split(/\s*[,;.]\s+/u)[0]; if (links.split(" ").length < 3 || rechts.split(" ").length < 2) continue; if (TEXT_DAVOR.test(links)) return null;
+    const links = txt(q.slice(0, m.index)), rechts = txt(q.slice(m.index + m[0].length)).split(/\s*[,;.]\s+/u)[0]; if (links.split(" ").length < 3 || rechts.split(" ").length < 2 || EINTRAG.test(rechts)) continue; if (TEXT_DAVOR.test(links)) return null;
     const kern = rechts.replace(new RegExp(`^${NOCH}`, "iu"), ""), art = ARTEN.find(([re]) => re.test(kern)); if (!art || LEER.test(kern) || FUERWORT.test(kern)) continue; const wem = /^(?:schick|schreib|sag|informier|teil|gib|meld)/iu.test(kern) && WEM.exec(kern);
     if (!art[1].test(g) || (wem && !new RegExp(wem[1].slice(0, 6), "iu").test(g))) return rechts;
   }
