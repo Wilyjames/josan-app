@@ -18,7 +18,7 @@
 //  serveur → la saisie reste et se réessaie à la lecture suivante ; refus définitif (droit, mois clos, Plansperre) ou plus
 //  de 24 h → le bandeau nomme les valeurs, et seulement alors l'appareil les oublie.
 // ============================================================
-import { konfigAusstehend, schalterAn } from "../data/backendFlag.js";
+import { konfigAusstehend, schalterAn } from "../data/backendFlag.js"; import { schalterWertGemerkt } from "./schalterKarte.js";
 import { istNetzAusfall, istServerPanne } from "./netzAusfall.js"; import { konfliktOrt, planZusammenfuehren } from "./planMerge.js";
 
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
@@ -42,11 +42,25 @@ export function funklochAblegen(tag, woche) {
   ablegen({ ...ablage(), [h.fach]: { tag: String(tag), konto: h.konto, am: Date.now(), basis: anschluss.packen(h.basis), meins: anschluss.packen(woche) } });
 }
 const laeuft = new Set();
+// Z3 26.12.2026 (netz:nicht_warten_1226) — LE DERNIER SOUFFLE GARDE AUSSI LA BASE. Mesuré : une case tapée dans un tunnel (« en ligne », rien ne passe), l'app fermée : l'écriture n'avait pas
+// encore échoué, donc aucune base n'était tenue ; seule la semaine brute était déposée, et la rouverture la perdait. Ici : la saisie et la base du départ de son écriture, dans la même case que
+// pendant une coupure ; elle s'efface quand cette écriture, ou une plus récente, aboutit. À la réouverture : la même fusion (funklochNachholen).
+const flug = new Map(), atem = new Map();   // semaine → { basis } de l'écriture en vol ; semaine → { fach, woche, nr } du dernier souffle
+export function funklochLetzterAtem(tag, woche) {
+  let an = false; try { an = planFunklochAn() && schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { /* éteint */ }
+  const t = String(tag); if (!an || !anschluss || !anschluss.packen || gehalten.has(t)) return false;
+  const basis = (flug.get(t) || {}).basis || anschluss.basis(tag), konto = anschluss.konto() || null; if (!basis) return false;
+  const fach = (atem.get(t) || {}).fach || `${konto || ""}|${t}|${Date.now()}-${++nummer}`;
+  ablegen({ ...ablage(), [fach]: { tag: t, konto, am: Date.now(), basis: anschluss.packen(basis), meins: anschluss.packen(woche) } });
+  if (!ablage()[fach]) return false;                             // plus de place : la semaine brute, comme hier
+  atem.set(t, { fach, woche, nr: ++nummer }); return true;
+}
+function atemVorbei(t, wert, nr) { const a = atem.get(t); if (a && (a.woche === wert || nr > a.nr)) { atem.delete(t); vergessen(a.fach); } }
 /** Après un rechargement : la semaine `tag` vient d'être lue au serveur. Rend « gesendet », « strittig », « abgelehnt », « alt »,
  *  « wartet » (gardée, réessayée à la prochaine lecture) ou null (rien à faire). */
 export async function funklochNachholen(tag) {
   if (!planFunklochAn()) { aufKarteWarten(); return null; }
-  const t = String(tag); if (!anschluss || !anschluss.nachholen || gehalten.has(t) || laeuft.has(t)) return null;
+  const t = String(tag); if (!anschluss || !anschluss.nachholen || gehalten.has(t) || laeuft.has(t) || atem.has(t)) return null;
   const konto = anschluss.konto() || null, o = ablage();
   const meine = Object.keys(o).filter((f) => o[f] && o[f].tag === t && o[f].konto === konto).sort((x, y) => o[x].am - o[y].am);
   if (!meine.length) return null;
@@ -124,7 +138,7 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
   if (!basis) {   // aucune lecture de confiance (semaine montrée depuis la copie de l'appareil) : pas de fusion possible, donc pas d'envoi seul — la saisie attend l'accord de la personne
     try { return await schreiben(tag, wert); } catch (e) { if ((istNetzAusfall(e) || istServerPanne(e)) && anschluss.ohneBasis && anschluss.konto() === konto) anschluss.ohneBasis(tag, wert); throw e; }
   }
-  let gesagt = false, pause = 5000, behalten = false;
+  let gesagt = false, pause = 5000, behalten = false; const nr = ++nummer, vol = { basis }; flug.set(t, vol);
   try {
     for (;;) {
       try { const r = await schreiben(tag, wert); if (anschluss.erledigt) anschluss.erledigt(tag, wert);
@@ -142,7 +156,7 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
         if (anschluss.konto() !== konto) { behalten = true; throw e; }
       }
     }
-  } finally { const h = gehalten.get(t); if (h) { gehalten.delete(t); if (!behalten) vergessen(h.fach); } }
+  } finally { if (flug.get(t) === vol) flug.delete(t); if (!behalten) atemVorbei(t, wert, nr); const h = gehalten.get(t); if (h) { gehalten.delete(t); if (!behalten) vergessen(h.fach); } }
 }
 
 /** A1 23.12 : les cases que `meins` avait changées, chacune avec la valeur enregistrée (planAbgelehntZurueck.js). */

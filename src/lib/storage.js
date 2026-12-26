@@ -2589,13 +2589,13 @@ const LESE_FRIST_TEXT="Lesen hat nicht geantwortet";
 // gardent `mitSchreibFrist`, sans abandon (un abandon client ne prouve pas
 // que le serveur n'a pas validé — doctrine `ausstand`).
 function mitLeseFrist(lauf,key){
-  let uhr=null;
+  let uhr=null;const seit=Date.now();   // une réponse servie par l'appareil (moins de 20 ms) ne prouve pas que le réseau parle
   const ab=typeof AbortController==="function"?new AbortController():null;
   const aus=()=>{if(uhr!=null){uhr();uhr=null;}};   // 23.12.2026 : l'échéance ne compte que le temps éveillé (wachUhr.js) ; un téléphone bloqué n'est pas un serveur muet
   let p;
   try{p=typeof lauf==="function"?lauf(ab?ab.signal:undefined):lauf;}catch(e){p=Promise.reject(e);}
   return Promise.race([
-    Promise.resolve(p).then((w)=>{aus();netzStummBis=0;return w;},(e)=>{aus();throw e;}),
+    Promise.resolve(p).then((w)=>{aus();if(Date.now()-seit>=20)netzStummBis=0;return w;},(e)=>{aus();throw e;}),
     new Promise((_,ablehnen)=>{const ms=leseFristMs(key);const vorbei=()=>{
       if(ms<SCHREIB_FRIST_MS)netzStummBis=Date.now()+NETZ_STUMM_MS;const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;
       if(ab)try{ab.abort(e);}catch{/* rien à couper */}

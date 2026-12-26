@@ -36,8 +36,13 @@
 
 - Une photo ou un PDF (Beleg, AU, LN, Chat, Schaden …) est gardé sur l'appareil AVANT de partir. Au bout de 5 s sans réponse, l'écran continue et la pièce part toute seule. Avant : 30 s figées, et l'app fermée pendant ce temps, photo et texte étaient perdus.
 
+- Schaden, PSA-Unterschrift, Rückgabe et les autres gestes « liste d'attente » : la ligne est sur l'appareil AVANT l'envoi, l'écran dit « wartet » au bout de 3 s, et un essai repart de temps en temps même si le téléphone croit être en ligne.
+- Un Schaden arrivé dont la réponse s'est perdue : la cloche du Fuhrpark et la ligne du Verlauf partent quand même au nouvel essai, une seule fois.
+- Une ligne du Verlauf ne retient plus la suite du geste au-delà de 3 s.
+- Wochenplan (aussi la colonne Material) : une case tapée dans un tunnel, app fermée, est gardée avec sa base et fusionnée à la réouverture.
+
 ## Ce que la clé ne change pas
 
 Sans copie datée sur le téléphone, ou après un refus pour collision : l'attente d'avant (on n'écrit jamais une liste vide par-dessus).
 
-Bancs : `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.
+Bancs : `src/lib/__tests__/warteliste-nicht-warten-1226.test.js`, `src/lib/__tests__/plan-letzter-atem-1226.test.js`, `src/lib/__tests__/datei-nicht-warten-1226.test.js`, `src/modules/tagesbericht/__tests__/entwurf-senden-1226.test.js`, `src/lib/__tests__/netz-nicht-warten-1226.test.js`, `src/modules/notifications/__tests__/vorab-depot-1226.test.js`.

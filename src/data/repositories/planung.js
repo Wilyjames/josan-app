@@ -1144,7 +1144,7 @@ const _planungRepositoryRoh = {
   //  dernier souffle qui lève ferait tomber la page sur sa propre sortie.
   // ------------------------------------------------------------
   vormerkenWeek(tag, week) {
-    try { funklochAblegen(tag, week); return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
+    try { if (funklochLetzterAtem(tag, week)) return true; funklochAblegen(tag, week); return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
     catch (e) { console.warn("[planung] Vormerken", e); return false; }
   },
 
@@ -2285,7 +2285,7 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
-import { funklochAblegen, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
+import { funklochAblegen, funklochLetzterAtem, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
 // K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
 const FUNKLOCH_NEIN = new Set(["regel_arbzg", "regel_kontingent", "nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
 /** `wurf` ne garde que la phrase du serveur (ni code ni statut) : le droit et le mois clos se reconnaissent donc aussi au texte. */
