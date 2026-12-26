@@ -3,18 +3,13 @@
 //   Motor 1 · Vom Ziel zum Plan     Motor 2 · Machbarkeit     Motor 3 · Auswirkungen     Motor 4 · Die Planempfehlung     Motor 5 · Ausfallsicherheit
 // Zu jedem Motor: mindestens ein Bild je Größe und eine Gegenprobe. Aufruf: node abnahme/test-09-motoren.mjs [datei.html]
 // In den Ergebnissen stehen keine Namen und keine Beträge: Was Namen oder Geld vergleicht, läuft in der Seite und kommt als wahr/falsch zurück.
-import { probe, direktDa } from './lib.mjs';
+import { probe, direktDa, streitSetzen } from './lib.mjs';
 const LANG = 420000;
 const rechne = async (T, d, ms = 350) => { await T.tu(d, ms); await T.rechnet(LANG); };
 const zu = async (T, t) => { await T.js((t) => { const h = [...document.querySelectorAll('#tafelR h3, #tafelR h2, #tafelR p, #tafelR .vgl, #tafelR .genau')].find(x => x.textContent.includes(t)); if (h) h.scrollIntoView({ block: 'start' }); }, t); await T.p.waitForTimeout(250); };
 /* vor jedem Teil: kein Fenster, keine Übernahme, keine Annahme, keine Kostengrenze */
 const sauber = async (T) => { await T.js(() => { try { act('zu'); } catch (e) { /* kein Fenster offen */ } let n = 0; while (AN.genommen.length && n++ < 6) act('rueck'); if (AN.zahl()) act('anleer'); S.zd = null; }); await T.p.waitForTimeout(300); await T.rechnet(LANG); };
 
-/* Eine Welt, in der zwei Baustellen dieselbe Person verlangen: Seit bei Gleichstand die Person mit weniger offenen Punkten vorgeht, streitet sich in der Musterwoche niemand mehr.
-   Die Probe sucht dann einen Ausfall, der den Streit schafft, und setzt ihn als Annahme. Gibt die Nummer der Person zurück, oder -1. */
-const streitSetzen = async (T) => { const n = 120;
-  for (let i = 0; i < n; i++) { let q = null; for (let k = 0; k < 200 && !q; k++) { q = await T.js(i => { const e = R.hole({ art: 'einzeln' }, { ...AN.s(), aus: [i] }, 1); return e ? { dp: e.l && e.doppelt ? e.doppelt.length : 0, weg: e.naiv ? e.naiv.weg : 0, mehr: e.naiv ? e.zusammen > e.naiv.summe : false } : null; }, i); if (!q) await T.p.waitForTimeout(40); }
-    if (q && q.dp && q.weg && q.mehr) { await T.js(i => act('anSetz:aus:' + i), i); await T.rechnet(LANG); return i; } } return -1; };
 /* ---------- Motor 2 · einzeln gegen zusammen ---------- */
 const lies2 = (T) => T.js(() => {
   const e = R.einzeln(), w = R.woche(); if (!e || !e.l || !w || !w.gelesen) return null;

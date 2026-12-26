@@ -2,7 +2,7 @@
 // Erwartet: Bei gleicher Deckung bleibt die Summe des Weges mit Bett vorläufig („mindestens“), und was fehlt, steht dabei. Ein Ziel über dem Möglichen wird nicht versprochen:
 // Die Tafel nennt, was nicht geht, und die kleinste Lockerung. Unter einer Kostengrenze steht, was noch möglich ist. Braucht jede Baustelle für sich dieselbe Person zur selben
 // Zeit, ordnet der gemeinsame Plan neu: Niemand steht doppelt (nachgezählt). In der Ausgabe steht kein Name und kein Betrag: Personen, Baustellen und Fälle nur als Nummer.
-import { probe } from './lib.mjs';
+import { probe, streitSetzen } from './lib.mjs';
 const zu = (T, t) => T.js((t) => { const h = [...document.querySelectorAll('#tafelR h3, #tafelR h2, #tafelR p')].find(x => x.textContent.includes(t)); if (h) h.scrollIntoView({ block: 'start' }); if (innerWidth > 950) scrollTo(0, 0); }, t).then(() => T.p.waitForTimeout(220));
 const breit = (T) => T.js(() => { const r = document.getElementById('tafelR'); return [...r.querySelectorAll('*')].filter(e => e.getBoundingClientRect().width > 2 && e.getBoundingClientRect().right > r.getBoundingClientRect().right + 2).length; });
 
@@ -78,6 +78,7 @@ await probe('test-14', process.argv[2], async (T) => {
     T.pruefe('M1 · Nichts ragt über den Rand der Tafel', (await breit(T)) === 0);
   }
   /* ---------- M4 · Zwei Baustellen brauchen dieselbe Person zur selben Zeit ---------- */
+  if (await T.js(() => { const e = R.einzeln(); return !!e && !!e.doppelt && !e.doppelt.length; })) await streitSetzen(T);   // die Musterwoche hat keinen Streit mehr: ein Ausfall schafft ihn
   await T.tu('sim:2'); await T.rechnet(); await T.warte('!!(R.einzeln() && R.woche())', 180000); await T.p.waitForTimeout(400);
   const E = await T.js(() => { document.querySelectorAll('#tafelR details').forEach(d => { d.open = true; }); const e = R.einzeln(), w = R.woche(), t = document.getElementById('tafelR').innerText; if (!e || !e.gelesen || !w || !w.gelesen) return null;
     const o = w.opt[0], je = new Map(); for (const s of (o ? o.wahl : [])) for (const q of s.bes) { if (q.p < 0) continue; const l = je.get(q.p) || []; l.push([s.von, s.bis, s.b]); je.set(q.p, l); }
