@@ -23,7 +23,7 @@
 //                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
-//    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
+//    eingabe       facultatif : une valeur donnée sur place (`wort` : un texte, ou (dinge) => texte). Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
 //    danach        le mot de la ligne après l'appui, le vrai effet : « erinnert », « angefordert », ou danach(ding, { eingabe, wer }). Absent : la liste de danach.js, par porte. « erledigt » seulement si la chose est vraiment finie
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }

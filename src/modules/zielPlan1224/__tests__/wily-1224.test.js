@@ -107,3 +107,25 @@ describe("les deux gestes", () => {
 });
 
 it("« 12 zusätzliche Leute » : en plus de ceux qui sont là", () => { expect(zielAusSatz("Baustelle Nord, 12 zusätzliche Leute, KW 2")).toMatchObject({ baustelle: "Nord", anzahl: 12, kw: 2, zusaetzlich: true }); expect(zielAusSatz("Baustelle Nord, 12 Leute, KW 2").zusaetzlich).toBeUndefined(); });
+describe("Wily wartet auf den ganzen Stand", () => {
+  const welt = { data: { weeks: STAND.weeks, stammdaten: STAND.sd } }, voll = { weeks: STAND.weeks, sd: STAND.sd, verf: null, antraege: [{ id: "u1" }], qualis: [] }, da = { an: () => true };
+  it("nicht da : er wird gelesen ; kommt er nicht, gibt es keinen Plan, und Wily sagt, was fehlt", async () => {
+    const { standVon } = await import("../wily.js"), AS = await import("../../v2/anschluss/appStand.js"); AS._appStandLeeren();
+    let n = 0; const s = await standVon({ welt }, null, { dazu: async () => { n += 1; AS.appStandMelden(voll, da); } });
+    expect(n).toBe(1); expect(s.antraege).toEqual([{ id: "u1" }]); expect(s.knapp).toBeUndefined();
+    await standVon({ welt }, null, { dazu: async () => { n += 1; } }); expect(n).toBe(1);   // schon da : keine zweite Lesung
+    AS._appStandLeeren(); expect(await standVon({ welt }, null, { dazu: () => new Promise(() => {}), frist: 20 })).toEqual({ knapp: ["Abwesenheiten", "Qualifikationen"] });
+    const r = await _zielLesenMit(O("Baustelle X, 3 Leute, KW 49"), { stand: { knapp: ["Abwesenheiten", "Qualifikationen"] } }); expect(r).toEqual({ halt: "Ich rechne noch keinen Plan: Abwesenheiten und Qualifikationen sind noch nicht gelesen. Versuch es gleich noch einmal." });
+  }, 60000);
+  it("halb da (Wochen ja, Anträge noch nicht) : er wartet auf den Rest", async () => {
+    const { standVon } = await import("../wily.js"), AS = await import("../../v2/anschluss/appStand.js"); AS._appStandLeeren(); AS.appStandMelden({ ...voll, antraege: null, qualis: null }, da);
+    setTimeout(() => AS.appStandMelden({ ...voll, qualis: null }, da), 20); setTimeout(() => AS.appStandMelden(voll, da), 60);
+    const s = await standVon({ welt }, null, { dazu: async () => {}, frist: 5000 }); expect(s.antraege).toEqual([{ id: "u1" }]); expect(s.qualis).toEqual([]);
+    AS._appStandLeeren(); AS.appStandMelden({ ...voll, antraege: null }, da); expect(await standVon({ welt }, null, { dazu: async () => {}, frist: 20 })).toEqual({ knapp: ["Abwesenheiten"] }); AS._appStandLeeren();
+  }, 60000);
+  it("warum : ohne die Anträge stünde jemand im Urlaub im Plan", () => {
+    const O3 = { heute: "2026-11-23", ziel: { baustelle: "Baustelle X", anzahl: 3, montag: "2026-11-30" }, rolle: "chefin" }, leute = (s) => new Set(dreiPlaene(s, O3).plaene.flatMap((x) => x.zuteilungen.map((z) => z.ressourceId)).filter((x) => !x.startsWith("extern:")));
+    const wer = [...leute({ ...STAND, antraege: [] })][0], frei = [{ id: "u1", typ: "urlaub", status: "genehmigt", mitarbeiterId: wer, maId: wer, von: "2026-11-30", bis: "2026-12-06" }];
+    expect(leute({ ...STAND, antraege: frei }).has(wer)).toBe(false); expect(leute(STAND).has(wer)).toBe(true);
+  }, 60000);
+});

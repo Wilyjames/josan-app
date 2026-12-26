@@ -861,6 +861,17 @@ nb-z{white-space:nowrap}
 .wwa>button:last-child:nth-child(odd){grid-column:1/-1}.spiel .wwtab th{white-space:normal;text-align:right;vertical-align:bottom}.spiel .wwtab th:first-child{text-align:left}
 .spiel p.spr{padding:10px 12px;border-left:3px solid #8fc7ff;background:#0a1624;border-radius:0 10px 10px 0;color:#d5e5f2}
 .ueb-f{border:0;padding:0;margin:14px 0 0;min-width:0}.ueb-f legend{padding:0;font-weight:600;margin-bottom:6px}.ueb-f .wahl{display:block;width:100%;text-align:left;min-height:44px;margin-top:6px}.ueb-f .wahl:disabled{opacity:1;cursor:default}.ueb-f .ueb-r{border-color:var(--haar);color:#61ebc5}.ueb-f .ueb-x{border-color:var(--haar);color:#ff8974}#fenster .haupt:disabled{opacity:.45;cursor:default}
+/* ==== Vier Apps (vier-apps.js): weiter in Smart, Team oder Wily, und der Weg zurück. Erscheint nur mit zwilling:vier_apps_1226. ==== */
+.vier{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.vier>span{font-size:13px;line-height:18px;color:var(--txt2);margin-right:4px}
+.vier-k.vier-k{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--haar);border-radius:var(--r1,10px);background:var(--p2);color:var(--txt);font:inherit;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;cursor:pointer}.vier-k.vier-k svg{flex:none;color:var(--txt2)}.vier-k.vier-k:hover{border-color:var(--txt3)}.vier-k.vier-k:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+@media(max-width:950px),(pointer:coarse){.vier-k.vier-k{min-height:44px;padding:0 14px}}
+.vier-an{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 var(--a2);padding:8px 8px 8px 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2)}
+.vier-an p{flex:1 1 150px;min-width:0;margin:0}.vier-an b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--txt);overflow-wrap:anywhere}.vier-an small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}
+.vier-an .vier-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--txt2);cursor:pointer}.vier-an .vier-x .ico{width:16px;height:16px}
+/* Die Zeile der Ankunft: oben der Name und das Kreuz, darunter die Wege */
+.vier-an{position:relative;gap:0 8px;padding:8px 8px 8px 14px}.vier-an p{flex:0 0 100%;box-sizing:border-box;padding:4px 48px 4px 0}.vier-an .vier-x{position:absolute;top:4px;right:4px}
+.vier-an .vier-k{min-height:44px;margin:4px 0 6px}.vier-an .vier-k .ico{width:16px;height:16px}
 /* ---- Stadt von Rand zu Rand · Vollbild ---- */
 /* Zwei Bilder, eine Stadt: innen das scharfe Bild (2600 × 1700), ringsum das Umland (5200 × 3600). Die Tönung steckt schon in den Bildern, ein weicher Rand auch: kein Filter, keine Maske, also schneller beim Zoomen. */
 #welt>img{filter:none;mask-image:none;-webkit-mask-image:none}
@@ -4316,19 +4327,12 @@ html.leit #rahmen#rahmen#rahmen[data-lsu]:not(.drin) #wandel{top:var(--lsu)}@med
 #rahmen #tafelR .ls>.ls-t{padding-top:var(--a3)}#rahmen #tafelR .ls .ls-t>.split h2{margin:0}#rahmen #tafelR .ls .ls-t>.split{min-height:0;align-items:baseline}
 @media(max-width:950px){#rahmen #tafelR .ls .ls-t>.split h2{font-size:19px;line-height:24px}}
 @media(min-width:951px){#seite .ls-k~.ls-k .loes:not(.fertig) .loes-ja{background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}#seite .ls-k~.ls-k .loes:not(.fertig) .loes-ja:hover{background:#ffffff0d}}
-@media(max-width:950px){.ls-smart{min-height:44px;margin-bottom:var(--a1);padding:0 0 var(--a1)}.ls-smart>span{min-width:0}}
+@media(max-width:950px){.ls-smart{min-height:44px;margin-bottom:var(--a1);padding:0}.ls-smart>span{display:flex;align-items:baseline;gap:var(--a2);min-width:0}.ls-smart b{flex:none}.ls-smart small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 /* Dasselbe Ergebnis nach der neuen Lesung, über „Jetzt entscheiden“ */
 #rahmen #tafelR .ls>.loes-war{padding:var(--a3) var(--rand)}#rahmen #tafelR .ls>.loes-war .loes{margin:0}#rahmen #tafelR .ls>.loes-war .loes.fertig{grid-template-columns:8px minmax(0,1fr);align-items:start;row-gap:0}#rahmen #tafelR .ls>.loes-war .loes.fertig>i{margin-top:6px}#rahmen #tafelR .ls>.loes-war .loes.fertig p>b{font-size:14px;line-height:20px}#rahmen #tafelR .ls>.loes-war .loes-bw>b{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}#rahmen #tafelR .ls>.loes-war .loes.fertig .loes-weg{grid-column:1/-1;justify-self:end;min-height:44px}
 /* Telefon: ein ruhiger Grund hinter dem Satz, damit keine Linie der Stadt durch die Zahl geht ; das Band der Instrumente zeigt am Rand, dass es weitergeht */
 @media(max-width:950px){html.leit #rahmen#rahmen #werte .ls-s:not(.imfall){height:auto;min-height:52px;width:auto;max-width:100%;flex:0 1 auto;padding:6px var(--a3) 8px;border-radius:var(--r2);background:#081420e0}html.leit #rahmen#rahmen>#motoren{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:36px}html.leit #rahmen#rahmen>#motoren button[data-motor]{padding-inline:7px}}
 @media(max-width:380px){.ls-k dl>div{grid-template-columns:64px 1fr}.ls-k dl>div:last-child{padding-right:134px}.ls-alt :is(.haupt,.neben){width:128px;font-size:13.5px}}
-#zband .dwas i{font-style:normal}#zband .dwas b{font-weight:inherit}
-/* Telefon: „n Änderungen ansehen“ ist die Glocke mit ihrer Zahl unter der Vollbild-Taste, damit die Namen der Stadt Platz behalten */
-@media(max-width:950px){html.leit.ruhe #rahmen#rahmen #zband.direkt .dwas{left:auto;right:8px;top:calc(var(--ob) + 60px);min-width:44px;padding:0 10px;gap:6px;justify-content:center;font-variant-numeric:tabular-nums}html.leit.ruhe #rahmen#rahmen #zband.direkt .dwas i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-/* „Nur ansehen. Freigeben kann …“ (nur-lesen.js) steht unter der Überschrift, nicht zwischen ihr und „3 von 6“ */
-#rahmen #tafelR .ls .ls-t>.split:has(>:nth-child(3)){flex-wrap:wrap}#rahmen #tafelR .ls .ls-t>.split:has(>:nth-child(3))>:not(h2,small){order:3;flex:1 0 100%;margin:0 0 var(--a1)}
-/* Telefon: bietet die App eine Lösung an, steht ihr Knopf gleich unter dem Titel, darunter Was, Bis wann, Wirkung, Wer. So liegt er auch bei 360 über dem Rand. */
-@media(max-width:950px){#seite .ls-k:not(.zu):has(.loes:not([hidden]):not([data-leer="1"])){display:flex;flex-direction:column}#seite .ls-k:not(.zu):has(.loes:not([hidden]):not([data-leer="1"]))>dl{order:2}#seite .ls-k:not(.zu):has(.loes:not([hidden]):not([data-leer="1"]))>.ls-tun{order:1;margin:var(--a1) 0 0 16px}}
 /* ==== Leitstand, C und G: neun Instrumente, eine Form (leit-instrumente.js). Alles nur unter html.leit. Das Band behält seine Höhe: Name oben, Wert darunter. ==== */
 html.leit #rahmen>#motoren button[data-motor]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 html.leit #rahmen>#motoren [data-motor] .mvn{gap:6px;height:16px}

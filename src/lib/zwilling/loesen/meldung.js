@@ -21,7 +21,7 @@ const REGEL = Object.freeze({
   fuehrerschein_laeuft_ab: (r) => eins("termin", `schein:${r.replace(/^fs\|/u, "")}`),
   ln_scan_ohne_zuordnung: (r) => (r && r !== "gesamt" && !/^kl:/u.test(r) ? eins("ln", `ln-scan:${r}`) : []),   // ein Blatt ohne Baustelle oder Zeitraum : hier zuordnen, nicht nur weitergeben (JUMEAU-3, 25.12.)
   bestand_niedrig: (r) => eins("bestand", `artikel:${r}`),
-  nk_bewertung_offen: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`), nk_frist_ueberschritten: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`), nk_wirksamkeit_offen: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`),
+  nk_bewertung_offen: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`), nk_frist_ueberschritten: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`), nk_wirksamkeit_offen: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`), nk_massnahme_fehlt: (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`),
   "schirm:nk": (r) => eins("abweichung", `abweichung:${r.split(":")[0]}`),
   "schirm:fahrzeug": (r, d) => eins("fahrzeug", `fahrzeug:${r.split(":")[0]}`, { grund: `${txt(d.name)}. ${txt(d.grund)}` }),
   ma_nicht_planbar: (_r, d) => eins("nachweis", txt(d.id)),

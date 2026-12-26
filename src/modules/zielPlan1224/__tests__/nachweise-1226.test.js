@@ -73,6 +73,12 @@ describe("la liste du serveur et les phrases", () => {
     expect(p[0].eigenschaften.funktionen["100"].gesperrt).toEqual([]);   // l'entrée n'est pas touchée
   });
   it("la part médicale pas vérifiée est nommée", () => { expect(nachweisSatz({ zu: 2, gelesen: true }, ["Medizinische Nachweise"])).toBe("Nachweise geprüft: 2 Personen sind wegen einer eingeschalteten Sperre an mindestens einem Tag nicht eingeplant. Medizinische Nachweise sind nicht geprüft."); });
+  it("registre pas lu : le plan et la page le disent ; lu et vide : rien de plus", () => {
+    const S = (qualis) => dreiPlaene(stand({ maDokumente: [], dokumentTypen: [], qualis }), { ...O, ...AN }), r = S(null);
+    expect(r.plaene.length).toBeGreaterThan(0); expect(r.plaene.every((q) => q.nachweisUngelesen && q.nachweisUngelesen.text === "Nachweise nicht gelesen" && !q.nachweisAbgelaufen)).toBe(true);
+    expect(r.nachweis).toMatch(/Die Liste der Nachweise ist nicht gelesen/u); expect(planSatz(r.plaene[0])).toMatch(/Nachweise nicht gelesen/u);
+    const l = S([]); expect(l.plaene.some((q) => q.nachweisUngelesen)).toBe(false); expect(l.nachweis).not.toMatch(/nicht gelesen/u);
+  }, 60000);
   it("la semaine du but : lundi dit, KW dite, week-end sans jour", () => {
     expect(wocheDesZiels({ montag: "2026-12-30" }, "2026-12-26").montag).toBe("2026-12-28"); expect(wocheDesZiels({ kw: 2 }, "2026-12-26").montag).toBe("2027-01-11"); expect(wocheDesZiels({}, "2026-12-26").montag).toBe("2026-12-28");
   });
@@ -83,6 +89,11 @@ describe("avant le calcul : la page lit ce que le profil reçoit", () => {
     let n = 0; const lesen = async () => { n += 1; return { maDokumente: [{ id: "x" }], dokumentTypen: [] }; }, fuerPlan = async (s) => ({ stand: s, urteile: null, ungeprueft: [] });
     expect((await nachweiseVorab(stand(), "2026-11-30", { lesen, fuerPlan })).stand.maDokumente).toEqual([{ id: "x" }]); expect(n).toBe(1);
     await nachweiseVorab(stand({ maDokumente: [], dokumentTypen: [] }), "2026-11-30", { lesen, fuerPlan }); expect(n).toBe(1);
+  });
+  it("registre absent de la page : relu une fois ; lecture tombée : null, pas une liste vide", async () => {
+    let n = 0; const fuerPlan = async (x) => ({ stand: x, urteile: null, ungeprueft: [] }), da = { maDokumente: [], dokumentTypen: [] }, V = (qualis, antwort) => nachweiseVorab(stand({ ...da, qualis }), "2026-11-30", { fuerPlan, register: async () => { n += 1; return antwort; } });
+    expect((await V(null, [{ id: "q" }])).stand.qualis).toEqual([{ id: "q" }]); expect((await V(null, null)).stand.qualis).toBe(null); expect(n).toBe(2);
+    await V([], [{ id: "q" }]); expect(n).toBe(2);
   });
   it("clé éteinte : mot pour mot le résultat d'avant ; allumée : la personne tombe, aussi pour Wily", async () => {
     zurueck = _workerFabrik(null); const s = stand({ maDokumente: doks(WER, "2026-11-01"), dokumentTypen: typ("schein") });

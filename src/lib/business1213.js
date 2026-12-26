@@ -27,6 +27,8 @@ export const N3_SCHALTER = Object.freeze({
   prioritaet: "fix:glocke_prioritaet_zusage_au_1213",
   /** MOYEN : des heures sur une fonction sans position au LV → règle « Stunden ohne LV-Position » au Projektmanager. */
   ohneLv: "business:stunden_ohne_lv_position_1213",
+  /** 26.12 (A6) : un Nachtrag chez le client sans réponse au-delà du délai → règle « Nachtrag ohne Antwort ». */
+  nachtragWartet: "business:nachtrag_wartet_1226",
 });
 
 /** « an » seulement ; `karte` pour les bancs, sinon la carte chargée. Illisible = AUS. */

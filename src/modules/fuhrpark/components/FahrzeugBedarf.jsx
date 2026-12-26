@@ -7,7 +7,7 @@
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
-import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeFp1226.css"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten, GLEIT_AB, useGleitSchmal } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeFp1226.css"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
@@ -41,7 +41,7 @@ function OrtZelle({ ort, r }) {
 }
 
 export default function FahrzeugBedarf({ kopf = null, fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
-  const fp = fpRoh || {};
+  const fp = fpRoh || {}; const schmal = useGleitSchmal();   // COORD 26.12 : am Telefon steht « Zuordnen » gleich neben dem Namen, ohne zu gleiten
   const [nurOffen, setNurOffen] = useState(() => platzAn());
   const [busy, setBusy] = useState("");
   const ruf = useRef(new Map());
@@ -107,6 +107,7 @@ export default function FahrzeugBedarf({ kopf = null, fp: fpRoh = null, data = n
       {tab === "rueckblick" && <WochenRueckblick andere={andere} wochen={wochen} bedarf={bedarf} data={data} fp={fp} mitarbeiter={mitarbeiter} drole={drole} />}
       {tab === "bedarf" && wochen.map((m) => {
         const liste = bedarf.filter((b) => b.montag === m && (!nurOffen || b.status === "offen"));
+        const vorn = schmal && liste.length >= GLEIT_AB;
         const kw = (uebersicht.find((w) => w.montag === m) || {}).kw;
         return (
           <section className="sec" key={m} data-anker="fzbedarf-woche" data-montag={m}>
@@ -116,30 +117,33 @@ export default function FahrzeugBedarf({ kopf = null, fp: fpRoh = null, data = n
               {liste.length > 0 && (
                 <div className="table-scroll">
                   <table className={"tbl" + karten(liste.length)}>
-                    <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Führerschein")}</th><th>{tt("Status")}</th><th>{tt("Vorschlag")}</th></tr></thead>
+                    <thead><tr><th>{tt("Mitarbeiter")}</th>{vorn ? <th>{tt("Vorschlag")}</th> : null}<th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Führerschein")}</th><th>{tt("Status")}</th>{vorn ? null : <th>{tt("Vorschlag")}</th>}</tr></thead>
                     <tbody>
-                      {liste.map((b) => (
+                      {liste.map((b) => { const vorschlag = (
+                        <td data-label={tt("Vorschlag")} {...(vorn ? { "data-vorn": "" } : {})}>
+                          {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt(leerSatz("Kein freies Fahrzeug im Zeitraum", QUELLE.fuhrpark))}</span>}
+                          {b.vorschlaege.map((v) => (
+                            <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
+                              <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
+                              {!nurLesen && <button type="button" className="btn-ghost sm" disabled={!!busy || fsGesperrt(b)}
+                                title={fsGesperrt(b) ? tt("Erst den Führerschein eintragen") : undefined}
+                                onClick={() => zuordnen(b, v)}>{tt("Zuordnen")}</button>}
+                            </div>
+                          ))}{vorn && !b.vorschlaege.length && !(b.status === "offen" && b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) ? "—" : null}{/* leer fiele die Zelle weg, und die Baustelle stünde unter « Vorschlag » */}
+                        </td>
+                      ); return (
                         <tr key={b.schluessel} data-anker="fzbedarf-zeile" data-status={b.status} data-ma={b.maId}>
                           <td className="b" data-label={tt("Mitarbeiter")}>{b.name}</td>
+                          {vorn ? vorschlag : null}
                           <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={ortSchluessel(o)}><OrtZelle ort={o} r={aufgeloest[ortSchluessel(o)]} /></div>) : "—"}</td>
                           <td data-label={tt("Zeitraum")}>{zeitraum(b)}{b.plaetzeNoetig > 1 ? ` · ${b.plaetzeNoetig} ${tt("Plätze")}` : ""}</td>
                           <td data-label={tt("Fahrzeug")}>{b.kennzeichen || "—"}</td>
                           <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">{fzI("⛔")}{tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">{fzI("✓", { allein: true })}</span>}</td>
                           <td data-label={tt("Status")}>{b.status === "gedeckt" ? <span className="kf-chip gruen">{tt("gedeckt")}</span>
                             : <span className="kf-chip orange">{b.motive.map((x) => tt(BEDARF_MOTIVE[x])).join(" · ")}</span>}</td>
-                          <td data-label={tt("Vorschlag")}>
-                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt(leerSatz("Kein freies Fahrzeug im Zeitraum", QUELLE.fuhrpark))}</span>}
-                            {b.vorschlaege.map((v) => (
-                              <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
-                                <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
-                                {!nurLesen && <button type="button" className="btn-ghost sm" disabled={!!busy || fsGesperrt(b)}
-                                  title={fsGesperrt(b) ? tt("Erst den Führerschein eintragen") : undefined}
-                                  onClick={() => zuordnen(b, v)}>{tt("Zuordnen")}</button>}
-                              </div>
-                            ))}
-                          </td>
+                          {vorn ? null : vorschlag}
                         </tr>
-                      ))}
+                      ); })}
                     </tbody>
                   </table>
                 </div>
