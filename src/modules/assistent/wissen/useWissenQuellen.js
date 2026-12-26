@@ -15,8 +15,6 @@ import { dossierQuelleDazu } from "../../v2/anschluss/nachDossierQuelle1220.js";
 
 export const ALLE_QUELLEN = Object.freeze({ ...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH });
 
-/** Les noms de toutes les sources lues à l'ouverture (wirtBereit1225.js : sont-elles toutes revenues ?). */
-export const quellenNamen = () => Object.keys(dossierQuelleDazu(ALLE_QUELLEN));
 /** Lit toutes les sources ; chaque échec reste local (null). Exporté pour le banc. */
 export async function wissenLaden(ctx, quellen = ALLE_QUELLEN, setzen = () => {}) {
   const aus = {};
@@ -27,6 +25,10 @@ export async function wissenLaden(ctx, quellen = ALLE_QUELLEN, setzen = () => {}
   return aus;
 }
 
+let unterwegs = 0;
+/** Aucune lecture en route : chaque source est revenue, lue ou non (wirtBereit1225.js). */
+export const quellenRuhig = () => unterwegs === 0;
+
 export function useWissenQuellen(kontext, { quellen = ALLE_QUELLEN, aktiv = true } = {}) {
   const [wissen, setWissen] = useState({});
   const lauf = useRef(0);
@@ -35,9 +37,10 @@ export function useWissenQuellen(kontext, { quellen = ALLE_QUELLEN, aktiv = true
     if (!aktiv || !wissenAn() || (!drole && !personName)) return undefined;
     const id = ++lauf.current;
     const ctx = { drole, kontoId: kontext && kontext.kontoId, person: kontext && (kontext.person || kontext.name) || null, kontext };
+    unterwegs += 1;
     wissenLaden(ctx, dossierQuelleDazu(quellen), (name, wert) => {
       if (lauf.current === id) setWissen((w) => ({ ...w, [name]: wert }));
-    });
+    }).catch(() => {}).then(() => { unterwegs -= 1; });
     return () => { lauf.current += 1; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drole, personName, aktiv]);

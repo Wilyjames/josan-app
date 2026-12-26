@@ -22,11 +22,11 @@ export const neueFrage = (startFrage, letzte) => {
   const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke, ...(startFrage.entwurfId ? { entwurfId: startFrage.entwurfId } : {}), ...(startFrage.gesprochen === true ? { gesprochen: true } : {}) };
 };
 
-export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null, wissen = null }) {
+export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null }) {
   const gestellt = useRef(null), aus = useRef(diktatAus), gemeldet = useRef(""), stets = useRef({});
-  useEffect(() => { stets.current = { stellen, onAntwort, abbrechen, wissen }; });
+  useEffect(() => { stets.current = { stellen, onAntwort, abbrechen }; });
   useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return undefined; const davor = gestellt.current; gestellt.current = n.marke; let weg = false;
-    const ab = wennBereit(() => wirtBereit(stets.current.wissen), () => { weg = true; stets.current.stellen(n.text, n.entwurfId || n.gesprochen ? { ...(n.entwurfId ? { entwurfId: n.entwurfId } : {}), ...(n.gesprochen ? { gesprochen: true } : {}) } : undefined); });
+    const ab = wennBereit(() => wirtBereit(), () => { weg = true; stets.current.stellen(n.text, n.entwurfId || n.gesprochen ? { ...(n.entwurfId ? { entwurfId: n.entwurfId } : {}), ...(n.gesprochen ? { gesprochen: true } : {}) } : undefined); });
     return () => { ab(); if (!weg) gestellt.current = davor; };   // noch nicht gestellt und das Fenster geht zu : beim nächsten Öffnen
   }, [startFrage]);
   /* « Abbrechen » am Diktat des Wirts : eine neue Zahl verwirft das Gehörte, nichts geht weg. */
