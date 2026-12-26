@@ -11457,7 +11457,7 @@
     "anker": [
      "einsatzleiter-msgs-envoyer"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/DispoChatFaeden.jsx:476 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.dispoSenden : ansicht « msgs », chemin « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
@@ -28306,9 +28306,9 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-ohne-zusage",
-     "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
+     "ort": "Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     }
    ],
    "kontrollen": [
@@ -28337,11 +28337,11 @@
    },
    "text": "CLOSED MONTH (M2) de zusagenUmzug.antwortenZuruecksetzen : M2 : après la clôture de novembre (03.12), le retour passe encore : la porte ne lit pas le mois ; l'aller, lui, est refusé sur un mois clos (schichtBestaetigen)",
    "rezept": {
-    "schirm": "lohn",
+    "schirm": "lohnauto",
     "anker": [
      "lohn-ohne-zusage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/OhneZusage.jsx:53 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/OhneZusage.jsx:53 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    }
   },
   {
