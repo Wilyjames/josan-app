@@ -223,3 +223,13 @@ Ce qui fait perdre du temps :
 - régler à la main un fichier fabriqué.
 
 Ma recommandation : une petite série de gardes jouée à chaque train avant sa mise en ligne (partie 12), et une seule fenêtre qui classe l'inventaire des rôles.
+
+## 16. Suite dans le nouveau compte, 26.12., après-midi
+
+- **Partie 4 et partie 5, point 1 : finies.** Le rappel du TÜV est parti seul par COORD (6140e3ac1dd). L'article de Schutzausrüstung garde la version de S2. Le reste est dans `57caa201d1ec643dbda94e6d1e3cc280869608ea`, réuni avec le stand 5066799f4a2 du train 67.
+- **Partie 5, point 2 : fini, à poser par COORD.** Migration 20261226011100, inverse, essai `unbeantwortet-drei-pglite.test.js` (5 verts). Le corps relevé en production le 24.12. à 22:38, avec 015200 ajoutée, est celui de l'arbre, à l'octet ; la base n'a pas été relue le 26.12. Pas compté : combien de rappels attendent en production ; chacun sonnera à son échéance.
+- **Pour défaire 015100 ou 015200, défaire d'abord 011100** : trois essais de `serveur-1224` le font maintenant.
+- **Partie 5, point 3 : fait pour ce stand** (50 endroits neufs du 67, tous le choix d'une phrase de Wily). À refaire au train suivant.
+- **Trouvé, pas réparé.** Le déclencheur de 20261224003200 (en production depuis le 24.12., fichier ramené dans le 67) prend la cloche-liste « 5 Dokumente laufen ab » pour un papier inconnu, donc médical. Qui n'a pas le droit médical (l'Einsatzleitung, par exemple) lit alors « Ein Nachweis läuft ab », sans le nombre. Rien ne fuit. L'essai ④ de `dok-ablauf-bestand-liste` le montre, aussi sur le stand sans mon lot. Ma proposition : pour les deux types « …_liste », garder le titre avec le nombre et n'ôter que les noms.
+- **Mes erreurs de ce jour** : `messung-schalter-manifest.mjs --check` n'existe pas (c'est `--pruefen`) et réécrit le fichier ; `timeout` sur `jeu.sh` laisse vitest orphelin, qui a mangé la mémoire ; la première récupération de tout l'historique était inutile (clone partiel : 8 secondes).
+- **Suite** : partie 5, points 6, 4 et 7.
