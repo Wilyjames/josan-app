@@ -21,8 +21,8 @@ export function artikelWie(inv, gesagt) {
 const kurz = (w) => w.replace(/(?:en|n|e|s)$/, ""), endet = (a, w) => name(a).toLowerCase().split(/[^a-zäöüß]+/).some((n) => n.length > 4 && kurz(n).endsWith(w));
 const amEnde = (x) => { const W = String(x.f.roh || x.f.text || "").toLowerCase().split(/[^a-zäöüß]+/).filter((w) => w.length > 3).map(kurz).filter((w) => w.length > 2); return W.find((w) => inventar(x).some((a) => endet(a, w))) || ""; };
 /** « signalhörner, wie viele sind draußen » : auch ein Wort, das kein Artikel ist, wird gesagt, sonst fragt Wily nach etwas ganz anderem (Z1 25.12). */
-const NIE_ARTIKEL = /^(?:davon|noch|schon|grad|gerade|denn|jetzt|aktuell|stück|von|sind|haben|die|der|das|es)$/iu;
-const vieleWort = (x) => { const r = txt(x.f.roh); if (!/drau(?:ß|ss)|ausgegeben/iu.test(r)) return ""; const m = /wie\s*viele?\s+(\p{L}{4,}(?:\s+\p{L}{4,})?)\s+(?:sind|sin|san|haben|ham|hat|liegen)(?!\p{L})/iu.exec(r) || /(?:^|\s)(\p{L}{4,}),?\s+wie\s*viele?(?!\p{L})/iu.exec(r); return m && !m[1].split(/\s+/u).some((w) => NIE_ARTIKEL.test(w)) ? m[1] : ""; };
+const NIE_ARTIKEL = /^(?:davon|noch|schon|grad|gerade|denn|jetzt|aktuell|stück|artikel|sachen|teile|positionen|material|geräte?|leute|personen|baustellen|wochen|tage|von|sind|haben|die|der|das|es)$/iu;
+const vieleWort = (x) => { const r = txt(x.f.roh); const m = /wie\s*viele?\s+(\p{L}{4,}(?:\s+\p{L}{4,})?)\s+(?:sind|sin|san|haben|ham|hat|liegen)(?!\p{L})/iu.exec(r) || /(?:^|\s)(\p{L}{4,}),?\s+wie\s*viele?(?!\p{L})/iu.exec(r); return m && !m[1].split(/\s+/u).some((w) => NIE_ARTIKEL.test(w)) ? m[1] : ""; };
 export const gesagt = (x) => txt((/〔([^〕]*)〕/.exec(x.f.text) || [])[1]) || txt(x.f.artikel) || amEnde(x) || vieleWort(x);
 /** Was draußen ist, mit dem Tag der ältesten offenen Ausgabe und dem Ende der Baustelle im Plan. */
 const draussen = (x) => offeneRueckgaben(inventar(x), liste(x.q.material.bewegungen), x.weeks, x.jetzt, liste(x.q.material.rueckgaben)).filter((r) => r.menge > 0 && istOrt(x, r.baustelle === "—" ? "" : r.baustelle));
