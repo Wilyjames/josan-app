@@ -3,7 +3,7 @@
 // Ohne dieses Wort antwortet der Leser wie bisher. Was die App nicht weiß, sagt sie. PUR.
 import { satz, zahlWort, datum, txt, liste, lebt, euro, zahl, aktive, schichtenIn, plusTage, istPerson, tagVon, tagWort, monatWort } from "../werkzeug.js";
 import { istBuero } from "../../../../einsatzbereich.js"; import { vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js"; import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js"; import { NACHTRAG_STATUS_WORT } from "../../../../../modules/projekte/nachtrag.js";
-import { zeitDer } from "./abfrage1224.js"; import { karten, verborgen } from "./wirtschaft.js"; import { lebend, projektName, sollIst, sollSatz } from "./projekte.js"; import { projektDer } from "./dinge1224.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { gleicherName } from "../../../../format.js";
+import { freiMitSchein } from "../../../planFrage1225.js"; import { fuehrerscheinStatus } from "../../../../../modules/fuhrpark/logic.js"; import { zeitDer } from "./abfrage1224.js"; import { karten, verborgen } from "./wirtschaft.js"; import { lebend, projektName, sollIst, sollSatz } from "./projekte.js"; import { projektDer } from "./dinge1224.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { gleicherName } from "../../../../format.js";
 
 const RENTAB = { view: "rentab" }, PRO = { view: "projekte" }, STAMM = { view: "stamm" }, rund = (n) => Math.round(n * 100) / 100, sagt = (x, re) => re.test(`${txt(x.f.roh)} ${txt(x.f.text)}`), mitGrenze = (a, g) => (a ? { ...a, grenze: [txt(a.grenze), g].filter(Boolean).join(" ") } : a);
 
@@ -167,10 +167,16 @@ function nurMaterial(x, a) {
   if (!sagt(x, /kosten\s+für\s+material/iu) || !a || a.gemessen === false || !/€/u.test(txt(a.kopf))) return a; const z = liste(a.zeilen).filter((e) => /material/iu.test(txt(e.text))), wort = txt(a.kopf).split(":")[0];
   return { ...a, kopf: z.length ? `${wort}, ${z.map((e) => txt(e.text)).join(", ")}.` : `${wort}: Für Material sind keine Kosten eingetragen.`, kern: undefined, zeilen: [{ text: `Alle Kosten: ${txt(a.kopf)}` }, ...liste(a.zeilen).filter((e) => !z.includes(e))] };
 }
+/** Z0 26.12 : « wer ist am Montag frei, aber nur die mit Führerschein » : frei nach dem Plan, und davon nur, wer einen gültigen Schein eingetragen hat. */
+function freiSchein(x, lies) {
+  const m = freiMitSchein(txt(x.f.text)); if (!m) return null; const text = m.rest, y = { ...x.f, text, roh: text }, F = x.q.fuhrpark && x.q.fuhrpark.fuehrerscheine;
+  if (!F) { const a = lies({ ...x, f: y }); return a && a.kopf && a.gemessen !== false ? { ...a, kopf: `${a.kopf} Wer davon einen Führerschein hat, zeigt dein Profil nicht.` } : a; }
+  const mit = x.leute.filter((e) => !["fehlt", "abgelaufen"].includes(fuehrerscheinStatus(F[e.id], x.jetzt).status)); if (!mit.length) return satz("Bei niemandem ist ein gültiger Führerschein eingetragen.", [], { ziel: { view: "fzfuehrerschein" } }); const a = lies({ ...x, f: y, leute: mit }); return a && a.kopf && a.gemessen !== false && !a.rueckfrage ? { ...a, kopf: `Von ${mit.length > 1 ? `den ${mit.length} Personen` : "der einen Person"} mit gültigem Führerschein: ${a.kopf}` } : a;
+}
 const ZUSATZ = {
   "wi-f9": (x, lies) => nurMaterial(x, lies(x)),
   "pers-f34": ohneUrlaub, "plan-f8": abwesendJeTag, "pro-f16": nachtragFrage, "fz-f4": scheinDort,
-  "pers-f32": krankGenau, "pers-f33": urlaubMitStand, "pers-f36": aufLehrgang, "plan-f50": (x, lies) => beideMale(x) || schichtenFuerKunde(x) || fuerKunde(x, lies), "pers-f14": ausserPerson, "ln-f1": nurProjekt,
+  "pers-f32": krankGenau, "pers-f33": urlaubMitStand, "pers-f36": aufLehrgang, "plan-f50": (x, lies) => freiSchein(x, lies) || beideMale(x) || schichtenFuerKunde(x) || fuerKunde(x, lies), "pers-f14": ausserPerson, "ln-f1": nurProjekt,
   "wi-f13": (x, lies) => kundeAnteil(x) || gewinnJeKunde(x) || lies(x),
   "pro-f3": projekteDazu,
   "pro-f4": (x, lies) => nachtragGeld(x, lies(x)),
