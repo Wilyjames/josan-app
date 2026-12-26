@@ -11794,7 +11794,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -11946,7 +11946,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12036,7 +12036,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12150,7 +12150,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12305,7 +12305,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:702 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12382,7 +12382,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:702 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12486,7 +12486,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:702 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -27275,7 +27275,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1783 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -27367,7 +27367,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1722 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -27454,7 +27454,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1820 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -27709,7 +27709,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -27792,7 +27792,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:899 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -27886,7 +27886,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -27977,7 +27977,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -28062,7 +28062,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:702 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -41977,7 +41977,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -42140,7 +42140,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -42231,7 +42231,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -42344,7 +42344,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -47806,7 +47806,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:702 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"

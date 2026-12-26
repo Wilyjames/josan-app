@@ -2583,6 +2583,10 @@ const ECRANS = (() => {
         // (a) en arrière : `await`, `= `, `{…} =`, `(await import()).x`
         let k = vorZeichen(n, im.index);
         let [wa, w] = wortVor(n, im.index);
+        // 26.12.2026 : `const {B} = await ladenNachDerLage(() => import("X"))` (src/lib/nachDerLage.js) rend le module tel quel, seulement plus
+        // tard : la liaison se lit AVANT cet emballage. Sans cela le lien citait une fonction que la ligne ne nomme pas.
+        const huelle = /(?<![\w$.])ladenNachDerLage\s*\(\s*\(\s*\)\s*=>\s*$/.exec(n.slice(Math.max(0, im.index - 80), im.index));
+        if (huelle) { const an = im.index - huelle[0].length; k = vorZeichen(n, an); [wa, w] = wortVor(n, an); }
         if (w === "await") { k = vorZeichen(n, wa); }
         const nachZu = nachZeichen(n, zu + 1);
         let gebunden = false;

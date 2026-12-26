@@ -49,8 +49,8 @@ function eine(q, welt) {
   return null;
 }
 
-const WAGEN = "(?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter)\\s*\\d{1,3}(?!\\d)", WTAG = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\\p{L})", ARTIKEL = "(?:(?:mit|vom|von|am|des|dem|den|der|die|das)\\s+){0,2}";
-const WEG = [WAGEN, WTAG].map((w) => [new RegExp(`(?:^|[\\s,])(?:(?:an)?statt|anstelle|nicht(?:\\s+mehr)?)\\s+${ARTIKEL}${w}(?:\\s+ende)?`, "giu"), new RegExp(w, "iu")]);
+const WAGEN = "(?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter)\\s*\\d{1,3}(?!\\d)", WTAG = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\\p{L})", MTAG = "(?:(?:ende|anfang|mitte)\\s+)?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?!\\p{L})", ARTIKEL = "(?:(?:mit|vom|von|am|des|dem|den|der|die|das)\\s+){0,2}";
+const WEG = [WAGEN, WTAG, MTAG].map((w) => [new RegExp(`(?:^|[\\s,])(?:(?:an)?statt|anstelle|nicht(?:\\s+mehr)?)\\s+${ARTIKEL}${w}(?:\\s+ende)?`, "giu"), new RegExp(w, "iu")]);
 /** A4 25.12 : was die Person selbst verwirft, muss nicht auf der Karte stehen. « statt Kombi 3 den Bus 6 » : nur der Bus 6 ; « nicht Freitag, erst der 16. » : nur der 16., und der ist, am 25. gesagt, der des nächsten Monats.
  *  Weg fällt nur, wofür im selben Satz etwas Gleiches (oder ein Datum) bleibt. */
 export function ohneVerworfenes(roh, heute = "") {

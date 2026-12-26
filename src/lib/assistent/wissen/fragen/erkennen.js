@@ -192,7 +192,8 @@ export function zeitLesen(text, jetzt) {
   const kw = kwAus(text), d = datumAus(text) || (/\b(?:ersten?r?|zweiten?r?|1|2) ?(?:weihnachts)?(?:feiertag|weihnachtstag)\b/.test(n) ? null : nurTag(String(text), n, heute));
   for (const w of n.replace(/\bmai (am|are|putin|des|multe|mult)\b/g, " ").split(/[^a-z]+/)) { const m = w === "mar" || w === "dec" ? null : monatVon(w); if (m && !(d && d.roh.includes(w))) z.monate.push(m); }
   const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
-  z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
+  const gewesen = (ym) => (ym > heute.slice(0, 7) && /\b(?:war|waren|hatte|hatten|gab)\b/.test(n) ? `${+ym.slice(0, 4) - 1}${ym.slice(4)}` : ym);   // A1 26.12 (Z0) : « wie viele Ausfälle hatten wir im Januar » fragt nach dem Januar, der war
+  z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : gewesen(naheJahr(m, 15, heute).slice(0, 7))));
   const setzeTag = (iso) => { z.tag = iso; z.woche = wocheAus(montagVon(iso)); z.monat = iso.slice(0, 7); z.genannt = "tag"; };
   const neu = zeitLuecken(n, heute);   // MA-1 25.12
   if (neu && neu.monat) { z.monat = neu.monat; z.monate = [neu.monat]; z.genannt = "monat"; return z; }

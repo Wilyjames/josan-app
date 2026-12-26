@@ -265,6 +265,9 @@ export async function medizinVorfragen(fragen) {
   return SERVER_URTEIL;
 }
 export const medizinServerUrteil = () => SERVER_URTEIL;
+/** 26.12.2026 : die Antworten für einen Rechner nebenan (besterPlan/rechnen.worker.js), der selbst nichts fragt. Eine fehlende bleibt « Prüfung nicht möglich ». */
+export const medizinAntworten = () => [...CACHE].map(([k, c]) => [k, c.urteil]);
+export function medizinAntwortenSetzen(liste) { RPC = () => Promise.resolve(null); const zeit = Date.now(); for (const [k, urteil] of liste) CACHE.set(k, { urteil, zeit }); }
 
 /** Juger APRÈS les réponses (tour 2, ⑦) : un calcul synchrone qui pose des
  *  questions (proposition de semaine, assistant, porte de paie) se joue une

@@ -22,7 +22,7 @@ export function gesprochenKlar(roh) {
 const EURO = /(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*(?:€|euro?s?(?!\p{L}))(?:\s+(\d{2})(?![\d.:,]))?/giu;
 /** Die Uhrzeiten : « 5:15 uhr », « um 10 », « 19 uhr 30 », « halb 4 » (mit « nachmittags » oder nach Mittag gesagt). */
 function uhren(s) {
-  const l = []; for (const m of s.matchAll(/(^|\s)(halb|viertel\s+nach|viertel\s+vor|dreiviertel)\s+(\d{1,2})(?!\d)|(^|[^\d.,])(\d{1,2})(?::(\d{2}))?\s*uhr(?:\s+(\d{2})(?!\d))?|(^|[^\d.,])(\d{1,2}):(\d{2})(?!\d)|\bum\s+(\d{1,2})(?![\d.,]|\s*(?:€|euro|stunden?|min|wochen?|tage?|%|prozent))/giu)) {
+  const l = []; for (const m of s.matchAll(/(^|\s)(halb|viertel\s+nach|viertel\s+vor|dreiviertel)\s+(\d{1,2})(?!\d)|(^|[^\d.,])(\d{1,2})(?::(\d{2}))?\s*uhr(?:\s+(\d{2})(?!\d))?|(^|[^\d.,])(\d{1,2}):(\d{2})(?!\d)|\bum\s+(\d{1,2})(?![\d.,:]|\s*(?:€|euro|stunden?|min|wochen?|tage?|%|prozent))/giu)) {
     let h, min; if (m[2]) { const w = klein(m[2]); h = +m[3]; min = w === "halb" ? 30 : w.startsWith("viertel nach") ? 15 : 45; if (min !== 15) h -= 1; } else if (m[5]) { h = +m[5]; min = +(m[6] || m[7] || 0); } else if (m[9]) { h = +m[9]; min = +m[10]; } else { h = +m[11]; min = 0; }
     if (/\b(?:abends|nachmittags?)\b/iu.test(s) && h < 12) h += 12; if (h >= 0 && h < 24 && min < 60) l.push(`${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`); }
   return l;

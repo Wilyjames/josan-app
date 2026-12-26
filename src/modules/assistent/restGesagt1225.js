@@ -7,7 +7,7 @@ const NOCH = "(?:bitte\\s+|gleich\\s+|auch\\s+|dann\\s+|danach\\s+|noch\\s+|mir\
 /** [die Bitte am Anfang ihres Teils, das Wort, mit dem eine Antwort zeigt, dass sie davon weiß] */
 const ARTEN = [
   [/^druck\p{L}*\s/iu, /druck|pdf/iu], [/^exportier\p{L}*\s/iu, /export|datei|csv|pdf|excel/iu],
-  [/^(?:häng|heft)\p{L}*\s.*(?:\s|^)(?:an|dran|dazu|ran|bei)$|^(?:häng|heft)\p{L}*\s.*\s(?:an|dazu)\s/iu, /anh[aä]ng|dokument|foto|bild|datei|scan|ablage|ablegen/iu],
+  [/^(?!(?:(?!foto|bild|dokument|scan|pdf|zettel|beleg|datei|schein).)*\s(?:fahrt|auto|wagen|bus|kombi|tour)(?!\p{L}))(?:häng|heft)\p{L}*\s.*(?:\s|^)(?:an|dran|dazu|ran|bei)$|^(?!(?:(?!foto|bild|dokument|scan|pdf|zettel|beleg|datei|schein).)*\s(?:fahrt|auto|wagen|bus|kombi|tour)(?!\p{L}))(?:häng|heft)\p{L}*\s.*\s(?:an|dazu)\s/iu, /anh[aä]ng|dokument|foto|bild|datei|scan|ablage|ablegen/iu],
   [/^leg\p{L}*\s.*\s(?:ab|zu\s+den\s+\p{L}+|bei\s+\p{L}*dokument\p{L}*\s*\p{L}*)$/iu, /dokument|ablage|ablegen|abgelegt|datei/iu],
   [/^(?:(?:schick|schreib|sag|informier|teil|gib|meld)\p{L}*|sende?t?)\s/iu, /nachricht|mitteil|send|gesendet|schick|bescheid|empfänger|e-?mail|informier|\ban\b.*\btext\b|aufgabe an|frag|melde/iu],
   [/^sperr\p{L}*\s/iu, /sperr|zugang|konto/iu], [/^erinner\p{L}*\s/iu, /erinner|nachricht|mitteil/iu], [/^bestell\p{L}*\s/iu, /bestell/iu],

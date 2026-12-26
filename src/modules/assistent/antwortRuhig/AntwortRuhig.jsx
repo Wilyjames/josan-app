@@ -81,6 +81,7 @@ async function inAblage(text) {
  * @param {function} p.onAendern  (satz) : der angenommene Satz kommt ins Feld
  * @param {object}   p.urteil     { wert, geben } oder null (dann keine Daumen)
  */
+const DATEI_KNOPF = new Set(["als-excel", "als-pdf", "schichtliste"]);
 export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, relais = null, onRelais = null, gehZu = null, verstanden = null, extra = null, onAendern = null, urteil = null, kennzahl = null }) {
   const [quelle, setQuelle] = useState(false), [kopiert, setKopiert] = useState(null), uhr = useRef(0);
   useEffect(() => () => clearTimeout(uhr.current), []);
@@ -93,7 +94,8 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   const kopieren = async () => { const ok = await inAblage(alsText(g)); setKopiert(ok); clearTimeout(uhr.current); uhr.current = setTimeout(() => setKopiert(null), 2200); };
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(zielWuenschen(t.ziel)) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
-  if (loest && f.uebersicht && f.fertig) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
+  const datei = gesten.some((x) => DATEI_KNOPF.has(x.id));   // A1 26.12 : wer « als Excel » sagt, bekommt die Antwort mit ihrem Datei-Knopf, nicht nur « Was jetzt? »
+  if (loest && f.uebersicht && f.fertig && !datei) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
   const leseWort = tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen");
   return (
     <article className="jr" data-anker={anker} data-art={f.art}>
