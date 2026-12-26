@@ -122,11 +122,20 @@ export async function fernBereit(namen = null, geraet = null) {
   if (!gebaut.fern || gebaut.schluessel !== schluessel || gebaut.worte !== worte) { const haus = ohrHaus(namen); gebaut = { schluessel, worte, haus, fern: fernBauen(haus, namen || {}, worte ? (x) => worte.has(x) : null) }; }
   return gebaut;
 }
+export const OHR_LESER_SCHALTER = "josan:ohr_leser_1226", ohrLeserAn = () => schalterAn(OHR_LESER_SCHALTER) === true;
+/** Der Leser von Wily hilft dem Ohr (lib/stimme/anfangWort1226.js) ; null : aus, oder er ist nicht da. */
+async function leserHier(namen) {
+  if (!ohrLeserAn()) return null; const [w, { trainiertLaden }] = await Promise.all([import("../../lib/stimme/anfangWort1226.js"), import("./trainiert1225.js")]), m = await trainiertLaden(); if (!m || typeof m.klassen !== "function") return null;
+  return { ...w, liest: (s) => m.klassen(s, { drole: namen ? "buero" : null })[0] || null, gleich: m.gleich };
+}
 /** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
 export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
   const [{ fern, haus }, { textAufbereiten, ordreRichten }, { kernSchreiben }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js"), import("../../lib/stimme/kernSatz1226.js")]);
   const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u = fern.zusammen(T, v), unsicher = u.unsicher || (!!u.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
-  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  const l = (unsicher && !u.vomGeraet) || u.art === "frage" ? await leserHier(namen).catch(() => null) : null;
+  const hier = (x) => (l && unsicher && !u.vomGeraet && l.anfangRichten(x, { ...l, kennt: gebaut.worte ? (y) => gebaut.worte.has(y) : null })) || x;   // « Von kommt mein Lohn » → « Wann kommt mein Lohn »
+  if (u.art === "gut") return { text: hier(u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text)), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  if (u.art === "frage" && l && l.ohneFrage(T, { ...l, auswahl: u.meinst, hier: v && v.text, namen: [...((namen && namen.personen) || []), ...((namen && namen.baustellen) || [])] })) return { text: ordreRichten(T), mehr: { server: true, unsicher: true } };   // sehr sicher verstanden : keine Rückfrage ; der Satz steht im Feld, bevor er abgeht
   if (u.art === "frage") { const l = u.meinst.map((x) => (x === T ? T : sag(x))); return { text: l[0], mehr: { gleich: { meinst: l, gehoert: u.gehoert === true, schlecht: u.schlecht === true } } }; }
   return u.art === "schlecht" ? { schlecht: true } : null;
 }
