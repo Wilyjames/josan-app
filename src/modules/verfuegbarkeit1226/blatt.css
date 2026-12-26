@@ -23,7 +23,7 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 .wid-bal i[data-a="da"]:not(#_) { background: #7fc492; } .wid-bal i[data-a="teils"]:not(#_) { background: #d9b36a; } .wid-bal i[data-a="nicht"]:not(#_) { background: #e08e86; } .wid-bal i[data-a="fort"]:not(#_) { background: #8fa9cc; }
 .wid-m:not(#_) { margin: .625rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--nacht-dunst); } .wid-m b:not(#_) { color: #f0b9a8; font-weight: 700; } .wid-m[data-gut]:not(#_) { color: #9fd6ae; font-weight: 600; }
 /* Liste */
-.wid-l:not(#_) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; outline: none; scrollbar-width: thin; scrollbar-color: #b9a06a transparent; padding: .875rem .75rem 1.25rem; }
+.wid-l:not(#_) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; outline: none; scrollbar-width: thin; scrollbar-color: #b9a06a transparent; padding: .875rem .75rem 5.5rem; scroll-padding-bottom: 1rem; }
 .wid-s:not(#_) { display: flex; gap: .5rem; margin-bottom: .75rem; }
 .wid-s input:not(#_) { flex: 1 1 0; min-width: 0; height: 2.75rem; margin: 0; padding: 0 .875rem; border: 1px solid var(--linie-stark); border-radius: .875rem; background: var(--flaeche); color: var(--tinte); font: inherit; font-size: 1rem; box-shadow: none; }
 .wid-s button:not(#_) { flex: none; min-height: 2.75rem; padding: 0 .875rem; border: 1px solid var(--linie-stark); border-radius: .875rem; background: var(--flaeche); font-size: .875rem; font-weight: 600; }
@@ -85,7 +85,7 @@ button:not(#_):where(.wid *) { font: inherit; color: inherit; box-shadow: none; 
 @media screen and (min-width: 721px) {
   .wid:not(#_) { align-items: center; padding: 1.5rem; }
   .wid-b:not(#_) { max-width: 58rem; height: min(56rem, 100%); border-radius: 1.5rem; box-shadow: 0 30px 80px rgba(8, 14, 24, .45); }
-  .wid-h:not(#_) { padding: 1.125rem 1.5rem 1.25rem; } .wid-l:not(#_) { padding: 1.125rem 1.5rem 1.5rem; } .wid-fu:not(#_) { padding: .875rem 1.5rem; } .wid-u:not(#_) { margin: 0 1.5rem .75rem; }
+  .wid-h:not(#_) { padding: 1.125rem 1.5rem 1.25rem; } .wid-l:not(#_) { padding: 1.125rem 1.5rem 5.5rem; } .wid-fu:not(#_) { padding: .875rem 1.5rem; } .wid-u:not(#_) { margin: 0 1.5rem .75rem; }
   .wid-wo:not(#_) { justify-content: flex-start; gap: .875rem; } .wid-wo > span:not(#_) { min-width: 12rem; } .wid-z:not(#_) { max-width: 40rem; }
   .wid-l:not(#_) { scrollbar-width: auto; scrollbar-gutter: stable; }
   .wid-p:not(#_) { grid-template-columns: 2.5rem minmax(0, 1fr) 19rem 2.75rem; padding: .625rem .75rem; }

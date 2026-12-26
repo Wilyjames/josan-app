@@ -12,6 +12,7 @@ import { schalterLeserSetzen } from '../../../lib/schalterKarte.js'
 import { werDaSetzen } from '../../../lib/verfuegbarkeit/wirksam1226.js'
 import * as SZ from '../../planspiel1215/host/plan1222/simkern/szenarien.js'
 import { rechnen, merkNeu } from '../../planspiel1215/host/plan1222/simkern/index.js'
+import { nachweiseImWorker } from '../../einsatzsteuerung/besterPlan/nachweiseWorker1226.js'
 import { szenenRechnen } from './kommt/szenenRechnen.js'
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
@@ -21,6 +22,7 @@ self.onmessage = async (e) => {
     schalterLeserSetzen(() => karte || {}); werDaSetzen(werDa || null)
     // un outil que la page n'a pas (encore) reste absent ici aussi : « nicht gelesen », comme chez elle
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
+    nachweiseImWorker(EIN && EIN.stand)   // das Ja / Nein, das der Motor gefragt hat
     self.postMessage({ nr, wert: await szenenRechnen(EIN, { SZ, rechnen, merk: merkNeu() }) })
   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
 }

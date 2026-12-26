@@ -76,7 +76,7 @@ describe("wo es reißt", () => {
     expect(schwachstellen(welt([], [], {}), { jetzt, bis }).satz).toMatch(/nichts zu prüfen/);
     expect(schwachstellen(w(), { jetzt, bis, max: 1 })).toMatchObject({ geprueft: 1, vollstaendig: false });
     expect(() => schwachstellen(w(), {})).toThrow(/fehlen/);
-    expect(schwachstellenLauf(w(), { jetzt, bis }).next().value).toEqual({ fertig: 1, von: 3 });
+    expect(schwachstellenLauf(w(), { jetzt, bis }).next().value).toEqual({ fertig: 1, von: 3, punkte: expect.any(Array) });
   });
   it("grande semaine : une étape ne bloque pas l'écran", () => {
     const g = grosseWoche(), l = schwachstellenLauf(g.w || g.welt || g, { jetzt: min(MO, "00:00"), bis, max: 25, wege: g.wege }); let schlimm = 0, t = performance.now(), n = 0;

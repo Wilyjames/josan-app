@@ -60,9 +60,9 @@ function Person({ l, woche, setzen, offen, umschalten, darf }) {
 }
 
 /** Was der Woche fehlt (Rechnung : lib/verfuegbarkeit) ; nichts gerechnet → nichts gesagt. */
-function MangelZeile({ mangel }) {
+function MangelZeile({ mangel, offen, geprueft }) {
   if (!mangel || mangel.summe == null) return null;
-  if (!mangel.summe) return <p className="wid-m" data-gut="">{tt("Alle Schichten besetzbar")}</p>;
+  if (!mangel.summe) return <p className="wid-m" data-gut={geprueft && !offen ? "" : undefined}>{tt("Alle Schichten besetzbar")}{offen ? ` · ${offen} ${tt("noch nicht geprüft")}` : ""}</p>;
   return <p className="wid-m"><b>{mangel.summe} {tt(mangel.summe === 1 ? "Schicht ohne Person" : "Schichten ohne Person")}</b>{(mangel.jeFunktion || []).map((f, i) => `${i ? ", " : " · "}${f.anzahl} ${f.funktion}`).join("")}{mangel.noch ? ` · ${mangel.noch}` : ""}</p>;
 }
 /** Die Tasten rollen die Liste auch dann, wenn der Finger auf Kopf oder Fuß steht ; in einem Feld bleiben sie beim Feld. */
@@ -99,7 +99,7 @@ export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprue
             <button type="button" aria-label={tt("Nächste Woche")} onClick={() => setWoche(plusTage(woche, 7))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button></div>
           <div className="wid-z" data-anker="verfuegbarkeit.zahl"><span><b>{n.da}</b>{tt("verfügbar")}</span>{n.teils ? <span><b>{n.teils}</b>{tt("teilweise")}</span> : null}<span><b>{n.nicht}</b>{tt("nicht")}</span>{n.fort ? <span><b>{n.fort}</b>{tt("Urlaub, krank")}</span> : null}<span className="ist-offen"><b>{n.offen}</b>{tt("nicht geprüft")}</span></div>
           <div className="wid-bal" aria-hidden="true"><i data-a="da" style={{ width: `${n.da / summe * 100}%` }} /><i data-a="teils" style={{ width: `${n.teils / summe * 100}%` }} /><i data-a="nicht" style={{ width: `${n.nicht / summe * 100}%` }} /><i data-a="fort" style={{ width: `${n.fort / summe * 100}%` }} /></div>
-          <MangelZeile mangel={mangel} />
+          <MangelZeile mangel={mangel} offen={n.offen} geprueft={!!geprueft} />
         </header>
         <div className="wid-l" ref={lauf} tabIndex={-1}>
           <div className="wid-s"><input type="search" value={suche} placeholder={tt("Name suchen")} aria-label={tt("Name suchen")} onChange={(e) => setSuche(e.target.value)} />
