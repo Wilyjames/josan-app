@@ -3,6 +3,7 @@
 //  DER GERADE WEG EINER FRAGE DES ALLTAGS. Die Antwort gibt es im Katalog schon ; hier steht nur, welche Nummer sie hat. Gelesen wird die Sache UND was man von ihr wissen will, nie ein ganzer Satz.
 //  Nur Fragen, nie ein Auftrag, nie eine Meldung. Was hier nicht steht, geht den Weg von gestern. Rechte prüft der Katalog selbst. PUR.
 // ============================================================
+import { fragtMitten } from "./fragtMitten1226.js";
 import { istFrageForm, normal } from "./planFrage1225.js";
 
 const HAUS = "(?:unterkunft|unterkünfte|wohnung|pension|hotel|ferienhaus|haus|häuser|zimmer|apartment)", AUTO = /(?:^|\s)(?:autos?|wagen|bus(?:se)?|kombis?|transporter|sprinter|fahrzeuge?|karren?|kleinwagen|kastenwagen)(?=\s)/u;
@@ -10,7 +11,7 @@ const BISWANN = "(?:bis wann|wie lang\\p{L}*|bis zu welche[mrn]|wann (?:endet|l�
 const HAUS_NAME = / (?:pension|haus|wohnung|hotel|ferienhaus) (?!bis |noch |wir |im |in |von |und |oder |gemietet|gebucht|aus |denn |haben |geht |läuft |endet |kost|pro |am |für )\p{L}{4,}/u;
 const w = (muster) => new RegExp(` (?:${muster})(?= )`, "u"), alles = (...m) => (s) => m.every((x) => x.test(s));
 const PERSON = (s, o) => (o.personen || []).find((n) => { const T = String(n).toLowerCase().split(/\s+/u); return T.some((x) => x.length > 2 && s.includes(` ${x} `) && !(o.orte || []).some((y) => String(y).toLowerCase().startsWith(x))) || s.replace(/\s/gu, "").includes(T.join("")); }) || "";
-const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCase().split(/\s+/u)[0]; return x.length > 3 && s.replace(/\s/gu, "").includes(x); }) || "";
+const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCase().split(/\s+/u)[0]; return x.length > 3 && s.replace(/\s/gu, "").includes(x.length > 9 ? x.slice(0, x.length - 2) : x); }) || "";
 
 /** Ein Auftrag mit einer Frage darin (« such mal, wer einspringen kann »), eine Berichtigung (« nicht wer, sondern wo ») : nicht dieser Weg. */
 const NICHT = / (?:such\p{L}*|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
@@ -113,15 +114,18 @@ const WEGE = [
   [(s, o) => (PERSON(s, o) ? "lohn-f14" : ""), alles(w("abrechnung|lohnabrechnung"), w("wie hoch|was steht|wie viel")), null],
   [(s, o) => (o.drole === "lohn" ? "lohn-f22" : ""), alles(w("wer"), w("sonntags?|feiertags?|an feiertagen"), w("gearbeitet|geschafft|arbeitet")), null],
   ["fz-f13", alles(w("reparatur\\p{L}*|repariert|werkstatt"), w("was|wie viel|wie hoch"), w("gekostet|kostet|kosten|bezahlt")), null],
+  [(s, o) => (ORT(s, o) ? "qm-f3" : ""), (s) => w("gibts?|gibt es|haben wir|hat|sind|welche\\p{L}*").test(s) && w("(?:offene[nr]? |noch )*mängel|mängel offen").test(s), /geschlossen|wer |schließ|gestern|letzte|woche|monat|wie viele|was gab/u],
+  ["fz-f8", (s) => w("(?:bus|kombi|kastenwagen|kleinwagen|klein wagen|transporter|sprinter) (?:\\d+|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)").test(s) && w("wieder (?:ganz|heil|fertig|fit|da|zurück|repariert)|(?:noch|immer noch) in der werkstatt|fertig repariert").test(s), /wann|seit|kost|wer /u],
   ["qm-f10", alles(w("(?:arbeits)?unfall|(?:arbeits)?unfälle"), w("hatten|gab|gabs|wie viele?|welche|letzte\\p{L}*")), /auto|wagen|bus|kombi|fahrzeug|krankenhaus|verletzt|gerade|jetzt/u],
 ];
 
 /** Die Frage als « ⇢Nummer Satz », oder leer. */
 export function alltagWeg(satz, o = {}) {
   const roh = String(satz || ""); if (!roh.trim() || roh.length > 220 || roh.includes("⇢")) return "";
+  const nr = roh.replace(/((?:^|\s)(?:bus|kombi|kastenwagen|kleinwagen|haus|projekt|kunde))\s+äh+m?\s+(?=(?:\d+|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)(?=\s|$))/giu, "$1 "); if (nr !== roh) return alltagWeg(nr, o);   // « der Bus äh sechs »
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
-  if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
+  if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
   for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return n.includes("#") ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }

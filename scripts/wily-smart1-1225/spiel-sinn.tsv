@@ -1,0 +1,49 @@
+s1	chefin	Also die Frist für die Nachweise, zeig mir mal, wie die grad steht.
+s2	chefin	Nachweisfrist jetzt drei Tage
+s3	chefin	Du, der Zwilling darf ruhig mehr selber machen, stell den auf 4.
+s4	chefin	gestrigen Berichtsanhang löschen
+s5	chefin	morgen nicht erinnern
+s6	chefin	aus Chat erledigt: Warnleuchten
+s7	chefin	Du, bei meinem Vorschlag mit den Lampen hab ich mich vertippt, es sollen 20 sein.
+s8	chefin	Team draußen: Treffpunkt 6 Uhr
+s9	chefin	QM nochmal an Audit
+s10	chefin	Verwaltung soll Schlüssel bestellen
+s11	chefin	Zaun-Aufgabe schieben, Freitag
+s12	chefin	Wily, die Verwaltung soll mir sagen, wo der Schlüssel fürs Haus Übungsblick ist, frag die.
+s13	chefin	Unterhaltung mit Wily löschen
+s14	chefin	Du, ich frag das jeden Morgen, speicher dir mal »Wer ist heute krank«.
+s15	chefin	Dauerauftrag bitte kündigen
+s16	chefin	Also gestern hatte ich die KI abgedreht, schalt sie wieder ein.
+s17	chefin	Wort lernen: Probi, Probeheim
+s18	chefin	Warnung Kombi 4 vertagen
+s19	chefin	Zwilling soll nachts ruhen
+s20	chefin	meine Liste: Kunde Eins anrufen
+s21	chefin	Tunnel-Lehre neu auf
+s22	chefin	Tunnel-Lehre abschließen
+s23	chefin	Standardnoten wiederherstellen
+s24	chefin	Zuspätkommen -5 Punkte
+s25	chefin	Inventur-Aufgabe zurückweisen
+s26	chefin	Also für den Fuhrpark will ich diese Woche saubere Wagen als Ziel.
+s27	chefin	KW 52 Bericht senden
+s28	chefin	Verlauf korrigieren, Bus 5
+s29	chefin	Grund ändern: kein Wagen
+s30	chefin	Du, die Idee mit den neuen Funkgeräten ist gut, mach daraus was zum Abarbeiten.
+s31	chefin	Tagesbericht-Datenschutz abhaken
+s32	chefin	Ähm, Vorschlag beim Tagesbericht, bitte einschalten.
+s33	chefin	meinen Montag schwärzen
+s34	chefin	Ähm, die Testaufgabe von vorhin, die muss nicht da stehen, weg damit.
+s35	chefin	Du, schreib bei der Helm-Aufgabe dazu, dass die Lieferung erst im Januar kommt.
+s36	chefin	Kalender: Zaun Freitag 8
+s37	chefin	Helme zählen: fertig
+s38	chefin	Du, unser Ziel mit den Schlüsseln haben wir gepackt, meld das.
+s39	chefin	Fuhrpark-Bericht erledigt
+t1	chefin	Leg mir eine Aufgabe an: Helme zählen /// Helme zählen: fertig
+t2	chefin	Leg mir eine Aufgabe an: Zaun prüfen /// Zaun-Aufgabe schieben, Montag
+t3	chefin	Leg mir eine Aufgabe an: Handlampen ordnen /// Du, schreib bei der Handlampen-Aufgabe dazu, dass die Lieferung erst im Januar kommt.
+t4	chefin	Leg mir eine Aufgabe an: Reifen prüfen /// Kalender: Reifen Montag 8
+t5	chefin	Wochenziel für den Fuhrpark: Schlüssel vollständig /// Du, unser Ziel mit den Schlüsseln haben wir gepackt, meld das.
+t6	chefin	Verwaltung soll Schlüssel bestellen bis Freitag
+t7	chefin	Erinnere mich morgen um 9 an die Post /// morgen nicht erinnern
+t8	chefin	Jeden Montag um 8 Uhr: Wer ist krank? /// Dauerauftrag bitte kündigen
+t9	statistiker	Zuspätkommen leicht -5 Punkte
+t10	statistiker	Nachweisfrist jetzt drei Tage

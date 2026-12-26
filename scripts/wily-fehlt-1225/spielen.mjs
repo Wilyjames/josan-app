@@ -1,6 +1,6 @@
 // ZWILLING-SMART-4 · 25.12.2026 — UN ORDRE DIT À WILY, DANS L'APP MONTÉE (monde inventé) : la carte, « Ja », ce qui a changé en base, « Rückgängig », ce qui reste changé.
 //   BANK_TMP=<d> node scripts/wily-fehlt-1225/spielen.mjs --karte <CLES.tsv> --dist <d> [--saetze saetze.tsv] [--nur 1,4] [--ja] [--breite 390] [--bilder d] [--an clé,clé]
-//   saetze.tsv : n° ⇥ profil ⇥ phrase. Sans --ja : seulement la réponse et la carte, rien n'est écrit.
+//   saetze.tsv : n° ⇥ profil ⇥ phrase ; « phrase 1 /// phrase 2 » : dites à la suite, la dernière est mesurée. Sans --ja : seulement la réponse et la carte, rien n'est écrit.
 import fs from "node:fs"; import path from "node:path"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, hat = (n) => process.argv.includes("--" + n);
 const breite = Number(arg("breite", "1440")), nur = arg("nur") ? arg("nur").split(",") : null, warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,17 +28,21 @@ const flach = (v, p = "", aus = {}) => { if (typeof v === "string" && /^[[{]/.te
 const NEBENBEI = /^(state:notifv2.*(?:aufgabe:kette|:erinnerung|_faellig)|state:assistent|assistent_)|einst\.letzter|gesehenAm/i;
 const UHR = /\.(version|updated_at|updated_by|updatedAt|stand|ts|geaendertAm|geaendert_am|geaendertVon|writeId)$/;
 const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (const k of new Set([...a[t].keys(), ...b[t].keys()])) { const x = flach(a[t].get(k)), y = flach(b[t].get(k)); for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[f] !== y[f] && !UHR.test(f) && !NEBENBEI.test(`${k}${f}`) && !((x[f] ?? null) === null && (y[f] === "∅" || y[f] == null))) z.push(`${t}/${String(k).slice(0, 40)}${f} : ${String(x[f] ?? "—").slice(0, 90)} → ${String(y[f] ?? "—").slice(0, 160)}`); } return z; };
+if (hat("rest")) { const f = await (await import("../planspiel-abnahme-1222/welt-rest-1225.mjs")).weltRest()(db); console.log("[welt] rest :", JSON.stringify(f || "").slice(0, 200)); console.log("[welt] Konten :", (await db.query("select name, drole, role from public.profiles order by name")).rows.map((r) => `${r.name} (${r.drole || r.role})`).join(", ")); }
 const sitzungen = {};
 /** Un cliché inventé, dessiné par le navigateur : une feuille, ou une chambre. */
 const bildDatei = async (p, titel) => { const x = await p.context().newPage(); await x.setViewportSize({ width: 900, height: 1200 }); await x.setContent(`<body style="margin:60px;font:28px sans-serif;background:#f6f3ec"><h1>${titel}</h1><p>Übung, alles erfunden</p><hr><p style="margin-top:700px;font:italic 40px serif">~ Muster ~</p>`); const buffer = await x.screenshot({ type: "jpeg", quality: 80 }); await x.close(); return { name: "foto-uebung.jpg", mimeType: "image/jpeg", buffer }; }; let nr = 0;
-const EIGEN = /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => EIGEN.test(x) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
-for (const [n, rolle, satz] of LISTE) {
+/** --tabellen : auch was die App in eigene Tabellen schreibt (Gruppen, Fragen, Stummschaltungen). --rest : die Welt der übrigen Sachen (welt-rest-1225.mjs), mit einer Chat-Gruppe. */
+const EIGEN = hat("tabellen") ? /^(?!(?:push|notif|geraet|presence|smart_konto|zwilling_|josan_ged|vernetzung|ablauf|kv_|assistent))/ : /^(app_state\/(state|file|plan)|plan_wochen\/)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => (EIGEN.test(x) || hat("alles")) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
+for (const [n, rolle, satz0] of LISTE) {
   try {
     const s = sitzungen[rolle] || (sitzungen[rolle] = await bank.sitzung({ drole: rolle, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 })), p = s.page; nr++;
     const bild = async (w) => { if (!arg("bilder")) return; fs.mkdirSync(arg("bilder"), { recursive: true }); for (const t of ["light", "dark"]) { await p.evaluate((x) => { document.documentElement.dataset.theme = x; }, t); await p.waitForTimeout(250); await p.screenshot({ path: path.join(arg("bilder"), `${n}-${w}-${breite}-${t}.png`) }); } await p.evaluate(() => { document.documentElement.dataset.theme = "light"; }); };
     if (!s.stufe) { s.stufe = true; if (rolle === "fahrgemeinschaft") { /* die Geschäftsführung hat « Fahrt anlegen » auf « nach Ja ausführen » gestellt */ const gf = await bank.sitzung({ drole: "chefin", breite, planspiel: false }); await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: gf.konto.id, role: "authenticated" })]); await db.exec("set role authenticated"); console.log("Stufe 3:", JSON.stringify((await db.query("select public.zwilling_autonomie_setzen('bdca9bbecc', 3, 'Probe') as r").catch((e) => ({ rows: [{ r: e.message }] }))).rows[0].r).slice(0, 160)); await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); } }
     if (!s.warm) { await s.geh("/plan").catch(() => {}); await s.ruhig(); s.warm = true; }
     await s.geh("/"); await s.geh("/assistent"); await s.ruhig(12000, 1200);
+    // « Satz 1 /// Satz 2 » : die Sätze davor werden gesagt und mit « Ja » getan, ohne Rückgängig ; gemessen wird der letzte
+    const davor = satz0.split(" /// "), satz = davor.pop(); for (const d of davor) { const zahl = () => p.evaluate(() => document.querySelectorAll(".ja-antwort,[data-anker='assistent.befehl']").length), text = (n) => p.evaluate((a) => [...document.querySelectorAll(".ja-antwort,[data-anker='assistent.befehl']")].slice(a).map((x) => x.innerText).join(" "), n), a = await zahl(), f = p.locator("#assistent-eingabe").filter({ visible: true }).first(); await f.fill(d); await f.press("Enter"); await warte(4000); const j = p.locator('[data-anker="assistent.befehl.ja"]').filter({ visible: true }).last(); if (await j.count()) { await j.click(); for (let i = 0; i < 60 && !/Ausgeführt|Nicht ausgeführt|nicht durchgeführt/.test(await text(a)); i++) await warte(250); } console.log(`   DAVOR « ${d} » : ${(await text(a)).replace(/\s+/g, " ").slice(-160)}`); await s.ruhig(12000, 1200); if (!/assistent/.test(p.url())) await s.geh("/assistent"); }
     const vor = await foto(), alt = await p.evaluate(() => document.querySelectorAll(".ja-antwort,[data-anker='assistent.befehl']").length);
     const e = p.locator("#assistent-eingabe").filter({ visible: true }).first(); await e.fill(satz); await e.press("Enter");
     const letzte = () => p.evaluate((a) => [...document.querySelectorAll(".ja-antwort,[data-anker='assistent.befehl']")].slice(a).filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, " ").trim()).join(" || "), alt);
@@ -54,12 +58,13 @@ for (const [n, rolle, satz] of LISTE) {
       await s.geh("/unterkunft"); await s.ruhig(12000, 1500); const f = p.locator('[data-anker="unterkunft.haeuser.karte.fotos"] button'); const r = p.locator('[data-anker="unterkunft.seg-haeuser"]').first(); await r.waitFor({ state: "attached", timeout: 15000 }); await r.evaluate((x) => x.click()); await f.first().waitFor({ timeout: 10000 }).catch(() => {});
       if (!(await f.count())) await bild("4-ohne"); console.log("   FOTO AUF DER KARTE : " + (await f.count())); if (await f.count()) { await f.first().scrollIntoViewIfNeeded(); await bild("4-hauskarte"); await f.first().click(); await p.waitForTimeout(1500); await bild("5-vorschau"); } continue;
     }
+    if (/\+$/.test(n)) continue;   // K7 : « 3+ » laisse l'ordre fait, le suivant s'appuie dessus
     const z = p.getByRole("button", { name: /^(?:Ja, )?rückgängig/i }).filter({ visible: true }).last();
     if (!(await z.count())) { console.log("   PAS DE « Rückgängig »"); continue; }
     await z.click(); for (let i = 0; i < 80 && !/Zurückgenommen|Nicht zurückgenommen/.test(await letzte()); i++) await warte(250);
     await s.ruhig(15000, 2500);
     zeig("RESTE APRÈS RÜCKGÄNGIG", anders(vor, await foto())); console.log("   FIL : " + (await letzte()).slice(-300)); await bild("3-zurueck");
-  } catch (x) { console.log(`\n${n} · ${rolle} · « ${satz} »\n   PANNE DU BANC : ${String(x.stack).slice(0, 500)}`); }
+  } catch (x) { console.log(`\n${n} · ${rolle} · « ${satz0} »\n   PANNE DU BANC : ${String(x.stack).slice(0, 500)}`); }
 }
 for (const [r, s] of Object.entries(sitzungen)) { const f = [...s.http4, ...s.konsole].filter((x) => !/assistent-ki|status of 40[04]/.test(x)); if (f.length) console.log(`\nERREURS ${r} : ${[...new Set(f)].join(" | ").slice(0, 700)}`); }
 await bank.zu(); process.exit(0);
