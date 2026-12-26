@@ -45,6 +45,6 @@ export const QUELLEN = {
     const l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
     if (ctx && ctx.drole === "verwaltung") { const { imBereichVerwaltung, eintragFuerVerwaltung } = await import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js"); return l.filter(imBereichVerwaltung).map(eintragFuerVerwaltung); }   // Recht 6 : was nicht ihr Bereich ist, kommt gar nicht erst an
     const r = (e) => O(e.ref) || {};
-    return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ maId: String(r(e).mitarbeiterId || r(e).maId || (O(e.details) || {}).mitarbeiterId || ""), maName: String(r(e).maName || (r(e).mitarbeiterId || r(e).maId || r(e).typ ? r(e).name : "") || ""), ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
+    return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ maId: String(r(e).mitarbeiterId || r(e).maId || (O(e.details) || {}).mitarbeiterId || ""), maName: String(r(e).maName || (r(e).mitarbeiterId || r(e).maId || r(e).typ ? r(e).name : "") || ""), projektId: String(r(e).projektId || ""), ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
   },
 };

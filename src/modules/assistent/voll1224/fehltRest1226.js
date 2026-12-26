@@ -1,7 +1,7 @@
 // WILY · WAS IN DER LISTE FEHLT-1225 NOCH FEHLTE (A1, 26.12.2026) — 222 Sätze neu gespielt auf Zug 67. Clé `josan:zwilling_eins_1223`, gerufen nur von unterwegs.js, vor den anderen Lesern. PUR, schreibt nichts.
 // Zwei Arten : ein Satz, dessen Karte oder Leser es schon gibt, bekommt die Form, die sie lesen ; was die App nicht kann, wird gesagt, mit dem nächsten Schritt als Knopf. Nie eine Karte, die etwas anderes tut.
 // → null · Text (der Satz, den Karte oder Leser kennt) · { kopf, mehr, frage, chips }
-import { txt, maVon, orteIm } from "../handelnBueroHilfe.js";
+import { txt, maVon, orteIm } from "../handelnBueroHilfe.js"; import { PREIS_DAZU } from "./preisDazu1226.js";
 
 const chip = (text, frage) => ({ text, frage }), gross = (s) => { const t = txt(s); return t ? t[0].toUpperCase() + t.slice(1) : t; }, NICHTS = "Es ist nichts geändert.";
 const aufgabe = (t) => chip("Als Aufgabe merken", `Leg mir eine Aufgabe an: ${gross(t)}`);
@@ -51,6 +51,9 @@ const BUERO = [
   (s, w) => { const m = !w.O && !FRAGE.test(s) && /^(?:bitte\s+)?(?:schmei(?:ß|ss)|lösch|wirf|entfern|nimm)\p{L}*\s.*baustelle.*(?:^|\s)(?:heißt|heeßt|heisst|namens|genannt)\s+[„"]?(.{2,40}?)[“"\s.!]*$/iu.exec(s); return m ? { kopf: `Eine Baustelle „${txt(m[1])}“ finde ich im Plan nicht.`, mehr: ["Es ist nichts gelöscht."], chips: [chip("Baustellen zeigen", "Welche Baustellen haben wir diese Woche?"), aufgabe(`Baustelle ${txt(m[1])} suchen und löschen`)] } : null; },
   // Auswertung der Überstunden in einem Quartal
   (s) => { const m = !FRAGE.test(s) && /(?:auswertung|übersicht|liste|bericht)\s+(?:(?:der|über|zu|zur|von|für|die)\s+)*überstunden/iu.test(s) && /(?:^|\s)(?:q\s?([1-4])|([1-4])\.?\s*quartal|(erstes?|zweites?|drittes?|viertes?)\s+quartal)(?!\p{L})/iu.exec(s); if (!m) return null; const n = m[1] || m[2] || { e: 1, z: 2, d: 3, v: 4 }[m[3][0].toLowerCase()]; return `Wer hat im ${n}. Quartal Überstunden?`; },
+  (s) => { const m = /(?:^|\s)bei\s+wem\s+bestell\p{L}*\s+(?:(?:wa|wir|ma|mir|mer|immer|eigentlich|denn|sonst|unsere?)\s+)*(?:(?:die|den|das|de)\s+)?(\p{L}{4,})\s+und\s+(.+)$/iu.exec(s); return m && PREIS_DAZU.test(m[2]) ? `⇢mat-f25 Bei wem bestellen wir ${gross(m[1])} #preis` : null; },
+  // « wer macht die Mängelliste Probeheim » : eine Aufgabe mit diesem Titel, nicht die Abweichungen
+  (s) => { const m = /(?:^|\s)wer\s+(?:macht|schreibt|führt|übernimmt|erledigt|hat)\s+(?:(?:jetzt?|jetz|eigentlich|denn|gerade|grad|nun|bei\s+uns|noch)\s+)*(?:die|den|das|de|dit)\s+(?:aufgabe\s+)?(\p{L}*(?:mängel|check|material|einkaufs|telefon|adress|inventur|schlüssel)liste(?:\s+(?!(?:gemacht|geschrieben|angelegt|erledigt|geändert|gesehen|bekommen|ausgefüllt|unterschrieben)(?!\p{L}))[\p{L}\d]+){0,3})\s*[?.!]*$/iu.exec(s); return m ? `⇢koo-f20 Wer macht die Aufgabe ${gross(m[1])} #titel` : null; },
   // LN-Management : « druck mir den von Musterstadt heute aus »
   (s, w) => { const m = w.drole === "lnb" && w.O && /^(?:bitte\s+)?druck\p{L}*\s+(?:(?:mir|mal|bitte)\s+)*den\s+(?:von|für|aus)\s/iu.test(s) && /(?:^|\s)(heute|gestern|vom\s+\d{1,2}\.\s?\d{1,2}\.(?:\d{2,4})?)(?!\p{L})/iu.exec(s); return m ? `Druck den Leistungsnachweis ${w.O} ${/^vom/iu.test(m[1]) ? m[1] : `von ${m[1]}`}` : null; },
 ];

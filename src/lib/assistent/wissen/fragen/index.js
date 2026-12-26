@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { auftragNr } from "./leser/werWann1226.js";
 import { darfKrankZahl } from "./leser/mehrLohn.js";
 import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
@@ -233,7 +234,7 @@ export const werDarf = (id, kontext) => { const plan = id === "plan", kann = (p)
 const OHNE_MIETE = "Gemietetes Material fehlt hier: Die Mietpreise siehst du mit deinem Profil nicht. Die Rechnung ist deshalb nicht vollständig.";
 const ohneMiete = (a) => { const t = [a.kopf, ...liste(a.zeilen).map((z) => z.text)].join(" "); return /€|Prozent|%/u.test(t) && /Kosten|gekostet|kostet|Gewinn|Minus|Marge|Material/u.test(t) && !/Kosten für (?:Kraftstoff|Unterkunft|Kfz)(?! und)|€ Arbeitskosten\.|sind Arbeitskosten/u.test(txt(a.kopf)); };
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
-  const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
+  const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "") || auftragNr(f0.roh || f0.text)) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const k = KATALOG.get(f.id), L0 = LESER[f.id], eigen = L0 && L0.brauchtFuer && L0.brauchtFuer[kontext && kontext.drole], L = eigen ? { ...L0, braucht: eigen, quelle: (L0.quelleFuer || {})[kontext.drole] || "Baustellen-Postfach" } : L0;   // brauchtFuer (K7 26.12) : was dieses Profil an seinem Schirm liest, statt der Quelle der anderen
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.person ? f.verstanden.map((v) => (v.feld === "person" && txt(v.text).toLowerCase() === txt(f.person).toLowerCase() ? { ...v, anzeige: f.person } : v)) : f.verstanden, frageStand: standVon(f) };   // Z0 24.12 : der Name, wie er in der App steht

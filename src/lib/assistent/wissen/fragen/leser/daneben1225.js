@@ -1,5 +1,6 @@
 // WILY · DIE ANTWORT SAGT, WAS DER SATZ WOLLTE (A5, 25.12.2026, nach A-COTE-161 und A-COTE-282 von Z0) — Zusätze zu Lesern, die es schon gibt. Die Zeilen in freieSaetzeHaus1225.js setzen dafür eine Marke (« #bewohner », « #jeprojekt » …).
 // Ohne Marke antwortet der Leser wie bisher. Gerechnet wird mit denselben Funktionen wie auf dem Bildschirm ; was nicht gelesen oder nicht erlaubt ist, wird gesagt.
+import { aufgabeTitel, verlaufAuftrag } from "./werWann1226.js"; import { verlaufZeile } from "./planung.js";
 import { aufteilungJeBaustelle, unterkunftStatus } from "../../../../../modules/unterkunft/logic.js"; import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js"; import { gleicherName } from "../../../../format.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { vorsorge } from "./verwaltung1224.js"; import { beinaheUnfall, kontrolleRang } from "./mehrQualitaet.js"; import { satz, zahlWort, zeitraum, datum, txt, liste, lebt, euro, einmal, monatWort, schichtenIn, plusTage, beruehrt } from "../werkzeug.js"; import { istNachtEinsatz } from "./planung.js";
 
@@ -125,6 +126,9 @@ const TYP = /(?:^|[^\p{L}])(kombi|bus|kastenwagen|kleinwagen|transporter|sprinte
 function nurArt(x, lies) { const m = !x.f.fahrzeug && TYP.exec(roh(x)), F = m && liste((x.q.fuhrpark || {}).fahrzeuge), da = F && F.filter((v) => v && [v.name, v.typ, v.art, v.bezeichnung, v.modell].some((t) => klein(t).includes(klein(m[1])))); if (!da || !da.length || da.length === F.length) return lies(x); const a = lies({ ...x, q: { ...x.q, fuhrpark: { ...x.q.fuhrpark, fahrzeuge: da } } }), w = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(); return a && a.kopf ? { ...a, kopf: `${w}: ${a.kopf}` } : a; }
 /** Vor den Leser gesetzt ; `lies` ist der Leser selbst. */
 const ZUSATZ = {
+  "mat-f25": (x, lies) => { const a = lies(x); if (!marke(x, "#preis") || !a || !a.kopf) return a; const p = lies({ ...x, f: { ...x.f, text: txt(x.f.text).replace(/^.*?wir\s+|#preis/giu, "").replace(/^/u, "was kostet "), roh: "" } }); const da = p && /€|kein Preis/u.test(txt(p.kopf)) && p.kopf !== a.kopf ? txt(p.kopf) : ""; return { ...a, zeilen: [{ text: da ? `Preis von ${da.replace(": Es ist kein Preis eingetragen.", " ist nicht eingetragen.")}` : "Den Preis kann ich nicht nennen: Diesen Artikel finde ich im Lager nicht.", ziel: { view: "material" } }, ...liste(a.zeilen)] }; },
+  "koo-f20": (x, lies) => (marke(x, "#titel") && aufgabeTitel(x)) || lies(x),
+  "dok-f3": (x, lies) => verlaufAuftrag(x, verlaufZeile) || lies(x),
   "unt-f2": (x, lies) => { const a = lies(x), b = marke(x, "#fuerleute") ? fuerLeute(x, a) : a; if (!marke(x, "#preis") || !b || !b.kopf || !alleLeser) return b; const p = alleLeser["unt-f17"].leser({ ...x, f: { ...x.f, text: "preis je nacht", roh: "Preis je Nacht", zeit: { ...x.f.zeit, genannt: null } } }), z = p && p.gemessen !== false ? [...(liste(p.zeilen).length ? liste(p.zeilen) : [{ text: p.kopf, ziel: UK }])].map((e) => ({ ...e, text: `Preis ${e.text}` })) : [{ text: "Der Preis je Nacht ist nicht eingetragen.", ziel: UK }]; return { ...b, zeilen: [...liste(b.zeilen), ...z] }; },
   "unt-f6": (x, lies) => (marke(x, "#zimmer") && zimmerZuletzt(x)) || lies(x),
   "fz-f6": (x, lies) => { const a = lies(x); return marke(x, "#telefon") ? mitTelefon(x, a) : a; },

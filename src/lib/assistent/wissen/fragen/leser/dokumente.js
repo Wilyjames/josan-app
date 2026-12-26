@@ -1,5 +1,6 @@
 // JOSAN · Fragen des Katalogs : DOKUMENTE (dok-f1 … dok-f5). Les calculs sont ceux du Datencenter, de l'Audit-Mappe et de la Dokumentation.
 // Ni paie ni santé : les catégories « Lohnabrechnungen » et « Krank- & Urlaubsnachweise » et les pièces médicales ne sortent pas de la source (fragen-quellen/dokumente.js).
+import { auftragNr } from "./werWann1226.js";
 import { filtereDokumente, katMeta } from "../../../../../modules/datencenter/logic.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielNamen, zielWort } from "../../../../../modules/datencenter/blicke.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
@@ -112,7 +113,7 @@ export const DOKUMENTE = {
     },
   },
   "dok-f3": {
-    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
+    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], gern: ["projekteListe"], gernNur: { projekteListe: ["chefin", "master"] }, gernNicht: (n, f) => n === "projekteListe" && !auftragNr(f && (f.roh || f.text)), ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
       const vw = x.drole === "verwaltung", ueber = !vw && !!x.f.person && /^verlauf\b/.test(txt(x.f.text)), ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, seit = g === "tag" && /\bseit\b/i.test(txt(x.f.roh)) ? { von: x.f.zeit.tag, bis: x.heute, wort: `Seit ${datum(x.f.zeit.tag)}` } : null, z = seit || (g ? zeitraum(x.f) : vw || ueber ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }), thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
       const l = liste(x.q.verlauf).filter((e) => istAenderung(e) && inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : ueber ? betrifft(x, e, x.f.person) || gleicherName(txt(e.akteur), x.f.person) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
