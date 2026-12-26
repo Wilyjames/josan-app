@@ -51,6 +51,7 @@
 .lgn-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;border-radius:.75rem;background:var(--zn-kasten)}
 .lgn-reiter button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.125rem .375rem;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5625rem;background:none;color:var(--zn-leise);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.15;cursor:pointer}
 .lgn-reiter button[aria-selected=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
+.lgn-fach{display:none;flex-direction:column;gap:.625rem;min-width:0}.lgn-fach[data-zeigt]{display:flex}
 .lgn-mitmehr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.lgn-mitmehr>.zn-mehrdazu{align-self:center;min-height:2.75rem;margin:0;padding:0 .75rem 0 .25rem}
 .lgn-reiter-neben{grid-template-columns:repeat(auto-fit,minmax(8rem,max-content));background:none;padding:0}.lgn-reiter-neben button{padding:.25rem .75rem}
 .lgn-dims summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;font-size:var(--fs-md);cursor:pointer;list-style:none}

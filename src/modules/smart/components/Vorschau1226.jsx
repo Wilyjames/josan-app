@@ -41,16 +41,20 @@ function Zeilen({ zeilen, zahl, oeffnen }) {
   </>);
 }
 
+// Alle Fächer stehen da, eines ist zu sehen : ein neues Element kostet auf der Lage 220 bis 550 ms (390, Prozessor ÷4 : Stil der ganzen Seite), `hidden` ebenso (die :has-Regeln der App hören darauf), `data-zeigt` 6 bis 30.
 export default function Vorschau({ liste, kommt, jetzt, oeffnen }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const tag = berlinJetzt(+jetzt).tag, F = useMemo(() => vorschauFaecher(liste, kommt, jetzt), [liste, kommt, tag]), [an, setAn] = useState(HORIZONT.HEUTE), l = F[an].zeilen, fenster = fensterText(an, jetzt), laedt = liste.laedt || [], fehlt = [...new Set([...(liste.nichtGelesen || []), ...((kommt && kommt.nichtGelesen) || [])])].filter((x) => !laedt.includes(x));
+  const tag = berlinJetzt(+jetzt).tag, F = useMemo(() => vorschauFaecher(liste, kommt, jetzt), [liste, kommt, tag]), [an, setAn] = useState(HORIZONT.HEUTE), laedt = liste.laedt || [], fehlt = [...new Set([...(liste.nichtGelesen || []), ...((kommt && kommt.nichtGelesen) || [])])].filter((x) => !laedt.includes(x));
   const knopf = ([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(F[id].anzahl) : "–"}</b></button>;
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">{REITER.map(knopf)}</div>
-      {fenster ? <p className="zn-satz" data-anker="lage.horizonte.fenster">{fenster}</p> : null}
-      {liste.gelesen && F[an].mehrfach ? <p className="zn-satz" data-anker="lage.horizonte.mehrfach">{tt("Eine Sache mit Fällen an mehreren Tagen zählt in jedem Zeitraum mit.")}</p> : null}
-      {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen key={an} zeilen={l} zahl={F[an].anzahl} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length || laedt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
+      {[...REITER, ...NEBEN].map(([id]) => { const l = F[id].zeilen, fenster = fensterText(id, jetzt); return (
+        <div key={id} className="lgn-fach" role="tabpanel" data-fach={id} data-zeigt={an === id ? "" : undefined}>
+          {fenster ? <p className="zn-satz" data-anker="lage.horizonte.fenster">{fenster}</p> : null}
+          {liste.gelesen && F[id].mehrfach ? <p className="zn-satz" data-anker="lage.horizonte.mehrfach">{tt("Eine Sache mit Fällen an mehreren Tagen zählt in jedem Zeitraum mit.")}</p> : null}
+          {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen zeilen={l} zahl={F[id].anzahl} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length || laedt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
+        </div>); })}
       {liste.gelesen && fehlt.length ? <p className="zn-satz" data-anker="lage.horizonte.fehlt">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
       {liste.gelesen && laedt.length ? <p className="zn-satz" role="status" data-anker="lage.horizonte.laedt">{tt("Wird geladen …")} {laedt.map((x) => tt(x)).join(", ")}</p> : null}
       {NEBEN.some(([id]) => F[id].anzahl) ? <div className="lgn-reiter lgn-reiter-neben">{NEBEN.filter(([id]) => F[id].anzahl).map(knopf)}</div> : null}
