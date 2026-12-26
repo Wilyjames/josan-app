@@ -94,4 +94,5 @@ export default [
   ["projektmanager", "Was kommt im Februar an Projekten?", "pro-f6"],
   ["master", "Welche Nutzer waren lange nicht drin?", "sys-f20"],
   ["teamleiter", "Wer hat hier den Schein für die Aufsicht?", "plan-f50"],
+  ["material", "Was kostet uns eine Warnbake?", "mat-f12"],
 ];
