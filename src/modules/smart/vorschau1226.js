@@ -124,8 +124,10 @@ const rot = (e) => e.schwere === "rot" || e.dringend;
  */
 export function vorschauFaecher(liste, kommt, jetzt) {
   const heute = berlinJetzt(jetzt).tag, aus = Object.fromEntries(Object.values(HORIZONT).map((h) => [h, []]));
-  // gezählt wie der Satz oben (« Bei dir liegen 34 Sachen ») : eine Sache mit vier Fällen ist eine, an ihrem ersten Tag ; jeder Fall behält seine Zeile
-  const zahl = {}; for (const x of [...sachenVon(liste || {}), ...kommtSachen(kommt)]) { const h = fach(ersterTag(x), heute); aus[h].push(...x.eintraege); (zahl[h] ||= []).push(x); }
+  // gezählt wie der Satz oben (« Bei dir liegen 34 Sachen ») : eine Sache mit vier Fällen ist eine. Jeder Fall steht in dem Fach seines Tages : 8 Nachweise fehlen heute, 46 diese Woche,
+  // und die 46 gehören nicht unter « Heute ». Reicht eine Sache in zwei Fächer, zählt sie in beiden.
+  const zahl = {}; for (const x of [...sachenVon(liste || {}), ...kommtSachen(kommt)]) { const je = new Map(); for (const e of x.eintraege) { const h = fach(e.tag, heute); je.set(h, [...(je.get(h) || []), e]); }
+    for (const [h, l] of je) { aus[h].push(...l); (zahl[h] ||= []).push(je.size === 1 ? x : { ...x, n: Math.min(x.n, l.length) }); } }
   for (const h of [HORIZONT.WOCHE, HORIZONT.MONAT, HORIZONT.SPAETER]) aus[h] = aus[h].map((e, i) => [e, i]).sort(([a, i], [b, j]) => rot(b) - rot(a) || s(a.tag || "9").localeCompare(s(b.tag || "9")) || (b.rang || 0) - (a.rang || 0) || i - j).map(([e]) => e);
   return Object.fromEntries(Object.entries(aus).map(([h, l]) => [h, { anzahl: sachenZahl(zahl[h]), zeilen: zusammen(l) }]));
 }
