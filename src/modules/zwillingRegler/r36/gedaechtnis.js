@@ -10,7 +10,7 @@
 //   · radarKurz     — la carte courte du Radar pour la Lage, à partir de `radarZusammenfassung`.
 // ============================================================
 import { lehrenFuer, LEHRE_BEREICHE } from "../../../lib/erfahrung/lehren.js"; import { leerSatz } from "../../../lib/planUngelesen.js";
-import { baustellenDerWoche } from "../../erfahrung/lageQuellen.js";
+import { baustellenDerWoche } from "../../erfahrung/lageQuellen.js"; import { radarZiel } from "../../smart/radarRepository.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
@@ -101,5 +101,5 @@ export function radarKurz(r, { recht = false } = {}) {
   const l = `${r.luecken} ${r.luecken === 1 ? "Lücke" : "Lücken"}`;
   const s = Array.isArray(r.schwaechste) && r.schwaechste[0] ? r.schwaechste[0] : null;
   return { stand: r.luecken ? "luecken" : "ok", text: `Radar: ${r.score} % · ${l}`,
-    schwaechste: s ? { name: txt(s.bezeichnung) || txt(s.ziel_id), score: s.score } : null };
+    schwaechste: s ? { name: txt(s.bezeichnung) || txt(s.ziel_id), score: s.score, ...(radarZiel(s) || {}) } : null };
 }
