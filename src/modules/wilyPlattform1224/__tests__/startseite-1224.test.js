@@ -81,10 +81,10 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     for (const a of ["/assistent", linkAdresse("/assistent"), "/?notif=n1"]) { v = VORAB({ ort: () => ORT(a) }); expect(await wilyStartVorab(null, v.opt), a).toBe(true); }
   });
 
-  it("⑦ l'attente : la nuit, le champ et trois places, aucun nombre, aucun bouton ; une question apportée n'attend pas la scène", () => {
+  it("⑦ l'attente : la nuit, un champ qu'on remplit déjà et trois places, aucun nombre, un seul bouton (« Fragen », éteint tant que rien n'est écrit) ; une question apportée n'attend pas la scène", () => {
     KARTE(BEIDE);
     const Feld = () => createElement("p", null, "Feld"), warten = renderToStaticMarkup(createElement(WilyTor, { Feld }));
-    expect(warten).toContain('data-anker="wily.warten"'); expect(warten).toContain("wpl-warten-nacht"); expect(warten).not.toContain("<button"); expect(warten).not.toContain("skel");
+    expect(warten).toContain('data-anker="wily.warten"'); expect(warten).toContain("wpl-warten-nacht"); expect(warten).toContain('id="wily-vorfeld"'); expect(warten.match(/<button[^>]*>/g)).toEqual([expect.stringMatching(/wily\.vorfeld-fragen"[^>]*disabled=""/)]); expect(warten).not.toContain("skel");
     expect(warten.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<[^>]*>/g, " ")).not.toMatch(/\d/);
     expect(renderToStaticMarkup(createElement(WilyTor, { Feld, startText: "Wer fehlt morgen?" }))).not.toContain("wily.warten");
   });

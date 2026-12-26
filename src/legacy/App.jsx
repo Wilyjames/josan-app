@@ -17425,7 +17425,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {stunden(r.net/60)}</span>
               <span className="grow"/>
               <span className={"wchip "+(r.ein>0?"green":"amber")}>
-                {r.ein>0?<Zahl za={za} k={`kasten:${r.wi}|${r.bi}`} s="ein">{`⬇ ${euro(r.ein)}`}</Zahl>:tt("noch nichts eingegangen")}</span>
+                {r.ein>0?<Zahl za={za} k={`kasten:${r.wi}|${r.bi}`} s="ein">{`⬇ ${euro(r.ein)}`}</Zahl>:tt(nichtAllesGeladen("state:rechnreg")?"nicht gelesen":"noch nichts eingegangen")}</span>
               {zurStatistik&&<button className="linkbtn" data-testid="bst-renta-statistik"
                 onClick={zurStatistik}>{tt("Kosten & Gewinn")}
                 {" → "}{tt("Statistik")}</button>}

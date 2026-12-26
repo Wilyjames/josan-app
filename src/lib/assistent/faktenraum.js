@@ -58,7 +58,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { rohVon } from "./freieSaetze1225.js"; import { schriftlich, reinerSatz } from "./gesprochen.js"; import { einspringenFuer } from "./einspringenFuer.js"; import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { beispielPruefer, wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { planbarFrageAn, nurFrage, fragtPlanbar } from "./wissen/planbar1224.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
+import { rohVon } from "./freieSaetze1225.js"; import { merk } from "./lauf1226.js"; import { schriftlich, reinerSatz } from "./gesprochen.js"; import { einspringenFuer } from "./einspringenFuer.js"; import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { beispielPruefer, wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { planbarFrageAn, nurFrage, fragtPlanbar } from "./wissen/planbar1224.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1231,16 +1231,18 @@ export const ansichtFuerFrage = (id) => {
 function hausNamen(welt) { const e = welt && welt.fragen && welt.fragen.unterkunft, l = (e && e.wert && e.wert.liste) || (welt && welt.wissen && welt.wissen.r_unterkuenfte); return Array.isArray(l) ? l.filter((u) => u && !u.deletedAt && !u.archiviert).map((u) => txt(u.name)).filter(Boolean) : []; }
 /** Die Titel der Projekte, sobald sie gelesen sind (nur wer sie öffnen darf, hat sie). */
 function projektNamen(welt) { const e = welt && welt.fragen && welt.fragen.projekteListe, l = e && e.wert && e.wert.projekte; return Array.isArray(l) ? l.filter((p) => p && !p.deletedAt).map((p) => txt(p.titel)).filter(Boolean) : []; }
-export function woerterDerWelt(welt) {
+export function woerterDerWelt(welt) { const d = welt && welt.data; return merk("woerter", [d && d.weeks, d && d.stammdaten, welt && welt.fragen, welt && welt.wissen], () => woerterLesen(welt)); }   // Z2 26.12 : die Namen des Hauses, eine Liste je Lauf
+function woerterLesen(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
-  const baustellen = new Set(), kunden = new Set([...(sd && Array.isArray(sd.kunden) ? sd.kunden : []), ...(sd && Array.isArray(sd.kundenStammdaten) ? sd.kundenStammdaten : [])].map((k) => txt(k && k.name ? k.name : k)).filter((n) => n && !/^kunde$/iu.test(n)));   // S2 26.12 : auch die Kundenkartei und der Plan ; fehlte der Name, bekam « Umsatz von Kunde X » die Zahl der ganzen Firma
-  for (const w of weeks) {
-    for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) {
-      for (const d of (Array.isArray(b && b.days) ? b.days : [])) if (d && txt(d.kunde) && !/^kunde$/iu.test(txt(d.kunde))) kunden.add(txt(d.kunde));
-      for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) if (txt(t)) baustellen.add(txt(t));
-    }
+  const kunden = new Set([...(sd && Array.isArray(sd.kunden) ? sd.kunden : []), ...(sd && Array.isArray(sd.kundenStammdaten) ? sd.kundenStammdaten : [])].map((k) => txt(k && k.name ? k.name : k)).filter((n) => n && !/^kunde$/iu.test(n)));   // S2 26.12 : auch die Kundenkartei und der Plan ; fehlte der Name, bekam « Umsatz von Kunde X » die Zahl der ganzen Firma
+  const roh = new Set(), rohKunden = new Set();
+  for (const w of weeks) for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) {
+    for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) roh.add(t);
+    for (const d of (Array.isArray(b && b.days) ? b.days : [])) if (d && d.kunde) rohKunden.add(d.kunde);
   }
+  const baustellen = new Set(); for (const t of roh) { const x = txt(t); if (x) baustellen.add(x); }   // Z2 26.12 : jeder Name nur einmal geputzt, nicht jede Zelle jedes Tages
+  for (const k of rohKunden) { const x = txt(k); if (x && !/^kunde$/iu.test(x)) kunden.add(x); }
   return {
     baustellen: [...baustellen],
     kunden: [...kunden],
@@ -1275,7 +1277,8 @@ const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerst
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
 const BEISPIEL_GEHT = new Map(); beispielPruefer((satz, kontext) => { if (!einsAn()) return true; const k = `${kontext.drole}|${satz}`; if (!BEISPIEL_GEHT.has(k)) BEISPIEL_GEHT.set(k, !frageLesen(satz, kontext, null).refus); return BEISPIEL_GEHT.get(k); });
 const namenZuKlar = (w) => { const l = w && w.data && w.data.stammdaten && w.data.stammdaten.mitarbeiter; return Array.isArray(l) ? l.map((m) => m && m.name).filter(Boolean) : []; };
-export function frageStellen(roh, kontext = null, welt = null) { const text = einsAn() && typeof roh === "string" ? frageKlar(ohneFehlstart(roh), { drole: kontext && kontext.drole, namen: namenZuKlar(welt) }) : roh, e = frageEine(text, kontext, welt); return einsAn() ? mitZweiter(text, e, (q) => frageEine(q, kontext, welt)) : e; }   // MA-1 25.12 : zwei Fragen in einem Satz, keine geht verloren
+export function frageStellen(roh, kontext = null, welt = null) { return merk("frage", [roh, kontext, welt], () => frageStellenEinmal(roh, kontext, welt)); }   // Z2 26.12 : in einem Lauf wird dieselbe Frage nur einmal gelesen (lauf1226.js)
+function frageStellenEinmal(roh, kontext, welt) { const text = einsAn() && typeof roh === "string" ? frageKlar(ohneFehlstart(roh), { drole: kontext && kontext.drole, namen: namenZuKlar(welt) }) : roh, e = frageEine(text, kontext, welt); return einsAn() ? mitZweiter(text, e, (q) => frageEine(q, kontext, welt)) : e; }   // MA-1 25.12 : zwei Fragen in einem Satz, keine geht verloren
 function frageEine(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragGebiet(text, auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext), kontext, fragenTuer() ? (id) => fragenTuer().werDarf(id, kontext) : null); }
 function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,

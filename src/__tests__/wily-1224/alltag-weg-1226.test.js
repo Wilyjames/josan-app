@@ -30,3 +30,4 @@ it("zwei Wochen verglichen, der Bedarf eines Tages, der Anteil der Eingeteilten"
   expect(planFrage("wieviel % der leute sin mo ausgelastet", T)).toMatchObject({ was: "anzahl", quote: true }); expect(planFrage("Wie viel Prozent der Zimmer sind belegt?", T)).toBeNull();
 });
 it("der Verantwortliche auf einer Baustelle : wer dort im Plan steht ; welche Baustellen enden : mit ihren Baustellen (A4 26.12)", () => { expect(alltagWeg("wer ist in testdorf der verantwortliche von uns", O)).toBe("⇢plan-f15 wer ist in testdorf der verantwortliche von uns #vonuns"); expect(alltagWeg("welche baustellen enden im januar", O)).toBe("⇢pro-f6 welche baustellen enden im januar #baustellen"); });
+it("« fertig zum Abrechnen » fragt nach den Leistungsnachweisen, nicht nach alten Projekten", () => expect(alltagWeg("welche Projekte sind fertig zum Abrechnen", O)).toBe(""));

@@ -46,13 +46,17 @@ function kurzNummer(s, welt) {
 const FUNKTION = /\b(\d{3}\s+(?:si|sa|sas|büp|bü|sakra|helfer)|si|sa|sas|büp|sakra|sipo|sicherungsaufsicht|sicherungsposten|bahnübergangsposten)(?!\p{L})/iu;
 const EINHEIT = "stück|€|euro|uhr|stunden?|std|minuten?|min|tage?n?|wochen?|monate?n?|jahre?n?|km|kilometer|liter|l|prozent|leute|personen|mann|schichten?|betten?|plätze|kw|uhr|nächte|mal|jahr|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|und|bis|statt|nicht|auf|für|von|an|in|nach|ab|am|raus|rein|vom|zu";
 
+const FRIST = /(?:^|[^\p{L}])(?:frist\p{L}*|\p{L}*frist|verlänger\p{L}*|aufschub|aufschieb\p{L}*|verschieb\p{L}*|länger|mehr\s+zeit)(?!\p{L})/iu;
 /** Alle Werte dieses Satzes. Leere Werte sind "" ; `s` ist der Satz in Schriftdeutsch. */
+const NAME_MONAT = new RegExp(`((?:^|\\s)(?:übung|kunde[n]?|projekt)\\s+(?:eins|zwei|drei|vier|fünf))\\s+(?=(?:${MON})(?!\\p{L}))`, "giu");
 export function werteImSatz(roh, { welt = null, jetzt = new Date(), zurueck = false } = {}) {
+  roh = String(roh ?? "").replace(NAME_MONAT, "$1 im ");   // A1 26.12 : « Projekt Übung eins Dezember » wurde der 01.12. und « Übung 0 »
   const klar = gesprochenKlar(roh), s = schriftdeutsch(gesprochenKlar(schriftdeutsch(selbstKorrektur(klar, welt) || klar, jetzt, zurueck)), jetzt, zurueck).replace(/(\d{1,3})(?:e|er)\s+(?=\p{L})/gu, "$1 ");
   const G = genannte(s, maVon(welt)), P = G.filter((l) => l.length === 1).map((l) => l[0]), O = orteImSatz(s, welt), T = tage(s, jetzt, zurueck), U = uhren(s), heute = berlinTag(jetzt);
   const reihe = (l) => l.sort((a, b) => klein(s).indexOf(klein(a).split(" ")[0]) - klein(s).indexOf(klein(b).split(" ")[0])); reihe(P); reihe(O);
   const ab = T.find((t) => /^(?:ab|seit)$/u.test(t.vor)), bisT = T.find((t) => t.vor.startsWith("bis")), rest = T.filter((t) => t !== ab && t !== bisT && !/^(?:nicht|statt)/u.test(t.vor)), von = rest.find((t) => /^vo[nm]$/u.test(t.vor)) || rest[0], letzter = rest.at(-1);
   if (bisT && !/^\d/u.test(bisT.wort)) for (const a = von || ab; a && bisT.iso < a.iso && a.iso >= heute;) bisT.iso = berlinTagPlus(bisT.iso, 7);   // « von Montag bis Freitag », gesagt an einem Freitag
+  if (bisT && bisT.iso === heute && new RegExp(`^(?:${WT})$`, "u").test(bisT.wort) && FRIST.test(s)) bisT.iso = berlinTagPlus(heute, 7);   // « Frist verlängern bis Donnerstag », gesagt an einem Donnerstag : der nächste, sonst wird nichts länger
   const nebeneinander = rest.length > 1 && /(?:und|,|bis)\s+(?:am\s+|auch\s+)?$/iu.test(s.slice(0, Math.max(0, s.toLowerCase().lastIndexOf(letzter.wort)))), spanne = bisT && (von || ab) && (von || ab).iso <= bisT.iso ? [(von || ab).iso, bisT.iso] : nebeneinander && rest[0].iso < letzter.iso ? [rest[0].iso, letzter.iso] : null;
   const zuTag = T.filter((t) => t.vor.startsWith("auf") || t.vor === "zum").at(-1), monat = [...s.matchAll(new RegExp(`(?:^|[\\s,])(${MON})(?:\\s+(20\\d\\d))?(?!\\p{L})`, "giu"))].map((m) => `${gross(klein(m[1]))}${m[2] ? ` ${m[2]}` : ""}`).at(-1) || "";
   const wochen = /\b(?:nächste[rn]?|kommende[rn]?)\s+woche\b/iu.test(s) ? "nächste Woche" : /\bdiese[rn]?\s+woche\b/iu.test(s) ? "diese Woche" : "", kw = (/\bkw\s*(\d{1,2})\b/iu.exec(s) || /\bwoche\s+(\d{1,2})\b(?!\.)/iu.exec(s) || [])[1] || "";

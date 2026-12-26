@@ -4,7 +4,7 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { setSmartSchalterLeser } from "../../modules/smart/schalter.js";
 import { STIMME_KEY } from "../../modules/assistent/stimme.js";
 import { diktierenGeraet } from "../../modules/assistent/stimmeGeraet.js";
-import { einmal, ohneStille, OHR_SERVER_KEY, OHR_SERVER_SCHALTER, ohrBereit, ohrEntscheiden, ohrFrageOffen, ohrHoeren, ohrZuruecksetzen, pausenHoerer, wavBase64 } from "../../modules/assistent/ohrServer.js";
+import { einmal, ohneStille, OHR_ALLEIN_MS, OHR_VOLL_SATZ, OHR_WARTET_MS, ohrVoll, OHR_SERVER_KEY, OHR_SERVER_SCHALTER, ohrBereit, ohrEntscheiden, ohrFrageOffen, ohrHoeren, ohrZuruecksetzen, pausenHoerer, wavBase64 } from "../../modules/assistent/ohrServer.js";
 
 const lager = (x = {}) => ({ getItem: (k) => x[k] ?? null, setItem: (k, v) => { x[k] = String(v); }, removeItem: (k) => { delete x[k]; }, x });
 const JA = () => lager({ [STIMME_KEY]: "ja", [OHR_SERVER_KEY]: "ja" }), warte = (ms = 8) => new Promise((ok) => setTimeout(ok, ms)), ton = (n = 16000, a = 0.2) => Float32Array.from({ length: n }, (_, i) => a * Math.sin(i / 3));
@@ -33,6 +33,13 @@ describe("ohrHoeren", () => {
     let n = 0; expect(await ohrHoeren({ ton: ton(31 * 16000), aufruf: async () => { n++; } })).toBe(null); expect(n).toBe(0); expect(await ohrHoeren({ ton: ton(), aufruf: async () => ({ error: { context: { status: 429 } } }) })).toBe(null); expect(ohrBereit(JA(), null)).toBe(false);
   });
 });
+describe("der echte Server (gemessen auf TEST, 26.12.2026)", () => {
+  it("eine Antwort nach 5 Sekunden zählt noch ; allein wartet das Gerät länger als die Funktion selbst", () => { expect(OHR_WARTET_MS).toBeGreaterThanOrEqual(5500); expect(OHR_ALLEIN_MS).toBeGreaterThan(8000); });
+  it("Kontingent leer : der Schirm darf es sagen, bis der Server wieder gefragt wird ; eine andere Panne ist kein leeres Kontingent", async () => {
+    expect(ohrVoll()).toBe(false); await ohrHoeren({ ton: ton(), aufruf: async () => ({ error: { context: { status: 503 } } }) }); expect(ohrVoll()).toBe(false); ohrZuruecksetzen();
+    await ohrHoeren({ ton: ton(), aufruf: async () => ({ error: { context: { status: 429 } } }) }); expect(ohrVoll()).toBe(true); expect(OHR_VOLL_SATZ).toMatch(/auf diesem Gerät/); ohrZuruecksetzen(); expect(ohrVoll()).toBe(false);
+  });
+});
 describe("die Aufnahme", () => {
   let knoten; const strom = { getTracks: () => [{ stop() {} }] };
   const w = { Worker() {}, WebAssembly: {}, DecompressionStream() {}, caches: {}, AbortController, setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (x) => clearTimeout(x), navigator: { onLine: true, mediaDevices: { getUserMedia: async () => strom } },
@@ -54,6 +61,17 @@ describe("die Aufnahme", () => {
     for (let i = 0; i < 80 && !r.enden.length; i++) { spiel(ton(1600, 0.1)); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); } await vi.waitFor(() => expect(r.enden).toEqual(["ende"]), 5000); expect(n).toBe(3); expect(r.texte.at(-1)[0]).toBe("Ich komme heute später");
   });
   it("Dauerlärm, niemand spricht : nichts gehört, statt dreißig Sekunden zu warten", async () => { let n = 0; const r = await lauf({ da: false, fern: async () => { n++; return ""; } }); for (let i = 0; i < 200 && !r.enden.length; i++) { spiel(ton(1600, 0.1)); for (let k = 0; k < 5; k++) await Promise.resolve(); } expect(r.enden).toEqual(["fehler:no-speech"]); expect(n).toBeLessThan(6); expect(r.texte).toEqual([]); });
+  it("Server antwortet nicht und der Motor ist noch nicht da : der Satz wartet auf den Motor und geht nicht verloren", async () => {
+    const texte = [], enden = [], zust = []; let geladen = 0, bekommen = 0; const geraet = { stand: async () => ({ kann: true, da: false }), laden: async () => { geladen++; }, hoerer: (x) => ({ ton(d) { bekommen += d.length; }, fertig: async () => { x.onText("wer arbeitet morgen", {}); return "wer arbeitet morgen"; }, zu() {} }) };
+    diktierenGeraet({ speicher: JA(), w, geraet, zweit: { stand: async () => null }, fern: async () => null, onText: (...a) => texte.push(a), onEnde: (g) => enden.push(g), onZustand: (z) => zust.push(z) }); await warte();
+    for (let i = 0; i < 10; i++) spiel(ton(1600)); for (let i = 0; i < 14; i++) spiel(new Float32Array(1600)); await vi.waitFor(() => expect(enden).toEqual(["ende"]), 5000);
+    expect(texte.filter((t) => t[1])).toEqual([["Wer arbeitet morgen", true]]); expect(geladen).toBe(1); expect(bekommen).toBeGreaterThan(16000); expect(zust.filter((z) => z === "genauer").length).toBe(2);
+  });
+  it("kein Server und kein Motor : es wird gesagt, einmal", async () => {
+    const enden = [], geraet = { stand: async () => ({ kann: false }), laden: async () => {}, hoerer: () => ({ ton() {}, fertig: async () => "", zu() {} }) };
+    diktierenGeraet({ speicher: JA(), w, geraet, zweit: { stand: async () => null }, fern: async () => null, onText: () => {}, onEnde: (g) => enden.push(g) }); await warte();
+    for (let i = 0; i < 10; i++) spiel(ton(1600)); for (let i = 0; i < 14; i++) spiel(new Float32Array(1600)); await vi.waitFor(() => expect(enden).toEqual(["fehler:network"]), 5000);
+  });
   it("verworfen, während der Server hört : keine Frage geht ab", async () => { let los; const r = await lauf({ da: true, fern: () => new Promise((ok) => { los = ok; }) }); spiel(ton()); r.o().onText("wer arbeitet morgen", {}); await warte(); r.d.verwerfen(); los("Wer arbeitet morgen?"); await warte(); expect(r.texte.filter((t) => t[1])).toEqual([]); expect(r.enden).toEqual(["ende"]); });
   it("ohne Erlaubnis für den Server geht kein Ton hinaus", async () => { let n = 0; const r = await lauf({ da: true, speicher: lager({ [STIMME_KEY]: "ja" }), fern: async () => { n++; return "x"; } }); spiel(ton()); r.o().onText("wer arbeitet morgen", {}); await warte(); expect(n).toBe(0); expect(r.texte.at(-1)).toEqual(["Wer arbeitet morgen", true]); });
   it("pausenHoerer : Rauschen allein ist keine Stimme", () => { const p = pausenHoerer(); for (let i = 0; i < 40; i++) expect(p(ton(1600, 0.008), 16000)).toBe(null); });

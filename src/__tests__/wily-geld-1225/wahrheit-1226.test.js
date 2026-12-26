@@ -18,4 +18,7 @@ describe("die Wahrheit der Zahlen", () => {
     expect(zieleFein("pers-f32", { kopf: "x", ziel: { view: "abwesenheiten" } }, { ...NOV, person: "Alba Testmann" }, []).ziel).toEqual({ view: "abwesenheiten", monat: "2026-11", name: "Alba Testmann" });
     lohnMonatWuenschen(null); zielWuenschen({ view: "lohnmonat", zeit: { periode: "monat", anker: "2026-11-15" } }); expect(lohnMonatWunsch()).toBe("2026-11"); expect(wilyMonat("monat")).toBeNull(); zielWuenschen(null); expect(lohnMonatWunsch()).toBeNull();
   });
+  it("jedes Büroprofil bekommt dieselbe Zahl, nicht die der ganzen Firma und nicht die nächste Fahrt", () => {
+    for (const [d, q, id] of [["teamleiter", "Wie viele Stunden hat Kunde Drei im Dezember bekommen?", "wi-f6"], ["fuhrpark", "Wie viele Stunden hat Kunde Drei im Dezember bekommen?", "wi-f6"], ["teamleiter", "Wie viele Tankanfragen gab es im Dezember?", "nb-f8"], ["lohn", "Wie viele Tankanfragen gab es im Dezember?", "nb-f8"], ["fahrgemeinschaft", "Wie viele Fahrten gab es im November?", "frei-f6"], ["fahrgemeinschaft", "Wie viele Fahrten gibt es morgen?", "fg-f1"], ["material", "Was hat das Mietmaterial im November gekostet?", "wi-f17"], ["qm", "Was hat Musterstadt Gbf im Dezember gekostet?", "wi-f35"], ["qm", "Was hat Beispielhausen Bf letzten Monat gekostet?", "wi-f35"], ["qm", "Was hat Bus 5 im Dezember gekostet?", "wi-f36"]]) expect([d, q, lies(q, d).ziel]).toEqual([d, q, id]);
+  });
 });

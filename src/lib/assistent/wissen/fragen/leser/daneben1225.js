@@ -109,9 +109,10 @@ function projektNaechte(x) {
 }
 /** « wie viele Verstöße hat Bruno » : Abweichungen, die seinen Namen nennen, dieses Jahr. Eine Person ist dort kein eigenes Feld ; die Antwort sagt es. */
 function mitName(x) {
-  const wer = txt((x.f.person || {}).name || x.f.person); if (!wer) return null; const R = liste(x.welt.abweichungen), J = x.heute.slice(0, 4), ziel = { view: "abweichungen" }; if (!Array.isArray(x.welt.abweichungen)) return null;
-  const l = R.filter((n) => n && !n.deletedAt && txt(n.erfasstAm).slice(0, 4) === J && klein(JSON.stringify([n.titel, n.beschreibung, n.text, liste(n.massnahmen).map((m) => m && m.verantwortlich), liste(n.erklaerungen).map((e) => e && e.name)])).includes(klein(wer)));
-  return satz(l.length ? `${J}: ${zahlWort(l.length, "Abweichung nennt", "Abweichungen nennen")} ${wer}.` : `${J}: Keine Abweichung nennt ${wer}.`, l.map((n) => ({ text: `${txt(n.baustelle) || txt((n.ziel || {}).bezeichnung)}: ${txt(n.titel)}, ${datum(n.erfasstAm)}`, ziel })), { ziel, grenze: "Eine Abweichung gehört zu einer Baustelle, nicht zu einer Person. Gezählt ist, wo der Name im Text oder bei einer Maßnahme steht." });
+  const q = txt(x.f.text), wer = txt((x.f.person || {}).name || x.f.person || (/nennen\s+(.+?)\s+(?:dieses\s+jahr|diesen\s+monat)/iu.exec(q) || [])[1]); if (!wer) return null;   // A1 26.12 : qm-f20 liest keine Person (ohnePerson), der Name steht im Satz
+  const R = liste(x.welt.abweichungen), mon = /diesen\s+monat/iu.test(q), J = x.heute.slice(0, mon ? 7 : 4), J0 = mon ? "Diesen Monat" : J, ziel = { view: "abweichungen" }; if (!Array.isArray(x.welt.abweichungen)) return satz(`Welche Abweichung ${wer} nennt, kann ich gerade nicht lesen.`, [], { ziel, grenze: "Eine Abweichung gehört zu einer Baustelle, nicht zu einer Person." });   // A1 26.12 : ungelesen zählte sie sonst alle, als wären es die der Person
+  const l = R.filter((n) => n && !n.deletedAt && txt(n.erfasstAm).startsWith(J) && klein(JSON.stringify([n.titel, n.beschreibung, n.text, liste(n.massnahmen).map((m) => m && m.verantwortlich), liste(n.erklaerungen).map((e) => e && e.name)])).includes(klein(wer)));
+  return satz(l.length ? `${J0}: ${zahlWort(l.length, "Abweichung nennt", "Abweichungen nennen")} ${wer}.` : `${J0}: Keine Abweichung nennt ${wer}.`, l.map((n) => ({ text: `${txt(n.baustelle) || txt((n.ziel || {}).bezeichnung)}: ${txt(n.titel)}, ${datum(n.erfasstAm)}`, ziel })), { ziel, grenze: "Eine Abweichung gehört zu einer Baustelle, nicht zu einer Person. Gezählt ist, wo der Name im Text oder bei einer Maßnahme steht." });
 }
 /** « wer war zuletzt in Zimmer 4 » : der letzte beendete Aufenthalt mit diesem Bett oder Zimmer ; ist keiner eingetragen, sagt sie, wer jetzt dort steht. */
 function zimmerZuletzt(x) {
