@@ -19,3 +19,5 @@ export { berlinMinuten, berlinTeile, stundenText } from '../../../v2/kern/zeit.j
 export { gesamtPruefen } from '../../../v2/szenario/gesamt.js'
 // Leitstand (zwilling:leitstand_1226): die neun Instrumente und die eine Lage der Woche, dieselbe Rechnung für App und Seite
 export { INSTRUMENTE, SCHWELLEN, STUFENWORT, instrument, trend, merken, gestern, alterT, stdT, eineLage } from '../../leitstand/instrumente1226.js'
+// … der Satz zur Lage, « Jetzt entscheiden » und die eine Form der Tafel ; Tag und Frist heißen dadurch überall gleich
+export { lageSatz, entscheiden, tagWort, fristWort, wirkungWort, ohneWort, panelTeile, PANEL as LEITPANEL } from '../../leitstand/leitstand1226.js'
