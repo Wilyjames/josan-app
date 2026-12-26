@@ -18,7 +18,7 @@ import { frage } from "../../../lib/frage.js";
 import { planRefVon } from "../../durchfuehrung/planTor.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { durchfuehrungAbgleich, zeitbefundAbgleich } from "./planIstAbgleich.js";
-import { ZVH_CSS } from "./stil.js";
+import { ZVH_CSS } from "./stil.js"; import { abgesagtSatz } from "../../durchfuehrung/absageTor1226.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const MAX = 8;
@@ -70,7 +70,7 @@ export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = nu
     try {
       const res = await df.alleDurchgefuehrt({ tag: week.tag, eintraege, akteur });
       const ueber = res && res.uebersprungen ? res.uebersprungen.length : 0;
-      if (toast) toast("✓ " + tt("Übereinstimmende Schichten festgestellt") + ` (${(res && res.anzahl) || 0})` + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : ""));
+      if (toast) toast("✓ " + tt("Übereinstimmende Schichten festgestellt") + ` (${(res && res.anzahl) || 0})` + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : "") + (res && res.abgesagt ? ` · ${abgesagtSatz(res.abgesagt)}` : ""));
     } catch (e) { if (toast) toast(tt((e && e.message) || "Fehlgeschlagen"), "err"); }
   };
   const zeile = (z) => ({ tag: `${tt(TAGE[z.tag] || "")} ${tagVon(z.datum)}`.trim(), zeit: z.uhrzeit || "", wer: z.name, was: z.baustelle || "" });

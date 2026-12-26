@@ -1,7 +1,7 @@
 // 25.12.2026 · « WILY DAMIT BEAUFTRAGEN » (ZWILLING-SMART-4 ; clé team:wily_aus_chat_1225) — aus der Nachricht eines Kollegen wird der Satz, den man selbst zu Wily sagen würde. PUR.
 //  « ich brauch am Montag ein Auto » (Linus) → « Linus Tannreich braucht am Montag ein Auto ». « gib ihm den Bus » → « ihm » ist, wer im Verlauf davor als Einziger genannt war.
 //  « morgen » gilt vom Tag der Nachricht aus, nicht von heute. Was nicht sicher ist, bleibt stehen, wie es geschrieben wurde : Wily fragt dann selbst.
-import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js"; import { alsAuftragFuerMich } from "./fuerMich.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), L = (x) => (Array.isArray(x) ? x : []), klein = (x) => txt(x).toLowerCase();
 const wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), RAND = "(?=$|[^\\p{L}\\d])", VOR = "(^|[^\\p{L}\\d])";
@@ -72,7 +72,7 @@ export function satzAusNachricht({ text, von = "", am = null, mein = false, vorh
 
 /** App der Mitarbeiter : wer « du » liest, ist selbst gemeint. « Wann bist du morgen da » → « Wann bin ich morgen da » ; dasselbe für Wilys Antwort, bevor sie unter dem eigenen Namen in den Chat geht. Ein Verb, das wir nicht beugen können : null. */
 const ERSTE = { bist: "bin", hast: "habe", kannst: "kann", musst: "muss", willst: "will", darfst: "darf", sollst: "soll", magst: "mag", weißt: "weiß", wirst: "werde", warst: "war", hattest: "hatte", könntest: "könnte", würdest: "würde", möchtest: "möchte", solltest: "sollte", müsstest: "müsste", wärst: "wäre", hättest: "hätte", fährst: "fahre", schläfst: "schlafe", nimmst: "nehme", gibst: "gebe", siehst: "sehe", liest: "lese", hältst: "halte", trägst: "trage", triffst: "treffe", bekommst: "bekomme", isst: "esse", vergisst: "vergesse", hilfst: "helfe", sprichst: "spreche" };
-const erstes = (v) => { const k = v.toLowerCase(), n = ERSTE[k] || (/^(?:selbst|sonst|meist|erst|fast|dienst|angst|kunst|herbst|zuerst|höchst|längst)$/u.test(k) ? null : (/[dt]est$/u.test(k) ? k.slice(0, -2) : /[^aeiouäöü]st$/u.test(k) || /(?:au|eu|äu|ei|ie|eh|oh|ah|uh)st$/u.test(k) ? `${k.slice(0, -2)}e` : null)); return n && /^\p{Lu}/u.test(v) ? n[0].toUpperCase() + n.slice(1) : n; };
+export const erstes = (v) => { const k = v.toLowerCase(), n = ERSTE[k] || (/^(?:selbst|sonst|meist|erst|fast|dienst|angst|kunst|herbst|zuerst|höchst|längst)$/u.test(k) ? null : (/[dt]est$/u.test(k) ? k.slice(0, -2) : /[^aeiouäöü]st$/u.test(k) || /(?:au|eu|äu|ei|ie|eh|oh|ah|uh)st$/u.test(k) ? `${k.slice(0, -2)}e` : null)); return n && /^\p{Lu}/u.test(v) ? n[0].toUpperCase() + n.slice(1) : n; };
 export function ichStattDu(satz) {
   let s = String(satz || ""), offen = false; const tun = (d, verb, dreh) => { const e = erstes(verb); if (!e) { offen = true; return null; } return dreh ? `${e} ich` : `${/^D/u.test(d) ? "Ich" : "ich"} ${e}`; };
   s = s.replace(new RegExp(`${VOR}(\\p{L}+st)\\s+du${RAND}`, "giu"), (g, v, verb) => { const x = tun("du", verb, true); return x ? `${v}${x}` : g; });
@@ -81,7 +81,7 @@ export function ichStattDu(satz) {
   return s.replace(new RegExp(`${VOR}(d)(ir|ich)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`).replace(new RegExp(`${VOR}(d)(ein(?:e[nmrs]?)?)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`);
 }
 /** Dieselbe Nachricht, in der App der Mitarbeiter gelesen. « dazu » bleibt leer : hier wird niemand aus dem Verlauf geraten. */
-export function satzFuerMich(q) { const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }); return a && { satz: ichStattDu(a.satz) || a.satz, dazu: [] }; }
+export function satzFuerMich(q) { const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }), x = a && alsAuftragFuerMich(a.satz, { von: q.von, jetzt: q.jetzt }); return a && (x && x.wahl ? { satz: null, wahl: x.wahl, dazu: [] } : { satz: (x && x.satz) || ichStattDu(a.satz) || a.satz, dazu: [] }); }
 
 /** Wilys Antwort geht an die Person selbst : « Enno Sandmark ist am Montag in … » wird « Du bist am Montag in … ». Was sich nicht sicher drehen lässt, behält den Namen. */
 const ZWEITE = { ist: "bist", war: "warst", hat: "hast", fährt: "fährst", arbeitet: "arbeitest", wohnt: "wohnst", schläft: "schläfst", kommt: "kommst" };
