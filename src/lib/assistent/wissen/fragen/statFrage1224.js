@@ -36,6 +36,7 @@ export function zeitenLesen(t, zeit) {
   if (!spanne && seit && nameVon(seit[1])) { const s = nameVon(seit[1]); dazu(seit.index, reihe(s > jetzt ? monatPlus(s, -12) : s, jetzt)); spanne = true; }
   if (!spanne && /\bseit (?:jahresanfang|jahresbeginn|anfang (?:des )?jahr\w*)\b/.test(t)) { dazu(0, reihe(`${J}-01`, jetzt)); spanne = true; }
   if (letzte && alsZahl(letzte[1]) > 1 && letzte[2] === "monat") { dazu(letzte.index, reihe(monatPlus(jetzt, -alsZahl(letzte[1])), monatPlus(jetzt, -1))); spanne = true; }
+  { const zwei = [...t.matchAll(/\b([a-z]{3,9}) (20\d{2})\b/g)].map((m) => { const mk = nameVon(m[1]); return mk && { i: m.index, k: `${m[2]}-${mk.slice(5)}` }; }).filter(Boolean); if (!spanne && new Set(zwei.map((z) => z.k)).size > 1) { for (const z of zwei) dazu(z.i, mon(z.k)); spanne = true; } }   // A1 26.12 : « November 2026 und November 2025 » war zweimal der November 2026
   if (!spanne) for (const mk of monateDa) { const n = flach(MONATE[+mk.slice(5) - 1]), i = t.search(new RegExp(`\\b${n.slice(0, 3)}`)); dazu(i < 0 ? 0 : i, mon(mk)); }
   const jahre = []; if (!monateDa.length && !out.some((x) => x.p.art === "quartal")) {
     alle(/\b(20\d{2})\b/g, (m) => { jahre.push(m[1]); return jahrP(+m[1]); });
