@@ -72,7 +72,6 @@ const ZYKLEN_BEKANNT = {
   "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": "compte 4 (Wily, lecteurs des questions)",
   "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": "compte 1 (projekte)",
   // 26.12 (Zug 65) : un lecteur reprend la réponse d'un autre domaine ; à l'exécution, « laden » vide.
-  "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": "compte 4 (Wily, lecteurs des questions)",
   // 26.12 (Zug 63) : le chat reconnaît un ordre « für mich », et cette lecture reprend la première phrase ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré ci-dessous).
   "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": "compte 4 (Wily im Chat)",
 };
@@ -153,6 +152,5 @@ const PORTES = {
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": 2,   // 24.12 : comme en production
   "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": 2,
   "src/modules/wilyChat1225/fuerMich.js|src/modules/wilyChat1225/satz.js": 1,
-  "src/lib/assistent/wissen/fragen/leser/betrieb1224.js|src/lib/assistent/wissen/fragen/leser/dokumente.js|src/lib/assistent/wissen/fragen/leser/koordination.js": 3,
   "src/modules/zwillingZustand/*": 3,
 };
