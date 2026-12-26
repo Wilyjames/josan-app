@@ -5,6 +5,9 @@ html.leit #rahmen>#motoren [data-motor] .mvn b{font-size:12px;line-height:16px;c
 html.leit #rahmen>#motoren [data-motor] .liw{display:block;font-size:12px;line-height:18px;color:var(--txt3);white-space:nowrap;font-variant-numeric:tabular-nums}
 html.leit #rahmen>#motoren [data-motor] .liw b{font-size:14.5px;font-weight:600;color:var(--txt);letter-spacing:-.1px}
 html.leit #rahmen>#motoren [data-motor] .liw em{font-style:normal;color:var(--txt3)}html.leit .liw .ico{width:13px;height:13px;vertical-align:-2px}
+/* das hohe Band am Rechner (ohne ruhe): der Sinn unter dem Wert, höchstens zwei Zeilen ; im flachen Band bleibt er im Feld */
+html.leit #motoren .lisn{display:none}
+@media(min-width:951px){html.leit:not(.ruhe) #rahmen:not(.voll)>#motoren button[data-motor]{justify-content:flex-start;padding-top:8px}html.leit:not(.ruhe) #rahmen:not(.voll)>#motoren .lisn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:12px;line-height:16px;color:var(--txt2)}}
 /* Die Stufe steht als Form und als Farbe: voll = handeln, Ring = achten, klein = gut, blass = kein Wert */
 .lipkt{flex:none;display:inline-block;box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:var(--txt3);opacity:.5}
 .lipkt[data-stufe=handeln]{width:8px;height:8px;background:var(--rot);opacity:1}.lipkt[data-stufe=achten]{width:8px;height:8px;border:2px solid var(--gelb);background:none;opacity:1}.lipkt[data-stufe=gut]{width:5px;height:5px;margin:0 1px;background:var(--mint);opacity:1}
@@ -25,5 +28,5 @@ html.leit #mvblase #mvbs{margin-top:var(--a2);color:var(--txt3)}html.leit #mvbla
 .lig{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14.5px;line-height:20px;color:var(--gelb)}.lig .mini{flex:none}
 #tafelR .lisw{margin:10px 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}#tafelR .lisw b{font-weight:500;color:var(--txt2)}#tafelR .lisw+.lisw{margin-top:4px}
 @media(min-width:951px){html.leit.dos.ruhe #motoren .mvgr>button[data-motor]{padding:0 10px}}
-@media(min-width:951px) and (max-width:1300px){html.leit #rahmen>#motoren [data-motor] .liw span{display:none}}
+@media(min-width:951px) and (max-width:1300px){html.leit.ruhe #rahmen>#motoren [data-motor] .liw span{display:none}}
 @media(max-width:950px){html.leit #rahmen>#motoren button[data-motor]{padding:0 11px;align-items:flex-start}}
