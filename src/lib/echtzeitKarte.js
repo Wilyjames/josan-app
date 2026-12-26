@@ -383,6 +383,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:gutschrift_personentage",
   "lohn:ist_durchfuehrung_schreiben_1118",
   "lohn:ist_freigabe",
+  "lohn:konstat_monat_1226",
   "lohn:krank_kette_feiertag_1117",
   "lohn:ln_versionen_marke_1117",
   "lohn:monat",
