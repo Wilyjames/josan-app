@@ -9,7 +9,7 @@ const STD = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, si
 const PSA = "(?:sicherheits|arbeits|warn|schutz|regen)?-?(?:schuhe?|stiefel|helm|weste|jacke|hose|handschuhe?|brille|gurt|gehörschutz|kleidung)", TEL = "(?:\\+|00)?\\d(?:[\\s/-]?\\d){6,14}";
 const FUNK = "(?:sipo|sakra|sa|büp|bediener|be|helfer|sicherungsposten|bahnübergangsposten)", satzAus = (t) => umgestellt(String(t).replace(/^dass\s+/iu, ""));
 /** « warum das gitter gefehlt hat » → « Warum hat das gitter gefehlt » */
-export const frageAus = (w, t) => { const l = String(t).trim().split(/\s+/u); return !/^ob$/iu.test(w) && l.length > 1 && l.length < 14 && !/,/u.test(t) && /^(?:ist|sind|war|waren|hat|haben|hatte|wird|wurde|fehlt|kam|kommt|muss|soll|kann)$/iu.test(l.at(-1)) ? [l.at(-1), ...l.slice(0, -1)].join(" ") : t; };
+export const frageAus = (w, t) => { const l = String(t).trim().split(/\s+/u); return !/^ob$/iu.test(w) && l.length > 1 && l.length < 14 && !/,/u.test(t) && /^(?:ist|sind|war|waren|hat|haben|hatte|wird|wurde|fehlt|fehlen|kam|kommt|kommen|steht|stehen|liegt|liegen|muss|müssen|soll|sollen|kann|können|gibt|braucht|brauchen)$/iu.test(l.at(-1)) ? [l.at(-1), ...l.slice(0, -1)].join(" ") : t; };
 const zeit = (m) => { const h = STD[m[2].toLowerCase()] || Number(m[2]), halb = !!m[1]; return `${String(halb ? h - 1 : h).padStart(2, "0")}:${halb ? "30" : m[3] || "00"}`; };
 export function tlKarten(z) {
   const { s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross } = z; let m; const nimm = (x) => (m = R(x).exec(s)), IN = ort ? ` in ${ort}` : "", bis = D(heute);
