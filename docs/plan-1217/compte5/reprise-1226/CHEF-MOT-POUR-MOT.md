@@ -677,3 +677,9 @@ Synchronise toi avec ttes lesnfenetres..toutes doivent s aretter et pousser..ecr
 ## 208 · 26.12. 12:15
 Donne moi deja le lien du prompt que u vas toi mm update..je veux deja le lien du prompt
 
+## 209 · 26.12. 12:40
+Oui
+
+## 210 · 26.12. 12:40
+Et ton prompt est incomplet. Est-ce que tu as mis le canal de communication? L'autre qu'on n'arrive pas à l'exécuter, ton prompt est incomplet.
+

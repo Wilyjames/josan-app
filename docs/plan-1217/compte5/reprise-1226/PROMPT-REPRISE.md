@@ -176,6 +176,7 @@ Réponds d'abord en cinq lignes : ce que tu as lu, où ça s'est arrêté, ton p
 
 ## 8. Rendez-vous à recréer
 Les heures et les gestes : D/`passe/COORD.md`, partie 10, et D/`passe/K7.md`, partie 10 (textes complets). En court : tour toutes les 20 minutes ; **ce soir 23:30 à Berlin le vacuum de `app_state`** ; la nuit : 00:00 UTC Lohn, vers 02:20 UTC Zwilling, 03:53 UTC fichiers (relire à 06:10 UTC) ; 06:41 rapport de nuit ; 21:38 compte de Wily ; 28.12. 08:00 premier mail LN, 11:00 contrôle SRV2.
+**Deux tâches programmées existent encore dans l'ancien compte** (compte de Wily chaque jour à 21:38 ; lecture de la première nuit des fichiers, 27.12. à 07:10). Recrée-les d'abord ici, puis dis au Chef « les deux tâches sont recréées » : il a dit oui (26.12.) pour que l'ancien COORD supprime alors les siennes.
 
 ## 9. Les questions
 **Chez le Chef** (ne pas en faire une liste, une phrase quand l'une bloque) : garder ou effacer les anciennes sauvegardes (648 Mo ; posée par K7) ; taux par kilomètre d'un vrai Fahrgeld, avec le salaire ou à part (A4) ; un Nachtrag qui attend chez le client doit-il apparaître chez la Geschäftsführung (A6) ; durée de conservation par catégorie (FONCTIONS-2) ; offre payante Cloudflare. Le reste : D/`passe/COORD.md`, partie 9.
