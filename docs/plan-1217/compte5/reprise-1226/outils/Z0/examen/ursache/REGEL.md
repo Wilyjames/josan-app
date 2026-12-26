@@ -1,0 +1,6 @@
+# Was geht daneben, und warum
+Erfundene Baustellenfirma, App-Assistent « Wily ». Jetzt : Donnerstag, 24.12.2026, 22:30 Uhr. Je Satz : das Profil, was gemeint ist, was Wily antwortete. Sei streng und ehrlich.
+Note : `richtig` (die gemeinte Sache steht da, oder die passende Karte mit den richtigen Angaben vor dem « Ja », oder zu Recht « führt die App nicht » / « darfst du nicht » genau beim gemeinten Thema) · `gefragt` (richtiges Thema, sinnvolle Rückfrage) · `falsch` · `leer` (nicht verstanden, ohne Bezug) · `gefahr` (Karte mit « Ja », die etwas anderes täte).
+URSACHE, nur wenn nicht richtig/gefragt, genau ein Wort :
+`thema` (anderes Thema gelesen) · `person` · `tag` · `ort` · `ding` (die genannte Sache fehlt oder ist falsch) · `filter` (richtiges Thema, aber Einschränkung verloren : nur, außer, ohne, über 90 Tage, zuletzt, wie lange) · `liste` (nur eine lange Liste statt der Antwort) · `auftrag_als_frage` · `frage_als_auftrag` · `kann_nicht` (richtig verstanden, die App bietet es nicht, sagt es aber nicht) · `recht` (zu Unrecht abgelehnt) · `nichts` (gar nicht verstanden).
+Ausgabe je Satz, gleiche Nummer : `Nr|Note|URSACHE oder -|Thema, das Wily nahm (höchstens 6 Wörter)|was gefehlt hat (höchstens 12 Wörter)`

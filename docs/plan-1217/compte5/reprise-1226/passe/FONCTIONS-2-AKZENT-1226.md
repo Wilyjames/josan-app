@@ -85,3 +85,15 @@ Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`
 **Proposition à COORD** : allumer `josan:wily_leser_vorn_1226` au TEST.
 **Au bureau, la clé de Z0 ne change rien** à ces textes mal entendus (30 sur 57 avec et sans).
 **Pas vérifié** : un vrai Mitarbeiter ; l'écran lui-même avec cette clé.
+
+## F. Correction de D et E, et la solution retenue (26.12., 16:30)
+**Erreur dans D et E** : les textes bruts du serveur étaient donnés à l'app. En vrai, le juge des sons les corrige d'abord, demande « Meinst du … ? » ou dit qu'il n'a pas compris. Refait avec la vraie fonction (`fernRichten`), le téléphone supposé muet. Les nombres de D et E ne sont plus à utiliser ; la décision (pas de nouveaux boutons « Meintest du … ? ») reste.
+
+Clé de Z0, textes incertains du Mitarbeiter, réponse fausse : 22 → 10 sur 59 (premières phrases), 13 → 10 sur 41 (phrases neuves).
+
+**Solution : `josan:ohr_leser_1226`, éteinte.** 456 sons à fort accent.
+1. Lecteur sûr à 0,9 : réponse directe au lieu de « Meinst du … ? ». 25 questions en moins sur 114 ; 24 réponses justes, 1 fausse. Phrases neuves seules : 8 justes sur 9.
+2. Premier mot mal entendu : 8 réponses de plus justes chez le Mitarbeiter, aucune perdue. Phrases neuves seules : 1. La liste de mots a été écrite d'après les anciennes phrases : ce gain-là n'est presque pas prouvé.
+
+**Ce qui reste perdu** : sur 24 phrases neuves en 6 voix, 26 textes vides et 14 refusés sur 144. La voix à l'accent arabe est la plus mal comprise. L'app n'y peut rien : le texte du serveur ne contient plus la phrase.
+Outils : `zz-texte.test.js.txt`, `zz-app.test.js.txt` (à poser dans `src/__tests__/ohr-server-1225/`), `endlich.mjs`.

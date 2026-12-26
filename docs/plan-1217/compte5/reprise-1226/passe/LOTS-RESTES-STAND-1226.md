@@ -1,5 +1,5 @@
 # LOTS-RESTES · état dans le nouveau compte
-26.12.2026, 15:45. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
+26.12.2026, 16:50. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
 
 ## Poussé
 | sha | branche | quoi |
@@ -21,11 +21,16 @@ Tête à poser, donnée par COORD : **2f647c0561a** (c4/zug67-stand-1355) = 311a
 | 01 | 311a25f1aa6 | 1 045 | 10 104 | n91-euro ① (réparé par 36cbfc4f58e) ; c2-allumage-post-pose, maPlan (ancien, mêmes empreintes sur le 66) |
 | 02 | 311a25f1aa6 | 1 045 | 9 187 | css-seitenweit (ancien, fichiers CSS identiques au 66) ; leser-anker ⑪ (ancien) ; simulation-n (navigateur tué, mémoire pleine ; **rejoué seul sur 2f647c0561a : vert**) |
 | 03 | 311a25f1aa6 | 1 044 | 11 753 | ueberwachung-datum : **neuf**, l'essai seul (empreinte + le nom « dateien-nacht », prouvé) ; réparé b046d96fdc5, dans le 67b |
-| 04, 05 | 311a25f1aa6 | en cours ici | | |
+| 04 | 311a25f1aa6 | 1 044 | 12 279 | c3-recette60 (ancien, une ligne citée) ; un-trou-de-motif ④ (ancien) |
+| 05 | 311a25f1aa6 | 1 044 | 10 201 | eventlog-direkt-garde (**neuf**, liste) ; cycles-scenes-1219, 2 (ancien) ; fusion-2183 et ressourcen/fuhrpark (verts rejoués seuls sur 2f647c0561a) |
 | 06 | 2f647c0561a (S1) | 1 044 | 9 569 | serveur-ausschluss ①② (ancien) ; praefixliste (ancien, clé josan:platz:) ; einstellungen-1225 (vert rejoué seul) |
-| 07, 08 | 2f647c0561a | chez S1 | | |
+| 07 | 2f647c0561a (S1) | 1 044 | 9 957 | q9 et t44-i1 (**neufs**, LehrenDerWoche) ; stufe-v1 (ancien) |
+| 08 | 2f647c0561a (S1) | 1 044 | 10 955 | modul-band-1213 (ancien) |
 | 09 | 2f647c0561a (A1) | 1 044 | 9 756 | m3-fix-tranche1 (3, ancien) ; css-has-eben (ancien) |
-| 10, 11 | 2f647c0561a | chez A1 | | |
+| 10 | 2f647c0561a (A1) | 1 044 | 10 673 | d2-banc : une ligne (**neuf**, catalogue), les écritures (ancien) ; app-teile, innen-real-1220 (anciens) |
+| 11 | 2f647c0561a (A1) | 1 044 | 10 397 | w2-datenschicht (**neuf**, echtzeitKarte) ; b6bis-wa, ukn-bedarf (anciens) |
+
+**Verdict 16:10 : rien ne bloque. 124 878 verts, 12 531 fichiers sur 12 531.** Les rouges neufs sont réparés dans le 67b.
 
 ## Reste
 1. Rassembler les parties, rejouer chaque rouge seul sur 2f647c0561a, puis « vert » à COORD.
@@ -66,5 +71,15 @@ css-seitenweit, css-has-eben (877 éléments comparés à 390 et 1280 : même re
 **Ne pas régénérer la liste serveur-ausschluss sans ce lot** : une méthode `exec()` de wortAnfang1225.js était prise pour un lancement de programme, 8 891 bancs auraient été exclus.
 Reste : maPlan (c2-allumage-post-pose).
 
-## 67b (c4/zug67b-restes-1226, en cours)
-2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4), réunis sans conflit. Attendus : FONCTIONS-2 (accident), S2 (Umsatz), JUMEAU-2 (Ketten). Clé zwilling:ziel_nachweise_1226 : COORD l'allume.
+## 67b
+Tête dans la file : 71857c31c3775c079acc074bec6b75532d4a8230 (= mon 7eb6f5f2b9ba8520f11d9570e510c802034be8c7 + un essai de S5). Aucune migration.
+Construction bonne. Essais touchés et voisins : liste 1, 3 645 verts, un rouge ancien (app-teile) ; liste 3 (A1), 7 500 verts ; liste 2 en cours ici.
+
+## Rouges anciens : tous réparés, pour le 69
+c4/restes-rouges-1226 @ 2fb70a3f31b9b7df4061d9ee181b8fb1de190328 (contient 71857c31c37), 258 fichiers, 2 507 verts, registres refaits. En plus de la liste ci-dessus : cycles-scenes-1219, b6bis-wa-leser-garde, stufe-v1, c3-recette60, maPlan (une espace insécable), innen-real-1220 (catalogue des Abläufe : à refaire s'il bouge, après comparaison des pages).
+Limite vue, pas réparée : « Plan verschickt » de Wily ne lit pas la clé « <tag>#<maId> » ; avec deux personnes du même nom, l'envoi pourrait ne pas être vu.
+
+## Lots oubliés, second passage après le 67 (26.12., 16:45, contre 71857c31c37)
+441 branches pas entrées, dont 54 dont le sha n'est nommé nulle part sur le bus ni dans la mesure de 15:20. **Aucune n'est ancienne : les 54 datent d'aujourd'hui.** Aucun lot fini oublié parmi les branches d'avant.
+À surveiller, car dans aucun train en préparation : c4/z2-tempo3-1226 @ e26aceee583 (Z2, dit « pas encore » fini) ; c4/fonctions-2-meintest-1226 @ 73d67499540 (clé éteinte, encore en mesure).
+Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO, SMART-4) sont à redemander à la fermeture du 69.
