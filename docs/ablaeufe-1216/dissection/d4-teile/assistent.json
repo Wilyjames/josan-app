@@ -3015,7 +3015,7 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:1013"
    ],
-   "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:27) ; rien n'est écrit au plan."
+   "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:28) ; rien n'est écrit au plan."
   },
   {
    "id": "assistent.stilEinsetzen",

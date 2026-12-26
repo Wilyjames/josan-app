@@ -64,7 +64,7 @@ describe("Lohn und Kosten", () => {
   });
   it("wi-f9 : Fahrtkosten sind nur der Kraftstoff, und das steht da ; alle Kosten eines Monats", () => {
     const e = frag("statistiker", "Wie hoch sind die Fahrtkosten im November?"); expect(id(e)).toBe("wi-f9"); expect(e.antwort.kopf).toMatch(/^November 2026: 900,00.€ für Kraftstoff\.$/); expect(e.antwort.grenze).toContain("Fahrtkosten als eine Zahl führt die App nicht.");
-    const a = frag("statistiker", "Wie hoch sind die Kosten im November?"); expect(a.antwort.kopf).toMatch(/^November 2026: 1\.200,00.€ Kosten\.$/); expect(a.antwort.grenze).toBe("Löhne sind hier nicht dabei.");
+    const a = frag("statistiker", "Wie hoch sind die Kosten im November?"); expect(a.antwort.kopf).toMatch(/^November 2026: 5\.500,00.€ Kosten\.$/);   // Z0 26.12 : dieselbe Zahl wie « was hat uns der November gekostet », mit den Arbeitskosten der Firma
   });
   it("Was hat Wily eingespart : die Bilanz, die sagt, was sie nicht misst", () => { const e = frag("chefin", "Was hat Wily eingespart?"); expect(id(e)).toBe("wi-f7"); expect(e.antwort.grenze).toContain("misst die Bilanz noch nicht"); });
 });

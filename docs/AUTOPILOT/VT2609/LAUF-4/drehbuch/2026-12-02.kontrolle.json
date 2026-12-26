@@ -10938,9 +10938,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#woerterbuchRepository.liste, src/modules/smart/woerterbuchRepository.js:75)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#woerterbuchRepository.liste, src/modules/smart/woerterbuchRepository.js:79)",
    "tor": "woerterbuchRepository.liste",
-   "torOrt": "src/modules/smart/woerterbuchRepository.js:75",
+   "torOrt": "src/modules/smart/woerterbuchRepository.js:79",
    "lesung": true,
    "eingabe": {
     "lesung": []

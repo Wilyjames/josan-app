@@ -7,7 +7,7 @@ export const chatFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete
 export function chatFensterMelden() { let hier = true; da += 1; return () => { if (!hier) return; hier = false; da -= 1; if (!da) chatFrageWeg(); }; }
 export const chatFensterDa = () => da > 0 && ausChatAn();
 /** @param q { text, von, am, mein, vorher, chat: Name des Chats, senden: async (text) => boolean | null (hier darf man nicht schreiben) } */
-export function chatFrageStellen(q) { if (!chatFensterDa() || !q || !String(q.text || "").trim()) return false; frage = { ...q, t: (nr += 1) }; ruf(); return true; }
+export function chatFrageStellen(q) { if (!chatFensterDa() || !q || !String(q.text || "").trim()) return false; frage = { ...q, um: Date.now(), t: (nr += 1) }; ruf(); return true; }
 export function chatFrageWeg() { if (!frage) return; frage = null; ruf(); }
 
 /** Welche Nachricht das kann : eine empfangene, mit Text ; kein Ton, keine Umfrage, kein Termin, nichts Zurückgezogenes. */
@@ -35,9 +35,10 @@ const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf 
  * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
  * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.
  */
-export function ergebnisText(q, letzte) {
+export function ergebnisText(q, letzte, planZurueck = 0) {
   if (!q || !letzte) return null; const kurz = String(q.text).replace(/\s+/gu, " ").trim(), zitat = kurz.length > 90 ? `${kurz.slice(0, 88).replace(/\s+\S*$/u, "")} …` : kurz;
-  if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
+  if (letzte.befehl) { if (letzte.stand !== "getan" || letzte.nurAuf || (planZurueck > (q.um || 0) && /^Im Plan/u.test(letzte.titel || ""))) return null;   // im Plan wieder zurückgenommen : nichts ist erledigt
+    return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
   const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
   const fremd = fremde(q), kopf = q.mitarbeiter ? ohneFahrer(letzte.text, q.mitarbeiter, q.personen) : letzte.text; if (fremd(kopf)) return { fremd: true };

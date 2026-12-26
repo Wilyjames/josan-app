@@ -1,6 +1,6 @@
 // ============================================================
 //  M9 (01.12) lexoffice-tankbeleg — LE NOYAU : un Tankbeleg angenommen → un Beleg (voucher) chez Lexware Office.
-//  JS pur, SANS import : le même fichier est chargé par l'edge (Deno, index.ts) et par le banc (vitest),
+//  JS pur (seul import : ../_shared/anlage.js, pur aussi) : le même fichier est chargé par l'edge (Deno, index.ts) et par le banc (vitest),
 //  comme supabase/functions/tagesbericht-anhang-loeschen/kern.js.
 //
 //  CE QUE FAIT UN AUFTRAG (verarbeiten) — une ligne de la file, déjà réclamée (claim) par le serveur :
@@ -21,6 +21,8 @@
 //      i18n/code courte, jamais la clé API, jamais un nom, jamais le payload.
 //  Doc : docs/schalter/lexoffice-tankbeleg-1201.md (endpoints et ancres de la doc officielle).
 // ============================================================
+
+export { anlageOderNull } from "../_shared/anlage.js";   // la pièce : base ou stockage, empreinte vérifiée ; muet = lève (reprise)
 
 /** Base de l'API (doc #lexware-api-documentation-introduction : passerelle api.lexware.io depuis le 26.05.2025). */
 export const LEXWARE_BASIS = "https://api.lexware.io";
