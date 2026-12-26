@@ -13529,7 +13529,7 @@ function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,dat
       </div>}
     </Sec>}
     {groups.map(([st,label])=>{const list=krankZuerst(antraege.filter(a=>a.status===st&&sees(a)),{einsaetze:gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks});
-      return(<SecZu key={st} falte={false} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
+      return(<SecZu key={st} falte={false} ganz={st==="eingereicht"||st==="in_pruefung"} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
           return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
             <span className="antrag-ic" style={{background:M.c}}>{secIkone(M.ic)}</span>

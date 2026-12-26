@@ -24,10 +24,10 @@ export default function SecFalte({ falte = true, offen = true, kopf, zahl = null
     </section>);
 }
 
-/** La `Sec` d'App.jsx (mêmes noms), avec `falte` : vrai, ou le nombre à dire sur la section fermée. */
-export function SecZu({ n, t, sub, actions = null, anker, falte = true, children }) {
+/** La `Sec` d'App.jsx (mêmes noms), avec `falte` : vrai, ou le nombre à dire sur la section fermée ; `ganz` : la liste est entière, elle ne défile pas dans sa carte. */
+export function SecZu({ n, t, sub, actions = null, anker, falte = true, ganz = false, children }) {
   return (
-    <SecFalte falte={!!falte} zahl={typeof falte === "string" ? falte : null} data-anker={anker || undefined}
+    <SecFalte data-ganz={ganz ? "" : undefined} falte={!!falte} zahl={typeof falte === "string" ? falte : null} data-anker={anker || undefined}
       kopf={<><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{ttSatz(t)}</span></>} akt={actions ? <span className="sec-act">{actions}</span> : null}>
       {sub && <div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div>
     </SecFalte>);

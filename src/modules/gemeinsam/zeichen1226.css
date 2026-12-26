@@ -22,3 +22,6 @@
 .shell .content .co-finanzen:not(#_) .sec-b>.kpis{margin-bottom:.75rem}
 @media (min-width:641px){.shell .content .co-finanzen:not(#_) .sec-b>.kpis>.kpi{display:flex;flex-direction:column}.shell .content .co-finanzen:not(#_) .sec-b>.kpis>.kpi>.kpi-row{margin-top:auto}}
 @media (min-width:641px){.shell .content .rf-personal-dok:not(#_) [data-anker^="vorschau.verwaltung.schichten."]{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 1.5rem}}
+/* Anträge, die auf eine Entscheidung warten, stehen alle da : keine kleine Liste, die in ihrer Karte rollt und die zweite Person verdeckt */
+.shell .content .sec[data-ganz]:not(#_)>.sec-b{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.shell .content .co-finanzen:not(#_) .bst-r{border-top-color:var(--linie-weich)}
