@@ -43,7 +43,10 @@ function fahrerStatt(s, w) {
   return verneint(w, alt) || (ABGELOEST.test(w.s) && !/tausch|daneben|sitzt/iu.test(w.s)) ? an(s, `statt ${alt}`) : s;
 }
 /** « Kombi 3 statt Bus 6 », « Bus 6 ist kaputt, nehmt den Kombi 3 » : das alte Auto sagt, welche Fahrt gemeint ist, wenn weder Person noch Baustelle genannt sind. */
+const KAPUTT = "(?:ist|is|steht|sind)\\s+(?:(?:noch|gerade|grad|heute|morgen)\\s+)*(?:in\\s+(?:der\\s+)?werkstatt|kaputt|kapott|defekt|platt|gesperrt)";
 function wagenStatt(s, w) {
+  // A4 26.12 : « nehmt den kasten, bus 6 ist in der werkstatt » : der kaputte Wagen ist nie der neue
+  { const neu = (/ bekommt (?:den|das|die) ((?:Bus|Kombi|Kastenwagen|Kleinwagen) \d+)/u.exec(s) || [])[1]; if (neu && new RegExp(`${fest(neu)}\\s+${KAPUTT}`, "iu").test(w.s)) { const anderer = [w.wagen, w.wagen2].find((x) => x && x !== neu); return anderer ? an(s.replace(neu, anderer), `statt ${neu}`) : `Wechsel das Auto der ${s.replace(/^Die\s+/u, "").replace(/ bekommt .*$/u, "")}`; } }
   if (/\sstatt\s/u.test(s) || !w.wagen2 || (w.personen || []).some((n) => da(s, n)) || (w.ort && da(s, w.ort))) return s; const alt = [w.wagen, w.wagen2].filter((x) => !da(s, x)); return alt.length === 1 ? an(s, `statt ${alt[0]}`) : s;
 }
 /** « start auf 6 30 » ist halb sieben, nicht sechs. */
