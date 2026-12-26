@@ -12,6 +12,26 @@
 Mon tableau complet, point par point (155 points) : `docs/plan-1217/planspiel-direkt-1223/prets/AUDIT-JUMEAU-3.md`. Mes images : `prets/bilder-JUMEAU-3/`.
 
 ## 0. État du 26.12.2026, 15:55 (fenêtre JUMEAU-3 du nouveau compte) : à lire d'abord
+**DERNIER ÉTAT, 17:32** : page `1bd2d090415510f48e16b36e5dbdb3ad4d00c600` (`c4/jumeau3-naechster5-seite-1226`) et app `baba9442530b8c0e6b5b156fc09c0c2e9eadb2e9` (`c4/jumeau3-naechster5-app-1226`), ensemble, un commit chacun sur 234d4ab0ac7 et 5a13cfe067e de LOTS-VILLE. Page à rebâtir dans l'app.
+- Sans Sperre, un Nachweis est « Erinnerung, Person bleibt einsetzbar » ; avec Sperre « nicht einsetzbar als … ». Lu dans `verwaltung.js#sperreVon` et `hilfe.js#gesperrt`, champ `sp` du cas. Vaut aussi clé éteinte : une « Pflicht » sans Sperre ne compte plus « in Gefahr ». Relecture demandée à SMART-4 (Nachweis médical non lisible : pas joué).
+- Carte au téléphone : 8 points d'air, aucun nom ne touche l'autre. Images `l87` à `l90`.
+- test-95-leitstand 40/40 (1440), 41/41 (390, 360) ; test-81 20/20 aux trois largeurs. Vitest : 7070 sur 7071 ; le rouge (`innen-real-1220`, empreintes) l'est aussi sans mon commit.
+- Reste : série clé éteinte sur cette page (en cours), puis partie 5, points 6 à 15 (13 fait).
+
+**État de 17:12**  : page `31226be6bf3f361989768a2b96413c12b505c7c4` (`c4/jumeau3-naechster4-seite-1226`), deux commits de style sur la page 5e347dae6bc de LOTS-VILLE (Zeitleiste basse réunie). App : rien de plus que 862b282bf67, page à rebâtir.
+- Téléphone : quand l'app propose une solution, son bouton est juste sous le titre. À 360 il est entier au-dessus du bord (Geschäftsführung, Fuhrpark, Einsatzleitung, app montée). Images : `prets/bilder-JUMEAU-3/l84` à `l86`.
+- Règle avec :has() sans nom corrigée (test-92 était rouge).
+- Clé allumée, sur 31226be6bf3 : test-95-leitstand 39/39 à 1440, 390, 360 ; test-92 3/3 et test-93-has 180/180 à 1440 et 390 ; karte 20/20, instrumente 74/74, leit-fein 4/4 à 390.
+- Clé éteinte, sur 5052a3fb3fe : restent rouges dans mon banc test-23 (1440) et test-33, déjà rouges sur l'ancienne page, verts chez LOTS-VILLE. Vitest planspielFassung + diagnose sur 1b99a799d9c : verts, 6 essais seulement avec un délai de 90 s, à part.
+- Reste : partie 5, points 6 à 15 (13 fait).
+
+**État de 16:45**  : LOTS-VILLE tient la seule réunion. Mes corrections, un commit par arbre, sur ses 18ae13289b3 (page) et 6d1fdaa1ca9 (app) :
+- Page `5052a3fb3fec9ab8d9e072b0dc47ea534944d657` (`c4/jumeau3-naechster3-seite-1226`), app `2e4d8dc8e4f99ba372bc045d27f646ab2f6168d3` (`c4/jumeau3-naechster2-app-1226`).
+- Compte de congés vérifié : 0 jour, 3 après le Ja, 0 après « Rückgängig ». Quinze profils regardés à 1440, 390, 360 ; le Mitarbeiter n'a pas cet onglet.
+- Chez d'autres : noms des bâtiments (JUMEAU-1), Zeitleiste plus basse (JUMEAU-2). Après cela : regarder 360 de nouveau, le bouton de la première carte y est sous le bord.
+
+Plus bas : l'état d'avant.
+
 **Leitstand réuni (A, B, C, E, G)**, clé `zwilling:leitstand_1226`, éteinte.
 - App : `c4/jumeau3-leitstand-reunion-1226`, 365b26c0d27a659817ff5d89d1eae585094cfbd8 (contient cfb3016b38f de SMART-3 et 7ef3373b442 de SMART-2).
 - Page : `c4/jumeau3-leitstand-reunion-seite-1226`, cdd851ede900a529a70cb26797624c2d9517ea68 (contient 10965657f90 de LOTS-VILLE et 840ed51370e de SMART-3). Remplace ff8a64367aa.

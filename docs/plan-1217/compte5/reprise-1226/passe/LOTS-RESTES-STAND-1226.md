@@ -1,5 +1,5 @@
 # LOTS-RESTES · état dans le nouveau compte
-26.12.2026, 16:15. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
+26.12.2026, 16:50. Complète `LOTS-RESTES.md` (ancien compte) et `LOTS-RESTES-MIGRATIONS.md`.
 
 ## Poussé
 | sha | branche | quoi |
@@ -71,9 +71,15 @@ css-seitenweit, css-has-eben (877 éléments comparés à 390 et 1280 : même re
 **Ne pas régénérer la liste serveur-ausschluss sans ce lot** : une méthode `exec()` de wortAnfang1225.js était prise pour un lancement de programme, 8 891 bancs auraient été exclus.
 Reste : maPlan (c2-allumage-post-pose).
 
-## 67b (c4/zug67b-restes-1226, liste fermée par COORD, registres en cours)
-2f647c0561a + b046d96fdc5 + 95f724c79cd (SMART-1) + 040599862e0 (S5) + 69525690bfe (SMART-4) + d6f0253cb52 (S2) avec 997c27d6019 (S5) + a3189c1252c (A4) + 14ac54f5696 (JUMEAU-2) + f9a56e340c7 (MA-TELEFON) + e011abb450c (FONCTIONS-2).
-Réparé ici : LehrenDerWoche (refus en phrase allemande), D2, eventlog-direkt-garde.
-Clés que COORD allume : zwilling:ziel_nachweise_1226, smart:kette_klar_1226. Aucune migration.
-Essais touchés et voisins : 710 fichiers, trois listes `outils/LOTS-RESTES/serie67b/t67b.1` à `.3`.
-Reste pour le 68 : maPlan, innen-real-1220, cycles-scenes-1219.
+## 67b
+Tête dans la file : 71857c31c3775c079acc074bec6b75532d4a8230 (= mon 7eb6f5f2b9ba8520f11d9570e510c802034be8c7 + un essai de S5). Aucune migration.
+Construction bonne. Essais touchés et voisins : liste 1, 3 645 verts, un rouge ancien (app-teile) ; liste 3 (A1), 7 500 verts ; liste 2, 4 366 verts, un rouge ancien (b6bis-wa). **Mot final 16:52 : bon pour la production.**
+
+## Rouges anciens : tous réparés, pour le 69
+c4/restes-rouges-1226 @ 2fb70a3f31b9b7df4061d9ee181b8fb1de190328 (contient 71857c31c37), 258 fichiers, 2 507 verts, registres refaits. En plus de la liste ci-dessus : cycles-scenes-1219, b6bis-wa-leser-garde, stufe-v1, c3-recette60, maPlan (une espace insécable), innen-real-1220 (catalogue des Abläufe : à refaire s'il bouge, après comparaison des pages).
+Limite vue, pas réparée : « Plan verschickt » de Wily ne lit pas la clé « <tag>#<maId> » ; avec deux personnes du même nom, l'envoi pourrait ne pas être vu.
+
+## Lots oubliés, second passage après le 67 (26.12., 16:45, contre 71857c31c37)
+441 branches pas entrées, dont 54 dont le sha n'est nommé nulle part sur le bus ni dans la mesure de 15:20. **Aucune n'est ancienne : les 54 datent d'aujourd'hui.** Aucun lot fini oublié parmi les branches d'avant.
+À surveiller, car dans aucun train en préparation : c4/z2-tempo3-1226 @ e26aceee583 (Z2, dit « pas encore » fini) ; c4/fonctions-2-meintest-1226 @ 73d67499540 (clé éteinte, encore en mesure).
+Les lots encore chez leur fenêtre (A1, A4, A6, MA-3, SMART-3, K7, Z4, CSS-BUERO, SMART-4) sont à redemander à la fermeture du 69.

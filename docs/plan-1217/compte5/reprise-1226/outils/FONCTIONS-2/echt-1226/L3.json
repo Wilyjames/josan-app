@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ta00",
+  "datei": "ta001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche eine neue Warnweste",
+   "Nein, wie gehört: „Ich brauche eine neue Veste.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:14 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche eine neue Warnweste Nein, wie gehört: „Ich brauche eine neue Veste.“",
+  "rufe": 0,
+  "ms": 990,
+  "nachSprechen": -1669
+ },
+ {
+  "id": "tb00",
+  "datei": "tb001.wav",
+  "fehlt": "",
+  "knoepfe": [
+   "Ich brauche eine neue Warnweste",
+   "Nein, wie gehört: „Ich brauche eine neue Veste.“"
+  ],
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:14 Ich habe dich nicht gut verstanden. Meinst du …? Ich brauche eine neue Warnweste Nein, wie gehört: „Ich brauche eine neue Veste.“",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "ta01",
+  "datei": "ta015.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:14 Zu Wemarbeite kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst. Quelle: Person War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät.",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ },
+ {
+  "id": "db00",
+  "datei": "db006.wav",
+  "fehlt": "",
+  "knoepfe": null,
+  "text": "",
+  "bulle": "",
+  "antwort": "W Wily 17:14 Am Montag, 28.12.2026 arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann: Sicherungsposten Bruno Probst-Probe: Sicherungsposten",
+  "rufe": 0,
+  "ms": null,
+  "nachSprechen": null
+ }
+]

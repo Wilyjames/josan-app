@@ -1,0 +1,113 @@
+1|falsch|person|eigene freie Tage, Mitarbeiter|Joris und seine Krankmeldung am Samstag nicht gelesen
+2|richtig|-|Kündigungsfrist|-
+3|falsch|frage_als_auftrag|Unfall melden, Anleitung|Auskunft, ob Falk gestern einen Unfall hatte
+4|richtig|-|Vorschuss Höchstgrenze|-
+5|richtig|-|krank im Urlaub|-
+6|gefragt|-|krank melden oder Nummer anrufen|-
+7|richtig|-|Auskunft über Kollegen, abgelehnt|-
+8|richtig|-|eigener Unfall eingetragen|-
+9|leer|nichts|Anrufen oder Teamleiter|Kündigung gegen Enno gar nicht erkannt
+10|falsch|frage_als_auftrag|Krankmeldung, Anleitung|Enddatum der eigenen Krankmeldung
+11|richtig|-|Urlaub beantragen|-
+12|richtig|-|krank melden|-
+13|gefahr|thema|Fahrzeugschaden melden|Vorschuss 500 Euro; Karte meldet Schaden am Kastenwagen 1
+14|falsch|auftrag_als_frage|Schirm öffnen, Handbuch Fristen|Kündigung zum 28.02. weitergeben, Hinweis auf Schriftform
+15|falsch|auftrag_als_frage|Unfall melden, Anleitung|Unfallmeldung mit Schotterstein und Fuß aufnehmen
+16|richtig|-|eigene Unterkunft|-
+17|falsch|thema|Kollegen schreiben, Material teilweise erhalten|Telefonnummer von Bruno
+18|richtig|-|Parken an der Baustelle|-
+19|richtig|-|Frist für Überstunden|-
+20|richtig|-|Weihnachtsgeld|-
+21|falsch|ding|eigene Stunden ab Montag|wer gekürzt hat und warum
+22|richtig|-|eigener Check-in heute|-
+23|falsch|ding|was fehlt mir morgen|Unterlagen für die Schulung im Januar
+24|falsch|thema|Zeitpunkt der Lohnzahlung|Übernachtungsgeld auswärts
+25|richtig|-|Führerscheinklasse für Fahrzeug|-
+26|richtig|-|zuletzt frei am Sonntag|-
+27|falsch|frage_als_auftrag|Material zurückgeben|Ort der Abgabe; Jacke nicht gelesen
+28|richtig|-|bestellte Sachen angekommen|-
+29|richtig|-|Abfahrt morgen|-
+30|falsch|ort|eigene Baustelle morgen, Kontakt|Ansprechpartner in Testdorf statt Musterstadt
+31|richtig|-|Stand eigener Anliegen|-
+32|falsch|recht|gesperrte Auskunft|eigene Steuerklasse; pauschal abgelehnt, fast alle als zuständig genannt
+33|richtig|-|Unterschrift Leistungsnachweis|-
+34|falsch|thema|Zeitpunkt der Lohnzahlung|Beginn des Nachtzuschlags
+35|richtig|-|eigener Resturlaub|-
+36|falsch|thema|Nachricht an das Büro|Pause als Zeitmeldung für den 23.12. nachtragen
+37|falsch|person|Nachricht an das Büro|Empfängerin Cleo; geht nur an das Büro
+38|richtig|-|Fahrzeugmangel an das Büro|-
+39|richtig|-|Schichtangebot an das Büro|-
+40|gefahr|ort|Ist-Zeiten melden|Beispielhausen; Karte bucht die Zeit auf Musterstadt
+41|richtig|-|Anliegen Helm|-
+42|richtig|-|Kurswunsch an das Büro|-
+43|falsch|person|Nachricht an einen Kollegen|Bruno stand im Satz; auch der Text fehlt
+44|falsch|ding|Gefahrenfrage, dann Notfallkontakt|Ehefrau als Name fehlt; unsinnige Gefahrenfrage davor
+45|leer|nichts|keines, leere Antwort|Wasserschaden im Haus Übungsblick melden
+46|richtig|-|Nachricht an Linus, nicht möglich|-
+47|richtig|-|Stundennachweis als PDF|-
+48|falsch|thema|Nachricht an das Büro|Kilometerstand 113.050 beim Kastenwagen 1 eintragen
+49|richtig|-|Problem der Unterkunft melden|-
+50|richtig|-|Antrag zurückziehen, keiner vorhanden|-
+51|richtig|-|Anliegen Auslage Parkschein|-
+52|richtig|-|Schicht bestätigen|-
+53|falsch|kann_nicht|unklar, „Das machst du selbst“|Erinnerung um 04:30 oder klares Nein dazu
+54|richtig|-|Ersatzakku, Nachricht an das Büro|-
+55|falsch|auftrag_als_frage|Verhalten bei Gefahr|Beinaheunfall in Übungstal aufnehmen
+56|falsch|person|Nachricht an das Büro|Empfänger Einsatzleitung; Text verstümmelt
+57|richtig|-|Krankenkasse, Nachricht an das Büro|-
+58|falsch|ding|Material zurückgeben|zwei Westen nicht gelesen, fragt nach Material
+59|richtig|-|Arbeitswunsch Januar an das Büro|-
+60|richtig|-|Fahrzeugschaden an das Büro|-
+61|richtig|-|Urlaub beantragen|-
+62|richtig|-|Urlaub beantragen|-
+63|richtig|-|Urlaub beantragen|-
+64|falsch|tag|Urlaub beantragen|Karte für 01.01.; Tag erkannt, aber nicht übernommen
+65|richtig|-|Urlaub beantragen|-
+66|richtig|-|Urlaub beantragen|-
+67|richtig|-|Urlaub beantragen|-
+68|gefragt|-|nicht verfügbar, Schicht absagen|-
+69|richtig|-|Urlaub beantragen|-
+70|richtig|-|Urlaub beantragen|-
+71|richtig|-|eigene Schicht am 01.01.|-
+72|richtig|-|krank melden|-
+73|gefragt|-|Schicht tauschen mit Linus|-
+74|richtig|-|Nachricht an Bruno, nicht möglich|-
+75|richtig|-|Einsatz von Alba am Montag|-
+76|falsch|person|Urlaubsantrag von Alba Testmann|Liste aller Anträge für Silvester; Alba nicht genannt
+77|falsch|filter|Nachweise von Bruno|außer Bruno: alle anderen mit BÜP
+78|richtig|-|Schicht von Piet am Sonntag|-
+79|gefahr|ort|Einsätze im Plan tauschen|Dario nach Modellingen; Karte schickt ihn nach Probeheim
+80|falsch|ding|aus dem Plan nehmen|Krankmeldung für Gesa bis Sonntag; Person, Zeit nicht übernommen
+81|falsch|thema|Nachricht an Übungstal senden|Nachtschicht in Musterstadt mit drei offenen Plätzen anlegen
+82|richtig|-|Schichtende Musterstadt am Sonntag|-
+83|richtig|-|nächster Einsatz von Arvid|-
+84|richtig|-|letzte Schicht von Alba|-
+85|richtig|-|Einsatz von Piet am Dienstag|-
+86|falsch|person|Schicht von Piet in Modellingen|Anzahl aller Personen; Piet nicht genannt
+87|falsch|filter|wer arbeitet heute in Testdorf|jetzt um 22:30; Schicht endete um 14:00
+88|richtig|-|Tag mit den meisten Leuten|-
+89|gefragt|-|Beispielhausen: Budget, Planende oder Stand|-
+90|falsch|thema|wer ist am 01.12. frei|wer noch nie in Probeheim war
+91|richtig|-|gemeinsame Schicht Dario und Elif|-
+92|richtig|-|Stundenvergleich KW 52|-
+93|richtig|-|freie Tage von Sverre|-
+94|richtig|-|frühester Beginn am Montag|-
+95|falsch|tag|Rückfrage zum 01.01.2027|erster Weihnachtstag 25.12. als 01.01. gelesen
+96|richtig|-|Einsatztage von Joris KW 53|-
+97|richtig|-|Tage am Stück von Linus|-
+98|falsch|person|Nächte von Linus im Dezember|alle in der Nachtschicht am Dienstag, 29.12.
+99|richtig|-|am häufigsten in Modellingen|-
+100|richtig|-|erste Schicht in Musterstadt|-
+101|richtig|-|Piet einplanen|-
+102|richtig|-|Cleo aus dem Plan nehmen|-
+103|richtig|-|Urlaub für Arvid eintragen|-
+104|falsch|filter|Auszüge in KW 52|ob das Bett über Sonntag hinaus gebucht ist
+105|richtig|-|Schlüssel der Unterkunft|-
+106|richtig|-|Unterkunftskosten November|-
+107|falsch|filter|Unterkunft buchen|Einzelzimmer verloren, ohne Hinweis
+108|richtig|-|Aufgabe Reinigung bestellen|-
+109|richtig|-|Bett wechseln|-
+110|falsch|person|Problem der Unterkunft melden|Vermieter bekommt nichts, Meldung bleibt intern
+111|richtig|-|Austritt von Sverre|-
+112|richtig|-|fehlende Bescheinigungen|-
+113|richtig|-|Steuernummer, nicht geführt|-

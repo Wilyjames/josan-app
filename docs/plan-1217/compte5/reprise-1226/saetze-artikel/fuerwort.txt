@@ -1,0 +1,30 @@
+bus|wer fährt den morgen
+bus|wo steht der
+bus|hat der noch tüv
+bus|wann wurde der zuletzt getankt
+bus|was kostet der im monat
+bus|seit wann ist der da
+bus|wie lange bleibt der dort
+bus|ist der morgen wieder da
+bus|wem gehört der
+bus|kann ich den am montag haben
+bus|wer hatte den davor
+bus|wie viel verbraucht der
+bus|ist der voll
+bus|wann kommt der zurück
+bus|braucht der ein öl
+alba|wo ist die morgen
+alba|arbeitet die am wochenende
+alba|hat die einen führerschein
+alba|wie lange ist die schon da
+alba|mit wem fährt die
+alba|wann hat die frei
+alba|ist die am freitag eingeplant
+alba|was verdient die
+alba|kann die nachtschicht
+alba|kommt die heute
+alba|hat die schon bestätigt
+alba|wo schläft die
+alba|wann kommt die wieder
+alba|wie viel urlaub hat die noch
+alba|ist die krankgemeldet

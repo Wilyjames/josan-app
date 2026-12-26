@@ -1,0 +1,49 @@
+ARTIKEL wer hat die meisten überstunden → alba: Wer hat am 28.12.2026 die meisten überstunden?
+ARTIKEL wer hat die rechnung geschrieben → alba: Wer hat am 28.12.2026 die rechnung geschrieben?
+ARTIKEL wer hat die nachtschicht am freitag → alba: Wer hat Alba Testmann nachtschicht am freitag? | ort: Wer hat Linus Tannreich nachtschicht am freitag? | proj: Wer hat Projekt Übung Eins nachtschicht am freitag?
+ARTIKEL wer hat die warnwesten bestellt → alba: Wer hat am 28.12.2026 die warnwesten bestellt?
+ARTIKEL wer hat die wenigsten stunden → alba: Wer hat am 28.12.2026 die wenigsten stunden?
+ARTIKEL wer hat die absperrung aufgebaut → alba: Wer hat am 28.12.2026 die absperrung aufgebaut?
+ARTIKEL wer prüft die nachweise → alba: Wer prüft die nachweise am 28.12.2026?
+ARTIKEL wer übernimmt die frühschicht → alba: Wer übernimmt die frühschicht am 28.12.2026?
+ARTIKEL wer schreibt die rechnungen → alba: Wer schreibt die rechnungen am 28.12.2026?
+ARTIKEL wer hat die prüfung bestanden → alba: Wer hat am 28.12.2026 die prüfung bestanden?
+ARTIKEL wer kontrolliert die fahrtenbücher → alba: Wer kontrolliert die fahrtenbücher am 28.12.2026?
+ARTIKEL wer bezahlt die unterkunft → alba: Wer bezahlt die unterkunft am 28.12.2026?
+ARTIKEL wer hat die gruppe angelegt → alba: Wer hat am 28.12.2026 die gruppe angelegt?
+ARTIKEL wann ist die nächste prüfung → alba: Wann ist die nächste prüfung am 28.12.2026?
+ARTIKEL wann kommt die lieferung → alba: Wann kommt die lieferung am 28.12.2026?
+ARTIKEL wann endet die probezeit von linus → alba: Wann endet die probezeit von linus am 28.12.2026?
+ARTIKEL wann läuft die versicherung ab → alba: Wann läuft die versicherung ab am 28.12.2026?
+ARTIKEL wann war die letzte unterweisung → alba: Wann war die letzte unterweisung am 28.12.2026?
+ARTIKEL wann beginnt die sperrpause → alba: Wann beginnt die sperrpause am 28.12.2026?
+ARTIKEL wann ist die rechnung fällig → alba: Wann ist die rechnung fällig am 28.12.2026?
+ARTIKEL wo ist die nächste tankstelle → alba: Wo ist die nächste tankstelle am 28.12.2026?
+ARTIKEL wo findet die schulung statt → alba: Wo findet die schulung statt am 28.12.2026?
+ARTIKEL wo liegt die unterkunft → alba: Wo liegt die unterkunft am 28.12.2026?
+ARTIKEL wie hoch ist die miete → alba: Wie hoch ist die miete am 28.12.2026?
+ARTIKEL wie viele leute braucht die baustelle → alba: Wie viele leute braucht die baustelle am 28.12.2026?
+ARTIKEL ist die rechnung raus → alba: Ist die rechnung raus am 28.12.2026?
+ARTIKEL ist die strecke gesperrt → alba: Ist die strecke gesperrt am 28.12.2026?
+ARTIKEL ist die unterkunft gebucht → alba: Ist die unterkunft gebucht am 28.12.2026?
+ARTIKEL ist die krankmeldung da → alba: Ist die krankmeldung in Musterstadt Gbf am 28.12.2026? | ort: Ist die krankmeldung in Testdorf BÜ am 28.12.2026? | proj: Ist die krankmeldung am 24.02.2027?
+ARTIKEL sind die nachweise vollständig → alba: Sind die nachweise vollständig am 28.12.2026?
+ARTIKEL sind die stunden freigegeben → alba: Sind die stunden freigegeben am 28.12.2026?
+ARTIKEL sind die fahrzeuge alle geprüft → alba: Sind die fahrzeuge alle geprüft am 28.12.2026?
+ARTIKEL sind die neuen kollegen eingeplant → alba: Sind die neuen kollegen eingeplant am 28.12.2026?
+ARTIKEL sind die löhne schon bezahlt → alba: Sind die löhne schon bezahlt am 28.12.2026?
+ARTIKEL haben die kollegen alle bestätigt → alba: Haben die kollegen alle bestätigt am 28.12.2026?
+ARTIKEL haben die leute ihre scheine → alba: Haben die leute ihre scheine am 28.12.2026?
+ARTIKEL hat die bahn geantwortet → alba: Hat die bahn geantwortet am 28.12.2026?
+ARTIKEL hat die werkstatt angerufen → alba: Hat die werkstatt angerufen am 28.12.2026?
+ARTIKEL was kostet die unterkunft pro nacht → alba: Was kostet die unterkunft pro nacht am 28.12.2026?
+ARTIKEL was sagt die planung für silvester → alba: Was sagt die planung für silvester am 28.12.2026?
+ARTIKEL welche schichten sind die teuersten → alba: Welche schichten sind die teuersten am 28.12.2026?
+ARTIKEL ist das angebot verschickt → bus: Ist der Bus 5 angebot verschickt? | alba: Ist Alba Testmann angebot verschickt? | ort: Ist Linus Tannreich angebot verschickt? | proj: Ist Projekt Übung Eins angebot verschickt?
+ARTIKEL wem gehört die warnweste → alba: Wem gehört die warnweste am 28.12.2026?
+ARTIKEL seit wann läuft das verfahren → bus: Seit wann läuft der Bus 5 verfahren? | alba: Seit wann läuft Alba Testmann verfahren? | ort: Seit wann läuft Linus Tannreich verfahren? | proj: Seit wann läuft Projekt Übung Eins verfahren?
+FÜRWORT arbeitet die am wochenende → null
+FÜRWORT mit wem fährt die → null
+FÜRWORT kann die nachtschicht → Kann die nachtschicht am 28.12.2026?
+FÜRWORT ist die krankgemeldet → Ist die krankgemeldet am 28.12.2026?
+wt5 Artikel verdreht 44 / 153 · Fürwort verpasst 4 / 30

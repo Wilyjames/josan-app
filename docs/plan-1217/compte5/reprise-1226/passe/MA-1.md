@@ -234,3 +234,13 @@ Ordre transmis par COORD sans texte exact dans le fichier du Chef : remettre dan
 **Trouvé, pour MA-3** : « Bin eingeschlafen und hab den Faden verloren » demande si quelqu'un est en danger (112).
 **Pièges** : le premier git fetch du dépôt prend plus de cinq minutes ; un clone `--depth 1` de sa branche prend 90 secondes, mais `komplemente.mjs` y demande d'abord `git fetch --depth=1 origin c8df5beecde52e0155b71b0b6f275f20b99043f1`. Dans une expression avec `iu`, `\p{Lu}` prend aussi les minuscules.
 **Ensuite** : brancher la fonction dans AssistentFrage dès que COORD a les poids, puis la partie 5, points 3 à 7.
+
+### 16:30
+- Lot `c4/ma-1-halb-1226` : tête **c175ba5fe81**, vert, joué dans l'app, inscrit dans « À poser ».
+- Côté Team : `c4/ma-team-weiter-1226`, tête **064de7a84f0** (réuni avec d044f10c6f2 de SMART-3), clé `zwilling:vier_apps_1226` éteinte. Fichiers : `src/modules/dispoteam/komm/{weiterTeam.js,weiterTeamHaken.js,WeiterTeam.jsx,weiterTeam.css}`. Pas encore vu dans l'app. Manque : les messages dans le chat d'une Baustelle.
+- Un dossier réduit (sparse) doit contenir `docs/v2-1216/quellen` et `docs/schalter`, sinon les essais au navigateur sont rouges à tort.
+
+### 17:35
+- Côté Team fini à l'écran (390 et 1440) : **0b0028294233ac7aedce8c9b6253d8a9a7740f3b**, `c4/ma-team-weiter-1226`, clé éteinte. Images : `bilder-vier-apps/team/`. Les lignes neuves de KommTeam et DispoChatFaeden sont inscrites dans `src/__tests__/stimme-geraet/_diktatChat.js` (liste fermée commune) : toute retouche de ces lignes s'y reporte.
+- Lot Mitarbeiter : nouvelle tête 242441a935, **pas à poser** avant la mesure des 1 777 questions, la grande suite entière et les 8 phrases à 390. c175ba5fe81 est dépassé.
+- Ensuite : chaque bouton de chaque message de Team, joué. Déjà vu : cliquer la ligne d'une personne dont les « Aktionen » sont ouvertes n'en sort pas.
