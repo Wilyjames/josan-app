@@ -1,0 +1,22 @@
+/* ==== LEITSTAND, der Feinschliff (CSS-BUERO, 26.12.2026). Nur unter html.leit ; ohne den Schalter zwilling:leitstand_1226 greift nichts. Der Name setzt es hinter stil-zzc-ruhe-telefon.css und stil-zze-stimme.css. ==== */
+/* 1 · Der Satz zur Lage : in der ruhigen Stadt (html.ruhe) ruhen die drei alten Zahlen links oben, und mit ihnen verschwand er. Er steht dort, die alten Zahlen bleiben zu. */
+html.leit.ruhe #rahmen#rahmen:not([data-modus="1"],[data-modus="2"],[data-modus="3"],[data-modus=live]) #werte:has(>.ls-s){display:flex}
+html.leit #rahmen #werte:has(>.ls-s){height:auto;padding:var(--a1);border-radius:var(--r2,12px)}
+html.leit #rahmen#rahmen #werte .ls-s{height:auto;gap:0;padding:var(--a2) var(--a4)}
+html.leit #rahmen #werte .ls-s b{font-variant-numeric:tabular-nums}
+html.leit #rahmen #werte .ls-s span{padding-left:16px;text-wrap:balance}
+/* 2 · Die neun Instrumente : gleich breit über das ganze Band, die drei Gruppen durch eine feine Linie getrennt */
+@media(min-width:951px){
+  html.leit.dos.ruhe #rahmen:not(.voll)>#motoren{padding-right:64px}
+  html.leit.dos.ruhe #rahmen:not(.voll)>#motoren .mvgr{flex:1 1 0;margin:0;padding:0}
+  html.leit.dos.ruhe #rahmen:not(.voll)>#motoren .mvgr>button[data-motor]{flex:1 1 0;width:auto;min-width:0;overflow:hidden}
+  html.leit.dos.ruhe #rahmen:not(.voll)>#motoren .mvgr+.mvgr{box-shadow:inset 1px 0 0 var(--haar);padding-left:var(--a2)}
+}
+/* 3 · Telefon, ruhige Stadt : das halb offene Blatt zeigte nur die Suche, die Entscheidungen waren unsichtbar */
+@media(max-width:950px){
+  html.leit.ruhe #rahmen:not([data-blatt=gross]) #tafelR .uebers.ls>:not(.uebkopf,.tun){visibility:visible}
+  /* der Satz über der Karte lässt „Vollbild“ frei und bricht um, statt abgeschnitten zu werden */
+  html.leit.ruhe #rahmen#rahmen:not(.voll) #werte:has(>.ls-s){right:60px;width:auto;max-width:none;padding:var(--a1) 0;overflow:visible;background:none;border:0;box-shadow:none;backdrop-filter:none}
+  html.leit.ruhe #rahmen #werte .ls-s{overflow:visible;text-shadow:0 1px 3px #06151c,0 0 10px #06151c}
+  html.leit.ruhe #rahmen #werte .ls-s span{color:var(--txt)}
+}

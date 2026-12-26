@@ -5,19 +5,20 @@ const LEITI = window.LEITI = (() => {
   if (!LEIT.an || typeof KERN.instrument !== 'function') return { an: false };
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), JZ = () => ZUSATZ.kern.jetzt, heute = () => ZUSATZ.kern.heute, ART = KERN.INSTRUMENTE, WORT = KERN.STUFENWORT;
   const FARBE = { gut: C.mint, achten: C.gelb, handeln: C.rot, rechnet: C.lila, fehlt: C.soft, zu: C.soft }, gross = t => t && t[0].toUpperCase() + t.slice(1);
-  const wann = t => (t <= JZ() ? 'läuft schon' : `${gross(ZIELP.wann(t))}, ${KERN.berlinTeile(t).uhr} Uhr`), schicht = (x, gr) => ({ t: rein(x.bn || 'Baustelle ohne Namen'), u: [wann(x.von), rein(gr)].filter(Boolean).join(' · '), do: x.d >= 0 && OBJ[x.d] ? 'dingX:' + x.d : '' });
+  const wann = t => (t <= JZ() ? 'läuft schon' : `${gross(KERN.tagWort(t, JZ()))}, ${KERN.berlinTeile(t).uhr} Uhr`), schicht = (x, gr) => ({ t: rein(x.bn || 'Baustelle ohne Namen'), u: [wann(x.von), rein(gr)].filter(Boolean).join(' · '), do: x.d >= 0 && OBJ[x.d] ? 'dingX:' + x.d : '' });
   const plan = () => KOMB()[0] || null, namen = s => L(s.bes).filter(p => p.p >= 0).map(p => NM(p.p));
 
   /* ---- EINE Lage der Woche: Was der Rechner offen findet, steht auch in der Tafel als „in Gefahr“, nie als „sicher“ (KERN.eineLage). Nur der echte Stand, nie eine Annahme ---- */
   let OFFEN = null, lageAlt = null, lageNeu = null;
   const offenLesen = () => { if (AN.zahl()) return false; const z = R.ziel('woche'); if (!z || !z.gelesen) return false; const eo = ZUSATZ.kern.eo || {}, l = [...L(z.stunden).filter(x => x.off > 0).map(x => ({ ...x, gr: x.art === 'fahrzeug' ? 'Fahrzeug fehlt' : 'Person fehlt' })), ...STUNDEN.ohneFn().l.map(x => ({ ...x, gr: 'niemand eingeteilt, Funktion fehlt' }))]
       .map(x => { const d = eo[x.id] == null ? -1 : eo[x.id]; return { d, bn: x.bn, von: x.von, bis: x.bis, tag: KERN.tagVon(x.von), std: d >= 0 && OBJ[d] ? OBJ[d].s : 0, gr: x.gr, f: '' }; }), k = l.map(x => x.d).join(); if (OFFEN && OFFEN.k === k) return false; OFFEN = { k, l }; lageAlt = null; return true; };
+  let gefAlt = null, gefNeu = null, gefO = null; KLAR.gefMit(g => { if (!OFFEN) return g; if (gefAlt !== g || gefO !== OFFEN) { gefAlt = g; gefO = OFFEN; gefNeu = KERN.eineLage({ rot: g, gelb: [], ok: [], n: g.length }, OFFEN.l).rot; } return gefNeu; });
   EINELAGE.von = A => { if (!A || !OFFEN) return A; if (lageAlt !== A) { lageAlt = A; lageNeu = KERN.eineLage(A, OFFEN.l); } return lageNeu; };
 
   /* ---- die Fakten je Motor: [Fakten, Liste je Maß] ---- */
   const FAKT = [
     () => { const q = zielSchritte(), y = MZ(), o = STUNDEN.ohneFn({ id: y.id, ids: y.ids0 }), b = q.n.length ? Math.min(...q.n.map(ANFAHRT.bis)) : null, tag = b == null ? '' : KERN.tagVon(b);
-      return [{ offen: ZIELP.offenVon(y), geht: q.n.length > 0, jetzt: b != null && b <= JZ(), heute: b != null && tag <= heute(), bis: b == null ? '' : `${ZIELP.wann(b).replace(/^am /, '')} ${KERN.berlinTeile(b).uhr} Uhr` }, () => { const eo = ZUSATZ.kern.eo || {}; return [...L(q.z.stunden).filter(x => x.off > 0).map(x => schicht({ ...x, d: eo[x.id] == null ? -1 : eo[x.id] }, x.art === 'fahrzeug' ? 'Fahrzeug fehlt' : 'Person fehlt')), ...o.l.map(x => schicht(x, 'Funktion fehlt'))]; }]; },
+      return [{ offen: ZIELP.offenVon(y), geht: q.n.length > 0, jetzt: b != null && b <= JZ(), heute: b != null && tag <= heute(), bis: b == null ? '' : `${KERN.tagWort(b, JZ())} ${KERN.berlinTeile(b).uhr} Uhr` }, () => { const eo = ZUSATZ.kern.eo || {}; return [...L(q.z.stunden).filter(x => x.off > 0).map(x => schicht({ ...x, d: eo[x.id] == null ? -1 : eo[x.id] }, x.art === 'fahrzeug' ? 'Fahrzeug fehlt' : 'Person fehlt')), ...o.l.map(x => schicht(x, 'Funktion fehlt'))]; }]; },
     () => { const A = UEBER.lage(), G = STUNDEN.gefahr(); return [{ gefahr: G.n, ohneZusage: G.gelb, schichten: A.n }, m => (m === 'gefahr' ? L(G.rot).map(x => schicht(x, x.gr)) : m === 'zusage' ? A.gelb.map(x => schicht(x, 'Zusage fehlt')) : L(A.ok).map(x => schicht(x, 'zugesagt')))]; },
     () => { const e = RE.m.folgen.e, l = L(e.li), alt = q => /überfällig/.test(q[4] || ''); return [{ offen: +e.v, gelesen: l.length, ueberfaellig: l.filter(alt).length }, () => [...l.filter(alt), ...l.filter(q => !alt(q))].map(q => ({ t: rein(q[0]), u: [rein(String(q[4] || '').replace(/, 00:00 Uhr/, '')), rein(q[1]), (d => (d ? 'dran: ' + rein(d[1]) : ''))(L(q[5]).find(d => d[2] === 'handelt'))].filter(Boolean).join(' · ') }))]; },
     () => { const w = R.woche(), k = plan(); return [{ noetig: !!STUNDEN.abJetzt(w) || STUNDEN.ohneFn().n > 0 || STUNDEN.gefahr().n > 0, geloest: k ? k.x.wahl.length : 0, restMin: k && k.of > .04 ? k.of * 60 : 0 }, () => (k ? k.x.wahl.slice().sort((a, b) => a.von - b.von).map(s => schicht({ ...s, d: (ZUSATZ.kern.eo || {})[s.id] ?? -1 }, namen(s).join(', ') || (s.fz && s.fz.f >= 0 ? 'Fahrzeug ' + FZN(s.fz.f) : ''))) : [])]; },
@@ -67,7 +68,7 @@ const LEITI = window.LEITI = (() => {
   /* „Heute noch“ steht bei den Fristen, vollständig ; die anderen Ansichten wiederholen es nicht. Eine Grenze, die überschritten ist (w), bleibt immer stehen */
   LEITKLAR = (i, q) => { const x = I[i]; if (!x || x.zahl == null) return q; const o = { ...q, h: '' }; if (i !== 8 && !q.w && (i !== 1 || x.mass === 'gefahr') && !(i === 5 && !x.zahl)) o.n = ''; if (i === 6 && x.mass === 'euro' && !q.w && x.zahl) o.a = ''; if (i === 8) o.n = String(q.n || '').replace(/^[\d.]+ Auftr\S+ warte\S* auf ein Ja\.\s*/, ''); return o; };
   /* jedes neue Ergebnis des Rechners: dieselbe Lage für alle, dann merken */
-  const nach = () => { if (offenLesen() && window.FERTIG) tafelR(); if (MOTV.fertig) merke(); }; R.hoerer.push(nach); setTimeout(nach, 0);
-  return { an: true, erg, schild, blase, merke, FARBE, get instrumente() { return I; }, liste: i => LISTE[i] || [], alter };
+  const nach = () => { if (offenLesen() && window.FERTIG) { werte(); tafelR(); } if (MOTV.fertig) merke(); }; R.hoerer.push(nach); setTimeout(nach, 0);
+  return { an: true, lageGelesen: () => !!OFFEN, erg, schild, blase, merke, FARBE, get instrumente() { return I; }, liste: i => LISTE[i] || [], alter };
 })();
 MOTV.leit();
