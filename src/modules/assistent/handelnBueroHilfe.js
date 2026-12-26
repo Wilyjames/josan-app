@@ -87,6 +87,8 @@ export function orteImSatz(satz, welt) {
   return kurz.length === 1 ? kurz : [];
 }
 /** Une seule Baustelle, ou null. */
+/** S1 26.12 : « Nimm zwei Posten weg in Bahnhof Muster » meint die Baustelle, nicht Max Muster : ein Ort aus mehreren Worten nennt keine Person. */
+export const ohneOrte = (satz, welt) => orteImSatz(satz, welt).filter((o) => /\S\s+\S/u.test(o)).reduce((t, o) => { const i = klein(t).indexOf(klein(o)); return i < 0 ? t : `${t.slice(0, i)}§${t.slice(i + o.length)}`; }, txt(satz));
 export const ortGenannt = (satz, welt) => orteImSatz(satz, welt)[0] || null;
 export const KEIN_NAME = /^(?:kombi|bus|(?:klein|kasten)wagen|transporter|kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */

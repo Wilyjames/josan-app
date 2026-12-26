@@ -44611,7 +44611,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.unfallMelden",
-     "geste": "src/modules/arbeitsunfall/repository.js:49",
+     "geste": "src/modules/arbeitsunfall/repository.js:65",
      "schirm": "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:129",
      "ausloeser": {
@@ -44622,13 +44622,13 @@
        "art": "glocke",
        "typ": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:54"
+       "beleg": "src/modules/arbeitsunfall/repository.js:70"
       },
       {
        "art": "verlauf",
        "typ": "arbeitsunfall_gemeldet",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:56"
+       "beleg": "src/modules/arbeitsunfall/repository.js:72"
       }
      ],
      "quelle": "D4"
@@ -44644,7 +44644,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.unfallNachholen",
-     "geste": "src/modules/arbeitsunfall/repository.js:71",
+     "geste": "src/modules/arbeitsunfall/repository.js:87",
      "schirm": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:162",
      "ausloeser": {
@@ -44655,7 +44655,7 @@
        "art": "glocke",
        "typ": "dieselben Glocken wie bei der Meldung",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:54"
+       "beleg": "src/modules/arbeitsunfall/repository.js:70"
       }
      ],
      "quelle": "D4"
@@ -44671,7 +44671,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.krankVerknuepfen",
-     "geste": "src/modules/arbeitsunfall/repository.js:77",
+     "geste": "src/modules/arbeitsunfall/repository.js:98",
      "schirm": "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:18",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:198",
      "ausloeser": {
@@ -44716,7 +44716,7 @@
       "master"
      ],
      "gesteId": "arbeitsunfall.verbandbuchBearbeiten",
-     "geste": "src/modules/arbeitsunfall/repository.js:81",
+     "geste": "src/modules/arbeitsunfall/repository.js:102",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104",
      "rechtZeile": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93",
      "ausloeser": {

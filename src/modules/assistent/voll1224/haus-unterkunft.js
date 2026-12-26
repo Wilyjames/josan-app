@@ -3,7 +3,7 @@
 // Un lit pris ou une maison pleine est un avertissement, comme à l'écran (règle 15), jamais un refus.
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { txt, klein, rufNeu, nein, RUECKNAHME, stand, orteImSatz } from "../handelnBueroHilfe.js";
+import { txt, klein, rufNeu, nein, RUECKNAHME, stand, orteImSatz, maVon } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm, fremdesWort, naechteLesen, naechteZahl, tagAuchVorbei } from "./haus-hilfe.js";
 
 export const UK_TUER = Object.freeze({ BUCHEN: "unterkunftBelegen", AUSZUG: "unterkunftAuszug" });
@@ -27,6 +27,8 @@ function fastHaus(s, l, w) {
   const treffer = l.flatMap((u) => { const eigen = w(u).split(" ").filter((x) => x.length >= 5 && !ALLGEMEIN.test(x)), t = worte.find(([x]) => eigen.some((y) => einDaneben(x, y))); return t ? [{ haus: u, wort: t[1] }] : []; });
   return treffer.length === 1 ? treffer[0] : einzige(s, l, w) || {};
 }
+/** S1 26.12 : « Bruno Probst-Probe nach Testdorf » meint nicht die Pension Probe : ein ganzer Name nennt kein Haus. */
+const ohneNamen = (satz, welt) => maVon(welt).map((m) => txt(m && m.name)).filter((n) => /\s/u.test(n)).sort((x, y) => y.length - x.length).reduce((t, n) => t.split(n).join(" "), txt(satz));
 function einDaneben(a, b) { if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); }
 const mehrere = (l) => ({ halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(l.map((u) => txt(u.name)))]] });
 const gleiche = (b, p) => (txt(b.maId) && txt(p.maId) ? txt(b.maId) === txt(p.maId) : klein(b.name) === klein(p.name));
@@ -40,7 +42,7 @@ export function bild(haeuser, hausId, leute, v, L, ohne = []) {
 }
 async function buchenLesen(o) {
   const q = await o.lesen.unterkuenfte(); if (!q) return { halt: NICHT }; const L = await import("../../unterkunft/logic.js"); const heute = berlinTag(o.jetzt);
-  const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele); const orte = h.haus ? [] : orteImSatz(o.satz, o.welt), ohneOrt = orte.reduce((t, x) => txt(x).split(/\s+/u).reduce((y, w) => (w.length > 1 ? y.split(w).join(" ") : y), t), o.satz); const { personen, halt, rest } = leuteIm(ohneOrt, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt };
+  const h = hausIm(ohneNamen(o.satz, o.welt), q); if (h.viele) return mehrere(h.viele); const orte = h.haus ? [] : orteImSatz(o.satz, o.welt), ohneOrt = orte.reduce((t, x) => txt(x).split(/\s+/u).reduce((y, w) => (w.length > 1 ? y.split(w).join(" ") : y), t), o.satz); const { personen, halt, rest } = leuteIm(ohneOrt, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt };
   const v = naechteLesen(o.satz, o.jetzt); const bettM = /\bbett\s+([\p{L}]?\d+[\p{L}]?)\b/iu.exec(o.satz); const frei = (u, zeit) => (Number(u.plaetze) || 0) - L.platzBelegung(u, { von: zeit.von, bis: zeit.bis || "" });
   const zeilen = [["Personen", personen.length ? personen.map((p) => p.name).join(", ") : "fehlen"], ["Unterkunft", h.haus ? txt(h.haus.name) : "fehlt"], ["Zeitraum", v && v.bis !== null ? spanne(v) : v ? `ab ${anzeigeTag(v.von)}, das Ende fehlt` : "fehlt"]];
   const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.`, zeilen };
@@ -69,7 +71,7 @@ async function buchenLesen(o) {
 // ---- unt-a2 : l'Auszug ------------------------------------------------------------------
 const BSP_AUSZUG = "Zum Beispiel: Beende die Unterkunft von Max Muster am 15.01.2027";
 async function auszugLesen(o) {
-  const q = await o.lesen.unterkuenfte(); if (!q) return { halt: NICHT }; const L = await import("../../unterkunft/logic.js"); const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele);
+  const q = await o.lesen.unterkuenfte(); if (!q) return { halt: NICHT }; const L = await import("../../unterkunft/logic.js"); const h = hausIm(ohneNamen(o.satz, o.welt), q); if (h.viele) return mehrere(h.viele);
   const { personen, halt, rest } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt }; const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.` };
   if (personen.length > 1) return { halt: "Bitte nur eine Person nennen." }; const p = personen[0]; const t = tagAuchVorbei(o.satz, o.jetzt); const zeilen = [["Person", p ? p.name : "fehlt"], ["Auszug am", t.tag ? anzeigeTag(t.tag) : "fehlt"]];
   if (t.unklar) return { halt: "Nenn bitte auch das Jahr.", zeilen }; const heute = berlinTag(o.jetzt);

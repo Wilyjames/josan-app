@@ -39,7 +39,7 @@ const SACHEN = [
   ["schichtkosten", /(?:kostet|kosten).*(?:eine|pro|je|die) (?:nacht|tag|früh|spät|sonntags)?\s?schicht(?=\s)/u, null],
   ["kmkosten", /(?:kostet|kosten|preis).*(?:kilometer|km)(?=\s)|(?:kilometer|km)(?=\s).*(?:kostet|kosten)/u, /pauschale|entfernt|sprit|kraftstoff|diesel|benzin|tank/u],
   ["alter", /(?:über|unter|älter als|jünger als) (?:die )?\d\d(?=\s)(?!\s*(?:stunden|std|euro|prozent|km|tage|liter|jahre dabei))|(?:^|\s)(?:geburtstag|geburtsdatum)(?=\s)/u, /stunden|std|euro|prozent|betten|kilometer|schicht|rechnung|jahre dabei|wann hat|geburtstag/u, /leut|personen|mitarbeiter|wer|alt/u],
-  ["auftragswert", /(?:fest )?(?:beauftragt|auftragsbestand|auftragsvolumen)(?=\s)/u, null, /€|euro|geld|wert|auftragsbestand|auftragsvolumen|(?:^|\s)in(?=\s)/u],
+  ["auftragswert", /(?:fest )?(?:beauftragt|auftragsbestand|auftragsvolumen)(?=\s)/u, null, /€|euro|geld|wert|auftragsbestand|auftragsvolumen|(?:^|\s)(?:in|für\s+20\d\d)(?=\s)/u],
   ["zahlungsziel", /zahlungs\s?(?:ziel|frist)|(?:wie lang|wie lange|wie viele tage).*(?:zeit|frist).*(?:zahlen|bezahlen|überweisen)/u, /miete|strafe|lohn|vorschuss/u],
   ["arbeitserlaubnis", /arbeits\s?erlaubnis|aufenthalts\s?(?:titel|erlaubnis|genehmigung)|(?:^|\s)visum(?=\s)/u, null],
   ["appnutzung", /(?:app|äpp)(?=\s).*(?:nie|noch nicht|noch nie|zuletzt).*(?:aufgemacht|geöffnet|benutzt|angemeldet|eingeloggt|genutzt)/u, null],

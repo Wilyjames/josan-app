@@ -5,7 +5,7 @@
 //  Hier wird nur gelesen und die Karte gebaut ; geschrieben wird nach dem Ja durch die eine Tür des Plans (lib/assistent/planTuer.js → planOrdre1224.js,
 //  planRaus1224.js). Fehlt etwas oder passt es nicht zum Plan, sagt Wily, was dort steht, und bietet den nächsten passenden Satz an. Nichts wird geraten.
 // ============================================================
-import { vonAufWeit } from "./fehltAngabe1225.js"; import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage, alsMuster } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { alsFunktion } from "./funktionsWorte.js"; import { antwortBauen } from "./rechnen.js";
+import { vonAufWeit } from "./fehltAngabe1225.js"; import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage, alsMuster, ohneOrte } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { alsFunktion } from "./funktionsWorte.js"; import { antwortBauen } from "./rechnen.js";
 import { planFrei } from "./planFrei.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { glatt, tage, schicht, uhr, funktionen, ersatzFragen } from "./planWorte.js";
 import { ordreVorbereiten, wocheMit, wochenTag, schichtenAmTag, spurDer, uhrTeile, ART } from "../../../lib/assistent/planOrdre1224.js"; import { rausVorbereiten } from "../../../lib/assistent/planRaus1224.js"; import { weekEinsaetze } from "../../../lib/woche.js";
 
@@ -22,7 +22,7 @@ const folgend = (iso) => iso.every((x, i) => !i || x === berlinTagPlus(iso[i - 1
 const FRAGT = /\?\s*$|^(?:wer|wie|was|wann|wo|warum|wieso|welche\S*|gibt|hat|haben|ist|sind|kann|können|darf|soll|wird|zeig\S*|öffne)\b/iu;
 const ANDERS = /\b(?:\p{L}*beleg\p{L}*|tank\p{L}*|\p{L}*anfrage\p{L}*|\p{L}*karten?|kilometer|euro|foto\p{L}*|zeile|fahr\p{L}*|abfahrt\p{L}*|autos?|bus|kastenwagen|kombi|fahrzeug\p{L}*|unterkunft\p{L}*|bett|zimmer|haus|wohnung|pension|hotel|gruppe|chat|verteiler|aufgabe\p{L}*|antrag|anträge|urlaub\p{L}*|abwesen\p{L}*|krank\p{L}*|attest|dokument\p{L}*|nachweis\p{L}*|termin\p{L}*|frist\p{L}*|nachricht\p{L}*|bescheid|adresse|material\p{L}*|bagger|rechnung\p{L}*|stundenzettel|abrechnung\p{L}*|lohn\p{L}*|schulung\p{L}*|unterweisung\p{L}*|besprechung|projekt\p{L}*|budget|kunde\p{L}*|vertrag\p{L}*|notier\p{L}*|bericht\p{L}*|liste|favorit\p{L}*|lehre|merk\p{L}*|treffpunkt|mangel|mängel|abweichung\p{L}*|ist-?zeit\p{L}*|dass)\b/iu;
 const nurPlan = (s) => { const k = ohneGrund(s).satz; return !FRAGT.test(s) && !ANDERS.test(k) && !/:\s\S/u.test(k); };
-const leute = (s, welt) => personenImSatz(s, maVon(welt));
+const leute = (s, welt) => { const alle = personenImSatz(s, maVon(welt)); return alle.personen.length || alle.mehrdeutig.length ? personenImSatz(ohneOrte(s, welt), maVon(welt)) : alle; };
 /** Baustellen im Satz ; das Wort danach (« Bf ») gehört dazu. */
 const orte = (s, welt) => { const l = orteImSatz(s, welt); return l.filter((x) => !l.some((y) => y !== x && klein(y).includes(klein(x)))); };
 const teile = (n) => klein(n).split(/[^\p{L}\p{N}]+/u).filter(Boolean);

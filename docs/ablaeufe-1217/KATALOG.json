@@ -31764,6 +31764,7 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",
@@ -33380,6 +33381,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/alltagWeg1226.js",
     "src/lib/assistent/freieSaetze1225.js",
     "src/lib/assistent/refusRecht1224.js",
     "src/lib/assistent/regeln/fuhrpark.js",

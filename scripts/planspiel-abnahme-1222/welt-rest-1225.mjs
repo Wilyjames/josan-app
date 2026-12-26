@@ -56,7 +56,7 @@ export const weltRest = () => async (db) => {
   if (a) { a.schichtId = `${tag}_3_1_0`; await setz("state:fuelreq", f); } else fehler.push("Kraftstoff ohne Anfrage");
 
   // ---- Unterkunft : ein laufender Vertrag mit einem Schlüssel, eine offene Miete ----
-  await setz("state:unterkunft_vertraege", { vertraege: [{ id: "wa-uv-1", unterkunftId: "pa-uk-2", vermieter: "Vermietung (Übung)", von: inT(-90), bis: "", mieteMonat: 20, status: "Aktiv", schluessel: [{ id: "wa-sl-1", bezeichnung: "Schlüssel 1", inhaberMaId: p("Bruno Probst-Probe").id, inhaber: "Bruno Probst-Probe", am: inT(-5) }], createdAt: vor(2000) }] });
+  await setz("state:unterkunft_vertraege", { vertraege: [{ id: "wa-uv-1", unterkunftId: "pa-uk-2", vermieter: "Vermietung (Übung)", von: inT(-90), bis: "", betrag: 240, nebenkosten: 0, status: "Aktiv", schluessel: [{ id: "wa-sl-1", bezeichnung: "Schlüssel 1", inhaberMaId: p("Bruno Probst-Probe").id, inhaber: "Bruno Probst-Probe", am: inT(-5) }], createdAt: vor(2000) }] });
   await setz("state:unterkunft_zahlungen", { zahlungen: [{ id: "wa-uz-1", unterkunftId: "pa-uk-2", vertragId: "wa-uv-1", monat: HEUTE.slice(0, 7), betragSoll: 20, betragIst: null, status: "Offen", faelligAm: inT(-10), createdAt: vor(300) }] });
   const fp = await hol("state:fuhrpark", {}); fp.ereignisse.push({ id: "wa-fpe-9", fahrzeugId: "pa-fz-3", typ: "unfall", datum: inT(-3), beschreibung: "Unfall (Übung): Stoßstange, niemand verletzt", kosten: 0, createdAt: vor(70) }); for (const n of ["Elif Übungsberg", "Nico Versuch"]) fp.fuehrerscheine[p(n).id] = { id: `wa-fs-${p(n).id}`, maId: p(n).id, nummer: "UEB-3001", klassen: "B", gueltigBis: inT(900), geprueftAm: vor(700), createdAt: vor(3000) }; await setz("state:fuhrpark", fp);
 
