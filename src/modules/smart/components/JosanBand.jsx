@@ -111,11 +111,11 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null, lage = 
 /** Die eine Zeile der Bande und, rechts daneben, der kleine Knopf ; ohne eigene Lösung nur die Zeile, wie heute. */
 const Reihe = ({ lage, onErledigt, children }) => (lage && lage.echt ? <div className="jd-loes" data-anker="josan-band-loest">{children}<Loest lage={lage} klein onErledigt={onErledigt} /></div> : children);
 
-/** « Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. » avec le compte et la porte. */
+/** Rien d'ici dans la file : la bande ne sait que CELA. « Hier ist nichts zu entscheiden » était faux dès que la page portait ses propres cas (Durchführung avec 10 Schichten ouvertes, 26.12.). */
 function Anderswo({ zahl, unterwegs, onLage }) {
   return (
     <p className="jd-leer jd-anderswo" data-anker="josan-anderswo">
-      <span>{tt(unterwegs || nichtAllesGeladen() ? "Hier ist gerade nicht alles geladen; in deiner Lage wartet etwas." : "Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
+      <span>{tt(unterwegs || nichtAllesGeladen() ? "Hier ist gerade nicht alles geladen; in deiner Lage wartet etwas." : "Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas.")}</span>
       <span className="sm-chip" data-anker="josan-anderswo-zahl">{zahl}</span>
       <button type="button" className="jd-g jd-g-tun" onClick={onLage}>{tt("Lage öffnen")}</button>
     </p>

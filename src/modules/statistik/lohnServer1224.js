@@ -59,19 +59,25 @@ export function ohneSatzGrund(geld, sd, { periode, anker, heute }) {
   return aus;
 }
 
+/** Ce que seule une personne répare : la même demande donnerait la même réponse (kern.js : état lisible, plus d'erreur du serveur). */
+export const OHNE_SAETZE = "Kein Lohnsatz eingetragen", OHNE_QUELLE = "Stammdaten oder Lohnsätze nicht gelesen";
+const satzDa = (sd, tage) => (sd.mitarbeiter || []).some((m) => m && tage.some((t) => t && grundlohnAm(sd, m.id, t) > 0));
+
 /** → { perioden: { "2026-11": { Baustelle: centimes, "#ohneBaustelle:…": centimes }, "2026-W45": … }, einsaetze, ohneSatz, ohneSatzGrund } */
 export async function lohnkostenMonat({ monat, weeks, lesen, heute }) {
   if (!istMonat(monat)) throw new Error("Monat nicht lesbar");
   const [sdRoh, saetze, istRoh] = await Promise.all([lesen("app:stammdaten", null), lesen("state:lohnsaetze", null), lesen("state:ist", {})]);
-  if (!sdRoh || !saetze) throw new Error("Stammdaten oder Lohnsätze nicht gelesen");
+  if (!sdRoh || !saetze) throw new Error(OHNE_QUELLE);
   const sd = normSd(verschmelzen(sdRoh, saetze)), data = { weeks, stammdaten: sd }, ist = istRoh || {};
   const { befund, lohnZaehlt } = await lohnQuellenLesen(lesen, data, { heute });
   if (!befund || !lohnZaehlt) throw new Error("Ist-Zeiten oder Lohn-Regeln nicht gelesen");
   const quellen = await quellenAus(lesen);
-  const geld = buildGeld(data, normFin(null), { fuelwk: {}, rechnreg: { rows: [] }, ist, befund, lohnZaehlt });
+  const geld = buildGeld(data, normFin(null), { fuelwk: {}, rechnreg: { rows: [] }, ist, befund, lohnZaehlt, planGemerkt: true });
+  // 26.12.2026 : « aucun taux » se juge UNE fois, sur le barème lui-même. Un mois sans une heure payée (rien de confirmé, ou personne de ce mois
+  // n'a de taux) est un zéro, déposé avec `ohneSatz` : refusé, il revenait tous les quarts d'heure et son année n'était jamais écrite.
+  if (lohnDatenFehlenIn(geld, { zeilen: geld.all }) && !satzDa(sd, [heute, letzter(monat)])) throw new Error(OHNE_SAETZE);
   const eine = (periode, anker) => {
     const res = rentabilitaetGesamt({ geld, st: { alleKosten: [] }, periode, anker });
-    if (lohnDatenFehlenIn(geld, res)) throw new Error("Kein Lohnsatz gelesen");
     const { lohnSeaue } = mitFirmenSeaue(res, { geld, sd, quellen, periode, anker, ist, befund });
     if (!lohnSeaue) throw new Error("Lohn ohne Baustelle nicht gerechnet");
     return agregatVon(res.zeilen, lohnSeaue);

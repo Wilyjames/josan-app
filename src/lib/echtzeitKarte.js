@@ -69,6 +69,7 @@ export const ECHTZEIT_KARTE = {
   "ln:postfach_tafel": [["dokumente"],["ln"]],
   "ln:projekt_buero_1203": [["dokumente"],["ln-abruf-dokumente"],["papierkorb"],["projekte"]],
   "ln:rechnung_rueckweg": [["alle-profil"],["kraftstoff"],["ln"],["n3"],["projekte"],["team-gruppen-meine"]],
+  "ln:sakra_schreibt_1226": [["alle-profil"],["kraftstoff"],["team-gruppen-meine"]],
   "ln:signatur_konto": [["dokumente"]],
   "ln:versand_spur_1204": [["admin-morgen"]],
   "ln:versand_vorschau_voll_1212": [["admin-morgen"]],

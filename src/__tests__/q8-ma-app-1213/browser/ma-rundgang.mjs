@@ -254,7 +254,7 @@ try {
   const morgen = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   const uebermorgen = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
   const GESTEN = [
-    { name: "chat", marke: "Q8 Chat Testnachricht", schritte: (m) => [["tab", "chat"], ["klick", "Chat Disposition"], ["tippe", "input[placeholder*='Nachricht an die Disposition']", m], ["klick", "Senden", "letzt"]] },
+    { name: "chat", marke: "Q8 Chat Testnachricht", schritte: (m) => [["tab", "chat"], ["klick", "Chat Disposition"], ["tippe", "textarea[aria-label='Nachricht an die Disposition']", m], ["klick", "Senden", "letzt"]] },
     //  La welt donne deux Schichten ouvertes en KW 51 : la première refusée en ligne, la seconde confirmée hors ligne
     //  (puis envoyée au retour du réseau) ; la confirmation en ligne a son propre passage (--gesten schicht-bestaetigen).
     { name: "schicht-ablehnen", modi: [false], marke: "Q8 Arzttermin", schritte: (m) => [["tab", "plan"], ["klick", "Nächste Woche"], ["klick", "Ablehnen", "erst"], ["tippe", "textarea", m], ["klick", "Ablehnen", "dialog"]] },

@@ -74,7 +74,7 @@ describe("① l'écran mesuré : la file unique ne s'entend pas dire « hier nic
     expect(html).toBe("");
     expect(html).not.toContain('data-anker="josan-anderswo"');
     expect(html).not.toContain('data-anker="josan-anderswo-zahl"');
-    expect(html).not.toContain("Hier ist nichts zu entscheiden");
+    expect(html).not.toContain("Hier ist nichts zu entscheiden"); expect(html).not.toContain("Wily hat hier gerade keinen Vorschlag");
   });
 });
 
@@ -97,7 +97,7 @@ describe("③ la phrase survit là où elle est vraie", () => {
       const html = rendu({ beifahrer: b, onLage: () => {} });
       expect(html).toContain('data-anker="josan-anderswo"');
       expect(html).toContain('data-anker="josan-anderswo-zahl"');
-      expect(html).toContain("Hier ist nichts zu entscheiden");
+      expect(html).toContain("Wily hat hier gerade keinen Vorschlag");
     });
   }
 

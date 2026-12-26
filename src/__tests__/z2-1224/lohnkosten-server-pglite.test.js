@@ -13,6 +13,7 @@ import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
 const SQL = fs.readFileSync("supabase/migrations/20261224009200_lohnkosten_server_rechnen_1224.sql", "utf8");
 const SQL3 = fs.readFileSync("supabase/migrations/20261224009300_statistik_kosten_ergaenzt_1224.sql", "utf8");
 const SQL4 = fs.readFileSync("supabase/migrations/20261224015400_lohnkosten_server_abschluss_1224.sql", "utf8");
+const SQL5 = "supabase/migrations/20261226010500_lohnkosten_ein_monat_nach_dem_anderen_1226.sql", ZURUECK5 = SQL5.replace("migrations", "rollback").replace(".sql", "_inverse.sql");   // 26.12. : ein Monat nach dem anderen
 let db, D, wochen;
 const q = async (s, p = []) => (await db.query(s, p)).rows;
 const setze = async (key, wert) => { await db.exec("set session_replication_role = replica");
@@ -57,7 +58,8 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
     await db.exec("insert into vault.decrypted_secrets (name, decrypted_secret) values ('netz_vorschlaege_schluessel', 'nur-bank')");
     const soll = await faellig(), jetzt = (await q("select to_char(now() at time zone 'Europe/Berlin', 'YYYY-MM') m"))[0].m;
     expect(soll).toContain(jetzt); expect(soll[0]).toBe(jetzt);
-    let n = 0; while ((await q("select public.lohnkosten_server_ticken() r"))[0].r === "aufgerufen" && n < 20) n++;
+    let n = 0; while ((await q("select public.lohnkosten_server_ticken() r"))[0].r === "aufgerufen" && n < 20) { n++; await db.exec("update public.lohnkosten_server_monate set gerechnet_am = now() where gerechnet_am is null"); }   // jeder hat geantwortet, dann der nächste
+    await db.exec("update public.lohnkosten_server_monate set gerechnet_am = null");
     const rufe = await q("select url, body ->> 'monat' m, kopf ->> 'Authorization' a from public.rufe_bank");
     expect(rufe.map((r) => r.m).sort()).toEqual([...soll].sort()); expect(new Set(rufe.map((r) => r.url))).toEqual(new Set(["https://abcdefghijklmnopqrst.supabase.co/functions/v1/lohnkosten-rechnen"])); expect(rufe[0].a).toBe("Bearer nur-bank");
   });
@@ -127,8 +129,8 @@ describe("die Summe der Lohnkosten auf dem Server", () => {
   it("die Türen gehören dem Dienstschlüssel ; krumme Summen werden abgewiesen ; zweimal eingespielt und zurück", async () => {
     for (const f of ["lohnkosten_server_quellen('2026-10')", "lohnkosten_server_wochen('{}')", "lohnkosten_server_ablegen('2026-10', '{}', '', '')", "lohnkosten_server_ticken()"]) await expect(als(db, "master", () => q(`select public.${f}`)), f).rejects.toThrow(/permission denied/);
     for (const p of [{ "2026-10": { A: 1.5 } }, { "2026-10": { A: "x" } }, { "2026-10": {}, frei: {} }, { "2026-09": {} }]) await expect(rpc("lohnkosten_server_ablegen", { p_monat: "2026-10", p_perioden: p, p_stand_plan: "", p_stand_quellen: "" })).rejects.toThrow(/Summe|Summen/);
-    await db.exec(SQL3); await db.exec(SQL3); await db.exec(fs.readFileSync("supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql", "utf8")); expect((await q("select count(*)::int n from pg_proc where proname in ('lohnkosten_server_fremd', 'fuhrpark_abzuege_bestaetigt')"))[0].n).toBe(0);
+    await db.exec(fs.readFileSync(ZURUECK5, "utf8")); await db.exec(SQL3); await db.exec(SQL3); await db.exec(fs.readFileSync("supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql", "utf8")); expect((await q("select count(*)::int n from pg_proc where proname in ('lohnkosten_server_fremd', 'fuhrpark_abzuege_bestaetigt')"))[0].n).toBe(0);
     await db.exec(SQL); await db.exec(fs.readFileSync("supabase/rollback/20261224009200_lohnkosten_server_rechnen_1224_inverse.sql", "utf8"));
-    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL); await db.exec(SQL3); await db.exec(SQL4);
+    expect((await q("select count(*)::int n from pg_proc where proname like 'lohnkosten_server_%'"))[0].n).toBe(0); await db.exec(SQL); await db.exec(SQL3); await db.exec(SQL4); await db.exec(fs.readFileSync(SQL5, "utf8"));
   });
 });

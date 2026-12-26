@@ -160,6 +160,13 @@
 /planspiel-fassung/umland-*
   Cache-Control: public, max-age=31536000, immutable
 
+# 26.12.2026 : die kleinen Bilder der Stadt fürs Telefon ; ohne Regel lud das Telefon sie bei jedem Besuch neu
+/planspiel-fassung/stadtklein-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/planspiel-fassung/umlandklein-*
+  Cache-Control: public, max-age=31536000, immutable
+
 /planspiel-fassung/
   Cache-Control: no-cache
 

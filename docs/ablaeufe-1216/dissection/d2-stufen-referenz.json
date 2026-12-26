@@ -245,7 +245,7 @@
    },
    {
     "lot": "ln1",
-    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:831), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+    "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:832), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
    },
    {
     "lot": "ln2",
@@ -273,7 +273,7 @@
    },
    {
     "lot": "ln2",
-    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1363) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
+    "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1364) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
    },
    {
     "lot": "ln3",
