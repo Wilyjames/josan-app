@@ -30,3 +30,12 @@
 .zeichen-punkt[data-farbe=grau]{background:var(--tx-muted)}
 /* Fahrzeugpostfach : ein Knopf je Fahrzeug, also ruhig ; acht volle Knöpfe untereinander sagen, alles sei gleich dringend */
 .shell .content [data-anker="fzpostfach"]:not(#_):not(#_) .kf-item .btn-prim.fp-einst-btn{border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);box-shadow:none}
+/* Rechnungen : der Hinweis auf andere Wochen steht frei und ruhig, jede Woche für sich */
+.shell .content .re-fremd:not(#_):not(#_){margin:1rem 0 0;padding:.875rem 1rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--flaeche);box-shadow:none;color:var(--tinte);font-weight:500}
+.shell .content .re-fremd:not(#_):not(#_)>.warn-ic{color:var(--st-warn)}
+.shell .content .re-fremd:not(#_) .re-fremd-wochen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));gap:.125rem 1.5rem;margin-top:.5rem;max-width:none}
+.shell .content .re-fremd:not(#_) .re-fremd-wochen>.linkbtn{justify-content:flex-start;margin:0;text-align:start}
+/* Vorschläge 1:1 : eine ruhige Karte ; die Rechnung steht als Zeile, nicht als grüner Balken über die ganze Breite */
+.shell .content .rg-card.vorschlag:not(#_):not(#_){border:1px solid var(--linie-weich);box-shadow:none}
+.shell .content .rg-card.vorschlag:not(#_):not(#_) .rg-vs{padding:.25rem 0;border:0;background:none;box-shadow:none}
+.shell .content .rg-card.vorschlag:not(#_):not(#_) .rg-actions{gap:.25rem 1.25rem}

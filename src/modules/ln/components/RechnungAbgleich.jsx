@@ -426,7 +426,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             et, juste au-dessus, « Keine offenen Vorschläge ». Les autres se
             NOMMENT maintenant, avec leur semaine et leurs chantiers. */}
         {fremdeAnzahl > 0 &&
-          <div className="warn-gross" role="alert">
+          <div className="warn-gross re-fremd" role="alert">
             <LinienIcon name="alert" size={16} className="warn-ic" /> {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
             {/* 05.09.2026 · S66, 2ᵉ mesure — NOMMER NE SUFFIT PAS. L'écran
                 nommait la semaine du Vorschlag et disait « oben umschalten » :
@@ -434,7 +434,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 d'une semaine (P-4101 en KW36 pendant qu'on regardait KW37).
                 Même contrat que le deep-link de la cloche (S-082) : ce qui est
                 nommé se rejoint d'un clic. Sans `onWoche`, le texte reste. */}
-            <div className="hint" style={{ marginTop: 4 }}>
+            <div className="hint re-fremd-wochen" style={{ marginTop: 4 }}>
               {fremdeWochen.slice(0, 6).map((f) => {
                 const txt = `${f.weekTag} (${f.anzahl}${f.titel && f.titel.length ? " · " + f.titel.slice(0, 3).join(", ") : ""})`;
                 return onWoche
@@ -442,6 +442,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                     onClick={() => onWoche(f.wi, f.weekTag)}>→ {txt}</button>
                   : <span key={f.weekTag} style={{ marginRight: 8 }}>{txt}</span>;
               })}
+              {fremdeWochen.length > 6 && <span>{tt("und")} {fremdeWochen.length - 6} {tt(fremdeWochen.length === 7 ? "weitere Woche" : "weitere Wochen")}</span>}
             </div>
             <div className="hint">{tt("Oben die Woche umschalten, dann hier bestätigen oder ablehnen.")}</div>
           </div>}
