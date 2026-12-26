@@ -301,10 +301,21 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Pour le Chef : la carte « einplanen » ne dit rien quand il ne reste qu'une heure de repos avant le poste suivant. Le contrôle existe ; sa clé planung:arbzg_streng est éteinte.
 - 14:42 : gardes de Z0 livrées, b605552ac55. Ensuite : tout le répertoire de l'app Mitarbeiter et Teamleiter.
 
-## 25.12., 22:35 : c6e1e081af5, le lecteur se tait quand Wily a trouvé
+## 25.12., 22:32 : c6e1e081af5, le lecteur se tait quand Wily a trouvé
 - Mesuré avec la clé éteinte puis allumée. 1 169 phrases connues : 637 justes → 704. 2 030 phrases de contrôle : 404 → 807. Aucune perdue. Ces chiffres comptent seulement la bonne carte du premier coup ; les phrases connues ne sont pas un examen.
 - Banc des façons de dire (bureau, 1 756) : 1 401 bien servies, 204 à côté, 58 dangereuses. App Mitarbeiter (274) : 250 bien servies, 13 à côté, 3 dangereuses.
 - Réparé : la lecture ne passe plus devant une carte trouvée par une autre porte ; boutons qui effacent ; clé par côté ; enfant malade ; Baustelle nommée dans « Problem melden ».
 - Pas pris : les commits de Z0 0aa87df29d1 et suivants (plan-f50). Ils prennent 20 phrases à la bonne question ou à la bonne carte. Liste envoyée à Z0.
 - Pas fait : jouer ce sha dans l'app montée après la réunion avec le train 56 ; le jugement de Z0 sur des phrases neuves.
 
+## 26.12., 05:55 : ef5ffe63983, au-dessus de la tête de S5
+- Banc des façons de dire : bureau 1 542 bien servies sur 1 756 (1 401 sur c6e1e081af5), 33 dangereuses (58) ; app Mitarbeiter 259 sur 274 (250), 0 dangereuse (3). Une partie de la hausse vient des lots des autres fenêtres réunis par S5.
+- Ces phrases ont servi à réparer les règles : elles ne comptent plus comme contrôle. Liste : wily-fehler/GEFAHR-MA-1-ef5ffe63983.md.
+- Lecteur éteint puis allumé, mesuré avant la dernière réunion avec S5 : 1 169 phrases connues 644 → 685 ; 2 030 autres 1 111 → 1 244 ; aucune perdue.
+- Téléphone lent, 400 kbit/s, processeur ralenti 4 fois, app Mitarbeiter, une mesure par cas :
+  - App déjà en mémoire : première réponse 2,65 s lecteur éteint, 2,67 s allumé. Le lecteur (2,49 Mo) arrive en 50 s, derrière.
+  - Tout premier chargement : premier écran 79,5 s et 79,4 s ; Wily s'ouvre 83,4 s et 83,3 s après l'appui ; première réponse 3,0 s et 2,8 s. Le lecteur ne part qu'après les parties de l'app.
+  - Le lecteur ne retarde donc pas la première réponse. Pendant ces 50 s, Wily répond comme sans lui.
+  - Essayé puis retiré : une attente avant de charger le lecteur. Elle ne gagnait rien et le faisait arriver plus tard.
+- À voir par d'autres : au tout premier chargement à 400 kbit/s, l'app attend 80 s puis Wily encore 83 s, même sans lecteur. Ce sont les gros morceaux communs.
+- Reste : A4.121 (la deuxième moitié d'une phrase coupée reçoit une question à côté) ; « Tunnel-Maßnahme … hilft, und … erledigt » ouvre une carte au nom faux.

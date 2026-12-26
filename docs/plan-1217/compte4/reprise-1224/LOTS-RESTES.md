@@ -156,4 +156,6 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Non joué : profils-1111/verw-c-sondes.rouge (demande SONDES_DIST).
 - Attend une main humaine : Funktionscode 275 de Mühlberg.
 - **98b46a72eb6**, au-dessus d'aadbef041fc : le 403 sur `arbeitsunfaelle_eigene` (prod, 26.12., 01:05). Un compte du bureau qui ouvre l'app du Mitarbeiter y est « mitarbeiter », son compte non ; le serveur juge le compte. L'app le sait maintenant (`kontoRolle`, `kontoOhneAkte`) et ne demande plus ; pareil pour l'état, les sondages et les rendez-vous du chat.
-- Question ouverte (droit, donc pas décidé ici) : une personne du bureau qui a sa fiche ne peut déclarer nulle part son propre Arbeitsunfall. Il faudrait que `arbeitsunfall_ich` accepte un compte du bureau lié à sa fiche.
+- **a77995d471e**, réuni avec le 60, remplace 98b46a72eb6 (son essai unfall-buero-konto-1226 demandait jsdom et ne démarrait pas). COORD a tranché : une personne du bureau, compte actif lié à sa fiche, déclare et relit SES accidents. Migration 20261226010000 (pas posée), inverse, banc PGlite. La page demande `arbeitsunfall_darf` d'abord et tient avant comme après la migration.
+- vitest met à part un fichier qui n'a pas démarré (« Errors 1 ») : comparer les fichiers demandés et rendus, pas seulement chercher « FAIL ».
+- Le train 60 seul est rouge à trois endroits, réparés ici : montants écrits à la main (Wily), lien de Vorausblick.jsx (l'outil ne lisait pas `ladenNachDerLage`), action `kaution_zurueckgenommen` sans nom.

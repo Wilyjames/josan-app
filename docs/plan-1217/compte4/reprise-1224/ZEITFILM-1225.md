@@ -111,3 +111,21 @@ Rien d'autre d'important sur la machine, sauf une lecture git pendant la premiè
 - Pas encore : la cible de 60 images à 1440 n'est pas tenue tout à fait ; au téléphone une figure peut attendre 0,17 s ; la page elle-même est plus lente qu'avant, surtout à l'arrivée de nouvelles données (0,3 à 0,9 s).
 - « Jetzt » : aucune figure ne se déplace pendant presque toute la mesure. C'est attendu dans la base d'essai (soir du 25.12., personne en route) : le film ne montre que des faits. Wiedergabe : 5 à 7 % du temps sans mouvement, surtout pendant qu'une maison est ouverte.
 - Essais courts, seuls : test-77-zeitfilm 24/24, test-90 14/14, test-91 22/22, à 1440 et 390.
+
+## Mesure de l'app montée, 26.12., 05:45 (LOTS-VILLE, page 4af83f3c5f9, app d15356eb101 ; 390, processeur ÷ 4, 5 minutes, vrais appuis)
+Un seul passage par ligne, pas encore trois. Machine calme.
+
+| Mode | | Avant (page 018a928177b, 02:00) | Après | But |
+|---|---|---|---|---|
+| Jetzt | page | 54,8/s | 47,3/s | 50 |
+| Jetzt | figures | 57,1/s | 57,2/s | 50 |
+| Jetzt | plus long arrêt | 428 ms | 534 ms | 200 |
+| Wiedergabe | page | 31,2/s | 44,3/s | 50 |
+| Wiedergabe | figures | 51,6/s | 54,9/s | 50 |
+| Wiedergabe | plus long arrêt | 760 ms (1 099 ms au 3e passage) | 661 ms | 200 |
+
+- L'instrument a changé entre les deux colonnes de Wiedergabe : il ne mesure plus la place des figures dans la page. Avec l'ancien instrument, la même page donnait 40,8/s.
+- « Jetzt » est moins bon qu'à 02:00 ; un seul passage de chaque, la cause n'est pas cherchée.
+- Réparé : environ 90 figurines invisibles recalculées à chaque image (calcul de style 31 → 6 % du temps, calques 45 → 2 %).
+- Ce qui reste, d'après la trace : le ramasse-miettes du navigateur (un passage de 326 ms, 235 à 280 Mo occupés) et la construction de la nouvelle ville cachée, environ 8 s à 26 images/s, une fois par minute dans la base d'essai.
+- `zwilling:zeitfilm_1225` reste éteinte : le but n'est pas atteint.

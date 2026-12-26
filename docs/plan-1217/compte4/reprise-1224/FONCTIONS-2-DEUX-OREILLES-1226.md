@@ -44,3 +44,21 @@ Quand l'appareil reconnaît une phrase entière de la maison, elle est juste 232
 
 ## Pas prouvé
 L'appel réel à Cloudflare ; une vraie voix d'ici ; un vrai téléphone . Les trois accents sont des voix de synthèse. Pas d'« avant » joué dans l'app pour les phrases neuves.
+
+## Les phrases courantes des Mitarbeiter avec accent fort (26.12.)
+Dans l'app du Mitarbeiter à 390, son joué dans le vrai chemin du micro, réponse du serveur rejouée (Whisper turbo local). 24 phrases (krank, getankt, Tankbeleg, Schaden, zu spät, Schicht bestätigen, Urlaub, Material fehlt, Unfall, Handschuhe, Vorschuss…) × 7 voix fabriquées. « Avant » = train 59.
+
+| voix | avant : juste / bon bouton / à côté ou faux / pas compris | après |
+|---|---|---|
+| français a | 10 / 4 / 7 / 3 | 21 / 3 / 0 / 0 |
+| français b | 12 / 1 / 6 / 5 | 19 / 5 / 0 / 0 |
+| turc | 18 / 1 / 3 / 2 | 24 / 0 / 0 / 0 |
+| polonais p | 18 / 1 / 5 / 0 | 24 / 0 / 0 / 0 |
+| polonais q | 17 / 1 / 6 / 0 | 23 / 1 / 0 / 0 |
+| arabe r | 12 / 2 / 5 / 5 | 17 / 7 / 0 / 0 |
+| arabe w | 9 / 3 / 6 / 6 | 19 / 5 / 0 / 0 |
+| **ensemble (168)** | **96 / 13 / 38 / 21** | **147 / 21 / 0 / 0** |
+
+Temps entre la fin de la phrase et la réponse (milieu, par voix) : 1,8 à 2,6 s après, 1,9 à 3,6 s avant.
+
+Ces 24 phrases et ces voix ont servi au réglage : ce n'est pas une mesure sur des phrases neuves. Les phrases hors sujet (« Der Hund bellt vor der Tür ») se comportent comme avant : elles peuvent encore ouvrir une carte à confirmer. Pas prouvé : vraie voix, vrai Cloudflare, vrai téléphone.

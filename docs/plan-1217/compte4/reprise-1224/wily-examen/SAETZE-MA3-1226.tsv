@@ -1,0 +1,198 @@
+g:aufgabe	ma3	hier in testdorf geht nix mehr weiter der bagger hat hydraulik leck
+nachricht-senden	ma3	sag em linus er soll de schlissel mitbringe
+nachricht-senden	ma3	schreib alle leut wo morge in testdorf sin mir fange erscht um achte a
+g:aufgabe	ma3	de enno is heit frieher heem gange um zwei
+g:ist-aendern	ma3	trag ein linus war gestern elf stunden da nicht acht
+fz-f6	ma3	kannst du gucken wer morgen den kombi hat
+g:aufgabe	ma3	wir brauchen für morgen noch zehn baken und zwei rollen flatterband in testdorf
+g:aufgabe	ma3	die lampen von gestern liegen noch in testdorf soll wer abholen
+josan-wache	ma3	chef vom kunden will morgen um neun mit mir reden mach ne erinnerung
+g:aufgabe	ma3	gleis drei is fertig sag das der einsatzleitung
+g:aufgabe	ma3	regen seit zehn uhr wir stehen
+g:aufgabe	ma3	der sipo ist nicht gekommen ich kann nicht anfangen
+g:fragen	ma3	wo bleibt der material lkw
+g:aufgabe	ma3	ln für heute kann ich noch nicht machen kunde ist weg
+g:aufgabe	ma3	kunde hat unterschrieben ln ist fertig
+g:aufgabe	ma3	kunde will nicht unterschreiben
+g:aufgabe	ma3	der kunde sagt es fehlen zwei stunden auf dem zettel
+g:aufgabe	ma3	mach mal ne aufgabe für cleo bis freitag soll sie die psa listen fertig machen
+koo-f20	ma3	was muss ich heute noch erledigen
+koo-f20	ma3	alle aufgaben von linus zeigen
+koo-f20	ma3	hat cleo ihre aufgabe schon fertig
+nachricht-senden	ma3	erinner cleo nochmal an die liste
+pers-f32	ma3	wer war letzte woche am meisten krank
+g:aufgabe	ma3	bruno kommt ab januar in mein team
+g:aufgabe	ma3	ich will bruno in meinem team haben
+g:aufgabe	ma3	kannst du enno morgen woanders hinschicken der kann nicht mit linus
+g:aufgabe	ma3	linus und enno haben streit
+g:fragen	ma3	bin selber krank wer übernimmt
+g:fragen	ma3	ich hab morgen arzt um zehn komm später
+g:fragen	ma3	ich brauch urlaub vom vierten bis achten januar
+g:fragen	ma3	meine stunden von gestern fehlen
+plan-f1	ma3	schick mir den plan von nächster woche
+pro-f13	ma3	wann ist die nächste sperrpause in testdorf
+plan-f23	ma3	darf bruno als sakra arbeiten
+pers-f12	ma3	bei wem läuft der sipo schein bald ab
+g:unterweisung	ma3	unterweisung für den neuen heute gemacht der heißt cleo
+g:abweichung	ma3	einer hat ohne weste gearbeitet in testdorf schreib das auf
+g:aufgabe	ma3	zaun in musterstadt is umgefallen vom wind
+g:nk-erledigt	ma3	die maßnahme mit dem zaun ist erledigt
+g:aufgabe	ma3	kleiner unfall in testdorf keiner verletzt bagger hat zaun gestreift
+g:aufgabe	ma3	bus springt nicht an wir kommen später nach testdorf
+g:aufgabe	ma3	tankkarte vom kombi zwei geht nicht
+fg-f1	ma3	wer fährt morgen nach testdorf
+g:aufgabe	ma3	enno soll linus morgen mitnehmen
+g:aufgabe	ma3	im hotel is keine heizung sagen die jungs
+plan-f2	ma3	wochenende arbeiten wer kann
+g:po_runde	ma3	frag mal in die runde wer samstag kann
+g:po_zusage	ma3	cleo hat samstag zugesagt
+g:aufgabe	ma3	linus hat abgesagt für morgen
+g:aufgabe	ma3	schreib dem büro dass wir morgen fertig werden in testdorf
+g:bericht	ma3	bericht für diese woche alles gut nur zwei tage regen
+kom-f1	ma3	lies mir meine nachrichten vor
+kom-f1	ma3	was hat die einsatzleitung geschrieben
+nachricht-senden	ma3	antworte linus ja passt
+josan-wache	ma3	stell den wecker auf halb sechs
+g:ma_nachricht	ma3	sperrung steht noch nicht ich kann nicht freigeben
+g:ma_problem	ma3	gleis is noch nicht gesperrt was soll ich machen
+g:ma_problem	ma3	fahrdienstleiter geht net ans telefon
+g:ma_nachricht	ma3	sperrpause ist kürzer bis vier statt fünf
+g:ma_nachricht	ma3	sperrung wurde aufgehoben wir gehen raus
+g:ma_leute	ma3	mir fehlt ein sipo
+g:ma_problem	ma3	der sipo is müd der kann nimmer
+g:ma_problem	ma3	sipo hat keinen ausweis dabei
+g:ma_problem	ma3	einer von der baufirma läuft ohne weste rum
+g:ma_nachricht	ma3	baufirma hört nicht auf mich
+g:ma_problem	ma3	die bagger fahren zu nah am gleis
+g:ma_anliegen	ma3	horn geht nicht
+g:ma_problem	ma3	rottenwarnanlage piept dauernd
+g:ma_problem	ma3	akku von der warnanlage leer
+g:ma_nachricht	ma3	ich brauch den sicherungsplan
+g:ma_nachricht	ma3	wo find ich die betra
+ma-f17	ma3	wer is heut mein sipo
+ma-f9	ma3	wie heißt der ansprechpartner von der bahn
+g:ma_nachricht	ma3	belehrung gemacht alle fünf haben unterschrieben
+g:ma_nachricht	ma3	zwei neue leute muss ich einweisen
+g:ma_nachricht	ma3	der neue versteht kein deutsch
+g:ma_problem	ma3	nebel man sieht nix mehr
+g:ma_problem	ma3	gewitter kommt wir unterbrechen
+g:ma_problem	ma3	glatteis am bahnsteig
+g:ma_nachricht	ma3	licht reicht nicht zum arbeiten
+g:ma_nachricht	ma3	strecke eine stunde später gesperrt
+g:ma_nachricht	ma3	kann ich heute länger bleiben bis zehn
+g:ma_nachricht	ma3	ablösung kommt nicht
+g:ma_nachricht	ma3	wann kommt meine ablösung
+g:ma_nachricht	ma3	hab seit zehn stunden dienst ich brauch ablösung
+g:ma_nachricht	ma3	muss mal kurz weg wer übernimmt
+g:ma_nachricht	ma3	polizei ist da
+g:ma_nachricht	ma3	kontrolleur von der bahn steht hier
+g:ma_problem	ma3	kunde will dass wir weiter machen ohne sperrung
+g:ma_feierabend	ma3	ln für heute schicht vorbei kunde hat unterschrieben
+g:ma_buch	ma3	bautagebuch eintrag sperrung um neun aufgehoben
+g:ma_buch	ma3	schreib ins bautagebuch zwei stunden wartezeit
+g:ma_nachricht	ma3	heute war alles ruhig
+g:ma_nachricht	ma3	bin auf posten
+g:ma_nachricht	ma3	schicht übergabe an cleo gemacht
+g:ma_nachricht	ma3	gleis wieder frei gemeldet
+ma-f14	ma3	meine sakra prüfung läuft ab
+ma-f28	ma3	wann muss ich zur fortbildung
+g:ma_nachricht	ma3	tauglichkeit ist abgelaufen
+g:ma_nachricht	ma3	kann ich morgen als sipo statt sakra
+g:ma_krank	ma3	ich mach morgen nicht sakra bin nicht fit
+g:ma_anliegen	ma3	brauch neue batterien für die lampe
+g:ma_anliegen	ma3	warnweste is zerrissen
+g:ma_nachricht	ma3	messgerät vergessen
+g:ma_problem	ma3	keine toilette auf der baustelle
+g:ma_nachricht	ma3	parken geht nicht alles zu
+g:ma_nachricht	ma3	treffpunkt is falsch da is keiner
+g:ma_frage	ma3	bitte ruft mich sofort an es ist dringend
+g:ma_nachricht	ma3	chef ich komm heut net mei kind is krank
+g:ma_spaeter	ma3	bus hat verspätung bin so viertel nach sieben da
+g:ma_nachricht	ma3	hab den falschen zug genommen
+ma-f1	ma3	wo muss ich morgen hin
+ma-f20	ma3	adresse nochmal schicken
+ma-f2	ma3	wann is morgen treffpunkt
+ma-f8	ma3	wer holt mich morgen ab
+g:ma_nachricht	ma3	kann mich wer mitnehmen morgen
+g:ma_nachricht	ma3	ich steh am treffpunkt keiner da
+g:ma_feierabend	ma3	bin fertig für heute
+g:ma_nachricht	ma3	pause vergessen einzutragen
+g:ma_ist	ma3	heute eine stunde länger gemacht
+g:ma_ist	ma3	gestern warens zehn stunden nicht acht
+g:ma_zeit_falsch	ma3	meine stunden vom november stimmen net
+ma-f13	ma3	wo is meine lohnabrechnung
+g:ma_anliegen	ma3	geld is noch nicht da
+g:ma_anliegen	ma3	hab neue bankverbindung
+g:ma_daten	ma3	bin umgezogen
+g:ma_daten	ma3	neue handynummer hab ich
+g:ma_urlaub	ma3	will urlaub vom 2. bis 13. februar
+ma-f6	ma3	wie viel urlaub hab ich noch
+g:ma_antrag_weg	ma3	urlaub doch nicht nehmen
+g:ma_verf_nein	ma3	kann samstag nicht
+g:ma_verf_ja	ma3	samstag kann ich arbeiten
+g:ma_tausch	ma3	will mit enno tauschen am montag
+g:ma_krank	ma3	krank bis freitag schein kommt
+g:ma_nachricht	ma3	bin wieder da ab montag
+g:ma_krank	ma3	rücken kaputt kann nicht heben
+g:ma_anliegen	ma3	sicherheitsschuhe brauch ich größe 44
+g:ma_anliegen	ma3	handschuhe sind alle
+g:ma_panne	ma3	auto macht komische geräusche
+g:ma_panne	ma3	reifen platt
+g:ma_nachricht	ma3	tank leer karte geht nicht
+g:ma_tank_notfall	ma3	hab getankt 62 euro
+g:ma_beleg_verloren	ma3	quittung verloren
+ma-f7	ma3	wo ist mein hotel heut nacht
+g:ma_unterkunft	ma3	im zimmer kein warmwasser
+g:ma_nachricht	ma3	hotel sagt keine buchung
+ma-f7	ma3	zimmer schlüssel wo bekommen
+g:ma_frage	ma3	chef soll mich anrufen
+ma-f22	ma3	nummer vom teamleiter
+ma-f1	ma3	was steht heute an
+ma-f1	ma3	wie lang geht die schicht morgen
+ma-f1	ma3	nächste woche nachtschicht oder tag
+g:ma_nachricht	ma3	ich will keine nachtschicht mehr
+g:ma_nachricht	ma3	kann ich nächste woche nur früh
+g:ma_nachricht	ma3	muss dienstag zum amt
+g:ma_nachricht	ma3	hab um drei arzttermin muss früher weg
+g:ma_nachricht	ma3	frau kriegt baby bin im krankenhaus
+g:ma_anliegen	ma3	oma gestorben beerdigung donnerstag
+g:ma_anliegen	ma3	brauch bescheinigung für jobcenter
+g:ma_anliegen	ma3	mein führerschein ist weg
+g:ma_nachricht	ma3	aufenthaltstitel verlängert soll ich schicken
+g:ma_problem	ma3	werkzeug wurde geklaut
+g:ma_nachricht	ma3	bohrmaschine geht nicht mehr
+g:ma_nachricht	ma3	enno hat sein helm bei mir vergessen
+g:ma_anliegen	ma3	kollege redet schlecht mit mir
+g:ma_anliegen	ma3	app zeigt falsche schicht
+g:ma_selbst	ma3	passwort vergessen
+g:ma_problem	ma3	zwei leute von der firma haben keinen helm
+g:ma_problem	ma3	da rennt einer ohne helm auf der baustelle
+g:ma_problem	ma3	kollege ohne weste
+g:ma_anliegen	ma3	ich steh ohne weste da
+g:ma_nachricht	ma3	ich hab meine weste vergessen
+g:ma_problem	ma3	fdl meldet sich nicht
+g:ma_problem	ma3	stellwerk geht keiner ran
+g:ma_problem	ma3	warnanlage spinnt schon wieder
+g:ma_problem	ma3	starker sturm hier
+g:ma_spaeter	ma3	wegen nebel komm ich später
+g:ma_nachricht	ma3	die ablösung ist noch nicht da
+g:ma_nachricht	ma3	wann werd ich abgelöst
+g:ma_nachricht	ma3	hat jemand die betra
+ma-f17	ma3	wer is morgen sakra
+ma-f17	ma3	wer ist der sipo heute
+g:ma_nachricht	ma3	darf ich morgen lieber später anfangen
+g:ma_nachricht	ma3	kann ich am freitag statt samstag arbeiten
+g:ma_nachricht	ma3	kann uns wer abholen
+g:ma_anliegen	ma3	lohn immer noch nicht drauf
+ma-f20	ma3	adresse bitte
+ma-f1	ma3	schick mir nochmal die adresse von morgen
+g:ma_nachricht	ma3	komme ab dienstag wieder
+g:ma_nachricht	ma3	muss um zwei zum zahnarzt geh früher
+ma-f7	ma3	wo schlaf ich heute
+ma-f7	ma3	wie heißt das hotel
+g:ma_anliegen	ma3	teamleiter schreit mich an
+g:ma_urlaub	ma3	frei vom 5. bis 9. april bitte
+g:ma_krank	ma3	krank vom 28. dezember bis 3. januar
+g:ma_nachricht	ma3	gleis drei gesperrt
+g:ma_nachricht	ma3	kann ich heute eine stunde länger arbeiten
+g:ma_problem	ma3	nebel
