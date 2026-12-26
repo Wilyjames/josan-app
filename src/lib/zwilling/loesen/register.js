@@ -41,8 +41,9 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
   const l0 = dingeRein(dinge); if (!l0.length) return [];
   const l1 = sachen(ursache, l0, wer);
   const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.filter((d) => !kopf(d, l1)).length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => (!d.fuer || (!l.aufgabe && !/aufgabe/iu.test(String(l.porte)))) && (!geht || geht(l, d, zeile))) })).filter((x) => x.dinge.length);
-  const auf = aufgabeFuer(ursache, l0, wer), alle0 = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
-  const alle = zeile || !alle0.length || !dossierAn() ? alle0 : [...alle0, ...weitereFuer(ursache, l0, wer, alle0.length).map((loesung) => ({ loesung, dinge: l0 }))];   // zwilling:dossier_1225 : eine Lösung und zwei andere Wege, in jedem Fenster
+  // « Anderer Grund », « Zur Kenntnis » : ist die Sache bekannt, geht die Aufgabe an deren Dienst, nicht an die Geschäftsführung (SMART-3, 26.12.)
+  const meint = ALLGEMEIN.has(ursache) && new Set(l1.map((d) => d.u)).size === 1 ? l1[0].u : ursache, auf = aufgabeFuer(meint, l0, wer), alle0 = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
+  const alle = zeile || !alle0.length || !dossierAn() ? alle0 : [...alle0, ...weitereFuer(meint, l0, wer, alle0.length).map((loesung) => ({ loesung, dinge: l0 }))];   // zwilling:dossier_1225 : eine Lösung und zwei andere Wege, in jedem Fenster
   // la principale : la première du fichier ; une autre la remplace si elle règle plus de choses et d'autres choses (9 Nachweise avant 1 TÜV). Dans une fenêtre à plusieurs causes, ses alternatives la suivent
   const rang = (x) => (HART.test(x.loesung.id) ? 2 : x.loesung.aufgabe ? 1 : 0), gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
   const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste); let i = beste ? alle.indexOf(beste) : alle.reduce((b, x, k) => (rang(x) < rang(alle[b]) ? k : b), 0);
