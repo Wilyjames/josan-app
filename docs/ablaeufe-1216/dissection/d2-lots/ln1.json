@@ -897,12 +897,17 @@
    ]
   },
   "src/modules/ln/components/LnLage.jsx": {
-   "lignes": 31,
+   "lignes": 32,
    "tranches": [
     [
      1,
      31,
      "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     32,
+     32,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen sur state:ln et state:lnanfragen : une lecture tombée remplace la phrase par LUECKE_TEXT et vide les points et le menu ; un nombre « fehlen » non lu n'est plus montré. Lecture seule."
     ]
    ]
   },
@@ -1023,6 +1028,16 @@
      1,
      52,
      "Neuf, lu en entier le 2026-12-26 : Les portes sakra_kanal_schreiben et sakra_kanal_gelesen pour un Sakra de l'app, sous la clé ln:sakra_schreibt_1226 ; rufMerker garde une clé par message, tuerZu distingue un refus d'une panne, sakraZahl dit combien reçoivent"
+    ]
+   ]
+  },
+  "src/modules/ln/sakraWarten1226.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 2026-12-26 : Liste d'attente du Sakra-Kanal (lib/warteliste.js, préfixe josan:ln:sakra:warten:, avec essai régulier) sous netz:nicht_warten_1226 : le message est gardé, puis envoyé par sakraSchreiben avec son id comme clé `ruf`, que le serveur reconnaît contre le doublon. Des pièces, seul l'id est gardé. Aucun droit jugé ici : la porte sakraTuer1226 et le serveur jugent."
     ]
    ]
   }

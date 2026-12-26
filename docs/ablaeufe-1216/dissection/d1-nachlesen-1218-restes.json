@@ -823,12 +823,17 @@
    ]
   },
   "src/modules/maTeamB1/SpracheText.jsx": {
-   "lignes": 24,
+   "lignes": 25,
    "tranches": [
     [
      1,
      24,
      "Neuf, lu en entier le 2026-12-26 : « Als Text lesen » demande une fois l'accord avant d'envoyer le son, montre le texte avec l'avertissement d'erreurs d'écoute, dit une panne, et peut confier le texte à Wily ; rien n'est gardé"
+    ],
+    [
+     25,
+     25,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Paramètre buero : la même brique sert au bureau, avec les classes km-ton-text et les ancres team.* ; sans lui, classes et ancres ma-team.* d'hier. La question avant l'envoi du son à Cloudflare et le bouton « Wily damit beauftragen » sont les mêmes des deux côtés."
     ]
    ]
   },
@@ -859,6 +864,36 @@
      108,
      108,
      "Changement depuis le registre, relu le 2026-12-26 (diff entier) : La vue du groupe porte aussi « an », les autres membres, pour que Wily dise à combien de personnes un message part avant le oui"
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommAudio.jsx": {
+   "lignes": 70,
+   "tranches": [
+    [
+     66,
+     70,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Sous chat:sprache_als_text_1226 et une fois le son chargé, la bulle montre « Als Text lesen » (SpracheText, buero) ; le son vient de ladeDatei, un son illisible lève « Ton nicht lesbar ». Le contexte TonZuWily donne le geste « Wily damit beauftragen », seulement si la fenêtre de Wily est là. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/EntscheidungsSicht.jsx": {
+   "lignes": 300,
+   "tranches": [
+    [
+     300,
+     300,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen : quand une lecture est tombée et rend une liste vide, la ligne calme devient un avertissement, comme pour une source muette ; plus de faux « tout va bien ». Lecture seule, aucun geste ajouté."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/Entscheidungsfeld.jsx": {
+   "lignes": 790,
+   "tranches": [
+    [
+     790,
+     790,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen : si une lecture est tombée, le champ vide porte ef-warn et, sous le filtre « stumm », dit « Gerade ist nicht alles geladen. Hier kann etwas fehlen. » au lieu de « Alle Quellen haben geantwortet. ». Aucun geste ni droit changé."
     ]
    ]
   }

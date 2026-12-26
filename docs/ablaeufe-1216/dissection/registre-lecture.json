@@ -257,7 +257,7 @@
    ]
   },
   "src/modules/bautagebuch/repository.js": {
-   "lignes": 170,
+   "lignes": 204,
    "tranches": [
     [
      1,
@@ -268,6 +268,11 @@
      100,
      170,
      "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
+    ],
+    [
+     171,
+     204,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Sous netz:nicht_warten_1226, speichern range la feuille sur l'appareil avant l'envoi (zuerstGelegt), attend au plus gesteHoechstens puis dit « wartet » ; l'envoi continue. `fliegt` évite un double envoi ; un refus rend l'erreur, ou va parmi les refus avec son motif s'il arrive trop tard ; une feuille plus récente n'est pas touchée. Un essai toutes les 30 s tant qu'une feuille attend. Clé éteinte : le chemin d'hier."
     ]
    ]
   },
@@ -982,7 +987,7 @@
    ]
   },
   "src/modules/ln/components/LnLage.jsx": {
-   "lignes": 31,
+   "lignes": 32,
    "tranches": [
     [
      1,
@@ -993,6 +998,11 @@
      1,
      31,
      "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     32,
+     32,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen sur state:ln et state:lnanfragen : une lecture tombée remplace la phrase par LUECKE_TEXT et vide les points et le menu ; un nombre « fehlen » non lu n'est plus montré. Lecture seule."
     ]
    ]
   },
@@ -2496,6 +2506,16 @@
     ]
    ]
   },
+  "src/modules/ln/sakraWarten1226.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 2026-12-26 : Liste d'attente du Sakra-Kanal (lib/warteliste.js, préfixe josan:ln:sakra:warten:, avec essai régulier) sous netz:nicht_warten_1226 : le message est gardé, puis envoyé par sakraSchreiben avec son id comme clé `ruf`, que le serveur reconnaît contre le doublon. Des pièces, seul l'id est gardé. Aucun droit jugé ici : la porte sakraTuer1226 et le serveur jugent."
+    ]
+   ]
+  },
   "src/modules/ln/speicherFreigabe.js": {
    "lignes": 44,
    "tranches": [
@@ -3322,12 +3342,17 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 41,
+   "lignes": 42,
    "tranches": [
     [
      1,
      41,
      "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     42,
+     42,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useNichtGelesen sur state:projekte : si la lecture est tombée ET qu'aucun projet n'est là, la carte dit LUECKE_TEXT au lieu de « Hier ist gerade nichts zu tun. ». Des projets déjà là gardent leur phrase. Lecture seule."
     ]
    ]
   },
@@ -7837,7 +7862,7 @@
    ]
   },
   "src/modules/tagesbericht/components/TagEditor.jsx": {
-   "lignes": 1402,
+   "lignes": 1411,
    "tranches": [
     [
      1,
@@ -7873,6 +7898,11 @@
      1205,
      1402,
      "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1403,
+     1411,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : paketVon rend ce que speichern enverrait du jour, ou null (rien de changé, conflit, heure incomplète, jour futur sans choix). Sous netz:nicht_warten_1226 le brouillon le garde dans `senden`, pour partir à la réouverture. editorOffen signale l'éditeur ouvert et se referme au démontage, pour que le renvoi ne passe pas en même temps ; en lecture seule, rien."
     ]
    ]
   },
@@ -8257,12 +8287,27 @@
    ]
   },
   "src/modules/tagesbericht/entwurfAblage.js": {
-   "lignes": 149,
+   "lignes": 178,
    "tranches": [
     [
      1,
      149,
      "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     150,
+     178,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : Ajouts sous netz:nicht_warten_1226 : compteur d'éditeurs ouverts (editorOffen, fermeture une seule fois), zuSendende (les brouillons du profil, non expirés, qui portent date et jour), et nachsendenBald, lancé 5 s après l'ouverture et 2,5 s après le retour du réseau, qui charge entwurfSenden.js seulement si un brouillon existe et qu'aucun éditeur n'est ouvert."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/entwurfSenden.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 2026-12-26 : entwuerfeNachsenden : un seul passage à la fois, seulement pour le profil de la session (sinon une fois à la connexion). Chaque brouillon part par tagesberichtRepository.tagSchreiben avec la version lue ; il s'efface seulement quand le serveur a écrit et gardé « geplant ». Refus avec code : `senden` part, la saisie reste. Sans réseau, ou brouillon changé entre-temps : rien n'est effacé. S'arrête si un éditeur s'ouvre."
     ]
    ]
   },
