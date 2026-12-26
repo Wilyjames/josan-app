@@ -202,3 +202,20 @@ Regardées toutes, sur image ; aucune à 360, aucun vrai téléphone.
 | Rangée de propositions au-dessus du champ, à 390 | **elle glisse au doigt** (lu dans `gespraech.css`, `overflow:auto hidden`, pas essayé au doigt) | rien ne le montre : la phrase s'arrête net au bord. Un fondu à droite suffirait |
 | Texte d'erreur du mot de passe (n46-2) | **NON** | il dit à l'Administrator « setzt der Administrator … **dein** Passwort zurück », alors qu'il s'agit d'une autre personne. Le texte vient de l'écran « Passwort vergessen » (`rechte/zuruecksetzen.js`), repris par `voll1224/konto.js` |
 <!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Leitstand au téléphone -->
+## Le nouveau Leitstand (`zwilling:leitstand_1226`) à 390, sur les images du bus
+Vu : `leitstand-vorher-ohne-mit.webp` (CSS-BUERO), `zeitleiste-ohne-zeitfilm-390`, `zeitleiste-liste-390`, `instrumente-vorher-nachher-390` (JUMEAU-2, SMART-3), `leit-nach-390-echt` (JUMEAU-1). Des parties séparées : la version réunie, 360 et un vrai téléphone n'ont pas été vus.
+
+**Verdict : pas encore.** L'aspect est premium (« Jetzt entscheiden », la feuille, les boutons) ; cinq points avant d'allumer :
+
+| Point | Ce qu'on voit | Proposition |
+|---|---|---|
+| 1. Le nombre se contredit | même heure (14:03), même banc : l'ancien haut dit **15** Schichten in Gefahr et 29 ohne Zusage, le nouveau dit **26** in Gefahr et 27 ohne Zusage | un seul calcul, ou dire ce que 26 compte |
+| 2. Cinq instruments sur neuf ne se devinent plus | la bande montre exactement quatre instruments ; avant, « Empfehlu… » coupé montrait qu'il y en a d'autres | laisser le cinquième dépasser, ou un fondu à droite |
+| 3. Titres coupés dans la liste | « 2 Nachweise sind abgelaufen, gebraucht he… », « Prüfungsschein Bahnerder ist abgelaufen, g… » | deux lignes, comme l'ancienne liste |
+| 4. Zeitleiste : ronds sans jour | deux ronds entre « Mi » et « Do » n'ont pas de nom | nommer l'heure ou le jour, ou les grouper |
+| 5. Phrase du haut sur la ville | « 26 Schichten in Gefahr » est posée sur les lignes de la carte, une ligne traverse le « 26 » | un voile sombre derrière, comme à 1440 |
+
+Rappel de COORD : les trois chiffres du haut disparaissent et la suite passe derrière « Alle » ; le Chef doit voir l'image avant la production.
+<!-- /MA-TELEFON -->

@@ -1,0 +1,4310 @@
+[
+{
+"id": "std-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-mater",
+"drole": "material",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden wurden im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-mater",
+"drole": "material",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "std-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden wurden im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-mater",
+"drole": "material",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Enno Sandmark im Dezember gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-mater",
+"drole": "material",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdp-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Enno Sandmark im November gearbeitet?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-mater",
+"drole": "material",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden waren im Dezember in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-mater",
+"drole": "material",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "stdb-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden waren im November in Musterstadt Gbf?",
+"weg": "plan-f40"
+},
+{
+"id": "sch-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-mater",
+"drole": "material",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-d-qm",
+"drole": "qm",
+"satz": "Wie viele Schichten gab es im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-mater",
+"drole": "material",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "sch-n-qm",
+"drole": "qm",
+"satz": "Wie viele Schichten gab es im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-mater",
+"drole": "material",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-d-qm",
+"drole": "qm",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im Dezember?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-mater",
+"drole": "material",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "schp-n-qm",
+"drole": "qm",
+"satz": "Wie viele Schichten hatte Arvid Brachfeld im November?",
+"weg": "plan-f13"
+},
+{
+"id": "nacht-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-mater",
+"drole": "material",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-d-qm",
+"drole": "qm",
+"satz": "Wie viele Nachtschichten gab es im Dezember?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-mater",
+"drole": "material",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "nacht-n-qm",
+"drole": "qm",
+"satz": "Wie viele Nachtschichten gab es im November?",
+"weg": "plan-f50"
+},
+{
+"id": "ausf-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-mater",
+"drole": "material",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-d-qm",
+"drole": "qm",
+"satz": "Wie viele Ausfälle hatten wir im Dezember?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-mater",
+"drole": "material",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "ausf-n-qm",
+"drole": "qm",
+"satz": "Wie viele Ausfälle hatten wir im November?",
+"weg": "plan-f27"
+},
+{
+"id": "offen-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-mater",
+"drole": "material",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-d-qm",
+"drole": "qm",
+"satz": "Wie viele Posten waren im Dezember unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-mater",
+"drole": "material",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "offen-n-qm",
+"drole": "qm",
+"satz": "Wie viele Posten waren im November unbesetzt?",
+"weg": "plan-f26"
+},
+{
+"id": "krank-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Krankheitstage gab es im Dezember?",
+"weg": "pers-f19"
+},
+{
+"id": "krank-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Krankheitstage gab es im Dezember?",
+"weg": "pers-f19"
+},
+{
+"id": "krank-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Krankheitstage gab es im Dezember?",
+"weg": "pers-f19"
+},
+{
+"id": "krank-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Krankheitstage gab es im November?",
+"weg": "pers-f19"
+},
+{
+"id": "krank-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Krankheitstage gab es im November?",
+"weg": "pers-f19"
+},
+{
+"id": "krank-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Krankheitstage gab es im November?",
+"weg": "pers-f19"
+},
+{
+"id": "krankp-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tage war Enno Sandmark im Dezember krank?",
+"weg": "pers-f32"
+},
+{
+"id": "krankp-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Tage war Enno Sandmark im Dezember krank?",
+"weg": "pers-f32"
+},
+{
+"id": "krankp-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tage war Enno Sandmark im Dezember krank?",
+"weg": "pers-f32"
+},
+{
+"id": "krankp-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tage war Enno Sandmark im November krank?",
+"weg": "pers-f32"
+},
+{
+"id": "krankp-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Tage war Enno Sandmark im November krank?",
+"weg": "pers-f32"
+},
+{
+"id": "krankp-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tage war Enno Sandmark im November krank?",
+"weg": "pers-f32"
+},
+{
+"id": "quote-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-lohn",
+"drole": "lohn",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-mater",
+"drole": "material",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-lnb",
+"drole": "lnb",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-unter",
+"drole": "unterkunft",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-d-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Krankenstand im Dezember?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-lohn",
+"drole": "lohn",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-mater",
+"drole": "material",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-lnb",
+"drole": "lnb",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-unter",
+"drole": "unterkunft",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "quote-n-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Krankenstand im November?",
+"weg": "wi-f36"
+},
+{
+"id": "url-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-d-qm",
+"drole": "qm",
+"satz": "Wie viele Urlaubstage wurden im Dezember genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "url-n-qm",
+"drole": "qm",
+"satz": "Wie viele Urlaubstage wurden im November genommen?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-d-qm",
+"drole": "qm",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im Dezember?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "urlp-n-qm",
+"drole": "qm",
+"satz": "Wie viele Urlaubstage hatte Arvid Brachfeld im November?",
+"weg": "pers-f34"
+},
+{
+"id": "ma-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Mitarbeiter haben wir?",
+"weg": "pers-f9"
+},
+{
+"id": "ma-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Mitarbeiter haben wir?",
+"weg": "pers-f9"
+},
+{
+"id": "ma-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Mitarbeiter haben wir?",
+"weg": "pers-f9"
+},
+{
+"id": "ma-x-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Mitarbeiter haben wir?",
+"weg": "pers-f9"
+},
+{
+"id": "ma-x-qm",
+"drole": "qm",
+"satz": "Wie viele Mitarbeiter haben wir?",
+"weg": "pers-f9"
+},
+{
+"id": "ueb-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Überstunden gab es im Dezember?",
+"weg": "lohn-f8"
+},
+{
+"id": "ueb-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Überstunden gab es im Dezember?",
+"weg": "lohn-f8"
+},
+{
+"id": "ueb-d-qm",
+"drole": "qm",
+"satz": "Wie viele Überstunden gab es im Dezember?",
+"weg": "lohn-f8"
+},
+{
+"id": "ueb-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Überstunden gab es im November?",
+"weg": "lohn-f8"
+},
+{
+"id": "ueb-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Überstunden gab es im November?",
+"weg": "lohn-f8"
+},
+{
+"id": "ueb-n-qm",
+"drole": "qm",
+"satz": "Wie viele Überstunden gab es im November?",
+"weg": "lohn-f8"
+},
+{
+"id": "lohn-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Löhne im Dezember?",
+"weg": "lohn-f30"
+},
+{
+"id": "lohn-d-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Löhne im Dezember?",
+"weg": "lohn-f30"
+},
+{
+"id": "lohn-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Löhne im November?",
+"weg": "lohn-f30"
+},
+{
+"id": "lohn-n-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Löhne im November?",
+"weg": "lohn-f30"
+},
+{
+"id": "lohnp-d-chefi",
+"drole": "chefin",
+"satz": "Was hat Arvid Brachfeld im Dezember verdient?",
+"weg": "lohn-f14"
+},
+{
+"id": "lohnp-d-lohn",
+"drole": "lohn",
+"satz": "Was hat Arvid Brachfeld im Dezember verdient?",
+"weg": "lohn-f14"
+},
+{
+"id": "lohnp-n-chefi",
+"drole": "chefin",
+"satz": "Was hat Arvid Brachfeld im November verdient?",
+"weg": "lohn-f14"
+},
+{
+"id": "lohnp-n-lohn",
+"drole": "lohn",
+"satz": "Was hat Arvid Brachfeld im November verdient?",
+"weg": "lohn-f14"
+},
+{
+"id": "zus-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Zuschläge im Dezember?",
+"weg": "lohn-f21"
+},
+{
+"id": "zus-d-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Zuschläge im Dezember?",
+"weg": "lohn-f21"
+},
+{
+"id": "zus-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Zuschläge im November?",
+"weg": "lohn-f21"
+},
+{
+"id": "zus-n-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Zuschläge im November?",
+"weg": "lohn-f21"
+},
+{
+"id": "spes-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Spesen im Dezember?",
+"weg": "lohn-f19"
+},
+{
+"id": "spes-d-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Spesen im Dezember?",
+"weg": "lohn-f19"
+},
+{
+"id": "spes-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Spesen im November?",
+"weg": "lohn-f19"
+},
+{
+"id": "spes-n-lohn",
+"drole": "lohn",
+"satz": "Wie hoch waren die Spesen im November?",
+"weg": "lohn-f19"
+},
+{
+"id": "vor-d-chefi",
+"drole": "chefin",
+"satz": "Wie viel Vorschuss wurde im Dezember ausgezahlt?",
+"weg": "lohn-f26"
+},
+{
+"id": "vor-d-lohn",
+"drole": "lohn",
+"satz": "Wie viel Vorschuss wurde im Dezember ausgezahlt?",
+"weg": "lohn-f26"
+},
+{
+"id": "vor-n-chefi",
+"drole": "chefin",
+"satz": "Wie viel Vorschuss wurde im November ausgezahlt?",
+"weg": "lohn-f26"
+},
+{
+"id": "vor-n-lohn",
+"drole": "lohn",
+"satz": "Wie viel Vorschuss wurde im November ausgezahlt?",
+"weg": "lohn-f26"
+},
+{
+"id": "bett-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "bett-x-qm",
+"drole": "qm",
+"satz": "Wie viele Betten haben wir?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "frei-x-qm",
+"drole": "qm",
+"satz": "Wie viele Betten sind heute frei?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-d-qm",
+"drole": "qm",
+"satz": "Wie viele Nächte hatten wir im Dezember in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "naech-n-qm",
+"drole": "qm",
+"satz": "Wie viele Nächte hatten wir im November in den Unterkünften?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-chefi",
+"drole": "chefin",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-unter",
+"drole": "unterkunft",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-d-qm",
+"drole": "qm",
+"satz": "Wie war die Auslastung der Unterkünfte im Dezember?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-chefi",
+"drole": "chefin",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-unter",
+"drole": "unterkunft",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "ausl-n-qm",
+"drole": "qm",
+"satz": "Wie war die Auslastung der Unterkünfte im November?",
+"weg": "unt-f19"
+},
+{
+"id": "unt-d-chefi",
+"drole": "chefin",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-teaml",
+"drole": "teamleiter",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-verwa",
+"drole": "verwaltung",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-unter",
+"drole": "unterkunft",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-d-qm",
+"drole": "qm",
+"satz": "Was haben die Unterkünfte im Dezember gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-chefi",
+"drole": "chefin",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-teaml",
+"drole": "teamleiter",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-verwa",
+"drole": "verwaltung",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-unter",
+"drole": "unterkunft",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "unt-n-qm",
+"drole": "qm",
+"satz": "Was haben die Unterkünfte im November gekostet?",
+"weg": "unt-f10"
+},
+{
+"id": "lit-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Liter haben wir im Dezember getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Liter haben wir im Dezember getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Liter haben wir im Dezember getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Liter haben wir im Dezember getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-d-qm",
+"drole": "qm",
+"satz": "Wie viele Liter haben wir im Dezember getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Liter haben wir im November getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Liter haben wir im November getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Liter haben wir im November getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Liter haben wir im November getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "lit-n-qm",
+"drole": "qm",
+"satz": "Wie viele Liter haben wir im November getankt?",
+"weg": "fuel-f8"
+},
+{
+"id": "tank-d-chefi",
+"drole": "chefin",
+"satz": "Was haben wir im Dezember für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-d-teaml",
+"drole": "teamleiter",
+"satz": "Was haben wir im Dezember für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-d-kraft",
+"drole": "kraftstoff",
+"satz": "Was haben wir im Dezember für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-d-lohn",
+"drole": "lohn",
+"satz": "Was haben wir im Dezember für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-d-qm",
+"drole": "qm",
+"satz": "Was haben wir im Dezember für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-n-chefi",
+"drole": "chefin",
+"satz": "Was haben wir im November für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-n-teaml",
+"drole": "teamleiter",
+"satz": "Was haben wir im November für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-n-kraft",
+"drole": "kraftstoff",
+"satz": "Was haben wir im November für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-n-lohn",
+"drole": "lohn",
+"satz": "Was haben wir im November für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tank-n-qm",
+"drole": "qm",
+"satz": "Was haben wir im November für Sprit ausgegeben?",
+"weg": "fuel-f4"
+},
+{
+"id": "tanka-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tankanfragen gab es im Dezember?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Tankanfragen gab es im Dezember?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Tankanfragen gab es im Dezember?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tankanfragen gab es im Dezember?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-d-qm",
+"drole": "qm",
+"satz": "Wie viele Tankanfragen gab es im Dezember?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tankanfragen gab es im November?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Tankanfragen gab es im November?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Tankanfragen gab es im November?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tankanfragen gab es im November?",
+"weg": "nb-f8"
+},
+{
+"id": "tanka-n-qm",
+"drole": "qm",
+"satz": "Wie viele Tankanfragen gab es im November?",
+"weg": "nb-f8"
+},
+{
+"id": "beleg-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tankbelege sind im Dezember eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Tankbelege sind im Dezember eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Tankbelege sind im Dezember eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tankbelege sind im Dezember eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-d-qm",
+"drole": "qm",
+"satz": "Wie viele Tankbelege sind im Dezember eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Tankbelege sind im November eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Tankbelege sind im November eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Tankbelege sind im November eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Tankbelege sind im November eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "beleg-n-qm",
+"drole": "qm",
+"satz": "Wie viele Tankbelege sind im November eingegangen?",
+"weg": "fuel-f10"
+},
+{
+"id": "km-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Kilometer ist Bus 6 im Dezember gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Kilometer ist Bus 6 im Dezember gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Kilometer ist Bus 6 im Dezember gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Kilometer ist Bus 6 im Dezember gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-d-qm",
+"drole": "qm",
+"satz": "Wie viele Kilometer ist Bus 6 im Dezember gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Kilometer ist Bus 6 im November gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Kilometer ist Bus 6 im November gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Kilometer ist Bus 6 im November gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Kilometer ist Bus 6 im November gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "km-n-qm",
+"drole": "qm",
+"satz": "Wie viele Kilometer ist Bus 6 im November gefahren?",
+"weg": "fz-f9"
+},
+{
+"id": "fz-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "fz-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "fz-x-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "fz-x-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "fz-x-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "fz-x-qm",
+"drole": "qm",
+"satz": "Wie viele Fahrzeuge haben wir?",
+"weg": "fz-f1"
+},
+{
+"id": "rep-d-chefi",
+"drole": "chefin",
+"satz": "Was haben die Reparaturen im Dezember gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-d-kraft",
+"drole": "kraftstoff",
+"satz": "Was haben die Reparaturen im Dezember gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Was haben die Reparaturen im Dezember gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-d-verwa",
+"drole": "verwaltung",
+"satz": "Was haben die Reparaturen im Dezember gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-d-qm",
+"drole": "qm",
+"satz": "Was haben die Reparaturen im Dezember gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-n-chefi",
+"drole": "chefin",
+"satz": "Was haben die Reparaturen im November gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-n-kraft",
+"drole": "kraftstoff",
+"satz": "Was haben die Reparaturen im November gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Was haben die Reparaturen im November gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-n-verwa",
+"drole": "verwaltung",
+"satz": "Was haben die Reparaturen im November gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "rep-n-qm",
+"drole": "qm",
+"satz": "Was haben die Reparaturen im November gekostet?",
+"weg": "fz-f13"
+},
+{
+"id": "fzk-d-chefi",
+"drole": "chefin",
+"satz": "Was hat Bus 6 im Dezember gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-d-kraft",
+"drole": "kraftstoff",
+"satz": "Was hat Bus 6 im Dezember gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Was hat Bus 6 im Dezember gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-d-verwa",
+"drole": "verwaltung",
+"satz": "Was hat Bus 6 im Dezember gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-d-qm",
+"drole": "qm",
+"satz": "Was hat Bus 6 im Dezember gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-n-chefi",
+"drole": "chefin",
+"satz": "Was hat Bus 6 im November gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-n-kraft",
+"drole": "kraftstoff",
+"satz": "Was hat Bus 6 im November gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Was hat Bus 6 im November gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-n-verwa",
+"drole": "verwaltung",
+"satz": "Was hat Bus 6 im November gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fzk-n-qm",
+"drole": "qm",
+"satz": "Was hat Bus 6 im November gekostet?",
+"weg": "fz-f5"
+},
+{
+"id": "fahrt-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-d-qm",
+"drole": "qm",
+"satz": "Wie viele Fahrten gab es im Dezember?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "fahrt-n-qm",
+"drole": "qm",
+"satz": "Wie viele Fahrten gab es im November?",
+"weg": "fg-f23"
+},
+{
+"id": "art-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Artikel haben wir im Lager?",
+"weg": "mat-f10"
+},
+{
+"id": "art-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Artikel haben wir im Lager?",
+"weg": "mat-f10"
+},
+{
+"id": "art-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Artikel haben wir im Lager?",
+"weg": "mat-f10"
+},
+{
+"id": "art-x-mater",
+"drole": "material",
+"satz": "Wie viele Artikel haben wir im Lager?",
+"weg": "mat-f10"
+},
+{
+"id": "art-x-qm",
+"drole": "qm",
+"satz": "Wie viele Artikel haben wir im Lager?",
+"weg": "mat-f10"
+},
+{
+"id": "wert-x-chefi",
+"drole": "chefin",
+"satz": "Was ist unser Lager wert?",
+"weg": "mat-f22"
+},
+{
+"id": "wert-x-teaml",
+"drole": "teamleiter",
+"satz": "Was ist unser Lager wert?",
+"weg": "mat-f22"
+},
+{
+"id": "wert-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Was ist unser Lager wert?",
+"weg": "mat-f22"
+},
+{
+"id": "wert-x-mater",
+"drole": "material",
+"satz": "Was ist unser Lager wert?",
+"weg": "mat-f22"
+},
+{
+"id": "wert-x-qm",
+"drole": "qm",
+"satz": "Was ist unser Lager wert?",
+"weg": "mat-f22"
+},
+{
+"id": "best-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Warnwesten haben wir im Lager?",
+"weg": "mat-f9"
+},
+{
+"id": "best-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Warnwesten haben wir im Lager?",
+"weg": "mat-f9"
+},
+{
+"id": "best-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Warnwesten haben wir im Lager?",
+"weg": "mat-f9"
+},
+{
+"id": "best-x-mater",
+"drole": "material",
+"satz": "Wie viele Warnwesten haben wir im Lager?",
+"weg": "mat-f9"
+},
+{
+"id": "best-x-qm",
+"drole": "qm",
+"satz": "Wie viele Warnwesten haben wir im Lager?",
+"weg": "mat-f9"
+},
+{
+"id": "ausg-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Ausgaben von Material gab es im Dezember?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Ausgaben von Material gab es im Dezember?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Ausgaben von Material gab es im Dezember?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-d-mater",
+"drole": "material",
+"satz": "Wie viele Ausgaben von Material gab es im Dezember?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-d-qm",
+"drole": "qm",
+"satz": "Wie viele Ausgaben von Material gab es im Dezember?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Ausgaben von Material gab es im November?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Ausgaben von Material gab es im November?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Ausgaben von Material gab es im November?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-n-mater",
+"drole": "material",
+"satz": "Wie viele Ausgaben von Material gab es im November?",
+"weg": "mat-f23"
+},
+{
+"id": "ausg-n-qm",
+"drole": "qm",
+"satz": "Wie viele Ausgaben von Material gab es im November?",
+"weg": "mat-f23"
+},
+{
+"id": "miet-d-chefi",
+"drole": "chefin",
+"satz": "Was hat das Mietmaterial im Dezember gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Was hat das Mietmaterial im Dezember gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-d-stati",
+"drole": "statistiker",
+"satz": "Was hat das Mietmaterial im Dezember gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-d-lohn",
+"drole": "lohn",
+"satz": "Was hat das Mietmaterial im Dezember gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-d-mater",
+"drole": "material",
+"satz": "Was hat das Mietmaterial im Dezember gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-n-chefi",
+"drole": "chefin",
+"satz": "Was hat das Mietmaterial im November gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Was hat das Mietmaterial im November gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-n-stati",
+"drole": "statistiker",
+"satz": "Was hat das Mietmaterial im November gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-n-lohn",
+"drole": "lohn",
+"satz": "Was hat das Mietmaterial im November gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "miet-n-mater",
+"drole": "material",
+"satz": "Was hat das Mietmaterial im November gekostet?",
+"weg": "wi-f17"
+},
+{
+"id": "ln-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-d-qm",
+"drole": "qm",
+"satz": "Wie viele Leistungsnachweise gibt es im Dezember?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "ln-n-qm",
+"drole": "qm",
+"satz": "Wie viele Leistungsnachweise gibt es im November?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden stehen im Dezember auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnst-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden stehen im November auf den Leistungsnachweisen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-d-qm",
+"drole": "qm",
+"satz": "Wie viele Leistungsnachweise sind im Dezember noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "lnof-n-qm",
+"drole": "qm",
+"satz": "Wie viele Leistungsnachweise sind im November noch offen?",
+"weg": "ln-f11"
+},
+{
+"id": "bau-d-chefi",
+"drole": "chefin",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-teaml",
+"drole": "teamleiter",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-stati",
+"drole": "statistiker",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-kraft",
+"drole": "kraftstoff",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-verwa",
+"drole": "verwaltung",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-lohn",
+"drole": "lohn",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-mater",
+"drole": "material",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-lnb",
+"drole": "lnb",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-proje",
+"drole": "projektmanager",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-unter",
+"drole": "unterkunft",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-d-qm",
+"drole": "qm",
+"satz": "Auf wie vielen Baustellen waren wir im Dezember?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-chefi",
+"drole": "chefin",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-teaml",
+"drole": "teamleiter",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-stati",
+"drole": "statistiker",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-kraft",
+"drole": "kraftstoff",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-verwa",
+"drole": "verwaltung",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-lohn",
+"drole": "lohn",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-mater",
+"drole": "material",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-lnb",
+"drole": "lnb",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-proje",
+"drole": "projektmanager",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-unter",
+"drole": "unterkunft",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "bau-n-qm",
+"drole": "qm",
+"satz": "Auf wie vielen Baustellen waren wir im November?",
+"weg": "plan-f11"
+},
+{
+"id": "pro-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "pro-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "pro-x-stati",
+"drole": "statistiker",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "pro-x-lnb",
+"drole": "lnb",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "pro-x-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "pro-x-qm",
+"drole": "qm",
+"satz": "Wie viele Projekte laufen gerade?",
+"weg": "pro-f11"
+},
+{
+"id": "prost-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im Dezember gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "prost-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Projekt Übung Eins im November gebraucht?",
+"weg": "pro-f3"
+},
+{
+"id": "ums-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Umsatz im Dezember?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Umsatz im Dezember?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-d-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Umsatz im Dezember?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-d-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Umsatz im Dezember?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-d-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Umsatz im Dezember?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Umsatz im November?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Umsatz im November?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-n-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Umsatz im November?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-n-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Umsatz im November?",
+"weg": "wi-f31"
+},
+{
+"id": "ums-n-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Umsatz im November?",
+"weg": "wi-f31"
+},
+{
+"id": "kost-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Kosten im Dezember?",
+"weg": "wi-f9"
+},
+{
+"id": "kost-d-stati",
+"drole": "statistiker",
+"satz": "Wie hoch waren die Kosten im Dezember?",
+"weg": "wi-f9"
+},
+{
+"id": "kost-d-qm",
+"drole": "qm",
+"satz": "Wie hoch waren die Kosten im Dezember?",
+"weg": "wi-f9"
+},
+{
+"id": "kost-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch waren die Kosten im November?",
+"weg": "wi-f9"
+},
+{
+"id": "kost-n-stati",
+"drole": "statistiker",
+"satz": "Wie hoch waren die Kosten im November?",
+"weg": "wi-f9"
+},
+{
+"id": "kost-n-qm",
+"drole": "qm",
+"satz": "Wie hoch waren die Kosten im November?",
+"weg": "wi-f9"
+},
+{
+"id": "gew-d-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Gewinn im Dezember?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Gewinn im Dezember?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-d-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Gewinn im Dezember?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-d-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Gewinn im Dezember?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-d-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Gewinn im Dezember?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-n-chefi",
+"drole": "chefin",
+"satz": "Wie hoch war der Gewinn im November?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie hoch war der Gewinn im November?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-n-stati",
+"drole": "statistiker",
+"satz": "Wie hoch war der Gewinn im November?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-n-proje",
+"drole": "projektmanager",
+"satz": "Wie hoch war der Gewinn im November?",
+"weg": "wi-f34"
+},
+{
+"id": "gew-n-qm",
+"drole": "qm",
+"satz": "Wie hoch war der Gewinn im November?",
+"weg": "wi-f34"
+},
+{
+"id": "umsk-d-chefi",
+"drole": "chefin",
+"satz": "Wie viel Umsatz hat Kunde Drei im Dezember gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viel Umsatz hat Kunde Drei im Dezember gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-d-stati",
+"drole": "statistiker",
+"satz": "Wie viel Umsatz hat Kunde Drei im Dezember gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viel Umsatz hat Kunde Drei im Dezember gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-d-qm",
+"drole": "qm",
+"satz": "Wie viel Umsatz hat Kunde Drei im Dezember gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-n-chefi",
+"drole": "chefin",
+"satz": "Wie viel Umsatz hat Kunde Drei im November gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viel Umsatz hat Kunde Drei im November gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-n-stati",
+"drole": "statistiker",
+"satz": "Wie viel Umsatz hat Kunde Drei im November gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viel Umsatz hat Kunde Drei im November gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "umsk-n-qm",
+"drole": "qm",
+"satz": "Wie viel Umsatz hat Kunde Drei im November gebracht?",
+"weg": "wi-f13"
+},
+{
+"id": "stdk-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-mater",
+"drole": "material",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-d-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Kunde Drei im Dezember bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-mater",
+"drole": "material",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "stdk-n-qm",
+"drole": "qm",
+"satz": "Wie viele Stunden hat Kunde Drei im November bekommen?",
+"weg": "wi-f6"
+},
+{
+"id": "baug-d-chefi",
+"drole": "chefin",
+"satz": "Was hat Musterstadt Gbf im Dezember gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "baug-d-stati",
+"drole": "statistiker",
+"satz": "Was hat Musterstadt Gbf im Dezember gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "baug-d-qm",
+"drole": "qm",
+"satz": "Was hat Musterstadt Gbf im Dezember gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "baug-n-chefi",
+"drole": "chefin",
+"satz": "Was hat Musterstadt Gbf im November gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "baug-n-stati",
+"drole": "statistiker",
+"satz": "Was hat Musterstadt Gbf im November gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "baug-n-qm",
+"drole": "qm",
+"satz": "Was hat Musterstadt Gbf im November gekostet?",
+"weg": "wi-f15"
+},
+{
+"id": "abw-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-mater",
+"drole": "material",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-d-qm",
+"drole": "qm",
+"satz": "Wie viele Abweichungen gab es im Dezember?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-kraft",
+"drole": "kraftstoff",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-fuhrp",
+"drole": "fuhrpark",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-mater",
+"drole": "material",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-proje",
+"drole": "projektmanager",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-unter",
+"drole": "unterkunft",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-fahrg",
+"drole": "fahrgemeinschaft",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "abw-n-qm",
+"drole": "qm",
+"satz": "Wie viele Abweichungen gab es im November?",
+"weg": "qm-f2"
+},
+{
+"id": "unf-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Unfälle gab es im Dezember?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-d-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Unfälle gab es im Dezember?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-d-lohn",
+"drole": "lohn",
+"satz": "Wie viele Unfälle gab es im Dezember?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-d-qm",
+"drole": "qm",
+"satz": "Wie viele Unfälle gab es im Dezember?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Unfälle gab es im November?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-n-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Unfälle gab es im November?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-n-lohn",
+"drole": "lohn",
+"satz": "Wie viele Unfälle gab es im November?",
+"weg": "qm-f10"
+},
+{
+"id": "unf-n-qm",
+"drole": "qm",
+"satz": "Wie viele Unfälle gab es im November?",
+"weg": "qm-f10"
+},
+{
+"id": "kont-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Kontrollen gab es im Dezember?",
+"weg": "qm-f15"
+},
+{
+"id": "kont-d-qm",
+"drole": "qm",
+"satz": "Wie viele Kontrollen gab es im Dezember?",
+"weg": "qm-f15"
+},
+{
+"id": "kont-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Kontrollen gab es im November?",
+"weg": "qm-f15"
+},
+{
+"id": "kont-n-qm",
+"drole": "qm",
+"satz": "Wie viele Kontrollen gab es im November?",
+"weg": "qm-f15"
+},
+{
+"id": "eing-d-chefi",
+"drole": "chefin",
+"satz": "Wie viel Geld ist im Dezember eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viel Geld ist im Dezember eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-d-stati",
+"drole": "statistiker",
+"satz": "Wie viel Geld ist im Dezember eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-d-lnb",
+"drole": "lnb",
+"satz": "Wie viel Geld ist im Dezember eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-d-qm",
+"drole": "qm",
+"satz": "Wie viel Geld ist im Dezember eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-n-chefi",
+"drole": "chefin",
+"satz": "Wie viel Geld ist im November eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viel Geld ist im November eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-n-stati",
+"drole": "statistiker",
+"satz": "Wie viel Geld ist im November eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-n-lnb",
+"drole": "lnb",
+"satz": "Wie viel Geld ist im November eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "eing-n-qm",
+"drole": "qm",
+"satz": "Wie viel Geld ist im November eingegangen?",
+"weg": "wi-f30"
+},
+{
+"id": "rech-d-chefi",
+"drole": "chefin",
+"satz": "Wie viele Rechnungen haben wir im Dezember geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-d-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Rechnungen haben wir im Dezember geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-d-stati",
+"drole": "statistiker",
+"satz": "Wie viele Rechnungen haben wir im Dezember geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-d-lnb",
+"drole": "lnb",
+"satz": "Wie viele Rechnungen haben wir im Dezember geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-d-qm",
+"drole": "qm",
+"satz": "Wie viele Rechnungen haben wir im Dezember geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-n-chefi",
+"drole": "chefin",
+"satz": "Wie viele Rechnungen haben wir im November geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-n-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Rechnungen haben wir im November geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-n-stati",
+"drole": "statistiker",
+"satz": "Wie viele Rechnungen haben wir im November geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-n-lnb",
+"drole": "lnb",
+"satz": "Wie viele Rechnungen haben wir im November geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "rech-n-qm",
+"drole": "qm",
+"satz": "Wie viele Rechnungen haben wir im November geschrieben?",
+"weg": "wi-f10"
+},
+{
+"id": "antr-x-chefi",
+"drole": "chefin",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+},
+{
+"id": "antr-x-teaml",
+"drole": "teamleiter",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+},
+{
+"id": "antr-x-einsa",
+"drole": "einsatzleiter",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+},
+{
+"id": "antr-x-verwa",
+"drole": "verwaltung",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+},
+{
+"id": "antr-x-lohn",
+"drole": "lohn",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+},
+{
+"id": "antr-x-qm",
+"drole": "qm",
+"satz": "Wie viele Urlaubsanträge sind offen?",
+"weg": "pers-f33"
+}
+]

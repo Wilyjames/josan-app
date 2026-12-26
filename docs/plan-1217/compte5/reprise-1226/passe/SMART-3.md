@@ -213,3 +213,11 @@ Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INST
 1. Réunir d'abord le Leitstand avec un seul drapeau, puis brancher la même `eineLage` partout : c'est ce qui rend les nombres du Zwilling croyables.
 2. Poser 289b399bab4 : la vitesse et la nuit réparée attendent dedans.
 3. Mesurer sur un vrai téléphone avant de chercher d'autres millisecondes.
+
+## État du 26.12.2026, 15:15
+- Page `840ed51370ee9207f0c562444300fbaedf8925c4` (`c4/smart3-leitstand-1226`), app `cfb3016b38f6571b02619fe8383ba1b6c6bced13` (`c4/smart3-knoepfe-1226`). Tout est poussé.
+- **Boutons par problème** : absage, bett et lohn avaient déjà leur bouton pour qui a le droit. Manquaient « Heute nicht da » et « Team: Abwesend » : faits. Une Schicht déjà commencée ne propose pas d'Ersatz, seulement une tâche ; c'était déjà la règle de l'app.
+- **bau** (Werkstatt) : la liste vient de la maquette du 15.12. (`lesen/fiche.gen.json`), pas de problèmes du jour. Vérifiées et faites : ap.ln, kreuz.ersatz, ww.30, ww.1303 (`direkt/seitherGebaut.js`). Vraiment absente : la dernière étape de l'Audit-Probe (aucune porte dans le code). Pas prouvées, donc laissées : ww.33, zeit.quer, verteilung.geldschritte, ww.1160, ww.1241.
+- **Grande série 289b399bab4** : morceaux 19, 20, 21 joués. 15 rouges, les mêmes au train 66, sauf 5 de `c2-garde-hotes-1219` : verts quand on le joue seul, des deux côtés. Restent 22, 23, 24.
+- **Lenteur au téléphone** : pas commencée. Outil : `scripts/motoren-1225/erstklick.mjs` sur 8b20ddeeb47.
+- Piège : ne jamais bâtir l'app ni ouvrir de navigateur pendant un morceau de la série, la mémoire (15 Go) ne suffit pas.
