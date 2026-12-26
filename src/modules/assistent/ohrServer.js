@@ -122,11 +122,18 @@ export async function fernBereit(namen = null, geraet = null) {
   if (!gebaut.fern || gebaut.schluessel !== schluessel || gebaut.worte !== worte) { const haus = ohrHaus(namen); gebaut = { schluessel, worte, haus, fern: fernBauen(haus, namen || {}, worte ? (x) => worte.has(x) : null) }; }
   return gebaut;
 }
+export const OHR_ANFANG_SCHALTER = "josan:ohr_anfang_1226", ohrAnfangAn = () => schalterAn(OHR_ANFANG_SCHALTER) === true;
+/** « Von kommt mein Lohn » → « Wann kommt mein Lohn » : nur unsicher Gehörtes, und nur, wenn der Leser von Wily den neuen Anfang sicher versteht (lib/stimme/anfangWort1226.js). */
+async function anfangHier(text, namen) {
+  if (!ohrAnfangAn()) return text; const [{ anfangRichten }, { trainiertLaden }] = await Promise.all([import("../../lib/stimme/anfangWort1226.js"), import("./trainiert1225.js")]), m = await trainiertLaden(); if (!m || typeof m.klassen !== "function") return text;
+  return anfangRichten(text, { liest: (s) => m.klassen(s, { drole: namen ? "buero" : null })[0] || null, gleich: m.gleich, kennt: gebaut.worte ? (x) => gebaut.worte.has(x) : null }) || text;
+}
 /** Der Text des Servers, HIER gerichtet : mit den Namen und Sätzen, die dieses Gerät schon kennt, und mit dem, was es selbst gehört hat (`v`). → { text, mehr }, { schlecht } (beide Ohren hörten Verschiedenes, keines einen Satz) oder null. */
 export async function fernRichten({ t, v = null, namen = null, geraet = null }) {
   const [{ fern, haus }, { textAufbereiten, ordreRichten }, { kernSchreiben }] = await Promise.all([fernBereit(namen, geraet), import("./stimmeGeraet.js"), import("../../lib/stimme/kernSatz1226.js")]);
   const T = einmal(t), sag = (x) => kernSchreiben(mitKomma(ordreRichten(textAufbereiten(befehl(haus.liste.zurueck(x)))))), u = fern.zusammen(T, v), unsicher = u.unsicher || (!!u.server && zuletzt.guete !== null && zuletzt.guete < UNSICHER && zuletzt.text === String(t).trim());
-  if (u.art === "gut") return { text: u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
+  const hier = (x) => (unsicher && !u.vomGeraet ? anfangHier(x, namen).catch(() => x) : x);
+  if (u.art === "gut") return { text: await hier(u.vomGeraet ? v.text : u.server ? ordreRichten(T) : sag(u.text)), mehr: { server: true, ...(unsicher ? { unsicher: true } : {}), ...(u.server && !flussAn() ? {} : { sofort: true }) } };
   if (u.art === "frage") { const l = u.meinst.map((x) => (x === T ? T : sag(x))); return { text: l[0], mehr: { gleich: { meinst: l, gehoert: u.gehoert === true, schlecht: u.schlecht === true } } }; }
   return u.art === "schlecht" ? { schlecht: true } : null;
 }
