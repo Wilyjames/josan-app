@@ -1,0 +1,55 @@
+// K7 · 26.12.2026 — « Was kommt » : Heute, Diese Woche, Dieser Monat (vorschau1226.js rechnet, hier wird nur gezeichnet).
+//  Jede Zeile sagt, was, wo und bis wann, und öffnet etwas. Gleiches steht einmal und klappt auf. « Ohne Datum » und « Später » öffnen sich auch.
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { HORIZONT } from "../../../lib/smart/lage.js";
+import { LUECKE_TEXT, zahlOderStrich } from "../../../lib/planUngelesen.js";
+import { ZnAbschnitt, ZnKnopf } from "../../zwillingNeu/kern/Karten.jsx";
+import { tonVon } from "../../zwillingNeu/kern/ton.js";
+import { berlinJetzt, deTag } from "../../zwillingNeu/kern/zeit.js";
+import { fensterText, vorschauFaecher } from "../vorschau1226.js"; import { vorschauOeffnen } from "../useKommt1226.js";
+
+const REITER = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]], NEBEN = [[HORIZONT.SPAETER, "Später"], [HORIZONT.OHNE, "Ohne Datum"]], REIHEN = 5;
+const ueberfaellig = (e) => !!e.vorbei || (!!e.seit && (e.seit === e.tag || e.art === "meldung"));
+/** « seit 21.12.2026 » allein sagt nicht, warum es nächste Woche zählt : der Tag der Schicht steht dabei. */
+const wannVon = (e) => [e.bis ? `${tt(ueberfaellig(e) ? "seit" : e.kommt ? "am" : "bis")} ${tt(e.bis)}` : null, !e.bis || (ueberfaellig(e) && e.tag && !String(e.bis).startsWith(deTag(e.tag))) ? e.wann : null].filter(Boolean).join(" · ") || null;
+
+function Zeile({ e, oeffnen, inGruppe = false }) {
+  const unter = [inGruppe ? null : e.person && e.person !== e.wo ? e.person : null, inGruppe && e.person ? e.wo !== e.person ? e.wo : null : inGruppe ? null : e.wo, wannVon(e), tt(e.geste)].filter(Boolean).join(" · ");
+  return (
+    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => vorschauOeffnen(oeffnen, e)}>
+      <span><b>{inGruppe ? e.person || e.wo || tt(e.was) : `${tt(e.was)}${!e.kommt && e.anzahl > 1 ? ` (${e.anzahl})` : ""}`}</b>{unter ? <small>{unter}</small> : null}</span><i aria-hidden="true">›</i>
+    </button></li>
+  );
+}
+function Gruppe({ e, oeffnen }) {
+  const [offen, setOffen] = useState(false), tage = [...new Set(e.glieder.map((x) => x.bis).filter(Boolean))];
+  return (<>
+    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-gruppe={e.glieder.length} aria-expanded={offen} onClick={() => setOffen((x) => !x)}>
+      <span><b>{e.glieder.length} × {tt(e.was)}</b><small>{[tage.length ? `${tt(ueberfaellig(e) ? "seit" : tage.length > 1 ? "zuerst bis" : "bis")} ${tt(e.glieder.find((x) => x.bis).bis)}` : null, tt(offen ? "Weniger zeigen" : "Alle zeigen")].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">{offen ? "⌃" : "⌄"}</i>
+    </button></li>
+    {offen ? e.glieder.map((x) => <Zeile key={x.id} e={x} oeffnen={oeffnen} inGruppe />) : null}
+  </>);
+}
+function Zeilen({ zeilen, oeffnen }) {
+  const [alle, setAlle] = useState(false), sicht = alle ? zeilen : zeilen.slice(0, REIHEN);
+  return (<>
+    <ul className="lgn-reihen">{sicht.map((e) => (e.glieder ? <Gruppe key={e.id} e={e} oeffnen={oeffnen} /> : <Zeile key={e.id} e={e} oeffnen={oeffnen} />))}</ul>
+    {zeilen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({zeilen.length})</ZnKnopf> : null}
+  </>);
+}
+
+export default function Vorschau({ liste, kommt, jetzt, oeffnen }) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const tag = berlinJetzt(+jetzt).tag, F = useMemo(() => vorschauFaecher(liste, kommt, jetzt), [liste, kommt, tag]), [an, setAn] = useState(HORIZONT.HEUTE), l = F[an].zeilen, fenster = fensterText(an, jetzt), fehlt = [...new Set([...(liste.nichtGelesen || []), ...((kommt && kommt.nichtGelesen) || [])])];
+  const knopf = ([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(F[id].anzahl) : "–"}</b></button>;
+  return (
+    <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
+      <div className="lgn-reiter" role="tablist">{REITER.map(knopf)}</div>
+      {fenster ? <p className="zn-satz" data-anker="lage.horizonte.fenster">{fenster}</p> : null}
+      {!liste.gelesen ? <p className="zn-satz">{tt("nicht gelesen")}</p> : l.length ? <Zeilen key={an} zeilen={l} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(fehlt.length ? LUECKE_TEXT : "Dafür ist nichts offen.")}</p>}
+      {liste.gelesen && fehlt.length ? <p className="zn-satz" data-anker="lage.horizonte.fehlt">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
+      {NEBEN.some(([id]) => F[id].anzahl) ? <div className="lgn-reiter lgn-reiter-neben">{NEBEN.filter(([id]) => F[id].anzahl).map(knopf)}</div> : null}
+    </ZnAbschnitt>
+  );
+}

@@ -17,7 +17,7 @@ import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwill
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
+import Vorschau from "./Vorschau1226.jsx"; import { useKommt, vorschauOeffnen } from "../useKommt1226.js"; import { vorschauAn, vorschauDimension } from "../vorschau1226.js"; import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -76,8 +76,8 @@ const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege
 function Reihe({ e, oeffnen }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
   return (
-    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
-      <span><b>{tt(e.was)}{e.anzahl > 1 ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
+    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => (e.kommt ? vorschauOeffnen(oeffnen, e) : hin(oeffnen, e, sucheVon(e)))}>
+      <span><b>{tt(e.was)}{e.anzahl > 1 && !e.kommt ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
     </button></li>
   );
 }
@@ -168,6 +168,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
   const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = bestandVon(l), dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // les causes, rangées par urgence, et la phrase du jour : calculées seulement quand « Mehr zur Lage » est ouvert
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
+  const neuV = vorschauAn(), kommt = useKommt({ an: neuV && (zahlen || mehr), liste: l, plan, jetzt: zeit });   // K7 26.12 (smart:vorschau_1226)
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
   const stand = standSatz(l, { zeilen }), mit = mitlesenStand(karten, !(l && l.laedt && l.laedt.length)); const einfach = zwillingEinsAn() && da && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mit) : "", fremd = mit.mitlesen || mit.offen;   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
@@ -213,8 +214,8 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       </Block>
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
-        {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        {l ? neuV ? <Vorschau liste={l} kommt={kommt} jetzt={zeit} oeffnen={oeffnen} /> : <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, vorschau: neuV && kommt ? vorschauDimension(l, kommt, zeit) : null })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

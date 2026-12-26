@@ -12,6 +12,10 @@ import { zustandAbonnieren } from "../zwillingZustand/zustand.js";
 import { berechnetGeteilt, ALT_MS } from "../zwillingNeu/kern/faelle.js";
 import { LAGE_ERSTE } from "./lageErste.js";
 
+/** K7 26.12 : die lebende Liste der Schale, für den, der dieselbe Zahl sagen muss (Wily, « Was kommt diese Woche? ») ; null : keine. */
+let LETZTE = null;
+export const lageJetzt = (profil) => { try { return LETZTE && LETZTE.profil === profil ? LETZTE.stand() : null; } catch { return null; } };
+
 const ausDerApp = (profil) => import("../zwillingNeu/kern/anschluss.js").then((m) => m.berechnetPorten(profil));
 const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: true });
 /** Ce qui se voit d'une liste : deux listes de même `merkmal` donnent le même écran. */
@@ -41,10 +45,11 @@ export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeic
     return () => { laeuft = false; clearTimeout(wartet); wartet = null; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, bald); if (B) B.halt(); B = null; };
   }
   let halt = null;
-  return {
+  const quelle = {
     stand() { if (!S) { S = rechne(); m = merkmal(S); } return S; },
     neu,
     /** Le premier abonné fait partir le calcul, le dernier l'arrête. */
-    abonnieren(f) { hoerer.add(f); if (!halt) halt = start(); return () => { hoerer.delete(f); if (!hoerer.size && halt) { halt(); halt = null; } }; },
+    abonnieren(f) { hoerer.add(f); LETZTE = { profil, stand: quelle.stand }; if (!halt) halt = start(); return () => { hoerer.delete(f); if (!hoerer.size && halt) { halt(); halt = null; } }; },
   };
+  return quelle;
 }

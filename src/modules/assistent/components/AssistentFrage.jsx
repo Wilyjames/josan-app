@@ -535,7 +535,7 @@ export default function AssistentFrage({
     // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
     if (!maArt && !ersetzt && !befehlStatt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q) && !tagesFrage(q, jetzt || new Date()) && !(fragen.an() && schriftlich(q, woerterDerWelt(w0), kontext.drole).startsWith("⇢"))) {
       zaehler.current += 1;
-      const fV = wasKommtAntwort({ profil: kontext.drole, welt: fileWeltJetzt() || null, aufschuebe, jetzt: jetzt || new Date(), sprache });
+      const fV = wasKommtAntwort({ profil: kontext.drole, welt: fileWeltJetzt() || null, aufschuebe, jetzt: jetzt || new Date(), sprache, frage: q });
       const eintragV = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fV, zeit: (jetzt || new Date()).toISOString() };
       setErgebnis(null); setFaden((alt) => (viel ? [...alt, eintragV] : [eintragV])); setText(""); setReiter("gespraech"); merken(q, fV, eintragV.zeit);
       return;

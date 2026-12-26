@@ -23,7 +23,7 @@ import { josanSchalterAn, JOSAN_SCHALTER } from "./josanSchalter.js";
 import { kompassFuerProfil } from "../../lib/kompass.js";
 import { FRAGEN } from "../../lib/assistent/faktenraum.js";
 import { ttFor } from "../../i18n.js";
-import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { fensterText, kommtNoch, vorschauAn, vorschauFaecher, vorschauPlan } from "../smart/vorschau1226.js"; import { lageJetzt } from "../smart/lageQuelle.js";
 
 export const DIMENSIONEN_SCHALTER = JOSAN_SCHALTER.DIMENSIONEN;
 export const dimensionenAn = () => josanSchalterAn(DIMENSIONEN_SCHALTER);
@@ -46,14 +46,29 @@ const ISO = /^\d{4}-\d{2}-\d{2}/;
 // un poste hors de Berlin (ou à minuit en UTC) comptait la Frist d'hier dans « les 7 prochains jours ».
 const datumWort = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 
+/** K7 26.12 (smart:vorschau_1226) : dieselben Fächer wie « Was kommt » in der Lage, dieselbe Zahl, dieselbe Reihenfolge. Die Lage noch nicht gelesen : null, die Antwort von vorher. */
+function wieInDerLage({ profil, jetzt, sprache, frage }) {
+  const liste = lageJetzt(profil), plan = vorschauPlan(profil); if (!liste || !liste.gelesen || !plan) return null;
+  const t = (x) => ttFor(sprache, x), satz = (text, extra = {}) => ({ schluessel: text, werte: null, text, quelle: "kompass", quelleText: t("Vorschau"), grenze: false, ...extra });
+  const kommt = kommtNoch({ profil, plan, liste, jetzt: +jetzt }), F = vorschauFaecher(liste, kommt, +jetzt), h = /\bmonat/.test(norm(frage)) ? "monat" : /\bheute\b/.test(norm(frage)) ? "heute" : "woche", wort = { heute: "Heute", woche: "Diese Woche", monat: "Dieser Monat" }, n = F[h].anzahl, fenster = fensterText(h, +jetzt);
+  const fehlt = [...new Set([...liste.nichtGelesen, ...kommt.nichtGelesen])], sachen = (k) => `${k} ${t(k === 1 ? "Sache" : "Sachen")}`, kopf = `${t(wort[h])}${fenster ? ` (${fenster})` : ""}`;
+  const saetze = [satz(n ? `${kopf}: ${sachen(n)}.` : fehlt.length ? `${kopf}: ${t("Soweit gelesen, steht nichts an.")}` : `${kopf}: ${t("Es steht nichts an.")}`)];
+  for (const e of F[h].zeilen.slice(0, 8)) { const was = `${e.glieder ? `${e.glieder.length} × ` : ""}${t(e.was)}`, wo = e.glieder ? null : [e.person && e.person !== e.wo ? e.person : null, e.wo].filter(Boolean).join(", "); saetze.push(satz(`${[was, wo, e.bis ? `${t(e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : e.kommt ? "am" : e.glieder ? "zuerst bis" : "bis")} ${t(e.bis)}` : null].filter(Boolean).join(" · ")}.`)); }
+  if (F[h].zeilen.length > 8) saetze.push(satz(`+${F[h].zeilen.length - 8} ${t("weitere Zeilen in deiner Lage unter „Was kommt“")}.`));
+  const sonst = ["heute", "woche", "monat"].filter((x) => x !== h && F[x].anzahl).map((x) => `${t(wort[x])}: ${F[x].anzahl}`); if (sonst.length) saetze.push(satz(`${sonst.join(" · ")}.`));
+  if (fehlt.length) saetze.push(satz(`${t("Nicht gelesen")}: ${fehlt.map(t).join(", ")}.`, { grenze: true }));
+  return { sprache, art: "antwort", gesten: [], saetze };
+}
+
 /**
  *  LA RÉPONSE, à la forme de `formulieren` (`{ sprache, art, gesten, saetze }`).
  *  @param profil  le profil de bureau (`kontext.drole`) ; sans profil : `null`
  *                 (le Mitarbeiter a sa propre réponse, maHeute.js).
  *  @param welt    le monde de la file (`fileWelt` de l'hôte) ; absent = non lu.
  */
-export function wasKommtAntwort({ profil = null, welt = null, aufschuebe = null, jetzt = null, sprache = "de" } = {}) {
+export function wasKommtAntwort({ profil = null, welt = null, aufschuebe = null, jetzt = null, sprache = "de", frage = "" } = {}) {
   if (!txt(profil)) return null;
+  const wieLage = vorschauAn() ? wieInDerLage({ profil: txt(profil), jetzt: jetzt ? new Date(jetzt) : new Date(), sprache, frage }) : null; if (wieLage) return wieLage;
   const t = (x) => ttFor(sprache, x);
   const satz = (text, extra = {}) => ({ schluessel: text, werte: null, text, quelle: "kompass", quelleText: t("Kompass"), grenze: false, ...extra });
   const nun = jetzt ? new Date(jetzt) : new Date();

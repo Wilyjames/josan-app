@@ -1,0 +1,62 @@
+// K7 · 26.12.2026 — die Vorschau : was kommt, je Profil nach seinen Rechten, jede Sache einmal, nie eine leere Liste statt « nicht gelesen ».
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import Vorschau from "../components/Vorschau1226.jsx";
+import { fensterText, kommtNoch, vorschauDimension, vorschauFaecher } from "../vorschau1226.js";
+import { scheineZwischen } from "../../verwaltung/scheineEnde1224.js";
+
+const jetzt = Date.parse("2030-01-09T09:00:00Z"), plus = (n) => new Date(jetzt + n * 864e5).toISOString().slice(0, 10);   // ein Mittwoch
+const typ = (id, kategorie, name) => ({ id, name, kategorie, warnungTage: [30, 7] }), dok = (id, m, t, ablaufAm) => ({ id, mitarbeiterId: m, typId: t, ablaufAm, pruefung: { status: "geprueft" }, createdAt: "2029-01-01" });
+const vw = { laedt: false, lesefehler: null, dokumentTypen: [typ("t1", "schein", "Sicherungsposten"), typ("t2", "medizinisch", "Untersuchung")],
+  maDokumente: [dok("d1", "m1", "t1", plus(5)), dok("d2", "m2", "t1", plus(5)), dok("d3", "m1", "t2", plus(5)), dok("d4", "m3", "t1", plus(60))] };
+const sd = { mitarbeiter: [{ id: "m1", name: "Erika Beispiel" }, { id: "m2", name: "Max Muster" }, { id: "m3", name: "Rita Probe" }] };
+const antraege = [{ id: "a1", typ: "urlaub", status: "genehmigt", name: "Erika Beispiel", von: plus(12), bis: plus(20) }, { id: "a2", typ: "urlaub", status: "eingereicht", name: "Max Muster", von: plus(4), bis: plus(6) }, { id: "a3", typ: "krank", status: "genehmigt", name: "Rita Probe", von: plus(3), bis: plus(4) }];
+const plan = { weeks: [], sd, antraege, vw }, bei = (profil, mehr = {}) => kommtNoch({ profil, plan: { ...plan, ...mehr }, jetzt });
+const e = (id, tag, mehr = {}) => ({ id, was: "Nachweis läuft ab", geste: "Öffnen", regel: "nachweis_laeuft_ab", tag, bis: tag, schwere: "orange", dringend: false, rang: 1, anzahl: 1, ids: [id], ziel: { view: "dokumente", pfad: "/dokumente" }, person: id, ...mehr });
+
+describe("was noch kommt", () => {
+  it("die Scheine : dieselbe Zahl wie die Karte « Scheine, die bald enden », nie ein medizinisches Papier", () => {
+    const l = scheineZwischen({ ...vw, mitarbeiter: sd.mitarbeiter, jetzt: new Date(jetzt), von: plus(0), bis: plus(29) }), z = bei("verwaltung").zeilen.find((x) => x.id.startsWith("vorschau:scheine"));
+    expect(z.anzahl).toBe(l.length); expect(z.was).toBe("2 Scheine von 2 Personen enden"); expect(z.tag).toBe(plus(5)); expect(JSON.stringify(bei("verwaltung").zeilen)).not.toContain("Untersuchung");
+  });
+  it("jedes Profil sieht nur, was seine Schirme zeigen ; eine Krankmeldung steht nie da", () => {
+    const wer = (p) => bei(p).zeilen.map((x) => x.id.split(":")[1]);
+    expect(wer("verwaltung")).toEqual(expect.arrayContaining(["scheine", "urlaub", "antrag"])); expect(wer("fuhrpark")).toEqual([]); expect(wer("material")).toEqual([]); expect(wer("mitarbeiter")).toEqual([]);
+    expect(wer("unterkunft")).not.toContain("antrag"); expect(JSON.stringify(["master", "chefin", "einsatzleiter", "lohn", "qm", "verwaltung"].map((p) => bei(p)))).not.toContain("Rita Probe");
+  });
+  it("nicht gelesen heißt nicht leer", () => {
+    expect(bei("verwaltung", { vw: { ...vw, lesefehler: true } }).nichtGelesen).toContain("Scheine und Nachweise"); expect(bei("einsatzleiter").nichtGelesen).toContain("Wochenplan"); expect(bei("verwaltung", { antraege: null }).nichtGelesen).toContain("Urlaub");
+  });
+});
+
+describe("die Fächer", () => {
+  const liste = { gelesen: true, nichtGelesen: [], eintraege: [e("alt", plus(-3), { vorbei: true }), e("ohne", null), e("w1", plus(3)), e("w2", plus(2)), e("w3", plus(2)), e("rot", plus(6), { schwere: "rot", was: "Pflicht fehlt" })], danach: [e("m", plus(20)), e("weit", plus(40))] };
+  const F = vorschauFaecher(liste, bei("verwaltung"), jetzt);
+  it("jede Sache genau einmal ; die Zahl zählt Sachen, die Zeile fasst Gleiches zusammen", () => {
+    const n = Object.values(F).reduce((x, f) => x + f.anzahl, 0); expect(n).toBe(8 + bei("verwaltung").zeilen.length);
+    expect(F.woche.zeilen[0].id).toBe("rot"); const g = F.woche.zeilen.find((x) => x.glieder); expect(g.glieder.map((x) => x.id)).toEqual(["w2", "w3", "w1"]); expect(F.woche.anzahl).toBe(6);
+  });
+  it("die Dimension trägt nur, was noch kommt : nichts Überfälliges, nichts ohne Datum", () => {
+    const d = vorschauDimension(liste, bei("verwaltung"), jetzt).map((x) => x.id); expect(d).not.toContain("alt"); expect(d).not.toContain("ohne"); expect(d).not.toContain("weit"); expect(d).toContain("w1"); expect(d).toContain("m");
+  });
+  it("die Fenster sagen, von wann bis wann", () => { expect(fensterText("woche", jetzt)).toBe("Do 10.01.2030 bis Di 15.01.2030"); expect(fensterText("monat", jetzt)).toBe("Mi 16.01.2030 bis Do 07.02.2030"); expect(fensterText("heute", jetzt)).toBe(""); });
+  it("der Schirm : jede Zeile ist ein Knopf, « Ohne Datum » öffnet sich, was fehlt, wird gesagt", () => {
+    const h = renderToStaticMarkup(<Vorschau liste={{ ...liste, nichtGelesen: ["Aufgaben"] }} kommt={bei("verwaltung")} jetzt={jetzt} oeffnen={() => {}} />);
+    expect(h).toContain('data-horizont="ohne_frist"'); expect(h).toContain('data-horizont="spaeter"'); expect(h).toContain("Nicht gelesen: Aufgaben"); expect(h.split("<li>").length - 1).toBe(h.split('class="lgn-reihe"').length - 1); expect(h).toContain("seit");
+    const leer = renderToStaticMarkup(<Vorschau liste={{ gelesen: true, nichtGelesen: ["Aufgaben"], eintraege: [], danach: [] }} kommt={null} jetzt={jetzt} oeffnen={() => {}} />); expect(leer).not.toContain("nichts offen"); expect(leer).toContain("Gerade ist nicht alles geladen");
+  });
+});
+
+describe("Wily sagt dasselbe wie die Lage", () => {
+  it("« Was kommt diese Woche? » : dieselbe Zahl, dieselbe erste Zeile ; ohne gelesene Lage die Antwort von vorher", async () => {
+    const karte = await import("../../../lib/schalterKarte.js"), { vi } = await import("vitest"); const an = vi.spyOn(karte, "schalterAn").mockImplementation((k) => k === "smart:vorschau_1226");
+    try {
+      const { wasKommtAntwort } = await import("../../assistent/dimensionen.js"), { lageQuelle } = await import("../lageQuelle.js"), { vorschauPlanMerken } = await import("../vorschau1226.js");
+      const liste = { profil: "verwaltung", gelesen: true, nichtGelesen: ["Aufgaben"], zahlen: {}, vertagt: [], andere: null, eintraege: [e("w1", plus(3)), e("rot", plus(6), { schwere: "rot", was: "Pflicht fehlt" })], danach: [] };
+      const ab = lageQuelle("verwaltung", { liste: () => liste, porten: () => new Promise(() => {}), erste: { direkt: async () => null } }).abonnieren(() => {}); vorschauPlanMerken("verwaltung", plan);
+      const F = vorschauFaecher(liste, kommtNoch({ profil: "verwaltung", plan, liste, jetzt }), jetzt), a = wasKommtAntwort({ profil: "verwaltung", jetzt: new Date(jetzt), frage: "Was kommt diese Woche?" }).saetze.map((x) => x.text);
+      expect(a[0]).toBe(`Diese Woche (Do 10.01.2030 bis Di 15.01.2030): ${F.woche.anzahl} Sachen.`); expect(a[1]).toContain("Pflicht fehlt"); expect(a.at(-1)).toBe("Nicht gelesen: Aufgaben.");
+      expect(wasKommtAntwort({ profil: "verwaltung", jetzt: new Date(jetzt), frage: "Was kommt diesen Monat?" }).saetze[0].text).toMatch(/^Dieser Monat/); expect(wasKommtAntwort({ profil: "qm", jetzt: new Date(jetzt) }).saetze[0].text).toContain("nicht gelesen"); ab();
+    } finally { an.mockRestore(); }
+  });
+});

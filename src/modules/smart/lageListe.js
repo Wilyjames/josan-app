@@ -104,12 +104,12 @@ export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vo
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
  *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
  */
-export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
+export function dimensionenVon(liste, { auftraege, lektionen, vorschau = null } = {}) {
   const alle = [...L(liste.eintraege), ...L(liste.danach)], ohne = (w) => L(liste.nichtGelesen).some((x) => s(x) === w);
   const je = (id) => alle.filter((e) => dimensionVon(e) === id);
   const zahl = {
     [DIMENSION.KOMPASS]: [liste.gelesen ? alle.length : null, alle],
-    [DIMENSION.VORSCHAU]: [liste.gelesen ? je(DIMENSION.VORSCHAU).length : null, je(DIMENSION.VORSCHAU)],
+    [DIMENSION.VORSCHAU]: [liste.gelesen ? (vorschau || je(DIMENSION.VORSCHAU)).length : null, vorschau || je(DIMENSION.VORSCHAU)],
     [DIMENSION.RADAR]: [liste.gelesen ? je(DIMENSION.RADAR).length : null, je(DIMENSION.RADAR)],
     [DIMENSION.KETTE]: [ohne("Laufende Abläufe") && !je(DIMENSION.KETTE).length ? null : je(DIMENSION.KETTE).length, je(DIMENSION.KETTE)],
     [DIMENSION.ZWILLING]: [ohne("Berechnete Fälle der Woche") ? null : alle.filter((e) => e.art === "fall").length, alle.filter((e) => e.art === "fall")],
