@@ -28,6 +28,11 @@ describe("A · die Lage in einem Satz", () => {
     expect(lageSatz({ wartet: [s(M, "06:00", "14:30")], jetzt: J })).toMatchObject({ ton: "gelb", folge: "Bei 1 Schicht fehlt noch eine Zusage. Sie beginnt morgen um 06:00 Uhr." });
     expect(lageSatz({ jetzt: J }).folge).toBe("Diese Woche ist nichts offen.");
   });
+  it("Überfälliges und „Alles läuft“ stehen nie zusammen", () => {
+    expect(lageSatz({ naechster: { was: "Bett fehlt", um: um(M, "17:00") }, ueberfaellig: { n: 2, was: "73 Rechnungen fehlen" }, jetzt: J })).toMatchObject({ ton: "gelb", kopf: "Die Schichten laufen", folge: "2 Sachen sind überfällig, zuerst: 73 Rechnungen fehlen." });
+    expect(lageSatz({ ueberfaellig: { n: 1, was: "TÜV abgelaufen" }, wartet: [s(M, "06:00", "14:00")], jetzt: J }).folge).toBe("Überfällig: TÜV abgelaufen. Bei 1 Schicht fehlt noch eine Zusage.");
+    expect(lageSatz({ gefahr: [s(M, "06:00", "14:00")], ueberfaellig: { n: 1, was: "TÜV abgelaufen" }, jetzt: J }).ton).toBe("rot");
+  });
   it("nicht gelesen ist nie „Alles läuft“", () => {
     expect(lageSatz({ gelesen: false, jetzt: J })).toMatchObject({ ton: "frage", kopf: "Die Lage ist nicht gelesen" });
     expect(lageSatz({ teil: true, jetzt: J }).kopf).not.toMatch(/Alles läuft/);
