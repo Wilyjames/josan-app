@@ -68,6 +68,12 @@ export const ZEILEN = [
   ["koo-f7", ["inventur", "wann|letzte\\w*|letzten"], "PERSON|starte|mach", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #inventur" }],
   ["qm-f2", ["mangel|abweichung|abweichungen|massnahme|massnahmen", "uber der frist|uberfallig|frist abgelaufen|frist vorbei"], "PERSON|KUNDE", { frage: true, zuerst: true, vor: true }],
   ["pro-f22", ["was|welche\\w*", "KUNDE|infra go|infrago", "machen wir|arbeiten wir|laufen|lauft|baustellen"], "PERSON|rechnung\\w*|umsatz|geld|berechn\\w*", { frage: true, zuerst: true, vor: true, statt: [/^.*$/u, (g) => `Welche Baustellen haben wir für ${(/kunden?\s+\p{L}+/iu.exec(g) || [/infra\s*go/iu.test(g) ? "InfraGo" : /f\s?w\s?d/iu.test(g) ? "FWD" : "FSG"])[0]}?`] }],
+  // S2 26.12 (335 Fragen der Leitung noch einmal gespielt)
+  ["koo-f7", ["plusstunden|minusstunden|plus stunden|minus stunden|uberstundenkonto", "meisten|bei uns|bei den leuten"], "PERSON|lass\\w*|buch\\w*|trag|ausgleichen|auszahlen", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #azk" }],
+  ["koo-f7", ["zweitschlussel|zweitschlusel|ersatzschlussel|zweiter schlussel|zweiten schlussel"], "HAUS|haus|wohnung|pension|unterkunft|zimmer", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #zweitschluessel" }],
+  ["koo-f7", ["wer", "weitesten|weitestn|weiteste|langsten|langste", "weg|anfahrt|anreise"], "HAUS|haus|unterkunft|wohnt", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #weitesterweg" }],
+  ["koo-f7", ["kunde|kunden", "will|mochte|wollen|wunscht|verlangt", "mehr leute|mehr personal|mehr mann|mehr leut|mehr posten"], "", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #kundenwunsch" }],
+  ["koo-f7", ["jemand vom kunden|einer vom kunden|kunde da|kundschaft da|kundenbesuch", "war|gewesen"], "rechnung\\w*|angebot\\w*|bezahlt", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #kundenbesuch" }],
   ["unt-f17", ["HAUS", "nacht|ubernachtung", "kostet|kosten|preis|zahlen|teuer"], "PERSON|heute nacht", { frage: true, zuerst: true, vor: true }],   // S2 26.12 : das Haus der Frage bleibt im Satz
   ["unt-f15", ["HAUS|unterkunft|wohnung|pension|mietvertrag", "kundigen|kundigungsfrist|kundigung", "bis wann|wann|wie lange|frist"], "PERSON", { frage: true, zuerst: true, vor: true }],
   ["koo-f7", ["mahnung|mahnungen|gemahnt|angemahnt", "schon|bereits|jemals|je|wie viele|wieviele", "geschickt|bekommen|raus|verschickt|geschrieben|gemahnt|angemahnt|gekriegt"], "PERSON|mussen|sollen|wem", { frage: true, zuerst: true, vor: true, satz: "⇢koo-f7 #mahnung" }],
