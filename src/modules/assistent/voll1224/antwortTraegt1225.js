@@ -47,7 +47,7 @@ export function antwortLuecke(satz, antwort, { welt = null, jetzt = new Date(), 
   for (const o of /\bprojekt/u.test(k) ? [] : w.orte) if (!k.includes(klein(o).split(/[\s-]+/u)[0])) fehlt.push({ art: "ort", wort: o });
   for (const v of [w.wagen, w.wagen2].filter(Boolean)) if (!k.includes(klein(v))) fehlt.push({ art: "wagen", wort: v });
   for (const [name, re, ok] of THEMEN) if (re.test(q) && !ok.test(a) && !(name === "Adresse" && /mail/iu.test(q))) fehlt.push({ art: "thema", wort: name });
-  if (/auch frühere/u.test(String(ganzGelesen(satz) || ""))) fehlt = fehlt.filter((x) => x.art !== "zeit");   // A1 26.12 : der ganze Verlauf nennt jeden Tag
+  if (ganzGelesen(satz)) fehlt = fehlt.filter((x) => x.art !== "thema"); if (/auch frühere/u.test(String(ganzGelesen(satz) || ""))) fehlt = fehlt.filter((x) => x.art !== "zeit");   // A1 26.12 : der ganze Verlauf nennt jeden Tag
   if (!fehlt.length) return !FRAGEWORT.test(q) && SAGT_AUS.test(q) ? { art: "mitteilung", was: ["Mitteilung"], text: "Falls du damit etwas melden oder ändern wolltest: Es ist noch nichts geändert." } : null; const l = [...new Set(fehlt.map((x) => (x.art === "tag" && !/^\d/u.test(x.wort) ? x.wort.replace(/^\p{Ll}(?=\p{L}*tag$|ittwoch$)/u, (c) => c.toUpperCase()) : x.wort)))];
   return { art: fehlt[0].art, was: l, text: `Diese Antwort sagt nichts zu ${l.map((x) => `„${x}“`).join(" und ")}.` };
 }

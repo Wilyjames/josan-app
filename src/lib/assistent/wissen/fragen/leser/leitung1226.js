@@ -49,6 +49,17 @@ function springtDort(x, a) {
   if (sagt(x, /nacht/iu) && /frei\.\s*$/u.test(txt(a.kopf))) { const morgen = new Set(schichtenIn(x, { von: plusTage(d, 1), bis: plusTage(d, 1) }).map((e) => txt(e.name))), weg = aktive(x).filter((m) => [...morgen].some((n) => gleicherName(n, m.name))).map((m) => txt(m.name)); if (weg.length) b = mitGrenze(b, `Wer am Tag danach Schicht hat, kann nachts nicht einspringen: ${weg.slice(0, 6).join(", ")}${weg.length > 6 ? ` und ${weg.length - 6} weitere` : ""}.`); }
   return ort && !txt(b.kopf).includes(ort) && !liste(b.zeilen).some((z) => txt(z.text).includes(ort)) ? { ...b, kopf: txt(b.kopf).replace(/Kein Posten ist ohne Person\./u, `In ${ort} ist im Plan kein Posten ohne Person.`), kern: undefined } : b;
 }
+/** « … und seit wann jeweils » : je Baustelle der erste Tag, der im Plan steht. */
+function seitWannJe(x, a) {
+  if (!a || a.gemessen === false) return a; const heute = schichtenIn(x, { von: x.heute, bis: x.heute }), je = new Map(); for (const e of schichtenIn(x, { von: "2000-01-01", bis: x.heute })) { const o = txt(e.baustelle); if (o && (!je.has(o) || e.iso < je.get(o))) je.set(o, e.iso); }
+  const O = [...new Set(heute.map((e) => txt(e.baustelle)).filter(Boolean))]; return O.length ? { ...a, zeilen: [...O.map((o) => ({ text: `${o}: im Plan seit ${datum(je.get(o))}`, ziel: { view: "plan" } })), ...liste(a.zeilen)], grenze: [txt(a.grenze), "Der Beginn ist der erste Tag im geladenen Plan."].filter(Boolean).join(" ") } : a;
+}
+/** « Wer wohnt in der Wohnung Modell, und bis wann » : zu jedem Namen das Ende der Belegung. */
+function wohntBis(x, a) {
+  const U = x.q.unterkunft; if (!a || a.gemessen === false || !U || !Array.isArray(U.zuordnungen) || !x.f.haus) return a; const h = liste(U.liste).find((u) => gleicherName(u.name, x.f.haus)); if (!h) return a;
+  const l = U.zuordnungen.filter((z) => z && !z.deletedAt && z.unterkunftId === h.id && txt(z.von).slice(0, 10) <= x.heute && (!txt(z.bis) || txt(z.bis).slice(0, 10) >= x.heute)), name = (z) => txt((aktive(x).find((m) => m.id === (z.mitarbeiterId || z.maId)) || {}).name) || txt(z.name || z.mitarbeiterName); if (!l.length || l.some((z) => !name(z))) return a;
+  return { ...a, zeilen: l.map((z) => ({ text: `${name(z)}: ${txt(z.bis) ? `bis ${datum(txt(z.bis).slice(0, 10))}` : "ohne Enddatum"}`, ziel: { view: "unterkunft" } })) };
+}
 const ZUSATZ = {
   "wi-f13": (x, lies) => gewinnJeKunde(x) || lies(x),
   "pro-f3": projekteDazu,
@@ -57,7 +68,10 @@ const ZUSATZ = {
   "lohn-f15": (x, lies) => vorschussVerlauf(x, lies(x)),
   "plan-f32": (x, lies) => springtDort(x, lies(x)),
   "pers-f15": (x, lies) => (sagt(x, /mit\s+probezeit/iu) ? mitGrenze(lies(x), "Die Probezeit führt die App nicht.") : lies(x)),
-  "plan-f4": (x, lies) => (sagt(x, /mit\s+grund/iu) ? mitGrenze(lies(x), "Einen Grund für die Absage speichert die App nicht. Frag die Person.") : lies(x)),
+  "plan-f27": (x, lies) => (sagt(x, /bezahlt/iu) ? mitGrenze(lies(x), "Ob der Kunde einen Ausfall trotzdem bezahlt, steht nicht in der App.") : lies(x)),
+  "plan-f44": (x, lies) => (sagt(x, /seit\s+wann/iu) ? seitWannJe(x, lies(x)) : lies(x)),
+  "unt-f3": (x, lies) => (sagt(x, /bis\s+wann/iu) ? wohntBis(x, lies(x)) : lies(x)),
+  "plan-f4": (x, lies) => (sagt(x, /wie\s+oft/iu) ? mitGrenze(lies(x), "Gezählt sind Absagen in der App. Wie kurzfristig sie kamen, misst die App nicht.") : sagt(x, /mit\s+grund/iu) ? mitGrenze(lies(x), "Einen Grund für die Absage speichert die App nicht. Frag die Person.") : lies(x)),
   "kom-f1": (x, lies) => (sagt(x, /neuen\s+nachrichten\s+gibt\s+es\s+seit/iu) ? mitGrenze(lies(x), "Ob eine davon die Antwort auf deine Nachricht ist, siehst du im Chat.") : lies(x)),
 };
 const GERN = { "pro-f3": ["wirtschaftBild"] };
