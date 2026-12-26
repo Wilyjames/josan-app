@@ -20,7 +20,7 @@ function Zeile2({ l, woche }) {
   if (l.lange && l.stand !== "nicht") return <span className="wid-w ist-frage">{l.seit == null ? tt("Noch nie im Plan. Noch da?") : `${tt("Seit")} ${l.seit} ${tt("Wochen keine Schicht. Noch da?")}`}</span>;
   if (l.stand === "teils") return <span className="wid-w">{tt("Nicht da")}: {l.tageNicht.map((n) => tt(DAYS_S[n - 1])).join(", ")}{l.z.grund ? ` · ${tt(l.z.grund)}` : ""}</span>;
   if (l.stand === "nicht" && (l.z.grund || l.bis > plusTage(woche, 6))) return <span className="wid-w">{[l.bis > plusTage(woche, 6) ? `${tt("Nicht da bis")} ${berlinDatum(l.bis)}` : "", l.z.grund ? tt(l.z.grund) : ""].filter(Boolean).join(" · ")}</span>;
-  return <span className="wid-w">{l.imPlan ? `${l.imPlan} ${tt(l.imPlan === 1 ? "Schicht in dieser Woche" : "Schichten in dieser Woche")}` : l.funktion ? tt(l.funktion) : l.letzte ? tt("Zuletzt im Plan") + ` ${kurz(l.letzte)}` : tt("Noch nie im Plan")}</span>;
+  return <span className="wid-w">{l.imPlan ? `${l.imPlan} ${tt(l.imPlan === 1 ? "Schicht diese Woche" : "Schichten diese Woche")}` : l.funktion ? tt(l.funktion) : l.letzte ? tt("Zuletzt im Plan") + ` ${kurz(l.letzte)}` : tt("Noch nie im Plan")}</span>;
 }
 
 /** « Nicht da bis » : das Feld zeigt, was gespeichert ist ; geschrieben wird erst auf den Knopf (ein Telefon meldet beim Drehen jedes Datum dazwischen). */
