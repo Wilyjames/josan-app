@@ -137,7 +137,7 @@ La liste commune est dans `INTERDITS.md`. Ce qui touche mon travail :
 - Rien d'automatique d'origine ; Lexoffice jamais automatique ; salaire et santé gardent leurs protections.
 - Entête, menu, navigation : pas touchés. Aucune règle ni limite inventée.
 - « validé » : le Chef seul l'écrit.
-- Ne pas prendre : `62153c0c3a4`, `93fd86e1876`, `52b598618c0` (verrous retirés depuis) ; `93fd86e1876` à `54` ne se rejouent pas séparément. Prendre seulement ma tête.
+- Ne pas prendre : `62153c0c3a4`, `93fd86e1876`, `52b598618c0` (ils contiennent des verrous retirés depuis). Prendre seulement ma tête.
 - Ne pas mettre une page générée de `public/planspiel-fassung/` à la main : elle vient de LOTS-VILLE.
 
 ## 14. Les instructions du Chef, avec leur état
@@ -150,7 +150,7 @@ Reçues par COORD, sauf les dernières. Les phrases entre « » sont telles qu'e
 | 24.12., 23:08 | Chaque problème du Zwilling se règle avec un bouton (`ZWILLING-LOEST-1224.md`) | fait pour ma part |
 | 25.12., 01:48 | « ok fait le concept », puis « le concept tu l'améliores » (`DOSSIER-SMART-1225.md`) | fait pour ma part, en ligne |
 | 25.12., 13:18 | seuls l'Einsatzleitung et l'Administrator planifient (résumé de COORD) | fait puis **annulé** par la ligne suivante |
-| 25.12., 14:56 | « Pourquoi tu leur enlèves ces droits alors que c'est leur travail ? » | fait, lot 58 |
+| 25.12., 14:56 | « Pourquoi tu leur enlèves ces droits alors que c'est leur travail ? » (texte d'origine dans `INTERDITS.md`, partie 1) | fait, lot 58 |
 | 25.12., 16:17 | « L'animation doit correspondre à ce qui se passe en temps réel dans toute l'application » | fait pour la bande « Live » et le journal |
 | 25.12., 22:30 | « Dans le jumeau, comme tout est en live et que rien ne se passe, tout semble être immobile. Je pense qu'on doit pouvoir également voir ce qui s'est passé les 5 dernières heures. » | fait, lot 68 |
 | 26.12., 03:16 | « Tout ce que Smart et Willy peuvent faire, il faut également l'intégrer dans Team. » | fait au bureau, lots 70 à 73 |
