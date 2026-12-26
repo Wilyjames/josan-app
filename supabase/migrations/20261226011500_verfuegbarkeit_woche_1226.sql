@@ -96,18 +96,18 @@ create or replace function public.verfuegbarkeit_woche_aufgabe(p_neu text[], p_z
 returns void language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_txt text; v_wert jsonb; v_todos jsonb; v_alt jsonb; t jsonb; v_id text; v_weg text[] := '{}'; v_da text[] := '{}'; m text; k uuid;
-  v_ich uuid := auth.uid(); v_profil text := (select coalesce(nullif(p.drole, ''), 'einsatzleiter') from public.profiles p where p.id = auth.uid()); v_aus boolean := false; v_glocken jsonb := '[]'::jsonb;
+  v_ich uuid := auth.uid(); v_profil text := (select coalesce(nullif(p.drole, ''), 'einsatzleiter') from public.profiles p where p.id = auth.uid()); v_aus boolean := false; v_aend jsonb := '[]'::jsonb; v_erg jsonb; v_glocken jsonb := '[]'::jsonb;
   v_jetzt text := to_char(clock_timestamp() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
   v_claims text := coalesce(current_setting('request.jwt.claims', true), ''); v_sub text := coalesce(current_setting('request.jwt.claim.sub', true), '');
   v_intern text := coalesce(current_setting('josan.intern', true), '');
   c_zu constant text[] := array['erledigt', 'geprueft', 'storniert', 'verworfen'];
 begin
   if to_regprocedure('public.kv_blob_aus_an(text)') is not null then execute 'select public.kv_blob_aus_an($1)' into v_aus using 'koordination'; end if;
-  if v_aus then raise exception 'Die Aufgaben sind nicht lesbar, es wird nichts geschrieben' using errcode = '22023'; end if;
   insert into public.app_state (key, value, version, updated_at) select 'state:koordination', '{"todos": []}', 1, now()
    where cardinality(p_neu) > 0 and not exists (select 1 from public.app_state a where a.key = 'state:koordination') on conflict (key) do nothing;
   select a.value into v_txt from public.app_state a where a.key = 'state:koordination' for update;
   if not found then return; end if;
+  if v_aus then execute 'select public.kv_zeilen_wert_intern($1)' into v_txt using 'state:koordination'; if v_txt is null then raise exception 'Die Aufgaben sind nicht lesbar' using errcode = '22023'; end if; end if;   -- « Blob aus » : die Zeilen sind der Stand
   begin v_wert := coalesce(nullif(btrim(v_txt), ''), '{}')::jsonb; exception when others then v_wert := null; end;
   if v_wert = 'null'::jsonb then v_wert := '{}'::jsonb; end if;
   -- eine unbekannte Form wird nie durch eine leere Liste ersetzt
@@ -119,10 +119,12 @@ begin
     if t ->> 'refTabelle' = 'verfuegbarkeit_woche' and not (coalesce(t ->> 'status', 'offen') = any (c_zu)) then
       if t ->> 'refId' = any (p_zurueck) then
         v_weg := v_weg || (t ->> 'id');
-        if coalesce(t ->> 'status', 'offen') = 'offen' and t ->> 'updatedAt' is not distinct from t ->> 'createdAt' then continue; end if;   -- niemand hat sie berührt
+        if coalesce(t ->> 'status', 'offen') = 'offen' and t ->> 'updatedAt' is not distinct from t ->> 'createdAt' then v_aend := v_aend || jsonb_build_array(jsonb_build_object('teil', 'todos', 'id', t ->> 'id', 'alt', t, 'neu', null)); continue; end if;   -- niemand hat sie berührt
+        v_erg := t;
         t := t || jsonb_build_object('status', 'storniert', 'updatedAt', v_jetzt, 'statusVerlauf',
                (case when jsonb_typeof(t -> 'statusVerlauf') = 'array' then t -> 'statusVerlauf' else '[]'::jsonb end)
                || jsonb_build_array(jsonb_build_object('von', coalesce(t ->> 'status', 'offen'), 'nach', 'storniert', 'wer', p_name, 'ts', v_jetzt)));
+        v_aend := v_aend || jsonb_build_array(jsonb_build_object('teil', 'todos', 'id', t ->> 'id', 'alt', v_erg, 'neu', t::text));
       else v_da := v_da || (t ->> 'refId');
       end if;
     end if;
@@ -136,12 +138,18 @@ begin
       'besitzerRolle', 'verwaltung', 'besitzerId', null, 'besitzerName', null, 'prioritaet', 'wichtig', 'deadline', null, 'status', 'offen', 'quelle', 'zugewiesen',
       'zugewiesenVon', v_profil, 'gesetztVon', null, 'refTabelle', 'verfuegbarkeit_woche', 'refId', m, 'mitwirkende', '[]'::jsonb, 'unteraufgaben', '[]'::jsonb, 'dateien', '[]'::jsonb,
       'nachweisPflicht', false, 'erledigtAm', null, 'createdAt', v_jetzt, 'updatedAt', v_jetzt));
+    v_aend := v_aend || jsonb_build_array(jsonb_build_object('teil', 'todos', 'id', v_id, 'alt', null, 'neu', (v_todos -> -1)::text));
     v_glocken := v_glocken || jsonb_build_array(jsonb_build_object('id', v_id, 'titel', 'Austritt eintragen: ' || coalesce(p_namen ->> m, m)));
   end loop;
   if v_todos is distinct from v_alt then
     -- das Recht ist hier schon geprüft ; die Wache des Speichers beurteilt sonst die ganze Liste (Muster 20261226010100)
     perform set_config('request.jwt.claims', '', true); perform set_config('request.jwt.claim.sub', '', true);
-    update public.app_state a set value = (v_wert || jsonb_build_object('todos', v_todos))::text, version = coalesce(a.version, 0) + 1, updated_at = now() where a.key = 'state:koordination';
+    if v_aus then
+      execute 'select public.kv_zeilen_setzen($1, $2)' into v_erg using 'state:koordination', v_aend;
+      if (v_erg ->> 'ok') is distinct from 'true' then raise exception 'Die Aufgabe wurde nicht gespeichert (%)', v_erg ->> 'grund' using errcode = '22023'; end if;
+    else
+      update public.app_state a set value = (v_wert || jsonb_build_object('todos', v_todos))::text, version = coalesce(a.version, 0) + 1, updated_at = now() where a.key = 'state:koordination';
+    end if;
     perform set_config('request.jwt.claims', v_claims, true); perform set_config('request.jwt.claim.sub', v_sub, true);
   end if;
   perform set_config('josan.intern', 'on', true);
@@ -166,6 +174,7 @@ returns jsonb language plpgsql volatile security definer set search_path = '' as
 declare
   v_uid uuid := auth.uid(); v_name text; v_sd jsonb; v_namen jsonb; v_ausgetreten text[]; e jsonb; r record;
   v_neu jsonb := '[]'::jsonb; v_vorher jsonb := '[]'::jsonb; v_konflikt jsonb := '[]'::jsonb; v_wer text[]; v_war text[]; v_ist text[]; v_n integer := 0;
+  v_war_neu text[] := '{}'; v_fehlt boolean := false; v_intern text := coalesce(current_setting('josan.intern', true), '');
   z public.verfuegbarkeit_woche; v_alt public.verfuegbarkeit_woche; v_ma text; v_woche date; v_stand text; v_tage smallint[]; v_grund text; v_gesehen text[] := '{}';
   c_wort constant jsonb := '{"da": "Verfügbar", "nicht": "Nicht verfügbar", "weg": "Arbeitet nicht mehr hier"}';
   c_tag constant text[] := array['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
@@ -225,7 +234,19 @@ begin
 
   -- ③ die Aufgabe der Verwaltung ; wer schon einen Austritt hat, braucht keine
   if exists (select 1 from unnest(v_ist) x where not x = any (v_war)) or exists (select 1 from unnest(v_war) x where not x = any (v_ist)) then
-    perform public.verfuegbarkeit_woche_aufgabe(array(select x from unnest(v_ist) x where not x = any (v_war) and not x = any (v_ausgetreten) order by x), array(select x from unnest(v_war) x where not x = any (v_ist)), v_namen, v_name);
+    v_war_neu := array(select x from unnest(v_ist) x where not x = any (v_war) and not x = any (v_ausgetreten) order by x);
+    begin
+      perform public.verfuegbarkeit_woche_aufgabe(v_war_neu, array(select x from unnest(v_war) x where not x = any (v_ist)), v_namen, v_name);
+    exception when others then   -- das Wort der Einsatzleitung gilt trotzdem ; die Antwort sagt « aufgabe_fehlt », die Verwaltung bekommt wenigstens die Glocke
+      raise warning '20261226011500 : Aufgabe nicht geschrieben (% %)', sqlstate, sqlerrm; v_fehlt := true;
+      foreach v_ma in array v_war_neu loop
+        perform public.notification_upsert(k, 'austritt_hinweis', 'wichtig'::public.notification_prioritaet, 'Austritt eintragen: ' || coalesce(v_namen ->> v_ma, v_ma), 'Arbeitet laut ' || v_name || ' nicht mehr hier. Bitte den Austritt mit Datum eintragen.', '{"view": "stamm"}'::jsonb, 'austritt-hinweis:' || v_ma, null, false)
+          from unnest(public.zwilling_hauptprofil_konten('verwaltung')) k where public.team_dispo_konto(k) and k is distinct from v_uid;
+      end loop;
+    end;
+    perform set_config('josan.intern', 'on', true);
+    update public.notifications n set zurueckgezogen_am = now() where n.zurueckgezogen_am is null and n.quelle_id = any (select 'austritt-hinweis:' || x from unnest(v_war) x where not x = any (v_ist));
+    perform set_config('josan.intern', v_intern, true);
   end if;
 
   -- ④ Verlauf : bis zehn Zeilen einzeln, eine ganze Liste als ein Eintrag mit allen Zeilen
@@ -241,7 +262,7 @@ begin
     perform public.verfuegbarkeit_woche_verlauf('verfuegbarkeit_woche_gesetzt', v_name, v_neu -> 0 ->> 'woche', null, v_n || ' Zeilen', null, jsonb_build_object('anzahl', v_n,
       'zeilen', (select jsonb_agg(jsonb_build_object('maId', x ->> 'ma_id', 'woche', x ->> 'woche', 'stand', x ->> 'stand', 'tage', x -> 'tage')) from jsonb_array_elements(v_neu) x)));
   end if;
-  return jsonb_build_object('zeilen', v_neu, 'vorher', v_vorher);
+  return jsonb_build_object('zeilen', v_neu, 'vorher', v_vorher) || case when v_fehlt then '{"aufgabe_fehlt": true}'::jsonb else '{}'::jsonb end;
 end;
 $$;
 revoke all on function public.verfuegbarkeit_woche_setzen(jsonb) from public, anon;
