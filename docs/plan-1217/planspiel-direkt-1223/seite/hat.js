@@ -9,7 +9,7 @@ function hatStand() {
   setz(document.getElementById('rahmen'), { m0: an(0), m1: an(1), m2: an(2), wandel: da('wandel'), blase: da('mvblase'), ebenen: da('ebenen') });
   setz(document.getElementById('szene'), { teamw: !!document.getElementById('teamw'), teamweg: !!document.querySelector('#szene .ff[data-id^="team:"]>[data-z=unterwegs]') });
 }
-{   /* gleich, nicht über BEW: diese Datei kommt nach teile/d4-eingabe.js, BEW ist dann schon gelaufen (JUMEAU-3, 26.12.2026) */
+{   /* gleich hier, nicht in BEW: Diese Datei kommt nach teile/d4-eingabe.js, dort ist BEW schon abgearbeitet */
   /* sofort, bevor jemand misst: nach dem Kopf und vor den Schildern ; und der Beobachter für alles, was ein einzelner Knopf ändert */
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); hatStand(); return o; }; } { const alt = lage; lage = function (...x) { hatStand(); return alt(...x); }; } if (typeof zband === 'function') { const alt = zband; zband = function (...x) { const o = alt(...x); hatStand(); return o; }; }
   const M = new MutationObserver(hatStand), auf = (i, o) => { const e = document.getElementById(i); if (e) M.observe(e, o); };
