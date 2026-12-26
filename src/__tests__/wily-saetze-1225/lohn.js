@@ -435,7 +435,7 @@ export default [
   ["lohn", "Wie viel ist bei Max noch offen?", "unterwegs"],
   ["master", "stell Dario uff Rumänisch um", "unterwegs"],
   ["master", "welche sprachen kann die app denn alles", "unterwegs"],
-  ["master", "neue funktion anlegen, 200, bauhelfer", "unterwegs"],
+  ["master", "neue funktion anlegen, 200, bauhelfer", "g:funktion_neu"], ["verwaltung", "häng die Aufgabe Vertrag prüfen um auf Material", "g:aufgabe_weiter"], ["material", "Buch vier Baken statt vierzehn", "g:mk_menge"], ["projektmanager", "welche preise hat kunde eins", "pro-f23"], ["kraftstoff", "Was zahlt uns Kunde Eins für einen Sipo?", "koo-f7"], ["chefin", "stundensatz für nen posten bei kunde eins ab januar achtunddreißig fuffzig", "g:kunde_preis"],
   ["master", "zwilling komplett aus über die feiertage, bis vierten januar", "unterwegs"],
   ["master", "Exportier mir die janze Mitarbeiterliste als Excel", "g:mitarbeiter_excel"],
   ["qm", "streich frage acht, trifft auf uns net zu", "unterwegs"],

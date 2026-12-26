@@ -1,5 +1,6 @@
 // JOSAN · LOHN, ZEITEN, VORSCHUSS, VERWALTER UND QM : WAS NOCH FEHLTE (A6, 25.12.2026 ; Liste FEHLT-1225 und die Prüfung von Z0). Aus dem freien Satz wird der Satz der Karte,
 // oder eine ehrliche Antwort mit dem nächsten Schritt, wo die App etwas nicht führt. Rechte, Karte und « Ja » bleiben beim Auftrag. PUR.
+import { FUNKTION_FORM } from "./funktionNeu1226.js";
 import { euroGesagt } from "../../../lib/format.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
 import { txt } from "../handelnBueroHilfe.js"; import { euro } from "./geldHilfe.js";
 
@@ -78,7 +79,7 @@ export function amtSatz({ s, roh, wer, drole }) {
     if (/(?:polnisch|rumänisch|türkisch|englisch|französisch|bulgarisch|russisch|ukrainisch|spanisch|italienisch|kroatisch|serbisch|arabisch)/iu.test(s) && hat(s, "stell|stellen|umstellen|setz|mach|ändern|änder|schalt") && !/:/u.test(roh)) return RUECKFRAGE("Die App selbst gibt es nur auf Deutsch. Umstellen lässt sie sich nicht.", [NICHTS, "Wily versteht und schreibt Deutsch, Englisch, Französisch, Türkisch, Polnisch und Rumänisch."], wer ? `${wer} kann Wily in der eigenen Sprache fragen.` : null, wer ? [{ text: "Das der Person sagen", frage: `Schick ${wer} eine Nachricht: Du kannst Wily in der App in deiner Sprache schreiben. Er versteht dich.` }] : []);
     if (hat(s, "dunkel|dunkler") && hat(s, "blendet|bei\\s+mir|alles|anzeige|bildschirm") && !/baustelle|licht|lampe|halle/iu.test(s)) return "Mach es dunkel";
     if (/(?:mitarbeiter|personal|namens)-?liste|liste\s.*mitarbeiter/iu.test(s) && /excel|exportier|export|csv|tabelle/iu.test(s)) return RUECKFRAGE("Die Liste holst du in den Stammdaten mit „Excel exportieren“.", "Darin stehen alle Mitarbeiter mit ihren Angaben. Die Datei kommt auf dieses Gerät.", null, [{ text: "Stammdaten öffnen", frage: "Öffne die Stammdaten" }]);
-    if (/neue\s+funktion|funktion\s+(?:\p{L}+\s+)?anlegen/iu.test(s) && hat(s, "neue|anlegen|leg")) return RUECKFRAGE("Eine neue Funktion kann ich nicht anlegen.", [NICHTS, "Die Kürzel wie 100 SI oder 150 SA sind fest, weil Plan, Lohn und Nachweise damit rechnen."], "Was möchtest du sehen?", [{ text: "Alle Funktionen", frage: "Welche Funktionen gibt es?" }]);
+    if (/neue\s+funktion|funktion\s+(?:\p{L}+\s+)?anlegen/iu.test(s) && hat(s, "neue|anlegen|leg")) return `⇢g:funktion_neu Leg eine neue Funktion an: ${s.replace(FUNKTION_FORM, " ").replace(/(?:^|\s)(?:an|anlegen)(?=[\s,.!]|$)/giu, " ").replace(/^[\s:,]+/u, "").replace(/\s+/gu, " ").trim()}`;   // A1 26.12 : die App kann es (Stammdaten › Funktionen)
     if (/zwilling/iu.test(s) && hat(s, "aus|ausschalten|abschalten|stopp|stoppen") && hat(s, "komplett|ganz|feiertage|bis|urlaub")) return RUECKFRAGE("Den Zwilling ganz ausschalten kann ich nicht.", [NICHTS, "Heute Nacht kann er stillstehen. Was er selbst darf, stellst du in seinen Einstellungen."], "Was soll ich tun?", [{ text: "Heute Nacht stoppen", frage: "Stopp den Zwilling heute Nacht" }]);
   }
   if (["qm", "chefin", "master"].includes(drole)) {
