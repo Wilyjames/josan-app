@@ -1,0 +1,547 @@
+fuel-f1	Z2	Tankfreigaben offen?
+fuel-f1	Z2	Wer wartet auf Sprit?
+fuel-f1	Z2	Neue Bitte ums Tanken da?
+fuel-f1	Z2	Unerledigte Tankwünsche
+fuel-f1	Z2	Tanken, was muss ich entscheiden
+fuel-f1	Z2	Steht noch eine Dieselanfrage aus?
+fuel-f1	Z2	Wessen Tankantrag liegt noch?
+fuel-f1	Z2	Tankgenehmigungen, die fehlen
+fuel-f1	Z2	Will gerade jemand volltanken?
+fuel-f1	Z2	Zapfsäule: wer braucht mein Ja?
+fuel-f1	Z2	Ich war den ganzen Vormittag beim Kunden und hab nicht aufs Handy geschaut, hat in der Zeit jemand gefragt, ob er tanken darf?
+fuel-f1	Z2	Bevor ich ins Wochenende gehe, möchte ich sicher sein, dass keiner mehr auf eine Freigabe fürs Tanken wartet.
+fuel-f1	Z2	Arvid hat gesagt, er hätte vorhin etwas wegen Diesel geschickt, liegt da bei mir noch was Unbeantwortetes?
+fuel-f1	Z2	Wir hatten letzte Woche Ärger, weil ein Fahrer an der Säule stand und keiner geantwortet hat, ist gerade wieder so einer da?
+fuel-f1	Z2	Zeig mir bitte alles, was beim Kraftstoff noch auf eine Entscheidung vom Büro wartet, das Entschiedene brauche ich nicht.
+fuel-f1	Z2	Die Nachtschicht fährt gleich los, muss ich vorher noch irgendeinem das Tanken erlauben?
+fuel-f1	Z2	Ich vertrete heute Runa im Büro und weiß nicht, wo ich schauen soll: welche Tankbitten hat sie noch nicht beantwortet?
+fuel-f1	Z2	Nicht die Belege, sondern die Leute, die vorher fragen, ob sie dürfen: wer hat noch keine Antwort?
+fuel-f1	Z2	Hängt beim Tanken noch etwas in der Warteschleife, seit gestern Abend vielleicht?
+fuel-f1	Z2	Ein Kollege ruft mich an und fragt, warum sein Tankgeld noch nicht bestätigt ist, welche Anträge sind denn noch auf meinem Tisch?
+fuel-f1	Z2	äh hat noch wer wegen tanken angefragt
+fuel-f1	Z2	moment ich fahr grad liegt da ne tankanfrage rum
+fuel-f1	Z2	sag mal schnell wer will heut noch tanken und braucht ein okay
+fuel-f1	Z2	ja hallo äh offene spritanfragen wie viele sind das
+fuel-f1	Z2	hab ich die drei tankanfragen von gestern alle beantwortet oder is noch eine offen
+fuel-f1	Z2	also äh der elif ihr tankantrag und die andern was ist da noch nicht freigegeben
+fuel-f1	Z2	tankfrei gaben noch zu machen ja nein
+fuel-f1	Z2	hör mal kann einer nich tanken weil ich noch nix bestätigt hab
+fuel-f1	Z2	äh was liegt beim tanken noch an zum genehmigen
+fuel-f1	Z2	schau mal ob zwei oder drei leute noch auf mein ja warten wegn diesel
+fuel-f1	Z2	Hot no oaner gfragt, ob er tanken derf?
+fuel-f1	Z2	Wer mecht no Sprit und wart auf mi?
+fuel-f1	Z2	Hänge noch Dankofrage rum, die i net beantwortet hab?
+fuel-f1	Z2	Is da noch wat offen mit Tanken erlauben?
+fuel-f1	Z2	Muss ick noch eenem dit Tanken freigeben?
+fuel-f1	Z2	Wart no wer uf mei Okay fürs Danke?
+fuel-f1	Z2	Liecht noch 'n Antrach für Sprit bei mir?
+fuel-f1	Z2	Kollege fragen tanken, ich noch nicht sagen ja, wer?
+fuel-f1	Z2	Welche Mann warten für Erlaubnis Benzin?
+fuel-f1	Z2	Gibbet noch Leute, die auf dat Ja für Diesel warten?
+fuel-f9	Z2	Wem habe ich gestern das Tanken nicht erlaubt?
+fuel-f9	Z2	Welche Tankbitten hat das Büro zurückgewiesen?
+fuel-f2	Z2	Runa hat getankt, aber der Bon ist nie gekommen, bei wem noch?
+fuel-f7	Z2	Welche Tankquittungen sind da, aber noch nicht angeschaut?
+fuel-f7	Z2	Bei den Bons von der Tankstelle, was muss ich noch abhaken?
+pers-f33	Z2	Welche Urlaubsanträge warten noch auf mein Ja?
+pers-f6	Z2	Welche Anträge von den Leuten sind noch nicht entschieden?
+fuel-f10	Z2	Wie viele Zettel von der Tankstelle kamen seit Montag rein?
+lohn-f15	Z2	Bei wem ist noch ein Vorschuss offen?
+mat-f25	Z2	Welche Bestellungen sind noch nicht erledigt?
+fuel-f2	Z2	Tankzettel fehlt, bei wem?
+fuel-f2	Z2	Wo fehlt der Bon?
+fuel-f2	Z2	Getankt, aber keine Quittung
+fuel-f2	Z2	Ausstehende Dieselbelege
+fuel-f2	Z2	Welche Tankung ohne Nachweis?
+fuel-f2	Z2	Kassenbon Tankstelle nicht abgegeben
+fuel-f2	Z2	Wer vergisst seinen Spritbeleg?
+fuel-f2	Z2	Zapfsäulenzettel, die noch kommen müssen
+fuel-f2	Z2	Tankquittungen vollständig?
+fuel-f2	Z2	Belege Sprit unvollständig, welche
+fuel-f2	Z2	Die Buchhaltung will morgen alles beisammen haben, zu welchen Tankungen haben wir denn noch keinen Kassenzettel?
+fuel-f2	Z2	Ich gehe gleich durch die Halle und kann die Leute direkt ansprechen, von wem brauche ich noch die Quittung fürs Tanken?
+fuel-f2	Z2	Joris behauptet, er hätte alle Tankbons abgegeben, aber irgendwas stimmt nicht, was ist noch nicht da?
+fuel-f2	Z2	Wir haben Geld für Sprit rausgegeben und nichts zurückbekommen, an welchen Stellen fehlt uns das Papier?
+fuel-f2	Z2	Letzten Monat fehlten am Ende vier Bons, wie sieht es diesmal beim Kraftstoff aus?
+fuel-f2	Z2	Kannst du mir die Fahrer nennen, die nach dem Tanken kein Foto vom Beleg geschickt haben?
+fuel-f2	Z2	Nicht die, die ich noch prüfen muss, sondern die, die gar nicht erst angekommen sind, also welche Tankbelege?
+fuel-f2	Z2	Bevor der Steuerberater wieder schimpft: zu welchen Tankvorgängen liegt überhaupt kein Beleg vor?
+fuel-f2	Z2	Cleo ist seit gestern krank und hatte noch Tankzettel in der Jacke, was fehlt uns insgesamt noch an Spritquittungen?
+fuel-f2	Z2	Ich mache gerade die Ablage und möchte wissen, welche Lücken es bei den Quittungen von der Tankstelle gibt.
+fuel-f2	Z2	äh welche tankbons hab ich noch nich gekriegt
+fuel-f2	Z2	sag ma wer hat getankt und kein zettel geschickt
+fuel-f2	Z2	moment also von den zwölf tankungen wie viele ohne beleg und welche
+fuel-f2	Z2	hallo ja fehlen noch quittungen vom sprit
+fuel-f2	Z2	der piet hat der seinen beleg vom tanken geschickt oder fehlt der und wer noch
+fuel-f2	Z2	äh ich brauch die fehlenden belege diesel bitte einmal vorlesen
+fuel-f2	Z2	is bei einem tanken das foto vom bon nich dabei
+fuel-f2	Z2	also beleg fehlt bei tanken da war doch was wer war das
+fuel-f2	Z2	tankquittung fünfzehnter und zwanzigster die sind nich da oder fehlt noch mehr
+fuel-f2	Z2	ja äh wem muss ich hinterherlaufen wegen tankzettel
+fuel-f2	Z2	Vo wem fehlt no da Tankzettel?
+fuel-f2	Z2	Wer hot sein Dankbeleg no net brocht?
+fuel-f2	Z2	Bei wem is de Quittung vo da Tankstell ned do?
+fuel-f2	Z2	Wer hat 'n Tankbon noch nich rübajeschoben?
+fuel-f2	Z2	Welcher Bursch hod dankt und koan Zettl gem?
+fuel-f2	Z2	Wo fehlt denn noch dat Papier vonne Tanke?
+fuel-f2	Z2	Fehle no Zeddel vom Sprit, gell?
+fuel-f2	Z2	Tanken gemacht, Papier nicht gegeben, wer?
+fuel-f2	Z2	Welche Quittung Benzin noch nicht bei uns?
+fuel-f2	Z2	Wer hätt sin Beläg vom Tanke noch nöd abgeh?
+fuel-f3	Z2	Von wem kriegen wir noch Tankgeld zurück?
+fuel-f3	Z2	Wer hat uns beim Sprit noch nicht den Rest bezahlt?
+fuel-f7	Z2	Welche Bons von der Zapfsäule warten auf meinen Haken?
+fuel-f10	Z2	Wie viele Dieselquittungen haben wir diese Woche erhalten?
+lohn-f7	Z2	Welche Belege fehlen noch für die Lohnabrechnung?
+ma-f12	Z2	Welche Belege habe ich selbst noch nicht abgegeben?
+ln-f1	Z2	Welche Leistungsnachweise fehlen für KW 49?
+ln-f10	Z2	Wer hat mir den Leistungsnachweis noch nicht gegeben?
+dok-f1	Z2	Welche Unterlagen fehlen für Übungstal?
+wi-f16	Z2	Welche Ausgaben sind noch gar nicht eingetragen?
+fuel-f3	Z2	Tankschulden, wer?
+fuel-f3	Z2	Offene Beträge beim Sprit
+fuel-f3	Z2	Wer zahlt noch zurück? (Diesel)
+fuel-f3	Z2	Spritgeld noch nicht zurück
+fuel-f3	Z2	Rückstände Tankgeld
+fuel-f3	Z2	Wem ziehen wir Tankgeld ab?
+fuel-f3	Z2	Tanken: noch Schulden offen?
+fuel-f3	Z2	Dieselgeld, wer hat Restschuld
+fuel-f3	Z2	Offene Forderung Kraftstoff an Fahrer
+fuel-f3	Z2	Wer steht beim Tanken in der Kreide?
+fuel-f3	Z2	Ich habe Arvid damals fünfzig Euro fürs Tanken gegeben und er hat nur dreißig verbraucht, wer hat sonst noch so einen Rest bei sich?
+fuel-f3	Z2	Vor dem Lohnlauf muss ich wissen, bei welchen Mitarbeitern vom Tankvorschuss noch etwas offen ist, Geld oder Nachweis.
+fuel-f3	Z2	Ein Fahrer hat aus Versehen privat mit der Firmenkarte getankt, wer muss uns da noch etwas erstatten?
+fuel-f3	Z2	Gib mir bitte die Liste der Leute, die uns beim Kraftstoff noch etwas schulden, egal ob Zettel oder Euro.
+fuel-f3	Z2	Runa hat ihren Rest gestern in bar gebracht, wer von den anderen hat das noch nicht getan?
+fuel-f3	Z2	Wir geben ja vorab Spritgeld raus, bei wem ist die Sache bis heute nicht ausgeglichen?
+fuel-f3	Z2	Die Kasse geht nicht auf und ich vermute das Tankgeld, von welchen Personen steht noch etwas aus?
+fuel-f3	Z2	Ich will keinen zu Unrecht mahnen, also sag mir genau, wer uns vom Tanken her noch Geld oder Papier schuldig ist.
+fuel-f3	Z2	Elif hört Ende des Monats auf, hat sie oder jemand anderes noch offene Posten beim Tankgeld?
+fuel-f3	Z2	Beim letzten Mal haben wir vergessen, das Tankgeld einzubehalten, bei wem wäre das jetzt fällig?
+fuel-f3	Z2	äh wer schuldet uns noch was vom tanken
+fuel-f3	Z2	moment also tankgeld zurück von wem kommt da noch was
+fuel-f3	Z2	sag mal der joris hat der seine zwanzig euro sprit schon zurückgegeben oder wer hat noch schulden
+fuel-f3	Z2	ja hallo wer is beim diesel noch was schuldig
+fuel-f3	Z2	hab ich noch leute mit offenem betrag vom tanken
+fuel-f3	Z2	äh tankvorschuss noch nich abgerechnet bei wem
+fuel-f3	Z2	also wer muss noch blechen wegen dem sprit
+fuel-f3	Z2	einbehalten vom lohn wegen tanken wen betrifft das noch
+fuel-f3	Z2	hör mal wer hat zu viel tankgeld gekriegt und nich zurückgegeben
+fuel-f3	Z2	restgeld tanken noch offen ja bei wem denn
+fuel-f3	Z2	Wer is uns vom Tanken her no wos schuidig?
+fuel-f3	Z2	Wer muss no Spritgeld zruckzahln?
+fuel-f3	Z2	Wea hot no Schulde beim Danke?
+fuel-f3	Z2	Wer hat noch Kohle vom Tanken bei sich, wa?
+fuel-f3	Z2	Wer is uns noch wat schuldich vonne Tanke?
+fuel-f3	Z2	Vo wem kriagn ma no a Göd fürn Diesel?
+fuel-f3	Z2	Wer hot sei Dankgeld no net ausgliche?
+fuel-f3	Z2	Mann nehmen Geld für Benzin, nicht zurück geben, wer?
+fuel-f3	Z2	Wer noch Schuld für Tanken bei Firma?
+fuel-f3	Z2	Bei wem schteht no ebbes offe vom Tankgeld?
+fuel-f2	Z2	Bei welchen Tankungen fehlt nur noch der Bon?
+fuel-f2	Z2	Welche Fahrer haben den Kassenzettel vom Tanken nicht geschickt?
+lohn-f15	Z2	Wer hat seinen Vorschuss noch nicht zurückgezahlt?
+lohn-f15	Z2	Bei wem ziehen wir noch Vorschuss vom Lohn ab?
+wi-f10	Z2	Welche Kunden haben ihre Rechnung noch nicht beglichen?
+fuel-f6	Z2	Wer verbraucht bei uns den meisten Diesel?
+fuel-f1	Z2	Wer hat gefragt, ob er tanken darf, und noch keine Antwort?
+ln-f10	Z2	Wer schuldet mir noch den Nachweis von letzter Woche?
+mat-f2	Z2	Wer hat das Werkzeug noch nicht zurückgebracht?
+fz-f14	Z2	Wer muss noch ein Bußgeld bezahlen?
+fuel-f4	Z2	Spritkosten Übungstal?
+fuel-f4	Z2	Diesel Testdorf, wie viel Euro?
+fuel-f4	Z2	Baustelle Lindenau Kraftstoffsumme
+fuel-f4	Z2	Tankkosten für Altenfeld
+fuel-f4	Z2	Was kostete der Sprit dort?
+fuel-f4	Z2	Kraftstoff nach Baustelle aufgeteilt
+fuel-f4	Z2	Welcher Ort schluckt meisten Diesel?
+fuel-f4	Z2	Benzinkosten Probeheim gesamt
+fuel-f4	Z2	Wie teuer war Tanken für Modellingen?
+fuel-f4	Z2	Tankgeld pro Baustelle
+fuel-f4	Z2	Wir fahren jeden Tag achtzig Kilometer nach Weidenbrück, was hat uns das Tanken für diese Baustelle bisher gekostet?
+fuel-f4	Z2	Der Kunde möchte die Fahrtkosten einzeln sehen, wie viel Euro an Diesel gehören zum Einsatz in Beispielhausen?
+fuel-f4	Z2	Ich rechne gerade nach, ob sich Altenfeld gelohnt hat, dafür brauche ich noch den Kraftstoff, der dort angefallen ist.
+fuel-f4	Z2	Für die weiter entfernten Baustellen fahren wir viel, zeig mir einmal, was der Sprit bei jeder davon ausmacht.
+fuel-f4	Z2	Material und Lohn kenne ich schon, mir fehlt nur noch der Betrag fürs Tanken bei der Baustelle Lindenau.
+fuel-f4	Z2	Seit wir in Testdorf mit zwei Bussen fahren, kommt mir das Tanken teuer vor, wie hoch ist es denn für diese Baustelle?
+fuel-f4	Z2	Kannst du ausrechnen, welcher Teil vom Dieselgeld im November auf Probeheim entfällt?
+fuel-f4	Z2	Joris meint, die Strecke nach Modellingen sei günstig, stimmt das, was kostet uns dort der Kraftstoff?
+fuel-f4	Z2	Bevor ich ein neues Angebot für dieselbe Strecke mache: wie viel Sprit in Euro ging beim letzten Mal für Übungstal weg?
+fuel-f4	Z2	Nicht das ganze Tanken der Firma, nur was wir für den Einsatz am Bahnhof Muster verfahren haben, in Geld.
+fuel-f4	Z2	äh sprit für lindenau was macht das in euro
+fuel-f4	Z2	sag mal was ham wir für testdorf vertankt
+fuel-f4	Z2	moment die baustelle altenfeld diesel wie viel geld war das
+fuel-f4	Z2	also kraftstoff probeheim zusammen bitte
+fuel-f4	Z2	äh wie viel tankgeld ging nach weidenbrück raus im dezember
+fuel-f4	Z2	hör mal die fahrerei nach übungstal was kostet uns da der sprit
+fuel-f4	Z2	is der diesel für beispielhausen über fünfhundert euro oder drunter
+fuel-f4	Z2	ja äh die baustelle in modellingen tankkosten sag mal an
+fuel-f4	Z2	für welche baustelle ham wir am meisten sprit bezahlt
+fuel-f4	Z2	sprit kosten bahnhof muster november dezember zusammen
+fuel-f4	Z2	Wos hod da Sprit für Übungstal kost?
+fuel-f4	Z2	Was hot der Diesel für d Baustell Lindenau ausgmacht?
+fuel-f4	Z2	Wat hat dat Tanken für Testdorf jekostet?
+fuel-f4	Z2	Wieviel Sprit is fürs Altenfeld draufganga, in Euro?
+fuel-f4	Z2	Wat kostet uns der Diesel für die Baustelle in Probeheim, wa?
+fuel-f4	Z2	Was hän mer für Weidenbrück vertankt?
+fuel-f4	Z2	Wie viel Geld Benzin für Baustelle Modellingen?
+fuel-f4	Z2	Baustelle Lindenau, Diesel kosten wie viel?
+fuel-f4	Z2	Was hammer denn für Beispielhausen an Sprit bezahlt, hä?
+fuel-f4	Z2	Wos kost uns de Fahrerei nach Altenfeld an Sprit?
+wi-f15	Z2	Was hat uns die Baustelle Lindenau im Dezember insgesamt gekostet?
+wi-f15	Z2	Wie teuer war Weidenbrück im November mit allem zusammen?
+fuel-f20	Z2	Was haben wir im Dezember fürs Tanken bezahlt?
+fuel-f8	Z2	Wie viele Liter Diesel haben alle zusammen verbraucht?
+fuel-f6	Z2	Welcher Fahrer hat am meisten vertankt?
+fz-f5	Z2	Was kosten uns alle Fahrzeuge im Monat?
+wi-f17	Z2	Was kostet das geliehene Gerät für Altenfeld?
+fg-f22	Z2	Wie weit ist es bis zur Baustelle in Übungstal?
+fuel-f20	Z2	Wie hoch ist unsere Spritrechnung für diesen Monat?
+wi-f1	Z2	Was bleibt beim Auftrag Lindenau an Marge übrig?
+fuel-f5	Z2	Tanken, Auffälligkeiten?
+fuel-f5	Z2	Stimmt was nicht beim Diesel?
+fuel-f5	Z2	Seltsame Tankungen
+fuel-f5	Z2	Spritverbrauch unlogisch, wo
+fuel-f5	Z2	Doppelt getankt?
+fuel-f5	Z2	Ausreißer beim Kraftstoff
+fuel-f5	Z2	Verdacht beim Tanken
+fuel-f5	Z2	Tankmenge größer als Tank?
+fuel-f5	Z2	Merkwürdiges an der Zapfsäule
+fuel-f5	Z2	Schummelt einer beim Sprit?
+fuel-f5	Z2	Ich hab ein komisches Gefühl bei den Bons von dieser Woche, gibt es Tankungen, die nicht zu den gefahrenen Kilometern passen?
+fuel-f5	Z2	Der Bus von Piet braucht plötzlich viel mehr als sonst, siehst du beim Tanken etwas, das aus dem Rahmen fällt?
+fuel-f5	Z2	Bevor ich die Tankbelege durchwinke, schau bitte, ob irgendwo eine Menge oder ein Preis nicht plausibel ist.
+fuel-f5	Z2	Letztes Jahr hat jemand seinen privaten Wagen vollgemacht, gibt es zurzeit Hinweise auf so etwas?
+fuel-f5	Z2	Kann es sein, dass am selben Tag zweimal für dasselbe Auto getankt wurde, oder ist sonst etwas ungewöhnlich?
+fuel-f5	Z2	Der Chef möchte wissen, ob beim Diesel alles mit rechten Dingen zugeht, was würdest du ihm zeigen?
+fuel-f5	Z2	Gibt es Tankungen am Wochenende, obwohl da keiner gearbeitet hat, oder andere Sachen, die man sich anschauen sollte?
+fuel-f5	Z2	Mir geht es nicht um die Summe, sondern darum, ob einzelne Tankvorgänge verdächtig aussehen.
+fuel-f5	Z2	Runa sagt, einer der Bons sei von einer Tankstelle weit weg von der Strecke, findest du noch mehr Unstimmigkeiten beim Sprit?
+fuel-f5	Z2	Vergleich bitte mal Verbrauch und Kilometer, wo passt der Kraftstoff nicht dazu?
+fuel-f5	Z2	äh is beim tanken was komisch diese woche
+fuel-f5	Z2	sag mal fällt dir beim sprit was auf
+fuel-f5	Z2	moment da hat einer neunzig liter in nen kleinen wagen getankt gibts noch mehr so was
+fuel-f5	Z2	also irgendwas stimmt mit dem diesel nich schau mal
+fuel-f5	Z2	hallo gibts unregelmäßigkeiten beim tanken
+fuel-f5	Z2	äh tankungen die nich passen lies mal vor
+fuel-f5	Z2	hat da wer zweimal am tag getankt oder so was auffälliges
+fuel-f5	Z2	hör mal verbraucht ein auto auf einmal viel zu viel
+fuel-f5	Z2	is alles sauber beim kraftstoff oder is da was faul
+fuel-f5	Z2	tankbelege mit komischem preis hast du da was
+fuel-f5	Z2	Gibt's beim Tankn wos Auffälligs?
+fuel-f5	Z2	Do stimmt doch beim Sprit ebbes net, oder?
+fuel-f5	Z2	Is bei die Tankerei wat faul?
+fuel-f5	Z2	Fällt dir beim Diesel wat uff?
+fuel-f5	Z2	Hod do oana beim Tankn bschissn?
+fuel-f5	Z2	Isch beim Sprit öppis gschpässig?
+fuel-f5	Z2	Bei wem passt der Diesel net zu de Kilometer?
+fuel-f5	Z2	Tanken nicht normal, wo Problem?
+fuel-f5	Z2	Zu viel Benzin für kleine Auto, wer macht das?
+fuel-f5	Z2	Kimmt da beim Tankn wos spanisch vor?
+wi-f5	Z2	Sind bei unseren Ausgaben Beträge dabei, die nicht normal aussehen?
+wi-f5	Z2	Welche Kostenpositionen wirken übertrieben hoch?
+fuel-f7	Z2	Welche Tankbons habe ich noch nicht kontrolliert?
+fuel-f6	Z2	Wer tankt bei uns am häufigsten?
+fuel-f8	Z2	Wie viel Liter sind im November durch die Zapfsäule gegangen?
+lohn-f1	Z2	Schau den November beim Lohn durch, fällt dir etwas auf?
+fuel-f2	Z2	Gibt es Tankungen ganz ohne Beleg?
+fuel-f4	Z2	Warum ist Testdorf beim Sprit so teuer, wie viel war das?
+fz-f21	Z2	Wer hat dieses Jahr einen Kratzer ins Auto gefahren?
+fuel-f6	Z2	Spitzenreiter beim Tanken
+fuel-f6	Z2	Wer schluckt am meisten Sprit?
+fuel-f6	Z2	Meiste Liter, welcher Fahrer?
+fuel-f6	Z2	Tankkönig des Monats
+fuel-f6	Z2	Größter Dieselverbraucher im Team
+fuel-f6	Z2	Höchste Tanksumme, wer?
+fuel-f6	Z2	Rangfolge Fahrer nach Sprit
+fuel-f6	Z2	Wer steht oft an der Zapfsäule?
+fuel-f6	Z2	Platz eins beim Kraftstoff
+fuel-f6	Z2	Fahrer mit größtem Tankbetrag
+fuel-f6	Z2	Wir wollen überlegen, wer eine eigene Tankkarte bekommt, dafür brauche ich den Mitarbeiter mit dem höchsten Verbrauch.
+fuel-f6	Z2	Ich glaube ja, dass Joris am meisten unterwegs ist, aber wer hat denn tatsächlich das meiste Geld an der Tankstelle gelassen?
+fuel-f6	Z2	Sortier mir bitte die Kollegen danach, wie viel jeder von ihnen getankt hat, der Größte zuerst.
+fuel-f6	Z2	Bei der Besprechung heute kam die Frage auf, welcher von den Fahrern beim Tanken ganz oben steht.
+fuel-f6	Z2	Elif und Arvid streiten sich, wer mehr Diesel braucht, wer liegt vorn von allen?
+fuel-f6	Z2	Nicht welches Auto, sondern welcher Mensch: wer hat im Dezember den meisten Kraftstoff geholt?
+fuel-f6	Z2	Die Spritkosten verteilen sich ja nicht gleichmäßig, auf wen entfällt der größte Teil?
+fuel-f6	Z2	Zum Jahresende möchte ich wissen, welcher Mitarbeiter über alle Monate am meisten vertankt hat.
+fuel-f6	Z2	Falls du es nach Personen auswerten kannst: wer liegt bei den Litern an der Spitze, und mit wie viel?
+fuel-f6	Z2	Kannst du mir sagen, wer von der Kolonne am häufigsten den Bus volltankt?
+fuel-f6	Z2	äh wer tankt bei uns am meisten
+fuel-f6	Z2	sag mal wer hat die meisten liter
+fuel-f6	Z2	moment is das der piet der so viel sprit braucht oder wer is da vorne
+fuel-f6	Z2	also wer hat im november am meisten fürs tanken ausgegeben
+fuel-f6	Z2	hör mal welcher fahrer verbraucht am meisten diesel
+fuel-f6	Z2	ja hallo tanken nach personen wer is der erste
+fuel-f6	Z2	äh die top drei beim sprit wer sind die
+fuel-f6	Z2	wer hat dies jahr die höchste tankrechnung von den leuten
+fuel-f6	Z2	is der arvid mit seinen dreihundert euro der höchste beim tanken
+fuel-f6	Z2	wer war denn am öftesten tanken letzten monat
+fuel-f6	Z2	Wer hot am meischte vertankt?
+fuel-f6	Z2	Wea braucht bei uns am meisten Sprit?
+fuel-f6	Z2	Wer hat denn am meisten in 'n Tank jekippt?
+fuel-f6	Z2	Wer tankt'n bei uns am dollsten?
+fuel-f6	Z2	Wer ligt bi eus vorne bim Tanke?
+fuel-f6	Z2	Welcher Fahrer hod am meisten Diesel braucht?
+fuel-f6	Z2	Wer verfährt'n det meiste Benzin von die Kollegen?
+fuel-f6	Z2	Wer von Männer macht viel tanken, die meiste?
+fuel-f6	Z2	Welche Fahrer nehmen meiste Diesel?
+fuel-f6	Z2	Wer hat vonne Jungs am meisten getankt?
+fuel-f4	Z2	Welche Baustelle braucht den meisten Diesel?
+fg-f8	Z2	Wer sitzt bei uns am meisten am Steuer?
+fz-f9	Z2	Welcher Wagen hat die höchste Kilometerzahl?
+fuel-f8	Z2	Wie viele Liter sind es bei allen zusammen?
+wi-f13	Z2	Welcher Kunde bringt uns das meiste Geld?
+fuel-f3	Z2	Wer hat noch Restgeld vom Tanken?
+fuel-f20	Z2	Was haben wir alle zusammen im Dezember vertankt?
+fuel-f5	Z2	Hat jemand unnormal viel auf einmal getankt?
+fuel-f1	Z2	Wer möchte jetzt gleich tanken und wartet auf Freigabe?
+fuel-f7	Z2	Tankbons kontrollieren, welche?
+fuel-f7	Z2	Ungeprüfte Spritbelege
+fuel-f7	Z2	Was muss beim Tanken abgehakt werden?
+fuel-f7	Z2	Zapfsäulenbons noch durchsehen
+fuel-f7	Z2	Dieselquittungen zur Prüfung
+fuel-f7	Z2	Prüfstapel Tankbelege
+fuel-f7	Z2	Welche Spritzettel warten auf mich?
+fuel-f7	Z2	Tankbelege noch nicht bestätigt
+fuel-f7	Z2	Eingereichte Bons, ungelesen
+fuel-f7	Z2	Tankquittungen offen zum Anschauen
+fuel-f7	Z2	Ich habe jetzt eine halbe Stunde Zeit für die Buchhaltung, welche Belege vom Tanken sollte ich als Erstes kontrollieren?
+fuel-f7	Z2	Die Fahrer schicken mir ständig Fotos von Bons, welche davon habe ich mir noch nicht angesehen?
+fuel-f7	Z2	Cleo war letzte Woche für die Tankbelege zuständig, was hat sie nicht mehr geschafft zu prüfen?
+fuel-f7	Z2	Bevor das nach Lexoffice kann, muss ich ja draufschauen, welche Tankzettel stehen da noch an?
+fuel-f7	Z2	Zeig mir nur die Tankquittungen, die schon hochgeladen, aber noch nicht freigegeben sind.
+fuel-f7	Z2	Bei Arvid hab ich den Beleg gestern bestätigt, bei welchen anderen Tankungen fehlt meine Prüfung noch?
+fuel-f7	Z2	Der Monat ist fast vorbei und ich will den Stapel mit den Spritbelegen leer haben, was liegt noch drin?
+fuel-f7	Z2	Es sollen ja immer zwei Augenpaare auf die Tankbons schauen, welche hat bei uns noch keiner angeschaut?
+fuel-f7	Z2	Ich wollte nur kurz wissen, ob beim Kraftstoff noch Belege auf meine Kontrolle warten oder ob ich fertig bin.
+fuel-f7	Z2	Der Zettel von Joris ist so blass, den muss ich mir ansehen, welche Tankbelege hängen sonst noch in der Prüfung?
+fuel-f7	Z2	äh tankbelege prüfen wie viele hab ich da noch
+fuel-f7	Z2	moment welche bons muss ich noch anschauen vom tanken
+fuel-f7	Z2	sag mal hab ich die quittung von der elif schon geprüft oder is die noch offen mit andern
+fuel-f7	Z2	also spritbelege die noch keiner kontrolliert hat bitte
+fuel-f7	Z2	ja äh was is noch zu prüfen bei den tankzetteln
+fuel-f7	Z2	sind noch zwei drei tankquittungen da wo ich drüber gucken muss
+fuel-f7	Z2	hör mal die bons von der tanke liegen die noch bei mir zum prüfen
+fuel-f7	Z2	welche belege vom diesel hab ich noch nich durchgesehn
+fuel-f7	Z2	äh der prüfstapel sprit is der leer
+fuel-f7	Z2	tankbelege die auf meinen haken warten lies mal vor
+fuel-f7	Z2	Wölche Dankbeleg muss i no aagucke?
+fuel-f7	Z2	Wos fia Tankzettl muass i no kontrolliern?
+fuel-f7	Z2	Wat muss ick noch an Tankbelegen nachkieken?
+fuel-f7	Z2	Hob i no Tankbons zum Oschaugn?
+fuel-f7	Z2	Muss ich noch wat prüfen vonne Tankquittungen?
+fuel-f7	Z2	Welchi Tankbeläg muen ich no kontrolliere?
+fuel-f7	Z2	Sin da noch Spritbelege, wo ich druffgucke muss?
+fuel-f7	Z2	Papier von Tanken ich noch schauen muss, welche?
+fuel-f7	Z2	Welche Quittung Diesel noch nicht kontrolliert?
+fuel-f7	Z2	Wo muss i bei de Tankbon no mein Hakerl macha?
+ln-f7	Z2	Welche Leistungsnachweise habe ich noch nicht geprüft?
+ln-f7	Z2	Bei welchen Nachweisen fehlt noch meine Kontrolle?
+fuel-f2	Z2	Welche Tankbelege sind noch gar nicht hochgeladen?
+fuel-f10	Z2	Wie viele Tankbons kamen in KW 50 an?
+fuel-f1	Z2	Welche Bitte ums Tanken muss ich noch entscheiden?
+lohn-f7	Z2	Welche Belege brauchen wir noch für den Lohn?
+fuel-f5	Z2	Welche von den Tankungen sehen verdächtig aus?
+lohn-f16	Z2	Welche Löhne muss ich noch freigeben?
+wi-f4	Z2	Welche Belege gehören zu keiner Baustelle?
+fuel-f9	Z2	Welche Tankanfragen habe ich nicht genehmigt?
+fuel-f8	Z2	Dieselmenge Dezember
+fuel-f8	Z2	Wie viel Liter rausgegangen?
+fuel-f8	Z2	Literzahl aller Tankungen
+fuel-f8	Z2	Verbrauch in Litern
+fuel-f8	Z2	Getankte Menge, nicht Euro
+fuel-f8	Z2	Benzin plus Diesel, Liter
+fuel-f8	Z2	Literstand November
+fuel-f8	Z2	Tankvolumen im Quartal
+fuel-f8	Z2	Wie viel floss in die Tanks?
+fuel-f8	Z2	Für die CO2-Berechnung brauche ich nicht den Preis, sondern wie viel Diesel wir in Litern verbraucht haben.
+fuel-f8	Z2	Ein Händler bietet uns einen eigenen Hoftank an, dafür muss ich wissen, welche Literzahl wir im Monat so brauchen.
+fuel-f8	Z2	Der Preis schwankt ständig, darum interessiert mich nur die Menge, die im Oktober in unsere Autos gelaufen ist.
+fuel-f8	Z2	Das Zollamt will für die Erstattung die genaue Litermenge, was steht da bei uns seit Januar?
+fuel-f8	Z2	Letztes Jahr waren es ungefähr viertausend Liter, wie viele sind es denn dieses Jahr geworden?
+fuel-f8	Z2	Rechne bitte alle Bons vom November zusammen, aber die Liter und nicht das Geld.
+fuel-f8	Z2	Wenn du alle Fahrzeuge zusammenzählst, auf welche Menge Kraftstoff in Litern kommen wir in KW 50?
+fuel-f8	Z2	Ich will vergleichen, ob wir mit den neuen Bussen sparen, wie viele Liter gingen im letzten Monat rein?
+fuel-f8	Z2	Runa macht den Umweltbericht und fragt nach der Spritmenge, gib ihr bitte die Liter vom ganzen Jahr.
+fuel-f8	Z2	Mir reicht eine einzige Zahl: die Liter, die unsere Leute diese Woche zusammen gezapft haben.
+fuel-f8	Z2	äh wie viel liter warn das im november
+fuel-f8	Z2	sag mal liter diesel zusammen seit erstem dezember
+fuel-f8	Z2	moment nich euro liter wie viel ham wir getankt
+fuel-f8	Z2	also die menge sprit letzte woche in liter
+fuel-f8	Z2	ham wir die tausend liter schon geknackt diesen monat
+fuel-f8	Z2	äh getankte liter oktober bitte einmal sagen
+fuel-f8	Z2	hör mal wie viel liter sind bei allen autos rein
+fuel-f8	Z2	ja hallo literzahl vom monat brauch ich
+fuel-f8	Z2	wieviel liter gehn bei uns so im monat durch
+fuel-f8	Z2	liter benzin und diesel getrennt oder zusammen egal wie viel
+fuel-f8	Z2	Wia vui Liter hamma im November neidankt?
+fuel-f8	Z2	Wieviel Lidder Diesel hemmer braucht?
+fuel-f8	Z2	Wie ville Liter ham wa denn verfahren?
+fuel-f8	Z2	Wie viel Liter sin denn zamme durchgloffe?
+fuel-f8	Z2	Wievill Liter hämmer tanket de Monet?
+fuel-f8	Z2	Wia vü Lita Diesl san des gwesn?
+fuel-f8	Z2	Wie viel Liter ham wer denn im Dezember neigekippt?
+fuel-f8	Z2	Liter alle Auto zusammen, wie viel ist?
+fuel-f8	Z2	Diesel wie viel Liter Monat November?
+fuel-f8	Z2	Wie viele Liter sind dat denn inne Woche?
+fuel-f20	Z2	Was hat uns das Tanken im November in Euro gekostet?
+fuel-f20	Z2	Wie viel Geld ging diesen Monat an die Tankstelle?
+fuel-f6	Z2	Wer hat die meisten Liter geholt?
+fuel-f10	Z2	Wie viele Tankzettel sind diesen Monat gekommen?
+fz-f9	Z2	Welches Fahrzeug hat die meisten Kilometer drauf?
+fuel-f4	Z2	Wie viel Euro Sprit fielen für Altenfeld an?
+wi-f12	Z2	Wie laufen unsere Kosten von Monat zu Monat?
+fg-f4	Z2	Wie viele Kilometer sparen wir diese Woche durch Fahrgemeinschaften?
+wi-f3	Z2	War der Kraftstoff im Oktober teurer als im September?
+mat-f9	Z2	Wie viele Kanister haben wir noch im Lager?
+fuel-f9	Z2	Tanken untersagt, bei wem?
+fuel-f9	Z2	Abgewiesene Tankbitten
+fuel-f9	Z2	Kein Okay für Sprit bekommen
+fuel-f9	Z2	Tankantrag, Antwort Nein
+fuel-f9	Z2	Welche Spritwünsche lehnten wir ab?
+fuel-f9	Z2	Verweigerte Dieselfreigaben
+fuel-f9	Z2	Durfte jemand nicht tanken?
+fuel-f9	Z2	Tankanfragen mit Absage
+fuel-f9	Z2	Nicht erlaubte Tankungen
+fuel-f9	Z2	Wer bekam beim Tanken Absage?
+fuel-f9	Z2	Piet ist sauer, weil er angeblich nicht tanken durfte, welche Bitten haben wir denn zuletzt mit Nein beantwortet?
+fuel-f9	Z2	Ich will nachlesen, warum wir im November bei manchen Leuten den Sprit nicht erlaubt haben, zeig mir diese Fälle.
+fuel-f9	Z2	Runa hat mich vertreten und einige Tankwünsche nicht durchgehen lassen, um welche ging es dabei?
+fuel-f9	Z2	Es gab doch letzte Woche einen, dem wir das Volltanken verboten haben, weil der Tank noch halb voll war, wer war das?
+fuel-f9	Z2	Nicht die offenen, die kenne ich, sondern die, bei denen das Büro nicht zugestimmt hat, also beim Tanken.
+fuel-f9	Z2	Der Fahrer sagt, er hätte die Antwort nie gesehen, wurde seine Tankanfrage zurückgewiesen und welche sonst noch?
+fuel-f9	Z2	Zeig mir einmal alle Anfragen für Kraftstoff, die am Ende nicht freigegeben wurden, gern mit Grund.
+fuel-f9	Z2	Beim Durchgehen der Tankliste fiel mir auf, dass manche rot sind, welche haben wir da nicht genehmigt?
+fuel-f9	Z2	Wie oft haben wir eigentlich schon Nein gesagt, wenn jemand tanken wollte, und zu wem?
+fuel-f9	Z2	Falls Cleo sich beschwert: welche Tankbitten haben wir in diesem Monat nicht angenommen?
+fuel-f9	Z2	äh wem ham wir das tanken abgelehnt
+fuel-f9	Z2	sag mal welche tankanfrage hab ich gestern nich erlaubt
+fuel-f9	Z2	moment da war doch ein nein beim sprit für wen war das
+fuel-f9	Z2	also abgelehnte tankungen bitte vorlesen
+fuel-f9	Z2	hat das büro dem arvid das tanken verweigert und wem noch
+fuel-f9	Z2	hör mal gibts tankanfragen die nich durchgegangen sind
+fuel-f9	Z2	äh nich genehmigt beim tanken wie viele und wer
+fuel-f9	Z2	ja hallo tankantrag abgelehnt welche warn das im dezember
+fuel-f9	Z2	bei wem hab ich nein gedrückt beim tanken
+fuel-f9	Z2	der joris durfte nich tanken oder wer war das nochmal
+fuel-f9	Z2	Wem hamma's Tankn ned erlaubt?
+fuel-f9	Z2	Wem hemmer s Tanke abgschlage?
+fuel-f9	Z2	Wer hot beim Sprit a Nei kriegt?
+fuel-f9	Z2	Wen ham wa beim Tanken abblitzen lassen?
+fuel-f9	Z2	Welche Tankbitte hamse denn nich durchjewunken?
+fuel-f9	Z2	Wem hend mir de Sprit nöd bewilligt?
+fuel-f9	Z2	Wer hat für Diesel 'ne Absage jekriegt?
+fuel-f9	Z2	Büro sagen nein für Tanken, bei wem?
+fuel-f9	Z2	Welche Mann nicht dürfen tanken?
+fuel-f9	Z2	Wer hod sei Tankerlaubnis ned kriagt?
+fuel-f1	Z2	Welche Tankbitten sind noch unbeantwortet?
+fuel-f1	Z2	Wer wartet noch auf mein Okay für den Sprit?
+ln-f2	Z2	Welche Leistungsnachweise haben wir abgelehnt?
+ln-f2	Z2	Warum wurde der Nachweis für Lindenau zurückgewiesen?
+ma-f27	Z2	Darf ich jetzt tanken oder wurde es abgelehnt?
+fuel-f7	Z2	Welche Tankquittungen muss ich noch kontrollieren?
+ln-f6	Z2	Welcher Kunde weist unsere Nachweise am öftesten zurück?
+fuel-f3	Z2	Wer muss das Tankgeld noch zurückgeben?
+ma-f26	Z2	Wurde mein Urlaubsantrag angenommen?
+fuel-f5	Z2	Welche Tankung war nicht plausibel?
+fuel-f10	Z2	Anzahl Spritbelege
+fuel-f10	Z2	Eingang Tankquittungen, wie viele?
+fuel-f10	Z2	Tankbons gezählt
+fuel-f10	Z2	Wie viele Dieselzettel kamen?
+fuel-f10	Z2	Bons seit Montag, Anzahl
+fuel-f10	Z2	Eingegangene Tanknachweise Dezember
+fuel-f10	Z2	Stückzahl Tankbelege
+fuel-f10	Z2	Kamen heute Tankquittungen?
+fuel-f10	Z2	Menge der Zapfsäulenbons
+fuel-f10	Z2	Tankbelege bisher, Zahl bitte
+fuel-f10	Z2	Ich möchte wissen, ob die Fahrer inzwischen fleißiger sind, wie viele Quittungen vom Tanken haben sie im November geschickt?
+fuel-f10	Z2	Für die Ablage brauche ich einen neuen Ordner, je nachdem wie viele Tankbons wir überhaupt bekommen haben.
+fuel-f10	Z2	Gestern waren es sieben Spritbelege, wie viele sind seitdem dazugekommen?
+fuel-f10	Z2	Der Steuerberater fragt nicht nach der Summe, er will nur wissen, wie viele Kassenzettel von der Tankstelle vorliegen.
+fuel-f10	Z2	Kannst du kurz durchzählen, wie viele Tankquittungen unsere Leute diese Woche hochgeladen haben?
+fuel-f10	Z2	Ich will einschätzen, wie lange ich fürs Einbuchen brauche, wie viele Belege vom Kraftstoff sind denn schon da?
+fuel-f10	Z2	Seit wir das Foto per App verlangen, kommt hoffentlich mehr rein, wie viele Tankbelege waren es im Dezember?
+fuel-f10	Z2	Vergiss den Betrag, mich interessiert die reine Anzahl der Bons fürs Tanken in KW 51.
+fuel-f10	Z2	Runa sortiert gerade die Post, wie viele Tankzettel sollten es laut App sein, die wir erhalten haben?
+fuel-f10	Z2	Zum Vergleich mit der Kartenabrechnung: wie viele einzelne Tankbelege haben wir im Oktober bekommen?
+fuel-f10	Z2	äh wie viele tankbons sind reingekommen
+fuel-f10	Z2	sag mal wie viel quittungen vom tanken ham wir jetzt
+fuel-f10	Z2	moment warn das zehn oder zwölf tankbelege die gekommen sind
+fuel-f10	Z2	also anzahl tankzettel diese woche
+fuel-f10	Z2	is heut schon ein tankbeleg gekommen und wie viele insgesamt
+fuel-f10	Z2	hör mal wie viele bons ham die jungs geschickt vom tanken
+fuel-f10	Z2	äh eingang belege sprit november zahl
+fuel-f10	Z2	ja hallo wie viel tankbelege liegen bei uns vor
+fuel-f10	Z2	hab ich mehr als zwanzig tankquittungen bekommen diesen monat
+fuel-f10	Z2	zähl mal die tankbelege von letzter woche
+fuel-f10	Z2	Wia vui Tankzettl san eiganga?
+fuel-f10	Z2	Wieviel Dankbeleg hemmer kriegt?
+fuel-f10	Z2	Wie ville Tankbons sind'n rinjekommen?
+fuel-f10	Z2	Wie viel Spritquittunge sin denn komme?
+fuel-f10	Z2	Wieviel Tankbeläg sind iigange?
+fuel-f10	Z2	Wia vü Tankrechnungen hamma scho griagt?
+fuel-f10	Z2	Wie viele Tankzettel sind denn anjekommen, zähl ma?
+fuel-f10	Z2	Wie viel Papier Tanken bekommen diese Woche?
+fuel-f10	Z2	Quittung Diesel Büro bekommen, wie viele Stück?
+fuel-f10	Z2	Wie viel Bons vonne Tanke haben wir getz?
+fuel-f2	Z2	Von wie vielen Tankungen haben wir den Beleg noch nicht?
+fuel-f7	Z2	Wie viele Tankbons muss ich noch kontrollieren?
+fuel-f8	Z2	Wie viele Liter stehen auf allen Bons zusammen?
+ln-f11	Z2	Wie viele Leistungsnachweise gab es im November?
+ln-f11	Z2	Zähl mir die Nachweise vom Oktober.
+dok-f7	Z2	Welche Dateien kamen heute neu dazu?
+fuel-f20	Z2	Welche Summe ergeben alle Tankungen vom Dezember?
+mat-f10	Z2	Wie viele verschiedene Artikel liegen bei uns im Lager?
+fuel-f1	Z2	Wie viele Tankanfragen sind noch zu entscheiden?
+fuel-f9	Z2	Wie viele Tankanfragen haben wir abgelehnt?
+fuel-f20	Z2	Tankkosten Dezember?
+fuel-f20	Z2	Sprit diesen Monat, Euro
+fuel-f20	Z2	Dieselrechnung aktuell
+fuel-f20	Z2	Monatssumme Tanken
+fuel-f20	Z2	Kraftstoffausgaben im November
+fuel-f20	Z2	Was ging an die Tankstelle?
+fuel-f20	Z2	Tankgeld gesamt bisher
+fuel-f20	Z2	Unser Spritgeld im Oktober
+fuel-f20	Z2	Zapfsäule, Summe Monat
+fuel-f20	Z2	Ausgaben Benzin Dezember
+fuel-f20	Z2	Ich plane gerade das Budget fürs neue Jahr und brauche dafür, was uns das Tanken im Dezember insgesamt gekostet hat.
+fuel-f20	Z2	Der Dieselpreis ist ja gestiegen, wie viel Geld haben wir in diesem Monat schon an der Zapfsäule gelassen?
+fuel-f20	Z2	Alle Autos zusammen, egal wer fährt und wohin: welcher Betrag steht für Kraftstoff im laufenden Monat?
+fuel-f20	Z2	Der Chef fragt mich jeden Freitag danach, was der Sprit für die ganze Firma seit dem Ersten gekostet hat.
+fuel-f20	Z2	Ich dachte, wir liegen unter tausend Euro, wie viel haben wir denn im November wirklich vertankt?
+fuel-f20	Z2	Runa braucht für die Übersicht die Summe aller Tankungen vom Monat, bitte nur den Gesamtbetrag.
+fuel-f20	Z2	Ohne Werkstatt und Versicherung, nur das Tanken selbst: was macht das in diesem Monat aus?
+fuel-f20	Z2	Kannst du mir sagen, ob wir beim Spritgeld gerade gut im Rahmen liegen, also wie viel es bis heute ist?
+fuel-f20	Z2	Bei uns fahren ja jetzt vier Busse, was zahlen wir da zusammen für Diesel im Dezember?
+fuel-f20	Z2	Bevor ich die neue Tankkarte bestelle, möchte ich sehen, was wir letzten Monat an der Tankstelle ausgegeben haben.
+fuel-f20	Z2	äh was ham wir diesen monat vertankt
+fuel-f20	Z2	sag mal sprit im dezember wie viel euro
+fuel-f20	Z2	moment tanken gesamt november was war das
+fuel-f20	Z2	also wie viel geld is für diesel raus seit dem ersten
+fuel-f20	Z2	hör mal tankkosten alle autos dieser monat
+fuel-f20	Z2	ja hallo die tanksumme vom oktober bitte
+fuel-f20	Z2	sind wir beim tanken schon über zweitausend euro
+fuel-f20	Z2	äh kraftstoff kosten monat einmal ansagen
+fuel-f20	Z2	wie teuer war das tanken letzten monat zusammen
+fuel-f20	Z2	spritgeld dezember bis jetzt
+fuel-f20	Z2	Wos hamma im Dezember vertankt?
+fuel-f20	Z2	Was hemmer des Monat für Sprit zahlt?
+fuel-f20	Z2	Wat ham wa diesen Monat anne Tanke jelassen?
+fuel-f20	Z2	Wat is dat Tanken im November denn zusammen?
+fuel-f20	Z2	Was hänn mir dä Monet für Diesel usgeh?
+fuel-f20	Z2	Wia vui Göd is heia Monat für Sprit aussi?
+fuel-f20	Z2	Wos kost uns de Tankerei im Monat?
+fuel-f20	Z2	Diesen Monat Benzin alles zusammen wie viel Euro?
+fuel-f20	Z2	Firma bezahlen Diesel Dezember, wie viel?
+fuel-f20	Z2	Was hamma'n im Oktober fürs Danken hiegschmissn?
+fuel-f8	Z2	Wie viel haben wir im Dezember getankt, in Litern?
+fuel-f4	Z2	Was kostete der Sprit für die Baustelle Übungstal?
+fz-f5	Z2	Was kostet uns der ganze Fuhrpark im Dezember?
+fuel-f6	Z2	Wer hat diesen Monat am meisten vertankt?
+wi-f3	Z2	Haben wir im November mehr für Sprit bezahlt als im Oktober?
+wi-f9	Z2	Wie viel haben wir im Dezember für alles ausgegeben?
+fz-f13	Z2	Was haben wir in der Werkstatt bezahlt?
+fuel-f10	Z2	Wie viele Bons vom Tanken gab es im Dezember?
+fuel-f5	Z2	Ist die Tankrechnung im Dezember verdächtig hoch?
+lohn-f19	Z2	Was zahlen wir im Dezember an Spesen?
