@@ -151,3 +151,27 @@ const ERWARTET = [
     expect(typeof r === "string" ? r : JSON.stringify(r)).toBe(ERWARTET[i]);
   }));
 });
+describe("dem Satz fehlt die Hälfte, Reihe vier", () => {
+const P=["Arvid Brachfeld","Alba Testmann","Gesa Platzhalter","Kira Vorlage","Enno Sandmark","Oda Skizze","Joris Fernbach","Linus Tannreich","Bruno Probst-Probe","Falk Demowski","Hanno Scheinbar","Lasse Attrappe","Ida Fantasius","Jaro Erfunden","Dario Beispiel","Sverre Morgental"],woerter={personen:P,baustellen:["Musterstadt Gbf","Testdorf BÜ","Beispielhausen Bf","Probeheim Strecke","Übungstal Tunnel"],haeuser:["Haus Übungsblick","Pension Probe","Wohnung Modell"],projekte:[]},stamm=P.map(name=>({name})),welt={ma:{stamm,weeks:[]},data:{stammdaten:{mitarbeiter:stamm},weeks:[]}};
+const A=(text,kopf,z=[],id="x-f1",f={},st={})=>({id:"a",text,e:{frageStand:{id,...st}},f:{art:"antwort",saetze:[{text:kopf,kopf:true},...z.map(t=>({text:t}))],gesten:[],...f}}),K=(t,b,st="offen",mehr={})=>({id:"k",text:t,stand:st,befehl:{auftrag:{id:"x"},buero:{id:"x",satz:b||t},...mehr},...(st==="lauf"?{lauf:{ok:true}}:{})}),N=(t)=>A(t,"Das habe ich als Auftrag verstanden.",["Es ist noch nichts geändert."],"");
+const FREI=A("Wer hat am Mittwoch frei?","Am Mittwoch, 30. Dezember sind 13 Personen eingeplant und 10 frei.",["Ida Fantasius","Jaro Erfunden","Kira Vorlage","Lasse Attrappe"],"plan-f50");
+const AL=A("Wie viele Stunden hat Alba diese Woche?","KW 52 (21.12.2026 bis 27.12.2026): Alba Testmann 37,5 Stunden.",["Montag, 21.12.2026: Musterstadt Gbf, 07:00–15:00"],"plan-f12",{},{person:"Alba Testmann",zeit:{genannt:"woche",kw:52,woche:{montag:"2026-12-21",kw:52}}});const C=[
+["einsatzleiter",[AL],"und nächste?"],["chefin",[A("Wie viele Schichten laufen heute?","Samstag, 26.12.2026 2 Schichten",["Ida Fantasius, Übungstal Tunnel, 06:00–14:00"],"plan-f1")],"und wie viele letzten Samstag?"],["einsatzleiter",[FREI],"wer war gestern nicht da?"],
+["verwaltung",[N("Lasse zieht um")],"neue Adresse ist Musterweg 12 in Frankfurt"],["verwaltung",[A("wie lange schon?","Falk Demowski: SiPo-Schein, bis 21.12.2026 (seit 5 Tagen abgelaufen)")],"plan den nicht mehr ein"],["material",[A("Wie viele Absperrgitter haben wir?","Absperrgitter (Übung) 30 Stück im Bestand",[],"mat-f1")],"bestell sonst nach"],
+["projektmanager",[K("Übung Fünf","Lege ein Projekt an: Übung Fünf")],"Kunde Zwei"],["einsatzleiter",[K("Schreib Alba …","Schick Alba Testmann eine Nachricht: Bitte bring deinen Ausweis mit.")],"und die Warnweste"],["teamleiter",[K("Mein Bus springt nicht an","Weise dem Fuhrpark eine Aufgabe zu: Mein Bus springt nicht an, bis 26.12.2026")],"die Batterie glaube ich"]];
+const ERWARTET = [
+ "Wie viele Stunden hat Alba nächste Woche?",
+ "Wie viele Schichten laufen letzten Samstag?",
+ "null",
+ "Ändere die Adresse von Lasse Attrappe auf Musterweg 12 in Frankfurt",
+ "Weise der Einsatzleitung eine Aufgabe zu: Falk Demowski nicht mehr einplanen, ein Nachweis ist abgelaufen",
+ "Bestell Absperrgitter nach",
+ "Lege ein Projekt an: Übung Fünf, Kunde Zwei",
+ "Schick Alba Testmann eine Nachricht: Bitte bring deinen Ausweis mit und die Warnweste",
+ "Weise dem Fuhrpark eine Aufgabe zu: Mein Bus springt nicht an, die Batterie glaube ich, bis 26.12.2026"
+];
+  C.forEach(([d, f, q], i) => it(`${d}: ${f.at(-1).text} >> ${q}`, () => {
+    let r = gespraech(q, { faden: f, welt, kontext: { drole: d }, jetzt: new Date("2026-12-26T09:00:00Z"), woerter, ordre: () => false, kennt: () => true }); r = r && (r.satz || (r.f && JSON.stringify([r.f.saetze.map((s) => s.text), (r.f.vorschlaege || []).map((v) => v.frage)])) || r);
+    expect(typeof r === "string" ? r : JSON.stringify(r)).toBe(ERWARTET[i]);
+  }));
+});

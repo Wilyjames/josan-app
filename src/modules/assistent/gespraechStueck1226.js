@@ -25,6 +25,10 @@ export function stueck(roh, x, saetze, { welt = null, jetzt = new Date() } = {})
   if ((m = /^größe\s+(\S+)$/iu.exec(c)) && /^(?:gib|bestell|hol)/iu.test(s0) && !/größe/iu.test(s0)) return `${s0}, Größe ${m[1].toUpperCase()}`;
   if ((m = /^(?:gültig\s+)?bis\s+(.+)$/iu.exec(c)) && /nachweis|schein/iu.test(s0) && /^trag/iu.test(s0) && !/gültig/iu.test(s0)) return `${s0}, gültig ${monatKlar(`bis ${m[1]}`, jetzt)}`;
   if (/neue\S*\s+(?:mitarbeiter|person|kolleg)/iu.test(s0) && (m = /^(?:(?:er|sie)\s+)?(?:ist\s+)?(?:geboren(?:\s+am)?|geburtstag(?:\s+(?:ist|am))*)\s+(\d{1,2}\.\s?\d{1,2}\.\s?\d{4})(?:\s+geboren)?$/iu.exec(c))) return `${s0.replace(/,\s*Geburtstag\s+\S+/iu, "")}, Geburtstag ${m[1].replace(/\s/gu, "")}`;
+  // « Kunde Zwei » zum neuen Projekt ; « und die Warnweste » zur Nachricht ; « die Batterie glaube ich » zur Aufgabe
+  if (/^(?:für\s+)?(?:den\s+)?kunden?\s+\S/iu.test(c) && /projekt/iu.test(s0) && /^(?:leg|erstell|mach)/iu.test(s0) && !/kunde/iu.test(s0)) return `${s0}, Kunde ${c.replace(/^(?:für\s+)?(?:den\s+)?kunden?\s+/iu, "")}`;
+  if (/^und\s+(?:auch\s+)?(?:die|den|das|eine?n?|seine?n?|ihre?n?|deine?n?)\s+\p{L}+(?:\s+auch)?$/iu.test(q) && /nachricht:\s\S/iu.test(s0)) return `${s0} ${q}`;
+  if (/^(?:ich glaube|wahrscheinlich|vermutlich|vielleicht)\s+.{3,40}$|^.{3,40}\s+(?:glaub(?:e)?\s+ich|wahrscheinlich|vermutlich|denke ich)$/iu.test(c) && /aufgabe\s+zu:\s|geht nicht|kaputt|springt nicht|panne/iu.test(s0)) { const b = /,\s+bis\s+\S+$/u.exec(s0); return b ? `${s0.slice(0, b.index)}, ${c}${b[0]}` : `${s0}, ${c}`; }
   // « stopp, nicht Falk, Elif » : die Person tauschen
   if ((m = /^(?:nicht\s+(?:der|die|den)?\s*)(\p{Lu}[\p{L}-]+)\s*,?\s+(?:sondern\s+)?(?:der|die|den)?\s*(\p{Lu}[\p{L}-]+)$/u.exec(c))) for (const s of S) { const A = personenImSatz(m[1], maVon(welt)).personen, N = personenImSatz(m[2], maVon(welt)).personen; if (A.length === 1 && N.length === 1) { const alt = s.includes(A[0].name) ? A[0].name : s.includes(m[1]) ? m[1] : null; if (alt) return s.replace(alt, N[0].name); } }
   // « nein, nur die Hälfte »
