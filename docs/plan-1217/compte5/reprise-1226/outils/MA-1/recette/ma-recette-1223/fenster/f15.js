@@ -1,0 +1,7 @@
+const m = await kv("state:material"), b = m.bewegungen.find((x) => x.id === "ueb1"); delete b.annahme; delete b.bestaetigung; b.uebergabeArt = "depot"; await setz("state:material", m);
+const s = S.m, p = s.page, da = async (o) => { await s.geh("/ma/" + o); await p.locator(`.macontent[data-ma-tab=${o}]`).waitFor(); await p.waitForTimeout(1800); }, v = async (n, f) => { try { await f(); await p.waitForTimeout(900); log("• " + n, (await zeig(s, n, 420))); } catch (e) { log("• " + n + " FEHLT", e.message.slice(0, 160)); await zeig(s, n + "-fehlt"); } };
+await v("termin-ok", () => tippe(s, /Termin bestätigen/)); log(await sql("select to_jsonb(g) - 'ma_profil' - 'von' j from public.gespraech_termine g"));
+await p.reload(); await p.waitForTimeout(4500); await da("material");
+await v("ueb-blatt", () => tippe(s, /Alles annehmen/)); await v("ueb-ok", () => tippe(s, /Ja, alles erhalten/)); log(JSON.stringify((await kv("state:material")).bewegungen.find((x) => x.id === "ueb1")).slice(0, 400));
+await v("rueck-blatt", () => tippe(s, /Ins Lager zurückbringen/)); log("felder", await p.evaluate(() => [...document.querySelectorAll(".mx-sheet.on button,.mx-sheet.on input,.mx-sheet.on textarea")].map((e) => e.tagName + ":" + (e.type || "") + ":" + (e.innerText || e.placeholder || e.getAttribute("aria-label") || "").slice(0, 40)))); await p.keyboard.press("Escape");
+await da("tank"); await v("tank-akte", () => tippe(s, /Übungsfahrt/)); await v("tank-datei", () => tippe(s, /Beleg 1 ansehen/)); log(s.http4, s.konsole.slice(-3));

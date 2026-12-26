@@ -1,0 +1,4 @@
+import { it } from "vitest"; import fs from "node:fs"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { lies, laden, firmaSetzen, KARTE } from "./_lies1225.js";
+it("x", async () => { const S = "/tmp/claude-0/s/181550115543/scratchpad/", K = { ...KARTE, "josan:wissen_voll_1213": "an", "josan:wily_trainiert_1225": "an" }; schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); const aus = [];
+ for (const z of fs.readFileSync(S + "gefahr.tsv", "utf8").trim().split("\n")) { const [soll, satz, p] = z.split("\t"); K["josan:wily_trainiert_1225"] = ""; const a = lies(satz, p); K["josan:wily_trainiert_1225"] = "an"; const b = lies(satz, p); aus.push([b.leser ? "LESER" : "REGEL", soll, a.ziel, b.ziel, p, satz, a.satz !== satz ? a.satz : ""].join("\t")); }
+ fs.writeFileSync(S + "gefahr-wer.tsv", aus.join("\n")); }, 900000);
