@@ -1,0 +1,5 @@
+const L = await import(process.env.W + '/bau/seite/abnahme/lib.mjs'); Object.assign(L.mitD3, { ruhe: true, dossier1225: true, team1225: true, zeitfilm1225: true, leitstand1226: true });
+await L.probe('daten', 'x', async T => { await T.p.waitForFunction(() => MOTV.fertig, null, { timeout: 120000 });
+ const F = { glob: () => ['ZIELP','STUNDEN','VORAUSK','KOMB','NEHMEN','KOSTEN','GED','AUTO','ANTWAPP','UEBER','ZUSATZ','OBJ','MZ','ZIELE','zielSchritte','GESTEN','MKLAR','NM','R','RE'].map(n => { try { return n + ':' + typeof (0,eval)(n); } catch (e) { return n + ':X'; } }) };
+ for (const [n, f] of Object.entries(F)) console.log(n, JSON.stringify(await T.p.evaluate(f).catch(e => String(e).slice(0, 200))));
+ const E = process.argv[2] ? (await import('node:fs')).readFileSync(process.argv[2], 'utf8').split('\n---\n') : []; for (const e of E) { const r = await T.p.evaluate(new Function(e)).catch(e => String(e).slice(0, 300)); console.log('>>', e.slice(0, 60).replace(/\n/g, ' '), '\n', JSON.stringify(r).slice(0, 3000)); } });
