@@ -7,7 +7,7 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx";
+import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx"; import KompassAngaben from "./KompassAngaben.jsx";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
@@ -83,9 +83,10 @@ function sammelTitel(x, liste) {
   return g && !gleich((y) => y.was) ? `${tt(g.thema)}: ${n}` : `${n} × ${tt(e.was)}`;
 }
 /** Une chose en une ligne : toute la ligne est le bouton. */
-function Reihe({ e, n = 1, titel = null, was = true, oeffnen }) {
+/** `profil` : seulement dans le Kompass ; la ligne dit alors qui, jusqu'à quand et quand elle est finie (A6, 26.12). */
+function Reihe({ e, n = 1, titel = null, was = true, oeffnen, profil = null }) {
   const wer = e.person && e.person !== e.wo ? e.person : null, sub = [n > 1 ? `${n} ${tt("Fälle")}` : null, titel ? (was ? tt(e.was) : null) : wer, titel && e.wo === titel ? null : e.wo, fest(e.wann)].filter(Boolean).join(" · ");
-  const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
+  const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}{profil ? <KompassAngaben eintraege={[e]} profil={profil} /> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
   if (e.art === "lehre" && !(e.ziel && e.ziel.view)) return <li><div className="lgn-reihe" data-still="" data-eintrag={e.id}>{innen}</div></li>;   // aucun écran de ce profil n'y mène : la leçon se lit, sans fausse porte
   return (
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
@@ -94,13 +95,13 @@ function Reihe({ e, n = 1, titel = null, was = true, oeffnen }) {
   );
 }
 /** Une chose qui réunit plusieurs faits : la ligne dit combien et où, un toucher montre chaque personne ou chaque lieu, une fois. */
-function Sammel({ x, liste, oeffnen }) {
+function Sammel({ x, liste, oeffnen, profil = null }) {
   const [auf, setAuf] = useState(false), [alle, setAlle] = useState(false), id = useId(), stellen = stellenVon(x.eintraege), sicht = alle ? stellen : stellen.slice(0, REIHEN);
-  if (stellen.length === 1) return <Reihe e={x.eintraege[0]} n={stellen[0].n} oeffnen={oeffnen} />;
+  if (stellen.length === 1) return <Reihe e={x.eintraege[0]} n={stellen[0].n} oeffnen={oeffnen} profil={profil} />;
   const gemischt = x.eintraege.some((e) => e.was !== x.eintraege[0].was), erst = [...x.eintraege].filter((e) => e.tag && e.wann).sort((a, b) => String(a.tag).localeCompare(String(b.tag)))[0], sub = [orteText(x.eintraege), erst ? fest(`${tt("zuerst")} ${erst.wann}`) : null].filter(Boolean).join(" · ");
   return (
     <li><button type="button" className="lgn-reihe" data-ton={x.eintraege.map(tonVon).sort((a, b) => (b === "rot") - (a === "rot"))[0]} data-sammel={x.eintraege.length} aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((y) => !y)}>
-      <span><b>{sammelTitel(x, liste)}</b>{sub ? <small>{sub}</small> : null}</span><i className="lgn-pfeil" aria-hidden="true" />
+      <span><b>{sammelTitel(x, liste)}</b>{sub ? <small>{sub}</small> : null}{profil ? <KompassAngaben eintraege={x.eintraege} profil={profil} /> : null}</span><i className="lgn-pfeil" aria-hidden="true" />
     </button>
       {auf ? <div className="lgn-unter" id={id}><ul className="lgn-reihen">{sicht.map(({ e, n }) => <Reihe key={e.id} e={e} n={n} titel={e.person || e.wo || null} was={gemischt} oeffnen={oeffnen} />)}</ul>
         {stellen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({stellen.length})</ZnKnopf> : null}</div> : null}
@@ -108,12 +109,12 @@ function Sammel({ x, liste, oeffnen }) {
   );
 }
 /** `zahl` : le nombre écrit au-dessus ; quand la liste a un autre nombre de lignes, le bouton dit seulement « Alle zeigen ». */
-function Reihen({ sachen: liste, von, zahl, oeffnen, leer }) {
+function Reihen({ sachen: liste, von, zahl, oeffnen, leer, profil = null }) {
   const [alle, setAlle] = useState(false);
   if (!liste.length) return <p className="zn-satz">{tt(leer)}</p>;
   const sicht = alle ? liste : liste.slice(0, REIHEN);
   return (<>
-    <ul className="lgn-reihen">{sicht.map((x) => (x.eintraege.length > 1 ? <Sammel key={x.id} x={x} liste={von} oeffnen={oeffnen} /> : <Reihe key={x.id} e={x.eintraege[0]} oeffnen={oeffnen} />))}</ul>
+    <ul className="lgn-reihen">{sicht.map((x) => (x.eintraege.length > 1 ? <Sammel key={x.id} x={x} liste={von} oeffnen={oeffnen} profil={profil} /> : <Reihe key={x.id} e={x.eintraege[0]} oeffnen={oeffnen} profil={profil} />))}</ul>
     {liste.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")}{zahl === liste.length ? ` (${zahl})` : ""}</ZnKnopf> : null}
   </>);
 }
@@ -148,7 +149,7 @@ function Dimension({ d, liste, lage, gelesen, oeffnen, onAssistent }) {
       {d.zusatz && d.zahl ? <p className="zn-satz">{tt(d.zusatz)}</p> : null}
       {leer ? <p className="zn-satz" data-leer="">{tt(leerSatz(d.id === "kette" ? "Kein laufender Ablauf wartet auf dich." : "Dafür ist nichts offen."))}</p> : null}
       {d.dazu ? <p className="zn-satz">{tt("Dazu")} {d.dazu} {tt(d.dazu === 1 ? "weiterer Punkt" : "weitere Punkte")}.</p> : null}
-      {d.sachen.length ? <Reihen sachen={d.sachen} von={liste} zahl={d.dazu ? null : d.zahl} oeffnen={oeffnen} leer="" /> : null}
+      {d.sachen.length ? <Reihen sachen={d.sachen} von={liste} zahl={d.dazu ? null : d.zahl} oeffnen={oeffnen} leer="" profil={d.id === "kompass" ? liste.profil : null} /> : null}
       {d.auftraege.length ? <ul className="lgn-reihen">{d.auftraege.map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul> : null}
       {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
       {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
