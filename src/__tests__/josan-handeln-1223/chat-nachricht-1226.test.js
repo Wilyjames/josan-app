@@ -38,3 +38,7 @@ it("eine Nachricht für alle anheften : nur mit Recht, und genau die gemeinte", 
 it("ein Foto in eine Gruppe, dann zurückgezogen ; nichts gewählt, nichts gesendet", async () => {
   const s = "Schick ein Foto in die Gruppe Halle 3", keins = chatNachrichtTueren({ holen: async () => null }), a = (await karte(gelesen(s))).auftrag.schritte.at(-1).args, n = (await gruppenServer.lesen("demo-g1")).nachrichten.length; expect((await keins.chatDatei1226(a)).refus.text).toMatch(/nichts gesendet/u); expect((await gruppenServer.lesen("demo-g1")).nachrichten).toHaveLength(n); expect((await karte(gelesen(s))).auftrag.schritte.at(-1).args.nid).toBe(a.nid);
 });
+it("in das Ganze Team schreiben, und zurück", async () => {
+  const x = await tun("Schreib in das Ganze Team: Danke für heute"); expect(x.args).toMatchObject({ ort: "dispo", text: "Danke für heute" }); const da = async () => (await TEAM.lesen(ICH)).nachrichten.filter((n) => n.text === "Danke für heute" && !n.zurueckgezogen_am && !n.zurueckgezogen); expect(await da()).toHaveLength(1);
+  await x.zurueck(); expect(await da()).toHaveLength(0); expect(halt(await karte("Schreib in das Ganze Team"))).toMatch(/Was soll ich schreiben/u);
+});

@@ -143,7 +143,7 @@ async function echtesRpc(name, args) {
 }
 
 /** Les destinataires du jour pour ces lignes ; une ligne que le serveur n'a pas rendue reste absente (chemin d'hier). */
-export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = {}) {
+export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now(), netzFehler = null } = {}) {
   const alle = [...new Set((ids || []).filter((x) => typeof x === "string" && /^[0-9a-f]{10}$/.test(x)))];
   const out = {};
   const fehlt = [];
@@ -153,7 +153,7 @@ export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = 
   }
   if (fehlt.length) {
     let d = null;
-    try { d = await zieleRufen(rpc, fehlt); } catch { d = null; }
+    try { d = await zieleRufen(rpc, fehlt); } catch (e) { d = null; if (netzFehler) netzFehler(e); }
     if (d && typeof d === "object") {
       for (const id of fehlt) {
         const x = d[id];
@@ -202,7 +202,11 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
     const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeileQ1(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));   // Q1 #9 : clé AUS = glockeZeile
     if (!ids.length) return gleich(lot);
     let ziele;
-    try { ziele = await zieleLesen(ids, rpc ? { rpc } : {}); } catch { return gleich(lot); }
+    let weg = null;
+    try { ziele = await zieleLesen(ids, { ...(rpc ? { rpc } : {}), netzFehler: (e) => { weg = e; } }); } catch { return gleich(lot); }
+    // Z3 26.12 (netz:nicht_warten_1226) : le réseau est tombé pendant la question. La cloche est déjà gardée sur l'appareil ; envoyée maintenant, elle ne sonnerait que chez l'adresse d'origine
+    // (mesuré, Panne au sortir d'un tunnel : une personne sur deux). Elle attend et redemande. Un serveur qui répond une erreur : le chemin d'hier.
+    if (weg && lot.every((n) => n && n[VORGEMERKT]) && !Number(weg.status) && /fetch|network|load failed|abort|timed? ?out/i.test(String(weg.message || weg))) throw Object.assign(new Error("Empfänger nicht gelesen: " + String(weg.message || weg)), { vorlaeufig: true });
     let mehrere = false;
     try { mehrere = backend() === "tables"; } catch { mehrere = false; }
     let ers = false;
@@ -247,3 +251,4 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   return repo;
 }
 import { glockeZeileQ1 } from "./q1Konzept/glockeAnker.js";   // HF2 Q1 #9 (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)
+import { VORGEMERKT } from "../notifications/vorabDepot1226.js";   // feuille sans import (aucune boucle)

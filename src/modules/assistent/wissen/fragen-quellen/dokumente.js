@@ -7,6 +7,12 @@ const VERBOTEN = ["lohn", "au"], GESUND = /untersuchung|bahnarzt|psycholog|attes
 const gelesen = (k) => !leseFehlerFuer(k) && frischGelesen(k);
 
 export const QUELLEN = {
+  /** S2 26.12 : dieselbe Liste wie « Bautagebuch-Einträge der Baustellen » ; das Recht hält der Server (baustellen.write). */
+  async bautagebuch(ctx, f) {
+    const [{ bautagebuchRepository }, { elemente }, { bauZeit }] = await Promise.all([import("../../../bautagebuch/repository.js"), import("../../../bautagebuch/logic.js"), import("../../../../lib/assistent/wissen/fragen/leser/bautagebuch1226.js")]);
+    const z = bauZeit(f), l = await bautagebuchRepository.liste(z.von, z.bis); if (!Array.isArray(l)) return null;
+    return l.map((e) => ({ tag: String(e.tag || "").slice(0, 10), baustelle: String(e.baustelle || ""), wer: String(e.verfasser_name || ""), teile: elemente(e).map((t) => `${t.art}: ${t.text}`) }));
+  },
   async dokArchiv(ctx) {
     const [{ datencenterRepository }, L, { quellenFuerKategorien }, { istMedizinisch }] = await Promise.all([import("../../../datencenter/repository.js"), import("../../../datencenter/logic.js"), import("../../../datencenter/quellenTeil.js"), import("../../../verwaltung/logic.js")]);
     const kat = L.sichtbareKategorien(ctx.drole).filter((k) => !VERBOTEN.includes(k)); if (!kat.length) return null;

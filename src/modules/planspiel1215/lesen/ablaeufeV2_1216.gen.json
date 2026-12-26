@@ -23720,7 +23720,7 @@
      ],
      "gesteId": "tagesbericht.tagSpeichern",
      "geste": "src/modules/tagesbericht/repository.js:191",
-     "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1139",
+     "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1148",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335",
      "ausloeser": {
       "art": "klick"
@@ -23737,7 +23737,7 @@
        "art": "toast",
        "typ": "« Gespeichert » / « Offline — wird gesendet … »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1390"
+       "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1399"
       },
       {
        "art": "cloche",
@@ -28989,7 +28989,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.inventarSpeichern",
-     "geste": "src/modules/material/repository.js:2917",
+     "geste": "src/modules/material/repository.js:2918",
      "schirm": "src/legacy/App.jsx:15548",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29027,7 +29027,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verbrauchsartSetzen",
-     "geste": "src/modules/material/repository.js:2938",
+     "geste": "src/modules/material/repository.js:2939",
      "schirm": "src/legacy/App.jsx:15871",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29059,7 +29059,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.qrNeuErzeugen",
-     "geste": "src/modules/material/repository.js:3282",
+     "geste": "src/modules/material/repository.js:3283",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1785",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29070,7 +29070,7 @@
        "art": "verlauf",
        "typ": "artikel_qr_neu",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3293"
+       "beleg": "src/modules/material/repository.js:3294"
       }
      ],
      "quelle": "D3"
@@ -29091,7 +29091,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.qrEinzelKategorieSetzen",
-     "geste": "src/modules/material/repository.js:2955",
+     "geste": "src/modules/material/repository.js:2956",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1764",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29187,7 +29187,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.inventarFeld",
-     "geste": "src/modules/material/repository.js:2918",
+     "geste": "src/modules/material/repository.js:2919",
      "schirm": "src/legacy/App.jsx:15548",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29226,7 +29226,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.inventarLoeschen",
-     "geste": "src/modules/material/repository.js:2919",
+     "geste": "src/modules/material/repository.js:2920",
      "schirm": "src/legacy/App.jsx:15579",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29355,7 +29355,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.vorschlagEntscheiden",
-     "geste": "src/modules/material/repository.js:2956",
+     "geste": "src/modules/material/repository.js:2957",
      "schirm": "src/modules/material/components/MaterialVorschlaege.jsx:111",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29393,7 +29393,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.bewegungBuchen",
-     "geste": "src/modules/material/repository.js:2920",
+     "geste": "src/modules/material/repository.js:2921",
      "schirm": "src/modules/material/components/MaterialAktionSheet.jsx:211",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29449,7 +29449,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.transferBuchen",
-     "geste": "src/modules/material/repository.js:2944",
+     "geste": "src/modules/material/repository.js:2945",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:303",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29499,7 +29499,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "material.uebergabeBestaetigen",
-     "geste": "src/modules/material/repository.js:2942",
+     "geste": "src/modules/material/repository.js:2943",
      "schirm": "src/modules/material/components/MaterialMaBereich.jsx:349",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -29538,7 +29538,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "material.nichtErhaltenMelden",
-     "geste": "src/modules/material/repository.js:2933",
+     "geste": "src/modules/material/repository.js:2934",
      "schirm": "src/legacy/App.jsx:19976",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -29589,7 +29589,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "material.mitnehmen",
-     "geste": "src/modules/material/repository.js:2920",
+     "geste": "src/modules/material/repository.js:2921",
      "schirm": "src/modules/material/components/MaterialMaBereich.jsx:585",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -29695,7 +29695,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.annahmeKorrigieren",
-     "geste": "src/modules/material/repository.js:2978",
+     "geste": "src/modules/material/repository.js:2979",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:767",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29706,19 +29706,19 @@
        "art": "glocke",
        "typ": "material_uebergabe_*",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2473"
+       "beleg": "src/modules/material/repository.js:2474"
       },
       {
        "art": "glocke",
        "typ": "material_ausgegeben (chargeGlocke, clé AUS)",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2476"
+       "beleg": "src/modules/material/repository.js:2477"
       },
       {
        "art": "verlauf",
        "typ": "annahme_korrigiert",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2465"
+       "beleg": "src/modules/material/repository.js:2466"
       }
      ],
      "quelle": "D3"
@@ -29739,7 +29739,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.fehlschlagVerbuchen",
-     "geste": "src/modules/material/repository.js:2952",
+     "geste": "src/modules/material/repository.js:2953",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1481",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29783,7 +29783,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.fehlschlagAufheben",
-     "geste": "src/modules/material/repository.js:2954",
+     "geste": "src/modules/material/repository.js:2955",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1517",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29821,7 +29821,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.ausgabeStornieren",
-     "geste": "src/modules/material/repository.js:2951",
+     "geste": "src/modules/material/repository.js:2952",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1577",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29859,7 +29859,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.stornoAufheben",
-     "geste": "src/modules/material/repository.js:2979",
+     "geste": "src/modules/material/repository.js:2980",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:777",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29870,13 +29870,13 @@
        "art": "glocke",
        "typ": "material_ausgegeben",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2531"
+       "beleg": "src/modules/material/repository.js:2532"
       },
       {
        "art": "verlauf",
        "typ": "ausgabe_storno_aufgehoben",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2525"
+       "beleg": "src/modules/material/repository.js:2526"
       }
      ],
      "quelle": "D3"
@@ -29897,7 +29897,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.bewegungMengeKorrigieren",
-     "geste": "src/modules/material/repository.js:2977",
+     "geste": "src/modules/material/repository.js:2978",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:738",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29908,13 +29908,13 @@
        "art": "glocke",
        "typ": "material_ausgegeben",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2303"
+       "beleg": "src/modules/material/repository.js:2304"
       },
       {
        "art": "verlauf",
        "typ": "bewegung_menge_korrigiert",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2296"
+       "beleg": "src/modules/material/repository.js:2297"
       }
      ],
      "quelle": "D3"
@@ -29935,7 +29935,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.bewegungLoeschen",
-     "geste": "src/modules/material/repository.js:2939",
+     "geste": "src/modules/material/repository.js:2940",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:550",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -29985,7 +29985,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "material.rueckgabeEinreichen",
-     "geste": "src/modules/material/repository.js:2958",
+     "geste": "src/modules/material/repository.js:2959",
      "schirm": "src/modules/material/components/MaterialMaBereich.jsx:597",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -29996,13 +29996,13 @@
        "art": "glocke",
        "typ": "material_rueckgabe_pruefung",
        "an": [],
-       "beleg": "src/modules/material/repository.js:1922"
+       "beleg": "src/modules/material/repository.js:1923"
       },
       {
        "art": "verlauf",
        "typ": "rueckgabe_eingereicht",
        "an": [],
-       "beleg": "src/modules/material/repository.js:1921"
+       "beleg": "src/modules/material/repository.js:1922"
       }
      ],
      "quelle": "D3"
@@ -30018,7 +30018,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "material.verlustMaMelden",
-     "geste": "src/modules/material/repository.js:2981",
+     "geste": "src/modules/material/repository.js:2982",
      "schirm": "src/modules/material/components/VerlustMaMelden.jsx:64",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -30029,13 +30029,13 @@
        "art": "glocke",
        "typ": "material_verlust_ma",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3684"
+       "beleg": "src/modules/material/repository.js:3685"
       },
       {
        "art": "verlauf",
        "typ": "material_verlust_ma_gemeldet",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3681"
+       "beleg": "src/modules/material/repository.js:3682"
       }
      ],
      "quelle": "D3"
@@ -30077,7 +30077,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.rueckgabeEntscheiden",
-     "geste": "src/modules/material/repository.js:2989",
+     "geste": "src/modules/material/repository.js:2990",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:672",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30088,19 +30088,19 @@
        "art": "glocke",
        "typ": "material_rueckgabe_akzeptiert | material_rueckgabe_abgelehnt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2025"
+       "beleg": "src/modules/material/repository.js:2026"
       },
       {
        "art": "zurueckziehen",
        "typ": "mat-rg-pruefung:<id> (clé AUS)",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2025"
+       "beleg": "src/modules/material/repository.js:2026"
       },
       {
        "art": "verlauf",
        "typ": "rueckgabe_akzeptiert | rueckgabe_abgelehnt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2015"
+       "beleg": "src/modules/material/repository.js:2016"
       }
      ],
      "quelle": "D3"
@@ -30121,7 +30121,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.rueckgabeNeuEntscheiden",
-     "geste": "src/modules/material/repository.js:2967",
+     "geste": "src/modules/material/repository.js:2968",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:696",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30132,13 +30132,13 @@
        "art": "glocke",
        "typ": "material_rueckgabe_akzeptiert | material_rueckgabe_abgelehnt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2186"
+       "beleg": "src/modules/material/repository.js:2187"
       },
       {
        "art": "verlauf",
        "typ": "rueckgabe_neu_entschieden",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2177"
+       "beleg": "src/modules/material/repository.js:2178"
       }
      ],
      "quelle": "D3"
@@ -30159,7 +30159,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.defektErledigen",
-     "geste": "src/modules/material/repository.js:3179",
+     "geste": "src/modules/material/repository.js:3180",
      "schirm": "src/legacy/App.jsx:1509",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30170,7 +30170,7 @@
        "art": "verlauf",
        "typ": "material_defekt_erledigt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3221"
+       "beleg": "src/modules/material/repository.js:3222"
       }
      ],
      "quelle": "D3",
@@ -30200,7 +30200,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verlustMaEntscheiden",
-     "geste": "src/modules/material/repository.js:2981",
+     "geste": "src/modules/material/repository.js:2982",
      "schirm": "src/modules/material/components/VerlustMelden.jsx:152",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30211,19 +30211,19 @@
        "art": "glocke",
        "typ": "material_verlust_ma_uebernommen | material_verlust_ma_abgelehnt (clé AUS)",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3712"
+       "beleg": "src/modules/material/repository.js:3713"
       },
       {
        "art": "zurueckziehen",
        "typ": "mat-verlust-ma:<id>",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3712"
+       "beleg": "src/modules/material/repository.js:3713"
       },
       {
        "art": "verlauf",
        "typ": "material_verlust_ma_uebernommen | material_verlust_ma_abgelehnt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3709"
+       "beleg": "src/modules/material/repository.js:3710"
       }
      ],
      "quelle": "D3"
@@ -30244,7 +30244,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verlustFeststellen",
-     "geste": "src/modules/material/repository.js:2983",
+     "geste": "src/modules/material/repository.js:2984",
      "schirm": "src/modules/material/components/VerlustMelden.jsx:79",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30255,7 +30255,7 @@
        "art": "glocke",
        "typ": "material_bestand_niedrig",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2661"
+       "beleg": "src/modules/material/repository.js:2662"
       },
       {
        "art": "glocke",
@@ -30267,13 +30267,13 @@
        "art": "verlauf",
        "typ": "material_verlust",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2641"
+       "beleg": "src/modules/material/repository.js:2642"
       },
       {
        "art": "verlauf",
        "typ": "material_verlust_nachtraeglich",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2715"
+       "beleg": "src/modules/material/repository.js:2716"
       }
      ],
      "quelle": "D3"
@@ -30294,7 +30294,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verlustBuchen",
-     "geste": "src/modules/material/repository.js:2981",
+     "geste": "src/modules/material/repository.js:2982",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:820",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30305,13 +30305,13 @@
        "art": "glocke",
        "typ": "material_bestand_niedrig",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2661"
+       "beleg": "src/modules/material/repository.js:2662"
       },
       {
        "art": "verlauf",
        "typ": "material_verlust | material_schaden",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2641"
+       "beleg": "src/modules/material/repository.js:2642"
       }
      ],
      "quelle": "D3"
@@ -30332,7 +30332,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verlustNachtraeglichStornieren",
-     "geste": "src/modules/material/repository.js:2984",
+     "geste": "src/modules/material/repository.js:2985",
      "schirm": "src/modules/material/components/VerlustMelden.jsx:99",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30343,7 +30343,7 @@
        "art": "verlauf",
        "typ": "material_verlust_storniert",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2745"
+       "beleg": "src/modules/material/repository.js:2746"
       }
      ],
      "quelle": "D3"
@@ -30378,7 +30378,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verbrauchBuchen",
-     "geste": "src/modules/material/repository.js:2926",
+     "geste": "src/modules/material/repository.js:2927",
      "schirm": "src/legacy/App.jsx:15810",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30416,7 +30416,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.verbrauchZuruecknehmen",
-     "geste": "src/modules/material/repository.js:2927",
+     "geste": "src/modules/material/repository.js:2928",
      "schirm": "src/legacy/App.jsx:15814",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30454,7 +30454,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.nichtErhaltenZuruecknehmen",
-     "geste": "src/modules/material/repository.js:2934",
+     "geste": "src/modules/material/repository.js:2935",
      "schirm": "src/legacy/App.jsx:9693",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30501,7 +30501,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteSpeichern",
-     "geste": "src/modules/material/repository.js:3389",
+     "geste": "src/modules/material/repository.js:3390",
      "schirm": "src/legacy/App.jsx:1509",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30512,7 +30512,7 @@
        "art": "verlauf",
        "typ": "material_miete_angelegt | material_miete_geaendert",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3443"
+       "beleg": "src/modules/material/repository.js:3444"
       }
      ],
      "quelle": "D3",
@@ -30534,7 +30534,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteRueckgabeBestaetigen",
-     "geste": "src/modules/material/repository.js:3451",
+     "geste": "src/modules/material/repository.js:3452",
      "schirm": "src/legacy/App.jsx:1509",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30545,7 +30545,7 @@
        "art": "verlauf",
        "typ": "material_miete_rueckgabe_bestaetigt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3479"
+       "beleg": "src/modules/material/repository.js:3480"
       }
      ],
      "quelle": "D3",
@@ -30567,7 +30567,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteKautionSetzen",
-     "geste": "src/modules/material/repository.js:3577",
+     "geste": "src/modules/material/repository.js:3578",
      "schirm": "src/modules/material/components/MaterialMiete.jsx:117",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30578,7 +30578,7 @@
        "art": "verlauf",
        "typ": "material_miete_kaution_erstattet | material_miete_kaution_offen",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3607"
+       "beleg": "src/modules/material/repository.js:3608"
       }
      ],
      "quelle": "D3"
@@ -30599,7 +30599,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteRueckgabeZuruecknehmen",
-     "geste": "src/modules/material/repository.js:3486",
+     "geste": "src/modules/material/repository.js:3487",
      "schirm": "src/modules/material/components/MaterialMiete.jsx:126",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30610,7 +30610,7 @@
        "art": "verlauf",
        "typ": "material_miete_rueckgabe_zurueckgenommen",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3511"
+       "beleg": "src/modules/material/repository.js:3512"
       }
      ],
      "quelle": "D3"
@@ -30631,7 +30631,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteArchivieren",
-     "geste": "src/modules/material/repository.js:3518",
+     "geste": "src/modules/material/repository.js:3519",
      "schirm": "src/modules/material/components/MaterialMiete.jsx:130",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30642,7 +30642,7 @@
        "art": "verlauf",
        "typ": "material_miete_storniert | material_miete_archiviert",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3532"
+       "beleg": "src/modules/material/repository.js:3533"
       }
      ],
      "quelle": "D3"
@@ -30663,7 +30663,7 @@
       "einsatzleiter"
      ],
      "gesteId": "material.mieteWiederherstellen",
-     "geste": "src/modules/material/repository.js:3538",
+     "geste": "src/modules/material/repository.js:3539",
      "schirm": "src/modules/material/components/MaterialMiete.jsx:134",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
@@ -30674,7 +30674,7 @@
        "art": "verlauf",
        "typ": "material_miete_wiederhergestellt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:3550"
+       "beleg": "src/modules/material/repository.js:3551"
       }
      ],
      "quelle": "D3"
@@ -30709,9 +30709,9 @@
       "chefin"
      ],
      "gesteId": "material.mitarbeiterEntfernt",
-     "geste": "src/modules/material/repository.js:2987",
+     "geste": "src/modules/material/repository.js:2988",
      "schirm": "src/legacy/App.jsx:1509",
-     "rechtZeile": "src/modules/material/repository.js:2998",
+     "rechtZeile": "src/modules/material/repository.js:2999",
      "ausloeser": {
       "art": "folge",
       "von": "verwaltung.mitarbeiterEntfernt"
@@ -30721,13 +30721,13 @@
        "art": "glocke",
        "typ": "material_offen_nach_austritt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2883"
+       "beleg": "src/modules/material/repository.js:2884"
       },
       {
        "art": "verlauf",
        "typ": "ausgabe_offen_nach_austritt",
        "an": [],
-       "beleg": "src/modules/material/repository.js:2878"
+       "beleg": "src/modules/material/repository.js:2879"
       }
      ],
      "quelle": "D3",
@@ -35586,7 +35586,7 @@
       "master"
      ],
      "gesteId": "material.bewegungenLeeren",
-     "geste": "src/modules/material/repository.js:2940",
+     "geste": "src/modules/material/repository.js:2941",
      "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:572",
      "rechtZeile": "src/modules/material/components/MaterialVerfolgung.jsx:1307",
      "ausloeser": {
@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
      "geste": "src/modules/verwaltung/repository.js:2345",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:230",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
      "rechtZeile": "src/modules/verwaltung/repository.js:263",
      "ausloeser": {
       "art": "klick"
@@ -37853,7 +37853,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:230",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:231",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -40724,7 +40724,7 @@
       "master"
      ],
      "gesteId": "chat.alleGratulieren",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
      "schirm": "src/modules/chat/components/GeburtstagKarte.jsx:11",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -46260,7 +46260,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:889",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:895",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46300,7 +46300,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:796",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:802",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46500,7 +46500,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:590",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:596",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46543,8 +46543,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:660",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:119",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:666",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:124",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46578,8 +46578,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:652",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:116",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:658",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:121",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46621,8 +46621,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:665",
-     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:138",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "schirm": "src/modules/assistent/components/AuftragKarte.jsx:144",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46673,7 +46673,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:809",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:815",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46718,8 +46718,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:796",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:796",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:802",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:802",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46729,7 +46729,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:792"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:798"
       },
       {
        "art": "verlauf",
@@ -46778,8 +46778,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:813",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:813",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:819",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:819",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46838,8 +46838,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:828",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:828",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:834",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:834",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46873,8 +46873,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:842",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:842",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:848",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:848",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46924,8 +46924,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:697",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:697",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:703",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:703",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46958,8 +46958,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:707",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:707",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:713",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:713",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46992,8 +46992,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:644",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:644",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:650",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:650",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -47092,8 +47092,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:856",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:856",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:862",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:862",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47127,8 +47127,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:859",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:859",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:865",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:865",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -51890,31 +51890,33 @@
    ]
   },
   {
-   "id": "bestaetigung_roh",
-   "name": "Roh",
+   "id": "d6_bestaetigung_zusagen_nachziehen",
+   "name": "Zusagen nach einem Platzwechsel im Plan übernehmen",
    "profil": "einsatzleiter",
-   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
+   "ausloeser": "Klick auf „Übernehmen / Rückgängig“ im Schirm ZusagenNachziehen",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Roh: Zusagen Folgen",
+     "titel": "Zusagen auf den neuen Platz übernehmen",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Roh: Zusagen Folgen"
+       "titel": "Zusagen auf den neuen Platz übernehmen"
       }
      ],
      "profil": "einsatzleiter",
-     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "gesteId": "bestaetigung.zusagen.nachziehen",
      "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
-     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
-     "bereich": "bestaetigung",
-     "recht": "module",
+     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:44",
      "rechtZeile": "src/lib/roles.js:1101",
      "ausloeser": {
       "art": "klick"
      },
-     "quelle": "scanner"
+     "quelle": "D6"
     }
    ]
   },
@@ -52946,6 +52948,35 @@
       "art": "klick"
      },
      "quelle": "scanner"
+    },
+    {
+     "nr": 4,
+     "titel": "Files: Lauf",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Files: Lauf"
+      }
+     ],
+     "profil": "verwaltung",
+     "auch": [
+      "teamleiter",
+      "einsatzleiter",
+      "lnb",
+      "kraftstoff",
+      "fuhrpark",
+      "lohn"
+     ],
+     "gesteId": "scan.src/lib/files.js:532",
+     "geste": "src/lib/files.js:532",
+     "schirm": "src/modules/dispoteam/components/DispoTeamPanel.jsx:463",
+     "bereich": "dateien",
+     "recht": "chemin du fichier",
+     "rechtZeile": "src/lib/roles.js:1338",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
     }
    ]
   },
@@ -53410,7 +53441,7 @@
   {
    "gesteId": "material.demoSaeen",
    "titel": "Demo-Lager anlegen",
-   "geste": "src/modules/material/repository.js:3020",
+   "geste": "src/modules/material/repository.js:3021",
    "ablauf": "material_ablauf_system",
    "quelle": "D3"
   },

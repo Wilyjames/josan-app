@@ -1773,7 +1773,7 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",

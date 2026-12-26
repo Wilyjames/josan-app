@@ -1,7 +1,7 @@
 // 25.12.2026 (ZWILLING-SMART-2) · Schlüssel planung:bester_plan_woche_1225 : der beste Plan auch für eine KOMMENDE Woche. Echter Motor, erfundene Woche.
 // Gehalten wird : ① dieselbe Woche, eine Woche weiter geschoben, gibt denselben Plan ; ② der Sonntag davor und der Montag danach werden nicht gesucht, ihre Ruhezeit zählt ;
 // ③ Wily : welche Woche gemeint ist, dieselbe Zahl, nie eine Zahl für eine vergangene oder nicht geplante Woche ; ④ Schlüssel aus : wie bisher.
-import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
+import { alsVorschlag } from "../../../../lib/zwilling/alsVorschlag1226.js"; import { describe, it, expect, afterEach, beforeAll, afterAll } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { vorschlagen, vorschlagenFuer } from "../../../planspiel1215/host/plan1222/optimum/zwillingModell.js";
 import { eingangAusApp } from "../../../planspiel1215/host/plan1222/simkern/eingang.js";
@@ -55,7 +55,7 @@ describe("bester Plan · eine kommende Woche, Wily", () => {
   });
   it("dieselbe Zahl wie die Karte, und jeder Weg führt in diese Woche", async () => {
     an(); const s = luecke(), rechnen = async ({ jetzt, montag }) => ({ V: vorschlagenFuer(eingangAusApp({ stand: s, jetzt }), montag), stand: s }), f = await besterPlanAntwort({ text: "Was ist der beste Plan für nächste Woche?", rechnen, jetzt: JETZT }), R = await rechnen({ jetzt: JETZT, montag: MONTAG }), k = besterPlanSicht(R.V, { name: namenAus(s), wochenTag: TAG });
-    expect(f.saetze[0].text).toBe(`Ein besserer Plan für die KW 52: ${k.zahl.slice(1)} mehr besetzt, ${k.titel}.`); expect(f.saetze.some((x) => /nur für diese Woche/.test(x.text))).toBe(false);
+    expect(f.saetze[0].text).toBe(`Vorschlag, ein besserer Plan für die KW 52: ${k.zahl.slice(1)} mehr möglich, ${alsVorschlag(k.titel)}.`); expect(f.saetze.some((x) => /nur für diese Woche/.test(x.text))).toBe(false);
     expect(f.gesten.map((g) => g.text)).toEqual(["Übernehmen", "Zum Wochenplan KW 52"]); expect(f.gesten[1].ziel).toEqual({ view: "plan", weekTag: TAG }); expect(f.gesten[0].ziel.uebernehmen.schichten.every((x) => x.id.startsWith(TAG))).toBe(true); expect(IDS.length).toBe(7);
   });
   it("vergangen oder nicht geplant : gesagt, ohne Zahl", async () => {

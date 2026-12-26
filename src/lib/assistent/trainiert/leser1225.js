@@ -4,6 +4,7 @@
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
 import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH, xRuf } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
+export { tafel };
 export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.08, frag: 0.25 });
 let M = null;
 const ausBase64 = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };

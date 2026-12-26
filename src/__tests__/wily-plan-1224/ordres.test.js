@@ -88,6 +88,9 @@ it("aus dem Plan, auch mit Punkt am Ende ; « verlängern » macht eine Baustell
   const pjProjekte = async () => [{ id: "p1", name: "Projekt Übung Eins", baustellen: ["Beispielhausen Bf"], zeitraum: { von: "2026-11-01", bis: "2027-02-22" } }], L = (s) => lies(s, { drole: "projektmanager", lesen: { pjProjekte } }), k = await L("Verlänger die Baustelle Beispielhausen bis 22. Januar.");
   expect(k.schritte).toEqual([]); expect(k.text).toContain("läuft schon bis 22.02.2027"); expect(k.chips).toEqual(["Verkürze die Baustelle Beispielhausen Bf bis 22.01.2027"]); expect((await L(k.chips[0])).schritte[0].args).toMatchObject({ id: "p1", bis: "2027-01-22" }); expect((await L("Verlänger die Baustelle Beispielhausen bis 22. März")).schritte.length).toBe(1);
 });
+it("« nur bis » kürzt immer : liegt die Uhrzeit nicht in der Schicht, wird gefragt (MA-1, 26.12)", async () => {
+  const k = await lies("sverre arbeitet am dienstag nur bis 23 uhr"); expect(k.schritte || []).toEqual([]); expect(k.text).toContain("liegt nicht darin"); expect(k.chips).toEqual(["Sverre Morgental arbeitet am 29.12.2026 nur bis 11:00 Uhr"]); expect((await lies(k.chips[0])).schritte.length).toBe(1);
+});
 it("noch mehr Worte : mitmachen, noch einen Helfer, länger und später, eine Person allein, ein anderer Tag, die Zusage am Telefon", async () => {
   const id = (s) => bueroBefehl(s, { welt: welt(), kontext: kontext(), jetzt: JETZT })?.buero?.id, K = (s) => planKurz(s, { welt: welt(), jetzt: JETZT });
   expect(id("Kira und Oda sollen Montag in Musterstadt mitmachen")).toBe("po_ein"); expect(id("plan am samstag in übungstal noch einen Helfer ein")).toBe("po_posten"); expect(id("Hat Bruno für Dienstag zugesagt?")).not.toBe("po_zusage");

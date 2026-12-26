@@ -18,7 +18,7 @@ const kwVon = (d) => isoWeek(new Date(`${d}T12:00:00Z`));
 /** Satz → { t, P, O, T, W, U, F } : t trägt an jeder Stelle ein Zeichen, die Listen stehen in der Reihenfolge des Satzes. */
 export function zerlegen(roh, { welt, jetzt }) {
   const heute = berlinTag(jetzt), montag = berlinTagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)), funde = [];
-  let s = ` ${mitKuerzel(zugehoert(roh, welt)).toLowerCase().replace(/[„“"»«]/gu, " ")} `.replace(/\s+/gu, " ");
+  let s = ` ${mitKuerzel(zugehoert(String(roh == null ? "" : roh).replace(/(^|\s)lässt(?=[\s,.?!]|$)/giu, "$1§lt§"), welt).replace(/§lt§/gu, "lässt")).toLowerCase().replace(/[„“"»«]/gu, " ")} `.replace(/\s+/gu, " ");
   const nimm = (re, art, wert) => { s = s.replace(re, (...a) => { const x = wert(a); if (x == null || x === false) return a[0]; const l = x.vor != null ? x.l : Array.isArray(x) ? x : [x]; return `${x.vor != null ? x.vor : /^\s/u.test(a[0]) ? " " : ""}${l.map((y) => { funde.push([art, y]); return `§${art}${funde.length - 1}§`; }).join(" bis ")}${/\s$/u.test(a[0]) ? " " : ""}`; }); };
   /** Wie `nimm`, aber die erste Gruppe bleibt stehen (kein « lookbehind » : Safari vor 16.4 lädt die Datei dann nicht). */
   const nach = (re, art, wert) => nimm(re, art, (a) => { const x = wert([a[0], ...a.slice(2)]); return x == null || x === false ? null : { vor: a[1], l: Array.isArray(x) ? x : [x] }; });
@@ -79,7 +79,7 @@ function lesen(roh, { welt = null, kontext = null, jetzt = new Date(), ordre = n
   const nicht = wort("nicht", "kein\\S*", "nie").test(t);
 
   // Wetter : eine Frage, keine Tür
-  if (!P.length && /(?:^|\s)(?:wetter\S*|frost|schnee|schneit\S*|regnet|stürmt|sturm|glatteis|regenzeug|regen|grad|kalt)(?=\s|[,.?]|$)/u.test(t) && (frage || /^(?:wie\s|wetter|sag\s+mir\s+das\s+wetter|zeig)|(?:^|[\s,])wie\s+wird\s+(?:das\s+|es\s+)?wetter/u.test(t)) && !/(?:nachricht|bescheid|schreib|§u|absag|fällt)/u.test(t) && !FREMD.test(t.replace(/gitter/u, "")) && !/^wer\s/u.test(t)) return `Wie wird das Wetter ${T.length ? am() : "heute"}${inO}?`;
+  if (!P.length && /(?:^|\s)(?:wetter\S*|frost|schnee|schneit\S*|regnet|stürmt|sturm|glatteis|regenzeug|regen|kalt|(?:\d+|viele?|minus|plus)\s+grad)(?=\s|[,.?]|$)/u.test(t) && (frage || /^(?:wie\s|wetter|sag\s+mir\s+das\s+wetter|zeig)|(?:^|[\s,])wie\s+wird\s+(?:das\s+|es\s+)?wetter/u.test(t)) && !/(?:nachricht|bescheid|schreib|§u|absag|fällt)/u.test(t) && !FREMD.test(t.replace(/gitter/u, "")) && !/^wer\s/u.test(t)) return `Wie wird das Wetter ${T.length ? am() : "heute"}${inO}?`;
 
   if (/(?:^|\s)wie\s+viele?\s|(?:^|\s)(?:zeig|öffne)\S*\s/u.test(t) && !/freie/u.test(t)) return null;
   // Wer ist frei?

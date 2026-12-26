@@ -219,20 +219,20 @@
    les outils passent sous le titre au lieu de l'écraser (mesuré : titre serré à 63 px, « MEIN ZWILLING · PLANSPIEL » débordait de 21 px à 360) */
 @media (max-width:30rem){.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere){flex-wrap:wrap;row-gap:.5rem}.pl.pl-in-app .pl-kopf:has(.pl-wk.quartiere)>.pl-titel{flex:1 1 100%;min-width:0}}
 /* FLUX 21.12 : la légende des flux réels = le sélecteur des dimensions (Alle / une / plusieurs), Zeitraffer, « nicht gelesen » */
-.pl-in-app .pl-fluss-leg{position:absolute;left:.5rem;top:.5rem;z-index:3;max-width:min(26rem,calc(100% - 1rem));max-height:calc(100% - 1rem);overflow:auto;padding:.375rem .5rem;border-radius:.75rem;background:rgba(6,20,29,.9);border:1px solid rgba(111,227,255,.28);color:#CFE6F2;font-size:var(--fs-xs);line-height:1.3}
-.pl-in-app .pl-fluss-kopf{all:unset;cursor:pointer;display:block;width:100%;font-weight:800;color:#EAF6FC;padding:.125rem .125rem}
+.pl-in-app .pl-fluss-leg{position:absolute;left:.5rem;top:.5rem;z-index:3;max-width:min(26rem,calc(100% - 1rem));max-height:calc(100% - 1rem);overflow:auto;padding:.375rem .5rem;border-radius:.75rem;background:rgba(6,20,29,.9);border:1px solid rgba(111,227,255,.28);color:#CFE6F2;font-size:var(--fs-sm);line-height:1.3}
+.pl-in-app .pl-fluss-kopf{all:unset;cursor:pointer;display:flex;align-items:center;gap:.25rem;box-sizing:border-box;width:100%;min-height:2rem;font-weight:800;color:#EAF6FC;padding:.125rem .125rem}
 .pl-in-app .pl-fluss-kopf::after{content:" ▾"}.pl-in-app .pl-fluss-kopf[aria-expanded="false"]::after{content:" ▸"}
-.pl-in-app .pl-fluss-gruppe{margin:.375rem 0 .125rem;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.04em;color:#8FB3C6}
+.pl-in-app .pl-fluss-gruppe{margin:.375rem 0 .125rem;font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em;color:#8FB3C6}
 .pl-in-app .pl-fluss-reihe{display:flex;flex-wrap:wrap;gap:.25rem}
 .pl-in-app .pl-fluss-dim{all:unset;cursor:pointer;display:flex;align-items:flex-start;gap:.375rem;padding:.25rem .5rem;border-radius:.5rem;border:1px solid rgba(111,227,255,.18);background:rgba(255,255,255,.03);color:#8FA7B5;min-height:1.75rem;box-sizing:border-box}
 .pl-in-app .pl-fluss-dim[aria-pressed="true"]{color:#EAF6FC;background:rgba(111,227,255,.12);border-color:rgba(111,227,255,.5)}
 .pl-in-app .pl-fluss-dim:focus-visible{outline:.125rem solid #6FE3FF;outline-offset:1px}
-.pl-in-app .pl-fluss-dim span{display:flex;flex-direction:column}.pl-in-app .pl-fluss-dim em{font-style:normal;opacity:.85}.pl-in-app .pl-fluss-dim small{font-size:var(--fs-xxs);opacity:.8}
+.pl-in-app .pl-fluss-dim span{display:flex;flex-direction:column}.pl-in-app .pl-fluss-dim em{font-style:normal;opacity:.85}.pl-in-app .pl-fluss-dim small{font-size:var(--fs-sm);opacity:.8}
 .pl-in-app .pl-fluss-sw{flex:none;margin-top:.3em;width:1.25rem;height:.5rem;border-radius:.25rem;background:repeating-linear-gradient(90deg,var(--fl) 0 .375rem,transparent .375rem .625rem)}
 .pl-in-app .pl-fluss-sw.punkt{width:.625rem;height:.625rem;border-radius:50%;background:var(--fl);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--fl) 30%,transparent)}
 .pl-in-app .pl-fluss-dim[aria-pressed="false"] .pl-fluss-sw{opacity:.35}
-.pl-in-app .pl-fluss-stand{margin-top:.375rem;font-size:var(--fs-xxs);color:#A9C6D4}
-@media (max-width:40rem){.pl-in-app .pl-fluss-leg{max-width:calc(100% - 4rem)}.pl-in-app .pl-fluss-dim small{display:none}}
+.pl-in-app .pl-fluss-stand{margin-top:.375rem;font-size:var(--fs-sm);color:#A9C6D4}
+@media (max-width:40rem){.pl-in-app .pl-fluss-leg{max-width:calc(100% - 4rem)}.pl-in-app .pl-fluss-kopf,.pl-in-app .pl-fluss-dim{min-height:2.75rem}.pl-in-app .pl-fluss-dim small{display:none}}
 /* HOTFIX 21.12 (fix:planspiel_flux_lesen_1221 ; AUS : classe fx1221 et attribut data-fluss1221 jamais posés, rien ne s'applique) : la légende des
    flux dans le tiroir du bas « Zeichen », plus aucun panneau flottant en haut de la carte ; le tiroir ouvert défile en lui-même */
 .pl.pl-in-app .pl-zeichen[data-fluss1221]{bottom:5rem;max-width:min(26rem,calc(100% - 1.5rem))}

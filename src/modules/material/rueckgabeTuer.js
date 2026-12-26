@@ -81,7 +81,7 @@ export function ausstehendeSenden({ senden = (a) => rueckgabeTuerSenden(a) } = {
   senden_laeuft = (async () => {
     const aus = { gesendet: 0, offen: 0, abgelehnt: 0 };
     for (const x of lsLesen(AUSSTAND_BASIS)) {
-      if (!x || !x.rueckgabe || !x.rueckgabe.id || x.abgelehnt) { if (x && x.abgelehnt) aus.abgelehnt++; continue; }   // eine endgültig abgelehnte geht nicht von selbst erneut
+      if (x && x.rueckgabe && FLIEGT.has(x.rueckgabe.id)) continue; if (!x || !x.rueckgabe || !x.rueckgabe.id || x.abgelehnt) { if (x && x.abgelehnt) aus.abgelehnt++; continue; }   // eine endgültig abgelehnte geht nicht von selbst erneut
       let r;
       try { r = await senden({ rueckgabe: x.rueckgabe, audit: x.audit || null }); }
       catch (e) {
@@ -95,7 +95,7 @@ export function ausstehendeSenden({ senden = (a) => rueckgabeTuerSenden(a) } = {
       else break;   // Netz weg oder Tür fehlt : beim nächsten Online-Gang
     }
     aus.offen = lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && !x.abgelehnt).length;
-    if (aus.gesendet) { try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ } }
+    if (aus.gesendet) { schirmNeu(); try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ } }
     return aus;
   })().finally(() => { senden_laeuft = null; });
   return senden_laeuft;
@@ -282,3 +282,43 @@ async function nochOffenRechner(eintrag) {
 }
 /** Pour les bancs. */
 export function _nachholenFuerBank() { nachholenFertig = false; letzterBlick = 0; }
+
+// ============================================================
+//  Z3 26.12.2026 · netz:nicht_warten_1226 — DIE RÜCKGABE LIEGT AUF DEM GERÄT, BEVOR SIE LOSGEHT.
+//  Gemessen : im Tunnel (« online », nichts antwortet) wartete der Knopf 30 s ; die App in dieser Zeit geschlossen, war die Rückgabe nirgends.
+//  Kam sie an und nur die Antwort fehlte, stand sie am Server, aber ohne Zeile im Verlauf und ohne Glocke für das Lager.
+//  Jetzt : merken (mit ihrer Meldung), senden, streichen. Nach 2,5 s ohne Antwort sagt der Schirm « Nicht gesendet », das Senden läuft weiter.
+//  AUS : der Ruf von gestern. Bank : __tests__/rueckgabe-zuerst-gelegt-1226.test.js
+// ============================================================
+import { gesteHoechstens } from "../../lib/storage.js";
+import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
+const FLIEGT = new Set();   // was diese Seite gerade selbst sendet : das Nachholen fasst es nicht an
+const streichen = (id) => lsSchreiben(lsLesen(AUSSTAND_BASIS).filter((y) => !(y && y.rueckgabe && y.rueckgabe.id === id)), AUSSTAND_BASIS);
+/** die Antwort kam, als der Schirm schon « wartet auf Netz » sagte : er liest neu, sonst bleibt der Satz falsch stehen (gemessen) */
+let ausstandNr = 0; const ausstandHoerer = new Set();
+export const ausstandStand = () => ausstandNr;
+export function ausstandBeobachten(f) { ausstandHoerer.add(f); return () => ausstandHoerer.delete(f); }
+const schirmNeu = () => { ausstandNr++; for (const f of ausstandHoerer) { try { f(); } catch { /* ein Schirm hält die anderen nicht auf */ } }
+  import("../../data/queryClient.js").then((q) => q.queryClient.invalidateQueries({ queryKey: ["material"] })).catch(() => {}); };
+const vorabAn = () => { try { return schalterWertGemerkt("netz:nicht_warten_1226") === "an"; } catch { return false; } };
+export async function rueckgabeZuerstGelegt({ rueckgabe, audit = null, meldung = null, client = null }) {
+  const senden = () => rueckgabeTuerSenden({ rueckgabe, audit, client }), id = rueckgabe && rueckgabe.id;
+  if (!vorabAn() || !ausstehendMerken(rueckgabe, audit)) return senden();
+  ausstehendMeldungSetzen(id, meldung); FLIEGT.add(id); let zuSpaet = false;
+  const flug = senden().then(async (r) => {
+    if (r.netz) return r;                       // sie liegt schon da
+    streichen(id);
+    if (zuSpaet && r.gesendet && nachSenden && meldung) { try { await nachSenden(meldung, rueckgabe); } catch { /* wie beim Nachholen */ } }
+    if (zuSpaet) schirmNeu();
+    return r;
+  }, (e) => {
+    if (!zuSpaet) { streichen(id); throw e; }   // die Person sieht die Absage, wie bisher
+    if (ENDGUELTIG.includes(String(e && e.code))) lsSchreiben(lsLesen(AUSSTAND_BASIS).map((y) => (y && y.rueckgabe && y.rueckgabe.id === id ? { ...y, abgelehnt: String((e && e.message) || e), code: String(e.code) } : y)), AUSSTAND_BASIS);
+    schirmNeu(); return { netz: true, fehler: e };
+  }).finally(() => FLIEGT.delete(id));
+  const r = await gesteHoechstens(flug, null); if (r && !r.netz) return r;
+  zuSpaet = true; nochmal(); return r || { netz: true };
+}
+let uhr = null;
+/** « online » kommt nie, wenn das Netz nur schweigt : solange eine wartet, alle 30 s ein Versuch. */
+function nochmal() { if (!uhr && ausstehendeRueckgaben().length) uhr = setTimeout(async () => { uhr = null; await ausstehendeSenden().catch(() => {}); nochmal(); }, 30000); }

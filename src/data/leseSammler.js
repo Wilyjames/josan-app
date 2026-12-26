@@ -97,6 +97,11 @@ const zweiG = () => typeof navigator !== "undefined" && !!navigator.connection &
 export const leitungSchwach = (jetzt = Date.now()) => jetzt < schwachBis || zweiG();
 /** Wartet, bis die Leitung wieder trägt. */
 export async function leitungAbwarten({ alle = 5000, schwach = leitungSchwach, warte = (ms) => new Promise((ok) => setTimeout(ok, ms)) } = {}) { while (schwach()) await warte(alle); }
+/** A1 26.12.2026 — JEMAND WARTET AUF SEIN « JA ». Eine Karte liest nach dem « Ja » fünf- bis siebenmal nacheinander ; bei schwacher Leitung wartete jede Lesung 400 ms,
+ *  zusammen zwei bis drei Sekunden, obwohl der Server in 10 ms antwortete. Solange so ein Auftrag läuft, gilt das kurze Fenster. Gibt die Funktion zurück, die es beendet ;
+ *  nach EILIG_MS endet es von selbst. */
+let eiligZahl = 0; export const EILIG_MS = 30000;
+export function eilig() { eiligZahl += 1; let da = true; const zu = () => { if (!da) return; da = false; eiligZahl -= 1; clearTimeout(u); }, u = setTimeout(zu, EILIG_MS); if (u && typeof u.unref === "function") u.unref(); return zu; }
 export const _leitungFuerBank = (bis = 0) => { schwachBis = bis; };
 
 const kopf = (h) => { try { return new Headers(h || {}); } catch { return null; } };
@@ -119,7 +124,7 @@ export function sammelFetch(f, { an = () => true, uhr = () => Date.now(), setT =
   }
   function los(name) {
     const w = offen.get(name); if (!w) return;
-    if (schwach() && unterwegs.get(name) && uhr() - w.seit < WARTE_MS) { w.uhr = setT(() => los(name), FENSTER_SCHWACH_MS); return; }   // eine je Tür ; das Ende der vorigen ruft früher
+    if (!eiligZahl && schwach() && unterwegs.get(name) && uhr() - w.seit < WARTE_MS) { w.uhr = setT(() => los(name), FENSTER_SCHWACH_MS); return; }   // eine je Tür ; das Ende der vorigen ruft früher
     offen.delete(name); const rest = w.l.filter((g) => !g.weg), gruppen = [];
     for (const g of rest) { const zu = gruppen.find((x) => x.keys.size + g.form.keys.filter((k) => !x.keys.has(k)).length <= (g.form.tuer === "klein" ? KLEIN_MAX : MAX) && x.laenge + g.laenge <= MAX_ADRESSE && x.l.every((y) => vertraeglich(y.form, g.form))); if (zu) { zu.l.push(g); g.form.keys.forEach((k) => zu.keys.add(k)); zu.laenge += g.laenge; } else gruppen.push({ l: [g], keys: new Set(g.form.keys), laenge: g.laenge }); }
     for (const x of gruppen) { unterwegs.set(name, (unterwegs.get(name) || 0) + 1); fahrt(x.l).finally(() => { const n = unterwegs.get(name) - 1; if (n > 0) unterwegs.set(name, n); else unterwegs.delete(name); if (offen.has(name) && offen.get(name).wartet) los(name); }); }
@@ -141,7 +146,7 @@ export function sammelFetch(f, { an = () => true, uhr = () => Date.now(), setT =
     return new Promise((ja, nein) => {
       const name = [form.tuer, h.get("authorization"), h.get("accept-profile") || h.get("content-profile") || ""].join("|"), g = { u, o, form, laenge: form.keys.reduce((n, k) => n + 2 * k.length + 12, 0) + (form.oder || "").length, ja: null, nein: null, weg: false, unterwegs: false, ab: null };
       const ab = () => { g.weg = true; if (g.ab) g.ab(); nein(abbruch(sig)); }, zu = () => { if (sig) sig.removeEventListener("abort", ab); }; if (sig) sig.addEventListener("abort", ab, { once: true }); g.ja = (r) => { zu(); ja(r); }; g.nein = (e) => { zu(); nein(e); };
-      let w = offen.get(name); if (!w) { const s = schwach(); w = { l: [], seit: uhr(), uhr: null, wartet: s }; offen.set(name, w); w.uhr = setT(() => los(name), s ? FENSTER_SCHWACH_MS : FENSTER_MS); } w.l.push(g); if (schreib) schreib(name, w.l.length);
+      let w = offen.get(name); if (!w) { const s = schwach(); w = { l: [], seit: uhr(), uhr: null, wartet: s }; offen.set(name, w); w.uhr = setT(() => los(name), s && !eiligZahl ? FENSTER_SCHWACH_MS : FENSTER_MS); w.kurz = !s || !!eiligZahl; } else if (eiligZahl && !w.kurz) { w.kurz = true; const x = w; setT(() => { if (offen.get(name) === x) los(name); }, FENSTER_MS); } w.l.push(g); if (schreib) schreib(name, w.l.length);
     });
   };
 }
