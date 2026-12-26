@@ -51,4 +51,6 @@ async function rpc(name, args) {
 }
 /** Le serveur ne répond qu'à la direction : un autre profil ne demande pas, il reçoit la même réponse sans 403 (FONCTIONS-1, 25.12.). Profil pas encore connu : on demande. */
 const nurLeitung = () => { const a = verlaufAkteur(), d = a && a.drole; return !!d && !["chefin", "master"].includes(d); };
+/** Ce qui change « Warum geht es nicht weiter? » : son signal relit la carte (echtzeit:tabellen_1226). */
+export const STAU_TABELLEN = /^(zwilling_(auftraege|vertretung|bereich_stopp)|netz_motor_(aktionen|vorgaenge))$/;
 export const STAU_PORTEN = Object.freeze({ lesen: async () => (nurLeitung() ? { fehler: true, code: "42501" } : rpc("zwilling_stau_lesen")), schliessen: (id) => rpc("zwilling_fakt_schliessen", { p_id: id }) });

@@ -11,7 +11,7 @@
 // ============================================================
 import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import { ohneFunktionAus } from "../../einsatzsteuerung/besterPlan/josan.js";
-import { besterPlanSicht, fahrzeugeAus, gesteAus, montagHeute, namenAus, ohneNachweise } from "../../einsatzsteuerung/besterPlan/sicht.js";
+import { besterPlanSicht, fahrzeugeAus, gesteAus, MEDIZIN_QUELLE, montagHeute, namenAus, ohneNachweise } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 
 export const SCHRITTE_MAX = 3;
@@ -49,7 +49,7 @@ function geste(z) {
 }
 
 // ce que le moteur juge pour chaque pas (optimum/kombination.js) ; un mot tombe dès que sa source n'est pas lue, ou qu'il reste à confirmer (« Noch zu klären »)
-const PRUEFT = [["Nachweise", ["Qualifikationen", "Mitarbeiter-Dokumente", "Schulungen"], /Nachweis/], ["Ruhezeit", ["Wochenplan"], /Ruhezeit/], ["Fahrzeug", ["Fahrzeuge"], /Fahrzeug|Fahrer|Führerschein/], ["Bett", ["Unterkünfte"], /Bett|Unterkunft/]];
+const PRUEFT = [["Nachweise", ["Qualifikationen", "Mitarbeiter-Dokumente", "Schulungen", MEDIZIN_QUELLE], /Nachweis/], ["Ruhezeit", ["Wochenplan"], /Ruhezeit/], ["Fahrzeug", ["Fahrzeuge"], /Fahrzeug|Fahrer|Führerschein/], ["Bett", ["Unterkünfte"], /Bett|Unterkunft/]];
 export function geprueft(V, sicht) {
   const fehlt = L(V && V.nichtGelesen), offen = L(sicht && sicht.klaeren).map((k) => s(k.text));
   return PRUEFT.filter(([, quellen, wort]) => !quellen.some((q) => fehlt.includes(q)) && !offen.some((t) => wort.test(t))).map(([wort]) => wort);

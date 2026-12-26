@@ -52,7 +52,7 @@ const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(
 const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung|unterweisung/i, "Schulungen"], [/psa|schutzkleidung|schutzausrüstung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"], [/dokument|nachweis|unterlage|papier/i, "Dokumente"]];
 
 /** K7 26.12 (Z0, r24 ; COORD : Wily sagt, was der Schirm der Person zeigt, nicht mehr) : die Einsatzleitung hat die Audit-Mappe nicht, aber das Baustellen-Postfach. Dieselbe Rechnung wie dort (postfachLn) : je Einsatztag der Leistungsnachweis. */
-function ausPostfach(x) {
+export function ausPostfach(x) {
   const ziel = { view: "postfach" }, M = x.q.lnMagazin, z = x.f.baustelle && !x.f.zeit.genannt ? null : zeitraum(x.f), je = new Map();
   for (const w of z ? wochenIn(x, z) : x.weeks) liste(w && w.blocks).forEach((b, bi) => {
     const ort = liste(b && b.titles).map(txt).find((t) => t && istOrt(x, t)); if (!ort) return;

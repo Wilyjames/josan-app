@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
-import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
+import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -128,6 +128,7 @@ export const FUEHRT_NICHT = Object.freeze({
   uploadfehler: ["Eine Liste der Fehler beim Hochladen führt die App nicht.", "Ob das System gerade gesund ist, sage ich dir. Neue Dateien auch."],
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
+  wegweit: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wie weit eine Unterkunft von ihrer Baustelle weg ist, sage ich dir. Frag mich: „Wie weit ist die Unterkunft von der Baustelle?“"],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
   berichtqm: ["Einen fertigen Prüfbericht je Monat führt die App nicht.", "Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"],
   unterkunftfoto: ["Ein Foto lege ich auf die Karte der Unterkunft.", "Sag mir das Haus, zum Beispiel: „Leg ein Foto zu Haus Beispiel“. Das Bild wählst du nach deinem Ja aus."],
@@ -192,9 +193,10 @@ export const FUEHRT_NICHT = Object.freeze({
   einweisung: ["Wer auf einer Baustelle oder an einem Gerät eingewiesen ist, führt die App nicht als Liste.", "Nachweise und Schulungen einer Person stehen in ihren Unterlagen."],
   ausruestungort: ["Was man auf eine Baustelle besonders mitnehmen oder anziehen muss, führt die App nicht als Feld.", "Notizen, Treffpunkt und Zeiten sage ich dir, wenn sie eingetragen sind."],
   einschraenkung: ["Ob jemand etwas nicht machen darf, zum Beispiel nachts arbeiten, führt die App nicht als eigenes Feld.", "Funktion, Nachweise und gemeldete Verfügbarkeit sage ich dir."],
-  kmkosten: ["Was ein gefahrener Kilometer kostet, rechnet die App nicht.", "Genehmigtes Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
+  kmkosten: ["Was ein gefahrener Kilometer insgesamt kostet, rechnet die App nicht.", "Den Sprit je Kilometer, das genehmigte Tankgeld im Monat und die Kosten der Fahrzeuge sage ich dir."],
   alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
   auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
+  ...MA_OHNE,   // MA-3 26.12 : die Fragen des Mitarbeiters ohne Feld
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */

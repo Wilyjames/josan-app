@@ -4,7 +4,7 @@
 //  `teil` : "bedarf" (besoin semaine + suivante) ou "buchhaltung" (récap,
 //  prévision contre réel, export CSV).
 // ============================================================
-import { useMemo, useState } from "react"; import { useWechsel } from "../../kraftstoff/kopfWoche1225.js";
+import { zielWunsch } from "../../../lib/navigation/zielWunsch1226.js"; import { useMemo, useState } from "react"; import { useWechsel } from "../../kraftstoff/kopfWoche1225.js";
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif · N4 (13.12, app-B BAS) : plus de type="month" natif (MonatFeld)
 import { heuteIso } from "../../../lib/dates.js"; import { useUkFehlt } from "../ungelesen.js"; import { leerSatz, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";   // S2 24.12 : nicht gelesen ist nicht 0
 import { csvDownload } from "../../../lib/export/datev.js";
@@ -35,7 +35,7 @@ export function WochenBedarfTafel({ weeks = [], unterkuenfte = [], mitarbeiter =
 
 export default function UnterkunftBuchhaltung({ kopf = null, unterkuenfte = [], vertraege = [], zahlungen = [], weeks = [], mitarbeiter = [],
   baustellenAdr = {}, regeln = null }) {
-  const monatVon = () => (kopf && kopf.andere ? kopf.montag : heuteIso()).slice(0, 7), [monat, setMonat] = useState(monatVon); useWechsel(kopf ? kopf.key : "", () => setMonat(monatVon()));   // 25.12 : der Monat der gewählten Woche
+  const monatVon = () => (kopf && kopf.andere ? kopf.montag : heuteIso()).slice(0, 7), [monat, setMonat] = useState(() => { const w = zielWunsch("unterkunft"); return w && w.zeit ? w.zeit.anker.slice(0, 7) : monatVon(); }); useWechsel(kopf ? kopf.key : "", () => setMonat(monatVon()));   // 25.12 : der Monat der gewählten Woche
   const [achse, setAchse] = useState("woche");
   const von = `${monat}-01`, bis = monatsEnde(monat);
   const r = useMemo(() => unterkunftNaechte({ von, bis, unterkuenfte, vertraege, zahlungen }), [von, bis, unterkuenfte, vertraege, zahlungen]);

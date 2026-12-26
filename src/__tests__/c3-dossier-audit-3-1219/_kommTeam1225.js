@@ -54,8 +54,16 @@ export const KOMM_BLOECKE_1225 = Object.freeze([
     "  };",
     "  const wilyBeauftragen = (m, l, darf) => {",
     "    const chat = cur, i = l.findIndex((x) => x.m && x.m.id === m.id), vorher = l.slice(Math.max(0, i - 12), i).filter((x) => x.m && !x.m.zurueckgezogen && x.m.text).map((x) => ({ text: weiterQuelle(x.m.roh) || x.m.text, von: x.m.name || \"\", am: x.m.ts || null }));",
-    "    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || \"\", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || \"\", ...(chat === FIX.alle || (chat.startsWith(\"g:\") && !nurBuero(gOffen && gOffen.id === chat.slice(2) ? gOffen.mitglieder : null, gruppe0.mitglieder)) ? { mitarbeiter: \"\" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith(\"g:\")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt(\"Wily ist gerade nicht geladen. Versuch es gleich noch einmal.\"), \"warn\");",
+    "    if (!chatFrageStellen({ text: weiterQuelle(m.roh) || m.text, von: m.name || (kollege && kollege.name) || \"\", am: m.ts || null, vorher, chat: (zeile && zeile.titel) || \"\", ...(chat === FIX.alle ? { an: andereImZaehler(alleZ.zaehler) } : chat === FIX.team ? { an: andere(gruppe0.mitglieder) } : chat.startsWith(\"g:\") ? { an: andere(gOffen && gOffen.id === chat.slice(2) ? gOffen.mitglieder : null) } : {}), ...(chat === FIX.alle || (chat.startsWith(\"g:\") && !nurBuero(gOffen && gOffen.id === chat.slice(2) ? gOffen.mitglieder : null, gruppe0.mitglieder)) ? { mitarbeiter: \"\" } : {}), senden: darf ? async (t) => { await anZiel(chat, t); await Promise.all([gruppeLaden(), alleLaden(), gLaden()].map((x) => Promise.resolve(x).catch(() => null))); if (chat.startsWith(\"g:\")) await gOeffnen(chat.slice(2)).catch(() => null); return true; } : null }) && toast) toast(tt(\"Wily ist gerade nicht geladen. Versuch es gleich noch einmal.\"), \"warn\");",
     "  };"),
+    ""]),
+  // 26.12 (echtzeit:tabellen_1226, AUS : rien) : ce qui change ailleurs dans Team est relu tout de suite
+  Object.freeze([zeilen(
+    "  /* 26.12.2026 (echtzeit:tabellen_1226) : was ein anderes Gerät schreibt, steht hier sofort ; nur der Teil, der sich geändert hat */ useTabellenRuf(/^(team_|dispo_|ma_chat_|alle_kanal_|smart_relais$)/, (n) => {",
+    "    const hat = (m) => [...n].some((x) => m.test(x)) || !n.size, faeden = new Set([...(hat(/^team_alle_/) ? [FADEN.alle] : []), ...(hat(/^team_gruppen/) ? [FADEN.gruppen, ...(gId ? [FADEN.gruppe(gId)] : [])] : [])]); if (faeden.size) nachlesen(faeden);",
+    "    if (hat(/^team_reaktionen$/)) alleReaktLaden(); if (hat(/^dispo_chat_angeheftet$/)) anheftLaden(); if (hat(/^ma_chat_umfrage/)) uLaden(); if (hat(/^ma_chat_termin/)) { termLaden(); setDmTN((x) => x + 1); }",
+    "    if (hat(/^(alle_kanal|dispo_gruppe)_profil$|^team_anzeigename$/)) setProfilTakt((x) => x + 1); if (hat(/^team_anforderung|^smart_relais$/)) anforderungenRepository.lesen().then((d) => { if (d) setAnfLesung(d); }, () => {}); if (hat(/^team_eingaenge$/)) Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (Array.isArray(r)) setEingaenge(r); }, () => {});",
+    "  });"),
     ""]),
   // « Weiterleiten » passe par ce même envoi : hier il l'écrivait sur place
   Object.freeze([zeilen(
@@ -72,6 +80,7 @@ export const KOMM_BLOECKE_1225 = Object.freeze([
 ]);
 
 export const KOMM_1225 = Object.freeze([
+  Object.freeze([" import { useTabellenRuf } from \"../../../lib/useTabellenRunde.js\";", ""]),   // echtzeit:tabellen_1226
   // la photo et le document dans un groupe
   Object.freeze(["gruppeInhalt, gruppeInfo", "gruppeInfo"]),
   Object.freeze(["{m.anhang && !m.zurueckgezogen && <TeamAnhang ort={m.anhang.ort} id={m.id} a={m.anhang} toast={toast} />}", ""]),
@@ -80,7 +89,7 @@ export const KOMM_1225 = Object.freeze([
   Object.freeze(["zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId)", "zitat && zitat.id], neueAlleId)"]),
   Object.freeze(["gruppenText(text || (datei ? textFuerDatei(datei) : \"\"))", "gruppenText(text)"]),
   // « Wily damit beauftragen » (team:wily_aus_chat_1225, éteinte : rien)
-  Object.freeze([" import { chatFrageStellen, kannWily, nurBuero } from \"../../wilyChat1225/post.js\";", ""]),
+  Object.freeze([" import { chatFrageStellen, kannWily, nurBuero } from \"../../wilyChat1225/post.js\"; import { andere, andereImZaehler } from \"../../wilyChat1225/empfaenger.js\";", ""]),
   Object.freeze(["onInfo = null, onWily = null }) {", "onInfo = null }) {"]),
   Object.freeze(["fotoVon = null, onWily = null }) {", "fotoVon = null }) {"]),
   Object.freeze([" onWily={onWily ? (m) => onWily(m, eintraege, kannSchreiben && !sperre) : null}", ""]),

@@ -1,0 +1,155 @@
+g:ma_nachricht|sperrung steht noch nicht ich kann nicht freigeben
+?|gleis is noch nicht gesperrt was soll ich machen
+g:ma_problem|fahrdienstleiter geht net ans telefon
+?|zug is durchgefahren trotz sperrung
+g:ma_nachricht|sperrpause ist kürzer bis vier statt fünf
+g:ma_nachricht|sperrung wurde aufgehoben wir gehen raus
+g:ma_leute|mir fehlt ein sipo
+g:ma_problem|der sipo is müd der kann nimmer
+g:ma_problem|sipo hat keinen ausweis dabei
+g:ma_problem|einer von der baufirma läuft ohne weste rum
+g:ma_nachricht|baufirma hört nicht auf mich
+?|die bagger fahren zu nah am gleis
+g:ma_anliegen|horn geht nicht
+g:ma_problem|rottenwarnanlage piept dauernd
+g:ma_problem|akku von der warnanlage leer
+g:ma_nachricht|ich brauch den sicherungsplan
+g:ma_nachricht|wo find ich die betra
+ma-f17|wer is heut mein sipo
+ma-f9|wie heißt der ansprechpartner von der bahn
+?|nummer vom fahrdienstleiter
+g:ma_nachricht|belehrung gemacht alle fünf haben unterschrieben
+g:ma_nachricht|zwei neue leute muss ich einweisen
+g:ma_nachricht|der neue versteht kein deutsch
+?|nebel man sieht nix mehr
+g:ma_problem|gewitter kommt wir unterbrechen
+g:ma_problem|glatteis am bahnsteig
+g:ma_nachricht|licht reicht nicht zum arbeiten
+g:ma_nachricht|strecke eine stunde später gesperrt
+g:ma_nachricht|kann ich heute länger bleiben bis zehn
+g:ma_nachricht|ablösung kommt nicht
+g:ma_nachricht|wann kommt meine ablösung
+g:ma_nachricht|hab seit zehn stunden dienst ich brauch ablösung
+g:ma_nachricht|muss mal kurz weg wer übernimmt
+?|bagger hat oberleitung berührt
+?|kabel getroffen beim graben
+?|einer is gestürzt aber geht wieder
+g:ma_nachricht|polizei ist da
+?|kinder am gleis
+g:ma_nachricht|kontrolleur von der bahn steht hier
+?|kunde will dass wir weiter machen ohne sperrung
+g:ma_feierabend|ln für heute schicht vorbei kunde hat unterschrieben
+g:ma_buch|bautagebuch eintrag sperrung um neun aufgehoben
+g:ma_buch|schreib ins bautagebuch zwei stunden wartezeit
+g:ma_nachricht|heute war alles ruhig
+g:ma_nachricht|bin auf posten
+g:ma_nachricht|schicht übergabe an cleo gemacht
+g:ma_nachricht|gleis wieder frei gemeldet
+ma-f14|meine sakra prüfung läuft ab
+ma-f28|wann muss ich zur fortbildung
+g:ma_nachricht|tauglichkeit ist abgelaufen
+g:ma_nachricht|kann ich morgen als sipo statt sakra
+g:ma_krank|ich mach morgen nicht sakra bin nicht fit
+g:ma_anliegen|brauch neue batterien für die lampe
+g:ma_anliegen|warnweste is zerrissen
+g:ma_nachricht|messgerät vergessen
+?|wo steht der container schlüssel
+g:ma_problem|keine toilette auf der baustelle
+g:ma_nachricht|parken geht nicht alles zu
+g:ma_nachricht|treffpunkt is falsch da is keiner
+g:ma_frage|bitte ruft mich sofort an es ist dringend
+g:ma_nachricht|chef ich komm heut net mei kind is krank
+g:ma_spaeter|bus hat verspätung bin so viertel nach sieben da
+g:ma_nachricht|hab den falschen zug genommen
+ma-f1|wo muss ich morgen hin
+ma-f20|adresse nochmal schicken
+ma-f2|wann is morgen treffpunkt
+ma-f8|wer holt mich morgen ab
+g:ma_nachricht|kann mich wer mitnehmen morgen
+g:ma_nachricht|ich steh am treffpunkt keiner da
+g:ma_feierabend|bin fertig für heute
+g:ma_nachricht|pause vergessen einzutragen
+g:ma_ist|heute eine stunde länger gemacht
+g:ma_ist|gestern warens zehn stunden nicht acht
+g:ma_zeit_falsch|meine stunden vom november stimmen net
+ma-f13|wo is meine lohnabrechnung
+g:ma_anliegen|geld is noch nicht da
+g:ma_anliegen|hab neue bankverbindung
+g:ma_daten|bin umgezogen
+g:ma_daten|neue handynummer hab ich
+g:ma_urlaub|will urlaub vom 2. bis 13. februar
+ma-f6|wie viel urlaub hab ich noch
+g:ma_antrag_weg|urlaub doch nicht nehmen
+g:ma_verf_nein|kann samstag nicht
+g:ma_verf_ja|samstag kann ich arbeiten
+g:ma_tausch|will mit enno tauschen am montag
+g:ma_krank|krank bis freitag schein kommt
+g:ma_nachricht|bin wieder da ab montag
+g:ma_krank|rücken kaputt kann nicht heben
+?|hab mir in den finger geschnitten nur bisschen
+g:ma_anliegen|sicherheitsschuhe brauch ich größe 44
+g:ma_anliegen|handschuhe sind alle
+g:ma_panne|auto macht komische geräusche
+g:ma_panne|reifen platt
+g:ma_nachricht|tank leer karte geht nicht
+g:ma_tank_notfall|hab getankt 62 euro
+g:ma_beleg_verloren|quittung verloren
+ma-f7|wo ist mein hotel heut nacht
+g:ma_unterkunft|im zimmer kein warmwasser
+g:ma_nachricht|hotel sagt keine buchung
+ma-f7|zimmer schlüssel wo bekommen
+g:ma_frage|chef soll mich anrufen
+ma-f22|nummer vom teamleiter
+ma-f1|was steht heute an
+ma-f1|wie lang geht die schicht morgen
+ma-f1|nächste woche nachtschicht oder tag
+g:ma_nachricht|ich will keine nachtschicht mehr
+g:ma_nachricht|kann ich nächste woche nur früh
+g:ma_nachricht|muss dienstag zum amt
+g:ma_nachricht|hab um drei arzttermin muss früher weg
+g:ma_nachricht|frau kriegt baby bin im krankenhaus
+g:ma_anliegen|oma gestorben beerdigung donnerstag
+g:ma_anliegen|brauch bescheinigung für jobcenter
+g:ma_anliegen|mein führerschein ist weg
+g:ma_nachricht|aufenthaltstitel verlängert soll ich schicken
+g:ma_problem|werkzeug wurde geklaut
+g:ma_problem|bohrmaschine geht nicht mehr
+g:ma_nachricht|enno hat sein helm bei mir vergessen
+g:ma_anliegen|kollege redet schlecht mit mir
+g:ma_anliegen|app zeigt falsche schicht
+g:ma_selbst|passwort vergessen
+?|der bagger is an die oberleitung gekommen
+?|wir haben ein stromkabel erwischt
+g:ma_problem|zwei leute von der firma haben keinen helm
+g:ma_problem|da rennt einer ohne helm auf der baustelle
+g:ma_problem|kollege ohne weste
+g:ma_anliegen|ich steh ohne weste da
+g:ma_nachricht|ich hab meine weste vergessen
+g:ma_problem|fdl meldet sich nicht
+g:ma_problem|stellwerk geht keiner ran
+g:ma_problem|warnanlage spinnt schon wieder
+g:ma_problem|starker sturm hier
+g:ma_spaeter|wegen nebel komm ich später
+g:ma_nachricht|die ablösung ist noch nicht da
+g:ma_nachricht|wann werd ich abgelöst
+g:ma_nachricht|hat jemand die betra
+ma-f17|wer is morgen sakra
+ma-f17|wer ist der sipo heute
+g:ma_nachricht|darf ich morgen lieber später anfangen
+g:ma_nachricht|kann ich am freitag statt samstag arbeiten
+?|holt mich morgen jemand ab
+g:ma_nachricht|kann uns wer abholen
+g:ma_anliegen|lohn immer noch nicht drauf
+ma-f20|adresse bitte
+ma-f1|schick mir nochmal die adresse von morgen
+g:ma_nachricht|komme ab dienstag wieder
+g:ma_nachricht|muss um zwei zum zahnarzt geh früher
+ma-f7|wo schlaf ich heute
+ma-f7|wie heißt das hotel
+g:ma_anliegen|teamleiter schreit mich an
+g:ma_urlaub|frei vom 5. bis 9. april bitte
+g:ma_krank|krank vom 28. dezember bis 3. januar
+g:ma_nachricht|gleis drei gesperrt
+g:ma_nachricht|kann ich heute eine stunde länger arbeiten
+?|ich sehe nix mehr
+g:ma_problem|nebel

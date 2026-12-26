@@ -1,0 +1,18 @@
+/* 26.12.2026 · Büro-Runde 2 — Material und Fahrgemeinschaft am Telefon.
+   Nur Lage und Maß: kein Wort, kein Knopf, kein Block ändert sich. */
+/* Artikel-Karte: die Knöpfe beginnen an einer Kante, nicht in Treppen. */
+.mat-verf .mat-qr-karte.mat-qr-karte:not(#_):not(#_) > div:not(.qr-wrap) { width: 100%; }
+.mat-verf .mat-qr-karte.mat-qr-karte:not(#_):not(#_) > div:not(.qr-wrap) > :is(.vb-leiste, .vbe-leiste) { display: inline-flex; width: auto; justify-content: flex-start; margin: 4px 8px 0 0; vertical-align: top; }
+.mat-verf .mat-qr-karte.mat-qr-karte:not(#_):not(#_) > div:not(.qr-wrap) > .btn-ghost { margin-inline-end: 8px; }
+@media (max-width: 700px) {
+  /* Kennzahlen stehen zu zweit statt einzeln untereinander. */
+  .shell .content :is(.mat-lage, [data-anker="material-miete"]) .kf-zahlen:not(#_):not(#_):not(#_) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .shell .content :is(.mat-lage, [data-anker="material-miete"]) .kf-zahlen:not(#_):not(#_):not(#_) > .kf-zahl:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Fahrgemeinschaft: die Marke ist so breit wie ihr Wort. */
+  .fg-bereich:not(#_):not(#_) .drow > .dchip > .wchip { width: auto; flex: 0 0 auto; }
+}
+/* Material-Verlauf am Rechner: Woche und Tag brechen nicht in zwei Zeilen. */
+@media (min-width: 1200px) {
+  .shell .content .table-scroll > .tbl:not(#_):has(> thead > tr > th:nth-child(9):last-child) > tbody > tr > td.mono:first-child,
+  .shell .content .table-scroll > .tbl:not(#_):has(> thead > tr > th:nth-child(9):last-child) > tbody > tr > td.mono:first-child + td { white-space: nowrap; }
+}

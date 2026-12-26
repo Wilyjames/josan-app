@@ -1,7 +1,7 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
 import ZugVideo from "./components/ZugVideo.jsx"; import { unterwegs } from "./lib/codeUnterwegs.js";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react"; import { useTabellenKlingel } from "./lib/useTabellenKlingel1226.js";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx"; import StartBild from "./components/StartBild.jsx";
 import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Proprietaire) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
@@ -938,7 +938,7 @@ export default function AuthGate() {
     //  de connexion revient, muet, comme il sied à un départ voulu.
     // ----------------------------------------------------------
     if (abmeldeFehler) { sitzungOertlichSchliessen(); setSession(null); } if (inaktiv) setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));   // Z5 23.12 : 25 min sans geste — la porte dit pourquoi, app restée ouverte ou rechargée
-  }; useEffect(() => { startSchluss.current = signOut; });   // 15.11 : la sortie, lue par lib/sitzungStartTor.js
+  }; useEffect(() => { startSchluss.current = signOut; }); useTabellenKlingel(profile, !!session && zustand === "ok");   /* 26.12 : echtzeit:tabellen_1226 */   // 15.11 : la sortie, lue par lib/sitzungStartTor.js
   const forgot = async () => {
     // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
     // son échec parle anglais ». Le lien n'avait ni garde ni spinner : deux

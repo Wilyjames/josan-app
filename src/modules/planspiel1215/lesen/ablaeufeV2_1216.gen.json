@@ -1355,7 +1355,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAnAlleSenden",
-     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
+     "geste": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
      "schirm": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1366,13 +1366,13 @@
        "art": "nachricht",
        "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "cloche",
        "typ": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:963"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:970"
       },
       {
        "art": "cloche",
@@ -3410,7 +3410,7 @@
        "art": "nachricht",
        "typ": "Plan-Nachricht par Mitarbeiter (setMsgs)",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:907"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:914"
       },
       {
        "art": "notification",
@@ -8085,7 +8085,7 @@
      ],
      "gesteId": "befehle.kostenZuordnen",
      "geste": "src/lib/befehle.metier.js:273",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:446",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:447",
      "rechtZeile": "src/lib/befehle.metier.js:276",
      "ausloeser": {
       "art": "klick"
@@ -8166,7 +8166,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.direktnachrichtSenden",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:871",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:876",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
@@ -8560,7 +8560,7 @@
       "master"
      ],
      "gesteId": "dispoteam.aufgabeGeben",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:871",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:876",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "src/modules/dispoteam/logic.js:55",
      "ausloeser": {
@@ -8975,7 +8975,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.nachrichtBearbeiten",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:771",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:776",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261109112200_komm12_nachricht_bearbeiten.sql:61",
      "ausloeser": {
@@ -9011,7 +9011,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.gruppeNachrichtLoeschen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:907",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:912",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155",
      "ausloeser": {
@@ -9046,7 +9046,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.gruppeErinnerungErledigt",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:984",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:989",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108260970_dispo_gruppe_erledigt.sql:43",
      "ausloeser": {
@@ -9124,7 +9124,7 @@
       "master"
      ],
      "gesteId": "dispoteam.gruppeProfilSetzen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1275",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1280",
      "schirm": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
      "rechtZeile": "supabase/migrations/20261109100000_komm12_dispo_gruppe_name_bild.sql:99",
      "ausloeser": {
@@ -9147,7 +9147,7 @@
       "master"
      ],
      "gesteId": "dispoteam.alleProfilSetzen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1278",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1283",
      "schirm": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
      "rechtZeile": "src/modules/chat/alleProfil.js:3",
      "ausloeser": {
@@ -9190,7 +9190,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleGelesen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:807",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:812",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:135",
      "ausloeser": {
@@ -9225,7 +9225,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleSenden",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:853",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:858",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108260600_team_alle_typisiert.sql:75",
      "ausloeser": {
@@ -9269,7 +9269,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleGratulieren",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:825",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:830",
      "schirm": "src/modules/chat/components/GeburtstagKarte.jsx:11",
      "rechtZeile": "supabase/migrations/20261108260600_team_alle_typisiert.sql:75",
      "ausloeser": {
@@ -9304,7 +9304,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleReagieren",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:898",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:903",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108203100_team_reaktionen.sql:82",
      "ausloeser": {
@@ -9347,7 +9347,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleErledigt",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:983",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:988",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108260600_team_alle_typisiert.sql:117",
      "ausloeser": {
@@ -9382,7 +9382,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.alleNachrichtLoeschen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:908",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:913",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:154",
      "ausloeser": {
@@ -9415,7 +9415,7 @@
       "master"
      ],
      "gesteId": "dispoteam.alleNachrichtEntfernen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:922",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:927",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "src/modules/chat/alleEntfernen.js:57",
      "ausloeser": {
@@ -9460,7 +9460,7 @@
       "master"
      ],
      "gesteId": "dispoteam.teamGruppeAnlegen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:903",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:908",
      "schirm": "src/modules/dispoteam/komm/NeueGruppe.jsx:14",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
@@ -9503,7 +9503,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.teamGruppeSenden",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:868",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:873",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:190",
      "ausloeser": {
@@ -9581,7 +9581,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.teamGruppeBestaetigen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:986",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:991",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:190",
      "ausloeser": {
@@ -9616,7 +9616,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.teamGruppeNachrichtLoeschen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:909",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:914",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:190",
      "ausloeser": {
@@ -9651,7 +9651,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.teamGruppeVerlassen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:975",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:980",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:190",
      "ausloeser": {
@@ -9682,9 +9682,9 @@
       "master"
      ],
      "gesteId": "dispoteam.nachrichtAnheften",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:977",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:982",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
-     "rechtZeile": "src/modules/dispoteam/komm/KommTeam.jsx:977",
+     "rechtZeile": "src/modules/dispoteam/komm/KommTeam.jsx:982",
      "ausloeser": {
       "art": "klick"
      },
@@ -9725,7 +9725,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.umfrageAnlegen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:980",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:985",
      "schirm": "src/modules/dispoteam/komm/KommMenue.jsx:43",
      "rechtZeile": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:119",
      "ausloeser": {
@@ -9768,7 +9768,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.umfrageAbstimmen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:978",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:983",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:171",
      "ausloeser": {
@@ -9803,7 +9803,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.umfrageBeenden",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:979",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:984",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:203",
      "ausloeser": {
@@ -9838,7 +9838,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.terminZusagen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:981",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:986",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:309",
      "ausloeser": {
@@ -9881,8 +9881,8 @@
       "qm"
      ],
      "gesteId": "dispoteam.chatArchivieren",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1044",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1078",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1049",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1083",
      "rechtZeile": "supabase/migrations/20261109112000_komm12_chat_archiv.sql:52",
      "ausloeser": {
       "art": "klick"
@@ -9916,8 +9916,8 @@
       "qm"
      ],
      "gesteId": "dispoteam.chatMerken",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1049",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1078",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1054",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1083",
      "rechtZeile": "supabase/migrations/20261109112300_komm12_chat_merker.sql:40",
      "ausloeser": {
       "art": "klick"
@@ -9951,7 +9951,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.dmStummSchalten",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:974",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:979",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:74",
      "rechtZeile": "supabase/migrations/20261108240100_team_dispo_dm_stumm.sql:73",
      "ausloeser": {
@@ -10021,8 +10021,8 @@
       "qm"
      ],
      "gesteId": "dispoteam.baustellenChatGelesen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1020",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1078",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1025",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1083",
      "rechtZeile": "src/lib/roles.js:198",
      "ausloeser": {
       "art": "klick"
@@ -10056,7 +10056,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.mitteilungGelesen",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:810",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:815",
      "schirm": "src/modules/dispoteam/komm/KommRubriken.jsx:49",
      "rechtZeile": "src/lib/roles.js:198",
      "ausloeser": {
@@ -10091,7 +10091,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.weiterleiten",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:949",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:954",
      "schirm": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
@@ -10431,7 +10431,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.postfachArchivieren",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1141",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1146",
      "schirm": "src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
@@ -10466,7 +10466,7 @@
       "qm"
      ],
      "gesteId": "dispoteam.anforderungenErinnern",
-     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1166",
+     "geste": "src/modules/dispoteam/komm/KommTeam.jsx:1171",
      "schirm": "src/modules/dispoteam/komm/KommRubriken.jsx:321",
      "rechtZeile": "supabase/migrations/20261108203000_team_anforderungen.sql:456",
      "ausloeser": {
@@ -16647,7 +16647,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.unterweisungBestaetigen",
      "geste": "src/modules/maTeamB2/useMaGruppe.js:25",
-     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:56",
+     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:58",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:479",
      "ausloeser": {
       "art": "klick"
@@ -16666,7 +16666,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.gruppeNachrichtSenden",
      "geste": "src/modules/maTeamB2/useMaGruppe.js:60",
-     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:84",
+     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:87",
      "rechtZeile": "supabase/migrations/20261108260300_team_gruppe_unterweisung_glocke.sql:23",
      "ausloeser": {
       "art": "klick"
@@ -16693,7 +16693,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.gruppeVerlassen",
      "geste": "src/modules/maTeamB2/useMaGruppe.js:40",
-     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:111",
+     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:114",
      "rechtZeile": "supabase/migrations/20261108260200_team_gruppe_verlassen.sql:200",
      "ausloeser": {
       "art": "klick"
@@ -16728,7 +16728,7 @@
       "lnb"
      ],
      "gesteId": "maTeamB2.sakraKanalSenden",
-     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122",
+     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123",
      "schirm": "src/modules/maTeamB2/TeamSakra.jsx:21",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -16739,7 +16739,7 @@
        "art": "nachricht",
        "typ": "message au canal Sakra / LN-Management",
        "an": [],
-       "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:122"
+       "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123"
       }
      ],
      "quelle": "D1"
@@ -16766,7 +16766,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.aushangBestaetigen",
-     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:148",
+     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149",
      "schirm": "src/modules/maTeamB2/TeamBrett.jsx:38",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -16785,7 +16785,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.aushangBestaetigungZuruecknehmen",
-     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155",
+     "geste": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:156",
      "schirm": "src/modules/maTeamB2/TeamBrett.jsx:43",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -28545,7 +28545,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeAbgleichen",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:548",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:550",
      "schirm": "src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
      "rechtZeile": "supabase/migrations/20261208032000_kraftstoff_lexoffice_schon_da.sql:279",
      "ausloeser": {
@@ -28568,7 +28568,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeFreigeben",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:193",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:194",
      "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
@@ -28614,7 +28614,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeDochSenden",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:522",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:524",
      "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
@@ -28637,7 +28637,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeErledigt",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:535",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:537",
      "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:225",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
@@ -28691,7 +28691,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeErneutFreigeben",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:209",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:210",
      "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
@@ -28714,7 +28714,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeBearbeiten",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:241",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:242",
      "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
@@ -38071,8 +38071,8 @@
       "master"
      ],
      "gesteId": "statistik.kostenZuordnen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:446",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:653",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:447",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:654",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38102,8 +38102,8 @@
       "master"
      ],
      "gesteId": "statistik.alleVorschlaegeAnnehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:460",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:601",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:461",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:602",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38134,8 +38134,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenEntscheiden",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:570",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:596",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:571",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:597",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38177,8 +38177,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:534",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:635",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:535",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:636",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38246,8 +38246,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenSpeichern",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1531",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1490",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1532",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1491",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38277,8 +38277,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenLoeschen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1567",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1784",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1568",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1785",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38308,8 +38308,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenWiederherstellen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1580",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1799",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1581",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1800",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38372,8 +38372,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumUebernehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:791",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:742",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38403,8 +38403,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:834",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:898",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:835",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:899",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38446,8 +38446,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumSetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:791",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:742",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38505,7 +38505,7 @@
      ],
      "gesteId": "statistik.datevEinstellungenSetzen",
      "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:40",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1265",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1266",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -40691,7 +40691,7 @@
       "master"
      ],
      "gesteId": "chat.alleSenden",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105",
      "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:42",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -40724,7 +40724,7 @@
       "master"
      ],
      "gesteId": "chat.alleGratulieren",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:128",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
      "schirm": "src/modules/chat/components/GeburtstagKarte.jsx:11",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -40743,8 +40743,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.alleZurueckziehen",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141",
-     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:159",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145",
+     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:163",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
       "art": "klick"
@@ -40784,7 +40784,7 @@
      ],
      "gesteId": "chat.alleEntfernen",
      "geste": "src/modules/chat/teamRechte.js:80",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:922",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:927",
      "rechtZeile": "src/modules/chat/alleEntfernen.js:61",
      "ausloeser": {
       "art": "klick"
@@ -40830,7 +40830,7 @@
      ],
      "gesteId": "chat.alleProfilSetzen",
      "geste": "src/modules/chat/alleProfil.js:27",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1278",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1283",
      "rechtZeile": "src/lib/roles.js:1754",
      "ausloeser": {
       "art": "klick"
@@ -43843,7 +43843,7 @@
      ],
      "gesteId": "anforderungen.anforderungStellen",
      "geste": "src/modules/anforderungen/components/DispoAnforderungen.jsx:58",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1168",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:1173",
      "rechtZeile": "supabase/migrations/20261108203000_team_anforderungen.sql:277",
      "ausloeser": {
       "art": "klick"
@@ -44611,7 +44611,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.unfallMelden",
-     "geste": "src/modules/arbeitsunfall/repository.js:49",
+     "geste": "src/modules/arbeitsunfall/repository.js:65",
      "schirm": "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:129",
      "ausloeser": {
@@ -44622,13 +44622,13 @@
        "art": "glocke",
        "typ": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:54"
+       "beleg": "src/modules/arbeitsunfall/repository.js:70"
       },
       {
        "art": "verlauf",
        "typ": "arbeitsunfall_gemeldet",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:56"
+       "beleg": "src/modules/arbeitsunfall/repository.js:72"
       }
      ],
      "quelle": "D4"
@@ -44644,7 +44644,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.unfallNachholen",
-     "geste": "src/modules/arbeitsunfall/repository.js:71",
+     "geste": "src/modules/arbeitsunfall/repository.js:108",
      "schirm": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:162",
      "ausloeser": {
@@ -44655,7 +44655,7 @@
        "art": "glocke",
        "typ": "dieselben Glocken wie bei der Meldung",
        "an": [],
-       "beleg": "src/modules/arbeitsunfall/repository.js:54"
+       "beleg": "src/modules/arbeitsunfall/repository.js:70"
       }
      ],
      "quelle": "D4"
@@ -44671,7 +44671,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "arbeitsunfall.krankVerknuepfen",
-     "geste": "src/modules/arbeitsunfall/repository.js:77",
+     "geste": "src/modules/arbeitsunfall/repository.js:98",
      "schirm": "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:18",
      "rechtZeile": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:198",
      "ausloeser": {
@@ -44716,7 +44716,7 @@
       "master"
      ],
      "gesteId": "arbeitsunfall.verbandbuchBearbeiten",
-     "geste": "src/modules/arbeitsunfall/repository.js:81",
+     "geste": "src/modules/arbeitsunfall/repository.js:102",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104",
      "rechtZeile": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93",
      "ausloeser": {
@@ -51851,7 +51851,7 @@
      "gesteId": "q3.vorschlaegeNachziehen",
      "geste": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schirm": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
-     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51886,6 +51886,35 @@
       "art": "klick"
      },
      "quelle": "D6"
+    }
+   ]
+  },
+  {
+   "id": "bestaetigung_roh",
+   "name": "Roh",
+   "profil": "einsatzleiter",
+   "ausloeser": "Ein Geste im Schirm ZusagenNachziehen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Roh: Zusagen Folgen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Roh: Zusagen Folgen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "gesteId": "scan.src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "geste": "src/modules/bestaetigung/zusagenUmzug1226.js:40",
+     "schirm": "src/modules/einsatzsteuerung/components/ZusagenNachziehen.jsx:38",
+     "bereich": "bestaetigung",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1101",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
     }
    ]
   },

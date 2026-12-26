@@ -862,7 +862,9 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   kopieSchreiben = kopieInWocheSchreiben,
   //  24.12.2026 (ZWILLING-SMART-4, T4) — les lits réservés en silence par un plan pris (unterkunft/stilleBetten.js).
   //  Clé zwilling:ziel_drei_plaene_1224 éteinte : rien n'est lu. Injectable pour le banc.
-  bett = undefined }) {
+  bett = undefined,
+  //  26.12. (JUMEAU-2) : `false` = cet envoi ne vise qu'une partie (Wily, noms de la carte) — les Zusagen de la semaine attendent l'écran.
+  zusagenMit = true }) {
   //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
   //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
   const sperre = String((week && week.tag) || "");
@@ -875,6 +877,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
+  const zusagen = !zusagenMit ? null : await zusagenLesen({ week, mitarbeiter: (stammdaten && stammdaten.mitarbeiter) || [] }), zusagenText = zusagenSaetze(zusagen).filter((s) => s.wer.length).map((s) => `${s.text}\n${s.wer.join(", ")}`).join("\n");   // JUMEAU-2 26.12. (planung:zusage_folgt_1226, AUS : null) : le oui suit la personne, qui est sorti du plan l'apprend avec cet envoi
   //  A1 23.12.2026 — LA QUESTION NE PORTE QUE SUR CE QUI PART. Elle jugeait toute la semaine : pour envoyer à deux
   //  personnes, la GF devait justifier neuf Schichten d'autres personnes, déjà envoyées. Les destinataires se
   //  calculent donc d'abord, par la même Lage que l'envoi ; les jours passés tombent dans nachweisSperre (`abTag`).
@@ -890,10 +893,14 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt, zurueck }).zuSenden
     : planEmpfaenger(einsaetze);
+  if (!names.length && zusagenText) {   // personne ne reçoit de plan, mais quelqu'un en est sorti : l'avis part seul
+    if (!await bestaetigen({ titel: tt("Zusagen im Plan nachziehen?"), gefahr: false, text: zusagen.weg.length ? tt("Wer nicht mehr im Plan steht, bekommt Bescheid.") : "", details: zusagenText, okLabel: tt(zusagen.weg.length ? "Bescheid geben" : "Übernehmen") })) return false;
+    const e = await zusagenErledigen({ week, wi, l: zusagen }); toast(zusagenDanach(e) || tt("Es war nichts mehr zu tun"), e.nicht.length ? "err" : undefined); return e.gesagt || e.gefolgt ? "zusagen" : false;
+  }
   if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${ohnePlanGrund(stumm, nachweis)}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
   const zahl = names.reduce((z, n) => z + jePerson(n, null, einsaetze, stammdaten).length, 0); if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${zahl} ${zahl === 1 ? tt("eingeplante Person erhält eine App-Mitteilung.") : tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
-    details: [names.join(", "), zurueckText(nachweis)].filter(Boolean).join("\n"), okLabel: tt("Senden") })) return false;   // 23.12 : qui est retenu se lit avant le clic, pas seulement dans un avis de quelques secondes
+    details: [names.join(", "), zurueckText(nachweis), zusagenText].filter(Boolean).join("\n"), okLabel: tt("Senden") })) return false;   // 23.12 : qui est retenu se lit avant le clic, pas seulement dans un avis de quelques secondes
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
   const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
   names.forEach((n) => { const m = maeAn ? ficheFuer(stammdaten, n, einsaetze) : maByName(stammdaten, n); if (!m) { ohneStamm.push(n); return; }
@@ -905,7 +912,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       ts: now, rd: true, rm: false, ...planMarke(week) }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   const r = await rueckmeldung(setMsgs((p) => planErsetzen(msgsOhneGleicheWiederholung(p, add), add)), "state:msgs"); if (!r.ok) return false;   // HYGIÈNE A-a (06.11) : pas deux fois de suite la même Mitteilung au même homme (fin de fichier) ;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
-  let waOk = true;
+  const zusagenFertig = await zusagenErledigen({ week, wi, l: zusagen }), nachgezogen = zusagenDanach(zusagenFertig); let waOk = true;
   if (!maeAn) setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); Object.assign(ws, waMaIdEintraege(week, einsaetze, add, add.map((a) => wKey(week.tag, a.name)), now)); return ws; });   //  D5 : AUS → l'écriture du 38   // M9 B6bis (29.11) : + la clé par maId des cases parties (hier : les clés par nom seules)
   else {
     //  LAUF 4 · ma-erreichbarkeit · D2 (06.11.2026) — LE VERDICT DE state:wa SE LIT.
@@ -940,7 +947,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
   if (!waOk) toast(`${tt("Versand unvollständig")}: ${add.length} ${r.wartet ? tt("Mitteilungen warten, und die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.") : tt("Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.")}`, "err");
   else toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
-    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : "") + (zurueckText(nachweis) ? ` · ${zurueckText(nachweis)}` : ""));
+    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : "") + (zurueckText(nachweis) ? ` · ${zurueckText(nachweis)}` : "") + (nachgezogen ? ` · ${nachgezogen}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
   //  ne defait pas l'envoi — la Mitteilung, elle, est deja posee.
@@ -948,7 +955,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  la Mitteilung (`add`). Avant, en « nurNeue », elle sonnait chez chaque
   //  homme planifié — celui qui avait déjà son plan était redérangé.
   const empfangen = new Set(add.map((a) => a.maId)); const idNachName = new Map(add.map((a) => [namensSchluessel(a.name), a.maId]));   //  11.11 (audit F1) : la case SANS identifiant (import Excel, semaine ancienne) retombe sur le nom, comme la Mitteilung — sa cloche se taisait
-  const nochZuBestaetigen = await aviseNurOffenLeser({ week, statusMap }); const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name))) && nochZuBestaetigen(e)).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });   //  audit BEST 28.11 (einsatzsteuerung:avis_nur_offen_1128, AUS : toujours vrai, rien lu) : une Schicht déjà « bestätigt » ne repart pas dans la cloche « bitte bestätigen » (aviseNurOffen.js)
+  const nochZuBestaetigen = await aviseNurOffenLeser({ week, statusMap: zusagenFertig.gefolgt ? undefined : statusMap }); const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name))) && nochZuBestaetigen(e)).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });   //  audit BEST 28.11 (einsatzsteuerung:avis_nur_offen_1128, AUS : toujours vrai, rien lu) : une Schicht déjà « bestätigt » ne repart pas dans la cloche « bitte bestätigen » (aviseNurOffen.js)
   //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
   //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
   //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
@@ -1162,3 +1169,4 @@ function jePerson(name, m, eins, stammdaten) {
   return [...akten.filter((f) => f !== erste), erste].map((f) => ({ fiche: f, eins: eins.filter((e) => !(e && gleicherName(e.name, name) && fremd(e, f))) }));
 }
 import { homonymKeinNamensrueckfallAn } from "../bestaetigung/homonymSchluessel.js";   // import am Ende : keine Zeile verschoben
+import { zusagenDanach, zusagenErledigen, zusagenLesen, zusagenSaetze } from "../bestaetigung/zusageFolgt1226.js";   // JUMEAU-2 26.12. : import en bas (aucune ligne déplacée)

@@ -35,7 +35,7 @@ la clé existante `zwilling:freigabe_vorab_1216` (`src/lib/vernetzung/leserRpc.j
 
 | Lecture (RPC) | Garde serveur | Règle côté client | Refus en 24 h (22.–23.12.) |
 |---|---|---|---|
-| `arbeitsunfaelle_eigene` | `arbeitsunfall_an` ET `team_ma_konto` | module allumé ET session Mitarbeiter ET (26.12.2026) le compte lui-même est « mitarbeiter », avec sa fiche : un compte du bureau dans l'app du Mitarbeiter ne demande plus (`kontoRolle`, `kontoOhneAkte`, App.jsx) | 64 (passage des Abläufe, `verwUnfall.js`, dans chaque session de bureau) |
+| `arbeitsunfaelle_eigene` | `arbeitsunfall_an` ET `team_ma_konto` | module allumé ET session Mitarbeiter ET (26.12.2026) le compte lui-même est « mitarbeiter », avec sa fiche : un compte du bureau dans l'app du Mitarbeiter (`kontoRolle`, App.jsx) demande d'abord `arbeitsunfall_darf` (20261226010000) : oui → sa propre liste ; non, ou porte pas encore posée → rien | 64 (passage des Abläufe, `verwUnfall.js`, dans chaque session de bureau) |
 | `verbandbuch_lesen` | `arbeitsunfall_an` ET `lesen.verbandbuch` | module allumé ET un profil du compte porte le droit | 41 (même cause) |
 | `tagesbericht_vertretungsplan` | leitung (`sonder.vollzugriff`) | règle LEITUNG | 7 |
 | `vernetzung_ereignis_melden`, `zwilling_fristen_wirksam` | compte du bureau | `bueroKonto` (leserRpc.js) | avec les `ma_chat_*` : 6 |

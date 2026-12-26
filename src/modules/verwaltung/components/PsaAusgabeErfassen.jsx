@@ -6,7 +6,7 @@
 //  Sous read_from["psa:ausgabe_signatur_1130"] = "an" ; AUS : rien rendu,
 //  rien lu. Le stock ne bouge pas (la remise n'est pas une sortie de stock).   // M9 (30.11) : sous psa:ausgabe_storno_bestand_1201 = an, elle l'est, une fois par remise, et le bureau peut stornieren une remise non signée (hier : ni l'un ni l'autre) — psaAusgabeBestand.js
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -27,13 +27,13 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   const rufRef = useRef(null);
   const erfasstRef = useRef(null);   // M3 relecture (30.11) : la saisie d'une remise DÉJÀ enregistrée dont la sortie de stock a échoué — le nouvel essai la rejoue telle quelle (même article, même Menge), jamais le formulaire modifié entre-temps (hier : le formulaire courant)
   const stornoAktiv = storno === null ? psaStornoAn() : storno === true; const bestandWacheAuto = useSchreibWache("verwaltung", "psaArtikelSpeichern"); const bestandWacheFehler = bestandWache === undefined ? bestandWacheAuto : bestandWache;   // M9 (30.11) : la MÊME garde que l'édition du Bestand (PsaKleidungTab)
-  const [takt, setTakt] = useState(0), [leseWeg, setLeseWeg] = useState(""); const [laeuft, setLaeuft] = useState(null); const [hinweis, setHinweis] = useState(""); const buchenRuf = buchen || ((a) => verwaltungRepository.psaArtikelAusgabeBuchen(a));   // M9 (30.11) : la remise en cours de storno ; l'avertissement de stock
+  const [takt, setTakt] = useState(0), [leseWeg, setLeseWeg] = useState(""); const [laeuft, setLaeuft] = useState(null); const [hinweis, setHinweis] = useState(""); const tabRunde = useTabellenRunde(/^psa_ausgaben$/); const buchenRuf = buchen || ((a) => verwaltungRepository.psaArtikelAusgabeBuchen(a));   // M9 (30.11) : la remise en cours de storno ; l'avertissement de stock
   useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
     lesen().then((z) => { if (!weg) { setZeilen(z); setLeseWeg(""); } }, (e) => { if (!weg) setLeseWeg(ausgabeLeseText(e)); });   // MA-1 24.12 : der Lesefehler für sich, mit « Erneut laden »
     return () => { weg = true; };
-  }, [offen, start, lesen, takt]);
+  }, [offen, start, lesen, takt, tabRunde]);
   const namen = useMemo(() => new Map((mitarbeiter || []).filter((m) => m && m.id).map((m) => [maKennung(m.id), clean(m.name) || m.id])), [mitarbeiter]);
   if (!offen) return null;
   const artikelListe = (artikel || []).filter((a) => a && a.id && !a.deletedAt);

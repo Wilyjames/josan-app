@@ -3161,9 +3161,9 @@
    "id": "statistik.kostenZuordnen",
    "titre_de": "Kostenvorschlag annehmen, manuell zuordnen, ablehnen oder zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:446",
-    "src/modules/statistik/components/StatistikBereich.jsx:701",
-    "src/modules/statistik/components/StatistikBereich.jsx:720",
+    "src/modules/statistik/components/StatistikBereich.jsx:447",
+    "src/modules/statistik/components/StatistikBereich.jsx:702",
+    "src/modules/statistik/components/StatistikBereich.jsx:721",
     "src/lib/befehle.metier.js:273",
     "src/modules/statistik/repository.js:264",
     "src/modules/statistik/repository.js:871",
@@ -3209,7 +3209,7 @@
      "cible": "kosten_zuordnung_bestaetigen / _manuell / _ablehnen / _zuruecksetzen (seulement sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:653)",
+   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:654)",
    "bouton": "Vorschlag annehmen / Zuordnen / Ablehnen → pauschal / Zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -3217,7 +3217,7 @@
     "statistik.zuordnungenZuruecksetzen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten : master, chefin, statistiker) ; src/lib/befehle.metier.js:276 rechte.fehler('kosten') ; garde d'écran darfSchreiben src/modules/statistik/components/StatistikBereich.jsx:408",
+   "droit": "src/lib/roles.js:1374 (kosten : master, chefin, statistiker) ; src/lib/befehle.metier.js:276 rechte.fehler('kosten') ; garde d'écran darfSchreiben src/modules/statistik/components/StatistikBereich.jsx:409",
    "peutAussi": [
     "chefin",
     "master"
@@ -3237,9 +3237,9 @@
    "id": "statistik.alleVorschlaegeAnnehmen",
    "titre_de": "Alle offenen Kostenvorschläge übernehmen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:460",
-    "src/modules/statistik/components/StatistikBereich.jsx:490",
-    "src/modules/statistik/components/StatistikBereich.jsx:593"
+    "src/modules/statistik/components/StatistikBereich.jsx:461",
+    "src/modules/statistik/components/StatistikBereich.jsx:491",
+    "src/modules/statistik/components/StatistikBereich.jsx:594"
    ],
    "ecrit": [
     {
@@ -3259,14 +3259,14 @@
      "cible": "logEreignis statistik/kosten_zuordnung par position"
     }
    ],
-   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:601)",
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:602)",
    "bouton": "⚡ Alle Vorschläge annehmen",
    "declencheur": "clic",
    "suivants": [
     "statistik.zuordnungenZuruecksetzen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darfKosten src/modules/statistik/components/StatistikBereich.jsx:601",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darfKosten src/modules/statistik/components/StatistikBereich.jsx:602",
    "peutAussi": [
     "chefin",
     "master"
@@ -3286,11 +3286,11 @@
    "id": "statistik.zuordnungenEntscheiden",
    "titre_de": "Ausgewählte Kosten übernehmen oder ablehnen (Masse)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:570",
-    "src/modules/statistik/components/StatistikBereich.jsx:596",
-    "src/modules/statistik/components/StatistikBereich.jsx:600",
+    "src/modules/statistik/components/StatistikBereich.jsx:571",
+    "src/modules/statistik/components/StatistikBereich.jsx:597",
+    "src/modules/statistik/components/StatistikBereich.jsx:601",
     "src/modules/statistik/repository.js:397",
-    "src/modules/statistik/components/StatistikBereich.jsx:603",
+    "src/modules/statistik/components/StatistikBereich.jsx:604",
     "src/modules/statistik/repository.js:419",
     "src/modules/statistik/repository.js:421",
     "src/modules/statistik/repository.js:425",
@@ -3321,7 +3321,7 @@
      "cible": "kosten_zuordnung_bestaetigen / kosten_zuordnung_ablehnen par position (dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:596)",
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:597)",
    "bouton": "Alle ablehnen → pauschal / Auswahl übernehmen / Auswahl ablehnen → pauschal",
    "declencheur": "clic",
    "suivants": [
@@ -3360,8 +3360,8 @@
    "id": "statistik.zuordnungenZuruecksetzen",
    "titre_de": "Alle Zuordnungen zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:534",
-    "src/modules/statistik/components/StatistikBereich.jsx:636",
+    "src/modules/statistik/components/StatistikBereich.jsx:535",
+    "src/modules/statistik/components/StatistikBereich.jsx:637",
     "src/modules/statistik/repository.js:314",
     "src/modules/statistik/repository.js:339",
     "src/modules/statistik/repository.js:341",
@@ -3392,14 +3392,14 @@
      "cible": "kosten_zuordnung_zuruecksetzen par position (dualSchreiben, échec → serverOffen)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:635)",
+   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:636)",
    "bouton": "↩ Alle Zuordnungen zurücksetzen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:635",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:636",
    "peutAussi": [
     "chefin",
     "master"
@@ -3431,10 +3431,10 @@
    "id": "statistik.rechnungZeitraumUebernehmen",
    "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:790",
-    "src/modules/statistik/components/StatistikBereich.jsx:812",
-    "src/modules/statistik/components/StatistikBereich.jsx:773",
-    "src/modules/statistik/components/StatistikBereich.jsx:196",
+    "src/modules/statistik/components/StatistikBereich.jsx:791",
+    "src/modules/statistik/components/StatistikBereich.jsx:813",
+    "src/modules/statistik/components/StatistikBereich.jsx:774",
+    "src/modules/statistik/components/StatistikBereich.jsx:197",
     "src/modules/statistik/repository.js:461",
     "src/legacy/App.jsx:1970"
    ],
@@ -3448,12 +3448,12 @@
      "cible": "statistikRepository.rechnungZeitraumSetzen (garde + Verlauf rechnung_zeitraum_gesetzt)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:741)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:742)",
    "bouton": "✓ Übernehmen / ✓ Änderung übernehmen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:770 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:771 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
    "peutAussi": [
     "chefin",
     "master"
@@ -3473,9 +3473,9 @@
    "id": "statistik.rechnungZeitraumZuruecksetzen",
    "titre_de": "Leistungszeitraum zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:834",
-    "src/modules/statistik/components/StatistikBereich.jsx:836",
-    "src/modules/statistik/components/StatistikBereich.jsx:898",
+    "src/modules/statistik/components/StatistikBereich.jsx:835",
+    "src/modules/statistik/components/StatistikBereich.jsx:837",
+    "src/modules/statistik/components/StatistikBereich.jsx:899",
     "src/modules/statistik/repository.js:518",
     "src/modules/statistik/repository.js:561",
     "src/modules/statistik/repository.js:972"
@@ -3498,7 +3498,7 @@
      "cible": "state:finanzen.regZeit[nr] supprimé par l'écran (regZeitSchreiben patch null)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:898)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:899)",
    "bouton": "↩ zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -3538,8 +3538,8 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1531",
-    "src/modules/statistik/components/StatistikBereich.jsx:1723",
+    "src/modules/statistik/components/StatistikBereich.jsx:1532",
+    "src/modules/statistik/components/StatistikBereich.jsx:1724",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926",
     "src/modules/statistik/hooks.js:266",
@@ -3568,7 +3568,7 @@
      "cible": "kosten_positionen upsert (source_key, dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1490)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1491)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -3576,7 +3576,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1498",
    "peutAussi": [
     "chefin",
     "master"
@@ -3596,8 +3596,8 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1567",
-    "src/modules/statistik/components/StatistikBereich.jsx:1784",
+    "src/modules/statistik/components/StatistikBereich.jsx:1568",
+    "src/modules/statistik/components/StatistikBereich.jsx:1785",
     "src/modules/statistik/repository.js:683",
     "src/modules/statistik/hooks.js:272",
     "src/modules/statistik/hooks.js:273",
@@ -3619,14 +3619,14 @@
      "cible": "logEreignis statistik/eigene_kosten_geloescht"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1784)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1785)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1498",
    "peutAussi": [
     "chefin",
     "master"
@@ -3646,8 +3646,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1580",
-    "src/modules/statistik/components/StatistikBereich.jsx:1821",
+    "src/modules/statistik/components/StatistikBereich.jsx:1581",
+    "src/modules/statistik/components/StatistikBereich.jsx:1822",
     "src/modules/statistik/repository.js:738",
     "src/modules/statistik/hooks.js:274",
     "src/modules/statistik/repository.js:754",
@@ -3668,14 +3668,14 @@
      "cible": "logEreignis statistik/eigene_kosten_wiederhergestellt"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1799)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1800)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1820",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1821",
    "peutAussi": [
     "chefin",
     "master"
@@ -3819,7 +3819,7 @@
     "src/modules/statistik/components/DatevEinstellungen.jsx:40",
     "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996",
-    "src/modules/statistik/components/StatistikBereich.jsx:1265",
+    "src/modules/statistik/components/StatistikBereich.jsx:1266",
     "src/modules/statistik/repository.js:978",
     "src/modules/statistik/repository.js:1008",
     "src/modules/statistik/repository.js:1009"
@@ -3834,12 +3834,12 @@
      "cible": "logEreignis statistik/datev_einstellungen_gesetzt"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1265)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1266)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1265 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1266 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -4436,9 +4436,9 @@
    "id": "statistik.rechnungZeitraumSetzen",
    "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:790",
-    "src/modules/statistik/components/StatistikBereich.jsx:812",
-    "src/modules/statistik/components/StatistikBereich.jsx:794",
+    "src/modules/statistik/components/StatistikBereich.jsx:791",
+    "src/modules/statistik/components/StatistikBereich.jsx:813",
+    "src/modules/statistik/components/StatistikBereich.jsx:795",
     "src/modules/statistik/repository.js:461",
     "src/modules/statistik/repository.js:489",
     "src/modules/statistik/repository.js:971"
@@ -4453,9 +4453,9 @@
      "cible": "state:finanzen.regZeit[nr] (écrit par l'écran via regZeitSchreiben/setFin, StatistikBereich.jsx:196)"
     }
    ],
-   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741)",
+   "ecran": "StatistikBereich › Rentabilität › Rechnungen — Leistungszeitraum (RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:742)",
    "bouton": "Übernehmen",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:770",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:771",
    "doutes": "La donnée (state:finanzen, magasin de la coquille) est écrite par l'écran APRÈS le oui de la porte : le Verlauf peut dire « übernommen » alors que setFin n'a pas encore persisté (persistance de finanzen hors de ce lot).",
    "lot": "statistikB"
   },
@@ -5464,7 +5464,7 @@
     "src/modules/chat/components/MaChatSchichten.jsx:585",
     "src/modules/chat/components/MaChatSchichten.jsx:591",
     "src/modules/chat/sprache/repository.js:11",
-    "src/modules/chat/sprache/repository.js:33",
+    "src/modules/chat/sprache/repository.js:40",
     "src/modules/chat/components/ChatSprache.jsx:100"
    ],
    "ecrit": [
@@ -5785,7 +5785,7 @@
     "src/modules/chat/components/MaChatSchichten.jsx:472",
     "src/modules/chat/components/MaChatSchichten.jsx:485",
     "src/modules/chat/components/MaChatSchichten.jsx:489",
-    "src/modules/chat/sprache/repository.js:45",
+    "src/modules/chat/sprache/repository.js:50",
     "src/modules/chat/hooks.js:62",
     "src/modules/chat/repository.js:547",
     "src/modules/chat/repository.js:837",
@@ -6071,8 +6071,8 @@
    "id": "chat.alleSenden",
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:207",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:211",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:65",
@@ -6106,9 +6106,9 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:128",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
     "src/modules/chat/teamRechte.js:65"
    ],
@@ -6157,8 +6157,8 @@
    "id": "chat.alleZurueckziehen",
    "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:160",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:164",
     "src/modules/chat/teamRechte.js:71"
    ],
    "ecrit": [
@@ -6167,7 +6167,7 @@
      "cible": "team_alle_zurueckziehen"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:159)",
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:163)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)",
@@ -6198,7 +6198,7 @@
    "titre_de": "Missbräuchliche „Alle“-Nachricht durch die Leitung entfernen",
    "appels": [
     "src/modules/chat/teamRechte.js:80",
-    "src/modules/dispoteam/komm/KommTeam.jsx:922"
+    "src/modules/dispoteam/komm/KommTeam.jsx:927"
    ],
    "ecrit": [
     {
@@ -6206,7 +6206,7 @@
      "cible": "team_alle_entfernen (masquage marqué, jamais DELETE)"
     }
    ],
-   "ecran": "KommTeam › Alle (src/modules/dispoteam/komm/KommTeam.jsx:922)",
+   "ecran": "KommTeam › Alle (src/modules/dispoteam/komm/KommTeam.jsx:927)",
    "declencheur": "clic",
    "profil": "chefin",
    "droit": "src/modules/chat/alleEntfernen.js:61 (sonder.vollzugriff, standard master/chefin src/lib/rechteKatalog.js:85) et clé chat:alle_entfernen_leitung AUS src/modules/chat/alleEntfernen.js:53",
@@ -6227,7 +6227,7 @@
     "src/modules/chat/alleProfil.js:27",
     "src/modules/chat/alleProfil.js:48",
     "src/modules/chat/alleProfil.js:51",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1278"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1283"
    ],
    "ecrit": [
     {
@@ -6239,7 +6239,7 @@
      "cible": "demo:alleprofil (démo seulement)"
     }
    ],
-   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1278)",
+   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1283)",
    "declencheur": "clic",
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1754 (sonder.betriebsregeln, BETRIEBSREGELN_ROLLEN master/chefin/teamleiter) ; serveur alle_kanal_profil_setzen (src/modules/chat/alleProfil.js:3-4) ; garde nurLesen alleProfil.js:42",
@@ -9727,7 +9727,7 @@
      "cible": "team_anforderung_stellen (tables team_anforderung, team_anforderung_empfaenger, team_anforderung_verlauf)"
     }
    ],
-   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1168)",
+   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1173)",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -9736,7 +9736,7 @@
     "anforderungen.anforderungZurueckziehen"
    ],
    "profil": "einsatzleiter",
-   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1168 (nurLesen passé, aucune garde darfSchreiben)",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1173 (nurLesen passé, aucune garde darfSchreiben)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10616,9 +10616,9 @@
    "id": "arbeitsunfall.unfallMelden",
    "titre_de": "Arbeitsunfall melden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:49",
+    "src/modules/arbeitsunfall/repository.js:65",
     "src/modules/arbeitsunfall/repository.js:23",
-    "src/modules/arbeitsunfall/repository.js:62",
+    "src/modules/arbeitsunfall/repository.js:78",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
     "src/modules/arbeitsunfall/foto.js:26"
@@ -10646,13 +10646,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/arbeitsunfall/repository.js:56",
+     "ou": "src/modules/arbeitsunfall/repository.js:72",
      "quoi": "arbeitsunfall_gemeldet",
      "devrait": false
     }
@@ -10664,9 +10664,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:71",
-    "src/modules/arbeitsunfall/repository.js:88",
-    "src/modules/arbeitsunfall/repository.js:87",
+    "src/modules/arbeitsunfall/repository.js:108",
+    "src/modules/arbeitsunfall/repository.js:109",
+    "src/modules/arbeitsunfall/repository.js:108",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -10687,7 +10687,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
@@ -10699,7 +10699,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:77",
+    "src/modules/arbeitsunfall/repository.js:98",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -10723,7 +10723,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:81",
+    "src/modules/arbeitsunfall/repository.js:102",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -20005,7 +20005,7 @@
    "ereignis": {
     "art": "db",
     "quoi": "nouvelle position de coût (state:statistik.eigeneKosten, state:verwaltung, state:fuhrpark, Kraftstoff, Material, Unterkunft) qui reçoit un Vorschlag de Baustelle",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:417"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:418"
    },
    "erkennung": {
     "heute": null,
@@ -20027,7 +20027,7 @@
     {
      "art": "glocke",
      "typ": "statistik_vorschlag_offen (aucune cloche quand un Vorschlag arrive)",
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:413",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:414",
      "soll": true
     }
    ],
@@ -20137,7 +20137,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:438)",
+      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:418) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:439)",
       "schwelle": "Vorschlag avec une seule Baustelle candidate, mois ouvert, montant sous un seuil réglable ; sinon proposer",
       "sichtbar": "Verlauf kosten_zuordnung + cloche statistik_zuordnungen_entschieden (repository.js:436)",
       "zurueck": "zuordnungenZuruecksetzen src/modules/statistik/repository.js:314"
@@ -20164,7 +20164,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "décisions existantes (zuruecksetzbar, src/modules/statistik/components/StatistikBereich.jsx:92)",
+      "daten": "décisions existantes (zuruecksetzbar, src/modules/statistik/components/StatistikBereich.jsx:93)",
       "schwelle": "seulement pour défaire un lot posé par le jumeau lui-même pendant son délai d'opposition",
       "sichtbar": "cloche statistik_zuordnungen_zurueck (repository.js:360) + Verlauf avec motif",
       "zurueck": "fehlt (on repasse par kostenZuordnen)"
@@ -20193,7 +20193,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1513"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1514"
    },
    "erkennung": {
     "heute": null,
@@ -20226,7 +20226,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1523",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     },
@@ -20267,7 +20267,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1713)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1714)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -20329,7 +20329,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:764"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:765"
    },
    "erkennung": {
     "heute": null,
@@ -20410,7 +20410,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:764)",
+      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:765)",
       "schwelle": "Vorschlag complet (von ≤ bis), mois ouverts, aucune saisie manuelle ; sinon proposer",
       "sichtbar": "Verlauf rechnung_zeitraum_gesetzt",
       "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
@@ -20437,7 +20437,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:772)",
+      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:773)",
       "schwelle": "seulement le retour d'une période posée par le jumeau et contestée",
       "sichtbar": "cloche statistik_zeitraum_zurueck (repository.js:568)",
       "zurueck": "rechnungZeitraumSetzen src/modules/statistik/repository.js:461"
@@ -20460,7 +20460,7 @@
     {
      "geste": "statistik.rechnungZeitraumSetzen",
      "profil": "statistiker",
-     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:742",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -20469,7 +20469,7 @@
      ],
      "regel": {
       "akteur": "autopilot",
-      "daten": "période proposée par la facture (r.von/r.bis, src/modules/statistik/components/StatistikBereich.jsx:791) et regZeit existant (src/modules/statistik/components/StatistikBereich.jsx:772)",
+      "daten": "période proposée par la facture (r.von/r.bis, src/modules/statistik/components/StatistikBereich.jsx:792) et regZeit existant (src/modules/statistik/components/StatistikBereich.jsx:773)",
       "schwelle": "Rechnung sans regZeit, von ≤ bis (zeitraumVerkehrt), aucun mois clos dans [von, bis] (zeitraumWache repository.js:137)",
       "sichtbar": "Verlauf rechnung_zeitraum_gesetzt src/modules/statistik/repository.js:489 ; cloche src/modules/statistik/repository.js:504 pour une correction",
       "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
@@ -20482,9 +20482,9 @@
       "5": "apprendre l'écart habituel entre date de facture et Leistungszeitraum par client"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/components/StatistikBereich.jsx:846 (pastille « offen », indépendante du réglage)",
-      "2": "src/modules/statistik/components/StatistikBereich.jsx:791 (période proposée pré-remplie)",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:785 (uebernehmen : clic humain, indépendant du réglage)",
+      "1": "src/modules/statistik/components/StatistikBereich.jsx:847 (pastille « offen », indépendante du réglage)",
+      "2": "src/modules/statistik/components/StatistikBereich.jsx:792 (période proposée pré-remplie)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:786 (uebernehmen : clic humain, indépendant du réglage)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -20498,7 +20498,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1227"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -20525,7 +20525,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1227",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     },
@@ -21167,7 +21167,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:636"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:637"
    },
    "erkennung": {
     "heute": null,
@@ -21177,7 +21177,7 @@
     {
      "geste": "statistik.zuordnungenZuruecksetzen",
      "profil": "statistiker",
-     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:396",
+     "ecran": "ZuordnungTab src/modules/statistik/components/StatistikBereich.jsx:397",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -21196,7 +21196,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — aucune détection de décision orpheline",
       "2": "Regler ohne Wirkung — aucune proposition",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:511 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:512 (alleZuruecksetzen : clic humain avec motif, indépendant du réglage)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:64) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -23269,7 +23269,7 @@
       "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
       "schwelle": "jamais un message au nom d'une personne",
       "sichtbar": "message dans le fil",
-      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:145 (zurückziehen)"
      },
      "stufen": {
       "1": "aucun",
@@ -23281,7 +23281,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
@@ -23320,7 +23320,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "La direction juge un message abusif dans KommTeam › Alle",
-    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:922"
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:927"
    },
    "erkennung": {
     "heute": null,
@@ -23389,7 +23389,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Réglage du nom/photo du groupe Alle",
-    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1278"
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1283"
    },
    "erkennung": {
     "heute": null,
@@ -28513,13 +28513,13 @@
     {
      "art": "glocke",
      "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "arbeitsunfall_gemeldet",
-     "ou": "src/modules/arbeitsunfall/repository.js:56",
+     "ou": "src/modules/arbeitsunfall/repository.js:72",
      "soll": false
     }
    ],
@@ -28578,7 +28578,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:75)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:91)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -35311,7 +35311,7 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1230"
+    "src/modules/statistik/components/StatistikBereich.jsx:1231"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)",
    "lot": "statistikA"
@@ -35319,7 +35319,7 @@
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2061",
+    "src/modules/statistik/components/StatistikBereich.jsx:2064",
     "src/modules/statistik/logic.js:89"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période",
@@ -35675,7 +35675,7 @@
     "src/modules/arbeitsunfall/warteschlange.js:48",
     "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:73"
+    "src/modules/arbeitsunfall/repository.js:89"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA",
    "lot": "antraege"
@@ -36044,21 +36044,21 @@
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:425"
+    "src/modules/statistik/components/StatistikBereich.jsx:426"
    ],
    "raison": "Set.delete en mémoire (sélection des cases à cocher)",
    "lot": "statistikA"
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:371"
+    "src/modules/statistik/components/StatistikBereich.jsx:372"
    ],
    "raison": "paie — hors dissection (lohnkostenAblegen, dépôt de l'agrégat Lohnkosten à l'ouverture de l'écran)",
    "lot": "statistikA"
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1185"
+    "src/modules/statistik/components/StatistikBereich.jsx:1186"
    ],
    "raison": "paie — hors dissection (DATEV Lohn : navigation vers Lohn › Monat, aucune écriture)",
    "lot": "statistikA"
@@ -36812,7 +36812,7 @@
    "lot": "statistikA"
   },
   {
-   "ou": "src/modules/statistik/components/StatistikBereich.jsx:834",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:835",
    "quoi": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : l'anti-rejeu de la porte (repository.js:546) ne joue jamais depuis l'écran.",
    "lot": "statistikA"
   },
@@ -36832,12 +36832,12 @@
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:490",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:491",
    "text": "« Alle Vorschläge annehmen » boucle sur la commande unitaire : ni Verlauf récapitulatif ni cloche, contrairement au même geste via zuordnungenEntscheiden (repository.js:425/436).",
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:834",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:835",
    "text": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : le dédoublonnage par Verlauf de la porte (repository.js:546) est mort pour cet appelant.",
    "lot": "statistikB"
   },
@@ -37114,32 +37114,32 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:446",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:447",
    "raison": "commande befehle.metier kostenZuordnen (écriture state:statistik.zuordnungen) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:490",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:491",
    "raison": "kostenZuordnen en boucle (Alle Vorschläge annehmen) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:794",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:795",
    "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1567",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1568",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1580",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1581",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:371",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:372",
    "raison": "lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep",
    "lot": "statistikA"
   },
@@ -37159,7 +37159,7 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:794",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:795",
    "raison": "écriture state:finanzen.regZeit via setFin/regZeitSchreiben (StatistikBereich.jsx:196) non vue par le grep (setFin)",
    "lot": "statistikB"
   },
@@ -37394,12 +37394,12 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:77",
+   "ort": "src/modules/arbeitsunfall/repository.js:98",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))",
    "lot": "antraege"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:81",
+   "ort": "src/modules/arbeitsunfall/repository.js:102",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée",
    "lot": "antraege"
   },
@@ -43863,7 +43863,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43871,7 +43871,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43879,7 +43879,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43887,7 +43887,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:105 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

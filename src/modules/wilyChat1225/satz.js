@@ -1,7 +1,7 @@
 // 25.12.2026 · « WILY DAMIT BEAUFTRAGEN » (ZWILLING-SMART-4 ; clé team:wily_aus_chat_1225) — aus der Nachricht eines Kollegen wird der Satz, den man selbst zu Wily sagen würde. PUR.
 //  « ich brauch am Montag ein Auto » (Linus) → « Linus Tannreich braucht am Montag ein Auto ». « gib ihm den Bus » → « ihm » ist, wer im Verlauf davor als Einziger genannt war.
 //  « morgen » gilt vom Tag der Nachricht aus, nicht von heute. Was nicht sicher ist, bleibt stehen, wie es geschrieben wurde : Wily fragt dann selbst.
-import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js"; import { alsAuftragFuerMich } from "./fuerMich.js";
+import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js"; import { alsAuftragFuerMich, naechster } from "./fuerMich.js"; import { entfuellt, ihrIch } from "./gesagt.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), L = (x) => (Array.isArray(x) ? x : []), klein = (x) => txt(x).toLowerCase();
 const wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), RAND = "(?=$|[^\\p{L}\\d])", VOR = "(^|[^\\p{L}\\d])";
@@ -80,8 +80,11 @@ export function ichStattDu(satz) {
   if (offen || new RegExp(`${VOR}du${RAND}`, "iu").test(s) || (s !== String(satz || "") && (s.match(/\p{L}+/gu) || []).some((w) => w in ERSTE || /^\p{Ll}{3,}[dt]est$/u.test(w)))) return null;   // « du hast frei und arbeitest nicht » : das zweite Verb bliebe stehen
   return s.replace(new RegExp(`${VOR}(d)(ir|ich)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`).replace(new RegExp(`${VOR}(d)(ein(?:e[nmrs]?)?)${RAND}`, "giu"), (g, v, d, r) => `${v}${d === "D" ? "M" : "m"}${r}`);
 }
-/** Dieselbe Nachricht, in der App der Mitarbeiter gelesen. « dazu » bleibt leer : hier wird niemand aus dem Verlauf geraten. */
-export function satzFuerMich(q) { const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }), x = a && alsAuftragFuerMich(a.satz, { von: q.von, jetzt: q.jetzt }); return a && (x && x.wahl ? { satz: null, wahl: x.wahl, dazu: [] } : { satz: (x && x.satz) || ichStattDu(a.satz) || a.satz, dazu: [] }); }
+/** Dieselbe Nachricht, in der App der Mitarbeiter gelesen. « dazu » bleibt leer : hier wird niemand aus dem Verlauf geraten. « ich » in einer Nachricht ist, wer sie schrieb (gesagt.js). */
+export function satzFuerMich(q) {
+  const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }); if (!a) return null; const s = naechster(entfuellt(a.satz), q.jetzt), x = alsAuftragFuerMich(s, { von: q.von, jetzt: q.jetzt }) || ihrIch(s, { von: q.von, dispo: q.dispo === true, beugen: drittes });
+  return x && x.wahl ? { satz: null, wahl: x.wahl, ...(x.titel ? { titel: x.titel, hinweis: x.hinweis } : {}), dazu: [] } : { satz: (x && x.satz) || ichStattDu(s) || s, dazu: [] };
+}
 
 /** Wilys Antwort geht an die Person selbst : « Enno Sandmark ist am Montag in … » wird « Du bist am Montag in … ». Was sich nicht sicher drehen lässt, behält den Namen. */
 const ZWEITE = { ist: "bist", war: "warst", hat: "hast", fährt: "fährst", arbeitet: "arbeitest", wohnt: "wohnst", schläft: "schläfst", kommt: "kommst" };
