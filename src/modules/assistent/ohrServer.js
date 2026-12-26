@@ -80,13 +80,14 @@ export function pausenHoerer({ stilleS = 1.3 } = {}) {
   };
 }
 
-/** Dauerlärm (Baustelle, Motor) : seit 1,5 s war es nie auch nur 0,1 s still. Dann hört `pausenHoerer` das Satzende nicht oder schneidet mitten im Satz. */
+/** Wie viele Sekunden war es zuletzt nie still, gemessen am Lautesten dieser Aufnahme ? Ab LAERM_S ist es Dauerlärm (Baustelle, Motor) : `pausenHoerer` hört dann das Satzende nicht oder schneidet mitten im Satz ;
+ *  sein « fertig » gilt nur, wenn es eben still war (RUHE_S). */
+export const LAERM_S = 1.5, RUHE_S = 0.6;
 export function laermHoerer() {
-  let seit = 0, leise = 0;
+  let summe = 0, n = 0, hoch = 0, seit = 0;
   return (d, takt) => {
-    let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i]; const dauer = d.length / takt; seit += dauer;
-    if (Math.sqrt(s / Math.max(1, d.length)) < 0.008) { leise += dauer; if (leise >= 0.1) seit = 0; } else leise = 0;
-    return seit >= 1.5;
+    for (let i = 0; i < d.length; i++) { summe += d[i] * d[i]; if (++n < takt / 10) continue; const p = Math.sqrt(summe / n); summe = 0; n = 0; hoch = Math.max(hoch, p); seit = p < Math.max(0.008, hoch * 0.12) ? 0 : seit + 0.1; }
+    return seit;
   };
 }
 /** Im Dauerlärm sagt der Text, wann der Satz zu Ende ist : ab `AB_S` hört der Server zwischendurch mit, und kommt bei `MEHR_S` mehr Ton derselbe Text zurück, ist die Person fertig. */

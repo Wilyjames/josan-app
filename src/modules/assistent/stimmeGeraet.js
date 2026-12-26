@@ -42,7 +42,7 @@ import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../..
 import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
 import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
-import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, PROBE } from "./ohrServer.js";
+import { HIER_ZUERST_MS, OHR_ALLEIN_MS, OHR_MAX_S, fernBereit, fernRichten, ohrBereit, ohrHoeren, pausenHoerer, laermHoerer, gleicherText, LAERM_S, PROBE, RUHE_S } from "./ohrServer.js";
 import { KERN_SAETZE, kernUrteil } from "../../lib/stimme/kernSatz1226.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
 import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
@@ -403,7 +403,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
         const nimm = (d) => {
           if (fertig || gestoppt) return;
           if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
-          if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } const l = laerm(d, takt); if (l) proben(); if ((st === "fertig" && !l) || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
+          if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } const l = laerm(d, takt); if (l >= LAERM_S) proben(); if ((st === "fertig" && l <= RUHE_S) || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
           tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
           if (pauseFluss && h && pauseFluss(d, takt) === "fertig" && gehoert.trim() && !offenesEnde(gehoert) && Date.now() - textUm >= FLUSS.FEST_TEXT_MS) { schluss(); return; }   // der Ton schweigt und der Text steht : nicht noch auf das Satzende von Vosk warten
           if (wartetModell) { const st = pauseBereit(d, takt); if (st && uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (st === "fertig" && !frei) schluss(); }
