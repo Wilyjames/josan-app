@@ -3,7 +3,7 @@
 //  compris), une demande libre au Teamleiter (Handschuhe, Arbeitskleidung). Toujours pour SOI. `lesen` n'écrit rien ; portes : ma2Tueren.js.
 //  Un Vorschuss et un message envoyés ne se reprennent pas : la carte le dit avant le « Ja ».
 // ============================================================
-import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { zahlen } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ab } from "./wortAnfang1225.js"; import { zahlen } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
 const ohneProfil = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
@@ -14,9 +14,9 @@ const grundIm = (s) => nachPunkt(s) || txt((/\b(?:weil|wegen|denn)\b.*$/iu.exec(
 
 // ---- 1. Vorschuss -------------------------------------------------------------------------
 /** « könnts ihr mir fünfhundert vorstrecken » : die Zahl ist der Betrag, auch ohne « Euro » (Z0 26.12). Tage, Uhrzeiten und Autos sind keiner. */
-const GELD_NACKT = /(?<![\d.,:]|\b(?:am|um|bis|kw|vor|seit)\s)(\d{2,5})(?:,(\d{1,2}))?(?=\s+(?:vorstreck|vorschie|vorschuss|vorab|leih|geb|auszahl|im\s+voraus))/iu;
+const GELD_NACKT = /(\d{2,5})(?:,(\d{1,2}))?(?=\s+(?:vorstreck|vorschie|vorschuss|vorab|leih|geb|auszahl|im\s+voraus))/iu, geldNackt = ab(GELD_NACKT, /(?:[\d.,:]|(?:^|\s)(?:am|um|bis|kw|vor|seit)\s)$/iu);
 async function vorschussLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const m = /(\d{1,3}(?:\.\d{3})+|\d{1,5})(?:,(\d{1,2}))?\s*(?:€|euro|eur)(?![a-zäöü])/iu.exec(o.satz) || /\bvorschuss\s+(?:von|über)\s+(\d{1,5})(?:,(\d{1,2}))?\b/iu.exec(o.satz) || GELD_NACKT.exec(zahlen(txt(o.satz)));
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const m = /(\d{1,3}(?:\.\d{3})+|\d{1,5})(?:,(\d{1,2}))?\s*(?:€|euro|eur)(?![a-zäöü])/iu.exec(o.satz) || /\bvorschuss\s+(?:von|über)\s+(\d{1,5})(?:,(\d{1,2}))?\b/iu.exec(o.satz) || geldNackt.exec(zahlen(txt(o.satz)));
   const betrag = m ? Number(`${m[1].replace(/\./g, "")}.${m[2] || "0"}`) : null, grund = grundIm(o.satz.replace(m ? m[0] : "", " ")); const zeilen = [["Antrag", "Vorschuss"], ["Betrag", betrag ? euro(betrag) : "fehlt"], ...(grund ? [["Grund", grund]] : [])];
   if (!betrag) return { halt: "Wie viel brauchst du? Zum Beispiel: Ich brauche einen Vorschuss von 200 Euro", zeilen };
   return { zeilen, offen: ["Ein gesendeter Vorschuss-Antrag lässt sich hier nicht zurückholen."], schritt: { porte: MA2_TUER.VORSCHUSS, args: { betrag, grund, ruf: rufNeu() }, text: "Den Antrag senden; Verwaltung und Lohn entscheiden" } };
