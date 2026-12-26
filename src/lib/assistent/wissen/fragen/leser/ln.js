@@ -9,7 +9,7 @@ import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { ausPostfach } from "./dokumente.js";
+import { ausPostfach } from "./dokumente.js"; import { istWoher, woherZeile } from "./lnWoher1226.js";
 import { ding, tagDing, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
@@ -45,7 +45,7 @@ const elPostfach = (L) => ({ ...L, ansichtFrei: ["einsatzleiter"], brauchtFuer: 
 
 export const LN = {
   "ln-f1": elPostfach(auchImProjekt({
-    titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
+    titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"], gern: ["lnDeckung"], gernNicht: (n, f) => n === "lnDeckung" && !istWoher(f),
     leser(x) {
       if (/(?:^|\s)(?:alte|älte)|rückst|ruckst/i.test(x.f.text || "")) {   // « älter als eine Woche » : ce qui manque depuis plus de sept jours, dans tout le plan chargé
         const bis = plusTage(x.heute, -7), l = tage(x, x.weeks).filter((e) => e.needsLn && e.lnStand === "fehlt" && e.iso < bis), seit = x.weeks.map((w) => isoDay(dayDate(w.monday, 0))).filter(Boolean).sort()[0];
@@ -69,7 +69,7 @@ export const LN = {
         return satz(`${z.wort}: ${oben.join(" und ")} ${oben.length === 1 ? "hat" : "haben"} die meisten offenen Leistungsnachweise${oben.length === 1 ? "" : ", je"} ${je[0][1]}.`.replace(/nachweise (\d+)/u, "nachweise, $1"), je.map(([k, n]) => ({ text: `${k}: ${n} offen`, ziel: LNZ })), { ziel: LNZ, grenze: "Offen heißt: fehlt, ist noch zu prüfen oder kommt noch." });
       }
       const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
-      return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
+      return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...[...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), ...(fehlt.length ? woherZeile(x) : [])], { ziel: LNZ, grenze });
     },
   })),
   "ln-f2": auchImProjekt({
@@ -145,7 +145,8 @@ export const LN = {
         return satz(`${w.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis wurde", "Leistungsnachweise wurden") : "Kein Leistungsnachweis wurde"} geprüft${da.length ? ` (${[ja ? `${ja} angenommen` : "", nein ? `${nein} abgelehnt` : ""].filter(Boolean).join(", ") || "Ergebnis offen"})` : ""}.`, da.map((e) => zeile(e, `geprüft ${zeitpunkt(e.rec.pruefTs)}`)), { ziel: LNZ, grenze: `${grenze} Haken nur im Plan haben keinen Prüftag und zählen nicht.` });
       }
       const p = (x.f.zeit.genannt ? l0.filter((e) => inZeit(e.iso, zeitraum(x.f))) : l0).filter((e) => e.rec && ["eingereicht", "unterschrieben"].includes(e.lnStatus)).sort((a, b) => txt(a.rec.ts).localeCompare(txt(b.rec.ts)));   // compté par jour, comme le LN-Management
-      return satz(p.length ? `${zahlWort(p.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf deine Prüfung${ORT(x)}.`.replace("deine", x.drole === "lnb" ? "deine" : "die") : `Kein Leistungsnachweis${ORT(x)} wartet auf die Prüfung.`, p.map((e) => zeile(e, tagVon(e.rec.ts) ? `eingegangen ${zeitpunkt(e.rec.ts)}` : "")), { ziel: LNZ, grenze });
+      const w = zeitraum(x.f, "woche"), hier = p.filter((e) => inZeit(e.iso, w)).length, davon = !x.f.zeit.genannt && hier && hier < p.length ? `, ${hier} davon aus dieser Woche` : "";   // 26.12. : « KW 52: … 4 zu prüfen » und darunter « 11 warten auf deine Prüfung » lasen sich wie ein Widerspruch
+      return satz(p.length ? `${zahlWort(p.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf deine Prüfung${ORT(x)}${davon}.`.replace("deine", x.drole === "lnb" ? "deine" : "die") : `Kein Leistungsnachweis${ORT(x)} wartet auf die Prüfung.`, p.map((e) => zeile(e, tagVon(e.rec.ts) ? `eingegangen ${zeitpunkt(e.rec.ts)}` : "")), { ziel: LNZ, grenze });
     },
   },
 };

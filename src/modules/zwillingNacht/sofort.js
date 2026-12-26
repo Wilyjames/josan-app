@@ -5,7 +5,7 @@
 // ============================================================
 import { besterPlanSicht, gesteAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { planSatz } from "./probe.js";
-import { kurz } from "./merken.js";
+import { kurz, gleicherPlan } from "./merken.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v)).trim();
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -102,7 +102,7 @@ export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = (
   const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
   const p = pr.plan, vergleich = !gemerkt || gemerkt.zustand === "ruhig" ? "neu" :   // « ruhig » gardé : aucun plan de la nuit à comparer
-    gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
+    gemerkt.zustand === p.zustand && gleicherPlan(gemerkt.plan, p) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
   const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : haus(p.id) ? `Unterkunft ${haus(p.id)}` : "";
   // 24.12. (MA-TELEFON, COORD) : « Übernehmen » seulement si l'app a quelque chose à inscrire. Que des lits à trouver : la feuille le dit, et propose ce qui aide.

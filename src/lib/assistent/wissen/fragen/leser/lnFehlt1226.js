@@ -1,6 +1,6 @@
 // Z2, 26.12.2026 (FEHLT-1225) — DREI FRAGEN ZUM LEISTUNGSNACHWEIS, die niemand kannte : was für eine Person draufsteht (Funktion, Zeiten, Pause, Stunden), wo die Pause fehlt, die letzte LN-Nummer.
 // Der Nachweis entsteht aus dem Plan, darum stehen hier die Werte des Plans ; was jemand von Hand auf das Blatt schreibt, liest die App nicht. genau1225.js legt sie vor den Leser ; Recht und Quellen bleiben seine. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js"; import { isoWeek } from "../../../../dates.js"; import { tage } from "./ln.js"; import { karten, verborgen } from "./wirtschaft.js"; import { euro } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, schichtenIn, datum, tagWort, txt, liste, stunden, istOrt, uhr } from "../werkzeug.js"; import { gleicherName, parseHM } from "../../../../format.js"; import { isoWeek } from "../../../../dates.js"; import { tage } from "./ln.js"; import { karten, verborgen } from "./wirtschaft.js"; import { euro } from "../werkzeug.js"; import { woher } from "./lnWoher1226.js";
 
 const LNZ = { view: "ln" }, PLAN = { view: "plan" }, HAND = "Das sind die Werte aus dem Plan, daraus entsteht der Leistungsnachweis. Was jemand von Hand auf das Blatt schreibt, liest die App nicht.";
 const spanneMin = (e) => { const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); return a == null || b == null ? null : b - a + (b <= a ? 1440 : 0); }, pauseMin = (e) => { const s = spanneMin(e); return s == null || !(+e.net > 0) ? null : Math.max(0, s - +e.net); };
@@ -43,4 +43,4 @@ function anteil(x, L) {
 }
 /** « Wie viel Geld haben wir noch nicht in Rechnung gestellt » : was offen ist, zeigt der Leser ; einen Betrag gibt es erst mit der Rechnung, das sagt die Antwort. */
 const betrag = (x, L) => { const a = L.leser(x); return a && a.kopf && a.gemessen !== false ? { ...a, grenze: `Den Betrag kennt die App erst, wenn die Rechnung geschrieben ist. ${a.grenze || ""}`.trim() } : a; };
-export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte }], ["wi-f8", { anteil }], ["wi-f11", { betrag }]];
+export const LN_FEHLT = [["ln-f4", { drauf, pausen, nummer }], ["ln-f1", { wochen, orte, woher }], ["wi-f8", { anteil }], ["wi-f11", { betrag }]];

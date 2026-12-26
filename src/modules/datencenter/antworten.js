@@ -45,7 +45,7 @@ export function lnFehlenAntwort(lesung, { kasten = null, zeitraum = null } = {})
   }
   teile.push({ zahl: null, text: DECKUNG_SATZ[d.ergebnis] });
   return {
-    art, kasten, zeitraum, teile,
+    art, kasten, zeitraum, teile, anteil: d.anteil || null,
     // L'EXIGENCE APPLIQUÉE, et sa source : la réponse dit au nom de quelle règle
     // elle parle.
     anforderung: a ? { code: a.code, quelle: a.quelle, autoritaet: a.autoritaet, regelVersion: a.regelVersion || null } : null,
@@ -62,7 +62,7 @@ export function lnFehlenAntwort(lesung, { kasten = null, zeitraum = null } = {})
 }
 
 /** La question posée au Datencenter : lit, puis répond. */
-export async function lnFehlenFragen({ kasten, zeitraum = null, weeks = [], drole = null, bekanntAm = null } = {}) {
-  const lesung = await kastenDeckungLesen({ kaesten: kasten ? [kasten] : [], zeitraum, weeks, drole, bekanntAm });
+export async function lnFehlenFragen({ kasten = null, kaesten = null, zeitraum = null, weeks = [], drole = null, bekanntAm = null } = {}) {
+  const lesung = await kastenDeckungLesen({ kaesten: kaesten || (kasten ? [kasten] : []), zeitraum, weeks, drole, bekanntAm });
   return lnFehlenAntwort(lesung, { kasten, zeitraum });
 }

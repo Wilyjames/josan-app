@@ -1,5 +1,6 @@
 // JOSAN HANDELN 12 (A5, 24.12.2026) — les ordres du Lohn : libérer un Lohn (ou tous), reprendre une Freigabe, rouvrir un mois, accorder un Vorschuss, retenir un Vorschuss,
 // dire à une personne que sa Lohnabrechnung est là, faire le fichier DATEV. Chaque porte est celle de l'écran : elle juge le droit, le mois clos et les verrous ; rien ne part sans le « Ja ».
+import { abzugMonatIm, abzugTeil, monatPasst } from "./abzugMonat1226.js";
 import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon, darf } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js"; import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
@@ -121,8 +122,9 @@ async function wartenderVorschuss(o, satz, { muss, folge, wort }) {
 }
 async function vorschussLesen(o) {
   const w = await wartenderVorschuss(o, o.satz, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster", folge: " Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.", wort: "Genehmigt" }); if (w.halt) return w.keiner && darf(["lohn"], o.kontext) ? (await import("./geldStundenA5.js")).vorNeuLesen(o) : w;   /* ohne Antrag, mit Betrag : gleich eintragen (A6 25.12) */ const { a, person } = w;
-  return { zeilen: w.zeilen, offen: ["Wily überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
-    schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: a.id, betrag: a.betrag, status: a.status, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} genehmigen` } };
+  const ab = abzugTeil(o.satz, o.jetzt), mp = ab && monatPasst(ab, (await import("../../antraege/logic.js")).abzugFaelligkeit(o.jetzt.toISOString()).slice(0, 7), "Abzug im"); if (mp && mp.halt) return { zeilen: w.zeilen, halt: mp.halt };   // S1 26.12 : « Abzug im Februar » (abzugMonat1226.js)
+  return { zeilen: mp ? [...w.zeilen, ["Abzug vom Lohn", monatText(mp.monat)]] : w.zeilen, offen: ["Wily überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
+    schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: a.id, betrag: a.betrag, status: a.status, ...(mp ? { abzugMonat: mp.monat } : {}), ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} genehmigen${mp ? `, Abzug im Lohn ${monatText(mp.monat)}` : ""}` } };
 }
 async function vorschussNeinLesen(o) {
   const w = await wartenderVorschuss(o, ohneGrund(o.satz), { muss: "Für wen? Zum Beispiel: Lehne den Vorschuss von Max Muster ab: der letzte ist noch offen", folge: "", wort: "Abgelehnt" }); if (w.halt) return w; const { a, person } = w; const grund = grundIm(o.satz);
@@ -157,13 +159,13 @@ async function abzugLesen(o) {
   if (!l.length) return { zeilen, halt: `${p.person.name} hat keinen genehmigten Vorschuss, der noch offen ist. Kraftstoff und Schäden zieht die Lohnbuchhaltung unter „Lohnabzüge“ ab.` };
   const genau = l.length > 1 && betrag != null ? l.filter((x) => cent(x.s.rest) === cent(betrag)) : l;   // plusieurs Vorschüsse ouverts : le montant dit lequel
   if (genau.length !== 1) return { zeilen: [...zeilen, ["Offen", l.map((x) => euro(x.s.rest)).join(", ")]], halt: `Es sind mehrere Vorschüsse offen. Das geht: nenn den offenen Betrag dazu, zum Beispiel: Zieh ${p.person.name} ${euro(l[0].s.rest)} ab` };
-  const { a, s } = genau[0], raten = betrag == null ? ratenIm(satz) : 0; const nimm = raten ? Math.ceil(cent(s.rest) / raten) / 100 : betrag == null ? s.rest : betrag; const monat = await faelligVon(a); zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
+  const { a, s } = genau[0], raten = betrag == null ? ratenIm(satz) : 0; const nimm = raten ? Math.ceil(cent(s.rest) / raten) / 100 : betrag == null ? s.rest : betrag; const frueh = await faelligVon(a), gesagt = abzugMonatIm(satz, o.jetzt), mp = monatPasst(gesagt, frueh, `Zieh den Vorschuss von ${p.person.name} vom Lohn ab im`); if (mp.halt) return { zeilen: [...zeilen, ["Noch offen", euro(s.rest)]], halt: mp.halt }; const monat = mp.monat, dann = monat > frueh; zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
   if (nimm > s.rest) return { zeilen, halt: `Es sind nur noch ${euro(s.rest)} offen. Das geht: Zieh ${p.person.name} ${euro(s.rest)} ab` }; const grund = grundIm(o.satz) || (raten ? `in ${raten} Raten vereinbart` : ""); const teil = cent(nimm) !== cent(s.rest); if (raten) zeilen.push(["Rate", `1 von ${raten}`]);
   if (teil && !grund) return { zeilen, halt: `Das ist nur ein Teil. Dafür braucht es einen Grund. Zum Beispiel: Zieh ${p.person.name} ${euro(nimm)} ab: in Raten vereinbart` };
   const frei = await (o.lesen.grenze ? o.lesen.grenze() : grenzeIm(monat, p.person.name, p.person.maId, alle, o.kontext.drole)); if (frei === undefined) return { zeilen, halt: NICHT };
   if (frei != null && cent(frei) < cent(nimm)) return { zeilen: [...zeilen, ["Im Lohn noch frei", euro(frei)]], halt: frei > 0 ? `So viel gibt der Lohn dieses Monats nicht her. Das geht: Zieh ${p.person.name} ${euro(frei)} ab: der Rest folgt im nächsten Monat` : "Im Lohn dieses Monats ist nichts mehr frei. Der Abzug geht im nächsten Lohn-Monat." };
-  return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [...(raten ? [`Jetzt geht nur die erste Rate ab. Die nächste ziehst du im nächsten Lohn-Monat ab, sag dann: Zieh ${p.person.name} ${euro(Math.min(nimm, s.rest - nimm))} ab: in ${raten} Raten vereinbart`] : []), ...(teil ? [`Offen bleiben danach ${euro((cent(s.rest) - cent(nimm)) / 100)}.`] : []), "Ist der Lohn dieses Monats schon freigegeben, zählt der Abzug im nächsten Monat.", `${p.person.name} bekommt eine Nachricht.`],
-    schritt: { porte: LOHN5_TUER.ABZUG, args: { id: a.id, maId: p.person.maId, name: p.person.name, betrag: nimm, rest: s.rest, monat, grund: teil ? grund : "", ...wer(o) }, text: `${euro(nimm)} Vorschuss vom Lohn von ${p.person.name} abziehen` } };
+  return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [...(raten ? [`Jetzt geht nur die erste Rate ab. Die nächste ziehst du im nächsten Lohn-Monat ab, sag dann: Zieh ${p.person.name} ${euro(Math.min(nimm, s.rest - nimm))} ab: in ${raten} Raten vereinbart`] : []), ...(teil ? [`Offen bleiben danach ${euro((cent(s.rest) - cent(nimm)) / 100)}.`] : []), ...(dann && frei == null ? [`Der Lohn ${monatText(monat)} ist noch nicht gerechnet. Ob er für den ganzen Abzug reicht, siehst du dann bei den Lohnabzügen.`] : []), "Ist der Lohn dieses Monats schon freigegeben, zählt der Abzug im nächsten Monat.", `${p.person.name} bekommt eine Nachricht.`],
+    schritt: { porte: LOHN5_TUER.ABZUG, args: { id: a.id, maId: p.person.maId, name: p.person.name, betrag: nimm, rest: s.rest, monat, ...(dann ? { spaeter: true } : {}), grund: teil ? grund : "", ...wer(o) }, text: `${euro(nimm)} Vorschuss vom Lohn ${dann ? `${monatText(monat)} ` : ""}von ${p.person.name} abziehen` } };
 }
 
 // ---- 6. die Lohnabrechnung : sagen, dass sie da ist ---------------------------------
@@ -242,9 +244,9 @@ export const lohn5Tueren = () => ({
     if ((x.geschlossenAm || null) !== am) return nein("geaendert", "Der Monat wurde inzwischen neu abgeschlossen. Es wurde nichts geöffnet."); const { abschlussRepository } = await import("../../abschluss/repository.js");
     await abschlussRepository.oeffnen({ monat, grund, akteur: von, rolle: profil, schreibRechte, ...(ausgezahlt ? { ausgezahlt } : {}) }); return { ok: true };
   },
-  [LOHN5_TUER.VORSCHUSS]: async ({ id, betrag, status, profil } = {}) => {
+  [LOHN5_TUER.VORSCHUSS]: async ({ id, betrag, status, abzugMonat = null, profil } = {}) => {
     const l = await vorschuesse({ lesen: {} }); if (!l) return nein("nicht_gelesen", VOR_NICHT); const a = l.find((x) => x && x.id === id); if (!a) return nein("weg", "Diesen Antrag gibt es nicht mehr."); if (a.status === "genehmigt") return { ok: true, neu: false, hinweis: "Dieser Vorschuss ist schon genehmigt." };
-    if (a.status !== status || cent(a.betrag) !== cent(betrag)) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wurde nichts genehmigt."); const r = await (await antragRepo()).antragBearbeiten({ id, status: "genehmigt", notiz: "", bearbeitetVon: profil }); return { ok: true, neu: true, am: (r && r.updatedAt) || null };
+    if (a.status !== status || cent(a.betrag) !== cent(betrag)) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wurde nichts genehmigt."); const r = await (await antragRepo()).antragBearbeiten({ id, status: "genehmigt", notiz: "", bearbeitetVon: profil, ...(abzugMonat ? { abzugMonat } : {}) }); return { ok: true, neu: true, am: (r && r.updatedAt) || null };
   },
   [LOHN5_TUER.VORSCHUSS_NEIN]: async ({ id, betrag, status, grund, profil } = {}) => {
     const l = await vorschuesse({ lesen: {} }); if (!l) return nein("nicht_gelesen", VOR_NICHT); const a = l.find((x) => x && x.id === id); if (!a) return nein("weg", "Diesen Antrag gibt es nicht mehr."); if (a.status === "abgelehnt") return { ok: true, neu: false, hinweis: "Dieser Vorschuss ist schon abgelehnt." };
@@ -258,10 +260,10 @@ export const lohn5Tueren = () => ({
     if (!ergebnis || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: der Vorschuss war schon genehmigt."); const l = await vorschuesse({ lesen: {} }); const a = l && l.find((x) => x && x.id === id); if (!a) return nein("nicht_gelesen", VOR_NICHT); if (a.status !== "genehmigt" || (a.updatedAt || null) !== ergebnis.am) return nein("geaendert", "Der Antrag wurde inzwischen geändert. Es wird nichts überschrieben.");
     await (await antragRepo()).genehmigungZuruecknehmen({ id, grund: RUECKNAHME, akteur: von, rolle: profil }); return { ok: true };
   },
-  [LOHN5_TUER.ABZUG]: async ({ id, maId, name, betrag, rest, monat, grund, profil, schreibRechte, von } = {}) => {
+  [LOHN5_TUER.ABZUG]: async ({ id, maId, name, betrag, rest, monat, spaeter = false, grund, profil, schreibRechte, von } = {}) => {
     const l = await vorschuesse({ lesen: {} }); if (!l) return nein("nicht_gelesen", VOR_NICHT); const a = l.find((x) => x && x.id === id); if (!a) return nein("weg", "Diesen Vorschuss gibt es nicht mehr."); const { abzugStand } = await import("../../antraege/logic.js"); const s = abzugStand(a, new Date());
     if (a.status !== "genehmigt" || !s || cent(s.rest) !== cent(rest)) return nein("geaendert", "Der Vorschuss wurde inzwischen geändert. Es wurde nichts abgezogen."); const frei = await grenzeIm(monat, name, maId, l, profil); if (frei === undefined) return nein("nicht_gelesen", NICHT);
-    const n = await (await antragRepo()).vorschussAbziehen({ id, abgezogenVon: von, betrag, aenderungsGrund: grund, verfuegbar: frei, rolle: profil, schreibRechte }); const z = (n.abzuege || []).at(-1) || {};
+    const n = await (await antragRepo()).vorschussAbziehen({ id, abgezogenVon: von, ...(spaeter ? { monat } : {}), betrag, aenderungsGrund: grund, verfuegbar: frei, rolle: profil, schreibRechte }); const z = (n.abzuege || []).at(-1) || {};
     return { ok: true, neu: true, stelle: (n.abzuege || []).length - 1, abzug: z, hinweis: `Abgezogen: ${euro(z.betrag)} im Lohn ${monatText(z.monat)}` };
   },
   [LOHN5_TUER.ABZUG_WEG]: async ({ id, stelle, abzug, grund, profil, schreibRechte, von } = {}) => {

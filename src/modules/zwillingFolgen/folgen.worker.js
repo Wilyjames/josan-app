@@ -10,6 +10,7 @@ import { artikelStand, materialVerlauf } from '../material/logic.js'
 import { suchLinks, suchFiche } from '../unterkunft/entscheidung.js'
 import { v2WerkzeugeSetzen } from '../v2/anschluss/werkzeugTor.js'
 import { schalterLeserSetzen } from '../../lib/schalterKarte.js'
+import { nachweiseImWorker } from '../einsatzsteuerung/besterPlan/nachweiseWorker1226.js'
 import { rechnen } from '../planspiel1215/host/plan1222/simkern/index.js'
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
@@ -18,6 +19,7 @@ self.onmessage = (e) => {
   try {
     schalterLeserSetzen(() => karte || {})
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
+    nachweiseImWorker(EIN && EIN.stand)
     self.postMessage({ nr, wert: rechnen(EIN, ereignisse, opt || {}) })
   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
 }

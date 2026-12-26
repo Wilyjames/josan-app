@@ -125,13 +125,13 @@ export function nacharbeit(haengt, { stand }) {
   return { schritte, aktionen, handarbeit };
 }
 
-/** Le titre d'une option : ce qui bouge, en mots. */
+/** Le titre d'une option : ce qui bougerait, en mots. Un Vorschlag n'a pas encore eu lieu (le Chef, 26.12) ; après le Ja, planspielFassung/vorschlagWort.js#alsGetan. */
 export function optionTitel(o) {
   const x = o ? o.wahl.filter((w) => w.zustand !== "nicht_moeglich") : [];
   const n = new Set(x.flatMap((w) => w.besetzung.filter((b) => b.neu).map((b) => b.personId))).size;
   // les véhicules distincts, comme les personnes ; sur plusieurs Schichten, c’est dit : « 2 Fahrzeuge wechseln (in 10 Schichten) »
   const fzIn = x.filter((w) => w.fahrzeug && ["neu", "uebergabe"].includes(w.fahrzeug.art)), fz = new Set(fzIn.map((w) => String(w.fahrzeug.fahrzeugId))).size, mehr = fzIn.length > fz ? ` (in ${fzIn.length} Schichten)` : "";
   const bett = new Set(x.flatMap((w) => w.besetzung.filter((b) => b.unterkunft && ["frei", "suchen"].includes(b.unterkunft.art)).map((b) => b.personId))).size;
-  const t = [n ? (n === 1 ? "1 Person springt ein" : `${n} Personen springen ein`) : "", fz ? (fz === 1 ? `1 Fahrzeug wechselt${mehr}` : `${fz} Fahrzeuge wechseln${mehr}`) : "", bett ? (bett === 1 ? "1 Bett nötig" : `${bett} Betten nötig`) : ""].filter(Boolean);
+  const t = [n ? (n === 1 ? "1 Person könnte einspringen" : `${n} Personen könnten einspringen`) : "", fz ? (fz === 1 ? `1 Fahrzeug würde wechseln${mehr}` : `${fz} Fahrzeuge würden wechseln${mehr}`) : "", bett ? (bett === 1 ? "1 Bett nötig" : `${bett} Betten nötig`) : ""].filter(Boolean);
   return t.join(", ") || "Nacharbeiten";
 }

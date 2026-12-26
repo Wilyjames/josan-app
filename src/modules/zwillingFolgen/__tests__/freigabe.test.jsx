@@ -14,7 +14,7 @@ describe("Einsatz freigeben : die Zeile", () => {
   });
   it("eine Zeile je Person ; was niemandem gehört, steht darunter", () => {
     const w = { namen: ["Ada Probe", "Ben Muster", "Ada Probe-Lang"], schichten: ["W|0|1"], folgen: ["Bett für Ada Probe in Haus Süd, Hof 2, 1 Nacht", "Ada Probe fährt bei Cem Test mit", "Ada Probe-Lang fährt bei Cem Test mit", "Unterkunft: Aufgabe an die Abteilung"], rest: 2 };
-    expect(jePerson(w)).toEqual({ personen: [{ name: "Ada Probe", text: "1 Nacht Haus Süd, Hof 2, fährt bei Cem Test mit" }, { name: "Ben Muster", text: "springt ein" }, { name: "Ada Probe-Lang", text: "fährt bei Cem Test mit" }], dazu: ["Unterkunft: Aufgabe an die Abteilung"] });
+    expect(jePerson(w)).toEqual({ personen: [{ name: "Ada Probe", text: "1 Nacht Haus Süd, Hof 2, fährt bei Cem Test mit" }, { name: "Ben Muster", text: "könnte einspringen" }, { name: "Ada Probe-Lang", text: "fährt bei Cem Test mit" }], dazu: ["Unterkunft: Aufgabe an die Abteilung"] });
     expect(freigabeSicht({ wege: [w] }, {}).loesung.satz).toBe("Unterkunft: Aufgabe an die Abteilung. 2 Schichten bleiben offen.");
   });
   it("der Druck merkt sich, ob er auch entschieden hat : dann nimmt das eine « Rückgängig » beides zurück", async () => { for (const frei of [false, true]) { const x = []; await freigabeTun({ id: "a1", weg: WEG, frei, freigeben: async () => true, motor: { wegeTun: async () => ({ eingesetzt: [{ name: "Ada Probe" }], nicht: [], hinweise: [], ergebnisse: [1] }) }, merken: (id, y) => x.push(y), toast: () => {} }); expect(x.at(-1).mitEntscheidung).toBe(!frei); } });

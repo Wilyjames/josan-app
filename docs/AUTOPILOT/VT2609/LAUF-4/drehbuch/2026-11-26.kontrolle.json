@@ -45874,7 +45874,7 @@
     {
      "profil": "gf",
      "schirm": "lohn",
-     "anker": "lohn",
+     "anker": "lohn-ohne-zusage",
      "ort": "Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226)"
     },
     {
@@ -45974,7 +45974,10 @@
    "text": "Geschäftsführung : « Rückgängig » d'une Zusage nachgetragen dans le Lohn-Monat : la réponse d'avant revient, ou rien s'il n'y en avait pas (state:conf2) (zusagenUmzug.antwortenZuruecksetzen), passage du geste",
    "rezept": {
     "schirm": "lohn",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
+    "anker": [
+     "lohn-ohne-zusage"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/OhneZusage.jsx:53 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zusagenUmzug.antwortenZuruecksetzen : ansicht « lohn », chemin « Lohn › Lohn-Monat › Schichten im Plan ohne Zusage › Rückgängig (clé lohn:konstat_monat_1226) »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"

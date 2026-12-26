@@ -7,9 +7,9 @@ import { flussAn } from "../../lib/stimme/gespraech1225.js";
 import { befehl, mitKomma } from "../../lib/stimme/hausSprache.js";
 
 export const OHR_SERVER_SCHALTER = "josan:ohr_server_1225", OHR_SERVER_KEY = "josan:assistent:ohr_server", OHR_SERVER_NEIN = "josan:assistent:ohr_server_nein";
-//  Gemessen am echten Server (TEST, 26.12.2026, 28 Sätze) : Antwort nach 1,4 bis 6,5 s, in Frankfurt im Mittel 2,4 s. Mit 3 s ging jeder dritte Satz verloren, und nach zweien schwieg der Server eine Minute. Nur wer unsicher gehört wurde, wartet so lange.
+//  Gemessen am echten Server (TEST, 26.12.2026, 40 Anfragen) : Antwort nach 1,0 bis 6,5 s, in Frankfurt im Mittel etwa 2,3 s. Mit 3 s ging jeder dritte Satz verloren, und nach zweien schwieg der Server eine Minute. Nur wer unsicher gehört wurde, wartet so lange.
 //  Allein (der Motor des Geräts ist noch nicht da) etwas länger als die Grenze der Funktion selbst (8 s).
-export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 5500, OHR_ALLEIN_MS = 8500, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
+export const OHR_FUNKTION = "wily-hoeren", OHR_WARTET_MS = 7000, OHR_ALLEIN_MS = 8500, HIER_ZUERST_MS = 400, OHR_MAX_S = 30, OHR_TAKT = 16000;
 /** So lange steht der gehörte Satz im Feld, bevor er abgeht ; wer hineintippt, hält ihn an. */
 export const OHR_LESEN_MS = 1200;
 

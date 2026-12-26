@@ -74,7 +74,7 @@ describe("« Mein Überblick » und die Lage", () => {
   const liste = (zeilen, eintraege) => ({ zeilen, eintraege, karten: eintraege });
   it("die Zeilen des Kompass ; was er nicht kennt, steht daneben ; der Lohn zählt mit, auch ohne eigene Karte", () => {
     const l = liste([["lohn:1", "lohn:2"], ["a"], ["b", "c"]], [{ id: "x", ids: ["A"], dringend: true }, { id: "y", ids: ["b"], dringend: false }, { id: "z", ids: ["c"], dringend: true }, { id: "aufgabe:1", ids: [], dringend: true }]);
-    expect(zahlenVon(l)).toEqual({ offen: 3, weitere: 1, rot: 3 });
+    expect(zahlenVon(l)).toEqual({ offen: 3, weitere: 1, weitereRot: 1, rot: 3 });   // weitereRot : « Dazu 1 weiterer Punkt, dringend » (Lot 79)
   });
   it("die Liste selbst sagt dasselbe wie der Kompass", () => {
     const f = radarSicht("chefin", welt).fakten, l = wasLiegtBei({ profil: "chefin", jetzt: Date.parse("2026-12-24T08:00:00Z"), teile: { FILES: { chefin: { faelle: f, abgeglichen: true } } } });

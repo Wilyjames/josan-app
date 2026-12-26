@@ -49,3 +49,10 @@ it("« Fordere vier Helme an » geht an die Materialwirtschaft ; Leute und Nachw
   expect(k("Fordere vier Helme an", "einsatzleiter")).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Vier Helme bereitstellen, bis heute");
   for (const s of ["Fordere vier Helfer an", "Fordere drei Nachweise an"]) expect(k(s, "einsatzleiter"), s).toBe(null); expect(k("Fordere vier Helme an", "material")).toBe(null);
 });
+it("Anschrift, Nachtrag, Reparatur, Fahrt : nie die Karte daneben", () => {
+  const welt = { data: { weeks: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Joris Fernbach" }] } } }, b = (s) => karteRichtig(s, { drole: "einsatzleiter", welt });
+  expect(b("Joris braucht fürs Navi die Straße von seiner Wohnung, leite die weiter")).toBe("Schick Joris Fernbach die Adresse der Unterkunft"); expect(b("Verlängere die Wohnung von Joris um eine Woche")).toBe(null);
+  expect(b("Nachtrag eins Stunden neu zwölf")).toBe("Setz beim Nachtrag N-001 die Stunden auf 12"); expect(b("Neuer Nachtrag, zwölf Stunden")).toBe(null);
+  expect(b("Kannst du für den Kleinwagen 8 die Reparatur anmelden, die muss noch wer genehmigen")).toBe("Leg die Reparatur am Kleinwagen 8 zur Genehmigung vor"); expect(b("Reparatur Kleinwagen 8 genehmigen")).toBe(null);
+  expect(b("Tausch bei der Fahrgemeinschaft den Wagen aus, die morgen früh losfährt, welche Strecke sag ich gleich")).toBe("Gib der Fahrt morgen ein anderes Fahrzeug"); expect(b("Pass die Fahrten dem Plan an")).toBe(null);
+});
