@@ -40,7 +40,7 @@ Une ligne ne passe à ✅ qu'avec sa preuve en production. **Nouveau COORD : tie
 | | Demande | Messages | État et ce qui manque |
 |---|---|---|---|
 | ❌ | Entraîner Wily jusqu'à 95 %, comprendre tout le vocabulaire | 72 à 74, 157, 158, 160, 164, 166, 179, 201 | Pas atteint. L’élève E est fabriqué (1e681f2320c), un essai rouge, à juger par Z0 contre celui en ligne ; lehrerF ensuite. **FONCTIONS-1 et Z0, dès qu’il est meilleur** |
-| 🟡 | Moteur de Wily optimisé | 203 | Premier pas en ligne (67). Attention : phrases ratées 693 → 510 et cartes fausses 117 → 35 sont mesurées au banc, « clé allumée » ; `josan:wily_leser_vorn_1226` est notée éteinte en production (à vérifier par COORD). Manque : vitesse (Z2 afa4c8cfff9), une seule voie. **69 puis 70, S5** |
+| 🟡 | Moteur de Wily optimisé | 203 | Premier pas en ligne (67). Au banc : phrases ratées 693 → 510, cartes fausses 117 → 35, mesurées avec les deux clés du lecteur comme en production (`josan:wily_trainiert_1225` allumée, `josan:wily_leser_vorn_1226` éteinte). Ces phrases ont servi à l’entraînement. Manque : vitesse (Z2 afa4c8cfff9), une seule voie. **69 puis 70, S5** |
 | 🟡 | Wily fait tous les Aufträge et répond à toutes les questions | 14, 23, 73, 122, 149, 150 | Beaucoup en ligne. Relu sur le 67 : environ 33 phrases sur 222 manquent encore, environ 65 reçoivent « la App ne le fait pas ». Partie 1 (8c75149d723) : **69** ; parties 2 et 3 : **70, A1** |
 | ✅ | Nouveau lecteur entraîné allumé | 189 | `josan:wily_trainiert_1225` allumée |
 | ✅ | Marcher aussi sans IA | 100, 157 | en ligne, sur l'appareil |
