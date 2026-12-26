@@ -1,0 +1,8 @@
+### nichtdurch · gutes Netz : {"state:notation":1,"state:durchfuehrung":1,"notifications":1,"event_log":2,"event_log_2026_12":2}
+gut  zustumm  31 s
+gut  zustumm  29 s
+gut  zustumm  29 s
+gut  zustumm  30 s
+ROT  zustumm  state:notation 1 → 0 ; state:durchfuehrung 1 → 0 ; notifications 1 → 0 ; event_log 2 → 0 ; event_log_2026_12 2 → 0
+gut  zustumm  31 s
+ROT  zustumm  ARRÊT page.evaluate: Target page, context or browser has been closed

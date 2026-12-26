@@ -1,0 +1,866 @@
+{
+"a000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Wer kommt morgen nicht.",
+"lp_jetzt": -0.1873940528424951,
+"buero": "Wer kommt morgen nicht.",
+"lp_buero": -0.3235090483966531,
+"mafrage": "Wer kommt morgen nicht.",
+"lp_mafrage": -0.2142666660500542
+},
+"a001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Verr, ist, nest vor allem, oder?",
+"lp_jetzt": -1.3802812730866247,
+"buero": "Wer ist nest vor allem Urlaub?",
+"lp_buero": -0.673773939407567,
+"mafrage": "Wer ist, Nesteu, vor allem, Urlaub.",
+"lp_mafrage": -1.0867848728779248
+},
+"a002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Ich will den Börstellen und Bonnwir haben die Instag.",
+"lp_jetzt": -1.2318182543253842,
+"buero": "Welche Borstelle, Nobenwir, am Dienstag.",
+"lp_buero": -0.6761241116333311,
+"mafrage": "Ich will den Börstellen und von Wir haben den Stöck.",
+"lp_mafrage": -1.2317488560995704
+},
+"a003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Wie viele Leute bauen wir morgen Nord?",
+"lp_jetzt": -0.5958620044908546,
+"buero": "Wie viele Leute bauen wir morgen noch?",
+"lp_buero": -0.5007125366131882,
+"mafrage": "Wie viele Leute bauen wir morgen Nord?",
+"lp_mafrage": -0.5086160188102169
+},
+"a004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Wer hat seine Schichten nicht bestätigt?",
+"lp_jetzt": -0.20771262380476685,
+"buero": "Wer hat seine Schichten nicht bestätigt?",
+"lp_buero": -0.0905514843171174,
+"mafrage": "Wer hat seine Schicht nicht bestätigt?",
+"lp_mafrage": -0.10289092785862844
+},
+"a005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Ich will einen Schaden auf dem Auf.",
+"lp_jetzt": -1.0011552327254247,
+"buero": "Welche Schichtelung, die Schichtelung, überstimmend?",
+"lp_buero": -1.4482280357080064,
+"mafrage": "Ich will das Auto-State auf dem Auf.",
+"lp_mafrage": -1.042324018732484
+},
+"a006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Wer ist gerade kann?",
+"lp_jetzt": -0.7940907754855306,
+"buero": "Wer ist gerade krank?",
+"lp_buero": -0.6247103165329372,
+"mafrage": "Wer ist Gottkank?",
+"lp_mafrage": -0.7223688298513598
+},
+"a007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Was muss den Orghaus?",
+"lp_jetzt": -0.885767980194464,
+"buero": "Was muss den Orghaus?",
+"lp_buero": -0.8630529653048266,
+"mafrage": "Wasmus Tenoraus.",
+"lp_mafrage": -0.6894252110227269
+},
+"a008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Wer kann am Samstagarbeiten.",
+"lp_jetzt": -0.7154108500208948,
+"buero": "Wer kann am Samstagarbeiten.",
+"lp_buero": -0.5282430267169964,
+"mafrage": "Wer kann am Samstagarbeiten.",
+"lp_mafrage": -0.659978986511882
+},
+"a009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "Feldmorgen Jämmert.",
+"lp_jetzt": -0.7548443936140815,
+"buero": "Feldmorgen Jämmert",
+"lp_buero": -0.8797624863772604,
+"mafrage": "Feldmorgen Jämmert.",
+"lp_mafrage": -0.7495341927153247
+},
+"a010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Ich will den Schichten, den Tamm vornehmen.",
+"lp_jetzt": -1.3735514594883251,
+"buero": "Welche Schichten sind am Vorne de Feig?",
+"lp_buero": -0.84219665903624,
+"mafrage": "Welles Schicht, sind wir morgen der Feige?",
+"lp_mafrage": -1.4266102446892204
+},
+"a011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Wie viele überstunden haben wir diesen Monat?",
+"lp_jetzt": -0.2788106638736825,
+"buero": "Wie viele Überstunden haben wir diesen Monat?",
+"lp_buero": -0.22271614017482144,
+"mafrage": "Wie viele Überstunden haben wir diesen Monat?",
+"lp_mafrage": -0.15712629972098582
+},
+"a012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Wer hat eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut eut",
+"lp_jetzt": -0.4280415262876266,
+"buero": "Wer hat heute ge Tankt?",
+"lp_buero": -0.4925399448950438,
+"mafrage": "Wer hat heute ge Tankt.",
+"lp_mafrage": -0.8655343044271392
+},
+"a013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "Vanloft der Neste Tifo App.",
+"lp_jetzt": -0.5521094974590799,
+"buero": "Vanloft der Neste Tifo App.",
+"lp_buero": -0.5622652135598339,
+"mafrage": "Wann läuft der Neste Tiefel App.",
+"lp_mafrage": -0.7273538459902694
+},
+"a014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Gibt es nur Schaden, Schmeldungen.",
+"lp_jetzt": -0.6077226593986202,
+"buero": "Gibt es ne schaden smeldungen.",
+"lp_buero": -0.7914747834860308,
+"mafrage": "Gibt es ne schaden Smeldungen.",
+"lp_mafrage": -0.8678963067969968
+},
+"a015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Welwe, dennunen sind noch nicht besold.",
+"lp_jetzt": -0.5823570417296419,
+"buero": "Welche Schicht, wer sind noch nicht bestätig?",
+"lp_buero": -1.0201342044930903,
+"mafrage": "Welwe, dennunen sind noch nicht besold.",
+"lp_mafrage": -0.5412065527131367
+},
+"b000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Wer kommt morgen nicht?",
+"lp_jetzt": -0.2613961178620632,
+"buero": "Wer kommt morgen nicht?",
+"lp_buero": -0.23934137388308793,
+"mafrage": "Wer kommt morgen nicht?",
+"lp_mafrage": -0.16764973112748857
+},
+"b001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Wer ist Nesteuvorheb im Urlaub?",
+"lp_jetzt": -0.8813665036077304,
+"buero": "Wer ist nest vor ihm Urlaub?",
+"lp_buero": -0.44119991827637317,
+"mafrage": "Wer ist nes tevor ihm, Urlaub?",
+"lp_mafrage": -1.1615444607293204
+},
+"b002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Lallebausch ist ein Leben, ein Leben, ein Dienststück.",
+"lp_jetzt": -1.2396511957949716,
+"buero": "Lalle de Bausch ist alle, in einem Behn, wir haben Dienststück.",
+"lp_buero": -1.170294263101478,
+"mafrage": "Lalle de Bausch ist ein Leben, ein Dienststück.",
+"lp_mafrage": -1.296071983735455
+},
+"b003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Wie viele Leute brauchen wir morgen morgen morgen?",
+"lp_jetzt": -0.700402829226811,
+"buero": "Wie viele Leute brauchen wir morgen morgen morgen?",
+"lp_buero": -0.6115011052551976,
+"mafrage": "Wie viele Leute brauchen wir morgen morgen?",
+"lp_mafrage": -0.6024135789802575
+},
+"b004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Wer hat seine Schicht nicht bestätigt?",
+"lp_jetzt": -0.13039672005254488,
+"buero": "Wer hat seine Schicht nicht bestätigt?",
+"lp_buero": -0.10055397069685962,
+"mafrage": "Wer hat seine Schicht nicht bestätigt?",
+"lp_mafrage": -0.13226886649700972
+},
+"b005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Weldus, Autosted, Auto, Auf, Dem, Auf.",
+"lp_jetzt": -0.6920771069120157,
+"buero": "Weldus autosted, auto auf dem Hof.",
+"lp_buero": -0.8962016101696828,
+"mafrage": "Werdes Auto steht auf dem Hof.",
+"lp_mafrage": -0.5644756425979486
+},
+"b006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Wer ist, wer der Kank?",
+"lp_jetzt": -0.6586473036160728,
+"buero": "Wer ist, wer der Kank?",
+"lp_buero": -0.8383796994473163,
+"mafrage": "Wer ist der Bördekang?",
+"lp_mafrage": -0.9068585856816375
+},
+"b007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Was muss auf den Nordhaus?",
+"lp_jetzt": -0.5399772167099635,
+"buero": "Was muss heute noch aus?",
+"lp_buero": -0.5469103582578034,
+"mafrage": "Was muss?",
+"lp_mafrage": -1.0280246703561875
+},
+"b008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Wer kann am Samstag arbeiten?",
+"lp_jetzt": -0.2655769923063491,
+"buero": "Wer kann am Samstag arbeiten?",
+"lp_buero": -0.21676308116903287,
+"mafrage": "Wer kann am Samstag arbeiten?",
+"lp_mafrage": -0.2311458917042164
+},
+"b009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "fehlt morgen jemand.",
+"lp_jetzt": -0.41944605062377815,
+"buero": "fehlt morgen jemand.",
+"lp_buero": -0.3754177435108133,
+"mafrage": "Felt morgen jemand.",
+"lp_mafrage": -0.5366046950766735
+},
+"b010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.576060344328722,
+"buero": "Welche Schichten sind am Vorne nefeuille?",
+"lp_buero": -0.6042547793630046,
+"mafrage": "Ich habe die Schichtung im Vornein.",
+"lp_mafrage": -1.7981462354924231
+},
+"b011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Wie viele Lüberschstunde, eine gute Wird, diese Monat?",
+"lp_jetzt": -0.9765370135915191,
+"buero": "Wie viele Lüberschichten, denn ein Bonn wird diesen Monat?",
+"lp_buero": -0.692691690005653,
+"mafrage": "Wie viele Lüberschüten denn ein Bonn wird diesen Monat?",
+"lp_mafrage": -0.8821704254035587
+},
+"b012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Wir hatten einen Tag.",
+"lp_jetzt": -1.4212696708035828,
+"buero": "Wer hat heute getan?",
+"lp_buero": -0.2932272322693672,
+"mafrage": "Wir hatten heute getan.",
+"lp_mafrage": -1.1803048613167646
+},
+"b013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "Wann läuft der Nestle TV App.",
+"lp_jetzt": -0.7060762530979805,
+"buero": "Wann läuft der Neste TV App?",
+"lp_buero": -0.7916406934392926,
+"mafrage": "Wann läuft der Neste TV App.",
+"lp_mafrage": -0.6654530739718594
+},
+"b014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Gibt es nur schon des Meldungen?",
+"lp_jetzt": -0.5999630943105877,
+"buero": "Gibt es nur schon des Meldungen?",
+"lp_buero": -0.49271263393248366,
+"mafrage": "Gibt es nur schon das Meldungen?",
+"lp_mafrage": -0.530318162872359
+},
+"b015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.8084007636593162,
+"buero": "Welche Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Schicht, Sch",
+"lp_buero": -0.3353066930532462,
+"mafrage": "Ich bin krank.",
+"lp_mafrage": -1.3340805891643763
+},
+"k000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Willkommen morgen nicht.",
+"lp_jetzt": -0.23358067600031562,
+"buero": "Willkommen morgen nicht.",
+"lp_buero": -0.3493240199582721,
+"mafrage": "Willkommen morgen nicht.",
+"lp_mafrage": -0.22487143884051738
+},
+"k001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Ver ist nicht so, wo heim Urlaub.",
+"lp_jetzt": -0.8713821293172012,
+"buero": "Wer ist nächstig, wo heim Urlaub?",
+"lp_buero": -0.601291242943947,
+"mafrage": "Wer ist nicht so, wo he im Urlaub?",
+"lp_mafrage": -0.7617602932658866
+},
+"k002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Ich habe einen Wundst.",
+"lp_jetzt": -1.6788539327914282,
+"buero": "Welche Boechtelen haben wir andenstatt?",
+"lp_buero": -0.8648875718101644,
+"mafrage": "Wäschhe, bochtellen, haben wir andenstatt.",
+"lp_mafrage": -1.0707487904060733
+},
+"k003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Wie viele Leute brauchen wir morgen noch?",
+"lp_jetzt": -0.24876942739243113,
+"buero": "Wie viele Leute brauchen wir morgen noch?",
+"lp_buero": -0.14764578032220893,
+"mafrage": "Wie viele Leute brauchen wir morgen noch?",
+"lp_mafrage": -0.15080738759647044
+},
+"k004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Wer hat seine Schicht nicht bestätig?",
+"lp_jetzt": -0.3058753991096884,
+"buero": "Wer hat seine Schicht nicht bestätigt?",
+"lp_buero": -0.11877449385292574,
+"mafrage": "Wer hat seine Schicht nicht bestätig?",
+"lp_mafrage": -0.3269713566546806
+},
+"k005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Welches Auto steht heute auf dem Hof?",
+"lp_jetzt": -0.16065757005420522,
+"buero": "Welches Auto steht heute auf dem Hof?",
+"lp_buero": -0.20504882858240342,
+"mafrage": "Welches Auto steht heute auf dem Hof?",
+"lp_mafrage": -0.13145982638770465
+},
+"k006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Wer ist gerade krank?",
+"lp_jetzt": -0.2188230570277205,
+"buero": "Wer ist gerade krank?",
+"lp_buero": -0.12669779222932626,
+"mafrage": "Wer ist gerade krank?",
+"lp_mafrage": -0.250998143072563
+},
+"k007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Wasmus, Hortenohrios.",
+"lp_jetzt": -0.7153750096741142,
+"buero": "Wasmus, Holtenohros.",
+"lp_buero": -0.6405982860867216,
+"mafrage": "Wasmus, Hortenohros.",
+"lp_mafrage": -0.6705487815061841
+},
+"k008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Ich kann am Samstag arbeiten.",
+"lp_jetzt": -0.5485867160029593,
+"buero": "Wer kann am Samstag arbeiten?",
+"lp_buero": -0.39696390988923896,
+"mafrage": "Ich kann am Samstag arbeiten.",
+"lp_mafrage": -0.5960966595998537
+},
+"k009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "Feth Morgen, Yamant.",
+"lp_jetzt": -0.6233902284710089,
+"buero": "Feth Morgen, Yamant.",
+"lp_buero": -0.5857535916566083,
+"mafrage": "Feth Morgen, Yamant.",
+"lp_mafrage": -0.6048366707454635
+},
+"k010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Welche Schichten sind am Wohrenende frei?",
+"lp_jetzt": -0.7550686288343796,
+"buero": "Welche Schichten sind am Morgen in der Frag?",
+"lp_buero": -0.6932355431217287,
+"mafrage": "Welche Schicht sind am Wohrenende frei?",
+"lp_mafrage": -0.8695929012452428
+},
+"k011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Wie viele übechtünden haben wir diesen Mann?",
+"lp_jetzt": -0.7119610028022748,
+"buero": "Wie viele übechtünden haben wir diesen Mann?",
+"lp_buero": -0.6331983769860546,
+"mafrage": "Wie viele überstunden haben wir diesen Mann?",
+"lp_mafrage": -0.5297393643700132
+},
+"k012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Wer hat heute getankt?",
+"lp_jetzt": -0.21285739263144676,
+"buero": "Wer hat heute getank?",
+"lp_buero": -0.16858443886239144,
+"mafrage": "Wer hat heute getankt?",
+"lp_mafrage": -0.12352078367153863
+},
+"k013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "One Luft, den Nechste, two, four, ab.",
+"lp_jetzt": -0.8182434560495778,
+"buero": "One Loof, den Nechte, two fall up.",
+"lp_buero": -0.9954601076308525,
+"mafrage": "Wann Luft den Nechste, Teufel ab?",
+"lp_mafrage": -0.7796290580433262
+},
+"k014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Gip 39, Schaden, Smeldung, Lohnabrechnung.",
+"lp_jetzt": -0.5797150795664321,
+"buero": "Gebt 39, Schaden, Smeldung, Lohnabrechnung.",
+"lp_buero": -0.5571341608252137,
+"mafrage": "Gip 39, Schaden, Smeldung, Lohnabrechnung.",
+"lp_mafrage": -0.5624458841032637
+},
+"k015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Welche Lechungen sind noch nicht besser.",
+"lp_jetzt": -0.620359437124538,
+"buero": "Welche Rechnungen sind noch nicht bestätigt?",
+"lp_buero": -0.28971340374975113,
+"mafrage": "Welche Lechungen sind noch nicht besser.",
+"lp_mafrage": -0.6445788376035758
+},
+"p000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Wer kommt morgen nicht.",
+"lp_jetzt": -0.29681111714109837,
+"buero": "Wer kommt morgen nicht.",
+"lp_buero": -0.3375092260189502,
+"mafrage": "Wer kommt morgen nicht.",
+"lp_mafrage": -0.33131195788864565
+},
+"p001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Vor istnestem, woche im Urlaub.",
+"lp_jetzt": -0.48347125380217304,
+"buero": "Wer ist nevste Woche im Urlaub?",
+"lp_buero": -0.5781337807556121,
+"mafrage": "Wo ist nevste woche im Urlaub?",
+"lp_mafrage": -0.8744076761636927
+},
+"p002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Welchem Baufstellen, Hoben wir am Dienstag.",
+"lp_jetzt": -0.7223968898656687,
+"buero": "Welche Baustellen, Hoben wir am Dienstag.",
+"lp_buero": -0.4816438597485896,
+"mafrage": "Welchem Baufstellen, Hoben wir am Dienstag.",
+"lp_mafrage": -0.7496517236923211
+},
+"p003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Wie viele Leute brauchen wir morgen noch.",
+"lp_jetzt": -0.17330617501310147,
+"buero": "Wie viele Leute brauchen wir morgen noch?",
+"lp_buero": -0.1359114174125041,
+"mafrage": "Wie viele Leute brauchen wir morgen noch?",
+"lp_mafrage": -0.12690092883023496
+},
+"p004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Wor hat seine Schicht nicht bestätigt?",
+"lp_jetzt": -0.24294985590349996,
+"buero": "Wer hat seine Schicht nicht bestätigt?",
+"lp_buero": -0.05522826545212196,
+"mafrage": "Wer hat seine Schicht nicht bestätigt?",
+"lp_mafrage": -0.18103118517364114
+},
+"p005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Welches Auto steht heute auf dem Hof?",
+"lp_jetzt": -0.09987649623049091,
+"buero": "Welches Auto steht heute auf dem Hof?",
+"lp_buero": -0.07066327294700799,
+"mafrage": "Welches Auto steht heute auf dem Hof?",
+"lp_mafrage": -0.08896504355905802
+},
+"p006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Woller ist geraden krank.",
+"lp_jetzt": -0.4393410052079865,
+"buero": "Woller ist geraden krank.",
+"lp_buero": -0.4484321030431719,
+"mafrage": "Woller ist geraden krank.",
+"lp_mafrage": -0.3849793828701764
+},
+"p007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Was muss heute noch raus?",
+"lp_jetzt": -0.3739734597122591,
+"buero": "Was muss heute noch raus?",
+"lp_buero": -0.05102551552424574,
+"mafrage": "Was muss heute noch raus?",
+"lp_mafrage": -0.1943865297307131
+},
+"p008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Wurkan am Samstag Arbeiten.",
+"lp_jetzt": -0.5522209561681516,
+"buero": "Wer kann am Samstagarbeiten?",
+"lp_buero": -0.24875333899950103,
+"mafrage": "Wo kann am Samstag arbeiten?",
+"lp_mafrage": -0.5909551121918413
+},
+"p009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "Fort Morgen, Jemand.",
+"lp_jetzt": -0.6618792579666479,
+"buero": "Fort Morgen, Jemand.",
+"lp_buero": -0.6942170961640397,
+"mafrage": "Fort Morgen, Jemand.",
+"lp_mafrage": -0.6417052482366243
+},
+"p010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Welche Schichten sind am Wochenenden frei?",
+"lp_jetzt": -0.12211873847462601,
+"buero": "Welche Schichten sind am Wochenenden frei?",
+"lp_buero": -0.047810553889985966,
+"mafrage": "Welche Schichten sind am Wochenenden frei?",
+"lp_mafrage": -0.12450466306662716
+},
+"p011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Wie viele überstunden haben wir diesen Monat?",
+"lp_jetzt": -0.2637483192805581,
+"buero": "Wie viele überstunden haben wir diesen Monat?",
+"lp_buero": -0.20450360102454143,
+"mafrage": "Wie viele überstunden haben wir diesen Monat?",
+"lp_mafrage": -0.18368831050423395
+},
+"p012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Vor hat heute getankt.",
+"lp_jetzt": -0.47252209483305796,
+"buero": "Vor hat heute getankt.",
+"lp_buero": -0.44697986575478643,
+"mafrage": "Vor hat heute um den Tankt.",
+"lp_mafrage": -0.45873946536725324
+},
+"p013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "Vanloft der nächste TWV-App.",
+"lp_jetzt": -0.7902563188742591,
+"buero": "Vanloft der nächste TWV-App.",
+"lp_buero": -0.7519046164922991,
+"mafrage": "Wann läuft der nächste TWV App?",
+"lp_mafrage": -0.5204517276693966
+},
+"p014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Gibt es neue Schaden Smerdunen.",
+"lp_jetzt": -0.34698585035104507,
+"buero": "Gebt es neue Schoden Smerdunen.",
+"lp_buero": -0.4227269596874512,
+"mafrage": "Gibt es neue Schoden Smerdunen?",
+"lp_mafrage": -0.37335797374469565
+},
+"p015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Welche Rechnonen sind noch nicht bezahlt.",
+"lp_jetzt": -0.38740095853940576,
+"buero": "Welche Rechnungen sind noch nicht bezahlt?",
+"lp_buero": -0.17210261562765128,
+"mafrage": "Welche Rechnonen sind noch nicht bezahlt.",
+"lp_mafrage": -0.3905957957259408
+},
+"q000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Wir können morgen nicht.",
+"lp_jetzt": -0.6364902129989055,
+"buero": "Wir können morgen nicht.",
+"lp_buero": -0.6696916663588331,
+"mafrage": "Wir können morgen nicht.",
+"lp_mafrage": -0.6535887808684043
+},
+"q001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Wer ist nächste Woche im Urlaub?",
+"lp_jetzt": -0.1806080824319501,
+"buero": "Wer ist nächste Woche im Urlaub?",
+"lp_buero": -0.07083086559129567,
+"mafrage": "Wer ist nächste Woche im Urlaub?",
+"lp_mafrage": -0.1835877179697038
+},
+"q002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Welfion, Baustellen, Haben wir am Dienstag.",
+"lp_jetzt": -0.5112019645029935,
+"buero": "Welche Baustellen, Haben wir am Dienstag.",
+"lp_buero": -0.7644095815986807,
+"mafrage": "Welschung, Baustellen, Haben wir am Dienstag.",
+"lp_mafrage": -0.6130373003342093
+},
+"q003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Wie viele Leute brauchen wir morgen noch?",
+"lp_jetzt": -0.011489054461382351,
+"buero": "Wie viele Leute brauchen wir morgen noch?",
+"lp_buero": -0.008699204803270454,
+"mafrage": "Wie viele Leute brauchen wir morgen noch?",
+"lp_mafrage": -0.00712737586552296
+},
+"q004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Wer hat seine Schicht nicht bestätigt?",
+"lp_jetzt": -0.25245863654410267,
+"buero": "Wer hat seine Schicht nicht bestätigt?",
+"lp_buero": -0.12514197272384936,
+"mafrage": "Wer hat seine Schicht nicht bestätigt?",
+"lp_mafrage": -0.26843723873671127
+},
+"q005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Wer ist Auto? Steht heute mal auf dem Kopf.",
+"lp_jetzt": -0.582528642654546,
+"buero": "Wer ist heute heute auf dem Kopf?",
+"lp_buero": -0.6319399708221222,
+"mafrage": "Wer ist Auto steht heute auf dem Kopf?",
+"lp_mafrage": -0.4252205103203034
+},
+"q006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Wer ist gerade krank?",
+"lp_jetzt": -0.2823742209680468,
+"buero": "Wer ist gerade krank?",
+"lp_buero": -0.11317138265412321,
+"mafrage": "Wer ist gerade krank?",
+"lp_mafrage": -0.39932636321587517
+},
+"q007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Was muss heute noch raus?",
+"lp_jetzt": -0.14875185477776068,
+"buero": "Was muss heute noch raus?",
+"lp_buero": -0.06551260626999168,
+"mafrage": "Was muss heute noch raus?",
+"lp_mafrage": -0.08290814269685777
+},
+"q008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Wir können am Samstag Arbeiten.",
+"lp_jetzt": -0.7582968309271959,
+"buero": "Welche Schichten sind für heute?",
+"lp_buero": -1.4828251088288196,
+"mafrage": "Wir können am Samstag Arbeiten.",
+"lp_mafrage": -0.7583861134398371
+},
+"q009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "Für heute Morgen jemand.",
+"lp_jetzt": -0.5425399344685835,
+"buero": "Felt morgen jemand.",
+"lp_buero": -0.825859889086038,
+"mafrage": "Für heute Morgen jemand.",
+"lp_mafrage": -0.4986688650808461
+},
+"q010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Welche Schichten sind am Wochenende frei?",
+"lp_jetzt": -0.01493330624867507,
+"buero": "Welche Schichten sind am Wochenende frei?",
+"lp_buero": -0.008311708385698098,
+"mafrage": "Welche Schichten sind am Wochenende frei?",
+"lp_mafrage": -0.01229696917427296
+},
+"q011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Wie viele überstunden haben wir diesen Monat?",
+"lp_jetzt": -0.30377036886611614,
+"buero": "Wie viele überstunden haben wir diesen Monat?",
+"lp_buero": -0.2884710894533596,
+"mafrage": "Wie viele überstunden haben wir diesen Monat?",
+"lp_mafrage": -0.2605857215947549
+},
+"q012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Ich habe mich über die Schaden.",
+"lp_jetzt": -1.5850529116384018,
+"buero": "Wer hat noch nicht?",
+"lp_buero": -1.691693024626888,
+"mafrage": "Wachachotum, Betankt.",
+"lp_mafrage": -0.9179147733143513
+},
+"q013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "Wann läuft der nächste TUVA?",
+"lp_jetzt": -0.1469168194337015,
+"buero": "Wann läuft der nächste TUVA?",
+"lp_buero": -0.13830191507552728,
+"mafrage": "Wann läuft der nächste TUVA?",
+"lp_mafrage": -0.130555499317399
+},
+"q014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Wipte z neuen Schaden smeldungen.",
+"lp_jetzt": -0.6971581769905266,
+"buero": "Wiptes, Noem, Schaden, Smedunen.",
+"lp_buero": -0.6230097010862365,
+"mafrage": "Wiptes, Noem, Schaden, Smedunen.",
+"lp_mafrage": -0.5824195862948923
+},
+"q015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Welche Maräuchungen sind noch nicht bezahlt?",
+"lp_jetzt": -0.41464886635003456,
+"buero": "Welche Rechnungen sind noch nicht bezahlt?",
+"lp_buero": -0.09453204872601662,
+"mafrage": "Welche Maräuchungen sind noch nicht bezahlt?",
+"lp_mafrage": -0.4122755199708592
+},
+"r000": {
+"satz": "Wer kommt morgen nicht",
+"jetzt": "Für kontmurken nicht.",
+"lp_jetzt": -1.1580472543695428,
+"buero": "Für kontmurken, nicht.",
+"lp_buero": -1.1244241601781113,
+"mafrage": "Für kontmurken nicht.",
+"lp_mafrage": -1.139059596586224
+},
+"r001": {
+"satz": "Wer ist nächste Woche im Urlaub",
+"jetzt": "Fürst nicht die Fuhri im Urlaub.",
+"lp_jetzt": -0.2165036888054154,
+"buero": "Fürst nicht die Fuhri im Urlaub.",
+"lp_buero": -0.25571492666528384,
+"mafrage": "Fürst nicht die Fuhri im Urlaub.",
+"lp_mafrage": -0.22308047983750465
+},
+"r002": {
+"satz": "Welche Baustellen haben wir am Dienstag",
+"jetzt": "Ich bin ein Schiebosch, die Inhaben, für Landeinsta.",
+"lp_jetzt": -1.205161562671351,
+"buero": "Filschibuschtilinhabin fyrandinstah.",
+"lp_buero": -0.9667605883417439,
+"mafrage": "Filschibuschtilinhabin firlandinstah.",
+"lp_mafrage": -0.8445350545551716
+},
+"r003": {
+"satz": "Wie viele Leute brauchen wir morgen noch",
+"jetzt": "Ich bin ein Föhr.",
+"lp_jetzt": -2.100610808502585,
+"buero": "Fee fiel liliutei brawihin fier murkinnu.",
+"lp_buero": -1.2082870716432021,
+"mafrage": "Fie fiel lüite brawhinn fier mörkinnu.",
+"lp_mafrage": -1.1207314539972635
+},
+"r004": {
+"satz": "Wer hat seine Schicht nicht bestätigt",
+"jetzt": "Ich habe einen Schicht, einen Schicht, einen Schicht.",
+"lp_jetzt": -0.9316316476531313,
+"buero": "Für hat zain, schicht, nacht, bisch, ticht, schicht.",
+"lp_buero": -0.9617262605402702,
+"mafrage": "Ich habe mich über die Schicht, die Schicht, die Schicht.",
+"lp_mafrage": -1.067608488769807
+},
+"r005": {
+"satz": "Welches Auto steht heute auf dem Hof",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.6695861806424415,
+"buero": "Filschi, Sautu, Schtiet, Hüttiluf, Dimhof.",
+"lp_buero": -0.7845420888755719,
+"mafrage": "Filschis Auto, Schicht, Hütteluf, Dimhof.",
+"lp_mafrage": -0.7868475679101123
+},
+"r006": {
+"satz": "Wer ist gerade krank",
+"jetzt": "Für die Stichraadikern.",
+"lp_jetzt": -1.47753000048438,
+"buero": "Vielen Dank.",
+"lp_buero": -0.6862124928070616,
+"mafrage": "Vielen Dank.",
+"lp_mafrage": -0.5422204774828953
+},
+"r007": {
+"satz": "Was muss heute noch raus",
+"jetzt": "Fasmus Huyte, Nuh Rauws.",
+"lp_jetzt": -0.7455156014133566,
+"buero": "Fasmus, Huyte, Nuh, Raußu.",
+"lp_buero": -0.7077860895271701,
+"mafrage": "Fasmus Huyte Nuh Rauws.",
+"lp_mafrage": -0.7596442187232917
+},
+"r008": {
+"satz": "Wer kann am Samstag arbeiten",
+"jetzt": "Für die Körbete.",
+"lp_jetzt": -1.554858179686615,
+"buero": "Fielkannan, Zamstakar, Betten.",
+"lp_buero": -1.1451347264110174,
+"mafrage": "Für die Kanan, Zamsstaker, Betten.",
+"lp_mafrage": -1.2249522012685143
+},
+"r009": {
+"satz": "Fehlt morgen jemand",
+"jetzt": "Fertmurkineement.",
+"lp_jetzt": -1.3281423811806843,
+"buero": "Filtmorekneemend.",
+"lp_buero": -1.3245988047477324,
+"mafrage": "Felt morgen, Eement.",
+"lp_mafrage": -1.3524352132214321
+},
+"r010": {
+"satz": "Welche Schichten sind am Wochenende frei",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.5612604357117739,
+"buero": "Filschie Schichtin sind dann für ihn in die Freie.",
+"lp_buero": -0.9513164664910124,
+"mafrage": "Ich bin ein Schicht, das ist ein Schicht.",
+"lp_mafrage": -1.401116997467639
+},
+"r011": {
+"satz": "Wie viele Überstunden haben wir diesen Monat",
+"jetzt": "Fee Feele, Ibirchtund, Haab, Firdiz, Muna.",
+"lp_jetzt": -0.8688982802023478,
+"buero": "Fee Feele ibirchtundin, Habin, Firdizin, Muna.",
+"lp_buero": -0.8607404802773623,
+"mafrage": "Fee Feele, Ibirchstund, Haab, Firdiz, Muna.",
+"lp_mafrage": -0.8597604233948338
+},
+"r012": {
+"satz": "Wer hat heute getankt",
+"jetzt": "Ich will den Tankbelegger.",
+"lp_jetzt": -1.1248871352829786,
+"buero": "Für hat heute geht'st.",
+"lp_buero": -1.0981322297282137,
+"mafrage": "Fier hat heute geht dannpt.",
+"lp_mafrage": -1.1352244627590982
+},
+"r013": {
+"satz": "Wann läuft der nächste TÜV ab",
+"jetzt": "Ich will den Nichte, die ich habe.",
+"lp_jetzt": -1.4860744967472932,
+"buero": "Fannluft der Nichte, Tiefawab.",
+"lp_buero": -1.0832011429379749,
+"mafrage": "Ich will den Nichte, die ich habe.",
+"lp_mafrage": -1.5498023440459543
+},
+"r014": {
+"satz": "Gibt es neue Schadensmeldungen",
+"jetzt": "Kiebt ist nur ich Schaden, Smehl-Dunen.",
+"lp_jetzt": -0.9884724879732626,
+"buero": "Gebt ist nur ich, Schadens, Meldungen.",
+"lp_buero": -1.0961654238859837,
+"mafrage": "Kiebt ist nur ich, Schadens, Meldungen.",
+"lp_mafrage": -0.9291114565482385
+},
+"r015": {
+"satz": "Welche Rechnungen sind noch nicht bezahlt",
+"jetzt": "Ich bin jetzt nicht mehr.",
+"lp_jetzt": -1.7252084211986969,
+"buero": "Für die Schichten sind noch nicht besser.",
+"lp_buero": -1.162856504046669,
+"mafrage": "Für die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche, die Kirche",
+"lp_mafrage": -0.47051734094412645
+}
+}

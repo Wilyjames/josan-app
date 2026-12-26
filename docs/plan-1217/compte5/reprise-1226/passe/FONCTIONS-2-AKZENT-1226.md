@@ -1,0 +1,71 @@
+# FONCTIONS-2 · accent fort : deux pistes mesurées
+
+26.12.2026, hors ligne, même modèle Whisper turbo que Cloudflare (version int8), voix fabriquées, aucun quota. Bureau : 16 phrases écrites avant le réglage, 6 voix à accent. Mitarbeiter : 24 phrases connues d'anciens essais, 4 voix. 96 sons chacun. Sous −1 de confiance, le texte est vidé comme sur le serveur.
+
+## A. Aide à l'écoute selon le profil, sans nom
+| | aide d'aujourd'hui | aide du profil | gagnées / perdues | p |
+|---|---|---|---|---|
+| Bureau, toutes | 22 | 28 | 7 / 1 | 0,07 |
+| Bureau, sans les phrases proches de l'aide | 16 sur 66 | 17 sur 66 | 2 / 1 | 1,00 |
+| Mitarbeiter, toutes | 22 | 28 | 8 / 2 | 0,11 |
+| Mitarbeiter, sans les phrases proches de l'aide | 18 sur 80 | 21 sur 80 | 5 / 2 | 0,45 |
+
+**Lecture** : au bureau, le gain vient presque tout des phrases qui ressemblent à l'aide. Pour une phrase vraiment neuve, aucun progrès prouvé. Les p comptent chaque son comme indépendant, ce qui est trop favorable. Bon seulement pour y mettre les questions les plus fréquentes.
+
+## B. Deuxième lecture avec un dictionnaire, tant que le moteur de l'appareil n'est pas là
+Le juge `fernSatz1225.js` sait déjà rapprocher les sons, mais sans dictionnaire il croit que « Werfeldtote » est un mot. Aide d'aujourd'hui, appareil muet, dictionnaire de remplacement (`wordfreq`, 120 000 mots) :
+| | juste | bon bouton | deux mauvais boutons | texte faux gardé | pas compris |
+|---|---|---|---|---|---|
+| Bureau, sans | 24 | 4 | 9 | 35 | 24 |
+| Bureau, avec | 28 | 1 | 14 | 20 | 33 |
+| Mitarbeiter, sans | 29 | 13 | 6 | 33 | 15 |
+| Mitarbeiter, avec | 38 | 6 | 13 | 19 | 20 |
+
+**Lecture** : presque moitié moins de textes faux, mais juste + bon bouton ne bouge presque pas (28 → 29, 42 → 44), et il y a plus de mauvais boutons. Ne compte que pour les premières phrases, avant que le moteur de 47 Mo soit chargé.
+
+## Conclusion
+Aucune des deux ne règle l'accent fort. Ces voix fabriquées exagèrent peut-être l'accent : je ne sais pas si 22 sur 96 ressemble à une vraie personne. **Le pas utile est une vraie voix** : dix minutes de vraies phrases, avant tout autre réglage.
+Outils et bruts : `outils/FONCTIONS-2/echt-1226/` (`hBN.json`, `hN3.json`, `zaehl.mjs`, `paar.py`).
+
+## C. Seconde lecture par le lecteur entraîné de Wily (« Meintest du … ? »)
+Mêmes sons, textes de l'aide d'aujourd'hui. Seulement les textes dont le juge n'est pas sûr. Jusqu'à trois boutons ; le deuxième et le troisième seulement s'ils ont au moins 0,08. La bonne classe de chaque phrase a été fixée à la main avant de lire les textes entendus ; 4 sons (« Wir machen jetzt Pause ») n'ont pas de classe et ne comptent pas.
+
+| Sûreté minimale du premier | Bureau, 57 textes : bon bouton / seulement faux / rien | Mitarbeiter, 55 textes |
+|---|---|---|
+| 0 | 34 / 23 / 0 | 43 / 12 / 0 |
+| 0,2 | 30 / 14 / 13 | 42 / 6 / 7 |
+| **0,3** | **29 / 10 / 18** | **37 / 4 / 14** |
+| 0,42 | 27 / 6 / 24 | 32 / 2 / 21 |
+| 0,6 | 15 / 4 / 38 | 30 / 2 / 23 |
+
+Aujourd'hui, le juge des sons seul montre un bon bouton 9 fois au bureau et 14 fois chez le Mitarbeiter. À 0,3 le bon bouton est le premier 25 fois sur 29, et 34 fois sur 37. En moyenne moins de deux boutons.
+
+**À garder en tête**
+- Bon bouton = la bonne SORTE de question. Le jour, le nom ou le nombre peuvent encore être faux.
+- L'app interroge déjà ce lecteur quand elle ne comprend rien. Je n'ai pas mesuré combien de ces réponses elle donne déjà : le gain réel dans l'app est donc plus petit que cet écart, et reste à mesurer.
+- Le seuil 0,3 est lu sur ces mêmes phrases ; à confirmer sur des neuves.
+- Textes vidés sous −1 : le lecteur n'y trouve presque rien (0 sur 21, 2 sur 14 à 0,3). Les vider reste juste.
+Outil : `leser1.mjs`.
+
+## D. Ce que l'app répond déjà à ces mêmes textes (26.12., mesuré)
+Les 112 textes dont le juge n'est pas sûr, passés dans la lecture de l'app (lecteur de Wily allumé). « Juste » = la même réponse que pour la phrase bien écrite, ou la bonne sorte fixée à la main. Mêmes phrases que la partie C, pas des neuves.
+
+| | Bureau, 57 | Mitarbeiter, 55 |
+|---|---|---|
+| Déjà juste | 23 | 32 |
+| Demande avec le bon bouton | 7 | 1 |
+| Autre réponse ou autre carte | 16 | 17 |
+| Pas compris | 11 | 5 |
+
+Ce que les boutons (sûreté 0,3) changeraient, seulement là où l'app se trompe ou ne comprend pas :
+
+| | Bureau, 27 | Mitarbeiter, 22 |
+|---|---|---|
+| Bon bouton | 3 | 11 |
+| Seulement de faux boutons | 8 | 3 |
+| Rien montré | 16 | 8 |
+
+**Lecture** : au bureau, presque aucun gain et plus de faux boutons que de bons : ne pas le construire. Chez le Mitarbeiter, 11 sur 22 rattrapés. Parmi les erreurs du Mitarbeiter, 7 ouvrent une carte « Nachricht » pour une simple question mal entendue (« Von ist meine Nächster Schicht »).
+La partie C annonçait plus, parce qu'elle comptait aussi les phrases que l'app comprend déjà.
+**Pas vérifié** : des phrases neuves ; un vrai Mitarbeiter.
+Outils : `leser2.mjs`, puis `fragen95.test.js` du dépôt, puis `app-zaehl2.mjs`.
