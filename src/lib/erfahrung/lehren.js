@@ -262,6 +262,18 @@ export function lehreGelesen(l) {
   return { ...n, stand: lehreStand(n), schluss: letzterSchluss(n) };
 }
 
+/** La règle, une seule fois : `null` = un champ contredit ; sinon les champs de la portée INCONNUS ici ([] = elle vaut).
+ *  `kontext[f]` : une valeur, ou la liste de toutes celles du chantier (26.12 : deux clients, plusieurs fonctions) — une seule égale suffit. */
+export function geltungFehlt(geltung, kontext, gleich = gleicheGeltung) {
+  const fehlt = [];
+  for (const f of GELTUNG_FELDER) {
+    if (!geltung[f]) continue;
+    const w = Array.isArray(kontext[f]) ? kontext[f] : kontext[f] ? [kontext[f]] : [];
+    if (!w.length) fehlt.push(f); else if (!w.some((x) => gleich(geltung[f], x))) return null;
+  }
+  return fehlt;
+}
+
 /**
  *  LA RELECTURE À LA PRÉPARATION (§4 : « cette leçon réapparaît dans la
  *  préparation, avec une action »).
@@ -292,14 +304,8 @@ export function lehrenFuer({ lehren = null, bereich, kontext = null } = {}) {
   for (const roh of nurListe(lehren)) {
     const l = lehreGelesen(roh);
     if (!l || l.bereich !== b) continue;
-    const fehlt = [];
-    let widerspricht = false;
-    for (const f of GELTUNG_FELDER) {
-      if (!l.geltung[f]) continue;
-      if (!k[f]) { fehlt.push(f); continue; }
-      if (!gleicheGeltung(l.geltung[f], k[f])) { widerspricht = true; break; }
-    }
-    if (widerspricht) continue;
+    const fehlt = geltungFehlt(l.geltung, k);
+    if (!fehlt) continue;
     if (l.stand === "geschlossen") { raus.geschlossen.push({ lehre: l, fehlt }); continue; }
     if (fehlt.length) raus.unklar.push({ lehre: l, fehlt });
     else raus.treffen.push({ lehre: l, fehlt: [] });

@@ -19,7 +19,7 @@ export function LehrenDerWoche({ week }) {
   return (
     <div className="ps-luecken" data-anker="planung.lehren">
       <b>{tt("Lehren für diese Woche")}</b>
-      {l.map((x) => <p key={x.id} className="ps-satz"><b>{orte.filter((o) => o.kunde && o.kunde === x.kunde).map((o) => o.name).join(", ") || x.baustelle}</b>: {x.text}</p>)}
+      {l.map((x) => <p key={x.id} className="ps-satz"><b>{(x.orte || [x.baustelle]).join(", ")}</b>: {x.text}</p>)}
     </div>
   );
 }
