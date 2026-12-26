@@ -21,7 +21,9 @@ const satzAm = (maId, feld, wert, heute) => (tag) => { if (tag === heute) return
 /** Z4 26.12 : der Hinweis steht am Satz selbst. Er ändert und sperrt nichts. */
 export function MindestlohnHinweis({ maId, feld, wert }) {
   const heute = heuteIso(), u = String(feld || "").startsWith("zusatz:") ? null : unterMindestlohn(satzAm(maId, feld, wert, heute), heute);
-  return u ? createElement("small", { className: "hint", role: "note", "data-testid": "unter-mindestlohn", style: { display: "block", whiteSpace: "normal" } }, `⚠ ${u.ab ? `${tt("ab")} ${u.ab.split("-").reverse().join(".")} ` : ""}${tt("unter Mindestlohn")} (${euro(u.grenze)})`) : null;
+  if (!u) return null;
+  const tag = u.ab.split("-").reverse().join("."), ganz = `${tag ? `${tt("ab")} ${tag} ` : ""}${tt("unter Mindestlohn")} (${euro(u.grenze)})`;
+  return createElement("small", { className: "lohn-mindest", role: "note", "data-testid": "unter-mindestlohn", title: ganz, "aria-label": ganz }, [tt("Mindestlohn"), euro(u.grenze), tag ? `${tt("ab")} ${tag}` : ""].filter(Boolean).map((z) => createElement("span", { key: z }, z)));
 }
 
 export default function StundenlohnFeld({ maId, feld, value, ...rest }) {

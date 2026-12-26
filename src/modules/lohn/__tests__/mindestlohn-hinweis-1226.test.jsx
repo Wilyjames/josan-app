@@ -11,7 +11,7 @@ import { versionPruefen, FEHLER } from "../einstellungen/regel.js";
 import { MindestlohnHinweis } from "../stundenlohnFeld.js";
 import { lohnSdAmGesetzt, setLohnSdAm } from "../../../lib/lohn.js";
 const V = (wert, gueltigAb, schluessel = "hinweis.mindestlohn") => ({ id: gueltigAb, schluessel, wert, gueltigAb, grund: "Probe", ts: "2026-12-26T10:00:00Z" });
-const fest = (s) => () => s, hinweis = (p) => renderToStaticMarkup(<MindestlohnHinweis maId="m1" feld="std" {...p} />).replace(/ /g, " ");
+const fest = (s) => () => s, hinweis = (p) => renderToStaticMarkup(<MindestlohnHinweis maId="m1" feld="std" {...p} />).replace(/\u00a0/gu, " ");
 beforeEach(() => { K.an.clear(); lohnEinstellungenAnwenden([]); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-26T10:00:00+01:00")); });
 afterEach(() => { vi.useRealTimers(); setLohnSdAm(null); });
 describe("Mindestlohn", () => {
@@ -31,7 +31,7 @@ describe("Mindestlohn", () => {
   });
   it("der Satz am Schirm : nennt Tag und Grenze ; ein Zusatz ist kein Stundensatz", () => {
     K.an.add(MINDESTLOHN_SCHALTER);
-    expect(hinweis({ wert: 14 })).toMatch(/ab 01\.01\.2027 unter Mindestlohn \(14,60 €\)/); expect(hinweis({ wert: 13 })).toMatch(/⚠ unter Mindestlohn \(13,90 €\)/); expect(hinweis({ wert: 1, feld: "zusatz:150" })).toBe("");
+    expect(hinweis({ wert: 14 })).toMatch(/ab 01\.01\.2027 unter Mindestlohn \(14,60 €\)/); expect(hinweis({ wert: 13 })).toMatch(/title="unter Mindestlohn \(13,90 €\)".*<span>Mindestlohn<\/span><span>13,90 €<\/span><\/small>/); expect(hinweis({ wert: 1, feld: "zusatz:150" })).toBe("");
   });
   it("ist die Erhöhung ab Januar schon eingetragen, warnt nichts", () => {
     K.an.add(MINDESTLOHN_SCHALTER); setLohnSdAm((sd, tag) => (tag >= "2027-01-01" ? { ...sd, loehne: { m1: { std: 14.6 } } } : sd)); expect(lohnSdAmGesetzt()).toBe(true); expect(hinweis({ wert: 14 })).toBe("");
@@ -39,7 +39,7 @@ describe("Mindestlohn", () => {
   it("an : der Lohn setzt die Zahl mit Datum ; dieselbe Zahl noch einmal wird abgelehnt", () => {
     K.an.add(MINDESTLOHN_SCHALTER); const e = { schluessel: "hinweis.mindestlohn", gueltigAb: "2027-01", grund: "Gesetz", bestaetigt: true };
     expect(versionPruefen({ ...e, wert: "15,00" }).version.wert).toBe(15); expect(versionPruefen({ ...e, wert: 14.6 }).fehler).toEqual([FEHLER.GLEICH]);
-    expect(eintragFuer("hinweis.mindestlohn").standard.replace(/ /g, " ")).toBe("13,90 €, ab 01.01.2027 14,60 €");
+    expect(eintragFuer("hinweis.mindestlohn").standard.replace(/\u00a0/gu, " ")).toBe("13,90 €, ab 01.01.2027 14,60 €");
   });
   it("Minijob-Grenze : im Januar gilt 633, 603 bleibt wählbar", () => {
     K.an.add(MINIJOB_2027_SCHALTER); const e = { schluessel: "minijob.grenze", gueltigAb: "2027-01", grund: "Probe", bestaetigt: true };
