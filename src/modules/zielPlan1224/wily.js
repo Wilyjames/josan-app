@@ -72,13 +72,23 @@ const letztes = (wer, jetzt) => { const x = LETZTE.get(klein(wer)); return x && 
 const antwortBauen = (kopf, { karten = [], mehr = [], chips = [] } = {}) => ({ sprache: "de", art: "antwort", kurz: true, saetze: [{ text: punkt(kopf), kopf: true }, ...karten, ...mehr.filter(Boolean).map((t) => ({ text: punkt(t) }))], gesten: [], ...(chips.length ? { vorschlaege: chips.map((t) => ({ text: t, frage: t })) } : {}) });
 const heuteVon = (jetzt) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
 
-/** Le plan que l'app tient : l'état entier (15 sources) s'il est là, sinon les semaines et les noms que Wily a déjà. */
-async function standVon(o, mit) {
+const WARTEN_MS = 20000, ganz = (s) => (s && Array.isArray(s.weeks) && s.weeks.length ? s : null);
+/** Le plan que l'app tient : l'état entier (15 sources). S5 26.12 : pas encore là (l'app vient de s'ouvrir sur Wily, les lectures de fond passent après lui), il est lu maintenant, par le même
+ *  chemin que « Der beste Plan » ; sinon Wily calculait sans absences ni titres, sans le dire. En dernier recours seulement, les semaines et les noms qu'il a déjà : `knapp`, et la réponse le dit. */
+export async function standVon(o, mit, { dazu = null, frist = WARTEN_MS } = {}) {
   if (mit && mit.stand) return mit.stand;
-  try { const s = (await import("../v2/anschluss/appStand.js")).appStand(); if (s && Array.isArray(s.weeks) && s.weeks.length) return s; } catch { /* la lecture de Wily suit */ }
+  try {
+    const { appStand } = await import("../v2/anschluss/appStand.js"); let s = ganz(appStand());
+    if (!s) {
+      const lesen = dazu || (async () => { const [WS, ZF] = await Promise.all([import("../v2/anschluss/wocheSelbst1221.js"), import("../../lib/v2Zufuhr.js")]); await Promise.all([WS.standMitWoche(), Promise.resolve(ZF.v2ZusatzLaden({ an: () => true, sofort: true })).catch(() => null)]); });
+      let uhr = null; await Promise.race([lesen(), new Promise((ok) => { uhr = setTimeout(ok, frist); })]).finally(() => clearTimeout(uhr)); s = ganz(appStand());
+    }
+    if (s) return s;
+  } catch (e) { console.warn("[ziel] der ganze Stand ist nicht gelesen", e); }
   const d = (o.welt && o.welt.data) || {};
-  return Array.isArray(d.weeks) ? { weeks: d.weeks, sd: d.stammdaten || null, verf: null } : null;
+  return Array.isArray(d.weeks) ? { weeks: d.weeks, sd: d.stammdaten || null, verf: null, knapp: true } : null;
 }
+const KNAPP = "Ohne Abwesenheiten und Qualifikationen gerechnet: sie sind hier noch nicht gelesen";
 
 /** Une ligne par plan, telle que Wily la dit : le même chiffre que sur la page. */
 export function planSatz(p) {
@@ -125,9 +135,9 @@ async function zielLesen(o, mit = null) {
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
   const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ...(k.tage.length ? [["Tage", k.tage.map((t) => t.name).join(", ")]] : []), ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
   const annahmen = [...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
-  if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: [...annahmen, ...(r.nachweis ? [r.nachweis] : [])] }) };
+  if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: [...(stand.knapp ? [KNAPP] : []), ...annahmen, ...(r.nachweis ? [r.nachweis] : [])] }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));
-  return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...annahmen, ...(r.nachweis ? [r.nachweis] : []), "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
+  return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...(stand.knapp ? [KNAPP] : []), ...annahmen, ...(r.nachweis ? [r.nachweis] : []), "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
 }
 
 async function nimmLesen(o) {
