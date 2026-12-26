@@ -31,7 +31,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
 import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
 import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
-import { korrekturPruefen } from "./abschluss.js"; import { absageTor, absagenDerWoche } from "./absageTor1226.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js"; import { durchPlanTor, durchPlanTorMasse } from "./planTor.js"; import { krankTagAn, TAG_ANTWORTEN } from "../../lib/krankTagAntwort1224.js"; import { krankTagMelden } from "./krankTag1224.js";   // DURCH-1 (21.11) : la clé du moment, relue au plan du magasin (durchfuehrung:plan_tor_1121, AUS)
+import { korrekturPruefen } from "./abschluss.js"; import { absageTor, absagenDerWoche } from "./absageTor1226.js"; import { folgenVerwerfen, folgenVorlegen, folgenWartenAn } from "./folgenWarten1226.js"; import { krankZurueckMelden } from "./krankZurueck.js"; import { monatZuVorab } from "../abschluss/monatZuKlartext.js"; import { durchPlanTor, durchPlanTorMasse } from "./planTor.js"; import { krankTagAn, TAG_ANTWORTEN } from "../../lib/krankTagAntwort1224.js"; import { krankTagMelden } from "./krankTag1224.js";   // DURCH-1 (21.11) : la clé du moment, relue au plan du magasin (durchfuehrung:plan_tor_1121, AUS)
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -313,7 +313,7 @@ const _durchfuehrungRepositoryRoh = {
     }
     const neuState = { ...S, [k]: { ...alt, ts, schichten } };
     await sSet(DURCH_KEY, neuState);
-    anwenden(neuState);
+    anwenden(neuState); const folgen = folgenLegen({ tag, name, schichtKey, ts, status, grund, maId, maIdEintrag, schichtDatum, akteur, baustelle, notiz });   // Z3 26.12 (netz:nicht_warten_1226, sinon null) : fin du fichier
 
     // §5.2 : « nouvelle entrée Verlauf, correction tardive ou Nachtrag
     // IDENTIFIÉE ». Une correction sur un mois clos ne se noie pas dans les
@@ -349,7 +349,7 @@ const _durchfuehrungRepositoryRoh = {
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); } if (!tagOhneGlocke && antwort !== alteAntwort && (antwort || status !== "durchgefuehrt")) await krankTagMelden({ antwort, tag, schichtKey, name, schichtDatum, akteur });
     }
-    let krankZurueck = null; if (status === "offen" && vorherSt === "nicht_durchgefuehrt" && ((vorherEintrag && vorherEintrag.grundId) || "") === "krank") { try { const { krankDfZuruecknehmenAn } = await import("../abwesenheit/krankDfSchalter.js"); if (krankDfZuruecknehmenAn()) { const { krankAusDurchfuehrungZuruecknehmen } = await import("../abwesenheit/ausDurchfuehrung.js"); const zr = await krankAusDurchfuehrungZuruecknehmen({ name, maId: maIdEintrag, tag: schichtDatum, akteur }); krankZurueck = { zurueckgenommen: !!(zr && zr.ok && !zr.unveraendert), ...(zr && !zr.ok ? { grund: zr.fehler || (zr.fehlt ? "keine offene Krankmeldung" : zr.entschieden ? "schon entschieden" : zr.monatZu ? "Monat geschlossen" : "abgelehnt") } : {}) }; if (zr && !zr.ok) { await melde({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung", prioritaet: "wichtig", id: `krank-df-zurueck:${clean(name)}:${schichtDatum}`, titel: "Durchführung korrigiert — Krankmeldung prüfen", text: `${clean(name)}: ${schichtDatum} — der Befund „Krank gemeldet“ wurde zurückgenommen; die Krankmeldung konnte nicht automatisch storniert werden (${krankZurueck.grund}).`, ziel: { view: "antr" } }); } } } catch (e) { console.warn("[durchfuehrung] Krankmeldung zurück", e); krankZurueck = { zurueckgenommen: false, grund: String((e && e.message) || e) }; } }   /* ba04-8 (P03c) sous read_from["abwesenheit:krank_df_zuruecknehmen"] (AUS = aujourd'hui) : le retour à « offen » d'un constat « nicht durchgeführt — krank » retire sa Krankmeldung krank-df ; porte refusée → cloche Verwaltung. Posé en tête de la ligne : fichier zeilenneutral (LAUF-4) */ await krankZurueckMelden({ vorherEintrag, status, grund, name, schichtDatum, baustelle, akteur }).catch(() => {}); let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") {   /* m1/ba-04 (revue H3) : un « Krank gemeldet » repris le dit à la Verwaltung */ try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}), ...(kr.benachrichtigt === false ? { benachrichtigt: false } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
+    let krankZurueck = null; if (status === "offen" && vorherSt === "nicht_durchgefuehrt" && ((vorherEintrag && vorherEintrag.grundId) || "") === "krank") { try { const { krankDfZuruecknehmenAn } = await import("../abwesenheit/krankDfSchalter.js"); if (krankDfZuruecknehmenAn()) { const { krankAusDurchfuehrungZuruecknehmen } = await import("../abwesenheit/ausDurchfuehrung.js"); const zr = await krankAusDurchfuehrungZuruecknehmen({ name, maId: maIdEintrag, tag: schichtDatum, akteur }); krankZurueck = { zurueckgenommen: !!(zr && zr.ok && !zr.unveraendert), ...(zr && !zr.ok ? { grund: zr.fehler || (zr.fehlt ? "keine offene Krankmeldung" : zr.entschieden ? "schon entschieden" : zr.monatZu ? "Monat geschlossen" : "abgelehnt") } : {}) }; if (zr && !zr.ok) { await melde({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung", prioritaet: "wichtig", id: `krank-df-zurueck:${clean(name)}:${schichtDatum}`, titel: "Durchführung korrigiert — Krankmeldung prüfen", text: `${clean(name)}: ${schichtDatum} — der Befund „Krank gemeldet“ wurde zurückgenommen; die Krankmeldung konnte nicht automatisch storniert werden (${krankZurueck.grund}).`, ziel: { view: "antr" } }); } } } catch (e) { console.warn("[durchfuehrung] Krankmeldung zurück", e); krankZurueck = { zurueckgenommen: false, grund: String((e && e.message) || e) }; } }   /* ba04-8 (P03c) sous read_from["abwesenheit:krank_df_zuruecknehmen"] (AUS = aujourd'hui) : le retour à « offen » d'un constat « nicht durchgeführt — krank » retire sa Krankmeldung krank-df ; porte refusée → cloche Verwaltung. Posé en tête de la ligne : fichier zeilenneutral (LAUF-4) */ await krankZurueckMelden({ vorherEintrag, status, grund, name, schichtDatum, baustelle, akteur }).catch(() => {}); let krankmeldung = null; const folgenEnde = folgen ? folgen.los() : null; if (!folgen && status === "nicht_durchgefuehrt" && grund === "krank") {   /* m1/ba-04 (revue H3) : un « Krank gemeldet » repris le dit à la Verwaltung */ try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}), ...(kr.benachrichtigt === false ? { benachrichtigt: false } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
@@ -423,7 +423,7 @@ const _durchfuehrungRepositoryRoh = {
         ziel: { tab: "plan" },
       });
       // Note de fiabilité : une seule fois par Schicht (refId = la clé).
-      if (maId) { const delta = abzugNachGrundAn() ? ausfallNoteDelta(grund) : -5;   // P85 · QCM K27.4b : sous Schalter EIN, « krank » et « storniert » ne coûtent rien et retirent le point déjà posé (nimmNoteZurueck) ; AUS = −5 comme hier
+      if (folgenEnde) { const f = await folgenEnde; if (f && f.krankmeldung) krankmeldung = f.krankmeldung; if (maId && !noteDelta(grund)) await nimmNoteZurueck(maId, tag, schichtKey); } else if (maId) { const delta = abzugNachGrundAn() ? ausfallNoteDelta(grund) : -5;   // P85 · QCM K27.4b : sous Schalter EIN, « krank » et « storniert » ne coûtent rien et retirent le point déjà posé (nimmNoteZurueck) ; AUS = −5 comme hier
         if (!delta) await nimmNoteZurueck(maId, tag, schichtKey); else try {
           await notationRepository.bewertungEinmalig({
             mitarbeiterId: maId, quelle: "manuell", delta,
@@ -435,7 +435,7 @@ const _durchfuehrungRepositoryRoh = {
       }
       // S63 · L'ÉQUIPAGE PERD SON CONDUCTEUR AVEC LUI (voir le bloc
       // `fahrerAusfall` ci-dessous) — ses passagers, eux, restent.
-      await fahrerAusfall(maId, schichtDatum, {
+      if (!folgen) await fahrerAusfall(maId, schichtDatum, {
         grund: grundLabel(grund) || "Schicht nicht durchgeführt", akteur });
     }
     // ------------------------------------------------------------
@@ -683,3 +683,18 @@ async function cadenasZu(tag, schichtKey) {
 // ============================================================
 export const MASSE_GESEHEN_SCHALTER = "durchfuehrung.masse_gesehen";
 function masseGesehenAn() { try { return schalterAn(MASSE_GESEHEN_SCHALTER); } catch { return false; } }
+
+// ============================================================
+//  Z3 · 26.12.2026 (netz:nicht_warten_1226) — la suite d'un constat négatif, rangée sur l'appareil dès qu'il est posé (folgenWarten1226.js). Mêmes contenus que
+//  dans `setzen` : Krankmeldung, note, conducteur manquant. AUS, ou rien à suivre : null, et `setzen` fait comme hier. Un constat retiré efface la suite en attente.
+// ============================================================
+function noteDelta(grund) { return abzugNachGrundAn() ? ausfallNoteDelta(grund) : -5; }
+function folgenLegen({ tag, name, schichtKey, ts, status, grund, maId, maIdEintrag, schichtDatum, akteur, baustelle, notiz }) {
+  if (!folgenWartenAn()) return null;
+  if (status !== "nicht_durchgefuehrt") { void folgenVerwerfen({ tag, name, schichtKey }); return null; }
+  const delta = noteDelta(grund), warum = [grundLabel(grund), clean(notiz)].filter(Boolean).join(" — "), wo = baustelle ? ` · ${baustelle}` : "", jour = tagIso(schichtDatum);
+  return folgenVorlegen({ tag, name, schichtKey, ts,
+    krank: grund === "krank" ? { name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle } : null,
+    note: maId && delta ? { mitarbeiterId: maId, quelle: "manuell", delta, refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`, notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`, erstelltVon: akteur || "Einsatzplanung" } : null,
+    fahrer: maId && jour ? { maId, tag: jour, grund: grundLabel(grund) || "Schicht nicht durchgeführt", akteur } : null });
+}
