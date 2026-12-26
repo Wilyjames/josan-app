@@ -9,7 +9,7 @@ const LAGER = W("ausgeb\\p{L}*|ausgegeben|bestand|lager|rücknahme|reparatur|inv
 /** Antwort mit zwei echten Wegen ; `null` : davon ist nicht die Rede. */
 export function geraetAb(q, w, { drole = null } = {}) {
   const s = txt(q), wer = (w.personen || [])[0] || ""; if (LAGER.test(s) || (w.personen || []).length > 1) return null;
-  const alles = /(?:^|\s)(?:überall|allen\s+geräten)(?!\p{L})/iu.test(s); if (!(DING.test(s) || alles) || !(AB.test(s) || TRENN.test(s)) || !KONTO.test(s)) return null;
+  const alles = /(?:^|\s)(?:überall|allen\s+geräten)(?!\p{L})/iu.test(s) && W("abmeld\\p{L}*|abgemeldet|\\p{L}*logg\\p{L}*|log|logout|geräten|app|konto|account").test(s) && !W("fahr\\p{L}*|fahrer|fahrten").test(s); if (!(DING.test(s) || alles) || !(AB.test(s) || TRENN.test(s)) || !KONTO.test(s)) return null;
   if (wer && WEG.test(s) && !W("abmeld\\p{L}*|abgemeldet|abzumelden|\\p{L}*logg\\p{L}*|gerät\\p{L}*|zugriff|konto|account|anmeldung").test(s)) return null;   // « schmeiß den Max überall raus, Handy geklaut » : das ist schon die Karte « Zugang sperren »
   if (!wer) return ICH.test(s) ? { kopf: "Auf allen Geräten zugleich meldest du dich ab, indem du dein Passwort neu festlegst.", mehr: ["Melde dich hier ab und tippe beim Anmelden auf „Passwort vergessen“. Du bekommst eine E-Mail mit einem Link.", "Sobald das neue Passwort gilt, sind alle Geräte abgemeldet, auch das alte."], frage: null, chips: [] }
     : { kopf: "Wessen Gerät soll abgemeldet werden?", mehr: ["Die App meldet nicht ein einzelnes Gerät ab, sondern alle Geräte einer Person."], frage: "Sag zum Beispiel: Melde das alte Handy von Max Muster ab", chips: [] };

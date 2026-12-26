@@ -24,3 +24,10 @@ it("« ist der wieder gesund » beendet nichts, « wann zieht sie aus » trägt 
   const r = mundAmt("die rückgabe von der cleo war falsch, mach dit rückgängig und buch vier baken statt vierzehn", o("material")); expect(r.kopf).toMatch(/4 statt 14/u); expect(r.chips.at(-1).frage).toMatch(/Aufgabe an: Rückgabe von Cleo/u);
   expect(A.satzVon("heizung im bad kaputt, sag dem vermieter bescheid", "unterkunft", F)).toBe("Melde ein Problem in der Unterkunft: Heizung im bad kaputt, Vermieter informieren");
 });
+it("eine Sperre ist keine Ausgabe, und was die App nicht dauerhaft führt, sagt Wily", () => {
+  expect(A.karteVon("Alba kriegt keine Lampe mehr ausgehändigt, bis die alte wieder da ist, schreib das dazu", "material", F)).toBe("aufgabe"); expect(A.karteVon("Gib Alba noch eine Handlampe", "material", F)).toBe("ausgabe_geben");
+  expect(mundAmt("den Piet als Fahrer überall raus, der darf nicht mehr fahren", o("fahrgemeinschaft")).kopf).toMatch(/Fahrt für Fahrt/u); expect(mundAmt("Dario kommt künftig immer mit dem eigenen Auto", o("fahrgemeinschaft")).kopf).toMatch(/nicht dauerhaft/u);
+  expect(A.satzVon("Nimm Dario morgen aus der Fahrgemeinschaft", "fahrgemeinschaft", F)).toMatch(/^Nimm Dario/u); expect(A.satzVon("kilometerstand kaschta zwoi?", "fuhrpark", F)).toBe("⇢fz-f9 Kilometerstand vom Kastenwagen 2");
+  expect(A.satzVon("cleo wann zieht aus und wer kommt nach ihr in das bett", "unterkunft", F)).toMatch(/#nachfolge$/u);
+});
+
