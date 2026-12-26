@@ -1,0 +1,10 @@
+/* 26.12.2026 · CSS-BUERO : « Vorschlag » se voit avant de lire (étiquette pleine, phrase, cadre en pointillé), clair et sombre. */
+.vsm:not(#_) { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; min-width: 0; margin: 0 0 .5rem; font-size: var(--fs-sm); font-weight: 400; line-height: 1.4; color: var(--tx-body); }
+.vsm:not(#_) > b { display: inline-block; flex: none; margin: 0; padding: .125rem .625rem; border-radius: 999px; background: #ecd391; color: #101d31; font-size: var(--fs-sm); font-weight: 650; line-height: 1.4; }
+.vsm:not(#_) > span { display: inline; flex: 0 1 auto; min-width: 0; color: inherit; font: inherit; }
+[data-vorschlag]:not(#_):not(#_):not(#_) { border: 1px dashed var(--akzent-tx); }
+.loes[data-vorschlag]:not(#_):not(#_) { padding: .75rem; border-radius: .875rem; }
+.zfg[data-vorschlag]:not(#_):not(#_):not(#_) { margin-block: .5rem; padding: .75rem .875rem; border-radius: .875rem; }
+/* Solange gelesen wird, sind die Knöpfe noch nicht zu sehen (Loesungen.jsx) : die Marke auch nicht, sie stünde über nichts. */
+.loes[data-liest][data-vorschlag]:not(#_):not(#_):not(#_) { border-color: transparent; }
+.loes[data-liest] > .vsm:not(#_) { visibility: hidden; }
