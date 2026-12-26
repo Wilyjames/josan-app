@@ -4,6 +4,10 @@
    Getauscht wird nie unter dem Finger und nie in einer Probe: teile/e1-direkt.js sagt, ob gerade frei ist. */
 (() => {
   const K = DIREKTKERN, SEITE = 'stadt.html', PAUSE = 4000, UHRALT = 900000, GEDULD = 30000, SAUM = 260;
+  /* Klingelt es ohne Ende, baut sich die Stadt nicht alle vier Sekunden neu auf (26.12.2026: jeder Aufbau hält zwei Städte zugleich im Speicher, das trägt ein Telefon nicht lange).
+     Die ersten SCHNELL Wechsel einer Minute kommen wie immer sofort, danach einer je LANGSAM ms, immer mit dem neuesten Stand. Hat gerade jemand etwas getan (EBEN), gilt wieder PAUSE: Das eigene Ergebnis wartet nicht. */
+  const SCHNELL = 5, LANGSAM = 30000, EBEN = 10000; let wechsel = [];
+  const pause = () => { const n = Date.now(); wechsel = wechsel.filter(t => n - t < 60000); return wechsel.length < SCHNELL || n - (window.PSBUEHNE.beruehrt || 0) < EBEN ? PAUSE : LANGSAM; };
   const herkunft = location.origin, app = window.parent !== window ? window.parent : null, text = document.getElementById('buehneText');
   let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, takt: '', ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0, auto = null, dran = null, recht = null, vorab = null;   // vorab { p, fertig }: eine Lesung, die schon aufgebaut wird, damit „Was ist neu?“ (neuer-stand.js) sie prüfen kann ; getauscht wird sie erst mit einem Ja
   const anApp = m => { if (app) app.postMessage({ von: 'josan-planspiel', ...m }, herkunft); };
@@ -47,7 +51,7 @@
   }
   function um(a, n, sicht) {
     neu = null; jetzt = n; vorab = null; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
-    n.el.className = ''; n.el.dataset.ab = performance.timeOrigin + performance.now(); n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
+    n.el.className = ''; n.el.dataset.ab = performance.timeOrigin + performance.now(); n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); wechsel.push(zuletzt); zwang = 0; sag('');
     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
     if (recht) n.el.contentWindow.postMessage(recht, herkunft); if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto); else ersatz(n);
@@ -73,7 +77,7 @@
     if (neu && neu.p !== offen && !(vorab && vorab.p === neu.p)) { const r = neu; neu = null; weg(r); }   // unterwegs ist Neueres gekommen ; was gerade zur Entscheidung vorliegt, bleibt
     const f = zwang ? '' : jetzt.api.frei();
     if (neu && neu.api) { if (!f) return tausche(); }
-    else if (!neu && offen && ((vorab && vorab.p === offen) || (!f && (zwang || Date.now() - zuletzt >= PAUSE)))) lade(offen);
+    else if (!neu && offen && ((vorab && vorab.p === offen) || (!f && (zwang || Date.now() - zuletzt >= pause())))) lade(offen);
     uhr = setTimeout(schau, 250);
   }
   let nr = 0;
