@@ -9,6 +9,8 @@ dazu(lies(`${H}gefahr.txt`), 1, 3); dazu(lies(`${H}harmlos.txt`), 0, 3);
 // Alle Aufträge und Fragen, die Wily kennt : keine Gefahr. Was selbst nach Notfall klingt, bleibt draußen.
 const HEISS = /unfall|verletz|blut|notruf|112|gestürzt|gefallen|umgekippt|brennt|feuer|rauch|qualm|gasgeruch|stromschlag|oberleitung|beinahe|achtung|gefahr|hilfe|kippt|rutsch|gesperrt/iu;
 const viele = []; for (const d of ["src/__tests__/wily-1224/redeweisen1225", "src/__tests__/wily-1224/redeweisen1225/serie2"]) for (const f of readdirSync(join(W, d)).filter((x) => x.endsWith(".tsv"))) for (const z of lies(join(d, f))) { const [k, , s] = z.split("\t"); if (s && !/^(?:[^\t]*(?:problem|unfall|beinahe|notfall|gefahr|panne|anliegen))/iu.test(k) && !HEISS.test(s)) viele.push(s); }
+// Fragen und Bitten aus dem Übungsheft des großen Lesers : jede dritte im Büro, jede in der App der Mitarbeiter. « darf ich den sprinter fahren » ist keine Gefahr.
+{ let n = 0; for (const z of lies("scripts/wily-trainiert-1225/saetze.tsv")) { const [k, , s] = z.split("\t"), ma = /^ma/u.test(k); if (!s || /problem|unfall|beinahe|notfall|gefahr|panne|anliegen|nix/iu.test(k) || HEISS.test(s)) continue; n += 1; if (ma || n % 4 === 0) viele.push(s); } }
 dazu(viele, 0, 0.3);
 const zufall = (() => { let a = 7; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 const mischen = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };

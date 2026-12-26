@@ -74,7 +74,7 @@ export function gefahrLage(roh) {
   return null;
 }
 /** Das geübte Ohr (gefahrOhr1226.js) hört, was keine Lage kennt. Auf der Baustelle ab `ruft` die Warnung, ab `fragt` die Frage ; im Büro spricht kaum jemand aus dem Gleis, dort erst sehr sicher. */
-export const OHR = { ruft: 0.5, fragt: 0.3, buero: 0.9, lage: 0.1 };
+export const OHR = { ruft: 0.42, fragt: 0.22, buero: 0.9, lage: 0.1 };
 const FEST = /^[^:]{2,90}:\s/u, RUF = /^\s*(?:hilfe|notfall|achtung|dringend|gefahr)\s*:/iu, ALLGEMEIN = `Geht sofort aus der Gefahr, alle weg von dort. ${AUFSICHT} ${NOTRUF}`;
 const vorbei = new Set(), kern = (s) => String(s || "").trim().replace(/[\s.!]+$/u, ""); setzen(gewichte);
 /** « Keine Gefahr: … » : der Knopf unter der Frage ; der Satz geht danach seinen gewohnten Weg. */
@@ -84,7 +84,7 @@ export function gefahrHoeren(roh, { rolle = null, namen = [] } = {}) {
   const s = kern(roh); if (!s || vorbei.has(s) || s.length > 400) return null; const ruf = /^Gefahr: (.+)$/su.exec(s); if (ruf) return { art: gefahrLage(ruf[1]) || "allgemein" }; if (FEST.test(s) && !RUF.test(s)) return null;
   if (/(?:keiner|keinem|niemand\p{L}*|nix|nichts|nischt)\s+(?:ist\s+|is\s+)?(?:schlimmes\s+)?(?:verletzt|passiert|kaputt)/iu.test(s) && !/fast|beinah|haar|knapp/iu.test(s) || /^(?:mein|unser|der)?\s*(?:zug|bus|bahn|ice)\s+(?:steht|hängt|fällt|hat|kommt)\s.*(?:stunden?|minuten?|min|verspätung|aus)$/iu.test(s)) return null;
   const p = klingtNachGefahr(roh, namen), draussen = !rolle || rolle === "teamleiter", lage = gefahrLage(roh); if (lage && p >= OHR.lage) return { art: lage };
-  if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
+  if (!draussen) return p >= OHR.buero && !/\?\s*$/u.test(s) ? { art: "allgemein" } : null; const ab = /\?\s*$|^(?:wer|wen|wie|wann|wo|warum|welche\p{L}*|darf|kann|kriegt?|bekomm\p{L}*|muss)\s/iu.test(s) ? 0.15 : s.split(/\s+/u).length < 5 ? 0.12 : 0;   // vier Wörter sagen dem Ohr wenig
   return p >= OHR.ruft + ab ? { art: "allgemein" } : p >= OHR.fragt + ab || lage ? { zweifel: true } : null;
 }
 /** { kopf, frage, chips, zweifel? } oder null. rolle : null = Mitarbeiter, sonst das Profil. */

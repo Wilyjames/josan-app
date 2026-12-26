@@ -2640,6 +2640,7 @@ adresse bitte
 adresse geändert neue straße ist musterweg 9
 adresse nochmal schicken
 adresse stimmt nicht
+akku ist bei kälte immer gleich leer brauch zwei ersatz
 akku ist leer
 akku von der warnanlage leer
 akkus sind alle bitte neue
@@ -2772,10 +2773,13 @@ bedarf für gleis beispiel: drei helfer am donnerstag
 bedarf gleis beispiel: 1 bagger ab montag
 bedarf melden: 1 SAS für bahnhof muster am freitag
 bedarf melden: gleis beispiel, 4 sipo am samstag
+bei acht grad minus geht der akku so schnell leer
 bei anna stimmen die stunden, kannst freigeben
 bei anna war gestern alles wie geplant
 bei ben gestern einfach die geplante zeit nehmen
 bei bus 6 leuchtet die motorlampe
+bei dem regen brauchen wir regenjacken für sechs mann
+bei dem wind brauchen wir winterhandschuhe ungefähr zehn paar
 bei linus stimmt die pause von gestern nicht
 bei max gestern alles nach plan, trag ein
 bei max verlängert sich die krankheit bis montag
@@ -2928,6 +2932,7 @@ brauche gehörschutz
 brauche montag einen wagen
 brauche morgen einen transporter
 brauche nachweis für die krankenkasse
+brauche neue sicherheitsschuhe die alten sind durchgelaufen
 brauche tankgeld bis 80 euro
 brauchen dringend diesel für den bagger
 brauchen dringend noch einen sicherungsposten
@@ -2935,6 +2940,7 @@ brauchen einen sipo mehr
 brauchen für die maßnahme in bahnhof muster noch 5 tage mehr
 brauchen in bahnhof muster 3 sipo für montag, bedarf anlegen
 brauchen mehr absperrband
+brauchen warme socken und handwärmer für die nacht
 bremsen quietschen
 bringt bitte noch 10 pylonen mit
 bruno hat ne au bis 8.1.
@@ -2995,6 +3001,7 @@ das dixi ist voll bitte abholen lassen
 das gerüst wird morgen abgeholt, miete läuft sonst weiter
 das haben wir gelernt in bahnhof muster: früher bestellen
 das horn für die probe liegt geladen im regal
+das knie von der hose ist aufgescheuert
 das mess gerät muss zur kali brierung schick es bitte ein
 das spiel gestern war ein krimi fast wäre ich vom sofa gefallen
 das werkzeug aus dem gleis haben wir vollzählig ein gesammelt und gezählt
@@ -3007,6 +3014,7 @@ dat Toor is to un nüms dor
 dat Tor es zo, wat maache mer
 dat Water för de Kaffemaschin is all
 dat funkjerät is in de wäsch jelandet, is hin
+dat is koolt wi bruken Handschen
 dat regent as dull, wi sitt in 'n Bus
 dat tor is dicht un keener da
 de Bautsleiter will di spreken
@@ -3016,6 +3024,7 @@ de Diesel is widder teurer worre
 de Gleisbau Lehrgang in Testdorf war subber
 de Heizlüfter geht net, is d Stecker locker?
 de Jens kommt jeden morgen zu spät, das kotzt mich an
+de Jungs bruken dickere Jacken bi de Küll
 de Lamp geiht nich mehr, ik bring se trüch
 de Schien is getauscht un abgenomme alles bassd
 de Schoh sünd to lütt kann ik se tuuschen
@@ -3061,6 +3070,7 @@ der dieter erzählt wieder von früher wie sie ohne helm gearbeitet haben
 der drucker im lager hat kein papier mehr
 der fahr karten automat am bahnhof war kaputt ich hab im zug bezahlt
 der grill abend fällt ins wasser wir verschieben auf den zwölften
+der heizlüfter im container ist zu schwach
 der hubschrauber rund flug war das geschenk zum jubiläum
 der hund vom vermieter is mega süss
 der kollege vom früh dienst hat die strom rechnung der unterkunft mit gebracht
@@ -3076,6 +3086,7 @@ der monteur kommt wegen dem defekten tor am mon tag vormittag
 der neue ist da
 der neue versteht kein deutsch
 der plan sieht vor dass wir erst nach der letzten s bahn ins gleis gehen
+der reißverschluss von der jacke ist kaputt
 der sakra ist nicht da
 der scan gehört zu gleis beispiel
 der scan gehört zu musterstadt
@@ -3112,6 +3123,7 @@ die ablösung ist noch nicht da
 die abweichung in beispielhausen ist schwer
 die adresse von musterstadt stimmt nicht, richtig ist bahnhofstraße 3 in 12345 musterstadt
 die alte leiter haben wir aus gemustert weil eine sprosse fehlt
+die arbeitshose hat ein loch am bein
 die aufgabe dauert noch bis freitag
 die aufgabe hab ich gemacht
 die aufgabe hab ich geschafft
@@ -3144,6 +3156,7 @@ die heizung bollert die ganz nacht un geht net aus
 die heizung im bau wagen geht wieder nachdem der haus meister da war
 die heizung in de bud geht widder net
 die jungs sollen morgen ihre ausweise mitbringen, gib das weiter
+die jungs wollen mützen für unter den helm
 die kaffee maschine ist kaputt das ist eine katastrophe sag ich dir
 die lampen von gestern liegen noch in testdorf soll wer abholen
 die leistungsnachweise aus probeheim fehlen immer noch
@@ -3174,9 +3187,11 @@ die schicht von ben gestern hat nicht stattgefunden
 die schiene an meinem gardinen brett ist runter gekommen hast du einen dübel
 die schienen für nächsten monat sind ge liefert und liegen neben dem lager
 die schranke am firmen park platz klemmt ich komme nicht raus
+die sohlen sind durch bei meinen schuhen
 die sperrung ist ab morgen gültig, sag das den vorarbeitern
 die stunden von dario passen, freigeben
 die teeth vom greifer sind stumpf das sollte mal gemacht werden
+die thermoskanne ist undicht
 die toilette fehlt
 die truppe in bahnhof muster soll wissen dass der kran erst mittags kommt
 die unter weisung nächste woche dauert das wirklich den ganzen tag
@@ -3199,6 +3214,7 @@ dr Feierlescher im Bus is abgeloofn wer dauscht den
 dr Verbandskaschte ghört mol wieder uffgfüllt
 dr Zug isch abgfahre für die Beförderung sagt mei Chef
 drei absperrgitter sind kaputt in musterstadt
+drei jacken in xl und zwei in m für die neuen
 du wily mir fehle zwee mann heit in musterstadt
 dusche geht nich
 dusche verstopft
@@ -3243,6 +3259,7 @@ erteile ben den auftrag, die baken zu kontrollieren
 es fehlen 5 absperrgitter
 es fehlen noch leistungsnachweise, bitte anmahnen
 es gab eine abweichung in bahnhof muster, der sipo stand falsch
+es ist sau kalt gibt es warme unterwäsche von der firma
 es schifft wie sau do drauß
 et rähnt wie verröck
 eva fährt mich
@@ -3303,6 +3320,7 @@ frei vom 5. bis 9. april bitte
 freitag bitte nicht einplanen
 freitag brauch ich frei für umzug
 freitag passt mir nicht
+frig mare am nevoie de jacheta groasa
 frist für die maßnahme um 10 tage verlängern
 frohe weihnachten an alle
 früher hab ich mir mal den Finger geschnitten da war ich beim alten Betrieb
@@ -3325,6 +3343,7 @@ gebrochene Schiene von letzter Woche ist repariert
 geh heute früher, 13 uhr
 geht klar für morgen
 geht montag nicht aber dienstag
+gehörschutz ist kaputt brauch neuen
 geld für hotel ausgelegt 80 euro
 geld is noch nicht da
 gelernt: nie ohne ersatzakku losfahren, als lektion
@@ -3415,6 +3434,7 @@ hab neue bankverbindung
 hab neuen ausweis
 hab neuen führerschein
 hab neues handy
+hab nur noch eine hose und die ist hin
 hab privat getankt 40 euro
 hab samstag gearbeitet steht nicht drin
 hab seit zehn stunden dienst ich brauch ablösung
@@ -3443,6 +3463,7 @@ habt ihr noch Dampf für ne Überstunde am Samstag
 hak die stunden von anna ab
 halber tag urlaub am freitag
 hallo, ich bin jetz do, et is nur noch keiner he
+handschuhe haben löcher schick neue
 handschuhe sind alle
 handschuhe sind durch
 handschuhe zerrissen brauche größe 9
@@ -3463,10 +3484,12 @@ heizung im zimmer aus
 heizung kalt seit gestern abend bitte hausmeister
 heiße jetzt anders, hab geheiratet
 heiße jetzt müller
+heißer tee wäre gut bei der kälte
 helm an max ausgegeben
 helm aufkleber abgegangen, egal oder neu?
 helm hat einen riss
 helm is hin
+helm ist alt der riemen ist gerissen brauch neuen
 helm liegt noch bei dir im kofferaum
 helm passt nicht
 helm von max wieder da
@@ -3477,6 +3500,7 @@ heute fehlt anna, die ist krank gemeldet
 heute früh angefangen schon um fünf
 heute halb sieben bis drei
 heute hatte ich nur büro kram und telefonate
+heute ist es bitterkalt die leute brauchen dickere jacken
 heute länger, bis 18 uhr
 heute net komme, zahn gezogen
 heute nur bis mittag gearbeitet
@@ -3500,6 +3524,8 @@ horn akku läd noch, morgen voll
 horn geht nicht
 hosch du mein Helm gseha
 hoscht du die Nummer vum Vermesser
+hose kaputt größe 52 bitte
+hose loch chef neue hose
 hotel in testdorf für 2 bis freitag verlängern
 hotel sagt keine buchung
 hä, es koiner do, wo seid ihr alle
@@ -3512,6 +3538,7 @@ hör auf mir jeden abend zu schreiben
 hör auf mir jeden morgen das wetter zu schicken
 hüüt is dat bannig koolt
 i bin scho do
+i brauch a neie hosn de oide is am knia hi
 i hab s tagebuch vergessa, mach i heit obend
 i han mi in dr Kantine fascht verschluckt vor Lache über den Witz
 i hob Kopfweh i geh heit a bissl eher hoam
@@ -3602,6 +3629,7 @@ ich wollte nur sagen dass alles ruhig war in der nacht schicht
 ick brauch neue Handschuhe die alten sind durch
 ick brauch neue batterien fürs signalhorn, lager is leer
 ick brooch ma ne Bescheinijung für de Bank
+ick brooch ne neue Hose die hier is am Knie uff
 ick geh ma eene roochen
 ick hab Fieba kann morjen nich
 ick hab die Flex verliehen an Falk
@@ -3647,12 +3675,14 @@ isch bin do, awwer de schlissel fehlt
 isch bin krank alter komm nich
 isch bin krankgeschriwwe bis Freidach
 isch bin widder fit un kumm morje
+isch brauch e neii Hos, die alt is dorsch
 isch find die einfahrt net
 isch hab de beleg verlorn, so e mischt
 isch hon mei Stunne noch net eigetraache
 ist der bagger vollgetankt
 ist die kantine in auen stadt am freitag offen
 ist zeiten heute ok
+jacke am ärmel gerissen brauch ersatz
 jacke größe L brauch ich
 jacke zu klein brauch XL
 jo moin, ik bün nu dor
@@ -3660,6 +3690,7 @@ joris tauscht mit mir am 28.
 joris war gestern gar nicht da
 kaffee alle, wer kauft neuen
 kalender eintrag für tüv gemacht
+kalt hier handschuh kaputt neu bitte
 kann am samstag nicht wegen hochzeit
 kann das gerät nicht einschalten
 kann den schein erst montag bringen
@@ -3723,6 +3754,7 @@ kannst du mir den treff punkt für die nacht schicht noch mal durch geben
 kannst du mir die Bremsprobe von letzter Woche raussuchen
 kannst du mir erklären was der unterschied zwischen sicherungs aufsicht und posten ist
 kannst du mir sagen wo das formular für die fahrt kosten ist
+kannst du winterjacken bestellen fünf stück größe L
 kannste max sagen er soll bis morgen das material zählen, als aufgabe
 kanst du mich um 15 uhr an den anruf erinern
 kastenwagen 1 ist beim ausparken gegen den poller gekommen
@@ -3952,6 +3984,7 @@ mei Kindle isch krank i muaß dahoim bleiba
 mei Stundazettel han i ins Fach gleggt
 mei Zuch fällt aus isch nemm de nächsde
 mei fraa hot de schlüssel mitgenumme, komm später
+mei hos is durch am knia
 mei kreiz, i konn heid nix lupfa
 mei lamp is kabutt
 mein Hund hat die Unterweisungsmappe angeknabbert
@@ -3979,16 +4012,19 @@ meine frau is notfallkontakt 0151 0000000
 meine frau ist jetzt mein notfallkontakt 0151 0000001
 meine frau kommt am wochen ende kann ich ein doppel zimmer haben
 meine handynummer hat sich geändert auf 0151 0000003
+meine hose ist am knie durch ich brauch eine neue
 meine lampe leuchtet nicht mehr
 meine nummer ist nicht mehr aktuell
 meine pause heute war eine stunde
 meine sakra prüfung läuft ab
 meine schuhe sind durch, 43 bitte
+meine stiefel sind nass und die sohle ist lose
 meine stunden heute 6 bis 14 uhr
 meine stunden vom 23. bitte ändern auf 6 bis 14
 meine stunden vom november stimmen net
 meine stunden von gestern fehlen
 meine tochter ist geboren
+meine warnjacke ist dreckig und zu dünn für den winter
 meine weste ist verdreckt brauche neue
 meine zeit von gestern stimmt net war länger
 melde abweichung in gleis beispiel: funk ausgefallen
@@ -4007,12 +4043,15 @@ mich nicht einplanen am 6. januar
 mien Auto springt nich an, haalt mi een af
 mien Stünnen sünd nich richtig
 migräne heute geht nix
+minus fünf grad und wir haben nur dünne westen
 mir brauchet no zwoi Signalhörner fürs Lager
 mir brennt die Frage unter den Nägeln ob ich Urlaub kriege
+mir bräuchtet no fünf warme jacka
 mir fehlen 2 stunden vom freitag
 mir fehlt der mittwoch in der abrechnung
 mir fehlt ein sipo
 mir fehlt oiner fir d nachtschicht am dienschtag
+mir frieren hier alle können wir thermohosen kriegen
 mir ganget jetzt Mittag essa
 mir han Fierovend, alles opjerümp
 mir hend heit bloß Schwella zählt sonscht nix
@@ -4124,6 +4163,7 @@ nächste woche hab ich keine zeit
 nächste woche nachtschicht oder tag
 nächsten samstag kann ich einspringen
 ob es im januar wohl wieder kurz arbeit gibt
+ohrstöpsel sind alle
 ok für montag
 ol geerdet 22:14 alles gut
 oma gestorben beerdigung donnerstag
@@ -4157,6 +4197,7 @@ rechnung tanken hängt am brett
 regen seit zehn uhr wir stehen
 regen wir machen pause
 regenhose
+regenhose hat riss am bein
 regenjacke undicht
 reifen am anhänger poröß, vor nächster fahrt tauschen
 reifen platt
@@ -4292,8 +4333,11 @@ schreib mir für gestern 9 stunden auf
 schreib udo bring das kabel mit
 schreib udo ich bin gleich da
 schreib zur aufgabe dazu: material kommt erst dienstag
+schuh kaputt wasser rein größe 43
 schuhe drücken
+schuhe sind durch sohle geht ab
 schulung signale war mega langweilig lol
+schutzbrille verkratzt sehe schlecht damit bitte neue
 schutzhelm gebrochen
 schweissgerät muss zum service, plakette abgelaufen
 seghe kaputt neue Säge bestellen bitte
@@ -4318,6 +4362,7 @@ sofortmaßnahme bahnhof muster: zaun aufgestellt
 sofortmaßnahme: stelle abgesperrt und beschildert
 sonntag hab ich zeit falls ihr wen braucht
 sonntag lieber nicht arbeiten
+soğuk çok jacke dünn neue jacke bitte
 sperrpause ist kürzer bis vier statt fünf
 sperrung für nächste woche abgesagt, neuer termin folgt
 sperrung steht noch nicht ich kann nicht freigeben
@@ -4339,6 +4384,7 @@ stell mir nen wecker auf 5
 stellwerk geht keiner ran
 steuer id vergessen abzugeben
 steuerklasse geändert
+stirnlampe ist hin brauch neue es ist ja früh dunkel
 strafzettel bekommen
 strecke eine stunde später gesperrt
 streit mit dem kollegen
@@ -4377,6 +4423,7 @@ tankquittung abgeben
 tankquittung hab ich verloren sorry
 tankquittung über 45 euro
 taschenlampe geklaut worden
+taschenlampen fehlen für die nachtschicht vier stück
 tauglichkeit ist abgelaufen
 tausch dienstag gegen mittwoch
 tausch mit bertil hat sich erledigt
@@ -4547,6 +4594,7 @@ werkzeug geklaut
 werkzeug wurde geklaut
 wessen vertrag läuft aus
 weste von anna zurück
+weste zu klein geht nicht zu
 wetter morgen testdorf
 wi bruukt nee Batterien
 wi hebbt Fieravend
@@ -4573,6 +4621,7 @@ will unbezahlten urlaub im februar
 will urlaub vom 2. bis 13. februar
 windschutzscheibe riss
 wir arbeiten morgen im gesperrten Gleis mit zwei Baggern
+wir brauchen fünf neue lampen es wird früh dunkel
 wir brauchen für morgen noch zehn baken und zwei rollen flatterband in testdorf
 wir brauchen für nächste woche zwei zusätzliche posten
 wir brauchen mehr licht
@@ -4654,6 +4703,7 @@ zimmer nicht geputzt
 zimmer ohne strom
 zimmer schlüssel wo bekommen
 zimmerschlüssel abgebrochen
+zimno potrzebuje kurtka gruba
 zu glatt draußen
 zug fällt aus, schaffe es nicht bis 7
 zug fällt aus, schlaf noch ne nacht bei meiner schwester

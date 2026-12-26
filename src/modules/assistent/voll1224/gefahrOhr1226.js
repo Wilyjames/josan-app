@@ -15,7 +15,8 @@ export function merkmale(satz, namen = []) {
 }
 let G = null; const packen = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };
 export const setzen = (g) => { G = g ? { w: packen(g.w), s: g.s, b: g.b } : null; };
+const GEHOERT = new Map();
 /** 0 … 1 ; ohne Modell 0. */
 export function klingtNachGefahr(satz, namen = []) {
-  if (!G) return 0; const f = merkmale(satz, namen); if (!f.length) return 0; let z = 0; for (const x of f) z += G.w[x]; return 1 / (1 + Math.exp(-(z * G.s / Math.sqrt(f.length) + G.b)));
+  if (!G) return 0; const s = `${satz}|${namen.length}`; if (GEHOERT.has(s)) return GEHOERT.get(s); const f = merkmale(satz, namen); if (!f.length) return 0; let z = 0; for (const x of f) z += G.w[x]; const p = 1 / (1 + Math.exp(-(z * G.s / Math.sqrt(f.length) + G.b))); if (GEHOERT.size > 300) GEHOERT.clear(); GEHOERT.set(s, p); return p;
 }
