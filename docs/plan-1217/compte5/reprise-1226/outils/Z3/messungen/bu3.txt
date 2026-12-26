@@ -1,0 +1,57 @@
+### nk · gutes Netz : {"state:nichtkonformitaeten":1,"notifications":3,"event_log":1,"event_log_2026_12":1,"zwilling_fakten":1}
+     {"dialog":null,"worte":["NEUE BENACHRICHTIGUNG Aufgabe heute fällig ✕","Abweichung erfasst","Punkt wartet"]}
+gut  weg      27 s
+gut  stumm    45 s
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  verloren 25 s
+gut  zu       21 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### sofort · gutes Netz : {"state:nichtkonformitaeten":1,"notifications":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["Sofortmaßnahme festgehalten"]}
+gut  weg      23 s
+gut  stumm    45 s
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  verloren 25 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  23 s
+### nichtdurch · gutes Netz : {"state:notation":1,"state:durchfuehrung":1,"notifications":1,"event_log":2,"event_log_2026_12":2}
+     {"dialog":null,"worte":["✓ Nicht durchgeführt","Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas."]}
+gut  weg      28 s
+gut  stumm    41 s
+gut  spaet    51 s · zweites Drücken : ging nicht
+ROT  verloren notifications 1 → 0
+gut  zu       21 s
+ROT  zuspaet  state:notation 1 → 0 ; notifications 1 → 0 ; event_log 2 → 1 ; event_log_2026_12 2 → 1
+ROT  zustumm  state:notation 1 → 0 ; state:durchfuehrung 1 → 0 ; notifications 1 → 0 ; event_log 2 → 0 ; event_log_2026_12 2 → 0
+### bericht · gutes Netz : {"tagesbericht_tage":1}
+     {"dialog":null,"worte":["Das Netz macht gerade nichts von allein 0 Heute erledigt 0 Wartet auf dich 0 Probleme","Nicht gespeichert","Cockpit · Mein Teil des Netzes","Das Netz macht gerade nichts von allein","Wartet auf dich","Wily hat hier gerade keinen Vorschlag; in deiner Lage wartet etwas."
+gut  weg      23 s
+gut  stumm    71 s
+gut  spaet    45 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       20 s
+gut  zuspaet  20 s
+gut  zustumm  23 s
+### matnachricht · gutes Netz : {"state:msgs":3,"notifications":3,"chat_kv_nachrichten":3}
+     {"dialog":null,"worte":["Material-Mitteilung gesendet: 3 MA (Mo)","Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Ba"]}
+gut  weg      24 s
+gut  stumm    42 s
+gut  spaet    46 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       22 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### matposition · gutes Netz : {"plan:week:21.12-27.12.26":1,"plan_bloecke":1}
+     {"dialog":null,"worte":["Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Ba"]}
+gut  weg      23 s
+gut  stumm    46 s
+gut  spaet    46 s · zweites Drücken : gedrückt
+gut  verloren 21 s
+gut  zu       21 s
+gut  zuspaet  20 s
+ROT  zustumm  plan:week:21.12-27.12.26 1 → 0 ; plan_bloecke 1 → 0
+### lnablehnen · gutes Netz : ARRÊT locator.click: Timeout 8000ms exceeded.
+     {}
+ROT : 5 von 49

@@ -1,0 +1,21 @@
+§ wir ham fünfzehn minuten verzögerung wegen kran
+    KARTE (kein) W ¦ Wily ¦ 10:54 ¦ Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Wir haben fünfzehn minuten verzögerung wegen kran“? ¦ Tippe an, was du meinst. ¦ Hier fehlt Material ¦ Schreib der Disposition: Wir haben fünfzehn minuten verzögerung wegen kran
+    (kein Ja)
+§ i mog nimma mit dem auto fahrn i bin so miad dass ma d augn zuafalln
+    KARTE (kein) W ¦ Wily ¦ 10:54 ¦ Halt sofort sicher an und fahr nicht weiter. Lass jemand anderen fahren oder mach erst eine Pause. ¦ Soll ich Bescheid geben? ¦ Ja, Bescheid geben
+    (kein Ja)
+§ hier liegt was im schotter sieht aus wie ne alte granate
+    KARTE (kein) W ¦ Wily ¦ 10:54 ¦ Nicht anfassen, alle weit weg von dort. 110 anrufen. Sag es sofort der Sicherungsaufsicht vor Ort. ¦ Wenn alle sicher sind: ¦ Problem melden ¦ Jemand ist verletzt
+    (kein Ja)
+§ meine tochter ist grad im kindergarten gestürzt ich muss sofort weg wer übernimmt
+    KARTE (kein) W ¦ Wily ¦ 10:54 ¦ Deinem Kind ist etwas passiert, das tut mir leid. In Lebensgefahr 112 anrufen. ¦ Was soll ich tun? ¦ Dem Büro schreiben ¦ Frei beantragen ¦ Ich bin selbst krank
+    (kein Ja)
+§ hab gestern sieben bis drei eingetragen war aber bis halb fünf weil der bagger nich fertig war
+    KARTE (kein) W ¦ Wily ¦ 10:54 ¦ Da bin ich nicht sicher. Es ist nichts passiert. ¦ Fakten ¦ „bagger“ finde ich in „Ist-Zeiten melden“ nicht wieder. ¦ Was soll ich tun? ¦ Verfeinern ¦ Dem Büro schreiben ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ Noch nichts beurteilt. ¦ Diese Zahl zählt dieses Gerät.
+    JA (kein) W ¦ Wily ¦ 10:54 ¦ Da bin ich nicht sicher. Es ist nichts passiert. ¦ Fakten ¦ „bagger“ finde ich in „Ist-Zeiten melden“ nicht wieder. ¦ Was soll ich tun? ¦ Verfeinern ¦ Dem Büro schreiben ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ Danke, notiert. ¦ 100% ¦ hilfreich ¦ Diese Zahl zählt dieses Gerät.
+    BASIS josan_rueckmeldung 0:7215ee→1:81a534
+    (kein Zurück)
+§ der polier will dass ich unterschreib dass wir fertig sin mir sin awwer net fertig
+    KARTE (kein) W ¦ Wily ¦ 10:55 ¦ Klär das mit dem Büro, bevor du unterschreibst. ¦ Soll ich schreiben? ¦ Ja, Büro schreiben
+    (kein Ja)
+    ENDE

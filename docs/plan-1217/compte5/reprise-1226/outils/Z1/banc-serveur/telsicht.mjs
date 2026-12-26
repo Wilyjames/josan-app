@@ -1,0 +1,4 @@
+import fs from "node:fs";const [,,f,d,n]=process.argv;const R=JSON.parse(fs.readFileSync(f));const r=R[d][+n];const seen={};
+for(const x of r.L.sort((a,b)=>a.t-b.t)){const j=JSON.parse(x.a.length<6000?x.a:"[{}]")[0]||{};const u=decodeURIComponent((j.u||"").replace(/^.*\/(rest|functions|auth)\/v1\//,"")).slice(0,150);const body=(j.p?(typeof j.p==="string"?j.p:JSON.stringify(j.p)):"").slice(0,170);
+ let keys=[];try{const p=JSON.parse(j.p||"{}");keys=p.p_keys||p.p_tags||[]}catch{};const m=/key=(?:in\.\((.*?)\)|eq\.([^&]*))/.exec(decodeURIComponent(j.u||""));if(m)keys=(m[1]||m[2]).split(",");const dup=keys.filter(k=>seen[k]);keys.forEach(k=>seen[k]=(seen[k]||0)+1);
+ console.log(String(x.t).padStart(5),String(x.e).padStart(5),String(x.srv).padStart(4),String(Math.round(x.b/1024)).padStart(5)+"K",j.m,u,body,dup.length?"  ×2: "+dup.join(","):"")}

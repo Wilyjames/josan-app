@@ -1,0 +1,98 @@
+fg-f21|in welchem Auto sitzen zu viele Leute
+nb-f9|welche Belege hab ich zweimal
+sys-f21|haben wir Mitarbeiter doppelt angelegt
+w:bettdoppelt|sind zwei Leute im selben Bett gebucht
+plan-f30|wer arbeitet zehn Tage hintereinander
+plan-f5|wer kommt nach der Spätschicht zu früh wieder dran
+plan-f13|wie viele Schichten sind am Samstag
+plan-f1|wer hat am Freitag Frühschicht und wer Spätschicht
+sys-f5|wo widersprechen sich die Daten
+fz-f6|wer hat am Dienstag welchen Wagen
+plan-f46|wer hat sich heute verspätet
+plan-f1|wer soll heute in Hanau sein
+plan-f4|wer hat für heute Nacht noch nicht zugesagt
+sys-f4|wer hat sich heute in der App angemeldet
+plan-f8|wer kommt heute nicht, weil krank
+mat-f13|was kommt heute an Geräten zurück
+fg-f7|welche Fahrt findet nicht statt
+lohn-f4|von wem fehlt die Zeit von gestern
+ln-f8|welche Nachweise sind schon beim Kunden angekommen
+plan-f3|wer könnte in Übungstal Aufsicht machen
+plan-f2|wer hat am Donnerstag überhaupt keine Schicht
+pers-f12|wer hat einen gültigen Büp-Schein
+plan-f20|wo läuft am Montag eine Schicht ohne Aufsicht
+plan-f17|ist der Arvid am Montag zu haben
+plan-f32|welche Aufsicht könnte heute Nacht einspringen
+pers-f14|wie viele SAS stehen in den Stammdaten
+plan-f6|wo ist die Stelle vom Sakra noch frei
+fz-f1|welcher Bus ist am Mittwoch noch frei
+lohn-f23|was kriegt ein Sakra an Zuschlag nachts
+ln-f8|sind die Nachweise von letzter Woche schon raus
+kom-f3|haben alle die Planänderung gelesen
+w:glocke|welche Meldungen gingen an die Leute raus
+lohn-f20|haben alle ihre Lohnabrechnung gekriegt
+plan-f4|haben alle ihre Schicht angenommen
+plan-f28|ist der Plan fertig für Montag
+w:maillauf|ging die Mail an den Kunden raus
+plan-f10|was wurde nach dem Verschicken noch geändert
+pro-f8|ist das Angebot für Neustadt schon draußen
+sys-f3|dürfen die Teamleiter den Plan sehen
+mat-f15|auf welcher Baustelle liegt am meisten Material
+qm-f20|wo hatten wir die meisten Mängel
+nb-f10|bei welcher Baustelle fehlen die meisten Nachweise
+plan-f31|welche Baustelle macht uns am meisten Kummer
+wi-f15|welche Baustelle war im Dezember am teuersten
+pro-f7|wer gibt uns die meisten Aufträge
+plan-f11|an wie vielen Orten arbeiten wir nächste Woche
+plan-f44|an welchen Orten sind wir heute
+plan-f1|wer ist alles in Probeheim am Dienstag
+pro-f12|wie viele Leute stecken im Projekt Übung Drei
+unt-f21|wie voll sind unsere Unterkünfte
+pro-f20|wie viel Prozent vom Auftrag Hanau sind verbraucht
+w:meilenstein|zu wie viel Prozent ist die Baustelle fertig
+w:quote|wie ist unsere Quote im Schnitt
+plan-f6|welche Posten hab ich noch nicht vergeben
+lohn-f23|wie viel Prozent gibts am Feiertag
+wi-f36|wie viel Prozent waren im Dezember krank
+plan-f28|sind wir mit der Planung für Montag durch
+wi-f1|wie viel Prozent Marge haben wir in Testdorf
+unt-f19|wie war die Belegung im Herbst
+pers-f19|wie oft hat Krankheit uns im Dezember getroffen
+fg-f7|welche Fahrten sind gestrichen
+plan-f4|wie oft hat der Piet schon eine Schicht abgelehnt
+fuel-f9|wie viele Tankanfragen haben wir abgelehnt
+ln-f6|welcher Kunde schickt uns die Nachweise am häufigsten zurück
+plan-f8|wer ist im Dezember ausgefallen wegen Krankheit
+fz-f8|welche Wagen fallen gerade aus
+plan-f10|welche Schicht wurde gestern rausgenommen
+qm-f10|hatten wir dieses Jahr einen Unfall auf der Baustelle
+plan-f7|bei welchen Einsätzen ist was nicht eingetragen
+koo-f3|was hätte längst fertig sein müssen
+koo-f1|was muss ich heute alles erledigen
+sys-f1|läuft die App rund
+mat-f3|haben wir für Montag genug Lampen für die Schicht
+sm-f12|was hängt bei Übungstal noch
+lohn-f2|können wir den Dezember abschließen
+plan-f47|wie läuft es in Neustadt
+sm-f17|was liegt zur Freigabe bei mir
+pro-f1|schaffen wir den neuen Auftrag aus Hanau noch
+plan-f6|wo hab ich am Samstag zu wenig Leute
+pers-f9|wie groß ist unsere Mannschaft
+pers-f10|wer kommt im Januar neu dazu
+pro-f1|können wir im März noch was annehmen
+mat-f7|was wird im Lager knapp
+unt-f22|haben alle in Neustadt ein Bett
+plan-f2|wen hab ich in KW 2 noch übrig
+fz-f1|haben wir am Montag genug Autos frei
+plan-f26|wie hoch ist die Besetzung im Februar
+w:bewerbung|haben sich Leute auf die Stelle gemeldet
+plan-f18|wer hat den vollsten Monat
+lohn-f8|wer schiebt die meisten Überstunden vor sich her
+koo-f5|wer hat zu viele Aufgaben auf dem Tisch
+plan-f5|wer hat zu wenig Schlaf zwischen zwei Diensten
+lohn-f24|wer hat letzte Woche über fünfzig Stunden gemacht
+pers-f32|wer ist auffallend oft krank
+plan-f9|macht der Dario zu viele Nächte
+fg-f8|wer muss immer fahren
+plan-f12|ist die Kira mit vierzig Stunden verplant
+w:bewertung|wer ist bei uns der Beste

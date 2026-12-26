@@ -1,0 +1,82 @@
+/* Der Rahmen der App (Seitenmenü, Kopfzeile, Reiter). Gehört der App: nur nachgezeichnet, nie geändert.
+   Farben gemessen an den Bildern der App vom 24.12. (hell und dunkel). */
+
+.wp.wp-buero{display:flex;height:100vh;min-height:0;overflow:hidden;background:var(--wp-grund)}
+
+/* Seitenmenü */
+.wp .wp-app-seite{flex:none;width:280px;display:flex;flex-direction:column;padding:24px 16px 16px;color:#d5dce8;
+  background:linear-gradient(160deg,#111925 0%,#16203390 0%,#162035 38%,#1c2842 78%,#27324a 100%);border-top-left-radius:14px;position:relative;z-index:2}
+.wp[data-thema="dunkel"] .wp-app-seite{background:linear-gradient(160deg,#0d121b 0%,#11192a 38%,#182238 78%,#222b3d 100%)}
+.wp .wp-app-logo{padding:4px 4px 0}
+.wp .wp-app-name{display:flex;align-items:baseline;gap:10px;margin-top:9px;line-height:1}
+.wp .wp-app-name b{font-size:15px;font-weight:700;letter-spacing:.32em;color:#fff}
+.wp .wp-app-name i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.34em;color:#c9a55c}
+.wp .wp-app-suche{display:flex;align-items:center;gap:10px;height:42px;margin-top:22px;padding:0 10px 0 14px;border-radius:10px;background:#15202f;border:1px solid #2b3852;color:#9fabbd;font-size:14.5px}
+.wp .wp-app-suche kbd{margin-left:auto;font:inherit;font-size:11px;border:1px solid #33415a;border-radius:6px;padding:2px 6px;color:#b7c1d0}
+.wp .wp-app-menue{display:flex;flex-direction:column;gap:2px;margin-top:20px}
+.wp .wp-app-punkt{display:flex;align-items:center;gap:11px;height:42px;padding:0 10px 0 12px;border-radius:10px;font-size:15.5px;font-weight:500;color:#d5dce8;letter-spacing:0}
+.wp .wp-app-punkt .wp-ic{color:#b9c3d3}
+.wp .wp-app-punkt em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;min-width:24px;text-align:center;padding:2px 7px;border-radius:10px;background:#33405a;color:#dfe5ee}
+.wp .wp-app-punkt-an{background:#243049;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #bc9c58}
+.wp .wp-app-punkt-an .wp-ic{color:#fff}
+.wp .wp-app-punkt-an em{background:#c9a55c;color:#1b2538}
+.wp .wp-app-unten{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid #2a3650}
+.wp .wp-app-zoom{display:flex;align-items:center;justify-content:space-between;padding:4px 14px;font-size:14px;color:#c4cddb}
+.wp .wp-app-zoom-m{color:#8f9bb0;font-size:16px}
+.wp .wp-app-wahl{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;border:1px solid #33415a;border-radius:8px;font-size:13px;color:#8f9bb0;background:#2c364930}
+.wp .wp-app-wahl b{color:#fff;font-weight:600}
+.wp .wp-app-ab{display:flex;align-items:center;justify-content:center;gap:7px;height:32px;border:1px solid #33415a;border-radius:8px;font-size:13px;color:#c4cddb}
+
+/* Kopfzeile */
+.wp .wp-app-haupt{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.wp .wp-app-kopf{flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid #e6e1d6}
+.wp[data-thema="dunkel"] .wp-app-kopf{background:#1a212c;border-color:#27313e}
+.wp .wp-app-pfad{display:flex;align-items:baseline;gap:9px;font-size:15px;color:#6b7280;min-width:0;white-space:nowrap}
+.wp .wp-app-pfad i{font-style:normal;color:#9aa1ab}
+.wp .wp-app-pfad b{font-size:18px;font-weight:700;color:var(--wp-tinte);letter-spacing:-.01em}
+.wp .wp-app-zeichen{display:flex;align-items:center;gap:22px;color:#4b5563;flex:none}
+.wp[data-thema="dunkel"] .wp-app-zeichen{color:#aab4c4}
+.wp .wp-app-z{position:relative;display:inline-grid;place-items:center}
+.wp .wp-app-z em{position:absolute;top:-11px;right:-13px;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;white-space:nowrap}
+.wp .wp-app-z-gold{background:#c9a55c;color:#1b2538}
+.wp .wp-app-z-rot{background:#a8322a;color:#fff}
+.wp .wp-app-z-klein{color:#8c939e}
+.wp .wp-app-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#6b7280}
+.wp .wp-app-link .wp-ic{color:#a3823b}
+.wp .wp-app-tel-menue,.wp .wp-app-reiter{display:none}
+
+/* Inhalt = die Plattform */
+.wp .wp-inhalt{flex:1;min-height:0;overflow:auto;position:relative;display:flex;flex-direction:column;background:var(--wp-grund)}
+
+/* Telefon (Büro-Profile am Telefon) */
+@media (max-width:900px){
+  .wp.wp-buero{flex-direction:column}
+  .wp .wp-app-seite{display:none}
+  .wp .wp-app-kopf{height:60px;padding:0 14px;gap:10px}
+  .wp .wp-app-tel-menue{display:grid;place-items:center;width:44px;height:44px;color:var(--wp-tinte)}
+  .wp[data-thema="dunkel"] .wp-app-tel-menue{color:#d8b862}
+  .wp .wp-app-pfad{flex:1}
+  .wp .wp-app-pfad span,.wp .wp-app-pfad i{display:none}
+  .wp .wp-app-pfad b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+  .wp .wp-app-zeichen{gap:8px}
+  .wp .wp-app-z,.wp .wp-app-link{display:none}
+  .wp .wp-app-z.wp-app-z-tel{display:inline-grid;width:44px;height:44px;border:1px solid #e6e1d6;border-radius:12px;background:#fff}
+  .wp[data-thema="dunkel"] .wp-app-z.wp-app-z-tel{border-color:#2a3240;background:#1b222d}
+  .wp .wp-app-z.wp-app-z-tel em{top:-5px;right:-5px}
+  .wp .wp-app-reiter{flex:none;display:flex;align-items:stretch;height:62px;background:#fff;border-top:1px solid #e6e1d6;padding-right:76px;position:relative}
+  .wp[data-thema="dunkel"] .wp-app-reiter{background:#1a212c;border-color:#27313e}
+  .wp .wp-app-reiter-p{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;color:#5b6472;position:relative}
+  .wp[data-thema="dunkel"] .wp-app-reiter-p{color:#aab4c4}
+  .wp .wp-app-reiter-p em{position:absolute;top:6px;left:calc(50% + 4px);font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;background:#a8322a;color:#fff}
+  .wp .wp-app-reiter-an{color:var(--wp-tinte);font-weight:600;box-shadow:inset 0 2px 0 #bc9c58}
+}
+
+/* Telefon des Mitarbeiters / Vorarbeiters */
+.wp.wp-tel{display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden}
+.wp .wp-tel-kopf{flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--wp-flaeche);border-bottom:1px solid var(--wp-linie)}
+.wp .wp-tel-kopf b{font-size:17px;font-weight:700}
+.wp .wp-tel-kopf-z{display:grid;place-items:center;width:44px;height:44px;color:var(--wp-neben)}
+.wp .wp-tel-reiter{flex:none;display:flex;height:64px;background:var(--wp-flaeche);border-top:1px solid var(--wp-linie)}
+.wp .wp-tel-reiter-p{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--wp-neben)}
+.wp .wp-tel-reiter-an{color:var(--wp-tinte);font-weight:650;box-shadow:inset 0 2px 0 #bc9c58}
+.wp .wp-tel-reiter-an .wp-ic{color:var(--wp-gold)}

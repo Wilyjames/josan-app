@@ -1,0 +1,2 @@
+const defineConfig=(x)=>x;
+export default defineConfig({ root: "/tmp/claude-0/s/982755148180/scratchpad/wt-zug", cacheDir: "/tmp/claude-0/s/982755148180/scratchpad/.vt-pg26", test: { environment: "node", setupFiles: ["./src/__tests__/setup-vorlagen.mjs", "./src/__tests__/setup-netzsperre.mjs", "./src/__tests__/setup-banc-ohne-prod.mjs"], include: ["src/**/*.test.{js,jsx}"], exclude: ["**/node_modules/**"], testTimeout: 60000, hookTimeout: 600000 } });

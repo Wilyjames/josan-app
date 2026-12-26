@@ -1,0 +1,8 @@
+// kette-zeigen.mjs <worktree> <eingang relativ> <ziel-Teil> : über welche Importe erreicht der Eingang das Ziel ? (statisch und dynamisch)
+import { createRequire } from 'node:module'; import path from 'node:path'; import fs from 'node:fs';
+const [, , WT, EIN, ZIEL] = process.argv; const { rolldown } = createRequire(WT + '/')('rolldown') ;
+const von = new Map(), STUB = (process.env.STUB || '').split(',').filter(Boolean);
+const b = await rolldown({ input: path.join(WT, EIN), logLevel: 'silent', external: [/^react/, /^[a-z@]/], transform: { define: { 'import.meta.env': '({})', 'import.meta.glob': '(() => ({}))' } }, plugins: [{ name: 'kette', async resolveId(id, v) { if (!v || !/^[./]/.test(id)) return null; const r = await this.resolve(id, v, { skipSelf: true }); const z = r ? r.id : path.resolve(path.dirname(v), id); if (STUB.some((q) => z.endsWith(q))) return { id: '\0stub:' + z }; if (!von.has(z)) von.set(z, v); return r; }, load(id) { if (id.startsWith('\0stub:')) return { code: 'export default null', moduleType: 'js' }; if (/\.(css|png|webp|svg)(\?|$)|\?/.test(id)) return { code: 'export default ""', moduleType: 'js' }; return null; } }] });
+try { await b.generate({ format: 'es' }) } catch (e) { console.log('gebaut mit Fehler:', String(e.message).slice(0, 200)) } await b.close();
+for (const z of [...von.keys()].filter((k) => k.includes(ZIEL)).slice(0, 4)) { const l = [z]; let x = z; while (von.has(x) && l.length < 40) { x = von.get(x); l.push(x) } console.log(l.reverse().map((p) => p.replace(WT + '/', '')).join('\n  → ')); console.log() }
+console.log('Module', von.size); if (process.env.LISTE) fs.writeFileSync(process.env.LISTE, [...von.keys()].map((p) => p.replace(WT + '/', '')).sort().join('\n'));

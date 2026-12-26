@@ -1,0 +1,60 @@
+a01	chefin	Guten Morgen, was muss ich heute wissen bevor ich los fahre?	Überblick für heute, 26.12.2026: laufende Schichten, Ausfälle, offene Punkte
+a02	chefin	wie viel haben wir im november umsatz gemacht und wie wars im november letztes jahr	Umsatz November 2026 und November 2025 im Vergleich, oder Hinweis, falls ein Zeitraum fehlt
+a03	chefin	welche rechnungen sind überfällig und seit wann	Liste der überfälligen Rechnungen mit Kunde, Betrag und Tagen seit Fälligkeit
+a04	chefin	Warum ist die Marge bei Projekt Übung Zwei so schlecht, wir hatten das doch ordentlich kalkuliert?	Marge von Projekt Übung Zwei mit den Kostenanteilen, die sie drücken
+a05	chefin	wer war dieses jahr am meisten krank	Mitarbeiter mit den meisten Krankheitstagen 2026 samt Anzahl
+a06	chefin	Hat der Enno eigentlich noch Resturlaub, der verfällt doch zum Jahresende oder?	Resturlaub von Enno Sandmark für 2026 und, soweit hinterlegt, die Verfallsregel
+a07	chefin	was kostet uns der fuhrpark im monat so im schnitt	Durchschnittliche monatliche Fuhrparkkosten mit Angabe des Zeitraums und der enthaltenen Kostenarten
+a08	chefin	Ich hab um zehn Besprechung mit dem Auftraggeber von Projekt Übung Eins, wie stehen wir da, was ist offen und was haben wir schon abgerechnet?	Stand von Projekt Übung Eins: offene Punkte, Leistungen und bereits abgerechnete Summe
+a09	chefin	liegen noch anträge bei mir rum die ich entscheiden muss	Alle offenen, zu entscheidenden Anträge mit Person, Art und Datum
+a10	chefin	wieviel leute hamma grad überhaupt unter vertrag, also gewerblich ohne büro	Anzahl der aktiven gewerblichen Mitarbeiter ohne Büro
+a11	chefin	Was gehen im Dezember insgesamt an Löhnen raus?	Lohnsumme Dezember 2026 über alle, mit Hinweis ob vorläufig
+a12	chefin	hat der arvid schon wieder nen vorschuss beantragt? war doch erst im oktober	Vorschussanträge von Arvid Brachfeld mit Datum, Betrag und Status, inklusive aktueller Anträge
+a13	chefin	Welcher Kunde bringt uns am meisten ein, also nicht Umsatz sondern was wirklich hängen bleibt?	Rangfolge der Kunden nach Gewinn oder Deckungsbeitrag mit Zeitraum
+a14	chefin	wie viel geld ist auf dem firmenkonto	Aktueller Kontostand oder klare Aussage, dass die App keinen Kontostand führt
+a15	chefin	sind über silvester alle baustellen besetzt	Besetzung aller Schichten am 31.12.2026 und 01.01.2027 mit offenen Plätzen
+a16	chefin	Welche Nachträge sind noch nicht vom Kunden freigegeben und um wieviel Geld gehts da insgesamt	Offene Nachträge mit Projekt und Betrag sowie die Gesamtsumme
+a17	chefin	wer hat in den nächsten zwei wochen geburtstag	Mitarbeiter mit Geburtstag vom 26.12.2026 bis 09.01.2027 oder Hinweis, dass Geburtsdaten nicht geführt oder sichtbar sind
+a18	chefin	gabs diese woche irgendwelchen ärger auf den baustellen, irgendwas was mir keiner gesagt hat	Gemeldete Abweichungen oder Vorfälle der laufenden Woche ab 21.12.2026 je Baustelle
+a19	chefin	Was zahlen wir für die ganzen Unterkünfte und steht da was leer?	Kosten der Unterkünfte und aktuell unbelegte Plätze in den Häusern
+a20	chefin	lohnt sich testdorf bü überhaupt noch für uns	Erlöse, Kosten und Marge der Baustelle Testdorf BÜ mit Zeitraum
+a21	chefin	Welche Führerscheine müssen demnächst kontrolliert werden, nicht dass uns das nochmal auf die Füße fällt	Mitarbeiter mit fälliger oder überfälliger Führerscheinkontrolle und Datum
+a22	chefin	wieviele stunden hat die truppe letzte woche zusammen geschafft im vergleich zur woche davor	Gesamte Ist-Stunden der Woche 14.–20.12. und der Woche 7.–13.12.2026 mit Differenz
+a23	chefin	Der Dario meint er kriegt immer nur Nachtschichten. Stimmt das denn?	Anzahl der Nacht- und Tagschichten von Dario Beispiel mit Zeitraum, möglichst verglichen mit anderen
+a24	chefin	welche aufgaben hab ich verteilt und keiner hat was gemacht	Offene oder überfällige, von der Chefin vergebene Aufgaben mit Zuständigem und Frist
+a25	einsatzleiter	wer hat für morgen noch nicht bestätigt	Namen aller Eingeplanten für 27.12.2026 ohne Bestätigung mit Baustelle
+a26	einsatzleiter	Wer könnte heut nacht noch einspringen in Musterstadt, mir is grad einer abgesprungen	Verfügbare, geeignete Mitarbeiter für die Nacht 26./27.12.2026 in Musterstadt Gbf unter Beachtung von Einsätzen und Abwesenheiten
+a27	einsatzleiter	ist der Linus schon vor ort	Vor-Ort-Meldung von Linus Tannreich heute mit Uhrzeit und Baustelle oder dass keine vorliegt
+a28	einsatzleiter	Welche Schichten sind nächste Woche noch unterbesetzt?	Schichten vom 28.12.2026 bis 03.01.2027 mit fehlenden Personen je Baustelle und Funktion
+a29	einsatzleiter	wer darf alles als 150 SA eingesetzt werden	Alle Mitarbeiter mit gültiger Berechtigung für Funktion 150 SA
+a30	einsatzleiter	hat der jaro zwischen der nachtschicht und dem nächsten einsatz überhaupt genug ruhezeit	Stunden zwischen Jaro Erfundens letzter Nachtschicht und nächstem Einsatz und Bewertung der Ruhezeit
+a31	einsatzleiter	Warum hat Piet für Dienstag abgesagt, hat er nen Grund reingeschrieben	Absage von Piet Entwurf für 29.12.2026 mit Grund oder dass keiner bzw. keine Absage vorliegt
+a32	einsatzleiter	wer fährt morgen mit wem nach übungstal	Fahrgemeinschaft am 27.12.2026 nach Übungstal Tunnel mit Fahrer, Mitfahrern und Fahrzeug
+a33	einsatzleiter	um wieviel uhr geht am montag in modellingen los und wer ist da sicherungsaufsicht	Schichtbeginn am 28.12.2026 in Modellingen Hbf und Name der SA
+a34	projektmanager	wie viele schichten haben wir auf projekt übung drei schon geleistet und wieviel sind noch im auftrag drin	Geleistete und beauftragte bzw. verbleibende Schichten von Projekt Übung Drei
+a35	projektmanager	Welche Leistungsnachweise vom Dezember sind noch nicht unterschrieben?	Leistungsnachweise Dezember 2026 ohne Unterschrift mit Baustelle und Datum
+a36	projektmanager	wann läuft der auftrag für probeheim aus	Enddatum des Auftrags zur Baustelle Probeheim Strecke
+a37	projektmanager	vergleich mir mal übung eins mit übung zwei, stunden kosten und was rauskommt	Stunden, Kosten und Ergebnis von Projekt Übung Eins und Zwei nebeneinander
+a38	projektmanager	Welche Leistungen aus dem November sind noch nicht in Rechnung gestellt worden?	Erbrachte, nicht abgerechnete Leistungen November 2026 mit Projekt und möglichst Wert
+a39	projektmanager	gibts neue aufträge für januar oder sieht das eher mau aus	Aufträge mit Beginn oder Laufzeit im Januar 2027 und deren Umfang
+a40	projektmanager	wer is eigentlich der ansprechpartner beim kunden für beispielhausen	Hinterlegter Kundenansprechpartner der Baustelle Beispielhausen Bf oder Hinweis, dass keiner erfasst ist
+a41	projektmanager	Haben wir in Übungstal mehr Leute hingeschickt als der Kunde bestellt hat, der will nämlich drei Schichten nicht bezahlen	Bestellte und tatsächlich eingesetzte Personen je Schicht in Übungstal Tunnel mit Abweichungen
+a42	projektmanager	welche abweichungen in modellingen sind noch offen und wer kümmert sich	Offene Qualitätsabweichungen in Modellingen Hbf mit Zuständigem
+a43	teamleiter	wer is morgen in meim team dabei	Eingeteilte Kollegen am 27.12.2026 in der Schicht des fragenden Teamleiters
+a44	teamleiter	Wo genau ist der Treffpunkt in Testdorf?	Treffpunkt oder Adresse der Baustelle Testdorf BÜ
+a45	teamleiter	hat der nico seine warnweste und helm schon gekriegt oder fehlt da noch was	Ausgegebene und fehlende PSA von Nico Versuch
+a46	teamleiter	sind heute alle da in beispielhausen oder fehlt einer	Vor-Ort-Meldungen heute in Beispielhausen Bf und fehlende Eingeplante
+a47	teamleiter	Wie viele Stunden sind bei Cleo diesen Monat schon drauf, sie fragt mich dauernd	Ist-Stunden von Cleo Musterfeld im Dezember 2026 bis heute oder Hinweis auf fehlende Berechtigung
+a48	teamleiter	welches auto krieg ich für montag	Dem fragenden Teamleiter am 28.12.2026 zugeteiltes Fahrzeug oder dass keines zugeteilt ist
+a49	teamleiter	Wo schlafen wir nächste woche, wieder in der pension oder	Unterkunft des Fragenden vom 28.12.2026 bis 03.01.2027
+a50	teamleiter	wie wird des wetter heut nacht in probeheim, brauch ma spikes	Wettervorhersage für die Nacht in Probeheim oder klare Aussage, dass die App kein Wetter führt
+a51	teamleiter	hat jemand auf meine nachricht von gestern geantwortet	Antworten auf die Nachricht des Fragenden vom 25.12.2026 mit Absender
+a52	verwaltung	Bei wem fehlen noch Stunden für die Lohnabrechnung Dezember?	Mitarbeiter mit fehlenden oder ungeprüften Ist-Stunden im Dezember 2026
+a53	verwaltung	welche sipo nachweise laufen bis ende märz ab	Mitarbeiter mit Nachweisen für Sicherungsposten, die bis 31.03.2027 ablaufen, mit Datum
+a54	verwaltung	Von wem hab ich noch keine Krankmeldung bekommen obwohl er als krank drin steht	Krank gemeldete Mitarbeiter ohne hinterlegte AU-Bescheinigung mit Zeitraum
+a55	verwaltung	wer hat zwischen den jahren urlaub	Mitarbeiter mit genehmigtem Urlaub zwischen 27.12.2026 und 01.01.2027 samt Zeiträumen
+a56	verwaltung	Wann muss der nächste Wagen zum TÜV?	Fahrzeug mit dem nächsten HU-Termin und Datum
+a57	verwaltung	wieviel betten sind im haus übungsblick ab 4. januar noch frei	Freie Betten im Haus Übungsblick ab 04.01.2027
+a58	verwaltung	stimmt die tankrechnung vom november mit dem überein was die jungs eingetragen haben	Summe der erfassten Tankungen November 2026 und Abgleich mit der Tankrechnung oder Hinweis, dass diese nicht vorliegt
+a59	verwaltung	Welche Rechnungsnummer hatte die letzte Rechnung und an wen ging die raus	Nummer, Empfänger und Datum der zuletzt gestellten Rechnung
+a60	verwaltung	seit wann ist gesa eigentlich bei uns und ist die noch in der probezeit	Eintrittsdatum von Gesa Platzhalter und Probezeitstatus oder Hinweis, was nicht erfasst ist

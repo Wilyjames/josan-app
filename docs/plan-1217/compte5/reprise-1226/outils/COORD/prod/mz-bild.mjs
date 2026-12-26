@@ -1,0 +1,9 @@
+// mz-bild.mjs <ziel> [suffix] : die Vorschau-Szene bei vier Breiten, hell und dunkel ; Bilder und Maße, nur erfundene Daten.
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const [, , ZIEL, V = 'viel'] = process.argv; fs.mkdirSync(ZIEL, { recursive: true }); const b = await chromium.launch();
+for (const [w, h, dark] of (process.env.NUR ? JSON.parse(process.env.NUR) : [[360, 780, 0], [360, 780, 1], [768, 1024, 0], [1440, 900, 0], [1440, 900, 1]])) {
+  const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w > 1000 ? 1 : 2, isMobile: w < 700, hasTouch: w < 700 }), p = await c.newPage(), f = []; p.on('pageerror', (e) => f.push(String(e.message).slice(0, 160)));
+  await p.goto(`http://127.0.0.1:5199/src/modules/zwillingNeu/mein/__tests__/browser/mein.html?v=${V}&dark=${dark}`, { waitUntil: 'load' }); await p.waitForSelector('.zn-zeile', { timeout: 40000 }).catch(() => f.push('keine Zeile')); await p.waitForTimeout(1200);
+  const hoch = await p.evaluate(() => Math.round(document.documentElement.scrollHeight)); await p.setViewportSize({ width: w, height: Math.max(h, Math.min(hoch, 2400)) }); await p.waitForTimeout(300); await p.screenshot({ path: `${ZIEL}/${w}${dark ? '-dunkel' : ''}.png` });
+  console.log(w, dark ? 'dunkel' : 'hell', 'Höhe', hoch, 'Zeilen', await p.evaluate(() => document.querySelectorAll('.zn-zeile').length), 'quer', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'kleine Knöpfe', await p.evaluate(() => [...document.querySelectorAll('.zn button, .zn summary')].filter((x) => x.getClientRects().length && x.getBoundingClientRect().height < 43.5).length), 'Rolle', await p.evaluate(() => { const r = document.querySelector('.zn-rolle'); return r ? r.clientHeight + '/' + r.scrollHeight : '-' }), f.join(' | ')); await c.close() }
+await b.close();

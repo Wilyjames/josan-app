@@ -1,0 +1,4 @@
+fuhrpark|Welche Autos stehen in der Werkstatt? >> was haben die? >> wann sind die fertig?
+fuhrpark|Bring Kombi 3 am Montag in die Werkstatt >> doch lieber Dienstag >> der Fahrer soll es wissen
+fuhrpark|Wer hatte Kleinwagen 8 zuletzt? >> hat er ihn sauber zurückgegeben? >> gib ihn Oda
+einsatzleiter|Wie viele Stunden hat Alba diese Woche? >> und nächste?

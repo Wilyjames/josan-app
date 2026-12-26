@@ -1,0 +1,27 @@
+§ ich bräucht für musterstadt ab vierten januar noch zwei sipos und einen sakra
+    KARTE ☆ ¦ Zwei Aufträge ¦ Entwurf — wartet auf dein Ja ¦ 1. Auftrag ¦ Bedarf anlegen ¦ Auftrag ¦ Musterstadt Gbf ¦ Gebraucht ¦ 2 Sipo ¦ Am ¦ 04.01.2027 ¦ Geht an ¦ Einsatzleitung ¦ 2. Auftrag ¦ Bedarf anlegen ¦ Auftrag ¦ Musterstadt Gbf ¦ Gebraucht ¦ 1 Sakra ¦ Am ¦ 04.01.2027 ¦ Geht an ¦ Einsatzleitung ¦ Wily führt das erst nach
+    JA Leute ein. ¦ Ausgeführt. Was geschehen ist: ¦ Die Aufgabe an die Einsatzleitung geben ¦ durchgeführt ¦ Die Aufgabe an die Einsatzleitung geben ¦ durchgeführt ¦ Rückgängig machen hieße: ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ Ja, rückgängig mac
+    BASIS kv:state:notifv2 911cdfd4a→4024a9433 ; kv:state:koordination ead481ed0→e63ac1c44 ; event_idempotenz 33:1141f6→39:9359bf ; event_log 10925:441→10931:04c ; kv_lese_form 12:9e22
+    ZURÜCK ¦ durchgeführt ¦ Die Aufgabe an die Einsatzleitung geben ¦ durchgeführt ¦ Zurückgenommen. Was geschehen ist: ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ durchgeführt ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ durchgeführt
+    BASIS2 kv:state:koordination e63ac1c44→9833c4d60 ; kv:state:notifv2 4024a9433→19538d19a ; event_idempotenz 39:9359bf→51:f7348c ; event_log 10931:04c→10943:7cb ; kv_lese_form 12:dba
+§ kannst mir den Wochenbericht schon mal fertig machen, ich guck dann nur noch drüber
+    KARTE (kein) henbericht senden ¦ Entwurf — wartet auf dein Ja ¦ Bericht ¦ Wochenbericht KW 52 ¦ Von ¦ Teamleiter ¦ Erledigt ¦ 0 ¦ Heute offen ¦ 0 ¦ Davon überfällig ¦ 0 ¦ Davon blockiert ¦ 0 ¦ Wily führt das erst nach deinem Ja aus. ¦ Das passiert nach deinem Ja: ¦ Den Wochenbericht senden ¦ Ja, ausführen ¦ Nein
+    JA (kein) in Auftrag ¦ Bericht ¦ Wochenbericht KW 52 ¦ Von ¦ Teamleiter ¦ Erledigt ¦ 0 ¦ Heute offen ¦ 0 ¦ Davon überfällig ¦ 0 ¦ Davon blockiert ¦ 0 ¦ Ausgeführt. Was geschehen ist: ¦ Den Wochenbericht senden ¦ durchgeführt ¦ Rückgängig machen hieße: ¦ Den Wochenbericht wieder löschen ¦ Ja, rückgängig machen
+    BASIS kv:state:koordination 9833c4d60→1734874e0 ; kv:state:notifv2 19538d19a→eac761ef2 ; event_idempotenz 51:f7348c→56:b8c03b ; event_log 10943:7cb→10948:0c9 ; kv_lese_form 12:8ddc
+    ZURÜCK 2 ¦ Von ¦ Teamleiter ¦ Erledigt ¦ 0 ¦ Heute offen ¦ 0 ¦ Davon überfällig ¦ 0 ¦ Davon blockiert ¦ 0 ¦ Ausgeführt. Was geschehen ist: ¦ Den Wochenbericht senden ¦ durchgeführt ¦ Zurückgenommen. Was geschehen ist: ¦ Den Wochenbericht wieder löschen ¦ durchgeführt
+    BASIS2 kv:state:koordination 1734874e0→9833c4d60 ; kv:state:notifv2 eac761ef2→19538d19a ; event_idempotenz 56:b8c03b→59:e42f04 ; event_log 10948:0c9→10951:f11 ; kv_lese_form 12:1a0
+§ schick an alle die heut draußen sind frohe weihnachten und um zwölf is schluss
+    KARTE (kein) henplan stehen ¦ An (2) ¦ Ida Fantasius, Jaro Erfunden ¦ Text ¦ Frohe weihnachten und um zwölf ist schluss ¦ Wily führt das erst nach deinem Ja aus. ¦ Ida Fantasius, Jaro Erfunden haben kein aktives Konto in der App und lesen die Nachricht nicht. Es wird nichts gesendet. Bitte selbst anrufen. ¦ Nein
+    JA (kein) henplan stehen ¦ An (2) ¦ Ida Fantasius, Jaro Erfunden ¦ Text ¦ Frohe weihnachten und um zwölf ist schluss ¦ Wily führt das erst nach deinem Ja aus. ¦ Ida Fantasius, Jaro Erfunden haben kein aktives Konto in der App und lesen die Nachricht nicht. Es wird nichts gesendet. Bitte selbst anrufen. ¦ Nein
+    BASIS josan_rueckmeldung 0:7215ee→1:881990
+    (kein Zurück)
+§ alba und bruno können sich nicht riechen die zwei bitte nicht mehr zusammen einteilen
+    KARTE (kein) in Ja ¦ An ¦ Einsatzleitung ¦ Aufgabe ¦ Alba Testmann und Bruno Probst-Probe können sich nicht riechen die zwei bitte nicht mehr zusammen einteilen ¦ Bis ¦ 26.12.2026 ¦ Wily führt das erst nach deinem Ja aus. ¦ Das passiert nach deinem Ja: ¦ Die Aufgabe an Einsatzleitung geben ¦ Ja, ausführen ¦ Nein
+    JA (kein) Probst-Probe können sich nicht riechen die zwei bitte nicht mehr zusammen einteilen ¦ Bis ¦ 26.12.2026 ¦ Ausgeführt. Was geschehen ist: ¦ Die Aufgabe an Einsatzleitung geben ¦ durchgeführt ¦ Rückgängig machen hieße: ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ Ja, rückgängig machen
+    BASIS kv:state:koordination 9833c4d60→c9ca8d92b ; kv:state:notifv2 19538d19a→b2ef4bd7b ; event_idempotenz 59:e42f04→62:1edea9 ; event_log 10951:f11→10954:8e7 ; kv_lese_form 12:ac89
+    ZURÜCK e zwei bitte nicht mehr zusammen einteilen ¦ Bis ¦ 26.12.2026 ¦ Ausgeführt. Was geschehen ist: ¦ Die Aufgabe an Einsatzleitung geben ¦ durchgeführt ¦ Zurückgenommen. Was geschehen ist: ¦ Die Aufgabe wieder löschen, solange niemand daran arbeitet ¦ durchgeführt
+    BASIS2 kv:state:koordination c9ca8d92b→9833c4d60 ; kv:state:notifv2 b2ef4bd7b→40191eabd ; event_idempotenz 62:1edea9→66:67580c ; event_log 10954:8e7→10958:0ef ; kv_lese_form 12:f04
+§ nimm den einen da aus der schicht am sonntag raus der wo neu is
+    KARTE ☆ ¦ W ¦ Wily ¦ 10:20 ¦ Wen meinst du? ¦ Fakten ¦ Sag mir bitte den Namen, so wie er in der App steht. ¦ Verfeinern ¦ Wer arbeitet da? ¦ War das hilfreich? ¦ Ja ¦ Nein ¦ 100% ¦ hilfreich ¦ Diese Zahl zählt dieses Gerät.
+    (kein Ja)
+    ENDE

@@ -1,0 +1,76 @@
+plan-f27|auf welcher Baustelle sind im Dezember Schichten geplatzt
+qm-f20|wo treten die meisten Mängel auf
+plan-f25|welche Baustelle hat die größte Truppe
+ln-f6|welcher Kunde lehnt unsere Nachweise ab
+sys-f5|wo stimmen die Daten nicht
+pro-f7|welcher Kunde bringt uns am meisten Aufträge
+plan-f2|wer hat morgen keine Schicht
+plan-f17|ist der Bruno am Mittwoch noch frei
+plan-f8|wer ist heute ausgefallen
+plan-f23|welcher Sakra hat morgen nichts vor
+plan-f3|wer darf überhaupt als Bahnübergangsposten arbeiten
+fz-f1|welches Auto ist morgen als Ersatz da
+plan-f6|welche Schicht ist morgen noch offen
+plan-f4|wer hat für morgen schon zugesagt
+plan-f12|wie viele Stunden ist der Enno nächste Woche eingeplant
+w:azk|stimmt das Arbeitszeitkonto vom Falk
+plan-f9|wie viele Nächte hat der Bruno gemacht
+lohn-f4|hat der Piet seine Zeiten schon eingetragen
+pers-f5|wie viele Urlaubstage hat der Hanno noch
+plan-f1|wann muss der Arvid am Montag ran
+plan-f5|bei wem ist die Ruhezeit verletzt
+plan-f30|wer hat zu viele Schichten hintereinander
+plan-f21|hat jemand Früh und Nacht am gleichen Tag
+plan-f17|kann der Enno am Freitag arbeiten
+pers-f5|hat die Cleo noch Resturlaub
+plan-f5|wer liegt unter elf Stunden Pause
+unt-f3|wo schläft der Bruno in Hanau
+plan-f12|hat die Kira nächste Woche volle vierzig Stunden
+plan-f11|wie viele Baustellen haben wir nächste Woche
+plan-f1|wer arbeitet heute in Testdorf
+plan-f22|haben sich heute alle vor Ort gemeldet
+plan-f13|wie viele Schichten laufen heute
+plan-f25|wo sind nächste Woche die meisten eingesetzt
+plan-f8|wer fehlt heute wegen Krankheit
+unt-f11|welche Adresse hat das Hotel in Hanau
+plan-f1|wann beginnt die Schicht in Probeheim
+pers-f11|welche Telefonnummer hat der Enno
+plan-f15|wer ist der Ansprechpartner in Neustadt
+fg-f1|wer fährt mit wem nach Modellingen
+plan-f22|wer steht heute noch nicht vor Ort
+wi-f10|welche Rechnung ist überfällig
+koo-f3|welche Aufgaben sind überfällig
+ln-f1|welche Nachweise fehlen seit letzter Woche
+pers-f32|wer war dieses Jahr oft krank
+plan-f28|läuft nächste Woche alles
+plan-f31|welche Baustelle ist unser Sorgenkind
+pro-f20|wie viele Stunden sind in Hanau noch übrig
+wi-f1|verdienen wir an der Baustelle Testdorf was
+plan-f1|wer ist diese Woche in Übungstal eingeteilt
+sys-f1|läuft alles im System
+plan-f6|ist in Neustadt noch ein Posten offen
+plan-f26|wie viel Prozent sind in Modellingen besetzt
+mat-f2|was ist aus Hanau noch nicht zurück
+unt-f8|wer zieht diese Woche aus
+unt-f12|wer schläft gerade in unseren Häusern
+fg-f20|wo fehlt bei der Fahrt der Treffpunkt
+frei-f2|welche Baustelle hat noch keinen Sammelpunkt eingetragen
+plan-f14|welche Anschrift hat die Baustelle Neustadt
+ma-f2|wo muss ich morgen hin zum Treffpunkt
+w:lnspaet|wie viele Nachweise kamen verspätet rein
+fz-f3|bei welchem Auto läuft bald der TÜV ab
+ma-f5|wie viele Stunden hab ich selbst diesen Monat
+lohn-f11|von wem fehlt der Stundennachweis
+w:vertretung|wer macht die Arbeit vom Falk, solange er Urlaub hat
+w:mahnung|wen haben wir schon gemahnt
+qm-f8|worüber hat sich ein Kunde beschwert
+frei-f4|was ist die schlimmste Abweichung
+wi-f20|welche Baustelle macht Verlust
+pro-f11|wie steht es um unsere Projekte insgesamt
+qm-f3|welche Abweichungen gibt es in Testdorf
+mat-f24|welche Sachen von uns liegen in Übungstal
+sm-f14|was ging in Probeheim letztes Mal daneben
+frei-f1|für wen arbeiten wir morgen
+fg-f23|wie viele Autos sind morgen nach Hanau unterwegs
+ln-f4|wie weit ist der Nachweis von Testdorf
+kom-f1|was steht seit gestern im Chat von Übungstal

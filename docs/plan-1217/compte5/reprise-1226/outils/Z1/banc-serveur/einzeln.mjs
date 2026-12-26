@@ -1,0 +1,11 @@
+import fs from "node:fs"; import { createRequire } from "node:module";
+const S="/tmp/claude-0/s/687327223214/scratchpad";const pg=createRequire(S+"/pg/x.js")("pg");pg.types.setTypeParser(20,Number);
+const {PgRest,fakeSession}=await import(process.cwd()+"/scripts/r33/boot-bank/pgrest.mjs");const {KONTEN}=await import(process.cwd()+"/scripts/r33/boot-bank/welt.mjs");
+const c=new pg.Client({host:"127.0.0.1",port:5499,user:"postgres",database:process.env.DB||"monde"});await c.connect();let akt;
+const q=async(s,p)=>{const r=await c.query(s,p&&p.map(x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&!(x instanceof Date)?JSON.stringify(x):x));if(/app_state|kv_/.test(s))akt.sql.push(s.slice(0,500)+" ::: "+JSON.stringify(p||"").slice(0,300)+" → "+r.rowCount);return{rows:r.rows,affectedRows:r.rowCount,fields:r.fields}};
+const db={query:q,exec:async s=>{const r=await c.query(s);return Array.isArray(r)?r:[r]},transaction:async f=>{await c.query("select pg_stat_force_next_flush()");await c.query("begin");try{const r=await f(db);await c.query("reset role");akt.b=(await c.query("select funcname f,calls,total_time t,self_time s from pg_stat_xact_user_functions order by total_time desc limit 45")).rows;return r}finally{await c.query("rollback")}}};
+const rufe=JSON.parse(fs.readFileSync(S+"/pg/rufe.json"));const [,,k,re,n]=process.argv;const rest=new PgRest(db,new Map());const tok="Bearer "+fakeSession(KONTEN.find(x=>x.drole===k)).access_token;const L=[];
+for(const [m,u,b,h] of rufe[k]){if(!u.includes("/rest/v1/")||!new RegExp(re).test(u))continue;akt={sql:[]};const t=performance.now();const r=await rest.behandeln({method:m,url:u,headers:{...h,authorization:tok},body:b});L.push({ms:performance.now()-t,m,u:decodeURIComponent(u).slice(38,500),b:(b||"").slice(0,300),st:r.status,len:(r.body||"").length,akt})}
+L.sort((a,b)=>b.ms-a.ms);const g={};for(const x of L){const p=x.m+x.u.split("?")[0];const z=g[p]??=[0,0];z[0]++;z[1]+=x.ms}console.log(Object.entries(g).sort((a,b)=>b[1][1]-a[1][1]).slice(0,25).map(x=>x[0]+" "+x[1][0]+"× "+Math.round(x[1][1])).join("\n"));
+for(const x of L.slice(0,+n||3)){console.log("\n==",Math.round(x.ms),x.m,x.u,x.b,x.st,x.len);console.log(x.akt.sql.slice(0,2).join("\n"));console.log((x.akt.b||[]).map(r=>`${r.f} ${r.calls}× ${r.t.toFixed(1)}/${r.s.toFixed(1)}`).join(" | "))}
+await c.end();

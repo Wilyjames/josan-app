@@ -204,3 +204,7 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - Le Chef, 07:37 : une proposition doit se voir comme Vorschlag. Carte de Smart corrigée, 63d en production à 08:08 (8dad6a5baf9). CSS-BUERO et JUMEAU-3 font les autres.
 - Fiche créée sur son mot : 1 (la troisième personne de la KW 53).
 - Numéros : 20261226010700 SMART-4, 010900 MA-TELEFON, 010800 libre. Prochain libre : 20261226011000.
+- 26.12. ~11:03 : « Les 7 dimensions de smart sont il comoletenent progrannées et optimisée? Wily continue il d etre traibiert? Les probleme avec le micro sont ils resolue y a il des quota coté IA? » → répondu 11:08.
+- 26.12. ~11:17 : « Les 7 dimensions du smart doivent etre optmisées urgemment .meme  wily et son motwur doivent etre optimisée » → SMART-7-DRINGEND-1226.md, 12 fenêtres.
+- 26.12. ~11:33 : « Le zwilling n est vraiment pas optimisée… le zwilling doit devenir un veritable poste de pilotage » → ZWILLING-LEITSTAND-1226.md, priorité 1.
+- 26.12. : trains 64 (09:09), 65 (10:59), 66 (11:36) en production ; migrations 010800, 010900, 011000 posées test+prod.

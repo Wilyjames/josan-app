@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/265598599156/scratchpad; cd $S/leicht; T=src/__tests__/wily-1224/_a1regel$$.test.js; cp $S/park/regel.test.js $T; P=$1 npx vitest run $T 2>&1 | grep -E "Tests|Error|error"; rm -f $T; cat $1.regel

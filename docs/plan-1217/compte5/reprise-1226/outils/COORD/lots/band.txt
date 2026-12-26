@@ -1,0 +1,385 @@
+11:28:46 h168-1224 ea17cb19f94 : 3 files changed, 12 deletions(-)
+11:30:26 HALT Test h168-1224
+11:35:38 h168b-1224 e18f6c14060 : 3 files changed, 12 deletions(-)
+11:38:43 h168b-1224 Test fertig
+11:38:50 h182-1224 b75b82c8091 : 5 files changed, 44 insertions(+), 7 deletions(-)
+11:44:13 h182-1224 Test fertig
+11:44:13 IN PRODUKTION h168b-1224 e18f6c14060
+11:44:19 h161-1224 524cbe9599a : 3 files changed, 9 insertions(+), 2 deletions(-)
+11:50:49 h161-1224 Test fertig
+11:50:49 IN PRODUKTION h182-1224 b75b82c8091
+11:50:57 zug1-1224 0e3ef1626dd : 135 files changed, 1323 insertions(+), 310 deletions(-)
+11:59:05 zug1-1224 Test fertig
+11:59:05 IN PRODUKTION h161-1224 524cbe9599a
+11:59:15 h198-1224 e5acfea4572 : 12 files changed, 465 insertions(+), 16 deletions(-)
+12:05:46 h198-1224 Test fertig
+12:05:46 IN PRODUKTION zug1-1224 0e3ef1626dd
+12:05:51 STOPP zug2-1224 : Lookbehind src/lib/assistent/hoeflich1224.js:52:  for (const inf of Object.keys(karte)) for (const m of blind.matchAll(new RegExp(`(?<![\\p{L}\\p{N}_-]
+12:05:55 STOPP zug3-1224 : Lookbehind src/lib/assistent/hoeflich1224.js:52:  for (const inf of Object.keys(karte)) for (const m of blind.matchAll(new RegExp(`(?<![\\p{L}\\p{N}_-]
+12:10:16 IN PRODUKTION h198-1224 e5acfea4572
+12:10:24 zug2-1224 8907e983a37 : 352 files changed, 5753 insertions(+), 953 deletions(-) · Migrationen 20261224003000 20261224003100 20261224003600 20261224003800 
+12:14:49 zug2-1224 Test fertig
+12:19:00 IN PRODUKTION zug2-1224 8907e983a37
+12:14:58 zug3-1224 21ba2ba3089 : 142 files changed, 1487 insertions(+), 440 deletions(-)
+12:40:14 zug3-1224 Test fertig (neu)
+12:40:21 zug4-1224 217c0126b71 : 21 files changed, 166 insertions(+), 28 deletions(-)
+12:44:52 IN PRODUKTION zug3-1224 21ba2ba3089
+12:48:15 zug4-1224 Test fertig
+12:48:15 IN PRODUKTION zug3-1224 21ba2ba3089
+12:48:23 brotli-1224 037ea0735a4 : 5 files changed, 13 insertions(+), 7 deletions(-)
+12:58:52 brotli-1224 Test fertig
+12:58:52 IN PRODUKTION zug4-1224 217c0126b71
+13:05:03 IN PRODUKTION brotli-1224 037ea0735a4
+13:05:03 REIHE LEER
+13:07:07 zug5-1224 b82c89ca18d : 199 files changed, 2644 insertions(+), 498 deletions(-)
+13:16:59 zug5-1224 Test fertig
+13:17:09 zug6-1224 4ee947e9653 : 121 files changed, 14653 insertions(+), 20387 deletions(-) · Migrationen 20261223644000 20261223646000 20261223662100 20261223662200 20261224001100 20261224001200 20261224001400 20261224001500 20261224001600 20261224001900 
+13:28:28 HALT Test zug6-1224
+13:28:28 IN PRODUKTION zug5-1224 b82c89ca18d
+13:29:59 zug6-1224 Test fertig (Prüfung neu gespielt, sauber)
+13:30:08 zug7-1224 68e828e547f : 32 files changed, 347 insertions(+), 111 deletions(-)
+13:43:43 zug7-1224 Test fertig
+13:43:43 IN PRODUKTION zug6-1224 4ee947e9653
+13:43:55 zug9-1224 6b54295e552 : 377 files changed, 12601 insertions(+), 7515 deletions(-) · Migrationen 20261220700000 20261220700100 20261220700200 20261220700300 20261220700400 20261220700500 20261220700600 20261223030100 20261223631100 20261224001300 20261224003500 20261224004000 20261224004200 
+13:57:14 zug9-1224 Test fertig
+13:57:14 IN PRODUKTION zug7-1224 68e828e547f
+13:57:24 zug10-1224 5e2fa9d4617 : 52 files changed, 326 insertions(+), 160 deletions(-)
+14:11:28 zug10-1224 Test fertig
+14:11:28 IN PRODUKTION zug9-1224 6b54295e552
+14:11:40 zug12-1224 986b19bc223 : 138 files changed, 2310 insertions(+), 1139 deletions(-) · Migrationen 20261224003900 20261224004300 
+14:26:18 zug12-1224 Test fertig
+14:26:18 IN PRODUKTION zug10-1224 5e2fa9d4617
+14:26:28 josan1-1224 b754e7b5b31 : 43 files changed, 515 insertions(+), 195 deletions(-)
+14:39:56 josan1-1224 Test fertig
+14:39:56 IN PRODUKTION zug12-1224 986b19bc223
+14:40:07 zug14-1224 d7e08a9f7df : 255 files changed, 4604 insertions(+), 1649 deletions(-) · Migrationen 20261224003700 
+14:53:24 zug14-1224 Test fertig
+14:53:24 IN PRODUKTION josan1-1224 b754e7b5b31
+14:53:34 zug15-1224 ce044f38ef9 : 169 files changed, 2707 insertions(+), 1609 deletions(-) · Migrationen 20261224004400 
+15:06:42 zug15-1224 Test fertig
+15:06:42 IN PRODUKTION zug14-1224 d7e08a9f7df
+15:06:50 zug16-1224 37bf8159374 : 76 files changed, 1270 insertions(+), 166 deletions(-)
+15:19:53 zug16-1224 Test fertig
+15:19:53 IN PRODUKTION zug15-1224 ce044f38ef9
+15:20:01 zug17-1224 04f7760d759 : 36 files changed, 570 insertions(+), 75 deletions(-) · Migrationen 20261224004500 
+15:33:33 IN PRODUKTION zug16-1224 37bf8159374
+15:40:36 zug17-1224 Test fertig
+15:40:40 STOPP zug18-1224 : Lookbehind src/lib/assistent/namen1224.js:96:const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"]
+src/lib/assistent/namen1224.js:97:  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou
+src/lib/assistent/wissen/fragen/faden1224.js:22:const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\
+src/lib/assistent/wissen/fragen/faden1224.js:34:const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info
+src/lib/assistent/wissen/fragen/faden1224.js:40:const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:de
+src/lib/assistent/wissen/fragen/faden1224.js:41:const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(
+src/lib/assistent/wissen/fragen/faden1224.js:42:const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)
+src/lib/assistent/wissen/fragen/faden1224.js:124:    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche b
+src/lib/assistent/wissen/fragen/faden1224.js:165:  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit
+15:40:45 STOPP zug19-1224 : Lookbehind src/lib/assistent/namen1224.js:96:const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"]
+src/lib/assistent/namen1224.js:97:  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou
+src/lib/assistent/wissen/fragen/faden1224.js:22:const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\
+src/lib/assistent/wissen/fragen/faden1224.js:34:const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info
+src/lib/assistent/wissen/fragen/faden1224.js:40:const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:de
+src/lib/assistent/wissen/fragen/faden1224.js:41:const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(
+src/lib/assistent/wissen/fragen/faden1224.js:42:const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)
+src/lib/assistent/wissen/fragen/faden1224.js:124:    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche b
+src/lib/assistent/wissen/fragen/faden1224.js:165:  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit
+15:40:50 STOPP zug20-1224 : Lookbehind src/lib/assistent/namen1224.js:96:const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"]
+src/lib/assistent/namen1224.js:97:  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou
+src/lib/assistent/wissen/fragen/faden1224.js:22:const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\
+src/lib/assistent/wissen/fragen/faden1224.js:34:const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info
+src/lib/assistent/wissen/fragen/faden1224.js:40:const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:de
+src/lib/assistent/wissen/fragen/faden1224.js:41:const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(
+src/lib/assistent/wissen/fragen/faden1224.js:42:const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)
+src/lib/assistent/wissen/fragen/faden1224.js:124:    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche b
+src/lib/assistent/wissen/fragen/faden1224.js:165:  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit
+15:40:55 STOPP zug21-1224 : Lookbehind src/lib/assistent/namen1224.js:96:const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"]
+src/lib/assistent/namen1224.js:97:  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou
+src/lib/assistent/wissen/fragen/faden1224.js:22:const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\
+src/lib/assistent/wissen/fragen/faden1224.js:34:const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info
+src/lib/assistent/wissen/fragen/faden1224.js:40:const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:de
+src/lib/assistent/wissen/fragen/faden1224.js:41:const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(
+src/lib/assistent/wissen/fragen/faden1224.js:42:const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)
+src/lib/assistent/wissen/fragen/faden1224.js:124:    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche b
+src/lib/assistent/wissen/fragen/faden1224.js:165:  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit
+15:41:00 STOPP zug22-1224 : Lookbehind src/lib/assistent/namen1224.js:96:const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"]
+src/lib/assistent/namen1224.js:97:  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou
+src/lib/assistent/wissen/fragen/faden1224.js:22:const ZEIT = new RegExp(`(?<![\\p{L}\\p{N}])${EIN}(?:\\s+(?:und|bis)\\s+${EIN})*(?![\\p{L}\\
+src/lib/assistent/wissen/fragen/faden1224.js:34:const GEGENSTAND = /(?<![\p{L}])(?:das|es|dies|bescheid|die antwort|diese antwort|diese info
+src/lib/assistent/wissen/fragen/faden1224.js:40:const DORT = /(?<![\p{L}])(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:de
+src/lib/assistent/wissen/fragen/faden1224.js:41:const FUERWORT = /(?<![\p{L}])(?:er|ihn|ihm|sie)(?![\p{L}])/u, SIE_KEINE = /(?<![\p{L}])sie(
+src/lib/assistent/wissen/fragen/faden1224.js:42:const VIELE = /(?<![\p{L}])(?:sind|haben|arbeiten|kommen|fahren|schlafen|brauchen|verdienen)
+src/lib/assistent/wissen/fragen/faden1224.js:124:    const platz = c.ort || c.person || (eine && s.includes(eine)) || /^(?:wo|wohin|welche b
+src/lib/assistent/wissen/fragen/faden1224.js:165:  const an = txt(rest.replace(GEGENSTAND, " ").replace(/(?<![\p{L}])(?:bitte|mal|weiter|mit
+15:48:01 IN PRODUKTION zug17-1224 04f7760d759
+15:48:01 REIHE LEER
+15:50:12 zug18b-1224 7eedd166187 : 393 files changed, 13833 insertions(+), 5665 deletions(-) · Migrationen 20261224004600 20261224004700 20261224004800 20261224004900 20261224005000 20261224005200 20261224005300 20261224005400 
+15:50:50 HALT Test zug18b-1224
+15:58:30 zug18b-1224 Test fertig
+16:06:07 IN PRODUKTION zug18b-1224 7eedd166187
+16:06:07 REIHE LEER
+16:36:46 zug25-1224 cff122a34ff : 365 files changed, 13133 insertions(+), 975 deletions(-) · Migrationen 20261224005100 20261224005500 20261224005600 20261224005700 20261224005900 20261224006000 20261224006100 20261224006200 20261224006300 20261224006700 
+16:42:42 zug25-1224 Test fertig
+16:48:56 IN PRODUKTION zug25-1224 cff122a34ff
+16:48:56 REIHE LEER
+17:03:12 zug26-1224 e12dbce070c : 132 files changed, 5863 insertions(+), 2790 deletions(-) · Migrationen 20261224006400 20261224006500 20261224006600 20261224006800 20261224006900 20261224007000 
+17:04:55 HALT Test zug26-1224
+17:05:29 HALT zug26-1224 : Hochladen
+17:05:54 zug26b-1224 17d3d928974 : 132 files changed, 5863 insertions(+), 2790 deletions(-) · Migrationen 20261224006400 20261224006500 20261224006600 20261224006800 20261224006900 20261224007000 
+17:12:36 zug26b-1224 Test fertig
+17:19:49 IN PRODUKTION zug26b-1224 17d3d928974
+17:19:49 REIHE LEER
+17:29:17 zug27-1224 2328631867c : 204 files changed, 5674 insertions(+), 369 deletions(-) · Migrationen 20261224005800 20261224007100 20261224007400 20261224007600 
+17:37:26 zug27b-1224 47ee2e3b8f1 : 204 files changed, 5668 insertions(+), 367 deletions(-) · Migrationen 20261224005800 20261224007100 20261224007400 20261224007600 
+17:44:30 zug27b-1224 Test fertig
+17:52:15 IN PRODUKTION zug27b-1224 47ee2e3b8f1
+17:52:15 REIHE LEER
+17:54:42 zug28-1224 1869da99d3d : 231 files changed, 6486 insertions(+), 359 deletions(-) · Migrationen 20261224007300 20261224007500 20261224007700 20261224007800 20261224007900 20261224008000 20261224008300 
+18:02:38 zug28-1224 Test fertig
+18:11:28 IN PRODUKTION zug28-1224 1869da99d3d
+18:11:28 REIHE LEER
+18:29:20 stadt-ruhe-1224 7164aa64bcb : 106 files changed, 2081 insertions(+), 276 deletions(-) · Migrationen 20261224003300 20261224003400 
+18:30:02 HALT Test stadt-ruhe-1224
+18:31:02 stadt-ruhe-b-1224 890dbad6383 : 106 files changed, 2081 insertions(+), 276 deletions(-) · Migrationen 20261224003300 20261224003400 
+18:39:00 stadt-ruhe-b-1224 Test fertig
+18:48:07 IN PRODUKTION stadt-ruhe-b-1224 890dbad6383
+18:48:07 REIHE LEER
+19:16:48 STOPP zug31-1224 : KONFLIKT src/modules/zwillingRegler/leitstand/fichenIndex.json src/modules/zwillingRegler/messung/schalterManifest.json
+19:16:49 REIHE LEER
+19:17:47 zug31b-1224 7032ef6c857 : 1039 files changed, 18908 insertions(+), 3069 deletions(-) · Migrationen 20261224007200 20261224008200 20261224008500 20261224009000 20261224009800 
+19:20:05 HALT Test zug31b-1224
+19:21:20 zug31c-1224 b776ae4d341 : 1039 files changed, 18908 insertions(+), 3069 deletions(-) · Migrationen 20261224007200 20261224008200 20261224008500 20261224009000 20261224009800 
+19:29:59 zug31c-1224 Test fertig
+19:38:00 zug31d-1224 d60d09b7fe8 : 2 files changed, 2 insertions(+), 2 deletions(-)
+19:46:08 zug31d-1224 Test fertig
+19:54:21 IN PRODUKTION zug31d-1224 d60d09b7fe8
+19:54:21 REIHE LEER
+19:55:14 zug32-1224 e8c8bf4bade : 385 files changed, 8644 insertions(+), 1508 deletions(-) · Migrationen 20261224008400 20261224009100 20261224009200 20261224009400 20261224009600 20261224009700 20261224010000 20261224010100 
+20:04:46 zug32-1224 Test fertig
+20:14:06 IN PRODUKTION zug32-1224 e8c8bf4bade
+20:14:06 REIHE LEER
+20:33:10 STOPP zug33-1224 : Lookbehind src/modules/assistent/voll1224/rsKosten.js:13:const FRAGE_JE = "Schreib einfach die Zahl.", ohnePunkt = (s) => txt(s).replace(/(?<!\d)[\s.,!
+src/modules/assistent/voll1224/rsKosten.js:47:const G = (s) => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, "iu");
+20:33:11 REIHE LEER
+20:35:27 zug33-1224 63003b0f862 : 468 files changed, 9643 insertions(+), 2096 deletions(-) · Migrationen 20261224008100 20261224008800 20261224009300 20261224010200 20261224010600 20261224010700 20261224010800 20261224010900 20261224011100 20261224011500 20261224011700 
+20:45:16 zug33-1224 Test fertig
+20:54:07 IN PRODUKTION zug33-1224 63003b0f862
+20:54:07 REIHE LEER
+20:57:32 zug34-1224 c3726cd5022 : 302 files changed, 14490 insertions(+), 78406 deletions(-) · Migrationen 20261224011200 20261224011300 20261224011400 20261224012900 
+21:08:36 zug34-1224 Test fertig
+21:09:28 HALT Produktion zug34-1224
+21:19:07 IN PRODUKTION zug34-1224 c3726cd5022
+21:21:54 zug35-1224 924aa5eb88e : 211 files changed, 126653 insertions(+), 225 deletions(-) · Migrationen 20261224013000 
+21:31:12 zug35-1224 Test fertig
+21:40:09 IN PRODUKTION zug35-1224 924aa5eb88e
+21:40:24 zug36-1224 b176cc9f489 : 181 files changed, 3472 insertions(+), 411 deletions(-) · Migrationen 20261224011000 20261224011800 20261224013100 
+21:41:06 HALT Test zug36-1224
+21:41:46 zug36b-1224 6a5688b941c : 181 files changed, 3472 insertions(+), 411 deletions(-) · Migrationen 20261224011000 20261224011800 20261224013100 
+21:42:54 HALT Test zug36b-1224
+21:43:46 zug36c-1224 2f9d93cda05 : 182 files changed, 3475 insertions(+), 412 deletions(-) · Migrationen 20261224011000 20261224011800 20261224013100 
+21:52:30 zug36c-1224 Test fertig
+22:01:05 IN PRODUKTION zug36c-1224 2f9d93cda05
+22:01:05 REIHE LEER
+22:05:22 zug37-1224 e57f5e74290 : 325 files changed, 10019 insertions(+), 7059 deletions(-) · Migrationen 20261224013200 20261224014700 
+22:14:53 zug37-1224 Test fertig
+22:14:58 STOPP zug37-1224 : nichts Neues
+22:25:02 IN PRODUKTION zug37-1224 e57f5e74290
+22:25:02 REIHE LEER
+22:27:22 STOPP zug38-1224 : Lookbehind src/lib/cockpitIst1224.js:12:  const tage = [...String(text || "").split(": ")[0].matchAll(/(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?
+22:27:23 REIHE LEER
+22:29:08 zug38b-1224 460c877caa3 : 289 files changed, 9416 insertions(+), 5137 deletions(-) · Migrationen 20261224013250 20261224013700 20261224014800 
+22:39:07 zug38b-1224 Test fertig
+22:40:49 HALT Produktion zug38b-1224
+22:51:15 IN PRODUKTION zug38b-1224 460c877caa3
+22:51:28 zug39-1224 badd5dd6456 : 123 files changed, 1783 insertions(+), 123 deletions(-) · Migrationen 20261224013600 20261224015000 20261224015100 
+22:54:24 hotfix-seite-1224 e71b2269e29 : 3 files changed, 14 insertions(+), 14 deletions(-)
+23:03:26 hotfix-seite-1224 Test fertig
+23:03:37 zug39c-1224 677da134a0b : 379 files changed, 10632 insertions(+), 487 deletions(-) · Migrationen 20261224012000 20261224013400 20261224013500 20261224013600 20261224015000 20261224015100 20261224015200 20261224015300 
+23:18:24 zug39c-1224 Test fertig
+23:18:24 IN PRODUKTION hotfix-seite-1224 e71b2269e29
+23:29:23 IN PRODUKTION zug39c-1224 677da134a0b
+23:29:36 zug40-1224 2503f06c722 : 224 files changed, 3248 insertions(+), 584 deletions(-) · Migrationen 20261224011900 20261224015500 20261224015700 
+23:30:50 HALT Test zug40-1224
+23:37:42 zug40b-1224 ef2daec1db4 : 228 files changed, 3284 insertions(+), 588 deletions(-) · Migrationen 20261224011900 20261224015500 20261224015700 
+23:47:27 zug40b-1224 Test fertig
+23:58:03 IN PRODUKTION zug40b-1224 ef2daec1db4
+23:58:03 REIHE LEER
+00:07:06 zug41-1224 b990cd55676 : 517 files changed, 13329 insertions(+), 1490 deletions(-) · Migrationen 20261224015400 20261224015600 20261224015900 20261224016000 20261224016100 
+00:18:09 zug41-1224 Test fertig
+00:18:57 HALT Produktion zug41-1224
+00:30:07 IN PRODUKTION zug41-1224 b990cd55676
+00:30:07 REIHE LEER
+00:36:18 zug42-1224 d92abda6270 : 260 files changed, 6989 insertions(+), 372 deletions(-) · Migrationen 20261224013300 20261224015800 
+00:44:13 HALT Test zug42-1224
+00:47:26 zug42b-1224 25ea5d2f2d2 : 263 files changed, 6998 insertions(+), 376 deletions(-) · Migrationen 20261224013300 20261224015800 
+01:01:33 zug42d-1225 f0a18b1d0fa : 271 files changed, 7033 insertions(+), 417 deletions(-) · Migrationen 20261224013300 20261224015800 
+01:08:02 zug42d-1225 Test fertig
+01:19:16 IN PRODUKTION zug42d-1225 f0a18b1d0fa
+01:19:16 REIHE LEER
+01:29:22 zug42e-1225 a4ba0c3a8f6 : 2 files changed, 12 insertions(+), 13 deletions(-)
+01:35:47 zug42e-1225 Test fertig
+01:45:04 IN PRODUKTION zug42e-1225 a4ba0c3a8f6
+01:45:05 REIHE LEER
+01:52:02 zug42f-1225 b22e4fad8f9 : 5 files changed, 22 insertions(+), 114 deletions(-)
+01:57:55 zug42f-1225 Test fertig
+02:06:55 IN PRODUKTION zug42f-1225 b22e4fad8f9
+02:06:55 REIHE LEER
+02:36:10 zug43-1225 65e00cd6111 : 696 files changed, 18794 insertions(+), 1925 deletions(-) · Migrationen 20261224016200 20261224016400 20261224016500 20261224016600 20261224016700 20261224016800 20261224016900 
+02:40:36 zug43-1225 Test fertig
+03:00:03 IN PRODUKTION zug43-1225 65e00cd6111
+03:00:03 REIHE LEER
+03:46:00 zug44-1225 bc89156a19a : 498 files changed, 44463 insertions(+), 22029 deletions(-) · Migrationen 20261224017000 20261224017100 20261224017200 
+03:51:11 zug44-1225 Test fertig
+04:26:46 zug44b-1225 4c65b793a19 : 123 files changed, 7050 insertions(+), 6986 deletions(-)
+04:31:54 zug44b-1225 Test fertig
+04:40:48 IN PRODUKTION zug44b-1225 4c65b793a19
+04:40:48 REIHE LEER
+05:50:55 zug45-1225 fbf2c8b8c40 : 553 files changed, 12151 insertions(+), 3248 deletions(-) · Migrationen 20261224017400 20261224017500 
+05:56:07 zug45-1225 Test fertig
+06:03:51 zug45b-1225 bb14ba32aad : 28 files changed, 661 insertions(+), 218 deletions(-)
+06:09:37 zug45b-1225 Test fertig
+06:16:19 zug45c-1225 f485313be82 : 2 files changed, 4 insertions(+), 4 deletions(-)
+06:22:07 zug45c-1225 Test fertig
+06:26:51 zug45d-1225 5e15ba3ac63 : 7 files changed, 10 insertions(+), 77 deletions(-)
+06:32:44 zug45d-1225 Test fertig
+06:33:25 HALT Produktion zug45d-1225
+06:40:38 IN PRODUKTION zug45d-1225 5e15ba3ac63
+06:40:38 REIHE LEER
+06:52:18 zug46-1225 e128839c8b8 : 377 files changed, 10420 insertions(+), 5097 deletions(-) · Migrationen 20261224017300 
+06:52:56 HALT Test zug46-1225
+06:54:22 zug46b-1225 93b3460c711 : 396 files changed, 10822 insertions(+), 5133 deletions(-) · Migrationen 20261224017300 
+06:59:38 zug46b-1225 Test fertig
+07:59:45 zug46c-1225 0d595aab3ff : 576 files changed, 62972 insertions(+), 8878 deletions(-) · Migrationen 20261224017300 20261224017600 
+08:06:42 zug46c-1225 Test fertig
+08:07:12 zug46d-1225 16c9237bc23 : 585 files changed, 63070 insertions(+), 8898 deletions(-) · Migrationen 20261224017300 20261224017600 20261224017900 
+08:14:43 zug46d-1225 Test fertig
+08:36:33 HALT Produktion zug46d-1225
+08:43:22 IN PRODUKTION zug46d-1225 16c9237bc23
+08:43:22 REIHE LEER
+09:36:08 zug47-1225 2d7d3df4094 : 488 files changed, 12121 insertions(+), 16406 deletions(-) · Migrationen 20261224017700 20261224017800 
+09:38:20 HALT Test zug47-1225
+09:54:00 zug47b-1225 305468d39bb : 503 files changed, 12289 insertions(+), 16512 deletions(-) · Migrationen 20261224017700 20261224017800 
+09:59:57 zug47b-1225 Test fertig
+10:14:56 zug47c-1225 fec4ce615cb : 504 files changed, 12293 insertions(+), 16510 deletions(-) · Migrationen 20261224017700 20261224017800 
+10:22:16 zug47c-1225 Test fertig
+10:41:13 IN PRODUKTION zug47c-1225 fec4ce615cb
+10:41:13 REIHE LEER
+10:59:29 zug48-1225 3b25a85467f : 530 files changed, 25977 insertions(+), 3488 deletions(-) · Migrationen 20261224018000 20261224018100 20261224018200 20261224018300 20261224018900 20261224019000 20261224019100 20261224019200 
+11:07:19 zug48-1225 Test fertig
+11:30:27 IN PRODUKTION zug48-1225 3b25a85467f
+11:30:27 REIHE LEER
+11:31:31 zug49-1225 28673ee1ed7 : 279 files changed, 9275 insertions(+), 6307 deletions(-) · Migrationen 20261224018400 20261224019300 
+11:40:08 zug49-1225 Test fertig
+11:57:58 IN PRODUKTION zug49-1225 28673ee1ed7
+11:57:58 REIHE LEER
+12:10:40 zug50-1225 64b8507563a : 303 files changed, 5350 insertions(+), 1578 deletions(-) · Migrationen 20261224019400 
+12:18:01 zug50-1225 Test fertig
+12:32:50 IN PRODUKTION zug50-1225 64b8507563a
+12:32:50 REIHE LEER
+13:21:41 zug51-1225 f8ffa992cbf : 268 files changed, 11652 insertions(+), 7883 deletions(-) · Migrationen 20261224019700 
+13:29:46 zug51-1225 Test fertig
+13:44:49 IN PRODUKTION zug51-1225 f8ffa992cbf
+13:44:49 REIHE LEER
+14:02:50 zug52-1225 002ad6e8e3f : 282 files changed, 4989 insertions(+), 2212 deletions(-) · Migrationen 20261224019800 20261224019900 
+14:09:29 zug52-1225 Test fertig
+14:21:51 IN PRODUKTION zug52-1225 002ad6e8e3f
+14:21:51 REIHE LEER
+16:39:28 zug53-1225 72f8e8dec75 : 582 files changed, 40936 insertions(+), 12078 deletions(-) · Migrationen 20261224020000 20261224020300 20261224020400 20261224020700 20261224020800 20261224020900 20261224021000 20261224021300 20261224021500 20261224021600 20261224022200 
+16:45:46 zug53-1225 Test fertig
+17:00:44 IN PRODUKTION zug53-1225 72f8e8dec75
+17:00:44 REIHE LEER
+17:08:15 zug53b-1225 9037b224565 : 610 files changed, 39970 insertions(+), 8279 deletions(-) · Migrationen 20261224020000 20261224020300 20261224020400 20261224020700 20261224020800 20261224020900 20261224021000 20261224021300 20261224021500 20261224021600 20261224022200 
+17:10:05 HALT Test zug53b-1225
+17:30:02 zug53c-1225 84f39551ca2 : 616 files changed, 40105 insertions(+), 8283 deletions(-) · Migrationen 20261224020000 20261224020300 20261224020400 20261224020700 20261224020800 20261224020900 20261224021000 20261224021300 20261224021500 20261224021600 20261224022200 
+17:36:04 zug53c-1225 Test fertig
+17:42:03 IN PRODUKTION zug53c-1225 84f39551ca2
+17:42:03 REIHE LEER
+18:50:08 zug54-1225 94d6a23a12a : 912 files changed, 73812 insertions(+), 9486 deletions(-) · Migrationen 20261224020000 20261224020300 20261224020400 20261224020700 20261224020800 20261224020900 20261224021000 20261224021300 20261224021500 20261224021600 20261224022000 20261224022100 20261224022200 20261224022300 20261224022400 20261224022500 
+18:57:09 zug54-1225 Test fertig
+19:12:40 IN PRODUKTION zug54-1225 94d6a23a12a
+19:12:40 REIHE LEER
+20:03:42 zug55-1225 ff5ed175ca9 : 1028 files changed, 79302 insertions(+), 11503 deletions(-) · Migrationen 20261224020000 20261224020300 20261224020400 20261224020700 20261224020800 20261224020900 20261224021000 20261224021300 20261224021500 20261224021600 20261224022000 20261224022100 20261224022200 20261224022300 20261224022400 20261224022500 20261224022600 20261224022700 20261224022800 
+20:04:41 HALT Test zug55-1225
+20:19:00 HALT zug55-1225 : Hochladen
+20:22:04 zug55b-1225 d8b05b1d802 : 208 files changed, 7633 insertions(+), 4140 deletions(-) · Migrationen 20261224022600 20261224022700 20261224022800 
+20:24:14 HALT Test zug55b-1225
+20:25:06 zug55c-1225 efb70eca770 : 208 files changed, 7633 insertions(+), 4140 deletions(-) · Migrationen 20261224022600 20261224022700 20261224022800 
+20:33:37 HALT Test zug55c-1225
+20:40:24 zug55d-1225 826b9c289ed : 208 files changed, 7640 insertions(+), 4140 deletions(-) · Migrationen 20261224022600 20261224022700 20261224022800 
+20:46:58 zug55d-1225 Test fertig
+21:01:30 IN PRODUKTION zug55d-1225 826b9c289ed
+21:01:30 REIHE LEER
+21:58:39 zug55e-1225 cf5ca7680b1 : 4 files changed, 13 insertions(+), 3 deletions(-)
+22:05:34 zug55e-1225 Test fertig
+22:12:11 IN PRODUKTION zug55e-1225 cf5ca7680b1
+22:12:11 REIHE LEER
+22:28:13 zug56-1225 6927c92fb0a : 395 files changed, 14712 insertions(+), 3054 deletions(-) · Migrationen 20261224021100 20261224022900 
+22:35:24 zug56-1225 Test fertig
+22:52:37 IN PRODUKTION zug56-1225 6927c92fb0a
+22:52:37 REIHE LEER
+23:09:20 zug57-1225 ee99bffd06b : 120 files changed, 3121 insertions(+), 2540 deletions(-)
+23:15:55 zug57-1225 Test fertig
+23:40:01 IN PRODUKTION zug57-1225 ee99bffd06b
+23:40:01 REIHE LEER
+23:44:55 zug57b-1225 8a35a5a829c : 7 files changed, 26 insertions(+), 6 deletions(-)
+23:50:57 zug57b-1225 Test fertig
+00:05:07 IN PRODUKTION zug57b-1225 8a35a5a829c
+00:05:07 REIHE LEER
+00:13:07 zug58-1226 d8d296aca25 : 51 files changed, 966 insertions(+), 575 deletions(-)
+00:19:43 zug58-1226 Test fertig
+00:33:24 IN PRODUKTION zug58-1226 d8d296aca25
+00:33:24 REIHE LEER
+01:06:07 zug59-1226 d5264032e3c : 34 files changed, 577 insertions(+), 102 deletions(-)
+01:12:41 zug59-1226 Test fertig
+01:27:46 IN PRODUKTION zug59-1226 d5264032e3c
+01:27:46 REIHE LEER
+02:08:48 zug60-1226 2668c5c7aa3 : 350 files changed, 26308 insertions(+), 1241 deletions(-) · Migrationen 20261224023000 
+02:16:06 zug60-1226 Test fertig
+02:32:20 IN PRODUKTION zug60-1226 2668c5c7aa3
+02:32:21 REIHE LEER
+02:56:41 zug61-1226 7b6abcc3464 : 12 files changed, 122 insertions(+), 22 deletions(-)
+03:02:38 zug61-1226 Test fertig
+03:19:45 IN PRODUKTION zug61-1226 7b6abcc3464
+03:19:45 REIHE LEER
+03:56:55 zug62-1226 c9df5491475 : 278 files changed, 3991 insertions(+), 1357 deletions(-) · Migrationen 20261224023200 
+03:58:55 HALT Test zug62-1226
+04:44:55 zug62b-1226 644a86c35a8 : 288 files changed, 4113 insertions(+), 1366 deletions(-) · Migrationen 20261224023200 
+04:51:01 zug62b-1226 Test fertig
+05:06:55 IN PRODUKTION zug62b-1226 644a86c35a8
+05:06:55 REIHE LEER
+05:07:49 zug63-1226 a6ad545f648 : 44 files changed, 272 insertions(+), 109 deletions(-)
+05:13:35 zug63-1226 Test fertig
+05:26:53 IN PRODUKTION zug63-1226 a6ad545f648
+05:26:53 REIHE LEER
+05:52:00 zug63b-1226 ccc2efef7e9 : 106 files changed, 2557 insertions(+), 1180 deletions(-) · Migrationen 20261226010100 20261226010400 20261226010500 
+05:58:33 zug63b-1226 Test fertig
+06:12:54 IN PRODUKTION zug63b-1226 ccc2efef7e9
+06:12:54 REIHE LEER
+07:18:20 zug63c-1226 bf5a8bf1a34 : 133 files changed, 8901 insertions(+), 2662 deletions(-) · Migrationen 20261226010600 
+07:24:22 zug63c-1226 Test fertig
+07:38:18 IN PRODUKTION zug63c-1226 bf5a8bf1a34
+07:38:18 REIHE LEER
+07:49:22 zug63d-1226 8dad6a5baf9 : 24 files changed, 163 insertions(+), 39 deletions(-)
+07:55:20 zug63d-1226 Test fertig
+08:08:55 IN PRODUKTION zug63d-1226 8dad6a5baf9
+08:08:55 REIHE LEER
+08:51:18 zug64-1226 52570866075 : 391 files changed, 12322 insertions(+), 7044 deletions(-) · Migrationen 20261224024000 20261226010000 
+08:57:20 zug64-1226 Test fertig
+09:09:26 IN PRODUKTION zug64-1226 52570866075
+09:09:26 REIHE LEER
+10:21:32 STOPP zug65-1226 : Lookbehind src/lib/zwilling/alsVorschlag1226.js:7:  [/(?<!\p{L})kommt ((?:die beste Person )?in den Wochenplan) und bekommt den Plan/gu, "käme $1 und 
+src/lib/zwilling/alsVorschlag1226.js:8:  [/(?<!\p{L})dazukommt, bekommt den Plan/gu, "dazukommt, bekäme den Plan"], [/Danach fehlt dort noc
+src/lib/zwilling/alsVorschlag1226.js:13:  [/(?<!\p{L})springt( dort außerdem)? ein als ([^·;]+?)(?=$| ·|;)/gu, "könnte$1 als $2 einsprin
+src/lib/zwilling/alsVorschlag1226.js:14:  [/(?<!\p{L})springt( dort außerdem)? ein(?!\p{L})/gu, "könnte$1 einspringen"],
+src/lib/zwilling/alsVorschlag1226.js:15:  [/(?<!\p{L})springen ein(?!\p{L})/gu, "könnten einspringen"],
+src/lib/zwilling/alsVorschlag1226.js:16:  [/(?<!\p{L})kommt dazu(?!\p{L})/gu, "käme dazu"], [/(?<!\p{L})kommen dazu(?!\p{L})/gu, "kämen da
+src/lib/zwilling/alsVorschlag1226.js:21:  [/(?<!\p{L})ist alles besetzt/gu, "wäre alles besetzt"],
+src/lib/zwilling/alsVorschlag1226.js:22:  [/(?<!\p{L})bleibt(?!\p{L})/gu, "bliebe"], [/(?<!\p{L})bleiben(?!\p{L})/gu, "blieben"],
+10:21:33 REIHE LEER
+10:37:31 zug65-1226 89850813a96 : 331 files changed, 40931 insertions(+), 6287 deletions(-) · Migrationen 20261226010700 
+10:44:15 zug65-1226 Test fertig
+10:59:02 IN PRODUKTION zug65-1226 89850813a96
+10:59:02 REIHE LEER
+11:02:01 zug66-1226 ccdc2727b50 : 223 files changed, 18000 insertions(+), 7318 deletions(-) · Migrationen 20261226010800 20261226010900 20261226011000 
+11:09:03 zug66-1226 Test fertig
+11:27:34 HALT Produktion zug66-1226
+11:36:35 IN PRODUKTION zug66-1226 ccdc2727b50
+11:36:35 REIHE LEER

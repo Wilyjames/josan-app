@@ -1,0 +1,11 @@
+import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright'); import { oeffne, alsFn } from '/tmp/claude-0/s/982755148180/scratchpad/final/abnahme/lib.mjs';
+const f = path.resolve(process.argv[2]), w = +process.argv[3], h = +process.argv[4]; const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await c.newPage(); await oeffne(p, f); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(600); const cdp = await c.newCDPSession(p);
+const weg = () => p.evaluate(() => [document.getElementById('seite').scrollTop, document.scrollingElement.scrollTop].map(Math.round));
+for (const v of [0, 1]) { await p.evaluate(v => { S.ruhig = true; S.spielt = false; if (!!S.voll !== !!v) act('voll'); act('haus:einsatzleitung'); }, v); await p.waitForTimeout(900);
+  const o = await p.evaluate(() => { document.getElementById('seite').scrollTop = 0; document.scrollingElement.scrollTop = 0; const r = document.getElementById('seite').getBoundingClientRect(); const x = innerWidth / 2, y = Math.min(innerHeight - 24, r.top + Math.min(200, r.height * .5)), e = document.elementFromPoint(x, y); return { x, y, e: e ? e.tagName + '#' + e.id + '.' + e.className : '', ta: e ? getComputedStyle(e).touchAction : '' }; });
+  console.log(v ? 'VOLL' : 'normal', JSON.stringify(o), await weg());
+  try { await cdp.send('Input.synthesizeScrollGesture', { x: o.x, y: o.y, yDistance: -200, gestureSourceType: 'touch', speed: 1200 }); } catch (e) { console.log('Geste', String(e).slice(0, 120)); } await p.waitForTimeout(700); console.log('  nach Geste', await weg());
+  const T = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: o.x, y }] });
+  await T('touchStart', o.y); for (let k = 1; k <= 12; k++) { await T('touchMove', o.y - k * 15); await p.waitForTimeout(16); } await T('touchEnd', 0); await p.waitForTimeout(700); console.log('  nach Finger', await weg()); }
+await b.close();

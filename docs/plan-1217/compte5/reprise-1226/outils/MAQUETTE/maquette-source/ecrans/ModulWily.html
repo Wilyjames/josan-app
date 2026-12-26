@@ -1,0 +1,58 @@
+<!--meta
+{
+  "titel": "Wily auf dem Wochenplan",
+  "reihe": "module", "platz": 1,
+  "rahmen": "buero", "profil": "chef", "aktiv": "disposition",
+  "pfad": ["Disposition", "Wochenplan"],
+  "h": 900,
+  "varianten": ["dunkel", "tel", "tel-dunkel"],
+  "neu": true,
+  "ziel": ["src/modules/smart/components/JosanTiroir*.jsx (Schublade)", "src/modules/einsatzsteuerung/besterPlan (SMART-2)"],
+  "deckt": ["W-09", "W-75", "S-07", "S-58", "S-59", "S-60"]
+}
+-->
+<div class="wp-mo wp-f4">
+  <div class="wp-mo-seite" aria-hidden="true">
+    <div class="wp-mo-kopf"><b>KW 52</b><span>21. bis 27. Dezember</span><i>Plan senden</i></div>
+    <div class="wp-mo-tage"><span>Mo 21.</span><span>Di 22.</span><span>Mi 23.</span><span>Do 24.</span><span>Fr 25.</span><span>Sa 26.</span></div>
+    <div class="wp-mo-zeile"><em>Musterstadt Gbf</em><p><b>Alba T.</b><b>Enno S.</b></p><p><b>Alba T.</b><b>Enno S.</b></p><p><b>Alba T.</b><b>Enno S.</b></p><p><b>Alba T.</b><b>Enno S.</b></p><p><b>Alba T.</b><b>Enno S.</b></p><p><b>Alba T.</b></p></div>
+    <div class="wp-mo-zeile"><em>Testdorf BÜ</em><p><b>Ida F.</b><b>Cleo B.</b></p><p><b>Ida F.</b><b>Cleo B.</b></p><p><b>Ida F.</b><b>Cleo B.</b></p><p><b>Ida F.</b><b>Cleo B.</b></p><p class="wp-f4-an"><b>Ida F.</b><b class="neu">Bruno P.</b></p><p class="wp-f4-an"><b>Ida F.</b><b class="neu">Bruno P.</b></p></div>
+    <div class="wp-mo-zeile"><em>Beispielhausen Bf</em><p><b>Tom M.</b></p><p><b>Tom M.</b></p><p><b>Tom M.</b></p><p><b>Tom M.</b></p><p><b>Tom M.</b></p><p></p></div>
+    <div class="wp-mo-zeile"><em>Lager Musterstadt</em><p><b>Jo K.</b></p><p><b>Jo K.</b></p><p></p><p><b>Jo K.</b></p><p></p><p></p></div>
+  </div>
+
+  <aside class="wp-mo-lade wp-f4-lade" aria-label="Wily">
+    <header class="wp-f4-kopf">
+      <img src="@@sphere@@" alt="">
+      <div><b>Wily</b><span>Ich sehe: Wochenplan, KW 52</span></div>
+      <button type="button" class="wp-f-ic" aria-label="Schließen">[[ic:x:18]]</button>
+    </header>
+
+    <div class="wp-mo-inhalt">
+      <article class="wp-f-ja wp-f4-ja">
+        <p class="wp-f-ueber">Bevor du sendest</p>
+        <h2>So sind 15 Stunden mehr besetzt.</h2>
+        <dl>
+          <div><dt>Bruno springt ein</dt><dd>Fr und Sa, Testdorf BÜ</dd></div>
+          <div><dt>XX-UE 100 wechselt</dt><dd>nach Testdorf BÜ</dd></div>
+        </dl>
+        <div class="wp-f-taten"><button type="button" class="wp-f-gold">Ja, übernehmen</button><button type="button" class="wp-f-still">So senden</button></div>
+      </article>
+
+      <h3>Auch hier</h3>
+      <div class="wp-f-zeilen">
+        <div class="wp-f-zeile"><div><b>1 Bestätigung ist offen</b><span>Cleo B. · Fr 25. Dez.</span></div><button type="button" class="wp-f-tat">Erinnern</button></div>
+        <div class="wp-f-zeile"><div><b>1 Nachweis läuft am 28. ab</b><span>Tom M. · Beispielhausen Bf</span></div><button type="button" class="wp-f-tat">Ansehen</button></div>
+      </div>
+    </div>
+
+    <div class="wp-f4-unten">
+      <div class="wp-f-feld">
+        <label class="wp-nur-leser" for="wily-frage">Frage an Wily</label>
+        <textarea id="wily-frage" rows="1" placeholder="Frag Wily etwas …"></textarea>
+        <button type="button" class="wp-f-ic wp-f-mikro" aria-label="Sprechen">[[ic:mic:20]]</button>
+        <a class="wp-senden" href="Gespraech.dc.html" aria-label="Frage senden">[[ic:up:19]]</a>
+      </div>
+    </div>
+  </aside>
+</div>

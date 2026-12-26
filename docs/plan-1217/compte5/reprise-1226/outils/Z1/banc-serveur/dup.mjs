@@ -1,0 +1,4 @@
+import fs from "node:fs";const [,,f]=process.argv;const R=JSON.parse(fs.readFileSync(f));
+for(const [d,rs] of Object.entries(R)){const r=rs.at(-1);const w={},ex={};for(const x of r.L.sort((a,b)=>a.t-b.t)){const j=JSON.parse(x.a.length<6000?x.a:"[{}]")[0]||{};const u=decodeURIComponent(j.u||"");const n=(/\/v1\/(?:rpc\/)?([a-z_0-9-]+)/.exec(u)||[])[1]||"(long)";w[n]=w[n]||{n:0,ko:0,srv:0};w[n].n++;w[n].ko+=x.b/1024;w[n].srv+=x.srv;const k=n+" "+u.split("/v1/")[1]?.slice(0,300)+(j.p||"");(ex[k]=ex[k]||[]).push([x.t,Math.round(x.b/1024)])}
+ console.log("\n==",d);for(const [n,z] of Object.entries(w).sort((a,b)=>b[1].ko-a[1].ko).slice(0,14))console.log("  ",n,z.n+"×",Math.round(z.ko)+"K",Math.round(z.srv)+"ms");
+ console.log("  même demande, mot pour mot :");for(const [k,z] of Object.entries(ex))if(z.length>1)console.log("   ",k.slice(0,170),JSON.stringify(z))}

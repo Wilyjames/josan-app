@@ -1,0 +1,56 @@
+### zusage · gutes Netz : {"state:conf2":1}
+     {"dialog":"","worte":["Schicht bestätigt ✓"]}
+gut  weg      21 s
+gut  stumm    72 s
+gut  spaet    48 s · zweites Drücken : ging nicht
+gut  verloren 19 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+### krankfoto · gutes Netz : {"file:*":1,"state:antraege":1,"antraege_kv_eintraege":1,"app_state_datei_kopf":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":null,"worte":["Krankmeldung gesendet — gute Besserung!"]}
+gut  weg      24 s
+gut  stumm    42 s · pageerror: Failed to fetch
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### abweichungfoto · gutes Netz : {"state:nichtkonformitaeten":1,"file:*":1,"notifications":4,"event_log":1,"event_log_2026_12":1,"app_state_datei_kopf":1}
+     {"dialog":null,"worte":["Aus deinem echten Plan","Abweichung gemeldet. Die Qualitätsstelle sieht sie.","ANTWORT ERWARTET"]}
+gut  weg      24 s
+gut  stumm    46 s
+gut  spaet    52 s · zweites Drücken : ging nicht
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### schadenfoto · gutes Netz : {"file:*":1,"state:fuhrpark":1,"notifications":2,"event_log":1,"event_log_2026_12":1,"app_state_datei_kopf":1}
+     {"dialog":null,"worte":["Schaden gemeldet · XX-UE 100 · 26.12.26, 08:28","Schaden gemeldet — der Fuhrpark wurde benachrichtigt","Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr."]}
+gut  weg      27 s
+gut  stumm    52 s · pageerror: Failed to fetch
+gut  spaet    74 s · zweites Drücken : gedrückt
+gut  verloren 25 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  23 s
+### teamfoto · gutes Netz : {"file:*":1,"chat:konv:b_28-12-03-01-27_b0":2,"notifications":4,"chat_kv_nachrichten":1,"app_state_datei_kopf":1}
+     {"dialog":null,"worte":[]}
+gut  weg      23 s
+gut  stumm    45 s
+gut  spaet    50 s · zweites Drücken : ging nicht
+gut  verloren 21 s
+gut  zu       20 s
+gut  zuspaet  20 s
+gut  zustumm  27 s
+### ln · gutes Netz : {"state:ln":1,"file:*":1,"ln_kv_nachweise":1,"app_state_datei_kopf":1,"app_state_datei_segmente":1,"app_state_datei_segment":1}
+     {"dialog":"","worte":["LN hochgeladen — Danke!"]}
+gut  weg      24 s
+gut  stumm    45 s
+gut  spaet    47 s · zweites Drücken : gedrückt
+gut  verloren 22 s
+gut  zu       21 s
+gut  zuspaet  21 s
+gut  zustumm  24 s
+### beleg · gutes Netz : {"file:*":1,"state:fuelreq":2,"app_state_datei_kopf":1}
+     {"dialog":null,"worte":["NEUE BENACHRICHTIGUNG Tankbeleg-Differenz: -10,00 € ✕","Beleg gesendet — Differenz -10,00 € wird deinem Konto belastet"]}

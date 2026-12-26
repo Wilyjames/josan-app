@@ -1,0 +1,40 @@
+einsatzleiter|Wer ist am Dienstag noch verfügbar? >> kann einer davon BÜP? >> dann setz den in Testdorf ein >> [Ja, ausführen]
+einsatzleiter|Joris fällt morgen aus >> wer hat Zeit? >> schreib den beiden ersten ob sie einspringen
+einsatzleiter|Zeig mir den Plan von Probeheim >> nur die Nächte >> wer ist da SAS?
+einsatzleiter|Verschieb die Schicht von Alba am Montag auf Dienstag >> dieselbe Zeit >> [Ja, ausführen] >> mach das rückgängig
+einsatzleiter|Hat Cleo zu viele Stunden? >> wie viele denn? >> dann gib ihr Freitag frei
+einsatzleiter|Wer fährt mit Enno am Montag? >> passt noch einer rein? >> nimm Alba mit
+einsatzleiter|Ist Musterstadt am Donnerstag besetzt? >> wer kommt da? >> schreib denen dass wir um 6 anfangen
+einsatzleiter|Plane Gesa für Mittwoch in Musterstadt >> nein doch Donnerstag >> und Kira auch
+chefin|Wie viel Umsatz hatten wir im November? >> und im Oktober? >> woher kommt der Unterschied?
+chefin|Wer arbeitet am längsten bei uns? >> wie alt ist er? >> gratulier ihm
+chefin|Welche Verträge laufen aus? >> bei wem zuerst? >> verlänger den um ein Jahr
+chefin|Haben alle ihren Lohn bekommen? >> wer nicht? >> kümmer dich drum
+chefin|Leg für Freitag 10 Uhr ein Treffen mit Kunde Eins an >> lieber um 11 >> [Ja, ausführen]
+chefin|Was hat uns Kraftstoff im Dezember gekostet? >> welches Auto am meisten? >> wer fährt das?
+teamleiter|Wer fehlt heute? >> seit wann? >> sag der Einsatzleitung Bescheid
+teamleiter|Wo muss ich am Dienstag hin? >> wann muss ich da sein? >> wen nehme ich mit?
+teamleiter|Es gab einen Unfall mit dem Bus >> nur Blech >> auf dem Parkplatz
+lohn|Wie viel Urlaub hat Falk noch? >> und Cleo? >> wer hat am meisten übrig?
+lohn|Welche Stunden sind noch nicht bestätigt? >> von wem sind die? >> bestätige alle
+lohn|Was bekommt Arvid die Stunde? >> seit wann? >> gib ihm 50 Cent mehr
+verwaltung|Neuer Mitarbeiter Bernd Neuling >> geboren am 12.03.1990 >> fängt am 1. Februar an
+verwaltung|Bei wem fehlt die Krankenkasse? >> schreib denen >> [Ja, ausführen]
+verwaltung|Hat Mila Urlaub beantragt? >> von wann bis wann? >> genehmige den
+fuhrpark|Ist Kombi 3 frei? >> wer hat ihn? >> hol den zurück
+fuhrpark|Kombi 4 hat einen Platten >> hinten links >> [Ja, ausführen]
+fuhrpark|Wie viel verbraucht Bus 6? >> ist das viel? >> welcher braucht am wenigsten?
+material|Haben wir genug Warnwesten? >> wie viele fehlen? >> bestell die
+material|Wer hat noch Absperrgitter? >> seit wann? >> er soll sie zurückbringen
+unterkunft|Wann zieht Elif aus? >> verlänger bis Ende Januar >> [Ja, ausführen]
+unterkunft|Was kostet die Pension Probe? >> pro Nacht? >> gibt es was Billigeres?
+fahrgemeinschaft|Wie viele Autos fahren am Montag? >> sind alle voll? >> wer sitzt bei Linus?
+lnb|Wie viele Nachweise fehlen im Dezember? >> von welcher Baustelle am meisten? >> mahn die an
+lnb|Der Nachweis von Testdorf ist unleserlich >> vom Montag >> schick ihn zurück
+qm|Welche Abweichungen sind überfällig? >> wer ist verantwortlich? >> erinner den
+projektmanager|Wer arbeitet an Übung Zwei? >> wie viele Stunden schon? >> wann sind wir fertig?
+statistiker|Wie viele Schichten hatten wir 2026? >> davon Nächte? >> wie viel Prozent sind das?
+kraftstoff|Welche Belege fehlen? >> von wem? >> fordere die an
+master|Wer war zuletzt online? >> wann genau? >> welche Rolle hat der?
+einsatzleiter|Bring Falk am Montag nach Testdorf >> wie kommt er da hin? >> gib ihm den Kombi 3
+chefin|Wer hat sich heute krank gemeldet? >> ersetz ihn >> mit wem?

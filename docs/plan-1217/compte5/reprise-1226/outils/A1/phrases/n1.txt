@@ -1,0 +1,100 @@
+plan-f44|wo sind wir morgen überall unterwegs
+plan-f16|mit welchen Leuten steht der Enno am Freitag zusammen
+plan-f13|wie viele Einsätze haben wir am Dienstag
+plan-f22|wer hat sich heute früh angemeldet am Gleis
+fg-f1|wer nimmt morgen wen mit
+plan-f8|wer ist Donnerstag nicht dabei weil Urlaub
+plan-f25|wo sind morgen die meisten Leute
+plan-f45|wo treffen sich die Leute am Montag in Testdorf
+lohn-f22|wer war letzten Sonntag im Einsatz
+plan-f46|wer kam heute zu spät zum Dienst
+plan-f17|hat der Falk am Freitag frei
+plan-f32|wer könnte heute Abend spontan aushelfen
+nb-f1|wer war am längsten nicht mehr draußen
+plan-f8|wer hat am Montag Urlaub
+fz-f1|welches Auto ist am Freitag übrig
+unt-f2|welche Unterkunft hat noch Platz ab Montag
+plan-f17|muss die Elif am Samstag arbeiten oder nicht
+plan-f29|reichen die Leute für nächste Woche
+pers-f2|wen darf ich gar nicht einplanen
+plan-f6|wo fehlt am Freitag noch jemand
+pers-f14|wie viele Sakras haben wir überhaupt
+pers-f12|wer hat den Sakra-Schein
+plan-f23|ist am Montag noch ein Sakra zu haben
+plan-f20|wo fehlt noch der Sakra
+plan-f32|wer springt in Probeheim ein, wenn einer krank wird
+pers-f3|was fehlt dem Bruno noch, damit er Posten machen darf
+pers-f2|wer darf gar nicht aufs Gleis im Moment
+pers-f31|ist der SAS-Schein vom Arvid noch gültig
+plan-f15|wer ist unser Mann auf der Baustelle Testdorf
+pers-f14|wieviel Leute mit Büp haben wir
+kom-f3|wer hat die Änderung vom Plan noch nicht gesehen
+plan-f22|wer hat sich heute noch nicht auf der Baustelle gemeldet
+fg-f6|welche Mitfahrt ist noch nicht zugesagt
+kom-f20|wer hat meine Nachricht nicht gelesen
+pers-f6|wo muss ich noch ja sagen bei den Anträgen
+plan-f24|ist der Plan raus an alle
+ln-f9|bei welchem Nachweis fehlt die Unterschrift vom Kunden
+plan-f27|wie viele haben diesen Monat abgesagt
+pers-f33|welcher Urlaub ist noch nicht genehmigt
+koo-f2|worauf warten wir noch von den anderen
+plan-f43|passt das bei der Cleo mit den elf Stunden
+plan-f30|wer arbeitet zu viele Stunden diese Woche
+lohn-f24|wer lag letzte Woche über 48 Stunden
+plan-f9|wie viele Nächte hat der Jaro gehabt
+plan-f21|wer steht am Mittwoch doppelt drin
+plan-f43|kommt der Piet aus der Nacht noch auf genug Schlaf
+plan-f18|wer hat die meisten Stunden nächste Woche
+w:lohnpause|zählt die Pause beim Lohn mit
+plan-f43|darf die Alba morgen früh schon wieder raus nach der Nacht
+plan-f30|wen überlasten wir gerade
+plan-f7|bei welcher Schicht steht noch keine Uhrzeit
+plan-f26|wie voll ist der Plan in Prozent
+plan-f29|haben wir im Januar genug Personal
+plan-f28|steht alles für nächste Woche
+frei-f8|welche Funktion fehlt uns am Montag
+mat-f3|was fehlt der Schicht noch an Geräten
+plan-f20|welche Nacht hat keine Aufsicht
+fz-f25|welcher Wagen hat noch keinen Fahrer
+unt-f1|wer hat nächste Woche noch kein Bett
+pro-f2|was fehlt uns noch für den Auftrag in Hanau
+plan-f6|welche Schicht hat noch keinen Mann
+frei-f2|bei welcher Baustelle fehlt der Treffpunkt
+ln-f13|wo ist keine A-Nummer eingetragen
+nb-f14|welche Angaben fehlen in der App
+plan-f20|welche Schicht läuft ohne Sakra
+lohn-f4|wo fehlen noch die echten Arbeitszeiten
+ln-f5|was fehlt dem Entwurf noch
+pers-f35|welche Unterlagen fehlen vom Falk
+plan-f28|ist der Plan für die Woche fertig
+dok-f1|welche Papiere fehlen für die Baustelle Hanau
+pers-f33|wer hat Urlaub beantragt und wartet noch
+pers-f34|wie viele Tage Urlaub hatte die Kira schon
+pers-f32|wie lange war der Nico dieses Jahr krank
+pers-f22|von wem fehlt noch der Krankenschein
+pers-f5|wie viel Urlaub bleibt dem Bruno noch
+plan-f2|wer ist am Montag frei
+pers-f20|wer nimmt unbezahlten Urlaub
+pers-f36|wer ist nächste Woche auf Schulung
+pers-f21|wer hat bei uns aufgehört
+fz-f8|welches Auto fehlt weil es in der Werkstatt ist
+nb-f3|wie viele Nächte hat der Falk in der Pension geschlafen
+lohn-f21|wer kriegt Nachtzuschlag
+plan-f12|wie viele Stunden steht der Piet im Januar drin
+lohn-f23|wie viel Prozent gibts für die Nacht
+unt-f17|was kostet die Nacht im Hotel
+plan-f40|wie viel hat die Oda im Dezember gearbeitet
+plan-f5|wer hat nach der Nacht zu wenig frei
+plan-f13|wie viele Nachtschichten gibt es im Januar insgesamt
+lohn-f5|woraus besteht der Nachtzuschlag vom Linus
+unt-f19|wie viele Übernachtungen hatten wir im letzten Quartal
+kom-f3|wer weiß noch nichts von der Planänderung
+fg-f3|welche Fahrt passt nicht mehr, weil der Plan anders ist
+dok-f3|wer hat gestern was an den Dokumenten geändert
+sys-f2|was wurde seit gestern im System geändert
+lohn-f13|warum bekommt der Hanno weniger als letzten Monat
+sys-f8|wer hat an den Rechten gedreht
+kom-f1|was wurde gestern im Chat von Testdorf geschrieben
+koo-f21|was war heute los
+plan-f27|wie viele Schichten wurden storniert
+dok-f7|was ist heute neu hochgeladen worden

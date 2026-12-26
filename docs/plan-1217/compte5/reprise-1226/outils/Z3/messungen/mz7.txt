@@ -1,0 +1,10 @@
+### matzurueck · gutes Netz : {"state:material":3,"event_log":1,"event_log_2026_12":1}
+     {"dialog":null,"worte":["✓ Rückgabe zur Prüfung eingereicht · 10"]}
+gut  weg      27 s
+gut  stumm    41 s
+gut  spaet    51 s · zweites Drücken : ging nicht
+gut  verloren 25 s
+gut  zu       20 s
+ROT  zuspaet  event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT  zustumm  state:material 3 → 0 ; event_log 1 → 0 ; event_log_2026_12 1 → 0
+ROT : 2 von 8

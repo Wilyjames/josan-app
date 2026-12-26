@@ -1,0 +1,318 @@
+{
+ "ecrans": [
+  {
+   "nom": "Auftraege",
+   "titel": "Aufträge",
+   "reihe": "wily",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyPlattform1224/AuftraegeReiter.jsx (Kleid)",
+    "src/modules/assistent/wilyAuftraege.js (S2, Tür)"
+   ],
+   "deckt": [
+    "W-30",
+    "W-31",
+    "W-32",
+    "W-57",
+    "W-58",
+    "W-59"
+   ],
+   "zeichen": 4222
+  },
+  {
+   "nom": "DreiPlaene",
+   "titel": "Ein Ziel, drei Pläne",
+   "reihe": "smart",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/zielPlan1224/DreiPlaene1224.jsx (SMART-4)",
+    "src/modules/wilyPlattform1224/SmartReiter.jsx"
+   ],
+   "deckt": [
+    "W-77",
+    "S-21",
+    "S-69"
+   ],
+   "zeichen": 4363
+  },
+  {
+   "nom": "Gespraech",
+   "titel": "Gespräch mit Wily",
+   "reihe": "wily",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyPlattform1224/stil/gespraech.css (Kleid)",
+    "src/modules/assistent/components/AssistentFrage.jsx (S5)"
+   ],
+   "deckt": [
+    "W-15",
+    "W-16",
+    "W-17",
+    "W-23",
+    "W-24",
+    "W-26",
+    "W-28"
+   ],
+   "zeichen": 5445
+  },
+  {
+   "nom": "Heute",
+   "titel": "Heute",
+   "reihe": "wily",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyPlattform1224/stil/heute.css (Kleid)",
+    "src/modules/assistent/components/AssistentFrage.jsx (S5)"
+   ],
+   "deckt": [
+    "S-39",
+    "S-40",
+    "W-57",
+    "W-66"
+   ],
+   "zeichen": 4623
+  },
+  {
+   "nom": "ModulWily",
+   "titel": "Wily auf dem Wochenplan",
+   "reihe": "module",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/smart/components/JosanTiroir*.jsx (Schublade)",
+    "src/modules/einsatzsteuerung/besterPlan (SMART-2)"
+   ],
+   "deckt": [
+    "W-09",
+    "W-75",
+    "S-07",
+    "S-58",
+    "S-59",
+    "S-60"
+   ],
+   "zeichen": 3655
+  },
+  {
+   "nom": "Smart",
+   "titel": "Smart",
+   "reihe": "smart",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyPlattform1224/SmartReiter.jsx"
+   ],
+   "deckt": [
+    "S-07",
+    "S-45",
+    "S-46",
+    "S-47",
+    "W-77"
+   ],
+   "zeichen": 17225
+  },
+  {
+   "nom": "Start",
+   "titel": "Start",
+   "reihe": "start",
+   "rahmen": "buero",
+   "profil": "chef",
+   "neu": true,
+   "varianten": [
+    "dunkel",
+    "tel",
+    "tel-dunkel"
+   ],
+   "ziel": [
+    "src/modules/assistent/components/AssistentFrage.jsx (gross)",
+    "src/modules/zwillingNeu"
+   ],
+   "deckt": [],
+   "zeichen": 8995
+  },
+  {
+   "nom": "TeamChats",
+   "titel": "Mitarbeiter · Team mit „Frag Wily“",
+   "reihe": "team",
+   "rahmen": "tel-ma",
+   "profil": "mitarbeiter",
+   "neu": true,
+   "varianten": [
+    "dunkel"
+   ],
+   "ziel": [
+    "src/modules/maTeamB1/TeamChats.jsx",
+    "src/modules/maTeamB1/chatsZeilen.js",
+    "src/modules/wilyTeam1224/"
+   ],
+   "deckt": [],
+   "zeichen": 4727
+  },
+  {
+   "nom": "TeamWily",
+   "titel": "Mitarbeiter · Wily antwortet",
+   "reihe": "team",
+   "rahmen": "tel-ma",
+   "profil": "mitarbeiter",
+   "neu": true,
+   "varianten": [
+    "dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyTeam1224/",
+    "src/modules/maTeamB1/TeamMaB1.jsx",
+    "src/modules/assistent/components/AssistentFrage.jsx"
+   ],
+   "deckt": [],
+   "zeichen": 3118
+  },
+  {
+   "nom": "TeamWilyHoert",
+   "titel": "Mitarbeiter · Wily hört zu",
+   "reihe": "team",
+   "rahmen": "tel-ma",
+   "profil": "mitarbeiter",
+   "neu": true,
+   "varianten": [
+    "dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyTeam1224/",
+    "src/modules/maTeamB1/TeamMaB1.jsx",
+    "src/modules/assistent/components/AssistentFrage.jsx"
+   ],
+   "deckt": [],
+   "zeichen": 2330
+  },
+  {
+   "nom": "TeamWilyJa",
+   "titel": "Mitarbeiter · Wily fragt nach dem Ja",
+   "reihe": "team",
+   "rahmen": "tel-ma",
+   "profil": "mitarbeiter",
+   "neu": true,
+   "varianten": [
+    "dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyTeam1224/",
+    "src/modules/maTeamB1/TeamMaB1.jsx",
+    "src/modules/assistent/components/AssistentFrage.jsx"
+   ],
+   "deckt": [],
+   "zeichen": 2657
+  },
+  {
+   "nom": "TeamWilyStart",
+   "titel": "Mitarbeiter · „Frag Wily“ geöffnet",
+   "reihe": "team",
+   "rahmen": "tel-ma",
+   "profil": "mitarbeiter",
+   "neu": true,
+   "varianten": [
+    "dunkel"
+   ],
+   "ziel": [
+    "src/modules/wilyTeam1224/",
+    "src/modules/maTeamB1/TeamMaB1.jsx",
+    "src/modules/assistent/components/AssistentFrage.jsx"
+   ],
+   "deckt": [],
+   "zeichen": 4103
+  }
+ ],
+ "fichiers": [
+  "Auftraege-dunkel.dc.html",
+  "Auftraege-tel-dunkel.dc.html",
+  "Auftraege-tel.dc.html",
+  "Auftraege.dc.html",
+  "DreiPlaene-dunkel.dc.html",
+  "DreiPlaene-tel-dunkel.dc.html",
+  "DreiPlaene-tel.dc.html",
+  "DreiPlaene.dc.html",
+  "Gespraech-dunkel.dc.html",
+  "Gespraech-tel-dunkel.dc.html",
+  "Gespraech-tel.dc.html",
+  "Gespraech.dc.html",
+  "Heute-dunkel.dc.html",
+  "Heute-tel-dunkel.dc.html",
+  "Heute-tel.dc.html",
+  "Heute.dc.html",
+  "ModulWily-dunkel.dc.html",
+  "ModulWily-tel-dunkel.dc.html",
+  "ModulWily-tel.dc.html",
+  "ModulWily.dc.html",
+  "Smart-dunkel.dc.html",
+  "Smart-tel-dunkel.dc.html",
+  "Smart-tel.dc.html",
+  "Smart.dc.html",
+  "Start-dunkel.dc.html",
+  "Start-tel-dunkel.dc.html",
+  "Start-tel.dc.html",
+  "Start.dc.html",
+  "TeamChats-dunkel.dc.html",
+  "TeamChats.dc.html",
+  "TeamWily-dunkel.dc.html",
+  "TeamWily.dc.html",
+  "TeamWilyHoert-dunkel.dc.html",
+  "TeamWilyHoert.dc.html",
+  "TeamWilyJa-dunkel.dc.html",
+  "TeamWilyJa.dc.html",
+  "TeamWilyStart-dunkel.dc.html",
+  "TeamWilyStart.dc.html",
+  "canvas.json",
+  "wp.css"
+ ],
+ "enTrop": [],
+ "fehler": [],
+ "warn": [
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Verlauf.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Favoriten.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Planspiel.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)",
+  "Start : lien vers un écran qui n'existe pas encore (Stadt.dc.html)"
+ ]
+}

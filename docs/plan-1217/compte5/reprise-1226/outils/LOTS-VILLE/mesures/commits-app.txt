@@ -1,0 +1,1364 @@
+26.12. 11:37 · 6323843515f7a30fc47fb4950d776828ffde3ef8 · Zwilling réuni : la page e4a81cc77f7 (Vorschlag avant le Ja)
+26.12. 11:37 · db7d5e38894040855707ab9fbc5a11598dff51c5 · Zwilling réuni : 289b399bab4
+26.12. 11:37 · 2781a1e788ad4bd84dfdfc45f737315303d5741e · Zwilling réuni : zug66-stand-1050
+26.12. 10:22 · febe32e45c430260014b0ac44cfd7d315460a2e5 · Zwilling réuni pour le train 66, sur zug65 42b1211337d
+26.12. 10:19 · 9eef89ef06845983fde18f676e68ac502dcb0868 · Zwilling réuni : Vorschlag, un seul jeu de mots (JUMEAU-3, CSS-BUERO)
+26.12. 10:03 · 4b1a8f90ee49998e7712ea6e882067b540f14804 · Zwilling réuni pour le train 66 : zug65, page d'après (Vorschlag), SMART-3, SMART-2 lot 78
+26.12. 10:02 · 04f5ef9097170d6f31618445bd937e84e4e8faf2 · Zwilling réuni : 48ba8b01909
+26.12. 10:02 · afa7c6549b1a2c1ce8b9fe5560b0de4dd2c41d33 · Zwilling réuni : b922bf2d5b
+26.12. 10:02 · c9335f01a200119587090fc02f0e899427bc2a8e · Bancs de la ville : ne plus viser le cadre qui s'en va pendant l'échange
+26.12. 09:12 · 5277585ee45337c87d63f0dc1c443a59703bf297 · Merge commit 'ed14aa5539882eeb3e30451021f1893d2378c43f' into c4/stadt-kontrolle-pm-1224
+26.12. 09:12 · a76c935b4c5155e34134ea5033956dc11cb4629e · Ablaufnamen: „Zusage auf den neuen Platz mitnehmen“ ; Bildschirm der Stadt neu gelesen (weniger Personen zuerst)
+26.12. 08:50 · 29834fe6a6965e241076a052e9022250a3c73ae2 · Zwilling: Seite mit „Vorschlag“ und hat.js, auf zug64
+26.12. 08:48 · 0432507acdf9730af7bf6ce12c09ca16ef199ca0 · Merge commit 'af92ff45977' into c4/stadt-kontrolle-pm-1224
+26.12. 08:48 · fc7ac5b800cbffbdb7b29c0ce2c94b93619084c9 · Stand zug64 vereint : Bester Plan mit Nachweisen (SMART-2) und bekannten Preisen (JUMEAU-3)
+26.12. 08:38 · 9143e7848bc29a58595eb7a1f2ba55697fbfa011 · Merge commit 'c3b88a4eef139f750858a01bb2c6d35b3d4d98dc' into c4/stadt-kontrolle-pm-1224
+26.12. 08:30 · 531e144dd199832b693191f4adae818cdf5c42d8 · Zwilling: Seite 6751fb07530 ; Bank für die Kosten der Stile
+26.12. 07:43 · 6ebc42e227fd80cc228022ca3e06f04bae5a5f09 · Zwilling: Seite mit den letzten Stücken von JUMEAU-1 und JUMEAU-3
+26.12. 07:18 · 59c9fdd351d533a2d40c9a760f0de4fa99138ec4 · Merge commit '700d6c2d5e7' into c4/stadt-kontrolle-pm-1224
+26.12. 06:58 · 8bd4abd2a062b0760d125ef78b64a9ffa91f4f2a · Banc du film : --stopp nomme ce qui occupe chaque longue tâche
+26.12. 06:51 · 60c12e22dd338eeef53dba8d9299e98ffc72da5d · Zwilling: Seite vereint, die Stadt bleibt stehen, wenn nur die Uhr weiterläuft
+26.12. 06:51 · eba56c9409c03bb239a637fd79893160fdd107c4 · Stand 63c vereint ; Rechner am Server neu gebündelt
+26.12. 06:51 · bb388b37c957a1260ada61ef275385b1f60c2a4a · Gleichstand der Vorschläge (JUMEAU-3) vereint ; Rechner am Server neu gebündelt
+26.12. 06:50 · 1f90e8096b813e57b4ca88f0b1e06e0e6a8736ad · Banc : ce qui change entre deux lectures, et si la ville se reconstruit
+26.12. 05:45 · a536c073b5196f7405356ba9b0cf30172b287dd8 · Zwilling: Seite, JUMEAU-1 und JUMEAU-2 vereint
+26.12. 05:45 · cb9a23ed185d4ecc4f9edcffe0cffbc0dfda8325 · Zwilling : base du 63 réunie
+26.12. 05:45 · aa1aa1b040686f82cb4ee60846aa1e208365428b · Bancs du film : traces, vrais appuis
+26.12. 04:19 · d15356eb10141260ce191522a7c5f522007369bb · Prüfungen: Team drückt im neuen Rahmen noch einmal, Dossier wartet auf sein Band
+26.12. 03:44 · ed039b145cd970a6e6ab8e448f5eef8737291a2a · Zwilling: Seite des 62 gebaut, bancs
+26.12. 02:52 · ce6f6acb3ddaeaf4b5a62246c460a0ee6ec137e6 · Zwilling: Seite des 62 gebaut
+26.12. 02:52 · 98695124c049485027aaf658ca5a886f7834757a · Zwilling : JUMEAU-1, l'app derrière la ville se tait
+26.12. 02:51 · e96068edac05145e8184cc8ddb4694a175553034 · Zwilling : base du 60 réunie
+26.12. 02:51 · e06f796d3f2f78c916eec312ff7cf7421d5f5d1a · Zwilling : les bancs du film mesurent moment par moment
+26.12. 01:49 · b61c73f4a62e2fe2a684dbd4c4ff222f62cd364b · Zwilling : base du 59 réunie
+26.12. 01:36 · ed1e8aeea7def5f65896c28e771c5ce7e8a8f527 · Team in der Stadt: ein beendeter Baustellen-Chat sagt es, statt leer aufzugehen
+26.12. 01:28 · a60e94d9496604df4f6a8baed0c99c089565f9df · Zwilling: Seite des 59, Prüfstand kennt das Bereit-Zeichen der neuen Stadt, Prüfung PSA
+26.12. 00:54 · 5b91b51cdf2a4f8f4552472856e4c3267d87652c · Zwilling: Seite des 59 gebaut
+26.12. 00:53 · edbd10ecb6e0789f61ae410d3e0a56ff76a00a6a · Zwilling: PSA unter dem Mindestbestand auch in der Verwaltung, Kostenposten einzeln gezählt
+26.12. 00:50 · 620fd1816dc78f114d7cb34faee4ffb13454370d · Zwilling : base du 58 réunie
+26.12. 00:50 · 1d4306b6ce626fbe2c694ac231012cf0393bf5a6 · Zwilling : mesures de l'ouverture avec un vrai appui
+25.12. 23:44 · eefcbe5c69b034bc88013f9ca765f5f02911aee8 · Zwilling : page du 58 rebâtie
+25.12. 23:29 · 9c3f11820bc51ddc93ae6213ffc2ca7755fe2669 · Zwilling : essai du trajet Live → ville à la minute
+25.12. 23:18 · be0e862822baca4d0a5993ae06eef08332944518 · Zwilling : page du 58 bâtie
+25.12. 23:18 · 1a5d671c3ca1f1d6ebac65cbc58d4620369cbabf · Zwilling : « Letzte 5 Stunden » côté app réuni (f95ffc89e9d)
+25.12. 23:17 · 185bcbc68e99a48fbcf69eb9b64bd7eea197b610 · Zwilling : réuni avec 073fa16ea01
+25.12. 23:17 · 45cf49d4a57ef11caad25e3d955331a52a341c5e · Zwilling : réuni avec a3ad7477bd8
+25.12. 22:57 · 4370e8acdd82f48682265b7f615fc92b985de5cd · Zwilling : page rebâtie, l'Autopilot dit quand rien n'est lu
+25.12. 22:38 · f98c2bf3702825e1b466597c9f4af61b355d438b · Zwilling : essai de l'appui pendant le redessin
+25.12. 22:35 · 117126679ee82239975ad0b7fd89a47238481af2 · Zwilling : page rebâtie, base 56 à jour (108e83f7139)
+25.12. 22:33 · bb874e31d9b331672e480a32dff08dacefd703eb · Zwilling : l'essai Team reprend le bouton au moment d'appuyer ; « deux fois la même nachricht » montre laquelle
+25.12. 21:39 · 5a848e217fc898040f997526fe0d8fc382be107e · Zwilling : la ville réunie avec la base du 56 (f094d9ab4bf), page de JUMEAU-1 et JUMEAU-2
+25.12. 21:35 · e58aecf031dd2842f2d199362da8e5ddddbb5017 · Zwilling : page rebâtie, essai de la question pendant l'échange
+25.12. 21:13 · ecdfb451e66e460072d5f36811e3e76e7e33af85 · Zwilling : la ville réunie avec le train 55 (fccaf61f0d4)
+25.12. 20:47 · c82a37e1581fd0bf23e9fc53529d7cffc3f82830 · Zwilling : page rebâtie, inventaire refait par son script
+25.12. 20:21 · d673dfd1f0ad5b73b1615991e959eab37dd72606 · Zwilling : page rebâtie, les mesures du film lisent son propre fil
+25.12. 19:40 · d3faf49bd0ae597a412375a0ac81768506adbb88 · Zwilling : la page avec le film de la ville réunie et rebâtie
+25.12. 19:35 · 5a1d8350ced27e0defeba082905c597a8f10f5b6 · Ville : l'app de JUMEAU-1 réunie Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:35 · ba768e40a0b28e093b7314a197f0850c94a4c531 · Ville : réunie avec c4/zug55-stand-1900 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:35 · 485551c592e8a7c3fdc4d4ba700093e8688c9c12 · Ville : essai de l'appui Team dans l'app montée Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 19:18 · 3c1d74383494d95caeed0041db938b40e87f58a2 · Ville : réunie avec le train 55 ; la page sait si Team est allumé (zwilling:team_1225)
+25.12. 19:16 · b56d23851fd24d07e35d5d79c2c43b45285e5ff2 · Wily et la ville disent le même nombre : une ligne en double compte une fois ; l'image de comparaison est relue sur la page neuve, calcul fait par la page
+25.12. 19:06 · a6e14776192e9ecd28416977318c2cd0a4ff62b8 · Ville : dernière version du train 54 réunie ; « niemand fehlt » dit aussi le véhicule ou le lit à régler ; le complément de l'équipe est connu de la garde
+25.12. 18:58 · 3df598ab576494accfe41bbece61b97fe555fee9 · Page de la ville reconstruite : JUMEAU-1, JUMEAU-3, LEBEN, vitesse Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 18:42 · 686d307465baee60a791e6f7a8d49f9eb21526dd · Ville : moins de demandes réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 18:42 · 2857ff3a65a037482a454d2b1ce0a812b91d71a5 · Mesureur du film : figures neuves et uhr FILM Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 18:35 · 7e3c9de6eaae2e4e926ea6b8b3b1a98a3dc16dfd · Ville : JUMEAU-2 réuni Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 18:35 · 61d104f63ec1ac35c36bbdddb94d999440eb79e0 · Ville : réunie avec le train 54 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> Claude-Session: https://claude.ai/code/session_01UVC4SsX8kDtKQYD7o4fFVR
+25.12. 17:02 · 169838bc396179103be7fe5f62a90291fe2fbf0f · Seite bdb6c8a95f mit dem Kern von Zug 53
+25.12. 16:59 · 3047d77513ef914ad6f1df7d2eccea558944b4d2 · Vereint mit Zug 53 (86f6517f68)
+25.12. 16:59 · 1c3be5c9ef076bc166e1414cace810eccdf37f0a · Seite bdb6c8a95f : Vereint, Film (aus), Tempo, Jetzt | Danach
+25.12. 16:49 · af8ac5320b61d6285d33c38cfb996988e023dd8a · Vereint: Zeitfilm von JUMEAU-1
+25.12. 16:31 · 64d3879058cf26b4cbe2c3f0e26c7274ce8d3fe0 · Stadt öffnet schneller auf dem Telefon : Seite 43c818c8e6, Bilder in Schirmgröße werden vorgeladen
+25.12. 16:18 · 64b13ba76fad9cab68796eab1c1c256af4186ec4 · Zeitfilm : Schalter zwilling:zeitfilm_1225 (aus) und Messung der Bilder je Sekunde
+25.12. 15:38 · 70dd6bddcbaabed2d67f3faaaf979948c6d63e68 · Merge branch 'c4/zug53-stand-1407' of https://github.com/Wilyjames/josan-app into c4/stadt-kontrolle-pm-1224
+25.12. 15:20 · 2b167024456692fce49263b4433b902f8de060dd · Ville : page 382b836c4b24 : chaque métier garde ses boutons ; Planung et Lohn : demander est le standard, réglable jusqu'à automatique
+25.12. 15:02 · 38a35f8bd6aed859ef4d5083183d25edc9eee0d5 · Zug 53 : + a2739870afbacc2331654c6cb830e06b6d7af5a0
+25.12. 15:02 · 44d59105ebb72146da62a2bf97c669312e5023ee · Zug 53 : + 8e290cab92570020c8150f0d289ae36345934c1f
+25.12. 15:02 · 2a075e04082f1ae65ebd78a09e89620032c9aeef · Zug 53 : + 388cd3ccd8adabac2ebb29462768388df901f4fe
+25.12. 15:02 · 1641efa34e7867d3c388b307d268b2b51ca8bd82 · Zug 53 : + 64160673d5f39c02037059e0b355a7f6b4312db3
+25.12. 15:02 · c1d8e360cc2e56b94f70a33e5f1273ab6ee5ec87 · Zug 53 : + 616aa88c6745f70b2994a12dbfd71557dc27e019
+25.12. 15:01 · 3b294296794e0a6b5390d341f485ce3c34cd62e4 · Planung und Lohn : Standard ist fragen, einstellbar bis automatisch ; jedes Fach behält sein Recht (Migrationen 020700, 020800)
+25.12. 14:51 · 18fc3b0ac49b6ca32575c2a14b498f1da6d47e55 · Zug 53 : + 764449889b04c37f80408eca2ce02485cb3ec852
+25.12. 14:48 · f5bdb6e7881bcda2ecbe39c115fa084499e3c9ca · Zug 53 : + 1fc5cafefb9507e12625d22a968a7d459345dd76
+25.12. 14:47 · ef20c57eeb4a4937b075691de3708bb91e675a94 · Zug 53 : zwei Lohn-Migrationen mehr gezählt (Z4)
+25.12. 14:46 · c917256ab2b232e8a646229d8a8094fd40388c30 · Zug 53 : + a2fd756d2c8c2b325f1d0f1f56f71b1f7cb92fa3
+25.12. 14:46 · c6fc36daa88e61cbf1bff7ebe769079a06baffa1 · Zug 53 : + 48085622d59f8783bd17e6843759c4fda8496865
+25.12. 14:46 · c6758391649e465ebaa6f9f1d193b7b4046a271d · Zug 53 : + b605552ac55b74292d5be77fe63559ccd2ba313f
+25.12. 14:46 · 68e3cf3dc27f93bf14ee2af4ad5d40affa68e110 · Zug 53 : + 1dbf248c2d69133a0fbd4d896ae6974f7be1171a
+25.12. 14:44 · f568edd133f0842a076a57627377a76b3693e544 · Zug 53 : verlorener Import (Aufenthalt absagen), jede Migration im eigenen Versuch
+25.12. 14:43 · 8d7971b4f1d41361129be7d164d106d429c9bfdb · Zug 53 : + 7c90db6ba1341f27d208fb0697d4d4b64258fce1 (beide Regeln: Fach und Tür)
+25.12. 14:41 · b7460b31584e362e2deac7fadef619024c76c94a · Zug 53 : + 668c7d94f0545f4d662415bd9acdf9e2d8cd362f (beide Absätze)
+25.12. 14:41 · 4d0ad4f2f94bdad519c6b5678746ccf26015aabf · Migration « nur Vorschlag hält » : freie Nummer 020400 (020000 gehört Z4)
+25.12. 14:41 · 524f7c79d0f34d89c89f132b2a359488e6f11fa9 · Zug 53 : + bba201570fd4d3f717131459a46662565f095fbf (Listen neu gerechnet)
+25.12. 14:40 · d8f69cc019a68cb19c1a8b517f07bce7a01c3fea · Zug 53 : + 8b00075f647383aff2a4667eaa82b9a03ad46d7c
+25.12. 14:40 · f1154bc01adeb34934c8e1abb5517ea47ec336a2 · Zug 53 : + 9f97dd1649b82bffe85baa1d979188bc66c23872
+25.12. 14:40 · c7cfe574505cf05e4675877f0417d28e93ffa213 · Zug 53 : + cb5ee46dcb651b454aebb100fc48de38bc796120
+25.12. 14:38 · b89e2e4cb373e00d48e333f711cb18f7e7cb067a · Lohnkosten : Serverpaket aus dem heutigen Quelltext gebaut
+25.12. 14:26 · 4015103d2366cdc96327b8a084e9d69a98daa71c · Planung : was nichts zuteilt, sagt wieder das Fach ; nie allein
+25.12. 14:21 · 8c1265ca65874dc7afca264dcfefaaa8efd007c0 · Zug 53 : + 9f34bfa158b2739bad03a429ff66524d431b86bc (beide Sätze behalten)
+25.12. 14:21 · 2f974d14fe05dc4124f75477c27d5aa6d3b26eda · Zug 53 : + 52b598618c00c1594a644a9e8e597029f913a575
+25.12. 14:19 · 60302ad6e9b2beaceda1e21d9dce35c872d9fd2b · Zug 53 : + b44880a676a40d707da319c4d5a6541c03d713a0 (beide Gruppen behalten)
+25.12. 14:19 · 6bf9f52896087ddc6b8b60f0fbdafe02250137aa · Zug 53 : + 14291817b238f0f295620d12ac4b2c370ffc4fa8
+25.12. 14:19 · fc2e96a11fbd9d44579c51f7aee0976af5b25e0c · Zug 53 : + 03a420bbc8f87bf34df3bcb7d46bdc03a4d5fae4
+25.12. 14:19 · cd0d1b341f3ebf5d5a6b06e105d68f9718ec19ae · Zug 53 : + afe21cda7e35a8cfd0730213cf0e769f9213bb1e
+25.12. 14:18 · 6d4dd88706498e2a2b2b15dc3a6415f0ad4fdee4 · Zug 53 : + 831be6f7f6cffa612a79462ce6c8f8ca5143e842
+25.12. 14:17 · 439c0273e5824d8bd1c00dd8921b1ded09779326 · Zug 53 : + cec5ec32a5daeaea5765cc61c3383fa59d9adfc1
+25.12. 14:13 · 99e2fa0f86a696a0ee7e89753b861ee020a25de1 · Zug 53 : + 40f8d599ebf57cf3bef493567be16693ea5084df
+25.12. 14:13 · 797f6905327f8e08cd154783c0aa42ccd77a5d61 · Zug 53 : + 3828b0275d1262d85fa7bffb311ea2fcdb0415d1
+25.12. 14:07 · 70877e054b41ca9b425c7917edfa9bebab8ca64a · Zug 53 : + aa72bf9a31d7740a99a79cfe8da6ec3f413af44c
+25.12. 14:06 · 7ff0db3e7e323315ee6e15d82ee8418a0880225e · Serverpakete aus dem heutigen Quelltext
+25.12. 14:02 · 95c613060d2f0e0d4959e940b9efe072f8c25c86 · Zug 52 : Listen neu
+25.12. 13:55 · f83dfab825cb829a6618db1a700a0784818f5e92 · Unterkunft-Fotos : ohne Foto nichts, in der Liste
+25.12. 13:55 · 40edca90aae50c07067cf9e94dd07207619fbe74 · Zug 52 : + 5f5d6574207d9ee06d937f7092ddd23293cf1e57
+25.12. 13:54 · b7c7e3d9ee3d7f1eb860515468c7ac2a25a14c13 · Zug 52 : + 91c26894f2d9fe9174cc959f7fb95750712cfb33
+25.12. 13:54 · e4a008056d104ba637195c88c9f3f2918327c8e3 · Zug 52 : + e774445b63667ff19de6c1e2a91649b129c4a5eb
+25.12. 13:54 · 22fb7eb641190e04020a423302f6380cebf00624 · Zug 52 : + 93a6ab328c7e526e7fd1483616c81a4ddf944166
+25.12. 13:54 · 7b6fbc2399d100adaf4ddd4ba6b836076bf866ff · Zug 52 : + 0e416111e630d675edeb7de168ddaeb61e45cb22
+25.12. 13:54 · c80d567adfeff0289e09a3625287e992ff3d2e75 · Zug 52 : + 25bc420b6a944ba41fd10093f3e30a791785978b
+25.12. 13:46 · da4ea1d51ee271f356f5f28cdd0909286850f483 · Zug 52 : + 11a2585ee0f48e4cc14d2e0d82eba19c12a757a0
+25.12. 13:46 · 149e6a68e77d00f05d4c268eb2c51cac6cc9df01 · Zug 52 : + 52c321c3376910db5e3dbf2da452d302adec269d
+25.12. 13:46 · 4f7ad48a6060bf700ff4ceb8550c32e56562e3c2 · Zug 52 : + 46ec2bf43f7ed421edde9cee5246e0bab7ce89d3
+25.12. 13:39 · 8b40cfe7946ac1b5b45a21090d20a45860505dfe · Unterkunft : der Import der Fotos stand hinter einem Kommentar
+25.12. 13:38 · 25ee621ee587b7bce0f3fb14e10e51589da536a6 · Zug 52 : + e84785c74a3c8849b63735f55e50168e1d04b439
+25.12. 13:38 · f5db4a053ddf6b142cab1e5e6e4cbfe7054e879f · Zug 52 : + 6ecb8a26cab378e095a0575940ff499b902d9437 (beide Teile behalten)
+25.12. 13:38 · 73118e7559260e4275ba454119ec96354ec045b6 · Zug 52 : + e28cf744dfcb883f12631150dbaf0342dc59871d
+25.12. 13:38 · 957e46ef46a1ffecd163b4228de9ab6308ab48b9 · Zug 52 : + f534aeb67a58c148ab0c4fd408c05eb783a846ee
+25.12. 13:38 · 9e0057acd87c09fdf06c75b9dcc87f121d7ab8c8 · Zug 52 : + 6386c49acf59125d6c76f24ff9e314f3e8b14d4b
+25.12. 13:38 · d0bb0a432ffb6b733d9f525be30ec193d6e1b18d · Zug 52 : + 8c15e60640830128472ad05e82c8bd49328f81fc
+25.12. 13:38 · 872a191eac4e716270219107ac9449b752d9ff9e · Zug 52 : + 3c80641805f2986e5471b17d5e31d63ceeb0aa9f
+25.12. 13:37 · 30588315de1e381079a43aeefd1a81be6d260609 · Zug 52 : + b7e5ea25a1b1ac914316c032dddbbe844c258f74
+25.12. 13:37 · ce63dc033e7106f2abab28fd9d430265bb815503 · Zug 52 : + 4a1d548e1b517fb1e5cc7fd631475d3a9274ff68 (ein Block, einmal)
+25.12. 13:37 · c30c56ea07142c3dfb0bb1408ca9a39ea3229c5f · Zug 52 : + d37b1fb59457e8f49197ba1bef7135467d43304b
+25.12. 13:37 · ae9c351dfc85c7e96b79acce33fb5a430519c7ed · Zug 52 : + ee7179c4464879afb411c3f588085074a7e9cb14
+25.12. 13:35 · 7e859dfed46ba91543919b6f104d61ae7a64b9fc · Planung und Lohn : immer Vorschlag, nie allein ; das Ja zur Planung gibt die Einsatzleitung
+25.12. 13:20 · cadb8aff701bf7cc5d61a9733dd3e648e74f9319 · Zug 51 : Listen neu
+25.12. 13:12 · 0763dceba8e9fdcee05ccbcd0acb82a898fd7485 · Zug 51 : + 32935f0c640edd48349ad5bab27e908d13f7b3b7
+25.12. 13:12 · 6edd645c12c0ad0e616abcca8f6255bd08e5b5e6 · Zug 51 : + 6f110039361f6bd5cb381e6c2a3ef3bb59e4564b
+25.12. 13:11 · 97e6209fdb80566dfd6dccd84cb56a7e02434ddc · Zug 51 : + bb03c746629f196788def0c413a692395d8f59e5
+25.12. 13:11 · 49d2834580fc35c6fe1a1c38b999f35e88eff979 · Zug 51 : + bf310169956424b84421490066ac5aa321722d21
+25.12. 13:11 · aa9fc459ec879fd198d7504340aa1564e3d94057 · Zug 51 : + 8709431d35cc66a8e793e70bd59913734bf19d2f
+25.12. 13:01 · 3a7e50cd7558667a6574637bbe7aa32f7024cbea · Zug 51 : + 4d51768bb0cec42df40862b71e18266625d0190c (beide Ergänzungen)
+25.12. 12:48 · c9ffa19eb6c7bb934a6096815c2befd5d23a83fc · Zug 51 : + 4cd46452ebc5d8b4454e9547b8e0d6d5099e1011
+25.12. 12:46 · 7069424908189ebfb5e04880073dcd64a00af726 · Zug 51 : + 203e663d6dd57bdcb1246706579fdf049e90ed9e
+25.12. 12:46 · 6640c23b5d03a000598b9b47b22d6a0cb48e2eb2 · Zug 51 : + 527084868aa37acd399f7d7aa5a932763a01b614
+25.12. 12:45 · 5b5f34c85b1a4af3603fc8d013dba5684b4377f6 · Zug 51 : + 7b0330e034c8bb32a78b4736432400b1799dff57
+25.12. 12:41 · f11535b6b9ca61fac3a2d802244825c35be1195e · Zug 51 : + ebdedfb2579d9c617ae67fd0d016356e5c610b9d (beide Regeln)
+25.12. 12:39 · 266e9f7896fb56c77a0227e4777d900cfee61140 · Zug 51 : + 42365acb543cc23195991fcf66bf2638a3175165
+25.12. 12:38 · f381a0c47ea1b75f1b5917c60a14362155b8b044 · Zug 51 : + 55349db263c52019248a18dc0409dbd3c4fa0c53
+25.12. 12:37 · 03a948a7605899b3a91b3de11d7cfe1d34173f82 · Zug 51 : + 093770dcbfa801a033d7642ea2e87a59ffe069e3
+25.12. 12:37 · d0880092c3cb7a06bedbbcb04dad26243631850f · Zug 51 : + 9922b2308ca190972e924eeece1506da1175e779
+25.12. 12:32 · 3b1685693c91d49e4908d0c2617cda726ffaf647 · Zug 51 : + be83b40b06f44c6ad9536f187aa0233dfe11957c
+25.12. 12:32 · 241f0ca0bb2bef1f0cda0d696f8deac848eade0e · Zug 51 : + 40506d051c946a74f3af1e49b91efec778462b36
+25.12. 12:30 · ff6c6ff51cb3350b9586e36a25d3af8088b98470 · Zug 51 : + d3e046681f173406b3bbc541bcb39ad9cb002e32
+25.12. 12:30 · 1dfb7f1b2cd2032a527b85224167e7792c46c99d · Zug 51 : + f6091ecea7bbe562b922d2ec29da32ecce4d183e
+25.12. 12:23 · 2b5f1e62edab68283bf9a5fa6e30c450f6cff499 · Zug 51 : + b7200c87b6fb8ba76e06e6f059fda37284f10516
+25.12. 12:21 · 9fb5515ccc95b804889316503bde2518b1d687f9 · Zug 51 : + ea111f6e7df4d9e0a546e82f4a9a0da7ccbd6e2c (beide Listen)
+25.12. 12:19 · 415a120ee44fd2688ab0ff3c7b590ba07d0ced64 · Zug 51 : + d4765071749819d899ababdce3daf48b222bd101
+25.12. 12:10 · ed6ea5e07613e7f9df98e46be6f11338dadcfa01 · Zug 51 : + a1a5117d5c154c8c3fe99066038bf4954d85bec1
+25.12. 12:09 · d70e8661c221f86a26f81123f08c6b2d6cd9972f · Zug 51 : + a48ac05411868ae6555ef3ccdd93ce59f72e8fd9
+25.12. 12:09 · 76a5b82a411441df851857151197b978ca986af8 · Zug 51 : + 6b3a0aa51a195fac811f5c19d91a84fba6872141 (eine Regel: die weitere)
+25.12. 12:09 · 8dfcbd3c5e5d17573e23aaf08ce4802be63de0eb · Zug 51 : + ac8aeecd9d952c81868e788c28ea2130365691aa
+25.12. 12:08 · ff0a4290a342c641c39fac113545b83a96e3ae45 · Revert "Retour : MA-3 f7cc4cc850b0 pas encore complet (3 phrases), il vient dans le 51"
+25.12. 12:07 · 5a4e9bab3bcb445d809d00f2770d5be07852dcf7 · Zug 51 : + 49e60ee9093c334acdc542373e2f3d5321353ef8
+25.12. 12:07 · 6f285abae02ced0a32e8314c6ac1a2bf3e4f618c · Zug 51 : + a78225baa4f6aac3d45032bfd2dbab5038719036 (nur ein Kommentar)
+25.12. 12:04 · 36b276ddc027716784fb2a4184b5d37eb040a1b0 · Zug 51 : + 1793450ac712ae9223356e2d40a0efcfe52de636 (Listen neu gerechnet)
+25.12. 12:04 · 0c3103aa5d58b3eb5acc8dfe39ba689012ae7c36 · Zug 51 : + cfab7fdaae2f565af249db75194eb91a84c2bcd3
+25.12. 12:03 · 29926c70f6acb8ea44d390828af73d40f6cfe2b7 · Retour : MA-3 f7cc4cc850b0 pas encore complet (3 phrases), il vient dans le 51
+25.12. 12:00 · 8164c12a14a32cf140807071e32c5048693b0c8a · Zug 50 : + f7cc4cc850b0d72314475f683de974b3ace41626 (les nouvelles phrases, avec les bords de mots à umlaut)
+25.12. 11:59 · c0eec5f4400c508adc11c12135e2637601bb153e · Zug 50 : + b8e6ff4b51fbd06900583a3766d620c25dbb9e5d
+25.12. 11:59 · ce8648163ff32ef637a1cc0cd78e097b20612af1 · Zug 50 : + fa306c83f29854a4173489b2b9d46db9a7721a35
+25.12. 11:59 · dc8e37311efd8bd0300a345b422b667ef0a86dff · Zug 50 : + d7bad840abe607faf73762d5f7ffe1c43c055a91
+25.12. 11:57 · 1992033bcadaab62c11f1d7315f785f71582f4d7 · Zug 50 : + 9ef88fed937988f2f08f1eceb0549bf0cc819e2a
+25.12. 11:54 · c94b87d87e74b12ab5fc80b4c6bace87eea0c92e · Zug 50 : + 74473229354bf6ecefe82fb2dbb68a624c3b0f17
+25.12. 11:54 · b5a59ca2bf8fb987241e1957ded73fcb90f0a6a4 · Zug 50 : + 4a5675ee06d50d9c44de6ecea3ec8a1daa0791a5
+25.12. 11:52 · b9543a827b032527cc2ea9e85232c9ef963277d3 · Zug 50 : + e127be0dee38 (repris ; listes du train gardées)
+25.12. 11:47 · aa18516f4e0b1b5808da51806e83137eeaf668ce · Zug 50 : + c13190e97cec877f082dd40cf62a96e943074f56
+25.12. 11:44 · 61cab539442f79e88c00aab11a8f95f977d2cea2 · Zug 50 : + c3bd1f5c608a33ac6526cbbb385a9b10fd2dfc6b (les deux phrases)
+25.12. 11:43 · 89c51e34effa581ed093cc581260077fd1df59fd · Zug 50 : + 1460211cb9017124ff4f908bed13301feb3b43c9 (Listen neu gerechnet)
+25.12. 11:40 · 89f963c7cf6bf3e210778da825db9dd78f620681 · Zug 50 : + 7eb391649f5d47399894d2423a59961ad0d388ff
+25.12. 11:39 · ff0f73166c6c04e00747866a429bc65b4225a659 · Zug 50 : + 75e155c18e1c1acffe93b6c0c392636d27fbda8a
+25.12. 11:37 · dad0aac6783183d01283732754f481f362462e97 · Zug 50 : + 2ef3a82f8792e545627ecd46bfcc6041f7a155d5
+25.12. 11:37 · 6868a79c08fd8f6bf2eb4cd77071477db067c34c · Zug 50 : + 2f414aef58243f07af3c31c7fada2ad251a08d46
+25.12. 11:32 · 34e0bde469f478467e1c09161d677364f10cfee1 · Zug 50 : + a42290ad9d5e1a7f1aa154649ac0e42d87371770 (même ligne)
+25.12. 11:31 · 3ab432580fea1032a0cff53d22df3690d9eb0450 · Zug 50 : + ef6d89eb4fb21f91cc6b6cbc6bd089087d310210
+25.12. 11:31 · 8addacc0a25f5ebf90aac302c16fe9a97b0428fa · Zug 50 : + 8360130985c5544049b3655e9905462407167914
+25.12. 11:31 · a87dadf112c120517face8bd8c9221ae89d1006b · Zug 49 : Listen neu
+25.12. 11:20 · 50834faab2c3d0fd1f0cbb0057057317cf8b4b0c · Zug 49 : + f28cb26903043cc8d7f6372df59514c3133bd6e9
+25.12. 11:19 · 8ef21862e3ebb71f24799f18be336ce773459544 · Zug 49 : + 8b6e7063eb9344b522e393b8f74fd4a1c4ebf0b7
+25.12. 11:19 · 51badc2f1f9380e097edee2b83a496c1aaa7e041 · Zug 49 : + c161089dbad7d328b9390bb8a609e7c9fc1d7704
+25.12. 11:16 · 8deaccffa1fa221ab6df4186730ee268a672a849 · Zug 49 : + c2f9c339e7b66f4269ecadc672d19f7a6276c6c9
+25.12. 11:11 · fd327fa94168b3fc6b4e8143c4a55d904f12f4ca · Zug 49 : + d3fb97c01a4a127ba7ce8c1b872197b0b8d315d9 (liste de Z2 pour Kraftstoff)
+25.12. 11:09 · 4df9d80219e172d494c50eec264f697718352b2e · Zug 49 : + 0e259fd2635dfaa1dfe6097504ba7b653c8a2942
+25.12. 11:08 · 0084b59e95bed328834bf911adcc00b8f1ab8e65 · Zug 49 : + abd51396e951d03e2afea7dd092d9aae96e6011f
+25.12. 11:06 · 482c27dd8a46e1258c4fe4025bd62cb28aa5c837 · Migration 019100 (Einstellung sofort) heißt jetzt 019300 : die Nummer war vergeben
+25.12. 11:05 · a7bc19857f7e881c34c42a0ea345ec7b8920c8e4 · Zug 49 : + 802bfc855adce0df9057dfcfc6109a876b9d358c (Listen neu gerechnet)
+25.12. 11:04 · 70a1fbc87eda368f3b72a3a8979dfc8ad0f83c3a · Zug 49 : + e952f6bb1d7cbd2023cbfb4c7933de8fc6675cbe
+25.12. 11:03 · c6d86c38666f1c35a5b5e1bf0e2b1b19b54a7072 · Zug 49 : + d80dfd9d60534f4e3e888d9ea9aa211a6b048659 (Listen neu gerechnet)
+25.12. 11:00 · 4e412a14eaab1c2ccdee2dd402a0d17b32b56168 · Paket der Lohnkosten neu gebaut
+25.12. 11:00 · 72aecc0bc867d1b4341b75a997307bad4c278191 · Zug 49 : + b1b0c82192573b9ebf4233574e97dce884fb37fc
+25.12. 11:00 · d4ff7ba8b771d07e520627a3ec79d1c1af319b1c · Zug 49 : + 32e50189a2c89883c8b494a29a7d0502f1c26c55
+25.12. 10:59 · dbb473d08019b6207c2cf4182ff101864d5e5dfe · Zug 49 : + 4476354adbc74f36bde0ac151dfb4e7b4a5959d0
+25.12. 10:58 · 05c81fe38f8f17de7d17b58e17bb249c5695b2b1 · Zug 49 : + a067c52dcea874b9f043a986e36d31c46b5837f1
+25.12. 10:54 · 3d528ae4ef49e4111edf69da70bfc0ddc63ce1f8 · Zug 49 : + e8833f20faac49a65c159f78e760b429ed2a1d11 (les deux motifs réunis)
+25.12. 10:53 · 0a540290f3489edcefb86dc613859f45c4199a5c · Zug 49 : + 9564cde9ccf567ca4ee76756d70632e7728c7fc5
+25.12. 10:51 · 308bed3fa0603d2a251f02baaf5df78ffe0839fe · Zug 48 : + 2d26a7b2352c721bff6fc5b5fee90ec7cbe29b79
+25.12. 10:51 · 33fbaccd42c45e1f418c207ec009ba92da329068 · Zug 48 : + 0abee84ec80d4969e4b0bf6c2ca2e5c6edda1dfc
+25.12. 10:51 · e89d303139812f9c86f727e3299337906fff3344 · Zug 48 : + f1263831b80ad6b4e584677b50be2beacdac4f22
+25.12. 10:51 · 267c83b030478817d1c12ec7c13a69fa22b1d49b · Zug 48 : + c227e13ec9c7a6d6a97e9600d3c8ef6eec053f1b
+25.12. 10:51 · 565c9e4ebe7f0e9e64f7a45aad7fcec2c8d23e03 · Zug 48 : + d99a62360aefb8adb304f08a0952da8d9b01ef8e
+25.12. 10:51 · a956367dba4efeec1ce4a7d5a3e50f4d203cced4 · Lohnkosten am Server : ein Planname ohne gleiche Akte bricht die Rechnung nicht mehr ab
+25.12. 10:45 · 992008bd779e44a34b9350833c6c4cb911ddb113 · Zug 48 : + 004c8819415b64b0224d6754cb817b54158ad2db
+25.12. 10:45 · 318ab4b038f3c0e2f208cec856b899f234552ddd · Zug 48 : + 6662470e6511e9093c69a0982b1e15acf711387f (deux corrections de la même faute réunies)
+25.12. 10:43 · 6899c750d6104c32ec0abdc7ab5cc3877ea1ae7d · Zug 48 : + 7a6bda6338c351e702e3913a70cbb4ac82c03b71
+25.12. 10:43 · 5083564f6ccbb0c29221f070ad119f304ea4df62 · Zug 48 : + 0986b0357eda4991da54219a3eebfc4dfc7f99b0
+25.12. 10:38 · 43d1e05c81e41549f8d832eef63d49ce17d85bee · Zug 48 : + 835e4644d1cf26a7424178cbadcbfdff58efb3bb
+25.12. 10:34 · 451ce7aa58a7e1ae47d0569a0a0b5ebe5f0e7fd7 · Zug 48 : + dcc0f9248d7ec9367f87b782e2ab2b0c6b9d1bb9
+25.12. 10:34 · 3b2c117f75e6c6686595ac34d426cb9c8574f9d2 · Zug 48 : + d118abb42815106da4de007beefece4c08950156
+25.12. 10:34 · 7d9895a5864b07016f1470abb753ea9c81f2f52f · Zug 48 : + caf003503741601f5806e00e69caa925532e8668
+25.12. 10:34 · 92baa084e82e6eccdca69d02e44aa210d1546d5a · Zug 48 : + 368f9fd801169c61a7cc31df136ec3fedfaf85f8
+25.12. 10:34 · a496f0921b961352fa26af58c98d2ba1e9b5a2ea · Zug 48 : + f12dbd29d4ffffd25137c626d136258fe200bd4b (A1 avant l'urgence, MA-3 gardé)
+25.12. 10:30 · 840253ba4c60c1c337c9fa66810982e71422d336 · Zug 48 : + 2ed8dfa91904240a023c1be8bcee393920bc82b4
+25.12. 10:30 · bf25bdcbf405f53b2bf399afefb29540058288b7 · Zug 48 : + 5164f08ead7a5651bb3ba756707c743fa80d6be9
+25.12. 10:30 · 5f816b21ae2fa9fe697d8cad0f1c4ae882bfea4f · Zug 48 : + 5799bb5b081edf5e3b206dbd1c81430ac69921ae
+25.12. 10:29 · 788b1ecdce8770ae37b046db372ba110b78a7401 · Zug 48 : + 52aad221339790755c73c0168a977e2daea7432e
+25.12. 10:29 · 8a9f67f7d0f3df7b33bfded308dda2c5e76deac2 · Zug 48 : + f811519dc5131daa02d74364b36ff76183d7ea78
+25.12. 10:23 · 5799ac4f0b5b47db4b6fd0d1f031e7d82763c40c · Zug 48 : + f68681a26462722118a2d99db4d4034fdf6e8e16 (IstWiePlan : liste ouverte, la ligne la ferme)
+25.12. 10:23 · 299bff53da1b8ff0b9142bdc66ec5903c40fa17a · Zug 48 : + feb2f95dc9e50da80f1e30037a164ba202d46eec (Listen neu gerechnet)
+25.12. 10:23 · 948d8d7e6de988af66f7e96bb84ed1d54a117751 · Zug 48 : + 8c436519071d53173c48e3be4cff6ba4ff5b962e
+25.12. 10:18 · 529b54125dba7813eea1613b520c3030da490598 · Zug 48 : + 839e61f9da5459cdf54df07916c6cf7881b40072
+25.12. 10:18 · 9ccd54b0fd466c5cacbcb126171ad1ab02791e94 · Zug 48 : + 9966d0f9fc2bce197be4de5723a480ee2a5fd825
+25.12. 10:18 · df507bbdb53a457675ec9e76f859275a1e722f17 · Zug 48 : + f214d1a458fa9b1e38562c3babcedf3b6bc758da
+25.12. 10:18 · 38ae3b5176cb755e5c026f68933d65f89db03b22 · Zug 48 : + b47e6cccab9e21ccb4b8c2c25567ba02d55e6fd3
+25.12. 10:18 · 720f0f733c77bab49012130eb41b5d4180bdc747 · Zug 48 : + a4be27544a969d923f2fde6659fb443498b3d9f2 (les deux imports)
+25.12. 10:18 · d5663b87959e498c4353f4cc11251ff480c803a9 · Zug 48 : + 105220198c9c3b3de84134420a5e457a6f8a5085 (les deux mêmes : filtres ouverts)
+25.12. 10:17 · 32d131739a4aa2fecdbc18938d023e3354ebede7 · Zug 48 : + 38523ab49f8bb4123018f9c62777ba2e66008be7
+25.12. 10:15 · ecc1ca06512914a49b42c0ca6fa6a7ec79ed1d0b · Zug 48 : + fbd72b62289
+25.12. 10:15 · ec3fcb322d732378953fb506833575b63d285944 · Essai du chargement accordé
+25.12. 10:15 · 4c11a3286e755e7685df529f2967086be89dd876 · Zug 48 : + 05d14923718e963644cdbb382aeaedaa11b5c399
+25.12. 10:14 · 6c948687485ccf84a6b7f38fc4ca4a65ad4c6b3a · Essai du chargement accordé
+25.12. 10:14 · 558546895ccd511784d2cd6cf58d27ae46e83191 · Zug 48 : + 25eb9d941aab3592a2d2075c16d9d1fa64681900
+25.12. 10:13 · 428be4791fcdd2ae9469e0b61ce4f0ed7fb38231 · Zug 48 : + 098cd5c71cd
+25.12. 10:13 · 9193aad12808bbf0c0957af0827715c3cdb9a17d · Zug 48 : + 5c04d6b323f53307124d5adce397de06e951100b
+25.12. 10:13 · 2bb3ddc954d297f31b0394eddfc682e74cb04445 · Zug 48 : + 11f97893725dc21e90c9dd3229d7dcc80a28b59f
+25.12. 10:09 · 3d52179bb21cf4c8d5ab8898af973d1ba7392fc4 · Zug 48 : + 3b85240c2e7
+25.12. 10:06 · 19b89148ecc5f22613b45749477f9445cde6164e · Zug 48 : + c10eaa8330caa8e155615da2735af76662fe01b6
+25.12. 10:06 · 833394797a1c7d85521e6349dc61635505a8d98d · Zug 48 : + ea830778d62
+25.12. 10:04 · d2bf9b0049889415ec2c381f3c601a05247b3611 · Zug 48 : + 0d645da81c135c9e0c234163a4473c9a3ec4ec74
+25.12. 10:00 · e8189cfa1aede0932c6304b83e95ed3da1164bbd · Zug 48 : + 9aba4ac522d933a770cc15f0c575829935833153
+25.12. 10:00 · 6f3e0bb4b7cc6828eacd79b8132cb19ebb40cc3b · Zug 48 : + 6c4907ae22631fd79314a233cd0cd0b4978df967
+25.12. 10:00 · 3c957dfd819df4ce7144738dd8549ab5d30bc2d2 · Zug 48 : + 9518d7f0df3
+25.12. 10:00 · a0f305506fbd6a4b24b03f670f3373a892778546 · Zug 48 : + e70367f319bf17cf1f11a84ae4e3fe057e216c97
+25.12. 09:59 · 2bf8dc728c0bb14306db8eacbe71afd7cea6d28a · Zug 48 : + d3be16805746846ef983bc8e680bfa9af77d2780
+25.12. 09:59 · a52dc2bd522d6231f196e59f097d44ba359b71ce · Zug 48 : + 81ef6542c2021818ab2e95b495cece74f730511a
+25.12. 09:53 · cb7c6e0e1e09a1eb59e43f563d15446095445967 · Zug 47 : Listen neu
+25.12. 09:47 · 0138f2fa00d1ec51b1d034b89c270f2f9175965b · Bureau : chaque liste garde son cadre d'avant (Chef, 25.12.)
+25.12. 09:43 · 5fc84eb274964db80589b0c256ff493b52c1f9a6 · Zug 47 : + e9482f177b3e190eabdee188a68f826b5f572e72
+25.12. 09:43 · 03a8b1288835372fad34e527982e47a7362fe5ef · Zug 47 : + 877b0a66590
+25.12. 09:40 · eab30a77934cfc40cf459f53476a159590891b09 · Bureau : les boutons et onglets reprennent leur nom d'avant ; les têtes de tableaux vides se voient de nouveau (Chef, 25.12.)
+25.12. 09:35 · 5aad148b46ed8285b1bb3c0a77837ee89de22192 · Zug 47 : Listen neu
+25.12. 09:28 · 6dde3d23e0d952101472d8487d355842399eaff9 · Zug 47 : + feba9258e9c4285ff8da95bd13598fa12d705691
+25.12. 09:28 · edd36e041340cb91d71479349ef964183845b737 · Zug 47 : App.jsx, die Zeile 6167 bleibt die der Welt
+25.12. 09:26 · 680aadcea4b43ce873a96ecce847df65142892f4 · Zug 47 : + 0a689223785
+25.12. 09:26 · 711576f00833ad0c807671bb5486ba5604e0a110 · Zug 47 : + 3059a46e619514f42d3619ad0cefe975446106da (App.jsx : Fassung von LOTS-RESTES)
+25.12. 09:19 · 38e0045d499dc5a61dfd738872b96361aa4d5e77 · Zug 47 : + c185c4a51776
+25.12. 09:19 · 9af944393cc66fe0d8422756d7ace401d0990276 · Zug 47 : App.jsx wieder 22 520 Zeilen, Wily des Tiroirs vor dem return
+25.12. 09:11 · f5fade9845e548410ebffa126d4df4c4e78c5029 · Zug 47 : + 3b64bdaafaada5306f12aba8e11e1b42c9f3654b
+25.12. 09:11 · 20f2919412f8f233c8a0dba905222381e0b01e74 · Zug 47 : + 4b78535432cbc95177a6fb6d56f9435f6b66b2c0
+25.12. 09:00 · 716930ecadd2df0c0a3fba45c88d867b3e9ae425 · Zug 47 : + b4292f0bdb50
+25.12. 08:59 · 6c591612881e1206e32a445837232770e8546785 · Zug 47 : + 1c4b71ae6592
+25.12. 08:58 · 74a59c0baba8928ade3b6fe1e78d43493ada1c18 · Zug 47 : + 1ed3ed361c83
+25.12. 08:52 · 5463cdc31781b012537d25f9cf59562fc1662ec5 · Zug 47 : + fc620e482df (App.jsx, anschluss.js : beide Seiten)
+25.12. 08:51 · dc7e59feccf2074c058ba09aed29e334bc97d303 · Zug 47 : + 721feaa2d677
+25.12. 08:50 · 7ae8ad207b9df3357ea530b596d630dd3da370c3 · Zug 47 : + 2e8e6cfa7fb3
+25.12. 08:49 · 6def0fc50cfc6fa7b0847395ea40cbd6c9ca5c85 · Zug 47 : Register neu
+25.12. 08:44 · ec34de6e90cf1a51b95c40c20942ad5d768e6081 · Zug 47 : + ee72c7a6c87
+25.12. 08:44 · a64c74ebf852fbf9c012458f1f552c2e96b58ee0 · Zug 47 : + 593c253f4a2b
+25.12. 08:44 · 07fcd162c7a7e665cbc31297495787d64a3e1617 · Zug 47 : + 7e005b16dc7 (beide gemerkte Schalter)
+25.12. 08:36 · 9b4b6ca799fce5fbf030176b12086dc0def4918b · Zug 47 : + f3fc8e92c0fd (register.js, u-aufgabe.js : beide Seiten)
+25.12. 08:36 · 5aa6d2b2a098bd012c9571d570b3f6822fb97348 · Zug 47 : + f757fad3c4d
+25.12. 08:35 · 4a7ecc41c2cd1f830c5cd4f908d7c7d4ba27291e · Zug 47 : + 69810539d52
+25.12. 08:35 · 0eb28871041cad1023935583608bff345b19fcc3 · Zug 47 : + c7c7ca91c207
+25.12. 08:35 · a1b9ac5348dd6bce60fe31c421cbf625cabab706 · Zug 47 : + 4ce65e6a7c72 (Listen neu gerechnet)
+25.12. 08:35 · 0ff5db829c5eb4b059b17cb388bd953305f0d725 · Zug 47 : + 56a511c518a
+25.12. 08:27 · 008d18b098904773fe44551a51ab128567f62bc9 · Zug 47 : + 6f7b069c1866
+25.12. 08:27 · a342ff35e925e28643c84a2af6b302d12557b56d · Zug 47 : + e31022ab3b99
+25.12. 08:27 · 15b843a5073926b6f8156de6baa112f399a16bed · Zug 47 : + bf7d538a6c93
+25.12. 08:16 · 496efbac669d8e6dcedfffa543f8021af20da3ce · Zug 47 : + 0b060039a27 (notfall1225.js : unsere Seite enthält beides)
+25.12. 08:16 · 09123677480c1e946e846d17c6ba1b81937589c8 · Zug 47 : + 6e235cbffb0
+25.12. 08:16 · 64f36d41cce135a40beaa6e1bab84b61ce616761 · Zug 47 : + cba12cf51a4
+25.12. 08:16 · a234a6d58477812a843b1ab2cef559364ce6a700 · Zug 47 : + 33e1f9a4bf4e
+25.12. 08:08 · 80889c13e2b688750efeac869d15f73f9c25d779 · Zug 47 : + 574df339cc4
+25.12. 08:08 · 01111306c3001b6690a998ea212a76dff25b3398 · Zug 47 : + dcbe9dc4a0f6
+25.12. 08:07 · 51efba915926784cda9b949d3f2a9cf53130d431 · Zug 47 : + edb59b8ea0b5
+25.12. 08:07 · dc7c44f37d7f6c2d552644ebcff7a568c6ae2594 · Zug 47 : + fa99e8bd736
+25.12. 08:07 · 6848ee597ef6f540124438fd0477953154c378eb · Zug 47 : + 8e2d706dd38
+25.12. 08:07 · 871bb5555b5eefb09455e0d51e4b66f98bce9b89 · Zug 47 : + cb29cc0f1f7
+25.12. 08:07 · a2eed31692213111c6689b0c695b284edbe1190d · Zug 47 : + b9574c660923
+25.12. 08:06 · 86a36f87ab25d897e4dc852e140ca07828eb3b65 · Zug 46 : Register neu
+25.12. 08:00 · d6a713b63bdf7de0e230b33d7b9d8bbd5b5a0b8e · Zug 46 : + c021ab52e834
+25.12. 08:00 · 9aa8a35ad0530958a01403e8e3fa9112590e61fa · Zug 46 : + d88d3fa46de
+25.12. 08:00 · de60dc7e71e9d91b566e6d9b8cbdac37675eedbb · Zug 46 : + 552c49615af6 (Listen neu gerechnet)
+25.12. 07:59 · 119fb165406a5116df12e0471146ee5e728600ca · Zug 46 : Register neu
+25.12. 07:52 · 128be833b50a6f2cbeff96a02d3212d979e12114 · Zug 46 : + 56da44b08d4
+25.12. 07:52 · fbd8f7361f6837c730d9694ea0b1204c59cc7ee9 · Zug 46 : + 60ce2878bcd9 (notfall1225.js : MA-3, enthält die Sätze von S1)
+25.12. 07:51 · c89a3467232b6847de8c6e54ea1795bce617377a · Zug 46 : + b8170344f9e
+25.12. 07:51 · 5e1967107fb7b22eb77230406f30fb50cfe13afc · Zug 46 : + ac20ab29f7a
+25.12. 07:51 · df4c010a3d81db04d55f7cc47d91d6f83889c01d · Zug 46 : + de6798731821
+25.12. 07:51 · 72062500064b3c1ede73e65359d753d62bfeb6cc · Zug 46 : Register neu
+25.12. 07:43 · 7bee6e3f549dda73e0fb2be94019f5bdc387200c · Zug 46 : + 15b58599ba05
+25.12. 07:41 · 9c13f0eb4c751145d114b03603277bf8b938ec56 · Zwilling : drei Folgen löschten allein (alle Bewegungen des Materials, Berichte an die Geschäftsführung, Nachrichten in « Alle ») ; jetzt nur von Hand
+25.12. 07:41 · 4a4602f2c71b2d6dad6e2cf312017f45ea237e16 · Zug 46 : + cea2d7cd9b47
+25.12. 07:41 · 9c3c1800a99544240d83dd59b5e277146ec1979f · Zug 46 : + 1cd8f02b94c
+25.12. 07:41 · 0040af9f363ec070d0efeb6cd029de4b863552e1 · Zug 46 : + 9c6f2db1971
+25.12. 07:40 · fbc8eb758293133a1304f38c26d35cf46a1c1acf · Zug 46 : Register neu
+25.12. 07:35 · f37fef9563d998b6c7d51327bb6b1f35d23b94ab · Zug 46 : + b15e2f3c57d8
+25.12. 07:34 · 35304f86117782ce3ba61259585c290476c88ac6 · Zug 46 : + f12338cab405 (notfall1225.js : S1)
+25.12. 07:27 · e0d926c8f4ea5105a0a4efe0e6b202ae283025cf · Zug 46 : + e9061e5c41b4 (empfang.js : unsere Seite)
+25.12. 07:26 · 6f91f42d6d7ce68a5961b7e775865a62d1522bfb · Zug 46 : Sperre des Monats lesbar, Register der Türen neu
+25.12. 07:18 · 88913eca7827ea5dec5a6c0c2b7054849d31c90c · Zug 46 : + 92bfc5858cd
+25.12. 07:18 · a6d697b1cb25980e6116f91aa55ab63592d37505 · Zug 46 : + ed207d02d66f
+25.12. 07:18 · b407a0046e2a458d43d3e413e20cd5fc2f49454c · Garde PlanWirkungBand : la règle vit dans lade.css
+25.12. 07:17 · a6718bd02a52a92dc8a8223e42863d27b39a114c · Zug 46 : + 4efd56c80cfa
+25.12. 07:17 · 27f9f2ebc637100d326861359b3e5814577e1505 · Zug 46 : + 49e2d9432b95
+25.12. 07:17 · 8aa1de9f2cf3a5849cf46e55ac4e4e6b8bf440ed · Zug 46 : + e58792786b51
+25.12. 07:17 · 4c75cec891bceea389e2f4cfd646c31107b0bd72 · Zug 46 : + 8d26ce347762
+25.12. 07:17 · d654c1ca4078a5a2a8da0c96698db1628a4b0792 · Zug 46 : + 3ac4b9d0adf8
+25.12. 07:17 · 3903899c7d760113ec341903d006fe6d66c91c3e · Zug 46 : + 5f5a4f53ca52
+25.12. 07:17 · e75c29775849e30f7ce462c40ca7f2c7d86817b9 · Zug 46 : + 8cbb7405acd1
+25.12. 07:16 · f13c090f3beab148fb97ff36cdc8c52ae438961f · Wily : « zehn Stunden » ist kein Zeh, kein 112 mehr dafür
+25.12. 07:14 · 8a9833ed5ad0ca26a3c02d9a51196315c1b8cd08 · Zug 46 : + 0b7ae53b1d65 (Loesungen.jsx : beide Seiten behalten)
+25.12. 07:03 · 78dc2202dc2320a8d00088d65dd4dfe9bed8bed7 · Zug 46 : + cb70234e8e4
+25.12. 06:55 · a7f52c513bdcd075331e068edb3d5d2e97e7d613 · Zug 46 : + 97499a6fa85
+25.12. 06:53 · e117f18524e045761452413957771364f06bd9e7 · Zug 46 : + 1f256121d65d
+25.12. 06:53 · 40166d58f1aa45b5637971fb4225286fba6792d3 · Zug 46 : + 2aab1f2c5fe
+25.12. 06:51 · a797658c33a53935eb12b7380c0b6445b94737eb · Zug 46 : Register neu
+25.12. 06:51 · 5654709df164be57dd29468b6440e77b5af0af3c · Zug 46 : + 2a02fef86443 (die Stadt vom Morgen)
+25.12. 06:50 · 8e15f481b366ef497fafd89f8e92aaf8ab7cd097 · Zug 46 : + 51bb32f62938
+25.12. 06:50 · 7e73a205d8267a55fb535cb8471293dd3539bc75 · Zug 46 : Register neu
+25.12. 06:46 · 87ad325e03edc6645688206835be76da213a3a39 · Zug 46 : + 68291d86846
+25.12. 06:46 · 105043bd50acf0e4f1f5dab8647d17f19fe4ec44 · Zug 46 : + 340e7ebd0b5
+25.12. 06:46 · 3bda3dde71f5c25139edc03041ff975f86b2cee2 · Zug 46 : + 8d85dfe5f115 (empfang : Stelle, Wahl und Plan zusammen)
+25.12. 06:46 · 9f5b077d21c1e8ebf7af41ea7f3aaee2203c309e · Zug 46 : + b83fba25079
+25.12. 06:39 · 35716246e7531080d4bb22b45db6bc707d8d3f43 · Zug 46 : + 140b9e4c6fd9 (beide Importe)
+25.12. 06:39 · b943a9bac8ac1f6124ea77987d2f0547a100ba06 · Zug 46 : + d0092451b20c
+25.12. 06:39 · 1a71a9eaa08d2c0cfa5ac55a23539b8320b44b08 · Zug 46 : + a9a19bcc327a (Vorab und schrittKann zusammen)
+25.12. 06:27 · 63856d53e0f41a9c8cd6690d6ede7fcc9aa54c9d · Zug 46 : + da4e728e9f1
+25.12. 06:27 · 35d3f9cddca02883879bbe33d3ce0affd1a86430 · Zug 46 : + 39c16f3933d3 (ma-optionen : kurze Fassung)
+25.12. 06:27 · 15cd482f218f1fbf031159d124d9573cd5495c4f · Zug 46 : + d32a6da477ec (Listen neu gerechnet)
+25.12. 06:27 · fedb6eb9ca2161b05e967498d49f9806b2ca1c5c · Zug 46 : + c1aa60c1260d
+25.12. 06:24 · 6a4e39b7a3c75a16e315489fb08c76a57ec6a41e · Zug 46 : Register neu
+25.12. 06:19 · 0e89f559a1c8658f6b91a72bbd5939eab0a9619d · Zug 46 : + 2aeb498d70f8
+25.12. 06:19 · 5443eb9dcde8ddde860bd43beb6982223448c958 · Zug 46 : + 8626ccbc8538
+25.12. 06:18 · 6bedc30f8d62bf3b0cad69c8c95756f5f7e17238 · Zug 46 : + 13e9cb578801
+25.12. 06:18 · ab226ba7b1d8a3f36b3fc453875de9f81c63dcad · Zug 46 : + d177218ceae
+25.12. 06:18 · a3ea13f9e276ca6a98993ffc482de7f8ec9cb79a · Zug 46 : + 3f647ffe4e68 (Listen neu gerechnet)
+25.12. 06:18 · 61643bfeb48afefbd8c046140068a47f7eb9a000 · Zug 46 : + 0b66e23a0bd8
+25.12. 06:09 · cb49e72b39168879a34c5e64d1ce84be46b1a271 · Zug 46 : Register neu
+25.12. 06:05 · bf2439570f1ee52a80c0389a16422b02a63c0037 · Zug 46 : + e144a234e8b
+25.12. 06:05 · 6b1a95c2d9151dc8a3f4cbbb7a736ea63773ed41 · Zug 46 : + 3b0762c5cad
+25.12. 06:04 · f60e8d87cd4b58463a7b308248291f61242cef7f · Zug 46 : + 89282647155
+25.12. 06:04 · 0667f83cfce24ab9f08af7cc3c4615a0fd20f2bc · Zug 46 : + 362205338725
+25.12. 06:04 · 040ebf6be479d1b6384e70cecdda8bedeafdb7e9 · Zug 46 : + a1376be0f63a (empfang : Stelle und gelernte Wahl zusammen)
+25.12. 06:04 · b9073a86bfabf28c57acd60c0a19c1347b41e12c · Zug 46 : + 8c7ecca7b07
+25.12. 06:04 · 41a97ed226512357828ce3debd999c5cae6d6a80 · Zug 46 : + 15676e9438e
+25.12. 06:04 · f9913531727f42a5a8974e8824f78018b7a78dad · Zug 46 : + 27f05d14ce8 (Unfall zuerst, dann zwei Fragen)
+25.12. 06:04 · 0a6da94a123b818aa20e111f7f789c298326c6c2 · Zug 46 : + db3f71268b6
+25.12. 06:03 · 864c947a5fa4470cb0c09e62041cc5bbea03b3f5 · Zug 45 : Register neu
+25.12. 05:59 · 5b449dfc4c46b37f2811f6f15278e978b00b2c19 · Zug 45 : Journal-Wort der Baustellen-Adresse, Gardes der Lage
+25.12. 05:58 · ad2894209718f9b8d63eae08d3477ce86089cc84 · Zug 45 : + 2664605d16f2
+25.12. 05:56 · 68ce95f2d253304f173967635cec7c2e6acf880a · Zug 45 : + 22f68b1823f9
+25.12. 05:56 · a010982b5f9bbb6a8dda1115bc7465302d02b804 · Zug 45 : + 26a1c5a07c5d
+25.12. 05:56 · 7b8fa8e1cf6c2a237134432a3866883dc90993c3 · Zug 45 : + 9def72baaa6
+25.12. 05:49 · 583a26c35aac5247947b6fbefe8e1c6952516824 · Zug 45 : Register neu
+25.12. 05:43 · c55b5c75eb3eca75ed609af4af7744e64a6b61f3 · Zug 45 : + 428d9d71d9a8 (A6 : das richtige Papier ; der Wochenweg bleibt der von SMART-1)
+25.12. 05:43 · 3e0385318817572ebdf4912fb5c6afa23583fcb8 · Zug 45 : + adab4c284b22
+25.12. 05:43 · 3b90c153723973aea0efc4b9337af6f39c60b1dd · Zug 45 : + 464c3d63a89
+25.12. 05:43 · 018f3410ab182f0c33aa3f20bf02179915912451 · Zug 45 : + 51d3dab780d4
+25.12. 05:43 · daeaff0244e2a918763c4df49af80892504a5256 · Zug 45 : + b9fe2fa2d080
+25.12. 05:42 · b6e63bb0d93017c85ecc9c23b02d92e342a20f49 · Zug 45 : Diagnose kennt den wartenden Druck ; Listen neu
+25.12. 05:34 · 4efae2641254c9806126a1b7a063a3bce99374f2 · Zug 45 : + 0932d44bd061
+25.12. 05:34 · 081e832c48dca8146361e5915d05cb6b0791b71f · Zug 45 : + 81b43a11a4e
+25.12. 05:24 · f9eac5e9588abe74f96986a5ec9d7476a203995c · Zug 45 : Register neu (register-vor-zug)
+25.12. 05:20 · 7e8521bbc99ae59d6f9a4ed68c081d929bd7e6c8 · Zug 45 : + c18101600fe3
+25.12. 05:19 · ef66c9fedea27635d2b7ecc90e1ac24fc1f2558f · Zug 45 : Listen und zwei Erwartungen
+25.12. 05:18 · f5b8c237ced996cb0667be980414fa96e446cf36 · Zug 45 : + 7ef9f7503ea4
+25.12. 05:18 · 7180eb6841571ea81a5b2d3d95966b2b9c9bd343 · Zug 45 : + f34c5d720d1
+25.12. 05:18 · 00ebae246d64abbe50d7f1ec477935d72324bb59 · Zug 45 : + ea4a6745edd9
+25.12. 05:18 · 06570ebf43d05c140a4e8649ed90cdcb6d73faa1 · Zug 45 : + be3f9c456b4
+25.12. 05:18 · 6eaf62b2fdcbd816fa2a5552d7a724873f453c8e · Smart : eine einzige Lesung des Wochenplans (Z1 und CSS-BUERO vereint)
+25.12. 05:09 · 660a3839b0521c624a517faa26cbd1d3a92f9fff · Zug 45 : + 0c4c3163815b
+25.12. 05:09 · 61a42dbdefaeb622708948e2677c705d039e31d0 · Zug 45 : + 628a5591ccaa
+25.12. 05:09 · 59ebc842e5ceb5ff9786c7758c18e9cdf37cf975 · Zug 45 : + 523de93a2db
+25.12. 05:09 · 6dece3c299303ecd07f11100d1ffd9449a32ae55 · Zug 45 : + e65bad875709
+25.12. 05:01 · dd1cd2701d7e2120704b1949a77aae32135499a9 · Zug 45 : Listen neu
+25.12. 05:01 · ae34084b8762490dfdc31edc0407fe01d7e2fc1e · Zug 45 : + add50db617a3
+25.12. 05:01 · abd1358145287cc89b8982cc07d87222e313aafd · Zug 45 : + 6fab80370a4a
+25.12. 05:01 · f5df008f97b67400e4a4e8cd52550a341b8ed1e0 · Zug 45 : + b70b7d8b3c16
+25.12. 05:01 · 6ae6b6ed3d6d4d985f5d67895b1b1a7a3b4449d0 · Zug 45 : + 39031dbc4ae1
+25.12. 05:01 · 6ef20d0584e1754669063cd63198719a8d361eba · Zug 45 : + 55a74edea32
+25.12. 04:58 · 4a47d29cd2b644baa39c8a4fdd62a4440f9ea8a0 · Zug 45 : + b33f051e510f (JUMEAU-3 : ohne Netz)
+25.12. 04:58 · 4241cd1967da8be0dbd20a42f7a7fc43e4d08a54 · Zug 45 : + 246900a5d4ad
+25.12. 04:45 · c29a4fe3833c0630c8da077391ce900530f1d028 · Zug 45 : Listen neu
+25.12. 04:45 · 92ce292702f2e731c9788a299db20f29db8e45bd · Zug 45 : + bdbb2c3742b6 (Seite der Stadt)
+25.12. 04:44 · 22721f2e809af26af3e973d5471cb63580dab0d9 · Zug 45 : + 77df2faa5b9e (Z3)
+25.12. 04:44 · 1751b6cc2778a13c02acf223b8d2c8806523b8aa · Zug 45 : + a7b2c5813f91
+25.12. 04:44 · f33511190a9a802014113185aace2d35a8d0d0d8 · Zug 45 : + ee8099e3a71d
+25.12. 04:44 · 7e944b2bf87921f008542b0cac023bf4d6d7ee9b · Zug 45 : + bd8d5615bf9
+25.12. 04:44 · 93c3a76629e9dedb02bc305cf3bdb1526fe5fb3d · Zug 45 : + be690878cc7
+25.12. 04:44 · f5657177f3dd2910626b7f91364b78cae63b9e51 · Zug 45 : + b105b812fc73
+25.12. 04:44 · 0031014390ff38640ef9a332679a4cb9a1c9da07 · Zug 45 : + 926d070c7ef (S1, MA-1)
+25.12. 04:34 · 4306f63527758493fd9b82bcdad0e3be3bd6161e · Zug 45 : Listen neu
+25.12. 04:30 · 58cdcb6900f64301e0b6e8e49cdaea469ebb7e31 · Zug 45 : + 720ef1bc3a50
+25.12. 04:30 · ad4bd7a54f0c11cfc040a14743bbd3cf61578a96 · Zug 45 : + a2aaa041066
+25.12. 04:30 · 4db5387a9a11aa0e8b25554d3b39e351e8d6d56d · Zug 45 : + 09ad0c35552b (Z3)
+25.12. 04:30 · 57e9d3d553720e18485f3d85e36df3a1b40d7a07 · Zug 45 : + ce184bdb254
+25.12. 04:29 · 52d4d73c456e58580a91c341e23d990844d18198 · Zug 45 : + 7d323faa3323
+25.12. 04:29 · cbb44a5ea1379da54d92a94208c041e2d81c9c7e · Zug 45 : + ded488b2e9b2
+25.12. 04:29 · d6c93de8f6f4fba70aa7a341bf4813c8653d898f · Zug 45 : + 45997d7c5466
+25.12. 04:05 · 658b2bfa716baa0273807464d7206942a1d4782d · Zug 45 : + 9eb45567f3c6 (MA-1 : der genannte Tag)
+25.12. 04:05 · 43f891ad711bda205a8cca2248e97dda618c7446 · Zug 45 : + d9359ee17c02
+25.12. 04:05 · b35fe669850b2e835e46c2b3c4e09cdcc8d9c061 · Zug 45 : + 34457bf6ce9c
+25.12. 04:05 · 3c3cc7a1dde2e4b2bd8266db6b21b04cb9b293fe · Zug 45 : + 991b724b0149 (S1 : Wily zusammen)
+25.12. 04:04 · 3c4578b190e9eb27266df601d2944a5c500ffd3a · Zug 45 : + ad59ea0d6c0a
+25.12. 04:04 · 343a7aff084c6f544476ee5025e5bff2475deb20 · Zug 45 : + e19e74410567
+25.12. 03:56 · e706c4e4b0f0667e2a011c707a25646d262a353e · Zug 45 : namenDavor ohne Lookbehind (alte iPhones)
+25.12. 03:55 · 37f33fbf6d61c073e05b58de1bc9ed4678ee0ee2 · Zug 45 : Listen neu
+25.12. 03:54 · 0ae35385255a5ebc11e39f972f6a34b65f555d57 · Zug 45 : + 51085966259a
+25.12. 03:54 · 27a0b4ef922ea10ee8b4f7bf0ec6009e200232dc · Zug 45 : + d9eaf930c9f1 (CSS-BUERO auf dem 44)
+25.12. 03:54 · 544928374482e46851f69f890c7c2b2efbc3baa5 · Zug 45 : + 96f43d8e0164
+25.12. 03:52 · c686942631b07129709736d68048c7ae6b586a0b · Zug 45 : + 651b6c627b7 (JUMEAU-1 : Rückgängig vom Tankgeld)
+25.12. 03:51 · 9f63f5d691d5797ea0ad67a93d0af8df0aff1ff4 · Zug 45 : + 0cb5f169546b
+25.12. 03:48 · 2631ea7906c346d5a7c8e13493300aea426093ee · Zug 45 : + 86310c623b3
+25.12. 03:48 · d2920b5292914d8a972649c83b51a7cf0a1d343b · Zug 45 : Listen neu
+25.12. 03:47 · 66b2de36ae1c3a1d02a930e6e702ede2bb07cbd7 · Zug 45 : + 7e7799106c45
+25.12. 03:47 · 182c8db8edfb2a0c0c24841400a3938cd3112b56 · Zug 45 : + afe3ef356682
+25.12. 03:47 · 5868bd79df9534637922422ed17f136ee26271ae · Zug 45 : + fcc2330cd1f6 (CSS-BUERO, dunkel und 1280)
+25.12. 03:44 · 69a8ebe035f5df408b075bd412c92ab90fb48f03 · Zug 44 : + 1fb615a66fed (Seite der Stadt : ein Dossier)
+25.12. 03:43 · a0b08379b4cd6ec6cb69ab1d4c68bf2ab2b0c65b · Zug 44 : qmOrdre ohne Lookbehind (alte iPhones)
+25.12. 03:42 · 798f40cba7ee6093de4d9058124fc8f5d3b2961c · Zug 44 : Listen neu
+25.12. 03:42 · 26de2780e8a1a18e61de2bd1a60c15d3ddca41a5 · Zug 44 : + 2ca04b35cf5f (MA-3 : Mundart, Meinst du)
+25.12. 03:41 · f7fab65a69e940a05fdafcd86b742098accb96f7 · Zug 44 : + 737e6070de9f
+25.12. 03:41 · e95c9b2449dfd6f672d5ad5f5afe26bfaf7c7356 · Zug 44 : + 089cf3c6be6
+25.12. 03:41 · 73b773aaf46eb5a097d22b25e98681814c17eb82 · Zug 44 : + 22c77e38d7d (MAQUETTE)
+25.12. 03:39 · 231345815e35419e0a76b4e4d3f213b647d1adf9 · Zug 44 : + e4bcc30b591d
+25.12. 03:39 · 8e6d0770900badeb911fb7b51b829ff6d3d33df6 · Zug 44 : + ad30b7d8916
+25.12. 03:38 · 35a98b90650599ec9adeb1379b01c465dbd14230 · Zug 44 : + 449572f69dd9
+25.12. 03:38 · 4387c3be5e28e546f6f6a2a37db4766fd00c9791 · Zug 44 : + 8d17ee251868 (MAQUETTE : offener Fall, Beweis in einer Zeile) ; Dossier und Fall zusammen
+25.12. 03:38 · 2af1c6824ce98edcdb29ae9eb6c28bee3fb9966e · Zug 44 : + ed87cf034c1a
+25.12. 03:38 · 578960a2872e44b017305dca46e1bb590852e2da · Zug 44 : + ca3a677addcc (A5) ; beim Teamleiter bleibt « allen » das Team
+25.12. 03:34 · 6d1d356479cb04a6ab5d24b05d287d5567972a04 · Zug 44 : Listen neu ; der Punkt am Ende zählt nicht
+25.12. 03:31 · eb363f3767a7bf46ae4a1cbc7ce96256ae431de2 · Zug 44 : + 64f8642625e
+25.12. 03:31 · 79431c66d63e15d029c999c55b972f04026ed896 · Zug 44 : + 705c50815a0
+25.12. 03:29 · be25d6a2de55c6e21cbc1b2c83c08fc963d6e791 · Zug 44 : + d49d5508f83
+25.12. 03:29 · 8a2f3734c4dacdd9b51cc2aaf549503ef22dd30e · Zug 44 : Gesten-Liste und Listen neu
+25.12. 03:28 · cd60804d74693cef9e279c7e56c8c1f5ee96a793 · Zug 44 : SMART-2, das Dossier spricht mit der Stadt (5e23d1008ef)
+25.12. 03:24 · a178e5e14d3d0e3b5bbd90eb072a5d0f4ec45bb0 · Zug 44 : + 5e16f17f9d1
+25.12. 03:24 · 0dbef331572e2c33b977f76837709e3a05f70123 · Wily, Unfall : eine verletzte Regel ist kein verletzter Mensch
+25.12. 03:23 · 3c7f3131bcc99a1def8d14b05af95f22584d07f1 · Zug 44 : + 4e2a5e71834
+25.12. 03:22 · 4a2b7cdd2e0c12d6733e802714ac68c4614f1d96 · Zug 44 : + 8b03713f199
+25.12. 03:22 · 243d801709cdc2bab01314f502b3215a8f6779e7 · Wily : ein interner Schlüssel steht nie im Satz (von COORD2 gesehen)
+25.12. 03:17 · a2b51be3831f4771864cbed98b376b8bea762563 · Wily : eine QM-Freigabe ist nie die Einsatz-Freigabe einer Person
+25.12. 03:15 · 569e467978d143f5123410c8cb8f762017644a6c · Zug 44 : + f193ea88140
+25.12. 03:14 · 7ec5bb38203f11c5cba21ac234c00bbf797f09bb · Zug 44 : Listen neu
+25.12. 03:14 · fb316bbe8466032253f89f79b6bad06551a8a309 · Zug 44 : SMART-2, die beste Lösung und zwei andere (aca526d30e2)
+25.12. 03:12 · f56061f0ff6a9b65e5d06d8a0d35fec6091cc26f · Zug 44 : JUMEAU-1, nie ein Nein an erster Stelle (26298d69949)
+25.12. 03:11 · 06db4fbb3c5fc0877a537448587486e6de82ba04 · unterwegs-ma : der geschriebene Satz statt des gesprochenen
+25.12. 03:11 · 3ae3f58a361cb6e132ddd48ff7c8d75234e9de03 · unterwegs-ma : die Erwartung vor dem Kreis von MA-3 gilt wieder
+25.12. 03:10 · 4f07173ce985179053627888ad860c383d231132 · Zug 44 : + 503283b233b
+25.12. 03:10 · 4d406897b0418ffa1912ce2e4507ff7fc9a0b75d · Garde des lecteurs : le fichier généré du serveur a deux lignes
+25.12. 03:09 · 273f7bb7c39bad50b2073b3202e191b1a8f31abf · Garde des lecteurs : la preuve après l'appui est relue et classée
+25.12. 03:07 · e42878860e70a81e89ca1c36c68d63ec1a5e9027 · Zug 44 : + 71f5db4ae36
+25.12. 03:03 · 2a4d32082285241d598713f4fcfbd44f16597cf6 · Zug 44 : + 565a009b231
+25.12. 03:01 · 00d174a3072346fd831878ab00ad2e545a040bf5 · Zug 44 : + 4fed064776b
+25.12. 02:59 · b2bdf48495c3bc7f63b9a35355b8ab037cbe918d · Qualität : jeder Schlüssel steht einmal
+25.12. 02:58 · a19caee85658b5481679ee1a66a289faf09dbdd1 · Zug 44 : + 33aaf4021cd
+25.12. 02:58 · 43a0893d479c3a5dd3d8c63bf111b86a98c5125f · Zug 44 : + 34b828491bf
+25.12. 02:55 · 30738af2b46f2da22d89ff9f6ad6b5985f2fd35c · Zug 44 : + 0db814c37ce
+25.12. 02:55 · 4c83034e76453806b970cd518ec860ae4e67f005 · Zug 44 : + 964452fe25f
+25.12. 02:55 · 275f9c7e11c61cd08b7ae5b43f5a826c8290fa0d · Zug 44 : + 098bbd11fec
+25.12. 02:53 · 2761be8621e02429cfcaf9da647a07c7d75407b0 · Zug 44 : Listen neu
+25.12. 02:53 · d9d7ff9bf96214dde12ad4b7c3620b4d8a0c8e0e · Zug 44 : + 166c3cb5102
+25.12. 02:51 · 9a09ef4ff4dea700ba2f921ad9913f3c476debe6 · Die Ablage des Dossiers steht in der Liste der eigenen Schlüssel
+25.12. 02:47 · f3e826f0e5301fd03e2a8b0017d6746aa8bd0db6 · Zug 44 : + e2c5df37e2c
+25.12. 02:47 · 76d1042868ef7044a68d51dfb03128437b46b879 · Zug 44 : + 0e765454572
+25.12. 02:44 · d0eb90818d1b4637d513cb4815a88ff8cbd82c98 · Zug 44 : + 9fd5010e841
+25.12. 02:43 · 43350604a0fc8fa34463fba9a093f14f8a4a6028 · Essai der Stylezeile : der Verlauf des Menüs kommt aus tokens
+25.12. 02:43 · 08fc2d381e75afaf3d06520067a39516ae5ea284 · Zug 44 : Listen neu
+25.12. 02:43 · 1ff7ede4ecc9ddca0da99928bdb20b0f135afde4 · Zug 44 : MA-3, der Feiertagszuschlag in Euro (3c2a88736c7)
+25.12. 02:42 · f9640097660fbcf11c15163f4de704b170a482b5 · Zug 44 : SMART-3, der Beweis nach dem Druck (6fe7b2441d9) ; Migration 017200
+25.12. 02:38 · c41078940cbe0a4e99ca2f3937cadd79a327666b · Zug 44 : + 6ffe25eaf9e
+25.12. 02:38 · f8d86d74c39406fcd929f3ab5cad09bcb963ef7f · Zug 44 : JUMEAU-1, die Motoren sprechen zum offenen Fall (2912a8a9d6f)
+25.12. 02:38 · b2f3057dcd11eca6598f5a47e59759d63e6bb829 · Zug 44 : JUMEAU-2, jedes Problem hat sein Dossier (6ba50c1a41b)
+25.12. 02:33 · 8b3130b9fd241f7e02814751528fb8173c7bdb83 · Zug 44 : Listen neu
+25.12. 02:33 · 0d025f61329f6cb90644d5a6047473fa5b0b3c4e · Zug 44 : + b8b4a06658c
+25.12. 02:33 · 0fd99401e60afef1c8179494ad7bfe4b8cd3596f · Zug 44 : + 8af6554f70e
+25.12. 02:32 · a8df032613c5223278cea9e22a85517f85ffec35 · Zug 44 : SMART-4, was passiert nach dem Ja (5365c02ede9)
+25.12. 02:31 · 4612616cc5aa9487365ad0e2c824a7dbee5bc956 · Zug 44 : + 61589cf1dd9
+25.12. 02:31 · 01ac4690a758ad3f222c94e2ee0a19826e55fa9e · Wily, Verfügbarkeit : die Meldung schaut auf den richtigen Speicher (state:verf)
+25.12. 02:29 · 5feb86650ebfc591aa49b989097a5b369cdc909d · Zug 43 : + ead1d5a6342
+25.12. 02:29 · 390766b175a263f6e0516f9db7503dd841f8efad · Zug 43 : Z3, Wily QM und die Zeile « Zuerst » (3f3c05431a1)
+25.12. 02:28 · f3c06afc76e4c53a24528db6c942c869a0dcaa56 · Zug 43 : Listen neu, eine Geldfrage je Zeitraum
+25.12. 02:26 · 52c3b907383b10f7411c910d7425d869d01774c4 · Zug 44 : + 70127bd2387
+25.12. 02:26 · e4a194e41a1a6dbe57af05101ba2443ad3701a3c · Zug 44 : MA-1, les dates qui manquaient (2fc4b0fb092)
+25.12. 02:25 · ec5f1399acd65cbeb6c799bbbc967feecee93712 · Zug 44 : + b1da44b45df9a37724efd0908c601cdfc65523e2
+25.12. 02:20 · 6ef7f3f884adfe93f19b93722cff48eb8e1bdac0 · Zug 44 : + b690f2cafbd
+25.12. 02:20 · bf9eb5b2561ded9e7795a11169c4a48cbf1b5793 · Zug 44 : + d93c413b601
+25.12. 02:20 · 380a693010b307a8d11955af72d0159a30df5e48 · Zug 44 : + bac72db0c99
+25.12. 02:20 · ad9a3f0cdcd87e56a8fd31c558754ee12d2b4197 · Zug 44 : + 8fde5db1de0
+25.12. 02:19 · fe2fa39a77f4de73c3d3f4228da3a012ebc4085b · Ville : ma:klare_worte_1225 reste une clé de vue ; listes refaites
+25.12. 02:17 · 2c38cabcafa44ba7ca4b5f94dfd3e1a55209a5cc · Zug 43 : + e1a6b51a1e9
+25.12. 02:17 · e60d25ec65b25fff45cf5d4f83a22d63ce78280b · Zug 43 : + d49f8895eff
+25.12. 02:17 · 1ce07f0cbfa22fbbbf7bc0a4d7c8f7871cd19fb3 · Ville : les mots clairs de l'app y valent aussi
+25.12. 02:15 · cbfd4f7a06c2f43bb4a73daa504ac34a1add4c54 · Zug 43 : + dd046b3266a
+25.12. 02:15 · 23b17ed3c8d60e0152ae1873da96e407c6ff2373 · Essais du menu et des Anträge accordés au train 43
+25.12. 02:14 · 2c1516a06f7beb6086b2c6f4109e7b63dd9f3461 · Écoute de Wily : sans lookbehind (les vieux iPhone ne le lisent pas)
+25.12. 02:14 · 15ae248c4295786f87c17c8b4d9b285d7f0fb3e4 · Zug 43 : + 60d478fba26
+25.12. 02:13 · 1967cc2b78a7630b0c5d180b7b1db2926b720e34 · Zug 43 : LOTS-RESTES, l'app démarre plus vite (c9f52a0930b)
+25.12. 02:13 · e07d78f5ca55989e15e40428ed61ea3a943c9e1c · Zug 43 : + ec57cd1068c
+25.12. 02:13 · 0f4a02bc5d774a4b1e850745e8ed7c1addf0a507 · Zug 43 : + 54e5b8890d2
+25.12. 02:13 · f57e62a244e9bd049705a1d8ad2b99808ee318fa · Zug 43 : + d14b027542e
+25.12. 02:13 · e1a35bfd61778ffbd0fa1beb86363bd5d1fb4758 · Zug 43 : + afdf3574556
+25.12. 02:13 · f8474a84fbcabf7bd2359fc08ab2546001582b80 · Zug 43 : listes calculées refaites
+25.12. 02:11 · 6facc828116de7ce7579221b9f3e2176b507452d · Zug 43 : + abe41340885
+25.12. 02:10 · 90a1c493a4843b0d4799d87feed1bca42fc4627c · Zug 43 : + 363c19dfc33a053cad552a722c581afa63842d4c
+25.12. 02:10 · 31946ef33296c892ae855b72702ecf49a9c43b54 · Zug 43 : MAQUETTE, le nouvel endroit des réponses de Wily (f405d5e0cdd)
+25.12. 02:10 · 9eba82da23552e1f4fc9812caac80299d04585a0 · Essai du cache : la borne est 540
+25.12. 02:05 · bf6c15012dd7e402c55833d027a4a8b5f9be282a · Zug 43 : FONCTIONS-2, Wily entend mieux avec accent (ea9317fa3c2)
+25.12. 02:05 · 4161de2798275cfe17798334b2df68d4ea394fba · Zug 43 : Z4, chaque pas du Lohn a ses boutons (6e71d7b9b8f)
+25.12. 02:00 · 5c86a18f3c1f5c33a26eb832051f4375263fd459 · Wily : répondre sans redemander seulement quand chaque mot est lu (mesure de Z0)
+25.12. 02:00 · 6e9866745240ce61f3500e31e4fac17a0dc31ce0 · Zug 44 : + 59ea17cab4a9fbe9a039f58ee226107cd528bf0b
+25.12. 01:59 · 98b3e52614ee45fbd05bc5096b1328e65713c625 · Wily : une seule question d'argent par période, wi-f34 partout
+25.12. 01:57 · c078619d0e8b76465077ef7a86f0a9c0e812054d · Zug 43 : + 293b93d56531f1dd5a3358edbba05fe7be65b999
+25.12. 01:57 · 7ec86dd0981a56030a01fdf1fd7e01c5491de44c · Zug 43 : + d159ea66695f6bae6fa47a04027ad3f6bb9698f9
+25.12. 01:54 · d675789f0b4d6b978fdd0b5fd03016eabf4b45b5 · Zug 43 : Listen
+25.12. 01:53 · 72a3e9c57ca579870b7416d2feb57f6efe1a0f58 · Zug 43 : + 71789d2a7055cb7e6d02bdcb3a1a742ccee73ffd
+25.12. 01:53 · 8d86e027d34b07123838d6b97250449d4baa43bc · Zug 43 : + a833d25f8158dfeb561f5a53cfad30101dffa4c1
+25.12. 01:53 · d1728f343d4151e8d3faa8c8b85c9a22346c3ea3 · Zug 43 : + ad509173e54954095569cab74901cb411818547c
+25.12. 01:53 · 0714624f74408f5664d1823ee22e8afa799ef991 · Zug 43 : + af13244c586 (sans cockpit, menu droit)
+25.12. 01:48 · 2dd27ba13d36a7430fe46d5c32e7125176d23269 · Zug 43 : Listen
+25.12. 01:47 · da6b5ff283526dfe9583427f95e4a241b8462163 · Zug 43 : + 96bef1bce5b7afca20015059a1d7660c9b4f1c0d
+25.12. 01:47 · 945320b3098a0381778cde2afbed30739ed0d023 · Zug 43 : + 473c90721f2c033ec5ea93eb289a1f826b6a75ad
+25.12. 01:46 · 489d8aab53b4c44185a2f613fd068789ed636dd2 · Zug 43 : catalogue
+25.12. 01:45 · 88d1f6e72d54eb27b0ecc136dcece070dd87fa48 · Zug 43 : + 93ce8fdbc99ea1a886727b97d83e8274dde62860
+25.12. 01:45 · 4623fcd858b597c8bab1ca2536d8657b9453f3fb · Zug 43 : + f48ac52509a
+25.12. 01:45 · 98f39356bd01316c4e9d70265c04db4c9fbde087 · Zug 43 : + d3558b77d840fe9e632b24797e05926907a89028
+25.12. 01:45 · 0e05c4ae1cc58d83003f697ef7cf202eb7fce947 · Zug 43 : + 6ac723418061c2899938ca76ffb0a2f4f4bebe9d
+25.12. 01:38 · 8efac714bdebae6db2b0b965bc34fbe2cd8a2587 · Zwilling löst : l'appui relié à la chose garde son mot (fusion réparée)
+25.12. 01:37 · 529c40aede8dfb579ebfb8820fcef10a8256bbb6 · Zug 43 : + 33b18830fa6
+25.12. 01:35 · 41e09a75a45a4c3d9b831d064686b972b9fc6ac3 · Zug 43 : + 3ef27ee1b6a7d95689c67f0cbf46b59acaabed05
+25.12. 01:35 · 764bce43046afb58c951364858978894eddd5ef3 · Zug 43 : + f27fbd6aec38dffd10383d9e25b36f338534bcfc
+25.12. 01:35 · 9ff18ecff424bbdf3f88aa9b2bb8b2a795450f3a · Zug 43 : + 6c5d115b02a (la page de la ville avec ses boutons)
+25.12. 01:33 · 7240db9a8c8d6990c3e61a713fdfd3002c25e7a8 · Zug 43 : Listen
+25.12. 01:33 · 363ee7e1c23c9770db920fe5b5975539fc27b61d · Zug 43 : catalogue refait
+25.12. 01:32 · dc5948984d83e1aeeaeaae0fac4212ffb5b96b08 · Zug 43 : + ea1dc0e6014dc9ae115480f768c97e03390c59fb
+25.12. 01:32 · f349244bd5a2010508e335dc851645b38ff0e66e · Zug 43 : + 5eabaaec7ec
+25.12. 01:32 · 8328e9fc5d317d0824cc9e27baacaee0d4711f17 · Zug 43 : + 76310986bf4
+25.12. 01:31 · 870c205bc3d9b6e7043152dcf00af1aaa0168d18 · Zug 43 : + 8ea709323ff (u-verwaltung : notre lecture d'avance gardée)
+25.12. 01:31 · b662ea292f29e34eae2cdede1dd34c9e91f06b5d · Zug 43 : + f583e77df744b4347acb63764852302377e2b0f6
+25.12. 01:31 · 31c7d361679e23301281e60e2fc5a75738d8c189 · Zug 43 : + 5099104204d
+25.12. 01:29 · a8dca008a4fb2e6e3890d3d40edd56a5033bf92c · Zug 43 : + 53e6babd742ab6b8ea35dcad032324925969d101
+25.12. 01:29 · 66e040c3e6dbed9fb12bacfc6c928b7583a60646 · Zug 43 : + f1ff8385cb4ff44dd1d9960a0a8a918961ed33f3
+25.12. 01:29 · 8484976d47ac994968443c436ea20e063b5250c4 · Zug 43 : + 5084ee8d6c4545260e634e0257fdccd942121d1d
+25.12. 01:29 · 91e57548d6cc4e6e2bd07eca2614c1414e5ec31b · Zug 43 : + 0424023fce3f34fca2797083258c2f7674e3d09b
+25.12. 01:23 · 810c7be2ca926adc1304015e40d81b30fca6b833 · Zug 43 : Listen
+25.12. 01:20 · 6351c625aa08e10470de5d754536eb18c95ef4be · Zug 43 : + 7fd37efae955380c5b7181a2f1eff0be3518b931
+25.12. 01:20 · 3a047df010f52eaa43d9b09b6655a337ccf08367 · Zug 43 : + 5c7487be0c8
+25.12. 01:20 · f3c3f5a7b11feb6d8dade6bb4a7d88855cd8df12 · Zug 43 : + c9106c1d20a47cf1312b7743987a4f423e7ab8ff
+25.12. 01:20 · 4d43c2c97ad85e0220942162497a1a24f3ca099c · Zug 43 : + 4f0ba5940f0fce70dedf203673bbe8db2ccc7d5e
+25.12. 01:19 · 092f19b0ca336551c7fd9f4aaf1f40a5e6060518 · Zug 43 : + d208dd7b787a0497c3278b19882924aba9e28815
+25.12. 01:19 · bceca599365d463110bc7a56867bb790c29178e0 · Zug 43 : + 32466ec5fdf1f3362fa0d011963d1d6a0b1b4191
+25.12. 01:19 · 2260359c2c57d7bba241fddeee8819ee898a7630 · Zug 43 : + 77bedf71871 (Zusage : A1 et SMART-2 réunis)
+25.12. 01:18 · b981ecc1d288d21a1e86649cf8b7877baa1276b2 · Zug 43 : + 790f44bd0d8f3a9ad2aab5a5a557916ba706d621
+25.12. 01:18 · f8843b7331010841022a943861df7f2c6b10243d · Zug 43 : + 57673528c45ddf426bca7d11d3edd261280799b1
+25.12. 01:17 · 08303dde5c91e5c502ee2f756764c43a7e72101e · Zug 43 : + 36d1dad8c595
+25.12. 01:15 · 2a1f04aa8071514a39cdf944840c46843ae5ddd8 · Zug 43 : + ab5de1658f8
+25.12. 01:14 · 803ff3c5c3ac55e452cda89242906a427d6c1bcd · Wily : répondre au lieu de redemander, même sans IA (phrases parlées courtes)
+25.12. 01:03 · 2b38ff937dc597e0a8c9fee6876b24c3df12222c · Zug 43 : Türen und Listen
+25.12. 01:02 · e7b06d0df792143a42637b8cbc6a3accf7728cc2 · Zug 43 : + 7ff77c6ca82
+25.12. 01:02 · 86aa8e9c7caca046d4665e7c50c96c388db8e918 · Zug 43 : + f718b29d54a2c91a3412f1c1b7384d1cd83c20fc
+25.12. 01:02 · a539ed91e31d33976555938a362b44b230183825 · Zug 43 : + ee8b07ce4e27703bb20b40d0c28583fb5a04e0d4
+25.12. 00:57 · d86c3c719eee1257d072b6013be174931c60ca40 · Zug 43 : wi-f18 bleibt die eine Nummer (Kosten, Umsatz, Gewinn einer Woche)
+25.12. 00:57 · 29485e1cece3176ca7e278d01504d4111fda6a14 · Zug 43 : + f9e49c6ed61
+25.12. 00:57 · bb17fa484d12aea416f120f158e731effe9094cb · Zug 43 : + 78111938a2c
+25.12. 00:57 · 901c6029348ee7e0383dc6e24a610729e02492d4 · Zug 43 : + 337541038ff6e8690331d8acf7bbb76036b04ccf
+25.12. 00:56 · cd8ca72aeb345bf92fee1b2eb8a5aa6534326f04 · Merge branch 'c4/cockpit-gerade-1225' into c4/zug43-stand-0045
+25.12. 00:48 · d3442458b4752bc87fdb239e779d955db6e2ac05 · Zug 43 : + 55ff4d310317f02487e6453b8e99dbc243e81249
+25.12. 00:48 · 2573de8f089e33b648ea784660e66e5569886d5c · Zug 43 : + 9727c46288789003618cbe976598caa4f5242233
+25.12. 00:48 · 30952d683affee91129ffb03622642d4f003dc79 · Zug 43 : + f379f42b332848b7c3f3316ca664c520d3d0e4a3
+25.12. 00:48 · daf21df6ada7745bd829498d01bb129470882b3c · Zug 43 : + 6e8b0d7b3c9c84fa5b481f96bbf59a8d8c873246
+25.12. 00:47 · 46bf15ef22b7aef5c81cbf828044a989a7c99277 · Zug 43 : Listen neu
+25.12. 00:47 · 612f08b5c1e98c81c874083e71f4d7176efcf510 · Merge commit '2f88038838eb1adc3a385b1575304462f04157fc' into c4/zug43-stand-0045
+25.12. 00:44 · fc3de604d660924571ac46cdcac00d3545dd227e · Zug 43 : + ff4b961fe62
+25.12. 00:44 · 6b8d722a6fe794e86f53813eb7e632c386c12111 · Zug 43 : + 136076779dc37c052a8c340db853d178c71fc874
+25.12. 00:44 · 8f684213551ee29a49a8c14ad2d1080b32d58a8d · Zug 43 : + 0cd5ffc9ea2
+25.12. 00:41 · b8b57c800be9c8d87d12576b9deb383edd650498 · Zug 43 : + 74fb0b3fcdcfe5c96dc7fed5ee2fbc05d9b27aa8
+25.12. 00:40 · ef9c914a7a7667e20bb50163fed0870bacfcecc7 · Zug 43 : + 66fbc8e49548a085873340ae639c31b489fcfc1a
+25.12. 00:40 · 21fd39947065fb8c449ecf92502d75c5d8434258 · Zug 43 : + 5ad65ed47c359fbe42b0e8224553f9f52e486e9e
+25.12. 00:40 · d06aa71d46969b95a595c8b2b0d21d7866c80e9b · Zug 43 : + e24b60ef70e
+25.12. 00:37 · cac2970852623ee1202744dbb82662b07e78b343 · Zug 43 : + 8650d0307b9
+25.12. 00:37 · 936f23ee841101c892f0abe0cb9218c6b89277d6 · Zug 43 : + e92368f23fa25ab6a1afc1e1b6fff19954d83a4b
+25.12. 00:37 · 8032396a18a1a9e3dfc217b19a0fd2be005014d9 · Zug 43 : + 57b2635921a5b5ce8ff5471888dc7d0d1c99ca54
+25.12. 00:36 · 41c44cfd6fb101be1e1f2f8088da8d0394be2ae2 · Zug 43 : + 50358c38559
+25.12. 00:36 · 68e4c9b786f55b197bc9c6c3f26fba51bda3dd2e · Zug 43 : + 50ccb0da06e87d0900761a6d8502130cea5b1906
+25.12. 00:30 · 2e2edff47ee170c08c20e738b462b6104ab0c70e · Zug 42 : + 4a26bd04237d348842624f270618da1db2e1cc58
+25.12. 00:30 · b2f980c609be64434895780b6eb8a025e3269200 · Zug 42 : + 249cd0bf062
+25.12. 00:29 · 9b79436d2f8fb4e476d4bfde1a9eb76a36021789 · Zug 42 : + 847ab50f5accd889d2efc969897413e2fe1f7dbc
+25.12. 00:29 · 9f79290973cdf9e6699b3b5773af1d8b22141bf6 · Zug 42 : kein Lookbehind im Datum der Geldfragen (altes iPhone)
+25.12. 00:28 · 7fceb371642f35f09d90761c3212cbeaf87b8f08 · Mikrofon : voller Speicher schaltet es nicht mehr aus, die Erlaubnis gilt mindestens für die Sitzung (der Chef, 25.12.)
+25.12. 00:26 · 647cf6a68951091613a9499fd81fde6519fd8eef · Zug 42 : listes recalculées, fermé
+25.12. 00:25 · 475b381b2dc9ef8696573e8abd35408e643ceca8 · Zug 42 : + 58f9a3775b5
+25.12. 00:24 · c69d806adc41c5eed1271563de126b40d6f69af7 · Zug 42 : + c75d840168a
+25.12. 00:24 · 552aeeae3e8455312cfdaf6cd4391383fffda54f · Zug 42 : + 8df78a6b8f251125c3e9286f05da0a7bbc8f8b42
+25.12. 00:22 · ee5f2a356888925854a30755ace29213691b3b87 · Zug 42 : + 64e7514243d726f9f9c8ab10fdf6530953988a55
+25.12. 00:19 · 00cf53c8c853e3658574763cb84fef5f4ba49ef5 · Zug 42 : + f9e307c8c00 (nur Versuche, der Tag von Berlin steht schon)
+25.12. 00:19 · 8b0a5e902816f933f77f6bb7b8ea94ad4c14c0dc · Zug 42 : + 8f5483575c486c064f3788ef265288e1621505ae
+25.12. 00:18 · e068aeed3c4b25760ce94cf43d7bff31555c0f55 · Zug 42 : + 76a36e66924
+25.12. 00:18 · feb42a4f581fc6e07cca08e2b5dfdc93cbc2bdf2 · Zug 42 : der Versuch liest die Nummer der Zeile, wie die Seite
+25.12. 00:16 · 1f0b9fc0fadace8554bdbdbeeec6895d5913beaa · Zug 42 : + 54d137124e059a3359a45a5f84a8c421b4e4b3fc
+25.12. 00:16 · d37f42f38574c1dbbe7dfbd25ed96977b928dcd5 · Zug 42 : + 5832c620d62
+25.12. 00:14 · ad7aff80a6540448f2d1b833226efd1810d636b0 · Zug 42 : + 304225957d1
+25.12. 00:10 · 1243d5f36ea62818d49fdadb35a0d1e6d15e3837 · Zug 42 : + 258dfa542c9
+25.12. 00:10 · 093a1f9482921e149a9dd510ff3c35c0099753b4 · Zug 42 : + 0b185dab5a7fef3acdd0c77682d90acd21971299
+25.12. 00:09 · b277f9c65442b228803f05885bdb9bfc6bcd4913 · Zug 42 : + 615b1c808e134824582486217867ecd739d33c35
+25.12. 00:08 · 517cddc38558e87fab53c957dff8501f9f8aa831 · Zug 42 : + 12030732f10
+25.12. 00:08 · 222f1abc41fed191abf2d85d2ade3432d5ba42fd · Zug 42 : + a00ba145622
+25.12. 00:08 · 97d5ffca67a7d325d4deff50bfc1b8f1d3606754 · Zug 42 : + 8266dd9291084edd6af5207d34f31367bc61b03e
+25.12. 00:06 · 090c58e547629769604acbbbb1dc0dda4425085b · Zug 41 : listes recalculées, fermé
+25.12. 00:05 · ac6fe9426db2aa54f50726ef828823d9ab820c29 · Zug 41 : + d4cfef7a9e31c1eed6ba09b349ac29ffad3509a9
+25.12. 00:05 · 6394aec01c6278aa46b046621d061bf3703ffa74 · Zug 41 : + f09bef3f0472
+25.12. 00:04 · 6434aea6322374c614cf79329eb914e459e27185 · Zug 41 : « Verlängere das Projekt … » bleibt beim Projekt ; listes
+25.12. 00:02 · bd78d5852ec849b59992d007a0a309086ebdf785 · Zug 41 : + a5490902f7848a1230e31c6151ac5e6500124e11
+25.12. 00:02 · c350d6131ad478fb52ca79acba67d2e2ff244737 · Zug 41 : + aaf858e7986
+25.12. 00:00 · 4059e760995bf18a019def3944591a42fd170269 · Zug 41 : + 0aeec8fba2b
+24.12. 23:59 · 8b0aaea707942ac29b37a7ead709b5ee2fb2091d · Zug 41 : « Woraus besteht die Zahl? » heißt wi-f21, wi-f18 gehört Umsatz und Kosten je Woche ; listes
+24.12. 23:58 · e90c9c5357a7cc9c64e815768a2fd7dbceb566d2 · Zug 41 : + 0292d4034e4
+24.12. 23:57 · e4453f55b4ea27c6cba6e3bc8939028fcbb58b8e · Zug 41 : + aad327a88ce, Datum in Worten: Z0 und MA-1 zusammen
+24.12. 23:55 · 29d814c2f3c011343dcce5f27d2d9791abc5e50c · Zug 41 : + 615c48874e85d3d7083571865be584292e01099f
+24.12. 23:54 · c77031d4663b1b40fb5eefd71a2bd069a2173962 · Zug 41 : + f9daeca547b3c7502470e9f0e33dc8ce89447056
+24.12. 23:51 · a1cae1a4ec63c4796a852ccf68eb2e6e1d0a23e3 · Zug 41 : + 0a3719f7e34b2fccab7196952ed33f14b1d8984a
+24.12. 23:51 · 34a4b23e9aa32fb8d398514c888aa24335abfa04 · Zug 41 : die Nacht am Server heißt 20261224015900, listes recalculées
+24.12. 23:50 · 11fbd49ef7fa6bf85104415ff00a8ad97c3a6dcf · Zug 41 : + 2a275da20ca75e6ae41f7d7cafb77b5b4810e6f3
+24.12. 23:50 · 84824d58837680c8747b17ebf7433a2ab0045615 · Zug 41 : + 6588d11730d3ca71959d91ccad4f36d3d5e88827
+24.12. 23:50 · 704fce88020d2235cc0a753be8e92368b0ec752a · Zug 41 : + 41646214b909a828bf66e35678376e419c5c30e7
+24.12. 23:49 · f650b253066b449cb8b465cd1efccee8795712da · Zug 41 : + 6ccd79c23e9, une seule lecture de « meine Lehre » (celle de SMART-4)
+24.12. 23:46 · 84132b88dc3b8999ea525bd3123258d887a449ce · Zug 41 : + d056d99617de7f45d24d632e0f88d90eb8fbf7fb
+24.12. 23:45 · 9cb512484f00a5ef9892e6346ad0d326c8e5a124 · Zug 41 : + 652334101d5
+24.12. 23:45 · 50e300fd4d032d2a88138aa0b7d3fdb074cb68f9 · Zug 41 : + 700a680cb00446a146a1063678c6362757092274
+24.12. 23:44 · 0ef2990c71c33b5a745f74a47620d8850d97f761 · Zug 41 : listes recalculées, kein Lookbehind im Tankbeleg (altes iPhone)
+24.12. 23:43 · 003edf828f39641622a3c1a0e6b69c4529fe9301 · Zug 41 : + 2594753746406789775e0872168f979d8888bad1
+24.12. 23:43 · 92fa85215fcd66740ca7ef15c91facf10f899704 · Zug 41 : + 2d827d0d683
+24.12. 23:43 · ecad23415f7dcddfa6611563adf942c0d811f882 · Zug 41 : + 916c7f18447f3299e0c801ef10e50b9eba5fe07e
+24.12. 23:43 · a4b2bcfed1e7d2b1d6bb83b49aeaecbeddf22ed9 · Zug 41 : + 3efc51b7e33
+24.12. 23:42 · 1106ca6f112ca428959d67962a961e4c5df9b918 · Zug 41 : + c9a1e87b744
+24.12. 23:42 · 6bded95d6cc256dc0d57df338e1d1029eb27941b · Zug 41 : + 7c302827c90
+24.12. 23:42 · fafb4eafe3f7a43ea482e7fe67217f0caa248c35 · Zug 41 : + 1fef253245f
+24.12. 23:42 · 560c793a9df9e4b1e113b9fc50eaf26924d02cfb · Zug 41 : + 842be281718
+24.12. 23:41 · f7ef024f0f65244f1e75e7fb4a2925aa88a2a2cb · Zug 41 : + 29c557fbab5d2d265dabc1709d5bbe8de2c97dc8
+24.12. 23:41 · 1ed9f73d316c5d7845e061acbbbb2f0377894470 · Zug 41 : + 577718c971e
+24.12. 23:41 · 519e5a428c22f0d9a92af21a18fb8149140368b4 · Zug 41 : + 7e5029cd200
+24.12. 23:41 · 746ee3bd5093e88d2b75ffd439ffdc860ac3bd82 · Zug 41 : + 1441534fc35b341a62d98afdbb9e2a5674fee102
+24.12. 23:39 · a341ae26f27f420157b360e41386ccd8a6400a14 · Zug 41 : + 0d07cc165255875a6f850baf8e63401bc2e9bc6d
+24.12. 23:39 · 7a65ba05c9188861db73a1aa39d7cfa3c17dafeb · Zug 41 : + ea51cb9c665
+24.12. 23:39 · a628644a76b6759cb987df0b58042cbacfa5aaa7 · Zug 41 : + d75dea8c832
+24.12. 23:39 · a445a1e78362dd9ccbbd804cb97b1b0fc605425d · Zug 41 : + 1c6515a23ffeae5a24df18140bb7cd7f641142c0
+24.12. 23:38 · e14720d719349336ce460d5c832ada652be9ec17 · Zug 41 : + e16580cd0fe
+24.12. 23:38 · 22779dde304767e9eac66a584e237fa2cf61e248 · Zug 41 : + 8ec20b266d8
+24.12. 23:38 · 2a2ddf02dff65d03e182811f073fd36da36842c6 · Zug 41 : + b9787cc7105
+24.12. 23:38 · 80443b2710ac902d9e940a74796d046bde799c52 · Zug 41 : + 9f5272fd254
+24.12. 23:38 · 304a0d4f8c955d01ba71453c8386b335788dd411 · Zug 41 : + 9ceadd12601
+24.12. 23:38 · 93bbbf8ac1936ba27284579414e94c22abf83a2a · Zug 41 : + d6503a24ffa
+24.12. 23:38 · 387a8a86390632308cef88432935c1f9e31d9a0b · Zug 41 : + 17a918e1b1b
+24.12. 23:38 · d17d4cc9415ad20482d8b65d96b05a46954e88bc · Zug 41 : + 9a65169ab9e448084ff8edc62da9dff9ad3545ed
+24.12. 23:38 · c95b4777e2d2f05b694997393ca5e1e2e04a0b7b · Zug 41 : + f19571b81a7
+24.12. 23:37 · b1d382dbc84a8b3bb62886f63fe1e9f5fc2f33b5 · Zug 41 : + 65ce9dbdc86
+24.12. 23:37 · 530d796e62095399b059f40c5e35e549a1a81191 · Zug 41 : + 98c6499a721
+24.12. 23:37 · 17d3f57e5e15312c79bfb6c0a1a4a1f9d563fff5 · Zug 41 : + 076a2e3f3af
+24.12. 23:37 · d9b02f91b09694222c19fc900780824489265e6a · Zug 40 : der Worker der drei Pläne zieht die Datenbank nicht mehr mit
+24.12. 23:29 · e4bc1aad8708c6e389e8df7b9e801afb574078d3 · Zug 40 : Reparatur der Vereinigung, die Lehre rechnet auch im Worker der drei Pläne
+24.12. 23:23 · 3dfa35612c06f0ec4cfad071e0d8002d4c5e3ca1 · Zug 40 : listes recalculées, fermé (SMART-4 dedans)
+24.12. 23:19 · 98d39c5cc5200afa40d2ccad8ec4ce3d815d4482 · Zug 40 : listes recalculées, fermé
+24.12. 23:17 · b4b08b2103937730ef4c905122ffb95b23584a52 · Zug 40 : + 27c769792485bef84e902a2366cfd752fc18c206
+24.12. 23:13 · 31605d476d4411d0b224d69898e8446b644faf8c · Zug 40 : listes recalculées
+24.12. 23:11 · d57d4cd1e7864706dc526ba5477bf2ca94bc29ff · Zug 40 : + ec25f753f9cf767256801ce6b6f73366dda30919
+24.12. 23:11 · 3244516cf6c2935112d5cd910b2fd605a2f3f638 · Zug 40 : + 30a0c7cf1d13dd1ddf5eded3fc089b68b8d93b62
+24.12. 23:11 · 55034885a2701871638f0c90ab10ec99f8b9583c · Zug 40 : + 76ecfc5de60 (Z2 ; les deux sélecteurs gardés)
+24.12. 23:11 · 7dcf42ea2fe2d37f47020103690a3746a3adeaf4 · Zug 40 : + 5af47d70cb8db5a18530fdf25106fe482976b841
+24.12. 23:07 · 52148e9348e1dbcabced26b4e998ce263617c5d3 · Zug 40 : + 504ecbe0da2243ed8ec5c55fd5aaed0ca3c7e0c9
+24.12. 23:07 · 2cb725c354de2c14d8df99b0dacd5f75d53d7aa3 · Zug 40 : + 560f5f0bf1c5e3c6d28f9b1d4b8bd2f6f4922d5f
+24.12. 23:06 · b5c68aa7512ff27775ed4b369dad1ded10274a7e · Zug 40 : + dcc5d5b6b1454da54144123b6727f09c879d1654
+24.12. 23:06 · 51a11ef335f0f024d8f741ef520105fdd28f403c · Zug 40 : + 323363df47a12b5cf70d868ec7c5820ba37ff95b
+24.12. 23:06 · cbed8939537b73fcc6b46c4c51a0e066bb1388c5 · Zug 40 : listes recalculées
+24.12. 23:04 · 1cf82cc6c54afad4d6c8cbadbf0eab883a50f4da · Zug 40 : + e9e52e65e1665dd58d649cb059acc195a9531d91
+24.12. 23:04 · be7c853ffdd2b4f13d9109351c5a662de95c5051 · Zug 40 : + 56811a18dfeb467b10aec6063501be9d1cda981a
+24.12. 23:04 · 3460d479ffa2c10290392332dbf9b18664a3d95b · Zug 40 : + 7406a8a8ab6075c3055cd454e162c34f417b816d
+24.12. 23:04 · 4d1de22104f068ce1f9aa0c5c8ef83b1ff1f1a57 · Zug 40 : + 0de3d856fa186134c541b225b4e4130a55112e3c
+24.12. 23:04 · b8c7fb131573b1793db181aa8160dafda17a00f1 · Zug 40 : + a59b7276a8c (MA-3 ; unterwegs.js : maVorrang et meinst gardés tous les deux)
+24.12. 23:04 · 4ae750f5c496632995cf5940fbbc0efed6acaaa3 · Zug 40 : + 6188ca5c47ca81a73fe7f891356d7837dba1415f
+24.12. 23:02 · 3f05b9a66fff37e7b93dcb7b68bf7051a76868f9 · Zug 39 : listes recalculées, fermé
+24.12. 23:00 · 18b6b17a4045fb8c8a146366040b03a9cadca5c2 · Zug 39 : + 9ebbaf9d2d03fd677717cf1f06dd013716638512
+24.12. 23:00 · fa35eab3657759b9660b4ac20e51fe90311819f0 · Zug 39 : + d09547b924c8ef15e41280c2909a11b58a5e84c6
+24.12. 23:00 · 20c626ed2b1f5420773ed64f6a44797b46a4dfa9 · Zug 39 : + 02710be5079cfad6827ca8aa9acddf6d39c595c9
+24.12. 23:00 · 73ce35f786acbfee03f7bfda69b905e1d054e63d · Zug 39 : + a1b4ded4f6cd6272776d187e2af5b17248d4b4ae
+24.12. 23:00 · 46b519050c5c0f428ebb23159538fd25719ac29a · Essais : 1590 couleurs en dur, les deux anciens dégradés de la barre sont partis
+24.12. 22:57 · fbfffe9e97e2d97636b1d6f4c57939c13e0c2039 · Zug 39 : listes recalculées
+24.12. 22:56 · 1d473a7321809fbda4cbd27069e1a429e721d01b · Zug 39 : + ca6aec0c808d185043127874437814b140de52b4
+24.12. 22:55 · f131fc3cc8446c8da8db133d241ca95c77f8af3c · Zug 39 : + db07ecd4c8ae0d49288c55d424f32ab02a4ec8ed
+24.12. 22:55 · a5d1d6f33866f554f0d6466ab5bc033296aa7f85 · Zug 39 : + 7c0b1e768ec9639e03c65bfb4514e2b522e57172
+24.12. 22:55 · 6cfa5d43ae4edc5ad561771280adfc1fc550e9be · Zug 39 : + c2f51b2b5fdf5db2392b299ef3ad5c4ad0d3a667
+24.12. 22:55 · 7033f7d0c87a36ae4095f532413bf41c3ecc20b1 · Zug 39 : + 7cb3e33e72163388a343a00b2d601c25f7313ccb
+24.12. 22:55 · 0c98d348e2d7fac3df7900cc20f7b0a8373d16de · Zug 39 : + b461361f75871ae04b79981ce952ecb4b7410244
+24.12. 22:55 · c0307867834733b8710ca93d56de2cb2697c010d · Zug 39 : + 45f7c0d8e359422c994763ed2bca8282767b28a6
+24.12. 22:55 · a7d9aba4cf92ec3c409d61e8d0a281c4362d805a · Zug 39 : + 7fc914f69cf44a104feb0ce2b000e4e0acf5f3de
+24.12. 22:55 · 6bd1197f718fa31e8df917a8fa2985728441b121 · Zug 39 : + 28005184fdb7901584d04520e414015ac25623dd
+24.12. 22:55 · ee60bb560330b575e5fe06ad8ffe348593a4348e · Zug 39 : + 64b616af1ff3429f6eb50f73aa1a50d7f565e487
+24.12. 22:55 · ba356b810a9fc9f15fb7ed7e21ee72ce29802cc4 · Zug 39 : + 20326f1c288a3283f18f2b5e3d8b88c65d660e72
+24.12. 22:46 · dcde933a45c5ae21f295f20677dfd4c9c18ad9e1 · Zug 39 : listes recalculées
+24.12. 22:44 · 0b4de73b0b9384533d1215f9ab5d5c0ea86387d4 · Zug 39 : + af4517803b90eafc906b86031f5ae7b9f1010c78
+24.12. 22:43 · 66db911a5a508f2ac80e60591b5ad024b5512c56 · Zug 39 : + 277b5fb9d838973c7b191ebab5c778512cf0edf4
+24.12. 22:40 · a235aa815e54dd71bb40c08483effc4f2d6a3edf · Zug 39 : listes recalculées
+24.12. 22:37 · b0a4f2c4532319eca18df2ca73bae49d3a2ab235 · Zug 39 : + bc852995f362344e27e732d32eb53806ab7f44ec
+24.12. 22:35 · e163c6b963058f2b5a3dc6ead2eb09f782add691 · Zug 39 : + 429cabc50bce727b394ace5b8efcff0e0aad4003
+24.12. 22:33 · 76ff3ecc351202486a580994ca4a95190f361d7e · Zug 39 : + 5c69689137f0aae32a81b3693b9c67f495c1b15d
+24.12. 22:30 · 8b8ce9883df91c4e04c9ab758e9cfc6167cbd29c · Zug 39 : + 0c2b111c760699838c8f1ce65b15cddfef716f09
+24.12. 22:29 · fcbcf2675922269a292762c802c0b16b4977c982 · Zug 39 : + 881fb46855bb284c9bbae099153da8023dcb47a4
+24.12. 22:29 · be8717036e1eab3ad1a98a83d36d3fe762c208eb · Zug 39 : + a09816c7ee88fe3d16070b6ca43eb8043a9b5f1d
+24.12. 22:28 · 6d085f883d3cf917f24a359bf87e1bdac402067d · Zug 38 : + 67134728861ff2ab98d634c9e2dc36b4b84ae484
+24.12. 22:27 · cc2043a9f1acda94cd396ad7caaee805c54c493d · Tagesübersicht : la date d'une Absage se lit sans Lookbehind (vieux iPhone)
+24.12. 22:26 · f9f86077467a6bb17b7adf4f14787d97f49a2f88 · Zug 38 : listes recalculées, fermé (Z1, Z2)
+24.12. 22:25 · 6ee2a96abba3a642f04dc904d563c7c2b86e52be · Zug 38 : + 9be7d89c5ace4e43c78db4da35bee04b52556722
+24.12. 22:25 · 6e89241d83dfe51a3d579484c0f2ed3285eb084d · Zug 38 : + 403ae774c274c24f6c5c6f9cda33beb324b9feaf
+24.12. 22:24 · 9882f95a2e304165fe50f4cb0eed2788ef66a720 · Zug 38 : listes recalculées, fermé
+24.12. 22:24 · 58425f602d90906d945dec413cf00207a454fe7c · Zug 38 : + 49adc596cb7093582c92ae134da158f54aec465b
+24.12. 22:23 · e004edd0671a88039c7debea14186145e13742ab · Zug 38 : + bb951f9075d71527d414b0bac4cabcc111e47a16
+24.12. 22:23 · f3b779c503b1fb774b807405189c68c90453aa30 · Zug 38 : + d7ff48a7f68ecd541a813cb1ba018872a8654dca
+24.12. 22:23 · 42f0b3881718a0ab1a053ac3b8c80b10c6219ea8 · Zug 38 : + ac112353d8f931d26b29597dd9162c7bf27d9b3a
+24.12. 22:18 · 2865b0228212f5fda6b5ccf5cb5953d36d32b55a · Zug 38 : KostenEintragen, un seul import après la réunion
+24.12. 22:17 · 27a935be6a30263ee783899f6a83a22e68d5e364 · Zug 38 : listes recalculées, fermé
+24.12. 22:13 · dbcbb03eb60f129af00bff2ad8bdb5a33adb8833 · Zug 38 : + c36bac4cb987f1ae2500a844b2786294eb23c24f
+24.12. 22:13 · 095efb523f0c013ddb720de9a96e7773f5c4b684 · Zug 38 : + bb80d4f3c2835b6322b00b355c1932bd8fe378b4
+24.12. 22:12 · d079c94493a857fe2509144be92fd712ec7a2ddc · Zug 38 : listes
+24.12. 22:11 · 4e1bb49a1f6988bb486ee2fa3f1ffccf6932380b · Zug 38 : + 154f99a8d1a
+24.12. 22:11 · 40477915e18b608028ddfbfa73808d5d6045567c · Zug 38 : + 6e28de3f7a2
+24.12. 22:11 · f81e5d7a767d5b915934142434a44d310e938a31 · Zug 38 : + 65a539970245
+24.12. 22:11 · 1daf059813ec6e64234e9ac9c243e900d6bee474 · Zug 38 : + b02a807eb03
+24.12. 22:09 · bcc5edf0f49436823d0429a2a4dd42c567ad392d · Zug 38 : + 747506485f4622596d4fde1f1d68b8d966e97e7a
+24.12. 22:09 · f43359991c683235f8bd52b89ffa87f6f266a9e1 · Zug 38 : + 236dc4d49ac1b2f02aec5b9786942db6c69d92ea
+24.12. 22:09 · d99e8807d36bdb8ca06ce8aeee1c4685155fa9ef · Zug 38 : + 4d1e435aa9f8c64864f57ffdf473e91df92248b5
+24.12. 22:09 · c1759b1257d39ec17b6ef34541ab6044bea850fe · Zug 38 : + 8a9b71fa904d21d685f7768dddbed10f654b5dbc
+24.12. 22:09 · 26bd8e222c7a5deba5c00b32fb33e37f159cbc91 · Zug 38 : + b453b2b30afe6265beffbf429970b347ec4c6d26
+24.12. 22:06 · 867be040227d5adb8aee2fcafa8d5c7f4b292e9a · Zug 38 : + 53a4be10b82ec4b39a4fb9652d0365d868a242a5
+24.12. 22:04 · f7883e1cd222a48aaa9b6863acb0d39c1ee55671 · Zug 37 : listes recalculées, fermé
+24.12. 22:03 · d4a7a0be6a5e155d28a87bfa1711830044525508 · Zug 37 : + e57cacf5aac
+24.12. 22:03 · 2968a9eeaf042b6fa76eaa4f63b296e9367ff20c · Zug 37 : + 2d7bb06726610cd12414d3b924fde6e204de16b5
+24.12. 22:02 · cebc07fdcd14a9277994cf7194fbe1823c2069c3 · Zug 37 : + e3e2477834cfd9502c2e20fb0b18b98063511189
+24.12. 22:02 · 725ebf6fefbfe1218ce6295562aca427c0387876 · Zug 37 : + 2c1f8c97e031263b0255f1f70e52256a4163c9e0
+24.12. 22:02 · 096dd5d97bc77cd846b30c174616dd80d76b58e6 · Zug 37 : + d7ae01f96b4ff621eff2d098294a96e2b94c0b6f
+24.12. 21:59 · 7ce4c552c9afac1c31b3c1066e7f7284b3555b95 · Zug 37 : registres d'A6, trois en-têtes de la réunion remis au propre
+24.12. 21:59 · 611de1b2e1e0d6d810732d263ffa0f3bb5d02470 · Zug 37 : listes recalculées (AZK-Einstellungen, registres)
+24.12. 21:58 · 91e7c77178345a5e2abba54fb0a1d89cba2ca33c · Zug 37 : + ab4cb2f56ec50541ece127fa35e6b5529f516c3a
+24.12. 21:57 · e74302ccee88f12485ad9b112f6574349a157553 · Zug 37 : listes et registres recalculés
+24.12. 21:55 · f33886822c81c6b6496aab67765efbf1dbd1cb0e · Zug 37 : + 5ca507283e46743e774521de5908cd1373f98b64
+24.12. 21:55 · 83e8fee89414a13ff9d821d92c8c1deef16ba399 · Zug 37 : + 074a02efd41a0b6d9b6a1952aa01aacedfbe19c5
+24.12. 21:55 · 33ed2d74261fa35528e329ed58c7f043e880b1fa · Zug 37 : + 01cfdea65bd62eb974380945b39149f3bc5d3d5f
+24.12. 21:55 · aa6c11c53f8734ecef0ceeab6116255574f57d34 · Zug 37 : + 25e18ac8b967b3b6ff415ddcc5da87985e641c11
+24.12. 21:55 · 46d9ea952bb2472428aaf71a6a87a4d14b84d7e4 · Zug 37 : + 5abc9276a4ee00dda282b0634e4119c12033671b
+24.12. 21:55 · 9b935cb44918c4e83d652bec1c0ef1c19963ecf1 · Zug 37 : + 4213fc225d50e9c19d11f5096f1c8082b44fa703
+24.12. 21:54 · 19c0ad771ce311b361bfc86dde9172375d781b7e · Zug 37 : + ee01fc9d867785793fd1e930698f9c6cc6a52e4f
+24.12. 21:53 · 48a298591df06718a8a020c9fb5f57a643c2f002 · Essais accordés : marque invisible des champs de paie, « Tanken » au téléphone, Wily lit les leçons
+24.12. 21:46 · aa7ae47dff1ea6f1647990e9f1864cc847f11a28 · Zug 37 : + 17dd7adee9e688388219f375e03595f7a6fe5fa4
+24.12. 21:46 · 6caa1293229be33389c9fd1ddee4084de4a9437b · Zug 37 : + d6aa150d50b6a5d2de421af0e4d854e263e33c7e
+24.12. 21:46 · c3674d7ca861f86adee9cc030ae72634b485a7cc · Zug 37 : + b49e7ed3d0e515758c7be10f64986c2d13913e66
+24.12. 21:43 · 63628ddaa56957cc08eb17b6c25b661ca7eee735 · Zug 37 : + d5683fd391b667e0fdc1aff9e7523338acb8ca0e
+24.12. 21:42 · 4877a8b9f4e3430854b0e71afd9b484cfc3fcac0 · Zug 36 : deux essais suivent (cible exacte sous la même garde, 25 écrans hors ligne)
+24.12. 21:39 · 0d00e323c81aa367815fedcea7569526fbcfc0da · Zug 36 : Listen, dritte Runde
+24.12. 21:38 · 71be4412d6e706cf030233a0608b51189a1821cc · Zug 36 : + 9251be781fa21a14421b4a3660fd8703c3be2074
+24.12. 21:38 · c80f946c59eaf3dc5ef8727092fe0dff3d184a04 · Zug 36 : + eb96a6ec6b9
+24.12. 21:38 · c05a0dde9b22b615da7a656aa25cea90a8b59b88 · Zug 36 : + b271cb16a16538df390fa39034ebedaf0d8988eb
+24.12. 21:38 · 4d372405b083379f6c50d9e572aba9e4ee6d6b99 · Zug 36 : + 67745d0dcd64c14136429c87e0394393ce0c8433
+24.12. 21:38 · ef1b52d51f8bd2d1b77bf8402872e11162d1013d · Zug 36 : + 55198d5bbbe288abf7d734c4f4defd2105b59b29
+24.12. 21:34 · 9b646b69199488535dd73a1e513582c8e196826d · Zug 36 : Listen, zweite Runde
+24.12. 21:34 · e7648bf2a11c39eaff68e01249abffd892059755 · Zug 36 : + a5142a0fb184c43d92db7833b3371d483fe20bee
+24.12. 21:33 · 39091f68905a071c58c925403e95d471e3f9fd94 · Zug 36 : l'essai « Heute im Büro » retire aussi le compte du plan (planZahl)
+24.12. 21:33 · 98f4177caad0a711ad8f5ac9f4d2b34a23c76975 · Zug 36 : l'essai de la Lage connaît le nombre repris de la pastille
+24.12. 21:27 · 1647b9e1871476b5b5012cd81169bd438e3dff0d · Zug 36 : + 1b0d6870bc00906eb20e4aaa7e4df5528b265016
+24.12. 21:27 · 40fa26298301057924ac966b851178183b54eda4 · Zug 36 : + 144c069714bf50d51b1655195b5e64de9612632d
+24.12. 21:27 · 7004e131d4fe447bc0341d3b14abc0df0afadc27 · Zug 36 : + fe4ed7beb1ca5ec0b179204341b4a33f98e7051f
+24.12. 21:24 · 46301d5d7b4473915ddf88d977d27966c8fa5d22 · Zug 36 : Listen
+24.12. 21:23 · d7c1c27c185b46eead23b7e231f01f242ccfe776 · Zug 36 : anforderungSammeln.js klassiert
+24.12. 21:23 · 2535cae19ad1884bc4f87b69456a485e0e1e1df9 · Zug 36 : + 399bc2ab1bb45a6933fcd76876e7257090cf3231
+24.12. 21:22 · 20f460169937300adb034e447e4c8de0bcd882c2 · Zug 36 : + 6a7e15a564c2f0457eeb29a62c7d0cb9acac3ac0
+24.12. 21:22 · 4225b293bacd59b3ab1dbc1e6e4d80f009cf3579 · Zug 36 : + 20f405741e96cda43ca5c985b31f8a5ab8a43d79
+24.12. 21:22 · 17061176583739d1253eddd7340d4138582e807a · Zug 36 : + 2d83d66a2a54ef3eb87f01926d0dd3d0e359077e
+24.12. 21:22 · 5afd59ffbd81905ba8b514a33a019fb202a45653 · Zug 36 : + cdac3e05adffba77ed175a184c7f1d0a9f7875ab
+24.12. 21:21 · 401a65e893cd4a027368cb43b8ee115b0b0eb68d · Zug 35 : Listen, écran muet déclaré
+24.12. 21:20 · 5afeb2acee4803ef99c82f5c9085dcb1cdbd4769 · Zug 35 : + 98e4a0496aba93d2c1b37dcca0d4a393d72eba3b
+24.12. 21:19 · f1821c305d3763bf2c12fa0079f0262aa42a31aa · Zug 35 : + ec6d9861123ba90adecb0fe47e727307d162a8b6
+24.12. 21:17 · 20c3ae67d274b1b9506ea37a5548ac9e56d0426a · Zug 35 : l'essai de l'archive suit « Archiv wird geladen » (Z0, 0d8b4971aa5)
+24.12. 21:17 · 8165f3b1f2893654a91a5484f37beb5e0f97f9b8 · Zug 35 : + 156a5853193cd92a7e7c974d6dc6ddf623f09720
+24.12. 21:17 · a5fe477db0abadd065cac10050f1d266fc19a7fd · Zug 35 : + 6909087390d2719852ee1196ad4317f1a029a1f2
+24.12. 21:15 · 4eec135dd9b595200795519f9ed8a26b8f259257 · Zug 35 : Listen
+24.12. 21:14 · b0023c364239ac50bd7d36a1e45dcf7e3ac19127 · Zug 35 : + 9123c76a810aed9aa4cd36286fe49395c2832af5
+24.12. 21:14 · 0f45aa1cd91b18e0103f08f3a9f29ff28c3d79c2 · Zug 35 : + 2d6c2aa9c94
+24.12. 21:14 · db5b7daa515a054659bf1d149be7eeff7ab9ca32 · Zug 35 : + c0cdfb976acf1b0ae019fd652629e19e8a486175
+24.12. 21:14 · bc8a2324248ae98b8bd5740f29a266d2fbff880b · Zug 35 : + 042e286783a943b8e79ed6cd80b83ae2574cc719
+24.12. 21:13 · 09d5f92f03d177d14abec1941ded4fb76827a529 · Zug 35 : + c1fcc8e56084e0d77986703622799cbbab5446a1
+24.12. 21:13 · 2c626ec9a91bab0eeeb9aa922830d38fabdab7d9 · Zug 35 : + d94c09f408fc4a62d958bbccadead9223ab7d8f3
+24.12. 21:13 · 920f4ad80caf90e03d8603d686626ad20e649889 · Zug 35 : + 9fc21f06531f4dff2de28ecac8acc9fd4b97e817
+24.12. 21:13 · 0de8c071eb4992229bd1a4446643fca8560fdd5c · Zug 35 : + 51a1bba0dcdd436c427cfbd32f0d42e145a9968d
+24.12. 21:13 · e896e43514b675ff746a9deb5091850c0f750ce3 · Zug 35 : + 0562369df8a2b811a83f1c0a4e0bdd4da1fffbc4
+24.12. 21:12 · 0968caa0298260337f6c569ef2d3f52dd5020bd5 · Train 34 : l'essai du fil entier suit la ligne réunie
+24.12. 21:09 · d6ff6c735d884a664e46935ef68e5860b7a1f886 · Train 34 : empreinte de la photo de clôture, le VMA y est en plus
+24.12. 21:06 · 6292504bbb081617749fad45f088de7dbc122f43 · Train 34 : empreinte de l'écran Lohn comparée au 33, une aide change
+24.12. 20:55 · a90c67d6f97eb93f2215f6b21206729dcbe4424b · Zug 34 : + 3559d00751c567fb3c39bdff7229cfeddd6d5dfa
+24.12. 20:55 · daf522963139abdf04639846e66c7198e7dcf68a · Zug 34 : + 89bf4c216afd9576015ecb66c5d400fbf77d50d7
+24.12. 20:55 · 829d349f79d2c355f55c656091c70718b251a04c · Zug 34 : Lohnrechnung erreicht die Datenschicht nicht mehr (stilleSicht.js), Uhr-Worte ohne Lookbehind
+24.12. 20:53 · 07f400b1ce90d78d20c738539084cca27a50c1bb · Zug 34 : Listen
+24.12. 20:53 · d74f7d8f987f39002a2fc189cfed6bd7a2e0c5e7 · Zug 34 : + 111a05c8d0b34265059c808673acf68b3007c73c
+24.12. 20:53 · 33c53a1a7127543f4d2dea8c39d1b99e8249a92f · Zug 34 : + 1406bce8c578cd5849ba41db55168856dda116f3
+24.12. 20:53 · 9d2001f8649f3efb2c648bf3b3d29d22de6cadf2 · Zug 34 : + c460ad02cb4981c7d52732be3df5d8297e665f43
+24.12. 20:52 · 5da31db98b55d3f2ca1d1b3a9eb9c6a1e8e94934 · Zug 34 : PGlite-Liste
+24.12. 20:52 · 54d373f2176fa4351406015a5e9d961eacdfb22a · Zug 34 : Listen und Lohn-Motor neu gebaut
+24.12. 20:51 · 8203688dcbd5c48b56cc659c12f4fff4e3952c74 · Zug 34 : + 458acdcfa35
+24.12. 20:51 · 4581a2f0a75b6ea1f877ea0415158eb01d9bf16b · Zug 34 : + a649d853cf9020ba1d7c71c3eb77059eb29c24cc
+24.12. 20:51 · 25502d65cd9fc43d1880ccfaa21324802c099bd3 · Zug 34 : + 4a45086f93c
+24.12. 20:51 · b82bcee112e763fe6414a097ac89e54aaf0fd3a0 · Zug 34 : + c1863df03c11de89dc6c1e41cc2aa78e70a45834
+24.12. 20:51 · af5899b2fcdd8fe2897c16e16be625c13df16151 · Zug 34 : + ec896fa09c8
+24.12. 20:51 · 38fd56eafd04e5ec532840007b124516e75e9706 · Zug 34 : + c9f910360d9
+24.12. 20:51 · 0b67b9cc6f9393574d9ae394b689ff8cf71a4bea · Zug 34 : + 728b7965d3f
+24.12. 20:50 · 6cf5475f0a8fddc6193ad80c659522a6b4c98537 · Zug 34 : + 4a68915aea0
+24.12. 20:50 · b0be7bdecc26f97d3f31a7f2f599bc6162b859c5 · Zug 34 : + 1df499538fb0ebf51c4dda749c5ee09ef1427c17
+24.12. 20:50 · 9b19d44295a3b70d5a71f766f54b539ae015341f · Train 34 : trois écrans muets déclarés dans l'audit du rendu (clés éteintes, peints dans leurs essais)
+24.12. 20:40 · cff88317f63a1a118e9773ebf2450436d4ed2288 · Zug 34 : + b389ecf7dd7a2fac29a76737ba41f6fa162b18f8
+24.12. 20:40 · 844bf6472bd3ac68fc217ee18296ce00b4830bcd · Zug 34 : + e17e4b465a3b941090e58d0c8e93ca903958eb0f
+24.12. 20:40 · 352299a10e54dccd8db07b860445ff9c0dab4167 · Zug 34 : + 34b4e8174c0fda7995c0528fbd74a0e7daf432dc
+24.12. 20:39 · 5f57739c167a9552d3103d4d7667a98490eab61e · Zug 34 : listes calculées à jour
+24.12. 20:38 · e9ffdb0f3f77ff8e2b67e87a81ec8038d381384e · Zug 34 : + d394a6db8802aa7df305c577c81af044dc0f815a (MA-1 : Wily antwortet kurz und einfach)
+24.12. 20:36 · cb5689e326a4011909dc5f1a15aa64505fcd9ab2 · Zug 34 : + 377f5f91d5fbaa57528eb9b01bcec3931d41c93b
+24.12. 20:36 · 5de826c0287eb0a63cbbecd85bb227f6d2ced3ac · Zug 34 : + f0621b9dd60dabcd2257038c3300ff2dc7872c2e
+24.12. 20:36 · 1cb117b75ecda5c3aa565467ba84a4dfe159e5b1 · Zug 34 : + af57be8aa536310540fe6fc476a51c0ee2ea210c
+24.12. 20:36 · 887f05879f51d54d4fd43871b852da2a692a7be5 · Zug 34 : + 0065147e02402640ebbaf4f89bda17eaffddd7e6
+24.12. 20:36 · 532a7f7da03b5f6f09eda77d9a731ab9503f8954 · Zug 34 : + b3191b4addb47e0981b716b52a7833f00dc57d91
+24.12. 20:36 · 1fc7eae6e377da884a58a8692debba4a3e461bf0 · Zug 34 : + ada48346fbf62348e82ce7cff2704e814d74f84b
+24.12. 20:36 · 565156f77243f2d05020c01aa75a43534194e42f · Zug 34 : + 8fea2100d94b89b1dc600a7a695d534692e3982c
+24.12. 20:36 · e2b828a990cf6c1923be3fb4e41fc46034da305f · Zug 34 : + bb49dae3a7780ed84a69ed7775cebbfeae0d714c
+24.12. 20:32 · f81fde5d073dfd8e104c1c4660c989f6050cfe5c · Merge commit '5cd2e496ee681c6aa29819832788d171b3f34085' into HEAD
+24.12. 20:31 · 9e368f045f1f5913a1c6dfe1fd751cbbafaf6697 · Zug 34 : + dde2bdac094f16d93934fd364edc4cfffe3f3e0f
+24.12. 20:31 · 23debddb0338c80e2344ffd00c8edc9e7dea9c91 · Zug 34 : + 81055a5ffb93867cb28bb4d517535951f3c93851
+24.12. 20:31 · 5fb637c83a25e1834c70bf6f898a2c1287a800ca · Zug 34 : + daf6bb490179d74ab75faf1691caf758af33ca17 (A6 : zu viel genommener Urlaub ins neue Jahr)
+24.12. 20:31 · 77bed6d4e828dab4be079116acebbfa8f153f26e · Zug 34 : + d07e34bfc026cffd135592f749d6d89ea81d1da6
+24.12. 20:31 · bb0932e710ac8e60ca2d1b55cb8728e229647426 · Zug 34 : + a3a8ab8842675892dd92a5189d982acd0632454b (A4 : retenue du Material sur le Lohn ; une seule parenthèse, le mot ouvre la liste de FONCTIONS-1)
+24.12. 20:30 · ab9ea646d55e2f2a2c67b6e4c6a75b1232eadd26 · Zug 34 : + bbf6ce9f71552b820b59090bfdf7d92803e201dc
+24.12. 20:30 · cbc58f947d022caef0a1e69d6a523f0b9bea4dba · Zug 34 : + a8af331602f9494b16adb7baed7956a94dbb0545
+24.12. 20:30 · 0c48eec4dd7f3afadf6c35a92ce18e17d7086c84 · Zug 34 : + e9135009964436041ce370d50e194d04c6a5cb29
+24.12. 20:29 · 9bbca77088fb902802cbef337435f4fa074d492b · Zug 33 : deux scènes d'essai écartent l'écran des trois plans (clé non posée), un lecteur classé
+24.12. 20:26 · 55d7ed877445a13c082d379790a06c47e329892a · Zug 33 : listes calculées à jour, une ligne du Kraftstoff déclarée
+24.12. 20:24 · 1d3d9bbe06d5d7a5d4ee1403d43d0a078b970ed1 · Zug 33 : + 3d66e08e4611349d91950b43bc5886b1475e95e9 (K7 : registres et pupitre refaits par leur script)
+24.12. 20:23 · f6f03edb76a38057e4a3fdfd0b5fa3f0de35f28a · Zug 33 : + 28c7c38bd1971d69abab85ced46aa19a1d712c45
+24.12. 20:23 · a0264b937a5ab0f7e54be3f3dc3db4bc0a70f45b · Zug 33 : + 8feb57a0bbc910f128dca42205e1307b0bad02fc
+24.12. 20:23 · 39dd1e1d162c3ef1794d03865109cbb3c39f3efd · Zug 33 : + d279cf0b4bf7ea1443bdf2878115bbcb025008d7
+24.12. 20:23 · afd03d0285214e96198e38e7110b50759fab28ea · Zug 33 : + ee7addf63e2c137a9d09c598a82befd94d810f21
+24.12. 20:23 · 5138546b1f376ab205fcbf761cddb33df24b9957 · Zug 33 : + d9278081ecf562897b671eff1050bf86578c2345
+24.12. 20:22 · 6117621499e4ca145ceea39a0464d21606c03721 · Zug 33 : rapport de nuit aux mots du bureau, boutons « Nimm Plan A/B/C » avec leur texte, essais remis au texte neuf
+24.12. 20:09 · 05f92db8b3c6af8a58d2c6e69be8bc28e2dc3c44 · Zug 33 : + 43b675e3d5e261f36c08f97e15492b7a42f362c3
+24.12. 20:09 · a5fa7dc098a5fd772ad2fd1a4a816dc15678c35f · Zug 33 : + 2dbf75362f6543a6f747dc8dc5a609c9ec0aad32
+24.12. 20:09 · 49f1824f718e168432c2c0ef6463f3fdfaa4ede6 · Zug 33 : + 5512d28e625e76587e990c836e95cf81af8713e1
+24.12. 20:09 · ce9b90e1bac56c4e840298435fab25c5a6dfe068 · Zug 33 : + 86a4d8e05f62ff5afbd851fc7bf0bb50dd09e788
+24.12. 20:09 · 6fb7f9f52fdc7507e7aab1c3730aec3ef02655d3 · Zug 33 : + a65ce17b8af27ae9bb0810a49d7b28a3e7ca049f
+24.12. 20:06 · 9819ec171f8ae2b2b9e4bbf264cb00a31bec1417 · Zug 33 : listes recalculées
+24.12. 20:05 · 5b1966419b74434588fdb98869efaba84b11c338 · Zug 33 : + b71cc33585ebdc116dc660e6d055184bba13f564
+24.12. 20:05 · 35b1d9c97bb48655692e1e4fdb4ebd56c729ec67 · Zug 33 : + bfdaf5e25d18e85d4954e3b52d731289d74e2ed6
+24.12. 20:05 · 2cea149a0e0151724113aa723eee10c0712f9daa · Zug 33 : + f1aa0881f3f3dda8a7f7c3f6167806922c65924d
+24.12. 20:04 · 0efb6499bffb03e3ed66f7645dae28774a9e051c · Zug 33 : + d133d655c3cb98c15bb17501abf808224cff17d6
+24.12. 20:04 · 44bbe1bcd0862abeb7942bd8ed533fbad60aa05a · Zug 33 : + ee9af2130b7e1548e2515072ce6ccea7bf017fd9
+24.12. 20:04 · a21a5fc871b9791438f155bd8d35048999681671 · Garde Stammdaten : la phrase « Ohne Serverprüfung » partie de sonder.dokumentregel est nommée
+24.12. 20:01 · 82986df7d89cf550cacf344d1db8286d100e5d3a · Zug 33 : listes recalculées, bancs PGlite relus
+24.12. 20:00 · b0945d59917a615b3b9b0a56868022a73fa6d799 · Zug 33 : + 90f3c52de96f9bf16b1f2f17e332daf4c37a5736
+24.12. 20:00 · d0e438d3dcf7e768dca40eafc876b6f004639b23 · Zug 33 : + b0797175e40547128a5c6727720bd0f5d9be9c8e
+24.12. 19:59 · 65216bfd85dccf4fc3c901d883ca96ff18a38de7 · Zug 33 : + b9450121defebcc57823bd48ae6e5528212030db
+24.12. 19:59 · 30e819cf200bb1ae48dded7f3440fd3d6c07b8d8 · Zug 33 : + 1d70e479cf36292d194d10d9fee025c89a86512b
+24.12. 19:59 · f51c1d78e5b20244172324b4755487a9731b0196 · Zug 33 : + 66d207bddaa384049222e10f8c0cf2f84690605d
+24.12. 19:59 · 3b1ac5ef4069f5a8b8e76060f45612a85e514513 · Zug 33 : migration de JUMEAU-2 renumérotée 011500, lecteur ks-schaetz-waechter classé, empreinte du Lohn comparée, heures par Baustelle
+24.12. 19:56 · e505b673be54a36b80e00e706bb887bb38725f05 · Zug 33 : + edaf3a2cfb33bce6085957ee776e87446a26855f
+24.12. 19:56 · a627ab3cf160a1ba5e4af2a4589942104c1d8e98 · Zug 33 : + af998754da5b3a54c0e807d0f32041099be44248
+24.12. 19:53 · f5be323d9064cfff8f644c350e74f422dc18b0cb · Zug 33 : listes recalculées
+24.12. 19:52 · 5f2e046f8e2c0699dcc45de6366d5c9c851243f6 · Zug 33 : + 3694021a392dcd844aa22971d70333fb094c2490
+24.12. 19:52 · dc8bfcfad15b48be81bc36ad8e713a06f502ab7a · Zug 33 : + d7bb1d1d2c10233c4e14eb8d52ffb3734382de45
+24.12. 19:51 · d280161bda224904cd1f2fa51116a2a2d8796bda · Zug 33 : + f54daa022a90d5e8063ce5f3ae94e2f0538c3cc6
+24.12. 19:51 · 220f0c9fba8d237b6ccfc0bfbd1c2fbc9dc1ba50 · Zug 33 : + 0e2795239f9ee786b3bb3ab779d4e002808c4884
+24.12. 19:51 · f2746908c973874aa7f60f2f901263e92089c345 · Zug 33 : + f9b1fca45af8bfe5bbad72d04825cb39d39208ef
+24.12. 19:51 · 6815bc2de8412c362a39f0dc69a6d607e19bca32 · Zug 33 : + 0e5802efd97bf837e99ecaa2985b8d4ac506701d
+24.12. 19:51 · 8e9c3ae4064e801a7171195755b461ac19911e01 · Zug 33 : + 7e17228612e055479d7de9564386c4a2185723ce
+24.12. 19:51 · 5baa3ae8617604a952a48cd1e30adaeeccde2f59 · Zug 33 : + 7fc4163f52417ab2e2df82f6831b8482bebd8353
+24.12. 19:51 · 55d92d5e3da4b305619f8212c6ffc5f8423f0d39 · Zug 33 : + df04992dab14decbdc47e094b6ec8d8272315af6
+24.12. 19:51 · 6ab118eb917fb4fd17a39345c4c6e15517856c0b · Zug 33 : + 4354c6fbc7f8155cf83fe50b5c7bc98d2cbb07a8
+24.12. 19:50 · 504594f5788b01944f86a0ed8091ee16cdc92447 · Zug 33 : + bfdf7b4de9c2b2049bb39eeae975b3f561338b90
+24.12. 19:50 · cb8a572c374b4fd89e907d700be1fad01019475e · Zug 33 : + d683d258215e86460ecd7583e1512ec6ab54f0b5
+24.12. 19:50 · 6acabcbaf696caa536b9a1427964de7f9d90d395 · Zug 33 : + b5c0bb2f440e718d16a24688f1496c43e320a84f
+24.12. 19:50 · 082efe78ade7716f785fd1be4d5a280691984617 · Zug 33 : + 0ce7ef8a715e5eadf114a77f0cb6d27a556bac3a
+24.12. 19:49 · 4bee035a006d18c96036b1e399da1c497d9dc498 · Zug 33 : + cfb312827865a30414034c1687bd256b6a82007a
+24.12. 19:49 · a19aea07e69a851cbf7e317de559e9dc67010017 · Zug 33 : + 9e6135515037a1d1dcc3092ede9eca64fc2c8239
+24.12. 19:49 · f0ddf7be4a7e86f91323ae33e26fb826993110a0 · Zug 33 : + 708af4308558fb552091b7178e763814b850a17f
+24.12. 19:46 · 4d0c1e368fdb43a2b337ed0b58a70ef8a1fd5e04 · Zug 32 : trois essais remis au vrai (droit 5 du Chef, feuille de style, Regler) et une ligne de styles.js déclarée entière
+24.12. 19:45 · 263e360b8387321054c18db951df656cedf2dc35 · Zug 32 : + 7c6c9dc8ee80c2142049c5c208237e119f0303d6
+24.12. 19:41 · 3d04ddcbe28d0d73b703775ba7f032f3e868d79a · Zug 32 : + eb25333d52636920ea810e26e0554ef953378b1f
+24.12. 19:41 · a2ca9058f2fb0a344ac996215613b69aeb402700 · Zug 32 : « Mach weiter » (Schicht en danger, sinon ce qui attend), gardien Kraftstoff nommé
+24.12. 19:39 · 5e7070cfeb63c3b93739efa87ed99dfa7f6e12bc · Zug 32 : + b6a9912b75f2
+24.12. 19:39 · 23ba852c80ea4d4e87311981a2762de7b6ec6d25 · Zug 32 : + a95b139740f
+24.12. 19:36 · 2ffb8e325524f9a252c53627b3dba6035a3513bd · Zug 32 : + 851d49519f2
+24.12. 19:21 · e1b6114c428157858fe8bcdfb5850fa5ca207e13 · Zug 32 : + ae334704606b
+24.12. 19:16 · 04fb15edbfef02aacdc2e3e8c5fcc1615626322b · Zug 32 : Fahrer est une personne, un seul import au Lohn
+24.12. 19:14 · 4e7f7f8c9978e8b11c9f285045c24ac56221a392 · Zug 32 : + 5f11f71ca5a
+24.12. 19:14 · 33dcafd20f2f67647a9d014d27072a4e90b36823 · Zug 32 : + 35a9aa8dd5a
+24.12. 19:14 · 3155319bc5074376f4e7f536e4c9052f6633772c · Zug 32 : + 7916e6bfd57
+24.12. 19:14 · 095e35737a92b53fa83e2cf3d198fc1eaa3d2831 · Zug 32 : + 46e5189eb42
+24.12. 19:14 · 5d0786ec551fb5f53e045413d71dfdb60133209c · Zug 32 : listes calculées à jour
+24.12. 19:13 · 6cb1f94b391824b8a32a4b3fbc438a09364df9bc · Zug 32 : + 4e5d0a5cb4f
+24.12. 19:11 · 7bda83ba0297f39cd0c5a07d6d439bf72d1ba025 · Zug 32 : + e9503e0995c
+24.12. 19:11 · e44f26ac0fd489c1c41fe66509280ce7a41eba52 · Zug 32 : + e2dc4de95fc
+24.12. 19:11 · 6b612e9a07677fe2a0cf77a1e10e027864f47cde · Zug 32 : + 193752a7eba
+24.12. 19:11 · cd0dea1d0dbd50c050d987fcfb5aefd4b9b52380 · Zug 32 : + cfc3c81b533
+24.12. 19:11 · 33639017c2ad62c09c6896beea1ff68982906703 · Zug 32 : + 8c710f93490
+24.12. 19:10 · 3b1d0658ae91cd3f1492b9ba59b934e6db213284 · Zug 32 : + 3b61bf4abf7
+24.12. 19:10 · 517f5f561b1889dbe780f7c629505ae7a3a84fb0 · Zug 32 : + e76aead57bf
+24.12. 19:10 · 60364687d824b5caa4a1acbd8521d32398768c1c · Zug 32 : + d2988b40eb7
+24.12. 19:10 · 19d037f4a702d3c2cae320696bae4ffe81d9cf48 · Zug 32 : + 3dfb024bbe8
+24.12. 19:10 · b1f1447aa24e6b19f841411ecb25aaa0e125e1ad · Zug 32 : + f7c0a58ac31
+24.12. 19:09 · 4c30d8acf7baa98a49b52c0f23d7e165bdc8ed78 · Zug 32 : + a973e0bd525
+24.12. 19:09 · 4e17ebe761ed2066b765b5fb203f6a820ccfcf11 · Zug 32 : + f44bdcefc94
+24.12. 19:09 · 543fcf8b7a0abbb7fc29211efdb42a816ea7cb35 · Zug 32 : + c87297494089
+24.12. 19:08 · 2c4bf52874fc23ac17b5fee33b696e3e8dbeb2a5 · Zug 32 : + 12132cdaa02
+24.12. 19:08 · 5621cd0311653f5915588672d1d1ebaea5b27e43 · Zug 32 : + cdfda7912c6
+24.12. 19:08 · e36d58ad0f55fc1d0ef9de59734d0b7e21e26c2d · Zug 32 : + 1537bb4b63b
+24.12. 19:08 · 77ddf48fdaa2021851c656ab74192874a92b2f28 · Zug 32 : + fad5f031629 (un seul nom de lieu : orteImSatz)
+24.12. 19:06 · 1526b1915ec89c6c82d52bc195f9f551f10ef758 · Zug 32 : + 0b200d369af
+24.12. 19:06 · fb134c9ac3956c32ac829ecdcafb773a2399668a · Zug 32 : + 01fa8ef574c
+24.12. 19:06 · ce2b4ea269d99e2e285b2aa2f56027ac33ea7498 · Zug 32 : + 19f9ebcc127
+24.12. 19:06 · 1190d14720f523bdce61bb4bc55ba0fc8a00e8d5 · Zug 32 : + 82571efbd2c
+24.12. 19:06 · f2e0c38a90d33668c7574c2fbdaa6d6781b8194c · Zug 32 : + 07263931c61
+24.12. 19:06 · f495140b403f9cfa46d686bebfdef0529b07c403 · Zug 32 : + 2dd4aae4f01
+24.12. 19:05 · dba371c0af4e40d73ed724a4218aa0a6d3cfdeab · Zug 32 : + 656e85a5057
+24.12. 19:05 · c66de2af2f59302522e4b0d932d8d86c42119390 · Zug 32 : + 82e47343913
+24.12. 19:05 · 1420e5d7e4bbc381ae08736ba33fab281419c40e · Zug 32 : + d52ffbbb638
+24.12. 19:05 · 31475cda26c3b8351efbbd686980c66597b18048 · Zug 32 : + cbfc014b289
+24.12. 19:05 · c6963962ca567e71cd7ee82b3811abe6741ad332 · Zug 32 : + ecad965e6d4
+24.12. 19:05 · 8ac23987452ffc763a717102876c36655edf37a2 · Zug 32 : + 16a3b6fdd9bc47a06522325e6f8c72e9d04a3262
+24.12. 18:56 · 62a346a098b0a71a67e1f8882aedd50d65558a6c · Zug 32 : + fee8c36a815
+24.12. 18:56 · d9e405e4662ff44e6c7bc0fe85862c9fc73c9522 · Zug 32 : + 4129f486c48
+24.12. 18:56 · 1b41d17ae42f3e48858c73dfc444b7365a830d8a · Zug 32 : + 2e7c454ddcb
+24.12. 18:56 · 3de4d1dfeeb7a9a78f7a45bbe35aa59169174065 · Zug 32 : + 8ab5e8eb558
+24.12. 18:56 · 7bdb6eb2890002e5e3a686deeb48a941cc965da1 · Zug 32 : + 6afa315088c1
+24.12. 18:56 · 5d9ed1af800fbfbf0bb244889badb6e22ea66ca6 · Zug 32 : + d91e0d1d5022
+24.12. 18:56 · 6308d91d5b49c2e53afc3061807188c7cdd85f70 · Zug 32 : + c8516c6904d8
+24.12. 18:56 · d94caa8a2945740f99c90d452e5f894c71e98776 · Zug 32 : + 063120ca25d4
+24.12. 18:55 · e98c707dac8a2b84d9764fafbe28e49731118ed9 · Zug 32 : + 500725f1202 (Plan geöffnet)
+24.12. 18:55 · 76f9f6be62af2c29f59c58d316363cc65accc4f7 · Zug 32 : + 2f4a1f219739 (Karte Rücklauf : die Fassung von CSS-BUERO bleibt)
+24.12. 18:55 · 8aec52ce21777a8cc593ac8e5977af2d1900c6b4 · Zug 32 : + 4568993857d (Büro : Karten des Zwillings ruhig)
+24.12. 18:55 · a4f72e23e4f9bf81c149cbe0e865ba700ee0e568 · Zug 32 : + b34793a2a9dd
+24.12. 18:55 · 71578f26671f79f3489140e8ee0df8ef69615bbb · Zug 32 : + c1b1258b4dc (Kraftstoff-Wächter auf dem Server)
+24.12. 18:54 · d4eb7747e3e9b08693eec3d1f51ed7aa3a9d4088 · Zug 32 : + 2d051620cbd
+24.12. 18:53 · 26e0d3526c430a98fe2eaba0dd24c7bdb3a33bd3 · Zug 31 : + 7029245b3e80
+24.12. 18:53 · ca120ecf809e8ae3a65ce147534680c460b40ad2 · Zug 31 : + c4c26019f81
+24.12. 18:52 · a7fa7680917128efd4f951943027c34c1ecd04fe · Zug 31 : + b066c925f2b9
+24.12. 18:52 · 3da6a3616f12f4b36d512ecc338a9c3515572b2c · Wily : « X ist krank » marche de nouveau (deux lignes mal placées à la réunion)
+24.12. 18:42 · bcd958282fd793a59ce37c0d2c7a6633a7f71b35 · Zug 31 : + 96ecb7d355c
+24.12. 18:39 · 63fc66062369724989920d88bed01e1d1cd54a0f · Zug 31 : + 296ab34741b4
+24.12. 18:39 · 309850450e32cdc1c932682557b7b8e860fae4a8 · Zug 31 : + 8587b331aa19 (Lage, chaque ligne ouvre son cas)
+24.12. 18:39 · 5fd53df51235dc963f8a63f03c29daaa26c30041 · Zug 31 : + 8cf3f9782db
+24.12. 18:39 · 6288cf4f0aee975c1b031e75948b4f60c346001f · Zug 31 : + 3d7a915379f1
+24.12. 18:39 · c2f760dbdf5141263c28179880d1ae3420b9a589 · Zug 31 : + 07207a3f6fd
+24.12. 18:38 · 8fd515005624e8611945b68cc43761a029a543c4 · Diagnose : deux clés d'appareil nommées (Kontrollbogen de la ville, répétition de la nuit)
+24.12. 18:38 · ba6b0f1131fa6f2505e4130af1c7f5726c3d179f · Wily : le Rückgängig de la Nachtschicht revient (effacé par 809a60a3a73)
+24.12. 18:31 · fbe1856c37d2fc079c1fef5f3fbd01a763182f3e · Zug 31 : + 2c7d2feca5d3
+24.12. 18:31 · 78764d3f8ded1f8124bfbfd9dc53dab81d39a3be · Zug 31 : + 033529f5762
+24.12. 18:31 · 1d0b499d68213a0fa575d687c98fbee9373c1dc9 · Zug 31 : + d21b680712ed
+24.12. 18:31 · 690c87579c4f0904bdfab10a3b51cf0c464f2e39 · Zug 31 : + d9686bfd48c (« Zeig mir … » ouvre la ville)
+24.12. 18:30 · 85b246f3fa5812bc78c35e0e0e40ce5f3626fa6c · Zug 31 : + 266dd33f9f12
+24.12. 18:30 · b6c684bf769f4d1f17bdf3e95cd47a8375d26506 · Zug 31 : + 809a60a3a73 (Ein Ziel, drei Pläne)
+24.12. 18:29 · e357d0e50cc262235e3e572f6851912bf47170f2 · Zug 31 : + df3e022cc69
+24.12. 18:29 · b25b33fcf0d8547502e1df93a03e397d0f5a7158 · Zug 31 : + 555f714b07b (Anträge, ligne du Zwilling)
+24.12. 18:25 · 7140dde75a9fe52121da376ba29144aeb147c5e4 · Zug 31 : + 383c9df8368a
+24.12. 18:25 · 541ad5684f918f66b86bf6ece95ce57d03e61601 · Zug 31 : + a30d016a2b12
+24.12. 18:25 · 56e8042616383396f8313495535ec8068a5f0c8c · Zug 31 : + 0a905987ee5b
+24.12. 18:25 · 7bc072ea1d5ce46ec408f5b9cb2ac2a69056a115 · Zug 31 : + 344d0273cd66
+24.12. 18:25 · f38bbad77c02fc5ee3a7cc7f313d357044b6e481 · Zug 31 : listes calculées
+24.12. 18:22 · 422e24fbca62f0df1e17d47f64d0ee47b3dd777b · Zug 31 : + 2adfa79caa6e
+24.12. 18:22 · 0da075791a03c6b28bd3ed504ed31dccce45ec28 · Zug 31 : + 8ab750f5113e
+24.12. 18:22 · 11033a3646041fcf288ea0cfd6edb74f2452159a · Zug 31 : + 6920195c2ddf
+24.12. 18:22 · a1e6ac1ef9139601049a5724751bbfbd8d58a494 · Zug 31 : + 28eaf312e3a1
+24.12. 18:22 · b895fee0b922d06f113562bd1ca0a1a37c93c623 · Zug 31 : + 36af3519d143
+24.12. 18:21 · 7290720f6555b67640c3fe6b438bb19f7715a091 · Zug 31 : + ab885e8dbd57 (ville calme) ; les lectures d'avance ne demandent que ce qui a changé
+24.12. 18:20 · a86974df34fa3fe001a03e6808ca7e16d130c889 · Zug 31 : + 4f85e6e706f9
+24.12. 18:20 · 4fb1c92a864ba0c61917295c68cffd1e645433ae · Zug 31 : + a5e2dcb8d58a
+24.12. 18:20 · 7fe1214dae6f108b4a1c237bd4511e831dea48a2 · Zug 31 : + 0cf24eb8be17
+24.12. 18:20 · 9e9eb33245c2c8200334f8b960119efdd9cb2cca · Zug 31 : + b5d10c2af236
+24.12. 18:20 · 40d8d3ef767879213d5bf10454c64bfdd58b79ee · Zug 31 : registre des Komplemente
+24.12. 18:17 · 2bbfa749f0ad0bea32b4f4a2740947c965d80227 · Zug 31 : + b37471608ed4
+24.12. 18:17 · 873c3e081d03bcdb7640e1520b95065da91a5c10 · Zug 31 : + fddf9e72f205
+24.12. 18:17 · c4b81b2c759cef7234dec582233e979b7cb0fcf2 · Zug 31 : + 8a760bd463e1 (Wily für Personal und Urlaub)
+24.12. 18:14 · 3ef5623a30bf3e29fde43b792ea4d56fb8e7c87d · Zug 31 : + 9cfddd7193ad
+24.12. 18:14 · 93ba8b3dbd77bdedd58490df136c8a816f6f06cb · Zug 31 : + 5c6649438f0
+24.12. 18:14 · c9d8f083a27e1c7903116e353ce6f7630a53c63d · Zug 31 : + ca5fa0dc2576
+24.12. 18:13 · 6352bf86a9c804224b6dab42ec61cbbe4579ec6d · Zug 31 : + 92b02ceae342
+24.12. 18:13 · 32d15d2e97377b47b507ca8a1a9772ec192a5f0a · Zug 31 : + 5abad63b3763
+24.12. 18:13 · ca32e69f99a50a02e118d107ece3f7aec54d90f1 · Zug 31 : + 5f8fafe6915f
+24.12. 18:13 · 623ee34d0778b04f8e3b10011ca74836817f569b · Zug 31 : + 59c6f6d8370d
+24.12. 18:13 · dbb8606046ed3354883ddafe7a8223ca96346edb · Zug 31 : + 2e996651afad
+24.12. 18:10 · 33d8ca54c6448726a7c5cd737eff47c213d55df5 · Zug 30 : listes calculées, noms neufs
+24.12. 18:08 · 5a0d0f65ffbc35afe8348706166b7c1263746f90 · Zug 30 : + bd70a9b88252
+24.12. 18:08 · c5bfffbbeb16f736018aca2e05e8180666055a64 · Zug 30 : + 012f4bd4db94
+24.12. 18:08 · 8dd3e59c07cbfdd8805d88134c76d5d5ee89fdac · Zug 30 : + baf62e71dde2
+24.12. 18:08 · d3e13b4f435c8700d8561fb8d47124eb8e6c6d68 · Zug 30 : + e83cc66545aa
+24.12. 18:07 · 95d25fcf7cd9292287d744603e24a2bac1213e1d · Zug 30 : le second renommage des essais défait (S5 les avait déjà réglés un par un)
+24.12. 18:05 · a5d70f9a3aea8b7c6ffec197fdf8ac7c1d37ce19 · Zug 30 : listes calculées
+24.12. 18:05 · 4d0b88ef24b15e9971489579418e73fc9b898736 · Zug 30 : + 21c111cebc16
+24.12. 18:04 · 0c8a2029b3474af683587a6e96cb844d750099b6 · Zug 30 : + 1d46a88b613e
+24.12. 18:01 · bbf84f719db9cdab428cbae9b033a0f7f6d4c35b · Zug 30 : + 69d2473d664
+24.12. 18:00 · 9079c2b724a87cc64e032839092ea5895e5fcd0a · Zug 30 : + e641669864a7
+24.12. 18:00 · 9ac6598fdf83fc0122f7c6e9c986f708970dfe7c · Zug 30 : + 7e101b17b09e
+24.12. 17:57 · 82136a12800b284ea14fb9a8e196878375243f7b · Zug 29 : + 66878659662d
+24.12. 17:56 · b83246cbfdf0909c7612e8b8be41800a26e14b6f · Zug 29 : listes calculées, noms neufs
+24.12. 17:56 · 365aa98f66c7bd0abdda63ab4b05260f5e3ea723 · Zug 29 : + 355ec52ffa6d
+24.12. 17:56 · cb3ad15f3af75c4f68824d2e6c168c526c0aa6e1 · Zug 29 : + c884e433ef6b
+24.12. 17:56 · eddfb6c22c7ec050d0cc9d6d8d0ccd25a83e1a8e · Essais du nom Wily : comme S5 les a écrits
+24.12. 17:54 · 5b25cc505937c732e0ec61ffb20ea1bc0a836308 · Zug 29 : + 993e2cc47f
+24.12. 17:54 · 31bf2f049846d5e5c4a0f64b3f26d4439941e644 · Zug 29 : + 96998f402e5f
+24.12. 17:53 · 3a444a31fb4874c840d565a29c3af8909bad752d · Zug 29 : + Zug 28
+24.12. 17:53 · 11b50f82f3cd11fd23c302abc1e92e76c7038054 · wurde/wurden zurück
+24.12. 17:48 · 5d11eeb1663f787ee551d57feaed3f23cb82e645 · Zug 29 : + c1787f680670
+24.12. 17:46 · 2d40257dad09687854aef4cd8916aeb10baea69f · Zug 29 : + e7103881c563
+24.12. 17:46 · 0b7215145898cee4ee0eb42bf9f60ac228bbe507 · Zug 29 : + a02c45d045dc
+24.12. 17:44 · bd96c2d145c531d261163b40a60ce410a737013a · Zug 29 : + 0edf03aef715, « Zeig mir, was morgen gefährlich ist »
+24.12. 17:43 · 48be4bb5f520aa81dc826488ae1d656ff6ad1764 · Zug 29 : + abe0723764d1
+24.12. 17:42 · bc413d9325247f58c5d723067a8fd913e9511bd3 · Zug 29 : + 803f6da30302, l'assistant s'appelle Wily, aussi dans les lots venus après
+24.12. 17:41 · a6b265b04e6c5891c9f2e00ad74f4f6dcbf285b4 · Zug 29 : + ff211f609206
+24.12. 17:41 · 57f86464c8ff54dc6961550e0238cebbfe8d6b2e · Zug 29 : + c2da48da9db0
+24.12. 17:39 · 0f26c591abf502af41efd319a6a83de59c63d919 · Zug 28 : + 9463cb95ff58
+24.12. 17:39 · b99c93b7ceea2aad12024e955ae3d2c1afd74161 · Zug 28 : + c174196632c
+24.12. 17:39 · c46987944fd1def311cde6f36fc4d0b31c83499a · Zug 28 : + 0f55f475c5a
+24.12. 17:39 · b3687138ed6e43f5a21d26611c5921972e30bedf · Zug 28 : + 767d87c15315
+24.12. 17:38 · f39e9a026a49c2525dd8a5efc33c59f7c49d0e48 · Zug 28 : + 250ad6eff0e6
+24.12. 17:38 · b36f717cd82f535567b7349a135ecbfc39abd917 · Zug 28 : + 2161bd16afe4
+24.12. 17:38 · b0010af1d0a72736fdac8e3aa723b5926e5ff4ac · Zug 28 : + 5e81aaca6819
+24.12. 17:38 · d440b4e6898445947c5057b6b1f3a139b8d88e8b · Zug 28 : + d2c7cae3e858
+24.12. 17:31 · 4e3135730b451691ca73c2fd8338ce39071cd93e · Zug 28 : + 785b634f8d82
+24.12. 17:31 · cc44329d4a7e4ae36933fa257647d6546e273e34 · Zug 28 : listes calculées refaites
+24.12. 17:30 · 0351e9ea89108c2b88318dfa8b2b813d3fe36e2a · Zug 28 : + 2192b607118d
+24.12. 17:30 · 04e2699e042a8d020df93764736ac551fbee22dc · Zug 28 : + 547740a06619
+24.12. 17:30 · efeab0d98c3fa04e7f44286966467d5d0d6c5f6f · Zug 28 : + b68b711d8185
+24.12. 17:30 · a40f0d86e6bb0ba49c00a69f9d58f65227006ef6 · Zug 28 : + 05c33f3baff2
+24.12. 17:30 · da6d70b10a472c45588cfba590867c498e095b29 · Zug 28 : + fdc4789e05af
+24.12. 17:30 · 20268d3f869520cc74bebf447d716a584fce0f0c · Zug 28 : + cc7bc7ed25ce
+24.12. 17:30 · 3e4780c493b3953305ef89a22239bbd35d68fd7c · Zug 28 : + a6861b532cf
+24.12. 17:30 · 7ae0bcae78cd6e14ebf9fdb421342c7bdb09affb · Zug 28 : + 8314192ca972
+24.12. 17:30 · 414f8814beb8fac8379596f03f5d030d9a72df7e · Zug 28 : + 1cd738dd7c1
+24.12. 17:24 · bdd731e29fb42c215f04a5041ce06b81c7c6c6c6 · zug28 : SRV2: Verlauf schneller (0006693bb3d2690f5917a5fc9dd9813447de3ecc)
+24.12. 17:23 · 5c863ab1acab1c9a8e1f5515e4100551a725af94 · zug28 : Z1: nur, was sich geändert hat (272332d2b44001491001b3b4e5031c3518fbc4e2)
+24.12. 17:23 · 3779ce443c027908e85d32b4b43e03c5eaf252e1 · zug28 : JUMEAU-2: Schritt geht sofort weiter (296a4a9eb0cee4921e5401fc14e207266058ddd8)
+24.12. 17:23 · e4ef67071ee4b9ebfcfb5f709f1fc50c9eb7d975 · zug28 : CSS-BUERO: Karte Neue Baustelle ruhig (Schalter) (9834e3bd924fc1ed2d4d08322e37abe18dac458b)
+24.12. 17:23 · 36fed3131ce4ae9b5224a55270b86d27b2ce4758 · zug28 : FONCTIONS-2: Stimme auf dem Gerät, ein Modell (Schalter) (ed0e357146ecf9c94fc85b9bb70309c30bd1575b)
+24.12. 17:23 · 7a207ae0a22ac56f917174f229ff739a9f7226bb · zug28 : letzter Stand Zug 27 (79873bde425c80fc34baaa74f56144fbcac0810c)
+24.12. 17:16 · 47c3fca4f065772c3cc2ccc1383e5bfcf40d91f4 · zug28 : dernier état du train 27
+24.12. 17:16 · 97c853fb4073bd68d6d6ec5d7e75582713b1f608 · zug28 : FONCTIONS-1: Blatt « Übernehmen » ruhig (0430a689888)
+24.12. 17:13 · 34ef07cdc79d3c33dc117387f3478a873206eeda · zug28 : FONCTIONS-2: Stimme auf dem Gerät (Schalter) (7f9f00cbd6985bd41e1797b23065926daa74d37c)
+24.12. 17:11 · 4d516e39a359fbdd4d41de31526e03df25478213 · zug28 : JUMEAU-3: Suche nimmt zuerst, wer ein Fahrzeug hat (Schalter) (885c2de8a4355d04b5b5f29cdcfa84178a47db8b)
+24.12. 17:09 · 1b74b2376f6e41b5ca2e1ac6d1a63c9a3addf3b8 · zug28 : Z0: Prüfbank der Sicherung (b7f2ceafde93dc78fe9ff914bfc1add1b3169faa)
+24.12. 17:09 · 55ba3d3a172aafe93f12a025a4d4012b28185cf6 · zug28 : MA-TELEFON: Bildschirme am Telefon, sauber (f20d38b26cfd78161bf67271c1ff51fb80df80f1)
+24.12. 17:06 · 81d25085fc3c64ca68cf9b4eab2887251060aabe · zug28 : FONCTIONS-1: Was ist der beste Plan für diese Woche? (e213493e2b9)
+24.12. 17:06 · 6360a60d0a88add8834bc1825664f5ab26aaff81 · zug28 : LOTS-RESTES: Start schneller (4062e77fdcff3310b185a46c7fd2fabed31f0cbb)
+24.12. 17:05 · ba82b968884fdae35b5f9b45330dfb7941c221b1 · zug28 : JUMEAU-2: Ablauf abbrechen schließt auch die Aufgabe (537669bcb5ab4dbf355e50dea161868b80d3291a)
+24.12. 17:05 · de12ca431ab9ddc33f9c41bf916252d95b6f1434 · zug27 : essai des Fristen, « 3 Schichten » au lieu de « Schicht(en) »
+24.12. 17:01 · 99482305249f752f1a2e827611ec3b4b85cc1a88 · zug27 : listes calculées à jour
+24.12. 17:00 · 4911f93d9afa9df23a387b72ec83c034e9518b2c · zug27 : Z2: falsche Alarme der Abläufe (fd649c6a71e)
+24.12. 17:00 · 9f4a0c61e44251b9bf8064d25203c40777f5fcc9 · zug27 : A1: Startseite, wahre Sätze (0a495884f07)
+24.12. 16:58 · de20880e3d1c56edae41157a50423bd78aca2ebf · zug27 : JUMEAU-1: Fahrten, Einweisungen, Bilanz werden gelesen (ccbfe82e124)
+24.12. 16:58 · 1faa86055360726459ef2297ac81ce3d7ae79b23 · zug27 : CSS-BUERO: Strategie lesbar, Tablet (ffcf170ccb06c61d1b06ec2122780aeb7504739a)
+24.12. 16:56 · a52c358e28c567e4c5360ee5d41a8a4061199a7b · zug27 : Z0: neun Fragen zum Plan (b766fbf51b9)
+24.12. 16:55 · 48882166664409a012c61efeaf72975e026b9521 · zug27 : Regler schneller (a9117f9cc9a)
+24.12. 16:55 · 56e7da81ce05d60559b0f6b4bed088497bda4bb5 · zug27 : Z5: Prüfbänke (5e48e405209eda9856d49fabe0904efe2813e7aa)
+24.12. 16:55 · 51bbc01c609f38a182919ec46e241661de08e7ae · zug27 : JUMEAU-2: Rechnung zur Woche öffnet die richtige Woche (40951644295c408ef4821a96c13d7e259e4cd83d)
+24.12. 16:54 · 3bb873f2076344a44f6ec53afa45d7e1a8e9fb00 · zug27 : JUMEAU-3: Stunden mit Fahrzeug, Bett, Material (Schalter) (a9a4300c3979b277e530adf5ebf79c589cb93287)
+24.12. 16:54 · 674cdc4dfb9a797417bb085311cf7f9b9eb832c0 · zug27 : MA-2: Josan versteht kurze Sätze (4c30f2c570cd610f071e5fb34660c8e679167701)
+24.12. 16:50 · ce91c60dfd8a4f931a1b3c5799bb89a6aee2fcfd · zug27 : K7: Sicherheitsregeln auch in der Telefon-App (e0eff7a9b7c)
+24.12. 16:50 · decbf281bfb282daf88a3c1a4ab5c385bc625924 · zug27 : Z4: erledigte Glocken gehen weg (dbe113903b7)
+24.12. 16:50 · 66106fe1147c147ee4a4fd9b1e50e9c040e09af1 · zug27 : A5: Josan im Lohn, Teil 4 (0150f481d8a)
+24.12. 16:49 · aba4ebc8bf350d79b05c0c9d573cca287a70e486 · zug27 : FONCTIONS-1: der beste Plan vor « Plan senden » (Schalter) (5f92d6ed47338381ee825e974365375309805602)
+24.12. 16:43 · 7063eb01e439f0f15d1ecedd8eab56b769692b0d · zug26 : listes calculées à jour
+24.12. 16:42 · e86aa90259903dc2e7594f024789a5075240a6a7 · zug26 : JUMEAU-3: neue Baustelle, mit Fahrzeug (Schalter) (39c76953f6474da058638f21df7e7cc9b95e655c)
+24.12. 16:41 · c41525abc3ff0fe3b88e96b6f8c7fff31b9f5714 · zug26 : JUMEAU-2: Glocke nennt das Profil (39509668e38136adf4b84b0d14a57b9c862ff191)
+24.12. 16:41 · 024662097ea92bf84c8e9fa27344db1e3c6db3b3 · zug26 : Z1: Öffnen lädt weniger (abceb7776f9fff6fe647d8778379200846965afb)
+24.12. 16:41 · 28180f9abf319074e46ed0e60ee83d166b80d71b · zug26 : A6: Personal, Urlaub und Krankmeldung nach einem Ja (52578cf18fbfd26ba717611ed83c21c404ec3624)
+24.12. 16:39 · 2fe7afb441700347a729fdd3695a7adf67c70f16 · zug26 : MA-TELEFON: Mein Zwilling ruhig am Telefon (Schalter) (577dd7a75c4d8f2db016a128062d68bc4bb613b0)
+24.12. 16:39 · 980d7182a8bc67c0c6470dea4459748f708f55af · zug26 : Z4: Alarme Personen, Prüfbänke (67dd62a79f2759811f32e1dbe9d21296e3ac3f61)
+24.12. 16:39 · d1b044bb01000ddd2ac2055cc0f9f72408c4d48c · zug26 : K7: Sicherheit am Server (a476756b1b6)
+24.12. 16:39 · 690e388382b14621a4d7a919807e2834d6aa4ac7 · zug26 : K7: Sicherheit, Seiten und Dateien (52ba0bb6afb)
+24.12. 16:39 · 5dd9372212305bdc5a344223a6883afbbd4d4701 · zug26 : SRV2: Rechte einmal je Lesung (e371a83d4a21fba463c71840373623e1a0ade96b)
+24.12. 16:39 · 20ecf625560e90229ef4e4b013f9afc458db0be7 · zug26 : JUMEAU-3: neue Baustelle, ab wann geht ein Team (Schalter) (5fa8ccff78cf3dd78a1aaec6ace3f7b24e5e2c28)
+24.12. 16:39 · 400be29866dfc816db88ef0e7e207e05382888ce · zug26 : S5: Josan macht es, achtzehn Dinge mehr (564fd644b55)
+24.12. 16:39 · 6f51918a7def5631d7d6a56a6b31a4376d1ecdce · zug26 : S1: Josan liest selbst nach (f56714e3e24fdad7e05c0f431bdd36ac396c07c1)
+24.12. 16:34 · e590fcf0563757946ea45236c6437dee533c502a · zug25 : essais à jour (six tâches du serveur, le besoin passé du Material ne manque plus, modules à la demande)
+24.12. 16:17 · 4ec8f5cfadf5c1143697cac4598dc8af47a8603a · zug25 : listes calculées à jour (bancs de base, lectures du serveur)
+24.12. 16:16 · 7d70e33f0ef0515883af0f2ff33dc01164cf139f · zug25 : LOTS-VILLE: Regler antwortet sofort (076ad9de4927d84811677c55d1ee322b0bcd4629)
+24.12. 16:16 · 960abc6e69e484acda563b3c65fc700e0420d228 · zug25 : MA-1: Josan für den Teamleiter auf der Baustelle (4e9e33d8f97e63fa2cb8cb30a93c100292156932)
+24.12. 16:16 · bf706ddc22a1c28f8a1ddd5fa5d4c61884904651 · zug25 : les six tâches neuves du serveur sont nommées ; les lignes d'App.jsx des trains 24 et 25 aussi
+24.12. 16:14 · 94df9793acf5bcca72e9b0141e882e0cc5d74cc5 · zug25 : Z3: Netz antwortet nicht, auch im Büro (98746be6bda)
+24.12. 16:14 · 1009e85e977a567971ba89e8142ef93c48adb3de · zug25 : Z3: Notiz an die GF nur einmal (e32fc7ac7ab)
+24.12. 16:14 · 3ddbcb2e5c9d2a47134a3f189790ede9ad093d98 · zug25 : carte du temps réel à jour
+24.12. 16:13 · 775008693c05a68cffc880dbef9e1923307c29a8 · zug25 : Z5, bancs plus rapides et registres à jour (9964ef3dc16)
+24.12. 16:13 · d083a5f9dd5df012aa35bc88e19f19df2d1ad685 · Essais : un lecteur de Nichtkonformitäten nommé, le moteur de rendu connaît useSyncExternalStore
+24.12. 16:11 · ddc130a1c57b251531ad3519baf0f43ab10bd404 · zug25 : Z1: Plan schneller gelesen (6db7dbb7e84283bd16d69aa7bdd9bb7d1621e60d)
+24.12. 16:11 · 45f7491054c8c8f003f3db3f257f532d048d0109 · zug25 : Z4: geregelte Glocken (5b437bd144073e3ebc98de9d3f339ac135504c47)
+24.12. 16:11 · d154c4395fdb0476d10622aac453c6759ceaca27 · zug25 : JUMEAU-3: keine Standorte eingetragen (7dbfbffb245cea8c6d4e0220f58af81923cd5c34)
+24.12. 16:11 · dc93a57d07dd8f2ef1461511a6cdb2ef6fe68b36 · zug25 : JUMEAU-3: weitere Einstellungen hinter einem Klick (d99e66406503a888a6a6df792e19d31684bb7454)
+24.12. 16:11 · 3334b549c5fdfa387eb5c1c18a310af2606f0f88 · zug25 : Z0: erledigte Alarme schließen, Teil 2 (68c5bc639cbb5022596bb00a4365e770ad44c976)
+24.12. 16:11 · 957bac3e43e5a0a116b2e2b3eb827bf2f91709e3 · zug25 : A4: Josan für Fuhrpark, Kraftstoff, Material, Teil 2 (47347c5bf12579ea2fdb3ae4f3df35194081079f)
+24.12. 16:11 · f4f081b6057f709e3c287d1fe6eb8fd001567c6e · zug25 : S5: Kritisch zuerst, Glocke Einspringen (9823b3047bf)
+24.12. 16:10 · 676d50205ddccf472dabd7c31fa3accb7dd7d8a5 · zug25 : P1: siebzehn falsche Alarme weniger (8c96da22d91fc8cb935e04bea5544050a026b4c0)
+24.12. 16:10 · 89c2053223759adcbbd8bc655a56bd127e40c243 · zug25 : A5: Josan im Lohn (1a62afc658d)
+24.12. 16:10 · 43922947fcdb193ae2c4d665bfc632848b425278 · zug25 : LOTS-RESTES: nach einer Veröffentlichung lädt die App nur den Unterschied (479c21d984fc0a896ec7704d48b363525c35fab6)
+24.12. 15:58 · 01a550bd692af97168e421522afcafd41669bd9b · zug24 : MA-1: Josan auf der Baustelle, Stand auf Zug 20 (035f72d269c)
+24.12. 15:58 · 0226a2baf7210148bddf2ddcfe8bd07521728b69 · zug24 : Z4: geschlossener Monat sagt, was zu tun ist (c1fc1d9d8c5)
+24.12. 15:58 · a9c9366e44a6d1c49f4f70a4b237d38f004c6237 · zug24 : A4: Sicherung mit Wächter (45a956b67c4)
+24.12. 15:57 · 87a190e3945e7128542b1ada699c19eab1f5ec3e · zug24 : Z0: der Server hilft sich selbst, erledigte Alarme schließen (5c67ceac13e35f0f78f841673139873d4bbd5a63)
+24.12. 15:57 · d9dfcb9d62a24fbb7e293a0666312415a4946375 · zug24 : JUMEAU-3: ruhige Texte (29833387384f50b52345786bc580f6e989001f60)
+24.12. 15:57 · f2d7b6e94728e8a359219fc9039e84558d8b42a4 · zug24 : S2: Josan führt die Aufträge aus (d8daaf8134fa569c25a83e05943dcf7d04fc8ddf)
+24.12. 15:57 · 31c36dee89f56f58e6a6c31e38b71f5aa57df478 · zug24 : Zug 23 (ab27686653ab1c39d8062be05d939b6f52f22912)
+24.12. 15:49 · 021ccc429e1a738b96a199ecce52f4dac4387c06 · Josan: Kommentare ohne die gesperrte Schreibweise
+24.12. 15:47 · 6b35acbbb669b4056258310f8db6ce2ac26bb09f · zug18b : ältere iPhones lesen Josan wieder (924dde797f708e50323ed37c07de641b080938b3)
+24.12. 15:46 · b339e2d4f928165a92326f362616e75b92b5dd10 · zug18b : Zug 22 (376d14b456033dcfd955b9d15fbc1957351747a0)
+24.12. 15:33 · 54b12c2a53434f4048200ecde9b183f94a6c24e1 · zug21 : « Welche Verträge laufen im Januar aus? » meint wieder die Projektverträge
+24.12. 15:29 · d3898aa79b332136d624f13503d1a93b57debfeb · zug21b : Z5: Prüfbänke grün auf Zug 21 (d9736eaa678dd74007b4a34daa17abf5d45bfe2d)
+24.12. 15:19 · 586c1dd2b6cc44bffacf7ad6da94ece06583182a · zug21 : S5: klare Sätze auf dem Startbildschirm (4725768b386)
+24.12. 15:18 · 9cc8024a2fc701ad1579e1f0154f6231ed4a5e07 · zug21 : JUMEAU-3: ruhige Zwilling-Steuerung (faae6008182912ecd0aeaaeea5e4826db4304247)
+24.12. 15:18 · aaa17b7f7aa816e1666926bc058c2c6729cd92b4 · zug21 : SRV2: Nachrichten des Mitarbeiters schneller (7104632604021640bbe0683ff9b957283b177418)
+24.12. 15:18 · 6c9147fd899ee5dd9bce92412342363a19972812 · zug21 : Z5: Prüfbänke grün, abgerechnet als (a436fb51512461301e3936751cc947f87274f66a)
+24.12. 15:18 · ab1ef1d23889e1901296c95baf00df0280d35ba9 · zug21 : A6: Josan für Urlaub, Abwesenheiten, Personal, Verträge (1156f1504ff)
+24.12. 15:16 · b16c09731e4895276debdb4a75a19a54cdcee8ce · zug21 : Z0: Heute von Josan wie die Lage, Morgen des Administrators (b130274892a)
+24.12. 15:16 · c534fcd7420c0dc0d0dd13107fe4ae350f545b95 · zug21 : CSS-BUERO: Namen lesbar in Anfragen und Mein digitaler Zwilling (457000850adca6983d99e1397e5e06b67648965f)
+24.12. 15:16 · e34391e8629eb451d7ba9df2f68d0d49e65155b5 · zug21 : Z3: abgesagte Schicht, ehrliche Sätze ohne Netz (3ba3686294b0aa252212c0bfbe7d3955c37e1e8b)
+24.12. 14:58 · 4ae10ed50b486ede68ec549344f9aa1b611ee6e6 · Ville calme : la cle zwilling:ruhe_1224 (eteinte) et sa marque pour la page
+24.12. 15:05 · 1925c6dce18f95cb3b2149b40f107a9359ba4b9c · zug20 : A1: Warnungen im Wochenplan zuerst, eine Zeile für mehrere Tage (b5f7453fcc219c24ffde54af92a5f0d0d536bfcf)
+24.12. 15:05 · 634a32fca5256c2c4f41e16a9b223b0b5814f17f · zug20 : Z2: Prüfassistent nennt Grund und fehlende Tankbelege, Finanzen ohne Abwesende (a88141f9f637b97ab0310026925237b268668cb5)
+24.12. 15:05 · f0cf7ad30e74f2f4803e9cc4301c63beb7adff52 · zug20 : S5: Josan fragt drei Personen, ob sie einspringen (6c1b5f94664)
+24.12. 15:05 · c6fdcea819c7edb8c91887fc542809f86e36fdad · zug20 : S5: Verbunden zeigt zwölf Dinge (d75ff4447fb)
+24.12. 15:05 · 032e5db38f1c07afff6301ffe997cfa6fdc84994 · zug20 : JUMEAU-3: Zielsuche mit dem Team jeder Variante, Langzeitmiete (1110d178a126a8f76798b0c29bd682a1aaeca884)
+24.12. 15:05 · c62a91703af1e88601402baf9530c2b9462183c9 · zug20 : Z5: Prüfbänke und Register (d7d587b595f90a9dfdc48f91bbd36152d8008bd8)
+24.12. 15:05 · 8e741799f2bd3bff13ae2420135437b25e4cae2c · zug20 : MA-3: Josan am Telefon, Prüfbänke grün (23a5e8f2fd3f65b1e208415b5dcdb3952308947b)
+24.12. 15:05 · b32d8de5ae9be23ebc8ea62e6096a18be481e6ce · zug20 : A4: Josan für Fuhrpark, Kraftstoff, Material (c663d7af50963f95c6b4a2e9c8ac070f8982e718)
+24.12. 14:45 · 3431a018160e4d86ce3eabd9108cdc13ddc9269a · Digitaler Zwilling: solange die Stadt offen ist, ist die Zeile mit den drei Reitern ausgeblendet, mit und ohne Vollbild (Auftrag des Chefs, 24.12.)
+24.12. 14:57 · e6969755bcc35cb4b20f7c5997bea0995acafc41 · zug19 : MA-TELEFON: Josan am Telefon vereint (113ae56a2a2)
+24.12. 14:57 · d3f984c7c3b62221b482f93663545a51cc82304d · zug19 : Z5: Prüfbänke und Register (543cec84a72b36557406d1be7abc8ca7b6aeb025)
+24.12. 14:57 · 591264781afb670c14fc8a8f7de2f10af00ee610 · zug19 : A6: Verknüpfungen neu gerechnet (360ece39cdd)
+24.12. 14:56 · 572649f0e507e2e3f46e76e6bc819cfd24e00c84 · zug19 : Z1: Vorschläge des Zwillings mit Ja, Noch einmal, Verwerfen (f122cdf4b2f)
+24.12. 14:56 · 50b5e8eebea78e95158dc066fad2f560d186dcaf · zug19 : SRV2: Josan in der Stadt sofort bereit (526d1b344cb4f3dda8ccf5366ae1355b65de282a)
+24.12. 14:56 · 50490e9b397e1da0d72c0038bdb4347e6c30e808 · zug19 : Z3: Übernehmen wartet auf die Prüfung der Nachweise (00e6f4a735c)
+24.12. 14:56 · 1cf372870a46ee0edb254fd487979b1a1a948c5b · zug19 : CSS-BUERO: Beträge brechen nicht mehr, 768 und 1024 (5f7887e1e10720af5e1a0fc26cef93343193cf6f)
+24.12. 14:54 · f72cb2cff4ca329b3bb77fa65b575692c568e220 · zug18 : Z4: Krank, die Antwort bestätigt auch die Schicht (253c1a50986f1990f1743caa52d3bbbaa8b07038)
+24.12. 14:54 · 52e6257508d0fdb24f11e5f5765be6f2f3d5494d · zug18 : Z4: diktierte Namen, polnisch, rumänisch, türkisch (fc8ceee755eb97894e334aa7caedc44a5364491c)
+24.12. 14:54 · 849245bbf96b4998166fefa48fe8d7beabdd5bd2 · zug18 : P1, S1: Josans Fragen zu Geld und Projekten (ac07081894ad272d8e7576dea561df4f2c3bf561)
+24.12. 14:54 · a3dcc59a93797715cfc2554ab43baec48e1295fd · zug18 : MA-2: Josan versteht den Faden des Gesprächs (0240c07963fee38243c6deaf5292e94ad4afae23)
+24.12. 14:54 · d93ed66b1d5eb85b20897fe87369299cfc47a36a · zug18 : MA-3: Josan am Telefon, Krankmeldung am richtigen Tag (bfc7e117d07a5068ec92704a16bf5f21e752e1a0)
+24.12. 14:50 · 8e6cb6d80d7c8b38823346fa077f8733de33eed1 · Träger ohne Recht: Wortlaut und Bank nach der neuen Regel
+24.12. 14:47 · 85f2dc648e208cdcfe4ef82fed80554b3e36be09 · Träger ohne Recht: alle Profile des Kontos zählen, falscher Alarm weg
+24.12. 14:38 · fc926ae36ac855266e06c4da2e86f993f3778433 · zug17 : MA-TELEFON: Josans Mikrofon am Telefon immer sichtbar (915031d0363)
+24.12. 14:28 · b8fbc83b411f5741058a7df0588c3f1bad4c6f52 · zug17 : S1: Josans Fragen, erstes Los (5bd5d8694e6ee9f1fbd0e719bb884245f0f552b5)
+24.12. 14:26 · b32f7d8224542c1ee5cb3763cde7cf5aff51edb3 · zug17 : JUMEAU-3: Aufgabe ab dem zweiten Tag (f4205675b770cfef242e7b5e93638fb841dacb69)
+24.12. 14:25 · 7c360e93d81203781abcc7a48a19b0ce366807b9 · zug16 : MA-1, die Tankanfrage wartet bei Panne auf dem Telefon (6f2c30ccf50), mit A4s Satz
+24.12. 14:24 · 347ddb3e3a248a96efd3727b3393e25fe870f66c · zug16 : S5: Josan macht es (e425106d7555bea50afe45a1d5f66e7fd6039930)
+24.12. 14:24 · e5403882d91812ea06a2a3bff75953f751641f99 · zug16 : S5: Josan denkt mit, ohne Klick (5afd716baff4af9b2e288135e749a3a9af0f733c)
+24.12. 14:23 · e85103511ad60d9c6e6eb0c48847a6c00f14989a · zug16 : Z4, Josan versteht falsch geschriebene Namen (ebcd3867fb4) ; Register neu gerechnet
+24.12. 14:23 · b0ad98a27769d13b0a10566581c336d9266c0a7f · zug16 : Z4: Krank, wann bezahlt wird (1ccd2a80f3d1d4f551516aed0b5374a19ea8e855)
+24.12. 14:22 · c231913ed59fa1a447d36f226af1a3283d1b13f0 · zug16 : A1: Wochenplan Smart, Varianten und Lehren (9ca9191126006dde5926ae14e35690877a793077)
+24.12. 14:20 · 5e44549dde63c846497d2077824e3890ee712eb7 · zug16 : A6: Probe Urlaub (e91c977b2e0f4a8d77c9d49e1ff04c8f13f3e556)
+24.12. 14:20 · 988db695645e5001b9b4c1ace4fdcdf53fc4f350 · zug16 : MA-3: Josan am Telefon des Mitarbeiters (02c4fa300c67)
+24.12. 14:17 · 887c63f8b2185e956e366aca7a989b94cb2a586c · zug16 : JUMEAU-3: Ziel und Strategie lesen alle 15 Quellen (520a97586353e0f10e4a90f0480020c6d22495ed)
+24.12. 14:15 · e01f59a2df5031b242ccde75a6222eb9217aa72b · zug15 : josan1: Auftrag vor Frage (0046f255da2967efee68b115d989c241d321dc17)
+24.12. 14:15 · 732ae331265053cb4386de590bf7bcc0da60bbde · Banc du rendu : l'écran vide neuf est nommé
+24.12. 14:12 · c797566a09b8d5588f3ee8b791246b12b914210b · zug15 : CSS-BUERO: Zwilling-Karte ohne Kasten am Handy (3f410d9a0fbdb88944a5f9b2de1e93bad705467b)
+24.12. 14:12 · 309acd87ac62a0f316601340895edefb46dd062e · zug15 : A5: zurückgegebenes Geld mit Pluszeichen (8a11cd142315cf2499b7c834e2cfce78611e72c3)
+24.12. 14:12 · a56b3b4caaf46f09128aa7a2292c6bd31dbdeed5 · zug15 : A6: Leitstand schlägt die Rückzahlung vor (ca5bf23bb06)
+24.12. 14:11 · 636771a272cbb01fc7557fb722d0bac2a526adc9 · zug15 : A4: Kraftstoff und Fuhrpark bei Panne ehrlich (f89b3e36d39)
+24.12. 14:11 · 98f60c0e7a27b632f2ca08cf9ee451666c24a678 · zug15 : SRV2: Josan nimmt die gelesene Stadt (c8c790c3d28baae230c7bbda5f4ac43dfa1c69ae)
+24.12. 14:11 · 3d17f4171afc68844a63c264cc79a0ea5dcfcd97 · zug15 : A6: Probelisten der Paie (d221a98e238ed2308fb1087b12e99c53385a75a0)
+24.12. 14:10 · e253291afe81be72531fa5ab79e78ba35d393891 · zug15 : Z5: Register und Wächter (d1cc70da9a525ecf6e990110d8d8c84e17bd0b7a)
+24.12. 14:10 · bdd7d03a1e523ee8d7fc6f38f277ba16d8f9dce0 · Abwesenheiten : « Abwesend und trotzdem Stunden » sans liste ne fait plus tomber l'écran
+24.12. 14:05 · d3cf66a41140837f0eaa4f033dc231ab435321ec · zug15 : LOTS-RESTES: Akzeptieren und Ablehnen ohne die Datei zu öffnen (aa0de009060ba1d4cdeb065a5ea136c57a3a33e0)
+24.12. 14:01 · 366e47894094541c7dd19e7de463cd68b29fa121 · zug15 : A5: Probeliste der Komplemente vollständig (c91288b4ce3738dd0d4ddc921cfb296160b6edd2)
+24.12. 13:59 · 15a2d51a7cbbe9615093d5e7b17f26fb65d5b831 · zug15 : MA-TELEFON: Knöpfe bei offener Tastatur (c3714b929c780d223cf49db3e3584b73032003df)
+24.12. 13:59 · 7d0937112384e6aa8d29af178f1cd549a092ea20 · zug15 : JUMEAU-1: acht Bedingungen erklärt (1d799854985)
+24.12. 13:58 · c5cc73c2e256884dec4eea2ae15d05f26bd9db1b · zug15 : JUMEAU-2, Schritte in Teilen kommen bei ihren Trägern an (9d42dc4a054)
+24.12. 13:56 · e902e2ce5bf42b4aa07f5f39797c2e214a93bc2a · zug15 : Z5: der Block lädt nicht mehr die ganze Lohn-Rechnung, Führerschein nach Berliner Tag, Register (69194e95388a46e06d9d253c5fc3ffabc784b055)
+24.12. 13:54 · a297c026fb0ba5e207fdd0b0ab8d7184c0841e94 · zug15 : MA-2: das Bett der Person, die geht, ist frei; Material für Aufträge ohne Plan (bae75861984d0ec6432409ce43bebd3770baeb76)
+24.12. 13:52 · d9186f7dcc12a70a00b1647d7348606f55caab18 · zug14 : Z4: Krank und Schicht am selben Tag (396c94ad72f34c20f62b2feac79e39879cdd0f94)
+24.12. 13:48 · 073873e4d4ab86f7f13bf41f8ad512e9c73e33b1 · zug14 : A6, Urlaub und Lohn, Teil 2 (59b90c597f5) ; Register neu gerechnet
+24.12. 13:48 · 616ab198d5bc44caae5272167c51c2f546455272 · zug14 : MA-TELEFON, die drei Wege im Lohn, AU nur bei Krankmeldung (7249823611a), beide Seiten
+24.12. 13:48 · 860b30f73fa3587ab85818cba95929f11ac1b2c1 · zug14 : A5: Lohn, Teil 3 (15e3975647838f73146ba0d6ebc7ffb6c91ac85b)
+24.12. 13:46 · 7a362ebd893942c6d81f5421d8371aa7eec18e98 · zug13 : Z2, 165 Migrationen hin und zurück geprüft (aceb352861e)
+24.12. 13:45 · 941a0b9f3cbde337e47e19d2b947641416967a38 · zug13 : JUMEAU-1: Stadt, vierzehn Punkte (cc0cb26717d)
+24.12. 13:45 · 67793c0caf960b6b469c49614cecfb7252e46a99 · zug13 : Z5: Register und Proben auf Zug 12 (33ae5dd7ead3bebe79ec5f506db6ac7e79adcc26)
+24.12. 13:45 · 8bf88bcc5242ace361d9ef3fba223999eac7e618 · Banc hint-rot-latent : les deux lignes citées de Fahrgemeinschaft suivent leur code
+24.12. 13:41 · 59724010bcfbfb6b96b25debfb9ea5283ab0da9f · zug12 : JUMEAU-3: Lektion ab dem ersten Fall (f4e61a72c017c94fb95c421f794b656c74b5d3ad)
+24.12. 13:41 · 9b7f28a14c01f59e62455fedf9515c4b304ee4e9 · zug12 : JUMEAU-3: Netz-Motor ohne Obergrenze (3a8c1c4a947b5fad47278679d0194088b9fb7267)
+24.12. 13:41 · 769d5a2b4af44bc14acfd43aabc0154432da9a29 · zug12 : MA-3: Beleg-Satz ehrlich (811be327bb294b9c053ae072d5c02d4a32b657c2)
+24.12. 13:41 · 6787021d0d92ad015aeb7f0eb4cf278efd4af21c · zug12 : MA-3: Antworten auf eine Rückfrage (4f735eae4d308f6ca286d2066a7642a7ed9368c5)
+24.12. 13:41 · bb93315a8648ec55394a4f051425ca48620a7cb5 · zug12 : Z2: Planspiel zählt krank nicht als bestätigt (7da7a788436b6c81cebec01c71b38b965c3b3320)
+24.12. 13:41 · d0a3b9868982259b27d3f9cd92020ccae20aadf7 · zug12 : MA-2: Plan senden, gleiche Namen getrennt (fb6fff176987ac9d3080c4bd6d5f8c9cc47f3921)
+24.12. 13:40 · 245382d98d354fe2eeb1e0b7a33e04c9eed86ab8 · zug12 : Z5, Register und Proben wieder grün (f910e558187) ; Torregister neu, zwei Bänke angepasst
+24.12. 13:34 · a917eaa3b314971bfd1bd691fce440910744e356 · zug12 : Z3: Fuhrpark, an 3 von 4 Fahrtagen (446d7fb29280f96af55b2c31f1d6117118244524)
+24.12. 13:34 · 0b37871c93c8c3de2c44ace629acf50df16bbf2e · zug12 : MA-TELEFON: Nacht endet nach Berliner Zeit (882382f54e7c2a5d5f34608b5e819ba65e7c1cd9)
+24.12. 13:34 · 0bcc3d808edeba94a9182210d24874fa30930f94 · zug12 : MA-TELEFON: Knöpfe am Blattende sichtbar (83e9418a15bced88a476cbf83eaed1d4333db533)
+24.12. 13:34 · 895e5ff6d420c5aec010533e93632057d52fb59f · zug12 : FONCTIONS-1: Josans Mikrofon, die Frage ist sichtbar (21444710233611b6b734cc2c00c71b1cda0f360b)
+24.12. 13:33 · 872ee88ab4af868344137433ab1f52030ffc13a8 · zug11 : JUMEAU-2, der Schritt kommt bei dem an, der ihn trägt (f716cfd26f8)
+24.12. 13:32 · 8b6295ab6032e2aebc478613a7e4bc41369daeca · zug11 : Z4: QM-Zeilen mit Nummer (65d0c2a46a2d63d7f8ac7734fc8002bb232072d6)
+24.12. 13:32 · 20837e022a780f0b8cdb2790da12d367c6075df1 · zug11 : Z4: ausgefüllte Liste sagt, was der Server behält (3531a90eef964a6e763aaa55199b1d255170b643)
+24.12. 13:31 · 4c06822d45fbc72dc7a6d711a4fbfac9b16b0009 · zug11 : S5: Lohn automatisch am Handy (5155a515edb7ee51f4832fc0bda34d9f441376f9)
+24.12. 13:27 · 80dd03f9558a48ac3b375fe8ac2563e5ed68e35d · zug11 : Z2, krank zählt nicht als bestätigt (b587748a08b), beide Seiten
+24.12. 13:27 · 58c12a824224c28a5ce7040736b898859524ea92 · zug11 : Unbestätigt: gleiche Namen ganz getrennt (20667cca270de0ef7496e64368b5c3e4fa594e39)
+24.12. 13:26 · 21cb222ba96d46871641e840ebfce227dc22b211 · zug11 : Stadt: Übernehmen sagt den echten Grund (22e1e90e1e967e46e74865cfae0bf6d96f15249f)
+24.12. 13:26 · bfb18a7a05359cc9241dea8a5924eaab36510a11 · zug11 : Gesamtlage wieder oben (22245523f108dd323f1729aef1e10c4d24d91613)
+24.12. 13:26 · 2b11ac3aa7eea1037d6f2c7ecedf4e1b6f55981b · zug10 : CSS-BUERO, elf Lots (e4b06f789d2) ; Kette der Stunde bleibt offen, Lohn-Blatt nach A5
+24.12. 13:24 · e2751cee7a936bf898eaf27820db1311ae33cd98 · zug10 : Essais (7675da335d2)
+24.12. 13:24 · 7c0ea460ccd96d344b859016cb6baf65335ffb34 · zug10 : Lohn Lot 1, letzter Stand (b34fadc1159a4d8a65629a59e012b392fd88537c)
+24.12. 13:22 · bdcc1230ce345232531bda41fb03689438b36d93 · zug10 : Rückfrage: Antworten (9c6fc1f3faedf06c127acc851991eeaed7dbe321)
+24.12. 13:22 · 1619e66fe50175044c24301cd196af43ca717530 · zug9 : Lohn, Lot 1, und alles aus Zug 8 vereint
+24.12. 13:19 · 0b265e07fc476fc47c9a6bcf1bd8e3ea7c51e6bd · zug9 : Fuhrpark bei Panne: Noch nicht gesendet (2c1f32a1cdece7c046369c057cdc0547406f7bd3)
+24.12. 13:19 · 00156a58cd0830478ab4a2cc2c74aad688860c38 · zug9 : K7, Std. (83d3ab63e9f)
+24.12. 13:19 · b11dc6f80dd22698061e3d07b2b6369fa4e2d614 · zug9 : LOTS-RESTES, Alle übernehmen (691b117f3c4)
+24.12. 13:18 · 32f7f1684d8e74f4969c15a42abadd7f53822d31 · zug9 : Tank ohne Netz sagt wartet (3bdb1d9966bfe170cec6a6d7015893893d02ca64)
+24.12. 13:18 · a7b8ae9e3cef99a1f2f425223b707d8fd0f089e4 · zug9 : Essai (1796d50e8ea32eeaae3663b90261a075fad290c5)
+24.12. 13:18 · 0647e7326963f7eb239f543a9c9eea9eafcd43b2 · zug9 : Lohnablage schlägt den fehlenden Monat vor (bf5c96ab8d1e7525bb639c18b0b52ebcbe2f2b5a)
+24.12. 13:18 · 4735f0a30b158dd188dfdc405c862aebe02ba6fa · zug9 : Panne: nicht gelesen statt 0 (e2ee406ab975127e520879f123f17fd8b358e000)
+24.12. 13:18 · 9f09ed198deb4b3b5277e460aa7ea712d7c89b3e · zug9 : Dateien der Migrationen, fünf Tabellen in der Sicherung (dd491ef2e52cb2e43707470bb8add135e2b0dede)
+24.12. 13:13 · dbbde5d723600f06e80a3b9bb303f2984a3902da · zug8 : K7, Std. überall gleich (b187fe25c60)
+24.12. 13:12 · fbc66a67539859cde29e0cf979e955e766779082 · zug8 : LV-Import aus Excel ohne falsche Preise (764b9752a1f1eae79615fa2a2110c611cd7745a8)
+24.12. 13:12 · 1243707085a8f4a78c46098a7b6ebe0d279b3cec · zug8 : Zahlen-Cockpit: nicht gemessen statt 0,00 € (17d07942ea1abb4db4f72847b1d378d320316ebd)
+24.12. 13:09 · 69050698dfe956c50dc7a75a8390a114f2eb2e21 · zug8 : Kasten-Höhe (66770ccb5c25dcc8aa94488c94edf7a8d8b9043c)
+24.12. 13:09 · e5ddf75527f3b177605e82dc58b595ec75cafe35 · zug8 : Panne heisst Panne (a313ce7048fee26319868a8f672afd3e40aa1516)
+24.12. 13:09 · 0ec86e59c1ba254256e33174624fc1758fd58fca · zug8 : Text im Monatsabschluss (6cf57f4a3c8a27fcf9edab27f5d6b9bb494e28c2)
+24.12. 13:09 · 61d296511b402365a217a71f27b1b9c5d18a1945 · zug8 : Text der Lohn-Freigabe (995feb5806d06bb3b67b6e8b428fde9d559e5c64)
+24.12. 13:08 · 979fc0fee9d06eedf4ed94871634178d0bc5a3b4 · zug8 : Krankmeldung bleibt bei Panne sichtbar (e857b29a103ff7b0593778e7e1b410f3f5994967)
+24.12. 13:02 · 602b5523e59cb24fd2d85c74a18075e14c2f7813 · zug7 : Beleg: Kommentar freiwillig (c41304177d9db876fc753dde3842a294aee25d19)
+24.12. 13:02 · 8f26d866c1a6d1ab05fca7d0b2b57a764e573d01 · zug7 : Entscheidungen bei Serverpanne bleiben ganz (e3cb839881be2878f2f02a9f02199d085152db65)
+24.12. 13:02 · 78a965e73afb80899cf45ab29d6d9f8fe8179256 · zug7 : Kette der Stunde: Nachgewiesen wie im LN (26d3220ac46dfd27ab2617ebe39d1d23fde56f32)
+24.12. 13:02 · 5a7d56bfc2776227710f9116d03b549df53423e3 · zug7 : Stadt: was gelesen ist, steht da (62794ec1c2d24f6f6e995d51eab52760dbe23fd2)
+24.12. 12:59 · 858e3fb92c0a61f787dbe748592df0203cdeb5ec · zug7 : S1, Listen am Telefon ganz (ab6c06c7c1b), Konflikt nur im Kommentar
+24.12. 12:58 · 11029ca38b615c3cd37c388b80d9d25b34abae39 · zug7 : Stadt: Abwesende sind kein Fahrer (45e7d226d6796d18fb4dfbb51cbbfd9ef4a8ab24)
+24.12. 12:58 · 45f841c0c76e84406d8d2587a7626f364c1197d8 · zug7 : Telefon: Stundenlöhne als Tabelle (5534f29ffa8ce5abc1ce594b8a8225fae758cc5c)
+24.12. 12:57 · 013b48fa6539a9804bc5f2d4ec77ef221f470e86 · zug7 : Lohn: PDF, Excel, CSV und DATEV wieder oben (157b2a39b501ec47ef7cee57cafd736399612aaf)
+24.12. 12:55 · 81e3b292eceed97c581f5f88db8fe0e16e5e5dc4 · zug6 : Josan unterwegs réuni
+24.12. 12:54 · ec637c6ac9e9bacc0add86ca45caac6aa7e2363e · zug6 : Kompass, eine Zeile je Sorte (9f437f81a4b2) ; FinanzHinweise nommé dans audit-schirm-rendu
+24.12. 12:54 · 77a38b87b53f116cb77a4f6d60b1bd0b308792d8 · zug6 : Unbestätigt: gleiche Namen getrennt (15272256961c49cc3a208320f60af15597882397)
+24.12. 12:54 · fc3ae0d8e44570925606c51df902116112573cd5 · zug6 : Glocke nennt das Profil (84918e2af295ed08065f8b25b6e85a8c35dabc09)
+24.12. 12:54 · 2aa423fb068ea30bd2b40a188b609baa53107696 · zug6 : Projekte: Wird gespeichert, nächster Schritt (75da7b6f0838d3c338b3fd319427ae428bb75e2d)
+24.12. 12:54 · 93ffdaa80a86d313123a0f6f1254cc00bd8e4f97 · zug6 : Seit wann zählt gleich (7d5b689485953e53df2ed751096daebe0f0be2fc)
+24.12. 12:54 · 64a9cbb1bf19fbaf4b660b46f1c76279ae90bee9 · zug6 : Meldungen bei Serverpanne aufbewahrt (fcbf5f41a998b088b18fbfe69a6de6852aad962e)
+24.12. 12:54 · c68bca680f920e7713f7308c3ac64ba71c872759 · zug6 : Handy holen (QR) in Konto (0c1836e237aa9729741e1082e408fa3d793bcda9)
+24.12. 12:53 · bde71b16641638c644041530c9c5be24a980b0d8 · zug6 : Wochenplan: drei Personen passen in den Kasten (23c7e61d4d00e29c7cdd66dc42597dd8dfd61b4b)
+24.12. 12:53 · 1dd5f50e252b7f486d8fdbd4bda4a825516182eb · zug6 : Dateien der Migrationen (b10e9d43402246e28df686e8d656abda34f5cfd8)
+24.12. 12:53 · 60fee2d4b88002dfbaa81e770057bc31ea2334fa · zug6 : Meine Ziele in 5 Minuten bei allen (cdd0b18e9c8)
+24.12. 12:53 · 0af5424832c97ea8980fb48a3b4282f8637d418f · zug6 : Kasten am Telefon wie am 22.12. (97fc2e462449916fac45fbaf35861079cc3d7583)
+24.12. 12:53 · 8ad56b82dbd5ed58388086436aca3fcd4cfef7ad · zug6 : Mehrleistung am Tag der Schicht, LV-Import (a77fd91e374b33ada1d370ba49470b8b57e8fb81)
+24.12. 12:53 · 36eaa8098ae38e4332645799fd31d44ec23cbad2 · zug6 : Essais wocheFertig (72f732fd338fa36e4f77bb14b5e2b114e5b9a17b)
+24.12. 12:53 · ea8a9688a5152d3c86573950e5decf2144a3ef4a · zug6 : Telefon: Tabellen wieder Tabellen (1134f00b5c0b9147e642c7187db3c0fc0005ea4c)
+24.12. 12:53 · e4a8787809a8de3fc140d37d3411c0fe23c98072 · zug6 : Essais Stadt (00fe0622f8464bf5c2fe6c176ba321af58c4586c)
+24.12. 12:53 · 69f98918cb6ee37ba0bfd2f9d0f004324d40d23d · zug6 : Telefon: Stadt zuerst (24e661dfc1795acb833e98641396e20ad4437e70)
+24.12. 12:52 · 7809240f59a98c3669d331b595ba26795d4b2950 · zug6 : Essais h125 (471011292e7594467591887737f41d347ffb4cf4)
+24.12. 12:39 · fadde093d347769f043f5f6b57d1b8a9ad61536b · zug6 : Blätter: Knopf unten sichtbar (e0b95d7121da337df0564896c1127ff30fb04797)
+24.12. 12:39 · d2ac619eeae69b13b8a29d4f55e0efdcd0a66955 · zug6 : Telefon: Listen wieder offen (7403836952b8cc5e272dd8a0e11c1f52feacbb57)
+24.12. 12:39 · 3cad79802bf0007cfdb1c6c7a5e2ecdd551ffe42 · zug6 : LN: Uhrzeit und Schicht aus dem Wochenplan (a292993343e125bd49bcfd6e2b96f899241955b4)
+24.12. 12:39 · 4e5f1d1f8af1cbf7f4f579b412e37c241d1cc2ae · zug6 : Essais à l'heure de Berlin (5944d730f160ea3e45efc0e1d35ac99cb3d90812)
+24.12. 12:33 · 2c6dc1646e3db1ad0e3ae9ae8ab748f1134e5edc · zug5 : MA-1: Feierabend am großen Schirm wieder ganz (250b3f587d4)
+24.12. 12:33 · 6898d1b3aa7ee74ab02e0b927f136a325be13203 · zug5 : JUMEAU-3: Dossier der Einstellungen lesbar (938c5170c81d3de1d8d5aefd6111ddb39502b192)
+24.12. 12:33 · 432711226217dc475840af679e79f48348e5bb74 · zug5 : A1: Disposition zeigt den nächsten Schritt (979efb56eb351d3c415ff1031547959b03390d23)
+24.12. 12:33 · 8fec660aff9ee7e0cc03673a725bf46f56539353 · zug5 : Z5: eine Prüfung (aa190b929446be372758a34f0f487eebe3adc86e)
+24.12. 12:32 · 8b2d8d2b400c7f70636affd30163b2b61cc74789 · zug5 : Z4: Krank wird einmal bezahlt, Schalter aus (75953e7038e6453389a49e150634f53b288c00e1)
+24.12. 12:32 · 3a6e07ae159e42a6fb0cb0c552a6c0c4637e38e1 · zug5 : Z1: Anträge friert nicht mehr ein (693b82a774abc92fb7a54ee9151382bc1d8d8254)
+24.12. 12:32 · fce915cccc6829e2cd9b25541e8b03f05afc5583 · zug5 : Z3 h147: Entscheidungen zu zweit (3b4f9b9fa2b8bf4e15f1f6d5b22c582f86709082)
+24.12. 12:32 · 864098f879db983ccdf9e496b4776d8edf110dd8 · zug5 : Z2: gleicher Name, gleiche Zahl (1bc6fd774f107a74c4acedd2e98540b359210c94)
+24.12. 12:32 · c687de580c314556c0d31ac6d787358a05cfb9fa · zug5 : Z0: Zahlen-Cockpit (bf817a6b94eac7f1dbb4e16dc4349dada35ab5ca)
+24.12. 12:32 · c29309d1853ec48cb237cdca46d9ddbeb73d4c74 · zug5 : LOTS-RESTES: LN-Archiv am Telefon mit Filtern (989cac77b1b4b8273f9dc29fb3c4ca10d70519ce)
+24.12. 12:32 · 5f41485f1f6e7647338b111af3a5bd1c6197cc2f · zug5 : JUMEAU-2: die Eskalation sagt, worum es geht (ce8baad9fcae8d4334fc68373e6ddb7e3ac41c7d)
+24.12. 12:32 · 3a5044e3ac2f039195ffc77b16df8c7a0a122937 · zug5 : JUMEAU-3: drei Zustände neben « Heute bereit » (c3b98f005a3f1f01f1e45d662d68e457956e6b4e)
+24.12. 12:32 · ecce14137206d8a537651182343bcd2c67d61a89 · zug5 : S1: Suche öffnet die laufende Woche (0915c1fa8490d281ecfef52cee0531f5a996953e)
+24.12. 12:32 · 65b0d731924e1763b0df75969cab1660647597b3 · zug5 : S1: Suche und Josan bei Panne ehrlich (2329e470d268240b2bcad5aa5928d164bb1a6a5e)
+24.12. 12:32 · 0979f4eef2a1b03dd924f15313676bc7fa3fb4c3 · zug5 : P1: « Wirkung » schließt sich mit dem Wochenplan (8582a4cc1ad7c38f565384002ce8285d5f4c74e1)
+24.12. 12:32 · e12d46c970d7a5b7fe6724838eae0b386ac8d845 · zug5 : P1: Projekte sagen den nächsten Schritt (74c1d22eddd484cd28199bf6369a99b3e05d9c95)
+24.12. 12:32 · 5de33468548a1cb9591701ec7e4ce085b7c97e2a · zug5 : A1: Verlauf und Prüfbänke (b6c59dcc0ce3139083ccb7cea4629ebac469e3b9)
+24.12. 12:31 · 84d6974ea8e7867644610bcaf453e5f57f0c9a33 · zug5 : S2: Stammdaten wie am 22.12. (dfc58b11ee03a1b3bd68735e0719fd5d22935358)
+24.12. 12:31 · 700f82c2f92a644c4e1000704d66b491b26db743 · zug5 : MA-3: Tankbeleg geht bei einer Panne nicht verloren (5a88c66025bb2095b6e6c2f6a9bd99b5f91d9303)
+24.12. 12:31 · 39a0645bb897cb4054c03c9514168f7223977e5d · zug5 : MA-TELEFON: schwaches Netz, keine Geste bleibt hängen (dffd2504fa7)
+24.12. 12:31 · 9d940bfb928e8a3bb327bf0da99890e68b2fb810 · zug5 : MA-1: « Geändert » führt zur Schicht (2beb052e2db)
+24.12. 12:31 · b89ffdf32aa971381d6d47d758320516a28bfec9 · zug5 : MA-1: kleine Verläufe sagen « nicht gelesen » (7b8a2454a92)
+24.12. 12:31 · 283ccca6574756f5256752209b8c89fa2c02ead1 · zug5 : MA-1: Heute wie am 22.12., Fahrt ohne Netz ehrlich (bbe1169c745)
+24.12. 12:19 · 45300e70b44ebc9c251e3d130e27510f8355673d · zug4 : MA-1: Check-in sagt die Uhrzeit (fdd8318167fbbe556c225c5fef78c6a1e6c08078)
+24.12. 12:18 · 70433e7ad37d07d2a6e271b80921fb1e0851d306 · zug4 : Z4: Krank-Frage öffnet die richtige Woche, Schalter aus (fb87548a0d0bad4aeb260c2b00f6d8e84ff3d7fa)
+24.12. 12:17 · 222fea8c680db8713f5b7defd902826636d07181 · zug4 : A4: Mitarbeiter, Material, der letzte Knopf bleibt sichtbar (0939a751666952298217671eefb433ae00eee372)
+24.12. 12:17 · 407464372cf7e3714ba868805ed741287ce7ec97 · zug4 : A4: Leistungsdatum steht in der Bemerkung (400b647dbd9c93a64763bba1c41258b800253c37)
+24.12. 12:17 · 5c2c8e96b42486669e117a0e1bf8fcad897731dc · zug4 : A4: Lexoffice, nach dem Senden sagt der Schirm die Wahrheit (c65c1f010d3f1177f7d6b3a77a4ca980adfe00a2)
+24.12. 12:15 · aff137b7dee6d1b7d5218e794cf08464c5e9dbaf · zug4 : JUMEAU-2: « Im Blick behalten » sagt Tag und Uhrzeit (a98a955695b2f9f3a0f78acb8a4da68022d50ef9)
+24.12. 12:14 · d090bd64d3524a30770f975687a7830e7883b936 · zug3 : S5: Lage am Schreibtisch, « Fälle zeigen » ohne Kasten (ddf7bb61794611801d5a6c6a5658d36d8de1b07e)
+24.12. 12:12 · 0bbe806f5d5c1d2576a6660b2918a33289d253a7 · zug3 : Z5: zwei Lohn-Prüfungen gelten in jeder Zeitzone (577089aedaaa5ca345be9da0ecbdea371568e9b6)
+24.12. 12:12 · 6ddadbdc3b1a0759c11b1371780d70fc70f13047 · zug3 : JUMEAU-3: Fristen mit Titel und Ort (52de76cb2191f1222c0756a7273bbc5e4d4c86d1)
+24.12. 12:09 · fda279a707529f60ab539391b6b305589d008413 · zug3 : S5: Text beim langsamen Laden wieder lesbar (dcefbfda1950e4d1f50487d2b9bf29068077a341)
+24.12. 12:08 · 69f49ad36c86c0f300f802c0eb695c96de7aa003 · zug3 : FONCTIONS-1: Engpass-Karte bei 360 nicht mehr abgeschnitten (b7ed92154267cfdc2ad24117d2f3822b656ce8a0)
+24.12. 12:08 · be491f76ef14fc4549209ec8f08aa30c06db5f45 · zug3 : LOTS-RESTES: « Zeile aufnehmen » nimmt die Schicht mit (b553a9053b0f8d81d9f13b3c8f610fb2d2491d5f)
+24.12. 12:07 · 7f2c76d6a6dec4548df36660204f5d2c5d290d44 · zug3 : zug2 ohne Lookbehind
+24.12. 12:05 · 85b7a206b38599b50c29f494cefe36f548312351 · zug3 : Z4: Material am Telefon wieder als Tabelle (858905f489f2725b2ddf3885277cea91aa092adc)
+24.12. 12:04 · b7cbc1eff7e1f6969fcc74f72241df6ab502b996 · zug3 : A1: Wochenplan, kein « Zuerst » mehr für gestern, « Storniert » zählt nicht (04bd113b23fb9361f117fe3197119f8dfe3492d0)
+24.12. 12:04 · 7c2ad8f334b17bb90395fd629c12dfa4edc4e259 · zug3 : MA-1 Heute in der Reihenfolge vom 22.12. (28b9c00d672), Konflikt gelöst: beide Seiten
+24.12. 12:03 · 9c27cd20ce069ff1bd8865937f4fe30c09c4c95c · zug3 : LOTS-RESTES: « Annehmen » sichtbar, unterschriebener LN ohne Aufklappen (1771faa644f82226aa8757b3858667e2bc89d743)
+24.12. 12:03 · e3ba8cc8026ab62001f8065d052a43477516c8e6 · zug3 : MA-1: Krankmeldung ohne Netz sagt « wartet auf Netz » (1bcbe6552f1)
+24.12. 12:01 · 070a0926431fd4fa0e46ecc15f58e718ab7c48ff · zug3 : h196 Zahlen-Cockpit (e6fb0570468), Konflikt gelöst: beide Seiten
+24.12. 12:00 · cf631e23e476ef5b958c5fbd3d5d4bc80e05b71f · zug3 : Z0: eine Nachtaufgabe steht in der Überwachung (876a8276bfd6c278d10746dd93ae8ace903ae9c9)
+24.12. 11:59 · 794f8e05b4542c4c0dcee608ed6cd0ca504e744c · zug3 : h185: Prognose ab dem ersten Wert (76f947601c4f9031eb45b1b9845817a9862f0988)
+24.12. 11:59 · 6d1ce54817466e80aa484ce48e6ce17f6f528834 · zug3 : S5: Lage, die Blöcke wieder ganz unten, wie am 22.12. (303bb2f7d2ed8e6457d2ae64294b9c46c6a69449)
+24.12. 11:59 · a660f9fa465ab72d7e2228fb7fa7b4eac16ab309 · zug3 : FONCTIONS-1: Nachmeldung schließt sich, sobald die Ist-Zeit da ist (6f391f39e422330e9c35530657b64267ca3d2d55)
+24.12. 11:57 · 65a26882fb10a5c5be7a0798ac88378ed70e37f5 · Zug 3 : A4: vier Schalter tun jetzt ihre ganze Arbeit (81a9fba88fc)
+24.12. 11:57 · 33a7a5c155cf688ec2ca2da39956560a12f46fa6 · Zug 3 : JUMEAU-3: « warten auf dein Ja · Öffnen » öffnet die Vorschläge (7665cbb8cea)
+24.12. 11:55 · 3a0cf4d2cb14750c865ea8116b74fa21e65008ed · h197-1224 : Krank und Schicht am selben Tag: ein Tag wird nur einmal bezahlt (7b48407b72514aefb99145a6e6c157e277054e0c)
+24.12. 11:51 · 1035da7f62f346843bfe9168b11cd5ebc5a53e69 · Zug 2 : 717516214f1 dazu
+24.12. 11:51 · 0d151670ee992de582a0ff6c985f8fb0d4e7b490 · Zug 2 : 369099f699f dazu
+24.12. 11:49 · 4596c791817546d1a7e6f0b687af852be0355610 · h187-1224 : Zwilling-Steuerung: der Administrator stellt ein, ab wie vielen Fällen der Zwilling mehr allein darf (d14d4b60956640fe023c486ec818dd1e1e100c0f)
+24.12. 11:49 · 1a52fc0022dd2c802540429326d5b8d3e49c42c9 · h186-1224 : Prognose ab der ersten abgeschlossenen Woche (1df6f5307417d460cfaf245337dc7b8418058a67)
+24.12. 11:48 · 635f66edb1e3ce05d9836cc81d7e79843f61f470 · h192-1224 : Mitarbeiter, Stunden: alles offen (ohne Wirkung, solange ma:platz_1223 aus ist) (e2c81c747d7cc4a560c145dfb6c4a09ffe2602ac), Konflikt gelöst: beide Seiten
+24.12. 11:48 · 0cbde2c050be4a4ebc24abe91494e6f8cb585542 · h183-1224 : Prüfbänke wieder grün (nichts Sichtbares) (1f0a59207b991ad7644d14f3aec5e1dac5c0e21e), Konflikt gelöst: beide Seiten
+24.12. 11:48 · 9fb3d0852e6cfd7ce243eb004a15ddfdcbc0c47c · h171-1224 : Das Band oben sagt dasselbe wie die Karte (09ff4f9e3d70dcbba0fd7fe839ff2922b74aac58), Konflikt gelöst: beide Seiten
+24.12. 11:47 · 06a4efaefdd4bbbba0c62a54f4965be10d7c79ff · h145-1224 : Der Zwilling antwortet ab dem ersten Fall und sagt, auf wie viele Fälle er sich stützt (9a893b19cc39f732ba07217ff6611ea09e1bc7b0)
+24.12. 11:47 · 4f7377e4cbc7399ad963461a6a47b9973ca67a79 · h191-1224 : Prüfbänke LAUF 4 wieder grün (nichts Sichtbares) (2b6d7cfb330463a8ff8f60a9033428fb211fed74)
+24.12. 11:47 · b81ade10ee63103d9126ee8489ae695646409238 · h190-1224 : Prüfbänke wieder grün (nichts Sichtbares) (01c22fbd776c3e03ed35e1c55fbd758f3c6641ce)
+24.12. 11:47 · 99a4d4822ed3b07aa43f905f5553120716f33de8 · h188-1224 : Mitarbeiter, Plan: die Initialen sind besser lesbar (a8b3d83c40d496f8de2340d960913db9b8d7b53b)
+24.12. 11:47 · b0953d13cd77ecdec84b96fb09a7ead532faec9a · h184-1224 : Suche: das Datum einer Entscheidung liest sich 22.12.2026 (6626b03a4158aff5f8daf8f0caa8e38873ed2f27)
+24.12. 11:47 · 37ba65d44a2267ead8649f51d1baeda8508baded · h150-1224 : Prüfbänke des Servers wieder grün (nichts Sichtbares) (f027b20fbf7c9ff2efae327c37dd44b8768e80c0)
+24.12. 11:47 · 9cae443b4481b7eb8680d345f4cba46179f4b638 · h149-1224 : Planspiel, Regler: « Rückgängig » bringt auch ein Standardziel zurück (6a2d26dbae1124f0383149940bce758393b21aeb)
+24.12. 11:47 · ae05dbd32933d890099de806e6f8f293b4abbec2 · h126-1224 : Prognose ab der ersten gemessenen Woche (713d76dd74298c0972106ef2c20bab6ac15959db)
+24.12. 11:47 · d8253ff6accf57a5b03e09462f7ee3b3197fe50a · h125-1224 : Mitarbeiter: Tutorial wieder im Menü; Berliner Zeit und richtige Woche, auch mit fremder Uhr am Telefon (5661b96ba885771a8db343c3db9be9ee48668113)
+24.12. 11:47 · efd25e5769e5758ab89f8203324b83a1a1f3aadd · h127-1224 : Ein Papier ohne bekannten Typ heißt « Dokument », mit Datum (7dddbe4a723ccead99ba7e0bdd537266e5e32285)
+24.12. 11:47 · aef92abd75f7e594b2b8368ef925580b280f19f5 · h118-1224 : Handy: die ersten drei Dinge von « Bei dir » sofort lesbar; Koordination, Radar und Knopf J sagen dieselbe Zahl (6a7b2a986a20058569d194b54120fcce2ac2c563)
+24.12. 11:47 · 727088799506d7b817937a92fe880528f023c3bc · h148-1224 : Büro: was nicht gelesen wurde, sagt es, mit « Erneut laden »; Verlauf sparsam (08acdc77901c048095039ccd1890d1c43f7f06b5)
+24.12. 11:47 · 10de1d9c9c349069082b2276c548a3bff03abdf0 · h166-1224 : Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus (31d6c349832c3ef35190e0cda6cb7cf59b3aacad)
+24.12. 11:47 · 409a75692d1a2a639d703e467a326401025bec4e · h116-1224 : Dokumente: zwei schnelle Klicks oder eine Panne, keine Speicherung geht mehr verloren (ee42844390ceb96279f2be5263e5d87fbc52ebb1)
+24.12. 11:47 · 479ea551e2e69479fc80b1a2996cf95bfd41133c · h146-1224 : Josan: « Kannst du … einplanen? » bereitet den Auftrag wieder vor (3cbf5028f3ed1fcdf0cdb0bf9b5003e45b7f4897)
+24.12. 11:46 · 9cc676b5e7b6e868167dc480b6bb07cb9175a5df · h155-1224 : Lage und Plan öffnen schneller, gleiches Aussehen (83d08122181b91923716baae3ae948c2ff4d38d8)
+24.12. 11:46 · 111ccf38dc837fc81bb5e6502d6745d60e902eec · h154-1224 : Anträge am Tablet: der Text neben dem Knopf ist wieder lesbar (38cef096a40ff3aa6dae110831dafed6330f01a2)
+24.12. 11:46 · e34518f0e45a75e20a03871eec8681067892af2c · h165-1224 : Tagesberichte: die fünf dringendsten Fälle sofort sichtbar (c07ba6afb652ecb59005951c6748831b4aec30d3)
+24.12. 11:46 · 421b820fb83161c5434459933d01e0a9838f66af · h164-1224 : QM-Übersicht: Aufgaben-Nummern und Regeln ohne Raum wieder sichtbar (82f72c3a8988bc040c6d63f555520910e98c5d50)
+24.12. 11:45 · 8261a22123d420b247f75630fe0e1ef6d57d520a · h167-1224 : Urlaub: eine Panne beim Speichern wird von selbst nachgeholt (Schalter kommt mit) (b58d90bde5d17a2adbac52c26519eacde58aa0b8)
+24.12. 11:45 · e74dcd0b9cd16d3f06347ad9c742ae12a034245b · h181-1224 : Der Zwilling liest nach einer Panne in 10 Sekunden neu (277ef9f04f128dae742a4bbe6a699b666cc87bff)
+24.12. 11:45 · 754777c03159c3df5ecfb2cd59afb7b66a6b7ff5 · h160-1224 : Nach einer Panne liest die App sofort wieder, das Büro sagt nicht mehr fünf Minuten « nicht gelesen » (db3bdaf21ab1566f7cf5336d53d20f8c174966c6)
+24.12. 11:45 · 17ae5bd46d6b838310127d6076ea194aeb399900 · h158-1224 : Dateien: antwortet der Speicher nicht, öffnet die App nach wenigen Sekunden aus der Datenbank (a8a670e55b167565668ffd04679fcf09e4f82508)
+24.12. 11:45 · 5d19c1521aa13b8028a765eb6278f41c2b823db0 · h170-1224 : Steuerpult: der Administrator findet Einstellen, Motor und Ketten wieder (2cf5c6d0ef9613bb50535ac1d8e3f0d769494f74)
+24.12. 11:45 · cdb7a6c52b374bf6a0274de02d53f92d9256ff98 · h169-1224 : Bisherige Ansicht am Telefon: die Zeile « Echt · Echte Daten · Stand » ist wieder da (ad84d4dd2aed4dca1bdabdddd9fe16d5c2ca91a2)
+24.12. 11:45 · 0b240106a127ce348ce7504051b6329b4d347b0d · h144-1224 : Material: die Echtzeit-Übersicht zeigt wieder 200 Zeilen, am Telefon 10 (2a51ae8914f5f1dab8261ae953345aa5c5e5da2b)
+24.12. 11:45 · 10a6e9495a4cef50eb7ba8476fed78d4d3a6ca45 · h162-1224 : Projekte: die Seite zeigt ihre vorbereiteten LN; Projektierung wieder offen (7b4bff24135cd98c99027165b56a045d0b3e582a)
+24.12. 11:45 · 78277c89d941200b7c71ff11f4fdbff34bfc9742 · h141-1224 : Akte der Baustelle: « Verbunden » wieder ohne Klick lesbar (bd00539945061e634d2b8f4ab764043531106d1c)
+24.12. 11:45 · 338a24a216216b7f28b4d22fc642f54e3b27f584 · h140-1224 : Leitwerk: Dienste, Ausfallpunkte und Optionen stehen wieder da, ohne den Wochenplan zu öffnen (af59a75ea2383a3b88629202d7ae0d103fd724c1)
+24.12. 11:45 · af341a6cc9731040fba99ca8d2803bf414b100d7 · h114-1224 : Sakra, Zeiterfassung: die drei Auswahlen Baustelle, Person und Erfasst von sind wieder da (8de4f3902e2d2bcae13082105232bc1265300e05)
+24.12. 11:45 · 871be90c2eebe636701fb7cc6feaac37c56c8a58 · h142-1224 : Durchführung: « gesammelt feststellen » und die Widersprüche stehen wieder über den beendeten Schichten (5f6883655607772dd74d0ddd9e843fb75d4d5544)
+24.12. 11:45 · 8d2effb174d90b8b7218cbfbb6a9b14b91d284e3 · h130-1224 : Mitarbeiter, Tank und Material: Titel wieder oben, Erklärung offen, alle Leistungsnachweise da (6bbe5a175eb809a794b870482d002b133734f5bf)
+24.12. 11:45 · 9405c101e49c6c6f56e7d42ef490db9e835fee02 · h174-1224 : Leistungsnachweise, Fehlend: « Kommen noch » ist wieder offen (69aebacb2631528948f367a100a0dc18081124bd)
+24.12. 11:45 · dd55d299e09e6ce6ffca1fad58ac17a14e6d6222 · h179-1224 : Kraftstoff am Telefon: die letzten Knöpfe sind wieder sichtbar (bc243b80ac3f93be4db3a599d6047aacb628eaa7)
+24.12. 11:45 · fc6126d97643376b777d87f9db8a5e606ade11b2 · h178-1224 : Am Telefon wieder offen: « Auto · Kraftstoff » und « Material im Einsatz » in der Bilanz (99f1eb48df204fa2cff9437fdf63a4ffa0a689dc)
+24.12. 11:45 · 07528c95afd76754b9974b84c9d644463ba11490 · h132-1224 : Wochenplan wie am 22.12.: jeder Tag der Konflikte offen, ein Klick statt zwei, « Josan denkt mit » am Seitenende (fe28966acf623de09625424a1e011325098e8e35)
+24.12. 11:45 · 1170f2d3f0b5dc1a916bea07287c6b02dd7dbe14 · h143-1224 : Fuhrpark, Fahrten je Fahrzeug: alle Fahrzeuge stehen wieder untereinander (ba2ca4afedfe56b6beec2a53ab23d3f69b8bdc4f)
+24.12. 11:44 · 524cbe9599abc0026483982a13a22471050cd815 · h161-1224 : Kraftstoff am Telefon: die drei langen Listen scrollen in ihrem Rahmen (b69f9a9ba410525404c7d977c5866119b84f4a98), ein Lot, eine Veröffentlichung
+24.12. 11:38 · b75b82c80914f091d855c6e131112528a0a4186a · h182-1224 : Lohn: abgerechnete Stunden, zwei Grenzfälle (285419308ed1b291838354cac8f54d81c5968a02), ein Lot, eine Veröffentlichung
+24.12. 11:35 · e18f6c14060d255205582aae3ea5c10da1680a92 · h168b-1224 : Fuhrpark: « Vorschlag übernehmen » steht wieder unter der Liste, wie am 22.12. (5d337c8940a5891b09a314dcfe7a6320b70b6e42), ein Lot, eine Veröffentlichung

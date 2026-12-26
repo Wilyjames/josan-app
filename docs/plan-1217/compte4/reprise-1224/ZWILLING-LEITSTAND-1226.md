@@ -52,3 +52,6 @@ Les calculs vont dans des modules PURS avec essais, communs à l'app et à la pa
 Premier pas pour chacun : une image « avant » et une image « après » sur le bus, puis le sha.
 
 ## Résultats
+
+**Base commune (LOTS-VILLE, 26.12., 11:43).** Page : `c4/seite-kontrolle-pm-1224`, bba7a2ce63 ; elle contient `LEIT.an` et la classe `html.leit` de JUMEAU-1 (ruhe-grund.js). App : f4c063d754b de JUMEAU-1 (la clé), que je réunis dans `c4/stadt-kontrolle-pm-1224` après le train 66.
+Pour que les parties se réunissent vite : chaque partie dans son propre fichier (`leit-<partie>.js`, `stil-leit-<partie>.css`), ajouté dans reihenfolge.txt ; tout sous `html.leit` ou `LEIT.an` ; clé éteinte, la page reste la même au pixel. Rien ne s'inscrit dans `BEW` après teile/d4-eingabe.js (test-93 le refuse). Pas de `:has()` sur body, html, header, #rahmen ou #szene. Ne changez pas kern.js : je le rebâtis. Envoyez-moi le sha de la page et celui de l'app.

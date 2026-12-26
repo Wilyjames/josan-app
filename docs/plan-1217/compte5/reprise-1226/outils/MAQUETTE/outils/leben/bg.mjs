@@ -1,0 +1,1 @@
+import fs from 'node:fs'; let s=fs.readFileSync('nah.mjs','utf8'); s=s.replace(/for \(let i=0;i<10[\s\S]*?\n  LEBEN\.bild/,"for(let i=0;i<24;i++) d.push({art:'bagger',x:28+(i%8)*46,y:35+(i>>3)*50,blick:i*Math.PI/12,haltung:'arbeitet',zeit:i*.6,keim:0});\n  LEBEN.bild").replace('k:8.2','k:4').replace("'nah.png'","'bg.png'"); fs.writeFileSync('bg2.mjs',s);

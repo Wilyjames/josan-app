@@ -1,0 +1,16 @@
+teamleiter|wen hab ich am siebenundzwanzigsten noch übrig der nix macht|Freie Mitarbeiter am Sonntag 27.12. anzeigen
+teamleiter|Für Beispielhausen fehlen mir Silvester drei Sipos und einer der Sakra kann|Personalanforderung: 3 Sipo und 1 Sakra für 31.12. in Beispielhausen
+teamleiter|der enno soll sich ma um die warnwesten kümmern bis mittwoch|Aufgabe an Enno: Warnwesten, fällig Mittwoch 30.12.
+teamleiter|wo treibt sich der bruno heute rum|Heutigen Einsatzort und Schicht von Bruno anzeigen
+teamleiter|bestellt waren sechs leut gstanden sind vier des muss irgendwo festghalten werden|Abweichung melden: 4 statt 6 Personen, Baustelle und Datum nachfragen
+teamleiter|kannst mir den Wochenbericht schon mal fertig machen, ich guck dann nur noch drüber|Wochenbericht als Entwurf erstellen, nicht absenden
+teamleiter|frag mal die lohnabteilung ob die zulage von cleo jetz durch is|Anfrage an die Lohnabteilung zur Zulage von Cleo
+teamleiter|warum ist die baustelle testdorf auf einmal rot|Status der Baustelle Testdorf und Grund erklären
+teamleiter|Falk Urlaub wollen aber gleiche Woche Alba auch weg geht das|Urlaubsüberschneidung von Falk und Alba prüfen, nichts genehmigen, Woche nachfragen
+teamleiter|nimm linus freitag raus und setz dafür den falk rein aber frag den vorher|Falk für Freitag 25.12. anfragen und Linus erst nach Zusage ersetzen
+teamleiter|welche von meinen leuten müssen im ersten quartal zur nachschulung|Ablaufende Nachweise im Team bis 31.03.2027 auflisten
+teamleiter|hab gehört in musterstadt is einer fast vom zug erfasst worden is da schon was gemeldet|Beinaheunfall in Musterstadt: vorhandene Meldung suchen, sonst dringende Meldung anbieten
+teamleiter|die aufgabe mit den schlüsseln hat sich erledigt kann weg|Schlüssel-Aufgabe als erledigt markieren, bei mehreren nachfragen
+teamleiter|wieviel stunden hat meine mannschaft diese woche zusammen und wer liegt über fünfzig|Teamstunden der laufenden Woche summieren und Personen über 50 Stunden nennen
+teamleiter|Eigentlich wollte ich ja selber fahren aber meine Karre springt nicht an, steht im Hof noch was rum für morgen früh|Freies Firmenfahrzeug für morgen früh 25.12. suchen bzw. anfragen
+teamleiter|schick dem büro das der kunde ab neuja nur noch nachts arbeiten lassn will und sag meinen leuten noch nix davon|Nachricht nur ans Büro: ab 01.01.2027 nur Nachtarbeit; Team ausdrücklich nicht informieren

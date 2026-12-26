@@ -1,0 +1,5 @@
+import { it, vi } from "vitest"; import fs from "node:fs";
+vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { KARTE, laden, welt } from "../ma2-sprache-1224/_lauf.js"; import { bueroBefehl, bueroLesen } from "../../modules/assistent/handelnBuero.js";
+schalterLeserSetzen(() => KARTE);
+it("z", async () => { await laden(); const W=welt(), o=[]; for (const l of fs.readFileSync(process.env.EIN,"utf8").split("\n").filter(Boolean)) { const [d,q]=l.split("|"); const k={drole:d,person:{name:"Mia"}}; let r; try { const b=bueroBefehl(q,{welt:W,kontext:k,jetzt:new Date()}); r=b&&b.buero?[b.buero.id,b.buero.satz]:b&&b.auftrag&&b.auftrag.id; if(b&&b.buero){ const c=await bueroLesen(b,{welt:W,kontext:k,jetzt:new Date(),lesen:{fahrzeuge:async()=>[]}}); r=[b.buero.id,c.entwurf&&c.entwurf.zeilen,(c.pruefungen||[]).map(x=>x.text)]; } } catch(e){ r=String(e.stack).slice(0,300);} o.push(l+"\n   => "+JSON.stringify(r).slice(0,520)); } fs.writeFileSync(process.env.AUS,o.join("\n")); },60000);

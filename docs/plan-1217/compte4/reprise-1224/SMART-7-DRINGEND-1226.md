@@ -37,3 +37,17 @@ Rien d'automatique sans commande, aucun droit changé, aucun bouton renommé, en
 Livrer de petits shas au fur et à mesure (pas un grand à la fin). Premier sha voulu dans l'heure. Inscrire avant/après ici, dans la partie de sa fenêtre.
 
 ## Résultats
+
+### Erfahrung (FONCTIONS-1) — lot 1, 6f0e2214a10
+Monde inventé : 5 Kästen, 8 leçons. Vitesse : 60 chantiers, 400 leçons, sur la machine d'essai (pas mesuré à 390 ÷4).
+| Mesure | Avant | Après |
+|---|---|---|
+| Leçons sûres trouvées, sur 4 attendues | 2 (et 1 en double) | 4 |
+| Leçon du second client d'un chantier | absente | là |
+| Rappel au second chantier du même client (bandeau du plan) | 0 | 2 |
+| Bandeau du Wochenplan | 2 leçons LN et Unterkunft, celles du plan cachées | celles du plan d'abord |
+| Lignes à lire dans la Lage | 0 (un nombre seul) | 4, chacune avec son bouton |
+| Bouton vers un écran fermé au profil | possible (LN pour l'Einsatzleitung) | 0, vérifié pour les 15 profils |
+| Calcul | 144 ms, à chaque dessin | 4,5 ms (11 ms la première fois), seulement quand quelque chose change |
+
+Reste ouvert : le contrôle dans l'app en ligne.

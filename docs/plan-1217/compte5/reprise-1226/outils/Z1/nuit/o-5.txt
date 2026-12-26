@@ -1,0 +1,2 @@
+{"aus":false,"schritt":"eingang","pannen":22,"ms":23,"laden":52,"cpu":30,"kb":31}
+{"aus":false,"schritt":"scheibe","ab":0,"bis":22,"von":22,"ms":335,"laden":41,"cpu":725,"kb":31}
