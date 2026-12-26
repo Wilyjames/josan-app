@@ -27,6 +27,6 @@
 {"id": "v6", "ort": "b", "soll": "karte", "text": "am bus xx ue hundert ist der reifen platt melde das mal bitte", "sagt": "XX-UE 100", "fest": true},
 {"id": "v7", "ort": "b", "soll": "antwort", "text": "wie wird denn das wetter so am montag", "sagt": "Vorhersage"},
 {"id": "v8", "ort": "b", "soll": "antwort", "text": "sag mal bis wann arbeiten wir denn am montag", "sagt": "15:00"},
-{"id": "v9", "ort": "b", "soll": "nur", "text": "kannst du mal bitte meine stunden von gestern eintragen von sieben bis fünfzehn uhr", "sagt": "Unter deinem Namen meldet Wily dafür nichts", "weiter": true},
+{"id": "v9", "ort": "b", "soll": "nur", "text": "kannst du mal bitte meine stunden von gestern eintragen von sieben bis fünfzehn uhr", "sagt": "Unter deinem Namen meldet Wily dafür nichts", "weiter": "Text Alba Testmann schreibt: "},
 {"id": "v10", "ort": "b", "soll": "antwort", "text": "ja moin hast du am samstag schon was vor oder bist du eingeteilt", "sagt": "02\\.01\\.2027"}
 ]
