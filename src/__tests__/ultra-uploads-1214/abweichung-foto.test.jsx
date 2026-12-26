@@ -101,8 +101,8 @@ describe("ULTRA · photo du signalement d'écart", () => {
     expect(src).toMatch(/\{n\.herkunft && n\.herkunft\.art === "meldung" \? <NkFoto1214 fileId=\{n\.herkunft\.ref\} \/> : null\}/);
     expect(src).toMatch(/\{e\.ref \? <NkFoto1214 fileId=\{e\.ref\} \/> : null\}/);
     expect(fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8")).not.toMatch(/NkFoto1214|abweichungFotoAblegen/);
-    // les hôtes gardent leur nombre de lignes (gardes f5b-qm et j1 : ajouts collés à une ligne d'hier) ; nichtkonformitaeten.js : + 35 lignes EN FIN de fichier, le résultat par mesure (N6, 24.12) et + 32 : la Frist d'une mesure (24.12)
-    for (const [f, n] of [["src/modules/audit/components/NkRegister.jsx", 942], ["src/modules/audit/components/MaAbweichungMelden.jsx", 259], ["src/lib/audit/nichtkonformitaeten.js", 1323]])
+    // les hôtes gardent leur nombre de lignes (gardes f5b-qm et j1 : ajouts collés à une ligne d'hier) ; nichtkonformitaeten.js : + 35 lignes EN FIN de fichier, le résultat par mesure (N6, 24.12) et + 32 : la Frist d'une mesure (24.12) ; + 13 : warum eine Maßnahme fehlt (nkMassnahmeLuecke, 26.12)
+    for (const [f, n] of [["src/modules/audit/components/NkRegister.jsx", 942], ["src/modules/audit/components/MaAbweichungMelden.jsx", 259], ["src/lib/audit/nichtkonformitaeten.js", 1336]])
       expect(fs.readFileSync(path.join(process.cwd(), f), "utf8").split("\n").length, f).toBe(n);
   });
 });
