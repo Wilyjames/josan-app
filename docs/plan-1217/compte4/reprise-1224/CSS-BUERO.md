@@ -174,3 +174,48 @@ Code : `src/modules/zwillingRegler/einstellungen1225/` (themen1225.js = sujets, 
 ## 25.12., après-midi · les 15 modules du bureau, avant / après
 Quatre petits sha sur c4/buero-dossier-1225 (tête e774445b636, contient le train 51) : c9cd5533c8f, 71af7805e8a, 4e49a5ae3af, e774445b636. Tableau dans ECRANS-REVENIR-1225.md. Aucune migration.
 Essais : 2269 verts dans audit, koordination, abschluss, datencenter ; 465 fichiers voisins : 9 rouges, les mêmes sur le train 51 sans ce travail.
+
+## Ronde de photos sur zug61-stand-0250 — 26.12.2026
+**sha a9a4e7ccbce** · branche `c4/buero-runde-1226` (partie de 51f14caea47, trois commits)
+
+16 profils, 1440 et 390, clair et sombre. Avec tous les onglets pour le Master ; la vue d'entrée de chaque écran pour les autres.
+Le profil Mitarbeiter n'a pas ces écrans : il voit sa propre app, sans défaut sauf un (voir plus bas).
+
+Réparé :
+- Téléphone : une liste de cinq lignes ou plus est un tableau qui glisse, le nom reste à gauche (Lohn, Personal, Fuhrpark, Unterkunft). Moins de cinq lignes : comme avant.
+- Lage : les Signale sont sur deux colonnes à côté de la Vertretung, le grand vide est parti.
+- « Profil wählen » : la forme est là dès la première image ; les descriptions coupées se lisent en entier.
+- Lohn : panneaux calmes, dates et listes jamais coupées, « Aufstockung 8 h » ne se coupe plus entre le nombre et l'unité.
+- PSA et Verbandbuch : l'icône de titre est celle de la maison, plus un emoji.
+- Listes vides : une phrase, icône lisible.
+
+Pas touché : noms de boutons, en-tête, onglets, menu, droits, calculs. Aucun bloc retiré ni déplacé. Stammdaten, Anträge, Wochenplan : pas changés.
+
+Reste : dans l'app Mitarbeiter, les initiales de certaines pastilles de collègues ont un contraste de 3,4 (à traiter par MA-TELEFON).
+
+Contrôles : 764 fichiers d'essais, 8542 essais verts, 0 rouge (sha d181c3b5163) ; après la dernière retouche de style, 300 essais ciblés verts. css-kritisch à jour. Quatorze + trois essais comparaient l'ancien balisage : ils retirent maintenant mot pour mot ce changement voulu (`_kartenVorher1226.js`), le reste est toujours comparé.
+Si un train réunit les commits : garder « Lohnabzüge » dans son propre commit, une garde de la paie lit les commits un par un.
+
+Images avant / après : `prets/buero-runde-1226/`
+
+## Frag Wily, cartes et boutons — 26.12.2026
+**sha 3a097dfcee5** · branche `c4/wily-karten-1226` (posée sur dea47103023 de MAQUETTE, qu'elle contient). Style seulement.
+- Team : deux ou trois réponses proposées passent à la ligne, plus de bouton coupé ; à partir de quatre, la rangée glisse.
+- Team : « Ja, als Aufgabe aufschreiben » avait perdu sa forme de bouton ; elle est revenue, téléphone et bureau, clair et sombre.
+- Wily : « Nein » seul est aligné avec le texte de la carte.
+- Wily : une seule question proposée se lit en entier (règle posée, pas vue à l'image : le banc n'a pas montré cette ligne).
+Images : `prets/wily-karten-1226/` (dans karten-390, la carte aux deux réponses est montée à la main avec les vraies classes). 411 essais verts.
+
+## Deuxième ronde, tous les onglets des sept profils — 26.12.2026
+**sha 2a14d3eda11** · branche `c4/buero-runde2b-1226`, posée sur `c4/zug63c-stand-0620` ; contient aussi 3a097dfcee5 (Frag Wily). Lage et taille seulement : aucun mot, bouton, onglet ou bloc changé.
+- Téléphone : toute liste de lecture d'au moins cinq lignes glisse, le nom reste à gauche. Les listes courtes, celles avec des champs et les Stammdaten restent en cartes.
+- Einsatzleitung : Ist-Zeiten sur une ligne à 1440 ; chiffres deux par deux ; Nachweis-Paket aligné ; WhatsApp « Tag zurücknehmen » sur une ligne ; l'encart « Dir wurde diese Aufgabe zugewiesen » n'est plus collé au bord.
+- Lohn : AZK-Einstellungen, Klärung, Zeiterfassung ; Lohn-Monat avec un seul fond par ligne ; drapeau à côté de la Baustelle.
+- Fuhrpark : Postfach et Ereignisse ne touchent plus le bord. Unterkunft : les neuf colonnes des Baustellen-Adressen tiennent à 1440, champs groupés au téléphone. Material : boutons des fiches QR sur un même bord, chiffres deux par deux. QM : Stammdaten, Wirtschaft, Baustellen-Pilotage.
+- « als durchgeführt feststellen » : vu en 390 et 1440, clair et sombre, propre.
+- Sakra-Kanal : l'écran est propre, clair et sombre. **Défaut du serveur trouvé** : si personne n'a encore écrit dans le canal (ligne state:sakrakanal absente), le serveur refuse le Sakra (42501) et l'app montre « Nur lesen ». Cause : sakra_kanal_zeile() crée la ligne avant de lever la garde. Avec la ligne présente, le message part. Dit à ZWILLING-SMART-4. Non vérifié : si la ligne existe en production.
+
+Contrôles : 1203 fichiers d'essais, 13494 essais verts, 4 rouges. L'un (tailles de police) est réparé ensuite et vérifié à part ; les 3 autres sont déjà rouges sur zug63c seul : cycles-scenes-1219 (2, cycle wilyChat1225/fuerMich ↔ satz) et app-rechnung-aufheben-nr (1, empreinte d'App.jsx). css-kritisch à jour.
+Pas repris en photo sur le dernier build : Unterkunft et Fuhrpark au téléphone (vus sur les builds d'avant), et la bande Smart après le changement de taille de police.
+Vu, pas touché : « Netto-h » dans App.jsx (lignes 6353 et 17532), le mot de la maison est « Std. ».
+Images avant / après : `prets/buero-runde2-1226/`

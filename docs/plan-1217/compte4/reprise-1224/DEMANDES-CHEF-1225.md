@@ -166,3 +166,41 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 | LOTS-RESTES | Arbeitsunfall du bureau (20261226010000) |
 - ~03:25 : le Chef dit NON : `notifications:purge_gelesen_1216` et `verlauf:personendaten_ohne_wert_1223` restent éteintes. Refusées, ne plus redemander.
 - 03:19 : **train 61 en production** (7b6abcc3464, tête 51f14caea47) : Unterkunft au réseau faible 55 → 13 s, Lage plus calme. Test : 254 écrans, 0 faute.
+- 03:33 : 20261224023200 (la nuit enchaînée, Z1) posée test + production ; test : sept jours en 12 s.
+- 03:50 : **train 62 en contrôle** (c4/zug62-stand-0350) : S5 e18c2a09b3c, A5 da3c973382e, Z1 1697de59558, A6 e4df92b94a9, FONCTIONS-1 9792717f52a, MAQUETTE dea47103023, MA-TELEFON 6b6d8e868e7. Fonctions à reposer avec lui : lohnkosten-rechnen, zwilling-nacht, zwilling-ersatz, ks-schaetz-waechter, ln-mail, lexoffice-tankbeleg. Puis clé `lohn:vertrag_anteilig_1223` (A6 : rien ne bouge avant janvier 2027).
+- 20261226010200 (K7) : lue, attend le « oui » du Chef ; aucune pièce ne sort de la base en production avant.
+- Lecteur neuf 27d948a492a (c4/coord-leser-1226) : 77,0 → 81,2 % en premier ; attend le jugement de Z0.
+- 04:05 : train 62 RETENU, ni au test ni en production. Z2 a compté 25 mauvaises cartes sur 800 phrases dans e18c2a09b3c et les corrige. Réparé en attendant : « Frag Wily » sans réseau garde ses lectures (ma-leicht 20/20). Ajouté : FONCTIONS-2 ab05a125fdb (accents, 159 essais verts). Tête e29d64ed632. S2 b69e3b2dc25 est prêt pour le 63.
+- 04:05 : migration 20261226010000 (le bureau meldet SES Arbeitsunfälle) lue, posée test + production, contrôlée (anonyme : non). La page qui s'en sert (LOTS-RESTES a77995d471e) part avec le 63.
+- 04:51 : **train 62 au TEST** (644a86c35a8, tête 4fd82e58796) avec la correction de Z2 : 800 phrases 768 justes, 0 carte dangereuse ; 100 phrases neuves : 50 ordres justes sur 70. Essais Wily 7 918 verts, 3 hors temps puis 35/35 seuls. Écrans en cours, puis production.
+- **Train 63** monté : page LOTS-VILLE d15356eb101 + MA-TELEFON 48e95617734 (tête poussée c4/zug63-stand-0450). **Train 64** : S5 (Z0, S1, S2, SMART-1, Z1 34c2afa31eb, Z2+A1 d140b209b76, LOTS-RESTES a77995d471e, JUMEAU-3 app 0673d8386bc).
+- Film : Jetzt 55–56 im/s, Wiedergabe 48,5–52,5, arrêts jusqu'à 283 ms : `zwilling:zeitfilm_1225` reste éteinte.
+- 20261226010400 réservée à MA-TELEFON : geldwert_zurueck et ln_zeitraum_setzen, 40001 → PT409.
+- JUMEAU-2 B2 : 0 « durchgeführt » depuis le 24.12., donc 0 malgré un refus ; aucune Durchführung saisie depuis le 30.11.
+- 05:06 : **train 62 EN PRODUCTION** (644a86c35a8). 254 écrans, 0 faute ; démarrage propre bureau et 390. Six fonctions reposées test + production : lohnkosten-rechnen, zwilling-nacht, zwilling-ersatz, ks-schaetz-waechter, ln-mail, lexoffice-tankbeleg (401 sans clé).
+- 05:08 : `lohn:vertrag_anteilig_1223` = « an » test + production (oui du Chef 03:12). Agit à partir de janvier 2027.
+- 05:08 : 20261226010400 (40001 → PT409, deux fonctions) posée test + production. L'app qui lit PT409 : MA-TELEFON 55bf347a302, à réunir au 64/65.
+- **Train 63** : au test maintenant (tête e1918d10de4).
+- lohnkosten-rechnen : quatre 546 en production à minuit, 500 en boucle au test : chez FONCTIONS-1. 20261226010500 réservée.
+- 05:26 : **train 63 EN PRODUCTION** (a6ad545f648) : page LOTS-VILLE d15356eb101, app téléphone 48e95617734. 254 écrans, 0 faute.
+- 05:11 : 20261226010100 (Sakra-Kanal) posée test + production ; clé `ln:sakra_schreibt_1226` après la pose du 63b.
+- 05:26 : 20261226010500 + lohnkosten-rechnen (FONCTIONS-1 e4243d5c62c) test + production : le mois bloqué du test s'est calculé, production sans mois manquant. À lire cette nuit à 00:00 : aucun 546.
+- **Train 63b** en essais : MA-TELEFON 57bf16b07ba, FONCTIONS-1, JUMEAU-2 59026bb8d57 (clé `durchfuehrung:absage_bleibt_1226`), SMART-4 7715d8abb70. Branche c4/zug63b-stand-0530.
+- LOHN, mesuré en production (nombres) : zugesagt sans Feststellung ni Ist-Zeit : oct. 235/495, nov. 104/461, déc. 379/398. Chez JUMEAU-2. À faire par la Verwaltung avant la paie de décembre.
+- Wily, phrases vraiment neuves : direction 36/80 (45 %), lecteur 100/208 (48 %), argent et Nachweise 59/70 (84 %) après réparation. Les 69 % d'avant étaient faux.
+- 20261226010600 réservée à MA-TELEFON (Träger choisi dans les conversations).
+- 06:12 : **train 63b EN PRODUCTION** (ccc2efef7e9). Écrans verts. Clés `ln:sakra_schreibt_1226` et `durchfuehrung:absage_bleibt_1226` = « an » test + production. Fonctions lohnkosten-rechnen et zwilling-ersatz reposées aux deux.
+- 05:59 : 20261226010600 (Träger choisi, MA-TELEFON) posée test + production.
+- LOHN, cause (production, nombres) : dans le plan, dit oui, rien ne le prouve : oct. 10 Schichten / 93,5 h ; nov. 11 / 116,5 h ; déc. 261 / 2 402,8 h. Oui perdu au changement de place : oct. 16, déc. 8. Bouton : JUMEAU-2 6228b29ac37, clé `lohn:konstat_monat_1226`, au prochain train.
+- **64 (S5)** : prendre S2 a12d9068d1b, JAMAIS e2c3b2b7ec4 (quatre faux montants) ; geld-schirm vert exigé.
+- **65** : JUMEAU-2 6228b29ac37, CSS-BUERO a9a4e7ccbce (commits un par un), MA-TELEFON 1799634db58, A5 cdc7d361ba4, LOTS-RESTES (avec MA-1 ef5ffe63983), SMART-3 (nuit 14b45c1ae74 + Absicherung), Z0 (poids 27d948a492a + aiguillage). 0df1bd74922 et a564414c0b3 : NE PAS POSER (la nuit ne démarre pas).
+
+## 26.12., 08:10 · COORD
+- Le Chef, ~07:30 : « Toutes les migrations doivent être faites. Toutes les clés allumées. » puis « sauf celles dont j'ai interdit. » ; « les questions non tranchées, tu dois trancher ».
+- Posées test + production : 20261226010200, 010300, 20261219506321, 20261223030100, 20261223631100, 20261224001300 ; 20261224016200 aussi en production (le serveur juge, il n'écrit jamais le plan).
+- Allumées test + production : lohn:konstat_monat_1226, team:wily_alles_1226, josan:wily_ohne_netz_1225, dateien:nacht_1226 ; en production : dateien:auslagern_1225, zwilling:ersatz_server_1224.
+- Pièces : 280 sorties de la base en production, 15 gardées, 0 écart. Vacuum full : la nuit (K7 prépare).
+- Encore éteintes, pas interdites, pas finies : zwilling:zeitfilm_1225 (JUMEAU-1), zwilling:stadt_stimme_1225 (FONCTIONS-2), planung:plan_ungeprueft_1226 (SMART-2, lot 74), planung:zusage_folgt_1226 (JUMEAU-2, prochain train).
+- Le Chef, 07:37 : une proposition doit se voir comme Vorschlag. Carte de Smart corrigée, 63d en production à 08:08 (8dad6a5baf9). CSS-BUERO et JUMEAU-3 font les autres.
+- Fiche créée sur son mot : 1 (la troisième personne de la KW 53).
+- Numéros : 20261226010700 SMART-4, 010900 MA-TELEFON, 010800 libre. Prochain libre : 20261226011000.
