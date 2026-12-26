@@ -1,0 +1,722 @@
+{
+"a000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Wenn beginnt meine Pause heute.",
+"lp_jetzt": -0.43546770527141754
+},
+"a001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Was schlöffet ihr? Nesteu vor euch.",
+"lp_jetzt": -0.9230326535985744
+},
+"a002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Werferd Morgundas Auto.",
+"lp_jetzt": -0.6170339549515942
+},
+"a003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Wie viel Urlaub über die Dizesier?",
+"lp_jetzt": -0.842113219095027
+},
+"a004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Wann bekommen I-Main-Galt.",
+"lp_jetzt": -0.8099682157943423
+},
+"a005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Wo ist die Böchtele Morgen?",
+"lp_jetzt": -0.5198890455213527
+},
+"a006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mit Wem Bini am Montag in Getailte.",
+"lp_jetzt": -0.6365545443743009
+},
+"a007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Welwe schulunbare Itnor?",
+"lp_jetzt": -0.9176939090359232
+},
+"a008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Wie viele Stundenate I im November?",
+"lp_jetzt": -0.49574865377103233
+},
+"a009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Ob I morgen ein Schicht.",
+"lp_jetzt": -0.8957918692836254
+},
+"a010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Musi am Zontekarbeiten.",
+"lp_jetzt": -0.668619108078151
+},
+"a011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Van Verde und Morgenabgold.",
+"lp_jetzt": -0.3738906488014818
+},
+"a012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme seit Minuten zu spät.",
+"lp_jetzt": -0.3920374866243562
+},
+"a013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen, Baure, in Öhandschuhe.",
+"lp_jetzt": -0.5362831468358539
+},
+"a014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Wir sind mit der Arbeit fertig.",
+"lp_jetzt": -0.11882164523493488
+},
+"a015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Von Wimbekeme, I den Schlüssel.",
+"lp_jetzt": -0.6067217200504916
+},
+"a016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Wer ist, Tekan?",
+"lp_jetzt": -1.084655827447931
+},
+"a017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Wie viele Leute sind morgen auf der Baustelle?",
+"lp_jetzt": -0.11737205655188483
+},
+"a018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Welwe for so, Gesin, Dote Feuille.",
+"lp_jetzt": -1.1118597767558676
+},
+"a019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Wann muss das Auto in Diversität?",
+"lp_jetzt": -0.2023565749240802
+},
+"a020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Vofilt Morgan Nordpersonal.",
+"lp_jetzt": -0.6175406885155406
+},
+"a021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Ich will den Töffen.",
+"lp_jetzt": -1.0627911345081105
+},
+"a022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Wer hat am Wornen des Schicht?",
+"lp_jetzt": -0.6639797864341985
+},
+"a023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Wie viele Bonnevier im November getankt.",
+"lp_jetzt": -0.5921041418268951
+},
+"b000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Dann begin ich meine Pause heute.",
+"lp_jetzt": -0.8677381708741003
+},
+"b001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Wo schaffe ich, nästte vor euch.",
+"lp_jetzt": -1.1581386501298092
+},
+"b002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Wer fährt morgen das Auto?",
+"lp_jetzt": -0.16347354567635541
+},
+"b003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Wie viele Urlauben haben sie in diesem Jahr?",
+"lp_jetzt": -1.0986365664589834
+},
+"b004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Wann bekommen I-Main de Halt.",
+"lp_jetzt": -0.7689455916485942
+},
+"b005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Wo ist die Baustelle Mordblün?",
+"lp_jetzt": -0.44422805068540067
+},
+"b006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mit Wem, Binilam, Montag, Endletailt.",
+"lp_jetzt": -0.5809245677926758
+},
+"b007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Ich will den Schaden, über die Hügel, nach.",
+"lp_jetzt": -1.7324363715496511
+},
+"b008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Wie viele Stunden, die im November?",
+"lp_jetzt": -0.9466844499836208
+},
+"b009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Aber ich morgen eine Schicht.",
+"lp_jetzt": -0.6729815083608711
+},
+"b010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Musse, Ilam, Zom, Töck, Arbeiten.",
+"lp_jetzt": -0.8122156017144141
+},
+"b011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Wann werden die Morgen wappelgelt.",
+"lp_jetzt": -1.004645602046951
+},
+"b012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme zehn Minuten zu spät.",
+"lp_jetzt": -0.27336817507072464
+},
+"b013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen Bauer, I. Nolen Chow.",
+"lp_jetzt": -0.9003586090368689
+},
+"b014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Wir sind mit der Arbeit fertig.",
+"lp_jetzt": -0.022923247012779813
+},
+"b015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Ich bin heute.",
+"lp_jetzt": -1.6410827506515369
+},
+"b016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Wer ist tot und kann?",
+"lp_jetzt": -0.9475981987186765
+},
+"b017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Wie viele Leute sind morgen auf der Baustelle?",
+"lp_jetzt": -0.09162101441596719
+},
+"b018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Ich werde den Fortschritte auf den Falle.",
+"lp_jetzt": -1.6615756994863966
+},
+"b019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Wann muss das Auto in die Werkstatt?",
+"lp_jetzt": -0.31305774381651646
+},
+"b020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Wo fällt morgen noch ein Person im?",
+"lp_jetzt": -1.3864986830082477
+},
+"b021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Ich will den Nungen sind offen.",
+"lp_jetzt": -0.9149498513480592
+},
+"b022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Wer hat am Wörner Schicht?",
+"lp_jetzt": -0.8656892109456924
+},
+"b023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Wie viele haben wir im November geteilt?",
+"lp_jetzt": -0.5126520239412844
+},
+"p000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Von Beginn meine Pause Hotel.",
+"lp_jetzt": -0.7237698994517783
+},
+"p001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Wschlöfe ich näste Woche.",
+"lp_jetzt": -0.9844909752872663
+},
+"p002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Wor fährt morgen das Aut?",
+"lp_jetzt": -0.19340934297816403
+},
+"p003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Wie viel Urlaub haben wir die Zässe?",
+"lp_jetzt": -0.9298112216443445
+},
+"p004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Wann bekomme ich mein Gehalt?",
+"lp_jetzt": -0.1783904809150055
+},
+"p005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Wer ist die Bautstelemorgen?",
+"lp_jetzt": -0.5811464991085529
+},
+"p006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mit Wombin ich am Montag eindetelt.",
+"lp_jetzt": -0.4663407845888584
+},
+"p007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Welche schulun brauche ich noch?",
+"lp_jetzt": -0.318779227655787
+},
+"p008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Wie viele Stunden hatte ich in November?",
+"lp_jetzt": -0.046938180092675016
+},
+"p009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Ich habe morgen eine Schicht.",
+"lp_jetzt": -0.13186517794687935
+},
+"p010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Mus ich am Sonntag arbeiten.",
+"lp_jetzt": -0.34617089748426366
+},
+"p011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Wann werde ich morgen abgeholzt?",
+"lp_jetzt": -0.30014036504717384
+},
+"p012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme zu einem Minuten zu spät.",
+"lp_jetzt": -0.2781661230961242
+},
+"p013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen brauche ich neue Handschuhe.",
+"lp_jetzt": -0.05981396904825719
+},
+"p014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Wir sind mit der Arbeitverkig.",
+"lp_jetzt": -0.36744520231566397
+},
+"p015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Von Wundbe komme ich tym Schusser.",
+"lp_jetzt": -0.5365871827995103
+},
+"p016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Vor ist heute krank.",
+"lp_jetzt": -0.34369888540311483
+},
+"p017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Wie viele Leute sind morgen auf der Baustelle?",
+"lp_jetzt": -0.08869131449382905
+},
+"p018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Welche forzode sind hot und frei.",
+"lp_jetzt": -0.7222248094278989
+},
+"p019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Von Mustas, Out, Indie, Werkstatt.",
+"lp_jetzt": -0.5472902206035118
+},
+"p020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Wir folten Morgen noch Pezenal.",
+"lp_jetzt": -0.823936283854797
+},
+"p021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Welche rechnen sind offen.",
+"lp_jetzt": -0.32587188455964644
+},
+"p022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Vor hat am Wochenende um Schicht.",
+"lp_jetzt": -0.4805527054465807
+},
+"p023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Wie viele haben wir in November getankt?",
+"lp_jetzt": -0.2945850669582804
+},
+"q000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Wann beginnt meine Pause heute?",
+"lp_jetzt": -0.5383439639960801
+},
+"q001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Wo schlafe ich nächste Woche?",
+"lp_jetzt": -0.026912722484465117
+},
+"q002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Wer fährt morgen das Auto?",
+"lp_jetzt": -0.004610322296570768
+},
+"q003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Wie viel Urlaub habe ich dieses Jahr?",
+"lp_jetzt": -0.1164669548213336
+},
+"q004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Wann bekomme ich mein Dechalt?",
+"lp_jetzt": -0.4885720436421495
+},
+"q005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Wo ist die Baustelle Morgen?",
+"lp_jetzt": -0.20370638666267185
+},
+"q006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mit Wimbini, ich am Montag, einniett Elt.",
+"lp_jetzt": -0.8599192478919795
+},
+"q007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Welche Schulung brauche ich noch?",
+"lp_jetzt": -0.4912791729850463
+},
+"q008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Wie viele Stunden hat er sich im November.",
+"lp_jetzt": -0.4455111049364747
+},
+"q009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "habe ich morgen eine Schicht.",
+"lp_jetzt": -0.0963239036723964
+},
+"q010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Mus ich am Sonntag arbeiten.",
+"lp_jetzt": -0.27019974082712295
+},
+"q011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Wann werde ich morgen abgeholfen?",
+"lp_jetzt": -0.19225653310444085
+},
+"q012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme zu einem Minuten zu spät.",
+"lp_jetzt": -0.4230230582595494
+},
+"q013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen brauche ich neue Handschuhe.",
+"lp_jetzt": -0.03214555790746716
+},
+"q014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Wir sind mit der Arbeitfertig.",
+"lp_jetzt": -0.22040487222165853
+},
+"q015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Von wem bekomme ich den Schlüssel?",
+"lp_jetzt": -0.19273315899363716
+},
+"q016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Wer ist heute krank?",
+"lp_jetzt": -0.6099881893790516
+},
+"q017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Wie viele Leute sind morgen auf der Baustelle?",
+"lp_jetzt": -0.00989091703808335
+},
+"q018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Werchenfahrzeugen sind Choltenfrei.",
+"lp_jetzt": -0.9249843367062035
+},
+"q019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Wann muss das Auto in die Werkstatt?",
+"lp_jetzt": -0.05713740285589175
+},
+"q020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Wo fehlt morgen noch Personal?",
+"lp_jetzt": -0.18047478729482563
+},
+"q021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Welche Rechnungen sind offen?",
+"lp_jetzt": -0.06380883286183073
+},
+"q022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Wir haben Wochenende Schicht.",
+"lp_jetzt": -0.7750537490412989
+},
+"q023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Wie viel haben wir im November getank?",
+"lp_jetzt": -0.17299846428740934
+},
+"k000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Von Beginn meine Pause heute.",
+"lp_jetzt": -0.516282664905543
+},
+"k001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Wo schlafen ich nächste Woche?",
+"lp_jetzt": -0.5114279938311025
+},
+"k002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Wer fährt morgen das Auto?",
+"lp_jetzt": -0.30241027272257504
+},
+"k003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Wie viel Urlaub habe ich diese Sier?",
+"lp_jetzt": -0.4246278766497515
+},
+"k004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Wann bekomme ich mein Gehart.",
+"lp_jetzt": -0.7475690718768113
+},
+"k005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Wo ist die Baustelle Morgen?",
+"lp_jetzt": -0.3675801229475797
+},
+"k006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mit wenn bin ich am Montag eingeteilt?",
+"lp_jetzt": -0.4328529841447178
+},
+"k007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.5481696309529769
+},
+"k008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Wir fielen.",
+"lp_jetzt": -1.2660579537220333
+},
+"k009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Ich habe morgen eine Schicht.",
+"lp_jetzt": -0.6667206048357668
+},
+"k010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Mus ich am Sonntag arbeiten.",
+"lp_jetzt": -0.44085425555570634
+},
+"k011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Von werde ich morgen abgeholt.",
+"lp_jetzt": -0.7118548025998448
+},
+"k012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme sen Minuten zu spät.",
+"lp_jetzt": -0.28657814155075734
+},
+"k013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen brauche ich neue Handschuhe.",
+"lp_jetzt": -0.32176042968616786
+},
+"k014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Wir sind mit der Arbeit fertig.",
+"lp_jetzt": -0.025331356361904867
+},
+"k015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "Von Wembe komme ich den Schüsse.",
+"lp_jetzt": -0.4657020659252706
+},
+"k016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Wer ist heute krank?",
+"lp_jetzt": -0.01592606299531139
+},
+"k017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Wie viele Leute sind morgen auf der Baustelle?",
+"lp_jetzt": -0.31877902855777934
+},
+"k018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.4619005134363812
+},
+"k019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Von Mustas Auto Indie, Wegstatt.",
+"lp_jetzt": -0.8238659845006538
+},
+"k020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Wolffeld, Morgan, No. Pezonal.",
+"lp_jetzt": -1.2799932003447643
+},
+"k021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Ich bin ein Zin Tofen.",
+"lp_jetzt": -1.2208625010644534
+},
+"k022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Wer hat am Wohenende, Schicht?",
+"lp_jetzt": -0.7270923925068846
+},
+"k023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Wie viel haben wir im November getankt?",
+"lp_jetzt": -0.07301498767543939
+},
+"r000": {
+"satz": "Wann beginnt meine Pause heute",
+"jetzt": "Ich bin heute mit dem Bösen.",
+"lp_jetzt": -1.648061412558133
+},
+"r001": {
+"satz": "Wo schlafe ich nächste Woche",
+"jetzt": "Furchtlöf ich nicht, Tevohi.",
+"lp_jetzt": -0.9425477879427985
+},
+"r002": {
+"satz": "Wer fährt morgen das Auto",
+"jetzt": "Für Fürth Morgen, das Auto.",
+"lp_jetzt": -0.8160078659190487
+},
+"r003": {
+"satz": "Wie viel Urlaub habe ich dieses Jahr",
+"jetzt": "Fy fylulobha bejshediz Siyah.",
+"lp_jetzt": -1.5882591595049484
+},
+"r004": {
+"satz": "Wann bekomme ich mein Gehalt",
+"jetzt": "Ich bin nicht mehr.",
+"lp_jetzt": -1.709307799421263
+},
+"r005": {
+"satz": "Wo ist die Baustelle morgen",
+"jetzt": "Für die Böschte, Lehmurken.",
+"lp_jetzt": -0.8094947772811103
+},
+"r006": {
+"satz": "Mit wem bin ich am Montag eingeteilt",
+"jetzt": "Mitfim bin ich am Montag, in Kittelte.",
+"lp_jetzt": -0.7293261888303593
+},
+"r007": {
+"satz": "Welche Schulung brauche ich noch",
+"jetzt": "Ich bin heute.",
+"lp_jetzt": -1.867445285602877
+},
+"r008": {
+"satz": "Wie viele Stunden hatte ich im November",
+"jetzt": "Das ist ein Jahr.",
+"lp_jetzt": -1.8868315304876486
+},
+"r009": {
+"satz": "Habe ich morgen eine Schicht",
+"jetzt": "Ich habe ich mir keine Schicht.",
+"lp_jetzt": -0.972215233014443
+},
+"r010": {
+"satz": "Muss ich am Sonntag arbeiten",
+"jetzt": "Musishamzunta Kirbitin.",
+"lp_jetzt": -0.7430505113155402
+},
+"r011": {
+"satz": "Wann werde ich morgen abgeholt",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.848599193440822
+},
+"r012": {
+"satz": "Ich komme zehn Minuten zu spät",
+"jetzt": "Ich komme zu einem Minutenen, so schbitt.",
+"lp_jetzt": -0.877315033326851
+},
+"r013": {
+"satz": "Für morgen brauche ich neue Handschuhe",
+"jetzt": "Für morgen, brauche ich neue Hand zu.",
+"lp_jetzt": -1.3371855001705113
+},
+"r014": {
+"satz": "Wir sind mit der Arbeit fertig",
+"jetzt": "Viel sind mit der Arbeit für dich.",
+"lp_jetzt": -0.594881479210368
+},
+"r015": {
+"satz": "Von wem bekomme ich den Schlüssel",
+"jetzt": "von Fim, Bekumi, Jidin, Schlusin.",
+"lp_jetzt": -0.6626919150535455
+},
+"r016": {
+"satz": "Wer ist heute krank",
+"jetzt": "Für die Stheotikern.",
+"lp_jetzt": -1.1126759392301175
+},
+"r017": {
+"satz": "Wie viele Leute sind morgen auf der Baustelle",
+"jetzt": "Fee Feele, Lutey sind Murkinhof, Dürbäuchtele.",
+"lp_jetzt": -1.1043337097454171
+},
+"r018": {
+"satz": "Welche Fahrzeuge sind heute frei",
+"jetzt": "Ich bin heute Freie.",
+"lp_jetzt": -1.314025367248805
+},
+"r019": {
+"satz": "Wann muss das Auto in die Werkstatt",
+"jetzt": "Das Auto in die Fürststadt.",
+"lp_jetzt": -0.8612752630296635
+},
+"r020": {
+"satz": "Wo fehlt morgen noch Personal",
+"jetzt": "Fufiet, Murkino, Berzunan.",
+"lp_jetzt": -0.6566969119001715
+},
+"r021": {
+"satz": "Welche Rechnungen sind offen",
+"jetzt": "Für die Räste sind wir.",
+"lp_jetzt": -1.7779952485261223
+},
+"r022": {
+"satz": "Wer hat am Wochenende Schicht",
+"jetzt": "Fier haten, Fuhinindischicht.",
+"lp_jetzt": -0.8575474713918868
+},
+"r023": {
+"satz": "Wie viel haben wir im November getankt",
+"jetzt": "Fee vielhabin, Fee rinnufin, Birgitann.",
+"lp_jetzt": -0.7542606608376453
+}
+}
