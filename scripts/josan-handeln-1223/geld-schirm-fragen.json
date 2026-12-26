@@ -40,7 +40,7 @@
 {"id": "loh29", "drole": "lohn", "satz": "Wie viele Zuschläge zahlen wir im Dezember?", "weg": "lohn-f21"},
 {"id": "loh30", "drole": "lohn", "satz": "Was hat Enno Sandmark im Dezember verdient?", "weg": "lohn-f14"},
 {"id": "loh36", "drole": "lohn", "satz": "Wie viel Vorschuss ist noch offen?", "auch": ["/lohnauto"], "weg": "lohn-f15"},
-{"id": "sta1", "drole": "statistiker", "satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?", "weg": "wi-f31"},
+{"id": "sta1", "drole": "statistiker", "satz": "Wie viel Umsatz haben wir dieses Jahr gemacht?", "weg": "wi-f35"},
 {"id": "sta2", "drole": "statistiker", "satz": "Was hatten wir im November für Kosten?", "weg": "wi-f35"},
 {"id": "sta3", "drole": "statistiker", "satz": "Was ist im November unterm Strich übrig geblieben?", "weg": "wi-f34"},
 {"id": "sta8", "drole": "statistiker", "satz": "Was kostet uns Musterstadt Gbf?", "weg": "wi-f35"},
