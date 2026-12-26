@@ -13,13 +13,17 @@ const BLATT = (() => {
     return (RM = { zeile: Math.min(hoch, Math.max(96, Math.min(h ? h + 14 : 148, 176))), halb: Math.max(200, u ? Math.min(hoch, unter(u) + 76) : Math.min(hoch + (S.haus ? 120 : 40), Math.max(hoch, kn))), gross: p - 8 }); };
   { let q = 0; new MutationObserver(() => { if (!q && (S.haus || S.smart) && RUHET.an() && an()) q = requestAnimationFrame(() => { q = 0; if (!Z) { RM = null; setze(); } }); }).observe($('tafelR'), { childList: true, subtree: true }); }
   const mass = st => { if (RUHET.an()) return ruhig()[st]; const p = platz(); return st === 'zeile' ? 52 + (s.querySelector('.tun>.haupt') ? 68 : 0) : st === 'gross' ? p - 8 : Math.round(Math.min(p - 200, Math.max(280, p * .46))); };
+  /* Ein Tipp hat die Tafel neu gebaut: Die Höhe des Blatts wird im selben Bild gestellt, aber erst, wenn der Browser es ohnehin setzt. Mitten im Tipp gemessen, setzt er alles zweimal (am langsamen Telefon rund 30 ms) */
+  let BALD = 0; const setzeBald = st => { if (st) S.bl = st; if (!TIPP || !window.FERTIG) return setze(); if (!BALD) BALD = requestAnimationFrame(() => { BALD = 0; if (Z) return; VOLL.still = 1; let neu = 0; try { setze(); } finally { neu = VOLL.still === 2; VOLL.still = 0; } if (neu) { karteBald(); wecken(); } }); };
+  /* So hoch ist das Blatt: Nur drei Stellen brauchen die Zahl. Am Rahmen vererbt, rechnete der Browser für sie jedes Element der Seite neu (rund 2.000, am langsamen Telefon 45 ms) */
+  const BLH = [$('zeit'), $('meldung'), $('innen')], hoeheAn = v => BLH.forEach(e => { if (v == null) e.style.removeProperty('--blh'); else e.style.setProperty('--blh', v); });
   let zuletzt = '';
   function setze(st, neu = true) {
     if (st) S.bl = st; if (!HOCH.includes(S.bl)) S.bl = 'halb'; const war = r.dataset.blatt || '';
-    if (!an()) { if (war) { delete r.dataset.blatt; r.style.removeProperty('--bl'); s.style.height = ''; S.blp = 0; zuletzt = ''; } return; }
+    if (!an()) { if (war) { delete r.dataset.blatt; hoeheAn(null); s.style.height = ''; S.blp = 0; zuletzt = ''; } return; }
     const h = mass(S.bl), hk = Math.min(h, mass('halb')), p = (S.voll ? NAV() : 0) + (da() ? hk : 0), sig = [S.bl, h, p, S.voll].join();
     if (sig === zuletzt) return; zuletzt = sig; r.dataset.blatt = S.bl; s.style.height = h + 'px'; g.setAttribute('aria-label', SATZ[S.bl]); g.setAttribute('aria-expanded', String(S.bl !== 'zeile')); if (S.bl === 'zeile') s.scrollTop = 0;
-    if (S.blp !== p || r.style.getPropertyValue('--bl') !== p + 'px') /* S kommt nach neuen Daten aus der alten Seite mit, der Stil nicht (JUMEAU-3, 25.12.) */ { S.blp = p; r.style.setProperty('--bl', p + 'px'); if (VOLL.still) VOLL.still = 2; else if (neu && window.FERTIG) { lage(); akteure(); if (S.haus) innen(); } }
+    if (S.blp !== p || BLH[0].style.getPropertyValue('--blh') !== p + 'px') /* S kommt nach neuen Daten aus der alten Seite mit, der Stil nicht (JUMEAU-3, 25.12.) */ { S.blp = p; hoeheAn(p + 'px'); if (VOLL.still) VOLL.still = 2; else if (neu && window.FERTIG) { lage(); akteure(); if (S.haus) innen(); } }
   }
   /* Am Telefon liegen Ebenen und kurze Meldung über allem, sonst auf der Karte */
   const platzieren = () => { const z = KL.matches ? r : $('stadt'); ['ebenen', 'toast'].forEach(i => { const e = $(i); if (e.parentElement !== z) z.appendChild(e); }); const f = $('fassung'); if (f) (KL.matches ? s : document.body).appendChild(f); };
@@ -42,10 +46,10 @@ const BLATT = (() => {
     const zieh = q => { const t = q.touches[0], dy = t.clientY - y0; if (s.scrollTop > 0) return los(); if (dy > 64 && dy > 1.5 * Math.abs(t.clientX - x0)) { los(); setze('halb'); } };
     z.addEventListener('touchmove', zieh, { passive: true }); ['touchend', 'touchcancel'].forEach(n => z.addEventListener(n, los)); }, { passive: true });
   /* ---------- Die Tafel hat neuen Inhalt ---------- */
-  let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); RM = null; if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
-    const neu = [S.haus, S.einst, S.auto, S.folgen, S.live ? 1 : 0, S.tour ? 1 : 0].join('|'), war = ort; ort = neu; if (!Z) setze(war && war !== neu ? 'halb' : ''); return o; };   /* ein anderer Ort: halb, damit man die Stadt oder das Haus sieht */
+  let ort = ''; const tafelAlt = tafelR; tafelR = function (...x) { const o = tafelAlt(...x); if (RUHE.nachTafel) RUHE.nachTafel(); RM = null; if (!an()) return o; const h = $('tafelR').querySelector('h2'); g.firstChild.textContent = h ? h.textContent : '';
+    const neu = [S.haus, S.einst, S.auto, S.folgen, S.live ? 1 : 0, S.tour ? 1 : 0].join('|'), war = ort; ort = neu; if (!Z) setzeBald(war && war !== neu ? 'halb' : ''); return o; };   /* ein anderer Ort: halb, damit man die Stadt oder das Haus sieht */
   const um = () => { platzieren(); vergiss(); zuletzt = ''; setze(); }; Q.addEventListener('change', um); KL.addEventListener('change', um); addEventListener('resize', () => { vergiss(); setze(); });
-  { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
+  { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG && !BALD) setze(); return o; }; }
   um(); setTimeout(platzieren);   /* die Fassung kommt erst mit ende.js */ return { an, setze };
 })();
 /* ---------- Der Finger wird sofort beantwortet ----------

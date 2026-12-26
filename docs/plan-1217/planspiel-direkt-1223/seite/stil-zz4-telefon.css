@@ -1,6 +1,7 @@
 /* ---- C2-PREMIUM-TELEFON: das Planspiel in der Hand ----
    Hoch (bis 950 breit): Die Seite rollt nicht mehr. Oben die Stadt, unten eine Tafel mit drei Höhen (blatt.js), darunter die vier Ansichten am Daumen.
    Quer (bis 520 hoch): links die Stadt, rechts die Tafel. Maße und Farben kommen aus stil-zz0-grund.css. */
+@property --blh{syntax:'<length>';inherits:false;initial-value:0px}   /* Höhe des Blatts, gesetzt in blatt.js */
 #griff{display:none}
 @media(max-width:950px){
 #rahmen{--k:52px;--nav:calc(56px + env(safe-area-inset-bottom,0px));--rand:16px}
@@ -97,17 +98,17 @@ header:is([data-hat~=aus],#zband.d-aus) .tour .kurz{position:absolute;width:1px;
 #rahmen #folgK,#rahmen.voll #folgK{top:calc(var(--ob,0px) + 56px);left:var(--a3);right:auto;bottom:auto;max-width:none;min-height:36px;height:36px;padding:0 var(--a3);white-space:nowrap;font-size:12.5px;border-radius:var(--r2)}
 
 /* Zeit: eine Zeile über der Tafel. --bl = so hoch steht die Tafel (blatt.js) */
-#rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--bl,0px) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
+#rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--blh) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
 #rahmen #los{width:40px;height:40px}#rahmen #los:after{content:"";position:absolute;inset:-4px}#rahmen #los{position:relative}
 #rahmen .uhr{min-width:56px}#rahmen .uhr small{font-size:12px;line-height:15px;letter-spacing:0;font-weight:500}#rahmen .uhr b{font-size:17px;line-height:20px;font-weight:600}
 #rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen .zvor .gleis{margin:20px 0 5px}#rahmen #zeit.zvor #jetztM:after{bottom:14px;line-height:14px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
 #rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
-#rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
+#rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--blh) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
 #rahmen.wochan #meldung{display:none!important}   /* eine vergangene Woche: Die Meldung von heute gehört nicht dazu */
 #rahmen.drin #zeit,#rahmen.drin #meldung,#rahmen.drin #folgK{visibility:hidden!important}   /* nicht „display“: Die Marken der Zeitleiste brauchen ihre Breite, wenn du das Haus verlässt */
 
 /* Die Tafel */
-#rahmen #seite,#rahmen.voll.tafel #seite{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:var(--bl,46%);padding:0;border:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--p1);box-shadow:0 -1px 0 var(--haar),0 -16px 40px #0007;z-index:10;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;animation:none;transition:height .22s cubic-bezier(.2,.8,.2,1)}
+#rahmen #seite,#rahmen.voll.tafel #seite{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:46%;padding:0;border:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--p1);box-shadow:0 -1px 0 var(--haar),0 -16px 40px #0007;z-index:10;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;animation:none;transition:height .22s cubic-bezier(.2,.8,.2,1)}
 #rahmen.voll.tafel #seite{bottom:var(--nav)}
 #rahmen #seite::-webkit-scrollbar{display:none}
 #rahmen[data-blatt=gross] #seite,#rahmen.voll.tafel[data-blatt=gross] #seite{touch-action:pan-x pan-y}
@@ -127,7 +128,7 @@ header:is([data-hat~=aus],#zband.d-aus) .tour .kurz{position:absolute;width:1px;
 #rahmen #tafelR{min-height:calc(100% - 24px)}
 #rahmen #tafelR>.teil:first-child{padding-top:var(--a1)}
 /* Das Haus: die Zeichnung in der freien Fläche, der Titel steht in der Tafel */
-#rahmen #innen,#rahmen.voll.tafel #innen{inset:0;bottom:0;padding:0 0 calc(var(--bl,0px))}
+#rahmen #innen,#rahmen.voll.tafel #innen{inset:0;bottom:0;padding:0 0 calc(var(--blh))}
 #rahmen.voll #innen,#rahmen.voll.tafel #innen{padding-top:var(--ob)}
 #rahmen #innenKopf{padding:var(--a1) var(--rand) 0}
 #rahmen #innenKopf .split:first-child{min-height:44px}

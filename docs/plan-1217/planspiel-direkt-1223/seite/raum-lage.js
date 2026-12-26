@@ -15,7 +15,7 @@ const RAUML = (() => {
     bau: 'Diesen Schritt kann die App noch nicht.', termin: 'Noch ist Zeit. Nach der Frist steht es hier als überfällig.',
     spaet: 'Sie hält keine Arbeit auf.', offen: 'Sie hält keine Arbeit auf.', alt: 'Sie hält keine Arbeit auf.', stunden: 'Der Unterschied bleibt für den Lohn ungeklärt.', kenntnis: 'Hier ist nichts zu tun.',
   }, VORHER = new Set(['person', 'absage', 'zusage', 'plan', 'sakra', 'uhrzeit', 'termin']), LEER = [];
-  const tag = f => { const m = /(\d\d)\.(\d\d)\.(\d{4})/.exec(f || ''); return m ? +(m[3] + m[2] + m[1]) : 0; }, heute = () => tag(new Date(ZUSATZ.kern.jetzt * 60000).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }));
+  const tag = f => { const m = /(\d\d)\.(\d\d)\.(\d{4})/.exec(f || ''); return m ? +(m[3] + m[2] + m[1]) : 0; }, heute = () => { const j = ZUSATZ.kern.jetzt; if (HEUTE[0] !== j) HEUTE = [j, tag(new Date(j * 60000).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }))]; return HEUTE[1]; }; let HEUTE = [];
   /* Der Tag einer Sache: ihre Frist ; hat eine Schicht keine, gilt ihr eigener Tag */
   const dat = d => { const o = OBJ[d]; return tag(o.f) || (o.a === 'schicht' ? tag(o.u) : 0); };
   const tagT = n => { const s = String(n), j = String(heute()).slice(0, 4); return `${s.slice(6)}.${s.slice(4, 6)}.${s.slice(0, 4) === j ? '' : s.slice(0, 4)}`; }, tageG = o => +((/seit (\d+) Tag/i.exec(`${o.g || ''} ${o.k || ''}`) || [])[1] || 0), offenF = new WeakMap();
