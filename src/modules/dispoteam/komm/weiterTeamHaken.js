@@ -19,8 +19,11 @@ export function useRahmenMass(ref, da) {
 }
 
 export function useSacheEntwurf(faden, text, setText, darf = true, feld = null) {
-  const r = useReise(), jetzt = useRef(text); useEffect(() => { jetzt.current = text; }, [text]);
-  useEffect(() => { if (!darf || !r || r.gelegt || !r.faden || r.faden !== faden) return; reiseNachtragen(r.nr, { gelegt: true }); const t = entwurfFuer(r.sache, faden); if (t && !String(jetzt.current || "").trim()) { setText(t); if (feld) setTimeout(() => { if (feld.current) feldHoehe(feld.current, 120); }, 0); } }, [r, faden, darf, setText, feld]);   // was schon im Feld steht, bleibt
+  const r = useReise(), jetzt = useRef(text), neu = useRef(""); useEffect(() => { jetzt.current = text; }, [text]);
+  useEffect(() => {   // am Telefon ist der Chat noch verdeckt, wenn der Entwurf kommt : gemessen wird, sobald man das Feld sieht
+    const el = feld && feld.current; if (!el || !neu.current || text !== neu.current || typeof ResizeObserver !== "function") return undefined; const ro = new ResizeObserver(() => { if (!el.clientWidth) return; ro.disconnect(); neu.current = ""; window.requestAnimationFrame(() => feldHoehe(el, 120)); }); ro.observe(el); return () => ro.disconnect();
+  }, [text, feld]);
+  useEffect(() => { if (!darf || !r || r.gelegt || !r.faden || r.faden !== faden) return; reiseNachtragen(r.nr, { gelegt: true }); const t = entwurfFuer(r.sache, faden); if (t && !String(jetzt.current || "").trim()) { setText(t); neu.current = t; } }, [r, faden, darf, setText]);   // was schon im Feld steht, bleibt
 }
 
 /** Beim Aufbau von Team : der Chat, aus dem man wegging, oder null. */
