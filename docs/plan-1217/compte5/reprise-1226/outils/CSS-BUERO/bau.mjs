@@ -1,0 +1,6 @@
+import path from "node:path"; import fs from "node:fs"; import { execFileSync } from "node:child_process";
+const [root, dist] = process.argv.slice(2), cfg = dist + ".vite.mjs";
+fs.writeFileSync(cfg, `import basis from ${JSON.stringify(path.join(root, "vite.config.js"))};\nexport default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; return { ...c, cacheDir: ${JSON.stringify(dist + ".cache")} }; };\n`);
+execFileSync("npx", ["vite", "build", "--config", cfg, "--outDir", dist, "--emptyOutDir"], { cwd: root, stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_ANON_KEY: "bidon" } });
+const h = fs.readdirSync(path.join(dist, "assets")).some((f) => f.endsWith(".js") && /https:\/\/(?!bank\.)[a-z0-9]+\.supabase\.co/.test(fs.readFileSync(path.join(dist, "assets", f), "utf8")));
+console.log(h ? "HÔTE RÉEL, arrêt" : "bâti", dist); if (h) { fs.rmSync(path.join(dist, "index.html")); process.exit(1); }

@@ -1,0 +1,4 @@
+// Beide Sachen, die die Nacht misst : Tankbelege und Zusagen (erfundene Welt)
+const vor = (h) => new Date(Date.now() - h * 36e5).toISOString();
+export default async (db) => { const f = (id, regel, titel, inhaber, anzahl) => db.query("insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, daten, frist, schwere, inhaber) values ($1,'ereignis',$2,$2,$3,$4,$5,'rot',$6) on conflict (id) do nothing", [id, regel, titel, JSON.stringify({ anzahl }), vor(20), inhaber]).catch((x) => console.log("WELT2", x.message));
+  await f("ereignis:beleg_fehlt:gesamt", "beleg_fehlt", "Fehlende Tankbelege: 2", ["kraftstoff"], 2); if (process.env.ZUSAGEN) await f("ereignis:schicht_unbestaetigt:gesamt", "schicht_unbestaetigt", `Offene Zusagen: ${process.env.ZUSAGEN}`, ["einsatzleiter"], +process.env.ZUSAGEN); };
