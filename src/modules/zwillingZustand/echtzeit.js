@@ -7,7 +7,7 @@
 //  par les mêmes portes filtrées qu'avant. Le signal ne porte rien : aucune donnée ne passe par lui.
 //  Les minuteries restent le filet (canal refusé, hors ligne, démo). Clé éteinte : aucun abonnement.
 // ============================================================
-import { echoStillAn, signalDrossel } from "./echoStill.js";   // FIX-SERVEUR 16.12 : clé zwilling:echo_still_1216 (AUS : l'abonné d'hier)
+import { aufTabellen } from "../../data/tabellenKlingel1226.js"; import { echoStillAn, signalDrossel } from "./echoStill.js";   // FIX-SERVEUR 16.12 : clé zwilling:echo_still_1216 (AUS : l'abonné d'hier)
 
 export const ZWILLING_THEMA = "zwilling";
 
@@ -24,5 +24,6 @@ export function zwillingEchtzeit(beiSignal, { an = () => false, abonnieren = nul
   const los = (abo) => { if (!aus) weg = abo(ZWILLING_THEMA, [[ZWILLING_THEMA]], { beiNachricht: ruf }) || (() => {}); };
   if (abonnieren) los(abonnieren);
   else import("../../data/broadcast.js").then((m) => los(m.subscribeBroadcast)).catch(() => { /* le filet des minuteries reste */ });
-  return () => { aus = true; if (drossel) drossel.stop(); try { weg(); } catch { /* rien */ } };
+  const abTab = aufTabellen(/^zwilling_|^netz_motor_vorgaenge$/, ruf);   // 26.12.2026 (echtzeit:tabellen_1226) : aussi les ordres et les dossiers, que le thème « zwilling » n'annonce pas toujours
+  return () => { aus = true; abTab(); if (drossel) drossel.stop(); try { weg(); } catch { /* rien */ } };
 }

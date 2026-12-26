@@ -9,11 +9,13 @@
 //   ⑤ une personne vient d'enregistrer un réglage depuis la ville (« josan:einstellung-gespeichert », regeln/EinstellenEmpfang.jsx) : les tables des réglages sonnent tout de suite.
 //      Sans cela : 30 s pour une Frist, 5 min pour l'autonomie ou un objectif de profil, dont la base n'annonce rien (JUMEAU-1, 25.12.2026).
 //   ⑥ un réglage a changé sur un AUTRE appareil (signal « zwilling_einstellung », leitstand/einstellungSofort1225.js, clé zwilling:einstellung_sofort_1225) : les mêmes tables sonnent (JUMEAU-2).
+//   ⑦ le serveur dit le nom de la table changée (clé echtzeit:tabellen_1226, 26.12.2026) : elle seule est relue, tout de suite. Ce que la lecture de la ville écrit elle-même (EIGENES) garde la pause de ②.
 //  Le canal coupé : tout, chaque minute ; son retour, ou celui du réseau : tout, une fois. Un message perdu pendant une coupure n'est jamais rejoué.
 // ============================================================
 import { trifft } from '../direkt/lauf.js'
 import { namenAus } from '../direkt/ressourcen.js'
 import { kanalZustand } from '../../../lib/kanalstatus.js'
+import { aufTabellen } from '../../../data/tabellenKlingel1226.js'
 import { einstellungAbonnieren } from '../../zwillingRegler/leitstand/einstellungSofort1225.js'
 
 /** Une rafale : relue après RUHE_MS de calme, au plus tard FENSTER_MS après son début. NETZ_MS : l'heure, et tout si le canal est coupé.
@@ -26,6 +28,8 @@ export const ZWILLING_TABELLEN = Object.freeze(['zwilling_fakten', 'zwilling_kat
 export const ALLES = '*'
 export const EINGESTELLT = 'josan:einstellung-gespeichert'
 /** Les tables où vivent les réglages ; aucune autre n'est relue pour un réglage. */
+/** Ces tables peuvent être écrites pendant qu'on les lit (faits, propositions, étapes du réseau) : au plus une relecture par ZWILLING_MS. */
+export const EIGENES = /^(netz_motor_(aktionen|vorgaenge)|tagesbericht_netz_vorschlaege|papierkorb|zwilling_szenario)$/
 export const istEinstellung = (t) => /^(zwilling_|netz_|app_config$)/.test(t) && t !== 'zwilling_fakten'
 /** Un Teil qui dépend de l'heure le déclare ainsi : relu chaque minute. */
 export const UHR = 'uhr'
@@ -45,7 +49,7 @@ const FENSTER = () => (typeof window === 'undefined' ? null : window), DOK = () 
  * @param o.kanal      () => { status } | null : l'état du canal de l'app
  * @returns { stop, sofort, zustand, stumm }
  */
-export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null, zwilling = null, einstellung = einstellungAbonnieren, kanal = () => kanalZustand(KANAL), fenster = FENSTER(), dok = DOK(), jetzt = () => Date.now(), planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null, zwilling = null, einstellung = einstellungAbonnieren, tabellenRuf = aufTabellen, kanal = () => kanalZustand(KANAL), fenster = FENSTER(), dok = DOK(), jetzt = () => Date.now(), planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   const teil = tabellenAufteilen(tabellen, !!zwilling), offen = new Set(), weg = [], hatUhr = tabellen.includes(UHR), anfang = jetzt()
   let lebt = true, seit = 0, stummAm = anfang, vollAm = anfang, timer = null, netzTimer = null, kanalTimer = null, zTimer = null, zAm = -ZWILLING_MS, kanalDa = true, jeDa = false, Z = null
   const online = () => { const n = fenster && fenster.navigator; return !n || typeof n.onLine !== 'boolean' ? true : n.onLine }
@@ -68,6 +72,9 @@ export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null,
     const los = () => { zTimer = null; zAm = jetzt(); for (const t of teil.zwilling) klingel(t) }
     try { weg.push(zwilling(() => { if (lebt && zTimer === null) zTimer = planen(los, Math.max(0, zAm + ZWILLING_MS - jetzt())) })) } catch (e) { console.error(e) }
   }
+  const eigenAm = new Map()   // ⑦
+  if (tabellenRuf) weg.push(tabellenRuf(/^/, (namen) => { for (const t of namen) { if (!teil.stumm.includes(t) && !teil.zwilling.includes(t)) continue; if (!EIGENES.test(t)) { klingel(t); continue }
+    const n = jetzt(), wann = Math.max(n, (eigenAm.get(t) ?? -ZWILLING_MS) + ZWILLING_MS); if ((eigenAm.get(t) ?? 0) > n) continue; eigenAm.set(t, wann); if (wann === n) klingel(t); else planen(() => klingel(t), wann - n) } }))
   const hoer = (z, typ, f) => { if (!z || !z.addEventListener) return; z.addEventListener(typ, f); weg.push(() => z.removeEventListener(typ, f)) }
   hoer(fenster, 'online', () => { klingel(ALLES, 0); melden() }); hoer(fenster, 'offline', melden)
   hoer(fenster, 'josan:plan-gelesen', (e) => { for (const k of (e && e.detail && e.detail.keys) || []) for (const n of namenAus({ key: String(k) })) if (teil.schluessel.some((x) => trifft(x, n))) klingel(n, 0) })

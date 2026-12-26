@@ -4,7 +4,7 @@
 //  EIGENEN Meldungen gibt es (arbeitsunfaelle_eigene) — hier nur gelesen : wann, wo, gemeldet oder schon bearbeitet.
 //  Nichts Medizinisches (Hergang, Körperteil), nur auf Tippen geöffnet. Nicht lesbar = das wird gesagt, keine leere Liste.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { wannText } from "../logic.js";
@@ -15,12 +15,12 @@ export const UNFALL_GEMELDET = "gemeldet — wird bearbeitet";
 export default function MeineUnfaelle({ lesen = arbeitsunfallRepository.eigene, start = null }) {
   const [liste, setListe] = useState(start);
   const [fehler, setFehler] = useState(false);
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^arbeitsunfaelle$/); useEffect(() => {
     if (start) return undefined;
     let weg = false;
     Promise.resolve().then(lesen).then((l) => { if (!weg) setListe(Array.isArray(l) ? l : []); }, () => { if (!weg) setFehler(true); });
     return () => { weg = true; };
-  }, [lesen, start]);
+  }, [lesen, start, tabRunde]);
   if (fehler) return <p className="mx-info" data-anker="arbeitsunfall.eigene-fehler"><span>{tt("Deine früheren Unfallmeldungen sind gerade nicht lesbar.")}</span></p>;
   if (!liste || !liste.length) return null;
   return (

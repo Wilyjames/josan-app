@@ -7,6 +7,7 @@
 //  lui-même est le fait du serveur seul.
 //  Fiche : docs/schalter/lexoffice-tankbeleg-1201.md
 // ============================================================
+import { aufTabellen } from "../../data/tabellenKlingel1226.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
@@ -274,6 +275,7 @@ export const LEXOFFICE_FRISCH_MS = FRISCH_MS;
 export function lexofficeFrischAn() { try { return schalterAn(LEXOFFICE_FRISCH_SCHALTER) === true; } catch { return false; } }
 
 const abonnenten = new Set();
+aufTabellen(/^(kraftstoff_lexoffice_belege|geld_lexoffice_einspruch)$/, () => { if (stand) lexofficeVeraltet().catch(() => { /* la carte lue reste */ }); });   // 26.12.2026 (echtzeit:tabellen_1226) : une Freigabe faite ailleurs ; rien si rien n'est encore lu
 function melden(karte) { for (const fn of [...abonnenten]) { try { fn(karte); } catch { /* une carte démontée ne gêne pas les autres */ } } }
 /** S'abonner aux relectures ; rend la fonction de désabonnement. */
 export function lexofficeAbonnieren(fn) {

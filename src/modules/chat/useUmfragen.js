@@ -4,7 +4,7 @@
 //  les 30 s, quand le fil bouge, et après chaque geste (optimiste, puis la
 //  vérité du serveur). Le serveur juge ; un refus revient par onFehler.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRuf } from "../../lib/useTabellenRunde.js";
 import { UMFRAGE_TAKT_MS, umfragenKarte, naechsteWahl, wahlAnwenden, umfragenRepository } from "./umfragen.js";
 
 // 08.11.2026 · MJ-V2 (C.rel-dt is3x) : sous `nurLesen` (vue empruntée), « meine » et « eigene » viennent
@@ -34,7 +34,7 @@ export function useUmfragen(konvId, { aus = false, stand = 0, ichName = "", onFe
     const t0 = setTimeout(holen, 0);
     const t = setInterval(holen, UMFRAGE_TAKT_MS);
     return () => { clearTimeout(t0); clearInterval(t); };
-  }, [konvId, aus, stand, holen]);
+  }, [konvId, aus, stand, holen]); useTabellenRuf(/^ma_chat_umfrage/, holen, !!konvId && !aus);
   const von = useCallback((id) => (karte && id ? karte.get(id) || null : null), [karte]);
   const waehlen = useCallback(async (id, index) => {
     const u = von(id);
