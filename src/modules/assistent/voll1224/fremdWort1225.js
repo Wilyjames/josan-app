@@ -14,9 +14,13 @@ const ALLTAG = `nämlich normal verschieden privat beisammen kalender mitternach
 siebzehn achtzehn neunzehn zwanzig dreißig vierzig fünfzig sechzig hundert tausend wenigsten meisten nächsten letzten ersten frühesten spätesten weitesten längsten allererst allerlängst allermeist hinterm unterm überm vorm interesse interessieren erzähl erzählen schlagen schlägst vorschlag gefühl güterbahnhof hauptbahnhof bahnhof
 strecke tunnel bahnübergang zeitplan eigentlich überhaupt vielleicht wahrscheinlich ungefähr mindestens höchstens insgesamt zusammen irgendwann irgendwo irgendwas irgendwer jemand niemand sowohl beziehungsweise zwischendurch momentan aktuell derzeit inzwischen bisher bislang sofort gleich danach vorher nachher später früher trotzdem deshalb deswegen außerdem
 möglich nötig wichtig richtig falsch komisch schlimm schnell langsam einfach schwierig wirklich natürlich hoffentlich leider bestimmt sicher genau komplett vollständig fertig prozent durchschnitt schnitt anzahl summe hälfte drittel viertel dutzend paar minute sekunde stunde quartal halbjahr jahrzehnt himmel mensch menschen kollege kollegin
-heißen bedeuten berechnen überweisen aufwärmen rumstehen drinsteht drinstehen passieren funktionieren brauchen benutzen verwenden anschauen angucken nachgucken nachschauen kümmern schaffen glauben denken meinen wissen merken vergessen`.split(/\s+/u);
+heißen bedeuten berechnen überweisen aufwärmen rumstehen drinsteht drinstehen passieren funktionieren brauchen benutzen verwenden anschauen angucken nachgucken nachschauen kümmern schaffen glauben denken meinen wissen merken vergessen sonnabend neujahr neujahrstag silvester heiligabend neulich kürzlich durchschnittlich durchschnittliche durchschnittlichen durchschnittlicher regelmäßig täglich wöchentlich monatlich jährlich stempel nachtdienst frühdienst spätdienst tagdienst`.split(/\s+/u);
 const PARTIZIP = /^(?:ab|an|auf|aus|ein|zu|nach|vor|mit|rum|herum|rein|raus|rauf|runter|hin|her|heim|zurück|zusammen|davon|weg|über|unter|um|durch|los|fest|frei|fertig|krank|voll|nieder|weiter|vorbei|dazu|drin|hoch|dran|rom|rum\p{L}?)?ge\p{L}{2,}(?:t|en|n|te|ten|ter|tes|ene?[rnms]?)$/u, STEIGERUNG = /(?:igst|lichst|test|längst|größt|kürzt|höchst|kleinst|schlimmst|teuerst|billigst|neuest|ältest)(?:e[nrsm]?)?$/u, ZU_VERB = /^(?:ab|an|auf|aus|ein|nach|vor|mit|her|hin|raus|rein|weg|zurück|zusammen)zu\p{L}{3,}n$/u;
 const ZAHLWORT = /(?:und(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)(?:st\p{L}*)?|zehnt?\p{L}{0,2}|hundert|tausend)$/u, ORT_END = /(?:bahnhof|straße|allee|hausen|heim|stadt|dorf|ingen|burg|berg|tal|bach)$/u;
+/** « Januarwoche », « Dezembertag », « Freitagnacht » : eine Zeit, keine Sache. */
+const ZEITWORT = /^(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|sonnabend|neujahr|silvester|weihnacht|oster|pfingst|feiertag)s?(?:woche|tag|nacht|abend|morgen|früh|mittag|wochenende|schicht|dienst|montag|sonntag|ferien)\p{L}{0,2}$/u;
+/** Kleingeschrieben ist es nur dann eine Sache, wenn ein Begleiter davor steht (« das fahrtenbuch ») ; sonst ist es meist ein Verb oder ein Eigenschaftswort (« hingsteckt », « agschaut », « am vollsten »). */
+const BEGLEITER = /^(?:die|der|den|dem|das|ein\p{L}*|kein\p{L}*|welche\p{L}*|unser\p{L}*|mein\p{L}*|viele|alle|für|von|mit|ohne|nach|zu[mr]?|im|am|wieviele?)$/u;
 let WISSEN = null;
 function wissen() {
   if (WISSEN) return WISSEN; const alle = new Set(), je = new Map(); const dazu = (t) => { for (const w of worte(t)) { const s = stamm(w); if (s.length >= 3) alle.add(s); alle.add(w); } };
@@ -31,13 +35,14 @@ export function kenntWort(w0) {
   for (let d = -max; !ja && d <= max; d += 1) for (const v of je.get(`${s[0]}${s.length + d}`) || []) if (abstand(s, v, max) <= max) { ja = true; break; } if (GEMERKT.size > 4000) GEMERKT.clear(); GEMERKT.set(w, ja); return ja;
 }
 /** Die Sache im Satz, die Wily nirgends kennt, so wie sie gesagt wurde ; sonst « ». `namen` : Personen, Orte, Häuser, Kunden, Artikel, Wagen. */
-export function fremdesWort(satz, namen = []) {
+export function fremdesWort(satz, namen = [], schrift = null) {
+  const klar = schrift ? new Set(worte(schrift)) : null;   // Z0 26.12 : steht das Wort im hochdeutschen Satz nicht mehr, hat Wily es verstanden (« Lohnkoschda »)
   const s = String(satz == null ? "" : satz), eigen = new Set(worte(namen.join(" ")).flatMap((w) => [w, stamm(w)])), W = [...s.matchAll(/[\p{L}]+/gu)].map((m) => m[0]);
   for (let i = 0; i < W.length; i += 1) {
-    const g = W[i], w = glatt(g), gross = /^\p{Lu}/u.test(g) && i > 0, davor = i ? glatt(W[i - 1]) : ""; if (w.length < 7 || eigen.has(w) || eigen.has(stamm(w)) || PARTIZIP.test(w) || STEIGERUNG.test(w) || ZU_VERB.test(w) || ZAHLWORT.test(w) || ORT_END.test(w)) continue;
+    const g = W[i], w = glatt(g), gross = /^\p{Lu}/u.test(g) && i > 0, davor = i ? glatt(W[i - 1]) : ""; if (w.length < 7 || eigen.has(w) || eigen.has(stamm(w)) || PARTIZIP.test(w) || STEIGERUNG.test(w) || ZU_VERB.test(w) || ZAHLWORT.test(w) || ZEITWORT.test(w) || ORT_END.test(w) || (davor === "am" && /sten$/u.test(w)) || (klar && !klar.has(w))) continue; if (!gross && i && !BEGLEITER.test(davor)) continue;
     if ([...eigen].some((n) => n.length >= 5 && (w.includes(n) || (n[0] === w[0] && Math.abs(n.length - w.length) <= 2 && abstand(w, n, 2) <= 2)))) continue;   // « Musterstadter », « modelingen »
-    if (!gross && /e?n$/u.test(w) && !/(?:ungen|schaften|heiten|keiten|ionen|stellen|karten|listen|ketten|zeiten|stunden|scheinen|ausweisen|büchern|plänen|kosten|gebühren|ferien|daten)$/u.test(w) && !/^(?:die|der|den|dem|das|ein\p{L}*|kein\p{L}*|welche\p{L}*|unser\p{L}*|mein\p{L}*|viele|alle|für|von|mit|ohne|nach|zu[mr]?|im|am|wieviele?)$/u.test(davor)) continue;   // klein geschrieben und auf -en : meist ein Verb
-    if (!gross && (/^(?:be|ver|er|ent|zer)\p{L}{3,}t$/u.test(w) || /(?:elt|ert)$/u.test(w))) continue; if (/^(?:zu|sich|wir|ich|sie|er|es|ihr)$/u.test(davor) && /(?:en|t|e)$/u.test(w) && !gross) continue; if (kenntWort(w)) continue; return g;
+    if (!gross && /e?n$/u.test(w) && !/(?:ungen|schaften|heiten|keiten|ionen|stellen|karten|listen|ketten|zeiten|stunden|scheinen|ausweisen|büchern|plänen|kosten|gebühren|ferien|daten)$/u.test(w) && !BEGLEITER.test(davor)) continue;   // klein geschrieben und auf -en : meist ein Verb
+    if (!gross && (/^(?:be|ver|er|ent|zer)\p{L}{3,}t$/u.test(w) || /(?:elt|ert)$/u.test(w))) continue; if (/^(?:zu|sich|wir|ich|sie|er|es|ihr)$/u.test(davor) && /(?:en|t|e)$/u.test(w) && !gross) continue; if (kenntWort(w) || (/sch[td]/u.test(w) && kenntWort(w.replace(/sch(?=[td])/gu, "s")))) continue; return g;   // « Lohnkoschda » : die Kosten
   }
   return "";
 }

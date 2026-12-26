@@ -7,5 +7,9 @@ export const platz = () => stand;
 export const wilyDa = () => stand.da;
 export const platzAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
 export function gastMelden() { setzen({ da: true }); return () => setzen({ da: false }); }
+/** Aus der Stadt zurück (planspielFassung/josan/dossierPost.js) : wer von Smart in Team losging, kommt wieder in « Frag Wily » an. Einmal ; danach öffnet Team wie immer. */
+let heim = false;
+if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("josan-dossier-zurueck", (e) => { const z = e.detail && e.detail.zurueck; heim = !!z && z.view === "showroom" && z.reiter === "wily"; });
+export const heimNehmen = () => { const war = heim; heim = false; return war; };
 /** `knoten` : l'élément de Team où le chat se dessine ; null : le chat est fermé. */
 export function platzGeben(knoten, zurueck = null) { if (stand.knoten !== knoten || stand.zurueck !== zurueck) setzen({ knoten: knoten || null, zurueck: knoten ? zurueck : null }); }

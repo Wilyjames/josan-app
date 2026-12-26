@@ -12,6 +12,7 @@
 //  Rouge avant la correction : aucune bulle n'était un composant gardé (0 sur 300).
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import NachrichtFeld from "../NachrichtFeld.jsx";   // 26.12 : das Schreibfeld der Fäden
 
 const rt = { hooks: [], i: 0 };
 vi.mock("react", async (orig) => {
@@ -47,7 +48,7 @@ function elemente(k, aus = []) {
 const tt = (x) => x;   // comme en production : App.jsx passe le `tt` du module i18n, toujours le même
 function rendern() { rt.i = 0; return elemente(TeamFil({ aktiv: AKTIV, name: "Ich", michId: "ma-13", tt })); }
 const bullen = (baum) => baum.filter((e) => e.type && e.type.$$typeof === MEMO);
-const saisie = (baum) => baum.find((e) => e.type === "input" && e.props["aria-label"] === "Nachricht");
+const saisie = (baum) => baum.find((e) => e.type === NachrichtFeld && e.props["aria-label"] === "Nachricht");
 /** Ce que React fait d'une bulle entre deux rendus : vrai = gardée (aucun rendu). */
 const gehalten = (vor, nach) => vor.map((b, i) => b.type === nach[i].type && b.type.compare(b.props, nach[i].props) === true);
 
