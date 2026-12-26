@@ -7,6 +7,7 @@
 //   · une lecture qui ne donne plus que la copie de l'appareil (direkt/frisch.js) est dite TOUT DE SUITE, sans attendre la fin : un passage dans un serveur
 //     tombé dure une demi-minute. `weg` : une lecture est tombée ; la bühne demande au serveur s'il répond avant de dire que la liaison est coupée ;
 // ============================================================
+import { werDaMarke } from '../../../lib/verfuegbarkeit/wirksam1226.js'   // « Wer ist da? » : ein neues Wort der Einsatzleitung löst auch eine unberührte Simulation ab
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
 import { mitEilweg } from '../direkt/eilweg.js'
 import { ersteWelle, eiligAlles, nachgerechnet } from '../direkt/wellen.js'
@@ -71,7 +72,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
-    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L, ...(s.spaet ? { halb: true } : {}) }
+    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L, ...(s.spaet ? { halb: true } : {}), ...(werDaMarke() === undefined ? {} : { da: werDaMarke() }) }
     const n0 = performance.now(); ruf(gib, stand); messen({ name: 'senden', ms: performance.now() - n0 }, s.eil ? 'psf1:' : 'psf:'); arbeitet(false)
     if (langsam && namen.size) { const n = spaeter([...namen]); namen = new Set(); if (n.length) D.geaendert(n) }   // les Teile lents suivent, une fois
   }
