@@ -177,3 +177,5 @@ But : 200 ms au bureau, 500 ms au téléphone. Seule Absicherung dépasse encore
 **Correction du 26.12.** Sur la page réunie, Machbarkeit met de 349 à 452 ms à 1440 selon la mesure, pas 200. La page de LOTS-VILLE sans mes changements met autant (346 à 427). Autres mesures du 26.12. au bureau : Empfehlung 398, Mehrkosten 345, Absicherung 623. Au téléphone, seule Absicherung (783) dépasse 500. Cause de l'écart pas trouvée : **ouvert**.
 
 Ce qui a changé : le moteur calcule quatre fois plus vite, réponse pareille à l’octet près sur toutes les questions de la grande semaine (avant les réparations de calcul ci-dessus). La réponse qu’attend la vue ouverte est calculée avant les autres. Une vue qui attend sa première réponse la montre tout de suite ; avant, elle pouvait attendre 0,4 seconde de plus.
+
+**Machbarkeit, réparé le 26.12.** Le temps partait dans le démarrage du calculateur, qui attendait les données. Il démarre maintenant avant. À 1440, trois mesures : avant 366, 404, 379 ms ; après 172, 181, 192 ms. À 390, pas de gain mesuré : 316 à 404 avant, 318 à 419 après. Page ea07e6600ea, pas encore posée.
