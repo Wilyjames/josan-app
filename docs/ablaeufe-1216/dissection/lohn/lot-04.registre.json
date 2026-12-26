@@ -381,7 +381,7 @@
    ]
   },
   "src/modules/lohn/lohnMonatQuelle.js": {
-   "lignes": 206,
+   "lignes": 222,
    "tranches": [
     [
      1,
@@ -402,6 +402,11 @@
      202,
      206,
      "Changement depuis le registre, relu le 25.12 (diff entier) : useAbwesendQuellen lit Anträge, Freigaben et Abschlüsse sous lohn:abwesend_sofort_1224 ; tant qu'une lecture manque ou tombe, la carte reste telle quelle."
+    ],
+    [
+     207,
+     222,
+     "Changement depuis le registre, relu le 2026-12-26 (diff entier) : useDurchfuehrungStand écoute les constats et les Zusagen et ne compte que si leur contenu a changé ; le mois ouvert se recalcule alors avec le nouvel état au lieu de garder celui d'avant"
     ]
    ]
   },

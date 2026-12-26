@@ -598,7 +598,7 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
       expect(src, `${f} nomme nkFristUeberschritten`).toMatch(/nkFristUeberschritten:/);
       // ET IL LIT VRAIMENT LE REGISTRE : une clé posée à `undefined` sans
       // lecture rendrait « nicht gemessen » en silence.
-      expect(src, `${f} lit le registre`).toMatch(/nichtkonformitaetenRepository\.liste\(\)/);
+      expect(src, `${f} lit le registre`).toMatch(/nkListeGelesen\(\)/);   // K7 26.12 : die Lesung, die ihren Ausfall sagt
       expect(src, `${f} passe par la lecture pure`).toMatch(/nkOffeneSchritte\(/);
     }
     // Et les deux noms sont ceux que les règles lisent : une source mal nommée

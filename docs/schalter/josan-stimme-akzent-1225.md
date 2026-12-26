@@ -45,3 +45,5 @@ DANS L'APP, les 15 questions neuves : 13 textes exacts. Avec bruit, 8 questions 
 **Pas prouvé** : la vraie voix du Chef, un vrai micro, un vrai chantier. Un accent fabriqué n'est pas un vrai accent. Encore mal entendu : « Wer kann heute einspringen? ».
 
 **Quatrième lot, 26.12., même clé : les phrases courtes des Mitarbeiter** (`src/lib/stimme/kernSatz1226.js`). « Ich bin krank » était entendu « Ewig gern ». Si aucune phrase de la maison n'est sûre, l'appareil réécoute le même son avec environ 90 phrases seulement (krank, getankt, Tankbeleg, Schaden, zu spät, Schicht bestätigen, Urlaub, Material fehlt, Unfall, Handschuhe, Vorschuss). Sûr : la phrase. Pas sûr : deux boutons. Un montant ou une durée n'est repris que si l'écoute libre l'a aussi entendu, sinon deux boutons.
+
+**26.12., même clé :** la liste courte a 231 phrases dans l'App der Mitarbeiter (86 au bureau), voir `josan-ohr-server-1225.md`.
