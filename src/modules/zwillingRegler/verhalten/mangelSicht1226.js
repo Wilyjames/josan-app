@@ -5,6 +5,7 @@
 // ============================================================
 import { funktionKlar } from "./abdeckungBefund1214.js";
 import { ohneFunktionSatz, pruefSatz } from "../../../lib/verfuegbarkeit/mangel1226.js";
+export { ohneFunktionSatz as ohneFunktionText } from "../../../lib/verfuegbarkeit/mangel1226.js";   // so heißt es im Blatt « Wer ist da? » (A4)
 
 const L = (x) => (Array.isArray(x) ? x : []), TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], kw = (w) => `KW ${String(w.kw).padStart(2, "0")}`;
 const tagText = (iso) => `${TAG[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${iso.slice(8)}.${iso.slice(5, 7)}.`;
