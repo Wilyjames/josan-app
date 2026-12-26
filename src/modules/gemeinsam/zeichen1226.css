@@ -4,12 +4,14 @@
 .antrag-ic:not(#_)>.sec-ic{display:inline-flex;width:auto;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff}
 /* Kosten & Erlöse, am Rechner : die Tage einer Baustelle stehen nebeneinander, nicht jeder auf einer eigenen Zeile über die ganze Breite ; die Teile einer Zahl bleiben eine volle Zeile. Am Telefon bleibt die Tabelle. */
 @media (min-width:641px){
-.shell .content .tbl.bst-days:not(#_){display:block;width:100%}
-.shell .content .tbl.bst-days:not(#_)>:is(thead,tbody){display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:1.5rem}
+.shell .content .tbl.bst-days:not(#_){position:relative;display:block;width:100%}
+.shell .content .tbl.bst-days:not(#_)>:is(thead,tbody){display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));column-gap:1.5rem}
 .shell .content .tbl.bst-days:not(#_) tr{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;background:none}
 .shell .content .tbl.bst-days:not(#_) :is(th,td){display:block;width:auto;padding:.5rem 0;background:none;border:0;border-radius:0;box-shadow:none}
 .shell .content .tbl.bst-days:not(#_) tr{border:0;border-bottom:1px solid var(--linie-weich)}
-.shell .content .tbl.bst-days:not(#_):not(#_)>thead>tr>th{background:none}
+/* der Kopf steht bei jedem Tag (data-kopf), für Vorlesegeräte bleibt der echte Tabellenkopf */
+.shell .content .tbl.bst-days:not(#_):not(#_)>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shell .content .tbl.bst-days:not(#_) td[data-kopf]::before{content:attr(data-kopf);margin-inline-end:.75rem;color:var(--tx-muted);font-size:.8125rem;font-weight:450}
 .shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile{grid-column:1/-1}.shell .content .tbl.bst-days:not(#_)>tbody>.zt-zeile>td{flex:1 1 auto;min-width:0}
 }
 .zeichen-punkt{display:inline-block;width:.5rem;height:.5rem;margin-inline-end:.25rem;border-radius:50%;vertical-align:.08em;background:var(--st-ok,#2E7D4F)}

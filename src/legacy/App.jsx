@@ -17438,7 +17438,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Eingegangen")}</th></tr></thead>
               <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);
                 const zk1=`kasten:${r.wi}|${r.bi}|${k}`;return(<React.Fragment key={k}><tr><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
-                  <td className="r">{T.ein?<Zahl za={za} k={zk1} s="ein">{euro(T.ein)}</Zahl>:"–"}</td>
+                  <td className="r" data-kopf={tt("Eingegangen")}>{T.ein?<Zahl za={za} k={zk1} s="ein">{euro(T.ein)}</Zahl>:"–"}</td>
                   {/* n°6 : Lohn, Kraftstoff, Pauschalen et +/− se lisent dans la Statistik */}
                   </tr><ZahlTeileZeile spalten={2} {...zf} k={zk1}/></React.Fragment>);})}
               </tbody></table></div>

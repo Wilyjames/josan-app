@@ -2,6 +2,7 @@
 // „Rest vorher → nachher“ und das Warnschild „bezahlt, nicht vom Konto“.
 // Die Regeln stehen in ../urlaubGenehmigung.js; hier wird nur gelesen und gezeigt.
 import { tt } from "../../../i18n.js";
+import { zeichen } from "../../gemeinsam/SecIkone.jsx";
 import { vorschauZeile } from "../urlaubGenehmigung.js";
 
 export function UrlaubVorschauZeile({ v, id }) {
@@ -10,7 +11,7 @@ export function UrlaubVorschauZeile({ v, id }) {
   return (
     <div className="fns" data-testid="antrag-urlaub-vorschau" data-id={id} data-art={v.art}
       style={{ marginTop: 4, ...(warn ? { color: "var(--amber, #b45309)", fontWeight: 600 } : {}) }}>
-      🏖 {tt(vorschauZeile(v))}
+      {zeichen("🏖")} {tt(vorschauZeile(v))}
     </div>
   );
 }
