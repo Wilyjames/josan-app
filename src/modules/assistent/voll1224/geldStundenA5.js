@@ -1,6 +1,6 @@
 // WILY HANDELN (A5, 25.12.2026) — vier Aufträge des Lohns, die der Schirm schon kann : eine Ist-Zeit oder Pause korrigieren, die Ist-Zeiten einer Woche freigeben, einen Vorschuss eintragen, einen Vorschuss löschen.
 // Jede Tür ist die des Moduls (Zeiterfassung, Anträge) : sie prüft das Recht, den abgeschlossenen Monat und ob inzwischen jemand anderes etwas geändert hat. Nichts geschieht ohne « Ja ».
-import { abzugTeil, monatPasst } from "./abzugMonat1226.js";
+import { jeder } from "./alleJe1226.js"; import { abzugTeil, monatPasst } from "./abzugMonat1226.js";
 import { txt, klein, nein, stand, kwIm, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, monatText, kurz, wer, tagWort } from "./geldHilfe.js";
 import { berlinTag, berlinTagPlus, isoDay, dayDate } from "../../../lib/dates.js";
@@ -118,7 +118,7 @@ const KEINE_FRAGE = (s) => !/\?\s*$/u.test(s), ZEITWORT = /\b(?:arbeitszeit(?:en
 export const STUNDEN_GESTEN = Object.freeze([
   { id: "ist-aendern", titel: "Arbeitszeit korrigieren", auftrag: "aufgabe-zuweisen", ansichten: ["lohnauto", "lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:korrigier\S*|änder\S*|berichtig\S*|setz\S*|trag\S*)\s+(?:bitte\s+)?(?:die\s+|den\s+)?(?:geleisteten?\s+)?(?:arbeitszeit(?:en)?|ist-?\s?zeit(?:en)?|stunden|pausen?)\b/iu, passt: (s) => KEINE_FRAGE(s) && !GELDWORT.test(s) && !/\b(?:abfahrt|treffpunkt|schicht\s+auf|baustelle\s+auf)\b/iu.test(s), lesen: istLesen },
   { id: "ist-frei", titel: "Arbeitszeiten freigeben", auftrag: "aufgabe-zuweisen", ansichten: ["lohnauto", "lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gib|gebe?)\b.*\bfrei\b|^(?:die\s+|alle\s+)*(?:ist-?\s?zeiten|stunden|arbeitszeiten)\b.*\bfreigeben\b/iu, passt: (s) => KEINE_FRAGE(s) && ZEITWORT.test(s) && !GELDWORT.test(s) && !/\b(?:lohn|löhne|abrechnung\w*|urlaub\w*)\b/iu.test(s), lesen: freiLesen },
-  { id: "vorschuss-neu", titel: "Vorschuss eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:trag|erfass|buch|vermerk|notier)\S*\b.*\bvorschuss\b/iu, passt: KEINE_FRAGE, lesen: vorNeuLesen },
+  { id: "vorschuss-neu", titel: "Vorschuss eintragen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:trag|erfass|buch|vermerk|notier)\S*\b.*\bvorschuss\b/iu, passt: KEINE_FRAGE, lesen: jeder(vorNeuLesen, { lesen: { vorschuesse: (o) => vorschuesse(o) }, je: /^Betrag$/u }) },
   { id: "vorschuss-weg", titel: "Vorschuss löschen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:lösch|streich|entfern|stornier|nimm)\S*\s+(?:den|einen|der|diesen)?\s*(?:doppelten\s+)?vorschuss\b/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:abzug|vom\s+lohn)\b/iu.test(s), lesen: vorWegLesen },
 ]);
 export const istStundenOrdre = (s) => STUNDEN_GESTEN.some((g) => g.re.test(s) && (!g.passt || g.passt(s)));
