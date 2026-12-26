@@ -12,7 +12,14 @@
 Mon tableau complet, point par point (155 points) : `docs/plan-1217/planspiel-direkt-1223/prets/AUDIT-JUMEAU-3.md`. Mes images : `prets/bilder-JUMEAU-3/`.
 
 ## 0. État du 26.12.2026, 15:55 (fenêtre JUMEAU-3 du nouveau compte) : à lire d'abord
-**DERNIER ÉTAT, 17:32** : page `1bd2d090415510f48e16b36e5dbdb3ad4d00c600` (`c4/jumeau3-naechster5-seite-1226`) et app `baba9442530b8c0e6b5b156fc09c0c2e9eadb2e9` (`c4/jumeau3-naechster5-app-1226`), ensemble, un commit chacun sur 234d4ab0ac7 et 5a13cfe067e de LOTS-VILLE. Page à rebâtir dans l'app.
+**DERNIER ÉTAT, 18:30** : page `3286843b545f7d1a82d2609c706313f384b3a6ee` (`c4/jumeau3-naechster6-seite-1226`) et app `19099a5257375f0a0e0396631dc72c911fc16a16` (`c4/jumeau3-naechster6-app-1226`), ensemble, un commit chacun sur la tête gelée de LOTS-VILLE (30a833949b7 et 32ee7fc057b). Page à rebâtir dans l'app, kern.js identique.
+- Le Dossier et Wily disent le même nombre ; « In der Stadt zeigen » laisse le Dossier ouvert. Image dans l'app à 390 : `l91`.
+- « nicht einsetzbar » seulement avec une Sperre, aussi dans le tutoriel et le Handbuch allemand. Autres langues du Handbuch : pas faites. Point 4 de SMART-4 (Nachweis médical dans « Was fehlt …? ») : pas fait.
+- test-95 40/40, 41/41, 41/41 ; test-71 34/34 et 31/31 ; test-66 (390) 20/20. Vitest 8539/8540, le rouge (`innen-real-1220`, empreintes) l'est aussi sans mon commit. Clé éteinte : pas rejouée sur ces shas.
+- Train 68, même correction : app `a70ce9f776c34734a0e50ff09a044d84839d0833`, source de la page `3cc99c6193b9fc2eae987014d2c79d61c735b66f`. Série finie : seuls test-23 (1440) et test-33 rouges, déjà connus dans mon banc. Remplace 6734f1f5f29.
+- Reste : remarques de MA-TELEFON (« Fristen 2 » et « 6 überfällig » à expliquer, texte coupé de « Als Nächstes », noms petits à 360), puis partie 5, points 6 à 15 (13 fait).
+
+**État de 17:32** : page `1bd2d090415510f48e16b36e5dbdb3ad4d00c600` (`c4/jumeau3-naechster5-seite-1226`) et app `baba9442530b8c0e6b5b156fc09c0c2e9eadb2e9` (`c4/jumeau3-naechster5-app-1226`), ensemble, un commit chacun sur 234d4ab0ac7 et 5a13cfe067e de LOTS-VILLE. Page à rebâtir dans l'app.
 - Sans Sperre, un Nachweis est « Erinnerung, Person bleibt einsetzbar » ; avec Sperre « nicht einsetzbar als … ». Lu dans `verwaltung.js#sperreVon` et `hilfe.js#gesperrt`, champ `sp` du cas. Vaut aussi clé éteinte : une « Pflicht » sans Sperre ne compte plus « in Gefahr ». Relecture demandée à SMART-4 (Nachweis médical non lisible : pas joué).
 - Carte au téléphone : 8 points d'air, aucun nom ne touche l'autre. Images `l87` à `l90`.
 - test-95-leitstand 40/40 (1440), 41/41 (390, 360) ; test-81 20/20 aux trois largeurs. Vitest : 7070 sur 7071 ; le rouge (`innen-real-1220`, empreintes) l'est aussi sans mon commit.
