@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:806) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:333)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
