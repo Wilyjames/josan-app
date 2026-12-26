@@ -2105,7 +2105,7 @@ export async function seedeDemoKoordination(jetztD = new Date()) {
       zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
       refTabelle: "kraftstoff_anfragen", refId: null, erledigtAm: null, createdAt: vor(2), updatedAt: vor(1) },
     { id: "td-auto-dok", besitzerRolle: "verwaltung", besitzerId: null,
-      titel: "Dokument abgelaufen — Mitarbeiter nicht planbar", beschreibung: "Ein Voraussetzungs-Dokument ist abgelaufen; Verlängerung anfordern.",
+      titel: "Dokument abgelaufen, bitte erneuern", beschreibung: "Ein Voraussetzungs-Dokument ist abgelaufen; Verlängerung anfordern.",
       prioritaet: "kritisch", deadline: vor(1), status: "offen", quelle: "auto_vorschlag",
       zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
       refTabelle: "ma_dokumente", refId: null, erledigtAm: null, createdAt: vor(3), updatedAt: vor(3) },

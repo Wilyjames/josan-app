@@ -18,19 +18,19 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
   {
     id: "vw-wer-ist-planbar", profil: P, modul: "Nachweise", ic: "🪪", sicht: "dokumente", minuten: 3,
     titel: "Sehen, wer nicht planbar ist, und warum",
-    wozu: "Ein fehlender oder abgelaufener Pflichtnachweis sperrt eine Person für ihre Funktionen. Du siehst es, bevor die Planung es merkt.",
+    wozu: "Ist die Sperre eingeschaltet, sperrt ein abgelaufener Pflichtnachweis eine Person für ihre Funktionen. Du siehst es, bevor die Planung es merkt.",
     schritte: [
       { id: "uebersicht", anker: "verwaltung.uebersicht", geste: "lesen",
         satz: "Die Übersicht stellt jeden Mitarbeiter gegen jeden Dokumenttyp. Eine Zelle ist ein Nachweis mit seinem Stand." },
       { id: "gesperrt", anker: "verwaltung.uebersicht.gesperrt", geste: "lesen",
-        satz: "„Gesperrt“ neben einem Namen heißt: ein Pflichtnachweis fehlt oder ist abgelaufen. Für diese Funktionen ist die Person nicht planbar." },
+        satz: "„Gesperrt“ neben einem Namen heißt: Für einen fehlenden oder abgelaufenen Pflichtnachweis ist die Sperre eingeschaltet. Für diese Funktionen ist die Person nicht planbar." },
       { id: "vorschau", anker: "vorschau.verwaltung", geste: "lesen",
         satz: "Die Vorschau zeigt die Nachweise, die bald ablaufen, und die Schichten, die sie betreffen." },
       { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen",
         satz: "Ein Tipp auf eine Zeile öffnet den Unterlagenkasten dieser Person." },
       { id: "dokument", anker: "verwaltung.dokument", geste: "lesen", satz: "Jeder Nachweis steht mit Typ, Datum und Stand. Die Farbe des Kastens folgt dem Stand." },
       { id: "status", anker: "verwaltung.dokument.status", geste: "lesen",
-        satz: "Die Pastille sagt, wie lange er noch gilt. Dreißig Tage vorher warnt die App, sieben Tage vorher sperrt sie." },
+        satz: "Die Pastille sagt, wie lange er noch gilt. Dreißig Tage und sieben Tage vorher warnt die App. Nach dem Ablauf sperrt er nur mit eingeschalteter Sperre." },
     ],
     merke: [
       "Gesperrt ist kein Urteil über die Person. Es sagt, welcher Nachweis fehlt.",

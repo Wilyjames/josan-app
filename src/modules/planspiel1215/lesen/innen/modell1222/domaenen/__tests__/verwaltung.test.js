@@ -35,6 +35,8 @@ describe("Verwaltung : sind die Nachweise für die Woche gültig?", () => {
     expect(M({})).toEqual({ ja: false, fuer: [] }); expect(M({ hinweisFuer: ["100 SI"] })).toEqual({ ja: false, fuer: [] });
     expect(M({ verlangtFuer: ["100 SI"] })).toEqual({ ja: true, fuer: ["Sicherungsposten"] }); expect(M({ pflicht: true })).toEqual({ ja: true, fuer: [] }); expect(M({}, {}, { sperrt: true })).toEqual({ ja: true, fuer: [] });
     expect(M({ verlangtFuer: ["100 SI"], pflicht: true }, { sperreAus: true })).toEqual({ ja: false, fuer: [] }); expect(M({}, { gesperrt: undefined })).toEqual({ ja: null, fuer: [] });
+    // SMART-4 : la porte a tourné et ne ferme pas (Ausnahme) ; un papier pour Sakra seulement, la personne placée comme Sipo cette semaine : fermée comme Sakra quand même
+    expect(M({ pflicht: true }, {}, { sperrt: false })).toEqual({ ja: false, fuer: [] }); { const V = { typen: [{ id: "t9", name: "Schein", pflicht: false, verlangtFuer: ["150 SA"] }], dokumente: [D("d1", "m1", "t9", "2026-12-15")], gesperrt: [] }, als = (f) => { const e = ein({ personen: [], verwaltung: V }); return von(modell({ ...e, gelesen: { ...e.gelesen, schichten: e.gelesen.schichten.map((s) => ({ ...s, funktionen: [f] })) } }), "dokument:d1").sperre.ja; }; expect([als("100 SI"), als("150 SA")]).toEqual([true, false]); }
     expect(M({ pflicht: true }, {}, { ablaufAm: "2028-01-01", status: "geprueft" })).toBeUndefined();
   });
   it("Austritt dans la semaine avec une Schicht après : bloqué", () => {

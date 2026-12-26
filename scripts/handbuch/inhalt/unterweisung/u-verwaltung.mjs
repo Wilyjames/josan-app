@@ -36,9 +36,9 @@ export default {
   pflichten: [
     {
       titel: "Dokumente und Scheine",
-      sub: "ein abgelaufener Schein sperrt einen Menschen",
+      sub: "mit Sperre hält ein abgelaufener Schein einen Menschen auf",
       lead: true,
-      txt: "Ein Pflichtdokument, das abgelaufen oder ungeprüft ist, macht den Mitarbeiter für alle Funktionen unplanbar. Das ist gewollt, es schützt ihn und den Betrieb. Es bedeutet aber auch, dass eine vergessene Prüfung einen Menschen ohne Arbeit lässt.",
+      txt: "Ein Pflichtdokument, das abgelaufen oder ungeprüft ist, macht den Mitarbeiter für alle Funktionen unplanbar, wenn die Sperre eingeschaltet ist. Ohne Sperre ist es eine Erinnerung. Die Sperre ist gewollt, es schützt ihn und den Betrieb. Es bedeutet aber auch, dass eine vergessene Prüfung einen Menschen ohne Arbeit lässt.",
       breitBild: ["uwd__verwaltung__dokumente", "Übersicht aller Mitarbeiter und aller Dokumenttypen."],
       punkte: [
         "Sieh die Liste „läuft demnächst ab“ wöchentlich durch und kündige rechtzeitig an, was erneuert werden muss.",

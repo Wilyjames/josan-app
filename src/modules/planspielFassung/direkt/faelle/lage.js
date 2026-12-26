@@ -40,7 +40,7 @@ const ohneNachweis = 'Dann gibt es auch keinen Leistungsnachweis.'
  * `wen(x)` : [combien, un, plusieurs] derrière le titre · `folge(std, x)` : ce qui arrive si personne ne fait rien · `ursache(x)` : la clé de regroupement.
  */
 /** Regel des Chefs (23.12.) : ohne Sperre kein Blockieren. Ohne Sperre ist ein fehlender oder abgelaufener Nachweis eine Erinnerung. */
-const sperreSatz = (s) => (s && s.ja === false ? 'Erinnerung: Die Person bleibt einsetzbar, für diesen Nachweis gilt keine Sperre.' : null)
+const sperreSatz = (s) => (!s ? null : s.ja === false ? 'Erinnerung: Die Person bleibt einsetzbar, für diesen Nachweis gilt keine Sperre.' : s.ja == null ? 'Ob für diesen Nachweis eine Sperre gilt, ist nicht gelesen.' : null)
 const SORTEN = {
   'Niemand eingeteilt': { schicht: 1, ersatz: 1, quelle: 'Wochenplan', folge: (h) => `${h ? `${h} fallen aus` : 'Die Schicht fällt aus'}. ${ohneNachweis}`, ursache: (x) => `besetzung:${slug(x.f.baustelle)}` },
   'Stelle unbesetzt': { schicht: 1, ersatz: 1, quelle: 'Wochenplan', folge: (h) => `Das Team ist nicht vollständig${h ? `: ${h} fallen aus` : ''}.`, ursache: (x) => `besetzung:${slug(x.f.baustelle)}` },
