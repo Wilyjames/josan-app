@@ -690,7 +690,7 @@
 {"schluessel":"weitesterweg","satz":null,"kopf":"Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.","statt":"Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."},
 {"schluessel":"kundenwunsch","satz":null,"kopf":"Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.","statt":"Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."},
 {"schluessel":"kundenbesuch","satz":null,"kopf":"Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.","statt":"Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."},
-{"schluessel":"schulungskosten","satz":null,"kopf":"Was alle Schulungen im Jahr zusammen kosten, rechne ich nicht aus.","statt":"Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."},
+{"schluessel":"schulungskosten","satz":null,"kopf":"Was Schulungen zusammen kosten: Die Summe ist nicht berechnet.","statt":"Gebuchte Kosten stehen in der Statistik bei den Kosten unter „Ausbildung“, je Monat."},
 {"schluessel":"ohnenachweis","satz":null,"kopf":"Eine feste Anweisung für diesen Fall steht nicht in der App.","statt":"Ruf die Einsatzleitung an, bevor die Person arbeitet. Wem ein Nachweis fehlt, sage ich dir. Frag mich: „Welche Nachweise laufen demnächst ab?“"},
 {"schluessel":"zufriedenheit","satz":null,"kopf":"Zufriedenheit und Stimmung misst die App nicht.","statt":"Reklamationen und offene Anträge sage ich dir."}
 ]
