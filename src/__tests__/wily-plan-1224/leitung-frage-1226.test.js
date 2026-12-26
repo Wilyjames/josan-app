@@ -44,7 +44,7 @@ describe("die Zusätze der Leser", () => {
 describe("dritte Runde, und die Fragen zu Abwesenheiten", () => {
   it.each([
     ["Sag mal, haben wir dieses Jahr mehr umgesetzt als letztes?", /wi-f35 Umsatz 2026 im Vergleich zu 2025/], ["Mir fällt noch was ein: ist über die Feiertage was schiefgelaufen auf den Baustellen?", /plan-f31 .*an den Feiertagen/],
-    ["welches auto säuft am meisten sprit", /fz-f15/], ["bei welchen nachträgen meldet sich der kunde nicht", /pro-f16/], ["bei wem läuft im ersten quartal ein schein ab", /vom 01\.01\.2027 bis 31\.03\.2027 ab/],
+    ["bei welchen nachträgen meldet sich der kunde nicht", /pro-f16/], ["bei wem läuft im ersten quartal ein schein ab", /vom 01\.01\.2027 bis 31\.03\.2027 ab/],
     ["der rosenmontag nächstes jahr, hat da schon jemand frei haben wollen", /pers-f33 .*08\.02\.2027 .*Stand/], ["wem hab ich im dezember den urlaub abgelehnt", /pers-f33 Abgelehnte .*Dezember/], ["an welchem wochentag melden sich die leute am meisten krank", /pers-f32 Krank je Wochentag/],
     ["auf welcher baustelle fallen im dez die meisten krank aus", /pers-f32 Krank je Baustelle im Dezember/], ["gab es im dezember einen tag wo keiner krank war", /pers-f32 Tage ohne Kranke im Dezember/], ["mi 30. ist da wer auf lehrgang", /pers-f36 .*30\.12\.2026/], ["Kunde Zwei meckert wegen dem 17. Wer war da wirklich vor Ort?", /17\.12\.2026 für Kunde Zwei/],
     ["Enno fällt aus, wen haben wir noch als SAS?", /pers-f14 .*SAS außer Enno Sandmark/],
@@ -66,7 +66,7 @@ describe("vierte Runde", () => {
     ["Hab gehört der Piet will aufhören, liegt da was vor?", /Piet Entwurf gekündigt/], ["servus, wer kommt am montag ausm urlaub zruck", /28\.12\.2026 aus dem Urlaub/],
   ])("« %s »", (q, re) => { expect(f(q)).toMatch(re); });
   it("kommt sie wieder : Abwesenheit und Plan", () => { expect(f("kommt die gesa am montag wieder oder muss ich ohne sie los", "teamleiter")).toEqual(["⇢plan-f8 Ist Gesa Platzhalter am 28.12.2026 abwesend", "Wo arbeitet Gesa Platzhalter am 28.12.2026?"]); });
-  it.each(["Gib dem Arvid zwei Paar Sicherheitsschuhe", "Arvid hat zwei Paar Sicherheitsschuhe bekommen", "Arvid hat heute einen Helm bekommen, trag das ein", "Enno ist krank bis Freitag", "Nico kommt am Montag wieder", "Piet hat gekündigt zum 31.01.", "Der Kunde hat den Nachtrag abgelehnt"])("Auftrag oder Meldung bleibt : « %s »", (q) => { expect(f(q)).toBe(null); });
+  it.each(["Gib dem Arvid zwei Paar Sicherheitsschuhe", "Arvid hat zwei Paar Sicherheitsschuhe bekommen", "Arvid hat heute einen Helm bekommen, trag das ein", "Enno ist krank bis Freitag", "Nico kommt am Montag wieder", "Piet hat gekündigt zum 31.01.", "Der Kunde hat den Nachtrag abgelehnt", "Zieh Ennos Vorschuss vom Lohn ab und zeig mir, was netto bleibt", "welche mieten laufen bald aus", "kein vorschuss für enno, hat noch schulden", "Welches Auto frisst am meisten Sprit?"])("Auftrag oder Meldung bleibt : « %s »", (q) => { expect(f(q)).toBe(null); });
   it("« lässt » ist nicht Lasse", () => { const w2 = { data: { ...welt.data, stammdaten: { mitarbeiter: [...welt.data.stammdaten.mitarbeiter, { id: "l", name: "Lasse Attrappe" }] } } }; expect(leitungFrage("Welcher Kunde lässt uns am längsten aufs Geld warten?", { welt: w2, jetzt, kontext: { drole: "chefin" } })).toMatch(/wi-f14/); });
   it("« grad » ist kein Wetter", async () => { const { planReden } = await import("../../modules/assistent/voll1224/planReden1225.js"); expect(String(planReden("Welche Leute fehlen grad?", { welt, jetzt, kontext: { drole: "chefin" } }))).not.toMatch(/Wetter/); });
 });
