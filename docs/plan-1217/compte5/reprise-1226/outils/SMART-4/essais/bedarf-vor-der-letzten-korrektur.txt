@@ -1,0 +1,72 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/__tests__/josan-handeln-1223/bedarf-1226.test.js (5 tests | 2 failed) 3370ms
+   × die Sache mit der Zahl ist der Bedarf, das Datum sein « bis » 2333ms
+   × ohne « noch » und ohne « bis » bleiben die älteren Karten : PSA bestellen, Verlust buchen 189ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/josan-handeln-1223/bedarf-1226.test.js > die Sache mit der Zahl ist der Bedarf, das Datum sein « bis »
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "Es fehlen in Testdorf BÜ zwei neue Funkgeräte",
+    {
+-     "f": undefined,
+-     "id": "bedarf",
+-     "satz": "Lege den Bedarf für Testdorf BÜ an: 2 neue Funkgeräte",
++     "f": {
++       "art": "praezisierung",
++       "gesten": [],
++       "kurz": true,
++       "saetze": [
++         {
++           "kopf": true,
++           "text": "Verstanden: Funkgeräte fehlt.",
++         },
++         {
++           "text": "Soll ich der Materialwirtschaft Bescheid geben?",
++         },
++       ],
++       "sprache": "de",
++       "vorschlaege": [
++         {
++           "frage": "Weise der Materialwirtschaft eine Aufgabe zu: Funkgeräte fehlt, bitte Ersatz bereitstellen, bis 26.12.2026",
++           "text": "Ja, Bescheid geben",
++         },
++       ],
++     },
++     "id": null,
++     "satz": "Es fehlen in Testdorf BÜ zwei neue Funkgeräte",
+    },
+  ]
+
+ ❯ src/__tests__/josan-handeln-1223/bedarf-1226.test.js:8:731
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |baenke| src/__tests__/josan-handeln-1223/bedarf-1226.test.js > ohne « noch » und ohne « bis » bleiben die älteren Karten : PSA bestellen, Verlust buchen
+AssertionError: expected undefined to be 'psa_bestellen' // Object.is equality
+
+- Expected:
+"psa_bestellen"
+
++ Received:
+undefined
+
+ ❯ src/__tests__/josan-handeln-1223/bedarf-1226.test.js:17:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 263 passed (265)
+   Start at  11:48:39
+   Duration  266.64s (transform 55.50s, setup 2.66s, import 66.99s, tests 382.04s, environment 1ms)
+
