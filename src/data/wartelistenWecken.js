@@ -12,6 +12,7 @@ export const LISTEN = [
   ["josan:material:uebergabe:warten:", () => import("../modules/material/uebergabeWarten.js")],
   ["josan:fuhrpark:schaden:warten:", () => import("../modules/fuhrpark/schadenWarten.js")],
   ["josan:chat:kanal:warten:", () => import("../modules/chat/kanalWarten.js")],
+  ["josan:ln:sakra:warten:", () => import("../modules/ln/sakraWarten1226.js")],   // Z3 26.12 : ein Wort im Sakra-Kanal, ohne Netz getippt
   ["josan:chat:reaktion:warten:", () => import("../modules/chat/reaktionWarten.js")],
   ["josan:chat:eingang:warten:", () => import("../modules/chat/eingangWarten.js")],   // MA-3 24.12 : l'avis d'arrivée d'une demande faite sans réseau
   ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],

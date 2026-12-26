@@ -39,6 +39,8 @@ export const SERVER_JOBS = Object.freeze([
   "zwilling-nacht",
   // 25.12 : posés avec 20261224016200, 017800, 019100, 019200
   "zwilling-ersatz", "zwilling-geprueft-weg", "zwilling-vorwarnung", "tagesbericht-frist-erinnern",
+  // 26.12 : posé avec 20261226010300 (éteint sans dateien:nacht_1226)
+  "dateien-nacht",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 

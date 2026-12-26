@@ -56,7 +56,7 @@ export function schnellNeu({ zeige, porten = {} }) {
   const eine = async (stand, jetzt, mitWegen, woche = null) => {
     const nr = ++lauf, gilt = () => lebt && nr === lauf; if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return;
     M ||= p.laden(); const m = await M; await p.atmen(); if (!gilt()) return;
-    const WO = woche || wocheRechnen(m, stand, jetzt); await p.atmen();   // du Worker de la liste si elle est venue avec : la relire ici bloquait l'écran
+    const WO = woche || await wocheRechnen(m, stand, jetzt); await p.atmen();   // du Worker de la liste si elle est venue avec : la relire ici bloquait l'écran
     if (!gilt() || !WO.gelesen) return;
     const antworten = new Map(), bild = () => { const r = faelleAusWoche({ M: m, WO, stand, jetzt, antworten }); if (gilt()) zeige({ faelle: r.faelle, nichtGelesen: [], vorlaeufig: true }, jetzt); return r; };
     const { faelle, gruppen } = bild(); if (!mitWegen || !faelle.length || !gilt()) return;

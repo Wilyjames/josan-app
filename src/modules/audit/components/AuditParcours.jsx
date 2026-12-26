@@ -39,7 +39,7 @@ import { anzeigeTag, berlinTag, berlinZeit, isoTageLesbar } from "../../../lib/d
 import { clean } from "../../../lib/format.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°7/n°8 (projekte:fix_gros3_1208, AUS = comme avant) */
 import { MAILLON_STAND, luecken, mappeFuerPaket } from "../../../lib/audit/auditMappe.js";
 import { DB_ANFORDERUNGEN } from "../../../lib/audit/db-anforderungen.js";
-import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH, AUDIT_ARTEN,
 } from "../../../data/repositories/auditMappe.js";
@@ -95,7 +95,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden });
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   const quellen = quellenQ.data || null;
   const nks = nkQ.isError ? null : (Array.isArray(nkQ.data) ? nkQ.data : null);
   const tag = heute || berlinTag(new Date());

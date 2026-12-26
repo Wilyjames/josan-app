@@ -40,10 +40,11 @@ export function beginnWort(um, jetzt) {
  * @param o.eigene     { n, was, frist } nur für ein Profil, das nicht leitet : was es selbst entscheiden kann. undefined : das Profil leitet.
  * @param o.betrieb    false : dieses Profil sieht den Betrieb nicht (Mitarbeiter). Dann steht darüber auch kein Satz.
  * @param o.naechster  { was, um } der nächste Punkt, wenn nichts in Gefahr ist
+ * @param o.ueberfaellig { n, was } was im Betrieb überfällig ist, die erste Sache mit Namen: Dann heißt es nicht „Alles läuft“
  * @returns { ton: 'rot'|'gelb'|'gut'|'frage', kopf, folge, n, min, laufen, erste }
  */
 const satzEnde = (s) => String(s).replace(/([^.!?])$/, "$1.");
-export function lageSatz({ gelesen = true, teil = false, gefahr = [], wartet = [], eigene, betrieb: zeigtBetrieb = true, naechster = null, jetzt }) {
+export function lageSatz({ gelesen = true, teil = false, gefahr = [], wartet = [], eigene, betrieb: zeigtBetrieb = true, naechster = null, ueberfaellig = null, jetzt }) {
   const g = L(gefahr).filter((s) => da(s.von) && (!da(s.bis) || s.bis > jetzt)).sort((a, b) => a.von - b.von), n = g.length, min = g.reduce((m, s) => m + (s.min || 0), 0);
   const laufen = g.filter((s) => s.von <= jetzt).length, erste = g.find((s) => s.von > jetzt) || null, mind = teil ? "Mindestens " : "";
   const rot = `${mind}${mehrzahl(n, "Schicht", "Schichten")} in Gefahr`, gemein = { n, min, laufen, erste: erste ? erste.von : null };
@@ -59,6 +60,9 @@ export function lageSatz({ gelesen = true, teil = false, gefahr = [], wartet = [
   }
   if (teil) return { ton: "frage", kopf: "Im Wochenplan ist nichts in Gefahr", folge: "Ein Teil der Daten ist nicht gelesen. Es kann mehr sein.", ...gemein };
   const w = L(wartet).filter((s) => s.von > jetzt).sort((a, b) => a.von - b.von);
+  // Überfälliges und „Alles läuft“ passen nicht zusammen: Dann laufen nur die Schichten (Chef-Bild, 26.12.2026)
+  const spaet = ueberfaellig && ueberfaellig.n > 0 ? ueberfaellig : null;
+  if (spaet) return { ton: "gelb", kopf: "Die Schichten laufen", folge: [spaet.n === 1 && spaet.was ? satzEnde(`Überfällig: ${spaet.was}`) : `${spaet.n.toLocaleString("de-DE")} ${spaet.n === 1 ? "Sache ist" : "Sachen sind"} überfällig${spaet.was ? `, zuerst: ${spaet.was}` : ""}.`, w.length ? `Bei ${mehrzahl(w.length, "Schicht", "Schichten")} fehlt noch eine Zusage.` : ""].filter(Boolean).join(" "), ...gemein };
   if (w.length) return { ton: "gelb", kopf: "Alles läuft", folge: `Bei ${mehrzahl(w.length, "Schicht", "Schichten")} fehlt noch eine Zusage. ${w.length === 1 ? "Sie" : "Die erste"} beginnt ${beginnWort(w[0].von, jetzt)}`.replace(/([^.])$/, "$1."), ...gemein };
   return { ton: "gut", kopf: "Alles läuft", folge: naechster && naechster.was ? `Nächster Punkt: ${naechster.was}${da(naechster.um) && naechster.um > jetzt ? `, ${beginnWort(naechster.um, jetzt)}` : ""}`.replace(/([^.])$/, "$1.") : "Diese Woche ist nichts offen.", ...gemein };
 }
