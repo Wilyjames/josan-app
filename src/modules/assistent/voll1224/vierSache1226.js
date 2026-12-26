@@ -24,7 +24,7 @@ export function sacheAusStand(stand, dinge) {
   return null;
 }
 /** Der ganze Name im Satz ; sonst der Vorname oder das erste Wort, wenn es nur auf eine Sache passt. */
-function sacheAusSatz(satz, dinge) {
+export function sacheAusSatz(satz, dinge) {
   const s = ` ${klein(satz).replace(/[^\p{L}\p{N}-]+/gu, " ").trim()} `, hat = (n) => !!n && s.includes(` ${klein(n).replace(/[^\p{L}\p{N}-]+/gu, " ").trim()} `), ganz = dinge.filter((d) => hat(d.name) || hat(d.auch)).sort((a, b) => b.name.length - a.name.length);
   if (ganz.length) return ganz.length === 1 || ganz[0].name.length > ganz[1].name.length ? ohneAuch(ganz[0]) : null;
   const erst = einer(dinge, (d) => { const w = klein(d.name).split(/[\s-]+/u)[0]; return w.length > 3 && !/^(?:bahnhof|gleis|strecke|tunnel|brücke|baustelle|muster)$/u.test(w) && (s.includes(` ${w} `) || s.includes(` ${w}s `)); }); return erst ? ohneAuch(erst) : null;
@@ -33,8 +33,8 @@ function sacheAusSatz(satz, dinge) {
  *  Ein gesagter Satz → { app, tut, sache } ; `sache` null : nur die Anwendung, oder `unklar` : der Name passt auf nichts oder auf mehrere (dann fragt Wily).
  *  `null` : der Satz will nicht weiter, er geht seinen Weg.
  */
-export function weiterGesagt(satz, { stand = null, welt = {}, tag = null } = {}) {
-  const dinge = dingeMitNamen(welt), r = andereApp(satz, { namen: dinge.map((d) => d.name) }); if (!r) return null;
+export function weiterGesagt(satz, { stand = null, welt = {}, tag = null, dinge = dingeMitNamen(welt) } = {}) {
+  const r = andereApp(satz, { namen: dinge.map((d) => d.name) }); if (!r) return null;
   if (r.sache === "nichts") return { app: r.app, tut: r.tut, sache: null };
   if (r.sache === "das") { const sache = sacheAusStand(stand, dinge); return { app: r.app, tut: r.tut, sache, ...(sache ? {} : { unklar: "das" }) }; }
   const sache = sacheAusSatz(satz, dinge); return { app: r.app, tut: r.tut, sache: sache && tag ? { ...sache, tag } : sache, ...(sache ? {} : { unklar: "name" }) };
