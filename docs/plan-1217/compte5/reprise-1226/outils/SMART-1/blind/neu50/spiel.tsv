@@ -1,0 +1,59 @@
+w_chefin	chefin	Wer ist heute krank?
+n01	chefin	was hat der zwilling heut nacht eigentlich alles selber gemacht un was liegt noch bei mir
+n02	chefin	also beim urlaub soll der autopilot nix mehr alleine entscheiden, nur noch vorschlagen gell
+n03	chefin	jeden montag in der früh um sieben will ich wissen wer krank is und welche rechnungen überfällig sin, richt mir das ein
+n04	chefin	ja das vom sverre kannst durchwinken
+n05	chefin	Was muss ich heute unbedingt noch entscheiden, bevor das Jahr rum ist?
+n06	chefin	schreib mal als ziel rein fürs erste quartal hundertachtzigtausend umsatz
+n07	chefin	wochenbericht... steht da was drin was mir weh tut
+n08	chefin	wo klemmts denn grad zwischen büro und einsatzleitung, wer wartet da auf wen
+n09	chefin	Schreib dem ganzen Team, dass ich mich für den Einsatz über Weihnachten bedanke und alle gut ins neue Jahr kommen sollen.
+w_einsatzleiter	einsatzleiter	Wer ist heute krank?
+n10	einsatzleiter	sag ma dem fuhrpark ich brauch bis dienstag nen ersatz für den bus 5 sonst steh ich in modellingen blöd da
+n11	einsatzleiter	warum will der zwilling den joris nach testdorf schicken versteh ich net
+n12	einsatzleiter	die vorschläge für probeheim nimm alle an bis auf den mitm arvid
+n13	einsatzleiter	mach ne gruppe auf für übungstal mit linus elif und piet und schreib gleich rein treffpunkt montag halb sechs am tor
+n14	einsatzleiter	der dario soll noch die absperrung in beispielhausen fotografiern, am besten bis morgen mittag
+n15	einsatzleiter	Welche Aufgaben, die ich verteilt habe, sind seit mehr als einer Woche offen?
+n16	einsatzleiter	tagesbericht von gestern fehlt mir noch musterstadt, stupf den der den schreiben muss mal an
+n17	einsatzleiter	hat die chefin zu dem nachtrag scho was gsagt oder hängt des noch
+w_fuhrpark	fuhrpark	Wer ist heute krank?
+n38	fuhrpark	nee nich der enno, gib die aufgabe mitm ölwechsel vom kombi 3 der alba
+n39	fuhrpark	macht der autopilot tüv termine selber oder muss ich da immer noch hinterher sein
+n40	fuhrpark	Bitte den Wochenbericht vom Fuhrpark für diese Woche an die Chefin schicken, aber lass die Tankkosten raus.
+n41	fuhrpark	tüv warnung kommt mir zu spät mach da sechs wochen draus
+w_lohn	lohn	Wer ist heute krank?
+n34	lohn	fehlt mir von der einsatzleitung noch was für die dezemberabrechnung
+n35	lohn	schreib dem piet er kriegt den vorschuss erst im januar aber nett bitte
+n36	lohn	sieht der teamleiter eigentlich die stundensätze von seine leut
+n37	lohn	Leg der Chefin die Zulage von 150 Euro für Cleo Musterfeld zur Freigabe vor.
+w_master	master	Wer ist heute krank?
+n46	master	der joris kommt nich mehr rein, passwort vergessen, schick dem nen neuen zugang
+n47	master	Nimm Bruno Probst-Probe das Recht, Rechnungen zu sehen, alles andere bleibt.
+n48	master	welche daueraufträge laufen grad überhaupt, und is da einer dabei der nie was liefert
+n49	master	stell mal dunkel
+n50	master	Welche Abteilung hat für letzte Woche noch keinen Bericht abgegeben?
+w_material	material	Wer ist heute krank?
+n42	material	wer hat des bild von der kaputten bake reingstellt un wann war des
+n43	material	Ist meine Bestellung über die 20 Handlampen inzwischen freigegeben?
+n44	material	frag ma in der verwaltung nach ob der mietvertrag vom übungsbagger verlängert wird, ich muss des wissen vorm einunddreißigsten
+n45	material	Stopp den Zwilling beim Nachbestellen, bis die Inventur am 8. Januar durch ist.
+w_qm	qm	Wer ist heute krank?
+n30	qm	stehn in den tagesberichten von der woche irgendwo beinahunfälle drin
+n31	qm	einsatzleitung soll mir ne stellungnahme zu dem mangel in testdorf geben, bis mittwoch, un die maßnahme bleibt solang offen
+n32	qm	Der digitale Zwilling darf bei ablaufenden Nachweisen die Erinnerungen ab sofort selbst verschicken.
+n33	qm	mach ma ne aufgabe wegen dem audit
+w_teamleiter	teamleiter	Wer ist heute krank?
+n18	teamleiter	bericht für heut: vier mann da, regen ab zehn, zwei warnleuchten kaputt, sonst alles ruhig
+n19	teamleiter	kannste das foto von vorhin dem bruno schicken
+n20	teamleiter	hab ich was verpasst in der gruppe, war den ganzen tag im loch
+n21	teamleiter	des mitm absperrgitter hab ich gmacht kannst abhaken
+n22	teamleiter	wer im büro is eigentlich zuständig wenn mir einer ohne g25 aufm platz steht
+n23	teamleiter	die schrift is so klein ich seh nix mach größer
+w_verwaltung	verwaltung	Wer ist heute krank?
+n24	verwaltung	Verschieb bitte meine Aufgabe mit der Pension Probe auf den 4. Januar und setz sie auf dringend.
+n25	verwaltung	wieviel hat die alba grad aufm tisch, kann die noch was nehmen
+n26	verwaltung	die stunden von kw 51 sin jetz komplett, gib des an den lohn weiter
+n27	verwaltung	Ab wie vielen Tagen Verzug geht bei uns die erste Mahnung raus, und wo kann man das umstellen?
+n28	verwaltung	heft die nachricht mit den neuen parkplätzen oben an damit nich dauernd einer fragt
+n29	verwaltung	Erstell mir den Abteilungsbericht der Verwaltung für Dezember als PDF.
