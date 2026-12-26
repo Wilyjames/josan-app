@@ -5,7 +5,7 @@ if [ -n "$(git diff --name-only --diff-filter=U | xargs -r grep -lE '^(<<<<<<<|>
 node scripts/smart-assistent-1223/komplemente.mjs | tail -1; node scripts/zwilling-fichen-index.mjs | tail -1
 node scripts/v10/lauf4/liens.mjs --plan | tail -1
 CH=$( (git diff --name-only HEAD -- src scripts docs; git ls-files -o --exclude-standard src scripts docs) | sort -u); echo "$CH" | xargs -d '\n' -r ls -d 2>/dev/null | grep -vE '\.(png|jpg|gz|bin|onnx)$' | xargs -d '\n' -r grep -lE '^(<<<<<<<|>>>>>>>) ' && { echo MARQUES; exit 1; }
-JS=$(echo "$CH" | grep -E '\.(js|jsx|mjs)$' | grep -v gen.js | xargs -d '\n' -r ls -d 2>/dev/null); npx eslint --quiet -f json $JS 2>$S/eslint.err | python3 -c "
+JS=$(echo "$CH" | grep -E '\.(js|jsx|mjs)$' | grep -v gen.js | xargs -d '\n' -r ls -d 2>/dev/null); [ -z "$JS" ] || npx eslint --quiet -f json $JS 2>$S/eslint.err | python3 -c "
 import json,sys
 n=0
 for f in json.load(sys.stdin):
