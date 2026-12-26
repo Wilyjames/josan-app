@@ -9,7 +9,7 @@
 {"id": "s8", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "Haben für Montag schon alle aus meiner Kolonne bestätigt?", "sagt": "bestätigt", "nie": "Linus Tannreich|Cleo Musterfeld"},
 {"id": "s9", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "Wie ist der Treffpunkt am Montag in Musterstadt Gbf?", "sagt": "Treffpunkt Musterstadt Gbf"},
 {"id": "s10", "ort": "s", "wer": "Enno Sandmark", "soll": "karte", "text": "XX-UE 100 hat einen platten Reifen", "sagt": "Panne eintragen.*XX-UE 100"},
-{"id": "s11", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "Ist für Mittwoch noch jemand frei?", "sagt": "30\\. Dezember|30\\.12\\.2026", "still": true},
+{"id": "s11", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "Ist für Mittwoch noch jemand frei?", "sagt": "30\\. Dezember|30\\.12\\.2026"},
 {"id": "s12", "ort": "s", "wer": "Enno Sandmark", "soll": "karte", "text": "Ich brauche am 30.12. zwei Leute mehr in Musterstadt Gbf", "sagt": "Musterstadt Gbf.*30\\.12\\.|30\\.12\\..*Musterstadt Gbf"},
 {"id": "s13", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "ja hallo ich wollte fragen wer am montag der ansprechpartner in musterstadt gbf ist", "sagt": "Erfundene Bauleitung"},
 {"id": "s14", "ort": "s", "wer": "Enno Sandmark", "soll": "antwort", "text": "Fehlt bei mir noch ein Leistungsnachweis?", "sagt": "Enno Sandmark|Musterstadt Gbf|Leistungsnachweis"},

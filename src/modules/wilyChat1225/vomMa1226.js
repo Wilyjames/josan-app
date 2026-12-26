@@ -7,6 +7,8 @@ import { ihrSatz } from "./gesagt.js";
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/gu, " ").trim(), L = (x) => (Array.isArray(x) ? x : []), klein = (x) => txt(x).toLowerCase(), wort = (s) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), R = (s) => new RegExp(s, "iu");
 const DATUM = "\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d))?", WT = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag", TAG = `(?:heute|übermorgen|morgen|(?:am\\s+)?(?:${WT}|${DATUM}))`, FUELL = "(?:(?:bitte|leider|gern|gerne|auch|noch|mal|schon|vielleicht|eventuell|spontan|kurz|eigentlich|da|dann)\\s+)*";
 const SCHILD = "\\p{Lu}{1,3}-\\p{Lu}{1,2}\\s?\\d{1,4}", WAGEN = "(?:auto|fahrzeug|wagen|bus|transporter)";
+/** « Die Absperrung ist kaputt » : ein Schaden an der Baustelle, keine Frage und keine Entwarnung. */
+const istSchaden = (s, t) => R("(?:^|\\s)(?:absperrung|zaun|bauzaun|schranke|beleuchtung|beschilderung|zugang)(?:\\s.*)?\\s(?:kaputt|umgefallen|offen|defekt|beschädigt|weg)$").test(t) && !/\?|^erfass|(?:^|\s)(?:nicht|wieder|kein\p{L}*)(?=\s)/iu.test(s);
 
 /** Wo die Person an diesem Tag eingeplant ist, jede Baustelle einmal ; null : diese Woche ist nicht gelesen. */
 export function orteVon(welt, name, iso) {
@@ -23,7 +25,8 @@ export function vomMitarbeiter(nachricht, { name = "", woerter = null, orte = ()
   if (anderer && einTag && !nein && R("(?:^|\\s)(?:fällt|fehlt|ausfällt|krank|kann\\s.*nicht)(?=$|[\\s,.])").test(t) && R("(?:^|\\s)(?:ersatz|vertretung)(?=$|[\\s,.])").test(t) && !/(?:^|\s)(?:schon|bereits|gefunden|erledigt)(?=$|[\s,.])/iu.test(t)) return { satz: `Such einen Ersatz für ${anderer} am ${einTag}` };   // « Bei uns fällt Bruno aus, ich brauche Ersatz » : für Bruno, nicht für den, der schreibt
   if (einTag && !anderer && !nein && R("(?:^|\\s)(?:ich\\s+kann|kann\\s+ich|ich\\s+falle|ich\\s+komme)\\s.*(?:^|\\s)(?:nicht|aus)(?=$|[\\s,.])").test(t) && R("(?:^|\\s)(?:ersatz|vertretung)(?=$|[\\s,.])").test(t)) return { satz: `Such einen Ersatz für ${n} am ${einTag}` };
   { const ort = L(W.baustellen).filter((b) => klein(t).includes(klein(b))), z = ort.length === 1 && einTag && !anderer ? R("(?:^|\\s)(?:brauche|brauchen|fehlen|fehlt)\\s(?:.*\\s)?(\\d{1,2}|einen?|zwei|drei|vier|fünf|sechs)\\s+(?:weitere[rn]?\\s+)?(?:leute|mann|personen|person|mitarbeiter)(?=$|\\s)").exec(t) : null, zahl = z ? { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6 }[klein(z[1])] || Number(z[1]) : 0; if (zahl) return { satz: `Lege den Bedarf für ${ort[0]} an: ${zahl} ${zahl === 1 ? "Person" : "Personen"} bis ${einTag}` }; }
-  { const o = L(W.baustellen).filter((b) => klein(t).includes(klein(b))); if (o.length === 1 && einTag && !anderer && R("^wann\\s+(?:geht\\s+es|gehts|fangen\\s+wir|starten\\s+wir)\\s(?:.*\\s)?(?:los|an|$)").test(`${t} `.trim())) return { satz: `Wann beginnt am ${einTag} die Schicht auf ${o[0]}?` }; if (o.length === 1 && !anderer && R("^w(?:ie|o)\\s+ist\\s.*treffpunkt").test(t)) return { satz: `Wie ist die Adresse von ${o[0]}?` }; }
+  { const o = L(W.baustellen).filter((b) => klein(t).includes(klein(b))); if (o.length === 1 && einTag && !anderer && R("^wann\\s+(?:geht\\s+es|gehts|fangen\\s+wir|starten\\s+wir)\\s(?:.*\\s)?(?:los|an|$)").test(`${t} `.trim())) return { satz: `Wann beginnt am ${einTag} die Schicht auf ${o[0]}?` }; if (o.length === 1 && !anderer && R("^w(?:ie|o)\\s+ist\\s.*treffpunkt").test(t)) return { satz: `Wie ist die Adresse von ${o[0]}?` };
+    if (o.length === 1 && !anderer && istSchaden(txt(nachricht), t)) { const was = txt(t.replace(R(`(?:^|\\s)(?:in|auf|bei|an)?\\s*${wort(o[0])}(?=$|[\\s,:])[,:]?`), " ")).replace(/^ist\s+(.+)\s(\S+)$/iu, "$1 ist $2"); return { satz: `Erfass eine Abweichung zu ${o[0]}: ${was[0].toUpperCase()}${was.slice(1)}` }; } }
   const seinOrt = () => { const h = berlinTag(jetzt), tag = tage.length === 1 ? tagVon(tage[0], jetzt) : null; for (let i = 0; i < (tag ? 1 : 8); i += 1) { const o = orte(n, tag || berlinTagPlus(h, -i)); if (!Array.isArray(o)) return null; if (o.length) return o.length === 1 ? o[0] : null; } return null; }, nenntOrt = L(W.baustellen).some((b) => klein(t).includes(klein(b)));
   if (!anderer && !nenntOrt && tage.length < 2) {   // « meine Baustelle », « meine Kolonne » : wo er an dem Tag eingeplant ist, sonst zuletzt
     const kolonne = R("(?:^|\\s)(?:meine[rn]?|unsere[rn]?|der)\\s+(?:kolonne|truppe|mannschaft)(?=$|[\\s,])").test(t);
@@ -66,6 +69,6 @@ export function hier(nachricht, { baustelle = "", woerter = null } = {}) {
   if (R("^(?:welches|was\\s+für)\\s+material\\s+(?:liegt|ist|haben\\s+wir|steht)").test(t)) return `Welches Material ist auf ${o}?`;
   if (R("^wo(?:hin)?\\s+müssen\\s+wir(?:\\s|$)").test(t)) return `Wie ist die Adresse von ${o}?`;
   if ((m = R("^((?:hier|uns|mir)\\s+(?:fehlt|fehlen)\\s.+?\\d{1,4}\\s+\\p{L}[\\p{L}\\s-]*?)(?:\\s+(?:hier|auf\\s+der\\s+baustelle))?$").exec(t))) return `${m[1]} in ${o}`;
-  if (R("(?:^|\\s)(?:absperrung|zaun|bauzaun|schranke|beleuchtung|beschilderung|zugang)(?:\\s.*)?\\s(?:kaputt|umgefallen|offen|defekt|beschädigt|weg)$").test(t) && !/\?/u.test(s)) return `Erfass eine Abweichung zu ${o}: ${t}`;
+  if (istSchaden(s, t)) return `Erfass eine Abweichung zu ${o}: ${t}`;
   return R("(?:^|\\s)hier(?=\\s|$)").test(t) ? s.replace(/(^|\s)hier(?=\s|[?.!,]|$)/iu, (_, v) => `${v}${v ? "auf" : "Auf"} ${o}`) : nachricht;
 }
