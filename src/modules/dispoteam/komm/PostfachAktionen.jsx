@@ -3,7 +3,7 @@
 // Ouvert seulement hors Nur-Ansicht (le bouton n'existe pas sinon) ; chaque geste repasse par la garde du serveur.
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { Ic } from "./kommTeile.jsx";
+import { Ic } from "./kommTeile.jsx"; import { WeiterChat } from "./WeiterTeam.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, korrekturVorgabe, aktionUhr, schulDatum } from "./postfachAktionen.js"; import { korrekturUebernehmen } from "./checkinKorrekturGlocke.js";   // nuit 21.11 : cloche au Mitarbeiter, clé AUS
@@ -58,6 +58,7 @@ export default function PostfachAktionen({ maId, wer, funktion = "", nurLesen = 
         {typeof go === "function" && SCHNELL.filter(([v]) => Array.isArray(ansichten) && ansichten.includes(v)).map(([v, i, l]) => (
           <button key={v} type="button" className="km-as" onClick={() => go(v)} data-anker={"team.akte.geh." + v}><Ic n={i} /><span>{tt(l)}</span></button>))}
       </div>
+      <WeiterChat faden={"ma:" + maId} sache={{ art: "person", id: "mitarbeiter:" + maId, name: wer }} />
       <div className="ak-h">{tt("CHECK-IN-PROTOKOLL")}</div>
       {prot === undefined && <div className="empty-l" aria-busy="true">{tt("Wird geladen …")}</div>}
       {prot === null && <div className="empty-l">{tt("Check-in-Protokoll gerade nicht lesbar")}</div>}

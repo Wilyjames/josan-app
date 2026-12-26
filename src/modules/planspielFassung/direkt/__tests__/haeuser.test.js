@@ -36,6 +36,8 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('Werkstatt : was seit der Maquette läuft, steht nicht mehr unter « noch nicht gebaut »', () => {
     const w = welt(); w.BAU.zwilling.m.inhalte = ['a', 'b'].map((x) => ({ id: 'haus:element:' + x, art: 'haus', name: 'Teil ' + x, stufe: 's0', stand: 'noch nicht gebaut' }))
     expect(haeuserForm(w).D1.bauStand).toEqual([0, ['Teil a', 'Teil b']]); expect(haeuserForm({ ...w, seither: (id) => id === 'haus:element:a' }).D1.bauStand).toEqual([1, ['Teil b']])
+    const wo = (id) => (id === 'haus:element:a' ? { pfad: '/ln', name: 'LN-Management', offen: true } : null)
+    expect(haeuserForm({ ...w, seither: (id) => id === 'haus:element:a', seitherWo: wo }).D1.bauStand).toEqual([1, ['Teil b'], [['Teil a', '/ln', 'LN-Management', 1]]])
   })
   it('weitere Räume (PLUS) kommen hinter die eigenen, mit ihren Sachen; ohne PLUS bleibt das Haus gleich', () => {
     const w = welt(), ohne = haeuserForm(w).D1, o = { id: 'geldweg:p1', art: 'projekt', name: 'Übungsprojekt', stufe: 'geldweg', zustand: 'offen', fuenf: { geplant: 'x' }, links: ['baustelle:Bau 1'] }

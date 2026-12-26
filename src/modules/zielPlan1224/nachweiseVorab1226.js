@@ -25,6 +25,13 @@ export function medizinFelder(M, stand, montag) {
   return { zu, fehlt };
 }
 
+/** La lecture de « Der beste Plan » (elle rend l'état avec `nachweise` dedans) sous la forme { stand, urteile, ungeprueft }. La clé de cette page décide seule ; seuls les jours de la semaine du but sont demandés. */
+async function ausBesterPlan(s, montag) {
+  const { nachweiseFuerPlan } = await import("../einsatzsteuerung/besterPlan/nachweise1226.js"), nurTage = Array.from({ length: 8 }, (_, i) => plusTage(montag, i));   // les jours que lit medizinFelder
+  const { nachweise, ...stand } = await nachweiseFuerPlan(s, { montag, immer: true, nurTage });
+  return { stand, urteile: (nachweise && nachweise.urteile) || null, ungeprueft: (nachweise && nachweise.ungeprueft) || [] };
+}
+
 /** Avant le calcul : l'état avec les pièces que ce profil reçoit. → { stand, nachweise: { ungeprueft: [Quelle], medizin: [clé fermée] } } */
 export async function nachweiseVorab(stand, montag, { lesen = null, fuerPlan = null, medizin = null } = {}) {
   let s = stand;
@@ -32,7 +39,7 @@ export async function nachweiseVorab(stand, montag, { lesen = null, fuerPlan = n
     const vw = await (lesen || (await import("../../lib/storage.js")).sGet)("state:verwaltung", null).catch(() => null);
     s = { ...s, maDokumente: L(s.maDokumente) || L(vw && vw.maDokumente), dokumentTypen: L(s.dokumentTypen) || L(vw && vw.dokumentTypen) };
   }
-  const N = await (fuerPlan || (await import("../einsatzsteuerung/besterPlan/nachweise1226.js")).nachweiseFuerPlan)(s, montag);
+  const N = await (fuerPlan || ausBesterPlan)(s, montag);
   if (!N.urteile || !L(N.stand.dokumentTypen)) return { stand: N.stand, nachweise: { ungeprueft: N.ungeprueft, medizin: [] } };
   const M = medizin || await import("../verwaltung/medizinUrteil.js"), f = medizinFelder(M, N.stand, montag);
   return { stand: { ...N.stand, dokumentTypen: N.stand.dokumentTypen.filter((t) => !M.serverTyp(t)) }, nachweise: { ungeprueft: f.fehlt ? [MEDIZIN_QUELLE] : [], medizin: f.zu } };

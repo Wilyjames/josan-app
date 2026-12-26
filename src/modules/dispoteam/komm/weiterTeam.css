@@ -1,0 +1,17 @@
+/* 26.12.2026 · VIER APPS in Team (MA-1). Die Knöpfe selbst : components/vierApps/vierApps.css. */
+.km-ankunft{position:relative}
+.km-ankunft+#komm-maquette.teamapp{margin-top:12px}
+html[data-komm-voll] .km-ankunft{padding:12px 16px}
+html[data-komm-voll] .km-ankunft+#komm-maquette.teamapp{margin-top:0}
+.km-ankunft .va-an{margin:0}
+#komm-maquette.teamapp .km-weiter{margin:6px 0 0;padding:10px 14px 8px;border-top:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+#komm-maquette.teamapp .km-weiter:has(>b:only-child){display:none}
+#komm-maquette.teamapp .km-weiter>b{display:block;font-size:13.5px;line-height:20px;font-weight:600;color:var(--tinte);overflow-wrap:anywhere}
+#komm-maquette.teamapp .km-weiter .va{margin-top:6px}
+#komm-maquette.teamapp .km-weiter .va-wort{flex:1 0 100%}
+#komm-maquette.teamapp .bub>.km-weiter{margin:8px 0 0;padding:8px 0 2px}
+#komm-maquette.teamapp .km-weiter-chat .va{margin:0;padding:8px 16px;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
+/* Die Feuille von Team streckt jeden Knopf eines Menüs auf die ganze Breite ; diese stehen nebeneinander. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-weiter .va button.va-knopf.va-knopf{display:inline-flex;flex:0 0 auto;width:auto;height:auto;min-height:36px;margin:0;padding:0 12px;border-radius:8px;font-size:13.5px;line-height:20px}
+@media (hover:none),(pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .km-weiter .va button.va-knopf.va-knopf{min-height:44px}}
+#komm-maquette.teamapp .km-akte .km-weiter-chat .va{padding:4px 0 0;border:0}

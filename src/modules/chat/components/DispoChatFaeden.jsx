@@ -70,7 +70,7 @@ import { wochenFaeden, darfDispoChatSchreiben,
   dispoKanal, vonNameAnzeige } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import ChatAnhang from "./ChatAnhang.jsx";
+import { WeiterNachricht } from "../../dispoteam/komm/WeiterTeam.jsx"; import { useSacheEntwurf, zeileFuer } from "../../dispoteam/komm/weiterTeamHaken.js"; import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import ChatAnhang from "./ChatAnhang.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { teamRufnamen } from "../teamRufnamen.js"; import { useNachrichtenOffen } from "../../mitteilungen/bereichSignal.js";   // AUD-D05-G2-006
@@ -281,9 +281,9 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   const michName = (me && me.name) || "";
   const konv = useKonversation(faden.id, michId, { michName });
   const rk = useReaktionen(faden.id, { aus: !faden.id, stand: konv.list.length, ichName: michName });   // étape 4
-  const [txt, setTxt] = useState(""); const diktFeld = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => diktFeld.current, faden: faden.id });
+  const [txt, setTxt] = useState(""); const diktFeld = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => diktFeld.current, faden: faden.id }); useSacheEntwurf("bs:" + faden.id, txt, setTxt);
   const [busy, setBusy] = useState(false);
-  const [hinweis, setHinweis] = useState(null);
+  const [hinweis, setHinweis] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // zwilling:vier_apps_1226 : die angetippte Nachricht zeigt « Weiter in »
   const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
   // R16 ① : une clé d'envoi par RÉDACTION — un rejeu après coupure retombe
   // sur le message déjà posé au lieu d'en écrire un second.
@@ -420,9 +420,9 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
               {g.nachrichten.map((m) => {
                 const mine = !!michId && m.vonId === michId;
                 return (
-                  <div key={m.id} className={"bub" + (mine ? " me" : "")} {...rk.gesten(m.id, !darf || !!m.zurueckgezogen)}>
+                  <div key={m.id} className={"bub" + (mine ? " me" : "")} data-eintrag={zeileFuer("bs:" + faden.id, m.id)} {...rk.gesten(m.id, !darf || !!m.zurueckgezogen)}>
                     {!mine && <div className="bub-n">{vonNameAnzeige(m.vonName)}</div>}
-                    <div className="bub-t">
+                    <div className="bub-t" onClick={() => setGewaehlt((x) => (x === m.id ? null : m.id))}>
                       {/* R33 : la pièce s'OUVRE, comme côté Mitarbeiter (ChatAnhang). */}
                       {m.dateiId
                         ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
@@ -434,6 +434,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
                       {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
                     </div>
                     <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={!darf || !!m.zurueckgezogen} />
+                    {gewaehlt === m.id && <WeiterNachricht m={m} data={data} />}
                   </div>
                 );
               })}

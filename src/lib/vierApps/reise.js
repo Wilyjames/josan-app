@@ -14,7 +14,7 @@ export const reiseAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f);
 /** Vor dem Weg : wo die Person gerade ist. `el` : das Element, das sie gedrückt hat, oder null. */
 export function stelleJetzt(app, el = null, fenster = window) {
   const f = el && !el.closest("dialog") ? flaecheVon(el) : fenster.document.scrollingElement, z = stelleVon(el);
-  return { app, pfad: fenster.location.pathname + fenster.location.search, hoehe: f ? Math.max(0, Math.round(f.scrollTop)) : 0, eintrag: z ? z.eintrag : null };
+  return { app, pfad: fenster.location.pathname + fenster.location.search, hoehe: f ? Math.max(0, Math.round(f.scrollTop)) : 0, eintrag: z ? z.eintrag : null, wo: z ? z.wo || "" : "" };
 }
 /** Der Weg ist offen : { app (Ziel), sache, von: STELLE, mehr? } */
 export function reiseLegen({ app, sache, von = null, ...mehr }, jetzt = Date.now()) { reise = { ...mehr, app, sache, von, um: jetzt, nr: (nr += 1) }; ruf(); return reise; }
@@ -36,7 +36,7 @@ export function zurueckGehen(app, fenster = window, stadt = null) {
   const r = reiseFuer(app), v = r && r.von; if (!v || !v.pfad) return false;
   try {
     if (v.app === "zwilling" && stadt) { if (!stadt(r.sache)) return false; reiseWeg(); return true; }   // die Stadt hat keine eigene Adresse : sie geht wieder auf dieser Sache auf
-    if (v.eintrag) stelleMerken({ eintrag: v.eintrag, pfad: v.pfad.split("?")[0] });
+    if (v.eintrag) stelleMerken({ eintrag: v.eintrag, pfad: v.pfad.split("?")[0], wo: v.wo || "" });
     fenster.history.pushState(fenster.history.state, "", v.pfad); fenster.dispatchEvent(new fenster.PopStateEvent("popstate", { state: fenster.history.state }));
     if (!v.eintrag) zurHoehe(v.hoehe, fenster); reiseWeg(); return true;
   } catch (e) { console.warn("[vier-apps] zurück", e && e.message); return false; }

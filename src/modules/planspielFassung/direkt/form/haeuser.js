@@ -41,7 +41,7 @@ const eindeutig = (l) => [...new Set(l)]
  *   Ein gehaltenes Haus (BAU[x].fehlt/seit, EINZEL.luecke, sakraSeit) zeigt seinen letzten guten Stand, sagt was fehlt und nennt die Uhr DIESER Lesung.
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, PLUS = null, sakraSeit = null, sakraFehlt = null, heute, uhr = '', absagen = null, checkin = null, verdeckt = () => false, seither = () => false }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, PLUS = null, sakraSeit = null, sakraFehlt = null, heute, uhr = '', absagen = null, checkin = null, verdeckt = () => false, seither = () => false, seitherWo = () => null }) {
   // ce que le téléphone a annoncé se voit partout où la Schicht est dessinée : une Absage (elle attend), puis « vor Ort »
   const schichten = [...Object.values(BAU).flatMap((b) => L(b && b.m && b.m.objekte)), ...Object.values(EINZEL.bs || {}).flatMap((m) => L(m && m.objekte))]
   for (const A of [absageSicht(absagen, { heute, uhr, schichten }), vorOrtSicht(checkin, { heute, uhr })]) {
@@ -180,5 +180,6 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte).map((x) => (x.stand === 'noch nicht gebaut' && seither(x.id) ? { ...x, stand: 'gebaut' } : x)),   // was seit der Maquette dazukam (seitherGebaut.js)
     bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
+  const laeuft = inh.map((x) => [x, seitherWo(x.id)]).filter(([, w]) => w).map(([x, w]) => [s(x.name), w.pfad, w.name, w.offen ? 1 : 0]); if (laeuft.length) bauStand.push(laeuft)   // [Name, Pfad, Bildschirm, für dieses Profil offen?] : die Seite führt von dort in die App
   return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(INF.length ? { inf: INF, infn: { ...INFO_NAME, ...MEHR_NAME, ...ANSCHLUSS_NAME } } : {}), ...(ohnePlan ? { ohnePlan: 1 } : {}), ...(ng.length ? { ng } : {}) }, KENN, DINGE }
 }
