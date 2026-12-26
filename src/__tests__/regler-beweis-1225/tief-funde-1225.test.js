@@ -32,3 +32,8 @@ describe("Wily, Protokoll anfordern : ein Fahrzeug ohne Kennzeichen", () => {
       const r = JSON.stringify(await lesen({ satz: "Fordere die fehlenden Protokolle an", frage: "Fordere die fehlenden Protokolle an", welt: { stammdaten: { mitarbeiter: ma }, data: { stammdaten: { mitarbeiter: ma } } }, kontext: { drole: "fuhrpark" }, lesen: { fuhrpark: async () => ({ fahrzeuge: [{ id: "f1", mitarbeiterId: "m1", ...f }], protokolle: [] }) } }));
       expect(r).toContain(wort); expect(r).not.toContain("undefined"); } });
 });
+import { zeitOderLeer } from "../../lib/zeitOderLeer.js";
+describe("Nachricht ohne lesbare Zeit", () => {
+  it("zeigt nichts, nie « Invalid Date »", () => { const w = (d) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }); for (const x of [undefined, null, "", "x", {}]) expect(zeitOderLeer(x, w)).toBe(""); expect(zeitOderLeer("2026-12-26T06:05:00Z", w)).toBe("06:05");
+    for (const f of ["src/modules/maTeamB1/DispoFaden.jsx", "src/modules/mitteilungen/MsgsView.jsx", "src/modules/chat/components/DispoChatFaeden.jsx"]) expect(fs.readFileSync(f, "utf8")).not.toMatch(/new Date\((?:m|last)?\.?ts\)\.toLocale/); });
+});
