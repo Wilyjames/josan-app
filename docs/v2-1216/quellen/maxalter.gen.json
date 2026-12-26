@@ -47,7 +47,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:323",
+          "ort": "src/lib/echtzeitKarte.js:325",
           "sagt": "Wochenplan : relu en temps réel"
         }
       ],
@@ -137,7 +137,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:186",
+          "ort": "src/lib/echtzeitKarte.js:188",
           "sagt": "Abwesenheiten : relu en temps réel quand la clé change"
         }
       ],
@@ -187,7 +187,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:300",
+          "ort": "src/lib/echtzeitKarte.js:302",
           "sagt": "Verfügbarkeit : relu en temps réel"
         }
       ],
@@ -212,7 +212,7 @@
           "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:233",
+          "ort": "src/lib/echtzeitKarte.js:235",
           "sagt": "Fuhrpark : relu en temps réel"
         }
       ],
@@ -241,7 +241,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:233",
+          "ort": "src/lib/echtzeitKarte.js:235",
           "sagt": "Fuhrpark : relu en temps réel"
         }
       ],

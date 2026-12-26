@@ -163,7 +163,7 @@ describe("le noyau : une seule fonction de pièces", () => {
     const A = await import("../lnVersandAnhaenge.js");
     expect(K.anhangName).toBe(A.anhangName); expect(K.anhangListe).toBe(A.anhangListe); expect(K.vorschauAufteilen).toBe(A.vorschauAufteilen);
     const src = fs.readFileSync(path.join(process.cwd(), "supabase/functions/ln-mail/index.ts"), "utf8");
-    expect(src).toContain("for (const l of K.anhangListe(a.lns))");
+    expect(src).toContain("for (const l of K.anhangListe(lns))");
     expect(src).not.toContain("K.anhangName(");
     expect(src.match(/K\.anhangListe\(|K\.vorschauAufteilen\(/g)).toHaveLength(2);
   });

@@ -1,0 +1,512 @@
+id	Profil	Satz	Ergebnis	1440	390	Bemerkung
+abrechnung-gesehen	chefin	Rechne für Enno Sandmark am 23.12.2026 6 Stunden ab: früher gegangen / ja / Markier die abgerechneten Stunden von Enno Sandmark am 23.12.2026 als gesehen	geht	ja	ja	
+abteilung-erinnern	chefin	Erinnere die Verwaltung an die offenen Nachweise	geht	ja	ja	
+aufgabe	chefin	Weise dem Fuhrpark eine Aufgabe zu: TÜV für Bus 5 klären, bis 29.12.2026	geht	ja	ja	
+aufgabe-mir	chefin	Leg mir eine Aufgabe an: Angebot prüfen, bis 30.12.2026	geht	ja	ja	
+aufgabe_stand	chefin	Die Aufgabe Schlüssel nachzählen ist in Arbeit	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+aufgabe_weg	chefin	Leg eine Aufgabe für die Verwaltung an: Schlüssel zählen, bis Freitag / ja / Lösch die Aufgabe Schlüssel zählen: doppelt	geht	ja	ja	
+aufgabe_wort	chefin	Schreib zur Aufgabe Schlüssel nachzählen: Bitte bis Mittag	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+befund-neu	chefin	Leg einen Befund für Musterstadt an: Lampen fehlen, Material, bis 15.01.2027, Nachweis: Foto	geht	ja	ja	
+bericht_anhang	chefin	Entferne den Anhang foto_uebung.pdf aus dem Bericht „Wochenbericht Leitung“	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+bericht_stand	chefin	Setz den Bericht „Rundgang Musterstadt“ auf in Bearbeitung	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dauer-beenden	chefin	Schick mir jeden Montag um 7 Uhr den Wochenbericht / ja / Beende den Dauerauftrag	geht	ja	ja	
+dauerauftrag-anlegen	chefin	Sag mir jeden Tag um 7 Uhr: Wer fehlt heute?	geht	ja	ja	
+dk_archiv	chefin	Leg den Leistungsnachweis Musterstadt Gbf ins Archiv: erledigt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dokumonat	chefin	Erstell die Dokumentation der Einsatzleitung für November	geht	ja	ja	
+einladung	chefin	Lade Alba Testmann zur App ein	geht	ja	-	in der Welt « rest »
+entscheidung_fall	chefin	Vertag die Entscheidung Nummer 1 auf den 04.01.2027, weil der Kunde noch antwortet	geht	ja	ja	
+erinnerung_absagen	chefin	Erinner mich morgen um 9 Uhr: Kran anrufen / ja / Sag die geplante Erinnerung ab	geht	ja	ja	
+fg_autos	chefin	Stell die Autos für den 31.12.2026 zusammen	geht	ja	ja	
+frage-merken	chefin	Merk dir die Frage: Wer fehlt heute?	geht	ja	ja	
+fz_behoben	chefin	Trag einen Schaden an Kombi 4 ein: Kratzer an der Tür / ja / Leg die Reparatur von Kombi 4 für 100 Euro zur Freigabe vor / ja / Gib die Reparatur von Kombi 4 frei / ja / Der Kratzer an der Tür von Kombi 4 ist behoben	geht	ja	ja	
+fz_repfrei	chefin	Leg die Reparatur von Bus 5 für 400 Euro zur Freigabe vor: Kupplung / ja / Gib die Reparatur von Bus 5 frei	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+gibt_nicht	chefin	Leg die Rechnung in Lexoffice an	geht	ja	ja	
+ki-schalten	chefin	Schalt die KI aus	geht	ja	ja	
+konto_loeschen	chefin	Lösch das Konto von Piet Entwurf	geht	ja	-	in der Welt « rest »
+konto_rolle	chefin	Mach Sverre Morgental zum Teamleiter	geht	ja	-	in der Welt « rest »
+konto_sperren	chefin	Sperr den Zugang von Sverre Morgental	geht	ja	-	in der Welt « rest »
+kosten-zuordnen	chefin	Ordne die offenen Kosten zu	geht	ja	ja	
+kosten_neu	chefin	Trag Kosten ein: 26 Euro für Schilder in Musterstadt	geht	ja	ja	
+kunde_neu	chefin	Leg den Kunden Probe Bau GmbH an	geht	ja	ja	
+kunde_regel	chefin	Setz den Kunden Spitzke auf monatlich	geht	ja	ja	
+kunde_sperre	chefin	Sperr Kunde Zwei für neue Aufträge: zahlt nicht	geht	ja	ja	
+lehre-auf	chefin	Öffne die Lektion Gerüst wieder: kommt noch einmal vor	geht	ja	-	in der Welt « rest »
+lehre-zu	chefin	Schließ die Lektion Funkgeräte: ist behoben	geht	ja	-	in der Welt « rest »
+lnmail_adresse	chefin	Trag beim Projekt Übung Drei die E-Mail kunde@example.com für die Leistungsnachweise ein	geht	ja	ja	
+lohn-monat-auf	chefin	Öffne den Oktober 2026 wieder: Nachzahlung fehlt	geht	ja	-	in der Welt « rest »
+monat-abschluss	chefin	Schließ den November 2026 ab	geht	ja	ja	
+nachweispaket	chefin	Erstell das Nachweis-Paket für Musterstadt Gbf	geht	ja	ja	
+nk-bewerten	chefin	Bewerte die Abweichung in Probeheim als mittel und nicht wesentlich	geht	ja	ja	
+nk-erledigt	chefin	Melde die Maßnahme in Probeheim erledigt / ja	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+nk-schliessen	chefin	Schließ die Abweichung in Probeheim	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+nk-sofort	chefin	Halte die Sofortmaßnahme zu Probeheim fest: Absperrung sofort ergänzt	geht	ja	ja	
+nk-ursache	chefin	Halte die Ursache zu Probeheim fest: Gitter kamen zu spät; Auto war voll; Liste fehlte; Lager war zu; Plan kam spät	geht	ja	ja	
+nk-wirksam	chefin	Prüfe die Wirksamkeit in Probeheim: wirksam, Kontrolle vor Ort / ja	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+nt_angabe	chefin	Setz den Nachtrag N-004 auf 700 Euro	geht	ja	ja	
+nt_schritt	chefin	Der Nachtrag N-002 ist genehmigt	geht	ja	ja	
+qa-befund-aufgabe	chefin	Leg einen Befund für Testdorf an: Weg nicht gestreut, Einsatzleitung, bis 15.01.2027, Nachweis: Foto / ja / Leg zum Befund Weg nicht gestreut eine Aufgabe an	geht	ja	ja	
+qa-befund-zu	chefin	Leg einen Befund für Probeheim an: Weg nicht markiert, Einsatzleitung, bis 15.01.2027, Nachweis: Foto / ja / Schließ den Befund Weg nicht markiert ab: Ergebnis nachher 100 Euro	geht	ja	ja	
+re-zeitraum	chefin	Setz den Leistungszeitraum der Rechnung UE-1 auf 01.12.2026 bis 15.12.2026	geht	ja	ja	
+regler0	chefin	Was ist gerade eingestellt?	geht	ja	ja	
+regler1	chefin	Welche Fristen gelten?	geht	ja	ja	
+regler2	chefin	Was passiert, wenn ich die Frist für Tankbelege auf 24 Stunden stelle?	geht	ja	ja	
+regler3	chefin	Stell die Frist für Zusagen auf 24 Stunden	geht	ja	ja	
+regler4	chefin	Stell die Frist für Leistungsnachweise auf 2 Tage	geht	ja	ja	
+regler5	chefin	Setz das Gesamtziel auf 96 Prozent	geht	ja	ja	
+regler6	chefin	Stell den Zwilling auf Stufe 3	geht	ja	ja	
+regler_frage	chefin	Was passiert, wenn ich die Frist für Tankbelege auf 24 Stunden stelle?	geht	ja	ja	
+regler_setzen	chefin	Stell die Frist für Leistungsnachweise auf 2 Tage	geht	ja	ja	
+regler_stufe	chefin	Stell den Zwilling auf Stufe 3	geht	ja	ja	
+sicherung	chefin	Spiel die Sicherung von gestern ein	geht	ja	ja	
+uk_bett_tausch	chefin	Tausch die Betten von Arvid Brachfeld und Elif Übungsberg	falsche Karte	-	-	Karte « Fahrzeuge tauschen » ; am Schirm « Wily » genauso
+unterweisung	chefin	Weise Dario Beispiel die Unterweisung Sicherheit am Gleis zu	geht	ja	-	in der Welt « rest »
+urlaub_entscheiden	chefin	Lehn den Urlaub von Oda Skizze ab: zu viele fehlen	geht	ja	ja	
+var_annehmen	chefin	Speicher diese Variante für Projekt Übung Zwei: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist / ja / Nimm die Variante für Projekt Übung Zwei an: nur mit zwei Fahrzeugen, weil der Kunde den Termin hält	geht	ja	ja	
+verlauf-leeren	chefin	Leere den Verlauf	geht	ja	ja	
+vertragsart	chefin	Setz den Vertrag von Alba Testmann auf Teilzeit 80 Std.	geht	ja	ja	
+vorschlag-aufgabe	chefin	Übernimm den Vorschlag Nummer 1 als Aufgabe	geht	ja	ja	
+vorschlag_neu	chefin	Korrigier den Vorschlag „Bus tauschen“: Verantwortlich ist Alba Testmann, weil Enno im Urlaub ist	falsche Karte	-	-	Karte « Fahrzeuge tauschen » ; am Schirm « Wily » genauso
+wirkung	chefin	Die Maßnahme „Absperrung sammeln“ hat 20 Euro gebracht	geht	ja	-	in der Welt « rest »
+ziel	chefin	Setz das Wochenziel für den Fuhrpark: alle Schäden gemeldet	geht	ja	ja	
+ziel_stand	chefin	Leg ein Ziel an: Alle Schlüssel gezählt bis 24.12.2026 / ja / Das Ziel Alle Schlüssel gezählt ist erreicht	geht	ja	ja	
+zwilling-nacht-stoppen	chefin	Stopp den Zwilling heute Nacht	geht	ja	ja	
+ablehnen	einsatzleiter	Was sind meine Aufgaben? / Lehn die Aufgabe Posten für Testdorf ab: nicht mein Bereich	geht	ja	ja	
+ablehnung-grund	einsatzleiter	Korrigier den Grund der Ablehnung zu Plan prüfen: ich bin am Montag unterwegs	geht	ja	ja	
+antrag_entscheiden	einsatzleiter	Lehn den Tausch von Arvid Brachfeld ab: zu kurzfristig	geht	ja	ja	
+aufgabe_termin	einsatzleiter	Leg eine Aufgabe für mich an: Kran prüfen / ja / Setz für die Aufgabe Kran prüfen einen Termin am 29.12.2026 um 10 Uhr	geht	ja	ja	
+bedarf	einsatzleiter	Lege den Bedarf für Musterstadt an: 10 Warnleuchten, bis 12.01.2027	geht	ja	ja	
+bericht	einsatzleiter	Schreib den Wochenbericht: Alles lief gut	geht	ja	ja	
+besatzung	einsatzleiter	Sag der Besatzung in Beispielhausen Bf heute: Treffpunkt ist Tor 3	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+bw-antwort	einsatzleiter	Trag die Antwort von Alba Testmann zum Vorfall ein: Der Zug war ausgefallen	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+bw-erledigt	einsatzleiter	Der Vorfall von Alba Testmann ist erledigt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+bw-loeschen	einsatzleiter	Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Cleo Musterfeld / ja / Lösch den Vorfall von Cleo Musterfeld: doppelt erfasst	geht	ja	ja	
+bw-neu	einsatzleiter	Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Bruno Probst-Probe	geht	ja	ja	
+bw-punkt	einsatzleiter	Trag bei Alba Testmann in die Bewertung ein: Tankbeleg fehlt	geht	ja	ja	
+bw-punkt-weg	einsatzleiter	Trag in die Bewertung von Cleo Musterfeld ein: Tankbeleg fehlt / ja / Nimm den Abzug in der Bewertung von Cleo Musterfeld zurück: Beleg ist da	geht	ja	ja	
+bw-schuld	einsatzleiter	Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Alba Testmann / ja / Entscheide die Schuldfrage beim Vorfall von Alba Testmann: kein Verschulden	geht	ja	ja	
+bw-vorschlag	einsatzleiter	Nimm den Notenvorschlag für Bruno Probst-Probe an: kam zu spät	geht	ja	ja	
+chat_aufgabe	einsatzleiter	Die Aufgabe „Plan prüfen“ aus den Nachrichten ist erledigt	geht	ja	-	in der Welt « rest »
+checkin_korrigieren	einsatzleiter	Korrigier den Check-in von Enno Sandmark am 25.12.2026 auf 07:05 Uhr: Handy war aus	falsche Karte	-	-	Karte « Ausgabe korrigieren » ; am Schirm « Wily » genauso
+e1	einsatzleiter	Erfasse einen Vorfall in Musterstadt Gbf am 22.12.2026: Material vergessen, Alba Testmann	geht	ja	ja	
+e2	einsatzleiter	ja	geht	ja	ja	
+einsatz_freigeben	einsatzleiter	Gib Hanno Scheinbar für den Urlaub frei	geht	ja	ja	
+fahrtunterkunft	einsatzleiter	Vergleich Fahrt und Unterkunft: 3 Leute, 120 km, 5 Tage, 45 Euro je Nacht	geht	ja	ja	
+frist	einsatzleiter	Verschieb die Aufgabe Nachweise auf den 30.12.2026	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+frist-das	einsatzleiter	Verschieb das auf den 30.12.2026	geht	ja	ja	
+gr_tag	einsatzleiter	Sag allen, die am Montag arbeiten: Treffpunkt ist das Lager	geht	ja	ja	
+gr_vorarbeiter	einsatzleiter	Schreib allen Vorarbeitern: Bitte heute das Material zählen	geht	ja	ja	
+import-namen	einsatzleiter	Ordne den unbekannten Namen „Tarek Unbekannt“ Piet Entwurf zu	geht	ja	-	in der Welt « rest »
+kt-abbrechen	einsatzleiter	Brich die Kette Probeheim ab: Auftrag läuft weiter	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+kt-schritt	einsatzleiter	Bereite den Abschluss der Baustelle Probeheim Strecke vor / ja / Mach den nächsten Schritt der Kette Probeheim	geht	ja	ja	
+kt-start	einsatzleiter	Bereite den Abschluss der Baustelle Musterstadt Gbf vor	geht	ja	ja	
+kt-zurueck	einsatzleiter	Zieh den letzten Schritt der Kette Probeheim zurück: war zu früh	geht	ja	ja	
+lage-spaeter	einsatzleiter	Leg die Sache Nummer 1 auf morgen	geht	ja	ja	
+pl_letztes	einsatzleiter	Nimm den letzten Eintrag aus dem Plan zurück	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+pl_raus	einsatzleiter	Nimm Alba Testmann am 29.12.2026 aus dem Plan	geht	ja	ja	
+pl_raus_woche	einsatzleiter	Nimm Alba Testmann in KW 53 aus dem Plan	geht	ja	ja	
+pl_schicht	einsatzleiter	Lege für Musterstadt am 28.12.2026 eine Nachtschicht an mit einem SI von 22 bis 6 Uhr	geht	ja	ja	
+pl_versetze	einsatzleiter	Versetze Enno Sandmark am 28.12.2026 nach Modellingen Hbf	geht	ja	ja	
+plan-senden	einsatzleiter	Schick den Plan für nächste Woche raus	geht	ja	ja	
+planungsfall	einsatzleiter	Schließ den Planungsfall von Elif Übungsberg ab	geht	ja	-	in der Welt « rest »
+po_dazu	einsatzleiter	Enno Sandmark braucht am 28.12.2026 noch einen zweiten SI	geht	ja	ja	
+po_ein	einsatzleiter	Plane Ida Fantasius am 29.12.2026 in Musterstadt Gbf ein	geht	ja	ja	
+po_ersatz	einsatzleiter	Ersetze Bruno Probst-Probe am 29.12.2026 durch Ida Fantasius	geht	ja	ja	
+po_frei	einsatzleiter	Nimm Alba Testmann und Bruno Probst-Probe am 30.12.2026 aus dem Plan	geht	ja	ja	
+po_funktion	einsatzleiter	Ändere die Funktion von Bruno Probst-Probe am 28.12.2026 auf Helfer	geht	ja	ja	
+po_kann_nicht	einsatzleiter	Bruno Probst-Probe kann am 28.12.2026 nicht / Ersatz suchen und einplanen	geht	ja	ja	
+po_person_tag	einsatzleiter	Nimm Elif Übungsberg am 29.12.2026 aus dem Plan / ja / Verleg die Schicht von Elif Übungsberg vom 28.12.2026 auf den 29.12.2026	geht	ja	ja	
+po_person_zeit	einsatzleiter	Dario Beispiel fängt am 30.12.2026 erst um 9 Uhr an	geht	ja	ja	
+po_posten	einsatzleiter	Leg in Musterstadt am 29.12.2026 einen Posten SI dazu	geht	ja	ja	
+po_posten_weg	einsatzleiter	Nimm den offenen Posten in Probeheim am 30.12.2026 raus	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+po_reicht	einsatzleiter	Für Musterstadt am 28.12.2026 reichen zwei Leute / Nimm Bruno Probst-Probe am 28.12.2026 aus dem Plan	geht	ja	ja	
+po_runde	einsatzleiter	Frag alle, die am 28.12.2026 frei sind, für Musterstadt	geht	ja	ja	
+po_storno	einsatzleiter	Sag die Schicht in Musterstadt am 31.12.2026 ab: Sperrung fällt aus	geht	ja	ja	
+po_tag	einsatzleiter	Verleg die Schicht in Modellingen Hbf vom 28.12.2026 auf den 31.12.2026 / 1. Auf Donnerstag kopieren	geht	ja	ja	
+po_versatz	einsatzleiter	Mach die Schicht in Musterstadt Gbf am 28.12.2026 eine Stunde später	geht	ja	ja	
+po_wer_frei	einsatzleiter	Wer ist am 28.12.2026 frei?	geht	ja	ja	
+po_wieder	einsatzleiter	Mach die Absage für Testdorf am 30.12.2026 rückgängig	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+po_zeit	einsatzleiter	Stell die Schicht in Musterstadt Gbf am 28.12.2026 auf 6 bis 14 Uhr	geht	ja	ja	
+po_zurueck	einsatzleiter	Hol die Schicht von Alba Testmann am 30.12.2026 wieder zurück	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+po_zusage	einsatzleiter	Trag ein, dass Joris Fernbach für den 30.12.2026 zugesagt hat	geht	ja	ja	
+qa-dossier-loesung	einsatzleiter	Bestätige die Lösung im Dossier Beispielhausen	geht	ja	-	in der Welt « rest »
+qa-dossier-spaeter	einsatzleiter	Verschieb das Dossier Musterstadt auf den 30.12.2026: Kunde meldet sich	geht	ja	-	in der Welt « rest »
+qa-dossier-weiter	einsatzleiter	Gib das Dossier Musterstadt an die Verwaltung weiter: bitte Beleg nachreichen	geht	ja	-	in der Welt « rest »
+regel-note	einsatzleiter	Setz bei der Notenregel LN verspätet auf -4 Punkte	geht	ja	ja	
+regel-standard	einsatzleiter	Setz bei der Notenregel Tankbeleg fehlt auf -4 Punkte / ja / Setz die Notenregeln auf Standard zurück: neue Absprache	geht	ja	ja	
+regler8	einsatzleiter	Stell die Frist für Zusagen auf 24 Stunden	geht	ja	ja	
+regler9	einsatzleiter	Was ist gerade eingestellt?	geht	ja	ja	
+tb-auftrag	einsatzleiter	Übernimm den Auftrag „Belege sortieren“	geht	ja	-	in der Welt « rest »
+tb-hinweis	einsatzleiter	Bestätige den Datenschutzhinweis	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+tb-schwarz	einsatzleiter	Schwärze den Verlauf in meinem Tagesbericht vom 23.12.2026	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+tb-vorschlag	einsatzleiter	Schalt den Vorschlag im Tagesbericht aus	geht	ja	ja	
+uebersetzen	einsatzleiter	Übersetze für Enno Sandmark ins Polnische: Treffpunkt ist Tor 3	geht	ja	ja	
+verlauf-richtig	einsatzleiter	Stell im Verlauf den Eintrag zu Testdorf von heute richtig: Falscher Grund, richtig ist Gleis noch belegt	geht	ja	ja	
+zp_nimm	einsatzleiter	Setz Falk Demowski am 28.12.2026 in Musterstadt ein als SI / ja / Mach mir einen Plan für 3 Leute in Musterstadt Gbf, KW 53, von 8 bis 16 Uhr / Nimm Plan A	geht	ja	ja	
+zp_ziel	einsatzleiter	Mach mir einen Plan für 3 Leute in Musterstadt Gbf, KW 53, von 8 bis 16 Uhr	geht	ja	ja	
+fahrt	fahrgemeinschaft	Bestätige die Fahrt nach Testdorf am 29.12.2026	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_abfahrt	fahrgemeinschaft	Teil den Mitfahrern nach Musterstadt am 28.12.2026 die Abfahrt mit	geht	ja	ja	
+fg_abholen	fahrgemeinschaft	Linus Tannreich holt Dario Beispiel am 30.12.2026 um 5:45 Uhr unterwegs ab	geht	ja	ja	
+fg_adresse	fahrgemeinschaft	Schick den Fahrern die Adresse von Musterstadt	geht	ja	ja	
+fg_angaben	fahrgemeinschaft	Setz die Abfahrt nach Musterstadt am 28.12.2026 auf 06:15 Uhr	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_aufloesen	fahrgemeinschaft	Löse die Fahrgemeinschaft nach Musterstadt am 30.12.2026 auf	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_dazu	fahrgemeinschaft	Setz Hanno Scheinbar am 28.12.2026 ins Auto von Enno Sandmark	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_erinnern	fahrgemeinschaft	Erinnere alle Fahrer an ihre Fahrt am 30.12.2026	geht	ja	ja	
+fg_fahrer	fahrgemeinschaft	Mach Elif Übungsberg am 30.12.2026 zum Fahrer	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_gefahren	fahrgemeinschaft	Die Fahrt nach Musterstadt von heute ist gefahren	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_mitnehmen	fahrgemeinschaft	Such jemanden, der Hanno Scheinbar am 28.12.2026 nach Musterstadt mitnimmt	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_neu	fahrgemeinschaft	Leg eine Fahrt nach Testdorf am 29.12.2026 an, Fahrer Sverre Morgental	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_problem_ok	fahrgemeinschaft	Das Problem mit der Fahrt nach Probeheim ist geklärt: anderes Auto	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_pruefen	fahrgemeinschaft	Pass die Fahrten dem Plan an	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_stopp	fahrgemeinschaft	Sag den Mitfahrern nach Musterstadt am 28.12.2026: Zwischenstopp am Lager	geht	ja	ja	
+fg_tausch	fahrgemeinschaft	Tausche Bruno Probst-Probe und Dario Beispiel am 30.12.2026 in der Fahrgemeinschaft	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_treffpunkt_alle	fahrgemeinschaft	Setz den Treffpunkt für alle ab dem 28.12.2026 auf Bahnhof Musterstadt	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_versatz	fahrgemeinschaft	Verschieb die Abfahrt nach Musterstadt am 28.12.2026 um 30 Minuten später	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_verspaetung	fahrgemeinschaft	Die Fahrt nach Musterstadt verspätet sich heute um 20 Minuten	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_voll	fahrgemeinschaft	Das Auto nach Musterstadt am 28.12.2026 ist voll	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_wagen	fahrgemeinschaft	Die Fahrt nach Musterstadt am 28.12.2026 bekommt den Kleinwagen 8	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+fg_weg	fahrgemeinschaft	Nimm Alba Testmann am 28.12.2026 aus der Fahrgemeinschaft	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fg_woche	fahrgemeinschaft	Bereite die Fahrten für nächste Woche vor	geht nach Stufe	ja	-	Werkseinstellung : nach « Ja » öffnet sich die Fahrgemeinschaft ; mit Stufe « Nach Ja ausführen » läuft es in Team bis zum Ende
+gr_fahrer	fahrgemeinschaft	Schreib allen Fahrern: Morgen bitte Eis kratzen	geht	ja	ja	
+a1	fuhrpark	welches auto kann i em bruno jetzt schnell na schicka ond wer dät des fahra	geht	ja	ja	
+a10	fuhrpark	was kann ich arvid übermorgen für ein auto geben	geht	ja	ja	
+a11	fuhrpark	welches auto braucht eigentlich keiner	geht	ja	ja	
+a12	fuhrpark	leasing und versicherung und alles zusammen fuhrpark november	geht	ja	ja	
+a13	fuhrpark	kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen	geht	ja	ja	
+a2	fuhrpark	102, wem gehört der	geht	ja	ja	
+a3	fuhrpark	kombi vier sperra bis auf weiteres, ond wer nächschte woch damit eigteilt isch kriegt da bus fünf	geht	ja	ja	
+a4	fuhrpark	dr elif da kleinwaga siebe, aber bloß freitag nächschte woch	geht	ja	ja	
+a5	fuhrpark	wer hot da kratzer an dr 106 gmacht	geht	ja	ja	
+a6	fuhrpark	hot d alba heut a auto oder fährt se bei jemand mit	geht	ja	ja	
+a7	fuhrpark	leg a neus auto o, kombi neun, kennzeicha xx ue 108	geht	ja	ja	
+a8	fuhrpark	führerscheinkontrolle ida heute gemacht	geht	ja	ja	
+a9	fuhrpark	steinschlag in der scheibe kombi 3 von alba gemeldet	geht	ja	ja	
+fahrzeug	fuhrpark	Gib Sverre Morgental ab 28.12.2026 den Kleinwagen 7, weil Ida ihn nicht mehr braucht	geht	ja	ja	
+fm_anfrage	fuhrpark	Lehn die Fahrzeug-Anfrage von Piet Entwurf ab: gerade ist keins frei	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fm_kontrolle	fuhrpark	Die Führerscheinkontrolle von Enno Sandmark ist heute gemacht	geht	ja	ja	
+fm_neu	fuhrpark	Leg ein neues Fahrzeug an: Bus 9, XX-UE 109	geht	ja	ja	
+fm_permis	fuhrpark	Trag den Führerschein von Falk Demowski ein, Nummer B072RRE2I55, Klasse B, gültig bis 01.06.2030	geht	ja	ja	
+fm_termin	fuhrpark	Verschieb den Werkstatt-Termin von Kombi 4 auf den 14.01.2027	geht	ja	ja	
+fm_tuev	fuhrpark	TÜV für Kombi 3 neu, gültig bis 20.12.2028	geht	ja	ja	
+fz_ab	fuhrpark	Arvid Brachfeld fährt ab Montag den Bus 6	geht	ja	ja	
+fz_arbeit	fuhrpark	Trag bei Kombi 3 einen Ölwechsel am 22.12.2026 ein	geht	ja	ja	
+fz_bussgeld	fuhrpark	Trag ein Bußgeld für Kombi 3 ein: 30 Euro am 20.12.2026, zu schnell gefahren / 14:20	geht	ja	ja	
+fz_doppelt	fuhrpark	Lösch die doppelte Schadensmeldung am Bus 5	geht	ja	ja	
+fz_fahrt	fuhrpark	Gib der Fahrt nach Probeheim ein anderes Fahrzeug	geht	ja	ja	
+fz_frei	fuhrpark	Gib Nico Versuch ein freies Fahrzeug	geht	ja	-	in der Welt « rest »
+fz_ganz	fuhrpark	Bus 5 ist wieder verfügbar	geht	ja	ja	
+fz_kaputt	fuhrpark	Trag eine Panne für Kombi 4 ein: springt nicht an	geht	ja	ja	
+fz_kennzeichen	fuhrpark	Änder das Kennzeichen von Kleinwagen 8 auf XX-UE 208	geht	ja	ja	
+fz_kosten	fuhrpark	Trag für Kombi 3 Kosten von 18 Euro für die Wäsche ein	geht	ja	ja	
+fz_neu	fuhrpark	Leg ein neues Fahrzeug an: Kastenwagen, XX-UE 108	geht	ja	ja	
+fz_notiz	fuhrpark	Trag ein Bußgeld für Kombi 4 ein: 25 Euro am 19.12.2026 / Notiz am Kombi 3: Reifen quietschen	geht	ja	ja	
+fz_repvor	fuhrpark	Leg die Reparatur von Bus 5 für 800 Euro zur Freigabe vor	geht	ja	ja	
+fz_schaden	fuhrpark	Der Verbandskasten fehlt in Kombi 4	geht	ja	ja	
+fz_schein	fuhrpark	Fordere den Führerschein von Joris Fernbach an	geht	ja	ja	
+fz_sperren	fuhrpark	Sperr Kleinwagen 8: Bremse defekt	geht	ja	ja	
+fz_statt	fuhrpark	Gib Joris Fernbach statt dem Kombi 4 den Kleinwagen 8	geht	ja	ja	
+fz_tausch	fuhrpark	Tausch Kombi 3 gegen Kastenwagen 1	geht	ja	ja	
+fz_tausch_zwei	fuhrpark	Tausche die Fahrzeuge von Ida Fantasius und Enno Sandmark	geht	ja	ja	
+fz_termin_weg	fuhrpark	Sag den Werkstatt-Termin für Bus 5 ab	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fz_tuev	fuhrpark	tüv für da kombi drei isch durch, neu bis dezember 28	geht	ja	ja	
+fz_tuev_neu	fuhrpark	Kombi 3 hat neuen TÜV bis 12.2028	geht	ja	ja	
+fz_unterschrift	fuhrpark	Fordere die Unterschrift von Joris Fernbach für die Übernahme an	geht	ja	ja	
+fz_versicherung	fuhrpark	Trag die Versicherung für Kombi 3 ein: Musterversicherung, Nummer V-100, bis 31.12.2027 / 840	geht	ja	ja	
+fz_weg	fuhrpark	Nimm Joris Fernbach das Fahrzeug weg	geht	ja	ja	
+fz_werkstatt	fuhrpark	Bring den Kombi 4 in die Werkstatt	geht	ja	ja	
+protokoll	fuhrpark	Fordere das Protokoll von Joris Fernbach an	geht	ja	ja	
+s1	fuhrpark	kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen	geht	ja	ja	
+s4	fuhrpark	dr elif da kleinwaga siebe, aber bloß freitag nächschte woch	geht	ja	ja	
+s5	fuhrpark	wer hot da kratzer an dr 106 gmacht	geht	ja	ja	
+termin	fuhrpark	Lege einen Werkstatt-Termin für Kombi 4 am 12.01.2027 an	geht	ja	ja	
+vs_meldung	fuhrpark	Bereite die Meldung an die Versicherung für XX-UE 102 vor: Unfall am 22.12.2026	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+z1	fuhrpark	steinschlag in der scheibe kombi 3 von alba gemeldet	geht	ja	ja	
+a25	kraftstoff	so feierabend was ist liegen geblieben bei den belegen und was davon eilt	geht	ja	ja	
+a26	kraftstoff	komma und beim sverre was hat der im dezember so vertankt	geht	ja	ja	
+a27	kraftstoff	kilometer stand beim tanken vergessen kombi vier trag nach einund neunzig tausend zweihundert	geht	ja	ja	
+a28	kraftstoff	hat die cleo ihre quittung schon hoch geladen und wenn nicht seit wann warten wir da	geht	ja	ja	
+a29	kraftstoff	fehlt von mir noch ein beleg	geht	ja	ja	
+a30	kraftstoff	schick allen eine erinnerung die ihren tankzettel noch nicht hochgeladen haben	geht	ja	ja	
+a31	kraftstoff	ist irgendeine quittung zweimal hochgeladen worden	geht	ja	ja	
+a32	kraftstoff	tankungen an freien tagen gibts die	geht	ja	ja	
+a33	kraftstoff	hat einer getankt obwohl er gar nicht im plan stand	geht	ja	ja	
+a34	kraftstoff	hab grad 52 liter in den bus 5 getankt	geht	ja	ja	
+a35	kraftstoff	alba kann tanken fahren hab ich ihr schon gesagt trag ein	geht	ja	ja	
+beleg	kraftstoff	Fordere den Tankbeleg von Sverre Morgental an	geht	ja	ja	
+einbehaltung	kraftstoff	Schlag eine Einbehaltung für Bruno Probst-Probe vor	geht	ja	ja	
+k1	kraftstoff	Neuer Tankbeleg für Enno Sandmark heute: 41 Euro	geht	ja	ja	
+k2	kraftstoff	ja	geht	ja	-	in der Welt « rest »
+kb_doppelt	kraftstoff	Gib den zweiten Beleg von Elif Übungsberg frei, weil zweimal getankt wurde	geht	ja	ja	
+kb_entscheiden	kraftstoff	Gib den Beleg von Alba Testmann frei	geht	ja	ja	
+kb_karte	kraftstoff	Sperr die Tankkarte von Kombi 3: verloren	geht	ja	ja	
+kb_km	kraftstoff	Frag Bruno Probst-Probe nach dem Kilometerstand	geht	ja	ja	
+kb_nachsehen	kraftstoff	Markier den Beleg von Alba Testmann als auffällig: Betrag zu hoch	geht	ja	ja	
+kb_papierkorb	kraftstoff	Stell den gelöschten Tankbeleg wieder her	geht	ja	ja	
+kb_projekt	kraftstoff	Ordne den Tankbeleg von Alba Testmann dem Projekt Übung Eins zu / Musterstadt Gbf	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+kb_verlust	kraftstoff	Der Beleg von Arvid Brachfeld ist verloren, weil er nass geworden ist	geht	ja	ja	
+kb_wieder	kraftstoff	Öffne den Beleg von Sverre Morgental wieder: Betrag falsch	geht	ja	ja	
+kb_woche_frei	kraftstoff	Gib alle unauffälligen Belege frei	geht	ja	-	in der Welt « rest »
+ke_eigen	kraftstoff	Enno Sandmark hat heute für 50 Euro getankt	geht	ja	ja	
+ke_export	kraftstoff	Exportiere die Tankungen von Dezember als Datei	geht	ja	ja	
+ke_falsch	kraftstoff	Der Tankbeleg von Alba Testmann ist falsch, es war Kombi 3 statt Kombi 4	geht	ja	ja	
+ke_km	kraftstoff	Der Kombi 3 steht bei 61200 km	geht	ja	ja	
+kf_lex	kraftstoff	Schick die Belege von Dezember an Lexoffice	geht	ja	ja	
+kf_lohn	kraftstoff	Zieh Bruno Probst-Probe das Tankgeld vom Lohn ab	geht	ja	-	
+kg_aufrechnung	kraftstoff	Schalt die Aufrechnung für Sverre Morgental ein	geht	ja	ja	
+kg_fehlgeld	kraftstoff	Nimm das fehlende Geld bei Falk Demowski zurück: war doch da	geht	ja	ja	
+kg_fordern	kraftstoff	Fordere das Tankgeld von Cleo Musterfeld zurück	geht	ja	-	in der Welt « rest »
+kg_klasse	kraftstoff	Ordne die Tankanfrage von Alba Testmann als laut Plan ein	geht	ja	ja	
+kg_rueck	kraftstoff	Dario Beispiel hat das Tankgeld zurückgezahlt	geht	ja	ja	
+kg_woche	kraftstoff	Begründe die Woche KW 51: viele Fahrten	geht	ja	ja	
+regler13	kraftstoff	Wie ist die Frist für Tankbelege eingestellt?	geht	ja	ja	
+rr_archiv	kraftstoff	Archivier die Woche KW 51	geht	ja	ja	
+rr_beleg_weg	kraftstoff	Verwirf den doppelten Beleg von Elif Übungsberg, es ist derselbe	geht	ja	-	
+s26	kraftstoff	Wie viel hat Sverre im Dezember getankt	geht	ja	ja	
+s26b	kraftstoff	komma und beim sverre was hat der im dezember so vertankt	geht	ja	ja	
+s35	kraftstoff	alba kann tanken fahren hab ich ihr schon gesagt trag ein	geht	ja	ja	
+tank	kraftstoff	Bereite die Entscheidung über eine Tankanfrage vor	geht	ja	ja	
+tank_entscheiden	kraftstoff	Gib die Tankanfrage von Linus Tannreich frei	geht	ja	ja	
+tankbeleg-setzen	kraftstoff	Buch den Beleg von Sverre Morgental auf Testdorf	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+tankbeleg-zuordnen	kraftstoff	Ordne den Beleg von Sverre Morgental vom 20.12.2026 seiner Fahrt zu	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+datei_stand	lnb	Setz das Dokument ln_uebung_A_2026-12-21.pdf auf in Bearbeitung	geht	ja	ja	
+datei_stand_weg	lnb	Entferne den Bearbeitungsstand vom Dokument ln_uebung_A_2026-12-21.pdf: falsch angeklickt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dk_abgelehnt	lnb	Der Kunde hat den Leistungsnachweis Musterstadt Gbf abgelehnt: Unterschrift fehlt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dk_fassung	lnb	Mach eine neue Fassung vom Leistungsnachweis Musterstadt Gbf: neue Zeiten	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dk_feld	lnb	Ändere im Leistungsnachweis bei Enno Sandmark am 15.12.2026 die Pause auf 45	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dk_korrektur	lnb	Verlang eine Korrektur am Leistungsnachweis Musterstadt Gbf: Stunden falsch	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+dk_senden	lnb	Schick den Leistungsnachweis Musterstadt Gbf an die Sakra	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+ln	lnb	Mahne die fehlenden Leistungsnachweise an	geht	ja	-	
+ln-datei	lnb	Lösch die Datei vom Leistungsnachweis Beispielhausen Bf vom 13.07.2026: falscher Scan	geht	ja	ja	
+ln-erwartung	lnb	Bestätig, dass die Leistung in Testdorf BÜ in KW 51 erbracht wurde, weil der Kunde sie bestätigt hat	geht	ja	ja	
+ln-los	lnb	Löse den Leistungsnachweis Beispielhausen Bf vom 13.07.2026 vom Projekt: falsch zugeordnet	geht	ja	ja	
+ln-prio	lnb	Setz den Leistungsnachweis von Testdorf BÜ vom 23.12.2026 auf niedrig, weil der Kunde Zeit hat	geht	ja	ja	
+ln-um	lnb	Häng den Leistungsnachweis von Beispielhausen Bf vom 16.12.2026 auf Testdorf BÜ um	geht	ja	ja	
+ln-zeit	lnb	Übernimm den Leistungszeitraum für Beispielhausen Bf in KW 51	geht	ja	ja	
+ln-zeit-um	lnb	Übernimm den Leistungszeitraum für Beispielhausen in KW 52 / ja / Häng den Leistungszeitraum von Beispielhausen in KW 52 auf Testdorf um	geht	ja	ja	
+ln_ausnahme	lnb	Für Musterstadt Gbf braucht es am 24.12.2026 keinen Leistungsnachweis: Feiertag	geht	ja	ja	
+ln_erhalten	lnb	Der Leistungsnachweis Musterstadt Gbf kam per WhatsApp	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+ln_foto	lnb	Leg das Foto vom unterschriebenen Leistungsnachweis Musterstadt ab	geht	ja	ja	
+ln_frei_weg	lnb	Nimm den Leistungsnachweis Musterstadt Gbf vom 22.12.2026 an / ja / Nimm die Freigabe vom Leistungsnachweis Musterstadt Gbf vom 22.12.2026 zurück: falsche Stunden	geht	ja	ja	
+ln_ja	lnb	Nimm den Leistungsnachweis Beispielhausen vom 23.12.2026 an	geht	ja	-	
+ln_nein	lnb	Gib den Leistungsnachweis Beispielhausen vom 17.12.2026 zurück: Unterschrift fehlt	geht	ja	ja	
+ln_phase	lnb	Setz den Leistungsnachweis von Probeheim vom 22.12.2026 auf in Korrektur: Pause fehlt	geht	ja	ja	
+ln_sammel	lnb	Leg alle Leistungsnachweise der KW 51 in eine PDF-Datei	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+ln_woche_auf	lnb	Schließ die Woche KW 49 der Leistungsnachweise ab / ja / Öffne die KW 49 bei den Leistungsnachweisen wieder: Nachtrag kommt noch	geht	ja	ja	
+ln_woche_zu	lnb	Schließ die Woche KW 50 der Leistungsnachweise ab	geht	ja	ja	
+lnbereit	lnb	Bereite die Leistungsnachweise der KW 51 für Kunde Eins vor	geht	ja	ja	
+lnmail_senden	lnb	Schick die Leistungsnachweise von Projekt Übung Drei der KW 51 an den Kunden	geht	ja	-	in der Welt « rest »
+re_bezahlt	lnb	Trag ein: Rechnung UE-1 ist bezahlt	geht	ja	ja	
+scanzu	lnb	Ordne den Scan der Baustelle Musterstadt zu, KW 51	geht	ja	ja	
+unterschrift	lnb	Fordere die Unterschrift des Kunden für Musterstadt an	geht	ja	ja	
+abrechnung-weg	lohn	Rechne für Enno Sandmark am 22.12.2026 6 Stunden ab: früher gegangen / ja / Nimm die abgerechneten Stunden von Enno Sandmark am 22.12.2026 zurück: falscher Tag	geht	ja	ja	
+abschlusssim	lohn	Simuliere den Abschluss ohne offene Punkte	geht	ja	ja	
+abzug-weg	lohn	Trag einen Vorschuss für Alba Testmann ein: 100 Euro / ja / Genehmige den Vorschuss von Alba Testmann / ja / Zieh den Vorschuss von Alba Testmann vom Lohn ab / ja / Storniere den Abzug von Alba Testmann: war ein Irrtum	geht	ja	ja	
+azk-ausgleichen	lohn	Gleich die Minusstunden von Cleo Musterfeld im Dezember aus	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+azk-auszahlen	lohn	Zahl Alba Testmann im Dezember 2 Überstunden aus	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+azk-korrektur	lohn	Korrigier das Zeitkonto von Alba Testmann um plus 3 Stunden: Nachtrag November	geht	ja	ja	
+azk-minus-lassen	lohn	Gleich das Minus von Cleo Musterfeld im Dezember nicht aus	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+azk-regler	lohn	Stell den AZK-Abbau auf Monatsende	geht	ja	ja	
+azk-vortragen	lohn	Trag die Überstunden von Dario Beispiel im Dezember vor	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+b1	lohn	Setz für Alba Testmann eine Büro-Kondition: 15 Euro je Stunde	geht	ja	ja	
+b10	lohn	Gib den Lohn von Bruno Probst-Probe für November frei	geht	ja	ja	
+b2	lohn	ja	geht	ja	ja	
+b3	lohn	Trag Büro-Stunden für Arvid Brachfeld am 22.12.2026 ein: 8 bis 16 Uhr	geht	ja	ja	
+b4	lohn	ja	geht	ja	ja	
+b5	lohn	Korrigier die Büro-Stunden von Arvid Brachfeld am 22.12.2026 auf 6 Stunden: früher gegangen	geht	ja	ja	
+b6	lohn	Trag für Enno Sandmark am 22.12.2026 einen Sonderfall ein: Unfall auf dem Weg	geht	ja	ja	
+b7	lohn	ja	geht	ja	ja	
+b8	lohn	Eröffne eine Klärung für Enno Sandmark am 23.12.2026: Stunden unklar	geht	ja	ja	
+b9	lohn	Buch Alba Testmann 5 Stunden auf das Arbeitszeitkonto: Mehrarbeit	geht	ja	ja	
+bs_anders	lohn	Trag Büro-Stunden für Arvid Brachfeld am 22.12.2026 ein: 8 bis 16 Uhr / ja / Korrigier die Büro-Stunden von Arvid Brachfeld am 22.12.2026 auf 6 Stunden: früher gegangen	geht	ja	ja	
+bs_monat_auf	lohn	Schließ den Büro-Monat November / ja / Öffne den Büro-Monat November wieder: Stunden fehlen	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+bs_monat_zu	lohn	Trag Büro-Stunden für Alba Testmann am 24.11.2026 ein: 8 bis 16 Uhr / ja / Schließ den Büro-Monat November	geht	ja	ja	
+bs_rein	lohn	Trag Büro-Stunden für Alba Testmann am 23.12.2026 ein: 8 bis 16 Uhr	geht	ja	ja	
+bs_weg	lohn	Lösch die Büro-Stunden von Arvid Brachfeld am 22.12.2026: doppelt	geht	ja	ja	
+buero_kondition	lohn	Setz die Büro-Kondition von Cleo Musterfeld auf 120 Stunden im Monat	geht	ja	ja	
+buero_kondition_weg	lohn	Setz die Büro-Kondition von Alba Testmann auf 120 Stunden im Monat / ja / Nimm die Büro-Kondition von Alba Testmann weg: arbeitet nicht mehr im Büro	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+datev-datei	lohn	Setz die Personalnummer von Alba Testmann auf 1042 / ja / Setz den Stundensatz von Alba Testmann ab 01.11.2026 auf 20 Euro / ja / Gib den Lohn von Alba Testmann für November frei / ja / Erstell die DATEV-Datei für November 2026	geht	ja	ja	
+ist	lohn	Fordere die Ist-Zeiten der KW 52 an	geht	ja	ja	
+ist-aendern	lohn	Setz Enno Sandmark am 23.12.2026 von 7 bis 16 Uhr	geht	ja	ja	
+ist-frei	lohn	Gib die Stunden von Alba Testmann am 23.12.2026 frei	geht	ja	ja	
+ist-nach-plan	lohn	Übernimm die Planzeit von Gesa Platzhalter am 23.12.2026 als Ist-Zeit	geht	ja	ja	
+klaerung-fragen	lohn	Eröffne eine Klärung für Enno Sandmark am 23.12.2026: Stunden unklar / ja / Frag Enno Sandmark zur Klärung: Warst du am 23.12. bis 17 Uhr da?	geht	ja	ja	
+klaerung-geklaert	lohn	Die Klärung von Enno Sandmark ist geklärt: Plan gilt	geht	ja	ja	
+klaerung-holen	lohn	Eröffne eine Klärung für Bruno Probst-Probe am 23.12.2026: Stunden unklar / ja / Verwirf die Klärung von Bruno Probst-Probe: doppelt / ja / Hol die Klärung von Bruno Probst-Probe zurück	geht	ja	ja	
+klaerung-neu	lohn	Eröffne eine Klärung für Cleo Musterfeld am 23.12.2026: Stunden unklar	geht	ja	ja	
+klaerung-verwerfen	lohn	Eröffne eine Klärung für Alba Testmann am 23.12.2026: Stunden unklar / ja / Verwirf die Klärung von Alba Testmann: doppelt	geht	ja	ja	
+lohn-freigabe-weg	lohn	Gib den Lohn von Alba Testmann für November frei / ja / Nimm die Lohnfreigabe von Alba Testmann für November zurück: falscher Satz	geht	ja	ja	
+lohn-freigeben	lohn	Setz den Stundensatz von Alba Testmann ab 01.11.2026 auf 20 Euro / ja / Gib den Lohn von Alba Testmann für November frei	geht	ja	-	in der Welt « rest »
+lohn-regel	lohn	Zähl im Lohn alle geplanten Schichten	geht	ja	ja	
+lohnabrechnung-da	lohn	Sag Sverre Morgental, dass die Lohnabrechnung da ist	geht	ja	ja	
+nachweise-monat	lohn	Gib den Lohn von Alba Testmann für November frei / ja / Erstell die Nachweise für November	geht	ja	ja	
+person_pnr	lohn	Trag bei Alba Testmann die Personalnummer 4711 ein	geht	ja	ja	
+pfaendung	lohn	Trag eine Pfändung bei Alba Testmann ein: 50 Euro im Monat ab Januar 2027, Gläubiger Amtsgericht Musterstadt	geht	ja	ja	
+regler12	lohn	Welche Frist gilt für Vorschüsse?	geht	ja	ja	
+sonderfall-neu	lohn	Trag für Arvid Brachfeld am 22.12.2026 einen Sonderfall ein: Sturm	geht	ja	ja	
+sonderfall-weg	lohn	Trag für Enno Sandmark am 22.12.2026 einen Sonderfall ein: Sturm / ja / Heb den Sonderfall von Enno Sandmark am 22.12.2026 auf: war ein Irrtum	geht	ja	ja	
+stunden-abrechnen	lohn	Rechne für Enno Sandmark am 23.12.2026 6 Stunden ab: früher gegangen	geht	ja	ja	
+stundensatz	lohn	Trag für Nico Versuch den Stundensatz 15 Euro ab 01.01.2027 ein	geht	ja	ja	
+vma-regel	lohn	Stell die Verpflegung auf 14 Euro	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+vorschuss-abzug	lohn	Zieh den Vorschuss von Alba Testmann vom Lohn ab	geht	ja	ja	
+vorschuss-ja	lohn	Genehmige den Vorschuss von Joris Fernbach	geht	ja	ja	
+vorschuss-nein	lohn	Lehn den Vorschuss von Joris Fernbach ab: schon einer offen	geht	ja	ja	
+vorschuss-neu	lohn	Trag einen Vorschuss für Alba Testmann ein: 100 Euro	geht	ja	ja	
+vorschuss-weg	lohn	Trag einen Vorschuss für Arvid Brachfeld ein: 50 Euro / ja / Lösch den Vorschuss von Arvid Brachfeld: doppelt	geht	ja	ja	
+wochenstunden	lohn	Setz die Wochenstunden von Alba Testmann auf 30	geht	ja	ja	
+zeit-notiz	lohn	Notier zur Arbeitszeit von Enno Sandmark am 23.12.2026: 30 Minuten länger	geht	ja	ja	
+zeiten-freigeben	lohn	Gib die Stunden der KW 52 frei	geht	ja	ja	
+baustelle_adresse	master	Die Adresse der Baustelle Musterstadt Gbf ist Bahnhofstraße 1, 12345 Musterstadt	geht	ja	ja	
+konto_passwort	master	Schick Sverre Morgental ein neues Passwort	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+recht-setzen	master	Gib der Rolle Fuhrpark das Schreibrecht für Material	geht	ja	ja	
+regler7	master	Setz die TÜV-Warnung auf 45 Tage	geht	ja	ja	
+wort-merken	master	Merk dir das Wort Musti für Musterstadt Gbf	geht	ja	ja	
+a14	material	der joris steht in beispielhausen ohne baken, wer is am nächsten dran mit welchen	geht	ja	ja	
+a15	material	wer hat n morjen frei	geht	ja	ja	
+a16	material	leg n neuen artikel an, kabeltrommel fünfzich meter, drei stück	geht	ja	ja	
+a17	material	na, wer hat dit rausjenommen heute früh, da fehlen fünf leuchten	geht	ja	ja	
+a18	material	zwee warnleuchten sind hin, schmeiß se ausm bestand	geht	ja	ja	
+a19	material	material für montach, wat muss uff n hänger	geht	ja	ja	
+a20	material	was ist bestellt aber noch nicht da	geht	ja	ja	
+a21	material	was haben wir alles gemietet	geht	ja	ja	
+a22	material	wie viele verschiedene sachen liegen bei uns im lager	geht	ja	ja	
+a23	material	was nehmen die jungs morgen früh mit	geht	ja	ja	
+a24	material	in welchem regal liegen die handschuhe	geht	ja	ja	
+ausgabe	material	Bereite die Ausgabe für Musterstadt vor: 3 Warnleuchten für Enno Sandmark	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+ausgabe_geben	material	Gib Sverre Morgental 2 Warnleuchten für Testdorf aus, weil sie dort fehlen	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+korb_holen	material	Lösch den Artikel Handlampe: wird nicht mehr gebraucht / ja / Hol den Artikel Handlampe aus dem Papierkorb zurück	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+m1	material	Das Rottenwarngerät ist repariert: ein Teil getauscht	geht	ja	ja	
+m2	material	Leg einen neuen Artikel an: Kabeltrommel 50 Meter, 3 Stück	geht	ja	ja	
+m3	material	ja	geht	ja	ja	
+mm_alles_lager	material	Hol alles Material von Musterstadt zurück ins Lager	geht	ja	ja	
+mm_art	material	Mach Absperrbake zum Verbrauchsmaterial	geht	ja	ja	
+mm_bestand	material	Setz den Bestand von Warnleuchte auf 14	geht	ja	ja	
+mm_defekt	material	Die Handlampe ist repariert: neue Birne	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+mm_korr	material	Korrigier die Ausgabe an Enno Sandmark: 8 Absperrgitter statt 10: verzählt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+mm_lieferung	material	Buch die Lieferung: 12 Absperrbaken	geht	ja	ja	
+mm_meldung	material	Lehn die Verlustmeldung von Linus Tannreich ab: liegt im Lager	geht	ja	ja	
+mm_miete	material	Verlängere die Miete vom Bauzaun bis 15.01.2027	geht	ja	ja	
+mm_neu	material	Leg den Artikel Kabelbrücke an, Bestand 10	geht	ja	ja	
+mm_storno	material	Storniere den Verlust vom Absperrgitter: wieder da	falsche Karte	-	-	Karte « Material nachbestellen » ; am Schirm « Wily » genauso
+mm_transfer	material	Lager 2 Absperrgitter von Musterstadt nach Testdorf um an Joris Fernbach: wird dort gebraucht	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+mm_verbrauch	material	Buch 1 Absperrgitter in Musterstadt als verbraucht	geht	ja	ja	
+mm_verlust	material	Buch 1 Absperrgitter in Musterstadt als Verlust	geht	ja	ja	
+mm_weg	material	Lösch den Artikel Kabeltrommel 50 Meter: doppelt angelegt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+mt_bestellen	material	Bestell 10 Absperrbaken nach	geht	ja	ja	
+mt_defekt	material	Trag 1 Rottenwarngerät von Arvid Brachfeld als defekt ein	geht	ja	ja	
+mt_lieferschein	material	Druck einen Lieferschein für Musterstadt	geht	ja	ja	
+mt_preis	material	Setz den Preis von Warnleuchte auf 9 Euro	geht	ja	ja	
+mt_zurueck	material	Buch die Rückgabe von Linus Tannreich ein	geht	ja	ja	
+nichterhalten	material	Erledige die Meldung: Material nicht erhalten	geht	ja	ja	
+rr_vorschlag	material	Übernimm den Vorschlag für die Absperrbake / Nachbestellen: Absperrbake (Übung)	geht	ja	ja	
+rueckgabe	material	Mahne die Rückgabe von Linus Tannreich an	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+s14	material	der joris steht in beispielhausen ohne warnleuchten, wer is am nächsten dran mit welchen	geht	ja	ja	
+z2	material	zwee warnleuchten sind hin, schmeiß se ausm bestand	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+auftrag_projekt	projektmanager	Ordne den Auftrag A-1001 dem Projekt P-9001 zu	geht	ja	ja	
+kundentermin	projektmanager	Bereite den Kundentermin für Projekt Übung Eins am 12.01.2027 um 10 Uhr vor	geht	ja	-	
+machbar	projektmanager	Prüf die Machbarkeit für Projekt Übung Eins: 2 SI von 7 bis 15 Uhr	geht	ja	ja	
+nachtrag	projektmanager	Erfasse einen Nachtrag für Projekt Übung Eins: Nachtstunden, 12 Stunden, 600 Euro, weil der Kunde sie bestellt hat	geht	-	ja	
+nt_bezahlt	projektmanager	Der Nachtrag N-003 ist bezahlt	geht	ja	ja	
+pj_baustelle	projektmanager	Trag bei Projekt P-9002 die Baustelle Musterstadt Gbf ein	geht	ja	ja	
+pj_feld	projektmanager	Setz das Ende vom Projekt P-9001 auf 31.03.2027	geht	ja	ja	
+pj_notiz	projektmanager	Notier beim Projekt Übung Eins: Kunde ruft im Januar an	geht	ja	ja	
+pj_soll	projektmanager	Setz bei Projekt Übung Eins die Soll-Stunden für Sicherungsposten auf 2600	geht	ja	ja	
+po_laufzeit	projektmanager	Verlängere die Baustelle Testdorf bis 31.01.2027	geht	ja	ja	
+projektab	projektmanager	Schließ das Projekt P-9003 ab	geht	ja	ja	
+projektneu	projektmanager	Lege ein Projekt an: Neubau Weiche Neun, Kunde Kunde Eins, Nummer P-9044	geht	ja	ja	
+variante	projektmanager	Speicher diese Variante für Projekt Übung Eins: 2 SI und 1 SA, 7 bis 15 Uhr, weil es günstiger ist	geht	ja	ja	
+abweichung	qm	Erfasse eine Abweichung in Musterstadt: Fluchtweg zugestellt	geht	ja	ja	
+auditprobe	qm	Mach eine Audit-Probe für Musterstadt	geht	ja	ja	
+gr_massnahme	qm	Erinnere alle mit überfälligen Maßnahmen	geht	ja	ja	
+kontrollbogen	qm	Bereite einen Kontrollbogen für Musterstadt vor	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+lektion	qm	Schließ die Lektion Funkgeräte vorher laden: gilt nicht mehr	geht	ja	ja	
+massnahme	qm	Leg zur Abweichung in Probeheim eine Maßnahme an: Absperrung prüfen, Enno Sandmark, bis 30.12.2026	geht	ja	-	in der Welt « rest »
+meldungag	qm	Bereite eine Meldung an den Auftraggeber für Musterstadt Gbf vor: Verzögerung um zwei Stunden	geht	ja	-	in der Welt « rest »
+nk-ergebnis	qm	Lege eine Maßnahme zur Abweichung in Probeheim an: Schild prüfen, Arvid Brachfeld, bis 30.12.2026 / ja / Melde die Maßnahme Schild prüfen in Probeheim erledigt: Schild steht / ja / Trag das Ergebnis der Maßnahme Schild prüfen in Probeheim ein: besser, Kontrolle vor Ort	geht	ja	ja	
+nk-f-zurueck	qm	Frag Arvid Brachfeld zur Abweichung in Probeheim: Wer hat abgesperrt? / ja / Zieh die Frage an Arvid Brachfeld zur Abweichung in Probeheim zurück: erledigt	geht	ja	ja	
+nk-fragen	qm	Fordere zur Abweichung in Probeheim eine Erklärung von Arvid Brachfeld an	geht	ja	ja	
+nk-frist	qm	Lege eine Maßnahme zur Abweichung in Probeheim an: Absperrung ergänzen, Arvid Brachfeld, bis 30.12.2026 / ja / Verlängere die Frist der Maßnahme in Probeheim auf den 05.01.2027: Material fehlt	geht	ja	ja	
+nk-m-zurueck	qm	Lege eine Maßnahme zur Abweichung in Probeheim an: Zaun prüfen, Arvid Brachfeld, bis 30.12.2026 / ja / Zieh die Maßnahme Zaun prüfen in Probeheim zurück: doppelt	geht	ja	ja	
+nk-mangel	qm	Trag einen Mangel ein: Kabel liegt offen in Musterstadt	geht	ja	ja	
+qa-freigabe	qm	Erteile die QM-Freigabe / ja / Zieh die QM-Freigabe zurück: neue Fassung kommt	geht	ja	ja	
+qa-freigabe-weg	qm	Zieh die QM-Freigabe für Musterstadt Gbf zurück: Foto fehlt	geht	ja	ja	
+qm-nachfassen	qm	Fass beim Urlaubsantrag von Oda Skizze nach	geht	ja	ja	
+monatsbericht	statistiker	Schreib den Monatsbericht für Dezember: Alles im Soll	geht	ja	ja	
+statwoche	statistiker	Schreib den Wochenbericht: Alles im Soll / ja	geht	ja	ja	
+durchfuehrung	teamleiter	Die Schicht von Cleo Musterfeld am 24.12.2026 wurde nicht durchgeführt: Zug fiel aus	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+fragen	teamleiter	Frag den Fuhrpark: Ist Kombi 3 am 29.12.2026 frei?	geht	ja	ja	
+nk-oeffnen	teamleiter	Öffne die Abweichung in Musterstadt wieder: Schild ist wieder verdreht	geht	ja	ja	
+praesenz	teamleiter	Trag die Anwesenheit ein: Linus Tannreich war am 25.12.2026 da	geht	ja	ja	
+regler10	teamleiter	Was ist gerade eingestellt?	geht	ja	ja	
+team	teamleiter	Sag allen in Musterstadt Bescheid: Treffpunkt ist Tor 3	geht	ja	ja	
+korb_zeigen	unterkunft	Zeig mir den Papierkorb der Unterkunft	geht	ja	ja	
+uk_absagen	unterkunft	Sag in der Pension Probe ab 04.01.2027 1 Bett ab	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_adresse	unterkunft	Schick Enno Sandmark die Adresse der Unterkunft	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_auszug	unterkunft	Trag den Auszug von Enno Sandmark am 28.12.2026 ein	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_bett	unterkunft	Leg Enno Sandmark in Bett 4	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_betten	unterkunft	Haus Übungsblick hat jetzt 5 Betten	geht	ja	ja	
+uk_bewohner	unterkunft	Schreib den Bewohnern vom Haus Übungsblick: Morgen kommt der Handwerker	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_buchen	unterkunft	Buche eine Unterkunft für Nico Versuch vom 28.12.2026 bis 30.12.2026	geht	ja	ja	
+uk_einzug	unterkunft	Buche Falk Demowski vom 29.12.2026 bis 02.01.2027 in Haus Übungsblick / ja / Verschieb den Einzug von Falk Demowski auf den 30.12.2026	geht	ja	ja	
+uk_foto	unterkunft	Leg das Foto vom Zimmer 1 in der Pension Probe ab	geht	-	ja	
+uk_klaerung	unterkunft	Die Miete für die Pension Probe im Dezember ist in Klärung: Betrag stimmt nicht	geht	ja	-	in der Welt « rest »
+uk_miete	unterkunft	Trag die Miete von Haus Übungsblick für Dezember als bezahlt ein	geht	ja	ja	
+uk_miete_neu	unterkunft	Die Miete vom Haus Übungsblick ist ab 01.01.2027 900 Euro	geht	ja	ja	
+uk_neu	unterkunft	Leg eine neue Unterkunft an: Ferienhaus Muster, Erfundene Straße 9, Musterstadt, 4 Betten	geht	ja	ja	
+uk_noch_da	unterkunft	Enno Sandmark ist noch in der Unterkunft	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_notiz	unterkunft	Notier beim Haus Übungsblick: Heizung am 4.1. warten	geht	ja	ja	
+uk_problem	unterkunft	Melde ein Problem im Haus Übungsblick: Dusche tropft	geht	ja	ja	
+uk_problem_ok	unterkunft	Die Dusche im Haus Übungsblick ist wieder repariert	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_pruefen	unterkunft	Fordere die fehlenden Angaben zur Pension Probe an	geht	ja	ja	
+uk_schluessel	unterkunft	Trag bei der Pension Probe ein: Schlüssel 2 an Elif Übungsberg übergeben	geht	ja	-	in der Welt « rest »
+uk_storno	unterkunft	Storniere den Aufenthalt von Enno Sandmark: fährt nach Hause	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+uk_storno_haus	unterkunft	Trag Cleo Musterfeld ab 04.01.2027 bis 08.01.2027 in die Pension Probe ein / ja / Storniere 1 Betten in Pension Probe am 04.01.2027 / Cleo Musterfeld	geht	ja	ja	
+uk_umzug	unterkunft	Zieh Enno Sandmark in die Pension Probe um	geht	ja	ja	
+uk_verlaengern	unterkunft	Buche Hanno Scheinbar vom 28.12.2026 bis 02.01.2027 in die Pension Probe / ja / Verlängere die Unterkunft von Hanno Scheinbar bis 10.01.2027	geht	ja	ja	
+uk_vertrag_bis	unterkunft	Verlängere den Mietvertrag von Haus Übungsblick bis 31.12.2027	geht	ja	ja	
+uk_vertrag_ende	unterkunft	Beende den Mietvertrag der Pension Probe zum 31.03.2027: Projekt endet	geht	ja	ja	
+antrag_nachfragen	verwaltung	Frag Oda Skizze zum Urlaubsantrag nach: Wer vertritt dich?	geht	ja	ja	
+antrag_wieder_pruefen	verwaltung	Nimm die Genehmigung vom Vorschuss von Joris Fernbach zurück	geht	ja	ja	
+au_erinnern	verwaltung	Erinnere Piet Entwurf an die Krankmeldung vom Arzt	geht	ja	ja	
+aufnahme	verwaltung	Nimm eine neue Person auf: Tessa Neuling, SiPo ab 04.01.2027	geht	ja	ja	
+datei_neu	verwaltung	Fordere das Dokument Erste Hilfe von Hanno Scheinbar neu an: der Scan ist unscharf	geht	ja	ja	
+dokument	verwaltung	Fordere von Falk Demowski den SiPo-Schein an	geht	ja	ja	
+dokument_pflicht	verwaltung	Mach das Dokument Erste Hilfe zur Pflicht	geht	ja	ja	
+dokumenttyp_neu	verwaltung	Leg den Dokumenttyp Kranschein an	geht	ja	ja	
+funktion_aendern	verwaltung	Gib Alba Testmann zusätzlich die Funktion SA	geht	ja	ja	
+gr_nachweis	verwaltung	Erinnere alle, deren SiPo-Schein in den nächsten 365 Tagen abläuft	geht	ja	ja	
+gruppe_schreiben	verwaltung	Schreib allen draußen: Morgen bitte Winterkleidung mitbringen	geht	ja	ja	
+krank_eintragen	verwaltung	Trag eine Krankmeldung für Hanno Scheinbar ein, vom 28.12.2026 bis 30.12.2026	geht	ja	ja	
+krank_ende	verwaltung	Beende die Krankmeldung von Dario Beispiel, gesund ab 26.12.2026	geht	ja	ja	
+krank_gesagt	verwaltung	Enno Sandmark ist heute krank / Ja, eintragen	geht	ja	ja	
+krank_lang	verwaltung	Verlängere die Krankmeldung von Dario Beispiel bis 31.12.2026	geht	ja	ja	
+motiv_eintragen	verwaltung	Trag Schlechtwetter für Bruno Probst-Probe am 28.12.2026 ein	geht	ja	ja	
+nachweis_eintragen	verwaltung	Trag für Cleo Musterfeld Erste Hilfe ein, gültig bis 15.12.2028	geht	ja	-	
+nachweis_pruefen	verwaltung	Markier den Nachweis BÜP-Schein von Joris Fernbach als unklar: schlecht lesbar	geht	ja	-	
+person_entfernen	verwaltung	Entferne den Mitarbeiter Piet Entwurf: hat gekündigt	geht	ja	-	
+person_feld	verwaltung	Änder die Telefonnummer von Nico Versuch auf 0151 0000001	geht	ja	-	
+person_name	verwaltung	Korrigier den Namen von Piet Entwurf auf Peter Entwurf	geht	ja	-	
+person_notfall	verwaltung	Trag bei Joris Fernbach den Notfallkontakt ein: Schwester, 0170 1234567	geht	ja	-	
+psa_artikel_neu	verwaltung	Leg den Artikel Regenhose neu an	falsche Karte	-	-	Artikelname nicht gelesen ; am Schirm « Wily » genauso
+psa_ausgabe	verwaltung	Trag die Ausgabe von Schutzausrüstung an Alba Testmann ein: 1 Regenhose	geht	ja	-	
+psa_bestand	verwaltung	Setz den Bestand von Regenhose auf 40	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+psa_bestellen	verwaltung	Bestell 5 Warnwesten nach	falsche Karte	-	-	Menge nicht gelesen, Vorschlag « Bestell Bestell … nach nach » ; am Schirm « Wily » genauso
+psa_geliefert	verwaltung	Trag die Bestellung Warnweste als geliefert ein	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+psa_rueckgabe	verwaltung	Trag ein, dass Alba Testmann 1 Helm zurückgegeben hat	geht	ja	-	
+regler11	verwaltung	Setz die TÜV-Warnung auf 30 Tage	geht	ja	-	
+resturlaub_excel	verwaltung	Gib mir den Resturlaub als Excel	geht	ja	-	
+sch-bezahlt	verwaltung	Die Schulung Erste Hilfe von Falk Demowski ist bezahlt	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+sch-gilt	verwaltung	Die Schulung Erste Hilfe von Falk Demowski ist gültig bis 14.01.2029	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+sch-hol	verwaltung	Trag für Falk Demowski die Schulung Ladungssicherung am 11.12.2026 ein / ja / Lösch die Schulung Ladungssicherung von Falk Demowski: doppelt / ja / Hol die Schulung Ladungssicherung von Falk Demowski zurück	geht	ja	-	
+sch-pflicht	verwaltung	Mach die Schulung Erste Hilfe von Falk Demowski zur Pflicht	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+sch-weg	verwaltung	Trag für Falk Demowski die Schulung Brandschutz am 10.12.2026 ein / ja / Lösch die Schulung Brandschutz von Falk Demowski: doppelt	geht	ja	-	
+schreiben	verwaltung	Bereite eine Arbeitsbescheinigung für Alba Testmann vor	geht	ja	-	
+schulung	verwaltung	Lege eine Schulung für Cleo Musterfeld an: Erste Hilfe am 14.01.2027	geht	ja	-	
+urlaub_aenderung	verwaltung	Genehmige die Änderung am Urlaub von Ida Fantasius	geht	ja	-	
+urlaub_eintragen	verwaltung	Trag Urlaub für Ida Fantasius ein, vom 11.01.2027 bis 15.01.2027	geht	ja	-	
+urlaub_kurz	verwaltung	Gib Ida Fantasius vom 18.01.2027 bis 20.01.2027 Urlaub	Karte richtig, Sache fehlt	-	-	die erfundene Welt hat das Objekt nicht (oder der Server-Teil fehlt im Banc) ; am Schirm « Wily » genauso
+urlaub_oeffnen	verwaltung	Öffne den Urlaub von Nico Versuch wieder: falsches Datum	geht	ja	-	
+urlaub_stornieren	verwaltung	Storniere den Urlaub von Nico Versuch: kommt doch zur Arbeit	geht	ja	-	
+urlaub_verfall	verwaltung	Heb den Urlaubsverfall 2026 auf: falsch gebucht	geht	ja	-	
+urlaub_vorbereiten	verwaltung	Bereite die Genehmigung vom Urlaub von Oda Skizze vor	geht	ja	-	
+urlaubskonto	verwaltung	Setz den Urlaubsanspruch von Alba Testmann auf 28 Tage	geht	ja	-	
+verwaltung_loeschen	verwaltung	Lösch den SiPo-Schein von Linus Tannreich: doppelt eingetragen	geht	ja	-	
+verwaltung_zurueckholen	verwaltung	Lösch den Nachweis BÜP-Schein von Joris Fernbach: falsch / ja / Hol den Nachweis BÜP-Schein von Joris Fernbach aus dem Papierkorb: war ein Versehen	geht	ja	-	

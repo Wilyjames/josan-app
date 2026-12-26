@@ -19,7 +19,7 @@ describe("ein Auftrag fragt, mit zwei Knöpfen", () => {
   const K = { drole: "chefin", person: { name: "Muster Büro" } }, karte = async (s, jetzt) => { const o = { welt: { ...welt(), jetzt }, kontext: K, jetzt }, b0 = bueroBefehl(s, o), b = b0 && await bueroLesen(b0, o); return { b, g: b && gewacht([s], b, o) }; };
   const S = "Weise dem Fuhrpark eine Aufgabe zu: Reifen bestellen, bis Freitag";
   it("am Freitag : keine Karte, zwei Knöpfe ; jeder Knopf führt zu genau seinem Tag, ohne zweite Frage", async () => {
-    const { b, g } = await karte(S, FR); expect(b && b.auftrag).toBeTruthy(); expect(g.blockiert).toBe(true); expect(g.antwort.saetze[0].text).toBe("Heute ist Freitag. Welchen Tag meinst du?"); expect(g.antwort.vorschlaege.map((v) => v.text)).toEqual(["Heute, 18.12.", "In einer Woche, 25.12."]);
+    const { b, g } = await karte(S, FR); expect(b && b.auftrag).toBeTruthy(); expect(g.blockiert).toBe(true); expect(g.antwort.saetze[0].text).toBe("Heute ist Freitag. Welchen Tag meinst du?"); expect(g.antwort.vorschlaege.map((v) => v.text)).toEqual(["Heute, 18.12.", "Nächsten Freitag, 25.12."]);
     for (const [i, v] of g.antwort.vorschlaege.entries()) { const r = await karte(v.frage, FR); expect(r.g.antwort, v.frage).toBeFalsy(); expect(kartenText(r.b)).toContain(["18.12.", "25.12."][i]); }
   });
   it("an einem anderen Tag : die Karte, ohne Frage", async () => { const { g } = await karte(S, MO); expect(g.antwort).toBeFalsy(); });

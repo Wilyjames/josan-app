@@ -3131,7 +3131,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:216",
+   "recht": "supabase/functions/ln-mail/index.ts:232",
    "peutAussi": [
     "master",
     "chefin"
@@ -5407,7 +5407,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/lexoffice-tankbeleg/index.ts:360"
+    "supabase/functions/lexoffice-tankbeleg/index.ts:347"
    ]
   },
   {
@@ -5437,7 +5437,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "sonder.ln_mail_senden oder system",
-   "recht": "supabase/functions/ln-mail/index.ts:573",
+   "recht": "supabase/functions/ln-mail/index.ts:602",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5445,7 +5445,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:235"
+    "supabase/functions/ln-mail/index.ts:259"
    ]
   },
   {
@@ -5455,7 +5455,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:558",
+   "recht": "supabase/functions/ln-mail/index.ts:587",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5463,7 +5463,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:216"
+    "supabase/functions/ln-mail/index.ts:232"
    ]
   },
   {
@@ -5474,7 +5474,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:573",
+   "recht": "supabase/functions/ln-mail/index.ts:602",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5482,7 +5482,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:599"
+    "supabase/functions/ln-mail/index.ts:628"
    ]
   },
   {
@@ -5493,7 +5493,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system / sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:573",
+   "recht": "supabase/functions/ln-mail/index.ts:602",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5501,7 +5501,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:505"
+    "supabase/functions/ln-mail/index.ts:531"
    ]
   },
   {
@@ -7813,7 +7813,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:558",
+   "recht": "supabase/functions/ln-mail/index.ts:587",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7821,7 +7821,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:396"
+    "supabase/functions/ln-mail/index.ts:422"
    ]
   },
   {
@@ -7831,7 +7831,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:558",
+   "recht": "supabase/functions/ln-mail/index.ts:587",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7839,7 +7839,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:450"
+    "supabase/functions/ln-mail/index.ts:476"
    ]
   },
   {
@@ -9001,7 +9001,7 @@
    "ecran": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "recht": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -14664,7 +14664,7 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320"
    },
    "erkennung": {
     "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
@@ -14672,11 +14672,11 @@
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320"
    },
    "endSignal": {
     "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:347"
    },
    "schritte": [
     {
@@ -14685,7 +14685,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Vor dem Senden prüfen, ob derselbe Beleg schon in Lexoffice liegt (schon_da / streng / vorab)",
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:359",
      "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden (Status bereits_in_lexoffice)",
      "auch": [
       "Nutzer mit kraftstoff.bearbeiten/sonder.vollzugriff (Aktion pruefen, serverseitig über kraftstoff_lexoffice_streng_auftrag)"
@@ -14702,7 +14702,7 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
+      "4": "supabase/functions/lexoffice-tankbeleg/kern.js:359",
       "5": null
      },
      "regler": {
@@ -14718,7 +14718,7 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Voucher anlegen und Belegdateien hochladen",
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371",
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:373",
      "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
      "auch": [],
      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214",
@@ -14732,14 +14732,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "supabase/functions/lexoffice-tankbeleg/kern.js:392",
+      "3": "supabase/functions/lexoffice-tankbeleg/kern.js:394",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:47"
+      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:49"
      },
      "schutz": "lexoffice_trocken"
     },
@@ -15574,19 +15574,19 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:583"
+    "beleg": "supabase/functions/ln-mail/index.ts:612"
    },
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:345 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:558)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:368 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:587)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:583"
+    "beleg": "supabase/functions/ln-mail/index.ts:612"
    },
    "endSignal": {
     "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:245"
+    "beleg": "supabase/functions/ln-mail/index.ts:269"
    },
    "schritte": [
     {
@@ -15600,7 +15600,7 @@
      "auch": [
       "sonder.ln_mail_senden (aktion senden/erneut)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:602",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15612,13 +15612,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/ln-mail/index.ts:407",
+      "4": "supabase/functions/ln-mail/index.ts:432",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:580"
+      "beleg": "supabase/functions/ln-mail/index.ts:609"
      },
      "schutz": "ln_goldregel_freigabe"
     },
@@ -15628,10 +15628,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-     "beleg": "supabase/functions/ln-mail/index.ts:396",
+     "beleg": "supabase/functions/ln-mail/index.ts:422",
      "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:587",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Schlägt das Nachholen vor (Glocke), sendet nicht selbst; Mensch löst « Jetzt senden » aus",
@@ -15641,7 +15641,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:397",
+      "2": "supabase/functions/ln-mail/index.ts:423",
       "3": null,
       "4": null,
       "5": null
@@ -15649,7 +15649,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:241"
+      "beleg": "supabase/functions/ln-mail/kern.js:243"
      },
      "schutz": "ln_verpasst_nur_glocke"
     },
@@ -15659,10 +15659,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:450",
+     "beleg": "supabase/functions/ln-mail/index.ts:476",
      "schreibt": "RPC ln_mail_glocke (art erinnerung)",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:587",
      "stufen": {
       "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15671,7 +15671,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ln-mail/index.ts:451",
+      "1": "supabase/functions/ln-mail/index.ts:477",
       "2": null,
       "3": null,
       "4": null,
@@ -15680,7 +15680,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:245"
+      "beleg": "supabase/functions/ln-mail/kern.js:247"
      },
      "schutz": null
     },
@@ -15690,12 +15690,12 @@
      "ecran": null,
      "nr": 4,
      "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:461",
+     "beleg": "supabase/functions/ln-mail/index.ts:487",
      "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
      "auch": [
       "sonder.ln_mail_senden (aktion eingang)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:602",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Legt ab und schlägt die LN-Zuordnung vor; Übernahme bleibt menschlich",
@@ -15705,7 +15705,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:505",
+      "2": "supabase/functions/ln-mail/index.ts:531",
       "3": null,
       "4": null,
       "5": null
@@ -15713,7 +15713,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:580"
+      "beleg": "supabase/functions/ln-mail/index.ts:609"
      },
      "schutz": null
     },
@@ -15850,7 +15850,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ln-mail/index.ts:505",
+     "schreibt": "supabase/functions/ln-mail/index.ts:531",
      "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
      "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     }
@@ -21819,7 +21819,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q3/mitgezogenStand.js:19 (sendungMelden, nur Schalter zwilling:q3_konzept_1213)",
@@ -21843,7 +21843,7 @@
      "beleg": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schreibt": "nur Query-Cache (invalidateQueries), keine Tabelle",
      "auch": [],
-     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
       "2": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
@@ -23393,14 +23393,14 @@
    "ablauf": "D5.kraftstoff.tankbelegLexoffice",
    "art": "db_schreiben",
    "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320",
    "erkennung": {
     "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
     "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320"
    }
   },
   {
@@ -23519,14 +23519,14 @@
    "ablauf": "D5.ln.lnMailVersand",
    "art": "frist_cron",
    "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-   "beleg": "supabase/functions/ln-mail/index.ts:583",
+   "beleg": "supabase/functions/ln-mail/index.ts:612",
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:345 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:558)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:368 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:587)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:583"
+    "beleg": "supabase/functions/ln-mail/index.ts:612"
    }
   },
   {
@@ -24443,7 +24443,7 @@
    "ablauf": "D5.zwillingRegler.planGesendetNachziehen",
    "art": "app_eingabe",
    "text_de": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
-   "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:154",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q3/mitgezogenStand.js:19 (sendungMelden, nur Schalter zwilling:q3_konzept_1213)",
     "fehlt_de": null
@@ -25297,7 +25297,7 @@
    "id": "Zwilling-Stufe in Server-Läufen",
    "art": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-   "beleg": "supabase/functions/ln-mail/index.ts:580",
+   "beleg": "supabase/functions/ln-mail/index.ts:609",
    "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
    "lot": 10
   },
@@ -26338,7 +26338,7 @@
    "id": "lexoffice_trocken",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:47",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:49",
    "text_de": "Ohne Lexoffice-Schlüssel oder LEXOFFICE_MODUS=trocken kein Netzaufruf, nur Protokoll (Ergebnis trocken).",
    "als_regler_de": "Regler « Lexoffice-Versand » 1 (trocken, heute ohne Schlüssel) … 3 (senden nach Freigabe, heute mit Schlüssel).",
    "lot": 10
@@ -26347,7 +26347,7 @@
    "id": "lexoffice_streng_schon_da",
    "art": "garde_doppelt",
    "deckel": 3,
-   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:675",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:677",
    "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
    "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208).",
    "lot": 10
@@ -26356,7 +26356,7 @@
    "id": "ln_goldregel_freigabe",
    "art": "garde_freigabe",
    "deckel": 4,
-   "beleg": "supabase/functions/ln-mail/kern.js:109",
+   "beleg": "supabase/functions/ln-mail/kern.js:111",
    "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
    "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar).",
    "lot": 10
@@ -26365,7 +26365,7 @@
    "id": "ln_verpasst_nur_glocke",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "supabase/functions/ln-mail/kern.js:241",
+   "beleg": "supabase/functions/ln-mail/kern.js:243",
    "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
    "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden.",
    "lot": 10

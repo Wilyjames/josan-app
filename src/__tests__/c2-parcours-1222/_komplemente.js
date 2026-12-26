@@ -912,6 +912,9 @@ export const NEXT_APP = Object.freeze([
 export const SPERRE_1223 = Object.freeze({
   // A6 lot 15 (23.12) : l'onglet ouvert reste visible
   "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze(['import "../rundeUk1226.css"; ', ""]),   // 26.12 (CSS-BUERO) : ruhige Flächen, nur Stil
+    Object.freeze(['import { zielWunsch } from "../../../lib/navigation/zielWunsch1226.js"; import { useMemo', "import { useMemo"]),   // 26.12 (A1) : « Zur Quelle » ouvre le bon onglet ; sans vœu, l'onglet d'hier
+    Object.freeze(['useState(() => (zielWunsch("unterkunft") || {}).reiter || "entscheidung")', 'useState("entscheidung")']),
     // 25.12 (Ordre du Chef) : die gewählte Woche ändert jeden Reiter mit Datum ; bewiesen von gemeinsam/__tests__/woche-oben-module-1225
     Object.freeze(["import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""]),
     Object.freeze(["const MIT_WOCHE = new Set([\"entscheidung\", \"zuordnungen\", \"vertraege\"]); ", ""]),
@@ -1322,6 +1325,8 @@ const REUNION_1226_APP = Object.freeze([[" import { woerterbuchDarf } from \"../
   [",...(account&&account.role&&account.role!==\"mitarbeiter\"?{kontoRolle:account.role}:account&&account.role&&!account.mitarbeiter_id?{kontoOhneAkte:true}:{})});/* 26.12.2026 : le compte réel sous la session MA (refusVorab1218.js, MA_KONTO).", "});/*"],
   ["!woerterbuchDarf(drole)", "false"]]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  // 26.12 (MA-TELEFON) : ohne lesbare Zeit steht keine Zeit, nie « Invalid Date »
+  if (pfad === "src/modules/chat/components/DispoChatFaeden.jsx") quelle = quelle.replace(' import { zeitOderLeer } from "../../../lib/zeitOderLeer.js";', "").replace('return zeitOderLeer(ts, (d) => d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }));', 'return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });');
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of REUNION_1226_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // das jüngste zuerst
   quelle = ohneKopfWoche(pfad, quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt, n] of EIGENE_AKTE_APP) if (quelle.split(neu).length - 1 === n) quelle = quelle.split(neu).join(alt);   // das jüngste zuerst

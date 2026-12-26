@@ -10,7 +10,7 @@ import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, PANNE_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
-import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
+import { vorabRuf, REGEL, VORAB_TEXT, UNFALL_KARTE } from "../../lib/refusVorab1218.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js"; import { readFromKarte } from "../../lib/schalterKarte.js";
 import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
 
 // Le banc pose son client (aucune session Supabase dans vitest) ; en production : supabase.js.
@@ -29,6 +29,22 @@ async function rpc(name, args) {
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
   return data;
+}
+
+// 26.12.2026 (20261226010000) : ein Büro-Konto in der App des Mitarbeiters (kontoRolle, App.jsx) fragt zuerst die Tür, ob es SEINE Unfälle melden darf.
+// « Ja » merkt sich die Seite je Konto ; « nein » und eine Tür, die es noch nicht gibt (Seite vor der Migration), auch : kein 403, kein zweites Fragen.
+// Nur ein Ausfall (Netz, Server) wird nicht gemerkt.
+const TUER_FEHLT = new Set(["PGRST202", "42883"]), darfMerk = new Map();
+export const _darfVergessen = () => darfMerk.clear();
+const bueroInMaApp = () => { const a = verlaufAkteur(); return a && a.kontoRolle && a.kontoRolle !== "mitarbeiter" ? a : null; };
+async function bueroDarf(a) {
+  if (readFromKarte()[UNFALL_KARTE] !== "an") return false;
+  const k = `${await sitzungUid()}|${a.maId || a.name || ""}`;
+  if (!darfMerk.has(k)) {
+    const p = rpc("arbeitsunfall_darf", {}).then((r) => r === true, (e) => { if (e && TUER_FEHLT.has(e.code)) return false; darfMerk.delete(k); throw e; });
+    darfMerk.set(k, p);
+  }
+  return darfMerk.get(k);
 }
 
 // L'uid de la session, lu SANS réseau (getSession lit le stockage local) : la clé de la file.
@@ -73,7 +89,12 @@ export const arbeitsunfallRepository = Object.freeze({
   async wartende() { const uid = await sitzungUid(); return wartende(uid).map((e) => ({ id: e.id, am: e.am, baustelle: e.baustelle, fehler: e.fehler || null })); },
   async verwerfen(id) { const uid = await sitzungUid(); return entfernen(uid, id); },
   /** MA : SES déclarations. */
-  eigene: () => vorabRuf("arbeitsunfaelle_eigene", REGEL.UNFALL_EIGEN, () => rpc("arbeitsunfaelle_eigene", {}), { warten: true }).then((l) => (Array.isArray(l) ? l : [])),
+  async eigene() {
+    const buero = bueroInMaApp();
+    if (buero && !(await bueroDarf(buero))) throw Object.assign(new Error(VORAB_TEXT), { code: "42501", vorab: true });
+    const l = await (buero ? rpc("arbeitsunfaelle_eigene", {}) : vorabRuf("arbeitsunfaelle_eigene", REGEL.UNFALL_EIGEN, () => rpc("arbeitsunfaelle_eigene", {}), { warten: true }));
+    return Array.isArray(l) ? l : [];
+  },
   /** MA : la case « Arbeitsunfall » de la Krankmeldung → SA déclaration. */
   krankVerknuepfen: (id, antragId) => rpc("arbeitsunfall_krank_verknuepfen", { p_id: id, p_antrag: antragId }),
   /** Verwaltung, Lohn (lesen.verbandbuch) : le registre. */

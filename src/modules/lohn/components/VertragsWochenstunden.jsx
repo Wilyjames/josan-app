@@ -12,7 +12,7 @@
 //  réécrit pas les semaines d'avant. Sans réglage, la ligne dit d'où vient
 //  le chiffre (Vertragsart, × 12 / 52) ou qu'il manque.
 // ============================================================
-import { useState } from "react";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import "../rundeLohn1226.css"; import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VwsZeileEingabe from "./VwsZeileEingabe.jsx"; import { schalterAn as vwsSchalterAn } from "../../../lib/schalterKarte.js";   // n°114 vws-zeile-2 (nuit 21.11) : la saisie dans la ligne, sous lohn:vws_zeile_eingabe_1121
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
@@ -70,7 +70,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
             disabled={!!fehltOben}>{tt("Übernehmen")}</button>{vwsAn && fehltOben && <span className={fehltOben === "Stunden pro Woche zwischen 0 und 168" ? "wchip red" : "fns"} data-testid="vws-oben-fehlt">{tt(fehltOben === "Mitarbeiter wählen" ? "Erst einen Mitarbeiter wählen — oder direkt in seiner Zeile unten eintragen." : fehltOben)}</span>}
         </div>
       )}
-      <div className="table-scroll"><table className="tbl tbl-karten loehne">
+      <div className="table-scroll"><table className={"tbl" + karten(gezeigt.length) + " loehne"}>
         <thead><tr>
           <th>{tt("Mitarbeiter")}</th>
           <th className="r">{tt("Heute (h/Woche)")}</th>

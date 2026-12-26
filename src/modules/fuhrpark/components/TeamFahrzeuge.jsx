@@ -4,7 +4,7 @@
 //  chacun (validité + dernière Kontrolle). LECTURE SEULE. L'équipe est donnée
 //  par l'appelant (`team`) ; le montage (vue, droit de lecture) est à A.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { tt } from "../../../i18n.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { teamFahrzeugLage, teamFahrzeugZaehler } from "../teamFahrzeuge.js";
 import { fzteamLeerKlartextAn, fzteamLeerMotiv, FZTEAM_HILFE, FZTEAM_LEER } from "../../../lib/fzteamLeerKlartext.js";   // hotfix 19.11 (ui:fzteam_leer_klartext_1119, AUS = mot pour mot)
@@ -23,7 +23,7 @@ export default function TeamFahrzeuge({ fp, team = [], now = new Date(), grund =
         {z.orange > 0 && <span className="kf-chip orange">{z.orange} {tt("bald fällig")}</span>}</div>
       <div className="sec-b">{klar && <div className="hint" data-anker="team-fahrzeuge-hilfe">{tt(FZTEAM_HILFE)}</div>}
         {!zeilen.length ? (klar ? <div className="hint" data-anker="team-fahrzeuge-leer" data-motiv={fzteamLeerMotiv({ grund, woche })}>{tt(FZTEAM_LEER[fzteamLeerMotiv({ grund, woche })])}</div> : <div className="hint">{tt(leerSatz("Kein Mitarbeiter im Team.", QUELLE.fuhrpark))}</div>)
-        : <div className="table-scroll tbl-karten"><table className="tbl">
+        : <div className={"table-scroll" + karten(zeilen.length)}><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Fahrzeug")}</th><th>{tt("TÜV")}</th><th>{tt("Führerschein")}</th><th>{tt("Kontrolle")}</th></tr></thead>
           <tbody>{zeilen.map((r) => (<tr key={r.maId || r.name} data-id={r.maId || ""} data-farbe={r.farbe}>
             <td className="b" data-l={tt("Mitarbeiter")}>{r.name}</td>

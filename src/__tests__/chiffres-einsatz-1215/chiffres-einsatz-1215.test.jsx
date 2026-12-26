@@ -109,7 +109,8 @@ const SCHICHTEN = [
   { id: "s3", sid: "x1", iso: "2026-12-15", baustelle: NORD, name: "Person C (erfunden)", stunden: 8, geplant: true },
 ];
 const fakt = (i, bst = NORD) => ({ id: `f${i}`, regel: "rechnung_fehlt", baustelle: bst, tag: "2026-12-15", titel: `Rechnung fehlt (erfunden) ${i}`, schwere: "warn" });
-const BAND = { anzahl: 4, stunden: null, schwere: "warn", faelle: [fakt(1), fakt(2), fakt(3), fakt(4, "Baustelle Süd (erfunden)")] };
+// le quatrième : un jour que le plan lu ne contient pas → heures inconnues. (Dans un jour lu, « aucune Schicht » est une réponse : 0 heure, depuis le 24.12, c8225cb95fd.)
+const BAND = { anzahl: 4, stunden: null, schwere: "warn", faelle: [fakt(1), fakt(2), fakt(3), { ...fakt(4, "Baustelle Süd (erfunden)"), tag: "2027-01-20" }] };
 
 // ------------------------------------------------------------------------------------------------
 describe("① la clé", () => {

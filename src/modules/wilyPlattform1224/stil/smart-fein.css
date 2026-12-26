@@ -7,6 +7,11 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht::after,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-stadt,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>i{display:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:first-child{margin-top:var(--jo-1)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-links{flex:1 1 24rem}
+/* 26.12 (le Chef) : ce n'est qu'une proposition, cela se voit avant de lire : étiquette pleine, phrase, cadre en pointillé. */
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht[data-noch]{outline:.0625rem dashed rgb(236 211 145/.75);outline-offset:-.375rem}
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht[data-noch] .wpl-nacht-weg>li>small{grid-row:1/span 2}
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht-noch{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .75rem;margin:0 0 .75rem;color:#f4f6f9;font-size:var(--jo-14,.875rem);line-height:1.45}
+.wpl[data-wpl]:not(#_):not(#_):not(#_) .wpl-nacht-noch>b{flex:none;padding:.25rem .75rem;border-radius:999px;background:#ecd391;color:#101d31;font-size:var(--jo-14,.875rem);font-weight:650;line-height:1.4}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber{gap:.25rem .75rem;color:#93a4b8;font-size:var(--jo-12);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0;text-transform:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>small{padding:0;border:0;color:inherit;font-size:inherit;font-weight:var(--jo-ruhig)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>small::before{width:.3125rem;height:.3125rem;box-shadow:none}

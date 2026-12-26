@@ -40,7 +40,7 @@ describe("Lohn M1 · le Stundenzettel et l'AZK lisent la porte du Lohn-Monat", (
     const LB = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
     expect(LB).toMatch(/const einsaetze = useMemo\(\(\) => \(kf\.laedt \? einsaetzeRoh : lohnZaehltMarkiert\(einsaetzeRoh, kfg, statusMap\)\)/);
     const Q = readFileSync(new URL("../lohnMonatQuelle.js", import.meta.url), "utf8");
-    expect(Q).toMatch(/const einsaetzeRoh = useMemo\(\(\) => lohnEinsaetzeAus\(data\), \[data\]\);/);
+    expect(Q).toMatch(/const einsaetzeRoh = useMemo\(\(\) => lohnEinsaetzeAus\(data, durch\), \[data, durch\]\);/);   // 26.12 (JUMEAU-2) : + le constat de Durchführung, sinon le mois ouvert restait sur l ancien
     expect(Q).toMatch(/const einsaetze = useMemo\(\(\) => \(kf\.laedt \? einsaetzeRoh : lohnZaehltMarkiert\(einsaetzeRoh, konfig, statusMap\)\)/);
   });
 });
