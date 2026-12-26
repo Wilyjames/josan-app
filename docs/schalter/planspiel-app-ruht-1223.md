@@ -15,9 +15,13 @@ Elle rattrape en une seule fois :
 
 La lecture de la ville, ses sonnettes et sa pastille « Direkt » ne passent pas par là. Un clic dans l'app est servi tout de suite, toujours.
 
+**Depuis le 26.12.2026 (JUMEAU-1)** : « Mein Überblick », l'écran juste derrière la ville, dort pour de vrai (`src/modules/planspielFassung/host/hinterStadt.jsx`) :
+il ne se redessine plus et ses lectures s'arrêtent tant que la ville est ouverte. À la fermeture il est au même endroit, avec ce qui était ouvert ou écrit, et ses données sont à jour en 0,3 s.
+Le rattrapage toutes les 15 à 30 secondes coûtait quatre arrêts de 0,3 s au téléphone lent.
+
 **Retour** : retirer la clé, la prochaine ouverture de la ville est comme avant.
 
-**Migration** : aucune. **Droits** : aucun. **Écrit** : rien. **Épreuve** : `src/lib/__tests__/app-ruht-1223.test.js`.
+**Migration** : aucune. **Droits** : aucun. **Écrit** : rien. **Épreuve** : `src/lib/__tests__/app-ruht-1223.test.js`, `src/modules/planspielFassung/host/__tests__/hinter-stadt-browser.test.jsx`.
 
 ## Empfehlung
 
