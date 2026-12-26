@@ -1,0 +1,300 @@
+g:vorschuss-neu	s1	trag für die ganze Truppe je 50 Euro Vorschuss ein, nur Hanno nicht
+g:vorschuss-neu	s1	Vorauszahlung 100 für alle erfassen, Oda ausgenommen
+g:vorschuss-neu	s1	schreib jedem von der Nachtschicht 80 Euro Vorschuss auf
+g:vorschuss-neu	s1	Alba, Bruno und Cleo kriegen je 150 vorab, trag das ein
+g:vorschuss-neu	s1	äh notier mal für alle fuffzig Euro Abschlag außer für den Enno
+g:vorschuss-neu	s1	vor Weihnachten soll jeder 100 Euro auf die Hand haben, leg das als Vorschuss an, Piet will keinen
+g:vorschuss-neu	s1	trog für olle hundert Euro Vorschuss ei, bloß net für den Falk
+g:vorschuss-neu	s1	Vorschuss 200 Dario, Abzug erst im März
+g:vorschuss-neu	s1	Ida hat gestern 120 bar bekommen, trag es ein und zieh es im Februar ab
+g:vorschuss-neu	s1	für die drei Neuen jeweils 60 Euro vorab verbuchen
+g:vorschuss-neu	s1	Kira und Lasse zusammen 300 vorgestreckt, halb halb eintragen
+g:vorschuss-neu	s1	allen bis auf Romy 40 Euro Vorschuss vermerken
+g:vorschuss-neu	s1	Erfass bei Joris 90 Euro Abschlag, zurück mit dem Aprillohn
+g:vorschuss-neu	s1	hundert für jeden außer Silas und Mila, als Vorschuss buchen
+g:vorschuss-neu	s1	ich hab der Gruppe in Testdorf je 30 Euro gegeben, halt das als Vorschuss fest
+g:vorschuss-neu	s1	Quinn 75 vorab, nächsten Monat einbehalten
+g:vorschuss-neu	s1	vorschus für ale 50 auser gesa
+g:vorschuss-neu	s1	bei allen Fahrern 25 Euro Vorschuss dazuschreiben
+g:vorschuss-ja	s1	Genehmige alle offenen Vorschüsse außer den von Hanno
+g:vorschuss-ja	s1	winke die Vorschussanträge durch, nur Falk muss warten
+g:vorschuss-ja	s1	Alle, die Geld vorab wollten, kriegen es, bis auf Oda
+g:vorschuss-ja	s1	die drei Anträge auf Abschlag sind okay, gib sie frei
+g:vorschuss-ja	s1	Vorschuss Alba und Bruno ja, Cleo entscheide ich später
+g:vorschuss-ja	s1	ja äh die Vorschüsse alle durchlassen ohne den vom Piet
+g:vorschuss-ja	s1	Dario darf seinen Abschlag haben, zurück geht es im Februar
+g:vorschuss-ja	s1	Bewillige jedem seinen beantragten Vorschuss
+g:vorschuss-ja	s1	dene ihre Vorschüss send alle recht, bloß em Lasse seiner net
+g:vorschuss-ja	s1	Ich bin mit sämtlichen Vorauszahlungen einverstanden, außer bei Romy
+g:vorschuss-ja	s1	gib Mila ihren Vorschuss, einbehalten aber erst im April
+g:vorschuss-ja	s1	offene Abschläge bestätigen, Enno auslassen
+g:vorschuss-ja	s1	alle vorschuss genehmign auser joris
+g:vorschuss-ja	s1	Die Jungs warten seit Montag auf ihr Geld, sag bei allen Vorschüssen ja
+g:vorschuss-ja	s1	Silas und Kira bekommen, was sie beantragt haben
+g:vorschuss-ja	s1	Vorschuss von Ida okay, Abzug nächsten Monat
+g:vorschuss-ja	s1	nick alles ab, was an Vorschusswünschen da liegt, nur den von Nico nicht
+g:vorschuss-ja	s1	Sverres Wunsch nach Vorauszahlung geht klar, zieh es im März wieder ein
+g:vorschuss-abzug	s1	Zieh allen ihren Vorschuss vom Lohn ab, nur Hanno nicht
+g:vorschuss-abzug	s1	hol die Vorschüsse mit dem Dezemberlohn zurück, außer bei Oda
+g:vorschuss-abzug	s1	Behalte bei Alba und Cleo den Abschlag ein
+g:vorschuss-abzug	s1	den Vorschuss von Dario erst im Februar abziehen
+g:vorschuss-abzug	s1	Zieh das bei Enno mit dem Märzgehalt ab
+g:vorschuss-abzug	s1	bei jedem, der Geld vorab hatte, jetzt einbehalten, Piet lassen wir noch
+g:vorschuss-abzug	s1	äh dem Bruno sein Vorschuss, der soll im Januar runter vom Lohn
+g:vorschuss-abzug	s1	Falk will zwei Raten, zieh die erste im Februar ab
+g:vorschuss-abzug	s1	alle Abschläge verrechnen bis auf den von Gesa
+g:vorschuss-abzug	s1	zieg den vorschus bei kira im april ab
+g:vorschuss-abzug	s1	des Geld vom Lasse ziehst erst nächschte Monat ab
+g:vorschuss-abzug	s1	Verrechne Milas Vorauszahlung mit dem kommenden Lohn
+g:vorschuss-abzug	s1	Romy hat 80 vorab bekommen, runter damit im Februar
+g:vorschuss-abzug	s1	Nimm bei allen Fahrern den Vorschuss von der Abrechnung, ohne Joris
+g:vorschuss-abzug	s1	Silas zahlt seinen Abschlag im März über den Lohn zurück
+g:vorschuss-abzug	s1	sämtliche offenen Vorschüsse vom Gehalt runter, Ida ausgenommen
+g:vorschuss-abzug	s1	Quinns Rest von 40 Euro im Januarlohn einbehalten
+g:vorschuss-abzug	s1	Nico und Sverre: Vorschuss mit der nächsten Abrechnung verrechnen
+g:azk-auszahlen	s1	Zahl allen die Überstunden aus, außer Hanno
+g:azk-auszahlen	s1	Stundenkonto bei jedem auf null und auszahlen, nur Oda will sammeln
+g:azk-auszahlen	s1	alle Plusstunden mit dem Dezemberlohn auszahlen, Enno ausgenommen
+g:azk-auszahlen	s1	Alba, Bruno und Cleo bekommen ihre Überstunden in Geld
+g:azk-auszahlen	s1	äh mach mal die Überstunden von allen zu Geld bloß nich vom Piet
+g:azk-auszahlen	s1	Vor dem Jahreswechsel soll keiner mehr Guthaben haben, zahl alles aus
+g:azk-auszahlen	s1	zoi olle de Überstunden aus, nua am Falk ned
+g:azk-auszahlen	s1	Die Truppe aus Testdorf kriegt ihre Mehrstunden bezahlt, ohne Kira
+g:azk-auszahlen	s1	Jedem zehn Stunden vom Konto auszahlen
+g:azk-auszahlen	s1	überstunden ale auszaln auser gesa
+g:azk-auszahlen	s1	Dario und Ida wollen Geld statt Freizeit für ihr Guthaben
+g:azk-auszahlen	s1	Bezahl das Zeitguthaben von allen bis auf Lasse und Mila
+g:azk-auszahlen	s1	Mehrarbeit im November bei allen in Euro ausgeben
+g:azk-auszahlen	s1	sämtliche Guthaben raus mit dem nächsten Lohn, Romy lass stehen
+g:azk-auszahlen	s1	Bei allen Fahrern das Stundenplus auszahlen
+g:azk-auszahlen	s1	Silas und Nico: Überstunden bitte aufs Konto überweisen
+g:azk-auszahlen	s1	wer mehr als 20 Stunden im Plus ist, soll sie bezahlt bekommen
+g:azk-auszahlen	s1	alle außer Joris kriegen ihr Plus ausbezahlt
+g:azk-vortragen	s1	Trag die Überstunden von allen außer Hanno vor
+g:azk-vortragen	s1	Nimm bei jedem die Plusstunden mit ins neue Jahr, nur bei Oda nicht
+g:azk-vortragen	s1	Guthaben von Alba und Cleo in den Januar übertragen
+g:azk-vortragen	s1	nichts auszahlen, bei allen stehen lassen und weiterführen
+g:azk-vortragen	s1	äh die Stunden von allen rüber in den nächsten Monat ohne den Enno
+g:azk-vortragen	s1	lass de Überstond bei älle schdande, bloß beim Piet net
+g:azk-vortragen	s1	Die ganze Truppe behält ihr Stundenkonto, übertrag es
+g:azk-vortragen	s1	stunden ale vortragn auser falk
+g:azk-vortragen	s1	Bruno und Dario sammeln weiter, schieb ihr Plus in den Februar
+g:azk-vortragen	s1	Keiner bekommt Geld für Mehrarbeit, schreib alles ins nächste Jahr fort
+g:azk-vortragen	s1	Zeitguthaben mitnehmen bei allen bis auf Gesa
+g:azk-vortragen	s1	Kira, Lasse und Mila wollen im Sommer freinehmen, heb ihre Stunden auf
+g:azk-vortragen	s1	sämtliche Salden übernehmen, Romy auslassen
+g:azk-vortragen	s1	Bei den Fahrern das Stundenplus auf den Folgemonat übertragen
+g:azk-vortragen	s1	Übertrag das Guthaben von jedem, Silas ausgenommen
+g:azk-vortragen	s1	Quinns und Nicos Überstunden bleiben auf dem Konto, trag sie weiter
+g:azk-vortragen	s1	alle Restplusstunden vom Dezember in den Januar rüber
+g:azk-vortragen	s1	Sverre und Ida nehmen ihre Stunden mit ins nächste Jahr
+g:lohn-freigeben	s1	Gib alle Löhne im November frei, außer Hanno
+g:lohn-freigeben	s1	Dezemberlohn für die ganze Truppe freigeben, nur Oda prüfe ich noch
+g:lohn-freigeben	s1	Gehälter raus, bis auf das von Enno
+g:lohn-freigeben	s1	Löhne von Alba, Bruno und Cleo sind geprüft, frei
+g:lohn-freigeben	s1	äh ja der Lohn für alle kann raus bloß der Piet nich
+g:lohn-freigeben	s1	gib olle Löhn frei, nua an Falk sein ned
+g:lohn-freigeben	s1	alle abrechnungen freigebn auser gesa
+g:lohn-freigeben	s1	Bei jedem den Haken setzen für die Auszahlung im November, Kira lass offen
+g:lohn-freigeben	s1	Ich hab alles durchgesehen, die Gehälter dürfen raus, ohne Lasse
+g:lohn-freigeben	s1	Dario und Ida: Lohn freigeben
+g:lohn-freigeben	s1	Sämtliche Löhne bestätigen, Mila und Romy ausgenommen
+g:lohn-freigeben	s1	grünes Licht für alle im Dezember
+g:lohn-freigeben	s1	Die Zahlen stimmen bei allen Fahrern, gib ihren Lohn frei
+g:lohn-freigeben	s1	Silas wartet, gib seinen und Nicos Novemberlohn frei
+g:lohn-freigeben	s1	Alles fertig zum Überweisen machen, nur Joris hat noch eine Klärung
+g:lohn-freigeben	s1	der Monat passt, gib jedem sein Gehalt frei
+g:lohn-freigeben	s1	Lohn Oktober für alle bis auf Quinn freischalten
+g:lohn-freigeben	s1	Sverre stimmt jetzt auch, gib die restlichen Löhne frei
+g:lohnabrechnung-da	s1	Schick allen die Lohnabrechnung, außer Hanno
+g:lohnabrechnung-da	s1	Sag der ganzen Truppe, dass die Abrechnung für November da ist
+g:lohnabrechnung-da	s1	Alle bis auf Oda sollen wissen, dass ihr Lohnzettel bereitliegt
+g:lohnabrechnung-da	s1	Alba, Bruno und Cleo die Gehaltsabrechnung zustellen
+g:lohnabrechnung-da	s1	äh verteil die Lohnzettel an alle aber den vom Enno behalt ich noch
+g:lohnabrechnung-da	s1	Verdienstnachweise an jeden raus, nur Piet nicht
+g:lohnabrechnung-da	s1	gib olle Bscheid, dass da Lohnzettl do is, bloß am Falk ned
+g:lohnabrechnung-da	s1	lohnzetel an ale auser gesa schikn
+g:lohnabrechnung-da	s1	Die Abrechnungen sind fertig, melde es jedem
+g:lohnabrechnung-da	s1	Kira und Lasse warten auf ihren Lohnstreifen, schick sie los
+g:lohnabrechnung-da	s1	Dezemberabrechnung an alle Fahrer
+g:lohnabrechnung-da	s1	Sämtliche Gehaltszettel versenden, Mila ausgenommen
+g:lohnabrechnung-da	s1	Teil allen mit, dass sie ihren Lohnzettel ansehen können
+g:lohnabrechnung-da	s1	Romy und Silas bekommen heute ihre Abrechnung
+g:lohnabrechnung-da	s1	Lohnabrechnung Oktober noch mal an alle, ohne Nico
+g:lohnabrechnung-da	s1	jedem seinen Zettel vom Lohn, Joris kriegt ihn persönlich
+g:lohnabrechnung-da	s1	Quinn und Sverre: Abrechnung liegt bereit, sag Bescheid
+g:lohnabrechnung-da	s1	Abrechnungen verschicken, bei Ida warte noch
+g:stundensatz	s1	Trag für alle ohne Stundensatz 15 Euro ein, außer Hanno
+g:stundensatz	s1	Ab Januar bekommt jeder einen Euro mehr die Stunde, nur Oda nicht
+g:stundensatz	s1	Alle auf 16,50 ab Februar, Enno bleibt wie er ist
+g:stundensatz	s1	Stundenlohn für Alba, Bruno und Cleo auf 17 Euro
+g:stundensatz	s1	äh setz bei allen die nix haben fuffzehn Euro rein ab Januar
+g:stundensatz	s1	Zum neuen Jahr hebst du die Löhne pro Stunde bei allen um fünfzig Cent an
+g:stundensatz	s1	gib olle a Fuchzgerl mehra in da Stund ab Februar, am Falk ned
+g:stundensatz	s1	ale auf 15 euro ab januar auser gesa
+g:stundensatz	s1	Der Mindestlohn steigt, bring jeden auf 14 Euro ab Januar
+g:stundensatz	s1	Wer noch keinen Satz hat, kriegt 15,20 ab dem Ersten
+g:stundensatz	s1	Kira und Lasse verdienen ab März 18 die Stunde
+g:stundensatz	s1	Fahrer bekommen ab Februar 19 Euro je Stunde, ohne Joris
+g:stundensatz	s1	Bei den fehlenden Sätzen überall 16 eintragen, Mila auslassen
+g:stundensatz	s1	Erhöh die Stundenlöhne von allen um 0,75 ab April
+g:stundensatz	s1	Romy, Silas und Nico neu mit 15,50 anlegen, ab Januar
+g:stundensatz	s1	Leg bei jedem außer Quinn einen Euro drauf ab März
+g:stundensatz	s1	Dario und Ida gleich bezahlen, 17,80 ab Februar
+g:stundensatz	s1	Satz pro Stunde für die Neuen: 14,90 ab sofort
+g:zeiten-freigeben	s1	Gib alle Stunden der letzten Woche frei bis auf Hanno
+g:zeiten-freigeben	s1	KW 51 komplett bestätigen, nur Oda hat noch Fehler
+g:zeiten-freigeben	s1	Die Zeiten von Alba, Bruno und Cleo aus der Vorwoche passen, frei
+g:zeiten-freigeben	s1	äh alle Stunden von letzter Woche freigeben ohne den Enno
+g:zeiten-freigeben	s1	Zeiten der ganzen Truppe für KW 50 abhaken, Piet ausgenommen
+g:zeiten-freigeben	s1	gib olle Stundn vo da letztn Woch frei, bloß am Falk seine ned
+g:zeiten-freigeben	s1	ist zeiten ale frei kw 51 auser gesa
+g:zeiten-freigeben	s1	Letzte Woche stimmt bei jedem außer Kira, gib sie frei
+g:zeiten-freigeben	s1	Sämtliche Ist-Zeiten der KW 49 durchwinken
+g:zeiten-freigeben	s1	Der Lohn braucht die Stunden, bestätige die Vorwoche für alle bis auf Lasse
+g:zeiten-freigeben	s1	Mila und Romy: Stunden KW 51 in Ordnung
+g:zeiten-freigeben	s1	Alles freigeben, was diese Woche gestempelt wurde, Silas lass liegen
+g:zeiten-freigeben	s1	Stundenzettel der letzten Woche für alle Fahrer okay
+g:zeiten-freigeben	s1	KW 48 für jeden frei, Nico und Joris später
+g:zeiten-freigeben	s1	Was die Leute in Testdorf letzte Woche gearbeitet haben, ist richtig, gib es frei
+g:zeiten-freigeben	s1	Alle Arbeitszeiten vom 14. bis 20. Dezember freigeben, außer die von Quinn
+g:zeiten-freigeben	s1	Vorwoche: alle ja, Ida nein
+g:urlaub_entscheiden	s1	Genehmige alle Urlaubsanträge außer den von Hanno
+g:urlaub_entscheiden	s1	Urlaub für alle durch, nur Oda muss ich noch klären
+g:urlaub_entscheiden	s1	Lehn die Urlaubswünsche für die KW 1 ab, bis auf Alba: zu wenig Leute
+g:urlaub_entscheiden	s1	Bruno und Cleo dürfen in Urlaub gehen, bestätige ihre Anträge
+g:urlaub_entscheiden	s1	äh die offenen Urlaube alle okay ohne den vom Enno
+g:urlaub_entscheiden	s1	de Urlaubsanträg send recht, bloß em Piet seiner net
+g:urlaub_entscheiden	s1	urlaub ale genemigen auser falk
+g:urlaub_entscheiden	s1	Jeder, der einen Tag frei will, bekommt ihn
+g:urlaub_entscheiden	s1	Sämtliche Anträge auf Freizeit annehmen, Gesa ausgenommen
+g:urlaub_entscheiden	s1	Zwischen den Jahren kann keiner weg, lehne alle ab: Sperrzeit
+g:urlaub_entscheiden	s1	Kira und Lasse ihren Urlaub geben, Mila warten lassen
+g:urlaub_entscheiden	s1	Alle kurzen Urlaube bis zwei Tage durchwinken
+g:urlaub_entscheiden	s1	Romys Antrag nein, die anderen ja
+g:urlaub_entscheiden	s1	Gib allen Fahrern ihren beantragten Urlaub
+g:urlaub_entscheiden	s1	Offene Urlaubswünsche im Februar bestätigen, außer Silas
+g:urlaub_entscheiden	s1	Nico, Joris und Quinn haben Urlaub beantragt, das passt
+g:urlaub_entscheiden	s1	Alle Freiwünsche von heute annehmen, ohne Sverre
+g:krank_gesagt	s1	Alba und Bruno haben sich heute krank gemeldet
+g:krank_gesagt	s1	Cleo liegt flach bis Freitag
+g:krank_gesagt	s1	äh der Dario hat grad angerufen, Fieber, kommt heut nicht
+g:krank_gesagt	s1	Elif hat Rücken und fällt die Woche aus
+g:krank_gesagt	s1	Falk ist umgeknickt, der kommt vor Montag nicht wieder
+g:krank_gesagt	s1	Gesa kotzt seit heute Nacht, trag sie krank ein
+g:krank_gesagt	s1	Hanno, krank, drei Tage
+g:krank_gesagt	s1	Ida war beim Arzt und ist bis zum 8. Januar krankgeschrieben
+g:krank_gesagt	s1	da Jaro is krank, heit und morgn
+g:krank_gesagt	s1	dr Lasse hot Grippe, der kommt net
+g:krank_gesagt	s1	kira krangk bis mitwoch
+g:krank_gesagt	s1	Mila hat Corona, plan sie die nächsten fünf Tage nicht
+g:krank_gesagt	s1	Die halbe Truppe hat Magen-Darm: Nico, Oda und Piet fehlen heute
+g:krank_gesagt	s1	Quinn hat eine Mandelentzündung und bleibt zu Hause
+g:krank_gesagt	s1	Romy meldet sich ab, Migräne
+g:krank_gesagt	s1	Silas hat sich in den Finger geschnitten und ist bis Donnerstag krank
+g:krank_gesagt	s1	Arvid schafft es heute nicht, ihm geht es schlecht
+g:krank_gesagt	s1	Enno liegt im Krankenhaus, erst mal eine Woche krank eintragen
+g:krank_gesagt	s1	Krankmeldung Joris ab morgen
+g:krank_gesagt	s1	Linus hustet nur noch, schreib ihn für heute krank
+g:krank_gesagt	s1	Sverre kommt nicht, Zahnschmerzen
+g:krank_gesagt	s1	heut früh hat sich die Alba krank gemeldet, Schicht in Testdorf ist also offen
+g:krank_gesagt	s1	Bruno ist weiter krank, noch bis Sonntag
+g:krank_gesagt	s1	Cleo hat einen gelben Schein bis zum 30.
+g:krank_gesagt	s1	Dario fühlt sich nicht gut und bleibt zwei Tage im Bett
+g:krank_gesagt	s1	Elif krank seit gestern
+g:krank_gesagt	s1	Falk hat Bandscheibe, fällt lange aus, mindestens bis Ende Januar
+g:krank_gesagt	s1	Gesa und Ida sind beide erkältet und kommen morgen nicht
+g:krank_gesagt	s1	ey der hanno is krank ne woche
+g:krank_gesagt	s1	Vermerk bitte: Jaro arbeitsunfähig vom 27. bis 29. Dezember
+g:krank_gesagt	s1	Kira hat sich gerade mit Halsweh abgemeldet
+g:krank_gesagt	s1	Lasse ist auf Krankenschein, ab heute
+g:krank_gesagt	s1	Mila bleibt wegen Fieber daheim, Nachtschicht muss ohne sie gehen
+g:krank_gesagt	s1	Oda ist seit Dienstag krank und bringt den Zettel noch
+g:pl_raus	s1	Nimm alle außer Hanno morgen aus dem Plan
+g:pl_raus	s1	Alba morgen streichen
+g:pl_raus	s1	Bruno soll am Montag nicht in Testdorf stehen, nimm ihn da raus
+g:pl_raus	s1	äh den Cleo am Freitag wieder weg da
+g:pl_raus	s1	Dario hat am 29. einen Termin beim Amt, plan ihn aus
+g:pl_raus	s1	tu d'Elif am Samstag raus aus'm Plan
+g:pl_raus	s1	nimm an Falk am Dienstag wieder aussa
+g:pl_raus	s1	gesa mitwoch raus nemen
+g:pl_raus	s1	Am Sonntag brauchen wir Ida nicht, Schicht von ihr löschen
+g:pl_raus	s1	Jaro und Kira übermorgen aus der Einteilung nehmen
+g:pl_raus	s1	Lasse ist doppelt eingeteilt, wirf ihn in Musterstadt raus
+g:pl_raus	s1	Mila arbeitet Donnerstag nicht, streich sie
+g:pl_raus	s1	Der Kunde will nur drei Leute, nimm Nico am Montag raus
+g:pl_raus	s1	Piet fliegt am Freitag aus dem Plan
+g:pl_raus	s1	Mach die Schicht von Quinn am 28. leer
+g:pl_raus	s1	Romy am Wochenende nicht einsetzen, sie steht noch drin
+g:pl_raus	s1	Silas morgen freistellen, er soll nicht mehr im Wochenplan stehen
+g:pl_raus	s1	Arvid, Enno und Joris am Dienstag wieder ausplanen
+g:pl_raus	s1	Linus nächste Woche Montag austragen
+g:pl_raus	s1	Nimm Sverre von der Nachtschicht am Mittwoch runter
+g:pl_raus	s1	Oda hat zu wenig Ruhezeit, zieh sie morgen aus der Schicht
+g:pl_raus	s1	heute Abend ohne Alba, nimm sie raus
+g:pl_raus	s1	Bruno bei Probeheim am Freitag entfernen
+g:pl_raus	s1	Den Dario hab ich falsch eingetragen am Montag, weg damit
+g:pl_raus	s1	Elif steht am 30. drin, das stimmt nicht, raus
+g:pl_raus	s1	alle bis auf Falk am Samstag aus Testdorf abziehen
+g:pl_raus	s1	Gesa braucht am Dienstag frei, lösch ihre Einteilung
+g:pl_raus	s1	Jaro von der Liste am Donnerstag streichen
+g:pl_raus	s1	Kira und Lasse fahren Montag nicht mit raus, plan beide aus
+g:pl_raus	s1	Setz Mila am Mittwoch nicht mehr ein
+g:pl_raus	s1	Nico raus am 2. Januar
+g:pl_raus	s1	Schmeiß Piet am Sonntag aus der Schicht in Beispielhausen
+g:pl_raus	s1	Quinn ist am Freitag zu viel, nimm sie weg
+g:pl_raus	s1	Romys Schicht morgen entfällt für sie, austragen
+g:vorschuss-nein	s1	Lehn alle Vorschüsse ab, außer den von Hanno
+g:vorschuss-nein	s1	Vor Januar gibt es kein Geld vorab, sag allen Anträgen nein
+g:vorschuss-nein	s1	Abschlag für Alba und Bruno nicht genehmigen
+g:vorschuss-nein	s1	äh die Vorschusswünsche alle ablehnen bloß den vom Enno nich
+g:vorschuss-nein	s1	koan Vorschuss für olle, nua da Falk kriagt oan
+g:vorschuss-nein	s1	Sämtliche Vorauszahlungen absagen, Oda ausgenommen
+g:vorschuss-nein	s1	vorschus ale ablenen auser gesa
+g:vorschuss-nein	s1	Wer im Dezember schon Geld hatte, bekommt jetzt keins mehr, lehne diese Anträge ab
+g:vorschuss-nein	s1	Kiras und Lasses Bitte um Geld vorab zurückweisen
+g:vorschuss-nein	s1	Die Kasse gibt es nicht her, keiner bekommt einen Abschlag bis auf Mila
+g:vorschuss-nein	s1	Romy und Silas: Vorschuss nein
+g:vorschuss-nein	s1	Den Fahrern keine Vorauszahlung geben
+g:vorschuss-weg	s1	Lösch alle Vorschüsse von heute, außer den von Hanno
+g:vorschuss-weg	s1	Bei Alba und Bruno ist der Abschlag doppelt drin, je einen raus
+g:vorschuss-weg	s1	Die Vorauszahlungen für die Truppe waren ein Versehen, wieder austragen
+g:vorschuss-weg	s1	äh den Vorschuss von allen wieder löschen nur beim Enno bleibt er
+g:vorschuss-weg	s1	Cleo und Dario haben das Geld nie abgeholt, streich ihre Vorschüsse
+g:vorschuss-weg	s1	schmeiß olle Vorschüss wieda raus, bloß am Falk sein ned
+g:vorschuss-weg	s1	vorschuss ale löschn auser gesa: falsch
+g:vorschuss-weg	s1	Eintrag mit den 50 Euro bei Kira und Lasse entfernen, falsche Person
+g:vorschuss-weg	s1	Sämtliche Abschläge von gestern zurück, Oda ausgenommen
+g:vorschuss-weg	s1	Romys 80 Euro stehen bei Silas, dort löschen
+g:vorschuss-weg	s1	Der Vorschuss für die Neuen kommt doch nicht, nimm ihn bei allen dreien raus
+g:vorschuss-weg	s1	Bei Mila hab ich mich vertippt, der Abschlag muss weg
+g:vorschuss-weg	s1	Nico wollte gar kein Geld vorab, Vorschuss austragen
+g:vorschuss-weg	s1	Die Vorschüsse für die Fahrer waren schon erfasst, die zweiten weg
+g:lohn-freigabe-weg	s1	Nimm die Freigabe bei allen zurück, außer bei Hanno
+g:lohn-freigabe-weg	s1	November noch mal sperren für die ganze Truppe, die Zuschläge fehlen
+g:lohn-freigabe-weg	s1	Löhne von Alba und Bruno wieder anhalten
+g:lohn-freigabe-weg	s1	äh halt die Gehälter alle noch mal an nur der Enno passt
+g:lohn-freigabe-weg	s1	Bei Cleo und Dario war ich zu schnell, Lohn wieder auf offen
+g:lohn-freigabe-weg	s1	nimm bei olle de Freigab wieda zruck, bloß beim Falk ned
+g:lohn-freigabe-weg	s1	freigabe ale zurük auser gesa
+g:lohn-freigabe-weg	s1	Die Fahrer haben noch falsche Stunden, ihre Lohnfreigabe aufheben
+g:lohn-freigabe-weg	s1	Sämtliche Freigaben im Dezember zurückziehen, Oda ausgenommen
+g:lohn-freigabe-weg	s1	Kira und Lasse doch noch nicht auszahlen, Freigabe raus
+g:lohn-freigabe-weg	s1	Der Monat war zu früh abgehakt, bei jedem zurücksetzen
+g:lohn-freigabe-weg	s1	Romys Gehalt bitte stoppen, das Okay war falsch
+g:lohn-freigabe-weg	s1	Nur Mila bleibt freigegeben, den Rest wieder zurück
+g:lohn-freigabe-weg	s1	Silas und Nico: Haken beim Lohn wieder weg
+g:abzug-weg	s1	Nimm den Abzug bei allen zurück, außer bei Hanno
+g:abzug-weg	s1	Bei Alba und Bruno wurde zu früh einbehalten, mach es rückgängig
+g:abzug-weg	s1	Die Verrechnung der Vorschüsse im November war falsch, bei der ganzen Truppe zurück
+g:abzug-weg	s1	äh den Abzug vom Vorschuss wieder raus bei allen bloß nich beim Enno
+g:abzug-weg	s1	Cleo bekommt die 100 Euro zurück, die wir im Lohn einbehalten haben: doppelt
+g:abzug-weg	s1	tu an Abzug bei olle wieda weg, nua beim Falk ned
+g:abzug-weg	s1	abzug ale zurück auser gesa: falscher monat
+g:abzug-weg	s1	Dario sollte erst im Februar zahlen, also den Abzug vom Dezember stornieren
+g:abzug-weg	s1	Kira und Lasse: Einbehalt aufheben, war so nicht vereinbart
+g:abzug-weg	s1	Sämtliche Abzüge aus dem Dezemberlohn stornieren, Oda ausgenommen
+g:abzug-weg	s1	Bei den Fahrern ist der Vorschuss zweimal abgegangen, einen wieder gutschreiben
+g:abzug-weg	s1	Romys Rate ist zu hoch gewesen, nimm sie zurück
+g:abzug-weg	s1	Silas hat bar bezahlt, der Abzug vom Vorschuss muss wieder raus
+g:abzug-weg	s1	Mila und Nico kriegen ihr abgezogenes Geld wieder

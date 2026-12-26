@@ -1,0 +1,227 @@
+1|ma-f19 0.40  ; ma-f17 0.18  ; ma_gesund 0.10 Wieder gesund
+2|ma-f90 0.81  ; nix 0.06  ; ma-f19 0.02 
+3|ma_unfall 0.82 Unfall melden ; ma_w:abfahrt 0.13  ; nix 0.02 
+4|ma-f90 0.98  ; ma-f16 0.01  ; ma_vorschuss 0.00 Vorschuss beantragen
+5|ma-f90 0.57  ; ma-f19 0.14  ; ma_urlaub 0.12 Urlaub beantragen
+6|ma-f15 0.41  ; ma-f22 0.27  ; ma_anliegen 0.05 Das Büro bitten
+7|ma-f43 0.21  ; ma-f6 0.18  ; ma_tausch 0.13 Schicht tauschen
+8|ma_unfall 0.21 Unfall melden ; ma-f13 0.21  ; ma_w:vertragma 0.08 
+9|ma-f17 0.14  ; ma_anliegen 0.11 Das Büro bitten ; ma_w:fremderlohn 0.10 
+10|ma-f90 0.78  ; ma_x:fremde-daten 0.07  ; ma-f42 0.05 
+11|ma_urlaub 0.55 Urlaub beantragen ; ma_krank 0.15 Krank melden ; ma-f90 0.11 
+12|ma_krank 0.40 Krank melden ; ma_unsicher 0.10 Weiß noch nicht ; ma_fahrt_nein 0.08 Ich fahre nicht mit
+13|ma_vorschuss 0.59 Vorschuss beantragen ; ma_auto 0.16 Auto anfragen ; ma_nachricht 0.05 Der Disposition schreiben
+14|ma_absage 0.10 Schicht absagen ; ma-f3 0.09  ; ma_doch 0.09 Ich komme doch
+15|ma_unfall 0.94 Unfall melden ; nix 0.05  ; ma_panne 0.00 Schaden am Auto
+16|ma-f7 0.82  ; ma_unterkunft 0.15 Problem in der Unterkunft ; ma-f22 0.02 
+17|ma_kollege 0.25 Einem Kollegen schreiben ; ma_daten 0.22 Meine Daten ändern ; ma_uebergabe_teil 0.11 Nur ein Teil bekommen
+18|wetter 0.31 Wetter ; ma-f2 0.18  ; ma-f3 0.17 
+19|ma-f5 0.75  ; ma_w:frueher 0.15  ; ma_ist 0.03 Arbeitszeit melden
+20|ma-f43 0.87  ; ma-f90 0.06  ; ma_frage 0.01 Das Büro fragen
+21|ma_zeit_falsch 0.49 Stunden stimmen nicht ; ma_w:pausenabzug 0.24  ; ma-f5 0.07 
+22|ma_w:abfahrt 0.50  ; ma-f17 0.16  ; ma_vorort 0.09 Ich bin da
+23|ma-f90 0.78  ; ma-f28 0.07  ; ma-f14 0.07 
+24|ma_vorschuss 0.54 Vorschuss beantragen ; ma-f90 0.11  ; ma-f43 0.10 
+25|ma_fahrt_ja 0.33 Ich fahre mit ; ma-f18 0.28  ; ma-f8 0.24 
+26|ma-f19 0.73  ; ma-f6 0.09  ; ma-f92 0.04 
+27|ma_material_zurueck 0.86 Material zurückgeben ; ma_psa_neu 0.11 Neue Schutzausrüstung ; ma_material 0.01 Material fehlt
+28|ma_w:psabestellung 0.90  ; ma-f23 0.04  ; ma_material 0.02 Material fehlt
+29|ma_abfahrt 0.91 Wann fahren wir los? ; ma_absage 0.02 Schicht absagen ; ma_fahrt_nein 0.02 Ich fahre nicht mit
+30|ma-f20 0.99  ; ma_x:fremde-daten 0.01  ; ma_problem 0.00 Problem auf der Baustelle
+31|ma_material 0.27 Material fehlt ; ma_w:nachrichtma 0.10  ; ma_panne 0.10 Schaden am Auto
+32|ma-f8 0.36  ; ma-f18 0.20  ; ma_w:steuernrma 0.19 
+33|ma-f4 0.50  ; ma_x:ln 0.14  ; ma-f14 0.11 
+34|ma-f90 0.80  ; ma_w:zuschlagma 0.16  ; ma_w:pause 0.02 
+35|ma-f6 0.91  ; ma_urlaub 0.06 Urlaub beantragen ; ma-f19 0.01 
+36|ma_ist 0.79 Arbeitszeit melden ; ma-a:stunden 0.12  ; ma_ruhe 0.04 Nicht stören
+37|ma_kollege 0.94 Einem Kollegen schreiben ; ma_nachricht 0.02 Der Disposition schreiben ; ma_panne 0.01 Schaden am Auto
+38|ma_panne 0.98 Schaden am Auto ; ma_problem 0.01 Problem auf der Baustelle ; ma_unfall 0.01 Unfall melden
+39|ma_absage 0.70 Schicht absagen ; ma_x:fuer-andere 0.19  ; ma_tausch_nein 0.04 Tausch ablehnen
+40|ma_ist 0.94 Arbeitszeit melden ; ma-a:stunden 0.04  ; ma_abweichung 0.01 Abweichung melden
+41|ma_anliegen 0.52 Das Büro bitten ; ma_psa_neu 0.26 Neue Schutzausrüstung ; ma_material 0.04 Material fehlt
+42|ma-f28 0.98  ; ma_frage 0.01 Das Büro fragen ; ma-f14 0.01 
+43|ma_kollege 0.97 Einem Kollegen schreiben ; ma_problem 0.01 Problem auf der Baustelle ; ma_nachricht 0.01 Der Disposition schreiben
+44|ma_daten 0.96 Meine Daten ändern ; nix 0.02  ; ma_kollege 0.00 Einem Kollegen schreiben
+45|ma_unterkunft 0.90 Problem in der Unterkunft ; ma_feierabend 0.02 Feierabend melden ; nix 0.01 
+46|ma_spaeter 0.99 Ich komme später ; ma_kollege 0.01 Einem Kollegen schreiben ; ma_absage 0.00 Schicht absagen
+47|ma-f5 0.85  ; ma_schein 0.12 Krankenschein schicken ; ma_w:steuernrma 0.00 
+48|ma_tankgeld 0.36 Tankgeld anfragen ; ma_beleg 0.15 Tankbeleg schicken ; ma_auto 0.13 Auto anfragen
+49|ma_unterkunft 0.35 Problem in der Unterkunft ; ma_kollege_fehlt 0.13 Ein Kollege fehlt ; ma_kollege 0.07 Einem Kollegen schreiben
+50|ma_antrag_weg 0.96 Antrag zurückziehen ; ma-f26 0.02  ; ma_urlaub 0.00 Urlaub beantragen
+51|ma_beleg 0.63 Tankbeleg schicken ; ma_schein 0.15 Krankenschein schicken ; ma_anliegen 0.07 Das Büro bitten
+52|ma_ja 1.00 Schicht bestätigen ; ma_absage 0.00 Schicht absagen ; ma_tausch_ja 0.00 Tausch annehmen
+53|ma_spaeter 0.76 Ich komme später ; ma_fahrt_ja 0.07 Ich fahre mit ; ma_ruhe 0.04 Nicht stören
+54|ma_material 0.83 Material fehlt ; ma-f29 0.06  ; ma_material_zurueck 0.04 Material zurückgeben
+55|ma_unfall 0.36 Unfall melden ; ma_problem 0.08 Problem auf der Baustelle ; ma_ist 0.08 Arbeitszeit melden
+56|ma_nachricht 0.44 Der Disposition schreiben ; ma_spaeter 0.39 Ich komme später ; ma_kollege_fehlt 0.03 Ein Kollege fehlt
+57|ma_daten 0.61 Meine Daten ändern ; ma_schein_da 0.12 Krankenschein angekommen? ; ma_schein 0.08 Krankenschein schicken
+58|ma_material_zurueck 0.98 Material zurückgeben ; ma_abteilung 0.00  ; ma_uebergabe_nein 0.00 Übergabe ablehnen
+59|ma_verf_ja 0.73 Ich kann arbeiten ; ma_anliegen 0.04 Das Büro bitten ; ma_urlaub 0.02 Urlaub beantragen
+60|ma_panne 0.97 Schaden am Auto ; ma_buch 0.01 Ins Bautagebuch schreiben ; ma_tank_notfall 0.00 Ohne Anfrage getankt
+61|ma_urlaub 1.00 Urlaub beantragen ; ma-f1 0.00  ; ma_auto 0.00 Auto anfragen
+62|ma_urlaub 0.97 Urlaub beantragen ; ma_verf_ja 0.01 Ich kann arbeiten ; ma_auto 0.01 Auto anfragen
+63|ma_urlaub 1.00 Urlaub beantragen ; ma_auto 0.00 Auto anfragen ; ma_tausch 0.00 Schicht tauschen
+64|ma_urlaub 0.98 Urlaub beantragen ; ma_tausch 0.01 Schicht tauschen ; ma_verf_ja 0.01 Ich kann arbeiten
+65|ma_urlaub 1.00 Urlaub beantragen ; ma_antrag_weg 0.00 Antrag zurückziehen ; ma_verf_nein 0.00 Ich kann nicht arbeiten
+66|ma_urlaub 1.00 Urlaub beantragen ; ma_antrag_weg 0.00 Antrag zurückziehen ; ma_tausch 0.00 Schicht tauschen
+67|ma_urlaub 0.98 Urlaub beantragen ; ma_verf_ja 0.01 Ich kann arbeiten ; ma_tausch 0.00 Schicht tauschen
+68|ma_verf_nein 0.89 Ich kann nicht arbeiten ; ma_verf_ja 0.06 Ich kann arbeiten ; ma-f1 0.01 
+69|ma_urlaub 0.72 Urlaub beantragen ; ma_verf_ja 0.28 Ich kann arbeiten ; ma_tausch 0.00 Schicht tauschen
+70|ma_urlaub 0.99 Urlaub beantragen ; ma_auto 0.01 Auto anfragen ; ma_verf_ja 0.00 Ich kann arbeiten
+71|ma-f1 0.76  ; ma_verf_ja 0.07 Ich kann arbeiten ; ma_absage 0.06 Schicht absagen
+72|ma_krank 0.97 Krank melden ; ma_gesund 0.01 Wieder gesund ; ma_verf_nein 0.01 Ich kann nicht arbeiten
+73|ma_tausch 1.00 Schicht tauschen ; ma_tausch_nein 0.00 Tausch ablehnen ; ma_tausch_ja 0.00 Tausch annehmen
+74|ma_verf_ja 0.79 Ich kann arbeiten ; ma_verf_nein 0.12 Ich kann nicht arbeiten ; ma_tausch 0.02 Schicht tauschen
+75|plan-f17 0.79  ; g:po_frei 0.12 Aus dem Plan nehmen ; plan-f43 0.03 
+76|g:po_wer_frei 0.49 Wer ist frei? ; g:urlaub_eintragen 0.10 Urlaub eintragen ; g:urlaub_entscheiden 0.10 Urlaubsantrag entscheiden
+77|plan-f3 0.82  ; pers-f12 0.06  ; pers-f3 0.02 
+78|g:uk_verlaengern 0.22 Aufenthalt verlängern ; plan-f43 0.16  ; g:po_person_zeit 0.14 
+79|g:po_tausch 1.00 Schichten tauschen ; g:fg_tausch 0.00  ; g:uk_bett_tausch 0.00 
+80|g:krank_gesagt 0.73  ; g:krank_ende 0.11 Wieder gesund ; plan-f8 0.04 
+81|g:pl_schicht 0.41 Nachtschicht anlegen ; g:po_dazu 0.38 Posten im Plan anlegen ; g:po_zeit 0.11 Uhrzeit der Schicht ändern
+82|plan-f51 0.60  ; nb-f2 0.39  ; g:po_zeit 0.00 Uhrzeit der Schicht ändern
+83|plan-f52 0.99  ; qm-f9 0.00  ; pro-f6 0.00 
+84|plan-f53 0.89  ; nb-f1 0.02  ; plan-f51 0.02 
+85|plan-f54 0.50  ; plan-f17 0.40  ; plan-f1 0.03 
+86|plan-f25 0.77  ; plan-f55 0.22  ; frei-f8 0.01 
+87|plan-f56 0.99  ; plan-f1 0.01  ; unt-f12 0.00 
+88|plan-f25 0.49  ; plan-f57 0.33  ; plan-f55 0.04 
+89|pro-f20 0.42  ; plan-f59 0.19  ; plan-f47 0.09 
+90|nb-f4 0.96  ; plan-f60 0.04  ; pers-f23 0.00 
+91|plan-f61 0.99  ; plan-f16 0.01  ; plan-f8 0.00 
+92|plan-f18 0.63  ; plan-f62 0.29  ; fz-f6 0.02 
+93|plan-f64 0.92  ; plan-f8 0.03  ; plan-f17 0.02 
+94|plan-f65 0.88  ; fg-f10 0.12  ; plan-f1 0.00 
+95|plan-f6 0.22  ; plan-f2 0.18  ; plan-f66 0.18 
+96|plan-f67 0.77  ; plan-f64 0.08  ; plan-f17 0.05 
+97|plan-f68 0.27  ; ln-f4 0.25  ; koo-f3 0.14 
+98|plan-f70 0.97  ; plan-f9 0.01  ; g:gr_tag 0.00 
+99|plan-f71 0.98  ; plan-f15 0.01  ; wi-f13 0.00 
+100|plan-f72 1.00  ; pro-f6 0.00  ; w:kontrolle 0.00 
+101|g:po_ein 0.96 Einplanen ; g:uk_buchen 0.01 Unterkunft buchen ; g:pl_raus_woche 0.01 Aus dem Plan nehmen
+102|g:pl_raus_woche 1.00 Aus dem Plan nehmen ; g:einsatz_freigeben 0.00  ; g:po_ein 0.00 Einplanen
+103|g:urlaub_eintragen 1.00 Urlaub eintragen ; g:einsatz_freigeben 0.00  ; g:krank_eintragen 0.00 Krankmeldung eintragen
+104|g:krank_gesagt 0.20  ; w:bettdoppelt 0.18  ; g:uk_verlaengern 0.07 Aufenthalt verlängern
+105|unt-f14 0.71  ; g:uk_schluessel 0.15 Schlüssel eintragen ; unt-f20 0.03 
+106|unt-f10 0.53  ; wi-f9 0.27  ; wi-f34 0.17 
+107|g:uk_buchen 0.57 Unterkunft buchen ; g:uk_bett 0.20 Bett wechseln ; g:uk_einzug 0.07 
+108|g:uk_auszug 0.39 Auszug eintragen ; g:uk_vertrag_ende 0.10 Mietvertrag beenden ; g:aufgabe 0.09 Aufgabe geben
+109|g:uk_bett 0.96 Bett wechseln ; g:uk_buchen 0.02 Unterkunft buchen ; w:zimmer 0.01 
+110|g:uk_problem_ok 0.27  ; g:uk_vertrag_ende 0.09 Mietvertrag beenden ; g:uk_problem 0.08 Problem in der Unterkunft melden
+111|pers-f37 0.34  ; pro-f16 0.11  ; ln-f9 0.09 
+112|pers-f22 0.92  ; plan-f8 0.04  ; lohn-f25 0.01 
+113|wi-f8 0.11  ; w:kontenrahmen 0.10  ; g:datev_kopf 0.09 
+114|pers-f16 1.00  ; pers-f15 0.00  ; lohn-f22 0.00 
+115|g:person_feld 0.47  ; w:stammdaten 0.31  ; g:uk_umzug 0.06 In eine andere Unterkunft umziehen
+116|x:rechnung-schreiben 0.41  ; g:unterschrift 0.29 Unterschrift des Kunden anfordern ; g:ln_erneut 0.07 
+117|g:fm_permis 0.64  ; g:nachweis_eintragen 0.15 Nachweis eintragen ; fz-f4 0.08 
+118|wi-f35 0.44  ; qm-f10 0.14  ; pers-f19 0.08 
+119|unt-f19 0.33  ; wi-f6 0.16  ; plan-f27 0.07 
+120|wi-f35 0.70  ; w:umsatzperson 0.20  ; wi-f1 0.05 
+121|g:nachweise-monat 0.43 Nachweise des Monats ; plan-f40 0.27  ; wi-f35 0.20 
+122|w:datei 0.66  ; g:datei_stand 0.03  ; dok-f2 0.03 
+123|x:statistik-anzeige 0.79  ; g:ln_phase_weg 0.03  ; g:ln-los 0.02 
+124|plan-f17 0.89  ; w:krankgrund 0.04  ; lohn-f25 0.02 
+125|pers-f21 0.99  ; pers-f10 0.00  ; fz-f14 0.00 
+126|wi-f10 0.86  ; wi-f4 0.04  ; fuel-f3 0.01 
+127|wi-f13 0.99  ; wi-f35 0.00  ; pro-f7 0.00 
+128|g:vertragsart 0.48 Vertrag ändern ; g:abteilung-erinnern 0.29  ; pers-f18 0.03 
+129|g:urlaub_entscheiden 0.96 Urlaubsantrag entscheiden ; g:einsatz_freigeben 0.02  ; g:uk_vertrag_ende 0.00 Mietvertrag beenden
+130|g:vorschuss-ja 0.35 Vorschuss eintragen ; g:vorschuss-nein 0.26 Vorschuss ablehnen ; g:vorschuss-abzug 0.12 Vorschuss vom Lohn abziehen
+131|nb-f2 0.67  ; plan-f51 0.31  ; fg-f10 0.00 
+132|plan-f53 0.39  ; mat-f14 0.06  ; mat-f23 0.04 
+133|plan-f17 0.72  ; plan-f54 0.14  ; fg-f1 0.03 
+134|plan-f55 0.75  ; plan-f69 0.04  ; plan-f57 0.01 
+135|plan-f56 0.36  ; plan-f1 0.21  ; unt-f12 0.05 
+136|plan-f57 0.96  ; plan-f6 0.02  ; plan-f18 0.01 
+137|plan-f63 0.26  ; plan-f11 0.25  ; st:woche 0.15 
+138|plan-f59 0.92  ; pro-f6 0.04  ; fz-f1 0.01 
+139|plan-f61 0.72  ; plan-f21 0.06  ; plan-f16 0.04 
+140|lohn-f24 0.61  ; plan-f62 0.17  ; lohn-f21 0.05 
+141|plan-f63 0.99  ; w:hochrechnung 0.00  ; g:korb_zeigen 0.00 Papierkorb zeigen
+142|plan-f8 0.46  ; plan-f5 0.09  ; lohn-f22 0.09 
+143|plan-f65 0.63  ; lohn-f22 0.17  ; plan-f51 0.11 
+144|plan-f67 0.92  ; plan-f64 0.05  ; plan-f54 0.01 
+145|plan-f68 0.67  ; plan-f64 0.13  ; lohn-f25 0.09 
+146|plan-f55 0.62  ; plan-f69 0.26  ; plan-f57 0.04 
+147|plan-f70 0.69  ; plan-f40 0.05  ; wi-f35 0.03 
+148|plan-f72 0.77  ; plan-f45 0.05  ; w:kontrolle 0.02 
+149|ln-f4 0.65  ; ln-f9 0.29  ; w:papierunterschrift 0.02 
+150|ln-f11 0.13  ; g:nachweise-monat 0.09 Nachweise des Monats ; wi-f6 0.06 
+151|x:ln-aendern 0.83  ; kom-f1 0.03  ; g:po_person_tag 0.02 Schicht einer Person verlegen
+152|g:zeiten-freigeben 0.50 Ist-Zeiten freigeben ; g:ln_ja 0.17 Leistungsnachweis annehmen ; g:qa-freigabe 0.08 
+153|g:ln 0.87 Leistungsnachweise anmahnen ; erinnern 0.09 Erinnern ; g:unterschrift 0.01 Unterschrift des Kunden anfordern
+154|g:ist-aendern 0.43 Arbeitszeit korrigieren ; g:pl_schicht 0.11 Nachtschicht anlegen ; g:zeit-notiz 0.10 
+155|g:ln 0.60 Leistungsnachweise anmahnen ; g:lohnabrechnung-da 0.19 Lohnabrechnung mitteilen ; g:kf_lex 0.04 
+156|g:kunde_sperre 1.00  ; g:fz_sperren 0.00 Fahrzeug sperren ; g:dk_abgelehnt 0.00 
+157|pro-f11 0.47  ; w:meilenstein 0.16  ; pro-f20 0.15 
+158|frei-f2 0.70  ; pro-f15 0.10  ; plan-f15 0.04 
+159|pro-f16 0.90  ; g:nt_schritt 0.05  ; pro-f20 0.02 
+160|g:auftrag_projekt 0.98  ; g:ln-los 0.01  ; g:kb_projekt 0.00 
+161|g:kunde_sperre 0.39  ; g:projektneu 0.10 Projekt anlegen ; x:sperre-schicht 0.09 
+162|x:termin-anlegen 0.94  ; g:kundentermin 0.04 Kundentermin vorbereiten ; g:aufgabe_termin 0.01 
+163|w:kundenpreis 0.25  ; g:buero_kondition 0.20  ; g:stundensatz 0.11 Stundensatz eintragen
+164|pers-f32 0.73  ; pers-f19 0.16  ; pers-f34 0.08 
+165|lohn-f25 0.98  ; w:lohnfortzahlung 0.02  ; w:bank 0.00 
+166|lohn-f21 0.73  ; lohn-f22 0.18  ; lohn-f5 0.06 
+167|lohn-f30 0.42  ; lohn-f16 0.38  ; g:lohn-bezahlt 0.10 
+168|g:azk-korrektur 0.99 Zeitkonto korrigieren ; g:azk-ausgleichen 0.01 Minus ausgleichen ; g:bw-punkt-weg 0.00 
+169|w:fahrgeld 0.95  ; w:kilometer 0.02  ; w:zulage 0.01 
+170|g:lohnabrechnung-da 0.86 Lohnabrechnung mitteilen ; lohn-f20 0.06  ; w:abrechnunggelesen 0.03 
+171|fuel-f6 0.91  ; fz-f5 0.02  ; w:ohneanfrage 0.02 
+172|fuel-f8 0.98  ; fuel-f6 0.01  ; fz-f15 0.00 
+173|fuel-f20 0.17  ; w:tankkarte 0.13  ; nb-f7 0.12 
+174|g:fz_kosten 0.61 Fahrzeugkosten eintragen ; g:ke_eigen 0.20  ; g:fz_bussgeld 0.09 
+175|g:kb_karte 0.94  ; g:fz_notiz 0.01 Notiz am Fahrzeug ; g:dokumenttyp_neu 0.01 
+176|g:ke_falsch 0.83  ; g:ke_km 0.04  ; g:kn_betrag 0.03 
+177|sys-f3 0.74  ; pers-f15 0.07  ; sys-f20 0.06 
+178|dok-f20 0.50  ; w:krankgrund 0.20  ; plan-f8 0.10 
+179|fz-f12 0.11  ; sys-f1 0.09  ; pers-f37 0.08 
+180|g:aufnahme 0.69 Neue Person aufnehmen ; g:konto_rolle 0.22 Rolle ändern ; sys-f20 0.01 
+181|g:konto_rolle 0.91 Rolle ändern ; g:recht-setzen 0.04 Recht einer Rolle ändern ; g:buero_kondition_weg 0.02 
+182|g:mm_defekt 0.29  ; g:person_feld 0.17  ; g:konto_loeschen 0.11 Konto löschen
+183|pro-f6 0.37  ; plan-f52 0.12  ; pers-f1 0.08 
+184|plan-f54 0.76  ; plan-f67 0.07  ; pers-f30 0.05 
+185|plan-f22 0.83  ; plan-f8 0.03  ; plan-f56 0.03 
+186|plan-f58 0.64  ; pro-f6 0.09  ; pro-f9 0.05 
+187|plan-f60 0.95  ; fg-f10 0.00  ; dok-f3 0.00 
+188|plan-f63 0.96  ; st:fristen 0.02  ; sm-f11 0.00 
+189|plan-f64 0.85  ; lohn-f25 0.04  ; pers-f5 0.03 
+190|plan-f66 0.26  ; plan-f6 0.14  ; unt-f22 0.14 
+191|plan-f69 0.48  ; plan-f25 0.22  ; plan-f13 0.06 
+192|plan-f70 0.87  ; plan-f9 0.09  ; plan-f1 0.01 
+193|plan-f71 0.82  ; plan-f40 0.04  ; frei-f1 0.03 
+194|qm-f10 0.36  ; g:vorschlag_neu 0.08  ; g:sonderfall-neu 0.05 
+195|pers-f37 0.70  ; pers-f4 0.14  ; pers-f36 0.08 
+196|qm-f20 0.78  ; frei-f4 0.19  ; plan-f31 0.01 
+197|g:nk-sofort 0.40 Sofortmaßnahme festhalten ; g:nk-mangel 0.13  ; g:bericht_anhang 0.11 
+198|g:nk-frist 0.98 Frist der Maßnahme ändern ; g:frist 0.01 Aufgabe verschieben ; g:po_kopie 0.01 
+199|g:bw-neu 0.41 Vorfall erfassen ; g:abweichung 0.27 Abweichung erfassen ; g:po_ein 0.05 Einplanen
+200|g:sch-bezahlt 0.79  ; g:sch-gilt 0.04  ; g:sch-pflicht 0.03 
+201|g:abweichung 0.46 Abweichung erfassen ; qm-f8 0.30  ; g:meldungag 0.04 Meldung an den Auftraggeber
+202|fz-f11 0.23  ; pers-f22 0.16  ; fz-f21 0.13 
+203|w:oel 0.85  ; fz-f10 0.08  ; g:termin 0.04 Werkstatt-Termin anlegen
+204|fz-f22 0.51  ; fz-f9 0.19  ; fz-f8 0.12 
+205|g:termin 0.96 Werkstatt-Termin anlegen ; g:fz_arbeit 0.01  ; fz-f20 0.01 
+206|g:fz_notiz 0.25 Notiz am Fahrzeug ; g:fz_kosten 0.15 Fahrzeugkosten eintragen ; g:mt_bestellen 0.08 Material nachbestellen
+207|g:fz_weg 0.65 Fahrzeug wegnehmen ; g:fz_statt 0.35  ; fz-f6 0.00 
+208|g:fz_behoben 0.52  ; g:kosten_neu 0.25 Kosten eintragen ; g:fz_schaden 0.05 Schaden eintragen
+209|pers-f32 0.19  ; pers-f22 0.16  ; w:krankgrund 0.08 
+210|pers-f4 0.25  ; kom-f20 0.05  ; fg-f2 0.04 
+211|frei-f1 0.26  ; plan-f11 0.15  ; pro-f3 0.09 
+212|ln-f4 0.90  ; ln-f2 0.04  ; nb-f11 0.03 
+213|g:ist-aendern 0.66 Arbeitszeit korrigieren ; g:po_zeit 0.19 Uhrzeit der Schicht ändern ; g:bs_rein 0.05 Büro-Stunden eintragen
+214|g:po_zeit 0.52 Uhrzeit der Schicht ändern ; g:ist-aendern 0.24 Arbeitszeit korrigieren ; g:zeit-notiz 0.05 
+215|leute-anfragen 0.94 Mehr Leute anfragen ; g:po_dazu 0.02 Posten im Plan anlegen ; g:machbar 0.01 Machbarkeit prüfen
+216|plan-f17 0.66  ; lohn-f25 0.19  ; ln-f9 0.03 
+217|nb-f2 0.91  ; plan-f51 0.04  ; fg-f1 0.02 
+218|pers-f12 0.59  ; fz-f4 0.23  ; plan-f2 0.07 
+219|fg-f9 0.47  ; fg-f23 0.44  ; fg-f10 0.03 
+220|g:fg_stopp 0.36  ; g:fg_abholen 0.32  ; g:besatzung 0.10 Besatzung informieren
+221|g:fg_weg 0.99 Mitfahrer herausnehmen ; g:po_frei 0.00 Aus dem Plan nehmen ; g:uk_auszug 0.00 Auszug eintragen
+222|mat-f12 0.82  ; mat-f21 0.14  ; mat-f8 0.01 
+223|pers-f21 0.22  ; mat-f2 0.13  ; mat-f13 0.10 
+224|pers-f7 0.96  ; wi-f9 0.01  ; fz-f13 0.01 
+225|g:mt_bestellen 0.60 Material nachbestellen ; g:psa_bestellen 0.16 Schutzausrüstung bestellen ; g:psa_bestand 0.13 
+226|g:psa_ausgabe 0.97 Schutzausrüstung ausgeben ; g:psa_rueckgabe 0.01  ; g:psa_bestellen 0.00 Schutzausrüstung bestellen
+227|g:mm_bestand 0.86  ; g:psa_bestand 0.11  ; g:mm_lieferung 0.01 Lieferung buchen

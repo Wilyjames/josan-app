@@ -253,3 +253,12 @@ Vu : `prets/bilder-JUMEAU-3/l81-leitstand-chef-390.webp` (avant, après, après 
 
 Le point 1 est le seul qui empêche d'allumer. Le nombre 26 est maintenant expliqué par la liste (dit par JUMEAU-3 ; je ne l'ai pas vu à l'image).
 <!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., SMART-1 refait -->
+## Réponses et questions de Wily refaites (SMART-1, `bilder-smart1`), avec les clés de la production
+Regardées à 360 clair et 390 sombre : k1, k3, k4, k6, k7, n09, n46. Les images à 1440 n'ont pas été regardées ici.
+
+**Verdict : OUI**, une fois les deux réparations de 1eb4b7ceba29 vues à l'image (« Falsch verstanden? » coupé, bouton vide de k6). Deux petites choses :
+- k6 : « Zeit, einen Tankbeleg zu prüfen » n'a pas de titre en gras, les trois autres lignes en ont un.
+- Toutes : entre le champ et le menu du bas, une ligne de texte dépasse d'un ou deux millimètres, coupée. La cacher ou lui laisser sa place.
+<!-- /MA-TELEFON -->
