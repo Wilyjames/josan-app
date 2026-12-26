@@ -328,11 +328,12 @@ var RECHNER = (() => {
     const voll = knoten <= GRENZE, W = fertig(bw.l, voll), Kn = fertig(bk.l, voll);
     return mitDeckel({ wenig: W, knapp: Kn.i.join() === W.i.join() ? null : Kn, erreicht: true, max: sum });
   }
-  /* Motor 5: jeder Ausfall einzeln, mit dem echten Ersatz des Kerns. fort(fertig, von) meldet den Fortschritt. */
+  /* Motor 5: jeder Ausfall einzeln, mit dem echten Ersatz des Kerns. fort(fertig, von, bisher) meldet den Fortschritt, höchstens alle 150 ms ; bisher = die Ausfälle, die bis hierher Schichten aufreißen, die größten zuerst. */
   function halt(f, an, fort) {
     const w = KERN.wocheHolen(eingang(an)); if (!w.gelesen) return { gelesen: false, grund: w.grund }; if (w.jetzt >= w.bis) return { gelesen: false, grund: 'Die Woche ist zu Ende.' };
-    const a = anN(an), welt = a.ab.length || a.aus.length || a.fz.length ? KERN.stoerungAnwenden(w.welt, stoerung(an, w.welt)) : w.welt, lauf = KERN.schwachstellenLauf(welt, { ...w.opt, bis: w.bis }); let x = lauf.next();
-    while (!x.done) { if (fort) fort(x.value.fertig, x.value.von); x = lauf.next(); } const r = x.value;
+    const a = anN(an), welt = a.ab.length || a.aus.length || a.fz.length ? KERN.stoerungAnwenden(w.welt, stoerung(an, w.welt)) : w.welt, lauf = KERN.schwachstellenLauf(welt, { ...w.opt, bis: w.bis }); let x = lauf.next(), zuletzt = -1e9;
+    const kurz = l => [...L(l)].sort((a, b) => b.minutenBetroffen - a.minutenBetroffen).slice(0, 6).map(q => ({ art: q.art, i: q.art === 'person' ? mi(q.id) : q.art === 'fahrzeug' ? fi(q.id) : -1, hn: q.art === 'haus' ? String((L((w.welt.betten || {}).unterkuenfte).find(u => u && String(u.id) === String(q.id)) || {}).name || '') : '', betr: q.minutenBetroffen, verl: q.minutenVerloren, bn: q.baustellen }));
+    while (!x.done) { if (fort && performance.now() - zuletzt >= 150) { fort(x.value.fertig, x.value.von, { n: L(x.value.punkte).length, p: kurz(x.value.punkte) }); zuletzt = performance.now(); } x = lauf.next(); } const r = x.value;
     const bt = w.welt.betten || {}, uq = (bt.quellen || {})['Unterkünfte'] || 'nicht gelesen';
     return { gelesen: true, uk: { gelesen: uq === 'gelesen', n: L(bt.unterkuenfte).length, betten: L(bt.unterkuenfte).reduce((m, u) => m + L(u.betten || u.plaetze).length, 0) }, n: r.geprueft, voll: !!r.vollstaendig, ng: L(r.nichtGelesen), satz: r.satz, p: r.punkte.map(q => ({ art: q.art, i: q.art === 'person' ? mi(q.id) : q.art === 'fahrzeug' ? fi(q.id) : -1, hid: q.art === 'haus' ? String(q.id) : '', hn: q.art === 'haus' ? String((L(bt.unterkuenfte).find(u => u && String(u.id) === String(q.id)) || {}).name || '') : '', n: q.schichten, betr: q.minutenBetroffen, verl: q.minutenVerloren, bed: q.minutenBedingt, einzel: !!q.einzelpunkt, knapp: !!q.knapp, bn: q.baustellen, b: q.baustellen.map(bi), o: q.engagementIds.map(oi), fn: q.funktionen.map(x => KERN.funktionName(x)), grund: q.grund || '', text: q.text })), bau: r.baustellen.map(q => ({ b: bi(q.baustelle), bn: q.baustelle, n: q.punkte, min: q.minuten })) };
   }
@@ -355,11 +356,15 @@ var RECHNER = (() => {
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }
   /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
-  function* vorabFolge() {
+  /* Läuft die Absicherung in ihrem eigenen Rechner (stand.js), rechnet der eine nur sie (teil 'halt') und der andere alles übrige (teil 'rest'). */
+  function* vorabFolge(teil) {
+    /* 100 ms Vorsprung für den ersten Rechner: Starten beide zugleich, wartet Machbarkeit am Schreibtisch rund 60 ms länger. Wer Absicherung schon drückt, beendet die Pause sofort (gemessen 26.12.2026) */
+    if (teil === 'halt') { yield { pause: 100 }; const v = [...punkteVor(yield { art: 'halt' })]; if (v.length) yield v[0]; yield { pause: 1500 }; for (const q of v.slice(1)) yield q; return; }   /* der erste Ausfall gleich, die übrigen erst, wenn die Seite steht */
     /* zuerst, was Machbarkeit, Ziel, Empfehlung und Absicherung als erste Antwort zeigen ; die Vergleiche der Fälle (gegen) dauern am längsten und kommen danach */
-    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; const z = yield { art: 'ziel', zid: 'woche' }; for (const id of ids) yield { art: 'fall', id }; const h = yield { art: 'halt' }; for (const id of ids) yield { art: 'gegen', id }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
-    for (const p of L(h && h.p).slice(0, 40)) yield p.hid ? { art: 'punkt', wie: p.art, i: p.i, hid: p.hid } : { art: 'punkt', wie: p.art, i: p.i };
+    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; const z = yield { art: 'ziel', zid: 'woche' }; for (const id of ids) yield { art: 'fall', id }; const h = teil === 'rest' ? null : yield { art: 'halt' }; for (const id of ids) yield { art: 'gegen', id }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
+    yield* punkteVor(h);
   }
+  function* punkteVor(h) { for (const p of L(h && h.p).slice(0, 40)) yield p.hid ? { art: 'punkt', wie: p.art, i: p.i, hid: p.hid } : { art: 'punkt', wie: p.art, i: p.i }; }
   /* Dieselbe Lage? Nur die Uhr ging weiter, keine Schicht hat dazwischen begonnen oder geendet, und es ist keine Viertelstunde her: dann gilt das Gerechnete weiter, mit SEINER Uhrzeit. */
   function gleicheLage(a, b) {
     if (!a || !b || a.heute !== b.heute || !(b.jetzt >= a.jetzt) || b.jetzt - a.jetzt >= 15) return false;
@@ -375,12 +380,13 @@ var RECHNER = (() => {
    Ist nichts gefragt, rechnet er den Ausgangsstand vor, Frage für Frage, und schickt jede Antwort sofort. Eine Frage der Seite geht immer vor.
    s = Nummer des Datenstands: Eine Antwort zu alten Daten erkennt die Seite daran und wirft sie weg. */
 if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const reihe = [], fertig = new Set(); let laeuft = false, neueste = 0, stand = 0, folge = null, letzte;
-  const rechne = (k, f, an, mehr) => { let r; try { r = RECHNER.frage(f, an, (a, b) => { if (!mehr) self.postMessage({ k, s: stand, fort: [a, b] }); }); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k, s: stand, r, ...mehr }); return r; };
-  const vor = () => { const n = folge.next(letzte); letzte = undefined; if (n.done) { folge = null; self.postMessage({ vorabFertig: 1, s: stand }); return; } const k = RECHNER.schluessel(n.value, RECHNER.AN0); letzte = rechne(k, n.value, RECHNER.AN0, { vor: 1 }); fertig.add(k); };
+  const reihe = [], fertig = new Set(), schon = new Map();   /* schon: auf eine Frage hin beantwortet, das Vorausrechnen nimmt es und rechnet es nicht noch einmal */
+  let laeuft = false, neueste = 0, stand = 0, folge = null, letzte, pause = 0, uhr = 0;
+  const rechne = (k, f, an, mehr) => { let r; try { r = RECHNER.frage(f, an, (a, b, c) => self.postMessage({ k, s: stand, fort: [a, b, c] })); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k, s: stand, r, ...mehr }); return r; };
+  const vor = () => { const n = folge.next(letzte); letzte = undefined; if (n.done) { folge = null; self.postMessage({ vorabFertig: 1, s: stand }); return; } if (n.value.pause) { pause = n.value.pause; return; } const k = RECHNER.schluessel(n.value, RECHNER.AN0); if (schon.has(k)) { letzte = schon.get(k); return; } letzte = rechne(k, n.value, RECHNER.AN0, { vor: 1 }); fertig.add(k); };
   /* Zuerst, worauf die offene Ansicht wartet (eil). Dann die ganze Woche und ihr Ziel: Damit antwortet Machbarkeit. Die einzelnen Fälle folgen in der Reihe, in der die Seite sie fragt */
   let eil = ''; const naechste = () => { const i = eil ? reihe.findIndex(q => q.k === eil) : -1; return reihe.splice(i >= 0 ? i : Math.max(0, reihe.findIndex(q => q.f && (q.f.art === 'woche' || (q.f.art === 'ziel' && q.f.zid === 'woche')))), 1)[0]; };
-  const weiter = () => { const d = naechste(); if (d) { if (d.s !== stand || fertig.has(d.k)) { /* gehört zu alten Daten, oder die Antwort ist schon unterwegs */ } else if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, s: stand, weg: 1 }); else rechne(d.k, d.f, d.an); } else if (folge) vor(); if (!reihe.length && !folge) { laeuft = false; return; } setTimeout(weiter, 0); };
-  const an = () => { if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } };
-  self.onmessage = e => { const d = e.data; if (d.eil) { eil = d.eil; return; } if (d.los) { stand = d.s || 0; reihe.length = 0; fertig.clear(); letzte = undefined; RECHNER.los(d.los); folge = d.vorab ? RECHNER.vorabFolge() : null; self.postMessage({ bereit: 1, s: stand }); if (folge) an(); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push({ ...d, s: d.s || 0 }); an(); };
+  const weiter = () => { const d = naechste(); if (d) { if (d.s !== stand || fertig.has(d.k)) { /* gehört zu alten Daten, oder die Antwort ist schon unterwegs */ } else if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, s: stand, weg: 1 }); else { const r = rechne(d.k, d.f, d.an); if (folge || d.f.art === 'halt') schon.set(d.k, r); } } else if (folge) vor(); if (!reihe.length && !folge) { laeuft = false; return; } if (pause && !reihe.length) uhr = setTimeout(() => { uhr = 0; weiter(); }, pause); else setTimeout(weiter, 0); pause = 0; };
+  const an = () => { if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } else if (uhr) { clearTimeout(uhr); uhr = 0; setTimeout(weiter, 0); } };   /* eine Frage beendet die Pause sofort */
+  self.onmessage = e => { const d = e.data; if (d.eil) { eil = d.eil; return; } if (d.los) { stand = d.s || 0; reihe.length = 0; fertig.clear(); schon.clear(); letzte = undefined; RECHNER.los(d.los); folge = d.vorab ? RECHNER.vorabFolge(d.vorab) : null; self.postMessage({ bereit: 1, s: stand }); if (folge) an(); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push({ ...d, s: d.s || 0 }); an(); };
 }
