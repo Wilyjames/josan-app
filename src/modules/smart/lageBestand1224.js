@@ -5,7 +5,7 @@ import { createContext, useContext } from "react";
 export const LageBestand = createContext(null);
 /** JUMEAU-2 (25.12.2026) : oben « zuständig sind andere », darunter « Deine Aufgaben » für dieselben Zeilen. Gehört keine Zeile der Person, heißt die Liste, was sie ist. */
 export const LageFremd = createContext(false);
-/** A6 26.12 : diese Seite zeigt « So denkt Wily mit ». Die sieben Dimensionen der alten Lage zählten daneben anders (Kompass 171 und 108) : dann stehen sie nur einmal da. */
+/** A6 26.12 : diese Seite zeigt « So denkt Wily mit ». Die sieben Dimensionen der alten Lage zählten daneben anders (Kompass 171 und 108) : dann stehen sie nur einmal da, und nur wenn die neue alles zeigt, was sie zeigten (DimensionFuss.jsx). */
 export const LageNeuDa = createContext(false);
 export const aufgabenTitel = (fremd) => (fremd ? "Das siehst du mit" : "Deine Aufgaben");
 /** `eigen` { zeilen, faelle } ; rend le nombre du haut de la page quand il est lu en entier, sinon le sien. */

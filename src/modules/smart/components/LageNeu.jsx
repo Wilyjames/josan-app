@@ -7,7 +7,7 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import { schirmName } from "../../planspielFassung/direkt/gesten/tabelle.js";
+import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
@@ -106,21 +106,19 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   );
 }
 
-function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
+function Dimensionen({ dimensionen, lage, gelesen, oeffnen, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
       <ul className="lgn-dims">
         {dimensionen.map((d) => (
           <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
-            <p className="zn-satz">{tt(d.satz)}</p>
+            <summary><i aria-hidden="true">{d.ic}</i><b>{tt(d.wort)}<small>{tt(d.name)} · {tt(d.satz)}</small></b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             {d.reihen.length ? <Reihen liste={d.reihen} oeffnen={oeffnen} leer="" /> : null}
             {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
             {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
             {d.zahl === 0 ? <p className="zn-satz" data-leer="">{tt(leerSatz("Dafür ist nichts offen."))}</p> : null}
-            {!d.reihen.length && !d.ungelesen.length && d.schirm ? <ZnKnopf onClick={() => oeffnen({ view: d.schirm })}>{schirmName(d.schirm)} {tt("öffnen")}</ZnKnopf> : null}
             {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
-          </details></li>))}
+          </details><DimensionFuss d={d} lage={lage} gelesen={gelesen} oeffnen={oeffnen} /></li>))}
       </ul>
     </ZnAbschnitt>
   );
@@ -161,9 +159,10 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  * @param alt        (teil) => l'ancienne Lage : « oben » = la Kette der Stunde et ses tuiles, toujours là ; « rest » = tout le reste, monté seulement quand la personne l'ouvre
  * @param tag        le mot du matin ou du soir du profil, déjà rendu (S3) ; null = rien
  * @param plan       () => { weeks, antraege } du Wochenplan, pour la phrase du jour ; null = ce profil ne voit pas le plan
+ * @param lage       `lageFuer` de ce profil : ce que l'ancien bloc « Die sieben Dimensionen » disait, dit ici sous chaque dimension
  * @param messung    « Wie oft hilft Josan? », déjà rendu ; null = rien
  */
-export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, offen = false }) {
+export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, lage = null, offen = false }) {
   const liste = useWiederOben(roh);   // V10 : ce qui est de nouveau ouvert passe en tête
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(() => offen || !!stelleHier()), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
   const zuJosan = useRef(onAssistent), mitA = !!onAssistent; useEffect(() => { zuJosan.current = onAssistent; });
@@ -199,7 +198,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       <LageAngekuendigt profil={(liste && liste.profil) || ""} /><Geloest />
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
-      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={true}>{alt("rest")}</LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
+      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={!!(l && lage)}>{alt("rest")}</LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">
@@ -220,7 +219,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
         {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen })} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

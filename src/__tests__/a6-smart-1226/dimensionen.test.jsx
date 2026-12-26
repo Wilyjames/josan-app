@@ -35,14 +35,14 @@ describe("der Monat, den niemand geprüft hat", () => {
 });
 
 describe("auf dem Schirm", () => {
-  const teil = (l, id) => { const html = renderToStaticMarkup(<LageNeu liste={l} jetzt={AM26} auftraege={[]} lektionen={[]} oeffnen={() => {}} offen />), i = html.indexOf(`data-dimension="${id}"`); return html.slice(i, html.indexOf("</details>", i)); };
+  const teil = (l, id) => { const html = renderToStaticMarkup(<LageNeu liste={l} jetzt={AM26} auftraege={[]} lektionen={[]} oeffnen={() => {}} offen />), i = html.indexOf(`data-dimension="${id}"`), e = html.indexOf("data-dimension=", i + 5); return html.slice(i, e < 0 ? undefined : e); };
   it("hat der ungeprüfte Monat seinen Knopf", () => {
     const h = teil(liste("lohn", [], [MONAT_REGEL]), "vorschau");
     expect(h).toContain("nicht gelesen"); expect(h).toContain("Monat öffnen"); expect(h).toContain("noch nicht geprüft"); expect(h).not.toContain("nichts offen");
   });
-  it("sagt eine leere Dimension, dass nichts offen ist, und nennt ihren Schirm", () => {
+  it("sagt eine leere Dimension, dass nichts offen ist, und öffnet ihren Schirm", () => {
     const h = teil(liste("chefin", []), "vorschau");
-    expect(h).toContain("Dafür ist nichts offen."); expect(h).toContain("Dokumente &amp; Befähigungen öffnen");
+    expect(h).toContain("Dafür ist nichts offen."); expect(h).toContain("Vorschau: Öffnen");
   });
   it("nennt eine Zahl nur einmal", () => {
     const h = teil(liste("lohn", [{ id: "beleg_fehlt:gesamt", regel: "beleg_fehlt", anzahl: 2, schwere: "orange", text: "Beleg fehlt" }]), "kompass");
