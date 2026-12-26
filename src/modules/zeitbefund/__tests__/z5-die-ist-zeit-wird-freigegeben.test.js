@@ -73,7 +73,7 @@ describe("Z5 · la Ist-Zeit se libère, et « geplant » tombe", () => {
   it("⑥ l'écran passe la marque « ok » à la porte, et plus `null`", () => {
     const src = readFileSync(new URL("../components/Zeiterfassung.jsx", import.meta.url), "utf8");
     const geste = src.slice(src.indexOf("const istFreigeben"), src.indexOf("const durchfuehrungSetzen"));
-    expect(geste, "le geste existe").toMatch(/zeitbefundRepository\.istSetzen\(/);
+    expect(geste, "le geste existe").toMatch(/tuer\("istSetzen", \{/);
     expect(geste, "et il pose la marque").toMatch(/abgleich:\s*IST_MARKE_OK/);
     expect(src, "le bouton est posé, avec son ancre").toMatch(/data-anker="ze-ist-freigeben"/);
   });

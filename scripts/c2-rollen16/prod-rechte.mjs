@@ -2,11 +2,12 @@
 //  l'éditeur des droits a changé des listes que les migrations ne connaissent pas). Droits seulement : aucun nom, aucune donnée.
 //  Un droit né après le relevé garde les listes de sa migration ; NACHHER = les lignes posées en production depuis, par migration.
 import fs from "node:fs";
-const NACHHER = [["ln_manager", "ansicht.projekte"]];   // 04.12.2026 (roles.js, ligne lnb)
+const NACHHER = [["ln_manager", "ansicht.projekte"],   // 04.12.2026 (roles.js, ligne lnb)
+  ["teamleiter", "lohn.select"], ["teamleiter", "lohnsatz.select"], ["teamleiter", "lohn.saetze_lesen"]];   // Migration 20261113433690, nach dem Abzug gelegt (MA-TELEFON, 26.12.2026)
 export async function prodRechtePosen(db) {
   const { zeilen, stand } = JSON.parse(fs.readFileSync("supabase/baseline/rollenrechte-produktion.json", "utf8"));
   const rolleLnb = (await db.query("select rolle::text r from public.role_permissions where permission = 'ln.bearbeiten' and rolle::text <> 'administrator' limit 1")).rows[0].r;
-  const alle = [...zeilen, ...NACHHER.map(([, p]) => [rolleLnb, p])], rechte = [...new Set(alle.map((z) => z[1]))];
+  const alle = [...zeilen, ...NACHHER.map(([r, p]) => [r === "ln_manager" ? rolleLnb : r, p])], rechte = [...new Set(alle.map((z) => z[1]))];
   await db.exec("alter table public.role_permissions disable trigger user");
   await db.query("delete from public.role_permissions where permission = any($1::text[])", [rechte]);
   await db.query("insert into public.role_permissions (rolle, permission) select (x->>0)::public.rolle, x->>1 from jsonb_array_elements($1::jsonb) x on conflict do nothing", [JSON.stringify(alle)]);

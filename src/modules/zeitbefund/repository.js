@@ -355,7 +355,7 @@ const _roh = {
   //  ([[le-garde-fou-qui-cache-le-manque]]) : une garde qui accepte au lieu de
   //  refuser. Elle refuse, et elle dit qui qualifie.
   async melden({ sid, tag, person, ort, status, grund, melderTeam, schichtTeam,
-    heute, melder, rolle } = {}) {
+    heute, melder, rolle, druck = null } = {}) {   // `druck` = { id, nachtrag } (zeitbefundWarten1226) : die Nummer des Drucks steht im Verlauf, `nachtrag` holt nach, was nach dem Setzen noch fehlte
     const stFehler = praesenzStatusFehler(status);
     if (stFehler) throw new Error(stFehler);
     const sf = sakraFehler({ melderTeam, schichtTeam, tag, heute, grund });
@@ -380,7 +380,8 @@ const _roh = {
     // refuser tout motif venant du téléphone. Ce nom-là est distinct du
     // paramètre `grund` pour que personne ne puisse les confondre en relisant.
     const behaltenerGrund = st === "abwesend" ? vorherGrund : "";
-    if (k && !(st === "offen" && roh && !vorher)) {   // « offen » n'efface pas le fait d'une autre personne
+    const wieDruck = !!(druck && druck.nachtrag && vorher && clean(vorher.st) === st);
+    if (k && !wieDruck && !(st === "offen" && roh && !vorher)) {   // « offen » n'efface pas le fait d'une autre personne
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(behaltenerGrund ? { grund: behaltenerGrund } : {}), ts,
           name: clean(person && person.name) });
@@ -390,9 +391,9 @@ const _roh = {
       z.quellen = { ...z.quellen, praesenz: quelle };
       return z;
     });
-    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_gemeldet",
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_gemeldet", ...(druck ? { id: druck.id } : {}),
       akteur: clean(melder) || null, rolle: rolle || null,
-      vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
+      vorher: wieDruck ? null : (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
       nachher: st, grund: behaltenerGrund || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
@@ -423,7 +424,7 @@ const _roh = {
   //  seul, qui distingue l'homme qu'on sanctionne de l'homme qu'on plaint.
   // ============================================================
   async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
-    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de présence que l'écran VOYAIT (absent : pas de contrôle)
+    kanal = "einsatzleiter", erwartet = null, druck = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de présence que l'écran VOYAIT (absent : pas de contrôle)
     const stFehler = praesenzStatusFehler(status);
     if (stFehler) throw new Error(stFehler); if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
@@ -438,7 +439,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const k = ortSchluessel(ort);
-    let vorher = null, roh = null;
+    let vorher = null, roh = null, wieDruck = false;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
       roh = A[k] || null; vorher = await eigeneCase(roh, ort, person, anwesenGehoertZu);
@@ -449,8 +450,9 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && praesenzBrancheVon(vorher).status !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   /* 25.12. : « unterwegs », « vorort », « feierabend » vom Telefon sind keine Präsenz, der Schirm zeigt « offen » ; verglichen wird, was er zeigt */   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
-      await spiegelEintrag("state:anwesen", k, st === "offen" ? null
+      wieDruck = !!(druck && druck.nachtrag) && vSt === st && vG === g;
+      if (vSt === st && vG === g && !wieDruck) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (!wieDruck && erwartet != null && praesenzBrancheVon(vorher).status !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   /* 25.12. : « unterwegs », « vorort », « feierabend » vom Telefon sind keine Präsenz, der Schirm zeigt « offen » ; verglichen wird, was er zeigt */   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
+      if (!wieDruck) await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
     await zusatzSchreiben(id, (alt) => {
@@ -458,9 +460,9 @@ const _roh = {
       z.quellen = { ...z.quellen, praesenz: quelle };
       return z;
     });
-    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert",
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert", ...(druck ? { id: druck.id } : {}),
       akteur: clean(akteur) || null, rolle: rolle || null,
-      vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
+      vorher: wieDruck ? clean(erwartet) || "offen" : (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
       nachher: st, grund: clean(grund) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
@@ -482,7 +484,7 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false, erwartet = null } = {}) {   // PR-dispo-c-12 : `erwartet` = les heures que l'écran a VUES (Freigeben)   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false, erwartet = null, druck = null } = {}) {   // PR-dispo-c-12 : `erwartet` = les heures que l'écran a VUES (Freigeben)   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
@@ -494,7 +496,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const roh = I[k] || null, vorher = await eigeneCase(roh, ort, person, istGehoertZu); if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher: roh }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const roh = I[k] || null, vorher = await eigeneCase(roh, ort, person, istGehoertZu); const wieDruck = !!(druck && druck.nachtrag && vorher && clean(vorher.von) === istUhrzeit(von) && clean(vorher.bis) === istUhrzeit(bis) && clean(vorher.st) === clean(abgleich) && (vorher.pause ?? null) === (pause ?? null)); if (!wieDruck && erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher: roh }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
@@ -508,11 +510,11 @@ const _roh = {
     // quelle, sans nouveau ts, sans seconde quelle, sans seconde ligne au
     // Verlauf. Effacer une case deja vide ne s'ecrit pas non plus.
     const feldGleich = (x, y) => (x == null ? null : x) === (y == null ? null : y);
-    if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
+    if (!wieDruck && ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
       && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
-      && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
+      && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher)))))
       { if (!ma && vorher) istAbweichungGlockeAus(notificationsRepository, k, vorher); return { id, ist: vorher, quelle, schon: true }; }   // n°140 : le même Ist validé reposé retire la cloche restée (clé AUS, tâche de fond)
-    await spiegelEintrag("state:ist", k, wert);
+    if (!wieDruck) await spiegelEintrag("state:ist", k, wert);
     let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
       schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
@@ -520,9 +522,9 @@ const _roh = {
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
     });
-    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_ist_gesetzt",
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_ist_gesetzt", ...(druck ? { id: druck.id } : {}),
       akteur: clean(akteur) || null, rolle: rolle || null,
-      vorher: vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—",
+      vorher: wieDruck ? (erwartet && (clean(erwartet.von) || clean(erwartet.bis)) ? `${clean(erwartet.von)}–${clean(erwartet.bis)}` : "—") : vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—",
       nachher: wert ? `${v}–${b}` : "—",
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
@@ -648,7 +650,7 @@ const _roh = {
   // ============================================================
   async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
-    kanal = "einsatzleiter", erwartet = null, trotzAbsage = false } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
+    kanal = "einsatzleiter", erwartet = null, trotzAbsage = false, druck = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
@@ -671,7 +673,7 @@ const _roh = {
     // CHANGE NE SE RETRACE PAS : la porte appelee nomme son no-op
     // (`unveraendert`, K1690) ; quand le statut, le motif et la notiz sont
     // deja ceux du magasin, ni la quelle ni la ligne zeitbefund ne doublent.
-    if (ergebnis && ergebnis.unveraendert)
+    if (ergebnis && ergebnis.unveraendert && !(druck && druck.nachtrag))
       return { id, eintrag: ergebnis, quelle, schon: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -681,7 +683,7 @@ const _roh = {
     // La porte appelée laisse SA ligne (domaine durchfuehrung) ; celle-ci
     // laisse la sienne : la provenance du constat, que l'autre ne sait pas
     // porter (n°158 : aucune écriture muette, même déléguée).
-    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_durchfuehrung",
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_durchfuehrung", ...(druck ? { id: druck.id } : {}),
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: null, nachher: clean(status) || null, grund: clean(notiz) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null, name: name || null },

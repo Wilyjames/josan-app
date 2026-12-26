@@ -156,7 +156,7 @@ describe("lohn:ist_durchfuehrung_schreiben_1118 — l'Istzeit du Lohn ne pose qu
   });
   it("l'écran (Zeiterfassung, « freigeben ») montre le texte en avertissement", () => {
     const src = fs.readFileSync("src/modules/zeitbefund/components/Zeiterfassung.jsx", "utf8");
-    expect(src).toMatch(/const erg = await zeitbefundRepository\.istSetzen\(\{ sid: z\.sid[^\n]*\n\s*ort: z\.ort, von: z\.ist\.von/);
+    expect(src).toMatch(/const erg = await tuer\("istSetzen", \{ sid: z\.sid[^\n]*\n\s*ort: z\.ort, von: z\.ist\.von/);
     expect(src).toMatch(/const fehlt = istDurchfuehrungHinweis\(erg\); sage\(fehlt \? tt\(fehlt\) : tt\("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit\."\), fehlt \? "warn" : undefined\)/);
   });
 });
