@@ -116,3 +116,8 @@ C'est le plus grand gain mesuré. Mais des noms de personnes partiraient chez Cl
 **La voix arabe fabriquée n'est pas un bon juge.** Avec un accent très léger, presque l'allemand normal, la même voix est aussi mal comprise (« Wann » → « Fän », « Wie viel » → « Fee »). C'est le programme qui parle mal l'allemand, pas l'accent. Il ne faut régler Wily que sur une vraie personne. Les totaux d'accent des parties précédentes sont donc trop sombres quand la voix « r » y compte.
 
 **Autre modèle de la même offre** : `nova-3`, hébergé par Cloudflare, accepte une liste de mots à favoriser. 0,0052 $ par minute au lieu de 0,000513. Sa page ne dit pas si l'allemand est pris en charge. À juger seulement sur le vrai serveur du TEST, un autre jour, avec des voix fabriquées.
+
+## H. `josan:ohr_leser_1226` dans la vraie app (26.12., 17:15) : ces chiffres remplacent ceux de F
+**Erreur dans F** : le banc supposait un téléphone muet mais avec son dictionnaire. Cela n'arrive pas. « 25 questions en moins sur 114 » n'est pas à utiliser. Les comptes de la clé de Z0 (22 → 10 et 13 → 10) viennent du même banc : le sens est probable, pas les nombres.
+Dans l'app construite, téléphone à l'écoute, 30 sons choisis parce que la clé devait y changer quelque chose : 10 questions remplacées par la bonne carte, 7 mauvaises réponses corrigées, 0 perdue, 8 pareilles ou presque, 5 phrases d'accident. Avec la réparation de l'accident, 112 vient tout de suite (3 rejouées sur 3 ; une quatrième n'a pas été captée par le banc).
+Quand Wily n'est pas sûr (« neue Veste »), « Meinst du … ? » reste.
