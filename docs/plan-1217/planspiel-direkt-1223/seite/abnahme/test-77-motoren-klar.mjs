@@ -16,6 +16,13 @@ const ok = await probe('test-77-motoren-klar', null, async T => {
     await js(() => document.querySelector('.zp-mehr>summary').click()); await w(300); pruefe(`${i}: „Mehr“ geht auf und bleibt offen, wenn neu gezeichnet wird`, await js(() => { act('mkAlle'); return document.querySelector('.zp-mehr').open; })); await T.bild('m' + i);
   }
   await auf(1); pruefe('beim Wechsel ist „Mehr“ wieder zu', await js(() => !document.querySelector('.zp-mehr').open));
+  /* Autopilot: nicht gelesen ist nicht „nichts“ (COORD, 25.12.2026) */
+  const auto = () => js(() => ({ a: (document.querySelector('.zp.mk .mk-a') || {}).textContent || '', k: !!document.querySelector('.zp-fuss [data-do="mkAuftrag"]') })), NICHTS = /Nichts wartet auf dich/, sagt = (stand, satz) => T.app({ kanal: 'josan-planspiel', v: 1, art: 'antwort-stand', gelesen: stand, um: new Date().toISOString(), gruppen: [], satz }, 700);
+  await js(() => { WISSEN.von0 = WISSEN.von; WISSEN.von = i => (i === 8 ? { ...WISSEN.von0(8), tun: '' } : WISSEN.von0(i)); sessionStorage.removeItem('josan-planspiel-antwort-an'); sessionStorage.removeItem('josan-planspiel-antwort-stand'); });
+  if (await js(() => ANTWAPP.stand === null)) { await auf(8); const x = await auto(); pruefe('Autopilot, Schalter aus: „nicht gelesen“, nie „Nichts wartet auf dich“, der Knopf bleibt', /nicht gelesen/.test(x.a) && !NICHTS.test(x.a) && x.k, JSON.stringify(x)); }
+  await js(() => { sessionStorage.setItem('josan-planspiel-antwort-an', '1'); act('raus'); }); await auf(8); const l = await auto(); pruefe('Autopilot, noch nicht gelesen: „werden gerade gelesen“', /gerade gelesen/.test(l.a) && !NICHTS.test(l.a) && l.k, JSON.stringify(l));
+  await sagt(false, 'Kein Netz.'); const f = await auto(); pruefe('Autopilot, Lesung gescheitert: „nicht gelesen“, von selbst', /nicht gelesen/.test(f.a) && !NICHTS.test(f.a) && f.k, JSON.stringify(f));
+  await sagt(true, ''); const g = await auto(); pruefe('Autopilot, gelesen und leer: erst jetzt „Nichts wartet auf dich“', NICHTS.test(g.a), JSON.stringify(g)); await js(() => { WISSEN.von = WISSEN.von0; });
   delete mitD3.ruhe; delete mitD3.dossier1225;
 });
 process.exit(ok ? 0 : 1);

@@ -11,7 +11,7 @@ const ANTWAPP = (() => {
   const da = () => { try { return window.parent !== window && window.parent.location.origin === location.origin && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   const teileZ = iso => { const d = new Date(iso || NaN); return isNaN(d) ? null : Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).formatToParts(d).map(p => [p.type, p.value])); };
   const tag = iso => { const t = teileZ(iso); return t ? `${t.day}.${t.month}.${t.year}` : ''; }, zeit = iso => { const t = teileZ(iso); return t ? `${tag(iso)}, ${t.hour}:${t.minute} Uhr` : ''; };
-  const offenF = () => $('fenster').open && $('fenster').querySelector('[data-antw]'), malenT = () => { if (offenF()) { const y = $('fenster').scrollTop; zeigen(); $('fenster').scrollTop = y; } if (!S.einst && !S.auto && (S.haus === 'zwilling' || !S.haus && S.modus === 0)) tafelR(); };
+  const offenF = () => $('fenster').open && $('fenster').querySelector('[data-antw]'), malenT = () => { if (offenF()) { const y = $('fenster').scrollTop; zeigen(); $('fenster').scrollTop = y; } if (typeof MKLAR !== 'undefined' && MKLAR.offen() && MOTV.offen() === 8) tafelR(); else if (!S.einst && !S.auto && (S.haus === 'zwilling' || !S.haus && S.modus === 0)) tafelR(); };
   function lesen() {
     if (!da() || fragt) return; const r = fragt = neuRuf(); clearTimeout(uhr);
     uhr = setTimeout(() => { if (fragt === r) { fragt = ''; um = Date.now(); fehlt = 'Die App antwortet nicht.'; malenT(); } }, GEDULD);
@@ -57,5 +57,5 @@ const ANTWAPP = (() => {
   ACT.antw = (n, v, w) => senden(n, w); ACT.antwAuf = () => zeigen(); ACT.antwLesen = () => { lesen(); malenT(); };
   ACT.antwOrt = n => { const g = Z && Z.gruppen[n]; if (g && g.ort) { zuF(); GESTEN.hin([g.ort.pfad, g.ort.name, 0]); } };
   { const alt = pHaus; pHaus = () => { const h = alt(), r = S.haus === 'zwilling' && HAUS.zwilling.r[S.raum]; if (!r || r[0] !== RAUM || !da()) return h; const i = h.indexOf('<div class="teil', 1); return i < 0 ? h + block() : h.slice(0, i) + block() + h.slice(i); }; }
-  return { da, lesen, senden, block, inhalt, zeigen, hinweis, entscheidet: (t) => da() && /^In „Mein (Überblick|Zwilling)“ entscheiden\.?$/.test(t || ''), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
+  return { da, lesen, frisch, senden, block, inhalt, zeigen, hinweis, entscheidet: (t) => da() && /^In „Mein (Überblick|Zwilling)“ entscheiden\.?$/.test(t || ''), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
 })();
