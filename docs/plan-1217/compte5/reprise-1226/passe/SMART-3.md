@@ -221,3 +221,10 @@ Texte entier des 48 messages de COORD : [`SMART-3-INSTRUCTIONS.md`](SMART-3-INST
 - **Grande série 289b399bab4** : morceaux 19, 20, 21 joués. 15 rouges, les mêmes au train 66, sauf 5 de `c2-garde-hotes-1219` : verts quand on le joue seul, des deux côtés. Restent 22, 23, 24.
 - **Lenteur au téléphone** : pas commencée. Outil : `scripts/motoren-1225/erstklick.mjs` sur 8b20ddeeb47.
 - Piège : ne jamais bâtir l'app ni ouvrir de navigateur pendant un morceau de la série, la mémoire (15 Go) ne suffit pas.
+
+## État du 26.12.2026, vers 16:25 (remplace celui de 15:15)
+- **Je mène l'unification Smart, Team, Wily, Zwilling.** Branche `c4/smart3-vier-apps-1226`, sha `149d0582823a1a1c535dfaf4a470a0a59d92c826` : élément commun, Smart, Wily (09ebc82c66d), Zwilling (3f1bcb0f26d), train 67. Page : 5f8fcbc9841 (JUMEAU-2, contient ma 840ed51370e). Clé `zwilling:vier_apps_1226`, éteinte. Contrat et preuves : `../VIER-APPS-TABELLE-1226.md`.
+- Reste : réunir Team (MA-1), puis le banc de Z3 sur les 12 passages.
+- La lenteur au téléphone n'est plus à moi (K7, MA-TELEFON). « bau » non plus (SMART-1).
+- **Grande série 289b399bab4 finie** : 30 011 verts, 17 rouges dans 9 fichiers. Les 15 des morceaux 19 à 21 sont comparés au train 66. Les 2 du morceau 24 (`d1-dissection`) ne sont pas comparés. Le morceau 23 s'est terminé en erreur sans essai rouge, un processus tué faute de mémoire : à rejouer si on veut en être sûr.
+- Piège : `vitest` à côté d'une série tue aussi des processus.
