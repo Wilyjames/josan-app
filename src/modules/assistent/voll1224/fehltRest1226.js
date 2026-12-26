@@ -25,6 +25,7 @@ function leute(s) {
   return null;
 }
 
+const SACHE_ZURUECK = /rückgabe\s+(?:(?:vom|von|der|des|dem|den)\s+)*(?!war\s|ist\s|rück|falsch|stimmt)\p{L}{4,}|^\p{L}{4,}:\s+rückgabe/iu;
 /** Das Büro. w : { P, O, drole, projekte } */
 const BUERO = [
   // Gerät gestohlen : der Zugang muss zu, nichts anderes (vorher : « Lösch den Vorfall »)
@@ -34,9 +35,9 @@ const BUERO = [
   (s) => (/(?:^|\s)(?:e-?)?mails?(?!\p{L})/iu.test(s) && /(?:noch\s*ma?o?l?|nochmals|erneut|wieder)(?=[\s,.!]|$)/iu.test(s) && /(?:^|\s)(?:schick|schieb|send)\p{L}*(?!\p{L})/iu.test(s) && !/:\s|nachweis|(?:^|\s)lns?(?!\p{L})|rechnung|mahnung|einladung|passwort|bericht|liste|angebot/iu.test(s) && !FRAGE.test(s) ? { kopf: "Welche E-Mail meinst du? Eine Liste der verschickten E-Mails führt die App nicht.", mehr: ["Ein Leistungsnachweis lässt sich noch einmal schicken: Nenn mir Baustelle und Tag."], frage: "Oder soll ich es festhalten?", chips: [aufgabe("E-Mail noch einmal schicken und prüfen, ob sie angekommen ist")] } : null),
   (s) => (/(?:nummer|nr\.?)(?!\p{L})/iu.test(s) && /nächste[nr]?\s+(?:ausgangs)?rechnung(?!\p{L})/iu.test(s) && FRAGE.test(s) ? "Welche Rechnungsnummer kommt als nächstes" : null),
   // Aufkleber ab : die Karte für die QR-Etiketten
-  (s, w) => { const m = ["material", "master", "chefin"].includes(w.drole) && !FRAGE.test(s) && /(?:aufkleber|etikett|qr-?\s?code|label)s?\s+(?:von|vom|für|auf|an|bei)\s+(?:(?:der|die|das|dem|den)\s+)?(\p{L}{4,}(?:\s+(?:nr\.?\s*|nummer\s+)?\d+)?)(?=[\s,.!]|$)/iu.exec(s); return m && /(?:^|\s)(?:ab|neu\p{L}*|kaputt|abgerissen|unleserlich|weg)(?!\p{L})/iu.test(s) ? `QR-Etiketten drucken: ${gross(m[1])}` : null; },
+  (s, w) => { const m = ["material", "master", "chefin"].includes(w.drole) && !FRAGE.test(s) && !/qr-?\s?[ck]ode/iu.test(s) && /(?:aufkleber|etikett|label)s?\s+(?:von|vom|für|auf|an|bei)\s+(?:(?:der|die|das|dem|den)\s+)?(\p{L}{4,}(?:\s+(?:nr\.?\s*|nummer\s+)?\d+)?)(?=[\s,.!]|$)/iu.exec(s); return m && /(?:^|\s)(?:ab|neu\p{L}*|kaputt|abgerissen|unleserlich|weg)(?!\p{L})/iu.test(s) ? `QR-Etiketten drucken: ${gross(m[1])}` : null; },
   // eine falsche Rückgabe : sie wird zurückgenommen, nie noch einmal angenommen
-  (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|(?:^|\s)(?:ab)?lehn|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? (RUECK_FORM.test(zerlegen(s)[0]) ? `⇢g:mk_rueck ${s}` : `⇢g:mk_rueck Die Rückgabe${w.P ? ` durch ${w.P}` : ""} war falsch`) : null),
+  (s, w) => (!FRAGE.test(s) && /rück[gj]abe(?!\p{L}*(?:frist|termin|datum))/iu.test(s) && /falsch|rückgängig|stornier|(?:^|\s)stimmt\s+n/iu.test(s) && !/miet|(?:^|\s)(?:ab)?lehn|fahrzeug|wagen|(?:^|\s)(?:kombi|bus|auto|transporter|sprinter)(?!\p{L})|schlüssel/iu.test(s) ? (RUECK_FORM.test(zerlegen(s)[0]) ? `⇢g:mk_rueck ${s}` : !w.P && SACHE_ZURUECK.test(s) ? null : `⇢g:mk_rueck Die Rückgabe${w.P ? ` durch ${w.P}` : ""} war falsch`) : null),   // S5 : « Rückgabe Bauzaun war falsch » nennt ein gemietetes Stück : die Karte der Mietrückgabe (materialQr1225.js)
   // « buch vier Baken statt vierzehn » berichtigt eine Buchung, es ist kein Verbrauch
   (s) => { const m = /^(?:bitte\s+)?buch\p{L}*\s+(?:(?:mal|bitte|nur)\s+)*(\S+)\s+(\p{L}{3,})\s+(?:statt|anstatt|nicht)\s+(\S+?)[\s.!]*$/iu.exec(s); const n = m && zahlWort(m[1]), alt = m && zahlWort(m[3]); return n && alt ? `⇢g:mk_menge Berichtige die Buchung von ${alt} ${gross(m[2])} auf ${n}` : null; },
   // die drei schlimmsten Stellen

@@ -1235,14 +1235,9 @@ export function woerterDerWelt(welt) { const d = welt && welt.data; return merk(
 function woerterLesen(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
-  const kunden = new Set([...(sd && Array.isArray(sd.kunden) ? sd.kunden : []), ...(sd && Array.isArray(sd.kundenStammdaten) ? sd.kundenStammdaten : [])].map((k) => txt(k && k.name ? k.name : k)).filter((n) => n && !/^kunde$/iu.test(n)));   // S2 26.12 : auch die Kundenkartei und der Plan ; fehlte der Name, bekam « Umsatz von Kunde X » die Zahl der ganzen Firma
-  const roh = new Set(), rohKunden = new Set();
-  for (const w of weeks) for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) {
-    for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) roh.add(t);
-    for (const d of (Array.isArray(b && b.days) ? b.days : [])) if (d && d.kunde) rohKunden.add(d.kunde);
-  }
+  const roh = new Set(), rohKunde = new Set(); for (const w of weeks) for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) { for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) roh.add(t); for (const d of (Array.isArray(b && b.days) ? b.days : [])) if (d && d.kunde) rohKunde.add(d.kunde); }
   const baustellen = new Set(); for (const t of roh) { const x = txt(t); if (x) baustellen.add(x); }   // Z2 26.12 : jeder Name nur einmal geputzt, nicht jede Zelle jedes Tages
-  for (const k of rohKunden) { const x = txt(k); if (x && !/^kunde$/iu.test(x)) kunden.add(x); }
+  const kunden = new Set([...(sd && Array.isArray(sd.kunden) ? sd.kunden : []), ...(sd && Array.isArray(sd.kundenStammdaten) ? sd.kundenStammdaten : []), ...rohKunde].map((k) => txt(k && k.name ? k.name : k)).filter((n) => n && !/^kunde$/iu.test(n)));   // S2 26.12 : auch die Kundenkartei und der Plan ; fehlte der Name, bekam « Umsatz von Kunde X » die Zahl der ganzen Firma
   return {
     baustellen: [...baustellen],
     kunden: [...kunden],
