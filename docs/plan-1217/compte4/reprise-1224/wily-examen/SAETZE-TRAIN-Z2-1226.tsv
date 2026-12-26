@@ -1042,3 +1042,844 @@ lohn-f15	Z2	Wer hat noch einen offenen Vorschuss?
 wi-f19	Z2	Zeig mir die Rechnungen, aus denen die Summe kommt.
 wi-f8	Z2	Wie viel haben wir insgesamt berechnet?
 lohn-f16	Z2	Wessen Abrechnung ist noch nicht freigegeben?
+wi-f11	Z2	Noch nicht abgerechnete Einsätze
+wi-f11	Z2	Rechnung vergessen, wo?
+wi-f11	Z2	Was können wir noch berechnen?
+wi-f11	Z2	Fehlende Ausgangsrechnungen
+wi-f11	Z2	Baustellen, die keiner fakturiert hat
+wi-f11	Z2	Fertig, aber nicht berechnet
+wi-f11	Z2	Wo fehlt die Schlussrechnung?
+wi-f11	Z2	Unberechnete Leistungen
+wi-f11	Z2	Welcher Einsatz ist nicht verrechnet?
+wi-f11	Z2	Rechnung schreiben, für welche Orte?
+wi-f11	Z2	Wir haben im November in vier Orten gearbeitet, aber ich finde nur drei Rechnungen, welche Baustelle fehlt?
+wi-f11	Z2	Bevor das Jahr endet, möchte ich alles an die Kunden geschickt haben, wo ist noch nichts rausgegangen?
+wi-f11	Z2	Runa war zwei Wochen im Urlaub und ich fürchte, es ist etwas liegen geblieben, für welche Einsätze gibt es noch keine Rechnung?
+wi-f11	Z2	Es geht mir nicht um offene Zahlungen, sondern um Arbeit, die wir dem Kunden noch gar nicht berechnet haben.
+wi-f11	Z2	Welche Baustellen sind abgeschlossen, ohne dass wir dem Auftraggeber etwas in Rechnung gestellt haben?
+wi-f11	Z2	Ich habe das Gefühl, wir verschenken Geld, gibt es Arbeiten, für die nie eine Rechnung geschrieben wurde?
+wi-f11	Z2	Der Kunde wundert sich, dass er von uns noch nichts bekommen hat, bei welchen Baustellen ist das so?
+wi-f11	Z2	Kannst du abgleichen, wo wir Stunden geleistet, aber noch keine Rechnung gestellt haben?
+wi-f11	Z2	In Lindenau sind wir seit zwei Wochen fertig, ist das schon abgerechnet, und was fehlt sonst noch?
+wi-f11	Z2	Sag mir bitte, um welche Baustellen ich mich beim Rechnungsschreiben als Nächstes kümmern muss.
+wi-f11	Z2	äh für welche baustelle fehlt noch die rechnung
+wi-f11	Z2	sag mal wo ham wir noch keine rechnung geschrieben
+wi-f11	Z2	moment altenfeld is das schon abgerechnet und was noch nich
+wi-f11	Z2	also noch nich berechnete baustellen bitte
+wi-f11	Z2	hör mal was müssen wir noch in rechnung stellen
+wi-f11	Z2	ja hallo welche einsätze sind noch nich fakturiert
+wi-f11	Z2	äh ham wir testdorf dem kunden schon berechnet oder fehlt da noch was
+wi-f11	Z2	rechnungen die ich noch schreiben muss wie viele sind das
+wi-f11	Z2	baustellen ohne rechnung november
+wi-f11	Z2	wo ham wir gearbeitet und nix geschickt an rechnung
+wi-f11	Z2	Fia wos hamma no koa Rechnung gschriem?
+wi-f11	Z2	Wo hemmer no koi Rechnung gstellt?
+wi-f11	Z2	Wo ham wa denn noch keene Rechnung jeschrieben?
+wi-f11	Z2	Welche Baustell is no ned verrechnet?
+wi-f11	Z2	Für welli Bouschtelle fählt no d Rächnig?
+wi-f11	Z2	Wo fehlt'n no a Rechnung, wo mer scho gschafft hend?
+wi-f11	Z2	Wat is noch nich berechnet vonne Baustellen?
+wi-f11	Z2	Arbeit fertig, Rechnung nicht gemacht, wo?
+wi-f11	Z2	Welche Baustelle Kunde noch keine Rechnung bekommen?
+wi-f11	Z2	Wo hammer die Rechnung no net nausgschickt?
+wi-f10	Z2	Welche verschickten Rechnungen hat noch niemand bezahlt?
+wi-f10	Z2	Bei welchen Rechnungen wartet die Firma noch auf Geld?
+ln-f12	Z2	Welche Leistungsnachweise sind reif für die Rechnung?
+ln-f1	Z2	Für welche Baustellen fehlt der Nachweis in KW 50?
+wi-f16	Z2	Welche Kosten haben wir noch nicht eingetragen?
+wi-f4	Z2	Welche Kosten gehören zu keinem Einsatz?
+frei-f2	Z2	Welche Baustellen sind ohne Treffpunkt?
+ln-f13	Z2	Bei welchen Einsätzen fehlt die A-Nummer?
+dok-f1	Z2	Welche Dokumente fehlen noch zur Baustelle Lindenau?
+wi-f12	Z2	Ausgaben von Monat zu Monat
+wi-f12	Z2	Trend bei den Kosten?
+wi-f12	Z2	Kostenkurve zeigen
+wi-f12	Z2	Steigen unsere Ausgaben?
+wi-f12	Z2	Kosten im Jahresverlauf
+wi-f12	Z2	Monatskosten als Reihe
+wi-f12	Z2	Werden wir teurer?
+wi-f12	Z2	Ausgaben Januar bis Dezember einzeln
+wi-f12	Z2	Kosten, jeder Monat für sich
+wi-f12	Z2	Ich möchte sehen, ob unsere Sparmaßnahmen etwas gebracht haben, zeig mir die Ausgaben aller Monate hintereinander.
+wi-f12	Z2	Der Chef mag Kurven lieber als Zahlen, kannst du ihm den Verlauf der Kosten über das Jahr darstellen?
+wi-f12	Z2	Mir kommt vor, dass wir jeden Monat etwas mehr ausgeben, stimmt das, wenn du auf die ganzen Monate schaust?
+wi-f12	Z2	Nicht nur zwei Monate vergleichen, sondern das ganze Jahr: wie haben sich die Kosten bewegt?
+wi-f12	Z2	Im Sommer waren wir viel unterwegs, sieht man das, wenn man die Kosten der einzelnen Monate anschaut?
+wi-f12	Z2	Für die Besprechung mit dem Steuerberater brauche ich die monatlichen Ausgaben als Verlauf, nicht als eine Summe.
+wi-f12	Z2	Gibt es bei unseren Kosten eine Richtung nach oben oder nach unten, wenn man die letzten Monate betrachtet?
+wi-f12	Z2	Runa will planen, was nächstes Jahr auf uns zukommt, zeig ihr, wie die Ausgaben bisher gelaufen sind.
+wi-f12	Z2	Seit dem Frühjahr haben wir mehr Personal, wie hat sich das Monat für Monat auf die Kosten ausgewirkt?
+wi-f12	Z2	Zeig mir bitte für jeden Monat, was wir ausgegeben haben, damit ich die teuren Monate erkenne.
+wi-f12	Z2	äh wie laufen die kosten so über die monate
+wi-f12	Z2	sag mal werden die kosten mehr oder weniger übers jahr
+wi-f12	Z2	moment die ausgaben für jeden monat einzeln bitte
+wi-f12	Z2	also kostenverlauf dies jahr
+wi-f12	Z2	hör mal gehn unsere kosten hoch oder runter
+wi-f12	Z2	ja hallo die kosten monat für monat vorlesen
+wi-f12	Z2	äh von januar bis jetzt kosten wie war das
+wi-f12	Z2	kosten der letzten sechs monate nacheinander
+wi-f12	Z2	wie ham sich die ausgaben entwickelt seit sommer
+wi-f12	Z2	trend ausgaben rauf oder runter
+wi-f12	Z2	Wia entwickeln si'n de Kostn übers Johr?
+wi-f12	Z2	Wie send d Koschta Monat für Monat gloffe?
+wi-f12	Z2	Wie sind'n die Kosten so jeloofen übers Jahr?
+wi-f12	Z2	Gengan de Ausgabn aufi oder obi?
+wi-f12	Z2	Wie hän sich d Koschte entwickelt?
+wi-f12	Z2	Wie gaht's mit de Chöschte vo Monet zu Monet?
+wi-f12	Z2	Wie is dat mit de Kosten, jeden Monat mehr?
+wi-f12	Z2	Jeden Monat Kosten zeigen, eins nach andere.
+wi-f12	Z2	Kosten gehen hoch oder runter in Jahr?
+wi-f12	Z2	Wern mir jedn Monat teurer, oder wia schaugt's aus?
+wi-f35	Z2	Wie hat sich unser Umsatz über die Monate entwickelt?
+wi-f35	Z2	Zeig mir die Einnahmen Monat für Monat.
+wi-f3	Z2	War das Hotel im November teurer als im Oktober?
+wi-f9	Z2	Wie hoch waren alle Kosten im August?
+wi-f36	Z2	Wie war der Krankenstand in jedem Monat?
+wi-f33	Z2	Welche Kostenart ist die größte?
+wi-f15	Z2	Was kostete Übungstal im November?
+wi-f34	Z2	Wie viel Gewinn bleibt uns im Dezember?
+wi-f5	Z2	Gibt es bei den Ausgaben einen Ausreißer?
+wi-f31	Z2	Welcher Umsatz kam in diesem Jahr zusammen?
+wi-f13	Z2	Unser bester Kunde?
+wi-f13	Z2	Umsatzstärkster Auftraggeber
+wi-f13	Z2	Kundenrangliste nach Geld
+wi-f13	Z2	Wer bezahlt uns am meisten?
+wi-f13	Z2	Wichtigster Kunde nach Erlös
+wi-f13	Z2	Hauptkunde in Euro
+wi-f13	Z2	Wer bringt das dicke Geschäft?
+wi-f13	Z2	Kunde mit höchsten Einnahmen
+wi-f13	Z2	Umsatz nach Kunden sortiert
+wi-f13	Z2	Ich möchte dem wichtigsten Auftraggeber zu Weihnachten etwas schenken, mit wem haben wir den größten Umsatz gemacht?
+wi-f13	Z2	Wenn uns ein Kunde wegbricht, tut das weh, von welchem hängen wir beim Umsatz am meisten ab?
+wi-f13	Z2	Runa meint, das wäre Musterwerk, ich tippe auf Tannhof, wer bringt uns denn wirklich das meiste Geld?
+wi-f13	Z2	Sortier mir die Kunden bitte nach Umsatz, sodass der stärkste ganz oben steht.
+wi-f13	Z2	Für das Gespräch mit der Geschäftsleitung brauche ich die drei Kunden, die am meisten zum Umsatz beitragen.
+wi-f13	Z2	Nicht wer die meisten Aufträge schickt, sondern bei wem am Ende die höchste Summe steht.
+wi-f13	Z2	Wir haben viele kleine Kunden, aber welcher einzelne macht den größten Teil unserer Einnahmen aus?
+wi-f13	Z2	Welcher Auftraggeber hat uns seit Januar am meisten eingebracht, wenn man alle Rechnungen zusammenzählt?
+wi-f13	Z2	Bevor ich über Rabatte entscheide, sag mir, welcher Kunde für uns finanziell am wertvollsten ist.
+wi-f13	Z2	Kannst du nachsehen, an wen wir in diesem Jahr am meisten in Rechnung gestellt haben?
+wi-f13	Z2	äh welcher kunde bringt uns am meisten
+wi-f13	Z2	sag mal wer is unser größter kunde vom umsatz
+wi-f13	Z2	moment is das musterwerk oder tannhof der mit dem meisten umsatz
+wi-f13	Z2	also kunden nach umsatz bitte
+wi-f13	Z2	hör mal von welchem kunden kommt das meiste geld
+wi-f13	Z2	ja hallo die top drei kunden nach geld
+wi-f13	Z2	äh bester kunde dies jahr wer is das
+wi-f13	Z2	an welchem kunden hängt unser umsatz am meisten
+wi-f13	Z2	der kunde mit der höchsten summe
+wi-f13	Z2	bei wem machen wir den dicksten umsatz
+wi-f13	Z2	Wer is'n unser greßter Kunde vom Göd her?
+wi-f13	Z2	Welcher Kunde bringt uns s meiste Geld?
+wi-f13	Z2	Wer is denn unser dickster Kunde, umsatzmäßig?
+wi-f13	Z2	Vo wem kimmt bei uns as meiste Geld eina?
+wi-f13	Z2	Wele Chund bringt üs am meischte Umsatz?
+wi-f13	Z2	Bei wem mache mer de greeschte Umsatz?
+wi-f13	Z2	Wat is unsern besten Kunden vom Umsatz her?
+wi-f13	Z2	Welche Kunde bezahlt Firma meiste Geld?
+wi-f13	Z2	Große Kunde Nummer eins, wer ist?
+wi-f13	Z2	Welcher Kunde lässt'n am meisten Kohle bei uns?
+pro-f7	Z2	Welcher Kunde hat die meisten Aufträge bei uns?
+wi-f6	Z2	Wie viele Stunden haben wir für Tannhof geleistet?
+wi-f10	Z2	Welcher Kunde hat noch nicht überwiesen?
+wi-f8	Z2	Wie viel Umsatz machen alle Kunden zusammen?
+wi-f1	Z2	Wie viel verdienen wir am Auftrag Testdorf?
+wi-f30	Z2	Welche Rechnungen von Musterwerk sind unbezahlt?
+wi-f33	Z2	Welcher Posten kostet uns am meisten?
+fuel-f6	Z2	Welcher Mitarbeiter tankt am meisten?
+wi-f14	Z2	Welcher Kunde lässt uns schon am längsten warten?
+wi-f14	Z2	Älteste unbezahlte Rechnung?
+wi-f14	Z2	Rechnung mit größtem Verzug
+wi-f14	Z2	Am weitesten überfällig
+wi-f14	Z2	Worauf warten wir ewig?
+wi-f14	Z2	Längster Zahlungsrückstand
+wi-f14	Z2	Uralte offene Forderung
+wi-f14	Z2	Spitzenreiter bei Überfälligkeit
+wi-f14	Z2	Welche Rechnung hat Staub angesetzt?
+wi-f14	Z2	Wer zahlt schon ewig nicht?
+wi-f14	Z2	Offen seit wann höchstens?
+wi-f14	Z2	Irgendwo gibt es noch eine Rechnung aus dem Sommer, die nie bezahlt wurde, welche ist die älteste?
+wi-f14	Z2	Wenn ich heute nur einen einzigen Kunden wegen Geld anrufe, dann den, bei dem es am längsten her ist, welcher ist das?
+wi-f14	Z2	Ich überlege, eine Sache an den Anwalt zu geben, welche unserer Rechnungen ist denn schon am längsten unbezahlt?
+wi-f14	Z2	Sortier die unbezahlten Rechnungen nach Alter und sag mir, welche ganz oben steht.
+wi-f14	Z2	Welche Rechnung liegt am weitesten zurück, ohne dass wir das Geld dafür gesehen haben?
+wi-f14	Z2	Der Steuerberater sagt, nach einer gewissen Zeit müssen wir abschreiben, was ist unser ältester offener Betrag?
+wi-f14	Z2	Mich interessieren nicht alle offenen Posten, sondern nur der, auf den wir am längsten warten.
+wi-f14	Z2	Bei welchem Beleg ist das Zahlungsziel am längsten vorbei, und wie viele Tage sind es inzwischen?
+wi-f14	Z2	Runa hat drei Mahnungen geschrieben und nie kam etwas, welche Rechnung schleppen wir da schon so lange mit?
+wi-f14	Z2	Gibt es eine Rechnung, die seit über neunzig Tagen offen ist, also welche wartet am längsten?
+wi-f14	Z2	äh welche rechnung is am längsten offen
+wi-f14	Z2	sag mal die älteste rechnung die noch nich bezahlt is
+wi-f14	Z2	moment welche wartet am längsten die von tannhof oder ne andere
+wi-f14	Z2	also welche rechnung is am meisten überfällig
+wi-f14	Z2	hör mal auf welches geld warten wir am längsten schon
+wi-f14	Z2	ja hallo die älteste offene rechnung nummer und kunde
+wi-f14	Z2	äh seit wann is die älteste offen
+wi-f14	Z2	welcher kunde lässt uns am längsten warten mit dem geld
+wi-f14	Z2	rechnung die schon ewig offen is welche war das
+wi-f14	Z2	wie viel tage is die älteste rechnung drüber
+wi-f14	Z2	Wölche Rechnung isch am längschte offe?
+wi-f14	Z2	Wos is de äiteste Rechnung, de no offn is?
+wi-f14	Z2	Welche Rechnung liegt'n am längsten rum ohne Jeld?
+wi-f14	Z2	Auf welchers Göd wart ma am längstn?
+wi-f14	Z2	Weli Rächnig isch am längschte nöd zahlt?
+wi-f14	Z2	Welchi Rechnung is am weitschte überfällig?
+wi-f14	Z2	Welche Rechnung dümpelt denn am längsten vor sich hin?
+wi-f14	Z2	Alte Rechnung, lange nicht bezahlt, welche am ältesten?
+wi-f14	Z2	Welche Kunde brauchen am längsten für bezahlen diese Rechnung?
+wi-f14	Z2	Wat is die älteste Rechnung, die noch offen steht?
+wi-f10	Z2	Welche Kunden haben noch gar nicht gezahlt?
+wi-f10	Z2	Zeig mir alle unbezahlten Rechnungen auf einmal.
+mat-f14	Z2	Welches Werkzeug ist schon am längsten draußen?
+wi-f30	Z2	Hat Bahnbau Norden noch offene Rechnungen?
+ln-f10	Z2	Von wem fehlt mir der Nachweis schon ewig?
+frei-f3	Z2	Welche Nachweise liegen schon über zwei Wochen?
+wi-f11	Z2	Für welche alte Baustelle fehlt noch die Rechnung?
+wi-f13	Z2	Welcher Kunde hat uns am meisten bezahlt?
+pers-f15	Z2	Wer ist schon am längsten in der Firma?
+lohn-f15	Z2	Welcher Vorschuss steht noch aus?
+wi-f15	Z2	Kosten Lindenau im Dezember
+wi-f15	Z2	Teuerste Baustelle?
+wi-f15	Z2	Baustelle Altenfeld, Ausgaben November
+wi-f15	Z2	Was kostet Weidenbrück?
+wi-f15	Z2	Monatskosten je Einsatzort
+wi-f15	Z2	Testdorf Oktober, Kosten gesamt
+wi-f15	Z2	Aufwand für Probeheim
+wi-f15	Z2	Welcher Ort war am teuersten?
+wi-f15	Z2	Übungstal, was ging rein an Geld?
+wi-f15	Z2	Baustellen nach Kosten sortiert
+wi-f15	Z2	Ich sehe nur die Firmensumme, möchte aber wissen, was allein der Einsatz in Lindenau im November verschlungen hat.
+wi-f15	Z2	Lohn, Sprit und Hotel zusammen: was mussten wir im Dezember für die Baustelle Weidenbrück ausgeben?
+wi-f15	Z2	Der Bauleiter behauptet, wir wären dort günstig, wie viel hat uns Altenfeld im letzten Monat gekostet?
+wi-f15	Z2	Kannst du mir für jede Baustelle aufschreiben, wie viel Geld sie im Oktober verbraucht hat?
+wi-f15	Z2	Wir waren in Testdorf nur zwei Wochen, trotzdem kommt es mir teuer vor, was steht da an Kosten?
+wi-f15	Z2	Nicht die Marge, nur die Ausgabenseite: was hat Probeheim seit dem Ersten gekostet?
+wi-f15	Z2	Bei welcher unserer Baustellen ist im Dezember am meisten Geld ausgegeben worden?
+wi-f15	Z2	Runa braucht für die Kostenstelle Modellingen den Betrag vom November, alles zusammen.
+wi-f15	Z2	Bevor wir dort verlängern, sag mir bitte, was uns der Einsatz in Übungstal im Monat kostet.
+wi-f15	Z2	Stell mir die Baustellen nebeneinander und zeig mir, welche im letzten Monat das meiste Geld gebraucht hat.
+wi-f15	Z2	äh was hat lindenau gekostet im dezember
+wi-f15	Z2	sag mal die baustelle altenfeld kosten november
+wi-f15	Z2	moment testdorf und weidenbrück was ham die gekostet
+wi-f15	Z2	also welche baustelle war im oktober am teuersten
+wi-f15	Z2	hör mal wie viel geld is in probeheim reingegangen
+wi-f15	Z2	ja hallo die kosten von übungstal letzter monat bitte
+wi-f15	Z2	äh bahnhof muster dezember kosten zusammen
+wi-f15	Z2	kosten der baustelle weidenbrück bis heute
+wi-f15	Z2	is modellingen teurer als fünftausend im monat oder drunter
+wi-f15	Z2	baustelle für baustelle was kostet die im monat
+wi-f15	Z2	Wos hot'n de Baustell Lindenau im November kost?
+wi-f15	Z2	Was hot d Baustell Altenfeld im Oktober koscht?
+wi-f15	Z2	Wat hat'n Weidenbrück im Dezember jekostet?
+wi-f15	Z2	Wat hat uns Testdorf im letzten Monat gekostet, ey?
+wi-f15	Z2	Was het d Bouschtell z Probeheim gchoschtet?
+wi-f15	Z2	Welche Baustell is'n de teierste im Monat?
+wi-f15	Z2	Wieviel hot uns Übungstal im Dezember scho kost?
+wi-f15	Z2	Baustelle Lindenau Monat Kosten wie viel?
+wi-f15	Z2	Welche Baustelle nehmen meiste Geld von Firma?
+wi-f15	Z2	Was hammer für Modellingen im November higlegt?
+fuel-f4	Z2	Was hat der Diesel für Lindenau gekostet?
+wi-f9	Z2	Was kostete uns der November über alle Baustellen?
+wi-f1	Z2	Welche Marge hat der Auftrag Altenfeld?
+wi-f20	Z2	Welche Baustelle ist im Verlust?
+wi-f2	Z2	Warum läuft Probeheim finanziell so schlecht?
+wi-f17	Z2	Was kosten die gemieteten Geräte?
+mat-f15	Z2	Auf welcher Baustelle liegt das meiste Material?
+wi-f6	Z2	Wie viele Stunden waren es für Kunde Zwei?
+wi-f32	Z2	Auf welchen Baustellen buttern wir zu?
+wi-f11	Z2	Welche Baustelle ist noch nicht berechnet?
+wi-f16	Z2	Noch nicht erfasste Ausgaben
+wi-f16	Z2	Was müssen wir noch einbuchen?
+wi-f16	Z2	Lücken bei den Kosten
+wi-f16	Z2	Fehlende Eingangsrechnungen
+wi-f16	Z2	Lieferantenrechnung noch nicht da?
+wi-f16	Z2	Welche Beträge stehen noch aus? (Ausgaben)
+wi-f16	Z2	Ausgaben ohne Eurobetrag
+wi-f16	Z2	Kosten, die niemand eingetragen hat
+wi-f16	Z2	Unvollständige Kostenliste
+wi-f16	Z2	Der Gewinn im Dezember sieht viel zu gut aus, haben wir vielleicht noch gar nicht alle Ausgaben drin?
+wi-f16	Z2	Die Rechnung vom Hotel müsste längst da sein, welche Kosten sind sonst noch nicht erfasst?
+wi-f16	Z2	Bevor ich den Monat zumache, möchte ich sicher sein, dass jede Ausgabe eingetragen ist, was fehlt da noch?
+wi-f16	Z2	Bei manchen Anschaffungen steht zwar der Artikel, aber kein Preis daneben, welche sind das?
+wi-f16	Z2	Cleo hat die Belege nur halb eingegeben, welche Kosten müssen wir noch nachtragen?
+wi-f16	Z2	Wir haben doch Schutzhelme bestellt, aber ich finde den Betrag nirgends, was ist noch alles ohne Kosten?
+wi-f16	Z2	Kannst du prüfen, zu welchen Leistungen wir noch keine Kosten gebucht haben, damit die Marge stimmt?
+wi-f16	Z2	Nicht die ohne Baustelle, sondern die, die im System überhaupt noch fehlen, welche Kosten sind das?
+wi-f16	Z2	Der Vermieter schickt seine Rechnung immer spät, auf welche Kosten für November warten wir noch?
+wi-f16	Z2	Runa will den Abschluss machen und fragt, ob noch irgendwelche Ausgaben nachkommen oder ob alles da ist.
+wi-f16	Z2	äh welche kosten fehlen uns noch
+wi-f16	Z2	sag mal sind alle ausgaben schon drin
+wi-f16	Z2	moment hotel fehlt noch und was noch an kosten
+wi-f16	Z2	also noch nich eingetragene kosten bitte
+wi-f16	Z2	hör mal fehlt da noch ne rechnung vom lieferanten
+wi-f16	Z2	ja hallo was muss ich an kosten noch nachtragen
+wi-f16	Z2	äh kosten vom november komplett oder nich
+wi-f16	Z2	wo ham wir noch keinen betrag stehn bei den kosten
+wi-f16	Z2	ausgaben die noch reinkommen müssen dezember
+wi-f16	Z2	hab ich alle kosten erfasst oder sind noch zwei drei offen
+wi-f16	Z2	Wos fehlt'n no an Kostn?
+wi-f16	Z2	Welche Koschte sin no net drin?
+wi-f16	Z2	Welche Kosten fehlen denn da noch, wa?
+wi-f16	Z2	Hamma scho olle Ausgabn eitrogn?
+wi-f16	Z2	Send älle Koschta scho eitraga?
+wi-f16	Z2	Weli Chöschte fähled no?
+wi-f16	Z2	Wat muss noch an Kosten nachjetragen werden?
+wi-f16	Z2	Kosten noch nicht geschrieben in System, welche?
+wi-f16	Z2	Welche Rechnung von Lieferant wir noch nicht haben?
+wi-f16	Z2	Is bei de Kostn no wos ned drin?
+wi-f4	Z2	Bei welchen Kosten ist keine Baustelle angegeben?
+wi-f11	Z2	Welche Rechnungen an Kunden müssen wir noch schreiben?
+fuel-f2	Z2	Welche Tankquittungen fehlen uns noch?
+lohn-f7	Z2	Welche Unterlagen fehlen für den Lohn im Dezember?
+lohn-f4	Z2	Bei wem fehlen noch die Ist-Zeiten?
+wi-f5	Z2	Welche Kosten sehen falsch aus?
+wi-f19	Z2	Zeig mir die Rechnungen, die in der Summe stecken.
+lohn-f17	Z2	Bei wem ist kein Stundensatz hinterlegt?
+wi-f9	Z2	Wie hoch sind die Kosten im Dezember insgesamt?
+wi-f33	Z2	Welche Ausgabe ist die größte?
+wi-f17	Z2	Mietgeräte, was zahlen wir?
+wi-f17	Z2	Kosten Leihbagger
+wi-f17	Z2	Miete für Maschinen im Monat
+wi-f17	Z2	Leihgebühren gesamt
+wi-f17	Z2	Angemietetes Werkzeug, Preis?
+wi-f17	Z2	Gerätemiete Dezember
+wi-f17	Z2	Was kostet geliehenes Zeug?
+wi-f17	Z2	Mietkosten Rüttelplatte
+wi-f17	Z2	Ausgaben für Leihmaterial
+wi-f17	Z2	Fremdgeräte, Kosten
+wi-f17	Z2	Wir haben den Stromerzeuger jetzt schon die dritte Woche ausgeliehen, was bezahlen wir insgesamt für solche Geräte?
+wi-f17	Z2	Ich überlege, ob sich ein eigener Bagger lohnt, wie viel geben wir denn für gemietete Maschinen aus?
+wi-f17	Z2	Der Verleiher hat seine Preise erhöht, wie hoch sind unsere Mietkosten für Material im November?
+wi-f17	Z2	Zurückgeben oder behalten, das hängt vom Preis ab: was kostet uns das ausgeliehene Gerät gerade?
+wi-f17	Z2	Nicht das gekaufte Material, sondern das, was wir nur auf Zeit haben, wie viel Geld geht dafür weg?
+wi-f17	Z2	Für Lindenau haben wir Leuchten und Absperrungen gemietet, was macht das an Miete aus?
+wi-f17	Z2	Kannst du mir die Summe nennen, die wir im Dezember an Verleihfirmen bezahlt haben?
+wi-f17	Z2	Runa fragt, ob es günstiger wäre zu kaufen, dafür braucht sie die Kosten für alles Angemietete.
+wi-f17	Z2	Bei den Schienenwagen zahlen wir ja pro Tag, was ist bei der Miete bisher zusammengekommen?
+wi-f17	Z2	Zeig mir bitte, was uns geliehene Technik im letzten Monat gekostet hat, einzeln und als Summe.
+wi-f17	Z2	äh was kostet das gemietete zeug
+wi-f17	Z2	sag mal wie viel zahlen wir für den leihbagger
+wi-f17	Z2	moment die mietgeräte im november was warn das für kosten
+wi-f17	Z2	also gerätemiete gesamt bitte
+wi-f17	Z2	hör mal was zahlen wir an den verleiher
+wi-f17	Z2	ja hallo kosten für ausgeliehene maschinen
+wi-f17	Z2	äh die miete von dem aggregat wie viel is das
+wi-f17	Z2	mietmaterial kosten dezember über tausend oder drunter
+wi-f17	Z2	wie teuer is das ganze leihzeug zusammen
+wi-f17	Z2	was geht für gemietete geräte drauf im monat
+wi-f17	Z2	Wos zoi ma'n fürs gliehane Zeig?
+wi-f17	Z2	Was koschtet uns der gmietete Bagger?
+wi-f17	Z2	Wat kosten uns denn die jeliehenen Jeräte?
+wi-f17	Z2	Wos kost uns de Gerätemiete?
+wi-f17	Z2	Was choschtet üs s gmietete Material?
+wi-f17	Z2	Was koschde uns die ausgeliehene Maschine?
+wi-f17	Z2	Wat blechen wir für dat Mietgerät?
+wi-f17	Z2	Maschine geliehen, kosten wie viel Monat?
+wi-f17	Z2	Material nicht unsere, nur Miete, wie viel bezahlen?
+wi-f17	Z2	Wos leng ma im Monat hi fia de Leihgerätschaften?
+mat-f20	Z2	Welche Geräte haben wir gerade gemietet?
+mat-f20	Z2	Ist der Bagger geliehen oder gehört er uns?
+mat-f22	Z2	Was ist das Material in unserem Lager wert?
+mat-f2	Z2	Welches Leihgerät hätte schon zurück sein müssen?
+wi-f33	Z2	Wofür geht bei uns das meiste Geld weg?
+wi-f9	Z2	Was haben wir im November zusammen bezahlt?
+pers-f7	Z2	Was zahlen wir dieses Jahr für Helme und Schuhe?
+fz-f5	Z2	Was kosten die Fahrzeuge jeden Monat?
+wi-f3	Z2	War die Gerätemiete im November höher als im Oktober?
+fz-f13	Z2	Wie teuer waren die Reparaturen am Bus?
+wi-f19	Z2	Zeig die Belege dazu
+wi-f19	Z2	Dahinterliegende Rechnungen bitte
+wi-f19	Z2	Welche Rechnungen stecken drin?
+wi-f19	Z2	Originale zu dieser Zahl
+wi-f19	Z2	Nachweis für die Summe
+wi-f19	Z2	Rechnungen zum Betrag öffnen
+wi-f19	Z2	Kann ich das belegt sehen?
+wi-f19	Z2	Quellen dieser Zahl
+wi-f19	Z2	Und die Rechnungen dazu?
+wi-f19	Z2	Einzelne Belege anzeigen
+wi-f19	Z2	Du nennst mir da eine Summe, ich hätte dazu gern die einzelnen Rechnungen auf dem Bildschirm.
+wi-f19	Z2	Der Prüfer glaubt mir keine Zahl ohne Papier, also zeig bitte, welche Rechnungen hinter dem Betrag stehen.
+wi-f19	Z2	Das ist mehr, als ich erwartet hatte, lass mich mal die Rechnungen sehen, die du da zusammengezählt hast.
+wi-f19	Z2	Bevor ich das dem Chef weitergebe, möchte ich die zugrunde liegenden Rechnungen einmal durchblättern.
+wi-f19	Z2	Gut, die Zahl habe ich verstanden, aber welche Rechnungen sind darin enthalten, kannst du sie mir auflisten?
+wi-f19	Z2	Ich vermute, dass eine Rechnung doppelt drin ist, zeig mir alle, die du für diesen Betrag genommen hast.
+wi-f19	Z2	Runa hat eine andere Summe heraus, deshalb brauche ich die Belege, auf die du dich gerade stützt.
+wi-f19	Z2	Kann ich die Rechnungen, die zu deiner letzten Antwort gehören, direkt anklicken?
+wi-f19	Z2	Mir reicht die Gesamtsumme nicht, ich will die Papiere sehen, die dazu geführt haben.
+wi-f19	Z2	Welche Belege hast du für diese Auskunft benutzt, leg sie mir bitte einmal vor.
+wi-f19	Z2	äh zeig mal die rechnungen dazu
+wi-f19	Z2	sag mal welche rechnungen sind da drin in der zahl
+wi-f19	Z2	moment die belege dahinter will ich sehn
+wi-f19	Z2	also zu der summe die einzelnen rechnungen bitte
+wi-f19	Z2	hör mal kann ich die rechnungen dahinter mal aufmachen
+wi-f19	Z2	ja und welche belege warn das jetzt
+wi-f19	Z2	äh die drei rechnungen aus denen das kommt zeig die mal
+wi-f19	Z2	mach mal die rechnungen auf die dazu gehörn
+wi-f19	Z2	woher hast du das zeig mir die belege
+wi-f19	Z2	rechnungen zu der zahl eben
+wi-f19	Z2	Zoag ma de Rechnunga dazua.
+wi-f19	Z2	Zeig mer mol d Rechnunge, wo do drin sin.
+wi-f19	Z2	Zeig ma die Rechnungen her, die da drinstecken, wa.
+wi-f19	Z2	Lass mi amol de Beleg dahinter oschaugn.
+wi-f19	Z2	Zeig mer emal d Beläg zu dere Zahl.
+wi-f19	Z2	Hol mer mol die Rechnunge dazu her.
+wi-f19	Z2	Kannste mir ma die Rechnungen dafür zeigen?
+wi-f19	Z2	Diese Zahl, ich will sehen Rechnung davon.
+wi-f19	Z2	Papier zu diese Summe zeigen bitte.
+wi-f19	Z2	Geh, zoag amoi de Beleg, wo des herkimmt.
+wi-f21	Z2	Wie setzt sich die Zahl zusammen, Lohn oder Material?
+wi-f21	Z2	Aus welchen Teilen besteht der Betrag?
+wi-f10	Z2	Welche Rechnungen sind noch unbezahlt?
+wi-f16	Z2	Welche Rechnungen von Lieferanten fehlen noch?
+wi-f14	Z2	Welche ist unsere älteste offene Rechnung?
+fuel-f7	Z2	Zeig mir die Tankbelege, die ich prüfen muss.
+dok-f2	Z2	Wo finde ich den Vertrag mit Tannhof?
+ln-f4	Z2	Zeig mir den Leistungsnachweis von Lindenau.
+wi-f30	Z2	Zeig mir die offenen Rechnungen von Kunde Drei.
+dok-f7	Z2	Welche Papiere wurden heute hochgeladen?
+wi-f20	Z2	Baustellen mit Verlust
+wi-f20	Z2	Wo stehen wir im Minus?
+wi-f20	Z2	Rote Zahlen, welche Baustelle?
+wi-f20	Z2	Verlustbringer unter den Einsätzen
+wi-f20	Z2	Minusbaustellen
+wi-f20	Z2	Negatives Ergebnis, wo?
+wi-f20	Z2	Baustellen unter null
+wi-f20	Z2	Wo machen wir Verlust draußen?
+wi-f20	Z2	Einsätze in den Miesen
+wi-f20	Z2	Welche Baustelle rutscht ins Rote?
+wi-f20	Z2	Der Chef will morgen über die Problemfälle sprechen, bei welchen Baustellen sind die Kosten höher als die Einnahmen?
+wi-f20	Z2	Lindenau läuft ja gut, aber welche unserer anderen Baustellen stehen zurzeit unter null?
+wi-f20	Z2	Ich brauche keine lange Liste mit allen Zahlen, nur die Orte, an denen wir einen Verlust haben.
+wi-f20	Z2	Nachdem die Hotelrechnungen gebucht sind, dürfte sich einiges verschoben haben, was ist jetzt im Minus?
+wi-f20	Z2	Kannst du mir die Einsätze heraussuchen, bei denen am Ende weniger reinkommt, als wir ausgeben?
+wi-f20	Z2	Wenn du die Baustellen nach Ergebnis sortierst, welche haben ein Minus davor?
+wi-f20	Z2	Runa hat gestern Altenfeld als rot markiert, gibt es noch weitere Baustellen mit Verlust?
+wi-f20	Z2	Bevor wir neue Aufträge annehmen, sollten wir wissen, wo wir gerade Verluste einfahren.
+wi-f20	Z2	Gibt es im Moment überhaupt eine Baustelle im Minus, oder ist überall ein kleines Plus?
+wi-f20	Z2	Mir hat jemand erzählt, dass wir in Weidenbrück Verlust machen, stimmt das, und wo noch?
+wi-f20	Z2	äh welche baustellen sind im minus
+wi-f20	Z2	sag mal wo machen wir verlust
+wi-f20	Z2	moment testdorf is im minus und welche noch
+wi-f20	Z2	also baustellen mit roten zahlen bitte
+wi-f20	Z2	hör mal sind wir irgendwo in den miesen
+wi-f20	Z2	ja hallo verlustbaustellen welche sind das
+wi-f20	Z2	äh wie viele baustellen sind im minus zwei oder drei
+wi-f20	Z2	baustellen wo weniger reinkommt als rausgeht
+wi-f20	Z2	wo is das ergebnis negativ
+wi-f20	Z2	welche einsätze sind rot
+wi-f20	Z2	Wölche Baustella send im Minus?
+wi-f20	Z2	Wo mach ma'n Verlust grad?
+wi-f20	Z2	Welche Baustellen sind'n in de Miesen, wa?
+wi-f20	Z2	Welchi Baustelle sin denn in de rote Zahle?
+wi-f20	Z2	Weli Bouschtelle mached Verluscht?
+wi-f20	Z2	Wo san ma'n unter Null bei de Baustelln?
+wi-f20	Z2	Welche Baustelln schreim'n rote Zahln?
+wi-f20	Z2	Welche Baustelle nicht gut, Firma verlieren Geld?
+wi-f20	Z2	Wo Firma Minus, sagen Baustelle.
+wi-f20	Z2	Wo sind wir denn anne Baustellen im Minus?
+wi-f2	Z2	Warum ist Altenfeld in den roten Zahlen?
+wi-f1	Z2	Wie steht der Auftrag Weidenbrück mit der Marge da?
+wi-f15	Z2	Welche Baustelle war im November am teuersten?
+wi-f34	Z2	Hat die Firma im Dezember Gewinn oder Verlust gemacht?
+lohn-f6	Z2	Wer hat weniger Stunden als geplant?
+wi-f11	Z2	Welche Baustellen haben wir noch nicht abgerechnet?
+wi-f10	Z2	Welche Kunden sind mit der Zahlung im Rückstand?
+frei-f2	Z2	Welche Baustellen haben noch keinen Sammelpunkt?
+mat-f8	Z2	Was ist beim Material verloren gegangen?
+wi-f21	Z2	Woraus errechnet sich das?
+wi-f21	Z2	Bestandteile der Summe
+wi-f21	Z2	Wie entsteht dieser Betrag?
+wi-f21	Z2	Rechne mir das vor
+wi-f21	Z2	Teile davon einzeln
+wi-f21	Z2	Rechenweg bitte
+wi-f21	Z2	Was ist da alles enthalten?
+wi-f21	Z2	Summe zerlegen
+wi-f21	Z2	Wie setzt es sich zusammen?
+wi-f21	Z2	Aus welchen Posten kommt das?
+wi-f21	Z2	Du sagst mir eine Zahl, aber ich möchte verstehen, welche Teile du dafür zusammengerechnet hast.
+wi-f21	Z2	Ist in dem Betrag nur der Lohn drin oder auch Hotel und Sprit, wie setzt sich das zusammen?
+wi-f21	Z2	Der Chef fragt immer nach, darum brauche ich die Aufteilung, also was davon worauf entfällt.
+wi-f21	Z2	Ich habe selbst etwas anderes ausgerechnet, geh bitte die einzelnen Bestandteile mit mir durch.
+wi-f21	Z2	Das kommt mir hoch vor, kannst du die Summe aufteilen nach Lohn, Material und dem Rest?
+wi-f21	Z2	Bevor ich das weitergebe, möchte ich wissen, wie du rechnerisch auf dieses Ergebnis gekommen bist.
+wi-f21	Z2	Runa versteht die Zahl nicht, erklär ihr doch mal Schritt für Schritt, was darin steckt.
+wi-f21	Z2	Nicht noch einmal die Gesamtsumme, sondern die einzelnen Stücke, aus denen sie gemacht ist.
+wi-f21	Z2	Welche Kostenarten hast du da alle zusammengezählt, und wie viel macht jede einzelne aus?
+wi-f21	Z2	Gibt es zu dem Ergebnis eine Aufstellung, an der ich sehen kann, wie es zustande kommt?
+wi-f21	Z2	äh woraus besteht das jetzt
+wi-f21	Z2	sag mal wie kommst du auf die zahl
+wi-f21	Z2	moment was is da alles drin in den fünftausend
+wi-f21	Z2	also schlüssel mir das mal auf
+wi-f21	Z2	hör mal wie setzt sich das denn zusammen
+wi-f21	Z2	ja und aus was besteht der betrag
+wi-f21	Z2	äh die summe mal einzeln bitte
+wi-f21	Z2	wie hast du das gerechnet eben
+wi-f21	Z2	is da der lohn mit drin oder was steckt in der zahl
+wi-f21	Z2	nimm die zahl mal auseinander
+wi-f21	Z2	Aus wos setzt si'n des zamm?
+wi-f21	Z2	Wie kommsch denn du uff die Zahl?
+wi-f21	Z2	Woraus besteht'n ditte?
+wi-f21	Z2	Wia kimmst'n du auf den Betrag?
+wi-f21	Z2	Us was bestaht die Zahl?
+wi-f21	Z2	Was steckt'n do alles drin in dere Summ?
+wi-f21	Z2	Wie kütt dann die Zahl zesamme?
+wi-f21	Z2	Diese Zahl, was ist drin alles?
+wi-f21	Z2	Wie du rechnen das, zeigen mir Teile.
+wi-f21	Z2	Dröselste mir dat ma auf, die Summe?
+wi-f19	Z2	Zeig mir die Rechnungen zu diesem Betrag.
+wi-f19	Z2	Welche Belege liegen der Summe zugrunde?
+wi-f33	Z2	Welche Kostenart macht den größten Teil aus?
+lohn-f5	Z2	Wie kommen die Zuschläge bei Arvid zustande?
+lohn-f13	Z2	Warum ist mein Betrag bei Elif im Lohn anders als vorher?
+wi-f2	Z2	Woran liegt die schwache Marge?
+wi-f5	Z2	Ist an diesen Kosten etwas verdächtig?
+dok-f4	Z2	Was genau beweist dieses Dokument?
+wi-f15	Z2	Was hat die Baustelle Testdorf im Dezember gekostet?
+wi-f13	Z2	Welcher Kunde macht den größten Teil vom Umsatz aus?
+wi-f30	Z2	Musterwerk, offene Rechnungen?
+wi-f30	Z2	Was schuldet uns Tannhof?
+wi-f30	Z2	Bahnbau Norden noch unbezahlt?
+wi-f30	Z2	Rechnungen Gleisbau Muster offen
+wi-f30	Z2	Hat Tannhof überwiesen?
+wi-f30	Z2	Kunde Drei, Zahlungen ausstehend
+wi-f30	Z2	Offenes bei Musterwerk
+wi-f30	Z2	Restforderung an Bahnbau Norden
+wi-f30	Z2	Steht bei Kunde Zwei was aus?
+wi-f30	Z2	Tannhof: welche Rechnung fehlt noch?
+wi-f30	Z2	Gleich ruft mich jemand von Musterwerk an, sind bei denen noch Rechnungen offen, die ich ansprechen sollte?
+wi-f30	Z2	Bevor wir für Tannhof weiterarbeiten, möchte ich wissen, ob sie ihre bisherigen Rechnungen beglichen haben.
+wi-f30	Z2	Bahnbau Norden sagt, sie hätten alles bezahlt, stimmt das oder steht bei uns noch etwas von ihnen offen?
+wi-f30	Z2	Mir geht es nur um den einen Kunden, Gleisbau Muster, welche seiner Rechnungen sind noch nicht bezahlt?
+wi-f30	Z2	Kunde Zwei hat eine Teilzahlung gemacht, welche Rechnungen von ihm sind danach noch übrig?
+wi-f30	Z2	Ich will Musterwerk ein neues Angebot schicken und vorher sehen, was sie uns noch schuldig sind.
+wi-f30	Z2	Bei Tannhof gab es Streit um die Oktoberrechnung, ist die noch offen und sonst noch eine?
+wi-f30	Z2	Kannst du nur für Bahnbau Norden nachsehen, wie viele Rechnungen dort noch auf Zahlung warten?
+wi-f30	Z2	Runa hat gestern mit Kunde Drei telefoniert, welche Rechnungen von dem sind jetzt noch unbeglichen?
+wi-f30	Z2	Such mir bitte alles heraus, was wir an Gleisbau Muster geschickt haben und wofür noch kein Geld da ist.
+wi-f30	Z2	äh musterwerk hat der noch offene rechnungen
+wi-f30	Z2	sag mal tannhof die rechnungen sind die bezahlt
+wi-f30	Z2	moment bei bahnbau norden is da noch was offen
+wi-f30	Z2	also offene rechnungen von gleisbau muster bitte
+wi-f30	Z2	hör mal was schuldet uns der kunde drei noch
+wi-f30	Z2	ja hallo kunde zwei welche rechnungen sind da noch offen
+wi-f30	Z2	äh hat musterwerk die zwei rechnungen vom november bezahlt
+wi-f30	Z2	bei tannhof fehlt da noch geld und wie viel
+wi-f30	Z2	rechnungen bahnbau norden noch nich bezahlt
+wi-f30	Z2	was is mit den rechnungen von musterwerk noch offen oder nich
+wi-f30	Z2	San beim Tannhof no Rechnunga offn?
+wi-f30	Z2	Hot der Musterwerk no Rechnunge offe?
+wi-f30	Z2	Hat Bahnbau Norden denn noch wat offen bei uns?
+wi-f30	Z2	Is der Gleisbau Muster uns no wos schuidig?
+wi-f30	Z2	Het de Tannhof no offni Rächnige?
+wi-f30	Z2	Was steht'n beim Musterwerk no aus?
+wi-f30	Z2	Wat hat Tannhof denn noch nich bezahlt?
+wi-f30	Z2	Kunde Musterwerk Rechnung nicht bezahlt, welche?
+wi-f30	Z2	Tannhof noch Geld geben muss, wie viel Rechnung?
+wi-f30	Z2	Hod da Kunde Zwei sei Rechnung scho zoiht oder is no wos offn?
+wi-f6	Z2	Wie viele Stunden waren wir für Musterwerk da?
+wi-f13	Z2	Welcher Kunde hat uns am meisten eingebracht?
+wi-f14	Z2	Welche Rechnung ist seit der längsten Zeit überfällig?
+wi-f10	Z2	Wie viel Geld ist bei allen Kunden zusammen offen?
+wi-f11	Z2	Welche Baustellen sind noch nicht in Rechnung gestellt?
+ln-f6	Z2	Lehnt Tannhof oder ein anderer Kunde am öftesten ab?
+ln-f9	Z2	Bei welchen Nachweisen fehlt die Kundenunterschrift?
+wi-f1	Z2	Was verdienen wir am Auftrag für Bahnbau Norden?
+frei-f1	Z2	Arbeiten wir morgen für Musterwerk oder für wen?
+wi-f19	Z2	Zeig mir die einzelnen Rechnungen hinter dem Umsatz.
+wi-f31	Z2	Umsatz seit Januar
+wi-f31	Z2	Erlöse 2026
+wi-f31	Z2	Einnahmen im laufenden Jahr
+wi-f31	Z2	Umsatz bis heute, ganzes Jahr
+wi-f31	Z2	Was haben wir 2026 umgesetzt?
+wi-f31	Z2	Jahreserlös aktuell
+wi-f31	Z2	Dieses Jahr an Umsatz geschafft?
+wi-f31	Z2	Umsatz vom ersten Januar an
+wi-f31	Z2	Unser Jahr in Umsatz
+wi-f31	Z2	In einer Woche ist Silvester, wie viel Umsatz haben wir in den zwölf Monaten zusammengebracht?
+wi-f31	Z2	Der Chef hatte sich für das Jahr eine runde Summe vorgenommen, wo steht der Umsatz seit Januar?
+wi-f31	Z2	Auf der Weihnachtsfeier will ich eine Zahl nennen, wie hoch sind unsere Einnahmen in diesem Jahr?
+wi-f31	Z2	Ich brauche nicht die einzelnen Monate, nur die Jahressumme beim Umsatz bis zum heutigen Tag.
+wi-f31	Z2	Für die Versicherung muss ich den voraussichtlichen Jahresumsatz angeben, was haben wir denn bisher erreicht?
+wi-f31	Z2	Runa schreibt den Jahresrückblick und möchte wissen, wie viel wir 2026 an Kunden berechnet haben.
+wi-f31	Z2	Vergiss die Kosten für einen Moment, was ist in diesem Jahr insgesamt an Erlösen aufgelaufen?
+wi-f31	Z2	Kannst du mir sagen, ob wir dieses Jahr die halbe Million beim Umsatz erreicht haben?
+wi-f31	Z2	Seit Anfang des Jahres haben wir viele neue Kunden, was macht das beim Umsatz zusammen aus?
+wi-f31	Z2	Der Steuerberater braucht für die Schätzung den Umsatz des Jahres, Stand heute genügt ihm.
+wi-f31	Z2	äh umsatz dies jahr wie viel
+wi-f31	Z2	sag mal was ham wir seit januar umsatz gemacht
+wi-f31	Z2	moment das ganze jahr umsatz nich nur den monat
+wi-f31	Z2	also jahresumsatz bis jetzt bitte
+wi-f31	Z2	hör mal wie viel ham wir dies jahr eingenommen
+wi-f31	Z2	ja hallo umsatz zweitausendsechsundzwanzig
+wi-f31	Z2	äh sind wir dies jahr über dreihunderttausend umsatz
+wi-f31	Z2	einnahmen vom ganzen jahr zusammen
+wi-f31	Z2	was is dies jahr alles reingekommen an umsatz
+wi-f31	Z2	umsatz erster januar bis heute
+wi-f31	Z2	Wos hamma heia fia an Umsatz gmacht?
+wi-f31	Z2	Was hemmer des Johr an Umsatz gmacht?
+wi-f31	Z2	Wat ham wa dit Jahr an Umsatz jeschafft?
+wi-f31	Z2	Wia hoch is da Umsatz heuer?
+wi-f31	Z2	Wieviel Umsatz hämmer das Jahr gmacht?
+wi-f31	Z2	Wat hammer dat Johr aan Umsatz jemaat?
+wi-f31	Z2	Wie viel Umsatz hän mer des Jahr schun?
+wi-f31	Z2	Dieses Jahr Firma Umsatz wie viel zusammen?
+wi-f31	Z2	Von Januar bis jetzt Kunden bezahlt Umsatz, wie viel?
+wi-f31	Z2	Wos is heuer umsatzmäßig zammkemma?
+wi-f35	Z2	Welcher Monat war dieses Jahr beim Umsatz der beste?
+wi-f35	Z2	Wie verlief der Umsatz in den einzelnen Monaten?
+wi-f34	Z2	Wie viel Gewinn haben wir im Dezember gemacht?
+wi-f12	Z2	Wie haben sich die Kosten im Lauf des Jahres entwickelt?
+wi-f13	Z2	Welcher Kunde war dieses Jahr umsatzmäßig der größte?
+pers-f7	Z2	Was haben wir dieses Jahr für Schutzkleidung bezahlt?
+wi-f36	Z2	Wie viele waren dieses Jahr Monat für Monat krank?
+fz-f21	Z2	Wer hat in diesem Jahr einen Unfall mit dem Auto gebaut?
+lohn-f26	Z2	Was war dieses Jahr der höchste Vorschuss?
+wi-f9	Z2	Was haben wir im laufenden Monat ausgegeben?
+wi-f32	Z2	Wo buttern wir rein?
+wi-f32	Z2	Draufzahlbaustellen
+wi-f32	Z2	Wo zahlen wir drauf?
+wi-f32	Z2	Einsätze, bei denen wir zubuttern
+wi-f32	Z2	Wir schießen Geld nach, wo?
+wi-f32	Z2	Welcher Einsatz kostet uns mehr, als er bringt?
+wi-f32	Z2	Zuschussgeschäft, welche Baustellen?
+wi-f32	Z2	Wo legen wir jeden Tag drauf?
+wi-f32	Z2	Baustellen, die wir mitfinanzieren
+wi-f32	Z2	Draufgelegt haben wir wo?
+wi-f32	Z2	Ich habe den Verdacht, dass wir bei manchen Einsätzen jeden Tag eigenes Geld mitbringen, bei welchen ist das so?
+wi-f32	Z2	Der Kunde drückt immer weiter den Preis, auf welchen Baustellen zahlen wir inzwischen schon drauf?
+wi-f32	Z2	Es kann nicht sein, dass wir für die Leute arbeiten und am Ende selbst dazuzahlen, wo passiert das gerade?
+wi-f32	Z2	Runa sagt, in Altenfeld würden wir drauflegen, ist das die einzige oder gibt es noch andere?
+wi-f32	Z2	Bevor ich mit den Kunden über Nachträge spreche, zeig mir, an welchen Orten wir Geld zuschießen.
+wi-f32	Z2	Bei welchen Baustellen müssten wir eigentlich aufhören, weil wir nur noch zubuttern?
+wi-f32	Z2	Wir haben zu billig angeboten, das weiß ich, aber wo genau legen wir deshalb jetzt drauf?
+wi-f32	Z2	Kannst du mir alle Einsätze zeigen, bei denen unsere Kosten das Geld vom Kunden auffressen und noch mehr?
+wi-f32	Z2	Ich will nicht sparen, wo es läuft, sondern dort, wo wir drauflegen, also nenn mir diese Baustellen.
+wi-f32	Z2	Falls wir irgendwo auf eigene Rechnung arbeiten, ohne es zu merken: welche Baustellen wären das?
+wi-f32	Z2	äh wo legen wir grad drauf
+wi-f32	Z2	sag mal auf welcher baustelle zahlen wir drauf
+wi-f32	Z2	moment buttern wir in testdorf zu oder wo noch
+wi-f32	Z2	also wo schießen wir geld zu bitte
+wi-f32	Z2	hör mal zahlen wir irgendwo drauf bei den baustellen
+wi-f32	Z2	ja hallo draufleger baustellen welche sind das
+wi-f32	Z2	äh bei welchen einsätzen legen wir geld dazu
+wi-f32	Z2	legen wir bei weidenbrück drauf und wie viel
+wi-f32	Z2	wo bringen wir geld mit statt welches zu verdienen
+wi-f32	Z2	baustellen wo wir draufzahlen diesen monat
+wi-f32	Z2	Wo zoi ma'n drauf?
+wi-f32	Z2	Wo leget mer grad drauf?
+wi-f32	Z2	Wo legen wa denn druff bei die Baustellen?
+wi-f32	Z2	Wo buttere mer dann Geld enei?
+wi-f32	Z2	Wo zahled mir druf bi de Bouschtelle?
+wi-f32	Z2	Wo lege mer dann drop?
+wi-f32	Z2	Bei wos fia Baustelln leng ma drauf?
+wi-f32	Z2	Wo Firma muss bezahlen extra, nicht verdienen?
+wi-f32	Z2	Baustelle wir geben mehr Geld als Kunde, wo?
+wi-f32	Z2	Wo buttern wir denn anne Baustelle noch zu?
+wi-f33	Z2	Was sind unsere teuersten Kostenarten?
+wi-f15	Z2	Was hat Weidenbrück uns im Oktober gekostet?
+wi-f2	Z2	Wieso zahlen wir in Altenfeld drauf, was ist der Grund?
+wi-f34	Z2	Bleibt der Firma diesen Monat etwas übrig?
+wi-f1	Z2	Rechnet sich der Auftrag Lindenau?
+wi-f10	Z2	Wer von den Kunden schuldet uns noch Geld?
+fuel-f3	Z2	Wer hat zu viel Tankgeld bekommen und den Rest behalten?
+wi-f4	Z2	Welche Kosten stehen ohne Baustelle da?
+mat-f3	Z2	Welcher Schicht fehlt noch Material?
+wi-f12	Z2	Wird es von Monat zu Monat teurer bei uns?
+wi-f33	Z2	Dickster Kostenblock?
+wi-f33	Z2	Teuerste Kostenarten
+wi-f33	Z2	Wo geht das Geld hin?
+wi-f33	Z2	Ausgaben, größte zuerst
+wi-f33	Z2	Hauptkosten der Firma
+wi-f33	Z2	Was kostet uns am meisten?
+wi-f33	Z2	Kostenarten nach Höhe
+wi-f33	Z2	Top fünf der Ausgaben
+wi-f33	Z2	Unser teuerster Posten
+wi-f33	Z2	Schwergewichte bei den Kosten
+wi-f33	Z2	Wir müssen nächstes Jahr zehn Prozent sparen, da fange ich natürlich bei den größten Ausgaben an, welche sind das?
+wi-f33	Z2	Ich hätte gedacht, es ist der Lohn, aber was kostet uns denn wirklich das meiste, und was kommt danach?
+wi-f33	Z2	Sortier bitte alle Kostenarten der Höhe nach, damit ich sehe, was ganz oben steht.
+wi-f33	Z2	Der Chef möchte wissen, in welche Bereiche unser Geld hauptsächlich fließt, also Lohn, Hotel, Sprit und so weiter.
+wi-f33	Z2	Wenn ich nur an drei Stellen drehen könnte, welche Kosten hätten die größte Wirkung?
+wi-f33	Z2	Nicht welche Baustelle, sondern welche Art von Ausgaben ist bei uns der größte Brocken?
+wi-f33	Z2	Runa macht ein Tortendiagramm, welche Kosten haben darin die größten Stücke?
+wi-f33	Z2	Kannst du mir sagen, was bei uns gleich nach dem Lohn der nächstgrößte Kostenpunkt ist?
+wi-f33	Z2	Beim Durchsehen der Ausgaben verliere ich den Überblick, was sind denn die wichtigsten Posten nach Betrag?
+wi-f33	Z2	Mir reicht eine kurze Rangliste: welche Ausgaben belasten uns am stärksten?
+wi-f33	Z2	äh was sind unsere größten kosten
+wi-f33	Z2	sag mal wofür geben wir das meiste geld aus
+wi-f33	Z2	moment nach dem lohn was kommt da als nächstes bei den kosten
+wi-f33	Z2	also die größten kostenposten bitte
+wi-f33	Z2	hör mal was is bei uns am teuersten so insgesamt
+wi-f33	Z2	ja hallo die drei größten ausgaben
+wi-f33	Z2	äh is das hotel oder der sprit unser größter posten
+wi-f33	Z2	kostenarten sortiert von groß nach klein
+wi-f33	Z2	wo geht am meisten geld weg bei uns
+wi-f33	Z2	größter batzen bei den ausgaben
+wi-f33	Z2	Wos san'n unsre greßtn Ausgabn?
+wi-f33	Z2	Was send unsre gröschte Koschte?
+wi-f33	Z2	Wat sind denn unsre dicksten Kosten?
+wi-f33	Z2	Fia wos gem ma'n as meiste Geld aus?
+wi-f33	Z2	Weli Chöschte sind bi eus am gröschte?
+wi-f33	Z2	Wo geht'n es meiste Geld hie bei uns?
+wi-f33	Z2	Wat is dat Teuerste, wat mer han?
+wi-f33	Z2	Meiste Geld für was, Lohn oder Hotel?
+wi-f33	Z2	Große Kosten von Firma, welche sind?
+wi-f33	Z2	Wofür geht denn die meiste Kohle drauf, sach ma?
+wi-f15	Z2	Welche Baustelle verschlingt am meisten Geld?
+wi-f5	Z2	Welche Kosten sind ungewöhnlich hoch im Vergleich zu sonst?
+wi-f9	Z2	Was macht das alles zusammen im Oktober an Kosten?
+wi-f13	Z2	Bei welchem Kunden steckt der meiste Umsatz?
+fuel-f6	Z2	Wer hat die höchste Summe vertankt?
+wi-f3	Z2	Ist der Lohn im Dezember höher als im November?
+mat-f15	Z2	Wo steht das meiste Material?
+wi-f21	Z2	Wie teilt sich dieser Betrag auf?
+fz-f9	Z2	Welcher Bus hat am meisten Kilometer runter?
+wi-f12	Z2	Wie bewegen sich die Kosten über die Monate?
+wi-f34	Z2	Gewinn Dezember?
+wi-f34	Z2	Was bleibt übrig diesen Monat?
+wi-f34	Z2	Monatsergebnis
+wi-f34	Z2	Unterm Strich, Dezember
+wi-f34	Z2	Verdienen wir gerade was?
+wi-f34	Z2	Plus oder Minus im Monat?
+wi-f34	Z2	Überschuss laufender Monat
+wi-f34	Z2	Einnahmen minus Ausgaben jetzt
+wi-f34	Z2	Reingewinn diesen Monat
+wi-f34	Z2	Ergebnis der Firma aktuell
+wi-f34	Z2	Der Umsatz war ordentlich, aber nach Lohn, Sprit und Hotel, was bleibt der Firma im Dezember wirklich?
+wi-f34	Z2	Bevor ich die Prämien zusage, muss ich wissen, ob wir diesen Monat überhaupt etwas verdient haben.
+wi-f34	Z2	Nicht was reinkam, sondern was am Ende übrig bleibt: wie sieht es für den laufenden Monat aus?
+wi-f34	Z2	Der Chef fragt jeden Morgen dasselbe, sind wir diesen Monat im Plus, und um wie viel?
+wi-f34	Z2	Rechne bitte die Einnahmen gegen die Ausgaben auf und sag mir, was im Dezember hängen bleibt.
+wi-f34	Z2	Durch die Feiertage arbeiten wir weniger, reicht es trotzdem noch für einen Gewinn in diesem Monat?
+wi-f34	Z2	Runa hat die Kosten fertig gebucht, wie viel Gewinn zeigt der Monat jetzt?
+wi-f34	Z2	Nicht ein einzelner Auftrag, sondern die ganze Firma: was haben wir im aktuellen Monat verdient?
+wi-f34	Z2	Ich will abschätzen, ob wir uns den neuen Transporter leisten können, wie hoch ist der Gewinn im Dezember?
+wi-f34	Z2	Kannst du mir in einem Satz sagen, wie die Firma diesen Monat abschneidet, also mit Gewinn oder Verlust?
+wi-f34	Z2	äh gewinn diesen monat wie viel
+wi-f34	Z2	sag mal bleibt uns im dezember was über
+wi-f34	Z2	moment gewinn nich umsatz für den monat
+wi-f34	Z2	also was verdient die firma diesen monat
+wi-f34	Z2	hör mal sind wir im plus im dezember
+wi-f34	Z2	ja hallo das ergebnis vom laufenden monat bitte
+wi-f34	Z2	äh was bleibt nach allen kosten übrig den monat
+wi-f34	Z2	machen wir grad gewinn oder verlust als firma
+wi-f34	Z2	gewinn stand heute dezember
+wi-f34	Z2	kommen wir den monat auf zehntausend gewinn oder nich
+wi-f34	Z2	Wos bleibt'n uns den Monat übrig?
+wi-f34	Z2	Mach mer den Monat Gwinn?
+wi-f34	Z2	Wat bleibt denn dit Mal hängen im Dezember?
+wi-f34	Z2	Hamma den Monat an Gwinn gmacht?
+wi-f34	Z2	Wieviel Gwinn hämmer de Monet?
+wi-f34	Z2	Was bleibt'n unnerm Strich den Monat?
+wi-f34	Z2	Wat hammer dann disse Mond verdeent als Firma?
+wi-f34	Z2	Diesen Monat Firma Gewinn oder nicht?
+wi-f34	Z2	Alles bezahlt, wie viel bleibt für Firma Dezember?
+wi-f34	Z2	San ma im Dezember im Plus, und wia vui?
+wi-f31	Z2	Wie viel haben wir dieses Jahr umgesetzt?
+wi-f8	Z2	Wie hoch sind die Einnahmen der Firma?
+wi-f1	Z2	Wie viel bleibt am Auftrag Testdorf hängen?
+wi-f20	Z2	Welche Einsätze sind gerade im Verlust?
+wi-f9	Z2	Wie viel Geld ging im Dezember für Kosten weg?
+wi-f35	Z2	Wie sah der Umsatz in jedem einzelnen Monat aus?
+wi-f32	Z2	Auf welchem Einsatz zahlen wir nur drauf?
+wi-f2	Z2	Was macht unsere Marge kaputt?
+lohn-f30	Z2	Wie viel Lohn zahlt die Firma im Monat zusammen?
+lohn-f14	Z2	Wie hoch ist die Abrechnung von Piet?
+wi-f35	Z2	Umsatzverlauf
+wi-f35	Z2	Umsatz je Monat zeigen
+wi-f35	Z2	Erlöse Monat für Monat
+wi-f35	Z2	Umsatzkurve
+wi-f35	Z2	Bester Umsatzmonat?
+wi-f35	Z2	Einnahmen im Verlauf
+wi-f35	Z2	Wächst unser Umsatz?
+wi-f35	Z2	Monatsumsätze nebeneinander
+wi-f35	Z2	Trend beim Umsatz
+wi-f35	Z2	Schwächster Monat beim Erlös
+wi-f35	Z2	Ich möchte sehen, in welchen Monaten viel und in welchen wenig hereinkam, zeig mir den Umsatz der Reihe nach.
+wi-f35	Z2	Im Winter ist bei uns immer weniger los, erkennt man das am Umsatz der einzelnen Monate?
+wi-f35	Z2	Der Chef glaubt, wir wachsen, aber zeigt der Umsatz über die Monate wirklich nach oben?
+wi-f35	Z2	Nicht die Jahressumme, sondern jeder Monat für sich, was haben wir da jeweils eingenommen?
+wi-f35	Z2	Für die Bank brauche ich eine kleine Tabelle mit dem Umsatz von Januar bis Dezember, jeden Monat einzeln.
+wi-f35	Z2	Seit dem neuen Rahmenvertrag im Mai sollte es bergauf gehen, wie haben sich die Einnahmen seitdem bewegt?
+wi-f35	Z2	Runa möchte wissen, welcher Monat beim Umsatz am stärksten war und wie die anderen danebenliegen.
+wi-f35	Z2	Kannst du mir den Umsatz als Diagramm über die letzten Monate zeigen, damit ich die Richtung sehe?
+wi-f35	Z2	Wir hatten einen guten Sommer und einen mauen Herbst, passt das zu den monatlichen Erlösen?
+wi-f35	Z2	Ich plane das nächste Jahr und schaue dafür, wie sich der Umsatz bisher von Monat zu Monat verändert hat.
+wi-f35	Z2	äh umsatz jeden monat einzeln bitte
+wi-f35	Z2	sag mal wie is der umsatz so gelaufen übers jahr
+wi-f35	Z2	moment die monatsumsätze einmal nacheinander
+wi-f35	Z2	also geht der umsatz hoch oder runter
+wi-f35	Z2	hör mal welcher monat war beim umsatz der beste
+wi-f35	Z2	ja hallo umsatz januar februar märz und so weiter
+wi-f35	Z2	äh die einnahmen der letzten fünf monate einzeln
+wi-f35	Z2	wie hat sich der umsatz verändert seit mai
+wi-f35	Z2	umsatz pro monat als liste
+wi-f35	Z2	umsatzentwicklung letztes halbes jahr
+wi-f35	Z2	Wia hot si'n da Umsatz entwickelt?
+wi-f35	Z2	Wie isch der Umsatz Monat für Monat gloffe?
+wi-f35	Z2	Wie is'n der Umsatz so jeloofen, Monat für Monat?
+wi-f35	Z2	Geht da Umsatz aufi oder obi?
+wi-f35	Z2	Wie hät sich de Umsatz vo Monet zu Monet entwicklet?
+wi-f35	Z2	Wie hot sich de Umsatz iwwers Johr gemacht?
+wi-f35	Z2	Wie is dat mit'm Umsatz jeden Monat, wird dat mehr?
+wi-f35	Z2	Umsatz jeden Monat zeigen, eine Liste.
+wi-f35	Z2	Welche Monat viel Umsatz, welche wenig?
+wi-f35	Z2	In wos fia an Monat hamma am meistn Umsatz ghobt?
+wi-f12	Z2	Wie haben sich die Ausgaben Monat für Monat entwickelt?
+wi-f12	Z2	Zeig mir die Kostenkurve vom Jahr.
+wi-f31	Z2	Wie hoch ist der Umsatz vom ganzen Jahr?
+wi-f36	Z2	Zeig mir die Krankenquote für jeden Monat.
+wi-f13	Z2	Zeig mir den Umsatz nach Kunden.
+wi-f8	Z2	Wie viel Umsatz haben wir?
+wi-f3	Z2	Vergleich mir den Sprit von Mai und Juni.
+wi-f34	Z2	Wie viel Gewinn hat die Firma im laufenden Monat?
+ln-f11	Z2	Wie viele Nachweise hatten wir im Mai?
+wi-f9	Z2	Wie viel haben wir im Mai ausgegeben?
+wi-f36	Z2	Krankenquote je Monat
+wi-f36	Z2	Ausfälle durch Krankheit, monatlich
+wi-f36	Z2	Krankenstand im Jahresverlauf
+wi-f36	Z2	Prozent Kranke pro Monat
+wi-f36	Z2	Fehlquote wegen Krankheit
+wi-f36	Z2	Krankheitsrate November
+wi-f36	Z2	Wie viele Prozent sind krank?
+wi-f36	Z2	Welcher Monat hatte viele Kranke?
+wi-f36	Z2	Krankenstand, Tendenz?
+wi-f36	Z2	Monatliche Krankheitsquote
+wi-f36	Z2	Im Oktober haben gefühlt alle gehustet, wie hoch war da der Anteil der Kranken im Vergleich zu den anderen Monaten?
+wi-f36	Z2	Für die Planung im Winter möchte ich wissen, mit wie viel Prozent Krankheitsausfall wir pro Monat rechnen müssen.
+wi-f36	Z2	Die Berufsgenossenschaft fragt nach dem Krankenstand in Prozent, am besten für jeden Monat einzeln.
+wi-f36	Z2	Nicht einzelne Personen, das darf ich gar nicht wissen wollen, nur die Quote der Krankmeldungen im Monat.
+wi-f36	Z2	Der Chef meint, wir hätten mehr Ausfälle als früher, wie hat sich der Krankenstand über die Monate bewegt?
+wi-f36	Z2	Bei der Betriebsversammlung wird sicher gefragt, wie viele Leute im Schnitt krankheitsbedingt gefehlt haben, je Monat bitte.
+wi-f36	Z2	Runa macht die Personalstatistik, welche Krankenquote soll sie für September, Oktober und November eintragen?
+wi-f36	Z2	Seit wir warme Jacken ausgeben, sind hoffentlich weniger krank, sieht man das an der monatlichen Quote?
+wi-f36	Z2	Kannst du mir zeigen, in welchem Monat der Krankenstand am höchsten war und wie viel Prozent es waren?
+wi-f36	Z2	Ich brauche für den Bericht eine Übersicht, welcher Anteil der Belegschaft jeden Monat krank war.
+wi-f36	Z2	äh krankenstand wie hoch is der pro monat
+wi-f36	Z2	sag mal wie viel prozent warn im november krank
+wi-f36	Z2	moment die krankenquote vom oktober und vom dezember
+wi-f36	Z2	also krankenstand monat für monat bitte
+wi-f36	Z2	hör mal in welchem monat warn die meisten krank
+wi-f36	Z2	ja hallo quote krank dieses jahr monatlich
+wi-f36	Z2	äh is der krankenstand über fünf prozent oder drunter
+wi-f36	Z2	wie viel fallen bei uns im monat aus wegen krank in prozent
+wi-f36	Z2	krankenstand letzte drei monate
+wi-f36	Z2	kranke im schnitt pro monat
+wi-f36	Z2	Wia hoch is'n bei uns da Krankenstand im Monat?
+wi-f36	Z2	Wie hoch isch der Krankestand Monat für Monat?
+wi-f36	Z2	Wie hoch is'n die Krankenquote so im Monat, wa?
+wi-f36	Z2	Wia vui Prozent san'n im Monat krank?
+wi-f36	Z2	Wie höch isch de Chrankestand pro Monet?
+wi-f36	Z2	Wieviel Prozent ware dann im Oktober krank?
+wi-f36	Z2	Wie is dat mit'm Krankenstand, jeden Monat mehr?
+wi-f36	Z2	Wie viele Prozent Leute krank jeden Monat?
+wi-f36	Z2	Monat mit viele kranke Leute, welche war?
+wi-f36	Z2	In wos fia an Monat war da Krankenstand am schlimmstn?
+pers-f32	Z2	Wie viele Tage war Joris dieses Jahr krank?
+pers-f22	Z2	Bei wem fehlt noch der Krankenschein?
+ma-f15	Z2	Ich bin krank und kann morgen nicht kommen.
+wi-f35	Z2	Wie hat sich der Umsatz je Monat verändert?
+wi-f12	Z2	Wie sehen unsere Kosten in jedem Monat aus?
+pers-f34	Z2	Wie viele Tage Urlaub hat Cleo schon genommen?
+lohn-f25	Z2	Zahlt bei Runa schon die Krankenkasse?
+ma-f90	Z2	Wie schnell muss ich den Krankenschein bringen?
