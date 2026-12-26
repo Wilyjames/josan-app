@@ -1,6 +1,6 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
-import { satz, txt } from "../werkzeug.js";
+import { satz, schichtenIn, tagWort, txt, wochenIn, zahlWort } from "../werkzeug.js"; import { feiertageJahr } from "../../../../feiertagListe.js";
 import { MA_OHNE } from "../../../maFrageNeu1226.js"; import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
@@ -197,6 +197,10 @@ export const FUEHRT_NICHT = Object.freeze({
   alter: ["Alter und Geburtsjahr zeige ich nicht, auch nicht als Zahl.", "Geburtstage mit Tag und Monat sage ich dir, und wer wie lange dabei ist."],
   auftragswert: ["Wie viel Geld für ein kommendes Jahr fest beauftragt ist, zählt die App nicht zusammen.", "Die Auftragssumme steht je Projekt bei den Projektdaten. Laufende Projekte und ihr Ende sage ich dir."],
   ...MA_OHNE,   // MA-3 26.12 : die Fragen des Mitarbeiters ohne Feld
+  zweitschluessel: ["Wo der Zweitschlüssel eines Fahrzeugs liegt, führt die App nicht.", "Wer das Fahrzeug gerade hat, sage ich dir."],
+  weitesterweg: ["Wer den weitesten Weg zur Baustelle hat, rechnet die App nicht aus.", "Wer wo eingeteilt ist und wer in welcher Unterkunft wohnt, sage ich dir."],
+  kundenwunsch: ["Wie viele Leute ein Kunde später haben will, führt die App nicht als eigenes Feld.", "Welche Posten im Plan stehen und ob sie besetzt sind, sage ich dir."],
+  kundenbesuch: ["Ob jemand vom Kunden auf der Baustelle war, führt die App nicht als eigenes Feld.", "Notizen, Abweichungen und den Ansprechpartner einer Baustelle sage ich dir."],
   zufriedenheit: ["Zufriedenheit und Stimmung misst die App nicht.", "Reklamationen und offene Anträge sage ich dir."],
 });
 /** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
@@ -210,10 +214,16 @@ const antwort = (x) => {
   if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
+const KALENDER = /#kalendertag (\S+) (\d{4}-\d{2}-\d{2})/u;
+/** « Karfreitag ist am Freitag, 26.03.2027. » Feiertag : nach der Liste, mit der der Lohn rechnet. Dazu, was im Plan steht. */
+function kalenderTag(x) {
+  const m = KALENDER.exec(txt(x.f.text)); if (!m) return null; const name = m[1].replace(/_/gu, " "), d = m[2], wochen = x.q.plan ? wochenIn(x, { von: d, bis: d }) : null, l = wochen && wochen.length ? schichtenIn(x, { von: d, bis: d }) : [], F = x.sd ? feiertageJahr(x.sd, +d.slice(0, 4)).tage.some((t) => t.datum === d) : null;
+  return satz(`${name} ${d < x.heute ? "war" : "ist"} am ${tagWort(d)}.`, [...(F == null ? [] : [{ text: F ? "Bei uns ist das ein Feiertag, der Lohn rechnet damit." : "Bei uns ist das kein Feiertag." }]), ...(wochen ? [{ text: !wochen.length ? "Für diesen Tag gibt es noch keinen Wochenplan." : l.length ? `Im Plan stehen ${zahlWort(l.length, "Schicht", "Schichten")}.` : "Im Plan steht keine Schicht." }] : [])], { max: 3 });
+}
 export const FUEHRT = {
   "ma-f90": { titel: "Das führt die App nicht", quelle: "Felder der App", braucht: [], leser: antwort },   // dieselbe Antwort auf dem Telefon des Mitarbeiters
   "koo-f7": {
-    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [],
-    leser: antwort,
+    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [], gern: ["plan", "stammdaten"], gernNicht: (_, f) => !KALENDER.test(txt(f && f.text)),
+    leser: (x) => kalenderTag(x) || antwort(x),
   },
 };
