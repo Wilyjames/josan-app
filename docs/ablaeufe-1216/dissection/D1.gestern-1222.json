@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:121",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:138",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:144",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -6879,6 +6879,7 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:151",
+    "src/modules/bestaetigung/zusagenUmzug1226.js:45",
     "src/modules/einsatzsteuerung/planSenden.js:914",
     "src/modules/einsatzsteuerung/planSenden.js:916",
     "src/modules/einsatzsteuerung/planSenden.js:928",

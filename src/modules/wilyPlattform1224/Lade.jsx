@@ -29,7 +29,7 @@ import "../wilyTeam1224/stil/feld.css";
 import "../wilyTeam1224/stil/antwort.css";
 import "../wilyTeam1224/stil/ja.css";
 import "../wilyTeam1224/stil/hoert.css";
-import "./stil/lade.css"; import ChatRueck, { ChatHerkunft } from "../wilyChat1225/ChatRueck.jsx"; import { satzAusNachricht } from "../wilyChat1225/satz.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
+import "./stil/lade.css"; import ChatRueck, { ChatHerkunft, ChatWahl } from "../wilyChat1225/ChatRueck.jsx"; import { satzAusNachricht } from "../wilyChat1225/satz.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
 const BREIT = "(min-width:80rem)", KEINE_BEISPIELE = ["-"];   // les exemples d'AssistentFrage : aucun ici, son champ garde « Frag mich etwas … »
 const schmal = () => { try { return !window.matchMedia(BREIT).matches; } catch { return false; } };
@@ -65,7 +65,7 @@ function Fenster({ sitz, gehen, onZu, onWeicht = onZu, kontext, beifahrer = null
   const vomChat = chatFrage ? chatFrage.t : 0, zuletztChat = useRef(0), [ausChat, setAusChat] = useState(null);
   useEffect(() => {
     if (!vomChat || zuletztChat.current === vomChat) return; zuletztChat.current = vomChat; let w = null; try { w = woerterDerWelt(typeof host.welt === "function" ? host.welt() : host.welt); } catch { /* ohne Namen geht es auch */ }
-    const s = satzAusNachricht({ ...chatFrage, woerter: w }); if (!s) return; setLetzte(null); setAusChat({ q: { ...chatFrage, personen: (w && w.personen) || [] }, dazu: s.dazu }); setFrage((f) => ({ text: s.satz, t: (f ? f.t : 0) + 1 })); insGespraech();
+    const s = satzAusNachricht({ ...chatFrage, woerter: w }); if (!s) return; setLetzte(null); setAusChat({ q: { ...chatFrage, personen: (w && w.personen) || [] }, dazu: s.dazu, ...(s.wahl ? { wahl: s.wahl, titel: s.titel, hinweis: s.hinweis } : {}) }); if (s.satz) setFrage((f) => ({ text: s.satz, t: (f ? f.t : 0) + 1 })); insGespraech();
   }, [vomChat, chatFrage, insGespraech]);   // eslint-disable-line react-hooks/exhaustive-deps -- je Nachricht einmal
   const hoert = () => !!(wurzel.current && wurzel.current.querySelector(".ja-hoert")), verwerfen = () => setAbbruch((n) => n + 1);
   /** Fermer : ce que le micro entend est jeté, la voix se tait (AssistentFrage les coupe en se cachant ; ici on le lui dit, pour que ses boutons soient au repos au retour). */
@@ -120,7 +120,7 @@ function Fenster({ sitz, gehen, onZu, onWeicht = onZu, kontext, beifahrer = null
             onAnsehen={onGanz ? () => { briefLegen({ reiter: "smart" }); onGanz(); } : null} onGanz={onGanz ? ganz : null}
             onWeiter={feld && (begonnen || (Array.isArray(host.meldungen) && host.meldungen.some(istRelaisAntwort))) ? () => gehen(GESPRAECH) : null} />
         )}
-        {redet && ausChat && chatFrage ? <ChatHerkunft q={ausChat.q} dazu={ausChat.dazu} /> : null}
+        {redet && ausChat && chatFrage ? <ChatHerkunft q={ausChat.q} dazu={ausChat.dazu} /> : null}{redet && ausChat && chatFrage && ausChat.wahl ? <ChatWahl wahl={ausChat.wahl} titel={ausChat.titel} hinweis={ausChat.hinweis} /> : null}
         {feld ? (
           <section className="wpl-lade" data-wtm={redet ? GESPRAECH : START} data-anker="josan-tiroir-frage" ref={wurzel}>
             {cloneElement(feld, { ganzerFaden: true, ohneKopf: true, ohneReiter: true, ohneKi: true, ohneBriefing: true, beispiele: KEINE_BEISPIELE,

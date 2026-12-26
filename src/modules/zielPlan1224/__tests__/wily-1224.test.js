@@ -74,14 +74,14 @@ describe("les deux gestes", () => {
     const seite = dreiPlaene(STAND, { heute: "2026-11-23", ziel: { baustelle: "X", anzahl: 3, kw: 49 }, rolle: "chefin" });
     expect(r.antwort.saetze[0]).toEqual({ text: "Drei Pläne für X, KW 49: 3 Personen je Schicht, 5 Schichten.", kopf: true });
     expect(r.antwort.saetze.slice(1, 4).map((s) => s.text)).toEqual(seite.plaene.map((p) => `${planSatz(p)}.`));
-    expect(r.antwort.saetze[1].text).toMatch(/^Plan A · Sparsam: 120 Std\. besetzt, 5 von 5 Schichten mit ganzem Team, \d+ eigene Personen/);
+    expect(r.antwort.saetze[1].text).toMatch(/^Plan A · Sparsam: 120 Std\. möglich, 5 von 5 Schichten mit ganzem Team, \d+ eigene Personen/);
     expect(r.antwort.vorschlaege).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"].map((t) => ({ text: t, frage: t })));   // du texte, une seule fois emballé : un objet dans `text` faisait tomber tout le bloc de Wily
     expect(r.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Schicht", "Team"]);
     expect(r.antwort.saetze.map((s) => s.text).join(" ")).not.toMatch(/Testperson/);
   });
   it("dans le fil : trois cartes calmes, chacune dit ce qui la distingue, comme la page ; sans semaine dite, la semaine prise est nommée ; montants selon le droit", async () => {
     const r = await _zielLesenMit(O("Mach mir einen Plan für 3 Mann in X"), { stand: STAND }), g = gliedern(r.antwort), b = g.bloecke[0];
-    expect([b.titel, b.karten.length, b.karten.map((k) => k.name.slice(0, 6))]).toEqual(["", 3, ["Plan A", "Plan B", "Plan C"]]); expect(b.karten[0].pastille).toMatch(/^120 Std\. besetzt$/); expect(b.saetze.map((x) => x.text).join("")).toMatch(/^Bei allen gleich: 5 von 5 Schichten mit ganzem Team/);
+    expect([b.titel, b.karten.length, b.karten.map((k) => k.name.slice(0, 6))]).toEqual(["", 3, ["Plan A", "Plan B", "Plan C"]]); expect(b.karten[0].pastille).toMatch(/^120 Std\. möglich$/); expect(b.saetze.map((x) => x.text).join("")).toMatch(/^Bei allen gleich: 5 von 5 Schichten mit ganzem Team/);
     expect(JSON.stringify(r)).toMatch(/Annahme: KW 48 \(23\.11\.2026 bis 29\.11\.2026\), du hast keine Woche gesagt/); expect(new Set(b.karten.map((k) => k.zeile.split("\n")[0])).size).toBe(3); expect(r.antwort.saetze.map((s) => s.text).join(" ")).not.toMatch(/Testperson/);
     expect(ZIEL.re.test("Mach mir einen Plan für 3 Mann in X")).toBe(true);
     const ohne = await _zielLesenMit({ ...O("Baustelle X, 3 Leute, KW 49"), kontext: { drole: "einsatzleiter", person: { name: "Testleitung" } } }, { stand: STAND }); expect(JSON.stringify(ohne.antwort)).not.toMatch(/Kosten:|€/);

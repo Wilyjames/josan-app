@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { mitZweiter, ohneFehlstart } from "./zweiFragen1225.js";
+import { frageKlar } from "./frageKlar1226.js"; import { mitZweiter, ohneFehlstart } from "./zweiFragen1225.js";
 import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js"; import { auftragGebiet } from "./gebiet1225.js"; import { ohneDatei } from "./listeDatei1224.js"; import { antwortStattFrage, ohneVerb } from "./antwortStattFrage1225.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
@@ -1273,7 +1273,8 @@ export function grammatikErkennen(text, welt = null) {
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
 const BEISPIEL_GEHT = new Map(); beispielPruefer((satz, kontext) => { if (!einsAn()) return true; const k = `${kontext.drole}|${satz}`; if (!BEISPIEL_GEHT.has(k)) BEISPIEL_GEHT.set(k, !frageLesen(satz, kontext, null).refus); return BEISPIEL_GEHT.get(k); });
-export function frageStellen(roh, kontext = null, welt = null) { const text = einsAn() && typeof roh === "string" ? ohneFehlstart(roh) : roh, e = frageEine(text, kontext, welt); return einsAn() ? mitZweiter(text, e, (q) => frageEine(q, kontext, welt)) : e; }   // MA-1 25.12 : zwei Fragen in einem Satz, keine geht verloren
+const namenZuKlar = (w) => { const l = w && w.data && w.data.stammdaten && w.data.stammdaten.mitarbeiter; return Array.isArray(l) ? l.map((m) => m && m.name).filter(Boolean) : []; };
+export function frageStellen(roh, kontext = null, welt = null) { const text = einsAn() && typeof roh === "string" ? frageKlar(ohneFehlstart(roh), { drole: kontext && kontext.drole, namen: namenZuKlar(welt) }) : roh, e = frageEine(text, kontext, welt); return einsAn() ? mitZweiter(text, e, (q) => frageEine(q, kontext, welt)) : e; }   // MA-1 25.12 : zwei Fragen in einem Satz, keine geht verloren
 function frageEine(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragGebiet(text, auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext), kontext, fragenTuer() ? (id) => fragenTuer().werDarf(id, kontext) : null); }
 function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,

@@ -692,7 +692,7 @@ function leseKunden(p, welt) {
   if (!sd) return nichtGemessen(T, ziel);
   if (p.ueberblick) return ueberblickAntwort("Kunden", [], ziel);
   const eigen = Array.isArray(sd.kunden) ? sd.kunden.map((k) => txt(typeof k === "string" ? k : k && typeof k.name === "string" ? k.name : k && k.name && k.name.name)).filter(Boolean) : [];
-  const alle = [...new Set([...KUNDEN_STANDARD, ...eigen])];
+  const alle = [...new Set([...KUNDEN_STANDARD, ...eigen.filter((k) => !k.startsWith("[object"))])];   // A1 26.12 : ein kaputt gespeicherter Name wird nicht vorgelesen
   const kopf = `${zahlWort(alle.length, "Kunde ist", "Kunden sind")} in den Stammdaten.`;
   return antwort(kopf, hat(p, ABSICHT.ZAEHLEN) ? [] : alle.map((k) => ({ text: k, ziel })), { ziel, max: 30 });
 }

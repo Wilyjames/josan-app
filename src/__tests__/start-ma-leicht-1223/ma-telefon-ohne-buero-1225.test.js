@@ -53,7 +53,7 @@ describe("le téléphone du salarié sans les écrans tardifs du bureau", () => 
   });
   it("l'ordre de la liste des groupes suit celui du calcul (rolldown ne garde que la partie entière de `priority`)", () => {
     const alt = process.env.VITE_PERF_MA_LEICHT_1223; process.env.VITE_PERF_MA_LEICHT_1223 = "an"; const g = chunkPlan().gruppen; if (alt === undefined) delete process.env.VITE_PERF_MA_LEICHT_1223; else process.env.VITE_PERF_MA_LEICHT_1223 = alt;
-    const n = g.map((x) => x.name).filter((x) => ["geteilt-lauf", "geteilt-daten", "geteilt-lesen", "geteilt-frage", "geteilt-buero", "geteilt-spaet", "geteilt-spaet-frage"].includes(x)); expect(n).toEqual(["geteilt-lauf", "geteilt-daten", "geteilt-lesen", "geteilt-frage", "geteilt-buero", "geteilt-spaet", "geteilt-spaet-frage"]);
+    const n = g.map((x) => x.name).filter((x) => ["geteilt-gemein-ma", "geteilt-gemein", "geteilt-buero", "geteilt-depot-ma", "geteilt-depot", "geteilt-lage-ma", "geteilt-lage-lauf", "geteilt-lage", "geteilt-app-ma", "geteilt-lauf", "geteilt-daten", "geteilt-lesen", "geteilt-frage", "geteilt-spaet", "geteilt-spaet-frage"].includes(x)); expect(n).toEqual(["geteilt-gemein-ma", "geteilt-gemein", "geteilt-buero", "geteilt-depot-ma", "geteilt-depot", "geteilt-lage-ma", "geteilt-lage-lauf", "geteilt-lage", "geteilt-app-ma", "geteilt-lauf", "geteilt-daten", "geteilt-lesen", "geteilt-frage", "geteilt-spaet", "geteilt-spaet-frage"]);
     for (let i = 1; i < g.length; i++) expect(Math.floor(g[i].priority), g[i].name).toBeLessThanOrEqual(Math.floor(g[i - 1].priority));
   });
   it("sans l'interrupteur (pas de module du bureau) : rien ne change", () => {
