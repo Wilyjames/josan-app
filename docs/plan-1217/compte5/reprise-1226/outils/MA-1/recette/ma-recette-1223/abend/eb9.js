@@ -1,0 +1,4 @@
+const O="/tmp/claude-0/s/053264261257/scratchpad/of-einb/"; const k="plan:week:21.12-27.12.26", w=await kv(k);
+for(const b of w.blocks) for(const z of b.p) for(const t of [0,1,2]) if(z[t]&&/Enno/.test(z[t][1]||"")) z[t]=["","","",""]; await setz(k,w);
+const vf=await kv("state:verf"); vf["enno-sandmark"]={"2026-12-26":"plus","2026-12-29":"plus","2027-01-05":"plus"}; await setz("state:verf",vf);
+const s=await neu("enno2","chauffeur",360),p=s.page; await p.clock.setFixedTime(new Date("2026-12-23T17:00:00+01:00")); await p.reload(); await p.waitForTimeout(5000); await s.geh("/ma/heute"); await p.waitForTimeout(4000); const t=await p.evaluate(()=>document.body.innerText.replace(/\n+/g," | ")); log(t.slice(0,600)," ... ",t.slice(t.search(/Noch offen|Nichts offen/)).slice(0,500)); await p.screenshot({path:O+"enno.png"});
