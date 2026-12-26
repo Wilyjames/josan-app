@@ -115,8 +115,8 @@ export default function Blatt({ woche, setWoche, heute, personen, zeilen, geprue
             {leer ? <p className="wid-leer">{suche ? tt("Niemand mit diesem Namen.") : nurOffen ? tt("Alle sind geprüft.") : tt("Keine Mitarbeiter gelesen.")}</p> : null}</>}
         </div>
         {leiste ? <div className="wid-u" role={leiste.schlecht ? "alert" : "status"} data-schlecht={leiste.schlecht ? "" : undefined}><span>{leiste.text}</span>{leiste.vorher ? <button type="button" onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div> : null}
-        {darf ? <footer className="wid-fu">{geprueft ? <span className="wid-gut">{tt("Woche geprüft")} · {geprueft.von_name} · {berlinDatum(geprueft.am)}</span> : <span>{vorlage.length ? `${vorlage.length} ${tt("wie letzte Woche")}` : n.offen ? `${n.offen} ${tt("noch nicht geprüft")}` : tt("Alle haben eine Antwort.")}</span>}
-          <button type="button" className="wid-ok" disabled={liest || (!!geprueft && !vorlage.length)} onClick={fertig}>{tt("Woche geprüft")}</button></footer> : <footer className="wid-fu"><span>{tt("Nur ansehen. Eintragen kann die Einsatzleitung.")}</span></footer>}
+        {darf ? <footer className="wid-fu">{geprueft ? <span className="wid-gut">{tt("Woche geprüft")} · {geprueft.von_name} · {berlinDatum(geprueft.am)}</span> : <span>{vorlage.length ? `${vorlage.length} ${tt("wie letzte Woche")}` : n.offen ? `${n.offen} ${tt("noch nicht geprüft")}` : personen.length ? tt("Alle haben eine Antwort.") : ""}</span>}
+          <button type="button" className="wid-ok" disabled={liest || !personen.length || (!!geprueft && !vorlage.length)} onClick={fertig}>{tt("Woche geprüft")}</button></footer> : <footer className="wid-fu"><span>{tt("Nur ansehen. Eintragen kann die Einsatzleitung.")}</span></footer>}
       </div>
     </div>);
   return imDokument && typeof document !== "undefined" ? createPortal(blatt, document.body) : blatt;
