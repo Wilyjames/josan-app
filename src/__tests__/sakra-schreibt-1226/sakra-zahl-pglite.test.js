@@ -1,9 +1,9 @@
-// ZWILLING-SMART-4 · 26.12.2026 — 20261226010200 : an wie viele geht es im Sakra-Kanal? Zwei Zahlen, kein Name (PGlite). Alles ERFUNDEN.
+// ZWILLING-SMART-4 · 26.12.2026 — 20261226010700 : an wie viele geht es im Sakra-Kanal? Zwei Zahlen, kein Name (PGlite). Alles ERFUNDEN.
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { weltAufbauen, als } from "../team-t2k/_welt.js";
 import { KANAL_ROLLEN } from "../../modules/ln/kanal.js";
-const NR = "20261226010200_sakra_kanal_wie_viele_1226", J = JSON.stringify; let db; const su = async (s, p = []) => (await db.query(s, p)).rows;
+const NR = "20261226010700_sakra_kanal_wie_viele_1226", J = JSON.stringify; let db; const su = async (s, p = []) => (await db.query(s, p)).rows;
 const zahl = (wer) => als(db, wer, () => db.query("select public.sakra_kanal_zahl() r")).then((x) => x.rows[0].r, (e) => e.code);
 const setze = (key, wert) => su("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [key, J(wert)]);
 const woche = (...z) => ({ tag: "28.12-03.01.27", blocks: [{ a: "Musterstadt", t: ["Musterstadt Gbf"], d: [], p: z.map(([fn, name, id, zweit]) => [[fn, name, "", "", id, "", zweit || ""]]), m: [] }] }), plan = (...z) => setze("plan:week:28.12-03.01.27", woche(...z));

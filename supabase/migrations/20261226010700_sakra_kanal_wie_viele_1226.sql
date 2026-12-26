@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261226010200 · AN WIE VIELE GEHT ES IM SAKRA-KANAL (26.12.2026, ordre de COORD)
+-- 20261226010700 · AN WIE VIELE GEHT ES IM SAKRA-KANAL (26.12.2026, ordre de COORD)
 -- =============================================================================
 -- CONSTAT : avant d'écrire à un groupe, la personne doit voir à combien de personnes son message part. Pour les groupes et « Alle Mitarbeiter »
 --  l'app le sait déjà ; pour le Sakra-Kanal, rien ne le disait.
@@ -7,7 +7,7 @@
 --  · sakras : les fiches qui portent une Schicht 150, 175, 325 ou 350 (la règle de sakra_kanal_ich) ET ont un compte Mitarbeiter actif ;
 --  · buero  : les comptes Disposition actifs de profil lnb, chefin, teamleiter, einsatzleiter ou master (ln/kanal.js#KANAL_ROLLEN).
 -- QUI : un Sakra (sakra_kanal_ich), ou l'un de ces profils du bureau ; tout autre : 42501.
--- INVERSE : supabase/rollback/20261226010200_sakra_kanal_wie_viele_1226_inverse.sql. Rejouable. Après 20261226010100.
+-- INVERSE : supabase/rollback/20261226010700_sakra_kanal_wie_viele_1226_inverse.sql. Rejouable. Après 20261226010100.
 -- BANC : src/__tests__/sakra-schreibt-1226/sakra-zahl-pglite.test.js
 -- =============================================================================
 create or replace function public.sakra_kanal_zahl()

@@ -1,6 +1,6 @@
 # team:wily_aus_chat_1225 — « Wily damit beauftragen » dans un chat (ZWILLING-SMART-4, 25.12.2026)
 
-**Clé** : `read_from["team:wily_aus_chat_1225"] = "an"`, avec `josan:wily_plattform_1224` = "an" (la fenêtre « Wily »). Aucune migration ; avec `20261226010200` (`sakra_kanal_zahl`), le Sakra-Kanal dit aussi à combien de personnes le texte part.
+**Clé** : `read_from["team:wily_aus_chat_1225"] = "an"`, avec `josan:wily_plattform_1224` = "an" (la fenêtre « Wily »). Aucune migration ; avec `20261226010700` (`sakra_kanal_zahl`), le Sakra-Kanal dit aussi à combien de personnes le texte part.
 Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade.jsx`, `JosanTiroir.jsx`, `wirt1224.js`.
 
 **Empfehlung: an.**
