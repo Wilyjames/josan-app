@@ -6,6 +6,7 @@
 // ============================================================
 import { ort, KANAL, VERSION, PROFILE } from '../geste/vertrag.js'
 import { wegTitel } from '../josan/antwort.js'
+import { alsGetan } from '../vorschlagWort.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), TAG = /^\d{4}-\d{2}-\d{2}$/
 const hm = (min) => new Date(min * 60000).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' })
@@ -44,6 +45,6 @@ export function wegUebernehmen(f, o, b, { ruf = `josan-weg-${Date.now()}` } = {}
   // le reste à la main (conducteur à nommer …) ; le lit est déjà dit plus haut, personne par personne
   for (const h of L(o.hand)) { const t = String((h && h.text) || '').trim(); if (t && PROFILE.includes(h.profil) && !/^Im Wochenplan (eintragen|austauschen):/.test(t) && !(/^Unterkunft suchen/.test(t) && offen.some((x) => x.profil === 'unterkunft'))) dazu({ profil: h.profil, text: t }) }
   const faelltAus = L(((K.faelle || {})[f.id] || {}).ev).filter((e) => e && e.art === 'ausfall' && TAG.test(e.von) && TAG.test(e.bis)).map((e) => ({ name: name(L(K.p)[Number(String(e.personId).slice(1))]), von: e.von, bis: e.bis })).filter((x) => x.name)
-  const weg = L(o.p).length === 1 && !L(o.f).length && name(o.p[0]) ? `${name(o.p[0])} springt ein` : wegTitel(o)
-  return { kanal: KANAL, v: VERSION, art: 'uebernehmen', ruf, titel: `${f.ti || 'Bester Weg'}: ${weg}`.slice(0, 120), grund: String(o.satz || ''), ...(Number.isFinite(K.jetzt) ? { stand: new Date(K.jetzt * 60000).toISOString() } : {}), fall: String(f.id).slice(0, 200), weg: weg.slice(0, 160), schichten, faelltAus, offen }
+  const weg = L(o.p).length === 1 && !L(o.f).length && name(o.p[0]) ? `${name(o.p[0])} könnte einspringen` : wegTitel(o)
+  return { kanal: KANAL, v: VERSION, art: 'uebernehmen', ruf, titel: `${f.ti || 'Bester Weg'}: ${weg}`.slice(0, 120), grund: String(o.satz || ''), ...(Number.isFinite(K.jetzt) ? { stand: new Date(K.jetzt * 60000).toISOString() } : {}), fall: String(f.id).slice(0, 200), weg: alsGetan(weg).slice(0, 160), schichten, faelltAus, offen }
 }
