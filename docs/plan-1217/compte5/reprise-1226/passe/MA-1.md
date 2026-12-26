@@ -221,3 +221,16 @@ Ordre transmis par COORD sans texte exact dans le fichier du Chef : remettre dan
 3. Construire ensuite « ce qui change » pour les suites : c'est ce qui rendra la conversation fluide, comme le Chef le demande.
 4. Réunir les portes en **une seule voie**, comme COORD l'a demandé à S5 : chaque lecteur propose avec sa force, un seul endroit choisit. Beaucoup de mes réparations n'existent que parce que plusieurs portes parlent l'une avant l'autre.
 5. Pour le micro, mesurer avec de vraies voix. Toutes mes mesures sont faites sur du texte.
+
+## 16. État du 26.12.2026, 15:00 (nouveau compte)
+| Travail | sha · branche | État |
+|---|---|---|
+| Lot « un mot ne fait pas une Meldung » (partie 4) | 4d23dd9549ab18fe4da21e9116edcca0d73a311f · c4/ma-1-halb-1226 | Suite de Wily : 12 896 verts avant la dernière retouche (« gefunden »), 7 668 verts après dans les dossiers touchés. 1 777 questions : 0 perdue avant la retouche ; la mesure d'après tourne. **Reste** : rejeu dans l'app construite, puis la ligne dans FILE-LOTS. Pas encore à poser. |
+| Fonction « ce qui change dans une suite » | cf8758e55a9a9b74965442ef49d45b647f36ff2f · c4/ma-was-aendert-1226 (sur fb6948d4811) | 34 essais verts. `src/modules/assistent/wasAendert1226.js`. **Personne ne l'appelle encore** : elle attend un lecteur qui donne les 16 types de S1. |
+
+**La fonction** : `wasAendert(art, folge, davor, { woerter, letzte, offen, jetzt })`. `davor` est la phrase d'avant, complète : l'app doit garder la phrase composée. Le contrat est écrit en tête du fichier.
+**Mesure sur suites-1, 2 et 3, type donné** : 269 sur 293 exactes pour les six types à valeur nette (autre jour, personne, lieu, chose, correction, même ordre) avec tag_dazu ; wert 24 sur 81 ; nur 11 sur 41 ; les « bezug » en partie. Réglée sur ces mêmes lignes : pas un examen. Outils : `outils/MA-1/suiten/`.
+**À savoir** : j'ai vu une vingtaine de lignes « Heldout = ja » de `outils/S1/messung/folgesaetze-erste-messung.tsv` avant la demande de S1 ; dit à S1. Je n'ai pas ouvert `gardees-NE-PAS-ENTRAINER`.
+**Trouvé, pour MA-3** : « Bin eingeschlafen und hab den Faden verloren » demande si quelqu'un est en danger (112).
+**Pièges** : le premier git fetch du dépôt prend plus de cinq minutes ; un clone `--depth 1` de sa branche prend 90 secondes, mais `komplemente.mjs` y demande d'abord `git fetch --depth=1 origin c8df5beecde52e0155b71b0b6f275f20b99043f1`. Dans une expression avec `iu`, `\p{Lu}` prend aussi les minuscules.
+**Ensuite** : brancher la fonction dans AssistentFrage dès que COORD a les poids, puis la partie 5, points 3 à 7.

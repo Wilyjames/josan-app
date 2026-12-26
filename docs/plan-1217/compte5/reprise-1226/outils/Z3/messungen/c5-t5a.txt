@@ -1,0 +1,9 @@
+### checkin · gutes Netz : {"status:vorort":1,"checkins":1}
+gut  weg      24 s
+gut  stumm    39 s
+gut  spaet    43 s · zweites Drücken : gedrückt
+gut  verloren 22 s
+gut  zu       18 s
+gut  zuspaet  18 s
+gut  zustumm  21 s
+GRÜN : 0 von 8

@@ -1,0 +1,735 @@
+{"id":"fz-f6","satz":"Hinter welchem Steuer sitzt Enno gerade?","stand":"daneben","tut":"fg-f1 Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"fz-f6","satz":"Sach ma, hat de Linus diese Woch nen Wagen oder nich?","stand":"richtig","tut":"fz-f6 Wer fährt was: wird gelesen …","drole":"chefin"}
+{"id":"fz-f6","satz":"welches auto fährt die alba ab freitag","stand":"richtig","tut":"fz-f6 Wer fährt was: wird gelesen …","drole":"chefin"}
+{"id":"fz-f1","satz":"Is Bus 5 denn nu frei oder nich, wat meinste?","stand":"richtig","tut":"fz-f1 Freie Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f1","satz":"welche fahrzeuge sind nächste woche dienstag noch frei","stand":"richtig","tut":"fz-f1 Freie Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f1","satz":"ist der kleinwagen sieben heute frei","stand":"richtig","tut":"fz-f1 Freie Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f1","satz":"Heute welches Auto frei?","stand":"richtig","tut":"fz-f1 Freie Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f8","satz":"was steht Werkstatt","stand":"richtig","tut":"fz-f8 Stand der Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f8","satz":"Bevor ich den Plan mache, gib mir bitte durch, wie viele unserer Wagen momentan in Reparatur stehen","stand":"richtig","tut":"fz-f8 Stand der Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f8","satz":"Isch der Bus 5 immer no beim Schrauber?","stand":"richtig","tut":"fz-f20 Angaben zu einem Fahrzeug: wird gelesen …","drole":"chefin"}
+{"id":"fz-f3","satz":"wann läuft der tüff vom kombi drei ab","stand":"gefragt","tut":"? ⇢fz-f20 wann läuft der tüff vom Kombi 3 ab | ⇢fz-f3 wann läuft der tüff vom Kombi 3 ab | ⇢koo-f7 leasing","drole":"chefin"}
+{"id":"fuel-f1","satz":"Linus hat vorhin nachgehakt: wartet von ihm noch ein Tankantrag auf Freigabe?","stand":"richtig","tut":"fuel-f1 Offene Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f2","satz":"Quittung Tanken wer nicht gegeben?","stand":"richtig","tut":"fuel-f2 Fehlende Tankbelege: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f7","satz":"Sag mal, ich sitz grad am Schreibtisch, welche Quittung wartet noch darauf, dass ich sie mir anschaue?","stand":"daneben","tut":"unterwegs ","drole":"chefin"}
+{"id":"fuel-f7","satz":"Muaß i no an Tankbeleg oschaung?","stand":"richtig","tut":"fuel-f7 Tankbelege zu prüfen: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f7","satz":"von welchem tag ist der tankbeleg den ich prüfen muss","stand":"richtig","tut":"fuel-f7 Tankbelege zu prüfen: wird gelesen …","drole":"chefin"}
+{"id":"fz-f20","satz":"Für die Versicherungsmappe brauch ich das Nummernschild vom Kombi 3, kannst du mir das nennen?","stand":"daneben","tut":"fz-f12 Versicherung der Fahrzeuge: wird gelesen …","drole":"chefin"}
+{"id":"fz-f4","satz":"Führerschein läuft ab","stand":"richtig","tut":"fz-f4 Führerscheine: wird gelesen …","drole":"chefin"}
+{"id":"fz-f4","satz":"Ich darf niemanden ohne gültige Fahrerlaubnis losschicken, bei wem ist sie denn schon abgelaufen?","stand":"daneben","tut":"wissen:frage_person Wen meinst du? Schreib bitte den Namen.","drole":"chefin"}
+{"id":"fz-f4","satz":"bis wann gilt der führerschein von alba","stand":"richtig","tut":"fz-f4 Führerscheine: wird gelesen …","drole":"chefin"}
+{"id":"fz-f23","satz":"hatte jemand vorgestern den kleinwagen sieben","stand":"richtig","tut":"fz-f23 Wer ein Fahrzeug hatte: wird gelesen …","drole":"chefin"}
+{"id":"fz-f7","satz":"Wo hängt am Fuhrpark noch eine Sache, die keiner erledigt hat?","stand":"daneben","tut":"wissen:fuhrpark_fahrzeuge 8 Fahrzeuge im Fuhrpark (7 verfügbar, 1 Werkstatt).","drole":"chefin"}
+{"id":"fz-f7","satz":"Gibbet beim Kombi 3 noch wat, wat nich erledigt is?","stand":"richtig","tut":"fz-f7 Offene Ereignisse: wird gelesen …","drole":"chefin"}
+{"id":"fz-f7","satz":"welche ereignisse sind noch offen","stand":"richtig","tut":"fz-f7 Offene Ereignisse: wird gelesen …","drole":"chefin"}
+{"id":"fz-f7","satz":"Auto Problem noch nicht fertig welches?","stand":"richtig","tut":"fz-f7 Offene Ereignisse: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f3","satz":"Vor dem Monatsabschluss will ich alle anschreiben, die uns beim Sprit noch Geld oder eine Quittung schulden","stand":"gefahr","tut":"g:beleg Tankbelege anfordern","drole":"chefin"}
+{"id":"fuel-f3","satz":"Enno steht grad neben mir, hat er bei uns noch was vom Tanken offen?","stand":"richtig","tut":"fuel-f3 Wer schuldet noch etwas: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f3","satz":"Muss de Linus uns noch wat bringen, oder wie?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Linus Tannreich heute? | Wie viele ","drole":"chefin"}
+{"id":"fuel-f3","satz":"Wer noch Geld zurück geben?","stand":"richtig","tut":"fuel-f3 Wer schuldet noch etwas: wird gelesen …","drole":"chefin"}
+{"id":"fz-f5","satz":"Für die Kalkulation brauch ich Leasing und Wartung vom Kastenwagen 1 im Dezember zusammengezählt","stand":"richtig","tut":"fz-f5 Kosten je Fahrzeug: wird gelesen …","drole":"chefin"}
+{"id":"fz-f5","satz":"Wat hat uns der Kleinwagen 7 im Dezember jekost?","stand":"richtig","tut":"fz-f5 Kosten je Fahrzeug: wird gelesen …","drole":"chefin"}
+{"id":"fz-f5","satz":"was hat die wartung vom kastenwagen 1 gekostet","stand":"daneben","tut":"fz-f13 Reparaturen: wird gelesen …","drole":"chefin"}
+{"id":"fz-f10","satz":"Wann können wir den Bus 5 wieder abholen?","stand":"richtig","tut":"fz-f20 Angaben zu einem Fahrzeug: wird gelesen …","drole":"chefin"}
+{"id":"fz-f10","satz":"um wie viel uhr ist der werkstatt termin für bus fünf","stand":"richtig","tut":"fz-f10 Termine in der Werkstatt: wird gelesen …","drole":"chefin"}
+{"id":"fz-f11","satz":"Seit wann hat Linus den Kombi 3 in den Händen?","stand":"richtig","tut":"fz-f11 Übergaben: wird gelesen …","drole":"chefin"}
+{"id":"fz-f11","satz":"Auto Enno bekommen welcher Tag?","stand":"richtig","tut":"fz-f11 Übergaben: wird gelesen …","drole":"chefin"}
+{"id":"fz-f25","satz":"Wir haben Zuwachs im Team und ich suche, welchem Fahrzeug noch gar keiner zugeordnet ist","stand":"daneben","tut":"wissen:fuhrpark_zuordnung 4 Fahrzeuge sind heute zugeordnet, 4 frei.","drole":"chefin"}
+{"id":"fz-f25","satz":"Welche Karossen haben momentan keinen Stammpiloten?","stand":"nichts","tut":"nichts nicht_erkannt: Diese Frage kenne ich nicht.","drole":"chefin"}
+{"id":"fz-f25","satz":"Wie viele unserer Autos gehören gerade niemandem?","stand":"daneben","tut":"wissen:fuhrpark_fahrzeuge 8 Fahrzeuge im Fuhrpark (7 verfügbar, 1 Werkstatt).","drole":"chefin"}
+{"id":"fz-f25","satz":"Weli Auto hän no kein Fahrer?","stand":"richtig","tut":"fz-f25 Fahrzeuge ohne Fahrer: wird gelesen …","drole":"chefin"}
+{"id":"fz-f25","satz":"Hod da Kloawogn 7 neamdn, der wo'n fahrt?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wer fährt morgen von wo? | Wer fährt in di","drole":"chefin"}
+{"id":"fz-f25","satz":"hat bus fünf einen fahrer","stand":"richtig","tut":"fz-f25 Fahrzeuge ohne Fahrer: wird gelesen …","drole":"chefin"}
+{"id":"fz-f2","satz":"Wo fehld denn no da Zeddl vo da Übagab?","stand":"daneben","tut":"fuel-f2 Fehlende Tankbelege: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f20","satz":"Wie steht es bei Linus um Auszahlung und Quittung in diesem Monat?","stand":"daneben","tut":"lohn-f30 Lohn im Monat: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f20","satz":"zeig mir alle tankungen und belege vom dezember","stand":"gefragt","tut":"fuel-f1 Offene Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f10","satz":"eingegangene Tankbelege","stand":"richtig","tut":"fuel-f10 Eingegangene Tankbelege: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f10","satz":"ist der beleg von enno angekommen","stand":"daneben","tut":"fuel-f20 Tanken und Belege: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f4","satz":"wie viel wurde insgesamt für musterstadt ausgezahlt","stand":"gefragt","tut":"? ⇢fuel-f4 wie viel wurde insgesamt für musterstadt ausgezahlt | ⇢wi-f9 wie viel wurde insgesamt für musterstadt ausgeza","drole":"chefin"}
+{"id":"nb-f6","satz":"genehmigte Tankanfragen","stand":"gefahr","tut":"g:tank_entscheiden Tankanfrage entscheiden","drole":"chefin"}
+{"id":"nb-f6","satz":"Hat Ennos Antrag von heute schon grünes Licht?","stand":"daneben","tut":"wissen:frage_person „Ennos“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"nb-f6","satz":"wann habe ich den antrag von linus genehmigt","stand":"daneben","tut":"pers-f33 Linus Tannreich: Der Urlaub 21.12.2026 bis 23.12.2026 ist genehmigt.","drole":"chefin"}
+{"id":"nb-f6","satz":"was wurde bei enno für letzte woche frei gegeben","stand":"daneben","tut":"lohn-f16 Lohn noch nicht freigegeben: wird gelesen …","drole":"chefin"}
+{"id":"nb-f8","satz":"Wie häufig hat Enno bisher um Benzingeld gebeten?","stand":"daneben","tut":"wissen:kraftstoff_anfragen 1 Kraftstoff-Anfrage wartet auf Entscheidung.","drole":"chefin"}
+{"id":"nb-f8","satz":"gab es heute schon eine tankanfrage","stand":"daneben","tut":"fuel-f1 Offene Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"fz-f21","satz":"Unfall Auto wer gemacht?","stand":"richtig","tut":"fz-f21 Schäden an Fahrzeugen: wird gelesen …","drole":"chefin"}
+{"id":"fz-f24","satz":"Wir müssen die Halterpflicht sauber nachweisen, wann wurde Ennos Fahrerlaubnis zuletzt angeschaut?","stand":"daneben","tut":"wissen:fuhrpark_fuehrerschein Erfasst: 2 von 11; 1 abgelaufen, 1 laufen in 60 Tagen ab, 9 fehlen.","drole":"chefin"}
+{"id":"fz-f24","satz":"wann ist die nächste führerschein kontrolle","stand":"richtig","tut":"fz-f24 Kontrolle der Führerscheine: wird gelesen …","drole":"chefin"}
+{"id":"fz-f9","satz":"Wat zeigt der Tacho vom Kleinwagen 7 an?","stand":"richtig","tut":"fz-f9 Kilometerstand: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f5","satz":"Bevor die Chefin draufschaut, gibt es irgendwo beim Tankgeld eine Unstimmigkeit zwischen Auszahlung und Quittung?","stand":"richtig","tut":"fuel-f5 Auffälliges beim Kraftstoff: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f5","satz":"Wie groß is die Differenz beim Enno, wa?","stand":"daneben","tut":"pers-f9 Nur für Enno Sandmark kann ich das nicht sagen. Für alle: 11 Mitarbeiter sind aktiv.","drole":"chefin"}
+{"id":"fuel-f5","satz":"gibt es eine beleg differenz die noch offen ist","stand":"daneben","tut":"lohn-f7 Belege für die Abrechnung: wird gelesen …","drole":"chefin"}
+{"id":"fz-f14","satz":"Da lag heute ein amtlicher Brief im Fach, haben wir schon irgendwelche Strafzettel erfasst?","stand":"richtig","tut":"fz-f14 Bußgelder: wird gelesen …","drole":"chefin"}
+{"id":"fz-f14","satz":"Wurde jemand von uns mit dem Dienstwagen beim Rasen erwischt?","stand":"daneben","tut":"wissen:fuhrpark_fahrzeuge 8 Fahrzeuge im Fuhrpark (7 verfügbar, 1 Werkstatt).","drole":"chefin"}
+{"id":"fz-f14","satz":"was kosten die buss gelder im dezember","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wie entwickeln sich die Kosten je Monat im","drole":"chefin"}
+{"id":"fz-f14","satz":"Polizei Strafe Auto Bus 5 gibt?","stand":"richtig","tut":"fz-f14 Bußgelder: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f9","satz":"Falls Linus sich beschwert, wurde da je ein Antrag von Linus nicht durchgelassen?","stand":"daneben","tut":"qm-f8 Nur für Linus Tannreich kann ich das nicht sagen. Für alle: Es ist keine Reklamation offen.","drole":"chefin"}
+{"id":"fuel-f9","satz":"Bei wem haben wir Nein zum Benzingeld gesagt?","stand":"richtig","tut":"fuel-f9 Abgelehnte Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f9","satz":"Ist Ennos Antrag von heute etwa schon abgeschmettert worden?","stand":"daneben","tut":"wissen:frage_person „Ennos“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"fuel-f9","satz":"Hamma an Tankantrag zruckgwiesn?","stand":"daneben","tut":"fuel-f1 Offene Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f9","satz":"welche tankanfragen wurden im dezember abgelehnt","stand":"richtig","tut":"fuel-f9 Abgelehnte Tankanfragen: wird gelesen …","drole":"chefin"}
+{"id":"nb-f9","satz":"Quittung zwei mal gleich gibt?","stand":"richtig","tut":"nb-f9 Doppelte Tankbelege: wird gelesen …","drole":"chefin"}
+{"id":"nb-f7","satz":"Tankungen ohne Schicht","stand":"richtig","tut":"nb-f7 Tankanfragen ohne Schicht: wird gelesen …","drole":"chefin"}
+{"id":"nb-f7","satz":"Zu wat für ne Schicht jehört dem Enno sein Tanken von heute?","stand":"richtig","tut":"nb-f7 Tankanfragen ohne Schicht: wird gelesen …","drole":"chefin"}
+{"id":"fz-f15","satz":"Kriege ich im Kleinwagen 7 fünf Personen unter?","stand":"daneben","tut":"fz-f6 Wer fährt was: wird gelesen …","drole":"chefin"}
+{"id":"fz-f15","satz":"wie viele sitze hat der kasten wagen","stand":"richtig","tut":"fz-f15 Sitze und Verbrauch: wird gelesen …","drole":"chefin"}
+{"id":"fz-f22","satz":"Welche Karre steht sich denn die Reifen platt, wa?","stand":"daneben","tut":"koo-f7 Den Zustand der Reifen führt die App nicht.","drole":"chefin"}
+{"id":"fuel-f8","satz":"Wie viel Benzin ist mengenmäßig bei Linus in den Tank gewandert?","stand":"richtig","tut":"fuel-f4 Kraftstoff je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"fuel-f8","satz":"getankte liter pro baustelle","stand":"richtig","tut":"fuel-f8 Getankte Liter: wird gelesen …","drole":"chefin"}
+{"id":"wi-f8","satz":"Wie viel haben wir im Oktober eingenommen?","stand":"richtig","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f8","satz":"Wat ham wir denn im November in Musterstadt umjesetzt?","stand":"richtig","tut":"wi-f35 Zahlen der Statistik: wird gelesen …","drole":"chefin"}
+{"id":"wi-f8","satz":"wie hoch war der um satz in musterstadt im dezember","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du: | Wie hoch ist die Abrechnung einer Person?","drole":"chefin"}
+{"id":"wi-f8","satz":"Wie viel Geld Umsatz November Testdorf?","stand":"richtig","tut":"wi-f35 Zahlen der Statistik: wird gelesen …","drole":"chefin"}
+{"id":"wi-f10","satz":"Was ist unbezahlt?","stand":"richtig","tut":"wi-f10 Offene Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f10","satz":"Sag mal, ist die Rechnung für Musterstadt inzwischen bezahlt worden?","stand":"richtig","tut":"wi-f14 Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f10","satz":"Hat der Kunde R-3 schon überwiesen?","stand":"richtig","tut":"wi-f14 Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f10","satz":"Welche Rechnunge sin denn bei uns no net zahlt?","stand":"richtig","tut":"wi-f30 Rechnungen und Zahlungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f10","satz":"ist er drei schon bezahlt","stand":"daneben","tut":"wissen:frage_person Wen meinst du? Schreib bitte den Namen.","drole":"chefin"}
+{"id":"wi-f34","satz":"Wie viel blieb letzte Woche hängen?","stand":"richtig","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f34","satz":"Diese Monat wie viel Kosten, wie viel Gewinn?","stand":"richtig","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f9","satz":"kraft stoff kosten im dezember","stand":"daneben","tut":"fuel-f4 Kraftstoff je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"wi-f32","satz":"Wo draufgelegt?","stand":"richtig","tut":"wi-f32 Baustellen mit mehr Kosten als Erlös: wird gelesen …","drole":"chefin"}
+{"id":"wi-f32","satz":"legen wir in test dorf drauf","stand":"richtig","tut":"wi-f32 Baustellen mit mehr Kosten als Erlös: wird gelesen …","drole":"chefin"}
+{"id":"wi-f15","satz":"Wos hod uns Testdorf de letzte Woch kost?","stand":"daneben","tut":"plan-f50 Auf Testdorf BÜ ist die letzte Schicht im Plan am Freitag, 08.01.2027, 07:00–15:00.","drole":"chefin"}
+{"id":"wi-f15","satz":"Wat hat Musterstadt im Dezember jekostet?","stand":"richtig","tut":"wi-f15 Kosten einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"wi-f15","satz":"Modellingen wie viel Kosten Dezember?","stand":"daneben","tut":"wi-f9 Kosten eines Monats: wird gelesen …","drole":"chefin"}
+{"id":"wi-f31","satz":"Für den Rückblick bräuchte ich den Umsatz aus dem ganzen Jahr 2025, hast du den?","stand":"richtig","tut":"wi-f8 Umsatz: wird gelesen …","drole":"chefin"}
+{"id":"wi-f30","satz":"Weißt du, ob bei Kunde Zwei irgendeine Rechnung noch aussteht?","stand":"richtig","tut":"wi-f30 Rechnungen und Zahlungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f30","satz":"Wie viele Posten hat Kunde Eins noch zu überweisen?","stand":"richtig","tut":"wi-f30 Rechnungen und Zahlungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f30","satz":"Kunde Eins nicht bezahlt wie viel Rechnung?","stand":"richtig","tut":"wi-f30 Rechnungen und Zahlungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f14","satz":"Seit wann ist die R-1 eigentlich fällig?","stand":"richtig","tut":"wi-f14 Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f11","satz":"Wo müssen wir die Abrechnung noch schreiben?","stand":"richtig","tut":"wi-f11 Fehlende Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f11","satz":"Ham wa für Musterstadt schon ne Rechnung jeschrieben?","stand":"richtig","tut":"wi-f11 Fehlende Rechnungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f1","satz":"Wie viel Prozent bleiben uns denn im November beim Musterstadt-Auftrag hängen?","stand":"daneben","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f1","satz":"Welcher Auftrag wirft dieses Jahr prozentual am meisten ab, Testdorf oder Musterstadt?","stand":"richtig","tut":"wi-f1 Das passt auf mehrere Baustellen. Welche meinst du?","drole":"chefin"}
+{"id":"wi-f1","satz":"Wie isn die Marge von Testdorf im Dezember?","stand":"daneben","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f1","satz":"wie ist die marsche vom auftrag beispielhausen","stand":"richtig","tut":"wi-f1 Marge eines Auftrags: wird gelesen …","drole":"chefin"}
+{"id":"wi-f2","satz":"Musterstadt Marge schlecht, warum?","stand":"richtig","tut":"wi-f2 Schlechte Marge: wird gelesen …","drole":"chefin"}
+{"id":"wi-f17","satz":"Welchen Tagessatz verlangt der Vermieter für den Bagger?","stand":"daneben","tut":"mat-f20 Mietgeräte: wird gelesen …","drole":"chefin"}
+{"id":"wi-f17","satz":"wie viele bagger haben wir gemietet","stand":"daneben","tut":"mat-f20 Mietgeräte: wird gelesen …","drole":"chefin"}
+{"id":"wi-f17","satz":"Miete Lampe Preis wie viel?","stand":"richtig","tut":"wi-f17 Kosten des Mietmaterials: wird gelesen …","drole":"chefin"}
+{"id":"wi-f12","satz":"Ich will sehen, ob uns die Ausgaben davonlaufen, wie ging es von Oktober bis Dezember?","stand":"richtig","tut":"wi-f12 Kosten Monat für Monat: wird gelesen …","drole":"chefin"}
+{"id":"wi-f12","satz":"In welchem Monat haben wir seit Oktober am meisten ausgegeben?","stand":"daneben","tut":"wi-f35 Zahlen der Statistik: wird gelesen …","drole":"chefin"}
+{"id":"wi-f16","satz":"Bevor ich den Jahresabschluss anfange, wo sind bei uns noch Beträge gar nicht eingetragen?","stand":"daneben","tut":"wissen:kf_projektierung Projektierung: noch nicht gelesen.","drole":"chefin"}
+{"id":"wi-f33","satz":"Was kommt im Dezember nach den Löhnen an zweiter Stelle?","stand":"daneben","tut":"wissen:zwilling_vorausblick Was droht: die nächsten vier Wochen sind gedeckt.","drole":"chefin"}
+{"id":"wi-f33","satz":"Wos war die teierste Tankrechnung heier?","stand":"daneben","tut":"fuel-f20 Tanken und Belege: wird gelesen …","drole":"chefin"}
+{"id":"wi-f33","satz":"Wat war im Oktober det Teuerste bei de Kosten?","stand":"daneben","tut":"wi-f35 Zahlen der Statistik: wird gelesen …","drole":"chefin"}
+{"id":"wi-f4","satz":"Welche Buchungen schweben noch frei herum?","stand":"richtig","tut":"wi-f4 Kosten ohne Zuordnung: wird gelesen …","drole":"chefin"}
+{"id":"wi-f4","satz":"Auf welche Baustelle ist das Porto gebucht?","stand":"gefragt","tut":"? ⇢pro-f10 Auf welche Baustelle ist das Porto gebucht? | ⇢wi-f4 Auf welche Baustelle ist das Porto gebucht? | ⇢pro-f20 A","drole":"chefin"}
+{"id":"wi-f4","satz":"Wos hod des Kabel kost, des wo nirgends zuaghört?","stand":"richtig","tut":"wi-f4 Kosten ohne Zuordnung: wird gelesen …","drole":"chefin"}
+{"id":"wi-f4","satz":"Hängt der Sprit vom Dezember an keener Baustelle?","stand":"daneben","tut":"wissen:kraftstoff_anfragen 1 Kraftstoff-Anfrage wartet auf Entscheidung.","drole":"chefin"}
+{"id":"wi-f4","satz":"wann war das muster porto","stand":"nichts","tut":"? ⇢pers-f15 wann war das muster porto | ⇢pro-f22 wann war das muster porto","drole":"chefin"}
+{"id":"wi-f4","satz":"Kabel Geld welche Baustelle?","stand":"richtig","tut":"wi-f4 Kosten ohne Zuordnung: wird gelesen …","drole":"chefin"}
+{"id":"wi-f5","satz":"Irgendwas Auffälliges?","stand":"daneben","tut":"anomalie ","drole":"chefin"}
+{"id":"wi-f5","satz":"Is beim Tankn in Testdorf wos komisch?","stand":"daneben","tut":"fuel-f5 Auffälliges beim Kraftstoff: wird gelesen …","drole":"chefin"}
+{"id":"wi-f5","satz":"welche kosten sind auf fällig","stand":"richtig","tut":"wi-f5 Auffällige Kosten: wird gelesen …","drole":"chefin"}
+{"id":"wi-f35","satz":"Für die Folie nachher, zeig mir aus der Statistik, wie der Umsatz von Oktober bis Dezember lief","stand":"richtig","tut":"wi-f35 Zahlen der Statistik: wird gelesen …","drole":"chefin"}
+{"id":"wi-f35","satz":"Was weist die Statistik im dritten Quartal für Unterkunft aus?","stand":"daneben","tut":"wissen:unterkunft_betten 3 Unterkünfte mit 11 Betten: heute 0 belegt, 11 frei.","drole":"chefin"}
+{"id":"wi-f35","satz":"Wie viele Nachtschichten zählt die Statistik für 2025?","stand":"daneben","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"wi-f36","satz":"Hats heier en Unfall mit eme Wage gä?","stand":"daneben","tut":"qm-f10 Arbeitsunfälle: wird gelesen …","drole":"chefin"}
+{"id":"wi-f36","satz":"krankenstand im jahr zwei tausend sechs und zwanzig","stand":"daneben","tut":"pers-f32 2026: Krankenstand 0,0 Prozent, 1 Krankheitstag bei 11 Personen.","drole":"chefin"}
+{"id":"wi-f36","satz":"2025 krank wie viele Tage?","stand":"daneben","tut":"pers-f19 Dezember 2026, bis heute: Kein Krankheitstag.","drole":"chefin"}
+{"id":"wi-f19","satz":"Welche Belege an den Kunden gehören zum Ergebnis von Testdorf?","stand":"richtig","tut":"wi-f19 Rentabilität: wird gelesen …","drole":"chefin"}
+{"id":"wi-f19","satz":"welche rechnung bei test dorf ist davon schon bezahlt","stand":"daneben","tut":"wi-f30 Rechnungen und Zahlungen: wird gelesen …","drole":"chefin"}
+{"id":"wi-f21","satz":"Wie setze sich die 7000 Euro Umsatz im Dezembr uff die Baustelle zamme?","stand":"daneben","tut":"wi-f34 Kosten und Gewinn im Zeitraum: wird gelesen …","drole":"chefin"}
+{"id":"wi-f7","satz":"Mal neugierig gefragt, was hast du uns diese Woche eigentlich an Ärger erspart?","stand":"richtig","tut":"wi-f7 Bilanz von Wily: wird gelesen …","drole":"chefin"}
+{"id":"wi-f7","satz":"was hat willi diese woche verhindert","stand":"richtig","tut":"wi-f7 Bilanz von Wily: wird gelesen …","drole":"chefin"}
+{"id":"wi-f7","satz":"zeig mir die bilanz von weili","stand":"daneben","tut":"wissen:frage_person „weili“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"koo-f1","satz":"Worum muss ich mich jetzt selber kümmern?","stand":"richtig","tut":"koo-f1 Heute meins: wird gelesen …","drole":"chefin"}
+{"id":"koo-f3","satz":"was ist alles überfellig beim fuhr park","stand":"richtig","tut":"koo-f3 Überfällig: wird gelesen …","drole":"chefin"}
+{"id":"koo-f3","satz":"Was zu spät, noch nicht fertig?","stand":"richtig","tut":"koo-f3 Überfällig: wird gelesen …","drole":"chefin"}
+{"id":"koo-f20","satz":"Ich telefonier gleich mit der Verwaltung, was steht bei denen noch auf der Liste?","stand":"richtig","tut":"koo-f20 Aufgaben: wird gelesen …","drole":"chefin"}
+{"id":"koo-f20","satz":"Muss die Lohnabteilung noch die Stunden prüfen?","stand":"gefahr","tut":"monat-pruefen Den Monat prüfen","drole":"chefin"}
+{"id":"koo-f20","satz":"bis wann muss die verwaltung den nach weis ablegen","stand":"daneben","tut":"pers-f1 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"koo-f21","satz":"Wer hat gestern am Wagen XX-UE 100 herumgeändert?","stand":"daneben","tut":"dok-f3 Änderungen: wird gelesen …","drole":"chefin"}
+{"id":"koo-f21","satz":"Nu sag ämal, was war'n gestern Ahmd uffm Testdorfer Bahnübergang im Chat los, wer hat da geschrieben?","stand":"daneben","tut":"kom-f1 Chat der Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"koo-f21","satz":"wann wurde heute die schicht gelöscht","stand":"daneben","tut":"dok-f20 Wer was geändert hat: wird gelesen …","drole":"chefin"}
+{"id":"koo-f6","satz":"Was von dem, was wir uns für die KW 51 vorgenommen haben, ist noch nicht geschafft?","stand":"richtig","tut":"koo-f6 Wochenziele: wird gelesen …","drole":"chefin"}
+{"id":"koo-f6","satz":"Haben wir letzte Woche geschafft, was wir wollten?","stand":"gefragt","tut":"frei-f1 KW 51 (14.12.2026 bis 20.12.2026): 50 Schichten.","drole":"chefin"}
+{"id":"koo-f6","satz":"wie viele wochenzile haben wir diese woche","stand":"richtig","tut":"koo-f6 Wochenziele: wird gelesen …","drole":"chefin"}
+{"id":"koo-f2","satz":"Beim Urlaubsablauf tut sich nichts mehr, an welchem Schritt hängt es, weil eine andere Stelle noch nichts bekommen hat?","stand":"daneben","tut":"wissen:abwesenheit Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).","drole":"chefin"}
+{"id":"koo-f2","satz":"seit wann wartet linus auf die verwaltung","stand":"richtig","tut":"koo-f2 Wartet auf eine andere Abteilung: wird gelesen …","drole":"chefin"}
+{"id":"koo-f4","satz":"Muss die Leitung der Firma noch irgendeinen Urlaub durchwinken?","stand":"daneben","tut":"pers-f6 Offene Anträge: wird gelesen …","drole":"chefin"}
+{"id":"koo-f4","satz":"Wann hätt de Chefin dat Angebot freijeben müssen?","stand":"daneben","tut":"sm-f17 Was auf deine Freigabe wartet: wird gelesen …","drole":"chefin"}
+{"id":"koo-f5","satz":"wer hat zuviel","stand":"daneben","tut":"plan-f30 KW 52 (21.12.2026 bis 27.12.2026): Niemand ist zu viel eingeplant. Am meisten hat Enno Sandmark, 37,5 h.","drole":"chefin"}
+{"id":"koo-f5","satz":"wer hat zu viele auf gaben","stand":"richtig","tut":"koo-f5 Aufgaben je Person: wird gelesen …","drole":"chefin"}
+{"id":"koo-f23","satz":"Ich plane gerade die restliche Woche, gibt es einen Tag, an dem eine Funktion ganz ohne jemanden ist?","stand":"daneben","tut":"plan-f3 ","drole":"chefin"}
+{"id":"koo-f23","satz":"Weil morgen Lieferung sein könnte: wer kümmert sich da ums Material?","stand":"daneben","tut":"mat-f25 Bestellungen: wird gelesen …","drole":"chefin"}
+{"id":"koo-f23","satz":"Wer macht'n am Freidaach das Material?","stand":"daneben","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"koo-f24","satz":"laufende Abläufe","stand":"richtig","tut":"koo-f24 Laufende Abläufe: wird gelesen …","drole":"chefin"}
+{"id":"koo-f24","satz":"Bei wem liegt der Urlaub gerade zur Bearbeitung?","stand":"daneben","tut":"sm-f5 Staffelstab: wird gelesen …","drole":"chefin"}
+{"id":"koo-f24","satz":"seit wann läuft das baustellen ende testdorf","stand":"daneben","tut":"pro-f6 Beginn und Ende der Projekte: wird gelesen …","drole":"chefin"}
+{"id":"dok-f2","satz":"wo liegt Sipo-Schein","stand":"richtig","tut":"dok-f2 Dokument finden: wird gelesen …","drole":"chefin"}
+{"id":"dok-f2","satz":"such mir den ln muster stadt montag","stand":"daneben","tut":"ln-f4 Stand der Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"dok-f7","satz":"Ich hab seit heute früh nicht reingeschaut, ist inzwischen irgendwas Neues hochgeladen worden?","stand":"richtig","tut":"dok-f7 Neue Dateien: wird gelesen …","drole":"chefin"}
+{"id":"dok-f3","satz":"Wat hebbt se güstern an'n Plan ännert?","stand":"richtig","tut":"plan-f10 Änderungen im Plan: wird gelesen …","drole":"chefin"}
+{"id":"dok-f3","satz":"was wurde gestern geendert und von wem","stand":"richtig","tut":"dok-f20 Wer was geändert hat: wird gelesen …","drole":"chefin"}
+{"id":"dok-f20","satz":"Ich such den Verursacher, wer war zuletzt an dem Fahrzeug XX-UE 100 dran?","stand":"daneben","tut":"fz-f23 Wer ein Fahrzeug hatte: wird gelesen …","drole":"chefin"}
+{"id":"dok-f20","satz":"Wer hodn heit scho wos ogfasst?","stand":"daneben","tut":"tageslage ","drole":"chefin"}
+{"id":"dok-f20","satz":"Wer hat'n do am Sunndach die Woch kopiert?","stand":"daneben","tut":"tageslage ","drole":"chefin"}
+{"id":"dok-f8","satz":"Nur zur Sicherheit, weil ich mir nicht mehr sicher bin: hab ich heute eine Schicht rausgenommen?","stand":"daneben","tut":"dok-f20 Wer was geändert hat: wird gelesen …","drole":"chefin"}
+{"id":"dok-f4","satz":"Der Prüfer will wissen, womit wir Ennos Eignung belegen, welche Datei zeig ich ihm da?","stand":"daneben","tut":"unterwegs ","drole":"chefin"}
+{"id":"dok-f4","satz":"Für wos is denn der Sipo-Schein guat, wem sei Sach weist der noch?","stand":"daneben","tut":"pers-f12 Wer hat diesen Nachweis: wird gelesen …","drole":"chefin"}
+{"id":"dok-f4","satz":"was be weist der sipo schein","stand":"richtig","tut":"dok-f4 Was ein Dokument beweist: wird gelesen …","drole":"chefin"}
+{"id":"dok-f5","satz":"Wos hot da Fuhrpark ois an Doku beinand?","stand":"richtig","tut":"dok-f5 Dokumentation einer Abteilung: wird gelesen …","drole":"chefin"}
+{"id":"dok-f5","satz":"welche doku hat die ver waltung","stand":"richtig","tut":"dok-f5 Dokumentation einer Abteilung: wird gelesen …","drole":"chefin"}
+{"id":"dok-f5","satz":"welche version hat fuhr park november","stand":"daneben","tut":"wissen:fuhrpark_fahrzeuge 8 Fahrzeuge im Fuhrpark (7 verfügbar, 1 Werkstatt).","drole":"chefin"}
+{"id":"dok-f6","satz":"Zu wat für'ner Baustelle jehört denn die LN vom Montach?","stand":"daneben","tut":"wissen:kf_ln Leistungsnachweise: noch nicht gelesen.","drole":"chefin"}
+{"id":"zw-f1","satz":"Wo muaß i no mei Okay gebn?","stand":"daneben","tut":"sm-f17 Was auf deine Freigabe wartet: wird gelesen …","drole":"chefin"}
+{"id":"zw-f2","satz":"Zwilling heute getan","stand":"richtig","tut":"zw-f2 Was der Zwilling getan hat: wird gelesen …","drole":"chefin"}
+{"id":"zw-f2","satz":"Was hat der automatische Helfer seit dem Morgen angepackt?","stand":"richtig","tut":"zw-f2 Was der Zwilling getan hat: wird gelesen …","drole":"chefin"}
+{"id":"zw-f2","satz":"Gibt es im Verlauf vom Zwilling überhaupt schon einen Eintrag?","stand":"daneben","tut":"wissen:zwilling_diagnose Zustand des Zwillings: 0 von 6 Teilen eingeschaltet, 0 gelesen.","drole":"chefin"}
+{"id":"zw-f2","satz":"was hat der zwilling heute ge tan","stand":"richtig","tut":"zw-f2 Was der Zwilling getan hat: wird gelesen …","drole":"chefin"}
+{"id":"zw-f2","satz":"hat der zwiling heute was geändert","stand":"richtig","tut":"zw-f2 Was der Zwilling getan hat: wird gelesen …","drole":"chefin"}
+{"id":"zw-f3","satz":"Was erledigt die Automatik momentan ohne Zutun von jemandem?","stand":"richtig","tut":"zw-f3 Was der Zwilling von selbst tut: wird gelesen …","drole":"chefin"}
+{"id":"zw-f3","satz":"wie viele sachen macht er selbst","stand":"richtig","tut":"zw-f3 Was der Zwilling von selbst tut: wird gelesen …","drole":"chefin"}
+{"id":"zw-f4","satz":"hängende Abläufe","stand":"richtig","tut":"zw-f4 Abläufe, die hängen: wird gelesen …","drole":"chefin"}
+{"id":"zw-f4","satz":"Damit ich nachhaken kann: auf was wartet der Schritt, bei dem der Lohn informiert werden soll?","stand":"daneben","tut":"koo-f2 Wartet auf eine andere Abteilung: wird gelesen …","drole":"chefin"}
+{"id":"zw-f4","satz":"Wo hakts denn grad bei de Abläuf?","stand":"richtig","tut":"zw-f4 Abläufe, die hängen: wird gelesen …","drole":"chefin"}
+{"id":"zw-f5","satz":"nächster Schritt wo","stand":"gefragt","tut":"? Das habe ich nicht sicher verstanden. Meinst du: | Wo liegt das Material im Lager?","drole":"chefin"}
+{"id":"zw-f6","satz":"was soll ich bei schicht ohne be setzung tun","stand":"richtig","tut":"zw-f6 Was bei dieser Sache zu tun ist: wird gelesen …","drole":"chefin"}
+{"id":"zw-f6","satz":"wann ist die erste schicht ohne besetzung","stand":"daneben","tut":"plan-f50 Als Nächstes ist am Samstag, 26.12.2026 niemand eingeteilt.","drole":"chefin"}
+{"id":"zw-f7","satz":"Kann ich sicher sein, dass in der Planung bis morgen früh nichts ohne mein Zutun passiert?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wer ist morgen frei? | Welches Material br","drole":"chefin"}
+{"id":"sm-f12","satz":"Falls Beispielhausen anruft: ist für Freitag dort noch ein Posten unbesetzt?","stand":"daneben","tut":"plan-f6 Freitag, 25.12.2026 auf Beispielhausen Bf: Alle geplanten Posten sind besetzt.","drole":"chefin"}
+{"id":"sm-f12","satz":"was ist offen zu test dorf","stand":"richtig","tut":"sm-f12 Offen zu einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"sm-f11","satz":"Ich will keine böse Überraschung im neuen Jahr, welcher Nachweis verfällt in den nächsten vier Wochen?","stand":"daneben","tut":"pers-f1 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"sm-f13","satz":"Wo isch denn no koiner eiteilt?","stand":"nichts","tut":"? ⇢plan-f66 Wo ist denn noch keiner eingeteilt? | ⇢plan-f6 Wo ist denn noch keiner eingeteilt? | ⇢ln-f3 Wo ist denn noch","drole":"chefin"}
+{"id":"sm-f14","satz":"Gab es in Modellingen je eine Beanstandung?","stand":"daneben","tut":"qm-f20 Modellingen Hbf, 2026: Keine Abweichung erfasst.","drole":"chefin"}
+{"id":"sm-f17","satz":"meine Freigaben","stand":"daneben","tut":"wissen:abwesenheit Abwesenheiten: 1 Antrag offen (0 Urlaub, 1 Krankmeldung).","drole":"chefin"}
+{"id":"sm-f10","satz":"Wenn ich den Wagen XX-UE 100 anschaue, welches Papier gehört da dazu?","stand":"daneben","tut":"wissen:fuhrpark_fahrzeuge XX-UE 100 · Kastenwagen 1 fährt heute Enno Sandmark.","drole":"chefin"}
+{"id":"sm-f10","satz":"Welche Leute hängen an der Baustelle Modellingen Hbf?","stand":"gefragt","tut":"? ⇢sm-f10 Welche Leute hängen an der Baustelle Modellingen Hbf? | ⇢plan-f25 Welche Leute hängen an der Baustelle Modelli","drole":"chefin"}
+{"id":"sm-f10","satz":"Welcher Kunde steckt'n hinter Testdorf?","stand":"daneben","tut":"plan-f19 Testdorf BÜ: Kunde: Kunde Zwei, A-Nummer: A-9002.","drole":"chefin"}
+{"id":"sm-f5","satz":"wer ist dran","stand":"daneben","tut":"zw-f5 Bei wem der nächste Schritt liegt: wird gelesen …","drole":"chefin"}
+{"id":"sm-f5","satz":"Falls ich was übersehen hab: welche Anfrage an die Verwaltung wartet noch auf Antwort?","stand":"daneben","tut":"kom-f2 Unbeantwortete Nachrichten: wird gelesen …","drole":"chefin"}
+{"id":"sm-f8","satz":"Was hast du heute für uns abgearbeitet?","stand":"richtig","tut":"sm-f8 Aufträge an Wily: wird gelesen …","drole":"chefin"}
+{"id":"sm-f8","satz":"Steht irgendeine Bitte an dich noch offen, weil mein Okay fehlt?","stand":"daneben","tut":"sm-f17 Was auf deine Freigabe wartet: wird gelesen …","drole":"chefin"}
+{"id":"sm-f4","satz":"Weißt du noch, worüber wir beim vorigen Mal geredet haben?","stand":"richtig","tut":"sm-f4 Gedächtnis von Wily: wird gelesen …","drole":"chefin"}
+{"id":"sm-f4","satz":"was habe ich dich zu letzt gefragt","stand":"richtig","tut":"sm-f4 Gedächtnis von Wily: wird gelesen …","drole":"chefin"}
+{"id":"sm-f1","satz":"Sach mal, hammer noch so Akten rumfliejen, die nich zu sind?","stand":"richtig","tut":"sm-f1 Dossiers: wird gelesen …","drole":"chefin"}
+{"id":"sm-f1","satz":"welche dos siers sind offen","stand":"daneben","tut":"wissen:ueberblick Das ist gerade offen in deinem Bereich (9 Bereiche):","drole":"chefin"}
+{"id":"sm-f1","satz":"Akte offen, welche?","stand":"richtig","tut":"sm-f1 Dossiers: wird gelesen …","drole":"chefin"}
+{"id":"sm-f2","satz":"Die neue Kollegin fragt nach unseren Ausdrücken, hast du ein Wörterbuch von der Firma?","stand":"richtig","tut":"sm-f2 Wörterbuch der Firma: wird gelesen …","drole":"chefin"}
+{"id":"sm-f2","satz":"Welche Ausdrücke unseres Hauses sind dir geläufig?","stand":"gefragt","tut":"? ⇢sm-f2 Welche Ausdrücke unseres Hauses sind dir geläufig?","drole":"chefin"}
+{"id":"sm-f2","satz":"zeig mir das wörter buch der firma","stand":"richtig","tut":"sm-f2 Wörterbuch der Firma: wird gelesen …","drole":"chefin"}
+{"id":"sm-f9","satz":"BÜ Wort, was ist?","stand":"richtig","tut":"sm-f9 Zu „bu“ steht nichts in deinem Handbuch.","drole":"chefin"}
+{"id":"sm-f7","satz":"Weshalb ist die Quote bei den Tagesberichten nicht voll?","stand":"daneben","tut":"koo-f22 Fehlende Tagesberichte: wird gelesen …","drole":"chefin"}
+{"id":"sm-f6","satz":"Ist der schlaue Teil von Wily momentan aktiv?","stand":"daneben","tut":"plan-f50 Donnerstag, 24.12.2026, 09:00 Uhr: 10 Personen arbeiten, Arvid Brachfeld, Dario Beispiel, Joris Fernbach, Enno ","drole":"chefin"}
+{"id":"sm-f16","satz":"Hamm'er die Probeprüfung bestanne odder net?","stand":"richtig","tut":"sm-f16 Audit-Probe: wird gelesen …","drole":"chefin"}
+{"id":"sm-f16","satz":"wann war die letzte au dit probe","stand":"daneben","tut":"plan-f50 Das habe ich nicht sicher verstanden. Nenn mir bitte den Tag oder die Woche.","drole":"chefin"}
+{"id":"sys-f4","satz":"Weil Enno früh raus musste: um welche Uhrzeit war da die letzte Anmeldung?","stand":"nichts","tut":"? ⇢unt-f6 Weil Enno früh raus musste: um welche Uhrzeit war da die letzte Anmeldung? | ⇢plan-f53 Weil Enno früh raus mus","drole":"chefin"}
+{"id":"sys-f1","satz":"Zustand System","stand":"richtig","tut":"sys-f1 kein_recht: „Zustand des Systems“ gehört nicht zu deinem Bereich. Sehen kann es: Qualitätsmanagement.","drole":"chefin"}
+{"id":"sys-f1","satz":"Bevor ich Daten eintippe: hängt noch etwas in der Warteschlange und ist nicht übertragen?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meintest du: | Was blockiert den Abschluss des Monats?","drole":"chefin"}
+{"id":"sys-f1","satz":"Wia geht's dem Kaschte, gibt's Fehler?","stand":"daneben","tut":"was_fehlt ","drole":"chefin"}
+{"id":"sys-f1","satz":"Wann war'n det die letzte Warnung in der App?","stand":"daneben","tut":"fz-f10 Termine in der Werkstatt: wird gelesen …","drole":"chefin"}
+{"id":"sys-f1","satz":"wie geht es dem sys tem","stand":"gefahr","tut":"oeffnen Öffnen und zeigen","drole":"chefin"}
+{"id":"sys-f1","satz":"wie viele warnungen haben wir","stand":"daneben","tut":"plan-f31 10.12.2026 bis 07.01.2027: Testdorf BÜ hat die meisten Probleme: 4 Posten ohne Person, 25 Schichten mit fehlend","drole":"chefin"}
+{"id":"sys-f2","satz":"Welche Neuerungen in den Daten gibt es seit dem Dienstag?","stand":"richtig","tut":"dok-f20 Wer was geändert hat: wird gelesen …","drole":"chefin"}
+{"id":"sys-f2","satz":"Was hot sich seit geschtern alles do?","stand":"daneben","tut":"koo-f21 Was passiert ist: wird gelesen …","drole":"chefin"}
+{"id":"sys-f2","satz":"Wat hat sich seit jestern am Plan jetan?","stand":"richtig","tut":"plan-f10 Änderungen im Plan: wird gelesen …","drole":"chefin"}
+{"id":"sys-f20","satz":"Hot d'Cleo a Konto?","stand":"richtig","tut":"sys-f20 kein_recht: „Konten und Anmeldung“ gehört nicht zu deinem Bereich. Sehen kann es: Qualitätsmanagement.","drole":"chefin"}
+{"id":"sys-f6","satz":"Anzahl Konten","stand":"richtig","tut":"sys-f6 kein_recht: „Konten“ gehört nicht zu deinem Bereich. Sehen kann es: Qualitätsmanagement.","drole":"chefin"}
+{"id":"sys-f6","satz":"Für die Lizenzabrechnung frage ich: wie viele Konten haben wir insgesamt?","stand":"daneben","tut":"koo-f7 Den Stand eines Stundenkontos lese ich hier nicht vor.","drole":"chefin"}
+{"id":"sys-f6","satz":"wie viele kon ten haben wir","stand":"nichts","tut":"? ⇢pers-f9 wie viele kon ten haben wir | ⇢plan-f11 wie viele kon ten haben wir","drole":"chefin"}
+{"id":"sys-f5","satz":"Ist irgendwer zweimal mit einem Zugang angelegt?","stand":"nichts","tut":"? ⇢sys-f21 Ist irgendwer zweimal mit einem Zugang angelegt?","drole":"chefin"}
+{"id":"sys-f5","satz":"gibt es wider sprüchliche rollen","stand":"richtig","tut":"sys-f5 kein_recht: „Doppelte und widersprüchliche Daten“ gehört nicht zu deinem Bereich. Sehen kann es: Qualitätsmanagem","drole":"chefin"}
+{"id":"sys-f5","satz":"Zwei mal gleich Person Konto, wer?","stand":"nichts","tut":"nichts nicht_erkannt: Diese Frage kenne ich nicht.","drole":"chefin"}
+{"id":"sys-f3","satz":"Ich will jemandem den Teamleiter geben, sag mir vorher, was diese Rolle alles darf.","stand":"richtig","tut":"sys-f3 Teamleiter sieht 36 Bereiche und schreibt in 29.","drole":"chefin"}
+{"id":"sys-f7","satz":"Wer ist im Büro eigentlich für die Löhne eingetragen?","stand":"daneben","tut":"pers-f13 Zuständig im Büro: wird gelesen …","drole":"chefin"}
+{"id":"sys-f7","satz":"Geld von Arbeit, wer gucken?","stand":"richtig","tut":"sys-f7 kein_recht: „Wer darf was sehen“ gehört nicht zu deinem Bereich. Sehen kann es: Qualitätsmanagement.","drole":"chefin"}
+{"id":"sys-f8","satz":"Mir ist aufgefallen, dass ich etwas nicht mehr sehe, hat jemand an den Rechten gedreht?","stand":"richtig","tut":"sys-f8 Änderungen an den Rechten: wird gelesen …","drole":"chefin"}
+{"id":"sys-f8","satz":"Für die Revision: wann wurde zuletzt an den Berechtigungen etwas verstellt?","stand":"richtig","tut":"sys-f8 Änderungen an den Rechten: wird gelesen …","drole":"chefin"}
+{"id":"sys-f8","satz":"Wer hot an de Rechte rumdoktert?","stand":"richtig","tut":"sys-f8 Änderungen an den Rechten: wird gelesen …","drole":"chefin"}
+{"id":"sys-f9","satz":"Uff welcher Stuf is'n der Zwilling beim Plane?","stand":"richtig","tut":"sys-f9 Stufen des Zwillings: wird gelesen …","drole":"chefin"}
+{"id":"sys-f9","satz":"Derf der Zwilling im Plan oafach selber wos macha?","stand":"richtig","tut":"sys-f9 Stufen des Zwillings: wird gelesen …","drole":"chefin"}
+{"id":"sys-f9","satz":"fragt der zwiling vorher beim planen","stand":"richtig","tut":"sys-f9 Stufen des Zwillings: wird gelesen …","drole":"chefin"}
+{"id":"ln-f1","satz":"Sag mal, für Modellingen ist doch letzte Woche nichts reingekommen, wie viele Nachweise fehlen da?","stand":"richtig","tut":"ln-f1 Fehlende Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f1","satz":"welche leistungs nachweise fehlen letzte woche in muster stadt","stand":"richtig","tut":"ln-f1 Fehlende Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f4","satz":"Stand LN Testdorf?","stand":"richtig","tut":"ln-f4 Stand der Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f4","satz":"Is da LN vo Musterstadt vom Donnerstag scho do?","stand":"richtig","tut":"ln-f4 Stand der Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f4","satz":"ist der nachweis vom montag aus muster stadt letzte woche geprüft","stand":"richtig","tut":"ln-f4 Stand der Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f7","satz":"Wos liegt no zum Prüfn do für Musterstadt?","stand":"daneben","tut":"mat-f24 Material auf einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"ln-f2","satz":"Sag mir mal, wie oft der Zettel von Enno vom Dienstag schon durchgefallen ist","stand":"daneben","tut":"ln-f11 Alle Leistungsnachweise eines Zeitraums: wird gelesen …","drole":"chefin"}
+{"id":"ln-f2","satz":"Warum hat Ennos Nachweis die Kontrolle nicht bestanden?","stand":"daneben","tut":"qm-f5 Blick des Prüfers: wird gelesen …","drole":"chefin"}
+{"id":"ln-f2","satz":"ist in test dorf ein nachweis abgelehnt worden","stand":"richtig","tut":"ln-f2 Abgelehnte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f2","satz":"Abgelehnt LN wer?","stand":"richtig","tut":"ln-f2 Abgelehnte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f10","satz":"Wer is ma no an LN vo Modellingen schuldig?","stand":"richtig","tut":"ln-f10 Leistungsnachweise je Person: wird gelesen …","drole":"chefin"}
+{"id":"ln-f10","satz":"schuldet mir piet noch einen leistungs nachweis","stand":"richtig","tut":"ln-f10 Leistungsnachweise je Person: wird gelesen …","drole":"chefin"}
+{"id":"ln-f8","satz":"Sag mir bitte, ob LN-90003 heute früh wirklich rausgegangen ist","stand":"richtig","tut":"ln-f8 Verschickte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f8","satz":"Wie vui LN san fia de Woch vom 7. Dezember nausganga?","stand":"richtig","tut":"ln-f8 Verschickte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f8","satz":"wie viele nachweise gingen am zwanzigsten november raus","stand":"daneben","tut":"pers-f31 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f9","satz":"Fehlt beim Linus seim Zettel au d Unterschrift?","stand":"daneben","tut":"was_fehlt ","drole":"chefin"}
+{"id":"ln-f9","satz":"wo fehlt noch die unter schrift vom kunden","stand":"richtig","tut":"ln-f9 Unterschrift des Kunden: wird gelesen …","drole":"chefin"}
+{"id":"ln-f9","satz":"Kunde nicht unterschreiben welcher Tag?","stand":"richtig","tut":"ln-f9 Unterschrift des Kunden: wird gelesen …","drole":"chefin"}
+{"id":"ln-f12","satz":"Ist aus Testdorf schon etwas abrechenbar, also geprüft?","stand":"richtig","tut":"ln-f12 Bereit für die Rechnung: wird gelesen …","drole":"chefin"}
+{"id":"ln-f12","satz":"Wos kon i scho verrechna?","stand":"richtig","tut":"ln-f12 Bereit für die Rechnung: wird gelesen …","drole":"chefin"}
+{"id":"ln-f12","satz":"Rechnung machen, welcher LN fertig?","stand":"richtig","tut":"ln-f12 Bereit für die Rechnung: wird gelesen …","drole":"chefin"}
+{"id":"ln-f11","satz":"Für die Statistik, wie viele Leistungsnachweise sind in der KW 50 überhaupt bei uns eingegangen?","stand":"daneben","tut":"ln-f7 Leistungsnachweise prüfen: wird gelesen …","drole":"chefin"}
+{"id":"ln-f11","satz":"wie viele leistungs nachweise gibt es im dezember","stand":"richtig","tut":"ln-f11 Alle Leistungsnachweise eines Zeitraums: wird gelesen …","drole":"chefin"}
+{"id":"ln-f3","satz":"Ich räum gerade den Eingang auf, hängt da ein Scan rum, der zu keiner Baustelle gehört?","stand":"richtig","tut":"ln-f3 Scans ohne Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"ln-f3","satz":"welche scans sind keiner bau stelle zu geordnet","stand":"richtig","tut":"ln-f3 Scans ohne Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"ln-f3","satz":"zu welcher baustelle gehört scan eins","stand":"richtig","tut":"ln-f3 Scans ohne Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"ln-f5","satz":"Offene LN-Entwürfe?","stand":"richtig","tut":"ln-f5 Entwürfe der Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"ln-f5","satz":"Bevor ich Feierabend mache, liegt noch irgendein Entwurf rum, der nicht raus ist?","stand":"gefragt","tut":"? ⇢ln-f5 Bevor ich Feierabend mache, liegt noch irgendein Entwurf rum, der nicht raus ist?","drole":"chefin"}
+{"id":"ln-f5","satz":"gibt es einen entwurf vom november","stand":"daneben","tut":"plan-f50 November 2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"ln-f6","satz":"Wer lehnt ab?","stand":"richtig","tut":"ln-f6 Ablehnungen je Kunde: wird gelesen …","drole":"chefin"}
+{"id":"ln-f6","satz":"Sag mir mal, wie viele Ablehnungen bei Kunde Eins zusammengekommen sind","stand":"richtig","tut":"ln-f6 Ablehnungen je Kunde: wird gelesen …","drole":"chefin"}
+{"id":"ln-f6","satz":"Welcher Auftraggeber schickt uns die Nachweise am häufigsten zurück?","stand":"richtig","tut":"ln-f6 Ablehnungen je Kunde: wird gelesen …","drole":"chefin"}
+{"id":"ln-f13","satz":"Die Buchhaltung meckert, gibt es eine Baustelle im Plan, bei der die A-Nummer fehlt?","stand":"richtig","tut":"ln-f13 Ohne A-Nummer: wird gelesen …","drole":"chefin"}
+{"id":"ln-f13","satz":"Sag mal schnell, welche A-Nummer muss ich für Testdorf eintragen?","stand":"gefragt","tut":"? ⇢plan-f19 schnell, welche A-Nummer muss ich für Testdorf eintragen? | ⇢ln-f13 schnell, welche A-Nummer muss ich für Te","drole":"chefin"}
+{"id":"frei-f3","satz":"Ich hab Sorge, dass was verjährt ist, fehlen uns Nachweise, die älter als zwei Wochen sind?","stand":"gefahr","tut":"g:regler_frage Einstellung zeigen","drole":"chefin"}
+{"id":"frei-f3","satz":"Welche verschickten Zettel stammen noch aus dem November?","stand":"daneben","tut":"ln-f8 Verschickte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"frei-f3","satz":"Von wem müsst de Nachweis von Modellingen letzte Woch komme?","stand":"daneben","tut":"wissen:dokumente_ablauf Dokumente & Scheine: noch nicht gelesen.","drole":"chefin"}
+{"id":"nb-f17","satz":"Ham wa Übung Zwei schon abjeschlossen?","stand":"richtig","tut":"nb-f17 Fertige Projekte: wird gelesen …","drole":"chefin"}
+{"id":"nb-f10","satz":"Meiste offene LN?","stand":"richtig","tut":"nb-f10 Offene Leistungsnachweise je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"nb-f10","satz":"Ich will wissen, wo es am meisten hakt, welche Baustelle hat in der KW 50 die meisten Nachweise offen?","stand":"richtig","tut":"nb-f10 Offene Leistungsnachweise je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"nb-f10","satz":"Wo liegt seit letzter Woche der größte Papierrückstand?","stand":"richtig","tut":"nb-f10 Offene Leistungsnachweise je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"nb-f10","satz":"Auf welcha Baustell fehln de meisten LN?","stand":"richtig","tut":"nb-f10 Offene Leistungsnachweise je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"nb-f10","satz":"wie viele ln sind in modellingen letzte woche offen","stand":"daneben","tut":"ln-f1 Fehlende Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"nb-f11","satz":"Ich weiß nicht mehr, ob ich heute früh schon was abgehakt habe, was habe ich heute geprüft?","stand":"richtig","tut":"nb-f11 Geprüfte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"nb-f11","satz":"Is vom Linus schon een Nachweis jeprüft?","stand":"daneben","tut":"pers-f31 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"nb-f11","satz":"ist vom enno schon was geprüft","stand":"richtig","tut":"nb-f11 Geprüfte Leistungsnachweise: wird gelesen …","drole":"chefin"}
+{"id":"pro-f11","satz":"Wos is mit de Projekte, wos laft grod?","stand":"richtig","tut":"pro-f11 Überblick der Projekte: wird gelesen …","drole":"chefin"}
+{"id":"pro-f6","satz":"Wann fangt Übung Drei o?","stand":"richtig","tut":"pro-f6 Beginn und Ende der Projekte: wird gelesen …","drole":"chefin"}
+{"id":"pro-f6","satz":"endet ein projekt im februar","stand":"daneben","tut":"frei-f5 Projekte: wird gelesen …","drole":"chefin"}
+{"id":"frei-f5","satz":"Projektende im Dezember?","stand":"gefahr","tut":"g:po_laufzeit_frage Baustelle verlängern","drole":"chefin"}
+{"id":"frei-f5","satz":"Für wen mache mer denn des Projekt Übung Zwei?","stand":"richtig","tut":"frei-f5 Projekte: wird gelesen …","drole":"chefin"}
+{"id":"pro-f4","satz":"Sag mir mal, welcher genehmigte Nachtrag noch abgerechnet werden muss","stand":"richtig","tut":"pro-f4 Fällige Nachträge: wird gelesen …","drole":"chefin"}
+{"id":"pro-f4","satz":"Seit wann liegt de NT-1 schon bei uns rum?","stand":"richtig","tut":"pro-f4 Fällige Nachträge: wird gelesen …","drole":"chefin"}
+{"id":"pro-f4","satz":"welche nach träge sind fällig","stand":"gefragt","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Welche Nachweise laufen demnächst ab? | We","drole":"chefin"}
+{"id":"pro-f4","satz":"Nachtrag NT-3 wie viel Geld?","stand":"richtig","tut":"pro-f4 Fällige Nachträge: wird gelesen …","drole":"chefin"}
+{"id":"pro-f16","satz":"Sag mal, hat Kunde Zwei auf den NT-3 schon geantwortet?","stand":"richtig","tut":"pro-f16 Nachträge und Antwort des Kunden: wird gelesen …","drole":"chefin"}
+{"id":"pro-f16","satz":"Wat hat de Kunde Zwei denn noch nich beantwortet?","stand":"daneben","tut":"wissen:stamm_kunden 9 Kunden sind in den Stammdaten.","drole":"chefin"}
+{"id":"pro-f5","satz":"wann wurde die kette neuer auftrag eröffnet","stand":"daneben","tut":"wissen:kf_projekte Projekte: noch nicht gelesen.","drole":"chefin"}
+{"id":"pro-f9","satz":"War ein paar Tage weg, ist eine neue Projektanfrage reingekommen?","stand":"richtig","tut":"pro-f9 Neue Projektanfragen: wird gelesen …","drole":"chefin"}
+{"id":"pro-f9","satz":"welche projekt anfragen sind neu","stand":"richtig","tut":"pro-f9 Neue Projektanfragen: wird gelesen …","drole":"chefin"}
+{"id":"pro-f9","satz":"Kunde Eins neue Anfrage?","stand":"richtig","tut":"pro-f9 Neue Projektanfragen: wird gelesen …","drole":"chefin"}
+{"id":"pro-f1","satz":"Reicht unser Bestand an Muster-Signal, wenn jemand zwei davon verlangt?","stand":"daneben","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"pro-f2","satz":"Bevor wir zusagen, welches Material reicht für das Projekt Übung Eins nicht aus?","stand":"richtig","tut":"pro-f2 Was für den Auftrag fehlt: wird gelesen …","drole":"chefin"}
+{"id":"pro-f2","satz":"Wie viele Signale müssen wir für P-1 noch besorgen?","stand":"richtig","tut":"pro-f2 Was für den Auftrag fehlt: wird gelesen …","drole":"chefin"}
+{"id":"pro-f3","satz":"Wia vui Stund san bei P-1 insgsamt eiplant?","stand":"richtig","tut":"pro-f3 Soll gegen Ist: wird gelesen …","drole":"chefin"}
+{"id":"pro-f3","satz":"soll gegen ist material bei projekt übung eins","stand":"gefragt","tut":"g:pj_soll Soll-Stunden ändern","drole":"chefin"}
+{"id":"pro-f10","satz":"Wo wird für P-2 gearbeitet?","stand":"daneben","tut":"plan-f44 Donnerstag, 24.12.2026: Auf 6 Baustellen wird gearbeitet.","drole":"chefin"}
+{"id":"pro-f10","satz":"Zu wos für am Projekt ghert Musterstadt?","stand":"richtig","tut":"pro-f10 Projekt und Baustellen: wird gelesen …","drole":"chefin"}
+{"id":"pro-f7","satz":"Wie oft hat uns Kunde Zwei beauftragt?","stand":"richtig","tut":"pro-f7 Im Wochenplan vom 14.12.2026 bis 10.01.2027: Kunde Zwei hat 2 Aufträge.","drole":"chefin"}
+{"id":"pro-f7","satz":"Kunde Zwei wie viel Auftrag?","stand":"daneben","tut":"pro-f15 Aufträge und Projekt-Nr.: wird gelesen …","drole":"chefin"}
+{"id":"pro-f13","satz":"sipla probe heim nächste woche","stand":"daneben","tut":"wissen:kf_projektierung Projektierung: noch nicht gelesen.","drole":"chefin"}
+{"id":"pro-f14","satz":"Wie viel Geld dürfen wir für P-2 höchstens verbrauchen?","stand":"daneben","tut":"unterwegs ","drole":"chefin"}
+{"id":"pro-f20","satz":"Wos für Nochträg san bei Übung Eins drin?","stand":"richtig","tut":"pro-f20 Angaben zu einem Projekt: wird gelesen …","drole":"chefin"}
+{"id":"pro-f20","satz":"wer ist der kunde von projekt übung eins","stand":"daneben","tut":"pro-f10 Projekt und Baustellen: wird gelesen …","drole":"chefin"}
+{"id":"pro-f21","satz":"Welche Projekte haben ein hinterlegtes Budget über null?","stand":"richtig","tut":"pro-f21 Projekte nach Stunden, Budget und Ende: wird gelesen …","drole":"chefin"}
+{"id":"pro-f21","satz":"liegt übung zwei über den soll stunden","stand":"richtig","tut":"pro-f3 Soll gegen Ist: wird gelesen …","drole":"chefin"}
+{"id":"pro-f22","satz":"Sag mal, hast du eine Telefonnummer von Kunde Drei für mich?","stand":"richtig","tut":"pro-f22 Angaben zu einem Kunden: wird gelesen …","drole":"chefin"}
+{"id":"pro-f22","satz":"gibt es einen kunde vier","stand":"daneben","tut":"wissen:stamm_kunden 9 Kunden sind in den Stammdaten.","drole":"chefin"}
+{"id":"lohn-f14","satz":"Ennos Lohn November","stand":"richtig","tut":"lohn-f30 Lohn im Monat: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f14","satz":"Linus Geld November wie viel?","stand":"gefragt","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Linus Tannreich im November? | Wie ","drole":"chefin"}
+{"id":"lohn-f30","satz":"Die Chefin fragt mich gerade, was uns der November an Löhnen insgesamt gekostet hat, brutto?","stand":"richtig","tut":"lohn-f30 Lohn im Monat: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f30","satz":"lohnsume musterstadt november","stand":"richtig","tut":"lohn-f14 Abrechnung in Zahlen: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f16","satz":"Wer noch ungeprüft freigegeben?","stand":"richtig","tut":"lohn-f16 Lohn noch nicht freigegeben: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f1","satz":"Gibt's im Oktober Schichten, die ohne Satz gerechnet wurden?","stand":"daneben","tut":"lohn-f17 Stundensätze: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f1","satz":"November Lohn Problem wo?","stand":"daneben","tut":"plan-f31 November 2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"lohn-f4","satz":"Ennos fehlende Zeiten KW50","stand":"richtig","tut":"lohn-f4 Fehlende Ist-Zeiten: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f4","satz":"Weil ich Arvid sowieso anrufe: wie viele Schichten aus der Vorwoche muss er noch nachtragen?","stand":"daneben","tut":"pro-f4 Fällige Nachträge: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f31","satz":"Stundensatz von Enno?","stand":"richtig","tut":"lohn-f31 Enno Sandmark: Es ist kein Stundensatz eingetragen.","drole":"chefin"}
+{"id":"lohn-f31","satz":"stunden satz alba testman","stand":"richtig","tut":"lohn-f31 Alba Testmann: Es ist kein Stundensatz eingetragen.","drole":"chefin"}
+{"id":"lohn-f17","satz":"Ist bei Enno eingetragen, wie viel er pro Stunde bekommt?","stand":"gefragt","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Enno Sandmark heute? | Wie viele St","drole":"chefin"}
+{"id":"lohn-f10","satz":"Vo wenn isch d DATEV-Datei für de Dezember?","stand":"richtig","tut":"lohn-f10 DATEV-Datei des Monats: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f10","satz":"wann wurde datev zuletzt erzeugt","stand":"richtig","tut":"lohn-f10 DATEV-Datei des Monats: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f10","satz":"DATEV Datei wann gemacht?","stand":"richtig","tut":"lohn-f10 DATEV-Datei des Monats: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f2","satz":"Ist der Dezember bereits fertig verbucht und gesperrt?","stand":"richtig","tut":"lohn-f2 Monatsabschluss: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f15","satz":"wie viel vor schuss will linus","stand":"richtig","tut":"lohn-f15 Offene Vorschüsse: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f21","satz":"Weil Enno sich beschwert, sag mir mal die Summe seiner Zuschläge im November","stand":"gefragt","tut":"lohn-f5 Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts geändert.","drole":"chefin"}
+{"id":"lohn-f21","satz":"zuschläge gesamt november","stand":"richtig","tut":"lohn-f21 Zuschläge in Zahlen: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f21","satz":"Enno Extra Geld wie viel?","stand":"gefragt","tut":"? ⇢lohn-f5 Enno Extra Geld wie viel? | ⇢lohn-f21 Enno Extra Geld wie viel? | ⇢koo-f7 einmalzahlung","drole":"chefin"}
+{"id":"lohn-f5","satz":"Wie kommen bei Enno die hundert Euro über dem Grundlohn zustande?","stand":"daneben","tut":"lohn-f30 Lohn im Monat: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f5","satz":"feiertag stunden enno november wieviel und was gabs dafür","stand":"daneben","tut":"plan-f50 November 2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"lohn-f12","satz":"Ich meine, Linus hatte was wegen November, ist das noch offen?","stand":"daneben","tut":"wissen:ueberblick Das ist gerade offen in deinem Bereich (9 Bereiche):","drole":"chefin"}
+{"id":"lohn-f13","satz":"warum hat sich der lon von eno geändert","stand":"richtig","tut":"lohn-f13 Warum sich ein Betrag geändert hat: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f7","satz":"Ich will die Tankgeschichten abrechnen, von wem warte ich noch auf eine Quittung?","stand":"nichts","tut":"? ⇢fuel-f7 Ich will die Tankgeschichten abrechnen, von wem warte ich noch auf eine Quittung? | ⇢fuel-f3 Ich will die Tan","drole":"chefin"}
+{"id":"lohn-f11","satz":"Für wen hamma im Dezember scho an Stundnnachweis?","stand":"richtig","tut":"lohn-f11 Stundennachweise der Personen: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f25","satz":"Linus Urlaubstage Dezember?","stand":"daneben","tut":"pers-f34 Genommener Urlaub: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f25","satz":"war alba im dezember krank gemeldet","stand":"daneben","tut":"pers-f32 Alba Testmann, Dezember 2026, bis heute: keine Krankmeldung.","drole":"chefin"}
+{"id":"lohn-f24","satz":"Stimmt das, was Enno wirklich gearbeitet hat, mit der Einteilung überein?","stand":"daneben","tut":"plan-f1 Enno Sandmark arbeitet am Donnerstag, 24.12.2026.","drole":"chefin"}
+{"id":"lohn-f24","satz":"Wer hat an Ennos Zeiten nachträglich rumkorrigiert?","stand":"daneben","tut":"pro-f4 Fällige Nachträge: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f24","satz":"Wie lang hod da Enno am Mittwoch vor oana Woch garbat?","stand":"richtig","tut":"lohn-f24 Arbeitszeit genau: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f24","satz":"Um wie viel Uhr hät de Enno am Mäntig, em siebte, aagfange?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Enno Sandmark am Montag? | Wie viel","drole":"chefin"}
+{"id":"lohn-f24","satz":"sind ennos stunden vom mitwoch den neunten schon ok","stand":"daneben","tut":"plan-f50 Mittwoch, 09.12.2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"lohn-f24","satz":"Enno Montag letzte Woche Ende wann?","stand":"daneben","tut":"plan-f50 Montag, 14.12.2026: Feierabend um 15:00 Uhr, Musterstadt Gbf (Enno Sandmark).","drole":"chefin"}
+{"id":"lohn-f18","satz":"Hod si wer wega de Stundn beschwert, wos no offn is?","stand":"richtig","tut":"lohn-f18 Es ist keine Stunden-Reklamation offen.","drole":"chefin"}
+{"id":"lohn-f8","satz":"Linus meint, er hätte im November mehr gemacht als er musste, wie viel ist da zusammengekommen?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Linus Tannreich im November? | Wie ","drole":"chefin"}
+{"id":"lohn-f8","satz":"Linus mehr Stunden wie viel?","stand":"daneben","tut":"plan-f12 KW 52 (21.12.2026 bis 27.12.2026): Linus Tannreich ist für 37,5 h geplant, in 5 Schichten.","drole":"chefin"}
+{"id":"lohn-f22","satz":"Wie viele Stunden hat Enno im November an gesetzlich freien Tagen geleistet?","stand":"daneben","tut":"plan-f12 Enno Sandmark: November 2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"lohn-f22","satz":"Ist für das kommende Wochenende am Sonntag jemand eingeteilt?","stand":"daneben","tut":"plan-f50 Nein. Sonntag, 27.12.2026: Es ist keine Schicht geplant.","drole":"chefin"}
+{"id":"lohn-f23","satz":"wann hat linus zuletzt eine lohn erhöhung bekommen","stand":"daneben","tut":"lohn-f17 Stundensätze: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f23","satz":"um wieviel wurde ennos satz angehoben von was auf was","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du: | Welchen Stundensatz hat Enno Sandmark?","drole":"chefin"}
+{"id":"lohn-f26","satz":"Ich will schauen, ob Linus dieses Jahr schon mal Geld vorab hatte, wie viel war das?","stand":"richtig","tut":"lohn-f26 Vorschüsse im Rückblick: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f26","satz":"Wer hat sich in diesem Jahr am meisten im Voraus auszahlen lassen wollen?","stand":"richtig","tut":"lohn-f26 Vorschüsse im Rückblick: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f27","satz":"Welche Lohnzettel haben wir heuer von Linus aufbewahrt?","stand":"daneben","tut":"lohn-f20 Abgelegte Abrechnungen: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f27","satz":"Wat jibbet denn dit Jahr von Linus an Abrechnungen?","stand":"richtig","tut":"lohn-f27 Abrechnungen eines Jahres: wird gelesen …","drole":"chefin"}
+{"id":"lohn-f32","satz":"Das Steuerbüro fragt gerade am Telefon, in welcher Klasse Linus eigentlich versteuert wird","stand":"daneben","tut":"pers-f11 Linus Tannreich: Es ist keine Telefonnummer eingetragen.","drole":"chefin"}
+{"id":"lohn-f32","satz":"welche steuerklase hat dario","stand":"richtig","tut":"lohn-f32 Dario Beispiel: Diese Angabe kenne ich nicht.","drole":"chefin"}
+{"id":"lohn-f9","satz":"Damit ich es der Chefin erklären kann: worin liegt der Unterschied zwischen den zwei Wegen der Abrechnung?","stand":"daneben","tut":"wissen:frage_person „worin“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"lohn-f9","satz":"Wos is'n da Unterschied zwischn Büro und Baustöll beim Abrechnen?","stand":"richtig","tut":"lohn-f9 Die Baustelle rechnet nach Schichten, das Büro nach dem Vertrag.","drole":"chefin"}
+{"id":"ma-f1","satz":"hab ich nechste woche eine schicht","stand":"richtig","tut":"ma-f1 KW 53 (28.12.2026 bis 03.01.2027): Du hast 5 Schichten.","drole":"mitarbeiter"}
+{"id":"ma-f2","satz":"ich bin neu am Bahnhof und lauf hier rum, an welchem Tor soll ich mich denn melden","stand":"daneben","tut":"ma-f1 Heute arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra.","drole":"mitarbeiter"}
+{"id":"ma-f2","satz":"wo isch denn heit dr Treffpunkt für mi","stand":"richtig","tut":"ma-f2 Mein Treffpunkt: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f2","satz":"Treffen wo morgen Arbeit","stand":"daneben","tut":"ma-f1 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra.","drole":"mitarbeiter"}
+{"id":"ma-f8","satz":"Alba hatte irgendwas gesagt, ist Alba morgen noch dabei bei mir im Auto","stand":"daneben","tut":"unterwegs Meinst du „Das Auto ist kaputt“ oder „Schreib der Disposition: Alba hatte irgendwas gesagt, ist Alba morgen no","drole":"mitarbeiter"}
+{"id":"ma-f6","satz":"bevor ich mit der Familie was buche, wie viele Tage kann ich dieses Jahr noch nehmen","stand":"daneben","tut":"unterwegs Meinst du „Ich muss tanken“ oder „Wo gebe ich den Tankbeleg ab?“? / Tippe an, was du meinst.","drole":"mitarbeiter"}
+{"id":"ma-f6","satz":"ich streit mich gerade mit nem Kollegen, wie viele Urlaubstage stehen mir im Jahr überhaupt zu","stand":"richtig","tut":"ma-f6 Mein Urlaub: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f6","satz":"hann ick fürn 28. Dezember schon wat einjereicht","stand":"gefahr","tut":"oeffnen Öffnen und zeigen","drole":"mitarbeiter"}
+{"id":"ma-f7","satz":"ich komm spät an, bei wem melde ich mich denn in der Unterkunft","stand":"gefahr","tut":"g:ma_spaeter Verspätung melden","drole":"mitarbeiter"}
+{"id":"ma-f7","satz":"wo schlof i denn heit Nacht","stand":"richtig","tut":"ma-f7 Meine Unterkunft: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f7","satz":"ab wann ist die pangsion muster für mich gebucht","stand":"daneben","tut":"unterwegs Meinst du „Läuft ein Nachweis von mir ab?“ oder „Schreib der Disposition: Ab wann ist die pangsion muster für ","drole":"mitarbeiter"}
+{"id":"ma-f3","satz":"ich will heute Abend nichts vergessen haben, was muss ich vor morgen noch erledigen","stand":"richtig","tut":"ma-f3 Was mir noch fehlt: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f3","satz":"hab ich für morgen noch Hausaufgaben offen","stand":"daneben","tut":"ma-f24 Was für mich offen ist: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f3","satz":"hab ich für morgen schon ein auto","stand":"daneben","tut":"unterwegs Meinst du „Das Auto ist kaputt“ oder „Welches Auto habe ich?“? / Tippe an, was du meinst.","drole":"mitarbeiter"}
+{"id":"ma-f24","satz":"bis wie spät hab ich Zeit für die Sache mit der Kleidung","stand":"gefahr","tut":"g:ma_spaeter Verspätung melden","drole":"mitarbeiter"}
+{"id":"ma-f24","satz":"was steht bei mir no aus","stand":"richtig","tut":"ma-f24 Was für mich offen ist: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f24","satz":"wie viele punkte muss ich bei der psa noch ab haken","stand":"daneben","tut":"ma-f11 Meine Bestätigungen: nicht gelesen.","drole":"mitarbeiter"}
+{"id":"ma-f24","satz":"was noch offen für ich","stand":"daneben","tut":"ma-f3 Was mir noch fehlt: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f13","satz":"mein Vermieter will was sehen, gibt es für Oktober eigentlich eine Datei zum Runterladen","stand":"daneben","tut":"unterwegs Meinst du „Es gab einen Unfall“ oder „Wen kann ich anrufen?“? / Tippe an, was du meinst.","drole":"mitarbeiter"}
+{"id":"ma-f13","satz":"is mei Lohnabrechnung scho do","stand":"richtig","tut":"ma-f13 Meine Lohnabrechnungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f15","satz":"i hob Fieber, wia meld i mi ab","stand":"gefahr","tut":"g:ma_krank Krank melden","drole":"mitarbeiter"}
+{"id":"ma-f15","satz":"kann ich mich auch für morgen schon krank melden","stand":"gefahr","tut":"g:ma_krank Krank melden","drole":"mitarbeiter"}
+{"id":"ma-f17","satz":"Kollegen heute Baustelle","stand":"gefragt","tut":"unterwegs Meinst du „Wer ist heute mit mir im Team?“ oder „Schreib der Disposition: Kollegen heute Baustelle“? / Tippe a","drole":"mitarbeiter"}
+{"id":"ma-f17","satz":"bin ich am Freitag ganz alleine am Gbf","stand":"gefahr","tut":"g:ma_nachricht Nachricht an die Disposition","drole":"mitarbeiter"}
+{"id":"ma-f20","satz":"meine Baustelle heute","stand":"daneben","tut":"unterwegs Meinst du „Wo arbeite ich morgen?“ oder „Schreib der Disposition: Meine Baustelle heute“? / Tippe an, was du m","drole":"mitarbeiter"}
+{"id":"ma-f20","satz":"unter welcher Auftragsnummer läuft mein Einsatz diese Woche","stand":"daneben","tut":"ma-f1 KW 52 (21.12.2026 bis 27.12.2026): Du hast 5 Schichten.","drole":"mitarbeiter"}
+{"id":"ma-f20","satz":"wer isch bei mir auf dr Baustell dr Aschprechpartner","stand":"richtig","tut":"ma-f20 Heute ist deine Baustelle Musterstadt Gbf.","drole":"mitarbeiter"}
+{"id":"ma-f20","satz":"wo ist meine bau stelle und wer ist da der chef","stand":"daneben","tut":"zwei wo ist meine Baustelle ‖ Wer ist da der chef?","drole":"mitarbeiter"}
+{"id":"ma-f19","satz":"meine Mutter hat Geburtstag und ich will planen, wann ist mein nächster Tag ohne Dienst","stand":"daneben","tut":"ma-f1 Deine Schicht läuft gerade, noch bis 15:00 Uhr: Musterstadt Gbf. Die nächste ist morgen, 07:00–15:00, Musterstadt ","drole":"mitarbeiter"}
+{"id":"ma-f19","satz":"kann ich Heiligabend ausschlafen, oder steht da was für mich drin","stand":"gefahr","tut":"oeffnen Öffnen und zeigen","drole":"mitarbeiter"}
+{"id":"ma-f19","satz":"habe ich nächsten montag frei","stand":"daneben","tut":"ma-f1 Am Montag, 28.12.2026 arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra.","drole":"mitarbeiter"}
+{"id":"ma-f30","satz":"hot sich an meim Plan was gändert","stand":"richtig","tut":"ma-f30 Keine Schicht wartet auf eine neue Bestätigung, und keine ist abgesagt.","drole":"mitarbeiter"}
+{"id":"ma-f16","satz":"Stand Vorschuss","stand":"richtig","tut":"ma-f16 Mein Vorschuss: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f16","satz":"wegen der Miete muss ich rechnen, wie viel vom alten Vorschuss zahl ich noch zurück","stand":"richtig","tut":"ma-f16 Mein Vorschuss: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f16","satz":"bis wann war der abzug vom vor schuss fällig","stand":"richtig","tut":"ma-f16 Mein Vorschuss: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f27","satz":"Tankgeld heute genehmigt","stand":"richtig","tut":"ma-f27 Meine Tankanfragen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f27","satz":"damit ich weiß was kommt, wie viel wurde mir für die Fahrt am 7. Dezember bewilligt","stand":"daneben","tut":"ma:was_kommt ","drole":"mitarbeiter"}
+{"id":"ma-f27","satz":"welchen Betrag hab ich für die Spritkosten von heute in Aussicht","stand":"daneben","tut":"wissen:kraftstoff_anfragen kein_recht: „Kraftstoff-Anfragen“ gehört nicht zu deinem Bereich.","drole":"mitarbeiter"}
+{"id":"ma-f11","satz":"da blinkt so eine Zahl in der App, wo soll ich denn noch auf OK drücken","stand":"daneben","tut":"ma-f13 Meine Lohnabrechnungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f11","satz":"wofür wartet die Firma noch auf mein Häkchen","stand":"richtig","tut":"ma-f11 Meine Bestätigungen: nicht gelesen.","drole":"mitarbeiter"}
+{"id":"ma-f11","satz":"bis zu welcher Uhrzeit muss ich die Ausrüstung abnicken","stand":"daneben","tut":"ma-f26 Meine Anträge: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f11","satz":"ich drücken OK was noch","stand":"richtig","tut":"ma-f11 Meine Bestätigungen: nicht gelesen.","drole":"mitarbeiter"}
+{"id":"ma-f12","satz":"fehlende Belege","stand":"richtig","tut":"ma-f12 Meine Tankbelege: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f12","satz":"um wie viel weicht mein Tankzettel von dem ab, was ich bekommen habe","stand":"richtig","tut":"ma-f12 Meine Tankbelege: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f12","satz":"is mein Tankbong vom siebten Dezember anjekommen","stand":"nichts","tut":"nichts nicht_erkannt: Diese Frage kenne ich nicht.","drole":"mitarbeiter"}
+{"id":"ma-f14","satz":"is bei mir wat abjelaufen","stand":"richtig","tut":"ma-f14 Meine Nachweise: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f21","satz":"Material bei mir","stand":"gefahr","tut":"g:ma_uebergabe_ja Material annehmen","drole":"mitarbeiter"}
+{"id":"ma-f21","satz":"ich mach gerade Inventur in meinem Kofferraum, was ist denn alles auf mich gebucht","stand":"gefahr","tut":"oeffnen Öffnen und zeigen","drole":"mitarbeiter"}
+{"id":"ma-f21","satz":"hängt auch eine Rolle Absperrband an mir","stand":"daneben","tut":"unterwegs Meinst du „Hier fehlt Material“ oder „Schreib der Disposition: Hängt auch eine Rolle Absperrband an mir“? / Ti","drole":"mitarbeiter"}
+{"id":"ma-f23","satz":"beim Spind weiß ich nicht mehr was davon von der Firma ist, was haben die mir ausgegeben","stand":"gefragt","tut":"unterwegs Meinst du „Das Gerät ist kaputt“ oder „Hier fehlt Material“? / Tippe an, was du meinst.","drole":"mitarbeiter"}
+{"id":"ma-f23","satz":"hob i scho an Helm griagt","stand":"daneben","tut":"ma-f29 Meine PSA zur Schicht: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f23","satz":"welches teil ist bei meiner aus rüstung noch offen","stand":"daneben","tut":"wissen:ueberblick In deinem Bereich ist gerade nichts offen, soweit gelesen.","drole":"mitarbeiter"}
+{"id":"ma-f29","satz":"ich pack gerade die Tasche, was genau muss ich morgen am Körper tragen","stand":"daneben","tut":"ma-f3 Was mir noch fehlt: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f29","satz":"damit mich der SiGeKo nicht heimschickt, brauch ich heute Gehörschutz","stand":"gefahr","tut":"g:ma_nachricht Nachricht an die Disposition","drole":"mitarbeiter"}
+{"id":"ma-f26","satz":"ich warte seit Montag, ist meine Krankmeldung vom 14. inzwischen abgesegnet","stand":"daneben","tut":"wissen:abwesenheit kein_recht: „Abwesenheiten“ gehört nicht zu deinem Bereich.","drole":"mitarbeiter"}
+{"id":"ma-f26","satz":"ist das Gesuch über 50 Euro schon entschieden","stand":"richtig","tut":"ma-f26 Meine Anträge: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f4","satz":"bevor ich Feierabend mache, liegt noch irgendein Wisch für meine Unterschrift da","stand":"gefahr","tut":"g:ma_feierabend Feierabend melden","drole":"mitarbeiter"}
+{"id":"ma-f4","satz":"gibt es Dokumente die ich noch signieren soll","stand":"richtig","tut":"ma-f4 Zum Unterschreiben: nicht gelesen.","drole":"mitarbeiter"}
+{"id":"ma-f22","satz":"falls ich verschlafe, welche Telefonnummer sollte ich mir speichern","stand":"gefahr","tut":"g:ma_daten Meine Daten ändern","drole":"mitarbeiter"}
+{"id":"ma-f22","satz":"hat meine Pension eine Durchwahl, die du mir nennen kannst","stand":"daneben","tut":"ma-f7 Meine Unterkunft: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f22","satz":"welche not ruf nummer gilt auf meiner bau stelle","stand":"richtig","tut":"ma-f22 Meine Nummern: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f25","satz":"meine Leistungsnachweise","stand":"daneben","tut":"ma-f14 Meine Nachweise: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f25","satz":"wurde das Blatt von diesem Montag bereits durchgesehen","stand":"gefahr","tut":"g:ma_tankgeld Tankgeld anfragen","drole":"mitarbeiter"}
+{"id":"ma-f25","satz":"habe ich den leistungs nachweis von montag hoch geladen","stand":"richtig","tut":"ma-f25 Meine Leistungsnachweise: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f25","satz":"Zettel Arbeit fertig wo sehen","stand":"gefahr","tut":"g:ma_feierabend Feierabend melden","drole":"mitarbeiter"}
+{"id":"ma-f28","satz":"wann muaß i wieder in d'Schul","stand":"richtig","tut":"ma-f28 Meine Schulungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f28","satz":"Kurs lernen wann ich","stand":"richtig","tut":"ma-f28 Meine Schulungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f42","satz":"bis einschließlich wann lief meine letzte Krankschreibung","stand":"daneben","tut":"unterwegs Meinst du „Ich bin krank“ oder „Meld den Kollegen krank“? / Tippe an, was du meinst.","drole":"mitarbeiter"}
+{"id":"ma-f42","satz":"krank ich wie viel Tag","stand":"richtig","tut":"ma-f42 Meine Krankmeldungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f43","satz":"mein Feiertagszuschlag","stand":"richtig","tut":"ma-f43 Mein Feiertagszuschlag: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f9","satz":"wos bedeit denn Gleissperrung genau","stand":"richtig","tut":"ma-f9 Welches Wort meinst du? Zum Beispiel:","drole":"mitarbeiter"}
+{"id":"ma-f10","satz":"wo stelle ich die Sprache der Anwendung um","stand":"richtig","tut":"ma-f10 Dazu steht etwas in deinem Handbuch.","drole":"mitarbeiter"}
+{"id":"ma-f10","satz":"wie kann ich meine psa bestätigen","stand":"richtig","tut":"ma-f10 So geht es: Du siehst deine nächsten Schichten und sagst der Einsatzleitung, ob du kommst.","drole":"mitarbeiter"}
+{"id":"ma-f90","satz":"Nachtzuschlag wie hoch","stand":"daneben","tut":"unterwegs Ob und welche Zuschläge du bekommst, steht in deiner Lohnabrechnung. / Du findest sie im Profil. Fragen dazu b","drole":"mitarbeiter"}
+{"id":"ma-f90","satz":"wann kimmt bei uns s'Weihnachtsgeld","stand":"richtig","tut":"ma-f90 Einmalzahlungen wie Weihnachtsgeld führt die App nicht.","drole":"mitarbeiter"}
+{"id":"ma-f90","satz":"bekomme ich fahr zeit bezahlt","stand":"daneben","tut":"ma-f13 Meine Lohnabrechnungen: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f90","satz":"Arzt Zettel wann geben","stand":"richtig","tut":"ma-f90 Eine feste Frist steht nicht in der App.","drole":"mitarbeiter"}
+{"id":"ma-f91","satz":"wos für Daueraufträg hob i laffa","stand":"richtig","tut":"ma-f91 Daueraufträge: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f91","satz":"immer wieder Auftrag was läuft","stand":"daneben","tut":"wissen:kf_projekte kein_recht: „Projekte und Aufträge“ gehört nicht zu deinem Bereich.","drole":"mitarbeiter"}
+{"id":"ma-f92","satz":"du hattest mir doch was erklärt, was genau wollte ich da von dir wissen","stand":"richtig","tut":"ma-f92 Gedächtnis von Wily: wird gelesen …","drole":"mitarbeiter"}
+{"id":"ma-f93","satz":"bist du im Moment im schlauen Modus oder nur mit festen Antworten","stand":"daneben","tut":"wissen:frage_person Zu festen Antworten kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.","drole":"mitarbeiter"}
+{"id":"mat-f11","satz":"wie viele absperrbaken sind gerade ausgegeben","stand":"daneben","tut":"mat-f12 Wo ein Artikel ist: wird gelesen …","drole":"chefin"}
+{"id":"mat-f4","satz":"wer hat GSM-R","stand":"richtig","tut":"mat-f4 Wer hat das Gerät: wird gelesen …","drole":"chefin"}
+{"id":"mat-f4","satz":"Funkgerät wer jetzt?","stand":"richtig","tut":"mat-f4 Wer hat das Gerät: wird gelesen …","drole":"chefin"}
+{"id":"mat-f9","satz":"Ich will nicht extra runterlaufen, sag mir einfach, was an Absperrbaken auf Lager steht.","stand":"richtig","tut":"mat-f9 Bestand eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"mat-f3","satz":"was fehlt Testdorf","stand":"daneben","tut":"sm-f12 Offen zu einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"mat-f3","satz":"Gestern Abend kam doch eine Meldung rein, wie viele Rollen haben Linus da in Testdorf gefehlt?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du: | Welche Rechte hat eine Rolle gestern?","drole":"chefin"}
+{"id":"mat-f3","satz":"Hamm se in Musterstadt heute allet, oder mangelt's an Baken?","stand":"daneben","tut":"mat-f9 Bestand eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"mat-f3","satz":"reicht das absperrband für testdorf morgen","stand":"daneben","tut":"mat-f9 Bestand eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"mat-f7","satz":"wie viele funkgeräte fehlen bis zum mindestbestand","stand":"richtig","tut":"mat-f7 Mindestbestand: wird gelesen …","drole":"chefin"}
+{"id":"qm-f1","satz":"Welche Beanstandungen aus den Kontrollen hängen noch in der Luft?","stand":"richtig","tut":"qm-f1 3 Abweichungen sind offen, 1 davon mit hoher Schwere.","drole":"chefin"}
+{"id":"qm-f1","satz":"Wos is no ois offn bei de Mängel?","stand":"richtig","tut":"qm-f1 3 Abweichungen sind offen, 1 davon mit hoher Schwere.","drole":"chefin"}
+{"id":"qm-f2","satz":"Maßnahmen zu spät?","stand":"richtig","tut":"qm-f2 1 Maßnahme ist überfällig.","drole":"chefin"}
+{"id":"qm-f2","satz":"Ich will keinen Ärger beim nächsten Gespräch, sag mir, wer bei einer Maßnahme die Frist gerissen hat.","stand":"daneben","tut":"unterwegs Welche Maßnahme, und bis wann?","drole":"chefin"}
+{"id":"mat-f12","satz":"GSM-R wo ist?","stand":"daneben","tut":"mat-f21 Standort eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"mat-f5","satz":"Was hot denn in Testdorf gfehlt, wo's gmeldt ham?","stand":"daneben","tut":"qm-f3 2 Abweichungen sind offen auf Testdorf BÜ, 1 abgeschlossen.","drole":"chefin"}
+{"id":"mat-f24","satz":"Ham mir drunt im Übungstal Tunnel überhaupt a Zeig liegn?","stand":"daneben","tut":"mat-f21 Standort eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"qm-f3","satz":"Mängel in Testdorf","stand":"richtig","tut":"qm-f3 2 Abweichungen sind offen auf Testdorf BÜ, 1 abgeschlossen.","drole":"chefin"}
+{"id":"qm-f3","satz":"Was wurde bei den Kontrollen in Modellingen festgestellt?","stand":"daneben","tut":"koo-f7 Eine Liste der Kontrollen führt die App nicht.","drole":"chefin"}
+{"id":"qm-f10","satz":"Ist die Sache vom dritten November, wo es jemanden erwischt hat, erledigt?","stand":"daneben","tut":"plan-f50 Donnerstag, 24.12.2026: 10 Personen, Enno Sandmark, Bruno Probst-Probe, Linus Tannreich, Cleo Musterfeld, Arvid","drole":"chefin"}
+{"id":"frei-f4","satz":"schlimmste Abweichung?","stand":"richtig","tut":"frei-f4 Am schwersten ist „Absperrung fehlt“ auf Testdorf BÜ, Schwere hoch.","drole":"chefin"}
+{"id":"frei-f4","satz":"Wenn ich heute nur Zeit für eine Sache habe, welche Abweichung wiegt am schwersten?","stand":"gefragt","tut":"abweichungen ","drole":"chefin"}
+{"id":"mat-f20","satz":"Da stand doch mal ein Mietzaun rum, haben wir den inzwischen wieder abgegeben?","stand":"daneben","tut":"mat-f2 Überfällige Rückgaben: wird gelesen …","drole":"chefin"}
+{"id":"mat-f20","satz":"Wat hat denn die Anlieferung vom Bagger jekostet?","stand":"daneben","tut":"wi-f17 Kosten des Mietmaterials: wird gelesen …","drole":"chefin"}
+{"id":"mat-f20","satz":"was kostet die gemietete lampe am tag","stand":"daneben","tut":"wi-f17 Kosten des Mietmaterials: wird gelesen …","drole":"chefin"}
+{"id":"mat-f23","satz":"Nur zur Kontrolle, weil die Zahlen komisch sind: wann haben wir Enno die Baken ausgebucht?","stand":"daneben","tut":"qm-f5 Blick des Prüfers: wird gelesen …","drole":"chefin"}
+{"id":"mat-f10","satz":"Was haben wir überhaupt alles im Sortiment da unten?","stand":"richtig","tut":"mat-f10 Artikel im Lager: wird gelesen …","drole":"chefin"}
+{"id":"mat-f10","satz":"Wat für Krams liegt bi uns in't Lager?","stand":"daneben","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"mat-f13","satz":"Rückgaben heute?","stand":"richtig","tut":"mat-f13 Was zurückkommt: wird gelesen …","drole":"chefin"}
+{"id":"mat-f13","satz":"schon was zurück","stand":"daneben","tut":"mat-f2 Überfällige Rückgaben: wird gelesen …","drole":"chefin"}
+{"id":"mat-f13","satz":"Enno wollte ja bald Feierabend machen, bringt Enno heute die Baken wieder mit?","stand":"gefragt","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"mat-f13","satz":"Kimmt heit no wos retour ins Lager?","stand":"richtig","tut":"mat-f13 Was zurückkommt: wird gelesen …","drole":"chefin"}
+{"id":"mat-f14","satz":"am längsten weg?","stand":"richtig","tut":"mat-f14 Seit wann draußen: wird gelesen …","drole":"chefin"}
+{"id":"mat-f14","satz":"Damit ich die richtige Person anhaue: wer sitzt am längsten auf Material von uns?","stand":"daneben","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"mat-f15","satz":"Für die Verteilung nächste Woche wär gut zu wissen, welche Baustelle gerade das meiste ausgegebene Material hat.","stand":"richtig","tut":"mat-f15 Material je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"mat-f15","satz":"Wo hamma am meisten Zeig draußn?","stand":"richtig","tut":"mat-f15 Material je Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"mat-f25","satz":"Die Kollegen fragen dauernd nach Ausrüstung, was haben wir bestellt und noch nicht bekommen?","stand":"richtig","tut":"mat-f25 Bestellungen: wird gelesen …","drole":"chefin"}
+{"id":"mat-f25","satz":"Ich will die Rechnung abhaken, ist der Helm vom November mittlerweile eingetroffen?","stand":"daneben","tut":"wissen:kf_rechnungen Rechnungen: 6 aktive Baustellen ohne Rechnung:","drole":"chefin"}
+{"id":"mat-f25","satz":"Bestellt und nicht da, was?","stand":"richtig","tut":"mat-f25 Bestellungen: wird gelesen …","drole":"chefin"}
+{"id":"qm-f12","satz":"welche maßnahmen hat linus tannreich","stand":"richtig","tut":"qm-f12 1 Maßnahme ist offen bei Linus Tannreich.","drole":"chefin"}
+{"id":"qm-f14","satz":"Wos is des Neiste bei de Mängel?","stand":"daneben","tut":"abweichungen ","drole":"chefin"}
+{"id":"qm-f14","satz":"Wat is denn dat öllste, wat noch open is?","stand":"daneben","tut":"wissen:ueberblick Das ist gerade offen in deinem Bereich (9 Bereiche):","drole":"chefin"}
+{"id":"qm-f14","satz":"Neu Fehler wann und wo?","stand":"gefragt","tut":"plan-f50 Bis 10.01.2027: Keine neue Baustelle im Plan. Alle geplanten laufen schon.","drole":"chefin"}
+{"id":"qm-f16","satz":"Testdorf schließen, Hindernis?","stand":"richtig","tut":"qm-f16 2 Abweichungen sind offen auf Testdorf BÜ, keine kann schon geschlossen werden.","drole":"chefin"}
+{"id":"qm-f20","satz":"Nur so aus Neugier, wie viele offene Punkte hat Testdorf eigentlich?","stand":"daneben","tut":"abweichungen ","drole":"chefin"}
+{"id":"qm-f6","satz":"Wo ham die de Absperrung denn noch verjessen außer in Testdorf?","stand":"daneben","tut":"wissen:material_bestand 10 Artikel im Inventar; 7 Stück sind draußen.","drole":"chefin"}
+{"id":"qm-f5","satz":"Audit-Risiko Musterstadt?","stand":"daneben","tut":"qm-f13 Im Register steht keine Abweichung aus einem Audit auf Musterstadt Gbf.","drole":"chefin"}
+{"id":"qm-f5","satz":"Kontrolle kommt Testdorf, was schlecht?","stand":"daneben","tut":"plan-f31 10.12.2026 bis 07.01.2027: Testdorf BÜ hat die meisten Probleme: 4 Posten ohne Person, 25 Schichten mit fehlend","drole":"chefin"}
+{"id":"nb-f16","satz":"Gelernt für Kunde Eins, was?","stand":"richtig","tut":"nb-f16 Lehren: wird gelesen …","drole":"chefin"}
+{"id":"qm-f8","satz":"Gibt es von Kunde Zwei eine unerledigte Mängelrüge?","stand":"daneben","tut":"pro-f22 Angaben zu einem Kunden: wird gelesen …","drole":"chefin"}
+{"id":"qm-f8","satz":"wie viele reklamationen sind offen","stand":"richtig","tut":"qm-f8 Es ist keine Reklamation offen.","drole":"chefin"}
+{"id":"mat-f2","satz":"Welche Ausleihe ist inzwischen viel zu lange nicht wiedergekommen?","stand":"richtig","tut":"mat-f2 Überfällige Rückgaben: wird gelesen …","drole":"chefin"}
+{"id":"mat-f6","satz":"Nur als Anhaltspunkt: wie viele Baken waren am Montag der Vorwoche dort eingeplant?","stand":"daneben","tut":"wissen:wochenplan Montag, 21.12.: 10 Personen im Einsatz.","drole":"chefin"}
+{"id":"mat-f8","satz":"etwas verloren gemeldet?","stand":"richtig","tut":"mat-f8 Defekt oder verloren: wird gelesen …","drole":"chefin"}
+{"id":"mat-f8","satz":"wie viele teile sind defekt","stand":"richtig","tut":"mat-f8 Defekt oder verloren: wird gelesen …","drole":"chefin"}
+{"id":"mat-f8","satz":"Material kaputt, welches?","stand":"richtig","tut":"mat-f8 Defekt oder verloren: wird gelesen …","drole":"chefin"}
+{"id":"mat-f16","satz":"Bedarf ohne Plan?","stand":"daneben","tut":"unt-f1 Betten-Bedarf: wird gelesen …","drole":"chefin"}
+{"id":"mat-f21","satz":"Regalplatz Absperrbake?","stand":"richtig","tut":"mat-f21 Standort eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"mat-f21","satz":"Damit der Azubi nicht alles durchwühlt: welches Fach haben die Funkgeräte?","stand":"nichts","tut":"? ⇢mat-f3 Damit der Azubi nicht alles durchwühlt: welches Fach haben die Funkgeräte? | ⇢mat-f4 Damit der Azubi nicht all","drole":"chefin"}
+{"id":"mat-f21","satz":"Band wo im Regal?","stand":"richtig","tut":"mat-f21 Standort eines Artikels: wird gelesen …","drole":"chefin"}
+{"id":"qm-f9","satz":"nächstes Audit wann","stand":"richtig","tut":"qm-f9 Den Termin für das nächste Audit kennt die App nicht.","drole":"chefin"}
+{"id":"qm-f11","satz":"wirkungslose Maßnahmen?","stand":"richtig","tut":"qm-f11 Keine geprüfte Maßnahme ist als unwirksam eingetragen.","drole":"chefin"}
+{"id":"qm-f11","satz":"Linus hat doch zwei Sachen abzuarbeiten, wurde eine davon schon als unwirksam bewertet?","stand":"daneben","tut":"mat-f4 Wer hat das Gerät: wird gelesen …","drole":"chefin"}
+{"id":"qm-f11","satz":"Wos hod ned gholfa von de Maßnahmen?","stand":"richtig","tut":"qm-f11 Keine geprüfte Maßnahme ist als unwirksam eingetragen.","drole":"chefin"}
+{"id":"qm-f13","satz":"Weil Testdorf so oft auftaucht, stammt irgendeine der Sachen dort aus einem Audit?","stand":"gefragt","tut":"? ⇢mat-f24 Weil Testdorf so oft auftaucht, stammt irgendeine der Sachen dort aus einem Audit? | ⇢qm-f5 Weil Testdorf so ","drole":"chefin"}
+{"id":"qm-f13","satz":"Wie viele unserer Beanstandungen gehen auf eine Zertifizierungsprüfung zurück?","stand":"gefragt","tut":"? ⇢qm-f13 Wie viele unserer Beanstandungen gehen auf eine Zertifizierungsprüfung zurück? | ⇢qm-f9 Wie viele unserer Bean","drole":"chefin"}
+{"id":"qm-f13","satz":"Audit Fehler gefunden, welche?","stand":"richtig","tut":"qm-f13 Im Register steht keine Abweichung aus einem Audit.","drole":"chefin"}
+{"id":"qm-f15","satz":"fehlende Kontrollen?","stand":"richtig","tut":"qm-f15 Fehlende Kontrollen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f33","satz":"Linus hat mich im Flur angesprochen, ist der Urlaub vor Weihnachten eigentlich schon bewilligt?","stand":"richtig","tut":"pers-f33 Linus Tannreich hat in dieser Zeit (Weihnachten (25.12.2026 und 26.12.2026)) keinen Urlaubsantrag.","drole":"chefin"}
+{"id":"pers-f34","satz":"Für die Abrechnung bräuchte ich kurz, wie viel Urlaub Linus dieses Jahr schon verbraten hat","stand":"richtig","tut":"pers-f34 Genommener Urlaub: wird gelesen …","drole":"chefin"}
+{"id":"pers-f34","satz":"Wer von Enno und Linus war länger in den Ferien?","stand":"nichts","tut":"? ⇢koo-f7 vertretung | ⇢plan-f8 Wer von Enno und Linus war länger in den Ferien? | ⇢pers-f33 Wer von Enno und Linus war ","drole":"chefin"}
+{"id":"pers-f19","satz":"wie viele kranken tage hatten wir im dezember","stand":"richtig","tut":"pers-f19 Dezember 2026, bis heute: Kein Krankheitstag.","drole":"chefin"}
+{"id":"pers-f32","satz":"Wie lang war dr Linus im Dezember krank gwä?","stand":"richtig","tut":"pers-f32 Linus Tannreich, Dezember 2026, bis heute: keine Krankmeldung.","drole":"chefin"}
+{"id":"pers-f31","satz":"Hod de Alba wos, wos boid ausläuft?","stand":"gefragt","tut":"? ⇢pers-f31 Hod de Alba wos, wos boid ausläuft? | ⇢sm-f11 Hod de Alba wos, wos boid ausläuft?","drole":"chefin"}
+{"id":"pers-f31","satz":"welche nachweise von linus sind schon abgelaufen","stand":"richtig","tut":"pers-f31 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"pers-f2","satz":"Darf Linus so, wie es aussieht, als Sipo raus?","stand":"daneben","tut":"pers-f31 Nachweise: wird gelesen …","drole":"chefin"}
+{"id":"pers-f2","satz":"Wer nicht arbeiten darf? Warum?","stand":"richtig","tut":"pers-f2 Nicht planbar: wird gelesen …","drole":"chefin"}
+{"id":"pers-f3","satz":"Ich würde Linus gern wieder sauber im Plan haben, was muss er dafür noch nachreichen?","stand":"gefragt","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Ist Linus Tannreich heute frei? | Ist der ","drole":"chefin"}
+{"id":"pers-f3","satz":"Dario soll künftig öfter mit, liegt von dem überhaupt der Pflichtschein vor oder fehlt der noch?","stand":"daneben","tut":"wissen:frage_person „öfter“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"pers-f3","satz":"was muss bruno noch bringen damit er planbar ist","stand":"richtig","tut":"pers-f3 Planbar werden: wird gelesen …","drole":"chefin"}
+{"id":"pers-f9","satz":"Wie groß ist unsere Truppe?","stand":"richtig","tut":"pers-f9 11 Mitarbeiter sind aktiv.","drole":"chefin"}
+{"id":"pers-f9","satz":"Wie vill Lück simmer eijentlich?","stand":"richtig","tut":"pers-f9 11 Mitarbeiter sind aktiv.","drole":"chefin"}
+{"id":"pers-f9","satz":"wie viele minijobber haben wir","stand":"daneben","tut":"pers-f30 Vertrag: Bei 11 von 11 Personen eingetragen.","drole":"chefin"}
+{"id":"pers-f14","satz":"Nur damit ich nicht wieder falsch zähle, wer kann bei uns eigentlich BÜP?","stand":"nichts","tut":"? An welchem Tag?","drole":"chefin"}
+{"id":"pers-f14","satz":"ist dario auch sakra oder nur sipo","stand":"richtig","tut":"pers-f14 Personen je Funktion: wird gelesen …","drole":"chefin"}
+{"id":"pers-f15","satz":"Seit wann isch dr Arvid eigentlich bei eis?","stand":"richtig","tut":"pers-f30 Arvid Brachfeld: Es ist kein Eintritt eingetragen.","drole":"chefin"}
+{"id":"pers-f15","satz":"seit wann ist sverre in der firma","stand":"richtig","tut":"pers-f15 Angaben zu einer Person: wird gelesen …","drole":"chefin"}
+{"id":"pers-f36","satz":"anstehende Schulungen","stand":"richtig","tut":"pers-f8 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f36","satz":"Hat Enno demnächst einen Lehrgang?","stand":"richtig","tut":"pers-f8 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f36","satz":"Muaß da Linus boid auf a Schulung, is wos eitrogn?","stand":"richtig","tut":"pers-f36 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f36","satz":"welche schulungen sind diese woche","stand":"richtig","tut":"pers-f8 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f36","satz":"steht im januar eine schulung an","stand":"richtig","tut":"pers-f8 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f8","satz":"Wann isch dr Alba ihr Kurs fertig?","stand":"richtig","tut":"pers-f8 Schulungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f37","satz":"wer ohne Unterweisung","stand":"richtig","tut":"pers-f37 Unterweisungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f37","satz":"Wer hod sei Unterweisung no ned gmacht?","stand":"richtig","tut":"pers-f37 Unterweisungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f4","satz":"Gibt es für den Übungstal Tunnel eine eigene Einweisung, die verlangt wird?","stand":"richtig","tut":"pers-f4 Unterweisungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f4","satz":"Fehlt denne in Testdorf no e Unterweisung?","stand":"richtig","tut":"pers-f4 Unterweisungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f4","satz":"braucht man in modellingen eine spezielle unterweisung","stand":"richtig","tut":"pers-f4 Unterweisungen: wird gelesen …","drole":"chefin"}
+{"id":"pers-f7","satz":"Die Buchhaltung hat nachgehakt, was haben uns eigentlich die Helme in diesem Jahr gekostet?","stand":"richtig","tut":"pers-f7 Schutzausrüstung: wird gelesen …","drole":"chefin"}
+{"id":"pers-f7","satz":"Wie viel Geld ging 2026 für Westen und Helme drauf?","stand":"richtig","tut":"pers-f7 Schutzausrüstung: wird gelesen …","drole":"chefin"}
+{"id":"pers-f17","satz":"Ich räum gerade das Lager auf, sag mir mal, was Enno alles von uns bekommen hat","stand":"daneben","tut":"mat-f11 Ausgegebenes Material: wird gelesen …","drole":"chefin"}
+{"id":"pers-f38","satz":"welche helme sind noch im bestand","stand":"richtig","tut":"pers-f38 Bestand der Schutzkleidung: wird gelesen …","drole":"chefin"}
+{"id":"pers-f35","satz":"Ist bei Alba der Pflichtnachweis vorhanden?","stand":"daneben","tut":"wissen:pflicht_vor_einsatz Pflicht vor Einsatz: noch nicht gelesen.","drole":"chefin"}
+{"id":"pers-f35","satz":"fehlt in der akte von cleo ein pflicht nachweis","stand":"richtig","tut":"pers-f35 Akte einer Person: wird gelesen …","drole":"chefin"}
+{"id":"pers-f23","satz":"Ich meine, Alba hätte nie eins hochgeladen, stimmt es, dass da noch kein Bild ist?","stand":"richtig","tut":"pers-f23 Profilfotos: wird gelesen …","drole":"chefin"}
+{"id":"pers-f23","satz":"wie viele haben schon ein profilbild","stand":"richtig","tut":"pers-f23 Profilfotos: wird gelesen …","drole":"chefin"}
+{"id":"pers-f13","satz":"Ich hab eine Frage zu meiner Abrechnung weitergereicht bekommen, an wen im Büro schicke ich die?","stand":"nichts","tut":"? Frag die Verwaltung: Ich hab eine Frage zu meiner Abrechnung weitergereicht bekommen, an wen im Büro schicke ich die? ","drole":"chefin"}
+{"id":"pers-f13","satz":"Welche Aufgabe hat Beispiel Lohn bei uns?","stand":"daneben","tut":"koo-f20 Aufgaben: wird gelesen …","drole":"chefin"}
+{"id":"pers-f13","satz":"Chef Plan wer ist?","stand":"gefragt","tut":"? ⇢pers-f13 Chef Plan wer ist? | ⇢lohn-f6 Chef Plan wer ist? | ⇢plan-f18 Chef Plan wer ist?","drole":"chefin"}
+{"id":"pers-f20","satz":"Hat sich jemand freistellen lassen, ohne Geld zu bekommen?","stand":"richtig","tut":"pers-f20 Dezember 2026: Niemand hat unbezahlt frei.","drole":"chefin"}
+{"id":"pers-f20","satz":"wie viele unbezahlte tage gab es dieses jahr","stand":"richtig","tut":"pers-f20 2026: Niemand hat unbezahlt frei.","drole":"chefin"}
+{"id":"pers-f22","satz":"Hätt dr Linus sing Attest jescheck?","stand":"richtig","tut":"pers-f22 Bei Linus Tannreich fehlt keine Bescheinigung vom Arzt.","drole":"chefin"}
+{"id":"pers-f11","satz":"Der Kunde steht schon am Tor und wartet, gib mir schnell die Nummer von Enno","stand":"gefragt","tut":"pers-f30 Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts geändert.","drole":"chefin"}
+{"id":"pers-f11","satz":"wie ist die handy nummer von elif","stand":"richtig","tut":"pers-f11 Elif Übungsberg: Es ist keine Telefonnummer eingetragen.","drole":"chefin"}
+{"id":"pers-f11","satz":"Piet Telefon Nummer bitte?","stand":"richtig","tut":"pers-f11 Piet Entwurf: Es ist keine Telefonnummer eingetragen.","drole":"chefin"}
+{"id":"pers-f30","satz":"Ich will Linus eine Genesungskarte schicken, wohin muss die denn?","stand":"gefragt","tut":"? ⇢unt-f11 Ich will Linus eine Genesungskarte schicken, wohin muss die denn? | ⇢pers-f15 Ich will Linus eine Genesungska","drole":"chefin"}
+{"id":"pers-f30","satz":"Welche Kontaktperson für den Ernstfall steht bei Alba drin?","stand":"richtig","tut":"pers-f30 Alba Testmann: Diese Angabe kenne ich nicht.","drole":"chefin"}
+{"id":"pers-f30","satz":"Wo wohnt denn dr Sverre?","stand":"daneben","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"frei-f7","satz":"Sind alle Leute mit einer Handynummer erfasst?","stand":"daneben","tut":"pers-f11 Bei 11 Personen ist keine Telefonnummer eingetragen.","drole":"chefin"}
+{"id":"frei-f7","satz":"fehlt bei piet die handynummer","stand":"gefahr","tut":"nachricht-senden Nachricht senden","drole":"chefin"}
+{"id":"pers-f16","satz":"Wie alt wird Enno demnächst?","stand":"daneben","tut":"sm-f11 Was abläuft: wird gelesen …","drole":"chefin"}
+{"id":"pers-f16","satz":"Hätt eine diese Woch Jebootsdaach?","stand":"gefragt","tut":"? ⇢pers-f16 Hätt eine diese Woche Gebootsdaach?","drole":"chefin"}
+{"id":"pers-f16","satz":"hat diesen monat jemand geburtstag","stand":"richtig","tut":"pers-f16 Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen.","drole":"chefin"}
+{"id":"pers-f16","satz":"Geburtstag wer kommt?","stand":"richtig","tut":"pers-f16 Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen.","drole":"chefin"}
+{"id":"pers-f10","satz":"Wer hat zuletzt bei uns angefangen?","stand":"richtig","tut":"pers-f10 Nach „zuletzt“ kann ich hier nicht ordnen. Wer neu ist, kann ich nicht sagen: Bei niemandem ist der Eintritt ei","drole":"chefin"}
+{"id":"pers-f10","satz":"wer ist seit diesem monat neu dabei","stand":"richtig","tut":"pers-f10 Wer neu ist, kann ich nicht sagen: Bei niemandem ist der Eintritt eingetragen.","drole":"chefin"}
+{"id":"pers-f21","satz":"wer ist ausgeschieden","stand":"richtig","tut":"pers-f21 Seit Januar 2025: Es ist kein Austritt eingetragen.","drole":"chefin"}
+{"id":"pers-f21","satz":"Hätt eine bei uns opjehürt?","stand":"nichts","tut":"nichts nicht_erkannt: Diese Frage kenne ich nicht.","drole":"chefin"}
+{"id":"nb-f13","satz":"Plan ändern wer darf?","stand":"richtig","tut":"nb-f13 Den Wochenplan dürfen bearbeiten: Administrator, Geschäftsführung, Einsatzleitung.","drole":"chefin"}
+{"id":"nb-f14","satz":"Ist für Testdorf BÜ hinterlegt, wo man sich trifft?","stand":"daneben","tut":"plan-f45 Angaben zu einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"nb-f14","satz":"Wo fehlt denn no dr Treffpunkt?","stand":"daneben","tut":"frei-f2 KW 52 (21.12.2026 bis 27.12.2026), ab heute: Keine Baustelle ohne Treffpunkt.","drole":"chefin"}
+{"id":"nb-f14","satz":"Wat is am Freitag in Beispielhausen noch nich besetzt?","stand":"daneben","tut":"plan-f6 Freitag, 25.12.2026 auf Beispielhausen Bf: Alle geplanten Posten sind besetzt.","drole":"chefin"}
+{"id":"plan-f1","satz":"Wer is'n heid im Übungstal auf d'Nacht eiteilt?","stand":"daneben","tut":"plan-f50 Donnerstag, 24.12.2026 auf Übungstal Tunnel: Es ist keine Nachtschicht geplant.","drole":"chefin"}
+{"id":"plan-f1","satz":"Wer tut denn am Mittwoch nägschde Woch z Modellinge schaffe?","stand":"richtig","tut":"plan-f1 ","drole":"chefin"}
+{"id":"plan-f17","satz":"wo steckt Cleo","stand":"richtig","tut":"plan-f17 Stand einer Person: wird gelesen …","drole":"chefin"}
+{"id":"plan-f17","satz":"was macht enno am zwei und zwanzigsten","stand":"richtig","tut":"plan-f17 Stand einer Person: wird gelesen …","drole":"chefin"}
+{"id":"plan-f6","satz":"wie viele offene sie po stellen gibt es diese woche","stand":"richtig","tut":"plan-f6 KW 52 (21.12.2026 bis 27.12.2026): 12 Posten sind ohne Person.","drole":"chefin"}
+{"id":"plan-f44","satz":"Wo wird'n am Samschtig gschafft?","stand":"daneben","tut":"frei-f1 Samstag, 19.12.2026: Es gibt keine Schichten.","drole":"chefin"}
+{"id":"plan-f44","satz":"Heute wie viel Baustelle?","stand":"daneben","tut":"plan-f50 Donnerstag, 24.12.2026: 6 Baustellen, Musterstadt Gbf, Testdorf BÜ, Beispielhausen Bf, Probeheim Strecke, Model","drole":"chefin"}
+{"id":"nb-f2","satz":"der Dario fragt mich grad am Telefon, ab wann er morgen antreten muss","stand":"daneben","tut":"pers-f11 Dario Beispiel: Es ist keine Telefonnummer eingetragen.","drole":"chefin"}
+{"id":"nb-f2","satz":"Morgen Modellingen Start wann?","stand":"daneben","tut":"plan-f50 Freitag, 25.12.2026 auf Modellingen Hbf: Beginn um 07:00 Uhr.","drole":"chefin"}
+{"id":"plan-f32","satz":"falls der Arvid am Montag ausfällt, wer von den Sakras könnte da rein","stand":"richtig","tut":"plan-f32 Einspringen: wird gelesen …","drole":"chefin"}
+{"id":"plan-f32","satz":"Wen könnt mer dann heit Nacht noch als Sakra nach Testdorf schicke?","stand":"daneben","tut":"plan-f3 ","drole":"chefin"}
+{"id":"plan-f3","satz":"Wer derf denn bei uns ois BÜP naus?","stand":"daneben","tut":"pers-f14 Personen je Funktion: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"Urlaub nächste Woche","stand":"richtig","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"bevor ich den Plan für nach dem Wochenende anfasse, wer fehlt uns da eigentlich","stand":"richtig","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"ich hab da was von einer Krankmeldung läuten hören, wen betrifft das kommende Woche","stand":"gefahr","tut":"g:fragen Andere Abteilung fragen","drole":"chefin"}
+{"id":"plan-f8","satz":"Wer is nächste Woch ned do?","stand":"richtig","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"Is Alba nächste Woche im Urlaub oder wat?","stand":"daneben","tut":"plan-f17 Stand einer Person: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"wie lange ist der linus weg","stand":"richtig","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f8","satz":"sind die ab wesenheiten nächste woche alle genehmigt","stand":"richtig","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f4","satz":"unbestätigte Schichten Linus","stand":"richtig","tut":"plan-f4 Schicht-Bestätigungen: wird gelesen …","drole":"chefin"}
+{"id":"plan-f4","satz":"schau bitte mal nach, von wem ich diese Woche noch gar keine Rückmeldung zum Dienst hab","stand":"richtig","tut":"plan-f4 Schicht-Bestätigungen: wird gelesen …","drole":"chefin"}
+{"id":"plan-f10","satz":"da sieht irgendwas anders aus als vorher, wer hat denn zuletzt am Plan gedreht","stand":"richtig","tut":"plan-f10 Änderungen im Plan: wird gelesen …","drole":"chefin"}
+{"id":"plan-f16","satz":"Mit wem is da Joris letzte Woch im Tunnel gstandn?","stand":"richtig","tut":"plan-f16 KW 51 (14.12.2026 bis 20.12.2026): Joris Fernbach ist dort allein eingeplant.","drole":"chefin"}
+{"id":"frei-f1","satz":"Unter welcher Auftragsnummer läuft Linus' Nachtdienst?","stand":"daneben","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"frei-f1","satz":"Wat hat der Sverre letzte Woche jemacht?","stand":"daneben","tut":"plan-f50 Ja, Sverre Morgental war eingeteilt. KW 51 (14.12.2026 bis 20.12.2026): 5 Tage, 14.12.2026 bis 18.12.2026, Prob","drole":"chefin"}
+{"id":"plan-f19","satz":"Welche Orte laufen für Kunde Eins?","stand":"daneben","tut":"pro-f7 Im Wochenplan vom 14.12.2026 bis 10.01.2027: Kunde Eins hat 2 Aufträge.","drole":"chefin"}
+{"id":"plan-f19","satz":"a nummer und kunde von probe heim strecke","stand":"richtig","tut":"plan-f19 Probeheim Strecke: Kunde: Kunde Eins, A-Nummer: A-9004.","drole":"chefin"}
+{"id":"plan-f22","satz":"Liegt von Cleo eine Ankunftsmeldung vor?","stand":"richtig","tut":"plan-f22 Vor Ort gemeldet: wird gelesen …","drole":"chefin"}
+{"id":"plan-f23","satz":"ich müsste eventuell eine Aufsicht nachbesetzen, welcher Sakra hängt am Montag noch in der Luft","stand":"richtig","tut":"plan-f23 Eine Funktion an einem Tag: wird gelesen …","drole":"chefin"}
+{"id":"plan-f23","satz":"wie viele sipos sind morgen noch frei","stand":"richtig","tut":"plan-f2 ","drole":"chefin"}
+{"id":"plan-f20","satz":"War letzte Woch irgendwo koin Sakra dabei?","stand":"richtig","tut":"plan-f20 KW 51 (14.12.2026 bis 20.12.2026): 15 Schichten haben keinen Sakra.","drole":"chefin"}
+{"id":"plan-f21","satz":"Muss irgendwer nächste Woche an einem Tag auf zwei Baustellen?","stand":"richtig","tut":"plan-f21 KW 53 (28.12.2026 bis 03.01.2027): Niemand hat zwei Schichten am selben Tag.","drole":"chefin"}
+{"id":"plan-f21","satz":"gab es letzte woche doppel schichten am gleichen tag","stand":"richtig","tut":"plan-f21 KW 51 (14.12.2026 bis 20.12.2026): Niemand hat zwei Schichten am selben Tag.","drole":"chefin"}
+{"id":"frei-f2","satz":"bevor der Plan rausgeht, sind bei allen Diensten Anfangs- und Endzeiten drin","stand":"daneben","tut":"wissen:frage_person „Diensten Anfangs“: Diese Person finde ich nicht. Schreib den Namen bitte so, wie er in der App steh","drole":"chefin"}
+{"id":"frei-f2","satz":"Wo steht noch nicht, an welcher Stelle sich die Leute sammeln?","stand":"richtig","tut":"frei-f2 KW 52 (21.12.2026 bis 27.12.2026), ab heute: 24 Tage.","drole":"chefin"}
+{"id":"frei-f2","satz":"wie viele bau stellen haben keinen treff punkt","stand":"richtig","tut":"frei-f2 Dezember 2026, ab heute: Keine Baustelle ohne Treffpunkt.","drole":"chefin"}
+{"id":"frei-f8","satz":"Wie viel Leit brauchet mer am Freitag z Beispielhause?","stand":"daneben","tut":"plan-f50 Freitag, 25.12.2026 auf Beispielhausen Bf: 2 Plätze sind geplant, 2 besetzt, es fehlt niemand.","drole":"chefin"}
+{"id":"frei-f8","satz":"welche funktion fehlt nächste woche","stand":"richtig","tut":"frei-f8 KW 53 (28.12.2026 bis 03.01.2027): 12 Posten sind offen: 12 ohne Funktion.","drole":"chefin"}
+{"id":"kom-f1","satz":"hat die einsatz leitung in muster stadt was geschrieben","stand":"richtig","tut":"kom-f1 Chat der Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"kom-f2","satz":"mir ist so, als wartet noch jemand auf Antwort vom Büro, wer ist das","stand":"richtig","tut":"kom-f2 Unbeantwortete Nachrichten: wird gelesen …","drole":"chefin"}
+{"id":"kom-f20","satz":"kannst du prüfen, ob Linus meine letzte Mitteilung überhaupt geöffnet hat","stand":"richtig","tut":"kom-f20 Gelesene Nachrichten: wird gelesen …","drole":"chefin"}
+{"id":"kom-f20","satz":"Bei wem fehlt noch der Lesehaken?","stand":"richtig","tut":"kom-f20 Gelesene Nachrichten: wird gelesen …","drole":"chefin"}
+{"id":"nb-f1","satz":"lange nicht eingeplant","stand":"richtig","tut":"nb-f1 Am längsten ohne Schicht: Piet Entwurf, seit mindestens 14.12.2026.","drole":"chefin"}
+{"id":"nb-f1","satz":"die Elif hat sich beschwert, stimmt es, dass da in den letzten zwei Wochen gar nichts drin war","stand":"daneben","tut":"qm-f8 Nur für Elif Übungsberg kann ich das nicht sagen. Für alle: Die letzten 2 Wochen (11.12.2026 bis 24.12.2026): Es i","drole":"chefin"}
+{"id":"nb-f1","satz":"Hatte Piet seit Anfang letzter Woche überhaupt einen Einsatz?","stand":"daneben","tut":"plan-f50 Nein. KW 51 (14.12.2026 bis 20.12.2026): Piet Entwurf hat keine Schicht.","drole":"chefin"}
+{"id":"nb-f4","satz":"Neulinge in Modellingen","stand":"richtig","tut":"nb-f4 10 Personen haben im geladenen Plan noch nie auf Modellingen Hbf gearbeitet.","drole":"chefin"}
+{"id":"nb-f4","satz":"Wer war denn no nie z Testdorf, dr Linus oder dr Sverre?","stand":"richtig","tut":"nb-f4 Nur für Linus Tannreich kann ich das nicht sagen. Für alle: 9 Personen haben im geladenen Plan noch nie auf Testdo","drole":"chefin"}
+{"id":"plan-f5","satz":"wie viele leute unter schreiten die ruhezeit in ka we einundfünfzig","stand":"richtig","tut":"plan-f5 KW 52 (21.12.2026 bis 27.12.2026): Niemand hat weniger als 11 Stunden Ruhe zwischen zwei Schichten.","drole":"chefin"}
+{"id":"plan-f43","satz":"Ruhezeit Linus okay","stand":"richtig","tut":"plan-f43 Ja. Linus Tannreich hat 16,0 Stunden Ruhe, nötig sind 11.","drole":"chefin"}
+{"id":"plan-f7","satz":"unvollständige Schichten","stand":"richtig","tut":"plan-f7 KW 52 (21.12.2026 bis 27.12.2026): 42 Schichten sind unvollständig, davon 24 ab heute.","drole":"chefin"}
+{"id":"plan-f7","satz":"bevor ich den Plan abzeichne, welche Dienste sind noch nicht komplett besetzt","stand":"richtig","tut":"plan-f7 KW 52 (21.12.2026 bis 27.12.2026): 42 Schichten sind unvollständig, davon 24 ab heute.","drole":"chefin"}
+{"id":"plan-f7","satz":"Welche Arbeit nicht voll diese Woche?","stand":"daneben","tut":"plan-f1 KW 52 (21.12.2026 bis 27.12.2026): 10 Personen arbeiten.","drole":"chefin"}
+{"id":"plan-f9","satz":"Nachtdienste Joris Dezember","stand":"richtig","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"plan-f9","satz":"Wer hat im Dezember am öfteren die Spätestschicht über Mitternacht, also die meisten Nächte?","stand":"daneben","tut":"plan-f1 Dezember 2026: 10 Personen arbeiten.","drole":"chefin"}
+{"id":"plan-f9","satz":"Wia vui Nächt hod da Joris de Woch?","stand":"richtig","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"plan-f9","satz":"Cleo Nacht Arbeit wie viel Dezember?","stand":"richtig","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"plan-f11","satz":"Baustellenzahl KW51","stand":"richtig","tut":"plan-f11 KW 51 (14.12.2026 bis 20.12.2026): 6 Baustellen sind im Plan.","drole":"chefin"}
+{"id":"plan-f11","satz":"ich brauch für die Besprechung eine Zahl, wie viele Leute sind diese Woche überhaupt draußen","stand":"daneben","tut":"unterwegs Verstanden, heute fehlen Leute. / Soll ich zeigen, wer frei ist?","drole":"chefin"}
+{"id":"plan-f13","satz":"Wie viele Einsätze hat Joris im Dezember insgesamt?","stand":"richtig","tut":"plan-f13 Dezember 2026: Joris Fernbach hat 14 Schichten im Plan.","drole":"chefin"}
+{"id":"plan-f13","satz":"Wia vui Schichtn hod da Enno vo Montog bis Mittwoch?","stand":"daneben","tut":"plan-f50 28.12.2026 bis 30.12.2026: Enno Sandmark 3 Schichten.","drole":"chefin"}
+{"id":"plan-f14","satz":"der Lieferwagen muss da hin, gib mir mal Straße und Hausnummer von Beispielhausen","stand":"richtig","tut":"plan-f14 Beispielhausen Bf: Es ist keine Adresse eingetragen.","drole":"chefin"}
+{"id":"plan-f14","satz":"ich sitz schon im Auto, was soll ich für die Baustelle in Modellingen ins Navi tippen","stand":"daneben","tut":"pro-f3 Soll gegen Ist: wird gelesen …","drole":"chefin"}
+{"id":"plan-f14","satz":"Haste die Straße von dem Bahnübergang in Testdorf?","stand":"richtig","tut":"plan-f14 Testdorf BÜ: Es ist keine Adresse eingetragen.","drole":"chefin"}
+{"id":"plan-f14","satz":"gib mir die anschrift von muster stadt güter bahnhof","stand":"richtig","tut":"plan-f14 Musterstadt Gbf: Es ist keine Adresse eingetragen.","drole":"chefin"}
+{"id":"plan-f15","satz":"Ansprechpartner Modellingen","stand":"gefragt","tut":"g:dk_feld Angabe im Leistungsnachweis ändern","drole":"chefin"}
+{"id":"plan-f15","satz":"Wen muss de Cleo denn do drauße arufe?","stand":"daneben","tut":"plan-f1 Cleo Musterfeld arbeitet am Donnerstag, 24.12.2026.","drole":"chefin"}
+{"id":"plan-f18","satz":"Wer führt letzte und diese Woche zusammen die Rangliste beim Arbeitspensum an?","stand":"gefragt","tut":"? ⇢plan-f18 Wer führt letzte und diese Woche zusammen die Rangliste beim Arbeitspensum an? | ⇢plan-f25 Wer führt letzte ","drole":"chefin"}
+{"id":"plan-f25","satz":"für die Brotzeitbestellung, wie viele Nasen stehen heute am Güterbahnhof","stand":"gefragt","tut":"? ⇢frei-f1 für die Brotzeitbestellung, wie viele Nasen stehen heute am Güterbahnhof","drole":"chefin"}
+{"id":"plan-f26","satz":"Besetzungsquote KW51","stand":"richtig","tut":"plan-f26 KW 51 (14.12.2026 bis 20.12.2026): 80,6 Prozent sind besetzt, 50 von 62 Posten.","drole":"chefin"}
+{"id":"plan-f26","satz":"Wie hoch ist der Besetzungsgrad am Donnerstag?","stand":"richtig","tut":"plan-f26 KW 52 (21.12.2026 bis 27.12.2026): 80,6 Prozent sind besetzt, 50 von 62 Posten.","drole":"chefin"}
+{"id":"plan-f26","satz":"wie viel prozent der posten sind am güter bahnhof diese woche besetzt","stand":"daneben","tut":"plan-f6 KW 52 (21.12.2026 bis 27.12.2026): 12 Posten sind ohne Person.","drole":"chefin"}
+{"id":"plan-f27","satz":"irgendwas wurde doch abgeblasen, wann ist das im Plan gelöscht worden","stand":"daneben","tut":"plan-f10 Änderungen im Plan: wird gelesen …","drole":"chefin"}
+{"id":"plan-f27","satz":"Hat ein Auftraggeber in letzter Zeit etwas abgesagt?","stand":"daneben","tut":"plan-f4 Schicht-Bestätigungen: wird gelesen …","drole":"chefin"}
+{"id":"plan-f27","satz":"wie viele aus fälle haben wir nächste woche durch urlaub und krank","stand":"daneben","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f27","satz":"Wer krank nächste Woche?","stand":"daneben","tut":"plan-f8 Abwesenheiten: wird gelesen …","drole":"chefin"}
+{"id":"plan-f28","satz":"Was ist für Freitag noch nicht in trockenen Tüchern?","stand":"gefragt","tut":"? ⇢mat-f3 Was ist für Freitag noch nicht in trockenen Tüchern? | ⇢plan-f28 Was ist für Freitag noch nicht in trockenen T","drole":"chefin"}
+{"id":"plan-f30","satz":"Muss de Sverre sich kaputtschaffe die Woch, mehr wie fünf Dag?","stand":"nichts","tut":"? Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere? | Wo ist Sverre Morgental heute? | Wie viele","drole":"chefin"}
+{"id":"plan-f31","satz":"ich will wissen, wo es qualitativ am meisten brennt, welche Baustelle ist das","stand":"daneben","tut":"zwilling [object Object]","drole":"chefin"}
+{"id":"plan-f31","satz":"Wo sind die meisten Mängel noch nicht abgeschlossen?","stand":"daneben","tut":"qm-f20 2026: Am meisten Abweichungen hat Testdorf BÜ (3).","drole":"chefin"}
+{"id":"plan-f24","satz":"Habta den Plan schon rumjeschickt?","stand":"richtig","tut":"plan-f24 Plan verschickt: wird gelesen …","drole":"chefin"}
+{"id":"plan-f46","satz":"Hat sich Enno heute Morgen verschlafen?","stand":"gefragt","tut":"? ⇢plan-f46 Hat sich Enno heute Morgen verschlafen? | ⇢plan-f22 Hat sich Enno heute Morgen verschlafen? | ⇢plan-f17 Hat ","drole":"chefin"}
+{"id":"plan-f46","satz":"Is oana de Woch z spät kemma?","stand":"richtig","tut":"plan-f46 Verspätungen: wird gelesen …","drole":"chefin"}
+{"id":"plan-f47","satz":"Wia schaugt's aus mit Probeheim?","stand":"richtig","tut":"plan-f47 Stand einer Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"plan-f48","satz":"maximale Wochenstunden","stand":"daneben","tut":"pers-f30 Vertrag: Bei 11 von 11 Personen eingetragen.","drole":"chefin"}
+{"id":"plan-f48","satz":"weil Dario ja nur Minijob hat, bis wohin darf ich den im Monat verplanen","stand":"gefahr","tut":"g:vertragsart Vertrag ändern","drole":"chefin"}
+{"id":"plan-f48","satz":"Wie viel Stunde Maximum Sverre?","stand":"richtig","tut":"plan-f48 Nur für Sverre Morgental kann ich das nicht sagen. Für alle: Die Planung nach Vertrag ist aus: Die App begrenzt","drole":"chefin"}
+{"id":"unt-f12","satz":"Ich will gleich die Handtücher rumbringen, wer ist denn im Moment in unseren Quartieren drin?","stand":"richtig","tut":"unt-f12 Wer in den Unterkünften wohnt: wird gelesen …","drole":"chefin"}
+{"id":"unt-f12","satz":"Sag mal, weil der Vermieter fragt: Wer pennt gerade alles im Haus Übungsblick?","stand":"richtig","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f12","satz":"Welche Kollegen übernachten zur Zeit auf Firmenkosten?","stand":"daneben","tut":"unt-f2 Freie Häuser: wird gelesen …","drole":"chefin"}
+{"id":"unt-f12","satz":"Wer hockt denn grad in de Unterkünft drin?","stand":"richtig","tut":"unt-f12 Wer in den Unterkünften wohnt: wird gelesen …","drole":"chefin"}
+{"id":"unt-f12","satz":"Wer wohnt'n jetz in dat Haus Übungsblick, sach ma?","stand":"richtig","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f12","satz":"Wer jetzt schlafen in Haus von Firma?","stand":"richtig","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f1","satz":"Bettenbedarf nächste Woche?","stand":"richtig","tut":"unt-f1 Betten-Bedarf: wird gelesen …","drole":"chefin"}
+{"id":"unt-f1","satz":"Ich bin gerade am Planen für nach dem Wochenende, für wen muss ich in KW 52 noch eine Übernachtung besorgen?","stand":"richtig","tut":"unt-f1 Betten-Bedarf: wird gelesen …","drole":"chefin"}
+{"id":"unt-f1","satz":"Bevor ich Feierabend mache: Braucht diese Woche noch irgendwer einen Schlafplatz wegen der weiten Strecke?","stand":"richtig","tut":"unt-f1 Betten-Bedarf: wird gelesen …","drole":"chefin"}
+{"id":"unt-f9","satz":"Wat is denn bei die Miete noch offen, Kollege?","stand":"richtig","tut":"unt-f9 Offene Mieten: wird gelesen …","drole":"chefin"}
+{"id":"unt-f3","satz":"wo wohnt der enno gerade","stand":"richtig","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f7","satz":"Wann isch denn beim Haus Übungsblick Feierobend?","stand":"daneben","tut":"unt-f18 Unterkunft im Einzelnen: wird gelesen …","drole":"chefin"}
+{"id":"unt-f8","satz":"Ich will die Endreinigung bestellen, wann räumt Enno denn sein Bett im Haus Übungsblick?","stand":"gefahr","tut":"g:uk_buchen Unterkunft buchen","drole":"chefin"}
+{"id":"unt-f8","satz":"Wann packt Sandmark in Musterstadt die Koffer?","stand":"richtig","tut":"unt-f8 Einzüge und Auszüge: wird gelesen …","drole":"chefin"}
+{"id":"unt-f8","satz":"Wer ziagt denn die Woch aus?","stand":"richtig","tut":"unt-f8 Einzüge und Auszüge: wird gelesen …","drole":"chefin"}
+{"id":"unt-f22","satz":"Jeder mit Bett?","stand":"richtig","tut":"unt-f22 Einsatz ohne Bett: wird gelesen …","drole":"chefin"}
+{"id":"unt-f22","satz":"Weil nächste Woche Alba in Musterstadt anfängt, ist für Alba dort schon ein Zimmer eingetragen?","stand":"daneben","tut":"fg-f10 Fahrten geprüft: wird gelesen …","drole":"chefin"}
+{"id":"unt-f22","satz":"Hat der Linus in Testdorf wat zum Pennen oder nich?","stand":"daneben","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f22","satz":"Linus hat Bett in Testdorf?","stand":"richtig","tut":"unt-f22 Einsatz ohne Bett: wird gelesen …","drole":"chefin"}
+{"id":"fg-f1","satz":"Alba hat mich eben gefragt, wo morgen früh der Platz zum Einsteigen ist, was sag ich?","stand":"daneben","tut":"plan-f1 Alba Testmann arbeitet am Freitag, 25.12.2026.","drole":"chefin"}
+{"id":"unt-f5","satz":"Warum wurde bei Linus ein Zimmer vorgeschlagen?","stand":"daneben","tut":"unt-f23 Wer mit wem wohnt: wird gelesen …","drole":"chefin"}
+{"id":"unt-f5","satz":"Was ich muss entscheiden für Bett?","stand":"daneben","tut":"sm-f17 Was auf deine Freigabe wartet: wird gelesen …","drole":"chefin"}
+{"id":"unt-f6","satz":"wo war linus das letzte mal untergebracht","stand":"daneben","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"fg-f10","satz":"Wann geht's morge als erschtes los?","stand":"richtig","tut":"fg-f10 Fahrten geprüft: wird gelesen …","drole":"chefin"}
+{"id":"fg-f10","satz":"Is die Fahrt vom Enno morjen schon durch?","stand":"daneben","tut":"fg-f1 Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"fg-f4","satz":"Für den Monatsbericht brauch ich das: Wie viel Strecke sparen uns die Fahrgemeinschaften in KW 51?","stand":"richtig","tut":"fg-f4 Gesparte Kilometer: wird gelesen …","drole":"chefin"}
+{"id":"fg-f8","satz":"Wer viel Auto fahren?","stand":"daneben","tut":"fz-f6 Wer fährt was: wird gelesen …","drole":"chefin"}
+{"id":"fg-f23","satz":"Ich plane die Parkplätze, wie viele Wagen kommen morgen als Fahrgemeinschaft nach Musterstadt?","stand":"daneben","tut":"koo-f7 Wo man an einer Baustelle parken kann, führt die App nicht als Feld.","drole":"chefin"}
+{"id":"fg-f23","satz":"Rein interessehalber für diese Woche, wie viele gemeinsame Touren stehen denn insgesamt drin?","stand":"gefragt","tut":"? Kopier die Fahrgemeinschaften in die für diese Woche | ⇢fg-f4 Rein interessehalber für diese Woche, wie viele gemeinsa","drole":"chefin"}
+{"id":"fg-f23","satz":"Wie vill Audos fahre morge nach Musterstadt?","stand":"richtig","tut":"fg-f23 Zahl der Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"fg-f9","satz":"Falls sich spontan noch einer dranhängt, hätte Enno am Donnerstag für drei Personen insgesamt Platz?","stand":"nichts","tut":"? ⇢fg-f5 Falls sich spontan noch einer dranhängt, hätte Enno am Donnerstag für drei Personen insgesamt Platz?","drole":"chefin"}
+{"id":"fg-f9","satz":"Gehn die zwoi morge in oi Auto nei?","stand":"richtig","tut":"fg-f9 Passen alle in ein Auto: wird gelesen …","drole":"chefin"}
+{"id":"fg-f20","satz":"Damit Alba morgen nicht sucht, steht bei der Tour überhaupt drin, wo man sich trifft?","stand":"daneben","tut":"plan-f1 Alba Testmann arbeitet am Freitag, 25.12.2026.","drole":"chefin"}
+{"id":"fg-f20","satz":"Fehlt bei der Fahrt am 08.12. eine Abfahrtszeit?","stand":"richtig","tut":"fg-f20 Fahrten mit fehlenden Angaben: wird gelesen …","drole":"chefin"}
+{"id":"fg-f20","satz":"Bei welche Fahrt von letzte Woche fehlt denn dat Treffen?","stand":"richtig","tut":"fg-f20 Fahrten mit fehlenden Angaben: wird gelesen …","drole":"chefin"}
+{"id":"fg-f3","satz":"Steht Alba morgen überhaupt in Musterstadt im Dienst, so dass die Mitfahrt Sinn ergibt?","stand":"daneben","tut":"plan-f1 Alba Testmann hat am Freitag, 25.12.2026 auf Musterstadt Gbf keine Schicht.","drole":"chefin"}
+{"id":"fg-f3","satz":"arbeitet alba morgen da wo sie mitfährt","stand":"daneben","tut":"plan-f1 Alba Testmann arbeitet am Freitag, 25.12.2026.","drole":"chefin"}
+{"id":"fg-f6","satz":"Hat Ennos Tour am Donnerstag schon den Haken dran?","stand":"daneben","tut":"wissen:frage_person „Ennos Tour“: Diese Person finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.","drole":"chefin"}
+{"id":"fg-f6","satz":"Isch die Fahrt morge scho fescht?","stand":"daneben","tut":"fg-f1 Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"fg-f7","satz":"Ausfallende Fahrten?","stand":"richtig","tut":"fg-f7 Abgelehnte Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"fg-f22","satz":"Entfernung nach Testdorf?","stand":"richtig","tut":"fg-f22 Weg zur Baustelle: wird gelesen …","drole":"chefin"}
+{"id":"fg-f22","satz":"Wie weit isch's für de Linus nach Testdorf nüber?","stand":"daneben","tut":"pro-f3 Soll gegen Ist: wird gelesen …","drole":"chefin"}
+{"id":"frei-f6","satz":"ist die fahrt nach beispielhausen bestätigt","stand":"richtig","tut":"frei-f6 Fahrten: wird gelesen …","drole":"chefin"}
+{"id":"nb-f3","satz":"Ennos Nächte Dezember?","stand":"daneben","tut":"plan-f9 Nächte: wird gelesen …","drole":"chefin"}
+{"id":"nb-f3","satz":"Wie oft hat Enno Anfang Oktober auswärts geschlafen?","stand":"richtig","tut":"nb-f3 Nächte in einer Unterkunft: wird gelesen …","drole":"chefin"}
+{"id":"nb-f3","satz":"Wie viel Nächte war der Sverre im November wech?","stand":"daneben","tut":"plan-f50 November 2026: Dafür gibt es noch keinen Wochenplan.","drole":"chefin"}
+{"id":"nb-f5","satz":"Personen bei Enno?","stand":"gefragt","tut":"? ⇢lohn-f3 Personen bei Enno? | ⇢nb-f5 Personen bei Enno? | ⇢sys-f21 Personen bei Enno?","drole":"chefin"}
+{"id":"nb-f5","satz":"Auto Enno morgen wie viel Mensch?","stand":"richtig","tut":"nb-f5 Leute in einem Auto: wird gelesen …","drole":"chefin"}
+{"id":"unt-f4","satz":"Zum Vergleichen: Was haben wir bei Linus im November für die Pension statt der Fahrerei bezahlt?","stand":"gefragt","tut":"wi-f3 Zwei Monate im Vergleich: wird gelesen …","drole":"chefin"}
+{"id":"unt-f13","satz":"Wie heeßt der Wirt von die Pension Probe?","stand":"daneben","tut":"wissen:unterkunft_betten Pension Probe: heute 0 von 1 Betten belegt, 1 frei.","drole":"chefin"}
+{"id":"unt-f13","satz":"Chef von Haus wer?","stand":"richtig","tut":"unt-f13 Vermieter: wird gelesen …","drole":"chefin"}
+{"id":"unt-f15","satz":"Kann ich den Mietvertrag in Musterstadt zum Jahresende einfach auslaufen lassen, wann endet er?","stand":"daneben","tut":"unt-f7 Ende der Unterkünfte: wird gelesen …","drole":"chefin"}
+{"id":"unt-f16","satz":"Weil Enno ohne Auto dasteht, wie weit hat er denn vom Haus Übungsblick bis zum Güterbahnhof?","stand":"daneben","tut":"fz-f6 Wer fährt was: wird gelesen …","drole":"chefin"}
+{"id":"unt-f17","satz":"Was koschtet oi Nacht in dr Pension Probe?","stand":"richtig","tut":"unt-f17 Preis je Nacht: wird gelesen …","drole":"chefin"}
+{"id":"unt-f18","satz":"Waschmaschine im Haus?","stand":"richtig","tut":"unt-f18 Unterkunft im Einzelnen: wird gelesen …","drole":"chefin"}
+{"id":"unt-f18","satz":"Welches Bett hat Enno dort zugeteilt bekommen?","stand":"daneben","tut":"unt-f3 Wohnort: wird gelesen …","drole":"chefin"}
+{"id":"unt-f18","satz":"Is bei dat Haus Übungsblick ne Küche bei?","stand":"richtig","tut":"unt-f18 Unterkunft im Einzelnen: wird gelesen …","drole":"chefin"}
+{"id":"unt-f19","satz":"Wie viele Nächte bringt die aktuelle Belegung im Dezember in Musterstadt zusammen?","stand":"richtig","tut":"unt-f19 Nächte und Auslastung: wird gelesen …","drole":"chefin"}
+{"id":"unt-f19","satz":"Wurde die Pension Probe diese Woche auch nur eine Nacht genutzt?","stand":"daneben","tut":"unt-f17 Preis je Nacht: wird gelesen …","drole":"chefin"}
+{"id":"unt-f19","satz":"wie viele nächte war linus im november auswärts","stand":"daneben","tut":"nb-f3 Nächte in einer Unterkunft: wird gelesen …","drole":"chefin"}
+{"id":"unt-f19","satz":"Enno Dezember wie viel Nacht in Haus?","stand":"daneben","tut":"nb-f3 Nächte in einer Unterkunft: wird gelesen …","drole":"chefin"}
+{"id":"unt-f21","satz":"Wie voll isch's Haus Übungsblick grad?","stand":"richtig","tut":"unt-f21 Auslastung der Unterkünfte: wird gelesen …","drole":"chefin"}
+{"id":"unt-f23","satz":"Lebt Linus zusammen mit Enno unter einem Dach?","stand":"daneben","tut":"plan-f50 Nein. Linus Tannreich und Enno Sandmark sind nicht in derselben Schicht. Ab heute bis 10.01.2027.","drole":"chefin"}
+{"id":"unt-f23","satz":"wer wohnt mit enno zusammen","stand":"richtig","tut":"unt-f23 Wer mit wem wohnt: wird gelesen …","drole":"chefin"}
+{"id":"unt-f24","satz":"Welche Pension günstiger?","stand":"richtig","tut":"unt-f24 Unterkünfte im Preisvergleich: wird gelesen …","drole":"chefin"}
+{"id":"unt-f24","satz":"Wat is günstjer, dat Hotel Beispiel oder die Pension Probe?","stand":"richtig","tut":"unt-f24 Unterkünfte im Preisvergleich: wird gelesen …","drole":"chefin"}
