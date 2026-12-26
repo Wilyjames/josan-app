@@ -43,7 +43,7 @@ function lesen(roh0, o) {
   if (!P.length && !O.length && hat(/(?:^|\s)(?:stimmung|zufrieden\p{L}*|unzufrieden\p{L}*|laune)(?!\p{L})/u) && !hat(/kunde/u)) return fuehrt("zufriedenheit");
   if (hat(/schulung|lehrgang|fortbildung|weiterbildung/u) && hat(/ausgegeben|gekostet|kosten(?!los)|kostet/u) && !hat(/dieses\s+jahr/u)) return fuehrt("schulungskosten");
   if (hat(/ohne\s+(?:\p{L}+\s+){0,2}(?:nachweis|schein|ausweis|unterweisung)/u) && hat(/was\s+(?:muss|soll|mach|tu|tun)|wie\s+(?:gehe|geh|verhalte)/u)) return fuehrt("ohnenachweis");
-  if (!P.length && hat(/(?:kostet|krieg\p{L}*|bekomm\p{L}*)/u) && hat(/(?:eine|pro|je|die)\s+(?:arbeits)?stunde(?!n)/u) && !O.length && !J.length) return fuehrt("stundenkosten");
+  if (!P.length && hat(/(?:kostet|krieg\p{L}*|bekomm\p{L}*)/u) && hat(/(?:eine|pro|je|die)\s+(?:arbeits)?stunde(?!n)/u) && !hat(/meisten|h[öo]chsten|wenigsten|niedrigsten/u) && !O.length && !J.length) return fuehrt("stundenkosten");
   if (!P.length && hat(/(?:zu\s+welchem|welche[rn]?|was\s+für\s+(?:ein|einen|einem))\s+(?:\p{L}+\s+)?(?:satz|stundensatz|preis|zuschlag)/u) && hat(/kunde|auftraggeber|rechnen\s+wir|abrechn|verrechn/u)) return fuehrt("kundenpreis");
   if (!hat(/am\s+(?:meisten|wenigsten)/u) && hat(/sprit|diesel|benzin|verbrauch|(?:^|\s)(?:frisst|säuft|schluckt)(?=\s)/u) && hat(/auto|wagen|bus|kombi|fahrzeug|karre/u) && hat(/(?:mehr|weniger|höher|viel)\s+(?:\p{L}+\s+){0,2}als|frisst|säuft|schluckt|pro\s+100|auf\s+100/u) && !hat(/kosten|€|euro/u)) return fuehrt("verbrauchverlauf");
   if (P.length === 1 && hat(/gehaltserhöhung|lohnerhöhung|mehr\s+(?:gehalt|lohn)|neue[rn]?\s+(?:stundenlohn|stundensatz|lohn)/u)) return `Welchen Stundensatz hat ${P[0]}?`;
