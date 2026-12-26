@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { nachtragWer, aufgabeTitel, verlaufAuftrag, auftragNr } from "../../lib/assistent/wissen/fragen/leser/werWann1226.js";
 import { fehltRest } from "../../modules/assistent/voll1224/fehltRest1226.js";
 import { zweiFragen } from "../../lib/assistent/zweiFragen1225.js";
+import { fremdesWort } from "../../modules/assistent/voll1224/fremdWort1225.js";
 const text = (a) => [a.kopf, ...(a.zeilen || []).map((z) => z.text), a.grenze || ""].join(" | "), name = (k) => k.betreff;
 const NT = [{ id: "n1", betreff: "Mehr Personal", status: "abgerechnet", erfasstVon: "Projektmanager", ts: "2026-11-02T08:00:00Z", verlauf: [{ von: "erfasst", nach: "eingereicht", akteur: "Alba Testmann", ts: "2026-11-03T08:00:00Z" }, { von: "eingereicht", nach: "genehmigt", akteur: "Enno Sandmark", ts: "2026-11-09T09:30:00Z" }] }, { id: "n2", betreff: "Zaun länger", status: "eingereicht", verlauf: [] }];
 describe("der Nachtrag", () => {
@@ -39,3 +40,4 @@ describe("bei wem bestellen wir und was zahlen wir", () => {
   const r = (s) => fehltRest(s, { welt: { data: { stammdaten: { mitarbeiter: [] }, weeks: [] } }, drole: "material" });
   it("eine Antwort zum selben Artikel", () => { expect(r("bei wem bestelln wa immer die baken und wat zahln wa da")).toBe("⇢mat-f25 Bei wem bestellen wir Baken #preis"); expect(r("bei wem bestellen wir die baken und wer holt sie ab")).toBe(null); });
 });
+it("« Verstöße » sind Abweichungen, kein fremdes Wort", () => { expect(fremdesWort("wie viele Verstöße hat Bruno dieses Jahr", ["Bruno Probst-Probe"])).toBe(""); expect(fremdesWort("Gibt es dort eine Wünschelrute?")).toBe("Wünschelrute"); });
