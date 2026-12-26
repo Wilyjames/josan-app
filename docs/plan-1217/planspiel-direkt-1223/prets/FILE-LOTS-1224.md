@@ -1398,3 +1398,4 @@ b8e6ff4b51fbd06900583a3766d620c25dbb9e5d | c4/stadt-kontrolle-pm-1224 (LOTS-VILL
 
 - **À poser** · **Z4** · `2f53282b010e739cbe4ba993ef0a9fc05c82524d` (`c4/z4-verfuegbarkeit-1226`, sur ecda50f5356) · **« Wer ist da? », la partie serveur.** Migration `20261226011500_verfuegbarkeit_woche_1226` avec son inverse : deux tables, trois portes, tâche « Austritt eintragen », Verlauf, temps réel. À rejouer au TEST (elle remplace la version de 17:38), puis en production. Clé de l'app : `plan:verfuegbarkeit_woche_1226`, éteinte. PGlite 17 sur 17, gardes des migrations 881 verts.
 | 17:53 | 2ccb194f224 | zug68-stadt-1226 = Zug 68 : die Stadt @ af7aa2909ed |
+| 18:27 | 78b417bed54 | zug67d-ohne-lesen-1226 = Zug 67d : ungelesene Nachweise sagt jeder Plan, Monatsabschluss des Teamleiters, « Bruno fällt aus » im Chat @ 1eda2fa4430 |
