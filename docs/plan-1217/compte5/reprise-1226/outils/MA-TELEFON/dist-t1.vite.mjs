@@ -1,0 +1,2 @@
+import basis from "__SCRATCH__/josan/vite.config.js";
+export default async (env) => { const c = typeof basis === "function" ? await basis(env) : basis; const zusatz = ""; return { ...c, cacheDir: "__SCRATCH__/dist-t1.cache", ...(zusatz ? { plugins: [...(c.plugins || []), { name: "bank-zusatz", enforce: "pre", transform: (code, id) => (/\/src\/main\.jsx$/.test(id) ? { code: code + "\n" + zusatz, map: null } : null) }] } : {}) }; };
