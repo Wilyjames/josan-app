@@ -1667,9 +1667,9 @@
    "id": "arbeitsunfall.unfallMelden",
    "titre_de": "Arbeitsunfall melden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:49",
+    "src/modules/arbeitsunfall/repository.js:65",
     "src/modules/arbeitsunfall/repository.js:23",
-    "src/modules/arbeitsunfall/repository.js:62",
+    "src/modules/arbeitsunfall/repository.js:78",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
     "src/modules/arbeitsunfall/foto.js:26"
@@ -1697,13 +1697,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/arbeitsunfall/repository.js:56",
+     "ou": "src/modules/arbeitsunfall/repository.js:72",
      "quoi": "arbeitsunfall_gemeldet",
      "devrait": false
     }
@@ -1714,9 +1714,9 @@
    "id": "arbeitsunfall.unfallNachholen",
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:71",
-    "src/modules/arbeitsunfall/repository.js:88",
-    "src/modules/arbeitsunfall/repository.js:87",
+    "src/modules/arbeitsunfall/repository.js:108",
+    "src/modules/arbeitsunfall/repository.js:109",
+    "src/modules/arbeitsunfall/repository.js:108",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
    "ecrit": [
@@ -1737,7 +1737,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "quoi": "dieselben Glocken wie bei der Meldung",
      "devrait": false
     }
@@ -1748,7 +1748,7 @@
    "id": "arbeitsunfall.krankVerknuepfen",
    "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:77",
+    "src/modules/arbeitsunfall/repository.js:98",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
    ],
    "ecrit": [
@@ -1771,7 +1771,7 @@
    "id": "arbeitsunfall.verbandbuchBearbeiten",
    "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
    "appels": [
-    "src/modules/arbeitsunfall/repository.js:81",
+    "src/modules/arbeitsunfall/repository.js:102",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
@@ -3023,13 +3023,13 @@
     {
      "art": "glocke",
      "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
-     "ou": "src/modules/arbeitsunfall/repository.js:54",
+     "ou": "src/modules/arbeitsunfall/repository.js:70",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "arbeitsunfall_gemeldet",
-     "ou": "src/modules/arbeitsunfall/repository.js:56",
+     "ou": "src/modules/arbeitsunfall/repository.js:72",
      "soll": false
     }
    ],
@@ -3088,7 +3088,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:75)",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:91)",
       "schwelle": "une seule déclaration des 3 derniers jours",
       "sichtbar": "case pré-cochée sur la Krankmeldung",
       "zurueck": "fehlt (pas de déliaison)"
@@ -3523,7 +3523,7 @@
     "src/modules/arbeitsunfall/warteschlange.js:48",
     "src/modules/arbeitsunfall/warteschlange.js:58",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:98",
-    "src/modules/arbeitsunfall/repository.js:73"
+    "src/modules/arbeitsunfall/repository.js:89"
    ],
    "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
   }
@@ -3615,11 +3615,11 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:77",
+   "ort": "src/modules/arbeitsunfall/repository.js:98",
    "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
   },
   {
-   "ort": "src/modules/arbeitsunfall/repository.js:81",
+   "ort": "src/modules/arbeitsunfall/repository.js:102",
    "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
   },
   {

@@ -4,6 +4,8 @@
 //  vraiment dans l'app, puis ouvre la feuille de la solution (elle relit, demande Ja, garde « Rückgängig »). Rien n'est écrit ici.
 //  Le geste n'arrive pas (refusé dans sa boîte, écran quitté, délai passé) : rien ne s'ouvre, le plan reste comme il est.
 // ============================================================
+import { alsGetan } from "../planspielFassung/vorschlagWort.js";
+import { tutWort } from "../einsatzsteuerung/besterPlan/sicht.js";
 let LAUF = 0;
 /**
  * @param o.istDa  () => true (ou une promesse) quand le geste est dans l'app
@@ -85,10 +87,10 @@ export function ohneAbwesenheitSchritt(g) {
 export function aufgabeAus({ sicht, plan, fall = "", wer = {}, schluessel = "", frist = "" }) {
   const t = (x) => (x == null ? "" : String(x)).trim(), zeilen = Array.isArray(plan && plan.zeilen) ? plan.zeilen : [];
   if (!sicht || !sicht.loesung || !sicht.loesung.da || !t(plan && plan.titel)) return null;
-  let h = 0; for (const c of `${schluessel}|${plan.titel}`) h = (h * 31 + c.charCodeAt(0)) | 0;
+  let h = 0; for (const c of `${schluessel}|${alsGetan(plan.titel)}`) h = (h * 31 + c.charCodeAt(0)) | 0;
   return { clientRequestId: `folgen-${(h >>> 0).toString(36)}`, besitzerRolle: "einsatzleiter", titel: `Ersatz: ${t(plan.titel)}`.slice(0, 120), prioritaet: "wichtig", deadline: /^\d{4}-\d{2}-\d{2}$/.test(frist) ? frist : null, quelle: "zugewiesen",
     zugewiesenVon: t(wer.name), gesetztVon: t(wer.drole),
-    beschreibung: ["Aus dem Digitalen Zwilling.", [t(fall), t(sicht.satz)].filter(Boolean).join(": "), ...zeilen.map((z) => `- ${[[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${t(z.wer)} ${(z.tut || []).join(" · ")}`.trim()].filter(Boolean).join(" · ")}`)].filter(Boolean).join("\n") };
+    beschreibung: ["Aus dem Digitalen Zwilling.", [t(fall), t(sicht.satz)].filter(Boolean).join(": "), ...zeilen.map((z) => `- ${[[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${t(z.wer)} ${(z.tut || []).map(tutWort).join(" · ")}`.trim()].filter(Boolean).join(" · ")}`)].filter(Boolean).join("\n") };
 }
 /** La Frist est-elle exigée pour cette Aufgabe ? La MÊME fonction que la porte des Aufgaben (K23.9) — rien n'est recopié ici. */
 export async function fristNoetig(aufgabe, pflicht = null) {

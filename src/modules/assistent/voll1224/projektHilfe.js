@@ -51,6 +51,7 @@ export function einProjekt(satz, projekte, bsp) {
   const r = projektFinden(satz, projekte); if (r.projekt) return r;
   if (r.mehrere.length) return { halt: `Mehrere Projekte passen. Nenn bitte die Nummer. ${bsp}`, zeilen: [["Passt", kurz(r.mehrere.map(projektZeile))]] };
   const nr = /(?:^|[^\p{L}\d])(A-\d{3,6})(?!\d)/iu.exec(txt(satz)); if (nr && projekte.length) return { halt: `Den Auftrag ${nr[1].toUpperCase()} finde ich in keinem Projekt. ${bsp}`, zeilen: [["Projekte", kurz(projekte.map(projektZeile))]] };   // A5 25.12 : die Nummer war gesagt, es gibt sie nur nicht
+  const fremd = /\b[Pp]rojekt\s+(?!Nummer\b)(\p{Lu}[\p{L}-]{2,})/u.exec(txt(satz)); if (fremd && projekte.length) return { halt: `Das Projekt „${fremd[1]}“ finde ich nicht. ${bsp}`, zeilen: [["Projekte", kurz(projekte.map(projektName))]] };   // A4 26.12 : der Name war gesagt, es gibt ihn nur nicht
   return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 

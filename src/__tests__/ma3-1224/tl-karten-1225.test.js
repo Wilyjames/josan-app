@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs"; import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { lies, laden, firmaSetzen, karteFertig, KARTE } from "../wily-1224/_lies1225.js";
 import { istAngabe, fehltKnoepfe } from "../../modules/assistent/fehltKnopf1225.js"; import { restGesagt } from "../../modules/assistent/restGesagt1225.js"; import { tlSatz } from "../../modules/assistent/unterwegs.js";
-const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = ["./tl-karten-1225.txt", "./tl-karten2-1225.txt", "./tl-karten3-1225.txt", "./tl-karten4-1225.txt", "./tl-karten5-1225.txt"].flatMap((d) => readFileSync(new URL(d, import.meta.url), "utf8").split("\n")).filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
+const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = ["./tl-karten-1225.txt", "./tl-karten2-1225.txt", "./tl-karten3-1225.txt", "./tl-karten4-1225.txt", "./tl-karten5-1225.txt", "./tl-karten6-1226.txt"].flatMap((d) => readFileSync(new URL(d, import.meta.url), "utf8").split("\n")).filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each(SAETZE)("« %s » → %s", (satz, soll) => { const r = lies(satz, "teamleiter"); if (soll === "?") { expect(r.ziel).toBe("unterwegs"); return; } expect(r.ziel).toBe(soll); });
 it("die Karte trägt, was gesagt wurde, und nichts ist verdreht", async () => {

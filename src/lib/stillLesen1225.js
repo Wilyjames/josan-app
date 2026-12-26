@@ -26,7 +26,7 @@ export const OHNE_KV = Object.freeze(["zwilling_fakten_melden", "verlauf_anhaeng
 /** Des lectures dont le nom ne suit pas la règle de la maison (« …_lesen ») : STABLE dans la base, elles ne peuvent rien écrire (le banc le vérifie). */
 export const NUR_LESEND = Object.freeze(`
   adressen_gemerkt_1224 app_state_datei_meta app_state_datei_meta_kopf app_state_ist_lohn app_state_praefix_schluessel app_state_schreibbar
-  arbeitsunfaelle_eigene arbzg_ausnahmen_tage_bs audit_probe_lage autopilot_planung_heute autopilot_terrain_1214_heute bautagebuch_liste
+  arbeitsunfaelle_eigene arbeitsunfall_darf arbzg_ausnahmen_tage_bs audit_probe_lage autopilot_planung_heute autopilot_terrain_1214_heute bautagebuch_liste
   bestaetigung_erinnerungen_woche c15_tuer_zu client_fehler_meldungen client_fehler_uebersicht dispo_gruppe_lesen_schlank
   dok_ablauf_gesagt_lesen_1224 dokumente_ketten_der_ids dokumente_koepfe_stand_seit dokumente_kopf_stand_fiche dokumente_ma_koepfe_seit
   dokumente_vorversionen_plan_text dokumente_vorversionen_vorschau dokumente_wahlkoepfe_seit fuhrpark_abzug_entscheid_status fuhrpark_abzuege_bestaetigt material_abzuege_bestaetigt material_lohnabzug_liste vernetzung_naechste_frist fuhrpark_fs_voll

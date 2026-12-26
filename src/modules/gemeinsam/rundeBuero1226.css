@@ -1,0 +1,14 @@
+/* 26.12.2026 · CSS-BUERO : was alle Schirme des Büros teilen (JosanBand steht auf jedem). Stammdaten und Anträge behalten ihre Kästen vom 22.12. */
+@media screen and (min-width: 641px) {
+  /* ein leerer Bereich ist ein Satz, kein Loch von hundert Pixeln */
+  .shell .content .sec:not(.stamm-schirm *, .rf-komm-antr *):not(#_) > .sec-b > .empty { min-height: 0; margin: 0; padding: .25rem 0 .5rem; border: 0; background: none; text-align: start; }
+  /* die Kopfzeile einer Tabelle hat eine Farbe, auch über der festen ersten Spalte */
+  [data-theme="light"] .shell .content :is(.table-scroll, .tbl-wrap):not(.stamm-schirm *) > .tbl:not(#_) > thead > tr > th { background-color: var(--rf-pe-kopf, #FAF8F3); }
+}
+/* das Zeichen über einem leeren Bereich ist zu sehen, nicht nur zu ahnen */
+.shell .content .empty:not(#_) > .empty-ic { opacity: 1; color: var(--tx-muted); }
+/* Lage · « Was bei dir liegt » : die Signale in zwei Spalten, « Vertretung » bleibt rechts daneben ; vorher stand dort eine halbe Seite leer */
+@media screen and (min-width: 1100px) {
+  .shell .content .tb-mzf-neben:not(#_):has(> :nth-child(2)) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: stretch; }
+  .shell .content .tb-mzf-neben:not(#_) > [data-anker="mein-zwilling.signale"] > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+}

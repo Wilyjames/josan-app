@@ -51,7 +51,7 @@ describe("les mots d'un cas", () => {
   });
   it("l'échéance, le titre d'un Weg, le bouton", () => {
     expect([fristWort("2026-12-23T06:00", { heute, vorbei: true }), fristWort("2026-12-20", { heute, vorbei: true }), fristWort("2026-12-24T07:00", { heute, vorbei: false }), fristWort("", { heute })]).toEqual(["überfällig seit 06:00 Uhr", "überfällig seit 20.12.2026", "bis morgen, 07:00 Uhr", ""]);
-    expect([wegTitel("1 Person springt ein", [{ name: "Tom Beispiel" }], []), wegTitel("1 Fahrzeug wechselt", [], [{ name: "B-JO 123 · Bus (Hof)", fahrer: "Tom Beispiel" }], true), wegTitel("1 Person springt ein, 1 Fahrzeug wechselt, 1 Bett nötig", [{ name: "Mia Muster" }], [{ name: "B-JO 123" }]), wegTitel("Jan Probe übernimmt, mit Fahrzeug", [{ name: "Jan Probe" }], [])]).toEqual(["Tom Beispiel springt ein", "B-JO 123 · Bus nehmen, Tom Beispiel fährt", "Mia Muster springt ein, B-JO 123 kommt dazu", "Jan Probe übernimmt, mit Fahrzeug"]);
+    expect([wegTitel("1 Person springt ein", [{ name: "Tom Beispiel" }], []), wegTitel("1 Fahrzeug wechselt", [], [{ name: "B-JO 123 · Bus (Hof)", fahrer: "Tom Beispiel" }], true), wegTitel("1 Person springt ein, 1 Fahrzeug wechselt, 1 Bett nötig", [{ name: "Mia Muster" }], [{ name: "B-JO 123" }]), wegTitel("Jan Probe übernimmt, mit Fahrzeug", [{ name: "Jan Probe" }], [])]).toEqual(["Tom Beispiel könnte einspringen", "B-JO 123 · Bus nehmen, Tom Beispiel fährt", "Mia Muster könnte einspringen, B-JO 123 käme dazu", "Jan Probe übernimmt, mit Fahrzeug"]);
     expect([griffWort("Schicht besetzen"), griffWort("Fahrzeug zuordnen"), fkt("Verlangt: 2 × 275 MO LF, 40,250 BE")]).toEqual(["Selbst einteilen", "Fahrzeug zuordnen", "Verlangt: 2 × Monteur / Lokführer, 40,250 BE"]);
   });
 });

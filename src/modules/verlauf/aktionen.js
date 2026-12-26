@@ -1365,7 +1365,7 @@ export const AKTION_LABEL = {
   // Tankgeld ») : le candidat à la main, le retour de fin de séjour, les
   // étapes jusqu'à la réservation. Libellés posés le 01.10 (banc k1676 ②).
   unterkunft_kandidat_angelegt: "Unterkunft-Kandidat angelegt",
-  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt", schluessel_ausgegeben: "Schlüssel ausgegeben", schluessel_zurueck: "Schlüssel zurückgegeben",   // T10 (13.11) : unterkunft/kautionSchluessel.js (k1676 ②)
+  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt", kaution_zurueckgenommen: "Kaution-Buchung zurückgenommen", schluessel_ausgegeben: "Schlüssel ausgegeben", schluessel_zurueck: "Schlüssel zurückgegeben",   // T10 (13.11) : unterkunft/kautionSchluessel.js (k1676 ②)
   unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
   unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
   // 24.10.2026 · la marque que l'Einsatzleiter pose sur un couple (personne,

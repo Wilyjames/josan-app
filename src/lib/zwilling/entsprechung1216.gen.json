@@ -4,9 +4,9 @@
  "neu": "dissection-1216 (format 1, D1+D2+D3+D4+D5+D6)",
  "zaehlung": {
   "lohn": 22,
-  "repris": 107,
+  "repris": 106,
   "retire": 66,
-  "offen": 48,
+  "offen": 49,
   "fondu": 8
  },
  "gesamt": 251,
@@ -123,21 +123,9 @@
    "art": "geste",
    "nach": [
     {
-     "ablauf": "d4_arbeitsunfall_melden",
-     "nr": 3,
-     "gesteId": "arbeitsunfall.krankVerknuepfen",
-     "profil": "mitarbeiter"
-    },
-    {
      "ablauf": "d1_abwesenheit_au_nachreichen",
      "nr": 1,
      "gesteId": "abwesenheit.auNachreichen",
-     "profil": "mitarbeiter"
-    },
-    {
-     "ablauf": "d4_arbeitsunfall_melden",
-     "nr": 1,
-     "gesteId": "arbeitsunfall.unfallMelden",
      "profil": "mitarbeiter"
     }
    ]
@@ -161,16 +149,14 @@
    "profile": [
     "verwaltung"
    ],
-   "status": "repris",
-   "art": "geste",
-   "nach": [
-    {
-     "ablauf": "d4_arbeitsunfall_verbandbuch",
-     "nr": 1,
-     "gesteId": "arbeitsunfall.verbandbuchBearbeiten",
-     "profil": "verwaltung"
-    }
-   ]
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/arbeitsunfall/y.js:47",
+    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:76"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
   },
   {
    "alt": "arbeitsunfall#4",

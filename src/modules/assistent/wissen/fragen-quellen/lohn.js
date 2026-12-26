@@ -23,6 +23,11 @@ async function stundensaetze(drole, sd) {
 }
 
 export const QUELLEN = {
+  /** Nur die Zeiten der Schichten, wie der Schirm « Durchführung » sie zeigt : kein Lohn, keine Klärung, kein Abschluss (Z0 26.12, für die Einsatzleitung). */
+  async istPruefung() {
+    const [conf2, ist, anwesen, durchfuehrung, zeitbefunde] = await Promise.all(["state:conf2", "state:ist", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde"].map((k) => kv(k, {})));
+    return [conf2, ist, anwesen, durchfuehrung, zeitbefunde].every(O) ? { conf2, ist, anwesen, durchfuehrung, zeitbefunde } : null;
+  },
   async lohnPruefung() {
     const [{ lohnKlaerungRepository }, { abschlussRepository }, { schalterAn }, { KONSTAT_PFLICHT_SCHALTER }, { lnVorbereitetNurAufWunsch }] = await Promise.all([
       import("../../../lohn/klaerung.js"), import("../../../abschluss/repository.js"), import("../../../../data/backendFlag.js"), import("../../../abschluss/logic.js"), import("../../../../lib/lnPapier.js")]);

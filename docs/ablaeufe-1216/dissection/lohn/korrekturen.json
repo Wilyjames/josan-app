@@ -77,7 +77,7 @@
   "src/modules/lohn/vertragVerlaufNachtrag.js:32": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/vertragVerlaufNachtrag.js:62": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/zuschlagSaetze.js:207": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
-  "src/modules/statistik/components/StatistikBereich.jsx:371": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
+  "src/modules/statistik/components/StatistikBereich.jsx:372": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/zwillingZustand/lohnPruefung.js:36": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql:104": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
   "supabase/migrations/20260924100000_jeder_sieht_seine_eigene_lohnabrechnung.sql:115": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
