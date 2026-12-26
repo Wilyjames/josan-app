@@ -146,7 +146,7 @@ describe("⑤ la porte", () => {
   const laden = async () => { vi.resetModules(); const ruf = [], T = await import("../../legacy/bueroTor.jsx"); for (const g of Object.keys(T.LADER)) T.LADER[g] = async () => { ruf.push(g); return { [g]: 1 }; }; return { ruf, ...T }; };
   it("Mitarbeiter : l'app et sa partie, jamais le bureau ; profil pas encore connu : l'app seule d'abord", async () => {
     let rolle = "mitarbeiter"; vi.stubGlobal("localStorage", { getItem: (k) => (k === "josan:letzteRolle" ? rolle : null) }); const a = await laden(); expect(await a.mitBuero(Promise.resolve("app"), () => "ma")).toBe("app"); expect(a.ruf[0]).toBe("ma"); expect(a.ruf.filter((g) => ["buero", "dispo", "spaet"].includes(g))).toEqual([]);
-    rolle = null; const b = await laden(); let app; const p = b.mitBuero(new Promise((r) => { app = r; }), () => "ma"); await null; expect(b.ruf).toEqual([]); app("app"); expect(await p).toBe("app"); await new Promise((r) => setTimeout(r, 5)); expect(b.ruf.sort()).toEqual(["beide", "ma"]);
+    rolle = null; const b = await laden(); let app; const p = b.mitBuero(new Promise((r) => { app = r; }), () => "ma"); await null; expect(b.ruf).toEqual([]); app("app"); expect(await p).toBe("app"); await new Promise((r) => setTimeout(r, 5)); expect([...b.ruf].sort()).toEqual(["beide", "ma", "nach"]); expect(b.ruf.at(-1)).toBe("beide");   // 26.12. : les onglets proches, puis ce qu'un geste ouvre
     const c = await laden(); let wahl = "ma"; const q = c.mitBuero(Promise.resolve("app"), () => wahl); wahl = "app"; await q; await new Promise((r) => setTimeout(r, 5)); expect(c.ruf).toEqual([]);   // le compte est du bureau : la partie Mitarbeiter ne part pas
     vi.unstubAllGlobals();
   });
@@ -158,10 +158,10 @@ describe("⑤ la porte", () => {
     await mitBuero(Promise.resolve("app"), () => "app"); const Still = teil("x", false, "spaet"), Gross = teil("y", true, "spaet"), ruhe = () => new Promise((r) => { setTimeout(r, 30); });
     renderToStaticMarkup(createElement(Still)); await ruhe(); expect(ruf.sort()).toEqual(["buero", "dispo"]);
     renderToStaticMarkup(createElement(Gross)); await ruhe(); expect(ruf.sort()).toEqual(["buero", "dispo", "spaet"]);
-    L.lageZeigt(); await ruhe(); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "spaet"]); L._lageVergessen(); vi.unstubAllGlobals();
+    L.lageZeigt(); await ruhe(); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "nach", "spaet"]); L._lageVergessen(); vi.unstubAllGlobals();
   });
   it("une autre adresse : les grands écrans partent avec l'app", async () => {
-    vi.stubGlobal("location", { pathname: "/plan" }); const { ruf, mitBuero } = await laden(); await mitBuero(Promise.resolve("app"), () => "app"); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "spaet"]); vi.unstubAllGlobals();
+    vi.stubGlobal("location", { pathname: "/plan" }); const { ruf, mitBuero } = await laden(); await mitBuero(Promise.resolve("app"), () => "app"); expect(ruf.sort()).toEqual(["beide", "buero", "dispo", "nach", "spaet"]); vi.unstubAllGlobals();
   });
   it("« Disposition » touché avant le mot de passe : le bureau se charge pendant la frappe, même sur un téléphone inconnu", async () => {
     const { vorladenZiel, weltGewaehlt } = await import("../../lib/maSchlank.js"); const f = { an: true, letzteRolle: null, schmal: true };

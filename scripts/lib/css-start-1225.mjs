@@ -16,7 +16,7 @@ import { cssDateiAn } from "./css-datei-1223.mjs";
 
 export const META = "app-stil-start";
 /** Les modules dont le morceau (et tout ce qu'il importe) peut dessiner avant la feuille entière. */
-export const WURZELN = Object.freeze(["/src/main.jsx", "/src/AuthGate.jsx", "/src/ma/MaSchlank.jsx", "/src/legacy/App.jsx", "/src/legacy/bueroTeile.gebaut.js", "/src/legacy/appDispo.gebaut.jsx", "/src/legacy/appMa.gebaut.jsx"]);
+export const WURZELN = Object.freeze(["/src/main.jsx", "/src/AuthGate.jsx", "/src/ma/MaSchlank.jsx", "/src/legacy/App.jsx", "/src/legacy/bueroTeile.gebaut.js", "/src/legacy/appDispo.gebaut.jsx", "/src/legacy/appMa.gebaut.jsx", "/src/legacy/maNach.gebaut.js"]);
 /** 26.12.2026 (A5) : deux bandeaux de la coque du bureau, chargés par faul() dès la première image ; ils demandaient la feuille entière (372 Ko gz) devant la Lage. Leurs règles entrent dans la feuille de départ,
  *  et la marque START_STIL, écrite ici au build, les montre sans attendre l'entière (lib/appStilLaden1223.js, mitVollemStil). */
 export const BANDEAUX = Object.freeze(["/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"]);

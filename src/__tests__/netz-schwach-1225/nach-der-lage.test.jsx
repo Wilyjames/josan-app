@@ -38,7 +38,7 @@ describe("nachDerLage", () => {
   });
   it("die sechs Stücke hängen daran", () => {
     const lies = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
-    expect(lies("legacy/App.jsx")).toMatch(/<NachDerLage an=\{view==="lage"\} laden=\{ScheineEnde\.vorladen\}><ScheineEnde /);
+    expect(lies("legacy/App.jsx")).toMatch(/<NachDerLage zuerst an=\{view==="lage"\} laden=\{ScheineEnde\.vorladen\}><ScheineEnde /);
     expect(lies("lib/kraftstoffVorladen.js")).toContain("ladenNachDerLage(lade)");
     expect(lies("modules/planspiel1215/host/vues/PlanspielVues.jsx")).toContain("PlanspielAusnahmen = faul(() => ladenNachDerLage(innen)");
     expect(lies("modules/zwillingRegler/raccord7/ZwillingAccueil.jsx")).toContain("useNachDerLage(MeinZwillingFaul.vorladen");

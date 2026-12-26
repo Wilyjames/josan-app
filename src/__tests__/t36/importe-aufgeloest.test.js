@@ -38,7 +38,7 @@ export function relativeImporte(src, datei = "") {
 }
 
 // le seul module fabriqué par le build (scripts/lib/ma-leicht.mjs, resolveId et load) : il n'existe jamais sur le disque
-const GEBAUT = Object.fromEntries(["bueroTeile.gebaut.js", "bueroSpaet.gebaut.js", "blaetter.gebaut.js", "appDispo.gebaut.jsx", "appMa.gebaut.jsx", "appSpaet.gebaut.jsx"].map((f) => [`src/legacy/bueroTor.jsx ./${f}`, "scripts/lib/ma-leicht.mjs"]));
+const GEBAUT = Object.fromEntries(["bueroTeile.gebaut.js", "bueroSpaet.gebaut.js", "blaetter.gebaut.js", "maNach.gebaut.js", "appDispo.gebaut.jsx", "appMa.gebaut.jsx", "appSpaet.gebaut.jsx"].map((f) => [`src/legacy/bueroTor.jsx ./${f}`, "scripts/lib/ma-leicht.mjs"]));
 
 describe("T36 · imports relatifs résolus (statiques et import())", () => {
   it("le banc voit bien un import() dynamique (témoin)", () => {
