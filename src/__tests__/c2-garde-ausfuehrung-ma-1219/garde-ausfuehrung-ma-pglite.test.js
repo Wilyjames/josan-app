@@ -97,13 +97,13 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     }
     expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
   });
-  it("⑤ « Ja » par un MA : 42501 pour un ordre existant ou inconnu, rien changé ; un ordre dont le Ja est tombé répond PT409, comme en production", async () => {
+  it("⑤ « Ja » par un MA : 42501 pour un ordre existant ou inconnu, rien changé ; un ordre dont le Ja est tombé : PT409 pour qui a le droit, 42501 pour un MA, comme en production", async () => {
     const vorher = await q("select * from public.zwilling_auftraege order by id"), id = vorher[0].id, JA = "select public.zwilling_auftrag_ja($1) r", FREMD = "00000000-0000-4000-8000-0000000000ff";
     const runde = async () => { const o = {}; for (const wer of ["chefin", "ma", "ma2", "anon"]) o[wer] = [await als(wer, JA, [id]), await als(wer, JA, [FREMD])]; return o; };
     expect(await runde()).toEqual({ chefin: ["22023", "22023"], ma: ["42501", "42501"], ma2: ["42501", "42501"], anon: ["42501", "42501"] });
-    // état de la production, prouvé tel quel : le droit d'abord, c'est 20261224001700 (c4/lot-ja-recht-1224), qui attend le mot du Chef
+    // le droit d'abord : 20261224001700, en production depuis le 24.12.2026
     await schalter("fix:v2_ja_veraltet_1220", "an"); await q("update public.zwilling_auftraege set ja_ungueltig_am = now() where id = $1", [id]);
-    expect(await runde()).toEqual({ chefin: ["PT409", "22023"], ma: ["PT409", "42501"], ma2: ["PT409", "42501"], anon: ["42501", "42501"] });
+    expect(await runde()).toEqual({ chefin: ["PT409", "22023"], ma: ["42501", "42501"], ma2: ["42501", "42501"], anon: ["42501", "42501"] });
     await q("update public.zwilling_auftraege set ja_ungueltig_am = null where id = $1", [id]); await schalter("fix:v2_ja_veraltet_1220", "aus");
     expect(await q("select * from public.zwilling_auftraege order by id")).toEqual(vorher);
   });

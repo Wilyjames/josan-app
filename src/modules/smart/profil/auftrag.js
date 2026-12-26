@@ -38,12 +38,20 @@ const IST = { sicht: ["plan", "lohnauto"], recht: ["plan", "lohn"], satz: () => 
 const TANK = { sicht: ["fuel"], recht: ["kraftstoff"], satz: (e) => A("Vorbereiten", `Bereite die Entscheidung über ${einer(e) ? `die Tankanfrage von ${einer(e)}` : "eine Tankanfrage"} vor.`) };
 const BELEG = { sicht: ["fuel"], recht: ["kraftstoff", "lohn"], satz: (e) => A("Anfordern", einer(e) ? `Fordere die fehlenden Tankbelege von ${einer(e)} an.` : "Fordere die fehlenden Tankbelege an.") };
 const RUECKGABE = { sicht: ["matverfolgung", "material"], recht: ["material"], satz: () => A("Anmahnen", "Mahne die überfälligen Rückgaben an.") };
-const FAHRZEUG = { sicht: ["fzzuord", "fzliste"], recht: ["fuhrpark"], satz: (e, j) => (einer(e) && tagVon(e) && bald(e, j) ? A("Fahrzeug zuweisen", `Weise ${einer(e)}${am(e)} ein Fahrzeug zu, Kennzeichen `, { ergaenzen: true }) : null) };
+const FAHRZEUG_EINER = { sicht: ["fzzuord", "fzliste"], recht: ["fuhrpark"], satz: (e, j) => (einer(e) && tagVon(e) && bald(e, j) ? A("Fahrzeug zuweisen", `Weise ${einer(e)}${am(e)} ein Fahrzeug zu, Kennzeichen `, { ergaenzen: true }) : null) };
+const FAHRZEUG = [FAHRZEUG_EINER, { sicht: ["fzzuord", "fzliste"], recht: ["fuhrpark"], satz: (e, j) => (bald(e, j) ? A("Freie Fahrzeuge zuteilen", `Teile${am(e)} allen ohne Auto ein freies Fahrzeug zu.`) : null) }];
 const schreib = (sicht, recht, text) => ({ sicht, recht, satz: (e) => (einer(e) ? A("Person fragen", `Schick ${einer(e)} eine Nachricht: ${text(e)}`) : null) });
 /** Bei der eigenen Sache fragt Josan den, der die Antwort hat ; die Sache eines anderen geht zu ihrem Träger (« Nachfragen »). */
 const frag = (an, wort, text, sicht = null) => ({ fragt: an, sicht, eigen: true, satz: (e) => A(wort, `Frag ${FRAG[an]}: ${text(e, `${ort(e) ? ` in ${ort(e)}` : ""}${am(e)}`)}`) });
 const LN_FRAGE = (text) => frag("einsatzleiter", "Einsatzleitung fragen", text, ["ln"]);
-const ANTWORT = schreib(["showroom"], null, () => "Zu einer Anfrage der Disposition ist deine Antwort noch offen. Bitte schau in die App.");
+// SMART-1 26.12 (« utile ») : plusieurs personnes, ou personne de nommé. La même affaire va jusqu'au bout : le nombre, le lieu et le jour, au métier qui a la réponse ; un appui, rien à compléter.
+/** « Bei einem Fahrer » · « Bei 3 Fahrern » : le nombre de la ligne, jamais un autre. */
+const zahl = (e, ein, viele) => ((e.anzahl || 1) > 1 ? `${e.anzahl} ${viele}` : ein);
+/** Le lieu d'une ligne qui réunit plusieurs cas : seulement une Baustelle ; « zuerst: X, bis … » ne nomme que le premier. */
+const stelle = (e) => { const w = s(e.wo), z = /^zuerst:\s*([^,]+)/u.exec(w); if (z) return `, zuerst in ${s(z[1])},`; return !w || e.woArt === "objekt" || e.woArt === "person" || w === s(e.person) || /^\d+ Zusagen offen$/u.test(w) ? "" : ` in ${w.replace(/:/g, " ")}`; };
+const mehrere = (an, wort, text, sicht) => ({ fragt: an, sicht, eigen: true, satz: (e) => A(wort, `Frag ${FRAG[an]}: ${text(e, `${stelle(e)}${stelle(e).endsWith(",") ? "" : am(e)}`)}`) });
+const ANTWORT = [schreib(["showroom"], null, () => "Zu einer Anfrage der Disposition ist deine Antwort noch offen. Bitte schau in die App."),
+  mehrere("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `${zahl(e, "Eine Anfrage", "Anfragen")}${wo} ${(e.anzahl || 1) > 1 ? "sind" : "ist"} noch ohne Antwort. Wer fasst nach?`, ["showroom"])];
 const GENEHMIGEN = { sicht: ["urlaubverw"], recht: ["antraege", "verwaltung"], satz: () => A("Vorbereiten", "Bereite die Genehmigung eines Urlaubs vor.") };
 
 const PROBLEM = schreib(["msgs"], null, (e) => `Dein Problem${am(e)} ist gelesen. Bitte antworte kurz.`);
@@ -52,20 +60,28 @@ const NACHTRAG = { sicht: ["projekte"], recht: ["nachtrag"], satz: (e) => A("Nac
 const titel = (e) => (e.regel === "aufgabe" ? s(e.was) : e.woArt === "objekt" && (e.anzahl || 1) === 1 ? s(e.wo) : "").replace(/[„“”]/g, "");
 const AUFGABE = { sicht: ["todos"], satz: (e) => (titel(e) ? A("Frist verschieben", `Verschieb die Aufgabe „${titel(e)}“ auf `, { ergaenzen: true }) : null) };
 
+/** Les tâches de tous (Teamleiter, « Aufgaben aller Abteilungen ») : à la personne, sinon à tous ceux que cela touche. */
+const ALLE_AUFGABEN = (text, sonst) => [{ sicht: ["todosall"], satz: (e) => (einer(e) ? A("Person fragen", `Schick ${einer(e)} eine Nachricht: Deine Aufgabe${titel(e) ? ` „${titel(e)}“` : ""} ${text}`) : null) }, { sicht: ["todosall"], ...sonst }];
+
 // S2 24.12 (ordre du Chef : « Josan doit faire tous les gestes ») : les sortes qui n'ouvraient encore que l'écran.
 const UNTERSCHRIFT = { sicht: ["ln"], recht: ["ln", "ln_anforderung"], satz: (e) => (ort(e) ? A("Unterschrift anfordern", `Fordere die Unterschrift des Kunden für ${ort(e)} an.`) : null) };
 const WEITER = { sicht: ["todos"], satz: (e) => A("Als Aufgabe geben", `Gib die Aufgabe „${(titel(e) || s(e.was) || "Schritt im Ablauf").replace(/[„“”"]/g, "")}“ an die Abteilung `, { ergaenzen: true }) };
 const zwei = (text, sicht = null) => [frag("verwaltung", "Verwaltung fragen", text, sicht), frag("chefin", "Geschäftsführung fragen", text, sicht)];
 const SIMULIEREN = { sicht: ["lohnmonat", "lohnauto"], recht: ["lohn"], satz: () => A("Abschluss simulieren", "Simuliere den Abschluss ohne die offenen Punkte.") };
 
+// SMART-1 26.12 : « Erinnere Max an die Bestätigung … » demande le droit du plan ; Lohn et QM voyaient le bouton et recevaient un refus. Sans ce droit : le même rappel, comme message à la personne.
+const ERINNERN = [{ ...BESTAETIGEN, recht: ["plan"] }, { sicht: ["unbest"], satz: (e) => (einer(e) ? A("Erinnern", `Schick ${einer(e)} eine Nachricht: Bitte bestätige deine Schicht${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} in der App.`) : null) }, BESTAETIGEN];
+
 /** La règle d'une chose → l'ordre ; plusieurs : le premier que ce profil a le droit de donner. */
 export const JE_REGEL = Object.freeze({
-  schicht_unbestaetigt: BESTAETIGEN, anforderung_ueberfaellig_bestaetigung: BESTAETIGEN,
+  schicht_unbestaetigt: ERINNERN, anforderung_ueberfaellig_bestaetigung: ERINNERN,
   ausfall: POSTEN, posten: POSTEN, niemand: POSTEN, abgesagt: AUSFALL, absage_gemeldet: AUSFALL, abwesend: AUSFALL,   // les sortes du Planspiel (planspielFassung/direkt, `sorteId`)
   schicht_problem: [ERSATZ, frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Was ist die Ursache bei der Schicht mit Problem${wo}?`, ["plan"])], abwesenheit_offen: [ERSATZ, GENEHMIGEN],
   // S5 24.12 : ces choses n'avaient qu'un lien
-  einweisung_fehlt: schreib(["plan"], ["plan"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist deine Einweisung noch offen. Bitte melde dich bei der Einsatzleitung.`),
-  problem_gemeldet: schreib(["msgs"], null, (e) => `Danke für deine Meldung${ort(e) ? ` zu ${ort(e)}` : ""}. Ist das Problem noch offen?`),
+  einweisung_fehlt: [schreib(["plan"], ["plan"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist deine Einweisung noch offen. Bitte melde dich bei der Einsatzleitung.`),
+    mehrere("teamleiter", "Teamleiter fragen", (e, wo) => `Bei ${zahl(e, "einer Schicht", "Schichten")}${wo} fehlt die Einweisung. Wer weist die Leute vor Schichtbeginn ein?`, ["plan"])],
+  problem_gemeldet: [schreib(["msgs"], null, (e) => `Danke für deine Meldung${ort(e) ? ` zu ${ort(e)}` : ""}. Ist das Problem noch offen?`),
+    mehrere("teamleiter", "Teamleiter fragen", (e, wo) => `${zahl(e, "Ein Problem", "Probleme")}${wo} ${(e.anzahl || 1) > 1 ? "sind" : "ist"} gemeldet. Was ist noch offen?`, ["msgs"])],
   ln_abgelehnt: [schreib(["ln"], ["ln"], (e) => `Dein Leistungsnachweis${ort(e) ? ` für ${ort(e)}` : ""}${am(e)} wurde abgelehnt. Bitte lade eine neue Fassung hoch.`), LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} wurde abgelehnt. Wer holt ihn neu ein?`)],
   ln_unterschrift_fehlt: [UNTERSCHRIFT, LN_FRAGE((e, wo) => `Auf dem Leistungsnachweis${wo} fehlt eine Unterschrift oder eine Seite. Wer holt sie nach?`)],
   ln_scan_ohne_zuordnung: [{ sicht: ["ln", "postfach", "datencenter"], recht: ["dateien"], satz: () => A("Zuordnen", "Ordne einen Scan der Baustelle zu: ", { ergaenzen: true }) }, LN_FRAGE((e, wo) => `Zu welcher Schicht gehört der Leistungsnachweis ohne Zuordnung${wo}?`)],
@@ -83,14 +99,19 @@ export const JE_REGEL = Object.freeze({
   nachweis_laeuft_ab: NACHWEIS, ma_nicht_planbar: NACHWEIS, pflicht_vor_einsatz: NACHWEIS,
   monat_nicht_abschliessbar: IST,
   nk_frist_ueberschritten: MASSNAHME, nk_bewertung_offen: MASSNAHME, nk_massnahme_fehlt: MASSNAHME,
-  unterkunft_fehlt: schreib(["unterkunft"], ["unterkunft"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist noch kein Bett gebucht. Brauchst du eins?`),
-  fuehrerschein_laeuft_ab: schreib(["fzfuehrerschein"], ["fuhrpark"], () => "Dein Führerschein läuft ab oder ist abgelaufen. Bitte melde dich beim Fuhrpark."),
-  fahrt_nach_planaenderung: { sicht: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], satz: (e, j) => (ort(e) && tagVon(e) && bald(e, j) ? A("Besatzung informieren", `Informiere die Besatzung für ${ort(e)}${am(e)}: Der Plan hat sich geändert, deine Fahrt wird geprüft.`) : null) },
-  fahrzeug_tuev_laeuft_ab: { sicht: ["fzwartung"], recht: ["fuhrpark"], satz: (e) => (plakette(e) ? A("Termin eintragen", `Lege einen TÜV-Termin für ${plakette(e)} an am `, { ergaenzen: true }) : null) },
+  unterkunft_fehlt: [schreib(["unterkunft"], ["unterkunft"], (e) => `Für deinen Einsatz${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} ist noch kein Bett gebucht. Brauchst du eins?`),
+    mehrere("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Für ${zahl(e, "eine Schicht", "Schichten")}${wo} ist keine Unterkunft gebucht. Wer braucht ein Bett?`, ["unterkunft"])],
+  fuehrerschein_laeuft_ab: [schreib(["fzfuehrerschein"], ["fuhrpark"], () => "Dein Führerschein läuft ab oder ist abgelaufen. Bitte melde dich beim Fuhrpark."),
+    mehrere("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Bei ${zahl(e, "einer geplanten Fahrt", "geplanten Fahrten")}${wo} hat der Fahrer keinen gültigen Führerschein. Wer fährt stattdessen?`, ["fzfuehrerschein"])],
+  fahrt_nach_planaenderung: [{ sicht: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], satz: (e, j) => (ort(e) && tagVon(e) && bald(e, j) ? A("Besatzung informieren", `Informiere die Besatzung für ${ort(e)}${am(e)}: Der Plan hat sich geändert, deine Fahrt wird geprüft.`) : null) },
+    { sicht: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], satz: () => A("Fahrten prüfen", "Prüfe die Fahrten nach einem Ersatz.") }],
+  fahrzeug_tuev_laeuft_ab: [{ sicht: ["fzwartung"], recht: ["fuhrpark"], satz: (e) => (plakette(e) ? A("Termin eintragen", `Lege einen TÜV-Termin für ${plakette(e)} an am `, { ergaenzen: true }) : null) },
+    mehrere("einsatzleiter", "Einsatzleitung fragen", (e) => `Bei ${zahl(e, "einem Fahrzeug", "Fahrzeugen")} läuft der TÜV ab. An welchem Tag ${(e.anzahl || 1) > 1 ? "können sie" : "kann es"} in die Werkstatt?`, ["fzwartung"])],
   fahrzeug_bedarf: FAHRZEUG, fahrzeug: FAHRZEUG,
   // P1 24.12 (c4/josan-alertes-1224) : le reste des sortes de la Lage. Une liste : le premier ordre que ce profil a le droit de donner.
   schicht_offen: { ...IST, satz: (e) => (einer(e) ? A("Ist-Zeiten anfordern", `Fordere die Ist-Zeiten von ${einer(e)} an.`) : IST.satz(e)) },
-  ln_zeitbefund_offen: schreib(["ln"], ["ln"], (e) => `Deine Zeiten${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} passen nicht zum Leistungsnachweis. Bitte antworte kurz, wann du gearbeitet hast.`),
+  ln_zeitbefund_offen: [schreib(["ln"], ["ln"], (e) => `Deine Zeiten${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} passen nicht zum Leistungsnachweis. Bitte antworte kurz, wann du gearbeitet hast.`),
+    mehrere("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Bei ${zahl(e, "einem Leistungsnachweis", "Leistungsnachweisen")}${wo} passen die Zeiten nicht zum Plan. Welche Zeiten stimmen?`, ["ln"])],
   chat_problem: PROBLEM, sperrpause: { ...PROBLEM, sicht: ["plan"], recht: ["plan"], satz: (e, j) => (einer(e) && bald(e, j) ? A("Person informieren", `Schick ${einer(e)} eine Nachricht: Die Sperrpause${ort(e) ? ` in ${ort(e)}` : ""}${am(e)} entfällt. Deine Schicht wird geprüft.`) : null) },
   krankmeldung: AUSFALL, besetzung_abweichung: { ...POSTEN, satz: (e, j) => (/zu viel/iu.test(`${s(e.was)} ${s(e.warum)}`) ? null : POSTEN.satz(e, j)) },
   planaenderung: FAHRTEN, fahrgemeinschaft_problem: FAHRTEN,
@@ -105,7 +126,8 @@ export const JE_REGEL = Object.freeze({
   baustellenende: { sicht: ["projekte"], recht: ["projekte"], satz: (e) => (ort(e) ? A("Abschluss prüfen", `Schließ die Baustelle ${ort(e)} ab.`) : null) },
   aufnahme: { sicht: ["schulungen", "stamm", "dokumente"], recht: ["verwaltung"], satz: (e) => (einer(e) ? A("Unterweisungen zuweisen", `Weise ${einer(e)} die Pflichtunterweisungen zu.`) : null) },
   nachweis_ablauf: NACHWEIS, sicherheitsrisiko: MASSNAHME, bericht_kritisch: MASSNAHME,
-  aufgabe: AUFGABE, aufgabe_ueberfaellig: AUFGABE, aufgabe_blockiert: AUFGABE,
+  aufgabe: AUFGABE, aufgabe_ueberfaellig: [AUFGABE, ...ALLE_AUFGABEN("ist überfällig. Bis wann ist sie erledigt?", { satz: () => A("Alle erinnern", "Erinnere alle an ihre fälligen Aufgaben.") })],
+  aufgabe_blockiert: [AUFGABE, ...ALLE_AUFGABEN("kommt nicht weiter. Was fehlt dir?", { fragt: "einsatzleiter", eigen: true, satz: (e) => A("Einsatzleitung fragen", `Frag die Einsatzleitung: ${zahl(e, "Eine Aufgabe kommt", "Aufgaben kommen")} nicht weiter. Wer kann helfen?`) })],
   // S2 24.12 : un vrai geste de Wily d'abord ; sinon la question au métier qui sait. Plus aucune sorte n'ouvre seulement l'écran.
   tausch_offen: [schreib(["plan"], ["plan"], (e) => `Zu deinem Schichttausch${am(e)}: Mit wem tauschst du, und ist die andere Person einverstanden?`), frag("teamleiter", "Teamleiter fragen", (e, wo) => `Ein Schichttausch${wo} wartet auf die Entscheidung. Wer tauscht mit wem?`), frag("einsatzleiter", "Einsatzleitung fragen", (e, wo) => `Ein Schichttausch${wo} wartet auf die Entscheidung. Wer tauscht mit wem?`)],
   ln_ruecklauf_zu_pruefen: LN_FRAGE((e, wo) => `Der Leistungsnachweis${wo} ist vom Kunden zurück. Stimmen die Stunden mit eurer Schicht?`),

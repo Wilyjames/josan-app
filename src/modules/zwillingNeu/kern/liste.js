@@ -60,9 +60,9 @@ export const DANACH_TAGE = 7;
 const nameVon = (p) => DROLE_LABEL[p] || p;
 
 /** Des événements sans règle dans lib/entscheidungen.js arrivent avec « lage » : l'écran où la chose se traite, s'il est ouvert à ce profil. */
-const GENAUER = Object.freeze({ panne: ["fzereignis"], lv_waechter: ["projekte"], rechnung_ueberfaellig: ["ln", "rentab"], abwesenheit_offen: ["antr"] });   // la facture au LN-Management (Rechnungen) ; ce menu fermé : sa Baustelle dans la Rentabilität ; la demande sans réponse est chez « Anträge » : « Abwesenheiten » ne montre que ce qui est accordé
+const GENAUER = Object.freeze({ panne: ["fzereignis"], lv_waechter: ["projekte"], rechnung_ueberfaellig: ["ln", "rentab"], abwesenheit_offen: ["antr"], monat_nicht_abschliessbar: ["lohnauto"] });   // la facture au LN-Management (Rechnungen) ; ce menu fermé : sa Baustelle dans la Rentabilität ; la demande sans réponse est chez « Anträge » : « Abwesenheiten » ne montre que ce qui est accordé ; A6 26.12 : la clôture du mois se contrôle dans « Lohn (automatisch) », « Lohn-Monat » n'en sait rien
 /** L'onglet et l'endroit d'une règle, là où lib/entscheidungen.js n'en connaît pas. */
-const REITER = Object.freeze({ rechnung_ueberfaellig: "rechnung" }), ORT = Object.freeze({ traeger_ohne_recht: { stamm: "stammdaten.alle_rechte" }, rechnung_ueberfaellig: { rentab: "pm-rentabilitaet" } });
+const REITER = Object.freeze({ rechnung_ueberfaellig: "rechnung" }), ORT = Object.freeze({ traeger_ohne_recht: { stamm: "stammdaten.alle_rechte" }, rechnung_ueberfaellig: { rentab: "pm-rentabilitaet" }, monat_nicht_abschliessbar: { lohnauto: "lohn-pruefassistent" } });
 const ortVon = (regel, view) => (ORT[regel] && ORT[regel][view]) || null;
 /** Ces écrans s'ouvrent sur une semaine ; une demande de Kraftstoff sans date : la semaine en cours, pas celle qu'on a regardée avant. */
 const WOCHE = new Set(["plan", "fuel"]);
@@ -358,7 +358,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const zeilen = alle ? zeilenVon(alle.filter((f) => !f.nichtGemessen && !vertagtBis(f))).map((z) => (istLohn(z.regel) ? [] : (z.gruppe ? z.faelle : [z]).map((f) => s(f.id).toLowerCase()))) : null, faelleOffen = alle ? faelleZahl(alle.filter((f) => !vertagtBis(f))) : null, faelleSpaeter = alle ? faelleZahl(alle.filter(vertagtBis)) : null;   // la paie : une ligne sans numéro, rien d'autre
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege, heute));
   return {
-    eintraege, karten, zeilen, faelleOffen, faelleSpaeter, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
+    eintraege, karten, zeilen, faelleOffen, faelleSpaeter, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, danachKarten: pflichtenZusammen(fremdesZusammen(danach, heute)), vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, lohnStunden: alle ? lohnF.filter((f) => f.regel === "lohn_ist_abweichung").length : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen, laedt,
   };

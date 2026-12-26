@@ -186,6 +186,16 @@ export const ENTWURF_PRAEFIX = "Entwurf: ";
 export const schonAlsAuftrag = (l) => (a) => txt(a.titel).startsWith(ENTWURF_PRAEFIX.trim()) && [STAND.ERLEDIGT, STAND.GESCHEITERT].includes(txt(a.stand))
   && l.some((b) => b && b !== a && txt(b.person) === txt(a.person) && txt(b.titel) === txt(txt(a.titel).slice(ENTWURF_PRAEFIX.trim().length)) && txt(b.frage) === txt(a.frage) && txt(b.zeit) >= txt(a.zeit));
 
+/** SMART-1 26.12 — LE MÊME LIVRE PARTOUT. La Lage et le nombre de Wily comptaient le livre entier de l'appareil (une autre personne au même poste, un ordre fait compté deux fois) ;
+ *  l'onglet « Aufträge » et Team triaient déjà. Une seule règle : les ordres de cette personne, chacun une fois. Pas lu : `null`. Nom inconnu : on ne trie pas par personne. */
+export function auftraegeMein(liste, person = null) {
+  if (!Array.isArray(liste)) return null;
+  const wer = auftragPerson(person), doppelt = schonAlsAuftrag(liste);
+  return liste.filter((a) => a && (!wer || txt(a.person) === wer) && !doppelt(a));
+}
+/** Le titre comme la personne l'a vu sur la carte. */
+export const auftragTitel = (a) => (txt(a && a.titel).startsWith(ENTWURF_PRAEFIX.trim()) ? txt(txt(a.titel).slice(ENTWURF_PRAEFIX.trim().length)) : txt(a && a.titel));
+
 /** 24.12.2026 — UN ORDRE FAIT, PUIS RETIRÉ. Son état reste « erledigt » (il a eu lieu) ; la ligne porte en plus son retour et son heure. Avant, seule la fenêtre
  *  ouverte le savait : après une nouvelle connexion, « Aufträge » redisait « Ausgeführt ». Rend la liste, ou `null` si rien n'a été noté. */
 export function auftragZurueck(speicher, id, zeit = null) {

@@ -50,7 +50,8 @@
 .zne:not(#_) .zne-titel { font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
 .zne:not(#_) .zne-titel > small { margin-top: .125rem; color: var(--jo-text); font-size: var(--jo-14); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); }
 .zne:not(#_) .zne-titel > small > b { font-weight: var(--jo-ruhig); }
+.zne:not(#_) .zne-innen { padding-inline: var(--jo-3); }
 .zne:not(#_) .zne-fall[data-dringend] .zne-titel > small > b { color: var(--jo-spaet); }
 .zne:not(#_) .zne-tun { justify-content: center; min-width: 9rem; min-height: var(--jo-knopf); padding: 0 var(--jo-2); border-color: var(--jo-kontur); border-radius: var(--jo-r); color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
 .zne:not(#_) .zne-zeile:hover .zne-tun { background: var(--jo-hauch); }
-@media (max-width: 40rem) { .zne:not(#_) .zne-zeile { padding-inline: var(--jo-2); gap: var(--jo-2); } .zne:not(#_) .zne-tun { min-width: 6.5rem; padding-inline: .75rem; } }
+@media (max-width: 40rem) { .zne:not(#_) .zne-innen { padding-inline: var(--jo-2); } .zne:not(#_) .zne-zeile { padding-inline: var(--jo-2); gap: var(--jo-2); } .zne:not(#_) .zne-tun { min-width: 6.5rem; padding-inline: .75rem; } }

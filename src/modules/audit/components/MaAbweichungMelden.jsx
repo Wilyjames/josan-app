@@ -42,7 +42,7 @@ import { isoDay, berlinTag } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, nkStatus, nkSichtbarFuer,
-} from "../../../lib/audit/nichtkonformitaeten.js";
+} from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 
 /** Le mot de chaque état, en allemand ; `tt` le dit dans les cinq autres.
  *  Il ne commande rien : le statut est DÉRIVÉ du dossier par le module. */
@@ -81,7 +81,7 @@ export default function MaAbweichungMelden({
   const [foto, setFoto] = useState(null); const fotoAblage = typeof onFoto === "function" ? onFoto : (uploadsVerbundenAn() ? abweichungFotoAblegen : null);   // ULTRA 14.12 · zwilling:uploads_verbunden_1214 (AUS : null, comme hier)
   const [busy, setBusy] = useState(false);
 
-  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   // LA BORNE EST CELLE DU MODULE. On passe son nom tel que l'hôte le tient ;
   // `nkSichtbarFuer` demande à `akteurPerson` qui c'est, exactement comme la
   // saisie l'a écrit. Sans nom, elle ne rend rien — et c'est le bon sens du

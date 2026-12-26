@@ -21,7 +21,7 @@ const VIELE = Object.freeze({ beleg: "Tankbelege", ln: "Leistungsnachweise", pru
 /** Ce que la frist lit (bancs : le leur). Chaque lecture rend une Map id → { am, warum }, ou lève : alors le dossier n'a pas de Frist. */
 export const FRIST_HAUS = {
   async fahrzeuge() { const l = L((await (await import("../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht()).fahrzeuge); return new Map(l.map((f) => [`fahrzeug:${f.id}`, { am: tagVon(f.tuevBis), warum: "Bis dahin gilt der TÜV" }])); },
-  async abweichungen() { const l = L(await (await import("../audit/nichtkonformitaeten.js")).nichtkonformitaetenRepository.liste()); return new Map(l.map((n) => [`abweichung:${n.id}`, { am: L(n.massnahmen).filter((m) => !m.zurueckgezogenAm && !m.gemeldetAm).map((m) => tagVon(m.frist)).filter(Boolean).sort()[0] || "", warum: "Bis dahin muss die Maßnahme fertig sein" }])); },
+  async abweichungen() { const l = L(await (await import("../audit/nkGelesen1226.js")).nkListeGelesen()); return new Map(l.map((n) => [`abweichung:${n.id}`, { am: L(n.massnahmen).filter((m) => !m.zurueckgezogenAm && !m.gemeldetAm).map((m) => tagVon(m.frist)).filter(Boolean).sort()[0] || "", warum: "Bis dahin muss die Maßnahme fertig sein" }])); },
 };
 const FRIST = [[/^fahrzeug:/u, "fahrzeuge"], [/^abweichung:/u, "abweichungen"]], SCHICHT = /^(?:schicht|ohnefahrt):/u;   // nur bei einer Schicht ist `tag` sicher der Arbeitstag ; bei einem Schein oder Nachweis kann er sein Ende sein
 /** Hier ist die Arbeit schon getan : der Tag ist keine Frist. */

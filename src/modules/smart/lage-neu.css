@@ -53,10 +53,34 @@
 .lgn-reiter button[aria-selected=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
 .lgn-dims summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;font-size:var(--fs-md);cursor:pointer;list-style:none}
 .lgn-dims summary::-webkit-details-marker{display:none}
+/* 26.12 : le signe « s'ouvre », le même que les blocs de la page ; il se retourne */
+.lgn-dims summary b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.lgn-dims summary::after,.lgn-ohne>summary::after,.lgn-reihe>.lgn-pfeil{content:"";flex:none;box-sizing:content-box;width:.4375rem;height:.4375rem;margin-inline:.125rem;border:solid var(--zn-leise);border-width:0 .125rem .125rem 0;transform:translateY(-.125rem) rotate(45deg);transition:transform .15s ease}
+.lgn-dims details[open]>summary::after,.lgn-ohne[open]>summary::after,.lgn-reihe[aria-expanded=true]>.lgn-pfeil{transform:translateY(.125rem) rotate(-135deg)}
+.lgn-dims summary:hover{background:var(--zn-kasten)}
+.lgn-dims summary:focus-visible,.lgn-ohne>summary:focus-visible,.lgn-reihe:focus-visible{outline:.125rem solid var(--zn-blau);outline-offset:-.125rem}
+.lgn-reihe[data-still]{cursor:default}.lgn-reihe[data-still]:hover{background:none}
+/* une liste dans un bloc ouvert : pas de carte dans la carte, des lignes sur toute la largeur, retirées d'un cran */
+.lgn-dims details>*+*,.lgn-ohne>*+*,.lgn-unter>*+*{margin-top:.625rem}
+.lgn-dims details>summary+*{margin-top:0}
+.lgn-dims .lgn-reihen,.lgn-unter .lgn-reihen{margin-inline:-.75rem;border-inline:0;border-radius:0;background:none}
+.lgn-unter{padding:0 .75rem .75rem}
+.lgn-unter .lgn-reihen{border-bottom:0}.lgn-unter .lgn-reihe{padding-inline-start:1.875rem}
+.lgn-ohne>summary{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);font-size:var(--fs-md);cursor:pointer;list-style:none}
+.lgn-ohne>summary::-webkit-details-marker{display:none}
+.lgn-ohne>summary b{flex:1 1 auto;font-weight:600}.lgn-ohne>summary span{font-weight:700}
+@media (prefers-reduced-motion:reduce){.lgn-dims summary::after,.lgn-ohne>summary::after,.lgn-reihe>.lgn-pfeil{transition:none}}
 .lgn-dims summary b{font-weight:600}
-.lgn-dims summary span{color:var(--zn-tinte);font-weight:700}
+.lgn-dims summary i{flex:none;font-style:normal;font-size:var(--fs-lg)}
+.lgn-dims summary small{display:block;font-size:var(--fs-md);font-weight:400;line-height:1.35;color:var(--zn-leise);overflow-wrap:break-word}
+.lgn-dim-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:0 .75rem .5rem;font-size:var(--fs-md);color:var(--zn-leise)}
+.lgn-dim-fuss p{margin:0;flex:1 1 100%;overflow-wrap:break-word}.lgn-dim-fuss p b{color:var(--zn-tinte);font-weight:700}
+.lgn-dim-fuss .hk-wrap{flex:0 1 auto;min-width:0}.lgn-dim-fuss .hk-wrap:has(.hk-blatt){flex-basis:100%}
+.lgn-dims .lgn-dim-fuss .hk-wrap>button{min-height:2.75rem;font-size:var(--fs-md)}
+.lgn-dim-auf{margin-left:auto;min-height:2.75rem;padding:.25rem .5rem;border:0;background:none;color:var(--zn-blau);font:inherit;font-weight:600;cursor:pointer}
+.lgn-dims summary span{flex:none;white-space:nowrap;color:var(--zn-tinte);font-weight:700}
 .lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:var(--fs-md);font-weight:500}
-.lgn-dims details[open]{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem}
+.lgn-dims details[open]{display:flex;flex-direction:column;gap:0;padding:0 .75rem .5rem}
 .lgn-dims details[open]>summary{margin:0 -.75rem}
 .lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
 .lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}

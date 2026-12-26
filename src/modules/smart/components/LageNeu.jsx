@@ -7,21 +7,21 @@
 // ============================================================
 import GrussPlatz from "./GrussPlatz.jsx";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DimensionFuss from "./DimensionFuss.jsx";
 import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnEntscheidet, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageAblaeufe, LageBestand, LageFremd, LageNeuDa } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { auftragTitel } from "../../../lib/assistent/auftraege.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
-import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, radarFehlt, radarNeuAn, stellenVon } from "../lageListe.js";
+import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, radarFehlt, radarNeuAn, sachenZahl, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
-const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"] };
+const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"], zurueck: ["Zurückgenommen", "ruhig"] };
 
 // ici, le premier groupe ne tient que des échéances dépassées : une facture impayée depuis samedi ne « passiert » pas « gerade »
 const TITEL = Object.freeze({ jetzt: "Schon überfällig" });
@@ -72,22 +72,49 @@ const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur L
 /** Ce que Josan sait faire de cette chose, quand « Josan macht es » (JosanTat.jsx) n'y a pas déjà sa touche : un second bouton dans sa feuille ; il ouvre Josan, la carte y attend le « Ja ». */
 const mitJosan = (x, profil, onAssistent) => { const a = onAssistent && profil && !x.auch && !tatVon(x, profil) ? auftragFuer(profil, x) : null; return a ? { ...x, auch: [{ geste: `Wily: ${tt(a.wort)}`, tun: () => { auftragLegen(a); onAssistent(); } }] } : x; };
 const inDerLage = (l, onAssistent) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map((x) => (k === "gruppen" ? hierGeste(x) : mitJosan(hierGeste(x), l.profil, onAssistent)))])) });
+// « 6 Leistungsnachweise … (7) » : le titre porte déjà son nombre, un second à côté se lisait comme une erreur (CSS-BUERO, 26.12)
+const wasMitZahl = (e) => `${tt(e.was)}${e.anzahl > 1 && !/\d/.test(e.was) ? ` (${e.anzahl})` : ""}`;
+const fest = (x) => (x ? String(tt(x)).replace(/ /g, "\u00a0") : null);   // « Mo 28.12.2026 » reste d'un bloc, la ligne passe avant
+/** Un titre pour plusieurs faits : leur état commun, leur phrase commune, sinon le thème de la liste. */
+function sammelTitel(x, liste) {
+  const e = x.eintraege[0], n = x.eintraege.reduce((z, y) => z + sachen(y), 0), gleich = (f) => x.eintraege.every((y) => f(y) === f(e)), satz = gleich((y) => y.zustand) ? gruppenSatz(e.regel, e.zustand, n) : null;
+  if (satz) return tt(satz);
+  const g = (liste.gruppen || []).find((y) => y.regel === e.regel);
+  return g && !gleich((y) => y.was) ? `${tt(g.thema)}: ${n}` : `${n} × ${tt(e.was)}`;
+}
 /** Une chose en une ligne : toute la ligne est le bouton. */
-function Reihe({ e, oeffnen }) {
-  const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
+function Reihe({ e, n = 1, titel = null, was = true, oeffnen }) {
+  const wer = e.person && e.person !== e.wo ? e.person : null, sub = [n > 1 ? `${n} ${tt("Fälle")}` : null, titel ? (was ? tt(e.was) : null) : wer, titel && e.wo === titel ? null : e.wo, fest(e.wann)].filter(Boolean).join(" · ");
+  const innen = <span><b>{titel || (e.roh ? e.was : wasMitZahl(e))}</b>{sub ? <small>{sub}</small> : null}</span>;   // `roh` : la phrase d'une personne, jamais traduite (FONCTIONS-1)
+  if (e.art === "lehre" && !(e.ziel && e.ziel.view)) return <li><div className="lgn-reihe" data-still="" data-eintrag={e.id}>{innen}</div></li>;   // aucun écran de ce profil n'y mène : la leçon se lit, sans fausse porte
   return (
     <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
-      <span><b>{tt(e.was)}{e.anzahl > 1 ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
+      {innen}<i aria-hidden="true">›</i>
     </button></li>
   );
 }
-function Reihen({ liste, oeffnen, leer }) {
+/** Une chose qui réunit plusieurs faits : la ligne dit combien et où, un toucher montre chaque personne ou chaque lieu, une fois. */
+function Sammel({ x, liste, oeffnen }) {
+  const [auf, setAuf] = useState(false), [alle, setAlle] = useState(false), id = useId(), stellen = stellenVon(x.eintraege), sicht = alle ? stellen : stellen.slice(0, REIHEN);
+  if (stellen.length === 1) return <Reihe e={x.eintraege[0]} n={stellen[0].n} oeffnen={oeffnen} />;
+  const gemischt = x.eintraege.some((e) => e.was !== x.eintraege[0].was), erst = [...x.eintraege].filter((e) => e.tag && e.wann).sort((a, b) => String(a.tag).localeCompare(String(b.tag)))[0], sub = [orteText(x.eintraege), erst ? fest(`${tt("zuerst")} ${erst.wann}`) : null].filter(Boolean).join(" · ");
+  return (
+    <li><button type="button" className="lgn-reihe" data-ton={x.eintraege.map(tonVon).sort((a, b) => (b === "rot") - (a === "rot"))[0]} data-sammel={x.eintraege.length} aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((y) => !y)}>
+      <span><b>{sammelTitel(x, liste)}</b>{sub ? <small>{sub}</small> : null}</span><i className="lgn-pfeil" aria-hidden="true" />
+    </button>
+      {auf ? <div className="lgn-unter" id={id}><ul className="lgn-reihen">{sicht.map(({ e, n }) => <Reihe key={e.id} e={e} n={n} titel={e.person || e.wo || null} was={gemischt} oeffnen={oeffnen} />)}</ul>
+        {stellen.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({stellen.length})</ZnKnopf> : null}</div> : null}
+    </li>
+  );
+}
+/** `zahl` : le nombre écrit au-dessus ; quand la liste a un autre nombre de lignes, le bouton dit seulement « Alle zeigen ». */
+function Reihen({ sachen: liste, von, zahl, oeffnen, leer }) {
   const [alle, setAlle] = useState(false);
   if (!liste.length) return <p className="zn-satz">{tt(leer)}</p>;
   const sicht = alle ? liste : liste.slice(0, REIHEN);
   return (<>
-    <ul className="lgn-reihen">{sicht.map((e) => <Reihe key={e.id} e={e} oeffnen={oeffnen} />)}</ul>
-    {liste.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({liste.length})</ZnKnopf> : null}
+    <ul className="lgn-reihen">{sicht.map((x) => (x.eintraege.length > 1 ? <Sammel key={x.id} x={x} liste={von} oeffnen={oeffnen} /> : <Reihe key={x.id} e={x.eintraege[0]} oeffnen={oeffnen} />))}</ul>
+    {liste.length > sicht.length ? <ZnKnopf onClick={() => setAlle(true)}>{tt("Alle zeigen")}{zahl === liste.length ? ` (${zahl})` : ""}</ZnKnopf> : null}
   </>);
 }
 
@@ -96,35 +123,49 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">
-        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(h[id].length) : "–"}</b></button>)}
+        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(sachenZahl(h[id])) : "–"}</b></button>)}
       </div>
-      {liste.gelesen ? <Reihen key={an} liste={h[an]} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
-      {h[HORIZONT.OHNE].length ? <p className="zn-satz">{tt("Ohne Datum")}: {h[HORIZONT.OHNE].length}</p> : null}
+      {liste.gelesen ? <Reihen key={an} sachen={h[an]} von={liste} zahl={sachenZahl(h[an])} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
+      {h[HORIZONT.OHNE].length ? <details className="lgn-ohne"><summary><b>{tt("Ohne Datum")}</b><span>{sachenZahl(h[HORIZONT.OHNE])}</span></summary><Reihen sachen={h[HORIZONT.OHNE]} von={liste} zahl={sachenZahl(h[HORIZONT.OHNE])} oeffnen={oeffnen} leer="" /></details> : null}
     </ZnAbschnitt>
   );
 }
 
-/** Das Radar, wie der Rest der Lage : was, bis wann, sonst was, und die Lösung ; das Dringende zuerst. Die Zeilen von gestern sagten nur den Titel. (smart:radar_1226) */
-function Radar({ d, liste, oeffnen, jetzt }) {
-  const gruppen = useMemo(() => lageStart({ eintraege: d.eintraege, vorn: d.eintraege }, jetzt), [d.eintraege, jetzt]), fehlt = radarFehlt(liste);
-  return (<>
-    {gruppen.map((g) => <Dringend key={g.k} g={g} erste={null} oeffnen={oeffnen} jetzt={jetzt} />)}
-    {!d.eintraege.length && !fehlt.length && d.zahl !== null ? <p className="zn-satz">{tt(leerSatz("Bei dir ist nichts offen, was eine Prüfung finden würde."))}</p> : null}
-    {fehlt.length ? <p className="zn-satz" data-anker="lage.radar.ungelesen">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
-  </>);
+/** SMART-1 26.12 : ein Auftrag, der wartet, öffnet sich hier mit SEINEM Entwurf (dieselbe Tür wie « Ansehen » bei Wily), nie ein zweiter. Ohne Satz oder ohne Wily : nur die Zeile. */
+const weiterMit = (a, onAssistent) => (onAssistent && a.stand === "offen" && typeof a.frage === "string" && a.frage.trim() ? () => { auftragLegen({ satz: a.frage, entwurfId: a.id }); onAssistent(); } : null);
+function AuftragReihe({ a, onAssistent }) {
+  const tun = weiterMit(a, onAssistent), titel = auftragTitel(a), [wort, ton] = AUFTRAG[a.zurueck === true ? "zurueck" : a.stand] || [a.stand, "ruhig"];
+  return tun
+    ? <li data-auftrag={a.id}><button type="button" className="lgn-reihe" data-ton={ton} onClick={tun}><span><b>{titel}</b><small>{a.frage}</small><small>{tt(wort)}</small></span><i aria-hidden="true">›</i></button></li>
+    : <li className="lgn-auftrag" data-auftrag={a.id}><b>{titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>;
 }
-function Dimensionen({ dimensionen, liste = null, jetzt = null, oeffnen, onAssistent }) {
+
+/** Das Radar, wie der Rest der Lage : was, bis wann, sonst was, und die Lösung ; das Dringende zuerst. Die Zeilen von gestern sagten nur den Titel. (smart:radar_1226) */
+function Radar({ d, oeffnen, jetzt }) {
+  const gruppen = useMemo(() => lageStart({ eintraege: d.eintraege, vorn: d.eintraege }, jetzt), [d.eintraege, jetzt]);
+  return gruppen.map((g) => <Dringend key={g.k} g={g} erste={null} oeffnen={oeffnen} jetzt={jetzt} />);
+}
+function Dimension({ d, liste, jetzt, lage, gelesen, oeffnen, onAssistent }) {
+  const radar = d.id === "radar" && radarNeuAn(), genannt = new Set(d.ungelesen.map((u) => u.thema)), fehlt = radar ? radarFehlt(liste).filter((x) => !genannt.has(x)) : [], leer = d.zahl === 0 && !d.sachen.length && !fehlt.length;
+  return (
+    <li><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
+      <summary><i aria-hidden="true">{d.ic}</i><b>{tt(d.wort)}<small>{tt(d.name)} · {tt(d.satz)}</small></b><span>{d.zahl === null ? tt("nicht gelesen") : `${zahlOderStrich(d.zahl)}${d.id === "kette" ? ` ${tt("bei dir")}` : ""}`}</span></summary>
+      {d.zusatz && d.zahl ? <p className="zn-satz">{tt(d.zusatz)}</p> : null}
+      {leer ? <p className="zn-satz" data-leer="">{tt(leerSatz(d.id === "kette" ? "Kein laufender Ablauf wartet auf dich." : radar ? "Bei dir ist nichts offen, was eine Prüfung finden würde." : "Dafür ist nichts offen."))}</p> : null}
+      {d.dazu ? <p className="zn-satz">{tt("Dazu")} {d.dazu} {tt(d.dazu === 1 ? "weiterer Punkt" : "weitere Punkte")}.</p> : null}
+      {radar ? <Radar d={d} oeffnen={oeffnen} jetzt={jetzt} /> : d.sachen.length ? <Reihen sachen={d.sachen} von={liste} zahl={d.dazu ? null : d.zahl} oeffnen={oeffnen} leer="" /> : null}
+      {d.auftraege.length ? <ul className="lgn-reihen">{d.auftraege.map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul> : null}
+      {fehlt.length ? <p className="zn-satz" data-anker="lage.radar.ungelesen">{tt("Nicht gelesen")}: {fehlt.map((x) => tt(x)).join(", ")}</p> : null}
+      {d.ungelesen.map((u) => <p key={u.regel} className="zn-satz" data-ungelesen={u.regel}>{tt(u.thema)}: {tt("noch nicht geprüft")}</p>)}
+      {d.ungelesen.map((u) => <ZnKnopf key={u.regel} onClick={() => oeffnen(u.ziel)}>{tt(u.geste)}</ZnKnopf>)}
+      {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
+    </details><DimensionFuss d={d} lage={lage} gelesen={gelesen} oeffnen={oeffnen} /></li>
+  );
+}
+function Dimensionen({ dimensionen, liste, jetzt, lage, gelesen, oeffnen, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("So denkt Wily mit")} data-anker="lage.dimensionen">
-      <ul className="lgn-dims">
-        {dimensionen.map((d) => (
-          <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
-            <p className="zn-satz">{tt(d.satz)}</p>
-            {d.id === "radar" && radarNeuAn() ? <Radar d={d} liste={liste} oeffnen={oeffnen} jetzt={jetzt} /> : d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
-            {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Wily fragen")}</ZnKnopf> : null}
-          </details></li>))}
-      </ul>
+      <ul className="lgn-dims">{dimensionen.map((d) => <Dimension key={d.id} d={d} liste={liste} jetzt={jetzt} lage={lage} gelesen={gelesen} oeffnen={oeffnen} onAssistent={onAssistent} />)}</ul>
     </ZnAbschnitt>
   );
 }
@@ -134,8 +175,7 @@ function Auftraege({ auftraege, onAssistent }) {
   return (
     <ZnAbschnitt titel={tt("Deine Aufträge an Wily")} neben={da && offen ? `${offen} ${tt("offen")}` : null} data-anker="lage.auftraege">
       {!da ? <p className="zn-satz">{tt("nicht gelesen")}</p> : !auftraege.length ? <p className="zn-satz">{tt("Du hast Wily noch nichts aufgetragen.")}</p>
-        : <ul className="lgn-reihen">{[...auftraege].sort((a, b) => (b.stand === "offen") - (a.stand === "offen")).slice(0, 3).map((a) => { const [wort, ton] = AUFTRAG[a.stand] || [a.stand, "ruhig"]; return (
-          <li key={a.id} className="lgn-auftrag" data-auftrag={a.id}><b>{a.titel}</b><span className="zn-stand" data-ton={ton}>{tt(wort)}</span>{a.grund ? <small>{a.grund}</small> : null}</li>); })}</ul>}
+        : <ul className="lgn-reihen">{[...auftraege].sort((a, b) => (b.stand === "offen") - (a.stand === "offen")).slice(0, 3).map((a) => <AuftragReihe key={a.id} a={a} onAssistent={onAssistent} />)}</ul>}
       {onAssistent ? <ZnKnopf onClick={onAssistent}>{tt(da && auftraege.length ? "Alle Aufträge" : "Wily etwas auftragen")}</ZnKnopf> : null}
     </ZnAbschnitt>
   );
@@ -164,16 +204,19 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  * @param alt        (teil) => l'ancienne Lage : « oben » = la Kette der Stunde et ses tuiles, toujours là ; « rest » = tout le reste, monté seulement quand la personne l'ouvre
  * @param tag        le mot du matin ou du soir du profil, déjà rendu (S3) ; null = rien
  * @param plan       () => { weeks, antraege } du Wochenplan, pour la phrase du jour ; null = ce profil ne voit pas le plan
+ * @param lage       `lageFuer` de ce profil : ce que l'ancien bloc « Die sieben Dimensionen » disait, dit ici sous chaque dimension
  * @param messung    « Wie oft hilft Josan? », déjà rendu ; null = rien
  */
-export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, offen = false }) {
+export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, lage = null, offen = false }) {
   const liste = useWiederOben(roh);   // V10 : ce qui est de nouveau ouvert passe en tête
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(() => offen || !!stelleHier()), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
   const zuJosan = useRef(onAssistent), mitA = !!onAssistent; useEffect(() => { zuJosan.current = onAssistent; });
+  const oeffnenRef = useRef(null); useEffect(() => { oeffnenRef.current = (e) => hin(oeffnen, e, sucheVon(e)); });
   // la porte est appelée au toucher, jamais pendant le dessin : la coque en refait une à chaque rendu, la liste ne se refait pas pour elle
   // eslint-disable-next-line react-hooks/refs
   const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste, mitA ? () => zuJosan.current() : null) : null), [liste, mitA]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
+  const ablaeufe = useMemo(() => (l ? { liste: l.eintraege.filter((e) => e.art === "ablauf"), oeffnen: (e) => oeffnenRef.current(e) } : null), [l]);   // « Ketten » plus haut dit les mêmes Abläufe que « Laufende Abläufe » (26.12)
   const rest = da ? l.eintraege.length - l.vorn.length : 0, bestand = bestandVon(l), dringend = bestand ? bestand.rot : 0;   // null : la lecture n'est pas entière, aucun nombre ne bouge sous les yeux (kern/bestand.js)
   // les causes, rangées par urgence, et la phrase du jour : calculées seulement quand « Mehr zur Lage » est ouvert
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
@@ -202,7 +245,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       <LageAngekuendigt profil={(liste && liste.profil) || ""} /><Geloest />
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
-      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}>{alt("rest")}</LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
+      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}><LageNeuDa.Provider value={!!(l && lage)}><LageAblaeufe.Provider value={ablaeufe}>{alt("rest")}</LageAblaeufe.Provider></LageNeuDa.Provider></LageFremd.Provider></LageBestand.Provider> : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-spalte">
             {satz || start.length ? <ZnAbschnitt titel={tt("Nach Dringlichkeit")} data-anker="lage.ursachen">
@@ -223,7 +266,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
       {/* 24.12. : « Josan denkt mit » se lit sans clic, tout en bas de la page (jamais en haut, ordre 556) ; posé avec le reste, après le premier dessin. */}
       {zahlen || mehr ? <div className="lgn-raster lgn-denkt" data-anker="lage.denkt">
         {l ? <Horizonte liste={l} jetzt={jetzt} oeffnen={oeffnen} /> : null}
-        {l ? <Dimensionen liste={l} jetzt={jetzt} dimensionen={dimensionenVon(l, { auftraege, lektionen })} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
+        {l ? <Dimensionen dimensionen={dimensionenVon(l, { auftraege, lektionen, offen: bestand ? bestand.offen : null })} liste={l} jetzt={jetzt} lage={lage} gelesen={!!l.gelesen} oeffnen={oeffnen} onAssistent={onAssistent} /> : null}
         <div className="lgn-spalte"><Auftraege auftraege={auftraege} onAssistent={onAssistent} />{messung}</div>
       </div> : null}
     </Zn>

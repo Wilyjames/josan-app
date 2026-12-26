@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import HauptZahl from "./HauptZahl.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { gfPlanFehlt } from "../gfPeriode.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import WennZahl from "../../smart/components/WennZahl.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import HauptZahl from "./HauptZahl.jsx"; import { nichtAllesGeladen, oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { gfPlanFehlt } from "../gfPeriode.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import WennZahl from "../../smart/components/WennZahl.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -18,7 +18,7 @@ import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCoc
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { nkListeGelesen } from "../../../lib/audit/nkGelesen1226.js";
 import { tt, activeLocale } from "../../../i18n.js"; import { archivAbrufen } from "../../../lib/archivAbruf.js"; import { periodeLabel, periodenKey, periodenTitel } from "../../statistik/logic.js"; import { periodeSchritt, gfCockpitPeriodeAn, GF_COCKPIT_PERIODEN } from "../gfPeriode.js";   // GF-06 (gf:cockpit_periode) : Monat / Quartal / Jahr au Zahlen-Cockpit
 import { euro, clean, prozent } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -581,7 +581,7 @@ const POSTEN_SPALTE = Object.freeze({ pauschal: "pauschalUmlage", verwaltung: "s
                     )
                     : !digest.gelesen
                       ? tt("Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.")
-                      : digest.stumm.length
+                      : digest.stumm.length || nichtAllesGeladen()
                         ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
                         : "✓ " + tt("Alles im grünen Bereich — nichts Dringendes.")}
                 </div>
@@ -1145,7 +1145,7 @@ export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <
   // ============================================================
   // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
   // gemessen », jamais zéro.
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nkListeGelesen() });
   // ============================================================
   //  01.10.2026 · L3b (concept Postfach v1, §8) — « La file du Postfach et la
   //  file de décision générale pointent sur cette même tâche. » Les cinq

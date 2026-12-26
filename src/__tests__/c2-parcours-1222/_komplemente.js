@@ -795,6 +795,8 @@ const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
 /** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
+/** A6 (26.12.2026) : la nouvelle Lage reçoit `lage`, pour montrer tout ce que « Die sieben Dimensionen » montrait ; se retire avant la ligne entière de la Lage. */
+const A6_LAGE_ALT = [["<LageNeu liste={lageL} lage={lageDaten()} jetzt=", "<LageNeu liste={lageL} jetzt="]];
 const MA3_SUITE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([", leerSatz, zahlOderStrich, oderLuecke", ""]),
@@ -1355,7 +1357,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     quelle = quelle.replace(neu, () => alt);
   }
-  const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
+  const ma3 = [...(pfad === "src/legacy/App.jsx" ? A6_LAGE_ALT : []), ...(MA3_SUITE[pfad] || [])].reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   // A1 (de152eec4da) a posé son appel À L'INTÉRIEUR d'une ligne de la porte des automates : sa paire se retire avant elle (liste A1_APP)
   const [vorausNeu, vorausAlt] = A1_APP.find((p) => p[0].startsWith("VorausNachholen({weeks:")), voraus = pfad === "src/legacy/App.jsx" ? ma3.split(vorausNeu) : [ma3];
   if (voraus.length > 2) throw new Error(`NON PROUVÉ : ${pfad} : useVorausNachholen trouvé ${voraus.length - 1} fois`);
