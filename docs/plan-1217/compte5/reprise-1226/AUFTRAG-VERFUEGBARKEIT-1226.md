@@ -24,6 +24,13 @@ Une seule fonction dit pour une personne et un jour : `ja` / `nein` / `nicht gep
 - Le nombre de personnes disponibles est le même partout.
 - Rien ne se planifie tout seul. Aucun message ne part seul.
 
+## Ajout du Chef, 17:18 : il manque du monde
+**Ses mots :** « Pour que le Zwilling travaille bien, il doit avoir accès à cette liste actualisée, car en ce moment on a une pénurie de Mitarbeiter. »
+- Le Zwilling lit la liste **à chaque calcul** et de nouveau dès qu'une ligne change, sans recharger.
+- Il dit le manque vrai, par semaine et par Funktion : « Bedarf 48 · verfügbar 34 · es fehlen 14 (9 Sakra, 5 Sicherungsposten) » (exemple). Jamais un plan qui paraît couvert avec des gens qui ne sont pas là.
+- Quand il manque du monde : quelles Schichten d'abord, qui pourrait encore (« nicht geprüft », Resttage, autre Qualifikation), ce que coûte chaque choix. Une proposition, jamais un acte.
+- Si la semaine n'est pas encore « geprüft », il le dit à côté du nombre : « 54 Personen nicht geprüft ». Il calcule quand même.
+
 ## Qui fait quoi
 | Fenêtre | Travail |
 |---|---|
