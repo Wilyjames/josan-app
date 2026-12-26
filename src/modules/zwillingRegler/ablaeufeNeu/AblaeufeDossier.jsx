@@ -5,7 +5,7 @@
 //  Lecture seule : ablaufGesten.liste() (state:ketten + state:koordination, lus par l'écran d'aujourd'hui), aucune écriture.
 //  Styles du Cockpit (prop `S`), jetons --sp-* / --fs-*.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { dossierSicht, DOSSIER_TEXT as T } from "./dossier.js";
@@ -40,12 +40,12 @@ export function DossierAnsicht({ S = {}, sicht = null }) {
 
 /** Props : `S` (styles du Cockpit), `lesen` (banc : la lecture), `heute` (banc : jour de Berlin), `entscheidungen` (liste réelle de l'hôte ou null). */
 export function AblaeufeDossierKarte({ S = {}, lesen = lesenStandard, heute = null, entscheidungen = null }) {
-  const [lesung, setLesung] = useState(undefined);
+  const [lesung, setLesung] = useState(undefined); const tabRunde = useTabellenRunde(/^tagesbericht_ablaeufe$/);
   useEffect(() => {
     let weg = false;
     Promise.resolve().then(() => lesen()).then((r) => { if (!weg) setLesung(r); }, () => { if (!weg) setLesung(null); });
     return () => { weg = true; };
-  }, [lesen]);
+  }, [lesen, tabRunde]);
   const jetzt = heute || berlinTag(new Date());
   return <DossierAnsicht S={S} sicht={lesung === undefined ? null : dossierSicht(lesung, { heute: jetzt, entscheidungen })} />;
 }

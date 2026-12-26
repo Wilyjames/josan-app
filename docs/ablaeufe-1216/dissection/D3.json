@@ -3134,12 +3134,12 @@
   {
    "id": "kraftstoff.lexofficeFreigeben",
    "titel_de": "Freigabe bestätigen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:193",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:194",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_freigeben (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:195"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:196"
     }
    ],
    "ecran": {
@@ -3159,7 +3159,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:195"
+    "src/modules/kraftstoff/lexofficeStatus.js:196"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3198,12 +3198,12 @@
   {
    "id": "kraftstoff.lexofficeErneutFreigeben",
    "titel_de": "Erneute Freigabe bestätigen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:209",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:210",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_erneut_freigeben (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:211"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:212"
     }
    ],
    "ecran": {
@@ -3221,22 +3221,22 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:211",
-    "src/modules/kraftstoff/lexofficeStatus.js:227"
+    "src/modules/kraftstoff/lexofficeStatus.js:212",
+    "src/modules/kraftstoff/lexofficeStatus.js:228"
    ],
-   "note_1225": "gelesen 25.12.2026 : « Wieder bereit machen » (lexofficeWiederBereit, src/modules/kraftstoff/lexofficeStatus.js:225, RPC kraftstoff_lexoffice_wieder_bereit) gehört zu diesem Schritt : die Zeile wartet wieder auf die Freigabe, nichts wird gesendet.",
+   "note_1225": "gelesen 25.12.2026 : « Wieder bereit machen » (lexofficeWiederBereit, src/modules/kraftstoff/lexofficeStatus.js:226, RPC kraftstoff_lexoffice_wieder_bereit) gehört zu diesem Schritt : die Zeile wartet wieder auf die Freigabe, nichts wird gesendet.",
    "modul": "kraftstoff",
    "quelle": null
   },
   {
    "id": "kraftstoff.lexofficeBearbeiten",
    "titel_de": "Korrektur speichern (Lexoffice)",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:241",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:242",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_bearbeiten (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:243"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:244"
     }
    ],
    "ecran": {
@@ -3254,7 +3254,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:243"
+    "src/modules/kraftstoff/lexofficeStatus.js:244"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3262,12 +3262,12 @@
   {
    "id": "kraftstoff.lexofficeDochSenden",
    "titel_de": "Doch senden bestätigen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:522",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:524",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_doch_senden (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:517"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:519"
     }
    ],
    "ecran": {
@@ -3285,7 +3285,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:517"
+    "src/modules/kraftstoff/lexofficeStatus.js:519"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3293,12 +3293,12 @@
   {
    "id": "kraftstoff.lexofficeErledigt",
    "titel_de": "Als erledigt markieren",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:535",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:537",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_erledigt (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:517"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:519"
     }
    ],
    "ecran": {
@@ -3316,7 +3316,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:517"
+    "src/modules/kraftstoff/lexofficeStatus.js:519"
    ],
    "modul": "kraftstoff",
    "quelle": null
@@ -3324,12 +3324,12 @@
   {
    "id": "kraftstoff.lexofficeAbgleichen",
    "titel_de": "Mit Lexoffice abgleichen",
-   "definition": "src/modules/kraftstoff/lexofficeStatus.js:548",
+   "definition": "src/modules/kraftstoff/lexofficeStatus.js:550",
    "schreibt": [
     {
      "art": "rpc",
      "ziel": "kraftstoff_lexoffice_abgleichen (lance la comparaison à blanc ; résultat abgleich_am écrit par la fonction de bord)",
-     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:550"
+     "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:552"
     }
    ],
    "ecran": {
@@ -3349,7 +3349,7 @@
    ],
    "signale": [],
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:550"
+    "src/modules/kraftstoff/lexofficeStatus.js:552"
    ],
    "zweifel": "« Es wird nichts gesendet » : la RPC déclenche une comparaison ; je la range en écriture (elle pose un Abgleich), à confirmer.",
    "modul": "kraftstoff",
@@ -15626,8 +15626,8 @@
   },
   {
    "fundstellen": [
-    "src/modules/kraftstoff/lexofficeStatus.js:282",
-    "src/modules/kraftstoff/lexofficeStatus.js:421"
+    "src/modules/kraftstoff/lexofficeStatus.js:284",
+    "src/modules/kraftstoff/lexofficeStatus.js:423"
    ],
    "raison": "Set.delete locaux : désabonnement des cartes Lexoffice et des observateurs d'envoi.",
    "teil": "kraftstoff"

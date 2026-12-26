@@ -12,7 +12,7 @@
 //  Le serveur juge tout (zwilling_katalog_lesen / _setzen / zwilling_vertretung_setzen) ; un refus s'affiche en allemand
 //  simple, jamais le message brut. Clé AUS : ce composant n'est jamais rendu.
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -170,7 +170,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
   const [tab, setTab] = useState("zeilen");
   const [meldung, setMeldung] = useState(null);
   const zu = useRef(null);
-  const laden = useCallback(async () => { const r = await lesen(); setDaten(r); return r; }, [lesen]);
+  const laden = useCallback(async () => { const r = await lesen(); setDaten(r); return r; }, [lesen]); useTabellenRuf(/^zwilling_(katalog|vertretung|profil_traeger)$/, laden, !start && !!daten);
   useEffect(() => { if (!start) laden(); }, [laden, start]);
   useEffect(() => {
     const vorher = typeof document !== "undefined" ? document.activeElement : null;
@@ -474,7 +474,7 @@ export function TraegerTab({ lesen = traegerLesen, setzen = traegerSetzen, melde
   const [offen, setOffen] = useState(null);
   const [wahl, setWahl] = useState(() => new Set());
   const [laeuft, setLaeuft] = useState(false);
-  const laden = useCallback(async () => { const r = await lesen(); setDaten(r); return r; }, [lesen]);
+  const laden = useCallback(async () => { const r = await lesen(); setDaten(r); return r; }, [lesen]); useTabellenRuf(/^zwilling_(katalog|vertretung|profil_traeger)$/, laden, !start && !!daten);
   useEffect(() => {
     if (start) return undefined;
     let lebt = true;

@@ -8,11 +8,11 @@ import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { projektName, lebend } from "./projekte.js"; import { tage } from "./ln.js"; import { krankTage } from "./leute1224.js"; import { fahrten } from "./fahrt.js";
 
 const ABW = { view: "abwesenheiten" }, FG = { view: "fahrgemeinschaft" }, LNZ = { view: "ln" }, PRO = { view: "projekte" };
-const TEAM_IST = "Zu deinem Team zählt, wer in dieser Woche auf deinen Baustellen steht.";
-const derselbe = (m, name, id) => (txt(m.id) && txt(id) ? txt(m.id) === txt(id) : gleicherName(m.name, name));
+export const TEAM_IST = "Zu deinem Team zählt, wer in dieser Woche auf deinen Baustellen steht.";
+export const derselbe = (m, name, id) => (txt(m.id) && txt(id) ? txt(m.id) === txt(id) : gleicherName(m.name, name));
 /** Die Akte des Kontos (App.jsx, wie auf der Seite) ; das Konto im Büro trägt sonst nur den Vornamen, und der findet im Plan niemanden. */
 const ich = (x) => { const a = (x.kontext && x.kontext.akte) || x.person || {}; return { id: txt(a.maId || a.mitarbeiterId || a.id), name: txt(a.name) }; };
-const teamAm = (x, iso) => teamDerWoche({ weeks: x.weeks, ich: ich(x), jetzt: new Date(`${iso}T12:00:00`) });
+export const teamAm = (x, iso) => teamDerWoche({ weeks: x.weeks, ich: ich(x), jetzt: new Date(`${iso}T12:00:00`) });
 /** Wer selbst nicht im Plan steht, hat dort kein Team : gesagt, und dann die Antwort für alle. */
 const ohneTeam = (x, a) => (a && a.kopf ? { ...a, kopf: `${x.kontext && x.kontext.akte ? "Du stehst in dieser Woche nicht im Plan oder allein, darum gibt es dort kein Team von dir." : "Dein Konto ist mit keiner Mitarbeiter-Akte verbunden, darum kenne ich dein Team nicht. Die Verwaltung kann das eintragen."} Für alle: ${a.kopf}` } : a);
 const fehltAm = (x, z) => { const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` }); const fest = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z));
