@@ -330,3 +330,11 @@ Pour ajouter un lot : fusionner sans commettre dans l'arbre de l'app et celui de
 - Dans un journal vitest « dot », ne pas chercher la lettre x : les avertissements en contiennent. Lire les totaux.
 
 **Train du Leitstand (gelé, rien n'entre sauf un vrai rouge) : page `30a833949b79bfb95c6a211906605f115c442d87` (c4/seite-kontrolle-pm-1224), app `32ee7fc057b53cc99be95c6d3a9749fb45bc4ce4` (c4/stadt-naechster-1226).** Contient le 68 final, SMART-2, SMART-4, MA-TELEFON, JUMEAU-1, 2 et 3. En cours : série de la page à 1440 (`outils/LOTS-VILLE/leit2.sh`) ; 390 et 360 chez JUMEAU-2 ; film chez JUMEAU-1 ; vitest en trois : LOTS-RESTES 1/3, JUMEAU-1 2/3, LOTS-VILLE 3/3. Ensuite : dix bancs, images à 1440, 390 et 360 pour le Chef. « in Gefahr » peut baisser aussi clé éteinte (ohne Sperre kein Blockieren) : voulu par COORD.
+
+## Partie 18 : 26.12., 18:47 à 19:10 — tête unique du Leitstand
+
+App `9b84d52d1a368a5fd076390ff1b7ba8ec8e71186`, page `3199ec3566e7434715bdf0c370b8eaae7484cd78` : remplace la tête gelée de la partie 17. Ajoute SMART-2 `56fd7ecd76e` et la production 67e `eaa1b415bbd`. Construction bonne, dix bancs à 0, donnée à COORD pour le TEST.
+- Conflit dans `wilyChat1225/satz.js` : les deux règles gardées, « … fällt aus, ich brauche Ersatz » lue en premier.
+- Une construction et une grande série ensemble dépassent la mémoire : jamais les deux à la fois. La part 3/3 se joue en tranches (`reihe3.sh <arbre> 3`, tranches 40 à 60 sur 60) : on voit l'avancement et une coupure ne perd qu'une tranche.
+- Suite : `end-leit.sh` (film, page à 1440, code changé), puis `reihe3.sh`.
+- Pour la petite ville suivante : phrase d'effet de SMART-1 visible au téléphone (`seite/loesen.js`), lots de SMART-1, FONCTIONS-2, JUMEAU-2.
