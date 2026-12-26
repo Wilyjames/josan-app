@@ -1,0 +1,6 @@
+/* « Wily damit beauftragen » unter einer Nachricht im Chat einer Baustelle oder Abteilung (ZWILLING-SMART-4, 26.12.2026). Mit der Maus erst beim Zeigen, mit dem Finger immer da. */
+.dispo-chat .bub-m .wch-knopf{appearance:none;display:inline-flex;align-items:center;min-height:28px;margin:0 8px 0 0;padding:2px 10px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.dispo-chat .bub-m .wch-knopf:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (hover:hover){.dispo-chat .bub-m .wch-knopf{opacity:0;transition:opacity .12s ease-out}.dispo-chat .bub:hover .wch-knopf,.dispo-chat .bub-m .wch-knopf:focus-visible{opacity:1}}
+@media (hover:none){.dispo-chat .bub-m .wch-knopf{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.dispo-chat .bub-m .wch-knopf{transition:none}}
