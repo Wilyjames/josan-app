@@ -5,8 +5,8 @@
 //  le droit reçoit 42501 et ne voit RIEN ici, pas même le cadre.
 //  Export PDF : la maison (lib/export/pdf.js#erzeugePremiumPdf), paysage.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react";   // useRef : audit modA 08.12, la garde du geste est synchrone (deux taps dans le même tour = un appel)
-import { tt } from "../../../i18n.js";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";   // useRef : audit modA 08.12, la garde du geste est synchrone (deux taps dans le même tour = un appel)
+import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
 import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallBefund, unfallLage, unfallLageAn } from "../unfallLage.js"; import { useBefundMelden } from "../../zwillingRegler/verhalten/befundStand1224.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { erster } from "../../gemeinsam/info/info.js"; import { berlinTag } from "../../../lib/dates.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { faelleZahl } from "../../../lib/entscheidungZeilen.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
@@ -15,17 +15,17 @@ export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
   const [takt, setTakt] = useState(0), [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^arbeitsunfaelle$/); useEffect(() => {
     let lebt = true;
     arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) { setListe(l); setFehler(null); } },
       (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler(klartextBreit((e && e.message) || "Verbandbuch nicht lesbar")); });
     return () => { lebt = false; };
-  }, [takt]);
+  }, [takt, tabRunde]);
   const befund = useMemo(() => (bearbeitungAn && !fehler && !verboten ? unfallBefund(liste, berlinTag(new Date())) : null), [liste, fehler, verboten, bearbeitungAn]); useBefundMelden("verbandbuch", befund); if (verboten) return null;   // 24.12. : die Bande oben sagt dasselbe
   const zeilen = verbandbuchZeilen(liste || []); const lage = bearbeitungAn && !fehler && unfallLageAn() ? unfallLage(liste, berlinTag(new Date())) : null; const hin = ({ id }) => { const e = [...document.querySelectorAll("[data-unfall]")].find((x) => x.getAttribute("data-unfall") === id); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
   return (
     <section className="sec" data-anker="verbandbuch">
-      <div className="sec-h"><span className="sec-n">🩹</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🩺")}</span>
         <span className="sec-t">{tt("VERBANDBUCH — ARBEITSUNFÄLLE")} ({liste ? zeilen.length : "…"})</span>
         <span className="sec-act no-print">
           <button className="btn-ghost sm" disabled={!liste} title={!liste ? tt("Das Verbandbuch wird noch geladen …") : ""} data-anker="verbandbuch.pdf"

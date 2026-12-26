@@ -9,7 +9,7 @@
 //  Lecture des chaînes (et du juge par étape) au MONTAGE de la partie — jamais au rendu du Cockpit ; « nicht gelesen » quand
 //  elles manquent, jamais « in Ordnung ».
 // ============================================================
-import { useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useEffect, useId, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -65,7 +65,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
     try { s = await repo.lesen(); } catch { s = null; }
     if (s && istFehler(s)) { const f = ketteFehlerText(s); if (f.gesperrt) setGesperrt(f.text); setAntwort(null); return; }
     setAntwort(s && typeof s === "object" && Array.isArray(s.ketten) ? s : null);
-  };
+  }; useTabellenRuf(/^netz_eskalation_/, laden, antwort !== undefined);
   useEffect(() => {
     if (antwort !== undefined) return undefined;
     let ab = false;

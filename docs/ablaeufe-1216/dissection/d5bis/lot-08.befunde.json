@@ -1136,7 +1136,7 @@
    "id": "S.selbst.lohnStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:139",
    "text_de": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
    "als_regler_de": "Als gesperrte Zeile 'Lohn — Stufe 1' im Regler zeigen; Server muss erzwingen (hier nicht belegt)."
   },
@@ -1410,10 +1410,10 @@
   },
   {
    "id": "regler.selbststaendigkeitSetzen",
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:111",
    "schreibt": "RPC zwilling_selbststaendigkeit_setzen (global/bereich)",
    "profil": "Geschäftsführung (d.darf)",
-   "rechtZeile": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:100"
+   "rechtZeile": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:101"
   },
   {
    "id": "regler.stufe5Setzen",

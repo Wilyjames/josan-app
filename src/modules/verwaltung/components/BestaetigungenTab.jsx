@@ -24,7 +24,7 @@
 //   · `state:warueck` — les retours WhatsApp/téléphone transcrits, avant même
 //     leur validation : `erfasst_von`, `quelle`, `antwort`, `grund`.
 // ============================================================
-import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { karten } from "../../gemeinsam/gleitTabelle1226.js"; import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";   // R29A-2
@@ -135,7 +135,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                 en titre, le canal et la signature sur leur ligne. Au poste de
                 travail le tableau reste un tableau. */}
             <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
-              <table className="tbl tbl-karten vw-tbl"><thead><tr>
+              <table className={"tbl" + karten(zeilen.length) + " vw-tbl"}><thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Stand")}</th>
                 <th>{tt("Kanal")}</th><th>{tt("wer hat bestätigt")}</th><th>{tt("wann")}</th>
               </tr></thead><tbody>

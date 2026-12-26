@@ -118,7 +118,7 @@ export const FAUL_KLEIN = [
   "/src/modules/notifications/notfallSakra.js",   // zurueckGlocke.js sorti le 25.12. : rueckweg1224.js le lit d office
   "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
-  "/src/modules/assistent/components/AssistentFrageSpaet.jsx",   // 24.12.2026 : KennzahlenSchirm sorti, il lit geteilt-spaet depuis 1221 et le faisait descendre (1,9 Mo gz) avec chacun des 13 autres, au téléphone aussi
+  // 26.12.2026 (A5) : AssistentFrageSpaet sorti, même raison : il lit l'assistant et le faisait descendre avec chacun des onze autres. 24.12.2026 : KennzahlenSchirm sorti, il lit geteilt-spaet depuis 1221 et le faisait descendre (1,9 Mo gz) avec chacun des 13 autres, au téléphone aussi
   "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
 /** 24.12.2026 — ce que « Frag Wily » du téléphone (wilyTeam1224/WilyFaden.jsx) et la fenêtre « Wily » du bureau (wilyPlattform1224/Lade.jsx) partagent : deux fichiers qui n'importent que react,
  *  et six feuilles. Sans ce groupe ils tombent dans geteilt-spaet, et le téléphone le tirerait avec son chat. Rien ici n'importe un autre morceau : il passe avant tous les grands. */
@@ -172,6 +172,9 @@ export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.js
 export const FRAGEN_WURZEL = "/src/lib/assistent/wissen/fragen/index.js";
 /** Ce que Wily lit de lui-même à l'ouverture et à la première question, chez tout le monde : ses sources, et les étapes de la personne (quellen-zwilling.js) ; seules, elles tiraient geteilt-spaet et geteilt-mz. */
 export const FRAGEN_LESER = ["/src/modules/assistent/wissen/fragen-quellen/index.js", "/src/modules/tagesbericht/repository.js"];
+/** 26.12.2026 (A5) : un écran chargé à la demande, hors de l'assistant, qui ne lit que quelques petites pièces de sa fermeture (moins de LESEN_HOECHSTENS octets de source) : ces pièces vont dans geteilt-lesen,
+ *  sinon l'écran fait descendre l'assistant entier (Lohn : 27 Ko lus, 2,1 Mo gz chargés). */
+export const LESEN_HOECHSTENS = 100 * 1024, NUR_ASSISTENT = /\/src\/(modules\/(assistent|wily\w*)|lib\/(assistent|ki|stimme))\//;
 /** 25.12.2026 (K7) : demandé par import() pendant le démarrage même (data/repositories/planung.js) ; rangé plus loin, ses 29 Ko tiraient geteilt-gemein (1 Mo) avant la première page du Mitarbeiter. */
 export const SOFORT = ["/src/lib/arbzgSchreiben.js",
   // le même jour : l'heure écrite « 07:00 – 16:00 » (1 Ko, aucun import), que l'écran des Leistungsnachweise du Sakra partage avec le bureau ; pour elle seule il tirait geteilt-buero (0,4 Mo gz), réserve hors ligne comprise.
@@ -267,7 +270,12 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // 26.12.2026 (A5) : ce que ce catalogue partage avec d'autres écrans SANS toucher l'assistant a son morceau (geteilt-lesen). Dans geteilt-fragen, qui importe geteilt-frage, il faisait descendre l'assistant
   // entier (2,1 Mo gz) avec Unterkunft, Kraftstoff, Lohn, Projekte et trente autres : mesuré à 400 kbit/s, bureau 181 → 222 s. Fermé : la fermeture d'une pièce qui n'atteint pas l'assistant ne l'atteint nulle part.
   for (const x of fragen) if (((info(x) || {}).importers || []).some((i) => !fragen.has(i) && !frage.has(i)) || ((info(x) || {}).dynamicImporters || []).some((i) => !fragen.has(i) && !frage.has(i) && !am([FRAGE_WURZEL])(i) && !am([FRAGEN_WURZEL, ...FRAGEN_LESER])(x))) { const h = [...huelleVon(x, info)]; if (!h.some((y) => frage.has(y))) for (const y of h) if (fragen.has(y)) lesen.add(y); }
-  for (const x of lesen) fragen.delete(x);
+  if (leicht) for (const w of ids) {
+    const j = info(w) || {}; if (!(j.dynamicImporters || []).length || NUR_ASSISTENT.test(norm(w))) continue;
+    const h = [...huelleVon(w, info)], teil = h.filter((x) => frage.has(x) || fragen.has(x));
+    if (teil.length && !h.some((x) => am([FRAGE_WURZEL])(x)) && teil.reduce((n, x) => n + String((info(x) || {}).code || "").length, 0) < LESEN_HOECHSTENS) for (const x of teil) lesen.add(x);
+  }
+  for (const x of lesen) { fragen.delete(x); frage.delete(x); }
   const buero = eigenVon(BUERO_WURZELN), wily = eigenVon(WILY_WURZELN);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
   // Ce que la Lage lit juste après son ouverture (BEGINN) : à part, il ne tire ni le Planspiel ni les grands écrans. Puis ces grands écrans.
   const beginn = eigenVon(BEGINN); for (const x of eigenVon(NAH)) if (am(NAH)(x)) vergeben.delete(x); else beginn.add(x);
@@ -331,7 +339,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-ma-spaet", test: (id) => plan.maSpaetGeteilt.has(id), priority: 11.5 },
     // L'ordre de CETTE liste compte aussi (rolldown ne garde que la partie entière de `priority`, mesuré le 25.12.2026) : le même que dans bootPlan, moteur, données, assistant.
-    ...(leichtAn ? [{ name: "geteilt-depot", test: (id) => plan.depot.has(id), priority: 11.48 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.45 }, { name: "geteilt-daten", test: (id) => plan.daten.has(id), priority: 11.4 }, { name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lesen", test: (id) => plan.lesen.has(id), priority: 11.25 }, { name: "geteilt-fragen", test: (id) => plan.fragen.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 }, { name: "geteilt-wily", test: (id) => plan.wily.has(id), priority: 11.09 },
+    ...(leichtAn ? [{ name: "geteilt-depot", test: (id) => plan.depot.has(id), priority: 11.48 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.45 }, { name: "geteilt-daten", test: (id) => plan.daten.has(id), priority: 11.4 }, { name: "geteilt-lesen", test: (id) => plan.lesen.has(id), priority: 11.35 }, { name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-fragen", test: (id) => plan.fragen.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 }, { name: "geteilt-wily", test: (id) => plan.wily.has(id), priority: 11.09 },
       { name: "geteilt-beginn", test: (id) => plan.beginn.has(id), priority: 11.08 }, { name: "geteilt-blaetter", test: (id) => plan.blaetter.has(id), priority: 11.07 }, { name: "geteilt-app-spaet", test: (id) => plan.bueroSpaet.has(id), priority: 11.05 }] : []),   // START-ERSTES-LADEN, START-APP-TEILE : AVANT geteilt-mz et geteilt-spaet, qui les importent   // Z4 (23.12, perf:ma_leicht_1223), AN seulement
     ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
     { name: "faul-ville", test: (id) => VILLE_KLEIN.some((k) => norm(id).endsWith(k)), priority: 10.5 },

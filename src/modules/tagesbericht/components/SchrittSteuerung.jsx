@@ -10,7 +10,7 @@
 //  trois variantes de bouton (tb-knopf-prim, tb-knopf, tb-knopf--leise), case à cocher sur la ligne de son libellé.
 //  M10-A16c (04.12, décision M10 107) : préfixe « sst-schritt* » (hier « tb-schritt* ») — hors « tb- », la garde styles.test ① ne lit que la feuille du module ; styles nés avec la carte, donc seulement sous la clé AN.
 // ============================================================
-import { useCallback, useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
+import { useCallback, useEffect, useId, useRef, useState } from "react"; import { useTabellenRuf } from "../../../lib/useTabellenRunde.js"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -88,7 +88,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
     try { r = await repo.lesen(); } catch { r = { fehler: SCHRITT_TEXT.gelesen_nicht, code: null }; }
     if (istFehler(r)) { const f = schrittFehler(r); if (f.gesperrt) setGesperrt(true); setMeldung({ fehler: true, text: tt(f.text) }); return; }
     setVersionen(r);
-  }, [repo]);
+  }, [repo]); useTabellenRuf(/^netz_schritt_steuerung_versionen$/, laden, offen && versionen !== null);
   useEffect(() => {
     if (!offen || versionen !== null) return undefined;
     let lebt = true;

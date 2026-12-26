@@ -89,3 +89,21 @@ it("eine Fahrt absagen : nur die der gesagten Baustelle, nie die andere vom selb
 });
 it("Zwischenstopp : alle im Auto bekommen Haus und Adresse", async () => { FAHRT(); HAUS(); MEM["state:unterkunft"].unterkuenfte[1].adresse = "Rosenweg 2"; const b = await gut("mach zwischenstopp bei haus rose rein auf der tour nach hanau", FG, "fg_stopp"); const J = JSON.stringify(b.auftrag); expect(J).toContain("Haus Rose, Rosenweg 2"); expect(J).toContain("Max Muster"); expect(J).toContain("Erika Beispiel"); });
 it("Unterkunft anlegen : der Name steht nach dem Doppelpunkt, der Preis pro Nacht wird ehrlich nicht gespeichert", async () => { HAUS(); const b = await gut("Leg eine neue Unterkunft an: Gasthof Muster, 6 Betten, 28 Euro pro Nacht.", UK, "uk_neu"); expect([zeile(b, "Name"), zeile(b, "Betten"), zeile(b, "Adresse")]).toEqual(["Gasthof Muster", "6", "nicht genannt"]); expect(JSON.stringify(b)).toContain("28 Euro pro Nacht"); });
+// A4 26.12 : was genannt ist, bestimmt, wen, welches Auto und welches Haus es trifft (nichtsVerloren1226.js)
+it("die Adresse geht an die genannte Person, sonst bekommt jeder Fahrer seine", async () => {
+  FAHRT(); const an = (b) => JSON.stringify(b.auftrag.schritte.map((s) => s.args)); const a = await gut("Schick dem Fahrer Erika Beispiel die Adresse von Hanau", FG, "fg_adresse"); expect(an(a)).toContain("Erika Beispiel"); expect(an(a)).not.toContain("Max Muster");
+  const b = await gut("Schick dem Fahrer Erika Beispiel die Adresse der Baustelle", FG, "fg_adresse"); expect(an(b)).toContain("Bahnhof 1, 63450 Hanau"); const c = await gut("Schick den Fahrern die Adresse der Baustelle", FG, "fg_adresse"); expect(an(c)).toContain("Max Muster"); expect(c.auftrag.schritte).toHaveLength(1);
+});
+it("die Abfahrt im genannten Auto, nie in einem anderen", async () => {
+  FAHRT({}, [{ id: "g2", status: "Bestätigt", datum: TAG, baustelle: "Fulda", abfahrtZeit: "05:00", fahrer: { maId: "m3", name: "Stefan Probe" }, mitfahrer: [], fahrzeugId: "f2", plaetze: 4 }]); const b = await gut(`Setz die Abfahrt im Bus 6 am ${de(TAG)} auf 06:15 Uhr`, FG, "fg_angaben"); expect(b.auftrag.schritte[0].args.id).toBe("g1");
+  expect(grund(await karte(`Setz die Abfahrt am ${de(TAG)} auf 06:15 Uhr`, FG))).toContain("Welches Auto?");
+});
+it("statt : wer im selben Auto sitzt, tauscht den Platz", async () => {
+  FAHRT(); const b = await gut(`Mach Erika Beispiel am ${de(TAG)} zum Fahrer statt Max Muster`, FG, "fg_fahrer"); expect(zeile(b, "Danach")).toBe("Max Muster fährt als Mitfahrer mit");
+});
+it("ohne den Namen des Hauses : wer dort wohnt, sagt, welches es ist", async () => {
+  HAUS([{ id: "b1", name: "Stefan Probe", maId: "m3", von: T(-5), bis: null }]); const b = await karte("Schreib den Bewohnern in der Unterkunft von Stefan Probe: Ab 22 Uhr ist Ruhe", UK); expect(zeile(b, "Unterkunft")).toBe("Pension Linde"); const v = await karte(`Verlängere den Vertrag der Unterkunft von Stefan Probe bis ${de(T(200))}`, UK); expect(zeile(v, "Unterkunft")).toBe("Pension Linde");
+});
+it("der Mangel steht da, wie er gesagt ist, ohne « Unterkunft » davor", async () => {
+  const { UK_PROBLEM_SCHALTER } = await import("../../modules/unterkunft/problemFall.js"); KARTE[UK_PROBLEM_SCHALTER] = "an"; HAUS(); const b = await gut("Melde ein Problem in der Unterkunft: Strom weg in der pension linde, Stefan Probe hat angerufen", UK, "uk_problem"); expect(zeile(b, "Problem")).toMatch(/^Strom weg, Stefan Probe hat angerufen/u);
+});

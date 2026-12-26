@@ -739,9 +739,9 @@
     {
       "id": "maTeamB2.unterweisungBestaetigen",
       "titre_de": "Unterweisung: Gelesen & verstanden",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:195", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:195", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:69"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_bestaetigen (team_gruppen_bestaetigungen)"}],
-      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
+      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:58",
       "bouton": "Gelesen & verstanden",
       "declencheur": "clic",
       "suivants": [],
@@ -754,9 +754,9 @@
     {
       "id": "maTeamB2.gruppeNachrichtSenden",
       "titre_de": "Nachricht in Gruppe senden",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:228", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:228", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:81"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_senden / team_gruppe_zitat_senden"}],
-      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:84",
+      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:87",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
@@ -769,9 +769,9 @@
     {
       "id": "maTeamB2.gruppeVerlassen",
       "titre_de": "Gruppe verlassen",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:210", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:95"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:210", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:96"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_verlassen"}],
-      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:111",
+      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:114",
       "bouton": "Gruppe verlassen",
       "declencheur": "clic",
       "suivants": [],
@@ -784,7 +784,7 @@
     {
       "id": "maTeamB2.sakraKanalSenden",
       "titre_de": "Nachricht im Sakra-Kanal senden",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123"],
       "ecrit": [{"art": "repository", "cible": "kanalRepository.senden (useSakraKanal, ln/hooks.js:1402)"}],
       "ecran": "Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
       "bouton": null,
@@ -793,13 +793,13 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + MaTeamUnterSchirm.jsx:115 (nurLesen) ; canal réservé aux Sakra (istSakra)",
       "peutAussi": ["lnb"],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121", "quoi": "message au canal Sakra / LN-Management", "devrait": false}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:123", "quoi": "message au canal Sakra / LN-Management", "devrait": false}],
       "doutes": "Monté aussi par KommTeam (buero drole) : le bureau écrit comme LN-Management."
     },
     {
       "id": "maTeamB2.aushangBestaetigen",
       "titre_de": "Aushang: Gelesen & verstanden",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.alsGelesen (Lesebestätigung)"}],
       "ecran": "Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
       "bouton": "Gelesen & verstanden",
@@ -814,7 +814,7 @@
     {
       "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
       "titre_de": "Lesebestätigung zurücknehmen",
-      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"],
+      "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:156"],
       "ecrit": [{"art": "repository", "cible": "anschlaegeRepository.lesungZuruecknehmen"}],
       "ecran": "Team · Schwarzes Brett — src/modules/maTeamB2/TeamBrett.jsx:43",
       "bouton": "Bestätigung zurücknehmen",
@@ -902,7 +902,7 @@
     {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:102"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
     {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:43"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
     {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:49", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:186"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
-    {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:114"], "raison": "quittance de lecture automatique du canal Sakra"},
+    {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:116"], "raison": "quittance de lecture automatique du canal Sakra"},
     {"id": "maTeamB1.pushEinschalten", "appels": ["src/modules/maTeamB1/teamPush.js:150", "src/modules/maDesign2/plan/Plan.jsx:302"], "raison": "abonnement push de l'appareil (préférence ; subscribeToPush / askNotif MaPlan.jsx:342) + notification de test"},
     {"id": "maDesign2.paletteVersen", "appels": ["src/modules/maDesign2/paletteVersen.js:88"], "raison": "démo DEV (monde palette) versé dans le magasin"},
     {"id": "maB3.seedPalette", "appels": ["src/modules/maB3/seedPalette.maB3.js:38"], "raison": "démo DEV (semis maB3Palette)"},
@@ -925,7 +925,7 @@
     {"ecran": "Plan (palette)", "ou": "src/modules/maDesign2/plan/Plan.jsx:131", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Stunden (palette)", "ou": "src/modules/maDesign2/stunden/Stunden.jsx:154", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team (TeamMaB1 : Chats, Für dich, Gesendet, Fil, Disposition)", "ou": "src/modules/maTeamB1/TeamMaB1.jsx:67", "profils_vue": ["mitarbeiter"]},
-    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:157", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
+    {"ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)", "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:162", "profils_vue": ["mitarbeiter", "lnb (Sakra-Kanal via KommTeam)"]},
     {"ecran": "Navigation MA (barre / menu)", "ou": "src/modules/maTabbar/MaNav.jsx:23", "profils_vue": ["mitarbeiter"]}
   ],
   "doutes": [

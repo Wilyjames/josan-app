@@ -5,7 +5,7 @@
 //  Les décisions (Anträge), le fil d'un Postfach et la cible d'une Mitteilung
 //  restent sur leurs écrans de prod (`go`) : mêmes droits, mêmes portes.
 // ============================================================
-import { Fragment, useEffect, useMemo, useState } from "react"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { Fragment, useEffect, useMemo, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL, SCHREIB_BEREICHE, ALLE_PROFILE, ROLE_TOPICS, TOPICS, ansichtenVon } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
@@ -236,7 +236,7 @@ export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dis
   // API g : dispo_status_lesen d'abord (mon entrée : `id` = mon compte) ; sans RPC (null), l'annuaire.
   const [server, setServer] = useState(null);
   const [neu, setNeu] = useState(0);
-  useEffect(() => { if (nurLesen) return undefined; let weg = false; kommServer.statusLesen({ nurLesen }).then((r) => { if (!weg) setServer(Array.isArray(r) ? r : null); }, () => {}); return () => { weg = true; }; }, [neu, nurLesen]);
+  const tabRunde = useTabellenRunde(/^ma_chat_status$/); useEffect(() => { if (nurLesen) return undefined; let weg = false; kommServer.statusLesen({ nurLesen }).then((r) => { if (!weg) setServer(Array.isArray(r) ? r : null); }, () => {}); return () => { weg = true; }; }, [neu, nurLesen, tabRunde]);
   const ausServer = server && ich ? statusAusServer(server, ich) : undefined;
   const jetzig = ausServer !== undefined ? ausServer : ich ? statusVon(sicht, { email: ich.email, id: ich.kontoId }) : null;
   const aktuell = jetzig ? jetzig.text || "" : "Verfügbar";

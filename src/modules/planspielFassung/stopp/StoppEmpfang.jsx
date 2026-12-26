@@ -4,7 +4,7 @@
 //  Mêmes fonctions et mêmes droits qu'aujourd'hui (pultPorten : zwilling_bereich_stopp_*), même trace au Verlauf.
 // ============================================================
 import { harmlos } from "../host/harmlos.js";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { createPortal } from "react-dom";
 import { Blatt, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
 import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.js";
@@ -33,9 +33,9 @@ const FRAGE = {
 };
 
 export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
-  const F = FRAGE[wahl.tun], name = bereichName(wahl.bereich), ref = useRef(null), [roh, setRoh] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(false), [aus, setAus] = useState(null), [nr, setNr] = useState(0);
+  const F = FRAGE[wahl.tun], name = bereichName(wahl.bereich), ref = useRef(null), [roh, setRoh] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(false), [aus, setAus] = useState(null), [nr, setNr] = useState(0); const tabRunde = useTabellenRunde(/^zwilling_bereich_stopp$/);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
-  useEffect(() => { let lebt = true; lesen(porten).then((r) => { if (lebt) setRoh(r); }); return () => { lebt = false; }; }, [porten, nr]);
+  useEffect(() => { let lebt = true; lesen(porten).then((r) => { if (lebt) setRoh(r); }); return () => { lebt = false; }; }, [porten, nr, tabRunde]);
   const s = roh && stoppAus(roh), ist = !!s && s.gestoppt.has(wahl.bereich), offen = !!s && s.gelesen && s.darf && !aus && ist !== (wahl.tun === "stopp");
   const zu = () => { if (!laeuft) onZu(); };   // pendant l'écriture : le résultat serait perdu
   const ja = async () => { if (laeuft) return; setLaeuft(true); const r = await stoppTun(porten, wahl, grund); setLaeuft(false); setAus(r); onEnde(r); };

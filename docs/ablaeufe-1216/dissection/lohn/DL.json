@@ -11527,7 +11527,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster.",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:372"
    },
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:263 (Hash-/Rechte-/Sperr-Prüfung)",
@@ -11545,7 +11545,7 @@
     {
      "geste": "statistik.lohnkostenHinterlegen",
      "profil": "lohn",
-     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
+     "ecran": "src/modules/statistik/components/StatistikBereich.jsx:372",
      "nr": 1,
      "titel_de": "Aggregat (Cent je Baustelle + Seaux) nur bei Änderung in state:lohnkosten schreiben, Verlauf ohne Beträge",
      "beleg": "src/modules/statistik/lohnkosten.js:188",
@@ -13009,7 +13009,7 @@
    "ablauf": "DL.statistik.lohnkostenAblegen",
    "art": "app_eingabe",
    "text_de": "Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster.",
-   "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371",
+   "beleg": "src/modules/statistik/components/StatistikBereich.jsx:372",
    "erkennung": {
     "heute": "src/modules/statistik/lohnkosten.js:263 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null

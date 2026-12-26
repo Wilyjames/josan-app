@@ -42,10 +42,10 @@
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-karte-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-karte .ja-name{font-size:var(--wtm-16);font-weight:600;letter-spacing:-.012em;color:var(--wtm-tinte)}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-karte .ja-pille{padding:0;border:0;background:none;font-size:var(--wtm-13);font-weight:600;color:var(--wtm-gold)}
-:is(#wily-faden,.wpl-lade) .ja-antwort .ja-karte .ja-karte-z{display:block;margin:.0625rem 0 0;font-size:var(--wtm-14);font-weight:400;color:var(--wtm-neben)}
+:is(#wily-faden,.wpl-lade) .ja-antwort .ja-karte .ja-karte-z{display:block;margin:.0625rem 0 0;white-space:pre-line;font-size:var(--wtm-14);font-weight:400;color:var(--wtm-neben)}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-mehr{align-self:flex-start;min-height:2.75rem;margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:var(--wtm-14);font-weight:600;color:var(--wtm-gold)}
 
-/* les boutons, puis la source ; « Warum? » se range à droite de sa dernière ligne (la place y est gardée) */
+/* les boutons, puis la source ; « Warum? » se range à droite de sa dernière ligne (la place y est gardée). Au téléphone le bouton fait 44 px de haut : sa ligne garde la hauteur du mot, il déborde autant en haut qu'en bas ; ouvert, il reprend sa place */
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-gesten{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.625rem;margin:.75rem 0 0;padding:0;border:0}
 :is(#wily-faden,.wpl-lade) :is(.ja-antwort,.jab-seite,.ja-zustimmung,.ja-wechsel)>.ja-gesten>.ja-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3rem;margin:0;padding:.5rem .875rem;border:1px solid var(--wtm-haar);border-radius:.94rem;background:transparent;box-shadow:none;font:inherit;font-size:var(--wtm-15);font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--wtm-tinte);text-align:center}
 :is(#wily-faden,.wpl-lade) :is(.ja-antwort,.jab-seite,.ja-zustimmung,.ja-wechsel)>.ja-gesten>.ja-btn:first-child:not(:disabled),:is(#wily-faden,.wpl-lade) .ja-antwort .ja-relais>.ja-btn:not(:disabled){border:0;background:var(--wtm-voll);box-shadow:inset 0 1px 0 #ffffff24,0 .75rem 1.4rem -.875rem #0b1626b3;color:var(--wtm-voll-text)}
@@ -57,9 +57,10 @@
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-block~.ja-block .ja-quelle::before{content:none}
 :is(#wily-faden,.wpl-lade) .ja-antwort:has(.ja-woher) :is(.ja-block:last-child>.ja-quelle,.ja-kopf+.ja-quelle)::after{content:"";display:inline-block;width:4rem;height:1px}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher{order:4;align-self:flex-end;display:block;margin:.5rem 0 0}
-:is(#wily-faden,.wpl-lade) .ja-antwort :is(.ja-bloecke:has(>.ja-block:last-child>.ja-quelle),.ja-kopf+.ja-quelle)~.ja-woher{margin-top:-1.5em}
-:is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-wrap{display:block;max-width:none}
-:is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-knopf{position:relative;display:block;min-height:0;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;line-height:1.5;color:var(--wtm-neben);text-decoration:none}
+:is(#wily-faden,.wpl-lade) .ja-antwort :is(.ja-bloecke:has(>.ja-block:last-child>.ja-quelle),.ja-kopf+.ja-quelle)~.ja-woher:not(:has(.hk-blatt)){margin-top:-1.5em}
+:is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-wrap{display:flex;flex-flow:row nowrap;align-items:center;height:1.5em;max-width:none}
+:is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-wrap:has(>.hk-blatt){display:block;height:auto}
+:is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-knopf{position:relative;align-self:center;display:block;min-height:0;margin:0;padding:0;border:0;background:none;font:inherit;font-weight:600;line-height:1.5;color:var(--wtm-neben);text-decoration:none}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-knopf::after{content:"";position:absolute;inset:-.8rem -1rem}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher.ja-woher:has(.hk-blatt){align-self:stretch;margin-top:.5rem}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-woher .hk-blatt{width:auto;margin:.625rem 0 0;padding:.875rem 0 0;border:0;border-top:1px solid var(--wtm-haar);border-radius:0;background:none;box-shadow:none}
@@ -88,4 +89,10 @@
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-relais>.ja-quelle{order:2;margin:0}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-rueck .ja-chips{display:flex;flex-wrap:nowrap;gap:.5rem;margin:0 -1.25rem;padding:.125rem 1.25rem;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-rueck .ja-chips::-webkit-scrollbar{display:none}
+/* zwei oder drei Antworten auf eine Frage : alle ganz sichtbar, untereinander wenn nötig ; erst ab vier gleitet die Reihe */
+:is(#wily-faden,.wpl-lade) .ja-antwort .ja-rueck .ja-chips:not(:has(>:nth-child(4))){flex-wrap:wrap;overflow:visible}
 :is(#wily-faden,.wpl-lade) .ja-antwort .ja-rueck .ja-chips>.ja-chip.ja-chip{flex:none;display:inline-flex;align-items:center;width:auto;max-width:none;min-height:2.75rem;margin:0;padding:0 1rem;border:1px solid color-mix(in srgb,#c9a44c 34%,var(--wtm-haar));border-radius:1.375rem;background:var(--wtm-karte);box-shadow:none;font:inherit;font-size:calc(var(--fs-md)*1.036);font-weight:550;letter-spacing:-.01em;color:var(--wtm-tinte);white-space:nowrap}
+/* die ruhige Antwort (antwortRuhig) : ihre Knöpfe verloren hier Rand und Fläche an die Grundregel von Team ; ein Knopf sieht wieder aus wie ein Knopf */
+#wily-faden .ja .jr .jr-tun>.jr-knopf{min-height:2.75rem;padding:.5rem 1rem;border:1px solid color-mix(in srgb,#c9a44c 34%,var(--wtm-haar));border-radius:.94rem;background:var(--flaeche);color:var(--wtm-tinte)}
+#wily-faden .ja .jr .jr-tun>.jr-knopf.ja:not(:disabled){border-color:transparent;background:var(--wtm-voll);color:var(--wtm-voll-text)}
+#wily-faden .ja .jr .jr-tun{gap:.625rem}

@@ -10,6 +10,9 @@ import { tonVon } from "../../zwillingNeu/kern/ton.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim();
 export const HIER = Object.freeze({ view: "assistent", reiter: "smart" });
+/** Smart im Team des Büros (wilyTeam1224/buero, team:wily_alles_1226) : von dort in die Stadt, dorthin zurück. */
+export const HIER_TEAM = Object.freeze({ view: "showroom", reiter: "wily" });
+export const vonSmart = (z) => !!z && [HIER, HIER_TEAM].some((h) => z.view === h.view && z.reiter === h.reiter);
 
 /** « … „Ort“, Fr 25.12.2026, 07:00–15:00 Uhr » → { tag, von, bis, ort } */
 function wannWo(text) { const m = /„([^“]+)“, \p{L}{2} (\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d:\d\d)–(\d\d:\d\d))?/u.exec(s(text)); return m ? { ort: m[1], tag: `${m[4]}-${m[3]}-${m[2]}`, von: m[5] || "", bis: m[6] || "" } : null; }
@@ -17,7 +20,7 @@ function wannWo(text) { const m = /„([^“]+)“, \p{L}{2} (\d\d)\.(\d\d)\.(\d
 const schichtNr = (id, tag) => { const m = /\|(\d{1,3})\|([0-6])$/.exec(s(id)); return m && tag ? `schicht:${berlinTagPlus(tag, -Number(m[2]))}:${m[1]}-${m[2]}` : ""; };
 
 /** La proposition montrée → DOSSIER | null (rien de mieux, ou une Schicht illisible : alors pas de demi-dossier). `aus` : les lignes décochées. */
-export function planDossier(karte, { aus = new Set(), um = null, auf = false, scroll = 0, modus = "jetzt" } = {}) {
+export function planDossier(karte, { aus = new Set(), um = null, auf = false, scroll = 0, modus = "jetzt", hier = HIER } = {}) {
   const sicht = karte && karte.art === "besser" ? karte.sicht : null; if (!sicht) return null; const je = new Map(), nr = new Map(L(sicht.schritte).map((x) => [x.nr, x]));
   for (const z of L(sicht.zeilen)) for (const n of L(z.nrs)) {
     const x = nr.get(n); if (!x || !x.schichtId) continue; const w = wannWo(x.text), id = w && schichtNr(x.schichtId, w.tag); if (!id) return null; const f = /^\S+ (.+?) auf „/u.exec(x.text);
@@ -25,7 +28,7 @@ export function planDossier(karte, { aus = new Set(), um = null, auf = false, sc
   }
   const dinge = [...je.values()]; if (!dinge.length) return null; const orte = [...new Set(dinge.map((d) => d.name))];
   return dossierOeffnen({ art: "person", titel: s(sicht.titel) || s(karte.satz), ort: orte.length === 1 ? orte[0] : "", dinge, schritteAus: [...aus], loesungen: [{ id: "bester-plan", knopf: "Ja, übernehmen", wirkung: s(karte.satz), beste: true }],
-    planFassung: fassung(sicht), gelesenAm: um ? new Date(um) : "", modus, zurueck: { ...HIER, filter: { auf }, scroll } });
+    planFassung: fassung(sicht), gelesenAm: um ? new Date(um) : "", modus, zurueck: { ...hier, filter: { auf }, scroll } });
 }
 /** Ce que la proposition dit, sans ses heures de lecture : le même texte, la même version. */
 function fassung(sicht) { let h = 0x811c9dc5; const t = L(sicht.zeilen).map((z) => [z.id, z.zeit, ...L(z.tut)].join("|")).sort().join("\n"); for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return `plan:${h.toString(36)}`; }

@@ -8,7 +8,7 @@
 //   · rien de l'exercice (monde du ch. 09) n'est montré ; rien n'est écrit.
 //  AUS (ou données réelles AUS) : aucune lecture, aucun rendu en plus — l'écran d'hier, à l'octet.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../../../lib/useTabellenRunde.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appSupabase } from "../../kern/appTor.js";
@@ -38,12 +38,12 @@ export async function ketteLesen(client = appSupabase()) {
  */
 export function useKetteEcht({ an = steuerungEchtAn, lesen = ketteLesen } = {}) {
   const ein = an();
-  const [kette, setKette] = useState(null);
+  const [kette, setKette] = useState(null), runde = useTabellenRunde(/^zwilling_kette_woche$/);   // 26.12 (echtzeit:tabellen_1226)
   useEffect(() => {
     if (!ein) return undefined;
     let aktiv = true;
     Promise.resolve(lesen()).then((k) => { if (aktiv) setKette(Array.isArray(k) ? k : null); }, () => { if (aktiv) setKette(null); });
     return () => { aktiv = false; };
-  }, [ein, lesen]);
+  }, [ein, lesen, runde]);
   return ein ? kette : undefined;
 }

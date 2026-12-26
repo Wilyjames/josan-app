@@ -67,7 +67,7 @@ const WEGE = [
   [(s, o) => (ORT(s, o) ? "plan-f15" : ""), alles(w("ansprech ?part\\p{L}*|bauleiter\\p{L}*|bauleitung"), w("wer|welche[rn]?|wen|nummer|nr|telefon\\p{L}*|name|wie")), null],
   [(s, o) => (ORT(s, o) ? "plan-f19" : ""), (s) => w("(?:für|bei|zu) (?:welche[nmr]?|wem|wen)").test(s) && (w("kunden?|auftraggeber").test(s) || w("machen|arbeiten|sind|läuft|gehört").test(s)) || (w("wer|welche[rn]?").test(s) && w("(?:der )?(?:kunde|auftraggeber)").test(s) && w("ist|is|gehört").test(s)), /wie viel|umsatz|rechnung|stunden|schicht|leute|tag|ansprech|kosten|satz|projekt|person|mehr|will|weniger/u],
   ["plan-f22", alles(w("ein ?gestempelt|gestempelt|(?:nicht|nich|ned|net) (?:\\p{L}+ )?an ?gemeldet|ein ?gecheckt"), w("wer|wann|alle|wie viele?|hat|haben")), /krank|urlaub|schulung|abgemeldet|woche|stunden|alles was|muss ich/u],
-  ["plan-f32", alles(w("wer|wen"), w("ein ?springen|ein ?springt|einspringer")), /(?:^|\s)(?:nicht|nur|ihn|sie)(?=\s)|fahrer|^ (?:wer|wen) (?:kann|könnte)(?=\s)/u],
+  ["plan-f32", alles(w("wer|wen"), w("ein ?springen|ein ?springt|einspringer")), /(?:^|\s)(?:nicht|nur|ihn|sie)(?=\s)|fahrer|^ (?:wer|wen) (?:kann|könnte)(?=\s)|^ (?!wer |wen |und |wenn )\p{L}+ (?:\p{L}+ )?f[aä]llt .*aus(?=\s)/u],
   ["koo-f21", (s) => (w("verpasst|versäumt").test(s) && w("ich").test(s)) || (w("was").test(s) && w("heute|seit \\p{L}+").test(s) && w("passiert|geschehen|vorgefallen|losgewesen|los gewesen").test(s)), /baustell|unfall|termin|frist|chat|gruppe|kanal|(?:^|\s)(?:zug|bus|nacht)(?=\s)|ganz ohne/u],
   ["lohn-f23", alles(w("\\p{L}*zuschlag\\p{L}*|\\p{L}*zuschläge\\p{L}*|\\p{L}*zulagen?"), w("prozent|%|wieviel %")), null],
   ["lohn-f31", (s) => w("wer").test(s) && ((w("höchst\\p{L}*|meisten|am meisten|niedrigst\\p{L}*|wenigsten").test(s) && w("stundenlohn|stundensatz|lohn pro stunde").test(s)) || (w("mehr|weniger").test(s) && w("in der stunde|pro stunde|stundenlohn|stundensatz").test(s))), /kunde/u],
@@ -113,7 +113,7 @@ const WEGE = [
   [(s, o) => (ORT(s, o) ? "unt-f22" : ""), alles(w("hat|haben"), w("jeder|alle"), w("bett|unterkunft|schlafplatz")), null],
   ["mat-f9", alles(w("haben wir|ham wir|ham mer|sind|gibts|gibt es"), w("noch"), w("im lager|auf lager|am lager")), /wie ?viele?|warn ?west|helm|schuh|handschuh|psa|jacke|hose|kaputt|was /u],
   [(s, o) => (ORT(s, o) ? "pers-f4" : ""), alles(w("wer|wem|welche\\p{L}*"), w("ein ?weisung\\p{L}*")), /unterschrift|gemacht hat/u],
-  ["plan-f32", alles(w("wer|wen"), w("spring\\p{L}* .*ein")), /(?:^|\s)(?:nicht|nur|ihn|sie)(?=\s)|fahrer|^ (?:wer|wen) (?:kann|könnte)(?=\s)/u],
+  ["plan-f32", alles(w("wer|wen"), w("spring\\p{L}* .*ein")), /(?:^|\s)(?:nicht|nur|ihn|sie)(?=\s)|fahrer|^ (?:wer|wen) (?:kann|könnte)(?=\s)|^ (?!wer |wen |und |wenn )\p{L}+ (?:\p{L}+ )?f[aä]llt .*aus(?=\s)/u],
   [(s, o) => (PERSON(s, o) ? "pers-f35" : ""), alles(w("akte|personalakte"), w("fehl\\p{L}*|vollständig|komplett")), null],
   [(s, o) => (["master", "chefin", "verwaltung", "qm"].includes(o.drole) ? "pers-f38" : "mat-f9"), alles(w("wie viele?|wieviele?|haben wir"), w("helme?|schutzhelme?|warn ?westen?|westen|handschuhe|sicherheitsschuhe|schutzbrillen"), w("noch|im lager|auf lager|da|bestand|übrig")), /ausgegeben|bekommen|größe/u],
   ["lohn-f16", alles(w("lohn|löhne|gehalt|gehälter"), w("wem|wer|wessen|welche"), w("frei ?geb\\p{L}*|frei ?gegeben")), null],
@@ -134,7 +134,7 @@ export function alltagWeg(satz, o = {}) {
   const kor = roh.replace(/(?:^|\s)(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch)\s+(?:(?:äh|ähm|ach|quatsch|also)\s+)*(?:nein|nee|ne)\s+(?=(?:am\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|mittwoch|\d{1,2}\.)(?=[\s,.]))/iu, " ").trim(); if (kor !== roh.trim()) return alltagWeg(kor, o);   // « morgen äh nee am Montag » : der zweite Tag gilt
   const s = normal(` ${roh.toLowerCase().replace(/(\p{L})-(?=\p{L})/gu, "$1 ").replace(/[.,;:!?"„“]+(?=\s|$)/gu, " ").replace(/\s+/gu, " ").trim()} `).replace(/ (?:äh|ähm|ähem|also|denn|mal|halt|eigentlich|jetzt|jetz|eben|grad|gerade|so) /gu, " ").replace(/ (?:äh|ähm|denn|mal|noch|no) /gu, (x) => (/no/u.test(x) ? " noch " : " "));
   if (NICHT.test(s)) return ""; if (!istFrageForm(roh) && !fragtMitten(roh) && !/ (?:bis wann|ab wann|wann|wie lange?|was|wer|wem|wen|wo|welche[rnms]?|wie viele?) /u.test(s)) return "";
-  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; const n = typeof id === "function" ? id(s, o) : id; if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
+  for (const [id, muss, nicht] of WEGE) { if (!muss(s, o) || (nicht && nicht.test(s))) continue; let n = typeof id === "function" ? id(s, o) : id; if (o.drole === "teamleiter") n = { "koo-f1": "koo-f20", "pers-f1": "pers-f12" }[n] || n; if (n) return /[# ]/u.test(n) ? `⇢${n}` : `⇢${n} ${roh.trim()}`; }
   return "";
 }
 

@@ -11,7 +11,7 @@
 //    leitung) — le fil vit déjà sur la Schicht (modules/ln/klaerung).
 //  Statut par Kasten-jour : les six états suggérés, dérivés des faits.
 // ============================================================
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useRef, useState, useEffect } from "react"; import { useTabellenRunde } from "../../../lib/useTabellenRunde.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -118,10 +118,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const abgleich = checkinAbgleichAn();
   const [checkins, setCheckins] = useState(null);
   const wochenMontag = week && week.monday ? isoDay(dayDate(week.monday, 0)) : null;
-  useEffect(() => { if (!abgleich) return undefined; let ok = true;
+  const tabRunde = useTabellenRunde(/^ma_checkin_status$/); useEffect(() => { if (!abgleich) return undefined; let ok = true;
     statusLesenFuer(drole, wochenMontag || null).then((l) => { if (ok && Array.isArray(l)) setCheckins(l); }, () => {});
     return () => { ok = false; };
-  }, [abgleich, drole, wochenMontag, nachladen]);
+  }, [abgleich, drole, wochenMontag, nachladen, tabRunde]);
   const ckKarte = useMemo(() => checkinKarte(abgleich ? checkins : null), [abgleich, checkins]);
   const ckMaIds = useMemo(() => maIdKarte(abgleich && week ? wocheEinsaetzeG2(week) : []), [abgleich, week]);
   const ckZeile = (g, p) => (abgleich && week ? checkinFuer({ weekTag: week.tag, g, p, maIds: ckMaIds, karte: ckKarte }) : null);

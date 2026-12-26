@@ -198,7 +198,7 @@ export function zeichneSeite(doc, autoTable, d) {
   const maText = `Mitarbeiter: ${d.kopf.mitarbeiter}`; for (const gr of [9, 8.5, 8, 7.5, 7, 6.5]) { doc.setFontSize(gr); if (doc.getTextWidth(maText) <= contentW * 0.55 - 6) break; } doc.text(maText, M, 50); doc.setFontSize(9); // R34 : un nom très long ne mord plus sur « Jahr: » (paliers comme le titre, n°452)
   doc.text(`Jahr: ${d.kopf.jahr}`, M + contentW * 0.55, 50);
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
-  doc.text(String(d.kopf.standArbeitsvertrag || ""), W - M, 44, { align: "right" });
+  const standText = String(d.kopf.standArbeitsvertrag || ""), standPlatz = contentW * 0.45 - 60; if (/ \/ /.test(standText) && doc.getTextWidth(standText) > standPlatz) { doc.setFontSize(6.5); const teile = standText.split(" / "), zeilen = teile.length <= 3 ? teile : doc.splitTextToSize(standText, standPlatz); zeilen.slice(0, 3).forEach((z, i) => doc.text(z, W - M, 40 + i * 7.5, { align: "right" })); doc.setFontSize(7.5); } else doc.text(standText, W - M, 44, { align: "right" });   // A6 26.12 : zwei oder drei Verträge in einem Monat (lohn:vertrag_anteilig_1223) standen über « Jahr » : jeder auf seiner Zeile
 
   // ---------- 2a. Mini-tableau Stunden — en haut à DROITE ----------
   const miniW = 150;

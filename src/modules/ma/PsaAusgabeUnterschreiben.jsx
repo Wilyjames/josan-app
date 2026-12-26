@@ -8,7 +8,7 @@
 //  Sous read_from["psa:ausgabe_signatur_1130"] = "an" ; AUS : rien n'est
 //  rendu, rien n'est lu (verwaltung/psaAusgabe.js).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useTabellenRunde } from "../../lib/useTabellenRunde.js";
 import { tt } from "../../i18n.js"; import { psaSatz } from "./infoSatz.js";
 import { psaAusgabeAn, meineErledigtenAusgaben, meineOffenenAusgaben, ausgabenLesen, ausgabeFehlerText, ausgabeLeseText } from "../verwaltung/psaAusgabe.js"; import { psaWarten, psaUnterschreibenOderWarten, PSA_WARTET_TEXT } from "../verwaltung/psaWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js";   // MA-TELEFON 23.12
 
@@ -17,13 +17,13 @@ export default function PsaAusgabeUnterschreiben({ person, an = null, start = nu
   const [zeilen, setZeilen] = useState(start);
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(null); const [runde, setRunde] = useState(0); const wartend = useWartende(psaWarten, () => setRunde((n) => n + 1));   // une signature est arrivée : la liste se relit
-  useEffect(() => {
+  const tabRunde = useTabellenRunde(/^psa_ausgaben$/); useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
     const holen = () => lesen().then((z) => { if (!weg) { setZeilen(z); setFehler(""); } }, (e) => { if (!weg) setFehler(ausgabeLeseText(e)); });
     holen(); window.addEventListener("online", holen);   // le réseau revient : la liste se lit seule
     return () => { weg = true; window.removeEventListener("online", holen); };
-  }, [offen, start, lesen, runde]);
+  }, [offen, start, lesen, runde, tabRunde]);
   const erledigt = offen && mitErledigten ? meineErledigtenAusgaben(zeilen, person && person.maId) : [];
   if (!offen) return leer;   // MA-2 (23.12.2026) : « noch keine Unterschrift » seulement si aucune PSA n'est signée non plus
   const warten = wartend, liste = meineOffenenAusgaben(zeilen, person && person.maId).filter((z) => !warten.some((w) => w.id === z.id));

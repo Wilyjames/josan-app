@@ -61,7 +61,7 @@
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-kopf{display:contents}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-name{grid-column:1;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-pille{grid-column:2;grid-row:1/span 2;align-self:center;max-width:16rem;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-size:calc(var(--fs-lg)*.9667);font-weight:550;line-height:1.35;letter-spacing:-.012em;text-align:end;text-transform:none;white-space:normal}
-.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-z{grid-column:1;min-width:0;margin:0;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-z{grid-column:1;min-width:0;white-space:pre-line;margin:0;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
 /* des noms sans détail : une phrase, pas des pastilles */
 .wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-namen{display:block;margin:0;padding:.875rem 0;border:0;border-block:1px solid var(--linie);background:none;list-style:none;color:var(--tinte);font-size:var(--fs-lg);line-height:1.65}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-karten+.ja-namen{border-top:0}
@@ -203,6 +203,7 @@
 .wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.jab-vorschau,.jab-bericht,.jab-fehlt)>li{padding:.375rem 0;line-height:1.4}
 .wpl[data-wpl="gespraech"]:not(#_) section.jab>.ja-gesten{flex-wrap:nowrap;gap:.5rem;margin-top:.75rem}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn:not(.ja-btn-stark){flex:1 1 0;margin:0;border:1px solid var(--linie-stark,var(--linie));color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn:first-child:not(.ja-btn-stark){margin-inline-start:0}   /* « Nein » allein : bündig mit dem Text der Karte */
 .wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn.ja-btn-stark{flex:2 1 0;min-height:var(--tap,2.75rem);margin:0;padding-inline:.75rem}
 /* « Oder meinst du » : une longue réponse le cachait sous l'écran ; il reste au-dessus du champ, puis reprend sa place à la fin de la réponse */
 .wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>.ja-rueck[data-anker="assistent.oder"]{position:sticky;bottom:calc(var(--ja-unten,0px) + 4.375rem);z-index:4;margin:.75rem 0 0;padding:.625rem 0 1.5rem;border:0;border-top:1px solid var(--linie);background:var(--grund)}
@@ -223,6 +224,7 @@
 .wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele{flex-wrap:nowrap;width:auto;max-height:none;margin:0 -1.125rem .625rem;padding:0 1.125rem;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele::-webkit-scrollbar{display:none}
 .wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip{max-width:none;white-space:nowrap}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip:only-child{max-width:100%;white-space:normal;text-align:start}   /* ein einziger Vorschlag : ganz lesbar, nichts zum Schieben */
 }
 @media (pointer:coarse),(max-width:40rem){
 .wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-gesten>.ja-btn,.ja-relais>.ja-btn,.ja-satz-tun>.ja-tun,.ja-rueck .ja-chip,.ja-rueck .ja-btn,.ja-dimensionen button,.ja-mehr){min-height:var(--tap,2.75rem)}
