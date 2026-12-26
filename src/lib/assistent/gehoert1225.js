@@ -61,7 +61,7 @@ export function mundartEinmal(text, namen = []) {
   const t = String(text == null ? "" : text); if (NICHT_DEUTSCH.test(t) || !EINDEUTIG.test(t) || t.length > 300) return t;
   const m = /:\s+(?=\S)|["„“«]/u.exec(t), i = m ? m.index : t.length; const s = schriftForm(t.slice(0, i), { namen }); return `${feiner(s, t)}${t.slice(i)}`;
 }
-export function gehoertRichten(text, { bezug = false, namen = [], draussen = true } = {}) {
+export function gehoertRichten(text, { bezug = false, namen = [], draussen = false } = {}) {
   const roh = (draussen ? mundartEinmal : (s) => s)(pfaelzisch(text, namen), namen).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length, kopf = roh.slice(0, grenze), rest = roh.slice(grenze);
   let T = kopf.split(/(\s+)/).filter((x) => x !== "").reduce((l, x) => { if (/^\s+$/.test(x)) { if (l.length) l[l.length - 1].nach = " "; } else { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); l.push({ vor: m[1], w: m[2], hin: m[3], nach: "", f: platt(m[2]) }); } return l; }, []);

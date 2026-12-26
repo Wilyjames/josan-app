@@ -16,6 +16,6 @@ it("nach der Warnung steht die Karte bereit ; « Keine Gefahr » lässt den Satz
   expect(gefahrHoeren("Schreib Enno: da ist ein Bagger im Gleis")).toBe(null);
 });
 it("die Mundart wird einmal Schriftdeutsch, Namen und fremde Sprachen bleiben", () => {
-  expect(gehoertRichten("enno is ned kumma")).toBe("enno ist nicht gekommen"); expect(gehoertRichten("Woischt du ob der LN scho beim Büro isch")).toBe("weißt du ob der LN schon beim Büro ist");
-  for (const s of ["when is my shift tomorrow", "je suis malade demain", "kiedy jest moja zmiana"]) expect(gehoertRichten(s)).toBe(s);
+  expect(gehoertRichten("enno is ned kumma", { draussen: true })).toBe("enno ist nicht gekommen"); expect(gehoertRichten("Woischt du ob der LN scho beim Büro isch", { draussen: true })).toBe("weißt du ob der LN schon beim Büro ist");
+  for (const s of ["when is my shift tomorrow", "je suis malade demain", "kiedy jest moja zmiana"]) expect(gehoertRichten(s, { draussen: true })).toBe(s);
 });
