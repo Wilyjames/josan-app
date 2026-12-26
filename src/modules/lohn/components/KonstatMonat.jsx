@@ -11,7 +11,7 @@ import "../konstatMonat1226.css";
 const std = (min) => `${(Math.round(min / 6) / 10).toLocaleString("de-DE")} Std.`;
 const anzahl = (n) => `${n} ${tt(n === 1 ? "Schicht" : "Schichten")}`;
 
-export default function KonstatMonat({ wochen, monat, darf = false, wer = "", maIdVon, toast, onWoche = null, repo = durchfuehrungRepository }) {
+export default function KonstatMonat({ wochen = [], monat, darf = false, wer = "", maIdVon, toast, onWoche = null, repo = durchfuehrungRepository }) {
   const [laeuft, setLaeuft] = useState(false), [fertig, setFertig] = useState(null);
   const alle = wochen.flatMap((w) => [...w.da, ...w.weg]), da = wochen.flatMap((w) => w.da), weg = wochen.flatMap((w) => w.weg);
   const sagen = (t, art) => toast && toast(t, art);
