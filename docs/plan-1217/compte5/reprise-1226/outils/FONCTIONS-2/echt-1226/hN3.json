@@ -1,0 +1,866 @@
+{
+"a000": {
+"satz": "Mit wem fahre ich heute",
+"jetzt": "Mit Wimfe i. Ötte.",
+"lp_jetzt": -0.7654778652363678,
+"buero": "Meet Wimfe i Otte.",
+"lp_buero": -0.6653299524082644,
+"mafrage": "Mit Wimfe i. Ötte.",
+"lp_mafrage": -0.8360664129400809
+},
+"a001": {
+"satz": "Ich brauche eine neue Weste",
+"jetzt": "Ich brauche eine neue Veste.",
+"lp_jetzt": -0.28591354367554245,
+"buero": "Il bora eine neue Veste.",
+"lp_buero": -0.48091572006869676,
+"mafrage": "Ich brauche eine neue Veste.",
+"lp_mafrage": -0.38848237659996215
+},
+"a002": {
+"satz": "Muss ich am Samstag arbeiten",
+"jetzt": "Musi am Samstagarbeiten.",
+"lp_jetzt": -0.6547418735044644,
+"buero": "Moussi am Samstag Arbeiten.",
+"lp_buero": -0.6296518939535491,
+"mafrage": "Musi am Samstag Arbeiten.",
+"lp_mafrage": -0.6174594148569685
+},
+"a003": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Wann leuft mein Fürscheinab.",
+"lp_jetzt": -1.0752943905308257,
+"buero": "Wann läuft mein Fürscheinab.",
+"lp_buero": -0.9188985841883337,
+"mafrage": "Wann läuft mein Fürscheinab.",
+"lp_mafrage": -0.6846255725350822
+},
+"a004": {
+"satz": "Ich möchte Urlaub im November",
+"jetzt": "Ich möchte Urlaub im November.",
+"lp_jetzt": -0.3230123573618042,
+"buero": "Ilmte Urlaub im November.",
+"lp_buero": -0.367617710276287,
+"mafrage": "Ich möchte Urlaub im November.",
+"lp_mafrage": -0.3364911435217868
+},
+"a005": {
+"satz": "Wer ist am Dienstag mit mir im Team",
+"jetzt": "Wer ist, Ramm, Dienstag mit mir im Team?",
+"lp_jetzt": -0.5049539755415451,
+"buero": "Wer ist, Ramm, Dienstag mit mir im Team?",
+"lp_buero": -0.517774968590704,
+"mafrage": "Wer ist, Ramm, Dienstag mit mir im Team?",
+"lp_mafrage": -0.5071161025113752
+},
+"a006": {
+"satz": "Ich bin krank bis Montag",
+"jetzt": "Ich bin krank bis. Montate.",
+"lp_jetzt": -0.4416382999478904,
+"buero": "Ich bin Kankbeis, Montate!",
+"lp_buero": -0.70451831106411,
+"mafrage": "Ich bin krank bis, Montate.",
+"lp_mafrage": -0.5180525902697205
+},
+"a007": {
+"satz": "Wann ist meine nächste Schicht",
+"jetzt": "Was ist mein Neshter Schicht?",
+"lp_jetzt": -1.1703456593898385,
+"buero": "Wann ist mein Nesstschicht?",
+"lp_buero": -0.9847478867240604,
+"mafrage": "Wann ist meine Neste Schicht?",
+"lp_mafrage": -0.25598057452978296
+},
+"a008": {
+"satz": "Wo ist heute der Treffpunkt",
+"jetzt": "Wo ist der Tefpunkt?",
+"lp_jetzt": -0.3141607721037205,
+"buero": "Wo ist der Teufpunkt?",
+"lp_buero": -0.31490102174378487,
+"mafrage": "Wo ist der Teufpunkt?",
+"lp_mafrage": -0.2600079204270451
+},
+"a009": {
+"satz": "Wir machen jetzt Pause",
+"jetzt": "Wir machen jetzt Pause.",
+"lp_jetzt": -0.16140759378826205,
+"buero": "Wir machen jetzt Pause.",
+"lp_buero": -0.2012592879871368,
+"mafrage": "Wir machen jetzt Pause.",
+"lp_mafrage": -0.1560171527391203
+},
+"a010": {
+"satz": "Wann habe ich Pause",
+"jetzt": "Wannabe und Pause.",
+"lp_jetzt": -0.5320929925818171,
+"buero": "Wannabe und Pause.",
+"lp_buero": -0.5590570661047377,
+"mafrage": "Wannabe und Pause.",
+"lp_mafrage": -0.4984434152997052
+},
+"a011": {
+"satz": "Wann hab ich Feierabend",
+"jetzt": "Wannab, ich feiere, Bönd.",
+"lp_jetzt": -1.1202534852707127,
+"buero": "Wannab, ife ihr Bund?",
+"lp_buero": -1.1127167293805336,
+"mafrage": "Wann ab? Ich fahre, ihr Bund.",
+"lp_mafrage": -1.1125614191236692
+},
+"a012": {
+"satz": "Wo ist mein Vertrag",
+"jetzt": "Wo ist mein Vertraue?",
+"lp_jetzt": -0.5958076463673407,
+"buero": "Wo ist mein Vertraue?",
+"lp_buero": -0.5489062004526022,
+"mafrage": "Wo ist mein Vertraue?",
+"lp_mafrage": -0.560669779298472
+},
+"a013": {
+"satz": "Wie lange muss ich heute arbeiten",
+"jetzt": "Villanemoussi, Otto Arbeiten.",
+"lp_jetzt": -0.5721242907291713,
+"buero": "Villanemoussi, Otto Arbeiten.",
+"lp_buero": -0.5823586309135608,
+"mafrage": "Villanemoussi, Otto Arbeiten.",
+"lp_mafrage": -0.625257870185186
+},
+"a014": {
+"satz": "Wann kriege ich mein Geld",
+"jetzt": "Wann Kiege immer in Geld?",
+"lp_jetzt": -0.6399895455649296,
+"buero": "Wann Kiege immer in Geld?",
+"lp_buero": -0.6637714840696544,
+"mafrage": "Wann Kiege immer in Geld?",
+"lp_mafrage": -0.5220141493073747
+},
+"a015": {
+"satz": "Mit wem arbeite ich am Dienstag",
+"jetzt": "Mit Wemarbeite i Amdienstag.",
+"lp_jetzt": -0.6465851693623242,
+"buero": "Mit Wemarbeite i Amdienstag.",
+"lp_buero": -0.6502928236832631,
+"mafrage": "Mit Wemarbeite i Amdienstag.",
+"lp_mafrage": -0.6664938110828172
+},
+"a016": {
+"satz": "Wann fahren wir morgen los",
+"jetzt": "Wann von Wirmorgenlos.",
+"lp_jetzt": -0.48150653102674185,
+"buero": "Van von Wier Morgenlos.",
+"lp_buero": -0.7670885119806906,
+"mafrage": "Wann von Wier Morgenlos.",
+"lp_mafrage": -0.5374689957330396
+},
+"a017": {
+"satz": "Wer fehlt heute",
+"jetzt": "Werfeldte.",
+"lp_jetzt": -0.5375291102183066,
+"buero": "Wer fehlt heute?",
+"lp_buero": -0.17581073593561528,
+"mafrage": "Werfeldt.",
+"lp_mafrage": -0.647929179428022
+},
+"a018": {
+"satz": "Wo gebe ich den Tankbeleg ab",
+"jetzt": "Wo gebe ich den Tankbeleg ab?",
+"lp_jetzt": -0.3890651414474366,
+"buero": "Wo gebe ich den Tänbelegab?",
+"lp_buero": -0.559148498983753,
+"mafrage": "Wo gebe ich den Tankbeleg ab?",
+"lp_mafrage": -0.236378460405645
+},
+"a019": {
+"satz": "Ich mache Feierabend",
+"jetzt": "Ich machefeier, Bönd.",
+"lp_jetzt": -0.9985224402673956,
+"buero": "Id ma refäi ihr Bund.",
+"lp_buero": -1.3741195830588753,
+"mafrage": "Ich mache feuer, Bönd.",
+"lp_mafrage": -1.1697373276875986
+},
+"a020": {
+"satz": "Ich komme, aber nicht morgen",
+"jetzt": "Ich komme, Obernit Morgan.",
+"lp_jetzt": -0.6795402674835263,
+"buero": "Eve, Obernit Morgan.",
+"lp_buero": -0.9889203215521075,
+"mafrage": "Ich komme, aber nicht morgen.",
+"lp_mafrage": -0.46473472237151303
+},
+"a021": {
+"satz": "Wann ist meine nächste Schulung",
+"jetzt": "Wenn ich meine nächste Schulung.",
+"lp_jetzt": -0.8396772808575714,
+"buero": "Wann ist meine Neste Schulung?",
+"lp_buero": -0.5274319727435883,
+"mafrage": "Wann ist meine Neste Schulung?",
+"lp_mafrage": -0.30918295533772433
+},
+"a022": {
+"satz": "Ich komme nicht",
+"jetzt": "Ich komme nicht.",
+"lp_jetzt": -0.5820384346222474,
+"buero": "Eat, kommen, nitt.",
+"lp_buero": -1.1309981886233824,
+"mafrage": "Eat, kommen, nicht.",
+"lp_mafrage": -0.8599048238917713
+},
+"a023": {
+"satz": "Ich bin vor Ort",
+"jetzt": "Ich bin vor Ort.",
+"lp_jetzt": -0.10155887814012576,
+"buero": "Ich bin vor Ort.",
+"lp_buero": -0.16361923477551107,
+"mafrage": "Ich bin vor Ort.",
+"lp_mafrage": -0.10710892866260036
+},
+"b000": {
+"satz": "Mit wem fahre ich heute",
+"jetzt": "Mit vem Fäu i ote.",
+"lp_jetzt": -1.1861344573116857,
+"buero": "Mit vem Fäu i o te?",
+"lp_buero": -1.0902559332999253,
+"mafrage": "Mit vem Fäu i heute?",
+"lp_mafrage": -1.1121793011381778
+},
+"b001": {
+"satz": "Ich brauche eine neue Weste",
+"jetzt": "Ich brauche eine neue Veste.",
+"lp_jetzt": -0.2874666914519802,
+"buero": "Über eine neue Veste.",
+"lp_buero": -0.3311000283174141,
+"mafrage": "Über eine neue Veste.",
+"lp_mafrage": -0.3264391660112476
+},
+"b002": {
+"satz": "Muss ich am Samstag arbeiten",
+"jetzt": "muss ich am Samstag arbeiten.",
+"lp_jetzt": -0.6886261607945372,
+"buero": "Muss ich am Samstag arbeiten?",
+"lp_buero": -0.7843267133945835,
+"mafrage": "Muss ich am Samstag arbeiten?",
+"lp_mafrage": -0.636970910746577
+},
+"b003": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Wann Luft, Mein Führer, Scheinapp.",
+"lp_jetzt": -0.6425334910943663,
+"buero": "Wann Luft, Mein Führer, Schicht, App.",
+"lp_buero": -0.6933249264680497,
+"mafrage": "Wann Luft, Mein Führer, Schicht, App.",
+"lp_mafrage": -0.600281912047427
+},
+"b004": {
+"satz": "Ich möchte Urlaub im November",
+"jetzt": "Ich möchte Urlaub in November.",
+"lp_jetzt": -0.3854575049308139,
+"buero": "Ismte Urlaub im November?",
+"lp_buero": -0.5526925967973931,
+"mafrage": "Ich möchte Urlaub in November.",
+"lp_mafrage": -0.3912122628824375
+},
+"b005": {
+"satz": "Wer ist am Dienstag mit mir im Team",
+"jetzt": "Wer ist am Dienstag mit mir im Team?",
+"lp_jetzt": -0.0902937537244345,
+"buero": "Wer ist am Dienstag mit mir im Team?",
+"lp_buero": -0.09227979484701217,
+"mafrage": "Wer ist am Dienstag mit mir im Team?",
+"lp_mafrage": -0.0893693549813047
+},
+"b006": {
+"satz": "Ich bin krank bis Montag",
+"jetzt": "Ich bin dann ein Wiesmontop.",
+"lp_jetzt": -0.9077520731812276,
+"buero": "Ich bin kein Wiesmontop.",
+"lp_buero": -0.7621737468899767,
+"mafrage": "Ich bin kein Wiesmontopf.",
+"lp_mafrage": -0.7047752900198131
+},
+"b007": {
+"satz": "Wann ist meine nächste Schicht",
+"jetzt": "Wann ist mein Nestschicht.",
+"lp_jetzt": -0.7088848780829219,
+"buero": "Wann ist mein Nestschicht?",
+"lp_buero": -0.6738317838971255,
+"mafrage": "Wann ist mein Nesstschicht?",
+"lp_mafrage": -0.7309071738600058
+},
+"b008": {
+"satz": "Wo ist heute der Treffpunkt",
+"jetzt": "Wo ist heute der Teufpunkt?",
+"lp_jetzt": -0.36329178120922173,
+"buero": "Wo ist heute der Teufpunkt?",
+"lp_buero": -0.2923672913926468,
+"mafrage": "Wo ist heute der Teufpunkt?",
+"lp_mafrage": -0.23245536585805304
+},
+"b009": {
+"satz": "Wir machen jetzt Pause",
+"jetzt": "Wir machen jetzt Pause.",
+"lp_jetzt": -0.14097792821383,
+"buero": "Wir machen jetzt Pause.",
+"lp_buero": -0.1407886402592625,
+"mafrage": "Wir machen jetzt Pause.",
+"lp_mafrage": -0.14675664729946014
+},
+"b010": {
+"satz": "Wann habe ich Pause",
+"jetzt": "Wenn man behebt, ich brauche zu.",
+"lp_jetzt": -1.0528388486761417,
+"buero": "Wenn man behebt, ich, Pause.",
+"lp_buero": -1.3570669280959935,
+"mafrage": "Wann haben wir ihn? Ich bin aus dem.",
+"lp_mafrage": -1.1955270304397325
+},
+"b011": {
+"satz": "Wann hab ich Feierabend",
+"jetzt": "Wenn man ein Feierbünder.",
+"lp_jetzt": -1.1465274131843206,
+"buero": "Wenn man ein Feierbünd",
+"lp_buero": -1.2486763372289098,
+"mafrage": "Wann hat ich feierbent?",
+"lp_mafrage": -0.917074897580809
+},
+"b012": {
+"satz": "Wo ist mein Vertrag",
+"jetzt": "Wo ist mein Vertrag?",
+"lp_jetzt": -0.3854066018977126,
+"buero": "Wo ist mein Vertrag?",
+"lp_buero": -0.41843529441522825,
+"mafrage": "Wo ist mein Vertrag?",
+"lp_mafrage": -0.35889126719974207
+},
+"b013": {
+"satz": "Wie lange muss ich heute arbeiten",
+"jetzt": "Willen muss ich heute arbeiten.",
+"lp_jetzt": -0.6198063732082071,
+"buero": "Wille anemus und Arbeiten.",
+"lp_buero": -1.1639532460985578,
+"mafrage": "Willen muss ich heute arbeiten?",
+"lp_mafrage": -0.5260225566678566
+},
+"b014": {
+"satz": "Wann kriege ich mein Geld",
+"jetzt": "Wenn ich die Mein Geld habe.",
+"lp_jetzt": -1.1945747804119045,
+"buero": "Wann kriege ich mein Geld?",
+"lp_buero": -0.5694509487271094,
+"mafrage": "Wann kriege ich mein Geld?",
+"lp_mafrage": -0.24937670844052326
+},
+"b015": {
+"satz": "Mit wem arbeite ich am Dienstag",
+"jetzt": "Mit wem arbeite in am Dienstag.",
+"lp_jetzt": -0.6002231221847611,
+"buero": "Mit wem arbeite in am Dienstag?",
+"lp_buero": -0.5598748986468322,
+"mafrage": "Mit wem arbeite ich in den Stock?",
+"lp_mafrage": -0.5435611532168124
+},
+"b016": {
+"satz": "Wann fahren wir morgen los",
+"jetzt": "Wenn wir morgen los?",
+"lp_jetzt": -0.8610821142250762,
+"buero": "Wenn von wir morgen los?",
+"lp_buero": -0.7365809024135713,
+"mafrage": "Wann wollen wir morgen los?",
+"lp_mafrage": -0.2241832429987225
+},
+"b017": {
+"satz": "Wer fehlt heute",
+"jetzt": "Werfeldt, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Untertitelung, Unter",
+"lp_jetzt": -0.5323559586547364,
+"buero": "Werfeld heute?",
+"lp_buero": -0.3261935252440534,
+"mafrage": "Werfeldt, Untertitelung.",
+"lp_mafrage": -0.5493877521876305
+},
+"b018": {
+"satz": "Wo gebe ich den Tankbeleg ab",
+"jetzt": "Ich habe einen Schaden.",
+"lp_jetzt": -1.5742526962256922,
+"buero": "Wo gebe ich den Tandbeleg ab?",
+"lp_buero": -0.6932694606930557,
+"mafrage": "Wo gebe ich den Tankbeleg ab?",
+"lp_mafrage": -0.2992997221816559
+},
+"b019": {
+"satz": "Ich mache Feierabend",
+"jetzt": "Ich mache Feierbund.",
+"lp_jetzt": -0.4263288579080582,
+"buero": "Immerfeierbund.",
+"lp_buero": -0.801860639624533,
+"mafrage": "Ich mache Feierbund.",
+"lp_mafrage": -0.4413571573943216
+},
+"b020": {
+"satz": "Ich komme, aber nicht morgen",
+"jetzt": "Ich komme aber nicht morgen.",
+"lp_jetzt": -0.22761773248380632,
+"buero": "Ich komme anber nicht morgen.",
+"lp_buero": -0.6874399540372496,
+"mafrage": "Ich komme aber nicht morgen.",
+"lp_mafrage": -0.22146607034450533
+},
+"b021": {
+"satz": "Wann ist meine nächste Schulung",
+"jetzt": "Wann ist mein Nesst schulun.",
+"lp_jetzt": -0.7696625767601829,
+"buero": "Wann ist mein Nesst schon Lohn.",
+"lp_buero": -0.8172593359317021,
+"mafrage": "Wann ist meine Neste Schulung.",
+"lp_mafrage": -0.32746505718889163
+},
+"b022": {
+"satz": "Ich komme nicht",
+"jetzt": "Ich kommuniziere.",
+"lp_jetzt": -0.4765847984908911,
+"buero": "E-Community.",
+"lp_buero": -0.44266731702896517,
+"mafrage": "Ich kommunite.",
+"lp_mafrage": -0.38161980997445644
+},
+"b023": {
+"satz": "Ich bin vor Ort",
+"jetzt": "Ich bin vor Ort.",
+"lp_jetzt": -0.2599008249514673,
+"buero": "Ich bin vor Ort.",
+"lp_buero": -0.36936538405120434,
+"mafrage": "Ich bin vor Ort.",
+"lp_mafrage": -0.2602988595810147
+},
+"p000": {
+"satz": "Mit wem fahre ich heute",
+"jetzt": "Mit vom Foren ich hohe te.",
+"lp_jetzt": -0.8196394074622226,
+"buero": "Mit vom Fore ich hoetem.",
+"lp_buero": -0.6921819549423759,
+"mafrage": "Mit vom Foren ich heute?",
+"lp_mafrage": -0.48160589879691584
+},
+"p001": {
+"satz": "Ich brauche eine neue Weste",
+"jetzt": "Ich brauche eine neue Vesteu.",
+"lp_jetzt": -0.31169146790845037,
+"buero": "Ich brauche eine Noe Westen.",
+"lp_buero": -0.43389288130908393,
+"mafrage": "Ich brauche eine neue Westen.",
+"lp_mafrage": -0.284872276751556
+},
+"p002": {
+"satz": "Muss ich am Samstag arbeiten",
+"jetzt": "Mus ich am Samstag arbeiten.",
+"lp_jetzt": -0.37218546443620615,
+"buero": "Mus ich am Samstag arbeiten.",
+"lp_buero": -0.4004609433713383,
+"mafrage": "Mus ich am Samstag arbeiten.",
+"lp_mafrage": -0.4491683162817992
+},
+"p003": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Von Lohft, Mein Führer, Schein App.",
+"lp_jetzt": -0.6352278852205848,
+"buero": "Von Lohft, Mein Führer, Schein App.",
+"lp_buero": -0.6836174570027433,
+"mafrage": "Von Lohft, Mein Führer, Schein App.",
+"lp_mafrage": -0.5824472542845834
+},
+"p004": {
+"satz": "Ich möchte Urlaub im November",
+"jetzt": "Ich möchte Urlaub im November.",
+"lp_jetzt": -0.4172668778704822,
+"buero": "Ich möchte Urlaub im November.",
+"lp_buero": -0.7314675575705896,
+"mafrage": "Ich möchte Urlaub im November.",
+"lp_mafrage": -0.4057963009762966
+},
+"p005": {
+"satz": "Wer ist am Dienstag mit mir im Team",
+"jetzt": "Vor ist es, wenn ich mich nicht mehr.",
+"lp_jetzt": -1.5832231761752846,
+"buero": "Wer ist am Dienstag mit mir im Team?",
+"lp_buero": -0.5700956614846218,
+"mafrage": "Wörr ist am Dinsdat mit mir im Team.",
+"lp_mafrage": -0.761219487824512
+},
+"p006": {
+"satz": "Ich bin krank bis Montag",
+"jetzt": "Ich bin krank bis męndach.",
+"lp_jetzt": -0.6345759317275017,
+"buero": "Ich bin krank bis męndach.",
+"lp_buero": -0.5972457295538146,
+"mafrage": "Ich bin krank bis mäddok.",
+"lp_mafrage": -0.5544500230671615
+},
+"p007": {
+"satz": "Wann ist meine nächste Schicht",
+"jetzt": "Wann ist meine Nester-Sicht?",
+"lp_jetzt": -0.28875363912270413,
+"buero": "Wann ist meine Nester-Sicht?",
+"lp_buero": -0.33130555667206935,
+"mafrage": "Wann ist meine Nester-Sicht?",
+"lp_mafrage": -0.2623860535614202
+},
+"p008": {
+"satz": "Wo ist heute der Treffpunkt",
+"jetzt": "Ich habe einen Treffen.",
+"lp_jetzt": -1.346140040863217,
+"buero": "Was ist heute on der Treffpunkt?",
+"lp_buero": -0.769077094633016,
+"mafrage": "Was ist heute? Ich bin tref Punkt.",
+"lp_mafrage": -0.9190208860151828
+},
+"p009": {
+"satz": "Wir machen jetzt Pause",
+"jetzt": "Wilmachen ist Pauze.",
+"lp_jetzt": -0.43224686871426976,
+"buero": "Wilmachen ist Pauze.",
+"lp_buero": -0.49374003191126753,
+"mafrage": "Wilmachen ist Pauze.",
+"lp_mafrage": -0.44625383978114386
+},
+"p010": {
+"satz": "Wann habe ich Pause",
+"jetzt": "Vanhobe ich Pauze.",
+"lp_jetzt": -0.6260197510204303,
+"buero": "Vanhobe ich Pauze.",
+"lp_buero": -0.7146687044682083,
+"mafrage": "Wann haben wir ihre Pause.",
+"lp_mafrage": -1.0720923709166954
+},
+"p011": {
+"satz": "Wann hab ich Feierabend",
+"jetzt": "Van Hopp ich Fajrobend.",
+"lp_jetzt": -0.6263469620329007,
+"buero": "Van Hopp ich Fajrobend.",
+"lp_buero": -0.6863401477803855,
+"mafrage": "Van Hopp ich Fajrobend.",
+"lp_mafrage": -0.7170600249874423
+},
+"p012": {
+"satz": "Wo ist mein Vertrag",
+"jetzt": "Was ist mein Fertrug?",
+"lp_jetzt": -0.43125741001434714,
+"buero": "Wer ist mein Fertrug?",
+"lp_buero": -0.40199296464398476,
+"mafrage": "Was ist mein Fert Rock?",
+"lp_mafrage": -0.45188219766842874
+},
+"p013": {
+"satz": "Wie lange muss ich heute arbeiten",
+"jetzt": "Wir lernen muss ich heute arbeiten.",
+"lp_jetzt": -0.36345578421428537,
+"buero": "Wir lernen muss ich heute arbeiten.",
+"lp_buero": -0.4317360122278944,
+"mafrage": "Wie lange muss ich heute arbeiten?",
+"lp_mafrage": -0.2558438382372563
+},
+"p014": {
+"satz": "Wann kriege ich mein Geld",
+"jetzt": "Von Kiegel, ich meine Geld.",
+"lp_jetzt": -0.6449517957258951,
+"buero": "Von Kiegel, ich mein Geld.",
+"lp_buero": -0.6127594014108084,
+"mafrage": "Wann kriege ich meine Geld?",
+"lp_mafrage": -0.39924125874223243
+},
+"p015": {
+"satz": "Mit wem arbeite ich am Dienstag",
+"jetzt": "Mitwum Arbeiteum ich am Dienstag.",
+"lp_jetzt": -0.49980313027757,
+"buero": "Mitwum Arbeiteum ich am Dienstag.",
+"lp_buero": -0.5661375566896546,
+"mafrage": "Mitwum Arbeite ich am Dienstag.",
+"lp_mafrage": -0.5881063230935839
+},
+"p016": {
+"satz": "Wann fahren wir morgen los",
+"jetzt": "Von Foren wir morgen les.",
+"lp_jetzt": -0.4547102870885129,
+"buero": "Von Foren wir morgen les.",
+"lp_buero": -0.4506620841447413,
+"mafrage": "Von Foren wir morgen les.",
+"lp_mafrage": -0.4326219988885176
+},
+"p017": {
+"satz": "Wer fehlt heute",
+"jetzt": "Warford, hohe, te.",
+"lp_jetzt": -1.4351787570008958,
+"buero": "Wer vor heute?",
+"lp_buero": -0.8163867943196814,
+"mafrage": "Warford heute?",
+"lp_mafrage": -0.9010486412056087
+},
+"p018": {
+"satz": "Wo gebe ich den Tankbeleg ab",
+"jetzt": "Weggebel ich den Tankbeleg ab.",
+"lp_jetzt": -0.4989860389521248,
+"buero": "Wergebel, ich den Tand, Bölek, Ab.",
+"lp_buero": -1.1543358887392667,
+"mafrage": "Weggebel ich den Tankbeleg ab.",
+"lp_mafrage": -0.5196658850492669
+},
+"p019": {
+"satz": "Ich mache Feierabend",
+"jetzt": "Ich mache feier Abend.",
+"lp_jetzt": -0.5951540365096956,
+"buero": "Ich mache feierobend.",
+"lp_buero": -0.5918354503148272,
+"mafrage": "Ich mache feier Abend.",
+"lp_mafrage": -0.6152068184153295
+},
+"p020": {
+"satz": "Ich komme, aber nicht morgen",
+"jetzt": "Ich komme, aber nicht morgen.",
+"lp_jetzt": -0.19545974240128072,
+"buero": "Ich komme, aber nicht morgen.",
+"lp_buero": -0.1538912772689207,
+"mafrage": "Ich komme aber nicht morgen.",
+"lp_mafrage": -0.18442151287793201
+},
+"p021": {
+"satz": "Wann ist meine nächste Schulung",
+"jetzt": "Wann ist meine Neste Schule?",
+"lp_jetzt": -0.4840683743138076,
+"buero": "Wann ist meine Neste Schule?",
+"lp_buero": -0.45033468828519285,
+"mafrage": "Wann ist meine Neste Schule?",
+"lp_mafrage": -0.27691114756588203
+},
+"p022": {
+"satz": "Ich komme nicht",
+"jetzt": "Ich komme nicht.",
+"lp_jetzt": -0.022186495034446453,
+"buero": "Ich komme nicht.",
+"lp_buero": -0.08995920891682303,
+"mafrage": "Ich komme nicht.",
+"lp_mafrage": -0.025860705909560265
+},
+"p023": {
+"satz": "Ich bin vor Ort",
+"jetzt": "Ich bin vor Ort.",
+"lp_jetzt": -0.05093803372040077,
+"buero": "Ich bin vor Ort.",
+"lp_buero": -0.06263719232400373,
+"mafrage": "Ich bin vor Ort.",
+"lp_mafrage": -0.04850380472640511
+},
+"q000": {
+"satz": "Mit wem fahre ich heute",
+"jetzt": "Mit Wim fahren die Heute?",
+"lp_jetzt": -0.8722173788563723,
+"buero": "Mit Wim fahren die Heute?",
+"lp_buero": -0.7709577300171229,
+"mafrage": "Mit Wim fahren ich heute?",
+"lp_mafrage": -0.5739725999937059
+},
+"q001": {
+"satz": "Ich brauche eine neue Weste",
+"jetzt": "Ich brauche einen neuen Vest.",
+"lp_jetzt": -0.36857940020572144,
+"buero": "Ich brauche einen neuen Westen.",
+"lp_buero": -0.4378839380170545,
+"mafrage": "Ich brauche meine neue Wester.",
+"lp_mafrage": -0.5315711481249945
+},
+"q002": {
+"satz": "Muss ich am Samstag arbeiten",
+"jetzt": "Mus ich am Samstag Arbeiten.",
+"lp_jetzt": -0.45577427453512886,
+"buero": "Mus ich am Samstag Arbeiten.",
+"lp_buero": -0.4884652887496941,
+"mafrage": "Mus ich am Samstag Arbeiten.",
+"lp_mafrage": -0.4638205356404002
+},
+"q003": {
+"satz": "Wann läuft mein Führerschein ab",
+"jetzt": "Von Leift, Mein Führer, Schein, App.",
+"lp_jetzt": -0.6560195876207113,
+"buero": "Van Looft, Mein Führer, Schicht, App.",
+"lp_buero": -0.7425910332356132,
+"mafrage": "Von Leift, Mein Führer, Schicht, App.",
+"lp_mafrage": -0.7188770337863778
+},
+"q004": {
+"satz": "Ich möchte Urlaub im November",
+"jetzt": "Ich möchte Urlaub im November.",
+"lp_jetzt": -0.10606851233666936,
+"buero": "Ich möchte Urlaub im November.",
+"lp_buero": -0.28928425108468625,
+"mafrage": "Ich möchte Urlaub im November.",
+"lp_mafrage": -0.14422770688260989
+},
+"q005": {
+"satz": "Wer ist am Dienstag mit mir im Team",
+"jetzt": "Weis, dann bin ich, dann mit mir im, dann.",
+"lp_jetzt": -1.0836992523281246,
+"buero": "Wer ist dann bin, stak mit mir im, kiem?",
+"lp_buero": -0.8952635078426227,
+"mafrage": "Weis, dann bin ich, mit mir im, mit mir.",
+"lp_mafrage": -1.2218286023623621
+},
+"q006": {
+"satz": "Ich bin krank bis Montag",
+"jetzt": "Ich bin krank.",
+"lp_jetzt": -0.2861305887796499,
+"buero": "Ich bin krank bis Montag.",
+"lp_buero": -0.1696218866585865,
+"mafrage": "Ich bin krank. Bis Montag.",
+"lp_mafrage": -0.26154757385979704
+},
+"q007": {
+"satz": "Wann ist meine nächste Schicht",
+"jetzt": "Von ist meine Nächster Schicht.",
+"lp_jetzt": -0.5270563663014832,
+"buero": "Von ist meine Nächster Schicht?",
+"lp_buero": -0.5145382704154897,
+"mafrage": "Wann ist meine Nächste Schicht?",
+"lp_mafrage": -0.25360844123989473
+},
+"q008": {
+"satz": "Wo ist heute der Treffpunkt",
+"jetzt": "Wo ist heute unter Trefpunkt?",
+"lp_jetzt": -0.21055655568324344,
+"buero": "Wo ist heute unter Trefpunkt?",
+"lp_buero": -0.2096574867830492,
+"mafrage": "Wo ist heute unter Trefpunkt?",
+"lp_mafrage": -0.17648859764196484
+},
+"q009": {
+"satz": "Wir machen jetzt Pause",
+"jetzt": "Wiermachern ist. Pause.",
+"lp_jetzt": -0.9420783470160018,
+"buero": "Wiermachern ist, Pause.",
+"lp_buero": -0.8797568789293633,
+"mafrage": "Wiermachern ist. Pause.",
+"lp_mafrage": -0.8554343110232043
+},
+"q010": {
+"satz": "Wann habe ich Pause",
+"jetzt": "Wann habe ich Pause.",
+"lp_jetzt": -0.6097858215527261,
+"buero": "Wann haben wir auf Pause?",
+"lp_buero": -0.9992458872400221,
+"mafrage": "Wann habe ich Pause.",
+"lp_mafrage": -0.30449857879721
+},
+"q011": {
+"satz": "Wann hab ich Feierabend",
+"jetzt": "Van Happy Fireaben.",
+"lp_jetzt": -0.9286454326955553,
+"buero": "Van Happy Fireaben!",
+"lp_buero": -1.0303360015487009,
+"mafrage": "Wann happy fireaben.",
+"lp_mafrage": -1.0026092633482502
+},
+"q012": {
+"satz": "Wo ist mein Vertrag",
+"jetzt": "Wo ist mein Vertrag?",
+"lp_jetzt": -0.333214770126759,
+"buero": "Wo ist mein Fettrock?",
+"lp_buero": -0.6066950307368975,
+"mafrage": "Wo ist mein Fettrock?",
+"lp_mafrage": -0.5643478460999899
+},
+"q013": {
+"satz": "Wie lange muss ich heute arbeiten",
+"jetzt": "Willanemusikhoetarbeiten.",
+"lp_jetzt": -0.8904373778051698,
+"buero": "Willanemusikhoetarbeiten.",
+"lp_buero": -0.9125770893148913,
+"mafrage": "Willanemusikhoetarbeiten.",
+"lp_mafrage": -0.9762158223236471
+},
+"q014": {
+"satz": "Wann kriege ich mein Geld",
+"jetzt": "Wann kriege ich mein Geld?",
+"lp_jetzt": -0.0535061339706188,
+"buero": "Wann kriege ich mein Geld?",
+"lp_buero": -0.056280317397761216,
+"mafrage": "Wann kriege ich mein Geld?",
+"lp_mafrage": -0.027810741258182108
+},
+"q015": {
+"satz": "Mit wem arbeite ich am Dienstag",
+"jetzt": "Mitwem Arbeite ich am Dienstag.",
+"lp_jetzt": -0.3437377786167155,
+"buero": "Mitwem Arbeite ich am Dienstag.",
+"lp_buero": -0.4053134856347993,
+"mafrage": "Mitwem Arbeite ich am Dienstag.",
+"lp_mafrage": -0.41934161985338686
+},
+"q016": {
+"satz": "Wann fahren wir morgen los",
+"jetzt": "Von fahren wir morgen los.",
+"lp_jetzt": -0.4707381744654426,
+"buero": "Von fahren wir morgen los.",
+"lp_buero": -0.4311431562516242,
+"mafrage": "Wann fahren wir morgen los?",
+"lp_mafrage": -0.18518552634932628
+},
+"q017": {
+"satz": "Wer fehlt heute",
+"jetzt": "Für die Horte.",
+"lp_jetzt": -1.3560014080537897,
+"buero": "Wer fehlt heute?",
+"lp_buero": -0.3324851038669898,
+"mafrage": "Wie viel dachter?",
+"lp_mafrage": -1.2291913816199418
+},
+"q018": {
+"satz": "Wo gebe ich den Tankbeleg ab",
+"jetzt": "Ich bin heute Morgen.",
+"lp_jetzt": -1.3872826053409284,
+"buero": "Wobei bei den Tankbeleg.",
+"lp_buero": -1.0846473494027282,
+"mafrage": "Wo wie bei ich den Tankbelegach?",
+"lp_mafrage": -0.8764810033714968
+},
+"q019": {
+"satz": "Ich mache Feierabend",
+"jetzt": "Ich mache einen Fajer Abend.",
+"lp_jetzt": -0.6383211728578805,
+"buero": "Ich mache um Fajera, Band.",
+"lp_buero": -1.0643166897548737,
+"mafrage": "Ich mache um fai, Rabend.",
+"lp_mafrage": -1.135213459589104
+},
+"q020": {
+"satz": "Ich komme, aber nicht morgen",
+"jetzt": "Ich komme aber nicht morgen.",
+"lp_jetzt": -0.10263631412269777,
+"buero": "Ich komme aber nicht morgen.",
+"lp_buero": -0.1703938238457933,
+"mafrage": "Ich komme aber nicht morgen.",
+"lp_mafrage": -0.10145279331553171
+},
+"q021": {
+"satz": "Wann ist meine nächste Schulung",
+"jetzt": "Van ist meine Nächste Schulung.",
+"lp_jetzt": -0.5584112567987719,
+"buero": "Wann ist meine Nächste Schulung.",
+"lp_buero": -0.5290498228267001,
+"mafrage": "Wann ist meine Nächste Schulung.",
+"lp_mafrage": -0.3232113426695933
+},
+"q022": {
+"satz": "Ich komme nicht",
+"jetzt": "Ich komme nicht.",
+"lp_jetzt": -0.5804631009805593,
+"buero": "Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen, Eich, Kommen,",
+"lp_buero": -0.2943345711089422,
+"mafrage": "Ich komme nicht.",
+"lp_mafrage": -0.6194826776073137
+},
+"q023": {
+"satz": "Ich bin vor Ort",
+"jetzt": "Ich bin vor Ort.",
+"lp_jetzt": -0.07320064216276882,
+"buero": "Ich bin vor Ort.",
+"lp_buero": -0.11936070958531013,
+"mafrage": "Ich bin vor Ort.",
+"lp_mafrage": -0.0860962545770733
+}
+}
