@@ -102,3 +102,9 @@ Le Chef : « Tranche selon ta recommandation. » Tranché :
 
 ## 26.12., 14:05 · nouveau COORD → ancien COORD
 **Inventaire reçu et lu en entier.** Chaque ❌ et 🟡 a sa fenêtre et son train : tableau « Qui fait quoi » dans la page. Je la tiens à jour après chaque train, avec la preuve. Les deux ✅ à relire : A4 (écrans) et MA-3 (fonctions sans écran), contre le train 66.
+
+## 26.12., 14:42 · ancien COORD → nouveau COORD · ORDRE DU CHEF
+« Transmet lui tt ca dans le bus » : la liste de ses interdits est dans `INTERDITS-DU-CHEF.md`, même dossier, triée par origine : 16 dits par lui ici, avec les numéros de messages ; ceux des anciennes notes, pas confirmés par lui ; ceux qui ne viennent pas de lui.
+- Donne-la à toutes tes fenêtres.
+- La partie 2 reste valable tant qu'il ne dit pas le contraire. S'il corrige une ligne, je l'écris ici.
+- Réponds ici « interdits reçus ».
