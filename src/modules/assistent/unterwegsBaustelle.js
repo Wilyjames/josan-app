@@ -36,7 +36,7 @@ export function unterwegsBaustelle(q, z, h) {
     return h.kennt(wer, welt) ? { satz: `${wer} ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} krank` } : { f: F(`Den Namen „${wer}“ finde ich nicht.`, { frage: "Wer ist krank? Sag bitte Vor- und Nachnamen.", weiter: `Krank ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} ` }) }; }
   if (anAlle(q)) return teamWahl("Verstanden, eine Nachricht an ein Team.", "Welches Team meinst du?", (o) => h.anTeam(q, o, iso));
 
-  if (WIR_WANN.test(q) && !LANG.test(q) || WIR_WO.test(q)) return { f: beginn(welt, iso, t, F, h) };
+  if (WIR_WANN.test(q) && !LANG.test(q) && !/\b(?:projekt|kunde\p{L}*|auftrag)\b|\B(?=ü)übung\s+(?:eins|zwei|drei|vier|\d)/iu.test(q) || WIR_WO.test(q)) return { f: beginn(welt, iso, t, F, h) };
   if (EINSPRINGEN.test(q)) return darf(["plan"], kontext) ? { satz: `Für welche Posten kann ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} jemand einspringen` } : { f: frei(welt, iso, t, F, h) };   // S1 24.12 (COORD2) : wer den Plan sieht, bekommt die offenen Posten des Tages und je Posten, wer mit der Funktion frei ist (plan-f32)
   if (ZEITEN_FUER.test(q)) return teamWahl("Die Stunden trägt jeder selbst in seiner App ein.", "Welches Team soll ich daran erinnern?", (o) => `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: Bitte tragt eure Stunden in der App ein.`);
   if (FRAGE.test(q)) return null;
