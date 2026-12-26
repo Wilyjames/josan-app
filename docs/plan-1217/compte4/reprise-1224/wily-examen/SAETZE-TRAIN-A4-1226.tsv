@@ -1318,3 +1318,963 @@ pro-f22	A4	wokeen is dor de anspreekpartner bi kunde een
 pro-f22	A4	who is the contact at customer two
 pro-f22	A4	kunde drei wer telefon chef
 pro-f22	A4	mit wem red mr bei kunde eins
+unt-f1	A4	Schlafplätze nächste Woche nötig
+unt-f1	A4	wer muss übernachten
+unt-f1	A4	Bettenbedarf KW 53
+unt-f1	A4	Zimmer für wen
+unt-f1	A4	fehlende Übernachtungen
+unt-f1	A4	wer schläft auswärts
+unt-f1	A4	Bedarf an Quartieren
+unt-f1	A4	Leute ohne Bleibe
+unt-f1	A4	zu buchen für nächste Woche
+unt-f1	A4	Übernachtung ab Montag wer
+unt-f1	A4	Ich will heute noch die Pension anrufen, wie viele Leute brauchen ab Montag einen Schlafplatz?
+unt-f1	A4	Die Baustelle in Übungstal ist zu weit zum Pendeln, wer von der Mannschaft muss dort übernachten?
+unt-f1	A4	Schau in den Plan für die kommende Woche und sag mir, für wen wir noch Zimmer besorgen müssen.
+unt-f1	A4	Nicht dass wieder einer im Auto schläft: bei wem fehlt für nächste Woche die Unterkunft?
+unt-f1	A4	Welche Kollegen sind weit weg eingesetzt und haben noch nichts zum Schlafen?
+unt-f1	A4	Für die Buchung brauche ich Namen und Tage, wer muss in KW 1 untergebracht werden?
+unt-f1	A4	Hat sich durch den neuen Plan geändert, wer ein Zimmer benötigt?
+unt-f1	A4	Wer aus dem Süden arbeitet nächste Woche in Hanau und kommt abends nicht heim?
+unt-f1	A4	Bevor ich das Haus abmelde, prüf bitte, ob in den nächsten Tagen noch jemand Platz braucht.
+unt-f1	A4	Nenn mir die Personen, denen ich für die folgende Woche ein Quartier suchen muss.
+unt-f1	A4	äh wer braucht denn nächste woche ein bett
+unt-f1	A4	für wen muss ich noch was buchen
+unt-f1	A4	wie viele zimmer brauchen wir ab montag
+unt-f1	A4	müssen nächste woche welche auswärts schlafen
+unt-f1	A4	äh hat jeder was zum schlafen nächste woche oder wer nicht
+unt-f1	A4	wen muss ich noch unterbringen
+unt-f1	A4	wer kommt neu und braucht ein zimmer
+unt-f1	A4	für nächste woche wie viele betten brauchen wir
+unt-f1	A4	äh der kira und der enno brauchen die ein zimmer nächste woche
+unt-f1	A4	wer hat für montag noch keine unterkunft
+unt-f1	A4	wer braucht nägschde woch a bett
+unt-f1	A4	wea braucht a bett in da nächsten woch
+unt-f1	A4	wä bruch nächste woch en bett
+unt-f1	A4	wem muss i no a zimmer suacha
+unt-f1	A4	wer muss nächste woche irjendwo pennen
+unt-f1	A4	für wen brauche mr no e zimmer
+unt-f1	A4	wokeen bruukt nächste week en slaapplatz
+unt-f1	A4	who needs a bed next week
+unt-f1	A4	nächste woche schlafen wer, zimmer nix
+unt-f1	A4	wer muaß auswärts schlofa näxt woch
+unt-f2	A4	leeres Haus?
+unt-f2	A4	wo ist Platz
+unt-f2	A4	unbelegte Unterkünfte
+unt-f2	A4	Leerstand
+unt-f2	A4	freie Zimmer heute
+unt-f2	A4	welches Quartier ungenutzt
+unt-f2	A4	steht was leer
+unt-f2	A4	Betten verfügbar
+unt-f2	A4	Haus Übungsblick frei?
+unt-f2	A4	freie Wohnung ab Montag
+unt-f2	A4	Spontan kommen drei Kollegen, in welchem unserer Häuser wäre noch etwas zu haben?
+unt-f2	A4	Wir zahlen Miete für alles, gibt es darunter ein Haus, in dem gerade keiner wohnt?
+unt-f2	A4	Bevor ich etwas Neues miete, sag mir, was bei uns momentan leer steht.
+unt-f2	A4	Wo könnte ich ab Donnerstag zwei Leute hinlegen, ohne etwas dazuzunehmen?
+unt-f2	A4	Ist die Wohnung Modell schon wieder frei, oder sitzt noch jemand drin?
+unt-f2	A4	Zeig mir die Unterkünfte mit offenen Betten, sortiert nach Größe.
+unt-f2	A4	Gibt es über Silvester ein Haus, das niemand nutzt?
+unt-f2	A4	Für eine Familie suchen wir eine ganze Wohnung, haben wir so etwas unbewohnt?
+unt-f2	A4	Welche von unseren gemieteten Häusern haben ab Januar keine Bewohner?
+unt-f2	A4	Ich suche ein Quartier in der Nähe von Hanau, wo ist noch nichts belegt?
+unt-f2	A4	äh welche häuser sind denn grad frei
+unt-f2	A4	haben wir noch was frei zum schlafen
+unt-f2	A4	wo krieg ich noch einen unter
+unt-f2	A4	steht die pension probe leer
+unt-f2	A4	äh gibts noch ein freies zimmer irgendwo
+unt-f2	A4	wo wohnt gerade keiner
+unt-f2	A4	wie viele betten sind noch frei insgesamt
+unt-f2	A4	ist im haus übungsblick noch platz
+unt-f2	A4	ab montag was ist da frei an unterkünften
+unt-f2	A4	können wir noch wo zwei leute reinlegen
+unt-f2	A4	wellet haus isch no frei
+unt-f2	A4	wos fia a haus steht laar
+unt-f2	A4	wo is noch en bett frei
+unt-f2	A4	wo hemmer no platz zum schlofe
+unt-f2	A4	wat steht jrade leer an buden
+unt-f2	A4	gibts no a freis zimma
+unt-f2	A4	in wellem huus is noch frei
+unt-f2	A4	which house is empty
+unt-f2	A4	zimmer frei wo, zwei mann
+unt-f2	A4	hend mr no irgendwo a bett frei
+unt-f3	A4	Wohnort von Sverre momentan
+unt-f3	A4	wo schläft Joris
+unt-f3	A4	Quartier von Bruno
+unt-f3	A4	Dario untergebracht wo
+unt-f3	A4	Aufenthalt Alba
+unt-f3	A4	in welchem Haus Arvid
+unt-f3	A4	Cleo Zimmer?
+unt-f3	A4	wo finde ich Linus abends
+unt-f3	A4	Lasse Unterkunft
+unt-f3	A4	Adresse, wo Gesa gerade ist
+unt-f3	A4	Ein Paket für Kira ist angekommen, in welcher Unterkunft hält sie sich zurzeit auf?
+unt-f3	A4	Enno geht nicht ans Telefon und ich muss zu ihm, wo hat er sein Zimmer?
+unt-f3	A4	Hanno sollte eigentlich in der Pension sein, stimmt das, oder wohnt er woanders?
+unt-f3	A4	Ich will Piet heute Abend abholen, zu welchem Haus muss ich fahren?
+unt-f3	A4	Hat Nico noch ein Bett bei uns, und wo steht es?
+unt-f3	A4	Sag mir bitte, in welcher Bleibe Oda diese Woche untergekommen ist.
+unt-f3	A4	Ida ist umgezogen, wo ist sie jetzt eingetragen?
+unt-f3	A4	Für den Notfall: an welcher Stelle übernachtet Elif im Moment?
+unt-f3	A4	Weiß das System, wo Mila gerade einquartiert ist?
+unt-f3	A4	Ist Max bei uns untergebracht, oder fährt er jeden Tag nach Hause?
+unt-f3	A4	äh wo wohnt denn der sverre grad
+unt-f3	A4	der joris wo schläft der
+unt-f3	A4	in welcher pension ist der bruno
+unt-f3	A4	äh ist der dario noch in der unterkunft
+unt-f3	A4	wo ist die alba untergebracht
+unt-f3	A4	hat der arvid ein zimmer und wo
+unt-f3	A4	sag mal wo hockt der linus abends
+unt-f3	A4	die cleo ist die im haus muster oder wo
+unt-f3	A4	äh wo finde ich den lasse nach feierabend
+unt-f3	A4	welches zimmer hat denn die gesa
+unt-f3	A4	wo wohnt n dr enno grad
+unt-f3	A4	wo schloft da piet
+unt-f3	A4	wo is dä nico am schlofe
+unt-f3	A4	wo haust n die oda jetz
+unt-f3	A4	wo pennt der hanno jrade
+unt-f3	A4	wo isch d ida unterbracht
+unt-f3	A4	in wellem haus is da max
+unt-f3	A4	where is elif staying
+unt-f3	A4	mila schlafen wo jetzt
+unt-f3	A4	wo hot dr joris sei zimmer
+unt-f4	A4	pendeln oder schlafen
+unt-f4	A4	Fahrt gegen Hotel Hanau
+unt-f4	A4	Zimmer billiger als fahren?
+unt-f4	A4	Vergleich Anreise Übernachtung
+unt-f4	A4	was lohnt sich mehr
+unt-f4	A4	Kosten täglich fahren
+unt-f4	A4	Hotel oder heimfahren
+unt-f4	A4	Rechnung Fahrt oder Unterkunft
+unt-f4	A4	Übernachten günstiger Testdorf?
+unt-f4	A4	Variante Schlafen vor Ort
+unt-f4	A4	Die Mannschaft fährt jeden Tag zwei Stunden, käme uns ein Quartier in Probeheim billiger?
+unt-f4	A4	Rechne mir durch, was für Übungstal weniger kostet: täglich hin und her oder vor Ort bleiben.
+unt-f4	A4	Ab welcher Entfernung lohnt es sich bei Modellingen, dass die Leute dort schlafen?
+unt-f4	A4	Für vier Mann und zwei Wochen Musterstadt, nehmen wir Zimmer oder lassen wir sie pendeln, was ist günstiger?
+unt-f4	A4	Der Chef glaubt, dass Fahren billiger ist als Mieten, stimmt das für Hanau?
+unt-f4	A4	Leg mir die Kosten für Sprit und die Kosten für Betten nebeneinander, für die Baustelle Beispielhausen.
+unt-f4	A4	Wie viel würden wir sparen, wenn die Leute in Testdorf übernachten statt heimzufahren?
+unt-f4	A4	Was kommt teurer bei einer Woche in Probeheim: die Autos oder die Pension?
+unt-f4	A4	Ich muss entscheiden, ob wir ein Haus bei Übungstal nehmen, wie sieht der Vergleich mit dem Fahren aus?
+unt-f4	A4	Lohnen sich für die drei Tage in Modellingen überhaupt Zimmer?
+unt-f4	A4	äh was ist billiger fahren oder schlafen in hanau
+unt-f4	A4	kostet uns das hotel mehr als die fahrerei
+unt-f4	A4	soll ich die leute in testdorf übernachten lassen oder lohnt das nicht
+unt-f4	A4	wenn die jeden tag fahren was kostet das gegen pension
+unt-f4	A4	äh vergleich mal unterkunft und fahrt für probeheim
+unt-f4	A4	rentiert sich ein zimmer in musterstadt
+unt-f4	A4	was ist günstiger bei übungstal heimfahren oder bleiben
+unt-f4	A4	bringt uns eine pension in modellingen was oder fahren wir lieber
+unt-f4	A4	äh fahrtkosten gegen übernachtung bei beispielhausen
+unt-f4	A4	wie viel sparen wir mit unterkunft statt fahren
+unt-f4	A4	was isch billiger, fahre oder schlofe in hanau
+unt-f4	A4	rentiert si a zimma oda foahrn ma hoam
+unt-f4	A4	wat is billiger, fahre oder övvernachte
+unt-f4	A4	lohnt sich s hotel oder solle mr fahre
+unt-f4	A4	wat kost weniger, pennen vor ort oder pendeln
+unt-f4	A4	isch des gscheiter wenn se in teschtdorf schlofet vom geld her
+unt-f4	A4	wos kimmt uns billiger in probeheim
+unt-f4	A4	is it cheaper to stay or to commute
+unt-f4	A4	hotel oder fahren, was weniger geld
+unt-f4	A4	schlofa oder hoimfahra, was koschtet meh
+unt-f5	A4	Vorschläge zur Unterkunft
+unt-f5	A4	was soll ich entscheiden
+unt-f5	A4	vorbereitete Entscheidungen
+unt-f5	A4	Prüfergebnis Häuser
+unt-f5	A4	fertige Vorschläge abnicken
+unt-f5	A4	Entscheidungsliste Quartiere
+unt-f5	A4	was hat die Kontrolle gefunden
+unt-f5	A4	anstehende Freigaben Unterkunft
+unt-f5	A4	Empfehlungen vom System
+unt-f5	A4	nur noch bestätigen was
+unt-f5	A4	Die nächtliche Kontrolle der Häuser ist durch, was hat sie mir zum Entscheiden hingelegt?
+unt-f5	A4	Ich hab fünf Minuten, welche Punkte bei den Unterkünften warten nur auf mein Ja?
+unt-f5	A4	Hat die Prüfung etwas vorbereitet, zum Beispiel eine Kündigung oder eine Verlängerung?
+unt-f5	A4	Zeig mir, was das System bei den Wohnungen vorschlägt und warum.
+unt-f5	A4	Gibt es bei den Quartieren Entscheidungen, die schon fertig aufbereitet sind?
+unt-f5	A4	Was muss ich bei den Häusern heute beschließen, laut Prüfung?
+unt-f5	A4	Liegen für die Pension Vorschläge bereit, die ich übernehmen kann?
+unt-f5	A4	Welche Beschlüsse zu Mietverträgen hat die Kontrolle für mich zusammengestellt?
+unt-f5	A4	Sag mir, worüber ich bei der Unterbringung noch entscheiden soll.
+unt-f5	A4	Seit gestern wird geprüft, ist dabei etwas für mich zum Abhaken herausgekommen?
+unt-f5	A4	äh was muss ich denn entscheiden bei den unterkünften
+unt-f5	A4	hat die prüfung was gefunden bei den häusern
+unt-f5	A4	was schlägt das system vor bei der unterkunft
+unt-f5	A4	liegt was bereit zum entscheiden
+unt-f5	A4	äh welche vorschläge gibts zu den wohnungen
+unt-f5	A4	muss ich da was freigeben bei den quartieren
+unt-f5	A4	was hat der check von heute nacht ergeben bei den häusern
+unt-f5	A4	sind da entscheidungen offen die vorbereitet sind
+unt-f5	A4	äh was wartet auf mein okay bei der unterkunft
+unt-f5	A4	prüfung unterkunft was kam da raus
+unt-f5	A4	was muss i bei de unterkünft entscheide
+unt-f5	A4	wos hod de prüfung vorgschlong bei de heisa
+unt-f5	A4	wat hät de prüfung vörbereitet
+unt-f5	A4	was liegt do zum entscheide bei de heiser
+unt-f5	A4	wat soll ick da abnicken bei de unterkünfte
+unt-f5	A4	hot d prüfung ebbes gfunda bei de wohnunga
+unt-f5	A4	wat sleiht dat system vör för de hüser
+unt-f5	A4	what decisions are prepared for housing
+unt-f5	A4	prüfung haus fertig, was ich ja sagen
+unt-f5	A4	was isch do vorbreitet zum absegne
+unt-f6	A4	Notizen vom letzten Mal
+unt-f6	A4	frühere Erfahrungen Pension Probe
+unt-f6	A4	Besonderheiten beim Vorgänger
+unt-f6	A4	gab es Ärger im Haus
+unt-f6	A4	Hinweise vom letzten Bewohner
+unt-f6	A4	was war damals los
+unt-f6	A4	Vermerk letzter Aufenthalt
+unt-f6	A4	Vorfälle Wohnung Modell
+unt-f6	A4	worauf achten bei Haus Muster
+unt-f6	A4	alte Bemerkungen
+unt-f6	A4	Wir schicken wieder Leute in die Pension Probe, gab es beim vorigen Mal etwas, das wir beachten sollten?
+unt-f6	A4	Ich erinnere mich an Streit mit dem Vermieter im Haus Übungsblick, was steht dazu vom letzten Aufenthalt?
+unt-f6	A4	Was haben die Kollegen notiert, als sie zuletzt in der Wohnung Modell waren?
+unt-f6	A4	Bevor Sverre dort einzieht: hat er bei seinem früheren Aufenthalt etwas bemängelt?
+unt-f6	A4	Gibt es aus der vergangenen Belegung Hinweise zu Schlüssel, Lärm oder Parken?
+unt-f6	A4	Beim letzten Mal war etwas mit der Heizung, findest du dazu eine Bemerkung?
+unt-f6	A4	Welche Lehren haben wir aus der vorherigen Zeit im Haus Muster gezogen?
+unt-f6	A4	Steht irgendwo, warum die Gruppe damals früher ausgezogen ist?
+unt-f6	A4	Sag mir, was bei der letzten Übernachtung in dieser Unterkunft schiefgelaufen ist.
+unt-f6	A4	Als wir im Sommer dort waren, was mussten wir da beachten?
+unt-f6	A4	äh was war denn beim letzten mal in der pension
+unt-f6	A4	gabs da probleme beim letzten aufenthalt
+unt-f6	A4	steht da noch was drin von früher zu dem haus
+unt-f6	A4	was mussten wir da letztes mal beachten
+unt-f6	A4	äh haben die vorherigen was gesagt zur wohnung modell
+unt-f6	A4	war da nicht was mit dem haus muster letztes mal
+unt-f6	A4	gibts eine notiz vom letzten aufenthalt
+unt-f6	A4	was war mit den leuten die zuletzt da waren
+unt-f6	A4	äh letztes mal pension probe was war da
+unt-f6	A4	muss ich was wissen von früher über das haus übungsblick
+unt-f6	A4	was war s letschte mol en dera pension
+unt-f6	A4	wos war do beim letzten moi in dem haus
+unt-f6	A4	wat wor et letzte mol en de pension
+unt-f6	A4	war do s letschd mol ebbes im haus
+unt-f6	A4	wat war da beim letzten mal in die wohnung
+unt-f6	A4	hots do s letzt mol ärger gebn
+unt-f6	A4	wat weer dor letzt mal in dat huus
+unt-f6	A4	what should we remember from the last stay
+unt-f6	A4	letzte mal haus problem was
+unt-f6	A4	hot dr letzscht bewohner ebbes gschriebe
+unt-f7	A4	auslaufende Mietverträge
+unt-f7	A4	Vertragsende Häuser
+unt-f7	A4	welche Wohnung läuft ab
+unt-f7	A4	Verlängern nötig wo
+unt-f7	A4	Miete endet demnächst
+unt-f7	A4	bald raus aus welchem Haus
+unt-f7	A4	Fristen Unterkünfte
+unt-f7	A4	nächstes Vertragsende
+unt-f7	A4	ablaufende Quartiere
+unt-f7	A4	Januar Vertragsende
+unt-f7	A4	Ich will nicht plötzlich ohne Haus dastehen, bei welchen Unterkünften läuft der Vertrag demnächst ab?
+unt-f7	A4	Mit welchem Vermieter muss ich mich zuerst wegen einer Verlängerung zusammensetzen?
+unt-f7	A4	Schau die Mietverträge durch und sag mir, was in den nächsten sechs Wochen zu Ende geht.
+unt-f7	A4	Welches unserer Häuser müssen wir als Erstes verlassen, wenn wir nichts unternehmen?
+unt-f7	A4	Bis Ende Februar bleiben wir in Hanau, reicht dafür irgendein Vertrag nicht aus?
+unt-f7	A4	Sortiere mir die Quartiere danach, wie lange wir sie noch haben.
+unt-f7	A4	Gibt es eine Wohnung, bei der ich noch diese Woche über das Ende reden muss?
+unt-f7	A4	Sind zum Jahreswechsel Unterkünfte dabei, die einfach auslaufen?
+unt-f7	A4	Wo müssen die Leute umziehen, weil das Haus nicht mehr lange gemietet ist?
+unt-f7	A4	Welche Bleibe haben wir nur noch für kurze Zeit?
+unt-f7	A4	äh welche unterkunft läuft denn bald aus
+unt-f7	A4	wo endet bald der mietvertrag
+unt-f7	A4	müssen wir aus einem haus bald raus
+unt-f7	A4	welche wohnung ist nur noch kurz gemietet
+unt-f7	A4	äh gibts verträge die im januar enden bei den häusern
+unt-f7	A4	wo muss ich verlängern bei den unterkünften
+unt-f7	A4	wie lange haben wir die häuser noch
+unt-f7	A4	was läuft als nächstes ab an wohnungen
+unt-f7	A4	äh endet da was bei den quartieren in nächster zeit
+unt-f7	A4	bei welchem haus wirds knapp mit dem vertrag
+unt-f7	A4	wellet wohnung lauft bald ab
+unt-f7	A4	wos fia a quartier laft boid aus
+unt-f7	A4	welche ungerkunf läuf bald us
+unt-f7	A4	bei wellem haus isch dr vertrag bald rum
+unt-f7	A4	welche bude müssen wa bald räumen
+unt-f7	A4	wo is da mietvertrag boid gor
+unt-f7	A4	welke wahnung löppt bald ut
+unt-f7	A4	which rental ends soon
+unt-f7	A4	haus miete bald ende welche
+unt-f7	A4	wo müsse mr bald naus
+unt-f8	A4	wer zieht aus
+unt-f8	A4	Auszüge KW 52
+unt-f8	A4	Abreise diese Woche
+unt-f8	A4	Zimmer wird frei durch wen
+unt-f8	A4	nächster Auszug
+unt-f8	A4	wer reist ab
+unt-f8	A4	Schlüsselrückgabe Freitag wer
+unt-f8	A4	Ein- und Auszüge
+unt-f8	A4	wer verlässt das Haus
+unt-f8	A4	letzte Nacht für wen
+unt-f8	A4	Die Reinigung will wissen, in welchen Zimmern bis Sonntag jemand auszieht.
+unt-f8	A4	Ich muss die Übergabe machen, wer gibt diese Woche seinen Schlüssel ab?
+unt-f8	A4	Welche Bewohner haben am Freitag ihre letzte Nacht bei uns?
+unt-f8	A4	Damit ich das Bett weitergeben kann, sag mir, wer als Nächstes geht.
+unt-f8	A4	Kommt am Montag jemand Neues ins Haus, oder ziehen nur Leute aus?
+unt-f8	A4	Zeig mir alle, deren Aufenthalt in den kommenden sieben Tagen endet.
+unt-f8	A4	Bis wann bleibt Bruno noch in seinem Zimmer?
+unt-f8	A4	Vor Silvester reisen doch einige ab, welche sind das?
+unt-f8	A4	Bei wem muss ich nächste Tage das Zimmer kontrollieren, weil er rausgeht?
+unt-f8	A4	Wann ist bei Cleo der letzte Tag in der Unterkunft?
+unt-f8	A4	äh wer zieht denn diese woche aus
+unt-f8	A4	geht einer raus aus der pension
+unt-f8	A4	wann zieht der linus aus
+unt-f8	A4	wer kommt neu rein und wer geht
+unt-f8	A4	äh ist am freitag ein auszug
+unt-f8	A4	welches zimmer wird frei diese woche
+unt-f8	A4	bis wann ist die gesa noch da im haus
+unt-f8	A4	wer muss raus bis sonntag
+unt-f8	A4	äh auszug wer ist der nächste
+unt-f8	A4	ziehen welche ein am montag
+unt-f8	A4	wer zieht dia woch aus
+unt-f8	A4	wea ziagt de woch aus
+unt-f8	A4	wä trick us dis woch
+unt-f8	A4	wer goht als nägschder naus aus m haus
+unt-f8	A4	wer haut diese woche ab aus de bude
+unt-f8	A4	wann muss dr piet sei zimmer raume
+unt-f8	A4	wokeen treckt ut düsse week
+unt-f8	A4	who is moving out this week
+unt-f8	A4	diese woche wer raus aus zimmer
+unt-f8	A4	wann isch dr joris sei letzschte nacht
+unt-f9	A4	unbezahlte Miete
+unt-f9	A4	Mietrückstand
+unt-f9	A4	Vermieter wartet auf Geld
+unt-f9	A4	fällige Mieten Dezember
+unt-f9	A4	Miete schon überwiesen?
+unt-f9	A4	offene Beträge Häuser
+unt-f9	A4	Pension Probe bezahlt?
+unt-f9	A4	Mietzahlung ausstehend
+unt-f9	A4	was schulden wir
+unt-f9	A4	Zahlungen an Vermieter offen
+unt-f9	A4	Der Vermieter vom Haus Übungsblick hat angerufen und wartet auf sein Geld, was steht da noch aus?
+unt-f9	A4	Bevor ich das Konto prüfe, zeig mir, welche Mieten in diesem Monat noch nicht raus sind.
+unt-f9	A4	Haben wir für die Wohnung Modell den November schon beglichen?
+unt-f9	A4	Bei welchen Quartieren sind wir mit der Zahlung im Verzug?
+unt-f9	A4	Ich mache gleich die Überweisungen, an wen muss noch Miete gehen und wie viel?
+unt-f9	A4	Ist die Rechnung der Pension für die letzte Woche bezahlt oder offen?
+unt-f9	A4	Nicht dass uns jemand kündigt: wo haben wir vergessen zu zahlen?
+unt-f9	A4	Wie hoch ist die Summe aller Mieten, die noch zu überweisen sind?
+unt-f9	A4	Liegt eine Mahnung wegen einer Unterkunft vor, weil etwas nicht gezahlt wurde?
+unt-f9	A4	Sag mir, welche Häuser für Dezember noch keinen Haken bei der Zahlung haben.
+unt-f9	A4	äh welche miete ist denn noch offen
+unt-f9	A4	haben wir die pension schon bezahlt
+unt-f9	A4	wo müssen wir noch miete zahlen
+unt-f9	A4	ist da noch was fällig beim haus muster
+unt-f9	A4	äh der vermieter sagt die miete fehlt stimmt das
+unt-f9	A4	wie viel miete steht noch aus
+unt-f9	A4	sind alle häuser bezahlt für diesen monat
+unt-f9	A4	die wohnung modell ist die miete durch
+unt-f9	A4	äh was müssen wir noch überweisen für unterkunft
+unt-f9	A4	hängen wir irgendwo mit der miete hinterher
+unt-f9	A4	welche miet isch no offe
+unt-f9	A4	wos fia a miete is no ned zoid
+unt-f9	A4	welche miet es noch offe
+unt-f9	A4	wo hemmer d miete no net zahlt
+unt-f9	A4	wat für miete ham wa noch nich bezahlt
+unt-f9	A4	hot dr vermieter sei geld scho
+unt-f9	A4	welke miet is noch nich betahlt
+unt-f9	A4	which rent is unpaid
+unt-f9	A4	miete nicht bezahlt wo
+unt-f9	A4	wo sen mr mit dr miete em rückstand
+unt-f10	A4	Wohnkosten pro Monat
+unt-f10	A4	Summe aller Mieten
+unt-f10	A4	monatlicher Betrag Quartiere
+unt-f10	A4	Gesamtmiete Dezember
+unt-f10	A4	Ausgaben fürs Wohnen
+unt-f10	A4	was zahlen wir monatlich
+unt-f10	A4	Mietkosten insgesamt
+unt-f10	A4	Unterbringung Kosten November
+unt-f10	A4	teuer im Monat?
+unt-f10	A4	Häuserkosten je Monat
+unt-f10	A4	Für die Kalkulation brauche ich einen Wert: wie viel geben wir jeden Monat für das Wohnen der Leute aus?
+unt-f10	A4	Der Steuerberater fragt, was uns alle Quartiere zusammen im Dezember gekostet haben.
+unt-f10	A4	Wenn ich alle Mieten addiere, auf welche Summe komme ich dann im Monat?
+unt-f10	A4	Sind die Ausgaben für die Unterbringung im letzten Monat gestiegen?
+unt-f10	A4	Sag mir, was Wohnung, Pension und Haus zusammen monatlich ausmachen.
+unt-f10	A4	Ich will Kosten senken, wie viel verschlingen die Häuser jeden Monat?
+unt-f10	A4	Zeig mir die monatlichen Kosten je Haus und darunter die Summe.
+unt-f10	A4	Wie viel mussten wir im Oktober für Betten zahlen, alles in allem?
+unt-f10	A4	Ist es realistisch, dass wir über dreitausend Euro im Monat fürs Schlafen ausgeben?
+unt-f10	A4	Was haben wir laut System im laufenden Monat für Quartiere ausgegeben?
+unt-f10	A4	äh was kosten uns die unterkünfte so im monat
+unt-f10	A4	wie viel zahlen wir denn miete insgesamt
+unt-f10	A4	alle häuser zusammen was macht das im monat
+unt-f10	A4	unterkunftskosten dezember sag mal
+unt-f10	A4	äh wie viel geht drauf für die wohnungen monatlich
+unt-f10	A4	was hat das wohnen im november gekostet
+unt-f10	A4	die ganzen mieten zusammen wie viel ist das
+unt-f10	A4	wie teuer sind die pensionen im monat für uns
+unt-f10	A4	äh kosten für schlafen im monat
+unt-f10	A4	wie viel geld geht für unterkünfte weg
+unt-f10	A4	was koschtet eis d unterkünft em monat
+unt-f10	A4	wos zoin ma im monat fia de quartiere
+unt-f10	A4	wat koste uns de ungerkünfte em mond
+unt-f10	A4	was bleche mr im monat für die heiser
+unt-f10	A4	wat jeht monatlich für die buden druff
+unt-f10	A4	wieviel zahlet mr miete älles zamme
+unt-f10	A4	wat köst uns de hüser in' maand
+unt-f10	A4	total housing cost per month
+unt-f10	A4	monat haus alle wieviel euro
+unt-f10	A4	wos kost des ois zam im monat mitm wohna
+unt-f11	A4	Anschriften der Häuser
+unt-f11	A4	Adressliste Quartiere
+unt-f11	A4	Straße und Nummer Unterkünfte
+unt-f11	A4	wo liegen unsere Häuser
+unt-f11	A4	Adressen fürs Navi
+unt-f11	A4	alle Unterkünfte mit Ort
+unt-f11	A4	Postanschriften Wohnungen
+unt-f11	A4	Lage der Quartiere
+unt-f11	A4	Häuser und ihre Straßen
+unt-f11	A4	Adressen ausdrucken
+unt-f11	A4	Der neue Fahrer kennt sich nicht aus, gib mir alle Anschriften unserer Häuser.
+unt-f11	A4	Ich brauch für die Post eine Liste, unter welcher Anschrift welche Unterkunft läuft.
+unt-f11	A4	Kannst du mir zu jedem Quartier Straße, Hausnummer und Ort nennen?
+unt-f11	A4	Für das Navi im Bus hätte ich gern die Adressen aller Schlafplätze.
+unt-f11	A4	Wo überall haben wir Wohnungen, und wie lauten die Straßen dazu?
+unt-f11	A4	Bei welchen Unterkünften ist noch gar keine Anschrift eingetragen?
+unt-f11	A4	Schick mir eine Übersicht mit den Orten, an denen wir Häuser gemietet haben.
+unt-f11	A4	Die Feuerwehr will wissen, an welchen Adressen unsere Leute untergebracht sind.
+unt-f11	A4	Zeig mir auf einen Blick, wo unsere Quartiere stehen.
+unt-f11	A4	Sind alle Anschriften der Unterkünfte noch aktuell, und wie heißen sie?
+unt-f11	A4	äh wie sind die adressen von den unterkünften
+unt-f11	A4	wo stehen denn unsere häuser überall
+unt-f11	A4	gib mir mal alle straßen von den wohnungen
+unt-f11	A4	äh ich brauch die anschriften für das navi
+unt-f11	A4	in welchen orten haben wir unterkünfte
+unt-f11	A4	unterkünfte mit adresse bitte alle
+unt-f11	A4	welche hausnummern haben unsere quartiere
+unt-f11	A4	hast du eine liste wo die häuser sind
+unt-f11	A4	äh wo sind die pensionen alle
+unt-f11	A4	adressen von allen schlafplätzen
+unt-f11	A4	wo standet denn unsre heiser
+unt-f11	A4	wia hoassn de adressen vo de quartiere
+unt-f11	A4	wie sin de adresse vun de ungerkünfte
+unt-f11	A4	gib mer mol die adresse vun all unsere heiser
+unt-f11	A4	wo stehn die buden alle, straße und so
+unt-f11	A4	sag mr d adressa vo älle unterkünft
+unt-f11	A4	wo staht uns hüser, mit straat
+unt-f11	A4	list of all accommodation addresses
+unt-f11	A4	adresse alle haus bitte
+unt-f11	A4	wo san unsane quartiere überoi
+unt-f12	A4	Bewohnerliste
+unt-f12	A4	Belegung aktuell mit Namen
+unt-f12	A4	wer schläft heute dort
+unt-f12	A4	alle Untergebrachten
+unt-f12	A4	Namen in den Häusern
+unt-f12	A4	Bewohner Pension Probe
+unt-f12	A4	wer ist im Haus Übungsblick
+unt-f12	A4	Zimmerliste heute
+unt-f12	A4	Mannschaft im Quartier
+unt-f12	A4	wer hat ein Bett
+unt-f12	A4	Für den Brandschutz muss an der Tür hängen, wer im Haus Muster gemeldet ist, gib mir die Namen.
+unt-f12	A4	Ich fahre heute Abend an allen Häusern vorbei, wen treffe ich wo an?
+unt-f12	A4	Zeig mir pro Unterkunft, welche Kollegen dort im Moment leben.
+unt-f12	A4	Der Vermieter will eine Aufstellung der Personen, die zurzeit in der Wohnung Modell sind.
+unt-f12	A4	Wie viele von unseren Leuten übernachten heute in einem unserer Quartiere, und welche?
+unt-f12	A4	Sind in der Pension Probe noch alle da, oder ist schon jemand weg?
+unt-f12	A4	Ich brauche eine Übersicht sämtlicher Bewohner mit ihren Zimmern.
+unt-f12	A4	Wer von der Mannschaft ist gerade fest untergebracht und nicht zu Hause?
+unt-f12	A4	Sag mir, wer heute Nacht im Haus Übungsblick liegt.
+unt-f12	A4	Welche Namen stehen im Augenblick bei den Häusern als Bewohner?
+unt-f12	A4	äh wer wohnt denn alles in der pension
+unt-f12	A4	wer ist grad in den häusern drin
+unt-f12	A4	gib mir die leute die in der unterkunft sind
+unt-f12	A4	äh wer schläft heute im haus muster
+unt-f12	A4	wie viele wohnen gerade in der wohnung modell
+unt-f12	A4	wer hat alles ein zimmer von uns
+unt-f12	A4	sind da noch welche im haus übungsblick
+unt-f12	A4	wer ist jetzt untergebracht sag mal alle
+unt-f12	A4	äh belegung heute wer ist wo
+unt-f12	A4	welche leute haben wir in den wohnungen
+unt-f12	A4	wer wohnt n älles en de heiser
+unt-f12	A4	wea is ois in da pension
+unt-f12	A4	wä wonnt all en de hüser
+unt-f12	A4	wer isch grad em haus muschter
+unt-f12	A4	wer pennt da allet in die wohnung
+unt-f12	A4	wer hockt alls in de pension drin
+unt-f12	A4	wokeen wahnt nu in uns hüser
+unt-f12	A4	who is staying in our houses now
+unt-f12	A4	wer alles im haus jetzt wohnen
+unt-f12	A4	sag mr wer do älles wohnt
+unt-f13	A4	Kontakt zum Hausbesitzer
+unt-f13	A4	Eigentümer Haus Muster
+unt-f13	A4	Vermieter anrufen, Nummer
+unt-f13	A4	wem gehört die Pension
+unt-f13	A4	Name vom Vermieter Wohnung Modell
+unt-f13	A4	Hausverwaltung wer
+unt-f13	A4	Telefon Besitzer Übungsblick
+unt-f13	A4	von wem mieten wir
+unt-f13	A4	Vermieterkontakt gesucht
+unt-f13	A4	wer verwaltet das Haus
+unt-f13	A4	Im Haus Übungsblick tropft es, wen vom Haus kann ich da anrufen?
+unt-f13	A4	Der Schlüssel passt nicht mehr, wie erreiche ich den Besitzer der Wohnung Modell?
+unt-f13	A4	Ich muss über den Vertrag reden, mit wem haben wir den bei der Pension Probe gemacht?
+unt-f13	A4	Gib mir bitte Name und Handynummer von dem Menschen, dem das Haus Muster gehört.
+unt-f13	A4	An wen überweisen wir eigentlich die Miete für die Wohnung?
+unt-f13	A4	Steht irgendwo, welche Firma die Pension betreibt?
+unt-f13	A4	Die Nachbarn beschweren sich, an welchen Hausherrn soll ich sie verweisen?
+unt-f13	A4	Wer ist bei Haus Übungsblick zuständig, wenn etwas kaputtgeht?
+unt-f13	A4	Haben sich die Kontaktdaten vom Vermieter der Wohnung Modell geändert?
+unt-f13	A4	Wie heißt die Frau, die uns das Haus Muster vermietet?
+unt-f13	A4	äh wer ist denn der vermieter von der pension
+unt-f13	A4	wem gehört das haus übungsblick
+unt-f13	A4	hast du die nummer vom vermieter
+unt-f13	A4	äh mit wem red ich wegen der wohnung modell
+unt-f13	A4	wer hat uns das haus muster vermietet
+unt-f13	A4	wie heißt der hausbesitzer
+unt-f13	A4	an wen muss ich mich wenden wegen dem haus
+unt-f13	A4	den vermieter bitte von der pension probe
+unt-f13	A4	äh eigentümer wohnung modell wer ist das
+unt-f13	A4	wer kümmert sich da um das haus also vom vermieter her
+unt-f13	A4	wem ghört s haus übungsblick
+unt-f13	A4	wea is da vermieter vo da pension
+unt-f13	A4	wä is dä vermieter vun dä wohnung
+unt-f13	A4	wie hoißt dr hausherr vo dr pension
+unt-f13	A4	wem jehört die bude in übungsblick
+unt-f13	A4	wer isch dr bsitzer vom haus muschter
+unt-f13	A4	wokeen hört dat huus to
+unt-f13	A4	who is the landlord
+unt-f13	A4	vermieter telefon haus
+unt-f13	A4	wea vermiet uns de wohnung modell
+unt-f14	A4	bezahlte Kautionen
+unt-f14	A4	Sicherheitsleistung Häuser
+unt-f14	A4	Kaution Wohnung Modell
+unt-f14	A4	hinterlegtes Geld
+unt-f14	A4	Kaution zurück?
+unt-f14	A4	Summe aller Kautionen
+unt-f14	A4	Pfand beim Vermieter
+unt-f14	A4	Kaution Übungsblick wie hoch
+unt-f14	A4	Anzahlung Pension
+unt-f14	A4	Kautionsliste
+unt-f14	A4	Wir ziehen demnächst aus dem Haus Muster aus, wie viel Geld hat der Vermieter von uns als Sicherheit?
+unt-f14	A4	Der Steuerberater will wissen, welche Beträge wir bei den Wohnungen hinterlegt haben.
+unt-f14	A4	Haben wir für die Pension Probe überhaupt etwas hinterlegen müssen?
+unt-f14	A4	Welche Sicherheiten bekommen wir zurück, wenn wir alle Häuser kündigen?
+unt-f14	A4	Steht im System, wann wir die Kaution für die Wohnung überwiesen haben?
+unt-f14	A4	Ist die Sicherheitsleistung vom letzten Haus schon wieder bei uns?
+unt-f14	A4	Zähl mir zusammen, was an Kautionen bei Vermietern liegt.
+unt-f14	A4	Beim Haus Übungsblick waren es doch zwei Monatsmieten, stimmt das?
+unt-f14	A4	Welche Vermieter haben noch Geld von uns als Pfand?
+unt-f14	A4	Für die Bilanz brauche ich die Liste aller geleisteten Sicherheiten.
+unt-f14	A4	äh was haben wir denn an kaution bezahlt
+unt-f14	A4	wie hoch war die kaution beim haus muster
+unt-f14	A4	haben wir da eine kaution hinterlegt
+unt-f14	A4	kriegen wir noch kaution zurück von wem
+unt-f14	A4	äh kaution wohnung modell wie viel war das
+unt-f14	A4	wo liegt noch geld von uns bei den vermietern
+unt-f14	A4	ist die kaution schon gezahlt für übungsblick
+unt-f14	A4	alle kautionen zusammen was sind das
+unt-f14	A4	äh haben wir bei der pension was hinterlegt
+unt-f14	A4	kaution wann bezahlt sag mal
+unt-f14	A4	was hemmer an kaution zahlt
+unt-f14	A4	wos hamma fia a kaution hinterlegt
+unt-f14	A4	wat hammer an kaution bezahlt
+unt-f14	A4	wie hoch isch d kaution vo dr wohnung
+unt-f14	A4	wieviel kaution liegt noch beim vermieter rum
+unt-f14	A4	krieget mr no kaution zrück
+unt-f14	A4	wat hebbt wi an kautschon betahlt
+unt-f14	A4	how much deposit did we pay
+unt-f14	A4	kaution haus wieviel geld
+unt-f14	A4	hod da vermieter no geld vo uns
+unt-f15	A4	was können wir loswerden
+unt-f15	A4	unnötige Wohnung
+unt-f15	A4	kündbar welche
+unt-f15	A4	Haus abgeben möglich
+unt-f15	A4	Vertrag beenden wo sinnvoll
+unt-f15	A4	überflüssiges Quartier
+unt-f15	A4	Kosten sparen, Haus kündigen
+unt-f15	A4	ungenutzt und kündbar
+unt-f15	A4	Mietvertrag aufgeben
+unt-f15	A4	verzichtbare Unterkunft
+unt-f15	A4	Im Winter haben wir weniger Leute, auf welches Haus könnten wir da verzichten?
+unt-f15	A4	Ich soll sparen, bei welcher Unterkunft lohnt es sich, den Vertrag zu beenden?
+unt-f15	A4	Aus welchem Mietvertrag kämen wir jetzt am schnellsten heraus?
+unt-f15	A4	Seit Wochen schläft dort keiner, welches Quartier können wir aufgeben?
+unt-f15	A4	Wenn Hanau vorbei ist, welche Wohnung brauchen wir dann nicht mehr?
+unt-f15	A4	Gibt es ein Haus, das wir bezahlen, aber nicht nutzen, und das wir abstoßen können?
+unt-f15	A4	Welche unserer Bleiben sind so schlecht belegt, dass man sie abgeben sollte?
+unt-f15	A4	Prüf mal, ob wir im Januar irgendwo raus könnten, ohne dass jemand obdachlos wird.
+unt-f15	A4	Schlag mir vor, welchen Vertrag ich als ersten kündigen soll.
+unt-f15	A4	Bei welcher Wohnung ist eine Kündigung zum Monatsende noch drin?
+unt-f15	A4	äh welche wohnung kann ich denn kündigen
+unt-f15	A4	brauchen wir alle häuser noch oder kann eins weg
+unt-f15	A4	können wir eins von den häusern abgeben
+unt-f15	A4	welches haus nutzen wir nicht und können raus
+unt-f15	A4	äh wo lohnt sich das kündigen
+unt-f15	A4	welche unterkunft ist überflüssig
+unt-f15	A4	was könnten wir abmelden an wohnungen
+unt-f15	A4	kommen wir aus einem vertrag früher raus
+unt-f15	A4	äh gibts eine bude die wir loswerden können
+unt-f15	A4	welches quartier brauchts nicht mehr
+unt-f15	A4	welche wohnung kennet mr kündige
+unt-f15	A4	wos fia a haus kannt ma aufgebn
+unt-f15	A4	welche wonnung künne mer kündije
+unt-f15	A4	wellet haus brauchet mr nimme
+unt-f15	A4	welche bude könn wa loswerden
+unt-f15	A4	is do oans dabei des ma kündign kannt
+unt-f15	A4	welk huus könnt wi afgeven
+unt-f15	A4	which apartment can we cancel
+unt-f15	A4	haus nicht brauchen welche kündigen
+unt-f15	A4	wo kemmet mr aus em vertrag naus
+unt-f16	A4	Abstand Quartier Baustelle
+unt-f16	A4	Weg zur Arbeit von der Pension
+unt-f16	A4	Unterkunft nah genug?
+unt-f16	A4	Entfernung Haus Muster Hanau
+unt-f16	A4	wie nah ist das Bett am Gleis
+unt-f16	A4	Kilometer Pension Baustelle
+unt-f16	A4	Laufweite zur Baustelle?
+unt-f16	A4	nächstes Quartier zu Probeheim
+unt-f16	A4	Lage zur Baustelle Übungstal
+unt-f16	A4	Wegstrecke Wohnung Modell Testdorf
+unt-f16	A4	Die Leute haben kein Auto, liegt die Pension Probe so, dass sie zu Fuß zum Einsatz kommen?
+unt-f16	A4	Ich überlege, wen ich wo unterbringe, welches Haus liegt am nächsten an Modellingen?
+unt-f16	A4	Wie viel Weg haben die Bewohner vom Haus Übungsblick jeden Morgen bis zum Einsatzort?
+unt-f16	A4	Ist die Wohnung Modell für die Baustelle in Beispielhausen nicht zu weit weg?
+unt-f16	A4	Bevor ich buche: wie viele Minuten braucht man von dort bis Musterstadt?
+unt-f16	A4	Liegt eins unserer Quartiere näher an Hanau als die Pension?
+unt-f16	A4	Die Nachtschicht will kurze Wege, wie groß ist die Entfernung vom Haus zur Baustelle in Testdorf?
+unt-f16	A4	Sag mir für jedes Haus, wie weit es bis Übungstal ist.
+unt-f16	A4	Lohnt es sich umzuziehen, oder ist das jetzige Haus schon dicht genug an Probeheim?
+unt-f16	A4	Wie viele Kilometer liegen zwischen den Betten und dem Gleis?
+unt-f16	A4	äh wie weit ist die pension von der baustelle weg
+unt-f16	A4	ist das haus nah an testdorf
+unt-f16	A4	wie lang fahren die von der wohnung bis hanau
+unt-f16	A4	kann man da hinlaufen von der unterkunft zur baustelle
+unt-f16	A4	äh welches haus ist am nächsten bei modellingen
+unt-f16	A4	wie weit haben es die leute vom haus muster zur arbeit
+unt-f16	A4	ist die wohnung modell weit weg von übungstal
+unt-f16	A4	unterkunft baustelle wie viel kilometer
+unt-f16	A4	äh ist das weit von der pension nach musterstadt
+unt-f16	A4	passt die lage von dem haus zur baustelle
+unt-f16	A4	wia weit isch d pension vo dr baustell
+unt-f16	A4	wia weid hams de leit vom quartier zua arbat
+unt-f16	A4	wie wigg is de ungerkunf vun de baustell
+unt-f16	A4	isch des haus nah gnug an hanau
+unt-f16	A4	wie weit is die bude weg vonne baustelle
+unt-f16	A4	wellet haus liegt am näägschte bei teschtdorf
+unt-f16	A4	wo wiet is dat huus vun de baustell af
+unt-f16	A4	distance between lodging and site
+unt-f16	A4	haus und arbeit weit?
+unt-f16	A4	is des weit zum laufa vom quartier zur baustell
+unt-f17	A4	Nachtpreis Pension
+unt-f17	A4	Preis je Übernachtung
+unt-f17	A4	was kostet ein Bett pro Nacht
+unt-f17	A4	Zimmerpreis Haus Muster
+unt-f17	A4	pro Kopf und Nacht
+unt-f17	A4	Übernachtungspreis Schnitt
+unt-f17	A4	Kosten für eine Nacht
+unt-f17	A4	Nachtsatz Wohnung Modell
+unt-f17	A4	Preis pro Person
+unt-f17	A4	billigste Nacht
+unt-f17	A4	Ich vergleiche gerade mit einem Hotel, wie viel zahlen wir in unserer Pension für eine Übernachtung?
+unt-f17	A4	Umgerechnet auf jeden Bewohner, was macht das im Haus Übungsblick pro Nacht?
+unt-f17	A4	Für das Angebot muss ich Übernachtungen einrechnen, mit welchem Preis je Nacht soll ich kalkulieren?
+unt-f17	A4	Der Kunde erstattet uns die Zimmer, was kommt da pro Nacht und Mann zusammen?
+unt-f17	A4	Wenn zwei Leute drei Tage bleiben, welcher Preis gilt da jeweils?
+unt-f17	A4	Ist die Übernachtung in der Wohnung Modell teurer geworden?
+unt-f17	A4	Rechne die Miete vom Haus Muster auf eine einzelne Nacht herunter.
+unt-f17	A4	Wie teuer schläft einer unserer Leute im Durchschnitt?
+unt-f17	A4	Was verlangt die Pension Probe für ein Einzelzimmer über Nacht?
+unt-f17	A4	Kommen wir unter dreißig Euro je Nacht, oder liegen wir darüber?
+unt-f17	A4	äh was kostet denn da eine nacht
+unt-f17	A4	wie viel nimmt die pension für die nacht
+unt-f17	A4	was zahlen wir pro nacht und nase
+unt-f17	A4	eine übernachtung im haus muster wie viel euro
+unt-f17	A4	äh der preis pro nacht in der wohnung modell
+unt-f17	A4	was kostet ein mann eine nacht bei uns
+unt-f17	A4	ist das teuer die nacht in der pension
+unt-f17	A4	pro bett pro nacht was sind das
+unt-f17	A4	äh übernachtung wie viel im schnitt
+unt-f17	A4	wie viel kostet mich das wenn einer da schläft
+unt-f17	A4	was koschtet oi nacht en dr pension
+unt-f17	A4	wos kost a nacht in dem haus
+unt-f17	A4	wat koss en naach en de pension
+unt-f17	A4	was isch dr preis pro nacht un kopf
+unt-f17	A4	wat löhnen wa pro nacht für een bett
+unt-f17	A4	wos zoin ma fia a übernachtung
+unt-f17	A4	wat köst een nacht in dat huus
+unt-f17	A4	price per night
+unt-f17	A4	eine nacht wieviel euro zimmer
+unt-f17	A4	wieviel koscht s wemmer oi nacht bleibt
+unt-f18	A4	Waschmaschine vorhanden?
+unt-f18	A4	Ausstattung Pension Probe
+unt-f18	A4	WLAN im Haus Muster
+unt-f18	A4	gibt es eine Küche
+unt-f18	A4	Parkplatz am Haus
+unt-f18	A4	Trockner da?
+unt-f18	A4	Internet in der Wohnung Modell
+unt-f18	A4	Kühlschrank Übungsblick
+unt-f18	A4	Bettwäsche dabei
+unt-f18	A4	Dusche auf dem Zimmer
+unt-f18	A4	Die Kollegen bleiben vier Wochen, können sie dort ihre Arbeitssachen waschen?
+unt-f18	A4	Elif fragt, ob sie in der Unterkunft selbst kochen kann.
+unt-f18	A4	Wir kommen mit zwei Bussen, hat das Haus Übungsblick genug Stellplätze?
+unt-f18	A4	Gibt es in der Pension Probe Internet, damit die Leute abends telefonieren können?
+unt-f18	A4	Müssen die Bewohner eigene Handtücher mitbringen, oder liegen welche in der Wohnung?
+unt-f18	A4	Was ist alles an Geräten in der Wohnung Modell drin?
+unt-f18	A4	Für Hanno mit seinem kaputten Knie: hat das Haus einen Aufzug?
+unt-f18	A4	Gibt es dort Einzelzimmer mit eigenem Bad oder nur eins auf dem Flur?
+unt-f18	A4	Hat eine von unseren Unterkünften einen Trockenraum für nasse Jacken?
+unt-f18	A4	Darf man im Haus Muster einen Hund mitbringen, und ist ein Garten dabei?
+unt-f18	A4	äh hat die wohnung eine waschmaschine
+unt-f18	A4	gibts da wlan in der pension
+unt-f18	A4	kann man da kochen im haus muster
+unt-f18	A4	äh ist da ein parkplatz bei
+unt-f18	A4	hat das haus übungsblick eine küche
+unt-f18	A4	haben die internet in der wohnung
+unt-f18	A4	gibts handtücher und bettzeug in der pension
+unt-f18	A4	ist da ein fernseher drin
+unt-f18	A4	äh können die da wäsche waschen
+unt-f18	A4	wie ist die wohnung modell eingerichtet
+unt-f18	A4	hot d wohnung a waschmaschin
+unt-f18	A4	gibts in da pension a wlan
+unt-f18	A4	hät dat huus en köch
+unt-f18	A4	isch do an kühlschrank dren
+unt-f18	A4	jibts da internet inne bude
+unt-f18	A4	ko ma do kocha in dem quartier
+unt-f18	A4	hett dat huus en waschmaschien
+unt-f18	A4	is there wifi in the house
+unt-f18	A4	waschmaschine haus ja nein
+unt-f18	A4	hots do parkplätz am haus muschter
+unt-f19	A4	Belegung drittes Quartal
+unt-f19	A4	Rückblick Auslastung
+unt-f19	A4	wie voll im Sommer
+unt-f19	A4	Quote Oktober bis Dezember
+unt-f19	A4	Auslastung letztes Vierteljahr
+unt-f19	A4	frühere Belegung in Prozent
+unt-f19	A4	Belegungsgrad Vorquartal
+unt-f19	A4	Häuser im Herbst genutzt?
+unt-f19	A4	Statistik Quartiere Q3
+unt-f19	A4	vergangene Auslastung
+unt-f19	A4	Für den Bericht an die Geschäftsführung: wie gut waren die Häuser von Juli bis September belegt?
+unt-f19	A4	Ich will wissen, ob sich die Mieten gelohnt haben, wie war die Nutzung im vorigen Quartal?
+unt-f19	A4	Zeig mir für die letzten drei Monate, zu wie viel Prozent die Betten gefüllt waren.
+unt-f19	A4	Standen die Wohnungen im dritten Quartal oft leer?
+unt-f19	A4	Vergleich die Belegung im Sommer mit der im Herbst.
+unt-f19	A4	Wie viele Nächte wurden im vergangenen Vierteljahr tatsächlich genutzt?
+unt-f19	A4	Hatten wir im letzten Quartal zu viele Betten gemietet?
+unt-f19	A4	Welches Haus war zwischen Oktober und Dezember am schlechtesten ausgelastet?
+unt-f19	A4	Rückwirkend betrachtet, wie hoch war die Quote bei den Quartieren im zweiten Quartal?
+unt-f19	A4	Die Zahlen vom letzten Quartal zur Bettenbelegung hätte ich gern vor der Sitzung.
+unt-f19	A4	äh wie voll waren die häuser im letzten quartal
+unt-f19	A4	wie war die belegung von juli bis september
+unt-f19	A4	auslastung im dritten quartal bei den wohnungen
+unt-f19	A4	waren die betten im herbst voll
+unt-f19	A4	äh letztes quartal unterkunft prozent
+unt-f19	A4	haben wir im sommer viel leerstand gehabt
+unt-f19	A4	wie viele nächte waren belegt letztes vierteljahr
+unt-f19	A4	war die pension im letzten quartal gut genutzt
+unt-f19	A4	äh quote vom vorigen quartal bei den quartieren
+unt-f19	A4	wie sah das im zweiten quartal aus mit den betten
+unt-f19	A4	wia voll warn d heiser em letschte quartal
+unt-f19	A4	wia war de auslastung im letzten vierteljahr
+unt-f19	A4	wie voll wore de hüser em letzte quartal
+unt-f19	A4	warn die better im sommer gut belegt
+unt-f19	A4	wie ausjelastet warn die buden letztet quartal
+unt-f19	A4	wia warn d zimmer glegt im herbst
+unt-f19	A4	wo vull weern de hüser in't letzte viddeljohr
+unt-f19	A4	occupancy last quarter
+unt-f19	A4	letzte drei monat haus voll wieviel
+unt-f19	A4	wie war dn die belegung im dritte quartal
+unt-f20	A4	Adresse Haus Muster
+unt-f20	A4	Infos zur Pension Probe
+unt-f20	A4	Wohnung Modell Straße
+unt-f20	A4	Haus Übungsblick wie viele Betten
+unt-f20	A4	Vertrag Pension Probe bis wann
+unt-f20	A4	Steckbrief Haus Muster
+unt-f20	A4	Kündigungsfrist Wohnung Modell
+unt-f20	A4	Schlüssel Haus Übungsblick bei wem
+unt-f20	A4	Mietbeginn Haus Muster
+unt-f20	A4	Pension Probe auf einen Blick
+unt-f20	A4	Ich stehe mit dem Bus an der Kreuzung, wie lautet die genaue Anschrift vom Haus Übungsblick?
+unt-f20	A4	Für die Anmeldung beim Amt brauche ich Straße und Hausnummer der Wohnung Modell.
+unt-f20	A4	Bis zu welchem Datum läuft der Mietvertrag vom Haus Muster?
+unt-f20	A4	Wie viele Schlafplätze hat die Pension Probe insgesamt?
+unt-f20	A4	Beim Haus Übungsblick gab es eine Meldung wegen der Heizung, steht die noch drin?
+unt-f20	A4	Seit wann haben wir die Wohnung Modell eigentlich angemietet?
+unt-f20	A4	Welche Kündigungsfrist wurde für die Pension Probe vereinbart?
+unt-f20	A4	Wer hat gerade die Schlüssel vom Haus Muster?
+unt-f20	A4	Zeig mir alles, was zum Haus Übungsblick eingetragen ist.
+unt-f20	A4	Wurde die Wohnung Modell nach dem letzten Auszug geputzt?
+unt-f20	A4	äh wo ist denn das haus muster
+unt-f20	A4	wie heißt die straße von der pension probe
+unt-f20	A4	was wisst ihr über die wohnung modell
+unt-f20	A4	wie viele betten hat das haus übungsblick
+unt-f20	A4	äh wie lange ist die pension probe noch gemietet
+unt-f20	A4	die adresse vom haus übungsblick bitte
+unt-f20	A4	haus muster kündigungsfrist wie lang
+unt-f20	A4	ist in der wohnung modell was kaputt gemeldet
+unt-f20	A4	äh wann hat der vertrag vom haus muster angefangen
+unt-f20	A4	wo liegt die pension probe genau
+unt-f20	A4	wo isch s haus übungsblick
+unt-f20	A4	wia hoaßt de strass vo da pension probe
+unt-f20	A4	wo is dat haus muster jenau
+unt-f20	A4	wieviel better hot d wohnung modell
+unt-f20	A4	wie lang läuft der vertrag vonne pension probe noch
+unt-f20	A4	sag mr d adress vom haus muschter
+unt-f20	A4	wo steiht dat huus übungsblick
+unt-f20	A4	address of haus muster
+unt-f20	A4	pension probe wo straße
+unt-f20	A4	bis wann hemmer s haus übungsblick
+unt-f21	A4	Bettenquote heute
+unt-f21	A4	wie voll sind wir
+unt-f21	A4	Belegungsgrad jetzt
+unt-f21	A4	Auslastung in Prozent
+unt-f21	A4	belegte und freie Betten
+unt-f21	A4	Quartiere gut gefüllt?
+unt-f21	A4	Zimmer genutzt wie viel
+unt-f21	A4	Nutzung der Häuser aktuell
+unt-f21	A4	halb leer oder voll
+unt-f21	A4	Stand Bettenbelegung
+unt-f21	A4	Ich überlege, ob wir zu viel gemietet haben, wie stark sind unsere Häuser im Moment genutzt?
+unt-f21	A4	Von allen Betten, die wir zahlen, wie viele sind gerade belegt?
+unt-f21	A4	Wie hoch ist der Anteil der genutzten Schlafplätze zurzeit?
+unt-f21	A4	Gib mir für jedes Haus an, zu wie viel Prozent es momentan belegt ist.
+unt-f21	A4	Ist die Pension Probe besser ausgelastet als das Haus Muster?
+unt-f21	A4	Bevor wir ein weiteres Haus mieten, will ich die gegenwärtige Belegungsquote sehen.
+unt-f21	A4	Sag mir kurz, ob die Unterkünfte im Augenblick eher voll oder eher leer sind.
+unt-f21	A4	Kann man sagen, dass mehr als die Hälfte der Betten benutzt wird?
+unt-f21	A4	Wie viele von unseren zwanzig Schlafplätzen sind heute vergeben?
+unt-f21	A4	Wie effizient nutzen wir unsere Quartiere derzeit?
+unt-f21	A4	äh wie voll sind denn unsere häuser grad
+unt-f21	A4	wie viele betten sind belegt und wie viele nicht
+unt-f21	A4	sind wir ausgelastet bei den unterkünften
+unt-f21	A4	wie viel prozent sind belegt jetzt
+unt-f21	A4	äh ist die pension voll oder halb leer
+unt-f21	A4	wie siehts aus mit der belegung
+unt-f21	A4	nutzen wir die wohnungen gut aus
+unt-f21	A4	wie ausgelastet ist das haus muster heute
+unt-f21	A4	äh quote betten sag mal
+unt-f21	A4	stehen viele betten leer im moment
+unt-f21	A4	wia voll send unsre heiser
+unt-f21	A4	wia san de quartiere ausglast
+unt-f21	A4	wie voll sin de hüser em moment
+unt-f21	A4	wieviel better sin grad belegt
+unt-f21	A4	wie voll sind die buden jrade
+unt-f21	A4	send d unterkünft guat ausglaschtet
+unt-f21	A4	wo vull sünd uns hüser nu
+unt-f21	A4	current occupancy rate
+unt-f21	A4	haus voll oder leer wieviel
+unt-f21	A4	wia vui bettn san grod belegt
+unt-f22	A4	alle in Hanau untergebracht?
+unt-f22	A4	Testdorf Mannschaft Betten komplett
+unt-f22	A4	fehlt in Probeheim ein Zimmer
+unt-f22	A4	Schlafplätze Übungstal vollständig
+unt-f22	A4	hat in Modellingen jeder was
+unt-f22	A4	Musterstadt jemand ohne Bett
+unt-f22	A4	Betten für Beispielhausen genug
+unt-f22	A4	Truppe Hanau versorgt?
+unt-f22	A4	Unterbringung Testdorf lückenlos
+unt-f22	A4	Zimmercheck Probeheim
+unt-f22	A4	Morgen reisen die Leute nach Übungstal an, ist für jeden von ihnen ein Schlafplatz gebucht?
+unt-f22	A4	Schau nach, ob bei der Mannschaft in Modellingen einer ohne Zimmer dasteht.
+unt-f22	A4	Für Hanau sind sechs Leute eingeteilt, haben die auch sechs Betten?
+unt-f22	A4	Gibt es in Musterstadt jemanden, der arbeitet, aber nirgends eingebucht ist?
+unt-f22	A4	Bevor ich die Pension für Beispielhausen bestätige: sind damit alle Eingeteilten versorgt?
+unt-f22	A4	Prüf für die Baustelle Testdorf, ob Plan und Zimmer zusammenpassen.
+unt-f22	A4	Der Bauleiter in Probeheim meint, zwei Mann hätten kein Quartier, stimmt das?
+unt-f22	A4	Kann ich davon ausgehen, dass die Nachtschicht in Hanau komplett untergebracht ist?
+unt-f22	A4	Haben wir für die Leute in Übungstal alles gebucht, was sie zum Übernachten brauchen?
+unt-f22	A4	Sag mir, bei wem in Testdorf noch die Übernachtung fehlt.
+unt-f22	A4	äh haben in hanau alle ein bett
+unt-f22	A4	fehlt in testdorf noch einem das zimmer
+unt-f22	A4	sind die leute in probeheim alle untergebracht
+unt-f22	A4	hat da jeder was zum schlafen in übungstal
+unt-f22	A4	äh reicht das mit den betten für modellingen
+unt-f22	A4	ist in musterstadt einer ohne unterkunft
+unt-f22	A4	passt das in beispielhausen mit den zimmern für alle
+unt-f22	A4	die in hanau haben die alle was
+unt-f22	A4	äh wer in testdorf hat noch kein zimmer
+unt-f22	A4	sind für probeheim genug betten da für alle
+unt-f22	A4	hot in hanau jeder a bett
+unt-f22	A4	ham in übungstal olle a zimma
+unt-f22	A4	han en testdorf all e bett
+unt-f22	A4	hen se in modellingen all ebbes zum schlofe
+unt-f22	A4	ham in probeheim alle wat zum pennen
+unt-f22	A4	hot en teschtdorf jeder sei bett
+unt-f22	A4	hebbt se in hanau all en slaapplatz
+unt-f22	A4	does everyone in testdorf have a bed
+unt-f22	A4	hanau alle mann zimmer da?
+unt-f22	A4	fehlt in musterstadt no oim s bett
+unt-f23	A4	Mitbewohner von Joris
+unt-f23	A4	wer teilt sich das Zimmer mit Bruno
+unt-f23	A4	Zimmergenosse Dario
+unt-f23	A4	Alba wohnt mit wem
+unt-f23	A4	Haus von Arvid, wer noch
+unt-f23	A4	Cleos Mitbewohner
+unt-f23	A4	wer schläft bei Linus im Zimmer
+unt-f23	A4	WG von Lasse
+unt-f23	A4	gleiche Unterkunft wie Gesa
+unt-f23	A4	Kira und wer noch
+unt-f23	A4	Enno hat Fieber, wer teilt mit ihm die Wohnung und könnte sich angesteckt haben?
+unt-f23	A4	Hanno macht nachts Lärm, sagen seine Mitbewohner, wer ist das alles?
+unt-f23	A4	Ich erreiche Piet nicht, welcher Kollege wohnt mit ihm im selben Haus?
+unt-f23	A4	Mit welchen Leuten ist Nico zurzeit in einer Unterkunft?
+unt-f23	A4	Oda möchte lieber mit einer Frau zusammen wohnen, wer ist gerade bei ihr im Quartier?
+unt-f23	A4	Wer hat das zweite Bett in dem Zimmer, in dem Ida schläft?
+unt-f23	A4	Können Elif und Mila sich ein Auto teilen, wohnen die beiden im gleichen Haus?
+unt-f23	A4	Sverre hat den Schlüssel verloren, wer von seinen Mitbewohnern kann ihm aufmachen?
+unt-f23	A4	Sag mir die Namen der Kollegen, die mit Max unter einem Dach leben.
+unt-f23	A4	Bruno will umziehen, neben wem wohnt er denn im Moment?
+unt-f23	A4	äh mit wem wohnt denn der joris zusammen
+unt-f23	A4	wer ist mit dem dario im zimmer
+unt-f23	A4	der arvid wer ist da noch in der wohnung
+unt-f23	A4	äh wohnt die cleo allein oder mit wem
+unt-f23	A4	wer ist bei dem linus noch mit im haus
+unt-f23	A4	wen hat der enno als mitbewohner
+unt-f23	A4	mit wem teilt sich die kira das zimmer
+unt-f23	A4	sind der piet und der nico in einer wohnung
+unt-f23	A4	äh wer schläft noch da wo der hanno schläft
+unt-f23	A4	der lasse mit wem ist der untergebracht
+unt-f23	A4	mit wem wohnt n dr joris zsamma
+unt-f23	A4	mit wem haust da bruno zam
+unt-f23	A4	met wem wonnt dä dario zosamme
+unt-f23	A4	wer isch no beim arvid em zimmer
+unt-f23	A4	mit wem hockt der enno uff eener bude
+unt-f23	A4	wer wohnt n no beim linus
+unt-f23	A4	mit wokeen wahnt de piet tosamen
+unt-f23	A4	who shares the room with cleo
+unt-f23	A4	oda zimmer mit wer
+unt-f23	A4	wea is no in da wohnung vom hanno
+unt-f24	A4	billigeres Quartier
+unt-f24	A4	Preisvergleich Pensionen
+unt-f24	A4	welches Haus kostet weniger
+unt-f24	A4	Haus Muster oder Übungsblick, Preis
+unt-f24	A4	günstigste Bleibe
+unt-f24	A4	wo schlafen wir am billigsten
+unt-f24	A4	teuerste gegen billigste Unterkunft
+unt-f24	A4	Wohnung oder Pension, was spart
+unt-f24	A4	preiswertere Wohnung
+unt-f24	A4	Kostenvergleich Häuser
+unt-f24	A4	Ich kann die Leute entweder in die Pension Probe oder ins Haus Muster legen, wo zahlen wir weniger?
+unt-f24	A4	Vergleiche mir bitte die Preise unserer Unterkünfte und sag mir, welche am wenigsten kostet.
+unt-f24	A4	Lohnt es sich, von der Pension in die Wohnung Modell zu wechseln, vom Geld her?
+unt-f24	A4	Bei gleicher Bettenzahl, welches unserer Häuser ist das preiswerteste?
+unt-f24	A4	Der Chef sagt, die Pension sei zu teuer, gibt es bei uns etwas Günstigeres?
+unt-f24	A4	Wenn nur der Preis zählt, für welches Quartier soll ich mich entscheiden?
+unt-f24	A4	Was ist der Preisunterschied zwischen Haus Übungsblick und Wohnung Modell?
+unt-f24	A4	Stell die Unterkünfte nach Kosten auf, die billigste ganz oben.
+unt-f24	A4	Pro Kopf gerechnet, wo sind wir besser dran, im Haus oder in der Pension?
+unt-f24	A4	Welche der beiden Pensionen nimmt den kleineren Betrag?
+unt-f24	A4	äh welche pension ist denn günstiger
+unt-f24	A4	haus muster oder wohnung modell was ist billiger
+unt-f24	A4	wo kommen wir billiger weg beim schlafen
+unt-f24	A4	ist die pension teurer als das haus
+unt-f24	A4	äh welche ist die billigste von unseren unterkünften
+unt-f24	A4	was kostet weniger übungsblick oder probe
+unt-f24	A4	wo zahlen wir am wenigsten fürs bett
+unt-f24	A4	gibts was günstigeres als die pension
+unt-f24	A4	äh vergleich mal die preise von den häusern
+unt-f24	A4	sollen die lieber ins haus muster weil das weniger kostet
+unt-f24	A4	welche pension isch billiger
+unt-f24	A4	wos is günstiger, de wohnung oda de pension
+unt-f24	A4	welche pension es bellijer
+unt-f24	A4	wo schlofe mr am billigschte
+unt-f24	A4	wat is billiger, det haus oder die pension
+unt-f24	A4	isch s haus muschter gonstiger wie d wohnung
+unt-f24	A4	wat is billiger, dat huus oder de pension
+unt-f24	A4	which lodging is cheaper
+unt-f24	A4	pension haus was weniger euro
+unt-f24	A4	wo kemma billiga unter
