@@ -2,7 +2,7 @@
 import { berlinTagPlus } from "../../../dates.js";
 const CONTROLLING = new Set(["rentab", "statkosten", "statzuord", "monat"]), QUARTAL = { 1: "02", 2: "05", 3: "08", 4: "11" };
 /** Der Reiter, auf dem der Betrag steht (gemessen in der App mit scripts/josan-handeln-1223/geld-schirm.mjs). */
-const REITER = { "unt-f10": ["unterkunft", "vertraege"], "unt-f4": ["unterkunft", "vertraege"], "unt-f17": ["unterkunft", "vertraege"] };
+const REITER = { "unt-f10": ["unterkunft", "vertraege"], "unt-f4": ["unterkunft", "vertraege"], "unt-f17": ["unterkunft", "vertraege"], "unt-f20": ["unterkunft", "vertraege"] };
 /** Ein anderer Schirm zeigt den Betrag : die Kosten je Position stehen in der Zuordnung, die Rechnungen im Leistungsnachweis unter « Rechnung ». Nur, wenn das Profil ihn hat. */
 const SCHIRM = { "wi-f33": { view: "statzuord" }, "wi-f10": { view: "ln", unteransicht: "rechnung" }, "wi-f14": { view: "ln", unteransicht: "rechnung" }, "wi-f30": { view: "ln", unteransicht: "rechnung" }, "mat-f22": { view: "material", matSeg: "bestand" } };
 const tage = (von, bis) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / 86400000) + 1;
