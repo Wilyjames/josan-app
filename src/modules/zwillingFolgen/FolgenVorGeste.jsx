@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
-import { imLeerlauf } from "../../lib/imLeerlauf.js";
+import { imLeerlauf } from "../../lib/imLeerlauf.js"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
@@ -164,7 +164,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
 export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, onZurueck = null, weitergeben = null, fristPflicht = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
-  const schluessel = gesteSchluessel(q);
+  const schluessel = gesteSchluessel(q), da1226 = useWerDaNr();
   const [erg, setErg] = useState({ k: "", e: undefined }), [auf, setAuf] = useState(false), [weiter, setWeiter] = useState(""), [fristWert, setFristWert] = useState(""), [hinweis, setHinweis] = useState(""), lauf = useRef(0);
   useEffect(() => {
     if (!schluessel) return undefined;
@@ -181,7 +181,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     const halt = imLeerlauf(los, 1500);   // après l'affichage : le bouton du geste est déjà là
     return () => { lebt = false; if (typeof halt === "function") halt(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schluessel, rechnen, jetzt]);
+  }, [schluessel, rechnen, jetzt, da1226]);
   // la note (« Grund angeben ») s'en va dès que la personne écrit
   useEffect(() => { if (!hinweis) return undefined; const weg = () => setHinweis(""); document.addEventListener("input", weg, { once: true }); return () => document.removeEventListener("input", weg); }, [hinweis]);
   const e = erg.k === schluessel ? erg.e : undefined;

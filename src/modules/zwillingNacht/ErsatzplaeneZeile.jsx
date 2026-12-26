@@ -6,7 +6,7 @@
 //   · « Ansehen » : une ligne par panne qui ouvre des heures : qui tombe, ce que cela ouvre, ce que le plan fait, son état.
 //  Rien n'est écrit, aucun message ne part. Clé éteinte, ou profil sans le Wochenplan : ce composant ne rend rien et ne lit rien.
 // ============================================================
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
 import VorschlagMarke from "../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag, NICHT_EINGETRAGEN } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
@@ -107,7 +107,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   // le souvenir de l'appareil, lu une fois à l'ouverture, avec l'heure de cette ouverture
   const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(merkWer(wer), morgenVon(ms)) : null }; });
   const [geteilt, setGeteilt] = useState(null), [laeuft, setLaeuft] = useState(true);   // laeuft : faux quand cet appareil ne peut pas calculer (l'état du plan n'y est pas)   // lot 4a : le résultat qu'un autre bureau a déjà calculé
-  const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [sc, setSc] = useState(null), mitSchon = an && schonAn();
+  const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [sc, setSc] = useState(null), mitSchon = an && schonAn(), da1226 = useWerDaNr();
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
@@ -136,7 +136,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); if (halt2) halt2(); };
-  }, [an, wer, holen, jetzt, teilen, start.ms]);
+  }, [an, wer, holen, jetzt, teilen, start.ms, da1226]);
   // lot 3 : la semaine part seulement quand demain est à l'écran, de nouveau au repos
   const da = !!erg;
   useEffect(() => {
@@ -147,7 +147,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [mitWoche, da, holenWoche, jetzt]);
+  }, [mitWoche, da, holenWoche, jetzt, da1226]);
   // lot 2c : ce qui est déjà tombé, dès que demain est à l'écran ; relu quand la carte « Ersatz jetzt entscheiden » vient de changer le plan (lot 6f)
   const getan = useSyncExternalStore(eiltGetanAbonnieren, eiltGetan, eiltGetan);
   useEffect(() => {
@@ -159,7 +159,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
       const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f({ ...(jetzt == null ? {} : { jetzt }), ...(weeks ? { weeks } : {}) }); if (lebt && r && r.gelesen) setSc(r);
     } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
     return () => { lebt = false; };
-  }, [mitSchon, da, holenSchon, jetzt, getan]);
+  }, [mitSchon, da, holenSchon, jetzt, getan, da1226]);
   // lot 6c : au niveau 4, ce que Wily ne peut plus annoncer à temps monte devant « Bei dir » ; relu chaque minute, l'heure avance
   useEffect(() => {
     if (!sc) return undefined;

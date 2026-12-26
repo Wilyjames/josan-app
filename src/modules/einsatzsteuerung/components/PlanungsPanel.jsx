@@ -19,7 +19,7 @@
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { Fragment, useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand, nachweiseOffenText } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
-import "../wochenplanMitte1224.css"; import { tt } from "../../../i18n.js";
+import "../wochenplanMitte1224.css"; import { useWerDaNr } from "../../../lib/verfuegbarkeit/useWerDa1226.js"; import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
@@ -158,8 +158,8 @@ export default function PlanungsPanel({
 
   // Le même brouillon, sur la semaine, un jour, une Schicht ou une ligne.
   // `umfang` : { art:"woche"|"tag"|"schicht"|"baustelle", tage?, kaesten?, d?, baustelle? }.
-  const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
-    setStand({});
+  const vorschlagen = async (umfang = { art: "woche" }, nochmal = false) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
+    if (!nochmal) setStand({});
     const u = umfang && umfang.art ? umfang : { art: "woche" }; const nr = ++laufNr.current;
     const bauen = !smart ? () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null })
       : async () => inRuhe(vorschlagLauf({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null, richter: await richterHolen({ matrix }) }), { abgebrochen: () => nr !== laufNr.current });
@@ -171,6 +171,7 @@ export default function PlanungsPanel({
   };
   const umfang = entwurf && entwurf.tag === wochenTag ? entwurf.umfang : null;
   useEffect(() => { if (smart && entwurf && entwurf.rechnet && !laufNr.current) vorschlagen(entwurf.umfang); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- S6 : le brouillon retrouvé, une fois
+  const da1226 = useWerDaNr(), da1226Alt = useRef(da1226); useEffect(() => { if (da1226Alt.current === da1226) return; da1226Alt.current = da1226; if (entwurf && entwurf.tag === wochenTag && (entwurf.r || entwurf.rechnet)) vorschlagen(entwurf.umfang, true); }, [da1226]);   // eslint-disable-line react-hooks/exhaustive-deps -- « Wer ist da? » : ein neues Wort, der offene Vorschlag rechnet neu ; was schon übernommen ist, bleibt rücknehmbar
   const umfangText = (u) => {
     if (!u || u.art === "woche") return tt("die ganze Woche");
     const tag = u.d != null && week ? tagText(isoAus(week, u.d), sprache) : "";

@@ -24,7 +24,7 @@ import { nachtProbeAn } from "../../zwillingNacht/schalter.js";
 import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
 import { planVon, profilVon, zeitVon } from "./quellen.js";
 import { einstellungAbonnieren } from "../../zwillingRegler/leitstand/einstellungSofort1225.js";
-import { useRechtStand } from "./rechtStand.js";
+import { useRechtStand } from "./rechtStand.js"; import { useWerDaNr } from "../../../lib/verfuegbarkeit/useWerDa1226.js"; import { werDaNr } from "../../../lib/verfuegbarkeit/wirksam1226.js";
 
 /** L'onglet « Smart » ouvert : plus vieux que cela, on refait (comme la liste, kern/faelle.js) ; ailleurs, passé une heure, ce n'est plus montré. */
 export const FRISCH_MS = 5 * 60000, STILL_MS = 60 * 60000;
@@ -67,7 +67,7 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
   const setz = (neu) => { S = neu; for (const f of [...hoerer]) f(); };
   const setzTeil = (wer, id, x) => { if (S.wer === wer) setz({ ...S, teile: { ...S.teile, [id]: { ...S.teile[id], ...x } } }); };
   const an = (t, o) => { try { return t.an(o) === true; } catch { return false; } };
-  const faellig = (t, o) => { const x = S.teile[t.id]; if (!x || x.um == null || vorbei(x, uhr())) return true; const alter = uhr() - x.um; return alter >= o.frisch || (!!t.vomPlan && x.plan !== o.plan && alter >= RUHE_MS); };
+  const faellig = (t, o) => { const x = S.teile[t.id]; if (!x || x.um == null || vorbei(x, uhr()) || (!!t.vomPlan && (x.da || 0) !== werDaNr())) return true; const alter = uhr() - x.um; return alter >= o.frisch || (!!t.vomPlan && x.plan !== o.plan && alter >= RUHE_MS); };
   const los = (id) => { const h = folge.get(id); folge.delete(id); if (h) Promise.resolve(h).then((f) => { if (typeof f === "function") f(); }, () => {}); };
   async function lauf() {
     laeuft = true;
@@ -79,8 +79,8 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
         let weeks; for (const t of dran) {
           if (S.wer !== o.wer) break;
           if (t.vomPlan && weeks === undefined) { try { weeks = await nachziehen(o.plan); } catch { weeks = Array.isArray(o.plan) ? o.plan : null; } }
-          let wert = null; try { wert = await t.holen({ ...o, weeks: weeks || null, uhr, jetzt: uhr() }); } catch (e) { console.warn(`[smart] ${t.id} nicht gelesen`, e); }
-          setzTeil(o.wer, t.id, { stand: wert ? "da" : "nicht", wert, um: uhr(), plan: o.plan });
+          const da = werDaNr(); let wert = null; try { wert = await t.holen({ ...o, weeks: weeks || null, uhr, jetzt: uhr() }); } catch (e) { console.warn(`[smart] ${t.id} nicht gelesen`, e); }
+          setzTeil(o.wer, t.id, { stand: wert ? "da" : "nicht", wert, um: uhr(), plan: o.plan, ...(da ? { da } : {}) });
         }
       }
     } finally { laeuft = false; }
@@ -112,7 +112,7 @@ const VOM_PLAN = new Set(TEILE.filter((t) => t.vomPlan).map((t) => t.id));
 /** Hors de l'onglet « Smart », ce qui a été calculé ne vaut que s'il vaut encore EN ENTIER : tout est lu, depuis moins d'une heure, sur le plan de maintenant, et aucune Frist n'est passée. Sinon rien : ni ligne ni nombre. PUR. */
 export function nochGueltig(teile, { plan = null, jetzt }) {
   const l = Object.entries(teile || {});
-  return l.length && l.every(([id, x]) => x.stand !== "laedt" && jetzt - x.um < STILL_MS && !vorbei(x, jetzt) && (!VOM_PLAN.has(id) || x.plan === plan)) ? teile : LEER.teile;
+  return l.length && l.every(([id, x]) => x.stand !== "laedt" && jetzt - x.um < STILL_MS && !vorbei(x, jetzt) && (!VOM_PLAN.has(id) || (x.plan === plan && (x.da || 0) === werDaNr()))) ? teile : LEER.teile;
 }
 
 /** La prochaine heure où une pièce cesse d'être vraie ; aucune : null. */
@@ -124,7 +124,7 @@ export const naechsteFrist = (teile) => { const l = Object.values(teile || {}).m
 export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
   useRechtStand();
   const profil = profilVon(ctx), wer = profil ? werVonAkteur() : "", plan = planVon(ctx)().weeks || null, minute = Math.floor(zeitVon(ctx).getTime() / 6e4);
-  const S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [nun, setNun] = useState(0), jetzt = Math.max(minute * 6e4, nun), frist = S.wer === wer ? naechsteFrist(S.teile) : null;
+  const da1226 = useWerDaNr(), S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [nun, setNun] = useState(0), jetzt = Math.max(minute * 6e4, nun), frist = S.wer === wer ? naechsteFrist(S.teile) : null;
   useEffect(() => {
     if (frist === null) return undefined;
     const t = setTimeout(() => setNun(Date.now()), Math.min(Math.max(0, frist - Date.now()) + 50, 2 ** 31 - 1)); return () => clearTimeout(t);   // un rien après : jamais une minuterie en avance
@@ -132,7 +132,7 @@ export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
   useEffect(() => {
     if (!offen || halt || !profil || (typeof document !== "undefined" && document.hidden)) return undefined;
     return imLeerlauf(() => { SMART.holen({ wer, profil, plan }); }, 800);
-  }, [offen, halt, profil, wer, plan, jetzt]);
+  }, [offen, halt, profil, wer, plan, jetzt, da1226]);
   useEffect(() => (offen ? () => SMART.still() : undefined), [offen]);
   useEffect(() => (offen ? einstellungAbonnieren(() => { SMART.nochmal(TEILE.map((t) => t.id)); }) : undefined), [offen]);   // REGLER-100 (25.12.) : un délai, un seuil réglé ici ou ailleurs : Smart recalcule
   const teile = useMemo(() => (S.wer !== wer ? LEER.teile : offen ? S.teile : nochGueltig(S.teile, { plan, jetzt })), [S, wer, offen, plan, jetzt]);
@@ -144,9 +144,9 @@ export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
 export function usePlanHier(ctx, an) {
   useRechtStand();
   const profil = profilVon(ctx), wer = profil ? werVonAkteur() : "", plan = planVon(ctx)().weeks || null, jetzt = zeitVon(ctx).getTime(), darf = !!an && !!wer && besterPlanVorSendenAn() && siehtPlan();
-  const S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [gefragt, setGefragt] = useState(false), x = S.wer === wer ? S.teile.plan : null;
+  const da1226 = useWerDaNr(), S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [gefragt, setGefragt] = useState(false), x = S.wer === wer ? S.teile.plan : null;
   const fragen = useEffectEvent(() => { SMART.holen({ wer, profil, plan, frisch: STILL_MS, nur: ["plan"] }); setGefragt(true); });
-  useEffect(() => { if (!darf) return undefined; const ab = imLeerlauf(() => fragen(), 800); return () => { if (typeof ab === "function") ab(); setGefragt(false); }; }, [darf, wer]);
+  useEffect(() => { if (!darf) return undefined; const ab = imLeerlauf(() => fragen(), 800); return () => { if (typeof ab === "function") ab(); setGefragt(false); }; }, [darf, wer, da1226]);
   const wert = darf && x && x.stand === "da" && Object.keys(nochGueltig({ plan: x }, { plan, jetzt })).length ? x.wert : null;
   return { wert, laedt: darf && !wert && (!gefragt || !x || x.stand === "laedt") };
 }

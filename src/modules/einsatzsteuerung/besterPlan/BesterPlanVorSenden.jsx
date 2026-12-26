@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import VorschlagMarke from "../../gemeinsam/VorschlagMarke1226.jsx"; import { alsVorschlag } from "../../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { imLeerlauf } from "../../../lib/imLeerlauf.js";
+import { imLeerlauf } from "../../../lib/imLeerlauf.js"; import { useWerDaNr } from "../../../lib/verfuegbarkeit/useWerDa1226.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn, besterPlanWocheAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, ohneFunktionSicht, ohneNachweise, montagHeute, heuteBerlin } from "./sicht.js";
@@ -145,7 +145,7 @@ export default function BesterPlanVorSenden({ week, darf, lage = null, onSoSende
   const [beimStart] = useState(() => Date.now()), nun = jetzt == null ? beimStart : jetzt;   // l'heure se lit une fois, au montage : le rendu reste pur
   const wochenMontag = useMemo(() => { try { const m = an ? String(montagVon(week)) : "", h = montagHeute(nun); return m && (m === h || (m > h && besterPlanWocheAn())) ? m : ""; } catch { return ""; } }, [an, week, nun]);
   const dieseWoche = !!wochenMontag, kommend = dieseWoche && wochenMontag !== montagHeute(nun);
-  const [ergRoh, setErg] = useState(null), erg = ergRoh && ergRoh.fuer === wochenMontag ? ergRoh : null, [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0);
+  const [ergRoh, setErg] = useState(null), erg = ergRoh && ergRoh.fuer === wochenMontag ? ergRoh : null, [auf, setAuf] = useState(false), [aus, setAus] = useState(() => new Set()), lauf = useRef(0), da1226 = useWerDaNr();
   useEffect(() => {
     if (!dieseWoche) return undefined;   // une autre semaine : rien ne se montre (plus bas), rien n'est à effacer
     const nr = ++lauf.current; let lebt = true;
@@ -157,7 +157,7 @@ export default function BesterPlanVorSenden({ week, darf, lage = null, onSoSende
     };
     const halt = imLeerlauf(los, 2500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [dieseWoche, kommend, wochenMontag, week, rechnen, jetzt]);
+  }, [dieseWoche, kommend, wochenMontag, week, rechnen, jetzt, da1226]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "", kommend }) : null), [erg, week, kommend]);
   const ohne = useMemo(() => { try { return dieseWoche ? ohneFunktionSicht(schichtenOhneFunktion(week), { heute: heuteBerlin(nun), kommend }) : null; } catch { return null; } }, [dieseWoche, kommend, week, nun]);
   const senden = useMemo(() => { try { return dieseWoche && erg && lage && folgenVorGesteAn() ? sendenSicht(erg.V, planSendenImpakt({ lage })) : null; } catch { return null; } }, [dieseWoche, erg, lage]);

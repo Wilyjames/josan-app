@@ -6,7 +6,7 @@
 //   · Die Rechte liest ausfuehren.js noch einmal ; die Türen kommen erst beim Druck.
 //  Der Schalter (schalter.js#loestAn) steht bei dem, der das hier hinsetzt : ohne Lösung zeichnet es nichts, dann bleibt der Knopf von gestern.
 // ============================================================
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
 import VorschlagMarke from "../../modules/gemeinsam/VorschlagMarke1226.jsx"; import { NICHTS_GETAN, PLAN_UNVERAENDERT, alsVorschlag } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
@@ -106,7 +106,7 @@ export const ersterSatz = (t) => { const m = /^(.*?\p{L}{4,}[)“"]?\.)\s+(\p{Lu
 const KNOPF_LANG = 26;
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", zuerst = "", einzeln = false, einzelheiten = null, wirkungen = null, geht: vorab = null, tueren }) {
-  const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
+  const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer), da1226 = useWerDaNr();
   const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(() => weiterLesen(ort)), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: vorab }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState(""), [mehrAuf, setMehrAuf] = useState(false), [liest, setLiest] = useState(!klein && !!tueren.machbarLesen);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), lesenWieder = () => wiederSatz(ursache, dinge), fremd = useSyncExternalStore(erledigtAbonnieren, lesenWieder, lesenWieder), [merk, setMerk] = useState(() => merkzettel(wer)) /* der Zettel dieser Zeichnung : kein Knopf springt */, vonHand = useRef(false), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht, gelernt: merk }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage, merk]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
@@ -119,7 +119,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     const kann = tueren.machbarLesen ? tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {}) : null, fertigGelesen = () => { if (da) setLiest(false); }, uhr = setTimeout(fertigGelesen, 600);   // 25.12. (JUMEAU-2) : bis gelesen ist, was hier geht, höchstens 0,6 Sekunden, sind die Knöpfe noch nicht zu sehen : keiner wechselt unter dem Finger
     Promise.all([vor, kann]).then(fertigGelesen, fertigGelesen);
     return () => { da = false; clearTimeout(uhr); };
-  }, [klein, ursache, dinge, wer.drole, tueren, runde]);
+  }, [klein, ursache, dinge, wer.drole, tueren, runde, da1226]);
 
   // Das Gedächtnis des Kontos kommt vielleicht erst nach der Zeichnung an (erste Öffnung auf diesem Gerät) : dann gilt es noch, solange hier niemand gedrückt hat.
   useEffect(() => { if (klein) return undefined; let da = true; speicherWarten().then(() => { if (da && !vonHand.current && !amWerk.current) setMerk((alt) => { const neu = merkzettel(wer); return JSON.stringify(neu) === JSON.stringify(alt) ? alt : neu; }); }); return () => { da = false; }; }, [klein, wer.drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- einmal je Zeichnung

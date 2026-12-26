@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
-import { imLeerlauf } from "../../lib/imLeerlauf.js";
+import { imLeerlauf } from "../../lib/imLeerlauf.js"; import { useWerDaNr } from "../../lib/verfuegbarkeit/useWerDa1226.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { FolgenZeile, rechteJetzt, geldVon, wegWort, Getan } from "./FolgenVorGeste.jsx";
 import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun } from "./direkt.js";
@@ -18,7 +18,7 @@ import { tageKurz } from "../../lib/tageKurz1224.js"; import { zweiOrteKommend, 
 const keinEintrag = (x) => !/^Im Wochenplan eintragen/.test(String((x && x.text) || ""));
 /** Le calcul après l'affichage, une fois par empreinte. → { e } : undefined (en route) | null (pas lu, ou pas le droit) | { sicht, r, stand, titelVon } */
 function useNachher(schluessel, laden, R) {
-  const [erg, setErg] = useState({ k: null, e: null }), lauf = useRef(0);
+  const [erg, setErg] = useState({ k: null, e: null }), lauf = useRef(0), da1226 = useWerDaNr();
   useEffect(() => {
     if (schluessel == null || !R.lesen) return undefined;
     const nr = ++lauf.current; let lebt = true;
@@ -29,7 +29,7 @@ function useNachher(schluessel, laden, R) {
     }, 1500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schluessel, R]);
+  }, [schluessel, R, da1226]);
   const e = !R.lesen || schluessel == null ? null : erg.k === schluessel ? erg.e : undefined;
   const plan = useMemo(() => (e && e.r && e.sicht.art === "folgen" && e.sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
   // « Im Wochenplan eintragen » : le moteur le dit quand il ne connaît personne à remplacer ; c'est le pas lui-même, déjà nommé au-dessus (et la feuille le fait) — pas une deuxième tâche
