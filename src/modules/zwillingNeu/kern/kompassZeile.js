@@ -9,6 +9,8 @@ const s = (x) => String(x ?? "").trim();
 export const FERTIG = Object.freeze({
   schicht_problem: "Das Problem ist geklärt und die Schicht trägt es nicht mehr.",
   schicht_unbestaetigt: "Die Person hat die Schicht bestätigt oder abgelehnt.",
+  pflicht_vor_einsatz: "Ein gültiger Nachweis liegt für alle geplanten Tage vor.",
+  nachweis_laeuft_ab: "Der neue Nachweis ist hinterlegt und gilt für alle geplanten Schichten.",
   dokument_auffaelligkeit: "Die nächste Prüfung der Dokumente findet nichts mehr.",
   kette_schritt_wartet: "Der Schritt ist erledigt.",
   ablauf: "Der Schritt ist erledigt.",
