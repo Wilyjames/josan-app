@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/169228805995/scratchpad; cd ${2:-$S/basis}; cp $S/_schicht2.test.js src/__tests__/ma2-sprache-1224/_schicht.test.js; W=$1 env -u NODE_USE_ENV_PROXY timeout 500 npx vitest run src/__tests__/ma2-sprache-1224/_schicht.test.js -t "^x" 2>&1 | grep -aE "Tests|Error"; rm src/__tests__/ma2-sprache-1224/_schicht.test.js; cut -c1-500 $1.aus
