@@ -148,7 +148,13 @@ function scheinDort(x, lies) {
   const F = x.q.fuhrpark.fuehrerscheine || {}, ma = (n) => aktive(x).find((m) => gleicherName(m.name, n)), bis = (n) => { const m = ma(n), e = m && F[m.id]; return e ? T10(e.gueltigBis) || "offen" : ""; }, ja = L.filter((n) => bis(n) && (bis(n) === "offen" || bis(n) >= x.heute));
   return satz(`${x.f.baustelle}: ${ja.length ? `${ja.length} von ${zahlWort(L.length, "Person", "Personen")} ${ja.length === 1 ? "hat" : "haben"} einen gültigen Führerschein eingetragen` : "Bei niemandem dort ist ein gültiger Führerschein eingetragen"}.`, L.map((n) => ({ text: `${n}: ${!bis(n) ? "nicht eingetragen" : bis(n) === "offen" ? "eingetragen, ohne Ablaufdatum" : `${bis(n) >= x.heute ? "gültig bis" : "abgelaufen am"} ${datum(bis(n))}`}`, ziel })), { ziel, max: 20, grenze: "Gemeint sind die Leute, die dort in den nächsten 14 Tagen im Plan stehen." });
 }
+/** « Was hat uns das Material im November gekostet » : die Zeile Material vorn, und wenn keine da ist, steht das vorn. */
+function nurMaterial(x, a) {
+  if (!sagt(x, /kosten\s+für\s+material/iu) || !a || a.gemessen === false || !/€/u.test(txt(a.kopf))) return a; const z = liste(a.zeilen).filter((e) => /material/iu.test(txt(e.text))), wort = txt(a.kopf).split(":")[0];
+  return { ...a, kopf: z.length ? `${wort}, ${z.map((e) => txt(e.text)).join(", ")}.` : `${wort}: Für Material sind keine Kosten eingetragen.`, kern: undefined, zeilen: [{ text: `Alle Kosten: ${txt(a.kopf)}` }, ...liste(a.zeilen).filter((e) => !z.includes(e))] };
+}
 const ZUSATZ = {
+  "wi-f9": (x, lies) => nurMaterial(x, lies(x)),
   "pers-f34": ohneUrlaub, "plan-f8": abwesendJeTag, "pro-f16": nachtragFrage, "fz-f4": scheinDort,
   "pers-f32": krankGenau, "pers-f33": urlaubMitStand, "pers-f36": aufLehrgang, "plan-f50": fuerKunde, "pers-f14": ausserPerson, "ln-f1": nurProjekt,
   "wi-f13": (x, lies) => kundeAnteil(x) || gewinnJeKunde(x) || lies(x),

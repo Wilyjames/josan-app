@@ -18,7 +18,7 @@ const kwVon = (d) => isoWeek(new Date(`${d}T12:00:00Z`));
 /** Satz → { t, P, O, T, W, U, F } : t trägt an jeder Stelle ein Zeichen, die Listen stehen in der Reihenfolge des Satzes. */
 export function zerlegen(roh, { welt, jetzt }) {
   const heute = berlinTag(jetzt), montag = berlinTagPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7)), funde = [];
-  let s = ` ${mitKuerzel(zugehoert(roh, welt)).toLowerCase().replace(/[„“"»«]/gu, " ")} `.replace(/\s+/gu, " ");
+  let s = ` ${mitKuerzel(zugehoert(String(roh == null ? "" : roh).replace(/(^|\s)lässt(?=[\s,.?!]|$)/giu, "$1§lt§"), welt).replace(/§lt§/gu, "lässt")).toLowerCase().replace(/[„“"»«]/gu, " ")} `.replace(/\s+/gu, " ");
   const nimm = (re, art, wert) => { s = s.replace(re, (...a) => { const x = wert(a); if (x == null || x === false) return a[0]; const l = x.vor != null ? x.l : Array.isArray(x) ? x : [x]; return `${x.vor != null ? x.vor : /^\s/u.test(a[0]) ? " " : ""}${l.map((y) => { funde.push([art, y]); return `§${art}${funde.length - 1}§`; }).join(" bis ")}${/\s$/u.test(a[0]) ? " " : ""}`; }); };
   /** Wie `nimm`, aber die erste Gruppe bleibt stehen (kein « lookbehind » : Safari vor 16.4 lädt die Datei dann nicht). */
   const nach = (re, art, wert) => nimm(re, art, (a) => { const x = wert([a[0], ...a.slice(2)]); return x == null || x === false ? null : { vor: a[1], l: Array.isArray(x) ? x : [x] }; });

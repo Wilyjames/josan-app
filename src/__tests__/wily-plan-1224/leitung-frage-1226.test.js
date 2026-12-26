@@ -67,5 +67,6 @@ describe("vierte Runde", () => {
   ])("« %s »", (q, re) => { expect(f(q)).toMatch(re); });
   it("kommt sie wieder : Abwesenheit und Plan", () => { expect(f("kommt die gesa am montag wieder oder muss ich ohne sie los", "teamleiter")).toEqual(["⇢plan-f8 Ist Gesa Platzhalter am 28.12.2026 abwesend", "Wo arbeitet Gesa Platzhalter am 28.12.2026?"]); });
   it.each(["Gib dem Arvid zwei Paar Sicherheitsschuhe", "Arvid hat zwei Paar Sicherheitsschuhe bekommen", "Arvid hat heute einen Helm bekommen, trag das ein", "Enno ist krank bis Freitag", "Nico kommt am Montag wieder", "Piet hat gekündigt zum 31.01.", "Der Kunde hat den Nachtrag abgelehnt"])("Auftrag oder Meldung bleibt : « %s »", (q) => { expect(f(q)).toBe(null); });
+  it("« lässt » ist nicht Lasse", () => { const w2 = { data: { ...welt.data, stammdaten: { mitarbeiter: [...welt.data.stammdaten.mitarbeiter, { id: "l", name: "Lasse Attrappe" }] } } }; expect(leitungFrage("Welcher Kunde lässt uns am längsten aufs Geld warten?", { welt: w2, jetzt, kontext: { drole: "chefin" } })).toMatch(/wi-f14/); });
   it("« grad » ist kein Wetter", async () => { const { planReden } = await import("../../modules/assistent/voll1224/planReden1225.js"); expect(String(planReden("Welche Leute fehlen grad?", { welt, jetzt, kontext: { drole: "chefin" } }))).not.toMatch(/Wetter/); });
 });
