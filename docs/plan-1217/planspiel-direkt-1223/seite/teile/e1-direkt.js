@@ -135,7 +135,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       : `<button class="dng" data-do="dstand" title="${F.map(q => q.was).join(', ') + ': nicht gelesen'}">${ico('warn')}<span>${fe}</span></button>` : '')
       + (nr ? `<button class="dnb" data-do="dstand" title="Eine Änderung ist angekommen. Ein Teil der Zahlen wird gerade nachgerechnet."><i></i><span>wird nachgerechnet</span></button>` : '')
       + (FEHL ? `<span class="dng" title="Stand ${K.stand(FEHL)} konnte nicht gezeigt werden">${ico('warn')}<span>Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span></span>` : '')
-      + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${ico('bell')}<span>${w <= NEUMAX ? zahl(w, 'Änderung', 'Änderungen') : 'Neues'} ansehen</span></button>` : '');
+      + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas" aria-label="${w <= NEUMAX ? zahl(w, 'Änderung', 'Änderungen') : 'Neues'} ansehen">${ico('bell')}<span>${w <= NEUMAX ? zahl(w, 'Änderung', 'Änderungen').replace(/^(\S+) (.*)$/, '<b>$1</b><i> $2') : '<b></b><i>Neues'} ansehen</i></span></button>` : '');
     if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = 'direkt d-' + l.k + (da ? ' dwartet' : '');
     /* Kommt der Knopf „Änderungen ansehen“ oder geht er, rücken die Schilder der Stadt einmal zur Seite: Er verdeckt nichts (schilder in teile/a3-karte.js) */
     const kw = da ? 'da' : w ? 'was' : ''; if ((b._k || '') !== kw) { b._k = kw; if (window.FERTIG && !S.haus && !$('welt').classList.contains('flug')) { if (TIPP) karteBald(); else lage(); } }

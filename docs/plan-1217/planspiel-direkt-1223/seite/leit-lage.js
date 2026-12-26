@@ -33,17 +33,21 @@ const LEITL = (() => {
   const folgeT = f => { const t = gross(UEBER.folge(f)), m = /(\d+) Personen?/.exec(LAGE.von(f).warum || ''); return m && KLAR.gruppe(f) > 0 ? t.replace(/\d+ Personen?/, zahl(+m[1], 'Person', 'Personen')) : t; };
   const wer = f => (f.werc === S.profil ? 'du' : (f.f.lage || {}).wer || f.wer), was = f => { const t = KLAR.fkt(KLAR.titel(f)), o = KLAR.ort(f); return gross(o && t.startsWith(o + ': ') ? t.slice(o.length + 2) : t); };
   const wo = f => { const k = KLAR.gruppe(f) < 2 && KLAR.offen(f).length ? KLAR.karte(f)[0] : LAGE.von(f).wen; return k || KLAR.ort(f) || HAUS[f.haus].n; }, spiel = f => { const l = KLAR.offen(f), w = KLAR.wann(f); return KLAR.gruppe(f) === 0 && l.length ? { schichten: l.length, min: Math.round((w.std || 0) * 60) } : null; };
+  /* „Wo“ nur, wenn dort ein Ort steht ; „13 Baustellen-Wochen ohne Rechnung“ oder ein Name ist das Was */
+  const woW = f => { const t = String(wo(f)), o = KLAR.ort(f); return (o && t.startsWith(o)) || BS.some(b => b && b.n && t.startsWith(b.n)) || t === (HAUS[f.haus] || {}).n ? 'Wo' : 'Was'; };
   const autoF = f => /^(fahrzeug|tuev|fahrzeug-bedarf)$/.test(KLAR.sorte(f));
+  /* „Fuhrpark (heute vertreten durch: …)“: Auch wer heute vertreten wird, sieht seine Sachen als seine */
+  const vertreten = f => /\(heute vertreten/.test((f.f.lage || {}).wer || '') && 'prof.' + f.haus === DEIN();
   /* Eine Sache mit allem, was die Karte sagt. Dieselben Quellen wie die Tafel des Falls */
   function sache(f) {
     const st = UEBER.stufe(f), rt = st < 2 ? rettung(f) : undefined, fr = frist(f, rt && rt.o), of = spiel(f), F = KERN.fristWort({ ...fr, jetzt: J() }), g = KLAR.griff(f) || LAGE.griff(f);
-    return { id: f.id, f, stufe: st, art: UEBER.art(f), heute: UEBER.tag(f) === 0, frist: fr.um ?? fr.bis ?? fr.ueber ?? null, F, offen: of, rettet: rt || null, rechnet: rt === null, kann: rt && rt.min ? 2 : g ? 1 : 0, mein: f.werc === S.profil, entschieden: !!NEHMEN.von(f.id), g };
+    return { id: f.id, f, stufe: st, art: UEBER.art(f), heute: UEBER.tag(f) === 0, frist: fr.um ?? fr.bis ?? fr.ueber ?? null, F, offen: of, rettet: rt || null, rechnet: rt === null, kann: rt && rt.min ? 2 : g ? 1 : 0, mein: f.werc === S.profil || vertreten(f), entschieden: !!NEHMEN.von(f.id), g };
   }
   let MERK = null; const liste = () => { const l = faelleVon(S.profil).filter(f => f.id !== 'lohn-aussen'), wg = typeof LOESEN !== 'undefined' && window.ZAHLEN ? LOESEN.getan() : null, k = [S.profil, l.length, J(), AN.nr, UEBER.art.length, wg ? wg.size : 0].join('|'); if (MERK && MERK.k === k && MERK.voll && l.every((f, i) => MERK.l[i] === f && MERK.lage[i] === f.f.lage)) return MERK.e; const s = (wg && wg.size ? l.filter(f => !LOESEN.geregelt(ZAHLEN.loesFall(f), wg)) : l).map(sache), e = KERN.entscheiden(s, { leitet: KLAR.leitung(S.profil), jetzt: J() }); MERK = { k, l, lage: l.map(f => f.f.lage), e, voll: !s.some(x => x.rechnet) }; return e; };
   /* ---------- A · Der Satz ---------- */
   function satz() {
     const kern = UNGELESEN.has('kern') || UNGELESEN.has('sh'), g = kern ? [] : KLAR.gefahr(), teilw = ohneF() || kopfFehlt().length > 0 || (typeof LEITI !== 'undefined' && LEITI.an && !LEITI.lageGelesen()) /* bis der Rechner seine offenen Schichten nennt, heißt es „mindestens“ */; let eigene, naechster = null, ueberfaellig = null; const E = ohneF() ? null : liste();
-    if (!leitet()) { const m = E ? E.alle.filter(x => x.mein) : [], x = m[0]; eigene = { n: m.length, was: x ? was(x.f) : '', frist: x ? x.F.wort.replace(/, noch .*$/, '') : '' }; }
+    if (!leitet()) { const m = E ? E.alle.filter(x => x.mein) : [], x = m[0]; eigene = { n: m.length, liste: !!E && (!E.jetzt.length || (S.profil === 'qm' && typeof QMLEIT !== 'undefined')), was: x ? was(x.f) : '', frist: x ? x.F.wort.replace(/, noch .*$/, '') : '' }; }
     else if (!g.length && E && E.alle[0]) { const sp = E.alle.filter(x => /^überfällig/.test(x.F.wort)); ueberfaellig = sp.length ? { n: sp.length, was: was(sp[0].f) } : null; naechster = { was: was(E.alle[0].f), um: E.alle[0].frist }; }
     return KERN.lageSatz({ gelesen: !kern, teil: teilw, gefahr: g.map(schicht), wartet: kern ? [] : KLAR.wartet().map(schicht), eigene, betrieb: !['mi', 'sa'].includes(S.profil), naechster, ueberfaellig, jetzt: J() });
   }
@@ -52,7 +56,7 @@ const LEITL = (() => {
   /* Am Schreibtisch bleiben die drei Zahlen der Tafel zu sehen, eine leise Zeile unter dem Satz (Entscheidung COORD, 26.12., 14:03) ; am Telefon stehen sie über „Alle“. Dieselbe Liste wie der Satz: UEBER.lage() */
   /* Woraus die Zahl „in Gefahr“ besteht: was die App als Fall oder rot im Plan führt, und dazu, wem laut Rechner noch ein Fahrzeug oder eine Person fehlt (KERN.eineLage). Vorher standen diese Schichten unter „sicher“ oder „ohne Zusage“ */
   const woher = () => { const a = KLAR.gefahrApp(), da = new Set(a.map(s => s.d)), n = KLAR.gefahr().filter(s => !da.has(s.d)), t = [[/^Fahrzeug/, 'ein Fahrzeug'], [/^Person/, 'eine Person'], [/Funktion/, 'die Funktion']].map(([r, w]) => [n.filter(s => r.test(s.gr)).length, w]).filter(x => x[0]); return t.length ? ` ${zahl(a.length, 'Schicht nennen', 'Schichten nennen')} Plan und Fälle, dazu fehlt ${t.map(([k, w]) => `bei ${k} ${w}`).join(' und ')}.` : ''; };
-  const dreiT = () => { const A = ['mi', 'sa'].includes(S.profil) ? null : UEBER.lage(); return A && A.n ? `<div class="ls-drei">${[['ok', A.ok.length, 'sicher'], ['gelb', A.gelb.length, 'ohne Zusage'], ['rot', A.rot.length, 'in Gefahr']].map(([k, n, w]) => `<button data-do="uebL:${k}" data-z="${k}"${k === 'rot' && woher() ? ` title="${woher().trim()}"` : ''}><b>${n.toLocaleString('de-DE')}</b> ${w}</button>`).join('')}</div>` : ''; };
+  const dreiT = () => { const A = ['mi', 'sa'].includes(S.profil) || UNGELESEN.has('kern') || UNGELESEN.has('sh') ? null /* nicht gelesen: keine Zahl, sonst stünde „0 in Gefahr“ unter „nicht gelesen“ */ : UEBER.lage(); return A && A.n ? `<div class="ls-drei">${[['ok', A.ok.length, 'sicher'], ['gelb', A.gelb.length, 'ohne Zusage'], ['rot', A.rot.length, 'in Gefahr']].map(([k, n, w]) => `<button data-do="uebL:${k}" data-z="${k}"${k === 'rot' && woher() ? ` title="${woher().trim()}"` : ''}><b>${n.toLocaleString('de-DE')}</b> ${w}</button>`).join('')}</div>` : ''; };
   const hier = () => an && S.modus === 0 && !S.live && !S.bezug && !baldAn() && S.profil !== 'lo';
   { const w0 = werte; werte = () => { const r = w0(); if (!hier()) return r; ALTW = $('werte').innerHTML; $('werte').innerHTML = geh(satzT() + dreiT()); zahlenPassen(); { const z = document.querySelector('#werte .ls-drei'); if (z) z.hidden = false; } unten(); return r; }; }
   /* „Jetzt | Danach“ steht unter dem Satz, nie darauf: Die Unterkante des Satzes misst sich selbst (Zeilenzahl, Schriftgröße, Breite) */
@@ -68,7 +72,7 @@ const LEITL = (() => {
   function karte(x, i) {
     const f = x.f, w = wirk(x), t = x.stufe === 0 || f.z === 'x' ? C.rot : C.gelb;
     const auf = i === Math.min(S.lsk || 0, liste().jetzt.length - 1);
-    return `<article class="ls-k${auf ? '' : ' zu'}" data-id="${f.id}" style="--t:${t}"><button class="ls-was" data-do="lsKarte:${i}"><i class="pkt"></i><strong>${was(f)}<small class="ls-kz"><span${x.F.eilt ? ' class="ls-rot"' : ''}>${gross(x.F.wort)}</span> · ${wo(f)}</small></strong>${ico('next')}</button><dl>${zl('Wo', wo(f))}${zl('Bis wann', x.F.wort, x.F.eilt ? 'eilt' : '')}${zl('Wirkung', wirkT(w, i ? 1 : 2))}${zl('Wer', wer(f) === 'du' ? '<b>du</b>' : wer(f))}</dl>${knopf(x, i)}</article>`;
+    return `<article class="ls-k${auf ? '' : ' zu'}" data-id="${f.id}" style="--t:${t}"><button class="ls-was" data-do="lsKarte:${i}"><i class="pkt"></i><strong>${was(f)}<small class="ls-kz"><span${x.F.eilt ? ' class="ls-rot"' : ''}>${gross(x.F.wort)}</span> · ${wo(f)}</small></strong>${ico('next')}</button><dl>${zl(woW(f), wo(f))}${zl('Bis wann', x.F.wort, x.F.eilt ? 'eilt' : '')}${zl('Wirkung', wirkT(w, i ? 1 : 2))}${zl('Wer', wer(f) === 'du' ? '<b>du</b>' : wer(f))}</dl>${knopf(x, i)}</article>`;
   }
   /* Was nicht unter den dreien steht, ist einen Tipp entfernt. Ist davon noch etwas heute fällig, steht das am Knopf: Eine Gefahr liegt nie still im Rest */
   /* Smart und Wily: eine Zeile mit ihrem Stand, direkt über „Jetzt entscheiden“ ; ein Tipp öffnet sie ganz */
