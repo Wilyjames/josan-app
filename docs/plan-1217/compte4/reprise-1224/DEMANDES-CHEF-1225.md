@@ -172,3 +172,8 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - Lecteur neuf 27d948a492a (c4/coord-leser-1226) : 77,0 → 81,2 % en premier ; attend le jugement de Z0.
 - 04:05 : train 62 RETENU, ni au test ni en production. Z2 a compté 25 mauvaises cartes sur 800 phrases dans e18c2a09b3c et les corrige. Réparé en attendant : « Frag Wily » sans réseau garde ses lectures (ma-leicht 20/20). Ajouté : FONCTIONS-2 ab05a125fdb (accents, 159 essais verts). Tête e29d64ed632. S2 b69e3b2dc25 est prêt pour le 63.
 - 04:05 : migration 20261226010000 (le bureau meldet SES Arbeitsunfälle) lue, posée test + production, contrôlée (anonyme : non). La page qui s'en sert (LOTS-RESTES a77995d471e) part avec le 63.
+- 04:51 : **train 62 au TEST** (644a86c35a8, tête 4fd82e58796) avec la correction de Z2 : 800 phrases 768 justes, 0 carte dangereuse ; 100 phrases neuves : 50 ordres justes sur 70. Essais Wily 7 918 verts, 3 hors temps puis 35/35 seuls. Écrans en cours, puis production.
+- **Train 63** monté : page LOTS-VILLE d15356eb101 + MA-TELEFON 48e95617734 (tête poussée c4/zug63-stand-0450). **Train 64** : S5 (Z0, S1, S2, SMART-1, Z1 34c2afa31eb, Z2+A1 d140b209b76, LOTS-RESTES a77995d471e, JUMEAU-3 app 0673d8386bc).
+- Film : Jetzt 55–56 im/s, Wiedergabe 48,5–52,5, arrêts jusqu'à 283 ms : `zwilling:zeitfilm_1225` reste éteinte.
+- 20261226010400 réservée à MA-TELEFON : geldwert_zurueck et ln_zeitraum_setzen, 40001 → PT409.
+- JUMEAU-2 B2 : 0 « durchgeführt » depuis le 24.12., donc 0 malgré un refus ; aucune Durchführung saisie depuis le 30.11.
