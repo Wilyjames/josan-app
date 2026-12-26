@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-12-26T02:23:04.240Z",
+ "erzeugtAm": "2026-12-26T02:50:51.874Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "ef76063c07be"
+   "empreinte": "b39027a2df5f"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",

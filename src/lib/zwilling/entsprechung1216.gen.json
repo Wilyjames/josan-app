@@ -123,12 +123,6 @@
    "art": "geste",
    "nach": [
     {
-     "ablauf": "d4_arbeitsunfall_melden",
-     "nr": 3,
-     "gesteId": "arbeitsunfall.krankVerknuepfen",
-     "profil": "mitarbeiter"
-    },
-    {
      "ablauf": "d1_abwesenheit_au_nachreichen",
      "nr": 1,
      "gesteId": "abwesenheit.auNachreichen",
@@ -136,8 +130,8 @@
     },
     {
      "ablauf": "d4_arbeitsunfall_melden",
-     "nr": 1,
-     "gesteId": "arbeitsunfall.unfallMelden",
+     "nr": 2,
+     "gesteId": "arbeitsunfall.unfallNachholen",
      "profil": "mitarbeiter"
     }
    ]
@@ -165,10 +159,10 @@
    "art": "geste",
    "nach": [
     {
-     "ablauf": "d4_arbeitsunfall_verbandbuch",
-     "nr": 1,
-     "gesteId": "arbeitsunfall.verbandbuchBearbeiten",
-     "profil": "verwaltung"
+     "ablauf": "d4_arbeitsunfall_melden",
+     "nr": 2,
+     "gesteId": "arbeitsunfall.unfallNachholen",
+     "profil": "mitarbeiter"
     }
    ]
   },
