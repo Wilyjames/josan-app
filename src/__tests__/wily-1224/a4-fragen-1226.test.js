@@ -10,7 +10,7 @@ it.each([
   ["chefin", "welche baustellen sind denn jetz bald fertig ich sag mal bis ende januar", "pro-f6", /Bis 31\.01\.2027: 3 Projekte enden.*Testdorf BÜ: Projekt Übung Eins endet/u],
   ["chefin", "was hört denn jetzt im januar alles auf an baustellen", "pro-f6", /Januar 2027: 2 Projekte enden.*Probeheim Strecke: Projekt Übung Drei/u],
   ["einsatzleiter", "wer hat auf der Baustelle Probeheim den Hut auf", "plan-f15", /Von uns ist Joris Fernbach als Aufsicht eingeteilt.*Ansprechpartner des Kunden/u],
-  ["chefin", "wer ist denn in test dorf am bahnübergang der verantwortliche von uns", "plan-f15", /Von uns ist im Plan keine Aufsicht/u],
+  ["chefin", "wer ist denn in test dorf am bahnübergang der verantwortliche von uns", "plan-f15", /Von uns ist im Plan keine Aufsicht eingeteilt\. Dort eingeteilt: Linus Tannreich/u],
   ["einsatzleiter", "äh was war denn heut in beispiel hausen los gabs da was besonderes", "koo-f21", /Beispielhausen Bf.*kein Vorkommnis eingetragen/u],
   ["chefin", "Gab es gestern in Testdorf ein Vorkommnis?", "koo-f21", /Testdorf BÜ, Dienstag, 15\.12\.2026/u],
   ["fahrgemeinschaft", "Wer fährt nicht mit?", "fg-f2", /noch keinen Platz im Auto/u],

@@ -20,7 +20,7 @@ describe("der Auftrag kommt mit seinem Inhalt an", () => {
     [F, "Dürfte Herr Brachfelds Fahrgemeinschaft morgen den Kombi 4 bekommen?", /Fahrt von Arvid Brachfeld am 26\.12\.2026 bekommt den Kombi 4/u],
     [F, "wer fährt mit wem mo: max mit arvid nach testdorf", /nach Testdorf BÜ am 28\.12\.2026 an, Fahrer Max Muster/u],
     [F, "Die Montagsfahrt ist längst gefahren, warum steht die noch offen? Ändere das!", /am 21\.12\.2026 ist gefahren/u],
-    [F, "Wir rollen erst um halb acht statt um sieben", /um 30 Minuten später/u],
+    [F, "Wir rollen erst um halb acht statt um sieben", /um 30 Minuten später \(bisher 07:00\)/u],
     [F, "Piet bei Ida, nein, bei Linus mitnehmen", /Setz Piet Entwurf ins Auto von Linus Tannreich/u, /Ida/u],
     [F, "Treffpunkt isch jetzt beim Bäcker, net am Lager, mach des nom.", /Bäcker/u, /Lager/u],
     [F, "damit wir nicht im stau stehen, setz die abfahrt auf viertel vor fünf", /Abfahrt auf 04:45/u, /Verspätung/u],
