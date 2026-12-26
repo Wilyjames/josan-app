@@ -16,6 +16,8 @@ const ORT = (s, o) => (o.orte || []).find((n) => { const x = String(n).toLowerCa
 /** Ein Auftrag mit einer Frage darin (« such mal, wer einspringen kann »), eine Berichtigung (« nicht wer, sondern wo ») : nicht dieser Weg. */
 const NICHT = / (?:such\p{L}*|(?:muss|müssen|soll|sollen) (?:\p{L}+ )?wissen|anschreiben|informieren|benachrichtigen|find(?:e|et)?|erinner\p{L}*|excel|erfass|schreib (?:der|dem|die|den|denen|allen)|schreib \p{L}+ (?:wann|zurück)|frag in|halt den|hau|sondern|moment nicht)(?= )|^ (?:fordere?|mahne?|bestell|buch|lösch|storniere?|genehmige?|verschieb|bestätige?|sperr|schreib|mach|schick|frag|fragen|pack|trag|setz|leg|zieh|gib)(?= )/u;
 
+/** Andere Kontrollen (Führerschein, Auto, Zoll …) und die Frage nach den fehlenden : nicht hier. */
+const KEINE_QK = /führerschein|fahrzeug|(?:^|\s)(?:autos?|bus|zoll|polizei|bahn)(?=\s)|\p{L}*fahrt|tüv|quittung|beleg|ausweis|zugang|alkohol|lohn|stunden|fehl\p{L}*|(?:^|\s)(?:nicht|kein\p{L}*|ohne|nie)(?=\s)/u;
 /** [Nummer oder (Satz, Welt) → Nummer, was alles im Satz stehen muss, was nicht darin stehen darf] ; das Besondere zuerst. */
 const WEGE = [
   // Was die App nicht führt : der wahre Satz dazu (FUEHRT_NICHT), nie eine Antwort zu etwas anderem
@@ -77,6 +79,9 @@ const WEGE = [
   [() => "mat-f23 Was wurde zuletzt aus dem Lager geholt?", alles(w("wer|was"), w("lager"), w("zuletzt|als letzte[rs]?|das letzte mal"), w("mitgenommen|genommen|geholt|entnommen|war|gebucht|raus")), /inventur/u],
   ["qm-f2", alles(w("mängel|mangel|abweichung\\p{L}*|maßnahmen?"), w("über (?:der|die) frist|überfällig\\p{L}*|frist (?:abgelaufen|vorbei|überschritten)|über ?zogen")), null],
   ["qm-f13", alles(w("audit\\p{L}*|prüfer|auditor"), w("bemängelt|beanstandet|ergeben|festgestellt|gefunden|rausgekommen|gesagt"), w("was|welche")), /würde|baustell/u],
+  [(s) => `qm-f20 #beinahe ${s.trim()}`, alles(w("beina ?h?e? ?unf[aä]ll\\p{L}*|beinahe? (?:\\p{L}+ ){0,2}(?:unfall|passiert|geschehen|schief ?gegangen)|fast (?:\\p{L}+ ){0,2}(?:unfall|passiert|schief ?gegangen)")), /auto|wagen|bus|kombi|fahrzeug/u],   // K7 26.12
+  [(s) => `qm-f20 #kontrolle ${s.trim()}`, alles(w("\\p{L}*kontroll\\p{L}*|begehung\\p{L}*|geprüft"), w("schlecht\\p{L}*|durchgefallen|durch ?gefallen|bemängelt|beanstandet"), w("baustellen?|wo|auf welche[rn]")), KEINE_QK],   // K7 26.12 : keine Note in der App, also die Abweichungen je Baustelle
+  [(s) => `qm-f15 #gemacht ${s.trim()}`, alles(w("\\p{L}*kontrollen?|begehungen"), w("wie viele?|wieviele?|anzahl|wie oft"), w("gemacht|durch ?geführt|gelaufen|durch ?gefallen|bestanden|hatten|gab|gabs|erledigt|geschafft")), KEINE_QK],
   ["qm-f15", alles(w("wo|welche\\p{L}*|auf welche[rn]"), w("kein\\p{L}*|nicht|nie"), w("kontrolle|kontrolliert|kontrollen|qualitätskontrolle")), /fahr|auto|zoll|bahn|quittung|beleg|führerschein/u],
   [(s, o) => (ORT(s, o) ? "dok-f1" : ""), alles(w("papiere?|unterlagen|dokumente?"), w("fehl\\p{L}*")), /leistungsnach|(?:^|\s)ln(?=\s)|person|akte/u],
   ["pro-f8", alles(w("angebote?n?"), w("offen\\p{L}*|warten|antwort\\p{L}*|rückmeldung|entschieden|zugesagt")), /ausschreib|erstell|schreib/u],
