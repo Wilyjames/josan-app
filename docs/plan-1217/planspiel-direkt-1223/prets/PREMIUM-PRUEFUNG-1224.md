@@ -236,3 +236,29 @@ Trois petites choses à corriger dans la même partie :
 
 À vérifier par celui qui tient « Jetzt entscheiden » : Baustelle IL dit « 2 Std. in 1 Schicht zu retten » en haut et « 8 Std. » dans la liste. Les deux peuvent être justes, mais la personne ne sait pas pourquoi.
 <!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., Leitstand réuni -->
+## Le Leitstand réuni (JUMEAU-3, page ff8a64367aa, app 57bc38935be), seconde lecture
+Vu : `prets/bilder-JUMEAU-3/l81-leitstand-chef-390.webp` (avant, après, après un Ja). Pas vus : 360 dans l'app montée, un vrai téléphone, la liste derrière « Alle ».
+
+**Verdict : presque.** Mieux qu'avant : la phrase du haut se lit sur son fond, le cinquième instrument dépasse, la première carte dit où, jusqu'à quand, l'effet et qui, et le résultat d'un Ja a son « Rückgängig ». Avant d'allumer :
+
+| Point | Ce qu'on voit | Proposition |
+|---|---|---|
+| 1. Des bureaux ont disparu de la ville | avant : neuf bureaux nommés (Geschäftsführung, Verwaltung, Materialwirtschaft, Unterkunft, Fuhrpark, Kraftstoff, LN-Management, Einsatzleitung, Teamleiter) ; après : trois ou quatre. La phrase, « Änderungen ansehen » et la feuille plus haute prennent leur place. Rien de visible ne doit disparaître | feuille moins haute à l'ouverture, « Änderungen ansehen » en petit bouton rond avec son nombre, ou la ville recentrée sous la phrase |
+| 2. « Machbarkeit 2 Schichten », point vert | on ne sait pas si deux Schichten vont bien ou vont mal | dire le mot : « 2 knapp » ou « alles machbar » |
+| 3. « Wo » pour 73 Rechnungen | « 13 Baustellen-Wochen ohne Rechnung · Modellingen Hbf » : ce n'est pas un lieu | « Was » pour ces 13, le lieu seul dans « Wo » |
+| 4. Smart et Wily | la seule tâche est coupée (« Eine Rechnung ist ni… ») | deux lignes |
+| 5. Après un Ja | l'heure 15:39 est dite deux fois, puis « geprüft » et « Eingetragen » | une ligne : « Um 15:39 eingetragen und geprüft » |
+
+Le point 1 est le seul qui empêche d'allumer. Le nombre 26 est maintenant expliqué par la liste (dit par JUMEAU-3 ; je ne l'ai pas vu à l'image).
+<!-- /MA-TELEFON -->
+
+<!-- MA-TELEFON, 26.12., SMART-1 refait -->
+## Réponses et questions de Wily refaites (SMART-1, `bilder-smart1`), avec les clés de la production
+Regardées à 360 clair et 390 sombre : k1, k3, k4, k6, k7, n09, n46. Les images à 1440 n'ont pas été regardées ici.
+
+**Verdict : OUI**, une fois les deux réparations de 1eb4b7ceba29 vues à l'image (« Falsch verstanden? » coupé, bouton vide de k6). Deux petites choses :
+- k6 : « Zeit, einen Tankbeleg zu prüfen » n'a pas de titre en gras, les trois autres lignes en ont un.
+- Toutes : entre le champ et le menu du bas, une ligne de texte dépasse d'un ou deux millimètres, coupée. La cacher ou lui laisser sa place.
+<!-- /MA-TELEFON -->
