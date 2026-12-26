@@ -35,7 +35,7 @@ export const PRAESENZ_WEGE = [
   [(s, o) => (LEITUNG.includes(o.drole) || w("schicht\\p{L}*|präsenz\\p{L}*|durchführung").test(s) ? nach("#klaerung")(s, o) : ""), alles(w("klärung(?:en)?")), /lohn|abrechn|leistungsnach|rechnung|(?:^|\s)ln(?=\s)/u],
   [nach("#kuerzer", LEITUNG), alles(w("kürzer|weniger (?:stunden|zeit)"), w("geplant\\p{L}*|(?:im|laut|nach) plan"), w("gearbeitet|geschafft|gemacht|geblieben|da")), /kunde|budget/u],
   [nach("#laenger", LEITUNG), alles(w("länger|mehr (?:stunden|zeit)"), w("geplant\\p{L}*|(?:im|laut|nach) plan"), w("gearbeitet|geschafft|gemacht|geblieben|da")), /kunde|budget/u],
-  [nach("#nichtda"), alles(w("wer|welche leute|alle"), w("(?:nicht|nich|ned|net) (?:\\p{L}+ )?(?:erschienen|aufgetaucht|angetreten|gekommen)")), /krank|urlaub|büro|fahr|schulung|gruppe|(?:^|\s)morgen(?=\s)/u],
+  [nach("#nichtda"), alles(w("wer|welche leute|alle"), w("(?:nicht|nich|ned|net) (?:\\p{L}+ )?(?:erschienen|aufgetaucht|angetreten|gekommen)")), /(?:^|\s)wer (?:kann|könnt\p{L}*|springt) |ersatz|krank|urlaub|büro|fahr|schulung|gruppe|(?:^|\s)morgen(?=\s)/u],
   [nach("#da"), alles(w("wer|wie viele?|welche leute"), w("anwesend|erschienen")), /nicht|kein|spät|schulung|audit|unterweis|büro|(?:^|\s)morgen(?=\s)/u],
   [nach("#ungemeldet"), alles(w("schicht\\p{L}*|baustellen?"), w("(?:nicht|nich|ned|net) gemeldet|ungemeldet")), /krank|vor ort|(?:^|\s)wer(?=\s)/u],
   [nach("#abweichung"), alles(w("abweichung\\p{L}*|unterschied\\p{L}*|weicht|weichen"), w("plan|planung|geplant\\p{L}*"), w("durchführung|durchgeführt\\p{L}*|wirklich\\p{L}*|tatsächlich\\p{L}*|realität|schicht\\p{L}*|präsenz")), /rechnung|kosten|budget|umsatz/u],
