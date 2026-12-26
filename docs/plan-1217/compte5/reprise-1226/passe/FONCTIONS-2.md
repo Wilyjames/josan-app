@@ -227,3 +227,21 @@ Contrôle du 69 réuni (c5e6bd7248b), part 2/3 : 56 fichiers, 2 707 verts, 0 rou
 **Pas couvert sur un vieil iPhone** : les autres langues, le micro du Chat et la dictée du Tagesbericht : ils ont besoin du moteur de l'appareil.
 **Pas prouvé** : un vrai vieil iPhone, une vraie voix.
 **Outils** (`outils/FONCTIONS-2/echt-1226/`) : `bma9.mjs` avec `ALT=1` et `bank-stadt4.mjs` avec `ALT=1` imitent un vieil iPhone ; `nam.test.js.txt` compte les noms ; `laerm4.py` mesure le bruit.
+
+## 19. État le 26.12., 20:00 : bruit et phrases vides
+**`c4/fonctions-2-laerm-1226` = c05616d6f464dbeb896966c98b3f31d77a0df682** : 70902bb68d8 + 2 commits. Aucune clé neuve, aucune migration. **Fonction serveur à reposer : `wily-hoeren`** (« 2026-12-26.2 »), au TEST puis en production ; app et fonction dans n'importe quel ordre.
+
+| Question | Réponse mesurée (voix fabriquées, même modèle, hors serveur) |
+|---|---|
+| Nettoyer le son avant l'envoi ? | Non : 74 sons, trois façons, aucun gain. Pas construit |
+| Fin de phrase dans le bruit (48) | accent polonais : attente 5,5 → 3,9 s et 5,6 → 4,2 s, demandes 4,0 → 2,9 et 3,9 → 3,1 ; phrases sans fin nette 3 → 1 |
+| Pourquoi 32 vides sur 140 ? | Ni durée (3,18 s contre 3,17), ni niveau (0,085 contre 0,090), ni début (0,24 s partout) : le modèle recopie l'aide |
+| Deuxième écoute sans l'aide | 17 des 32 ont un texte ; 12 bonne réponse ou bon bouton, 3 mauvaise lecture, 2 à côté ou pas compris |
+| En tout sur les 140, avec `josan:ohr_leser_1226` | 77 → 89 (65 sans la clé et sans la deuxième écoute) |
+| Bruit seul (18 sons) | aucun ne devient une phrase |
+
+**À savoir** : la deuxième écoute a été mesurée avec un modèle local plus simple que le vrai serveur ; le nombre de phrases vides y sera différent. À revoir au TEST après la pose.
+**Reste** : régler sur les vraies phrases du Chef ; `nova-3` un jour où le TEST a des demandes libres.
+
+### 19 bis. Correction : vrai serveur du TEST, 20 sons
+Le gain « 32 → 15 vides, 77 → 89 » vient du modèle local et **n'est pas confirmé** au vrai serveur : 9 des 12 sons « vides » y rendent un texte dès la première écoute, 1 reste vide, 2 en 504. La deuxième écoute a servi une fois, sans résultat. 8 claires : 7 justes, 1 en 504. `wily-hoeren` « 2026-12-26.2 » n'est donc pas à poser en production sans nouvelle mesure (ancienne contre nouvelle, autre heure). Données : `echt-v2.json`, `echt-v2b.json`.

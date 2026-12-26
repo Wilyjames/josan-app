@@ -1,0 +1,100 @@
+chefin	wer hat nächste woche urlaub ohne die sakras	2026-12-21	2026-12-27	liste	ohne	die sakras
+einsatzleiter	zeig mir die schichten am samstag, testdorf bü lass weg	2026-12-19	2026-12-19	liste	ohne	testdorf bü
+lohn	lohnsumme november ohne die minijobber	2026-11-01	2026-11-30	summe	ohne	die minijobber
+fuhrpark	welche autos san heut frei, den kastenwagen 1 brauchst ned mitzähln	2026-12-16	2026-12-16	liste	ohne	kastenwagen 1
+statistiker	wie viele stunden hatten wir im oktober insgesamt, enno sandmark nicht mitgerechnet	2026-10-01	2026-10-31	summe	ohne	enno sandmark
+chefin	offene rechnungen außer kunde eins	-	-	liste	ohne	kunde eins
+kraftstoff	wat ham wa im november an diesel verbraucht ohne den kastenwagen 1	2026-11-01	2026-11-30	summe	ohne	kastenwagen 1
+einsatzleiter	wer arbeitet am donnerstag bis auf linus tannreich	2026-12-17	2026-12-17	liste	ohne	linus tannreich
+chefin	rechnungen vom oktober aber nur die von kunde eins	2026-10-01	2026-10-31	liste	nur	kunde eins
+einsatzleiter	wie viele leute sind morgen eingeplant, nur nachtschicht	2026-12-17	2026-12-17	anzahl	nur	nachtschicht
+lohn	wieviel überstunden gabs letzte woche, bloß die von enno sandmark	2026-12-07	2026-12-13	summe	nur	enno sandmark
+fuhrpark	welche farzeuge stehn heute in der werkstat, nur kastenwagen	2026-12-16	2026-12-16	liste	nur	kastenwagen
+material	was wurde gestern alles ausgegeben, nur in musterstadt gbf	2026-12-15	2026-12-15	liste	nur	musterstadt gbf
+qm	unfallmeldungen diesen monat, ausschließlich die mit verletzten	2026-12-01	2026-12-31	liste	nur	die mit verletzten
+verwaltung	wer hot im januar geburtstag, aber nur die fahrer	2027-01-01	2027-01-31	liste	nur	die fahrer
+teamleiter	wer kommt am freitag, nur frühschicht	2026-12-18	2026-12-18	liste	nur	frühschicht
+einsatzleiter	welche schichten fangen heute ab 18 uhr an	2026-12-16	2026-12-16	liste	ab	18 uhr
+chefin	rechnungen im november ab 5000 euro	2026-11-01	2026-11-30	liste	ab	5000 euro
+lohn	wer hat letzten monat ab 200 stunden aufwärts gemacht	2026-11-01	2026-11-30	liste	ab	200 stunden
+fuhrpark	tankbelege diese woche ab hundert euro	2026-12-14	2026-12-20	liste	ab	hundert euro
+einsatzleiter	wie viele einsätze gibts am sonntag ab zweiundzwanzig uhr	2026-12-20	2026-12-20	anzahl	ab	zweiundzwanzig uhr
+material	welche artikel haben wir ab 50 stück auf lager	-	-	liste	ab	50 stück
+projektmanager	angebote ausm september ab zehntausend euro	2026-09-01	2026-09-30	liste	ab	zehntausend euro
+einsatzleiter	wer arbeitet morgen bis 14 uhr	2026-12-17	2026-12-17	liste	bis	14 uhr
+chefin	offene rechnungen bis 1000 euro	-	-	liste	bis	1000 euro
+material	artikel mit bestand bis 10 stück	-	-	liste	bis	10 stück
+kraftstoff	tankungen vom dienstag letzter woche bis 40 liter	2026-12-08	2026-12-08	liste	bis	40 liter
+lohn	vorschüsse im november bis 300 euro, wie viele waren das	2026-11-01	2026-11-30	anzahl	bis	300 euro
+unterkunft	zimmer bis sechzig euro die nacht, wat is da frei ab montag	2026-12-21	offen	liste	bis	sechzig euro
+teamleiter	wer is heut bis 16 uhr eingeteilt	2026-12-16	2026-12-16	liste	bis	16 uhr
+lohn	wer is im oktober über 190 stunden gekommen	2026-10-01	2026-10-31	liste	ueber	190 stunden
+chefin	gab es im november rechnungen über zwanzigtausend euro	2026-11-01	2026-11-30	ja-nein	ueber	zwanzigtausend euro
+fuhrpark	welche autos haben mehr als 150000 kilometer	-	-	liste	ueber	150000 kilometer
+kraftstoff	wer hod letzte woch mehr wie 80 liter tankt	2026-12-07	2026-12-13	liste	ueber	80 liter
+verwaltung	wie viele mitarbeiter haben über 30 urlaubstage	-	-	anzahl	ueber	30 urlaubstage
+chefin	welche kunden schulden uns mehr als fünftausend euro	-	-	liste	ueber	fünftausend euro
+statistiker	wie viele schichten waren letzte woche länger als 10 stunden	2026-12-07	2026-12-13	anzahl	ueber	10 stunden
+lnb	leistungsnachweise vom november mit über 12 stunden am tag	2026-11-01	2026-11-30	liste	ueber	12 stunden
+lohn	wer hat im november unter 100 stunden	2026-11-01	2026-11-30	liste	unter	100 stunden
+material	welche artikel sind unter 20 stück gefallen	-	-	liste	unter	20 stück
+chefin	aufträge vom oktober unter 2000 euro	2026-10-01	2026-10-31	liste	unter	2000 euro
+einsatzleiter	welche schichten nächste woche haben weniger als 3 leute	2026-12-21	2026-12-27	liste	unter	3 leute
+kraftstoff	farzeuge die im november weniger wie 200 liter gebraucht hamm	2026-11-01	2026-11-30	liste	unter	200 liter
+fuhrpark	wie viele autos sind unter 50000 kilometer	-	-	anzahl	unter	50000 kilometer
+verwaltung	wer hat weniger als 5 urlaubstage übrig	-	-	liste	unter	5 urlaubstage
+einsatzleiter	wer hat schon mal in testdorf bü gearbeitet	-	-	liste	schon-mal	testdorf bü
+chefin	war linus tannreich im oktober schon mal krank	2026-10-01	2026-10-31	ja-nein	schon-mal	krank
+fuhrpark	welche fahrer hatten den kastenwagen 1 schonmal	-	-	liste	schon-mal	kastenwagen 1
+qm	wer hatte schon mal einen arbeitsunfall	-	-	liste	schon-mal	arbeitsunfall
+unterkunft	war enno sandmark schon mal in der pension in musterstadt	-	-	ja-nein	schon-mal	pension in musterstadt
+projektmanager	hamma für kunde eins scho amal nachts gschafft	-	-	ja-nein	schon-mal	nachts
+verwaltung	wie viele leute haben schon einmal elternzeit genommen	-	-	anzahl	schon-mal	elternzeit
+lnb	welche leistungsnachweise von letzter woche sind noch nicht unterschrieben	2026-12-07	2026-12-13	liste	noch-nicht	unterschrieben
+chefin	rechnungen vom november die noch nicht bezahlt sind	2026-11-01	2026-11-30	liste	noch-nicht	bezahlt
+lohn	wer hat seine stunden von gestern noch nich eingetragen	2026-12-15	2026-12-15	liste	noch-nicht	eingetragen
+qm	wer hat die unterweisung noch nicht gemacht	-	-	liste	noch-nicht	gemacht
+einsatzleiter	wie viele schichten am samstag sind noch nicht besetzt	2026-12-19	2026-12-19	anzahl	noch-nicht	besetzt
+teamleiter	wer hot sei schicht für morgen no ned bestätigt	2026-12-17	2026-12-17	liste	noch-nicht	bestätigt
+einsatzleiter	schichten nächste woche ab 20 uhr ohne testdorf bü	2026-12-21	2026-12-27	liste	ab;ohne	20 uhr;testdorf bü
+lohn	wer hat im november über 160 stunden, nur die sakras	2026-11-01	2026-11-30	liste	ueber;nur	160 stunden;die sakras
+chefin	wie hoch war der umsatz im dritten quartal	2026-07-01	2026-09-30	summe	-	-
+einsatzleiter	wer arbeitet am montag	2026-12-21	2026-12-21	liste	-	-
+einsatzleiter	wer war am montag krank	2026-12-14	2026-12-14	liste	-	-
+chefin	wieviel leut warn letzten samstag draußn	2026-12-12	2026-12-12	anzahl	-	-
+lohn	wie viele stunden hat enno sandmark vom ersten bis zum zehnten dezember	2026-12-01	2026-12-10	summe	-	-
+fuhrpark	wer fährt übermorgen den kastenwagen 1	2026-12-18	2026-12-18	einzel	-	-
+kraftstoff	was hat uns der diesel im oktober gekostet	2026-10-01	2026-10-31	summe	-	-
+statistiker	wie viele krankmeldungen gabs vorletzte woche	2026-11-30	2026-12-06	anzahl	-	-
+einsatzleiter	wer hat ab montag urlaub	2026-12-21	offen	liste	-	-
+teamleiter	wer is bis freitag bei mir eingeteilt	2026-12-16	2026-12-18	liste	-	-
+chefin	welcher kunde hat im november am meisten gebracht	2026-11-01	2026-11-30	hoechste	-	-
+lohn	wer hot letzte woch die meischte überstunde	2026-12-07	2026-12-13	hoechste	-	-
+unterkunft	wer schläft heut nacht in musterstadt	2026-12-16	2026-12-16	liste	-	-
+verwaltung	wie viele neue leute kamen im september	2026-09-01	2026-09-30	anzahl	-	-
+qm	gab es gestern einen unfall	2026-12-15	2026-12-15	ja-nein	-	-
+material	wat jeht morjen raus	2026-12-17	2026-12-17	liste	-	-
+projektmanager	welche projekte starten im februar	2027-02-01	2027-02-28	liste	-	-
+fahrgemeinschaft	wer fährt morgen früh mit linus tannreich	2026-12-17	2026-12-17	liste	-	-
+einsatzleiter	arbeitet linus tannreich an heiligabend	2026-12-24	2026-12-24	ja-nein	-	-
+chefin	wat ham wa seit montag fakturiert, zusammen	2026-12-14	2026-12-16	summe	-	-
+lnb	leistungsnachweise seit dem ersten dezember	2026-12-01	2026-12-16	liste	-	-
+statistiker	in welchem monat 2026 hatten wir die meisten stunden	2026-01-01	2026-12-31	hoechste	-	-
+fuhrpark	welches auto is letzten monat am meisten gfahrn	2026-11-01	2026-11-30	hoechste	-	-
+lohn	vorschüsse vom fünfzehnten november bis heute wieviel zusammen	2026-11-15	2026-12-16	summe	-	-
+einsatzleiter	is am zweiten weihnachtsfeiertag wer eingeplant	2026-12-26	2026-12-26	ja-nein	-	-
+verwaltung	wer hat vom 28. bis zum 31. dezember frei	2026-12-28	2026-12-31	liste	-	-
+chefin	wieviel stunden warn des am wochenende insgesamt	2026-12-12	2026-12-13	summe	-	-
+teamleiter	wann fängt am donnerstag die schicht an	2026-12-17	2026-12-17	einzel	-	-
+kraftstoff	wie viel liter haben wir vorgestern getankt	2026-12-14	2026-12-14	summe	-	-
+einsatzleiter	wie sieht der plan übernächste woche aus	2026-12-28	2027-01-03	liste	-	-
+einsatzleiter	sag mir nur mal kurz wer morgen da ist	2026-12-17	2026-12-17	liste	-	-
+chefin	ich guck ja ab und zu rein, wie viele rechnungen sind offen	-	-	anzahl	-	-
+lohn	über enno sandmark will ich wissen wie viele stunden er im november hat	2026-11-01	2026-11-30	summe	-	-
+fuhrpark	nur so aus neugier, welcher wagen fährt heute nach musterstadt	2026-12-16	2026-12-16	einzel	-	-
+einsatzleiter	ohne dich wär ich verloren, wer hat am freitag frei	2026-12-18	2026-12-18	liste	-	-
+chefin	unter uns, wer hat im oktober am meisten verdient	2026-10-01	2026-10-31	hoechste	-	-
+material	bis gleich, aber sag mir vorher noch wie viele warnwesten wir haben	-	-	anzahl	-	-
+verwaltung	schon mal danke, wer hat morgen geburtstag	2026-12-17	2026-12-17	liste	-	-
+qm	ab und an vergess ich das, wann ist die nächste schulung	-	-	einzel	-	-
+teamleiter	mach nur schnell, wer steht heute in testdorf bü	2026-12-16	2026-12-16	liste	-	-
