@@ -10,6 +10,7 @@ import path from "node:path";
 import http from "node:http";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { workerOhneNetz } from "../../../scripts/lib/worker-ohne-netz.mjs";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,6 +25,7 @@ export async function buehneStarten() {
     const { build } = await import("vite");
     const react = (await import("@vitejs/plugin-react")).default;
     await build({ configFile: false, root: ICI, base: "./", logLevel: "error", plugins: [react()],
+      worker: { format: "es", plugins: () => [workerOhneNetz()] },   // comme l'app (vite.config.js) : sans cela chaque Worker emporte l'app entière, > 13 Go de mémoire
       build: { outDir: out, emptyOutDir: true, chunkSizeWarningLimit: 1e9, rollupOptions: { input: html } } });
   } catch (e) {
     return { grund: "build : " + String((e && e.message) || e).split("\n")[0] };

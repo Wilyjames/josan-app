@@ -516,6 +516,7 @@ export function diktatGrund(grund, plattform = null) {
   const mobil = plattform === "android" || plattform === "ios";
   if (g === "ende" || g === "fehler:aborted") return null;
   if (g === "fehler:no-speech") return "diktat_nichts_gehoert";
+  if (g === "fehler:unklar") return "diktat_unklar";   // 25.12. : nichts, was ein Satz ist ; er sagt es, statt Unsinn zu fragen
   if (g === "nicht_verfuegbar") return "diktat_nicht_verfuegbar";
   if (g.startsWith("fehler:dienst")) return mobil ? "diktat_dienst_fehlt_mobil" : "diktat_dienst_fehlt";
   if (g === "fehler:not-allowed" || g === "fehler:service-not-allowed") {
@@ -534,6 +535,6 @@ export function diktatGrund(grund, plattform = null) {
  *  rapport dise exactement ce qui s'est passé ; `null` pour une fin normale. */
 export function diktatCode(grund) {
   const g = String(grund || "");
-  if (!g.startsWith("fehler:") || g === "fehler:aborted") return null;
+  if (!g.startsWith("fehler:") || g === "fehler:aborted" || g === "fehler:unklar") return null;
   return g.slice("fehler:".length) || null;
 }

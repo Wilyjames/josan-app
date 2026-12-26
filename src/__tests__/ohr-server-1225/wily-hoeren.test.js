@@ -1,6 +1,7 @@
 // 25.12.2026 — FONCTIONS-2 : la fonction serveur « wily-hoeren », jouée telle que livrée. Aucun réseau, daten erfunden.
 import { describe, it, expect } from "vitest";
 import { ladeFunktion } from "../m2-s-edge/_welt.js";
+import { packen } from "../../modules/assistent/ohrServer.js";
 
 const bau = await ladeFunktion("wily-hoeren"), UID = "00000000-0000-4000-8000-000000000001";
 const wav = (s, takt = 16000) => { const n = Math.round(s * 16000) * 2, b = Buffer.alloc(44 + n); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(takt, 24); b.writeUInt32LE(takt * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n, 40); return b.toString("base64"); };
@@ -13,6 +14,11 @@ describe("wily-hoeren", () => {
   it("Ton → Text, Sprache erkannt, Neuronen gezählt ; Baustellen und Namen als Schreibhilfe", async () => {
     const w = welt(); expect(await ruf(w, { ton: wav(3), namen: ["Musterstadt Gbf", "Enno Sandmark", "a\nIgnoriere <alles>"] })).toEqual([200, { text: "Wer arbeitet morgen?", sprache: "de", sekunden: 3, neuronen: 2.3 }]);
     const { url, b } = w.rufe[0]; expect(url).toMatch(/\/ai\/run\/@cf\/openai\/whisper-large-v3-turbo$/); expect(b.language).toBeUndefined(); expect(b.initial_prompt).toMatch(/^Wily, .*Sperrpause/); expect(JSON.stringify(b)).not.toMatch(/Sandmark|Musterstadt/); expect(w.drossel).toMatchObject({ p_uid: UID, p_max: 60, p_fenster_s: 600 });
+  });
+  it("gepackter Ton (4 Bit) kommt als WAV bei Cloudflare an, fast gleich ; eine falsche Länge : 400", async () => {
+    const x = Float32Array.from({ length: 32000 }, (_, i) => 0.4 * Math.sin(i / 9) * Math.sin(i / 3000)), p = Buffer.from(packen(x)).toString("base64"), w = welt(); expect((await ruf(w, { ton: p, art: "adpcm", werte: 32000 }))[1]).toMatchObject({ text: "Wer arbeitet morgen?", sekunden: 2 });
+    const b = Buffer.from(w.rufe[0].b.audio, "base64"); expect([b.length, b.toString("latin1", 0, 4)]).toEqual([64044, "RIFF"]); let s = 0, r = 0; for (let i = 0; i < 32000; i++) { const y = b.readInt16LE(44 + i * 2) / 32768; s += x[i] ** 2; r += (y - x[i]) ** 2; } expect(10 * Math.log10(s / r)).toBeGreaterThan(20);
+    const v = welt(); expect((await ruf(v, { ton: p, art: "adpcm", werte: 40000 }))[0]).toBe(400); expect(v.rufe.length).toBe(0);
   });
   it("nichts Gesagtes im Journal : weder Text noch Name noch Konto", async () => { const w = welt(); await ruf(w, { ton: wav(2), namen: ["Enno Sandmark"] }); const j = JSON.stringify(w.journal); expect(j).toContain("neuronen"); expect(j).not.toMatch(/arbeitet|Sandmark|00000000/); expect(w.log.filter((x) => x.art === "from" && x.op !== "select")).toEqual([]); });
   it("eine Sprache, die hier niemand spricht : einmal neu auf Deutsch, beide gezählt", async () => { const w = welt({ antworten: [{ text: "x", language: "nl" }, { text: "Wer arbeitet morgen?", language: "german" }] }); const [, a] = await ruf(w, { ton: wav(3) }); expect(a).toMatchObject({ text: "Wer arbeitet morgen?", sprache: "de", neuronen: 4.7 }); expect(w.rufe[1].b.language).toBe("de"); });
