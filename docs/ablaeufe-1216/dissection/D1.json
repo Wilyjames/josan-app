@@ -18462,7 +18462,7 @@
    "id": "maTeamB2.aushangBestaetigen",
    "titre_de": "Aushang: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
    ],
    "ecrit": [
     {
@@ -18487,7 +18487,7 @@
    "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
    "titre_de": "Lesebestätigung zurücknehmen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
    ],
    "ecrit": [
     {
@@ -26418,7 +26418,7 @@
   },
   {
    "ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)",
-   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:157",
+   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:160",
    "profils_vue": [
     "mitarbeiter",
     "lnb (Sakra-Kanal via KommTeam)"

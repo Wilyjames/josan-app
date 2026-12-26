@@ -70,3 +70,9 @@ export function vertragDesMonats(ma, monat, sd, monatsende) {
   if (teile.length < 2 || !tage || teile.some((t) => !(+t.stunden > 0)) || teile.every((t) => +t.stunden === +teile[0].stunden)) return monatsende;
   return { ...monatsende, stunden: Math.round((teile.reduce((s, t) => s + t.stunden * t.tage, 0) / tage) * 100) / 100, sollQuelle: "vertrag-anteilig", anteile: teile };
 }
+/** Der Vertrag, nach dem ein Monat gerechnet wird, wie im Nachweis : der vom Monatsende, bei einem Wechsel mitten im Monat mit geteiltem Soll. Ohne Monat : der von heute. */
+export function vertragImMonat(ma, monat, sd) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return vertragMitVolumen(ma, sd);
+  const [j, m] = monat.split("-").map(Number), ende = `${monat}-${String(new Date(Date.UTC(j, m, 0)).getUTCDate()).padStart(2, "0")}`;
+  return vertragDesMonats(ma, monat, sd, vertragMitVolumen(maVertragAm(ma, ende), sd));
+}

@@ -7391,7 +7391,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Schwarzes Brett (TeamBrett) — src/modules/maTeamB2/TeamBrett.jsx:38",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7399,18 +7399,18 @@
      "geste": "maTeamB2.aushangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:147"
     },
     {
      "geste": "maTeamB2.aushangBestaetigungZuruecknehmen",
      "profil": "mitarbeiter",
      "ecran": "Team · Schwarzes Brett",
-     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
+     "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:anschlaegeRepository.lesungZuruecknehmen (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151",
+    "beleg": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:154",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -15351,8 +15351,8 @@
     }
    ],
    "endSignal": {
-    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:104)",
-    "beleg": "src/modules/smart/woerterbuchRepository.js:104"
+    "was": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:108)",
+    "beleg": "src/modules/smart/woerterbuchRepository.js:108"
    },
    "weiter": [],
    "suite_hors": [],
@@ -20696,20 +20696,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:320"
    },
    "schritte": [
     {
      "geste": "kraftstoff.lexofficeAbgleich",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:359"
     },
     {
      "geste": "kraftstoff.lexofficeVoucherSenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:373"
     },
     {
      "geste": "kraftstoff.lexofficeTicken",
@@ -20720,7 +20720,7 @@
    ],
    "endSignal": {
     "was": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:347"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21011,7 +21011,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:583"
+    "beleg": "supabase/functions/ln-mail/index.ts:612"
    },
    "schritte": [
     {
@@ -21024,19 +21024,19 @@
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:396"
+     "beleg": "supabase/functions/ln-mail/index.ts:422"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:450"
+     "beleg": "supabase/functions/ln-mail/index.ts:476"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:461"
+     "beleg": "supabase/functions/ln-mail/index.ts:487"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:245"
+    "beleg": "supabase/functions/ln-mail/index.ts:269"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
