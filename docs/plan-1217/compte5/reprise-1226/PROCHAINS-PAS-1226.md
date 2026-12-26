@@ -2,7 +2,11 @@
 
 **Ordre du Chef :** aucune fenêtre sans travail. Un lot fini : une ligne à COORD (`LOT · nom · sha · branche · ce qui se voit · essais · clé · migration`), puis **la colonne suivante tout de suite, sans attendre de réponse**. La troisième colonne commencée, l'écrire à COORD : il en ajoute une. COORD relit cette page toutes les 20 minutes.
 
-**Trains :** 67 en production (16:29). 67b = 71857c31c37 au TEST. **67c = f18bc56a079, urgent** (article pris pour un pronom). 68 = d96b815a974 (ville, 67b et 67c dedans). 69 = Wily, réuni par S5. Après : Leitstand (LOTS-VILLE), Lage et dimensions (CSS-BUERO), `c4/zug70-wily-1226` (S5), quatre applications (SMART-3).
+**Trains :** 67 en production (16:29). 67b en production (17:00). **67c = f18bc56a079, urgent** (article pris pour un pronom). 68 = d96b815a974 (ville, 67b et 67c dedans). 69 = Wily, réuni par S5. Après : Leitstand (LOTS-VILLE), Lage et dimensions (CSS-BUERO), `c4/zug70-wily-1226` (S5), quatre applications (SMART-3).
+
+**À savoir pour la suite entière (MA-TELEFON, 17:12) :** `c2-regles-ecran-app-1219.test.js` lance `git blame` sur App.jsx ; dans un dépôt allégé il retélécharge l'histoire et laisse des `tmp_pack_*` de 6 à 8 Go. Le jouer seul, à la fin. Gardes d'App.jsx rouges : 331219de796 (S5). Anciens rouges CSS et app-teile : 2fb70a3f31b (LOTS-RESTES).
+
+**67d, tout de suite après le 67c :** S2 d0755daa435 (article ou pronom), S1 (message à tous), A4 1a851eeda6d (Monatsabschluss du Teamleiter) ; LOTS-RESTES réunit.
 
 | Fenêtre | Maintenant | Ensuite | Après |
 |---|---|---|---|
