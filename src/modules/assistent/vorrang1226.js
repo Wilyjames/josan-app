@@ -8,7 +8,11 @@ import { schalterAn } from "../../data/backendFlag.js";
 
 export const VORRANG_SCHALTER = "josan:wily_leser_vorn_1226";
 export const vorrangAn = () => { try { return schalterAn(VORRANG_SCHALTER) === true; } catch { return false; } };
-export const VORRANG = { ab: 0.9, ehrlich: 0.95 };
+export const VORRANG = { ab: 0.9, frage: 0.7, abstand: 0.2, ehrlich: 0.95 };
+
+/** Eine Frage ändert nichts : sie darf früher sprechen als eine Karte. Gemessen an 1 000 Sätzen, die der Leser nie gelernt hat (26.12.). */
+export const istAuskunft = (id) => /-f\d+$/u.test(id || "");
+export const spricht = (id, sicher, vorn) => sicher >= VORRANG.ab || (istAuskunft(id) && sicher >= VORRANG.frage && vorn >= VORRANG.abstand);
 
 /** Was schwer zurückzuholen ist : löschen, herausnehmen, sperren, Geld, Gesundheit, Rechte, Post nach außen, ein « Ja » oder « Nein » für jemand anderen. */
 const GEFAEHRLICH = [
@@ -36,7 +40,7 @@ export const verfehlt = (id, t, regelLas = false) => (/^(?:g:)?pl_versetze$/u.te
   || (/(?:^|:)motiv_eintragen$/u.test(id) && !SCHLECHT.test(t)) || (/-f\d+$/u.test(id) && JEDEN_TAG.test(t)) || (id === "ln-f11" && HINAUS.test(t));
 
 /** a : die beste Lesart ; h : was die Regeln lesen ; regel : dieselbe Klasse unter den Lesarten. → { satz } | { auswahl } | null (die Regel behält das Wort). PUR. */
-export function vorrang(a, h, { regel = null, karteDa = false, fragt = false, brief = null, ab = VORRANG.ab, sagt = (x) => x.ruf || x.satz } = {}) {
+export function vorrang(a, h, { regel = null, karteDa = false, fragt = false, brief = null, ab = a && a.art === "frage" && istAuskunft(a.id) ? Math.min(VORRANG.ab, VORRANG.frage) : VORRANG.ab, sagt = (x) => x.ruf || x.satz } = {}) {
   if (!a || !h || h === "offen" || a.id === "wetter" || a.sicher < ab || (a.verliert && !taglos(a.id)) || a.passt !== "ja") return null;
   if (a.art === "auftrag" && (fragt || h === "auftrag")) return null;   // eine Frage öffnet keine Karte ; « auftrag » : die Regel hat schon eine eigene Karte
   if (karteDa && a.art === "auftrag") return regel ? { auswahl: [sagt(a), sagt(regel)] } : null;   // zwei verschiedene Karten : der Mensch wählt
