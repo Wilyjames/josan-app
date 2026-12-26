@@ -35,10 +35,18 @@ const FILMSZ = (() => {
     if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
   }
   /* ---- Eine Bewegung an die Uhr hängen: alle rechnen vom selben Anker, darum laufen sie auf das Bild genau zusammen ---- */
-  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
-  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
+  /* Wer steht, schläft: Jede laufende Bewegung lässt den Browser in jedem Bild die ganze Seite neu rechnen, auch wenn sich nichts bewegt (gemessen: die Hälfte der Arbeit am langsamen Telefon).
+     Darum hält eine Figur an, solange sie sich nicht rührt oder nicht zu sehen ist, und wacht kurz vor ihrer nächsten Bewegung auf (f.wach, Minute im Film). */
+  const VORAUS = () => FILM.tempo / 600, LEBT = () => document.documentElement.classList.contains('leben'); let WACH = Infinity, wachNeu = 0, lebte = false;
+  function schlaf(f) {
+    if (lebte && (f.p.art === 'person' || f.p.art === 'fahrzeug')) return Infinity;   /* die zeichnet leben-film.js auf seiner Fläche */
+    const K = f.kf, D = W1 - W0, o = (FILM.t() - f.w) / D, still = i => K[i].opacity === 0 && K[i + 1].opacity === 0 || K[i].transform === K[i + 1].transform && K[i].opacity === K[i + 1].opacity; let i = 0; while (i < K.length - 2 && K[i + 1].offset <= o) i++;
+    const ruht = still(i); while (i < K.length - 1 && still(i) === ruht) i++; const m = i >= K.length - 1 ? Infinity : f.w + K[i].offset * D; return ruht ? m : -m;   /* negativ: bewegt sich gerade, bis zur Minute m */
+  }
+  function haengen(f) { const a = f.anim; if (!a) return; wachNeu = 1; f.wach = Infinity; if (FILM.lauf) { const m = schlaf(f); f.wach = Math.abs(m); if (m > 0 && m - FILM.t() > VORAUS()) { a.pause(); a.currentTime = (FILM.t() - f.w) * 60000; return; } } const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
+  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.kf = k; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
   /* Ein weiter Sprung: Jede Figur steht sofort richtig, ihre Bewegung wird danach Bild für Bild wieder angehängt. Bis dahin führt der Takt sie. */
-  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
+  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; f.wach = Infinity; wachNeu = 1; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
   function fenster(t) { W0 = Math.floor(t / TAG) * TAG - VOR; W1 = W0 + VOR + TAG + NACH; }
   function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
   /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
@@ -64,6 +72,8 @@ const FILMSZ = (() => {
     R = requestAnimationFrame(takt1); if (vorher) lang = Math.max(lang, n - vorher); vorher = n; bilderN++;
     if (FILM.fertig) FILM.live(); if (FILM.glied() !== glied) { glied = FILM.glied(); if (glied >= 0 && FILM.lauf) F.forEach(haengen); }   /* Rückblick: nächstes Stück der Uhr, oder angekommen im Jetzt */
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
+    if (LEBT() !== lebte) { lebte = !lebte; F.forEach(haengen); }
+    if (FILM.lauf) { const m = t + VORAUS(); if (m >= WACH) F.forEach(f => { if (f.wach <= m) haengen(f); }); if (wachNeu) { wachNeu = 0; WACH = Infinity; F.forEach(f => { if (f.wach < WACH) WACH = f.wach; }); } }
     if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (Date.now() - RECH > 120000 && !document.hidden) erneuern(); else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
     if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
   }
