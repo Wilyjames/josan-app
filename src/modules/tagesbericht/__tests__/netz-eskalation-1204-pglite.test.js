@@ -20,6 +20,7 @@ import process from "node:process";
 import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { ohneObergrenze } from "./_spaeter1224.js";
 import { netzVolumen } from "../../../lib/zwilling/__tests__/_netz-volumen.js";
 
 const J = (x) => JSON.stringify(x);
@@ -149,10 +150,10 @@ describe("① AUS : hier à l'octet", () => {
   it("le moteur : prosrc = le corps de 20261202000400 + les SEULES lignes « -- lot G2 » (md5 sans elles = hier) ; elles ne lisent rien hors clé", async () => {
     const jetzt = (await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s
       .split("\n").filter((z) => !/-- lot T1/.test(z)).join("\n");   // M10 (04.12) lot T1 : 20261204200400 repose ticken = ce corps + des lignes « -- lot T1 » (prouvé à l'octet par netz-schritt-ende-1204-pglite) (hier : le prosrc tel quel)
-    expect(jetzt).toBe(korpus(MIG, "netz_motor_ticken"));
+    expect(jetzt).toBe(ohneObergrenze(korpus(MIG, "netz_motor_ticken")));   // 003900 (24.12) : trois lignes sans plafond écrit en dur
     const zeilen = jetzt.split("\n");
     const g2 = zeilen.filter((z) => /-- lot G2/.test(z));
-    expect(md5(zeilen.filter((z) => !/-- lot G2/.test(z)).join("\n"))).toBe(md5(korpus(M400, "netz_motor_ticken")));
+    expect(md5(zeilen.filter((z) => !/-- lot G2/.test(z)).join("\n"))).toBe(md5(ohneObergrenze(korpus(M400, "netz_motor_ticken"))));
     expect(g2).toHaveLength(19);
     // hors clé : une seule lecture neuve, la clé elle-même (netz_eskalation_an) ; les chaînes ne sont lues que si v_esk ;
     // la chaîne de l'étape n'est prise que si v_esk ; la seule écriture neuve (la marque de la tranche) que si v_esk

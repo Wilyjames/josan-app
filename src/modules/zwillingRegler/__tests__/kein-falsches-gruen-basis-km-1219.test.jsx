@@ -126,6 +126,7 @@ import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js";
 // CSS-BUERO (25.12) : une adresse qui répète le nom de la Baustelle ne s'écrit qu'une fois, avec ou sans clé.
 // A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
 import { ohneUngelesen } from "../../../__tests__/_ohneUngelesen1223.js";   // A4 23.12
+import { vorKarten } from "../../../__tests__/c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)",
   " && r.adresse !== ort.baustelle",
   // LOTS-VILLE (25.12) : « die Woche über jedem Reiter » (5109978369), quatre compléments nommés de FahrzeugBedarf.jsx
@@ -133,7 +134,7 @@ const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute122
 describe("④ clé AUS · chaque fichier touché, ligne à ligne contre la prod", () => {
   for (const d of [KARTE, KM]) it(d, () => {
     const alt = prod(d).split("\n");
-    const neu = vorMa3Zeilen(d, ohneAbHeute(lies(d))).split("\n");
+    const neu = vorMa3Zeilen(d, ohneAbHeute(vorKarten(lies(d)))).split("\n");
     expect(neu.length).toBe(alt.length);
     neu.forEach((l, i) => { if (l !== alt[i]) expect(/keinFalschesGruen|basisNull|BASIS_NULL/.test(l), `ligne ${i + 1}`).toBe(true); });
   });

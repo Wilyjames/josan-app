@@ -19,6 +19,11 @@ export const BUERO_APP = Object.freeze([
   [" import { WilyGast } from \"../modules/wilyTeam1224/buero/WilyGast.jsx\";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */", ""],
   ["{view===\"showroom\"&&<WilyGast wily={wily}/>}", ""],
 ].map((p) => Object.freeze(p)));
+/** 26.12.2026 · lot 71 (ZWILLING-SMART-2, team:wily_alles_1226, AUS : rien) : Wily dans Team, dans son tiroir et derrière la ville reçoit la liste du jour de l'écran « Wily » ; à défaire en premier. */
+export const ALLES_APP = Object.freeze([
+  ["import { wilyFadenAn, wilyBueroWelt } from \"../modules/wilyTeam1224/schalter.js\";", "import { wilyFadenAn } from \"../modules/wilyTeam1224/schalter.js\";"],
+  ["(<AssistentFrage {...mehr} {...wilyBueroWelt(menueWelt,smartAufschuebe)} ki=", "(<AssistentFrage {...mehr} ki="],
+].map((p) => Object.freeze(p)));
 const ohne = (t, paare, name) => {
   const n = paare.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
@@ -26,4 +31,4 @@ const ohne = (t, paare, name) => {
   return paare.reduce((s, [neu, alt]) => s.replace(neu, () => alt), t);
 };
 /** App.jsx sans ce lot ; un fichier d'avant passe tel quel ; un complément réécrit, manquant ou répété : l'aide lève. */
-export const ohneFadenApp = (text) => ohne(ohne(String(text), BUERO_APP, "Frag Wily, Büro"), FADEN_APP, "Frag Wily");
+export const ohneFadenApp = (text) => ohne(ohne(ohne(String(text), ALLES_APP, "Frag Wily, alles"), BUERO_APP, "Frag Wily, Büro"), FADEN_APP, "Frag Wily");

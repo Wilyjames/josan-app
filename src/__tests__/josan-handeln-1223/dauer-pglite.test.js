@@ -66,7 +66,10 @@ describe("clé AN", () => {
 });
 
 it("aller, retour, aller : l'inverse rend les fonctions d'hier, la migration se rejoue", async () => {
-  await db.exec(sqlDatei("supabase/rollback/20261223301000_josan_relais_voll_1223_inverse.sql"));
+  // 26.12 (MA-TELEFON) : les migrations posées depuis s'appuient sur celle-ci ; on les défait d'abord, la plus jeune en premier, et on les repose à la fin
+  const DANACH = ["20261223301000_josan_relais_voll_1223", "20261223302000_josan_lauf_einmal_1223", "20261223303000_josan_wachen_1223", "20261223304000_josan_wachen_fakten_1223", "20261223308000_josan_ruf_1223", "20261224007200_wily_name_1224", "20261224009400_wily_abend_schicht_1224"];
+  await db.exec("create or replace function cron.unschedule(p text) returns boolean language sql as $$ with w as (delete from cron.job where jobname = p returning 1) select count(*) > 0 from w $$");   // le monde d'essai n'a pas pg_cron en entier
+  for (const d of [...DANACH].reverse()) await db.exec(sqlDatei(`supabase/rollback/${d}_inverse.sql`));
   await db.exec(sqlDatei(`supabase/rollback/${DATEI}_inverse.sql`));
   expect((await db.query("select count(*)::int n from public.smart_vorbereitungen where stand = 'ueberholt'")).rows[0].n).toBe(0);
   expect((await db.query("select to_regprocedure('public.josan_dauer_lage()') r")).rows[0].r).toBeNull();
@@ -75,4 +78,6 @@ it("aller, retour, aller : l'inverse rend les fonctions d'hier, la migration se 
   await db.exec(sqlDatei(`supabase/migrations/${DATEI}.sql`));
   expect(await takt("2026-12-18T14:05:00Z")).toBe(1);
   expect((await rpcAls(db, "tom")("josan_dauer_lage")).vorbereitungen.filter((v) => v.stand === "wartet_auf_ja")).toHaveLength(1);
+  for (const d of DANACH) await db.exec(sqlDatei(`supabase/migrations/${d}.sql`));
+  expect(await takt("2026-12-25T14:05:00Z")).toBe(1);
 });

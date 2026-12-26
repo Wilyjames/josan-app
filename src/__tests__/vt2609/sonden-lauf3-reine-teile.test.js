@@ -25,6 +25,7 @@
 //  Les deux derniers lisent la SOURCE chez son producteur, jamais une copie.
 // ============================================================
 import { describe, test, expect } from "vitest";
+import { vorKarten } from "../c4-gardes-1223/_kartenVorher1226.js";   // CSS-BUERO 26.12 : lange Listen gleiten am Telefon
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { statusWirkung } from "../../lib/lohn.js";   // revue 11.11 (P083-F5)
@@ -299,7 +300,7 @@ describe("§7 · ce que les sondes lisent dans le code doit rester vrai", () => 
     // `bueroVentilationLesen` reconnaît la Ventilation par SIX colonnes, faute
     // d'ancre (les deux colonnes « (€) » n'ont volontairement pas de data-lbl).
     const src = quelle("../../modules/lohn/components/BueroTab.jsx");
-    const tables = src.split('<table className="tbl tbl-karten lohn-tbl">').slice(1);
+    const tables = vorKarten(src).split('<table className="tbl tbl-karten lohn-tbl">').slice(1);
     expect(tables.length).toBe(2);
     const colonnes = tables.map((t) => (t.slice(0, t.indexOf("</thead>")).match(/<th\b/g) || []).length);
     expect(colonnes.filter((n) => n === 6).length).toBe(1);
