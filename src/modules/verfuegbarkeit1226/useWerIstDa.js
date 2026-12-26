@@ -15,7 +15,7 @@ export const WURZEL = "verfuegbarkeit-woche", VOR = 7, NACH = 371;
 const LEER = Object.freeze([]), neueId = () => (globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
 /** Das gemeinsame Fenster : von letzter Woche bis 53 Wochen voraus (so weit reicht ein « bis »). */
 export const fensterVon = (heute) => ({ von: plusTage(montagVon(heute), -VOR), bis: plusTage(montagVon(heute), NACH) });
-const frage = ({ von, bis }, an) => ({ queryKey: [WURZEL, von, bis], queryFn: () => lesen(von, bis), enabled: an, retry: (n, e) => n < 2 && !(e && e.code), staleTime: 20000, refetchInterval: tabellenKlingelAn() ? 300000 : 60000 });
+const frage = ({ von, bis }, an) => ({ queryKey: ["verfuegbarkeit-woche", von, bis], queryFn: () => lesen(von, bis), enabled: an, retry: (n, e) => n < 2 && !(e && e.code), staleTime: 20000, refetchInterval: tabellenKlingelAn() ? 300000 : 60000 });
 
 function useWartende(an) {
   const [w, setW] = useState(LEER);
