@@ -40,6 +40,7 @@ export const REGEL_BESITZER = Object.freeze({
   nachweis_laeuft_ab: "verwaltung",
   nk_bewertung_offen: "qm",
   nk_frist_ueberschritten: "qm",
+  nk_massnahme_fehlt: "qm",
   nk_wirksamkeit_offen: "qm",
   pflicht_vor_einsatz: "verwaltung",
   problem_gemeldet: "einsatzleiter",
