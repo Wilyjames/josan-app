@@ -365,7 +365,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
-  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen }; { const text = bleibtSatz(schritte, r.offen); if (text) pruefungen.push({ art: "offen", stand: "offen", text }); }
+  if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen, ...((r.wahl || []).length ? { wahl: r.wahl } : {}) }; { const text = bleibtSatz(schritte, r.offen); if (text) pruefungen.push({ art: "offen", stand: "offen", text }); }
   return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
