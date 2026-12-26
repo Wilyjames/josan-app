@@ -223,7 +223,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .macontent>.jd-band-ende,.maapp:has(.mx-side) .macontent>[data-anker="assistent.feld"]{margin-inline:calc(var(--sp-4) * 2)}
 /* 09.11 MA-DESIGN-2c (finitions, clair) — Tank « Meine Woche », tuile « Rest » de nuit : un montant négatif (b.neg)
    restait en rouge de jour (rouge de jour sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
-.maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}.maapp.maapp .mx-tkwk button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.maapp .mx-wk-c.mx-q-wk small{display:block;text-wrap:balance}
+.maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}.maapp.maapp .mx-tkwk button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 /* 11.11 M3.css-ma (balayage CSS, W3-ma ①) — Plan › « Meine Verfügbarkeit » (.mx-q-plan .mx-q-verf, ma-app.js) :
    de nuit, l'or de la coque s'éclaircit (--mx-gold-tief = clair) et le libellé restait BLANC (--mx-auf-nacht) :
    1,85:1, mesuré dans l'app. Le texte prend l'encre des fonds d'or (--auf-akzent), comme .mx-btn.gold : 9,3:1.
