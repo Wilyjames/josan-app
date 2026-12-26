@@ -10,7 +10,7 @@ const P = "(?:der|die|das|den|dem|es|er|sie|ihm|ihr|ihnen)";
 const VORN = /^\s*(?:(?:sag|ähm?|also|so|du|ja)\s+(?:mal\s+)?(?:wily\s+)?)*(?:an|in|auf|bei|für|mit|seit|bis|von|zu|aus)\s+(?:welche[mnrs]?|wen|wem|was|wann)\s/iu;
 const MITTEN = new RegExp(`\\s(?:wer|wen|wem|wann|wo|wohin|wie\\s?viele?|wie\\s+lange|welche[mnrs]?(?:\\s\\p{L}+)?|warum|wieso)\\s+${V}\\s+(?:denn|da|das|eigentlich|noch|schon|wir|${P})(?!\\p{L})`, "iu");
 const DREH = new RegExp(`\\s${V}\\s+(?:(?:die|der|sie|er)\\s+${P}|(?:wir|ich)\\s+${P}(?=\\s+(?:schon|eigentlich|denn|noch|mal|jetzt|überhaupt|der|die|den|dem)\\s))\\s+(?:.*\\s)?(?:schon|eigentlich|denn|noch|wieder|endlich|jetzt|überhaupt)(?!\\p{L})`, "iu");
-const ODER = new RegExp(`\\soder\\s+${V}\\s+(?:ich|es|da|wir|man|${P})(?!\\p{L})`, "iu");
+const ODER = new RegExp(`\\soder\\s+(?!fahren|fährt)${V}\\s+(?:ich|es|da|wir|man|${P})(?!\\p{L})`, "iu");
 const GIBTS = /^\s*(?:gibts|gibt's|gibt\s+es|gab\s+es|gabs|ham\s+(?:mir|wir)|haben\s+wir)\s/iu;
 /** Ein Tun vorn, ein « bitte », ein « soll » : ein Auftrag bleibt ein Auftrag. */
 const TUT = /(?:^|\s)(?:bitte|soll(?:en|te|st)?|kannst|könntest|würdest|trag|setz|mach|nimm|gib|lösch|schick|schreib|erfass|bestell|melde|buch|notier|änder|erinner|frag|leg|verschieb|storniere?|genehmige?)(?!\p{L})/iu;
