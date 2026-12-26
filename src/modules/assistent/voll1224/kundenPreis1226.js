@@ -19,10 +19,12 @@ export function preisIm(satz, code = "") {
   for (let i = 0; i < w.length; i += 1) { const m = /^(\d{1,4}(?:[.,]\d{1,2})?)(?:€|euro|eur)$/iu.exec(w[i]), n = m ? Number(m[1].replace(",", ".")) : z(w[i]); if (n == null) continue; let j = i + 1; if (/^(?:€|euro?s?|eur|komma)$/iu.test(w[j] || "")) j += 1; const c = z(w[j]), roh = w[j] || ""; if (Number.isInteger(n) && c != null && Number.isInteger(c) && c > 0 && c < 100 && (c >= 10 || /^0\d$/u.test(roh)) && n < 1000) { aus.push(n + c / 100); i = j; } else aus.push(n); }
   return aus.length === 1 ? aus[0] : aus.length ? NaN : null;
 }
+/** « Kunde Eins will einen Preis für vier Leute im Februar » : er fragt nach einem Angebot, das ist eine Aufgabe und kein Preis zum Eintragen. */
+const FRAGT_AN = /(?:^|\s)(?:will|wollen|möchte|möchten|hätte|braucht|brauchen|wünscht|verlangt|bittet|fragt)\s(?:[^,.]*\s)?(?:einen|nach|um)\s(?:\p{L}+\s)?(?:stunden|verkaufs)?preis(?!\p{L})/iu;
 const FREI = new RegExp(`${WORT}(?!\\p{L})|${STUNDE}`, "iu");
 /** Ein frei gesagter Satz mit Kunde und Preis → der Satz der Karte ; sonst null. `kunde` : der erkannte Name. Lohn, Fragen, Rechnungen und Material sind es nicht. */
 export function preisSatz(q, kunde) {
-  const s = txt(q); if (!kunde || !FREI.test(s) || /^(?:wie|was|wat|welche|zeig|wer|wo|gibt|hat|ist|sind)(?!\p{L})|\?\s*$/iu.test(s) || /mitarbeiter|lohn|gehalt|szenario|wäre|rechnung|nachtrag|material|artikel|miete|budget/iu.test(s)) return null;
+  const s = txt(q); if (!kunde || !FREI.test(s) || /^(?:wie|was|wat|welche|zeig|wer|wo|gibt|hat|ist|sind)(?!\p{L})|\?\s*$/iu.test(s) || /mitarbeiter|lohn|gehalt|szenario|wäre|rechnung|nachtrag|material|artikel|miete|budget/iu.test(s) || FRAGT_AN.test(s)) return null;
   const ohne = s.replace(new RegExp(kunde.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/^Kunde\s+/iu, "Kunden?\\s+"), "iu"), " "), f = funktionDer(ohne), p = preisIm(ohne, f && f.code), ab = (/(?:^|\s)(ab\s+(?:dem\s+)?(?:\d{1,2}\.\s?\d{1,2}\.(?:\s?\d{2,4})?|\p{L}+(?:\s+(?:monat|jahr|woche|20\d{2}))?))/iu.exec(ohne) || [])[1] || "";
   return `Trag beim Kunden ${kunde.replace(/^Kunde\s+/iu, "")}${f ? ` für ${f.code} ${f.kuerzel}` : ""} den Preis ${p == null || Number.isNaN(p) ? "?" : String(Math.round(p * 100) / 100).replace(".", ",")} € je Stunde ein${ab ? ` ${ab}` : ""}`;
 }
