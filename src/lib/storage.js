@@ -842,7 +842,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);val=fiche
     // geste (`ausstandBestaetigen`) et ne s'envoie jamais tout seul par-dessus
     // l'écriture de l'autre onglet.
     const warSchon428=ausstandHat(key);ausstandMerken(key,JSON.stringify(val),"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon428);
-    const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+    const k=new Error("Kollision (veraltet): "+key);k.kollision=true;if(veraltetOhneNetz()){MEM[key]=val;meldeSchreiben(key);return;}throw k;}
   const memGab=Object.prototype.hasOwnProperty.call(MEM,key),memVorher=MEM[key];
   MEM[key]=val;
   if(DEMO)DEMO_GESCHRIEBEN.add(key);   // Wortlaut 68 : la démo s'oublie à sa sortie
@@ -852,7 +852,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);val=fiche
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const h2bisVor=h2bisHaltVorher(key);const warVorher=ausstandWert(key)!=null;const fbAlt=ficheBasisVorher(key,teil);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil).catch((f)=>{h2bisHaltZurueck(key,h2bisVor);throw f;});if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const h2bisVor=h2bisHaltVorher(key);const warVorher=ausstandWert(key)!=null;const fbAlt=ficheBasisVorher(key,teil);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key),true);if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return gesteNichtWarten(key,json,teil,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp,teil).catch((f)=>{h2bisHaltZurueck(key,h2bisVor);throw f;});if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -2589,18 +2589,18 @@ const LESE_FRIST_TEXT="Lesen hat nicht geantwortet";
 // gardent `mitSchreibFrist`, sans abandon (un abandon client ne prouve pas
 // que le serveur n'a pas validé — doctrine `ausstand`).
 function mitLeseFrist(lauf,key){
-  let uhr=null;
+  let uhr=null;const seit=Date.now();   // une réponse servie par l'appareil (moins de 20 ms) ne prouve pas que le réseau parle
   const ab=typeof AbortController==="function"?new AbortController():null;
   const aus=()=>{if(uhr!=null){uhr();uhr=null;}};   // 23.12.2026 : l'échéance ne compte que le temps éveillé (wachUhr.js) ; un téléphone bloqué n'est pas un serveur muet
   let p;
   try{p=typeof lauf==="function"?lauf(ab?ab.signal:undefined):lauf;}catch(e){p=Promise.reject(e);}
   return Promise.race([
-    Promise.resolve(p).then((w)=>{aus();return w;},(e)=>{aus();throw e;}),
-    new Promise((_,ablehnen)=>{uhr=wachFrist(()=>{
-      const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;
+    Promise.resolve(p).then((w)=>{aus();if(Date.now()-seit>=20)netzStummBis=0;return w;},(e)=>{aus();throw e;}),
+    new Promise((_,ablehnen)=>{const ms=leseFristMs(key);const vorbei=()=>{
+      if(ms<SCHREIB_FRIST_MS)netzStummBis=Date.now()+NETZ_STUMM_MS;const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;
       if(ab)try{ab.abort(e);}catch{/* rien à couper */}
       ablehnen(e);
-    },SCHREIB_FRIST_MS);}),
+    };const zu=wachFrist(vorbei,ms),weg=ms<SCHREIB_FRIST_MS?beimGehen(vorbei):null;uhr=()=>{zu();if(weg)weg();};}),
   ]);
 }
 
@@ -3084,7 +3084,7 @@ function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
 //  seul un geste la relâche : `ausstandBestaetigen`, `teilErneutSenden`,
 //  `ausstandWiederherstellen` (`rfFrei`). Empreinte inconnue = doute = garée.
 // ============================================================
-import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { abgelehntGrundAn, serverGrundAus } from "./abgelehntGrund.js"; import { memVersionGeparktAn } from "./memVersionGeparkt.js";   /* n°233 */   /* UI-TEXTE 1119 (a50h) */ import { letzteRolleLesen } from "./letzteRolle.js";
+import { rechteGeladen, rechteStand, rechteRoh } from "./rechteSpeicher.js"; import { abgelehntGrundAn, serverGrundAus } from "./abgelehntGrund.js"; import { memVersionGeparktAn } from "./memVersionGeparkt.js"; import { schalterWertGemerkt } from "./schalterKarte.js";   /* n°233 */   /* UI-TEXTE 1119 (a50h) */ import { letzteRolleLesen } from "./letzteRolle.js";
 let rfCache=null;
 function rechteFp(){
   try{
@@ -3297,7 +3297,7 @@ function fileJournalLeeren(){
   }catch{/* quota : le journal ne retient jamais la file */}
 }
 if(typeof window!=="undefined"&&window&&typeof window.addEventListener==="function")window.addEventListener("pagehide",fileJournalLeeren);
-if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fileJournalLeeren();});   // tour 5 : l'onglet caché (mobile) vide aussi
+if(typeof document!=="undefined"&&document&&typeof document.addEventListener==="function")document.addEventListener("visibilitychange",()=>{gehenMelden();if(document.visibilityState==="hidden")fileJournalLeeren();});   // tour 5 : l'onglet caché (mobile) vide aussi
 // ============================================================
 //  H2-bis · TOUR 4 (06.11.2026) — rejet de 2097587ee. Banc : src/__tests__/h2bis/h2bis-tour4.test.js
 //  MA-1 : sans copie locale, la trace part ENTIÈRE ou l'entrée est garée `spur_zu_gross` au premier tour :
@@ -3779,4 +3779,78 @@ const nochmalGeprueft=new Set();
 function geparktNochmal(key,e){
   if(!["state:conf2","state:ist","state:anwesen","state:psaq","state:zeitbefunde"].includes(key)||!e.geparkt||!(e.geparkt.ursache==="positionell"||(key!=="state:conf2"&&e.geparkt.ursache==="sensibel"))||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
   const m=key+"|"+e.ts;if(nochmalGeprueft.has(m))return false;nochmalGeprueft.add(m);return true;
+}
+// ============================================================
+//  26.12.2026 (Z3) — UNE RÉPONSE LENTE N'EST PAS UN REFUS, ET UN GESTE N'ATTEND PAS LE RÉSEAU.
+//  Mesuré au banc, réponse après 30 s : la Krankmeldung était en base, le téléphone disait « Nicht gespeichert » et rendait le bouton (deux envois).
+//  La borne des trente secondes faisait échouer `sSet`, alors que la saisie est dans la file de l'appareil, comme hors ligne. Hors ligne, le même
+//  geste se termine et l'écran dit « Noch nicht gesendet » : c'est désormais pareil ici. Et sous la clé `netz:nicht_warten_1226` (AUS), l'écran
+//  n'attend que GESTE_FRIST_MS ; l'écriture, elle, continue. Une collision qui arrive APRÈS la réponse à l'écran n'a plus personne pour la dire :
+//  la saisie retourne dans la file, où la fusion habituelle la juge. Jamais pour un binaire, une écriture sans geste, une file qui ne tient pas
+//  sur l'appareil. Fiche : docs/schalter/netz-nicht-warten-1226.md. Banc : src/lib/__tests__/netz-nicht-warten-1226.test.js
+// ============================================================
+//  LA LECTURE D'UN GESTE NON PLUS (même clé). Mesuré, tunnel puis app fermée : une « Abweichung » meldée disparaissait tout entière. Le geste relit
+//  d'abord sa liste, cette lecture restait 30 s sans réponse, et la saisie n'est déposée qu'APRÈS elle. Désormais : GESTE_LESE_MS, puis la copie
+//  datée de l'appareil, comme hors ligne ; la date part avec l'écriture, donc une copie dépassée est refusée et rejouée, jamais écrasante.
+//  Sans copie datée, ou après une collision (il faut alors la vraie liste) : la borne d'avant. Un silence constaté abrège la suite du même geste.
+const GESTE_FRIST_MS=3000,GESTE_LESE_MS=2500,NETZ_STUMM_MS=15000,STUMM_WARTE_MS=400;let netzStummBis=0;
+const nichtWartenAn=()=>schalterWertGemerkt("netz:nicht_warten_1226")==="an";
+function leseFristMs(key){
+  const stumm=Date.now()<netzStummBis;
+  if(!gesten.size||!nichtWartenAn()||nachKollision.has(key)||!(key===SPERRE_MONAT()||kopieMitDatum(key)||(stumm&&!gesten.has(key))))return SCHREIB_FRIST_MS;   // le mois clos se lit, il ne se réécrit pas ici : sans copie, le doute reste (abschluss/repository.js), mais il ne coûte pas 30 s
+  return stumm?STUMM_WARTE_MS:gesten.has(key)||key===SPERRE_MONAT()?GESTE_LESE_MS:2*GESTE_LESE_MS;   // le geste lit aussi ailleurs avant d'écrire (la Schicht d'un Tausch, dans le plan) : « Wird gesendet … » restait figé 30 s ; silence constaté : une clé qu'il ne fait que lire vaut « tombée », comme sans réseau (« Nicht durchgeführt » lisait la Kontrolle, jamais gardée sur cet appareil)
+}
+const SPERRE_MONAT=()=>echteKey("state:monatsabschluss");
+const kopieMitDatum=(key)=>!!spiegelStandLesen(key)&&spiegelLesen(key,undefined)!==undefined;
+/** Le réseau est annoncé mais vient de rester muet pendant un geste, et l'appareil a une copie datée de cette clé : elle fait foi comme hors ligne
+ *  (lib/sperrLesung.js, le mois clos). Mesuré : une « Panne » dite dans un tunnel était refusée après 30 s, « Monatsabschluss nicht gelesen », et le texte perdu. */
+export function netzStummJetzt(){return !DEMO&&nichtWartenAn()&&Date.now()<netzStummBis;}
+export function netzStummMitKopie(rohKey){return netzStummJetzt()&&kopieMitDatum(echteKey(rohKey));}
+function gesteNichtWarten(key,json,teil,fn){
+  const basis=spiegelLesen(key,undefined);let vorbei=false,uhr=null;
+  const zurueckInDieSchlange=(e)=>{   // la fin tardive : la valeur refusée ne disparaît pas
+    if(!vorbei||!istKollision(e)||(e&&e.schrumpf))return;const hier=ausstandLesen()[key];if(hier&&hier.json!==json)return;   // une saisie plus récente porte déjà tout
+    ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,basis,false);setTimeout(()=>{ausstandSenden().catch(()=>{});},0);};
+  const lauf=seriellSchreiben(key,()=>{const innen=fn();Promise.resolve(innen).catch(zurueckInDieSchlange);return innen;});
+  if(SPIEGEL_AUS(key)||(teil&&(teil.ohneGeste||teil.nurAnhang)))return lauf;
+  const wartet=()=>{const hier=ausstandLesen()[key];if(!hier||HALTEGRUENDE.has(hier.grund)||!ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key)))return false;vorbei=true;spiegel(key,json);meldeSchreiben(key);return true;};
+  return new Promise((ok,nein)=>{let weg=null;const aus=()=>{if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}},los=()=>{aus();if(!vorbei&&wartet())ok();};
+    if(nichtWartenAn()){weg=beimGehen(los);uhr=setTimeout(los,Date.now()<netzStummBis?STUMM_WARTE_MS:GESTE_FRIST_MS);}
+    lauf.then((w)=>{aus();netzStummBis=0;ok(w);},(e)=>{aus();if(e&&e.frist&&!vorbei&&wartet())return ok();if(istKollision(e)&&/^Kollision \(veraltet\)/.test(String(e.message))&&veraltetOhneNetz()&&ausstandHat(key)){MEM[key]=JSON.parse(json);spiegel(key,json);meldeSchreiben(key);return ok();}nein(e);});});
+}
+// ------------------------------------------------------------
+//  LA PERSONNE S'EN VA (même clé). Mesuré : réponse lente, app fermée une seconde après l'appui — la demande arrivait, sa cloche et sa ligne du Verlauf jamais :
+//  elles naissent APRÈS la réponse. Un téléphone cache toujours l'app avant de la fermer ; à cet instant, ce qui attend le réseau rend la main, et la suite du
+//  geste se dépose sur l'appareil. Pendant GEHT_MS les étapes suivantes n'attendent pas non plus.
+// ------------------------------------------------------------
+const WARTENDE=new Set(),GEHT_MS=3000;let gehtSeit=0;
+export function beimGehen(f){
+  if(!nichtWartenAn())return()=>{};
+  if(Date.now()-gehtSeit<GEHT_MS){let ab=false;Promise.resolve().then(()=>{if(!ab)f();});return()=>{ab=true;};}
+  WARTENDE.add(f);return()=>{WARTENDE.delete(f);};
+}
+/** Appelé par l'unique écouteur `visibilitychange` de ce fichier (plus haut). */
+function gehenMelden(){
+  if(document.visibilityState!=="hidden"){gehtSeit=0;return;}
+  gehtSeit=Date.now();for(const f of [...WARTENDE]){WARTENDE.delete(f);try{f();}catch{/* les autres quand même */}}
+}
+/** Mesuré (Sofortmaßnahme sans réseau) : la lecture tombée avait oublié la version, le geste s'entendait dire « Abgelehnt, Daten wurden zwischenzeitlich geändert »
+ *  alors que personne n'avait répondu ; la saisie partait plus tard, sa cloche et sa ligne du Verlauf jamais. Sans réseau, ce doute n'est pas un refus : la saisie est
+ *  dans la file (« kollision » : elle se fusionne avec l'état du serveur au retour, jamais par-dessus), et le geste finit comme toute saisie hors ligne. */
+function veraltetOhneNetz(){return nichtWartenAn()&&(ohneNetzJetzt()||Date.now()<netzStummBis);}
+/** Une borne posée par un module dans un geste (la porte du plan, bestaetigung/planTor.js) : même règle que les lectures d'ici. Mesuré : « Nicht durchgeführt » dans un
+ *  tunnel attendait le plan 4 s AVANT de déposer quoi que ce soit ; l'app fermée pendant ce temps, le constat n'existait nulle part.
+ *  → { p, aus } : `p` se résout à la borne, ou dès que la personne s'en va. AUS : la borne d'avant, rien d'autre. */
+export function gesteFrist(ms,{kurzMs=GESTE_LESE_MS,stille=true}={}){   // `stille:false` : la borne ne prouve pas un réseau muet (une photo est longue à envoyer)
+  const kurz=nichtWartenAn();let uhr=null,weg=null;
+  const p=new Promise((ok)=>{const los=()=>{if(uhr==null)return;aus();if(kurz&&stille)netzStummBis=Date.now()+NETZ_STUMM_MS;ok();};
+    uhr=setTimeout(los,kurz?(Date.now()<netzStummBis?STUMM_WARTE_MS:Math.min(ms,kurzMs)):ms);if(kurz)weg=beimGehen(los);});
+  function aus(){if(uhr!=null){clearTimeout(uhr);uhr=null;}if(weg){weg();weg=null;}}
+  return {p,aus};
+}
+/** `p`, ou `sonst` quand le réseau se tait (2,5 s) ou que la personne s'en va : pour une vérification d'AVANT le dépôt, qui n'est pas une condition. AUS : `p`.
+ *  Mesuré : « Tankgeld anfragen » vérifiait les adresses jusqu'à 30 s dans un tunnel ; l'app fermée, la demande n'était nulle part. */
+export async function gesteHoechstens(p,sonst){
+  if(!nichtWartenAn())return p;const f=gesteFrist(SCHREIB_FRIST_MS);Promise.resolve(p).catch(()=>{});
+  try{return await Promise.race([p,f.p.then(()=>sonst)]);}finally{f.aus();}
 }

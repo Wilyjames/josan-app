@@ -16,7 +16,7 @@ export default function SpracheText({ id, tt = (s) => s, repo = spracheRepositor
     <span className="spr-text" data-anker="ma-team.sprache-text">{z.text ? <><small>{tt("Mitgeschrieben, Hörfehler sind möglich")}</small><span>{z.text}</span></> : <small>{tt("In dieser Nachricht ist kein Wort zu verstehen.")}</small>}
       {z.text && onWily ? <button type="button" className="mx-mini" data-anker="ma-team.wily-beauftragen" onClick={(e) => { e.stopPropagation(); onWily(z.text); }}>{tt("Wily damit beauftragen")}</button> : null}</span>);
   if (z.phase === "fragt") return (
-    <span className="spr-text" data-anker="ma-team.sprache-text.frage"><small>{tt("Zum Mitschreiben geht der Ton kurz über unseren Server zu Cloudflare. Kein Name geht mit, wir speichern nichts davon.")}</small>
+    <span className="spr-text" data-anker="ma-team.sprache-text.frage"><small>{tt("Zum Aufschreiben geht der Ton dieser Nachricht, also die Stimme der Person, kurz hinaus zu Cloudflare. Kein Name geht mit, und wir heben nichts davon auf.")}</small>
       <button type="button" className="mx-mini" onClick={(e) => { e.stopPropagation(); alsTextErlauben(); los(); }}>{tt("Ja, als Text lesen")}</button><button type="button" className="mx-mini" onClick={(e) => { e.stopPropagation(); setZ({ phase: "zu", text: "" }); }}>{tt("Nein")}</button></span>);
   return (
     <span className="spr-text">{z.phase === "fehler" ? <small role="alert">{tt("Das Mitschreiben ging gerade nicht. Hör dir die Nachricht bitte an.")}</small> : null}

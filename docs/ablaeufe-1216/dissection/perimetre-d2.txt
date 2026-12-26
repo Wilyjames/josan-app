@@ -685,6 +685,7 @@ src/modules/tagesbericht/diktatPruefen.js
 src/modules/tagesbericht/dossierProfil.js
 src/modules/tagesbericht/entlastung.js
 src/modules/tagesbericht/entwurfAblage.js
+src/modules/tagesbericht/entwurfSenden.js
 src/modules/tagesbericht/ereignisText1224.js
 src/modules/tagesbericht/erinnerung.js
 src/modules/tagesbericht/eskalationKette.js

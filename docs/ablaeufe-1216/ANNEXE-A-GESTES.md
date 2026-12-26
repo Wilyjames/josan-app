@@ -63,7 +63,7 @@ Modules sans écriture propre (UI / lecture / écrans MA qui écrivent via les r
 | antraege |  | tauschKollegeAntwort :463, tauschUmsetzen :677, tauschZurueckziehen :1056, tauschKollegeAntwortZuruecknehmen :1374 | 4 | schicht_tausch#1 | métier |
 | antraege |  | checkinBuchen :1564, checkinKorrigieren :1660 | 2 | wochenplan_bestaetigung#5 | métier |
 | antraege |  | antragLoeschen :1246, antragWiederherstellen :1304 | 2 | - | technique |
-| arbeitsunfall | ArbeitsunfallMelden, Verbandbuch, KrankUnfallFeld | repository.js:47 melden (rpc arbeitsunfall_melden :48), :76 krank_verknuepfen, :80 verbandbuch_bearbeiten | 3 | arbeitsunfall#1,#3 | métier |
+| arbeitsunfall | ArbeitsunfallMelden, Verbandbuch, KrankUnfallFeld | repository.js:65 melden (rpc arbeitsunfall_melden :66), :99 krank_verknuepfen, :103 verbandbuch_bearbeiten | 3 | arbeitsunfall#1,#3 | métier |
 | audit | NkRegister, AuditParcours, AuditMappe, QmUebersicht, MaAbweichungMelden | nachfassenRepository.js:98 nachfassen | 1 | audit_probe#1 | métier |
 | autopilotPlanung | AutopilotPlanKarte | tauschAuto.js:37 rpc autopilot_planung_melden | 1 | - | technique |
 | bautagebuch | BautagebuchEintrag, BautagebuchBuero | repository.js speichern :74, ausstehendeSenden :90 | 2 | aucun | métier |

@@ -113,7 +113,7 @@ describe.skipIf(!MIT_MODUL)("③ couverture lue dans les sources de l'app", () =
   });
   it("la clé AN/AUS et la porte autour de « Mein Zwilling »", () => {
     expect(fs.readFileSync(path.join(APP, "src/modules/planspiel1215/host/schalter.js"), "utf8")).toContain(`"${SCHALTER}"`);
-    expect(fs.readFileSync(path.join(APP, "src/modules/tagesbericht/index.js"), "utf8")).toMatch(/MeinZwilling = mitPlanspiel\(/);
+    expect(fs.readFileSync(path.join(APP, "src/modules/tagesbericht/index.js"), "utf8")).toMatch(/MeinZwilling = mitLoeschResten\(mitPlanspiel\(/);
   });
 });
 

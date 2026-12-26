@@ -8,7 +8,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js"; import { KraftstoffPlanHinweis } from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";   /* Z1 F5b (13.12) : le montant du trajet planifié, sur SA demande — clé zwilling:modul_verhalten_1213 (AUS : rien) */
-import { euro, clean, uid } from "../../../lib/format.js";
+import { euro, clean, uid } from "../../../lib/format.js"; import { gesteHoechstens } from "../../../lib/storage.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
 import { dateienVorbereiten, ablehnungText, dateienAnhaengen, auswahlLauf, dateienAblegen, VORBEREITUNG_TEXT, ANFRAGE_BELEG_HINWEIS, ANFRAGE_DOK_OHNE_NETZ_TEXT, BELEG_WARTET_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
 import { stufeFehler } from "../stufeFehler.js";
@@ -585,7 +585,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       (entwurf.umwege || []).forEach((u, i) => zuPruefen.push([`umweg${i}`, u.adresse, 3]));
       // R3.4 (Kraftstoff zu langsam) : les adresses se vérifient ENSEMBLE ;
       // le verdict se lit toujours dans l'ordre (départ, arrivée, Umwege).
-      const geprueft = await Promise.all(zuPruefen.map(([, adr]) => adressePruefen(adr)));
+      const geprueft = await Promise.all(zuPruefen.map(([, adr]) => gesteHoechstens(adressePruefen(adr), { status: "unbekannt", grund: "Netz antwortet nicht", geprueft: false })));
       for (const [i, [key, adr, schrittNr]] of zuPruefen.entries()) {
         const r = geprueft[i];
         const blockiert = adresseBlockiert(r); setAdressStatus((s) => ({ ...s, [key]: blockiert || r.status === "geprueft" ? r.status : "ungeprueft" })); // AUDIT 10-H1 : source muette (429, panne, réseau) = pas une adresse inconnue

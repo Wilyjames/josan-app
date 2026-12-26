@@ -25,20 +25,23 @@ const seitStart = () => { try { return performance.now(); } catch { return 0; } 
 /** Die Lage ist auf dem Schirm (ihre Zahlen vielleicht noch nicht). `gebraucht` : ms von der Öffnung der Seite bis hierher. */
 export function lageSteht(gebraucht = seitStart()) { if (!offen && !uhr) uhr = setTimeout(lageZeigt, Math.min(HOECHSTENS_MS, Math.max(STEHT_MS, 2 * gebraucht))); }
 /** `fn` nach der Lage, an seiner Stelle in der Reihe ; gibt das Abbestellen zurück. */
-export function nachDerLage(fn) {
-  reihe.push(fn); if (offen) weiter(); else if (!kappe) kappe = setTimeout(lageZeigt, HOECHSTENS_MS);
+export function nachDerLage(fn, { zuerst = false } = {}) {
+  if (zuerst) reihe.unshift(fn); else reihe.push(fn); if (offen) weiter(); else if (!kappe) kappe = setTimeout(lageZeigt, HOECHSTENS_MS);
   return () => { const i = reihe.indexOf(fn); if (i >= 0) reihe.splice(i, 1); };
 }
+/** Die Seite öffnet auf der Lage (oder auf « / », das im Büro dorthin führt). Auf jeder anderen Adresse gibt es nichts abzuwarten. */
+export const lageKommt = () => { try { return /^\/(lage\/?)?$/.test(location.pathname); } catch { return true; } };
 /** Dasselbe als Versprechen : `await ladenNachDerLage(() => import(…))`. */
 export const ladenNachDerLage = (laden) => new Promise((gut, schlecht) => { nachDerLage(() => Promise.resolve().then(laden).then(gut, schlecht)); });
 /** Für einen Schirm : wahr, sobald die Lage steht. `laden` : der Code, der vorher geholt wird (so kommt ein Stück nach dem anderen). */
-export function useNachDerLage(laden = null, an = true) {
+export function useNachDerLage(laden = null, an = true, zuerst = false) {
   const [da, setDa] = useState(() => !an || offen);
-  useEffect(() => (da ? undefined : nachDerLage(() => { setDa(true); return laden ? laden() : null; })), [da, laden]);
+  useEffect(() => (da ? undefined : nachDerLage(() => { setDa(true); return laden ? laden() : null; }, { zuerst })), [da, laden, zuerst]);
   return da || !an;
 }
-export function NachDerLage({ children, laden = null, an = true }) { return useNachDerLage(laden, an) ? children : null; }
+/** `zuerst` : eine Karte, deren Platz schon frei gehalten wird (PlatzHalter.jsx) ; hinter 3,4 MB späten Schirmen kam sie 35 s nach der Lage (1,6 Mbit/s, gemessen). */
+export function NachDerLage({ children, laden = null, an = true, zuerst = false }) { return useNachDerLage(laden, an, zuerst) ? children : null; }
 /** Für die Lage selbst : `fertig`, sobald ihre Zahlen auf dem Schirm sind. */
-export function useLageSteht(fertig) { useEffect(() => { if (fertig) lageZeigt(); else lageSteht(); }, [fertig]); }
+export function useLageSteht(fertig) { useEffect(() => { if (fertig) lageZeigt(); else lageSteht(); }, [fertig]); useEffect(() => () => lageZeigt(), []); }   // ein anderer Schirm ist offen : niemand wartet mehr auf sie
 /** Nur für Bänke. */
 export function _lageVergessen() { offen = false; laeuft = false; reihe.length = 0; clearTimeout(uhr); clearTimeout(kappe); uhr = kappe = 0; }
