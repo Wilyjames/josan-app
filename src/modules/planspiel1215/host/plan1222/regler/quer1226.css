@@ -7,3 +7,4 @@
 .qw26 dt{min-width:0}
 .qw26 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .qw26 [data-ohne] dd,.qw26-satz{color:var(--tx-muted)}
+@media(max-width:600px){.qw26 dl{gap:8px}.qw26 dl>div{flex-direction:column}.qw26 dd{text-align:left}}
