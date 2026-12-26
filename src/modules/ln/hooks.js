@@ -40,7 +40,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
-import { nurFuerAlle, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu, zuGemerkt, zuMerken } from "./sakraTuer1226.js";
+import { sakraWarten, sakraWartenAn } from "./sakraWarten1226.js"; import { nurFuerAlle, sakraGelesen, sakraSchreiben, sakraTuerGilt, tuerZu, zuGemerkt, zuMerken } from "./sakraTuer1226.js";
 import { subscribeBroadcast } from "../../data/broadcast.js"; import { reOhneLnGrund, reOhneLnText } from "./rechnungLnPflicht.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, lnSetzenMitRe, reTageJeZiel, reOffenText, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
@@ -1408,7 +1408,7 @@ export function useSakraKanal(data, mich = {}) {
     // destinataire individuel, les pièces et le rattachement à une Schicht.
     const senden = async (text, extra = {}) => {
       const { mich: m, michId: id } = ref.current;
-      if (tuer && nurFuerAlle(extra)) { try { const r = await sakraSchreiben({ text, dateien: extra.dateien, ruf: extra.clientRequestId }, { qk: KANAL_QK }); storeQ.refetch(); return r; } catch (e) { if (tuerZu(e)) setNurMitlesen(zuMerken(ref.current.michId, true)); throw e; } }
+      if (tuer && nurFuerAlle(extra)) { try { const r = sakraWartenAn() && extra.clientRequestId ? await sakraWarten.sendenOderWarten({ id: extra.clientRequestId, text, dateien: extra.dateien || null, am: new Date().toISOString() }) : await sakraSchreiben({ text, dateien: extra.dateien, ruf: extra.clientRequestId }, { qk: KANAL_QK }); storeQ.refetch(); return r; } catch (e) { if (tuerZu(e)) setNurMitlesen(zuMerken(ref.current.michId, true)); throw e; } }
       const vonRolle = m && m.drole && istKanalRolle(m.drole) ? m.drole
         : (m && m.rolle) || (m && m.istSakra ? "sakra" : null);
       const vonName = (m && m.name) || (m && m.drole && DROLE_LABEL[m.drole]) || "—";
@@ -1434,7 +1434,7 @@ export function useSakraKanal(data, mich = {}) {
       gepinnt,
       bilanz,
       michId,
-      darfPinnen, tuer, nurMitlesen,
+      darfPinnen, tuer, nurMitlesen, neuLesen: storeQ.refetch,
       senden, pinnen, alsGelesen, zuruecknehmen, darfZurueck: (m) => zuruecknehmenAn() && darfZuruecknehmen(m, michId),   // T49
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

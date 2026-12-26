@@ -8,7 +8,7 @@
 //  (docs/schalter/statistik-monat-ist-1121.md). AUS = la prod : istH vaut null, rien ne se lit,
 //  aucune colonne.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { nurErsatz } from "../../data/leseTuer1226.js";   // K7 26.12 : Ist-Zeiten nicht gelesen → keine Spalte « 0 von 23 erfasst »
 
 export const MONAT_IST = "statistik:monat_ist_1121";
-export function monatIstAn() { try { return schalterAn(MONAT_IST) === true; } catch { return false; } }
+export function monatIstAn() { try { return schalterAn(MONAT_IST) === true && !nurErsatz("state:ist"); } catch { return false; } }
