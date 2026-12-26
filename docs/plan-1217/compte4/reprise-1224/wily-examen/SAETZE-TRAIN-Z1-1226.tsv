@@ -1998,3 +1998,353 @@ fuel-f7	Z1	Welche Tankquittungen soll ich mir noch anschauen?
 ln-f7	Z1	Welche Leistungsnachweise warten auf meine Prüfung?
 koo-f1	Z1	Was muss ich heute noch abarbeiten?
 ma-f4	Z1	Was muss ich als Mitarbeiter noch unterschreiben?
+zw-f1	Z1	Vorschläge zum Abnicken?
+zw-f1	Z1	Zwilling wartet auf mich?
+zw-f1	Z1	Welche Karten sind offen
+zw-f1	Z1	Noch unbestätigte Vorschläge
+zw-f1	Z1	Braucht der Zwilling mein Okay
+zw-f1	Z1	Ja-Knopf wo nötig
+zw-f1	Z1	Bestätigung vom Chef für den Zwilling
+zw-f1	Z1	Offene Vorschläge vom Zwilling
+zw-f1	Z1	Was schlägt er mir vor
+zw-f1	Z1	Vorbereitetes ansehen
+zw-f1	Z1	Der Zwilling hat über Nacht einiges vorbereitet, was davon tut er erst, wenn ich zustimme?
+zw-f1	Z1	Ich hab gestern die Hälfte der Vorschläge bestätigt, welche sind noch übrig?
+zw-f1	Z1	Bevor der Zwilling etwas am Plan macht, fragt er mich doch, was fragt er mich denn gerade?
+zw-f1	Z1	Auf der Startseite steht eine rote Drei beim Zwilling, was soll ich da bestätigen?
+zw-f1	Z1	Falls ich gar nichts anklicke, passiert ja nichts, also welche Vorschläge liegen da und warten?
+zw-f1	Z1	Mein Handy zeigt, dass der Zwilling eine Entscheidung von mir möchte, worum geht es?
+zw-f1	Z1	Ich nehme mir jetzt fünf Minuten für den Zwilling, welche seiner Ideen soll ich mir ansehen?
+zw-f1	Z1	Der Ersatz für Freitag ist vorgeschlagen, aber noch nicht eingetragen, was wartet sonst noch auf mein Wort?
+zw-f1	Z1	Wie viele fertige Vorschläge hat der Zwilling für mich auf Halde liegen?
+zw-f1	Z1	Zeig mir nacheinander alles, was der Zwilling nur mit meinem Ja erledigen darf.
+zw-f1	Z1	äh was will der zwilling jetzt von mir bestätigt haben
+zw-f1	Z1	sag ma muss ich da irgendwo ja drücken
+zw-f1	Z1	du der zwilling hat was vorgeschlagen was war das
+zw-f1	Z1	ja ähm welche vorschläge hab ich noch nich bestätigt
+zw-f1	Z1	also wo soll ich noch ja sagen zeig ma
+zw-f1	Z1	moment zwei vorschläge oder drei sind da noch offen
+zw-f1	Z1	wartet der zwilling grad auf mich
+zw-f1	Z1	äh hab ich vergessen was zu bestätigen beim zwilling
+zw-f1	Z1	was hat der vorbereitet und braucht nur noch mein ja
+zw-f1	Z1	bei was fehlt dem zwilling noch die zustimmung
+zw-f1	Z1	Wo mutt ik noch Jo to seggen?
+zw-f1	Z1	Wo muaß i beim Zwilling no Ja sogn?
+zw-f1	Z1	Wo muss i beim Zwilling no Ja saga?
+zw-f1	Z1	Wo muss ich beim Zwilling noch Jo sage?
+zw-f1	Z1	Wo muss ick beim Zwilling noch Ja sagen?
+zw-f1	Z1	Wo muss ich dann beim Zwilling noch Ja sache?
+zw-f1	Z1	Wo muss'ch'n beim Zwilling noch Ja sagen?
+zw-f1	Z1	Zwilling fragt mich was, wo Ja drücken?
+zw-f1	Z1	Ich muss Ja sagen, für welche Sache?
+zw-f1	Z1	Vorschlag von Zwilling, noch warten welche?
+sm-f17	Z1	Welche Urlaubsanträge und Belege soll ich noch genehmigen?
+zw-f2	Z1	Was hat der Zwilling heute schon erledigt, ohne zu fragen?
+zw-f3	Z1	Was erledigt der Zwilling gerade von selbst?
+koo-f4	Z1	Was muss der Chef noch entscheiden, bevor wir weitermachen?
+zw-f5	Z1	Wer ist beim Ablauf Krankmeldung jetzt dran?
+sm-f8	Z1	Welche Aufträge hast du nach meinem Ja heute gemacht?
+plan-f4	Z1	Wer hat seinen Dienst noch nicht bestätigt?
+ma-f11	Z1	Welche Schicht muss ich noch bestätigen?
+sys-f9	Z1	Fragt der Zwilling beim Planen vorher oder macht er gleich?
+zw-f6	Z1	Wie gehe ich mit „Schicht ohne Besetzung, Testdorf“ um?
+zw-f2	Z1	Leistung des Zwillings heute
+zw-f2	Z1	Was hat er geschafft heute
+zw-f2	Z1	Heutige Taten des Zwillings
+zw-f2	Z1	Automatisch erledigt heute?
+zw-f2	Z1	Zwilling heute fleißig gewesen?
+zw-f2	Z1	Protokoll vom Zwilling heute
+zw-f2	Z1	Von allein passiert heute
+zw-f2	Z1	Zwilling Rückblick
+zw-f2	Z1	Wo hat er eingegriffen
+zw-f2	Z1	Seine Arbeit seit heute früh
+zw-f2	Z1	Ich war heute auf keiner Seite, trotzdem ist der Plan anders, hat der Zwilling etwas geändert?
+zw-f2	Z1	Bevor ich ihm mehr erlaube, will ich sehen, was der Zwilling heute alles selbst gemacht hat.
+zw-f2	Z1	Der Chef möchte wissen, ob sich der digitale Zwilling lohnt, was hat er heute geleistet?
+zw-f2	Z1	Es kamen heute Erinnerungen bei den Leuten an, die ich nicht geschickt habe, war das der Zwilling?
+zw-f2	Z1	Kannst du mir auflisten, welche Schritte der Zwilling heute ohne einen Menschen gegangen ist?
+zw-f2	Z1	Heute Morgen lagen zehn Sachen da, jetzt nur noch vier, was davon hat der Zwilling übernommen?
+zw-f2	Z1	Ich will nachvollziehen, was das System heute eigenständig entschieden hat, und zwar der Reihe nach.
+zw-f2	Z1	Hat der Zwilling heute überhaupt irgendetwas getan, oder hat er nur zugeschaut?
+zw-f2	Z1	Wie viele Fälle hat der Zwilling seit Mitternacht abgearbeitet?
+zw-f2	Z1	Falls heute etwas automatisch zurückgenommen wurde, will ich das wissen, was tat der Zwilling alles?
+zw-f2	Z1	äh was hat der zwilling heute so gemacht
+zw-f2	Z1	sag ma hat der zwilling da was eingetragen heute
+zw-f2	Z1	du was is heut von alleine passiert
+zw-f2	Z1	ja ähm der zwilling wie viel hat der heute erledigt
+zw-f2	Z1	also was hat das ding heute alles gemacht der zwilling
+zw-f2	Z1	moment hat der zwilling heut schon was geschafft
+zw-f2	Z1	zeig ma was der zwilling seit heut früh getan hat
+zw-f2	Z1	äh war das heute der zwilling mit der erinnerung
+zw-f2	Z1	was hat der digitale zwilling heut gearbeitet
+zw-f2	Z1	hat der heute selber leute eingeteilt der zwilling
+zw-f2	Z1	Wat hett de Tweeling hüüt maakt?
+zw-f2	Z1	Wos hod da Zwilling heid ois g'macht?
+zw-f2	Z1	Was hot dr Zwilling heit älles do?
+zw-f2	Z1	Wat hät dä Zwilling hück jemaht?
+zw-f2	Z1	Wat hat'n der Zwilling heute allet jemacht?
+zw-f2	Z1	Was hot dann de Zwilling heit all gemacht?
+zw-f2	Z1	Was hat'n der Zwilling heide so gemacht?
+zw-f2	Z1	Zwilling heute gemacht was alles?
+zw-f2	Z1	Heute automatisch gemacht, welche Sache?
+zw-f2	Z1	Was der Zwilling hat gearbeitet heute?
+sm-f8	Z1	Welche Aufträge hast du heute für mich ausgeführt?
+zw-f3	Z1	Womit ist der Zwilling jetzt im Moment beschäftigt?
+zw-f7	Z1	Was nimmt sich der Zwilling für heute Nacht vor?
+koo-f21	Z1	Was ist heute im Betrieb alles passiert?
+zw-f1	Z1	Welche Vorschläge vom Zwilling sind noch unbestätigt?
+sys-f2	Z1	Was hat sich in der App seit gestern verändert?
+dok-f20	Z1	Wer hat heute etwas in den Daten verändert?
+dok-f8	Z1	Was habe ich selbst heute geschafft?
+sys-f9	Z1	Wie selbstständig ist der Zwilling bei der Planung eingestellt?
+plan-f10	Z1	Welche Änderungen gab es seit gestern im Schichtplan?
+zw-f3	Z1	Zwilling, gerade am Werk?
+zw-f3	Z1	Selbstständige Aufgaben zurzeit
+zw-f3	Z1	Was läuft ohne mich
+zw-f3	Z1	Eigenregie des Zwillings
+zw-f3	Z1	Was macht er automatisch
+zw-f3	Z1	Woran arbeitet der Zwilling
+zw-f3	Z1	Automatik, was ist an
+zw-f3	Z1	Was übernimmt er momentan
+zw-f3	Z1	Aktive Automatismen?
+zw-f3	Z1	Zwilling ohne Aufsicht, womit
+zw-f3	Z1	Ich möchte dem Team erklären, um welche Dinge sich der Zwilling im Augenblick selbst kümmert.
+zw-f3	Z1	Bevor ich jemanden bitte, die Leute zu erinnern, macht das nicht schon der Zwilling von sich aus?
+zw-f3	Z1	Mir wäre wohler, wenn ich wüsste, was der Zwilling alles tun darf, ohne vorher zu fragen.
+zw-f3	Z1	Wir haben einige Automatiken eingeschaltet, welche davon sind zurzeit wirklich in Betrieb?
+zw-f3	Z1	Der Zwilling arbeitet angeblich im Hintergrund, woran denn in diesem Moment?
+zw-f3	Z1	Muss ich mich um die Rückfragen nach der Verfügbarkeit kümmern, oder erledigt der Zwilling das selbst?
+zw-f3	Z1	Bei welchen Themen greift der Zwilling derzeit ohne unser Zutun ein?
+zw-f3	Z1	Wenn ich jetzt eine Stunde nichts anfasse, was passiert dann trotzdem durch den Zwilling?
+zw-f3	Z1	Ich will wissen, wo wir uns Arbeit sparen, also was nimmt uns der Zwilling im Moment ab?
+zw-f3	Z1	Zähl mir auf, welche Sachen der Zwilling laufend überwacht und selbst erledigt.
+zw-f3	Z1	äh was macht n der zwilling grad so von alleine
+zw-f3	Z1	sag ma arbeitet der zwilling jetzt an irgendwas
+zw-f3	Z1	du was erledigt der eigentlich alles selber der zwilling
+zw-f3	Z1	ja ähm welche sachen laufen da automatisch
+zw-f3	Z1	also muss ich das machen oder macht das der zwilling von selbst
+zw-f3	Z1	moment was hat der zwilling jetzt grade in arbeit
+zw-f3	Z1	was darf der zwilling zurzeit ohne mich machen
+zw-f3	Z1	äh welche drei sachen macht der automatisch
+zw-f3	Z1	um was kümmert sich der zwilling grad
+zw-f3	Z1	läuft da jetzt was von selber beim zwilling
+zw-f3	Z1	Wat maakt de Tweeling jüst vun alleen?
+zw-f3	Z1	Wos macht'n da Zwilling grod vo selber?
+zw-f3	Z1	Was dut dr Zwilling grad vo sich aus?
+zw-f3	Z1	Wat mäht dä Zwilling jrad vun allein?
+zw-f3	Z1	Wat macht'n der Zwilling jrade von alleene?
+zw-f3	Z1	Was macht dann de Zwilling grad vun allaa?
+zw-f3	Z1	Was macht'n der Zwilling grade von alleene, nu?
+zw-f3	Z1	Zwilling jetzt arbeiten alleine, was macht?
+zw-f3	Z1	Welche Arbeit macht Zwilling selber, ohne uns?
+zw-f3	Z1	Was automatisch läuft bei Zwilling?
+zw-f2	Z1	Was hat der Zwilling heute alles hinter sich gebracht?
+zw-f7	Z1	Was passiert beim Zwilling, wenn wir nachts schlafen?
+sys-f9	Z1	Darf der Zwilling Schichten allein besetzen, oder schlägt er nur vor?
+sm-f3	Z1	Was hast du als Dauerauftrag von mir?
+zw-f4	Z1	Welche Abläufe kommen im Moment nicht weiter?
+sys-f1	Z1	Läuft im Hintergrund alles ohne Fehler?
+pro-f5	Z1	Welche Ketten laufen gerade in Testdorf?
+zw-f1	Z1	Welche Schritte macht der Zwilling erst mit meinem Ja?
+koo-f20	Z1	Woran arbeitet Dario im Moment?
+sys-f3	Z1	Was darf ein Teamleiter ohne Rückfrage tun?
+zw-f4	Z1	Vorgänge im Stau
+zw-f4	Z1	Welche Kette ist gerissen
+zw-f4	Z1	Stillstand irgendwo?
+zw-f4	Z1	Hängende Prozesse zeigen
+zw-f4	Z1	Welche Ketten stocken
+zw-f4	Z1	Nichts geht mehr, wo?
+zw-f4	Z1	Engpass in den Abläufen
+zw-f4	Z1	Abläufe auf Halt
+zw-f4	Z1	Was kommt nicht voran
+zw-f4	Z1	Angehaltene Vorgänge
+zw-f4	Z1	Seit einer Woche höre ich nichts mehr von der Neueinstellung, ist dieser Ablauf stecken geblieben, und welche noch?
+zw-f4	Z1	Ich habe das Gefühl, dass vieles angefangen und nichts beendet wird, welche Abläufe stehen gerade?
+zw-f4	Z1	Bevor wir neue Vorgänge starten, sollten wir die anschauen, die feststecken, welche sind das?
+zw-f4	Z1	Der Kunde wartet, und bei uns bewegt sich nichts, in welchem Prozess liegt die Störung?
+zw-f4	Z1	Irgendwo mittendrin bleibt immer etwas liegen, zeig mir die Abläufe, die nicht weiterlaufen.
+zw-f4	Z1	Bei welchen Abläufen ist seit Tagen kein Schritt mehr gemacht worden?
+zw-f4	Z1	Wir hatten letzte Woche vier blockierte Vorgänge, sind es weniger geworden?
+zw-f4	Z1	In der Übersicht leuchten ein paar Abläufe gelb, welche sind blockiert?
+zw-f4	Z1	Ich möchte die Stolpersteine beseitigen, wo stockt es denn im Augenblick bei unseren Prozessen?
+zw-f4	Z1	Gibt es Vorgänge, die nicht weiterkommen, weil ein Schritt davor nicht fertig ist?
+zw-f4	Z1	äh welche abläufe hängen n grade fest
+zw-f4	Z1	sag ma wo gehts da nich weiter
+zw-f4	Z1	du der ablauf steht doch seit tagen welche noch
+zw-f4	Z1	ja ähm was is da blockiert bei den abläufen
+zw-f4	Z1	also irgendwas hängt fest aber was
+zw-f4	Z1	moment wie viele vorgänge stehn da still
+zw-f4	Z1	warum gehts bei manchen abläufen nich voran und bei welchen
+zw-f4	Z1	äh hängt da was fest im ablauf
+zw-f4	Z1	welche prozesse kommen nich vom fleck
+zw-f4	Z1	gibts abläufe die einfach liegen geblieben sind mittendrin
+zw-f4	Z1	Wo geiht dat in'n Aflööp nich wieder?
+zw-f4	Z1	Wo steckt's grod bei de Abläuf?
+zw-f4	Z1	Wo klemmt's grad bei de Abläuf?
+zw-f4	Z1	Wo hängk et jrad bei de Avläuf?
+zw-f4	Z1	Wo hängt'n det jrade bei die Abläufe?
+zw-f4	Z1	Wo hängt's dann grad bei de Abläuf?
+zw-f4	Z1	Wo hängt'n das grade bei den Abläufen, nu?
+zw-f4	Z1	Ablauf stehen, nicht weiter, welche?
+zw-f4	Z1	Welche Prozess kaputt oder stoppt?
+zw-f4	Z1	Wo nicht geht weiter bei Arbeit?
+zw-f5	Z1	Wer muss jetzt handeln, damit der Ablauf weitergeht?
+koo-f2	Z1	Welche Sachen liegen noch bei einer anderen Abteilung?
+koo-f3	Z1	Welche Aufgaben sind über den Termin hinaus?
+sys-f1	Z1	Hängt das System gerade?
+pro-f5	Z1	Welche Abläufe sind auf der Baustelle Probeheim gestartet?
+lohn-f2	Z1	Was verhindert, dass wir den Lohnmonat abschließen?
+sm-f12	Z1	Was blockiert die Baustelle Übungstal?
+zw-f6	Z1	Was mache ich mit „Schicht ohne Besetzung, Modellingen“?
+koo-f4	Z1	Wo fehlt noch die Entscheidung der Geschäftsführung?
+ln-f5	Z1	Was hält den Entwurf des Leistungsnachweises noch auf?
+zw-f5	Z1	Wer ist am Zug
+zw-f5	Z1	Nächster Schritt bei wem?
+zw-f5	Z1	Zuständig für den nächsten Schritt?
+zw-f5	Z1	Wer macht weiter
+zw-f5	Z1	Wer führt den Vorgang jetzt
+zw-f5	Z1	Verantwortlich im Ablauf jetzt?
+zw-f5	Z1	Wer hat jetzt die Aufgabe im Ablauf
+zw-f5	Z1	Kommt es auf uns an?
+zw-f5	Z1	An wem bleibt es kleben
+zw-f5	Z1	Staffelstab bei wem
+zw-f5	Z1	Der Ablauf zur Neueinstellung ist halb fertig, welche Abteilung muss jetzt den nächsten Schritt machen?
+zw-f5	Z1	Bevor ich herumtelefoniere, sag mir, in wessen Händen der Vorgang im Moment liegt.
+zw-f5	Z1	Wir haben unseren Teil erledigt, wer ist jetzt an der Reihe, damit es weitergeht?
+zw-f5	Z1	In dem Ablauf stehen sechs Schritte mit sechs Leuten, bei wem sind wir denn gerade angekommen?
+zw-f5	Z1	Der Kunde fragt, wer sich jetzt darum kümmert, wen nenne ich ihm als Nächsten in der Kette?
+zw-f5	Z1	Es geht nicht darum, wer schuld ist, sondern wer als Nächstes etwas tun muss, wer ist das?
+zw-f5	Z1	Nach der Krankmeldung kommen mehrere Stellen, bei welcher ist die Sache denn jetzt?
+zw-f5	Z1	Ich will jemanden anstupsen, damit der Vorgang vorankommt, wer wäre die richtige Person?
+zw-f5	Z1	Liegt der nächste Handgriff bei der Einsatzleitung oder schon beim Lohnbüro?
+zw-f5	Z1	Falls ich selbst dran bin, sag es mir, ansonsten nenn mir den, der jetzt übernehmen muss.
+zw-f5	Z1	äh wer is n jetzt dran bei dem ablauf
+zw-f5	Z1	sag ma bei wem liegt das jetzt
+zw-f5	Z1	du wer muss da den nächsten schritt machen
+zw-f5	Z1	ja ähm muss ich da was tun oder wer
+zw-f5	Z1	also schritt drei is fertig wer macht jetzt schritt vier
+zw-f5	Z1	moment wer hat das jetzt aufm tisch den ablauf
+zw-f5	Z1	liegt das jetzt beim büro oder bei der einsatzleitung
+zw-f5	Z1	äh wer übernimmt n das als nächstes
+zw-f5	Z1	wer muss jetzt ran damit das weitergeht
+zw-f5	Z1	an wem hängt der nächste schritt
+zw-f5	Z1	Wokeen is nu an de Reeg?
+zw-f5	Z1	Wer is'n jetz dro bei dem Ablauf?
+zw-f5	Z1	Wer isch jetzt dra bei dem Ablauf?
+zw-f5	Z1	Wä es dann jetz aan dr Reih?
+zw-f5	Z1	Wer is'n jetze dran bei dem Ablauf?
+zw-f5	Z1	Wer is dann jetzt dro bei dem Ablauf?
+zw-f5	Z1	Wer is'n nu dran mit dem nächsten Schritt?
+zw-f5	Z1	Nächste Schritt welche Person macht?
+zw-f5	Z1	Wer jetzt arbeiten an Ablauf, wer?
+zw-f5	Z1	Bei welche Leute ist jetzt die Sache?
+zw-f4	Z1	Welcher Ablauf ist ins Stocken geraten?
+sm-f5	Z1	Haben die vom Fuhrpark auf meine Frage reagiert?
+koo-f2	Z1	Was liegt gerade noch bei anderen Abteilungen?
+koo-f4	Z1	Was muss die Leitung als Nächstes entscheiden?
+qm-f12	Z1	Wer ist für die Maßnahme mit den Warnwesten verantwortlich?
+pers-f13	Z1	Wer im Büro ist für die Unterkünfte zuständig?
+koo-f1	Z1	Was ist mein nächster Punkt für heute?
+koo-f5	Z1	Bei wem türmen sich gerade die Aufgaben?
+plan-f32	Z1	Wer könnte morgen für Bruno einspringen?
+plan-f15	Z1	Wer ist in Testdorf unser Ansprechpartner?
+zw-f6	Z1	Leere Schicht Testdorf, was nun?
+zw-f6	Z1	Umgang mit „Schicht ohne Besetzung“?
+zw-f6	Z1	Tipp zu dieser Meldung?
+zw-f6	Z1	Was rätst du mir da
+zw-f6	Z1	Vorgehen bei Problem Probeheim
+zw-f6	Z1	Lösungsvorschlag für diese Lage?
+zw-f6	Z1	Wie krieg ich das weg
+zw-f6	Z1	Hier brennt's, und jetzt?
+zw-f6	Z1	Empfehlung zu „Fahrer fehlt, Musterstadt“
+zw-f6	Z1	Wie reagiere ich richtig
+zw-f6	Z1	Der Zwilling zeigt mir an, dass in Probeheim niemand eingeteilt ist, welche Schritte soll ich jetzt gehen?
+zw-f6	Z1	Ich sehe eine rote Karte mit „Schicht ohne Besetzung, Übungstal“ und weiß nicht, wo ich anfangen soll.
+zw-f6	Z1	Bevor ich etwas falsch mache, sag mir, wie man mit so einer unbesetzten Schicht am besten umgeht.
+zw-f6	Z1	In Modellingen fehlt heute Nacht einer, soll ich jemanden anrufen oder gibt es einen besseren Weg?
+zw-f6	Z1	Zu dem Punkt „Nachweis läuft ab, Dario“ hätte ich gern einen Rat, was ist da zu tun?
+zw-f6	Z1	Mein Chef ist nicht da und ich muss entscheiden, was würdest du bei der leeren Schicht in Testdorf machen?
+zw-f6	Z1	Die Meldung kommt jeden Tag wieder, wie werde ich dieses Problem in Beispielhausen endlich los?
+zw-f6	Z1	Ich hab so etwas noch nie gehabt, kannst du mich bei „Schicht ohne Besetzung“ Schritt für Schritt führen?
+zw-f6	Z1	Welche Möglichkeiten habe ich denn, wenn da steht, dass für Musterstadt kein Sakra eingeteilt ist?
+zw-f6	Z1	Lohnt es sich, bei dieser Warnung zu Probeheim sofort zu handeln, und wenn ja, wie?
+zw-f6	Z1	äh was mach ich denn jetzt mit der leeren schicht in testdorf
+zw-f6	Z1	sag ma da steht schicht ohne besetzung was soll ich da tun
+zw-f6	Z1	du wie lös ich das mit probeheim
+zw-f6	Z1	ja ähm was rätst du mir bei der meldung da
+zw-f6	Z1	also in übungstal fehlt einer und was mach ich jetzt
+zw-f6	Z1	moment der zwilling warnt mich hier was soll ich machen
+zw-f6	Z1	musterstadt is keiner eingeteilt wie geh ich da vor
+zw-f6	Z1	äh gib mir ma n rat bei der sache mit modellingen
+zw-f6	Z1	was wär jetzt das beste bei der unbesetzten schicht
+zw-f6	Z1	hier steht fahrer fehlt und was jetzt
+zw-f6	Z1	Wat schall ik bi de lerrige Schicht in Testdorf doon?
+zw-f6	Z1	Wos soi i bei dera laarn Schicht in Probeheim macha?
+zw-f6	Z1	Was soll i bei dere leere Schicht en Musterstadt mache?
+zw-f6	Z1	Wat soll ich bei dä leddije Schich en Übungstal dun?
+zw-f6	Z1	Wat soll ick'n bei der leeren Schicht in Testdorf machen?
+zw-f6	Z1	Was soll ich dann bei dere leere Schicht in Modellingen mache?
+zw-f6	Z1	Was soll'ch'n bei der leeren Schicht in Probeheim machen?
+zw-f6	Z1	Schicht Testdorf keine Leute, was ich machen?
+zw-f6	Z1	Diese Problem in Probeheim, wie lösen bitte?
+zw-f6	Z1	Rote Meldung Musterstadt, ich muss was tun?
+plan-f7	Z1	Welche Schichten sind noch nicht vollständig besetzt?
+plan-f32	Z1	Wer kann morgen in Testdorf einspringen?
+plan-f3	Z1	Wer könnte in Probeheim als Sakra einspringen?
+zw-f4	Z1	Wo stockt gerade ein Ablauf?
+plan-f47	Z1	Wie sieht es insgesamt in Übungstal aus?
+zw-f5	Z1	Wer muss sich als Nächster um den Vorgang kümmern?
+sm-f12	Z1	Was ist in Beispielhausen alles noch offen?
+plan-f6	Z1	Welche Posten fehlen uns in Kalenderwoche drei?
+sm-f14	Z1	Was ging beim letzten Mal in Modellingen daneben?
+zw-f1	Z1	Welche Lösung vom Zwilling wartet noch auf mein Ja?
+zw-f7	Z1	Nachtprogramm vom Zwilling?
+zw-f7	Z1	Zwilling heute Nacht aktiv?
+zw-f7	Z1	Was passiert über Nacht
+zw-f7	Z1	Nächtliche Automatik
+zw-f7	Z1	Nachtarbeit des Zwillings
+zw-f7	Z1	Plan für heute Nacht, Zwilling
+zw-f7	Z1	Was rechnet er nachts
+zw-f7	Z1	Zwischen Mitternacht und sechs, was läuft?
+zw-f7	Z1	Nachts von allein, was
+zw-f7	Z1	Zwillings Nachtschicht
+zw-f7	Z1	Ich fahre jetzt nach Hause und schalte alles aus, was macht der Zwilling bis morgen früh noch?
+zw-f7	Z1	Bevor ich ins Bett gehe, will ich sicher sein, dass heute Nacht niemand automatisch angeschrieben wird.
+zw-f7	Z1	Morgens liegen immer neue Vorschläge da, was genau bereitet der Zwilling dafür nachts vor?
+zw-f7	Z1	Meine Kollegin glaubt, dass der Zwilling nachts den Plan umbaut, was hat er denn heute Nacht vor?
+zw-f7	Z1	Wenn alle Büros leer sind, arbeitet der Zwilling dann weiter, und woran heute?
+zw-f7	Z1	Kurz vor Feierabend noch eine Frage, welche Schritte laufen in den nächsten Stunden ohne uns?
+zw-f7	Z1	Falls um drei Uhr früh jemand ausfällt, was unternimmt der Zwilling dann heute Nacht?
+zw-f7	Z1	Ich habe Bereitschaft und möchte wissen, worum sich der Zwilling in der Nacht selbst kümmert.
+zw-f7	Z1	Letzte Nacht hat er Ersatzpläne durchgerechnet, macht der Zwilling das heute wieder?
+zw-f7	Z1	Darf der Zwilling heute Nacht eigenständig handeln, oder rechnet er nur für den Morgen vor?
+zw-f7	Z1	äh was macht der zwilling n heute nacht
+zw-f7	Z1	sag ma läuft da nachts was von selber
+zw-f7	Z1	du wenn ich jetzt heimgeh was macht der zwilling dann noch
+zw-f7	Z1	ja ähm heute nacht um zwei was passiert da
+zw-f7	Z1	also nachts wenn keiner da is arbeitet der zwilling da
+zw-f7	Z1	moment heute nacht schickt der da leuten was
+zw-f7	Z1	was hat der zwilling für die nacht geplant
+zw-f7	Z1	äh bis morgen früh sechs uhr was läuft da alles
+zw-f7	Z1	rechnet der zwilling heut nacht wieder irgendwas
+zw-f7	Z1	über nacht ähm was tut sich da beim zwilling
+zw-f7	Z1	Wat maakt de Tweeling hüüt Nacht?
+zw-f7	Z1	Wos macht da Zwilling heit auf d'Nacht?
+zw-f7	Z1	Was schafft dr Zwilling heit Nacht?
+zw-f7	Z1	Wat mäht dä Zwilling hück Naach?
+zw-f7	Z1	Wat macht'n der Zwilling heute Nacht so?
+zw-f7	Z1	Was macht dann de Zwilling heit Nacht?
+zw-f7	Z1	Was macht'n der Zwilling heide Nacht?
+zw-f7	Z1	Zwilling in Nacht arbeiten, was macht?
+zw-f7	Z1	Heute Nacht automatisch welche Arbeit?
+zw-f7	Z1	Wenn wir schlafen, Zwilling was macht?
+zw-f2	Z1	Was hat der Zwilling im Laufe des Tages erledigt?
+zw-f3	Z1	Was tut der Zwilling jetzt gerade, ohne dass wir etwas sagen?
+plan-f9	Z1	Wie viele Nachtschichten hat Bruno diesen Monat?
+plan-f1	Z1	Welche Leute stehen heute für die Nachtschicht drin?
+plan-f44	Z1	Auf welchen Baustellen wird heute gearbeitet, auch nachts?
+sys-f1	Z1	Lief die Datensicherung ohne Fehler durch?
+lohn-f23	Z1	Wie viel Prozent gibt es für Nachtarbeit?
+nb-f3	Z1	Wie viele Nächte hat Enno im Hotel geschlafen?
+zw-f1	Z1	Was hat der Zwilling für mein Ja vorbereitet?
+sys-f9	Z1	Auf welcher Stufe plant der Zwilling?
