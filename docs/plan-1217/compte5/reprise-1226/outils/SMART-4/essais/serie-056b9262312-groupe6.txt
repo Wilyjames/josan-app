@@ -1,0 +1,15 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+11:15:54 AM [vite] (ssr) warning: invalid import "./${datei.replace(/\.js$/u, "")}.js". Variable imports cannot import their own directory, place imports in a separate directory or make the import filename more specific. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/user/wt/zs4/src/__tests__/wily-saetze-1225/wily-saetze.test.js
+11:15:54 AM [vite] (ssr) warning: invalid import "./${f.replace(/\.js$/u, "")}.js". Variable imports cannot import their own directory, place imports in a separate directory or make the import filename more specific. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /home/user/wt/zs4/src/__tests__/wily-saetze-1225/wily-saetze.test.js
+
+ Test Files  66 passed (66)
+      Tests  4205 passed (4205)
+   Start at  11:15:54
+   Duration  329.01s (transform 59.16s, setup 9.18s, import 203.61s, tests 870.98s, environment 5ms)
+

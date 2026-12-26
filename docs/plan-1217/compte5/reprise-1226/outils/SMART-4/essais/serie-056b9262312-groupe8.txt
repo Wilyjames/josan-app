@@ -1,0 +1,71 @@
+
+ RUN  v4.1.11 /home/user/wt/zs4
+
+ ❯ |baenke| src/modules/planspielFassung/direkt/__tests__/ablaufNamen.test.js (4 tests | 1 failed) 2534ms
+     × aucun titre des deux catalogues ne trahit le code 2511ms
+GLEICH réel frist : 1 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 259 ms
+GLEICH réel frist_kurz : 6 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 194 ms
+GLEICH réel traeger : 0 Gesten (0 Abläufe, Nebenwirkungen 0) · écran 95 ms
+[S6-TEMPO] {"lesen":{"max":106,"gesamt":672},"fuellen":{"max":109,"gesamt":3187,"zahl":{"offen":25,"vorgeschlagen":25,"leer":0}},"ohneRichter":{"max":1011,"gesamt":1011}}
+GLEICH réel stufe_ablauf : 313 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 245 ms
+GLEICH réel stufe_schritt : 2 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 199 ms
+GLEICH réel stufe_signal : 314 Gesten (12 Abläufe, Nebenwirkungen 0) · écran 153 ms
+GLEICH réel kette : 1 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 109 ms
+GLEICH réel paliers : 109 Gesten (10 Abläufe, Nebenwirkungen 0) · écran 51 ms
+GLEICH test frist : 1 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 119 ms
+GLEICH test frist_kurz : 6 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 91 ms
+GLEICH test traeger : 0 Gesten (0 Abläufe, Nebenwirkungen 0) · écran 31 ms
+GLEICH test stufe_ablauf : 155 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 182 ms
+GLEICH test stufe_schritt : 49 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 61 ms
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:3315) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+GLEICH test stufe_signal : 108 Gesten (12 Abläufe, Nebenwirkungen 0) · écran 34 ms
+GLEICH test kette : 1 Gesten (1 Abläufe, Nebenwirkungen 0) · écran 46 ms
+GLEICH test paliers : 109 Gesten (10 Abläufe, Nebenwirkungen 0) · écran 56 ms
+NEBEN : [["a_ablauf",3,0],["b_ablauf",1,1]] · Grenze je Empfänger {"alt":0,"neu":96}
+(node:4422) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4422) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:4422) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 storage listeners added to EventTarget. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+(node:5767) TimeoutOverflowWarning: 95898596691 does not fit into a 32-bit signed integer.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/modules/planspielFassung/direkt/__tests__/ablaufNamen.test.js > ablaufNamen : les noms que le bureau comprend > aucun titre des deux catalogues ne trahit le code
+AssertionError: expected [ 'Roh: Zusagen Folgen' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Roh: Zusagen Folgen",
++ ]
+
+ ❯ src/modules/planspielFassung/direkt/__tests__/ablaufNamen.test.js:16:15
+     14|     const T = await teil.rechne()
+     15|     const l = [...new Set([...namen(T.KH), ...namen(T.K1216)])].filter…
+     16|     expect(l).toEqual([])
+       |               ^
+     17|   })
+     18|   it('mêmes ids, mêmes étapes, même ordre ; aucun titre vide', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 744 passed (745)
+      Tests  1 failed | 7886 passed | 1 skipped (7888)
+   Start at  11:30:00
+   Duration  401.06s (transform 125.83s, setup 112.30s, import 553.72s, tests 842.34s, environment 70ms)
+

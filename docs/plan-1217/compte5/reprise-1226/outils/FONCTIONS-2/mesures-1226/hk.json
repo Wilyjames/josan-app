@@ -1,0 +1,359 @@
+{
+"4000": {
+"satz": "Ich bin krank",
+"heute": "E-T-B-Mechanik",
+"lp_heute": -0.8681447887786874,
+"v5": "Ich bin Mechanik.",
+"lp_v5": -0.7696691160713197
+},
+"4001": {
+"satz": "Ich habe getankt",
+"heute": "E obvizente.",
+"lp_heute": -1.6458239895156475,
+"v5": "Ich habe getankt.",
+"lp_v5": -0.615643655235605
+},
+"4002": {
+"satz": "Ich habe einen Tankbeleg",
+"heute": "Eid, oböinen, Talbelig.",
+"lp_heute": -1.2272594341259817,
+"v5": "Ich habe einen Tankbeleg.",
+"lp_v5": -0.4261653367666344
+},
+"4003": {
+"satz": "Das Auto ist kaputt",
+"heute": "Das Auto ist kaputt.",
+"lp_heute": -0.05925771926647018,
+"v5": "Das Auto ist kaputt.",
+"lp_v5": -0.06491676122399857
+},
+"4004": {
+"satz": "Ich komme zu spät",
+"heute": "Ich komme zu Schicht.",
+"lp_heute": -0.7111077024609985,
+"v5": "Ich komme zu spät.",
+"lp_v5": -0.06310677543936524
+},
+"4005": {
+"satz": "Ich bestätige meine Schicht",
+"heute": "Ich bechtetige Meioschicht.",
+"lp_heute": -0.7736009965836433,
+"v5": "Ich bestätige meine Schicht.",
+"lp_v5": -0.19409896435550344
+},
+"4006": {
+"satz": "Ich möchte Urlaub",
+"heute": "Ich möchte, Urlaub,",
+"lp_heute": -1.8023797669036548,
+"v5": "Ich möchte Urlaub.",
+"lp_v5": -0.7866511523937483
+},
+"4007": {
+"satz": "Es fehlt Material",
+"heute": "Esfeldmaterial.",
+"lp_heute": -0.5558473463167625,
+"v5": "Esfeldmaterial.",
+"lp_v5": -0.6709445568200861
+},
+"4008": {
+"satz": "Ich hatte einen Unfall",
+"heute": "Idate einen Fall.",
+"lp_heute": -0.8400994826455498,
+"v5": "Ich hatte einen Unfall.",
+"lp_v5": -0.17187201532068613
+},
+"4009": {
+"satz": "Ich kann morgen nicht kommen",
+"heute": "It can Morgan mix the common.",
+"lp_heute": -0.6916664537440022,
+"v5": "Ich kann morgen nicht kommen.",
+"lp_v5": -0.1113713357627211
+},
+"4010": {
+"satz": "Ich brauche neue Handschuhe",
+"heute": "Ich bin Ronne Hanchua.",
+"lp_heute": -1.406652710564563,
+"v5": "Ich bin heute Morgen.",
+"lp_v5": -1.4199432158613068
+},
+"4011": {
+"satz": "Ich brauche einen Vorschuss",
+"heute": "Ich baue Räinen, Vorschuss.",
+"lp_heute": -0.5420527317810914,
+"v5": "Ich brauche einen Vorschuss.",
+"lp_v5": -0.20085680625099497
+},
+"4012": {
+"satz": "Ich bin heute krank",
+"heute": "Ich bin heute Kahn.",
+"lp_heute": -0.7156962429304948,
+"v5": "Ich bin heute krank.",
+"lp_v5": -0.2767998675738263
+},
+"4013": {
+"satz": "Ich habe für fünfzig Euro getankt",
+"heute": "Hier habe ich für viele Sie, wo wir beteiligen.",
+"lp_heute": -1.1501920723780417,
+"v5": "Ich habe für Fübzi und hohe Tankbe.",
+"lp_v5": -1.025599582145076
+},
+"4014": {
+"satz": "Ich will den Tankbeleg hochladen",
+"heute": "Ich will den Tannenbelechorlodon.",
+"lp_heute": -0.7642876858974945,
+"v5": "Ich will den Tankbeleg hochladen.",
+"lp_v5": -0.18648260033955422
+},
+"4015": {
+"satz": "Ich will einen Schaden melden",
+"heute": "Ich will einen Schaden, Meldung.",
+"lp_heute": -0.7042282552286017,
+"v5": "Ich will einen Schaden melden.",
+"lp_v5": -0.09255555430613545
+},
+"4016": {
+"satz": "Ich komme dreißig Minuten später",
+"heute": "Ich komme da ist, Minuten später.",
+"lp_heute": -0.916254997349133,
+"v5": "Ich komme da, ich sieben Minuten später.",
+"lp_v5": -0.6909273129939281
+},
+"4017": {
+"satz": "Schicht ist okay, ich komme",
+"heute": "Schicht T-Stocking, Eat Commerce.",
+"lp_heute": -0.6806713787192182,
+"v5": "Schicht T-Stocking, Hidt-Commer.",
+"lp_v5": -0.7631537994018313
+},
+"4018": {
+"satz": "Ich brauche nächste Woche Urlaub",
+"heute": "Ich baurene, stevore, Urlaub.",
+"lp_heute": -0.8509873867182254,
+"v5": "Ich bin jetzt nicht mehr.",
+"lp_v5": -1.5606141938580091
+},
+"4019": {
+"satz": "Wir haben kein Material mehr",
+"heute": "Die Robin Kane, Mathe, Yelmer.",
+"lp_heute": -0.9128897318433157,
+"v5": "Die Robin Kane Materialmehr.",
+"lp_v5": -0.8141862666805783
+},
+"4020": {
+"satz": "Ich habe mich verletzt",
+"heute": "Ich habe mich für Leste.",
+"lp_heute": -0.7700141993739823,
+"v5": "Ich bin heute mit Verlust.",
+"lp_v5": -0.8264828994250875
+},
+"4021": {
+"satz": "Ich kann heute nicht arbeiten",
+"heute": "Ich kann euch nicht arbeiten.",
+"lp_heute": -0.32571062708483456,
+"v5": "Ich kann euch nicht arbeiten.",
+"lp_v5": -0.25247664923224555
+},
+"4022": {
+"satz": "Meine Handschuhe sind kaputt",
+"heute": "Mein Name, was in der Kaput.",
+"lp_heute": -1.1988936999844322,
+"v5": "Ich bin jetzt nicht kaputt.",
+"lp_v5": -1.5798447300621055
+},
+"4023": {
+"satz": "Ich brauche bitte einen Vorschuss",
+"heute": "Ich baue, werbekeinen, Vorschuss.",
+"lp_heute": -1.043046337502469,
+"v5": "Ich brauche einen Vorschuss.",
+"lp_v5": -0.377489350881116
+},
+"3000": {
+"satz": "Ich bin krank",
+"heute": "Ich bin krank.",
+"lp_heute": -0.07344509701924906,
+"v5": "Ich bin krank.",
+"lp_v5": -0.015135995861485618
+},
+"3001": {
+"satz": "Ich habe getankt",
+"heute": "Ich habe gettankt.",
+"lp_heute": -0.5043055283461797,
+"v5": "Ich habe getankt.",
+"lp_v5": -0.03170300720577909
+},
+"3002": {
+"satz": "Ich habe einen Tankbeleg",
+"heute": "Ich habe einen Tandpolog.",
+"lp_heute": -0.5341952581923289,
+"v5": "Ich habe einen Tankbeleg.",
+"lp_v5": -0.19737892527057332
+},
+"3003": {
+"satz": "Das Auto ist kaputt",
+"heute": "Das Auto ist kaputt.",
+"lp_heute": -0.07710685063840447,
+"v5": "Das Auto ist kaputt.",
+"lp_v5": -0.05221722228659204
+},
+"3004": {
+"satz": "Ich komme zu spät",
+"heute": "Ich komentru szperl.",
+"lp_heute": -0.6438198317405498,
+"v5": "Ich komenturzper.",
+"lp_v5": -1.1519504794230506
+},
+"3005": {
+"satz": "Ich bestätige meine Schicht",
+"heute": "Ich bestattige meine Schicht.",
+"lp_heute": -0.18401595627053208,
+"v5": "Ich bestätige meine Schicht.",
+"lp_v5": -0.01898747175736817
+},
+"3006": {
+"satz": "Ich möchte Urlaub",
+"heute": "Ich methem urlau.",
+"lp_heute": -0.660273408153601,
+"v5": "Ich messen Urlaub.",
+"lp_v5": -0.4435063055794069
+},
+"3007": {
+"satz": "Es fehlt Material",
+"heute": "Esforic Material.",
+"lp_heute": -0.5141432455337772,
+"v5": "Esforic Material.",
+"lp_v5": -0.7397369864897708
+},
+"3008": {
+"satz": "Ich hatte einen Unfall",
+"heute": "Ich hatte einen Umfarr.",
+"lp_heute": -0.7095587301313839,
+"v5": "Ich hatte einen Unfall.",
+"lp_v5": -0.1482535624890173
+},
+"3009": {
+"satz": "Ich kann morgen nicht kommen",
+"heute": "Ich kann morgen nicht kommen.",
+"lp_heute": -0.0755704616303274,
+"v5": "Ich kann morgen nicht kommen.",
+"lp_v5": -0.027279964456887993
+},
+"3010": {
+"satz": "Ich brauche neue Handschuhe",
+"heute": "Ich brauche neue Handzüe.",
+"lp_heute": -0.5348492273706151,
+"v5": "Ich brauche neue Handschuhe.",
+"lp_v5": -0.04201388266489757
+},
+"3011": {
+"satz": "Ich brauche einen Vorschuss",
+"heute": "Ich brauche einen Vorschuss.",
+"lp_heute": -0.024563823793218295,
+"v5": "Ich brauche einen Vorschuss.",
+"lp_v5": -0.034829511710560174
+},
+"3012": {
+"satz": "Ich bin heute krank",
+"heute": "Ich bin heute umkram.",
+"lp_heute": -0.5178677182214508,
+"v5": "Ich bin heute krank.",
+"lp_v5": -0.23982891582187044
+},
+"3013": {
+"satz": "Ich habe für fünfzig Euro getankt",
+"heute": "Ich habe ein Pürfunk, ich habe ein Gedankt.",
+"lp_heute": -1.0264988282120466,
+"v5": "Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen Furcht. Ich habe einen F",
+"lp_v5": -0.2515843271635901
+},
+"3014": {
+"satz": "Ich will den Tankbeleg hochladen",
+"heute": "Ich will den Tampolo, Krichlöden.",
+"lp_heute": -0.8174448699077825,
+"v5": "Ich will den Tankbeleg hochladen.",
+"lp_v5": -0.1549312994361161
+},
+"3015": {
+"satz": "Ich will einen Schaden melden",
+"heute": "Ich will einen Schaden melden.",
+"lp_heute": -0.07992411047330666,
+"v5": "Ich will einen Schaden melden.",
+"lp_v5": -0.017793364101656748
+},
+"3016": {
+"satz": "Ich komme dreißig Minuten später",
+"heute": "Ich komme und reiss ich Minuten später.",
+"lp_heute": -0.33189814032111026,
+"v5": "Ich komme und reiss ich Minuten später.",
+"lp_v5": -0.4057710700823226
+},
+"3017": {
+"satz": "Schicht ist okay, ich komme",
+"heute": "Schicht ist, ich komme.",
+"lp_heute": -0.8826163498737521,
+"v5": "Schicht ist wirklich, ich komme.",
+"lp_v5": -0.7165138954632243
+},
+"3018": {
+"satz": "Ich brauche nächste Woche Urlaub",
+"heute": "Ich brauche, nechst, woche Urlaub.",
+"lp_heute": -0.8025820797399772,
+"v5": "Ich brauche einen Sten. Woche Urlaub.",
+"lp_v5": -0.5244074979902763
+},
+"3019": {
+"satz": "Wir haben kein Material mehr",
+"heute": "Wilhelm Kain mot Rielmorp.",
+"lp_heute": -0.9698883988586661,
+"v5": "Wilhelm Kaine Motrio Morse.",
+"lp_v5": -0.9884561298525053
+},
+"3020": {
+"satz": "Ich habe mich verletzt",
+"heute": "Ich habe mich verlet.",
+"lp_heute": -0.32956517940963714,
+"v5": "Ich habe mich verlet.",
+"lp_v5": -0.3066971290010014
+},
+"3021": {
+"satz": "Ich kann heute nicht arbeiten",
+"heute": "Ich kann heute nicht arbeiten.",
+"lp_heute": -0.11943381557444432,
+"v5": "Ich kann heute nicht arbeiten.",
+"lp_v5": -0.1664659444914664
+},
+"3022": {
+"satz": "Meine Handschuhe sind kaputt",
+"heute": "Meine Hand wurde nicht kaputt.",
+"lp_heute": -0.636605814514033,
+"v5": "Meine Hand wurde nicht kaputt.",
+"lp_v5": -0.5703378208453418
+},
+"3023": {
+"satz": "Ich brauche bitte einen Vorschuss",
+"heute": "Ich brauche bitte einen Vorschuss.",
+"lp_heute": -0.09508224321719538,
+"v5": "Ich brauche bitte einen Vorschuss.",
+"lp_v5": -0.03297178202628892
+},
+"2000": {
+"satz": "Ich bin krank",
+"heute": "Ich bin krank.",
+"lp_heute": -0.5493596628551868,
+"v5": "Ich bin krank.",
+"lp_v5": -0.02268563509165074
+},
+"2001": {
+"satz": "Ich habe getankt",
+"heute": "Ich habe getan.",
+"lp_heute": -0.3422762773831073,
+"v5": "Ich habe getankt.",
+"lp_v5": -0.09592893813444243
+},
+"2002": {
+"satz": "Ich habe einen Tankbeleg",
+"heute": "Ich habe einen Tankbeleg.",
+"lp_heute": -0.6169234913716979,
+"v5": "Ich habe einen Tankbeleg.",
+"lp_v5": -0.3952447980024292
+}
+}

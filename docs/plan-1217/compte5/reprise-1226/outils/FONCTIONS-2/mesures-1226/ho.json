@@ -1,0 +1,464 @@
+{
+"s000": {
+"satz": "Was ist heute wichtig?",
+"heute": "Was ist heute wichtig?",
+"lp_heute": -0.023672802683699718,
+"v5": "Was ist heute wichtig?",
+"lp_v5": -0.0344157832073817
+},
+"s001": {
+"satz": "Wer fehlt morgen?",
+"heute": "Wer fehlt morgen?",
+"lp_heute": -0.00944115128949825,
+"v5": "Wer fehlt morgen?",
+"lp_v5": -0.01771615151291961
+},
+"s002": {
+"satz": "Wer kann morgen einspringen?",
+"heute": "Wer kann morgen einspringen?",
+"lp_heute": -0.0465642729797755,
+"v5": "Wer kann morgen einspringen?",
+"lp_v5": -0.0423852209192781
+},
+"s003": {
+"satz": "Welche Schichten sind noch offen?",
+"heute": "Welche Schichten sind noch offen?",
+"lp_heute": -0.006853711540669888,
+"v5": "Welche Schichten sind noch offen?",
+"lp_v5": -0.011198712647741575
+},
+"s004": {
+"satz": "Enno ist krank",
+"heute": "Ein nur ist krank.",
+"lp_heute": -0.18672870931049182,
+"v5": "Nein, nur ist krank.",
+"lp_v5": -0.10297893700003569
+},
+"s005": {
+"satz": "Wer hat nicht bestätigt?",
+"heute": "Wer hat nicht bestätigte?",
+"lp_heute": -0.06919063347666032,
+"v5": "Wer hat nicht bestätigte?",
+"lp_v5": -0.051787922534287115
+},
+"s006": {
+"satz": "Wer ist heute auf der Baustelle?",
+"heute": "Wer ist heute auf der Baustelle?",
+"lp_heute": -0.006874680621579898,
+"v5": "Wer ist heute auf der Baustelle?",
+"lp_v5": -0.016419255855867832
+},
+"s007": {
+"satz": "Wo ist Enno heute?",
+"heute": "Wo ist er nur heute?",
+"lp_heute": -0.09810271731355945,
+"v5": "Wo ist er nur heute?",
+"lp_v5": -0.10198184804611797
+},
+"s008": {
+"satz": "Such einen Ersatz für Enno",
+"heute": "Such einen Ersatz für Enno.",
+"lp_heute": -0.20124176342422545,
+"v5": "Such einen Ersatz für Enno.",
+"lp_v5": -0.23245512124207676
+},
+"s009": {
+"satz": "Ist die nächste Woche voll besetzt?",
+"heute": "Ist die nächste Woche voll besitzt?",
+"lp_heute": -0.12562426820206554,
+"v5": "Ist die nächste Woche voll besitzt?",
+"lp_v5": -0.13655923417968213
+},
+"s010": {
+"satz": "Erinnere alle, die nicht bestätigt haben",
+"heute": "Erinnere alle, die nicht bestätigt haben.",
+"lp_heute": -0.006483944178804781,
+"v5": "Erinnere alle, die nicht bestätigt haben.",
+"lp_v5": -0.009717071996792316
+},
+"s011": {
+"satz": "Wer hat diese Woche zu viele Stunden?",
+"heute": "Wer hat diese Woche zu viele Stunden?",
+"lp_heute": -0.011246325908342946,
+"v5": "Wer hat diese Woche zu viele Stunden?",
+"lp_v5": -0.01836441554137617
+},
+"s012": {
+"satz": "Wie viele Leute sind morgen im Einsatz?",
+"heute": "Wie viele Leute sind morgen im Einsatz?",
+"lp_heute": -0.007079319536918958,
+"v5": "Wie viele Leute sind morgen im Einsatz?",
+"lp_v5": -0.018476343264374466
+},
+"s013": {
+"satz": "Schreib Enno, dass er morgen um 6 Uhr da sein soll",
+"heute": "Schreib, Enno, dass er morgen um 6 Uhr da sein soll.",
+"lp_heute": -0.14685005718601166,
+"v5": "Schreib, Enno, dass er morgen um 6 Uhr da sein soll.",
+"lp_v5": -0.1599071907853368
+},
+"s014": {
+"satz": "Welche Nachweise laufen diesen Monat ab?",
+"heute": "Welche Nachweise laufen diesen Monat ab?",
+"lp_heute": -0.0030592630751820464,
+"v5": "Welche Nachweise laufen diesen Monat ab?",
+"lp_v5": -0.0074516462598808175
+},
+"s015": {
+"satz": "Gibt es offene Urlaubsanträge?",
+"heute": "Gibt es offene Urlaubsanträge?",
+"lp_heute": -0.029012722213144954,
+"v5": "Gibt es offene Urlaubsanträge?",
+"lp_v5": -0.07576668970883309
+},
+"s016": {
+"satz": "Welche Fahrzeuge sind frei?",
+"heute": "Welche Fahrzeuge sind frei?",
+"lp_heute": -0.003430970937131011,
+"v5": "Welche Fahrzeuge sind frei?",
+"lp_v5": -0.008862123040539535
+},
+"s017": {
+"satz": "Welche Autos müssen zum TÜV?",
+"heute": "Welche Autosmassen zum TöV",
+"lp_heute": -0.36603035644098514,
+"v5": "Welche Autos müssen zum TöV?",
+"lp_v5": -0.324536869021226
+},
+"s018": {
+"satz": "Wer schläft wo?",
+"heute": "Wer schläft wo?",
+"lp_heute": -0.016045182775618474,
+"v5": "Wer schläft wo?",
+"lp_v5": -0.027828655843019284
+},
+"s019": {
+"satz": "Welche Betten sind frei?",
+"heute": "Welche Betten sind frei?",
+"lp_heute": -0.08326888173024583,
+"v5": "Welche Betten sind frei?",
+"lp_v5": -0.10359988782233209
+},
+"s020": {
+"satz": "Wer hat noch keine Fahrt für morgen?",
+"heute": "Vera hat noch keine Farb für morgen.",
+"lp_heute": -0.09040292976344269,
+"v5": "Wer hat noch keine Farb für morgen?",
+"lp_v5": -0.04870970880587997
+},
+"s021": {
+"satz": "Welches Material fehlt?",
+"heute": "Welches Material fehlt?",
+"lp_heute": -0.008388277686335025,
+"v5": "Welches Material fehlt?",
+"lp_v5": -0.027262996298585012
+},
+"s022": {
+"satz": "Was ist diese Woche schiefgelaufen?",
+"heute": "Was ist diese Woche schiefgelaufen?",
+"lp_heute": -0.07273135869492009,
+"v5": "Was ist diese Woche schiefgelaufen?",
+"lp_v5": -0.06435066598423375
+},
+"s023": {
+"satz": "Wie viele Stunden haben wir diese Woche geleistet?",
+"heute": "Wie viele Stunden haben wir diese Woche geleistet?",
+"lp_heute": -0.005364244966419296,
+"v5": "Wie viele Stunden haben wir diese Woche geleistet?",
+"lp_v5": -0.011676628979266171
+},
+"s024": {
+"satz": "Welche Leistungsnachweise fehlen?",
+"heute": "Welche Leistungsnachreise fehlen?",
+"lp_heute": -0.06374317756984145,
+"v5": "Welche Leistungsnachreise fehlen?",
+"lp_v5": -0.09721893228099295
+},
+"s025": {
+"satz": "Was kostet uns die Woche?",
+"heute": "Was kostet uns die Woche?",
+"lp_heute": -0.028739264658274255,
+"v5": "Was kostet uns die Woche?",
+"lp_v5": -0.040493038817173144
+},
+"s026": {
+"satz": "Welche Rechnungen sind offen?",
+"heute": "Welche Rechnungen sind offen?",
+"lp_heute": -0.011458920887380665,
+"v5": "Welche Rechnungen sind offen?",
+"lp_v5": -0.035343970930589684
+},
+"s027": {
+"satz": "Welche Baustelle macht mir Sorgen?",
+"heute": "Welche Baustelle macht mir Sorgen?",
+"lp_heute": -0.008827534397725241,
+"v5": "Welche Baustelle macht mir Sorgen?",
+"lp_v5": -0.0184287159922366
+},
+"s028": {
+"satz": "Was muss ich heute entscheiden?",
+"heute": "Was muss ich heute entscheiden?",
+"lp_heute": -0.014190331678600796,
+"v5": "Was muss ich heute entscheiden?",
+"lp_v5": -0.025497679733621176
+},
+"s029": {
+"satz": "Was hast du heute gemacht?",
+"heute": "Was hast du heute gemacht?",
+"lp_heute": -0.03488480183314836,
+"v5": "Was hast du heute gemacht?",
+"lp_v5": -0.02493836578999315
+},
+"s030": {
+"satz": "Was habe ich gestern gearbeitet?",
+"heute": "Was habe ich gestern gearbeitet?",
+"lp_heute": -0.053730397840514935,
+"v5": "Was habe ich gestern gearbeitet?",
+"lp_v5": -0.05101109997810976
+},
+"s031": {
+"satz": "Wann ist meine nächste Schicht?",
+"heute": "Wann ist meine nächste Schicht?",
+"lp_heute": -0.006727374563769335,
+"v5": "Wann ist meine nächste Schicht?",
+"lp_v5": -0.01602971376491327
+},
+"s032": {
+"satz": "Hallo",
+"heute": "Hallo?",
+"lp_heute": -0.41222612634883876,
+"v5": "Hallo.",
+"lp_v5": -0.2430846471928151
+},
+"s033": {
+"satz": "Wer arbeitet am Samstag?",
+"heute": "Wer arbeitet am Samstag?",
+"lp_heute": -0.006479104158050372,
+"v5": "Wer arbeitet am Samstag?",
+"lp_v5": -0.012583310379031534
+},
+"s034": {
+"satz": "Wer hat morgen frei?",
+"heute": "Wer hat morgen frei?",
+"lp_heute": -0.27108859725495965,
+"v5": "Wer hat morgen frei?",
+"lp_v5": -0.3188384152846651
+},
+"s035": {
+"satz": "Wer ist Sakra auf Musterstadt morgen?",
+"heute": "Wer ist Sakra auf Musterstadtmagen?",
+"lp_heute": -0.20165441071147105,
+"v5": "Wer ist Sakra auf Musterstadtmagen?",
+"lp_v5": -0.20445463122246274
+},
+"s036": {
+"satz": "Verschiebe Enno auf Testdorf",
+"heute": "Verschiebe NO auf Testdorf.",
+"lp_heute": -0.15577123349927469,
+"v5": "Verschiebe NO auf Testdorf.",
+"lp_v5": -0.16727111135509662
+},
+"s037": {
+"satz": "Nimm Enno morgen raus",
+"heute": "Nimm Eno Morgan raus.",
+"lp_heute": -0.40014539189537734,
+"v5": "Nimm er nur morgen raus.",
+"lp_v5": -0.4141794621023893
+},
+"s038": {
+"satz": "Setz Falk Demowski morgen in Testdorf ein",
+"heute": "Setz Falk dem Osteemorgen in Testdorf ein.",
+"lp_heute": -0.5051671855495973,
+"v5": "Setz Falk dem Osten morgen in Testdorf ein.",
+"lp_v5": -0.33991903509639204
+},
+"s039": {
+"satz": "Wer darf als Sakra arbeiten?",
+"heute": "Wer darf als Sakra arbeiten?",
+"lp_heute": -0.02366004825133028,
+"v5": "Wer darf als Sakra arbeiten?",
+"lp_v5": -0.020721628666793945
+},
+"s040": {
+"satz": "Schick den Plan an alle",
+"heute": "Schickt den Plan an alle.",
+"lp_heute": -0.037382128742841525,
+"v5": "Schickt den Plan an alle.",
+"lp_v5": -0.03294860844118763
+},
+"s041": {
+"satz": "Wer kommt heute zu spät?",
+"heute": "Wer kommt heute zu spät?",
+"lp_heute": -0.024892371965528737,
+"v5": "Wer kommt heute zu spät?",
+"lp_v5": -0.04395111196363288
+},
+"s042": {
+"satz": "Wer hat sich heute vor Ort gemeldet?",
+"heute": "Wer hat sich heute vor Ort gemeldet?",
+"lp_heute": -0.003463049686329711,
+"v5": "Wer hat sich heute vor Ort gemeldet?",
+"lp_v5": -0.005794250830001149
+},
+"s043": {
+"satz": "Ruf Enno an",
+"heute": "Hof N.O. an.",
+"lp_heute": -0.1911190843260775,
+"v5": "Hof N.O. an.",
+"lp_v5": -0.19070479670622453
+},
+"s044": {
+"satz": "Hat Enno nächste Woche Urlaub?",
+"heute": "Hat er noch nächste Woche Urlaub?",
+"lp_heute": -0.08863327376625128,
+"v5": "Hat er noch nächste Woche Urlaub?",
+"lp_v5": -0.09719415057139615
+},
+"s045": {
+"satz": "Wie viele Stunden hat Enno diese Woche?",
+"heute": "Wie viele Stunden hat er nur diese Woche?",
+"lp_heute": -0.006185398934240282,
+"v5": "Wie viele Stunden hat er nur diese Woche?",
+"lp_v5": -0.01028503664065159
+},
+"s046": {
+"satz": "Was passiert, wenn Enno morgen ausfällt?",
+"heute": "Was passiert, wenn er nur morgen ausfällt?",
+"lp_heute": -0.029058498472512333,
+"v5": "Was passiert, wenn er nur morgen ausfällt?",
+"lp_v5": -0.03258077333768572
+},
+"s047": {
+"satz": "Zeig mir den Plan für nächste Woche",
+"heute": "Zeig mir den Plan für nächste Woche.",
+"lp_heute": -0.03949404389504814,
+"v5": "Zeit mir den Plan für nächste Woche.",
+"lp_v5": -0.08285474662262378
+},
+"s048": {
+"satz": "Leg eine Aufgabe an: Zaun prüfen",
+"heute": "Leg eine Aufgabe an, Zaun prüfen.",
+"lp_heute": -0.04532909035349449,
+"v5": "Leg eine Aufgabe an. Zaun prüfen.",
+"lp_v5": -0.03610635126035403
+},
+"s049": {
+"satz": "Ist mein Team vollständig?",
+"heute": "Das ist mein Team vollständig.",
+"lp_heute": -0.06027862472776491,
+"v5": "Das ist mein Team vollständig.",
+"lp_v5": -0.06792001660487637
+},
+"s050": {
+"satz": "Wer ist morgen in meinem Team?",
+"heute": "Wer ist morgen in meinem Team?",
+"lp_heute": -0.010237801005792635,
+"v5": "Wer ist morgen in meinem Team?",
+"lp_v5": -0.014480321173636845
+},
+"s051": {
+"satz": "Welche Berichte fehlen?",
+"heute": "Welche Berichte fehlen?",
+"lp_heute": -0.0024834564050149055,
+"v5": "Welche Berichte fehlen?",
+"lp_v5": -0.0035977442719381525
+},
+"s052": {
+"satz": "Wie weit ist Musterstadt?",
+"heute": "Wie weit ist Musterstadt?",
+"lp_heute": -0.03421192235949344,
+"v5": "Wie weit ist Musterstadt?",
+"lp_v5": -0.04812603418223804
+},
+"s053": {
+"satz": "Welche Baustellen laufen gerade?",
+"heute": "Welche Baustellen laufen gerade?",
+"lp_heute": -0.005557537271899449,
+"v5": "Welche Baustellen laufen gerade?",
+"lp_v5": -0.013777625239905925
+},
+"s054": {
+"satz": "Wann endet Musterstadt?",
+"heute": "Bahnendet Musterstadt.",
+"lp_heute": -0.22971457773170223,
+"v5": "Bahnendet, Musterstadt.",
+"lp_v5": -0.15387135009218492
+},
+"s055": {
+"satz": "Wie viel Urlaub hat Enno noch?",
+"heute": "Wie viel Urlaub hat er nur noch?",
+"lp_heute": -0.03474622970519903,
+"v5": "Wie viel Urlaub hat er nur noch?",
+"lp_v5": -0.03496690750171645
+},
+"s056": {
+"satz": "Welche Verträge laufen aus?",
+"heute": "Welche Verträge laufen aus?",
+"lp_heute": -0.007110179467516131,
+"v5": "Welche Verträge laufen aus?",
+"lp_v5": -0.01697797531952805
+},
+"s057": {
+"satz": "Wer hat keinen Führerschein hochgeladen?",
+"heute": "Wer hat keinen Führerschein hochgeladen?",
+"lp_heute": -0.004960011466902341,
+"v5": "Wer hat keinen Führerschein hochgeladen?",
+"lp_v5": -0.008170247500731765
+},
+"s058": {
+"satz": "Welche Stunden sind noch nicht geprüft?",
+"heute": "Welche Stunden sind noch nicht geprüft?",
+"lp_heute": -0.0075287100324669225,
+"v5": "Welche Stunden sind noch nicht geprüft?",
+"lp_v5": -0.010615314169926197
+},
+"s059": {
+"satz": "Wer hat noch keine Lohnabrechnung?",
+"heute": "Wer hat noch keine Lohnabrechnungen?",
+"lp_heute": -0.03231910062147758,
+"v5": "Wer hat noch keine Lohnabrechnungen?",
+"lp_v5": -0.029650354309114075
+},
+"a000": {
+"satz": "Was ist heute wichtig?",
+"heute": "Was ist das Wichtig?",
+"lp_heute": -0.38078705595608603,
+"v5": "Was ist das Wichtig?",
+"lp_v5": -0.3743375078625593
+},
+"a001": {
+"satz": "Wer fehlt morgen?",
+"heute": "Wer fehlt morgen?",
+"lp_heute": -0.1968800639507581,
+"v5": "Wer fehlt morgen?",
+"lp_v5": -0.2539800724703536
+},
+"a002": {
+"satz": "Wer kann morgen einspringen?",
+"heute": "Wer kann morgen Einschpinnen?",
+"lp_heute": -0.3980401505453537,
+"v5": "Wer kann morgen Einschpinnen?",
+"lp_v5": -0.3687972790188543
+},
+"a003": {
+"satz": "Welche Schichten sind noch offen?",
+"heute": "Welche Schichtendung, Norrhofen.",
+"lp_heute": -0.7702671358982116,
+"v5": "Welche Schichten sind noch offen.",
+"lp_v5": -0.5474872699470715
+},
+"a004": {
+"satz": "Enno ist krank",
+"heute": "Eno ist Kank.",
+"lp_heute": -0.5955542840581804,
+"v5": "Ich bin jetzt ein Witz.",
+"lp_v5": -1.7280773804218534
+},
+"a005": {
+"satz": "Wer hat nicht bestätigt?",
+"heute": "Wer hat nicht bestätigt?",
+"lp_heute": -0.03201737084934608,
+"v5": "Wer hat nicht bestätigt?",
+"lp_v5": -0.027158534363871167
+}
+}
