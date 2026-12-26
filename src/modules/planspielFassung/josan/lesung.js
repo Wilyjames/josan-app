@@ -6,6 +6,10 @@
 //  Clé josan:stadt_bereit_1224 (SRV2, 24.12.2026) : le moteur de la ville est déjà là pour ce compte (préparée, ou quittée il y a peu) → sa lecture, sans une demande de plus.
 // ============================================================
 import { stadtBereitAn, josanLiestWaehrend } from './bereit.js'
+import { leitstandAn } from '../direkt/leitstandSchalter.js'
+import { lesesicht } from '../direkt/lesesicht.js'
+import { MIT_MS } from '../host/halten.js'
+import { hausFehlt } from './offen1226.js'
 export const FRISCH_MS = 60000
 /** Une lecture plus vieille que ça ne reviendra sans doute plus : « Noch einmal » en commence une neuve au lieu d'attendre la même. */
 export const HAENGT_MS = 15000
@@ -27,6 +31,9 @@ export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
 
 /** So lange hat der Motor der Stadt allein ; danach liest Josan selbst mit, und was zuerst da ist, gilt. Der erste ganze Durchgang der Stadt dauert länger als Josans eigene Lesung. */
 export const VORSPRUNG_MS = 700
+/** Leitstand (SMART-2, 26.12.2026) : wer in der Stadt mehr liest als in der App (« alles lesen », am Server nur für den Motor der Stadt offen), bekommt aus Josans eigener Lesung nur einen Teil der Woche.
+ *  Läuft der Motor, wartet Josan darum auf ihn, höchstens so lange wie mitlesen ; ist keiner da, liest er sofort selbst (und sagt « mindestens », offen1226.js). */
+export const vorsprung = (profil, { an = leitstandAn, sicht = lesesicht } = {}) => (an() && sicht(profil) !== profil ? MIT_MS : VORSPRUNG_MS)
 /** `mit` : la lecture du moteur, ou null ; `selbst` : () => la lecture de Josan, lancée seulement s'il le faut. La première qui réussit. */
 export function zuerstDa(mit, selbst, { ms = VORSPRUNG_MS } = {}) {
   return new Promise((ok, nein) => {
@@ -51,7 +58,7 @@ const PORTEN = {
       const b = s && bloeckeAus(s.werte, { gelesen: s.gelesen, nichtGelesen: s.nichtGelesen || [], ich: I.ichVon(profil), filter: O.fuerProfil }); return b && b.D1 && b.D2 && b.kern ? b : null
     } catch (e) { console.warn('[josan] Stand der Stadt nicht übernommen', e); return null }
   },
-  lesen: (profil) => (stadtBereitAn() ? zuerstDa(PORTEN.mitgelesen(profil), () => josanLiestWaehrend(() => PORTEN.selbst(profil))) : PORTEN.selbst(profil)),
+  lesen: (profil) => (stadtBereitAn() ? zuerstDa(PORTEN.mitgelesen(profil), () => josanLiestWaehrend(() => PORTEN.selbst(profil)), { ms: vorsprung(profil) }) : PORTEN.selbst(profil)),
   async selbst(profil) {
     const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
     const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
@@ -60,7 +67,7 @@ const PORTEN = {
 }
 /** Une lecture où il manque des sources ne vaut que quelques secondes : le serveur est peut-être revenu. */
 export const HALB_MS = 5000
-const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0
+const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0 || (leitstandAn() && hausFehlt(b))
 /** @returns { holen(profil, zeig) } ; `zeig(bloecke)` : d'abord la dernière lecture (quelle: 'letzte'), puis la promesse rend la neuve. */
 export function lesungNeu(porten = PORTEN) {
   let letzte = null, laeuft = null

@@ -28,8 +28,9 @@ const NACH_URSACHE = { nachweis: "nachweis", abwesend: "person", stunden: "perso
 const vonPerson = (s) => s.art === "nachweis" && !/^ln/u.test(s.id) && s.ursache !== "ln";
 /** Ein Problem (Ursache und Dinge des Vertrags) → seine Sache, oder null, wenn seine Sorte hier nicht vorkommt. ort, person, titel, tag : was die Zeile selbst zeigt. */
 export function sacheAus({ ursache, dinge, ort = "", person = "", titel = "", tag = "" } = {}) {
-  const l = dingeRein(dinge), d = l[0]; if (!d) return null; const s = SORTE.find(([re]) => re.test(d.id)), art = s ? s[1] : NACH_URSACHE[ursache]; if (!art) return null;
-  const p = platzVon(d.id), ln = /^ln/u.test(d.id), name = { person: person || (d.namen || [])[0] || d.name, schicht: ort || d.name, baustelle: ort || d.name, nachweis: ln ? ort || d.name : person || (d.namen || [])[0] || d.name, aufgabe: d.name || titel }[art] ?? (d.name || ort);
+  const l = dingeRein(dinge), d = l[0]; if (!d) return null; const s = SORTE.find(([re]) => re.test(d.id)), nach = s ? s[1] : NACH_URSACHE[ursache]; if (!nach) return null;
+  const viele = l.length > 1, art = nach === "fahrzeug" && !s && ort ? "baustelle" : nach, wo = viele && ort.includes(", ") ? d.name : ort || d.name, wen = viele && !person ? "" : person || (d.namen || [])[0] || d.name;   // « Fahrzeug fehlt » nennt noch keines : die Sache ist die Baustelle ; viele Personen auf einmal sind keine Sache
+  const p = platzVon(d.id), ln = /^ln/u.test(d.id), name = { person: wen, schicht: wo, baustelle: wo, nachweis: ln ? wo : wen, aufgabe: d.name || titel }[art] ?? (d.name || ort);
   return name ? sacheRein({ art, id: d.id, name, tag: d.tag || (p ? tagNach(p.montag, p.tag) : tag), ursache, dinge: l }) : null;
 }
 const tagNach = (montag, n) => new Date(Date.parse(montag) + n * 864e5).toISOString().slice(0, 10);

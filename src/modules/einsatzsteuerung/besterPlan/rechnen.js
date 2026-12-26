@@ -5,6 +5,8 @@
 //  Aucun deuxième moteur : le même nombre aux deux endroits. Rien n'est écrit. Tout est chargé à la demande :
 //  l'ouverture du Wochenplan ne porte pas ce code.
 // ============================================================
+import { leitstandAn } from "../../planspielFassung/direkt/leitstandSchalter.js";
+import { planAbJetzt } from "./abJetzt1226.js";
 export const WORKER_MAX_MS = 45000;
 let fabrik = () => new Worker(new URL("./rechnen.worker.js", import.meta.url), { type: "module" });
 /** Pour les essais : la fabrique du Worker ; null = pas de Worker. */
@@ -37,6 +39,7 @@ export async function besterPlanRechnen({ jetzt = Date.now(), weeks = null, mont
   let lang = false, V = await (montag ? imHintergrund(EIN, { montag, zuLang: () => { lang = true; } }) : imHintergrund(EIN));   // hors du fil de l'écran : le téléphone ne se fige pas
   if (lang) return null;   // eine kommende Woche, die nebenan zu lange braucht : die Karte schweigt, der Bildschirm friert nicht ein
   if (!V) { await new Promise((ok) => setTimeout(ok, 0)); V = montag ? OZ.vorschlagenFuer(EIN, montag) : OZ.vorschlagen(EIN); }   // pas de Worker : dans la page, comme le Zwilling
+  if (!montag && leitstandAn()) V = planAbJetzt(V);   // die laufende Woche : was vorbei ist, bleibt nicht « offen » (die Stadt zählt genauso)
   return { V, stand, titelVon: MO.optionsTitel, ...(montag ? { montag } : {}) };
 }
 /** Dépose le choix pour la feuille « Übernehmen » de l'app et l'ouvre (le chemin des « Entscheidungen »). false : rien n'est déposé. */

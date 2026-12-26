@@ -22,7 +22,7 @@ export default function Weiter({ von, sache = null, loesen = null, ort = "", per
     const gut = await weiterOeffnen(app, s, { von, el, vorher }, tueren); setGeht(""); if (!gut) setNein(app);
   };
   return (
-    <div className="va no-print" data-anker="vier-apps" data-von={von} role="group" aria-label={`${tt("Weiter in")}: ${sacheWort(s)}`} onClick={(e) => e.stopPropagation()}>
+    <div className="va no-print" data-anker="vier-apps" data-von={von} data-art={s.art} role="group" aria-label={`${tt("Weiter in")}: ${sacheWort(s)}`} onClick={(e) => e.stopPropagation()}>
       <span className="va-wort" aria-hidden="true">{tt("Weiter in")}</span>
       {l.map((a) => <button key={a} type="button" className="va-knopf" data-app={a} data-geste={`weiter-${a}`} aria-busy={geht === a || undefined} aria-label={`${APPS[a]}: ${sacheWort(s)}`} onClick={auf(a)}><LinienIcon name={BILD[a]} size={16} />{APPS[a]}</button>)}
       {nein ? <p className="va-nein" role="status">{`${APPS[nein]} ${tt("ließ sich gerade nicht öffnen.")}`}</p> : null}
