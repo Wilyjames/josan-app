@@ -92,27 +92,39 @@ export function besteK(einheiten, o) {
   if (o.bettKap) E.forEach((e, ei) => {
     const kap = o.bettKap(e);
     if (!kap || exakt[ei][V.VERLOREN] >= e.minuten) return;       // perdue de toute façon : elle ne demande aucun lit
-    const l = lits.get(kap.gruppe) || { frei: kap.frei, einheiten: [] };
+    const l = lits.get(kap.gruppe) || { frei: kap.frei, einheiten: [], ab: new Map() };
     l.einheiten.push({ ei, id: e.id, schon: exakt[ei][V.BETT_SUCHEN], plaetze: e.posten.filter((p) => p.kandidaten.length && p.partner == null).map((p) => new Set(p.kandidaten.filter((c) => c.bett !== "braucht").map((c) => c.id))) });
     lits.set(kap.gruppe, l);
   });
-  /** Combien de lits devront être cherchés en plus de ce que `rest` compte déjà, à partir de la Schicht `ab` (décidées : avant `ab`, ou commencée). */
-  const bettenFehlen = (ab, angefangeneDazu) => {
-    let n = 0;
-    for (const l of lits.values()) {
-      let brauchen = 0, schon = 0;
-      const offen = [];
-      for (const x of l.einheiten) {
-        if (x.ei < ab || (angefangeneDazu && x.ei === ab)) { const cs = wahl.get(x.id); if (cs && !cs.some((c) => c.leer)) for (const c of cs) if (c.bett === "braucht" && !c.zweit) brauchen += 1; continue; }
-        schon += x.schon; offen.push(...x.plaetze.map((mit) => ({ e: E[x.ei], mit })));
-      }
-      // une personne qui a déjà son lit n'en épargne que pour les Schichten qu'elle peut vraiment prendre
-      const ohne = offen.filter((p) => !p.mit.size).length, kann = new Map();
-      for (const p of offen) for (const id of p.mit) if (!(je.get(id) || []).some((y) => o.konflikt(id, y, p.e))) kann.set(id, [...(kann.get(id) || []), p.e]);
+  // un lieu qui a toujours assez de lits, même si chaque place en demandait un, ne manquera jamais de rien
+  const knapp = [...lits.values()].filter((l) => l.einheiten.reduce((n, y) => n + E[y.ei].posten.length, 0) > l.frei);
+  /** Ce que les Schichten encore ouvertes à partir de `ab` demandent à ce lieu, avant toute décision : ne dépend que de `ab`, donc compté une fois. */
+  const offenAb = (l, ab) => {
+    let x = l.ab.get(ab);
+    if (!x) {
+      const offen = l.einheiten.filter((y) => y.ei >= ab), plaetze = offen.flatMap((y) => y.plaetze.map((mit) => ({ e: E[y.ei], mit }))), kann = new Map();
+      for (const p of plaetze) for (const id of p.mit) { const es = kann.get(id); if (es) es.push(p.e); else kann.set(id, [p.e]); }
       let gespart = 0;
       for (const [id, es] of kann) gespart += hoechstens(id, es);
-      brauchen += ohne + Math.max(0, offen.length - ohne - gespart);
-      n += Math.max(0, brauchen - l.frei - schon);
+      x = { schon: offen.reduce((n, y) => n + y.schon, 0), anzahl: plaetze.length, ohne: plaetze.filter((p) => !p.mit.size).length, kann, gespart, weniger: new WeakMap() }; l.ab.set(ab, x);
+    }
+    return x;
+  };
+  /** Combien de lits devront être cherchés en plus de ce que `rest` compte déjà, à partir de la Schicht `ab` (décidées : avant `ab`, ou commencée). */
+  const bettenFehlen = (ab, angefangeneDazu) => {
+    const los = angefangeneDazu ? ab + 1 : ab; let n = 0;
+    for (const l of knapp) {
+      const x = offenAb(l, los); let brauchen = 0, gespart = x.gespart;
+      for (const y of l.einheiten) { if (y.ei >= los) break; const cs = wahl.get(y.id); if (cs && !cs.some((c) => c.leer)) for (const c of cs) if (c.bett === "braucht" && !c.zweit) brauchen += 1; }
+      // une personne qui a déjà son lit n'en épargne que pour les Schichten qu'elle peut vraiment prendre : seules les personnes déjà posées changent ce compte
+      for (const [id, es] of x.kann) {
+        const schon = je.get(id); if (!schon) continue;
+        let d = x.weniger.get(schon);                          // la liste d'une personne est refaite à chaque pose, jamais changée : elle sert de clé
+        if (d == null) { const geht = es.filter((e) => !schon.some((y) => o.konflikt(id, y, e))); d = geht.length < es.length ? hoechstens(id, geht) - hoechstens(id, es) : 0; x.weniger.set(schon, d); }
+        gespart += d;
+      }
+      brauchen += x.ohne + Math.max(0, x.anzahl - x.ohne - gespart);
+      n += Math.max(0, brauchen - l.frei - x.schon);
     }
     return n;
   };
@@ -280,7 +292,7 @@ export function besteK(einheiten, o) {
       const { ei, pi } = ebenen[i];
       let u = pi === 0 ? plus(summe, rest[ei]) : plus(plus(summe, angefangen(ebenen[i].e, wahl.get(ebenen[i].e.id))), rest[ei + 1]);
       if (vergleich(u, w) >= 0) return true;
-      if (lits.size) { const n = bettenFehlen(ei, pi !== 0); if (n) { u = [...u]; u[V.BETT_SUCHEN] += n; u[V.BETT_FREI] -= n; if (vergleich(u, w) >= 0) return true; } }
+      if (knapp.length) { const n = bettenFehlen(ei, pi !== 0); if (n) { u = [...u]; u[V.BETT_SUCHEN] += n; u[V.BETT_FREI] -= n; if (vergleich(u, w) >= 0) return true; } }
       if (pi === 0 && zugleich.length) {
         const x = knappheit(ei);
         if (x > 0) { u = [...u]; u[V.VERLOREN] += x; for (let j = V.UMPLAN; j < u.length; j += 1) u[j] = -Infinity; if (vergleich(u, w) >= 0) return true; }

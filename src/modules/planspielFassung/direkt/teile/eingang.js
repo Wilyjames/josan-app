@@ -12,9 +12,9 @@ export const teil = {
   async rechne(K, { alt = null, spaeter = null } = {}) {
     const [EI, SK, OZ, KG] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
       import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js'), import('../../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json')])
-    const KATALOG = KG.default || KG, stand = mitTuevLuecke(K.AS.appStand(), K.jetzt)
+    const KATALOG = KG.default || KG, stand = await (await import('../../../einsatzsteuerung/besterPlan/nachweise1226.js')).nachweiseFuerPlan(mitTuevLuecke(K.AS.appStand(), K.jetzt), { jetzt: K.jetzt, montag: K.montag })   // dieselben Nachweise wie « Bester Plan » (planung:plan_ungeprueft_1226 ; aus : derselbe Stand)
     if (!stand || !Array.isArray(stand.weeks)) throw new Error('Wochenplan nicht gelesen')   // lu mais vide : les moteurs répondent eux-mêmes « gelesen: false » avec leur raison
-    await pause(); const EIN = EI.eingangAusApp({ stand, katalog: KATALOG, jetzt: K.jetzt })
+    await pause(); const EIN = EI.eingangAusApp({ stand, katalog: KATALOG, jetzt: K.jetzt, preise: await (await import('../kosten/preiseLesen.js')).preiseLesen(stand.weeks, { rolle: K.profil }) })
     // première vague, et c'était long la dernière fois : la réponse d'avant reste, et `spaeter` le dit ; le passage entier la refait
     if (spaeter && schwer > SCHWER_MS && alt && ['VORSCHLAG', 'HEUTEROT', 'ZIELE'].every((w) => alt[w])) { for (const w of ['VORSCHLAG', 'HEUTEROT', 'ZIELE']) spaeter.add(w); return { EIN, SK, OZ, KATALOG, VORSCHLAG: alt.VORSCHLAG, HEUTEROT: alt.HEUTEROT, ZIELE: alt.ZIELE } }
     const merk = await kernMerk(K); await pause(); let ms = 0; const mass = (f) => { const t = performance.now(), r = f(EIN, { merk }); ms += performance.now() - t; return r }

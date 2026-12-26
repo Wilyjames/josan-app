@@ -9,7 +9,7 @@ import { BLOCK_TITEL } from "../../../../lib/assistent/lesart.js";
 
 const WT = "21.12-27.12.26", S1 = `${WT}|1|4`, S2 = `${WT}|1|0`;
 const stand = { weeks: [], sd: { mitarbeiter: [{ id: "m7", name: "Ida Beispiel" }, { id: "m9", name: "Linus Muster" }] }, fuhrpark: { fahrzeuge: [{ id: "f1", kennzeichen: "XX-UE 101" }], zuordnungen: [] } };
-const option = () => ({ id: "option-1", rang: 1, titel: "1 Person springt ein, 1 Fahrzeug wechselt", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
+const option = () => ({ id: "option-1", rang: 1, titel: "1 Person könnte einspringen, 1 Fahrzeug würde wechseln", minutenGerettet: 1350, minutenOffen: 0, stunden: { gerettet: "22,5 Std.", sicher: "0 Std.", offen: "0 Std." },
   woche: [{ schichtId: S1, baustelle: "Beispielhausen Bf", segment: { von: 1000, bis: 1480 } }],
   schritte: [{ schichtId: S1, personId: "m7", text: "200 HELFER auf „Beispielhausen Bf“, Fr 25.12.2026, 07:00–15:00 Uhr", zuBestaetigen: ["Verfügbarkeit nicht erklärt"] },
     { schichtId: S1, personId: "m7", text: "Bett suchen für „Beispielhausen Bf“, Fr 25.12.2026, 07:00–15:00 Uhr", zuBestaetigen: ["noch kein Bett gefunden"] },

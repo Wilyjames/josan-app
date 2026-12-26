@@ -12,7 +12,7 @@ describe('planspielFassung · direkt · Fälle zusammen', () => {
   it('zeigt nur auf Dinge, die es gibt', () => { const [f] = ordnenFaelle([{ sorte: 'Rechnung fehlt', objekt: 'ergebnis:weg', objekte: ['weg', 'fahrzeug:1', 'aufgabe:9', null] }], { da }); expect(f.objekt).toBe('fahrzeug:1'); expect(f.objekte).toEqual(['fahrzeug:1', 'aufgabe:9']) })
   it('eine Option hat immer Titel und Satz, aus ihren eigenen Schritten', () => {
     const [f] = ordnenFaelle([{ sorte: 'Unterkunft', optionen: [{ gerettet: 12.5, sicher: 4, schritte: [{ personen: [{ personId: 'a' }], fahrzeug: 'Bus' }] }, { warum: ['Grund'] }] }], { da })
-    expect(f.optionen.map((o) => [o.titel, o.satz])).toEqual([['1 Person springt ein, Bus kommt dazu', '12,5 Std. gerettet, davon 4 Std. sicher und 8,5 Std. noch zu bestätigen.'], ['Neu einteilen', 'Grund']])
+    expect(f.optionen.map((o) => [o.titel, o.satz])).toEqual([['1 Person könnte einspringen, Bus käme dazu', '12,5 Std. gerettet, davon 4 Std. sicher und 8,5 Std. noch zu bestätigen.'], ['Neu einteilen', 'Grund']])
   })
   it('verändert die Eingabe nicht und macht aus undefined ein null', () => { const e = { sorte: 'Lohn', person: undefined, optionen: [{ warum: [] }] }, [f] = ordnenFaelle([e], { da }); expect(f.person).toBeNull(); expect(e.optionen[0]).toEqual({ warum: [] }) })
   it('der Teil nimmt beide Hälften, den Träger des Vorgangs und nennt, was nicht gelesen ist', async () => {

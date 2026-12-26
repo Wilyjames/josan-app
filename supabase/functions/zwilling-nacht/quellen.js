@@ -11,6 +11,10 @@ import { normSd } from "../../../src/lib/lohn.js";
 import { tagEnde } from "../../../src/lib/ladeplan.js";
 import { zusatzLesen } from "../../../src/modules/v2/anschluss/zusatz.js";
 import { WER_DA_SCHALTER, standWirksam, tageDer, werDaSetzen } from "../../../src/lib/verfuegbarkeit/wirksam1226.js";
+import { preiseAus, regelnAus } from "../../../src/modules/planspielFassung/direkt/kosten/preiseAus.js";
+import { karteAus } from "../../../src/modules/planspiel1215/host/innenWege1223.js";
+import { cacheSchluessel, hav } from "../../../src/lib/geo.js";
+import { STANDARD_SCHALTER, standardSatz } from "../../../src/modules/standardwerte/katalog.js";
 
 const TAG = 86400000, objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 export const PAIE_FELDER = Object.freeze(["loehne", "social", "zuschlaege", "funktionsZusaetze", "vma", "preis", "chefTel", "fuelBudget"]);
@@ -44,6 +48,18 @@ export async function werDaLesen({ db, karte, weeks }) {
   const r = await db.werDa(m[0], m[m.length - 1]); if (!objekt(r) || !Array.isArray(r.zeilen)) throw new Error("Verfügbarkeit der Woche nicht lesbar");
   return werDaSetzen(r);
 }
+/**
+ * Les prix connus, comme la page (planspielFassung/direkt/kosten/preiseAus.js) : ils ne servent qu'à départager deux plans égaux. Ils restent dans l'entrée du calcul
+ * (zwilling_nacht_lauf, fermée à tous, vidée à la fin) ; le résultat n'en contient aucun. Une lecture tombée : null, la nuit se calcule sans prix.
+ */
+export async function preiseHolen({ db, karte, sd, weeks }) {
+  try {
+    const l = (k) => kvLesen(db, k, karte, null), an = karte[STANDARD_SCHALTER] === "an";
+    const [fuhrpark, tank, roh, matrix, uk, projekte, werte, geo, route] = await Promise.all([l("state:fuhrpark"), l("state:fuelreq"), l("state:unterkunft_entscheidung_regeln"), l("state:distanzmatrix"), l("state:unterkunft_entscheidungen"), l("state:projekte"),
+      an ? db.standardwerte() : null, db.praefix("geo:"), db.praefix("route:")]);
+    return await preiseAus({ sd, fuhrpark, tank: tank || {}, regeln: regelnAus(roh, tank || {}), matrix, uk: uk || {}, satz: an ? standardSatz(werte) : null, karte: karteAus({ geo, route }, { schluessel: cacheSchluessel, hav }), weeks, projekte });
+  } catch (e) { console.warn("zwilling-nacht: Preise nicht gelesen:", String((e && e.message) || e).slice(0, 120)); return null; }
+}
 /** L'état, dans la forme de appStand(). null = « nicht gelesen », jamais une liste vide inventée. */
 export async function standLesen({ db, karte, heute }) {
   const l = (k) => kvLesen(db, k, karte, null), weeks = await planLesen({ db, karte, waehlen: (idx) => nachtWochen(idx, heute) });
@@ -54,5 +70,6 @@ export async function standLesen({ db, karte, heute }) {
   if (!objekt(sdRoh) || !Array.isArray(sdRoh.mitarbeiter)) throw new Error("Stammdaten nicht lesbar");
   const sd = { ...normSd(sdRoh) }; for (const k of PAIE_FELDER) delete sd[k];
   await werDaLesen({ db, karte, weeks });
-  return standWirksam({ weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil });
+  const preise = await preiseHolen({ db, karte, sd: sdRoh, weeks });
+  return standWirksam({ ...(preise ? { preise } : {}), weeks, sd, verf: objekt(verf) ? verf : null, antraege: Array.isArray(antraege) ? antraege : null, qualis: Array.isArray(qualis) ? qualis : null, ...teil });
 }
