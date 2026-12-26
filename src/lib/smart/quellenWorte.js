@@ -75,6 +75,7 @@ export const QUELLE_WORT = Object.freeze({
   rechnungUeberfaellig: "Überfällige Rechnungen",
   bgAnzeigeFrist: "Frist der Unfallanzeige",
   stundenOhneLv: "Stunden ohne Leistungsverzeichnis",
+  nachtragWartet: "Nachträge beim Kunden",
   traegerOhneRecht: "Personen ohne nötiges Recht",
   problemGemeldet: "Gemeldete Probleme",
 });
