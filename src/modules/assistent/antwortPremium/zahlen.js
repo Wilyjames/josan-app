@@ -17,7 +17,7 @@ export const MAX_WORT = 42;
 
 //  Un point qui ne ferme pas la phrase : abréviation (« Std. »), initiale.
 const ABK = /(?:\b(?:Std|Min|Nr|ca|bzw|Tsd|Mio|Mrd|inkl|zzgl|ggf|evtl|vgl|max|min|Mo|Di|Mi|Do|Fr|Sa|So|KW|z\.\s?B|d\.\s?h|u\.\s?a)|(?:\b|\B(?=[äöüÄÖÜ]))[A-Za-zÄÖÜäöü])$/;
-const ZAHL = /^(≈\s?|ca\.\s|rund\s|über\s|unter\s)?(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(\s?(?:%|Std\.|Min\.|€|Tage|Tag|km|h))?\s+(.+)$/;
+const ZAHL = /^(≈\s?|ca\.\s|rund\s|über\s|unter\s)?(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(\s?(?:%|Std\.|Min\.|€|Tage|Tag|km|h))?\s+(?=[^\p{L}]*\p{L})(.+)$/u;
 const KRITISCH = /(?:\b|\B(?=[äöüÄÖÜ]))(rot|rote[nmrs]?|verloren|blockiert|überfällig|verspätet|fehlt|fehlen|abgelehnt|unbesetzt|offen ohne)\b/i;
 
 /** Les phrases du texte : un point suivi d'un espace et d'une majuscule (ou de

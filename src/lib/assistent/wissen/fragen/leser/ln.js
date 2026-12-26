@@ -9,6 +9,7 @@ import { tagGeplant } from "../../../../tagMarken.js";
 import { lnKey } from "../../../../../modules/ln/logic.js";
 import { istStorniert } from "../../../../istStorniert.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
+import { ausPostfach } from "./dokumente.js";
 import { ding, tagDing, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
@@ -39,8 +40,11 @@ const warum = (e) => einmal([grundLabel(e.grundId), e.motiv]).join(": ") || "kei
 const wannDann = (x) => (x.f.zeit.genannt ? zeitraum(x.f) : null);
 const imZeitraum = (x, z) => (z ? tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z)) : tage(x, x.weeks));
 
+/** Z0 26.12 (COORD : Wily sagt, was der Schirm der Person zeigt) : die Einsatzleitung hat das LN-Management nicht, aber das Baustellen-Postfach ; dieselbe Rechnung wie dort (K7, dokumente.js). */
+const elPostfach = (L) => ({ ...L, ansichtFrei: ["einsatzleiter"], brauchtFuer: { einsatzleiter: ["lnMagazin", "plan"] }, leser: (x) => (x.drole === "einsatzleiter" ? ausPostfach(x) : L.leser(x)) });
+
 export const LN = {
-  "ln-f1": auchImProjekt({
+  "ln-f1": elPostfach(auchImProjekt({
     titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
     leser(x) {
       if (/(?:^|\s)(?:alte|älte)|rückst|ruckst/i.test(x.f.text || "")) {   // « älter als eine Woche » : ce qui manque depuis plus de sept jours, dans tout le plan chargé
@@ -62,12 +66,12 @@ export const LN = {
       if (!offen.length) return satz(`${z.wort}${ORT(x)}: Kein Leistungsnachweis ist offen.`, [], { ziel: LNZ, grenze });
       if (/#jekunde/u.test(x.f.text || "")) {   // S1 26.12 : « Bei welchem Kunden hängen die meisten Zettel? »
         const je = [...offen.reduce((m, e) => m.set(txt(e.kunde) || "ohne Kunde im Plan", (m.get(txt(e.kunde) || "ohne Kunde im Plan") || 0) + 1), new Map())].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0])), oben = je.filter(([, n]) => n === je[0][1]).map(([k]) => k);
-        return satz(`${z.wort}: Die meisten offenen Leistungsnachweise ${oben.length === 1 ? "hat" : "haben"} ${oben.join(" und ")}${oben.length === 1 ? "" : ", je"} ${je[0][1]}.`.replace(/, je (\d+)/u, " mit je $1"), je.map(([k, n]) => ({ text: `${k}: ${n} offen`, ziel: LNZ })), { ziel: LNZ, grenze: "Offen heißt: fehlt, ist noch zu prüfen oder kommt noch." });
+        return satz(`${z.wort}: ${oben.join(" und ")} ${oben.length === 1 ? "hat" : "haben"} die meisten offenen Leistungsnachweise${oben.length === 1 ? "" : ", je"} ${je[0][1]}.`.replace(/nachweise (\d+)/u, "nachweise, $1"), je.map(([k, n]) => ({ text: `${k}: ${n} offen`, ziel: LNZ })), { ziel: LNZ, grenze: "Offen heißt: fehlt, ist noch zu prüfen oder kommt noch." });
       }
       const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
       return satz(`${z.wort}${ORT(x)}${fehlt.length ? ", Leistungsnachweise" : ""}: ${fehlt.length ? `${offen.length} ${offen.length === 1 ? "ist" : "sind"} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
     },
-  }),
+  })),
   "ln-f2": auchImProjekt({
     titel: "Abgelehnte Leistungsnachweise", quelle: "LN-Management (Prüfung mit Grund)", braucht: ["plan", "lnMagazin"],
     leser(x) {

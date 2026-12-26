@@ -151,7 +151,9 @@ describe("Plan senden ④ — le comportement : un seul fabricant, et pas de ren
     //  fiche ». Le banc n'avait pas été re-visé avec le code : il est rouge EN
     //  PRODUCTION depuis cette pose, et c'est la fonte du train 11 qui l'a vu.
     expect(ZEILE, "une ligne qui ne peut rien n'a rien à montrer")
-      .toMatch(/if \(!darf \|\| !week \|\| !lage\.alle\.length\) return null/);
+      .toMatch(/if \(!darf \|\| !week \|\| !lage\.alle\.length\) return nachziehen/);
+    //  26.12. (JUMEAU-2) : personne n'est planifié, mais quelqu'un avait dit oui et l'ignore → une phrase, jamais sans droit ni semaine.
+    expect(ZEILE).toMatch(/const nachziehen = darf && week && !aktenFehlen \? <ZusagenNachziehen /);
     expect(ZEILE, "et l'ancienne garde, qui taisait les eingeplante sans fiche, ne revient pas")
       .not.toMatch(/!lage\.mitFiche\.length\) return null/);
   });
