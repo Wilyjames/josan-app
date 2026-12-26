@@ -75,7 +75,7 @@ const MODULE = () => Promise.all([import("../../einsatzsteuerung/wochePruefen.js
   .then(([W, M, A]) => ({ pruefen: W.wochePruefen, stand: M.ZEILEN_STAND, texte: M.MACHBARKEIT_TEXT, appStand: A.appStand }));
 
 /** Pose sur PL_APP l'accesseur NON énumérable `machbarkeit` (clé AN seulement ; AUS : rien). `laden` : bancs. */
-export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, jetzt = () => new Date(), echtAn = machbarkeitEchtAn } = {}) {
+export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, jetzt = () => new Date(), echtAn = machbarkeitEchtAn, stand = null } = {}) {   // stand : () => l'état déjà complété par l'appelant (planung:plan_ungeprueft_1226) ; absent : celui de l'app
   if (!app || typeof app !== "object" || Object.getOwnPropertyDescriptor(app, "machbarkeit")) return app;
   if (!an()) return app;
   let K = null, fehler = false;
@@ -84,7 +84,7 @@ export function machbarkeitAnlegen(app, { an = machbarkeitAn, laden = MODULE, je
   const rechnen = (montag) => {
     if (fehler) return { stand: "fehler" };
     if (!K) return { stand: "laedt" };
-    let st = null; try { st = K.appStand(); } catch { st = null; }
+    let st = null; try { st = (stand || K.appStand)(); } catch { st = null; }
     if (!st || !Array.isArray(st.weeks)) return { stand: "ng" };
     const week = wocheVon(st.weeks, montag);
     if (!week) return { stand: "keineWoche" };

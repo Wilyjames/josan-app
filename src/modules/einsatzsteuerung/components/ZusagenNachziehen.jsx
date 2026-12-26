@@ -39,15 +39,15 @@ function Zeile({ week, wi, mitarbeiter, anstoss, mitSenden, toast }) {
     catch (e) { toast((e && e.message) || String(e), "err"); } finally { setLaeuft(false); }
   };
   return (
-    <div className="zn-block no-print" data-anker="plan.zusagen-nachziehen" aria-busy={laeuft || undefined}>
+    <div className="zun-block no-print" data-anker="plan.zusagen-nachziehen" aria-busy={laeuft || undefined}>
       {saetze.map((s) => (
-        <div key={s.art} className="zn-zeile">
+        <div key={s.art} className="zun-zeile">
           <div><b>{s.text}</b>{s.wer.length > 0 && <p>{s.wer.join(", ")}</p>}{s.art === "weg" && mitSenden && <p>{tt("Der Bescheid geht mit „Plan senden“ mit.")}</p>}</div>
           {s.art === "folgt" && <button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => tun(true)}>{tt("Übernehmen")} ({l.folgt.length})</button>}
           {s.art === "weg" && !mitSenden && <button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => tun(false)}>{tt("Bescheid geben")} ({l.weg.length})</button>}
           {s.art === "ungelesen" && <button type="button" className="btn-ghost sm" onClick={neuLesen}>{tt("Neu laden")}</button>}
         </div>))}
-      {zurueck && <div className="zn-zeile" role="status"><div>{tt("Zusagen übernommen")}</div><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={rueck}>{tt("Rückgängig")}</button></div>}
+      {zurueck && <div className="zun-zeile" role="status"><div>{tt("Zusagen übernommen")}</div><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={rueck}>{tt("Rückgängig")}</button></div>}
     </div>
   );
 }

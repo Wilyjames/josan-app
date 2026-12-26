@@ -41,6 +41,8 @@ function vorher(E, montage, merk) {
   return v;
 }
 
+/** Autant d'options comparées partout (la nuit n'en rend qu'une, l'écran trois) : à égalité, la même arrive en tête. */
+const SUCHEN = 3;
 export function rechnen(eingang, ereignisse = [], opt = {}) {
   const E = eingang || {}, heute = E.heute;
   if (!istIsoTag(heute)) return nichts("Der heutige Tag fehlt.");
@@ -95,7 +97,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
-  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? (opt.nurBild ? liste(A.welt.engagements).filter((e) => alt.inFenster(e.segment)).map((e) => e.engagementId) : "alle") : Array.isArray(opt.umfang) ? opt.umfang : neuOffen, beweglich: opt.beweglich || [],
+  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, suchen: SUCHEN, preise: E.preise || null, umfang: ganz ? (opt.nurBild ? liste(A.welt.engagements).filter((e) => alt.inFenster(e.segment)).map((e) => e.engagementId) : "alle") : Array.isArray(opt.umfang) ? opt.umfang : neuOffen, beweglich: opt.beweglich || [],
     wege: E.wege || null, gruppen: liste(E.gruppen).map((g) => ({ ...g, mitfahrerIds: liste(g.mitfahrerIds).filter((id) => !verloren.some((z) => String(z.ressourceId) === String(id) && liste(g.engagementIds).includes(z.engagementId))) })), huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
@@ -180,7 +182,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   return {
     vertrag: SIMKERN_VERTRAG, schreibt: false, gelesen: true, grund: null, gerechnetFuer: { heute, jetzt, von: alt.von, bis: alt.bis },
     ereignisse: A.saetze, abgelehnt, lage: { vorher: lageVon(vor), danach: lageDanach }, kette, bedingungen, profile, schichten, optionen,
-    woche: nach.map(wocheZeile), ohneOption: optionen.length ? null : ohneOption(K, summe, schichten, weg),
+    woche: nach.map(wocheZeile), ohneOption: optionen.length ? null : ohneOption(K, summe, schichten, weg), ...(K.preisZaehlt ? { preisZaehlt: true } : {}),
     alarm: unfall ? { text: "Arbeitsunfall: die Geschäftsführung wird sofort informiert.", profil: "chefin" } : null,
     marken: markenBauen(kette, bedingungen, profile), summe: { minuten: summe, stunden: Math.round((summe / 60) * 100) / 100, text: vorzeichen(summe) },
     nichtGelesen: [...new Set([...(alt.mehrdeutig.size ? [`${alt.mehrdeutig.size} ${alt.mehrdeutig.size === 1 ? "Name im Wochenplan ist" : "Namen im Wochenplan sind"} nicht eindeutig`] : []), ...alt.nichtGelesen, ...K.nichtGelesen])].sort(), suche: { vollstaendig: K.suche.vollstaendig, knoten: K.suche.knoten },

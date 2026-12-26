@@ -30,8 +30,20 @@ const DIREKTKERN = (() => {
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
   const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms|sUhr|hUhr)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0')
+    .replace(/("mo":"\d{4}-\d\d","am":)\d{13}/g, '$10')   // wann der Lohn gelesen wurde (App: direkt/form/lohn.js)
+    .replace(/"stand":\["(\d{4}-\d\d-\d\d)","\d\d:\d\d"\]/g, '"stand":["$1"]')   // Tag und Uhrzeit getrennt (Kennzahlen): Der Tag zählt, die Uhr nicht
     .replace(/"k":"1h"[^{}]*/g, s => s.replace(/"(von|bis)":"\d{4}-\d\d-\d\dT[^"]*"/g, '"$1":0'));   // „die nächste Stunde“ wandert mit der Uhr ; was darin beginnt oder endet, zählt weiter
-  const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
+  /* Dieselbe Uhr steht auch in fertigen Sätzen: „noch 6 Min.“, „gerechnet um 05:54 Uhr“. Deshalb baute sich bis 26.12.2026 jede Minute die ganze Stadt neu auf, sobald eine Schicht nah war.
+     uhrtext sagt: Sonst ist alles gleich. Dann bleibt die Stadt stehen, und die Seite schreibt nur diese Sätze um (uhrsaetze). Wird aus „noch 1 Min.“ ein anderes Wort, ist es kein Uhrtext mehr. */
+  const satzOhne = t => t.replace(/\bnoch \d+ (?=(?:Min|Std)\b)/g, 'noch 0 ').replace(/\bgerechnet um \d\d:\d\d(?= Uhr)/g, 'gerechnet um 0');
+  /* '' = etwas ist anders · 'uhr' = nur die Uhr lief weiter · 'satz' = dazu Sätze mit der Uhr ; jeder Text wird nur einmal durchgesehen (1,7 MB: am Telefon 30 ms statt 60) */
+  function gang(a, b) { let g = 'uhr'; for (const k of BLOECKE) { if (a[k] === b[k]) continue; const x = ohneUhr(a[k]), y = ohneUhr(b[k]); if (x === y) continue; if (k === 'd1' || satzOhne(x) !== satzOhne(y)) return ''; g = 'satz'; } return g; }
+  const gleich = (a, b) => gang(a, b) === 'uhr', uhrtext = (a, b) => gang(a, b) !== '';
+  /* alt, neu: dieselbe Lesung vorher und nachher ; hier: die Gegenstände, mit denen die Seite lebt. Umgeschrieben wird ein Satz (oder eine Uhrzeit für sich) nur, wo die Seite ihn noch so stehen hat, wie er kam. Antwort: wie viele. */
+  function uhrsaetze(alt, neu, hier) {
+    let n = 0; const geh = (a, b, h) => { if (!a || !b || !h || typeof a !== 'object' || typeof b !== 'object' || typeof h !== 'object') return; for (const k in b) { const x = a[k], y = b[k]; if (y && typeof y === 'object') geh(x, y, h[k]); else if (x !== y && typeof y === 'string' && typeof x === 'string' && h[k] === x && (satzOhne(x) === satzOhne(y) || (/^\d\d:\d\d$/.test(x) && /^\d\d:\d\d$/.test(y)))) { h[k] = y; n++; } } };
+    geh(alt, neu, hier); if (neu && neu.lohn && neu.lohn.am && hier.lohn) hier.lohn.am = neu.lohn.am; return n;
+  }
   /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, takt, puls (ms der letzten Nachricht) }
      Verbindung und Lesen sind zwei Dinge. „Verbindung unterbrochen“ steht nur da, wenn niemand antwortet: Die App sagt es selbst (kein Netz, der Server schweigt), oder sie schweigt, obwohl sie nichts zu tun hatte.
      Hat sie zuletzt gesagt „ich lese“, darf sie länger still sein (ARBEIT): Auf einem langsamen Gerät rechnet sie am Stück und kommt nicht zum Reden. */
@@ -62,7 +74,7 @@ const DIREKTKERN = (() => {
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
   const SCH = /^schicht\|/, UHRZ = /, \d\d:\d\d(–\d\d:\d\d)?/, weich = k => String(k).replace(/#\d+$/, '').replace(UHRZ, '').replace(/(, | · )(Früh|Tag|Spät|Nacht)(schicht)?$/, '');   // aus der Früh- wird mit der Uhrzeit die Spätschicht: noch dieselbe
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, ohneUhr, satzOhne, gleich, uhrtext, uhrsaetze, lage, unterschied, schluessel, weich };
 })();
 /* ---------- Die Bühne: tauscht die Daten, ohne dass die Ansicht springt ----------
    Die Seite rechnet beim Start alles aus ihren Daten. Darum steht jede Lesung in einem eigenen Rahmen: Der neue baut sich unsichtbar auf,
@@ -120,6 +132,18 @@ const DIREKTKERN = (() => {
     if (n.fragen && app) n.fragen.splice(0).forEach(d => app.postMessage(d, herkunft));
     melde(); anApp({ art: 'gezeigt', fragt: 1, gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
   }
+  /* Lief nur die Uhr weiter? Dann bleibt die Stadt stehen: Verglichen, gelesen, umgeschrieben und gezeichnet wird in kurzen Schritten, dazwischen malt der Browser ein Bild (in einem Zug stand das langsame Telefon bis zu 0,34 s).
+     Kommt währenddessen eine neuere Lesung, gilt nur noch sie ; tauscht die Bühne die Stadt, beginnt der Vergleich mit der neuen von vorn. ohne: der Text eines Blocks ohne Uhr, je Lesung einmal gerechnet. */
+  let prueft = null; const ohne = (p, k) => { const n = p.n || (p.n = {}); return n[k] === undefined ? (n[k] = K.ohneUhr(p.b[k])) : n[k]; };
+  function anders(p) { prueft = null; offen = p; melde(); schau(); }
+  function nurUhr(p) { prueft = null; offen = null; vorab = null; jetzt.p.b = p.b; jetzt.p.n = p.n; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: p.meta.gelesen, ms: 0 }); schau(); }
+  function vergleiche(p) {
+    const a = jetzt, alt = a.p, von = K.BLOECKE.filter(k => alt.b[k] !== p.b[k]), marke = prueft = { p }; if (!von.length) return nurUhr(p); if (Date.now() - zuletzt >= UHRALT) return anders(p);
+    let satz = false, ok = true, r = null; const l = []; for (const k of von) l.push(() => { ohne(alt, k); }, () => { ohne(p, k); }, () => { if (ohne(alt, k) === ohne(p, k)) return; satz = true; ok = k !== 'd1' && K.satzOhne(ohne(alt, k)) === K.satzOhne(ohne(p, k)); });
+    l.push(() => { if (!satz) return; r = a.api.saetze ? a.api.saetze(alt.b, p.b) : null; if (r) l.push(...r.teile); else ok = false; });
+    const geh = () => { if (prueft !== marke) return; if (jetzt !== a || a.p !== alt) return vergleiche(p); try { l.shift()(); } catch (e) { console.warn('Digitaler Zwilling: Sätze nicht umgeschrieben', e); ok = false; } if (!ok) return anders(p); if (l.length) return nachBild(geh); nurUhr(p); };
+    nachBild(geh);
+  }
   /* Eine Runde: Was ist zu tun? */
   function schau() {
     clearTimeout(uhr); if (tauscht) { uhr = setTimeout(schau, 250); return; } if (!offen && !neu) return;
@@ -137,12 +161,13 @@ const DIREKTKERN = (() => {
     if (neu && e.source === neu.el.contentWindow) { (neu.fragen = neu.fragen || []).push(e.data); return; }   // sie fragt schon, bevor sie zu sehen ist (der Stand des Stopps): Die Frage geht nach dem Umschalten hinaus, nicht verloren
     if (!app || e.source !== app) return; const m = K.nachricht(e.data); if (!m) { if (jetzt && e.data && !(e.data.von === 'josan-app' && /^(stand|puls)$/.test(e.data.art))) jetzt.el.contentWindow.postMessage(e.data, herkunft); return; }
     meta.puls = Date.now();
-    if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; meta.takt = m.takt; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
-    if (m.art === 'andere') { if (m.d.art === 'dran') { if (!m.d.dran) return; dran = m.d; } if (m.d.art === 'rechte') recht = m.d; if (m.d.art === 'autopilot') { auto = m.d; if (offen) return; }   /* die Zeit einer Lesung gilt erst, wenn sie zu sehen ist */ if (jetzt) { jetzt.api.nachricht(m.d); jetzt.el.contentWindow.postMessage(m.d, herkunft); } return; }
-    const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
+    if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; meta.takt = m.takt; if (jetzt && !offen && !prueft && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
+    if (m.art === 'andere') { if (m.d.art === 'dran') { if (!m.d.dran) return; dran = m.d; } if (m.d.art === 'rechte') recht = m.d; if (m.d.art === 'autopilot') { auto = m.d; if (offen || prueft) return; }   /* die Zeit einer Lesung gilt erst, wenn sie zu sehen ist */ if (jetzt) { jetzt.api.nachricht(m.d); jetzt.el.contentWindow.postMessage(m.d, herkunft); } return; }
+    const vor = prueft && prueft.p || offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: m.gelesen, ms: 0 }); return schau(); }
+    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */
+    if (jetzt) return vergleiche(p);
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);

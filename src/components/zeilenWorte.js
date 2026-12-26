@@ -19,12 +19,17 @@ export const nurFaelle = (faelle) => (faelle === 1 ? `1 ${tt("Fall")}` : `${tt("
 // 25.12.2026 : solange noch etwas lädt und bisher nichts der Person gehört, stand « Bei dir liegen 3 Sachen … Fang dort an », Sekunden später « Dir selbst ist nichts zugeteilt ».
 // `offen` : das weiss noch niemand, also sagt der Satz nur, was gelesen ist. `mitlesen` steht erst fest, wenn alles da ist (mitlesenStand).
 export const mitlesenStand = (karten, ganz) => { const fremd = Array.isArray(karten) && karten.length > 0 && karten.every((e) => e && e.meins === false); return { mitlesen: fremd && !!ganz, offen: fremd && !ganz }; };
-export const einfachSatz = (bestand, { mitlesen = false, offen = false } = {}) => {
+const SATZ_ZEILEN = 5;   // so viele Zeilen zeigt die Karte zuerst (zwillingNeu/kern/liste.js, VORN)
+export const einfachSatz = (bestand, { mitlesen = false, offen = false, weitereDaneben = false } = {}) => {
   if (!bestand) return ""; const n = Number(bestand.offen) || 0, rot = Math.min(n, Number(bestand.rot) || 0);
   // JUMEAU-2 (24.12.2026) : rien n'est à cette personne, elle ne fait que voir : « Bei dir liegen 23 Sachen » et dessous « Dir selbst ist nichts zugeteilt » se contredisaient
   if (mitlesen && n) return `${tt("Dir selbst ist nichts zugeteilt.")} ${n === 1 ? tt("Du siehst 1 Sache mit, zuständig sind andere.") : `${tt("Du siehst")} ${n} ${tt("Sachen mit, zuständig sind andere.")}`}${rot ? ` ${rot === 1 ? tt("Eine davon ist dringend.") : `${rot} ${tt("davon sind dringend.")}`}` : ""}`;
   if (offen && n) return `${n === 1 ? tt("Bisher gelesen: 1 Sache, zuständig sind andere.") : `${tt("Bisher gelesen")}: ${n} ${tt("Sachen, zuständig sind andere.")}`} ${tt("Der Rest wird noch geladen.")}`;
   if (!n) return bestand.weitere ? "" : tt("Bei dir liegt gerade nichts.");
+  // 26.12.2026 (Unterkunft, 390 px) : « Bei dir liegt 1 Sache. Sie ist dringend. », darunter zwei Zeilen, und dringend war die andere. Stehen auf der Karte (fünf Zeilen) mehr Zeilen als der Satz zählt, sagt er sie dazu.
+  const mehr = Number(bestand.weitere) || 0, mehrRot = Math.min(mehr, Number(bestand.weitereRot) || 0);
+  const eigen = mehr && n < SATZ_ZEILEN ? einfachSatz({ offen: n, rot: Math.max(0, (Number(bestand.rot) || 0) - mehrRot) }) : ""; if (eigen && weitereDaneben) return eigen;   // der Schirm schreibt « 1 weiterer Punkt » schon selbst daneben
+  if (eigen) return `${eigen} ${tt("Dazu")} ${mehr} ${tt(mehr === 1 ? "weiterer Punkt" : "weitere Punkte")}${mehrRot ? `, ${mehr === 1 ? "" : `${mehrRot} `}${tt("dringend")}` : ""}.`;
   if (n === 1) return `${tt("Bei dir liegt 1 Sache.")} ${tt(rot ? "Sie ist dringend." : "Sie ist nicht dringend.")}`;
   return `${tt("Bei dir liegen")} ${n} ${tt("Sachen")}. ${rot === 0 ? tt("Keine davon ist dringend.") : rot === n ? tt("Alle sind dringend.") : rot === 1 ? tt("Eine davon ist dringend: Fang dort an.") : `${rot} ${tt("davon sind dringend: Fang dort an.")}`}`;
 };

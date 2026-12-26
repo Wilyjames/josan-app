@@ -25,7 +25,7 @@ export function jePerson(w) {
   const rest = new Set(L(w.folgen)), personen = L(w.namen).map((name) => {
     const teile = [], bett = `Bett für ${name} in `, fahrt = `${name} fährt bei `;
     for (const s of rest) { if (s.startsWith(bett)) { const k = s.lastIndexOf(", "); teile.push(`${s.slice(k + 2)} ${s.slice(bett.length, k)}`); rest.delete(s); } else if (s.startsWith(fahrt)) { teile.push(s.slice(name.length + 1)); rest.delete(s); } }
-    return { name, text: teile.join(", ") || tt("springt ein") };
+    return { name, text: teile.join(", ") || tt("könnte einspringen") };
   });
   return { personen, dazu: [...rest] };
 }
