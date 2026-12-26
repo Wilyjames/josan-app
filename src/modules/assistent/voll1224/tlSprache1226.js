@@ -23,7 +23,7 @@ export const nachfeld = (t) => { const m = NACH.exec(String(t).trim()); return m
 
 const PSA = "\\bohne\\s+(?:helm|weste|warnweste|psa|gurt|schuhe|sicherheitsschuhe|brille|handschuhe)\\b", WANN = "(?:heute|morgen|übermorgen|(?:am\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 export function tlSprache(z, { stelle } = {}) {
-  const { s, hat, R, ort, ortRe, wer, WER, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TAG } = z; let m; const nimm = (x) => (m = R(x).exec(s));
+  const { s, hat, R, ort, ortRe, wer, WER, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TAG } = z; let m; const nimm = (x) => (m = R(x).exec(s));
   if (/:\s/u.test(s) || hat("^(?:wer|wann|wo|wie|warum|was|welche\\p{L}*)\\s")) return null;
   const an = (w, t, bis) => `Weise ${w} eine Aufgabe zu: ${t}, bis ${D(bis || heute)}`, dativ = (w) => abt(w).replace(/^die /u, "der ").replace(/^(?:den|das) /u, "dem "), spaeter = nach && nach >= heute ? nach : null;
   const kern = (t) => text(t.replace(/^(?:notier|merk|schreib)\p{L}*\s+(?:mal\s+|dir\s+)*/iu, "").replace(/\s+(?:und|bitte|kannst\s+du|also)$/iu, "").replace(/(^|\s)is(?=\s)/giu, "$1ist"));

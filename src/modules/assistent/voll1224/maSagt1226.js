@@ -17,7 +17,7 @@ export function maSagt(roh) {
   const hat = (x) => R(`(?:^|[^\\p{L}])(?:${x})${E}`).test(s), geht = (x) => R(x).test(s); let m;
   { const b = monatBeide(s); if (b !== s && hat("urlaub|frei|krank\\p{L}*")) return b; }
   if (hat("verletzt\\p{L}*|unfall|blut\\p{L}*|bewusstlos|notarzt|112")) return null;
-  const fragt = FRAGE.test(s), tag = (m = R(`(?:^|\\s)(${TAG})${E}`).exec(s)) ? rein(m[1]).replace(/^(?:Am|Ab|Heute|Morgen|Übermorgen|Nächste)/u, (x) => x.toLowerCase()) : "";
+  const fragt = FRAGE.test(s), tagWort = R(`(?:^|\\s)(${TAG})${E}`).exec(s), tag = tagWort ? rein(tagWort[1]).replace(/^(?:Am|Ab|Heute|Morgen|Übermorgen|Nächste)/u, (x) => x.toLowerCase()) : "";
   const AUS = "(?:geht|gehen|funktioniert|funktionieren|geht\\s+an)\\s+(?:gar\\s+|schon\\s+wieder\\s+|immer\\s+|noch\\s+)*(?:nicht|net|ned|nich)|kaputt|defekt|leer|ausgefallen|spinnt|piept|piepst|pfeift|tot|stumm|kein\\p{L}*\\s+(?:ton|signal|saft)";
   //  Jemand anders ohne Schutz : eine Meldung, keine Bestellung für sich selbst
   if (!fragt && hat(`ohne\\s+(?:\\p{L}+\\s+)?${PSA}`) && !hat("ich|mein\\p{L}*|bin|hab|habe") && geht("^(?:hier\\s+|da\\s+)?(?:einer|eine|jemand|der|die|zwei|drei|vier|leute|paar|ein\\s+paar|bagger\\p{L}*|baufirma|kunde|\\d|\\p{Lu})")) return problem(s);
