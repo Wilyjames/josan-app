@@ -182,7 +182,8 @@ describe("⑥ câblage", () => {
     const t = lies(f);
     expect(t).toMatch(/"main":\s*"\.\/workers\/assets-tor\.js"/);
     expect(t).toMatch(/"binding":\s*"ASSETS"/);
-    expect(t).not.toMatch(/"run_worker_first"/);   // 25.12.2026 : une demande par fichier vidait les 100 000 appels du jour (429, l'app ne s'ouvrait plus)
+    expect(t).toContain('"run_worker_first": ["/assets/index-*", "/assets/vendor-start-*", "/assets/geteilt-*", "/assets/app-stil-*"]');   // offre payante seulement : jamais "/assets/*" ni true
+    expect(t).toContain("NE PAS POSER AVANT L'OFFRE PAYANTE");   // 25.12.2026 : une demande par fichier vidait les 100 000 appels du jour (429, l'app ne s'ouvrait plus)
     expect(fs.readFileSync(path.join(RACINE, "public/_headers"), "utf8")).toMatch(/^\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/m);
     expect(t).toMatch(/"ASSETS_OHNE_LUECKE":\s*"an"/);
     expect(t).not.toMatch(/"ASSETS_OHNE_LUECKE":\s*"aus"/);

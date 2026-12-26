@@ -34,6 +34,9 @@
     // 25.12.2026 : die Dateien kommen direkt vom Dateidienst (kostenlos, ohne Obergrenze). Vorher lief der Worker vor JEDER Datei unter
     // /assets/ : 162 000 Aufrufe am 24.12. (Test und Produktion teilen 100 000 am Tag), um 00:40 antwortete Cloudflare mit 429, die App öffnete nicht.
     // Der Worker läuft weiter für eine Datei, die es nicht gibt (sauberes 404, siehe assets-tor.js) ; Kopfzeilen : public/_headers.
+    // 26.12.2026 (A5) — NE PAS POSER AVANT L'OFFRE PAYANTE. Le Worker ne répond que pour les fichiers du démarrage : lui seul peut servir leur .br de qualité 11
+    // (assets-tor.js, brotliAntwort). Offre gratuite : 100 000 appels par jour pour test et production, puis 429 et l'app ne s'ouvre plus (24.12.).
+    "run_worker_first": ["/assets/index-*", "/assets/vendor-start-*", "/assets/geteilt-*", "/assets/app-stil-*"],
     "not_found_handling": "single-page-application"
   }
 }
