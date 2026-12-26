@@ -1,8 +1,8 @@
 // ============================================================
 //  26.12.2026 · ZWILLING-SMART-4 — DIE CHATS DER BAUSTELLEN HÖREN NICHT AM SONNTAG AUF (Team › Chats, Büro).
 //  Die Liste kannte nur die Baustellen der Woche, die im Wochenplan offen ist. Am Samstag schrieb jemand in den Chat der Baustelle vom Montag :
-//  die Glocke läutete, der Klick öffnete nichts, und die Liste zeigte den Chat nicht.
-//  Jetzt dazu : die Chats dieser und der nächsten Kalenderwoche, sobald darin geschrieben wurde, mit « KW 53 » im Titel ; und der Chat, den die Glocke nennt, aus jeder geladenen Woche.
+//  die Glocke öffnete ihn (sie stellt den Wochenplan um), die Liste zeigte ihn nicht.
+//  Jetzt dazu : die Chats dieser und der nächsten Kalenderwoche, sobald darin geschrieben wurde, mit « KW 53 » im Titel ; und der Chat, der gerade offen ist oder den die Glocke nennt, aus jeder geladenen Woche.
 //  Dieselben Fäden wie immer (chat/logic.js wochenFaeden), kein neues Recht. Schlüssel `komm:baustellen_wochen_1226`, geliefert AUS.
 //  Fiche : docs/schalter/komm-baustellen-wochen-1226.md
 // ============================================================

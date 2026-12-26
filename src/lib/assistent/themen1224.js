@@ -546,6 +546,7 @@ export const THEMEN = [
   ["pro-f20", "J!", "lv|position|positionen|einheitspreis* !ausgeschopft !knapp", "lv"],
   ["frei-f5", "", "auftrag*|auftrage|projekt* laufen|enden|endet|lauft aus|ende januar|februar|marz|april|mai|juni|monat|quartal +welche", "endet"],
   ["koo-f20", "", "open|offene|offenen tasks|task|todos +team +due +woche"],
+  ["pers-f31", "P", "@nachweis @ende vor|bevor @schicht +nachste*"],
   ["pers-f31", "", "ohne|kein|keinen gultig*|sipo ausweis|schein|nachweis* dienst|schicht|eingeplant|arbeitet|geplant"],
   ["mat-f9", "", "absperrbake*|baken|bake|handlampe*|warnleuchte*|absperrgitter*|funkgerat*|gitter|warnweste*|absperrband lager|liegen|da|haben|noch +wie_viel +wie_viele !@haus !wo !baustelle* !meisten"],
   ["mat-f12", "", "wo absperrgitter*|handlampe*|warnleuchte*|baken +ist +gerade !meisten"],

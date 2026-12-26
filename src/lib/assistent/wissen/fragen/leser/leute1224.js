@@ -4,7 +4,7 @@ import { hatRecht } from "../../../../rechte.js"; import { ansichtenVon } from "
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { darfKrankZahl } from "./mehrLohn.js"; import { artSichtbar, freieNachweise, NUR_SCHEINE } from "./nachweise1224.js";
 import { maUnterkunftAm } from "../../../../../modules/unterkunft/logic.js";
-import { rueckfrage, montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
+import { ohnePlan, wochenIn, rueckfrage, montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
 import { flachWorte } from "../../../themaWahl1224.js"; import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
 
 const sieht = (p, v) => (ansichtenVon(p) || []).includes(v);
@@ -62,6 +62,14 @@ export function nachweise(x) {
   // Der längste Nachweis je Person und Art zählt.
   const je = new Map(); for (const d of zeilen) { const k = `${d.id}|${art ? art[2] : d.was}`, a = je.get(k); if (!a || !d.bis || (a.bis && d.bis > a.bis)) je.set(k, d); }
   const l = [...je.values()].map((d) => ({ ...d, n: aktivIds.get(d.id) })), stand = (d) => (!d.bis ? "ohne Ablaufdatum" : d.bis < x.heute ? `abgelaufen am ${datum(d.bis)}` : `gültig bis ${datum(d.bis)}`), wort = art ? art[2] : "Nachweise", ende = { ziel: DOK, max: 30, ...(art ? {} : { grenze: "Ohne Gesundheits-Nachweise." }) };
+  // 26.12 (ZWILLING-SMART-4) : « Wessen Nachweis läuft vor seiner nächsten Schicht ab? » nannte alle Nachweise der nächsten 30 Tage, auch von Leuten ohne Schicht danach.
+  if (/ (?:be)?vor /.test(t) && / schicht| einsatz| einsatze| dienst|arbeitet /.test(t) && / ablauf| ablauft| abgelauf| lauft| laufen| gilt| gultig/.test(t)) {
+    const z = x.f.zeit.genannt ? zeitDer(x, "woche") : { von: x.heute, bis: plusTage(x.heute, 28) }; if (!wochenIn(x, z).length || (x.welt && x.welt.ungelesen && x.welt.ungelesen.fehlt("plan", z))) return ohnePlan(x, "Der Wochenplan", z, DOK);
+    const E = schichtenIn(x, z).sort((a, b) => a.iso.localeCompare(b.iso)), l2 = [];
+    for (const d of l) if (d.bis && (!wer.length || wer.some((m) => txt(m.id) === d.id))) { const s = E.find((e) => e.iso > d.bis && (txt(e.maId) ? txt(e.maId) === d.id : gleicherName(e.name, d.n))); if (s) l2.push({ ...d, s }); }
+    l2.sort((a, b) => a.s.iso.localeCompare(b.s.iso)); const k = einmal(l2.map((d) => d.n)).length, wen = wer.map((m) => txt(m.name)).join(" und "), bis = `bis ${datum(z.bis)}`;
+    return satz(l2.length ? `${zahlWort(l2.length, "Nachweis läuft", "Nachweise laufen")} vor einer geplanten Schicht ab${wen ? ` bei ${wen}` : ` (${zahlWort(k, "Person", "Personen")})`}.` : `${wen ? `Bei ${wen} läuft` : "Es läuft"} kein Nachweis${art ? ` „${wort}“` : ""} vor einer geplanten Schicht ab (${bis}).`, l2.map((d) => ({ text: `${d.n}: ${d.was}, ${stand(d)}, eingeplant am ${datum(d.s.iso)} auf ${txt(d.s.baustelle)}`, ziel: DOK })), ende);
+  }
   if (wer.length) {
     const hier = l.filter((d) => wer.some((m) => txt(m.id) === d.id)).sort((a, b) => a.bis.localeCompare(b.bis)), name = wer.map((m) => txt(m.name)).join(" und ");
     if (!hier.length) { const alle = liste(v.maDokumente).some((d) => lebt(d) && wer.some((m) => txt(m.id) === txt(d.mitarbeiterId))); return leerImFeld(`${name}: ${art ? `Es ist kein Nachweis „${wort}“ eingetragen.` : "Es ist kein Nachweis eingetragen."}`, DOK, alle && art ? [{ text: "Andere Nachweise sind da. Frag mich: „Welche Nachweise hat die Person?“", ziel: DOK }] : []); }
