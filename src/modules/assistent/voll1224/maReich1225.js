@@ -186,7 +186,7 @@ export function maReich(roh, { namen = [], dienst = null, nurRegel = false, voll
 export function maZeug(o = {}) {
   const M = (o.welt && o.welt.ma) || {}, W = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"], heute = berlinTag(o.jetzt || new Date()), plus = (n) => new Date(Date.parse(`${heute}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
   const iso = (t) => { if (t === "heute") return heute; if (t === "morgen") return plus(1); if (t === "übermorgen") return plus(2); const i = W.indexOf(t === "sonnabend" ? "samstag" : t); if (i >= 0) return plus((i - new Date(`${heute}T12:00:00Z`).getUTCDay() + 7) % 7); const d = /^(\d{1,2})\.\s?(\d{1,2})/u.exec(t); return d ? [0, 1].map((k) => `${Number(heute.slice(0, 4)) + k}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`).find((x) => x >= heute) || null : null; };
-  return { namen: (M.stamm || []).map((m) => txt(m && m.name)).filter(Boolean), dienst: (t) => { const l = meine(M), tag = iso(t); return l && l.length && tag ? l.some((x) => x.tag === tag) : null; } };
+  return { jetzt: o.jetzt || new Date(), namen: (M.stamm || []).map((m) => txt(m && m.name)).filter(Boolean), dienst: (t) => { const l = meine(M), tag = iso(t); return l && l.length && tag ? l.some((x) => x.tag === tag) : null; } };
 }
 /** « bekomme ich Fahrgeld » → « ob ich Fahrgeld bekomme » : so liest die Karte die Frage. */
 const alsOb = (x) => { const m = /^(bekomm\p{L}*|kann|darf|gibt|muss|kommt|ist)\s+(ich|es|wir|der|die|das)\s+(.+?)[?]?$/iu.exec(x); return m ? `ob ${m[2]} ${m[3]} ${m[1].toLowerCase()}` : x; };

@@ -1,6 +1,6 @@
 // MA-1, 25.12.2026 (60 Sätze von S5) — DIE FUNKTION GIBT ES, NUR DIE WENDUNG FEHLTE : « darf ich tanken, der Wagen ist bald leer » ist die Anfrage nach Tankgeld,
 // « nimm Falk raus und setz Alba ein » der Ersatz. → der Satz, wie seine Karte ihn liest, oder null. Nichts wird ergänzt : Tag und Ort, die niemand sagt, fragt die Karte. PUR.
-import { txt } from "../handelnBueroHilfe.js"; import { berlinTag } from "../../../lib/dates.js"; import { maReich } from "./maReich1225.js";
+import { txt } from "../handelnBueroHilfe.js"; import { berlinTag } from "../../../lib/dates.js"; import { maReich } from "./maReich1225.js"; import { maAnWen } from "./maAnWen1226.js";
 
 const Z = { eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12 };
 const UHR = `(\\d{1,2}(?::\\d{2})?|${Object.keys(Z).join("|")})`, zeit = (x) => Z[String(x).toLowerCase()] || x;
@@ -9,7 +9,7 @@ const FRAGE = /\?\s*$|^(?:wer|wen|wem|wie|was|wann|wo|wohin|warum|welche\p{L}*|i
 
 const L0 = "(\\p{Lu}[\\p{L}-]+(?:\\s\\p{Lu}[\\p{L}-]+)?)";
 /** Die App des Mitarbeiters. `z` : maZeug(o), die Namen und der Dienst. */
-export function maSinn(roh, z = {}) { return maWendung(roh) || maReich(roh, z); }
+export function maSinn(roh, z = {}) { return maWendung(roh) || maAnWen(roh, z.namen, z.jetzt) || maReich(roh, z); }
 function maWendung(roh) {
   const q = txt(roh).replace(/^(?:so|ok|okay|also|ja)[\s,]+(?=\S)/iu, ""), s = q.replace(/[\s.!?]+$/u, ""), q0 = txt(roh).replace(/[\s.!?]+$/u, ""); if (!s || s.length > 240) return null; let m;
   if ((m = /^wer\s+ist\s+(?:(?:dann|denn|so)\s+)*(heute|morgen)\s+(?:(?:dann|denn|so)\s+)*(?:alles\s+|noch\s+|alle\s+)?(?:mit\s+)?(?:dabei|bei uns)$/iu.exec(s))) return `Mit wem arbeite ich ${m[1].toLowerCase()}?`;

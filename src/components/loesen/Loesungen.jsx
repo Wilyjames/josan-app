@@ -7,7 +7,7 @@
 //  Der Schalter (schalter.js#loestAn) steht bei dem, der das hier hinsetzt : ohne Lösung zeichnet es nichts, dann bleibt der Knopf von gestern.
 // ============================================================
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { tt } from "../../i18n.js";
+import VorschlagMarke from "../../modules/gemeinsam/VorschlagMarke1226.jsx"; import { NICHTS_GETAN, PLAN_UNVERAENDERT, alsVorschlag } from "../../lib/zwilling/alsVorschlag1226.js"; import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
@@ -162,9 +162,10 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     andere = klein ? [] : [...knoepfe.filter((k) => k !== haupt), ...(nochmal ? [haupt] : [])], sicht = alle ? andere : einzeln ? [] : andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} aria-label={kurzWort(k) ? wortVon(k) : undefined} title={k === haupt && (k.gelernt || !klein) ? k.gelernt : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); vonHand.current = true; druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : kurzWort(k) ? <><span className="loes-lang">{wortVon(k)}</span><span className="loes-knapp">{k.kurz}</span></> : wortVon(k)}</button>),
     mehr = sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null;
-  const wirkung = (wirkungen && wirkungen[haupt.id]) || haupt.wirkung, zeilen = knapp ? einzelheiten.filter(Boolean) : [], [vor, danach] = vorn || nochmal ? [zeilen[0] || "", ""] : ersterSatz(wirkung), satz1 = knapp ? vor : "", dazu = knapp ? [danach, ...zeilen].filter((x) => x && x !== vor) : [];
+  const imPlan = /-(?:beste-loesung|loesung-\d)$/u.test(haupt.id) /* ein Ersatz : noch steht er nicht im Plan */, marke = !klein && !nurAufgabe && !auf && (imPlan || einzeln), sagt = (t) => (imPlan ? alsVorschlag(t) : t), wirkung = sagt((wirkungen && wirkungen[haupt.id]) || haupt.wirkung), zeilen = knapp ? einzelheiten.filter(Boolean) : [], [vor, danach] = vorn || nochmal ? [zeilen[0] || "", ""] : ersterSatz(wirkung), satz1 = knapp ? vor : "", dazu = knapp ? [danach, ...zeilen].filter((x) => x && x !== vor) : [];
   return (
-    <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined} data-liest={liest && !laeuft ? "" : undefined}>
+    <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined} data-liest={liest && !laeuft ? "" : undefined} data-vorschlag={marke ? "" : undefined}>
+      {marke ? <VorschlagMarke noch={imPlan ? PLAN_UNVERAENDERT : NICHTS_GETAN} /> : null}
       {wieder ? <p className="loes-w nein" role="status"><b>{satzWieder}</b></p> : null}
       {wieder && fertig ? <p className="loes-w" data-loesen="getan">{fertig.text}{fertig.zurueck ? <> <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button></> : null}</p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
@@ -172,7 +173,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
         : einzeln && !vorn && !auf && !nochmal ? <p className="loes-wirkung">{wirkung}</p> : null}
       {nurAufgabe && gerechnet && !klein && !satz && ersatzGrund(ursache, dinge) ? <p className="loes-w" role="status" data-loesen="warum">{ersatzGrund(ursache, dinge)}</p> : null}
       {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{nochmal ? null : taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{einzeln && !vorn ? (mehr || neben ? <span className="loes-leise">{mehr}{neben}</span> : null) : <>{mehr}{vorn ? null : neben}</>}</div>}
-      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} gewaehlt={!!zuerst && haupt.id === zuerst} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
+      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} sagt={sagt} wirkung={wirkung} gewaehlt={!!zuerst && haupt.id === zuerst} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{wirkung}</p>}
       {haupt.gelernt && !klein ? <p className="loes-w loes-lernt" data-loesen="gelernt"><span>{haupt.gelernt}</span><button type="button" className="loes-weg" disabled={!!laeuft} onClick={(e) => { e.stopPropagation(); druckVergessen({ ursache, dinge, wer, geht: lage.geht }); setAuf(null); setMerk(merkzettel(wer)); }}>{tt("Vergessen")}</button></p> : null}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}

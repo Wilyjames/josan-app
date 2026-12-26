@@ -309,7 +309,7 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
     const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ springt ein · .*14–/);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
-    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ersatzplan ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("könnte einspringen"); expect(html).not.toContain("springt ein"); expect(html).toContain(">Vorschlag</b>"); expect(html).toContain(">Ersatzplan ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
   });
   it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
     const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);
