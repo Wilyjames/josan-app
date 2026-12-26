@@ -8,3 +8,4 @@
 /* Solange gelesen wird, sind die Knöpfe noch nicht zu sehen (Loesungen.jsx) : die Marke auch nicht, sie stünde über nichts. */
 .loes[data-liest][data-vorschlag]:not(#_):not(#_):not(#_) { border-color: transparent; }
 .loes[data-liest] > .vsm:not(#_) { visibility: hidden; }
+.jr-in[data-vorschlag]:not(#_):not(#_) { padding: .875rem 1rem; border-radius: 1rem; }
