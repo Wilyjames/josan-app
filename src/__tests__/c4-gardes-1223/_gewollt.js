@@ -1,3 +1,4 @@
+import { vorKarten } from "./_kartenVorher1226.js";   // CSS-BUERO 26.12
 import { MA_KNOEPFE_PAARE } from "../../modules/ma-design/__tests__/_ma1-1223-zeilen.js";
 // C4-GARDES (23.12.2026, c4/app-gardes-1223) — LISTE FERMÉE des lignes changées EXPRÈS par les lots de « app entière », dans des fichiers que des
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
@@ -169,6 +170,11 @@ export const GEWOLLT = Object.freeze({
       ["  const aktuell = nochAktuell(stand);"]],
   ],
   "src/modules/chat/components/MaChatSchichten.jsx": [
+    // 26.12 84569de6d41 : sans heure lisible, pas d'heure (jamais « Invalid Date »)
+    [["import { useState, useCallback, useEffect, useRef, useMemo } from \"react\"; import { zeitOderLeer } from \"../../../lib/zeitOderLeer.js\";"],
+      ["import { useState, useCallback, useEffect, useRef, useMemo } from \"react\";"]],
+    [["  return zeitOderLeer(ts, (d) => d.toLocaleString(activeLocale(), { weekday: \"short\", hour: \"2-digit\", minute: \"2-digit\" }));"],
+      ["  try {", "    return new Date(ts).toLocaleString(activeLocale(), { weekday: \"short\", hour: \"2-digit\", minute: \"2-digit\" });", "  } catch { return \"\"; }"]],
     // 23.12 (h97b) f141f9e30a0 : des noms pour le lecteur d'écran
     [["                    <button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"],
       ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"]],
@@ -249,6 +255,11 @@ export const GEWOLLT = Object.freeze({
   ],
   // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung ; lot 12 (01c36446730) : une cloche se ferme quand son affaire est réglée. Clés éteintes
   "src/modules/maTeamB1/DispoFaden.jsx": [
+    // 26.12 84569de6d41 : sans heure lisible, pas d'heure (jamais « Invalid Date »)
+    [["import { Fragment, useEffect, useMemo, useRef, useState } from \"react\"; import { zeitOderLeer } from \"../../lib/zeitOderLeer.js\";"],
+      ["import { Fragment, useEffect, useMemo, useRef, useState } from \"react\";"]],
+    [["              <span className=\"mx-tm2\">{m.from === \"ma\" && <WartetAufNetz schluessel=\"state:msgs\" id={m.id} klasse=\"\" />}{[tt(TOPICS[msgTopic(m)]), zeitOderLeer(m.ts, (d) => d.toLocaleTimeString(\"de-DE\", { hour: \"2-digit\", minute: \"2-digit\" }))].filter(Boolean).join(\" · \")}</span>"],
+      ["              <span className=\"mx-tm2\">{m.from === \"ma\" && <WartetAufNetz schluessel=\"state:msgs\" id={m.id} klasse=\"\" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString(\"de-DE\", { hour: \"2-digit\", minute: \"2-digit\" })}</span>"]],
     // 26.12 (MA-TELEFON) : das Schreibfeld wächst mit dem Text ; « Schicht-Chat » öffnet den Faden der Schicht — das jüngste zuerst
     [["import NachrichtFeld from \"./NachrichtFeld.jsx\"; import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"],
       ["import NachrichtText from \"./NachrichtText.jsx\";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut"]],
@@ -330,7 +341,7 @@ export const GEWOLLT = Object.freeze({
 
 /** Le fichier `pfad` (texte `txt`) sans les lignes voulues de la liste. Un fichier hors de la liste revient tel quel. */
 export function vorGewollt(pfad, txt) {
-  let s = "\n" + txt + "\n";
+  let s = "\n" + vorKarten(txt) + "\n";
   for (const [neu, alt] of GEWOLLT[pfad] || []) {
     const n = "\n" + neu.join("\n") + "\n", x = s.split(n);
     if (x.length !== 2) throw new Error(`NON PROUVÉ : ${pfad} : ligne voulue trouvée ${x.length - 1} fois : ${neu[0].slice(0, 80)}`);

@@ -165,7 +165,7 @@ describe("② chaque libellé de document attendu par les recettes existe dans l
     // PDF ou sur un commentaire que tu as pris le nom dans la colonne
     // "abgerechnet als" ». L'écran de saisie, lui, doit la nommer : c'est la
     // case qu'on remplit.
-    expect(ECRAN, "l'écran de saisie nomme la colonne").toContain("„Abgerechnet als\\\"");
+    expect(ECRAN, "l'écran de saisie nomme la colonne").toContain("„Abgerechnet als“");   // 23.12 : guillemets allemands
     // La PIÈCE se tait — dans le corps du code qui la fabrique, pas dans les
     // commentaires, qui ne voyagent pas.
     const ohneKommentar = REGEL.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");

@@ -19,6 +19,7 @@ import process from "node:process";
 import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { spaeter1224 } from "./_spaeter1224.js";
 
 const J = (x) => JSON.stringify(x);
 const MIGRATION = "20261208010500_netz_ende_fakten.sql";
@@ -298,7 +299,7 @@ describe("⑤ inverse", () => {
     await H.schalter({ [CLE]: "an" });
     await expect(W.exec(INV)).rejects.toThrow(/refusé/);
     await H.ohne(CLE);
-    await W.exec(INV);
+    await W.exec(INV); await spaeter1224(W);
     const k = (await H.eins(KOERPER)).r; const kb = (await HB.eins(KOERPER)).r;
     for (const f of FUNKTIONEN) expect(k[f], f).toBe(kb[f]);
     for (const f of HELFER) expect((await H.eins(`select to_regprocedure('public.${f}') is null r`)).r, f).toBe(true);
