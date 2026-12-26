@@ -100,9 +100,9 @@ export async function gefahrAntwort(q, b, rechne, { heute, uebernehmen = false }
   const alle = gefahrVon(b)
   if (!alle) return { sprache: 'de', art: 'antwort', saetze: [satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann nicht sagen, was in Gefahr ist.')], gesten: [], vorschlaege: [{ text: 'Noch einmal lesen', frage: q.roh || 'Was ist diese Woche gefährlich?' }] }
   const l = alle.filter((s) => (q.tag ? s.tag === q.tag : s.tag <= so)), wann = q.tag ? gross(tagWort(q.tag, heute)) : `Ab jetzt bis ${WT[wt(so)]}, ${T(so)}`
-  const ohneFaelle = !(b.D2 && Array.isArray(b.D2.f)), sicht = faelleVon(b) || []
+  const ohneFaelle = !(b.D2 && Array.isArray(b.D2.f)), sicht = faelleVon(b) || [], ohneRechnung = !ohneFaelle && (b.offenFehlt === true || b.hausFehlt === true) ? [grenze(b.offenFehlt ? 'Die Rechnung der Woche ist gerade nicht gelesen. Es kann mehr sein.' : 'Den Stand der Einsatzleitung lese ich hier für dein Profil nicht. Es kann mehr sein: Im Planspiel steht er.')] : []
   const haus = { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Digitalen Zwilling öffnen: Wochenplan' }
-  if (!l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(`${wann} ist keine Schicht in Gefahr.`), ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : [])], gesten: [haus], zeig: q.zeig ? haus.ziel : null }
+  if (!l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(`${wann} ist keine Schicht in Gefahr.`), ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []), ...ohneRechnung], gesten: [haus], zeig: q.zeig ? haus.ziel : null }
   // « Mach weiter » (q.ab) : la Schicht suivante de la même liste, une seule carte ; la liste finie se dit
   const ab = q.ab || 0; gefahrMerken({ tag: q.tag, zeig: q.zeig, ab: Math.min(ab, l.length) })
   if (ab >= l.length) return { sprache: 'de', art: 'antwort', saetze: [satz(l.length === 1 ? `Das war die einzige Schicht in Gefahr, ${klein(wann)}.` : `Das waren alle ${l.length} Schichten in Gefahr, ${klein(wann)}.`)], gesten: [haus], zeig: null, vorschlaege: [] }
@@ -117,12 +117,12 @@ export async function gefahrAntwort(q, b, rechne, { heute, uebernehmen = false }
   if (!gesten.length) gesten.push({ id: 'zwilling', art: 'zwilling', ziel: { haus: 'g2', raum: 'Hier hakt es' }, text: 'Im Digitalen Zwilling öffnen: Besetzt' })
   const erste = zeig[0], kopf = h == null
     ? `${wann}: ${zahl(l.length, 'Schicht ist', 'Schichten sind')} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.`
-    : `${wann}: ${std(h)} Arbeit ${ohneFaelle ? 'mindestens ' : ''}in Gefahr, ${zahl(l.length, 'Schicht', 'Schichten')}.`
+    : `${wann}: ${std(h)} Arbeit ${ohneFaelle || ohneRechnung.length ? 'mindestens ' : ''}in Gefahr, ${zahl(l.length, 'Schicht', 'Schichten')}.`
   return { sprache: 'de', art: 'antwort', saetze: [
     satz(ab ? `Die nächste Schicht in Gefahr: ${erste.bn}, ${T(erste.tag)}, ${uhr(erste.von)} Uhr.` : `${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
     ...(ab ? [{ text: `Das ist Schicht ${ab + 1} von ${l.length}.` }] : []),
     ...(!ab && l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
-    ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
+    ...(ohneFaelle ? [grenze(b.liestNoch ? 'Ich lese die Fälle noch. Gleich steht hier mehr.' : 'Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []), ...ohneRechnung,
     ...(tun ? [{ text: tun.satz }] : []),   // la question finit la phrase : dite à voix haute, le micro se rouvre (unterwegs.js#fragtZurueck) et « Mach das » ou « Ja » suffit ; « dort » = la Schicht nommée dans « Zuerst »
     ...(ab ? [] : [grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')]), grenze(NUR_GERECHNET),
   ], gesten: nehmen ? [nehmen, ...gesten] : gesten, zeig: q.zeig ? gesten[0].ziel : null,
