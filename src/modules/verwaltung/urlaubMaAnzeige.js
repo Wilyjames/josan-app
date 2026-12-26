@@ -8,7 +8,7 @@
 //     et le titre porte l'année de CE compte. Lecture pure : rien n'est écrit.
 //  Source : fix/k1-urlaub-jahreswechsel @b621430c68 (MaStunden : belegtU avant l'affichage, année = konto.jahr).
 // ============================================================
-import { urlaubKontoAnzeige } from "./logic.js";
+import { urlaubKontoAnzeige, uebertragGueltig, uebertragVerfaelltAm } from "./logic.js"; import { uebertragJahrVon } from "./uebertragJahr.js";
 import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";
 import { vollesJahrOpt } from "./urlaubJahresregeln.js";
 import { urlaubAnspruchStandardFest } from "./urlaubSaisieFest.js";
@@ -25,4 +25,10 @@ export function urlaubMaKonto(kontoRoh, now = new Date(), { standard = null, bel
   const yr = an ? (+konto.jahr || d.getFullYear()) : (anzJ.uebernommen ? d.getFullYear() : (roh.jahr || d.getFullYear()));
   const std = ma && an && +konto.jahr !== +roh.jahr ? urlaubAnspruchStandardFest(ma, konto.jahr) : standard;
   return { anzJ, konto, yr, std };
+}
+
+/** Z4 26.12 — verfällt der Übertrag dieser Person am 31.03. NICHT ? Dieselbe Regel wie die Verwaltung (« ohne Hinweis: kein Verfall ») : gefragt wird, ob er am 01.04. noch gilt. */
+export function uebertragOhneVerfall(konto, now = new Date()) {
+  const k = konto || {}, jahr = uebertragJahrVon(k) || new Date(now).getFullYear();
+  return +k.uebertrag > 0 && uebertragGueltig(k, new Date(`${uebertragVerfaelltAm(jahr)}T12:00:00`));
 }
