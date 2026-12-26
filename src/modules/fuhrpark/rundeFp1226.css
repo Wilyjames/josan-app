@@ -6,3 +6,11 @@
   .shell .content [data-anker="fzbedarf-woche"] .tbl td .kf-chip { white-space: nowrap; }
   .shell .content [data-anker="fzbedarf-woche"] .tbl td [data-fahrzeug] { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 }
+/* Zweite Runde : die Zeilen von Fahrzeugpostfach und Ereignissen beginnen an derselben Kante wie Titel und Suchfeld ; der Satz « 5/6 gedeckt · 1 offen » bleibt in einer Zeile. */
+@media screen and (min-width: 1021px) {
+  .shell .content .sec.rf-fuhrpark.rf-fuhrpark > .sec-b > .kf-liste.kf-liste > .kf-item:not(.rf-fuhrpark-form) { padding: 12px 18px; }
+  .shell .content [data-anker="fzbedarf"]:not(#_) .kf-lt-betraege > .kf-lt-b > b { font-size: var(--fs-xl); line-height: 1.5rem; white-space: nowrap; }
+}
+@media screen and (max-width: 700px) {
+  .shell .content [data-anker="fzbedarf"]:not(#_) .kf-lt-betraege > .kf-lt-b > b { font-size: var(--fs-md); line-height: 1.375rem; white-space: nowrap; }
+}

@@ -4,12 +4,12 @@ import { stadtStimmeAnschliessen } from "../../modules/planspielFassung/stadtSti
 import { botschaft, grundWort, wahlAus, MARKE } from "../../modules/planspielFassung/stadtStimme/vertrag.js";
 
 const ORT = "https://app.test", ruhig = () => new Promise((ok) => setTimeout(ok, 0));
-function buehne({ an = true, da = true, darf = true, ohr } = {}) {
+function buehne({ an = true, da = true, darf = true, ohr, werk = {}, fragen } = {}) {
   const post = [], hoerer = new Set(), merk = new Map(), seite = { postMessage: (x) => post.push(x) };
   const fenster = { location: { origin: ORT }, sessionStorage: { setItem: (k, v) => merk.set(k, v), removeItem: (k) => merk.delete(k) }, addEventListener: (_, f) => hoerer.add(f), removeEventListener: (_, f) => hoerer.delete(f) };
   const d = { stop: vi.fn(), verwerfen: vi.fn() }, o = {}, m = { vorlesen: vi.fn((t, x) => { o.mund = x; return true; }), vorlesenStoppen: vi.fn(), vorlesenVorbereiten: vi.fn(), fuersOhr: (t) => t };
-  const ab = stadtStimmeAnschliessen({ rahmen: () => seite, profil: "chefin", fenster, an: () => an, da: () => da, darf: () => darf, haus: () => ({ weeks: [1], stammdaten: 2, drole: "chefin" }),
-    ohr: ohr || (async () => ({ hoeren: (x) => { o.ohr = x; return d; }, namenDerWelt: (w, r) => ({ w, r }) })), mund: async () => m });
+  const ab = stadtStimmeAnschliessen({ rahmen: () => seite, profil: "chefin", fenster, an: () => an, da: () => da, darf: () => darf, fragen, haus: () => ({ weeks: [1], stammdaten: 2, drole: "chefin" }),
+    ohr: ohr || (async () => ({ hoeren: (x) => { o.ohr = x; return d; }, namenDerWelt: (w, r) => ({ w, r }), ...werk })), mund: async () => m });
   const sag = (data, { source = seite, origin = ORT } = {}) => hoerer.forEach((f) => f({ data, source, origin }));
   return { post, merk, hoerer, d, o, m, ab, sag, letzt: () => post.at(-1) };
 }
@@ -32,6 +32,13 @@ describe("Wily in der Stadt : hören", () => {
     const b = buehne(); b.sag({ art: "stadt-ohr", nr: 1, tun: "hoeren" }, { source: {} }); b.sag({ art: "stadt-ohr", nr: 1, tun: "hoeren" }, { origin: "https://x" }); await ruhig(); expect(b.o.ohr).toBeUndefined(); expect(b.post).toEqual([]);
     const c = buehne({ darf: false }); c.sag({ art: "stadt-ohr", nr: 1, tun: "hoeren" }); await ruhig(); expect(c.o.ohr).toBeUndefined(); expect(c.letzt().stand).toBe("ende");
   });
+});
+describe("Wily in der Stadt : dasselbe Ohr wie bei Wily (26.12.)", () => {
+  const los = (offen, extra = {}) => { const f = { zu: vi.fn(() => f.ok(null)), ok: null }, entscheiden = vi.fn(), speicher = {}; const b = buehne({ werk: { speicher, frageOffen: () => offen, entscheiden }, fragen: vi.fn((ok) => { f.ok = ok; return f.zu; }), ...extra }); b.sag({ art: "stadt-ohr", nr: 1, tun: "hoeren" }); return { b, f, entscheiden, speicher }; };
+  it("schon entschieden : keine Frage, und der Motor bekommt den Speicher der Erlaubnis (daran erkennt er, ob der Server zuhören darf)", async () => { const { b, f, speicher } = los(false); await ruhig(); expect(f.ok).toBe(null); expect(b.o.ohr.speicher).toBe(speicher); });
+  it("noch nie entschieden : erst die Frage, dann das Mikrofon ; ja und « nur auf diesem Gerät » werden gemerkt", async () => { for (const ja of [true, false]) { const { b, f, entscheiden } = los(true); await ruhig(); expect(b.o.ohr).toBeUndefined(); f.ok(ja); await ruhig(); expect(entscheiden).toHaveBeenCalledWith(ja); expect(b.o.ohr).toBeTruthy(); } });
+  it("« Nicht jetzt » : nichts gemerkt, kein Mikrofon, die Stadt erfährt das Ende ohne Fehler", async () => { const { b, f, entscheiden } = los(true); await ruhig(); f.ok(null); await ruhig(); expect(entscheiden).not.toHaveBeenCalled(); expect(b.o.ohr).toBeUndefined(); expect(b.post.at(-2)).toMatchObject({ stand: "text", text: "" }); expect(b.letzt()).toMatchObject({ stand: "ende", grund: "" }); });
+  it("wer das Fenster schließt, noch einmal tippt oder geht, schließt auch die Frage", async () => { for (const tun of ["still", "fertig", "ab"]) { const { b, f, entscheiden } = los(true); await ruhig(); if (tun === "ab") b.ab(); else b.sag({ art: "stadt-ohr", nr: 1, tun }); await ruhig(); expect(f.zu).toHaveBeenCalledTimes(1); expect(entscheiden).not.toHaveBeenCalled(); expect(b.o.ohr).toBeUndefined(); } });
 });
 describe("Wily in der Stadt : sprechen", () => {
   it("liest vor, sagt das Ende, und schweigt, sobald jemand spricht", async () => {

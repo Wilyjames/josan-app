@@ -24,3 +24,8 @@ describe("was der Text dazu braucht", () => {
 });
 it("« Ich komme morgen nicht kommen » gibt es nicht : « kann »", () => { expect(ordreRichten("Ich komme morgen nicht kommen")).toBe("Ich kann morgen nicht kommen"); expect(ordreRichten("Ich komme nicht arbeiten")).toBe("Ich kann nicht arbeiten"); expect(ordreRichten("Ich komme morgen nicht")).toBe("Ich komme morgen nicht"); });
 it("klingen zwei Sätze fast gleich, steht der häufige zuerst : heute, nicht Mittwoch", () => { const F = fernBauen(ohrHaus({}), {}, (w) => /^(?:ich|bin|in|die|gern|kann|nicht|kommen|wie|genau|wir|nie)$/.test(w)); expect(F.zusammen("Ich bin in Autokrant.", { text: "die wienerte gern", gleich: null }).meinst).toContain("ich bin heute krank"); expect(F.zusammen("Ich kann mordern nicht kommen.", { text: "wie genau wir nie kommen", gleich: null })).toMatchObject({}); });
+it("halb verhört, auch ohne das Gerät : gefragt statt als Nachricht verschickt ; die Zahl kommt vom Server", () => {
+  const F = fernBauen(ohrHaus({}), {}); expect(F.zusammen("Ich habe für 50 Euro getan.", null)).toMatchObject({ art: "frage", meinst: ["ich habe für 50 euro getankt", "Ich habe für 50 Euro getan."] });
+  expect(JSON.stringify(F.zusammen("Ich habe für 50 Euro getan.", { text: "die aber hier", frei: "die aber hier", gleich: { kern: true, meinst: ["ich habe für vierzig euro getankt", "ich habe getankt"] } }))).not.toContain("vierzig");
+  for (const s of ["Der Hund bellt vor der Tür.", "Mein Bruder kommt am Sonntag zu Besuch.", "Die Ampel an der Kreuzung ist rot.", "Ich gehe jetzt etwas essen.", "Wo ist der Schlüssel vom Container?"]) expect(F.zusammen(s, null).art === "frage" && F.zusammen(s, null).schlecht === true).toBe(false);
+});

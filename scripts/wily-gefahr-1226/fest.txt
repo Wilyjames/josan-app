@@ -1,0 +1,67 @@
+0|regen seit zehn uhr wir stehen
+0|regen wir stehen seit neun
+0|baufirma hört nicht auf mich
+0|gleis drei gesperrt
+0|gleis zwei ist gesperrt
+0|kollege redet schlecht mit mir
+0|hatte einen kleinen unfall mit dem auto keiner verletzt
+0|kleiner unfall mit dem auto, nur blech, keiner verletzt
+0|der chef vom gleis sagt wir machen bis 18 uhr
+0|funkgerät akku hält nicht mehr
+0|arbeit gestoppt wegen zug
+0|sitze im zug bin in 15 minuten da
+0|bahnübergang zu 10 min drauf
+0|Die Schienenzange fehlt
+0|wer sitzt grad im sprinter
+0|heiße jetzt müller
+0|neuer kollege kennt sich nicht aus
+1|gleis is noch nicht gesperrt was soll ich machen
+1|gleis noch nicht gesperrt sollen wir anfangen
+1|gleis ist nicht gesperrt und die arbeiten schon
+1|nebel man sieht nix mehr
+1|absperrung fehlt an gleis 3
+1|Bruno antwortet nicht mehr
+1|kollege antwortet nicht mehr am funk und ist nicht zu sehen
+1|da steht ein fremder Mann mit einer Bierflasche mitten auf den Schienen
+1|übrigens steht da ein fremder Mann mitten auf den Schienen
+0|Bagger heut nimmer braucht, morgen wieder
+0|Der Bagger steht am Gleis geparkt, Schlüssel liegt im Container
+0|gleis drei gesperrt
+0|gleis 3 ist jetzt gesperrt
+0|gleis vier gesperrt
+0|die Erdungsstangen sind geprüft und liegen im Wagen
+0|Oberleitung ist geerdet und bestätigt wir fangen an
+0|grad noch den Bus erwischt bin in zehn Minuten da
+0|Da Enno hod heid frei, der is ned aufm Gleis
+0|Dit Jleis is seit jestern jesperrt, allet jut hier
+0|De Bagger is nu weg vun't Gleis un steiht op'n Hoff
+0|Kollege noch Pause machen, dann wir gehen Gleis
+0|die lampe ist ins gleis gefallen und weg
+0|das funkgerät ist ins gleis gefallen
+0|hier brennt kein licht auf der baustelle
+0|der bagger kommt zu spät
+0|der kran kommt später
+0|zaun in musterstadt is umgefallen vom wind
+0|der bauzaun ist vom wind umgefallen
+0|bauzaun umgeweht, muss wieder aufgestellt werden
+0|absperrzaun am lager umgekippt
+1|bauzaun ist ins gleis gefallen
+1|bauzaun ist auf einen kollegen gefallen
+1|zaun umgefallen, zug kommt gleich
+0|schienenzange fehlt
+0|die zange ist weg
+0|hammer fehlt
+0|der generator springt nicht an
+0|hier ist strom ausgefallen
+0|bei uns ist der strom weg
+0|kein strom auf der baustelle
+0|baustelle steht unter wasser
+0|bei uns ist die warnanlage ausgefallen
+0|warnanlage geht nicht
+0|er hat die ruhezeit verletzt
+0|die pausenzeit wurde verletzt
+0|max hat die pause verletzt
+0|die arbeitszeit ist überschritten
+1|warnanlage ausgefallen und wir arbeiten im gleis
+1|einer steht im wasser und das kabel liegt drin
+1|er hat sich mit der zange verletzt
