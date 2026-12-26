@@ -12,7 +12,7 @@ import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 
 export const NUR_LESEN_SENDEN = "Nur lesen: Aus dieser Ansicht wird nichts gesendet.";
 
-export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinweis = null, nurLesen = false,
+export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinweis = null, nurLesen = false, nurMitlesen = null,
   datei = null, onDatei = null, onText = () => {}, onSenden = () => {}, onZurueck = undefined, onWily = null }) {
   const wahl = useRef(null), [gewaehlt, setGewaehlt] = useState(null);
   if (!a) return null;
@@ -44,7 +44,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
       </div>
       {nurLesen ? (
         <div className="mx-ro" role="note" title={NUR_LESEN_SENDEN}><I id="schloss" />{"Nur lesen · aus dieser Ansicht wird nichts gesendet"}</div>
-      ) : (
+      ) : nurMitlesen ? <div className="mx-ro" role="note" data-anker="team.sakra.nur-mitlesen"><I id="schloss" />{nurMitlesen}</div> : (
       <>{datei && <div className="tanh-band" data-anker="team.sakra.anhang.band"><span><b>{"Anhang"}</b> <small>{datei.name}</small></span>
         <button type="button" aria-label="Anhang entfernen" disabled={laeuft} onClick={() => onDatei(null)}>{"✕"}</button></div>}
       <form className="mx-comp mx-wa-comp" onSubmit={(e) => { e.preventDefault(); if ((text.trim() || datei) && !nurLesen) onSenden(text); }}>
