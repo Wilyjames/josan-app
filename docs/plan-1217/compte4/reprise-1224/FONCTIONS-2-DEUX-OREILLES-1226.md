@@ -20,6 +20,8 @@ Une partie des fautes « avant » vient de la copie du modèle jouée ici, qui d
 | voix claire | 56 | 0 | 0 | 0 | 2 |
 | bruit | 54 | 0 | 0 | 1 | 3 |
 | accent français fabriqué | 42 | 2 | 6 | 6 | 2 |
+| accent turc fabriqué | 48 | 0 | 2 | 1 | 7 |
+| accent polonais fabriqué | 48 | 2 | 1 | 3 | 4 |
 
 Pas tout à fait neuves : leurs textes de départ ont été regardés pendant le réglage. À refaire avec des phrases jamais vues. Ratés connus avec accent : « Ich bin krank », « Ich habe getankt », « Ich brauche neue Handschuhe ».
 
@@ -41,4 +43,4 @@ Quand l'appareil reconnaît une phrase entière de la maison, elle est juste 232
 46,6 neurones par minute de son, environ 2,5 par question. 38 personnes × 40 questions envoyées = environ 3 800 sur 10 000 par jour. Restent environ 6 200, moins au plus 1 200 pour le TEST : environ 800 appels d'assistent-ki (6 neurones chacun). Sans le lot (silences compris) : environ 4 700. Calculé, pas lu sur le compte.
 
 ## Pas prouvé
-L'appel réel à Cloudflare ; une vraie voix d'ici ; un vrai téléphone ; les accents turc et polonais (mesure en cours, voix de synthèse).
+L'appel réel à Cloudflare ; une vraie voix d'ici ; un vrai téléphone . Les trois accents sont des voix de synthèse. Pas d'« avant » joué dans l'app pour les phrases neuves.
